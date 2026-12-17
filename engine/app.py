@@ -9,6 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); APP
 from PIL import Image, ImageDraw, ImageOps
 from preview import Show, script
 from edit import Edit, check
+from changes import History
 from chat import Chat, FIRST, same, program, size
 from claude_info import Info
 from library import Settings
@@ -178,6 +179,19 @@ class App:
         small = ""
         if ok and phone: m.update(text="the small copy for the phone...", share=1); self.tell({"type": "making", **m}); small = " (and a small copy for the phone)" if self.small_copy(f) else ". The small copy for the phone did not work"
         m.update(busy=False, share=1 if ok else 0, text=f"The video is ready: {os.path.basename(f)}{small}" if ok else f"The video could not be made: {why}", file=f if ok else ""); diary.note("export done", ok=ok, file=m["file"], seconds=round(time.time() - t0), why="" if ok else why); self.tell({"type": "making", **m})
+    def picture(self, at):
+        """this very moment as a picture in full size, for a thumbnail"""
+        s = self.show; b = s.real(min(s.dr.count - 1, max(0, round(at * s.dr.fps)))); os.makedirs(self.out(), exist_ok=True); base = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "", s.plan["title"]).strip(" .")[:100] or "video"; name, n = f"{base} at {at:.1f} s.jpg", 2
+        while os.path.exists(os.path.join(self.out(), name)): name = f"{base} at {at:.1f} s {n}.jpg"; n += 1
+        Image.open(io.BytesIO(b)).convert("RGB").save(os.path.join(self.out(), name), quality=95); return name
+    def steps(self):
+        """every version of the open video, newest first, with the words of the owner that led to it"""
+        h = History(self.show.dir); asked = sorted((e["at"], e["text"]) for e in self.chat.everything() if e["kind"] == "you" and e.get("at")); out = []
+        for n, s in enumerate(h.steps):
+            try: t = time.mktime(time.strptime(s["time"], "%Y-%m-%d %H:%M:%S"))
+            except (ValueError, KeyError): t = 0
+            why = next((x for at, x in reversed(asked) if at <= t + 1), "") if s.get("who") == "Claude" else ""; out.append({"n": n, "at": t, "who": s.get("who"), "what": str(s.get("what"))[:300], "why": why[:160], "now": n == h.at})
+        return out[::-1]
     def small_copy(self, f, most=28.5):
         """a copy under 30 MB, so it can be sent to the phone. most: megabytes"""
         try:
@@ -215,7 +229,7 @@ class App:
         except (Exception, SystemExit) as e: print("tool", name, "failed:", repr(e), flush=True); return text(f"The app made a mistake ({e.__class__.__name__}: {e}). Nothing was changed by this call.", True)
     def post(self, what, a):
         if what == "tool": return self.tool(a.get("name"), a.get("args") or {})
-        if what in ("edit", "say", "attach", "stop", "fresh", "choose", "export", "go_on", "shorten") and not self.show: raise check.Refused("Open a video first.")
+        if what in ("edit", "say", "attach", "stop", "fresh", "choose", "export", "go_on", "shorten", "chat_back", "picture") and not self.show: raise check.Refused("Open a video first.")
         if what == "edit": ok, s = self.edit([{**c, "owner_said": "clicked in the app"} for c in a["calls"]], "you"); return {"ok": ok, "answer": s}
         if what == "open": self.open(self.there(a["name"])["path"])
         elif what == "new": self.new(a.get("title"), shape=a.get("shape"))
@@ -240,6 +254,10 @@ class App:
             elif a.get("made"): self.reveal((self.making or {}).get("file") or self.out())
             else: self.reveal(os.path.dirname(self.there(a["name"])["path"]))
         elif what == "logs": os.makedirs(diary.LOGS, exist_ok=True); self.reveal(diary.LOGS)
+        elif what == "chat_back":
+            if self.chat.at_work(): raise check.Refused("Claude is still working. Wait until it is done, or press Stop.")
+            self.chat.bring_back(str(a["id"]))
+        elif what == "picture": return {"ok": True, "name": self.picture(float(a.get("at") or 0))}
         elif what == "shorten": self.chat.shorten = bool(a.get("yes", True)); self.chat.told()
         elif what == "go_on": self.chat.go_on() if a.get("yes") else self.chat.wait_until(0)
         elif what == "say": self.chat.ask(a["text"], f"[app: video \"{self.show.plan['title'] if self.show.plan else self.name()}\" ({self.name()}); {a.get('context', '')}]", a.get("marks") or [], [self.files.pop(i) for i in a.get("files") or [] if i in self.files])
@@ -319,6 +337,8 @@ class Answer(BaseHTTPRequestHandler):
             elif part == ["videos"]: self.give(a.videos())
             elif part == ["cover"]: b = library.cover(APP, q.get("name", [""])[0]); self.give(b or b"", "image/jpeg" if b else "text/plain", bool(b), 200 if b else 404)
             elif not s: self.give(b"", "text/plain", code=404)
+            elif part == ["steps"]: self.give(a.steps())
+            elif part == ["chats"]: self.give(a.chat.earlier())
             elif part == ["plan"]: self.give(s.plan)
             elif part[0] == "frame" and len(part) == 4 and part[2] in s.dr.proj.m: file(s.frame(part[2], int(part[3])), "image/jpeg")
             elif part[0] == "mark" and len(part) == 2 and re.fullmatch(r"[0-9a-f]{12}\.jpg", part[1]): file(os.path.join(a.chat.folder, "marks", part[1]), "image/jpeg", True)

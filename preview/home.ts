@@ -134,6 +134,7 @@ function create() {
 
 // ---------- settings ----------
 function row(label: string, about: string, control: HTMLElement) { const r = make("div", "set"), w = make("div", "words"); w.append(make("b", "", label)); if (about) w.append(make("small", "", about)); r.append(w, control); return r; }
+function pickOne(k: string, L: [number, string][]) { const s = make("div", "levels"); for (const [v, t] of L) { const b = make("button", S[k] === v ? "on" : "", t); b.onclick = () => void change(k, v); s.append(b); } return s; }
 function toggle(k: string, label: string, about: string) {
   const b = make("button", "switch"); b.setAttribute("role", "switch"); b.setAttribute("aria-checked", String(!!S[k])); b.setAttribute("aria-label", label); b.onclick = () => void change(k, !S[k]); return row(label, about, b);
 }
@@ -158,6 +159,7 @@ function drawSettings() {
   cl.append(toggle("small", "Light memory", "When a long chat has rested for more than an hour, Claude goes on from short notes instead of reading everything again. Saves a lot of usage."),
     toggle("resume", "Go on after the limit resets", "When the usage limit is reached in the middle of a job, Claude carries on by itself as soon as the limit resets."),
     toggle("awake", "Keep the PC awake", "While Claude works or a video is being made, the PC does not go to sleep."),
+    row("Stop a job that takes too much", "When one request has taken this much of your 5-hour limit, Claude stops and you decide. A whole video took about 30% in December 2026.", pickOne("guard", [[0, "Never"], [15, "15%"], [30, "30%"], [50, "50%"]])),
     toggle("tell", "Tell me when Claude is done", "A Windows message when Claude has finished, has a question, or a video file is ready, and you are looking at something else."));
   const hist = sec("History"), logs = make("button", "", "Open the folder"); logs.onclick = () => void post("logs", {});
   hist.append(row("Chat history", "Everything that happens in the chats is written down, so you can always see what happened.", logs));

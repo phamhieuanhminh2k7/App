@@ -96,6 +96,11 @@ function connect() {
 const go = () => { if (player.plan) player.play(!player.now().playing); };
 strip.start(el<HTMLCanvasElement>("strip")); marks.start(); chat.start(post, context, marks.waiting, marks.clear, note); home.start(post, note); player.onChange(label); if (sessionStorage.getItem("view") === "edit") home.hide(); else home.show(); connect();
 { const v = el("loud").querySelector("input")!, kept = localStorage.getItem("loud"); v.value = kept ?? "100"; player.loud(Number(v.value) / 100); v.oninput = () => { player.loud(Number(v.value) / 100); localStorage.setItem("loud", v.value); }; v.onchange = () => v.blur(); }
+el("snap").onclick = async () => { const a = await post("picture", { at: player.now().at }); if (a?.ok) note(`Saved as a picture: ${a.name}`, ["Show the folder", () => void post("reveal", { out: true })]); };
+el("versions").onclick = async () => {
+  const L: { n: number; at: number; who: string; what: string; why: string; now: boolean }[] = await (await fetch("/steps")).json(), here = L.find(s => s.now)?.n ?? 0;
+  menu(el("versions"), 400, box => box.append(make("div", "caption", "Versions of this video, newest first"), make("p", "", L.length > 1 ? "Click one to go back to it. Nothing is lost: the newer ones stay here until the video is changed again." : "There is no other version yet. Every change makes one."), ...L.map(s => choice({ label: s.n === 0 ? "The beginning" : s.why ? `"${s.why.length > 84 ? s.why.slice(0, 84) + "..." : s.why}"` : s.who === "Claude" ? "Changed by Claude" : "Changed by you", about: `${when(s.at)}: ${s.what.length > 90 ? s.what.slice(0, 90) + "..." : s.what}`, on: s.now, run: async () => { if (s.n === here) return; const a = await post("edit", { calls: [{ do: s.n < here ? "undo" : "redo", steps: Math.abs(s.n - here) }] }); if (a && !a.ok) note(a.answer); } }))));
+};
 el("play").onclick = go; el("undo").onclick = () => void back("undo"); el("redo").onclick = () => void back("redo"); el("export").onclick = makeFile; el("back").onclick = goHome;
 el("videos").onclick = () => void choose();
 { // the line between the preview and the conversation

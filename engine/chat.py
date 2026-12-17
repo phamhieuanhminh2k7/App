@@ -234,11 +234,19 @@ class Chat:
             self.context = {"used": d.get("totalTokens", 0), "max": d.get("rawMaxTokens") or d.get("maxTokens") or 0, "parts": [{"name": PARTS.get(c.get("id"), c.get("name", "")), "tokens": c.get("tokens", 0), "free": c.get("kind") == "buffer"} for c in d.get("categories") or [] if c.get("kind") in ("used", "buffer") and c.get("tokens")]}
             self.keep(); self.told()
         self.control("get_context_usage", full); self.control("get_usage", lambda ok, d: ok and (self.info.usage(d), self.info.keep(), self.cost()))
+    def watch(self):
+        """says in the middle of a long job how much it has taken, and stops it where the owner wants that"""
+        b, now = self.begun, self.info.now()
+        if not b or b["limits"] is None or now is None: return
+        if now < b["limits"]: b.update(limits=now, crossed=True, said=0)     # the limit was reset meanwhile
+        part, most = now - b["limits"], self.settings().get("guard") or 0
+        if most and part >= most and not b.get("stopped"): b["stopped"] = True; self.stop_helper(); self.stop(); self.say("note", f"Stopped: this job has taken {part}% of your 5-hour limit, and you chose to stop at {most}%. Write \"go on\" to let Claude continue."); return
+        if part >= b.get("said", 0) + 10: b["said"] = part // 10 * 10; self.say("note", f"This job has taken {part}% of your 5-hour limit so far (other chats that run now are counted too).")
     def cost(self):
         """how much of the 5-hour limit the last answer took: written under it"""
         b, self.begun = self.begun, None; now = self.info.now()
         if self.at_work(): self.begun = b; return                            # subagents go on: count it all together
-        if not b or b["limits"] is None or now is None: return
+        if not b or b["limits"] is None or now is None or b.get("crossed"): return
         e = next((x for x in reversed(self.log) if x["kind"] == "claude"), None); k = self.counts
         self.diary("cost", before=b["limits"], after=now, seconds=round(time.time() - b["at"]), tokens=k)
         if e and now >= b["limits"] and e["at"] >= b["at"] - 1: e["cost"] = {"from": b["limits"], "to": now, **{n: k.get(n, 0) for n in ("new", "read", "out")}}; self.again(e)
@@ -287,7 +295,31 @@ class Chat:
         level = self.info.level(self.model, self.effort)
         if level and (effort or model is not None): self.control("apply_flag_settings", sorry("effort"), settings={"effortLevel": level})
         if mode in MODES: self.control("set_permission_mode", sorry("way of asking"), mode=self.mode)
-    def fresh(self): self.diary("new chat"); self.close(); self.wait_until(0); self.last, self.warm, self.session, self.log, self.fork, self.context = 0, "", None, [], False, None; self.keep(); self.tell({"type": "chat_all", **self.state()})
+    # ---------- earlier chats ----------
+    def put_away(self):
+        """a chat that is left is kept, and can be opened again"""
+        first = next((e for e in self.log if e["kind"] == "you"), None)
+        if not first: return
+        d = os.path.join(self.folder, "chats"); os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, uuid.uuid4().hex[:12] + ".json"), "w", encoding="utf-8") as f: json.dump({"work": self.work, "first": short(first["text"] or "a file", 120), "at": self.log[-1].get("at") or time.time(), "session": self.session, "context": self.context, "last": self.last, "warm": self.warm, "log": self.log[-self.MOST:]}, f, ensure_ascii=False)
+    def everything(self):
+        """what was said in all chats about this video"""
+        out, d = list(self.log), os.path.join(self.folder, "chats")
+        for n in os.listdir(d) if os.path.isdir(d) else []:
+            try: out += json.load(open(os.path.join(d, n), encoding="utf-8"))["log"]
+            except (OSError, ValueError, KeyError): pass
+        return out
+    def earlier(self):
+        out, d = [], os.path.join(self.folder, "chats")
+        for n in os.listdir(d) if os.path.isdir(d) else []:
+            try: x = json.load(open(os.path.join(d, n), encoding="utf-8")); out.append({"id": n[:-5], "first": x["first"], "at": x["at"], "lines": len(x["log"])}) if same(x["work"]) == same(self.work) else None
+            except (OSError, ValueError, KeyError): pass
+        return sorted(out, key=lambda x: -x["at"])
+    def bring_back(self, i):
+        f = os.path.join(self.folder, "chats", i + ".json")
+        if not (i.isalnum() and os.path.exists(f)): raise ValueError("this chat is not there any more")
+        x = json.load(open(f, encoding="utf-8")); self.close(); self.put_away(); self.talks[same(self.work)] = {k: x.get(k) for k in ("work", "session", "context", "last", "warm", "log")}; self.take(self.talks); self.keep(); os.remove(f); self.tell({"type": "chat_all", **self.state()})
+    def fresh(self): self.diary("new chat"); self.close(); self.put_away(); self.wait_until(0); self.last, self.warm, self.session, self.log, self.fork, self.context = 0, "", None, [], False, None; self.keep(); self.tell({"type": "chat_all", **self.state()})
 
     # ---------- its questions ----------
     def answer(self, i, yes, always=False, answers=None):
@@ -366,7 +398,7 @@ class Chat:
             q = self.asks.pop(o.get("request_id"), None)
             if q: q["entry"]["done"] = "No longer needed"; self.again(q["entry"])
         elif t == "rate_limit_event":
-            self.info.live(o["rate_limit_info"].get("unifiedWindows"))
+            self.info.live(o["rate_limit_info"].get("unifiedWindows")); self.watch()
             if o["rate_limit_info"].get("status") == "rejected": self.full = o["rate_limit_info"].get("resetsAt") or 0
         elif t == "result":
             self.live = ""
