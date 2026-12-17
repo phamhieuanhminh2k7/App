@@ -13,7 +13,7 @@ from changes import History
 from chat import Chat, FIRST, same, program, size, in_words
 from claude_info import Info
 from library import Settings
-import render, library, diary
+import render, library, diary, crew
 from media import font
 
 OUT = "D:/Claude/Finished videos" if os.path.isdir("D:/Claude") else os.path.join(os.path.expanduser("~"), "Videos").replace("\\", "/")      # where finished videos go until the owner chooses
@@ -36,7 +36,7 @@ subprocess.Popen = Quiet
 class App:
     def __init__(self, port):
         self.port, self.key = port, secrets.token_urlsafe(24); self.address = f"http://127.0.0.1:{port}"; self.ears, self.guard, self.change = [], threading.Lock(), threading.RLock()
-        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.mine = []; self.awake = False
+        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.crew = None; self.news = []; self.mine = []; self.awake = False
         try: d = json.load(open(NOTE, encoding="utf-8"))
         except (OSError, ValueError): d = {}
         self.work = d.get("work") or (FIRST if os.path.isdir(FIRST) else APP); self.recent = d.get("recent") or [self.work]      # the folder Claude works in, and the ones before it
@@ -74,6 +74,7 @@ class App:
             path = os.path.abspath(path)
             if not os.path.exists(path): raise check.Refused(f"there is no project here: {path}")
             if self.show and self.show.path == path: return
+            if self.crew and self.crew.running(): self.crew.stop()           # it builds in the video that is open
             if self.show: self.show.over = True
             self.mine = []; self.show = Show(path, lambda: self.tell(self.state())); threading.Thread(target=self.show.watch, daemon=True).start()
             if self.chat and keep_chat: self.chat.go_along(self.show.dir)
@@ -144,8 +145,8 @@ class App:
         with self.change:
             e = Edit(self.show.path); ok, a = e.run(calls, who)
             if ok and e.did: self.show.changed, self.show.who = list(dict.fromkeys(e.changed)), who; self.show.now()
-            if who != "Claude" and ok and any(c.get("do") not in ("show", "find") for c in calls): self.mine.append("went back to an earlier version" if calls[0].get("do") == "undo" else "went forward again to a newer version" if calls[0].get("do") == "redo" else "changed something by hand")
-            if who != "Claude": diary.note("change", video=self.name(), by=who, calls=calls, ok=ok, answer=a[:1000])
+            if who == "you" and ok and any(c.get("do") not in ("show", "find") for c in calls): self.mine.append("went back to an earlier version" if calls[0].get("do") == "undo" else "went forward again to a newer version" if calls[0].get("do") == "redo" else "changed something by hand")
+            if who == "you": diary.note("change", video=self.name(), by=who, calls=calls, ok=ok, answer=a[:1000])
             return ok, a
     def look(self, at, place=None):
         s = self.show
@@ -229,14 +230,47 @@ class App:
         if not os.path.exists(path): raise check.Refused(f"it is not there any more: {path}")
         subprocess.Popen(f'explorer /select,"{path}"' if os.path.isfile(path) else ["explorer", path])
     # ---------- what the window and Claude ask for ----------
-    def tool(self, name, a):
+    def crew_start(self, a):
+        """a whole flow, or one job for one agent"""
+        if not self.show: raise check.Refused("open a video first")
+        if self.crew and self.crew.running(): raise check.Refused("The crew is still at work. Wait until it is done, or stop it.")
+        if self.show.problem or not self.show.plan: raise check.Refused(self.show.problem or "The video is still being opened. Try again in a moment.")
+        if a.get("agent"): r = crew.Task(self, a["agent"], str(a.get("task") or ""), program)
+        else:
+            flow = next((f for f in crew.flows() if f["id"] == (a.get("flow") or "build_video")), None)
+            if not flow: raise check.Refused(f"there is no flow '{a.get('flow')}'. There are: {', '.join(f['id'] for f in crew.flows())}")
+            bad = crew.wrong(flow, [x["id"] for x in crew.agents()])
+            if bad: raise check.Refused("this crew cannot work yet: " + "; ".join(bad))
+            r = crew.Run(self, flow, a, program, a.get("title") or "")
+        self.crew = r; diary.note("crew", video=self.name(), run=r.id, flow=r.flow["id"], task=a.get("task"), given=a); self.chat.say("crew", r.title, run=r.id); threading.Thread(target=self.crew_run, args=(r,), daemon=True).start(); return r
+    def crew_run(self, r):
+        r.tell(True); r.go(); said = {"done": "is done", "stopped": "was stopped", "failed": "did not get through"}[r.state]; self.news.append(f"the crew ({r.title}) {said}: {r.report or next((j['report'] for j in r.jobs if j['report']), '')}"[:900])
+    def crew_state(self):
+        old = []
+        for f in sorted(glob.glob(os.path.join(APP, "projects", "*", "crew", "*.json")), reverse=True)[:30]:
+            d = crew.load(f, None)
+            if d: old.append({k: d.get(k) for k in ("id", "flow", "video", "title", "state", "started", "ended", "worth", "percent")})
+        return {"flows": crew.flows(), "agents": crew.agents(), "runs": sorted(old, key=lambda x: -(x["started"] or 0)), "run": self.crew.out() if self.crew else None}
+    def crew_do(self, a):
+        what = a.get("do")
+        if what == "start": return {"ok": True, "run": self.crew_start(a).out()}
+        if what == "stop" and self.crew: self.crew.stop(a.get("job"))
+        elif what == "again":
+            j = next((j for j in self.crew.jobs if j["id"] == a.get("job")), None) if self.crew else None
+            if not j or not j["agent"] or not self.show or self.crew.video != self.name(): raise check.Refused("This job cannot be done again: its run is not open any more.")
+            L = next((p["lines"] for p in self.crew.parts if p["n"] == j["part"]), None); self.crew_start({"agent": j["agent"], "task": f"Do this again and better: {j['title']}." + (f" Only for the lines {L[0]} to {L[-1]}." if L else "")})
+        elif what == "run":
+            f = next((f for f in glob.glob(os.path.join(APP, "projects", "*", "crew", "*.json")) if os.path.basename(f)[:-5] == str(a.get("id"))), None); return {"ok": bool(f), "run": crew.load(f, None) if f else None}
+        elif what in ("set", "reset", "step"): crew.change(a)
+        return {"ok": True}
+    def tool(self, name, a, who=""):
         text = lambda s, bad=False: {"content": [{"type": "text", "text": s}], **({"isError": True} if bad else {})}
         try:
             if name != "videos" and not self.show: raise check.Refused("no video is open in the app")
             if name == "edit":
                 calls = a.get("calls"); calls = json.loads(calls) if isinstance(calls, str) else calls; calls = [calls] if isinstance(calls, dict) else calls
                 if not isinstance(calls, list) or not calls: raise check.Refused('send calls: a list like [{"do": "show"}]')
-                ok, s = self.edit(calls, "Claude"); return text(s, not ok)
+                ok, s = self.edit(calls, who or "Claude"); return text(s, not ok)
             if name == "look": f, s = self.look(a["at"], a.get("in")); return {"content": [{"type": "image", "data": base64.b64encode(f).decode(), "mimeType": "image/jpeg"}, *([{"type": "text", "text": s}] if s else [])]}
             if name == "videos":
                 if a.get("new"): self.new(a["new"], True, a.get("shape")); return text(f"The empty video \"{a['new']}\" is open. Its files lie in {self.show.dir}")
@@ -246,11 +280,15 @@ class App:
                     self.open(hit[0]["path"], True); return text(f"\"{hit[0]['title']}\" is open")
                 return text("\n".join(f"{v['name']}: {v['title']}{'  (open)' if v['name'] == self.name() else ''}" for v in self.videos()) or "none yet")
             if name == "export": return text(self.export(a.get("folder"), a.get("name")))
+            if name == "crew":
+                if a.get("agent") or a.get("flow"): r = self.crew_start(a); return text(f"The crew works on \"{r.title}\". The owner sees it live and is told when it is done. End your turn now; do not wait or look.")
+                r = self.crew; return text("Agents: " + "; ".join(f"{x['id']} ({x['model']}): {x['about']}" for x in crew.agents()) + "\nFlows: " + "; ".join(f"{f['id']}: {f['about']}" for f in crew.flows()) + (f"\nLast run \"{r.title}\": {r.state}, {sum(j['state'] == 'done' for j in r.jobs)} of {len(r.jobs)} jobs done. {r.report}" if r else ""))
             raise check.Refused(f"there is no tool '{name}'")
         except (check.Refused, ValueError, KeyError, TypeError) as e: return text(f"Refused: {e}", True)
         except (Exception, SystemExit) as e: print("tool", name, "failed:", repr(e), flush=True); return text(f"The app made a mistake ({e.__class__.__name__}: {e}). Nothing was changed by this call.", True)
     def post(self, what, a):
-        if what == "tool": return self.tool(a.get("name"), a.get("args") or {})
+        if what == "tool": return self.tool(a.get("name"), a.get("args") or {}, a.get("who") or "")
+        if what == "crew": return self.crew_do(a)
         if what in ("edit", "say", "attach", "stop", "fresh", "choose", "export", "go_on", "shorten", "chat_back", "picture", "version", "answer", "stop_helper", "drop") and not self.show: raise check.Refused("Open a video first.")
         if what == "edit": ok, s = self.edit([{**c, "owner_said": "clicked in the app"} for c in a["calls"]], "you"); return {"ok": ok, "answer": s}
         if what == "open": self.open(self.there(a["name"])["path"])
@@ -284,8 +322,8 @@ class App:
         elif what == "shorten": self.chat.shorten = bool(a.get("yes", True)); self.chat.told()
         elif what == "go_on": self.chat.go_on() if a.get("yes") else self.chat.wait_until(0)
         elif what == "say":
-            mine, self.mine = list(dict.fromkeys(self.mine)), []
-            self.chat.ask(a["text"], f"[app: video \"{self.show.plan['title'] if self.show.plan else self.name()}\" ({self.name()}); {a.get('context', '')}{'; since your last answer the owner ' + ' and '.join(mine) + ', so the video is not as you remember it: look with show before you change or describe it' if mine else ''}]", a.get("marks") or [], [self.files.pop(i) for i in a.get("files") or [] if i in self.files])
+            mine, self.mine, news, self.news = list(dict.fromkeys(self.mine)), [], self.news, []
+            self.chat.ask(a["text"], f"[app: video \"{self.show.plan['title'] if self.show.plan else self.name()}\" ({self.name()}); {a.get('context', '')}{'; since your last answer the owner ' + ' and '.join(mine) + ', so the video is not as you remember it: look with show before you change or describe it' if mine else ''}{'; since your last answer ' + ' | '.join(news) if news else ''}]", a.get("marks") or [], [self.files.pop(i) for i in a.get("files") or [] if i in self.files], a.get("mentions") or [])
         elif what == "answer": self.chat.answer(a["ask"], bool(a.get("yes")), bool(a.get("always")), a.get("answers"))
         elif what == "stop": self.chat.stop()
         elif what == "stop_helper": self.chat.stop_helper(a.get("id"))
@@ -303,7 +341,7 @@ class App:
         else: return None
         return {"ok": True}
     def choices(self): return {**self.settings.d, "out": self.out()}
-    def working(self): return bool((self.chat and (self.chat.at_work() or self.chat.waits_for_limit())) or (self.making and self.making["busy"]))
+    def working(self): return bool((self.chat and (self.chat.at_work() or self.chat.waits_for_limit())) or (self.crew and self.crew.running()) or (self.making and self.making["busy"]))
     def cover(self):
         """a small picture of the open video for the start page, a while after it changed"""
         s = self.show
@@ -316,7 +354,7 @@ class App:
         """Windows must not fall asleep in the middle of it; the screen may"""
         on = self.settings.d["awake"] and self.working()
         if on != self.awake: self.awake = on; ctypes.windll.kernel32.SetThreadExecutionState(0x80000001 if on else 0x80000000)
-    def end(self): self.chat and self.chat.close(); os._exit(0)
+    def end(self): self.crew and self.crew.stop(); self.chat and self.chat.close(); os._exit(0)
     def rest(self):
         """closes itself a while after its window was closed, when nothing is going on"""
         while True:
@@ -372,6 +410,7 @@ class Answer(BaseHTTPRequestHandler):
             elif part == ["events"]: self.events()
             elif part == ["videos"]: self.give(a.videos())
             elif part == ["cover"]: b = library.cover(APP, q.get("name", [""])[0]); self.give(b or b"", "image/jpeg" if b else "text/plain", bool(b), 200 if b else 404)
+            elif part == ["crew"]: self.give(a.crew_state())
             elif part == ["days"]: self.give(diary.days())
             elif part[0] == "day" and len(part) == 2 and part[1] in diary.days(): self.give(diary.told(part[1], in_words, {os.path.basename(v["name"]): v["title"] for v in library.projects(APP)}))
             elif part == ["recordings"]: self.give(a.recordings())
@@ -391,7 +430,7 @@ class Answer(BaseHTTPRequestHandler):
         a = self.app; q = queue.Queue(); self.send_response(200); self.send_header("Content-Type", "text/event-stream"); self.send_header("Cache-Control", "no-store"); self.send_header("Connection", "close"); self.end_headers(); self.close_connection = True
         with a.guard: a.ears.append(q)
         try:
-            for o in (a.state(), {"type": "settings", "settings": a.choices()}, *([{"type": "chat_all", **a.chat.state()}] if a.chat else []), a.folders(), a.info.state(), *([{"type": "making", **a.making}] if a.making else [])): q.put(json.dumps(o, ensure_ascii=False))
+            for o in (a.state(), {"type": "settings", "settings": a.choices()}, *([{"type": "chat_all", **a.chat.state()}] if a.chat else []), a.folders(), a.info.state(), *([{"type": "crew", "run": a.crew.out()}] if a.crew else []), *([{"type": "making", **a.making}] if a.making else [])): q.put(json.dumps(o, ensure_ascii=False))
             while True:
                 try: s = q.get(timeout=10)
                 except queue.Empty: s = None

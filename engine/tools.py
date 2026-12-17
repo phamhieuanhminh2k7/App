@@ -13,10 +13,14 @@ TOOLS = [
     {"name": "videos", "description": "The videos in the app. Nothing given: the list. open: shows that one in the app. new: starts an empty video with this title and shows it. shape: upright = the picture fills 1080x1920, wide = 1920x1080, short (usual) = (upright 1080x1920, the game in the zone 'band' in the middle, a blurred copy around it).",
      "inputSchema": {"type": "object", "properties": {"open": {"type": "string"}, "new": {"type": "string"}, "shape": {"enum": ["short", "upright", "wide"]}}}},
     {"name": "export", "description": "Make the finished video file (takes minutes; only when the owner asks for it). Called again while it runs, it says how far it is. It goes into the folder the owner chose in the app, under the video's title; folder and name only if the owner asks for another place or name.", "inputSchema": {"type": "object", "properties": {"folder": {"type": "string"}, "name": {"type": "string"}}}},
+    {"name": "crew", "description": "The crew: several cheap agents that work for you, run by the app; the owner watches them live. flow \"build_video\" builds a whole video from finished work: folder (the video's work folder with script/2 - voice.md, if there is one script/3 - editor.md, and voice/lineNN.wav), recording (the analyzed recording; its '- state.md' lies beside it), title, music. Only into an empty open video, after the script is approved and the voice is done. agent + task: one job for one agent on the open video (task: what to do, with the exact names of the things). Nothing given: who there is, and how far a run is. It answers at once and works on by itself: then end your turn, the owner is told when it is done.",
+     "inputSchema": {"type": "object", "properties": {"flow": {"type": "string"}, "folder": {"type": "string"}, "recording": {"type": "string"}, "plan": {"type": "string"}, "title": {"type": "string"}, "music": {"type": "string"}, "agent": {"type": "string"}, "task": {"type": "string"}}}},
 ]
+ONLY = [x for x in os.environ.get("EDITOR_TOOLS", "").split(",") if x]          # an agent of the crew gets only what its job needs
+if ONLY: TOOLS = [t for t in TOOLS if t["name"] in ONLY]
 
 def app(name, args):
-    r = urllib.request.Request(os.environ["EDITOR_APP"] + "/tool", json.dumps({"name": name, "args": args}).encode(), {"Content-Type": "application/json", "X-Key": os.environ["EDITOR_KEY"]})
+    r = urllib.request.Request(os.environ["EDITOR_APP"] + "/tool", json.dumps({"name": name, "args": args, "who": os.environ.get("EDITOR_WHO", "")}).encode(), {"Content-Type": "application/json", "X-Key": os.environ["EDITOR_KEY"]})
     try:
         with urllib.request.urlopen(r) as a: return json.load(a)
     except urllib.error.HTTPError as e: return {"content": [{"type": "text", "text": f"Refused: {e.read().decode('utf-8', 'replace')}"}], "isError": True}

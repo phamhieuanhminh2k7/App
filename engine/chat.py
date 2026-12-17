@@ -1,7 +1,7 @@
 # The conversation with Claude Code beside the preview. It starts the owner's own Claude Code (their sign-in, their skills,
 # their files), passes on what they write, and turns what comes back into short lines for the panel.
 # Claude Code asks before it does something new: the question becomes a card in the panel, and only the owner answers it.
-import os, io, sys, json, base64, shutil, threading, subprocess, time, uuid
+import os, io, re, sys, json, base64, shutil, threading, subprocess, time, uuid
 import diary, memory
 from PIL import Image, ImageOps
 from claude_info import LEVELS, environment
@@ -10,7 +10,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE)
 ABOUT = """You are in the chat panel of the owner's own video app. Left of this chat they see the preview of the video that is open and its timeline; what you change with the tool `edit` is seen there at once, without rendering.
 - For anything about making or changing a video, first use the skill `video-editor` (once per conversation): it explains the app, the editing functions and the way from a recording to a finished video.
 - Change the video only with the tool `edit` of the server `editor`. Never write a project.json yourself, and never make a video with your own scripts.
-- The owner points instead of naming things. Each message begins with a line [app: ...] that the app adds: the video that is open and the moment where the preview stands (the shot, the word being said, the sounds). If they marked something in the picture, each mark follows: the marked piece, the whole frame with the mark in yellow, the moment, and the exact names of the things inside. "This", "here", "that" mean the marks first, else the moment. Never ask which one they mean if the marks say it. While watching they may also leave notes at moments ([note n: ...]): do them all, in one go where you can, and answer with one short line for each.
+- The owner points instead of naming things. Each message begins with a line [app: ...] that the app adds: the video that is open and the moment where the preview stands (the shot, the word being said, the sounds). What they point at sits inside their sentence as a marker ⟨n: short name⟩, and one message may hold several: "make ⟨1: Title card⟩ smaller and cut ⟨2: 0:42⟩". Under their words, the lines "⟨n⟩ ..." say exactly what each one is: its kind, its exact id (use that id in `edit`), the time, and more. A thing they clicked needs no picture: its id is exact. A box they drew comes with two pictures above the message (the piece, then the whole frame with the box in yellow). A moment (▶) is often a note they left while watching: the words after it, up to the next moment or the end of the line, are what they want there; do all such notes, in one go where you can, and answer with one short line for each. "This", "here", "that" mean what they mentioned first, else the moment where the preview stands. Never ask which one they mean if a marker says it. Older messages may still have [mark n: ...] and [note n: ...] instead.
+- A mentioned subagent of the crew (kind "a subagent of the crew", with its id) means: give this task to that agent with the tool `crew` (agent: its id; task: what the owner wants from it, in your words, with the exact ids and times of the other things they mentioned). Do not do that work yourself.
 - Files they add to a message come as [file n: ...] with the place where the file lies. Pictures are shown to you as well; read any other file there if you need what is in it. To use one in the video, bring it in from that place.
 - Subagents: when the owner asks for them, or a skill says so, use them. The owner sees each one in the panel while it works, under the description you give it, so make that short and clear ("Watch part 3"). Start those that can work at the same time in one message. Then say in one sentence who does what; while they work, do not comment on each one that finishes.
 - The owner's plan has a limit, and everything you read or write counts, pictures most (one large picture is about 5,000 tokens). So: read only the part of a file you need, put several moments in one `look`, make contact sheets no wider than 1400 px, put changes that belong together in one `edit`, and do not look again at what did not change.
@@ -174,12 +175,37 @@ class Chat:
     def control(self, what, then=None, **more):
         """asks the program itself, not the model. then(ok, answer)"""
         i = uuid.uuid4().hex; self.waiting[i] = then; self.send({"type": "control_request", "request_id": i, "request": {"subtype": what, **more}})
-    def ask(self, text, context, marks=(), files=()):
-        """the owner wrote something. marks: what they pointed at in the picture. files: what they added"""
-        self.wait_until(0); content, shown = [{"type": "text", "text": context}], []
+    KINDS = {"thing": "a thing in the picture", "area": "a box they drew on the picture", "moment": "a moment", "shot": "a shot", "line": "a voice line", "sound": "a sound or music", "agent": "a subagent of the crew", "recording": "a raw recording", "file": "a file"}
+    def jpeg(self, data):
+        """a picture of the preview, as the window sent it"""
+        data = str(data).split(",", 1)[-1]; b = base64.b64decode(data, validate=True)
+        if b[:3] != b"\xff\xd8\xff" or len(b) > 4_000_000: raise ValueError("this is not a picture of the preview")
+        return data, b
+    def ask(self, text, context, marks=(), files=(), mentions=()):
+        """the owner wrote something. mentions: what they pointed at, as chips in the text at [1], [2]...; a box drawn on the picture
+        comes with its pictures. marks: the older way, as cards above the text. files: what they added"""
+        self.wait_until(0); content, shown, said, pinned, raw = [{"type": "text", "text": context}], [], text, [], text
         for n, f in enumerate(files, 1):
             content.append({"type": "text", "text": f"[file {n}: {f['name']}, a {f['kind']}, {size(f['size'])}. It lies at {f['path']}]"})
             if f["kind"] == "picture": content.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(picture(f["path"])).decode()}})
+        lines, mine = [], {}
+        for n, m in enumerate(list(mentions or [])[:30], 1):
+            if not isinstance(m, dict): continue
+            kind = m.get("kind") if m.get("kind") in self.KINDS else "thing"; label, i, about = short(m.get("label") or "", 80), short(m.get("id") or "", 200), str(m.get("about") or "")[:3000]
+            at = m.get("at") if isinstance(m.get("at"), (int, float)) else None; up = next((k for k, f in enumerate(files, 1) if kind == "file" and f.get("id") == m.get("id")), 0)
+            where = f"lies at {files[up - 1]['path']}, shown above as [file {up}]" if up else ""
+            lines.append(f"⟨{n}⟩ {self.KINDS[kind]}" + (f" `{i}`" if i and kind not in ("file", "moment", "area") else "") + f": {label}" + (f", at {at:.2f} s" if at is not None and kind != "moment" else "") + (f". {where or about}" if where or about else ""))
+            keep = {"n": n, "kind": kind, "id": i, "label": label, **({"at": round(at, 3)} if at is not None else {}), **({"about": about[:300]} if kind in ("agent", "line", "recording", "file", "sound") else {})}
+            if kind == "file": keep.update({k: str(m.get(k) or "")[:400] for k in ("file", "thumb")}); keep["up"] = bool(up)
+            if kind == "area" and m.get("crop") and m.get("whole"):
+                crop, b = self.jpeg(m["crop"]); whole = self.jpeg(m["whole"])[0]
+                content += [{"type": "text", "text": f"[pictures of ⟨{n}⟩: first the piece in the box, then the whole frame with the box in yellow]"}, {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": crop}}, {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": whole}}]
+                name = uuid.uuid4().hex[:12] + ".jpg"; os.makedirs(os.path.join(self.folder, "marks"), exist_ok=True); keep["file"] = name
+                with open(os.path.join(self.folder, "marks", name), "wb") as f: f.write(b)
+            mine[n] = label; pinned.append(keep)
+        if pinned:
+            said = re.sub(r"\[(\d+)\]", lambda x: f"⟨{x[1]}: {mine[int(x[1])]}⟩" if int(x[1]) in mine else x[0], text)
+            text = re.sub(r"\[(\d+)\]", lambda x: mine.get(int(x[1]), x[0]), text)      # for the panel's lists and the versions: plain words
         for n, m in enumerate(marks[:20], 1):
             note = str(m.get("note") or "").strip()[:1000]
             if not note and not m.get("crop"): continue
@@ -188,14 +214,14 @@ class Chat:
                 content.append({"type": "text", "text": f"[note {n}: at {str(m['about'])[:4000]}.{wants}]"}); shown.append({"file": "", "title": str(m["title"])[:200], "note": note}); continue
             content.append({"type": "text", "text": f"[mark {n}: {str(m['about'])[:4000]}.{wants} First the marked piece, then the whole frame]"})
             for k in ("crop", "whole"):
-                data = m[k].split(",", 1)[1]; b = base64.b64decode(data, validate=True)
-                if b[:3] != b"\xff\xd8\xff" or len(b) > 4_000_000: raise ValueError("this is not a picture of the preview")
-                content.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": data}})
+                data, b = self.jpeg(m[k]); content.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": data}})
                 if k == "crop":
                     name = uuid.uuid4().hex[:12] + ".jpg"; os.makedirs(os.path.join(self.folder, "marks"), exist_ok=True); shown.append({"file": name, "title": str(m["title"])[:200], "note": note})
                     with open(os.path.join(self.folder, "marks", name), "wb") as f: f.write(b)
-        self.say("you", text, **({"marks": shown} if shown else {}), **({"files": [{k: f.get(k) for k in ("name", "kind", "size", "path", "thumb")} for f in files]} if files else {}))
-        self.diary("owner", text=text, context=context, marks=[{"about": str(m["about"])[:4000], "note": m.get("note")} for m in marks], files=[f["path"] for f in files]); self.hand_over(content + ([{"type": "text", "text": text}] if text else []))
+        self.say("you", text, **({"said": raw, "mentions": pinned} if pinned else {}), **({"marks": shown} if shown else {}), **({"files": [{k: f.get(k) for k in ("name", "kind", "size", "path", "thumb")} for f in files]} if files else {}))
+        self.diary("owner", text=text, context=context, mentions=lines, marks=[{"about": str(m["about"])[:4000], "note": m.get("note")} for m in marks], files=[f["path"] for f in files])
+        last = said + ("\n\n[what ⟨n⟩ points at, exactly:]\n" + "\n".join(lines) if lines else "")      # the owner's words stay the last text of the message
+        self.hand_over(content + ([{"type": "text", "text": last}] if last.strip() else []))
     def hand_over(self, content):
         with self.guard: self._hand_over(content)                           # the owner and the clock may come at the same moment
     def _hand_over(self, content):

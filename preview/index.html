@@ -37,7 +37,7 @@
   <div id="log">
     <div id="hello">
       <h2>What should we make?</h2>
-      <p>To show what you mean, click a thing in the picture or drag a box around it. Claude always knows the moment you are looking at.</p>
+      <p>To show what you mean, click a thing in the picture, drag a box around it, or type @. It goes into your message, and you can point at several things in one message. Claude always knows the moment you are looking at.</p>
       <button data-say="Make a new video from the newest recording in my footage folder. Analyze it first, then show me the script to approve.">Make a video from my newest recording</button>
       <button data-say="What is in this video? Tell me the story in a few lines.">What is in this video?</button>
       <div id="elsewhere"></div>
@@ -49,8 +49,9 @@
     <div id="resume" hidden></div>
     <button id="team" hidden title="Show the subagents"></button>
     <div id="composer">
-      <div id="marks" hidden></div><div id="files" hidden></div>
-      <textarea id="say" rows="2" placeholder="Write to Claude..." aria-label="Message to Claude"></textarea>
+      <div id="files" hidden></div>
+      <div id="say" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Message to Claude. Type @ to mention something" data-placeholder="Write to Claude... Type @ to point at a thing, a moment, a sound or a subagent" spellcheck="true"></div>
+      <div id="hint" hidden>Enter: watch on. Leave as many notes as you like, then send them all.</div>
       <div class="bar">
         <button id="attach" class="quiet" title="Add files from your PC. You can also drop them on the window, or paste a picture" aria-label="Add files"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button>
         <button id="mode" class="pick quiet" aria-haspopup="true" title="What Claude may do without asking"><span></span></button>

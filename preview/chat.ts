@@ -1,12 +1,15 @@
 // The panel beside the preview: talking to Claude Code. It shows what Claude says and does, the questions it asks, which model
 // works, how full the conversation is and how much of the plan is used.
 // All text is put in as text, never as page code: nothing Claude or a file says can act on this window.
+import * as crew from "./crew.js";
 import { make, menu, choice, close, question } from "./menu.js";
+import * as composer from "./composer.js";
+import type { Mention, Group } from "./composer.js";
 type Question = { question: string; header?: string; multiSelect?: boolean; options: { label: string; description?: string }[] };
-type Given = { id: string; name: string; kind: string; size: number; thumb: string };
+type Given = { id: string; name: string; kind: string; size: number; thumb: string; path?: string };
 type Step = { text: string; says?: boolean; bad?: boolean };
 type Helper = { name: string; kind: string; model: string; state: "run" | "done" | "failed" | "stopped"; now: string; started: number; ended: number | null; tokens: number; uses: number; told: string; steps: Step[]; more?: number; report: string };
-type Entry = { id: string; kind: "you" | "claude" | "tool" | "ask" | "error" | "note"; text: string; running?: boolean; result?: string; failed?: string; steps?: number; ask?: string; detail?: string; always?: boolean; by?: string; helper?: Helper; done?: string; cost?: { from: number; to: number; new: number; read: number; out: number }; marks?: { file: string; title: string; note?: string }[]; files?: Given[]; questions?: Question[] };
+type Entry = { id: string; kind: "crew" | "you" | "claude" | "tool" | "ask" | "error" | "note"; text: string; running?: boolean; result?: string; failed?: string; steps?: number; ask?: string; detail?: string; always?: boolean; by?: string; helper?: Helper; run?: string; done?: string; cost?: { from: number; to: number; new: number; read: number; out: number }; marks?: { file: string; title: string; note?: string }[]; files?: Given[]; said?: string; mentions?: Mention[]; questions?: Question[] };
 type Full = { used: number; max: number; parts: { name: string; tokens: number; free: boolean }[] };
 export type Chosen = { model: string; effort: string; mode: string; context: Full | null; shorten?: boolean };
 export type All = Chosen & { log: Entry[]; busy: boolean; live: string; others: number; behind: number; resume: number };
@@ -15,10 +18,9 @@ type Model = { value: string; id: string; name: string; about: string; more: boo
 type Limit = { kind: string; name: string; percent: number; until: string | null; level: string };
 export type Info = { models: Model[]; usual: { model: string; effort: string }; limits: Limit[]; at: number; plan?: string };
 type Post = (what: string, body: object) => Promise<any>;
-type Mark = { crop: string; whole: string; title: string; about: string; note: string };
 
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-let pointed: () => Mark[] = () => [], post: Post, context: () => string, tellOwner: (s: string) => void, busy = false, since = 0, others = 0, behind = 0, resume = 0, again: (() => void) | null = null; const shown = new Map<string, HTMLElement>(), unfolded = new Set<string>();
+let post: Post, context: () => string, tellOwner: (s: string) => void, busy = false, since = 0, others = 0, behind = 0, resume = 0, again: (() => void) | null = null; const shown = new Map<string, HTMLElement>(), unfolded = new Set<string>();
 let chosen: Chosen = { model: "", effort: "", mode: "default", context: null }, info: Info = { models: [], usual: { model: "", effort: "" }, limits: [], at: 0 }, where: Folders = { work: "", recent: [], elsewhere: [] };
 
 // ---------- what was said ----------
@@ -94,17 +96,20 @@ function toTeam() { const run = team().find(e => e.helper!.state === "run"), ask
 export const atWork = () => busy || behind > 0;
 export function waits(w: { others: number; behind: number }) { others = w.others; behind = w.behind; state(); }
 
+const runs = new Map<string, HTMLElement>();
 function show(e: Entry) {
   const box = make("div", `line ${e.kind}`), low = lowNow(), old = shown.get(e.id); box.dataset.id = e.id;
   if (e.kind === "claude") { write(box, e.text); if (e.cost) box.append(cost(e.cost)); }
   else if (e.kind === "ask") card(e, box);
+  else if (e.kind === "crew") { const run = e.run!, was = runs.get(run); if (was) box.append(was); else void post("crew", { do: "run", id: run }).then((a: any) => { const r = a?.run ?? crew.now(run); if (r) { const c = crew.card(r); runs.set(run, c); box.append(c); } else box.append(make("div", "what", e.text)); if (low) toEnd(); }); }
   else if (e.helper) { helpers.set(e.id, e); box.append(helperLine(e)); }
   else if (e.kind === "tool") {
     const text = box.dataset.text = e.text + (e.steps ? ` (${e.steps} steps)` : ""), more = e.failed === "not done" ? "Not done." : e.failed ? "That did not work; Claude sees why." : e.result ?? "";
     box.dataset.state = e.running ? "run" : e.failed ? "bad" : "ok"; box.append(make("span", e.running ? "dot run" : e.failed ? "dot bad" : "dot"), make("span", "", text)); if (more) box.append(make("div", "result", more)); if (e.failed) box.title = e.failed;
   } else {
     for (const m of e.marks ?? []) { const d = make("div", "shown"); if (m.file) { const im = make("img") as HTMLImageElement; im.src = `/mark/${m.file}`; im.alt = ""; im.onload = () => { if (low) toEnd(); }; d.append(im); } d.append(make("small", "", m.title)); if (m.note) d.append(make("div", "", m.note)); box.append(d); }
-    if (e.files?.length) { const d = make("div", "given"); for (const f of e.files) d.append(chip(f)); box.append(d); } if (e.text) box.append(e.text);
+    if (e.files?.length && !e.mentions) { const d = make("div", "given"); for (const f of e.files) d.append(chip(f)); box.append(d); } if (e.mentions && e.said !== undefined) composer.said(box, e.said, e.mentions); else if (e.text) box.append(e.text);
+    for (const f of e.files ?? []) given.set(f.path ?? f.name, f);
   }
   if (old) { const at = old.querySelector(".did")?.scrollTop, was = old.querySelector(".did"), end = was ? was.scrollHeight - was.scrollTop - was.clientHeight < 30 : true; old.replaceWith(box); const now = box.querySelector(".did"); if (now) now.scrollTop = end ? now.scrollHeight : at ?? 0; }
   else if (e.helper) { let g = el("lines").lastElementChild as HTMLElement | null; if (!g?.classList.contains("team")) { g = make("div", "team"); g.append(make("div", "head")); el("lines").append(g); } g.append(box); }
@@ -137,7 +142,7 @@ function tick() { for (const x of document.querySelectorAll<HTMLElement>("[data-
 export function live(text: string) { const l = el("live"), low = lowNow(); write(l, text); l.hidden = !text; if (low) toEnd(); }
 export function entry(e: Entry) { if (e.kind === "claude") live(""); el("hello").hidden = true; show(e); }
 export function all(s: All) {
-  const log = el("log"), keep = log.scrollTop, low = !shown.size || lowNow(); el("lines").replaceChildren(); shown.clear(); helpers.clear(); others = s.others; behind = s.behind; for (const e of s.log) show(e); count();
+  const log = el("log"), keep = log.scrollTop, low = !shown.size || lowNow(); el("lines").replaceChildren(); shown.clear(); helpers.clear(); given.clear(); others = s.others; behind = s.behind; for (const e of s.log) show(e); count();
   el("hello").hidden = s.log.length > 0; live(s.live); setBusy(s.busy); waitsFor(s.resume); took(s); log.scrollTop = low ? log.scrollHeight : keep;
 }
 
@@ -211,43 +216,48 @@ function folderMenu() {
 }
 
 // ---------- files ----------
-let files: Given[] = [], coming = 0;
-function waiting() {
-  const box = el("files"); box.replaceChildren(); box.hidden = !files.length && !coming;
-  for (const f of files) { const d = chip(f), x = make("button", "", "×"); x.title = "Not this one"; x.setAttribute("aria-label", `Remove ${f.name}`); x.onclick = () => { files = files.filter(y => y !== f); void post("drop", { id: f.id }); waiting(); }; d.append(x); box.append(d); }
-  if (coming) box.append(make("div", "file coming", coming > 1 ? `Adding ${coming} files...` : "Adding the file...")); buttons();
-}
+let coming = 0; const given = new Map<string, Given>();
+const fileOf = (f: Given, up: boolean): Mention => ({ kind: "file", id: up ? f.id : f.path ?? f.name, label: f.name, about: `${f.kind}, ${size(f.size)}${f.path ? `, lies at ${f.path}` : ""}`, file: f.path, thumb: f.thumb, up });
+function waiting() { const box = el("files"); box.hidden = !coming; box.replaceChildren(...(coming ? [make("div", "file coming", coming > 1 ? `Adding ${coming} files...` : "Adding the file...")] : [])); buttons(); }
 async function add(L: File[]) {
   coming += L.length; waiting();
   for (const f of L) {
-    try { const r = await fetch("/upload", { method: "POST", headers: { "Content-Type": "application/octet-stream", "X-Name": encodeURIComponent(f.name || "picture.png") }, body: f }); if (r.ok) files.push(await r.json()); else tellOwner(await r.text()); } catch { tellOwner(`${f.name} could not be added. Is it a file, not a folder, and is there enough free space?`); }
+    try { const r = await fetch("/upload", { method: "POST", headers: { "Content-Type": "application/octet-stream", "X-Name": encodeURIComponent(f.name || "picture.png") }, body: f }); if (r.ok) composer.point(fileOf(await r.json(), true)); else tellOwner(await r.text()); } catch { tellOwner(`${f.name} could not be added. Is it a file, not a folder, and is there enough free space?`); }
     coming--; waiting();
-  } el("say").focus();
+  }
 }
-function buttons() { const has = !!el<HTMLTextAreaElement>("say").value.trim() || files.length > 0 || pointed().some(m => m.note.trim()); el("stop").hidden = !busy; el("send").hidden = busy && !has; el<HTMLButtonElement>("send").disabled = !has || coming > 0; }
+function buttons() { const has = !composer.empty(); el("stop").hidden = !busy; el("send").hidden = busy && !has; el<HTMLButtonElement>("send").disabled = !has || coming > 0; }
+/** the subagents of the crew, the recordings and the files of this chat, for the @ list */
+let crew: { at: number; list: Group["list"] } = { at: 0, list: [] }, recs: typeof crew = { at: 0, list: [] };
+async function fetched(url: string, old: typeof crew, f: (x: any) => Group["list"]) { if (Date.now() - old.at < 30000) return old; try { const r = await fetch(url); return { at: Date.now(), list: r.ok ? f(await r.json()) : [] }; } catch { return { at: Date.now(), list: [] }; } }
+const fromApp = async (): Promise<Group[]> => {
+  [crew, recs] = await Promise.all([fetched("/crew", crew, d => (Array.isArray(d?.agents) ? d.agents : []).map((a: any) => ({ kind: "agent", id: String(a.id), label: String(a.title || a.id), hint: [a.model, a.about].filter(Boolean).join(" · ").slice(0, 90), about: String(a.about || "") }))),
+    fetched("/recordings", recs, d => (Array.isArray(d) ? d : []).map((x: any) => ({ kind: "recording", id: String(x.name), label: String(x.name), hint: `${x.analyzed ? "Analyzed" : "Not analyzed yet"}, ${size(x.size)}`, about: `the recording ${x.path}${x.analyzed ? " (analyzed)" : ""}`, file: String(x.path) })))]);
+  return [{ caption: "Crew", list: crew.list }, { caption: "Recordings", list: recs.list }, { caption: "Files of this chat", list: [...given.values()].reverse().map(f => ({ ...fileOf(f, false), hint: size(f.size) })) }];
+};
 
 export const changed = () => buttons();
 /** writes something into the box, for the owner to send */
-export function put(t: string) { const b = el<HTMLTextAreaElement>("say"); b.value = t; b.dispatchEvent(new Event("input")); b.focus(); }
-export function start(p: Post, about: () => string, marks: () => Mark[], sent: () => void, note: (s: string) => void) {
-  post = p; pointed = marks; context = about; tellOwner = note; const box = el<HTMLTextAreaElement>("say"), log = el("log");
-  const grow = () => { box.style.height = "auto"; box.style.height = `${Math.min(220, box.scrollHeight + 2)}px`; buttons(); };
+export function put(t: string) { composer.put(t); }
+export function start(p: Post, about: () => string, picks: () => Group[], note: (s: string) => void) {
+  post = p; context = about; tellOwner = note; const log = el("log");
   const send = async () => {
-    const t = box.value.trim(), m = marks().filter(x => x.crop || x.note.trim()), f = files; if ((!t && !f.length && !m.some(x => x.note.trim())) || coming) return; box.value = ""; files = []; waiting(); grow();
-    if (await post("say", { text: t, context: context(), marks: m, files: f.map(x => x.id) })) sent(); else { box.value ||= t; files = [...f, ...files]; waiting(); grow(); }      // nothing written is ever lost
+    if (coming || composer.empty()) return; const { text, mentions } = composer.read(), html = composer.snapshot(); composer.clear();
+    if (!await post("say", { text, context: context(), mentions, files: mentions.filter(m => m.kind === "file" && m.up).map(m => m.id) })) composer.restore(html);      // nothing written is ever lost
   };
-  box.oninput = grow; box.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); void send(); } }; el("send").onclick = () => void send(); el("stop").onclick = () => { stopping = true; tick(); void post("stop", {}); };
-  el("team").onclick = toTeam; el("composer").onclick = e => { if (e.target === el("composer")) box.focus(); };
-  el("fresh").onclick = async () => { if (shown.size) { if (atWork() && !await question("Start a new chat?", "Claude is still working: a new chat stops it, and its subagents. The video stays as it is.", "New chat")) return; await post("fresh", {}); } box.focus(); };
+  composer.start({ changed: buttons, send: () => void send(), sources: [picks, fromApp], leave: () => {} });
+  el("send").onclick = () => void send(); el("stop").onclick = () => { stopping = true; tick(); void post("stop", {}); };
+  el("team").onclick = toTeam; el("composer").onclick = e => { if (e.target === el("composer")) composer.focus(); };
+  el("fresh").onclick = async () => { if (shown.size) { if (atWork() && !await question("Start a new chat?", "Claude is still working: a new chat stops it, and its subagents. The video stays as it is.", "New chat")) return; await post("fresh", {}); } composer.focus(); };
   el("older").onclick = async () => { const L: { id: string; first: string; at: number; lines: number }[] = await (await fetch("/chats")).json(); menu(el("older"), 330, b => b.append(make("div", "caption", "Earlier chats about this video"), ...(L.length ? L.map(c => choice({ label: c.first, about: new Date(c.at * 1000).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), run: () => void post("chat_back", { id: c.id }) })) : [make("p", "", "None yet. A chat you leave with \"New chat\" is kept here.")]))); };
   el("model").onclick = models; el("context").onclick = contextMenu; el("usage").onclick = usageMenu; el("folder").onclick = folderMenu;
   el("mode").onclick = () => { menu(el("mode"), 320, b => b.append(make("div", "caption", "What Claude may do"), ...MODES.map(([v, label, about]) => choice({ label, about, on: v === chosen.mode, run: () => void post("choose", { mode: v }) })))); };
-  el("attach").onclick = async () => { const a = await post("attach", {}); if (a?.files) { files.push(...a.files); waiting(); box.focus(); } };
+  el("attach").onclick = async () => { const a = await post("attach", {}); for (const f of a?.files ?? []) composer.point(fileOf(f, true)); };
   addEventListener("paste", e => { const L = [...(e.clipboardData?.files ?? [])]; if (L.length) { e.preventDefault(); void add(L); } });
   let deep = 0; const has = (e: DragEvent) => !!e.dataTransfer?.types.includes("Files"), off = () => { deep = 0; el("drop").hidden = true; };
   addEventListener("dragenter", e => { if (has(e)) { deep++; close(); el("drop").hidden = false; } }); addEventListener("dragleave", e => { if (has(e) && --deep <= 0) off(); }); addEventListener("dragover", e => { if (has(e)) e.preventDefault(); });
   addEventListener("drop", e => { if (!has(e)) return; e.preventDefault(); off(); void add([...e.dataTransfer!.files]); });
   const down = () => { el("down").hidden = log.scrollHeight - log.scrollTop - log.clientHeight < 200; }; log.onscroll = down; new ResizeObserver(down).observe(el("lines")); el("down").onclick = () => log.scrollTo({ top: log.scrollHeight, behavior: "smooth" });
-  for (const b of document.querySelectorAll<HTMLElement>("#hello button[data-say]")) b.onclick = () => { box.value = b.dataset.say ?? ""; grow(); box.focus(); };
+  for (const b of document.querySelectorAll<HTMLElement>("#hello button[data-say]")) b.onclick = () => put(b.dataset.say ?? "");
   setInterval(() => { tick(); passed(); }, 1000); buttons();
 }

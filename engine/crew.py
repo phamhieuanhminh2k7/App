@@ -1,0 +1,423 @@
+# The crew: several cheap agents that build a video together. Who needs whose work is fixed in a flow (crew/flows/*.json), what each
+# agent is told in crew/agents/*.md. The app itself runs the flow: no model is paid for handing work around. Each agent is a small
+# Claude Code of its own that gets only what its job needs, so it stays cheap. What needs no thinking is done by code here.
+import os, io, re, sys, glob, json, time, uuid, base64, threading, subprocess
+from PIL import Image, ImageDraw
+from claude_info import environment
+import diary
+HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); HOME = os.path.join(APP, "crew"); OWN = os.path.join(APP, "cache", "crew_own.json")
+AT_ONCE, ROOM = 4, 8.0                                                      # agents at the same time (each takes about 300 MB), and the most one run may be worth in dollars
+KEYS = ("title", "about", "model", "effort", "tools", "prompt")
+MODELS = ("haiku", "sonnet", "opus", "fable")
+
+# ---------- the agents and flows as they are written down ----------
+def load(f, empty):
+    try: return json.load(open(f, encoding="utf-8"))
+    except (OSError, ValueError): return empty
+def own(): return load(OWN, {})
+def keep_own(d):
+    os.makedirs(os.path.dirname(OWN), exist_ok=True)
+    with open(OWN + ".new", "w", encoding="utf-8") as f: json.dump(d, f, ensure_ascii=False, indent=1)
+    os.replace(OWN + ".new", OWN)
+def agents():
+    out, mine = [], own().get("agents", {})
+    for f in sorted(glob.glob(os.path.join(HOME, "agents", "*.md"))):
+        s = open(f, encoding="utf-8").read().replace("\r\n", "\n"); m = re.match(r"---\n(.*?)\n---\n(.*)", s, re.S)
+        if not m: continue
+        a = {"id": os.path.basename(f)[:-3], "title": "", "about": "", "model": "sonnet", "effort": "low", "tools": "", "made_by": ""}
+        for l in m[1].splitlines(): k, _, v = l.partition(":"); a[k.strip()] = v.strip()
+        a["prompt"] = m[2].strip(); a.update({k: v for k, v in mine.get(a["id"], {}).items() if k in KEYS}); a["changed"] = a["id"] in mine; t = [x.strip() for x in a["tools"].split(",") if x.strip()]
+        out.append({**a, "tools": t, "looks": "look" in t, "writes": "edit" in t, "own": a["made_by"] == "you", "last": own().get("last", {}).get(a["id"])})
+    return out
+def agent(i): return next((a for a in agents() if a["id"] == i), None)
+def flows():
+    out, off = [], own().get("off", {})
+    for f in sorted(glob.glob(os.path.join(HOME, "flows", "*.json"))):
+        d = load(f, None)
+        if not d: continue
+        d["id"] = os.path.basename(f)[:-5]
+        for s in d["steps"]: s["code_name"], s["code"] = s.get("code"), bool(s.get("code")); [s.setdefault(k, v) for k, v in {"agent": None, "needs": [], "each": None, "back_to": None, "rounds": 0, "gives": [], "about": "", "task": ""}.items()]; s["off"] = s["id"] in off.get(d["id"], [])
+        out.append(d)
+    return out
+def wrong(flow, people):
+    """what does not fit in a flow: said in plain words, before anything starts"""
+    ids = [s["id"] for s in flow["steps"]]; out = []
+    for s in flow["steps"]:
+        out += [f"'{s['id']}' needs '{n}', which is not there" for n in s["needs"] if n not in ids]
+        if not s["code"] and s["agent"] not in people: out.append(f"'{s['id']}' has the agent '{s['agent']}', which is not there")
+        if s["back_to"] and s["back_to"] not in ids: out.append(f"'{s['id']}' sends back to '{s['back_to']}', which is not there")
+        out += [f"'{s['id']}' wants '{g}', which nobody can give (there are: {', '.join(Gives.ALL)})" for g in s["gives"] if g not in Gives.ALL]
+    done = set()
+    while (ready := [s for s in flow["steps"] if s["id"] not in done and all(n in done or n not in ids for n in s["needs"])]): done |= {s["id"] for s in ready}
+    if len(done) < len(ids): out.append(f"these wait for each other in a circle: {', '.join(i for i in ids if i not in done)}")
+    return out
+def change(a):
+    """a setting the owner changed on the page"""
+    d, i = own(), a.get("agent")
+    if a["do"] == "set":
+        new = {k: str(a[k])[:20000] for k in ("title", "about", "model", "effort", "prompt") if isinstance(a.get(k), str) and a[k].strip()}
+        if new.get("model", "haiku") not in MODELS or new.get("effort", "low") not in ("low", "medium", "high"): raise ValueError("there is no such model or effort")
+        d.setdefault("agents", {}).setdefault(i, {}).update(new)
+    elif a["do"] == "reset": d.get("agents", {}).pop(i, None)
+    elif a["do"] == "step": L = set(d.setdefault("off", {}).get(a["flow"], [])); (L.add if a.get("off") else L.discard)(a["step"]); d["off"][a["flow"]] = sorted(L)
+    keep_own(d)
+
+# ---------- one agent at work ----------
+class Worker:
+    """a small Claude Code that stays open, so it can be asked again without learning everything anew"""
+    def __init__(self, who, a, server, program, heard):
+        self.heard, self.worth, self.use, self.last = heard, 0.0, {"new": 0, "read": 0, "out": 0}, ""; tools = ["mcp__editor__" + t for t in a["tools"]]
+        mcp = {"mcpServers": {"editor": {"command": sys.executable.replace("pythonw.exe", "python.exe"), "args": [os.path.join(HERE, "tools.py")], "env": {"EDITOR_APP": server[0], "EDITOR_KEY": server[1], "EDITOR_WHO": who, "EDITOR_TOOLS": ",".join(a["tools"])}}} if tools else {}}
+        cmd = [program, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--model", a["model"], "--effort", a["effort"], "--system-prompt", a["prompt"] + "\n\nYou work alone and without the owner: never ask, decide. Nobody reads what you write while you work, so write nothing between the steps.",
+               "--tools", "", "--mcp-config", json.dumps(mcp), "--strict-mcp-config", "--setting-sources", "", "--disable-slash-commands", "--no-session-persistence", "--max-turns", "40"]
+        if tools: cmd += ["--allowedTools", ",".join(tools)]
+        env = environment(); env.update(MCP_TOOL_TIMEOUT="7200000", ENABLE_TOOL_SEARCH="0"); place = os.path.join(APP, "cache", "crew"); os.makedirs(place, exist_ok=True)
+        self.p = subprocess.Popen(cmd, cwd=place, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", bufsize=1, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        threading.Thread(target=self._errors, daemon=True).start()
+    def _errors(self):
+        for l in self.p.stderr:
+            if l.strip(): self.last = l.strip()[:300]
+    def ask(self, text, pictures=()):
+        """-> what it answered at the end. Raises when it could not work"""
+        c = [{"type": "text", "text": text}] + [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(b).decode()}} for b in pictures]
+        try: self.p.stdin.write(json.dumps({"type": "user", "message": {"role": "user", "content": c}}, ensure_ascii=False) + "\n"); self.p.stdin.flush()
+        except OSError: raise RuntimeError(self.last or "it could not be started")
+        for l in self.p.stdout:
+            try: o = json.loads(l)
+            except ValueError: continue
+            if o.get("type") == "result":
+                self.worth = o.get("total_cost_usd") or self.worth; m = list((o.get("modelUsage") or {}).values())
+                self.use = {"new": sum(x.get("cacheCreationInputTokens", 0) + x.get("inputTokens", 0) for x in m), "read": sum(x.get("cacheReadInputTokens", 0) for x in m), "out": sum(x.get("outputTokens", 0) for x in m)}
+                if o.get("is_error"): raise RuntimeError(str(o.get("result") or o.get("subtype"))[:300])
+                return o.get("result") or ""
+            self.heard(o)
+        raise RuntimeError(self.last or "it stopped")
+    def close(self):
+        if self.p.poll() is None: self.p.kill()
+
+# ---------- what an agent can be given ----------
+def clock(t): return int(t.split(":")[0]) * 60 + int(t.split(":")[1])
+class Gives:
+    """each one makes a piece of the message for a job; part: None = the whole video"""
+    ALL = ("look", "files", "lines", "notes", "shots", "sheet", "measure", "script", "state")
+    def __init__(self, run): self.r = run
+    def span(self, part):
+        L = [l for l in self.r.plan()["say"] if not part or l["id"] in part["lines"]]; return (L[0]["a"] if part and part["n"] > 1 else 0.0, next((l["a"] for l in self.r.plan()["say"] if l["a"] >= L[-1]["b"] - 1e-3), self.r.plan()["total"]) if part else self.r.plan()["total"])
+    def look(self, part): return open(os.path.join(HOME, "look.md"), encoding="utf-8").read()
+    def files(self, part):
+        p = self.r.app.show.dr.p["resources"]; pics = [k for k, v in p.items() if v.get("type") in ("image", "animation")]; r = p.get("recording", {}).get("regions", {})
+        return f"RESOURCES\nPictures: {', '.join(pics)}\nRegions of the recording: {', '.join(f'{k} {v}' for k, v in r.items())}"
+    def lines(self, part):
+        out = []
+        for l in self.r.plan()["say"]:
+            if part and l["id"] not in part["lines"]: continue
+            plan = self.r.planned(l["id"]); out.append(f"{l['id']} ({l['a']:.1f}-{l['b']:.1f} s, {l['b'] - l['a']:.1f} s long): \"{l['text']}\"" + (f"\n   plan: {plan}" if plan else ""))
+        head = "THE LINES" + (f" OF YOUR PART \"{part['title']}\" (part {part['n']} of {len(self.r.parts)}). Your placeholder: {part['todo']}" if part else " OF THE WHOLE VIDEO"); never = self.r.data.get("never")
+        return head + "\n" + "\n".join(out) + (f"\nNever shown: {never}" if never else "")
+    def notes(self, part):
+        """the notes of the game, only around the seconds the plan speaks of; without a plan all of them, shortened"""
+        rows = self.r.data.get("notes", []); want = set()
+        if part and self.r.data.get("plan"):
+            for i in part["lines"]:
+                for n in re.findall(r"\d{1,4}(?:\.\d+)?(?:\s*-\s*\d{1,4}(?:\.\d+)?)?", self.r.planned(i)):
+                    a, *b = [float(x) for x in re.split(r"\s*-\s*", n)]; b = b[0] if b else a
+                    if b - a < 60: want |= set(range(int(a) - 1, int(b) + 2))
+            rows = [x for x in rows if x[0] in want]
+        return "THE GAME, SECOND BY SECOND (second | place | what the owner does | who is near | what happens)\n" + "\n".join(f"{t} | {place} | {me[:90]} | {near} | {what[:260 if part else 170]}" for t, place, me, near, what in rows)
+    def state(self, part): return self.r.data.get("head", "")[:9000]
+    def script(self, part): return "THE APPROVED SCRIPT\n" + self.r.data.get("script", "")
+    def shots(self, part):
+        a, b = self.span(part); out = []
+        for i in self.r.shots():
+            if a - 1e-3 <= i["a"] < b - 1e-3:
+                said = " ".join(w[0] for l in self.r.plan()["say"] for w in l["words"] if i["a"] - 0.05 <= w[1] < i["b"]); out.append(f"{i['a']:.2f}-{i['b']:.2f} {i['id']} ({i['what']}): {said[:110]}")
+        return "THE SHOTS (seconds, name, kind: the words at that time)\n" + "\n".join(out)
+    def measure(self, part): return "WHAT THE MACHINE MEASURED\n" + ("\n".join(f"- {x['at']:.1f} s {x['shot']}: {x['problem']}" for x in self.r.data.get("measured", [])) or "nothing wrong")
+    def sheet(self, part, only=None):
+        """one picture of every shot, side by side -> [JPEG]"""
+        a, b = self.span(part); L = [i for i in self.r.shots() if a - 1e-3 <= i["a"] < b - 1e-3 and (only is None or i["id"] in only)]; return self.r.sheets(L, 28 if not part else 15)
+
+# ---------- a run ----------
+class Run:
+    def __init__(self, app, flow, given, program, title=""):
+        self.app, self.flow, self.given, self.program = app, flow, given, program; self.id = time.strftime("%Y%m%d_%H%M%S"); self.dir = os.path.join(app.show.dir, "crew"); self.path = app.show.path; self.video = app.name(); self.title = title or flow["name"]
+        self.state, self.started, self.ended, self.report = "run", time.time(), None, ""; self.data, self.parts, self.answers, self.workers = {}, [], {}, {}; self.guard = threading.RLock(); self.room = threading.Semaphore(AT_ONCE); self.heavy = threading.Lock(); self.sent = 0; self.gives = Gives(self); self.before = app.info.now(); self.percent = None
+        self.steps = [s for s in flow["steps"]]; self.jobs = [self.job(s["id"], s, None) for s in self.steps if not s["each"]]; self.keep()
+    def job(self, i, s, part):
+        a = agent(s["agent"]) if s["agent"] else None
+        return {"id": i, "step": s["id"], "title": s["title"] + (f": {part['title']}" if part else ""), "agent": s["agent"], "model": a["model"] if a else None, "state": "wait", "round": 1, "now": "", "started": None, "ended": None, "worth": 0.0, "uses": 0, "steps": [], "report": "", "issues": [], "part": part["n"] if part else None}
+    def out(self): return {"id": self.id, "flow": self.flow["id"], "video": self.video, "title": self.title, "state": self.state, "started": self.started, "ended": self.ended, "worth": round(sum(j["worth"] for j in self.jobs), 3), "percent": self.percent, "jobs": self.jobs, "report": self.report}
+    def keep(self):
+        with self.guard:
+            os.makedirs(self.dir, exist_ok=True); f = os.path.join(self.dir, self.id + ".json")
+            with open(f + ".new", "w", encoding="utf-8") as h: json.dump(self.out(), h, ensure_ascii=False)
+            os.replace(f + ".new", f)
+    def tell(self, now=False):
+        if now or time.time() - self.sent > 0.35: self.sent = time.time(); self.app.tell({"type": "crew", "run": self.out()})
+    # ---------- the video as it is ----------
+    def plan(self): return self.app.show.plan
+    def planned(self, i): p = self.data.get("plan") or {}; return p.get(i) or p.get(i.rstrip("abcdef"), "")
+    def fresh(self): self.app.show.now()
+    def shots(self):
+        tr = next(t for t in self.plan()["tracks"] if t["kind"] == "shots"); out = []
+        for i in tr["items"]: out.append({"id": i["id"], "a": i["a"], "b": i["b"], "kind": i["kind"], "what": "game" if i["kind"] == "clip" else "scene: " + ", ".join(dict.fromkeys(p["kind"] for p in i.get("parts", []))), "src": i.get("src"), "todo": i["id"].startswith("todo_")})
+        return out
+    def sheets(self, L, many):
+        s, out = self.app.show, []
+        for k in range(0, len(L), many):
+            M = L[k:k + many]; w = 240 if len(M) > 12 else 270; cols = min(7 if w == 240 else 6, len(M)); dr = s.dr; T = [i["a"] + (i["b"] - i["a"]) * 0.6 for i in M]; h = round(w * dr.H / dr.W * 0.62); sheet = Image.new("RGB", (cols * w, -(-len(M) // cols) * (h + 34)), (20, 20, 20)); d = ImageDraw.Draw(sheet)
+            from media import font
+            with s.drawing:
+                dr.media.fetch(dr.needs(T))
+                for n, (i, t) in enumerate(zip(M, T)):
+                    im = dr.frame(t); im = im.crop((0, round(dr.H * 0.1), dr.W, round(dr.H * 0.82))).resize((w, round(w * dr.H * 0.72 / dr.W)), Image.LANCZOS).crop((0, 0, w, h)); x, y = n % cols * w, n // cols * (h + 34); sheet.paste(im, (x, y + 34)); d.text((x + 4, y + 1), f"{t:.1f}", font=font("Arial Bold", 15), fill=(255, 220, 60)); d.text((x + 4, y + 17), i["id"][:30], font=font("Arial", 13), fill=(255, 255, 255))
+            f = io.BytesIO(); sheet.save(f, "JPEG", quality=84); out.append(f.getvalue())
+        return out
+    # ---------- the steps that code does ----------
+    def code_setup(self, job): return Setup(self, job).go()
+    def speeds(self):
+        """footage that would crawl or race is set right around its own middle: arithmetic, not taste"""
+        calls, r = [], self.app.show.dr.p["resources"]
+        for i in self.shots():
+            if i["kind"] != "clip" or not i["src"] or self.rewinds(i["id"]): continue
+            a, b = i["src"]; long = i["b"] - i["a"]; v = (b - a) / max(0.01, long)
+            if abs(b - a) < 0.06 or 0.5 <= v <= 1.5: continue
+            half = long * (0.55 if v < 0.5 else 1.45) / 2; mid = (a + b) / 2; calls.append({"do": "trim", "item": i["id"], "from": round(max(0, mid - half), 2), "to": round(mid + half, 2)})
+        done = 0
+        for c in calls: done += self.app.edit([c], "Crew: Measure")[0]       # one by one: a refused one must not hold up the others
+        return done
+    def code_measure(self, job):
+        self.fresh(); mended = self.speeds(); self.fresh(); out = []; L = self.shots(); s = self.app.show; add = lambda i, p: out.append({"shot": i["id"], "at": round((i["a"] + i["b"]) / 2, 1), "problem": p}); last = None
+        for i in L:
+            long = i["b"] - i["a"]
+            if i["todo"]: add(i, "nothing was built here")
+            if long > 4.3: add(i, f"{long:.1f} s without a new picture")
+            if long < 0.3: add(i, f"only {long:.2f} s long")
+            if i["src"] and i["kind"] == "clip" and abs(i["src"][1] - i["src"][0]) > 0.05 and not self.rewinds(i["id"]):
+                v = abs(i["src"][1] - i["src"][0]) / max(0.01, long)
+                if v > 1.7 or v < 0.4: add(i, f"the footage runs at {v:.1f} of its real speed")
+        with s.drawing:
+            T = [i["a"] + (i["b"] - i["a"]) * 0.6 for i in L]; s.dr.media.fetch(s.dr.needs(T))
+            for i, t in zip(L, T):
+                im = s.dr.frame(t).resize((54, 96)).convert("L").crop((0, 20, 54, 76)); v = list(im.getdata())
+                if sum(v) / len(v) < 6: add(i, "almost black")
+                if last and sum(abs(a - b) for a, b in zip(v, last)) / len(v) < 2.5: add(i, "looks the same as the shot before")
+                last = v
+        self.data["measured"] = out; n = len(L); t = self.plan()["total"]; return f"{n} shots in {t:.0f} s (one every {t / max(1, n):.1f} s). " + (f"The speed of {mended} was set right. " if mended else "") + (f"{len(out)} things to look at: " + "; ".join(f"{x['at']} s {x['problem']}" for x in out[:8]) if out else "Nothing wrong."), [{"at": x["at"], "text": x["problem"], "fixed": False} for x in out]
+    def rewinds(self, i): return any(e.get("type") == "rewind" for e in self.app.show.dr.it.get(i, {}).get("effects", []))
+    # ---------- an agent's step ----------
+    def message(self, s, part, extra=""):
+        """only what this job needs, each piece once"""
+        text, pics = [], []
+        for g in s["gives"]:
+            x = getattr(self.gives, g)(part)
+            if isinstance(x, list): pics += x
+            else: text.append(x)
+        for n in s["needs"]:                                                 # what the ones before it said
+            o = next(x for x in self.steps if x["id"] == n)
+            if not o["code"] and n not in ("plan",) and not (o["each"] and part): L = [f"- {j['title']}: {j['report'][:500]}" for j in self.jobs if j["step"] == n and j["report"] and not j["issues"]]; text += [f"WHAT {o['title'].upper()} SAID\n" + "\n".join(L)] if L and s.get("hears", False) else []
+        return "\n\n".join(text + ([extra] if extra else []) + ["YOUR JOB: " + (s["task"] or "Do your job.")]), pics
+    def heard(self, job):
+        def f(o):
+            if o.get("type") != "assistant": return
+            from chat import in_words, short
+            for c in o["message"].get("content", []):
+                if c.get("type") == "tool_use": w = in_words(c["name"], c.get("input") or {}); job["steps"].append({"text": short(w, 200)}); job["now"] = w[:160]; job["uses"] += 1
+                elif c.get("type") == "text" and c["text"].strip(): job["steps"].append({"text": c["text"].strip()[:600], "says": True})
+            del job["steps"][:-60]; self.tell()
+        return f
+    def ask(self, job, text, pics=()):
+        a = agent(job["agent"]); w = self.workers.get(job["id"])
+        if not w: w = self.workers[job["id"]] = Worker(f"Crew: {job['title']}", a, (self.app.address, self.app.key), self.program(), self.heard(job))
+        if job["id"] in getattr(self, "halted", ()) or self.state != "run": raise RuntimeError("stopped")
+        before = w.worth
+        try: return w.ask(text, pics)
+        finally: job["worth"] = round(job["worth"] + w.worth - before, 4); diary.note("crew job", video=self.video, run=self.id, job=job["id"], model=a["model"], worth=round(w.worth - before, 4), tokens=w.use); self.tell(True)
+    def issues(self, job, answer):
+        """the list of a checker. A wrong form is asked for once more"""
+        for k in (1, 2):
+            m = re.search(r"\{.*\}", answer, re.S)
+            try: d = json.loads(m[0]); return d, [x for x in d.get("issues", []) if isinstance(x, dict) and x.get("problem")]
+            except (TypeError, ValueError): answer = self.ask(job, "Answer again with the JSON only, nothing before or after it.") if k == 1 else ""
+        return {}, []
+    def repair(self, s, found, job):
+        """sends mistakes back to the agents that made the parts; they still know their work"""
+        by = {}
+        for x in found:
+            t = float(x.get("at") or 0); hit = next((i for i in self.shots() if i["id"] == x.get("shot")), None); t = hit["a"] if hit else t; p = next((p for p in self.parts if self.gives.span(p)[0] - 1e-3 <= t < self.gives.span(p)[1]), self.parts[-1] if self.parts else None); by.setdefault(p["n"] if p else 0, []).append(x)
+        T = []
+        for n, L in by.items():
+            j = next((j for j in self.jobs if j["step"] == s["back_to"] and (j["part"] == n or not n)), None)
+            if not j: continue
+            def do(j=j, L=L):
+                with self.room:
+                    j.update(state="run", round=j["round"] + 1, now="Corrects", ended=None); j["issues"] = [{"at": x.get("at"), "text": f"{x['problem']} -> {x.get('fix', '')}", "fixed": False} for x in L]; self.tell(True)
+                    try:
+                        r = self.ask(j, "Your part was looked at. Correct exactly these, in one `edit`, and look at only these afterwards. Leave the rest alone.\n" + "\n".join(f"- {x.get('shot')} at {x.get('at')} s: {x['problem']} What to do: {x.get('fix', 'your choice')}" for x in L)); j["report"] = r or j["report"]; [x.update(fixed=True) for x in j["issues"]]; j["state"] = "done"
+                    except RuntimeError as e: j["state"] = "failed"; j["report"] = str(e)
+                    j.update(now="", ended=time.time()); self.tell(True)
+            T.append(threading.Thread(target=do, daemon=True)); T[-1].start()
+        for t in T: t.join()
+        self.fresh(); return {x.get("shot") for x in found}
+    def work(self, job, s):
+        part = next((p for p in self.parts if p["n"] == job["part"]), None)
+        if s["code"]:
+            r, iss = getattr(self, "code_" + s["code_name"])(job); job["report"], job["issues"] = r, iss; return
+        self.fresh(); text, pics = self.message(s, part); answer = self.ask(job, text, pics)
+        if not s["back_to"]: job["report"] = answer; self.answers[job["id"]] = answer; self.after(s, answer); return
+        for k in range(s["rounds"] + 1):
+            d, found = self.issues(job, answer); job["report"] = d.get("feedback") or ("Nothing wrong." if not found else f"{len(found)} things to correct"); job["issues"] = [{"at": x.get("at"), "text": f"{x['problem']} -> {x.get('fix', '')}", "fixed": False} for x in found]; self.tell(True)
+            if d.get("feedback"): self.report = d["feedback"]
+            if not found or k == s["rounds"] or d.get("verdict") == "ready": break
+            job["now"] = "Waits for the corrections"; self.tell(True); self.room.release()      # its place is free while the others work
+            try: shots = self.repair(s, found, job)
+            finally: self.room.acquire()
+            for x in job["issues"]: x["fixed"] = True
+            if part: break                                                   # a checker of a part does not look twice: the final review sees it all
+            job.update(round=job["round"] + 1, now="Looks again"); self.tell(True)
+            names = {i["id"] for i in self.shots()}; near = [i["id"] for i in self.shots() if any(abs((i["a"] + i["b"]) / 2 - float(x.get("at") or -9)) < 2.2 for x in found)]
+            answer = self.ask(job, "These were corrected. Here are the shots around them as they are now. Same form of answer; only what is still clearly wrong.", self.gives.sheet(None, (shots & names) | set(near)))
+    def after(self, s, answer):
+        """a plan is kept line by line, so each builder gets only its own"""
+        if s["id"] == "plan" or s.get("makes") == "plan": self.data["plan"] = {m[1]: m[2].strip() for m in re.finditer(r"^[\s*`-]*(line_\w+)[`*]*\s*:\s*(.+)$", answer, re.M)}
+    # ---------- who can start ----------
+    def ready(self, job):
+        s = next(x for x in self.steps if x["id"] == job["step"])
+        for n in s["needs"]:
+            L = [j for j in self.jobs if j["step"] == n and (not job["part"] or j["part"] in (None, job["part"]))]      # a part waits only for its own part
+            if not L and any(x["id"] == n for x in self.steps): return False
+            if any(j["state"] in ("wait", "run") for j in L): return False
+        return True
+    def go(self):
+        try: self._go()
+        except Exception as e: print("crew:", repr(e), flush=True); self.state = "failed"; self.report = self.report or f"The crew stopped: {e}"
+        finally:
+            for w in self.workers.values(): w.close()
+            for j in self.jobs:
+                if j["state"] in ("wait", "run"): j.update(state="stopped" if self.state == "stopped" else "skipped", now="")
+            self.ended = time.time(); now = self.app.info.now()
+            if self.before is not None and now is not None and now >= self.before: self.percent = now - self.before
+            d = own(); last = d.setdefault("last", {}); done = {}
+            for j in self.jobs:
+                if j["agent"] and j["ended"]: x = done.setdefault(j["agent"], {"worth": 0.0, "seconds": 0}); x["worth"] = round(x["worth"] + j["worth"], 3); x["seconds"] = round(max(x["seconds"], j["ended"] - j["started"]))
+            last.update(done); keep_own(d); self.keep(); self.tell(True); diary.note("crew done", video=self.video, run=self.id, state=self.state, worth=self.out()["worth"], percent=self.percent, seconds=round(self.ended - self.started), report=self.report)
+    def _go(self):
+        started = set()
+        while self.state == "run":
+            for s in self.steps:                                             # parts are known after the setup
+                if s["each"] and self.parts and not any(j["step"] == s["id"] for j in self.jobs): self.jobs += [self.job(f"{s['id']}/{p['n']}", s, p) for p in self.parts]
+            self.jobs.sort(key=lambda j: [x["id"] for x in self.steps].index(j["step"]))
+            if sum(j["worth"] for j in self.jobs) > ROOM: raise RuntimeError(f"it has cost more than ${ROOM:.0f} worth of tokens, so it was stopped")
+            for j in self.jobs:
+                if j["id"] in started or j["state"] != "wait" or not self.ready(j): continue
+                s = next(x for x in self.steps if x["id"] == j["step"])
+                if s["off"] or (s.get("skip_if") and self.data.get(s["skip_if"])): j.update(state="skipped", report="Left out." if s["off"] else "There was a plan already."); started.add(j["id"]); self.tell(True); continue
+                started.add(j["id"]); threading.Thread(target=self.one, args=(j, s), daemon=True).start()
+            if all(j["state"] not in ("wait", "run") for j in self.jobs) and (self.parts or not any(s["each"] for s in self.steps) or any(j["state"] == "failed" for j in self.jobs)): break
+            if any(j["state"] == "failed" and next(x for x in self.steps if x["id"] == j["step"])["code"] for j in self.jobs): raise RuntimeError(next(j["report"] for j in self.jobs if j["state"] == "failed"))
+            time.sleep(0.4)
+        if self.state == "run": self.state = "done" if any(j["state"] == "done" for j in self.jobs) else "failed"
+    def one(self, j, s):
+        with self.room:
+            if self.state != "run": return
+            j.update(state="run", started=time.time(), now="Starts"); self.tell(True)
+            for k in (1, 2):
+                try: self.work(j, s); j["state"] = "done"; break
+                except Exception as e:
+                    if self.state != "run" or j["id"] in getattr(self, "halted", ()): j["state"] = "stopped"; break
+                    print("crew job", j["id"], repr(e), flush=True); w = self.workers.pop(j["id"], None); w and w.close()
+                    if k == 2 or s["code"]: j.update(state="failed", report=f"It did not work: {e}"); break
+            j.update(now="", ended=time.time()); self.keep(); self.tell(True)
+            if j["state"] == "done" and not (s["back_to"] or any(x["back_to"] == s["id"] for x in self.steps)): w = self.workers.pop(j["id"], None); w and w.close()
+    def stop(self, job=None):
+        if job: self.halted = {*getattr(self, "halted", ()), job}; w = self.workers.pop(job, None); w and w.close(); return
+        self.state = "stopped"
+        for w in list(self.workers.values()): w.close()
+    def running(self): return self.state == "run"
+
+class Task(Run):
+    """one agent of the crew with one job the owner gave it"""
+    def __init__(self, app, who, task, program):
+        a = agent(who)
+        if not a: raise ValueError(f"there is no agent '{who}' in the crew. There are: {', '.join(x['id'] for x in agents())}")
+        s = {"id": "task", "title": a["title"], "agent": who, "needs": [], "each": None, "back_to": None, "rounds": 0, "gives": ["look", "files", "shots", "lines"] if a["writes"] else ["shots", "lines"] if a["looks"] else ["lines", "shots", "sheet"], "task": task + "\n(The whole video is built already: there is no placeholder. Change only what this job asks for.)", "code": False, "code_name": None, "off": False, "about": ""}
+        super().__init__(app, {"id": "task", "name": a["title"], "steps": [s]}, {}, program, task[:90])
+
+# ---------- laying out a new video from the files ----------
+class Setup:
+    """everything between "the voice is done" and "now the pictures": no thinking needed, so no model"""
+    def __init__(self, run, job): self.r, self.job = run, job
+    def say(self, t): self.job["now"] = t; self.job["steps"].append({"text": t}); self.r.tell(True)
+    def edit(self, calls):
+        ok, a = self.r.app.edit(calls, "Crew: Lay it out")
+        if not ok: raise RuntimeError(a[:600])
+        return a
+    def go(self):
+        r, g = self.r, self.r.given; folder = str(g.get("folder") or ""); pick = lambda *pats: next((f for p in pats for f in sorted(glob.glob(os.path.join(glob.escape(folder), p)))), None)
+        read = lambda f: open(f, encoding="utf-8").read().replace("\r\n", "\n") if f else ""
+        voice = read(pick("script/2*voice*.md", "*voice*.md")); plan = read(g.get("plan") or pick("script/3*edit*.md", "*editor*.md")); r.data["script"] = read(pick("script/1 *.md", "script/1*.md"))
+        state = str(g.get("state") or ""); rec = str(g.get("recording") or "")
+        if rec and not state: state = os.path.splitext(rec)[0] + " - state.md"
+        blocks = [(int(m[1]), m[2].strip(), m[3]) for m in re.finditer(r"^## (\d+)\s*(.*?)\n(.*?)(?=^## |\Z)", voice, re.M | re.S)]; field = lambda b, k: (re.search(rf"^{k}:\s*(.+)$", b, re.M) or [0, ""])[1].strip(); takes = {}
+        for n, _, _ in blocks:
+            f = pick(f"voice/line{n:02d}.wav", f"voice/line_{n:02d}.wav", f"voice/take_{n:02d}.wav")
+            if f: takes[n] = f.replace("\\", "/")
+        if not blocks or len(takes) < len(blocks): raise RuntimeError(f"the voice is not complete: {len(takes)} of {len(blocks)} takes found in {folder}/voice" if blocks else f"no voice file (2 - voice.md) found in {folder}/script")
+        if not os.path.exists(rec) or not os.path.exists(state): raise RuntimeError(f"the recording or its notes are not there: {rec}, {state}")
+        # the notes of the game and the plan, cut into rows
+        s = read(state); r.data["head"] = s.split("## Second by second")[0]; r.data["notes"] = []
+        for l in s.split("\n"):
+            c = [x.strip() for x in l.strip().strip("|").split("|")]
+            if len(c) >= 8 and re.fullmatch(r"\d+:\d\d", c[0]): r.data["notes"].append((clock(c[0]), c[2], c[3], c[4], c[7]))
+        if plan: r.data["plan"] = {f"line_{int(m[1]):02d}": m[2].strip() for m in re.finditer(r"^\|\s*(\d+)[^|]*\|\s*(.+?)\s*\|\s*$", plan, re.M)}; m = re.search(r"^Never shown:\s*(.+)$", plan, re.M); r.data["never"] = m[1] if m else ""
+        title = g.get("title") or (re.search(r"^Title card.*?\"(.+?)\"", plan, re.M) or [0, r.plan()["title"]])[1]
+        have = {t["id"]: t["items"] for t in r.app.show.dr.p["tracks"]}
+        if any(not i["id"].startswith("todo_") for i in have["picture"]): raise RuntimeError("this video has pictures already; start a new one for the crew")
+        names = [(f"line_{n:02d}", h or "part") for n, h, _ in blocks]
+        if not have["voice"]: self.lay(blocks, takes, field, rec, state, title, g.get("music") or pick("audio/*146*.wav", "audio/*.wav", "audio/*.mp3"), pick)
+        return self.divide(names, plan)
+    def empty(self, n, words, start): return {"do": "add", "to": "picture", "kind": "scene", "id": f"todo_{n}", "style": "made_up", "made_up": True, "start": start, "background": {"glow": [30, 34, 44], "strength": 0.3}, "parts": [{"id": f"todo_{n}_text", "kind": "text", "style": "heading", "text": words, "size": 52, "place": {"x": 540, "y": 560}}]}
+    def take(self, n, file, words, pick):
+        """one voice take. If the machine does not hear it well in one piece, the pieces it was cut into are used -> ids"""
+        i = f"take_{n:02d}"
+        try: self.edit([{"do": "bring_in", "id": i, "file": file, "type": "voice", "text": words}]); return [i]
+        except RuntimeError as e:
+            whole = re.findall(r"[^.!?]+[.!?]+", words); bits = [f for f in (pick(f"voice/line{n:02d}{c}.wav") for c in "abcdef") if f]
+            if 1 < len(bits) < len(whole):                                  # fewer pieces than sentences: the split that fits their lengths best
+                import wave, itertools
+                long = [w.getnframes() / w.getframerate() for w in map(wave.open, bits)]; size = lambda L: len("".join(L)); best = None
+                for cuts in itertools.combinations(range(1, len(whole)), len(bits) - 1):
+                    G = [whole[a:b] for a, b in zip((0, *cuts), (*cuts, len(whole)))]; off = sum(abs(size(g) / size(whole) - t / sum(long)) for g, t in zip(G, long)); best = min(best or (9, G), (off, G))
+                whole = ["".join(g) for g in best[1]]
+            if len(bits) != len(whole) or not bits: raise RuntimeError(f"the take of line {n} was not understood: {e}")
+            self.edit([{"do": "bring_in", "id": i + c, "file": f.replace("\\", "/"), "type": "voice", "text": w.strip()} for c, f, w in zip("abcdef", bits, whole)]); return [i + c for c in "abcdef"[:len(bits)]]
+    def lay(self, blocks, takes, field, rec, state, title, music, pick):
+        self.say("Brings in the looks and the recording")
+        rows = {f"chat_{n}": [358, 10 + 148 * (n - 1), 1346, 140 + 148 * (n - 1)] for n in range(1, 6)} | {f"my_chat_{n}": [476, 10 + 148 * (n - 1), 1462, 140 + 148 * (n - 1)] for n in range(2, 6)} | {"role_screen": [380, 100, 1540, 900]}
+        self.edit([{"do": "set", "items": "video", "title": title}, {"do": "take_over", "from": "example/i_solved_it"}, {"do": "bring_in", "id": "recording", "file": rec.replace("\\", "/"), "type": "footage", "private": True, "analysis": state.replace("\\", "/"), "regions": rows}])
+        ids = {}
+        for k in range(0, len(blocks), 8):
+            self.say(f"Measures the voice: {min(k + 8, len(blocks))} of {len(blocks)} lines"); part = [(n, takes[n], field(b, "Say") or (re.search(r"\"(.+?)\"", h) or [0, h])[1]) for n, h, b in blocks[k:k + 8]]
+            try: self.edit([{"do": "bring_in", "id": f"take_{n:02d}", "file": f, "type": "voice", "text": w} for n, f, w in part]); ids.update({n: [f"take_{n:02d}"] for n, _, _ in part})
+            except RuntimeError: ids.update({n: self.take(n, f, w, pick) for n, f, w in part})
+        self.say("Lays out the voice, the music and the title"); calls, last, gap = [], None, 0.1
+        for n, h, b in blocks:
+            style = "said_louder" if re.search(r"shout|dang|reaction", h, re.I) else "telling"
+            for k, t in enumerate(ids[n]): i = f"line_{n:02d}{t[7:]}"; calls.append({"do": "add", "to": "voice", "kind": "voice", "id": i, "style": style, "resource": t, "start": f"{last}.end + {gap if not k else 0.12}" if last else 0}); last = i
+            try: gap = float(field(b, "Gap") or 0.1)
+            except ValueError: gap = 0.1
+        if music: self.edit([{"do": "bring_in", "id": "crew_music", "file": music.replace("\\", "/"), "type": "music"}]); calls.append({"do": "add", "to": "music", "kind": "music", "id": "music_1", "start": 0, "resource": "crew_music", "source": {"from": 0}, "loudness": "voice - 14.3", "fade_in": 0.5, "fade_out": 1.2})
+        hook = [f"line_{n:02d}" for n, h, _ in blocks if h.lower().startswith("hook")] or ["line_01"]; calls.append({"do": "add", "to": "over_frame", "kind": "text", "id": "title", "style": "title_card", "text": title, "start": 0, "end": f"{hook[-1]}.end", "place": {"x": 540, "y": 288}}); calls.append({"do": "end", "at": f"{last}.end + 1.8"})
+        calls.append(self.empty(1, "The crew builds this part", 0)); self.edit(calls)
+    def divide(self, names, plan):
+        """the parts of the story: about half a minute each, cut where the voice file begins a new one"""
+        r = self.r; r.fresh(); say = {l["id"]: l for l in r.plan()["say"]}; names = [(i, next((h for m, h in names if i.startswith(m)), "part")) for i in say]; groups, cur = [], []
+        for k, (i, h) in enumerate(names):
+            long = say[i]["b"] - say[cur[0][0]]["a"] if cur else 0
+            if cur and ((h != cur[-1][1] and long > 24) or long > 38): groups.append(cur); cur = []
+            cur.append((i, h))
+        if cur: groups[-1].extend(cur) if groups and say[cur[-1][0]]["b"] - say[cur[0][0]]["a"] < 9 else groups.append(cur)
+        r.parts = [{"n": n, "title": " and ".join(list(dict.fromkeys(h for _, h in G))[:2]), "lines": [i for i, _ in G], "todo": f"todo_{n}"} for n, G in enumerate(groups, 1)]
+        there = {i["id"] for i in r.shots()}
+        if len(r.parts) > 1 and "todo_2" not in there: self.edit([self.empty(p["n"], "The crew builds this part", f"{p['lines'][0]}.start") for p in r.parts[1:]])
+        r.fresh(); return f"{len(say)} lines, {r.plan()['total']:.0f} s, {len(r.parts)} parts: " + ", ".join(p["title"] for p in r.parts) + ("" if plan else ". No plan yet: the director makes one"), []

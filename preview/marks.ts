@@ -1,14 +1,15 @@
-// Pointing at the video: click a thing, or draw a box on the picture. What was marked goes to Claude with the next message: the
-// picture of it, the moment, and the names of the things inside, so "this" is never a guess.
+// Pointing at the video: click a thing, or draw a box on the picture. It becomes a chip in the message to Claude: the exact name
+// of the thing and the moment; for a box also the picture of it. So "this" is never a guess.
 import * as player from "./player.js";
 import type { Item, Effect } from "./player.js";
+import { clock, noteStarted } from "./composer.js";
+import type { Mention, Group } from "./composer.js";
 
-export type Mark = { crop: string; whole: string; title: string; about: string; note: string };
 type Area = [number, number, number, number];
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const name = (i: { id: string }) => i.id.replaceAll("_", " "), MOST = 6, NOTES = 20;
+const name = (i: { id: string }) => i.id.replaceAll("_", " ");
 let guide = localStorage.getItem("guide") === "1";
-let marks: Mark[] = [], hover: string | null = null, pulled: Area | null = null, shine = new Set<string>(), shineUntil = 0;
+let hover: string | null = null, pulled: Area | null = null, shine = new Set<string>(), shineUntil = 0;
 
 // ---------- in plain words ----------
 const WHAT: Record<string, string> = { image: "Sticker", cutout: "Cut-out", box: "Frame", fill: "Colour over all", scene: "Scene", clip: "Footage" };
@@ -40,41 +41,36 @@ export function moment(t: number): string {
   return `${t.toFixed(2)} s${s ? `, shot ${exact(s)}` : ""}; ${said}${near.length ? `; heard: ${near.join(", ")}` : ""}`;
 }
 
-// ---------- making a mark ----------
+// ---------- pointing ----------
 const meet = (a: Area, b: Area) => Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1]));
-function add(area: Area, things: Item[], head: string, extra = "") {
-  const t = player.now().at, inside = things.filter(i => i !== player.shotAt(t)), shot = player.shotAt(t); const pics = marks.filter(m => m.crop); if (pics.length >= MOST) marks = marks.filter(m => m !== pics[0]); if (marks.length >= NOTES) return;
-  marks.push({ crop: player.grab(area, 900), whole: player.grab([0, 0, player.plan.W, player.plan.H], 640, area), title: `${t.toFixed(1)} s  ${head}`,
-    about: `marked at ${moment(t)}. ${extra}Area: x ${Math.round(area[0])}-${Math.round(area[0] + area[2])}, y ${Math.round(area[1])}-${Math.round(area[1] + area[3])} of the whole frame. ${inside.length ? `In it, the top one first: ${inside.map(exact).join("; ")}` : `In it: only ${shot ? `the footage or background of shot ${shot.id}` : "the background"}`}`, note: "" });
-  show(); el<HTMLTextAreaElement>("say").focus();
-}
+let pointed: (m: Mention, line?: boolean) => void = () => {}; export const onPoint = (f: typeof pointed) => { pointed = f; };
+const short = (s: string, n = 26) => s.length > n ? s.slice(0, n - 1) + "…" : s;
+/** a thing by itself: its exact name is enough, no picture is needed */
+function thingOf(x: Thing, t: number): Mention { const i = x.item; return { kind: "thing", id: x.effect ? `${i.id}` : i.id, label: short(x.effect ? `${x.text} on ${name(i)}` : i.kind === "text" ? `"${(i.words ?? "").replaceAll("\n", " ")}"` : name(i)), about: x.effect ? `the effect '${x.effect.type}' (${x.effect.s.toFixed(2)}-${x.effect.f.toFixed(2)} s) of ${exact(i)}` : exact(i), at: Math.max(i.a, Math.min(t, i.b - 0.01)) }; }
 const whole = (): Area => { const z = player.mainZone(); return [z[0], z[1], z[2], z[3]]; };
-function markThing(x: Thing) {
-  const t = player.now().at, b = player.bounds(x.item, t) ?? whole(), m = x.effect ? 0 : 14, l = Math.max(0, b[0] - m), p = Math.max(0, b[1] - m), r = Math.min(player.plan.W, b[0] + b[2] + m), d = Math.min(player.plan.H, b[1] + b[3] + m);
-  add(r - l > 8 && d - p > 8 ? [l, p, r - l, d - p] : whole(), [x.item], x.effect ? x.text : title(x.item), `They pointed at ${x.effect ? `the effect '${x.effect.type}' of ${exact(x.item)}` : exact(x.item)}. `);
-}
+function markThing(x: Thing) { pointed(thingOf(x, player.now().at)); }
 function markArea(a: Area) {
-  const t = player.now().at, L = player.things(t).reverse().filter(i => { const b = player.bounds(i, t); return b && i !== player.shotAt(t) && !(i.kind === "scene" && !i.background) && meet(a, b) > 0.3 * Math.min(b[2] * b[3], a[2] * a[3]); });
-  add(a, L, L.length ? L.slice(0, 2).map(title).join(", ") + (L.length > 2 ? ` and ${L.length - 2} more` : "") : "part of the picture");
+  const t = player.now().at, L = player.things(t).reverse().filter(i => { const b = player.bounds(i, t); return b && i !== player.shotAt(t) && !(i.kind === "scene" && !i.background) && meet(a, b) > 0.3 * Math.min(b[2] * b[3], a[2] * a[3]); }), shot = player.shotAt(t);
+  pointed({ kind: "area", id: "", label: L.length ? short(L.slice(0, 2).map(i => name(i)).join(", ") + (L.length > 2 ? ` +${L.length - 2}` : "")) : "part of the picture", at: t, crop: player.grab(a, 900), whole: player.grab([0, 0, player.plan.W, player.plan.H], 640, a),
+    about: `a box they drew at ${moment(t)}. Area: x ${Math.round(a[0])}-${Math.round(a[0] + a[2])}, y ${Math.round(a[1])}-${Math.round(a[1] + a[3])} of the whole frame. ${L.length ? `In it, the top one first: ${L.map(exact).join("; ")}` : `In it: only ${shot ? `the footage or background of shot ${shot.id}` : "the background"}`}` });
 }
-/** a note at this moment, without a picture: for watching the video through and sending everything at once */
-export function noteHere() {
-  if (!player.plan) return; const { at: t, playing } = player.now(); if (marks.length >= NOTES) return; player.play(false);
-  const m: Mark = { crop: "", whole: "", title: `${t.toFixed(1)} s`, about: `the moment ${moment(t)}`, note: "" }; marks.push(m); marks.sort((a, b) => parseFloat(a.title) - parseFloat(b.title)); show(m, playing);
-}
+const momentOf = (t: number): Mention => ({ kind: "moment", id: "", label: clock(t), about: moment(t), at: t });
+/** a note at this moment: a moment chip on its own line, and the owner writes right after it */
+export function noteHere() { if (!player.plan) return; const { at: t, playing } = player.now(); player.play(false); pointed(momentOf(t), true); noteStarted(playing); }
 export function setGuide(on: boolean) { guide = on; localStorage.setItem("guide", on ? "1" : ""); draw(); } export const guided = () => guide;
-export const waiting = () => marks;
-export function clear() { marks = []; show(); }
-/** Esc: the marks go, but nothing that was written */
-export function clearPlain() { if (marks.some(m => !m.note.trim())) { marks = marks.filter(m => m.note.trim()); show(); } }
-let changed = () => {}; export const onMarks = (f: () => void) => { changed = f; };
-/** now: the one to write about right away. goOn: the video was playing, so it goes on after Enter */
-function show(now?: Mark, goOn = false) {
-  changed(); let first: HTMLInputElement | null = null;
-  const box = el("marks"); box.replaceChildren(); box.hidden = !marks.length;
-  for (const m of marks) { const d = document.createElement("div"), im = document.createElement("img"), s = document.createElement("span"), x = document.createElement("button"); if (m.crop) im.src = m.crop; im.alt = ""; const b = document.createElement("b"), i = document.createElement("input"); b.textContent = m.title; i.value = m.note; i.maxLength = 1000; i.placeholder = m.crop ? "What about it? (or write below)" : "What should be different here?"; i.setAttribute("aria-label", `Note at ${m.title}`); s.append(b, i);
-    i.oninput = () => { m.note = i.value; changed(); }; i.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); i.blur(); if (goOn && m === now) player.play(true); } else if (e.key === "Escape") { e.stopPropagation(); i.blur(); } }; if (m === now) first = i; x.textContent = "×"; x.title = "Not this one"; x.onclick = () => { marks = marks.filter(y => y !== m); show(); }; if (!m.crop) { const p = document.createElement("i"); p.textContent = "✎"; d.append(p); } else d.append(im); d.append(s, x); box.append(d); }
-  (first as HTMLInputElement | null)?.focus();      // at once: the next key already belongs to the note
+/** what the @ list offers from the video */
+export function choices(): Group[] {
+  if (!player.plan) return []; const p = player.plan, t = player.now().at, s = player.shotAt(t), l = p.say.find(x => x.a <= t && t < x.b), span = (a: number, b: number) => `${clock(a)}-${clock(b)}`;
+  const lineOf = (x: typeof p.say[number]): Mention & { hint: string } => ({ kind: "line", id: x.id, label: short(x.text, 30), hint: `${x.id}, ${span(x.a, x.b)}`, about: `voice line ${x.id} (${x.a.toFixed(2)}-${x.b.toFixed(2)} s): "${x.text}"`, at: x.a });
+  const shotOf = (i: Item): Mention & { hint: string } => ({ kind: "shot", id: i.id, label: name(i), hint: span(i.a, i.b), about: exact(i), at: i.a });
+  const word = l ? l.words.filter(w => w[1] <= t + 0.02).at(-1)?.[0] : "";
+  return [
+    { caption: "In the picture now", list: list(t).map(x => ({ ...thingOf(x, t), hint: x.text })) },
+    { caption: `This moment (${clock(t)})`, list: [{ ...momentOf(t), label: `${clock(t)}${word ? `, "${word}"` : ""}`, hint: "The moment where the preview stands" }, ...(s ? [{ ...shotOf(s), hint: "The shot now" }] : []), ...(l ? [{ ...lineOf(l), hint: "Being said now" }] : [])] },
+    { caption: "Shots", list: p.tracks.filter(x => x.kind === "shots").flatMap(x => x.items).map(shotOf) },
+    { caption: "Voice lines", list: p.say.map(lineOf) },
+    { caption: "Sounds and music", list: p.sounds.filter(k => k.kind !== "voice").flatMap(k => k.items.map(i => ({ kind: "sound", id: i.id, label: short(i.text || name(i)), hint: `${k.kind === "music" ? "Music" : "Sound"}, ${span(i.a, i.b)}`, about: `${k.kind} ${i.id} (${i.resource}, ${i.a.toFixed(2)}-${i.b.toFixed(2)} s)`, at: i.a }))) },
+  ];
 }
 
 // ---------- over the picture: frames and names ----------

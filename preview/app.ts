@@ -3,7 +3,9 @@ import * as player from "./player.js";
 import * as strip from "./strip.js";
 import * as marks from "./marks.js";
 import * as chat from "./chat.js";
+import * as composer from "./composer.js";
 import * as home from "./home.js";
+import * as crew from "./crew.js";
 import { make, menu, choice, close, question } from "./menu.js";
 
 type State = { version: number; problem: string; sound: number; left: number; changed: string[]; who: string; project: string | null; undo: number; redo: number };
@@ -32,7 +34,7 @@ const context = () => player.plan ? `the preview stands at ${marks.moment(player
 // ---------- news from the engine ----------
 function state(s: State) { busy = busy.then(() => take(s)).catch(e => note(`The preview could not follow: ${e}`)); }
 async function take(s: State) {
-  last = s; if (s.project !== project) { project = s.project; version = 0; el("empty").hidden = true; if (made) making(made); player.forget(); strip.clear(); marks.clear(); el("cover").hidden = false; void list(); }
+  last = s; if (s.project !== project) { project = s.project; version = 0; el("empty").hidden = true; if (made) making(made); player.forget(); strip.clear(); el("cover").hidden = false; void list(); }
   if (!project) { if (!document.body.classList.contains("at-home")) goHome(); return; }
   if (s.version && s.version !== version) {
     version = s.version; await player.load(version); el("cover").hidden = true; el("empty").hidden = player.plan.tracks.some(t => t.items.length > 0);
@@ -49,15 +51,17 @@ async function take(s: State) {
 }
 // ---------- the start page and the editor ----------
 function goHome() { if (player.plan) player.play(false); close(); setFull(false); sessionStorage.setItem("view", "home"); home.show(); document.title = "Video app"; busyAt(); }
-function goEdit() { close(); sessionStorage.setItem("view", "edit"); home.hide(); void list(); dispatchEvent(new Event("resize")); requestAnimationFrame(() => { chat.toEnd(); el("say").focus(); }); }
+function goEdit() { close(); sessionStorage.setItem("view", "edit"); home.hide(); void list(); dispatchEvent(new Event("resize")); requestAnimationFrame(() => { chat.toEnd(); composer.focus(); }); }
 /** the start page says in which video Claude is at work */
 /** a message of Windows, only while the owner looks at something else */
 function tellOwner(text: string) { if (!settings.tell || document.hasFocus() || !("Notification" in window) || Notification.permission !== "granted") return; const n = new Notification(videos.find(v => v.name === project)?.title ?? "Video app", { body: text, tag: "video-app" }); n.onclick = () => { window.focus(); n.close(); }; }
-let wasAtWork = false;
+let wasAtWork = false, crewRun: { state: string; video: string } | null = null, crewWorks = false;
+const crewAtWork = () => crewRun?.state === "run";
 function busyAt() {
   const w = chat.atWork(); if (wasAtWork && !w) tellOwner(chat.restsUntil() ? "The limit is reached. Claude goes on by itself after the reset." : "Claude is done."); wasAtWork = w;
   if (settings.tell && "Notification" in window && Notification.permission === "default") void Notification.requestPermission();
   const r = chat.restsUntil(), L: Record<string, string> = {}; if (exporting) L[exporting] = "The video file is being made";
+  if (crewAtWork()) L[crewRun!.video] = "The crew is working"; if (crewWorks && !crewAtWork()) tellOwner("The crew is done."); crewWorks = crewAtWork();
   if (project && (chat.atWork() || r)) L[project] = chat.atWork() ? "Claude is working" : `Claude goes on at ${new Date(r * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`; home.atWork(L); }
 home.hooks.open = async name => { if (name !== project) { if (!await leave() || !await post("open", { name })) return; } goEdit(); };
 home.hooks.create = async (title, shape, ask) => { if (await leave() && await post("new", { title, shape })) { goEdit(); if (ask) chat.put(ask); } };
@@ -67,7 +71,7 @@ let videos: { name: string; title: string; at: number }[] = [];
 async function list() { videos = await (await fetch("/videos")).json(); const t = videos.find(v => v.name === project)?.title ?? project ?? ""; el("videos").querySelector("span")!.textContent = t; if (!document.body.classList.contains("at-home")) document.title = t ? `${t} - Video app` : "Video app"; }
 const when = (s: number) => { const d = new Date(s * 1000), n = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 864e5); return n === 0 ? `today at ${d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}` : n === 1 ? "yesterday" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
 /** another video means another conversation: nothing that still works is stopped without a word */
-const leave = async () => (!marks.waiting().some(m => m.note.trim()) || !!await question("Your notes are not sent yet", "Going to another video throws them away.", "Throw them away")) && (!project || !(chat.atWork() || chat.restsUntil()) || !!await question(chat.atWork() ? "Claude is still working" : "Claude waits for the limit", `It is at work on "${videos.find(v => v.name === project)?.title ?? "another video"}". Going to another video stops it${chat.atWork() ? " and its subagents. What they did so far stays." : " from going on by itself."}`, "Stop it and go"));
+const leave = async () => { const ok = (composer.empty() || !!await question("Your message is not sent yet", "Going to another video throws it away.", "Throw it away")) && (!project || !(chat.atWork() || crewAtWork() || chat.restsUntil()) || !!await question(chat.atWork() || crewAtWork() ? "Claude is still working" : "Claude waits for the limit", `It is at work on "${videos.find(v => v.name === project)?.title ?? "another video"}". Going to another video stops it${chat.atWork() ? " and its subagents. What they did so far stays." : " from going on by itself."}`, "Stop it and go")); if (ok && !composer.empty()) composer.clear(); return ok; };
 async function choose() {
   await list(); menu(el("videos"), 340, box => box.append(choice({ label: "+ New video...", run: async () => { const t = await question("New video", "It starts empty. Then tell Claude what to make.", "Start", "Its title"); if (t && await leave()) void post("new", { title: t }); } }), make("hr"), make("div", "caption", "Your videos"), ...videos.map(v => choice({ label: v.title, about: `Changed ${when(v.at)}`, on: v.name === project, run: async () => { if (v.name !== project && await leave()) void post("open", { name: v.name }); } }))));
 }
@@ -91,12 +95,12 @@ function makeFile() {
 }
 function connect() {
   const e = new EventSource("/events");
-  e.onmessage = m => { const o = JSON.parse(m.data); if (o.type === "state") state(o); else if (o.type === "chat") { chat.entry(o.entry); if (o.entry.kind === "ask" && !o.entry.done) tellOwner("Claude has a question for you."); } else if (o.type === "chat_all") chat.all(o); else if (o.type === "folder") chat.folders(o); else if (o.type === "choice") chat.took(o); else if (o.type === "claude") chat.know(o); else if (o.type === "live") chat.live(o.text); else if (o.type === "busy") { chat.setBusy(o.busy); busyAt(); } else if (o.type === "behind") { chat.waits(o); busyAt(); } else if (o.type === "resume") { chat.waitsFor(o.at); busyAt(); } else if (o.type === "making") making(o); else if (o.type === "settings") { settings = o.settings; home.settings(o.settings); busyAt(); } };
+  e.onmessage = m => { const o = JSON.parse(m.data); if (o.type === "state") state(o); else if (o.type === "chat") { chat.entry(o.entry); if (o.entry.kind === "ask" && !o.entry.done) tellOwner("Claude has a question for you."); } else if (o.type === "chat_all") chat.all(o); else if (o.type === "folder") chat.folders(o); else if (o.type === "choice") chat.took(o); else if (o.type === "claude") chat.know(o); else if (o.type === "live") chat.live(o.text); else if (o.type === "busy") { chat.setBusy(o.busy); busyAt(); } else if (o.type === "behind") { chat.waits(o); busyAt(); } else if (o.type === "resume") { chat.waitsFor(o.at); busyAt(); } else if (o.type === "making") making(o); else if (o.type === "crew") { crewRun = o.run; crew.live(o.run); busyAt(); } else if (o.type === "settings") { settings = o.settings; home.settings(o.settings); busyAt(); } };
   e.onerror = () => { el("status").textContent = "The app's engine does not answer. Close this window and open the app again."; el("status").classList.add("bad"); };
 }
 
 const go = () => { if (player.plan) player.play(!player.now().playing); };
-strip.start(el<HTMLCanvasElement>("strip")); marks.start(); chat.start(post, context, marks.waiting, marks.clear, note); home.start(post, note); marks.onMarks(chat.changed); player.onChange(label); if (sessionStorage.getItem("view") === "edit") home.hide(); else home.show(); connect();
+strip.start(el<HTMLCanvasElement>("strip")); marks.start(); chat.start(post, context, marks.choices, note); home.start(post, note); crew.start(post, note, s => player.jump(s)); crew.hooks.ask = t => { if (!project) { note("Open a video first, then ask Claude for it."); return; } goEdit(); chat.put(t); }; marks.onPoint(composer.point); player.onChange(label); if (sessionStorage.getItem("view") === "edit") home.hide(); else home.show(); connect();
 { const v = el("loud").querySelector("input")!, kept = localStorage.getItem("loud"); v.value = kept ?? "100"; player.loud(Number(v.value) / 100); v.oninput = () => { player.loud(Number(v.value) / 100); localStorage.setItem("loud", v.value); }; v.onchange = () => v.blur(); }
 el("noting").onclick = () => { if (isFull()) setFull(false); marks.noteHere(); }; { const g = el("guide"), set = () => g.classList.toggle("on", marks.guided()); g.onclick = () => { marks.setGuide(!marks.guided()); set(); }; set(); }
 el("snap").onclick = async () => { const a = await post("picture", { at: player.now().at }); if (a?.ok) note(`Saved as a picture: ${a.name}`, ["Show the folder", () => void post("reveal", { out: true })]); };
@@ -117,8 +121,8 @@ function setFull(on: boolean) { if (on === isFull() || (on && !player.plan)) ret
   if (on) document.documentElement.requestFullscreen().catch(() => { /* then it fills the window */ }); else if (document.fullscreenElement) void document.exitFullscreen(); }
 el("full").onclick = () => setFull(!isFull()); addEventListener("pointermove", wake); el("play").addEventListener("click", wake); document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) setFull(false); });
 addEventListener("keydown", e => {
-  const t = e.target as HTMLElement; if (document.body.classList.contains("at-home") || !player.plan || ["TEXTAREA", "INPUT"].includes(t.tagName) || t.closest(".menu, dialog")) return; const k = e.key.toLowerCase(), c = e.ctrlKey || e.metaKey, by = (d: number) => () => player.jump(player.now().at + d * (e.shiftKey ? 1.01 / player.plan.fps : 1));
-  const f = c && k === "z" ? () => void back(e.shiftKey ? "redo" : "undo") : c && k === "y" ? () => void back("redo") : c ? null : k === " " ? go : k === "n" ? () => el("noting").click() : k === "f" ? () => setFull(!isFull()) : k === "escape" && isFull() ? () => setFull(false) : k === "arrowleft" ? by(-1) : k === "arrowright" ? by(1) : k === "escape" ? marks.clearPlain : null;
+  const t = e.target as HTMLElement; if (document.body.classList.contains("at-home") || !player.plan || ["TEXTAREA", "INPUT"].includes(t.tagName) || t.isContentEditable || t.closest(".menu, dialog")) return; const k = e.key.toLowerCase(), c = e.ctrlKey || e.metaKey, by = (d: number) => () => player.jump(player.now().at + d * (e.shiftKey ? 1.01 / player.plan.fps : 1));
+  const f = c && k === "z" ? () => void back(e.shiftKey ? "redo" : "undo") : c && k === "y" ? () => void back("redo") : c ? null : k === " " ? go : k === "n" ? () => el("noting").click() : k === "f" ? () => setFull(!isFull()) : k === "escape" && isFull() ? () => setFull(false) : k === "arrowleft" ? by(-1) : k === "arrowright" ? by(1) : null;
   if (f) { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); f(); }
 });
-Object.assign(window, { app: { context, state: () => last, marks: marks.waiting } });
+Object.assign(window, { app: { context, state: () => last, message: composer.read } });

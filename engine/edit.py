@@ -77,8 +77,9 @@ class Edit(Changes):
         self.m["resources"][id] = {**self.m["resources"][id], "marks": marks, "moments": rows}; self.did.append(f"{id}: {len(rows)} moments to search with find, {len(marks)} meetings")
     def measured(self, path, type, text):
         """a file that did not change is never measured twice"""
-        s = os.stat(path); key = hashlib.sha1(line([os.path.abspath(path), s.st_size, s.st_mtime, type, text]).encode()).hexdigest()[:16]; kept = os.path.join(self.dir, "cache", "measured", key + ".json")
-        if os.path.exists(kept): return check.read(kept)
+        s = os.stat(path); key = hashlib.sha1(line([os.path.abspath(path), s.st_size, s.st_mtime, type, text]).encode()).hexdigest()[:16]; before, kept = (os.path.join(d, "cache", "measured", key + ".json") for d in (self.dir, os.path.dirname(HERE)))      # kept for all videos of the app
+        for k in (kept, before):
+            if os.path.exists(k): return check.read(k)
         try: out = measure.facts(path, type, text)
         except (measure.subprocess.CalledProcessError, OSError, StopIteration) as e: raise Refused(f"this file cannot be read as {type}: {path} ({e.__class__.__name__})")
         os.makedirs(os.path.dirname(kept), exist_ok=True); save(kept, line(out)); return out
