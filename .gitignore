@@ -3,3 +3,4 @@ example/
 cache/
 __pycache__/
 projects/
+logs/

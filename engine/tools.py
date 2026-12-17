@@ -12,7 +12,7 @@ TOOLS = [
      "inputSchema": {"type": "object", "required": ["at"], "properties": {"at": {"type": "array", "minItems": 1, "maxItems": 12, "items": {"type": "number"}}, "in": {"type": "string"}}}},
     {"name": "videos", "description": "The videos in the app. Nothing given: the list. open: shows that one in the app. new: starts an empty video with this title and shows it (upright 1080x1920, the game in the zone 'band' in the middle, a blurred copy around it).",
      "inputSchema": {"type": "object", "properties": {"open": {"type": "string"}, "new": {"type": "string"}}}},
-    {"name": "export", "description": "Make the finished video file (takes minutes; only when the owner asks for it). Called again while it runs, it says how far it is.", "inputSchema": {"type": "object", "properties": {}}},
+    {"name": "export", "description": "Make the finished video file (takes minutes; only when the owner asks for it). Called again while it runs, it says how far it is. It goes into the folder the owner chose in the app, under the video's title; folder and name only if the owner asks for another place or name.", "inputSchema": {"type": "object", "properties": {"folder": {"type": "string"}, "name": {"type": "string"}}}},
 ]
 
 def app(name, args):

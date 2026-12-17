@@ -2,6 +2,7 @@
 # their files), passes on what they write, and turns what comes back into short lines for the panel.
 # Claude Code asks before it does something new: the question becomes a card in the panel, and only the owner answers it.
 import os, io, sys, json, base64, shutil, threading, subprocess, time, uuid
+import diary, memory
 from PIL import Image, ImageOps
 from claude_info import LEVELS, environment
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE)
@@ -12,6 +13,7 @@ ABOUT = """You are in the chat panel of the owner's own video app. Left of this 
 - The owner points instead of naming things. Each message begins with a line [app: ...] that the app adds: the video that is open and the moment where the preview stands (the shot, the word being said, the sounds). If they marked something in the picture, each mark follows: the marked piece, the whole frame with the mark in yellow, the moment, and the exact names of the things inside. "This", "here", "that" mean the marks first, else the moment. Never ask which one they mean if the marks say it.
 - Files they add to a message come as [file n: ...] with the place where the file lies. Pictures are shown to you as well; read any other file there if you need what is in it. To use one in the video, bring it in from that place.
 - Subagents: when the owner asks for them, or a skill says so, use them. The owner sees each one in the panel while it works, under the description you give it, so make that short and clear ("Watch part 3"). Start those that can work at the same time in one message. Then say in one sentence who does what; while they work, do not comment on each one that finishes.
+- The owner's plan has a limit, and everything you read or write counts, pictures most (one large picture is about 5,000 tokens). So: read only the part of a file you need, put several moments in one `look`, make contact sheets no wider than 1400 px, put changes that belong together in one `edit`, and do not look again at what did not change.
 - The panel is narrow and the owner is not a programmer: answer in a few short plain sentences, no tables, no code, no file paths unless they ask. After a change, say what changed and at which second."""
 FIRST = "D:/Claude/Among us (2)"                                            # where Claude works until the owner chooses another folder: their games, their rules and their skills
 MODES = ("default", "acceptEdits", "auto")
@@ -53,9 +55,9 @@ def in_words(name, a):
 
 class Chat:
     MOST, STEPS = 400, 80                                                   # lines kept in the panel, and steps of one subagent
-    def __init__(self, folder, work, extra, tell, address, key, info, before=None):
-        """folder: where this video's conversation is kept. work: the folder Claude works in. extra: more folders it may read. info: the models. before: the conversation that was open, whose model a new one takes over"""
-        self.folder, self.work, self.extra, self.tell, self.address, self.key = folder, work, extra, tell, address, key; self.guard = threading.RLock(); self.proc = None; self.busy = False; self.live = ""; self.asks = {}; self.waiting = {}; self.helpers = {}; self.behind = []; self.last_error = ""; self.info = info
+    def __init__(self, folder, work, extra, tell, address, key, info, before=None, settings=None):
+        """folder: where this video's conversation is kept. work: the folder Claude works in. extra: more folders it may read. info: the models. before: the conversation that was open, whose model a new one takes over. settings(): what the owner chose for the whole app"""
+        self.folder, self.work, self.extra, self.tell, self.address, self.key = folder, work, extra, tell, address, key; self.guard = threading.RLock(); self.proc = None; self.busy = False; self.live = ""; self.asks = {}; self.waiting = {}; self.helpers = {}; self.behind = []; self.last_error = ""; self.info = info; self.settings = settings or (lambda: {}); self.clock = None; self.begun = None; self.counts = {}; self.meter = {}; self.full = 0; self.resume = 0; self.refused = False
         d = self.read(); new = "model" not in d and before; self.model = before.model if new else str(d.get("model") or ""); self.effort = before.effort if new else d.get("effort") if d.get("effort") in LEVELS else ""; self.mode = d["mode"] if d.get("mode") in MODES else "default"; self.take(d["talks"])
     def file(self): return os.path.join(self.folder, "chat.json")
     def read(self):
@@ -66,28 +68,31 @@ class Chat:
         return d
     def take(self, talks):
         """goes on with the conversation that belongs to the folder"""
-        self.talks = talks; t = talks.get(same(self.work), {}); self.session, self.fork = t.get("session"), bool(t.get("fork")); self.context = t.get("context"); self.log = [x for x in t.get("log") or [] if x["kind"] != "ask" or x.get("done")]
+        self.talks = talks; t = talks.get(same(self.work), {}); self.session, self.fork = t.get("session"), bool(t.get("fork")); self.context = t.get("context"); self.last, self.warm = t.get("last") or 0, t.get("warm") or ""; self.log = [x for x in t.get("log") or [] if x["kind"] != "ask" or x.get("done")]
         for e in self.log:
             if e.get("helper", {}).get("state") == "run": e["helper"].update(state="stopped", now="")      # the program ended while it worked
+        self.wait_until(t.get("resume") or 0, False)
     def move(self, work):
         """another folder to work in: the conversation of this one is kept, and comes back with the folder"""
         self.close(); self.keep(); self.work = work; self.take(self.talks); self.tell({"type": "chat_all", **self.state()})
     def elsewhere(self): return [t["work"] for k, t in self.talks.items() if k != same(self.work) and t.get("log")]
     def keep(self):
         os.makedirs(self.folder, exist_ok=True)
-        with open(self.file() + ".new", "w", encoding="utf-8") as f: self.talks[same(self.work)] = {"work": self.work, "session": self.session, "fork": self.fork, "context": self.context, "log": self.log[-self.MOST:]}; json.dump({"model": self.model, "effort": self.effort, "mode": self.mode, "talks": self.talks}, f, ensure_ascii=False)
+        with open(self.file() + ".new", "w", encoding="utf-8") as f: self.talks[same(self.work)] = {"work": self.work, "session": self.session, "fork": self.fork, "context": self.context, "last": self.last, "warm": self.warm, "resume": self.resume, "log": self.log[-self.MOST:]}; json.dump({"model": self.model, "effort": self.effort, "mode": self.mode, "talks": self.talks}, f, ensure_ascii=False)
         os.replace(self.file() + ".new", self.file())
     def go_along(self, folder):
         """Claude opened another video: the conversation goes on there. If the owner comes back to this one, it goes its own way from here"""
         self.fork, f = True, self.fork; self.keep(); pics = os.path.join(self.folder, "marks")
         if os.path.isdir(pics) and os.path.abspath(folder) != os.path.abspath(self.folder): shutil.copytree(pics, os.path.join(folder, "marks"), dirs_exist_ok=True)
         self.fork, self.folder = f, folder; self.talks = self.read()["talks"]; self.keep()
-    def state(self): return {"log": self.log[-self.MOST:], "busy": self.busy, **self.waits(), "live": self.live, **self.choice()}
+    def state(self): return {"log": self.log[-self.MOST:], "busy": self.busy, **self.waits(), "live": self.live, "resume": self.resume, **self.choice()}
     def choice(self): return {"model": self.model, "effort": self.effort, "mode": self.mode, "context": self.context}
     def say(self, kind, text, **more):
         """a new line in the panel"""
-        with self.guard: e = {"id": uuid.uuid4().hex[:10], "kind": kind, "text": text, **more}; self.log.append(e); self.keep()
+        with self.guard: e = {"id": uuid.uuid4().hex[:10], "kind": kind, "text": text, "at": round(time.time()), **more}; self.log.append(e); self.keep()
+        if kind in ("error", "note"): self.diary(kind, text=text)
         self.tell({"type": "chat", "entry": e}); return e
+    def diary(self, kind, **more): diary.note(kind, video=os.path.basename(self.folder), session=self.session, **more)
     def again(self, e): self.keep(); self.tell({"type": "chat", "entry": e})
     def set_busy(self, b):
         if b != self.busy: self.busy = b; self.tell({"type": "busy", "busy": b})
@@ -155,7 +160,7 @@ class Chat:
         if level: cmd += ["--effort", level]
         if self.session: cmd += ["--resume", self.session, *(["--fork-session"] if self.fork else [])]
         env = environment(); env["MCP_TOOL_TIMEOUT"] = "7200000"      # bringing in forty voice takes takes minutes
-        self.waiting.clear(); self.proc = subprocess.Popen(cmd, cwd=self.work, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", bufsize=1, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        self.meter = {}; self.diary("claude starts", model=self.model or self.info.d["usual"]["model"], effort=level, mode=self.mode, folder=self.work, goes_on=bool(self.session)); self.waiting.clear(); self.proc = subprocess.Popen(cmd, cwd=self.work, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", bufsize=1, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         threading.Thread(target=self.listen, args=(self.proc,), daemon=True).start(); threading.Thread(target=self.errors, args=(self.proc,), daemon=True).start()
     def errors(self, proc):
         for l in proc.stderr:
@@ -168,7 +173,7 @@ class Chat:
         i = uuid.uuid4().hex; self.waiting[i] = then; self.send({"type": "control_request", "request_id": i, "request": {"subtype": what, **more}})
     def ask(self, text, context, marks=(), files=()):
         """the owner wrote something. marks: what they pointed at in the picture. files: what they added"""
-        content, shown = [{"type": "text", "text": context}], []
+        self.wait_until(0); content, shown = [{"type": "text", "text": context}], []
         for n, f in enumerate(files, 1):
             content.append({"type": "text", "text": f"[file {n}: {f['name']}, a {f['kind']}, {size(f['size'])}. It lies at {f['path']}]"})
             if f["kind"] == "picture": content.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(picture(f["path"])).decode()}})
@@ -181,11 +186,40 @@ class Chat:
                 if k == "crop":
                     name = uuid.uuid4().hex[:12] + ".jpg"; os.makedirs(os.path.join(self.folder, "marks"), exist_ok=True); shown.append({"file": name, "title": str(m["title"])[:200]})
                     with open(os.path.join(self.folder, "marks", name), "wb") as f: f.write(b)
-        self.say("you", text, **({"marks": shown} if shown else {}), **({"files": [{k: f.get(k) for k in ("name", "kind", "size", "path", "thumb")} for f in files]} if files else {})); self.set_busy(True)
+        self.say("you", text, **({"marks": shown} if shown else {}), **({"files": [{k: f.get(k) for k in ("name", "kind", "size", "path", "thumb")} for f in files]} if files else {}))
+        self.diary("owner", text=text, context=context, marks=[str(m["about"])[:4000] for m in marks], files=[f["path"] for f in files]); self.hand_over(content + ([{"type": "text", "text": text}] if text else []))
+    def hand_over(self, content):
+        if not (self.at_work() and self.begun): self.begun, self.counts = {"limits": self.info.now(), "at": time.time()}, {}
+        self.set_busy(True)
         try:
+            notes = self.lighter()
             if not self.alive(): self.start()
-            self.send({"type": "user", "message": {"role": "user", "content": content + ([{"type": "text", "text": text}] if text else [])}})
+            self.send({"type": "user", "message": {"role": "user", "content": notes + content}})
         except (OSError, RuntimeError) as e: self.say("error", f"Claude Code could not be started: {e}"); self.set_busy(False)
+    # ---------- saving usage ----------
+    def lighter(self):
+        """a long conversation that Claude would have to take in again completely starts afresh from short notes. Gives these notes, or nothing"""
+        path = memory.place(self.work, self.session) if self.session and self.settings().get("small", True) and not self.behind else None
+        if not path: return []
+        used, at, model = memory.state(path); now = (self.info.model(self.model or self.info.d["usual"]["model"]) or {}).get("id", ""); rested = time.time() - at > memory.RESTS
+        if used < memory.LONG or not (rested or (now and model and now != model)): return []
+        try: text = memory.notes(path, in_words)
+        except Exception as e: print("notes:", repr(e), flush=True); return []
+        if self.alive(): p, self.proc = self.proc, None; p.kill()
+        self.diary("light memory", tokens=used, notes=len(text) // 4, why="rested" if rested else "another model", before=self.session); self.session, self.fork, self.context = None, False, None; self.keep(); self.told()
+        self.say("note", f"To save your usage, Claude goes on from short notes of this chat (about {max(1, round(len(text) / 4000))},000 tokens instead of {used // 1000},000): " + ("it had rested for more than an hour, so everything would have been read again." if rested else "another model would have had to read everything again.")); return [{"type": "text", "text": text}]
+    # ---------- the limit of the plan ----------
+    def wait_until(self, at, late=True):
+        """goes on by itself when the limit has reset. 0: no longer. late: also if that moment has passed (else the panel offers a button)"""
+        if self.clock: self.clock.cancel(); self.clock = None
+        was, self.resume = self.resume, at
+        if at and time.time() - at > 12 * 3600: self.resume = 0              # long ago: the owner will say what they want
+        if self.resume and (late or at > time.time()) and self.settings().get("resume", True): self.clock = threading.Timer(max(5, at - time.time()), self.go_on); self.clock.daemon = True; self.clock.start()
+        if was != self.resume: self.keep(); self.tell({"type": "resume", "at": self.resume})
+    def go_on(self):
+        if self.busy or not self.resume: return
+        self.wait_until(0); self.say("note", "The limit has reset, so Claude goes on where it stopped."); self.hand_over([{"type": "text", "text": "[app: you were stopped in the middle of your work by the limit of the owner's plan. It has reset now. The owner did not write this and may be away.] Go on exactly where you stopped, with what the owner asked for and approved before; nothing more. If something needs their yes, finish the rest and then ask."}])
+    def waits_for_limit(self): return bool(self.resume and self.clock)
     def stop(self):
         """stops what Claude is doing; the conversation goes on"""
         for i in [i for i, q in self.asks.items() if not q["by"]]: self.answer(i, False)      # subagents go on: they are stopped one by one, or all, in their own list
@@ -198,8 +232,32 @@ class Chat:
             if not ok: return
             self.context = {"used": d.get("totalTokens", 0), "max": d.get("rawMaxTokens") or d.get("maxTokens") or 0, "parts": [{"name": PARTS.get(c.get("id"), c.get("name", "")), "tokens": c.get("tokens", 0), "free": c.get("kind") == "buffer"} for c in d.get("categories") or [] if c.get("kind") in ("used", "buffer") and c.get("tokens")]}
             self.keep(); self.told()
-        self.control("get_context_usage", full); self.control("get_usage", lambda ok, d: ok and (self.info.usage(d), self.info.keep()))
+        self.control("get_context_usage", full); self.control("get_usage", lambda ok, d: ok and (self.info.usage(d), self.info.keep(), self.cost()))
+    def cost(self):
+        """how much of the 5-hour limit the last answer took: written under it"""
+        b, self.begun = self.begun, None; now = self.info.now()
+        if self.at_work(): self.begun = b; return                            # subagents go on: count it all together
+        if not b or b["limits"] is None or now is None: return
+        e = next((x for x in reversed(self.log) if x["kind"] == "claude"), None); k = self.counts
+        self.diary("cost", before=b["limits"], after=now, seconds=round(time.time() - b["at"]), tokens=k)
+        if e and now >= b["limits"] and e["at"] >= b["at"] - 1: e["cost"] = {"from": b["limits"], "to": now, **{n: k.get(n, 0) for n in ("new", "read", "out")}}; self.again(e)
+    def write_down(self, o, t, helper):
+        """for the diary, and counts what was used"""
+        m = o.get("message") if isinstance(o.get("message"), dict) else {}; by = {"subagent": helper} if helper else {}
+        if t == "assistant":
+            if not helper: self.refused = m.get("model") == "<synthetic>"
+            u = m.get("usage") or {}; new, read = u.get("cache_creation_input_tokens") or 0, u.get("cache_read_input_tokens") or 0
+            if not helper and m.get("model") != "<synthetic>": self.last, self.warm = time.time(), m.get("model") or ""
+            self.diary("claude", id=m.get("id"), model=m.get("model"), says=[c for c in m.get("content") or [] if c.get("type") in ("text", "tool_use")], tokens={"new": new, "read": read, "out": u.get("output_tokens")}, **by)
+        elif t == "user" and isinstance(m.get("content"), list): self.diary("result", results=diary.tidy([c for c in m["content"] if c.get("type") == "tool_result"], 6000), **by)
+        elif t == "result":
+            total = {n: sum(x.get(a, 0) + x.get(b, 0) for x in (o.get("modelUsage") or {}).values()) for n, a, b in (("new", "cacheCreationInputTokens", "inputTokens"), ("read", "cacheReadInputTokens", ""), ("out", "outputTokens", ""))}      # of everybody, since the program started
+            for n in total: self.counts[n] = self.counts.get(n, 0) + max(0, total[n] - self.meter.get(n, 0))
+            self.meter = total; self.diary("done", models=o.get("modelUsage"), ok=not o.get("is_error"), how=o.get("subtype"), seconds=round((o.get("duration_ms") or 0) / 1000), text=o.get("result") if o.get("is_error") else None)
+        elif t == "rate_limit_event": self.diary("limit", **o.get("rate_limit_info", {}))
+        elif t == "system" and o.get("subtype") in ("init", "compact_boundary", "task_started", "task_notification"): self.diary(o["subtype"], **{k: o[k] for k in ("model", "compact_metadata", "description", "status", "summary") if k in o})
     def close(self):
+        if self.clock: self.clock.cancel(); self.clock = None
         if self.alive() and self.at_work():                                  # what it started must not go on without it
             try: self.stop_helper(); self.stop(); time.sleep(0.5)
             except OSError: pass
@@ -219,7 +277,7 @@ class Chat:
         if model is not None and self.info.model(model): self.model = model
         if effort in LEVELS: self.effort = effort
         if mode in MODES: self.mode = mode
-        self.keep(); self.told()
+        self.keep(); self.told(); self.diary("choice", model=self.model, effort=self.effort, mode=self.mode)
         if not self.alive():
             if model is not None and self.context: self.context = {**self.context, "max": 0}; self.keep(); self.told()      # another model can hold more or less: known after the next message
             return
@@ -228,7 +286,7 @@ class Chat:
         level = self.info.level(self.model, self.effort)
         if level and (effort or model is not None): self.control("apply_flag_settings", sorry("effort"), settings={"effortLevel": level})
         if mode in MODES: self.control("set_permission_mode", sorry("way of asking"), mode=self.mode)
-    def fresh(self): self.close(); self.session, self.log, self.fork, self.context = None, [], False, None; self.keep(); self.tell({"type": "chat_all", **self.state()})
+    def fresh(self): self.diary("new chat"); self.close(); self.wait_until(0); self.last, self.warm, self.session, self.log, self.fork, self.context = 0, "", None, [], False, None; self.keep(); self.tell({"type": "chat_all", **self.state()})
 
     # ---------- its questions ----------
     def answer(self, i, yes, always=False, answers=None):
@@ -239,7 +297,7 @@ class Chat:
             if always and q["rules"]: r["updatedPermissions"] = q["rules"]
         else: r = {"behavior": "deny", "message": "The owner said no to this step. Do not try it another way; ask them what they want instead.", "interrupt": False}
         self.send({"type": "control_response", "response": {"subtype": "success", "request_id": i, "response": r}})
-        e = q["entry"]; e["done"] = ("; ".join(answers.values()) if answers else "Allowed, also from now on" if always else "Allowed") if yes else "Not allowed"; self.again(e)
+        e = q["entry"]; e["done"] = ("; ".join(map(str, answers.values())) if answers else "Allowed, also from now on" if always else "Allowed") if yes else "Not allowed"; self.again(e); self.diary("answer", question=e["text"], answer=e["done"])
         if yes and always and q["rules"]:
             if any(s["type"] == "setMode" for s in q["rules"]): self.mode = "acceptEdits"; self.keep(); self.told()
             for k in [k for k, x in self.asks.items() if x["rules"] == q["rules"]]: self.answer(k, True)      # the same question from other subagents is answered with it
@@ -253,7 +311,7 @@ class Chat:
         if by: by["helper"]["now"] = "Waits for your answer"; self.moved(by)
         if name == "AskUserQuestion": e = self.say("ask", "", ask=i, questions=a.get("questions", []))
         else: e = self.say("ask", in_words(name, a) or name, ask=i, detail=str(a.get("command") or a.get("url") or a.get("file_path") or short(json.dumps(a, ensure_ascii=False), 600))[:1500], always=bool(rules), **({"by": by["helper"]["name"]} if by else {}))
-        self.asks[i] = {"input": a, "rules": rules, "entry": e, "by": by}
+        self.asks[i] = {"input": a, "rules": rules, "entry": e, "by": by}; self.diary("claude asks", tool=name, input=a)
 
     # ---------- what it says ----------
     def listen(self, proc):
@@ -267,7 +325,7 @@ class Chat:
             self.proc = None; self.over()
             if self.busy or code: self.say("error", f"Claude Code stopped. {self.last_error}".strip()); self.set_busy(False)
     def heard(self, o, tools):
-        t, helper = o.get("type"), o.get("parent_tool_use_id")
+        t, helper = o.get("type"), o.get("parent_tool_use_id"); self.write_down(o, t, helper)
         if t == "system" and o.get("subtype") == "init" and o.get("session_id") != self.session: self.session, self.fork = o["session_id"], False; self.keep()
         elif t == "stream_event" and not helper:
             e = o["event"]; d = e.get("delta", {})
@@ -283,7 +341,7 @@ class Chat:
             u = o["message"].get("usage") or {}; n = sum(u.get(k) or 0 for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens", "output_tokens"))
             if n and not helper and self.context and self.context["max"] and n > self.context["used"]: self.context = {**self.context, "used": n}; self.told()      # grows while it works; the exact parts come at the end
             for c in o["message"].get("content", []):
-                if c["type"] == "text" and not helper and c["text"].strip(): self.live = ""; self.say("claude", c["text"])
+                if c["type"] == "text" and not helper and c["text"].strip() and not (self.refused and self.full): self.live = ""; self.say("claude", c["text"])
                 elif c["type"] == "tool_use":
                     words = in_words(c["name"], c.get("input", {}))
                     if helper: continue
@@ -306,10 +364,16 @@ class Chat:
         elif t == "control_cancel_request":
             q = self.asks.pop(o.get("request_id"), None)
             if q: q["entry"]["done"] = "No longer needed"; self.again(q["entry"])
-        elif t == "rate_limit_event" and o["rate_limit_info"].get("status") == "rejected": self.say("error", "Your Claude plan's limit is reached. It opens again at " + time.strftime("%H:%M on %d %b", time.localtime(o["rate_limit_info"].get("resetsAt", 0))) + ".")
+        elif t == "rate_limit_event":
+            self.info.live(o["rate_limit_info"].get("unifiedWindows"))
+            if o["rate_limit_info"].get("status") == "rejected": self.full = o["rate_limit_info"].get("resetsAt") or 0
         elif t == "result":
             self.live = ""
-            if o.get("is_error") and o.get("subtype") != "error_during_execution": self.say("error", short(o.get("result") or o.get("subtype"), 400))
+            if self.full and not (o.get("is_error") or self.refused): self.full = 0       # it went on all the same
+            if self.full:
+                at, self.full, when = self.full, 0, lambda x: time.strftime("%H:%M" if x - time.time() < 20 * 3600 else "%H:%M on %d %b", time.localtime(x)); soon = at - time.time() < 6 * 3600 and self.settings().get("resume", True)
+                self.say("error", f"Your Claude plan's limit is reached. It resets at {when(at)}." + (f" Claude goes on by itself at {when(at + 75)}; leave the app open." if soon else " Write \"continue\" then, and Claude goes on.")); self.wait_until(at + 75 if soon else 0)
+            elif o.get("is_error") and o.get("subtype") != "error_during_execution": self.say("error", short(o.get("result") or o.get("subtype"), 400))
             for e in tools.values(): e.pop("running", None)
             self.set_busy(False); self.tell({"type": "chat_all", **self.state()})
             try: self.refresh()

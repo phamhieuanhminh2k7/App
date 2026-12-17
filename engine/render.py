@@ -24,7 +24,7 @@ def start(path): global _dr; _dr = Drawer(path)
 def some(ns): return b"".join(_dr.frame(n / _dr.fps).tobytes() for n in ns)
 
 def look(dr, times, dest):
-    dr.media.fetch(dr.needs(times)); cols = min(6, len(times)); w = 360; h = round(w * dr.H / dr.W); sheet = Image.new("RGB", (cols * w, -(-len(times) // cols) * h))
+    dr.media.fetch(dr.needs(times)); cols = min(6 if dr.H > dr.W else 3, len(times)); w = round((360 if len(times) < 5 else 270) * max(1, dr.W / dr.H)); h = round(w * dr.H / dr.W); sheet = Image.new("RGB", (cols * w, -(-len(times) // cols) * h))
     for n, t in enumerate(times):
         im = dr.frame(t).resize((w, h), Image.LANCZOS); ImageDraw.Draw(im).text((8, 6), f"{t:.2f}", font=font("Arial Bold", 24), fill=(255, 255, 0), stroke_width=3, stroke_fill=(0, 0, 0)); sheet.paste(im, (n % cols * w, n // cols * h))
     sheet.save(dest, quality=88); return dest

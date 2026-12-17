@@ -33,6 +33,6 @@ export function question(title: string, about: string, yes: string, field?: stri
   return new Promise(done => {
     const d = document.createElement("dialog"), f = document.createElement("form"), input = document.createElement("input"), row = make("div", "row"), no = make("button", "", "Cancel") as HTMLButtonElement, ok = make("button", "main", yes) as HTMLButtonElement; let answer: string | null = null;
     no.type = "button"; f.append(make("h2", "", title)); if (about) f.append(make("p", "", about)); if (field !== undefined) { input.placeholder = field; input.maxLength = 80; f.append(input); } row.append(no, ok); f.append(row); d.append(f); document.body.append(d);
-    f.onsubmit = e => { e.preventDefault(); answer = field === undefined ? "yes" : input.value.trim() || null; if (answer) d.close(); }; no.onclick = () => d.close(); d.onclose = () => { d.remove(); done(answer); }; d.showModal(); (field !== undefined ? input : ok).focus();
+    f.onsubmit = e => { e.preventDefault(); answer = field === undefined ? "yes" : input.value.trim() || null; if (answer) end(); }; const end = () => { d.close(); d.remove(); done(answer); }; no.onclick = () => end(); d.oncancel = e => { e.preventDefault(); end(); }; d.showModal(); (field !== undefined ? input : ok).focus();
   });
 }

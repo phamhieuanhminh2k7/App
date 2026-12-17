@@ -3,21 +3,26 @@
 <meta charset="utf-8">
 <title>Video app</title>
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/home.css">
+<script>{ let k = {}; try { k = JSON.parse(localStorage.getItem("look") || "{}"); } catch {} const d = document.documentElement; d.dataset.theme = k.theme === "system" ? matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark" : k.theme || "dark"; d.dataset.accent = k.accent || "clay"; d.dataset.text = k.text || "normal"; }</script>
+<body class="at-home">
+<div id="home"></div>
 <main>
   <header>
+    <button id="back" class="quiet" title="All your videos, and the settings"><svg viewBox="0 0 16 16"><path d="M2.5 7.5 8 2.8l5.5 4.7M4 6.5v6.7h8V6.5"/></svg>Home</button>
     <button id="videos" class="pick" aria-haspopup="true" title="Choose another video, or start a new one"><span>Opening...</span></button>
     <span id="status"></span>
-    <button id="export" title="Makes the finished video.mp4; takes a few minutes"><i></i><span>Make the video file</span></button>
+    <button id="export" aria-haspopup="true" title="Makes the finished video file; you choose where it goes"><i></i><span>Make the video file</span></button>
   </header>
   <section id="stage">
     <canvas id="picture"></canvas><div id="over"></div>
-    <div id="cover">Opening the video...</div><div id="empty" hidden><b>This video is still empty</b>Tell Claude on the right what to make.</div><div id="note" role="status" hidden></div>
+    <div id="cover">Opening the video...</div><div id="empty" hidden><b>This video is still empty</b>Tell Claude on the right what to make.</div><div id="note" role="status" hidden><span></span><div class="row"></div></div>
   </section>
   <p id="spoken" title="What is being said at this moment"></p>
   <nav>
     <div><button id="undo" class="quiet" title="Undo the last change (Ctrl+Z)"><svg viewBox="0 0 16 16"><path d="M6 3 2.5 6.5 6 10M3 6.5h6.4a3.5 3.5 0 0 1 0 7H6.5"/></svg>Undo</button><button id="redo" class="quiet" title="Do it again (Ctrl+Y)" aria-label="Redo"><svg viewBox="0 0 16 16"><path d="m10 3 3.5 3.5L10 10M13 6.5H6.6a3.5 3.5 0 0 0 0 7h2.9"/></svg></button></div>
     <div><button id="play" title="Play or pause (Space)" aria-label="Play or pause"><svg viewBox="0 0 16 16"><path class="go" d="M4.5 2.5v11l9-5.5z"/><path class="halt" d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg></button></div>
-    <div><span id="time"></span></div>
+    <div><span id="time"></span><button id="full" class="quiet" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 16 16"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button></div>
   </nav>
   <canvas id="strip" title="Drag to any moment. Arrow keys: one second; with Shift: one picture"></canvas>
   <div id="here"><span>In the picture now</span><div id="things"></div></div>
@@ -40,6 +45,7 @@
   </div>
   <footer>
     <button id="down" title="Go to the newest message" aria-label="Go to the newest message" hidden><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button>
+    <div id="resume" hidden></div>
     <button id="team" hidden title="Show the subagents"></button>
     <div id="composer">
       <div id="marks" hidden></div><div id="files" hidden></div>

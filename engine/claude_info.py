@@ -1,6 +1,6 @@
 # What Claude Code says about itself: the models it offers, the usual one, and how much of the plan is used.
 # Asked from Claude Code, never written down here, so a new model is in the menu by itself. No message goes to a model for it.
-import os, json, time, threading, subprocess, uuid
+import os, json, time, datetime, threading, subprocess, uuid
 LEVELS = ("low", "medium", "high", "xhigh", "max")
 START = [{"value": v, "id": v, "name": v.capitalize(), "about": "", "more": False, "levels": list(LEVELS)} for v in ("opus", "fable", "sonnet", "haiku")]      # only until Claude Code answered for the first time
 
@@ -11,7 +11,7 @@ def environment():
 class Info:
     def __init__(self, file, program, work, tell):
         """work(): the folder to ask in"""
-        self.file, self.program, self.work, self.tell = file, program, work, tell; self.guard = threading.Lock(); self.asking = False
+        self.file, self.program, self.work, self.tell = file, program, work, tell; self.guard = threading.Lock(); self.asking = False; self.tried = 0
         try: self.d = json.load(open(file, encoding="utf-8"))
         except (OSError, ValueError): self.d = {}
         self.d = {"models": START, "usual": {"model": "", "effort": ""}, "limits": [], "at": 0, **self.d}
@@ -22,7 +22,9 @@ class Info:
             with open(self.file + ".new", "w", encoding="utf-8") as f: json.dump(self.d, f, ensure_ascii=False)
             os.replace(self.file + ".new", self.file)
         self.tell(self.state())
-    def model(self, value): return next((m for m in self.d["models"] if m["value"] == value), None)
+    def model(self, value):
+        """by its value; Claude Code calls one model now by its short name (fable), now by its long one (claude-fable-5-2)"""
+        L = self.d["models"]; return None if not value else next((m for m in L if m["value"] == value), None) or next((m for m in L if m["id"] == value), None) or next((m for m in L if m["id"].startswith(f"claude-{value}-") and not m["more"]), None)
     def level(self, value, wanted):
         """the wanted effort, or the next lower one this model knows; nothing if it has none"""
         m = self.model(value or self.d["usual"]["model"]); can = m["levels"] if m else list(LEVELS)
@@ -38,12 +40,33 @@ class Info:
         for x in r.get("limits") or []:
             who = ((x.get("scope") or {}).get("model") or {}).get("display_name"); out.append({"kind": x.get("kind"), "name": "5-hour limit" if x.get("kind") == "session" else f"Week, only {who}" if who else "Week, all models" if x.get("kind") == "weekly_all" else str(x.get("kind")).replace("_", " "), "percent": x.get("percent") or 0, "until": x.get("resets_at"), "level": x.get("severity", "normal")})
         if out: self.d["limits"], self.d["at"], self.d["plan"] = out, time.time(), str(u.get("subscription_type") or "")
+    def past(self):
+        """a limit whose reset time has come starts again at 0; True if there was one"""
+        hit = False
+        for x in self.d["limits"]:
+            try: over = x.get("until") and datetime.datetime.fromisoformat(str(x["until"]).replace("Z", "+00:00")).timestamp() < time.time()
+            except ValueError: over = False
+            if over: x.update(percent=0, until=None, level="normal"); hit = True
+        return hit
+    def live(self, w):
+        """Claude Code says with every answer how full the limits are: so the numbers move while it works"""
+        for k, kind in (("five_hour", "session"), ("seven_day", "weekly_all")):
+            x, y = (w or {}).get(k) or {}, next((l for l in self.d["limits"] if l["kind"] == kind), None)
+            if y and isinstance(x.get("utilization"), (int, float)): y.update(percent=round(x["utilization"] * 100), until=datetime.datetime.fromtimestamp(x["resetsAt"], datetime.timezone.utc).isoformat() if x.get("resetsAt") else y["until"])
+        self.tell(self.state())
+    def now(self):
+        """how much of the 5-hour limit is used, in percent"""
+        self.past(); return next((x["percent"] for x in self.d["limits"] if x["kind"] == "session"), None)
+    def tick(self, watched):
+        """called every few seconds: after a reset, and every ten minutes while somebody looks, the numbers are asked again"""
+        if self.past(): self.keep(); self.ask()
+        elif watched and time.time() - max(self.d["at"], self.tried) > 600: self.ask()
     # ---------- asking without a conversation ----------
     def ask(self):
         """starts Claude Code for a few seconds, only to ask"""
         with self.guard:
             if self.asking: return
-            self.asking = True
+            self.asking = True; self.tried = time.time()
         threading.Thread(target=self._ask, daemon=True).start()
     def _ask(self):
         p = None

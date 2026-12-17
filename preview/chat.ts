@@ -6,10 +6,10 @@ type Question = { question: string; header?: string; multiSelect?: boolean; opti
 type Given = { id: string; name: string; kind: string; size: number; thumb: string };
 type Step = { text: string; says?: boolean; bad?: boolean };
 type Helper = { name: string; kind: string; model: string; state: "run" | "done" | "failed" | "stopped"; now: string; started: number; ended: number | null; tokens: number; uses: number; told: string; steps: Step[]; more?: number; report: string };
-type Entry = { id: string; kind: "you" | "claude" | "tool" | "ask" | "error" | "note"; text: string; running?: boolean; result?: string; failed?: string; steps?: number; ask?: string; detail?: string; always?: boolean; by?: string; helper?: Helper; done?: string; marks?: { file: string; title: string }[]; files?: Given[]; questions?: Question[] };
+type Entry = { id: string; kind: "you" | "claude" | "tool" | "ask" | "error" | "note"; text: string; running?: boolean; result?: string; failed?: string; steps?: number; ask?: string; detail?: string; always?: boolean; by?: string; helper?: Helper; done?: string; cost?: { from: number; to: number; new: number; read: number; out: number }; marks?: { file: string; title: string }[]; files?: Given[]; questions?: Question[] };
 type Full = { used: number; max: number; parts: { name: string; tokens: number; free: boolean }[] };
 export type Chosen = { model: string; effort: string; mode: string; context: Full | null };
-export type All = Chosen & { log: Entry[]; busy: boolean; live: string; others: number; behind: number };
+export type All = Chosen & { log: Entry[]; busy: boolean; live: string; others: number; behind: number; resume: number };
 export type Folders = { work: string; recent: string[]; elsewhere: string[] };
 type Model = { value: string; id: string; name: string; about: string; more: boolean; levels: string[] };
 type Limit = { kind: string; name: string; percent: number; until: string | null; level: string };
@@ -18,7 +18,7 @@ type Post = (what: string, body: object) => Promise<any>;
 type Mark = { crop: string; whole: string; title: string; about: string };
 
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-let post: Post, context: () => string, tellOwner: (s: string) => void, busy = false, since = 0, others = 0, behind = 0, again: (() => void) | null = null; const shown = new Map<string, HTMLElement>(), unfolded = new Set<string>();
+let post: Post, context: () => string, tellOwner: (s: string) => void, busy = false, since = 0, others = 0, behind = 0, resume = 0, again: (() => void) | null = null; const shown = new Map<string, HTMLElement>(), unfolded = new Set<string>();
 let chosen: Chosen = { model: "", effort: "", mode: "default", context: null }, info: Info = { models: [], usual: { model: "", effort: "" }, limits: [], at: 0 }, where: Folders = { work: "", recent: [], elsewhere: [] };
 
 // ---------- what was said ----------
@@ -57,7 +57,7 @@ function chip(f: { name: string; kind: string; size: number; thumb: string }) {
   t.append(make("span", "", f.name), make("small", "", size(f.size))); t.title = f.name; d.append(t); return d;
 }
 const lowNow = () => { const log = el("log"); return log.scrollHeight - log.scrollTop - log.clientHeight < 80; };
-const toEnd = () => { const log = el("log"); log.scrollTop = log.scrollHeight; };
+export const toEnd = () => { const log = el("log"); log.scrollTop = log.scrollHeight; };
 /** steps that follow each other become one line that can be opened; that the video was changed is always said */
 function sum(g: HTMLDetailsElement) {
   const L = [...g.querySelectorAll<HTMLElement>(".tool")], on = L.find(x => x.dataset.state === "run"), made = L.filter(x => x.dataset.text!.startsWith("Changes the video") && x.dataset.state === "ok"), bad = L.every(x => x.dataset.state === "bad");
@@ -96,7 +96,7 @@ export function waits(w: { others: number; behind: number }) { others = w.others
 
 function show(e: Entry) {
   const box = make("div", `line ${e.kind}`), low = lowNow(), old = shown.get(e.id); box.dataset.id = e.id;
-  if (e.kind === "claude") write(box, e.text);
+  if (e.kind === "claude") { write(box, e.text); if (e.cost) box.append(cost(e.cost)); }
   else if (e.kind === "ask") card(e, box);
   else if (e.helper) { helpers.set(e.id, e); box.append(helperLine(e)); }
   else if (e.kind === "tool") {
@@ -116,6 +116,18 @@ function show(e: Entry) {
   shown.set(e.id, box); const g = box.closest<HTMLDetailsElement>("details.steps"); if (g?.classList.contains("steps") && e.kind === "tool" && !e.helper) sum(g); if (e.helper) count();
   if (low || (!old && e.kind === "you") || (e.kind === "ask" && !e.done)) toEnd();
 }
+/** how much of the 5-hour limit an answer took */
+function cost(c: NonNullable<Entry["cost"]>) {
+  const n = Math.round(c.to - c.from), d = make("small", `cost${n >= 10 ? " much" : ""}`, n < 1 ? "Took less than 1% of your 5-hour limit" : `Took ${n}% of your 5-hour limit (now ${Math.round(c.to)}%)`);
+  d.title = `New text taken in: ${many(c.new)} tokens. Already known text read again: ${many(c.read)}. Written by Claude: ${many(c.out)}.\nOther chats that ran at the same time are counted in the percentage too.`; return d;
+}
+/** Claude was stopped by the limit: when it goes on, or a button to go on */
+export function waitsFor(at: number) {
+  resume = at; const b = el("resume"); b.hidden = !at; if (!at) return; const later = at * 1000 > Date.now();
+  const x = (t: string, cls: string, yes: boolean) => { const y = make("button", cls, t); y.onclick = () => void post("go_on", { yes }); return y; };
+  b.replaceChildren(make("span", "", later ? `The limit resets soon: Claude goes on by itself at ${new Date(at * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}` : "Claude was stopped by the limit, which has reset since"), x(later ? "Don't" : "Not now", "quiet", false), ...(later ? [] : [x("Go on", "main", true)]));
+}
+export const restsUntil = () => resume * 1000 > Date.now() ? resume : 0;
 export function setBusy(b: boolean) { busy = b; state(); }
 function state() { const w = atWork(); if (w && !since) since = Date.now(); if (!w) since = 0; el("working").hidden = !w; el("working").classList.toggle("waits", !busy); tick(); buttons(); el<HTMLButtonElement>("folder").disabled = w; }
 /** what Claude itself does: works, or waits for what goes on behind it */
@@ -125,13 +137,14 @@ export function live(text: string) { const l = el("live"), low = lowNow(); write
 export function entry(e: Entry) { if (e.kind === "claude") live(""); el("hello").hidden = true; show(e); }
 export function all(s: All) {
   const log = el("log"), keep = log.scrollTop, low = !shown.size || lowNow(); el("lines").replaceChildren(); shown.clear(); helpers.clear(); others = s.others; behind = s.behind; for (const e of s.log) show(e); count();
-  el("hello").hidden = s.log.length > 0; live(s.live); setBusy(s.busy); took(s); log.scrollTop = low ? log.scrollHeight : keep;
+  el("hello").hidden = s.log.length > 0; live(s.live); setBusy(s.busy); waitsFor(s.resume); took(s); log.scrollTop = low ? log.scrollHeight : keep;
 }
 
 // ---------- the model, the effort, what it may do ----------
 const LEVELS = ["low", "medium", "high", "xhigh", "max"], LEVEL: Record<string, string> = { low: "Low", medium: "Medium", high: "High", xhigh: "Extra", max: "Max" };
 const MODES: [string, string, string][] = [["default", "Asks first", "Claude asks before each new step. Changing the video needs no question: you can undo it."], ["acceptEdits", "Writes files", "Claude may write files without asking, and asks before other steps."], ["auto", "Auto", "Claude decides by itself what is safe, and asks about the rest."]];
-const model = () => info.models.find(m => m.value === (chosen.model || info.usual.model));
+/** Claude Code calls one model now by its short name (fable), now by its long one (claude-fable-5-2) */
+const model = () => { const v = chosen.model || info.usual.model, L = info.models; return v ? L.find(m => m.value === v) ?? L.find(m => m.id === v) ?? L.find(m => m.id.startsWith(`claude-${v}-`) && !m.more) : undefined; };
 /** the effort that really counts: a model that does not know the chosen one takes the next lower one */
 const level = () => { const want = chosen.effort || info.usual.effort || "medium", can = model()?.levels ?? LEVELS; return LEVELS.slice(0, LEVELS.indexOf(want) + 1).reverse().find(l => can.includes(l)) ?? ""; };
 function names() {
@@ -140,6 +153,8 @@ function names() {
 }
 export function took(c: Chosen) { chosen = { model: c.model, effort: c.effort, mode: c.mode, context: c.context }; names(); }
 export function know(i: Info) { info = i; names(); }
+/** a limit whose time has come starts again at 0, without waiting for anybody */
+function passed() { const L = info.limits.filter(l => l.until && new Date(l.until).getTime() < Date.now()); if (!L.length) return; for (const l of L) { l.percent = 0; l.until = null; } names(); void post("usage", {}); }
 function models() {
   let more = !!model()?.more; const row = (m: Model) => choice({ label: m.name, about: m.more ? undefined : m.about, on: m === model(), tag: m.value === info.usual.model ? "default" : undefined, run: () => void post("choose", { model: m.value }) });
   again = menu(el("model"), 310, box => {
@@ -167,14 +182,14 @@ function contextMenu() {
   again = menu(el("context"), 330, box => {
     const c = chosen.context; box.append(make("div", "caption", "Context window")); if (!c) { box.append(make("p", "", "How much Claude has in mind in this conversation. It shows after your first message.")); return; }
     const head = make("div", "big"); head.append(make("b", "", many(c.used)), c.max ? ` of ${many(c.max)} tokens, ${Math.round(part())}% full` : " tokens. How much this model can hold shows after your next message."); box.append(head); if (c.max) box.append(bar(part()));
-    const t = make("div", "parts"); for (const x of c.parts) t.append(make("span", x.free ? "free" : "", x.name), make("span", x.free ? "free" : "", many(x.tokens))); box.append(t, make("p", "", "When it is nearly full, Claude shortens the conversation by itself and goes on. A new chat starts almost empty."));
+    const t = make("div", "parts"); for (const x of [...c.parts].sort((a, b) => Number(a.free) - Number(b.free) || b.tokens - a.tokens)) t.append(make("span", x.free ? "free" : "", x.name), make("span", x.free ? "free" : "", many(x.tokens))); box.append(t, make("p", "", "A long conversation costs more with every step. When it has rested for more than an hour, Claude goes on from short notes of it (you can switch that off in Settings). A new chat starts almost empty."));
   });
 }
 function usageMenu() {
   if (Date.now() / 1000 - info.at > 30) void post("usage", {});
   again = menu(el("usage"), 330, box => {
     box.append(make("div", "caption", `Your Claude plan${info.plan ? ` (${info.plan[0].toUpperCase()}${info.plan.slice(1)})` : ""}`));
-    for (const l of info.limits) { const d = make("div", "limit"), h = make("div", "head"); h.append(make("span", "", l.name), make("b", "", `${Math.round(l.percent)}%`)); d.append(h, bar(l.percent), make("small", "", until(l.until))); box.append(d); }
+    for (const l of info.limits) { const d = make("div", "limit"), h = make("div", "head"); h.append(make("span", "", l.name), make("b", "", `${Math.round(l.percent)}%`)); d.append(h, bar(l.percent), make("small", "", until(l.until) || "Has just started again")); box.append(d); }
     const ago = Math.round((Date.now() / 1000 - info.at) / 60); box.append(make("p", "", `This counts everything you do with Claude, not only this app. ${ago < 1 ? "Just updated." : `Updated ${ago} min ago.`}`));
   });
 }
@@ -226,5 +241,5 @@ export function start(p: Post, about: () => string, marks: () => Mark[], sent: (
   addEventListener("drop", e => { if (!has(e)) return; e.preventDefault(); off(); void add([...e.dataTransfer!.files]); });
   const down = () => { el("down").hidden = log.scrollHeight - log.scrollTop - log.clientHeight < 200; }; log.onscroll = down; new ResizeObserver(down).observe(el("lines")); el("down").onclick = () => log.scrollTo({ top: log.scrollHeight, behavior: "smooth" });
   for (const b of document.querySelectorAll<HTMLElement>("#hello button[data-say]")) b.onclick = () => { box.value = b.dataset.say ?? ""; grow(); box.focus(); };
-  setInterval(tick, 1000); buttons();
+  setInterval(() => { tick(); passed(); }, 1000); buttons();
 }
