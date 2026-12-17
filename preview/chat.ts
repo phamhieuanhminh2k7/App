@@ -24,7 +24,7 @@ let chosen: Chosen = { model: "", effort: "", mode: "default", context: null }, 
 // ---------- what was said ----------
 /** bold, small code and lists: what Claude uses most */
 function words(to: HTMLElement, s: string) { for (const p of s.split(/(\*\*[^*]+\*\*|`[^`]+`)/)) to.append(p.startsWith("**") && p.length > 4 ? make("b", "", p.slice(2, -2)) : p.startsWith("`") && p.length > 2 ? make("code", "", p.slice(1, -1)) : p); }
-function write(to: HTMLElement, text: string) {
+export function write(to: HTMLElement, text: string) {
   to.replaceChildren(); let list: HTMLElement | null = null, code: HTMLElement | null = null;
   for (const l of text.split("\n")) {
     if (l.startsWith("```")) { if (code) code = null; else { code = make("pre"); to.append(code); } list = null; continue; }

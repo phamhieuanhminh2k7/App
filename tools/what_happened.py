@@ -2,12 +2,9 @@
 # what it took of the 5-hour limit, and what went wrong.
 # usage: python tools/what_happened.py [2026-12-18] [--video part of its name] [--all]      --all: every step too
 import os, sys, json, time, glob, argparse
-LOGS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "logs")
-PRICE = {"fable": (8, 16, 0.2, 40), "opus": (4, 8, 0.2, 20), "sonnet": (2, 4, 0.1, 10), "haiku": (0.1, 0.2, 0.01, 0.5)}      # dollars for a million tokens: new, kept for an hour, read again, written (December 2026). Only to compare; a plan is not billed by it
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "engine"))
+from diary import LOGS, worth
 
-def worth(models):
-    """what the tokens would cost without a plan: the fairest way to compare two answers"""
-    return sum(p[0] * u.get("inputTokens", 0) + p[1] * u.get("cacheCreationInputTokens", 0) + p[2] * u.get("cacheReadInputTokens", 0) + p[3] * u.get("outputTokens", 0) for m, u in (models or {}).items() for k, p in PRICE.items() if k in m) / 1e6
 def short(x, n=150): x = " ".join(str(x).split()); return x if len(x) <= n else x[:n - 3] + "..."
 
 def main():

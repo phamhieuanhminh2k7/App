@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageOps
 from preview import Show, script
 from edit import Edit, check
 from changes import History
-from chat import Chat, FIRST, same, program, size
+from chat import Chat, FIRST, same, program, size, in_words
 from claude_info import Info
 from library import Settings
 import render, library, diary
@@ -351,6 +351,8 @@ class Answer(BaseHTTPRequestHandler):
             elif part == ["events"]: self.events()
             elif part == ["videos"]: self.give(a.videos())
             elif part == ["cover"]: b = library.cover(APP, q.get("name", [""])[0]); self.give(b or b"", "image/jpeg" if b else "text/plain", bool(b), 200 if b else 404)
+            elif part == ["days"]: self.give(diary.days())
+            elif part[0] == "day" and len(part) == 2 and part[1] in diary.days(): self.give(diary.told(part[1], in_words))
             elif part == ["recordings"]: self.give(a.recordings())
             elif not s: self.give(b"", "text/plain", code=404)
             elif part == ["steps"]: self.give(a.steps())

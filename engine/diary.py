@@ -18,3 +18,38 @@ def note(kind, **more):
             os.makedirs(LOGS, exist_ok=True)
             with open(os.path.join(LOGS, time.strftime("%Y-%m-%d") + ".jsonl"), "a", encoding="utf-8") as f: f.write(s + "\n")
     except (OSError, ValueError) as e: print("diary:", e, flush=True)
+
+# ---------- reading it ----------
+PRICE = {"fable": (8, 16, 0.2, 40), "opus": (4, 8, 0.2, 20), "sonnet": (2, 4, 0.1, 10), "haiku": (0.1, 0.2, 0.01, 0.5)}      # dollars for a million tokens: new, kept for an hour, read again, written (December 2026). Only to compare answers; a plan is not billed by it
+def worth(models):
+    """what the tokens would cost without a plan: the fairest way to compare two answers"""
+    return sum(p[0] * u.get("inputTokens", 0) + p[1] * u.get("cacheCreationInputTokens", 0) + p[2] * u.get("cacheReadInputTokens", 0) + p[3] * u.get("outputTokens", 0) for m, u in (models or {}).items() for k, p in PRICE.items() if k in m) / 1e6
+def days(): return sorted((f[:-6] for f in os.listdir(LOGS) if f.endswith(".jsonl")), reverse=True) if os.path.isdir(LOGS) else []
+def told(day, in_words):
+    """one day, request by request: what was asked, what Claude did, what it took, what went wrong"""
+    out, seen, now = [], {}, {}                                             # now: the request each video is at
+    def entry(o, kind, text): e = {"at": o["at"][11:16], "kind": kind, "video": os.path.basename(str(o.get("video") or "")), "text": text, "steps": [], "answer": "", "problems": [], "worth": 0.0, "seconds": 0, "subagents": 0}; out.append(e); return e
+    with open(os.path.join(LOGS, day + ".jsonl"), encoding="utf-8") as f:
+        for l in f:
+            try: o = json.loads(l); w = o["what"]
+            except (ValueError, KeyError): continue
+            v = os.path.basename(str(o.get("video") or "")); e = now.get(v)
+            if w == "owner": notes = [f"{m['note']}" for m in o.get("marks") or [] if isinstance(m, dict) and m.get("note")]; now[v] = entry(o, "ask", "\n".join([x for x in [o.get("text")] if x] + notes) or "(a file or a mark)"); continue
+            if w == "export": e = entry(o, "file", f"Made a video file: {o.get('name')}.mp4"); now["file"] = e; continue
+            if w == "export done" and now.get("file"): now["file"].update(seconds=o.get("seconds") or 0, answer=o.get("file") or "", problems=[o["why"]] if o.get("why") else []); continue
+            if w == "note" and str(o.get("text")).startswith("The limit has reset"): now[v] = entry(o, "auto", "Went on by itself after the limit had reset"); continue
+            if not e: continue
+            if w == "claude":
+                for c in o.get("says") or []:
+                    if c.get("type") == "tool_use":
+                        s = in_words(c["name"], c.get("input") or {})
+                        if c["name"] in ("Agent", "Task"): e["subagents"] += 1
+                        if s and not o.get("subagent"): e["steps"].append(s[:200])
+                    elif c.get("type") == "text" and not o.get("subagent") and o.get("model") != "<synthetic>": e["answer"] = c["text"][:3000]
+            elif w == "done": total = worth(o.get("models")); k = o.get("session"); e["worth"] = round(e["worth"] + (total - seen.get(k, 0.0) if total >= seen.get(k, 0.0) else total), 2); seen[k] = total; e["seconds"] += o.get("seconds") or 0
+            elif w == "claude starts": seen[o.get("session")] = 0.0; seen[None] = 0.0      # it counts from its own start
+            elif w == "cost" and o["after"] >= o["before"]: e["percent"] = round(e.get("percent", 0) + o["after"] - o["before"])
+            elif w == "light memory": e["light"] = [o.get("tokens"), o.get("notes")]
+            elif w == "error": e["problems"].append(str(o.get("text"))[:300])
+            elif w == "limit" and o.get("status") == "rejected" and "The limit was reached" not in e["problems"]: e["problems"].append("The limit was reached")
+    return out[::-1]
