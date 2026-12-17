@@ -13,7 +13,8 @@ function one(x: Told) {
   const first = [x.text.split("\n").filter(Boolean).join(" / ")]; w.append(make("b", "", first[0].length > 220 ? first[0].slice(0, 220) + "..." : first[0]));
   w.append(make("small", "", [x.video.replaceAll("_", " "), x.steps.length ? `${x.steps.length} ${x.steps.length === 1 ? "step" : "steps"}` : "", x.subagents ? `${x.subagents} ${x.subagents === 1 ? "subagent" : "subagents"}` : "", x.seconds ? long(x.seconds) : ""].filter(Boolean).join(" · ")));
   for (const p of x.problems) w.append(make("small", "wrong", p));
-  if (x.percent !== undefined) { const c = make("span", `took${x.percent >= 10 ? " much" : ""}`, x.percent < 1 ? "under 1%" : `${x.percent}%`); c.title = "of your 5-hour limit. Other chats that ran at the same time are counted too"; side.append(c); }
+  const part = x.percent ?? (x.worth ? x.worth * 2 : undefined);      // not measured: worked out from its tokens
+  if (part !== undefined) { const c = make("span", `took${part >= 10 ? " much" : ""}`, part < 1 ? "under 1%" : `${Math.round(part)}%`); c.title = "of your 5-hour limit. Other chats that ran at the same time are counted too"; side.append(c); }
   s.append(make("time", "", x.at), w, side); d.append(s); const body = make("div", "body");
   d.ontoggle = () => {
     if (!d.open || body.childElementCount) return;

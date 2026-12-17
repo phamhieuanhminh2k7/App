@@ -36,7 +36,7 @@ subprocess.Popen = Quiet
 class App:
     def __init__(self, port):
         self.port, self.key = port, secrets.token_urlsafe(24); self.address = f"http://127.0.0.1:{port}"; self.ears, self.guard, self.change = [], threading.Lock(), threading.RLock()
-        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.awake = False
+        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.mine = []; self.awake = False
         try: d = json.load(open(NOTE, encoding="utf-8"))
         except (OSError, ValueError): d = {}
         self.work = d.get("work") or (FIRST if os.path.isdir(FIRST) else APP); self.recent = d.get("recent") or [self.work]      # the folder Claude works in, and the ones before it
@@ -75,7 +75,7 @@ class App:
             if not os.path.exists(path): raise check.Refused(f"there is no project here: {path}")
             if self.show and self.show.path == path: return
             if self.show: self.show.over = True
-            self.show = Show(path, lambda: self.tell(self.state())); threading.Thread(target=self.show.watch, daemon=True).start()
+            self.mine = []; self.show = Show(path, lambda: self.tell(self.state())); threading.Thread(target=self.show.watch, daemon=True).start()
             if self.chat and keep_chat: self.chat.go_along(self.show.dir)
             else:
                 if self.chat: self.chat.close()
@@ -144,6 +144,7 @@ class App:
         with self.change:
             e = Edit(self.show.path); ok, a = e.run(calls, who)
             if ok and e.did: self.show.changed, self.show.who = list(dict.fromkeys(e.changed)), who; self.show.now()
+            if who != "Claude" and ok and any(c.get("do") not in ("show", "find") for c in calls): self.mine.append("went back to an earlier version" if calls[0].get("do") == "undo" else "went forward again to a newer version" if calls[0].get("do") == "redo" else "changed something by hand")
             if who != "Claude": diary.note("change", video=self.name(), by=who, calls=calls, ok=ok, answer=a[:1000])
             return ok, a
     def look(self, at, place=None):
@@ -172,7 +173,7 @@ class App:
         try: os.makedirs(folder, exist_ok=True)
         except OSError: raise check.Refused(f"This folder cannot be used: {folder}")
         if min(shutil.disk_usage(folder).free, shutil.disk_usage(s.dir).free) < 1.5e9: raise check.Refused("There is not enough free space on the disk for a finished video (1.5 GB is needed while it is made).")
-        self.making = {"busy": True, "text": "getting ready", "share": 0, "file": "", "project": self.name()}; diary.note("export", video=self.name(), folder=folder, name=name); self.tell({"type": "making", **self.making}); threading.Thread(target=self.make, args=(s.path, folder, name, self.settings.d["phone"] if phone is None else bool(phone)), daemon=True).start(); return f"Started. It takes a few minutes; the app shows how far it is. The file will be {folder}/{name}.mp4"
+        self.making = {"busy": True, "text": "getting ready", "share": 0, "file": "", "project": self.name()}; diary.note("export", video=self.name(), title=s.plan["title"], folder=folder, name=name); self.tell({"type": "making", **self.making}); threading.Thread(target=self.make, args=(s.path, folder, name, self.settings.d["phone"] if phone is None else bool(phone)), daemon=True).start(); return f"Started. It takes a few minutes; the app shows how far it is. The file will be {folder}/{name}.mp4"
     def make(self, *a):
         try: self._make(*a)
         except Exception as e:
@@ -282,7 +283,9 @@ class App:
         elif what == "picture": return {"ok": True, "name": self.picture(float(a.get("at") or 0))}
         elif what == "shorten": self.chat.shorten = bool(a.get("yes", True)); self.chat.told()
         elif what == "go_on": self.chat.go_on() if a.get("yes") else self.chat.wait_until(0)
-        elif what == "say": self.chat.ask(a["text"], f"[app: video \"{self.show.plan['title'] if self.show.plan else self.name()}\" ({self.name()}); {a.get('context', '')}]", a.get("marks") or [], [self.files.pop(i) for i in a.get("files") or [] if i in self.files])
+        elif what == "say":
+            mine, self.mine = list(dict.fromkeys(self.mine)), []
+            self.chat.ask(a["text"], f"[app: video \"{self.show.plan['title'] if self.show.plan else self.name()}\" ({self.name()}); {a.get('context', '')}{'; since your last answer the owner ' + ' and '.join(mine) + ', so the video is not as you remember it: look with show before you change or describe it' if mine else ''}]", a.get("marks") or [], [self.files.pop(i) for i in a.get("files") or [] if i in self.files])
         elif what == "answer": self.chat.answer(a["ask"], bool(a.get("yes")), bool(a.get("always")), a.get("answers"))
         elif what == "stop": self.chat.stop()
         elif what == "stop_helper": self.chat.stop_helper(a.get("id"))

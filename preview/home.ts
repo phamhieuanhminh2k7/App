@@ -90,7 +90,7 @@ function card(v: Video) {
   pic.append(back, img); if (v.length) pic.append(make("span", "len", clock(v.length)));
   const t = make("span", "title", v.title); if (v.example) t.append(make("small", "tag", "Example"));
   meta.textContent = `${when(v.at)}${v.size ? ` · ${bytes(v.size)}` : ""}`; words.append(t, meta);
-  if (work[v.name] || v.working) { c.classList.add("busy"); words.append(make("span", "working", work[v.name] || "Claude is working")); }
+  if (work[v.name]) { c.classList.add("busy"); words.append(make("span", "working", work[v.name])); }
   open.append(pic, words); open.title = `Open "${v.title}"`; open.onclick = () => void hooks.open(v.name);
   more.innerHTML = `<svg viewBox="0 0 16 16"><path d="M3.5 8h.01M8 8h.01M12.5 8h.01" stroke-width="2.4"/></svg>`; more.setAttribute("aria-label", `More for "${v.title}"`); more.setAttribute("aria-haspopup", "true"); more.title = "More";
   more.onclick = e => { e.stopPropagation(); things(v, more); }; c.oncontextmenu = e => { e.preventDefault(); things(v, more); };
@@ -141,7 +141,7 @@ function create() {
 
 // ---------- settings ----------
 function row(label: string, about: string, control: HTMLElement) { const r = make("div", "set"), w = make("div", "words"); w.append(make("b", "", label)); if (about) w.append(make("small", "", about)); r.append(w, control); return r; }
-function pickOne(k: string, L: [number, string][]) { const s = make("div", "levels"); for (const [v, t] of L) { const b = make("button", S[k] === v ? "on" : "", t); b.onclick = () => void change(k, v); s.append(b); } return s; }
+function pickOne(k: string, L: [number, string][]) { const s = make("div", "levels"); for (const [v, t] of L) { const b = make("button", S[k] === v ? "on" : "", t); b.setAttribute("aria-pressed", String(S[k] === v)); b.onclick = () => void change(k, v); s.append(b); } return s; }
 function toggle(k: string, label: string, about: string) {
   const b = make("button", "switch"); b.setAttribute("role", "switch"); b.setAttribute("aria-checked", String(!!S[k])); b.setAttribute("aria-label", label); b.onclick = () => void change(k, !S[k]); return row(label, about, b);
 }

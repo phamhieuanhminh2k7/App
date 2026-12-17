@@ -188,6 +188,8 @@ remove, cut, trim, pause (a break in the telling, right here), move, set, replac
   questions answered with one click, the window reloaded in between. Not tried with a real recording.
 - 2026-12-18: a reached limit was played with a stand-in for Claude Code (the real one was not driven into the limit): it went on by itself, and the numbers fell to 0.
   A finished file in a chosen folder, with a strange name; the phone copy (28.8 MB, 720 x 1280); rename, copy, recycle bin, wrong names refused; dark and light.
+- 2026-12-18: two reviews of the code (14 mistakes found and mended) and two agents that used a copy of the app like the owner would, with clicks and keys (about 25 requests and
+  buttons that were wrong or unclear; the wrong ones are mended). After Undo or another version, Claude is now told that the video is not as it remembers.
 - **Not tested:** the Windows message when Claude is done, with the real window. Before: a whole new Short from a raw recording (the analysis, the script, the voice). How anything sounds. It does not open on the phone.
 - **Memory:** every engine process used to reserve over 1 GB that it never used, and making a file ran seven of them. Now it does not, and the number of
   helpers follows the free memory.

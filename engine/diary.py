@@ -1,6 +1,6 @@
 # The diary: everything that happens in the app, one line of JSON each, in logs/<day>.jsonl. So it can be seen later what was
 # said, what Claude did, what it cost and what went wrong. Stays on this PC (git leaves it out). To read it: tools/what_happened.py
-import os, json, time, threading
+import os, re, json, time, threading
 HERE = os.path.dirname(os.path.abspath(__file__)); LOGS = os.path.join(os.path.dirname(HERE), "logs"); guard = threading.Lock()
 
 def tidy(x, most=20000):
@@ -28,7 +28,7 @@ def days(): return sorted((f[:-6] for f in os.listdir(LOGS) if f.endswith(".json
 def told(day, in_words, titles=None):
     """one day, request by request: what was asked, what Claude did, what it took, what went wrong"""
     out, seen, now = [], {}, {}                                             # now: the request each video is at
-    def entry(o, kind, text): e = {"at": o["at"][11:16], "kind": kind, "video": (titles or {}).get(os.path.basename(str(o.get("video") or "")), os.path.basename(str(o.get("video") or "")).replace("_", " ")), "text": text, "steps": [], "answer": "", "problems": [], "worth": 0.0, "seconds": 0, "subagents": 0}; out.append(e); return e
+    def entry(o, kind, text): e = {"at": o["at"][11:16], "kind": kind, "video": o.get("title") or (re.match(r'\[app: video "(.*?)" \(', str(o.get("context"))) or [0, ""])[1] or (titles or {}).get(os.path.basename(str(o.get("video") or "")), os.path.basename(str(o.get("video") or "")).replace("_", " ")), "text": text, "steps": [], "answer": "", "problems": [], "worth": 0.0, "seconds": 0, "subagents": 0}; out.append(e); return e
     with open(os.path.join(LOGS, day + ".jsonl"), encoding="utf-8") as f:
         for l in f:
             try: o = json.loads(l); w = o["what"]

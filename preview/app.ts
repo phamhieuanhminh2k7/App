@@ -74,6 +74,7 @@ async function choose() {
 // ---------- the finished file ----------
 function making(m: Made) {
   const b = el<HTMLButtonElement>("export"), was = exporting, here = m.busy && m.project === project; made = m; exporting = m.busy ? m.project ?? project ?? "" : ""; b.disabled = m.busy; b.title = m.busy && !here ? "Another video is being made into a file right now. One at a time" : "Makes the finished video file; you choose where it goes"; b.querySelector("span")!.textContent = here ? `Making the video: ${m.text}` : "Make the video file"; b.querySelector("i")!.style.width = here ? `${m.share * 100}%` : "0"; busyAt();
+  if (!m.busy && was && m.project !== project) m.text = `"${videos.find(v => v.name === m.project)?.title ?? "Another video"}": ${m.text}`;
   if (!m.busy && was) tellOwner(m.text);
   if (!m.busy && was) note(m.text, ...(m.file ? [["Show it in its folder", () => void post("reveal", { made: true })] as [string, () => void]] : []));
 }
@@ -100,8 +101,8 @@ strip.start(el<HTMLCanvasElement>("strip")); marks.start(); chat.start(post, con
 el("noting").onclick = () => { if (isFull()) setFull(false); marks.noteHere(); }; { const g = el("guide"), set = () => g.classList.toggle("on", marks.guided()); g.onclick = () => { marks.setGuide(!marks.guided()); set(); }; set(); }
 el("snap").onclick = async () => { const a = await post("picture", { at: player.now().at }); if (a?.ok) note(`Saved as a picture: ${a.name}`, ["Show the folder", () => void post("reveal", { out: true })]); };
 el("versions").onclick = async () => {
-  const L: { n: number; sign: string; at: number; who: string; what: string; why: string; now: boolean }[] = await (await fetch("/steps")).json(), here = L.find(s => s.now)?.n ?? 0;
-  menu(el("versions"), 400, box => box.append(make("div", "caption", "Versions of this video, newest first"), make("p", "", L.length > 1 ? "Click one to go back to it. Nothing is lost: the newer ones stay here until the video is changed again." : "There is no other version yet. Every change makes one."), ...L.map(s => choice({ label: s.n === 0 ? "The beginning" : s.why ? `"${s.why.length > 84 ? s.why.slice(0, 84) + "..." : s.why}"` : s.who === "Claude" ? "Changed by Claude" : "Changed by you", about: `${when(s.at)}: ${s.what.length > 90 ? s.what.slice(0, 90) + "..." : s.what}`, on: s.now, run: async () => { if (s.n === here) return; const a = await post("version", { n: s.n, sign: s.sign }); if (a && !a.ok) note(a.answer); } }))));
+  const L: { n: number; sign: string; at: number; who: string; what: string; why: string; now: boolean }[] = await (await fetch("/steps")).json(), here = L.find(s => s.now)?.n ?? 0, few = L.filter((s, k) => s.now || k === 0 || !s.why || L[k - 1].why !== s.why);      // one request, one line: how the video was when it was done
+  menu(el("versions"), 400, box => box.append(make("div", "caption", "Versions of this video, newest first"), make("p", "", L.length > 1 ? "Click one to go back to it. Nothing is lost: the newer ones stay here until the video is changed again." : "There is no other version yet. Every change makes one."), ...few.map(s => choice({ label: s.n === 0 ? "The beginning" : s.why ? `"${s.why.length > 84 ? s.why.slice(0, 84) + "..." : s.why}"` : s.who === "Claude" ? "Changed by Claude" : "Changed by you", about: `${when(s.at)}: ${s.what.length > 90 ? s.what.slice(0, 90) + "..." : s.what}`, on: s.now, run: async () => { if (s.n === here) return; const a = await post("version", { n: s.n, sign: s.sign }); if (a && !a.ok) note(a.answer); } }))));
 };
 el("play").onclick = go; el("undo").onclick = () => void back("undo"); el("redo").onclick = () => void back("redo"); el("export").onclick = makeFile; el("back").onclick = goHome;
 el("videos").onclick = () => void choose();

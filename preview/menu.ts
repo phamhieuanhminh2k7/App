@@ -9,8 +9,8 @@ export function menu(from: HTMLElement, wide: number, fill: (box: HTMLElement) =
   if (open?.from === from) { close(); return null; } close();
   const box = make("div", "menu"); box.tabIndex = -1; document.body.append(box); open = { box, from }; from.setAttribute("aria-expanded", "true");
   const place = () => {
-    const r = from.getBoundingClientRect(), up = innerHeight - r.bottom < r.top, w = Math.min(wide, innerWidth - 16); box.style.width = `${w}px`; box.style.left = `${Math.max(8, Math.min(r.left, innerWidth - w - 8))}px`;
-    box.style.maxHeight = `${(up ? r.top : innerHeight - r.bottom) - 16}px`; box.style.top = up ? "auto" : `${r.bottom + 6}px`; box.style.bottom = up ? `${innerHeight - r.top + 6}px` : "auto";
+    const z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--z")) || 1, r = from.getBoundingClientRect(), up = innerHeight - r.bottom < r.top, w = Math.min(wide * z, innerWidth - 16); box.style.zoom = String(z); box.style.width = `${w / z}px`; box.style.left = `${Math.max(8, Math.min(r.left, innerWidth - w - 8)) / z}px`;
+    box.style.maxHeight = `${((up ? r.top : innerHeight - r.bottom) - 16) / z}px`; box.style.top = up ? "auto" : `${(r.bottom + 6) / z}px`; box.style.bottom = up ? `${(innerHeight - r.top + 6) / z}px` : "auto";
   };
   const again = () => { if (open?.box !== box) return; const at = box.scrollTop, had = [...box.querySelectorAll<HTMLElement>("button")].indexOf(document.activeElement as HTMLElement); box.replaceChildren(); fill(box); place(); box.scrollTop = at; if (had >= 0) (box.querySelectorAll<HTMLElement>("button")[had] ?? box).focus(); };
   again(); (box.querySelector<HTMLElement>(".choice.on") ?? box.querySelector<HTMLElement>(".choice") ?? box).focus(); return again;
