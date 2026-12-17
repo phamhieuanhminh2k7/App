@@ -166,12 +166,13 @@ class App:
         s = self.show
         if not s: raise check.Refused("open a video first")
         if s.problem: raise check.Refused(s.problem)
-        if not s.plan or not any(t["items"] for t in s.plan["tracks"]): raise check.Refused("there is nothing in this video yet")
+        if not s.plan: raise check.Refused("The video is still being opened. Try again in a moment.")
+        if not any(t["items"] for t in s.plan["tracks"]): raise check.Refused("there is nothing in this video yet")
         folder = os.path.abspath(folder or self.out()).replace("\\", "/"); name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "", str(name or s.plan["title"]).strip()); name = re.sub(r"\.mp4$", "", name, flags=re.I).strip(" .")[:120] or "video"
         try: os.makedirs(folder, exist_ok=True)
         except OSError: raise check.Refused(f"This folder cannot be used: {folder}")
         if min(shutil.disk_usage(folder).free, shutil.disk_usage(s.dir).free) < 1.5e9: raise check.Refused("There is not enough free space on the disk for a finished video (1.5 GB is needed while it is made).")
-        self.making = {"busy": True, "text": "starting...", "share": 0, "file": ""}; diary.note("export", video=self.name(), folder=folder, name=name); self.tell({"type": "making", **self.making}); threading.Thread(target=self.make, args=(s.path, folder, name, self.settings.d["phone"] if phone is None else bool(phone)), daemon=True).start(); return f"Started. It takes a few minutes; the app shows how far it is. The file will be {folder}/{name}.mp4"
+        self.making = {"busy": True, "text": "getting ready", "share": 0, "file": "", "project": self.name()}; diary.note("export", video=self.name(), folder=folder, name=name); self.tell({"type": "making", **self.making}); threading.Thread(target=self.make, args=(s.path, folder, name, self.settings.d["phone"] if phone is None else bool(phone)), daemon=True).start(); return f"Started. It takes a few minutes; the app shows how far it is. The file will be {folder}/{name}.mp4"
     def make(self, *a):
         try: self._make(*a)
         except Exception as e:
@@ -181,14 +182,14 @@ class App:
         p = subprocess.Popen([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(HERE, "render.py"), path, "--out", tmp], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         for l in p.stdout:
             last = l.strip() or last; g = re.match(r"picture (\d+) of (\d+)", l); done = int(g[1]) / int(g[2]) if g else m["share"]; left = (time.time() - t0) * (1 - done) / done if g and done > 0.04 else 0
-            m.update(text=f"{round(done * 100)}%" + (f", about {max(1, round(left / 60))} min left" if left else "") if g else short_line(last), share=done); self.tell({"type": "making", **m})
+            m.update(text=f"{round(done * 100)}%" + (f", about {max(1, round(left / 60))} min left" if left else "") if g else "getting ready", share=done); self.tell({"type": "making", **m})
         ok, f, why = p.wait() == 0, f"{folder}/{name}.mp4", last
         if ok:
             f = free(f)
             try: shutil.move(tmp, f)
             except OSError as e: ok, why = False, f"it could not be put into {folder} ({e})"
         small = ""
-        if ok and phone: m.update(text="the small copy for the phone...", share=1); self.tell({"type": "making", **m}); small = " (and a small copy for the phone)" if self.small_copy(f, os.path.dirname(tmp)) else ". The small copy for the phone did not work"
+        if ok and phone: m.update(text="the copy for the phone", share=1); self.tell({"type": "making", **m}); small = " (and a small copy for the phone)" if self.small_copy(f, os.path.dirname(tmp)) else ". The small copy for the phone did not work"
         m.update(busy=False, share=1 if ok else 0, text=f"The video is ready: {os.path.basename(f)}{small}" if ok else f"The video could not be made: {why}", file=f if ok else ""); diary.note("export done", ok=ok, file=m["file"], seconds=round(time.time() - t0), why="" if ok else why); self.tell({"type": "making", **m})
     def picture(self, at):
         """this very moment as a picture in full size, for a thumbnail"""
@@ -200,7 +201,7 @@ class App:
         for n, s in enumerate(h.steps):
             try: t = time.mktime(time.strptime(s["time"], "%Y-%m-%d %H:%M:%S"))
             except (ValueError, KeyError): t = 0
-            why = next((x for at, x in reversed(asked) if at <= t + 1), "") if s.get("who") == "Claude" else ""; out.append({"n": n, "sign": f"{s.get('time')} {s.get('p')} {s.get('m')}", "at": t, "who": s.get("who"), "what": str(s.get("what"))[:300], "why": why[:160], "now": n == h.at})
+            why = next((x for at, x in reversed(asked) if at <= t + 1), "") if s.get("who") == "Claude" else ""; out.append({"n": n, "sign": f"{s.get('time')} {s.get('p')} {s.get('m')}", "at": t, "who": s.get("who"), "what": changed(str(s.get("what"))), "why": why[:160], "now": n == h.at})
         return out[::-1]
     def version_back(self, n, sign):
         """exactly the version that was clicked, also if the video was changed while the list was open"""
@@ -322,7 +323,13 @@ class App:
             if self.ears or self.working() or self.stays: self.seen = time.time()
             if time.time() - self.seen > 45: self.end()
 
-def short_line(s): return s[:200]
+def changed(what):
+    """what a version changed, without the numbers: only the names of the things"""
+    out, gone = [], []
+    for x in re.split(r"; |\n", re.sub(r"\[[^\]]*\]|\([^)]*\)", "", what)):
+        m = re.match(r"(removed )?(the video|[\w]+(?:, [\w]+)*)(?=[:,]| moved| now|$)", x.strip())
+        if m: (gone if m[1] else out).extend(n.strip().replace("_", " ") for n in m[2].split(","))
+    say = lambda L: ", ".join(list(dict.fromkeys(L))[:6]) + (f" and {len(set(L)) - 6} more" if len(set(L)) > 6 else ""); return "; ".join(x for x in (say(out) and f"Changed: {say(out)}", say(gone) and f"Removed: {say(gone)}") if x) or what[:80]
 def free(f):
     """the same name with a number if there is already such a file: nothing of the owner is ever written over"""
     stem, ext = os.path.splitext(f); n = 2
@@ -363,7 +370,7 @@ class Answer(BaseHTTPRequestHandler):
             elif part == ["videos"]: self.give(a.videos())
             elif part == ["cover"]: b = library.cover(APP, q.get("name", [""])[0]); self.give(b or b"", "image/jpeg" if b else "text/plain", bool(b), 200 if b else 404)
             elif part == ["days"]: self.give(diary.days())
-            elif part[0] == "day" and len(part) == 2 and part[1] in diary.days(): self.give(diary.told(part[1], in_words))
+            elif part[0] == "day" and len(part) == 2 and part[1] in diary.days(): self.give(diary.told(part[1], in_words, {os.path.basename(v["name"]): v["title"] for v in library.projects(APP)}))
             elif part == ["recordings"]: self.give(a.recordings())
             elif not s: self.give(b"", "text/plain", code=404)
             elif part == ["steps"]: self.give(a.steps())

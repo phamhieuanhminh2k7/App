@@ -57,7 +57,7 @@ class Chat:
     MOST, STEPS = 400, 80                                                   # lines kept in the panel, and steps of one subagent
     def __init__(self, folder, work, extra, tell, address, key, info, before=None, settings=None):
         """folder: where this video's conversation is kept. work: the folder Claude works in. extra: more folders it may read. info: the models. before: the conversation that was open, whose model a new one takes over. settings(): what the owner chose for the whole app"""
-        self.folder, self.work, self.extra, self.tell, self.address, self.key = folder, work, extra, tell, address, key; self.guard = threading.RLock(); self.proc = None; self.busy = False; self.live = ""; self.asks = {}; self.waiting = {}; self.helpers = {}; self.behind = []; self.last_error = ""; self.info = info; self.shorten = self.refused = False; self.settings = settings or (lambda: {}); self.clock = None; self.begun = None; self.counts = {}; self.meter = {}; self.full = 0; self.resume = 0; self.refused = False
+        self.folder, self.work, self.extra, self.tell, self.address, self.key = folder, work, extra, tell, address, key; self.guard = threading.RLock(); self.proc = None; self.busy = False; self.live = ""; self.asks = {}; self.waiting = {}; self.helpers = {}; self.behind = []; self.last_error = ""; self.info = info; self.shorten = self.refused = self.halting = False; self.settings = settings or (lambda: {}); self.clock = None; self.begun = None; self.counts = {}; self.meter = {}; self.full = 0; self.resume = 0; self.refused = False
         d = self.read(); new = "model" not in d and before; self.model = before.model if new else str(d.get("model") or ""); self.effort = before.effort if new else d.get("effort") if d.get("effort") in LEVELS else ""; self.mode = d["mode"] if d.get("mode") in MODES else "default"; self.take(d["talks"])
     def file(self): return os.path.join(self.folder, "chat.json")
     def read(self):
@@ -108,7 +108,7 @@ class Chat:
     def helper_ends(self, e, state, report=""):
         h = e["helper"]
         if h.pop("halt", False) or report.startswith("[Request interrupted"): state, report = "stopped", ""
-        if "[Subagent hand-back]" in report: report = next((s["text"] for s in reversed(h["steps"]) if s.get("says")), "")      # the same report, wrapped up for Claude
+        if "[Subagent hand-back]" in report or "SubagentHandback" in report: report = h.get("handed") or next((s["text"] for s in reversed(h["steps"]) if s.get("says")), "")      # the same report, wrapped up for Claude
         h.update(state=state, now="", ended=time.time()); h["report"] = (report or h["report"])[:6000]; self.moved(e, True)
     def task(self, o, tools):
         """news about a subagent: it started, goes on, ended"""
@@ -131,6 +131,7 @@ class Chat:
         if o["type"] == "assistant" and id: h["model"] = next((m["name"] for m in self.info.d["models"] if m["id"] == id), id)
         for c in content if isinstance(content, list) else []:
             if c.get("type") == "tool_use":
+                if c["name"] == "SubagentHandback": h["handed"] = str((c.get("input") or {}).get("message") or "")[:6000]; continue      # its report, on the way to Claude
                 w = in_words(c["name"], c.get("input") or {})
                 if w: h["steps"].append({"id": c["id"], "text": short(w, 200)}); h["now"] = h["steps"][-1]["text"]
             elif c.get("type") == "text" and o["type"] == "assistant" and c["text"].strip(): h["steps"].append({"text": c["text"].strip()[:2000], "says": True}); h["now"] = short(c["text"], 120)
@@ -234,6 +235,7 @@ class Chat:
     def waits_for_limit(self): return bool(self.resume and self.clock)
     def stop(self):
         """stops what Claude is doing; the conversation goes on"""
+        self.halting = self.busy
         for i in [i for i, q in self.asks.items() if not q["by"]]: self.answer(i, False)      # subagents go on: they are stopped one by one, or all, in their own list
         if self.alive(): self.send({"type": "control_request", "request_id": uuid.uuid4().hex, "request": {"subtype": "interrupt"}})
     def given(self, path): return bool(path) and any(same(path) == same(f["path"]) for e in self.log for f in e.get("files") or [])
@@ -420,6 +422,7 @@ class Chat:
                 self.say("error", f"Your Claude plan's limit is reached. It resets at {when(at)}." + (f" Claude goes on by itself at {when(at + 75)}; leave the app open." if soon else " Write \"continue\" then, and Claude goes on.")); self.wait_until(at + 75 if soon else 0)
             elif o.get("is_error") and o.get("subtype") != "error_during_execution": self.say("error", short(o.get("result") or o.get("subtype"), 400))
             for e in tools.values(): e.pop("running", None)
+            if self.halting: self.halting = False; self.say("note", "Stopped. What Claude had changed before that stays; Undo takes it back.")
             self.set_busy(False); self.tell({"type": "chat_all", **self.state()})
             try: self.refresh()
             except (OSError, AttributeError): pass

@@ -380,7 +380,7 @@ export async function load(v: number) {
   for (const [k, im] of frames) { const rn = k.split("/")[0]; if (p.media[rn]?.mark !== plan?.media[rn]?.mark) { im.close(); frames.delete(k); } }       // the footage itself is the same: its pictures stay
   hush(); plan = p; items = all; parent = up; zoneOf = zone; version = v; waiting = playing; at = Math.max(0, Math.min(at, p.total - 1 / p.fps)); shown = -1;
   if (screen.canvas.width !== p.W || screen.canvas.height !== p.H) { screen.canvas.width = p.W; screen.canvas.height = p.H; }
-  screen.imageSmoothingQuality = "high"; document.title = p.title; changed();
+  screen.imageSmoothingQuality = "high"; changed();
 }
 /** the sound of version v is ready. Until then the one before is heard */
 export async function listen(v: number) {

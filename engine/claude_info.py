@@ -52,7 +52,10 @@ class Info:
         """Claude Code says with every answer how full the limits are: so the numbers move while it works"""
         for k, kind in (("five_hour", "session"), ("seven_day", "weekly_all")):
             x, y = (w or {}).get(k) or {}, next((l for l in self.d["limits"] if l["kind"] == kind), None)
-            if y and isinstance(x.get("utilization"), (int, float)): y.update(percent=round(x["utilization"] * 100), until=datetime.datetime.fromtimestamp(x["resetsAt"], datetime.timezone.utc).isoformat() if x.get("resetsAt") else y["until"])
+            if not y or not isinstance(x.get("utilization"), (int, float)): continue
+            new, end = round(x["utilization"] * 100), x.get("resetsAt"); was = datetime.datetime.fromisoformat(str(y["until"]).replace("Z", "+00:00")).timestamp() if y.get("until") else 0
+            if end and abs(was - end) < 600: new = max(new, y["percent"])    # the two ways of asking round differently: within one limit it only goes up
+            y.update(percent=new, until=datetime.datetime.fromtimestamp(end, datetime.timezone.utc).isoformat() if end else y["until"])
         self.tell(self.state())
     def now(self):
         """how much of the 5-hour limit is used, in percent"""

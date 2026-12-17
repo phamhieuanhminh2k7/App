@@ -7,7 +7,7 @@ type Look = { theme: string; accent: string; text: string };
 type Post = (what: string, body: object) => Promise<any | null>;
 export const hooks = { open: async (_name: string) => {}, create: async (_title: string, _shape: string, _ask?: string) => {} };
 
-let post: Post, note: (t: string) => void, videos: Video[] = [], S: Record<string, any> = {}, work: { name: string | null; how: string } = { name: null, how: "" }, view = "projects";
+let post: Post, note: (t: string) => void, videos: Video[] = [], S: Record<string, any> = {}, work: Record<string, string> = {}, view = "projects";
 const root = document.documentElement, light = matchMedia("(prefers-color-scheme: light)"), $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
 const ACCENTS: [string, string][] = [["clay", "Clay"], ["blue", "Blue"], ["green", "Green"], ["violet", "Violet"], ["rose", "Rose"]];
 const SHAPES: [string, string, string][] = [["short", "Short with blurred frame", "Upright. Your recording in the middle, a blurred copy of it fills the rest"], ["upright", "Full upright", "Upright. The picture fills the whole screen"], ["wide", "Wide", "Sideways, for normal YouTube videos"]];
@@ -51,8 +51,8 @@ function go(k: string, load = true) {
 }
 export function show() { document.body.classList.add("at-home"); document.title = "Video app"; go(view); }
 export function hide() { document.body.classList.remove("at-home"); }
-/** the video in which Claude works right now */
-export function atWork(name: string | null, how = "") { work = { name, how }; if (view === "projects") drawCards(); }
+/** the videos in which something goes on right now, and what */
+export function atWork(L: Record<string, string>) { work = L; if (view === "projects") drawCards(); }
 
 async function refresh() {
   try { const a = await (await fetch("/videos")).json(); videos = Array.isArray(a) ? a : a.videos ?? a.items ?? []; } catch { note("The list of videos could not be read."); }
@@ -90,7 +90,7 @@ function card(v: Video) {
   pic.append(back, img); if (v.length) pic.append(make("span", "len", clock(v.length)));
   const t = make("span", "title", v.title); if (v.example) t.append(make("small", "tag", "Example"));
   meta.textContent = `${when(v.at)}${v.size ? ` · ${bytes(v.size)}` : ""}`; words.append(t, meta);
-  if (work.name === v.name || v.working) { c.classList.add("busy"); words.append(make("span", "working", work.how || "Claude is working")); }
+  if (work[v.name] || v.working) { c.classList.add("busy"); words.append(make("span", "working", work[v.name] || "Claude is working")); }
   open.append(pic, words); open.title = `Open "${v.title}"`; open.onclick = () => void hooks.open(v.name);
   more.innerHTML = `<svg viewBox="0 0 16 16"><path d="M3.5 8h.01M8 8h.01M12.5 8h.01" stroke-width="2.4"/></svg>`; more.setAttribute("aria-label", `More for "${v.title}"`); more.setAttribute("aria-haspopup", "true"); more.title = "More";
   more.onclick = e => { e.stopPropagation(); things(v, more); }; c.oncontextmenu = e => { e.preventDefault(); things(v, more); };
@@ -108,7 +108,7 @@ function ask(title: string, about: string, yes: string, field?: string, value = 
 async function rename(v: Video) { const t = await ask("Rename", "", "Rename", "Its title", v.title); if (t && t !== v.title && await post("rename", { name: v.name, title: t })) await refresh(); }
 async function copy(v: Video) { const a = await post("copy", { name: v.name }); if (!a) return; await refresh(); const n = a.name ?? videos.find(x => x.title === `${v.title} (copy)`)?.name; if (n) document.querySelector<HTMLElement>(`#home .card[data-name="${CSS.escape(n)}"] .open`)?.focus(); }
 async function binIt(v: Video) {
-  if (work.name === v.name) { note("Claude is working in this video. Stop it first."); return; }
+  if (work[v.name]) { note(`${work[v.name]}. Wait until it is done, or stop it first.`); return; }
   if (!await ask(`Move "${v.title}" to the recycle bin?`, "You can get it back from the Windows recycle bin, as long as the bin has not been emptied.", "Move to the bin")) return;
   const a = await post("bin", { name: v.name }); if (a && a.ok === false) note("It could not be moved to the recycle bin. Is a file of it still open somewhere?"); await refresh();
 }
@@ -135,7 +135,7 @@ function create() {
     for (const r of L.slice(0, 8)) { const b = make("button", "rec") as HTMLButtonElement; b.type = "button"; b.setAttribute("aria-pressed", "false"); b.append(make("b", "", r.name), make("small", "", `${new Date(r.at * 1000).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} · ${bytes(r.size)}${r.analyzed ? " · analyzed already" : ""}`)); b.onclick = () => { from = from === r ? null : r; for (const x of recs.children) x.setAttribute("aria-pressed", String(x === b && !!from)); }; recs.append(b); }
   }).catch(() => {});
   mark(); row.append(no, ok); f.append(make("h2", "", "New video"), t, make("div", "caption", "Format"), shapes, about, recs, row); d.append(f); document.body.append(d);
-  f.onsubmit = e => { e.preventDefault(); const title = t.value.trim() || "New video"; localStorage.setItem("shape", shape); d.close(); d.remove(); void hooks.create(title, shape, from ? `Make a new video from the recording "${from.name}" (${from.path}). ${from.analyzed ? "It is analyzed already." : "Analyze it first."} Show me the script to approve before anything else.` : undefined); };
+  f.onsubmit = e => { e.preventDefault(); const title = t.value.trim() || "New video"; localStorage.setItem("shape", shape); d.close(); d.remove(); void hooks.create(title, shape, from ? `Make a new video from the recording "${from.name}". ${from.analyzed ? "It is analyzed already." : "Analyze it first."} Show me the script to approve before anything else.` : undefined); };
   no.onclick = () => { d.close(); d.remove(); }; d.onclose = () => d.remove(); d.showModal(); t.focus();
 }
 

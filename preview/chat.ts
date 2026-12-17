@@ -60,8 +60,8 @@ const lowNow = () => { const log = el("log"); return log.scrollHeight - log.scro
 export const toEnd = () => { const log = el("log"); log.scrollTop = log.scrollHeight; };
 /** steps that follow each other become one line that can be opened; that the video was changed is always said */
 function sum(g: HTMLDetailsElement) {
-  const L = [...g.querySelectorAll<HTMLElement>(".tool")], on = L.find(x => x.dataset.state === "run"), made = L.filter(x => x.dataset.text!.startsWith("Changes the video") && x.dataset.state === "ok"), bad = L.every(x => x.dataset.state === "bad");
-  g.querySelector("summary")!.replaceChildren(make("span", on ? "dot run" : bad ? "dot bad" : made.length ? "dot made" : "dot"), make("span", "", on ? on.dataset.text! : L.length === 1 ? L[0].dataset.text! : made.length ? `Changed the video (${L.length} steps)` : `${L.length} steps`));
+  const L = [...g.querySelectorAll<HTMLElement>(".tool")], on = L.find(x => x.dataset.state === "run"), made = L.filter(x => x.dataset.text!.startsWith("Changes the video") && x.dataset.state === "ok"), undone = made.filter(x => /^Changes the video: undo/.test(x.dataset.text!)).length, kept = made.length - 2 * undone > 0, bad = L.every(x => x.dataset.state === "bad");
+  g.querySelector("summary")!.replaceChildren(make("span", on ? "dot run" : bad ? "dot bad" : made.length && kept ? "dot made" : "dot"), make("span", "", on ? on.dataset.text! : L.length === 1 ? L[0].dataset.text! : made.length ? kept ? `Changed the video (${L.length} steps)` : `Tried something and took it back (${L.length} steps)` : `${L.length} steps`));
 }
 // ---------- subagents ----------
 const STATE = { run: "working", done: "done", failed: "failed", stopped: "stopped" }, team = () => [...helpers.values()], helpers = new Map<string, Entry>();
@@ -128,10 +128,11 @@ export function waitsFor(at: number) {
   b.replaceChildren(make("span", "", later ? `The limit resets soon: Claude goes on by itself at ${new Date(at * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}` : "Claude was stopped by the limit, which has reset since"), x(later ? "Don't" : "Not now", "quiet", false), ...(later ? [] : [x("Go on", "main", true)]));
 }
 export const restsUntil = () => resume * 1000 > Date.now() ? resume : 0;
-export function setBusy(b: boolean) { busy = b; state(); }
+let stopping = false;
+export function setBusy(b: boolean) { busy = b; if (!b) stopping = false; state(); }
 function state() { const w = atWork(); if (w && !since) since = Date.now(); if (!w) since = 0; el("working").hidden = !w; el("working").classList.toggle("waits", !busy); tick(); buttons(); el<HTMLButtonElement>("folder").disabled = w; }
 /** what Claude itself does: works, or waits for what goes on behind it */
-function doing() { if (busy) return "Claude is working"; const n = behind - others, L = [n > 0 ? `${n} ${n === 1 ? "subagent" : "subagents"}` : "", others > 0 ? `${others} ${others === 1 ? "step" : "steps"} in the background` : ""].filter(Boolean); return `Claude waits for ${L.join(" and ")}`; }
+function doing() { if (busy) return stopping ? "Stopping" : "Claude is working"; const n = behind - others, L = [n > 0 ? `${n} ${n === 1 ? "subagent" : "subagents"}` : "", others > 0 ? `${others} ${others === 1 ? "step" : "steps"} in the background` : ""].filter(Boolean); return `Claude waits for ${L.join(" and ")}`; }
 function tick() { for (const x of document.querySelectorAll<HTMLElement>("[data-clock]")) { const h = helpers.get(x.dataset.clock!)?.helper; if (h) x.textContent = lasted(h); } if (!atWork()) return; const s = Math.floor((Date.now() - since) / 1000); el("working").querySelector("span")!.textContent = `${doing()}${s < 3 ? "" : s < 60 ? `, ${s} s` : `, ${Math.floor(s / 60)} min ${s % 60} s`}`; }
 export function live(text: string) { const l = el("live"), low = lowNow(); write(l, text); l.hidden = !text; if (low) toEnd(); }
 export function entry(e: Entry) { if (e.kind === "claude") live(""); el("hello").hidden = true; show(e); }
@@ -178,7 +179,7 @@ function until(s: string | null) {
 function meters() {
   const c = chosen.context, box = el("context"), u = el("usage"), L = info.limits.filter(l => l.kind === "session" || l.kind === "weekly_all" || l.percent >= 75).slice(0, 3);
   box.replaceChildren(make("span", "", "Context"), bar(part()), make("em", "", !c ? "empty" : c.max ? `${Math.round(part())}%` : many(c.used))); box.title = "How full this conversation is"; u.hidden = !L.length; u.title = "How much of your Claude plan is used";
-  u.replaceChildren(...L.flatMap(l => [make("span", "", l.kind === "session" ? "5 hours" : l.kind === "weekly_all" ? "Week" : l.name.replace("Week, only ", "")), bar(l.percent), make("em", "", `${Math.round(l.percent)}%`)]));
+  u.replaceChildren(...L.flatMap(l => [make("span", "", l.kind === "session" ? "5 hours" : l.kind === "weekly_all" ? "Week" : l.name.replace("Week, only ", "")), bar(l.percent), make("em", "", `${Math.round(l.percent)}% used`)]));
 }
 function contextMenu() {
   again = menu(el("context"), 330, box => {
@@ -235,7 +236,7 @@ export function start(p: Post, about: () => string, marks: () => Mark[], sent: (
     const t = box.value.trim(), m = marks().filter(x => x.crop || x.note.trim()), f = files; if ((!t && !f.length && !m.some(x => x.note.trim())) || coming) return; box.value = ""; files = []; waiting(); grow();
     if (await post("say", { text: t, context: context(), marks: m, files: f.map(x => x.id) })) sent(); else { box.value ||= t; files = [...f, ...files]; waiting(); grow(); }      // nothing written is ever lost
   };
-  box.oninput = grow; box.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); void send(); } }; el("send").onclick = () => void send(); el("stop").onclick = () => void post("stop", {});
+  box.oninput = grow; box.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); void send(); } }; el("send").onclick = () => void send(); el("stop").onclick = () => { stopping = true; tick(); void post("stop", {}); };
   el("team").onclick = toTeam; el("composer").onclick = e => { if (e.target === el("composer")) box.focus(); };
   el("fresh").onclick = async () => { if (shown.size) { if (atWork() && !await question("Start a new chat?", "Claude is still working: a new chat stops it, and its subagents. The video stays as it is.", "New chat")) return; await post("fresh", {}); } box.focus(); };
   el("older").onclick = async () => { const L: { id: string; first: string; at: number; lines: number }[] = await (await fetch("/chats")).json(); menu(el("older"), 330, b => b.append(make("div", "caption", "Earlier chats about this video"), ...(L.length ? L.map(c => choice({ label: c.first, about: new Date(c.at * 1000).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), run: () => void post("chat_back", { id: c.id }) })) : [make("p", "", "None yet. A chat you leave with \"New chat\" is kept here.")]))); };

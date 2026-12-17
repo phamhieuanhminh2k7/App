@@ -65,13 +65,16 @@ export function noteHere() {
 export function setGuide(on: boolean) { guide = on; localStorage.setItem("guide", on ? "1" : ""); draw(); } export const guided = () => guide;
 export const waiting = () => marks;
 export function clear() { marks = []; show(); }
+/** Esc: the marks go, but nothing that was written */
+export function clearPlain() { if (marks.some(m => !m.note.trim())) { marks = marks.filter(m => m.note.trim()); show(); } }
 let changed = () => {}; export const onMarks = (f: () => void) => { changed = f; };
 /** now: the one to write about right away. goOn: the video was playing, so it goes on after Enter */
 function show(now?: Mark, goOn = false) {
-  changed();
+  changed(); let first: HTMLInputElement | null = null;
   const box = el("marks"); box.replaceChildren(); box.hidden = !marks.length;
   for (const m of marks) { const d = document.createElement("div"), im = document.createElement("img"), s = document.createElement("span"), x = document.createElement("button"); if (m.crop) im.src = m.crop; im.alt = ""; const b = document.createElement("b"), i = document.createElement("input"); b.textContent = m.title; i.value = m.note; i.maxLength = 1000; i.placeholder = m.crop ? "What about it? (or write below)" : "What should be different here?"; i.setAttribute("aria-label", `Note at ${m.title}`); s.append(b, i);
-    i.oninput = () => { m.note = i.value; changed(); }; i.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); i.blur(); if (goOn && m === now) player.play(true); } else if (e.key === "Escape") { e.stopPropagation(); i.blur(); } }; if (m === now) setTimeout(() => { i.focus(); d.scrollIntoView({ block: "nearest" }); }); x.textContent = "×"; x.title = "Not this one"; x.onclick = () => { marks = marks.filter(y => y !== m); show(); }; if (!m.crop) { const p = document.createElement("i"); p.textContent = "✎"; d.append(p); } else d.append(im); d.append(s, x); box.append(d); }
+    i.oninput = () => { m.note = i.value; changed(); }; i.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); i.blur(); if (goOn && m === now) player.play(true); } else if (e.key === "Escape") { e.stopPropagation(); i.blur(); } }; if (m === now) first = i; x.textContent = "×"; x.title = "Not this one"; x.onclick = () => { marks = marks.filter(y => y !== m); show(); }; if (!m.crop) { const p = document.createElement("i"); p.textContent = "✎"; d.append(p); } else d.append(im); d.append(s, x); box.append(d); }
+  (first as HTMLInputElement | null)?.focus();      // at once: the next key already belongs to the note
 }
 
 // ---------- over the picture: frames and names ----------

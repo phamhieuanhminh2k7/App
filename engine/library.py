@@ -98,7 +98,8 @@ def rename(app, name, title):
 
 def copy(app, name):
     """a new project beside it: same pictures and sounds, no chat, no history, no finished file. -> its name"""
-    old = folder(app, name); p = read(os.path.join(old, "project.json")); title = f"{p['title']} (copy)"[:80]
+    old = folder(app, name); p = read(os.path.join(old, "project.json")); first = re.sub(r" \(copy(?: \d+)?\)$", "", p["title"])[:68]; there = {v["title"] for v in projects(app)}; title, k = f"{first} (copy)", 2
+    while title in there: title = f"{first} (copy {k})"; k += 1
     base = re.sub(r"[^a-z0-9]+", "_", title.lower()).strip("_")[:40] or "video"; n, k = base, 2
     while os.path.exists(os.path.join(app, "projects", n)): n = f"{base}_{k}"; k += 1
     new = os.path.join(app, "projects", n); os.makedirs(os.path.join(app, "projects"), exist_ok=True)
@@ -109,7 +110,10 @@ def copy(app, name):
         if rel.startswith(".."): p["folders"][k2] = v if os.path.isabs(v) else full.replace("\\", "/")
         elif rel.split(os.sep)[0] in LEFT_OUT: p["folders"][k2] = full.replace("\\", "/")
         else: p["folders"][k2] = os.path.join(new, os.path.relpath(full, os.path.realpath(old))).replace("\\", "/").rstrip("/.") or new.replace("\\", "/")
-    p["title"] = title; save(os.path.join(new, "project.json"), p, True); return f"projects/{n}"
+    p["title"] = title; save(os.path.join(new, "project.json"), p, True)
+    for f in ("cover.jpg", "cover.json"):                                # it looks the same until it is changed
+        if os.path.exists(os.path.join(old, "cache", f)): os.makedirs(os.path.join(new, "cache"), exist_ok=True); shutil.copyfile(os.path.join(old, "cache", f), os.path.join(new, "cache", f))
+    return f"projects/{n}"
 
 
 class SHFILEOPSTRUCTW(ctypes.Structure):

@@ -15,10 +15,10 @@ async function post(what: string, body: object): Promise<any> {
   if (!r.ok) { note(await r.text()); return null; } return r.json();
 }
 let fading = 0;
-/** a short message over the picture, or over the start page. With buttons it stays until one is clicked */
+/** a short message over the picture, or over the start page. With buttons it stays a little longer */
 function note(text: string, ...does: [string, () => void][]) {
   const n = el("note"), row = n.querySelector<HTMLElement>(".row")!; (document.body.classList.contains("at-home") ? document.body : el("stage")).append(n); n.querySelector("span")!.textContent = text; n.hidden = !text; row.hidden = !does.length; clearTimeout(fading);
-  row.replaceChildren(...[...does, ...(does.length ? [["Close", () => {}] as [string, () => void]] : [])].map(([t, f]) => { const b = make("button", "", t); b.onclick = () => { n.hidden = true; f(); }; return b; })); if (text && !does.length) fading = window.setTimeout(() => { n.hidden = true; }, 7000);
+  row.replaceChildren(...[...does, ...(does.length ? [["Close", () => {}] as [string, () => void]] : [])].map(([t, f]) => { const b = make("button", "", t); b.onclick = () => { n.hidden = true; f(); }; return b; })); if (text) fading = window.setTimeout(() => { n.hidden = true; }, does.length ? 25000 : 7000);
 }
 async function back(what: "undo" | "redo") { const a = await post("edit", { calls: [{ do: what }] }); if (a && !a.ok) note(a.answer.replace(/^Refused, nothing was changed:\n/, "")); }
 
@@ -32,7 +32,7 @@ const context = () => player.plan ? `the preview stands at ${marks.moment(player
 // ---------- news from the engine ----------
 function state(s: State) { busy = busy.then(() => take(s)).catch(e => note(`The preview could not follow: ${e}`)); }
 async function take(s: State) {
-  last = s; if (s.project !== project) { project = s.project; version = 0; player.forget(); strip.clear(); marks.clear(); el("cover").hidden = false; void list(); }
+  last = s; if (s.project !== project) { project = s.project; version = 0; el("empty").hidden = true; if (made) making(made); player.forget(); strip.clear(); marks.clear(); el("cover").hidden = false; void list(); }
   if (!project) { if (!document.body.classList.contains("at-home")) goHome(); return; }
   if (s.version && s.version !== version) {
     version = s.version; await player.load(version); el("cover").hidden = true; el("empty").hidden = player.plan.tracks.some(t => t.items.length > 0);
@@ -57,11 +57,12 @@ let wasAtWork = false;
 function busyAt() {
   const w = chat.atWork(); if (wasAtWork && !w) tellOwner(chat.restsUntil() ? "The limit is reached. Claude goes on by itself after the reset." : "Claude is done."); wasAtWork = w;
   if (settings.tell && "Notification" in window && Notification.permission === "default") void Notification.requestPermission();
-  const r = chat.restsUntil(); home.atWork(chat.atWork() || r || exporting ? project : null, chat.atWork() ? "Claude is working" : exporting ? "The video file is being made" : r ? `Claude goes on at ${new Date(r * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}` : ""); }
+  const r = chat.restsUntil(), L: Record<string, string> = {}; if (exporting) L[exporting] = "The video file is being made";
+  if (project && (chat.atWork() || r)) L[project] = chat.atWork() ? "Claude is working" : `Claude goes on at ${new Date(r * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`; home.atWork(L); }
 home.hooks.open = async name => { if (name !== project) { if (!await leave() || !await post("open", { name })) return; } goEdit(); };
 home.hooks.create = async (title, shape, ask) => { if (await leave() && await post("new", { title, shape })) { goEdit(); if (ask) chat.put(ask); } };
 type Settings = { out: string; tell?: boolean; phone?: boolean; [k: string]: unknown };
-let settings: Settings = { out: "" }, exporting = false;
+let settings: Settings = { out: "" }, exporting = "", made: Made | null = null; type Made = { busy: boolean; text: string; share: number; file: string; project?: string };
 let videos: { name: string; title: string; at: number }[] = [];
 async function list() { videos = await (await fetch("/videos")).json(); const t = videos.find(v => v.name === project)?.title ?? project ?? ""; el("videos").querySelector("span")!.textContent = t; if (!document.body.classList.contains("at-home")) document.title = t ? `${t} - Video app` : "Video app"; }
 const when = (s: number) => { const d = new Date(s * 1000), n = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 864e5); return n === 0 ? `today at ${d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}` : n === 1 ? "yesterday" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
@@ -71,8 +72,8 @@ async function choose() {
   await list(); menu(el("videos"), 340, box => box.append(choice({ label: "+ New video...", run: async () => { const t = await question("New video", "It starts empty. Then tell Claude what to make.", "Start", "Its title"); if (t && await leave()) void post("new", { title: t }); } }), make("hr"), make("div", "caption", "Your videos"), ...videos.map(v => choice({ label: v.title, about: `Changed ${when(v.at)}`, on: v.name === project, run: async () => { if (v.name !== project && await leave()) void post("open", { name: v.name }); } }))));
 }
 // ---------- the finished file ----------
-function making(m: { busy: boolean; text: string; share: number; file: string }) {
-  const b = el<HTMLButtonElement>("export"), was = exporting; exporting = m.busy; b.disabled = m.busy; b.querySelector("span")!.textContent = m.busy ? `Making the video: ${m.text}` : "Make the video file"; b.querySelector("i")!.style.width = m.busy ? `${m.share * 100}%` : "0"; busyAt();
+function making(m: Made) {
+  const b = el<HTMLButtonElement>("export"), was = exporting, here = m.busy && m.project === project; made = m; exporting = m.busy ? m.project ?? project ?? "" : ""; b.disabled = m.busy; b.title = m.busy && !here ? "Another video is being made into a file right now. One at a time" : "Makes the finished video file; you choose where it goes"; b.querySelector("span")!.textContent = here ? `Making the video: ${m.text}` : "Make the video file"; b.querySelector("i")!.style.width = here ? `${m.share * 100}%` : "0"; busyAt();
   if (!m.busy && was) tellOwner(m.text);
   if (!m.busy && was) note(m.text, ...(m.file ? [["Show it in its folder", () => void post("reveal", { made: true })] as [string, () => void]] : []));
 }
@@ -116,7 +117,7 @@ function setFull(on: boolean) { if (on === isFull() || (on && !player.plan)) ret
 el("full").onclick = () => setFull(!isFull()); addEventListener("pointermove", wake); el("play").addEventListener("click", wake); document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) setFull(false); });
 addEventListener("keydown", e => {
   const t = e.target as HTMLElement; if (document.body.classList.contains("at-home") || !player.plan || ["TEXTAREA", "INPUT"].includes(t.tagName) || t.closest(".menu, dialog")) return; const k = e.key.toLowerCase(), c = e.ctrlKey || e.metaKey, by = (d: number) => () => player.jump(player.now().at + d * (e.shiftKey ? 1.01 / player.plan.fps : 1));
-  const f = c && k === "z" ? () => void back(e.shiftKey ? "redo" : "undo") : c && k === "y" ? () => void back("redo") : c ? null : k === " " ? go : k === "n" ? () => el("noting").click() : k === "f" ? () => setFull(!isFull()) : k === "escape" && isFull() ? () => setFull(false) : k === "arrowleft" ? by(-1) : k === "arrowright" ? by(1) : k === "escape" ? marks.clear : null;
+  const f = c && k === "z" ? () => void back(e.shiftKey ? "redo" : "undo") : c && k === "y" ? () => void back("redo") : c ? null : k === " " ? go : k === "n" ? () => el("noting").click() : k === "f" ? () => setFull(!isFull()) : k === "escape" && isFull() ? () => setFull(false) : k === "arrowleft" ? by(-1) : k === "arrowright" ? by(1) : k === "escape" ? marks.clearPlain : null;
   if (f) { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); f(); }
 });
 Object.assign(window, { app: { context, state: () => last, marks: marks.waiting } });

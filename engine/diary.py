@@ -25,18 +25,18 @@ def worth(models):
     """what the tokens would cost without a plan: the fairest way to compare two answers"""
     return sum(p[0] * u.get("inputTokens", 0) + p[1] * u.get("cacheCreationInputTokens", 0) + p[2] * u.get("cacheReadInputTokens", 0) + p[3] * u.get("outputTokens", 0) for m, u in (models or {}).items() for k, p in PRICE.items() if k in m) / 1e6
 def days(): return sorted((f[:-6] for f in os.listdir(LOGS) if f.endswith(".jsonl")), reverse=True) if os.path.isdir(LOGS) else []
-def told(day, in_words):
+def told(day, in_words, titles=None):
     """one day, request by request: what was asked, what Claude did, what it took, what went wrong"""
     out, seen, now = [], {}, {}                                             # now: the request each video is at
-    def entry(o, kind, text): e = {"at": o["at"][11:16], "kind": kind, "video": os.path.basename(str(o.get("video") or "")), "text": text, "steps": [], "answer": "", "problems": [], "worth": 0.0, "seconds": 0, "subagents": 0}; out.append(e); return e
+    def entry(o, kind, text): e = {"at": o["at"][11:16], "kind": kind, "video": (titles or {}).get(os.path.basename(str(o.get("video") or "")), os.path.basename(str(o.get("video") or "")).replace("_", " ")), "text": text, "steps": [], "answer": "", "problems": [], "worth": 0.0, "seconds": 0, "subagents": 0}; out.append(e); return e
     with open(os.path.join(LOGS, day + ".jsonl"), encoding="utf-8") as f:
         for l in f:
             try: o = json.loads(l); w = o["what"]
             except (ValueError, KeyError): continue
             v = os.path.basename(str(o.get("video") or "")); e = now.get(v)
             if w == "owner": notes = [f"{m['note']}" for m in o.get("marks") or [] if isinstance(m, dict) and m.get("note")]; now[v] = entry(o, "ask", "\n".join([x for x in [o.get("text")] if x] + notes) or "(a file or a mark)"); continue
-            if w == "export": e = entry(o, "file", f"Made a video file: {o.get('name')}.mp4"); now["file"] = e; continue
-            if w == "export done" and now.get("file"): now["file"].update(seconds=o.get("seconds") or 0, answer=o.get("file") or "", problems=[o["why"]] if o.get("why") else []); continue
+            if w == "export": e = entry(o, "file", f"Started to make a video file: {o.get('name')}.mp4"); now["file"] = e; continue
+            if w == "export done" and now.get("file"): now["file"].update(text=f"{'Made' if o.get('ok') else 'Could not make'} a video file: {os.path.basename(o.get('file') or '') or now['file']['text'].split(': ')[-1]}", seconds=o.get("seconds") or 0, answer=o.get("file") or "", problems=[o["why"]] if o.get("why") else []); continue
             if w == "note" and str(o.get("text")).startswith("The limit has reset"): now[v] = entry(o, "auto", "Went on by itself after the limit had reset"); continue
             if not e: continue
             if w == "claude":
