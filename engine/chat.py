@@ -68,7 +68,7 @@ class Chat:
         return d
     def take(self, talks):
         """goes on with the conversation that belongs to the folder"""
-        self.talks = talks; t = talks.get(same(self.work), {}); self.session, self.fork = t.get("session"), bool(t.get("fork")); self.context = t.get("context"); self.last, self.warm = t.get("last") or 0, t.get("warm") or ""; self.log = [x for x in t.get("log") or [] if x["kind"] != "ask" or x.get("done")]
+        self.talks = talks; t = talks.get(same(self.work), {}); self.session, self.fork = t.get("session"), bool(t.get("fork")); self.context = t.get("context"); self.last, self.warm, self.notes_from = t.get("last") or 0, t.get("warm") or "", t.get("notes_from"); self.log = [x for x in t.get("log") or [] if x["kind"] != "ask" or x.get("done")]
         for e in self.log:
             if e.get("helper", {}).get("state") == "run": e["helper"].update(state="stopped", now="")      # the program ended while it worked
         self.wait_until(t.get("resume") or 0, False)
@@ -77,8 +77,10 @@ class Chat:
         self.close(); self.keep(); self.work = work; self.take(self.talks); self.tell({"type": "chat_all", **self.state()})
     def elsewhere(self): return [t["work"] for k, t in self.talks.items() if k != same(self.work) and t.get("log")]
     def keep(self):
+        with self.guard: self._keep()                                        # the window, Claude and the clock may all want to write at the same moment
+    def _keep(self):
         os.makedirs(self.folder, exist_ok=True)
-        with open(self.file() + ".new", "w", encoding="utf-8") as f: self.talks[same(self.work)] = {"work": self.work, "session": self.session, "fork": self.fork, "context": self.context, "last": self.last, "warm": self.warm, "resume": self.resume, "log": self.log[-self.MOST:]}; json.dump({"model": self.model, "effort": self.effort, "mode": self.mode, "talks": self.talks}, f, ensure_ascii=False)
+        with open(self.file() + ".new", "w", encoding="utf-8") as f: self.talks[same(self.work)] = {"work": self.work, "session": self.session, "fork": self.fork, "context": self.context, "last": self.last, "warm": self.warm, "resume": self.resume, "notes_from": self.notes_from, "log": self.log[-self.MOST:]}; json.dump({"model": self.model, "effort": self.effort, "mode": self.mode, "talks": self.talks}, f, ensure_ascii=False)
         os.replace(self.file() + ".new", self.file())
     def go_along(self, folder):
         """Claude opened another video: the conversation goes on there. If the owner comes back to this one, it goes its own way from here"""
@@ -189,6 +191,8 @@ class Chat:
         self.say("you", text, **({"marks": shown} if shown else {}), **({"files": [{k: f.get(k) for k in ("name", "kind", "size", "path", "thumb")} for f in files]} if files else {}))
         self.diary("owner", text=text, context=context, marks=[str(m["about"])[:4000] for m in marks], files=[f["path"] for f in files]); self.hand_over(content + ([{"type": "text", "text": text}] if text else []))
     def hand_over(self, content):
+        with self.guard: self._hand_over(content)                           # the owner and the clock may come at the same moment
+    def _hand_over(self, content):
         if not (self.at_work() and self.begun): self.begun, self.counts = {"limits": self.info.now(), "at": time.time()}, {}
         self.busy_before = self.busy; self.set_busy(True)
         try:
@@ -199,15 +203,16 @@ class Chat:
     # ---------- saving usage ----------
     def lighter(self):
         """a long conversation that Claude would have to take in again completely starts afresh from short notes. Gives these notes, or nothing"""
-        path = memory.place(self.work, self.session) if self.session and (self.shorten or self.settings().get("small", True)) and not self.behind and not (self.alive() and self.busy_before) else None
+        from_ = self.session or self.notes_from                              # notes_from: the notes were made, but Claude never got them
+        path = memory.place(self.work, from_) if from_ and (self.shorten or self.settings().get("small", True)) and not self.behind and not (self.alive() and self.busy_before) else None
         if not path: return []
         used, at, model = memory.state(path); now = (self.info.model(self.model or self.info.d["usual"]["model"]) or {}).get("id", ""); rested = time.time() - at > memory.RESTS
         asked, self.shorten = self.shorten, False
-        if not asked and (used < memory.LONG or not (rested or (now and model and now != model))): return []
+        if not asked and self.session and (used < memory.LONG or not (rested or (now and model and now != model))): return []
         try: text = memory.notes(path, in_words)
         except Exception as e: print("notes:", repr(e), flush=True); return []
         if self.alive(): p, self.proc = self.proc, None; p.kill()
-        self.diary("light memory", tokens=used, notes=len(text) // 4, why="the owner asked" if asked else "rested" if rested else "another model", before=self.session); self.session, self.fork, self.context = None, False, None; self.keep(); self.told()
+        self.diary("light memory", tokens=used, notes=len(text) // 4, why="the owner asked" if asked else "rested" if rested else "another model", before=from_); self.notes_from, self.session, self.fork, self.context = from_, None, False, None; self.keep(); self.told()
         self.say("note", f"To save your usage, Claude goes on from short notes of this chat (about {max(1, round(len(text) / 4000))},000 tokens instead of {used // 1000},000)" + ("." if asked else ": it had rested for more than an hour, so everything would have been read again." if rested else ": another model would have had to read everything again.")); return [{"type": "text", "text": text}]
     # ---------- the limit of the plan ----------
     def wait_until(self, at, late=True):
@@ -218,7 +223,8 @@ class Chat:
         if self.resume and (late or at > time.time()) and self.settings().get("resume", True): self.clock = threading.Timer(max(5, at - time.time()), self.go_on); self.clock.daemon = True; self.clock.start()
         if was != self.resume: self.keep(); self.tell({"type": "resume", "at": self.resume})
     def go_on(self):
-        if self.busy or not self.resume: return
+        self.clock = None
+        if self.busy or not self.resume: self.wait_until(0); return
         self.wait_until(0); self.say("note", "The limit has reset, so Claude goes on where it stopped."); self.hand_over([{"type": "text", "text": "[app: you were stopped in the middle of your work by the limit of the owner's plan. It has reset now. The owner did not write this and may be away.] Go on exactly where you stopped, with what the owner asked for and approved before; nothing more. If something needs their yes, finish the rest and then ask."}])
     def waits_for_limit(self): return bool(self.resume and self.clock)
     def stop(self):
@@ -301,7 +307,7 @@ class Chat:
         first = next((e for e in self.log if e["kind"] == "you"), None)
         if not first: return
         d = os.path.join(self.folder, "chats"); os.makedirs(d, exist_ok=True)
-        with open(os.path.join(d, uuid.uuid4().hex[:12] + ".json"), "w", encoding="utf-8") as f: json.dump({"work": self.work, "first": short(first["text"] or "a file", 120), "at": self.log[-1].get("at") or time.time(), "session": self.session, "context": self.context, "last": self.last, "warm": self.warm, "log": self.log[-self.MOST:]}, f, ensure_ascii=False)
+        with open(os.path.join(d, uuid.uuid4().hex[:12] + ".json"), "w", encoding="utf-8") as f: json.dump({"work": self.work, "first": short(first["text"] or "a file", 120), "at": self.log[-1].get("at") or time.time(), "session": self.session, "context": self.context, "last": self.last, "warm": self.warm, "notes_from": self.notes_from, "log": self.log[-self.MOST:]}, f, ensure_ascii=False)
     def everything(self):
         """what was said in all chats about this video"""
         out, d = list(self.log), os.path.join(self.folder, "chats")
@@ -318,8 +324,8 @@ class Chat:
     def bring_back(self, i):
         f = os.path.join(self.folder, "chats", i + ".json")
         if not (i.isalnum() and os.path.exists(f)): raise ValueError("this chat is not there any more")
-        x = json.load(open(f, encoding="utf-8")); self.close(); self.put_away(); self.talks[same(self.work)] = {k: x.get(k) for k in ("work", "session", "context", "last", "warm", "log")}; self.take(self.talks); self.keep(); os.remove(f); self.tell({"type": "chat_all", **self.state()})
-    def fresh(self): self.diary("new chat"); self.close(); self.put_away(); self.wait_until(0); self.last, self.warm, self.session, self.log, self.fork, self.context = 0, "", None, [], False, None; self.keep(); self.tell({"type": "chat_all", **self.state()})
+        x = json.load(open(f, encoding="utf-8")); self.close(); self.put_away(); self.talks[same(self.work)] = {k: x.get(k) for k in ("work", "session", "context", "last", "warm", "notes_from", "log")}; self.take(self.talks); self.keep(); os.remove(f); self.tell({"type": "chat_all", **self.state()})
+    def fresh(self): self.diary("new chat"); self.close(); self.put_away(); self.wait_until(0); self.notes_from = None; self.last, self.warm, self.session, self.log, self.fork, self.context = 0, "", None, [], False, None; self.keep(); self.tell({"type": "chat_all", **self.state()})
 
     # ---------- its questions ----------
     def answer(self, i, yes, always=False, answers=None):
@@ -350,6 +356,7 @@ class Chat:
     def listen(self, proc):
         tools = {}
         for l in proc.stdout:
+            if self.proc is not proc: continue                               # left behind: what it still says is about a conversation that went on elsewhere
             try: self.heard(json.loads(l), tools)
             except ValueError: continue
             except Exception as e: print("chat:", e.__class__.__name__, e, flush=True)
@@ -359,7 +366,7 @@ class Chat:
             if self.busy or code: self.say("error", f"Claude Code stopped. {self.last_error}".strip()); self.set_busy(False)
     def heard(self, o, tools):
         t, helper = o.get("type"), o.get("parent_tool_use_id"); self.write_down(o, t, helper)
-        if t == "system" and o.get("subtype") == "init" and o.get("session_id") != self.session: self.session, self.fork = o["session_id"], False; self.keep()
+        if t == "system" and o.get("subtype") == "init" and (o.get("session_id") != self.session or self.notes_from): self.session, self.fork, self.notes_from = o["session_id"], False, None; self.keep()
         elif t == "stream_event" and not helper:
             e = o["event"]; d = e.get("delta", {})
             if e.get("type") == "message_start": self.set_busy(True)

@@ -106,6 +106,7 @@ class App:
         f = {"id": i, "name": os.path.basename(path), "kind": kind, "size": os.path.getsize(path), "path": path, "copied": copied, "thumb": i + ".jpg" if os.path.exists(thumb) else ""}; self.files[i] = f; return f
     def take_in(self, name, length, read):
         """a file that was dropped on the window or pasted: copied piece by piece, so a long recording is no problem"""
+        if not self.show: raise check.Refused("Open a video first, then give Claude the file.")
         name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", os.path.basename(str(name).replace("\\", "/"))).strip(" .")[-120:] or "file"; folder = os.path.join(self.show.dir, "files"); os.makedirs(folder, exist_ok=True)
         if length > shutil.disk_usage(folder).free - 2e9: raise check.Refused(f"There is not enough free space on the disk for {name} ({size(length)}).")
         stem, ext = os.path.splitext(name); path, n = os.path.join(folder, name), 2
@@ -164,7 +165,11 @@ class App:
         except OSError: raise check.Refused(f"This folder cannot be used: {folder}")
         if min(shutil.disk_usage(folder).free, shutil.disk_usage(s.dir).free) < 1.5e9: raise check.Refused("There is not enough free space on the disk for a finished video (1.5 GB is needed while it is made).")
         self.making = {"busy": True, "text": "starting...", "share": 0, "file": ""}; diary.note("export", video=self.name(), folder=folder, name=name); self.tell({"type": "making", **self.making}); threading.Thread(target=self.make, args=(s.path, folder, name, self.settings.d["phone"] if phone is None else bool(phone)), daemon=True).start(); return f"Started. It takes a few minutes; the app shows how far it is. The file will be {folder}/{name}.mp4"
-    def make(self, path, folder, name, phone=False):
+    def make(self, *a):
+        try: self._make(*a)
+        except Exception as e:
+            print("make:", repr(e), flush=True); m = self.making; m.update(busy=False, share=0, file="", text=f"The video could not be made ({e.__class__.__name__}: {e})"); diary.note("export done", ok=False, why=repr(e)); self.tell({"type": "making", **m})
+    def _make(self, path, folder, name, phone=False):
         m, tmp = self.making, os.path.join(os.path.dirname(path), "cache", "finished.mp4"); last = ""; t0 = time.time()
         p = subprocess.Popen([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(HERE, "render.py"), path, "--out", tmp], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         for l in p.stdout:
@@ -172,17 +177,15 @@ class App:
             m.update(text=f"{round(done * 100)}%" + (f", about {max(1, round(left / 60))} min left" if left else "") if g else short_line(last), share=done); self.tell({"type": "making", **m})
         ok, f, why = p.wait() == 0, f"{folder}/{name}.mp4", last
         if ok:
-            n = 2
-            while os.path.exists(f): f = f"{folder}/{name} {n}.mp4"; n += 1
+            f = free(f)
             try: shutil.move(tmp, f)
             except OSError as e: ok, why = False, f"it could not be put into {folder} ({e})"
         small = ""
-        if ok and phone: m.update(text="the small copy for the phone...", share=1); self.tell({"type": "making", **m}); small = " (and a small copy for the phone)" if self.small_copy(f) else ". The small copy for the phone did not work"
+        if ok and phone: m.update(text="the small copy for the phone...", share=1); self.tell({"type": "making", **m}); small = " (and a small copy for the phone)" if self.small_copy(f, os.path.dirname(tmp)) else ". The small copy for the phone did not work"
         m.update(busy=False, share=1 if ok else 0, text=f"The video is ready: {os.path.basename(f)}{small}" if ok else f"The video could not be made: {why}", file=f if ok else ""); diary.note("export done", ok=ok, file=m["file"], seconds=round(time.time() - t0), why="" if ok else why); self.tell({"type": "making", **m})
     def picture(self, at):
         """this very moment as a picture in full size, for a thumbnail"""
-        s = self.show; b = s.real(min(s.dr.count - 1, max(0, round(at * s.dr.fps)))); os.makedirs(self.out(), exist_ok=True); base = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "", s.plan["title"]).strip(" .")[:100] or "video"; name, n = f"{base} at {at:.1f} s.jpg", 2
-        while os.path.exists(os.path.join(self.out(), name)): name = f"{base} at {at:.1f} s {n}.jpg"; n += 1
+        s = self.show; b = s.real(min(s.dr.count - 1, max(0, round(at * s.dr.fps)))); os.makedirs(self.out(), exist_ok=True); base = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "", s.plan["title"]).strip(" .")[:100] or "video"; name = os.path.basename(free(os.path.join(self.out(), f"{base} at {at:.1f} s.jpg")))
         Image.open(io.BytesIO(b)).convert("RGB").save(os.path.join(self.out(), name), quality=95); return name
     def steps(self):
         """every version of the open video, newest first, with the words of the owner that led to it"""
@@ -192,10 +195,10 @@ class App:
             except (ValueError, KeyError): t = 0
             why = next((x for at, x in reversed(asked) if at <= t + 1), "") if s.get("who") == "Claude" else ""; out.append({"n": n, "at": t, "who": s.get("who"), "what": str(s.get("what"))[:300], "why": why[:160], "now": n == h.at})
         return out[::-1]
-    def small_copy(self, f, most=28.5):
+    def small_copy(self, f, work, most=28.5):
         """a copy under 30 MB, so it can be sent to the phone. most: megabytes"""
         try:
-            long = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True, timeout=60).stdout); rate = min(6000, int(most * 8000 / long) - 128); to, log = f[:-4] + "_phone.mp4", os.path.join(self.show.dir if self.show else os.path.dirname(f), "cache", "two")
+            long = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True, timeout=60).stdout); rate = min(6000, int(most * 8000 / long) - 128); to, log = free(f[:-4] + "_phone.mp4"), os.path.join(work, "two")
             if os.path.getsize(f) < most * 1e6: shutil.copyfile(f, to); return True
             for n, out in ((1, ["-an", "-f", "null", "NUL"]), (2, ["-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", to])):
                 if subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", f, "-vf", "scale='if(gt(iw,ih),-2,720)':'if(gt(iw,ih),720,-2)'", "-c:v", "libx264", "-preset", "medium", "-b:v", f"{rate}k", "-pass", str(n), "-passlogfile", log, *out]).returncode: return False
@@ -229,7 +232,7 @@ class App:
         except (Exception, SystemExit) as e: print("tool", name, "failed:", repr(e), flush=True); return text(f"The app made a mistake ({e.__class__.__name__}: {e}). Nothing was changed by this call.", True)
     def post(self, what, a):
         if what == "tool": return self.tool(a.get("name"), a.get("args") or {})
-        if what in ("edit", "say", "attach", "stop", "fresh", "choose", "export", "go_on", "shorten", "chat_back", "picture") and not self.show: raise check.Refused("Open a video first.")
+        if what in ("edit", "say", "attach", "stop", "fresh", "choose", "export", "go_on", "shorten", "chat_back", "picture", "answer", "stop_helper", "drop") and not self.show: raise check.Refused("Open a video first.")
         if what == "edit": ok, s = self.edit([{**c, "owner_said": "clicked in the app"} for c in a["calls"]], "you"); return {"ok": ok, "answer": s}
         if what == "open": self.open(self.there(a["name"])["path"])
         elif what == "new": self.new(a.get("title"), shape=a.get("shape"))
@@ -302,6 +305,11 @@ class App:
             if time.time() - self.seen > 45: self.end()
 
 def short_line(s): return s[:200]
+def free(f):
+    """the same name with a number if there is already such a file: nothing of the owner is ever written over"""
+    stem, ext = os.path.splitext(f); n = 2
+    while os.path.exists(f): f = f"{stem} {n}{ext}"; n += 1
+    return f
 
 class Server(ThreadingHTTPServer):
     daemon_threads = True; allow_reuse_address = False                        # two apps on one address would share its visitors by chance
