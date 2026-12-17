@@ -6,7 +6,7 @@ type Question = { question: string; header?: string; multiSelect?: boolean; opti
 type Given = { id: string; name: string; kind: string; size: number; thumb: string };
 type Step = { text: string; says?: boolean; bad?: boolean };
 type Helper = { name: string; kind: string; model: string; state: "run" | "done" | "failed" | "stopped"; now: string; started: number; ended: number | null; tokens: number; uses: number; told: string; steps: Step[]; more?: number; report: string };
-type Entry = { id: string; kind: "you" | "claude" | "tool" | "ask" | "error" | "note"; text: string; running?: boolean; result?: string; failed?: string; steps?: number; ask?: string; detail?: string; always?: boolean; by?: string; helper?: Helper; done?: string; cost?: { from: number; to: number; new: number; read: number; out: number }; marks?: { file: string; title: string }[]; files?: Given[]; questions?: Question[] };
+type Entry = { id: string; kind: "you" | "claude" | "tool" | "ask" | "error" | "note"; text: string; running?: boolean; result?: string; failed?: string; steps?: number; ask?: string; detail?: string; always?: boolean; by?: string; helper?: Helper; done?: string; cost?: { from: number; to: number; new: number; read: number; out: number }; marks?: { file: string; title: string; note?: string }[]; files?: Given[]; questions?: Question[] };
 type Full = { used: number; max: number; parts: { name: string; tokens: number; free: boolean }[] };
 export type Chosen = { model: string; effort: string; mode: string; context: Full | null; shorten?: boolean };
 export type All = Chosen & { log: Entry[]; busy: boolean; live: string; others: number; behind: number; resume: number };
@@ -15,10 +15,10 @@ type Model = { value: string; id: string; name: string; about: string; more: boo
 type Limit = { kind: string; name: string; percent: number; until: string | null; level: string };
 export type Info = { models: Model[]; usual: { model: string; effort: string }; limits: Limit[]; at: number; plan?: string };
 type Post = (what: string, body: object) => Promise<any>;
-type Mark = { crop: string; whole: string; title: string; about: string };
+type Mark = { crop: string; whole: string; title: string; about: string; note: string };
 
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-let post: Post, context: () => string, tellOwner: (s: string) => void, busy = false, since = 0, others = 0, behind = 0, resume = 0, again: (() => void) | null = null; const shown = new Map<string, HTMLElement>(), unfolded = new Set<string>();
+let pointed: () => Mark[] = () => [], post: Post, context: () => string, tellOwner: (s: string) => void, busy = false, since = 0, others = 0, behind = 0, resume = 0, again: (() => void) | null = null; const shown = new Map<string, HTMLElement>(), unfolded = new Set<string>();
 let chosen: Chosen = { model: "", effort: "", mode: "default", context: null }, info: Info = { models: [], usual: { model: "", effort: "" }, limits: [], at: 0 }, where: Folders = { work: "", recent: [], elsewhere: [] };
 
 // ---------- what was said ----------
@@ -103,7 +103,7 @@ function show(e: Entry) {
     const text = box.dataset.text = e.text + (e.steps ? ` (${e.steps} steps)` : ""), more = e.failed === "not done" ? "Not done." : e.failed ? "That did not work; Claude sees why." : e.result ?? "";
     box.dataset.state = e.running ? "run" : e.failed ? "bad" : "ok"; box.append(make("span", e.running ? "dot run" : e.failed ? "dot bad" : "dot"), make("span", "", text)); if (more) box.append(make("div", "result", more)); if (e.failed) box.title = e.failed;
   } else {
-    for (const m of e.marks ?? []) { const d = make("div", "shown"), im = make("img") as HTMLImageElement; im.src = `/mark/${m.file}`; im.alt = ""; im.onload = () => { if (low) toEnd(); }; d.append(im, make("small", "", m.title)); box.append(d); }
+    for (const m of e.marks ?? []) { const d = make("div", "shown"); if (m.file) { const im = make("img") as HTMLImageElement; im.src = `/mark/${m.file}`; im.alt = ""; im.onload = () => { if (low) toEnd(); }; d.append(im); } d.append(make("small", "", m.title)); if (m.note) d.append(make("div", "", m.note)); box.append(d); }
     if (e.files?.length) { const d = make("div", "given"); for (const f of e.files) d.append(chip(f)); box.append(d); } if (e.text) box.append(e.text);
   }
   if (old) { const at = old.querySelector(".did")?.scrollTop, was = old.querySelector(".did"), end = was ? was.scrollHeight - was.scrollTop - was.clientHeight < 30 : true; old.replaceWith(box); const now = box.querySelector(".did"); if (now) now.scrollTop = end ? now.scrollHeight : at ?? 0; }
@@ -223,13 +223,16 @@ async function add(L: File[]) {
     coming--; waiting();
   } el("say").focus();
 }
-function buttons() { const has = !!el<HTMLTextAreaElement>("say").value.trim() || files.length > 0; el("stop").hidden = !busy; el("send").hidden = busy && !has; el<HTMLButtonElement>("send").disabled = !has || coming > 0; }
+function buttons() { const has = !!el<HTMLTextAreaElement>("say").value.trim() || files.length > 0 || pointed().some(m => m.note.trim()); el("stop").hidden = !busy; el("send").hidden = busy && !has; el<HTMLButtonElement>("send").disabled = !has || coming > 0; }
 
+export const changed = () => buttons();
+/** writes something into the box, for the owner to send */
+export function put(t: string) { const b = el<HTMLTextAreaElement>("say"); b.value = t; b.dispatchEvent(new Event("input")); b.focus(); }
 export function start(p: Post, about: () => string, marks: () => Mark[], sent: () => void, note: (s: string) => void) {
-  post = p; context = about; tellOwner = note; const box = el<HTMLTextAreaElement>("say"), log = el("log");
+  post = p; pointed = marks; context = about; tellOwner = note; const box = el<HTMLTextAreaElement>("say"), log = el("log");
   const grow = () => { box.style.height = "auto"; box.style.height = `${Math.min(220, box.scrollHeight + 2)}px`; buttons(); };
   const send = async () => {
-    const t = box.value.trim(), m = marks(), f = files; if ((!t && !f.length) || coming) return; box.value = ""; files = []; waiting(); grow();
+    const t = box.value.trim(), m = marks(), f = files; if ((!t && !f.length && !m.some(x => x.note.trim())) || coming) return; box.value = ""; files = []; waiting(); grow();
     if (await post("say", { text: t, context: context(), marks: m, files: f.map(x => x.id) })) sent(); else { box.value ||= t; files = [...f, ...files]; waiting(); grow(); }      // nothing written is ever lost
   };
   box.oninput = grow; box.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); void send(); } }; el("send").onclick = () => void send(); el("stop").onclick = () => void post("stop", {});

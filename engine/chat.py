@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE)
 ABOUT = """You are in the chat panel of the owner's own video app. Left of this chat they see the preview of the video that is open and its timeline; what you change with the tool `edit` is seen there at once, without rendering.
 - For anything about making or changing a video, first use the skill `video-editor` (once per conversation): it explains the app, the editing functions and the way from a recording to a finished video.
 - Change the video only with the tool `edit` of the server `editor`. Never write a project.json yourself, and never make a video with your own scripts.
-- The owner points instead of naming things. Each message begins with a line [app: ...] that the app adds: the video that is open and the moment where the preview stands (the shot, the word being said, the sounds). If they marked something in the picture, each mark follows: the marked piece, the whole frame with the mark in yellow, the moment, and the exact names of the things inside. "This", "here", "that" mean the marks first, else the moment. Never ask which one they mean if the marks say it.
+- The owner points instead of naming things. Each message begins with a line [app: ...] that the app adds: the video that is open and the moment where the preview stands (the shot, the word being said, the sounds). If they marked something in the picture, each mark follows: the marked piece, the whole frame with the mark in yellow, the moment, and the exact names of the things inside. "This", "here", "that" mean the marks first, else the moment. Never ask which one they mean if the marks say it. While watching they may also leave notes at moments ([note n: ...]): do them all, in one go where you can, and answer with one short line for each.
 - Files they add to a message come as [file n: ...] with the place where the file lies. Pictures are shown to you as well; read any other file there if you need what is in it. To use one in the video, bring it in from that place.
 - Subagents: when the owner asks for them, or a skill says so, use them. The owner sees each one in the panel while it works, under the description you give it, so make that short and clear ("Watch part 3"). Start those that can work at the same time in one message. Then say in one sentence who does what; while they work, do not comment on each one that finishes.
 - The owner's plan has a limit, and everything you read or write counts, pictures most (one large picture is about 5,000 tokens). So: read only the part of a file you need, put several moments in one `look`, make contact sheets no wider than 1400 px, put changes that belong together in one `edit`, and do not look again at what did not change.
@@ -179,17 +179,20 @@ class Chat:
         for n, f in enumerate(files, 1):
             content.append({"type": "text", "text": f"[file {n}: {f['name']}, a {f['kind']}, {size(f['size'])}. It lies at {f['path']}]"})
             if f["kind"] == "picture": content.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(picture(f["path"])).decode()}})
-        for n, m in enumerate(marks[:6], 1):
-            content.append({"type": "text", "text": f"[mark {n}: {str(m['about'])[:4000]}. First the marked piece, then the whole frame]"})
+        for n, m in enumerate(marks[:20], 1):
+            note = str(m.get("note") or "").strip()[:1000]; wants = f" The owner's words about it: \"{note}\"" if note else ""
+            if not m.get("crop"):                                            # a note while watching: the moment is enough
+                content.append({"type": "text", "text": f"[note {n}: at {str(m['about'])[:4000]}.{wants}]"}); shown.append({"file": "", "title": str(m["title"])[:200], "note": note}); continue
+            content.append({"type": "text", "text": f"[mark {n}: {str(m['about'])[:4000]}.{wants} First the marked piece, then the whole frame]"})
             for k in ("crop", "whole"):
                 data = m[k].split(",", 1)[1]; b = base64.b64decode(data, validate=True)
                 if b[:3] != b"\xff\xd8\xff" or len(b) > 4_000_000: raise ValueError("this is not a picture of the preview")
                 content.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": data}})
                 if k == "crop":
-                    name = uuid.uuid4().hex[:12] + ".jpg"; os.makedirs(os.path.join(self.folder, "marks"), exist_ok=True); shown.append({"file": name, "title": str(m["title"])[:200]})
+                    name = uuid.uuid4().hex[:12] + ".jpg"; os.makedirs(os.path.join(self.folder, "marks"), exist_ok=True); shown.append({"file": name, "title": str(m["title"])[:200], "note": note})
                     with open(os.path.join(self.folder, "marks", name), "wb") as f: f.write(b)
         self.say("you", text, **({"marks": shown} if shown else {}), **({"files": [{k: f.get(k) for k in ("name", "kind", "size", "path", "thumb")} for f in files]} if files else {}))
-        self.diary("owner", text=text, context=context, marks=[str(m["about"])[:4000] for m in marks], files=[f["path"] for f in files]); self.hand_over(content + ([{"type": "text", "text": text}] if text else []))
+        self.diary("owner", text=text, context=context, marks=[{"about": str(m["about"])[:4000], "note": m.get("note")} for m in marks], files=[f["path"] for f in files]); self.hand_over(content + ([{"type": "text", "text": text}] if text else []))
     def hand_over(self, content):
         with self.guard: self._hand_over(content)                           # the owner and the clock may come at the same moment
     def _hand_over(self, content):

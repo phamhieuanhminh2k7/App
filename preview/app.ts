@@ -59,14 +59,14 @@ function busyAt() {
   if (settings.tell && "Notification" in window && Notification.permission === "default") void Notification.requestPermission();
   const r = chat.restsUntil(); home.atWork(chat.atWork() || r || exporting ? project : null, chat.atWork() ? "Claude is working" : exporting ? "The video file is being made" : r ? `Claude goes on at ${new Date(r * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}` : ""); }
 home.hooks.open = async name => { if (name !== project) { if (!await leave() || !await post("open", { name })) return; } goEdit(); };
-home.hooks.create = async (title, shape) => { if (await leave() && await post("new", { title, shape })) goEdit(); };
+home.hooks.create = async (title, shape, ask) => { if (await leave() && await post("new", { title, shape })) { goEdit(); if (ask) chat.put(ask); } };
 type Settings = { out: string; tell?: boolean; phone?: boolean; [k: string]: unknown };
 let settings: Settings = { out: "" }, exporting = false;
 let videos: { name: string; title: string; at: number }[] = [];
 async function list() { videos = await (await fetch("/videos")).json(); const t = videos.find(v => v.name === project)?.title ?? project ?? ""; el("videos").querySelector("span")!.textContent = t; if (!document.body.classList.contains("at-home")) document.title = t ? `${t} - Video app` : "Video app"; }
 const when = (s: number) => { const d = new Date(s * 1000), n = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 864e5); return n === 0 ? `today at ${d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}` : n === 1 ? "yesterday" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
 /** another video means another conversation: nothing that still works is stopped without a word */
-const leave = async () => !project || !(chat.atWork() || chat.restsUntil()) || !!await question(chat.atWork() ? "Claude is still working" : "Claude waits for the limit", `It is at work on "${videos.find(v => v.name === project)?.title ?? "another video"}". Going to another video stops it${chat.atWork() ? " and its subagents. What they did so far stays." : " from going on by itself."}`, "Stop it and go");
+const leave = async () => (!marks.waiting().some(m => m.note.trim()) || !!await question("Your notes are not sent yet", "Going to another video throws them away.", "Throw them away")) && !project || !(chat.atWork() || chat.restsUntil()) || !!await question(chat.atWork() ? "Claude is still working" : "Claude waits for the limit", `It is at work on "${videos.find(v => v.name === project)?.title ?? "another video"}". Going to another video stops it${chat.atWork() ? " and its subagents. What they did so far stays." : " from going on by itself."}`, "Stop it and go");
 async function choose() {
   await list(); menu(el("videos"), 340, box => box.append(choice({ label: "+ New video...", run: async () => { const t = await question("New video", "It starts empty. Then tell Claude what to make.", "Start", "Its title"); if (t && await leave()) void post("new", { title: t }); } }), make("hr"), make("div", "caption", "Your videos"), ...videos.map(v => choice({ label: v.title, about: `Changed ${when(v.at)}`, on: v.name === project, run: async () => { if (v.name !== project && await leave()) void post("open", { name: v.name }); } }))));
 }
@@ -94,8 +94,9 @@ function connect() {
 }
 
 const go = () => { if (player.plan) player.play(!player.now().playing); };
-strip.start(el<HTMLCanvasElement>("strip")); marks.start(); chat.start(post, context, marks.waiting, marks.clear, note); home.start(post, note); player.onChange(label); if (sessionStorage.getItem("view") === "edit") home.hide(); else home.show(); connect();
+strip.start(el<HTMLCanvasElement>("strip")); marks.start(); chat.start(post, context, marks.waiting, marks.clear, note); home.start(post, note); marks.onMarks(chat.changed); player.onChange(label); if (sessionStorage.getItem("view") === "edit") home.hide(); else home.show(); connect();
 { const v = el("loud").querySelector("input")!, kept = localStorage.getItem("loud"); v.value = kept ?? "100"; player.loud(Number(v.value) / 100); v.oninput = () => { player.loud(Number(v.value) / 100); localStorage.setItem("loud", v.value); }; v.onchange = () => v.blur(); }
+el("noting").onclick = () => { if (isFull()) setFull(false); marks.noteHere(); }; { const g = el("guide"), set = () => g.classList.toggle("on", marks.guided()); g.onclick = () => { marks.setGuide(!marks.guided()); set(); }; set(); }
 el("snap").onclick = async () => { const a = await post("picture", { at: player.now().at }); if (a?.ok) note(`Saved as a picture: ${a.name}`, ["Show the folder", () => void post("reveal", { out: true })]); };
 el("versions").onclick = async () => {
   const L: { n: number; at: number; who: string; what: string; why: string; now: boolean }[] = await (await fetch("/steps")).json(), here = L.find(s => s.now)?.n ?? 0;
@@ -115,7 +116,7 @@ function setFull(on: boolean) { if (on === isFull() || (on && !player.plan)) ret
 el("full").onclick = () => setFull(!isFull()); addEventListener("pointermove", wake); el("play").addEventListener("click", wake); document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) setFull(false); });
 addEventListener("keydown", e => {
   const t = e.target as HTMLElement; if (document.body.classList.contains("at-home") || !player.plan || ["TEXTAREA", "INPUT"].includes(t.tagName) || t.closest(".menu, dialog")) return; const k = e.key.toLowerCase(), c = e.ctrlKey || e.metaKey, by = (d: number) => () => player.jump(player.now().at + d * (e.shiftKey ? 1.01 / player.plan.fps : 1));
-  const f = c && k === "z" ? () => void back(e.shiftKey ? "redo" : "undo") : c && k === "y" ? () => void back("redo") : c ? null : k === " " ? go : k === "f" ? () => setFull(!isFull()) : k === "escape" && isFull() ? () => setFull(false) : k === "arrowleft" ? by(-1) : k === "arrowright" ? by(1) : k === "escape" ? marks.clear : null;
+  const f = c && k === "z" ? () => void back(e.shiftKey ? "redo" : "undo") : c && k === "y" ? () => void back("redo") : c ? null : k === " " ? go : k === "n" ? () => el("noting").click() : k === "f" ? () => setFull(!isFull()) : k === "escape" && isFull() ? () => setFull(false) : k === "arrowleft" ? by(-1) : k === "arrowright" ? by(1) : k === "escape" ? marks.clear : null;
   if (f) { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); f(); }
 });
 Object.assign(window, { app: { context, state: () => last, marks: marks.waiting } });

@@ -50,6 +50,13 @@ class App:
     # ---------- the videos ----------
     def videos(self):
         on = self.name() if self.chat and (self.chat.at_work() or self.chat.waits_for_limit()) else None; return [{**v, "working": v["name"] == on} for v in library.projects(APP)]
+    def recordings(self):
+        """the raw recordings in the folder Claude works in, newest first: where a new video can begin"""
+        out = []
+        for place, done in (("footage", False), ("analyzed footage/*", True)):
+            for f in glob.glob(os.path.join(glob.escape(self.work), place, "*.*")):
+                if f.rsplit(".", 1)[-1].lower() in KINDS["video"]: out.append({"name": os.path.splitext(os.path.basename(f))[0], "path": f.replace("\\", "/"), "at": os.path.getmtime(f), "size": os.path.getsize(f), "analyzed": done})
+        return sorted(out, key=lambda x: -x["at"])[:30]
     def there(self, name):
         hit = next((v for v in self.videos() if v["name"] == name), None)
         if not hit: raise check.Refused("This video is not there any more.")
@@ -344,6 +351,7 @@ class Answer(BaseHTTPRequestHandler):
             elif part == ["events"]: self.events()
             elif part == ["videos"]: self.give(a.videos())
             elif part == ["cover"]: b = library.cover(APP, q.get("name", [""])[0]); self.give(b or b"", "image/jpeg" if b else "text/plain", bool(b), 200 if b else 404)
+            elif part == ["recordings"]: self.give(a.recordings())
             elif not s: self.give(b"", "text/plain", code=404)
             elif part == ["steps"]: self.give(a.steps())
             elif part == ["chats"]: self.give(a.chat.earlier())

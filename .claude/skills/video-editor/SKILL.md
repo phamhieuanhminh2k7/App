@@ -53,7 +53,7 @@ The owner's steps, always in this order. Stop after each step marked **STOP** an
 3. **Write the script** into `work\video NN - <name>\script\1 - script to approve.md`, the next number after the videos there. Read first: your memory notes about how the owner wants the script and the look; `work\`'s last video's `script\` folder as the model; the state file. Put the spoken words in the chat as well. **STOP: the owner approves or corrects.**
 4. **Write the two working files**: `2 - voice.md` (for Google's voice: the same form as the last video's, one block for each line: Say, How, Pace, Loud, Gap) and `3 - editor.md` (which picture to which words).
 5. **The voice.** It is a paid service with the owner's own key: **STOP: ask for a yes for this film**, with the number of lines. Then copy `build\voice.py` and `build\assemble_voice.py` from the last video's folder into this one's and run them (the tool reads the key itself; you never open, print or copy it). Or the owner makes the takes: then ask where the files are.
-6. **Start the video**: `videos(new: title)`. Then one `edit` with
+6. **Start the video**: if the open video is still empty, use it and give it the title (`set`, `items: "video"`, `title`); else `videos(new: title)`. Then one `edit` with
    - `take_over` from `example/i_solved_it` (the looks, stickers, characters, Light clips, music and sounds, already measured);
    - `bring_in` the recording (`type: "footage"`, `private: true`, `regions` from PATTERNS.md, `analysis`: the path of its state file);
    - `bring_in` every voice take with its exact words (`text`). This takes some minutes the first time.
