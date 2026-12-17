@@ -43,7 +43,7 @@ export function moment(t: number): string {
 // ---------- making a mark ----------
 const meet = (a: Area, b: Area) => Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1]));
 function add(area: Area, things: Item[], head: string, extra = "") {
-  const t = player.now().at, inside = things.filter(i => i !== player.shotAt(t)), shot = player.shotAt(t); const pics = marks.filter(m => m.crop); if (pics.length >= MOST) marks = marks.filter(m => m !== pics[0]);
+  const t = player.now().at, inside = things.filter(i => i !== player.shotAt(t)), shot = player.shotAt(t); const pics = marks.filter(m => m.crop); if (pics.length >= MOST) marks = marks.filter(m => m !== pics[0]); if (marks.length >= NOTES) return;
   marks.push({ crop: player.grab(area, 900), whole: player.grab([0, 0, player.plan.W, player.plan.H], 640, area), title: `${t.toFixed(1)} s  ${head}`,
     about: `marked at ${moment(t)}. ${extra}Area: x ${Math.round(area[0])}-${Math.round(area[0] + area[2])}, y ${Math.round(area[1])}-${Math.round(area[1] + area[3])} of the whole frame. ${inside.length ? `In it, the top one first: ${inside.map(exact).join("; ")}` : `In it: only ${shot ? `the footage or background of shot ${shot.id}` : "the background"}`}`, note: "" });
   show(); el<HTMLTextAreaElement>("say").focus();

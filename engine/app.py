@@ -200,8 +200,18 @@ class App:
         for n, s in enumerate(h.steps):
             try: t = time.mktime(time.strptime(s["time"], "%Y-%m-%d %H:%M:%S"))
             except (ValueError, KeyError): t = 0
-            why = next((x for at, x in reversed(asked) if at <= t + 1), "") if s.get("who") == "Claude" else ""; out.append({"n": n, "at": t, "who": s.get("who"), "what": str(s.get("what"))[:300], "why": why[:160], "now": n == h.at})
+            why = next((x for at, x in reversed(asked) if at <= t + 1), "") if s.get("who") == "Claude" else ""; out.append({"n": n, "sign": f"{s.get('time')} {s.get('p')} {s.get('m')}", "at": t, "who": s.get("who"), "what": str(s.get("what"))[:300], "why": why[:160], "now": n == h.at})
         return out[::-1]
+    def version_back(self, n, sign):
+        """exactly the version that was clicked, also if the video was changed while the list was open"""
+        with self.change:
+            h, p = History(self.show.dir), check.read(self.show.path)
+            if not 0 <= n < len(h.steps) or sign != f"{h.steps[n].get('time')} {h.steps[n].get('p')} {h.steps[n].get('m')}": return False, "The list of versions has changed meanwhile. Open it again."
+            at = h.at
+            if h.load(at)[0] != p:                                           # changed outside the functions: going back keeps that as a version of its own first, and forgets the ones after it
+                if n > at: return False, "The video was changed since that version, so there is no way forward to it any more."
+                at += 1
+            return (True, "") if n == at else self.edit([{"do": "undo" if n < at else "redo", "steps": abs(n - at)}], "you")
     def small_copy(self, f, work, most=28.5):
         """a copy under 30 MB, so it can be sent to the phone. most: megabytes"""
         try:
@@ -239,7 +249,7 @@ class App:
         except (Exception, SystemExit) as e: print("tool", name, "failed:", repr(e), flush=True); return text(f"The app made a mistake ({e.__class__.__name__}: {e}). Nothing was changed by this call.", True)
     def post(self, what, a):
         if what == "tool": return self.tool(a.get("name"), a.get("args") or {})
-        if what in ("edit", "say", "attach", "stop", "fresh", "choose", "export", "go_on", "shorten", "chat_back", "picture", "answer", "stop_helper", "drop") and not self.show: raise check.Refused("Open a video first.")
+        if what in ("edit", "say", "attach", "stop", "fresh", "choose", "export", "go_on", "shorten", "chat_back", "picture", "version", "answer", "stop_helper", "drop") and not self.show: raise check.Refused("Open a video first.")
         if what == "edit": ok, s = self.edit([{**c, "owner_said": "clicked in the app"} for c in a["calls"]], "you"); return {"ok": ok, "answer": s}
         if what == "open": self.open(self.there(a["name"])["path"])
         elif what == "new": self.new(a.get("title"), shape=a.get("shape"))
@@ -264,6 +274,7 @@ class App:
             elif a.get("made"): self.reveal((self.making or {}).get("file") or self.out())
             else: self.reveal(os.path.dirname(self.there(a["name"])["path"]))
         elif what == "logs": os.makedirs(diary.LOGS, exist_ok=True); self.reveal(diary.LOGS)
+        elif what == "version": ok, s = self.version_back(int(a["n"]), a.get("sign")); return {"ok": ok, "answer": s}
         elif what == "chat_back":
             if self.chat.at_work(): raise check.Refused("Claude is still working. Wait until it is done, or press Stop.")
             self.chat.bring_back(str(a["id"]))

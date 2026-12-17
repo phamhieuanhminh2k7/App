@@ -232,7 +232,7 @@ export function start(p: Post, about: () => string, marks: () => Mark[], sent: (
   post = p; pointed = marks; context = about; tellOwner = note; const box = el<HTMLTextAreaElement>("say"), log = el("log");
   const grow = () => { box.style.height = "auto"; box.style.height = `${Math.min(220, box.scrollHeight + 2)}px`; buttons(); };
   const send = async () => {
-    const t = box.value.trim(), m = marks(), f = files; if ((!t && !f.length && !m.some(x => x.note.trim())) || coming) return; box.value = ""; files = []; waiting(); grow();
+    const t = box.value.trim(), m = marks().filter(x => x.crop || x.note.trim()), f = files; if ((!t && !f.length && !m.some(x => x.note.trim())) || coming) return; box.value = ""; files = []; waiting(); grow();
     if (await post("say", { text: t, context: context(), marks: m, files: f.map(x => x.id) })) sent(); else { box.value ||= t; files = [...f, ...files]; waiting(); grow(); }      // nothing written is ever lost
   };
   box.oninput = grow; box.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); void send(); } }; el("send").onclick = () => void send(); el("stop").onclick = () => void post("stop", {});

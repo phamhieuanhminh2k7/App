@@ -180,7 +180,9 @@ class Chat:
             content.append({"type": "text", "text": f"[file {n}: {f['name']}, a {f['kind']}, {size(f['size'])}. It lies at {f['path']}]"})
             if f["kind"] == "picture": content.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(picture(f["path"])).decode()}})
         for n, m in enumerate(marks[:20], 1):
-            note = str(m.get("note") or "").strip()[:1000]; wants = f" The owner's words about it: \"{note}\"" if note else ""
+            note = str(m.get("note") or "").strip()[:1000]
+            if not note and not m.get("crop"): continue
+            wants = f" The owner's words about it: \"{note}\"" if note else ""
             if not m.get("crop"):                                            # a note while watching: the moment is enough
                 content.append({"type": "text", "text": f"[note {n}: at {str(m['about'])[:4000]}.{wants}]"}); shown.append({"file": "", "title": str(m["title"])[:200], "note": note}); continue
             content.append({"type": "text", "text": f"[mark {n}: {str(m['about'])[:4000]}.{wants} First the marked piece, then the whole frame]"})
@@ -196,7 +198,7 @@ class Chat:
     def hand_over(self, content):
         with self.guard: self._hand_over(content)                           # the owner and the clock may come at the same moment
     def _hand_over(self, content):
-        if not (self.at_work() and self.begun): self.begun, self.counts = {"limits": self.info.now(), "at": time.time()}, {}
+        if not (self.at_work() and self.begun and not self.begun.get("stopped")): self.begun, self.counts = {"limits": self.info.now(), "at": time.time()}, {}
         self.busy_before = self.busy; self.set_busy(True)
         try:
             notes = self.lighter()
@@ -207,13 +209,13 @@ class Chat:
     def lighter(self):
         """a long conversation that Claude would have to take in again completely starts afresh from short notes. Gives these notes, or nothing"""
         from_ = self.session or self.notes_from                              # notes_from: the notes were made, but Claude never got them
-        path = memory.place(self.work, from_) if from_ and (self.shorten or self.settings().get("small", True)) and not self.behind and not (self.alive() and self.busy_before) else None
+        path = memory.place(self.work, from_) if from_ and (self.shorten or self.notes_from or self.settings().get("small", True)) and not self.behind and not (self.alive() and self.busy_before) else None
         if not path: return []
         used, at, model = memory.state(path); now = (self.info.model(self.model or self.info.d["usual"]["model"]) or {}).get("id", ""); rested = time.time() - at > memory.RESTS
         asked, self.shorten = self.shorten, False
         if not asked and self.session and (used < memory.LONG or not (rested or (now and model and now != model))): return []
         try: text = memory.notes(path, in_words)
-        except Exception as e: print("notes:", repr(e), flush=True); return []
+        except Exception as e: print("notes:", repr(e), flush=True); self.session, self.notes_from = from_, None; return []      # then the whole conversation, as before
         if self.alive(): p, self.proc = self.proc, None; p.kill()
         self.diary("light memory", tokens=used, notes=len(text) // 4, why="the owner asked" if asked else "rested" if rested else "another model", before=from_); self.notes_from, self.session, self.fork, self.context = from_, None, False, None; self.keep(); self.told()
         self.say("note", f"To save your usage, Claude goes on from short notes of this chat (about {max(1, round(len(text) / 4000))},000 tokens instead of {used // 1000},000)" + ("." if asked else ": it had rested for more than an hour, so everything would have been read again." if rested else ": another model would have had to read everything again.")); return [{"type": "text", "text": text}]
