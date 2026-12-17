@@ -1,0 +1,106 @@
+# Mixes the sound of a project: mix(drawer) -> samples, 48000 a second, two sides. finish() brings it to the final loudness.
+import os; os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")                  # else numpy reserves a gigabyte of memory it never uses here
+import os, re, subprocess
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np
+from scipy import signal, ndimage
+from scipy.io import wavfile
+
+SR = 48000
+CEILING = 0.89                                 # the highest a sample may go (-1 dB)
+def db2(x): return 10 ** (x / 20)
+def db(x): return 20 * np.log10(x + 1e-9)
+def rms(x): return float(np.sqrt(np.mean(x ** 2))) if x.size else 0.0
+
+def read(path, start=0.0, length=None, sides=2):
+    cmd = ["ffmpeg", "-v", "error", "-nostdin", "-ss", str(max(0, start))] + (["-t", str(length)] if length else []) + ["-i", path, "-vn", "-f", "f32le", "-ac", str(sides), "-ar", str(SR), "pipe:"]
+    return np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, np.float32).astype(float).reshape(-1, sides)
+
+def speech_level(x):
+    """the level only where someone speaks"""
+    hop = int(0.01 * SR); n = len(x) // hop
+    if not n: return rms(x)
+    env = np.sqrt(np.mean(x[:n * hop].reshape(n, -1) ** 2, axis=1)); used = env[env >= max(env.max() * 0.03, 0.002)]
+    return float(np.sqrt(np.mean(used ** 2))) if len(used) else 0.0
+
+def faster(x, speed):
+    """another speed, the same pitch"""
+    steps = []
+    while speed > 2: steps.append(2.0); speed /= 2
+    while speed < 0.5: steps.append(0.5); speed /= 0.5
+    r = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-f", "f32le", "-ar", str(SR), "-ac", str(x.shape[1]), "-i", "pipe:", "-af", ",".join(f"atempo={s:.5f}" for s in steps + [speed]), "-f", "f32le", "pipe:"], input=x.astype(np.float32).tobytes(), capture_output=True, check=True)
+    return np.frombuffer(r.stdout, np.float32).astype(float).reshape(-1, x.shape[1])
+
+def played(dr, i):
+    """the part of the file an item plays, with its effects -> samples and their level"""
+    it = dr.it[i]; a, b = dr.span(i); kind = it["kind"]; speed = it.get("source", {}).get("speed", 1); x = read(dr.media.path(it["resource"]), dr.proj.from_to(i)[0], (b - a) * speed, 1 if kind == "voice" else 2)
+    if speed != 1: x = faster(x, speed)
+    x = x[:int(round((b - a) * SR))]
+    for e in it.get("effects", []):
+        s = dr.proj.time(e["start"], i) if "start" in e else a; f = dr.proj.time(e["end"], i) if "end" in e else s + e["length"] if "length" in e else b
+        low = signal.sosfilt(signal.butter(4, e.get("strength", 1400), "low", fs=SR, output="sos"), x, axis=0)
+        p, q = int((s - a) * SR), int((f - a) * SR); x = np.concatenate([x[:p], low[p:q], x[q:]])
+    return x, speech_level(x) if kind == "voice" else rms(x) if kind == "music" else float(np.abs(x).max()) if len(x) else 0.0
+def level_of(dr, i): return played(dr, i)[1]
+
+def one(dr, i):
+    """the samples of one voice line, piece of music or sound, ready to lay at its start"""
+    it = dr.it[i]; a, b = dr.span(i); kind = it["kind"]; x, level = played(dr, i)
+    goal = float(re.sub(r"[ voice]", "", it.get("loudness", "voice")) or 0) + dr.p["sound"]["voice_level"]
+    if level: x = x * db2(goal - db(level))
+    x = x * it.get("volume", 1.0)
+    if any("volume" in c["set"] for c in it.get("changes", [])):
+        step = np.arange(0, len(x) + 480, 480); v = np.array([dr.val(i, "volume", 1.0, a + s / SR) for s in step]); x = x * np.interp(np.arange(len(x)), step, v)[:, None]
+    return fades(x, it.get("fade_in", 0.002 if kind == "voice" else 0.01), it.get("fade_out", 0.002 if kind == "voice" else 0.01))
+
+def fades(x, fin, fout):
+    x = x.copy(); p, q = min(int(fin * SR), len(x)), min(int(fout * SR), len(x))
+    if p: x[:p] *= np.linspace(0, 1, p)[:, None]
+    if q: x[-q:] *= np.linspace(1, 0, q)[:, None]
+    return x
+
+def key_of(dr, i):
+    """everything the samples of an item depend on: the same key, the same sound"""
+    it = dr.it[i]; a, b = dr.span(i); on = lambda c, k: round(dr.proj.time(c[k], i) - a, 4) if k in c else None
+    return ("sound", dr.media.mark(it["resource"]), it["kind"], round(dr.proj.from_to(i)[0], 4), round(b - a, 4), str([it.get(k) for k in ("loudness", "volume", "fade_in", "fade_out", "own_sound")]), it.get("source", {}).get("speed"),
+            str([(e, on(e, "start"), on(e, "end")) for e in it.get("effects", [])]) if it["kind"] in ("voice", "music", "sound") else "", str([(on(c, "at"), c.get("over"), c.get("ease"), c["set"]) for c in it.get("changes", []) if "volume" in c["set"]]), dr.p["sound"]["voice_level"])
+
+def mix(dr, kinds=("voice", "music", "sound", "own")):
+    n = int(round(dr.total * SR)); out = np.zeros((n, 2))
+    def lay(x, at):
+        s = int(round(at * SR))
+        if s < 0: x = x[-s:]; s = 0
+        x = x[:max(0, n - s)]; out[s:s + len(x)] += x
+    def piece(i):
+        it = dr.it[i]; a, b = dr.span(i); key = key_of(dr, i)
+        if key not in dr.known:                 # (the footage's own sound always plays at real speed)
+            dr.known[key] = (one(dr, i) if it["kind"] in kinds else fades(read(dr.media.path(it["resource"]), dr.proj.from_to(i)[0], b - a) * it["own_sound"]["volume"], 0.03, 0.03)).astype(np.float32)
+        return dr.known[key], a
+    with ThreadPoolExecutor(6) as pool:
+        for x, at in pool.map(piece, [i for i, it in dr.it.items() if it["kind"] in kinds or ("own_sound" in it and "own" in kinds)]): lay(x, at)
+    return out
+
+def lufs(x):
+    """the loudness of finished sound, as the platforms measure it"""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "pipe:", "-af", "ebur128", "-f", "null", "-"], input=x.astype(np.float32).tobytes(), capture_output=True, check=True)
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr.decode("utf-8", "replace"))[-1])
+
+def limit(x):
+    """turns down only the moments that would go over the ceiling, gently before and after"""
+    need = np.minimum(1.0, CEILING / np.maximum(np.abs(x).max(axis=1), 1e-9)); w = int(0.005 * SR) | 1
+    return x * np.minimum(1.0, ndimage.uniform_filter1d(ndimage.minimum_filter1d(need, 2 * w + 1), w))[:, None]
+
+def finish(x, target, known=None):
+    """known: where the gain of last time is kept, so a small change to the project is heard sooner"""
+    if not np.abs(x).max(): return x, None
+    gain = known["gain"] if known and "gain" in known else target - lufs(x)
+    for _ in range(4):
+        y = limit(x * db2(gain)); off = target - lufs(y)
+        if abs(off) < 0.1: break
+        gain += off
+    else: off = target - lufs(y)
+    if known is not None: known["gain"] = gain
+    return y, target - off
+
+def write(path, x):
+    os.makedirs(os.path.dirname(path), exist_ok=True); wavfile.write(path, SR, (np.clip(x, -1, 1) * 32767).astype(np.int16))

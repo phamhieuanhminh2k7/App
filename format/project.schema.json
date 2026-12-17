@@ -1,0 +1,466 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Video project, format 1",
+  "description": "One file that describes one video. Agents never edit it: they call functions (FUNCTIONS.md). Facts measured from the media (length, loudness, silences, word times, the 1 FPS analysis) live in the measured file, never here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "title", "canvas", "end", "measured", "folders", "resources", "styles", "markers", "sound", "tracks"],
+  "properties": {
+    "format": { "const": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "note": { "$ref": "#/$defs/note" },
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "fps", "zones"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 16 },
+        "height": { "type": "integer", "minimum": 16 },
+        "fps": { "type": "number", "exclusiveMinimum": 0 },
+        "zones": {
+          "description": "Named rectangles of the frame. Positions of items are pixels inside the zone of their track. 'frame' (the whole frame) always exists.",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/name" },
+          "additionalProperties": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4, "description": "x, y, width, height" }
+        },
+        "outside": {
+          "description": "What fills the frame where no zone has a picture",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fill"],
+          "properties": {
+            "fill": { "enum": ["blurred_copy", "color"] },
+            "of": { "$ref": "#/$defs/name" },
+            "brightness": { "$ref": "#/$defs/share" },
+            "color": { "$ref": "#/$defs/color" }
+          }
+        }
+      }
+    },
+    "end": { "$ref": "#/$defs/time", "description": "When the video ends" },
+    "measured": { "type": "string", "description": "The measured file, next to this one. Written by the engine only." },
+    "folders": {
+      "description": "Short names for the folders media come from: a file is written 'folder:path'",
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/name" },
+      "additionalProperties": { "type": "string" }
+    },
+    "resources": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/name" },
+      "additionalProperties": { "$ref": "#/$defs/resource" }
+    },
+    "styles": {
+      "description": "Named looks. An item takes its style's properties; what the item says itself wins.",
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/name" },
+      "additionalProperties": { "$ref": "#/$defs/style" }
+    },
+    "markers": {
+      "description": "Named moments of the video that several things hang on",
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/name" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["at"],
+        "properties": { "at": { "$ref": "#/$defs/time" }, "note": { "$ref": "#/$defs/note" } }
+      }
+    },
+    "sound": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["voice_level", "final_loudness"],
+      "properties": {
+        "voice_level": { "type": "number", "description": "dB. The level of normal speech, measured only where someone speaks. 'voice' in every loudness means this." },
+        "final_loudness": { "type": "number", "description": "LUFS of the finished video" }
+      }
+    },
+    "tracks": {
+      "description": "Lowest picture first: a later track is drawn over an earlier one",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/track" }
+    }
+  },
+
+  "$defs": {
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "note": { "type": "string", "description": "Plain words for whoever reads next. Never changes the video." },
+    "share": { "type": "number", "minimum": 0, "maximum": 1 },
+    "color": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 255 }, "minItems": 3, "maxItems": 3 },
+    "area": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4, "description": "left, top, right, bottom, in the resource's own pixels" },
+    "crop": {
+      "description": "A region named on the resource, or an area",
+      "anyOf": [ { "$ref": "#/$defs/name" }, { "$ref": "#/$defs/area" } ]
+    },
+
+    "time": {
+      "description": "Seconds, or ONE anchor plus or minus seconds. Anchors: item.start  item.end  item.say(words).start  item.say(words).end  marker(name). If the words come more than once in that line: say(White #2).",
+      "anyOf": [
+        { "type": "number", "minimum": 0 },
+        { "type": "string", "pattern": "^([a-z][a-z0-9_]*(\\.say\\([^()#]+( #[1-9][0-9]*)?\\))?\\.(start|end)|marker\\([a-z][a-z0-9_]*\\))( [+-] [0-9]+(\\.[0-9]+)?)?$" }
+      ]
+    },
+
+    "loudness": {
+      "description": "Where the sound should sit, compared with the voice, in dB. The engine works out the gain from the measured level of the part really used, after its effects. Voice, music and footage: the average. A sound effect: its loudest point.",
+      "type": "string",
+      "pattern": "^voice( [+-] [0-9]+(\\.[0-9]+)?)?$"
+    },
+
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "file"],
+      "properties": {
+        "type": { "enum": ["footage", "voice", "music", "sound", "image", "animation"] },
+        "file": { "type": "string", "pattern": "^[a-z][a-z0-9_]*:.+$" },
+        "text": { "type": "string", "description": "Voice: the words said" },
+        "recipe": { "type": "string", "description": "How it was made (voice direction, download source), for making it again" },
+        "regions": {
+          "description": "Named parts of the picture, in its own pixels",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/name" },
+          "additionalProperties": { "$ref": "#/$defs/area" }
+        },
+        "piece_at": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 2, "maxItems": 2, "description": "Image: the file is a sheet with many drawings. Only the one at this pixel is used." },
+        "anchor": { "description": "The point that is placed on x, y (the middle unless said). A character stands on its bottom, or on a spot of the file: x, y.", "anyOf": [ { "enum": ["center", "bottom"] }, { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 } ] },
+        "tall": { "type": "number", "exclusiveMinimum": 0, "description": "Which part of the picture's height an item's 'height' means, in the file's own pixels (a character without its floor shadow). The whole picture unless said." },
+        "recolor": {
+          "description": "The colours this picture can be shown in: name -> main colour, shade colour",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/name" },
+          "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/color" }, "minItems": 2, "maxItems": 2 }
+        },
+        "same_colors_as": { "$ref": "#/$defs/name" },
+        "fixed_speed": { "type": "string", "description": "Why this must play at its own speed. Calls that would change the speed are refused." },
+        "private": { "type": "boolean", "description": "Never uploaded or shared as it is" }
+      }
+    },
+
+    "enter": { "description": "How it comes in or goes out. 'none' = not even the one of its style", "anyOf": [ { "$ref": "#/$defs/way_in" }, { "const": "none" } ] },
+    "way_in": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["how", "length"],
+      "properties": {
+        "how": { "enum": ["pop", "fade", "dissolve", "flash", "shrink"], "description": "pop: grows past its size and settles. dissolve: blends with the shot before, half before and half after the cut. flash: starts white. shrink: closes (for exit)" },
+        "length": { "type": "number", "exclusiveMinimum": 0 },
+        "from": { "type": "number", "minimum": 0, "description": "pop: the size it starts at (0.9 = 90%)" }
+      }
+    },
+
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["dim", "edges", "grey", "rewind", "drained", "flash", "shake", "muffle"] },
+        "strength": { "type": "number", "description": "dim, edges, grey, flash: 0 to 1. shake: pixels. muffle: the highest tone kept, in Hz" },
+        "color": { "$ref": "#/$defs/color" },
+        "start": { "$ref": "#/$defs/time" },
+        "end": { "$ref": "#/$defs/time" },
+        "length": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+
+    "change": {
+      "description": "From 'at', these properties go to new values, taking 'over' seconds (0 = at once)",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["at", "set"],
+      "properties": {
+        "at": { "$ref": "#/$defs/time" },
+        "over": { "type": "number", "minimum": 0 },
+        "ease": { "enum": ["straight", "smooth", "pop"], "description": "straight (one speed) unless said" },
+        "set": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "x": { "type": "number" }, "y": { "type": "number" },
+            "scale": { "type": "number", "minimum": 0 },
+            "opacity": { "$ref": "#/$defs/share" },
+            "rotation": { "type": "number", "description": "degrees" },
+            "volume": { "type": "number", "minimum": 0 },
+            "glow": { "$ref": "#/$defs/color" }
+          }
+        }
+      }
+    },
+
+    "source": {
+      "description": "Which part of the resource plays, in its own seconds. from+to: that stretch fills the item exactly, so the speed follows the item's length (to before from = backwards; to = from is not allowed, use hold). from+speed: plays at that speed for as long as the item lasts. hold: one still frame. continues: goes on from where that other item stopped.",
+      "anyOf": [
+        { "type": "object", "additionalProperties": false, "required": ["from", "to"], "properties": { "from": { "type": "number", "minimum": 0 }, "to": { "type": "number", "minimum": 0 } } },
+        { "type": "object", "additionalProperties": false, "required": ["hold"], "properties": { "hold": { "type": "number", "minimum": 0 } } },
+        { "type": "object", "additionalProperties": false, "required": ["continues"], "properties": { "continues": { "$ref": "#/$defs/name" } } },
+        { "type": "object", "additionalProperties": false, "required": ["from"], "properties": { "from": { "type": "number", "minimum": 0 }, "speed": { "type": "number", "exclusiveMinimum": 0 } } }
+      ]
+    },
+
+    "view": {
+      "description": "The camera: a list of [when, x, y, zoom]. when: 0 = start of the shot, 1 = its end. x, y: the middle of the window, in the footage's pixels. zoom 1 = the footage's full height fills the zone.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 }
+    },
+
+    "place": {
+      "description": "Where it is, in pixels of the zone: x, y. Or stuck to something, so it can never be left behind: on = another part of the same shot, on_footage = a spot of the footage (it follows the camera). dx, dy = the distance from it. What is stuck on a part also grows and fades with that part's changes.",
+      "anyOf": [
+        { "type": "object", "additionalProperties": false, "required": ["x", "y"], "properties": { "x": { "type": "number" }, "y": { "type": "number" } } },
+        { "type": "object", "additionalProperties": false, "required": ["on"], "properties": { "on": { "$ref": "#/$defs/name" }, "dx": { "type": "number" }, "dy": { "type": "number" } } },
+        { "type": "object", "additionalProperties": false, "required": ["on_footage"], "properties": { "on_footage": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }, "dx": { "type": "number" }, "dy": { "type": "number" } } }
+      ]
+    },
+
+    "background": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "blur_at": { "type": "number", "minimum": 0, "description": "A blurred, dark frame of the footage at this second" },
+        "blur": { "const": "own", "description": "The same, taken from the first cutout of this scene" },
+        "color": { "$ref": "#/$defs/color" },
+        "glow": { "$ref": "#/$defs/color", "description": "Near black with a soft light of this colour" },
+        "strength": { "$ref": "#/$defs/share" },
+        "box": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4, "description": "x, y, width, height: only a panel, the picture below stays visible around it" },
+        "opacity": { "$ref": "#/$defs/share" },
+        "corners": { "type": "number", "minimum": 0 }
+      }
+    },
+
+    "layout": {
+      "description": "Lays the scene's cutouts one under the other, as large as allowed, in the middle",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stack": { "const": true },
+        "gap": { "type": "number" },
+        "max_width": { "type": "number" },
+        "max_scale": { "type": "number" },
+        "center_y": { "type": "number" }
+      }
+    },
+
+    "own_sound": {
+      "description": "Footage: also play its own sound, always at real speed. Left out = silent.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["volume"],
+      "properties": { "volume": { "type": "number", "minimum": 0 } }
+    },
+
+    "cover": {
+      "description": "Paint over something that must not be seen",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["area"],
+        "properties": {
+          "area": { "$ref": "#/$defs/area" },
+          "color": { "$ref": "#/$defs/color" },
+          "color_from": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "take the colour of this spot of the footage" }
+        }
+      }
+    },
+
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "note": { "$ref": "#/$defs/note" },
+        "font": { "type": "string" },
+        "color": { "$ref": "#/$defs/color" },
+        "size": { "type": "number", "exclusiveMinimum": 0 },
+        "shadow": { "type": "boolean" },
+        "outline": { "type": "boolean" },
+        "label_box": { "type": "object", "additionalProperties": false, "required": ["color"], "properties": { "color": { "$ref": "#/$defs/color" }, "opacity": { "$ref": "#/$defs/share" }, "corners": { "type": "number", "minimum": 0 } } },
+        "edge": { "$ref": "#/$defs/color" },
+        "edge_width": { "type": "number", "minimum": 0 },
+        "corners": { "type": "number", "minimum": 0 },
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 },
+        "drift": { "$ref": "#/$defs/drift" },
+        "trim": { "const": "words" },
+        "place": { "$ref": "#/$defs/place" },
+        "enter": { "$ref": "#/$defs/enter" },
+        "exit": { "$ref": "#/$defs/enter" },
+        "background": { "$ref": "#/$defs/background" },
+        "layout": { "$ref": "#/$defs/layout" },
+        "effects": { "type": "array", "items": { "$ref": "#/$defs/effect" } },
+        "loudness": { "$ref": "#/$defs/loudness" },
+        "volume": { "type": "number", "minimum": 0 },
+        "fade_in": { "type": "number", "minimum": 0 },
+        "fade_out": { "type": "number", "minimum": 0 },
+        "length": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "camera_part": { "type": "array", "items": { "$ref": "#/$defs/share" }, "minItems": 2, "maxItems": 2, "description": "Written by cut: which share of the camera's move this half goes through" },
+    "drift": { "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 }, "minItems": 2, "maxItems": 2, "description": "Slow growth while it shows: size at the start, size at the end" },
+    "locked": { "type": "string", "minLength": 1, "description": "The owner decided this; why and when. Calls that change it are refused unless the owner asked." },
+
+    "track": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "items"],
+      "properties": {
+        "id": { "$ref": "#/$defs/name" },
+        "kind": { "enum": ["shots", "overlay", "voice", "music", "sound"], "description": "shots: each item lasts until the next one starts, so there is never a hole. The others: an item lasts as long as it says." },
+        "zone": { "$ref": "#/$defs/name" },
+        "note": { "$ref": "#/$defs/note" },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/item" } }
+      }
+    },
+
+    "item": {
+      "anyOf": [
+        { "$ref": "#/$defs/clip" }, { "$ref": "#/$defs/scene" }, { "$ref": "#/$defs/cutout" }, { "$ref": "#/$defs/image" },
+        { "$ref": "#/$defs/text" }, { "$ref": "#/$defs/box" }, { "$ref": "#/$defs/fill" }, { "$ref": "#/$defs/audio" }
+      ]
+    },
+    "part": {
+      "description": "Something that lies on a shot. It starts and ends with the shot (or with the part it is stuck on) unless it says otherwise.",
+      "anyOf": [
+        { "$ref": "#/$defs/cutout" }, { "$ref": "#/$defs/image" }, { "$ref": "#/$defs/text" }, { "$ref": "#/$defs/box" }
+      ]
+    },
+
+    "clip": {
+      "description": "Footage filling the zone, seen through a moving window. With place and width: a smaller picture on top.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "resource", "source"],
+      "properties": {
+        "id": { "$ref": "#/$defs/name" }, "kind": { "const": "clip" }, "style": { "$ref": "#/$defs/name" },
+        "note": { "$ref": "#/$defs/note" }, "locked": { "$ref": "#/$defs/locked" },
+        "start": { "$ref": "#/$defs/time" }, "end": { "$ref": "#/$defs/time" }, "length": { "type": "number", "exclusiveMinimum": 0 },
+        "resource": { "$ref": "#/$defs/name" }, "source": { "$ref": "#/$defs/source" },
+        "view": { "$ref": "#/$defs/view" }, "camera_part": { "$ref": "#/$defs/camera_part" },
+        "place": { "$ref": "#/$defs/place" }, "width": { "type": "number", "exclusiveMinimum": 0 }, "drift": { "$ref": "#/$defs/drift" },
+        "own_sound": { "$ref": "#/$defs/own_sound" },
+        "enter": { "$ref": "#/$defs/enter" }, "exit": { "$ref": "#/$defs/enter" },
+        "effects": { "type": "array", "items": { "$ref": "#/$defs/effect" } },
+        "changes": { "type": "array", "items": { "$ref": "#/$defs/change" } },
+        "parts": { "type": "array", "items": { "$ref": "#/$defs/part" } }
+      }
+    },
+    "scene": {
+      "description": "A picture put together from parts on a background: a card, chat bubbles, a made-up scene",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "parts"],
+      "properties": {
+        "id": { "$ref": "#/$defs/name" }, "kind": { "const": "scene" }, "style": { "$ref": "#/$defs/name" },
+        "note": { "$ref": "#/$defs/note" }, "locked": { "$ref": "#/$defs/locked" },
+        "start": { "$ref": "#/$defs/time" }, "end": { "$ref": "#/$defs/time" }, "length": { "type": "number", "exclusiveMinimum": 0 },
+        "made_up": { "type": "boolean", "description": "Not something the footage shows" },
+        "background": { "$ref": "#/$defs/background" }, "layout": { "$ref": "#/$defs/layout" }, "camera_part": { "$ref": "#/$defs/camera_part" },
+        "enter": { "$ref": "#/$defs/enter" }, "exit": { "$ref": "#/$defs/enter" },
+        "effects": { "type": "array", "items": { "$ref": "#/$defs/effect" } },
+        "changes": { "type": "array", "items": { "$ref": "#/$defs/change" } },
+        "parts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/part" } }
+      }
+    },
+    "cutout": {
+      "description": "A piece cut out of the footage and shown alone: a screen, a vote card, one chat line",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "resource", "source", "crop"],
+      "properties": {
+        "id": { "$ref": "#/$defs/name" }, "kind": { "const": "cutout" }, "style": { "$ref": "#/$defs/name" },
+        "note": { "$ref": "#/$defs/note" }, "locked": { "$ref": "#/$defs/locked" },
+        "start": { "$ref": "#/$defs/time" }, "end": { "$ref": "#/$defs/time" }, "length": { "type": "number", "exclusiveMinimum": 0 },
+        "resource": { "$ref": "#/$defs/name" }, "source": { "$ref": "#/$defs/source" },
+        "crop": { "$ref": "#/$defs/crop" },
+        "trim": { "const": "words", "description": "Cut away the empty part beside the words" },
+        "cover": { "$ref": "#/$defs/cover" },
+        "place": { "$ref": "#/$defs/place" }, "width": { "type": "number", "exclusiveMinimum": 0 }, "drift": { "$ref": "#/$defs/drift" },
+        "corners": { "type": "number", "minimum": 0 }, "opacity": { "$ref": "#/$defs/share" },
+        "enter": { "$ref": "#/$defs/enter" }, "exit": { "$ref": "#/$defs/enter" },
+        "effects": { "type": "array", "items": { "$ref": "#/$defs/effect" } },
+        "changes": { "type": "array", "items": { "$ref": "#/$defs/change" } }
+      }
+    },
+    "image": {
+      "description": "A picture or a short animation: a sticker, a character",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "resource", "place", "height"],
+      "properties": {
+        "id": { "$ref": "#/$defs/name" }, "kind": { "const": "image" }, "style": { "$ref": "#/$defs/name" },
+        "note": { "$ref": "#/$defs/note" }, "locked": { "$ref": "#/$defs/locked" },
+        "start": { "$ref": "#/$defs/time" }, "end": { "$ref": "#/$defs/time" }, "length": { "type": "number", "exclusiveMinimum": 0 },
+        "resource": { "$ref": "#/$defs/name" }, "recolor": { "$ref": "#/$defs/name" },
+        "source": { "$ref": "#/$defs/source", "description": "Animations only: which part, at which speed" },
+        "faces": { "enum": ["right", "left"] },
+        "place": { "$ref": "#/$defs/place" }, "height": { "type": "number", "exclusiveMinimum": 0 },
+        "opacity": { "$ref": "#/$defs/share" }, "rotation": { "type": "number" }, "drift": { "$ref": "#/$defs/drift" },
+        "enter": { "$ref": "#/$defs/enter" }, "exit": { "$ref": "#/$defs/enter" },
+        "changes": { "type": "array", "items": { "$ref": "#/$defs/change" } }
+      }
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "style", "text", "place"],
+      "properties": {
+        "id": { "$ref": "#/$defs/name" }, "kind": { "const": "text" }, "style": { "$ref": "#/$defs/name" },
+        "note": { "$ref": "#/$defs/note" }, "locked": { "$ref": "#/$defs/locked" },
+        "start": { "$ref": "#/$defs/time" }, "end": { "$ref": "#/$defs/time" }, "length": { "type": "number", "exclusiveMinimum": 0 },
+        "text": { "type": "string", "minLength": 1 },
+        "size": { "type": "number", "exclusiveMinimum": 0 }, "align": { "enum": ["center", "left", "right"] }, "drift": { "$ref": "#/$defs/drift" },
+        "place": { "$ref": "#/$defs/place" },
+        "opacity": { "$ref": "#/$defs/share" },
+        "enter": { "$ref": "#/$defs/enter" }, "exit": { "$ref": "#/$defs/enter" },
+        "changes": { "type": "array", "items": { "$ref": "#/$defs/change" } }
+      }
+    },
+    "box": {
+      "description": "A light frame around one area of a cutout or of the footage under it",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "around"],
+      "properties": {
+        "id": { "$ref": "#/$defs/name" }, "kind": { "const": "box" }, "style": { "$ref": "#/$defs/name" },
+        "note": { "$ref": "#/$defs/note" }, "locked": { "$ref": "#/$defs/locked" },
+        "start": { "$ref": "#/$defs/time" }, "end": { "$ref": "#/$defs/time" }, "length": { "type": "number", "exclusiveMinimum": 0 },
+        "on": { "$ref": "#/$defs/name" }, "around": { "$ref": "#/$defs/crop" },
+        "enter": { "$ref": "#/$defs/enter" }, "exit": { "$ref": "#/$defs/enter" }
+      }
+    },
+    "fill": {
+      "description": "One colour over the whole zone (a fade to black)",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "color", "start"],
+      "properties": {
+        "id": { "$ref": "#/$defs/name" }, "kind": { "const": "fill" }, "note": { "$ref": "#/$defs/note" }, "locked": { "$ref": "#/$defs/locked" },
+        "start": { "$ref": "#/$defs/time" }, "end": { "$ref": "#/$defs/time" }, "length": { "type": "number", "exclusiveMinimum": 0 },
+        "color": { "$ref": "#/$defs/color" },
+        "enter": { "$ref": "#/$defs/enter" }, "exit": { "$ref": "#/$defs/enter" }
+      }
+    },
+    "audio": {
+      "description": "A voice line, a piece of music, a sound effect",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "resource", "start"],
+      "properties": {
+        "id": { "$ref": "#/$defs/name" }, "kind": { "enum": ["voice", "music", "sound"] }, "style": { "$ref": "#/$defs/name" },
+        "note": { "$ref": "#/$defs/note" }, "locked": { "$ref": "#/$defs/locked" },
+        "start": { "$ref": "#/$defs/time" }, "end": { "$ref": "#/$defs/time" }, "length": { "type": "number", "exclusiveMinimum": 0 },
+        "align": { "const": "peak", "description": "start is where its loudest point falls, not its beginning" },
+        "resource": { "$ref": "#/$defs/name" }, "source": { "$ref": "#/$defs/source" },
+        "loudness": { "$ref": "#/$defs/loudness" },
+        "volume": { "type": "number", "minimum": 0, "description": "On top of loudness, by ear: 1 = leave it, 1.4 = louder" },
+        "fade_in": { "type": "number", "minimum": 0 }, "fade_out": { "type": "number", "minimum": 0 },
+        "effects": { "type": "array", "items": { "$ref": "#/$defs/effect" } },
+        "changes": { "type": "array", "items": { "$ref": "#/$defs/change" } }
+      }
+    }
+  }
+}

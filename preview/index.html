@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Video app</title>
+<link rel="stylesheet" href="/style.css">
+<main>
+  <header>
+    <button id="videos" class="pick" aria-haspopup="true" title="Choose another video, or start a new one"><span>Opening...</span></button>
+    <span id="status"></span>
+    <button id="export" title="Makes the finished video.mp4; takes a few minutes"><i></i><span>Make the video file</span></button>
+  </header>
+  <section id="stage">
+    <canvas id="picture"></canvas><div id="over"></div>
+    <div id="cover">Opening the video...</div><div id="empty" hidden><b>This video is still empty</b>Tell Claude on the right what to make.</div><div id="note" role="status" hidden></div>
+  </section>
+  <p id="spoken" title="What is being said at this moment"></p>
+  <nav>
+    <div><button id="undo" class="quiet" title="Undo the last change (Ctrl+Z)"><svg viewBox="0 0 16 16"><path d="M6 3 2.5 6.5 6 10M3 6.5h6.4a3.5 3.5 0 0 1 0 7H6.5"/></svg>Undo</button><button id="redo" class="quiet" title="Do it again (Ctrl+Y)" aria-label="Redo"><svg viewBox="0 0 16 16"><path d="m10 3 3.5 3.5L10 10M13 6.5H6.6a3.5 3.5 0 0 0 0 7h2.9"/></svg></button></div>
+    <div><button id="play" title="Play or pause (Space)" aria-label="Play or pause"><svg viewBox="0 0 16 16"><path class="go" d="M4.5 2.5v11l9-5.5z"/><path class="halt" d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg></button></div>
+    <div><span id="time"></span></div>
+  </nav>
+  <canvas id="strip" title="Drag to any moment. Arrow keys: one second; with Shift: one picture"></canvas>
+  <div id="here"><span>In the picture now</span><div id="things"></div></div>
+</main>
+<div id="divider" title="Drag to make the conversation wider or narrower"></div>
+<aside>
+  <header>
+    <button id="folder" class="pick" aria-haspopup="true" title="The folder Claude works in"><svg viewBox="0 0 16 16"><path d="M1.8 12.5v-9h4.4l1.5 1.7h6.5v7.3z"/></svg><span>...</span></button>
+    <button id="fresh" class="quiet" title="Start a new conversation"><svg viewBox="0 0 16 16"><path d="M9 3H3v10h10V7M7 9l6.5-6.5"/></svg>New chat</button>
+  </header>
+  <div id="log">
+    <div id="hello">
+      <h2>What should we make?</h2>
+      <p>To show what you mean, click a thing in the picture or drag a box around it. Claude always knows the moment you are looking at.</p>
+      <button data-say="Make a new video from the newest recording in my footage folder. Analyze it first, then show me the script to approve.">Make a video from my newest recording</button>
+      <button data-say="What is in this video? Tell me the story in a few lines.">What is in this video?</button>
+      <div id="elsewhere"></div>
+    </div>
+    <div id="lines"></div><div id="live" class="line claude" hidden></div><div id="working" hidden><i></i><span></span></div>
+  </div>
+  <footer>
+    <button id="down" title="Go to the newest message" aria-label="Go to the newest message" hidden><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button>
+    <button id="team" hidden title="Show the subagents"></button>
+    <div id="composer">
+      <div id="marks" hidden></div><div id="files" hidden></div>
+      <textarea id="say" rows="2" placeholder="Write to Claude..." aria-label="Message to Claude"></textarea>
+      <div class="bar">
+        <button id="attach" class="quiet" title="Add files from your PC. You can also drop them on the window, or paste a picture" aria-label="Add files"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button>
+        <button id="mode" class="pick quiet" aria-haspopup="true" title="What Claude may do without asking"><span></span></button>
+        <button id="model" class="pick quiet" aria-haspopup="true" title="Which Claude, and how long it thinks"><span></span></button>
+        <button id="stop" title="Stop what Claude is doing" aria-label="Stop" hidden><svg viewBox="0 0 16 16"><path d="M4 4h8v8H4z"/></svg></button>
+        <button id="send" class="main" title="Send (Enter). Shift+Enter: a new line" aria-label="Send"><svg viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button>
+      </div>
+    </div>
+    <div id="meters"><button id="context" class="meter" aria-haspopup="true"></button><button id="usage" class="meter" aria-haspopup="true" hidden></button></div>
+  </footer>
+</aside>
+<div id="drop" hidden><div>Drop the files here for Claude</div></div>
+<script type="module" src="/app.js"></script>
+</html>

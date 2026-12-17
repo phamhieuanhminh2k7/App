@@ -1,0 +1,5 @@
+# Private: facts from the owner's recordings (the footage analysis) and the project file that names them. Never pushed.
+example/
+cache/
+__pycache__/
+projects/

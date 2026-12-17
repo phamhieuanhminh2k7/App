@@ -1,0 +1,230 @@
+// The panel beside the preview: talking to Claude Code. It shows what Claude says and does, the questions it asks, which model
+// works, how full the conversation is and how much of the plan is used.
+// All text is put in as text, never as page code: nothing Claude or a file says can act on this window.
+import { make, menu, choice, close, question } from "./menu.js";
+type Question = { question: string; header?: string; multiSelect?: boolean; options: { label: string; description?: string }[] };
+type Given = { id: string; name: string; kind: string; size: number; thumb: string };
+type Step = { text: string; says?: boolean; bad?: boolean };
+type Helper = { name: string; kind: string; model: string; state: "run" | "done" | "failed" | "stopped"; now: string; started: number; ended: number | null; tokens: number; uses: number; told: string; steps: Step[]; more?: number; report: string };
+type Entry = { id: string; kind: "you" | "claude" | "tool" | "ask" | "error" | "note"; text: string; running?: boolean; result?: string; failed?: string; steps?: number; ask?: string; detail?: string; always?: boolean; by?: string; helper?: Helper; done?: string; marks?: { file: string; title: string }[]; files?: Given[]; questions?: Question[] };
+type Full = { used: number; max: number; parts: { name: string; tokens: number; free: boolean }[] };
+export type Chosen = { model: string; effort: string; mode: string; context: Full | null };
+export type All = Chosen & { log: Entry[]; busy: boolean; live: string; others: number; behind: number };
+export type Folders = { work: string; recent: string[]; elsewhere: string[] };
+type Model = { value: string; id: string; name: string; about: string; more: boolean; levels: string[] };
+type Limit = { kind: string; name: string; percent: number; until: string | null; level: string };
+export type Info = { models: Model[]; usual: { model: string; effort: string }; limits: Limit[]; at: number; plan?: string };
+type Post = (what: string, body: object) => Promise<any>;
+type Mark = { crop: string; whole: string; title: string; about: string };
+
+const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+let post: Post, context: () => string, tellOwner: (s: string) => void, busy = false, since = 0, others = 0, behind = 0, again: (() => void) | null = null; const shown = new Map<string, HTMLElement>(), unfolded = new Set<string>();
+let chosen: Chosen = { model: "", effort: "", mode: "default", context: null }, info: Info = { models: [], usual: { model: "", effort: "" }, limits: [], at: 0 }, where: Folders = { work: "", recent: [], elsewhere: [] };
+
+// ---------- what was said ----------
+/** bold, small code and lists: what Claude uses most */
+function words(to: HTMLElement, s: string) { for (const p of s.split(/(\*\*[^*]+\*\*|`[^`]+`)/)) to.append(p.startsWith("**") && p.length > 4 ? make("b", "", p.slice(2, -2)) : p.startsWith("`") && p.length > 2 ? make("code", "", p.slice(1, -1)) : p); }
+function write(to: HTMLElement, text: string) {
+  to.replaceChildren(); let list: HTMLElement | null = null, code: HTMLElement | null = null;
+  for (const l of text.split("\n")) {
+    if (l.startsWith("```")) { if (code) code = null; else { code = make("pre"); to.append(code); } list = null; continue; }
+    if (code) { code.append(l + "\n"); continue; }
+    const b = /^\s*(?:[-*]|(\d+)\.)\s+(.*)/.exec(l), h = /^#+\s+(.*)/.exec(l);
+    if (b) { if (!list) { list = make(b[1] ? "ol" : "ul"); to.append(list); } const li = make("li"); words(li, b[2]); list.append(li); continue; }
+    list = null; if (!l.trim()) continue; const p = make("p"); if (h) p.append(make("b", "", h[1])); else words(p, l); to.append(p);
+  }
+}
+function card(e: Entry, box: HTMLElement) {
+  if (e.done) { box.append(make("div", "what", e.questions?.length ? e.questions.map(q => q.question).join(" ") : e.text), make("div", "done", e.done)); return; }
+  if (e.questions?.length) {
+    const chosen: Record<string, string> = {}, send = make("button", "main", "Send") as HTMLButtonElement; send.disabled = true;
+    const check = () => { send.disabled = !e.questions!.every(q => chosen[q.question]); };
+    for (const q of e.questions) {
+      box.append(make("div", "what", q.question)); const list = make("div", "options"), own = make("input") as HTMLInputElement, picked = new Set<string>(); own.placeholder = "Something else...";
+      const set = () => { chosen[q.question] = [...picked, own.value.trim()].filter(Boolean).join(", "); for (const b of list.children) b.classList.toggle("on", picked.has((b as HTMLElement).dataset.label!)); check(); };
+      for (const o of q.options) { const b = make("button", "", o.label); b.dataset.label = o.label; if (o.description) b.append(make("small", "", o.description)); b.onclick = () => { if (picked.has(o.label)) picked.delete(o.label); else { if (!q.multiSelect) { picked.clear(); own.value = ""; } picked.add(o.label); } set(); }; list.append(b); }
+      own.oninput = () => { if (!q.multiSelect) picked.clear(); set(); }; box.append(list, own);
+    }
+    send.onclick = () => post("answer", { ask: e.ask, yes: true, answers: chosen }); box.append(send); return;
+  }
+  if (e.by) box.append(make("small", "by", `Subagent: ${e.by}`)); box.append(make("div", "what", `Allow this step? ${e.text}`)); if (e.detail) box.append(make("pre", "", e.detail));
+  const row = make("div", "row"), b = (t: string, cls: string, body: object) => { const x = make("button", cls, t); x.onclick = () => { for (const y of row.children) (y as HTMLButtonElement).disabled = true; void post("answer", { ask: e.ask, ...body }); }; row.append(x); };
+  b("No", "", { yes: false }); if (e.always) b("Always in this chat", "", { yes: true, always: true }); b("Allow", "main", { yes: true }); box.append(row);
+}
+const size = (n: number) => n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : n >= 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
+function chip(f: { name: string; kind: string; size: number; thumb: string }) {
+  const d = make("div", "file"), t = make("span", "words"); if (f.thumb) { const im = make("img") as HTMLImageElement; im.src = `/mark/${f.thumb}`; im.alt = ""; d.append(im); } else d.append(make("span", "ext", (f.name.includes(".") ? f.name.split(".").pop()! : "file").slice(0, 4)));
+  t.append(make("span", "", f.name), make("small", "", size(f.size))); t.title = f.name; d.append(t); return d;
+}
+const lowNow = () => { const log = el("log"); return log.scrollHeight - log.scrollTop - log.clientHeight < 80; };
+const toEnd = () => { const log = el("log"); log.scrollTop = log.scrollHeight; };
+/** steps that follow each other become one line that can be opened; that the video was changed is always said */
+function sum(g: HTMLDetailsElement) {
+  const L = [...g.querySelectorAll<HTMLElement>(".tool")], on = L.find(x => x.dataset.state === "run"), made = L.filter(x => x.dataset.text!.startsWith("Changes the video") && x.dataset.state === "ok"), bad = L.every(x => x.dataset.state === "bad");
+  g.querySelector("summary")!.replaceChildren(make("span", on ? "dot run" : bad ? "dot bad" : made.length ? "dot made" : "dot"), make("span", "", on ? on.dataset.text! : L.length === 1 ? L[0].dataset.text! : made.length ? `Changed the video (${L.length} steps)` : `${L.length} steps`));
+}
+// ---------- subagents ----------
+const STATE = { run: "working", done: "done", failed: "failed", stopped: "stopped" }, team = () => [...helpers.values()], helpers = new Map<string, Entry>();
+const lasted = (h: Helper) => { const s = Math.max(0, Math.round((h.ended ?? Date.now() / 1000) - h.started)); return h.state === "stopped" && !h.ended ? "" : s < 60 ? `${s} s` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+/** a part that can be opened, and stays open when the line is drawn again */
+function fold(key: string, cls: string, ...head: HTMLElement[]) { const d = document.createElement("details"), s = make("summary"); d.className = cls; s.append(...head); d.append(s); d.open = unfolded.has(key); d.ontoggle = () => { if (d.open) unfolded.add(key); else unfolded.delete(key); }; return d; }
+/** one subagent: who it is, what it does right now; opened: all its steps, its report and what it was told */
+function helperLine(e: Entry) {
+  const h = e.helper!, top = make("span", "name"), side = make("span", "side", lasted(h)), words = make("span", "words"), run = h.state === "run"; side.dataset.clock = run ? e.id : "";
+  top.append(make("b", "", h.name)); if (h.kind) top.append(make("small", "tag", h.kind)); if (h.model) top.append(make("small", "tag", h.model)); words.append(top, make("small", `now${h.now.startsWith("Waits for your") ? " asks" : ""}`, run ? h.now : h.state === "done" ? h.report.split("\n").find(l => l.trim()) ?? "Done" : h.state === "failed" ? "It did not work" : "Stopped"));
+  const d = fold(e.id, `helper ${h.state}`, make("span", "dot" + (run ? " run" : h.state === "done" ? " made" : h.state === "failed" ? " bad" : "")), words, side), body = make("div", "body"); if (!d.open) d.addEventListener("toggle", () => { if (d.open && !body.childElementCount) fill(); });
+  const fill = () => {
+    const facts = make("div", "facts", [`${h.uses} ${h.uses === 1 ? "step" : "steps"}`, h.tokens ? `${many(h.tokens)} tokens` : ""].filter(Boolean).join(" · ")); if (run) { const b = make("button", "", "Stop this one"); b.onclick = () => void post("stop_helper", { id: e.id }); facts.append(b); } body.append(facts);
+    const told = fold(`${e.id}/told`, "told", make("span", "", "What it was told")); told.append(make("div", "text", h.told)); body.append(told);
+    const L = make("ol", "did"); if (h.more) L.append(make("li", "says", `${h.more} earlier steps`)); const said = h.state === "done" && h.steps.at(-1)?.says ? h.steps.slice(0, -1) : h.steps; for (const s of said) L.append(make("li", s.says ? "says" : s.bad ? "wrong" : "", s.text)); body.append(L);
+    if (h.report && !run) { const r = make("div", "report claude"); write(r, h.report); body.append(make("div", "caption", h.state === "failed" ? "What went wrong" : "Its report"), r); }
+  }; if (d.open) fill(); d.append(body); return d;
+}
+/** the line above a group of subagents, and the one that is always in sight while they work */
+function count() {
+  for (const g of document.querySelectorAll<HTMLElement>("#lines .team")) {
+    const L = [...g.querySelectorAll<HTMLElement>(".line")].map(x => helpers.get(x.dataset.id!)?.helper).filter(h => h !== undefined), n = (s: string) => L.filter(h => h.state === s).length, head = g.querySelector(".head")!; head.replaceChildren(make("b", "", `${L.length} ${L.length === 1 ? "subagent" : "subagents"}`), make("span", "", (["run", "done", "failed", "stopped"] as const).filter(n).map(s => `${n(s)} ${STATE[s]}`).join(", ")));
+    if (n("run") > 1) { const b = make("button", "", "Stop all"); b.onclick = () => void post("stop_helper", {}); head.append(b); }
+  }
+  const run = team().filter(e => e.helper!.state === "run"), asks = run.filter(e => e.helper!.now.startsWith("Waits for your")).length, bar = el("team"); bar.hidden = !run.length; bar.classList.toggle("asks", asks > 0);
+  if (run.length) bar.replaceChildren(make("i"), make("span", "", `${run.length} ${run.length === 1 ? "subagent" : "subagents"} working${asks ? `, ${asks} ${asks === 1 ? "waits" : "wait"} for your answer` : ""}`), make("small", "", "Show"));
+}
+/** brings the subagents into sight, or the question one of them asks */
+function toTeam() { const run = team().find(e => e.helper!.state === "run"), ask = [...document.querySelectorAll<HTMLElement>(".line.ask")].find(x => !x.querySelector(".done")); (ask ?? (run && shown.get(run.id)?.closest(".team")))?.scrollIntoView({ block: "start", behavior: "smooth" }); }
+export const atWork = () => busy || behind > 0;
+export function waits(w: { others: number; behind: number }) { others = w.others; behind = w.behind; state(); }
+
+function show(e: Entry) {
+  const box = make("div", `line ${e.kind}`), low = lowNow(), old = shown.get(e.id); box.dataset.id = e.id;
+  if (e.kind === "claude") write(box, e.text);
+  else if (e.kind === "ask") card(e, box);
+  else if (e.helper) { helpers.set(e.id, e); box.append(helperLine(e)); }
+  else if (e.kind === "tool") {
+    const text = box.dataset.text = e.text + (e.steps ? ` (${e.steps} steps)` : ""), more = e.failed === "not done" ? "Not done." : e.failed ? "That did not work; Claude sees why." : e.result ?? "";
+    box.dataset.state = e.running ? "run" : e.failed ? "bad" : "ok"; box.append(make("span", e.running ? "dot run" : e.failed ? "dot bad" : "dot"), make("span", "", text)); if (more) box.append(make("div", "result", more)); if (e.failed) box.title = e.failed;
+  } else {
+    for (const m of e.marks ?? []) { const d = make("div", "shown"), im = make("img") as HTMLImageElement; im.src = `/mark/${m.file}`; im.alt = ""; im.onload = () => { if (low) toEnd(); }; d.append(im, make("small", "", m.title)); box.append(d); }
+    if (e.files?.length) { const d = make("div", "given"); for (const f of e.files) d.append(chip(f)); box.append(d); } if (e.text) box.append(e.text);
+  }
+  if (old) { const at = old.querySelector(".did")?.scrollTop, was = old.querySelector(".did"), end = was ? was.scrollHeight - was.scrollTop - was.clientHeight < 30 : true; old.replaceWith(box); const now = box.querySelector(".did"); if (now) now.scrollTop = end ? now.scrollHeight : at ?? 0; }
+  else if (e.helper) { let g = el("lines").lastElementChild as HTMLElement | null; if (!g?.classList.contains("team")) { g = make("div", "team"); g.append(make("div", "head")); el("lines").append(g); } g.append(box); }
+  else if (e.kind === "tool") {
+    let g = el("lines").lastElementChild as HTMLDetailsElement | null;
+    if (!g?.classList.contains("steps")) { const n = g = document.createElement("details"); n.className = "steps"; n.append(make("summary")); n.open = unfolded.has(e.id); n.ontoggle = () => { if (n.open) unfolded.add(e.id); else unfolded.delete(e.id); }; el("lines").append(n); }
+    g!.append(box);
+  } else el("lines").append(box);
+  shown.set(e.id, box); const g = box.closest<HTMLDetailsElement>("details.steps"); if (g?.classList.contains("steps") && e.kind === "tool" && !e.helper) sum(g); if (e.helper) count();
+  if (low || (!old && e.kind === "you") || (e.kind === "ask" && !e.done)) toEnd();
+}
+export function setBusy(b: boolean) { busy = b; state(); }
+function state() { const w = atWork(); if (w && !since) since = Date.now(); if (!w) since = 0; el("working").hidden = !w; el("working").classList.toggle("waits", !busy); tick(); buttons(); el<HTMLButtonElement>("folder").disabled = w; }
+/** what Claude itself does: works, or waits for what goes on behind it */
+function doing() { if (busy) return "Claude is working"; const n = behind - others, L = [n > 0 ? `${n} ${n === 1 ? "subagent" : "subagents"}` : "", others > 0 ? `${others} ${others === 1 ? "step" : "steps"} in the background` : ""].filter(Boolean); return `Claude waits for ${L.join(" and ")}`; }
+function tick() { for (const x of document.querySelectorAll<HTMLElement>("[data-clock]")) { const h = helpers.get(x.dataset.clock!)?.helper; if (h) x.textContent = lasted(h); } if (!atWork()) return; const s = Math.floor((Date.now() - since) / 1000); el("working").querySelector("span")!.textContent = `${doing()}${s < 3 ? "" : s < 60 ? `, ${s} s` : `, ${Math.floor(s / 60)} min ${s % 60} s`}`; }
+export function live(text: string) { const l = el("live"), low = lowNow(); write(l, text); l.hidden = !text; if (low) toEnd(); }
+export function entry(e: Entry) { if (e.kind === "claude") live(""); el("hello").hidden = true; show(e); }
+export function all(s: All) {
+  const log = el("log"), keep = log.scrollTop, low = !shown.size || lowNow(); el("lines").replaceChildren(); shown.clear(); helpers.clear(); others = s.others; behind = s.behind; for (const e of s.log) show(e); count();
+  el("hello").hidden = s.log.length > 0; live(s.live); setBusy(s.busy); took(s); log.scrollTop = low ? log.scrollHeight : keep;
+}
+
+// ---------- the model, the effort, what it may do ----------
+const LEVELS = ["low", "medium", "high", "xhigh", "max"], LEVEL: Record<string, string> = { low: "Low", medium: "Medium", high: "High", xhigh: "Extra", max: "Max" };
+const MODES: [string, string, string][] = [["default", "Asks first", "Claude asks before each new step. Changing the video needs no question: you can undo it."], ["acceptEdits", "Writes files", "Claude may write files without asking, and asks before other steps."], ["auto", "Auto", "Claude decides by itself what is safe, and asks about the rest."]];
+const model = () => info.models.find(m => m.value === (chosen.model || info.usual.model));
+/** the effort that really counts: a model that does not know the chosen one takes the next lower one */
+const level = () => { const want = chosen.effort || info.usual.effort || "medium", can = model()?.levels ?? LEVELS; return LEVELS.slice(0, LEVELS.indexOf(want) + 1).reverse().find(l => can.includes(l)) ?? ""; };
+function names() {
+  const m = model(), l = level(), put = (id: string, s: string) => { el(id).querySelector("span")!.textContent = s; };
+  put("model", `${m?.name ?? (chosen.model || "Your usual model")}${l && m ? ` · ${LEVEL[l]}` : ""}`); put("mode", MODES.find(x => x[0] === chosen.mode)?.[1] ?? chosen.mode); meters(); again?.();
+}
+export function took(c: Chosen) { chosen = { model: c.model, effort: c.effort, mode: c.mode, context: c.context }; names(); }
+export function know(i: Info) { info = i; names(); }
+function models() {
+  let more = !!model()?.more; const row = (m: Model) => choice({ label: m.name, about: m.more ? undefined : m.about, on: m === model(), tag: m.value === info.usual.model ? "default" : undefined, run: () => void post("choose", { model: m.value }) });
+  again = menu(el("model"), 310, box => {
+    box.append(make("div", "caption", "Model"), ...info.models.filter(m => !m.more).map(row)); const old = info.models.filter(m => m.more);
+    if (old.length) { const b = choice({ label: "More models", hint: more ? "▾" : "▸", run: () => { more = !more; again?.(); } }, true); b.setAttribute("aria-expanded", String(more)); box.append(b); if (more) { const d = make("div", "older"); d.append(...old.map(row)); box.append(d); } }
+    const can = model()?.levels ?? LEVELS; box.append(make("hr"), make("div", "caption", "Effort")); if (!can.length) { box.append(make("p", "", "This model has no effort to choose.")); return; }
+    const seg = make("div", "levels"); for (const l of LEVELS.filter(x => can.includes(x))) { const b = make("button", l === level() ? "on" : "", LEVEL[l]); b.onclick = () => void post("choose", { effort: l }); seg.append(b); } box.append(seg, make("p", "", "Higher: Claude thinks longer, and uses more of your plan."));
+  });
+}
+
+// ---------- how full, how much used ----------
+const many = (n: number) => n >= 1e6 ? `${+(n / 1e6).toFixed(1)}M` : n >= 1000 ? `${Math.round(n / 1000)}k` : String(n);
+const bar = (p: number) => { const i = make("i", p >= 90 ? "bad" : p >= 75 ? "warn" : ""), b = make("b"); b.style.width = `${Math.min(100, p)}%`; i.append(b); return i; };
+const part = () => chosen.context?.max ? chosen.context.used / chosen.context.max * 100 : 0;
+function until(s: string | null) {
+  if (!s) return ""; const d = new Date(s), now = new Date(); if (d < now) return "Starts again now";
+  const days = Math.round((new Date(d).setHours(0, 0, 0, 0) - new Date(now).setHours(0, 0, 0, 0)) / 864e5); return `Starts again ${days === 0 ? "today" : days === 1 ? "tomorrow" : d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" })} at ${d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`;
+}
+function meters() {
+  const c = chosen.context, box = el("context"), u = el("usage"), L = info.limits.filter(l => l.kind === "session" || l.kind === "weekly_all" || l.percent >= 75).slice(0, 3);
+  box.replaceChildren(make("span", "", "Context"), bar(part()), make("em", "", !c ? "empty" : c.max ? `${Math.round(part())}%` : many(c.used))); box.title = "How full this conversation is"; u.hidden = !L.length; u.title = "How much of your Claude plan is used";
+  u.replaceChildren(...L.flatMap(l => [make("span", "", l.kind === "session" ? "5 hours" : l.kind === "weekly_all" ? "Week" : l.name.replace("Week, only ", "")), bar(l.percent), make("em", "", `${Math.round(l.percent)}%`)]));
+}
+function contextMenu() {
+  again = menu(el("context"), 330, box => {
+    const c = chosen.context; box.append(make("div", "caption", "Context window")); if (!c) { box.append(make("p", "", "How much Claude has in mind in this conversation. It shows after your first message.")); return; }
+    const head = make("div", "big"); head.append(make("b", "", many(c.used)), c.max ? ` of ${many(c.max)} tokens, ${Math.round(part())}% full` : " tokens. How much this model can hold shows after your next message."); box.append(head); if (c.max) box.append(bar(part()));
+    const t = make("div", "parts"); for (const x of c.parts) t.append(make("span", x.free ? "free" : "", x.name), make("span", x.free ? "free" : "", many(x.tokens))); box.append(t, make("p", "", "When it is nearly full, Claude shortens the conversation by itself and goes on. A new chat starts almost empty."));
+  });
+}
+function usageMenu() {
+  if (Date.now() / 1000 - info.at > 30) void post("usage", {});
+  again = menu(el("usage"), 330, box => {
+    box.append(make("div", "caption", `Your Claude plan${info.plan ? ` (${info.plan[0].toUpperCase()}${info.plan.slice(1)})` : ""}`));
+    for (const l of info.limits) { const d = make("div", "limit"), h = make("div", "head"); h.append(make("span", "", l.name), make("b", "", `${Math.round(l.percent)}%`)); d.append(h, bar(l.percent), make("small", "", until(l.until))); box.append(d); }
+    const ago = Math.round((Date.now() / 1000 - info.at) / 60); box.append(make("p", "", `This counts everything you do with Claude, not only this app. ${ago < 1 ? "Just updated." : `Updated ${ago} min ago.`}`));
+  });
+}
+
+// ---------- the folder ----------
+/** the folder's own name; with the one above it if two are called the same */
+const called = (f: string, all: string[]) => { const p = f.split("/").filter(Boolean), n = p.at(-1) ?? f; return all.filter(x => x.split("/").filter(Boolean).at(-1) === n).length > 1 && p.length > 1 ? `${n} (in ${p.at(-2)})` : n; };
+const known = () => [...new Set([...where.recent, ...where.elsewhere, where.work])];
+export function folders(s: Folders) {
+  where = s; el("folder").querySelector("span")!.textContent = called(s.work, known()); const there = el("elsewhere"); there.replaceChildren(); if (!s.elsewhere.length) return;
+  there.append(make("p", "", "Each folder has its own conversation about a video. You also talked about this one in:")); for (const f of s.elsewhere) { const b = make("button", "", called(f, known())); b.title = f; b.onclick = () => void post("folder", { path: f }); there.append(b); }
+}
+function folderMenu() {
+  menu(el("folder"), 340, box => { box.append(make("div", "caption", "Claude works in"), ...known().map(f => choice({ label: called(f, known()), about: f, on: f === where.work, run: () => void post("folder", { path: f }) })), make("hr"), choice({ label: "Another folder...", run: () => void post("pick", {}) }), make("p", "", "Claude follows the rules and has the skills of this folder. Only choose folders of your own.")); });
+}
+
+// ---------- files ----------
+let files: Given[] = [], coming = 0;
+function waiting() {
+  const box = el("files"); box.replaceChildren(); box.hidden = !files.length && !coming;
+  for (const f of files) { const d = chip(f), x = make("button", "", "×"); x.title = "Not this one"; x.setAttribute("aria-label", `Remove ${f.name}`); x.onclick = () => { files = files.filter(y => y !== f); void post("drop", { id: f.id }); waiting(); }; d.append(x); box.append(d); }
+  if (coming) box.append(make("div", "file coming", coming > 1 ? `Adding ${coming} files...` : "Adding the file...")); buttons();
+}
+async function add(L: File[]) {
+  coming += L.length; waiting();
+  for (const f of L) {
+    try { const r = await fetch("/upload", { method: "POST", headers: { "Content-Type": "application/octet-stream", "X-Name": encodeURIComponent(f.name || "picture.png") }, body: f }); if (r.ok) files.push(await r.json()); else tellOwner(await r.text()); } catch { tellOwner(`${f.name} could not be added. Is it a file, not a folder, and is there enough free space?`); }
+    coming--; waiting();
+  } el("say").focus();
+}
+function buttons() { const has = !!el<HTMLTextAreaElement>("say").value.trim() || files.length > 0; el("stop").hidden = !busy; el("send").hidden = busy && !has; el<HTMLButtonElement>("send").disabled = !has || coming > 0; }
+
+export function start(p: Post, about: () => string, marks: () => Mark[], sent: () => void, note: (s: string) => void) {
+  post = p; context = about; tellOwner = note; const box = el<HTMLTextAreaElement>("say"), log = el("log");
+  const grow = () => { box.style.height = "auto"; box.style.height = `${Math.min(220, box.scrollHeight + 2)}px`; buttons(); };
+  const send = async () => {
+    const t = box.value.trim(), m = marks(), f = files; if ((!t && !f.length) || coming) return; box.value = ""; files = []; waiting(); grow();
+    if (await post("say", { text: t, context: context(), marks: m, files: f.map(x => x.id) })) sent(); else { box.value ||= t; files = [...f, ...files]; waiting(); grow(); }      // nothing written is ever lost
+  };
+  box.oninput = grow; box.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); void send(); } }; el("send").onclick = () => void send(); el("stop").onclick = () => void post("stop", {});
+  el("team").onclick = toTeam; el("composer").onclick = e => { if (e.target === el("composer")) box.focus(); };
+  el("fresh").onclick = async () => { if (shown.size) { if (!await question("Start a new chat?", atWork() ? "Claude is still working: a new chat stops it, and its subagents. The video stays as it is." : "The video stays as it is. This conversation leaves the panel.", "New chat")) return; await post("fresh", {}); } box.focus(); };
+  el("model").onclick = models; el("context").onclick = contextMenu; el("usage").onclick = usageMenu; el("folder").onclick = folderMenu;
+  el("mode").onclick = () => { menu(el("mode"), 320, b => b.append(make("div", "caption", "What Claude may do"), ...MODES.map(([v, label, about]) => choice({ label, about, on: v === chosen.mode, run: () => void post("choose", { mode: v }) })))); };
+  el("attach").onclick = async () => { const a = await post("attach", {}); if (a?.files) { files.push(...a.files); waiting(); box.focus(); } };
+  addEventListener("paste", e => { const L = [...(e.clipboardData?.files ?? [])]; if (L.length) { e.preventDefault(); void add(L); } });
+  let deep = 0; const has = (e: DragEvent) => !!e.dataTransfer?.types.includes("Files"), off = () => { deep = 0; el("drop").hidden = true; };
+  addEventListener("dragenter", e => { if (has(e)) { deep++; close(); el("drop").hidden = false; } }); addEventListener("dragleave", e => { if (has(e) && --deep <= 0) off(); }); addEventListener("dragover", e => { if (has(e)) e.preventDefault(); });
+  addEventListener("drop", e => { if (!has(e)) return; e.preventDefault(); off(); void add([...e.dataTransfer!.files]); });
+  const down = () => { el("down").hidden = log.scrollHeight - log.scrollTop - log.clientHeight < 200; }; log.onscroll = down; new ResizeObserver(down).observe(el("lines")); el("down").onclick = () => log.scrollTo({ top: log.scrollHeight, behavior: "smooth" });
+  for (const b of document.querySelectorAll<HTMLElement>("#hello button[data-say]")) b.onclick = () => { box.value = b.dataset.say ?? ""; grow(); box.focus(); };
+  setInterval(tick, 1000); buttons();
+}

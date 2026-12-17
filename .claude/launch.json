@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "app", "runtimeExecutable": "python", "runtimeArgs": ["engine/app.py", "example/i_solved_it/project.json", "--no-open", "--port", "8790"], "port": 8790 }
+  ]
+}

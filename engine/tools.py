@@ -1,0 +1,39 @@
+# The app's tools for an agent (MCP, over its own input and output): edit, look, videos, export. Any agent that speaks MCP can
+# use them. The work is done by the running app, so every change is seen in the preview at once.
+# Started by the app itself (engine/chat.py), which passes its address and key.
+import os, sys, json, urllib.request, urllib.error
+
+TOOLS = [
+    {"name": "edit", "description": "Look at or change the open video: a list of function calls. All of them happen, or none does. Each call is an object: {\"do\": \"show\", \"what\": \"line_04\"}. "
+     "To look: show(what | when), find(words, in, when). To change: add(to, kind, id, ...), remove(items, then), cut(item, at), trim(item, from, to | speed | hold), pause(at, length), move(item, to | by | after | above | below), set(items, property: value...), replace(items, with), style(name, ...), mark(name, at), end(at). Media: take_over(from, names), bring_in(id, file, type, text | analysis). Back: undo(steps), redo(steps), sent alone. "
+     "The skill video-editor and D:/Claude/App/format/FUNCTIONS.md explain them. The answer says what changed, what moved with it, and what to watch out for.",
+     "inputSchema": {"type": "object", "required": ["calls"], "properties": {"calls": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["do"], "properties": {"do": {"type": "string"}}}}}}},
+    {"name": "look", "description": "See the open video at these seconds, side by side in one picture (at most 12). Use it after a change of the picture, with several moments at once. in: a recording's id, to see the recording itself at its own seconds (for exact cut points and crop areas; one second alone = larger).",
+     "inputSchema": {"type": "object", "required": ["at"], "properties": {"at": {"type": "array", "minItems": 1, "maxItems": 12, "items": {"type": "number"}}, "in": {"type": "string"}}}},
+    {"name": "videos", "description": "The videos in the app. Nothing given: the list. open: shows that one in the app. new: starts an empty video with this title and shows it (upright 1080x1920, the game in the zone 'band' in the middle, a blurred copy around it).",
+     "inputSchema": {"type": "object", "properties": {"open": {"type": "string"}, "new": {"type": "string"}}}},
+    {"name": "export", "description": "Make the finished video file (takes minutes; only when the owner asks for it). Called again while it runs, it says how far it is.", "inputSchema": {"type": "object", "properties": {}}},
+]
+
+def app(name, args):
+    r = urllib.request.Request(os.environ["EDITOR_APP"] + "/tool", json.dumps({"name": name, "args": args}).encode(), {"Content-Type": "application/json", "X-Key": os.environ["EDITOR_KEY"]})
+    try:
+        with urllib.request.urlopen(r) as a: return json.load(a)
+    except urllib.error.HTTPError as e: return {"content": [{"type": "text", "text": f"Refused: {e.read().decode('utf-8', 'replace')}"}], "isError": True}
+    except OSError as e: return {"content": [{"type": "text", "text": f"The video app does not answer ({e}). Is its window still open?"}], "isError": True}
+
+def main():
+    sys.stdin.reconfigure(encoding="utf-8"); sys.stdout.reconfigure(encoding="utf-8", newline="\n")
+    for l in sys.stdin:
+        try: q = json.loads(l)
+        except ValueError: continue
+        if "id" not in q: continue
+        m, p = q.get("method"), q.get("params") or {}; out = {"jsonrpc": "2.0", "id": q["id"]}
+        if m == "initialize": out["result"] = {"protocolVersion": p.get("protocolVersion", "2025-06-18"), "capabilities": {"tools": {}}, "serverInfo": {"name": "editor", "version": "1"}}
+        elif m == "tools/list": out["result"] = {"tools": TOOLS}
+        elif m == "tools/call": out["result"] = app(p.get("name"), p.get("arguments") or {})
+        elif m == "ping": out["result"] = {}
+        else: out["error"] = {"code": -32601, "message": f"unknown: {m}"}
+        print(json.dumps(out, ensure_ascii=False), flush=True)
+
+if __name__ == "__main__": main()

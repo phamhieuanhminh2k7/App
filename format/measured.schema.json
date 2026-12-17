@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Measured facts of a project's resources, format 1",
+  "description": "Written once per resource by the engine, never by an agent. Agents read only the pieces they ask for (find, show).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "resources"],
+  "properties": {
+    "format": { "const": 1 },
+    "resources": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "length": { "type": "number", "exclusiveMinimum": 0, "description": "seconds" },
+          "width": { "type": "integer", "minimum": 1 },
+          "height": { "type": "integer", "minimum": 1 },
+          "fps": { "type": "number", "exclusiveMinimum": 0 },
+          "loudness": { "type": "number", "description": "dB, the average (voice: only where someone speaks)" },
+          "peak": { "type": "number", "description": "dB, the loudest point" },
+          "peak_at": { "type": "number", "minimum": 0, "description": "seconds, where the loudest point is" },
+          "silences": {
+            "type": "array",
+            "items": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 2, "maxItems": 2 }
+          },
+          "words": {
+            "description": "Voice: every word with its start and end, in the take's own seconds",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["w", "s", "e"],
+              "properties": {
+                "w": { "type": "string" },
+                "s": { "type": "number", "minimum": 0 },
+                "e": { "type": "number", "minimum": 0 },
+                "guessed": { "const": true, "description": "The machine did not hear this word: its time is an estimate. Do not hang a cut on it without checking." }
+              }
+            }
+          },
+          "moments": {
+            "description": "Footage: the 1 FPS analysis. One entry per stretch in which nothing changes.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["from", "to", "what"],
+              "properties": {
+                "from": { "type": "number", "minimum": 0 },
+                "to": { "type": "number", "minimum": 0 },
+                "what": { "type": "string", "description": "One sentence" },
+                "place": { "type": "string" },
+                "who": { "type": "array", "items": { "type": "string" } },
+                "tags": { "type": "array", "items": { "type": "string" }, "description": "The kinds of event: chat, kill, meeting..." },
+                "facts": { "type": "object", "description": "Anything else true here, name -> value (round, players alive...)", "additionalProperties": { "type": ["string", "number", "boolean"] } },
+                "checked": { "const": true, "description": "Looked at closely, not only at 1 frame a second" }
+              }
+            }
+          },
+          "marks": {
+            "description": "Footage: named seconds, for moments worth finding again",
+            "type": "object",
+            "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" },
+            "additionalProperties": { "type": "number", "minimum": 0 }
+          }
+        }
+      }
+    }
+  }
+}
