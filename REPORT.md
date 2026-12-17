@@ -204,10 +204,14 @@ Read from Claude Code's own record of the owner's chats, with the prices of Dece
 | Two small changes on "I Solved It", new chat, in the app | $0.64 | 1.3%; 34 seconds |
 | The same two changes on the same video, plain Claude Code with the Python files (it must make the whole video again to see it) | $2.24 | 4.5%; about 10 minutes |
 | A whole video in the app, from the recording to the preview ("If I'm Wrong") | $14.3, and $1.9 for 8 subagents | about 32% |
+| Only building that video in the app, Fable 5.2 (from "I approve" to the preview, with the voice; in a chat that was 250,000 to 470,000 tokens long) | $8.4 | about 17% |
+| Building it again from the same script and the same takes, Opus 5.5, in a new chat | $3.6 | 6 to 7%; 17 minutes |
 | A whole video the Python way (14 and 15 December) | $31.5 and $50 | 60 to 100% |
 
 - So the app itself is not what costs more. Two things were: one chat that grew without end, and a rest of more than an hour. Claude Code keeps a chat ready for one hour; after that
   everything is taken in again at the dearest price. The same happened in the Python chats (once 726,000 tokens, $11.6).
 - All chats of the PC share one limit. Between 20:20 and 01:20 that night: the Among Us chat 40%, the chat that built this app 29%, the Chinese channel 18%, Minecraft 13%.
 - What changed: notes instead of the whole chat after a rest or with another model (`engine/memory.py`); smaller pictures from `look`; habits in the skill ("Keep it cheap").
+- The Opus test was not only cheaper because of the model: it also had a new chat, smaller pictures and the new habits, and the voice was there already. In 28 moments side by side it looks as
+  complete as Fable's (but it has fewer things: 92 picture parts and 18 sounds, against 109 and 29 in Fable's first version); whether it tells the story as well is for the owner to judge.
 - Fable costs twice as much as Opus 5.5, four times as much as Sonnet 5.5.
