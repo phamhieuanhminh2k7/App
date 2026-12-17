@@ -101,7 +101,7 @@ function show(e: Entry) {
   const box = make("div", `line ${e.kind}`), low = lowNow(), old = shown.get(e.id); box.dataset.id = e.id;
   if (e.kind === "claude") { write(box, e.text); if (e.cost) box.append(cost(e.cost)); }
   else if (e.kind === "ask") card(e, box);
-  else if (e.kind === "crew") { const run = e.run!, was = runs.get(run); if (was) box.append(was); else void post("crew", { do: "run", id: run }).then((a: any) => { const r = a?.run ?? crew.now(run); if (r) { const c = crew.card(r); runs.set(run, c); box.append(c); } else box.append(make("div", "what", e.text)); if (low) toEnd(); }); }
+  else if (e.kind === "crew") { const run = e.run!, was = runs.get(run); if (was) box.append(was); else void post("crew", { do: "run", id: run }).then((a: any) => { const r = a?.run ?? crew.runOf(run); if (r) { const c = crew.card(r); runs.set(run, c); box.append(c); } else box.append(make("div", "what", e.text)); if (low) toEnd(); }); }
   else if (e.helper) { helpers.set(e.id, e); box.append(helperLine(e)); }
   else if (e.kind === "tool") {
     const text = box.dataset.text = e.text + (e.steps ? ` (${e.steps} steps)` : ""), more = e.failed === "not done" ? "Not done." : e.failed ? "That did not work; Claude sees why." : e.result ?? "";
@@ -228,12 +228,12 @@ async function add(L: File[]) {
 }
 function buttons() { const has = !composer.empty(); el("stop").hidden = !busy; el("send").hidden = busy && !has; el<HTMLButtonElement>("send").disabled = !has || coming > 0; }
 /** the subagents of the crew, the recordings and the files of this chat, for the @ list */
-let crew: { at: number; list: Group["list"] } = { at: 0, list: [] }, recs: typeof crew = { at: 0, list: [] };
-async function fetched(url: string, old: typeof crew, f: (x: any) => Group["list"]) { if (Date.now() - old.at < 30000) return old; try { const r = await fetch(url); return { at: Date.now(), list: r.ok ? f(await r.json()) : [] }; } catch { return { at: Date.now(), list: [] }; } }
+let agentList: { at: number; list: Group["list"] } = { at: 0, list: [] }, recs: typeof agentList = { at: 0, list: [] };
+async function fetched(url: string, old: typeof agentList, f: (x: any) => Group["list"]) { if (Date.now() - old.at < 30000) return old; try { const r = await fetch(url); return { at: Date.now(), list: r.ok ? f(await r.json()) : [] }; } catch { return { at: Date.now(), list: [] }; } }
 const fromApp = async (): Promise<Group[]> => {
-  [crew, recs] = await Promise.all([fetched("/crew", crew, d => (Array.isArray(d?.agents) ? d.agents : []).map((a: any) => ({ kind: "agent", id: String(a.id), label: String(a.title || a.id), hint: [a.model, a.about].filter(Boolean).join(" · ").slice(0, 90), about: String(a.about || "") }))),
+  [agentList, recs] = await Promise.all([fetched("/crew", agentList, d => (Array.isArray(d?.agents) ? d.agents : []).map((a: any) => ({ kind: "agent", id: String(a.id), label: String(a.title || a.id), hint: [a.model ? String(a.model)[0].toUpperCase() + String(a.model).slice(1) : "", a.about].filter(Boolean).join(" · ").slice(0, 90), about: String(a.about || "") }))),
     fetched("/recordings", recs, d => (Array.isArray(d) ? d : []).map((x: any) => ({ kind: "recording", id: String(x.name), label: String(x.name), hint: `${x.analyzed ? "Analyzed" : "Not analyzed yet"}, ${size(x.size)}`, about: `the recording ${x.path}${x.analyzed ? " (analyzed)" : ""}`, file: String(x.path) })))]);
-  return [{ caption: "Crew", list: crew.list }, { caption: "Recordings", list: recs.list }, { caption: "Files of this chat", list: [...given.values()].reverse().map(f => ({ ...fileOf(f, false), hint: size(f.size) })) }];
+  return [{ caption: "Crew", list: agentList.list }, { caption: "Recordings", list: recs.list }, { caption: "Files of this chat", list: [...given.values()].reverse().map(f => ({ ...fileOf(f, false), hint: size(f.size) })) }];
 };
 
 export const changed = () => buttons();

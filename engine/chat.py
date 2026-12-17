@@ -157,7 +157,7 @@ class Chat:
         if not os.path.isdir(self.work): raise RuntimeError(f"the folder {self.work} is not there now. Choose another one above.")
         tools = {"mcpServers": {"editor": {"command": sys.executable.replace("pythonw.exe", "python.exe"), "args": [os.path.join(HERE, "tools.py")], "env": {"EDITOR_APP": self.address, "EDITOR_KEY": self.key}}}}
         cmd = [exe, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--permission-prompt-tool", "stdio", "--permission-mode", self.mode,
-               "--append-system-prompt", ABOUT, "--mcp-config", json.dumps(tools), "--strict-mcp-config", "--allowedTools", "mcp__editor,Skill(video-editor)"]
+               "--append-system-prompt", ABOUT, "--mcp-config", json.dumps(tools), "--strict-mcp-config", "--allowedTools", "mcp__editor,Skill(video-editor),Skill(crew-builder)"]
         for d in self.extra: cmd += ["--add-dir", d]
         if self.model: cmd += ["--model", self.model]
         level = self.info.level(self.model, self.effort)

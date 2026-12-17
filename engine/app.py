@@ -249,7 +249,7 @@ class App:
         old = []
         for f in sorted(glob.glob(os.path.join(APP, "projects", "*", "crew", "*.json")), reverse=True)[:30]:
             d = crew.load(f, None)
-            if d: old.append({k: d.get(k) for k in ("id", "flow", "video", "title", "state", "started", "ended", "worth", "percent")})
+            if d: old.append({k: d.get(k) for k in ("id", "flow", "video", "title", "state", "started", "ended", "worth", "percent")}); old[-1]["state"] = "stopped" if d.get("state") == "run" and not (self.crew and self.crew.id == d.get("id") and self.crew.running()) else d.get("state")      # the app was closed in the middle of it
         return {"flows": crew.flows(), "agents": crew.agents(), "runs": sorted(old, key=lambda x: -(x["started"] or 0)), "run": self.crew.out() if self.crew else None}
     def crew_do(self, a):
         what = a.get("do")
@@ -258,9 +258,12 @@ class App:
         elif what == "again":
             j = next((j for j in self.crew.jobs if j["id"] == a.get("job")), None) if self.crew else None
             if not j or not j["agent"] or not self.show or self.crew.video != self.name(): raise check.Refused("This job cannot be done again: its run is not open any more.")
-            L = next((p["lines"] for p in self.crew.parts if p["n"] == j["part"]), None); self.crew_start({"agent": j["agent"], "task": f"Do this again and better: {j['title']}." + (f" Only for the lines {L[0]} to {L[-1]}." if L else "")})
+            L = next((p["lines"] for p in self.crew.parts if p["n"] == j["part"]), None); s0 = next((x for x in self.crew.steps if x["id"] == j["step"]), {})
+            self.crew_start({"agent": j["agent"], "task": j.get("task") or f"{s0.get('task') or j['title']}" + (f" Only for the lines {L[0]} to {L[-1]}: look at what is there first, then make it better." if L else "")})
         elif what == "run":
-            f = next((f for f in glob.glob(os.path.join(APP, "projects", "*", "crew", "*.json")) if os.path.basename(f)[:-5] == str(a.get("id"))), None); return {"ok": bool(f), "run": crew.load(f, None) if f else None}
+            f = next((f for f in glob.glob(os.path.join(APP, "projects", "*", "crew", "*.json")) if os.path.basename(f)[:-5] == str(a.get("id"))), None); d = crew.load(f, None) if f else None
+            if d and d.get("state") == "run" and not (self.crew and self.crew.id == d["id"]): d["state"] = "stopped"; [j.update(state="stopped", now="") for j in d["jobs"] if j["state"] in ("run", "wait")]
+            return {"ok": bool(d), "run": self.crew.out() if self.crew and d and self.crew.id == d["id"] else d}
         elif what in ("set", "reset", "step"): crew.change(a)
         return {"ok": True}
     def tool(self, name, a, who=""):

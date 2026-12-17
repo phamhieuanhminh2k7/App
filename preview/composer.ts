@@ -69,7 +69,8 @@ function keep() { if (inside()) saved = sel().getRangeAt(0).cloneRange(); }
 /** the caret where it was last in the box, or at the end */
 function place() {
   const r = saved && box.contains(saved.startContainer) ? saved : (() => { const x = document.createRange(); x.selectNodeContents(box); x.collapse(false); return x; })();
-  box.focus({ preventScroll: true }); const s = sel(); s.removeAllRanges(); s.addRange(r);
+  const at = r.cloneRange(); at.collapse(false);              // after Ctrl+Z the browser leaves the brought-back chip selected: never write over it
+  box.focus({ preventScroll: true }); const s = sel(); s.removeAllRanges(); s.addRange(at);
 }
 const run = (what: string, value = "") => document.execCommand(what, false, value);
 const chipHtml = (x: Mention & { hint?: string }) => { const k = `m${++seq}`, { hint: _, ...m } = x; kept.set(k, m); return chipOf(m, k).outerHTML + ZW; };
@@ -131,7 +132,7 @@ function paste(e: ClipboardEvent) {
 
 // ---------- the @ list ----------
 const pop = make("div", "menu mentions"); pop.id = "mention-list"; pop.setAttribute("role", "listbox"); pop.hidden = true;
-let rows: { m: Mention; el: HTMLElement }[] = [], active = 0, asked = 0, where: { node: Text; from: number; q: string } | null = null;
+let moved = false, rows: { m: Mention; el: HTMLElement }[] = [], active = 0, asked = 0, where: { node: Text; from: number; q: string } | null = null;
 const recent = (): string[] => { try { return JSON.parse(localStorage.getItem("mentioned") ?? "[]"); } catch { return []; } };
 function remember(m: Mention) { if (m.kind === "moment" || m.kind === "area") return; const k = `${m.kind}:${m.id}`; localStorage.setItem("mentioned", JSON.stringify([k, ...recent().filter(x => x !== k)].slice(0, 40))); }
 function typed() {
@@ -148,12 +149,15 @@ function lookUp(): Promise<void> {
 }
 let latest: Promise<void> = Promise.resolve();
 function draw(w: NonNullable<ReturnType<typeof typed>>, G: Group[], more: boolean) {
-  const q = w.q.toLowerCase().trim(), R = recent(), rank = (m: Mention) => { const i = R.indexOf(`${m.kind}:${m.id}`); return i < 0 ? 999 : i; }, was = rows[active]?.m;
+  const q = w.q.toLowerCase().trim(), R = recent(), rank = (m: Mention) => { const i = R.indexOf(`${m.kind}:${m.id}`); return i < 0 ? 999 : i; }, was = moved ? rows[active]?.m : undefined;
   pop.replaceChildren(); rows = [];
-  for (const g of G) {
-    const L = g.list.filter(m => !q || `${m.label} ${m.id} ${m.hint ?? ""}`.toLowerCase().includes(q)).map((m, i) => ({ m, i })).sort((a, b) => rank(a.m) - rank(b.m) || a.i - b.i).slice(0, q ? 8 : 6); if (!L.length) continue;
+  // what is called so comes first: its name starts with what was typed, then has it in its name, then only in its details
+  const fit = (m: Mention & { hint?: string }) => { const l = m.label.toLowerCase(); return !q ? 0 : l.startsWith(q) || l.split(/\s+/).some(w => w.startsWith(q)) ? 0 : l.includes(q) ? 1 : `${m.id} ${m.hint ?? ""}`.toLowerCase().includes(q) ? 2 : 9; };
+  const best = (g: Group) => Math.min(9, ...g.list.map(fit));
+  for (const g of [...G].sort((a, b) => best(a) - best(b))) {
+    const L = g.list.filter(m => fit(m) < 9).map((m, i) => ({ m, i })).sort((a, b) => fit(a.m) - fit(b.m) || rank(a.m) - rank(b.m) || a.i - b.i).slice(0, q ? 8 : 6); if (!L.length) continue;
     pop.append(make("div", "caption", g.caption));
-    for (const { m } of L) { const r = make("div", "choice"); r.id = `mention-${rows.length}`; r.setAttribute("role", "option"); const t = make("span", "words"); t.append(make("span", "head", m.label)); if (m.hint) t.append(make("small", "", m.hint)); r.append(make("span", "icon", ICON[m.kind] ?? "•"), t); const k = rows.length; r.onpointerdown = e => e.preventDefault(); r.onclick = () => pick(k); r.onpointermove = () => mark(k); rows.push({ m, el: r }); pop.append(r); }
+    for (const { m } of L) { const r = make("div", "choice"); r.id = `mention-${rows.length}`; r.setAttribute("role", "option"); const t = make("span", "words"); t.append(make("span", "head", m.label)); if (m.hint) t.append(make("small", "", m.hint)); r.append(make("span", "icon", ICON[m.kind] ?? "•"), t); const k = rows.length; r.onpointerdown = e => e.preventDefault(); r.onclick = () => pick(k); r.onpointermove = () => { if (active !== k) { moved = true; mark(k); } }; rows.push({ m, el: r }); pop.append(r); }
   }
   if (!rows.length) { if (more) return; if (/\s/.test(w.q)) { shut(); return; } pop.append(make("p", "", w.q ? `Nothing called "${w.q}" here.` : "Nothing to mention yet.")); }
   if (!pop.isConnected) document.body.append(pop); pop.hidden = false; box.setAttribute("aria-expanded", "true"); mark(Math.max(0, rows.findIndex(r => r.m === was))); spot();
@@ -173,10 +177,10 @@ export function start(o: { changed: () => void; send: () => void; sources: (() =
   box = document.getElementById("say")!; changed = () => { box.classList.toggle("blank", empty()); o.changed(); }; sources = o.sources; card.className = "chipcard";
   box.setAttribute("aria-autocomplete", "list"); box.setAttribute("aria-controls", "mention-list"); box.setAttribute("aria-expanded", "false");
   box.addEventListener("compositionstart", () => { composing = true; shut(); }); box.addEventListener("compositionend", () => { composing = false; void lookUp(); });
-  box.addEventListener("input", () => { changed(); keep(); if (!composing) void lookUp(); });
+  box.addEventListener("input", () => { changed(); keep(); moved = false; if (!composing) void lookUp(); });
   box.addEventListener("keydown", e => {
     if (e.isComposing || e.keyCode === 229) return; const open = listOpen();
-    if (open && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); if (rows.length) mark((active + (e.key === "ArrowDown" ? 1 : -1) + rows.length) % rows.length); return; }
+    if (open && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); moved = true; if (rows.length) mark((active + (e.key === "ArrowDown" ? 1 : -1) + rows.length) % rows.length); return; }
     if (open && (e.key === "Enter" || e.key === "Tab") && rows.length) { e.preventDefault(); pick(active); return; }
     const w0 = typed(); if (!open && (e.key === "Enter" || e.key === "Tab") && !e.shiftKey && w0?.q) { e.preventDefault(); void lookUp().then(() => latest).then(() => { const w = typed(); if (w?.node !== w0.node || w.q !== w0.q) return; if (rows.length && listOpen()) pick(active); else if (e.key === "Enter") o.send(); }); return; }      // typed faster than the list came
     if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); if (open) shut(); else { if (noting) { noting = false; hint(); } box.blur(); o.leave(); } return; }
