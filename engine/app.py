@@ -422,10 +422,16 @@ def window(url):
         if os.path.exists(exe): subprocess.Popen([exe, f"--app={url}", "--window-size=1560,980"]); return
     import webbrowser; webbrowser.open(url)
 
+def answers(port):
+    """something answers there. Asked with little patience: Windows itself tries for two seconds to reach a program that is gone"""
+    try:
+        with socket.create_connection(("127.0.0.1", port), 0.3) as c: c.settimeout(1.5); c.sendall(b"GET /videos HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n"); return bool(c.recv(12))
+    except OSError: return False
 def running():
     """the app that is already open, if there is one"""
     try:
         d = json.load(open(NOTE, encoding="utf-8"))
+        if not answers(int(d["address"].rsplit(":", 1)[1])): return None
         with urllib.request.urlopen(urllib.request.Request(d["address"] + "/videos", headers={"X-Key": d["key"]}), timeout=3) as r: return d if r.status == 200 else None
     except (OSError, ValueError, KeyError): return None
 
@@ -454,6 +460,7 @@ def main():
                 for _ in range(8):
                     old = running()
                     if old and old.get("version") == version(): window(f"{old['address']}/?key={old['key']}"); return
+                    if answers(port): break                                  # an older app that was left open: not the one that is starting
                     time.sleep(0.5)
             continue
     else: raise SystemExit("no free port was found")
