@@ -8,7 +8,7 @@ type Step = { text: string; says?: boolean; bad?: boolean };
 type Helper = { name: string; kind: string; model: string; state: "run" | "done" | "failed" | "stopped"; now: string; started: number; ended: number | null; tokens: number; uses: number; told: string; steps: Step[]; more?: number; report: string };
 type Entry = { id: string; kind: "you" | "claude" | "tool" | "ask" | "error" | "note"; text: string; running?: boolean; result?: string; failed?: string; steps?: number; ask?: string; detail?: string; always?: boolean; by?: string; helper?: Helper; done?: string; cost?: { from: number; to: number; new: number; read: number; out: number }; marks?: { file: string; title: string }[]; files?: Given[]; questions?: Question[] };
 type Full = { used: number; max: number; parts: { name: string; tokens: number; free: boolean }[] };
-export type Chosen = { model: string; effort: string; mode: string; context: Full | null };
+export type Chosen = { model: string; effort: string; mode: string; context: Full | null; shorten?: boolean };
 export type All = Chosen & { log: Entry[]; busy: boolean; live: string; others: number; behind: number; resume: number };
 export type Folders = { work: string; recent: string[]; elsewhere: string[] };
 type Model = { value: string; id: string; name: string; about: string; more: boolean; levels: string[] };
@@ -151,12 +151,14 @@ function names() {
   const m = model(), l = level(), put = (id: string, s: string) => { el(id).querySelector("span")!.textContent = s; };
   put("model", `${m?.name ?? (chosen.model || "Your usual model")}${l && m ? ` · ${LEVEL[l]}` : ""}`); put("mode", MODES.find(x => x[0] === chosen.mode)?.[1] ?? chosen.mode); meters(); again?.();
 }
-export function took(c: Chosen) { chosen = { model: c.model, effort: c.effort, mode: c.mode, context: c.context }; names(); }
+export function took(c: Chosen) { chosen = { model: c.model, effort: c.effort, mode: c.mode, context: c.context, shorten: c.shorten }; names(); }
 export function know(i: Info) { info = i; names(); }
 /** a limit whose time has come starts again at 0, without waiting for anybody */
 function passed() { const L = info.limits.filter(l => l.until && new Date(l.until).getTime() < Date.now()); if (!L.length) return; for (const l of L) { l.percent = 0; l.until = null; } names(); void post("usage", {}); }
+/** how fast each one uses up the plan, from its prices in December 2026 */
+const RATE: [string, string][] = [["claude-fable-5-2", "Uses your plan about twice as fast as Opus"], ["claude-sonnet-5-5", "Uses your plan about half as fast as Opus"], ["claude-haiku-5-5", "Uses very little of your plan"]];
 function models() {
-  let more = !!model()?.more; const row = (m: Model) => choice({ label: m.name, about: m.more ? undefined : m.about, on: m === model(), tag: m.value === info.usual.model ? "default" : undefined, run: () => void post("choose", { model: m.value }) });
+  let more = !!model()?.more; const row = (m: Model) => choice({ label: m.name, about: m.more ? undefined : [m.about, RATE.find(r => m.id.startsWith(r[0]))?.[1]].filter(Boolean).join(". "), on: m === model(), tag: m.value === info.usual.model ? "default" : undefined, run: () => void post("choose", { model: m.value }) });
   again = menu(el("model"), 310, box => {
     box.append(make("div", "caption", "Model"), ...info.models.filter(m => !m.more).map(row)); const old = info.models.filter(m => m.more);
     if (old.length) { const b = choice({ label: "More models", hint: more ? "▾" : "▸", run: () => { more = !more; again?.(); } }, true); b.setAttribute("aria-expanded", String(more)); box.append(b); if (more) { const d = make("div", "older"); d.append(...old.map(row)); box.append(d); } }
@@ -182,6 +184,7 @@ function contextMenu() {
   again = menu(el("context"), 330, box => {
     const c = chosen.context; box.append(make("div", "caption", "Context window")); if (!c) { box.append(make("p", "", "How much Claude has in mind in this conversation. It shows after your first message.")); return; }
     const head = make("div", "big"); head.append(make("b", "", many(c.used)), c.max ? ` of ${many(c.max)} tokens, ${Math.round(part())}% full` : " tokens. How much this model can hold shows after your next message."); box.append(head); if (c.max) box.append(bar(part()));
+    if (c.used > 40000) { const s = choice({ label: chosen.shorten ? "It will be shortened with your next message" : "Shorten it now", about: chosen.shorten ? "Click to leave it as it is." : "Claude goes on from short notes of this chat. Good when a new part of the work begins.", on: chosen.shorten, run: () => void post("shorten", { yes: !chosen.shorten }) }, true); box.append(s); }
     const t = make("div", "parts"); for (const x of [...c.parts].sort((a, b) => Number(a.free) - Number(b.free) || b.tokens - a.tokens)) t.append(make("span", x.free ? "free" : "", x.name), make("span", x.free ? "free" : "", many(x.tokens))); box.append(t, make("p", "", "A long conversation costs more with every step. When it has rested for more than an hour, Claude goes on from short notes of it (you can switch that off in Settings). A new chat starts almost empty."));
   });
 }

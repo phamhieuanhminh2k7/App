@@ -57,7 +57,7 @@ class Chat:
     MOST, STEPS = 400, 80                                                   # lines kept in the panel, and steps of one subagent
     def __init__(self, folder, work, extra, tell, address, key, info, before=None, settings=None):
         """folder: where this video's conversation is kept. work: the folder Claude works in. extra: more folders it may read. info: the models. before: the conversation that was open, whose model a new one takes over. settings(): what the owner chose for the whole app"""
-        self.folder, self.work, self.extra, self.tell, self.address, self.key = folder, work, extra, tell, address, key; self.guard = threading.RLock(); self.proc = None; self.busy = False; self.live = ""; self.asks = {}; self.waiting = {}; self.helpers = {}; self.behind = []; self.last_error = ""; self.info = info; self.settings = settings or (lambda: {}); self.clock = None; self.begun = None; self.counts = {}; self.meter = {}; self.full = 0; self.resume = 0; self.refused = False
+        self.folder, self.work, self.extra, self.tell, self.address, self.key = folder, work, extra, tell, address, key; self.guard = threading.RLock(); self.proc = None; self.busy = False; self.live = ""; self.asks = {}; self.waiting = {}; self.helpers = {}; self.behind = []; self.last_error = ""; self.info = info; self.shorten = self.refused = False; self.settings = settings or (lambda: {}); self.clock = None; self.begun = None; self.counts = {}; self.meter = {}; self.full = 0; self.resume = 0; self.refused = False
         d = self.read(); new = "model" not in d and before; self.model = before.model if new else str(d.get("model") or ""); self.effort = before.effort if new else d.get("effort") if d.get("effort") in LEVELS else ""; self.mode = d["mode"] if d.get("mode") in MODES else "default"; self.take(d["talks"])
     def file(self): return os.path.join(self.folder, "chat.json")
     def read(self):
@@ -86,7 +86,7 @@ class Chat:
         if os.path.isdir(pics) and os.path.abspath(folder) != os.path.abspath(self.folder): shutil.copytree(pics, os.path.join(folder, "marks"), dirs_exist_ok=True)
         self.fork, self.folder = f, folder; self.talks = self.read()["talks"]; self.keep()
     def state(self): return {"log": self.log[-self.MOST:], "busy": self.busy, **self.waits(), "live": self.live, "resume": self.resume, **self.choice()}
-    def choice(self): return {"model": self.model, "effort": self.effort, "mode": self.mode, "context": self.context}
+    def choice(self): return {"model": self.model, "effort": self.effort, "mode": self.mode, "context": self.context, "shorten": self.shorten}
     def say(self, kind, text, **more):
         """a new line in the panel"""
         with self.guard: e = {"id": uuid.uuid4().hex[:10], "kind": kind, "text": text, "at": round(time.time()), **more}; self.log.append(e); self.keep()
@@ -190,7 +190,7 @@ class Chat:
         self.diary("owner", text=text, context=context, marks=[str(m["about"])[:4000] for m in marks], files=[f["path"] for f in files]); self.hand_over(content + ([{"type": "text", "text": text}] if text else []))
     def hand_over(self, content):
         if not (self.at_work() and self.begun): self.begun, self.counts = {"limits": self.info.now(), "at": time.time()}, {}
-        self.set_busy(True)
+        self.busy_before = self.busy; self.set_busy(True)
         try:
             notes = self.lighter()
             if not self.alive(): self.start()
@@ -199,15 +199,16 @@ class Chat:
     # ---------- saving usage ----------
     def lighter(self):
         """a long conversation that Claude would have to take in again completely starts afresh from short notes. Gives these notes, or nothing"""
-        path = memory.place(self.work, self.session) if self.session and self.settings().get("small", True) and not self.behind else None
+        path = memory.place(self.work, self.session) if self.session and (self.shorten or self.settings().get("small", True)) and not self.behind and not (self.alive() and self.busy_before) else None
         if not path: return []
         used, at, model = memory.state(path); now = (self.info.model(self.model or self.info.d["usual"]["model"]) or {}).get("id", ""); rested = time.time() - at > memory.RESTS
-        if used < memory.LONG or not (rested or (now and model and now != model)): return []
+        asked, self.shorten = self.shorten, False
+        if not asked and (used < memory.LONG or not (rested or (now and model and now != model))): return []
         try: text = memory.notes(path, in_words)
         except Exception as e: print("notes:", repr(e), flush=True); return []
         if self.alive(): p, self.proc = self.proc, None; p.kill()
-        self.diary("light memory", tokens=used, notes=len(text) // 4, why="rested" if rested else "another model", before=self.session); self.session, self.fork, self.context = None, False, None; self.keep(); self.told()
-        self.say("note", f"To save your usage, Claude goes on from short notes of this chat (about {max(1, round(len(text) / 4000))},000 tokens instead of {used // 1000},000): " + ("it had rested for more than an hour, so everything would have been read again." if rested else "another model would have had to read everything again.")); return [{"type": "text", "text": text}]
+        self.diary("light memory", tokens=used, notes=len(text) // 4, why="the owner asked" if asked else "rested" if rested else "another model", before=self.session); self.session, self.fork, self.context = None, False, None; self.keep(); self.told()
+        self.say("note", f"To save your usage, Claude goes on from short notes of this chat (about {max(1, round(len(text) / 4000))},000 tokens instead of {used // 1000},000)" + ("." if asked else ": it had rested for more than an hour, so everything would have been read again." if rested else ": another model would have had to read everything again.")); return [{"type": "text", "text": text}]
     # ---------- the limit of the plan ----------
     def wait_until(self, at, late=True):
         """goes on by itself when the limit has reset. 0: no longer. late: also if that moment has passed (else the panel offers a button)"""

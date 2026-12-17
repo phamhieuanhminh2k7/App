@@ -151,7 +151,7 @@ class App:
         with open(f, "rb") as x: return x.read(), ""
     # ---------- the finished file ----------
     def out(self): return self.settings.d["out"] or OUT
-    def export(self, folder=None, name=None):
+    def export(self, folder=None, name=None, phone=None):
         """makes the finished file and puts it where the owner wants it: never over a file that is there already"""
         if self.making and self.making["busy"]: return f"It is being made: {self.making['text']}"
         s = self.show
@@ -162,8 +162,8 @@ class App:
         try: os.makedirs(folder, exist_ok=True)
         except OSError: raise check.Refused(f"This folder cannot be used: {folder}")
         if min(shutil.disk_usage(folder).free, shutil.disk_usage(s.dir).free) < 1.5e9: raise check.Refused("There is not enough free space on the disk for a finished video (1.5 GB is needed while it is made).")
-        self.making = {"busy": True, "text": "starting...", "share": 0, "file": ""}; diary.note("export", video=self.name(), folder=folder, name=name); self.tell({"type": "making", **self.making}); threading.Thread(target=self.make, args=(s.path, folder, name), daemon=True).start(); return f"Started. It takes a few minutes; the app shows how far it is. The file will be {folder}/{name}.mp4"
-    def make(self, path, folder, name):
+        self.making = {"busy": True, "text": "starting...", "share": 0, "file": ""}; diary.note("export", video=self.name(), folder=folder, name=name); self.tell({"type": "making", **self.making}); threading.Thread(target=self.make, args=(s.path, folder, name, self.settings.d["phone"] if phone is None else bool(phone)), daemon=True).start(); return f"Started. It takes a few minutes; the app shows how far it is. The file will be {folder}/{name}.mp4"
+    def make(self, path, folder, name, phone=False):
         m, tmp = self.making, os.path.join(os.path.dirname(path), "cache", "finished.mp4"); last = ""; t0 = time.time()
         p = subprocess.Popen([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(HERE, "render.py"), path, "--out", tmp], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         for l in p.stdout:
@@ -175,7 +175,18 @@ class App:
             while os.path.exists(f): f = f"{folder}/{name} {n}.mp4"; n += 1
             try: shutil.move(tmp, f)
             except OSError as e: ok, why = False, f"it could not be put into {folder} ({e})"
-        m.update(busy=False, share=1 if ok else 0, text=f"The video is ready: {os.path.basename(f)}" if ok else f"The video could not be made: {why}", file=f if ok else ""); diary.note("export done", ok=ok, file=m["file"], seconds=round(time.time() - t0), why="" if ok else why); self.tell({"type": "making", **m})
+        small = ""
+        if ok and phone: m.update(text="the small copy for the phone...", share=1); self.tell({"type": "making", **m}); small = " (and a small copy for the phone)" if self.small_copy(f) else ". The small copy for the phone did not work"
+        m.update(busy=False, share=1 if ok else 0, text=f"The video is ready: {os.path.basename(f)}{small}" if ok else f"The video could not be made: {why}", file=f if ok else ""); diary.note("export done", ok=ok, file=m["file"], seconds=round(time.time() - t0), why="" if ok else why); self.tell({"type": "making", **m})
+    def small_copy(self, f, most=28.5):
+        """a copy under 30 MB, so it can be sent to the phone. most: megabytes"""
+        try:
+            long = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True, timeout=60).stdout); rate = min(6000, int(most * 8000 / long) - 128); to, log = f[:-4] + "_phone.mp4", os.path.join(self.show.dir if self.show else os.path.dirname(f), "cache", "two")
+            if os.path.getsize(f) < most * 1e6: shutil.copyfile(f, to); return True
+            for n, out in ((1, ["-an", "-f", "null", "NUL"]), (2, ["-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", to])):
+                if subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", f, "-vf", "scale='if(gt(iw,ih),-2,720)':'if(gt(iw,ih),720,-2)'", "-c:v", "libx264", "-preset", "medium", "-b:v", f"{rate}k", "-pass", str(n), "-passlogfile", log, *out]).returncode: return False
+            return os.path.getsize(to) < 30e6
+        except (OSError, ValueError, subprocess.SubprocessError) as e: print("phone copy:", repr(e), flush=True); return False
     def reveal(self, path):
         """shows it in the Windows Explorer"""
         path = os.path.normpath(path)
@@ -204,11 +215,11 @@ class App:
         except (Exception, SystemExit) as e: print("tool", name, "failed:", repr(e), flush=True); return text(f"The app made a mistake ({e.__class__.__name__}: {e}). Nothing was changed by this call.", True)
     def post(self, what, a):
         if what == "tool": return self.tool(a.get("name"), a.get("args") or {})
-        if what in ("edit", "say", "attach", "stop", "fresh", "choose", "export", "go_on") and not self.show: raise check.Refused("Open a video first.")
+        if what in ("edit", "say", "attach", "stop", "fresh", "choose", "export", "go_on", "shorten") and not self.show: raise check.Refused("Open a video first.")
         if what == "edit": ok, s = self.edit([{**c, "owner_said": "clicked in the app"} for c in a["calls"]], "you"); return {"ok": ok, "answer": s}
         if what == "open": self.open(self.there(a["name"])["path"])
         elif what == "new": self.new(a.get("title"), shape=a.get("shape"))
-        elif what == "export": return {"answer": self.export(a.get("folder"), a.get("name"))}
+        elif what == "export": return {"answer": self.export(a.get("folder"), a.get("name"), a.get("phone"))}
         elif what == "rename":
             v = self.there(a["name"]); library.rename(APP, v["name"], a["title"]); diary.note("renamed", video=v["name"], title=a["title"])
             if self.show and v["name"] == self.name(): self.show.now()
@@ -229,6 +240,7 @@ class App:
             elif a.get("made"): self.reveal((self.making or {}).get("file") or self.out())
             else: self.reveal(os.path.dirname(self.there(a["name"])["path"]))
         elif what == "logs": os.makedirs(diary.LOGS, exist_ok=True); self.reveal(diary.LOGS)
+        elif what == "shorten": self.chat.shorten = bool(a.get("yes", True)); self.chat.told()
         elif what == "go_on": self.chat.go_on() if a.get("yes") else self.chat.wait_until(0)
         elif what == "say": self.chat.ask(a["text"], f"[app: video \"{self.show.plan['title'] if self.show.plan else self.name()}\" ({self.name()}); {a.get('context', '')}]", a.get("marks") or [], [self.files.pop(i) for i in a.get("files") or [] if i in self.files])
         elif what == "answer": self.chat.answer(a["ask"], bool(a.get("yes")), bool(a.get("always")), a.get("answers"))

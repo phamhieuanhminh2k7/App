@@ -51,10 +51,16 @@ async function take(s: State) {
 function goHome() { if (player.plan) player.play(false); close(); setFull(false); sessionStorage.setItem("view", "home"); home.show(); document.title = "Video app"; busyAt(); }
 function goEdit() { close(); sessionStorage.setItem("view", "edit"); home.hide(); void list(); dispatchEvent(new Event("resize")); requestAnimationFrame(() => { chat.toEnd(); el("say").focus(); }); }
 /** the start page says in which video Claude is at work */
-function busyAt() { const r = chat.restsUntil(); home.atWork(chat.atWork() || r || exporting ? project : null, chat.atWork() ? "Claude is working" : exporting ? "The video file is being made" : r ? `Claude goes on at ${new Date(r * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}` : ""); }
+/** a message of Windows, only while the owner looks at something else */
+function tellOwner(text: string) { if (!settings.tell || document.hasFocus() || !("Notification" in window) || Notification.permission !== "granted") return; const n = new Notification(videos.find(v => v.name === project)?.title ?? "Video app", { body: text, tag: "video-app" }); n.onclick = () => { window.focus(); n.close(); }; }
+let wasAtWork = false;
+function busyAt() {
+  const w = chat.atWork(); if (wasAtWork && !w) tellOwner(chat.restsUntil() ? "The limit is reached. Claude goes on by itself after the reset." : "Claude is done."); wasAtWork = w;
+  if (settings.tell && "Notification" in window && Notification.permission === "default") void Notification.requestPermission();
+  const r = chat.restsUntil(); home.atWork(chat.atWork() || r || exporting ? project : null, chat.atWork() ? "Claude is working" : exporting ? "The video file is being made" : r ? `Claude goes on at ${new Date(r * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}` : ""); }
 home.hooks.open = async name => { if (name !== project) { if (!await leave() || !await post("open", { name })) return; } goEdit(); };
 home.hooks.create = async (title, shape) => { if (await leave() && await post("new", { title, shape })) goEdit(); };
-type Settings = { out: string; [k: string]: unknown };
+type Settings = { out: string; tell?: boolean; phone?: boolean; [k: string]: unknown };
 let settings: Settings = { out: "" }, exporting = false;
 let videos: { name: string; title: string; at: number }[] = [];
 async function list() { videos = await (await fetch("/videos")).json(); const t = videos.find(v => v.name === project)?.title ?? project ?? ""; el("videos").querySelector("span")!.textContent = t; if (!document.body.classList.contains("at-home")) document.title = t ? `${t} - Video app` : "Video app"; }
@@ -67,26 +73,29 @@ async function choose() {
 // ---------- the finished file ----------
 function making(m: { busy: boolean; text: string; share: number; file: string }) {
   const b = el<HTMLButtonElement>("export"), was = exporting; exporting = m.busy; b.disabled = m.busy; b.querySelector("span")!.textContent = m.busy ? `Making the video: ${m.text}` : "Make the video file"; b.querySelector("i")!.style.width = m.busy ? `${m.share * 100}%` : "0"; busyAt();
+  if (!m.busy && was) tellOwner(m.text);
   if (!m.busy && was) note(m.text, ...(m.file ? [["Show it in its folder", () => void post("reveal", { made: true })] as [string, () => void]] : []));
 }
 /** where it goes and what it is called, then it starts */
 function makeFile() {
   let name = (videos.find(v => v.name === project)?.title ?? "video").replace(/[<>:"/\\|?*]/g, "");
   menu(el("export"), 360, box => {
-    const n = make("input") as HTMLInputElement, where = make("button", "where"), go = make("button", "main", "Make the video") as HTMLButtonElement, row = make("div", "row"); n.value = name; n.maxLength = 120; n.setAttribute("aria-label", "Name of the file"); n.oninput = () => { name = n.value; go.disabled = !name.trim(); };
+    const n = make("input") as HTMLInputElement, where = make("button", "goal"), go = make("button", "main", "Make the video") as HTMLButtonElement, row = make("div", "row"); n.value = name; n.maxLength = 120; n.setAttribute("aria-label", "Name of the file"); n.oninput = () => { name = n.value; go.disabled = !name.trim(); };
     where.append(make("span", "", settings.out), make("small", "", "Change...")); where.title = settings.out; where.onclick = async () => { const a = await post("pick_out", {}); if (a?.out) { settings.out = a.out; where.querySelector("span")!.textContent = a.out; } };
-    go.onclick = () => { close(); void post("export", { name, folder: settings.out }); }; n.onkeydown = e => { if (e.key === "Enter" && name.trim()) go.click(); };
-    row.append(go); box.append(make("div", "caption", "Name"), n, make("div", "caption", "Save it in this folder"), where, make("p", "", "It takes a few minutes. You can go on working meanwhile."), row);
+    go.onclick = () => { close(); void post("export", { name, folder: settings.out, phone: small.checked }); }; n.onkeydown = e => { if (e.key === "Enter" && name.trim()) go.click(); };
+    const small = make("input") as HTMLInputElement, tick = make("label", "tick"), t = make("span", "", "Also a small copy for the phone"); small.type = "checkbox"; small.checked = !!settings.phone; small.onchange = () => { settings.phone = small.checked; void post("settings", { phone: small.checked }); }; t.append(make("small", "", "Under 30 MB, beside the big one")); tick.append(small, t);
+    row.append(go); box.append(make("div", "caption", "Name"), n, make("div", "caption", "Save it in this folder"), where, tick, make("p", "", "It takes a few minutes. You can go on working meanwhile."), row);
   });
 }
 function connect() {
   const e = new EventSource("/events");
-  e.onmessage = m => { const o = JSON.parse(m.data); if (o.type === "state") state(o); else if (o.type === "chat") chat.entry(o.entry); else if (o.type === "chat_all") chat.all(o); else if (o.type === "folder") chat.folders(o); else if (o.type === "choice") chat.took(o); else if (o.type === "claude") chat.know(o); else if (o.type === "live") chat.live(o.text); else if (o.type === "busy") { chat.setBusy(o.busy); busyAt(); } else if (o.type === "behind") { chat.waits(o); busyAt(); } else if (o.type === "resume") { chat.waitsFor(o.at); busyAt(); } else if (o.type === "making") making(o); else if (o.type === "settings") { settings = o.settings; home.settings(o.settings); } };
+  e.onmessage = m => { const o = JSON.parse(m.data); if (o.type === "state") state(o); else if (o.type === "chat") { chat.entry(o.entry); if (o.entry.kind === "ask" && !o.entry.done) tellOwner("Claude has a question for you."); } else if (o.type === "chat_all") chat.all(o); else if (o.type === "folder") chat.folders(o); else if (o.type === "choice") chat.took(o); else if (o.type === "claude") chat.know(o); else if (o.type === "live") chat.live(o.text); else if (o.type === "busy") { chat.setBusy(o.busy); busyAt(); } else if (o.type === "behind") { chat.waits(o); busyAt(); } else if (o.type === "resume") { chat.waitsFor(o.at); busyAt(); } else if (o.type === "making") making(o); else if (o.type === "settings") { settings = o.settings; home.settings(o.settings); busyAt(); } };
   e.onerror = () => { el("status").textContent = "The app's engine does not answer. Close this window and open the app again."; el("status").classList.add("bad"); };
 }
 
 const go = () => { if (player.plan) player.play(!player.now().playing); };
 strip.start(el<HTMLCanvasElement>("strip")); marks.start(); chat.start(post, context, marks.waiting, marks.clear, note); home.start(post, note); player.onChange(label); if (sessionStorage.getItem("view") === "edit") home.hide(); else home.show(); connect();
+{ const v = el("loud").querySelector("input")!, kept = localStorage.getItem("loud"); v.value = kept ?? "100"; player.loud(Number(v.value) / 100); v.oninput = () => { player.loud(Number(v.value) / 100); localStorage.setItem("loud", v.value); }; v.onchange = () => v.blur(); }
 el("play").onclick = go; el("undo").onclick = () => void back("undo"); el("redo").onclick = () => void back("redo"); el("export").onclick = makeFile; el("back").onclick = goHome;
 el("videos").onclick = () => void choose();
 { // the line between the preview and the conversation

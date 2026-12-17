@@ -22,7 +22,7 @@
   <nav>
     <div><button id="undo" class="quiet" title="Undo the last change (Ctrl+Z)"><svg viewBox="0 0 16 16"><path d="M6 3 2.5 6.5 6 10M3 6.5h6.4a3.5 3.5 0 0 1 0 7H6.5"/></svg>Undo</button><button id="redo" class="quiet" title="Do it again (Ctrl+Y)" aria-label="Redo"><svg viewBox="0 0 16 16"><path d="m10 3 3.5 3.5L10 10M13 6.5H6.6a3.5 3.5 0 0 0 0 7h2.9"/></svg></button></div>
     <div><button id="play" title="Play or pause (Space)" aria-label="Play or pause"><svg viewBox="0 0 16 16"><path class="go" d="M4.5 2.5v11l9-5.5z"/><path class="halt" d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg></button></div>
-    <div><span id="time"></span><button id="full" class="quiet" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 16 16"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button></div>
+    <div><span id="time"></span><label id="loud" title="How loud the preview plays here. The video itself stays as it is"><svg viewBox="0 0 16 16"><path d="M2.5 6v4h2.6L8.5 13V3L5.1 6zM10.8 5.8a3 3 0 0 1 0 4.4M12.7 4a5.6 5.6 0 0 1 0 8"/></svg><input type="range" min="0" max="100" aria-label="Volume of the preview"></label><button id="full" class="quiet" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 16 16"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button></div>
   </nav>
   <canvas id="strip" title="Drag to any moment. Arrow keys: one second; with Shift: one picture"></canvas>
   <div id="here"><span>In the picture now</span><div id="things"></div></div>

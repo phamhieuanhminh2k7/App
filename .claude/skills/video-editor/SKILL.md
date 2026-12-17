@@ -21,6 +21,15 @@ Read once per conversation, when you need them:
 - `D:\Claude\App\format\FUNCTIONS.md`: every function, what it takes, when it refuses.
 - `PATTERNS.md` beside this file: the owner's look, as calls you can copy (a shot, chat lines, a card, a sticker with its number, a made-up scene, a reaction, the music, the ending).
 
+Read only the parts you need of a long file (Grep for the function, then those lines).
+
+## Keep it cheap
+The owner's plan has a 5-hour limit, and a long video can use a third of it. What costs most, in this order: much new text and many pictures, long texts you write, a chat that gets very long.
+- For a small change: `show` the item and what hangs on it, one `edit`, one `look`. Three to six steps, no more. Do not read PATTERNS.md or FUNCTIONS.md from top to bottom for it.
+- `show` with nothing lists the whole video: only when you build it, not for a change.
+- Pictures you make yourself (contact sheets): at most 1400 px wide, and only the moments the decision hangs on. Not the same moment twice.
+- Long listings, logs and transcripts: let a command count or filter, and read the result.
+
 Never read or write `project.json` or `measured.json` (they are large): `show` and `find` answer from them in a few lines.
 
 ## A change the owner asks for

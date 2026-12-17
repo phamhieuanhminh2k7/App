@@ -288,18 +288,20 @@ function needs(t: number): string[] {
 
 // ---------- playing ----------
 const screen = el<HTMLCanvasElement>("picture").getContext("2d")!;
-let at = 0, playing = false, waiting = false, shown = -1, audio: AudioContext | null = null, track: AudioBuffer | null = null, trackOf = 0, voice: AudioBufferSourceNode | null = null, from = 0, since = 0;
+let at = 0, playing = false, waiting = false, shown = -1, audio: AudioContext | null = null, track: AudioBuffer | null = null, trackOf = 0, voice: AudioBufferSourceNode | null = null, knob: GainNode | null = null, level = 1, from = 0, since = 0;
 const clock = () => audio ? audio.currentTime : performance.now() / 1000;
 function hush() { if (voice) { voice.onended = null; voice.stop(); voice.disconnect(); voice = null; } }
 function run() {                                                         // from 'at' on, with the sound if it is there
   hush(); from = at; since = clock();
-  if (audio && track && at < track.duration) { voice = audio.createBufferSource(); voice.buffer = track; voice.connect(audio.destination); voice.start(0, at); }
+  if (audio && track && at < track.duration) { voice = audio.createBufferSource(); voice.buffer = track; if (!knob) { knob = audio.createGain(); knob.gain.value = level * level; knob.connect(audio.destination); } voice.connect(knob); voice.start(0, at); }
 }
 export function play(go: boolean) {
   if (go) { audio ??= new AudioContext(); void audio.resume(); if (at >= plan.total - 0.05) at = 0; }
   else if (playing && !waiting) at = Math.min(plan.total, from + clock() - since);
   playing = go; waiting = go; hush(); changed();       // it starts as soon as the first pictures are there
 }
+/** how loud the preview plays, 0 to 1. Only for listening here: the video itself is not changed */
+export function loud(v: number) { level = Math.min(1, Math.max(0, v)); if (knob) knob.gain.value = level * level; }
 export function jump(t: number) { at = Math.min(plan.total - 1 / plan.fps, Math.max(0, t)); shown = -1; hush(); waiting = playing; }
 const ready = (n: number) => needs(n / plan.fps).every(k => frames.has(k));
 function tick() {

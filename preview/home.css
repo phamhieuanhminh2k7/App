@@ -1,7 +1,7 @@
 /* The start page: the videos and the settings. Colours come from style.css */
 #home { display: none; } body.at-home > main, body.at-home > aside, body.at-home > #divider { display: none; }
 body.at-home #home { display: grid; grid-column: 1 / -1; grid-template-columns: 208px minmax(0, 1fr); height: 100vh; min-height: 0; }
-#home .rail { background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; padding: 14px 10px; zoom: var(--z); height: calc(100vh / var(--z)); }
+#home .rail { background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 14px 10px; zoom: var(--z); height: calc(100vh / var(--z)); }
 #home .brand { font-weight: 700; font-size: 16px; padding: 6px 10px 18px; display: flex; align-items: center; gap: 9px; } #home .brand::before { content: ""; width: 18px; height: 18px; border-radius: 5px; background: var(--clay); box-shadow: inset 0 0 0 5px color-mix(in srgb, var(--on-accent) 35%, transparent); }
 #home .go { background: none; border-color: transparent; color: var(--soft); text-align: left; padding: 8px 10px; font-size: 14px; gap: 10px; } #home .go:hover { color: var(--text); } #home .go.on { background: var(--lift); color: var(--text); font-weight: 600; } #home .go svg { width: 16px; height: 16px; }
 #home .page { overflow-y: auto; min-height: 0; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; zoom: var(--z); height: calc(100vh / var(--z)); }
@@ -49,8 +49,8 @@ dialog.make { width: min(560px, 92vw); } dialog.make input { margin: 10px 0 16px
 .dots { display: flex; gap: 10px; } .dots button { width: 28px; height: 28px; border-radius: 50%; padding: 0; border: 2px solid transparent; box-shadow: inset 0 0 0 2px var(--side); }
 .dots [aria-checked=true] { border-color: var(--text); } .dot-clay { background: #d97757; } .dot-blue { background: #4f8fe8; } .dot-green { background: #3f9a69; } .dot-violet { background: #8b6ff0; } .dot-rose { background: #e0567d; }
 .dots button:hover:not(:disabled) { filter: brightness(1.12); } .dot-clay:hover { background: #d97757 !important; } .dot-blue:hover { background: #4f8fe8 !important; } .dot-green:hover { background: #3f9a69 !important; } .dot-violet:hover { background: #8b6ff0 !important; } .dot-rose:hover { background: #e0567d !important; }
-.where { display: flex; align-items: center; gap: 8px; flex: none; max-width: 55%; } .where code { font-size: 12.5px; color: var(--soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+#home .where { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex: none; max-width: 55%; margin-left: auto; } #home .where code { font-size: 12.5px; color: var(--soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .switch { width: 42px; height: 24px; border-radius: 12px; padding: 0; position: relative; flex: none; background: var(--line2); border: 0; } .switch::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0005; transition: left .15s; }
 .switch:hover:not(:disabled) { background: var(--line3); } .switch[aria-checked=true], .switch[aria-checked=true]:hover:not(:disabled) { background: var(--clay); } .switch[aria-checked=true]::after { left: 21px; }
-@media (max-width: 1100px) { #home .set { flex-wrap: wrap; gap: 10px; } .where { max-width: 100%; } }
+@media (max-width: 1100px) { #home .set { flex-wrap: wrap; gap: 10px; } #home .where { max-width: 100%; } }
 @media (prefers-reduced-motion: reduce) { #home .working::before { animation: none; } }

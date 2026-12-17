@@ -157,7 +157,8 @@ function drawSettings() {
   const cl = sec("Claude and usage");
   cl.append(toggle("small", "Light memory", "When a long chat has rested for more than an hour, Claude goes on from short notes instead of reading everything again. Saves a lot of usage."),
     toggle("resume", "Go on after the limit resets", "When the usage limit is reached in the middle of a job, Claude carries on by itself as soon as the limit resets."),
-    toggle("awake", "Keep the PC awake", "While Claude works or a video is being made, the PC does not go to sleep."));
+    toggle("awake", "Keep the PC awake", "While Claude works or a video is being made, the PC does not go to sleep."),
+    toggle("tell", "Tell me when Claude is done", "A Windows message when Claude has finished, has a question, or a video file is ready, and you are looking at something else."));
   const hist = sec("History"), logs = make("button", "", "Open the folder"); logs.onclick = () => void post("logs", {});
   hist.append(row("Chat history", "Everything that happens in the chats is written down, so you can always see what happened.", logs));
   const had = (document.activeElement as HTMLElement | null)?.getAttribute("aria-label") ?? (document.activeElement as HTMLElement | null)?.textContent;
