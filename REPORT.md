@@ -152,7 +152,14 @@ ends by itself about a minute after the window is closed. Dropping a `project.js
   Under each answer stands how much of the 5-hour limit it took.
 - **The limit:** the numbers fall to 0 at the reset time by themselves, and move while Claude works. If the limit stops Claude in the middle of a job, it goes on by itself a minute
   after the reset (if that is less than 6 hours away and the app is open); the PC is kept awake meanwhile. Both can be switched off.
-- **The diary:** everything that happens in the chats is written to `logs/<day>.jsonl` (only on this PC). `python tools/what_happened.py` tells it request by request, with its cost.
+- **Notes while watching:** the button Note (or N) stops at the moment and takes a few words; Enter plays on. All notes go to Claude in one message, which is cheaper than one by one.
+- **What YouTube covers:** a button shows roughly where the title and the buttons of a Short lie. Only a guide, with rounded numbers; never in the video.
+- **Earlier versions** (the clock beside Undo) lists every change with the owner's words that led to it; a click goes back, or forward again. **Earlier chats** (the clock
+  beside New chat) keeps every chat that was left. **The camera** saves the moment as a picture in full size, for a thumbnail.
+- **Beginning with a recording:** the window for a new video lists the recordings of the folder; the first message to Claude is then written already.
+- **Stopping a job that takes too much** (Settings): off, or at 15, 30 or 50% of the 5-hour limit. Every 10% is said in the chat in any case.
+- **The page History** tells each day in plain words: what was asked, what Claude did, how much of the limit it took, what went wrong.
+- **The diary:** everything that happens in the chats is written to `logs/<day>.jsonl` (only on this PC). History reads it; `python tools/what_happened.py` tells it in more detail, with its worth.
 - **Opening twice** used to start two apps on one address; now the second click only opens a window of the first. A new version replaces an old one that has no window.
 - **Questions:** changing the video needs no question (it can be undone). Other new steps become a card: Allow, Always in this
   chat, No. "Always" ends with the conversation; nothing is written to the settings.
