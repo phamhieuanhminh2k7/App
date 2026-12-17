@@ -142,6 +142,17 @@ ends by itself about a minute after the window is closed. Dropping a `project.js
   awake while they work, also when its window is closed, and asks before another video or a new chat would stop them. A question from a subagent says
   who asks; "Always in this chat" also answers the same question of the others.
 - **Steps of Claude** are one line that can be opened. Stop sits where Send is. The line between the preview and the conversation can be dragged.
+- **The start page (2026-12-18):** the app opens with all videos as cards (cover, length, when it was changed); the editor only appears when a video is opened or a new
+  one is started (short, full upright or wide). Rename, copy, show in folder, move to the recycle bin of Windows. Settings: dark, light or like Windows, five colours, text size, the
+  folder for finished videos, and what Claude may do by itself (below).
+- **The finished video** goes where the owner wants: the button asks for the name and the folder, and remembers the folder. Never over a file that is there. On request also
+  a copy under 30 MB for the phone.
+- **Full screen** (button or F), with the controls fading out while it plays; a volume control for the preview only.
+- **Less usage (2026-12-18):** see section 10. A long chat that has rested goes on from short notes; "Shorten it now" in the context menu does it on request.
+  Under each answer stands how much of the 5-hour limit it took.
+- **The limit:** the numbers fall to 0 at the reset time by themselves, and move while Claude works. If the limit stops Claude in the middle of a job, it goes on by itself a minute
+  after the reset (if that is less than 6 hours away and the app is open); the PC is kept awake meanwhile. Both can be switched off.
+- **The diary:** everything that happens in the chats is written to `logs/<day>.jsonl` (only on this PC). `python tools/what_happened.py` tells it request by request, with its cost.
 - **Opening twice** used to start two apps on one address; now the second click only opens a window of the first. A new version replaces an old one that has no window.
 - **Questions:** changing the video needs no question (it can be undone). Other new steps become a card: Allow, Always in this
   chat, No. "Always" ends with the conversation; nothing is written to the settings.
@@ -168,7 +179,28 @@ remove, cut, trim, pause (a break in the telling, right here), move, set, replac
   on the window, and put the picture in a video. Models from Opus 5.5 down to Haiku 4.5 were switched while the conversation went on.
 - Subagents: 8 at once (4 Sonnet watchers, 4 Haiku place-followers, as in the skill `game-timeline`, on small test files): seen live, one stopped, all stopped, four file
   questions answered with one click, the window reloaded in between. Not tried with a real recording.
-- **Not tested:** a whole new Short from a raw recording (the analysis, the script, the voice). How anything sounds. It does not open on the phone.
+- 2026-12-18: a reached limit was played with a stand-in for Claude Code (the real one was not driven into the limit): it went on by itself, and the numbers fell to 0.
+  A finished file in a chosen folder, with a strange name; the phone copy (28.8 MB, 720 x 1280); rename, copy, recycle bin, wrong names refused; dark and light.
+- **Not tested:** the Windows message when Claude is done, with the real window. Before: a whole new Short from a raw recording (the analysis, the script, the voice). How anything sounds. It does not open on the phone.
 - **Memory:** every engine process used to reserve over 1 GB that it never used, and making a file ran seven of them. Now it does not, and the number of
   helpers follows the free memory.
 - A look changed in `engine/draw.py` must also be changed in `preview/player.ts`; `preview.check([seconds])` in the page compares the two.
+
+## 10. What costs usage, measured (2026-12-18)
+Read from Claude Code's own record of the owner's chats, with the prices of December 2026. One whole 5-hour limit of the Max plan was worth about $50, so $0.50 is about 1%.
+
+| What | Worth | Part of a 5-hour limit |
+|---|---|---|
+| "2 small things" in the app, in a chat that was 480,000 to 545,000 tokens long (with the new script lines and voice) | $3.9 | about 8% |
+| "continue" after 83 minutes of rest: the whole chat (532,000 tokens) was taken in again | $9.0 | about 18% by price; the owner saw 20% |
+| The same chat started from notes instead (9,800 tokens), two small changes included | about $1.2 | 3% |
+| Two small changes on "I Solved It", new chat, in the app | $0.64 | 1.3%; 34 seconds |
+| The same two changes on the same video, plain Claude Code with the Python files (it must make the whole video again to see it) | $2.24 | 4.5%; about 10 minutes |
+| A whole video in the app, from the recording to the preview ("If I'm Wrong") | $14.3, and $1.9 for 8 subagents | about 32% |
+| A whole video the Python way (14 and 15 December) | $31.5 and $50 | 60 to 100% |
+
+- So the app itself is not what costs more. Two things were: one chat that grew without end, and a rest of more than an hour. Claude Code keeps a chat ready for one hour; after that
+  everything is taken in again at the dearest price. The same happened in the Python chats (once 726,000 tokens, $11.6).
+- All chats of the PC share one limit. Between 20:20 and 01:20 that night: the Among Us chat 40%, the chat that built this app 29%, the Chinese channel 18%, Minecraft 13%.
+- What changed: notes instead of the whole chat after a rest or with another model (`engine/memory.py`); smaller pictures from `look`; habits in the skill ("Keep it cheap").
+- Fable costs twice as much as Opus 5.5, four times as much as Sonnet 5.5.

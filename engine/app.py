@@ -203,7 +203,7 @@ class App:
                 ok, s = self.edit(calls, "Claude"); return text(s, not ok)
             if name == "look": f, s = self.look(a["at"], a.get("in")); return {"content": [{"type": "image", "data": base64.b64encode(f).decode(), "mimeType": "image/jpeg"}, *([{"type": "text", "text": s}] if s else [])]}
             if name == "videos":
-                if a.get("new"): self.new(a["new"], True); return text(f"The empty video \"{a['new']}\" is open. Its files lie in {self.show.dir}")
+                if a.get("new"): self.new(a["new"], True, a.get("shape")); return text(f"The empty video \"{a['new']}\" is open. Its files lie in {self.show.dir}")
                 if a.get("open"):
                     hit = [v for v in self.videos() if a["open"].lower() in (v["name"].lower(), v["title"].lower(), os.path.basename(v["name"]).lower())]
                     if not hit: raise check.Refused(f"there is no video '{a['open']}'. There are: {', '.join(v['name'] for v in self.videos())}")
