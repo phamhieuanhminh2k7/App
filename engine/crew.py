@@ -1504,3 +1504,13 @@ def kinds_text():
     for k in K["kinds"]:
         if K["kinds"][k].get("tools"): m, l, why = who(k, cap); out.append(f"- {k}: {m} {l} ({why})")
     return "\n".join(out)
+# --- video reader ---
+# The flow read_video (a finished video -> its style): its gives and code steps live in engine/reader.py and are hung on here.
+import reader as _reader
+_reader.attach(Run, Gives)
+_game_prepare = Run.code_prepare
+def _prepare(self, job):
+    """the step 'prepare' of read_video measures videos; every other flow's prepare is the game's, as before"""
+    return self.code_reader_prepare(job) if self.flow.get("id") == "read_video" else _game_prepare(self, job)
+Run.code_prepare = _prepare
+# --- end of video reader ---

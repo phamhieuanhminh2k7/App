@@ -1,0 +1,14 @@
+{
+ "name": "Read a finished video",
+ "about": "Learns the style of a channel from its finished videos: code measures cuts, pace, flashes, sounds and speech; for every stretch of 25 s a cheap text watcher and a motion watcher write what the editor did; a checker sends plain misses back once; one stronger model finds the rules and their reasons, marks what is sure and what is to be tried, and drafts a first workflow. Saves style.md, style.json, workflow.json in the work folder. Nothing in any video is changed.",
+ "needs_from_you": "folder (a folder of the channel's videos) or recording (one video, or several joined by |), title (the channel's name), and work (where the style goes; default cache/reader/style/<name>)",
+ "video": false,
+ "steps": [
+  {"id": "measure", "title": "Measure the videos", "about": "Cuts, shot lengths, pace, flashes, zoom jumps, shakes, loudness, sudden sounds, speech with word times; the videos cut into stretches. No Claude needed", "code": "prepare", "needs": []},
+  {"id": "texts", "title": "Words and cards", "agent": "reader_texts", "about": "Every caption, chat card, meme picture and sticker the editor put on screen, with its look and timing", "needs": ["measure"], "each": "parts", "gives": ["reader_part", "reader_texts_frames"], "makes": "texts", "task": "Write your lines for this stretch."},
+  {"id": "motion", "title": "Cuts and effects", "agent": "reader_motion", "about": "Every cut, transition, effect, camera move and sound hit, with its kind and timing", "needs": ["measure"], "each": "parts", "gives": ["reader_part", "reader_motion_frames"], "makes": "motion", "task": "Write your lines for this stretch."},
+  {"id": "check", "title": "Check", "agent": "reader_checker", "about": "Finds lines out of form, measured cuts and flashes nobody wrote, contradictions; sends them back once", "needs": ["texts", "motion"], "each": "parts", "gives": ["reader_part", "reader_notes"], "back_to": "motion", "rounds": 1, "task": "Check these notes."},
+  {"id": "reason", "title": "Find the style", "agent": "reader_reasoner", "about": "The rules of the style and why, sure or to be tried, and a first workflow", "needs": ["check"], "gives": ["reader_all"], "makes": "style", "task": "Find the style of this channel. JSON only."},
+  {"id": "save", "title": "Save the style", "about": "Writes style.md, style.json, workflow.json and the notes; adds rough matches to the builders' gap list. No Claude needed", "code": "reader_save", "needs": ["reason"]}
+ ]
+}
