@@ -377,3 +377,61 @@ try-out with one question.
 - **Spend:** about $22.7 against the cap of $22 (flagship chats by the diary $17.0, of which $6.5 one long chat; agents $5.8). Stopped there: meme 4 S3/S4, the second pov crew run.
 - **Not verified:** one run per cell; the beats replay scores only the shape; the Sonnet checker with re-aiming in `format_pov.py run` was written but never run; nobody listened to
   any sound; meme 4's S1 and S2 were made but not judged; the costs are what Claude Code reports, not a bill.
+
+## 15. Formats, round 3: code finds, agents choose (2026-12-18, night)
+Round 2 left one narrow gap: the crew put the wrong or an empty chat line on a card, or cut a line off. The flagship gets it right by looking
+again and again. So the job is FINDING THE RIGHT THING ON SCREEN AT THE RIGHT SECOND, not taste.
+- **`find`** (`engine/find.py`; tool `find` on the app's "editor" server, done in `engine/tools.py`, no change to app.py): Windows' own OCR
+  (on this PC, nothing leaves it; pip package `winrt`, about 350 KB, no model) reads every text on a frame as lines and blocks with their
+  words and boxes; image processing finds the plain strips and cards they sit in; over a stretch it says when each text first appears and how
+  long it stays. "Where and when is 'O YELLOW' between 0 and 10 s" is one call: second, box, the box of only those words. At one second it gives
+  the numbered blocks and a picture with the numbers drawn on, for an agent to choose one. 0.2-0.3 s a frame; a 47 s stretch every 0.5 s in 27 s.
+  On rendered text (the captions of two crew videos) it found 22 of 22 at their seconds. `find.cut` turns a found line into the box a format cuts (whole strip, card = avatar + words, or only the words) and moves the hold second to
+  when the line is readable and not sliding.
+- **Aiming the 36 accepted cut-outs** (pov_meme 23 cards, meme_short 13; right = the card's words whole in the box and no other message half
+  in it, checked by code and by eye on a sheet of all crops; the flagship's own boxes score 35 of 36):
+
+| Who aims | Right | Overlap with the flagship's box | Price a card |
+|---|---|---|---|
+| code, the fixed slot (round 2) | 15 of 36 | 0.36-0.47 | $0 |
+| Haiku guesses a box on a gridded frame, looks again up to 3 times | 3 of 36 | 0.05 | $0.001 |
+| Sonnet the same | 33 of 36 | 0.56-0.68 | $0.015-0.018 |
+| Opus the same | 28 of 29 | 0.63-0.69 | $0.02-0.025 |
+| `find`, Haiku chooses a numbered block | 34 of 36 | 0.48-0.64 | $0.0005 |
+| `find`, Sonnet chooses | 34 of 36 | 0.73-0.88 | $0.01 |
+| **`find` alone + the format's rule (the words come from the edit list)** | **36 of 36** | **0.80-0.88** | **$0** |
+
+  Models are poor at pixel boxes and good at choosing; when the words are known no model is needed at all.
+- **Whole videos, pair-judged** (Sonnet and Opus, both orders, input given; "split" = a judge changes its mind with the order):
+
+| Format, moment | Setup | Price a video | Sonnet | Opus | What still differs |
+|---|---|---|---|---|---|
+| pov_meme "trust me" (flagship $2.3) | round 2: code's slot | $0.09 | flagship | - | wrong or empty cards |
+| | **`find`** (Opus beats, code builds) | **$0.09** | split (twice) | **crew, both orders** | beat order ("Lie" after the win), the ending |
+| | Opus aims only, looks and corrects | $0.33 | split | crew, both orders | the same |
+| | Sonnet aims only, looks and corrects | $0.28 | flagship | split | |
+| pov_meme "the Judge has spoken" (flagship $2.1) | **`find`** | **$0.07** | split | split | crew tighter; flagship keeps more lines |
+| meme_short clip 3 (flagship $1.3) | round 2, best of 6 setups | $0.12-0.75 | flagship | flagship | |
+| | `find` cut-outs + Haiku camera | $0.12 | flagship | flagship | Haiku's crops, white flashes |
+| | **`find` cut-outs + camera by rule, no aimer** | **$0.11** | flagship | split | cropped opening and Victory, a repeated O YELLOW |
+| meme_short meme 4 (flagship $2.4) | `find` cut-outs + Haiku camera | $0.11 | flagship | flagship | |
+| | **`find` + rule, no aimer** | **$0.11** | split | split | edit-list order of the confession, small chat |
+
+- **What this means:** no setup is a settled tie (that needs every judge the same in both orders). But pov_meme no longer loses: with `find`
+  the crew's video at $0.07-0.09 is preferred by Opus in both orders on one moment and splits both judges on the other, against $2.1-2.3 for
+  the flagship. A strong model on the aim job alone (Opus, $0.33) bought nothing over `find` at $0. meme_short moved from "loses everywhere"
+  to "split" once the camera also came from a rule; what is left there is the edit list (order, length) and framing, not finding things.
+  Both pairs of each format wait for the owner in `queue.json` (pov_meme q4, q5; meme_short q2, q3).
+- **Found on the way:** meme_short's cut-outs were laid as parts of their shot, and the shot's dim darkens its parts (engine/draw.py), so the
+  crew's cut-outs and reveal were dark in every round-2 video; the flagship's lie above the shot. Code now lays found cut-outs on
+  `over_picture`. And a hold second written by a model is often a second off (the chat slides in and scrolls): `find.cut` moves it.
+- **Workflows:** pov_meme v3 (aim = `find`, confirmed by the whole-video pair: Opus prefers the crew), meme_short v6 (`find: "all"`: cut-outs
+  found, camera by rule, no aimer; pairs split, marked unconfirmed for the owner). Skill workflow-builder 6d: give the cheap agent better hands
+  (found candidates) before a stronger model; read the flagship's session for what it used its eyes for.
+- **Spend:** $5.60 of the $12 cap (aim tests $2.17, 11 pairs $3.2, runs $0.25). Files: `cache/formats-test/find/` (aim.json, scripts,
+  logs), `formats/*/judge/r3_*.json`, runs `formats/pov_meme/runs/1218_183021`, `1218_183307`, `1218_184237`, `1218_184500`,
+  `formats/meme_short/runs/1218_185818`, `1218_185859`.
+- **Not verified:** one run per cell; the "right" check uses the same OCR as `find` (the sheet of all 36 crops was checked by eye);
+  OCR misses short or outlined words now and then (the strip is read a second time alone, larger, which fixed the two misses); only
+  Among Us chat, ejection text and the app's own rendered captions were tried (22 of 22 captions of two crew videos found at their
+  seconds; the made-up gentest material holds pictures without words, nothing for `find`); nobody listened to the sound.

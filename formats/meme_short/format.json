@@ -7,7 +7,7 @@
   "1",
   "2"
  ],
- "workflow": 5,
+ "workflow": 6,
  "reader_style": {
   "from": "cache/reader/style/yasb",
   "findings": 24,

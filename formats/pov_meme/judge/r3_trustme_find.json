@@ -1,0 +1,652 @@
+{
+ "id": "r3_trustme_find",
+ "a": {
+  "label": "flagship",
+  "path": "cache/formats-test/pov/r1_flagship.mp4"
+ },
+ "b": {
+  "label": "crew",
+  "path": "formats/pov_meme/runs/1218_183021/video.mp4"
+ },
+ "fps": 2.0,
+ "w": 180,
+ "judges": [
+  {
+   "who": "sonnet",
+   "order": "ab",
+   "winner": "b",
+   "sure": 2,
+   "faults": {
+    "a": [
+     {
+      "at": 7.2,
+      "what": "Anime reaction cutaway holds 1.5s, interrupts chat rhythm and hides nothing useful",
+      "bad": 1
+     },
+     {
+      "at": 13.2,
+      "what": "Second anime cutaway, close-up face, adds length with little payoff",
+      "bad": 1
+     },
+     {
+      "at": 16.2,
+      "what": "Third anime cutaway holds before the vote, slows the pacing",
+      "bad": 1
+     },
+     {
+      "at": 19.2,
+      "what": "Voting Results zoomed and cropped, 'Voti' cut off, no counts readable",
+      "bad": 2
+     },
+     {
+      "at": 10.8,
+      "what": "GABO XDDD line clipped at right edge, tiny text",
+      "bad": 1
+     },
+     {
+      "at": 21.2,
+      "what": "Ejection text appears slowly on a near-empty starfield, dull",
+      "bad": 1
+     },
+     {
+      "at": 26.8,
+      "what": "Xavier 'Lie' tacked on after Victory, out of order, ends weakly",
+      "bad": 2
+     },
+     {
+      "at": 0.2,
+      "what": "Button text 'CREWMEMBER Salami HAS' cut off at bottom",
+      "bad": 1
+     }
+    ],
+    "b": [
+     {
+      "at": 0.2,
+      "what": "Button caption cut at the bottom and edge, hard to read",
+      "bad": 1
+     },
+     {
+      "at": 7.2,
+      "what": "Anime cutaway holds 1.5s, pauses the chat flow",
+      "bad": 1
+     },
+     {
+      "at": 12.2,
+      "what": "Anime cutaway between Salami and WhaleShark, another dull hold",
+      "bad": 1
+     },
+     {
+      "at": 15.8,
+      "what": "Blurry zoomed anime frame looks broken",
+      "bad": 2
+     },
+     {
+      "at": 18.2,
+      "what": "Voting Results cropped at edges, counts unreadable, held 2s",
+      "bad": 2
+     },
+     {
+      "at": 20.2,
+      "what": "Yellow floats in empty starfield, long wait for text",
+      "bad": 1
+     },
+     {
+      "at": 27.8,
+      "what": "Ends on repeated Salami 'trust me' after Victory, no winners line-up",
+      "bad": 1
+     },
+     {
+      "at": 9.2,
+      "what": "GABO XDDD tiny and clipped at right edge",
+      "bad": 1
+     }
+    ]
+   },
+   "missing": {
+    "a": [
+     "Voting Results tally shown only briefly, no vote counts readable",
+     "Xavier 'Lie' defence placed at the very end, out of order",
+     "Salami as the winner shown but no closing punchline beat",
+     "Orange 'ok' and Gray XD present but quick"
+    ],
+    "b": [
+     "Voting Results tally shown, but vote counts are cut off and unreadable",
+     "Winners line-up and GAME COMPLETE not shown",
+     "Ends on a repeated 'trust me' that is out of order"
+    ]
+   },
+   "why": "Y keeps the chat in the original order with Xavier's 'Lie' answering the accusation and ends on the 'trust me' callback, while X moves 'Lie' after Victory and breaks the story order.",
+   "worth": 0.0642
+  },
+  {
+   "who": "sonnet",
+   "order": "ba",
+   "winner": "a",
+   "sure": 1,
+   "faults": {
+    "b": [
+     {
+      "at": 0.2,
+      "what": "Emergency button text cut off at frame edge",
+      "bad": 1
+     },
+     {
+      "at": 7.2,
+      "what": "Anime reaction insert holds long, interrupts the chat flow",
+      "bad": 1
+     },
+     {
+      "at": 9.2,
+      "what": "GABO XDDD line tiny and hard to read on phone",
+      "bad": 2
+     },
+     {
+      "at": 14.8,
+      "what": "Xavier 'Lie' shown early, then again at the end? no: only 'Lie' at 14.8, fine; Xavier reply lacks punch",
+      "bad": 1
+     },
+     {
+      "at": 18.2,
+      "what": "Voting Results cropped at edges, vote counts unreadable",
+      "bad": 2
+     },
+     {
+      "at": 20.2,
+      "what": "Yellow floats in empty space, dull stretch",
+      "bad": 1
+     },
+     {
+      "at": 27.8,
+      "what": "Ends on repeated 'trust me' after Victory, with no payoff",
+      "bad": 2
+     },
+     {
+      "at": 3.0,
+      "what": "Large black empty areas around small chat bars",
+      "bad": 1
+     }
+    ],
+    "a": [
+     {
+      "at": 0.8,
+      "what": "Emergency meeting text cut off at frame edge",
+      "bad": 1
+     },
+     {
+      "at": 7.2,
+      "what": "Anime face insert holds 1.5 s, dull, stalls the chat",
+      "bad": 1
+     },
+     {
+      "at": 10.8,
+      "what": "GABO XDDD line tiny and cut off at right edge",
+      "bad": 2
+     },
+     {
+      "at": 19.2,
+      "what": "Voting Results zoomed and cropped, text cut off",
+      "bad": 2
+     },
+     {
+      "at": 21.2,
+      "what": "Space ejection scene dull, text small",
+      "bad": 1
+     },
+     {
+      "at": 26.8,
+      "what": "'Lie' placed after Victory, so the joke lands out of order",
+      "bad": 2
+     },
+     {
+      "at": 3.0,
+      "what": "Large black empty areas around small chat bars",
+      "bad": 1
+     }
+    ]
+   },
+   "missing": {
+    "b": [
+     "blacks imp 'ok' omitted",
+     "Voting Results shown but vote counts barely readable",
+     "Yellow's 'Lie' reply only ends the video, out of order",
+     "no final winners line-up or GAME COMPLETE"
+    ],
+    "a": [
+     "Voting Results vote counts barely readable",
+     "no winners line-up or GAME COMPLETE",
+     "Yellow's 'Lie' placed after Victory instead of after 'Pls trust rose'"
+    ]
+   },
+   "why": "Y keeps the 'blacks imp ok' beat and ends on Xavier's 'Lie' as a closing punchline, while X ends on a weaker repeated 'trust me' and drops the 'Lie' beat.",
+   "worth": 0.0632
+  },
+  {
+   "who": "opus",
+   "order": "ab",
+   "winner": "b",
+   "sure": 2,
+   "faults": {
+    "a": [
+     {
+      "at": 10.8,
+      "what": "GABO XDDDD chat box text tiny and cut off at right edge",
+      "bad": 2
+     },
+     {
+      "at": 19.2,
+      "what": "Voting results zoomed and cropped, 'Voti' cut off, 5 votes unreadable",
+      "bad": 2
+     },
+     {
+      "at": 18.2,
+      "what": "Voting results text too small to read on a phone",
+      "bad": 2
+     },
+     {
+      "at": 26.8,
+      "what": "'Lie' placed after Victory, breaks story order and the payoff",
+      "bad": 2
+     },
+     {
+      "at": 0.2,
+      "what": "Small chat boxes float in a mostly black frame",
+      "bad": 1
+     },
+     {
+      "at": 7.2,
+      "what": "Anime insert holds over a second, slows the build-up",
+      "bad": 1
+     },
+     {
+      "at": 25.8,
+      "what": "Victory line-up cut off at right edge, box half visible",
+      "bad": 1
+     }
+    ],
+    "b": [
+     {
+      "at": 9.2,
+      "what": "GABO XDDDD chat box text tiny, unreadable on phone",
+      "bad": 2
+     },
+     {
+      "at": 18.2,
+      "what": "Voting results tiny; 5 votes for Yellow can't be read",
+      "bad": 2
+     },
+     {
+      "at": 27.8,
+      "what": "'trust me' repeated as ending, holds over a second",
+      "bad": 1
+     },
+     {
+      "at": 0.2,
+      "what": "Small chat boxes float in a mostly black frame",
+      "bad": 1
+     },
+     {
+      "at": 26.8,
+      "what": "Victory line-up cut off at right edge",
+      "bad": 1
+     },
+     {
+      "at": 16.2,
+      "what": "Blurry zoomed anime frame looks broken",
+      "bad": 1
+     }
+    ]
+   },
+   "missing": {
+    "a": [
+     "Yellow's 'Lie' moved to the very end, after the reveal",
+     "Gray's 'O YELLOW' shown before the vote, but 5-vote tally unreadable"
+    ],
+    "b": [
+     "5-vote tally unreadable; Yellow's 'Lie' in order, nothing missing"
+    ]
+   },
+   "why": "Y keeps every beat in order, with 'Lie' right after 'Pls trust rose' and a callback ending, while X moves 'Lie' after the win and crops the vote screen.",
+   "worth": 0.1232
+  },
+  {
+   "who": "opus",
+   "order": "ba",
+   "winner": "b",
+   "sure": 2,
+   "faults": {
+    "b": [
+     {
+      "at": 0.2,
+      "what": "Emergency text cut off at frame edges",
+      "bad": 1
+     },
+     {
+      "at": 1.2,
+      "what": "EMERGENCY MEETING banner cropped on left",
+      "bad": 1
+     },
+     {
+      "at": 0.2,
+      "what": "POV caption tiny, hard to read on phone",
+      "bad": 2
+     },
+     {
+      "at": 9.2,
+      "what": "GABO XDDD line tiny and dim",
+      "bad": 1
+     },
+     {
+      "at": 18.2,
+      "what": "Voting results small, vote counts unreadable",
+      "bad": 2
+     },
+     {
+      "at": 25.2,
+      "what": "Dim fade, near-empty black frame",
+      "bad": 1
+     },
+     {
+      "at": 27.8,
+      "what": "Ends by repeating 'trust me' card; weak callback",
+      "bad": 1
+     }
+    ],
+    "a": [
+     {
+      "at": 0.2,
+      "what": "POV caption even smaller, barely legible",
+      "bad": 2
+     },
+     {
+      "at": 1.8,
+      "what": "MEETING banner cropped on left",
+      "bad": 1
+     },
+     {
+      "at": 2.8,
+      "what": "Salami chat cards small, text tiny",
+      "bad": 2
+     },
+     {
+      "at": 7.2,
+      "what": "Anime insert holds too long, three similar reaction cuts",
+      "bad": 1
+     },
+     {
+      "at": 19.2,
+      "what": "Voting zoom crops 'Voting' title, counts unclear",
+      "bad": 1
+     },
+     {
+      "at": 26.8,
+      "what": "Yellow's 'Lie' moved after Victory, breaks story order",
+      "bad": 2
+     },
+     {
+      "at": 10.8,
+      "what": "GABO XDDD line tiny and cut at edge",
+      "bad": 1
+     }
+    ]
+   },
+   "missing": {
+    "b": [
+     "blacks imp 'ok' (16s) cut",
+     "Lie placed after 'Pls trust rose' but before reaction; fine",
+     "winners line-up/GAME COMPLETE barely shown"
+    ],
+    "a": [
+     "Lie moved out of order to the very end, after Victory",
+     "winners line-up/GAME COMPLETE barely shown"
+    ]
+   },
+   "why": "X keeps Yellow's 'Lie' defence in order before the vote with larger, clearer chat cards, while Y moves 'Lie' after Victory and its text is smaller.",
+   "worth": 0.1234
+  }
+ ],
+ "made": "2026-12-18 18:31",
+ "per_judge": {
+  "sonnet": "split",
+  "opus": "b"
+ },
+ "verdict": "split",
+ "agree": false,
+ "worth": 0.374,
+ "faults": {
+  "a": [
+   [
+    0,
+    "Button text 'CREWMEMBER Salami HAS' cut off at bottom"
+   ],
+   [
+    0,
+    "POV caption even smaller, barely legible"
+   ],
+   [
+    0,
+    "Small chat boxes float in a mostly black frame"
+   ],
+   [
+    1,
+    "Emergency meeting text cut off at frame edge"
+   ],
+   [
+    2,
+    "MEETING banner cropped on left"
+   ],
+   [
+    3,
+    "Large black empty areas around small chat bars"
+   ],
+   [
+    3,
+    "Salami chat cards small, text tiny"
+   ],
+   [
+    7,
+    "Anime face insert holds 1.5 s, dull, stalls the chat"
+   ],
+   [
+    7,
+    "Anime insert holds over a second, slows the build-up"
+   ],
+   [
+    7,
+    "Anime insert holds too long, three similar reaction cuts"
+   ],
+   [
+    7,
+    "Anime reaction cutaway holds 1.5s, interrupts chat rhythm and hides nothing useful"
+   ],
+   [
+    11,
+    "GABO XDDD line clipped at right edge, tiny text"
+   ],
+   [
+    11,
+    "GABO XDDD line tiny and cut at edge"
+   ],
+   [
+    11,
+    "GABO XDDD line tiny and cut off at right edge"
+   ],
+   [
+    11,
+    "GABO XDDDD chat box text tiny and cut off at right edge"
+   ],
+   [
+    13,
+    "Second anime cutaway, close-up face, adds length with little payoff"
+   ],
+   [
+    16,
+    "Third anime cutaway holds before the vote, slows the pacing"
+   ],
+   [
+    18,
+    "Voting results text too small to read on a phone"
+   ],
+   [
+    19,
+    "Voting Results zoomed and cropped, 'Voti' cut off, no counts readable"
+   ],
+   [
+    19,
+    "Voting Results zoomed and cropped, text cut off"
+   ],
+   [
+    19,
+    "Voting results zoomed and cropped, 'Voti' cut off, 5 votes unreadable"
+   ],
+   [
+    19,
+    "Voting zoom crops 'Voting' title, counts unclear"
+   ],
+   [
+    21,
+    "Ejection text appears slowly on a near-empty starfield, dull"
+   ],
+   [
+    21,
+    "Space ejection scene dull, text small"
+   ],
+   [
+    26,
+    "Victory line-up cut off at right edge, box half visible"
+   ],
+   [
+    27,
+    "'Lie' placed after Victory, breaks story order and the payoff"
+   ],
+   [
+    27,
+    "'Lie' placed after Victory, so the joke lands out of order"
+   ],
+   [
+    27,
+    "Xavier 'Lie' tacked on after Victory, out of order, ends weakly"
+   ],
+   [
+    27,
+    "Yellow's 'Lie' moved after Victory, breaks story order"
+   ]
+  ],
+  "b": [
+   [
+    0,
+    "Button caption cut at the bottom and edge, hard to read"
+   ],
+   [
+    0,
+    "Emergency button text cut off at frame edge"
+   ],
+   [
+    0,
+    "Emergency text cut off at frame edges"
+   ],
+   [
+    0,
+    "POV caption tiny, hard to read on phone"
+   ],
+   [
+    0,
+    "Small chat boxes float in a mostly black frame"
+   ],
+   [
+    1,
+    "EMERGENCY MEETING banner cropped on left"
+   ],
+   [
+    3,
+    "Large black empty areas around small chat bars"
+   ],
+   [
+    7,
+    "Anime cutaway holds 1.5s, pauses the chat flow"
+   ],
+   [
+    7,
+    "Anime reaction insert holds long, interrupts the chat flow"
+   ],
+   [
+    9,
+    "GABO XDDD line tiny and dim"
+   ],
+   [
+    9,
+    "GABO XDDD line tiny and hard to read on phone"
+   ],
+   [
+    9,
+    "GABO XDDD tiny and clipped at right edge"
+   ],
+   [
+    9,
+    "GABO XDDDD chat box text tiny, unreadable on phone"
+   ],
+   [
+    12,
+    "Anime cutaway between Salami and WhaleShark, another dull hold"
+   ],
+   [
+    15,
+    "Xavier 'Lie' shown early, then again at the end? no: only 'Lie' at 14.8, fine; Xavier reply lacks punch"
+   ],
+   [
+    16,
+    "Blurry zoomed anime frame looks broken"
+   ],
+   [
+    18,
+    "Voting Results cropped at edges, counts unreadable, held 2s"
+   ],
+   [
+    18,
+    "Voting Results cropped at edges, vote counts unreadable"
+   ],
+   [
+    18,
+    "Voting results small, vote counts unreadable"
+   ],
+   [
+    18,
+    "Voting results tiny; 5 votes for Yellow can't be read"
+   ],
+   [
+    20,
+    "Yellow floats in empty space, dull stretch"
+   ],
+   [
+    20,
+    "Yellow floats in empty starfield, long wait for text"
+   ],
+   [
+    25,
+    "Dim fade, near-empty black frame"
+   ],
+   [
+    27,
+    "Victory line-up cut off at right edge"
+   ],
+   [
+    28,
+    "'trust me' repeated as ending, holds over a second"
+   ],
+   [
+    28,
+    "Ends by repeating 'trust me' card; weak callback"
+   ],
+   [
+    28,
+    "Ends on repeated 'trust me' after Victory, with no payoff"
+   ],
+   [
+    28,
+    "Ends on repeated Salami 'trust me' after Victory, no winners line-up"
+   ]
+  ]
+ },
+ "crew": "crew",
+ "to_human": true,
+ "why": "the judges do not agree (or one changes its mind when the order changes)"
+}

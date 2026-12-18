@@ -1,0 +1,565 @@
+{
+ "id": "r3_meme4_find_all",
+ "a": {
+  "label": "flagship",
+  "path": "cache/formats-test/curve/meme4_flagship.mp4"
+ },
+ "b": {
+  "label": "crew",
+  "path": "formats/meme_short/runs/1218_185859/video.mp4"
+ },
+ "fps": 2.0,
+ "w": 180,
+ "judges": [
+  {
+   "who": "sonnet",
+   "order": "ab",
+   "winner": "b",
+   "sure": 2,
+   "faults": {
+    "a": [
+     {
+      "at": 0.2,
+      "what": "Opening frames zoomed so far that text is cut off at the frame edges",
+      "bad": 2
+     },
+     {
+      "at": 2.2,
+      "what": "Caption 'ME: OK NEXT' sits over the blank chat; Salami line small and cropped",
+      "bad": 1
+     },
+     {
+      "at": 4.8,
+      "what": "Text lines cut off at the right edge ('dont be a cuck green')",
+      "bad": 2
+     },
+     {
+      "at": 9.2,
+      "what": "Chat lines clipped at left and right edge, hard to read",
+      "bad": 2
+     },
+     {
+      "at": 7.2,
+      "what": "Caption 'WRONG GUY' covers the Lime chat line",
+      "bad": 2
+     },
+     {
+      "at": 11.2,
+      "what": "Caption 'FINALLY SOMEONE ASKS' overlaps the Lime 'yep' line",
+      "bad": 2
+     },
+     {
+      "at": 15.2,
+      "what": "'Voting' text cropped; the Cyan 'Lets go' frame is a dull held shot",
+      "bad": 1
+     },
+     {
+      "at": 20.5,
+      "what": "Video ends on a blank dark area; the last 2 s are empty",
+      "bad": 3
+     }
+    ],
+    "b": [
+     {
+      "at": 0.8,
+      "what": "Opening frames are blurry and zoomed so far that the lines are cut off",
+      "bad": 2
+     },
+     {
+      "at": 3.2,
+      "what": "Chat overlay text is small and dim; the background is murky",
+      "bad": 1
+     },
+     {
+      "at": 12.8,
+      "what": "Glitchy blur transition makes the frame hard to read",
+      "bad": 1
+     },
+     {
+      "at": 15.2,
+      "what": "Frames are washed out and cropped; chat text is cut off at the left",
+      "bad": 2
+     },
+     {
+      "at": 17.2,
+      "what": "'HE CALLED IT' holds on one 'Its me' card while the background is almost black",
+      "bad": 3
+     },
+     {
+      "at": 18.8,
+      "what": "'HE SAID IT FIRST:' caption is tiny, and the ending holds on a dark empty frame",
+      "bad": 3
+     }
+    ]
+   },
+   "missing": {
+    "a": [
+     "Does not show clearly the end Lime 'imp bro' beat as a payoff; no ending hold",
+     "Lime 'yep' (13) shown only briefly",
+     "Cyan 'Lets go' reaction shown only in the 15-16 s frame, with no tie to 'Ss'"
+    ],
+    "b": [
+     "Lime 'yep' (13) barely shown",
+     "Tan 'thats not nice lime' (21) only glimpsed in the background",
+     "Ends on a repeated 'Its me' loop with no 'imp bro' payoff after 20 s"
+    ]
+   },
+   "why": "Y keeps one readable chat card per beat with the key lines in clear framing, while X crops and clips the chat text at the edges and covers lines with its captions, though Y's last 3 s are a dull dark hold.",
+   "worth": 0.0479
+  },
+  {
+   "who": "sonnet",
+   "order": "ba",
+   "winner": "a",
+   "sure": 2,
+   "faults": {
+    "b": [
+     {
+      "at": 0.2,
+      "what": "Opening frames are a blown-out white, striped, badly cropped meeting screen",
+      "bad": 3
+     },
+     {
+      "at": 0.2,
+      "what": "Text cut off at left and right edges; 'Final Meeting' unreadable",
+      "bad": 3
+     },
+     {
+      "at": 5.0,
+      "what": "Zoom on the game is heavy, so the chat context is dim and hard to read",
+      "bad": 2
+     },
+     {
+      "at": 12.8,
+      "what": "Glitchy smeared transition frame",
+      "bad": 2
+     },
+     {
+      "at": 14.8,
+      "what": "Washed-out white frames with cropped chat text, unreadable for over 2 s",
+      "bad": 3
+     },
+     {
+      "at": 16.8,
+      "what": "Dark, near-empty screen holds with only a repeated 'Its me' caption",
+      "bad": 3
+     },
+     {
+      "at": 18.2,
+      "what": "End card is dull and empty; 'He said it first' is tiny",
+      "bad": 3
+     },
+     {
+      "at": 7.0,
+      "what": "Popup card repeats with little change; the pacing feels slow",
+      "bad": 1
+     }
+    ],
+    "a": [
+     {
+      "at": 0.2,
+      "what": "Opening is a zoomed, cropped meeting screen with cut-off green vote text",
+      "bad": 2
+     },
+     {
+      "at": 2.2,
+      "what": "Chat text is clipped at the frame edge; top lines are half-visible",
+      "bad": 2
+     },
+     {
+      "at": 4.5,
+      "what": "Blank white chat boxes and cut-off 'Who' and 'Send' fragments",
+      "bad": 2
+     },
+     {
+      "at": 15.2,
+      "what": "Cyan 'Lets go' held with captions over empty boxes and cut-off text",
+      "bad": 1
+     },
+     {
+      "at": 20.5,
+      "what": "Frames run out around 20 s, so the ending is abrupt",
+      "bad": 1
+     },
+     {
+      "at": 21.0,
+      "what": "Replay of 'He told us' is a repeat and shows chat cut off at the top",
+      "bad": 2
+     },
+     {
+      "at": 9.0,
+      "what": "Chat lines overlap and are partially cut at the top and bottom",
+      "bad": 1
+     }
+    ]
+   },
+   "missing": {
+    "b": [
+     "Chat is shown only as single-line popups; 'Lets go' and 'imp bro' appear, but the final beat is replaced by a long black end card"
+    ],
+    "a": [
+     "Cyan 'Lets go' shown only briefly; no real end beat, ends on a repeated 'He told us' replay"
+    ]
+   },
+   "why": "Y keeps the confession and the crew's arguing readable in large chat text throughout, while X wastes seconds on blown-out, cropped and near-black frames.",
+   "worth": 0.0471
+  },
+  {
+   "who": "opus",
+   "order": "ab",
+   "winner": "a",
+   "sure": 3,
+   "faults": {
+    "a": [
+     {
+      "at": 0.2,
+      "what": "Opening frame cropped; vote lines cut off left edge",
+      "bad": 1
+     },
+     {
+      "at": 4.2,
+      "what": "Caption 'ME: OK NEXT' misreads 'pur next?'",
+      "bad": 1
+     },
+     {
+      "at": 9.8,
+      "what": "Caption 'WRONG GUY' covers chat line beneath it",
+      "bad": 1
+     },
+     {
+      "at": 11.2,
+      "what": "Long caption overlaps 'yep' line, hard to read",
+      "bad": 1
+     },
+     {
+      "at": 13.2,
+      "what": "Caption covers Triounable's name",
+      "bad": 1
+     },
+     {
+      "at": 21.2,
+      "what": "Callback replays 'Its me' twice, slightly long ending",
+      "bad": 1
+     }
+    ],
+    "b": [
+     {
+      "at": 0.2,
+      "what": "Opening frame cropped, text cut off at left and right",
+      "bad": 2
+     },
+     {
+      "at": 1.8,
+      "what": "Zoomed-out chat behind bubble too small to read on phone",
+      "bad": 2
+     },
+     {
+      "at": 5.2,
+      "what": "Shows 'Its me' after 'Its me gng'; beats out of order",
+      "bad": 2
+     },
+     {
+      "at": 11.2,
+      "what": "Glitchy tiny frame, bubbles unreadable",
+      "bad": 2
+     },
+     {
+      "at": 14.8,
+      "what": "Zoomed crop cuts chat text off left edge",
+      "bad": 2
+     },
+     {
+      "at": 16.8,
+      "what": "Dark screen with dim background, ending feels empty",
+      "bad": 2
+     },
+     {
+      "at": 18.2,
+      "what": "Small 'HE SAID IT FIRST' caption, weak and cluttered",
+      "bad": 1
+     }
+    ]
+   },
+   "missing": {
+    "a": [
+     "Black 'purple whats ur role?' shown, but no beat missing; all key lines present"
+    ],
+    "b": [
+     "Tan 'thats not nice lime' only half-shown, cut at edge (14.8-16.2)"
+    ]
+   },
+   "why": "X shows every line in order, sharp and readable, while Y garbles the order, shrinks the chat and crops text.",
+   "worth": 0.0905
+  },
+  {
+   "who": "opus",
+   "order": "ba",
+   "winner": "tie",
+   "sure": null,
+   "faults": {
+    "b": [
+     {
+      "at": 0.2,
+      "what": "Opening frames blown-out white, text cut off at both edges",
+      "bad": 2
+     },
+     {
+      "at": 1.8,
+      "what": "'pur next?' shown before Purple's first 'Its me' confession",
+      "bad": 3
+     },
+     {
+      "at": 3.2,
+      "what": "Confession bubble tiny and unreadable mid-transition",
+      "bad": 2
+     },
+     {
+      "at": 11.2,
+      "what": "Garbled tiny popups, 'Ss' unreadable",
+      "bad": 2
+     },
+     {
+      "at": 14.8,
+      "what": "Washed-out white frames, text cut at left edge for 2s",
+      "bad": 3
+     },
+     {
+      "at": 16.8,
+      "what": "Dark dimmed ending, 'He said it first' small",
+      "bad": 1
+     },
+     {
+      "at": 17.2,
+      "what": "Ending holds static card about 3s",
+      "bad": 1
+     }
+    ],
+    "a": []
+   },
+   "missing": {
+    "b": [
+     "first 'Its me' shown only as tiny chat text before 'Its me gng'",
+     "'yep' (13s) left out"
+    ],
+    "a": [
+     "'Lets go' shown before 'thats not nice lime' but fine; nothing key missing"
+    ]
+   },
+   "why": "",
+   "worth": 0.0896
+  }
+ ],
+ "made": "2026-12-18 19:01",
+ "per_judge": {
+  "sonnet": "split",
+  "opus": "split"
+ },
+ "verdict": "split",
+ "agree": false,
+ "worth": 0.2751,
+ "faults": {
+  "a": [
+   [
+    0,
+    "Opening frame cropped; vote lines cut off left edge"
+   ],
+   [
+    0,
+    "Opening frames zoomed so far that text is cut off at the frame edges"
+   ],
+   [
+    0,
+    "Opening is a zoomed, cropped meeting screen with cut-off green vote text"
+   ],
+   [
+    2,
+    "Caption 'ME: OK NEXT' sits over the blank chat; Salami line small and cropped"
+   ],
+   [
+    2,
+    "Chat text is clipped at the frame edge; top lines are half-visible"
+   ],
+   [
+    4,
+    "Blank white chat boxes and cut-off 'Who' and 'Send' fragments"
+   ],
+   [
+    4,
+    "Caption 'ME: OK NEXT' misreads 'pur next?'"
+   ],
+   [
+    5,
+    "Text lines cut off at the right edge ('dont be a cuck green')"
+   ],
+   [
+    7,
+    "Caption 'WRONG GUY' covers the Lime chat line"
+   ],
+   [
+    9,
+    "Chat lines clipped at left and right edge, hard to read"
+   ],
+   [
+    9,
+    "Chat lines overlap and are partially cut at the top and bottom"
+   ],
+   [
+    10,
+    "Caption 'WRONG GUY' covers chat line beneath it"
+   ],
+   [
+    11,
+    "Caption 'FINALLY SOMEONE ASKS' overlaps the Lime 'yep' line"
+   ],
+   [
+    11,
+    "Long caption overlaps 'yep' line, hard to read"
+   ],
+   [
+    13,
+    "Caption covers Triounable's name"
+   ],
+   [
+    15,
+    "'Voting' text cropped; the Cyan 'Lets go' frame is a dull held shot"
+   ],
+   [
+    15,
+    "Cyan 'Lets go' held with captions over empty boxes and cut-off text"
+   ],
+   [
+    20,
+    "Frames run out around 20 s, so the ending is abrupt"
+   ],
+   [
+    20,
+    "Video ends on a blank dark area; the last 2 s are empty"
+   ],
+   [
+    21,
+    "Callback replays 'Its me' twice, slightly long ending"
+   ],
+   [
+    21,
+    "Replay of 'He told us' is a repeat and shows chat cut off at the top"
+   ]
+  ],
+  "b": [
+   [
+    0,
+    "Opening frame cropped, text cut off at left and right"
+   ],
+   [
+    0,
+    "Opening frames are a blown-out white, striped, badly cropped meeting screen"
+   ],
+   [
+    0,
+    "Opening frames blown-out white, text cut off at both edges"
+   ],
+   [
+    0,
+    "Text cut off at left and right edges; 'Final Meeting' unreadable"
+   ],
+   [
+    1,
+    "Opening frames are blurry and zoomed so far that the lines are cut off"
+   ],
+   [
+    2,
+    "'pur next?' shown before Purple's first 'Its me' confession"
+   ],
+   [
+    2,
+    "Zoomed-out chat behind bubble too small to read on phone"
+   ],
+   [
+    3,
+    "Chat overlay text is small and dim; the background is murky"
+   ],
+   [
+    3,
+    "Confession bubble tiny and unreadable mid-transition"
+   ],
+   [
+    5,
+    "Shows 'Its me' after 'Its me gng'; beats out of order"
+   ],
+   [
+    5,
+    "Zoom on the game is heavy, so the chat context is dim and hard to read"
+   ],
+   [
+    7,
+    "Popup card repeats with little change; the pacing feels slow"
+   ],
+   [
+    11,
+    "Garbled tiny popups, 'Ss' unreadable"
+   ],
+   [
+    11,
+    "Glitchy tiny frame, bubbles unreadable"
+   ],
+   [
+    13,
+    "Glitchy blur transition makes the frame hard to read"
+   ],
+   [
+    13,
+    "Glitchy smeared transition frame"
+   ],
+   [
+    15,
+    "Frames are washed out and cropped; chat text is cut off at the left"
+   ],
+   [
+    15,
+    "Washed-out white frames with cropped chat text, unreadable for over 2 s"
+   ],
+   [
+    15,
+    "Washed-out white frames, text cut at left edge for 2s"
+   ],
+   [
+    15,
+    "Zoomed crop cuts chat text off left edge"
+   ],
+   [
+    17,
+    "'HE CALLED IT' holds on one 'Its me' card while the background is almost black"
+   ],
+   [
+    17,
+    "Dark dimmed ending, 'He said it first' small"
+   ],
+   [
+    17,
+    "Dark screen with dim background, ending feels empty"
+   ],
+   [
+    17,
+    "Dark, near-empty screen holds with only a repeated 'Its me' caption"
+   ],
+   [
+    17,
+    "Ending holds static card about 3s"
+   ],
+   [
+    18,
+    "End card is dull and empty; 'He said it first' is tiny"
+   ],
+   [
+    18,
+    "Small 'HE SAID IT FIRST' caption, weak and cluttered"
+   ],
+   [
+    19,
+    "'HE SAID IT FIRST:' caption is tiny, and the ending holds on a dark empty frame"
+   ]
+  ]
+ },
+ "crew": "crew",
+ "to_human": true,
+ "why": "the judges do not agree (or one changes its mind when the order changes)"
+}

@@ -15,16 +15,22 @@
   },
   {
    "id": "aim",
-   "who": "code",
-   "level": "L1",
+   "who": "find",
+   "level": "code",
    "price": 0.0,
-   "score": 4.6,
-   "verdict": "code (the bottom chat slot) = Sonnet in the replay (mean overlap 0.46 vs 0.45; Sonnet $0.12-0.20 a video); Haiku 0.0 (boxes elsewhere). On the whole r1 video code's cards showed wrong or empty lines: needs eyes (a Sonnet checker + re-aim), not measured: budget",
+   "score": null,
+   "verdict": "comes down to code at no cost: engine/find.py finds each card's line on screen (by its speaker and words), the card rule cuts it and moves the hold to when it is readable and steady. On the 23 accepted cards: find 23 right (overlap 0.88), Opus looking and correcting 22 ($0.025 a card), Sonnet 21, code's fixed slot 10, Haiku guessing 1",
    "yardstick": {
-    "who": "sonnet"
+    "who": "opus"
    },
    "owns": "the box of each chat card in the recording",
-   "eyes": true
+   "eyes": true,
+   "text": "tools/format_pov.py aim(..., 'find'): find.cut(clip, '<who> <text>', hold, 'card', alt='<text>')",
+   "confirmed": {
+    "judge": "judge/r3_trustme_find.json",
+    "holds": true,
+    "when": "2026-12-18 19:03"
+   }
   },
   {
    "id": "build",
@@ -40,15 +46,13 @@
   }
  ],
  "eyes": {
-  "aim": "code",
-  "check": "sonnet",
-  "reaim": "sonnet"
+  "aim": "find"
  },
  "check": false,
  "review": false,
  "notes": "",
  "hand_to_human": "skill video-judge",
- "version": 1,
- "why": "first workflow: beats Opus, aim code (+ Sonnet checker and re-aim as the next step), build code",
- "saved": "2026-12-18 18:05"
+ "version": 3,
+ "why": "aim: whole-video check holds (judge/r3_trustme_find.json)",
+ "saved": "2026-12-18 19:03"
 }

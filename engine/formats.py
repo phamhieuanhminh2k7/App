@@ -228,10 +228,54 @@ def shot_calls(edl, clip="clip"):
         elif s.get("hit") == "hit": fx.append({"type": "shake", "strength": 18, "start": round(t + 0.1, 2), "length": 0.3})
         if s.get("vignette") or role == "text" or (role == "eject" and k and edl["shots"][k - 1].get("role") == "eject"): fx.append({"type": "vignette", "strength": 0.6})
         if fx: it["effects"] = fx
+        if s.get("view_rule"): it["view"] = s["view_rule"]
+        if s.get("cut"):                                                       # found cut-outs lie ABOVE the shot (over_picture): the shot's dim must not darken them
+            it["cuts"] = [{"do": "add", "to": "over_picture", "kind": "cutout", "id": f"{sid}_c{n + 1}", "resource": clip, "source": {"hold": c["hold"]}, "crop": c["crop"], "width": c["width"], "place": {"x": 540, "y": c["y"]},
+                           "start": round(t + 0.02 + c.get("after", 0), 2), "end": round(t + d, 2), "enter": {"how": "pop", "length": 0.15}} for n, c in enumerate(s["cut"])]
         en = (s.get("enter") or {"results": "zoom", "eject": "dissolve" if not (k and edl["shots"][k - 1].get("role") == "eject") else ""}.get(role, "")).split()
         if en and k: it["enter"] = {"how": en[0], "length": {"whip": 0.2, "zoom": 0.4, "dissolve": 0.4}.get(en[0], 0.3), **({"from": en[1]} if len(en) > 1 else {})}
         calls.append(it); t += d
     calls.append({"do": "end", "at": round(t, 2)}); return calls, round(t, 2)
+QUOTED = re.compile(r"(?<![A-Za-z])['‘\"“](.+?)['’\"”](?![A-Za-z])")
+def find_cuts(edl, clip_file):
+    """code finds each cut-out the edit list names (the words quoted in "show") on screen (engine/find.py) and lays it: shot["cut"] =
+    [{hold, crop, width, y, after}]. The layout is the flagship's (meme 1-2): a chat line whole strip, "only 'words'" those words, the
+    reveal text big at y 960, a second line in the reveal as the callback below at +1.4 s. Shots whose words are not found keep their aimer."""
+    import find as F
+    edl = json.loads(json.dumps(edl)); total = 0.0; told = []
+    for k, s in enumerate(edl["shots"]):
+        n = int(s.get("cutouts") or 0); Q = QUOTED.findall(str(s.get("show") or ""))[:max(n, 0)]
+        if not n or not Q: continue
+        src = s["src"]; still = isinstance(src, dict); a, b = (src["hold"], src["hold"]) if still else (float(src[0]), float(src[1]))
+        reveal = s.get("role") == "reveal" or k == edl.get("reveal"); only = "only" in str(s.get("show")).lower(); cuts = []
+        for j, q in enumerate(Q):
+            if reveal and j > 0:                                               # the callback: the line from earlier in the clip
+                r = F.find(clip_file, q, 0, max(1.0, a)); c = r["found"] and F.cut(clip_file, q, r["at"], "words" if len(q.split()) <= 4 else "card")
+                if c: cuts.append({**c, "width": 860, "y": 1420, "after": 1.4})
+                continue
+            t = a if still else min(b, a + 0.6); c = F.cut(clip_file, q, t, "words" if only else "card", around=(-1.0 if still else a - t - 0.5, 1.0 if still else b - t + 1.0))
+            if not c and a > 1:                                                # not on screen there (the chat moved on): where it was readable before
+                r = F.find(clip_file, q, 0, a); c = r["found"] and F.cut(clip_file, q, r["at"], "words" if only else "card")
+            if c: cuts.append({**c, "width": 1040 if reveal else 1000, "y": 960 if reveal else 980 + 170 * len(cuts)})
+        if cuts: s["cut"] = cuts; told.append(f"shot {k + 1}: " + "; ".join(f"'{c['text'][:40]}' at {c['hold']} s" for c in cuts))
+    return edl, told
+def rule_views(edl, clip_file):
+    """the camera of every shot by code, as the meme 3-4 flagship videos hold it (no aimer): the meeting zoomed out under a cut-out,
+    a line without a cut-out centred and pushed in (found by engine/find.py), results, ejection, text and Victory by their role"""
+    import find as F
+    edl = json.loads(json.dumps(edl)); after = False
+    for k, s in enumerate(edl["shots"]):
+        role = s.get("role", "story"); src = s["src"]; a = src["hold"] if isinstance(src, dict) else float(src[0]); Q = QUOTED.findall(str(s.get("show") or ""))
+        if role == "reveal" or k == edl.get("reveal"): after = True; continue
+        if role == "eject": continue
+        v = {"vote": [[0, 840, 690, 0.55], [1, 840, 690, 0.65]], "results": [[0, 957, 540, 0.4], [0.35, 957, 540, 0.55], [1, 957, 540, 0.6]], "text": [[0, 957, 568, 0.85]]}.get(role)
+        if not v and after: v = [[0, 957, 540, 0.72], [1, 957, 540, 0.8]]
+        if not v and s.get("cut"): v = [[0, 860, 480, 0.4], [1, 860, 480, 0.46]]
+        if not v and Q and s.get("zoom"):
+            r = F.find(clip_file, Q[0], max(0, a - 0.5), a + 2.0)
+            if r["found"]: b = r["box"]; cx, cy = (b[0] + b[2]) // 2, (b[1] + b[3]) // 2; v = [[0, cx, cy, 1.25], [1, cx, cy, 1.33]]
+        s["view_rule"] = v or [[0, 960, 540, 0.4], [1, 960, 540, 0.46]]
+    return edl
 MEME_TEXT = {"font": "Impact", "size": 125, "color": [255, 255, 255], "outline": True, "label_box": {"color": [0, 0, 0], "opacity": 0.85, "corners": 14}, "y": 250}      # the look of meme 1 after the owner's note; every caption job sends the style call first (the same values: no order needed between parts)
 def caption_calls(edl, style=None):
     """the captions: one per shot that has one, all in one style and one place (the owner's note on meme 1). "TOP / LOWER" = a top line and a
@@ -513,16 +557,19 @@ def crew_plan(fmt, edl, media, title, wf=None):
     """the plan the crew runner takes (crew-director form): parts of a few shots each; the fixed jobs come as exact calls in the briefs,
     the variable ones (aiming) as the workflow's instruction text and the edit list's words"""
     wf = wf or read(fmt, "workflow.json"); J = {j["id"]: j for j in wf["jobs"]}
+    if wf.get("find") and not any(s.get("cut") for s in edl["shots"]):           # the cut-outs by code (engine/find.py), not by the aimer
+        edl, _ = find_cuts(edl, next(f for f in media if f.lower().endswith((".mp4", ".mov", ".mkv"))))
+    if wf.get("find") == "all" and not any(s.get("view_rule") for s in edl["shots"]): edl = rule_views(edl, next(f for f in media if f.lower().endswith((".mp4", ".mov", ".mkv"))))
     clip = next((re.sub(r"[^a-z0-9_]+", "_", os.path.splitext(os.path.basename(f))[0].lower()).strip("_") for f in media if f.lower().endswith((".mp4", ".mov", ".mkv"))), "clip")
     calls, total = shot_calls(edl, clip); caps = caption_calls(edl, wf.get("caption_style")); have = {os.path.splitext(os.path.basename(f))[0].lower() for f in media}
     snd = sound_calls(edl, have); shots = [c for c in calls if c["do"] == "add"]; parts, k, n, exact = [], 0, 1, {}
     while k < len(shots):                                                    # 3 to 4 shots a part, so each aimer has a few seconds
         grp = shots[k:k + 4] if len(shots) - k != 5 else shots[k:k + 3]; a = grp[0]["start"]; b = shots[k + len(grp)]["start"] if k + len(grp) < len(shots) else total
         S = edl["shots"][k:k + len(grp)]; pid = f"p{n}"
-        mine = [dict(c, start=round(c["start"] - 0, 2)) for c in grp]
+        mine = [{k: v for k, v in c.items() if k != "cuts"} for c in grp] + [x for c in grp for x in c.get("cuts", [])]
         plain = lambda x: re.sub(r"[\"'“”‘’]", "", str(x))                     # a brief is read by the runner's promise check: quoted words would become texts it looks for
         exact[f"{pid}.footage"] = [{"do": "remove", "items": f"todo_{pid}"}] + mine
-        foot = ("AIM (the shots are laid already by code): " + " | ".join(f"{c['id']}: {plain(s.get('show') or 'the whole picture')}{' (punch in)' if s.get('zoom') else ''}{' (cut-out of it, big)' if s.get('cutouts') else ''}" for c, s in zip(grp, S)) +
+        foot = ("AIM (the shots are laid already by code): " + " | ".join(f"{c['id']}: {plain(s.get('show') or 'the whole picture')}{' (punch in)' if s.get('zoom') else ''}{' (its cut-out is laid by code already: do not add, move or change cut-outs)' if s.get('cut') else ' (cut-out of it, big)' if s.get('cutouts') else ''}" for c, s in zip(grp, S)) +
                 "\nHow to aim: the AIM INSTRUCTIONS in the editing notes." + "".join(f"\nRULE: {plain(r)}" for r in rules_for(fmt, "aim")))
         exact[f"{pid}.text_over"] = [c for c in caps if c["do"] == "style" or a - 1e-3 <= c["start"] < b]
         parts.append({"id": pid, "a": round(a, 2), "b": round(b, 2), "branch": "footage", "beats": [[round(c["start"], 2), plain(s.get("caption") or s.get("show") or c["id"])] for c, s in zip(grp, S)], "brief": {"footage": foot, "text_over": "exact calls (code)"}})
@@ -537,6 +584,7 @@ def crew_plan(fmt, edl, media, title, wf=None):
     if E.get("check"): plan["check_by"] = E["check"]
     if E.get("review"): plan["review_by"] = E["review"]; plan["review_rounds"] = int(E.get("review_rounds", 1))
     if E.get("aim"): plan["who"]["footage"] = E["aim"]
+    if wf.get("find") == "all": plan["who"].update({f"{p['id']}.footage": "code" for p in parts})     # no aimer at all: cut-outs found, camera by rule
     return plan
 
 # ---------- the waiting-for-you list (queue.json; contract in formats/README.md) and try-outs (tryouts.json) ----------

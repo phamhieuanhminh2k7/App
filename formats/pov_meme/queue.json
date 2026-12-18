@@ -90,6 +90,77 @@
    "format": "pov_meme",
    "ref": null,
    "answer": null
+  },
+  {
+   "id": "q4",
+   "kind": "compare",
+   "question": "Same moment twice (\"trust me\"). Which would you post? Look at the chat cards (0:03-0:20).",
+   "videos": [
+    {
+     "label": "A",
+     "path": "D:/Claude/App/cache/formats-test/pov/r1_flagship.mp4"
+    },
+    {
+     "label": "B",
+     "path": "D:/Claude/App/formats/pov_meme/runs/1218_183021/video.mp4"
+    }
+   ],
+   "moments": [
+    4.0,
+    10.0,
+    16.0
+   ],
+   "why": "round 3: the crew now finds the chat lines on screen by code ($0.09 a video against $2.3). Opus prefers B in both orders, Sonnet changes its mind with the order: the agents cannot settle it",
+   "made": "2026-12-18 19:03",
+   "choices": [
+    "A",
+    "B",
+    "same"
+   ],
+   "scope_question": false,
+   "format": "pov_meme",
+   "ref": "judge/r3_trustme_find",
+   "answer": null,
+   "crew": "B",
+   "jobs": [
+    "aim"
+   ]
+  },
+  {
+   "id": "q5",
+   "kind": "compare",
+   "question": "Same moment twice (\"the Judge has spoken\"). Which would you post?",
+   "videos": [
+    {
+     "label": "A",
+     "path": "D:/Claude/App/cache/formats-test/pov/r2_flagship.mp4"
+    },
+    {
+     "label": "B",
+     "path": "D:/Claude/App/formats/pov_meme/runs/1218_183307/video.mp4"
+    }
+   ],
+   "moments": [
+    5.0,
+    20.0,
+    30.0
+   ],
+   "why": "round 3: the crew with find ($0.07) against the flagship; both judges change their mind with the order",
+   "made": "2026-12-18 19:03",
+   "choices": [
+    "A",
+    "B",
+    "same"
+   ],
+   "scope_question": false,
+   "format": "pov_meme",
+   "ref": "judge/r3_judge_find",
+   "answer": null,
+   "crew": "B",
+   "jobs": [
+    "aim",
+    "beats"
+   ]
   }
  ]
 }

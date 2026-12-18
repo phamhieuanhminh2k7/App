@@ -1,0 +1,657 @@
+{
+ "id": "r3_clip3_find_v3",
+ "a": {
+  "label": "flagship",
+  "path": "cache/formats-test/videos/meme 3 - flagship.mp4"
+ },
+ "b": {
+  "label": "crew",
+  "path": "formats/meme_short/runs/1218_185226/video.mp4"
+ },
+ "fps": 2.0,
+ "w": 180,
+ "judges": [
+  {
+   "who": "sonnet",
+   "order": "ab",
+   "winner": "a",
+   "sure": 2,
+   "faults": {
+    "a": [
+     {
+      "at": 3.2,
+      "what": "Chat text tiny and dim under captions; only highlighted bubble readable",
+      "bad": 2
+     },
+     {
+      "at": 4.2,
+      "what": "Glitchy blur transition frame is noisy and distracting",
+      "bad": 1
+     },
+     {
+      "at": 7.2,
+      "what": "Meeting screen cropped at edges, vote list cut off at right",
+      "bad": 2
+     },
+     {
+      "at": 9.2,
+      "what": "Voting results cropped; Orange vote and skip counts not visible",
+      "bad": 2
+     },
+     {
+      "at": 10.2,
+      "what": "Moment of truth black space holds long with little on screen",
+      "bad": 2
+     },
+     {
+      "at": 13.2,
+      "what": "Ejection text small and thin on black, hard to read on phone",
+      "bad": 2
+     },
+     {
+      "at": 16.0,
+      "what": "Long hold on static 'He was right' text card, dull",
+      "bad": 3
+     },
+     {
+      "at": 19.8,
+      "what": "Victory screen dark and slow to appear, text edge-cropped",
+      "bad": 1
+     }
+    ],
+    "b": [
+     {
+      "at": 2.2,
+      "what": "Heavy clutter: zoomed chat lines overlap captions, text cut at edges",
+      "bad": 3
+     },
+     {
+      "at": 3.2,
+      "what": "Chat background text cut off at frame edges, messy",
+      "bad": 2
+     },
+     {
+      "at": 6.8,
+      "what": "White flash frames with fragments of chat, looks broken",
+      "bad": 3
+     },
+     {
+      "at": 7.2,
+      "what": "Blank white transition frames, nothing readable",
+      "bad": 2
+     },
+     {
+      "at": 8.2,
+      "what": "Vote screen heavily cropped; Xavier name and votes cut off",
+      "bad": 2
+     },
+     {
+      "at": 14.2,
+      "what": "Small 'O YELLOW' tag at tiny size, hard to read",
+      "bad": 2
+     },
+     {
+      "at": 16.8,
+      "what": "Victory text cut off at top, only part of 'Victory' shown",
+      "bad": 2
+     },
+     {
+      "at": 13.2,
+      "what": "Ejection text small and thin on black",
+      "bad": 1
+     }
+    ]
+   },
+   "missing": {
+    "a": [
+     "Salami/owner's own presence not shown; winners line-up and GAME COMPLETE screen missing (ends on Victory at 21s)"
+    ],
+    "b": [
+     "Voting Results screen shown only briefly with Yellow's 5 votes, orange 1 vote and skip not clear; winners line-up and GAME COMPLETE missing; ends at 19s on Victory"
+    ]
+   },
+   "why": "X tells the story cleanly in order with the readable O YELLOW call-out and a full Victory, while Y is cluttered, cropped, and has glitchy white flashes and a cut-off Victory.",
+   "worth": 0.047
+  },
+  {
+   "who": "sonnet",
+   "order": "ba",
+   "winner": "a",
+   "sure": 2,
+   "faults": {
+    "b": [
+     {
+      "at": 0.2,
+      "what": "Meeting screen cropped; text cut off at the frame edge, context unclear",
+      "bad": 2
+     },
+     {
+      "at": 2.2,
+      "what": "Chat text is cropped and tiny behind the caption, hard to read",
+      "bad": 2
+     },
+     {
+      "at": 4.8,
+      "what": "White blank bars and glitchy transition; frames look broken",
+      "bad": 3
+     },
+     {
+      "at": 6.8,
+      "what": "Mostly empty white frames with the chat cut off at the edges",
+      "bad": 3
+     },
+     {
+      "at": 8.2,
+      "what": "Vote results cropped, names cut off at the left and right edges",
+      "bad": 2
+     },
+     {
+      "at": 14.2,
+      "what": "Small 'O YELLOW' repeats the chat joke, which is clutter over the ejection text",
+      "bad": 1
+     },
+     {
+      "at": 16.8,
+      "what": "Victory text cut off at the top; Salami dark and cropped",
+      "bad": 2
+     },
+     {
+      "at": 13.2,
+      "what": "Ejection text is small and thin on a phone, with a big empty black area",
+      "bad": 2
+     }
+    ],
+    "a": [
+     {
+      "at": 0.2,
+      "what": "Whole meeting screen squeezed in, chat tiny and hard to read on a phone",
+      "bad": 2
+     },
+     {
+      "at": 4.2,
+      "what": "Glitchy smeared transition frame",
+      "bad": 1
+     },
+     {
+      "at": 7.2,
+      "what": "Chat messages cropped at the edges with a blank input box",
+      "bad": 1
+     },
+     {
+      "at": 9.2,
+      "what": "Vote results small; the Orange 1 vote and Skipped are barely visible",
+      "bad": 2
+     },
+     {
+      "at": 13.2,
+      "what": "Ejection text small and thin in a black space",
+      "bad": 2
+     },
+     {
+      "at": 15.8,
+      "what": "Repeated small 'O YELLOW' chip sits under the text for 5 s; dull hold",
+      "bad": 2
+     },
+     {
+      "at": 14.2,
+      "what": "Odd gray box behind the caption, flickering text",
+      "bad": 1
+     },
+     {
+      "at": 19.8,
+      "what": "Victory screen dark, then it ends abruptly without the winners line-up",
+      "bad": 1
+     }
+    ]
+   },
+   "missing": {
+    "b": [
+     "Winners line-up and GAME COMPLETE screen missing (ends on Salami at Victory)",
+     "Chat is only partly readable; the 'AMARILLO' beat is mostly covered by the overlays"
+    ],
+    "a": [
+     "Winners line-up and GAME COMPLETE screen missing (ends on Victory screen)"
+    ]
+   },
+   "why": "Y keeps the whole meeting screen, so the chat setup (AMARILLO then O YELLOW), the vote and the ejection read in order, while X crops the screen, shows blank white glitch frames and cuts text at the edges.",
+   "worth": 0.0473
+  },
+  {
+   "who": "opus",
+   "order": "ab",
+   "winner": "a",
+   "sure": 2,
+   "faults": {
+    "a": [
+     {
+      "at": 4.2,
+      "what": "smeared glitch transition frame, chat unreadable",
+      "bad": 1
+     },
+     {
+      "at": 1.8,
+      "what": "chat text tiny before zoom-in on GABO",
+      "bad": 1
+     },
+     {
+      "at": 10.2,
+      "what": "empty starfield for over a second before Yellow appears",
+      "bad": 1
+     },
+     {
+      "at": 14.2,
+      "what": "HE WAS RIGHT card holds about five seconds, static",
+      "bad": 2
+     },
+     {
+      "at": 14.2,
+      "what": "ejection text small and dim for a phone",
+      "bad": 1
+     },
+     {
+      "at": 19.8,
+      "what": "Victory screen starts dark, fades in slowly",
+      "bad": 1
+     }
+    ],
+    "b": [
+     {
+      "at": 0.2,
+      "what": "background title text cut off at frame edges",
+      "bad": 2
+     },
+     {
+      "at": 2.8,
+      "what": "chat cropped off-edge, half-words like 'sucking' dangling",
+      "bad": 2
+     },
+     {
+      "at": 6.8,
+      "what": "white glitch frames, broken-looking, cut text",
+      "bad": 2
+     },
+     {
+      "at": 8.2,
+      "what": "vote names cut off at left edge",
+      "bad": 2
+     },
+     {
+      "at": 16.2,
+      "what": "ejection text overlapping ghost during transition",
+      "bad": 1
+     },
+     {
+      "at": 17.2,
+      "what": "Victory word cropped off top, unreadable",
+      "bad": 2
+     },
+     {
+      "at": 13.2,
+      "what": "ejection text small and dim",
+      "bad": 1
+     }
+    ]
+   },
+   "missing": {
+    "a": [],
+    "b": [
+     "blacks imp voted / 1 remaining only flashed in glitchy frames"
+    ]
+   },
+   "why": "X tells every beat with clean, readable framing, while Y crops text, shows glitch frames, and cuts off the Victory word, though X holds its end card too long.",
+   "worth": 0.0883
+  },
+  {
+   "who": "opus",
+   "order": "ba",
+   "winner": "a",
+   "sure": 2,
+   "faults": {
+    "b": [
+     {
+      "at": 0.2,
+      "what": "Meeting zoomed so tight the vote panel and chat are cut off",
+      "bad": 2
+     },
+     {
+      "at": 1.8,
+      "what": "Chat text cropped at left edge, partial words visible",
+      "bad": 2
+     },
+     {
+      "at": 6.8,
+      "what": "Smeared, broken transition frames with white bars",
+      "bad": 3
+     },
+     {
+      "at": 7.2,
+      "what": "Near-empty white frame, nothing readable",
+      "bad": 2
+     },
+     {
+      "at": 8.2,
+      "what": "Voting results cropped; names cut at frame edge",
+      "bad": 2
+     },
+     {
+      "at": 12.8,
+      "what": "Empty starfield, Xavier gone from frame",
+      "bad": 1
+     },
+     {
+      "at": 16.8,
+      "what": "Victory text cut off at top, only partial letters",
+      "bad": 2
+     },
+     {
+      "at": 17.8,
+      "what": "Winners screen cropped to one bean; line-up lost",
+      "bad": 1
+     }
+    ],
+    "a": [
+     {
+      "at": 0.2,
+      "what": "Full meeting grid tiny, names unreadable on phone",
+      "bad": 2
+     },
+     {
+      "at": 4.2,
+      "what": "Smeared blurry transition frame",
+      "bad": 2
+     },
+     {
+      "at": 7.2,
+      "what": "Chat text tiny under EVERYONE VOTES caption",
+      "bad": 1
+     },
+     {
+      "at": 8.2,
+      "what": "Vote list small; 5 votes hard to read",
+      "bad": 1
+     },
+     {
+      "at": 10.2,
+      "what": "Empty starfield before Xavier appears",
+      "bad": 1
+     },
+     {
+      "at": 13.2,
+      "what": "Result text small and dim on black",
+      "bad": 1
+     },
+     {
+      "at": 15.2,
+      "what": "Static result card holds ~5 seconds, dull",
+      "bad": 2
+     }
+    ]
+   },
+   "missing": {
+    "b": [
+     "Voting Results list barely readable; vote counts shown only via caption"
+    ],
+    "a": []
+   },
+   "why": "Y shows every beat cleanly with readable chat and full Victory screen, while X is over-cropped and has broken transitions.",
+   "worth": 0.0898
+  }
+ ],
+ "made": "2026-12-18 18:54",
+ "per_judge": {
+  "sonnet": "a",
+  "opus": "a"
+ },
+ "verdict": "a",
+ "agree": true,
+ "worth": 0.2724,
+ "faults": {
+  "a": [
+   [
+    0,
+    "Full meeting grid tiny, names unreadable on phone"
+   ],
+   [
+    0,
+    "Whole meeting screen squeezed in, chat tiny and hard to read on a phone"
+   ],
+   [
+    2,
+    "chat text tiny before zoom-in on GABO"
+   ],
+   [
+    3,
+    "Chat text tiny and dim under captions; only highlighted bubble readable"
+   ],
+   [
+    4,
+    "Glitchy blur transition frame is noisy and distracting"
+   ],
+   [
+    4,
+    "Glitchy smeared transition frame"
+   ],
+   [
+    4,
+    "Smeared blurry transition frame"
+   ],
+   [
+    4,
+    "smeared glitch transition frame, chat unreadable"
+   ],
+   [
+    7,
+    "Chat messages cropped at the edges with a blank input box"
+   ],
+   [
+    7,
+    "Chat text tiny under EVERYONE VOTES caption"
+   ],
+   [
+    7,
+    "Meeting screen cropped at edges, vote list cut off at right"
+   ],
+   [
+    8,
+    "Vote list small; 5 votes hard to read"
+   ],
+   [
+    9,
+    "Vote results small; the Orange 1 vote and Skipped are barely visible"
+   ],
+   [
+    9,
+    "Voting results cropped; Orange vote and skip counts not visible"
+   ],
+   [
+    10,
+    "Empty starfield before Xavier appears"
+   ],
+   [
+    10,
+    "Moment of truth black space holds long with little on screen"
+   ],
+   [
+    10,
+    "empty starfield for over a second before Yellow appears"
+   ],
+   [
+    13,
+    "Ejection text small and thin in a black space"
+   ],
+   [
+    13,
+    "Ejection text small and thin on black, hard to read on phone"
+   ],
+   [
+    13,
+    "Result text small and dim on black"
+   ],
+   [
+    14,
+    "HE WAS RIGHT card holds about five seconds, static"
+   ],
+   [
+    14,
+    "Odd gray box behind the caption, flickering text"
+   ],
+   [
+    14,
+    "ejection text small and dim for a phone"
+   ],
+   [
+    15,
+    "Static result card holds ~5 seconds, dull"
+   ],
+   [
+    16,
+    "Long hold on static 'He was right' text card, dull"
+   ],
+   [
+    16,
+    "Repeated small 'O YELLOW' chip sits under the text for 5 s; dull hold"
+   ],
+   [
+    20,
+    "Victory screen dark and slow to appear, text edge-cropped"
+   ],
+   [
+    20,
+    "Victory screen dark, then it ends abruptly without the winners line-up"
+   ],
+   [
+    20,
+    "Victory screen starts dark, fades in slowly"
+   ]
+  ],
+  "b": [
+   [
+    0,
+    "Meeting screen cropped; text cut off at the frame edge, context unclear"
+   ],
+   [
+    0,
+    "Meeting zoomed so tight the vote panel and chat are cut off"
+   ],
+   [
+    0,
+    "background title text cut off at frame edges"
+   ],
+   [
+    2,
+    "Chat text cropped at left edge, partial words visible"
+   ],
+   [
+    2,
+    "Chat text is cropped and tiny behind the caption, hard to read"
+   ],
+   [
+    2,
+    "Heavy clutter: zoomed chat lines overlap captions, text cut at edges"
+   ],
+   [
+    3,
+    "Chat background text cut off at frame edges, messy"
+   ],
+   [
+    3,
+    "chat cropped off-edge, half-words like 'sucking' dangling"
+   ],
+   [
+    5,
+    "White blank bars and glitchy transition; frames look broken"
+   ],
+   [
+    7,
+    "Blank white transition frames, nothing readable"
+   ],
+   [
+    7,
+    "Mostly empty white frames with the chat cut off at the edges"
+   ],
+   [
+    7,
+    "Near-empty white frame, nothing readable"
+   ],
+   [
+    7,
+    "Smeared, broken transition frames with white bars"
+   ],
+   [
+    7,
+    "White flash frames with fragments of chat, looks broken"
+   ],
+   [
+    7,
+    "white glitch frames, broken-looking, cut text"
+   ],
+   [
+    8,
+    "Vote results cropped, names cut off at the left and right edges"
+   ],
+   [
+    8,
+    "Vote screen heavily cropped; Xavier name and votes cut off"
+   ],
+   [
+    8,
+    "Voting results cropped; names cut at frame edge"
+   ],
+   [
+    8,
+    "vote names cut off at left edge"
+   ],
+   [
+    13,
+    "Ejection text is small and thin on a phone, with a big empty black area"
+   ],
+   [
+    13,
+    "Ejection text small and thin on black"
+   ],
+   [
+    13,
+    "Empty starfield, Xavier gone from frame"
+   ],
+   [
+    13,
+    "ejection text small and dim"
+   ],
+   [
+    14,
+    "Small 'O YELLOW' repeats the chat joke, which is clutter over the ejection text"
+   ],
+   [
+    14,
+    "Small 'O YELLOW' tag at tiny size, hard to read"
+   ],
+   [
+    16,
+    "ejection text overlapping ghost during transition"
+   ],
+   [
+    17,
+    "Victory text cut off at the top; Salami dark and cropped"
+   ],
+   [
+    17,
+    "Victory text cut off at top, only part of 'Victory' shown"
+   ],
+   [
+    17,
+    "Victory text cut off at top, only partial letters"
+   ],
+   [
+    17,
+    "Victory word cropped off top, unreadable"
+   ],
+   [
+    18,
+    "Winners screen cropped to one bean; line-up lost"
+   ]
+  ]
+ },
+ "crew": "crew",
+ "to_human": false,
+ "why": "all judges, both orders: flagship is better"
+}

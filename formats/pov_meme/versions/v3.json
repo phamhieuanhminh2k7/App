@@ -1,0 +1,58 @@
+{
+ "jobs": [
+  {
+   "id": "beats",
+   "who": "opus",
+   "level": "L2",
+   "price": 0.09,
+   "score": null,
+   "verdict": "stays with the strong model (not confirmed: the replay scores only the shape: haiku 9.3/7.4, sonnet 9.0/8.9, opus 8.8/10.0 of 10)",
+   "yardstick": {
+    "who": "opus"
+   },
+   "owns": "which chat lines become cards, reactions, the bubble, the ending",
+   "text": "tools/format_pov.py beats_prompt (L2: one accepted beat list)"
+  },
+  {
+   "id": "aim",
+   "who": "find",
+   "level": "code",
+   "price": 0.0,
+   "score": null,
+   "verdict": "comes down to code at no cost: engine/find.py finds each card's line on screen (by its speaker and words), the card rule cuts it and moves the hold to when it is readable and steady. On the 23 accepted cards: find 23 right (overlap 0.88), Opus looking and correcting 22 ($0.025 a card), Sonnet 21, code's fixed slot 10, Haiku guessing 1",
+   "yardstick": {
+    "who": "opus"
+   },
+   "owns": "the box of each chat card in the recording",
+   "eyes": true,
+   "text": "tools/format_pov.py aim(..., 'find'): find.cut(clip, '<who> <text>', hold, 'card', alt='<text>')",
+   "confirmed": {
+    "judge": "judge/r3_trustme_find.json",
+    "holds": true,
+    "when": "2026-12-18 19:03"
+   }
+  },
+  {
+   "id": "build",
+   "who": "code",
+   "level": "L1",
+   "price": 0.0,
+   "score": null,
+   "verdict": "code: formats calls from the beats (styles, cards, reactions, votes, eject, victory, bubble, sounds)",
+   "yardstick": {
+    "who": "code"
+   },
+   "owns": "every call"
+  }
+ ],
+ "eyes": {
+  "aim": "find"
+ },
+ "check": false,
+ "review": false,
+ "notes": "",
+ "hand_to_human": "skill video-judge",
+ "version": 3,
+ "why": "aim: whole-video check holds (judge/r3_trustme_find.json)",
+ "saved": "2026-12-18 19:03"
+}

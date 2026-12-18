@@ -1,0 +1,682 @@
+{
+ "id": "r3_judge_find",
+ "a": {
+  "label": "flagship",
+  "path": "cache/formats-test/pov/r2_flagship.mp4"
+ },
+ "b": {
+  "label": "crew",
+  "path": "formats/pov_meme/runs/1218_183307/video.mp4"
+ },
+ "fps": 2.0,
+ "w": 180,
+ "judges": [
+  {
+   "who": "sonnet",
+   "order": "ab",
+   "winner": "b",
+   "sure": 2,
+   "faults": {
+    "a": [
+     {
+      "at": 0.2,
+      "what": "Opening chat screen is cropped at the frame edge, header clipped",
+      "bad": 2
+     },
+     {
+      "at": 2.2,
+      "what": "Chat bars small on a tall black frame, hard to read on phone",
+      "bad": 2
+     },
+     {
+      "at": 3.8,
+      "what": "Anime cutaway shows the face with no tie to the story",
+      "bad": 1
+     },
+     {
+      "at": 4.8,
+      "what": "Dead-player 'yay' bar is dim and faint",
+      "bad": 2
+     },
+     {
+      "at": 24.8,
+      "what": "Voting Results header cut off by frame edge ('Voting Re')",
+      "bad": 2
+     },
+     {
+      "at": 29.2,
+      "what": "Verdict text tiny and sits in a big empty black frame",
+      "bad": 2
+     },
+     {
+      "at": 33.2,
+      "what": "Defeat is shown, then the video wanders on past the ending",
+      "bad": 3
+     },
+     {
+      "at": 37.2,
+      "what": "'hope they get blue out' tacked on after Defeat, out of order",
+      "bad": 3
+     }
+    ],
+    "b": [
+     {
+      "at": 0.2,
+      "what": "Top caption is cut off at both frame edges ('OV : ur the...')",
+      "bad": 3
+     },
+     {
+      "at": 0.8,
+      "what": "Opening chat panel cropped, header lost",
+      "bad": 2
+     },
+     {
+      "at": 9.8,
+      "what": "'hope they get blue out' bar is clipped at the top",
+      "bad": 2
+     },
+     {
+      "at": 21.2,
+      "what": "Hammer frame cropped, 'Voting Results' and 'Judge has spoken' cut off at the edge",
+      "bad": 2
+     },
+     {
+      "at": 29.2,
+      "what": "'hope they get blue out' reappears after Defeat, out of order, with a clipped bar",
+      "bad": 3
+     },
+     {
+      "at": 23.8,
+      "what": "Verdict text is small and dim in a wide empty black frame",
+      "bad": 1
+     },
+     {
+      "at": 7.2,
+      "what": "Anime cutaway holds and adds nothing to the story",
+      "bad": 1
+     }
+    ]
+   },
+   "missing": {
+    "a": [
+     "Voting opens/meeting screen is brief",
+     "Blue floats in space only briefly; 'Reedsulpha was An Impostor' shown, but '0 Impostors remain' missing",
+     "'Skipped voting' stamp not seen",
+     "Game complete end card missing",
+     "Several chat lines missing (purple killed pink, he is lie order scrambled)",
+     "Chat order jumbled: 'hope they get blue out' placed after Defeat at the end",
+     "Verdict beat arrives only after anime cut, so it feels delayed"
+    ],
+    "b": [
+     "Skipped voting stamp not seen",
+     "Game complete end card missing",
+     "Chat lines 'yay', 'gate close', 'who', 'not me', 'no purp msg' and 'purple killed pink' (partly) missing",
+     "Opening chat-open meeting screen very brief"
+    ]
+   },
+   "why": "Y is tighter, has larger readable chat bars, and keeps the verdict, '0 Impostors remain' and Defeat beats, though its caption is clipped and a stray chat line trails after the ending.",
+   "worth": 0.0727
+  },
+  {
+   "who": "sonnet",
+   "order": "ba",
+   "winner": "a",
+   "sure": 3,
+   "faults": {
+    "b": [
+     {
+      "at": 0.2,
+      "what": "Meeting screen chat cut off at left edge and tiny",
+      "bad": 2
+     },
+     {
+      "at": 1.8,
+      "what": "Black screen with only one small chat bubble, mostly empty frame",
+      "bad": 2
+     },
+     {
+      "at": 3.8,
+      "what": "Anime cutaway holds long, unrelated to the moment",
+      "bad": 1
+     },
+     {
+      "at": 7.2,
+      "what": "Second anime cutaway pads without adding story",
+      "bad": 1
+     },
+     {
+      "at": 12.2,
+      "what": "Chat lines too small on a phone, large black empty space",
+      "bad": 2
+     },
+     {
+      "at": 19.2,
+      "what": "Gavel frame text 'The Judge has spoken' cut off at edge",
+      "bad": 2
+     },
+     {
+      "at": 23.2,
+      "what": "Verdict text tiny and dim on black",
+      "bad": 2
+     },
+     {
+      "at": 29.2,
+      "what": "Video ends with stray 'hope they get blue out' chat after Defeat, out of order",
+      "bad": 3
+     }
+    ],
+    "a": [
+     {
+      "at": 0.2,
+      "what": "Meeting chat list is small and cut at left edge",
+      "bad": 1
+     },
+     {
+      "at": 3.8,
+      "what": "Anime cutaway holds about 1 s, dull filler",
+      "bad": 1
+     },
+     {
+      "at": 6.2,
+      "what": "Chat bubbles small with large empty black space",
+      "bad": 2
+     },
+     {
+      "at": 26.2,
+      "what": "Gavel text 'The Judge has spoken.' touches frame edges",
+      "bad": 1
+     },
+     {
+      "at": 28.2,
+      "what": "Anime cutaway interrupts right before the verdict, delays payoff",
+      "bad": 1
+     },
+     {
+      "at": 30.2,
+      "what": "Verdict text tiny and dim on black",
+      "bad": 2
+     },
+     {
+      "at": 35.8,
+      "what": "Anime epilogue after Defeat, unrelated to the moment",
+      "bad": 2
+     },
+     {
+      "at": 37.2,
+      "what": "Leftover 'hope they get blue out' chat after Defeat, out of order",
+      "bad": 3
+     }
+    ]
+   },
+   "missing": {
+    "b": [
+     "Viscidsilk 'yay'",
+     "gate close",
+     "who (Dormantrib)",
+     "Minute 'purple killed pink guys'",
+     "not me",
+     "and no purp msg available",
+     "minutes is here maye they not me is out of order, shown at 13.8",
+     "Skipped Voting stamp",
+     "0 Impostors remain shown but Blue floating is brief",
+     "GAME COMPLETE"
+    ],
+    "a": [
+     "Skipped Voting stamp",
+     "GAME COMPLETE",
+     "Vastabyss/Viscidsilk lines repeated after ending at 37 (out of order)"
+    ]
+   },
+   "why": "Y keeps far more of the chat nonsense beats in order, then the gavel verdict and Defeat, while X skips most chat lines and misorders its ending.",
+   "worth": 0.0718
+  },
+  {
+   "who": "opus",
+   "order": "ab",
+   "winner": "b",
+   "sure": 2,
+   "faults": {
+    "a": [
+     {
+      "at": 0.2,
+      "what": "Opening chat panel clipped at left edge, text tiny",
+      "bad": 1
+     },
+     {
+      "at": 2.8,
+      "what": "Chat lines tiny on mostly black frame for whole video",
+      "bad": 2
+     },
+     {
+      "at": 10.8,
+      "what": "Grey washed-out flash frame on transition",
+      "bad": 1
+     },
+     {
+      "at": 25.8,
+      "what": "Gavel crops 'Voting Results' heading",
+      "bad": 1
+     },
+     {
+      "at": 28.8,
+      "what": "Verdict screen fades in under anime image, messy",
+      "bad": 1
+     },
+     {
+      "at": 32.8,
+      "what": "Cuts before '0 Impostors remain' line",
+      "bad": 2
+     },
+     {
+      "at": 35.8,
+      "what": "Random anime character after Defeat dilutes the punchline",
+      "bad": 2
+     },
+     {
+      "at": 37.2,
+      "what": "Ends on reused chat line after Defeat; story out of order",
+      "bad": 2
+     }
+    ],
+    "b": [
+     {
+      "at": 0.2,
+      "what": "Caption and chat cut off at left edge",
+      "bad": 2
+     },
+     {
+      "at": 9.8,
+      "what": "Zoomed chat line cropped, name cut at top",
+      "bad": 1
+     },
+     {
+      "at": 9.8,
+      "what": "Reaction line placed before voting, out of order",
+      "bad": 1
+     },
+     {
+      "at": 19.2,
+      "what": "'The Judge has spoken' cut at right edge",
+      "bad": 1
+     },
+     {
+      "at": 21.8,
+      "what": "Verdict text small on empty black screen",
+      "bad": 1
+     },
+     {
+      "at": 29.2,
+      "what": "Repeats chat line after Defeat; ending flat, clipped bubble",
+      "bad": 2
+     }
+    ]
+   },
+   "missing": {
+    "a": [
+     "0 Impostors remain line not shown",
+     "GAME COMPLETE end missing"
+    ],
+    "b": [
+     "Gray yay line missing",
+     "gate close / who lines missing",
+     "purple killed pink / not me / no purp msg lines missing",
+     "GAME COMPLETE end missing"
+    ]
+   },
+   "why": "Y is tighter, keeps the full verdict incl. '0 Impostors remain' and Defeat with bigger readable chat, while X runs long and muddles its ending.",
+   "worth": 0.1393
+  },
+  {
+   "who": "opus",
+   "order": "ba",
+   "winner": "a",
+   "sure": 2,
+   "faults": {
+    "b": [
+     {
+      "at": 0.2,
+      "what": "Top POV caption cut off at the left edge",
+      "bad": 2
+     },
+     {
+      "at": 0.2,
+      "what": "Chat screenshot cropped at the edges, names hard to read",
+      "bad": 2
+     },
+     {
+      "at": 1.8,
+      "what": "Chat line text tiny on a phone",
+      "bad": 2
+     },
+     {
+      "at": 9.8,
+      "what": "'hope they get blue out' bubble cut, name missing above it",
+      "bad": 2
+     },
+     {
+      "at": 10.8,
+      "what": "Several build-up lines skipped, so the nonsense escalation is thin",
+      "bad": 2
+     },
+     {
+      "at": 19.2,
+      "what": "Judge text cut off by the right edge",
+      "bad": 2
+     },
+     {
+      "at": 29.2,
+      "what": "Repeats the cropped 'hope blue out' bubble after Defeat; ending is muddled",
+      "bad": 2
+     }
+    ],
+    "a": [
+     {
+      "at": 2.2,
+      "what": "Chat lines tiny, hard to read on a phone",
+      "bad": 2
+     },
+     {
+      "at": 10.8,
+      "what": "Gray washed-out frames look broken",
+      "bad": 2
+     },
+     {
+      "at": 12.2,
+      "what": "Gray washed-out frame again",
+      "bad": 1
+     },
+     {
+      "at": 24.2,
+      "what": "Raw chat screenshot flashes before the verdict, cluttered",
+      "bad": 1
+     },
+     {
+      "at": 28.8,
+      "what": "Verdict pops in a small box over the anime face, messy",
+      "bad": 2
+     },
+     {
+      "at": 32.8,
+      "what": "'0 Impostors remain' only fades through, never readable",
+      "bad": 2
+     },
+     {
+      "at": 37.2,
+      "what": "Ends on a dead chat line after Defeat, flat close",
+      "bad": 2
+     }
+    ]
+   },
+   "missing": {
+    "b": [
+     "opening meeting screen cut off at the edges",
+     "'yay', 'gate close', 'who' lines",
+     "'yeahhh purple killed pink guys'",
+     "'not me', 'and no purp msg available'",
+     "SKIPPED VOTING stamp",
+     "GAME COMPLETE"
+    ],
+    "a": [
+     "SKIPPED VOTING stamp",
+     "'0 Impostors remain.' only flashes dimly",
+     "GAME COMPLETE"
+    ]
+   },
+   "why": "Y keeps the full escalation of nonsense chat in order with an uncut caption and Judge text, while X drops many beats and cuts text at the frame edges.",
+   "worth": 0.1406
+  }
+ ],
+ "made": "2026-12-18 18:34",
+ "per_judge": {
+  "sonnet": "split",
+  "opus": "split"
+ },
+ "verdict": "split",
+ "agree": false,
+ "worth": 0.4244,
+ "faults": {
+  "a": [
+   [
+    0,
+    "Meeting chat list is small and cut at left edge"
+   ],
+   [
+    0,
+    "Opening chat panel clipped at left edge, text tiny"
+   ],
+   [
+    0,
+    "Opening chat screen is cropped at the frame edge, header clipped"
+   ],
+   [
+    2,
+    "Chat bars small on a tall black frame, hard to read on phone"
+   ],
+   [
+    2,
+    "Chat lines tiny, hard to read on a phone"
+   ],
+   [
+    3,
+    "Chat lines tiny on mostly black frame for whole video"
+   ],
+   [
+    4,
+    "Anime cutaway holds about 1 s, dull filler"
+   ],
+   [
+    4,
+    "Anime cutaway shows the face with no tie to the story"
+   ],
+   [
+    5,
+    "Dead-player 'yay' bar is dim and faint"
+   ],
+   [
+    6,
+    "Chat bubbles small with large empty black space"
+   ],
+   [
+    11,
+    "Gray washed-out frames look broken"
+   ],
+   [
+    11,
+    "Grey washed-out flash frame on transition"
+   ],
+   [
+    12,
+    "Gray washed-out frame again"
+   ],
+   [
+    24,
+    "Raw chat screenshot flashes before the verdict, cluttered"
+   ],
+   [
+    25,
+    "Voting Results header cut off by frame edge ('Voting Re')"
+   ],
+   [
+    26,
+    "Gavel crops 'Voting Results' heading"
+   ],
+   [
+    26,
+    "Gavel text 'The Judge has spoken.' touches frame edges"
+   ],
+   [
+    28,
+    "Anime cutaway interrupts right before the verdict, delays payoff"
+   ],
+   [
+    29,
+    "Verdict pops in a small box over the anime face, messy"
+   ],
+   [
+    29,
+    "Verdict screen fades in under anime image, messy"
+   ],
+   [
+    29,
+    "Verdict text tiny and sits in a big empty black frame"
+   ],
+   [
+    30,
+    "Verdict text tiny and dim on black"
+   ],
+   [
+    33,
+    "'0 Impostors remain' only fades through, never readable"
+   ],
+   [
+    33,
+    "Cuts before '0 Impostors remain' line"
+   ],
+   [
+    33,
+    "Defeat is shown, then the video wanders on past the ending"
+   ],
+   [
+    36,
+    "Anime epilogue after Defeat, unrelated to the moment"
+   ],
+   [
+    36,
+    "Random anime character after Defeat dilutes the punchline"
+   ],
+   [
+    37,
+    "'hope they get blue out' tacked on after Defeat, out of order"
+   ],
+   [
+    37,
+    "Ends on a dead chat line after Defeat, flat close"
+   ],
+   [
+    37,
+    "Ends on reused chat line after Defeat; story out of order"
+   ],
+   [
+    37,
+    "Leftover 'hope they get blue out' chat after Defeat, out of order"
+   ]
+  ],
+  "b": [
+   [
+    0,
+    "Caption and chat cut off at left edge"
+   ],
+   [
+    0,
+    "Chat screenshot cropped at the edges, names hard to read"
+   ],
+   [
+    0,
+    "Meeting screen chat cut off at left edge and tiny"
+   ],
+   [
+    0,
+    "Top POV caption cut off at the left edge"
+   ],
+   [
+    0,
+    "Top caption is cut off at both frame edges ('OV : ur the...')"
+   ],
+   [
+    1,
+    "Opening chat panel cropped, header lost"
+   ],
+   [
+    2,
+    "Black screen with only one small chat bubble, mostly empty frame"
+   ],
+   [
+    2,
+    "Chat line text tiny on a phone"
+   ],
+   [
+    4,
+    "Anime cutaway holds long, unrelated to the moment"
+   ],
+   [
+    7,
+    "Anime cutaway holds and adds nothing to the story"
+   ],
+   [
+    7,
+    "Second anime cutaway pads without adding story"
+   ],
+   [
+    10,
+    "'hope they get blue out' bar is clipped at the top"
+   ],
+   [
+    10,
+    "'hope they get blue out' bubble cut, name missing above it"
+   ],
+   [
+    10,
+    "Reaction line placed before voting, out of order"
+   ],
+   [
+    10,
+    "Zoomed chat line cropped, name cut at top"
+   ],
+   [
+    11,
+    "Several build-up lines skipped, so the nonsense escalation is thin"
+   ],
+   [
+    12,
+    "Chat lines too small on a phone, large black empty space"
+   ],
+   [
+    19,
+    "'The Judge has spoken' cut at right edge"
+   ],
+   [
+    19,
+    "Gavel frame text 'The Judge has spoken' cut off at edge"
+   ],
+   [
+    19,
+    "Judge text cut off by the right edge"
+   ],
+   [
+    21,
+    "Hammer frame cropped, 'Voting Results' and 'Judge has spoken' cut off at the edge"
+   ],
+   [
+    22,
+    "Verdict text small on empty black screen"
+   ],
+   [
+    23,
+    "Verdict text tiny and dim on black"
+   ],
+   [
+    24,
+    "Verdict text is small and dim in a wide empty black frame"
+   ],
+   [
+    29,
+    "'hope they get blue out' reappears after Defeat, out of order, with a clipped bar"
+   ],
+   [
+    29,
+    "Repeats chat line after Defeat; ending flat, clipped bubble"
+   ],
+   [
+    29,
+    "Repeats the cropped 'hope blue out' bubble after Defeat; ending is muddled"
+   ],
+   [
+    29,
+    "Video ends with stray 'hope they get blue out' chat after Defeat, out of order"
+   ]
+  ]
+ },
+ "crew": "crew",
+ "to_human": true,
+ "why": "the judges do not agree (or one changes its mind when the order changes)"
+}

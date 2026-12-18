@@ -118,6 +118,24 @@ apply_notes) or "from now on"; which jobs; param / rule / new. It goes into `lea
   in a fresh chat. Start each example in a fresh chat (`drive.py fresh`) and open the video in the right SHAPE ("short" for a
   band layout): the flagship rebuilt every video once because the test driver opened an upright one.
 
+## 6d. What round 3 taught: better hands before a stronger model (numbers in REPORT.md section 15)
+- When a job does not come down, first give the cheap agent (or code) better HANDS before a stronger model: code finds the
+  candidates (engine/find.py, tool `find`: every text on screen as numbered blocks with boxes, when each first appears), the
+  agent only chooses a number. Models are poor at pixel boxes and good at choosing. On the 36 accepted cut-outs: code's fixed slot
+  15 right, Haiku guessing boxes 3, Sonnet looking and correcting 33 ($0.015 a card), Opus looking and correcting 28 of 29 ($0.02),
+  `find` + the format's card rule 36 with no model at all ($0); Haiku or Sonnet choosing among found blocks 34.
+- When the words of the thing are known (the edit list names the line), no model is needed: `find` + a rule. A model chooses only
+  when the words are unknown ("the funniest line").
+- When taking a format apart, read the session record for what the flagship used its EYES for (looks between edits, corrections
+  of a box, "the line is cut off"): those are the jobs that need hands (`find`) or a strong model. Here: the cut-outs and the
+  camera; not the taste.
+- A hold second written by a model is often off by a second (the chat slides in, scrolls): let `find` move it to when the line is
+  readable and steady (`find.cut`).
+- Pair the whole video before trusting it: with `find`, pov_meme no longer lost (Opus preferred the crew in both orders, Sonnet
+  split); meme_short still lost until the camera too came from a rule, because its remaining faults were the aimer's crops.
+- Check what the flagship's PROJECT does, not only its video: meme_short's flagship cut-outs lie above the shot, so the shot's dim
+  does not darken them; parts of the shot are dimmed with it (engine/draw.py). Code that copies the look must copy the layering.
+
 ## 7. What it cost here (meme Shorts, 2 examples; details in WORKED.md)
 Flagship: $2.7 and $4.0 per example (first build $1.3-2.0, the rest notes in a long chat), $1.3 for the third input. Building the
 automation: take-apart $0.28, replays $1.6, runs and judges while fixing $0.45. A video by the workflow: about $0.09 (Opus edit list

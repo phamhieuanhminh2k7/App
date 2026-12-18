@@ -131,6 +131,16 @@ def aim(beats, clip, who="haiku", what="aim"):
     for b in beats["beats"]:
         if b["kind"] != "card": continue
         if who == "code": b["region"] = [330, 602, 850, 732]; continue
+        if who.endswith("-look"):                                           # a model aims with pictures and may look at its cut-out and correct it 3 times
+            from find_check import by_opus
+            box, w, _ = by_opus({"id": f"{what} {b.get('hold')}", "fmt": "pov_meme", "clip": clip, "t": float(b["hold"]), "words": b.get("text", ""), "who": b.get("who", ""), "only": False}, who[:-5]); worth += w
+            b["region"] = box; continue
+        if who == "find":                                                   # code finds the line on screen (engine/find.py): no model, no pixels guessed
+            import find as F
+            r = F.cut(clip, f"{b.get('who', '')} {b.get('text', '')}".strip(), float(b["hold"]), "card", alt=b.get("text"))
+            if r: b["region"], b["hold"], b["seen"] = r["crop"], r["hold"], r["text"]
+            else: b["region"], b["seen"] = [330, 602, 850, 732], "not found"
+            continue
         pic, (W, H) = grid(clip, float(b["hold"])); a, w = ask(f"{what} {who}", who, "You find things on screenshots precisely.", AIM + f"\n\nTHE MESSAGE: [{b.get('who', '?')}] \"{b.get('text', '')}\"", [pic]); worth += w
         try: d = parse(a); bx = d.get("box")
         except ValueError: d, bx = {}, None
@@ -187,7 +197,7 @@ CHECK = ("You check a finished POV meme Short against its edit list. You see it 
          "big enough to read on a phone, without a neighbour line cut in at the top or bottom? Also: anything empty, broken or off-screen. Answer with JSON only: "
          "{{\"faults\": [{{\"beat\": <beat number from 1>, \"at\": s, \"what\": \"...\", \"fix\": \"box too tight|box too wide|wrong line|other\"}}], \"ok\": true|false}}")
 def run(inp, clip, title, beats=None, eyes=None, media=None, who_beats="opus", level="L2"):
-    eyes = eyes or {}; rid_ = time.strftime("%m%d_%H%M%S"); out = f"runs/{rid_}"; cost = {}
+    eyes = eyes or (formats.read(FMT, "workflow.json") or {}).get("eyes") or {}; rid_ = time.strftime("%m%d_%H%M%S"); out = f"runs/{rid_}"; cost = {}
     media = media or sorted(glob.glob(os.path.join(os.path.dirname(clip), "*.wav")) + glob.glob(os.path.join(os.path.dirname(clip), "react_*.mp4")) + glob.glob(os.path.join(os.path.dirname(clip), "*.mp3")))
     media = [clip] + [m for m in media if os.path.abspath(m) != os.path.abspath(clip)]; text = open(inp, encoding="utf-8").read()
     if beats is None:
