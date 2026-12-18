@@ -10,3 +10,17 @@ formats/*/examples/
 formats/*/runs/
 formats/*/replay/*.jpg
 formats/*/tryouts/
+
+# Skills (skills/<Name>.skill, formats/<name>/): what a skill needs to keep working is in git (skill.json, file.json, format.json, learned.json, queue.json, reader/, create_report.md).
+# Working state of a creation, and the snapshots of old versions (the file keeps its own history list), are not; nor are the test outputs of the skills made so far (they name the owner's in-game player).
+formats/*/create.json
+formats/*/create/
+formats/*/versions/skill_v*.json
+formats/pov_yasb/judge/
+formats/pov_yasb/replay/
+formats/text_explainer/judge/
+formats/text_explainer/replay/
+formats/yasb_learning/judge/
+formats/yasb_learning/replay/
+formats/calm_story_rules/judge/
+formats/calm_story_rules/replay/

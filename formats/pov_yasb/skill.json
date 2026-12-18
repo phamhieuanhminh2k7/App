@@ -6,7 +6,7 @@
  "about": "A 25-45 s upright Short built from one meeting of the owner's Among Us game: the game sits in a band on black under a white POV bubble, and each chat line becomes a full-width card with a hit and a punch, cut against reaction clips. It ends on the vote results with a red arrow, the ejection typed out letter by letter, the Victory screen and one last chat card as the punchline on a vine boom.",
  "state": "ready",
  "note": "Ready. A new video costs about $0.199 (the flagship: $2.63). The first 3 videos go to you to check.",
- "version": 6,
+ "version": 10,
  "made": "2026-12-18 20:31",
  "video": {
   "shape": "short"
@@ -1431,6 +1431,30 @@
    "when": "2026-12-18 21:06",
    "what": "the owner's player name taken out of the file (private)",
    "cost": 0.0
+  },
+  {
+   "version": 7,
+   "when": "2026-12-18 21:09",
+   "what": "the list of material it needs was worked out from its style",
+   "cost": 0.0
+  },
+  {
+   "version": 8,
+   "when": "2026-12-18 21:42",
+   "what": "the list of material it needs was worked out from its style",
+   "cost": 0.0007
+  },
+  {
+   "version": 9,
+   "when": "2026-12-18 21:42",
+   "what": "the list of material it needs was worked out from its style",
+   "cost": 0.0007
+  },
+  {
+   "version": 10,
+   "when": "2026-12-18 21:51",
+   "what": "the list of material it needs was worked out from its style",
+   "cost": 0.0007
   }
  ],
  "open_questions": [
@@ -1441,7 +1465,7 @@
   "Is 25-45 s the target for every video, while the channel's own Shorts run 70-95 s with several kills and meetings?",
   "Are shock, cold, laugh, think and smirk the whole reaction set, and should a new reaction always get a deep hit when it has no sound of its own?"
  ],
- "saved": "2026-12-18 21:06",
+ "saved": "2026-12-18 21:51",
  "stage": "build",
  "next": {
   "words": "Look at the pair waiting for you (the judges did not agree): which video is better? 2 waiting.",
@@ -1459,11 +1483,68 @@
   "style": true,
   "videos_made": 2
  },
- "material": [],
+ "material": [
+  {
+   "id": "meme",
+   "key": "meme",
+   "what": "Meme and reaction pictures that answer each line",
+   "why": "the style answers every chat card with a meme or reaction picture",
+   "have": false,
+   "used_instead": "your own reaction clips, when you give them",
+   "path": null
+  },
+  {
+   "id": "voice",
+   "key": "voice",
+   "what": "Voices that read each chat card aloud",
+   "why": "the style has every chat card read by a voice",
+   "have": false,
+   "used_instead": "no voice: a hit on each card instead (a voice from a paid service only with your yes)",
+   "path": null
+  },
+  {
+   "id": "watermark",
+   "key": "watermark",
+   "what": "The channel's own watermark (a small picture in the corner)",
+   "why": "the style carries a small watermark all through the video",
+   "have": false,
+   "used_instead": "none: it would be another channel's brand",
+   "path": null
+  },
+  {
+   "id": "sounds",
+   "key": "sounds",
+   "what": "Sound hits (a boom or thud on each new card)",
+   "why": "the style puts a loud hit on almost every new card",
+   "have": true,
+   "used_instead": "the hits the examples already used",
+   "path": null,
+   "there_in": "the examples"
+  },
+  {
+   "id": "m5",
+   "key": "m5",
+   "what": "A typewriter click sound, one short click per letter, for the ejection text typed out letter by letter",
+   "why": "You need it to play under the letter-by-letter ejection text. Without it, that beat is silent, and the typing loses its rhythm.",
+   "have": false,
+   "used_instead": "Use the sound hit (boom or thud) once on the whole ejection text, instead of a click on each letter.",
+   "path": null
+  },
+  {
+   "id": "m6",
+   "key": "m6",
+   "what": "A background music track, or a small music library, for the calm gameplay parts and the short silences",
+   "why": "You need it to set the mood during the calm stretches, which the style relies on to let you follow the plan and to build tension before the hits.",
+   "have": false,
+   "used_instead": "Use plain game audio with no music, and keep the short silences as true silence.",
+   "path": null
+  }
+ ],
  "inputs": [
   {
    "id": "clip",
    "type": "recording",
+   "kind": "video",
    "what": "the screen recording of one meeting of the owner's game (1920x1080), from the call of the meeting to the end screen and lobby chat",
    "required": true,
    "pattern": "*.mp4"
@@ -1471,12 +1552,14 @@
   {
    "id": "analysis",
    "type": "text",
+   "kind": "text",
    "what": "the 1 FPS analysis (state file) of that recording, if there is one",
    "required": false
   },
   {
    "id": "reactions",
    "type": "files",
+   "kind": "video",
    "what": "short reaction clips; the part after react_ names the reaction (shock, cold, laugh, think, smirk)",
    "required": false,
    "pattern": "react_*.mp4"
@@ -1487,5 +1570,7 @@
    "what": "which stretch of the recording (from, to); empty = all of it",
    "required": false
   }
- ]
+ ],
+ "material_cost": 0.0007,
+ "material_by_model": true
 }

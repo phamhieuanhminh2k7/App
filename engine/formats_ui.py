@@ -73,15 +73,19 @@ def money(fmt, F, wf, R):
     mine = [r["worth"] for r in R if wf and r.get("workflow") == wf.get("version") and r.get("state") == "done" and r.get("worth") is not None]
     est = round(sum(j.get("price") or 0 for j in wf["jobs"]), 3) if wf else None
     return {"flagship": round(sum(fl) / len(fl), 2) if fl else None, "now": round(sum(mine) / len(mine), 3) if mine else est, "measured": bool(mine)}
-def stage(F, wf, R, waiting, reading):
+def ex_of(fmt, F=None):
+    """the examples of a format: those listed in format.json, else (a skill made by the creator) the folders in examples/"""
+    F = F if F is not None else formats.read(fmt, "format.json") or {}
+    return F.get("examples") or formats.examples(fmt)
+def stage(F, wf, R, waiting, reading, fmt=None):
     if reading: return "learning", "Learning from videos", "The crew is watching the videos."
-    if not wf: n = len(F.get("examples", [])); return "flagship", "The first ones are made with the flagship", f"{n} of 2 example videos so far." if n < 2 else "The examples are there: next the jobs are taken apart and tested."
+    if not wf: n = len(ex_of(fmt, F) if fmt else F.get("examples", [])); return "flagship", "The first ones are made with the flagship", f"{n} of 2 example videos so far." if n < 2 else "The examples are there: next the jobs are taken apart and tested."
     mine = [r for r in R if r.get("workflow") == wf.get("version")]; passed = [r for r in mine if str((r.get("judged") or {}).get("decision", "")).startswith("pass")]
     if waiting or len(passed) < 3: return "trial", "On trial", (f"{len(waiting)} thing{'s wait' if len(waiting) != 1 else ' waits'} for you. " if waiting else "") + f"{len(passed)} of the first 3 videos of version {wf.get('version')} passed the judges."
     return "auto", "Automated", f"Version {wf.get('version')} makes these videos by itself; the judges pass them."
 def card(fmt, reading=()):
-    F = formats.read(fmt, "format.json") or {}; wf = formats.read(fmt, "workflow.json"); R = runs(fmt); W = queue(fmt, True); k, s, more = stage(F, wf, R, W, fmt in reading)
-    return {"name": fmt, "channel": F.get("channel", ""), "about": F.get("about", ""), "created": F.get("created", ""), "stage": k, "stands": s, "more": more, "examples": len(F.get("examples", [])),
+    F = formats.read(fmt, "format.json") or {}; wf = formats.read(fmt, "workflow.json"); R = runs(fmt); W = queue(fmt, True); k, s, more = stage(F, wf, R, W, fmt in reading, fmt)
+    return {"name": fmt, "channel": F.get("channel", ""), "about": F.get("about", ""), "created": F.get("created", ""), "stage": k, "stands": s, "more": more, "examples": len(ex_of(fmt, F)),
             "runs": len(R), "waiting": len(W), "price": money(fmt, F, wf, R), "version": wf.get("version") if wf else None, "read": bool(F.get("reader_style"))}
 ROUGH = re.compile(r"rough|cannot|can.t|not match|gaps|limits of the tools", re.I)
 def style_md(t):
@@ -96,7 +100,7 @@ def detail(fmt, reading=()):
     find = [x for x in rs.get("findings", []) if isinstance(x, dict)]; sure = lambda x: x.get("sure") is True or str(x.get("sure", "")).lower().startswith("sure")
     T = getattr(formats, "tryouts", None); T = T(fmt) if T else (formats.read(fmt, "tryouts.json") or {}).get("tryouts", [])
     ex = []
-    for e in F.get("examples", []):
+    for e in ex_of(fmt, F):
         n = formats.read(fmt, f"examples/{e}/notes.json") or {}; c = formats.read(fmt, f"examples/{e}/cost.json") or {}; w = formats.read(fmt, f"examples/{e}/where.json") or {}; i = formats.read(fmt, f"examples/{e}/input.md") or ""
         p = formats.read(fmt, f"examples/{e}/project.json") or {}
         ex.append({"n": e, "title": p.get("title") or f"Example {e}", "brief": ((n.get("brief") or {}).get("text") or i)[:600], "notes": [x.get("text", "")[:300] for x in n.get("notes", [])], "cost": c.get("flagship"), "seconds": c.get("seconds"), "project": w.get("project"), "length": p.get("end"), "video": first_video(fmt, f"examples/{e}")})

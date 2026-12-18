@@ -1,0 +1,162 @@
+{
+ "items": [
+  {
+   "id": "q1",
+   "kind": "taste",
+   "question": "The channel's finished videos carry a small YASB watermark bottom-right, but neither accepted example has one: should every video get it, and from which file?",
+   "videos": [],
+   "moments": [],
+   "why": "the examples could not settle it",
+   "made": "2026-12-18 20:36",
+   "choices": [
+    "yes",
+    "no"
+   ],
+   "scope_question": true,
+   "format": "pov_yasb",
+   "ref": "create",
+   "answer": null
+  },
+  {
+   "id": "q2",
+   "kind": "taste",
+   "question": "When the impostors win, should the ending be the red Defeat screen with the same dissolve, and which sound, if any, goes on it?",
+   "videos": [],
+   "moments": [],
+   "why": "the examples could not settle it",
+   "made": "2026-12-18 20:36",
+   "choices": [
+    "yes",
+    "no"
+   ],
+   "scope_question": true,
+   "format": "pov_yasb",
+   "ref": "create",
+   "answer": null
+  },
+  {
+   "id": "q3",
+   "kind": "taste",
+   "question": "The opening zoom settled at 1.15 to 1.25 in one example and 1.1 to 1.15 in the other: is one of them the house look, or does it depend on gameplay against a meeting screen?",
+   "videos": [],
+   "moments": [],
+   "why": "the examples could not settle it",
+   "made": "2026-12-18 20:36",
+   "choices": [
+    "yes",
+    "no"
+   ],
+   "scope_question": true,
+   "format": "pov_yasb",
+   "ref": "create",
+   "answer": null
+  },
+  {
+   "id": "q4",
+   "kind": "taste",
+   "question": "The ejection text was timed and placed differently in the two examples (start 0.9 s against 2.4 s, rows 575/665 against 568/632): should it always follow the game's own typing, or is one fixed timing preferred?",
+   "videos": [],
+   "moments": [],
+   "why": "the examples could not settle it",
+   "made": "2026-12-18 20:36",
+   "choices": [
+    "yes",
+    "no"
+   ],
+   "scope_question": true,
+   "format": "pov_yasb",
+   "ref": "create",
+   "answer": null
+  },
+  {
+   "id": "q5",
+   "kind": "taste",
+   "question": "Is 25-45 s the target for every video, while the channel's own Shorts run 70-95 s with several kills and meetings?",
+   "videos": [],
+   "moments": [],
+   "why": "the examples could not settle it",
+   "made": "2026-12-18 20:36",
+   "choices": [
+    "yes",
+    "no"
+   ],
+   "scope_question": true,
+   "format": "pov_yasb",
+   "ref": "create",
+   "answer": null
+  },
+  {
+   "id": "q6",
+   "kind": "taste",
+   "question": "Are shock, cold, laugh, think and smirk the whole reaction set, and should a new reaction always get a deep hit when it has no sound of its own?",
+   "videos": [],
+   "moments": [],
+   "why": "the examples could not settle it",
+   "made": "2026-12-18 20:36",
+   "choices": [
+    "yes",
+    "no"
+   ],
+   "scope_question": true,
+   "format": "pov_yasb",
+   "ref": "create",
+   "answer": null
+  },
+  {
+   "id": "q7",
+   "kind": "compare",
+   "question": "Which of the two is better?",
+   "videos": [
+    {
+     "label": "A",
+     "path": "cache/formats-test/pov/r1_flagship.mp4"
+    },
+    {
+     "label": "B",
+     "path": "D:/Claude/App/formats/pov_yasb/runs/1218_205312/video.mp4"
+    }
+   ],
+   "moments": [],
+   "why": "the judges do not agree (or one changes its mind when the order changes)",
+   "made": "2026-12-18 20:54",
+   "choices": [
+    "A",
+    "B",
+    "same"
+   ],
+   "scope_question": false,
+   "format": "pov_yasb",
+   "ref": "judge/s1218_205312",
+   "answer": null,
+   "crew": "B"
+  },
+  {
+   "id": "q8",
+   "kind": "compare",
+   "question": "Which of the two is better?",
+   "videos": [
+    {
+     "label": "A",
+     "path": "cache/formats-test/pov/r2_flagship.mp4"
+    },
+    {
+     "label": "B",
+     "path": "D:/Claude/App/formats/pov_yasb/runs/1218_205529/video.mp4"
+    }
+   ],
+   "moments": [],
+   "why": "the judges do not agree (or one changes its mind when the order changes)",
+   "made": "2026-12-18 20:57",
+   "choices": [
+    "A",
+    "B",
+    "same"
+   ],
+   "scope_question": false,
+   "format": "pov_yasb",
+   "ref": "judge/s1218_205529",
+   "answer": null,
+   "crew": "B"
+  }
+ ]
+}

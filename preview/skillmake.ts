@@ -4,7 +4,7 @@ import { make } from "./menu.js";
 type Post = (what: string, body: object) => Promise<any | null>;
 type Step = { id: string; title: string; state: "waiting" | "working" | "done" | "failed" | "skipped" | "stopped"; cost: number | null; note: string };
 export type Create = { name: string; state: "waiting" | "working" | "done" | "failed" | "stopped"; steps: Step[]; estimate?: { low: number; high: number; why: string }; file: string | null; spent: number; kind?: string | null };
-type Plan = { steps: { id?: string; title: string; cost?: number | null }[]; estimate: { low: number; high: number; why: string }; payback?: string };
+type Plan = { steps: { id?: string; title: string; cost?: number | null; low?: number | null }[]; estimate: { low: number; high: number; why: string }; payback?: string };
 type Made = { name: string; title: string; folder: string; example_of: string[] };
 type Ctx = { post: Post; note: (t: string) => void; back: () => void; open: (name: string) => void; skillOf: (name: string) => { waiting: number; file: string | null } | null; reload: () => Promise<void> };
 
@@ -85,7 +85,7 @@ function paintPlan() {
   if (!ready()) { s.append(make("p", "fhint", "Give it a name and something to learn from, and the plan appears here.")); return; }
   if (S.planWhy) { s.append(make("p", "fsaid", S.planWhy)); return; }
   if (!S.plan) { s.append(make("p", "fhint", "Working out the plan...")); return; }
-  const ul = make("ol", "smk-plan"); for (const x of S.plan.steps) { const li = make("li", "", x.title); if (x.cost !== undefined && x.cost !== null) li.append(make("small", "", x.cost ? ` about ${usd(x.cost)}` : " free")); ul.append(li); }
+  const ul = make("ol", "smk-plan"); for (const x of S.plan.steps) { const li = make("li", "", x.title); if (x.cost !== undefined && x.cost !== null) li.append(make("small", "", !x.cost ? " free" : x.low ? ` ${usd(x.low)} to ${usd(x.cost)}` : ` free, or up to ${usd(x.cost)}`)); ul.append(li); }
   const e = S.plan.estimate, cost = make("p", "fsaid", e.high <= 0 ? "It costs nothing." : `It costs about ${usd(e.low)} to ${usd(e.high)}.`); if (e.why) cost.append(" ", e.why);
   const pay = S.plan.payback ? make("p", "fpay", S.plan.payback) : null;
   const go = btn(e.high <= 0 ? "Start" : `Start (about ${usd(e.low)} to ${usd(e.high)})`, "main", () => void start()); (go as HTMLButtonElement).disabled = locked();

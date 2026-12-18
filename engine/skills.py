@@ -145,7 +145,7 @@ def inputs(d):
     for n in d.get("needs") or []:
         if n.get("material"): continue
         t = "files" if n.get("many") else KINDS_IN.get(n.get("kind"), "file")
-        out.append({"id": n["id"], "type": t, "what": n.get("what", ""), "required": n.get("required", True), **({"pattern": n["pattern"]} if n.get("pattern") else {})})
+        out.append({"id": n["id"], "type": t, "kind": n.get("kind"), "what": n.get("what", ""), "required": n.get("required", True), **({"pattern": n["pattern"]} if n.get("pattern") else {})})
     if not any(x["type"] == "text" for x in out): out.append({"id": "text", "type": "text", "what": "what happens in it, or the idea or script", "required": True})
     if any(x["type"] == "recording" for x in out): out.append({"id": "stretch", "type": "seconds", "what": "which stretch of the recording (from, to); empty = all of it", "required": False})
     return out
@@ -155,6 +155,46 @@ def give(name, id, path):
     it = next((m for m in M if m.get("id") == id), None)
     if not it: it = {"id": id, "what": id, "why": ""}; M.append(it)
     it.update(path=os.path.abspath(path).replace("\\", "/"), have=os.path.exists(path), given=now()); _put(name, d, f"material given: {id}"); return it
+MATERIAL_KINDS = [  # what a style may name that a new video cannot make by itself: (key, words that name it in the style, what, why, instead, words of a file name that is already there)
+    ("meme", r"\bmemes?\b|reaction pictures?", "Meme and reaction pictures that answer each line", "the style answers every chat card with a meme or reaction picture", "your own reaction clips, when you give them", r"meme|reaction_pic"),
+    ("voice", r"voiced|voices?\b|read aloud|reads? (each|the) (chat|card)", "Voices that read each chat card aloud", "the style has every chat card read by a voice", "no voice: a hit on each card instead (a voice from a paid service only with your yes)", r"voice|vo_"),
+    ("watermark", r"watermark", "The channel's own watermark (a small picture in the corner)", "the style carries a small watermark all through the video", "none: it would be another channel's brand", r"watermark|logo"),
+    ("sounds", r"sound effects?|loud hit|\bhits?\b on|booms?\b|thuds?\b", "Sound hits (a boom or thud on each new card)", "the style puts a loud hit on almost every new card", "the hits the examples already used", r"hit_|boom|thud")]
+MATERIAL_ASK = ("A skill makes one kind of video. Write for the owner and call him \"you\" (never \"the owner\"). Below: its style and what a video of it asks the owner for each time. Name up to 2 MORE things (only files the owner would have to bring: not what the app draws itself, such as caption bubbles, arrows, shapes or text) the style needs that the owner must provide once for all videos "
+                "(pictures, sounds, voices, a logo, a font, a music library) and that are not in the lists below. Plain words, no jargon. JSON only: {\"add\": [{\"what\": \"...\", \"why\": \"...\", \"instead\": \"what is used when it is missing\"}]} or {\"add\": []}.")
+def fill_material(name, d=None, ask_model=True):
+    """what the style needs that the examples do not have: by code from the style's words and the old material_missing, then ONE small model call for what code cannot see;
+    things the owner gave (path) stay; -> d (not saved)"""
+    d = d if d is not None else show(name); sty = d.get("style") or {}
+    text = " ".join([sty.get("summary", ""), d.get("about", "")] + [f.get("finding", "") + " " + f.get("why", "") for f in sty.get("findings", [])] + [str(q) for q in d.get("open_questions") or []]).lower()
+    media = []
+    for x in d.get("examples") or []:
+        try: media += [os.path.basename(m).lower() for m in media_of(name, x.get("name"))]
+        except Exception: pass
+    old = {m.get("key") or m.get("id"): m for m in d.get("material") or [] if m.get("path") or m.get("have")}
+    out = []
+    for key, rx, what, why, instead, there in MATERIAL_KINDS:
+        if not re.search(rx, text): continue
+        m = old.get(key) or {"id": key, "key": key, "what": what, "why": why, "have": False, "used_instead": instead, "path": None}
+        if not m.get("have") and any(re.search(there, f) for f in media): m.update(have=True, there_in="the examples")
+        out.append(m)
+    for k, mm in enumerate(d.get("material_missing") or []):                          # the older shape of the same idea
+        w_ = str(mm.get("what", "")).lower()
+        if not any(re.search(r, w_) for _, r, *_ in MATERIAL_KINDS) and not re.search(r"style (rules|list|description)", w_):
+            out.append({"id": f"m{k + 1}", "key": f"m{k + 1}", "what": mm.get("what", ""), "why": mm.get("why") or "the style uses it", "have": False, "used_instead": mm.get("used_instead", ""), "path": None})
+    if ask_model and text.strip():
+        have = "; ".join(m["what"] for m in out) or "(none)"; asks = "; ".join(x.get("what", "") for x in d.get("needs") or []) or "(none)"
+        a, w = ask(f"skill {name}: material", "haiku", "You answer with JSON only.", f"{MATERIAL_ASK}\n\nSTYLE\n{text[:2500]}\n\nASKED OF THE OWNER FOR EACH VIDEO\n{asks[:900]}\n\nALREADY IN THE LIST\n{have}", effort="low")
+        d["material_cost"] = round(w, 4); d["material_by_model"] = not a.startswith("(failed")
+        try:
+            for x in (json_in(a).get("add") or [])[:3]:
+                wt = str(x.get("what") or "").strip()
+                if wt and not any(wt.lower()[:20] == m["what"].lower()[:20] for m in out): out.append({"id": f"m{len(out) + 1}", "key": f"m{len(out) + 1}", "what": wt, "why": str(x.get("why") or "the style uses it"), "have": False, "used_instead": str(x.get("instead") or ""), "path": None})
+        except ValueError: pass
+    d["material"] = out; return d
+def refresh_material(name, ask_model=True):
+    """brings the material list of a skill up to date (one small model call, cents) and re-saves the file"""
+    d = fill_material(name, show(name), ask_model); return _put(name, d, "the list of material it needs was worked out from its style", d.get("material_cost", 0.0)).get("material")
 def material_files(d):
     out = []
     for m in d.get("material") or []:
@@ -525,8 +565,8 @@ def diff(A, B, n=40):
     return "\n".join(L[:n])[:7000]
 
 # ---------- create: the state a page sees (create.json) ----------
-STEPS = [("gather", "Reading the examples, the style and your words"), ("take_apart", "Taking the examples apart into jobs and pieces"),
-         ("test", "Testing the pieces on the examples (free)"), ("who", "Finding the cheapest model for each job"), ("save", "Saving the skill file")]
+STEPS = [("gather", "Reading the examples, the style and your words"), ("take_apart", "Taking the examples apart into the parts a video is made of"),
+         ("test", "Rebuilding the examples from those parts to check them"), ("who", "Finding the cheapest model that does each job well enough"), ("save", "Saving the skill file")]
 def status(name): return formats.read(name, "create.json") if os.path.isdir(formats.home(name)) else None
 def stop(name):
     st = status(name)
@@ -540,10 +580,10 @@ def estimate(videos, examples, words):
     """the plan: the steps, what each may cost, and why"""
     k = kind_of(videos, examples, words); new_videos = [v for v in videos if not _style_folder(v)]
     cost = {"gather": (0.0, 0.0), "take_apart": (0.0, 0.0), "test": (0.0, 0.0), "who": (0.0, 0.0), "save": (0.0, 0.0)}; why = []
-    if new_videos: cost["gather"] = (0.4 * len(new_videos), 1.0 * len(new_videos)); why.append(f"{len(new_videos)} finished video(s) read by the reader crew")
+    if new_videos: cost["gather"] = (0.4 * len(new_videos), 1.0 * len(new_videos)); why.append(f"{len(new_videos)} finished video{'s' if len(new_videos) != 1 else ''} watched by helper models")
     if k == "full":
         cost["take_apart"] = (0.5, 1.6); cost["test"] = (0.0, 1.6); cost["who"] = (0.1, 0.5)
-        why.append(f"Opus takes {len(examples)} example(s) apart once; code tests the pieces for free and sends what differs back to Opus at most twice; the edit list is written again by cheaper models on the examples")
+        why.append(f"Opus takes {len(examples)} example{'s' if len(examples) != 1 else ''} apart once; code then checks for free that the parts rebuild them, and only what does not match goes back to Opus (at most twice); cheaper models then write the examples again to find the cheapest one that is good enough")
     elif k == "learning": cost["take_apart"] = (0.15, 0.5); why.append("a temporary skill from the style: Opus writes a first guess of the jobs and the instruction the flagship follows")
     elif k == "rules": why.append("your words become rules marked sure, by code: nothing to pay")
     full = k == "full"; fl = 2.2; sk = 0.1 if full else fl                     # one video: the flagship in a fresh chat (measured $1.3-2.4), the skill's (measured $0.07-0.11)
@@ -582,9 +622,10 @@ def run(name, input, go=False):  # noqa: A002
     d = show(name); cmd = [sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(TOOLS, "skill_run.py"), name, "--text", input.get("text", ""), "--title", input.get("title") or d.get("title", name)]
     for f in input.get("files") or []: cmd += ["--file", f]
     w = (d.get("measured") or {}).get("now", {}).get("price")
-    plan = {"steps": [{"id": "write", "title": f"The edit list ({(d.get('writer') or {}).get('who', 'opus')})"}, {"id": "find", "title": "Finding things on screen (code)"},
-                      {"id": "build", "title": "Building the video (code through the crew)"}, {"id": "check", "title": "Checking (code)"}],
-            "estimate": {"low": round((w or 0.05) * 0.6, 2), "high": round((w or 0.2) * 2, 2), "why": "the price of the last videos of this skill" if w else "a first guess"}}
+    lo, hi = round((w or 0.05) * 0.6, 2), round((w or 0.2) * 2, 2); who_ = str((d.get("writer") or {}).get("who", "opus")).capitalize()
+    plan = {"steps": [{"id": "write", "title": f"{who_} writes the list of moments of the video", "low": lo, "cost": hi}, {"id": "find", "title": "Finding things on screen", "low": 0, "cost": 0},
+                      {"id": "build", "title": "Building the video", "low": 0, "cost": 0}, {"id": "check", "title": "Checking the video", "low": 0, "cost": 0}],
+            "estimate": {"low": lo, "high": hi, "why": "the price of the last videos of this skill; finding, building and checking are done by code and are free" if w else "a first guess; finding, building and checking are done by code and are free"}}
     if d.get("state") in ("learning", "rules"): plan["note"] = "This skill is still learning: the chat's Claude makes this video by its style and rules."
     if not go: return {"plan": plan, "command": cmd}
     cmd.append("--go"); os.makedirs(formats.home(name, "runs"), exist_ok=True)

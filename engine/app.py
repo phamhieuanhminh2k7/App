@@ -475,6 +475,9 @@ class App:
         try:
             if what == "pick_videos": return {"files": [f.replace("\\", "/") for f in self.pick("files") if f.lower().rsplit(".", 1)[-1] in KINDS["video"]]}
             if what == "pick_files": return {"files": [f.replace("\\", "/") for f in self.pick("files")]}
+            if what == "pick_folder":                                                  # an input of many files is given by choosing the folder that holds them
+                for d in self.pick("pile")[:1]: return {"folder": d.replace("\\", "/"), "files": SU.files_in(d, a.get("kind"), a.get("pattern"))}
+                return {"files": []}
             if what == "give": return {"ok": True, "needs": SU.give(name, str(a.get("id")), a.get("files") or [])}
             if what == "inputs": return {"ok": True, "inputs": SU.inputs(name), "title": SU.pretty(name)}
             if what == "run_plan": pl = SU.run_plan(name, a.get("input") or {}); return {"ok": True, **pl, "words": self.money_words(pl)}
@@ -658,7 +661,7 @@ class Answer(BaseHTTPRequestHandler):
             elif part == ["formats"]: self.give(a.formats_list())
             elif part == ["skills"]: self.give(a.formats_list())
             elif part == ["skillmake"]: self.give({"projects": a.skill_projects(), "work": bool(a.work), "create": SU.say(SU.progress(q.get("name", [""])[0])) if q.get("name") else None, "open": bool(a.show)})
-            elif part == ["format"]: n = q.get("name", [""])[0]; d = FU.detail(n, a.reading()); self.give({**d, **SU.extra(n), "jobs": [{**j, "proven": SU.extra(n)["proven"].get(j["id"])} for j in d["jobs"]]})
+            elif part == ["format"]: n = q.get("name", [""])[0]; d = FU.detail(n, a.reading()); self.give({**d, **SU.extra(n), "jobs": SU.jobs(n, d["jobs"]), "versions": SU.versions(n, d["versions"]), "current": (SU.show(n).get("version") if SU.show(n).get("history") else d["current"])})
             elif part == ["formatfile"]: self.stream(q.get("path", [""])[0])
             elif not s: self.give(b"", "text/plain", code=404)
             elif part == ["steps"]: self.give(a.steps())

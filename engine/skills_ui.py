@@ -29,15 +29,23 @@ def files():
 def listed():
     try: return {slug(x.get("name")): x for x in (SK.list() if has("list") else []) if isinstance(x, dict)}
     except Exception as e: print("skills.list:", repr(e), flush=True); return {}
+def words_of(k, c):
+    """a skill file says where it stands by its own path (not by the older formats): {stage, stands, more, examples} or {}"""
+    if not k.get("stage"): return {}
+    st, stands = {"learn": ("learning", "Learning"), "first videos": ("flagship", "The first ones are made with the flagship"), "build": ("trial", "Built, not proven yet" if k.get("state") == "ready" else "To be built"),
+                  "trial": ("trial", "On trial"), "automated": ("auto", "Automated")}.get(k["stage"], (c.get("stage"), c.get("stands")))
+    r = {"stage": st, "stands": stands, "more": FU.plain(((k.get("next") or {}).get("words")) or ""), "examples": ((k.get("counts") or {}).get("examples") or [c.get("examples", 0)])[0]}
+    if k.get("state") == "creating": r.update(stands="Being created", stage="learning")
+    elif k.get("state") == "failed": r.update(stands="The creation did not work out", stage="learning")
+    elif k.get("state") == "rules": r.update(stands="Rules only")
+    if k.get("note") and k.get("state") in ("creating", "failed", "rules", "learning"): r["more"] = FU.plain(k["note"])
+    return r
 def _cards(reading=()):
     F = files(); L = listed(); out = []
     for n in FU.names():
         c = FU.card(n, reading); c["file"] = F.get(n); k = L.get(n) or {}
         if k.get("title"): c["title"] = k["title"]
-        if k.get("state") == "creating": c["stands"], c["stage"] = "Being created", "learning"
-        elif k.get("state") == "failed": c["stands"], c["stage"] = "The creation did not work out", "learning"
-        elif k.get("state") == "rules": c["stands"] = "Rules only"
-        if k.get("note") and k.get("state") in ("creating", "failed", "rules", "learning"): c["more"] = FU.plain(k["note"])
+        c.update(words_of(k, c))
         pr = k.get("price") or {}
         if c["price"]["flagship"] is None and pr.get("flagship") is not None: c["price"]["flagship"] = pr["flagship"]
         if c["price"]["now"] is None and pr.get("now") is not None: c["price"]["now"] = pr["now"]
@@ -143,7 +151,7 @@ def plan(a):
     if has("estimate"):
         for v in vids:
             if not os.path.isfile(v) and not os.path.isdir(v): raise ValueError(f"this video is not there: {v}")
-        r = SK.estimate(vids, ex, words); steps = [{**x, "cost": (x.get("may_cost") or [0, 0])[1]} for x in r["steps"] if x.get("state") != "skipped"]
+        r = SK.estimate(vids, ex, words); steps = [{**x, "cost": (x.get("may_cost") or [0, 0])[1], "low": (x.get("may_cost") or [0, 0])[0]} for x in r["steps"] if x.get("state") != "skipped"]
         return {"steps": steps, "estimate": r["estimate"], "kind": r.get("kind")}
     est = FU.estimate(vids) if vids else {"low": 0.0, "high": 0.0, "minutes": 0, "videos": 0}                      # stand-in
     steps = ([{"id": "gather", "title": "Watch the finished videos and write down how they are made", "cost": est["high"]}] if vids else []) + \
@@ -228,17 +236,21 @@ def path(name):
          ("auto", "Automated", auto, "Makes videos by itself" if auto else "Not yet")]
     now = next((k for k, _, ok, _ in S[1:] if not ok), "auto")
     if not learnt and ex == 0 and not built and d.get("state") != "rules": now = "learn"
-    nxt = {"learn": ("Learn from finished videos...", "learn", "Choose finished videos; the crew watches them and writes down how they are made."),
+    NXT = {"learn": ("Learn from finished videos...", "learn", "Choose finished videos; the crew watches them and writes down how they are made."),
            "first": ("Make a first video with this skill", "video", "The flagship makes it with your notes, in a fresh chat. Keep it as an example when it is good."),
            "build": ("Ask Claude to build it", "ask", "Claude takes the first videos apart and tells you the cost before anything is paid."),
            "trial": ("Make a video with this skill", "video", "Watch it: your notes teach the skill."),
-           "auto": ("Make a video with this skill", "video", "")}[now]
+           "auto": ("Make a video with this skill", "video", "")}
+    nxt = NXT[now]
     if has("path"):                                                              # the other side says it too: its words and counts win
         try:
             r = SK.path(n); k = {"learn": "learn", "first videos": "first", "build": "build", "trial": "trial", "automated": "auto"}.get(r.get("stage"), now); now = k
             order = [x[0] for x in S]; cnt = r.get("counts") or {}
             S = [(a, b, order.index(a) < order.index(k) or (a == "learn" and learnt), (f"{cnt['examples'][0]} of {cnt['examples'][1]} first videos made" if a == "first" and cnt.get("examples") else f"{cnt['trial'][0]} of {cnt['trial'][1]} trial videos passed" if a == "trial" and cnt.get("trial") and built else w)) for a, b, ok, w in S]
+            S = [(a, b, ok, "Built, not proven on a whole video yet" if a == "build" and k == "build" and built else w) for a, b, ok, w in S]
+            nxt = NXT[now]
             if (r.get("next") or {}).get("words"): nxt = (nxt[0], nxt[1], r["next"]["words"])
+            if "pair waiting" in ((r.get("next") or {}).get("words") or ""): nxt = ("Look at the pair waiting for you", "waiting", r["next"]["words"])
         except Exception as e: print("skills.path:", repr(e), flush=True)
     return {"now": now, "steps": [{"id": k, "title": t, "state": "done" if ok else "now" if k == now else "later", "count": w} for k, t, ok, w in S], "next": {"label": nxt[0], "do": nxt[1], "why": nxt[2], "text": f"Build the skill {pretty(n)}. Tell me the cost first."}}
 def cards(reading=()):
@@ -251,8 +263,9 @@ def cards(reading=()):
 def needs(name):
     n = slug(name); d = show(n); given = formats.read(n, "given.json", {}) or {}; out = []
     for m in d.get("material") or []:
-        f = [x for x in [m.get("path")] if x] + [str(x) for x in (m.get("given") or []) if isinstance(x, str)]
-        out.append({"id": m.get("id"), "what": m.get("what", ""), "why": m.get("why", ""), "kind": "file", "required": True, "many": False, "files": f, "there": bool(m.get("have"))})
+        f = [x for x in [m.get("path")] if x]
+        out.append({"id": m.get("id"), "what": m.get("what", ""), "why": m.get("why", ""), "kind": "file", "required": True, "many": (m.get("key") or m.get("id")) in ("meme", "voice", "sounds"), "files": f, "there": bool(m.get("have")),
+                    "instead": m.get("used_instead", ""), "where": m.get("there_in", "")})
     if out: return out
     for x in d.get("needs") or []:
         files = [f for f in (given.get(x.get("id")) or x.get("files") or [])]
@@ -267,16 +280,35 @@ def give(name, nid, paths):
     else:                                                                        # stand-in: the choice is kept beside the skill
         g = formats.read(n, "given.json", {}) or {}; g[nid] = sorted(set(g.get(nid, []) + paths)); formats.write(n, "given.json", g)
     diary.note("skill", event="given", skill=n, what=nid, files=len(paths)); return needs(n)
+def jobs(name, old):
+    """who does what, from the skill file when it has jobs (else the older workflow's): the fields the table reads; proven = on a whole video"""
+    d = show(slug(name)); J = d.get("jobs") or []
+    if not J: return [{**j, "proven": None} for j in old]
+    fl = ((d.get("measured") or {}).get("flagship") or {}).get("price")
+    return [{"id": j.get("id"), "what": j.get("what", ""), "who": j.get("who"), "level": None, "price": j.get("price"), "before": fl if j.get("id") in ("beats", "edit_list", "write") else None, "before_who": "opus" if fl and j.get("id") in ("beats", "edit_list", "write") else None,
+             "score": j.get("score"), "best": None, "verdict": j.get("verdict") or ("done by code: free" if j.get("who") in ("code", "find") else ""), "runs": None, "proven": str(j.get("proven") or "").lower().startswith("whole")} for j in J]
+def versions(name, old):
+    """the versions of a skill: its history (what changed, when, what it cost); the older workflow's list when it has no file"""
+    d = show(slug(name)); H = d.get("history") or []
+    if not H: return old
+    return [{"version": h.get("version"), "why": FU.plain(h.get("what", "")), "saved": h.get("when", ""), "who": {}, "price": None, "kept": True} for h in reversed(H)]
 def extra(name):
     """what the page of one skill shows beside formats_ui.detail"""
     n = slug(name); d = show(n); pr = {}
     for j in d.get("jobs") or []: pr[j.get("id")] = str(j.get("proven") or "").lower().startswith("whole")
-    return {"file": file_of(n), "path": path(n), "needs": needs(n), "proven": pr}
+    return {"file": file_of(n), "path": path(n), "needs": needs(n), "proven": pr, **words_of(listed().get(n) or {}, {})}
 # ---------- a video made with a skill (the form in the editor) ----------
 def inputs(name):
-    d = show(name); L = d.get("inputs")
+    d = show(name); L = SK.inputs(d) if has("inputs") else d.get("inputs")
     if not L: L = [{"id": x.get("id"), "what": x.get("what"), "kind": x.get("kind"), "required": x.get("required", True), "many": x.get("many", False)} for x in d.get("needs") or []]
-    return [{"id": x["id"], "what": x.get("what", ""), "kind": x.get("kind") or x.get("type") or "text", "required": bool(x.get("required", True)), "many": bool(x.get("many")) or x.get("type") == "files"} for x in L if x.get("id")]
+    return [{"id": x["id"], "what": x.get("what", ""), "kind": x.get("kind") or x.get("type") or "text", "required": bool(x.get("required", True)), "many": bool(x.get("many")) or x.get("type") == "files", **({"pattern": x["pattern"]} if x.get("pattern") else {})} for x in L if x.get("id")]
+def files_in(folder, kind=None, pattern=None, limit=300):
+    """the files of a folder that fit an input (its kind of file and its name pattern) -> absolute paths, sorted (not the folders inside)"""
+    import fnmatch
+    ext = {"video": (".mp4", ".mov", ".mkv", ".webm", ".avi", ".m4v"), "audio": (".wav", ".mp3", ".m4a", ".ogg", ".flac", ".aac"), "picture": (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp")}.get(str(kind or ""), ())
+    if not os.path.isdir(str(folder)): raise ValueError(f"this folder is not there: {folder}")
+    out = [os.path.join(folder, f).replace("\\", "/") for f in sorted(os.listdir(folder)) if os.path.isfile(os.path.join(folder, f)) and (not ext or f.lower().endswith(ext)) and (not pattern or fnmatch.fnmatch(f.lower(), str(pattern).lower()))]
+    return out[:limit]
 def run_plan(name, inp):
     n = slug(name)
     if not has("run"): return {"steps": [], "estimate": {"low": 0, "high": 0, "why": "stand-in"}}

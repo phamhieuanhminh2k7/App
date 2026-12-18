@@ -6,7 +6,7 @@
  "about": "A 70-95 second upright Short that tells one Among Us round, mostly as a Shapeshifter or Phantom impostor, as a group-chat comedy: kills and tricks, the meeting chat as one card per message, reaction memes answering each line, the ejection, more kills, and the win. It is built only from the owner's own gameplay recordings and his own reaction clips, in YASB's look of a middle game band on black, a POV bubble on top, and a watermark at the bottom right.",
  "state": "learning",
  "note": "Learning: make one or two videos with it in the chat (the flagship follows its instruction), then build it from them.",
- "version": 1,
+ "version": 5,
  "made": "2026-12-18 20:28",
  "video": {
   "shape": "upright"
@@ -308,6 +308,30 @@
    "when": "2026-12-18 20:28",
    "what": "made by the creator",
    "cost": 0.0659
+  },
+  {
+   "version": 2,
+   "when": "2026-12-18 21:09",
+   "what": "the list of material it needs was worked out from its style",
+   "cost": 0.0
+  },
+  {
+   "version": 3,
+   "when": "2026-12-18 21:42",
+   "what": "the list of material it needs was worked out from its style",
+   "cost": 0.0008
+  },
+  {
+   "version": 4,
+   "when": "2026-12-18 21:42",
+   "what": "the list of material it needs was worked out from its style",
+   "cost": 0.0007
+  },
+  {
+   "version": 5,
+   "when": "2026-12-18 21:51",
+   "what": "the list of material it needs was worked out from its style",
+   "cost": 0.0007
   }
  ],
  "open_questions": [
@@ -335,7 +359,7 @@
    "used_instead": "The owner's own voice if he gives it, otherwise a synthetic voice to try out"
   }
  ],
- "saved": "2026-12-18 20:29",
+ "saved": "2026-12-18 21:51",
  "stage": "first videos",
  "next": {
   "words": "Make a video of this kind in the chat with this skill (a fresh chat each), then give it here (0 of 2 made).",
@@ -355,35 +379,57 @@
  },
  "material": [
   {
-   "id": "m1",
-   "what": "Meme and reaction pictures that YASB uses to answer each line",
-   "why": "the style uses it",
+   "id": "meme",
+   "key": "meme",
+   "what": "Meme and reaction pictures that answer each line",
+   "why": "the style answers every chat card with a meme or reaction picture",
    "have": false,
-   "used_instead": "Frames and short cuts from the owner's own reaction clips, as he asked to use only his own material",
+   "used_instead": "your own reaction clips, when you give them",
    "path": null
   },
   {
-   "id": "m2",
-   "what": "Sound effect hits (booms, thuds)",
-   "why": "the style uses it",
+   "id": "voice",
+   "key": "voice",
+   "what": "Voices that read each chat card aloud",
+   "why": "the style has every chat card read by a voice",
    "have": false,
-   "used_instead": "The owner's own sound effects if he has any; otherwise a library he approves. This needs to be asked, since he said only his own recordings",
+   "used_instead": "no voice: a hit on each card instead (a voice from a paid service only with your yes)",
    "path": null
   },
   {
-   "id": "m3",
-   "what": "The detailed style rules (the sure and unsure points in the style list came through empty)",
-   "why": "the style uses it",
+   "id": "watermark",
+   "key": "watermark",
+   "what": "The channel's own watermark (a small picture in the corner)",
+   "why": "the style carries a small watermark all through the video",
    "have": false,
-   "used_instead": "The rules inferred from the style description above",
+   "used_instead": "none: it would be another channel's brand",
    "path": null
   },
   {
-   "id": "m4",
-   "what": "The voice for the chat reads",
-   "why": "the style uses it",
+   "id": "sounds",
+   "key": "sounds",
+   "what": "Sound hits (a boom or thud on each new card)",
+   "why": "the style puts a loud hit on almost every new card",
    "have": false,
-   "used_instead": "The owner's own voice if he gives it, otherwise a synthetic voice to try out",
+   "used_instead": "the hits the examples already used",
+   "path": null
+  },
+  {
+   "id": "m5",
+   "key": "m5",
+   "what": "A music library: a few royalty-free or your own background tracks, including calm ones for the chase and quiet ones for the silent beats.",
+   "why": "The style uses calm gameplay and short silences before a loud hit, and the list has no music to set that mood.",
+   "have": false,
+   "used_instead": "No background music. The video uses only the voiced chat, the sound hits, and the natural game sounds.",
+   "path": null
+  },
+  {
+   "id": "m6",
+   "key": "m6",
+   "what": "A font file for the chat card text and the punchline text, in a chat-style look.",
+   "why": "The chat cards and the final salty message need one consistent typeface that matches the yasb look, and none is in the list.",
+   "have": false,
+   "used_instead": "A plain system sans-serif font, such as Arial.",
    "path": null
   }
  ],
@@ -391,36 +437,42 @@
   {
    "id": "gameplay",
    "type": "recording",
+   "kind": "video",
    "what": "The owner's own screen recording of one full Among Us round, from the role reveal to the Victory screen, ideally as Shapeshifter or Phantom impostor",
    "required": true
   },
   {
    "id": "reactions",
    "type": "files",
+   "kind": "video",
    "what": "The owner's own reaction clips (face cam, voice reactions, short skits) that can answer chat messages in place of memes",
    "required": true
   },
   {
    "id": "meeting_chat",
    "type": "text",
+   "kind": "text",
    "what": "The meeting chat text, either readable in the recording or typed out by the owner, with who said each line",
    "required": false
   },
   {
    "id": "pov_line",
    "type": "text",
+   "kind": "text",
    "what": "The POV caption for the top bubble, e.g. 'POV: you're the Shapeshifter and nobody suspects you'",
    "required": false
   },
   {
    "id": "watermark",
    "type": "file",
+   "kind": "image",
    "what": "The YASB watermark image, or the owner's own channel mark if this is not YASB itself",
    "required": false
   },
   {
    "id": "voice",
    "type": "files",
+   "kind": "audio",
    "what": "The owner's own voice reading the chat cards, if he wants his voice rather than a synthetic voice",
    "required": false
   },
@@ -430,5 +482,7 @@
    "what": "which stretch of the recording (from, to); empty = all of it",
    "required": false
   }
- ]
+ ],
+ "material_cost": 0.0007,
+ "material_by_model": true
 }

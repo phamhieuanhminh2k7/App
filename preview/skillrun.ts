@@ -1,8 +1,12 @@
 // "Make a video with this skill": a small form made from what the skill says it needs, the cost, then the start.
 import { make } from "./menu.js";
 type Post = (what: string, body: object) => Promise<any | null>;
-type Input = { id: string; what: string; kind: string; required: boolean; many: boolean };
+type Input = { id: string; what: string; kind: string; required: boolean; many: boolean; pattern?: string };
 const usd = (n: number) => n === 0 ? "free" : `$${n.toFixed(n < 0.1 ? 3 : 2)}`;
+/** the skill files say "the owner": the owner reads "you" */
+const yours = (t: string) => t.replace(/\bthe owner's\b/gi, "your").replace(/\bhis\b/g, "your");
+const range = (lo: number, hi: number) => hi <= 0 ? "nothing" : lo < 0.005 ? `up to ${usd(hi)}` : lo >= hi ? `about ${usd(hi)}` : `${usd(lo)} to ${usd(hi)}`;
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const base = (p: string) => p.split(/[\\/]/).filter(Boolean).pop() ?? p;
 
 export async function open(post: Post, note: (t: string) => void, name: string, title: string) {
@@ -12,16 +16,22 @@ export async function open(post: Post, note: (t: string) => void, name: string, 
   const files: Record<string, string[]> = {}, texts: Record<string, HTMLInputElement | HTMLTextAreaElement> = {}; let cost: HTMLElement | null = null, confirmed = false;
   if (!L.length) f.append(make("p", "fhint", "This skill asks for nothing: just start."));
   for (const x of L) {
-    const box = make("div", "skrun-in"); box.append(make("div", "caption", `${x.what}${x.required ? "" : " (if you like)"}`));
+    const box = make("div", "skrun-in"); box.append(make("div", "caption", `${yours(x.what)}${x.required ? "" : " (if you like)"}`));
     if (["text", "seconds", "number"].includes(x.kind)) { const t = x.kind === "text" ? document.createElement("textarea") : document.createElement("input"); if (x.kind === "text") (t as HTMLTextAreaElement).rows = 2; t.setAttribute("aria-label", x.what); t.oninput = () => { confirmed = false; go.textContent = "Show the cost"; }; texts[x.id] = t; box.append(t); }
-    else { const list = make("small", "fhint", "Nothing chosen"), pick = make("button", "", "Choose...") as HTMLButtonElement; pick.type = "button"; pick.onclick = async () => { const r = await post("skill", { do: "pick_files" }); const got: string[] = r?.files ?? []; if (!got.length) return; files[x.id] = x.many ? [...new Set([...(files[x.id] ?? []), ...got])] : got.slice(0, 1); list.textContent = files[x.id].map(base).join(", "); confirmed = false; go.textContent = "Show the cost"; }; box.append(pick, list); }
+    else {
+      const list = make("small", "fhint", "Nothing chosen"), pick = make("button", "", x.many ? "Choose files..." : "Choose...") as HTMLButtonElement; pick.type = "button";
+      const shown = () => { const n = files[x.id]?.length ?? 0; list.textContent = n ? (n > 4 ? `${n} files: ${files[x.id].slice(0, 3).map(base).join(", ")} and more` : files[x.id].map(base).join(", ")) : "Nothing chosen"; confirmed = false; go.textContent = "Show the cost"; };
+      pick.onclick = async () => { const r = await post("skill", { do: "pick_files" }); const got: string[] = r?.files ?? []; if (!got.length) return; files[x.id] = x.many ? [...new Set([...(files[x.id] ?? []), ...got])] : got.slice(0, 1); shown(); }; box.append(pick);
+      if (x.many) { const dir = make("button", "main", "Choose a folder...") as HTMLButtonElement; dir.type = "button"; dir.onclick = async () => { const r = await post("skill", { do: "pick_folder", kind: x.kind, pattern: x.pattern }); if (!r?.folder) return; const got: string[] = r.files ?? []; if (!got.length) { note(`There is nothing in that folder this skill can use${x.pattern ? ` (it looks for ${x.pattern})` : ""}.`); return; } files[x.id] = got; shown(); }; box.insertBefore(dir, pick); }
+      box.append(list);
+    }
     f.append(box);
   }
   const input = () => ({ files: Object.values(files).flat(), text: L.filter(x => texts[x.id]?.value.trim()).map(x => `${x.what}: ${texts[x.id].value.trim()}`).join("\n"), title });
   f.onsubmit = async e => {
     e.preventDefault(); const missing = L.find(x => x.required && (texts[x.id] ? !texts[x.id].value.trim() : !files[x.id]?.length)); if (missing) { note(`Still needed: ${missing.what}`); return; }
     go.disabled = true;
-    if (!confirmed) { const p = await post("skill", { do: "run_plan", name, input: input() }); go.disabled = false; if (!p) return; cost?.remove(); const e2 = p.estimate ?? { low: 0, high: 0, why: "" }; cost = make("p", "fsaid", `${p.note ? p.note + " " : ""}It costs about ${usd(e2.low)} to ${usd(e2.high)}. ${e2.why ?? ""}`); f.insertBefore(cost, row); confirmed = true; go.textContent = "Make it"; return; }
+    if (!confirmed) { const p = await post("skill", { do: "run_plan", name, input: input() }); go.disabled = false; if (!p) return; cost?.remove(); const e2 = p.estimate ?? { low: 0, high: 0, why: "" }; cost = make("p", "fsaid", `${p.note ? p.note + " " : ""}It costs ${range(e2.low, e2.high)}. ${e2.why ? cap(e2.why) + "." : ""}`.replace("..", ".")); f.insertBefore(cost, row); confirmed = true; go.textContent = "Make it"; return; }
     const r = await post("skill", { do: "run_go", name, input: input() }); go.disabled = false; if (!r) return; d.close(); d.remove(); note(`Making a video with ${title}. You can follow it in the chat and on the Skills page.`);
   };
   no.onclick = () => { d.close(); d.remove(); }; d.onclose = () => d.remove(); row.append(no, go); f.append(row); d.append(f); document.body.append(d); d.showModal();
