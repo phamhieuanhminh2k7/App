@@ -291,3 +291,33 @@ levels, each holding the one before: L0 two sentences; L1 the functions; L2 one 
 - The engine cannot do: glitch, motion blur, mask or iris wipes, push or slide between shots, smooth speed ramps, typewriter or count-up text, 3D flips, colour grading.
 - Weak points of the test: one run in most cells, differences under 1 point are noise, shakes and whip pans are hard to judge from stills, Opus did 3 of the 6 tasks.
 - From it: `crew/effects.md` (the recipes that earned their place) and the agent Animator (Haiku). Everything else: `cache/experiment/` (report, every run, the five texts, pictures).
+
+## 13. Any video, not only the owner's Shorts (2026-12-18, afternoon)
+The owner: the app and their own videos are two projects that support each other; work should be handed out from the script and the editing notes, to whoever does it well at the
+point where more instructions stop helping; kinds of video need different branches; fixed instructions per resource and effect, variable ones written for cheaper agents, in layers.
+- **New editing functions** (language, checker, engine, preview, skills): transitions between shots as `enter` on the later shot (dissolve, push, slide, whip, zoom, wipe, iris, mask),
+  speed ramps (`ramp`), text that comes by letters, words or counting (`reveal`, also with a voice line), effects vignette, glitch, grade, motion_blur, a card flip (`turn`), eases in,
+  out, back, bounce, elastic. Preview against engine at 58 moments: 0.2 to 0.9 of 255. A video without any voice works (seconds and markers). Example: `cache/fxtest/new effects.mp4`.
+- **Plans** (`engine/crew.py`, tool `crew` with `plan` and `check_plan`, skill `crew-director`): the main Claude writes parts with a branch (text, footage, mix, title, whole), timed beats
+  and a terse brief; code makes the jobs, what each waits for (a transition waits for both neighbours, sound for all pictures) and who does it, from `crew/capability.json` (which model at
+  which amount of instructions reached the level where more stopped helping; `tools/crew_calibrate.py` measures a new kind). Fixed instructions come from cards in `crew/library/` and
+  the recipes of `crew/effects.md`, put together by code. Variable instructions can go down in layers (each tier widens the brief for the one below); each layer's text is kept.
+- **A promise check by code:** every effect and every quoted text the script names is looked up in the video as it really is; what is missing or doubled goes back to its builder once,
+  what is still missing stands in the report. Notes to the crew know what is on screen at their second, and what "this caption" or "the last cut" means.
+- **Measured** on two made-up videos of about 25 s (A text animation, B footage with transitions), Opus standing in for the flagship, one run each (differences under 1 point are noise):
+
+| How | Flagship, A / B | Crew, A / B | Score of 10, A / B |
+|---|---|---|---|
+| The flagship does it all | $0.16 / $0.24 | - | 7.1 / 8.0 |
+| It writes full instructions for Haiku | $0.053 / $0.073 | $0.28 / $0.15 | 7.1 / 8.0 |
+| Terse brief, a Sonnet layer, Haiku | $0.038 / $0.035 | $0.25 / $0.51 | 7.3 / 7.8 |
+| Terse brief, Opus and Sonnet layers, Haiku | $0.038 / - | $0.47 / - | 7.7 / - |
+| Terse brief straight to Haiku, library only | $0.038 / $0.035 | $0.12 / $0.15 | 6.7 / 7.6 |
+
+- Saving flagship tokens: terse briefs only (full instructions cost it 3 to 3.5 times as much and asked for things the engine cannot do); the library carries the fixed part (without
+  its recipes Haiku made 2 of 4 transitions, with them 4 of 4); code does the graph, the choice of model and the checks. Layers cost 2.5 cents (Sonnet) to 8 cents (Opus) a job with no
+  gain in score that the test could show; their one clear effect was fewer overlapping words. So they are off unless asked for. The Opus final review costs more than all Haiku workers.
+- A test as the owner (one chat message for a 20 s reel with six named effects): first 16 Haiku jobs, 43 s, $0.02, but the whip was faked, the typed title was 12 texts, a note
+  changed the wrong caption, and Claude had switched the final review off. After the repairs, two runs: all six effects there and right, $0.09 and about a minute each.
+- Two code reviews (22 faults, mended). Not good yet: captions of different parts get different sizes; "go on" after stopping a plan run is not there; one run per measurement.
+- The costs are what Claude Code itself reports for each agent; they were not checked against a bill.

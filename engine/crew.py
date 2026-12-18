@@ -154,7 +154,7 @@ def num(x, other):
 def clock(t): return int(t.split(":")[0]) * 60 + int(t.split(":")[1])
 class Gives:
     """each one makes a piece of the message for a job; part: None = the whole video"""
-    ALL = ("look", "files", "lines", "notes", "shots", "sheet", "measure", "script", "state", "draft", "example", "asked", "rules", "map", "part", "frames", "play", "events", "placed", "moments", "players")
+    ALL = ("look", "files", "lines", "notes", "shots", "sheet", "measure", "script", "state", "draft", "example", "asked", "rules", "map", "part", "frames", "play", "events", "placed", "moments", "players", "changed")
     def __init__(self, run): self.r = run
     def span(self, part):
         if part and "a" in part: return part["a"], part["b"]
@@ -182,7 +182,17 @@ class Gives:
         return "THE GAME, SECOND BY SECOND (second | place | what the owner does | who is near | what happens)\n" + "\n".join(f"{t} | {place} | {me[:90]} | {near} | {what[:260 if part else 170]}" for t, place, me, near, what in rows)
     def state(self, part): return "THE GAME IN SHORT\n" + self.r.data.get("head", "")[:9000]
     def asked(self, part):
-        L = [x for x in self.r.data.get("asked", []) if not part or x["part"] == part["n"]]; return "WHAT THE OWNER ASKED FOR" + (" IN YOUR PART" if part else "") + "\n" + "\n".join(f"- {'at ' + format(x['at'], '.1f') + ' s' if x.get('at') is not None else 'in general'}{' (' + x['about'] + ')' if x.get('about') else ''}: {x['text']}" for x in L)
+        L = [x for x in self.r.data.get("asked", []) if not part or x["part"] == part["n"]]; out = []
+        for x in L:
+            out.append(f"- {'at ' + format(x['at'], '.1f') + ' s' if x.get('at') is not None else 'in general'}{' (' + x['about'] + ')' if x.get('about') else ''}: {x['text']}")
+            c = x.get("cut")
+            if c: out.append(f"  THE CUT IT SPEAKS OF (found by code): at {c['at']:.2f} s the shot {c['shot']} starts (before it: {c['before']}). An effect on a cut is short: about 0.3 s from {c['shot']}.start (\"start\":\"{c['shot']}.start\",\"length\":0.3 in {c['shot']}'s effects), or the enter of {c['shot']}; never the whole shot.")
+            if x.get("screen"): out.append(f"  ON SCREEN AT {x['at']:.1f} s (found by code, nearest first): " + "; ".join(f"{s['id']} ({s['kind']}{' shot' if s['shot'] else ''} on {s['on'] or s['track']}" + (f', "{s["text"]}"' if s.get("text") else "") + (", caption-like" if s["caption"] else "") + ("" if s["shows"] else ", just before or after") + ")" for s in x["screen"]))
+            if x.get("means"): out.append(f"  THIS NOTE MEANS: {x['means']}. Change that item (or, if the note asks so, the one that starts at the cut); a change to any other item is wrong.")
+        return "WHAT THE OWNER ASKED FOR" + (" IN YOUR PART" if part else "") + "\n" + "\n".join(out)
+    def changed(self, part):
+        C = self.r.changed(); bad = self.r.astray(part)
+        return "WHAT CHANGED SINCE THE NOTES CAME (found by code: before -> now)\n" + ("\n".join(f"- {i}: " + "; ".join(f"{k} {json.dumps(a, ensure_ascii=False)[:90]} -> {json.dumps(b, ensure_ascii=False)[:90]}" for k, a, b in d) for i, d in sorted(C.items())) or "nothing") + ("\nWHAT CODE FOUND WRONG ALREADY (these are issues; add them to yours)\n" + "\n".join(f"- {x['problem']}" for x in bad) if bad else "")
     def draft(self, part): return "THE SCRIPT AS IT IS NOW\n" + self.r.data.get("draft", "(nothing written yet)")
     def example(self, part): return "A SCRIPT THE OWNER APPROVED BEFORE (for its form and voice, not its story)\n" + self.r.data.get("example", "(none)")[:14000]
     def script(self, part): return "THE APPROVED SCRIPT\n" + self.r.data.get("script", "")
@@ -260,22 +270,66 @@ class Run:
     def code_prepare(self, job): return self.game.prepare(job)
     def code_game_state(self, job): return self.game.finish(job)
     def code_notes(self, job):
-        """each note goes to the part of the video it speaks about; a note without a moment goes to every part it names, else to one builder for the whole"""
+        """each note goes to the part of the video it speaks about; a note without a moment goes to every part it names, else to one builder for the whole.
+        Code also says what is on screen at the second of each note, which item "this caption" or "the last cut" means, and keeps the video as it was, so the checker can see what changed"""
         notes = [x for x in self.given.get("notes") or [] if isinstance(x, dict) and str(x.get("text") or "").strip()]
         if not notes: raise RuntimeError("there are no notes to do")
         if not self.shots() or all(i["todo"] for i in self.shots()): raise RuntimeError("this video is not built yet: there is nothing to change")
-        say = self.plan()["say"]; groups, cur = [], []
+        say = self.plan()["say"]; total = self.plan()["total"]; groups, cur = [], []
         for l in say:                                                        # parts of about half a minute, cut between lines
             if cur and l["b"] - cur[0]["a"] > 30: groups.append(cur); cur = []
             cur.append(l)
         if cur: groups.append(cur)
-        parts = [{"n": n, "title": f"{G[0]['a']:.0f} to {G[-1]['b']:.0f} s", "lines": [l["id"] for l in G], "todo": "none", "a": G[0]["a"] if n > 1 else 0.0, "b": groups[n]["a"] if False else (groups[n][0]["a"] if n < len(groups) else self.plan()["total"])} for n, G in enumerate(groups, 1)]
-        whole = {"n": len(parts) + 1, "title": "the whole video", "lines": [l["id"] for l in say], "todo": "none", "a": 0.0, "b": self.plan()["total"], "whole": True}; out = []
+        parts = [{"n": n, "title": f"{G[0]['a']:.0f} to {G[-1]['b']:.0f} s", "lines": [l["id"] for l in G], "todo": "none", "a": G[0]["a"] if n > 1 else 0.0, "b": groups[n][0]["a"] if n < len(groups) else total} for n, G in enumerate(groups, 1)]
+        if not say:                                                          # a video without a voice: parts of about half a minute, cut where a shot begins
+            cuts = [0.0]
+            for i in self.shots():
+                if i["a"] - cuts[-1] > 30: cuts.append(i["a"])
+            parts = [{"n": n, "title": f"{a:.0f} to {b:.0f} s", "lines": [], "todo": "none", "a": a, "b": b} for n, (a, b) in enumerate(zip(cuts, cuts[1:] + [total]), 1)]
+        whole = {"n": len(parts) + 1, "title": "the whole video", "lines": [l["id"] for l in say], "todo": "none", "a": 0.0, "b": total, "whole": True}; out = []
+        L = items_of(self.show.dr.proj); self.data["before"] = {i["id"]: copied(i["it"]) for i in L}
         for x in notes:
-            at = x.get("at"); at = float(at) if isinstance(at, (int, float)) else None; p = next((p for p in parts if at is not None and p["a"] - 1e-3 <= at < p["b"]), None) or (parts[-1] if at is not None and parts else whole)
-            out.append({"at": at, "text": str(x["text"]).strip()[:1500], "about": str(x.get("about") or "")[:300], "part": p["n"]})
+            at = x.get("at"); at = float(at) if isinstance(at, (int, float)) and not isinstance(at, bool) else None; text = str(x["text"]).strip()[:1500]; cut = the_cut(text, L, at)
+            if cut and at is None: at = cut["a"]
+            p = next((p for p in parts if at is not None and p["a"] - 1e-3 <= at < p["b"]), None) or (parts[-1] if at is not None and parts else whole)
+            screen = on_screen(L, at) if at is not None else []; means = meant(text, screen, cut)
+            out.append({"at": at, "text": text, "about": str(x.get("about") or "")[:300], "part": p["n"], "screen": screen, "means": means, "cut": cut and {"at": cut["a"], "shot": cut["id"], "before": cut.get("before")}})
         used = {x["part"] for x in out}; self.parts = [p for p in parts + [whole] if p["n"] in used]; self.data["asked"] = out
-        return f"{len(out)} note{'s' if len(out) > 1 else ''} for {len(self.parts)} part{'s' if len(self.parts) > 1 else ''} of the video", []
+        return f"{len(out)} note{'s' if len(out) > 1 else ''} for {len(self.parts)} part{'s' if len(self.parts) > 1 else ''} of the video" + "".join(f"; at {x['at']:.1f} s it means {x['means']}" for x in out if x["means"] and x["at"] is not None), []
+    def changed(self):
+        """what changed since the notes were sorted, item by item -> {id: [(key, before, now)]}; a new item has before None, a removed one now None"""
+        was = self.data.get("before") or {}; self.fresh(); now = {i["id"]: copied(i["it"]) for i in items_of(self.show.dr.proj)}; out = {}
+        for i in set(was) | set(now):
+            a, b = was.get(i), now.get(i)
+            if a == b: continue
+            if a is None or b is None: out[i] = [("the item", "-" if a is None else "there", "there" if b is not None else "removed")]; continue
+            out[i] = [(k, a.get(k), b.get(k)) for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k) and k != "parts"]
+            if not out[i]: del out[i]
+        return out
+    def now_items(self): self.fresh(); return items_of(self.show.dr.proj)
+    def astray(self, part):
+        """what code sees wrong in the changes for the notes of a part: another item changed than the ones on screen at the note's second, a note's item left as it was, an effect "on a cut" that lasts the whole shot -> issues"""
+        N = [x for x in self.data.get("asked", []) if not part or x["part"] == part["n"]]; C = self.changed(); out = []
+        if not C: return [{"at": x["at"], "shot": x["means"], "problem": f"the note \"{x['text']}\" was not done: nothing in the video changed", "fix": f"Do it on {x['means'] or 'the item it names'}."} for x in N]
+        ok = {i for x in N for i in [s["id"] for s in x["screen"]] + [x["means"], (x["cut"] or {}).get("shot"), (x["cut"] or {}).get("before")] if i}
+        if all(x["at"] is not None for x in N):
+            for i, d in C.items():
+                if i not in ok and not any(d0[0] == "the item" for d0 in d): out.append({"at": N[0]["at"], "shot": i, "problem": f"{i} was changed ({'; '.join(k for k, _, _ in d)}), but it is not on screen at the second of any note", "fix": f"Put {i} back as it was ({{\"do\":\"set\",\"items\":\"{i}\",{', '.join(f'{json.dumps(k)}:{json.dumps(a)}' for k, a, _ in d)}}}) and change the item the note means instead."})
+        for x in N:
+            if x["means"] and x["means"] not in C and not any(s["id"] in C for s in x["screen"]): out.append({"at": x["at"], "shot": x["means"], "problem": f"the note \"{x['text']}\" was meant for {x['means']}, and it is unchanged", "fix": f"Change {x['means']} as the note says."})
+            c = x["cut"]; mine = {i for i in [x["means"], (c or {}).get("shot"), (c or {}).get("before")] if i} or {s["id"] for s in x["screen"] if s["shows"]}; V = names()
+            if x["at"] is not None and mine:                                  # a note that names an effect: is it really there, on the item the note means
+                L = [i for i in self.now_items() if i["id"] in mine]
+                for n in asked(x["text"])[0]:
+                    if not kept(V[n], x["at"] - 0.5, x["at"] + 0.5, L): out.append({"at": x["at"], "shot": x["means"], "problem": f"the note \"{x['text']}\" asks for {n}, and code finds no {n} on {', '.join(sorted(mine))}", "fix": f"Use exactly this call: {V[n]['call'].replace('<shot>', (c or {}).get('shot') or x['means'] or '<shot>')}" + (", with \"length\":0.3" if c else "") + ". The app has this effect."})
+            if c:
+                cut_at = c["at"]
+                for i in (c["shot"], c.get("before")):
+                    d = dict((k, (a, b)) for k, a, b in C.get(i, []))
+                    if "effects" not in d: continue
+                    new = [e for e in (d["effects"][1] or []) if e not in (d["effects"][0] or [])]
+                    if any(("length" not in e and "end" not in e) or e.get("length", 0) > 0.8 for e in new): out.append({"at": cut_at, "shot": i, "problem": f"the effect for \"{x['text']}\" lasts the whole shot {i}, not the moment of the cut at {cut_at:.2f} s", "fix": f"Make it short: \"start\":\"{c['shot']}.start\",\"length\":0.3 on {c['shot']} (keep its other effects)."})
+        return out
     def code_read_game(self, job):
         """the notes of a game, without a video: for work on the script"""
         g = self.given; rec = str(g.get("recording") or ""); state = str(g.get("state") or (os.path.splitext(rec)[0] + " - state.md" if rec else ""))
@@ -454,7 +508,9 @@ class Run:
                 job["report"] = d.get("feedback") or ("Nothing wrong." if not L else f"{len(L)} problem{'s' if len(L) > 1 else ''} found"); self.report = job["report"] + ("\n" + "\n".join(f"- {x.get('at')} s {x.get('shot', '')}: {x['problem']}" for x in L) if L else "")
             return
         for k in range(s["rounds"] + 1):
-            d, found = self.issues(job, answer); job["report"] = d.get("feedback") or ("Nothing wrong." if not found else f"{len(found)} things to correct"); job["issues"] = [{"at": x.get("at"), "text": f"{x['problem']} -> {x.get('fix', '')}", "fixed": False} for x in found]; self.tell(True)
+            d, found = self.issues(job, answer)
+            if "changed" in s["gives"] and k == 0: seen = {(x.get("shot"), x["problem"][:40]) for x in found}; found = [x for x in self.astray(part) if (x.get("shot"), x["problem"][:40]) not in seen] + found      # what code sees is never left to the eyes of a cheap checker
+            job["report"] = d.get("feedback") or ("Nothing wrong." if not found else f"{len(found)} things to correct"); job["issues"] = [{"at": x.get("at"), "text": f"{x['problem']} -> {x.get('fix', '')}", "fixed": False} for x in found]; self.tell(True)
             if d.get("feedback"): self.report = d["feedback"]
             if not found or k == s["rounds"] or d.get("verdict") == "ready": break
             job["now"] = "Waits for the corrections"; self.tell(True); self.room.release()      # its place is free while the others work
@@ -462,6 +518,9 @@ class Run:
             try: shots = self.rewrite(s, found, job) if words else self.repair(s, found, job)
             finally: self.room.acquire()
             for x in job["issues"]: x["fixed"] = True
+            if part and "changed" in s["gives"]:                             # after the correction: what code still sees goes into the report
+                rest = self.astray(part)
+                if rest: self.report = (self.report + "\n" if self.report else "") + "STILL WRONG (found by code): " + "; ".join(x["problem"] for x in rest)
             if part: break                                                   # a checker of a part does not look twice: the final review sees it all
             job.update(round=job["round"] + 1, now="Looks again"); self.tell(True)
             if words: answer = self.ask(job, "It was rewritten. Same form of answer; only what is still clearly wrong.\n\n" + self.gives.draft(None)); continue
@@ -956,10 +1015,118 @@ def recipes():
 STOP = set("word words into next with from that this their there shot shots what when after before over under then".split())
 def chosen(kind, brief):
     """the effect recipes a job gets: those its kind always uses, and those the brief names"""
-    k = kinds()["kinds"].get(kind, {}); rx = k.get("recipes"); b = (brief or "").lower(); out = []
+    brief = " ; ".join(brief.values()) if isinstance(brief, dict) else str(brief or ""); k = kinds()["kinds"].get(kind, {}); rx = k.get("recipes"); b = brief.lower(); out = []; V = names(); named = {V[n].get("recipe") for n in asked(brief)[0]} - {"", None}
     for name, text in recipes():
         keys = [w for w in re.findall(r"[a-z]{4,}", name.lower()) if w not in STOP]
-        if (rx and re.search(rx, name, re.I)) or any(w in b for w in keys): out.append((name, text))
+        if (rx and re.search(rx, name, re.I)) or name in named or any(w in b for w in keys): out.append((name, text))
+    return out
+
+# ---------- the promise check: what a brief or the owner's script asks for BY NAME, looked up in the project as it is (code, free) ----------
+def names():
+    """the one table of named effects (crew/library/names.json): how people write each, what code looks for, the one real call -> {name: row}"""
+    return load(os.path.join(LIB, "names.json"), {}).get("names", {})
+QUOTED = r"\"([^\"\n]{1,120})\"|“([^”\n]{1,120})”|‘([^’\n]{1,120})’|(?<![A-Za-z])'([^'\n]{1,120})'(?![A-Za-z])"
+def asked(text):
+    """what a brief or a stretch of the script asks for -> (names from the table, quoted words). What it says to avoid does not count"""
+    t = str(text or ""); quotes = [next(g for g in m.groups() if g) for m in re.finditer(QUOTED, t)]
+    bare = re.sub(QUOTED, " ", t); bare = re.sub(r"\b(avoid|never|no|without|not)\b[^;.\n]*", " ", bare, flags=re.I)
+    return [n for n, v in names().items() if re.search(v["say"], bare, re.I)], [q.strip() for q in quotes if q.strip()]
+def stretches(script):
+    """the owner's script cut where it names its seconds ("4-9 s ...") -> [(a, b, words)]"""
+    s = str(script or ""); M = list(re.finditer(r"(\d+(?:\.\d+)?)\s*(?:s|sec)?\s*(?:-|–|to)\s*(\d+(?:\.\d+)?)\s*(?:s\b|sec\b|seconds?\b)", s))
+    return [(float(m[1]), float(m[2]), s[m.end():M[k + 1].start() if k + 1 < len(M) else len(s)]) for k, m in enumerate(M) if float(m[1]) < float(m[2])]
+def promised(plan, parts):
+    """what each part was promised by name: from its brief, the plan's 'between' into it and the owner's script (if the plan carries it) -> [{part, a, b, name | quote, from}]"""
+    out, ids = [], {p["id"]: p for p in parts}
+    def put(p, text, where, quotes=True):
+        N, Q = asked(text)
+        for n in N:
+            if not any(x.get("name") == n and x["part"] == p["n"] for x in out): out.append({"part": p["n"], "a": p["a"], "b": p["b"], "name": n, "from": where})
+        for q in Q if quotes else []:
+            if not any(x.get("quote", "").lower() == q.lower() and x["part"] == p["n"] for x in out): out.append({"part": p["n"], "a": p["a"], "b": p["b"], "quote": q, "from": where})
+    for P, p in zip(plan.get("parts", []), parts):
+        br = P.get("brief") or ""; put(p, " ; ".join(br.values()) if isinstance(br, dict) else br, "brief")
+    for k, v in (plan.get("between") or {}).items():
+        y = ids.get(k.split(">")[-1])
+        if y and isinstance(v, str): put(y, v, "between", False)
+    for a, b, words in stretches(plan.get("script")):
+        p = next((p for p in parts if p["a"] - 0.3 <= a < p["b"] - 0.3), None) or next((p for p in parts if p["a"] < b and p["b"] > a), None)
+        if p: put(p, words, "script")
+    return out
+def items_of(proj):
+    """every item of a project with its seconds -> [{id, kind, track, shot, parent, a, b, it}]"""
+    out = []
+    for i in proj.order:
+        try: a, b = proj.span(i)
+        except Exception: continue
+        out.append({"id": i, "kind": proj.items[i].get("kind"), "track": proj.track[i]["id"], "shot": proj.track[i]["kind"] == "shots" and not proj.parent[i], "parent": proj.parent[i], "a": a, "b": b, "it": proj.items[i]})
+    return out
+def plain(t): return " ".join(str(t or "").split()).lower()
+def copied(x): return json.loads(json.dumps(x, default=str))
+HEARD = ("voice", "music", "sound")
+def on_screen(L, t):
+    """what is on screen at second t, nearest first: what shows at that very second (the latest to begin first), then what ends or begins within 0.4 s -> [{id, kind, track, on, text, caption}]
+    caption-like: a text that shows at that second (so never the opening title, unless the second lies inside it)"""
+    near = [i for i in L if i["kind"] not in HEARD and i["a"] - 0.4 <= t < i["b"] + 0.4]
+    near.sort(key=lambda i: (not (i["a"] - 1e-3 <= t < i["b"]), i["shot"], abs(t - i["a"]) if i["a"] <= t else i["a"] - t))
+    return [{"id": i["id"], "kind": i["kind"], "track": i["track"], "on": i["parent"], "shot": i["shot"], "text": i["it"].get("text") if i["kind"] == "text" else None, "shows": i["a"] - 1e-3 <= t < i["b"],
+             "caption": i["kind"] == "text" and i["a"] - 1e-3 <= t < i["b"]} for i in near[:12]]
+def the_cut(text, L, at=None):
+    """ "the last cut", "the first cut", "the cut at 9 s", "the second cut", or "the cut" near the note's second -> the shot that starts there (with the one before it), or None"""
+    S = sorted((i for i in L if i["shot"]), key=lambda i: i["a"]); C = [{**i, "before": S[k - 1]["id"]} for k, i in enumerate(S) if k and i["a"] > 0.01]; t = text.lower()
+    if not C or not re.search(r"\bcuts?\b|\btransition\b", t): return None
+    if re.search(r"\b(last|final)\s+(cut|transition)", t): return C[-1]
+    if re.search(r"\bfirst\s+(cut|transition)", t): return C[0]
+    m = re.search(r"\b(second|third|fourth|fifth)\s+(cut|transition)", t)
+    if m: return C[min(len(C) - 1, ["second", "third", "fourth", "fifth"].index(m[1]) + 1)]
+    m = re.search(r"\b(?:cut|transition)\s+(?:at|of)\s+(\d+(?:\.\d+)?)", t)
+    if m or at is not None: x = float(m[1]) if m else at; c = min(C, key=lambda i: abs(i["a"] - x)); return c if abs(c["a"] - x) < 1.0 else None
+    return None
+def meant(text, screen, cut=None):
+    """the item a note speaks of: "this caption" or "the text" = the caption-like text on screen, "this sticker" = the picture, "this shot" = the shot, "the cut" = the shot that starts there -> id or None"""
+    t = text.lower(); kinds = lambda K: next((s["id"] for s in screen if s["shows"] and s["kind"] in K and not s["shot"]), None)
+    if cut and re.search(r"\bcuts?\b|\btransition\b", t): return cut["id"]
+    if re.search(r"\bcaption|\bsubtitle|\btext\b|\bwords?\b|\btitle\b|\blabel\b|\bletters\b|\bfont\b", t): return next((s["id"] for s in screen if s["caption"]), None)
+    if re.search(r"\bsticker|\bpicture\b|\bimage|\bphoto|\bicon|\bemoji|\blogo", t): return kinds(("image", "cutout", "animation", "character"))
+    if re.search(r"\bshot\b|\bclip\b|\bfootage|\bbackground|\bscene|\bcamera", t): return next((s["id"] for s in screen if s["shows"] and s["shot"]), None)
+    return None
+def kept(row, a, b, L):
+    """is one of the ways of a named effect there between a and b -> the item that has it, or None"""
+    for w in row["is"]:
+        (k, v), = w.items()
+        for i in L:
+            it, inside = i["it"], i["a"] < b - 0.05 and i["b"] > a + 0.05
+            if k == "enter" and i["shot"] and a - 0.05 <= i["a"] < b - 0.05 and (it.get("enter") or {}).get("how") == v: return i["id"]
+            if k == "reveal" and i["kind"] == "text" and inside and (it.get("reveal") or {}).get("how") == v: return i["id"]
+            if k == "ramp" and inside and it.get("ramp") and (v != "slow" or min(s for _, s in it["ramp"]) < 0.8): return i["id"]
+            if k == "turn" and inside and any("turn" in (c.get("set") or {}) for c in it.get("changes", [])): return i["id"]
+            if k == "effect" and inside and any(e.get("type") == v for e in it.get("effects", [])): return i["id"]
+    return None
+def broken(promises, parts, L, jobs):
+    """the promise check itself: what is missing, doubled or split, and what is left of a placeholder -> [{part, at, problem, fix, job}]"""
+    V, out = names(), []; P = {p["n"]: p for p in parts}
+    def builder(n, by):
+        for k in by:
+            j = next((j for j in jobs if (j["part"] == n and j["kind"] == k) or (k == "transition" and j["kind"] == k and (j.get("between") or [0, 0])[1] == n)), None)
+            if j: return j["id"]
+        return next((j["id"] for j in reversed(jobs) if j["part"] == n and j["kind"] not in ("check", "review", "explain", "layout")), None)
+    for x in promises:
+        n, a, b = x["part"], x["a"], x["b"]; pid = P[n]["id"]; shots = [i for i in L if i["shot"] and a - 0.05 <= i["a"] < b - 0.05]; first = shots[0]["id"] if shots else "<shot>"
+        if x.get("name"):
+            row = V.get(x["name"])
+            if not row or kept(row, a, b, L): continue
+            call = row["call"].replace("<shot>", first); look = " or ".join(f"{k} {v}" if v is not True else k for w in row["is"] for k, v in w.items())
+            out.append({"part": n, "at": round(a, 2), "problem": f"{pid} ({a:g}-{b:g} s): \"{x['name']}\" was asked for ({x['from']}), but nothing there has {look}.", "fix": f"Use exactly this call (change the ids and numbers): {call}. Never fake it with several items or a camera move: the checker looks for the real property.", "job": builder(n, row["by"])})
+            continue
+        q = plain(x["quote"]); T = [i for i in L if i["kind"] == "text" and a - 0.3 <= i["a"] < b - 0.05]
+        same = [i for i in T if plain(i["it"].get("text")) == q]; bits = [i for i in T if 0 < len(plain(i["it"].get("text"))) < len(q) and plain(i["it"].get("text")) in q]
+        by = ["text_over", "text_anim", "title"]
+        if len(same) > 1: out.append({"part": n, "at": round(same[1]["a"], 2), "problem": f"{pid}: the words \"{x['quote']}\" are there {len(same)} times ({', '.join(i['id'] for i in same)}).", "fix": f"Keep one ({same[0]['id']}) and remove the others: {{\"do\":\"remove\",\"items\":{json.dumps([i['id'] for i in same[1:]])}}}.", "job": builder(n, by)})
+        elif (not same and bits) or (same and len(bits) >= 2): out.append({"part": n, "at": round((bits or same)[0]["a"], 2), "problem": f"{pid}: the words \"{x['quote']}\" are cut into {len(bits) + len(same)} separate texts ({', '.join(i['id'] for i in bits + same)}).", "fix": f"Remove them and add ONE text with the whole words; to make them come in letter by letter or word by word use \"reveal\":{{\"how\":\"letters\",\"length\":1.0}} or {{\"how\":\"words\",\"length\":1.2}}. Never fake it with several texts: the checker looks for the real property.", "job": builder(n, by)})
+        elif not same: out.append({"part": n, "at": round(a, 2), "problem": f"{pid} ({a:g}-{b:g} s): the words \"{x['quote']}\" are not on screen exactly as written.", "fix": f"Add them as one text, spelled exactly: \"{x['quote']}\".", "job": builder(n, by)})
+    for p in parts:
+        left = [i["id"] for i in L if i["id"] == p["todo"] + "_text" or (i["kind"] == "text" and plain(i["it"].get("text")) == plain(p["id"] + ": to be built"))]
+        if left: out.append({"part": p["n"], "at": round(p["a"], 2), "problem": f"{p['id']}: the placeholder is still there ({', '.join(left)}).", "fix": f"Remove it in one call: {{\"do\":\"remove\",\"items\":{json.dumps(left)}}} and build the part in its place.", "job": builder(p["n"], ["footage", "text_anim", "title"])})
     return out
 def fixed(kind, model, level, brief=""):
     """the fixed instructions of a job, put together by code from what it uses: no model tokens"""
@@ -980,7 +1147,7 @@ def look_over(plan):
     P = plan.get("parts")
     if not isinstance(P, list) or not P: raise ValueError("a plan needs parts: [{id, a, b, branch, beats: [[second, \"words\"], ...], brief}]")
     if len(P) > MOST_PARTS: raise ValueError(f"a plan has at most {MOST_PARTS} parts; this one has {len(P)}. Make longer parts, or two videos")
-    for k in ("title", "notes", "by", "transitions"):
+    for k in ("title", "notes", "by", "transitions", "script"):
         if k in plan and plan[k] is not None and not isinstance(plan[k], str): raise ValueError(f"{k} must be words, not {type(plan[k]).__name__}")
     for k in ("who", "level", "between"):
         if k in plan and plan[k] is not None and not isinstance(plan[k], dict): raise ValueError(f"{k} must be an object like {{\"p1.text_anim\": \"sonnet\"}}" if k != "between" else "between must be an object like {\"p1>p2\": \"whip right\"}")
@@ -1025,8 +1192,8 @@ def expand(plan):
         pid = re.sub(r"[^a-z0-9_]", "_", str(p.get("id") or f"p{n}").lower())
         if not isinstance(p.get("branch"), str) or p["branch"] not in B or "jobs" not in B[p["branch"]]: raise ValueError(f"part {pid}: branch '{p.get('branch')}' is unknown. There are: {', '.join(k for k, v in B.items() if 'jobs' in v)} (the Among Us Shorts use their own flows)")
         a, b = float(p["a"]), float(p["b"]); beats = [[float(t), str(w)] for t, w in p["beats"]]
-        parts.append({"n": n, "id": pid, "a": a, "b": b, "branch": p["branch"], "beats": beats, "title": p.get("title") or pid, "todo": f"todo_{pid}", "lines": []})
         brief = p.get("brief") or ""; done = {}
+        parts.append({"n": n, "id": pid, "a": a, "b": b, "branch": p["branch"], "beats": beats, "title": p.get("title") or pid, "todo": f"todo_{pid}", "lines": [], "brief": brief})
         for bj in B[p["branch"]]["jobs"]:
             kd = bj["kind"]; i = f"{pid}.{kd}"; nd = ["layout" if x == "layout" else done[x] for x in bj["needs"]]
             done[kd] = add({"id": i, "kind": kd, "needs": nd, "part": n, "brief": brief.get(kd, "") if isinstance(brief, dict) else brief})["id"]
@@ -1035,7 +1202,8 @@ def expand(plan):
         key = f"{x['id']}>{y['id']}"; want = (plan.get("between") or {}).get(key)
         if want is False or not (want or ("footage" in last[x["n"]] and "footage" in last[y["n"]])): continue
         nd = [last[x["n"]].get("footage") or list(last[x["n"]].values())[0], last[y["n"]].get("footage") or list(last[y["n"]].values())[0]]
-        add({"id": f"{key}.transition", "kind": "transition", "needs": nd, "part": None, "between": [x["n"], y["n"]], "brief": want if isinstance(want, str) else (plan.get("transitions") or "")})
+        into = [n for n in asked(y["brief"] if isinstance(y["brief"], str) else " ; ".join(y["brief"].values()))[0] if any("enter" in w for w in names()[n]["is"])]      # the way in that the later part's brief names is this job's to make
+        add({"id": f"{key}.transition", "kind": "transition", "needs": nd, "part": None, "between": [x["n"], y["n"]], "brief": want if isinstance(want, str) else "; ".join(([f"enter: {', '.join(into)} (from the brief of {y['id']})"] if into else []) + ([plan["transitions"]] if plan.get("transitions") else []))})
     work = [j for j in jobs if KK.get(j["kind"], {}).get("tools")]
     if plan.get("check", True):
         for p in parts:
@@ -1054,6 +1222,7 @@ def expand(plan):
             x = add({"id": f"{j['id']}.x{k + 1}", "kind": "explain", "needs": [prev] if prev else [], "part": j["part"], "model": t, "level": "L1", "for": j["id"], "writes_for": lay[k + 1] if k + 1 < len(lay) else m, "why": "layer"}); prev = x["id"]
         if prev: j["needs"].append(prev)
         j["layers"] = lay
+    for x in promised(plan, parts): parts[x["part"] - 1].setdefault("promised", []).append(x.get("name") or f"\"{x['quote']}\"")
     ids = [j["id"] for j in jobs]; done = set()
     if len(jobs) > MOST_JOBS: raise ValueError(f"this plan makes {len(jobs)} jobs; at most {MOST_JOBS} fit in one run. Use fewer parts or layers")
     if len(set(ids)) < len(ids): raise ValueError("two jobs got the same name: " + ", ".join(sorted({i for i in ids if ids.count(i) > 1})) + ". Give the parts other ids")
@@ -1072,7 +1241,9 @@ def level_of(kind, model, cap=None):
     c = cap or capability(); name = kind if kind in c["kinds"] else c.get("uses", {}).get(kind); return plateau(c["kinds"].get(name or "", {}).get("cells", {}).get(model, {})) or "L3"
 def drawn_plan(parts, jobs):
     """a plan as a few lines of text: who waits for whom, who does it"""
-    return "\n".join(f"{' + '.join(j['needs']) or 'start'} -> {j['id']}: " + (f"{j['model'].capitalize()} {j.get('level', '')}" if j.get("model") else "code") + (f" (layers: {' > '.join(j['layers'])})" if j.get("layers") else "") for j in jobs if j["kind"] != "explain")
+    L = [f"{p['id']}: {', '.join(p['promised'])}" for p in parts if p.get("promised")]
+    return "\n".join(f"{' + '.join(j['needs']) or 'start'} -> {j['id']}: " + (f"{j['model'].capitalize()} {j.get('level', '')}" if j.get("model") else "code") + (f" (layers: {' > '.join(j['layers'])})" if j.get("layers") else "") + (f" [{j['brief']}]" if j["kind"] == "transition" and j.get("brief") else "") for j in jobs if j["kind"] != "explain") + \
+        ("\nNamed in the briefs and the script, looked up by code after the builders (missing ones go back once): " + "; ".join(L) if L else "\nNothing named in the briefs or the script that code can look up: write effects by their names (crew/library/names.json) and texts in quotes.")
 
 class PlanRun(Run):
     """runs a plan made on the fly: parallel where nothing depends, checkers per part, one final reviewer, a stronger model for a failed job"""
@@ -1084,6 +1255,7 @@ class PlanRun(Run):
             if not s or not kinds()["kinds"].get(s["kind"], {}).get("tools"): raise ValueError(f"only a job that builds can be done again alone; '{only}' is not one. Ask for the change in words instead")
         super().__init__(app, {"id": "plan", "name": plan.get("title") or "A plan", "steps": []}, plan, program, (plan.get("title") or "A plan") + (f": {only} again" if only else ""))
         self.parts, self.K = parts, kinds()["kinds"]; self.jobs = [self.pjob(s) for s in specs]; self.by = plan.get("by", "fable")
+        self.promises, self.vowed, self.unkept = promised(plan, parts), set(), {}      # what the briefs and the script ask for by name; the parts checked; what is still missing
         for j in self.jobs:
             if only is None: continue
             if j["id"] != only: j.update(state="skipped", report="Not part of this run.")
@@ -1114,7 +1286,30 @@ class PlanRun(Run):
                 self.report = self.report or "The crew could not go on: a job it needs did not get done."; break
             time.sleep(0.4)
         for t in list(self.threads): t.join(600 if self.state == "run" else 30)
+        if self.state == "run" and self.promises and any(j["state"] == "done" for j in self.jobs if self.K.get(j["kind"], {}).get("builds")):
+            self.keep_promises([p["n"] for p in self.parts], False)          # parts no checker and no review looked at
+            self.fresh(); L = broken(self.promises, self.parts, items_of(self.show.dr.proj), self.jobs); self.unkept = {p["n"]: [x for x in L if x["part"] == p["n"]] for p in self.parts}      # the video as it is in the end
         if self.state == "run": self.state = "done" if any(j["state"] == "done" for j in self.jobs) else "failed"; self.finished = True
+        L = [x for n in sorted(self.unkept) for x in self.unkept[n]]
+        if L: self.report = (self.report + "\n\n" if self.report else "") + "NOT DONE AS ASKED (the app checked it, and it is still missing after one correction):\n" + "\n".join(f"- {x['problem']}" for x in L)
+        elif self.vowed and self.promises: self.report = (self.report + "\n\n" if self.report else "") + f"The app checked all {len(self.promises)} things the script named (effects and exact words): each is there once."
+    def keep_promises(self, P, holding=True, j=None):
+        """the promise check for these parts, by code after their builders: what is missing goes back to its builder once, what is still missing is kept for the report -> what is left"""
+        with self.guard: P = [n for n in P if n not in self.vowed]; self.vowed |= set(P)
+        if not P or self.state != "run": return []
+        def look(): self.fresh(); return broken([x for x in self.promises if x["part"] in P], [p for p in self.parts if p["n"] in P], items_of(self.show.dr.proj), self.jobs)
+        first = look(); by = {}
+        for x in first:
+            if x["job"]: by.setdefault(x["job"], []).append(x)
+        if j is not None and first: j["issues"] += [{"at": x["at"], "text": f"Code: {x['problem']} -> {x['fix']}", "fixed": False} for x in first]; j["now"] = "Sends back what the brief named and is missing"; self.tell(True)
+        if by:
+            holding and self.room.release()
+            try: self.send_back(by)
+            finally: holding and self.room.acquire()
+        left = look() if by else first; still = {x["problem"] for x in left}
+        if j is not None: [x.update(fixed=x["text"][6:].split(" -> ")[0] not in still) for x in j["issues"] if x["text"].startswith("Code: ")]
+        with self.guard: self.unkept.update({n: [x for x in left if x["part"] == n] for n in P})
+        return left
     def one(self, j, s):
         with self.room:
             if self.state != "run": return
@@ -1202,9 +1397,9 @@ class PlanRun(Run):
                               [f"YOUR JOB: write the instructions for the {j['writes_for'].capitalize()} {'worker' if j['writes_for'] == target['model'] else 'explainer below you'} of the job \"{target['title']}\"."])
             j["report"] = self.ask(j, text).strip(); self.keep_text(j, j["report"]); return
         if kind == "check":
-            p = self.part_of(j); target = next(x for x in self.jobs if x["id"] == j["target"]); pics = self.frames(p["a"], p["b"], max(6, min(12, round((p["b"] - p["a"]) / 0.6))))
+            p = self.part_of(j); target = next(x for x in self.jobs if x["id"] == j["target"]); self.keep_promises([p["n"]], True, j); j["now"] = "Looks at the part"; pics = self.frames(p["a"], p["b"], max(6, min(12, round((p["b"] - p["a"]) / 0.6))))
             text = "\n\n".join([f"THE PART {p['id']} ({p['a']:.2f} to {p['b']:.2f} s)\nTHE BEATS\n" + self.beats(p), f"THE BRIEF\n{target.get('brief') or '(none)'}", "YOUR JOB: check this part."])
-            d, found = self.issues(j, self.ask(j, text, pics)); j["issues"] = [{"at": x.get("at"), "text": f"{x['problem']} -> {x.get('fix', '')}", "fixed": False} for x in found]; j["report"] = "Nothing wrong." if not found else f"{len(found)} things to correct"
+            d, found = self.issues(j, self.ask(j, text, pics)); j["issues"] = [x for x in j["issues"] if x["text"].startswith("Code: ")] + [{"at": x.get("at"), "text": f"{x['problem']} -> {x.get('fix', '')}", "fixed": False} for x in found]; j["report"] = "Nothing wrong." if not found else f"{len(found)} things to correct"
             if found and target["state"] == "done":
                 j["now"] = "Waits for the corrections"; self.room.release()      # its place is free while the builder corrects
                 try: self.send_back({target["id"]: found})
@@ -1212,23 +1407,27 @@ class PlanRun(Run):
                 [x.update(fixed=True) for x in j["issues"]]
             return
         if kind == "review":
-            total = self.plan()["total"]; pics = self.frames(0, total, max(8, min(32, round(total / 0.9))))
-            left = [p["todo"] for p in self.parts if any(i["id"] == p["todo"] for i in self.shots())]
+            self.keep_promises([p["n"] for p in self.parts]); total = self.plan()["total"]; pics = self.frames(0, total, max(8, min(32, round(total / 0.9))))
+            left = [p["todo"] for p in self.parts if any(i["id"] == p["todo"] + "_text" for i in items_of(self.show.dr.proj))] + [x["problem"] for n in sorted(self.unkept) for x in self.unkept[n]]
             text = "\n\n".join([f"THE VIDEO \"{self.given.get('title', '')}\", {total:.1f} s"] + ([f"EDITING NOTES\n{self.given['notes']}"] if self.given.get("notes") else []) + ["THE PARTS AND THEIR BEATS\n" + "\n".join(f"{p['id']} ({p['branch']}, {p['a']:.1f}-{p['b']:.1f} s)\n{self.beats(p)}" for p in self.parts),
-                                 "WHAT THE MACHINE FOUND\n" + (f"placeholders still there: {', '.join(left)}" if left else "nothing wrong"), "YOUR JOB: review the whole video."])
+                                 "WHAT THE MACHINE FOUND\n" + ("\n".join(f"- {x}" for x in left) if left else "every effect and text the script names is there")] + ([self.vows()] if self.promises else []) + ["YOUR JOB: review the whole video."])
             for k in range(1 + int(self.given.get("review_rounds", 1))):
                 d, found = self.issues(j, self.ask(j, text, pics) if k == 0 else self.ask(j, "These were corrected. Here are the same moments now. Same form of answer; only what is still clearly wrong.", self.frames(0, total, max(8, min(32, round(total / 0.9))))))
                 j["issues"] = [{"at": x.get("at"), "text": f"{x['problem']} -> {x.get('fix', '')}", "fixed": False} for x in found]; j["report"] = d.get("feedback") or ("Nothing wrong." if not found else f"{len(found)} things to correct"); self.report = j["report"] + ("\n" + "\n".join(f"- {x.get('at')} s: {x['problem']}" for x in found) if found else "")
                 if not found or d.get("verdict") == "ready" or k == int(self.given.get("review_rounds", 1)): break
                 by = {}
                 for x in found:
-                    t = num(x.get("at"), 0.0); p = next((p for p in self.parts if p["a"] - 1e-3 <= t < p["b"]), self.parts[-1]); L = [y for y in self.jobs if y["part"] == p["n"] and self.K.get(y["kind"], {}).get("tools") and y["state"] == "done"]
+                    t = num(x.get("at"), 0.0); p = next((p for p in self.parts if p["a"] - 1e-3 <= t < p["b"]), self.parts[-1]); w = f"{x.get('problem', '')} {x.get('fix', '')}".lower()
+                    L = [y for y in self.jobs if (y["part"] == p["n"] or (y.get("between") or [0, 0])[1] == p["n"]) and self.K.get(y["kind"], {}).get("tools") and y["state"] == "done"]
+                    pics = re.search(r"\b(cut|transition|wipe|iris|whip|dissolve|enter|clip|footage|shot|ramp|slow)", w) and not re.search(r"\b(caption|text|title|word|letter|font)", w)      # a question of the pictures goes to who made them, one of the words to who wrote them
+                    L = sorted(L, key=lambda y: (y["kind"] in ("transition", "footage")) == bool(pics))
                     if L: by.setdefault(L[-1]["id"], []).append(x)
                 if not by: break                                                 # nobody can correct it: no second look
                 self.room.release()
-                try: self.send_back(by)
+                try: self.send_back(by, self.vows)
                 finally: self.room.acquire()
                 [x.update(fixed=True) for x in j["issues"]]
+                self.recheck(j)                                                  # a correction must not undo what the script named
             return
         text = "\n\n".join(self.context(j) + [f"THE BRIEF FROM THE PLANNER\n{j.get('brief') or '(none: follow the beats)'}"] + ([f"DETAILED INSTRUCTIONS (from {w['model'].capitalize()})\n{w['report']}"] if (w := self.wider(j)) else []) + [f"YOUR JOB: {self.K.get(kind, {}).get('title', kind)}" + (f" of the part {self.part_of(j)['id']}." if self.part_of(j) else ".")])
         j["report"] = self.ask(j, text); self.fresh(); p = self.part_of(j)
@@ -1237,7 +1436,17 @@ class PlanRun(Run):
             if not mine: raise RuntimeError(f"the placeholder {p['todo']} is still there: the part was not built")
             ok, a = self.edit([{"do": "remove", "items": f"{p['todo']}_text", "then": "stop"}], "Crew: tidy up")      # it built on the placeholder itself: only its words go
             if not ok: raise RuntimeError(f"the placeholder {p['todo']} is still there: {a[:200]}")
-    def send_back(self, by):
+    def vows(self, part=None):
+        """what the script names, part by part, for those who might undo it"""
+        L = [f"{p['id']} ({p['a']:g}-{p['b']:g} s): " + ", ".join(x.get("name") or f"\"{x['quote']}\"" for x in self.promises if x["part"] == p["n"]) for p in self.parts if (part is None or p["n"] == part) and any(x["part"] == p["n"] for x in self.promises)]
+        return "WHAT THE SCRIPT NAMES (the owner's choice: keep these words exactly and these effects as they are)\n" + "\n".join(L) if L else ""
+    def recheck(self, j):
+        """after the review's corrections: the promise check once more; what was undone goes back once, what is still missing is kept for the report"""
+        if self.state != "run" or not self.promises: return
+        with self.guard: self.vowed -= {p["n"] for p in self.parts}
+        L = self.keep_promises([p["n"] for p in self.parts], True, j)
+        if L: j["report"] = (j["report"] + " " if j["report"] else "") + f"After the corrections, code still finds {len(L)} thing{'s' if len(L) > 1 else ''} of the script missing."
+    def send_back(self, by, keep=None):
         """mistakes go back to the jobs that made them, each in parallel; a closed worker is opened again with its part"""
         T = []
         for jid, L in by.items():
@@ -1246,7 +1455,8 @@ class PlanRun(Run):
                 with self.room:
                     t.update(state="run", round=t["round"] + 1, now="Corrects", ended=None); t["issues"] = [{"at": x.get("at"), "text": f"{x['problem']} -> {x.get('fix', '')}", "fixed": False} for x in L]; self.tell(True)
                     head = "" if t["id"] in self.workers else "\n\n".join(self.context(t)) + "\n\n"
-                    try: r = self.ask(t, head + "Your work was looked at. Correct exactly these, in one `edit`, then look at only these. Leave the rest alone.\n" + "\n".join(f"- at {x.get('at')} s: {x['problem']} What to do: {x.get('fix', 'your choice')}" for x in L)); t["report"] = (t["report"] + "\nAfter the check: " + r).strip(); [x.update(fixed=True) for x in t["issues"]]; t["state"] = "done"
+                    v = keep(t.get("part") or (t.get("between") or [None, None])[1]) if keep else ""
+                    try: r = self.ask(t, head + "Your work was looked at. Correct exactly these, in one `edit`, then look at only these. Leave the rest alone.\n" + "\n".join(f"- at {x.get('at')} s: {x['problem']} What to do: {x.get('fix', 'your choice')}" for x in L) + (f"\n{v}" if v else "")); t["report"] = (t["report"] + "\nAfter the check: " + r).strip(); [x.update(fixed=True) for x in t["issues"]]; t["state"] = "done"
                     except RuntimeError as e: t["state"] = "done"; t["report"] += f"\nThe correction did not work: {e}"
                     t.update(now="", ended=time.time()); self.tell(True)
             T.append(threading.Thread(target=do, daemon=True)); self.threads.append(T[-1]); T[-1].start()

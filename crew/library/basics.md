@@ -13,8 +13,8 @@ You change the open video with the tool `edit` (a list of calls; all happen or n
 ## L2
 - A new shot: {"do":"add","to":"picture","kind":"scene","id":"<id>","start":"marker(<beat>)","background":{"color":[R,G,B]},"parts":[...]}. A plain colour: "background":{"color":[14,16,24]}; a soft light: {"glow":[R,G,B],"strength":0.5}.
 - Your placeholder: remove it in the same `edit` that adds your first shot: {"do":"remove","items":"<placeholder>","then":"stop"}; your first shot starts exactly where it started.
-- changes on a part: [{"at": time, "over": s, "ease": "straight"|"smooth"|"pop", "set": {x, y, scale, opacity, rotation}}]; no "over" = at once. enter/exit: {"how":"pop"|"fade"|"dissolve"|"flash"|"shrink","length":s}.
-- effects on a shot: [{"type":"flash"|"shake"|"dim"|"edges"|"grey"|"drained","start":time,"length":s,"strength":...}].
+- changes on a part: [{"at": time, "over": s, "ease": "straight"|"smooth"|"pop", "set": {x, y, scale, opacity, rotation}}]; no "over" = at once. enter/exit of a thing on a shot: {"how":"pop"|"fade"|"shrink","length":s}. A shot's enter is the way in from the shot before: "whip"|"iris"|"dissolve"|"push"|"slide"|"wipe"|"zoom"|"flash"|"mask".
+- effects on a shot: [{"type":"flash"|"shake"|"dim"|"edges"|"grey"|"drained"|"glitch"|"grade"|"vignette"|"motion_blur"|"rewind","start":time,"length":s,"strength":...}]. An effect "on a cut" is short (about 0.3 s from the later shot's start), never the whole shot.
 ## L3
 HOW TO WORK (few steps)
 1. One `edit` that only looks ({"do":"show"}), unless your message already lists what is there.

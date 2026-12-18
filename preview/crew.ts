@@ -734,21 +734,23 @@ function planTotals(to: HTMLElement, r: Run) {
 }
 
 // ---------- the page: "Any video" ----------
+/** the levels of instruction in the owner's words (this page only; the job cards keep their own) */
+const PLAIN: Record<string, string> = { L0: "only the task", L1: "the basics", L2: "with recipes", L3: "with exact numbers and steps" };
 /** the measured grid of one kind of job: every model at every level; where more instructions stop helping, and the choice, marked */
 function capGrid(name: string, mark = "", markLevel = "") {
   const row = data?.capability.kinds[name], cells = row?.cells ?? {}, pk = choose(cells), t = make("table", "capgrid");
-  const hr = make("tr"); hr.append(make("th", "", "")); for (const l of LEVELS) { const th = make("th", "", `Level ${l.slice(1)}`); th.title = LEVEL_WORDS[l]; hr.append(th); } t.append(hr);
+  const hr = make("tr"); hr.append(make("th", "", "")); for (const l of LEVELS) { const th = make("th", "", PLAIN[l]); th.title = LEVEL_WORDS[l]; hr.append(th); } t.append(hr);
   for (const m of [...TIERS].reverse().filter(m => cells[m])) {
     const tr = make("tr"), th = make("th"); th.append(tag(m)); tr.append(th); const pl = plateau(cells[m]);
     for (const l of LEVELS) {
       const c = cells[m][l], td = make("td", `${c ? "" : "none"}${l === pl ? " plat" : ""}${pk && pk.model === m && pk.level === l ? " pick" : ""}${m === mark && l === markLevel ? " mine" : ""}`);
-      if (c) { td.append(make("b", "", c[0] == null ? "?" : String(c[0])), make("small", "", cents(c[1]))); td.title = `${M(m)} with ${LEVEL_WORDS[l]}: score ${c[0]} of 10, about ${cents(c[1])} a try, ${c[2]} ${c[2] === 1 ? "try" : "tries"}${l === pl ? ". More instructions stop helping here" : ""}${pk && pk.model === m && pk.level === l ? ". The planner picks this" : ""}`; }
+      if (c) { td.append(make("b", "", c[0] == null ? "?" : String(c[0])), make("small", "", cents(c[1]))); td.title = `${M(m)} with ${LEVEL_WORDS[l]}: quality in the test ${c[0]} out of 10, cost of one job about ${cents(c[1])}, ${c[2]} ${c[2] === 1 ? "test" : "tests"}${l === pl ? ". From here on, more instructions did not help" : ""}${pk && pk.model === m && pk.level === l ? ". The planner picks this" : ""}`; }
       else td.textContent = "–";
       tr.append(td);
     }
     t.append(tr);
   }
-  const w = make("div", "capwrap"); w.append(t); const key = make("small", "src"); key.append(make("span", "k-plat", "stops improving here"), make("span", "k-pick", "the planner's choice")); if (mark) key.append(make("span", "k-mine", "this job")); w.append(key); if (row?.source) w.append(make("small", "src", `Measured: ${row.source}`)); return w;
+  const w = make("div", "capwrap"); w.append(t); const key = make("small", "src"); key.append(make("span", "k-plat", "from here on, more instructions did not help"), make("span", "k-pick", "the planner's choice")); if (mark) key.append(make("span", "k-mine", "this job")); w.append(key); if (row?.source) w.append(make("small", "src", `Measured: ${row.source}`)); return w;
 }
 /** who the planner gives a kind of job to, as engine/crew.py decides it */
 function whoOf(kind: string): { model: string; level: string; fixed?: boolean } | null {
@@ -776,22 +778,22 @@ function planPage(root: HTMLElement) {
     chain.setAttribute("aria-label", `Lay out, then ${b.jobs.map(x => kindTitle(x.kind)).join(", then ")}${b.jobs.some(x => kindOf(x.kind)?.check) ? ", then a check" : ""}, then the final review`);
     grid.append(c);
   }
-  sec.append(grid, make("p", "quiet-p", "Sounds (if the plan asks for them) wait for every picture. Layers are optional: a stronger model widens a brief for a cheaper one (Fable → Opus → Sonnet → Haiku). Measured, they cost more and did not raise the score clearly."));
+  sec.append(grid, make("p", "quiet-p", "Sounds (if the plan asks for them) wait for every picture. Instructions passed down in layers are optional: a stronger model writes fuller instructions for a cheaper one, step by step down to the cheapest. Measured, they cost more and did not make the videos clearly better."));
   sec.append(make("h3", "", "Who does which job"));
-  const t = make("table", "captable"), hr = make("tr"); for (const x of ["Job", "Done by", "Score", "Cost a try", "More instructions stop helping at", "Measured on"]) hr.append(make("th", "", x)); t.append(hr);
+  const t = make("table", "captable"), hr = make("tr"); for (const x of ["Job", "Done by", "Quality in the test (out of 10)", "Cost of one job", "How much instruction it gets", "Measured on"]) hr.append(make("th", "", x)); t.append(hr);
   for (const [k, kd] of Object.entries(K.kinds)) {
     if (k === "explain") continue; const tr = make("tr"), w = whoOf(k), name = rowName(k), row = name ? data!.capability.kinds[name] : undefined, c = w ? row?.cells?.[w.model]?.[w.level] : undefined;
     const j = make("td", "jn"); j.append(make("b", "", kd.title), make("small", "", DOES[k] ?? "")); tr.append(j);
-    const who_ = make("td", "who"); who_.append(tag(w?.model ?? null, !w)); if (w) who_.append(make("small", "lv", w.level)); tr.append(who_);
-    tr.append(make("td", "num", c && c[0] != null ? `${c[0]} / 10` : "—"), make("td", "num", !w ? "free" : c ? cents(c[1]) : k === "check" ? "about $0.001" : k === "review" ? "about $0.10" : "—"));
-    tr.append(make("td", "", !w ? "Done by the app" : w.fixed ? "Fixed role, not measured" : c ? `${lvl(w.level)}: ${LEVEL_WORDS[w.level]}` : "Not measured yet: Sonnet with everything"));
-    const src = make("td", "src", !w || w.fixed ? "" : name ? (name === k ? `its own test, ${c?.[2] ?? 0} ${c?.[2] === 1 ? "try" : "tries"}` : `effects in general, ${c?.[2] ?? 0} tries`) : "—"); if (row?.source) src.title = row.source; tr.append(src);
+    const who_ = make("td", "who"); who_.append(tag(w?.model ?? null, !w)); if (w) who_.append(make("small", "lv", PLAIN[w.level] ?? "")); tr.append(who_);
+    tr.append(make("td", "num", c && c[0] != null ? `${c[0]} out of 10` : "—"), make("td", "num", !w ? "free" : c ? cents(c[1]) : k === "check" ? "about $0.001" : k === "review" ? "about $0.10" : "—"));
+    tr.append(make("td", "", !w ? "Done by the app" : w.fixed ? "Fixed role, not measured" : c ? `${PLAIN[w.level]} (${LEVEL_WORDS[w.level]}); from here on, more instructions did not help` : "Not measured yet: Sonnet with everything"));
+    const src = make("td", "src", !w || w.fixed ? "" : name ? (name === k ? `its own test, ${c?.[2] ?? 0} ${c?.[2] === 1 ? "test" : "tests"}` : `effects in general, ${c?.[2] ?? 0} tests`) : "—"); if (row?.source) src.title = row.source; tr.append(src);
     t.append(tr);
   }
   const tw = make("div", "captwrap"); tw.append(t); sec.append(tw);
-  sec.append(make("p", "quiet-p", "A score is out of 10: half from code that measures the result, half from a judge who does not know which model made it. Differences under about 1 point are within the noise of the test, so the cheaper model wins."));
+  sec.append(make("p", "quiet-p", "Quality in the test is out of 10: half from code that measures the result, half from a judge who does not know which model made it. Differences under about 1 point are within the noise of the test, so the cheaper model wins."));
   for (const name of Object.keys(data!.capability.kinds)) { const d = document.createElement("details"); d.className = "capd"; const s = document.createElement("summary"); s.textContent = `All the measurements: ${name === "effect" ? "effects in general (used by most kinds of job)" : kindTitle(name)}`; d.append(s, capGrid(name)); sec.append(d); }
-  const nw = make("div", "measure"); nw.append(make("span", "", "A new kind of job? Claude measures it on Haiku, Sonnet and Opus at every level of instructions (tools/crew_calibrate.py, about $0.50) and adds its row here."), btn("Ask Claude to measure one", "", "measure", () => hooks.ask("Measure a new kind of job for the crew: ... Add it to crew/kinds.json with a card in crew/library, then run tools/crew_calibrate.py so its row goes into crew/capability.json.")));
+  const nw = make("div", "measure"); nw.append(make("span", "", "A new kind of job? Claude tests it on Haiku, Sonnet and Opus, from the basics to exact numbers and steps (tools/crew_calibrate.py, about $0.50), and adds its row here."), btn("Ask Claude to measure one", "", "measure", () => hooks.ask("Measure a new kind of job for the crew: ... Add it to crew/kinds.json with a card in crew/library, then run tools/crew_calibrate.py so its row goes into crew/capability.json.")));
   sec.append(nw);
   const L = (data!.runs ?? []).filter(x => x.flow === "plan").sort((a, b) => b.started - a.started);
   const head = make("h3", "", "Plans run so far"); if (L.length) head.append(make("small", "", ` · ${L.length}, together ${money(L.reduce((n, x) => n + x.worth, 0))}`)); sec.append(head);

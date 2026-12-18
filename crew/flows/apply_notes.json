@@ -3,8 +3,8 @@
  "about": "Small, clear changes to a finished video: each note goes to a builder for that part of the video, a checker looks at it afterwards. No expensive model.",
  "needs_from_you": "notes on a video that is built already",
  "steps": [
-  {"id": "sort", "title": "Sort the notes", "about": "Finds which part of the video each note belongs to. No Claude needed", "code": "notes", "needs": []},
+  {"id": "sort", "title": "Sort the notes", "about": "Finds which part of the video each note belongs to, what is on screen at its second and which item or cut it means. No Claude needed", "code": "notes", "needs": []},
   {"id": "fix", "title": "Change", "agent": "note_fixer", "about": "Makes the changes, one fixer for each part that has notes", "needs": ["sort"], "each": "parts", "gives": ["look", "files", "lines", "shots", "asked"], "task": "Do the owner's notes."},
-  {"id": "check", "title": "Check", "agent": "note_checker", "about": "Looks whether each note was really done, sends it back once", "needs": ["fix"], "each": "parts", "gives": ["asked", "lines", "shots", "sheet"], "hears": true, "back_to": "fix", "rounds": 1, "task": "Check whether each note was done."}
+  {"id": "check", "title": "Check", "agent": "note_checker", "about": "Looks whether each note was really done, sends it back once", "needs": ["fix"], "each": "parts", "gives": ["asked", "changed", "lines", "shots", "sheet"], "hears": true, "back_to": "fix", "rounds": 1, "task": "Check whether each note was done."}
  ]
 }
