@@ -234,7 +234,7 @@ The owner asked for subagents that are mostly Haiku or Sonnet, with checkers, re
   the owner's `game_state.py` and saves it in the work folder. Agents have no tools: they get pictures and answer in text.
   On the game of 2026-12-17 (6 min) against the state file Fable made: 46 of 48 story facts right (players, what happened to each, the four meetings, who called, who was alive, the
   end), place right in 25 of 30 sampled seconds, who is near exactly right in 17 of 30. $0.97 and about 5 minutes, against about $7.8 the old way ($5.9 main chat, $1.9 subagents).
-  It missed one death time: Pink's melting body in the hall, the very moment the owner's video stands on; Fable found that one by looking itself. Tested on one game only.
+  A review of this part found that a wrong work folder could have had its notes deleted: now the crew only works in a folder that is new, empty or its own, and deletes only what it made itself; Stop ends its tools at once. After those repairs: $0.55, the same 46 of 48. It missed one death time: Pink's melting body in the hall, the very moment the owner's video stands on; Fable found that one by looking itself. Tested on one game only.
 - **Prepare the voice** (`prepare_voice`): after the script is approved. Read the script (code) -> Voice writer (Sonnet: the voice file in the form of the last video's) -> Voice
   checker (Haiku: every word once, nothing added) -> saved as `script/2 - voice.md`, and it stops: the voice itself is a paid service that needs the owner's yes. Three test runs: all
   570 words right and in order, $0.07 to $0.12, under a minute. It cut the script into 34 to 37 blocks where the owner's own file has 41.
