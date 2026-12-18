@@ -1,0 +1,149 @@
+{
+ "bubble": "POV : u type too slow to accuse the impostor",
+ "beats": [
+  {
+   "kind": "game",
+   "src": [
+    0,
+    2
+   ],
+   "dur": 2.0,
+   "punch": [
+    700,
+    300
+   ]
+  },
+  {
+   "kind": "game",
+   "src": [
+    3,
+    4.5
+   ],
+   "dur": 1.3,
+   "punch": null
+  },
+  {
+   "kind": "card",
+   "hold": 9,
+   "who": "Trololhaha",
+   "text": "purp hc",
+   "big": true,
+   "dur": 1.1
+  },
+  {
+   "kind": "card",
+   "hold": 14,
+   "who": "Kaido",
+   "text": "Nana egged in shiled",
+   "big": false,
+   "dur": 1.4
+  },
+  {
+   "kind": "react",
+   "clip": "react_think",
+   "from": 0,
+   "dur": 1.1,
+   "voice": null
+  },
+  {
+   "kind": "card",
+   "hold": 23,
+   "who": "Kaido",
+   "text": "Nana ss into gray",
+   "big": true,
+   "dur": 1.3
+  },
+  {
+   "kind": "card",
+   "hold": 25,
+   "who": "Salami",
+   "text": "so nana",
+   "big": false,
+   "dur": 1.0
+  },
+  {
+   "kind": "react",
+   "clip": "react_shock",
+   "from": 0,
+   "dur": 1.0,
+   "voice": "what_wait"
+  },
+  {
+   "kind": "card",
+   "hold": 27,
+   "who": "I knew i",
+   "text": "Thankyou white",
+   "big": true,
+   "dur": 1.0
+  },
+  {
+   "kind": "card",
+   "hold": 39,
+   "who": "wallyt",
+   "text": "gg",
+   "big": false,
+   "dur": 0.9
+  },
+  {
+   "kind": "card",
+   "hold": 51,
+   "who": "Salami",
+   "text": "nana ss to gr",
+   "big": true,
+   "dur": 1.4
+  },
+  {
+   "kind": "react",
+   "clip": "react_rage",
+   "from": 0,
+   "dur": 1.1,
+   "voice": "dang_come_on"
+  },
+  {
+   "kind": "votes",
+   "hold": 53,
+   "dur": 2.2,
+   "at": [
+    700,
+    560
+   ],
+   "arrow": null
+  },
+  {
+   "kind": "eject",
+   "src": [
+    60,
+    65.5
+   ],
+   "dur": 4.5,
+   "lines": [
+    "Carelofty was An Impostor.",
+    "0 Impostors remain."
+   ]
+  },
+  {
+   "kind": "victory",
+   "src": [
+    67,
+    70
+   ],
+   "dur": 3.0
+  },
+  {
+   "kind": "card",
+   "hold": 75,
+   "who": "Lelouch",
+   "text": "ggs",
+   "big": false,
+   "dur": 1.0
+  },
+  {
+   "kind": "card",
+   "hold": 78,
+   "who": "Salami",
+   "text": "nana ss into gray",
+   "big": true,
+   "dur": 1.5
+  }
+ ]
+}

@@ -1,0 +1,350 @@
+{
+ "id": "curve_clip3_S3",
+ "a": {
+  "label": "flagship",
+  "path": "cache/formats-test/videos/meme 3 - flagship.mp4"
+ },
+ "b": {
+  "label": "crew",
+  "path": "formats/meme_short/runs/1218_174443/video.mp4"
+ },
+ "fps": 2.0,
+ "w": 180,
+ "judges": [
+  {
+   "who": "sonnet",
+   "order": "ab",
+   "winner": "b",
+   "sure": 2,
+   "faults": {
+    "a": [
+     {
+      "at": 0.2,
+      "what": "Meeting screen holds ~2s with only a title caption, dull opening",
+      "bad": 1
+     },
+     {
+      "at": 7.0,
+      "what": "Glitchy blur transition at 4.2 and 7.2 looks broken, chat covered",
+      "bad": 1
+     },
+     {
+      "at": 10.2,
+      "what": "Moment of Truth space shot is mostly empty black for 2 seconds",
+      "bad": 1
+     },
+     {
+      "at": 13.2,
+      "what": "Ejection text 'Xavier was An Impostor' small and thin for phone",
+      "bad": 2
+     },
+     {
+      "at": 15.2,
+      "what": "GABO O YELLOW cutout repeated over reveal for 4s, redundant and cluttering",
+      "bad": 1
+     },
+     {
+      "at": 14.2,
+      "what": "Caption HE WAS RIGHT holds ~5s with static frame, drags",
+      "bad": 2
+     },
+     {
+      "at": 19.8,
+      "what": "Victory text fades in dark and lingers; ending slow",
+      "bad": 1
+     }
+    ],
+    "b": [
+     {
+      "at": 0.2,
+      "what": "Top of frame crops 'Who Is The Impostor' title off the edges",
+      "bad": 1
+     },
+     {
+      "at": 3.2,
+      "what": "Chat dimmed and dark; GABO O YELLOW barely legible early",
+      "bad": 2
+     },
+     {
+      "at": 5.2,
+      "what": "Chat text cropped at both edges, reads as zoomed mess",
+      "bad": 2
+     },
+     {
+      "at": 8.2,
+      "what": "Vote list zoomed, Xavier name cut to 'Ye' and bottom rows clipped",
+      "bad": 2
+     },
+     {
+      "at": 13.2,
+      "what": "Ejection text small and thin on a phone",
+      "bad": 2
+     },
+     {
+      "at": 14.2,
+      "what": "Tiny 'GABO, SECOND THREE:' caption too small to read",
+      "bad": 2
+     },
+     {
+      "at": 16.2,
+      "what": "Ejection text cropped at edge 'avier was An Impostc' during crossfade",
+      "bad": 2
+     }
+    ]
+   },
+   "missing": {
+    "a": [
+     "Voting results shown only as 5 votes list; blacks imp 1 vote and Skipped 1 tally barely readable",
+     "Salami standing on winners screen and GAME COMPLETE screen missing"
+    ],
+    "b": [
+     "Early chat (blacks imp stop sucking) is dark and muddy",
+     "Skipped/blacks imp vote tally cut off; only Yellow 5 votes shown",
+     "Winners line-up with Salami and GAME COMPLETE missing"
+    ]
+   },
+   "why": "Y is tighter, hits the reveal with a punchier 'HE CALLED IT' and gets to Crew Wins quickly, while X drags with static holds and glitchy empty stretches, though Y has more cropping flaws.",
+   "worth": 0.0475
+  },
+  {
+   "who": "sonnet",
+   "order": "ba",
+   "winner": "a",
+   "sure": 2,
+   "faults": {
+    "b": [
+     {
+      "at": 0.2,
+      "what": "Opening frame crops chat and meeting screen; 'Who Is The Impostor' title cut off at edges",
+      "bad": 2
+     },
+     {
+      "at": 3.2,
+      "what": "Chat dimmed and dark; 'O YELLOW' line hard to read on phone",
+      "bad": 2
+     },
+     {
+      "at": 4.2,
+      "what": "'*1 REMAINING*' caption over washed-out white chat, text cut off at edge",
+      "bad": 2
+     },
+     {
+      "at": 8.8,
+      "what": "Xavier row cropped at right edge; 'Ye...' name cut off",
+      "bad": 2
+     },
+     {
+      "at": 9.2,
+      "what": "Vote screen holds long and bottom rows cut off by frame",
+      "bad": 1
+     },
+     {
+      "at": 13.8,
+      "what": "Small ejection text on black; large empty dead space under caption",
+      "bad": 2
+     },
+     {
+      "at": 16.2,
+      "what": "Ejection text 'avier was An Impostc' cut off while fading",
+      "bad": 2
+     },
+     {
+      "at": 17.8,
+      "what": "Crew Wins close-up held ~3s, dull, Victory text and line-up missing",
+      "bad": 2
+     }
+    ],
+    "a": [
+     {
+      "at": 0.8,
+      "what": "Meeting screen shrunk, chat names tiny and hard to read on phone",
+      "bad": 2
+     },
+     {
+      "at": 3.8,
+      "what": "Glitchy blurred transition frames look broken",
+      "bad": 1
+     },
+     {
+      "at": 7.2,
+      "what": "Stacked chat boxes cluttered; captions overlap small chat text",
+      "bad": 1
+     },
+     {
+      "at": 8.2,
+      "what": "Vote screen cropped at left; 'results' text clipped by frame edge",
+      "bad": 2
+     },
+     {
+      "at": 13.8,
+      "what": "Ejection text small and dim on starfield, hard to read",
+      "bad": 2
+     },
+     {
+      "at": 14.2,
+      "what": "Ejection text sits on grey box, flickers; lots of empty black space",
+      "bad": 1
+     },
+     {
+      "at": 16.8,
+      "what": "'HE WAS RIGHT' held about 5s with static chat cut-out, dull",
+      "bad": 2
+     },
+     {
+      "at": 20.8,
+      "what": "Victory screen tiny and dark, ending flat with no GAME COMPLETE",
+      "bad": 1
+     }
+    ]
+   },
+   "missing": {
+    "b": [
+     "Voting results shown but 5 votes for Xavier not clearly framed (cropped Xavier row)",
+     "Winners line-up and GAME COMPLETE screen absent; ends on Crew Wins close-up"
+    ],
+    "a": [
+     "Winners line-up shown only briefly; GAME COMPLETE screen absent",
+     "Orange 1 vote and Skipped 1 not clearly shown"
+    ]
+   },
+   "why": "Y keeps the whole chat setup, vote, reveal and a clear Victory beat with cleaner framing, while X has more cut-off text, dim chat and a dull Crew Wins hold.",
+   "worth": 0.048
+  }
+ ],
+ "made": "2026-12-18 17:50",
+ "per_judge": {
+  "sonnet": "split"
+ },
+ "verdict": "split",
+ "agree": false,
+ "worth": 0.0955,
+ "faults": {
+  "a": [
+   [
+    0,
+    "Meeting screen holds ~2s with only a title caption, dull opening"
+   ],
+   [
+    1,
+    "Meeting screen shrunk, chat names tiny and hard to read on phone"
+   ],
+   [
+    4,
+    "Glitchy blurred transition frames look broken"
+   ],
+   [
+    7,
+    "Glitchy blur transition at 4.2 and 7.2 looks broken, chat covered"
+   ],
+   [
+    7,
+    "Stacked chat boxes cluttered; captions overlap small chat text"
+   ],
+   [
+    8,
+    "Vote screen cropped at left; 'results' text clipped by frame edge"
+   ],
+   [
+    10,
+    "Moment of Truth space shot is mostly empty black for 2 seconds"
+   ],
+   [
+    13,
+    "Ejection text 'Xavier was An Impostor' small and thin for phone"
+   ],
+   [
+    14,
+    "Caption HE WAS RIGHT holds ~5s with static frame, drags"
+   ],
+   [
+    14,
+    "Ejection text sits on grey box, flickers; lots of empty black space"
+   ],
+   [
+    14,
+    "Ejection text small and dim on starfield, hard to read"
+   ],
+   [
+    15,
+    "GABO O YELLOW cutout repeated over reveal for 4s, redundant and cluttering"
+   ],
+   [
+    17,
+    "'HE WAS RIGHT' held about 5s with static chat cut-out, dull"
+   ],
+   [
+    20,
+    "Victory text fades in dark and lingers; ending slow"
+   ],
+   [
+    21,
+    "Victory screen tiny and dark, ending flat with no GAME COMPLETE"
+   ]
+  ],
+  "b": [
+   [
+    0,
+    "Opening frame crops chat and meeting screen; 'Who Is The Impostor' title cut off at edges"
+   ],
+   [
+    0,
+    "Top of frame crops 'Who Is The Impostor' title off the edges"
+   ],
+   [
+    3,
+    "Chat dimmed and dark; 'O YELLOW' line hard to read on phone"
+   ],
+   [
+    3,
+    "Chat dimmed and dark; GABO O YELLOW barely legible early"
+   ],
+   [
+    4,
+    "'*1 REMAINING*' caption over washed-out white chat, text cut off at edge"
+   ],
+   [
+    5,
+    "Chat text cropped at both edges, reads as zoomed mess"
+   ],
+   [
+    8,
+    "Vote list zoomed, Xavier name cut to 'Ye' and bottom rows clipped"
+   ],
+   [
+    9,
+    "Vote screen holds long and bottom rows cut off by frame"
+   ],
+   [
+    9,
+    "Xavier row cropped at right edge; 'Ye...' name cut off"
+   ],
+   [
+    13,
+    "Ejection text small and thin on a phone"
+   ],
+   [
+    14,
+    "Small ejection text on black; large empty dead space under caption"
+   ],
+   [
+    14,
+    "Tiny 'GABO, SECOND THREE:' caption too small to read"
+   ],
+   [
+    16,
+    "Ejection text 'avier was An Impostc' cut off while fading"
+   ],
+   [
+    16,
+    "Ejection text cropped at edge 'avier was An Impostc' during crossfade"
+   ],
+   [
+    18,
+    "Crew Wins close-up held ~3s, dull, Victory text and line-up missing"
+   ]
+  ]
+ },
+ "crew": "crew",
+ "to_human": true,
+ "why": "the judges do not agree (or one changes its mind when the order changes)"
+}

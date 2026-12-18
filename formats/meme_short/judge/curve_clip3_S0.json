@@ -1,0 +1,351 @@
+{
+ "id": "curve_clip3_S0",
+ "a": {
+  "label": "flagship",
+  "path": "cache/formats-test/videos/meme 3 - flagship.mp4"
+ },
+ "b": {
+  "label": "crew",
+  "path": "formats/meme_short/runs/1218_173610/video.mp4"
+ },
+ "fps": 2.0,
+ "w": 180,
+ "judges": [
+  {
+   "who": "sonnet",
+   "order": "ab",
+   "winner": "a",
+   "sure": 2,
+   "faults": {
+    "a": [
+     {
+      "at": 2.2,
+      "what": "Chat text tiny and dim, hard to read on phone",
+      "bad": 2
+     },
+     {
+      "at": 3.2,
+      "what": "Same chat cut-out repeated across several captions, slow and repetitive",
+      "bad": 1
+     },
+     {
+      "at": 4.2,
+      "what": "Glitchy blur transition looks broken for a moment",
+      "bad": 1
+     },
+     {
+      "at": 10.2,
+      "what": "Long black space with only caption and tiny dot, dull",
+      "bad": 2
+     },
+     {
+      "at": 13.8,
+      "what": "Reveal text small and thin on black, weak punch",
+      "bad": 2
+     },
+     {
+      "at": 15.2,
+      "what": "Reveal stays on screen with the same chat cut-out for 5 s, holds too long",
+      "bad": 2
+     },
+     {
+      "at": 19.8,
+      "what": "Victory screen dark and low contrast, ends abruptly",
+      "bad": 1
+     }
+    ],
+    "b": [
+     {
+      "at": 0.8,
+      "what": "Screen heavily cropped, text cut off by the frame edge",
+      "bad": 3
+     },
+     {
+      "at": 3.2,
+      "what": "Chat cropped, left and right text cut off, cluttered",
+      "bad": 2
+     },
+     {
+      "at": 4.2,
+      "what": "White flash with striped bands looks broken",
+      "bad": 2
+     },
+     {
+      "at": 8.8,
+      "what": "Vote results cropped, names cut off, Xavier's vote tally hard to read",
+      "bad": 2
+     },
+     {
+      "at": 12.2,
+      "what": "Xavier name alone in space, ejection and impostor line missing",
+      "bad": 3
+     },
+     {
+      "at": 14.2,
+      "what": "'GABO, SECOND THREE' text tiny and unreadable, odd placement",
+      "bad": 2
+     },
+     {
+      "at": 15.2,
+      "what": "Dead black frame for ~4 s, dull and empty",
+      "bad": 3
+     },
+     {
+      "at": 17.8,
+      "what": "Victory text cut off by frame edge, hidden behind caption",
+      "bad": 2
+     }
+    ]
+   },
+   "missing": {
+    "a": [
+     "Voting Results shows only briefly; blacks imp 1 vote and Skipped 1 not clearly shown",
+     "Salami standing on winners screen and GAME COMPLETE screen missing"
+    ],
+    "b": [
+     "Chat opening beats (GABO AMARILLO, blacks imp stop sucking) shown only as cropped fragments",
+     "Xavier floating figure is brief; 'Xavier was An Impostor. 0 Impostors remain.' reveal line never shown",
+     "Winners line-up, Salami and GAME COMPLETE missing"
+    ]
+   },
+   "why": "X is readable and follows the story clearly, including the impostor reveal and the victory, while Y is cropped, cut off, has dead black stretches and misses the reveal line.",
+   "worth": 0.0467
+  },
+  {
+   "who": "sonnet",
+   "order": "ba",
+   "winner": "a",
+   "sure": 3,
+   "faults": {
+    "b": [
+     {
+      "at": 1.2,
+      "what": "Chat covered by blurry green text and giant caption; picture hard to read",
+      "bad": 2
+     },
+     {
+      "at": 4.2,
+      "what": "Bright white flash frames with chat mostly blank, harsh and confusing",
+      "bad": 2
+     },
+     {
+      "at": 6.8,
+      "what": "Large white overexposed chat panel hides who voted",
+      "bad": 2
+     },
+     {
+      "at": 8.8,
+      "what": "Vote screen cropped at edge, names and Xavier cut off",
+      "bad": 2
+     },
+     {
+      "at": 13.2,
+      "what": "Ejection text 'was An Impostor' missing; frame empty black, reveal lost",
+      "bad": 3
+     },
+     {
+      "at": 14.2,
+      "what": "'GABO, SECOND THREE:' caption tiny, unreadable on phone",
+      "bad": 2
+     },
+     {
+      "at": 16.2,
+      "what": "Black dull stretch about 4 s with nothing to see",
+      "bad": 2
+     },
+     {
+      "at": 16.8,
+      "what": "Victory text cut at top; 'Stop recording' UI visible",
+      "bad": 1
+     }
+    ],
+    "a": [
+     {
+      "at": 0.2,
+      "what": "Meeting screen small in frame, chat text tiny and dim",
+      "bad": 1
+     },
+     {
+      "at": 4.2,
+      "what": "Glitchy smeared transition frame looks broken",
+      "bad": 1
+     },
+     {
+      "at": 7.2,
+      "what": "Chat panel crowded; extra overlay text with white panel clutter",
+      "bad": 1
+     },
+     {
+      "at": 9.2,
+      "what": "Vote screen cropped at left edge, tally small",
+      "bad": 1
+     },
+     {
+      "at": 13.8,
+      "what": "Ejection text small and thin on a phone",
+      "bad": 1
+     },
+     {
+      "at": 15.2,
+      "what": "Reveal holds about 5 s with static text; dull stretch",
+      "bad": 1
+     },
+     {
+      "at": 19.8,
+      "what": "Victory text partly cut at the top edge",
+      "bad": 1
+     }
+    ]
+   },
+   "missing": {
+    "b": [
+     "Ejection text 'Xavier was An Impostor. 0 Impostors remain.' not readable (black frame)",
+     "Salami on winners screen shown but no GAME COMPLETE",
+     "Chat reading of GABO 'AMARILLO' crowded by overlays"
+    ],
+    "a": [
+     "GAME COMPLETE screen not shown",
+     "Voting results shown but Orange 1 / Skip 1 votes hardly visible"
+    ]
+   },
+   "why": "Y keeps the chat joke, vote, ejection text and victory in a readable order, while X loses the ejection reveal and has glaring white frames and a dead black stretch.",
+   "worth": 0.047
+  }
+ ],
+ "made": "2026-12-18 17:49",
+ "per_judge": {
+  "sonnet": "a"
+ },
+ "verdict": "a",
+ "agree": true,
+ "worth": 0.0937,
+ "faults": {
+  "a": [
+   [
+    0,
+    "Meeting screen small in frame, chat text tiny and dim"
+   ],
+   [
+    2,
+    "Chat text tiny and dim, hard to read on phone"
+   ],
+   [
+    3,
+    "Same chat cut-out repeated across several captions, slow and repetitive"
+   ],
+   [
+    4,
+    "Glitchy blur transition looks broken for a moment"
+   ],
+   [
+    4,
+    "Glitchy smeared transition frame looks broken"
+   ],
+   [
+    7,
+    "Chat panel crowded; extra overlay text with white panel clutter"
+   ],
+   [
+    9,
+    "Vote screen cropped at left edge, tally small"
+   ],
+   [
+    10,
+    "Long black space with only caption and tiny dot, dull"
+   ],
+   [
+    14,
+    "Ejection text small and thin on a phone"
+   ],
+   [
+    14,
+    "Reveal text small and thin on black, weak punch"
+   ],
+   [
+    15,
+    "Reveal holds about 5 s with static text; dull stretch"
+   ],
+   [
+    15,
+    "Reveal stays on screen with the same chat cut-out for 5 s, holds too long"
+   ],
+   [
+    20,
+    "Victory screen dark and low contrast, ends abruptly"
+   ],
+   [
+    20,
+    "Victory text partly cut at the top edge"
+   ]
+  ],
+  "b": [
+   [
+    1,
+    "Chat covered by blurry green text and giant caption; picture hard to read"
+   ],
+   [
+    1,
+    "Screen heavily cropped, text cut off by the frame edge"
+   ],
+   [
+    3,
+    "Chat cropped, left and right text cut off, cluttered"
+   ],
+   [
+    4,
+    "Bright white flash frames with chat mostly blank, harsh and confusing"
+   ],
+   [
+    4,
+    "White flash with striped bands looks broken"
+   ],
+   [
+    7,
+    "Large white overexposed chat panel hides who voted"
+   ],
+   [
+    9,
+    "Vote results cropped, names cut off, Xavier's vote tally hard to read"
+   ],
+   [
+    9,
+    "Vote screen cropped at edge, names and Xavier cut off"
+   ],
+   [
+    12,
+    "Xavier name alone in space, ejection and impostor line missing"
+   ],
+   [
+    13,
+    "Ejection text 'was An Impostor' missing; frame empty black, reveal lost"
+   ],
+   [
+    14,
+    "'GABO, SECOND THREE' text tiny and unreadable, odd placement"
+   ],
+   [
+    14,
+    "'GABO, SECOND THREE:' caption tiny, unreadable on phone"
+   ],
+   [
+    15,
+    "Dead black frame for ~4 s, dull and empty"
+   ],
+   [
+    16,
+    "Black dull stretch about 4 s with nothing to see"
+   ],
+   [
+    17,
+    "Victory text cut at top; 'Stop recording' UI visible"
+   ],
+   [
+    18,
+    "Victory text cut off by frame edge, hidden behind caption"
+   ]
+  ]
+ },
+ "crew": "crew",
+ "to_human": true,
+ "why": "only Sonnet judged and it prefers flagship: Opus must confirm (Sonnet misses story beats)"
+}

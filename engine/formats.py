@@ -219,7 +219,7 @@ def shot_calls(edl, clip="clip"):
     for k, s in enumerate(edl["shots"]):
         sid = f"s{k + 1:02d}"; src = s["src"]; d = float(s["dur"])
         it = {"do": "add", "to": "picture", "kind": "clip", "id": sid, "start": round(t, 2), "resource": clip,
-              "source": {"hold": float(src["hold"])} if isinstance(src, dict) else {"from": float(src[0]), "to": float(src[1])}, "own_sound": {"volume": 1}}
+              "source": {"hold": float(src["hold"])} if isinstance(src, dict) else {"from": float(src[0]), "to": float(src[1])}, **({} if isinstance(src, dict) else {"own_sound": {"volume": 1}})}      # a still frame has no sound of its own
         fx, role = [], s.get("role", "story")
         main = k == edl.get("reveal") or (edl.get("reveal") is None and role == "reveal")          # only THE reveal; a shot after it (the Victory screen) stays bright
         if s.get("dim") or (main and not s.get("vignette")): fx.append({"type": "dim", "strength": 0.55 if not main else 0.85})
@@ -522,20 +522,21 @@ def crew_plan(fmt, edl, media, title, wf=None):
         mine = [dict(c, start=round(c["start"] - 0, 2)) for c in grp]
         plain = lambda x: re.sub(r"[\"'“”‘’]", "", str(x))                     # a brief is read by the runner's promise check: quoted words would become texts it looks for
         exact[f"{pid}.footage"] = [{"do": "remove", "items": f"todo_{pid}"}] + mine
-        foot = (f"First send the exact calls listed under {pid}.footage in the editing notes, as they are, in ONE edit. THEN AIM: " + " | ".join(f"{c['id']}: {plain(s.get('show') or 'the whole picture')}{' (punch in)' if s.get('zoom') else ''}{' (cut-out of it, big)' if s.get('cutouts') else ''}" for c, s in zip(grp, S)) +
+        foot = ("AIM (the shots are laid already by code): " + " | ".join(f"{c['id']}: {plain(s.get('show') or 'the whole picture')}{' (punch in)' if s.get('zoom') else ''}{' (cut-out of it, big)' if s.get('cutouts') else ''}" for c, s in zip(grp, S)) +
                 "\nHow to aim: the AIM INSTRUCTIONS in the editing notes." + "".join(f"\nRULE: {plain(r)}" for r in rules_for(fmt, "aim")))
         exact[f"{pid}.text_over"] = [c for c in caps if c["do"] == "style" or a - 1e-3 <= c["start"] < b]
-        text = f"Send the exact calls listed under {pid}.text_over in the editing notes, as they are, in one edit; change nothing." + "".join(f"\nRULE: {plain(r)}" for r in rules_for(fmt, "captions"))
-        parts.append({"id": pid, "a": round(a, 2), "b": round(b, 2), "branch": "footage", "beats": [[round(c["start"], 2), plain(s.get("caption") or s.get("show") or c["id"])] for c, s in zip(grp, S)], "brief": {"footage": foot, "text_over": text}})
+        parts.append({"id": pid, "a": round(a, 2), "b": round(b, 2), "branch": "footage", "beats": [[round(c["start"], 2), plain(s.get("caption") or s.get("show") or c["id"])] for c, s in zip(grp, S)], "brief": {"footage": foot, "text_over": "exact calls (code)"}})
         k += len(grp); n += 1
-    # the first part's placeholder starts at 0; the shots of later parts replace theirs
-    plan = {"title": title, "by": "opus", "media": media, "parts": parts, "between": {f"{x['id']}>{y['id']}": False for x, y in zip(parts, parts[1:])},
-            "sound": "Send the exact calls listed under sound in the editing notes, as they are, in one edit.", "check": wf.get("check", False), "review": wf.get("review", False),
-            "who": {kind: J[j]["who"] for kind, j in (("footage", "aim"), ("text_over", "captions"), ("sound", "sound")) if j in J and J[j]["who"] in ("haiku", "sonnet", "opus", "fable")},
-            "level": {"footage": "L1", "text_over": "L1", "sound": "L1"}, "layers": [],                 # the app's own cards at L1; the format's level is in its own text (as in the replay)
-            "notes": (wf.get("notes", "") + "\n" if wf.get("notes") else "") + ("AIM INSTRUCTIONS (for the footage jobs)\n" + J["aim"]["text"] + "\n\n" if J.get("aim", {}).get("text") else "") + "EXACT CALLS MADE BY CODE, BY JOB (send only your own):\n" + "\n".join(f"{k}: {json.dumps(v, ensure_ascii=False)}" for k, v in {**exact, "sound": snd}.items())}
-    for kind, j in (("text_over", "captions"), ("sound", "sound")):          # a job that is code: the cheapest model only sends the calls
-        if J.get(j, {}).get("who") == "code": plan["who"][kind] = "haiku"; plan["level"][kind] = "L1"
+    # the exact calls go in the plan's "calls": code sends them (engine/crew.py), no model passes them on and nothing in them is promise-checked
+    E = wf.get("eyes") or {}
+    plan = {"title": title, "by": "opus", "media": media, "parts": parts, "between": {f"{x['id']}>{y['id']}": False for x, y in zip(parts, parts[1:])}, "promise": False,
+            "sound": "exact calls (code)", "calls": {**exact, "sound": snd}, "check": bool(E.get("check")), "review": bool(E.get("review")),
+            "who": {**{f"{p['id']}.text_over": "code" for p in parts}, "sound": "code", "footage": J["aim"]["who"] if J.get("aim", {}).get("who") in ("haiku", "sonnet", "opus", "fable") else "haiku"},
+            "level": {"footage": "L1"}, "layers": [],
+            "notes": (wf.get("notes", "") + "\n" if wf.get("notes") else "") + ("AIM INSTRUCTIONS (for the footage jobs)\n" + J["aim"]["text"] if J.get("aim", {}).get("text") else "")}
+    if E.get("check"): plan["check_by"] = E["check"]
+    if E.get("review"): plan["review_by"] = E["review"]; plan["review_rounds"] = int(E.get("review_rounds", 1))
+    if E.get("aim"): plan["who"]["footage"] = E["aim"]
     return plan
 
 # ---------- the waiting-for-you list (queue.json; contract in formats/README.md) and try-outs (tryouts.json) ----------
@@ -572,7 +573,7 @@ def _set_finding(fmt, finding, sure):
     if not S: return False
     hit = False
     for f in S.get("findings", []):
-        t = str(f.get("finding") or f.get("text") or f.get("rule") or "")
+        t = str(f.get("finding") or f.get("what") or f.get("text") or f.get("rule") or "")
         if t and (t[:60] in finding or finding[:60] in t): f["sure"] = sure; f["settled_by"] = "owner"; hit = True
     if hit: write(fmt, "reader/style.json", S)
     return hit
@@ -606,3 +607,15 @@ def answer(fmt, qid, choice, note="", scope=None, again=False):
     else:
         if note: r = learn(fmt, note, scope, it.get("jobs") or [], "sure", src); did = f"the note became rule {r['id']} ({scope})"
     write(fmt, "queue.json", Q); return {"item": it, "did": did}
+
+# ---------- a replay verdict is confirmed on a whole video before a job goes to a cheaper model (round 2) ----------
+def unconfirmed(fmt, wf=None):
+    """the jobs whose cheaper model was chosen by replay alone: their first whole video must be pair-judged against the flagship's"""
+    wf = wf or read(fmt, "workflow.json") or {"jobs": []}
+    return [j["id"] for j in wf["jobs"] if j.get("who") not in ("code", None) and not (j.get("confirmed") or {}).get("holds") and j.get("yardstick", {}).get("who") not in (None, j.get("who"))]
+def confirm(fmt, job, judge_file, holds):
+    """records the whole-video verdict on a job: holds = the pair judges could not tell the crew from the flagship (or preferred the crew).
+    A job that does not hold goes back to its yardstick's model in a new workflow version"""
+    wf = read(fmt, "workflow.json"); J = next(j for j in wf["jobs"] if j["id"] == job); J["confirmed"] = {"judge": judge_file, "holds": bool(holds), "when": now()}
+    if not holds and J.get("yardstick", {}).get("who"): J["who_before"] = J["who"]; J["who"] = J["yardstick"]["who"]
+    return save_workflow(fmt, {k: v for k, v in wf.items() if k not in ("version", "why", "saved")}, f"{job}: whole-video check {'holds' if holds else 'failed -> back to ' + J['who']} ({judge_file})")

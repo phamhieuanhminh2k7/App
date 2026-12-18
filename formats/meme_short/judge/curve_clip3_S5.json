@@ -1,0 +1,613 @@
+{
+ "id": "curve_clip3_S5",
+ "a": {
+  "label": "flagship",
+  "path": "cache/formats-test/videos/meme 3 - flagship.mp4"
+ },
+ "b": {
+  "label": "crew",
+  "path": "formats/meme_short/runs/1218_180158/video.mp4"
+ },
+ "fps": 2.0,
+ "w": 180,
+ "judges": [
+  {
+   "who": "sonnet",
+   "order": "ab",
+   "winner": "a",
+   "sure": 3,
+   "faults": {
+    "a": [
+     {
+      "at": 7.2,
+      "what": "Glitchy transition with blurry frame, brief but jarring",
+      "bad": 1
+     },
+     {
+      "at": 12.2,
+      "what": "Ejection text 'Xav... Xavier w' is small and thin on black",
+      "bad": 2
+     },
+     {
+      "at": 13.8,
+      "what": "Impostor reveal text small, low impact for the key beat",
+      "bad": 2
+     },
+     {
+      "at": 15.2,
+      "what": "Reveal screen holds about 5 s with a mostly empty black frame",
+      "bad": 2
+     },
+     {
+      "at": 10.2,
+      "what": "Moment of Truth space shot holds long with little in it",
+      "bad": 1
+     },
+     {
+      "at": 8.2,
+      "what": "Voting results: caption '5 VOTES' crowds the results header",
+      "bad": 1
+     }
+    ],
+    "b": [
+     {
+      "at": 0.2,
+      "what": "Frame cropped too wide: chat and header text cut off at both edges",
+      "bad": 3
+     },
+     {
+      "at": 5.2,
+      "what": "Chat text sliced by frame edge, 'LO', 'mp sucking' unreadable fragments",
+      "bad": 3
+     },
+     {
+      "at": 7.2,
+      "what": "Chat cut-out text cropped at the left edge, 'BO', 'ELLOW'",
+      "bad": 3
+     },
+     {
+      "at": 9.2,
+      "what": "Voting results cropped, Xavier's row and vote counts missing",
+      "bad": 3
+     },
+     {
+      "at": 15.2,
+      "what": "Impostor reveal text very dim, nearly invisible for about 5 s",
+      "bad": 3
+     },
+     {
+      "at": 13.2,
+      "what": "Reveal text runs to the frame edge, 'Xavier was An Impostor.' clipped",
+      "bad": 2
+     },
+     {
+      "at": 19.8,
+      "what": "Victory word cut off at edges, 'ictory'; stray recording widget visible",
+      "bad": 3
+     },
+     {
+      "at": 10.2,
+      "what": "Space shot holds long with little in it",
+      "bad": 1
+     }
+    ]
+   },
+   "missing": {
+    "a": [
+     "Winners line-up and GAME COMPLETE screen not shown; ends on Victory at 21s",
+     "Voting results show 5 votes for Xavier but the Orange 1 vote is not clear"
+    ],
+    "b": [
+     "Voting Results screen is cropped, Xavier's 5 votes and name not visible",
+     "Winners line-up and GAME COMPLETE screen not shown",
+     "Chat messages cut off, so AMARILLO / O YELLOW joke is hard to follow"
+    ]
+   },
+   "why": "X frames the chat, votes and reveal legibly with cut-out captions, while Y crops chat and results, dims the reveal text and cuts off Victory.",
+   "worth": 0.0471
+  },
+  {
+   "who": "sonnet",
+   "order": "ba",
+   "winner": "a",
+   "sure": 3,
+   "faults": {
+    "b": [
+     {
+      "at": 0.2,
+      "what": "Meeting screen zoomed and cropped; names and chat cut off by frame edge",
+      "bad": 3
+     },
+     {
+      "at": 2.2,
+      "what": "Chat text sliced by crop; 'GABO' line unreadable, joke setup lost",
+      "bad": 3
+     },
+     {
+      "at": 5.2,
+      "what": "Glitchy blur transition between chat and votes looks broken",
+      "bad": 2
+     },
+     {
+      "at": 8.2,
+      "what": "'Voting Results' title cut off; Xavier not visible as top vote",
+      "bad": 3
+     },
+     {
+      "at": 13.2,
+      "what": "'Xavier was An Impostor' text small and dim on phone",
+      "bad": 2
+     },
+     {
+      "at": 15.2,
+      "what": "HE WAS RIGHT holds 5 s over near-invisible dark text; dull",
+      "bad": 2
+     },
+     {
+      "at": 10.2,
+      "what": "Black space holds with only caption; Xavier is a tiny sprite",
+      "bad": 1
+     },
+     {
+      "at": 20.2,
+      "what": "Victory title cut by right edge; Salami and crew dim",
+      "bad": 2
+     }
+    ],
+    "a": [
+     {
+      "at": 0.2,
+      "what": "Top status bars and some small UI crowd the meeting frame",
+      "bad": 1
+     },
+     {
+      "at": 7.2,
+      "what": "Chat panel text small, but the cut-out pop-ups are readable",
+      "bad": 1
+     },
+     {
+      "at": 3.5,
+      "what": "Brief glitch-blur transition at 4.2 s looks rough",
+      "bad": 1
+     },
+     {
+      "at": 13.2,
+      "what": "'Xavier was An Impostor' text small and dim on phone",
+      "bad": 2
+     },
+     {
+      "at": 14.8,
+      "what": "HE WAS RIGHT holds long with a small reveal line",
+      "bad": 1
+     },
+     {
+      "at": 15.8,
+      "what": "Repeated GABO 'O YELLOW' cut-out sits static for 4 s",
+      "bad": 1
+     },
+     {
+      "at": 20.2,
+      "what": "Victory title tight on the edges; crew is dim",
+      "bad": 1
+     }
+    ]
+   },
+   "missing": {
+    "b": [
+     "Chat is cropped and unreadable, so the 'O YELLOW' line barely lands",
+     "Voting results show only '5 VOTES', with no Xavier/Yellow named",
+     "Winners line-up and GAME COMPLETE screen cut; ends on Victory"
+    ],
+    "a": [
+     "Winners line-up and GAME COMPLETE screen cut; ends on Victory",
+     "Orange 1 vote and Skipped 1 not shown (minor)"
+    ]
+   },
+   "why": "Y keeps the chat, cut-outs, Xavier's name on the vote, and reveal clearly readable and framed, while X crops the screens and loses the 'O YELLOW' setup and the vote on Yellow.",
+   "worth": 0.0476
+  },
+  {
+   "who": "opus",
+   "order": "ab",
+   "winner": "a",
+   "sure": 3,
+   "faults": {
+    "a": [
+     {
+      "at": 4.2,
+      "what": "Blurry smeared transition frame between captions",
+      "bad": 1
+     },
+     {
+      "at": 0.2,
+      "what": "Small vote-screen names hard to read on phone",
+      "bad": 1
+     },
+     {
+      "at": 10.2,
+      "what": "Empty starfield holds about a second before Xavier appears",
+      "bad": 1
+     },
+     {
+      "at": 15.2,
+      "what": "Reveal text small; 'HE WAS RIGHT' holds about five seconds",
+      "bad": 2
+     },
+     {
+      "at": 19.8,
+      "what": "Victory screen starts dark and dim",
+      "bad": 1
+     }
+    ],
+    "b": [
+     {
+      "at": 0.2,
+      "what": "Zoom crops meeting; title text cut at both edges",
+      "bad": 2
+     },
+     {
+      "at": 2.2,
+      "what": "Chat lines cut off at left edge, unreadable",
+      "bad": 3
+     },
+     {
+      "at": 4.8,
+      "what": "'NOW IN ENGLISH' over cropped, empty chat; joke lost",
+      "bad": 3
+     },
+     {
+      "at": 7.2,
+      "what": "Chat cut off on left; 'O YELLOW' reads 'YELLOW'",
+      "bad": 2
+     },
+     {
+      "at": 8.2,
+      "what": "Result crop hides Xavier's row; '5 VOTES' unexplained",
+      "bad": 3
+     },
+     {
+      "at": 4.2,
+      "what": "Smeared, glitchy transition frame",
+      "bad": 1
+     },
+     {
+      "at": 15.2,
+      "what": "Impostor reveal text faded nearly invisible behind caption",
+      "bad": 3
+     },
+     {
+      "at": 19.8,
+      "what": "'Victory' cut off at both frame edges",
+      "bad": 2
+     }
+    ]
+   },
+   "missing": {
+    "a": [],
+    "b": [
+     "GABO 'O YELLOW' chat line never readable (cropped)",
+     "Xavier's 5-vote result row cropped out of frame",
+     "'Xavier was An Impostor' reveal faded to near-invisible"
+    ]
+   },
+   "why": "X keeps the chat cut-outs, Xavier's five votes and the readable reveal in frame, while Y crops or dims every key beat.",
+   "worth": 0.0905
+  },
+  {
+   "who": "opus",
+   "order": "ba",
+   "winner": "a",
+   "sure": 3,
+   "faults": {
+    "b": [
+     {
+      "at": 0.2,
+      "what": "Title 'Who Is The Impostor' cut off behind caption",
+      "bad": 2
+     },
+     {
+      "at": 2.2,
+      "what": "GABO caption but chat text cut off at left edge",
+      "bad": 3
+     },
+     {
+      "at": 5.2,
+      "what": "'O YELLOW' line cropped, joke setup unreadable",
+      "bad": 3
+     },
+     {
+      "at": 7.2,
+      "what": "Chat crop cuts names and lines at left edge",
+      "bad": 2
+     },
+     {
+      "at": 8.2,
+      "what": "'5 VOTES' over wrong players; Xavier's row off frame",
+      "bad": 3
+     },
+     {
+      "at": 14.2,
+      "what": "Impostor reveal text dimmed nearly unreadable",
+      "bad": 3
+     },
+     {
+      "at": 15.2,
+      "what": "Dim dark frame holds about 5 s, dull",
+      "bad": 2
+     },
+     {
+      "at": 20.2,
+      "what": "'Victory' cut off at both frame edges",
+      "bad": 2
+     }
+    ],
+    "a": [
+     {
+      "at": 0.2,
+      "what": "Meeting grid text tiny on phone",
+      "bad": 1
+     },
+     {
+      "at": 4.2,
+      "what": "Blurry smeared transition frame",
+      "bad": 1
+     },
+     {
+      "at": 8.2,
+      "what": "'Results' header half-covered by caption",
+      "bad": 1
+     },
+     {
+      "at": 15.2,
+      "what": "Reveal card holds about 5 s with little change",
+      "bad": 1
+     },
+     {
+      "at": 19.8,
+      "what": "Victory screen starts dark and dim",
+      "bad": 1
+     }
+    ]
+   },
+   "missing": {
+    "b": [
+     "chat lines never readable: AMARILLO / O YELLOW cut off at left edge",
+     "voting results crop hides Xavier's 5 votes; wrong players shown",
+     "Salami on winners screen barely shown, Victory text cropped"
+    ],
+    "a": []
+   },
+   "why": "Y frames the chat cut-outs, Xavier's 5 votes and the reveal clearly, and brings O YELLOW back as a callback; X crops away the key text and dims the reveal.",
+   "worth": 0.0902
+  }
+ ],
+ "made": "2026-12-18 18:03",
+ "per_judge": {
+  "sonnet": "a",
+  "opus": "a"
+ },
+ "verdict": "a",
+ "agree": true,
+ "worth": 0.2754,
+ "faults": {
+  "a": [
+   [
+    0,
+    "Meeting grid text tiny on phone"
+   ],
+   [
+    0,
+    "Small vote-screen names hard to read on phone"
+   ],
+   [
+    0,
+    "Top status bars and some small UI crowd the meeting frame"
+   ],
+   [
+    4,
+    "Blurry smeared transition frame"
+   ],
+   [
+    4,
+    "Blurry smeared transition frame between captions"
+   ],
+   [
+    4,
+    "Brief glitch-blur transition at 4.2 s looks rough"
+   ],
+   [
+    7,
+    "Chat panel text small, but the cut-out pop-ups are readable"
+   ],
+   [
+    7,
+    "Glitchy transition with blurry frame, brief but jarring"
+   ],
+   [
+    8,
+    "'Results' header half-covered by caption"
+   ],
+   [
+    8,
+    "Voting results: caption '5 VOTES' crowds the results header"
+   ],
+   [
+    10,
+    "Empty starfield holds about a second before Xavier appears"
+   ],
+   [
+    10,
+    "Moment of Truth space shot holds long with little in it"
+   ],
+   [
+    12,
+    "Ejection text 'Xav... Xavier w' is small and thin on black"
+   ],
+   [
+    13,
+    "'Xavier was An Impostor' text small and dim on phone"
+   ],
+   [
+    14,
+    "Impostor reveal text small, low impact for the key beat"
+   ],
+   [
+    15,
+    "HE WAS RIGHT holds long with a small reveal line"
+   ],
+   [
+    15,
+    "Reveal card holds about 5 s with little change"
+   ],
+   [
+    15,
+    "Reveal screen holds about 5 s with a mostly empty black frame"
+   ],
+   [
+    15,
+    "Reveal text small; 'HE WAS RIGHT' holds about five seconds"
+   ],
+   [
+    16,
+    "Repeated GABO 'O YELLOW' cut-out sits static for 4 s"
+   ],
+   [
+    20,
+    "Victory screen starts dark and dim"
+   ],
+   [
+    20,
+    "Victory title tight on the edges; crew is dim"
+   ]
+  ],
+  "b": [
+   [
+    0,
+    "Frame cropped too wide: chat and header text cut off at both edges"
+   ],
+   [
+    0,
+    "Meeting screen zoomed and cropped; names and chat cut off by frame edge"
+   ],
+   [
+    0,
+    "Title 'Who Is The Impostor' cut off behind caption"
+   ],
+   [
+    0,
+    "Zoom crops meeting; title text cut at both edges"
+   ],
+   [
+    2,
+    "Chat lines cut off at left edge, unreadable"
+   ],
+   [
+    2,
+    "Chat text sliced by crop; 'GABO' line unreadable, joke setup lost"
+   ],
+   [
+    2,
+    "GABO caption but chat text cut off at left edge"
+   ],
+   [
+    4,
+    "Smeared, glitchy transition frame"
+   ],
+   [
+    5,
+    "'NOW IN ENGLISH' over cropped, empty chat; joke lost"
+   ],
+   [
+    5,
+    "'O YELLOW' line cropped, joke setup unreadable"
+   ],
+   [
+    5,
+    "Chat text sliced by frame edge, 'LO', 'mp sucking' unreadable fragments"
+   ],
+   [
+    5,
+    "Glitchy blur transition between chat and votes looks broken"
+   ],
+   [
+    7,
+    "Chat crop cuts names and lines at left edge"
+   ],
+   [
+    7,
+    "Chat cut off on left; 'O YELLOW' reads 'YELLOW'"
+   ],
+   [
+    7,
+    "Chat cut-out text cropped at the left edge, 'BO', 'ELLOW'"
+   ],
+   [
+    8,
+    "'5 VOTES' over wrong players; Xavier's row off frame"
+   ],
+   [
+    8,
+    "'Voting Results' title cut off; Xavier not visible as top vote"
+   ],
+   [
+    8,
+    "Result crop hides Xavier's row; '5 VOTES' unexplained"
+   ],
+   [
+    9,
+    "Voting results cropped, Xavier's row and vote counts missing"
+   ],
+   [
+    10,
+    "Black space holds with only caption; Xavier is a tiny sprite"
+   ],
+   [
+    10,
+    "Space shot holds long with little in it"
+   ],
+   [
+    13,
+    "'Xavier was An Impostor' text small and dim on phone"
+   ],
+   [
+    13,
+    "Reveal text runs to the frame edge, 'Xavier was An Impostor.' clipped"
+   ],
+   [
+    14,
+    "Impostor reveal text dimmed nearly unreadable"
+   ],
+   [
+    15,
+    "Dim dark frame holds about 5 s, dull"
+   ],
+   [
+    15,
+    "HE WAS RIGHT holds 5 s over near-invisible dark text; dull"
+   ],
+   [
+    15,
+    "Impostor reveal text faded nearly invisible behind caption"
+   ],
+   [
+    15,
+    "Impostor reveal text very dim, nearly invisible for about 5 s"
+   ],
+   [
+    20,
+    "'Victory' cut off at both frame edges"
+   ],
+   [
+    20,
+    "Victory title cut by right edge; Salami and crew dim"
+   ],
+   [
+    20,
+    "Victory word cut off at edges, 'ictory'; stray recording widget visible"
+   ]
+  ]
+ },
+ "crew": "crew",
+ "to_human": false,
+ "why": "all judges, both orders: flagship is better"
+}

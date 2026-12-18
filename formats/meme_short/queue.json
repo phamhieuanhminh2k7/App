@@ -1,0 +1,40 @@
+{
+ "items": [
+  {
+   "id": "q1",
+   "kind": "compare",
+   "question": "Same clip: the flagship's video and the cheapest workflow with the best eyes (Opus review). Which would you post?",
+   "videos": [
+    {
+     "label": "A",
+     "path": "D:/Claude/App/cache/formats-test/videos/meme 3 - flagship.mp4"
+    },
+    {
+     "label": "B",
+     "path": "D:/Claude/App/formats/meme_short/runs/1218_174805/video.mp4"
+    }
+   ],
+   "moments": [
+    2.0,
+    6.0,
+    15.0
+   ],
+   "why": "the agents are sure A is better (Sonnet and Opus, both orders); shown once so you can check the judges",
+   "made": "2026-12-18 18:05",
+   "choices": [
+    "A",
+    "B",
+    "same"
+   ],
+   "scope_question": false,
+   "format": "meme_short",
+   "ref": "judge/curve_clip3_S4",
+   "answer": null,
+   "crew": "B",
+   "jobs": [
+    "aim",
+    "edl"
+   ]
+  }
+ ]
+}

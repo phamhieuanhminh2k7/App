@@ -1,0 +1,324 @@
+{
+ "id": "curve_clip3_S1_opus",
+ "a": {
+  "label": "flagship",
+  "path": "cache/formats-test/videos/meme 3 - flagship.mp4"
+ },
+ "b": {
+  "label": "crew",
+  "path": "formats/meme_short/runs/1218_173817/video.mp4"
+ },
+ "fps": 2.0,
+ "w": 180,
+ "judges": [
+  {
+   "who": "opus",
+   "order": "ab",
+   "winner": "a",
+   "sure": 3,
+   "faults": {
+    "a": [
+     {
+      "at": 4.2,
+      "what": "Blurry smeared transition frame, nothing readable",
+      "bad": 1
+     },
+     {
+      "at": 8.2,
+      "what": "Old 'Results' header peeks behind 5 VOTES caption",
+      "bad": 1
+     },
+     {
+      "at": 10.2,
+      "what": "Empty starfield before Yellow appears, dull wait",
+      "bad": 2
+     },
+     {
+      "at": 13.2,
+      "what": "Ejection text small and thin, hard to read on phone",
+      "bad": 2
+     },
+     {
+      "at": 15.2,
+      "what": "HE WAS RIGHT over static text holds ~5 s, dull",
+      "bad": 2
+     },
+     {
+      "at": 19.8,
+      "what": "Victory screen starts dim and dark",
+      "bad": 1
+     }
+    ],
+    "b": [
+     {
+      "at": 0.2,
+      "what": "'Who Is The Impost' title cut off and repeated across frame",
+      "bad": 3
+     },
+     {
+      "at": 2.2,
+      "what": "Chat zoom crops words on left edge, cluttered fragments",
+      "bad": 2
+     },
+     {
+      "at": 4.2,
+      "what": "Ghosted overlapping chat lines behind zoomed text, messy",
+      "bad": 2
+     },
+     {
+      "at": 6.8,
+      "what": "Mostly white empty frame with cropped vote lines",
+      "bad": 2
+     },
+     {
+      "at": 8.8,
+      "what": "Results zoom cuts 'Yellow' and Gabo name at edges",
+      "bad": 2
+     },
+     {
+      "at": 13.2,
+      "what": "Ejection text fades almost invisible under caption",
+      "bad": 3
+     },
+     {
+      "at": 14.2,
+      "what": "'GABO, SECOND THREE:' tiny, confusing, no quote follows",
+      "bad": 2
+     },
+     {
+      "at": 16.8,
+      "what": "Victory word cropped to 'ictor', crew win unclear",
+      "bad": 2
+     }
+    ]
+   },
+   "missing": {
+    "a": [],
+    "b": [
+     "Salami not clearly shown as winner; Victory text mostly cropped"
+    ]
+   },
+   "why": "X tells every beat cleanly with readable framing and ties GABO's call to the reveal, while Y crops titles, text and Victory and fades the key ejection line.",
+   "worth": 0.0908
+  },
+  {
+   "who": "opus",
+   "order": "ba",
+   "winner": "a",
+   "sure": 2,
+   "faults": {
+    "b": [
+     {
+      "at": 0.2,
+      "what": "Title 'Who Is The Impost' cut off at right edge",
+      "bad": 2
+     },
+     {
+      "at": 3.8,
+      "what": "Chat crops cut mid-word, cluttered overlapping fragments",
+      "bad": 2
+     },
+     {
+      "at": 6.8,
+      "what": "Mostly blank white chat panel, empty frame",
+      "bad": 2
+     },
+     {
+      "at": 8.8,
+      "what": "Results zoom crops names 'Ye...', 'GABO' half-hidden",
+      "bad": 2
+     },
+     {
+      "at": 12.2,
+      "what": "Reveal text tiny and small on phone",
+      "bad": 2
+     },
+     {
+      "at": 13.2,
+      "what": "Reveal text dimmed under caption, hard to read",
+      "bad": 2
+     },
+     {
+      "at": 14.2,
+      "what": "'GABO, SECOND THREE:' tiny, confusing, nothing follows",
+      "bad": 2
+     },
+     {
+      "at": 16.8,
+      "what": "Victory word cropped, caption covers it",
+      "bad": 1
+     }
+    ],
+    "a": [
+     {
+      "at": 0.2,
+      "what": "Full meeting grid tiny, unreadable on phone",
+      "bad": 2
+     },
+     {
+      "at": 4.2,
+      "what": "Blurry smeared transition frame",
+      "bad": 1
+     },
+     {
+      "at": 10.2,
+      "what": "Empty starfield before Yellow appears",
+      "bad": 1
+     },
+     {
+      "at": 13.2,
+      "what": "Reveal text small on phone",
+      "bad": 1
+     },
+     {
+      "at": 15.2,
+      "what": "'HE WAS RIGHT' card holds ~5 s, static",
+      "bad": 2
+     },
+     {
+      "at": 8.2,
+      "what": "'Results' header overlapped by caption",
+      "bad": 1
+     }
+    ]
+   },
+   "missing": {
+    "b": [
+     "voting result 'Skipped 1' and orange vote barely shown",
+     "Victory text largely cropped behind caption"
+    ],
+    "a": []
+   },
+   "why": "Y tells the beats in clear order with readable chat cut-outs and a visible Victory, while X is cropped, dimmed and cluttered.",
+   "worth": 0.0902
+  }
+ ],
+ "made": "2026-12-18 17:54",
+ "per_judge": {
+  "opus": "a"
+ },
+ "verdict": "a",
+ "agree": true,
+ "worth": 0.181,
+ "faults": {
+  "a": [
+   [
+    0,
+    "Full meeting grid tiny, unreadable on phone"
+   ],
+   [
+    4,
+    "Blurry smeared transition frame"
+   ],
+   [
+    4,
+    "Blurry smeared transition frame, nothing readable"
+   ],
+   [
+    8,
+    "'Results' header overlapped by caption"
+   ],
+   [
+    8,
+    "Old 'Results' header peeks behind 5 VOTES caption"
+   ],
+   [
+    10,
+    "Empty starfield before Yellow appears"
+   ],
+   [
+    10,
+    "Empty starfield before Yellow appears, dull wait"
+   ],
+   [
+    13,
+    "Ejection text small and thin, hard to read on phone"
+   ],
+   [
+    13,
+    "Reveal text small on phone"
+   ],
+   [
+    15,
+    "'HE WAS RIGHT' card holds ~5 s, static"
+   ],
+   [
+    15,
+    "HE WAS RIGHT over static text holds ~5 s, dull"
+   ],
+   [
+    20,
+    "Victory screen starts dim and dark"
+   ]
+  ],
+  "b": [
+   [
+    0,
+    "'Who Is The Impost' title cut off and repeated across frame"
+   ],
+   [
+    0,
+    "Title 'Who Is The Impost' cut off at right edge"
+   ],
+   [
+    2,
+    "Chat zoom crops words on left edge, cluttered fragments"
+   ],
+   [
+    4,
+    "Chat crops cut mid-word, cluttered overlapping fragments"
+   ],
+   [
+    4,
+    "Ghosted overlapping chat lines behind zoomed text, messy"
+   ],
+   [
+    7,
+    "Mostly blank white chat panel, empty frame"
+   ],
+   [
+    7,
+    "Mostly white empty frame with cropped vote lines"
+   ],
+   [
+    9,
+    "Results zoom crops names 'Ye...', 'GABO' half-hidden"
+   ],
+   [
+    9,
+    "Results zoom cuts 'Yellow' and Gabo name at edges"
+   ],
+   [
+    12,
+    "Reveal text tiny and small on phone"
+   ],
+   [
+    13,
+    "Ejection text fades almost invisible under caption"
+   ],
+   [
+    13,
+    "Reveal text dimmed under caption, hard to read"
+   ],
+   [
+    14,
+    "'GABO, SECOND THREE:' tiny, confusing, no quote follows"
+   ],
+   [
+    14,
+    "'GABO, SECOND THREE:' tiny, confusing, nothing follows"
+   ],
+   [
+    17,
+    "Victory word cropped to 'ictor', crew win unclear"
+   ],
+   [
+    17,
+    "Victory word cropped, caption covers it"
+   ]
+  ]
+ },
+ "crew": "crew",
+ "to_human": false,
+ "why": "all judges, both orders: flagship is better"
+}

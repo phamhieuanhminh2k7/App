@@ -1,0 +1,338 @@
+{
+ "id": "pov_r1_pair",
+ "a": {
+  "label": "flagship",
+  "path": "cache/formats-test/pov/r1_flagship.mp4"
+ },
+ "b": {
+  "label": "crew",
+  "path": "formats/pov_meme/runs/1218_180355/video.mp4"
+ },
+ "fps": 2.0,
+ "w": 180,
+ "judges": [
+  {
+   "who": "sonnet",
+   "order": "ab",
+   "winner": "a",
+   "sure": 2,
+   "faults": {
+    "a": [
+     {
+      "at": 26.8,
+      "what": "Xavier 'Lie' placed after Victory; the punchline lands out of order",
+      "bad": 3
+     },
+     {
+      "at": 18.2,
+      "what": "Voting Results cropped at the edge, numbers unreadable",
+      "bad": 2
+     },
+     {
+      "at": 7.2,
+      "what": "Anime reaction holds about 2s on a face, then repeats later",
+      "bad": 1
+     },
+     {
+      "at": 10.8,
+      "what": "GABO XDDD text cut off at the right edge, tiny",
+      "bad": 2
+     },
+     {
+      "at": 0.2,
+      "what": "Emergency button text cropped at the bottom and sides",
+      "bad": 1
+     },
+     {
+      "at": 21.2,
+      "what": "Ejection text on plain starfield is small and dull",
+      "bad": 1
+     },
+     {
+      "at": 24.8,
+      "what": "Victory slowly fades in, a dull beat",
+      "bad": 1
+     }
+    ],
+    "b": [
+     {
+      "at": 8.2,
+      "what": "Empty grey card with no text holds about 4s",
+      "bad": 3
+     },
+     {
+      "at": 28.2,
+      "what": "Video ends on a stray WhaleShark 'Yellow' card after Victory, out of order",
+      "bad": 3
+     },
+     {
+      "at": 16.8,
+      "what": "'blacks imp has' text cut off at the edge, unreadable",
+      "bad": 2
+     },
+     {
+      "at": 18.2,
+      "what": "Voting Results cropped, numbers unreadable and no clear reveal",
+      "bad": 2
+     },
+     {
+      "at": 2.8,
+      "what": "WhaleShark 'Yellow' holds about 2s; the card repeats later",
+      "bad": 1
+     },
+     {
+      "at": 21.2,
+      "what": "Ejection text on plain starfield is small and dull",
+      "bad": 1
+     }
+    ]
+   },
+   "missing": {
+    "a": [
+     "Yellow's 'Lie' reply sits at the very end, after Victory, out of order",
+     "Voting Results shown only briefly, vote counts hard to read",
+     "Winners line-up and GAME COMPLETE absent",
+     "Orange 'blacks imp: ok' shown but GABO 'O YELLOW' is placed late; the 'Pls trust rose' beat is present"
+    ],
+    "b": [
+     "Salami's own lines ('trust me', 'it is yellow', 'for sure', 'I saw him viper') are missing, so the 'trust me' setup is lost",
+     "GABO XDDD and GABO 'O YELLOW' missing",
+     "Voting Results counts hard to read",
+     "Winners line-up and GAME COMPLETE absent"
+    ]
+   },
+   "why": "X keeps Salami's 'trust me' setup and the joke's backbone, while Y drops all of Salami's lines, shows an empty card for 4s, and breaks off with cut-off text and a stray card.",
+   "worth": 0.0636
+  },
+  {
+   "who": "sonnet",
+   "order": "ba",
+   "winner": "a",
+   "sure": 3,
+   "faults": {
+    "b": [
+     {
+      "at": 8.2,
+      "what": "Blank grey chat card with no text for about 4 seconds",
+      "bad": 3
+     },
+     {
+      "at": 2.8,
+      "what": "Rose's 'trust me' missing; story opens on WhaleShark's reply",
+      "bad": 3
+     },
+     {
+      "at": 16.8,
+      "what": "Card text 'blacks imp has' cut off at frame edge; wrong message",
+      "bad": 3
+     },
+     {
+      "at": 9.2,
+      "what": "Empty card holds 3+ seconds, dull and looks broken",
+      "bad": 3
+     },
+     {
+      "at": 3.2,
+      "what": "WhaleShark 'Yellow' card holds too long, repeating",
+      "bad": 1
+     },
+     {
+      "at": 24.2,
+      "what": "Victory then WhaleShark card; ends without Lie punchline",
+      "bad": 2
+     },
+     {
+      "at": 0.8,
+      "what": "Meeting button text 'REQUESTE' cut off at edge",
+      "bad": 1
+     },
+     {
+      "at": 18.2,
+      "what": "Voting Results small and cropped; votes unreadable",
+      "bad": 2
+     }
+    ],
+    "a": [
+     {
+      "at": 10.8,
+      "what": "GABO XDDD text cut off at card edge and tiny",
+      "bad": 2
+     },
+     {
+      "at": 19.2,
+      "what": "Voting Results zoomed and cropped, vote counts unreadable",
+      "bad": 2
+     },
+     {
+      "at": 0.8,
+      "what": "Meeting text 'REQUESTE' cut off at frame edge",
+      "bad": 1
+     },
+     {
+      "at": 7.2,
+      "what": "Anime reaction holds 1.5s with little content",
+      "bad": 1
+     },
+     {
+      "at": 13.2,
+      "what": "Second anime insert adds delay between chat cards",
+      "bad": 1
+     },
+     {
+      "at": 25.8,
+      "what": "Winners line-up cut at right edge, brief",
+      "bad": 1
+     },
+     {
+      "at": 22.0,
+      "what": "Ejection text small and dim on black",
+      "bad": 1
+     }
+    ]
+   },
+   "missing": {
+    "b": [
+     "Salami's own lines 'trust me', 'it is yellow', 'for sure', 'I saw him viper' (Rose never speaks)",
+     "GABO XDDD reaction cut off and unreadable",
+     "Orange 'ok' reaction missing",
+     "Punchline card 'Lie' not shown in the sheets",
+     "Winners line-up only brief"
+    ],
+    "a": [
+     "Voting count text only partly visible (cropped zoom)",
+     "Winners line-up brief, no GAME COMPLETE"
+    ]
+   },
+   "why": "Y tells the full joke with Salami's 'trust me' lines and ends on Yellow's 'Lie' punchline, while X has blank cards, no Rose lines and no punchline.",
+   "worth": 0.0634
+  }
+ ],
+ "made": "2026-12-18 18:04",
+ "per_judge": {
+  "sonnet": "a"
+ },
+ "verdict": "a",
+ "agree": true,
+ "worth": 0.127,
+ "faults": {
+  "a": [
+   [
+    0,
+    "Emergency button text cropped at the bottom and sides"
+   ],
+   [
+    1,
+    "Meeting text 'REQUESTE' cut off at frame edge"
+   ],
+   [
+    7,
+    "Anime reaction holds 1.5s with little content"
+   ],
+   [
+    7,
+    "Anime reaction holds about 2s on a face, then repeats later"
+   ],
+   [
+    11,
+    "GABO XDDD text cut off at card edge and tiny"
+   ],
+   [
+    11,
+    "GABO XDDD text cut off at the right edge, tiny"
+   ],
+   [
+    13,
+    "Second anime insert adds delay between chat cards"
+   ],
+   [
+    18,
+    "Voting Results cropped at the edge, numbers unreadable"
+   ],
+   [
+    19,
+    "Voting Results zoomed and cropped, vote counts unreadable"
+   ],
+   [
+    21,
+    "Ejection text on plain starfield is small and dull"
+   ],
+   [
+    22,
+    "Ejection text small and dim on black"
+   ],
+   [
+    25,
+    "Victory slowly fades in, a dull beat"
+   ],
+   [
+    26,
+    "Winners line-up cut at right edge, brief"
+   ],
+   [
+    27,
+    "Xavier 'Lie' placed after Victory; the punchline lands out of order"
+   ]
+  ],
+  "b": [
+   [
+    1,
+    "Meeting button text 'REQUESTE' cut off at edge"
+   ],
+   [
+    3,
+    "Rose's 'trust me' missing; story opens on WhaleShark's reply"
+   ],
+   [
+    3,
+    "WhaleShark 'Yellow' card holds too long, repeating"
+   ],
+   [
+    3,
+    "WhaleShark 'Yellow' holds about 2s; the card repeats later"
+   ],
+   [
+    8,
+    "Blank grey chat card with no text for about 4 seconds"
+   ],
+   [
+    8,
+    "Empty grey card with no text holds about 4s"
+   ],
+   [
+    9,
+    "Empty card holds 3+ seconds, dull and looks broken"
+   ],
+   [
+    17,
+    "'blacks imp has' text cut off at the edge, unreadable"
+   ],
+   [
+    17,
+    "Card text 'blacks imp has' cut off at frame edge; wrong message"
+   ],
+   [
+    18,
+    "Voting Results cropped, numbers unreadable and no clear reveal"
+   ],
+   [
+    18,
+    "Voting Results small and cropped; votes unreadable"
+   ],
+   [
+    21,
+    "Ejection text on plain starfield is small and dull"
+   ],
+   [
+    24,
+    "Victory then WhaleShark card; ends without Lie punchline"
+   ],
+   [
+    28,
+    "Video ends on a stray WhaleShark 'Yellow' card after Victory, out of order"
+   ]
+  ]
+ },
+ "crew": "crew",
+ "to_human": true,
+ "why": "only Sonnet judged and it prefers flagship: Opus must confirm (Sonnet misses story beats)"
+}

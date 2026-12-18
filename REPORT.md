@@ -321,3 +321,59 @@ point where more instructions stop helping; kinds of video need different branch
   changed the wrong caption, and Claude had switched the final review off. After the repairs, two runs: all six effects there and right, $0.09 and about a minute each.
 - Two code reviews (22 faults, mended). Not good yet: captions of different parts get different sizes; "go on" after stopping a plan run is not there; one run per measurement.
 - The costs are what Claude Code itself reports for each agent; they were not checked against a bill.
+
+## 14. Formats, round 2: a better judge, the price-quality curve, a style learnt from another channel (2026-12-18, evening)
+The owner: the first videos of a kind are made by the flagship with his notes, then copied at once by cheaper agents, a different one per job; the aim is to know where the price can
+fall a lot, where a lower price means lower quality, and where that is acceptable. Agents judge first, the owner later; the app never says "I can't": what it is unsure of becomes a
+try-out with one question.
+- **A judge that compares** (`tools/format_pair.py`, skill `video-judge`): two videos of the same input as files, 2 frames a second at 180 px, every judge in both orders, the input
+  given (what happens, the joke), faults per second, the beats each leaves out. Checked on itself with copies spoiled on purpose:
+
+| Check | Sonnet | Opus | Haiku |
+|---|---|---|---|
+| flagship against round 1's crew video (twice) | flagship, flagship | flagship | flagship, then flips |
+| words cut off at the edge / caption covered | caught / caught | - | caught / flips |
+| a key beat cut out | flips | caught | - |
+| identical copy | tie | - | - |
+| without the input given | tie, flips | - | flips |
+
+  Cost of a pair (21 s): Sonnet $0.09, Opus $0.18, Haiku $0.005; the same pair again a quarter. 1 frame a second is too few (verdicts flip). Rule: settled only when every judge says
+  the same in both orders; Sonnet first, Opus whenever the verdict decides something (Sonnet prefers the shorter video and misses story beats); Haiku is not a judge; splits, ties
+  between variants, sound and the first 3 videos of a new workflow version go to the owner.
+- **The curve on meme_short** (clip 3 and a new moment "meme 4"; the edit list by Opus, $0.10-0.11, is inside every price; flagship $1.3 and $2.4):
+
+| Step | Price a video | Clip 3: Sonnet / Opus | Meme 4: Sonnet |
+|---|---|---|---|
+| S0 one pass (Haiku aims, code sends the calls) | $0.12 | flagship / flagship | flagship |
+| S1 + Haiku checker that sees the result, faults back once | $0.14 | split / flagship | not judged |
+| S2 + Sonnet checker | $0.18 | flagship / - | not judged |
+| S3 Sonnet aims + Sonnet checker | $0.51 | split / flagship | run broke |
+| S4 + Opus final review with one repair round | $0.75 | flagship / flagship | stopped (cap) |
+| S5 the flagship's OWN edit list, Haiku aims, code | $0.01 | flagship / flagship | flagship |
+
+  No step reached the flagship: 0 wins, 0 ties. What differs, as the judges wrote it: cut-outs cropped or dimmed, small chat text, the reveal or Victory dark or missing. S5 shows the
+  gap is in the build (cut-out boxes, layout, dimming) and not in the edit list or in eyes added afterwards; the flagship gets it right because it looks at each result and corrects in
+  its chat. Per job: sending the fixed calls comes down to code at the same quality (new: the plan field `calls`, $0.03 to $0.01 a video); the edit list stays with Opus; aiming
+  does not come down - not to Haiku, and Sonnet plus checkers plus an Opus review at $0.75 still lose. For this format today: the flagship, or the owner accepts a clearly weaker video
+  at a tenth of the price.
+- **Fixed from round 1:** the judge (above); a job handed down on replay alone is marked unconfirmed until a whole video is pair-judged (`formats.unconfirmed`, `formats.confirm`);
+  a still frame no longer gets sound (its calls were refused); code sends exact calls instead of paying Haiku to pass them on.
+- **A style learnt from another channel, the whole journey** (format `pov_meme`, from the reader's YASB style; `tools/format_pov.py`): Opus in the app's chat made two examples from
+  the owner's recordings (35 s and 28 s; game band on black, POV bubble, one chat card at a time with flash, zoom punch and hit, Light reactions, typed ejection text, Victory, a last
+  card as the punchline), one owner note each (cards too small, eject text typed in; eject over the map, Game Complete instead of Victory). Diary estimate: $3.6 and $6.5 (the second
+  in the same long chat; fresh chats for the later ones cost $2.3 and $2.1). Taken apart by code into beats (game, card, react, votes, eject, victory); code builds every call from the
+  beats. Replay: the beats writer Haiku/Sonnet/Opus 9.3/9.0/8.8 and 7.4/8.9/10 of 10 on shape only (unconfirmed); aiming the cards: code (the bottom chat slot) 4.8/4.5, Sonnet
+  4.9/4.0 at $0.12-0.20, Haiku 0 (boxes elsewhere). One further moment ("trust me") made by the workflow: Opus beats $0.09 + code, against the flagship's $2.3: Sonnet both orders
+  prefers the flagship (the crew's cards showed wrong or empty lines: code's bottom slot); "like the channel" (frames of a real YASB video as reference): split, 4.5 and 4.5 of 10;
+  what both lack: the channel's rounded pill with emoji, a watermark, meme pictures, voices, faster cuts. The second moment ("the Judge has spoken", a defeat) has a flagship video
+  but no crew video: the cap was reached.
+- **Material the owner would have to give** (`format.json` `material_missing`): the channel's meme pictures (anime screams, a streamer with headphones, L), voices that read the
+  chat (no text-to-speech: paid), a watermark of his own. Used instead: the Light clips and his "what"/"dang it" reactions.
+- **Try-outs and the waiting list:** `formats/<name>/queue.json` (contract in `formats/README.md`, for the page agent) with `formats.ask` and `formats.answer`; `tools/format_tryout.py`.
+  The finding "pointing stickers" became two versions of the votes stretch, with and without the red arrow, in 30 s and two short renders, no model: one question waits in the list.
+  The answer makes it sure (a rule with its source) or removes it. Three items wait: the try-out, the "trust me" pair, the material question; meme_short has the S4 pair.
+- **The runner** (`engine/crew.py`): plan fields `calls` (exact calls per job, sent by code; a job with `who: "code"` pays no model; refused calls go to the job's model to mend),
+  `promise: false` (plan or part), `check_by` and `review_by` (the checker's and reviewer's models); the promise check sees repeats and an `enter` on things other than shots.
+- **Spend:** about $22.7 against the cap of $22 (flagship chats by the diary $17.0, of which $6.5 one long chat; agents $5.8). Stopped there: meme 4 S3/S4, the second pov crew run.
+- **Not verified:** one run per cell; the beats replay scores only the shape; the Sonnet checker with re-aiming in `format_pov.py run` was written but never run; nobody listened to
+  any sound; meme 4's S1 and S2 were made but not judged; the costs are what Claude Code reports, not a bill.

@@ -1,0 +1,344 @@
+{
+ "id": "curve_meme4_S5",
+ "a": {
+  "label": "flagship",
+  "path": "cache/formats-test/curve/meme4_flagship.mp4"
+ },
+ "b": {
+  "label": "crew",
+  "path": "formats/meme_short/runs/1218_175827/video.mp4"
+ },
+ "fps": 2.0,
+ "w": 180,
+ "judges": [
+  {
+   "who": "sonnet",
+   "order": "ab",
+   "winner": "a",
+   "sure": 3,
+   "faults": {
+    "a": [
+     {
+      "at": 0.5,
+      "what": "Intro frame is cropped; top text and chat cut off by frame edge",
+      "bad": 1
+     },
+     {
+      "at": 2.2,
+      "what": "Captions overlap chat lines, covering usernames",
+      "bad": 1
+     },
+     {
+      "at": 4.5,
+      "what": "'ME: OK NEXT' hold on mostly empty chat area is dull",
+      "bad": 1
+     },
+     {
+      "at": 8.2,
+      "what": "'FINALLY SOMEONE ASKS' covers the Lime 'yep' line",
+      "bad": 1
+     },
+     {
+      "at": 10.2,
+      "what": "Captions cover the chat text they refer to",
+      "bad": 1
+     },
+     {
+      "at": 20.5,
+      "what": "Dead blank frames with only chat box before the end",
+      "bad": 2
+     },
+     {
+      "at": 22.0,
+      "what": "Ends on a rewind to 'Its me' with no reveal; repeats earlier moment",
+      "bad": 2
+     },
+     {
+      "at": 12.0,
+      "what": "Chat text small, window edge crops names",
+      "bad": 1
+     }
+    ],
+    "b": [
+     {
+      "at": 0.5,
+      "what": "Dark dim intro with tiny caption barely readable",
+      "bad": 2
+     },
+     {
+      "at": 7.5,
+      "what": "Glitchy stripe cut-outs make the chat nearly unreadable",
+      "bad": 3
+     },
+     {
+      "at": 10.2,
+      "what": "Chat cut-outs cropped at edges, text clipped",
+      "bad": 2
+     },
+     {
+      "at": 13.5,
+      "what": "'Triounable Stars' cut-out holds long with no caption or joke",
+      "bad": 2
+     },
+     {
+      "at": 16.0,
+      "what": "Frames mostly blank white bars with tiny text, dull",
+      "bad": 3
+     },
+     {
+      "at": 19.5,
+      "what": "'imp bro' and 'Ss' beats are tiny and lost",
+      "bad": 2
+     },
+     {
+      "at": 20.5,
+      "what": "Blank ending with no payoff or caption",
+      "bad": 2
+     },
+     {
+      "at": 5.0,
+      "what": "Almost no meme captions; no hard reveal",
+      "bad": 2
+     }
+    ]
+   },
+   "missing": {
+    "a": [
+     "no hard reveal or ending beat; stops at 'imp bro' and a cut to earlier meeting section",
+     "'Lets go' reply shown only as 'ME, CONVINCED' caption on Salami line, fine; 'Ss' shown"
+    ],
+    "b": [
+     "Gamester 'ok' shown only in dim intro; no punchline captions after 'imp bro'",
+     "'Ss' reply and 'Its me gng' not clearly shown",
+     "'thats not nice lime' and 'imp bro' only as tiny fragments",
+     "'Lets go' tiny and cut off"
+    ]
+   },
+   "why": "X has big readable captions and shows nearly every chat beat in order, while Y is glitchy, tiny, mostly blank and loses the story.",
+   "worth": 0.0479
+  },
+  {
+   "who": "sonnet",
+   "order": "ba",
+   "winner": "a",
+   "sure": null,
+   "faults": {
+    "b": [
+     {
+      "at": 0.2,
+      "what": "Dark opening with cut-off meeting text behind title; nothing readable",
+      "bad": 2
+     },
+     {
+      "at": 5.0,
+      "what": "Chat cut-outs cropped at edges, neighbouring lines bleed in",
+      "bad": 2
+     },
+     {
+      "at": 8.0,
+      "what": "Same chat cut-out holds long, dull; screen mostly white",
+      "bad": 2
+     },
+     {
+      "at": 13.0,
+      "what": "Triounable 'Stars' cut-out cropped; big white empty space",
+      "bad": 2
+     },
+     {
+      "at": 16.0,
+      "what": "Lots of white; 'Lets go' and 'nice lime' cut off at edge",
+      "bad": 3
+     },
+     {
+      "at": 18.0,
+      "what": "Frames of blank white chat, no captions, no meme feel",
+      "bad": 3
+     },
+     {
+      "at": 20.5,
+      "what": "Video goes empty/dark after 20s, ending with no payoff",
+      "bad": 3
+     },
+     {
+      "at": 22.0,
+      "what": "Loops back to earlier meeting frames, out of order",
+      "bad": 3
+     }
+    ],
+    "a": [
+     {
+      "at": 0.2,
+      "what": "Opening frames cluttered with cropped chat lines behind title",
+      "bad": 1
+     },
+     {
+      "at": 4.0,
+      "what": "Cyan 'pur next?' small, with stray 'Who' text cut at edge",
+      "bad": 1
+     },
+     {
+      "at": 15.0,
+      "what": "'Voti' text cut off at frame edge",
+      "bad": 1
+     },
+     {
+      "at": 20.0,
+      "what": "Last chat frame and typing cursor dull, little caption",
+      "bad": 1
+     },
+     {
+      "at": 21.5,
+      "what": "Recap 'He told us' repeats earlier chat, slightly redundant",
+      "bad": 1
+     }
+    ]
+   },
+   "missing": {
+    "b": [
+     "Cyan 'pur next?' shown only briefly; 'Lets go' and Tan 'thats not nice lime' barely readable",
+     "Lime 'yep' and 'imp bro' missing or unreadable",
+     "Ss reply from Purple not shown clearly",
+     "no ending punch or reveal"
+    ],
+    "a": [
+     "no reveal (none in clip)",
+     "Cyan 'pur next?' shown only as small cut-out"
+    ]
+   },
+   "why": "Y has big captions and readable chat that follow the story beat by beat, while X is mostly white empty frames, cropped text and no ending.",
+   "worth": 0.0464
+  }
+ ],
+ "made": "2026-12-18 18:04",
+ "per_judge": {
+  "sonnet": "a"
+ },
+ "verdict": "a",
+ "agree": true,
+ "worth": 0.0943,
+ "faults": {
+  "a": [
+   [
+    0,
+    "Intro frame is cropped; top text and chat cut off by frame edge"
+   ],
+   [
+    0,
+    "Opening frames cluttered with cropped chat lines behind title"
+   ],
+   [
+    2,
+    "Captions overlap chat lines, covering usernames"
+   ],
+   [
+    4,
+    "'ME: OK NEXT' hold on mostly empty chat area is dull"
+   ],
+   [
+    4,
+    "Cyan 'pur next?' small, with stray 'Who' text cut at edge"
+   ],
+   [
+    8,
+    "'FINALLY SOMEONE ASKS' covers the Lime 'yep' line"
+   ],
+   [
+    10,
+    "Captions cover the chat text they refer to"
+   ],
+   [
+    12,
+    "Chat text small, window edge crops names"
+   ],
+   [
+    15,
+    "'Voti' text cut off at frame edge"
+   ],
+   [
+    20,
+    "Dead blank frames with only chat box before the end"
+   ],
+   [
+    20,
+    "Last chat frame and typing cursor dull, little caption"
+   ],
+   [
+    22,
+    "Ends on a rewind to 'Its me' with no reveal; repeats earlier moment"
+   ],
+   [
+    22,
+    "Recap 'He told us' repeats earlier chat, slightly redundant"
+   ]
+  ],
+  "b": [
+   [
+    0,
+    "Dark dim intro with tiny caption barely readable"
+   ],
+   [
+    0,
+    "Dark opening with cut-off meeting text behind title; nothing readable"
+   ],
+   [
+    5,
+    "Almost no meme captions; no hard reveal"
+   ],
+   [
+    5,
+    "Chat cut-outs cropped at edges, neighbouring lines bleed in"
+   ],
+   [
+    8,
+    "Glitchy stripe cut-outs make the chat nearly unreadable"
+   ],
+   [
+    8,
+    "Same chat cut-out holds long, dull; screen mostly white"
+   ],
+   [
+    10,
+    "Chat cut-outs cropped at edges, text clipped"
+   ],
+   [
+    13,
+    "Triounable 'Stars' cut-out cropped; big white empty space"
+   ],
+   [
+    14,
+    "'Triounable Stars' cut-out holds long with no caption or joke"
+   ],
+   [
+    16,
+    "Frames mostly blank white bars with tiny text, dull"
+   ],
+   [
+    16,
+    "Lots of white; 'Lets go' and 'nice lime' cut off at edge"
+   ],
+   [
+    18,
+    "Frames of blank white chat, no captions, no meme feel"
+   ],
+   [
+    20,
+    "'imp bro' and 'Ss' beats are tiny and lost"
+   ],
+   [
+    20,
+    "Blank ending with no payoff or caption"
+   ],
+   [
+    20,
+    "Video goes empty/dark after 20s, ending with no payoff"
+   ],
+   [
+    22,
+    "Loops back to earlier meeting frames, out of order"
+   ]
+  ]
+ },
+ "crew": "crew",
+ "to_human": true,
+ "why": "only Sonnet judged and it prefers flagship: Opus must confirm (Sonnet misses story beats)"
+}

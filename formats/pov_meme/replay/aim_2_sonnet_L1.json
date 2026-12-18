@@ -1,0 +1,213 @@
+{
+ "bubble": "POV : u cant type fast enough",
+ "total": 27.8,
+ "beats": [
+  {
+   "kind": "game",
+   "src": [
+    0.3,
+    1.9
+   ],
+   "dur": 1.6,
+   "punch": [
+    959,
+    539
+   ]
+  },
+  {
+   "kind": "game",
+   "src": [
+    3.6,
+    4.8
+   ],
+   "dur": 1.2,
+   "punch": null
+  },
+  {
+   "kind": "card",
+   "hold": 9,
+   "region": [
+    372,
+    600,
+    728,
+    712
+   ],
+   "big": true,
+   "dur": 1.2,
+   "who": "White",
+   "text": "Trololhaha purp hc",
+   "seen": "White avatar, Trololhaha: purp hc"
+  },
+  {
+   "kind": "card",
+   "hold": 14,
+   "region": [
+    340,
+    606,
+    872,
+    702
+   ],
+   "big": false,
+   "dur": 1.6,
+   "who": "Kaido",
+   "text": "Nana egged in shiled",
+   "seen": "Kaido Nana egged in shiled"
+  },
+  {
+   "kind": "react",
+   "clip": "react_think",
+   "from": 0,
+   "dur": 1.0
+  },
+  {
+   "kind": "card",
+   "hold": 22.5,
+   "region": [
+    358,
+    600,
+    798,
+    708
+   ],
+   "big": true,
+   "dur": 1.6,
+   "who": "Kaido",
+   "text": "Nana ss into gray",
+   "seen": "Kaido Nana ss into gray"
+  },
+  {
+   "kind": "react",
+   "clip": "react_shock",
+   "from": 0,
+   "dur": 1.0
+  },
+  {
+   "kind": "card",
+   "hold": 21.3,
+   "region": [
+    330,
+    602,
+    850,
+    732
+   ],
+   "big": false,
+   "dur": 1.1,
+   "who": "unknown",
+   "text": "soo",
+   "seen": "not found"
+  },
+  {
+   "kind": "card",
+   "hold": 24.5,
+   "region": [
+    1172,
+    604,
+    1476,
+    722
+   ],
+   "big": true,
+   "dur": 1.1,
+   "who": "Cyan",
+   "text": "Salami so nana",
+   "seen": "Salami so nana"
+  },
+  {
+   "kind": "card",
+   "hold": 26.5,
+   "region": [
+    360,
+    600,
+    770,
+    705
+   ],
+   "big": false,
+   "dur": 1.3,
+   "who": "Purple",
+   "text": "I knew i Thankyou white",
+   "seen": "I knew i Thankyou white"
+  },
+  {
+   "kind": "card",
+   "hold": 38.5,
+   "region": [
+    342,
+    500,
+    566,
+    626
+   ],
+   "big": true,
+   "dur": 1.1,
+   "who": "wallyt",
+   "text": "gg",
+   "seen": "wallyt gg"
+  },
+  {
+   "kind": "react",
+   "clip": "react_smirk",
+   "from": 0,
+   "dur": 1.2
+  },
+  {
+   "kind": "votes",
+   "hold": 53.2,
+   "dur": 2.2,
+   "arrow": [
+    960,
+    290
+   ],
+   "at": [
+    959,
+    450
+   ]
+  },
+  {
+   "kind": "eject",
+   "src": [
+    59.5,
+    65.7
+   ],
+   "dur": 5.0,
+   "lines": [
+    "Carelofty was An Impostor.",
+    "0 Impostors remain."
+   ]
+  },
+  {
+   "kind": "victory",
+   "src": [
+    66.7,
+    68.2
+   ],
+   "dur": 3.0
+  },
+  {
+   "kind": "card",
+   "hold": 77.8,
+   "region": [
+    372,
+    616,
+    596,
+    734
+   ],
+   "big": true,
+   "dur": 1.1,
+   "who": "Black",
+   "text": "Sus Ggs",
+   "seen": "Black avatar, Sus, Ggs"
+  },
+  {
+   "kind": "card",
+   "hold": 77.8,
+   "region": [
+    330,
+    602,
+    850,
+    732
+   ],
+   "big": true,
+   "dur": 1.5,
+   "who": "nana",
+   "text": "ss into gray",
+   "seen": "not found"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "rows": [
+  {
+   "job": "aim",
+   "example": "1",
+   "who": "code",
+   "level": "L2",
+   "price": 0.0,
+   "score": 4.76,
+   "seconds": 0
+  },
+  {
+   "job": "aim",
+   "example": "1",
+   "who": "haiku",
+   "level": "L1",
+   "price": 0.0085,
+   "score": 0.0,
+   "seconds": 87
+  },
+  {
+   "job": "aim",
+   "example": "1",
+   "who": "sonnet",
+   "level": "L1",
+   "price": 0.204,
+   "score": 4.92,
+   "seconds": 135
+  },
+  {
+   "job": "aim",
+   "example": "2",
+   "who": "code",
+   "level": "L2",
+   "price": 0.0,
+   "score": 4.48,
+   "seconds": 0
+  },
+  {
+   "job": "aim",
+   "example": "2",
+   "who": "haiku",
+   "level": "L1",
+   "price": 0.0051,
+   "score": 0.0,
+   "seconds": 52
+  },
+  {
+   "job": "aim",
+   "example": "2",
+   "who": "sonnet",
+   "level": "L1",
+   "price": 0.1206,
+   "score": 4.03,
+   "seconds": 90
+  }
+ ]
+}

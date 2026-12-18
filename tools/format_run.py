@@ -4,8 +4,8 @@
 import os, sys, json, time, argparse
 from format_lib import formats, ask, json_in, tool, post, get, plan_now, frames, book, spent
 from format_replay import edl_prompt
-def run(fmt, inp, media, title, dry=False, edl=None):
-    wf = formats.read(fmt, "workflow.json"); J = {j["id"]: j for j in wf["jobs"]}; rid = time.strftime("%m%d_%H%M%S"); out = f"runs/{rid}"
+def run(fmt, inp, media, title, dry=False, edl=None, eyes=None, render=True):
+    wf = formats.read(fmt, "workflow.json"); wf = {**wf, "eyes": eyes} if eyes is not None else wf; J = {j["id"]: j for j in wf["jobs"]}; rid = time.strftime("%m%d_%H%M%S"); out = f"runs/{rid}"
     est = J["edl"].get("price", 0.03) + sum(j.get("price", 0) for k, j in J.items() if k != "edl") + (0.10 if wf.get("review") else 0)
     print(f"workflow v{wf['version']}: about ${est:.2f} (spent so far ${spent():.2f})")
     if dry: return
@@ -26,8 +26,13 @@ def run(fmt, inp, media, title, dry=False, edl=None):
     pl = plan_now(); formats.write(fmt, f"{out}/cutlist.json", formats.cutlist(json.load(open(os.path.join(folder, "project.json"), encoding="utf-8"))))
     res = {"id": rid, "title": title, "workflow": wf["version"], "edl_worth": round(w_edl, 4), "crew_worth": round(s["worth"], 4), "worth": round(w_edl + s["worth"], 4), "seconds": round(time.time() - t0), "state": s["state"], "video": folder,
            "jobs": [{"id": j["id"], "model": j.get("model"), "state": j["state"], "worth": j["worth"]} for j in s["jobs"]], "report": s.get("report", "")}
+    res["eyes"] = wf.get("eyes") or {}
+    if render:
+        from format_pair import render as rend
+        try: res["file"] = rend(folder, formats.home(fmt, out, "video.mp4")).replace("\\", "/")
+        except Exception as e: res["file"] = None; res["render_error"] = str(e)[:300]
     formats.write(fmt, f"{out}/run.json", res); T = [round(pl["total"] * (k + 0.5) / 12, 2) for k in range(12)]; open(formats.home(fmt, out, "frames.jpg"), "wb").write(frames(T))
     print(json.dumps({k: res[k] for k in ("worth", "edl_worth", "crew_worth", "seconds", "state")}), "\n", "\n".join(f"  {j['id']} {j['model']} {j['state']} ${j['worth']:.3f}" for j in res["jobs"])); return rid
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("format"); ap.add_argument("input"); ap.add_argument("media", nargs="+"); ap.add_argument("--title", default="crew video"); ap.add_argument("--dry", action="store_true"); ap.add_argument("--edl", help="an edit list made before (a run's edl.json): the edit list job is not paid again"); g = ap.parse_args()
-    run(g.format, g.input, [os.path.abspath(m).replace("\\", "/") for m in g.media], g.title, g.dry, json.load(open(g.edl, encoding="utf-8")) if g.edl else None)
+    ap = argparse.ArgumentParser(); ap.add_argument("format"); ap.add_argument("input"); ap.add_argument("media", nargs="+"); ap.add_argument("--title", default="crew video"); ap.add_argument("--dry", action="store_true"); ap.add_argument("--edl", help="an edit list made before (a run's edl.json): the edit list job is not paid again"); ap.add_argument("--eyes", help='JSON: {"check": "haiku"|"sonnet", "aim": "sonnet", "review": "opus", "review_rounds": 1}'); ap.add_argument("--no-render", action="store_true"); g = ap.parse_args()
+    run(g.format, g.input, [os.path.abspath(m).replace("\\", "/") for m in g.media], g.title, g.dry, json.load(open(g.edl, encoding="utf-8")) if g.edl else None, json.loads(g.eyes) if g.eyes else None, not g.no_render)

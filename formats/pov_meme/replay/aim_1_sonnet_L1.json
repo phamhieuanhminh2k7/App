@@ -1,0 +1,294 @@
+{
+ "bubble": "POV : the impostor literally just tells u",
+ "total": 35.3,
+ "beats": [
+  {
+   "kind": "game",
+   "src": [
+    0,
+    2
+   ],
+   "dur": 2.0,
+   "punch": [
+    940,
+    640
+   ]
+  },
+  {
+   "kind": "game",
+   "src": [
+    2,
+    3.3
+   ],
+   "dur": 1.3,
+   "punch": null
+  },
+  {
+   "kind": "card",
+   "hold": 10.5,
+   "region": [
+    340,
+    322,
+    548,
+    440
+   ],
+   "big": true,
+   "dur": 1.3,
+   "who": "Owowiwawa",
+   "text": "Its me",
+   "seen": "Owowiwawa Its me"
+  },
+  {
+   "kind": "react",
+   "clip": "react_shock",
+   "from": 0,
+   "dur": 1.0
+  },
+  {
+   "kind": "card",
+   "hold": 10.5,
+   "region": [
+    1128,
+    468,
+    1438,
+    594
+   ],
+   "big": true,
+   "dur": 1.1,
+   "who": "Cyan",
+   "text": "Salami pur next?",
+   "seen": "Salami pur next?"
+  },
+  {
+   "kind": "card",
+   "hold": 10.5,
+   "region": [
+    347,
+    600,
+    670,
+    712
+   ],
+   "big": false,
+   "dur": 1.2,
+   "who": "Owowiwawa",
+   "text": "Its me gng",
+   "seen": "Owowiwawa Its me gng"
+  },
+  {
+   "kind": "react",
+   "clip": "react_cold",
+   "from": 0.5,
+   "dur": 1.1
+  },
+  {
+   "kind": "card",
+   "hold": 14,
+   "region": [
+    346,
+    622,
+    852,
+    718
+   ],
+   "big": true,
+   "dur": 1.5,
+   "who": "iloveurmom",
+   "text": "dont be a cuck green",
+   "seen": "iloveurmom dont be a cuck green"
+  },
+  {
+   "kind": "card",
+   "hold": 22,
+   "region": [
+    340,
+    622,
+    852,
+    724
+   ],
+   "big": false,
+   "dur": 1.4,
+   "who": "Gamester",
+   "text": "purple whats ur role?",
+   "seen": "Gamester purple whats ur role?"
+  },
+  {
+   "kind": "card",
+   "hold": 26.5,
+   "region": [
+    350,
+    312,
+    535,
+    424
+   ],
+   "big": true,
+   "dur": 1.0,
+   "who": "Owowiwawa",
+   "text": "Ss",
+   "seen": "Owowiwawa Ss"
+  },
+  {
+   "kind": "react",
+   "clip": "react_laugh",
+   "from": 0,
+   "dur": 1.2
+  },
+  {
+   "kind": "card",
+   "hold": 26.5,
+   "region": [
+    1158,
+    456,
+    1424,
+    590
+   ],
+   "big": false,
+   "dur": 0.9,
+   "who": "Salami",
+   "text": "Lets go",
+   "seen": "Salami Lets go"
+  },
+  {
+   "kind": "card",
+   "hold": 26.5,
+   "region": [
+    178,
+    308,
+    402,
+    364
+   ],
+   "big": true,
+   "dur": 1.3,
+   "who": "stars",
+   "text": "thats not nice lime",
+   "seen": "stars thats not nice lime"
+  },
+  {
+   "kind": "card",
+   "hold": 29,
+   "region": [
+    352,
+    606,
+    624,
+    702
+   ],
+   "big": false,
+   "dur": 1.0,
+   "who": "iloveurmom",
+   "text": "imp bro",
+   "seen": "iloveurmom imp bro"
+  },
+  {
+   "kind": "card",
+   "hold": 36,
+   "region": [
+    340,
+    456,
+    704,
+    558
+   ],
+   "big": true,
+   "dur": 1.2,
+   "who": "Triounable",
+   "text": "Stars okay ?",
+   "seen": "Triounable Stars okay ?"
+  },
+  {
+   "kind": "card",
+   "hold": 36,
+   "region": [
+    1120,
+    576,
+    1396,
+    716
+   ],
+   "big": false,
+   "dur": 1.1,
+   "who": "Salami",
+   "text": "It is purple",
+   "seen": "Salami It is purple"
+  },
+  {
+   "kind": "card",
+   "hold": 41.5,
+   "region": [
+    344,
+    614,
+    752,
+    734
+   ],
+   "big": true,
+   "dur": 1.2,
+   "who": "stars",
+   "text": "its not me blue",
+   "seen": "stars its not me blue"
+  },
+  {
+   "kind": "react",
+   "clip": "react_think",
+   "from": 0,
+   "dur": 1.1
+  },
+  {
+   "kind": "card",
+   "hold": 50,
+   "region": [
+    336,
+    616,
+    1110,
+    722
+   ],
+   "big": true,
+   "dur": 2.5,
+   "who": "iloveurmom",
+   "text": "do u even know what that means tan",
+   "seen": "iloveurmom: do u even know what that means tan"
+  },
+  {
+   "kind": "votes",
+   "hold": 52.5,
+   "dur": 2.2,
+   "arrow": [
+    420,
+    150
+   ],
+   "at": [
+    700,
+    560
+   ]
+  },
+  {
+   "kind": "eject",
+   "src": [
+    57.5,
+    63.8
+   ],
+   "dur": 4.5,
+   "lines": [
+    "Owowiwawa was An Impostor.",
+    "0 Impostors remain."
+   ]
+  },
+  {
+   "kind": "victory",
+   "src": [
+    64.6,
+    67.6
+   ],
+   "dur": 3.0
+  },
+  {
+   "kind": "card",
+   "hold": 50,
+   "region": [
+    348,
+    48,
+    622,
+    142
+   ],
+   "big": true,
+   "dur": 1.2,
+   "who": "Triounable Starsss",
+   "text": "",
+   "seen": "Triounable Starsss"
+  }
+ ]
+}

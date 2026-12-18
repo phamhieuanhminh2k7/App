@@ -1,0 +1,31 @@
+{
+ "tryouts": [
+  {
+   "id": "t1",
+   "finding": "Small stickers over a frame: a red arrow in a grey box growing in, pointing-hand emoji bouncing over a grid, a shirtless-man sticker sliding across the table.",
+   "from": "style (unsure), stretch 23.4-27.4 s of pov_1_its_me_yasb",
+   "variant": {
+    "A": "a red arrow points at the votes",
+    "B": "no arrow"
+   },
+   "videos": [
+    {
+     "label": "A",
+     "path": "D:/Claude/App/formats/pov_meme/tryouts/t1/A.mp4"
+    },
+    {
+     "label": "B",
+     "path": "D:/Claude/App/formats/pov_meme/tryouts/t1/B.mp4"
+    }
+   ],
+   "queue_id": "q1",
+   "state": "waiting",
+   "made": "2026-12-18 17:48",
+   "folder": "D:/Claude/App/formats/pov_meme/tryouts/t1",
+   "cost": {
+    "models": 0.0,
+    "renders": 2
+   }
+  }
+ ]
+}

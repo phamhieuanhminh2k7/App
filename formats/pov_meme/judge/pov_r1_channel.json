@@ -1,0 +1,88 @@
+{
+ "id": "pov_r1_channel",
+ "kind": "channel",
+ "a": {
+  "label": "flagship",
+  "path": "cache/formats-test/pov/r1_flagship.mp4"
+ },
+ "b": {
+  "label": "crew",
+  "path": "formats/pov_meme/runs/1218_180355/video.mp4"
+ },
+ "refs": [
+  "cache/reader/source/iAUjjw6Asro.mp4"
+ ],
+ "judges": [
+  {
+   "who": "sonnet",
+   "order": "ab",
+   "closer": "b",
+   "score": {
+    "a": 4,
+    "b": 5
+   },
+   "missing": {
+    "a": [
+     "Caption is a tiny, wide POV bar at the top, not the channel's rounded white pill with an emoji",
+     "No YASB watermark at bottom right",
+     "Gameplay is not framed in a centered window with black bars as in the reference; the chat cards drift out of position",
+     "Chat cards alternate between sides and speakers, so the cards look scattered and not like the reference's steady strip",
+     "Anime reaction pictures are full-frame and long, not the quick small cuts of the channel",
+     "No effects such as shift or unshift icons, zoom or blur transitions",
+     "Pace is too slow, with long static card holds, and the video runs about 28s",
+     "Ending is a plain Victory screen then a trailing card, with no clean punchline end"
+    ],
+    "b": [
+     "Caption is a tiny, wide POV bar at the top, not the channel's rounded white pill with an emoji",
+     "No YASB watermark at bottom right",
+     "Chat cards are glitchy: blank white boxes from 8-12s, and clipped cards",
+     "Anime reaction pictures are full-frame and long, not the quick small cuts of the channel",
+     "No effects such as shift or unshift icons, zoom or blur transitions",
+     "Pace is slow, with long static holds, and the video runs about 29s",
+     "Ending is a plain Victory screen, with a leftover chat card after it, no clean punchline end",
+     "No actual gameplay footage with player movement, as the reference has"
+    ]
+   },
+   "why": "Both miss the channel's pill caption, YASB watermark, gameplay and effects, but Y is slightly closer with a steadier card layout and fewer repeated cards, even with its blank-card glitch.",
+   "worth": 0.0718
+  },
+  {
+   "who": "sonnet",
+   "order": "ba",
+   "closer": "a",
+   "score": {
+    "b": 4,
+    "a": 5
+   },
+   "missing": {
+    "b": [
+     "No gameplay footage in the layout: most of the video is a black frame with chat cards",
+     "Chat cards fill the middle of the frame and the game picture is not shown above them",
+     "No YASB watermark bottom right",
+     "Caption style differs: the channel uses a rounded white pill, a short one-line joke",
+     "Captions are too long, in a POV format",
+     "No shift/unshift timer cards, no body-reported or emergency-meeting overlays tied to the action",
+     "The Light Yagami reaction images are fewer and not cut to the beats",
+     "Pace is slow: the same chat card lingers for several seconds",
+     "Ending is a long Victory screen and a repeated chat card, not the channel's quick cut at a body-reported or name card"
+    ],
+    "a": [
+     "No gameplay footage in the layout: black frame with chat cards and voting screens",
+     "No YASB watermark bottom right",
+     "Caption is long POV text and not the channel's short pill",
+     "No shift/unshift timer cards or red room-name cards like Cafeteria",
+     "Chat cards alternate sides and stay on screen for long stretches, so the pace is slower than the channel's quick cuts",
+     "Ending runs on a Victory screen and a Xavier Lie card, not the channel's quick cut at a body-reported or name card",
+     "Fewer effects overall: no zoom or blur transitions, no sound-effect cards"
+    ]
+   },
+   "why": "Y is slightly closer because it cuts more often between chat cards, Light reaction pictures and the meeting screens, which gives it the channel's reaction-picture rhythm, but both lack the gameplay layout, YASB watermark and pill caption of the real video.",
+   "worth": 0.0718
+  }
+ ],
+ "made": "2026-12-18 18:05",
+ "verdict": "split",
+ "worth": 0.1436,
+ "score_a": 4.5,
+ "score_b": 4.5
+}

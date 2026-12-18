@@ -1,0 +1,54 @@
+{
+ "jobs": [
+  {
+   "id": "beats",
+   "who": "opus",
+   "level": "L2",
+   "price": 0.09,
+   "score": null,
+   "verdict": "stays with the strong model (not confirmed: the replay scores only the shape: haiku 9.3/7.4, sonnet 9.0/8.9, opus 8.8/10.0 of 10)",
+   "yardstick": {
+    "who": "opus"
+   },
+   "owns": "which chat lines become cards, reactions, the bubble, the ending",
+   "text": "tools/format_pov.py beats_prompt (L2: one accepted beat list)"
+  },
+  {
+   "id": "aim",
+   "who": "code",
+   "level": "L1",
+   "price": 0.0,
+   "score": 4.6,
+   "verdict": "code (the bottom chat slot) = Sonnet in the replay (mean overlap 0.46 vs 0.45; Sonnet $0.12-0.20 a video); Haiku 0.0 (boxes elsewhere). On the whole r1 video code's cards showed wrong or empty lines: needs eyes (a Sonnet checker + re-aim), not measured: budget",
+   "yardstick": {
+    "who": "sonnet"
+   },
+   "owns": "the box of each chat card in the recording",
+   "eyes": true
+  },
+  {
+   "id": "build",
+   "who": "code",
+   "level": "L1",
+   "price": 0.0,
+   "score": null,
+   "verdict": "code: formats calls from the beats (styles, cards, reactions, votes, eject, victory, bubble, sounds)",
+   "yardstick": {
+    "who": "code"
+   },
+   "owns": "every call"
+  }
+ ],
+ "eyes": {
+  "aim": "code",
+  "check": "sonnet",
+  "reaim": "sonnet"
+ },
+ "check": false,
+ "review": false,
+ "notes": "",
+ "hand_to_human": "skill video-judge",
+ "version": 1,
+ "why": "first workflow: beats Opus, aim code (+ Sonnet checker and re-aim as the next step), build code",
+ "saved": "2026-12-18 18:05"
+}

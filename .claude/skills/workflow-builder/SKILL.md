@@ -92,6 +92,32 @@ apply_notes) or "from now on"; which jobs; param / rule / new. It goes into `lea
   version, replay the touched jobs. Accept the cost; it is still a fraction of building anew (about $9 here).
 - Every change is a new `versions/v<k>.json`; `format_update.py undo <fmt>` goes back. The first 3 runs of a version go to the owner.
 
+## 6b. Try-outs: unsure findings become questions (round 2)
+- `format_tryout.py list <fmt>`: the reader's unsure findings, the style's unsure lines, the open questions.
+- `format_tryout.py stretch <fmt> <project> <from> <to> --finding ... --a ... --b ... --calls-b '{"remove_parts": [...]}'`: two
+  versions of ONE stretch (a copy of the project changed by code), two short renders, no model: about 30 s and $0. It becomes a
+  `tryout` item in `queue.json` with one plain question. `format_tryout.py next` rides the variant in the next video instead.
+- The owner's answer (`formats.answer(fmt, id, choice, note, scope)`) makes the finding sure (a rule in learned.json with the
+  queue id as its source, the reader's finding marked "sure (owner)") or removes it. A note is "this video" or "from now on".
+- Everything the owner must see goes through `queue.json` (contract: `formats/README.md`).
+
+## 6c. What round 2 taught (meme_short and pov_meme; numbers in REPORT.md section 14)
+- Judge whole videos only in PAIRS against the flagship's version of the same input (skill video-judge). Absolute scores lie.
+- A replay verdict is not enough: `formats.unconfirmed` lists jobs handed down on replay alone; the first whole video decides
+  (`formats.confirm`). Round 1's "aim to Haiku" did not hold: every whole crew video lost.
+- Adding eyes AFTER a weak build did not close the gap: a Haiku or Sonnet checker, Sonnet aiming, even an Opus review with one
+  repair ($0.14 to $0.75 a video) all lost to the flagship (Opus judge, both orders). Even the flagship's OWN edit list built by
+  code + Haiku aim lost. So the gap sits in the build (cut-out boxes, layout, dimming), which the flagship gets right by looking
+  at each result in its chat. Next to try: the aim job looks at its own cut-out after it (a loop per card, not per part).
+- Code that sends exact calls (plan field `calls`, `who: "code"`) costs nothing and halves the crew's cost; a refused call goes to
+  the job's model to mend.
+- For a frame with fixed slots (the meeting chat), code (the bottom slot) aimed as well as Sonnet in the replay and Haiku failed
+  (boxes elsewhere); on a new input code put wrong lines on cards. A card's words must be known to aim at it: label the
+  accepted cards first (Haiku reads a crop for $0.002).
+- A flagship chat that goes on for several videos re-reads its whole context: the second POV example cost $6.5 against $2.1-2.3
+  in a fresh chat. Start each example in a fresh chat (`drive.py fresh`) and open the video in the right SHAPE ("short" for a
+  band layout): the flagship rebuilt every video once because the test driver opened an upright one.
+
 ## 7. What it cost here (meme Shorts, 2 examples; details in WORKED.md)
 Flagship: $2.7 and $4.0 per example (first build $1.3-2.0, the rest notes in a long chat), $1.3 for the third input. Building the
 automation: take-apart $0.28, replays $1.6, runs and judges while fixing $0.45. A video by the workflow: about $0.09 (Opus edit list

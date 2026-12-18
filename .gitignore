@@ -9,3 +9,4 @@ logs/
 formats/*/examples/
 formats/*/runs/
 formats/*/replay/*.jpg
+formats/*/tryouts/

@@ -1038,6 +1038,7 @@ def stretches(script):
 def promised(plan, parts):
     """what each part was promised by name: from its brief, the plan's 'between' into it and the owner's script (if the plan carries it) -> [{part, a, b, name | quote, from}]"""
     out, ids = [], {p["id"]: p for p in parts}
+    if plan.get("promise") is False: return out                              # the plan says: nothing in its briefs is a promise (exact calls go in "calls")
     def put(p, text, where, quotes=True):
         N, Q = asked(text)
         for n in N:
@@ -1045,6 +1046,7 @@ def promised(plan, parts):
         for q in Q if quotes else []:
             if not any(x.get("quote", "").lower() == q.lower() and x["part"] == p["n"] for x in out): out.append({"part": p["n"], "a": p["a"], "b": p["b"], "quote": q, "from": where})
     for P, p in zip(plan.get("parts", []), parts):
+        if P.get("promise") is False: continue
         br = P.get("brief") or ""; put(p, " ; ".join(br.values()) if isinstance(br, dict) else br, "brief")
     for k, v in (plan.get("between") or {}).items():
         y = ids.get(k.split(">")[-1])
@@ -1101,15 +1103,17 @@ def kept(row, a, b, L):
             if k == "ramp" and inside and it.get("ramp") and (v != "slow" or min(s for _, s in it["ramp"]) < 0.8): return i["id"]
             if k == "turn" and inside and any("turn" in (c.get("set") or {}) for c in it.get("changes", [])): return i["id"]
             if k == "effect" and inside and any(e.get("type") == v for e in it.get("effects", [])): return i["id"]
+            if k == "repeat" and inside and any(c.get("every") for c in it.get("changes", [])): return i["id"]      # {"repeat": true}: a change that repeats (every/until)
+            if k == "enter_thing" and not i["shot"] and inside and (it.get("enter") or {}).get("how") == v: return i["id"]      # an enter on a sticker, text or cut-out
     return None
 def broken(promises, parts, L, jobs):
     """the promise check itself: what is missing, doubled or split, and what is left of a placeholder -> [{part, at, problem, fix, job}]"""
     V, out = names(), []; P = {p["n"]: p for p in parts}
     def builder(n, by):
         for k in by:
-            j = next((j for j in jobs if (j["part"] == n and j["kind"] == k) or (k == "transition" and j["kind"] == k and (j.get("between") or [0, 0])[1] == n)), None)
+            j = next((j for j in jobs if ((j["part"] == n and j["kind"] == k) or (k == "transition" and j["kind"] == k and (j.get("between") or [0, 0])[1] == n)) and not (j.get("calls") and not j.get("model"))), None)
             if j: return j["id"]
-        return next((j["id"] for j in reversed(jobs) if j["part"] == n and j["kind"] not in ("check", "review", "explain", "layout")), None)
+        return next((j["id"] for j in reversed(jobs) if j["part"] == n and j["kind"] not in ("check", "review", "explain", "layout") and not (j.get("calls") and not j.get("model"))), None)
     for x in promises:
         n, a, b = x["part"], x["a"], x["b"]; pid = P[n]["id"]; shots = [i for i in L if i["shot"] and a - 0.05 <= i["a"] < b - 0.05]; first = shots[0]["id"] if shots else "<shot>"
         if x.get("name"):
@@ -1151,7 +1155,13 @@ def look_over(plan):
         if k in plan and plan[k] is not None and not isinstance(plan[k], str): raise ValueError(f"{k} must be words, not {type(plan[k]).__name__}")
     for k in ("who", "level", "between"):
         if k in plan and plan[k] is not None and not isinstance(plan[k], dict): raise ValueError(f"{k} must be an object like {{\"p1.text_anim\": \"sonnet\"}}" if k != "between" else "between must be an object like {\"p1>p2\": \"whip right\"}")
+    C = plan.get("calls")
+    if C is not None and (not isinstance(C, dict) or any(not isinstance(v, list) or any(not isinstance(c, dict) for c in v) for v in C.values())): raise ValueError("calls is an object of exact calls per job, like {\"p1.text_over\": [{\"do\": ...}], \"sound\": [...]}")
+    for k in ("check_by", "review_by"):
+        if k in plan and plan[k] not in TIERS: raise ValueError(f"{k} is a model ({', '.join(TIERS)})")
+    if "promise" in plan and not isinstance(plan["promise"], bool): raise ValueError("promise is true or false")
     for k, v in (plan.get("who") or {}).items():
+        if v == "code" and k in (C or {}): continue                          # a job with exact calls and no model: code sends them
         if v not in TIERS: raise ValueError(f"who: '{k}' gets '{v}', which is not a model (there are: {', '.join(TIERS)})")
     for k, v in (plan.get("level") or {}).items():
         if v not in LEVELS: raise ValueError(f"level: '{k}' gets '{v}', which is not a level (there are: {', '.join(LEVELS)})")
@@ -1177,6 +1187,7 @@ def look_over(plan):
         if any(not a - 1e-3 <= x[0] < b for x in beats): raise ValueError(f"part {pid}: every beat must lie inside {a}-{b} s")
         br = p.get("brief")
         if br is not None and not isinstance(br, str) and not (isinstance(br, dict) and all(isinstance(v, str) for v in br.values())): raise ValueError(f"part {pid}: brief is one line of words (or an object of words per job kind)")
+        if "promise" in p and not isinstance(p["promise"], bool): raise ValueError(f"part {pid}: promise is true or false")
         if p.get("title") is not None and not isinstance(p["title"], str): raise ValueError(f"part {pid}: title must be words")
     ids = list(seen); pairs = {f"{x}>{y}" for x, y in zip(ids, ids[1:])}
     for k, v in (plan.get("between") or {}).items():
@@ -1205,15 +1216,17 @@ def expand(plan):
         into = [n for n in asked(y["brief"] if isinstance(y["brief"], str) else " ; ".join(y["brief"].values()))[0] if any("enter" in w for w in names()[n]["is"])]      # the way in that the later part's brief names is this job's to make
         add({"id": f"{key}.transition", "kind": "transition", "needs": nd, "part": None, "between": [x["n"], y["n"]], "brief": want if isinstance(want, str) else "; ".join(([f"enter: {', '.join(into)} (from the brief of {y['id']})"] if into else []) + ([plan["transitions"]] if plan.get("transitions") else []))})
     work = [j for j in jobs if KK.get(j["kind"], {}).get("tools")]
+    coded = lambda j: (force.get(j["id"]) or force.get(j["kind"])) == "code" and (j["id"] in (plan.get("calls") or {}) or j["kind"] in (plan.get("calls") or {}))
     if plan.get("check", True):
         for p in parts:
-            mine = [j for j in work if j["part"] == p["n"] or p["n"] in j.get("between", ())]; target = [j for j in mine if j["part"] == p["n"] and KK[j["kind"]].get("check")]
+            mine = [j for j in work if j["part"] == p["n"] or p["n"] in j.get("between", ())]; target = [j for j in mine if j["part"] == p["n"] and KK[j["kind"]].get("check") and not coded(j)] or [j for j in mine if j["part"] == p["n"] and not coded(j)]
             if target: add({"id": f"{p['id']}.check", "kind": "check", "needs": [j["id"] for j in mine], "part": p["n"], "target": target[-1]["id"]})
     if plan.get("sound"): add({"id": "sound", "kind": "sound", "needs": [j["id"] for j in work], "part": None, "brief": plan["sound"] if isinstance(plan["sound"], str) else ""}); work.append(jobs[-1])
     if plan.get("review", True): add({"id": "review", "kind": "review", "needs": [j["id"] for j in jobs if j["id"] != "layout"], "part": None})
     for j in list(jobs):                                                     # who, how much fixed instruction, and the explainers above it
         if j["kind"] == "layout": continue
-        if j["kind"] in ("check", "review"): j["model"], j["level"], j["why"] = ("haiku" if j["kind"] == "check" else "opus"), "L1", "fixed role"; continue
+        if j["kind"] in ("check", "review"): j["model"], j["level"], j["why"] = (plan.get("check_by") or "haiku") if j["kind"] == "check" else (plan.get("review_by") or "opus"), "L1", "fixed role" if not plan.get(j["kind"] + "_by") else "the plan's choice"; continue
+        if (force.get(j["id"]) or force.get(j["kind"])) == "code" and (j["id"] in (plan.get("calls") or {}) or j["kind"] in (plan.get("calls") or {})): j.update(model=None, level=None, why="code: the plan's exact calls", layers=[]); continue
         m, l, why = who(j["kind"], cap); m = force.get(j["id"]) or force.get(j["kind"]) or m; l = lv.get(j["id"]) or lv.get(j["kind"]) or (l if m == who(j["kind"], cap)[0] else level_of(j["kind"], m, cap))
         j.update(model=m, level=l, why=why)
         lay = plan.get("layers", []); lay = [t for t in TIERS[TIERS.index(m) + 1:TIERS.index(by)]][::-1] if lay == "auto" else [t for t in lay if t in TIERS]
@@ -1223,6 +1236,9 @@ def expand(plan):
         if prev: j["needs"].append(prev)
         j["layers"] = lay
     for x in promised(plan, parts): parts[x["part"] - 1].setdefault("promised", []).append(x.get("name") or f"\"{x['quote']}\"")
+    for j in jobs:                                                           # the exact calls a job sends first (code), before its model works (or instead of one)
+        c = (plan.get("calls") or {}).get(j["id"]) or (plan.get("calls") or {}).get(j["kind"]) if j["kind"] not in ("check", "review", "explain", "layout") else None
+        if c: j["calls"] = c
     ids = [j["id"] for j in jobs]; done = set()
     if len(jobs) > MOST_JOBS: raise ValueError(f"this plan makes {len(jobs)} jobs; at most {MOST_JOBS} fit in one run. Use fewer parts or layers")
     if len(set(ids)) < len(ids): raise ValueError("two jobs got the same name: " + ", ".join(sorted({i for i in ids if ids.count(i) > 1})) + ". Give the parts other ids")
@@ -1266,7 +1282,7 @@ class PlanRun(Run):
         title = f"{t}: {p['title']}" if p else f"{t}: {s['id'].split('.')[0]}" if s["kind"] == "transition" else t
         if s["kind"] == "explain": title = f"Explains for {s['writes_for'].capitalize()}: {s['for']}"
         return {"id": s["id"], "step": s["kind"], "kind": s["kind"], "title": title, "agent": None if s["kind"] == "layout" else s["kind"], "model": s.get("model"), "level": s.get("level"), "why": s.get("why", ""), "needs": s["needs"], "brief": s.get("brief", ""), "layers": s.get("layers", []),
-                "for": s.get("for"), "writes_for": s.get("writes_for"), "target": s.get("target"), "between": s.get("between"), "state": "wait", "round": 1, "now": "", "started": None, "ended": None, "worth": 0.0, "uses": 0, "steps": [], "report": "", "issues": [], "part": s.get("part"), "use": {"new": 0, "read": 0, "out": 0}}
+                "for": s.get("for"), "writes_for": s.get("writes_for"), "target": s.get("target"), "between": s.get("between"), "state": "wait", "round": 1, "now": "", "started": None, "ended": None, "worth": 0.0, "uses": 0, "steps": [], "report": "", "issues": [], "part": s.get("part"), "use": {"new": 0, "read": 0, "out": 0}, "calls": s.get("calls")}
     def out(self):
         o = super().out(); o.update(kind="plan", by=getattr(self, "by", None), parts=[{k: p[k] for k in ("n", "id", "a", "b", "branch", "title", "beats")} for p in self.parts]); return o
     def ready(self, j): return all(next((x["state"] for x in self.jobs if x["id"] == n), "done") in ("done", "failed", "skipped", "stopped") for n in j["needs"])
@@ -1319,7 +1335,7 @@ class PlanRun(Run):
                 except Exception as e:
                     if self.state != "run" or j["id"] in getattr(self, "halted", ()): j["state"] = "stopped"; break
                     print("crew job", j["id"], repr(e), flush=True); w = self.workers.pop(j["id"], None); w and w.close()
-                    if j["kind"] == "layout" or k == 3 or (k == 2 and not self.stronger(j)): j.update(state="failed", report=f"It did not work: {e}"); break
+                    if j["kind"] == "layout" or (j.get("calls") and not j.get("model")) or k == 3 or (k == 2 and not self.stronger(j)): j.update(state="failed", report=f"It did not work: {e}"); break
                     if k == 2: j["level"] = level_of(j["kind"], j["model"])
             j.update(now="", ended=time.time()); self.keep(); self.tell(True)
             if j["kind"] in ("explain", "review", "check", "layout"): w = self.workers.pop(j["id"], None); w and w.close()
@@ -1390,6 +1406,15 @@ class PlanRun(Run):
         kind = j["kind"]
         if kind == "layout": j["report"], j["issues"] = self.code_layout(j); return
         self.fresh()
+        if j.get("calls") and not j.get("calls_sent"):                       # the plan's exact calls: code sends them, no model is paid to pass them on
+            j["now"] = "Sends the exact calls"; ok, a = self.edit(j["calls"], f"Crew: {j['title']} (code)")
+            if not ok and not j.get("model"): raise RuntimeError(f"the exact calls were refused: {a[:400]}")
+            j["calls_sent"] = True
+            if not ok:                                                       # refused: the job's model sends them, mended as the app's answer says
+                j["steps"].append({"text": "The exact calls were refused: the model mends and sends them"}); j["brief"] = (j.get("brief") or "") + "\nFIRST send these exact calls in ONE edit, mended only where the app refused them (" + " ".join(a.split())[:300] + "):\n" + json.dumps(j["calls"], ensure_ascii=False)
+            else: j["steps"].append({"text": f"Code sent {len(j['calls'])} exact calls"})
+            if not j.get("model"): j["report"] = f"Code sent the {len(j['calls'])} exact calls of the plan."; return
+            if ok: j["brief"] = (j.get("brief") or "") + "\n(The exact calls of this job were sent already by code: they are in the video. Do only what is left.)"
         if kind == "explain":
             target = next(x for x in self.jobs if x["id"] == j["for"]); prev = self.wider(j)
             text = "\n\n".join(self.context(j) + [f"FIXED INSTRUCTIONS THE {j['writes_for'].upper()} WORKER ALREADY HAS (never repeat them)\n" + fixed(target["kind"], target["model"], target["level"], target.get("brief")),
@@ -1418,7 +1443,7 @@ class PlanRun(Run):
                 by = {}
                 for x in found:
                     t = num(x.get("at"), 0.0); p = next((p for p in self.parts if p["a"] - 1e-3 <= t < p["b"]), self.parts[-1]); w = f"{x.get('problem', '')} {x.get('fix', '')}".lower()
-                    L = [y for y in self.jobs if (y["part"] == p["n"] or (y.get("between") or [0, 0])[1] == p["n"]) and self.K.get(y["kind"], {}).get("tools") and y["state"] == "done"]
+                    L = [y for y in self.jobs if (y["part"] == p["n"] or (y.get("between") or [0, 0])[1] == p["n"]) and self.K.get(y["kind"], {}).get("tools") and y["state"] == "done" and y.get("model")]
                     pics = re.search(r"\b(cut|transition|wipe|iris|whip|dissolve|enter|clip|footage|shot|ramp|slow)", w) and not re.search(r"\b(caption|text|title|word|letter|font)", w)      # a question of the pictures goes to who made them, one of the words to who wrote them
                     L = sorted(L, key=lambda y: (y["kind"] in ("transition", "footage")) == bool(pics))
                     if L: by.setdefault(L[-1]["id"], []).append(x)

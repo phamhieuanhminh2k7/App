@@ -25,6 +25,10 @@ relative to the app folder (`D:\Claude\App`), with `/` or `\`.
 | `judge/<id>.json` | `{id, a: {label, path}, b: {label, path}, judges: [{who, order: "ab"\|"ba", winner: "a"\|"b"\|"tie", faults: {a: [{at, what}], b: [...]}, worth}], verdict: "a"\|"b"\|"tie"\|"split", agree: true\|false, worth, to_human: true\|false, why}` | one blind pair judgment (skill `video-judge`): two videos, each judge saw both orders |
 | `curve.json` | `{input, flagship: {path, worth}, steps: [{step, who, worth, wins, ties, losses, judged: [<judge ids>], differs}]}` | the price-quality curve: each workflow step against the flagship |
 | `tryouts.json` | `{tryouts: [{id, finding, from, variant, videos: [{label, path}], queue_id, state: "waiting"\|"sure"\|"removed", made, settled?}]}` | unsure findings being tried out in a video (two versions of one stretch, or a variant in the next video) |
+| `tryouts/<id>/A.mp4`, `B.mp4` | video files | the two versions of one stretch of a try-out (`tools/format_tryout.py stretch`) |
+| `examples/<n>/beats.json` (pov_meme) | `{bubble, total, beats: [{kind: game\|card\|react\|votes\|eject\|victory, ...}]}` | the edit list of a POV meme Short (`tools/format_pov.py`) |
+| `material_missing` in `format.json` | `[{what, used_instead, who}]` | material the style needs that is not in the owner's folders |
+| `confirmed` on a job of `workflow.json` | `{judge, holds, when}` | the whole-video check of a job handed to a cheaper model (`formats.confirm`); `formats.unconfirmed(name)` lists the jobs still without one |
 | `queue.json` | see below | **the waiting-for-you list**: everything that needs the owner's eyes |
 
 ### `queue.json`
