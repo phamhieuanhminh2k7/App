@@ -135,6 +135,267 @@
    "ref": "runs/1218_210025/run.json",
    "answer": null,
    "version": 2
+  },
+  {
+   "id": "q8",
+   "kind": "listen",
+   "question": "2.1 s of near silence from 20.4 s: is it meant?",
+   "videos": [
+    {
+     "label": "A",
+     "path": "D:/Claude/App/cache/wt-sound/formats/text_explainer/runs/1218_232134/video.mp4"
+    }
+   ],
+   "moments": [
+    20.4
+   ],
+   "why": "only ears can judge this; what was measured is in sound_check.json of the run",
+   "made": "2026-12-18 23:30",
+   "choices": [
+    "fine",
+    "notes"
+   ],
+   "scope_question": true,
+   "format": "text_explainer",
+   "ref": "runs/1218_232134/sound_check.json",
+   "answer": null
+  },
+  {
+   "id": "q9",
+   "kind": "listen",
+   "question": "Does the voice sound right for this video (the voices chosen, their acting, the speed)?",
+   "videos": [
+    {
+     "label": "A",
+     "path": "D:/Claude/App/cache/wt-sound/formats/text_explainer/runs/1218_232134/video.mp4"
+    }
+   ],
+   "moments": [
+    0.0
+   ],
+   "why": "only ears can judge this; what was measured is in sound_check.json of the run",
+   "made": "2026-12-18 23:30",
+   "choices": [
+    "fine",
+    "notes"
+   ],
+   "scope_question": true,
+   "format": "text_explainer",
+   "ref": "runs/1218_232134/sound_check.json",
+   "answer": null
+  },
+  {
+   "id": "q10",
+   "kind": "watch",
+   "question": "Watch this video made by the skill: accept it, or write what to change.",
+   "videos": [
+    {
+     "label": "A",
+     "path": "D:/Claude/App/cache/wt-sound/formats/text_explainer/runs/1218_232134/video.mp4"
+    }
+   ],
+   "moments": [],
+   "why": "trial video 1 of 3 of version 4",
+   "made": "2026-12-18 23:30",
+   "choices": [
+    "accept",
+    "notes"
+   ],
+   "scope_question": true,
+   "format": "text_explainer",
+   "ref": "runs/1218_232134/run.json",
+   "answer": null,
+   "version": 4
+  },
+  {
+   "id": "q11",
+   "kind": "listen",
+   "question": "1.3 s of near silence from 24.6 s: is it meant?",
+   "videos": [
+    {
+     "label": "A",
+     "path": "D:/Claude/App/cache/wt-sound/formats/text_explainer/runs/1218_233255/video.mp4"
+    }
+   ],
+   "moments": [
+    24.6
+   ],
+   "why": "only ears can judge this; what was measured is in sound_check.json of the run",
+   "made": "2026-12-18 23:41",
+   "choices": [
+    "fine",
+    "notes"
+   ],
+   "scope_question": true,
+   "format": "text_explainer",
+   "ref": "runs/1218_233255/sound_check.json",
+   "answer": null
+  },
+  {
+   "id": "q12",
+   "kind": "listen",
+   "question": "2.2 s of near silence from 26.2 s: is it meant?",
+   "videos": [
+    {
+     "label": "A",
+     "path": "D:/Claude/App/cache/wt-sound/formats/text_explainer/runs/1218_233255/video.mp4"
+    }
+   ],
+   "moments": [
+    26.2
+   ],
+   "why": "only ears can judge this; what was measured is in sound_check.json of the run",
+   "made": "2026-12-18 23:41",
+   "choices": [
+    "fine",
+    "notes"
+   ],
+   "scope_question": true,
+   "format": "text_explainer",
+   "ref": "runs/1218_233255/sound_check.json",
+   "answer": null
+  },
+  {
+   "id": "q13",
+   "kind": "listen",
+   "question": "Does the voice sound right for this video (the voices chosen, their acting, the speed)?",
+   "videos": [
+    {
+     "label": "A",
+     "path": "D:/Claude/App/cache/wt-sound/formats/text_explainer/runs/1218_233255/video.mp4"
+    }
+   ],
+   "moments": [
+    0.0
+   ],
+   "why": "only ears can judge this; what was measured is in sound_check.json of the run",
+   "made": "2026-12-18 23:41",
+   "choices": [
+    "fine",
+    "notes"
+   ],
+   "scope_question": true,
+   "format": "text_explainer",
+   "ref": "runs/1218_233255/sound_check.json",
+   "answer": null
+  },
+  {
+   "id": "q14",
+   "kind": "listen",
+   "question": "Does the music fit the mood, and is it right under the voice?",
+   "videos": [
+    {
+     "label": "A",
+     "path": "D:/Claude/App/cache/wt-sound/formats/text_explainer/runs/1218_233255/video.mp4"
+    }
+   ],
+   "moments": [
+    0.0
+   ],
+   "why": "only ears can judge this; what was measured is in sound_check.json of the run",
+   "made": "2026-12-18 23:41",
+   "choices": [
+    "fine",
+    "notes"
+   ],
+   "scope_question": true,
+   "format": "text_explainer",
+   "ref": "runs/1218_233255/sound_check.json",
+   "answer": null
+  },
+  {
+   "id": "q15",
+   "kind": "watch",
+   "question": "Watch this video made by the skill: accept it, or write what to change.",
+   "videos": [
+    {
+     "label": "A",
+     "path": "D:/Claude/App/cache/wt-sound/formats/text_explainer/runs/1218_233255/video.mp4"
+    }
+   ],
+   "moments": [],
+   "why": "trial video 2 of 3 of version 4",
+   "made": "2026-12-18 23:41",
+   "choices": [
+    "accept",
+    "notes"
+   ],
+   "scope_question": true,
+   "format": "text_explainer",
+   "ref": "runs/1218_233255/run.json",
+   "answer": null,
+   "version": 4
+  },
+  {
+   "id": "q16",
+   "kind": "listen",
+   "question": "Does the voice sound right for this video (the voices chosen, their acting, the speed)?",
+   "videos": [
+    {
+     "label": "A",
+     "path": "D:/Claude/App/cache/wt-sound/formats/text_explainer/runs/1218_235210/video.mp4"
+    }
+   ],
+   "moments": [
+    0.0
+   ],
+   "why": "only ears can judge this; what was measured is in sound_check.json of the run",
+   "made": "2026-12-18 23:55",
+   "choices": [
+    "fine",
+    "notes"
+   ],
+   "scope_question": true,
+   "format": "text_explainer",
+   "ref": "runs/1218_235210/sound_check.json",
+   "answer": null
+  },
+  {
+   "id": "q17",
+   "kind": "listen",
+   "question": "Does the music fit the mood, and is it right under the voice?",
+   "videos": [
+    {
+     "label": "A",
+     "path": "D:/Claude/App/cache/wt-sound/formats/text_explainer/runs/1218_235210/video.mp4"
+    }
+   ],
+   "moments": [
+    0.0
+   ],
+   "why": "only ears can judge this; what was measured is in sound_check.json of the run",
+   "made": "2026-12-18 23:55",
+   "choices": [
+    "fine",
+    "notes"
+   ],
+   "scope_question": true,
+   "format": "text_explainer",
+   "ref": "runs/1218_235210/sound_check.json",
+   "answer": null
+  },
+  {
+   "id": "q18",
+   "kind": "watch",
+   "question": "Watch this video made by the skill: accept it, or write what to change.",
+   "videos": [
+    {
+     "label": "A",
+     "path": "D:/Claude/App/cache/wt-sound/formats/text_explainer/runs/1218_235210/video.mp4"
+    }
+   ],
+   "moments": [],
+   "why": "trial video 3 of 3 of version 4",
+   "made": "2026-12-18 23:55",
+   "choices": [
+    "accept",
+    "notes"
+   ],
+   "scope_question": true,
+   "format": "text_explainer",
+   "ref": "runs/1218_235210/run.json",
+   "answer": null,
+   "version": 4
   }
  ]
 }

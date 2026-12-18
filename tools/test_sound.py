@@ -100,6 +100,17 @@ d = {"sound": {"voice": {"kinds": {"line": "narrator", "card": ["c1", "c2"]}, "r
 edl = {"beats": [{"kind": "line", "text": "Hello\\nthere"}, {"kind": "card", "text": "lol"}, {"kind": "card", "text": "XD"}, {"kind": "card", "text": "!!!"}, {"kind": "game"}]}
 t("lines: roles in turn, no empty words", SS.lines(d, edl) == [("narrator", "Hello there", 0), ("c1", "lol", 1), ("c2", "XD", 2)], SS.lines(d, edl))
 
+# the picture hangs on the measured words, also when the writer put two lines in one block; voices never overlap
+res = {"lines": [("n", "Why is", 0), ("n", "the sea salty?", 1), ("c1", "lol", 3)], "made": {"state": "done", "end": 5.0, "blocks": [
+    {"words": [{"w": "Why", "s": 0.1, "e": 0.3}, {"w": "is", "s": 0.35, "e": 0.5}, {"w": "the", "s": 0.9, "e": 1.0}, {"w": "sea", "s": 1.05, "e": 1.3}, {"w": "salty?", "s": 1.35, "e": 1.9}], "length": 2.0, "start": 0.0},
+    {"words": [{"w": "lol", "s": 2.6, "e": 3.0}], "length": 1.2, "start": 2.5}]}}
+lt = SS.line_times(res); t("line times by word order", lt[1]["s"] == 0.9 and lt[1]["block"] == 0 and lt[3]["block"] == 1, lt)
+dd = {"timing": {"start": "a"}, "sound": {"voice": {"kinds": {"x": "n"}, "timing": "voice"}}}
+e2 = SS.retime(dd, {"beats": [{"a": 0}, {"a": 1}, {"a": 1.5}, {"a": 3}]}, res); t("beats move to their words", [b["a"] for b in e2["beats"]] == [0.1, 0.9, 1.4, 2.6], e2)
+pl = SS.place_voice_on_beats({}, {}, [(0, 1), (0.5, 1), (1, 1), (1.0, 1)], res); t("takes never overlap", pl[1][1] >= pl[0][1] + 2.0, pl)
+e3 = SS.retime({"timing": {"length": "dur"}, "sound": {"voice": {"timing": "beats"}}}, {"beats": [{"dur": 0.5}, {"dur": 0.5}, {"dur": 1}, {"dur": 0.2}]}, res)
+t("a beat lasts at least as long as its words", e3["beats"][1]["dur"] >= 1.0 and e3["beats"][3]["dur"] >= 0.6, e3)
+
 # duck: the music goes down only while someone speaks
 class P: pass
 dr = P(); dr.it = {"v1": {"kind": "voice"}, "m": {"kind": "music", "duck": {"by": 12}}}; sp = {"v1": (2.0, 4.0), "m": (0.0, 8.0)}; dr.span = lambda i: sp[i]

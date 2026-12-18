@@ -61,15 +61,14 @@ def make_voice(d, name, edl, folder, video_key=None, svc=None, model=None):
 def retime(d, edl, res):
     """the picture hangs on the measured words: each spoken beat starts where its first word is said; a beat between keeps its
     distance to the spoken beat before it (never past the next one); the video ends `tail` s after the last word. -> new edl"""
-    v = part(d)["voice"] or {}
-    if v.get("timing", "voice") != "voice" or not res or res["made"]["state"] != "done": return edl
-    edl = json.loads(json.dumps(edl)); B = edl["beats"]; key = (d.get("timing") or {}).get("start")
-    blocks = res["made"]["blocks"]; spoken = {}
-    for (role, words, k), b in zip(res["lines"], blocks): spoken[k] = b
+    v = part(d)["voice"] or {}; key = (d.get("timing") or {}).get("start")
+    if not res or res["made"]["state"] != "done" or (key and v.get("timing", "voice") != "voice"): return edl     # beats with their own starts keep them
+    edl = json.loads(json.dumps(edl)); B = edl["beats"]
+    blocks = res["made"]["blocks"]; spoken = line_times(res)
     if key:                                                    # beats carry their own start (text explainer: `a`)
         old = [float(b.get(key) or 0) for b in B]; new = list(old); last_o, last_n = 0.0, 0.0
         for k in range(len(B)):
-            if k in spoken: new[k] = round(spoken[k]["words"][0]["s"] if spoken[k]["words"] else spoken[k]["start"], 3); last_o, last_n = old[k], new[k]
+            if k in spoken: new[k] = spoken[k]["s"]; last_o, last_n = old[k], new[k]
             else: new[k] = round(last_n + max(0.0, old[k] - last_o), 3)
         for k in range(1, len(B)): new[k] = max(new[k], new[k - 1] + 0.05)
         for k, b in enumerate(B): b[key] = new[k]
@@ -78,13 +77,28 @@ def retime(d, edl, res):
         L = (d.get("timing") or {}).get("length", "dur")
         for k, b in enumerate(B):
             if k in spoken:
-                b[L] = round(max(float(b.get(L) or 0), spoken[k]["length"] + 0.25), 2)
+                b[L] = round(max(float(b.get(L) or 0), spoken[k]["e"] - spoken[k]["s"] + 0.25), 2)
     return edl
 
+def line_times(res):
+    """each spoken line (by its beat index) -> {"s", "e", "block"}: found by the order of the words, since the code check made sure
+    every word of every line is said once and in order (the writer may put several lines in one block)"""
+    W = [w for b in res["made"]["blocks"] for w in b.get("words") or []]; owner = [i for i, b in enumerate(res["made"]["blocks"]) for _ in b.get("words") or []]
+    out, n = {}, 0
+    for role, words, k in res["lines"]:
+        c = len(V.spoken_words(words).split())
+        if c and n < len(W): out[k] = {"s": W[n]["s"], "e": W[min(n + c, len(W)) - 1]["e"], "block": owner[n]}
+        n += c
+    return out
+
 def place_voice_on_beats(d, edl, TD, res):
-    """with timing 'beats' (or beats that carry a length): every take starts at its beat -> [(block, start)]"""
-    out = []
-    for (role, words, k), b in zip(res["lines"], res["made"]["blocks"]): out.append((b, round(TD[k][0] + 0.05, 3)))
+    """with timing 'beats' (or beats that carry a length): every take starts at the beat of its first line -> [(block, start)]"""
+    lt = line_times(res); first = {}
+    for role, words, k in res["lines"]:
+        if k in lt: first.setdefault(lt[k]["block"], k)
+    B = res["made"]["blocks"]; out, free = [], 0.0
+    for i, k in sorted(first.items()):                       # never two voices at once: a take waits for the one before it
+        at = round(max(TD[k][0] + 0.05, free), 3); out.append((B[i], at)); free = at + B[i]["length"] + 0.05
     return out
 
 def calls(d, name, edl, TD, total, res, video_key=None):

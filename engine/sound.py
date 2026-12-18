@@ -146,6 +146,11 @@ def onset_near(x, t, window=0.25):
     if not len(y) or y.max() < 1e-4: return None
     return round((a + int(np.argmax(y > y.max() * 0.2))) / SR, 3)
 
+def peak_near(x, t, window=0.25):
+    a, b = max(0, int((t - window) * SR)), min(len(x), int((t + window) * SR)); y = np.abs(x[a:b]).max(axis=1) if b > a else np.zeros(1)
+    if not len(y) or y.max() < 1e-4: return None
+    w = int(0.03 * SR); y = np.convolve(y, np.ones(w) / w, "same"); return round((a + int(np.argmax(y))) / SR, 3)
+
 def check(project, video, script=None, targets=None, hits=None, transcribe=True):
     """project: the project.json the video was made from; video: the finished file; script: the words the voice should say.
     hits: [(time it should land, item id)] for effects (default: every sound item, at its start, against the nearest cut)."""
@@ -193,11 +198,12 @@ def check(project, video, script=None, targets=None, hits=None, transcribe=True)
         want = hits or [(min(cuts, key=lambda c: abs(c - dr.span(i)[0])) if cuts else dr.span(i)[0], i) for i in sounds]
         offs = []
         for t, i in want:
-            o = onset_near(S_, t)
+            peak = dr.it.get(i, {}).get("align") == "peak"          # laid so that its loudest point is on the beat: its peak is measured
+            o = peak_near(S_, t) if peak else onset_near(S_, t)
             if o is None: out["faults"].append({"kind": "effect", "what": f"no effect is heard near {t:.2f} s ({i})", "fix": "listen"}); continue
             offs.append(round(o - t, 3))
             if abs(o - t) > T["hit_off"]:
-                out["faults"].append({"kind": "effect", "what": f"{i} starts at {o:.2f} s, {abs(o - t) * 100:.0f} hundredths {'after' if o > t else 'before'} its beat at {t:.2f} s", "fix": "number"})
+                out["faults"].append({"kind": "effect", "what": f"{i} {'peaks' if peak else 'starts'} at {o:.2f} s, {abs(o - t) * 100:.0f} hundredths {'after' if o > t else 'before'} its beat at {t:.2f} s", "fix": "number"})
                 out["repairs"].append({"do": "move", "item": i, "by": round(t - o, 3)})
         M["effects"] = len(want); M["effect_offsets_s"] = offs; M["effects_on_beat"] = sum(1 for x in offs if abs(x) <= T["hit_off"])
         M["effects_per_minute"] = round(len(want) / max(dr.total, 1e-6) * 60, 1)

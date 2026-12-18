@@ -101,7 +101,8 @@ def go(name, text, files, title, edl_file=None, against=None, judges=("sonnet", 
         folder = res["video"]
         P = json.load(open(os.path.join(folder, "project.json"), encoding="utf-8")); shots = len(next(t["items"] for t in P["tracks"] if t["id"] == "picture"))
         want = sum(1 for c in calls if c.get("do") == "add" and c.get("to") == "picture")
-        res["steps"]["check"] = {"length": [round(F.tnum(P.get("end")), 2), total], "shots": [shots, want], "ok": abs(F.tnum(P.get("end")) - total) < 0.5 and shots == want, "done": True}; tell()
+        failed = [j["id"] for j in (res["steps"].get("build") or {}).get("jobs", []) if j.get("state") == "failed"]      # a job whose calls were refused is not a finished video
+        res["steps"]["check"] = {"length": [round(F.tnum(P.get("end")), 2), total], "shots": [shots, want], "failed_jobs": failed, "ok": abs(F.tnum(P.get("end")) - total) < 0.5 and shots == want and not failed, "done": True}; tell()
         if stop_asked(): raise Stopped()
         if render and not res.get("video_file"):
             from format_pair import render as rend
