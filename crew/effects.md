@@ -6,9 +6,9 @@ THE BASICS
 - Changing: set, add, remove, move, cut (one item in two), trim ("hold": one still frame). A refused call changed nothing: read why, correct, send again.
 - The game lies in a band 1080 x 1137; place x, y are pixels of that band. The recording is 1920 x 1080. Each shot on "picture" lasts until the next starts; things on a shot are added with "to": the shot's id.
 - view (camera of a game shot): [[when, x, y, zoom], ...]; when 0..1 of the shot; x, y in the recording's pixels; zoom 1 = whole height; it glides smoothly between keys. when = (t - shot start) / shot length.
-- changes: [{"at": time, "over": s, "ease": "straight"|"smooth"|"pop"|"in"|"out"|"back"|"bounce"|"elastic", "set": {x, y, scale, opacity, rotation, turn}}]; no "over" = at once. turn = a card turned over (degrees). enter/exit of a thing: {"how": "pop"|"fade"|"shrink", "length": s}, null = none.
-- A shot's enter is the way from the shot before, half before and half after the cut: "dissolve"|"push"|"slide"|"whip"|"zoom"|"wipe"|"iris"|"mask"; push, slide, whip, wipe take "from": "left"|"right"|"up"|"down"; mask takes "shape": a picture id.
-- effects on a shot: [{"type": "flash"|"shake"|"dim"|"edges"|"vignette"|"grey"|"drained"|"rewind"|"glitch"|"grade"|"motion_blur", "start": time, "length": s, "strength": ...}]. On a sticker or text only "motion_blur".
+- changes: [{"at": time, "over": s, "ease": "straight"|"smooth"|"pop"|"in"|"out"|"back"|"bounce"|"elastic", "set": {x, y, scale, opacity, rotation, turn}}]; no "over" = at once. turn = a card turned over (degrees). "every": s makes a change repeat (there and back each round). enter/exit of a thing: {"how": "pop"|"fade"|"shrink", "length": s}, enter also "slide" with "from"; null = none.
+- A shot's enter is the way from the shot before, half before and half after the cut: "dissolve"|"push"|"slide"|"whip"|"zoom"|"wipe"|"iris"|"mask"|"dip"; push, slide, whip, wipe take "from": "left"|"right"|"up"|"down"; mask takes "shape": a picture id; dip and flash take "color"; zoom takes "blur".
+- effects on a shot: [{"type": "flash"|"shake"|"dim"|"edges"|"vignette"|"grey"|"drained"|"rewind"|"glitch"|"grade"|"motion_blur"|"punch"|"zoom_blur", "start": time, "length": s, "strength": ...}]. On a sticker or text only "motion_blur".
 - `set` REPLACES a whole list: when you set effects, changes or view, write again the entries that were there (show lists them).
 
 RECIPES (change the ids, words and numbers)
@@ -25,6 +25,13 @@ RECIPES (change the ids, words and numbers)
 - Transition into a shot: {"do":"set","items":"<later shot>","enter":{"how":"whip","from":"left","length":0.25}}. whip 0.2-0.3, push/slide 0.3-0.4, zoom/wipe/iris/dissolve 0.4-0.6. Never on a sticker or the first shot.
 - Speed ramp: {"do":"set","items":"<shot>","ramp":[[0,1],[0.45,0.25],[0.6,3],[1,1]]} ([when 0..1, speed]; never 0). The shot still plays its source; a ramped shot has no own_sound.
 - Typed text: add the text with "reveal":{"how":"letters","length":1.0}; word by word with the voice: {"how":"words","with":"line_04"}; a number counting up: "text":"1,000,000 views", "reveal":{"how":"count","length":1.5}.
+- Dip between shots: {"do":"set","items":"<later shot>","enter":{"how":"dip","color":[255,255,255],"length":0.4}} (white; leave color out for black). 0.3-0.6 s. Not a flash: the whole frame goes to the colour, then the new shot comes out of it.
+- Zoom punch: ONE effect, never flash + view keys: add {"type":"punch","start":"<word or the shot's start>","strength":1.6,"flash":0.8} to the shot's effects (keep the old ones). Soft: strength 1.15-1.25, no flash. It settles in 0.2 s ("length" to change). It zooms on the middle of the picture; to aim at a thing, use the camera punch-in above.
+- Zoom blur: {"type":"zoom_blur","start":"<shot>.start","length":0.3,"strength":0.2} on the shot; in a zoom transition: "enter":{"how":"zoom","blur":0.3,"length":0.4}.
+- Count down: ONE text with the LAST number, "text":"1", "reveal":{"how":"count","from":6,"length":2.5,"ease":"straight"} (6, 5, 4, 3, 2 for 0.5 s each, then 1).
+- Pulse or blink (repeats while it shows): one change with "every": pulse "changes":[{"at":"<it>.start","over":0.3,"ease":"smooth","every":0.6,"set":{"scale":1.2}}]; blink [{"at":"<it>.start","every":0.4,"until":"<it>.start + 2","set":{"opacity":0}}]. "over" at most half of "every".
+- Slide in (a banner, a chat strip, a sticker): on the thing "enter":{"how":"slide","from":"left","length":0.35}. It starts outside that side of the band and stops at its place.
+- Text plate (a caption bubble, a chat strip): a style with "label_box":{"color":[255,255,255],"corners":34}, then each text of that style sits on a rounded plate that fits it: {"do":"style","name":"bubble","font":"Arial","size":56,"color":[0,0,0],"label_box":{"color":[255,255,255],"corners":34}}.
 - Glitch on a word: add {"type":"glitch","start":"<word>.start","length":0.4,"strength":14} to the shot's effects (keep the old ones).
 - Colour look: {"type":"grade","look":"warm"} (cold, vintage, punchy, noir); dark edges {"type":"vignette","strength":0.6}. Motion blur: {"type":"motion_blur"} on a shot with a fast camera, or on a fast sticker.
 - Card flip: "changes":[{"at":"<card>.start","set":{"turn":90}},{"at":"<card>.start","over":0.5,"ease":"out","set":{"turn":0}}]. Drop with bounce: as "Drop in" with "ease":"bounce" and over 0.6.
