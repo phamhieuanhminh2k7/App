@@ -360,7 +360,7 @@ class App:
             except OSError: pass
         FU.belongs(self.show.dir) or FU.belong(self.show.dir, fmt); self.tell({"type": "formats"}); return n, c
     def format_start(self, fmt, kind, title, steps):
-        if any(w.state == "run" for w in self.works.values()): raise check.Refused("Other format work is still running. Wait for it (status), or stop it.")
+        if any(w.state == "run" for w in self.works.values()): raise check.Refused("Other skill work is still running. Wait for it (status), or stop it.")
         w = FU.Work(self, fmt, kind, title, steps); self.works[w.id] = w
         if self.chat and self.show: w.entry = self.chat.say("work", w.words(), work=w.id, state="run")
         threading.Thread(target=w.go, daemon=True).start(); return w
@@ -432,10 +432,15 @@ class App:
         if not (self.chat and getattr(self.chat, "session", None)): told.pop(p, None)
         if told.get(p, "") == key: return ""
         told[p] = key; return f"; skill {k['name']} (file {k['file'] or 'none yet'}): {SU.brief(k['name'])}".replace("\n", " ")[:900] if k else "; this video has no skill now"
+    def skill_work(self, name, command):
+        """creating a skill: tools/skill_create.py runs in the hidden helper copy of the app; its progress is in formats/<name>/create.json"""
+        w = FU.Work(self, name, "create", f"Creating the skill {SU.pretty(name)}", [command]); self.works[w.id] = w
+        if any(x.state == "run" for x in self.works.values() if x is not w): self.works.pop(w.id); raise check.Refused("Other skill work is still running. Wait for it, or stop it.")
+        threading.Thread(target=w.go, daemon=True).start(); return w
     def skill_projects(self): return SU.projects_made(self.videos())
     def money_words(self, pl):
         e = pl.get("estimate") or {}; steps = pl.get("steps") or []
-        return ("\n".join(f"- {FU.plain(x.get('title', ''))}" + (f" (about ${float(x['cost']):.2f})" if x.get("cost") else " (free)" if x.get("cost") == 0 else "") for x in steps) + f"\nIn all about ${e.get('low', 0):.2f} to ${e.get('high', 0):.2f}. {e.get('why', '')}").strip()
+        return ("\n".join(f"- {FU.plain(x.get('title', ''))}" + (f" (about ${float(x['cost']):.2f})" if x.get("cost") else " (free)" if x.get("cost") == 0 else "") for x in steps) + f"\nIn all about ${e.get('low', 0):.2f}" + (f" to ${e.get('high', 0):.2f}" if round(e.get('high', 0), 2) != round(e.get('low', 0), 2) else "") + f". {e.get('why', '')}").strip()
     def skill_tool(self, a):
         what = str(a.get("do") or a.get("action") or "list"); name = SU.slug(a.get("skill") or a.get("name") or a.get("format") or "") or ((SU.of(self.show.dir) or {}).get("name") if self.show else "") or ""
         need = lambda: FU.known(name) if name else (_ for _ in ()).throw(check.Refused("say which skill"))
@@ -459,7 +464,7 @@ class App:
             if what == "status" and (name and SU.progress(name)) and not a.get("id"):
                 c = SU.status(name); return f"{name}: {c.get('state')}, ${c.get('spent', 0):.2f} so far.\n" + "\n".join(f"- {s['title']}: {s['state']}" + (f" ({s['note']})" if s.get("note") else "") for s in c.get("steps", [])) + (f"\nFile: {c['file']}" if c.get("file") else "")
             if what == "stop" and name and (SU.progress(name) or {}).get("state") == "working" and not a.get("id"):
-                SU.stop(name); self.tell({"type": "formats"}); return f"The creation of {name} is being stopped. What is done stays; the owner can go on."
+                SU.stop(name, any(w.state == "run" and w.fmt == name for w in self.works.values())); self.tell({"type": "formats"}); return f"The creation of {name} is being stopped. What is done stays; the owner can go on."
             if what == "use":
                 if not self.show: raise check.Refused("open a video first")
                 r = SU.use(self.show.dir, name or None, a.get("file")); diary.note("skill", event="used" if r else "left", skill=(r or {}).get("name"), video=self.name()); self.tell(self.state()); return f"This video now uses the skill {r['name']} ({r['file'] or 'no file yet'})." if r else "This video uses no skill now."
@@ -469,17 +474,29 @@ class App:
         what = a.get("do"); name = SU.slug(a.get("name") or "")
         try:
             if what == "pick_videos": return {"files": [f.replace("\\", "/") for f in self.pick("files") if f.lower().rsplit(".", 1)[-1] in KINDS["video"]]}
+            if what == "pick_files": return {"files": [f.replace("\\", "/") for f in self.pick("files")]}
+            if what == "give": return {"ok": True, "needs": SU.give(name, str(a.get("id")), a.get("files") or [])}
+            if what == "inputs": return {"ok": True, "inputs": SU.inputs(name), "title": SU.pretty(name)}
+            if what == "run_plan": pl = SU.run_plan(name, a.get("input") or {}); return {"ok": True, **pl, "words": self.money_words(pl)}
+            if what == "run_go":
+                inp = a.get("input") or {}; w = FU.Work(self, name, "run", f"Making a video with the skill {SU.pretty(name)}", [SU.run_command(name, inp)])
+                if any(x.state == "run" for x in self.works.values()): raise check.Refused("Other skill work is still running. Wait for it, or stop it.")
+                self.works[w.id] = w; threading.Thread(target=w.go, daemon=True).start(); diary.note("skill", event="used", skill=name, video="a new video made from its form"); return {"ok": True}
             if what == "pick_skill":
                 for f in self.pick("skill", SU.SKILLS if os.path.isdir(SU.SKILLS) else None)[:1]: return {"file": f.replace("\\", "/")}
                 return {"file": ""}
             if what == "pick_save":
                 for f in self.pick("saveskill", SU.default_file(name))[:1]: return {"file": f.replace("\\", "/")}
                 return {"file": ""}
-            if what == "plan": pl = SU.plan(a); return {"ok": True, **pl, "words": self.money_words(pl), "videos": FU.estimate(a.get("videos") or []) if a.get("videos") else None}
+            if what == "plan":
+                try: pl = SU.plan(a)
+                except ValueError as e: return {"ok": False, "why": str(e)}
+                pl["payback"] = SU.payback(pl.get("estimate") or {}, [FU.card(n) for n in FU.names()])
+                return {"ok": True, **pl, "words": self.money_words(pl), "videos": FU.estimate(a.get("videos") or []) if a.get("videos") else None}
             if what == "start": r = SU.start(self, a); self.tell({"type": "formats"}); return {"ok": True, "create": r}
             if what == "go_on": r = SU.go_on(self, a); self.tell({"type": "formats"}); return {"ok": True, "create": r}
             if what == "status": return {"ok": True, "create": SU.status(name)}
-            if what == "stop": r = SU.stop(name); self.tell({"type": "formats"}); return {"ok": True, "create": r}
+            if what == "stop": r = SU.stop(name, any(w.state == "run" and w.fmt == name for w in self.works.values())); self.tell({"type": "formats"}); return {"ok": True, "create": r}
             if what == "open": n = SU.open_file(a.get("file")); self.tell({"type": "formats"}); return {"ok": True, "name": n}
             if what == "save": f = SU.save_to(FU.known(name), a.get("file") or None); self.tell({"type": "formats"}); return {"ok": True, "file": f}
             if what == "reveal":
@@ -641,7 +658,7 @@ class Answer(BaseHTTPRequestHandler):
             elif part == ["formats"]: self.give(a.formats_list())
             elif part == ["skills"]: self.give(a.formats_list())
             elif part == ["skillmake"]: self.give({"projects": a.skill_projects(), "work": bool(a.work), "create": SU.say(SU.progress(q.get("name", [""])[0])) if q.get("name") else None, "open": bool(a.show)})
-            elif part == ["format"]: self.give(FU.detail(q.get("name", [""])[0], a.reading()))
+            elif part == ["format"]: n = q.get("name", [""])[0]; d = FU.detail(n, a.reading()); self.give({**d, **SU.extra(n), "jobs": [{**j, "proven": SU.extra(n)["proven"].get(j["id"])} for j in d["jobs"]]})
             elif part == ["formatfile"]: self.stream(q.get("path", [""])[0])
             elif not s: self.give(b"", "text/plain", code=404)
             elif part == ["steps"]: self.give(a.steps())

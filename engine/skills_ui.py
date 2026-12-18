@@ -9,7 +9,7 @@ APP = FU.APP; SKILLS = os.path.join(APP, "skills"); PLAIN_STATE = {"waiting": "w
 def has(fn): return SK is not None and callable(getattr(SK, fn, None))
 def pretty(n): s = str(n).replace("_", " ").strip(); return s[:1].upper() + s[1:]
 def slug(t): return re.sub(r"[^a-z0-9]+", "_", str(t or "").lower()).strip("_")[:60]
-def default_file(name): return os.path.join(SKILLS, f"{pretty(name)}.skill").replace("\\", "/")
+def default_file(name): return os.path.join(SKILLS, f"{slug(name)}.skill").replace("\\", "/")
 
 # ---------- the list ----------
 def files():
@@ -26,10 +26,22 @@ def files():
             f = default_file(n)
             if os.path.isfile(f): out[n] = f
     return out
-def cards(reading=()):
-    F = files(); out = []
+def listed():
+    try: return {slug(x.get("name")): x for x in (SK.list() if has("list") else []) if isinstance(x, dict)}
+    except Exception as e: print("skills.list:", repr(e), flush=True); return {}
+def _cards(reading=()):
+    F = files(); L = listed(); out = []
     for n in FU.names():
-        c = FU.card(n, reading); c["file"] = F.get(n); out.append(c)
+        c = FU.card(n, reading); c["file"] = F.get(n); k = L.get(n) or {}
+        if k.get("title"): c["title"] = k["title"]
+        if k.get("state") == "creating": c["stands"], c["stage"] = "Being created", "learning"
+        elif k.get("state") == "failed": c["stands"], c["stage"] = "The creation did not work out", "learning"
+        elif k.get("state") == "rules": c["stands"] = "Rules only"
+        if k.get("note") and k.get("state") in ("creating", "failed", "rules", "learning"): c["more"] = FU.plain(k["note"])
+        pr = k.get("price") or {}
+        if c["price"]["flagship"] is None and pr.get("flagship") is not None: c["price"]["flagship"] = pr["flagship"]
+        if c["price"]["now"] is None and pr.get("now") is not None: c["price"]["now"] = pr["now"]
+        out.append(c)
     return out
 def file_of(name): return files().get(slug(name))
 
@@ -39,7 +51,10 @@ def open_file(path):
     if not os.path.isfile(path): raise ValueError(f"this file is not there: {path}")
     if not path.lower().endswith(".skill"): raise ValueError("this is not a skill file (a skill file ends with .skill)")
     if has("open"):
-        r = SK.open(path); n = r.get("name") if isinstance(r, dict) else r
+        try: r = SK.open(path)
+        except SK.SkillError as e: raise ValueError(str(e))
+        except (OSError, ValueError) as e: raise ValueError(f"this file could not be read as a skill: {e}")
+        n = r.get("name") if isinstance(r, dict) else r
         n = slug(n or os.path.splitext(os.path.basename(path))[0])
     else:                                                                        # stand-in: the file is kept as it is; its name is the file's
         n = slug(os.path.splitext(os.path.basename(path))[0]); formats.create(n, "", ""); os.makedirs(SKILLS, exist_ok=True)
@@ -80,14 +95,16 @@ def use(project_dir, name=None, file=None):
     if file and not name: name = open_file(file)
     if name: FU.known(slug(name)); name = slug(name)
     if has("use"):
-        try: SK.use(project_dir, (file or file_of(name) or name) if name else None)
-        except Exception as e: print("skills.use:", repr(e), flush=True); FU.belong(project_dir, name)
-    else: FU.belong(project_dir, name)
-    if name and file:                                                          # kept beside the name, so the chip can show where the file is
+        f = None
+        if name: f = str(file or file_of(name) or save_to(name))
+        SK.use(project_dir, f)
+        return of(project_dir)
+    FU.belong(project_dir, name)                                                  # stand-in: belongs.json holds the name and, beside it, the file
+    if name:
         p = os.path.join(project_dir, "belongs.json")
         try: d = json.load(open(p, encoding="utf-8"))
         except (OSError, ValueError): d = {}
-        d["file"] = str(file).replace("\\", "/"); json.dump(d, open(p, "w", encoding="utf-8"))
+        d["file"] = str(file or file_of(name) or "").replace("\\", "/"); json.dump(d, open(p, "w", encoding="utf-8"))
     return of(project_dir)
 
 # ---------- creating a skill (page "Create a skill") ----------
@@ -107,37 +124,57 @@ def progress(name):
 def say(c):
     c = dict(c or {})
     c["steps"] = [{**s, "title": FU.plain(s.get("title", "")), "note": FU.plain(s.get("note", "")), "state": PLAIN_STATE.get(s.get("state"), s.get("state"))} for s in c.get("steps", [])]
-    c["spent"] = round(sum(float(s.get("cost") or 0) for s in c["steps"]), 3)
+    c["spent"] = round(float(c.get("cost") or sum(float(s.get("cost") or 0) for s in c["steps"])), 3)
     if c.get("estimate"): c["estimate"] = {**c["estimate"], "why": FU.plain(c["estimate"].get("why", ""))}
     return c
 def arguments(a):
     name = slug(a.get("name")); vids = [str(v) for v in a.get("videos") or []]; ex = [str(v) for v in a.get("examples") or []]
     if not name: raise ValueError("give the skill a name")
     return name, str(a.get("about") or "").strip(), vids, ex, str(a.get("words") or "").strip()
+def taken(name):
+    """a skill of this name exists already, and it is not a creation that can go on"""
+    if slug(name) not in FU.names(): return False
+    return (progress(name) or {}).get("state") not in ("waiting", "working", "stopped", "failed")
 def plan(a):
-    """the plan and the cost, nothing started: {"steps": [{title, cost}], "estimate": {low, high, why}, "words": plain}"""
+    """the plan and the cost, nothing started and nothing written: {"steps": [{title, cost}], "estimate": {low, high, why}}"""
     name, about, vids, ex, words = arguments(a)
     if not (vids or ex or words): raise ValueError("give it something to learn from: finished videos, videos made here, or your own words")
-    if has("create"):
-        r = SK.create(name, about, videos=vids, examples=ex, words=words, go=False)
-        if isinstance(r, dict) and ("steps" in r or "estimate" in r or "plan" in r): return r
+    if taken(name): raise ValueError(f"there is a skill called {pretty(name)} already: choose another name")
+    if has("estimate"):
+        for v in vids:
+            if not os.path.isfile(v) and not os.path.isdir(v): raise ValueError(f"this video is not there: {v}")
+        r = SK.estimate(vids, ex, words); steps = [{**x, "cost": (x.get("may_cost") or [0, 0])[1]} for x in r["steps"] if x.get("state") != "skipped"]
+        return {"steps": steps, "estimate": r["estimate"], "kind": r.get("kind")}
     est = FU.estimate(vids) if vids else {"low": 0.0, "high": 0.0, "minutes": 0, "videos": 0}                      # stand-in
-    steps = ([{"id": "watch", "title": "Watch the finished videos and write down how they are made", "cost": est["high"]}] if vids else []) + \
-            ([{"id": "examples", "title": "Take the videos made here apart", "cost": 0.3 * len(ex)}] if ex else []) + \
-            ([{"id": "words", "title": "Turn your words into rules", "cost": 0.01}] if words else []) + [{"id": "file", "title": "Write the skill file", "cost": 0}]
+    steps = ([{"id": "gather", "title": "Watch the finished videos and write down how they are made", "cost": est["high"]}] if vids else []) + \
+            ([{"id": "take_apart", "title": "Take the videos made here apart", "cost": 0.3 * len(ex)}] if ex else []) + \
+            ([{"id": "words", "title": "Turn your words into rules", "cost": 0.01}] if words else []) + [{"id": "save", "title": "Write the skill file", "cost": 0}]
     low, high = round(est["low"] + 0.3 * len(ex) * 0.5 + (0.01 if words else 0), 2), round(est["high"] + 0.3 * len(ex) + (0.01 if words else 0), 2)
     return {"steps": steps, "estimate": {"low": low, "high": high, "why": est.get("words", "") if vids else "Taking apart a video made here costs about the same as making it did."}}
-_threads = {}
-def start(app, a):
-    """starts the creation in the background; the page reads create.json"""
+def payback(est, cards_):
+    """the line under the cost: what creating costs, what one video costs with the flagship and with the skill, after how many it pays back"""
+    if est.get("payback"): return str(est["payback"])
+    hi = float(est.get("high") or 0)
+    if hi <= 0: return ""
+    fl = [c["price"]["flagship"] for c in cards_ if c["price"]["flagship"]]; nw = [c["price"]["now"] for c in cards_ if c["price"]["now"]]
+    f, k = (sum(fl) / len(fl)) if fl else 2.0, (sum(nw) / len(nw)) if nw else 0.10; n = max(1, -(-hi // max(0.01, f - k)))
+    return f"Creating it costs up to ${hi:.2f}. One video costs about ${f:.2f} with the flagship and about ${k:.2f} with the skill. It pays back after about {int(n)} video{'s' if n != 1 else ''}."
+def command(a):
+    """the tool of the creator, as the hidden helper runs it (the step of a Work)"""
     name, about, vids, ex, words = arguments(a)
+    return ["skill_create.py", name, "--about", about or pretty(name), *[x for v in vids for x in ("--video", v)], *[x for e in ex for x in ("--example", e)], *(["--words", words] if words else []), "--go"]
+def start(app, a):
+    """starts the creation in the background (the hidden helper copy runs tools/skill_create.py); the page reads create.json"""
+    name, about, vids, ex, words = arguments(a)
+    old = progress(name)
+    if old and old.get("state") == "working" and any(w.state == "run" and w.fmt == name for w in app.works.values()): raise ValueError("this skill is being made right now")
+    pl = plan(a)                                                                 # refuses when there is nothing to learn from, or the name is taken
     if not formats.read(name, "format.json"):
         formats.create(name, str(a.get("channel") or ""), about); diary.note("skill", event="created", skill=name, how="the page Create a skill")
-    pl = plan(a); old = progress(name)
-    if old and old.get("state") == "working": raise ValueError("this skill is being made right now")
     if has("create"):
-        r = SK.create(name, about, videos=vids, examples=ex, words=words, go=True)
-        app.tell({"type": "formats"}); return say(progress(name) or r if isinstance(r, dict) else {})
+        try: SK.create(name, about, videos=vids, examples=ex, words=words, go=False)     # writes the plan and the arguments the creator reads
+        except SK.SkillError as e: raise ValueError(str(e))
+        app.skill_work(name, command(a)); time.sleep(0.2); return say(progress(name) or {"name": name, "state": "working", "steps": [], "file": None})
     steps = [{"id": s["id"], "title": s["title"], "state": "waiting", "cost": None, "note": ""} for s in pl["steps"]]                      # stand-in
     c = {"name": name, "state": "working", "steps": steps, "estimate": pl["estimate"], "file": None}; formats.write(name, "create.json", c)
     def work():
@@ -146,19 +183,92 @@ def start(app, a):
             s["state"] = "working"; formats.write(name, "create.json", c); app.tell({"type": "formats"}); time.sleep(2)
             s["state"] = "done"; s["cost"] = 0.0; s["note"] = "Stand-in: nothing was learnt"; formats.write(name, "create.json", c)
         c["file"] = save_to(name); c["state"] = "done"; formats.write(name, "create.json", c); app.tell({"type": "formats"})
-    t = threading.Thread(target=work, daemon=True); _threads[name] = t; t.start(); return say(c)
+    threading.Thread(target=work, daemon=True).start(); return say(c)
 def status(name):
-    if has("status"):
-        try: r = SK.status(slug(name)); return say(progress(name) or (r if isinstance(r, dict) else {}))
+    c = progress(name)
+    if c is None and has("status"):
+        try: c = SK.status(slug(name))
         except Exception as e: print("skills.status:", repr(e), flush=True)
-    return say(progress(name))
-def stop(name):
-    if has("stop"): SK.stop(slug(name))
-    else:
-        c = progress(name)
-        if c and c.get("state") == "working": c["state"] = "stopped"; formats.write(slug(name), "create.json", c)
-    return status(name)
+    return say(c)
+def stop(name, alive=True):
+    """asks the creation to stop after its step (what is done stays); alive: a background job of this app is still at it"""
+    n = slug(name)
+    if has("stop") and alive:
+        try: SK.stop(n)
+        except Exception as e: print("skills.stop:", repr(e), flush=True)
+    c = progress(n)
+    if c and c.get("state") == "working" and (not alive or not has("stop")):
+        c["state"] = "stopped"; formats.write(n, "create.json", c)
+        try: os.remove(formats.home(n, "create", "stop.json"))
+        except OSError: pass
+    return status(n)
 def go_on(app, a):
-    name = slug(a.get("name")); c = progress(name)
+    c = progress(slug(a.get("name")))
     if not c or c.get("state") not in ("stopped", "failed"): raise ValueError("there is nothing to go on with")
     return start(app, a)
+
+# ---------- the path: Learn, First videos, Build, Trial, Automated (worked out from what exists; skills.show may say it itself later) ----------
+def show(name):
+    try: return SK.show(slug(name)) if has("show") else {}
+    except Exception as e: print("skills.show:", repr(e), flush=True); return {}
+def path(name):
+    n = slug(name); d = show(n); c = FU.card(n); R = FU.runs(n); wf = formats.read(n, "workflow.json")
+    jobs = (d.get("jobs") or []) or ((wf or {}).get("jobs") or [])
+    learnt = bool((d.get("style") or {}).get("findings") or (d.get("style") or {}).get("summary") or c["read"])
+    built = bool(wf) or (d.get("state") == "ready" and bool(jobs))
+    mine = [r for r in R if wf and r.get("workflow") == wf.get("version")]; passed = [r for r in mine if str((r.get("judged") or {}).get("decision", "")).startswith("pass")]
+    ex = c["examples"]; auto = c["stage"] == "auto"
+    S = [("learn", "Learn", learnt, "Learnt from finished videos" if learnt else "Optional: not learnt from finished videos yet"),
+         ("first", "First videos", ex >= 2, f"{min(ex, 2)} of 2 first videos made"),
+         ("build", "Build", built, "Built" + (f", version {c['version']}" if c["version"] else "") if built else "Not built yet"),
+         ("trial", "Trial", auto or (built and len(passed) >= 3), f"{len(passed)} of 3 trial videos passed" if built else "Starts after the build"),
+         ("auto", "Automated", auto, "Makes videos by itself" if auto else "Not yet")]
+    now = next((k for k, _, ok, _ in S[1:] if not ok), "auto")
+    if not learnt and ex == 0 and not built and d.get("state") != "rules": now = "learn"
+    nxt = {"learn": ("Learn from finished videos...", "learn", "Choose finished videos; the crew watches them and writes down how they are made."),
+           "first": ("Make a first video with this skill", "video", "The flagship makes it with your notes, in a fresh chat. Keep it as an example when it is good."),
+           "build": ("Ask Claude to build it", "ask", "Claude takes the first videos apart and tells you the cost before anything is paid."),
+           "trial": ("Make a video with this skill", "video", "Watch it: your notes teach the skill."),
+           "auto": ("Make a video with this skill", "video", "")}[now]
+    return {"now": now, "steps": [{"id": k, "title": t, "state": "done" if ok else "now" if k == now else "later", "count": w} for k, t, ok, w in S], "next": {"label": nxt[0], "do": nxt[1], "why": nxt[2], "text": f"Build the skill {pretty(n)}. Tell me the cost first."}}
+def cards(reading=()):
+    out = _cards(reading)
+    for c in out:
+        try: c["path"] = path(c["name"])
+        except Exception as e: print("path:", repr(e), flush=True)
+    return out
+# ---------- what it needs from the owner ----------
+def needs(name):
+    n = slug(name); d = show(n); given = formats.read(n, "given.json", {}) or {}; out = []
+    for x in d.get("needs") or []:
+        files = [f for f in (given.get(x.get("id")) or x.get("files") or [])]
+        out.append({"id": x.get("id"), "what": x.get("what", ""), "why": x.get("why", ""), "kind": x.get("kind", ""), "required": x.get("required", True), "many": x.get("many", False), "files": files, "there": bool(files or x.get("there") or x.get("have"))})
+    return out
+def give(name, nid, paths):
+    n = slug(name); paths = [str(p).replace("\\", "/") for p in paths]
+    if not paths: raise ValueError("choose a file")
+    if not any(x["id"] == nid for x in needs(n)): raise ValueError("this skill does not ask for that")
+    if has("give"): SK.give(n, nid, paths)
+    else:                                                                        # stand-in: the choice is kept beside the skill
+        g = formats.read(n, "given.json", {}) or {}; g[nid] = sorted(set(g.get(nid, []) + paths)); formats.write(n, "given.json", g)
+    diary.note("skill", event="given", skill=n, what=nid, files=len(paths)); return needs(n)
+def extra(name):
+    """what the page of one skill shows beside formats_ui.detail"""
+    n = slug(name); d = show(n); pr = {}
+    for j in d.get("jobs") or []: pr[j.get("id")] = str(j.get("proven") or "").lower().startswith("whole")
+    return {"file": file_of(n), "path": path(n), "needs": needs(n), "proven": pr}
+# ---------- a video made with a skill (the form in the editor) ----------
+def inputs(name):
+    d = show(name); L = d.get("inputs")
+    if not L: L = [{"id": x.get("id"), "what": x.get("what"), "kind": x.get("kind"), "required": x.get("required", True), "many": x.get("many", False)} for x in d.get("needs") or []]
+    return [{"id": x["id"], "what": x.get("what", ""), "kind": x.get("kind") or x.get("type") or "text", "required": bool(x.get("required", True)), "many": bool(x.get("many")) or x.get("type") == "files"} for x in L if x.get("id")]
+def run_plan(name, inp):
+    n = slug(name)
+    if not has("run"): return {"steps": [], "estimate": {"low": 0, "high": 0, "why": "stand-in"}}
+    try: r = SK.run(n, inp, go=False)
+    except SK.SkillError as e: raise ValueError(str(e))
+    return {**(r.get("plan") or {}), "command": r.get("command")}
+def run_command(name, inp):
+    n = slug(name); c = ["skill_run.py", n, "--text", str(inp.get("text") or ""), "--title", str(inp.get("title") or pretty(n))]
+    for f in inp.get("files") or []: c += ["--file", str(f)]
+    return c + ["--go"]

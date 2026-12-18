@@ -1,0 +1,28 @@
+// "Make a video with this skill": a small form made from what the skill says it needs, the cost, then the start.
+import { make } from "./menu.js";
+type Post = (what: string, body: object) => Promise<any | null>;
+type Input = { id: string; what: string; kind: string; required: boolean; many: boolean };
+const usd = (n: number) => n === 0 ? "free" : `$${n.toFixed(n < 0.1 ? 3 : 2)}`;
+const base = (p: string) => p.split(/[\\/]/).filter(Boolean).pop() ?? p;
+
+export async function open(post: Post, note: (t: string) => void, name: string, title: string) {
+  const a = await post("skill", { do: "inputs", name }); if (!a) return; const L: Input[] = a.inputs ?? [];
+  const d = document.createElement("dialog"), f = document.createElement("form"), row = make("div", "row"), no = make("button", "", "Cancel") as HTMLButtonElement, go = make("button", "main", "Show the cost") as HTMLButtonElement;
+  d.className = "make skrun"; no.type = "button"; go.type = "submit"; f.append(make("h2", "", `Make a video with ${title}`));
+  const files: Record<string, string[]> = {}, texts: Record<string, HTMLInputElement | HTMLTextAreaElement> = {}; let cost: HTMLElement | null = null, confirmed = false;
+  if (!L.length) f.append(make("p", "fhint", "This skill asks for nothing: just start."));
+  for (const x of L) {
+    const box = make("div", "skrun-in"); box.append(make("div", "caption", `${x.what}${x.required ? "" : " (if you like)"}`));
+    if (["text", "seconds", "number"].includes(x.kind)) { const t = x.kind === "text" ? document.createElement("textarea") : document.createElement("input"); if (x.kind !== "text") (t as HTMLInputElement).type = "number"; if (x.kind === "text") (t as HTMLTextAreaElement).rows = 2; t.setAttribute("aria-label", x.what); t.oninput = () => { confirmed = false; go.textContent = "Show the cost"; }; texts[x.id] = t; box.append(t); }
+    else { const list = make("small", "fhint", "Nothing chosen"), pick = make("button", "", "Choose...") as HTMLButtonElement; pick.type = "button"; pick.onclick = async () => { const r = await post("skill", { do: "pick_files" }); const got: string[] = r?.files ?? []; if (!got.length) return; files[x.id] = x.many ? [...new Set([...(files[x.id] ?? []), ...got])] : got.slice(0, 1); list.textContent = files[x.id].map(base).join(", "); confirmed = false; go.textContent = "Show the cost"; }; box.append(pick, list); }
+    f.append(box);
+  }
+  const input = () => ({ files: Object.values(files).flat(), text: L.filter(x => texts[x.id]?.value.trim()).map(x => `${x.what}: ${texts[x.id].value.trim()}`).join("\n"), title });
+  f.onsubmit = async e => {
+    e.preventDefault(); const missing = L.find(x => x.required && (texts[x.id] ? !texts[x.id].value.trim() : !files[x.id]?.length)); if (missing) { note(`Still needed: ${missing.what}`); return; }
+    go.disabled = true;
+    if (!confirmed) { const p = await post("skill", { do: "run_plan", name, input: input() }); go.disabled = false; if (!p) return; cost?.remove(); const e2 = p.estimate ?? { low: 0, high: 0, why: "" }; cost = make("p", "fsaid", `${p.note ? p.note + " " : ""}It costs about ${usd(e2.low)} to ${usd(e2.high)}. ${e2.why ?? ""}`); f.insertBefore(cost, row); confirmed = true; go.textContent = "Make it"; return; }
+    const r = await post("skill", { do: "run_go", name, input: input() }); go.disabled = false; if (!r) return; d.close(); d.remove(); note(`Making a video with ${title}. You can follow it in the chat and on the Skills page.`);
+  };
+  no.onclick = () => { d.close(); d.remove(); }; d.onclose = () => d.remove(); row.append(no, go); f.append(row); d.append(f); document.body.append(d); d.showModal();
+}

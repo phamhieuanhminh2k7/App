@@ -28,7 +28,7 @@ def skill_words(o):
 def format_words(o):
     """a format event in plain words"""
     f, ev = str(o.get("format") or "a skill").replace("_", " "), o.get("event")
-    return {"created": f"A new skill: {f}", "learnt": f"Learnt the style of {f} from finished videos: {o.get('findings')} findings, {o.get('sure')} sure", "built": f"Built the workflow of {f}", "ran": f"Made a video with the workflow of {f}",
+    return {"created": f"A new skill: {f}", "learnt": f"Learnt the style of {f} from finished videos: {o.get('findings')} findings, {o.get('sure')} sure", "built": f"Built the workflow of {f}", "skill made": f"Created the skill {f}", "ran": f"Made a video with the workflow of {f}",
             "judged": f"Judged a video of {f}", "updated": f"Taught {f}" + (f" ({o.get('scope')}): {o.get('note')}" if o.get("note") else ""), "answered": f"You answered a question of {f}: {o.get('choice')}" + (f" - {o.get('note')}" if o.get("note") else ""),
             "went back": f"{f} went back to workflow version {o.get('to')}", "rule removed": f"A rule of the skill {f} was removed: {o.get('text')}", "example kept": f"A video became example {o.get('example')} of the skill {f}",
             "video joined": f"A video now uses the skill {f}", "video left": "A video stopped using its skill"}.get(ev, f"{f}: {ev}")

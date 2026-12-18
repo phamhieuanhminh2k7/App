@@ -7,6 +7,7 @@ import * as composer from "./composer.js";
 import * as home from "./home.js";
 import * as crew from "./crew.js";
 import * as formats from "./formats.js";
+import * as skillrun from "./skillrun.js";
 import { make, menu, choice, close, question } from "./menu.js";
 
 type Skill = { name: string; file: string } | null;
@@ -79,6 +80,7 @@ async function chooseFormat() {
   let L: { name: string; file?: string | null }[] = []; try { L = (await (await fetch("/skills")).json()).formats ?? []; } catch { note("The skills could not be read."); return; } const mine = last?.skill?.name ?? last?.format ?? null;
   menu(el("format"), 320, box => box.append(make("div", "caption", "Which skill does this video use?"), ...L.map(c => choice({ label: formats.pretty(c.name), about: c.file ?? "No file yet", on: c.name === mine, run: () => void post("skill", { do: "use", name: c.name }) })), make("hr"),
     choice({ label: "Choose a file...", run: async () => { const f = await post("skill", { do: "pick_skill" }); if (!f?.file) return; const o = await post("skill", { do: "open", file: f.file }); if (o?.name) { await post("skill", { do: "use", name: o.name, file: f.file }); note(`This video uses the skill ${formats.pretty(o.name)}.`); } } }),
+    ...(mine ? [choice({ label: "Make a video with this skill...", run: () => void skillrun.open(post, note, mine, formats.pretty(mine)) })] : []),
     choice({ label: "None", on: !mine, run: () => void post("skill", { do: "use", name: "" }) })));
 }
 async function choose() {
@@ -110,7 +112,7 @@ function connect() {
 }
 
 const go = () => { if (player.plan) player.play(!player.now().playing); };
-strip.start(el<HTMLCanvasElement>("strip")); marks.start(); chat.start(post, context, marks.choices, note); home.start(post, note); formats.start(post, note); crew.start(post, note, s => player.jump(s)); crew.hooks.video = () => project; crew.hooks.ask = t => { if (!project) { note("Open a video first, then ask Claude for it."); return; } goEdit(); chat.put(t); }; marks.onPoint(composer.point); player.onChange(label); if (sessionStorage.getItem("view") === "edit") home.hide(); else home.show(); connect();
+strip.start(el<HTMLCanvasElement>("strip")); marks.start(); chat.start(post, context, marks.choices, note); home.start(post, note); formats.start(post, note); crew.start(post, note, s => player.jump(s)); crew.hooks.video = () => project; formats.hooks.video = n => { home.hooks.create(formats.pretty(n), "short", undefined, n); }; formats.hooks.ask = t => { if (!project) { note("Open a video first, then ask Claude."); return; } goEdit(); chat.put(t); }; crew.hooks.ask = t => { if (!project) { note("Open a video first, then ask Claude for it."); return; } goEdit(); chat.put(t); }; marks.onPoint(composer.point); player.onChange(label); if (sessionStorage.getItem("view") === "edit") home.hide(); else home.show(); connect();
 { const v = el("loud").querySelector("input")!, kept = localStorage.getItem("loud"); v.value = kept ?? "100"; player.loud(Number(v.value) / 100); v.oninput = () => { player.loud(Number(v.value) / 100); localStorage.setItem("loud", v.value); }; v.onchange = () => v.blur(); }
 el("noting").onclick = () => { if (isFull()) setFull(false); marks.noteHere(); }; { const g = el("guide"), set = () => g.classList.toggle("on", marks.guided()); g.onclick = () => { marks.setGuide(!marks.guided()); set(); }; set(); }
 el("snap").onclick = async () => { const a = await post("picture", { at: player.now().at }); if (a?.ok) note(`Saved as a picture: ${a.name}`, ["Show the folder", () => void post("reveal", { out: true })]); };

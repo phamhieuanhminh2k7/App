@@ -244,8 +244,8 @@ class Work:
         except OSError as e: self.state = "failed"; self.out.append(str(e))
         finally: self.helper.stop()
         self.ended = time.time(); self.worth = spent(first); self.tell(True)
-        diary.note("format", event={"build": "built", "run": "ran", "judge": "judged", "update": "updated"}.get(self.kind, self.kind), format=self.fmt, work=self.id, state=self.state, worth=self.worth, seconds=round(self.ended - self.started), steps=[" ".join(s) for s in self.steps], said="\n".join(self.out[-8:]))
-        self.app.news.append(f"the format work ({self.title}) {self.state}: {self.out[-1] if self.out else ''}"[:600])
+        diary.note("format", event={"build": "built", "run": "ran", "judge": "judged", "update": "updated", "create": "skill made"}.get(self.kind, self.kind), format=self.fmt, work=self.id, state=self.state, worth=self.worth, seconds=round(self.ended - self.started), steps=[" ".join(s) for s in self.steps], said="\n".join(self.out[-8:]))
+        self.app.news.append(f"the skill work ({self.title}) {self.state}: {self.out[-1] if self.out else ''}"[:600])
     def tell(self, now=False):
         if not now and time.time() - getattr(self, "told", 0) < 1: return
         self.told = time.time(); self.app.tell({"type": "format_work", "work": self.view()})

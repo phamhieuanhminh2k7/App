@@ -102,3 +102,15 @@ dialog.make .kind { margin-top: 14px; } dialog.make .kind .caption { padding: 0 
 .smk-total { font-weight: 600; margin-bottom: 8px; } .smk-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
 .smk-file { display: block; padding: 8px 11px; border-radius: 8px; background: var(--back); border: 1px solid var(--line); word-break: break-all; font-size: 12.5px; margin: 6px 0 10px; }
 @media (max-width: 760px) { .smk-step { grid-template-columns: 1fr auto; } .smk-s { grid-column: 1 / -1; } }
+
+/* the path of a skill, what it needs, proof, pay-back */
+.fpath { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 14px 16px; margin: 0 0 16px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.fsteps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: 100%; }
+.fstep { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 9px; background: var(--back); border: 1px solid var(--line); border-top: 3px solid var(--line2); min-width: 0; } .fstep b { font-size: 13.5px; } .fstep small { color: var(--faint); font-size: 12px; line-height: 1.3; }
+.fstep.s-done { border-top-color: var(--good); } .fstep.s-now { border-top-color: var(--clay); background: color-mix(in srgb, var(--clay) 9%, var(--card)); }
+.fpath-line { color: var(--soft); font-size: 12.5px; } .fdots { display: flex; gap: 5px; } .fdots i { width: 22px; height: 4px; border-radius: 2px; background: var(--line2); } .fdots i.d-done { background: var(--good); } .fdots i.d-now { background: var(--clay); }
+.fneed { display: flex; gap: 14px; align-items: center; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); margin-bottom: 8px; } .fneed-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; } .fneed-t small { color: var(--faint); } .fneed button { flex: none; }
+.fneed.missing { border-color: color-mix(in srgb, var(--warn) 55%, transparent); } .ok-t { color: var(--good) !important; } .warn-t { color: var(--warn) !important; font-weight: 600; }
+.fproven { display: block; font-size: 11.5px; margin-top: 2px; } .fproven.yes { color: var(--good); } .fproven.no { color: var(--faint); }
+.fpay { margin: 4px 0 10px; color: var(--soft); } .skrun-in { margin-bottom: 12px; } .skrun-in textarea, .skrun-in input:not([type=checkbox]) { display: block; width: 100%; box-sizing: border-box; font: inherit; color: var(--text); background: var(--back); border: 1px solid var(--line2); border-radius: 8px; padding: 8px 11px; }
+@media (max-width: 760px) { .fsteps { grid-template-columns: 1fr; } .fneed { flex-wrap: wrap; } }
