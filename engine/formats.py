@@ -597,8 +597,8 @@ def waiting():
     out = [{"format": f, "item": q} for f in names() for q in queue(f, waiting=True)]
     return sorted(out, key=lambda x: x["item"].get("made", ""))
 def ask(fmt, kind, question, videos, moments=(), why="", choices=None, ref=None, **extra):
-    """adds one item for the owner. kind: compare | tryout | taste. videos: [{label, path}]"""
-    if kind not in ("compare", "tryout", "taste"): raise ValueError("kind is compare, tryout or taste")
+    """adds one item for the owner. kind: compare | tryout | taste | watch. videos: [{label, path}]"""
+    if kind not in ("compare", "tryout", "taste", "watch"): raise ValueError("kind is compare, tryout, taste or watch")
     Q = read(fmt, "queue.json", {"items": []}); n = 1 + max([int(re.sub(r"\D", "", q["id"]) or 0) for q in Q["items"]] or [0])
     labels = [v["label"] for v in videos]
     it = {"id": f"q{n}", "kind": kind, "question": question, "videos": [{"label": v["label"], "path": str(v["path"]).replace("\\", "/")} for v in videos],

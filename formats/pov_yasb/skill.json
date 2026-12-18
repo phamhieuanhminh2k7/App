@@ -1,0 +1,1491 @@
+{
+ "skill": 1,
+ "id": "s-39d58141",
+ "name": "pov_yasb",
+ "title": "YASB-style Among Us meeting POV Short",
+ "about": "A 25-45 s upright Short built from one meeting of the owner's Among Us game: the game sits in a band on black under a white POV bubble, and each chat line becomes a full-width card with a hit and a punch, cut against reaction clips. It ends on the vote results with a red arrow, the ejection typed out letter by letter, the Victory screen and one last chat card as the punchline on a vine boom.",
+ "state": "ready",
+ "note": "Ready. A new video costs about $0.199 (the flagship: $2.63). The first 3 videos go to you to check.",
+ "version": 6,
+ "made": "2026-12-18 20:31",
+ "video": {
+  "shape": "short"
+ },
+ "style": {
+  "summary": "YASB makes 70-95 s vertical Shorts of Among Us lobbies, mostly Shapeshifter and Phantom impostor plays. The game sits in a middle band on black. A white rounded POV caption bubble stays at the top and a small YASB watermark sits bottom-right the whole time. Each video tells one round as a story: the kill or trick, the body report, the meeting chat shown one message per card on black and voiced aloud, meme and reaction pictures that answer each message, the ejection text, and more kills. It ends on the Victory screen and one last chat card as the punchline. It feels like a group-chat comedy: hard cuts, flash and zoom punches, and a loud hit on almost every new card or meme, sometimes after a short silence.",
+  "from": "cache/reader/style/yasb",
+  "findings": [
+   {
+    "id": "f1",
+    "finding": "",
+    "sure": "sure",
+    "why": "The fixed caption keeps the premise of the joke on screen for viewers who join late, and the watermark brands every reposted clip."
+   },
+   {
+    "id": "f2",
+    "finding": "",
+    "sure": "sure",
+    "why": "It voices the player's inner thought at a turning point without adding a new layout element."
+   },
+   {
+    "id": "f3",
+    "finding": "",
+    "sure": "sure",
+    "why": "The caption sets the premise and the early punch stops the scroll before the viewer leaves."
+   },
+   {
+    "id": "f4",
+    "finding": "",
+    "sure": "sure",
+    "why": "Each round is a small setup-accusation-verdict joke, so the viewer gets a payoff about every 20-25 s."
+   },
+   {
+    "id": "f5",
+    "finding": "",
+    "sure": "sure",
+    "why": "The win is the expected payoff, and the salty last message is the laugh that makes people rewatch and share."
+   },
+   {
+    "id": "f6",
+    "finding": "",
+    "sure": "sure",
+    "why": "Fast swaps in the chat feel like a quick back-and-forth, and calmer gameplay lets the viewer follow the plan."
+   },
+   {
+    "id": "f7",
+    "finding": "",
+    "sure": "sure",
+    "why": "Showing each message alone makes the meeting read like a comedy script with clear beats."
+   },
+   {
+    "id": "f8",
+    "finding": "",
+    "sure": "sure",
+    "why": "Hearing the chat makes it a skit, so the viewer does not have to read under time pressure."
+   },
+   {
+    "id": "f9",
+    "finding": "",
+    "sure": "sure",
+    "why": "A known face reacts for the viewer and makes the beat land as a joke."
+   },
+   {
+    "id": "f10",
+    "finding": "",
+    "sure": "sure",
+    "why": "It adds the creator's own deadpan comment to the beat."
+   },
+   {
+    "id": "f11",
+    "finding": "",
+    "sure": "sure",
+    "why": "It is the game's verdict moment, and faking the name turns it into a punchline."
+   },
+   {
+    "id": "f12",
+    "finding": "",
+    "sure": "sure",
+    "why": "It gives each new beat an impact and keeps the energy up on still screenshots."
+   },
+   {
+    "id": "f13",
+    "finding": "",
+    "sure": "sure",
+    "why": "It keeps the chase feeling fast and hides the jumps across the map."
+   },
+   {
+    "id": "f14",
+    "finding": "",
+    "sure": "sure",
+    "why": "It marks a change of scene or mood, softer than a hard cut, before a punchline picture."
+   },
+   {
+    "id": "f15",
+    "finding": "",
+    "sure": "sure",
+    "why": "Each hit acts as a beat or rimshot and tells the viewer 'new line, react now'."
+   },
+   {
+    "id": "f16",
+    "finding": "",
+    "sure": "sure",
+    "why": "The short silence builds tension so the meme hits as hard as possible."
+   },
+   {
+    "id": "f17",
+    "finding": "",
+    "sure": "sure",
+    "why": "Game-native screens act as chapter titles that any Among Us player reads at once."
+   },
+   {
+    "id": "f18",
+    "finding": "",
+    "sure": "sure",
+    "why": "The countdown builds tension before each kill in the finale."
+   },
+   {
+    "id": "f19",
+    "finding": "",
+    "sure": "sure",
+    "why": "The punch-in points the viewer at the target among many tiny crewmates."
+   },
+   {
+    "id": "f20",
+    "finding": "",
+    "sure": "unsure",
+    "why": "It shows panic before the comeback."
+   },
+   {
+    "id": "f21",
+    "finding": "",
+    "sure": "unsure",
+    "why": "It copies the game's alarm light and raises the stakes."
+   },
+   {
+    "id": "f22",
+    "finding": "",
+    "sure": "unsure",
+    "why": "They point at a detail or add one more gag without cutting away."
+   },
+   {
+    "id": "f23",
+    "finding": "",
+    "sure": "unsure",
+    "why": "Guess: a dry track keeps the voices and hits sharp."
+   },
+   {
+    "id": "f24",
+    "finding": "",
+    "sure": "sure",
+    "why": "A relatable POV setup tells Among Us players the joke before anything happens."
+   }
+  ],
+  "tryouts": []
+ },
+ "needs": [
+  {
+   "id": "clip",
+   "what": "the screen recording of one meeting of the owner's game (1920x1080), from the call of the meeting to the end screen and lobby chat",
+   "kind": "video",
+   "required": true,
+   "many": false,
+   "pattern": "*.mp4"
+  },
+  {
+   "id": "analysis",
+   "what": "the 1 FPS analysis (state file) of that recording, if there is one",
+   "kind": "text",
+   "required": false,
+   "many": false
+  },
+  {
+   "id": "reactions",
+   "what": "short reaction clips; the part after react_ names the reaction (shock, cold, laugh, think, smirk)",
+   "kind": "video",
+   "required": false,
+   "many": true,
+   "pattern": "react_*.mp4"
+  }
+ ],
+ "writer": {
+  "who": "opus",
+  "sees": "sheet",
+  "text": "You write the edit list of a 25-45 s YASB-style POV Short from one Among Us meeting of the owner (he plays his own player). First find the joke of the meeting in one line and write it as the top-level field pov: lower case, chat slang, the words after 'POV : ' (e.g. 'u cant type fast enough'). Then tell the meeting as a fast group-chat comedy, in clip order. 1) Open with 1-2 game beats (1.2-2 s each): the walk or the EMERGENCY MEETING call (first beat: zoom strong on the owner's player in gameplay, or soft on the middle of a meeting screen, with a flash at 0.1-0.25 s), then the meeting card or 'No dead bodies found'. 2) The chat: keep only the lines that build the joke, usually 8-14 cards; drop old lines from the last meeting, vote notices, left-the-game notices and filler. One card per line, in the order they were sent; dur about 0.9 s + 0.05 s per letter (1.0-1.6 s; a long key line up to 2.5 s). Use big=true on the card after any game or reaction beat and on lines that land; small (big=false) on quiet follow-ups, so they mostly alternate. A line the owner typed in his box but never sent is a card with typed=true. Write who and text exactly as on screen (typos kept) and a hold second where the line is fully visible and the chat is still. 3) After 3-4 of the funniest cards put a react beat (1.0-1.2 s) answering it: shock for a surprise, cold for a brutal line, laugh for something absurd, think for nonsense, smirk for a knowing line; only reactions given as inputs; about one every 3-4 cards, never two in a row. 4) votes beat (2.2 s) on Voting Results, who = the name voted out. 5) eject beat (4.5-5 s): from = the first second space shows (never the map or the vote screen), to before the Victory/Defeat screen; line1 and line2 exactly as the game prints them; leave typing and rows at their defaults unless the game's text is clearly elsewhere. 6) game beat on the Victory (or Defeat) screen itself, never GAME COMPLETE: 1.5-3 s of source, dur 3, fade 0.8. 7) End on 1-2 cards: the punchline, a line from the lobby chat or the owner's last typed box that turns the joke; the very last card gets the vine boom by itself and holds at least 2 s (dur 2.0-2.6). Game shots may be sped up or slowed (dur differs from to - from); keep reactions at their own speed. Never ask; decide.",
+  "sample": {
+   "pov": "the vent was never empty",
+   "beats": [
+    {
+     "kind": "game",
+     "from": 1.0,
+     "to": 2.8,
+     "dur": 1.8,
+     "zoom": "strong",
+     "focus": [
+      900,
+      600
+     ],
+     "flash": 0.2
+    },
+    {
+     "kind": "game",
+     "from": 3.5,
+     "to": 4.7,
+     "dur": 1.2
+    },
+    {
+     "kind": "card",
+     "who": "Bramblefox",
+     "text": "saw red pop out of elec",
+     "hold": 11,
+     "dur": 1.4
+    },
+    {
+     "kind": "react",
+     "react": "shock",
+     "dur": 1
+    },
+    {
+     "kind": "card",
+     "who": "Tidepool",
+     "text": "i was fixing lights",
+     "hold": 15.5,
+     "dur": 1.2
+    },
+    {
+     "kind": "card",
+     "who": "the owner's player",
+     "text": "lights were never off",
+     "hold": 15.5,
+     "big": false,
+     "dur": 1.2
+    },
+    {
+     "kind": "react",
+     "react": "laugh",
+     "from": 0.2,
+     "dur": 1.1
+    },
+    {
+     "kind": "card",
+     "who": "Tidepool",
+     "text": "ok fair",
+     "hold": 22,
+     "dur": 1.0
+    },
+    {
+     "kind": "votes",
+     "who": "Tidepool",
+     "hold": 48,
+     "dur": 2.2
+    },
+    {
+     "kind": "eject",
+     "from": 54,
+     "to": 60,
+     "dur": 4.5,
+     "line1": "Tidepool was An Impostor.",
+     "line2": "1 Impostor remains."
+    },
+    {
+     "kind": "game",
+     "from": 62,
+     "to": 64.5,
+     "dur": 3,
+     "fade": 0.8
+    },
+    {
+     "kind": "card",
+     "who": "Tidepool",
+     "text": "worth it",
+     "hold": 70,
+     "dur": 2.0
+    }
+   ]
+  }
+ },
+ "timing": {
+  "length": "dur"
+ },
+ "consts": {
+  "zoom": {
+   "strong": [
+    1.5,
+    1.15,
+    1.25
+   ],
+   "soft": [
+    1.5,
+    1.1,
+    1.15
+   ]
+  },
+  "react_sound": {
+   "shock": [
+    "s_what",
+    false
+   ],
+   "cold": [
+    "hit_deep2",
+    true
+   ],
+   "laugh": [
+    "s_scoff",
+    false
+   ],
+   "think": [
+    "s_comeon",
+    false
+   ],
+   "smirk": [
+    "hit_deep2",
+    true
+   ]
+  },
+  "sounds": [
+   "hit_deep",
+   "hit_deep2",
+   "vine_boom",
+   "whoosh_long"
+  ],
+  "sound_ids": {
+   "hit_deep": "hit_deep",
+   "hit_deep2": "hit_deep2",
+   "vine_boom": "vine_boom",
+   "whoosh_long": "whoosh_long",
+   "what_wait": "s_what",
+   "what_scoff": "s_scoff",
+   "dang_come_on": "s_comeon"
+  },
+  "band": [
+   0,
+   388,
+   1080,
+   1137
+  ],
+  "card_layout": {
+   "stack": true,
+   "max_width": 1060,
+   "max_scale": 4
+  }
+ },
+ "beats": {
+  "game": {
+   "what": "A stretch of the game played as it is, with its own sound: the opening (walking, the meeting being called, 'No dead bodies found'), or the Victory / Defeat screen after the ejection (then with fade).",
+   "slots": {
+    "src_from": {
+     "type": "seconds",
+     "what": "start in the clip (seconds)",
+     "required": true
+    },
+    "to": {
+     "type": "seconds",
+     "what": "end in the clip (seconds)",
+     "required": true
+    },
+    "dur": {
+     "type": "seconds",
+     "what": "how long it shows in the video; the footage is sped up or slowed to fit",
+     "required": true
+    },
+    "zoom": {
+     "type": "choice",
+     "what": "the opening zoom punch: only on the first beat",
+     "default": "none",
+     "choices": [
+      "none",
+      "strong",
+      "soft"
+     ]
+    },
+    "focus": {
+     "type": "list",
+     "what": "[x, y] in the clip's pixels the opening zoom closes in on (the owner's player in gameplay; the middle on a meeting screen)",
+     "default": [
+      960,
+      540
+     ]
+    },
+    "flash": {
+     "type": "number",
+     "what": "seconds into the shot for the white flash; null for none",
+     "default": 0
+    },
+    "fade": {
+     "type": "seconds",
+     "what": "dissolve in from the shot before (0.8 for the Victory screen); 0 = hard cut",
+     "default": 0
+    }
+   },
+   "pieces": [
+    "game",
+    {
+     "piece": "hit",
+     "with": {
+      "res": "hit_deep"
+     },
+     "if": "not first and fade == 0"
+    }
+   ]
+  },
+  "card": {
+   "what": "One chat line, cut out of the meeting chat and shown big on black with a hit; big ones punch harder and flash. Also a line the owner typed in his own box but never sent (typed).",
+   "slots": {
+    "who": {
+     "type": "text",
+     "what": "the player's name as written in the chat (empty for a typed line)",
+     "default": ""
+    },
+    "text": {
+     "type": "text",
+     "what": "the words of the line exactly as written",
+     "required": true
+    },
+    "hold": {
+     "type": "seconds",
+     "what": "a second of the clip where the line is fully on screen and the chat is not sliding",
+     "required": true
+    },
+    "typed": {
+     "type": "bool",
+     "what": "true when the line is in the owner's typing box, not sent",
+     "default": false
+    },
+    "big": {
+     "type": "bool",
+     "what": "true = hard punch 1.6 with a flash; false = soft punch 1.25",
+     "default": true
+    },
+    "dur": {
+     "type": "seconds",
+     "what": "how long the card shows (about 0.9 s + 0.05 s per letter)",
+     "required": true
+    },
+    "crop": {
+     "type": "box",
+     "what": "given by find: the box of the speaker's avatar and the line in the clip"
+    }
+   },
+   "find": {
+    "words": "=strip(who + ' ' + text)",
+    "at": "=hold",
+    "cut": "card",
+    "alt": "=text",
+    "clip": "=input.clip",
+    "gives": {
+     "region": "crop",
+     "hold": "hold"
+    },
+    "otherwise": [
+     330,
+     602,
+     850,
+     732
+    ]
+   },
+   "pieces": [
+    "card",
+    {
+     "piece": "hit",
+     "with": {
+      "res": "=('vine_boom' if last else 'hit_deep')"
+     }
+    }
+   ]
+  },
+  "react": {
+   "what": "A reaction clip that answers the card before it, with its own sound effect.",
+   "slots": {
+    "react": {
+     "type": "choice",
+     "what": "which reaction (the input file react_<name>.mp4)",
+     "required": true,
+     "choices": [
+      "shock",
+      "cold",
+      "laugh",
+      "think",
+      "smirk"
+     ]
+    },
+    "src_from": {
+     "type": "seconds",
+     "what": "start in the reaction clip",
+     "default": 0
+    },
+    "dur": {
+     "type": "seconds",
+     "what": "how long it plays, at its own speed",
+     "default": 1
+    }
+   },
+   "pieces": [
+    "react",
+    "react_sound"
+   ]
+  },
+  "votes": {
+   "what": "The Voting Results frame held still with a settle zoom, a vine boom and a red arrow popping in above the voted-out name.",
+   "slots": {
+    "who": {
+     "type": "text",
+     "what": "the name of the player voted out, as written",
+     "required": true
+    },
+    "hold": {
+     "type": "seconds",
+     "what": "a second of the clip where all votes are shown",
+     "required": true
+    },
+    "dur": {
+     "type": "seconds",
+     "what": "how long it holds",
+     "default": 2.2
+    },
+    "focus": {
+     "type": "list",
+     "what": "[x, y] in the clip the zoom settles on",
+     "default": [
+      960,
+      540
+     ]
+    },
+    "arrow": {
+     "type": "list",
+     "what": "[x, y] in the clip for the arrow; leave null, code puts it above the name",
+     "default": null
+    },
+    "spot": {
+     "type": "box",
+     "what": "given by find: the box of the voted-out name"
+    }
+   },
+   "find": {
+    "words": "=who",
+    "at": "=hold",
+    "cut": "words",
+    "alt": "=who",
+    "clip": "=input.clip",
+    "gives": {
+     "region": "spot",
+     "hold": "hold"
+    },
+    "otherwise": [
+     860,
+     240,
+     1060,
+     300
+    ]
+   },
+   "let": {
+    "arrow_at": "arrow if arrow else [round((spot[0] + spot[2]) / 2), max(60, spot[1] - 140)]"
+   },
+   "pieces": [
+    "votes",
+    {
+     "piece": "hit",
+     "with": {
+      "res": "vine_boom"
+     }
+    }
+   ]
+  },
+  "eject": {
+   "what": "The ejection in space with its own sound, a whoosh, and the game's two lines typed in letter by letter over their own place.",
+   "slots": {
+    "src_from": {
+     "type": "seconds",
+     "what": "start in the clip: the first second space shows (never the map or the vote screen)",
+     "required": true
+    },
+    "to": {
+     "type": "seconds",
+     "what": "end in the clip, before the Victory/Defeat screen",
+     "required": true
+    },
+    "dur": {
+     "type": "seconds",
+     "what": "how long it shows",
+     "default": 4.5
+    },
+    "line1": {
+     "type": "text",
+     "what": "the first line exactly as the game prints it, e.g. 'Name was An Impostor.'",
+     "required": true
+    },
+    "line2": {
+     "type": "text",
+     "what": "the second line as the game prints it",
+     "default": "0 Impostors remain."
+    },
+    "typing": {
+     "type": "list",
+     "what": "[line1 starts, line1 types for, line2 starts, line2 types for] in seconds from the shot's start",
+     "default": [
+      0.9,
+      1.4,
+      2.7,
+      0.9
+     ]
+    },
+    "rows": {
+     "type": "list",
+     "what": "[y1, y2] of the two lines in the frame",
+     "default": [
+      575,
+      665
+     ]
+    }
+   },
+   "pieces": [
+    "eject"
+   ]
+  }
+ },
+ "pieces": {
+  "game": {
+   "what": "A game shot with its own sound; optional opening zoom punch, flash, dissolve, all written on the clip as it is added.",
+   "let": {
+    "z": "get(consts.zoom, zoom, null)",
+    "p1": "round(0.1 / d, 2)",
+    "p2": "round(0.295 / d, 2)",
+    "fx": "focus[0]",
+    "fy": "focus[1]"
+   },
+   "calls": [
+    {
+     "if": "z",
+     "do": "add",
+     "to": "picture",
+     "kind": "clip",
+     "id": "${i}",
+     "start": "=round(t, 2)",
+     "resource": "rec",
+     "source": {
+      "from": "=src_from",
+      "to": "=to"
+     },
+     "own_sound": {
+      "volume": 1
+     },
+     "view": "=[[0, fx, fy, 1], [p1, fx, fy, z[0]], [p2, fx, fy, z[1]], [1, fx, fy, z[2]]]",
+     "effects": [
+      {
+       "if": "flash != null",
+       "type": "flash",
+       "start": "=round(t + num(flash, 0), 2)",
+       "length": 0.1
+      }
+     ]
+    },
+    {
+     "if": "not z and fade == 0 and flash != null",
+     "do": "add",
+     "to": "picture",
+     "kind": "clip",
+     "id": "${i}",
+     "start": "=round(t, 2)",
+     "resource": "rec",
+     "source": {
+      "from": "=src_from",
+      "to": "=to"
+     },
+     "own_sound": {
+      "volume": 1
+     },
+     "effects": [
+      {
+       "type": "flash",
+       "start": "=round(t + num(flash, 0), 2)",
+       "length": 0.1
+      }
+     ]
+    },
+    {
+     "if": "not z and fade == 0 and flash == null",
+     "do": "add",
+     "to": "picture",
+     "kind": "clip",
+     "id": "${i}",
+     "start": "=round(t, 2)",
+     "resource": "rec",
+     "source": {
+      "from": "=src_from",
+      "to": "=to"
+     },
+     "own_sound": {
+      "volume": 1
+     }
+    },
+    {
+     "if": "not z and fade > 0",
+     "do": "add",
+     "to": "picture",
+     "kind": "clip",
+     "id": "${i}",
+     "start": "=round(t, 2)",
+     "resource": "rec",
+     "source": {
+      "from": "=src_from",
+      "to": "=to"
+     },
+     "own_sound": {
+      "volume": 1
+     },
+     "enter": {
+      "how": "dissolve",
+      "length": "=fade"
+     }
+    }
+   ]
+  },
+  "card": {
+   "what": "The found chat line cut out on black, fitted nearly full width, with a scale punch (and a flash when big). The last card also sets the POV bubble text to size 64.",
+   "calls": [
+    {
+     "stage": 0,
+     "do": "set",
+     "items": "rec",
+     "regions": "={i: crop}"
+    },
+    {
+     "if": "last",
+     "stage": 0,
+     "do": "style",
+     "name": "pov",
+     "font": "Arial",
+     "color": [
+      0,
+      0,
+      0
+     ],
+     "size": 64,
+     "label_box": {
+      "color": [
+       255,
+       255,
+       255
+      ],
+      "opacity": 1,
+      "corners": 30
+     }
+    },
+    {
+     "if": "big",
+     "do": "add",
+     "to": "picture",
+     "kind": "scene",
+     "id": "${i}",
+     "start": "=round(t, 2)",
+     "background": {
+      "color": [
+       0,
+       0,
+       0
+      ]
+     },
+     "layout": "=consts.card_layout",
+     "effects": [
+      {
+       "type": "flash",
+       "start": "=round(t, 2)",
+       "length": 0.1
+      }
+     ],
+     "changes": [
+      {
+       "at": "${i}.start",
+       "set": {
+        "scale": 1.6
+       }
+      },
+      {
+       "at": "${i}.start",
+       "over": 0.18,
+       "ease": "out",
+       "set": {
+        "scale": 1
+       }
+      }
+     ],
+     "parts": [
+      {
+       "id": "${i}_line",
+       "kind": "cutout",
+       "resource": "rec",
+       "source": {
+        "hold": "=hold"
+       },
+       "crop": "${i}"
+      }
+     ]
+    },
+    {
+     "if": "not big",
+     "do": "add",
+     "to": "picture",
+     "kind": "scene",
+     "id": "${i}",
+     "start": "=round(t, 2)",
+     "background": {
+      "color": [
+       0,
+       0,
+       0
+      ]
+     },
+     "layout": "=consts.card_layout",
+     "changes": [
+      {
+       "at": "${i}.start",
+       "set": {
+        "scale": 1.25
+       }
+      },
+      {
+       "at": "${i}.start",
+       "over": 0.18,
+       "ease": "out",
+       "set": {
+        "scale": 1
+       }
+      }
+     ],
+     "parts": [
+      {
+       "id": "${i}_line",
+       "kind": "cutout",
+       "resource": "rec",
+       "source": {
+        "hold": "=hold"
+       },
+       "crop": "${i}"
+      }
+     ]
+    }
+   ]
+  },
+  "hit": {
+   "what": "A sound whose loudest point lands on the cut.",
+   "calls": [
+    {
+     "stage": 3,
+     "do": "add",
+     "to": "sounds",
+     "kind": "sound",
+     "id": "${i}_hit",
+     "resource": "=res",
+     "start": "${i}.start",
+     "align": "peak"
+    }
+   ]
+  },
+  "react": {
+   "what": "The reaction clip at its own speed.",
+   "calls": [
+    {
+     "do": "add",
+     "to": "picture",
+     "kind": "clip",
+     "id": "${i}",
+     "start": "=round(t, 2)",
+     "resource": "r_${react}",
+     "source": {
+      "from": "=src_from",
+      "to": "=round(src_from + d, 2)"
+     }
+    }
+   ]
+  },
+  "react_sound": {
+   "what": "The sound that belongs to the reaction: a voice effect from the cut, or a deep hit on its peak.",
+   "let": {
+    "snd": "get(consts.react_sound, react, ['hit_deep2', true])"
+   },
+   "calls": [
+    {
+     "if": "snd[1]",
+     "stage": 3,
+     "do": "add",
+     "to": "sounds",
+     "kind": "sound",
+     "id": "${i}_snd",
+     "resource": "=snd[0]",
+     "start": "${i}.start",
+     "align": "peak"
+    },
+    {
+     "if": "not snd[1]",
+     "stage": 3,
+     "do": "add",
+     "to": "sounds",
+     "kind": "sound",
+     "id": "${i}_snd",
+     "resource": "=snd[0]",
+     "start": "${i}.start"
+    }
+   ]
+  },
+  "votes": {
+   "what": "The results frame held, settling from 1.25 to 1, a flash, and the red arrow popping in.",
+   "let": {
+    "fx": "focus[0]",
+    "fy": "focus[1]"
+   },
+   "calls": [
+    {
+     "do": "add",
+     "to": "picture",
+     "kind": "clip",
+     "id": "${i}",
+     "start": "=round(t, 2)",
+     "resource": "rec",
+     "source": {
+      "hold": "=hold"
+     },
+     "view": "=[[0, fx, fy, 1.25], [0.08, fx, fy, 1], [1, fx, fy, 1.04]]",
+     "effects": [
+      {
+       "type": "flash",
+       "start": "=round(t, 2)",
+       "length": 0.1
+      }
+     ]
+    },
+    {
+     "stage": 2,
+     "do": "add",
+     "to": "${i}",
+     "kind": "text",
+     "id": "${i}_arrow",
+     "style": "arrow",
+     "text": "⬇",
+     "start": "${i}.start + 0.35",
+     "place": {
+      "on_footage": "=arrow_at"
+     },
+     "enter": {
+      "how": "pop",
+      "length": 0.15
+     }
+    }
+   ]
+  },
+  "eject": {
+   "what": "The ejection shot, its two typed lines on black plates over the game's own text, and the whoosh.",
+   "calls": [
+    {
+     "do": "add",
+     "to": "picture",
+     "kind": "clip",
+     "id": "${i}",
+     "start": "=round(t, 2)",
+     "resource": "rec",
+     "source": {
+      "from": "=src_from",
+      "to": "=to"
+     },
+     "own_sound": {
+      "volume": 1
+     },
+     "enter": {
+      "how": "dissolve",
+      "length": 0.4
+     }
+    },
+    {
+     "stage": 2,
+     "do": "add",
+     "to": "${i}",
+     "kind": "text",
+     "id": "${i}_l1",
+     "style": "eject",
+     "text": "=line1",
+     "start": "${i}.start + ${typing[0]}",
+     "place": {
+      "x": 540,
+      "y": "=rows[0]"
+     },
+     "reveal": {
+      "how": "letters",
+      "length": "=typing[1]"
+     }
+    },
+    {
+     "stage": 2,
+     "do": "add",
+     "to": "${i}",
+     "kind": "text",
+     "id": "${i}_l2",
+     "style": "eject",
+     "text": "=line2",
+     "start": "${i}.start + ${typing[2]}",
+     "place": {
+      "x": 540,
+      "y": "=rows[1]"
+     },
+     "reveal": {
+      "how": "letters",
+      "length": "=typing[3]"
+     }
+    },
+    {
+     "stage": 3,
+     "do": "add",
+     "to": "sounds",
+     "kind": "sound",
+     "id": "${i}_whoosh",
+     "resource": "whoosh_long",
+     "start": "${i}.start - 0.1",
+     "align": "peak"
+    }
+   ]
+  }
+ },
+ "frame": {
+  "start": [
+   {
+    "stage": 0,
+    "do": "set",
+    "items": "video",
+    "outside": {
+     "fill": "color",
+     "color": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "stage": 0,
+    "do": "bring_in",
+    "id": "rec",
+    "file": "=input.clip",
+    "type": "footage"
+   },
+   {
+    "if": "edl.regions",
+    "stage": 0,
+    "do": "set",
+    "items": "rec",
+    "regions": "=edl.regions"
+   },
+   {
+    "each": "input.reactions or []",
+    "if": "replace(name(item), 'react_', '') in [get(b, 'react', '') for b in edl.beats]",
+    "stage": 0,
+    "do": "bring_in",
+    "id": "r_${replace(name(item), 'react_', '')}",
+    "file": "=item",
+    "type": "footage"
+   },
+   {
+    "each": "input.files or []",
+    "if": "get(consts.sound_ids, name(item), '') != '' and get(consts.sound_ids, name(item), '') in consts.sounds + [get(consts.react_sound, get(b, 'react', ''), [''])[0] for b in edl.beats]",
+    "stage": 0,
+    "do": "bring_in",
+    "id": "${get(consts.sound_ids, name(item), '')}",
+    "file": "=item",
+    "type": "sound"
+   },
+   {
+    "stage": 0,
+    "do": "style",
+    "name": "pov",
+    "font": "Arial",
+    "color": [
+     0,
+     0,
+     0
+    ],
+    "size": 54,
+    "label_box": {
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "opacity": 1,
+     "corners": 30
+    }
+   },
+   {
+    "stage": 0,
+    "do": "style",
+    "name": "arrow",
+    "font": "Segoe UI Symbol",
+    "color": [
+     230,
+     30,
+     30
+    ],
+    "size": 230,
+    "outline": true
+   },
+   {
+    "stage": 0,
+    "do": "style",
+    "name": "eject",
+    "font": "Arial",
+    "color": [
+     255,
+     255,
+     255
+    ],
+    "size": 64,
+    "label_box": {
+     "color": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1,
+     "corners": 0
+    }
+   }
+  ],
+  "end": [
+   {
+    "stage": 2,
+    "do": "add",
+    "to": "over_frame",
+    "kind": "text",
+    "id": "pov",
+    "style": "pov",
+    "text": "POV : ${edl.pov}",
+    "start": 0,
+    "length": "=total",
+    "place": {
+     "x": 540,
+     "y": 250
+    }
+   },
+   {
+    "stage": 3,
+    "do": "end",
+    "at": "=total"
+   }
+  ]
+ },
+ "jobs": [
+  {
+   "id": "beats",
+   "what": "write the edit list of the new video: the POV line and the beats",
+   "who": "opus",
+   "gets": "the clip's 1 FPS analysis and contact sheet, the chat lines with their seconds, the names of the reaction files, this skill",
+   "gives": "the edit list (pov + beats)",
+   "after": [],
+   "proven": "tested alone",
+   "price": 0.1938,
+   "score": 7.09,
+   "verdict": "stays with the strong model; much cheaper loses quality: haiku L1 is 32x cheaper and 1.1 of 10 points lower",
+   "confirmed": {
+    "judge": "the yardstick itself",
+    "holds": true
+   }
+  },
+  {
+   "id": "find",
+   "what": "find every card's line and the voted-out name on screen; fill crop, spot, hold",
+   "who": "code",
+   "gets": "the edit list and the clip",
+   "gives": "the edit list with boxes and exact hold seconds",
+   "after": [
+    "beats"
+   ],
+   "proven": "tested alone"
+  },
+  {
+   "id": "checks",
+   "what": "run the checks; a failed one goes back to the writer once",
+   "who": "code",
+   "gets": "the edit list",
+   "gives": "ok or the failed checks",
+   "after": [
+    "find"
+   ],
+   "proven": "tested alone"
+  },
+  {
+   "id": "build",
+   "what": "expand the beats with the pieces and frame, send the calls, render",
+   "who": "code",
+   "gets": "the checked edit list",
+   "gives": "the project and video.mp4",
+   "after": [
+    "checks"
+   ],
+   "proven": "tested alone"
+  }
+ ],
+ "checks": [
+  {
+   "id": "length",
+   "what": "the video lasts 25 to 45 seconds",
+   "rule": "25 <= total <= 45",
+   "per": "video"
+  },
+  {
+   "id": "opens_on_game",
+   "what": "the video opens on the game",
+   "rule": "kinds[0] == 'game'",
+   "per": "video"
+  },
+  {
+   "id": "has_ending",
+   "what": "there is a vote result and an ejection",
+   "rule": "'votes' in kinds and 'eject' in kinds",
+   "per": "video"
+  },
+  {
+   "id": "ends_on_card",
+   "what": "the last beat is the punchline chat card",
+   "rule": "kinds[len(kinds) - 1] == 'card'",
+   "per": "video"
+  },
+  {
+   "id": "card_len",
+   "what": "a card lasts 0.8-2.6 s; the last punchline card at least 2 s",
+   "rule": "0.8 <= d <= 2.6 and (not last or d >= 2)",
+   "per": "beat",
+   "kinds": [
+    "card"
+   ]
+  },
+  {
+   "id": "react_len",
+   "what": "a reaction lasts 0.8-1.5 s",
+   "rule": "0.8 <= d <= 1.5",
+   "per": "beat",
+   "kinds": [
+    "react"
+   ]
+  },
+  {
+   "id": "game_len",
+   "what": "a game shot lasts 0.8-3.5 s and plays forward",
+   "rule": "0.8 <= d <= 3.5 and to > from",
+   "per": "beat",
+   "kinds": [
+    "game"
+   ]
+  },
+  {
+   "id": "votes_len",
+   "what": "the vote result holds 1.5-3 s",
+   "rule": "1.5 <= d <= 3",
+   "per": "beat",
+   "kinds": [
+    "votes"
+   ]
+  },
+  {
+   "id": "eject_len",
+   "what": "the ejection lasts 3-6.5 s and plays forward",
+   "rule": "3 <= d <= 6.5 and to > from",
+   "per": "beat",
+   "kinds": [
+    "eject"
+   ]
+  }
+ ],
+ "judge": {
+  "by": [
+   "sonnet",
+   "opus"
+  ],
+  "fps": 2,
+  "orders": 2,
+  "to_human": "every judge must give the same verdict in both orders; a split, a tie between variants, sound, and the first 3 videos of a new version go to the owner"
+ },
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "The POV bubble text is size 64, and the last punchline card lasts at least 2 seconds.",
+   "scope": "from now on",
+   "jobs": [
+    "writer",
+    "pieces.card",
+    "checks"
+   ],
+   "sure": "sure",
+   "source": {
+    "note": "The POV bubble text is too small: make it bigger (size 64), and let the last punchline card hold at least 2 seconds.",
+    "how": "owner",
+    "why": "The pov style lives in the frame, which I may not edit, so the last card's piece restyles pov to size 64 at stage 0; I assumed this later style call overrides the frame's size 54, so check the render. The writer, its sample and the card_len check now hold the final punchline card for at least 2 s."
+   },
+   "added": "2026-12-18 21:01",
+   "active": true
+  }
+ ],
+ "measured": {
+  "flagship": {
+   "price": 2.63,
+   "from": "the diary of 2 example chat(s)"
+  },
+  "jobs": {
+   "beats": {
+    "who": "opus",
+    "price": 0.1938,
+    "verdict": "stays with the strong model; much cheaper loses quality: haiku L1 is 32x cheaper and 1.1 of 10 points lower",
+    "confirmed": true,
+    "replay": [
+     {
+      "who": "opus",
+      "level": "L1",
+      "price": 0.1938,
+      "score": 7.09
+     },
+     {
+      "who": "sonnet",
+      "level": "L1",
+      "price": 0.045,
+      "score": 6.35
+     },
+     {
+      "who": "haiku",
+      "level": "L1",
+      "price": 0.006,
+      "score": 5.99
+     }
+    ]
+   }
+  },
+  "find": {
+   "right": 16,
+   "of": 25,
+   "iou": [
+    0.92,
+    0.95,
+    0.0,
+    0.0,
+    0.94,
+    0.92,
+    0.95,
+    0.98,
+    0.0,
+    0.95,
+    1.0,
+    0.98,
+    0.96,
+    0.0,
+    0.83,
+    0.79,
+    0.83,
+    0.78,
+    0.74,
+    0.79,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mean_iou": 0.62
+  },
+  "now": {
+   "price": 0.203,
+   "from": "the last 2 video(s) made with this skill (judging not counted)"
+  },
+  "runs": [
+   {
+    "id": "1218_205312",
+    "worth": 0.1942,
+    "judge": "split",
+    "note": "edit list of the first try reused (its price counted)"
+   },
+   {
+    "id": "1218_205529",
+    "worth": 0.2113,
+    "judge": "split"
+   }
+  ]
+ },
+ "examples": [
+  {
+   "name": "1",
+   "path": "D:/Claude/App/cache/fmtcopy/projects/pov_1_its_me_yasb",
+   "seconds": 35.3,
+   "items": 45,
+   "hash": "3291f84e326d"
+  },
+  {
+   "name": "2",
+   "path": "D:/Claude/App/cache/fmtcopy/projects/pov_2_nana_yasb",
+   "seconds": 27.8,
+   "items": 33,
+   "hash": "525198583623"
+  }
+ ],
+ "history": [
+  {
+   "version": 1,
+   "when": "2026-12-18 20:36",
+   "what": "made by the creator",
+   "cost": 2.0238
+  },
+  {
+   "version": 2,
+   "when": "2026-12-18 20:42",
+   "what": "made again by the creator",
+   "cost": 1.5897
+  },
+  {
+   "version": 3,
+   "when": "2026-12-18 20:47",
+   "what": "made again by the creator",
+   "cost": 1.8556
+  },
+  {
+   "version": 4,
+   "when": "2026-12-18 20:49",
+   "what": "made again by the creator",
+   "cost": 1.366
+  },
+  {
+   "version": 5,
+   "when": "2026-12-18 21:01",
+   "what": "from now on: The POV bubble text is size 64, and the last punchline card lasts at least 2 sec",
+   "cost": 0.1395
+  },
+  {
+   "version": 6,
+   "when": "2026-12-18 21:06",
+   "what": "the owner's player name taken out of the file (private)",
+   "cost": 0.0
+  }
+ ],
+ "open_questions": [
+  "The channel's finished videos carry a small YASB watermark bottom-right, but neither accepted example has one: should every video get it, and from which file?",
+  "When the impostors win, should the ending be the red Defeat screen with the same dissolve, and which sound, if any, goes on it?",
+  "The opening zoom settled at 1.15 to 1.25 in one example and 1.1 to 1.15 in the other: is one of them the house look, or does it depend on gameplay against a meeting screen?",
+  "The ejection text was timed and placed differently in the two examples (start 0.9 s against 2.4 s, rows 575/665 against 568/632): should it always follow the game's own typing, or is one fixed timing preferred?",
+  "Is 25-45 s the target for every video, while the channel's own Shorts run 70-95 s with several kills and meetings?",
+  "Are shock, cold, laugh, think and smirk the whole reaction set, and should a new reaction always get a deep hit when it has no sound of its own?"
+ ],
+ "saved": "2026-12-18 21:06",
+ "stage": "build",
+ "next": {
+  "words": "Look at the pair waiting for you (the judges did not agree): which video is better? 2 waiting.",
+  "function": "skills.answer(name, id, 'A'|'B'|'same', note)"
+ },
+ "counts": {
+  "examples": [
+   2,
+   2
+  ],
+  "trial": [
+   0,
+   3
+  ],
+  "style": true,
+  "videos_made": 2
+ },
+ "material": [],
+ "inputs": [
+  {
+   "id": "clip",
+   "type": "recording",
+   "what": "the screen recording of one meeting of the owner's game (1920x1080), from the call of the meeting to the end screen and lobby chat",
+   "required": true,
+   "pattern": "*.mp4"
+  },
+  {
+   "id": "analysis",
+   "type": "text",
+   "what": "the 1 FPS analysis (state file) of that recording, if there is one",
+   "required": false
+  },
+  {
+   "id": "reactions",
+   "type": "files",
+   "what": "short reaction clips; the part after react_ names the reaction (shock, cold, laugh, think, smirk)",
+   "required": false,
+   "pattern": "react_*.mp4"
+  },
+  {
+   "id": "stretch",
+   "type": "seconds",
+   "what": "which stretch of the recording (from, to); empty = all of it",
+   "required": false
+  }
+ ]
+}

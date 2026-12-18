@@ -435,3 +435,59 @@ again and again. So the job is FINDING THE RIGHT THING ON SCREEN AT THE RIGHT SE
   OCR misses short or outlined words now and then (the strip is read a second time alone, larger, which fixed the two misses); only
   Among Us chat, ejection text and the app's own rendered captions were tried (22 of 22 captions of two crew videos found at their
   seconds; the made-up gentest material holds pictures without words, nothing for `find`); nobody listened to the sound.
+
+## 16. Skills: the app creates them itself (2026-12-18, late night)
+The owner: what was a "format" is now a SKILL to him, kept as ONE file he chooses when editing; creating one must be a function of
+the APP, not a script an agent writes. Until now every new kind of video needed its own Python (`tools/format_pov.py`, `format_fact.py`).
+- **A skill is data in one file**, `skills/<Name>.skill` (contract `skills/README.md`, written first for the page agent): style
+  (sure/unsure), inputs typed for a form, material (have / missing, `skills.give`), jobs with who and `proven`, PIECES (the fixed look
+  as templates of the app's edit calls with slots), BEAT kinds (what the writer fills), FIND rules (which words to look for, which box
+  to cut), checks, judge rule, learnt rules, prices, the path (learn / first videos / build / trial / automated) with ONE next step,
+  30 versions. No Python, no video: examples are named by path with a fingerprint. A small expression language (`skills/LANGUAGE.md`)
+  fills the slots; it can do nothing but compute values.
+- **One runner** (`tools/skill_run.py`): the writer the skill names writes the beats; code checks them (one retry), finds things on
+  screen, expands the pieces and sends the calls through the crew runner as a plan of exact calls (`who: "code"`); render; check by code;
+  pair judge when a flagship video of the same input exists, otherwise the first 3 videos go to the owner as "watch" items.
+- **One creator** (`engine/skills.py`, `tools/skill_create.py`): plan and cost first, nothing paid until `go`; then gather, take apart
+  (Opus once), test by code (each example rebuilt from its own beats, offline, against the accepted project; differences and any
+  position the writer would have to guess go back to Opus, at most twice), who writes the beats (Opus, Sonnet, Haiku again on the
+  examples), save. Live state in `formats/<name>/create.json`; stop and resume keep finished steps.
+
+| Proof | How made | Cost to create | Time | Result |
+|---|---|---|---|---|
+| A. POV memes anew (`pov_yasb.skill`), from the 2 pov_meme examples + the YASB style already read | creator alone | $4.39 spent, of it about $2.2 wasted on reruns while I fixed the creator; a clean run about $1.9 | about 12 min clean | examples rebuilt 9.8 and 9.8 of 10; find 16 of 25 boxes right |
+| B. Text explainer (`text_explainer.skill`), from the 2 fact_explainer examples | creator alone | $1.46 (clean about $1.1) | about 6 min | rebuilt 10 and 10; Haiku writes the beats as well as Opus (9.99 vs 10), $0.002 a video |
+| C1. From finished videos only (`yasb_learning.skill`, the YASB style reused) | temporary skill | $0.07 | 28 s | stage "first videos": the flagship follows it in fresh chats |
+| C2. From words only (`calm_story_rules.skill`) | rules by code | $0 | 1 s | 5 sure rules for the chat's Claude |
+
+- **A, the pairs** (Sonnet and Opus, both orders, input given):
+
+| Moment | Skill against | Sonnet | Opus | Hand-written script (round 3) against the flagship |
+|---|---|---|---|---|
+| "trust me" | flagship ($2.3) | split | **skill, both orders** | split / crew both orders |
+| "the Judge has spoken" | flagship ($2.1) | split | split | split / split |
+| "trust me" | hand-written script | split | split | |
+| "the Judge has spoken" | hand-written script | split | split | |
+
+  The general way is no worse than the hand-written script: the same verdicts against the flagship, and no judge can tell the two apart
+  in both orders. A video costs about $0.20 (the skill's writer is Opus WITH a contact sheet of the clip; the hand-written one sent no
+  pictures, $0.09). Three pairs wait for the owner.
+- **B**: on the onions input Opus prefers the skill's video to the flagship's in both orders, Sonnet splits; on a new input (yawns) it
+  built cleanly for $0.004 and waits as a "watch" item.
+- **D, one note "from now on"** ("the POV bubble bigger, the punchline card at least 2 s"): $0.14, 26 s, version 4 -> 5, `pov_yasb.skill`
+  re-saved, examples still rebuild 9.8/9.8. It changed the card piece, the writer and a check; the style sits in the frame, which the
+  learn step could not touch then, so it re-sent the style from the last card (works, untidy; the learn step now may change the frame).
+- **Where the general way falls short:** Opus first made crops a named slot the writer would guess (the round-2 mistake): the creator now
+  catches positions the writer would guess and sends them back. `find` with Opus's own rule found 16 of 25 accepted boxes (round 3's
+  hand-made rule 36 of 36): the misses are lines typed in the owner's box and cards cut "card" where the flagship cut the strip. The
+  replay of the writer scores shape only (Opus 7.1, Sonnet 6.4, Haiku 6.0 of 10). The pov skill names no "sounds" input: its sound files
+  must be given with the clip (the hand-written script took them from the clip's folder). The crew runner adds a text and a sound job
+  to every part; the runner now gives them a harmless exact call so no model invents captions (it did once).
+- **Bugs found and fixed on the way:** a `new` call in the frame; `take_over` from an example's project (a skill must work without
+  its examples); region names vs boxes; a slot called `from` (a word of Python) and one called `num` (a function); `gives` written
+  either way round; a run judged although its build had failed (now skipped). Each first cost a paid rerun.
+- **Kept working:** formats pov_meme, meme_short, fact_explainer and their scripts are unchanged; `pov_yasb.skill` and
+  `text_explainer.skill` are the skill files for the first and the third kind. Crew agents now run with auto-memory off.
+- **Spend:** $8.60 of the $15 cap (creating $5.96, runs $0.41, 6 pairs $2.14, one note $0.14).
+- **Not verified:** one run per cell; no human has judged any pair; nothing listened to; the reader crew path for NEW finished videos
+  (`--video <file>`) was wired but not run (only the style already read was reused); `skills.give` and stop/resume were tried only by code.
