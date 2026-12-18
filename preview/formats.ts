@@ -156,7 +156,7 @@ function create() {
 function one(f: Detail) {
   const head = make("div", "head fhead"), back = btn("", "quiet fback", leave); back.innerHTML = `<svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg>`; back.append("Formats"); back.setAttribute("aria-label", "Back to all formats");
   const title = make("div", "ftitle"), h = make("h1", "", pretty(f.name)); title.append(h, pill(f)); head.append(back, title);
-  const sub = make("div", "fsub"); if (f.channel) sub.append(make("span", "", f.channel)); sub.append(make("span", "", prices(f.price)), make("span", "", `Version ${f.current ?? f.version}`));
+  const sub = make("div", "fsub"); if (f.channel) sub.append(make("span", "", f.channel)); sub.append(make("span", "", prices(f.price))); if ((f.current ?? f.version) != null) sub.append(make("span", "", `Version ${f.current ?? f.version}`));
   const box = wrap(head, make("p", "f-about", f.more), sub);
   const live = make("div", "fwork-slot stoppable"); live.dataset.format = f.name; live.hidden = true; box.append(live);
   const run = learning.get(f.name); if (run) { const c = make("div", "flearn"); c.append(make("div", "caption", "The helpers are watching the videos"), crew.card(run)); box.append(c); }

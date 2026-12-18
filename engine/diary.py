@@ -22,7 +22,7 @@ def note(kind, **more):
 # ---------- reading it ----------
 def format_words(o):
     """a format event in plain words"""
-    f, ev = o.get("format") or "a format", o.get("event")
+    f, ev = str(o.get("format") or "a format").replace("_", " "), o.get("event")
     return {"created": f"A new format: {f}", "learnt": f"Learnt the style of {f} from finished videos: {o.get('findings')} findings, {o.get('sure')} sure", "built": f"Built the workflow of {f}", "ran": f"Made a video with the workflow of {f}",
             "judged": f"Judged a video of {f}", "updated": f"Taught {f}" + (f" ({o.get('scope')}): {o.get('note')}" if o.get("note") else ""), "answered": f"You answered a question of {f}: {o.get('choice')}" + (f" - {o.get('note')}" if o.get("note") else ""),
             "went back": f"{f} went back to workflow version {o.get('to')}", "rule removed": f"A rule of {f} was removed: {o.get('text')}", "example kept": f"A video became example {o.get('example')} of {f}",

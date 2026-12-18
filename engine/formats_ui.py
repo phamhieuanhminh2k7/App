@@ -66,7 +66,7 @@ def stage(F, wf, R, waiting, reading):
     if reading: return "learning", "Learning from videos", "The reader crew is watching the videos."
     if not wf: n = len(F.get("examples", [])); return "flagship", "The first ones are made with the flagship", f"{n} of 2 example videos so far." if n < 2 else "The examples are there: next the jobs are taken apart and tested."
     mine = [r for r in R if r.get("workflow") == wf.get("version")]; passed = [r for r in mine if str((r.get("judged") or {}).get("decision", "")).startswith("pass")]
-    if waiting or len(passed) < 3: return "trial", "On trial", (f"{len(waiting)} thing{'s' if len(waiting) != 1 else ''} wait for you. " if waiting else "") + f"{len(passed)} of the first 3 videos of version {wf.get('version')} passed the judges."
+    if waiting or len(passed) < 3: return "trial", "On trial", (f"{len(waiting)} thing{'s wait' if len(waiting) != 1 else ' waits'} for you. " if waiting else "") + f"{len(passed)} of the first 3 videos of version {wf.get('version')} passed the judges."
     return "auto", "Automated", f"Version {wf.get('version')} makes these videos by itself; the judges pass them."
 def card(fmt, reading=()):
     F = formats.read(fmt, "format.json") or {}; wf = formats.read(fmt, "workflow.json"); R = runs(fmt); W = queue(fmt, True); k, s, more = stage(F, wf, R, W, fmt in reading)
