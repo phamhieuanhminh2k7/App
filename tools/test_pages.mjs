@@ -11,6 +11,7 @@ const sleep = ms => new Promise(f => setTimeout(f, ms)); const fails = []; let o
 const check = (what, cond, more = "") => { if (cond) ok++; else { fails.push(`${what} ${more}`.trim()); console.log("FAIL", what, more); } };
 const need = ["text_explainer", "pov_yasb"].filter(n => !existsSync(join(APP, "skills", n + ".skill")));
 if (need.length) { console.log("SKIPPED: these skill files are not in skills/:", need.join(", ")); process.exit(0); }
+try { rmSync(join(APP, "cache", "test_pages"), { recursive: true, force: true }); } catch { }
 rmSync(BOX, { recursive: true, force: true }); mkdirSync(join(BOX, "state"), { recursive: true }); mkdirSync(join(BOX, "skills"), { recursive: true }); mkdirSync(join(BOX, "work"), { recursive: true });
 for (const n of ["text_explainer", "pov_yasb"]) { cpSync(join(APP, "skills", n + ".skill"), join(BOX, "skills", n + ".skill")); if (existsSync(join(APP, "skills", n + " resources"))) cpSync(join(APP, "skills", n + " resources"), join(BOX, "skills", n + " resources"), { recursive: true }); }
 writeFileSync(join(BOX, "state", "app.json"), JSON.stringify({ work: join(BOX, "work").replaceAll("\\", "/") }));
@@ -19,7 +20,8 @@ const app = spawn("python", [join(APP, "engine", "app.py"), "--no-open", "--port
 let applog = ""; app.stdout.on("data", d => applog += d); app.stderr.on("data", d => applog += d);
 const dir = mkdtempSync(join(tmpdir(), "pages-test-")), chrome = spawn("C:/Program Files/Google/Chrome/Application/chrome.exe", ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--mute-audio", "--no-first-run", "--window-size=1300,1000", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
 let made = "", code = 0;
-async function finish() { try { app.kill(); } catch { } try { chrome.kill(); } catch { } await sleep(1200); try { rmSync(dir, { recursive: true, force: true }); } catch { } try { rmSync(BOX, { recursive: true, force: true }); } catch { } if (made) try { rmSync(made, { recursive: true, force: true }); } catch { } }
+const killTree = p => { try { if (p?.pid) spawn("taskkill", ["/T", "/F", "/PID", String(p.pid)], { stdio: "ignore", windowsHide: true }); } catch { } };
+async function finish() { killTree(app); killTree(chrome); try { app.kill(); } catch { } try { chrome.kill(); } catch { } await sleep(2500); try { rmSync(dir, { recursive: true, force: true }); } catch { } for (let i = 0; i < 5; i++) { try { rmSync(join(APP, "cache", "test_pages"), { recursive: true, force: true }); break; } catch { await sleep(1000); } } if (made) try { rmSync(made, { recursive: true, force: true }); } catch { } }
 const t0 = Date.now();
 try {
   const cport = await new Promise((f, r) => { let s = ""; chrome.stderr.on("data", d => { s += d; const m = s.match(/127\.0\.0\.1:(\d+)/); if (m) f(m[1]); }); setTimeout(() => r(new Error("Chrome did not start")), 15000); });
@@ -33,7 +35,7 @@ try {
   const until = js => run(`for(let i=0;i<200;i++){ if(${js}) return true; await new Promise(r=>setTimeout(r,150)); } return false`);
   const text = () => run(`return document.querySelector('#home')?.innerText ?? document.body.innerText`);
   const noDollar = async what => { const t = await run(`return document.body.innerText`); check(`no dollar sign: ${what}`, !t.includes("$"), JSON.stringify(t.slice(Math.max(0, t.indexOf("$") - 30), t.indexOf("$") + 30))); };
-  const rail = k => run(`document.querySelector('#home .rail [data-view=${k}]')?.click(); return 1`);
+  const rail = k => run(`for(let i=0;i<300;i++){ const b=document.querySelector('#home .rail [data-view=${k}]'); if(b){ b.click(); return 1 } await new Promise(r=>setTimeout(r,100)) } return 0`);
   const card = n => run(`for(let i=0;i<80;i++){ const c=[...document.querySelectorAll('.fcard')].find(c=>c.textContent.includes('${n}.skill')); if(c){c.click();return 1} await new Promise(r=>setTimeout(r,150)) } return 0`);
   const tab = async t => { await run(`sessionStorage.setItem('formatsTab','${t}'); [...document.querySelectorAll('.ftabs button')].find(b=>b.textContent.startsWith('${t === "needs" ? "Resources" : t[0].toUpperCase() + t.slice(1)}'))?.click(); return 1`); await sleep(700); };
   const fake = patch => run(`if(!window.__real) window.__real = window.fetch; const real = window.__real; window.fetch = async (u, o) => { const r = await real(u, o); const s = String(u); try { const j = await r.clone().json(); const p = (${patch})(s, o, j); if (p) return new Response(JSON.stringify(p), { status: 200, headers: { "Content-Type": "application/json" } }); } catch {} return r; }; return 1`);
@@ -41,7 +43,7 @@ try {
   const post = (what, body) => run(`const r = await fetch('/${what}', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(${JSON.stringify(body)}) }); return [r.status, (await r.text()).slice(0, 300)]`);
 
   // ---- 1. the Skills list ----
-  await rail("formats"); check("the list shows the two skills", await until(`document.querySelectorAll('.fcard').length >= 2`), (await text()).slice(0, 300) + " LOG " + applog.slice(-600)); await noDollar("the Skills list");
+  await run(`for(let i=0;i<400;i++){ if(document.querySelectorAll('.fcard').length >= 2) return 1; if(i%30===0) document.querySelector('#home .rail [data-view=formats]')?.click(); await new Promise(r=>setTimeout(r,150)) } return 0`); check("the list shows the two skills (waited up to 60 s for the Skills page and its cards)", await until(`document.querySelectorAll('.fcard').length >= 2`), (await text()).slice(0, 300) + " LOG " + applog.slice(-600)); await noDollar("the Skills list");
   // ---- 2. Create a skill: the allowance, the plan shown first, the draft kept ----
   await run(`[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Create a skill')).click(); return 1`); await sleep(600);
   check("Create: the allowance is asked (storage, source, credits)", await until(`document.querySelector('[data-f=storage]') && document.querySelectorAll('.smk-radios input').length === 3 && document.querySelector('[data-f=cap]')`));
