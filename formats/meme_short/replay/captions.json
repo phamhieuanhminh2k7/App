@@ -1,0 +1,46 @@
+{
+ "rows": [
+  {
+   "job": "captions",
+   "example": "1",
+   "who": "code",
+   "level": "L1",
+   "price": 0.0,
+   "code": 4.57,
+   "code_why": "captions 0.83 (11 accepted, 0 extra); nothing else changed 1.00",
+   "seconds": 1,
+   "eye": 2.4,
+   "eye_accepted": 3.9,
+   "score": 6.97
+  },
+  {
+   "job": "captions",
+   "example": "2",
+   "who": "code",
+   "level": "L1",
+   "price": 0.0,
+   "code": 4.57,
+   "code_why": "captions 0.83 (11 accepted, 0 extra); nothing else changed 1.00",
+   "seconds": 1,
+   "eye": 2.3,
+   "eye_accepted": 3.9,
+   "score": 6.87
+  },
+  {
+   "job": "captions",
+   "example": "1",
+   "who": "haiku",
+   "level": "L1",
+   "price": 0.0024,
+   "code": 2.6,
+   "code_why": "captions 0.04 (11 accepted, 10 extra); nothing else changed 1.00",
+   "seconds": 15,
+   "eye": 3.2,
+   "eye_accepted": 3.6,
+   "score": 5.8
+  }
+ ],
+ "dropped": [
+  "2 rows of the first try: the code's captions were refused (inline style), words on shots were not counted"
+ ]
+}

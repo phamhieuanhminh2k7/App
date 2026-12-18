@@ -1,0 +1,17 @@
+{
+ "name": "meme_short",
+ "channel": "test: Among Us meme Shorts",
+ "about": "Meme Short from a 20-30 s game moment: fast cuts, punch-ins, chat cut-outs, big captions, sound hits, a hard reveal. No narrator.",
+ "created": "2026-12-18",
+ "examples": [
+  "1",
+  "2"
+ ],
+ "workflow": 5,
+ "reader_style": {
+  "from": "cache/reader/style/yasb",
+  "findings": 24,
+  "sure": 20,
+  "taken": "2026-12-18 17:05"
+ }
+}

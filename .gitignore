@@ -4,3 +4,8 @@ cache/
 __pycache__/
 projects/
 logs/
+
+# Formats: the accepted videos, the runs and their pictures come from private recordings. The workflow and style text stay in git.
+formats/*/examples/
+formats/*/runs/
+formats/*/replay/*.jpg

@@ -1,0 +1,56 @@
+{
+ "rows": [
+  {
+   "job": "fx",
+   "example": "1",
+   "who": "code",
+   "level": "L1",
+   "price": 0.0,
+   "code": 4.75,
+   "code_why": "fx 0.90 (12 accepted, 0 extra); nothing else changed 1.00",
+   "seconds": 1,
+   "eye": 3.2,
+   "eye_accepted": 3.4,
+   "score": 7.95
+  },
+  {
+   "job": "fx",
+   "example": "1",
+   "who": "haiku",
+   "level": "L1",
+   "price": 0.0056,
+   "code": 4.92,
+   "code_why": "fx 0.97 (12 accepted, 0 extra); nothing else changed 1.00",
+   "seconds": 32,
+   "eye": 3.0,
+   "eye_accepted": 3.4,
+   "score": 7.92
+  },
+  {
+   "job": "fx",
+   "example": "1",
+   "who": "code",
+   "level": "L1",
+   "price": 0.0,
+   "code": 5.0,
+   "code_why": "fx 1.00 (12 accepted, 0 extra); nothing else changed 1.00",
+   "seconds": 1,
+   "eye": 2.5,
+   "eye_accepted": 2.5,
+   "score": 7.5
+  },
+  {
+   "job": "fx",
+   "example": "2",
+   "who": "code",
+   "level": "L1",
+   "price": 0.0,
+   "code": 4.7,
+   "code_why": "fx 0.88 (11 accepted, 0 extra); nothing else changed 1.00",
+   "seconds": 1,
+   "eye": 2.9,
+   "eye_accepted": 3.2,
+   "score": 7.6
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "rules": [
+  {
+   "id": "r1",
+   "rule": "End every video on the game's own ending screen (Victory or Defeat) when the clip has one. Keep any frozen reveal under 4 seconds. Never reuse a caption from an older video.",
+   "scope": "from now on",
+   "jobs": [
+    "edl",
+    "captions"
+   ],
+   "sure": "sure",
+   "source": {
+    "note": "From now on: end every one of these on the game's own ending screen (Victory or Defeat) when the clip has it, keep the frozen reveal under 4 seconds, and never reuse a caption from an older video.",
+    "video": "meme 3 - O YELLOW (crew), judged 1218_165244",
+    "how": "rule",
+    "size": "small",
+    "patch": null
+   },
+   "added": "2026-12-18 16:56",
+   "active": true
+  },
+  {
+   "id": "r2",
+   "rule": "The edit list writer sees the clip (one frame a second): captions and moments come from what is on screen, not only from the input's list",
+   "scope": "from now on",
+   "jobs": [
+    "edl"
+   ],
+   "sure": "unsure",
+   "source": {
+    "note": "judge of run 1218_165244: the crew's edit list copied the example's ending caption FROM SECOND ONE and held the reveal 9 s; the flagship, which looked, ended on Victory",
+    "video": "meme 3 (crew)",
+    "how": "workflow",
+    "size": "big"
+   },
+   "added": "2026-12-18 16:56",
+   "active": true
+  },
+  {
+   "id": "r3",
+   "rule": "Aim: crop tightly around the words of a chat line, whatever their size (the cut-out is scaled to width 980)",
+   "scope": "from now on",
+   "jobs": [
+    "aim"
+   ],
+   "sure": "unsure",
+   "source": {
+    "note": "judge of run 1218_165805: chat cut-outs too small to read",
+    "video": "meme 3 (crew v3)",
+    "how": "rule",
+    "size": "small"
+   },
+   "added": "2026-12-18 16:59",
+   "active": true
+  },
+  {
+   "id": "r4",
+   "rule": "Captions sit lower on screen and are a little smaller than before.",
+   "scope": "from now on",
+   "jobs": [
+    "captions"
+   ],
+   "sure": "sure",
+   "source": {
+    "note": "From now on put the captions a bit lower and a little smaller.",
+    "video": "meme 3 (crew v4)",
+    "how": "param",
+    "size": "small",
+    "patch": {
+     "caption_style": {
+      "y": 290,
+      "size": 110
+     }
+    }
+   },
+   "added": "2026-12-18 17:01",
+   "active": true
+  }
+ ]
+}

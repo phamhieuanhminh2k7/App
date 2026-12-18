@@ -1,0 +1,138 @@
+{
+ "model": "opus",
+ "worth": 0.2757,
+ "jobs": [
+  {
+   "id": "cut",
+   "what": "Story part: pick the setup and punchline shots from the material (the call or meeting start, each chat line that matters, the punchline line, the vote coming in, extra beats like typing or rage-quit) and set their order and lengths.",
+   "fixed": false,
+   "needs": [],
+   "eyes": true,
+   "rule": "The model decides which moments carry the joke and in what order. Limits seen in both examples: 6-8 story shots, each 1.2-1.6 s (never over 2 s), in source order. A shot may be a held frame when the same line is punched in a second time (ex2 e_coral). Skip all waiting between lines. The punchline line gets its own shot. Exact source seconds come from looking at the frames, not only from the input list: chat lines appear slightly before or after the listed second.",
+   "sure": "sure",
+   "why": "Both examples follow this shape, but which lines matter depends on the joke. The flagship looked at frames to time the lines."
+  },
+  {
+   "id": "cut",
+   "what": "Ending template: vote results, then ejection, then reveal text appearing, then frozen reveal, with the total fitted to 20 s or more.",
+   "fixed": true,
+   "needs": [
+    "cut"
+   ],
+   "eyes": false,
+   "rule": "results shot 2.0-2.4 s, starting about 0.5 s before the results screen settles; optional extra beat shot about 1.2 s (rage-quit notice); ejection about 1.5-1.8 s total, starting about 1 s after the ejection screen opens (one shot, or 0.8 s + 1.0 s); text shot 1.0-1.2 s, starting as the impostor text begins typing; reveal = hold of the last fully typed text frame, running to total = max(20.2, story + tail). Keep total at or under 30 s.",
+   "sure": "unsure",
+   "why": "Both examples share the tail order and close lengths. After the ex1 note ('space part ... half as long'), the space part became about 2.7-2.8 s in both. Ex1 split the ejection into 2 shots and ex2 used 1, so the split is not settled."
+  },
+  {
+   "id": "aim",
+   "what": "Chat-line cut-outs: crop boxes around the exact chat line, or around the key words, in the source frame.",
+   "fixed": false,
+   "needs": [
+    "cut"
+   ],
+   "eyes": true,
+   "rule": "The model looks at the held frame and draws a box tightly around the chat line: name plus text, roughly 1000x110 px in the 1920x1080 source. For the punchline second shot, the box goes around only the key words (e.g. 'I lit saw coral'). It also boxes the impostor text line in the reveal frame. Hold frame = a moment when the line is fully visible and not fading.",
+   "sure": "sure",
+   "why": "Both examples needed crop fixes after looking (ex1 c_terminal and c_reveal were in the wrong spot; ex2 used the fading frame first). The crop is only right if the model sees the frame."
+  },
+  {
+   "id": "aim",
+   "what": "Cut-out placement and camera moves for the standard shot types.",
+   "fixed": true,
+   "needs": [
+    "cut"
+   ],
+   "eyes": false,
+   "rule": "chat cut-out: place (540,980), width 980-1000, at 0. Chat shot view: slow push, scale 1.0-1.1 to 1.15-1.25 around the chat (x about 900-920, y about 560-620). Ejection: pan x 303 to 870-1080 at y 540, scale 1 (1.1 on the second half). Text shot: (960,540), scale 0.72 to 0.8. Reveal: (957-960, 560-580), scale 1 to 1.1. Reveal cut-out: place (540,960), width 1040-1060. Callback cut-out (the original line): place (540,1420), width 860-900, at +1.4-1.5 s.",
+   "sure": "sure",
+   "why": "The numbers match in both examples within small ranges."
+  },
+  {
+   "id": "aim",
+   "what": "Punch-ins on things that are not chat cut-outs: the results row with the vote count, the vote cards, the typing box, the 'left the game' notice, the meeting opening.",
+   "fixed": false,
+   "needs": [
+    "cut"
+   ],
+   "eyes": true,
+   "rule": "The model finds where the target sits and aims the view there. Results: start at (957,540) scale 1, zoom to scale 1.7 at 0.25-0.3 of the shot, then 1.9 at the end, centred on the ejected player's row (x 440 in ex1, x 960 in ex2). Other punch-ins: scale up to about 1.35-1.6 on the target.",
+   "sure": "sure",
+   "why": "The zoom shape for results is the same in both examples, but the target position differs, so the model must look."
+  },
+  {
+   "id": "fx",
+   "what": "Effects and entrances on the template parts.",
+   "fixed": true,
+   "needs": [
+    "cut",
+    "aim"
+   ],
+   "eyes": false,
+   "rule": "Every story shot with a cut-out gets dim. Results: enter zoom 0.4 s, shake at 0.7-0.8 s. Ejection: enter dissolve 0.4 s, vignette on the second ejection shot. Text shot: vignette. Reveal: flash + shake at 0, plus dim (ex1) or vignette (ex2), and slow push.",
+   "sure": "sure",
+   "why": "Same in both examples. The only difference is dim versus vignette on the reveal."
+  },
+  {
+   "id": "fx",
+   "what": "Which story shots get a whip entrance and which get the punchline shake.",
+   "fixed": false,
+   "needs": [
+    "cut"
+   ],
+   "eyes": false,
+   "rule": "Shake goes on the punchline line shot (at 0-0.2 s). Whip entrances of 0.2 s alternate right then left on some cuts into story shots: ex1 on shots 2 and 6, ex2 on shots 2, 4 and 6. Fallback rule to try: whip on every 2nd story shot, starting from the right.",
+   "sure": "unsure",
+   "why": "Which shot is the punchline depends on the story. The whip spacing differs between the 2 examples."
+  },
+  {
+   "id": "captions",
+   "what": "Write the meme caption for each shot.",
+   "fixed": false,
+   "needs": [
+    "cut"
+   ],
+   "eyes": false,
+   "rule": "One caption per story shot, the results shot and the first ejection shot. No caption on the slow ejection or text shots. Two captions on the reveal: a top line ('HE CALLED IT' or 'HE WAS ONE TOO') and a lower box setup line ending in ':' ('FROM SECOND ONE:') that frames the callback cut-out. Use all caps, 4 words or fewer, meme voice ('ME WITH 0 PROOF:', 'OK BUDDY', '*VOTES CORAL*'). The results caption states the count ('CORAL: 5 VOTES'). The first ejection caption is 'MOMENT OF TRUTH...'.",
+   "sure": "sure",
+   "why": "The owner's note after ex2 makes '4 words or fewer' a rule for all meme videos. The tone and placement agree in both examples."
+  },
+  {
+   "id": "captions",
+   "what": "Caption style, place and timing.",
+   "fixed": true,
+   "needs": [
+    "captions",
+    "cut"
+   ],
+   "eyes": false,
+   "rule": "style 'meme': Impact, white, outline, size 125, black box opacity 0.85, corners 14, place (540,250). Size: 125 by default; 95-110 if more than about 12 characters; 140-150 for the reveal top line. Style 'meme_box' (size 80, box only) at (540,1280) for the reveal's second line. Timing: start = shot start + 0.05 (first caption + 0.1), end = shot end. Results caption starts at the results shake (+0.7-0.8). Ejection caption starts at +0.2. Reveal second line starts at +1.4-1.5.",
+   "sure": "sure",
+   "why": "The ex1 note asked for 'bigger, always same place near top, dark box', and ex2 kept it exactly ('look and captions are good now')."
+  },
+  {
+   "id": "sound",
+   "what": "Sound effects placed from the cuts and effects.",
+   "fixed": true,
+   "needs": [
+    "cut",
+    "fx",
+    "captions"
+   ],
+   "eyes": false,
+   "rule": "whoosh_short on every cut. whoosh_long on the cut into results and into the ejection. hit_deep at the first caption (0.1), on the punchline shake, and at the results shake/caption. vote_snd about 0.3-1.1 s into the voting shot. At the reveal: vine_boom (and whoosh_short) at reveal start, hit_deep at +1.4-1.5 with the callback, crew_win at +1.6-1.7. Use only the material folder sounds. No narrator. Game sound stays on under the shots.",
+   "sure": "sure",
+   "why": "The ex2 note makes 'a whoosh on every cut' a rule. The other hits line up with the shakes and reveal in both examples."
+  }
+ ],
+ "open_questions": [
+  "Game sound volume under the shots (own_sound value was cut off); should it duck under the hits?",
+  "Whip entrance rule: every 2nd story shot or by meaning? The 2 examples differ.",
+  "Reveal background: dim or vignette?",
+  "Ejection as one shot or two (normal plus slow)?",
+  "Long caption sizing: an exact character threshold for dropping from 125 to 95-110.",
+  "Does the 6 s reveal freeze feel too long when the story part is short? Try a lengthened story part instead.",
+  "How the format handles clips without a 'called it' callback line, or where the ejected player was NOT the impostor.",
+  "Can a cheaper model with eyes place chat crop boxes right the first time, or does it always need a look-and-fix pass?"
+ ]
+}
