@@ -189,7 +189,7 @@ def describe_picture(path, model="haiku"):
 # yt-dlp: isolated python (nothing imported from the working folder or the user's site), no config file, no plugins, no commands run
 YTDLP = [sys.executable, "-I", "-m", "yt_dlp", "--ignore-config", "--no-plugin-dirs", "--no-exec"]
 # ffmpeg and ffprobe open a downloaded file only as plain media: no playlist (#EXTM3U), concat list or other format that opens further files or addresses
-DEMUX = "mov,mp4,m4a,3gp,matroska,webm,ogg,flac,aac,wav,mp3,gif,image2,png_pipe,jpeg_pipe,webp_pipe,gif_pipe"
+DEMUX = "mov,mp4,m4a,3gp,matroska,webm,ogg,flac,aac,wav,mp3,avi,aiff,asf,mpegts,mpeg,gif,image2,png_pipe,jpeg_pipe,webp_pipe,gif_pipe,bmp_pipe,tiff_pipe"
 SAFE_IN = ["-protocol_whitelist", "file", "-format_whitelist", DEMUX]
 def probe(path):
     try:
@@ -200,7 +200,7 @@ def probe(path):
 def sniff(head):
     """the first bytes of a file -> the media it starts like (wav webp mp3 aac ogg flac mp4 mkv png jpeg gif), or None: a page, a script,
     an archive, a program, a playlist ... is never media, whatever its name says"""
-    b = bytes(head[:16])
+    head = bytes(head[:200]); b = head[:16]
     if b[:4] == b"RIFF" and b[8:12] in (b"WAVE", b"WEBP"): return b[8:12].decode().lower()
     if b[:3] == b"ID3" or (len(b) > 1 and b[0] == 0xFF and (b[1] & 0xE0) == 0xE0 and (b[1] & 0x06) in (0x02, 0x04, 0x06)): return "mp3"
     if len(b) > 1 and b[0] == 0xFF and (b[1] & 0xF6) == 0xF0: return "aac"
@@ -211,6 +211,13 @@ def sniff(head):
     if b[:8] == b"\x89PNG\r\n\x1a\n": return "png"
     if b[:3] == b"\xff\xd8\xff": return "jpeg"
     if b[:6] in (b"GIF87a", b"GIF89a"): return "gif"
+    if b[:4] == b"RIFF" and b[8:12] == b"AVI ": return "avi"                  # (and what the owner may give: older video and sound files)
+    if b[:4] == b"FORM" and b[8:12] in (b"AIFF", b"AIFC"): return "aiff"
+    if b[:4] == b"\x30\x26\xb2\x75": return "asf"
+    if b[4:8] in (b"moov", b"mdat", b"wide", b"free", b"skip"): return "mov"
+    if b[:4] == b"\x00\x00\x01\xba" or (b[:1] == b"\x47" and len(head) > 188 and head[188:189] == b"\x47"): return "mpeg"
+    if b[:2] == b"BM": return "bmp"
+    if b[:4] in (b"II*\x00", b"MM\x00*"): return "tiff"
     return None
 
 MAX_PIXELS = 40_000_000                      # a picture bigger than this is refused (a small file can unpack into gigabytes)
@@ -218,11 +225,11 @@ def media_type(path):
     """the real type by the content: picture | sound | video | None (not media). The first bytes must be those of a media file, then
     the picture library or ffprobe (plain media formats only) must read it"""
     try:
-        with open(path, "rb") as f: head = f.read(16)
+        with open(path, "rb") as f: head = f.read(200)
     except OSError: return None
     kind = sniff(head)
     if not kind: return None
-    if kind in ("png", "jpeg", "gif", "webp"):
+    if kind in ("png", "jpeg", "gif", "webp", "bmp", "tiff"):
         try:
             from PIL import Image
             with Image.open(path) as im:
