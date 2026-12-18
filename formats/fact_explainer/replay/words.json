@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "job": "words",
+   "example": "1",
+   "who": "code",
+   "level": "L1",
+   "price": 0.0,
+   "code": 5.0,
+   "code_why": "words 1.00 (12 beats, 12 made)",
+   "seconds": 0,
+   "score": 10.0,
+   "workflow": 0
+  },
+  {
+   "job": "words",
+   "example": "1",
+   "who": "haiku",
+   "level": "L1",
+   "price": 0.0007,
+   "code": 5.0,
+   "code_why": "words 1.00 (12 beats, 12 made)",
+   "seconds": 4,
+   "score": 10.0,
+   "workflow": 0
+  },
+  {
+   "job": "words",
+   "example": "2",
+   "who": "code",
+   "level": "L1",
+   "price": 0.0,
+   "code": 5.0,
+   "code_why": "words 1.00 (12 beats, 12 made)",
+   "seconds": 0,
+   "score": 10.0,
+   "workflow": 0
+  },
+  {
+   "job": "words",
+   "example": "2",
+   "who": "haiku",
+   "level": "L1",
+   "price": 0.0008,
+   "code": 5.0,
+   "code_why": "words 1.00 (12 beats, 12 made)",
+   "seconds": 5,
+   "score": 10.0,
+   "workflow": 0
+  }
+ ]
+}

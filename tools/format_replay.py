@@ -109,4 +109,8 @@ if __name__ == "__main__":
     if g.mode == "edl": run_edl(g.format, g.examples, g.cands.split(","), g.dry)
     elif g.mode == "aim": run_tooled(g.format, "aim", g.examples, g.cands.split(","), g.projects, g.dry)
     elif g.mode == "fixed": run_tooled(g.format, g.job, g.examples, g.cands.split(","), g.projects, g.dry)
+    elif g.mode == "clean":                                                  # the copies replays left behind (Windows keeps the open one locked: it stays)
+        import glob; left = []
+        for d in glob.glob(os.path.join(g.projects, "rp_*")): shutil.rmtree(d, ignore_errors=True); os.path.exists(d) and left.append(os.path.basename(d))
+        print("left (open in the app):", left or "none")
     elif g.mode == "show": summary(formats.read(g.format, f"replay/{g.job}.json")["rows"])

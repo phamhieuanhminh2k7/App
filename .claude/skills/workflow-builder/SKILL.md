@@ -17,6 +17,8 @@ Run them with `FORMAT_APP=<the test copy's cache/app.json>`: never test on the o
   of the owner's notes. `format_build.py add <fmt> <n> <project folder> <logs folder> <input.md> <media...>` copies the project,
   the diary lines of that video, the owner's words and what each answer cost, and reads the video into `cutlist.json` by code.
 - `input.md` = what went in (the idea, what happens second by second in the material). Without it no job can be replayed.
+- Examples made another way (a crew plan run by Opus, no chat, no notes) work too: the brief and notes are then empty and the
+  flagship's cost is the run's cost. Say so in format.json; there is less to learn about taste.
 - A test copy of the app must run with `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`: the chat otherwise writes "rules" into the owner's
   own memory folder without asking (it happened once; undone).
 
@@ -25,7 +27,10 @@ Run them with `FORMAT_APP=<the test copy's cache/app.json>`: never test on the o
 `jobs.json` (each job: what it owns, fixed or variable, needs, eyes yes/no, its rule with numbers, sure/unsure), the "show" of
 every shot (`examples/<n>/edl.json`), `style.md` with sure/unsure lines, and the open questions. How to find the jobs:
 - One job owns one kind of thing in the project: the cut (source seconds, order, lengths), the aim (camera, cut-outs), the words,
-  the effects and ways in, the sound. A new kind of video adds its own (a text animation: words, pictures and their moves, background).
+  the effects and ways in, the sound. A new kind of video adds its own (a text animation: words, pictures and their moves, layout).
+  `formats.cutlist`, `OWNS`, `strip_calls`, `score` and the take-apart prompt know only the footage ones: for another kind, add
+  its owners to them first (the fact_explainer proof did it in `tools/format_fact.py` and new functions in formats.py), or write
+  the take-apart by hand from the short list; do not force a text video into cut/aim.
 - FIXED = the examples follow one rule up to numbers the edit list gives -> code. VARIABLE = depends on the material -> a model.
 - The same owner (say "captions") is often split: the words are variable, their look and timing fixed. Split them.
 - A job needs EYES when the right answer depends on what is on screen (where a chat line is). Give it pictures; a job without
@@ -46,6 +51,11 @@ it prints runs x typical cost. Then without `--dry`.
 - Stop testing a job when: the cheapest candidate is within 0.6 of Opus on 2 examples; or a model's score stops rising with more
   instruction (next level < +0.5); or the job's whole cost is under a cent (test code + Haiku only).
 - The judge cannot hear: sound is scored by code only, and the owner's ears.
+- Code winning a replay can be luck: both examples may share one template (the same sentence shapes). Before trusting a code
+  job, try it on an input that differs (another script shape); if it breaks, the job is variable after all.
+- A job that IS the whole flagship's work (the layout of a text video) has no cheaper yardstick: the accepted example is the
+  yardstick, and Opus redoing it is the most expensive candidate. Test code and Haiku against it and say "only code tested".
+- Replays leave copies `rp_*` in the test copy's projects: `format_replay.py clean x --projects <folder>` at the end.
 - Code jobs that fail are usually a refused call (a property that does not belong) or a wrong reading of the example: check the
   app's answer of one code call before trusting a 0.
 Verdicts (`formats.verdict`): "comes down a lot at the same quality" (within 0.6, at least 2.5x cheaper), "comes down a little",
@@ -68,7 +78,8 @@ shuffled), a cold viewer (Haiku, the crew's video only: where confused, where du
 - send back: crew more than 1.5 below, or code names something missing -> to the job that owns it, once.
 - to the owner: code and eye disagree by > 1.5; a grey zone (0.6-1.5 below); the difference is on an "unsure" line; taste no
   example covers (a new kind of joke, a clip unlike the examples); and ALWAYS the first 3 videos of a new workflow version.
-What the judge or the owner says becomes a note (step 6). Without a flagship version, judge against the examples and the viewer.
+What the judge or the owner says becomes a note (step 6). Without a flagship version of the input, compare with the examples'
+blind scores (pass = within 0.6 of their mean) and the viewer, and say that the yardstick was weaker.
 
 ## 6. Update after a note
 `format_update.py note <fmt> "<words>" --source <video>`: Haiku ($0.001) sorts it: "this video" (only that video, crew

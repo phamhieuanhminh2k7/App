@@ -317,6 +317,197 @@ def sheet(clip, every=1.0, w=300, cols=6):
         for k, im in enumerate(ims): x, y = k % cols * w, k // cols * h; out.paste(im, (x, y + 20)); dr.text((x + 4, y + 3), f"{k * every:.0f} s", fill=(255, 220, 60))
         b = io.BytesIO(); out.save(b, "JPEG", quality=80); return b.getvalue()
 
+# ---------- a second kind of format: text-and-shape explainers (scenes of words and pictures, no footage) ----------
+# The edit list of such a video is a BEAT LIST: {"parts": [{"id", "role": hook|name|steps|end, "a", "b", "bg", "beats": [{"at", "text", "kind", "emph"}],
+# "pics": [{"resource", "move", "beat"}]}]}. Code reads it out of an accepted video (fact_edl_of) and code builds the scenes from it (fact_calls).
+FACT_ROLES = ["hook", "name", "steps", "end"]
+FACT_MOVES = {"drop": "falls in from above the frame", "drop_turn": "falls in upside down and turns upright on the next beat", "drop_wobble": "falls in and wobbles",
+              "drop_glow": "falls in, then glows (breathes bigger and back twice)", "pulse": "pops in behind the emphasised words and pulses twice",
+              "pop": "pops in", "turn_steps": "upside down, turns a bit more with each step (90, then 0 degrees)", "grow_steps": "grows a third with each step",
+              "stretch": "stretches out from nothing to full size", "glow": "pops in and glows"}
+FACT_HEIGHT = {"cat": 400, "circle": 360, "clock": 300, "ring": 800, "bar": 60}
+def fact_time(x, marks, d=0.0):
+    """a time of the app (a number, "marker(m)", "marker(m) + 0.6") -> seconds"""
+    if isinstance(x, (int, float)): return float(x)
+    m = re.fullmatch(r"\s*marker\((\w+)\)\s*(?:([+-])\s*([\d.]+))?\s*", str(x or ""))
+    if not m: return tnum(x, d)
+    t = tnum((marks.get(m[1]) or {}).get("at"), d); return t + (float(m[3]) * (1 if m[2] == "+" else -1) if m[2] else 0)
+def fact_items(p):
+    """every scene and every part on it, times in seconds: [{scene, a, b, ...part}]"""
+    marks = p.get("markers", {}); pic = sorted(next((t["items"] for t in p["tracks"] if t["id"] == "picture"), []), key=lambda i: fact_time(i.get("start"), marks)); out = []
+    for k, s in enumerate(pic):
+        a = fact_time(s.get("start"), marks); b = fact_time(pic[k + 1].get("start"), marks) if k + 1 < len(pic) else tnum(p.get("end"))
+        for x in s.get("parts", []):
+            ch = [{**c, "at": round(fact_time(c.get("at"), marks, a), 2)} for c in x.get("changes", [])]
+            out.append({**x, "scene": s["id"], "scene_n": k, "a": round(a, 2), "b": round(b, 2), "bg": s.get("background"), "t": round(fact_time(x.get("start"), marks, a), 2), "changes": ch})
+    return out
+def fact_move(x, beats):
+    ch = x.get("changes", []); S = lambda key: [c["set"][key] for c in ch if key in (c.get("set") or {})]; ys, rots, scs = S("y"), S("rotation"), S("scale")
+    if any(y < 0 for y in ys):
+        if tnum(x.get("rotation")) >= 90 and 0 in rots: return "drop_turn"
+        if len(rots) >= 2: return "drop_wobble"
+        return "drop_glow" if scs else "drop"
+    if len(rots) >= 2 or (tnum(x.get("rotation")) and rots): return "turn_steps"
+    if scs and scs[0] < 0.5: return "grow_steps" if len(scs) >= 3 else "stretch"
+    if scs and x.get("enter"): return "pulse" if sum(1 for s in scs if s > 1.05) >= 2 else "glow"
+    return "pop" if x.get("enter") else "still"
+def fact_edl_of(p):
+    """the beat list an accepted explainer stands for (by code)"""
+    I = fact_items(p); parts = []
+    for n in sorted({i["scene_n"] for i in I}):
+        P = [i for i in I if i["scene_n"] == n]; T = sorted((i for i in P if i["kind"] == "text"), key=lambda i: (i["t"], i["place"]["y"])); beats, used = [], set()
+        for i in T:
+            if i["id"] in used: continue
+            mate = next((j for j in T if j["id"] != i["id"] and abs(j["t"] - i["t"]) < 0.05 and j["id"] not in used), None) if re.fullmatch(r"\d+", i["text"].strip()) else None
+            if mate: used |= {i["id"], mate["id"]}; beats.append({"at": i["t"], "text": f"{i['text'].strip()}. " + re.sub(r"\s*\n\s*", " ", mate["text"]), "kind": "step"}); continue
+            used.add(i["id"]); big = any("scale" in (c.get("set") or {}) for c in i["changes"])
+            beats.append({"at": i["t"], "text": re.sub(r"\s*\n\s*", " ", i["text"]).replace("- ", "-"), "kind": i["style"], "emph": big or (i["style"] == "headline" and n in (1, 3)), "reveal": (i.get("reveal") or {}).get("how") or (i.get("enter") or {}).get("how")})
+        beats.sort(key=lambda b: b["at"]); role = FACT_ROLES[n] if n < 4 else "extra"
+        pics = []
+        for i in (i for i in P if i["kind"] == "image"):
+            t0 = min([i["t"]] + [c["at"] for c in i["changes"]]); k = max([k for k, b in enumerate(beats) if b["at"] <= t0 + 0.05] or [0])
+            pics.append({"resource": i["resource"], "move": fact_move(i, beats), "beat": k})
+        parts.append({"id": f"p{n + 1}", "role": role, "a": P[0]["a"], "b": P[0]["b"], "bg": P[0]["bg"], "beats": beats, "pics": pics})
+    return {"parts": parts, "total": tnum(p.get("end"))}
+def fact_words(md):
+    """the words job by code: the beats of the input's table, kind and emphasis by position (the same in both examples)"""
+    parts = []
+    for row in re.findall(r"^\|\s*p(\d)\s+(\w+)\s*\|\s*([\d.]+)\s*-\s*([\d.]+)\s*\|(.*)\|\s*$", md, re.M):
+        n, role, a, b, cell = int(row[0]) - 1, row[1], float(row[2]), float(row[3]), row[4]
+        B = [(float(m[0]), m[1].strip()) for m in re.findall(r"(\d+(?:\.\d+)?)\s+(.+?)(?=\s+/\s+\d+(?:\.\d+)?\s|\s*$)", cell.strip())]
+        beats = []
+        for k, (t, x) in enumerate(B):
+            if role == "steps": beats.append({"at": t, "text": x, "kind": "step"}); continue
+            kind = {"hook": ["headline"] * 3, "name": ["body", "headline", "body"], "end": ["body", "headline", "label"]}.get(role, ["body"] * 3)[min(k, 2)]
+            beats.append({"at": t, "text": x, "kind": kind, "emph": (role == "hook" and k == len(B) - 1) or (role in ("name", "end") and k == 1)})
+        parts.append({"id": f"p{n + 1}", "role": role, "a": a, "b": b, "beats": beats, "pics": []})
+    return {"parts": parts, "total": max((p["b"] for p in parts), default=24.0)}
+def _wrap(text, n):
+    out, line = [], ""
+    for w in text.split():
+        if line and len(line) + 1 + len(w) > n: out.append(line); line = w
+        else: line = (line + " " + w).strip()
+    return "\n".join(out + [line])
+def _split2(text):
+    """a long emphasised name on two lines, at the space or hyphen nearest the middle"""
+    if len(text) <= 12: return text
+    cut = [k for k, c in enumerate(text) if c in " -"]
+    if not cut: return text
+    k = min(cut, key=lambda k: abs(k - len(text) / 2)); return (text[:k + 1].rstrip() + "\n" + text[k + 1:].lstrip()) if text[k] == "-" else text[:k] + "\n" + text[k + 1:]
+def _fit(text, base, per=0.72, width=900): return int(min(base, width / (per * max(len(l) for l in text.split("\n")))))
+FACT_BG = {"hook": {"color": [14, 16, 24]}, "name": {"glow": [40, 50, 90], "strength": 0.5}, "steps": {"color": [14, 16, 24]}, "end": {"glow": [60, 40, 30], "strength": 0.4}}
+def _pop(t, s=1.15): return [{"at": round(t, 2), "over": 0.12, "ease": "pop", "set": {"scale": s}}, {"at": round(t + 0.12, 2), "over": 0.12, "set": {"scale": 1}}]
+def fact_pic(pid, k, pic, part, y):
+    """one picture part with its move (FACT_MOVES), from its beat"""
+    B = [b["at"] for b in part["beats"]]; t = B[min(pic.get("beat", 0), len(B) - 1)] if B else part["a"]; nxt = lambda j: B[j] if j < len(B) else t + 1.2 * (j - B.index(t) if t in B else 1)
+    r = pic["resource"]; h = FACT_HEIGHT.get(r, 300); mv = pic.get("move", "pop")
+    if part["role"] == "name" and r != "ring": h = min(h, 220)
+    if part["role"] == "steps": h = min(h, 300)
+    x = {"id": f"{pid}_pic{k + 1}", "kind": "image", "resource": r, "height": h, "place": {"x": 540, "y": y}, "start": round(t, 2)}
+    i = B.index(t) if t in B else 0
+    if mv.startswith("drop"):
+        x["changes"] = [{"at": round(t, 2), "set": {"y": -200}}, {"at": round(t, 2), "over": 0.4, "ease": "pop", "set": {"y": y}}]
+        if mv == "drop_turn": x["rotation"] = 180; x["changes"].append({"at": round(nxt(i + 1), 2), "over": 0.6, "ease": "smooth", "set": {"rotation": 0}})
+        if mv == "drop_wobble": x["changes"] += [{"at": round(t + 0.4 + 0.15 * j, 2), "over": 0.15, "ease": "smooth", "set": {"rotation": v}} for j, v in enumerate((8, -6, 0))]
+        if mv == "drop_glow": x["changes"] += [c for j in (0.8, 1.8) for c in ({"at": round(t + j, 2), "over": 0.4, "ease": "smooth", "set": {"scale": 1.1}}, {"at": round(t + j + 0.4, 2), "over": 0.4, "ease": "smooth", "set": {"scale": 1}})]
+    elif mv in ("pulse", "pop", "glow"):
+        x["enter"] = {"how": "pop", "length": 0.25, "from": 0}
+        if r == "ring": x["opacity"] = 0.6
+        if mv == "pulse": x["changes"] = _pop(t + 0.4) + _pop(t + 1.2)
+        if mv == "glow": x["changes"] = [c for j in (0.5, 1.5) for c in ({"at": round(t + j, 2), "over": 0.4, "ease": "smooth", "set": {"scale": 1.1}}, {"at": round(t + j + 0.4, 2), "over": 0.4, "ease": "smooth", "set": {"scale": 1}})]
+    elif mv == "turn_steps": x["rotation"] = 180; x["changes"] = [{"at": round(nxt(i + 1), 2), "over": 0.4, "ease": "smooth", "set": {"rotation": 90}}, {"at": round(nxt(i + 2), 2), "over": 0.4, "ease": "smooth", "set": {"rotation": 0}}]
+    elif mv == "grow_steps": x["changes"] = [{"at": round(t, 2), "set": {"scale": 0.33}}, {"at": round(nxt(i + 1), 2), "over": 0.3, "ease": "smooth", "set": {"scale": 0.66}}, {"at": round(nxt(i + 2), 2), "over": 0.3, "ease": "smooth", "set": {"scale": 1}}]
+    elif mv == "stretch": x["changes"] = [{"at": round(t, 2), "set": {"scale": 0.05}}, {"at": round(t, 2), "over": 0.8, "ease": "smooth", "set": {"scale": 1}}]
+    return x
+def fact_calls(edl, layout=None):
+    """the layout job by code: one scene call per part (the look, places, sizes and ways in of both examples) -> {part id: [calls]}"""
+    out = {}
+    for part in edl["parts"]:
+        pid, role, B = part["id"], part["role"], part["beats"]; P, pics = [], part.get("pics") or []
+        pic_y = {"hook": 1280, "name": 880, "steps": 1500, "end": 820}.get(role, 1300)
+        if role == "steps":
+            for k, b in enumerate(B[:3]):
+                m = re.match(r"\s*(\d+)[.)]\s*(.*)", b["text"]); num, rest = (m[1], m[2]) if m else (str(k + 1), b["text"]); lab, _, more = rest.partition(":"); y = 600 + 300 * k
+                txt = f"{lab.strip()}:\n{_wrap(more.strip(), 20)}" if more else _wrap(rest, 20)
+                P += [{"id": f"{pid}_n{k + 1}", "kind": "text", "style": "headline", "text": num, "size": 220, "place": {"x": 200, "y": y}, "start": b["at"], "enter": {"how": "pop", "length": 0.2}},
+                      {"id": f"{pid}_s{k + 1}", "kind": "text", "style": "body", "text": txt, "size": 56 if max(len(l) for l in txt.split("\n")) <= 21 else 50, "align": "left", "place": {"x": 360, "y": y}, "start": b["at"], "enter": {"how": "pop", "length": 0.2}}]
+        else:
+            Y = {"hook": [520, 680, 860], "name": [380, 880, 1420], "end": [500, 1120, 1450]}.get(role, [500, 900, 1300])
+            for k, b in enumerate(B[:3]):
+                y = Y[min(k, 2)]; tx = b["text"]; it = {"id": f"{pid}_t{k + 1}", "kind": "text", "style": b.get("kind") or "body", "place": {"x": 540, "y": y}, "start": b["at"]}
+                if b.get("emph") and role != "hook":
+                    tx = _split2(tx) if role == "name" else tx; sz = _fit(tx, 110 if role == "name" else 130)
+                    if role == "end" and re.search(r"\d", tx): it.update(reveal={"how": "count", "length": 0.8}, changes=_pop(b["at"] + 0.8))
+                    else: it.update(enter={"how": "pop", "length": 0.2}, changes=_pop(b["at"] + 0.2))
+                    it.update(text=tx, size=sz, style="headline")
+                elif b.get("emph"):                                              # the hook's last line: a short word big, a longer line at headline size
+                    big = len(tx) <= 6; it.update(text=tx, size=180 if big else _fit(tx, 104), style="headline")
+                    it.update(enter={"how": "pop", "length": 0.2}, changes=_pop(b["at"] + 0.2)) if big else it.update(reveal={"how": "words", "length": 0.6}, changes=_pop(b["at"] + 0.6))
+                elif it["style"] == "headline": it.update(text=tx, size=_fit(tx, 104), reveal={"how": "words", "length": 0.6})
+                else: it.update(text=_wrap(tx, 32 if it["style"] == "body" else 34), reveal={"how": "words", "length": 0.8 if k == 0 else 1.0})
+                if it["style"] == "headline" and it.get("size") == 104: it.pop("size")
+                P.append(it)
+        under = [fact_pic(pid, k, pc, part, pic_y) for k, pc in enumerate(pics) if pc.get("resource") == "ring"]
+        over = [fact_pic(pid, k, pc, part, pic_y if not (role == "name" and pc.get("resource") != "ring") else 1180) for k, pc in enumerate(pics) if pc.get("resource") != "ring"]
+        bg = part.get("bg") or (layout or FACT_BG).get(role, {"color": [14, 16, 24]})
+        out[pid] = [{"do": "add", "to": "picture", "kind": "scene", "id": pid, "start": round(part["a"], 2), "background": bg, "parts": under + P + over}]
+    return out
+FACT_STYLES = [{"do": "style", "name": "headline", "font": "Arial Bold", "size": 104, "color": [255, 255, 255], "shadow": True}, {"do": "style", "name": "body", "font": "Arial", "size": 64, "color": [235, 235, 240], "shadow": True},
+               {"do": "style", "name": "label", "font": "Arial Bold", "size": 52, "color": [255, 255, 255], "label_box": {"color": [16, 18, 26], "opacity": 0.9, "corners": 18}}, {"do": "style", "name": "caption", "font": "Arial", "size": 44, "color": [220, 220, 228]}]
+def fact_moments(edl): return [round(b["at"] + 1.0, 2) for p in edl["parts"] for b in p["beats"]][:12]
+def fact_score(ref, got, owns):
+    """0..5 by code: two beat lists (words, pictures) or two videos read by fact_items (layout)"""
+    parts, why = [], []
+    if "words" in owns:
+        R = [b for p in ref["parts"] for b in p["beats"]]; G = [b for p in got["parts"] for b in p["beats"]]; f = []
+        for r in R:
+            g = min(G, key=lambda g: abs(g["at"] - r["at"]), default=None)
+            if not g: f.append(0); continue
+            w = len(set(words(r["text"])) & set(words(g["text"]))) / max(1, len(set(words(r["text"])))); f.append(0.6 * w + 0.2 * near(r["at"], g["at"], 1.0) + 0.2 * (bool(r.get("emph")) == bool(g.get("emph"))))
+        s = sum(f) / max(1, len(f)) * (1 - min(0.5, 0.1 * abs(len(G) - len(R)))); parts.append(s); why.append(f"words {s:.2f} ({len(R)} beats, {len(G)} made)")
+    if "pictures" in owns:
+        f, extra = [], 0
+        for rp in ref["parts"]:
+            gp = next((g for g in got["parts"] if g["id"] == rp["id"]), {"pics": []}); G = list(gp.get("pics") or []); extra += max(0, len(G) - len(rp["pics"]))
+            if not rp["pics"]: f.append(1.0 if not G else 0.5); continue
+            for r in rp["pics"]:
+                fam = lambda m: str(m).split("_")[0]
+                best = max((0.5 * (g.get("resource") == r["resource"]) + 0.3 * (1 if g.get("move") == r["move"] else 0.5 if fam(g.get("move")) == fam(r["move"]) else 0) + 0.2 * (g.get("beat") == r["beat"]) for g in G), default=0); f.append(best)
+        s = sum(f) / max(1, len(f)) * (1 - min(0.5, 0.1 * extra)); parts.append(s); why.append(f"pictures {s:.2f} ({extra} extra)")
+    if "layout" in owns:                                                     # ref, got: fact_items of two videos
+        f = []
+        for r in (x for x in ref if x["kind"] in ("text", "image")):
+            same = [g for g in got if g["kind"] == r["kind"] and abs(g["t"] - r["t"]) < 0.3 and g["scene_n"] == r["scene_n"]]
+            if not same: f.append(0); continue
+            g = min(same, key=lambda g: abs(g["place"]["y"] - r["place"]["y"]) + abs(g["place"]["x"] - r["place"]["x"]))
+            sz = lambda x: tnum(x.get("size") or x.get("height"), 64)
+            f.append(0.4 * near(r["place"]["y"], g["place"]["y"], 300) + 0.2 * near(r["place"]["x"], g["place"]["x"], 300) + 0.2 * near(sz(r), sz(g), max(20, sz(r) * 0.5)) + 0.2 * (((r.get("reveal") or r.get("enter") or {}).get("how")) == ((g.get("reveal") or g.get("enter") or {}).get("how"))))
+        s = sum(f) / max(1, len(f)); parts.append(s); why.append(f"layout {s:.2f} ({len(f)} things)")
+    return round(5 * sum(parts) / max(1, len(parts)), 2), "; ".join(why)
+def fact_check(items, edl):
+    """what code can name as missing or wrong in a built explainer: a beat's words not on screen, a word outside the safe area, a picture missing"""
+    bad = []; T = [x for x in items if x["kind"] == "text"]; seen = " ".join(w for x in T for w in words(x["text"]))
+    for p in edl["parts"]:
+        for b in p["beats"]:
+            miss = [w for w in words(b["text"]) if w not in seen.split()]
+            if miss: bad.append(f"{p['id']} {b['at']}: words missing {miss[:4]}")
+        for pc in p.get("pics") or []:
+            if not any(x["kind"] == "image" and x["resource"] == pc["resource"] and x["scene"] == p["id"] for x in items): bad.append(f"{p['id']}: picture {pc['resource']} missing")
+    for x in items:
+        y = x["place"]["y"]; h = (len(str(x.get("text", "")).split("\n")) * tnum(x.get("size"), 80) if x["kind"] == "text" else tnum(x.get("height"), 300)) / 2
+        if x["kind"] == "text" and not (200 <= y - h and y + h <= 1720): bad.append(f"{x['id']} outside the safe area (y {y})")
+    return bad
+def fact_plan(edl, media, title, who="haiku", notes=""):
+    """the crew plan: one text part per scene; the scene comes as exact calls in the notes, a cheap model sends them"""
+    calls = fact_calls(edl); plain = lambda x: re.sub(r"[\"'“”‘’]", "", str(x)); parts, exact = [], {}
+    for p in edl["parts"]:
+        pid = p["id"]; exact[f"{pid}.text_anim"] = [{"do": "remove", "items": f"todo_{pid}"}] + calls[pid] + ([{"do": "end", "at": edl.get("total", 24.0)}] if p is edl["parts"][-1] else [])
+        parts.append({"id": pid, "a": p["a"], "b": p["b"], "branch": "text", "beats": [[b["at"], plain(b["text"])] for b in p["beats"]],
+                      "brief": {"text_anim": f"Send the exact calls listed under {pid}.text_anim in the editing notes, as they are, in ONE edit; change nothing. Then one look; report only."}})
+    return {"title": title, "by": "opus", "media": media, "parts": parts, "between": {f"{x['id']}>{y['id']}": False for x, y in zip(parts, parts[1:])}, "check": False, "review": False,
+            "who": {"text_anim": who}, "level": {"text_anim": "L1"}, "layers": [],
+            "notes": (notes + "\n" if notes else "") + "EXACT CALLS MADE BY CODE, BY JOB (send only your own):\n" + "\n".join(f"{k}: {json.dumps(v, ensure_ascii=False)}" for k, v in exact.items())}
+
 # ---------- the workflow as a crew plan ----------
 def crew_plan(fmt, edl, media, title, wf=None):
     """the plan the crew runner takes (crew-director form): parts of a few shots each; the fixed jobs come as exact calls in the briefs,

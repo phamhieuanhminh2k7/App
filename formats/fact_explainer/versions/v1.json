@@ -1,0 +1,136 @@
+{
+ "kind": "fact",
+ "jobs": [
+  {
+   "id": "words",
+   "who": "code",
+   "level": "L1",
+   "price": 0.0,
+   "score": 10.0,
+   "verdict": "comes down a lot at the same quality (code L1, 8x cheaper)",
+   "yardstick": {
+    "who": "haiku",
+    "score": 10.0,
+    "price": 0.0008
+   },
+   "candidates": [
+    {
+     "who": "code",
+     "level": "L1",
+     "price": 0.0,
+     "score": 10.0,
+     "eye_accepted": 0.0,
+     "runs": 2
+    },
+    {
+     "who": "haiku",
+     "level": "L1",
+     "price": 0.0008,
+     "score": 10.0,
+     "eye_accepted": 0.0,
+     "runs": 2
+    }
+   ],
+   "runs": 4,
+   "text": "code: formats.fact_words (beats from the input's table; kind and emphasis by position)"
+  },
+  {
+   "id": "pictures",
+   "who": "code",
+   "level": "L1",
+   "price": 0.0,
+   "score": 8.62,
+   "verdict": "comes down a lot at the same quality (code L1, 259x cheaper)",
+   "yardstick": {
+    "who": "opus",
+    "score": 8.25,
+    "price": 0.0259
+   },
+   "candidates": [
+    {
+     "who": "code",
+     "level": "L1",
+     "price": 0.0,
+     "score": 8.62,
+     "eye_accepted": 3.4,
+     "runs": 2
+    },
+    {
+     "who": "haiku",
+     "level": "L2",
+     "price": 0.0007,
+     "score": 8.62,
+     "eye_accepted": 3.4,
+     "runs": 2
+    },
+    {
+     "who": "sonnet",
+     "level": "L2",
+     "price": 0.013,
+     "score": 8.62,
+     "eye_accepted": 3.4,
+     "runs": 2
+    },
+    {
+     "who": "opus",
+     "level": "L2",
+     "price": 0.0259,
+     "score": 8.25,
+     "eye_accepted": 3.4,
+     "runs": 2
+    },
+    {
+     "who": "haiku",
+     "level": "L1",
+     "price": 0.0001,
+     "score": 7.69,
+     "eye_accepted": 2.9,
+     "runs": 2
+    }
+   ],
+   "runs": 10,
+   "text": "code: tools/format_fact.py pics_code"
+  },
+  {
+   "id": "layout",
+   "who": "code",
+   "level": "L1",
+   "price": 0.0,
+   "score": 7.47,
+   "verdict": "comes down a lot at the same quality (code L1, 10x cheaper)",
+   "yardstick": {
+    "who": "code",
+    "score": 7.47,
+    "price": 0.001
+   },
+   "candidates": [
+    {
+     "who": "code",
+     "level": "L1",
+     "price": 0.0,
+     "score": 7.47,
+     "eye_accepted": 3.0,
+     "runs": 2
+    }
+   ],
+   "runs": 2,
+   "text": "code: formats.fact_calls (places, sizes, ways in, backgrounds of both examples)"
+  },
+  {
+   "id": "assemble",
+   "who": "haiku",
+   "level": "L1",
+   "price": null,
+   "score": null,
+   "verdict": "not replayed: it only sends calls code wrote (as the meme format's caption and sound senders); measured in the run",
+   "text": "crew text_anim job: send the exact calls of formats.fact_plan"
+  }
+ ],
+ "check": false,
+ "review": false,
+ "notes": "",
+ "hand_to_human": "WHEN THE HUMAN DECIDES (agents decide everything else). No flagship version of a new input exists, so the crew's video is judged against the accepted examples (other topics, same format):\npass      : blind score of the crew >= the examples' mean - 0.6 AND code finds nothing missing AND the viewer names no moment as confusing\nsend back : code names a missing beat, a missing picture or a word off screen -> to the job that owns it (words, pictures, layout, assemble), once\nHUMAN     : a grey zone (0.6 to 1.5 below the examples by eye); a picture or move the examples never had; the first 3 videos of every workflow version",
+ "version": 1,
+ "why": "first workflow from the replay tests",
+ "saved": "2026-12-18 17:14"
+}
