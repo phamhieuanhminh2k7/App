@@ -1240,6 +1240,8 @@ def expand(plan):
         c = (plan.get("calls") or {}).get(j["id"]) or (plan.get("calls") or {}).get(j["kind"]) if j["kind"] not in ("check", "review", "explain", "layout") else None
         if c: j["calls"] = c
     ids = [j["id"] for j in jobs]; done = set()
+    lost = sorted(set(plan.get("calls") or {}) - set(ids) - {j["kind"] for j in jobs})
+    if lost: raise ValueError(f"calls: no job is called {', '.join(lost)} (there are: {', '.join(i for i in ids if i != 'layout')}): those exact calls would never be sent")
     if len(jobs) > MOST_JOBS: raise ValueError(f"this plan makes {len(jobs)} jobs; at most {MOST_JOBS} fit in one run. Use fewer parts or layers")
     if len(set(ids)) < len(ids): raise ValueError("two jobs got the same name: " + ", ".join(sorted({i for i in ids if ids.count(i) > 1})) + ". Give the parts other ids")
     while (ready := [j for j in jobs if j["id"] not in done and all(n in done for n in j["needs"])]): done |= {j["id"] for j in ready}
