@@ -2,6 +2,8 @@
 #   python tools/crew_check.py              every agent and every flow
 #   python tools/crew_check.py <flow id>    that flow and its agents
 #   python tools/crew_check.py --draw <flow id>   the flow as a small text picture: who waits for whom
+#   python tools/crew_check.py --plan <plan.json>  a plan made on the fly (crew-director): does it fit, who does what
+# It also checks the parts of plans made on the fly: crew/kinds.json, crew/capability.json, crew/library/*.md.
 # Exit code 1 when something is wrong. Nothing is changed and nothing is paid.
 import os, re, sys, json, glob
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(APP, "engine"))
@@ -98,6 +100,34 @@ def draw(flow, people):
     if left: L.append("Never starts (they wait for each other): " + ", ".join(left))
     return "\n".join(L)
 
+def check_plans():
+    """the kinds, branches, library cards and capability table that plans made on the fly are built from"""
+    out, K, cap = [], crew.kinds(), crew.capability()
+    if not K.get("kinds"): return ["crew/kinds.json is missing or not valid JSON: plans made on the fly cannot work"]
+    for k, v in K["kinds"].items():
+        for c in v.get("cards", []):
+            d = crew.card(c)
+            if not d: out.append(f"kind '{k}': its card '{c}' is not in crew/library")
+            elif not d.get("L1"): out.append(f"card '{c}': it has no '## L1' part (the least every model gets)")
+        out += [f"kind '{k}': there is no tool '{t}'" for t in v.get("tools", []) if t not in TOOLS]
+        if v.get("code") and not hasattr(crew.PlanRun, "code_" + v["code"]): out.append(f"kind '{k}': the app has no code '{v['code']}'")
+        if v.get("tools"):
+            m, l, why = crew.who(k, cap)
+            if m not in crew.MODELS or l not in crew.LEVELS: out.append(f"kind '{k}': the capability table gives '{m} {l}', which the app does not know")
+    for b, v in K.get("branches", {}).items():
+        for j in v.get("jobs", []):
+            if j["kind"] not in K["kinds"]: out.append(f"branch '{b}': there is no kind '{j['kind']}'")
+            out += [f"branch '{b}': '{j['kind']}' needs '{n}', which comes neither before it nor is 'layout'" for n in j.get("needs", []) if n != "layout" and n not in [x["kind"] for x in v["jobs"]]]
+        if v.get("flow") and v["flow"] not in [f["id"] for f in crew.flows()]: out.append(f"branch '{b}': there is no flow '{v['flow']}'")
+    for n, row in cap.get("kinds", {}).items():
+        for m, cells in row.get("cells", {}).items():
+            if m not in crew.MODELS: out.append(f"capability '{n}': there is no model '{m}'")
+            out += [f"capability '{n}', {m}: there is no level '{l}' (there are {', '.join(crew.LEVELS)})" for l in cells if l not in crew.LEVELS]
+    out += [f"capability: '{k}' uses the row '{v}', which is not there" for k, v in cap.get("uses", {}).items() if v not in cap.get("kinds", {})]
+    try: crew.expand({"title": "test", "parts": [{"id": "p1", "a": 0, "b": 5, "branch": b, "beats": [[0, "test"]]} for b in K["branches"] if K["branches"][b].get("jobs")][:1] + [{"id": "p2", "a": 5, "b": 9, "branch": "footage", "beats": [[5, "x"]]}, {"id": "p3", "a": 9, "b": 12, "branch": "footage", "beats": [[9, "y"]]}], "sound": True})
+    except (ValueError, KeyError) as e: out.append(f"a small test plan does not expand: {e}")
+    return out
+
 def main(args):
     sys.stdout.reconfigure(encoding="utf-8")
     people = {a["id"]: a for a in crew.agents()}; raws = {}
@@ -108,6 +138,10 @@ def main(args):
     if args[:1] == ["--draw"]:
         if len(args) < 2 or args[1] not in flows: print(f"Which flow? There are: {', '.join(flows)}"); return 1
         print(draw(flows[args[1]], people)); return 0
+    if args[:1] == ["--plan"]:
+        try: parts, jobs = crew.expand(json.load(open(args[1], encoding="utf-8")))
+        except (ValueError, OSError, IndexError) as e: print(f"The plan does not fit: {e}"); return 1
+        print(crew.drawn_plan(parts, jobs)); print(f"Likely cost: about ${crew.likely(jobs):.2f}"); return 0
     want = args[0] if args else None
     if want and want not in raws: print(f"There is no flow '{want}'. There are: {', '.join(raws)}"); return 1
     out, used = [], set()
@@ -120,7 +154,8 @@ def main(args):
         used |= {s.get("agent") for s in raw["steps"] if s.get("agent")}
     for f in sorted(glob.glob(os.path.join(crew.HOME, "agents", "*.md"))):
         if not want or os.path.basename(f)[:-3] in used: out += check_agent_file(f)
-    print(f"Checked {'the flow ' + want if want else f'{len(raws)} flows'} and {len(used) if want else len(people)} agents.")
+    if not want: out += check_plans()
+    print(f"Checked {'the flow ' + want if want else f'{len(raws)} flows'} and {len(used) if want else len(people)} agents" + ("" if want else f", {len(crew.kinds().get('kinds', {}))} kinds of job and the library") + ".")
     if not want:
         idle = [i for i in people if i not in used]
         if idle: print("Not in any flow (they can still be given a task alone): " + ", ".join(idle))

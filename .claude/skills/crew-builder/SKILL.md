@@ -5,6 +5,12 @@ description: How to design, add, change and test the crew of the owner's video a
 
 # Building the crew
 
+**Two ways to use the crew.** The fixed flows below are ready-made plans for the owner's Among Us Shorts (one kind of video among others).
+For ANY other video (an explainer, text animation, a footage edit, a mix) the main Claude writes a plan on the fly with the skill
+**crew-director** (`crew(plan: ...)`): code turns it into jobs with their needs, picks the cheapest model that reaches the plateau
+(`crew\capability.json`), adds the fixed instructions (`crew\library\`) and runs it. A new kind of job for those plans is added in
+`crew\kinds.json` + a card in `crew\library\`, and measured with `python tools/crew_calibrate.py`.
+
 The crew lives in `D:\Claude\App\crew\`: one file per agent (`agents\<id>.md`), one file per flow (`flows\<id>.json`). The app runs a flow itself
 (`engine\crew.py`): no model is paid to hand work around. Each agent is a small Claude of its own that gets only what its step gives it. The owner
 sees agents and flows on the **Crew page** of the app and can switch steps off or change a model there.

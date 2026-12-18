@@ -236,6 +236,9 @@ class App:
         if self.crew and self.crew.running(): raise check.Refused("The crew is still at work. Wait until it is done, or stop it.")
         if self.show.problem or not self.show.plan: raise check.Refused(self.show.problem or "The video is still being opened. Try again in a moment.")
         if a.get("agent"): r = crew.Task(self, a["agent"], str(a.get("task") or ""), program)
+        elif not a.get("flow") and a.get("plan"):                            # a plan made on the fly (crew-director); a flow's "plan" is its plan file
+            try: r = crew.PlanRun(self, json.loads(a["plan"]) if isinstance(a["plan"], str) else a["plan"], program)
+            except ValueError as e: raise check.Refused(f"the plan does not fit yet: {e}")
         else:
             flow = next((f for f in crew.flows() if f["id"] == (a.get("flow") or "build_video")), None)
             if not flow: raise check.Refused(f"there is no flow '{a.get('flow')}'. There are: {', '.join(f['id'] for f in crew.flows())}")
@@ -254,7 +257,7 @@ class App:
         for f in sorted(glob.glob(os.path.join(APP, "projects", "*", "crew", "*.json")), reverse=True)[:30]:
             d = crew.load(f, None)
             if d: old.append({k: d.get(k) for k in ("id", "flow", "video", "title", "state", "started", "ended", "worth", "percent")}); old[-1]["state"] = "stopped" if d.get("state") == "run" and not (self.crew and self.crew.id == d.get("id") and self.crew.running()) else d.get("state")      # the app was closed in the middle of it
-        return {"flows": crew.flows(), "agents": crew.agents(), "runs": sorted(old, key=lambda x: -(x["started"] or 0)), "run": self.crew.out() if self.crew else None}
+        return {"flows": crew.flows(), "agents": crew.agents(), "kinds": crew.kinds(), "capability": crew.capability(), "runs": sorted(old, key=lambda x: -(x["started"] or 0)), "run": self.crew.out() if self.crew else None}
     def crew_do(self, a):
         what = a.get("do")
         if what == "start":
@@ -280,7 +283,7 @@ class App:
     def tool(self, name, a, who=""):
         text = lambda s, bad=False: {"content": [{"type": "text", "text": s}], **({"isError": True} if bad else {})}
         try:
-            if name != "videos" and not self.show: raise check.Refused("no video is open in the app")
+            if name != "videos" and not self.show and not (name == "crew" and (a.get("check_plan") or a.get("show") == "kinds")): raise check.Refused("no video is open in the app")
             if who.startswith("Crew") and not (self.crew and self.crew.running() and self.crew.show is self.show and who.startswith(f"Crew {self.crew.id}:")): raise check.Refused("the crew was stopped")
             if name == "edit":
                 calls = a.get("calls"); calls = json.loads(calls) if isinstance(calls, str) else calls; calls = [calls] if isinstance(calls, dict) else calls
@@ -295,6 +298,9 @@ class App:
                     self.open(hit[0]["path"], True); return text(f"\"{hit[0]['title']}\" is open")
                 return text("\n".join(f"{v['name']}: {v['title']}{'  (open)' if v['name'] == self.name() else ''}" for v in self.videos()) or "none yet")
             if name == "export": return text(self.export(a.get("folder"), a.get("name")))
+            if name == "crew" and a.get("show") == "kinds": return text(crew.kinds_text())
+            if name == "crew" and a.get("check_plan"):
+                parts, jobs = crew.expand(json.loads(a["check_plan"]) if isinstance(a["check_plan"], str) else a["check_plan"]); return text("The plan fits. Who does what (nothing was started):\n" + crew.drawn_plan(parts, jobs) + f"\nLikely cost: about ${crew.likely(jobs):.2f}")
             if name == "crew" and (a.get("make_agent") or a.get("make_flow") or a.get("show")):
                 if a.get("make_agent"): i = crew.write_agent(a["make_agent"]); diary.note("crew agent written", agent=i); return text(f"The agent '{i}' is written and shows on the Crew page. Try it alone first: crew(agent: \"{i}\", task: ...) on a small thing, then tell the owner what it found and what it cost.")
                 if a.get("make_flow"): i = crew.write_flow(a["make_flow"]); diary.note("crew flow written", flow=i); f = next(x for x in crew.flows() if x["id"] == i); return text(f"The flow '{i}' is written and fits. It shows on the Crew page.\n{crew.drawn(f)}")
@@ -302,7 +308,7 @@ class App:
                 if not f: raise check.Refused(f"there is no flow '{a['show']}'. There are: {', '.join(x['id'] for x in crew.flows())}")
                 return text(crew.drawn(f) + "\n" + json.dumps({k: v for k, v in f.items() if k in ("name", "about", "steps")}, ensure_ascii=False)[:6000])
             if name == "crew":
-                if a.get("agent") or a.get("flow"):
+                if a.get("agent") or a.get("flow") or a.get("plan"):
                     r = self.crew_start(a); t0 = time.time()
                     while a.get("agent") and r.running() and time.time() - t0 < 100: time.sleep(1)      # one agent is quick: its answer comes back at once
                     if not r.running(): return text(f"The crew's {r.title} {'is done' if r.state == 'done' else 'did not get through'} after {round(time.time() - t0)} s, for ${r.out()['worth']:.2f} of tokens (about {max(1, round(r.out()['worth'] * 2))}% of a 5-hour limit or less). The owner sees the same in the card. It said:\n{r.report or next((j['report'] for j in r.jobs if j['report']), 'nothing')}"[:6000])

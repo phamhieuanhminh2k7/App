@@ -903,3 +903,320 @@ class Game:
         shutil.copyfile(os.path.join(work, "STATE.md"), self.mine(os.path.basename(f))); self.mark["finished"] = True; self.keep_mark()
         left = f" {self.left} more were left out: the line to change was not there." if self.left else ""
         self.r.report = f"Saved: {f}\n{said}" + (f"\n\n{self.r.report}" if self.r.report else ""); return f"Saved {os.path.basename(f)} in the work folder ({said}). {fixed} corrections of the reviewer were made.{left} Nothing was moved.", []
+
+# ---------- plans made on the fly: any kind of video (crew-director) ----------
+# A plan is written by the main Claude from a script and editing notes: parts, each with a branch (text, footage, mix, title) and a
+# terse brief. Code turns it into jobs (expand): what each needs, who does it (the cheapest model that reaches the plateau, from
+# crew/capability.json), the fixed instructions (crew/library/*.md and the recipes of crew/effects.md, put together by code), and the
+# explainers that widen the brief tier by tier down to the model that does the job. PlanRun runs it.
+NOISE = 0.6                                                                 # a difference smaller than this between two models is not trusted (the experiment: under 1 point is noise)
+LIB = os.path.join(HOME, "library"); LEVELS = ("L0", "L1", "L2", "L3"); TIERS = ("haiku", "sonnet", "opus", "fable")
+PRICE = {"haiku": (1, 5), "sonnet": (3, 15), "opus": (5, 25), "fable": (10, 50)}       # dollars per million tokens in, out (Fable: twice Opus)
+def kinds(): return load(os.path.join(HOME, "kinds.json"), {"kinds": {}, "branches": {}})
+def capability(): return load(os.path.join(HOME, "capability.json"), {"kinds": {}, "uses": {}})
+def plateau(cells):
+    """the lowest level where more instructions stop helping (the best later score is less than 0.5 above it) -> level or None"""
+    L = [(l, cells[l][0]) for l in LEVELS if l in cells and cells[l][0] is not None]
+    for k, (l, s) in enumerate(L):
+        if max([x for _, x in L[k + 1:]] or [s]) - s < 0.5: return l
+    return L[-1][0] if L else None
+def pick(row):
+    """the cheapest model whose plateau is within 0.5 of the best plateau -> (model, level, score, cost)"""
+    top = []
+    for m, cells in row.get("cells", {}).items():
+        l = plateau(cells)
+        if l: top.append((m, l, cells[l][0], cells[l][1]))
+    if not top: return None
+    best = max(t[2] for t in top); ok = [t for t in top if t[2] >= best - NOISE]
+    return min(ok, key=lambda t: (t[3], TIERS.index(t[0])))
+def who(kind, cap=None):
+    """-> (model, level, where the numbers come from)"""
+    c = cap or capability(); name = kind if kind in c["kinds"] else c.get("uses", {}).get(kind)
+    row = c["kinds"].get(name or "", {})
+    if row.get("fixed"): return row["fixed"]["model"], row["fixed"].get("level", "L1"), row.get("source", "")
+    p = pick(row)
+    return (p[0], p[1], f"{name}: {row.get('source', '')}") if p else ("sonnet", "L3", "not measured: Sonnet with full instructions")
+def card(name):
+    """a card of the library: {title, for, L1.., L3}"""
+    try: s = open(os.path.join(LIB, name + ".md"), encoding="utf-8").read().replace("\r\n", "\n")
+    except OSError: return {}
+    m = re.match(r"\s*---\n(.*?)\n---\n(.*)", s, re.S); out = {}
+    if not m: return {"L1": s.strip()}
+    for l in m[1].splitlines(): k, _, v = l.partition(":"); out[k.strip()] = v.strip()
+    for x in re.finditer(r"^## (L\d)\n(.*?)(?=^## L\d\n|\Z)", m[2], re.M | re.S): out[x[1]] = x[2].strip()
+    return out
+def recipes():
+    """the recipes of crew/effects.md, each under its name: new ones are picked up by themselves -> [(name, text)]"""
+    try: s = open(os.path.join(HOME, "effects.md"), encoding="utf-8").read().replace("\r\n", "\n")
+    except OSError: return []
+    out = []
+    for sec in re.finditer(r"^((?:[A-Z]+ )*[A-Z]*RECIPE[^\n]*)\n(.*?)(?=^[A-Z]{3,}[A-Z ]*(?:\([^\n]*\))?\n|\Z)", s, re.M | re.S):
+        for x in re.finditer(r"^- ([^:\n]{3,80}):(.*?)(?=^- |\Z)", sec[2], re.M | re.S): out.append((x[1].strip(), x[2].strip()))
+    return out
+STOP = set("word words into next with from that this their there shot shots what when after before over under then".split())
+def chosen(kind, brief):
+    """the effect recipes a job gets: those its kind always uses, and those the brief names"""
+    k = kinds()["kinds"].get(kind, {}); rx = k.get("recipes"); b = (brief or "").lower(); out = []
+    for name, text in recipes():
+        keys = [w for w in re.findall(r"[a-z]{4,}", name.lower()) if w not in STOP]
+        if (rx and re.search(rx, name, re.I)) or any(w in b for w in keys): out.append((name, text))
+    return out
+def fixed(kind, model, level, brief=""):
+    """the fixed instructions of a job, put together by code from what it uses: no model tokens"""
+    k = kinds()["kinds"].get(kind, {}); n = LEVELS.index(level) if level in LEVELS else 2; out = [k.get("role", "")]
+    for c in k.get("cards", []):
+        d = card(c)
+        if n >= 1 and d: out.append(f"{d.get('title', c).upper()}\n" + "\n".join(d[l] for l in LEVELS[1:n + 1] if d.get(l)))
+    R = chosen(kind, brief) if n >= 2 and k.get("tools") else []
+    if R: out.append("EFFECT RECIPES (from the app's effects list)\n" + "\n".join(f"- {a}: {b}" for a, b in R))
+    if n == 0 and k.get("tools"): out.append("Use the tool `edit` to change the video and `look` to see it. Times can hang on markers: \"marker(p1_0) + 0.2\".")
+    return "\n\n".join(x for x in out if x).strip()
+
+def expand(plan):
+    """a plan as the main Claude writes it -> (parts, jobs). Raises ValueError in plain words"""
+    K = kinds(); B, KK = K["branches"], K["kinds"]; cap = capability()
+    if not isinstance(plan, dict) or not isinstance(plan.get("parts"), list) or not plan["parts"]: raise ValueError("a plan needs parts: [{id, a, b, branch, beats: [[second, \"words\"], ...], brief}]")
+    by = plan.get("by", "fable"); by = by if by in TIERS else "fable"; parts, jobs, last = [], [], {}; force = plan.get("who") or {}; lv = plan.get("level") or {}
+    def add(j): j.setdefault("needs", []); jobs.append(j); return j
+    add({"id": "layout", "kind": "layout", "needs": [], "part": None})
+    for n, p in enumerate(plan["parts"], 1):
+        pid = re.sub(r"[^a-z0-9_]", "_", str(p.get("id") or f"p{n}").lower())
+        if p.get("branch") not in B or "jobs" not in B[p.get("branch")]: raise ValueError(f"part {pid}: branch '{p.get('branch')}' is unknown. There are: {', '.join(k for k, v in B.items() if 'jobs' in v)} (the Among Us Shorts use their own flows)")
+        try: a, b = float(p["a"]), float(p["b"])
+        except (KeyError, TypeError, ValueError): raise ValueError(f"part {pid}: a and b (its first and last second) are missing")
+        beats = [[float(t), str(w)] for t, w in (p.get("beats") or [])]
+        if not beats or any(not a - 1e-3 <= t < b for t, _ in beats): raise ValueError(f"part {pid}: beats must be [[second, \"words\"], ...] inside {a}-{b} s")
+        parts.append({"n": n, "id": pid, "a": a, "b": b, "branch": p["branch"], "beats": beats, "title": p.get("title") or pid, "todo": f"todo_{pid}", "lines": []})
+        brief = p.get("brief") or ""; done = {}
+        for bj in B[p["branch"]]["jobs"]:
+            kd = bj["kind"]; i = f"{pid}.{kd}"; nd = ["layout" if x == "layout" else done[x] for x in bj["needs"]]
+            done[kd] = add({"id": i, "kind": kd, "needs": nd, "part": n, "brief": brief.get(kd, "") if isinstance(brief, dict) else brief})["id"]
+        last[n] = done
+    for x, y in zip(parts, parts[1:]):                                       # a transition where both neighbours have footage, or where the plan asks for one
+        key = f"{x['id']}>{y['id']}"; want = (plan.get("between") or {}).get(key)
+        if want is False or not (want or ("footage" in last[x["n"]] and "footage" in last[y["n"]])): continue
+        nd = [last[x["n"]].get("footage") or list(last[x["n"]].values())[0], last[y["n"]].get("footage") or list(last[y["n"]].values())[0]]
+        add({"id": f"{key}.transition", "kind": "transition", "needs": nd, "part": None, "between": [x["n"], y["n"]], "brief": want if isinstance(want, str) else (plan.get("transitions") or "")})
+    work = [j for j in jobs if KK.get(j["kind"], {}).get("tools")]
+    if plan.get("check", True):
+        for p in parts:
+            mine = [j for j in work if j["part"] == p["n"] or p["n"] in j.get("between", ())]; target = [j for j in mine if j["part"] == p["n"] and KK[j["kind"]].get("check")]
+            if target: add({"id": f"{p['id']}.check", "kind": "check", "needs": [j["id"] for j in mine], "part": p["n"], "target": target[-1]["id"]})
+    if plan.get("sound"): add({"id": "sound", "kind": "sound", "needs": [j["id"] for j in work], "part": None, "brief": plan["sound"] if isinstance(plan["sound"], str) else ""}); work.append(jobs[-1])
+    if plan.get("review", True): add({"id": "review", "kind": "review", "needs": [j["id"] for j in jobs if j["id"] != "layout"], "part": None})
+    for j in list(jobs):                                                     # who, how much fixed instruction, and the explainers above it
+        if j["kind"] == "layout": continue
+        if j["kind"] in ("check", "review"): j["model"], j["level"], j["why"] = ("haiku" if j["kind"] == "check" else "opus"), "L1", "fixed role"; continue
+        m, l, why = who(j["kind"], cap); m = force.get(j["id"]) or force.get(j["kind"]) or m; l = lv.get(j["id"]) or lv.get(j["kind"]) or (l if m == who(j["kind"], cap)[0] else level_of(j["kind"], m, cap))
+        j.update(model=m, level=l, why=why)
+        lay = plan.get("layers", []); lay = [t for t in TIERS[TIERS.index(m) + 1:TIERS.index(by)]][::-1] if lay == "auto" else [t for t in lay if t in TIERS]
+        prev = None
+        for k, t in enumerate(lay):                                          # each tier writes for the next one down; the last for the job's own model
+            x = add({"id": f"{j['id']}.x{k + 1}", "kind": "explain", "needs": [prev] if prev else [], "part": j["part"], "model": t, "level": "L1", "for": j["id"], "writes_for": lay[k + 1] if k + 1 < len(lay) else m, "why": "layer"}); prev = x["id"]
+        if prev: j["needs"].append(prev)
+        j["layers"] = lay
+    ids = [j["id"] for j in jobs]; done = set()
+    while (ready := [j for j in jobs if j["id"] not in done and all(n in done for n in j["needs"])]): done |= {j["id"] for j in ready}
+    if len(done) < len(ids): raise ValueError("these jobs wait for each other in a circle: " + ", ".join(i for i in ids if i not in done))
+    return parts, jobs
+def level_of(kind, model, cap=None):
+    """the plateau level of this model for this kind, when the planner chose the model itself"""
+    c = cap or capability(); name = kind if kind in c["kinds"] else c.get("uses", {}).get(kind); return plateau(c["kinds"].get(name or "", {}).get("cells", {}).get(model, {})) or "L3"
+def drawn_plan(parts, jobs):
+    """a plan as a few lines of text: who waits for whom, who does it"""
+    return "\n".join(f"{' + '.join(j['needs']) or 'start'} -> {j['id']}: " + (f"{j['model'].capitalize()} {j.get('level', '')}" if j.get("model") else "code") + (f" (layers: {' > '.join(j['layers'])})" if j.get("layers") else "") for j in jobs if j["kind"] != "explain")
+
+class PlanRun(Run):
+    """runs a plan made on the fly: parallel where nothing depends, checkers per part, one final reviewer, a stronger model for a failed job"""
+    def __init__(self, app, plan, program):
+        parts, specs = expand(plan)
+        super().__init__(app, {"id": "plan", "name": plan.get("title") or "A plan", "steps": []}, plan, program, plan.get("title") or "")
+        self.parts, self.K = parts, kinds()["kinds"]; self.jobs = [self.pjob(s) for s in specs]; self.by = plan.get("by", "fable"); self.keep()
+    def pjob(self, s):
+        k = self.K.get(s["kind"], {}); t = k.get("title", s["kind"]); p = next((p for p in self.parts if p["n"] == s.get("part")), None)
+        title = f"{t}: {p['title']}" if p else f"{t}: {s['id'].split('.')[0]}" if s["kind"] == "transition" else t
+        if s["kind"] == "explain": title = f"Explains for {s['writes_for'].capitalize()}: {s['for']}"
+        return {"id": s["id"], "step": s["kind"], "kind": s["kind"], "title": title, "agent": None if s["kind"] == "layout" else s["kind"], "model": s.get("model"), "level": s.get("level"), "why": s.get("why", ""), "needs": s["needs"], "brief": s.get("brief", ""), "layers": s.get("layers", []),
+                "for": s.get("for"), "writes_for": s.get("writes_for"), "target": s.get("target"), "between": s.get("between"), "state": "wait", "round": 1, "now": "", "started": None, "ended": None, "worth": 0.0, "uses": 0, "steps": [], "report": "", "issues": [], "part": s.get("part"), "use": {"new": 0, "read": 0, "out": 0}}
+    def out(self):
+        o = super().out(); o.update(kind="plan", by=getattr(self, "by", None), parts=[{k: p[k] for k in ("n", "id", "a", "b", "branch", "title", "beats")} for p in self.parts]); return o
+    def ready(self, j): return all(next((x["state"] for x in self.jobs if x["id"] == n), "done") in ("done", "failed", "skipped") for n in j["needs"])
+    def _go(self):
+        started = set()
+        while self.state == "run":
+            if sum(j["worth"] for j in self.jobs) > ROOM: raise RuntimeError(f"it has cost more than ${ROOM:.0f} worth of tokens, so it was stopped")
+            if any(j["state"] == "failed" and j["kind"] == "layout" for j in self.jobs): raise RuntimeError(next(j["report"] for j in self.jobs if j["kind"] == "layout"))
+            for j in self.jobs:
+                if j["id"] in started or j["state"] != "wait" or not self.ready(j): continue
+                started.add(j["id"]); t = threading.Thread(target=self.one, args=(j, None), daemon=True); self.threads.append(t); t.start()
+            if all(j["state"] not in ("wait", "run") for j in self.jobs): break
+            time.sleep(0.4)
+        for t in list(self.threads): t.join(600 if self.state == "run" else 30)
+        if self.state == "run": self.state = "done" if any(j["state"] == "done" for j in self.jobs) else "failed"; self.finished = True
+    def one(self, j, s):
+        with self.room:
+            if self.state != "run": return
+            j.update(state="run", started=time.time(), now="Starts"); self.tell(True)
+            for k in (1, 2, 3):
+                try: self.pwork(j); j["state"] = "done"; break
+                except Exception as e:
+                    if self.state != "run" or j["id"] in getattr(self, "halted", ()): j["state"] = "stopped"; break
+                    print("crew job", j["id"], repr(e), flush=True); w = self.workers.pop(j["id"], None); w and w.close()
+                    if j["kind"] == "layout" or k == 3 or (k == 2 and not self.stronger(j)): j.update(state="failed", report=f"It did not work: {e}"); break
+                    if k == 2: j["level"] = level_of(j["kind"], j["model"])
+            j.update(now="", ended=time.time()); self.keep(); self.tell(True)
+            if j["kind"] in ("explain", "review", "check", "layout"): w = self.workers.pop(j["id"], None); w and w.close()
+    def ask(self, job, text, pics=()):
+        k = self.K.get(job["kind"], {}); w = self.workers.get(job["id"])
+        with self.guard:
+            if job["id"] in getattr(self, "halted", ()) or self.state != "run": raise RuntimeError("stopped")
+            if not w:
+                if job["kind"] == "explain":
+                    m = job["writes_for"]; prompt = card("explain").get("L1", "").replace("{target}", m.capitalize()).replace("{target_needs}", kinds().get("needs_of", {}).get(m, "")).replace("{most}", str({"haiku": 380, "sonnet": 260}.get(m, 160)))
+                else: prompt = fixed(job["kind"], job["model"], job["level"], self.brief_of(job))
+                job["fixed_chars"] = len(prompt)
+                w = self.workers[job["id"]] = Worker(f"Crew {self.id}: {job['title']}", {"model": job["model"], "effort": "low", "tools": k.get("tools", []) if job["kind"] not in ("check", "review") else [], "prompt": prompt}, (self.app.address, self.app.key), self.program(), self.heard(job))
+        before, use0 = w.worth, dict(w.use)
+        try: return w.ask(text, pics)
+        finally: job["worth"] = round(job["worth"] + w.worth - before, 4); job["use"] = dict(w.use); diary.note("crew job", video=self.video, run=self.id, job=job["id"], model=job["model"], worth=round(w.worth - before, 4), tokens=w.use); self.tell(True)
+    # ---------- what a job is given ----------
+    def part_of(self, j): return next((p for p in self.parts if p["n"] == j.get("part")), None)
+    def brief_of(self, j):
+        if j["kind"] == "explain": j = next(x for x in self.jobs if x["id"] == j["for"])
+        return j.get("brief") or ""
+    def wider(self, j):
+        """what the explainers above this job wrote, the last (the most detailed) one"""
+        L = [x for x in self.jobs if x["kind"] == "explain" and x["for"] == (j["for"] if j["kind"] == "explain" else j["id"]) and x["state"] == "done" and x["report"]]
+        if j["kind"] == "explain": L = [x for x in L if x["id"] < j["id"]]
+        return L[-1] if L else None
+    def resources(self):
+        r = self.show.dr.p["resources"]; m = self.show.dr.proj.m; out = {}
+        for n, v in r.items(): out.setdefault(v["type"], []).append(f"{n} ({m.get(n, {}).get('width', '?')}x{m.get(n, {}).get('height', '?')}" + (f", {m[n]['length']:.1f} s" if m.get(n, {}).get("length") and v["type"] in ("footage", "sound", "music") else "") + ")")
+        return "RESOURCES\n" + "\n".join(f"{t}: {', '.join(L)}" for t, L in out.items())
+    def beats(self, p): return "\n".join(f"marker({p['id']}_{k}) at {t:.2f} s: \"{w}\"" for k, (t, w) in enumerate(p["beats"]))
+    def context(self, j):
+        p = self.part_of(j); plan = self.given; dr = self.show.dr; out = [f"THE VIDEO: \"{plan.get('title', '')}\", {dr.W}x{dr.H}, {self.plan()['total']:.1f} s long."]
+        if plan.get("notes"): out.append("EDITING NOTES FOR THE WHOLE VIDEO\n" + str(plan["notes"]))
+        if p: out.append(f"YOUR PART \"{p['title']}\" ({p['branch']}): {p['a']:.2f} to {p['b']:.2f} s" + (f". Your placeholder: {p['todo']}" if self.K.get(j["kind"], {}).get("builds") or j["kind"] == "explain" and self.K.get(next(x for x in self.jobs if x['id'] == j['for'])["kind"], {}).get("builds") else "") + "\nTHE BEATS (what is said or shown, from when)\n" + self.beats(p))
+        if j.get("between") or (j["kind"] == "explain" and next(x for x in self.jobs if x["id"] == j["for"]).get("between")):
+            x, y = [self.parts[n - 1] for n in (j.get("between") or next(x for x in self.jobs if x["id"] == j["for"])["between"])]; L = self.shots(); a = [i for i in L if i["a"] < x["b"] - 1e-3][-1:]; b = [i for i in L if i["a"] >= y["a"] - 1e-3][:1]
+            out.append(f"THE CUT: from part {x['id']} to part {y['id']} at {y['a']:.2f} s. The two shots: " + ", ".join(f"{i['id']} ({i['a']:.2f}-{i['b']:.2f} s)" for i in a + b) + f"\nBeats around it:\n{self.beats(x).splitlines()[-1]}\n{self.beats(y).splitlines()[0]}")
+        if j["kind"] == "sound": out.append("ALL BEATS\n" + "\n".join(self.beats(p) for p in self.parts))
+        out.append(self.resources())
+        if p and j["kind"] != "explain": a, b = p["a"], p["b"]; out.append("THE SHOTS THERE NOW\n" + "\n".join(f"{i['a']:.2f}-{i['b']:.2f} {i['id']} ({i['kind']})" for i in self.shots() if i["b"] > a + 1e-3 and i["a"] < b - 1e-3))
+        elif j["kind"] == "sound": out.append("THE SHOTS\n" + "\n".join(f"{i['a']:.2f}-{i['b']:.2f} {i['id']} ({i['kind']})" for i in self.shots()))
+        return out
+    def frames(self, a, b, n):
+        """pictures of the video between a and b, side by side, each with its second -> [JPEG]"""
+        s = self.show; dr = s.dr; T = [round(a + (b - a) * (k + 0.5) / n, 2) for k in range(n)]; w = 180; h = round(w * dr.H / dr.W); cols = min(8, n)
+        sheet = Image.new("RGB", (cols * w, -(-n // cols) * (h + 22)), (20, 20, 20)); d = ImageDraw.Draw(sheet)
+        from media import font
+        with s.drawing:
+            dr.media.fetch(dr.needs(T))
+            for k, t in enumerate(T): im = dr.frame(t).convert("RGB").resize((w, h), Image.LANCZOS); x, y = k % cols * w, k // cols * (h + 22); sheet.paste(im, (x, y + 22)); d.text((x + 4, y + 2), f"{t:.1f} s", font=font("Arial Bold", 15), fill=(255, 220, 60))
+        f = io.BytesIO(); sheet.save(f, "JPEG", quality=82); return [f.getvalue()]
+    def keep_text(self, j, text):
+        """each layer's instructions stay readable afterwards: <run>/<job>.md"""
+        d = os.path.join(self.dir, self.id); os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, re.sub(r"[^\w.>-]", "_", j["id"]).replace(">", "-") + ".md"), "w", encoding="utf-8") as h: h.write(f"# {j['title']} ({j['model']})\n\n{text}\n")
+    # ---------- a job ----------
+    def pwork(self, j):
+        kind = j["kind"]
+        if kind == "layout": j["report"], j["issues"] = self.code_layout(j); return
+        self.fresh()
+        if kind == "explain":
+            target = next(x for x in self.jobs if x["id"] == j["for"]); prev = self.wider(j)
+            text = "\n\n".join(self.context(j) + [f"FIXED INSTRUCTIONS THE {j['writes_for'].upper()} WORKER ALREADY HAS (never repeat them)\n" + fixed(target["kind"], target["model"], target["level"], target.get("brief")),
+                                                 f"THE BRIEF FROM THE PLANNER\n{target.get('brief') or '(none: follow the beats)'}"] + ([f"WHAT {prev['model'].upper()} ADDED FOR YOU\n{prev['report']}"] if prev else []) +
+                              [f"YOUR JOB: write the instructions for the {j['writes_for'].capitalize()} {'worker' if j['writes_for'] == target['model'] else 'explainer below you'} of the job \"{target['title']}\"."])
+            j["report"] = self.ask(j, text).strip(); self.keep_text(j, j["report"]); return
+        if kind == "check":
+            p = self.part_of(j); target = next(x for x in self.jobs if x["id"] == j["target"]); pics = self.frames(p["a"], p["b"], max(6, min(12, round((p["b"] - p["a"]) / 0.6))))
+            text = "\n\n".join([f"THE PART {p['id']} ({p['a']:.2f} to {p['b']:.2f} s)\nTHE BEATS\n" + self.beats(p), f"THE BRIEF\n{target.get('brief') or '(none)'}", "YOUR JOB: check this part."])
+            d, found = self.issues(j, self.ask(j, text, pics)); j["issues"] = [{"at": x.get("at"), "text": f"{x['problem']} -> {x.get('fix', '')}", "fixed": False} for x in found]; j["report"] = "Nothing wrong." if not found else f"{len(found)} things to correct"
+            if found and target["state"] == "done":
+                j["now"] = "Waits for the corrections"; self.room.release()      # its place is free while the builder corrects
+                try: self.send_back({target["id"]: found})
+                finally: self.room.acquire()
+                [x.update(fixed=True) for x in j["issues"]]
+            return
+        if kind == "review":
+            total = self.plan()["total"]; pics = self.frames(0, total, max(8, min(32, round(total / 0.9))))
+            left = [p["todo"] for p in self.parts if any(i["id"] == p["todo"] for i in self.shots())]
+            text = "\n\n".join([f"THE VIDEO \"{self.given.get('title', '')}\", {total:.1f} s"] + ([f"EDITING NOTES\n{self.given['notes']}"] if self.given.get("notes") else []) + ["THE PARTS AND THEIR BEATS\n" + "\n".join(f"{p['id']} ({p['branch']}, {p['a']:.1f}-{p['b']:.1f} s)\n{self.beats(p)}" for p in self.parts),
+                                 "WHAT THE MACHINE FOUND\n" + (f"placeholders still there: {', '.join(left)}" if left else "nothing wrong"), "YOUR JOB: review the whole video."])
+            for k in range(1 + int(self.given.get("review_rounds", 1))):
+                d, found = self.issues(j, self.ask(j, text, pics) if k == 0 else self.ask(j, "These were corrected. Here are the same moments now. Same form of answer; only what is still clearly wrong.", self.frames(0, total, max(8, min(32, round(total / 0.9))))))
+                j["issues"] = [{"at": x.get("at"), "text": f"{x['problem']} -> {x.get('fix', '')}", "fixed": False} for x in found]; j["report"] = d.get("feedback") or ("Nothing wrong." if not found else f"{len(found)} things to correct"); self.report = j["report"] + ("\n" + "\n".join(f"- {x.get('at')} s: {x['problem']}" for x in found) if found else "")
+                if not found or d.get("verdict") == "ready" or k == int(self.given.get("review_rounds", 1)): break
+                by = {}
+                for x in found:
+                    t = num(x.get("at"), 0.0); p = next((p for p in self.parts if p["a"] - 1e-3 <= t < p["b"]), self.parts[-1]); L = [y for y in self.jobs if y["part"] == p["n"] and self.K.get(y["kind"], {}).get("tools") and y["state"] == "done"]
+                    if L: by.setdefault(L[-1]["id"], []).append(x)
+                if not by: break                                                 # nobody can correct it: no second look
+                self.room.release()
+                try: self.send_back(by)
+                finally: self.room.acquire()
+                [x.update(fixed=True) for x in j["issues"]]
+            return
+        text = "\n\n".join(self.context(j) + [f"THE BRIEF FROM THE PLANNER\n{j.get('brief') or '(none: follow the beats)'}"] + ([f"DETAILED INSTRUCTIONS (from {w['model'].capitalize()})\n{w['report']}"] if (w := self.wider(j)) else []) + [f"YOUR JOB: {self.K.get(kind, {}).get('title', kind)}" + (f" of the part {self.part_of(j)['id']}." if self.part_of(j) else ".")])
+        j["report"] = self.ask(j, text); self.fresh(); p = self.part_of(j)
+        if p and self.K.get(kind, {}).get("builds") and any(i["id"] == p["todo"] for i in self.shots()):
+            mine = [c["id"] for c in self.show.dr.it[p["todo"]].get("parts", []) if c["id"] != f"{p['todo']}_text"]
+            if not mine: raise RuntimeError(f"the placeholder {p['todo']} is still there: the part was not built")
+            ok, a = self.edit([{"do": "remove", "items": f"{p['todo']}_text", "then": "stop"}], "Crew: tidy up")      # it built on the placeholder itself: only its words go
+            if not ok: raise RuntimeError(f"the placeholder {p['todo']} is still there: {a[:200]}")
+    def send_back(self, by):
+        """mistakes go back to the jobs that made them, each in parallel; a closed worker is opened again with its part"""
+        T = []
+        for jid, L in by.items():
+            t = next(x for x in self.jobs if x["id"] == jid)
+            def do(t=t, L=L):
+                with self.room:
+                    t.update(state="run", round=t["round"] + 1, now="Corrects", ended=None); t["issues"] = [{"at": x.get("at"), "text": f"{x['problem']} -> {x.get('fix', '')}", "fixed": False} for x in L]; self.tell(True)
+                    head = "" if t["id"] in self.workers else "\n\n".join(self.context(t)) + "\n\n"
+                    try: r = self.ask(t, head + "Your work was looked at. Correct exactly these, in one `edit`, then look at only these. Leave the rest alone.\n" + "\n".join(f"- at {x.get('at')} s: {x['problem']} What to do: {x.get('fix', 'your choice')}" for x in L)); t["report"] = (t["report"] + "\nAfter the check: " + r).strip(); [x.update(fixed=True) for x in t["issues"]]; t["state"] = "done"
+                    except RuntimeError as e: t["state"] = "done"; t["report"] += f"\nThe correction did not work: {e}"
+                    t.update(now="", ended=time.time()); self.tell(True)
+            T.append(threading.Thread(target=do, daemon=True)); self.threads.append(T[-1]); T[-1].start()
+        for x in T: x.join()
+        self.fresh()
+    # ---------- the layout: code, no model ----------
+    def code_layout(self, j):
+        g = self.given; have = {t["id"]: t["items"] for t in self.show.dr.p["tracks"]}
+        if any(not i["id"].startswith("todo_") for i in have.get("picture", [])): raise RuntimeError("this video has pictures already: a plan builds into a new, empty video (tool videos, new)")
+        calls = [{"do": "style", "name": "headline", "font": "Arial Bold", "size": 104, "color": [255, 255, 255], "shadow": True},
+                 {"do": "style", "name": "body", "font": "Arial", "size": 64, "color": [235, 235, 240], "shadow": True},
+                 {"do": "style", "name": "label", "font": "Arial Bold", "size": 52, "color": [255, 255, 255], "label_box": {"color": [16, 18, 26], "opacity": 0.9, "corners": 18}},
+                 {"do": "style", "name": "caption", "font": "Arial", "size": 44, "color": [220, 220, 228]}]
+        files = g.get("media") or []; files = sorted(glob.glob(os.path.join(glob.escape(files), "*"))) if isinstance(files, str) else files; there = self.show.dr.p["resources"]; kind = {".mp4": "footage", ".mov": "footage", ".mkv": "footage", ".png": "image", ".jpg": "image", ".jpeg": "image", ".wav": "sound", ".mp3": "sound"}
+        for f in files:
+            i = re.sub(r"[^a-z0-9_]+", "_", os.path.splitext(os.path.basename(f))[0].lower()).strip("_"); t = kind.get(os.path.splitext(f)[1].lower())
+            if t and i and i not in there: calls.append({"do": "bring_in", "id": i if i[0].isalpha() else "m_" + i, "file": f.replace("\\", "/"), "type": "music" if t == "sound" and "music" in i else t})
+        for p in self.parts:
+            calls += [{"do": "mark", "name": f"{p['id']}_{k}", "at": t} for k, (t, _) in enumerate(p["beats"])]
+            if not any(i["id"] == p["todo"] for i in have.get("picture", [])): calls.append({"do": "add", "to": "picture", "kind": "scene", "id": p["todo"], "start": 0 if p["n"] == 1 else p["a"], "background": {"glow": [30, 34, 44], "strength": 0.3}, "parts": [{"id": f"{p['todo']}_text", "kind": "text", "style": "caption", "text": f"{p['id']}: to be built", "place": {"x": 540, "y": 960}}]})
+        calls.append({"do": "end", "at": max(p["b"] for p in self.parts)}); ok, a = self.edit(calls, "Crew: Lay it out")
+        if not ok: raise RuntimeError(a[:600])
+        self.fresh(); return f"{len(self.parts)} parts, {sum(len(p['beats']) for p in self.parts)} beats as markers, {len(files)} media files, {self.plan()['total']:.1f} s", []
+
+TYPICAL = {"check": 0.001, "review": 0.10, "explain": {"haiku": 0.01, "sonnet": 0.025, "opus": 0.08, "fable": 0.16}}       # measured on the two test videos (cache/gentest), dollars a job
+def likely(jobs):
+    """what a plan should cost, from the capability table and the typical cost of checks, explainers and the review"""
+    cap = capability(); t = 0.0
+    for j in jobs:
+        if j["kind"] in ("check", "review"): t += TYPICAL[j["kind"]]
+        elif j["kind"] == "explain": t += TYPICAL["explain"].get(j["model"], 0.1)
+        elif j.get("model"):
+            name = j["kind"] if j["kind"] in cap["kinds"] else cap.get("uses", {}).get(j["kind"]); c = cap["kinds"].get(name or "", {}).get("cells", {}).get(j["model"], {}).get(j.get("level"))
+            t += (c[1] if c else 0.05) * 3                                     # the experiment's jobs were one effect; a part of a video is about three
+    return t
+def kinds_text():
+    """the branches and who does each kind of job, for the main Claude"""
+    K = kinds(); cap = capability(); out = ["BRANCHES (a part of the video gets one):"]
+    out += [f"- {b}: {v['about']}" + (f"; jobs: {' -> '.join(j['kind'] for j in v['jobs'])}" if v.get("jobs") else f"; flow {v.get('flow')}") for b, v in K["branches"].items()]
+    out.append("Between two parts with footage a transition job is added; it needs both neighbours. Per part a Haiku checker; one Opus final review; sound (if asked) needs all pictures.")
+    out.append("WHO (cheapest model at its plateau, from crew/capability.json):")
+    for k in K["kinds"]:
+        if K["kinds"][k].get("tools"): m, l, why = who(k, cap); out.append(f"- {k}: {m} {l} ({why})")
+    return "\n".join(out)
