@@ -491,3 +491,28 @@ the APP, not a script an agent writes. Until now every new kind of video needed 
 - **Spend:** $8.60 of the $15 cap (creating $5.96, runs $0.41, 6 pairs $2.14, one note $0.14).
 - **Not verified:** one run per cell; no human has judged any pair; nothing listened to; the reader crew path for NEW finished videos
   (`--video <file>`) was wired but not run (only the style already read was reused); `skills.give` and stop/resume were tried only by code.
+
+## 17. Sound: voices, music, effects, resources, credits (2026-12-18/19, night)
+Rule: nothing heard is made by Claude or by code. Voices come only from the voice service (Google's stock voices), music and effects
+only from real files (given or fetched). Cutting, fading, volume, speed, ducking and mixing are editing.
+- **Built**: `engine/credits.py` (1000 credits = $1, a rate per model/service), `engine/resources.py` (per skill
+  `skills/<name> resources/` and per video `<video>/resources/`, index, allowance: storage MB, source option, credits per video,
+  checked before every download and paid call, ledger, plain questions into the waiting list), `engine/finder.py` + agent
+  `crew/agents/finder.md` (Openverse, Wikimedia Commons, Internet Archive; YouTube by yt-dlp only when the option is "free to
+  download"; real type checked by content; cut, measured, pictures described by a model, sounds marked "not listened to"),
+  `engine/voice.py` (service interface, Google, hash cache, plain states daily_limit/no_network/no_key/refused/over, word times),
+  the voice writer in general form (`voice_writer.md`, `voice_checker.md`; the word check is code), `duck` in the language,
+  `engine/skill_sound.py` + steps in `tools/skill_run.py`, the sound check in `engine/sound.py`, `reader.hearing` and
+  `reader.sound_findings`, tools `fetch` and `voice` (engine/tools.py). Free checks: `tools/test_sound.py` (56).
+- **A** (text explainer, narrator Charon, a CC BY 4.0 music bed from Wikimedia Commons, 24.8 MB): -14.1 LUFS, peak -0.94 dB,
+  0 clipped, voice 25.1 dB over the music while speaking, 42 of 44 words heard back (YAWN: and 5 not), 138.7 words a minute.
+  The 12 beats moved to their words (e.g. SPREAD 1.2 -> 1.06 s, "Did you yawn yet?" 21.5 -> 18.71 s).
+- **B** (POV meme, "trust me"): 11 chat lines by Puck, Fenrir and Leda; 3 hits and 5 reaction clips fetched from YouTube (4.2 MB):
+  -14.1 LUFS, peak -1.0 dB, 0 clipped, 19 of 22 words heard back, 9 of 17 effects within 4 hundredths of the nearest cut (10 after
+  one repair round). The voices were made once in the first try and not paid again.
+- **C/D**: refused for storage, for the source option (twice: "only what I give"; a clip needs "free to download"), and over the
+  credits per video; the daily limit and no network by a stand-in: 6 ledger lines, 4 questions. All in: about 19 credits of
+  models and voices, 804 voice characters, 29 MB downloaded.
+- **Found**: `cache/gentest/make_material.py` makes `whoosh.wav` from pink noise (anoisesrc): sound made by code; not extended.
+  Openverse allows 10 searches a day without an account (used up on the first evening). The first B try showed two faults the
+  check caught (all voices refused for overlapping, then hits measured at their start instead of their peak); both fixed.
