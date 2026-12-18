@@ -216,6 +216,13 @@ with contextlib.redirect_stdout(out_buf), contextlib.redirect_stderr(out_buf):
     g = V.Google(key_path=kf); g.URL = f"http://127.0.0.1:{dport}/voice"; g.TIMEOUT = 1.0
     try: g.make("x", "Kore", "")
     except V.VoiceStopped as x: t("key: no network -> no_network", x.state == "no_network", str(x)); texts += [str(x), "".join(traceback.format_exception(x))]
+open(kf, "w").write("AQ.Ab8RN6" + MARK + "\n"); MODE["v"] = "limit"
+try: gsvc().make("x", "Kore", "")
+except V.VoiceStopped: pass
+t("a key of another shape (with a dot) is sent whole", (SENT["hdr"].get("x-goog-api-key") or SENT["hdr"].get("X-Goog-Api-Key")) == "AQ.Ab8RN6" + MARK)
+open(kf, "w").write(MARK); MODE["v"] = "limit"
+try: gsvc().make("x", "Kore", "")
+except V.VoiceStopped: pass
 t("the key went only to the service, in its header", SENT["hdr"].get("x-goog-api-key") == MARK or SENT["hdr"].get("X-Goog-Api-Key") == MARK, list(SENT["hdr"]))
 leak = [x for x in texts + [out_buf.getvalue()] if MARK in x or "AIzaSyA0123456789" in x]
 t("the key is in no error, trace or printout", not leak, [x[:300] for x in leak[:2]])

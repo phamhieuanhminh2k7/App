@@ -64,13 +64,14 @@ class Google(Service):
     def model(self): return self._model
     def voices(self): return [{"name": k, "about": v} for k, v in self.VOICES.items()]
     def _key(self):
-        """the key, read at the moment of the call and never kept: one word of letters, digits, - and _ (anything else in the file is refused,
-        so a stray line can never make the request library print it)"""
+        """the key, read at the moment of the call and never kept: one word of plain visible characters (a stray line or character in the
+        file is never sent, so the request library can never refuse the header and print it)"""
         p = self._key_path or key_file()
         try:
             with open(p, encoding="utf-8-sig") as f: raw = f.read(4096)
         except (OSError, ValueError): raise VoiceStopped("no_key", "the key file cannot be opened") from None
-        words = [w for w in raw.split() if re.fullmatch(r"[A-Za-z0-9_\-]{20,200}", w)]; raw = None
+        toks = [w for w in raw.split() if re.fullmatch(r"[\x21-\x7e]{20,400}", w)]; raw = None        # plain visible characters only: nothing a header could choke on
+        words = [w for w in toks if KEYLIKE.fullmatch(w)] + toks                                   # the file is the key alone; else a Google-shaped word first
         if not words: raise VoiceStopped("no_key", "the key file holds no key (one line: the key alone)")
         return words[0]
     def make(self, text, voice, style):
