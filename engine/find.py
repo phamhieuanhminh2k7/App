@@ -179,7 +179,7 @@ def frame(f, t):
     return Image.open(io.BytesIO(r.stdout)).convert("RGB")
 def frames(f, a, b, every=0.5):
     """the video from a to b, one frame each `every` seconds -> [(second, Image)] in one ffmpeg run"""
-    d = tempfile.mkdtemp(prefix="find_")
+    import safe; d = safe.tmpdir("find_")
     try:
         subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", f, "-vf", f"fps=1/{every}", os.path.join(d, "%04d.png")], check=True)
         return [(round(a + k * every, 2), Image.open(p).convert("RGB")) for k, p in enumerate(sorted(glob.glob(os.path.join(d, "*.png"))))]
@@ -187,16 +187,22 @@ def frames(f, a, b, every=0.5):
 def at(f, t=0.0):
     """the numbered candidates of one frame (kept in cache/find/)"""
     os.makedirs(CACHE, exist_ok=True); c = os.path.join(CACHE, _key(f, round(t, 2)) + ".json")
-    if os.path.exists(c): return json.load(open(c, encoding="utf-8"))
+    import safe; t = max(0.0, t)
+    if os.path.exists(c):
+        d = safe.read_json(c)                                                 # a broken entry (killed mid-write) is read again from the video
+        if isinstance(d, dict) and "cands" in d: return d
     im = frame(f, t); B = blocks(im); d = {"file": f, "t": round(t, 2), "size": list(im.size), "cands": B}
-    json.dump(d, open(c, "w", encoding="utf-8"), ensure_ascii=False); return d
+    safe.write_json(c, d, indent=None); return d
 def stretch(f, a, b, every=0.5):
     """every frame of a stretch read (kept in cache/find/): [{"t", "size", "cands"}]"""
     os.makedirs(CACHE, exist_ok=True); c = os.path.join(CACHE, _key(f, round(a, 2), round(b, 2), every) + ".json")
-    if os.path.exists(c): return json.load(open(c, encoding="utf-8"))
+    import safe; a = max(0.0, a)
+    if os.path.exists(c):
+        o = safe.read_json(c)
+        if isinstance(o, list): return o
     out = [{"t": t, "size": list(im.size), "cands": blocks(im)} for t, im in frames(f, a, b, every)]
-    json.dump(out, open(c, "w", encoding="utf-8"), ensure_ascii=False)
-    for t_ in out: json.dump({"file": f, **t_}, open(os.path.join(CACHE, _key(f, round(t_["t"], 2)) + ".json"), "w", encoding="utf-8"), ensure_ascii=False)
+    safe.write_json(c, out, indent=None)
+    for t_ in out: safe.write_json(os.path.join(CACHE, _key(f, round(t_["t"], 2)) + ".json"), {"file": f, **t_}, indent=None)
     return out
 def texts(f, a, b, every=0.5):
     """over a stretch: each text block with the second it first appears, the last second it is seen and its box then -> [{"text", "first", "last", "box", "tight"}]"""

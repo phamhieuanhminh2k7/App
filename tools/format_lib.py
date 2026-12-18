@@ -36,13 +36,20 @@ def book(what, worth, **more):
     with open(SPEND, "a", encoding="utf-8") as h: h.write(json.dumps({"at": time.strftime("%H:%M:%S"), "what": what, "worth": round(worth, 4), **more}, ensure_ascii=False) + "\n")
 def ask(what, model, prompt, text, pics=(), tools=(), effort="low"):
     """one agent, one question (it may use the app's tools on the open video) -> (answer, dollars). Every dollar is booked"""
-    import crew, chat
-    c = cfg(); w = crew.Worker(what, {"model": model, "effort": effort, "tools": list(tools), "prompt": prompt}, (c["address"], c["key"]), chat.program(), lambda o: None)
+    import crew, chat, safe, skills
+    skills._guard(); ev = {}                                                   # a skill's job stops before a call its plan did not show (engine/skills.py BUDGET)
+    def heard(o):
+        if o.get("type") == "rate_limit_event" and (o.get("rate_limit_info") or {}).get("status") == "rejected": ev["at"] = o["rate_limit_info"].get("resetsAt") or None; ev["hit"] = True
+    c = cfg(); w = crew.Worker(what, {"model": model, "effort": effort, "tools": list(tools), "prompt": prompt}, (c["address"], c["key"]), chat.program(), heard)
     try:
         try: a = w.ask(text, pics)
-        except RuntimeError as e: a = f"(failed: {e})"
+        except RuntimeError as e:
+            if ev.get("hit") or safe.LIMIT.search(str(e)): raise safe.limit_in(str(e), ev.get("at"))      # the usage limit: the caller waits and goes on, never a "failed" verdict
+            a = f"(failed: {e})"
         return a, w.worth
-    finally: w.close(); book(what, w.worth, model=model)
+    finally:
+        w.close(); book(what, w.worth, model=model); skills.BUDGET["spent"] += w.worth or 0.0
+        if w.worth and what.startswith("pair "): skills.measured_cost("judge_pair", model, w.worth)
 def json_in(a):
     m = re.search(r"\{.*\}", a, re.S)
     if not m: raise ValueError("no JSON in the answer: " + a[:300])

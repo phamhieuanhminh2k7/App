@@ -13,13 +13,9 @@ from PIL import Image, ImageDraw, ImageFont
 LOCK = os.path.join(APP, "cache", "heavy.lock")
 
 def heavy(fn, *a):
-    """one heavy job at a time on this PC: waits while another's lock is younger than 20 minutes"""
-    while os.path.exists(LOCK) and time.time() - os.path.getmtime(LOCK) < 1200: time.sleep(5)
-    open(LOCK, "w").write(f"format_pair {os.getpid()}")
-    try: return fn(*a)
-    finally:
-        try: os.remove(LOCK)
-        except OSError: pass
+    """one heavy job at a time on this PC: waits while another's lock is younger than 20 minutes; removes only its own (engine/safe.py)"""
+    import safe
+    with safe.heavy("format_pair"): return fn(*a)
 def render(project_dir, out):
     def go():
         r = subprocess.run([sys.executable, os.path.join(APP, "engine", "render.py"), os.path.join(project_dir, "project.json"), "--out", out], capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -29,7 +25,8 @@ def render(project_dir, out):
 def length(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout.strip() or 0)
 def frames(f, fps=2.0, w=180, a=0.0, b=None):
     """the video at fps frames a second, each w px wide -> [(second, Image)]"""
-    d = tempfile.mkdtemp(prefix="pair_"); b = b or length(f)
+    import safe
+    d = safe.tmpdir("pair_"); b = b or length(f)
     try:
         subprocess.run(["ffmpeg", "-v", "error", "-ss", str(a), "-to", str(b), "-i", f, "-vf", f"fps={fps},scale={w}:-2", os.path.join(d, "%04d.jpg")], check=True)
         return [(round(a + (k + 0.5) / fps, 2), Image.open(p).copy()) for k, p in enumerate(sorted(glob.glob(os.path.join(d, "*.jpg"))))]
@@ -69,7 +66,8 @@ def one(model, about, A, B, fps, what, inp=""):
     pics = A["sheets"] + B["sheets"]
     a, w = ask(what, model, "You judge video edits strictly and fairly.", ASK.format(about=about, inp=("THE MOMENT (what the material holds, and the joke)\n" + inp) if inp else "", na=len(A["sheets"]), nb=len(B["sheets"]), X="X", Y="Y", fps=fps), pics)
     try: d = parse(a)
-    except ValueError: d = {"faults": {}, "better": "tie", "sure": 0, "why": "unreadable answer: " + a[:150]}
+    except ValueError: d = {"faults": {}, "better": "failed", "sure": 0, "why": "unreadable answer: " + a[:150]}     # never a tie: a judge that could not answer proves nothing
+    if a.startswith("(failed"): d = {"faults": {}, "better": "failed", "sure": 0, "why": a[:200]}
     return d, w
 def judge(fa, fb, labels=("A", "B"), fmt=None, judges=("sonnet", "opus"), fps=2.0, w=180, about="", rid=None, keep=True, inp="", crew=None):
     """blind pair: each judge sees both orders. -> record (judge/<id>.json of the format, or cache/formats-test/judge/)"""
@@ -81,15 +79,15 @@ def judge(fa, fb, labels=("A", "B"), fmt=None, judges=("sonnet", "opus"), fps=2.
             A, B = (V[0], V[1]) if order == "ab" else (V[1], V[0])
             A["sheets"], B["sheets"] = sheets(A["F"], "X"), sheets(B["F"], "Y")
             d, cost = one(m, about, A, B, fps, f"pair {out['id']} {m} {order}", inp)
-            win = {"X": "a" if order == "ab" else "b", "Y": "b" if order == "ab" else "a"}.get(d.get("better"), "tie")
+            win = "failed" if d.get("better") == "failed" else {"X": "a" if order == "ab" else "b", "Y": "b" if order == "ab" else "a"}.get(d.get("better"), "tie")
             F = d.get("faults") or {}; faults = {("a" if (k == "X") == (order == "ab") else "b"): F.get(k, []) for k in ("X", "Y")}
             BM = d.get("beats_missing") or {}; missing = {("a" if (k == "X") == (order == "ab") else "b"): BM.get(k, []) for k in ("X", "Y")}
             out["judges"].append({"who": m, "order": order, "winner": win, "sure": d.get("sure"), "faults": faults, "missing": missing, "why": d.get("why", ""), "worth": round(cost, 4)})
     per = {}
     for m in judges:
-        W = [j["winner"] for j in out["judges"] if j["who"] == m]; per[m] = W[0] if len(set(W)) == 1 else "split"
+        W = [j["winner"] for j in out["judges"] if j["who"] == m]; per[m] = "failed" if "failed" in W else W[0] if len(set(W)) == 1 else "split"
     out["per_judge"] = per; vals = set(per.values())
-    out["verdict"] = vals.pop() if len(vals) == 1 else "split"; out["agree"] = len(set(per.values())) == 1 and "split" not in per.values()
+    out["verdict"] = "failed" if "failed" in vals else vals.pop() if len(vals) == 1 else "split"; out["agree"] = len(set(per.values())) == 1 and not ({"split", "failed"} & set(per.values()))
     out["worth"] = round(sum(j["worth"] for j in out["judges"]), 4)
     out["faults"] = {s: sorted({(round(float(f.get("at", 0) or 0)), f.get("what", "")) for j in out["judges"] for f in j["faults"].get(s, []) if isinstance(f, dict)}) for s in ("a", "b")}
     out["crew"] = crew; out["to_human"], out["why"] = hand_over(out, crew)
@@ -100,6 +98,7 @@ def judge(fa, fb, labels=("A", "B"), fmt=None, judges=("sonnet", "opus"), fps=2.
 def hand_over(r, crew=None):
     """the measured rule (skill video-judge, NUMBERS.md). crew: the label of the workflow's video when the other is the flagship's.
     Settled by agents only when every judge says the same in both orders; Sonnet alone misses a missing story beat (Opus catches it)"""
+    if r["verdict"] == "failed": return True, "a judge could not answer (failed or unreadable): nothing is settled, the pair goes to you"
     if r["verdict"] == "split" or not r["agree"]: return True, "the judges do not agree (or one changes its mind when the order changes)"
     if r["verdict"] == "tie": return (False, "the judges cannot tell them apart: the crew holds") if crew else (True, "the judges call it a tie: a matter of taste")
     win = r[r["verdict"]]["label"]

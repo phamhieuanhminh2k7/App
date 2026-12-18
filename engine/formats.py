@@ -11,7 +11,8 @@
 #   replay/<job>.json the replay tests: each candidate's price and score against the accepted video
 # The workflow runs on the crew runner as it is (engine/crew.py, a plan): code here only writes the plan and the exact calls.
 import os, re, json, time, glob, shutil, random
-HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); FORMATS = os.path.join(APP, "formats")
+HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); FORMATS = os.environ.get("FORMATS_HOME") or os.path.join(APP, "formats")
+import safe
 NOISE = 0.6                                                                  # a difference in score smaller than this is not trusted (one run per cell)
 
 # ---------- files ----------
@@ -21,11 +22,10 @@ def read(fmt, name, empty=None):
     if not os.path.exists(f): return empty
     with open(f, encoding="utf-8") as h: return json.load(h) if f.endswith(".json") else h.read()
 def write(fmt, name, data):
-    f = home(fmt, name); os.makedirs(os.path.dirname(f), exist_ok=True); new = f + ".new"
-    with open(new, "w", encoding="utf-8") as h:
-        if f.endswith(".json"): json.dump(data, h, ensure_ascii=False, indent=1)
-        else: h.write(data)
-    os.replace(new, f); return f
+    """whole or not at all (engine/safe.py): written beside under a unique name, then put in place; a full disk says so and leaves no half file"""
+    f = home(fmt, name)
+    return safe.write_json(f, data) if f.endswith(".json") else safe.write_text(f, data)
+def _qlock(fmt): return safe.Lock(home(fmt, ".queue.lock"), f"queue of {fmt}")
 def create(fmt, channel, about):
     if not re.fullmatch(r"[a-z0-9_]+", fmt): raise ValueError("a format's name is lower case letters, digits and _")
     if not read(fmt, "format.json"): write(fmt, "format.json", {"name": fmt, "channel": channel, "about": about, "created": time.strftime("%Y-%m-%d"), "examples": [], "workflow": None})
@@ -599,6 +599,8 @@ def waiting():
 def ask(fmt, kind, question, videos, moments=(), why="", choices=None, ref=None, **extra):
     """adds one item for the owner. kind: compare | tryout | taste | watch. videos: [{label, path}]"""
     if kind not in ("compare", "tryout", "taste", "watch"): raise ValueError("kind is compare, tryout, taste or watch")
+    with _qlock(fmt): return _ask(fmt, kind, question, videos, moments, why, choices, ref, **extra)
+def _ask(fmt, kind, question, videos, moments=(), why="", choices=None, ref=None, **extra):
     Q = read(fmt, "queue.json", {"items": []}); n = 1 + max([int(re.sub(r"\D", "", q["id"]) or 0) for q in Q["items"]] or [0])
     labels = [v["label"] for v in videos]
     it = {"id": f"q{n}", "kind": kind, "question": question, "videos": [{"label": v["label"], "path": str(v["path"]).replace("\\", "/")} for v in videos],
@@ -627,6 +629,8 @@ def _set_finding(fmt, finding, sure):
     return hit
 def answer(fmt, qid, choice, note="", scope=None, again=False):
     """records the owner's answer and does what follows from it (see formats/README.md). Returns {item, did}"""
+    with _qlock(fmt): return _answer(fmt, qid, choice, note, scope, again)
+def _answer(fmt, qid, choice, note="", scope=None, again=False):
     Q = read(fmt, "queue.json", {"items": []}); it = next((q for q in Q["items"] if q["id"] == qid), None)
     if it is None: raise KeyError(f"no item {qid} in {fmt}")
     if it.get("answer") and not again: return {"item": it, "did": "already answered"}
