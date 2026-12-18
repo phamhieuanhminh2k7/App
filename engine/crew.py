@@ -146,7 +146,10 @@ class Worker:
 # ---------- what an agent can be given ----------
 def num(x, other):
     """a second a checker named, however it wrote it"""
-    try: return float(re.sub(r"[^\d.]", "", str(x))) if not isinstance(x, (int, float)) else float(x)
+    if isinstance(x, (int, float)): return float(x)
+    m = re.search(r"(\d+):(\d\d)(?::(\d\d))?(\.\d+)?", str(x))                 # 1:05 is 65 s, 0:01:05 too
+    if m: return (int(m[1]) * 3600 + int(m[2]) * 60 + int(m[3]) if m[3] else int(m[1]) * 60 + int(m[2])) + float(m[4] or 0)
+    try: return float(re.sub(r"[^\d.]", "", str(x)))
     except ValueError: return other
 def clock(t): return int(t.split(":")[0]) * 60 + int(t.split(":")[1])
 class Gives:
@@ -216,7 +219,7 @@ def game(state):
 class Run:
     def __init__(self, app, flow, given, program, title=""):
         self.app, self.flow, self.given, self.program = app, flow, given, program; self.show = app.show; self.threads = []; self.id = time.strftime("%Y%m%d_%H%M%S"); self.dir = os.path.join(app.show.dir, "crew") if app.show else os.path.join(APP, "cache", "crew", "runs"); self.path = app.show.path if app.show else None; self.game = Game(self); self.video = app.name(); self.title = title or flow["name"]
-        self.state, self.started, self.ended, self.report = "run", time.time(), None, ""; self.data, self.parts, self.answers, self.workers = {}, [], {}, {}; self.guard = threading.RLock(); self.room = threading.Semaphore(AT_ONCE); self.heavy = threading.Lock(); self.sent = 0; self.gives = Gives(self); self.before = app.info.now(); self.percent = None
+        self.state, self.started, self.ended, self.report = "run", time.time(), None, ""; self.data, self.parts, self.answers, self.workers = {}, [], {}, {}; self.guard = threading.RLock(); self.room = threading.Semaphore(AT_ONCE); self.heavy = threading.Lock(); self.sent = 0; self.procs = set(); self.busy = True; self.gives = Gives(self); self.before = app.info.now(); self.percent = None
         self.steps = [s for s in flow["steps"]]; self.jobs = [self.job(s["id"], s, None) for s in self.steps if not s["each"]]; self.keep()
     def job(self, i, s, part):
         a = agent(s["agent"]) if s["agent"] else None
@@ -497,7 +500,7 @@ class Run:
                 if j["agent"] and j["ended"]: x = done.setdefault(j["agent"], {"worth": 0.0, "seconds": 0}); x["worth"] = round(x["worth"] + j["worth"], 3); x["seconds"] = round(max(x["seconds"], j["ended"] - j["started"]))
             if self.state == "done" and self.flow["id"] != "task":            # one small job must not pass for the cost of a whole run
                 with SAVING: d = own(); d.setdefault("last", {}).update(done); c = d.setdefault("costs", {}).setdefault(self.flow["id"], []); c.append(self.out()["worth"]); del c[:-12]; keep_own(d)
-            self.keep(); self.tell(True); diary.note("crew done", video=self.video, run=self.id, state=self.state, worth=self.out()["worth"], percent=self.percent, seconds=round(self.ended - self.started), report=self.report)
+            self.keep(); self.tell(True); diary.note("crew done", video=self.video, run=self.id, state=self.state, worth=self.out()["worth"], percent=self.percent, seconds=round(self.ended - self.started), report=self.report); self.busy = False
     def _go(self):
         started = set()
         while self.state == "run":
@@ -519,7 +522,7 @@ class Run:
                 self.report = self.report or "The crew could not go on: a step it needs was left out."; break
             if any(j["state"] == "failed" and next(x for x in self.steps if x["id"] == j["step"])["code"] for j in self.jobs): raise RuntimeError(next(j["report"] for j in self.jobs if j["state"] == "failed"))
             time.sleep(0.4)
-        for t in list(self.threads): t.join()
+        for t in list(self.threads): t.join(600 if self.state == "run" else 30)      # a stopped run: its tools were killed, its threads end at once
         if self.state == "run": self.state = "done" if any(j["state"] == "done" for j in self.jobs) else "failed"; self.finished = True
     def one(self, j, s):
         with self.room:
@@ -533,12 +536,22 @@ class Run:
                     if s["code"] or (k == 2 and not self.stronger(j)) or k == 3: j.update(state="failed", report=f"It did not work: {e}"); break
             j.update(now="", ended=time.time()); self.keep(); self.tell(True)
             if not any(x["back_to"] == s["id"] for x in self.steps): w = self.workers.pop(j["id"], None); w and w.close()      # only those that may get work back stay open
+            self.release()
+    def release(self):
+        """an agent that may get work back is closed as soon as the checkers that could send it work are done: about 300 MB each"""
+        with self.guard:
+            for i in list(self.workers):
+                j = next((x for x in self.jobs if x["id"] == i), None)
+                if not j or j["state"] in ("wait", "run"): continue
+                C = [c for c in self.jobs if next(x for x in self.steps if x["id"] == c["step"])["back_to"] == j["step"] and (c["part"] in (None, j["part"]) or not j["part"])]
+                if all(c["state"] not in ("wait", "run") for c in C): self.workers.pop(i).close()
     def stop(self, job=None):
         if job: self.halted = {*getattr(self, "halted", ()), job}; w = self.workers.pop(job, None); w and w.close(); return
         with self.guard:
             self.state = "stopped"
             for w in list(self.workers.values()): w.close()
-    def running(self): return self.state == "run"
+            for p in list(self.procs): kill(p)
+    def running(self): return self.state == "run" or self.busy or any(t.is_alive() for t in self.threads)      # a stopped run counts until its threads have ended: no second run on the same folder meanwhile
 
 class Task(Run):
     """one agent of the crew with one job the owner gave it"""
@@ -632,24 +645,80 @@ class Setup:
         r.fresh(); return f"{len(say)} lines, {r.plan()['total']:.0f} s, {len(r.parts)} parts: " + ", ".join(p["title"] for p in r.parts) + ("" if plan else ". No plan yet: the director makes one"), []
 
 # ---------- an Among Us recording made ready for the agents (flow analyze): all that needs no eyes is code ----------
-GAME = r"D:\Claude\Among us (2)"; NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+GAME = r"D:\Claude\Among us (2)"; NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0); MARK = "made by the crew.json"
+def kill(p):
+    """a tool and all it started (room_labels.py starts ffmpeg and PowerShell)"""
+    if p.poll() is None:
+        if os.name == "nt": subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True, creationflags=NO_WINDOW)
+        else: p.kill()
 def hms(s): s = int(s); return f"{s // 3600:02d}:{s % 3600 // 60:02d}:{s % 60:02d}"
 def at(l): m = re.match(r"\s*(\d+):(\d\d):(\d\d)", l or ""); return int(m[1]) * 3600 + int(m[2]) * 60 + int(m[3]) if m else None
+def tag(l): m = re.match(r"\s*\d+:\d\d:\d\d\S*\s+([A-Z]+)", l or ""); return m[1] if m else None
 def clean(t, n=None):
-    """an agent's lines without fences, every time as HH:MM:SS (some write 01:55, or 01:55:00 in a game shorter than an hour)"""
+    """an agent's lines without fences, every time as HH:MM:SS (some write 01:55, 0:01:55, 00:01:55.5, or 01:55:00 in a game shorter than an hour)"""
     late = lambda l: re.sub(r"^(\d\d):(\d\d):\d\d(?:(\s*-\s*)(\d\d):(\d\d):\d\d)?", lambda m: f"00:{m[1]}:{m[2]}" + (f"-00:{m[4]}:{m[5]}" if m[4] else ""), l) if n and (at(l) or 0) >= n + 5 and int(l[:2]) < 60 else l
-    fix = lambda l: late( re.sub(r"^(\d{1,2}):(\d\d)(?:(\s*-\s*)(\d{1,2}):(\d\d))?(?![\d:])", lambda m: f"00:{int(m[1]):02d}:{m[2]}" + (f"-00:{int(m[4]):02d}:{m[5]}" if m[4] else ""), l))
+    T = r"(\d{1,2}):(\d\d)(?::(\d\d))?(?:[.,]\d+)?"; one = lambda h, m, s: f"{int(h):02d}:{m}:{s}" if s else f"00:{int(h):02d}:{m}"
+    fix = lambda l: late(re.sub(rf"^{T}(?:(\s*-\s*){T})?(?![\d:])", lambda m: one(*m.group(1, 2, 3)) + (f"-{one(*m.group(5, 6, 7))}" if m[4] else ""), l))
     return "\n".join(fix(l.strip()) for l in str(t or "").replace("\r\n", "\n").split("\n") if l.strip() and not l.strip().startswith("```"))
+def known(rec):
+    s = os.stat(rec); return {"recording": os.path.normcase(os.path.abspath(rec)), "size": s.st_size, "mtime": int(s.st_mtime)}
+def who_made(rec, work):
+    """the work folder may be new, empty, or one this flow made for the same recording -> (its marker, or {}), None; or None, why not"""
+    work = str(work or "").strip()
+    if not re.match(r"^([A-Za-z]:[\\/]|\\\\)", work): return None, "The work folder must be given as a full path, like D:\\Games\\work\\my game."
+    if re.search(r"[\[\]%]", work): return None, "The work folder's path must not contain [ ] or %: the tools cannot read such a folder. Give it a name without them."
+    w, r = os.path.normcase(os.path.abspath(work)), os.path.normcase(os.path.abspath(rec))
+    if r.startswith(w.rstrip("\\/") + os.sep): return None, "The work folder must not be the recording's folder or a folder above it: give the crew a new folder of its own."
+    if not os.path.exists(w): return {}, None
+    if not os.path.isdir(w): return None, "The work folder is a file, not a folder."
+    names = os.listdir(w)
+    if any(x.upper().startswith("GAME") or x.upper() == "CLAUDE.MD" or x.lower() == ".claude" for x in names): return None, "This looks like one of the owner's own folders, so the crew will not work in it. Give it a new, empty folder."
+    if not names: return {}, None
+    if MARK not in names: return None, "The work folder holds files the crew did not make. Give it a new, empty folder (it is made if it is not there)."
+    try: m = json.load(open(os.path.join(w, MARK), encoding="utf-8")); assert isinstance(m, dict) and isinstance(m.get("made"), list)
+    except Exception: return None, f"The crew's note in the work folder ({MARK}) cannot be read. Give it a new, empty folder."
+    if os.path.isfile(rec) and any(m.get(k) != v for k, v in known(rec).items()): return None, f"This work folder holds the analysis of another recording ({os.path.basename(str(m.get('recording')))}). Give this one a new, empty folder."
+    return m, None
 class Game:
-    """the recording's frames, sounds, room names and meetings, all in the work folder the flow was given; the owner's tools are run where they are"""
-    def __init__(self, run): self.r = run; g = run.given; self.rec = os.path.abspath(str(g.get("recording") or "")); self.work = os.path.abspath(str(g.get("work"))) if g.get("work") else ""
-    def tool(self, what, *cmd):
-        p = subprocess.run(list(cmd), capture_output=True, text=True, encoding="utf-8", errors="replace", creationflags=NO_WINDOW)
-        if p.returncode: raise RuntimeError(f"{what} did not work: {(p.stderr or p.stdout).strip()[-400:]}")
-        return p.stdout
+    """the recording's frames, sounds, room names and meetings, all in the work folder the flow was given; the owner's tools are run where they are. In that folder only what the crew made itself is ever deleted or written over: its list is kept in MARK"""
+    PRODUCTS = {"frames": ["frames"], "rooms": ["room_strips", "room_strips.tsv", "rooms.tsv"], "timer": ["timer_strips", "timer.tsv"], "sounds": ["watch"]}
+    def __init__(self, run): self.r = run; g = run.given; self.rec = os.path.abspath(str(g.get("recording") or "")); self.raw = str(g.get("work") or ""); self.work = os.path.abspath(self.raw) if self.raw else ""; self.mark = None
+    def call(self, what, cmd, limit, raw=False):
+        """a tool the crew can stop: killed at Stop, or when it takes longer than limit seconds"""
+        with self.r.guard:
+            if self.r.state != "run": raise RuntimeError("stopped")
+            p = subprocess.Popen(list(cmd), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, creationflags=NO_WINDOW, **({} if raw else {"text": True, "encoding": "utf-8", "errors": "replace"})); self.r.procs.add(p)
+        try: out, err = p.communicate(timeout=limit)
+        except subprocess.TimeoutExpired: kill(p); p.communicate(); raise RuntimeError(f"{what} took more than {round(limit / 60)} minutes, so it was stopped")
+        finally: self.r.procs.discard(p)
+        if self.r.state != "run": raise RuntimeError("stopped")
+        if p.returncode: raise RuntimeError(f"{what} did not work: {(err or out or '')[-400:] if not raw else ''}".strip())
+        return out
+    def tool(self, what, *cmd): return self.call(what, cmd, getattr(self, "limit", 600))
+    def keep_mark(self):
+        with open(os.path.join(self.work, MARK + ".new"), "w", encoding="utf-8") as h: json.dump(self.mark, h, ensure_ascii=False, indent=1)
+        os.replace(os.path.join(self.work, MARK + ".new"), os.path.join(self.work, MARK))
+    def mine(self, rel):
+        """a path in the work folder the crew may write: new, or made by the crew before -> the full path"""
+        rel = rel.replace("\\", "/"); f = os.path.join(self.work, rel)
+        if os.path.exists(f) and rel not in self.mark["made"]: raise RuntimeError(f"\"{rel}\" in the work folder was not made by the crew, so it is left alone and the analysis stops. Move it away, or give the crew a new folder.")
+        if rel not in self.mark["made"]: self.mark["made"].append(rel); self.keep_mark()
+        return f
+    def forget(self, rels):
+        """deletes what the crew made, by its own list"""
+        for rel in rels:
+            if rel not in self.mark["made"]: continue
+            f = os.path.join(self.work, rel)
+            if os.path.isdir(f): shutil.rmtree(f)
+            elif os.path.isfile(f): os.remove(f)
+            self.mark["made"].remove(rel)
+        self.keep_mark()
     def frame(self, s): return os.path.join(self.work, "frames", f"{int(min(max(s, 0), self.r.data['game']['seconds'] - 1)) + 1:04d}.jpg")
     def grab(self, t, w=480):
-        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{max(0, t):.2f}", "-i", self.rec, "-frames:v", "1", "-vf", f"scale={w}:-2", "-f", "image2pipe", "-vcodec", "mjpeg", "pipe:"], capture_output=True, creationflags=NO_WINDOW).stdout
+        try: raw = self.call("taking a frame", ["ffmpeg", "-v", "error", "-ss", f"{max(0, t):.2f}", "-i", self.rec, "-frames:v", "1", "-vf", f"scale={w}:-2", "-f", "image2pipe", "-vcodec", "mjpeg", "pipe:"], 60, True)
+        except RuntimeError:
+            if self.r.state != "run": raise
+            raw = b""
         return Image.open(io.BytesIO(raw)).convert("RGB") if raw else Image.new("RGB", (w, w * 9 // 16))
     def grid(self, items, cols, w):
         """frames side by side, each with its time in yellow -> JPEG"""
@@ -665,16 +734,25 @@ class Game:
         rec, work, py, tools = self.rec, self.work, sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(GAME, "tools")
         if not os.path.isfile(rec): raise RuntimeError(f"the recording is not there: {rec}")
         if not work: raise RuntimeError("the flow needs a work folder for the pictures and the notes (work)")
-        if os.path.normcase(os.path.dirname(rec)) == os.path.normcase(work): raise RuntimeError("the work folder must not be the recording's own folder")
-        os.makedirs(os.path.join(work, "frames"), exist_ok=True); n = int(float(self.tool("measuring the recording", "ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", rec).strip()))
-        if len(os.listdir(os.path.join(work, "frames"))) < n: say("Takes one frame a second"); self.tool("taking the frames", "ffmpeg", "-v", "error", "-y", "-i", rec, "-vf", "fps=1,scale=960:-2", "-q:v", "3", os.path.join(work, "frames", "%04d.jpg"))
-        if not os.path.isfile(os.path.join(work, "rooms.tsv")): say("Reads the room names"); self.tool("reading the room names", py, "-I", os.path.join(tools, "room_labels.py"), rec, work)
-        timer = os.path.join(work, "timer.tsv")
-        if not os.path.isfile(timer):                                       # the meeting's own timer: "Voting Begins In", "Voting Ends In", "Proceeding In"
-            say("Reads the meeting timer"); d = os.path.join(work, "timer_strips"); os.makedirs(d, exist_ok=True)
-            for f in sorted(glob.glob(os.path.join(work, "frames", "*.jpg"))): im = Image.open(f); W, H = im.size; im.crop((round(W * .646), round(H * .837), round(W * .9375), round(H * .911))).resize((560, 80)).save(os.path.join(d, os.path.basename(f)[:-4] + ".png"))
+        m, why = who_made(rec, self.raw)
+        if why: raise RuntimeError(why)
+        os.makedirs(work, exist_ok=True); self.mark = {**known(rec), "finished": False, "ready": [k for k in m.get("ready", []) if k in self.PRODUCTS], "made": [str(x) for x in m.get("made", [])]}; self.keep_mark()
+        keep = {x for k in self.mark["ready"] for x in self.PRODUCTS[k]}; self.forget([x for x in list(self.mark["made"]) if x.split("/")[0] not in keep and " - state" not in x])      # a stopped run's half-made pieces and the last notes go; finished pieces are used again
+        self.limit = 60; n = int(float(self.tool("measuring the recording", "ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", rec).strip())); self.limit = 600 + 3 * n      # an hour of game may take long to read
+        def make(k, words, do):
+            if k in self.mark["ready"]: return
+            say(words); [self.mine(x) for x in self.PRODUCTS[k]]; do(); self.mark["ready"].append(k); self.keep_mark()
+        def timer_strips():
+            d = self.mine("timer_strips"); os.makedirs(d, exist_ok=True)
+            for k, f in enumerate(sorted(glob.glob(os.path.join(work, "frames", "*.jpg")))):
+                if k % 50 == 0 and self.r.state != "run": raise RuntimeError("stopped")
+                im = Image.open(f); W, H = im.size; im.crop((round(W * .646), round(H * .837), round(W * .9375), round(H * .911))).resize((560, 80)).save(os.path.join(d, os.path.basename(f)[:-4] + ".png"))
             self.tool("reading the meeting timer", "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", os.path.join(tools, "ocr_folder.ps1"), d, timer)
-        if not os.path.isfile(os.path.join(work, "watch", "events.json")): say("Listens for the game's sounds (about two minutes)"); self.tool("finding the game's sounds", py, "-I", os.path.join(tools, "watch_game.py"), rec, os.path.join(work, "watch"), GAME)
+        timer = os.path.join(work, "timer.tsv")
+        make("frames", "Takes one frame a second", lambda: (os.makedirs(os.path.join(work, "frames"), exist_ok=True), self.tool("taking the frames", "ffmpeg", "-v", "error", "-y", "-i", rec, "-vf", "fps=1,scale=960:-2", "-q:v", "3", os.path.join(work, "frames", "%04d.jpg"))))
+        make("rooms", "Reads the room names", lambda: self.tool("reading the room names", py, "-I", os.path.join(tools, "room_labels.py"), rec, work))
+        make("timer", "Reads the meeting timer", timer_strips)          # the meeting's own timer: "Voting Begins In", "Voting Ends In", "Proceeding In"
+        make("sounds", "Listens for the game's sounds (about two minutes)", lambda: self.tool("finding the game's sounds", py, "-I", os.path.join(tools, "watch_game.py"), rec, os.path.join(work, "watch"), GAME))
         say("Finds the meetings and cuts the game into parts")
         sounds = [(e["t"], e["event"]) for e in json.load(open(os.path.join(work, "watch", "events.json"), encoding="utf-8"))["events"]]
         rooms = {int(c[0]): c[1] for c in (l.rstrip("\n").split("\t") for l in list(open(os.path.join(work, "rooms.tsv"), encoding="utf-8"))[1:]) if len(c) > 1 and c[1] and c[0].isdigit()}
@@ -704,7 +782,7 @@ class Game:
             cuts.append(min(L, key=lambda s: abs(s - a - 110)))
         cuts.append(n); self.r.parts = [{"n": k + 1, "title": f"{hms(a)[3:]} to {hms(b)[3:]}", "a": a, "b": b, "lines": [], "todo": "none"} for k, (a, b) in enumerate(zip(cuts, cuts[1:]))]
         self.r.data["game"] = {"seconds": n, "meetings": meets, "sounds": sounds, "rooms": rooms}
-        json.dump({"seconds": n, "meetings": meets, "sounds": sounds, "parts": self.r.parts}, open(os.path.join(work, "crew plan.json"), "w", encoding="utf-8"), indent=1)
+        json.dump({"seconds": n, "meetings": meets, "sounds": sounds, "parts": self.r.parts}, open(self.mine("crew plan.json"), "w", encoding="utf-8"), indent=1)
         return f"{n} s of game; {len(meets)} meetings ({', '.join(hms(m['a'])[3:] + '-' + hms(m['b'])[3:] for m in meets)}); {len(sounds)} game sounds; room names in {len(rooms)} seconds; {len(self.r.parts)} parts: " + ", ".join(p["title"] for p in self.r.parts), []
     def said(self, what, n): return clean(self.r.data.get(f"{what}/{n}"), self.r.data.get("game", {}).get("seconds"))
     def meets(self, a, b): return [m for m in self.r.data["game"]["meetings"] if m["a"] < b and m["b"] > a]
@@ -769,6 +847,14 @@ class Game:
                 prev = max([x["b"] for x in g["meetings"] if x["b"] <= m["a"]] + [0]); T = list(range(max(prev, m["a"] - 20), m["a"])); seen += [(None, c) for c in why]; who = ", ".join(f"{c} ({R[c]})" for c in why)
                 for i in range(0, max(0, len(T) - 8), 9): add(self.grid([(s, self.frame(s)) for s in T[i:min(i + 9, len(T) - 8)]], 3, 640), f"{who}: crossed out at the meeting of {hms(st)}, and no line says how. The seconds before it (look for a body, green acid, a red alarm)")
                 for i in range(max(0, len(T) - 8), len(T), 4): add(self.grid([(s, self.frame(s)) for s in T[i:i + 4]], 2, 960), f"{who}: the last seconds before the meeting of {hms(st)}, large")
+        first = {}                                                           # a body the place follower saw before any line tells of it (lying in a hall nobody reported at once): the seconds around its first sight
+        for l in (l for p in self.r.parts for l in self.said("placed", p["n"]).split("\n")):
+            t = at(l)
+            if t is None or any(m["a"] - 2 <= t < m["b"] for m in g["meetings"]): continue
+            prev = max([x["b"] for x in g["meetings"] if x["b"] <= t] + [0])
+            for c in re.findall(r"\b([A-Z][a-z]+) body\b", l):
+                if c not in first and not any(c.lower() in k.lower() for k in L if prev <= (at(k) or -1) <= t + 2 and tag(k) in ("KILL", "BODY", "DEATH")): first[c] = t
+        seen += [(t + 4, f"{c}'s body, first seen by the place follower at {hms(t)}, and no line tells of it: the seconds around it") for c, t in first.items()]
         done = []
         for t, w in sorted({(t, w) for t, w in seen if t is not None} | {(t, "the 8 seconds before this kill or body") for t in tagged("KILL|BODY|DEATH", 0, g["seconds"]) if not any(m["a"] <= t < m["b"] for m in g["meetings"])}):
             if any(abs(t - x) < 6 for x in done): continue
@@ -781,12 +867,13 @@ class Game:
         except ValueError: L = []
         done = 0
         for x in (x for x in L if isinstance(x, dict)):
-            old, new = str(x.get("old") or "").strip(), str(x.get("new") or "").strip()
+            sec = self.r.data.get("game", {}).get("seconds"); old, new = clean(str(x.get("old") or "").strip(), sec), clean(str(x.get("new") or "").strip(), sec)
             if new and at(new) is None: continue
-            hit = next(((n, k) for n, ls in lines.items() for k, l in enumerate(ls) if old and l.strip() == old), None) if old else None
-            if old and not hit:
-                near = [(difflib.SequenceMatcher(None, l.strip(), old).ratio(), n, k) for n, ls in lines.items() for k, l in enumerate(ls) if at(l) == at(old)]; best = max(near, default=(0, 0, 0))
-                hit = best[1:] if best[0] > 0.8 else None
+            hit = next(((n, k) for n, ls in lines.items() for k, l in enumerate(ls) if l.strip() == old), None) if old else None
+            if old and not hit:                                              # not there word for word: only the one line of that second and that kind, if it is close
+                near = [(n, k) for n, ls in lines.items() for k, l in enumerate(ls) if at(l) is not None and at(l) == at(old) and tag(l) == tag(old)]
+                hit = near[0] if len(near) == 1 and difflib.SequenceMatcher(None, lines[near[0][0]][near[0][1]].strip(), old).ratio() > 0.6 else None
+                if not hit: self.left = getattr(self, "left", 0) + 1; continue      # never add the new line beside a wrong one left standing
             if hit:
                 n, k = hit
                 if new: lines[n][k] = new
@@ -799,19 +886,20 @@ class Game:
     def finish(self, job):
         g, work, P = self.r.data.get("game"), self.work, self.r.parts; name = os.path.splitext(os.path.basename(self.rec))[0]
         if not g or not P: raise RuntimeError("the recording was not made ready")
-        for d in ("parts", "places"):
-            os.makedirs(os.path.join(work, d), exist_ok=True)
-            for f in glob.glob(os.path.join(work, d, "*.md")): os.remove(f)          # what an earlier run of this flow wrote here
-        lines = {p["n"]: [l for l in self.said("watched", p["n"]).split("\n") if l] for p in P}; fixed = self.correct(lines)
+        if not self.mark: raise RuntimeError("the work folder was not checked")
+        self.forget([x for x in self.mark["made"] if x.startswith(("parts/", "places/"))])      # the notes an earlier run wrote here, by the crew's own list
+        for d in ("parts", "places"): os.makedirs(self.mine(d), exist_ok=True)
+        self.left = 0; lines = {p["n"]: [l for l in self.said("watched", p["n"]).split("\n") if l] for p in P}; fixed = self.correct(lines)
         for p in P:
-            open(os.path.join(work, "parts", f"part_{p['n']}.md"), "w", encoding="utf-8").write("\n".join(lines[p["n"]]) + "\n")
+            open(self.mine(f"parts/part_{p['n']}.md"), "w", encoding="utf-8").write("\n".join(lines[p["n"]]) + "\n")
             here = [l for l in self.said("placed", p["n"]).split("\n") if re.match(r"\s*\d+:\d\d:\d\d", l)] + [f"{hms(m['a'])}-{hms(m['b'] - 1)} | meeting | - | -" for m in g["meetings"] if p["a"] <= m["a"] < p["b"]]
-            open(os.path.join(work, "places", f"place_{p['n']}.md"), "w", encoding="utf-8").write("\n".join(here) + "\n")
-        with open(os.path.join(work, "jobs.tsv"), "w", encoding="utf-8") as h:
+            open(self.mine(f"places/place_{p['n']}.md"), "w", encoding="utf-8").write("\n".join(here) + "\n")
+        with open(self.mine("jobs.tsv"), "w", encoding="utf-8") as h:
             for j in self.r.jobs:
                 a = agent(j["agent"]) if j["agent"] else None; h.write("\t".join([j["title"], a["title"] if a else "code (the app)", j["model"] or "-", a["effort"] if a else "-", f"${j['worth']:.3f}, {round((j['ended'] or time.time()) - (j['started'] or time.time()))} s"]) + "\n")
-        said = self.tool("building the state", sys.executable.replace("pythonw.exe", "python.exe"), "-I", os.path.join(GAME, "tools", "game_state.py"), work, name).strip()
+        self.mine("STATE.md"); self.limit = 300; said = self.tool("building the state", sys.executable.replace("pythonw.exe", "python.exe"), "-I", os.path.join(GAME, "tools", "game_state.py"), work, name).strip()
         f = os.path.join(work, f"{name} - state.md"); k = 2
         while os.path.exists(f): f = os.path.join(work, f"{name} - state ({k}).md"); k += 1
-        shutil.copyfile(os.path.join(work, "STATE.md"), f)
-        self.r.report = f"Saved: {f}\n{said}" + (f"\n\n{self.r.report}" if self.r.report else ""); return f"Saved {os.path.basename(f)} in the work folder ({said}). {fixed} corrections of the reviewer were made. Nothing was moved.", []
+        shutil.copyfile(os.path.join(work, "STATE.md"), self.mine(os.path.basename(f))); self.mark["finished"] = True; self.keep_mark()
+        left = f" {self.left} more were left out: the line to change was not there." if self.left else ""
+        self.r.report = f"Saved: {f}\n{said}" + (f"\n\n{self.r.report}" if self.r.report else ""); return f"Saved {os.path.basename(f)} in the work folder ({said}). {fixed} corrections of the reviewer were made.{left} Nothing was moved.", []
