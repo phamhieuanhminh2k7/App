@@ -230,6 +230,7 @@ class Project:
             if on and (on not in self.items or self.parent[on] != par): self.bad(i, f"it is stuck on '{on}', which is not in the same shot")
         if "on_footage" in it.get("place", {}) and self.items[par or i]["kind"] != "clip": self.bad(i, "it is stuck on a spot of footage, but there is no moving footage under it")
         if kind == "text" and not ("size" in it and "font" in it): self.bad(i, "this text has no size or no font")
+        if it.get("duck") and kind != "music": self.bad(i, "only music goes down under the voice (duck); a voice or a sound does not")
         if kind == "image" and "recolor" in it:
             c = r.get("recolor") or R.get(r.get("same_colors_as"), {}).get("recolor", {})
             if it["recolor"] not in c: self.bad(i, f"'{rn}' has no colour '{it['recolor']}'")

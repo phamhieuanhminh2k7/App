@@ -153,6 +153,9 @@ pictures, animations, music, sounds and small clips. Voice takes and recordings 
   in the picture. `null` takes a property away. `items: "video"`: title, voice_level, final_loudness, outside. `items`: a file's
   id: its regions (added to those it has), anchor, recolor. `volume=1.4` is "louder by ear, on top of what it was". `loudness=
   "voice - 14"` is "where it should sit against the voice", and the engine works out the rest from the measurement.
+  Sound over time: `fade_in` and `fade_out` (seconds), `changes` with `set: {"volume": 0.5}` (the volume moves to it over `over`),
+  and on music `duck`: it goes down while anyone speaks and comes back after (`true` = 10 dB, 0.12 s down, 0.35 s up; or
+  `{"by": 12, "attack": 0.1, "release": 0.5, "bridge": 0.6}`, a pause between lines shorter than `bridge` stays down).
 - **Before:** the property exists for that kind of item.
 - **After:** only those properties changed. What the item took from its style stays tied to the style.
 - **Answers:** old and new value of each.
