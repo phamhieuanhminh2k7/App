@@ -264,6 +264,21 @@ class Helper:
         for k in ("step", "helper"):
             if d.get(k) and alive(d[k]) and is_python(d[k]) and d[k] != os.getpid(): subprocess.run(["taskkill", "/T", "/F", "/PID", str(d[k])], capture_output=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
 
+RUN_STEPS = {"write": "writing the list of moments", "find": "finding things on screen", "build": "building the video", "check": "checking the video"}
+def said(l):
+    """the tools print one JSON line for every change (create.json, run.json); the owner reads what it means, not the data"""
+    if not l.startswith("{"): return l
+    try: d = json.loads(l)
+    except ValueError: return l
+    if not isinstance(d, dict): return l
+    st = d.get("steps"); note = FU_plain(d.get("note") or d.get("problem") or "")
+    if isinstance(st, list):
+        now_ = next((x for x in st if x.get("state") == "working"), None) or next((x for x in st if x.get("state") == "waiting"), None)
+        return (FU_plain(now_["title"]) + (f": {FU_plain(now_['note'])}" if now_.get("note") else "") if now_ else "") or note or "Working"
+    if isinstance(st, dict) and st:
+        k = list(st)[-1]; return (f"Now {RUN_STEPS.get(k, k)}" if d.get("state") == "working" else "") + (f". {note}" if note else "") if d.get("state") == "working" else (note or f"The video is {d.get('state', 'ready')}")
+    return note or ("Working" if d.get("state") == "working" else str(d.get("state") or "")) or l
+def FU_plain(t): return plain(t)
 class Work:
     """one piece of long work: its steps run one after the other in the background; the chat and the Formats page see it live"""
     def __init__(self, app, fmt, kind, title, steps):
@@ -284,7 +299,7 @@ class Work:
                     self.step = k; log.write(f"$ {' '.join(s)}\n"); log.flush(); self.tell()
                     self.proc = subprocess.Popen([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(TOOLS, s[0]), *s[1:]], cwd=APP, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)); record(step=self.proc.pid)
                     for l in self.proc.stdout:
-                        log.write(l); l = l.rstrip()
+                        log.write(l); l = said(l.rstrip())
                         if l: self.last = l; self.out.append(l[:300]); self.out = self.out[-60:]; self.worth = spent(first); self.tell()
                     if self.proc.wait() != 0 and not self.halt: self.state = "failed"; break
             if self.state == "run": self.state = "stopped" if self.halt else "done"

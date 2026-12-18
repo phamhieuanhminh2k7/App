@@ -58,7 +58,7 @@ details.fread { margin: 0 0 22px; max-width: 820px; border: 1px solid var(--line
 .fitem { border: 1px solid color-mix(in srgb, var(--clay) 40%, var(--line)); border-radius: 12px; background: var(--card); padding: 16px 18px 16px; margin-bottom: 16px; max-width: 980px; display: flex; flex-direction: column; gap: 10px; }
 .fq { font-weight: 650; font-size: 15.5px; line-height: 1.4; } .fwhy { color: var(--faint); margin-top: -6px; }
 .fplay { container-type: inline-size; display: flex; flex-direction: column; gap: 10px; } .fvids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } @container (max-width: 560px) { .fvids { grid-template-columns: 1fr; } }
-.fvids figure { margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; } .fvids video, video.fone { width: 100%; max-height: 380px; background: #000; border-radius: 8px; display: block; cursor: pointer; } video.fone { cursor: default; max-width: 480px; }
+.fvids figure { margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; } .fvids video, video.fone { width: 100%; max-height: min(380px, 38vh); object-fit: contain; background: #000; border-radius: 8px; display: block; cursor: pointer; } video.fone { cursor: default; max-width: 480px; }
 .flabel { align-self: flex-start; background: none; border-color: var(--line2); color: var(--soft); padding: 3px 10px 3px 8px; font-weight: 600; } .flabel[aria-pressed=true] { color: var(--text); border-color: var(--clay); box-shadow: inset 0 0 0 1px var(--clay); } .flabel:not([aria-pressed=true]) svg { opacity: .45; }
 .fbar { display: flex; align-items: center; gap: 12px; } .fbar input[type=range] { flex: 1; min-width: 0; padding: 0; border: 0; background: none; accent-color: var(--clay); } .ftime { font-variant-numeric: tabular-nums; color: var(--soft); font-size: 13px; white-space: nowrap; }
 .fplay-b { min-width: 118px; justify-content: center; } .fplay-b svg { fill: currentColor; }
@@ -121,3 +121,4 @@ dialog.make .kind { margin-top: 14px; } dialog.make .kind .caption { padding: 0 
 .fbusy { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 16px; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--clay) 55%, transparent); background: color-mix(in srgb, var(--clay) 8%, var(--card)); border-radius: 11px; max-width: 820px; }
 .fbusy span { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; } .fbusy.warn { border-color: color-mix(in srgb, var(--warn) 60%, transparent); background: color-mix(in srgb, var(--warn) 9%, var(--card)); }
 .smk-clear { margin-top: 8px; }
+.ffile-path, .smk-file { overflow-wrap: anywhere; }

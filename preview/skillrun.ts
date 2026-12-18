@@ -19,7 +19,7 @@ export async function open(post: Post, note: (t: string) => void, name: string, 
   const typed = () => Object.values(texts).some(t => t.value.trim()) || Object.values(files).some(l => l.length);
   if (!L.length) f.append(make("p", "fhint", "This skill asks for nothing: just start."));
   for (const x of L) {
-    const box = make("div", "skrun-in"); box.append(make("div", "caption", `${yours(x.what)}${x.required ? "" : " (if you like)"}`));
+    const box = make("div", "skrun-in"); box.append(make("div", "caption", `${cap(yours(x.what))}${x.required ? "" : " (if you like)"}`));
     if (["text", "seconds", "number"].includes(x.kind)) { const t = x.kind === "text" ? document.createElement("textarea") : document.createElement("input"); if (x.kind === "text") (t as HTMLTextAreaElement).rows = 2; t.setAttribute("aria-label", x.what); t.value = saved.t?.[x.id] ?? ""; t.oninput = () => { confirmed = false; cost?.remove(); cost = null; go.textContent = "Show the cost"; keep(); }; texts[x.id] = t; box.append(t); }
     else {
       files[x.id] = Array.isArray(saved.f?.[x.id]) ? saved.f[x.id] : [];

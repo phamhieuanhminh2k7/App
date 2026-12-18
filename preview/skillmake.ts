@@ -24,7 +24,7 @@ const sec = (n: number, title: string, hint = "") => { const s = make("section",
 
 /** the page; what the owner typed stays when it is painted again */
 export function page(c: Ctx): HTMLElement {
-  ctx = c; const box = make("div", "formats smake"); root = box; restore(); draw(); void load(); watch();
+  ctx = c; const box = make("div", "formats smake"); root = box; restore(); draw(); void load(); watch(); if (ready() && !S.create) replan();
   box.onkeydown = e => { if (e.key === "Escape" && !e.defaultPrevented && !document.querySelector("dialog[open]") && !document.querySelector(".menu")) { e.preventDefault(); if (typed()) ctx.note("What you typed is kept: come back to go on."); ctx.back(); } };
   return box;
 }

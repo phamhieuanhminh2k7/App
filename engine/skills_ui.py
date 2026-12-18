@@ -134,6 +134,7 @@ def say(c, alive=None):
     if not c: return c
     c = dict(c); name = c.get("name") or ""
     if alive is False and c.get("state") == "working": c = interrupted(name, dict(c))
+    if c.get("kind") == "rules": c["steps"] = [s for s in c.get("steps", []) if s.get("id") not in ("take_apart", "test", "who")]       # your own words need no taking apart
     c["steps"] = [{**s, "title": FU.plain(s.get("title", "")), "note": FU.plain(s.get("note", "")), "state": PLAIN_STATE.get(s.get("state"), s.get("state"))} for s in c.get("steps", [])]
     c["spent"] = round(float(c.get("cost") or sum(float(s.get("cost") or 0) for s in c["steps"])), 3)
     c["starting"] = bool(alive and c.get("state") == "waiting")                     # the plan is written and the helper copy of the app is starting
@@ -183,7 +184,14 @@ def start(app, a):
     plan(a)                                                                      # refuses when there is nothing to learn from, or the name is taken
     sure("create", name, about, videos=vids, examples=ex, words=words, go=False)     # writes the plan and the arguments the creator reads
     diary.note("skill", event="created", skill=name, how="the page Create a skill")
-    app.skill_work(name, command(a)); time.sleep(0.2); return say(progress(name) or {"name": name, "state": "working", "steps": [], "file": None}, True)
+    try: app.skill_work(name, command(a))
+    except Exception:                                                            # it did not start (another work won the race): the plan that was written for it goes away again
+        c = progress(name)
+        if c and c.get("state") == "waiting" and not c.get("started"):
+            try: os.remove(create_file(name))
+            except OSError: pass
+        raise
+    time.sleep(0.2); return say(progress(name) or {"name": name, "state": "working", "steps": [], "file": None}, True)
 def status(name, alive=None):
     n = slug(name)
     try: c = SK.status(n)                                                          # it sees a creator that was killed, and says so in create.json
@@ -260,8 +268,12 @@ def extra(name):
     """what the page of one skill shows beside formats_ui.detail"""
     n = slug(name); d = show(n); pr = {}
     for j in d.get("jobs") or []: pr[j.get("id")] = str(j.get("proven") or "").lower().startswith("whole")
-    k = listed().get(n) or {}; f = file_of(n)
-    return {"file": f, "gone": gone(f), "path": path(n), "needs": needs(n), "proven": pr, "title": k.get("title") or pretty(n), **words_of(k, {})}
+    k = listed().get(n) or {}; f = file_of(n); st = d.get("style") or {}; F = [x for x in st.get("findings") or [] if isinstance(x, dict)]
+    ok = lambda x: str(x.get("sure", "")).lower().startswith("sure")
+    r = {"file": f, "gone": gone(f), "path": path(n), "needs": needs(n), "proven": pr, "title": k.get("title") or pretty(n), "about_skill": FU.plain(d.get("about") or ""), **words_of(k, {})}
+    if d.get("about") or st.get("summary"): r["summary"] = FU.plain(st.get("summary") or d.get("about"))
+    if F: r["sure"] = [{"id": x.get("id"), "area": "", "what": x.get("finding", ""), "why": x.get("why", ""), "videos": x.get("from", "")} for x in F if ok(x)]; r["unsure"] = [{"id": x.get("id"), "area": "", "what": x.get("finding", ""), "why": x.get("why", ""), "try": "", "videos": x.get("from", "")} for x in F if not ok(x)]
+    return r
 # ---------- a video made with a skill (the form in the editor) ----------
 def inputs(name):
     d = show(name); L = SK.inputs(d) or d.get("inputs")
