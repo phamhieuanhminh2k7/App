@@ -122,6 +122,65 @@ def sound(v, info):
     return {"loudness_db": round(float(20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)), 1), "every_half_second_db": half, "hits": hits, "silences": sil,
             "never_quiet": not sil}
 
+def hearing(v, m):
+    """what can be measured of the sound of a finished video, with its words and cuts: is there a voice and how fast, is there music and
+    where, how loud under the voice, effects a minute and on which cuts. Measured only: nobody here can hear."""
+    if not m["info"].get("sound"): return {"none": True}
+    sr = 16000; x = np.frombuffer(run(["ffmpeg", "-v", "error", "-nostdin", "-i", v, "-ac", "1", "-ar", str(sr), "-f", "f32le", "pipe:"]).stdout, np.float32)
+    hop = sr // 20; n = len(x) // hop; e = 20 * np.log10(np.sqrt(np.mean(x[:n * hop].reshape(n, hop) ** 2, axis=1)) + 1e-9) if n else np.zeros(0)
+    segs = [g for g in (m.get("words") or []) if g.get("speech", 1) >= 0.5 and g.get("words")]
+    talk = np.zeros(n, bool)
+    for g in segs:
+        for a, b, _ in g["words"]: talk[int(a * 20):int(b * 20) + 1] = True
+    W = sum(len(g["words"]) for g in segs); talk_s = float(talk.sum()) / 20
+    out = {"voice": bool(W >= 5), "words": W, "speaking_s": round(talk_s, 1), "words_per_minute": round(W / talk_s * 60, 1) if talk_s > 3 else None}
+    gaps = (~talk) & (e > -60)
+    bed = np.percentile(e[~talk], 50) if (~talk).sum() > 20 else None; voice_db = np.percentile(e[talk], 75) if talk.sum() > 20 else None
+    steady = []                                                     # music: sound that goes on between words and in stretches without words, at an even level
+    k = 0; L = len(e)
+    while k < L:
+        j = k
+        while j < L and e[j] > -45: j += 1
+        if (j - k) / 20 >= 4 and np.std(e[k:j]) < 9: steady.append([round(k / 20, 1), round(j / 20, 1)])
+        k = max(j, k + 1)
+    music_s = sum(b - a for a, b in steady)
+    out["music"] = bool(steady) and (music_s > 0.5 * m["info"]["length"] or (~talk).sum() / 20 > 2 and bed is not None and bed > -45)
+    out["music_where"] = steady[:20]
+    if out["music"] and voice_db is not None and bed is not None:
+        under = np.percentile(e[talk], 10) if talk.sum() > 20 else None      # between syllables the bed shows through
+        out["music_under_voice_db"] = round(float(voice_db - (under if under is not None else bed)), 1)
+    hits = (m.get("sound") or {}).get("hits") or []; cuts = (m.get("picture") or {}).get("cuts") or []
+    on = [h for h in hits if any(abs(h[0] - c) <= 0.12 for c in cuts)]
+    out["effects_per_minute"] = round(len(hits) / max(m["info"]["length"], 1e-6) * 60, 1); out["effects_on_cuts"] = len(on); out["effects"] = len(hits)
+    out["cuts_with_effect"] = round(len(on) / len(cuts), 2) if cuts else None
+    return out
+
+def sound_findings(d):
+    """findings about sound from the measurements of every video read (code, no model): sure only when measured in two or more
+    videos (and in at least half of them), otherwise to try. -> [finding] in the form of the style's findings"""
+    H = {}
+    for i in d["order"]:
+        m = d["measured"][i]
+        try: H[i] = m.get("hearing") or hearing(m["video"], m)
+        except Exception: continue
+    F = []
+    def add(text, vids, why, kind):
+        F.append({"finding": text, "why": why, "about": "sound", "kind": kind, "seen": [{"video": v, "at": []} for v in vids], "sure": len(vids) >= 2 and len(vids) >= len(H) / 2,
+                  "measured": True, "try": None if len(vids) >= 2 else "Use it in the next video and ask the owner to listen."})
+    v = [i for i, h in H.items() if h.get("voice")]
+    if v:
+        w = [H[i]["words_per_minute"] for i in v if H[i].get("words_per_minute")]
+        add(f"A voice speaks" + (f", about {round(float(np.median(w)))} words a minute while speaking" if w else ""), v, "speech-to-text found words in " + ", ".join(f"{i}: {H[i]['words']} words" for i in v), "voice")
+    mu = [i for i, h in H.items() if h.get("music")]
+    if mu:
+        u = [H[i]["music_under_voice_db"] for i in mu if H[i].get("music_under_voice_db") is not None]
+        add("Music plays under the video" + (f", about {round(float(np.median(u)))} dB under the voice" if u else ""), mu, "an even sound goes on between the words and where nobody speaks", "music")
+    ef = [i for i, h in H.items() if h.get("effects")]
+    if ef:
+        add(f"Sound effects: about {round(float(np.median([H[i]['effects_per_minute'] for i in ef])))} a minute, "
+            f"{round(100 * float(np.median([H[i]['cuts_with_effect'] or 0 for i in ef])))}% of the cuts have one", ef, "sudden sounds 10 dB over what came before, and the cuts of the picture", "effects")
+    return F
+
 def words(v, model="small.en"):
     """speech with the time of every word (faster-whisper on the processor). A heavy job: holds the lock"""
     from faster_whisper import WhisperModel
@@ -181,6 +240,8 @@ def measure(v, work, with_words=True, model="small.en"):
     info = probe(v); t0 = time.time()
     with Heavy(): keep_frames(v, work, info); pic = picture(v, info); snd = sound(v, info)
     m = {"video": os.path.abspath(v), "info": info, "picture": pic, "sound": snd, "words": words(v, model) if with_words and info["sound"] else None, "seconds": 0}
+    try: m["hearing"] = hearing(v, m)
+    except Exception as e: m["hearing"] = {"failed": str(e)[:200]}
     m["seconds"] = round(time.time() - t0, 1); json.dump(m, open(f, "w", encoding="utf-8"), ensure_ascii=False); return m
 
 def in_words(m, a=0.0, b=None):
@@ -300,7 +361,9 @@ def attach(Run, Gives):
 
 def save_style(d, st, parts, data):
     """writes style.json, style.md, workflow.json, notes/ and adds what the app cannot do exactly to cache/reader/gaps.md -> a short report"""
-    out = d["out"]; N = len(d["order"]); F = st.get("findings", [])
+    out = d["out"]; N = len(d["order"]); F = st.setdefault("findings", [])
+    try: F += [f for f in sound_findings(d) if not any(f["kind"] in str(g.get("finding", "")).lower() and g.get("measured") for g in F)]      # sound, measured by code
+    except Exception: pass
     for f in F:                                            # sure is decided by the count of videos, not by the reasoner alone
         seen = [s for s in f.get("seen", []) if isinstance(s, dict) and s.get("video") in d["order"]]; f["seen"] = seen; n = len({s["video"] for s in seen}); f["videos"] = f"{n} of {N}"
         times_seen = sum(len(s.get("at") or []) for s in seen); ok = (n >= 2 and n >= N / 2) if N > 1 else times_seen >= 3

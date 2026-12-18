@@ -3,6 +3,7 @@ import * as history from "./history.js";
 import * as crew from "./crew.js";
 import * as formats from "./formats.js";
 import { make, menu, choice, question } from "./menu.js";
+import { setRate, credits, perDollarNow } from "./credits.js";
 
 type Video = { name: string; title: string; at: number; made?: number; length: number | null; width: number | null; height: number | null; size: number; example: boolean; working?: boolean };
 type Look = { theme: string; accent: string; text: string };
@@ -23,7 +24,7 @@ const kept = (): Partial<Look> => { try { return JSON.parse(localStorage.getItem
 apply(kept()); light.addEventListener("change", () => apply(S.theme ? S as Look : kept()));
 /** the settings from the server: at the start and after every change */
 export function settings(s: Record<string, any>) {
-  S = { ...S, ...s }; apply(S as Look); localStorage.setItem("look", JSON.stringify({ theme: S.theme, accent: S.accent, text: S.text })); if (view === "settings" && document.querySelector("#home .settings")) drawSettings();
+  S = { ...S, ...s }; setRate(S.credits_per_dollar); apply(S as Look); localStorage.setItem("look", JSON.stringify({ theme: S.theme, accent: S.accent, text: S.text })); if (view === "settings" && document.querySelector("#home .settings")) drawSettings();
 }
 async function change(k: string, v: any) { const was = S[k]; settings({ [k]: v }); if (await post("settings", { [k]: v }) === null) settings({ [k]: was }); }
 
@@ -177,6 +178,10 @@ function drawSettings() {
     toggle("awake", "Keep the PC awake", "While Claude works or a video is being made, the PC does not go to sleep."),
     row("Stop a job that takes too much", "When one request has taken this much of your 5-hour limit, Claude stops and you decide. A whole video took about 30% in December 2026.", pickOne("guard", [[0, "Never"], [15, "15%"], [30, "30%"], [50, "50%"]])),
     toggle("tell", "Tell me when Claude is done", "A Windows message when Claude has finished, has a question, or a video file is ready, and you are looking at something else."));
+  const mo = sec("Money and the voice"), key = (S.voice_key ?? {}) as { path?: string; there?: boolean; default?: boolean }, kp = make("div", "where"), kc = make("code", "", key.path || "Not set"), kb = make("button", "", "Choose..."), kd = make("button", "quiet", "Use the usual place") as HTMLButtonElement;
+  kc.title = key.path || ""; kb.onclick = async () => { const a = await post("skill", { do: "voice_key" }); if (a?.key) settings({ voice_key: a.key }); }; kd.onclick = async () => { const a = await post("skill", { do: "voice_key_default" }); if (a?.key) settings({ voice_key: a.key }); }; kd.hidden = !!key.default; kp.append(kc, kb, kd);
+  mo.append(row("What a credit is", `Every price in the app is in credits. For now ${credits(perDollarNow(), "0 credits")} are worth one US dollar, for every model and service. Later a credit will be the money of this app, and a model that costs more will cost more credits.`, make("span", "", "")),
+    row("Voice key", `The file that lets the app ask Google for a voice. Only its place is kept here, and ${key.there ? "a file is there" : "no file is there yet"}. The app never shows what is inside it.`, kp));
   const hist = sec("History"), logs = make("button", "", "Open the folder"); logs.onclick = () => void post("logs", {});
   hist.append(row("The files behind it", "Everything that happens in the chats is written down, on this PC only. The page History on the left tells it in plain words.", logs));
   const had = (document.activeElement as HTMLElement | null)?.getAttribute("aria-label") ?? (document.activeElement as HTMLElement | null)?.textContent;

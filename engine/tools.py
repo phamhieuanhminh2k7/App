@@ -22,12 +22,27 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {"in": {"type": "string"}, "file": {"type": "string"}, "words": {"type": "string"}, "at": {"type": "number"}, "from": {"type": "number"}, "to": {"type": "number"}, "every": {"type": "number"}, "picture": {"type": "boolean"}}}},
     {"name": "skill", "description": "Skills: one kind of video of one channel, kept in ONE FILE (<Name>.skill, in D:/Claude/App/skills unless the owner saved a copy elsewhere); made first by a flagship with the owner's notes, then by cheaper agents (skill workflow-builder). do: "
      "list | show (skill) | open (file: a .skill file from the app's skills folder, the work folder, or one the owner chose) | save (skill, file: optional copy) | create (skill, about, videos: [finished video files], examples: [video folders made here], words: the owner's own words; the first call returns the plan and the cost and starts nothing: tell the owner; then call again with go: true) | "
-     "use (skill or file: the open video uses it; none: skill \"\") | learn (skill, videos: [video files]; the reader crew learns the style, about $0.27 a minute of video + $0.25-0.50) | "
+     "use (skill or file: the open video uses it; none: skill \"\") | learn (skill, videos: [video files]; the reader crew learns the style, about 270 credits a minute of video + 250-500 credits; 1,000 credits) | "
      "keep_example (the open video becomes an example of its skill) | build (skill, steps: [[\"format_build.py\", \"apart\", <skill>], ...]: first call returns the expected cost; then again with go: true) | "
      "run / judge (skill, steps of tools/format_run.py, format_judge.py, format_fact.py) | status (skill or id) | stop (skill or id) | update (skill, note: the owner's words, scope: \"this video\" or \"from now on\") | queue (skill) | answer (skill, id, choice, note, scope) | back (skill, version). "
      "Long work runs in the background: it answers at once; the owner sees it live.",
      "inputSchema": {"type": "object", "required": ["do"], "properties": {"do": {"enum": ["list", "show", "open", "save", "create", "use", "learn", "keep_example", "build", "run", "judge", "status", "stop", "update", "queue", "answer", "back"]}, "skill": {"type": "string"}, "file": {"type": "string"}, "videos": {"type": "array", "items": {"type": "string"}}, "examples": {"type": "array", "items": {"type": "string"}}, "words": {"type": "string"}, "channel": {"type": "string"}, "about": {"type": "string"}, "titles": {"type": "object"},
                     "steps": {"type": "array", "items": {"type": "array", "items": {"type": "string"}}}, "go": {"type": "boolean"}, "id": {"type": "string"}, "note": {"type": "string"}, "scope": {"enum": ["this video", "from now on"]}, "choice": {"type": "string"}, "version": {"type": "integer"}, "video": {"type": "string"}}}}
+]
+TOOLS += [
+    {"name": "fetch", "description": "Fetch real media files (sound effects, music, meme or reaction pictures, short clips, a watermark) for one line of a skill's material list: "
+     "searches free libraries (and, when the skill's source option is 'free to download', YouTube), picks, downloads ONLY media within the skill's allowance (storage, "
+     "source option, credits), cuts it to the useful part, measures it and files it in the skill's resources (scope skill) or the video's (scope video). Over the allowance "
+     "nothing is fetched and a plain question goes to the skill's waiting list. Never make a sound or a voice yourself: fetch it, or ask the owner.",
+     "inputSchema": {"type": "object", "required": ["line", "kind"], "properties": {"line": {"type": "string", "description": "what is needed and what for, e.g. 'a boom on each new card'"},
+                     "kind": {"enum": ["sound", "music", "picture", "clip", "watermark"]}, "n": {"type": "integer", "minimum": 1, "maximum": 5}, "skill": {"type": "string"},
+                     "scope": {"enum": ["skill", "video"]}, "video": {"type": "string", "description": "the video's folder, for scope video"}, "tags": {"type": "array", "items": {"type": "string"}}}}},
+    {"name": "voice", "description": "Make a voice take with the voice service (Google's stock voices only; never imitate a real person): text, voice (a stock voice name), style (the acting in "
+     "plain words), speed. The same text and settings are never paid twice. Answers the file, its length, the words speech-to-text did not hear back, and the credits. "
+     "With add_at (seconds) the take is also brought into the open video and laid on the voice track there. If the service's daily limit is reached it says so: "
+     "'waiting for the voice service's daily limit' - then stop; never make a voice any other way. list: true gives the stock voices.",
+     "inputSchema": {"type": "object", "properties": {"text": {"type": "string"}, "voice": {"type": "string"}, "style": {"type": "string"}, "speed": {"type": "number", "minimum": 0.5, "maximum": 2},
+                     "skill": {"type": "string"}, "add_at": {"type": "number"}, "id": {"type": "string"}, "list": {"type": "boolean"}}}},
 ]
 ONLY = [x for x in os.environ.get("EDITOR_TOOLS", "").split(",") if x]          # an agent of the crew gets only what its job needs
 if ONLY: TOOLS = [t for t in TOOLS if t["name"] in ONLY]
@@ -63,6 +78,34 @@ def found(a):
         return {"content": out}
     except Exception as e: return {"content": [{"type": "text", "text": f"find failed: {e}"}], "isError": True}
 
+def _say(text, err=False): return {"content": [{"type": "text", "text": text}], **({"isError": True} if err else {})}
+def fetched(a):
+    """the tool fetch, done here (code on this PC, a cheap model picks)"""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import finder, credits as C
+    v = a.get("video")
+    if v and not os.path.isfile(os.path.join(str(v), "project.json")): return _say("video must be the folder of a video (the folder that holds its project.json)", True)
+    try:
+        r = finder.fetch(a["line"], a["kind"], int(a.get("n") or 1), skill=a.get("skill"), video=a.get("video"), scope=a.get("scope") or ("video" if a.get("video") and not a.get("skill") else "skill"), tags=a.get("tags") or ())
+    except Exception as e: return _say(f"fetch failed: {type(e).__name__}: {str(e)[:300]}", True)
+    L = [f"- {x['id']} ({x['kind']}): {x['description']} [{x.get('licence') or 'licence unknown'}; {x['size_mb']} MB] {x['path']}" for x in r["got"]]
+    t = (f"Fetched {len(r['got'])} file(s), {r['mb']} MB, {C.show(r.get('credits', 0))}:\n" + "\n".join(L)) if r["got"] else "Nothing fetched."
+    if r["refused"]: t += "\nOver the allowance (a question went to the skill's waiting list): " + "; ".join(r["refused"])
+    if r["problems"]: t += "\nProblems: " + "; ".join(r["problems"][:5])
+    return _say(t)
+def voiced(a):
+    """the tool voice, done here: the voice service by code; laid into the open video by the app's own edit calls"""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import voice as V, credits as C, time
+    if a.get("list"): return _say("Stock voices: " + ", ".join(f"{v['name']} ({v['about']})" for v in V.service("google").voices()))
+    if not a.get("text") or not a.get("voice"): return _say("voice needs text and voice (a stock voice name; list: true lists them)", True)
+    try: r = V.make(a["text"], a["voice"], a.get("style", ""), float(a.get("speed") or 1.0), skill=a.get("skill"), video=a.get("video") or ("chat " + time.strftime("%Y-%m-%d")))   # the credits of the day's chat voices count as one video
+    except V.VoiceStopped as e: return _say(f"No voice: {e}. Nothing was made; do not make a voice any other way.", True)
+    t = f"Voice take {r['file']}: {r['length']} s, {r['chars']} characters, {C.show(r['credits'])}{'' if r['paid'] else ' (made before: not paid again)'}." + (f" Not heard back by speech-to-text: {' '.join(r['not_heard'])}" if r.get("not_heard") else "")
+    if a.get("add_at") is not None:
+        rid = a.get("id") or "vo_" + os.path.splitext(os.path.basename(r["file"]))[0][:12]
+        o = app("edit", {"calls": [{"do": "bring_in", "id": rid, "file": r["file"], "type": "voice", "text": V.spoken_words(r["text"])}, {"do": "add", "to": "voice", "kind": "voice", "id": "line_" + rid[3:], "resource": rid, "start": float(a["add_at"])}]})
+        t += "\n" + "\n".join(c.get("text", "") for c in o.get("content", []))
+    return _say(t)
+
 def main():
     sys.stdin.reconfigure(encoding="utf-8"); sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     for l in sys.stdin:
@@ -72,7 +115,7 @@ def main():
         m, p = q.get("method"), q.get("params") or {}; out = {"jsonrpc": "2.0", "id": q["id"]}
         if m == "initialize": out["result"] = {"protocolVersion": p.get("protocolVersion", "2025-06-18"), "capabilities": {"tools": {}}, "serverInfo": {"name": "editor", "version": "1"}}
         elif m == "tools/list": out["result"] = {"tools": TOOLS}
-        elif m == "tools/call": out["result"] = found(p.get("arguments") or {}) if p.get("name") == "find" else app(p.get("name"), p.get("arguments") or {})
+        elif m == "tools/call": out["result"] = {"find": found, "fetch": fetched, "voice": voiced}.get(p.get("name"), lambda x, n=p.get("name"): app(n, x))(p.get("arguments") or {})
         elif m == "ping": out["result"] = {}
         else: out["error"] = {"code": -32601, "message": f"unknown: {m}"}
         print(json.dumps(out, ensure_ascii=False), flush=True)

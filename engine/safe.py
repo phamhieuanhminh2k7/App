@@ -1,7 +1,7 @@
 # What every writer of the app's own files shares, so a file is whole or not there, two processes never interleave, a full disk says so
 # in plain words, a killed process is seen as gone, and one heavy job runs at a time (cache/heavy.lock, 20 minutes).
 import os, re, json, time, errno, uuid, ctypes
-APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TMP = os.path.join(APP, "cache", "tmp"); HEAVY = os.path.join(APP, "cache", "heavy.lock")
+APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TMP = os.path.join(APP, "cache", "tmp"); HEAVY = os.environ.get("HEAVY_LOCK") or os.path.join(APP, "cache", "heavy.lock")        # a test copy in a worktree shares the PC's one lock
 class DiskFull(OSError): pass
 def _full(e): return getattr(e, "errno", None) == errno.ENOSPC or getattr(e, "winerror", None) in (112, 39)
 FAIL = None                                                                    # tests: a function(path) that raises, to play a full disk
@@ -65,6 +65,7 @@ class Lock:
                 fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
                 with os.fdopen(fd, "w", encoding="utf-8") as h: h.write(json.dumps({"pid": os.getpid(), "at": time.time(), "since": time.strftime("%Y-%m-%d %H:%M"), "what": self.what}))
                 self.mine = True; return True
+            except PermissionError: return False                                # Windows: the lock file of another process is being removed ("delete pending"): held a moment longer, try again
             except FileExistsError:
                 if self.holder(): return False
                 try: os.remove(self.path)                                     # stale: its process is gone

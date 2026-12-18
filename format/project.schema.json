@@ -492,7 +492,13 @@
         "volume": { "type": "number", "minimum": 0, "description": "On top of loudness, by ear: 1 = leave it, 1.4 = louder" },
         "fade_in": { "type": "number", "minimum": 0 }, "fade_out": { "type": "number", "minimum": 0 },
         "effects": { "type": "array", "items": { "$ref": "#/$defs/effect" } },
-        "changes": { "type": "array", "items": { "$ref": "#/$defs/change" } }
+        "changes": { "type": "array", "items": { "$ref": "#/$defs/change" } },
+        "duck": { "description": "Music only: it goes down while anyone speaks and comes back up after. true = the usual (10 dB, 0.12 s down, 0.35 s up)",
+          "type": ["boolean", "object"], "additionalProperties": false, "properties": {
+            "by": { "type": "number", "minimum": 0, "maximum": 40, "description": "dB lower while someone speaks" },
+            "attack": { "type": "number", "minimum": 0, "maximum": 2, "description": "seconds it takes to go down, ending where the line starts" },
+            "release": { "type": "number", "minimum": 0, "maximum": 4, "description": "seconds it takes to come back up after the line" },
+            "bridge": { "type": "number", "minimum": 0, "maximum": 3, "description": "a pause between two lines shorter than this stays down" } } }
       }
     }
   }

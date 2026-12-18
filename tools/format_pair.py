@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE)
 os.environ.setdefault("FORMAT_SPEND", os.path.join(APP, "cache", "formats-test", "spend2.jsonl"))
 from format_lib import formats, ask, json_in, book
 from PIL import Image, ImageDraw, ImageFont
-LOCK = os.path.join(APP, "cache", "heavy.lock")
+LOCK = os.environ.get("HEAVY_LOCK") or os.path.join(APP, "cache", "heavy.lock")
 
 def heavy(fn, *a):
     """one heavy job at a time on this PC: waits while another's lock is younger than 20 minutes; removes only its own (engine/safe.py)"""

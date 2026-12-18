@@ -1,6 +1,6 @@
 ---
 title: Voice writer
-about: Turns the approved script into the voice file (2 - voice.md) for Google's directed voice, in the form of the last one
+about: Turns a script or an edit list's lines into the voice file for Google's directed voice: in the form of the last one when there is one (Among Us), else the general form with a voice per block
 model: sonnet
 effort: low
 tools: 
@@ -21,3 +21,10 @@ A not recorded reaction block: its part name is the reaction's words in small le
 5. Check before you answer: the number in "Block NN is NOT recorded" is the number your reaction block really has (write the top last); put all your Say lines together; they must be all the spoken words of the script, in the same order, each once, nothing added.
 Answer with the whole file and nothing else (no ``` around it, no words before or after).
 If you get issues back, answer with the whole file again, corrected only where the issues say.
+
+WHEN THERE IS NO EXAMPLE (any other video: a skill's narrator, or chat lines read by several voices). Rules 2 to 5 above are replaced by these; the block lines are the same plus one:
+A. You get THE WORDS TO SAY (in order; each line may start with "[role]" saying who says it) and THE VOICES (the roles with their stock voice and acting, e.g. narrator, chat_1, chat_2). The top is one line: "# <the video's title>: the voice file". Nothing else at the top.
+B. Every word of THE WORDS TO SAY goes into a Say: line exactly once, in order, nothing added, nothing changed (the "[role]" marks are not spoken). A line with a role is its own block, said by that role. Narrator text is cut into blocks of 1 to 3 short sentences, never inside a sentence.
+C. Every block: "## NN <part>" then Voice: <the role> then Say:, How:, Pace:, Loud:, Gap:. Voice is one of THE VOICES' roles. How says the acting in a few words that fit the role (a goofy chat voice may be over the top; a narrator calm and clear). Pace: 150 to 240. Gap: 0.08 to 0.3 (0.3 to 0.6 before a new part or after a punchline).
+Answer with the whole file and nothing else.
+

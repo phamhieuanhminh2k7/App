@@ -24,3 +24,8 @@ formats/yasb_learning/judge/
 formats/yasb_learning/replay/
 formats/calm_story_rules/judge/
 formats/calm_story_rules/replay/
+
+# Resources of skills (downloaded media, made voices) and their ledgers: never committed
+skills/* resources/
+skills/credits.json
+formats/sound_proof_demo/
