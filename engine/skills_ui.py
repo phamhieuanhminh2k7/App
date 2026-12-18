@@ -554,7 +554,11 @@ def graph(name, live=(), work=()):
         elif bid in ("write", "find", "build", "music_fx", "check", "judge"):
             j = next((j for j in F.jobs if j.get("id") in (k.get("jobs") or [])), None); line = _job_words(j) if j else "By code"
         elif bid == "voice_file": vw = (F.snd.get("voice") or {}).get("writer"); line = f"{MODEL.get(vw, vw)} writes the lines" if vw else "Writes what is said"
-        elif bid == "voices": line = f"Up to {int((cs.get('allowance') or {}).get('credits_per_video') or 0) or 'the allowed'} credits a video".replace("Up to the allowed credits", "Within the credits allowed")
+        elif bid == "voices":
+            try:
+                import resources as R
+                line = f"Paid in credits: at most {int(R.allowance(n)['credits_per_video']):,} a video" + ("" if F.key else "; the key file is not there")
+            except Exception: line = "Paid in credits, within the allowance"
         elif bid == "fetch": line = "Fetches what is missing, within the allowance"
         elif bid == "sound_check": line = "Measured only: nobody but you can hear it"
         elif bid == "out_video":
