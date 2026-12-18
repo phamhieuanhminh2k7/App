@@ -259,7 +259,8 @@ class App:
         what = a.get("do")
         if what == "start":
             if a.get("said") and self.chat and not (self.crew and self.crew.running()): self.pending_said = str(a["said"])[:4000]; self.pending_chips = a.get("mentions") if isinstance(a.get("mentions"), list) else None
-            return {"ok": True, "run": self.crew_start(a).out()}
+            try: return {"ok": True, "run": self.crew_start(a).out()}
+            finally: self.pending_said, self.pending_chips = "", None      # they belong to this start only, also when it was refused
         if what == "stop" and self.crew: self.crew.stop(a.get("job"))
         elif what == "again" and not a.get("job"):
             r = self.crew
@@ -280,11 +281,11 @@ class App:
         text = lambda s, bad=False: {"content": [{"type": "text", "text": s}], **({"isError": True} if bad else {})}
         try:
             if name != "videos" and not self.show: raise check.Refused("no video is open in the app")
-            if who.startswith("Crew:") and not (self.crew and self.crew.running() and self.crew.show is self.show): raise check.Refused("the crew was stopped")
+            if who.startswith("Crew") and not (self.crew and self.crew.running() and self.crew.show is self.show and who.startswith(f"Crew {self.crew.id}:")): raise check.Refused("the crew was stopped")
             if name == "edit":
                 calls = a.get("calls"); calls = json.loads(calls) if isinstance(calls, str) else calls; calls = [calls] if isinstance(calls, dict) else calls
                 if not isinstance(calls, list) or not calls: raise check.Refused('send calls: a list like [{"do": "show"}]')
-                ok, s = self.edit(calls, who or "Claude"); return text(s, not ok)
+                ok, s = self.edit(calls, re.sub(r"^Crew \S+:", "Crew:", who) or "Claude"); return text(s, not ok)
             if name == "look": f, s = self.look(a["at"], a.get("in")); return {"content": [{"type": "image", "data": base64.b64encode(f).decode(), "mimeType": "image/jpeg"}, *([{"type": "text", "text": s}] if s else [])]}
             if name == "videos":
                 if a.get("new"): self.new(a["new"], True, a.get("shape")); return text(f"The empty video \"{a['new']}\" is open. Its files lie in {self.show.dir}")

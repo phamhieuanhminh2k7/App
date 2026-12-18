@@ -8,7 +8,7 @@ APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.inse
 import crew
 
 AGENT_KEYS = {"title", "about", "model", "effort", "tools", "made_by"}
-STEP_KEYS = {"id", "title", "about", "agent", "code", "needs", "each", "gives", "back_to", "rounds", "task", "skip_if", "hears", "makes"}
+STEP_KEYS = {"id", "title", "about", "agent", "code", "needs", "each", "gives", "back_to", "rounds", "task", "skip_if", "hears", "makes", "file", "what", "tell", "model_file"}
 FLOW_KEYS = {"name", "about", "needs_from_you", "steps"}
 EFFORTS = ("low", "medium", "high"); TOOLS = ("edit", "look")
 

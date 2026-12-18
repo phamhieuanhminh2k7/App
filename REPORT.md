@@ -228,6 +228,9 @@ The owner asked for subagents that are mostly Haiku or Sonnet, with checkers, re
   (one Haiku checker for each part, sends mistakes back to its builder once) -> Sounds (Haiku) and Measure (code) -> Final review (Opus: sees every shot, sends mistakes back at most
   twice, writes the feedback). A builder that cannot do its part is replaced once by the next stronger model.
 - **Write the script** (`write_script`): Read the game (code) -> Write (Opus) -> Hook (Haiku) -> Facts (Sonnet) -> Final review (Opus) -> shows it and stops. The owner approves every script.
+- **Prepare the voice** (`prepare_voice`): after the script is approved. Read the script (code) -> Voice writer (Sonnet: the voice file in the form of the last video's) -> Voice
+  checker (Haiku: every word once, nothing added) -> saved as `script/2 - voice.md`, and it stops: the voice itself is a paid service that needs the owner's yes. Three test runs: all
+  570 words right and in order, $0.07 to $0.12, under a minute. It cut the script into 34 to 37 blocks where the owner's own file has 41.
 - **Do my notes** (`apply_notes`): small, clear changes on a finished video. Sort the notes (code: each note goes to the part of the video it speaks about) -> Fixer (Haiku, one for
   each part that has notes; picture and sound) -> Note checker (Haiku: was each note really done; sends back once). In the chat box the send button has a choice: Claude, or the crew.
   Three notes, one about sound: 30 seconds, $0.014. Two small changes in the main chat with Fable: $0.64 in a new chat, $3.9 in a very long one.
@@ -247,6 +250,7 @@ Measured on "If I'm Wrong, Eject Me" (164 s, 42 lines), always the same script, 
 | Crew, Haiku builders | $0.49 | 8 min | 95 |
 | Crew, Haiku builders, and the director makes the plan too | $0.84 | 9 min | 88 |
 | Script crew (not the video): writer, hook, facts, review | $0.75 | 2.5 min | - |
+| Voice file crew: writer and checker | $0.07 to $0.12 | under 1 min | - |
 | Do my notes: 3 small changes, checked | $0.014 | 30 s | - |
 
 - Nine Haiku checkers together cost about 1 cent; the Opus final reviewer about 22 cents. Most of the rest is the builders.
