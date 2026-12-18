@@ -272,3 +272,22 @@ Measured on "If I'm Wrong, Eject Me" (164 s, 42 lines), always the same script, 
 - A whole Short with crews only, added up: analysis $0.97 + script $0.75 + voice file $0.10 + build $0.50 = about $2.3 (under 5% of a 5-hour limit), not counting the main chat's own
   turns that start them. The same with Fable in the main chat was measured at about $16 (analysis and script $5.9 + $1.9, voice files $0.9, build $7.5).
 - Not tested: a recording no crew has seen before; a whole new video made with the crews from start to end in one go.
+
+## 12. Can a cheaper model do it with clearer instructions? (2026-12-18)
+An experiment on "I Solved It. They Voted Me Out.": 6 effects (flash and shake, sticker drop with bounce, whip pan, punch-in, freeze frame with label, numbers on a moment), 87 runs,
+each on a fresh copy, scored 0 to 10: half by code (timing, values, nothing else changed), half by a blind judge who saw frames without knowing model or level. Instructions in five
+levels, each holding the one before: L0 two sentences; L1 the functions; L2 one recipe per kind of effect; L3 exact numbers and a fixed way of working; L4 a whole worked example.
+
+| Model | L0 | L1 | L2 | L3 | L4 |
+|---|---|---|---|---|---|
+| Haiku | 5.7, $0.025 | 6.7, $0.004 | 7.8, $0.003 | 8.0, $0.003 | 8.2, $0.004 |
+| Sonnet | 5.2, $0.113 | 7.3, $0.058 | 6.8, $0.051 | 8.2, $0.052 | 8.2, $0.070 |
+| Opus (3 tasks only) | 6.7, $0.207 | - | 8.3, $0.101 | - | 8.0, $0.129 |
+
+- Yes: with one page of recipes Haiku reached Opus (8.2 against 8.3 on Opus's three tasks) at about a thirty-fifth of the cost.
+- More instructions stop helping after the recipes (L2) for Haiku and Opus, after the fixed way of working (L3) for Sonnet. The worked examples (L4) never beat L3 and made Sonnet a third dearer.
+- Too few instructions cost the most: at L0 the agents guess (Haiku about 20 refused calls a run, six times the cost).
+- Hard whatever the instructions: aiming at the right player, where a label goes, the freeze frame. Those need eyes on the result, not more words.
+- The engine cannot do: glitch, motion blur, mask or iris wipes, push or slide between shots, smooth speed ramps, typewriter or count-up text, 3D flips, colour grading.
+- Weak points of the test: one run in most cells, differences under 1 point are noise, shakes and whip pans are hard to judge from stills, Opus did 3 of the 6 tasks.
+- From it: `crew/effects.md` (the recipes that earned their place) and the agent Animator (Haiku). Everything else: `cache/experiment/` (report, every run, the five texts, pictures).
