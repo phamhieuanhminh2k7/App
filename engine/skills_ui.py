@@ -156,6 +156,9 @@ def payback(est, cards_):
     if est.get("payback"): return str(est["payback"])
     hi = float(est.get("high") or 0)
     if hi <= 0: return ""
+    v = est.get("video") or {}
+    if v.get("flagship") is not None and v.get("skill") is not None:
+        a = est.get("pays_back_after"); return f"Creating it costs up to ${hi:.2f}. One video costs about ${v['flagship']:.2f} with the flagship and about ${v['skill']:.2f} with the skill." + (f" It pays back after about {a} video{'s' if a != 1 else ''}." if a else " It pays back only once it is built: first make one or two videos with it.")
     fl = [c["price"]["flagship"] for c in cards_ if c["price"]["flagship"]]; nw = [c["price"]["now"] for c in cards_ if c["price"]["now"]]
     f, k = (sum(fl) / len(fl)) if fl else 2.0, (sum(nw) / len(nw)) if nw else 0.10; n = max(1, -(-hi // max(0.01, f - k)))
     return f"Creating it costs up to ${hi:.2f}. One video costs about ${f:.2f} with the flagship and about ${k:.2f} with the skill. It pays back after about {int(n)} video{'s' if n != 1 else ''}."
@@ -230,6 +233,13 @@ def path(name):
            "build": ("Ask Claude to build it", "ask", "Claude takes the first videos apart and tells you the cost before anything is paid."),
            "trial": ("Make a video with this skill", "video", "Watch it: your notes teach the skill."),
            "auto": ("Make a video with this skill", "video", "")}[now]
+    if has("path"):                                                              # the other side says it too: its words and counts win
+        try:
+            r = SK.path(n); k = {"learn": "learn", "first videos": "first", "build": "build", "trial": "trial", "automated": "auto"}.get(r.get("stage"), now); now = k
+            order = [x[0] for x in S]; cnt = r.get("counts") or {}
+            S = [(a, b, order.index(a) < order.index(k) or (a == "learn" and learnt), (f"{cnt['examples'][0]} of {cnt['examples'][1]} first videos made" if a == "first" and cnt.get("examples") else f"{cnt['trial'][0]} of {cnt['trial'][1]} trial videos passed" if a == "trial" and cnt.get("trial") and built else w)) for a, b, ok, w in S]
+            if (r.get("next") or {}).get("words"): nxt = (nxt[0], nxt[1], r["next"]["words"])
+        except Exception as e: print("skills.path:", repr(e), flush=True)
     return {"now": now, "steps": [{"id": k, "title": t, "state": "done" if ok else "now" if k == now else "later", "count": w} for k, t, ok, w in S], "next": {"label": nxt[0], "do": nxt[1], "why": nxt[2], "text": f"Build the skill {pretty(n)}. Tell me the cost first."}}
 def cards(reading=()):
     out = _cards(reading)
@@ -240,6 +250,10 @@ def cards(reading=()):
 # ---------- what it needs from the owner ----------
 def needs(name):
     n = slug(name); d = show(n); given = formats.read(n, "given.json", {}) or {}; out = []
+    for m in d.get("material") or []:
+        f = [x for x in [m.get("path")] if x] + [str(x) for x in (m.get("given") or []) if isinstance(x, str)]
+        out.append({"id": m.get("id"), "what": m.get("what", ""), "why": m.get("why", ""), "kind": "file", "required": True, "many": False, "files": f, "there": bool(m.get("have"))})
+    if out: return out
     for x in d.get("needs") or []:
         files = [f for f in (given.get(x.get("id")) or x.get("files") or [])]
         out.append({"id": x.get("id"), "what": x.get("what", ""), "why": x.get("why", ""), "kind": x.get("kind", ""), "required": x.get("required", True), "many": x.get("many", False), "files": files, "there": bool(files or x.get("there") or x.get("have"))})
@@ -248,7 +262,8 @@ def give(name, nid, paths):
     n = slug(name); paths = [str(p).replace("\\", "/") for p in paths]
     if not paths: raise ValueError("choose a file")
     if not any(x["id"] == nid for x in needs(n)): raise ValueError("this skill does not ask for that")
-    if has("give"): SK.give(n, nid, paths)
+    if has("give"):
+        for x in paths[:1] if any(m.get("id") == nid for m in show(n).get("material") or []) else paths: SK.give(n, nid, x)
     else:                                                                        # stand-in: the choice is kept beside the skill
         g = formats.read(n, "given.json", {}) or {}; g[nid] = sorted(set(g.get(nid, []) + paths)); formats.write(n, "given.json", g)
     diary.note("skill", event="given", skill=n, what=nid, files=len(paths)); return needs(n)

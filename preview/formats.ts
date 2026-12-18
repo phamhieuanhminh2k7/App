@@ -254,7 +254,7 @@ function tabWaiting(f: Detail) {
   return box;
 }
 /** the words of a choice */
-function nice(q: Item, c: string) { if (q.kind === "compare") { if (q.videos.some(v => v.label === c)) return `${c} is better`; if (c.toLowerCase() === "same") return "The same"; } return c.charAt(0).toUpperCase() + c.slice(1); }
+function nice(q: Item, c: string) { if (q.kind === "watch") { if (c === "accept" || c === "Good") return "Good"; if (c === "notes") return "Send my notes"; } if (q.kind === "compare") { if (q.videos.some(v => v.label === c)) return `${c} is better`; if (c.toLowerCase() === "same") return "The same"; } return c.charAt(0).toUpperCase() + c.slice(1); }
 function item(f: Detail, q: Item) {
   const c = make("div", "fitem"), choices = q.choices?.length ? q.choices : q.kind === "compare" ? [...q.videos.map(v => v.label), "same"] : q.kind === "watch" ? ["Good"] : ["Yes", "No"];
   c.append(make("div", "fq", q.question)); if (q.why) c.append(make("small", "fwhy", `Why you are asked: ${q.why}`));
@@ -264,7 +264,7 @@ function item(f: Detail, q: Item) {
   let scope = "from now on"; const sc = make("div", "fscope");
   if (q.scope_question) { sc.setAttribute("role", "radiogroup"); for (const [k, t] of [["this video", "Only this video"], ["from now on", "From now on"]]) { const b = make("button", "fpick", t) as HTMLButtonElement; b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", String(k === scope)); b.onclick = () => { scope = k; for (const x of sc.children) x.setAttribute("aria-checked", String(x === b)); }; sc.append(b); } }
   const row = make("div", "fchoice-row");
-  for (const ch of choices) { const b = make("button", "", nice(q, ch)) as HTMLButtonElement; b.onclick = async () => { for (const x of row.querySelectorAll("button")) (x as HTMLButtonElement).disabled = true; const a = await post("format", { do: "answer", name: f.name, id: q.id, choice: ch, note: text.value.trim(), ...(q.scope_question ? { scope } : {}) }); if (!a) { for (const x of row.querySelectorAll("button")) (x as HTMLButtonElement).disabled = false; return; } if (a.did) note(a.did); await news(); if (shown() && dirty) paint(); }; row.append(b); }
+  for (const ch of choices) { const b = make("button", "", nice(q, ch)) as HTMLButtonElement; b.onclick = async () => { if (q.kind === "watch" && ch === "notes" && !text.value.trim()) { note("Write what to change first."); return; } for (const x of row.querySelectorAll("button")) (x as HTMLButtonElement).disabled = true; const a = await post("format", { do: "answer", name: f.name, id: q.id, choice: ch, note: text.value.trim(), ...(q.scope_question ? { scope } : {}) }); if (!a) { for (const x of row.querySelectorAll("button")) (x as HTMLButtonElement).disabled = false; return; } if (a.did) note(a.did); await news(); if (shown() && dirty) paint(); }; row.append(b); }
   c.append(row, text); if (q.scope_question) c.append(sc); return c;
 }
 /** two (or more) videos that play as one: one button, one scrubber, jump marks */

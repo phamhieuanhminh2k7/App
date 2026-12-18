@@ -13,7 +13,7 @@ export async function open(post: Post, note: (t: string) => void, name: string, 
   if (!L.length) f.append(make("p", "fhint", "This skill asks for nothing: just start."));
   for (const x of L) {
     const box = make("div", "skrun-in"); box.append(make("div", "caption", `${x.what}${x.required ? "" : " (if you like)"}`));
-    if (["text", "seconds", "number"].includes(x.kind)) { const t = x.kind === "text" ? document.createElement("textarea") : document.createElement("input"); if (x.kind !== "text") (t as HTMLInputElement).type = "number"; if (x.kind === "text") (t as HTMLTextAreaElement).rows = 2; t.setAttribute("aria-label", x.what); t.oninput = () => { confirmed = false; go.textContent = "Show the cost"; }; texts[x.id] = t; box.append(t); }
+    if (["text", "seconds", "number"].includes(x.kind)) { const t = x.kind === "text" ? document.createElement("textarea") : document.createElement("input"); if (x.kind === "text") (t as HTMLTextAreaElement).rows = 2; t.setAttribute("aria-label", x.what); t.oninput = () => { confirmed = false; go.textContent = "Show the cost"; }; texts[x.id] = t; box.append(t); }
     else { const list = make("small", "fhint", "Nothing chosen"), pick = make("button", "", "Choose...") as HTMLButtonElement; pick.type = "button"; pick.onclick = async () => { const r = await post("skill", { do: "pick_files" }); const got: string[] = r?.files ?? []; if (!got.length) return; files[x.id] = x.many ? [...new Set([...(files[x.id] ?? []), ...got])] : got.slice(0, 1); list.textContent = files[x.id].map(base).join(", "); confirmed = false; go.textContent = "Show the cost"; }; box.append(pick, list); }
     f.append(box);
   }

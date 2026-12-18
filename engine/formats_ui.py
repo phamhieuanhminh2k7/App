@@ -35,7 +35,10 @@ def queue(fmt, waiting=False):
     return [{**i, **{k: plain(i[k]) for k in ("question", "why") if isinstance(i.get(k), str)}} for i in items if not waiting or i.get("answer") is None]
 def answer(fmt, qid, choice, note="", scope=None):
     f = getattr(formats, "answer", None)
-    if f: out = f(fmt, qid, choice, note, scope) if scope else f(fmt, qid, choice, note)
+    try: import skills as SK
+    except ImportError: SK = None
+    if SK and os.path.isfile(formats.home(fmt, "skill.json")): out = SK.answer(fmt, qid, choice, note, scope)         # a skill: a note "from now on" is learnt too
+    elif f: out = f(fmt, qid, choice, note, scope) if scope else f(fmt, qid, choice, note)
     else:                                                                    # on this side: the answer is kept; what follows waits for formats.answer
         Q = formats.read(fmt, "queue.json") or {"items": []}; it = next((i for i in Q["items"] if i.get("id") == qid), None)
         if not it: raise ValueError(f"there is no item {qid} in the list of {fmt}")
