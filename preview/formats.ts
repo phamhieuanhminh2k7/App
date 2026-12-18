@@ -385,7 +385,7 @@ function canvasTop(g: canvas.Graph, again: () => void, openBox: (id: string) => 
   head.append(make("span", "grow"));
   const live = make("div", "fwork-slot stoppable"); live.dataset.format = g.name; live.hidden = true;
   // Build: plan and cost first
-  const build = btn(g.creating === "working" ? "Building..." : g.built ? "Built" : "Build", g.built ? "" : "main", async () => {
+  const build = btn(g.creating === "working" ? "Building..." : g.built ? "Built" : "Build", g.built || !g.build.ok ? "" : "main", async () => {
     if (!g.build.ok) { note(`Not plugged in yet:\n${listEach(g.build.missing)}`); if (g.build.missing[0]) openBox(g.build.missing[0].id); return; }
     if (g.draft) {
       const pl = await post("skill", { do: "plan", ...g.body }); if (!pl) return; if (!pl.estimate) { note(pl.why || "No plan could be made."); return; }

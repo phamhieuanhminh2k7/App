@@ -12,7 +12,7 @@
 .skc-bar > b { font-weight: 600; }
 .skc-miss { display: flex; flex-wrap: wrap; gap: 6px; }
 .skc-chip { font-size: 12.5px; padding: 2px 10px; border-radius: 20px; border-color: color-mix(in srgb, var(--warn) 55%, var(--line2)); max-width: 520px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.skc-wrap { position: relative; height: calc(100vh / var(--z) - 190px); min-height: 420px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--side) 60%, var(--back)); overflow: hidden; }
+.skc-wrap { position: relative; min-height: 360px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--side) 60%, var(--back)); overflow: hidden; }
 .skc-area { position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none; } .skc-area.grab { cursor: grabbing; }
 .skc-in { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 .skc-lane { position: absolute; border-radius: 12px; border: 1px dashed var(--line); background: color-mix(in srgb, var(--back) 40%, transparent); }
@@ -60,6 +60,10 @@
 .skc-plist { display: flex; flex-direction: column; gap: 4px; max-height: 340px; overflow-y: auto; } .skc-plist label { display: flex; gap: 8px; align-items: center; }
 .skc-plan { margin: 8px 0; padding-left: 20px; } .skc-plan li { margin: 3px 0; }
 @media (max-width: 900px) { .skc-legend { display: none; } }
-.skc-uses { display: flex; gap: 4px; margin-top: auto; } .skc-uses span { font-size: 10.5px; line-height: 15px; padding: 0 6px; border-radius: 4px; border: 1px solid var(--line2); color: var(--faint); }
+.skc-uses { display: flex; flex-wrap: nowrap; overflow: hidden; gap: 4px; margin-top: auto; } .skc-uses span { white-space: nowrap; max-width: 92px; overflow: hidden; text-overflow: ellipsis; flex: none; font-size: 10.5px; line-height: 15px; padding: 0 6px; border-radius: 4px; border: 1px solid var(--line2); color: var(--faint); }
 .skc-uses span.st-needs { color: var(--warn); border-color: var(--warn); }
 button.off { opacity: .5; }
+.skc-box.hl { box-shadow: 0 0 0 2px var(--clay); } .skc-uses span.hl { border-color: var(--clay); color: var(--clay); }
+.skc-head button.off, button.off { opacity: .45; background: var(--card); border-color: var(--line2); color: var(--soft); cursor: not-allowed; }
+.skc-side { position: fixed; top: 0; bottom: auto; height: calc(100vh / var(--z)); z-index: 12; }
+.skc-box:has(.skc-uses) .skc-line { -webkit-line-clamp: 1; }
