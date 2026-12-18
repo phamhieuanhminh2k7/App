@@ -1,0 +1,82 @@
+{
+  "about": "What the skill canvas draws. The server's graph(name) reads this file and the skill, and returns boxes, plugs, lines and states. See CANVAS.md.",
+  "lanes": [
+    {"id": "made", "title": "How this skill is made", "note": "plugged in once; changes when you rebuild"},
+    {"id": "keeps", "title": "What the skill keeps", "note": "plugged in once; grows over time"},
+    {"id": "each", "title": "What every video needs", "note": "asked for each video"},
+    {"id": "video", "title": "Making one video", "note": "what happens each time, left to right"}
+  ],
+  "states": {
+    "plugged": "Plugged in", "ready": "Ready", "needs": "Needs something", "unbuilt": "Not built yet",
+    "working": "Working", "failed": "Failed", "limit": "Waiting for a limit", "optional": "Optional, empty",
+    "without": "Runs without it"
+  },
+  "when": {
+    "always": "every skill",
+    "built": "the skill has pieces and a frame (state ready, trial or automated)",
+    "learning": "the skill has no pieces yet (state learning or rules)",
+    "has:sound.voice": "the skill's sound part names voices",
+    "has:sound.music": "the skill's sound part has music",
+    "has:sound.effects": "the skill's sound part has effects",
+    "has:find": "a beat has a find rule, or the skill has a job with id find",
+    "has:style": "the style has findings",
+    "missing:material": "at least one material item is not there and not switched to run without it"
+  },
+  "need": {
+    "name": "the skill has a name",
+    "videos": "finished videos were chosen to learn from (optional)",
+    "examples>=2": "two videos made in the app are kept as examples",
+    "words": "the owner wrote rules in their own words (optional)",
+    "style|words": "there is a style or there are rules",
+    "service:claude": "Claude is signed in for this app (the chat works)",
+    "service:voice": "the voice key file's path is set and a file is there",
+    "allowance": "storage, source option and credits per video are set (defaults count as set)",
+    "built": "pieces and a frame exist",
+    "writer": "the writer has a model",
+    "inputs": "asked in the Make a video form: every required input given for that video",
+    "material": "every material item is there, or switched to run without it"
+  },
+  "boxes": [
+    {"id": "src_videos", "lane": "made", "kind": "plug", "title": "Finished videos to learn from", "when": "always", "compulsory": "optional", "needs": ["videos"], "gives": ["learn"], "panel": "learn_from", "line": "count of videos chosen"},
+    {"id": "learn", "lane": "made", "kind": "step", "title": "Learn the style", "when": "always", "compulsory": "optional", "needs": ["videos", "service:claude"], "gives": ["style"], "panel": "what", "creation_step": "gather"},
+    {"id": "style", "lane": "made", "kind": "result", "title": "The style", "when": "always", "compulsory": "for_follow", "needs": ["style|words"], "gives": ["take_apart", "write"], "panel": "what", "line": "sure and unsure findings", "changes": "findings settle as try-outs are answered"},
+    {"id": "src_words", "lane": "made", "kind": "plug", "title": "Your own words", "when": "always", "compulsory": "optional", "needs": ["words"], "gives": ["style", "write"], "panel": "learned", "line": "count of rules, newest rule", "changes": "every note marked from now on adds a rule"},
+    {"id": "src_made", "lane": "made", "kind": "plug", "title": "Videos made here", "when": "always", "compulsory": "for_build", "needs": ["examples>=2"], "gives": ["take_apart"], "panel": "examples", "line": "n of 2 first videos"},
+    {"id": "take_apart", "lane": "made", "kind": "step", "title": "Take the videos apart", "when": "always", "compulsory": "for_build", "needs": ["examples>=2", "service:claude"], "gives": ["test"], "panel": "build", "creation_step": "take_apart"},
+    {"id": "test", "lane": "made", "kind": "step", "title": "Rebuild them to check", "when": "always", "compulsory": "for_build", "needs": [], "gives": ["who"], "panel": "build", "creation_step": "test"},
+    {"id": "who", "lane": "made", "kind": "step", "title": "Find the cheapest model for each job", "when": "always", "compulsory": "for_build", "needs": ["service:claude"], "gives": ["pieces"], "panel": "workflow", "creation_step": "who"},
+    {"id": "pieces", "lane": "made", "kind": "result", "title": "Pieces, kinds of moments, rules for finding", "when": "always", "compulsory": "for_run", "needs": ["built"], "gives": ["write", "find", "build"], "panel": "workflow", "line": "counts of pieces and kinds of moments; version and what changed last", "changes": "rebuilt on a big change; small changes touch single pieces"},
+
+    {"id": "services", "lane": "keeps", "kind": "group", "title": "Services", "when": "always", "note": "plugged in once for the whole app; never saved into a skill"},
+    {"id": "svc_claude", "lane": "keeps", "kind": "plug", "group": "services", "title": "Claude models", "when": "always", "compulsory": "for_build", "needs": ["service:claude"], "gives": ["learn", "take_apart", "who", "write", "judge"], "panel": "services", "line": "which model does which job"},
+    {"id": "svc_voice", "lane": "keeps", "kind": "plug", "group": "services", "title": "Voice service", "when": "has:sound.voice", "else": "add", "add_title": "+ Voice", "compulsory": "for_run", "needs": ["service:voice"], "gives": ["voices"], "panel": "voice", "line": "key file there or not; voices by role"},
+    {"id": "allowance", "lane": "keeps", "kind": "plug", "title": "Room, sources and price", "when": "always", "compulsory": "for_run", "needs": ["allowance"], "gives": ["fetch", "voices"], "panel": "allowance", "line": "MB used of allowed; source option; credits per video"},
+    {"id": "resources", "lane": "keeps", "kind": "each_material", "title": "{what}", "when": "always", "compulsory": "for_run_or_without", "needs": ["material"], "gives": ["build", "music_fx", "fetch"], "panel": "resources", "line": "there (count, MB) / missing / runs without it: {fallback}", "drop": true, "changes": "grows as things are fetched or given"},
+
+    {"id": "inputs", "lane": "each", "kind": "each_input", "title": "{what}", "when": "always", "compulsory": "required_flag", "needs": ["inputs"], "gives": ["write"], "panel": "make", "line": "required / optional; its type"},
+
+    {"id": "follow", "lane": "video", "kind": "step", "title": "The chat's Claude makes it by the style and rules", "when": "learning", "compulsory": "for_follow", "needs": ["style|words", "service:claude"], "gives": ["out_video"], "panel": "what", "note": "until the skill is built; the skill's first guess of its jobs is drawn faint beneath"},
+    {"id": "write", "lane": "video", "kind": "step", "title": "Write the list of moments", "when": "built", "compulsory": "for_run", "needs": ["built", "writer", "inputs", "service:claude"], "gives": ["find", "voice_file", "build"], "panel": "workflow", "run_step": "write", "jobs": ["beats", "edl", "words"], "line": "who writes it; proven or not"},
+    {"id": "find", "lane": "video", "kind": "step", "title": "Find things on screen", "when": "has:find", "compulsory": "for_run", "needs": [], "gives": ["build"], "panel": "workflow", "run_step": "find", "jobs": ["find", "aim"], "line": "by code"},
+    {"id": "voice_file", "lane": "video", "kind": "step", "title": "Write the voice file", "when": "has:sound.voice", "compulsory": "for_run", "needs": ["service:claude"], "gives": ["voices"], "panel": "voice", "run_step": "sound"},
+    {"id": "voices", "lane": "video", "kind": "step", "title": "Make the voices", "when": "has:sound.voice", "compulsory": "for_run", "needs": ["service:voice", "allowance"], "gives": ["build"], "panel": "voice", "run_step": "sound", "line": "credits per video so far"},
+    {"id": "fetch", "lane": "video", "kind": "step", "title": "Fetch what is missing", "when": "missing:material", "compulsory": "optional", "needs": ["allowance"], "gives": ["build", "music_fx"], "panel": "resources", "run_step": "sound"},
+    {"id": "skill_jobs", "lane": "video", "kind": "each_other_job", "title": "{does}", "when": "always", "compulsory": "for_run", "needs": [], "gives": ["build"], "panel": "workflow", "note": "every job of the skill whose id no step above claims (captions, fx, pictures, layout, ...), in the skill's own order", "line": "who does it; proven or not"},
+    {"id": "build", "lane": "video", "kind": "step", "title": "Build the video", "when": "built", "compulsory": "for_run", "needs": ["built", "material"], "gives": ["music_fx", "check"], "panel": "workflow", "run_step": "build", "jobs": ["build", "assemble", "render"]},
+    {"id": "music_fx", "lane": "video", "kind": "step", "title": "Music and effects", "when": "has:sound.music|has:sound.effects", "compulsory": "for_run", "needs": ["material"], "gives": ["check"], "panel": "resources", "run_step": "sound", "jobs": ["sound"]},
+    {"id": "check", "lane": "video", "kind": "step", "title": "Check the video", "when": "built", "compulsory": "for_run", "needs": [], "gives": ["sound_check", "judge"], "panel": "workflow", "run_step": "check", "jobs": ["checks", "check"]},
+    {"id": "sound_check", "lane": "video", "kind": "step", "title": "Check the sound by measuring", "when": "has:sound.voice|has:sound.music|has:sound.effects", "compulsory": "for_run", "needs": [], "gives": ["judge"], "panel": "waiting", "run_step": "sound_check", "line": "measured only: nobody but you can hear it"},
+    {"id": "judge", "lane": "video", "kind": "step", "title": "Judge", "when": "built", "compulsory": "for_run", "needs": ["service:claude"], "gives": ["out_video", "out_waiting"], "panel": "waiting", "jobs": ["review", "judge"], "line": "the first 3 videos of a version go to you"},
+    {"id": "out_video", "lane": "video", "kind": "out", "title": "The video", "when": "always", "panel": "made", "line": "videos made with this skill; real cost against the estimate"},
+    {"id": "out_waiting", "lane": "video", "kind": "out", "title": "Waiting for you", "when": "always", "panel": "waiting", "line": "count"}
+  ],
+  "bar": {
+    "empty": "Nothing is plugged in yet. Start with what it learns from.",
+    "follow": "The chat's Claude can follow this skill. To let it run by itself: {missing_for_build}",
+    "build": "Ready to build.",
+    "missing_build": "{n} things are not plugged in yet for building: {list}",
+    "missing_run": "{n} things are not plugged in yet: {list}",
+    "run": "Ready to make videos."
+  },
+  "changes": ["stage", "who does each job and how far it is proven", "rules learnt", "resources and megabytes", "version and what changed last", "what waits for you", "real cost against the estimate"]
+}
