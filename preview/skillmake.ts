@@ -3,8 +3,8 @@ import { make, question } from "./menu.js";
 
 type Post = (what: string, body: object) => Promise<any | null>;
 type Step = { id: string; title: string; state: "waiting" | "working" | "done" | "failed" | "skipped" | "stopped"; cost: number | null; note: string };
-export type Create = { name: string; state: "waiting" | "working" | "done" | "failed" | "stopped" | "limit" | "over"; steps: Step[]; estimate?: { low: number; high: number; why: string }; file: string | null; spent: number; kind?: string | null; starting?: boolean; interrupted?: boolean; problem?: string; until?: string | null; until_at?: number | null; asks?: string };
-type Plan = { steps: { id?: string; title: string; cost?: number | null; low?: number | null }[]; estimate: { low: number; high: number; why: string }; payback?: string };
+export type Create = { name: string; state: "waiting" | "working" | "done" | "failed" | "stopped" | "limit" | "over"; steps: Step[]; estimate?: { low: number; high: number; why: string; from?: string; real?: number }; file: string | null; spent: number; kind?: string | null; starting?: boolean; interrupted?: boolean; problem?: string; until?: string | null; until_at?: number | null; asks?: string };
+type Plan = { steps: { id?: string; title: string; cost?: number | null; low?: number | null }[]; estimate: { low: number; high: number; why: string; from?: string }; payback?: string };
 type Made = { name: string; title: string; folder: string; example_of: string[] };
 type Ctx = { post: Post; note: (t: string) => void; back: () => void; open: (name: string) => void; skillOf: (name: string) => { waiting: number; file: string | null } | null; reload: () => Promise<void> };
 
@@ -105,7 +105,7 @@ function paintPlan() {
   if (S.planWhy) { s.append(make("p", "fsaid", S.planWhy)); return; }
   if (!S.plan) { s.append(make("p", "fhint", "Working out the plan...")); return; }
   const ul = make("ol", "smk-plan"); for (const x of S.plan.steps) { const li = make("li", "", x.title); if (x.cost !== undefined && x.cost !== null) li.append(make("small", "", !x.cost ? " free" : x.low ? ` ${usd(x.low)} to ${usd(x.cost)}` : ` free, or up to ${usd(x.cost)}`)); ul.append(li); }
-  const e = S.plan.estimate, cost = make("p", "fsaid", e.high <= 0 ? "It costs nothing." : `It costs about ${usd(e.low)} to ${usd(e.high)}.`); if (e.why) cost.append(" ", e.why);
+  const e = S.plan.estimate, cost = make("p", "fsaid", e.high <= 0 ? "It costs nothing." : `It costs about ${usd(e.low)} to ${usd(e.high)}${e.from ? ` (${e.from === "measured" ? "worked out from what earlier jobs cost" : "a first guess, not measured yet"})` : ""}.`); if (e.why) cost.append(" ", e.why);
   const pay = S.plan.payback ? make("p", "fpay", S.plan.payback) : null;
   const go = btn(e.high <= 0 ? "Start (free)" : `Start: it costs about ${usd(e.low)} to ${usd(e.high)}`, "main", () => void start()); (go as HTMLButtonElement).disabled = locked() || starting; if (starting) go.textContent = "Starting...";
   s.append(ul, cost, ...(pay ? [pay] : []), go, make("small", "fhint", "Nothing is paid before you press this. This is the start: after it come first videos, the build and the trial."));
@@ -131,7 +131,7 @@ function progress() {
   else if (c.state === "failed") s.append(make("p", "fsaid", c.problem ? `What went wrong: ${c.problem}` : "Look at the step that says it did not work."));
   for (const x of c.steps) { const r = make("div", `smk-step st-${x.state}`), t = make("span", "smk-t"); t.append(make("b", "", x.title)); if (x.note) t.append(make("small", "", x.note)); r.append(make("span", "smk-s", ICON[x.state] ?? x.state), t, make("span", "smk-c", x.cost === null || x.cost === undefined ? "" : usd(x.cost))); ul.append(r); }
   const left = c.estimate && c.estimate.high > 0 ? Math.max(0, c.estimate.high - (c.spent ?? 0)) : 0;
-  const total = make("div", "smk-total", `So far: ${c.spent ? usd(c.spent) : "nothing paid"}${c.estimate && c.estimate.high > 0 ? ` of about ${usd(c.estimate.low)} to ${usd(c.estimate.high)}` : ""}`), row = make("div", "row smk-row");
+  const total = make("div", "smk-total", `So far: ${c.spent ? usd(c.spent) : "nothing paid"}${c.estimate && c.estimate.high > 0 ? ` of about ${usd(c.estimate.low)} to ${usd(c.estimate.high)}${c.estimate.from ? ` (${c.estimate.from === "measured" ? "from earlier costs" : "a first guess"})` : ""}` : ""}${c.state === "done" && c.estimate?.real ? `. It really cost ${usd(c.estimate.real)}.` : ""}`), row = make("div", "row smk-row");
   if (c.state === "working") row.append(btn("Stop", "", async () => { const r = await ctx.post("skill", { do: "stop", name: c.name }); if (r?.create) { S.create = r.create; draw(); } }), make("small", "fhint", "Stops after the step it is at. What is done is kept."));
   if (c.state === "stopped" || c.state === "failed" || c.state === "limit" || c.state === "over") row.append(btn(left > 0 ? `Go on (up to about ${usd(left)} more)` : "Go on", "main", async () => { const r = await ctx.post("skill", { do: "go_on", name: c.name }); if (r?.create) { S.create = r.create; draw(); watch(); } }), make("small", "fhint", c.state === "failed" ? "What is done is kept. Going on tries the rest again." : "What is done is kept."));
   s.append(ul, total, row); live.append(s); if (c.state === "done") live.append(result(c));
@@ -140,7 +140,7 @@ function result(c: Create) {
   const s = sec(0, "Your skill"), file = c.file ?? "", mine = ctx.skillOf(c.name);
   s.append(make("p", "", "The skill is one file:"), make("code", "smk-file", file || "(the file is not written yet)"));
   const row = make("div", "row smk-row");
-  if (file) row.append(btn("Show the file in its folder", "", () => void ctx.post("skill", { do: "reveal", name: c.name, file })), btn("Save a copy to...", "", async () => { const p = await ctx.post("skill", { do: "pick_save", name: c.name }); if (!p?.file) return; const r = await ctx.post("skill", { do: "save", name: c.name, file: p.file }); if (r?.file) ctx.note(`Saved a copy: ${r.file}`); }));
+  if (file) row.append(btn("Show the file in its folder", "", () => void ctx.post("skill", { do: "reveal", name: c.name, file })), btn("Save a copy to...", "", async () => { const p = await ctx.post("skill", { do: "pick_save", name: c.name }); if (!p?.file) return; const r = await ctx.post("skill", { do: "save", name: c.name, file: p.file }); if (r?.file) ctx.note(`Saved a copy: ${r.file}`); }), btn("Save a copy to share...", "", async () => { const p = await ctx.post("skill", { do: "pick_save", name: c.name }); if (!p?.file) return; const r = await ctx.post("skill", { do: "save", name: c.name, file: p.file, share: true }); if (r?.file) ctx.note(`Saved a copy to share: ${r.file}`); }));
   row.append(btn("Open this skill", "main", () => ctx.open(c.name)));
   if (videoOpen) row.append(btn("Use it on the open video", "", async () => { const r = await ctx.post("skill", { do: "use", name: c.name }); if (r?.ok) ctx.note(`The open video uses the skill ${S.name}.`); }));
   s.append(row);

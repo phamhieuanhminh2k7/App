@@ -271,6 +271,7 @@ def said(l):
     try: d = json.loads(l)
     except ValueError: return l
     if not isinstance(d, dict): return l
+    if d.get("state") == "busy": return "Another video is being made right now. Wait for it, then try again."
     st = d.get("steps"); note = FU_plain(d.get("note") or d.get("problem") or "")
     if isinstance(st, list):
         now_ = next((x for x in st if x.get("state") == "working"), None) or next((x for x in st if x.get("state") == "waiting"), None)

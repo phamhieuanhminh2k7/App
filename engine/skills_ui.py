@@ -59,7 +59,7 @@ def open_file(path):
     if not path.lower().endswith(".skill"): raise ValueError("this is not a skill file (a skill file ends with .skill)")
     r = sure("open", path); n = slug(r.get("name"))
     diary.note("skill", event="opened", skill=n, file=path.replace("\\", "/")); return n
-def save_to(name, path=None):
+def save_to(name, path=None, share=False):
     """writes the skill file (to its place, or to path: a copy the owner chose); returns the file written"""
     n = known(name)
     if path:
@@ -70,7 +70,7 @@ def save_to(name, path=None):
             try: d = json.load(open(path, encoding="utf-8")); ok = isinstance(d, dict) and "skill" in d
             except (OSError, ValueError): ok = False
             if not ok: raise ValueError("a file with that name is there already and it is not a skill file: choose another name")
-    f = sure("save", n, path) if path else sure("save", n)
+    f = sure("save", n, path, share=True) if share else sure("save", n, path) if path else sure("save", n)
     f = f.get("file") if isinstance(f, dict) else f
     if not f or not os.path.isfile(f): raise ValueError("the file could not be written")
     diary.note("skill", event="saved", skill=n, file=str(f).replace("\\", "/")); return str(f).replace("\\", "/")
@@ -118,17 +118,10 @@ def interrupted(name, c):
     except OSError: pass
     return c
 def settle(live=()):
-    """at the start of the app and before a page reads: every creation that says "working" and has no live work is stopped; runs the same"""
+    """at the start of the app and before a page reads: every creation that says "working" and has no live work is stopped (skills.runs does the same for runs)"""
     for n in FU.names():
         c = progress(n)
         if c and c.get("state") == "working" and n not in live: interrupted(n, c)
-        for f in FU.glob.glob(formats.home(n, "runs", "*", "run.json")):
-            try: r = json.load(open(f, encoding="utf-8"))
-            except (OSError, ValueError): continue
-            if r.get("state") == "working" and ("run:" + n) not in live:
-                r["state"] = "failed"; r["note"] = "The app was closed while this video was being made. Make it again."
-                try: json.dump(r, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-                except OSError: pass
 def say(c, alive=None):
     """what the page reads; alive: True/False when this app knows whether work on it is running"""
     if not c: return c
@@ -240,11 +233,11 @@ def needs(name):
     for m in d.get("material") or []:
         f = [x for x in [m.get("path")] if x]
         out.append({"id": m.get("id"), "what": m.get("what", ""), "why": m.get("why", ""), "kind": "file", "required": True, "many": (m.get("key") or m.get("id")) in ("meme", "voice", "sounds"), "files": f, "there": bool(m.get("have")),
-                    "instead": m.get("used_instead", ""), "where": m.get("there_in", "")})
+                    "instead": m.get("used_instead", ""), "where": m.get("there_in", ""), "trusted": m.get("trusted") is not False, "note": FU.plain(m.get("note") or "")})
     if out: return out
     for x in d.get("needs") or []:
         files = [f for f in (x.get("files") or [])]
-        out.append({"id": x.get("id"), "what": x.get("what", ""), "why": x.get("why", ""), "kind": x.get("kind", ""), "required": x.get("required", True), "many": x.get("many", False), "files": files, "there": bool(files or x.get("there") or x.get("have"))})
+        out.append({"id": x.get("id"), "what": x.get("what", ""), "why": x.get("why", ""), "kind": x.get("kind", ""), "required": x.get("required", True), "many": x.get("many", False), "files": files, "there": bool(files or x.get("there") or x.get("have")), "trusted": x.get("trusted") is not False})
     return out
 def give(name, nid, paths):
     n = known(name); paths = [str(p).replace("\\", "/") for p in paths]
@@ -270,9 +263,12 @@ def extra(name):
     for j in d.get("jobs") or []: pr[j.get("id")] = str(j.get("proven") or "").lower().startswith("whole")
     k = listed().get(n) or {}; f = file_of(n); st = d.get("style") or {}; F = [x for x in st.get("findings") or [] if isinstance(x, dict)]
     ok = lambda x: str(x.get("sure", "")).lower().startswith("sure")
-    r = {"file": f, "gone": gone(f), "path": path(n), "needs": needs(n), "proven": pr, "title": k.get("title") or pretty(n), "about_skill": FU.plain(d.get("about") or ""), **words_of(k, {})}
-    if d.get("about") or st.get("summary"): r["summary"] = FU.plain(st.get("summary") or d.get("about"))
+    r = {"file": f, "gone": gone(f), "path": path(n), "needs": needs(n), "proven": pr, "title": k.get("title") or pretty(n), "about_skill": FU.plain(d.get("about") or ""), "made": runs_of(n), "privacy": [FU.plain(x) for x in ((d.get("privacy") or {}).get("left") or [])][:6], **{a: b for a, b in words_of(k, {}).items() if a != "examples"}}      # "examples" there is a number: the page needs the list of examples
+    if st.get("summary"): r["summary"] = FU.plain(st["summary"])
     if F: r["sure"] = [{"id": x.get("id"), "area": "", "what": x.get("finding", ""), "why": x.get("why", ""), "videos": x.get("from", "")} for x in F if ok(x)]; r["unsure"] = [{"id": x.get("id"), "area": "", "what": x.get("finding", ""), "why": x.get("why", ""), "try": "", "videos": x.get("from", "")} for x in F if not ok(x)]
+    B = d.get("beats") or {}
+    if B: r["kinds"] = [{"name": pretty(i), "what": FU.plain(b.get("what", ""))} for i, b in B.items() if isinstance(b, dict) and b.get("what")][:14]
+    if d.get("rules"): r["rules"] = [{"id": x.get("id"), "rule": FU.plain(x.get("rule", "")), "scope": x.get("scope", "from now on"), "jobs": x.get("jobs") or [], "sure": x.get("sure", "sure"), "source": x.get("source") or {}, "added": x.get("added", ""), "active": x.get("active", True)} for x in d["rules"] if isinstance(x, dict)]
     return r
 # ---------- a video made with a skill (the form in the editor) ----------
 def inputs(name):
@@ -294,3 +290,23 @@ def run_command(name, inp):
     n = known(name); c = ["skill_run.py", n, f"--text={inp.get('text') or ''}", f"--title={inp.get('title') or pretty(n)}"]
     for f in inp.get("files") or []: c.append(f"--file={f}")
     return c + ["--go"]
+
+# ---------- the videos made with a skill (runs/<id>/run.json) ----------
+RUN_ID = re.compile(r"\d{4}_\d{6}")
+def runs_of(name, limit=12):
+    """the videos made with the skill, newest first, in the words the page shows; "Go on" is offered where a run stopped, failed, waits for the limit or went over its price"""
+    out = []
+    try: R = SK.runs(slug(name))
+    except Exception as e: print("skills.runs:", repr(e), flush=True); return out
+    for r in R[:limit]:
+        est = r.get("estimate") or {}; left = max(0.0, float(est.get("high") or 0) - float(r.get("worth") or 0))
+        out.append({"id": r.get("id"), "title": r.get("title") or "", "state": r.get("state") or "", "worth": round(float(r.get("worth") or 0), 3), "seconds": r.get("seconds"), "video": r.get("video_file") or "", "note": FU.plain(r.get("note") or r.get("asks") or ""),
+                    "until": r.get("until"), "until_at": r.get("until_at"), "left": round(left, 3), "goes_on": r.get("state") in ("stopped", "failed", "limit", "over") and bool(RUN_ID.fullmatch(str(r.get("id") or "")))})
+    return out
+def run_on_plan(name, rid):
+    n = known(name)
+    if not RUN_ID.fullmatch(str(rid or "")): raise ValueError("there is no such video")
+    r = next((x for x in runs_of(n, 200) if x["id"] == rid), None)
+    if not r or not r["goes_on"]: raise ValueError("this video cannot be gone on with")
+    return r
+def run_on_command(name, rid): return ["skill_run.py", known(name), f"--resume={rid}", "--go"]

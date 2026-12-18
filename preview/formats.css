@@ -122,3 +122,5 @@ dialog.make .kind { margin-top: 14px; } dialog.make .kind .caption { padding: 0 
 .fbusy span { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; } .fbusy.warn { border-color: color-mix(in srgb, var(--warn) 60%, transparent); background: color-mix(in srgb, var(--warn) 9%, var(--card)); }
 .smk-clear { margin-top: 8px; }
 .ffile-path, .smk-file { overflow-wrap: anywhere; }
+.fmade { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid var(--line); } .fmade .words { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+.fmade-s { font-size: 13px; color: var(--soft); } .fmade-s.st-done { color: var(--good); } .fmade-s.st-failed, .fmade-s.st-over { color: var(--warn); } .fmade-v { width: 150px; max-height: 260px; border-radius: 8px; background: #000; }

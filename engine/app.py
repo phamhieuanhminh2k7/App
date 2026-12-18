@@ -355,6 +355,7 @@ class App:
         fmt = re.sub(r"[^a-z0-9_]+", "_", str(a.get("format") or a.get("name") or "").lower()).strip("_")
         if not fmt: raise check.Refused("give the format a name")
         vids = [str(v) for v in (a.get("videos") or []) if str(v).strip()]
+        for v in vids: self.may(v)
         if fmt not in FU.names(): FU.formats.create(fmt, str(a.get("channel") or ""), str(a.get("about") or "")); diary.note("format", event="created", format=fmt, how="learn from finished videos")
         given, est = FU.learn_given(fmt, vids, a.get("titles") if isinstance(a.get("titles"), dict) else None); r = self.crew_start(given); self.tell({"type": "formats"}); return r, est
     def format_new(self, a):
@@ -370,7 +371,7 @@ class App:
         if video and os.path.isfile(video):
             try: shutil.copyfile(video, FU.formats.home(fmt, "examples", n, "video.mp4"))
             except OSError: pass
-        FU.belongs(self.show.dir) or FU.belong(self.show.dir, fmt); self.tell({"type": "formats"}); return n, c
+        SU.of(self.show.dir) or SU.use(self.show.dir, fmt); self.tell({"type": "formats"}); return n, c
     def format_start(self, fmt, kind, title, steps):
         w = FU.Work(self, fmt, kind, title, steps)
         if self.chat and self.show: w.entry = self.chat.say("work", w.words(), work=w.id, state="run")
@@ -514,6 +515,12 @@ class App:
                 try: self.begin(FU.Work(self, name, "run", f"Making a video with the skill {SU.pretty(name)}", [cmd]))
                 except check.Refused: self.shown(SU.run_key(name, inp)); raise                       # it was not started: the plan stays valid
                 diary.note("skill", event="used", skill=name, video="a new video made from its form"); return {"ok": True}
+            if what == "run_on_plan": r = SU.run_on_plan(name, a.get("run")); self.shown(SU.key_of("resume", name, r["id"])); return {"ok": True, **r}
+            if what == "run_on":
+                r = SU.run_on_plan(name, a.get("run")); key = SU.key_of("resume", name, r["id"]); self.shown_before(key, "what it still costs")
+                try: self.begin(FU.Work(self, name, "run", f"Going on with a video of the skill {SU.pretty(name)}", [SU.run_on_command(name, r["id"])]))
+                except check.Refused: self.shown(key); raise
+                diary.note("skill", event="used", skill=name, video="a video gone on with"); return {"ok": True}
             if what == "pick_skill":
                 for f in self.pick("skill", SU.SKILLS if os.path.isdir(SU.SKILLS) else None)[:1]: return {"file": f.replace("\\", "/")}
                 return {"file": ""}
@@ -536,7 +543,7 @@ class App:
             if what == "status": return {"ok": True, "create": SU.status(name, name in self.live())}
             if what == "stop": r = SU.stop(name, name in self.live()); self.tell({"type": "formats"}); return {"ok": True, "create": r}
             if what == "open": n = SU.open_file(self.may(a.get("file"))); self.tell({"type": "formats"}); return {"ok": True, "name": n}
-            if what == "save": f = SU.save_to(name, self.may(a.get("file"), True) if a.get("file") else None); self.tell({"type": "formats"}); return {"ok": True, "file": f}
+            if what == "save": f = SU.save_to(name, self.may(a.get("file"), True) if a.get("file") else None, bool(a.get("share"))); self.tell({"type": "formats"}); return {"ok": True, "file": f}
             if what == "reveal":
                 f = SU.file_of(name) if name else None
                 if not f and a.get("file"): f = self.may(a.get("file"))
