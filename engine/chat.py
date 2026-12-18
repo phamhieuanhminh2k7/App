@@ -15,6 +15,7 @@ ABOUT = """You are in the chat panel of the owner's own video app. Left of this 
 - Files they add to a message come as [file n: ...] with the place where the file lies. Pictures are shown to you as well; read any other file there if you need what is in it. To use one in the video, bring it in from that place.
 - Subagents: when the owner asks for them, or a skill says so, use them. The owner sees each one in the panel while it works, under the description you give it, so make that short and clear ("Watch part 3"). Start those that can work at the same time in one message. Then say in one sentence who does what; while they work, do not comment on each one that finishes.
 - The owner's plan has a limit, and everything you read or write counts, pictures most (one large picture is about 5,000 tokens). So: read only the part of a file you need, put several moments in one `look`, make contact sheets no wider than 1400 px, put changes that belong together in one `edit`, and do not look again at what did not change.
+- A video of a format (the [app] line names it): after doing a note of the owner, ask once "only this video, or from now on?"; "from now on" goes to the tool `format` (update). Making and teaching formats: skills workflow-builder, video-reader, video-judge.
 - The panel is narrow and the owner is not a programmer: answer in a few short plain sentences, no tables, no code, no file paths unless they ask. After a change, say what changed and at which second."""
 FIRST = "D:/Claude/Among us (2)"                                            # where Claude works until the owner chooses another folder: their games, their rules and their skills
 MODES = ("default", "acceptEdits", "auto")
@@ -43,6 +44,7 @@ def in_words(name, a):
     if name == "mcp__editor__look": return f"Looks at the picture at {', '.join(str(x) for x in (a.get('at') or [])[:8])} s" if isinstance(a.get("at"), list) else "Looks at the picture"
     if name == "mcp__editor__videos": return f"Starts a new video: {a['new']}" if a.get("new") else f"Opens the video {a['open']}" if a.get("open") else "Lists the videos"
     if name == "mcp__editor__export": return "Makes the video file"
+    if name == "mcp__editor__format": d = str(a.get("do") or "list"); f = str(a.get("format") or ""); return {"list": "Lists the formats", "show": f"Reads the format {f}", "learn": f"Starts the reader crew to learn {f}", "keep_example": "Keeps this video as an example", "build": f"{'Builds' if a.get('go') else 'Prices'} the workflow of {f}", "run": f"Makes a video with {f}", "judge": f"Judges a video of {f}", "update": f"Teaches {f}: {short(a.get('note', ''), 80)} ({a.get('scope', '')})", "queue": "Reads what waits for you", "answer": f"Answers {a.get('id', '')}", "back": f"Takes {f} back to version {a.get('version')}", "status": "Asks how far the format work is", "stop": "Stops the format work"}.get(d, f"Format: {d}")
     if name == "mcp__editor__crew": return f"Gives the crew's {str(a['agent']).replace('_', ' ')} a job" if a.get("agent") else f"Starts the crew: {str(a['flow']).replace('_', ' ')}" if a.get("flow") else f"Adds the agent {(a['make_agent'] or {}).get('title', '')} to the crew" if a.get("make_agent") else f"Writes the crew's flow {(a['make_flow'] or {}).get('name', '')}" if a.get("make_flow") else "Looks at the crew"
     if name in ("Bash", "PowerShell"): return a.get("description") or f"Runs: {short(a.get('command', ''), 80)}"
     if name == "Read": return f"Reads {f}"
@@ -158,7 +160,7 @@ class Chat:
         if not os.path.isdir(self.work): raise RuntimeError(f"the folder {self.work} is not there now. Choose another one above.")
         tools = {"mcpServers": {"editor": {"command": sys.executable.replace("pythonw.exe", "python.exe"), "args": [os.path.join(HERE, "tools.py")], "env": {"EDITOR_APP": self.address, "EDITOR_KEY": self.key}}}}
         cmd = [exe, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--permission-prompt-tool", "stdio", "--permission-mode", self.mode,
-               "--append-system-prompt", ABOUT, "--mcp-config", json.dumps(tools), "--strict-mcp-config", "--allowedTools", "mcp__editor,Skill(video-editor),Skill(crew-builder)"]
+               "--append-system-prompt", ABOUT, "--mcp-config", json.dumps(tools), "--strict-mcp-config", "--allowedTools", "mcp__editor,Skill(video-editor),Skill(crew-builder),Skill(video-reader),Skill(workflow-builder),Skill(video-judge)"]
         for d in self.extra: cmd += ["--add-dir", d]
         if self.model: cmd += ["--model", self.model]
         level = self.info.level(self.model, self.effort)

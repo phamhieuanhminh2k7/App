@@ -9,7 +9,7 @@ type Question = { question: string; header?: string; multiSelect?: boolean; opti
 type Given = { id: string; name: string; kind: string; size: number; thumb: string; path?: string };
 type Step = { text: string; says?: boolean; bad?: boolean };
 type Helper = { name: string; kind: string; model: string; state: "run" | "done" | "failed" | "stopped"; now: string; started: number; ended: number | null; tokens: number; uses: number; told: string; steps: Step[]; more?: number; report: string };
-type Entry = { id: string; kind: "crew" | "you" | "claude" | "tool" | "ask" | "error" | "note"; text: string; running?: boolean; result?: string; failed?: string; steps?: number; ask?: string; detail?: string; always?: boolean; by?: string; helper?: Helper; run?: string; done?: string; cost?: { from: number; to: number; new: number; read: number; out: number }; marks?: { file: string; title: string; note?: string }[]; files?: Given[]; said?: string; mentions?: Mention[]; questions?: Question[]; to?: string };
+type Entry = { id: string; kind: "work" | "crew" | "you" | "claude" | "tool" | "ask" | "error" | "note"; text: string; running?: boolean; result?: string; failed?: string; steps?: number; ask?: string; detail?: string; always?: boolean; by?: string; helper?: Helper; run?: string; done?: string; cost?: { from: number; to: number; new: number; read: number; out: number }; marks?: { file: string; title: string; note?: string }[]; files?: Given[]; said?: string; mentions?: Mention[]; questions?: Question[]; to?: string; work?: string; state?: string };
 type Full = { used: number; max: number; parts: { name: string; tokens: number; free: boolean }[] };
 export type Chosen = { model: string; effort: string; mode: string; context: Full | null; shorten?: boolean };
 export type All = Chosen & { log: Entry[]; busy: boolean; live: string; others: number; behind: number; resume: number };
@@ -102,6 +102,7 @@ function show(e: Entry) {
   if (e.kind === "claude") { write(box, e.text); if (e.cost) box.append(cost(e.cost)); }
   else if (e.kind === "ask") card(e, box);
   else if (e.kind === "crew") { const run = e.run!, was = runs.get(run); if (was) box.append(was); else void post("crew", { do: "run", id: run }).then((a: any) => { const r = a?.run ?? crew.runOf(run); if (r) { const c = crew.card(r); runs.set(run, c); box.append(c); } else box.append(make("div", "what", e.text)); if (low) toEnd(); }); el("lines").querySelector(":scope > .crew-here:not(:has(.ccard))")?.remove(); }
+  else if (e.kind === "work") { const run = e.state === "run", c = make("div", `fwork-chat${run ? " run" : ""}`); c.append(make("i"), make("span", "", e.text)); if (run && e.work) { const b = make("button", "", "Stop") as HTMLButtonElement; b.onclick = () => { b.disabled = true; void post("format", { do: "stop", id: e.work }); }; c.append(b); } box.append(c); }
   else if (e.helper) { helpers.set(e.id, e); box.append(helperLine(e)); }
   else if (e.kind === "tool") {
     const text = box.dataset.text = e.text + (e.steps ? ` (${e.steps} steps)` : ""), more = e.failed === "not done" ? "Not done." : e.failed ? "That did not work; Claude sees why." : e.result ?? "";

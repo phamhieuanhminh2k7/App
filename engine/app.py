@@ -13,7 +13,7 @@ from changes import History
 from chat import Chat, FIRST, same, program, size, in_words
 from claude_info import Info
 from library import Settings
-import render, library, diary, crew
+import render, library, diary, crew, formats_ui as FU
 from media import font
 
 OUT = "D:/Claude/Finished videos" if os.path.isdir("D:/Claude") else os.path.join(os.path.expanduser("~"), "Videos").replace("\\", "/")      # where finished videos go until the owner chooses
@@ -36,7 +36,7 @@ subprocess.Popen = Quiet
 class App:
     def __init__(self, port):
         self.port, self.key = port, secrets.token_urlsafe(24); self.address = f"http://127.0.0.1:{port}"; self.ears, self.guard, self.change = [], threading.Lock(), threading.RLock()
-        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.crew = None; self.news = []; self.mine = []; self.awake = False
+        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.crew = None; self.news = []; self.mine = []; self.awake = False; self.works = {}
         try: d = json.load(open(NOTE, encoding="utf-8"))
         except (OSError, ValueError): d = {}
         self.work = d.get("work") or (FIRST if os.path.isdir(FIRST) else APP); self.recent = d.get("recent") or [self.work]      # the folder Claude works in, and the ones before it
@@ -46,7 +46,7 @@ class App:
         s = json.dumps(o, ensure_ascii=False)
         with self.guard: ears = list(self.ears)
         for q in ears: q.put(s)
-    def state(self): s = self.show; return {"type": "state", "version": s.version, "problem": s.problem, "sound": s.sound, "left": s.left, "changed": s.changed, "who": s.who, "project": self.name(), "undo": s.steps()[0], "redo": s.steps()[1]} if s else {"type": "state", "version": 0, "problem": "", "sound": 0, "left": 0, "changed": [], "who": "", "project": None, "undo": 0, "redo": 0}
+    def state(self): s = self.show; return {"type": "state", "version": s.version, "problem": s.problem, "sound": s.sound, "left": s.left, "changed": s.changed, "who": s.who, "project": self.name(), "undo": s.steps()[0], "redo": s.steps()[1], "format": FU.belongs(s.dir)} if s else {"type": "state", "version": 0, "problem": "", "sound": 0, "left": 0, "changed": [], "who": "", "project": None, "undo": 0, "redo": 0, "format": None}
     # ---------- the videos ----------
     def videos(self):
         on = self.name() if self.chat and (self.chat.at_work() or self.chat.waits_for_limit()) else None; return [{**v, "working": v["name"] == on} for v in library.projects(APP)]
@@ -131,11 +131,12 @@ class App:
         """not this one after all. Only a copy the app made itself is deleted"""
         f = self.files.pop(i, None)
         if f and f["copied"] and os.path.exists(f["path"]): os.remove(f["path"])
-    def new(self, title, keep_chat=False, shape="short"):
+    def new(self, title, keep_chat=False, shape="short", fmt=None):
         title = " ".join(str(title).split())[:80] or "New video"; base = re.sub(r"[^a-z0-9]+", "_", title.lower()).strip("_")[:40] or "video"; name, n = base, 2
         while os.path.exists(os.path.join(APP, "projects", name)): name = f"{base}_{n}"; n += 1
         path = os.path.join(APP, "projects", name, "project.json"); ok, a = Edit(path).run([{"do": "new", "title": title, **SHAPES.get(shape, SHORT)}], "you")
         if not ok: raise check.Refused(a)
+        if fmt: FU.belong(os.path.dirname(path), fmt)
         self.open(path, keep_chat)
     def remember(self):
         os.makedirs(os.path.dirname(NOTE), exist_ok=True)
@@ -192,7 +193,7 @@ class App:
             except OSError as e: ok, why = False, f"it could not be put into {folder} ({e})"
         small = ""
         if ok and phone: m.update(text="the copy for the phone", share=1); self.tell({"type": "making", **m}); small = " (and a small copy for the phone)" if self.small_copy(f, os.path.dirname(tmp)) else ". The small copy for the phone did not work"
-        m.update(busy=False, share=1 if ok else 0, text=f"The video is ready: {os.path.basename(f)}{small}" if ok else f"The video could not be made: {why}", file=f if ok else ""); diary.note("export done", ok=ok, file=m["file"], seconds=round(time.time() - t0), why="" if ok else why); self.tell({"type": "making", **m})
+        m.update(busy=False, share=1 if ok else 0, text=f"The video is ready: {os.path.basename(f)}{small}" if ok else f"The video could not be made: {why}", file=f if ok else "", format=FU.belongs(os.path.dirname(path)) if ok else None); diary.note("export done", ok=ok, file=m["file"], seconds=round(time.time() - t0), why="" if ok else why); self.tell({"type": "making", **m})
     def picture(self, at):
         """this very moment as a picture in full size, for a thumbnail"""
         s = self.show; b = s.real(min(s.dr.count - 1, max(0, round(at * s.dr.fps)))); os.makedirs(self.out(), exist_ok=True); base = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "", s.plan["title"]).strip(" .")[:100] or "video"; name = os.path.basename(free(os.path.join(self.out(), f"{base} at {at:.1f} s.jpg")))
@@ -232,9 +233,10 @@ class App:
     # ---------- what the window and Claude ask for ----------
     def crew_start(self, a):
         """a whole flow, or one job for one agent"""
-        if not self.show: raise check.Refused("open a video first")
+        flow0 = next((f for f in crew.flows() if f["id"] == a.get("flow")), None) if a.get("flow") and not a.get("agent") else None; alone = bool(flow0 and flow0.get("video") is False)
+        if not self.show and not alone: raise check.Refused("open a video first")
         if self.crew and self.crew.running(): raise check.Refused("The crew is still at work. Wait until it is done, or stop it.")
-        if self.show.problem or not self.show.plan: raise check.Refused(self.show.problem or "The video is still being opened. Try again in a moment.")
+        if self.show and not alone and (self.show.problem or not self.show.plan): raise check.Refused(self.show.problem or "The video is still being opened. Try again in a moment.")
         if a.get("agent"): r = crew.Task(self, a["agent"], str(a.get("task") or ""), program)
         elif not a.get("flow") and a.get("plan"):                            # a plan made on the fly (crew-director); a flow's "plan" is its plan file
             try: r = crew.PlanRun(self, a["plan"], program, a.get("again_job"))
@@ -247,14 +249,18 @@ class App:
             r = crew.Run(self, flow, a, program, a.get("title") or "")
         self.crew = r; diary.note("crew", video=self.name(), run=r.id, flow=r.flow["id"], task=a.get("task"), given=a); said = getattr(self, "pending_said", ""); self.pending_said = ""
         chips = getattr(self, "pending_chips", None); self.pending_chips = None
-        if said: self.chat.say("you", said, to="crew", **({"mentions": [{k: m.get(k) for k in ("n", "kind", "id", "label", "at") if isinstance(m, dict)} for m in chips[:30]]} if chips else {}))                        # the owner's own words, sent to the crew instead of Claude
-        self.chat.say("crew", r.title, run=r.id); threading.Thread(target=self.crew_run, args=(r,), daemon=True).start(); return r
+        if said and self.chat: self.chat.say("you", said, to="crew", **({"mentions": [{k: m.get(k) for k in ("n", "kind", "id", "label", "at") if isinstance(m, dict)} for m in chips[:30]]} if chips else {}))                        # the owner's own words, sent to the crew instead of Claude
+        self.chat and self.show and self.chat.say("crew", r.title, run=r.id); threading.Thread(target=self.crew_run, args=(r,), daemon=True).start(); return r
     def crew_run(self, r):
-        r.tell(True); r.go(); said = {"done": "is done", "stopped": "was stopped", "failed": "did not get through"}[r.state]; words = r.report or next((j["report"] for j in reversed(r.jobs) if j["report"] and j["state"] in ("done", "failed") and j["agent"]), ""); self.news.append(f"the crew ({r.title}) {said}: {words}"[:1500])
+        r.tell(True); r.go()
+        if r.given.get("format") and r.state == "done":                         # the reader crew learnt a format's style: it comes into the format
+            try: got = FU.learnt(r.given["format"], str(r.given.get("work") or "")); got and setattr(r, "report", (r.report or "") + f" The style came into the format {r.given['format']}: {got['findings']} findings, {got['sure']} sure."); self.tell({"type": "formats"})
+            except (OSError, ValueError, KeyError) as e: print("format learnt:", repr(e), flush=True)
+        said = {"done": "is done", "stopped": "was stopped", "failed": "did not get through"}[r.state]; words = r.report or next((j["report"] for j in reversed(r.jobs) if j["report"] and j["state"] in ("done", "failed") and j["agent"]), ""); self.news.append(f"the crew ({r.title}) {said}: {words}"[:1500])
         if self.chat and self.show and r.video == self.name(): self.chat.say("note", f"The crew {said}" + (f", after {round(r.ended - r.started)} s" if r.ended and r.ended - r.started < 90 else f", after {round((r.ended - r.started) / 60)} min" if r.ended else "") + (f": {words.splitlines()[0][:300]}" if words and r.state != "stopped" else ". What it did so far stays in the video." if r.state == "stopped" else "."))
     def crew_state(self):
         old = []
-        for f in sorted(glob.glob(os.path.join(APP, "projects", "*", "crew", "*.json")), reverse=True)[:30]:
+        for f in sorted(glob.glob(os.path.join(APP, "projects", "*", "crew", "*.json")) + glob.glob(os.path.join(APP, "cache", "crew", "runs", "*.json")), key=os.path.basename, reverse=True)[:30]:
             d = crew.load(f, None)
             if d: old.append({k: d.get(k) for k in ("id", "flow", "video", "title", "state", "started", "ended", "worth", "percent")}); old[-1]["state"] = "stopped" if d.get("state") == "run" and not (self.crew and self.crew.id == d.get("id") and self.crew.running()) else d.get("state")      # the app was closed in the middle of it
         return {"flows": crew.flows(), "agents": crew.agents(), "kinds": crew.kinds(), "capability": crew.capability(), "runs": sorted(old, key=lambda x: -(x["started"] or 0)), "run": self.crew.out() if self.crew else None}
@@ -282,7 +288,7 @@ class App:
             L = next((p["lines"] for p in self.crew.parts if p["n"] == j["part"]), None); s0 = next((x for x in self.crew.steps if x["id"] == j["step"]), {})
             self.crew_start({"agent": j["agent"], "task": j.get("task") or f"{s0.get('task') or j['title']}" + (f" Only for the lines {L[0]} to {L[-1]}: look at what is there first, then make it better." if L else "")})
         elif what == "run":
-            f = next((f for f in glob.glob(os.path.join(APP, "projects", "*", "crew", "*.json")) if os.path.basename(f)[:-5] == str(a.get("id"))), None); d = crew.load(f, None) if f else None
+            f = next((f for f in glob.glob(os.path.join(APP, "projects", "*", "crew", "*.json")) + glob.glob(os.path.join(APP, "cache", "crew", "runs", "*.json")) if os.path.basename(f)[:-5] == str(a.get("id"))), None); d = crew.load(f, None) if f else None
             if d and d.get("state") == "run" and not (self.crew and self.crew.id == d["id"]): d["state"] = "stopped"; [j.update(state="stopped", now="") for j in d["jobs"] if j["state"] in ("run", "wait")]
             return {"ok": bool(d), "run": self.crew.out() if self.crew and d and self.crew.id == d["id"] else d}
         elif what in ("set", "reset", "step"): crew.change(a)
@@ -290,7 +296,8 @@ class App:
     def tool(self, name, a, who=""):
         text = lambda s, bad=False: {"content": [{"type": "text", "text": s}], **({"isError": True} if bad else {})}
         try:
-            if name != "videos" and not self.show and not (name == "crew" and (a.get("check_plan") or a.get("show") == "kinds")): raise check.Refused("no video is open in the app")
+            if name != "videos" and not self.show and not (name == "format" or name == "crew" and (a.get("check_plan") or a.get("show") == "kinds" or any(f["id"] == a.get("flow") and f.get("video") is False for f in crew.flows()))): raise check.Refused("no video is open in the app")
+            if name == "format": r = self.format_tool(a); return text(*r) if isinstance(r, tuple) else text(r)
             if who.startswith("Crew") and not (self.crew and self.crew.running() and self.crew.show is self.show and who.startswith(f"Crew {self.crew.id}:")): raise check.Refused("the crew was stopped")
             if name == "edit":
                 calls = a.get("calls"); calls = json.loads(calls) if isinstance(calls, str) else calls; calls = [calls] if isinstance(calls, dict) else calls
@@ -326,13 +333,120 @@ class App:
             raise check.Refused(f"there is no tool '{name}'")
         except (check.Refused, ValueError, KeyError, TypeError) as e: return text(f"Refused: {e}", True)
         except (Exception, SystemExit) as e: print("tool", name, "failed:", repr(e), flush=True); return text(f"The app made a mistake ({e.__class__.__name__}: {e}). Nothing was changed by this call.", True)
+    # ---------- formats: one kind of video of one channel (engine/formats_ui.py) ----------
+    def reading(self): return {self.crew.given.get("format")} if self.crew and self.crew.running() and self.crew.given.get("format") else set()
+    def formats_list(self): return {"formats": [FU.card(n, self.reading()) for n in FU.names()], "work": [w.view() for w in self.works.values()], "waiting": len(FU.waiting_all())}
+    def format_learn(self, a):
+        fmt = re.sub(r"[^a-z0-9_]+", "_", str(a.get("format") or a.get("name") or "").lower()).strip("_")
+        if not fmt: raise check.Refused("give the format a name")
+        vids = [str(v) for v in (a.get("videos") or []) if str(v).strip()]
+        if fmt not in FU.names(): FU.formats.create(fmt, str(a.get("channel") or ""), str(a.get("about") or "")); diary.note("format", event="created", format=fmt, how="learn from finished videos")
+        given, est = FU.learn_given(fmt, vids, a.get("titles") if isinstance(a.get("titles"), dict) else None); r = self.crew_start(given); self.tell({"type": "formats"}); return r, est
+    def format_new(self, a):
+        fmt = re.sub(r"[^a-z0-9_]+", "_", str(a.get("name") or "").lower()).strip("_")
+        if not fmt: raise check.Refused("give the format a name")
+        if fmt in FU.names(): raise check.Refused(f"there is a format '{fmt}' already")
+        FU.formats.create(fmt, str(a.get("channel") or ""), str(a.get("about") or "")); diary.note("format", event="created", format=fmt, how="from the videos made here"); self.tell({"type": "formats"}); return fmt
+    def format_keep(self, fmt=None, video=None):
+        if not self.show: raise check.Refused("open the video first")
+        fmt = fmt or FU.belongs(self.show.dir)
+        if not fmt: raise check.Refused("this video belongs to no format yet: choose one first")
+        n, c = FU.keep_example(fmt, self.show.dir, diary.LOGS)
+        if video and os.path.isfile(video):
+            try: shutil.copyfile(video, FU.formats.home(fmt, "examples", n, "video.mp4"))
+            except OSError: pass
+        FU.belongs(self.show.dir) or FU.belong(self.show.dir, fmt); self.tell({"type": "formats"}); return n, c
+    def format_start(self, fmt, kind, title, steps):
+        if any(w.state == "run" for w in self.works.values()): raise check.Refused("Other format work is still running. Wait for it (status), or stop it.")
+        w = FU.Work(self, fmt, kind, title, steps); self.works[w.id] = w
+        if self.chat and self.show: w.entry = self.chat.say("work", w.words(), work=w.id, state="run")
+        threading.Thread(target=w.go, daemon=True).start(); return w
+    def format_dry(self, fmt, steps):
+        """what the steps will cost, before anything is paid: the tools that know --dry say it; the others from what was measured"""
+        out, env = [], {**os.environ, "FORMAT_APP": NOTE, "FORMAT_SPEND": FU.SPEND, "PYTHONIOENCODING": "utf-8"}
+        for s in steps:
+            if s[0] in ("format_replay.py", "format_run.py") or (s[0] == "format_fact.py" and s[1:2] and s[1] in ("replay", "run")):
+                try: r = subprocess.run([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(FU.TOOLS, s[0]), *s[1:], "--dry"], cwd=APP, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)); said = (r.stdout + r.stderr).strip()[-600:]
+                except subprocess.TimeoutExpired: said = "(it took too long to say)"
+                out.append(f"{' '.join(s)}: {said or 'no estimate printed'}")
+            else: out.append(f"{' '.join(s)}: " + {"apart": "about $0.30 (Opus reads the examples once)", "choose": "free (code)", "add": "free (code)", "undo": "free", "param": "free (code)", "note": "about $0.001 (Haiku)"}.get(s[1] if len(s) > 1 else "", "about $0.05 to $0.30 (a judge)" if s[0] == "format_judge.py" else "not known before"))
+        return out
+    def format_tool(self, a):
+        what = str(a.get("do") or a.get("action") or "list"); fmt = str(a.get("format") or "") or (FU.belongs(self.show.dir) if self.show else "") or ""
+        need = lambda: FU.known(fmt) if fmt else (_ for _ in ()).throw(check.Refused("say which format"))
+        if what == "list":
+            L = [FU.card(n, self.reading()) for n in FU.names()]
+            return ("\n".join(f"{c['name']} ({c['channel'] or 'no channel'}): {c['stands']}. {c['more']} Examples {c['examples']}, runs {c['runs']}; one video: flagship ${c['price']['flagship'] or 0:.2f}, now ${c['price']['now'] or 0:.2f}; {c['waiting']} waiting for the owner" for c in L) or "No formats yet.") + (f"\nThe open video belongs to {FU.belongs(self.show.dir)}." if self.show and FU.belongs(self.show.dir) else ""),
+        if what == "show":
+            need(); d = FU.detail(fmt, self.reading())
+            return (f"{fmt}: {d['stands']}. {d['more']}\nAbout: {d['about']}\nStyle: {(d['summary'] or d['style'])[:1500]}\nSure ({len(d['sure'])}): " + "; ".join(x['what'][:120] for x in d['sure'][:12]) + f"\nTo try ({len(d['unsure'])}): " + "; ".join(f"{x['what'][:100]} -> {x['try'][:120]}" for x in d['unsure'])
+                    + "\nJobs (workflow v" + str(d['current']) + "): " + "; ".join(f"{j['id']} = {j['who']} ${j['price'] or 0:.3f} ({j['verdict'][:90]})" for j in d['jobs']) + "\nRules: " + ("; ".join(f"{r['id']} [{r['scope']}, {r['sure']}{'' if r.get('active', True) else ', removed'}] {r['rule'][:120]}" for r in d['rules']) or "none")
+                    + f"\nExamples: {', '.join(e['n'] + ' ' + e['title'] for e in d['examples']) or 'none'}\nWaiting for the owner: " + ("; ".join(f"{q['id']} ({q['kind']}): {q['question'][:120]}" for q in d['queue'] if q.get('answer') is None) or "nothing")),
+        if what == "learn":
+            r, est = self.format_learn({**a, "format": fmt}); return f"The reader crew started on {est['videos']} video(s) for the format {r.given['format']}: {est['words']} The owner sees it live in the card and on the page Formats; when it is done the style comes into the format by itself. Tell them that in one or two sentences and end your turn.",
+        if what == "keep_example":
+            n, c = self.format_keep(fmt or None); return f"The open video is now example {n} of {fmt or FU.belongs(self.show.dir)} (its chat cost ${c.get('flagship') or 0:.2f})."
+        if what in ("build", "run", "judge"):
+            need(); steps = FU.checked(fmt, a.get("steps") or ([["format_build.py", "apart", fmt]] if what == "build" else None)); key = json.dumps(steps)
+            if what == "build" and not a.get("go"):
+                self.format_asked = getattr(self, "format_asked", set()) | {key}; est = self.format_dry(fmt, steps)
+                return "Nothing was started. What it will cost:\n" + "\n".join(est) + "\nTell the owner the cost in one sentence; when they agree, call again with the same steps and go: true.",
+            if what == "build" and key not in getattr(self, "format_asked", set()): raise check.Refused("ask for the cost first: call build without go, tell the owner, then call again with go: true")
+            w = self.format_start(fmt, what, {"build": f"Building the workflow of {fmt}", "run": f"Making a video with the workflow of {fmt}", "judge": f"Judging a video of {fmt}"}[what], steps)
+            return f"Started ({w.id}): {len(steps)} step(s). The owner sees it live in the chat and on the page Formats. Call format(do: status, id: {w.id}) later, or end your turn and read the result with their next message.",
+        if what == "status":
+            W = [self.works[a["id"]]] if a.get("id") in self.works else list(self.works.values())[-3:]
+            return "\n\n".join(w.words() for w in W) or "No format work was started since the app opened.",
+        if what == "stop":
+            w = self.works.get(str(a.get("id"))) or next((w for w in reversed(list(self.works.values())) if w.state == "run"), None)
+            if not w: raise check.Refused("no format work is running")
+            w.stop(); return f"{w.title} is being stopped.",
+        if what == "update":
+            need(); note = str(a.get("note") or "").strip(); scope = str(a.get("scope") or "")
+            if not note or scope not in ("this video", "from now on"): raise check.Refused('give note (the owner\'s words) and scope: "this video" or "from now on" (ask the owner once if they did not say)')
+            src = str(a.get("video") or (self.name() if self.show else ""))
+            if scope == "this video":
+                r = FU.formats.learn(fmt, note, "this video", [], "sure", {"note": note, "video": src, "how": "owner"}); diary.note("format", event="updated", format=fmt, scope=scope, rule=r["id"], note=note)
+                return f"Kept as {r['id']}, for this video only: the workflow does not change.",
+            env = {**os.environ, "FORMAT_APP": NOTE, "FORMAT_SPEND": FU.SPEND, "PYTHONIOENCODING": "utf-8"}
+            try: r = subprocess.run([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(FU.TOOLS, "format_update.py"), "note", fmt, "From now on: " + note, "--source", src], cwd=APP, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=95, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            except subprocess.TimeoutExpired: raise check.Refused("sorting the note took too long; try again")
+            if r.returncode: return f"The note could not be sorted: {(r.stdout + r.stderr)[-800:]}", True
+            diary.note("format", event="updated", format=fmt, scope=scope, note=note, said=r.stdout[-1500:])
+            return "Recorded from now on. What the format tools say (the plan says what follows; a param or rule change is then done with build steps, e.g. format_update.py param, or a replay of the touched job):\n" + r.stdout[-2500:],
+        if what == "queue":
+            W = [{"format": fmt, "item": i} for i in FU.queue(fmt, True)] if fmt else FU.waiting_all()
+            return "\n".join(f"{x['format']} {x['item']['id']} ({x['item']['kind']}): {x['item']['question']} - choices {x['item'].get('choices') or [v['label'] for v in x['item'].get('videos', [])] + ['same']}" for x in W) or "Nothing waits for the owner.",
+        if what == "answer":
+            need(); o = FU.answer(fmt, str(a.get("id")), str(a.get("choice") or ""), str(a.get("note") or ""), a.get("scope")); self.tell({"type": "formats"}); return f"Answered {a.get('id')}: {o.get('did')}",
+        if what == "back":
+            need(); k = FU.back_to(fmt, a.get("version")); self.tell({"type": "formats"}); return f"The workflow of {fmt} is back to version {a.get('version')} (saved as version {k}).",
+        raise check.Refused("do is one of: list, show, learn, keep_example, build, run, judge, update, queue, answer, back, status, stop")
+    def format_do(self, a):
+        what = a.get("do"); fmt = str(a.get("name") or a.get("format") or "")
+        try:
+            if what == "pick": return {"files": [f.replace("\\", "/") for f in self.pick("files") if f.lower().rsplit(".", 1)[-1] in KINDS["video"]]}
+            if what == "estimate": return FU.estimate([str(v) for v in a.get("videos") or []])
+            if what == "learn": r, est = self.format_learn(a); return {"ok": True, "run": r.out(), "estimate": est}
+            if what == "create": return {"ok": True, "name": self.format_new(a)}
+            if what == "answer": o = FU.answer(FU.known(fmt), str(a["id"]), str(a.get("choice") or ""), str(a.get("note") or ""), a.get("scope") or None); self.tell({"type": "formats"}); return {"ok": True, "did": o.get("did", "")}
+            if what == "back": k = FU.back_to(FU.known(fmt), int(a["version"])); self.tell({"type": "formats"}); return {"ok": True, "version": k}
+            if what == "drop_rule": FU.drop_rule(FU.known(fmt), str(a["id"])); return {"ok": True}
+            if what == "keep_example": n, c = self.format_keep(fmt or None, (self.making or {}).get("file") if a.get("made") else None); return {"ok": True, "n": n, "cost": c.get("flagship")}
+            if what == "belong":
+                if not self.show: raise check.Refused("open a video first")
+                FU.belong(self.show.dir, fmt or None); diary.note("format", event="video joined" if fmt else "video left", format=fmt or None, video=self.name()); self.tell(self.state()); return {"ok": True}
+            if what == "stop": w = self.works.get(str(a.get("id"))); w and w.stop(); return {"ok": bool(w)}
+        except (ValueError, KeyError, OSError) as e: raise check.Refused(str(e))
+        return None
     def post(self, what, a):
         if what == "tool": return self.tool(a.get("name"), a.get("args") or {}, a.get("who") or "")
         if what == "crew": return self.crew_do(a)
+        if what == "format": return self.format_do(a)
         if what in ("edit", "say", "attach", "stop", "fresh", "choose", "export", "go_on", "shorten", "chat_back", "picture", "version", "answer", "stop_helper", "drop") and not self.show: raise check.Refused("Open a video first.")
         if what == "edit": ok, s = self.edit([{**c, "owner_said": "clicked in the app"} for c in a["calls"]], "you"); return {"ok": ok, "answer": s}
         if what == "open": self.open(self.there(a["name"])["path"])
-        elif what == "new": self.new(a.get("title"), shape=a.get("shape"))
+        elif what == "new": self.new(a.get("title"), shape=a.get("shape"), fmt=a.get("format"))
         elif what == "export": return {"answer": self.export(a.get("folder"), a.get("name"), a.get("phone"))}
         elif what == "rename":
             v = self.there(a["name"]); library.rename(APP, v["name"], a["title"]); diary.note("renamed", video=v["name"], title=a["title"])
@@ -363,7 +477,7 @@ class App:
         elif what == "go_on": self.chat.go_on() if a.get("yes") else self.chat.wait_until(0)
         elif what == "say":
             mine, self.mine, news, self.news = list(dict.fromkeys(self.mine)), [], self.news, []
-            self.chat.ask(a["text"], f"[app: video \"{self.show.plan['title'] if self.show.plan else self.name()}\" ({self.name()}); {a.get('context', '')}{'; since your last answer the owner ' + ' and '.join(mine) + ', so the video is not as you remember it: look with show before you change or describe it' if mine else ''}{'; since your last answer ' + ' | '.join(news) if news else ''}]", a.get("marks") or [], [self.files.pop(i) for i in a.get("files") or [] if i in self.files], a.get("mentions") or [])
+            self.chat.ask(a["text"], f"[app: video \"{self.show.plan['title'] if self.show.plan else self.name()}\" ({self.name()}){'; format ' + FU.belongs(self.show.dir) if FU.belongs(self.show.dir) else ''}; {a.get('context', '')}{'; since your last answer the owner ' + ' and '.join(mine) + ', so the video is not as you remember it: look with show before you change or describe it' if mine else ''}{'; since your last answer ' + ' | '.join(news) if news else ''}]", a.get("marks") or [], [self.files.pop(i) for i in a.get("files") or [] if i in self.files], a.get("mentions") or [])
         elif what == "answer": self.chat.answer(a["ask"], bool(a.get("yes")), bool(a.get("always")), a.get("answers"))
         elif what == "stop": self.chat.stop()
         elif what == "stop_helper": self.chat.stop_helper(a.get("id"))
@@ -454,6 +568,9 @@ class Answer(BaseHTTPRequestHandler):
             elif part == ["days"]: self.give(diary.days())
             elif part[0] == "day" and len(part) == 2 and part[1] in diary.days(): self.give(diary.told(part[1], in_words, {os.path.basename(v["name"]): v["title"] for v in library.projects(APP)}))
             elif part == ["recordings"]: self.give(a.recordings())
+            elif part == ["formats"]: self.give(a.formats_list())
+            elif part == ["format"]: self.give(FU.detail(q.get("name", [""])[0], a.reading()))
+            elif part == ["formatfile"]: self.stream(q.get("path", [""])[0])
             elif not s: self.give(b"", "text/plain", code=404)
             elif part == ["steps"]: self.give(a.steps())
             elif part == ["chats"]: self.give(a.chat.earlier())
@@ -466,6 +583,22 @@ class Answer(BaseHTTPRequestHandler):
             else: self.give(b"", "text/plain", code=404)
         except (BrokenPipeError, ConnectionError): pass
         except Exception as e: self.sorry(e)
+    def stream(self, path):
+        """a video or picture of a format (its runs, examples, the queue's videos), with Range, so the page can jump in it"""
+        f = os.path.abspath(path); ok = f.lower().endswith((".mp4", ".mov", ".webm", ".m4v", ".jpg", ".jpeg", ".png")) and os.path.isfile(f)
+        listed = {os.path.normcase(os.path.abspath(v.get("path", ""))) for n in FU.names() for i in FU.queue(n) for v in i.get("videos", []) if isinstance(v, dict)}
+        if not ok or not (os.path.normcase(f).startswith(os.path.normcase(APP) + os.sep) or os.path.normcase(f) in listed): return self.give(b"", "text/plain", code=404)
+        size = os.path.getsize(f); kind = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webm": "video/webm"}.get(os.path.splitext(f)[1].lower(), "video/mp4"); m = re.match(r"bytes=(\d*)-(\d*)", self.headers.get("Range", ""))
+        a0, b0 = (int(m[1]) if m[1] else max(0, size - int(m[2] or 0)), int(m[2]) if m[1] and m[2] else size - 1) if m else (0, size - 1); b0 = min(b0, size - 1)
+        self.send_response(206 if m else 200); self.send_header("Content-Type", kind); self.send_header("Accept-Ranges", "bytes"); self.send_header("Content-Length", str(b0 - a0 + 1)); self.send_header("Cache-Control", "no-store")
+        if m: self.send_header("Content-Range", f"bytes {a0}-{b0}/{size}")
+        self.end_headers()
+        with open(f, "rb") as h:
+            h.seek(a0); left = b0 - a0 + 1
+            while left > 0:
+                b = h.read(min(left, 1 << 20))
+                if not b: break
+                self.wfile.write(b); left -= len(b)
     def events(self):
         a = self.app; q = queue.Queue(); self.send_response(200); self.send_header("Content-Type", "text/event-stream"); self.send_header("Cache-Control", "no-store"); self.send_header("Connection", "close"); self.end_headers(); self.close_connection = True
         with a.guard: a.ears.append(q)

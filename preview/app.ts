@@ -6,9 +6,10 @@ import * as chat from "./chat.js";
 import * as composer from "./composer.js";
 import * as home from "./home.js";
 import * as crew from "./crew.js";
+import * as formats from "./formats.js";
 import { make, menu, choice, close, question } from "./menu.js";
 
-type State = { version: number; problem: string; sound: number; left: number; changed: string[]; who: string; project: string | null; undo: number; redo: number };
+type State = { version: number; problem: string; sound: number; left: number; changed: string[]; who: string; project: string | null; undo: number; redo: number; format?: string | null };
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 let project: string | null = null, version = 0, busy: Promise<void> = Promise.resolve(), last: State | null = null;
 
@@ -34,7 +35,8 @@ const context = () => player.plan ? `the preview stands at ${marks.moment(player
 // ---------- news from the engine ----------
 function state(s: State) { busy = busy.then(() => take(s)).catch(e => note(`The preview could not follow: ${e}`)); }
 async function take(s: State) {
-  last = s; if (s.project !== project) { project = s.project; version = 0; el("empty").hidden = true; if (made) making(made); player.forget(); strip.clear(); el("cover").hidden = false; void list(); void chat.crewHere(); }
+  last = s; el("format").querySelector("span")!.textContent = s.format ? `Format: ${formats.pretty(s.format)}` : "No format";
+  if (s.project !== project) { project = s.project; version = 0; el("empty").hidden = true; if (made) making(made); player.forget(); strip.clear(); el("cover").hidden = false; void list(); void chat.crewHere(); }
   if (!project) { if (!document.body.classList.contains("at-home")) goHome(); return; }
   if (s.version && s.version !== version) {
     version = s.version; await player.load(version); el("cover").hidden = true; el("empty").hidden = player.plan.tracks.some(t => t.items.length > 0);
@@ -64,14 +66,18 @@ function busyAt() {
   if (crewAtWork()) L[crewRun!.video] = "The crew is working"; if (crewWorks && !crewAtWork()) tellOwner("The crew is done."); crewWorks = crewAtWork();
   if (project && (chat.atWork() || r)) L[project] = chat.atWork() ? "Claude is working" : `Claude goes on at ${new Date(r * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`; home.atWork(L); }
 home.hooks.open = async name => { if (name !== project) { if (!await leave() || !await post("open", { name })) return; } goEdit(); };
-home.hooks.create = async (title, shape, ask) => { if (await leave() && await post("new", { title, shape })) { goEdit(); if (ask) chat.put(ask); } };
+home.hooks.create = async (title, shape, ask, format) => { if (await leave() && await post("new", { title, shape, ...(format ? { format } : {}) })) { goEdit(); if (ask) chat.put(ask); } };
 type Settings = { out: string; tell?: boolean; phone?: boolean; [k: string]: unknown };
-let settings: Settings = { out: "" }, exporting = "", made: Made | null = null; type Made = { busy: boolean; text: string; share: number; file: string; project?: string };
+let settings: Settings = { out: "" }, exporting = "", made: Made | null = null; type Made = { busy: boolean; text: string; share: number; file: string; project?: string; format?: string | null };
 let videos: { name: string; title: string; at: number }[] = [];
 async function list() { videos = await (await fetch("/videos")).json(); const t = videos.find(v => v.name === project)?.title ?? project ?? ""; el("videos").querySelector("span")!.textContent = t; if (!document.body.classList.contains("at-home")) document.title = t ? `${t} - Video app` : "Video app"; }
 const when = (s: number) => { const d = new Date(s * 1000), n = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 864e5); return n === 0 ? `today at ${d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}` : n === 1 ? "yesterday" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
 /** another video means another conversation: nothing that still works is stopped without a word */
 const leave = async () => { const ok = (composer.empty() || !!await question("Your message is not sent yet", "Going to another video throws it away.", "Throw it away")) && (!project || !(chat.atWork() || crewAtWork() || chat.restsUntil()) || !!await question(chat.atWork() || crewAtWork() ? "Claude is still working" : "Claude waits for the limit", `It is at work on "${videos.find(v => v.name === project)?.title ?? "another video"}". Going to another video stops it${chat.atWork() ? " and its subagents. What they did so far stays." : " from going on by itself."}`, "Stop it and go")); if (ok && !composer.empty()) composer.clear(); return ok; };
+async function chooseFormat() {
+  let L: { name: string }[] = []; try { L = (await (await fetch("/formats")).json()).formats ?? []; } catch { note("The formats could not be read."); return; } const mine = last?.format ?? null;
+  menu(el("format"), 300, box => box.append(make("div", "caption", "Kind of video of this video"), choice({ label: "No format", on: !mine, run: () => void post("format", { do: "belong", name: "" }) }), ...L.map(c => choice({ label: formats.pretty(c.name), on: c.name === mine, run: () => void post("format", { do: "belong", name: c.name }) }))));
+}
 async function choose() {
   await list(); menu(el("videos"), 340, box => box.append(choice({ label: "+ New video...", run: async () => { const t = await question("New video", "It starts empty. Then tell Claude what to make.", "Start", "Its title"); if (t && await leave()) void post("new", { title: t }); } }), make("hr"), make("div", "caption", "Your videos"), ...videos.map(v => choice({ label: v.title, about: `Changed ${when(v.at)}`, on: v.name === project, run: async () => { if (v.name !== project && await leave()) void post("open", { name: v.name }); } }))));
 }
@@ -80,7 +86,8 @@ function making(m: Made) {
   const b = el<HTMLButtonElement>("export"), was = exporting, here = m.busy && m.project === project; made = m; exporting = m.busy ? m.project ?? project ?? "" : ""; b.disabled = m.busy; b.title = m.busy && !here ? "Another video is being made into a file right now. One at a time" : "Makes the finished video file; you choose where it goes"; b.querySelector("span")!.textContent = here ? `Making the video: ${m.text}` : "Make the video file"; b.querySelector("i")!.style.width = here ? `${m.share * 100}%` : "0"; busyAt();
   if (!m.busy && was && m.project !== project) m.text = `"${videos.find(v => v.name === m.project)?.title ?? "Another video"}": ${m.text}`;
   if (!m.busy && was) tellOwner(m.text);
-  if (!m.busy && was) note(m.text, ...(m.file ? [["Show it in its folder", () => void post("reveal", { made: true })] as [string, () => void]] : []));
+  if (!m.busy && was) { const fmt = m.format, keep: [string, () => void][] = fmt && m.file ? [[`Keep as an example of ${formats.pretty(fmt)}`, async () => { const a = await post("format", { do: "keep_example", name: fmt, made: true }); if (a) note(`It is now example ${a.n} of ${formats.pretty(fmt)}.`); }]] : [];
+    note(m.text, ...(m.file ? [["Show it in its folder", () => void post("reveal", { made: true })] as [string, () => void]] : []), ...keep); }
 }
 /** where it goes and what it is called, then it starts */
 function makeFile() {
@@ -95,12 +102,12 @@ function makeFile() {
 }
 function connect() {
   const e = new EventSource("/events");
-  e.onmessage = m => { const o = JSON.parse(m.data); if (o.type === "state") state(o); else if (o.type === "chat") { chat.entry(o.entry); if (o.entry.kind === "ask" && !o.entry.done) tellOwner("Claude has a question for you."); } else if (o.type === "chat_all") chat.all(o); else if (o.type === "folder") chat.folders(o); else if (o.type === "choice") chat.took(o); else if (o.type === "claude") chat.know(o); else if (o.type === "live") chat.live(o.text); else if (o.type === "busy") { chat.setBusy(o.busy); busyAt(); } else if (o.type === "behind") { chat.waits(o); busyAt(); } else if (o.type === "resume") { chat.waitsFor(o.at); busyAt(); } else if (o.type === "making") making(o); else if (o.type === "crew") { const fresh = crewRun?.video !== o.run?.video || crewRun?.id !== o.run?.id; crewRun = o.run; crew.live(o.run); if (fresh && o.run?.video === project) chat.crewNews(o.run.id); busyAt(); } else if (o.type === "settings") { settings = o.settings; home.settings(o.settings); busyAt(); } };
+  e.onmessage = m => { const o = JSON.parse(m.data); if (o.type === "state") state(o); else if (o.type === "chat") { chat.entry(o.entry); if (o.entry.kind === "ask" && !o.entry.done) tellOwner("Claude has a question for you."); } else if (o.type === "chat_all") chat.all(o); else if (o.type === "folder") chat.folders(o); else if (o.type === "choice") chat.took(o); else if (o.type === "claude") chat.know(o); else if (o.type === "live") chat.live(o.text); else if (o.type === "busy") { chat.setBusy(o.busy); busyAt(); } else if (o.type === "behind") { chat.waits(o); busyAt(); } else if (o.type === "resume") { chat.waitsFor(o.at); busyAt(); } else if (o.type === "making") making(o); else if (o.type === "formats") void formats.news(); else if (o.type === "format_work") formats.work(o.work); else if (o.type === "crew") { const fresh = crewRun?.video !== o.run?.video || crewRun?.id !== o.run?.id; crewRun = o.run; crew.live(o.run); if (fresh && o.run?.video === project) chat.crewNews(o.run.id); busyAt(); } else if (o.type === "settings") { settings = o.settings; home.settings(o.settings); busyAt(); } };
   e.onerror = () => { el("status").textContent = "The app's engine does not answer. Close this window and open the app again."; el("status").classList.add("bad"); };
 }
 
 const go = () => { if (player.plan) player.play(!player.now().playing); };
-strip.start(el<HTMLCanvasElement>("strip")); marks.start(); chat.start(post, context, marks.choices, note); home.start(post, note); crew.start(post, note, s => player.jump(s)); crew.hooks.video = () => project; crew.hooks.ask = t => { if (!project) { note("Open a video first, then ask Claude for it."); return; } goEdit(); chat.put(t); }; marks.onPoint(composer.point); player.onChange(label); if (sessionStorage.getItem("view") === "edit") home.hide(); else home.show(); connect();
+strip.start(el<HTMLCanvasElement>("strip")); marks.start(); chat.start(post, context, marks.choices, note); home.start(post, note); formats.start(post, note); crew.start(post, note, s => player.jump(s)); crew.hooks.video = () => project; crew.hooks.ask = t => { if (!project) { note("Open a video first, then ask Claude for it."); return; } goEdit(); chat.put(t); }; marks.onPoint(composer.point); player.onChange(label); if (sessionStorage.getItem("view") === "edit") home.hide(); else home.show(); connect();
 { const v = el("loud").querySelector("input")!, kept = localStorage.getItem("loud"); v.value = kept ?? "100"; player.loud(Number(v.value) / 100); v.oninput = () => { player.loud(Number(v.value) / 100); localStorage.setItem("loud", v.value); }; v.onchange = () => v.blur(); }
 el("noting").onclick = () => { if (isFull()) setFull(false); marks.noteHere(); }; { const g = el("guide"), set = () => g.classList.toggle("on", marks.guided()); g.onclick = () => { marks.setGuide(!marks.guided()); set(); }; set(); }
 el("snap").onclick = async () => { const a = await post("picture", { at: player.now().at }); if (a?.ok) note(`Saved as a picture: ${a.name}`, ["Show the folder", () => void post("reveal", { out: true })]); };
@@ -109,7 +116,7 @@ el("versions").onclick = async () => {
   menu(el("versions"), 400, box => box.append(make("div", "caption", "Versions of this video, newest first"), make("p", "", L.length > 1 ? "Click one to go back to it. Nothing is lost: the newer ones stay here until the video is changed again." : "There is no other version yet. Every change makes one."), ...few.map(s => choice({ label: s.n === 0 ? "The beginning" : s.why ? `"${s.why.length > 84 ? s.why.slice(0, 84) + "..." : s.why}"` : s.who === "Claude" ? "Changed by Claude" : "Changed by you", about: `${when(s.at)}: ${s.what.length > 90 ? s.what.slice(0, 90) + "..." : s.what}`, on: s.now, run: async () => { if (s.n === here) return; const a = await post("version", { n: s.n, sign: s.sign }); if (a && !a.ok) note(a.answer); } }))));
 };
 el("play").onclick = go; el("undo").onclick = () => void back("undo"); el("redo").onclick = () => void back("redo"); el("export").onclick = makeFile; el("back").onclick = goHome;
-el("videos").onclick = () => void choose();
+el("videos").onclick = () => void choose(); el("format").onclick = () => void chooseFormat();
 { // the line between the preview and the conversation
   const d = el("divider"), set = (w: number) => document.body.style.setProperty("--panel", `${Math.round(Math.max(340, Math.min(innerWidth * 0.6, w)))}px`), kept = Number(localStorage.getItem("panel")); if (kept) set(kept);
   d.onpointerdown = e => { d.setPointerCapture(e.pointerId); d.classList.add("on"); }; d.onpointermove = e => { if (d.classList.contains("on")) set(innerWidth - e.clientX); }; d.onpointerup = d.onpointercancel = () => { d.classList.remove("on"); localStorage.setItem("panel", String(parseInt(document.body.style.getPropertyValue("--panel")) || "")); };
