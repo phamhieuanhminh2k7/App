@@ -516,3 +516,8 @@ only from real files (given or fetched). Cutting, fading, volume, speed, ducking
 - **Found**: `cache/gentest/make_material.py` makes `whoosh.wav` from pink noise (anoisesrc): sound made by code; not extended.
   Openverse allows 10 searches a day without an account (used up on the first evening). The first B try showed two faults the
   check caught (all voices refused for overlapping, then hits measured at their start instead of their peak); both fixed.
+
+## 18. The pages of sound, resources and credits (2026-12-19)
+Every price on a page is in credits (1,000 = $1 for now; `preview/credits.ts` on the page, `formats_ui.dwords` on the server, and every text sent to a window passes `nomoney_deep`). "Create a skill" asks the allowance (storage, source, credits a video) before the plan; a skill's page has the tabs Resources, Voice and Log; the waiting list knows "listen" and "over the allowance" (Allow this once, Change the allowance); Settings says what a credit is and keeps only the path of the voice key.
+Free smoke test of the pages (no model, nothing paid, about a minute): run `node tools/test_pages.mjs [port]` from `D:\Claude\App`.
+It starts a test copy on its own port with its own state and skills folder (under `cache\test_pages\`), drives the pages in headless Chrome, checks for dollar signs and console errors, and removes what it started.

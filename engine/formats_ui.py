@@ -9,8 +9,27 @@ PER_MINUTE, REASON = 0.27, (0.25, 0.50)                                       # 
 # ---------- plain words: what other tools wrote for themselves, said for the owner ----------
 PLAIN = [(r"\bback to v(\d+)\b", r"Went back to version \1"), (r"\bv(\d+)\b", r"version \1"), (r"\bIoU\b", "overlap"), (r"\bEDL\b|\bedl\b", "edit list"), (r"\breplay(?:ed|s)?\b(?: tests?)?", "practice run"),
          (r"\bthe agents are\b", "the crew is"), (r"\bthe agents\b", "the crew"), (r"\bagents\b", "the crew"), (r"\bpair of\b", "two"), (r"\bpairs?\b", "two videos"), (r"\bqueue\b", "waiting list"), (r"\bworkflow\b", "way of making it"), (r"\bHaiku L\d\b", "Haiku"), (r"\bSonnet L\d\b", "Sonnet"), (r"\bOpus L\d\b", "Opus"), (r"\bL[123]\b", "")]
+import credits as C
+# ---------- money is shown in CREDITS (1,000 credits = $1 for now); this is the one function on the server's side that turns a cost into words ----------
+def cwords(c, free="free"):
+    """credits -> '1,300 credits'; 0 -> free; under one -> 'under 1 credit'"""
+    c = float(c or 0)
+    if c <= 0: return free
+    return "under 1 credit" if c < 1 else "1 credit" if round(c) == 1 else f"{round(c):,} credits"
+def dwords(dollars, by="default", free="free"): return cwords(C.credits(dollars, by), free)
+def nomoney(t):
+    """a text from a tool or an older file that still says '$0.30': said in credits"""
+    return re.sub(r"\$(\d[\d,]*(?:\.\d+)?)", lambda m: dwords(float(m[1].replace(",", ""))), str(t or "")) if "$" in str(t or "") else str(t or "")
+def nomoney_deep(o):
+    """the same for a whole answer; what the owner wrote himself (an entry of kind 'you') and the names of videos are left as they are"""
+    if isinstance(o, str): return nomoney(o)
+    if isinstance(o, list): return [nomoney_deep(x) for x in o]
+    if isinstance(o, dict):
+        if o.get("kind") == "you": return o
+        return {k: (v if k in ("title", "name", "path", "file") and isinstance(v, str) else nomoney_deep(v)) for k, v in o.items()}
+    return o
 def plain(t):
-    t = str(t or "")
+    t = nomoney(t)
     for a, b in PLAIN: t = re.sub(a, b, t)
     t = re.sub(r"\s{2,}", " ", t).strip()
     return t[:1].upper() + t[1:]
@@ -154,7 +173,7 @@ def estimate(videos):
     bad = [v for v in videos if not os.path.isfile(v)]
     if bad: raise ValueError(f"these files are not there: {', '.join(bad)}")
     m = sum(seconds(v) for v in videos) / 60; return {"videos": len(videos), "minutes": round(m, 1), "low": round(m * PER_MINUTE + REASON[0], 2), "high": round(m * PER_MINUTE + REASON[1], 2),
-            "words": f"{len(videos)} video{'s' if len(videos) != 1 else ''}, {m:.1f} minutes in all: about ${m * PER_MINUTE + REASON[0]:.2f} to ${m * PER_MINUTE + REASON[1]:.2f} (about $0.27 a minute of video, plus $0.25 to $0.50 for finding the rules). Two videos are enough for most rules; more make the unsure ones sure."}
+            "words": f"{len(videos)} video{'s' if len(videos) != 1 else ''}, {m:.1f} minutes in all: about {dwords(m * PER_MINUTE + REASON[0])} to {dwords(m * PER_MINUTE + REASON[1])} (about {dwords(PER_MINUTE)} a minute of video, plus {dwords(REASON[0])} to {dwords(REASON[1])} for finding the rules). Two videos are enough for most rules; more make the unsure ones sure."}
 def learn_given(fmt, videos, titles=None):
     if len(videos) < 1: raise ValueError("give at least one video file")
     est = estimate(videos); work = os.path.join(APP, "cache", "reader", "style", fmt)
@@ -288,8 +307,8 @@ class Work:
     def view(self): return {"id": self.id, "format": self.fmt, "kind": self.kind, "title": self.title, "state": self.state, "step": self.step, "steps": len(self.steps), "now": self.last[:200], "started": self.started, "ended": self.ended, "worth": self.worth}
     def words(self):
         t = round((self.ended or time.time()) - self.started); s = f"{t} s" if t < 90 else f"{round(t / 60)} min"
-        if self.state == "run": return f"{self.title}: step {self.step + 1} of {len(self.steps)}, {s} so far, ${self.worth:.2f}" + (f". Now: {self.last[:160]}" if self.last else "")
-        return f"{self.title} {'is done' if self.state == 'done' else 'was stopped' if self.state == 'stopped' else 'did not get through'} after {s}, ${self.worth:.2f}." + (f" It said:\n" + "\n".join(self.out[-25:])[-2500:] if self.out else "")
+        if self.state == "run": return f"{self.title}: step {self.step + 1} of {len(self.steps)}, {s} so far, {dwords(self.worth, free="nothing paid")}" + (f". Now: {self.last[:160]}" if self.last else "")
+        return f"{self.title} {'is done' if self.state == 'done' else 'was stopped' if self.state == 'stopped' else 'did not get through'} after {s}, {dwords(self.worth, free="nothing paid")}." + (f" It said:\n" + "\n".join(self.out[-25:])[-2500:] if self.out else "")
     def go(self):
         first = spend_lines(); self.helper = Helper()
         try:
@@ -310,6 +329,8 @@ class Work:
             except Exception as e: print("helper stop:", repr(e), flush=True)
             record(step=None)
         self.settle()
+        try: self.app.after_work(self)
+        except Exception as e: print("after work:", repr(e), flush=True)
         self.ended = time.time(); self.worth = spent(first); self.tell(True)
         diary.note("format", event={"build": "built", "run": "ran", "judge": "judged", "update": "updated", "create": "skill made"}.get(self.kind, self.kind), format=self.fmt, work=self.id, state=self.state, worth=self.worth, seconds=round(self.ended - self.started), steps=[" ".join(s) for s in self.steps], said="\n".join(self.out[-8:]))
         self.app.news.append(f"the skill work ({self.title}) {self.state}: {self.out[-1] if self.out else ''}"[:600])

@@ -1,8 +1,9 @@
 // "Make a video with this skill": a small form made from what the skill says it needs, the cost, then the start.
 import { make, question } from "./menu.js";
+import { cr } from "./credits.js";
 type Post = (what: string, body: object) => Promise<any | null>;
 type Input = { id: string; what: string; kind: string; required: boolean; many: boolean; pattern?: string };
-const usd = (n: number) => n === 0 ? "free" : `$${n.toFixed(n < 0.1 ? 3 : 2)}`;
+const usd = (n: number) => cr(n);
 /** the skill files say "the owner": the owner reads "you" */
 const yours = (t: string) => t.replace(/\bthe owner's\b/gi, "your").replace(/\bhis\b/g, "your");
 const range = (lo: number, hi: number) => hi <= 0 ? "nothing" : lo < 0.005 ? `up to ${usd(hi)}` : lo >= hi ? `about ${usd(hi)}` : `${usd(lo)} to ${usd(hi)}`;
@@ -35,7 +36,7 @@ export async function open(post: Post, note: (t: string) => void, name: string, 
   f.onsubmit = async e => {
     e.preventDefault(); const missing = L.find(x => x.required && (texts[x.id] ? !texts[x.id].value.trim() : !files[x.id]?.length)); if (missing) { note(`Still needed: ${missing.what}`); return; }
     if (busy) return; busy = true; go.disabled = true;
-    if (!confirmed) { const p = await post("skill", { do: "run_plan", name, input: input() }); busy = false; go.disabled = false; if (!p) return; cost?.remove(); const e2 = p.estimate ?? { low: 0, high: 0, why: "" }; cost = make("p", "fsaid", `${p.note ? p.note + " " : ""}It costs ${range(e2.low, e2.high)}. ${e2.why ? cap(e2.why) + "." : ""}`.replace("..", ".")); f.insertBefore(cost, row); confirmed = true; go.textContent = e2.high <= 0 ? "Make it (free)" : `Make it (${range(e2.low, e2.high)})`; return; }
+    if (!confirmed) { const p = await post("skill", { do: "run_plan", name, input: input() }); busy = false; go.disabled = false; if (!p) return; cost?.remove(); const e2 = p.estimate ?? { low: 0, high: 0, why: "" }; cost = make("p", "fsaid", `${p.note ? p.note + " " : ""}It costs ${range(e2.low, e2.high)}. ${e2.why ? cap(e2.why) + "." : ""}`.replace("..", ".")); if (p.lines?.length) { const ul = make("ul", "smk-lines"); for (const x of p.lines) { const li = make("li"); li.append(make("b", "", `${x.what}: `), x.words); ul.append(li); } cost.append(ul); } f.insertBefore(cost, row); confirmed = true; go.textContent = e2.high <= 0 ? "Make it (free)" : `Make it (${range(e2.low, e2.high)})`; return; }
     const r = await post("skill", { do: "run_go", name, input: input() }); busy = false; go.disabled = false; if (!r) return; try { localStorage.removeItem(key); } catch { /* nothing to remove */ } d.close(); d.remove(); note(`Making a video with ${title}. You can follow it in the chat and on the Skills page.`);
   };
   const leave = async () => { if (typed() && !await question("Close without making the video?", "What you typed is kept: it is here again when you open this form.", "Close it")) return; d.close(); d.remove(); };

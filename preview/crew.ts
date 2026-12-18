@@ -3,6 +3,7 @@
 // and in a big view over the editor. All text is put in as text, never as page code.
 import { make, question } from "./menu.js";
 import { write } from "./chat.js";
+import { cr } from "./credits.js";
 
 type Model = "haiku" | "sonnet" | "opus" | "fable";
 export type Step = { id: string; title: string; about: string; agent: string | null; code: boolean; needs: string[]; each: string | null; back_to: string | null; rounds: number; off: boolean; optional?: boolean };
@@ -39,16 +40,16 @@ const MODEL: Record<string, string> = { haiku: "Haiku", sonnet: "Sonnet", opus: 
 const MODEL_ABOUT: Record<string, string> = { haiku: "Quick and the cheapest. Good for checking and simple work", sonnet: "Careful and still cheap. Good for most work", opus: "The best judge and planner. Costs much more", fable: "The strongest. Costs about twice as much as Opus" };
 const STATE: Record<string, string> = { wait: "Waits", run: "Working", done: "Done", failed: "Went wrong", stopped: "Stopped", skipped: "Left out" };
 const RUN: Record<string, string> = { run: "At work", done: "Finished", failed: "Went wrong", stopped: "Stopped" };
-const money = (w: number) => w <= 0 ? "free" : w < 0.01 ? "under $0.01" : `$${w.toFixed(w < 10 ? 2 : 0)}`;
+const money = (w: number) => cr(w);
 /** rounded first, then split: never "3 min 60 s". Above 3 minutes only whole minutes */
 const long = (x: number) => { const s = Math.max(0, Math.round(x)), m = Math.round(s / 60); return s < 60 ? `${s} s` : s < 180 ? (s % 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s / 60} min`) : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}`; };
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const now = () => Date.now() / 1000;
 const took = (a: number | null, b: number | null) => a ? long((b ?? now()) - a) : "";
-/** the owner thinks in "% of my 5-hour limit": about $0.50 of tokens is 1% of it. Measured (percent) only when no price is known */
+/** the owner thinks in "% of my 5-hour limit": about 500 credits of tokens is 1% of it. Measured (percent) only when no price is known */
 const pct = (p: number) => p < 1 ? "under 1%" : `about ${Math.round(p)}%`;
 const part = (r: { percent: number | null; worth: number }, short = false) => r.worth > 0 ? (short ? pct(r.worth / 0.5) : `${pct(r.worth / 0.5)} · ${money(r.worth)} of tokens`) : r.percent != null ? `${pct(r.percent)}${short ? "" : " of the 5-hour limit"}` : "";
-const partTitle = "Of your 5-hour limit. About $0.50 of tokens is 1% of it";
+const partTitle = `Of your 5-hour limit. About ${cr(0.5)} of tokens is 1% of it`;
 const pc = (w: number) => w / 0.5 < 1 ? "under 1%" : `${Math.round(w / 0.5)}%`;
 /** what a run of a crew costs: the span over past runs, and the last full one */
 function costLine(f: Flow) {
@@ -59,9 +60,9 @@ function costLine(f: Flow) {
 }
 /** what a model choice does to cost and time, from runs measured on a 164 s video */
 const BUILD: Record<string, string> = {
-  haiku: "Haiku builders: about $0.49 and 8 min for a 164 s video. The cheapest.",
-  sonnet: "Sonnet builders: about $1.44 and 4 min for a 164 s video. About 3 times the tokens of Haiku, twice as fast.",
-  opus: "Opus builders were not measured. One Opus making a whole 164 s video alone took about $3.56 and 17 min: 7 times the tokens of Haiku builders, and slower.",
+  haiku: `Haiku builders: about ${cr(0.49)} and 8 min for a 164 s video. The cheapest.`,
+  sonnet: `Sonnet builders: about ${cr(1.44)} and 4 min for a 164 s video. About 3 times the tokens of Haiku, twice as fast.`,
+  opus: `Opus builders were not measured. One Opus making a whole 164 s video alone took about ${cr(3.56)} and 17 min: 7 times the tokens of Haiku builders, and slower.`,
   fable: "Fable was not measured as a builder. It costs about twice as much as Opus.",
 };
 const RATIO: Record<string, number> = { haiku: 1, sonnet: 3, opus: 6, fable: 12 };
@@ -505,7 +506,7 @@ const DOES: Record<string, string> = {
 const kindOf = (k?: string) => data?.kinds.kinds[k ?? ""];
 const kindTitle = (k?: string) => kindOf(k)?.title ?? (k ? k.replaceAll("_", " ") : "Job");
 const M = (m?: string | null) => MODEL[m ?? ""] ?? (m || "");
-const cents = (w: number) => w <= 0 ? "free" : w < 0.01 ? `$${w.toFixed(3)}` : money(w);
+const cents = (w: number) => cr(w);
 const secs = (a: number, b: number) => `${+a.toFixed(1)}–${+b.toFixed(1)} s`;
 const thousands = (n: number) => n.toLocaleString("en-GB");
 const wordsIn = (t: string) => (t.match(/\S+/g) ?? []).length;
@@ -785,7 +786,7 @@ function planPage(root: HTMLElement) {
     if (k === "explain") continue; const tr = make("tr"), w = whoOf(k), name = rowName(k), row = name ? data!.capability.kinds[name] : undefined, c = w ? row?.cells?.[w.model]?.[w.level] : undefined;
     const j = make("td", "jn"); j.append(make("b", "", kd.title), make("small", "", DOES[k] ?? "")); tr.append(j);
     const who_ = make("td", "who"); who_.append(tag(w?.model ?? null, !w)); if (w) who_.append(make("small", "lv", PLAIN[w.level] ?? "")); tr.append(who_);
-    tr.append(make("td", "num", c && c[0] != null ? `${c[0]} out of 10` : "—"), make("td", "num", !w ? "free" : c ? cents(c[1]) : k === "check" ? "about $0.001" : k === "review" ? "about $0.10" : "—"));
+    tr.append(make("td", "num", c && c[0] != null ? `${c[0]} out of 10` : "—"), make("td", "num", !w ? "free" : c ? cents(c[1]) : k === "check" ? `about ${cr(0.001)}` : k === "review" ? `about ${cr(0.1)}` : "—"));
     tr.append(make("td", "", !w ? "Done by the app" : w.fixed ? "Fixed role, not measured" : c ? `${PLAIN[w.level]} (${LEVEL_WORDS[w.level]}); from here on, more instructions did not help` : "Not measured yet: Sonnet with everything"));
     const src = make("td", "src", !w || w.fixed ? "" : name ? (name === k ? `its own test, ${c?.[2] ?? 0} ${c?.[2] === 1 ? "test" : "tests"}` : `effects in general, ${c?.[2] ?? 0} tests`) : "—"); if (row?.source) src.title = row.source; tr.append(src);
     t.append(tr);
@@ -793,7 +794,7 @@ function planPage(root: HTMLElement) {
   const tw = make("div", "captwrap"); tw.append(t); sec.append(tw);
   sec.append(make("p", "quiet-p", "Quality in the test is out of 10: half from code that measures the result, half from a judge who does not know which model made it. Differences under about 1 point are within the noise of the test, so the cheaper model wins."));
   for (const name of Object.keys(data!.capability.kinds)) { const d = document.createElement("details"); d.className = "capd"; const s = document.createElement("summary"); s.textContent = `All the measurements: ${name === "effect" ? "effects in general (used by most kinds of job)" : kindTitle(name)}`; d.append(s, capGrid(name)); sec.append(d); }
-  const nw = make("div", "measure"); nw.append(make("span", "", "A new kind of job? Claude tests it on Haiku, Sonnet and Opus, from the basics to exact numbers and steps (tools/crew_calibrate.py, about $0.50), and adds its row here."), btn("Ask Claude to measure one", "", "measure", () => hooks.ask("Measure a new kind of job for the crew: ... Add it to crew/kinds.json with a card in crew/library, then run tools/crew_calibrate.py so its row goes into crew/capability.json.")));
+  const nw = make("div", "measure"); nw.append(make("span", "", `A new kind of job? Claude tests it on Haiku, Sonnet and Opus, from the basics to exact numbers and steps (tools/crew_calibrate.py, about ${cr(0.5)}), and adds its row here.`), btn("Ask Claude to measure one", "", "measure", () => hooks.ask("Measure a new kind of job for the crew: ... Add it to crew/kinds.json with a card in crew/library, then run tools/crew_calibrate.py so its row goes into crew/capability.json.")));
   sec.append(nw);
   const L = (data!.runs ?? []).filter(x => x.flow === "plan").sort((a, b) => b.started - a.started);
   const head = make("h3", "", "Plans run so far"); if (L.length) head.append(make("small", "", ` · ${L.length}, together ${money(L.reduce((n, x) => n + x.worth, 0))}`)); sec.append(head);
