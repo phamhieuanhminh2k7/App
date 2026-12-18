@@ -9,17 +9,17 @@ type Need = { id: string; what: string; why: string; kind: string; required: boo
 /** the app sets these: a new video with this skill, and a message for Claude in the chat */
 export const hooks = { video: (_name: string) => {}, ask: (_text: string) => {} };
 type Price = { flagship: number | null; now: number | null; measured: boolean };
-export type Card = { name: string; channel: string; about: string; created: string; stage: "learning" | "flagship" | "trial" | "auto"; stands: string; more: string; examples: number; runs: number; waiting: number; price: Price; version: number; read: boolean; file?: string | null; path?: Path };
+export type Card = { name: string; channel: string; about: string; created: string; stage: "learning" | "flagship" | "trial" | "auto"; stands: string; more: string; examples: number; runs: number; waiting: number; price: Price; version: number; read: boolean; file?: string | null; gone?: boolean; title?: string; path?: Path };
 type Finding = { id: string; area: string; what: string; why: string; videos: string; try?: string };
 type Example = { n: string; title: string; brief: string; notes: string[]; cost: number | null; seconds: number; project: string; length: number | null; video: string | null };
 type Job = { id: string; what: string; who: string; level: string; price: number | null; before: number | null; before_who: string; score: number | null; best: number | null; verdict: string; runs: number; proven?: boolean | null };
 type Version = { version: number; why: string; saved: string; who: Record<string, string>; price: number | null; kept?: boolean };
 type Rule = { id: string; rule: string; scope: string; jobs: string[]; sure: string; source: { note?: string; video?: string; how?: string }; added: string; active: boolean };
 type Item = { id: string; kind: "compare" | "tryout" | "taste" | "watch"; question: string; videos: { label: string; path: string }[]; moments: number[]; why: string; made: string; choices?: string[]; scope_question?: boolean; answer: null | { choice: string; note: string; when: string } };
-type Detail = Card & { needs: Need[]; proven: Record<string, boolean>; style: string; reader: string; summary: string; sure: Finding[]; unsure: Finding[]; open: string[]; tryouts: unknown[]; examples: Example[]; jobs: Job[]; versions: Version[]; current: number; rules: Rule[]; queue: Item[] };
+type Detail = Card & { gone?: boolean; needs: Need[]; proven: Record<string, boolean>; style: string; reader: string; summary: string; sure: Finding[]; unsure: Finding[]; open: string[]; tryouts: unknown[]; examples: Example[]; jobs: Job[]; versions: Version[]; current: number; rules: Rule[]; queue: Item[] };
 export type Work = { id: string; format: string; kind: string; title: string; state: "run" | "done" | "failed" | "stopped"; step: number; steps: number; now: string; started: number; ended: number | null; worth: number };
 
-let post: Post, note: (t: string) => void, page: HTMLElement | null = null, list: { formats: Card[]; work: Work[]; waiting: number } = { formats: [], work: [], waiting: 0 };
+let post: Post, note: (t: string) => void, page: HTMLElement | null = null, list: { formats: Card[]; work: Work[]; waiting: number; problem?: string | null; running?: string | null } = { formats: [], work: [], waiting: 0 };
 let current: string | null = null, detail: Detail | null = null, round = 0, dirty = false, making = false;
 const works = new Map<string, Work>(), learning = new Map<string, any>();
 const TABS: [string, string][] = [["what", "What it is"], ["workflow", "Workflow"], ["needs", "What it needs from you"], ["examples", "Examples"], ["learned", "Learned"], ["waiting", "Waiting for you"]];
@@ -106,12 +106,14 @@ function creating() {
   return smake.page({ post, note, back: leave, open: n => { making = false; smake.leave(); smake.reset(); void open(n); }, skillOf: n => { const c = list.formats.find(x => x.name === n); return c ? { waiting: c.waiting, file: c.file ?? null } : null; }, reload: async () => { await load().catch(() => {}); } });
 }
 function many() {
-  const head = make("div", "head"), grid = make("div", "fgrid"), fresh = btn("", "new main", () => { making = true; smake.reset(); paint(); page?.scrollTo(0, 0); }), have = btn("Open a skill file...", "", async () => { const f = await post("skill", { do: "pick_skill" }); if (!f?.file) return; const a = await post("skill", { do: "open", file: f.file }); if (a?.name) { note(`Opened the skill ${pretty(a.name)}.`); await load().catch(() => {}); await open(a.name); } });
+  const head = make("div", "head"), grid = make("div", "fgrid"), fresh = btn("", "new main", () => { making = true; paint(); page?.scrollTo(0, 0); }), have = btn("Open a skill file...", "", async () => { const f = await post("skill", { do: "pick_skill" }); if (!f?.file) return; const a = await post("skill", { do: "open", file: f.file }); if (a?.name) { note(`Opened the skill ${pretty(a.name)}.`); await load().catch(() => {}); await open(a.name); } });
   fresh.innerHTML = `<svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>`; fresh.append(make("span", "", "Create a skill")); const acts = make("div", "fact"); acts.append(have, fresh); head.append(make("h1", "", "Skills"), acts);
-  grid.setAttribute("role", "list");
+  grid.setAttribute("role", "list"); const top: HTMLElement[] = [];
+  if (list.problem) top.push(make("p", "fsaid warn-t", list.problem));
+  if (list.running) { const r = make("div", "fbusy"), b = btn("See how far it is", "main", () => { making = true; paint(); page?.scrollTo(0, 0); }); r.append(make("span", "", `The skill ${pretty(list.running)} is being made right now.`), b); top.push(r); }
   for (const c of list.formats) grid.append(cardOf(c));
-  if (!list.formats.length) grid.append(make("div", "nothing", "No skills yet. Make the first one with Create a skill, or open a skill file you have."));
-  return wrap(head, make("p", "f-about", "A skill is one kind of video of one channel, kept in one file. The first videos are made with the strongest model and your notes; then the cheaper crew learns to make it the same way."), grid);
+  if (!list.formats.length && !list.problem) grid.append(make("div", "nothing", "No skills yet. Make the first one with \"Create a skill\", or open a skill file you already have with \"Open a skill file\"."));
+  return wrap(head, make("p", "f-about", "A skill is one kind of video of one channel, kept in one file. The first videos are made with the strongest model and your notes; then the cheaper crew learns to make it the same way."), ...top, grid);
 }
 const pathDots = (p: Path) => { const r = make("span", "fdots"); r.setAttribute("aria-hidden", "true"); for (const x of p.steps) r.append(make("i", `d-${x.state}`)); return r; };
 /** the five stages of a skill, where it stands, and one button for the next step */
@@ -133,7 +135,7 @@ function cardOf(c: Card) {
   meta.append(make("span", "", plural(c.examples, "example", "examples")), make("span", "", prices(c.price))); b.append(meta);
   if (c.waiting > 0) b.append(make("span", "pill warn fwait", `${c.waiting} waiting for you`));
   if (c.path) { const st = c.path.steps.find(x => x.id === c.path!.now); b.append(make("span", "fpath-line", st ? `${st.title}: ${st.count}` : "")); b.append(pathDots(c.path)); }
-  b.append(make("small", "ffile-path", c.file ?? "No file yet"));
+  b.append(make("small", "ffile-path", c.file ?? "No file yet")); if (c.gone) b.append(make("span", "pill warn", "The file is gone from its place"));
   const slot = make("span", "fwork-slot"); slot.dataset.format = c.name; slot.hidden = true; b.append(slot); return b;
 }
 async function open(name: string) { current = name; round++; try { await loadOne(name); } catch { note("This skill could not be read."); current = null; } paint(); page?.scrollTo(0, 0); }
@@ -143,8 +145,8 @@ function leave() { making = false; smake.leave(); current = null; detail = null;
 function one(f: Detail) {
   const head = make("div", "head fhead"), back = btn("", "quiet fback", leave); back.innerHTML = `<svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg>`; back.append("Skills"); back.setAttribute("aria-label", "Back to all skills");
   const title = make("div", "ftitle"), h = make("h1", "", pretty(f.name)); title.append(h, pill(f)); head.append(back, title);
-  const sub = make("div", "fsub"); const file = list.formats.find(c => c.name === f.name)?.file; sub.append(make("span", "ffile-path", file ?? "No file yet")); if (f.channel) sub.append(make("span", "", f.channel)); sub.append(make("span", "", prices(f.price))); if ((f.current ?? f.version) != null) sub.append(make("span", "", `Version ${f.current ?? f.version}`));
-  const box = wrap(head, make("p", "f-about", f.more), sub);
+  const sub = make("div", "fsub"), box0: HTMLElement[] = []; if (f.gone) { const g = make("div", "fbusy warn"); g.append(make("span", "", "The file of this skill is gone from its place. The app still has what it learnt."), btn("Write the file again", "main", async () => { if (await post("skill", { do: "save", name: f.name })) { note("The file is written again."); await news(); } })); box0.push(g); } const file = list.formats.find(c => c.name === f.name)?.file; sub.append(make("span", "ffile-path", file ?? "No file yet")); if (f.channel) sub.append(make("span", "", f.channel)); sub.append(make("span", "", prices(f.price))); if ((f.current ?? f.version) != null) sub.append(make("span", "", `Version ${f.current ?? f.version}`));
+  const box = wrap(head, make("p", "f-about", f.more), sub, ...box0);
   const fa = make("div", "row smk-row"); fa.append(btn("Show the file in its folder", "", () => void post("skill", { do: "reveal", name: f.name })), btn("Save a copy to...", "", async () => { const p = await post("skill", { do: "pick_save", name: f.name }); if (!p?.file) return; const r = await post("skill", { do: "save", name: f.name, file: p.file }); if (r?.file) note(`Saved a copy: ${r.file}`); })); box.append(fa);
   const live = make("div", "fwork-slot stoppable"); live.dataset.format = f.name; live.hidden = true; box.append(live);
   const run = learning.get(f.name); if (run) { const c = make("div", "flearn"); c.append(make("div", "caption", "The crew is watching the videos"), crew.card(run)); box.append(c); }

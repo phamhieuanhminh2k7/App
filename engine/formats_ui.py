@@ -193,6 +193,39 @@ def spend_lines():
 def free_port():
     import socket
     with socket.socket() as k: k.bind(("127.0.0.1", 0)); return k.getsockname()[1]
+RUNNING = os.path.join(UI, "running.json")
+def alive(pid):
+    """a program with this process id is still running (ctypes: os.kill(pid, 0) would send Ctrl+C on Windows)"""
+    try:
+        import ctypes; k = ctypes.windll.kernel32; h = k.OpenProcess(0x1000, False, int(pid))
+        if not h: return False
+        code = ctypes.c_ulong(); k.GetExitCodeProcess(h, ctypes.byref(code)); k.CloseHandle(h); return code.value == 259
+    except (OSError, ValueError, AttributeError): return False
+def is_python(pid):
+    try:
+        import ctypes; k = ctypes.windll.kernel32; h = k.OpenProcess(0x1000, False, int(pid))
+        if not h: return False
+        buf = ctypes.create_unicode_buffer(520); n = ctypes.c_ulong(520); ok = k.QueryFullProcessImageNameW(h, 0, buf, ctypes.byref(n)); k.CloseHandle(h); return bool(ok) and "python" in os.path.basename(buf.value).lower()
+    except (OSError, ValueError, AttributeError): return False
+def record(**kw):
+    """the process ids of what this app started for long work (a helper copy, a step), so a later start can end what a crash left behind"""
+    try:
+        d = json.load(open(RUNNING, encoding="utf-8")) if os.path.isfile(RUNNING) else {}
+    except (OSError, ValueError): d = {}
+    d.update(kw); d["app"] = os.getpid(); os.makedirs(UI, exist_ok=True)
+    try: json.dump(d, open(RUNNING, "w", encoding="utf-8"))
+    except OSError: pass
+def orphans():
+    """at the start of the app: a helper copy or a step that an earlier run of the app left behind is ended (only python programs, by process id)"""
+    try: d = json.load(open(RUNNING, encoding="utf-8"))
+    except (OSError, ValueError): return []
+    ended = []
+    if d.get("app") != os.getpid() and not (d.get("app") and alive(d["app"]) and is_python(d["app"])):
+        for k in ("step", "helper"):
+            if d.get(k) and d[k] != os.getpid() and alive(d[k]) and is_python(d[k]): subprocess.run(["taskkill", "/T", "/F", "/PID", str(d[k])], capture_output=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)); ended.append(d[k])
+        try: os.remove(RUNNING)
+        except OSError: pass
+    return ended
 class Helper:
     """a second copy of this app, hidden, on a port of its own with its own state: the tools of formats open their copies of videos in IT"""
     def __init__(self): self.proc = None; self.dir = os.path.join(UI, "helper"); self.note = os.path.join(self.dir, "app.json")
@@ -205,9 +238,9 @@ class Helper:
             src = os.path.join(APP, "cache", n)
             if os.path.isfile(src) and not os.path.isfile(os.path.join(self.dir, n)): shutil.copyfile(src, os.path.join(self.dir, n))
         with open(self.note, "w", encoding="utf-8") as f: json.dump({"work": APP, "recent": [APP]}, f)          # its own folder: it needs one, and it must not be the owner's
-        env = {**os.environ, "APP_NOTE": self.note, "PYTHONIOENCODING": "utf-8"}
+        env = {**os.environ, "APP_NOTE": self.note, "PYTHONIOENCODING": "utf-8", "APP_PARENT": str(os.getpid())}
         log = open(os.path.join(self.dir, "app.log"), "w", encoding="utf-8")
-        self.proc = subprocess.Popen([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(APP, "engine", "app.py"), "--no-open", "--port", str(free_port())], cwd=APP, env=env, stdout=log, stderr=subprocess.STDOUT, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        self.proc = subprocess.Popen([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(APP, "engine", "app.py"), "--no-open", "--port", str(free_port())], cwd=APP, env=env, stdout=log, stderr=subprocess.STDOUT, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)); record(helper=self.proc.pid)
         end = time.time() + wait
         while time.time() < end:
             if self.proc.poll() is not None: raise OSError("the background copy of the app did not start")
@@ -222,7 +255,14 @@ class Helper:
         self.stop(); raise OSError("the background copy of the app took too long to start")
     def stop(self):
         if self.proc and self.proc.poll() is None: subprocess.run(["taskkill", "/T", "/F", "/PID", str(self.proc.pid)], capture_output=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        self.proc = None
+        self.proc = None; record(helper=None)
+    @staticmethod
+    def kill_all():
+        """the app is closing: any helper copy it started goes with it"""
+        try: d = json.load(open(RUNNING, encoding="utf-8"))
+        except (OSError, ValueError): return
+        for k in ("step", "helper"):
+            if d.get(k) and alive(d[k]) and is_python(d[k]) and d[k] != os.getpid(): subprocess.run(["taskkill", "/T", "/F", "/PID", str(d[k])], capture_output=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
 
 class Work:
     """one piece of long work: its steps run one after the other in the background; the chat and the Formats page see it live"""
@@ -242,17 +282,34 @@ class Work:
                 for k, s in enumerate(self.steps):
                     if self.halt: break
                     self.step = k; log.write(f"$ {' '.join(s)}\n"); log.flush(); self.tell()
-                    self.proc = subprocess.Popen([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(TOOLS, s[0]), *s[1:]], cwd=APP, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+                    self.proc = subprocess.Popen([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(TOOLS, s[0]), *s[1:]], cwd=APP, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)); record(step=self.proc.pid)
                     for l in self.proc.stdout:
                         log.write(l); l = l.rstrip()
                         if l: self.last = l; self.out.append(l[:300]); self.out = self.out[-60:]; self.worth = spent(first); self.tell()
                     if self.proc.wait() != 0 and not self.halt: self.state = "failed"; break
             if self.state == "run": self.state = "stopped" if self.halt else "done"
-        except OSError as e: self.state = "failed"; self.out.append(str(e))
-        finally: self.helper.stop()
+        except Exception as e: self.state = "failed"; self.out.append(f"{e.__class__.__name__}: {e}"[:300]); print("work:", repr(e), flush=True)
+        finally:
+            try: self.helper.stop()
+            except Exception as e: print("helper stop:", repr(e), flush=True)
+            record(step=None)
+        self.settle()
         self.ended = time.time(); self.worth = spent(first); self.tell(True)
         diary.note("format", event={"build": "built", "run": "ran", "judge": "judged", "update": "updated", "create": "skill made"}.get(self.kind, self.kind), format=self.fmt, work=self.id, state=self.state, worth=self.worth, seconds=round(self.ended - self.started), steps=[" ".join(s) for s in self.steps], said="\n".join(self.out[-8:]))
         self.app.news.append(f"the skill work ({self.title}) {self.state}: {self.out[-1] if self.out else ''}"[:600])
+    def settle(self):
+        """the step ended: what it left in create.json must say so (a step that ends without finishing is "stopped" or "failed", never "working" for ever)"""
+        if self.kind != "create": return
+        p = os.path.join(formats.home(self.fmt), "create.json")
+        try: c = json.load(open(p, encoding="utf-8"))
+        except (OSError, ValueError): return
+        if c.get("state") in ("working", "waiting"):
+            c["state"] = "stopped" if self.state == "stopped" else "failed"; c["updated"] = now()
+            if self.state != "stopped": c["problem"] = (self.out[-1] if self.out else "It ended without saying why.")[:300]
+            for s in c.get("steps", []):
+                if s.get("state") == "working": s["state"] = "failed" if self.state != "stopped" else "waiting"; s["note"] = s.get("note") or ("It did not finish." if self.state != "stopped" else "Stopped here.")
+            try: json.dump(c, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            except OSError: pass
     def tell(self, now=False):
         if not now and time.time() - getattr(self, "told", 0) < 1: return
         self.told = time.time(); self.app.tell({"type": "format_work", "work": self.view()})
