@@ -75,6 +75,8 @@ def gather(job):
                 job.set("gather", note="the reader crew watches the finished videos")
                 S._guard()
                 r = subprocess.run([sys.executable, os.path.join(HERE, "reader_run.py"), "|".join(x for x in a["videos"] if not S._style_folder(x)), "--title", name, "--work", sty], cwd=APP, capture_output=True, text=True, encoding="utf-8", errors="replace")
+                paid = reader_paid(r.stdout)                                            # the reader's crew pays in its own process: its dollars are booked here (step cost, the cap, the measured table)
+                if paid: out["reader_cost"] = round(out.get("reader_cost", 0.0) + paid, 4); S.book(f"skill {name}: reader", paid, model="crew"); S.BUDGET["spent"] += paid; S.measured_cost("reader", "crew", paid / max(1, len([x for x in a["videos"] if not S._style_folder(x)])))
                 if not os.path.isfile(os.path.join(sty, "style.json")): out["notes"].append("the reader could not read the videos: " + (r.stdout + r.stderr)[-300:]); continue
         s = json.load(open(os.path.join(sty, "style.json"), encoding="utf-8")); os.makedirs(F.home(name, "reader"), exist_ok=True)
         for f in ("style.json", "style.md", "workflow.json"):
@@ -85,6 +87,11 @@ def gather(job):
     for line in re.split(r"(?<=[.!?])\s+|\n+", a.get("words") or ""):
         if line.strip(): out["rules"].append({"id": f"w{len(out['rules']) + 1}", "rule": line.strip(), "scope": "from now on", "jobs": [], "sure": "sure", "source": {"note": line.strip(), "how": "owner"}, "added": S.now(), "active": True})
     return out
+
+def reader_paid(out):
+    """dollars the reader crew spent, from the last line tools/reader_run.py prints ("done in 171 s, $0.671")"""
+    m = re.findall(r"^\w[\w ]* in \d+ s, \$([0-9.]+)", out or "", re.M)
+    return float(m[-1]) if m else 0.0
 
 # ---------- what the take-apart model reads ----------
 def flagship_calls(d, limit=9000):
@@ -193,11 +200,11 @@ def skill_of(job, g, t):
     name, a = job.name, job.args; old = S.show(name) if S._has(name) else {}
     d = {"skill": 1, "id": old.get("id") or "s-" + __import__("uuid").uuid4().hex[:8], "name": name, "title": t.get("title") or a.get("title") or name, "about": t.get("about") or a["about"],
          "state": t.get("state") or ("ready" if job.st["kind"] == "full" else job.st["kind"]), "note": "", "version": old.get("version", 0), "made": old.get("made") or S.now(),
-         "video": t.get("video") or {"shape": "short"}, "style": {"summary": (g.get("style") or {}).get("summary", ""), "from": (g.get("style") or {}).get("from"), "findings": (g.get("style") or {}).get("findings", []), "tryouts": []},
+         "video": t.get("video") or {"shape": "short"}, "style": {"summary": (g.get("style") or {}).get("summary", ""), "from": (g.get("style") or {}).get("from"), "findings": (g.get("style") or {}).get("findings", []), "tryouts": []} if g.get("style") or not old.get("style") else old["style"],      # a learning skill built from its first videos keeps the style it learnt
          "needs": t.get("needs") or [], "writer": t.get("writer") or {}, "timing": t.get("timing") or {"length": "dur"}, "consts": t.get("consts") or {}, "beats": t.get("beats") or {},
          "pieces": t.get("pieces") or {}, "frame": t.get("frame") or {}, "jobs": t.get("jobs") or [], "checks": t.get("checks") or [],
          "judge": {"by": ["sonnet", "opus"], "fps": 2, "orders": 2, "to_human": "every judge must give the same verdict in both orders; a split, a tie between variants, sound, and the first 3 videos of a new version go to the owner"},
-         "rules": g["rules"], "measured": {}, "examples": [], "history": old.get("history") or [], "open_questions": t.get("open_questions") or [], "trial": old.get("trial") or []}
+         "rules": [r for r in old.get("rules") or [] if r.get("active", True) and r.get("scope") == "from now on" and r.get("rule") not in {x["rule"] for x in g["rules"]}] + g["rules"], "measured": {}, "examples": [], "history": old.get("history") or [], "open_questions": t.get("open_questions") or [], "trial": old.get("trial") or []}
     d["will_be"] = d["state"]; d["state"] = "creating"                     # a file that exists while the creator works says so
     if t.get("material_missing"): d["material_missing"] = t["material_missing"]
     fl = [e.get("flagship_cost") for e in g["examples"] if e.get("flagship_cost")]
@@ -265,14 +272,31 @@ def write_beats(d, text, inp, who, what, step="write"):
     """the writer job once (and once more if code finds problems) -> (edl, dollars, problems)"""
     pics = []; clip = clip_of(d, inp)
     if (d.get("writer") or {}).get("sees", "none") == "sheet" and clip and os.path.isfile(clip): pics = [F.sheet(clip, 1.0, 300, 6)]
+    dur = clip_seconds(clip); text = text + (f"\n\nTHE RECORDING IS {dur:.1f} s LONG: every second of it you name must be below {dur:.1f}." if dur else "")
     P = writer_prompt(d); ans, w = S.ask(what, who, "You edit short videos. You answer with exact JSON.", P + "\n\nTHE NEW VIDEO\n" + text, pics, effort="low", step=step)
-    try: edl = S.json_in(ans); bad = S.check(d, edl)
+    try: edl = S.json_in(ans); bad = S.check(d, edl) + past_end(d, edl, dur)
     except ValueError as e: edl, bad = {"beats": []}, [str(e)]
     if bad:
         ans2, w2 = S.ask(what + " (again)", who, "You edit short videos. You answer with exact JSON.", P + "\n\nTHE NEW VIDEO\n" + text + "\n\nYOUR LAST ANSWER\n" + ans[:6000] + "\n\nCODE FOUND THESE PROBLEMS, fix them:\n- " + "\n- ".join(bad[:15]), pics, effort="low", step=step); w += w2
-        try: edl = S.json_in(ans2); bad = S.check(d, edl)
+        try: edl = S.json_in(ans2); bad = S.check(d, edl) + past_end(d, edl, dur)
         except ValueError as e: bad = [str(e)]
     return edl, w, bad
+def clip_seconds(clip):
+    """how long the recording is (None when it cannot be read)"""
+    if not clip or not os.path.isfile(clip): return None
+    try: return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", clip], capture_output=True, text=True, timeout=30, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout.strip())
+    except (OSError, ValueError, subprocess.SubprocessError): return None
+def past_end(d, edl, dur):
+    """seconds OF THE RECORDING (slots named src..., or whose words speak of the clip or recording) past its end: the build would refuse the whole video"""
+    if not dur or not isinstance(edl, dict): return []
+    out = []; K = d.get("beats") or {}
+    for k, b in enumerate(edl.get("beats") or []):
+        if not isinstance(b, dict): continue
+        for sl, sd in ((K.get(b.get("kind")) or {}).get("slots") or {}).items():
+            v = b.get(sl); words = str(sd.get("what") or "").lower()
+            if isinstance(v, (int, float)) and sd.get("type") in ("seconds", "number") and (sl.startswith("src") or "clip" in words or "recording" in words) and v > dur - 0.05:
+                out.append(f"beat {k + 1} ({b.get('kind')}): '{sl}' is second {v} of the recording, which is only {dur:.1f} s long")
+    return out
 _HV = []
 def heavy_lock(): _HV.append(safe.heavy("skill_create")); _HV[-1].__enter__()          # one heavy job at a time on this PC (engine/safe.py)
 def heavy_free():
@@ -352,7 +376,7 @@ def main_go(name):
         st = job.step("gather")
         if st["state"] != "done":
             job.set("gather", state="working"); g = gather(job); job.keep("gather", g)
-            job.set("gather", state="done", note=f"{pl(len(g['examples']), 'example')}, {pl(len((g.get('style') or {}).get('findings', [])), 'style finding')}, {pl(len(g['rules']), 'rule')} from your words" + ("; " + "; ".join(g["notes"]) if g["notes"] else ""))
+            job.set("gather", state="done", cost=round(float(g.get("reader_cost") or 0.0), 4), note=f"{pl(len(g['examples']), 'example')}, {pl(len((g.get('style') or {}).get('findings', [])), 'style finding')}, {pl(len(g['rules']), 'rule')} from your words" + ("; " + "; ".join(g["notes"]) if g["notes"] else ""))
         g = job.kept("gather")
         if not g: job.step("gather")["state"] = "waiting"; raise RuntimeError("what was gathered is gone (the working folder was deleted): Go on gathers again")
         if job.stop_asked(): raise Stopped()

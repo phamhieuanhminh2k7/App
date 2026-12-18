@@ -401,12 +401,17 @@ class App:
             r, est = self.format_learn({**a, "format": fmt}); return f"The reader crew started on {est['videos']} video(s) for the format {r.given['format']}: {est['words']} The owner sees it live in the card and on the page Formats; when it is done the style comes into the format by itself. Tell them that in one or two sentences and end your turn.",
         if what == "keep_example":
             n, c = self.format_keep(fmt or None); return f"The open video is now example {n} of {fmt or FU.belongs(self.show.dir)} (its chat cost ${c.get('flagship') or 0:.2f})."
+        if what in ("run", "judge") and SU.file_of(fmt) and not SU.show(fmt).get("adopted"):      # the older format tools cannot read a skill file
+            raise check.Refused(f"{fmt} is a skill with a file: its videos are made on its page with the button 'Make a video with this skill' (the owner gives the recording and what happens; the form shows the cost first). Tell the owner that; a video from a kept first video's recording is compared with the flagship's by itself")
+        if what == "build" and SU.file_of(fmt) and not SU.show(fmt).get("adopted"):     # a skill is built by its creator from its kept first videos, not by the older format tools (they never write the file)
+            ex = [str((FU.formats.read(fmt, f"examples/{e}/where.json") or {}).get("project") or "") for e in FU.formats.examples(fmt)]; ex = [e.replace("\\", "/") for e in ex if e and os.path.isfile(os.path.join(e, "project.json"))]
+            raise check.Refused(f"{fmt} is a skill with a file: build it with do: create, skill: {fmt}, examples: {json.dumps(ex)} (its kept first videos; the first call returns the plan and the cost and starts nothing, then tell the owner and call again with go: true)")
         if what in ("build", "run", "judge"):
             need(); steps = FU.checked(fmt, a.get("steps") or ([["format_build.py", "apart", fmt]] if what == "build" else None)); key = json.dumps(steps)
-            if what == "build" and not a.get("go"):
+            if not a.get("go"):                                                      # build, run and judge pay: the cost is told first, every time
                 self.format_asked = getattr(self, "format_asked", set()) | {key}; est = self.format_dry(fmt, steps)
                 return "Nothing was started. What it will cost:\n" + "\n".join(est) + "\nTell the owner the cost in one sentence; when they agree, call again with the same steps and go: true.",
-            if what == "build" and key not in getattr(self, "format_asked", set()): raise check.Refused("ask for the cost first: call build without go, tell the owner, then call again with go: true")
+            if key not in getattr(self, "format_asked", set()): raise check.Refused(f"ask for the cost first: call {what} without go, tell the owner, then call again with go: true")
             w = self.format_start(fmt, what, {"build": f"Building the workflow of {fmt}", "run": f"Making a video with the workflow of {fmt}", "judge": f"Judging a video of {fmt}"}[what], steps)
             return f"Started ({w.id}): {len(steps)} step(s). The owner sees it live in the chat and on the page Formats. Call format(do: status, id: {w.id}) later, or end your turn and read the result with their next message.",
         if what == "status":
@@ -420,6 +425,9 @@ class App:
             need(); note = str(a.get("note") or "").strip(); scope = str(a.get("scope") or "")
             if not note or scope not in ("this video", "from now on"): raise check.Refused('give note (the owner\'s words) and scope: "this video" or "from now on" (ask the owner once if they did not say)')
             src = str(a.get("video") or (self.name() if self.show else ""))
+            if SU.file_of(fmt) and not SU.show(fmt).get("adopted"):            # a skill: the note goes into its file (the only truth), not the older format store (an adopted format keeps its own workflow)
+                r = SU.SK.learn(fmt, note, scope); diary.note("skill", event="learnt", skill=fmt, scope=scope, note=note, version=r.get("version"), cost=r.get("cost")); self.tell({"type": "formats"})
+                return f"Kept in the skill file {r.get('file')} (version {r.get('version')}, {scope}): changed {', '.join(map(str, r.get('changed') or [])) or 'nothing built'}; check: {(r.get('check') or {}).get('why') or 'ok'}; cost ${float(r.get('cost') or 0):.3f}.",
             if scope == "this video":
                 r = FU.formats.learn(fmt, note, "this video", [], "sure", {"note": note, "video": src, "how": "owner"}); diary.note("format", event="updated", format=fmt, scope=scope, rule=r["id"], note=note)
                 return f"Kept as {r['id']}, for this video only: the workflow does not change.",

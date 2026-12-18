@@ -231,6 +231,18 @@ def change(name, fn, why=None, cost=0.0):
     """read the file again under its lock, let fn change the skill (a dict), write it -> the skill. Two writers never lose each other's change"""
     with _locked(name):
         d = show(name); fn(d); return _put(name, d, why, cost)
+BACK_PARTS = ("title", "about", "state", "video", "style", "needs", "writer", "timing", "consts", "beats", "pieces", "frame", "jobs", "checks", "judge", "rules", "open_questions", "material_missing")
+def back(name, version):
+    """the skill as it was at `version` (from its copy in the working store), saved as a NEW version (what was given meanwhile - material,
+    examples, the trial list, the history - stays) -> the new version number"""
+    name = _slug(name); v = int(version); snap = formats.read(name, f"versions/skill_v{v}.json") if os.path.isfile(formats.home(name, "versions", f"skill_v{v}.json")) else None
+    if not isinstance(snap, dict): raise SkillError(f"version {v} of {name} is not kept any more (its copy in the working folder is gone), so it cannot be gone back to")
+    if v == show(name).get("version"): raise SkillError(f"version {v} is the one in use already")
+    def f(d):
+        for k in BACK_PARTS:
+            if k in snap: d[k] = copy.deepcopy(snap[k])
+            else: d.pop(k, None)
+    return change(name, f, f"back to version {v}")["version"]
 def change_private(name, fn):
     with _locked(name):
         p = private(name); fn(p); return _put(name, show(name), None, 0.0, private_part=p)
@@ -471,22 +483,37 @@ def trial_of(name, d):
     except (OSError, ValueError): W = []
     passed = sum(1 for t in T if t.get("choice") == "accept"); seen = {t.get("item") for t in T}
     return passed, max(len(W), len(T) + sum(1 for q in W if q.get("id") not in seen and q.get("answer") is None))
+def kept_examples(name):
+    """first videos kept as examples in the working store (formats/<name>/examples/<n>/ with where.json) whose video folder is still there"""
+    try: E = formats.examples(name)
+    except (OSError, ValueError): return 0
+    return sum(1 for e in E if os.path.isfile(os.path.join(str((formats.read(name, f"examples/{e}/where.json") or {}).get("project") or "?"), "project.json")))
+def trial_wants(name, d=None):
+    """-> (wanted, k): one more video of the current version goes to the owner to watch while fewer than 3 are ACCEPTED (a video with notes
+    does not use up a place) and the ones still waiting could not make up the rest; k = its place (1..3)"""
+    d = d or show(name); v = d.get("version_built", d.get("version")); passed, _ = trial_of(name, d); T = {t.get("item") for t in d.get("trial") or []}
+    try: waiting = sum(1 for q in formats.queue(name) if q.get("kind") == "watch" and q.get("version") == v and q.get("answer") is None and q.get("id") not in T)
+    except (OSError, ValueError): waiting = 0
+    return passed + waiting < TRIAL, passed + waiting + 1
 def path(name, d=None):
     """-> {stage, counts, next: {words, function}}"""
     d = d or show(name); ex = len(d.get("examples") or []); st = d.get("state", "ready"); passed, made = trial_of(name, d)
+    if st in ("rules", "learning") and not d.get("adopted"): ex = max(ex, kept_examples(name))      # a first video kept with "Keep as an example" counts before the build takes it into the file
     proven = any(j.get("proven") == "whole video" for j in d.get("jobs") or [] if j.get("who") not in ("code", "find"))
     counts = {"examples": [ex, 2], "trial": [passed, TRIAL], "style": bool((d.get("style") or {}).get("findings")), "videos_made": len((d.get("measured") or {}).get("runs") or [])}
     if st in ("rules", "learning") and not counts["style"] and ex == 0:
         return {"stage": "learn", "counts": counts, "next": {"words": "Give two or more finished videos of this kind to learn the style, or make the first video in the chat.", "function": "skills.create(name, about, videos=[...])"}}
     if st == "learning" and ex >= 1 and d.get("adopted"):
         return {"stage": "build", "counts": counts, "next": {"words": f"Build it from its {ex} examples, so it runs from the file alone (its old workflow still makes it meanwhile).", "function": "skills.create(name, about, examples=[the examples' video folders], go=False)"}}
+    if st in ("rules", "learning") and ex >= 2:
+        return {"stage": "build", "counts": counts, "next": {"words": f"Build it from its {ex} kept first videos: Claude takes them apart and proves the result. The plan and the cost come first.", "function": "skills.create(name, about, examples=[the kept videos' folders], go=False)"}}
     if st in ("rules", "learning") or ex < 1:
         return {"stage": "first videos", "counts": counts, "next": {"words": f"Make a video of this kind in the chat with this skill (a fresh chat each), then give it here ({ex} of 2 made).", "function": "skills.create(name, about, examples=[video folders], go=False)"}}
     pairs = [q for q in formats.queue(name, waiting=True) if q.get("kind") == "compare"]
     if st == "ready" and not proven and pairs:
         return {"stage": "build", "counts": counts, "next": {"words": f"Look at the pair waiting for you (the judges did not agree): which video is better? {len(pairs)} waiting.", "function": "skills.answer(name, id, 'A'|'B'|'same', note)"}}
     if st in ("creating", "failed") or not proven:
-        return {"stage": "build", "counts": counts, "next": {"words": "Build it, then prove it: one whole video made by the skill is compared with the flagship's in blind pairs." if st != "ready" else "Prove it: make one video by the skill from an example's input and compare it in pairs with the flagship's.",
+        return {"stage": "build", "counts": counts, "next": {"words": "Build it, then prove it: one whole video made by the skill is compared with the flagship's in blind pairs." if st != "ready" else "Prove it: make a video with this skill from the recording of one of its first videos (Make a video with this skill); it is compared blind with that first video.",
                 "function": "skills.create(name, ...go=True)" if st != "ready" else "skills.run(name, input, go=True)  (python tools/skill_run.py <name> ... --against <the flagship's video>)"}}
     if passed < TRIAL:
         return {"stage": "trial", "counts": counts, "next": {"words": f"Watch the videos it makes: {passed} of {TRIAL} passed" + (f", {made - passed} waiting or with notes" if made > passed else "") + ". Make the next one.", "function": "skills.run(name, input, go=True); skills.answer(name, id, 'accept'|'notes', note)"}}
@@ -809,6 +836,14 @@ def check(skill, edl):
             elif v is not None and sd.get("type") in ("seconds", "number") and not isinstance(v, (int, float)): out.append(f"beat {k + 1} ({b['kind']}): '{s}' must be a number")
             elif v is not None and sd.get("type") == "span" and not (isinstance(v, _list) and len(v) == 2 and all(isinstance(x, (int, float)) for x in v) and v[1] > v[0]): out.append(f"beat {k + 1} ({b['kind']}): '{s}' must be [from, to]")
             elif v is not None and sd.get("choices") and v not in sd["choices"]: out.append(f"beat {k + 1} ({b['kind']}): '{s}' must be one of {sd['choices']}")
+    seen = {}                                                                   # a beat's own name (slot n, id or name) must be its own: two cards named c_win make the build refuse the whole video
+    for k, b in enumerate(B):
+        for s in ("n", "id", "name"):
+            v = b.get(s)
+            if isinstance(v, str) and v.strip() and s in ((K.get(b.get("kind")) or {}).get("slots") or {}):
+                if not re.fullmatch(r"[a-z][a-z0-9]*(_[a-z][a-z0-9]*)*", v): out.append(f"beat {k + 1} ({b.get('kind')}): the name '{v}' must be small letters, with '_' between words, each word starting with a letter (c_hundred, not c_100): names of things in the video are made from it")
+                if (s, v) in seen: out.append(f"beat {k + 1} ({b.get('kind')}): the name '{v}' is used by beat {seen[(s, v)] + 1} already: every beat needs its own name")
+                else: seen[(s, v)] = k
     try: TD, total = times(skill, edl)
     except Exception as e: return out + [f"the beat times cannot be read: {e}"]
     ns = {"total": total, "beats": len(B), "kinds": [b.get("kind") for b in B], "edl": obj(edl)}
@@ -1105,6 +1140,10 @@ def estimate(videos, examples, words):
     return {"kind": k, "steps": steps, "estimate": {"low": round(sum(a for a, _ in cost.values()), 2), "high": round(sum(b for _, b in cost.values()), 2), "why": "; ".join(why) or "nothing to pay", **money}}
 def _style_folder(v):
     v = str(v); return os.path.isdir(v) and os.path.isfile(os.path.join(v, "style.json"))
+def buildable(name):
+    """a skill that is still learning (or rules only) is BUILT under its own name from its kept first videos: the same file, a new version"""
+    try: return _has(name) and show(name).get("state") in ("learning", "rules")
+    except (OSError, ValueError, SkillError): return False
 def create(name, about, videos=(), examples=(), words="", go=False, title=None):
     """go=False: the plan and the cost, nothing paid; go=True: the creator starts in the background (or goes on where it stopped)"""
     name = _slug(name); videos, examples = [str(v) for v in videos or ()], [str(e) for e in examples or ()]
@@ -1113,10 +1152,11 @@ def create(name, about, videos=(), examples=(), words="", go=False, title=None):
         old = safe.read_json(formats.home(name, "create", "args.json"))
         if not old: raise SkillError("a skill is made from finished videos, examples made in the app, or your own words: give at least one")
         about, videos, examples, words, title = old["about"], old["videos"], old["examples"], old["words"], old.get("title")
-    if _has(name) and (status(name) or {}).get("state") in ("done", None) and not go: raise SkillError(f"there is a skill '{name}' already: choose another name")
+    if _has(name) and (status(name) or {}).get("state") in ("done", None) and not go and not (examples and buildable(name)): raise SkillError(f"there is a skill '{name}' already: choose another name")
     os.makedirs(formats.home(name), exist_ok=True); args = {"name": name, "about": about, "videos": videos, "examples": examples, "words": words, "title": title}
     formats.write(name, "create/args.json", args); cmd = [sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(TOOLS, "skill_create.py"), name, "--go"]
     st = go_on(name) if go else status(name)
+    if not go and st and st.get("state") == "done" and examples and buildable(name): st = None      # the learning creation is over: the build is a new plan
     if not st or not st.get("steps"):
         e = estimate(videos, examples, words); st = {"name": name, "state": "waiting", "steps": e["steps"], "estimate": e["estimate"], "file": None, "cost": 0.0, "kind": e["kind"], "started": None, "updated": now()}
         formats.write(name, "create.json", st)
@@ -1142,6 +1182,19 @@ def runs(name):
             except OSError: pass
         out.append(r)
     return out
+def flagship_for(name, files):
+    """{n, video} when one of the files is the RECORDING of a kept first video that has its exported video (examples/<n>/video.mp4): a video
+    the skill makes from it can be compared with the flagship's. The recording is the example's largest video file (reaction clips are small)"""
+    try: E = [e for e in private(name).get("examples") or [] if os.path.isfile(formats.home(_slug(name), "examples", _ex(e.get("name")), "video.mp4"))]
+    except (OSError, ValueError, SkillError): return None
+    norm = lambda f: os.path.normcase(os.path.abspath(str(f))); given = {norm(f) for f in files or []}
+    def size(f):
+        try: return os.path.getsize(f)
+        except OSError: return -1
+    for e in E:
+        vids = [m for m in e.get("media") or [] if str(m).lower().endswith((".mp4", ".mov", ".mkv", ".webm", ".m4v")) and size(m) >= 0]
+        if vids and norm(max(vids, key=size)) in given: return {"n": str(e.get("name")), "video": formats.home(_slug(name), "examples", _ex(e.get("name")), "video.mp4").replace("\\", "/")}
+    return None
 def run(name, input, go=False, resume=None):  # noqa: A002
     """input = {files, text, title} -> the plan (from the measured table), or the run started in the background; resume = a run id to go on with"""
     d = show(name); cmd = [sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(TOOLS, "skill_run.py"), name, "--text", input.get("text", ""), "--title", input.get("title") or d.get("title", name)]
@@ -1154,6 +1207,10 @@ def run(name, input, go=False, resume=None):  # noqa: A002
             "estimate": {"low": lo, "high": hi, "from": "measured" if "measured" in (f1, f2) else "first guess",
                          "why": "what this step really cost on this PC (the edit list may be written twice when code finds problems); finding, building and checking are done by code"}}
     if d.get("state") in ("learning", "rules"): plan["note"] = "This skill is still learning: the chat's Claude makes this video by its style and rules."
+    fl = flagship_for(name, input.get("files") or [])
+    if fl and d.get("state") == "ready":                                        # the recording of a kept first video: the skill's video is compared blind with the flagship's (this is what proves a skill)
+        jl, jh, f3 = price("judge_pair", None, 4); plan["steps"].append({"id": "judge", "title": "Comparing it blind with your first video of the same recording (two judges, both orders)", "low": jl, "cost": jh})
+        plan["estimate"].update(low=round(lo + jl, 3), high=round(hi + jh, 3)); plan["note"] = f"This is the recording of first video {fl['n']}: the new video is compared with it, which proves the skill (or asks you)."; plan["against"] = fl["video"]
     if not go: return {"plan": plan, "command": cmd}
     b = busy()
     if b: return {"busy": b, "plan": plan}

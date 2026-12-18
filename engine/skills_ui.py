@@ -145,7 +145,7 @@ def plan(a):
     """the plan and the cost, nothing started and nothing written: {"steps": [{title, cost}], "estimate": {low, high, why}}"""
     name, about, vids, ex, words = arguments(a)
     if not (vids or ex or words): raise ValueError("give it something to learn from: finished videos, videos made here, or your own words")
-    if taken(name): raise ValueError(f"there is a skill called {pretty(name)} already: choose another name")
+    if taken(name) and not (ex and SK.buildable(name)): raise ValueError(f"there is a skill called {pretty(name)} already: choose another name")
     for v in vids:
         if not os.path.isfile(v) and not os.path.isdir(v): raise ValueError(f"this video is not there: {v}")
     r = sure("estimate", vids, ex, words); steps = [{**x, "cost": (x.get("may_cost") or [0, 0])[1], "low": (x.get("may_cost") or [0, 0])[0]} for x in r["steps"] if x.get("state") != "skipped" and not (r.get("kind") == "rules" and x.get("id") in ("take_apart", "test", "who"))]      # your own words need no taking apart
@@ -224,6 +224,7 @@ def path(name):
     words = FU.plain((r.get("next") or {}).get("words") or "")
     NXT = {"learn": ("Learn from finished videos...", "learn"), "first videos": ("Make a first video with this skill", "video"), "build": ("Ask Claude to build it", "ask"), "trial": ("Make a video with this skill", "video"), "automated": ("Make a video with this skill", "video")}
     label, do = NXT.get(now, NXT["learn"])
+    if now == "build" and show(n).get("state") == "ready": label, do = "Make a video to prove it", "video"      # built: the proof is a video from a first video's recording
     if "pair waiting" in words or "waiting for you" in words: label, do = "Look at what is waiting for you", "waiting"
     return {"now": {"learn": "learn", "first videos": "first", "build": "build", "trial": "trial", "automated": "auto"}.get(now, "learn"), "steps": [{**s, "id": {"first videos": "first", "automated": "auto"}.get(s["id"], s["id"])} for s in steps],
             "next": {"label": label, "do": do, "why": words, "text": f"Build the skill {pretty(n)}. Tell me the cost first."}}

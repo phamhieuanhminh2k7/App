@@ -37,7 +37,7 @@ def answer(fmt, qid, choice, note="", scope=None):
     f = getattr(formats, "answer", None)
     try: import skills as SK
     except ImportError: SK = None
-    if SK and os.path.isfile(formats.home(fmt, "skill.json")): out = SK.answer(fmt, qid, choice, note, scope)         # a skill: a note "from now on" is learnt too
+    if SK and SK._has(fmt) and not SK.show(fmt).get("adopted"): out = SK.answer(fmt, qid, choice, note, scope)         # a skill (its .skill file, not an adopted older format; formats/<name>/skill.json is no more): a note "from now on" is learnt too, an accepted trial video counts in the file
     elif f: out = f(fmt, qid, choice, note, scope) if scope else f(fmt, qid, choice, note)
     else:                                                                    # on this side: the answer is kept; what follows waits for formats.answer
         Q = formats.read(fmt, "queue.json") or {"items": []}; it = next((i for i in Q["items"] if i.get("id") == qid), None)
@@ -57,6 +57,10 @@ def plain_why(t):
     if m: return f"Rule {m[1]} changed a setting (a size, place or colour)"
     return plain(re.sub(r"\{.*\}", "(a setting)", t))
 def back_to(fmt, n):
+    try: import skills as SK
+    except ImportError: SK = None
+    if SK and SK._has(fmt) and not SK.show(fmt).get("adopted"):            # a skill: its file goes back (the older store's workflow versions are not its versions)
+        k = SK.back(fmt, n); diary.note("skill", event="went back", skill=fmt, to=int(n), version=k); return k
     f = formats.home(fmt, "versions", f"v{int(n)}.json")
     if not os.path.exists(f): raise ValueError(f"there is no version {n}")
     if (formats.read(fmt, "format.json") or {}).get("workflow") == int(n): raise ValueError(f"version {n} is the one in use already")

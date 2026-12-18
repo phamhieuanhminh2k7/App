@@ -27,7 +27,8 @@ def go(name, text, files, title, edl_file=None, against=None, judges=("sonnet", 
     res = old or {"id": rid, "skill": name, "file": S._file_of(name), "version": d.get("version"), "title": title, "state": "working", "steps": {}, "worth": 0.0, "cost": {}}
     res.update(state="working", pid=os.getpid(), note=""); cost = res.setdefault("cost", {})
     plan_ = S.run(name, {"text": text, "files": files, "title": title})["plan"]; est = res.setdefault("estimate", plan_["estimate"])
-    if against: jl, jh, _ = S.price("judge_pair", None, 2 * len(judges)); est["high"] = round(est["high"] + jh, 3); est["low"] = round(est["low"] + jl, 3)
+    if not against and plan_.get("against"): against = plan_["against"]; res["against"] = against      # the recording of a kept first video: compared with it (its judging is in the plan already)
+    elif against: jl, jh, _ = S.price("judge_pair", None, 2 * len(judges)); est["high"] = round(est["high"] + jh, 3); est["low"] = round(est["low"] + jl, 3)
     S.budget_set(est["high"], sum(cost.values()), res.get("cap"))
     def tell(**k):
         res.update(k); res["worth"] = round(sum(cost.values()), 4); res["seconds"] = round(time.time() - t0); F.write(name, f"{out}/run.json", res); print(json.dumps(res, ensure_ascii=False), flush=True)
@@ -70,7 +71,7 @@ def go(name, text, files, title, edl_file=None, against=None, judges=("sonnet", 
                 if stop_asked(): post("/crew", {"do": "stop"}); raise Stopped()
                 time.sleep(3)
             time.sleep(2); s = get("/crew")["run"]; cost["crew"] = s.get("worth", 0.0); book(f"skill {name} run {rid}: crew", cost["crew"], kind="crew"); S.measured_cost("crew", "any", cost["crew"])
-            res["steps"]["build"] = {"state": s["state"], "done": s["state"] != "stopped", "jobs": [{"id": j["id"], "model": j.get("model"), "state": j["state"], "worth": j.get("worth")} for j in s.get("jobs", [])]}; tell()
+            res["steps"]["build"] = {"state": s["state"], "done": s["state"] != "stopped", "jobs": [{"id": j["id"], "model": j.get("model"), "state": j["state"], "worth": j.get("worth"), **({"why": str(j.get("report") or "")[:300]} if j["state"] == "failed" else {})} for j in s.get("jobs", [])]}; tell()
             if s["state"] == "stopped": raise Stopped()
         folder = res["video"]
         P = json.load(open(os.path.join(folder, "project.json"), encoding="utf-8")); shots = len(next(t["items"] for t in P["tracks"] if t["id"] == "picture"))
@@ -96,9 +97,9 @@ def go(name, text, files, title, edl_file=None, against=None, judges=("sonnet", 
                         if jb.get("who") not in ("code", "find"): jb["confirmed"] = {"judge": f"judge/{j['id']}", "holds": holds, "when": F.now()}
                 S.change(name, conf)
             if j["to_human"]: F.ask(name, "compare", "Which of the two is better?", [{"label": "A", "path": against}, {"label": "B", "path": res["video_file"]}], why=j["why"], ref=f"judge/{j['id']}", crew="B")
-        d = S.show(name); passed, made = S.trial_of(name, d)
-        if not against and res.get("video_file") and made < S.TRIAL and not res.get("queue"):     # the trial: the first 3 videos of a new version go to the owner to watch (no flagship copy is paid)
-            q = F.ask(name, "watch", "Watch this video made by the skill: accept it, or write what to change.", [{"label": "A", "path": res["video_file"]}], why=f"trial video {made + 1} of {S.TRIAL} of version {d.get('version')}",
+        d = S.show(name); wanted, place = S.trial_wants(name, d)
+        if not against and res.get("video_file") and res["steps"]["check"]["ok"] and wanted and not res.get("queue"):     # the trial: the first 3 accepted videos of a new version go to the owner (a video not built as planned is none; one with notes does not use up a place)
+            q = F.ask(name, "watch", "Watch this video made by the skill: accept it, or write what to change.", [{"label": "A", "path": res["video_file"]}], why=f"trial video {place} of {S.TRIAL} of version {d.get('version')}",
                       choices=["accept", "notes"], ref=f"{out}/run.json", version=d.get("version_built", d.get("version")), scope_question=True); res["queue"] = q["id"]
         wp = ((d.get("measured") or {}).get("jobs") or {}).get("beats", {}).get("price") or 0.0
         vw = round((cost["write"] if "write" in cost else wp) + cost.get("crew", 0), 4); res["video_worth"] = vw      # an edit list given again: its usual price is counted
@@ -107,7 +108,9 @@ def go(name, text, files, title, edl_file=None, against=None, judges=("sonnet", 
             m["runs"] = runs; m["now"] = {"price": round(sum(r["worth"] for r in runs) / len(runs), 3), "from": f"the last {len(runs)} video(s) made with this skill (judging not counted)"}
         S.change(name, meas)
         res["estimate"]["real"] = round(sum(cost.values()), 4)
-        tell(state="done" if res["steps"]["check"]["ok"] else "done with problems"); return res
+        bad = [j for j in res["steps"]["build"].get("jobs", []) if j.get("state") == "failed"] if isinstance(res["steps"].get("build"), dict) else []
+        ck = res["steps"]["check"]; why = "" if ck["ok"] else "Not built as planned (" + f"{ck['shots'][0]} of {ck['shots'][1]} shots, {ck['length'][0]} of {ck['length'][1]} s" + ")" + (": " + "; ".join(f"{j['id']}: {j.get('why') or 'failed'}" for j in bad) if bad else "") + ". It is not counted as a trial video; make it again."
+        tell(state="done" if ck["ok"] else "done with problems", note=why); return res
     except Stopped: tell(state="stopped", note="Stopped. Go on makes it from the last finished step."); return res
     except safe.LimitReached as x: tell(state="limit", until=x.until(), until_at=x.at, note="The usage limit of your Claude plan is reached" + (f"; it resets at {x.until()}" if x.until() else "") + ". Go on then."); return res
     except S.OverBudget as x: tell(state="over", asks=f"It has cost more than planned: {x}", note=str(x), cap=round(sum(cost.values()) + est["high"], 2)); return res

@@ -301,6 +301,146 @@ def test_costs():
     check("costs: a step never measured is a first guess", S.price("nothing_yet", "opus")[2] == "first guess")
     pl = S.run("expl", {"text": "x"})["plan"]; check("costs: a run's plan says where its numbers come from", pl["estimate"]["from"] in ("measured", "first guess"))
 
+def test_reader_cost():
+    """journey F6: the reader crew pays in its own process; its dollars must reach the step, the cap and the measured table"""
+    name = f"zz_reader_{os.getpid()}"; v = os.path.join(BOX, "finished.mp4"); open(v, "wb").close(); sty = os.path.join(APP, "cache", "reader", "style", name)
+    check("reader cost: the line reader_run prints is read", C.reader_paid("  3 s  texts/1: done  $0.0021\n\ndone in 171 s, $0.671\nby step: {}") == 0.671)
+    real = subprocess.run
+    def fake(cmd, **k):
+        if any(str(x).endswith("reader_run.py") for x in cmd):
+            w = cmd[cmd.index("--work") + 1]; os.makedirs(w, exist_ok=True); json.dump({"summary": "s", "findings": [{"finding": "a cut every second", "sure": True}]}, open(os.path.join(w, "style.json"), "w"))
+            return subprocess.CompletedProcess(cmd, 0, "\ndone in 12 s, $0.500\nby step: {}\n", "")
+        return real(cmd, **k)
+    try:
+        S.create(name, "memes", videos=[v]); S.ask = Fake({}, {}); subprocess.run = fake
+        try: C.main_go(name)
+        except SystemExit: pass
+        st = S.status(name); g = next(x for x in st["steps"] if x["id"] == "gather")
+        check("reader cost: the step shows what the reader paid", abs((g.get("cost") or 0) - 0.5) < 1e-6, str(g))
+        check("reader cost: the creation's real cost includes it", (st.get("cost") or 0) >= 0.5, str(st.get("cost")))
+        check("reader cost: measured for the next estimate", S.price("reader")[2] == "measured", str(S.price("reader")))
+    finally: subprocess.run = real; shutil.rmtree(sty, ignore_errors=True)
+
+def test_example_cost():
+    """journey F10: the chat program reports its usage since it started; an example's flagship cost must not count the first answer twice"""
+    u = lambda out: {"claude-opus-5-5": {"outputTokens": out}}
+    L = [{"what": "owner", "at": "1", "text": "brief"}, {"what": "done", "session": "s1", "models": u(100000)},
+         {"what": "owner", "at": "2", "text": "a note"}, {"what": "done", "session": "s1", "models": u(110000)}]
+    n = F.notes_of(L); check("example cost: the brief", abs(n[0]["worth"] - 2.0) < 1e-6, str(n)); check("example cost: the note is only its own growth", abs(n[1]["worth"] - 0.2) < 1e-6, str(n))
+    L2 = L + [{"what": "owner", "at": "3", "text": "after the app was started again"}, {"what": "done", "session": "s1", "models": u(5000)}]
+    check("example cost: a new program counts from zero", abs(F.notes_of(L2)[2]["worth"] - 0.1) < 1e-6, str(F.notes_of(L2)))
+
+def test_kept_first_videos(ex):
+    """journey F9: a first video kept with "Keep as an example" must count on the path of a skill that is still learning"""
+    name = "kept_fv"; S.create(name, "memes", words="Keep every line short."); S.ask = Fake({}, {})
+    try: C.main_go(name)
+    except SystemExit: pass
+    check("kept first videos: none yet", S.path(name)["counts"]["examples"][0] == 0, str(S.path(name)))
+    F.write(name, "examples/1/where.json", {"project": ex[0]}); p = S.path(name)
+    check("kept first videos: one kept counts", p["counts"]["examples"][0] == 1 and p["stage"] == "first videos" and "1 of 2" in p["next"]["words"], str(p))
+    F.write(name, "examples/2/where.json", {"project": ex[1]}); p = S.path(name)
+    check("kept first videos: two kept -> build", p["stage"] == "build" and "build" in p["next"]["words"].lower(), str(p))
+    F.write(name, "examples/2/where.json", {"project": os.path.join(BOX, "gone")})
+    check("kept first videos: a video folder that is gone does not count", S.path(name)["counts"]["examples"][0] == 1, str(S.path(name)))
+
+def test_chat_note_to_file():
+    """journey F12: "from now on" said in the chat (tool skill, update) must reach the skill FILE, not only the older format store"""
+    import app as A
+    name = "note_fv"; S.create(name, "memes", words="Keep every line short."); S.ask = Fake({}, {})
+    try: C.main_go(name)
+    except SystemExit: pass
+    class Me: show = None; name = lambda self: "a video"; tell = lambda self, o: None
+    v0 = S.show(name)["version"]; out = A.App.format_tool(Me(), {"do": "update", "format": name, "note": "the punchline card holds 2 s", "scope": "this video"})
+    d = S.show(name); check("chat note: kept in the skill file", any(r.get("rule") == "the punchline card holds 2 s" for r in d.get("rules") or []) and d["version"] > v0, str(out)[:300])
+    check("chat note: the chat is told where it went", "skill file" in str(out), str(out)[:300])
+    try: A.App.format_tool(Me(), {"do": "build", "format": name}); check("chat build: a skill is not built by the older format tools", False, "(nothing refused)")
+    except A.check.Refused as e: check("chat build: a skill is built by its creator", "do: create" in str(e), str(e))
+
+def test_build_learning(ex, parts, beats):
+    """journey F18: a skill that is still learning is BUILT under its own name from its kept first videos (it was refused: "there is a skill already")"""
+    import skills_ui as U
+    name = "build_fv"; S.create(name, "explainers", words="Keep every line short."); S.ask = Fake(parts, beats)
+    try: C.main_go(name)
+    except SystemExit: pass
+    S.change(name, lambda c: c.setdefault("rules", []).append({"id": "r9", "rule": "the punchline card holds 2 s", "scope": "from now on", "jobs": [], "sure": "sure", "source": {"how": "owner"}, "active": True}))
+    try: pl = U.plan({"name": name, "examples": ex}); check("build a learning skill: the page's plan is not refused", bool(pl.get("estimate")), str(pl)[:200])
+    except ValueError as e: check("build a learning skill: the page's plan is not refused", False, str(e))
+    raises("build: a skill that is ready is still not made again by accident", lambda: S.create("expl", "x", examples=ex), "already")
+    st = creation(name, ex, Fake(parts, beats)); d = S.show(name)
+    check("build a learning skill: done", st["state"] == "done" and d["state"] == "ready", str(st.get("state")) + " " + str(d.get("state")))
+    check("build a learning skill: what the owner taught stays", {"Keep every line short.", "the punchline card holds 2 s"} <= {r.get("rule") for r in d.get("rules") or []}, str([r.get("rule") for r in d.get("rules") or []]))
+
+def test_prove_reachable(ex):
+    """journey F25: the proof (a skill video compared with the flagship's) had no way in for the owner; the form's run of a first video's recording is it"""
+    import app as A
+    name = "expl"; real = S.private
+    for n in ("1", "2"): os.makedirs(F.home(name, "examples", n), exist_ok=True); open(F.home(name, "examples", n, "video.mp4"), "wb").close()
+    rec1, rec2, shared, only1 = os.path.join(BOX, "rec1.mp4"), os.path.join(BOX, "rec2.mp4"), os.path.join(BOX, "react_a.mp4"), os.path.join(BOX, "react_b.mp4")
+    for f, kb in ((rec1, 400), (rec2, 300), (shared, 20), (only1, 30)): open(f, "wb").write(b"0" * kb * 1024)
+    S.private = lambda nm: {**real(nm), "examples": [{"name": "1", "media": [rec1, shared, only1]}, {"name": "2", "media": [rec2, shared]}]}
+    try:
+        check("prove: the recording of first video 1 is found", (S.flagship_for(name, [shared, rec1]) or {}).get("n") == "1", str(S.flagship_for(name, [shared, rec1])))
+        check("prove: a shared reaction clip alone is no recording", S.flagship_for(name, [shared]) is None)
+        check("prove: a reaction clip only one first video used is no recording either (journey: a trial was judged against the wrong video)", S.flagship_for(name, [shared, only1, os.path.join(BOX, "other.mp4")]) is None, str(S.flagship_for(name, [shared, only1])))
+        p = S.run(name, {"files": [rec2], "text": "x"})["plan"]
+        check("prove: the plan compares it and says so", p.get("against", "").endswith("examples/2/video.mp4") and any(x["id"] == "judge" for x in p["steps"]) and "first video 2" in p.get("note", ""), str(p)[:300])
+    finally: S.private = real
+    class Me: show = None; name = lambda self: "a video"; tell = lambda self, o: None
+    try: A.App.format_tool(Me(), {"do": "run", "format": name, "steps": [["format_run.py", name]], "go": True}); check("chat run: a skill's video is not made by the older tools", False, "(nothing refused)")
+    except A.check.Refused as e: check("chat run: it is sent to the form", "Make a video with this skill" in str(e), str(e))
+
+def test_page_answer():
+    """journey F30: the page answers through formats_ui.answer; it went to the skill only when formats/<name>/skill.json existed (no more):
+    an accepted trial video never counted, a "from now on" note from the waiting list was never learnt"""
+    import formats_ui as FUI
+    name = "expl"; v = S.show(name)["version"]; ids = [F.ask(name, "watch", "Watch this", [{"label": "A", "path": "x.mp4"}], choices=["accept", "notes"], version=v)["id"] for _ in range(2)]
+    FUI.answer(name, ids[0], "accept"); d = S.show(name)
+    check("page answer: an accepted trial video is kept in the skill file", any(t.get("item") == ids[0] and t.get("choice") == "accept" for t in d.get("trial") or []), str(d.get("trial")))
+    check("page answer: the path counts it", S.path(name)["counts"]["trial"][0] >= 1, str(S.path(name)["counts"]))
+
+def test_same_name():
+    """journey F33: the writer named two cards c_win; the build refused the whole video, which still went to the owner as a trial video"""
+    sk = S.show("expl"); kind = next(iter(sk["beats"])); sk = copy.deepcopy(sk); sk["beats"][kind].setdefault("slots", {})["n"] = {"type": "text", "what": "its name", "default": ""}
+    good = S.check(sk, {"beats": [{"kind": kind, "n": "c_a"}, {"kind": kind, "n": "c_b"}]}); bad = S.check(sk, {"beats": [{"kind": kind, "n": "c_win"}, {"kind": kind, "n": "c_win"}]})
+    check("same name: two beats with one name are refused before the build", any("c_win" in x and "already" in x for x in bad), str(bad)); check("same name: different names pass", not any("already" in x for x in good), str(good))
+    num = S.check(sk, {"beats": [{"kind": kind, "n": "c_100"}]}); check("same name: a name the ids cannot be made of (c_100 -> 100_cut) is refused", any("c_100" in x for x in num), str(num))
+    check("same name: good names pass", not any("must be small letters" in x for x in good), str(good))
+    src = open(os.path.join(HERE, "skill_run.py"), encoding="utf-8").read()
+    check("same name: a video not built as planned is no trial video", 'res["steps"]["check"]["ok"] and wanted' in src)
+
+def test_past_end():
+    """journey F35: the writer asked for second 56.5 of a 56.0 s recording; the build refused the whole video"""
+    sk = {"beats": {"shot": {"slots": {"a": {"type": "seconds", "what": "start in the video"}, "src": {"type": "seconds", "what": "from"}, "src_end": {"type": "seconds", "what": "to"}, "hold": {"type": "seconds", "what": "second of the game clip"}}}}}
+    bad = C.past_end(sk, {"beats": [{"kind": "shot", "a": 80, "src": 54, "src_end": 56.5, "hold": 57}]}, 56.0)
+    check("past end: a second past the recording's end is a problem for the writer", len(bad) == 2 and "src_end" in bad[0] and "hold" in bad[1], str(bad))
+    check("past end: video seconds are not the recording's", not C.past_end(sk, {"beats": [{"kind": "shot", "a": 80, "src": 4, "src_end": 6}]}, 56.0))
+
+def test_trial_places():
+    """journey F36: 2 accepted + 1 with notes = 3 "made": no 4th video was ever given to watch, the trial stood at "2 of 3" for ever"""
+    import formats_ui as FUI
+    name = "trial_pl"; S.create(name, "explainers", words="Keep it short."); S.ask = Fake({}, {})
+    try: C.main_go(name)
+    except SystemExit: pass
+    v = S.show(name).get("version_built", S.show(name)["version"]); ask = lambda: F.ask(name, "watch", "Watch", [{"label": "A", "path": "x.mp4"}], choices=["accept", "notes"], version=v)["id"]
+    check("trial places: the first video is wanted", S.trial_wants(name) == (True, 1), str(S.trial_wants(name)))
+    a = ask(); check("trial places: one waiting is counted", S.trial_wants(name) == (True, 2), str(S.trial_wants(name)))
+    FUI.answer(name, a, "accept"); b = ask(); FUI.answer(name, b, "notes", "too dark"); c = ask(); FUI.answer(name, c, "accept")
+    check("trial places: a video with notes does not use up a place", S.trial_wants(name) == (True, 3), str(S.trial_wants(name)))
+    e = ask(); FUI.answer(name, e, "accept"); check("trial places: three accepted end it", S.trial_wants(name)[0] is False and S.path(name)["counts"]["trial"][0] == 3, str(S.trial_wants(name)) + str(S.path(name)["counts"]))
+    check("trial places: the runner asks trial_wants", "S.trial_wants(name, d)" in open(os.path.join(HERE, "skill_run.py"), encoding="utf-8").read())
+
+def test_back():
+    """journey F38: "go back to version n" on a skill's page said "there is no version n" (it looked in the older format store)"""
+    import formats_ui as FUI
+    name = "back_v"; S.create(name, "explainers", words="Keep it short."); S.ask = Fake({}, {})
+    try: C.main_go(name)
+    except SystemExit: pass
+    v1 = S.show(name)["version"]; S.learn(name, "the punchline card holds 2 s", "this video"); S.change(name, lambda d: d.setdefault("rules", []).append({"id": "r9", "rule": "yellow bubble", "scope": "from now on", "active": True}), "a test change")
+    k = FUI.back_to(name, v1); d = S.show(name)
+    check("back: a new version, as it was", k == d["version"] and k > v1 + 1 and not any(r.get("rule") == "yellow bubble" for r in d.get("rules") or []), str((k, v1, [r.get("rule") for r in d.get("rules") or []])))
+    check("back: the history says so", "back to version" in d["history"][-1]["what"], str(d["history"][-1]))
+    raises("back: a version whose copy is gone is refused in words", lambda: S.back(name, 99), "not kept")
+
 def test_judge_failed():
     import format_pair as P
     keep = (P.frames, P.sheets, P.one)
@@ -317,7 +457,7 @@ def main():
                          ("hostile files", lambda: test_hostile(ex)), ("paths gone", lambda: test_gone(ex)), ("stop and go on", lambda: test_stop_resume(ex, parts, beats)),
                          ("killed", lambda: test_killed(ex, parts, beats)), ("limit", lambda: test_limit(ex, parts, beats)), ("over the estimate", lambda: test_over(ex, parts, beats)),
                          ("runs", test_runs), ("disk full", test_disk_full), ("two writers", test_two_writers), ("find", test_find), ("private names", lambda: test_private(ex, parts, beats)),
-                         ("adopt", test_adopt), ("costs", test_costs), ("judge", test_judge_failed)):
+                         ("adopt", test_adopt), ("costs", test_costs), ("reader cost", test_reader_cost), ("example cost", test_example_cost), ("kept first videos", lambda: test_kept_first_videos(ex)), ("chat note", test_chat_note_to_file), ("build learning", lambda: test_build_learning(ex, parts, beats)), ("prove", lambda: test_prove_reachable(ex)), ("page answer", test_page_answer), ("same name", test_same_name), ("past end", test_past_end), ("trial places", test_trial_places), ("back", test_back), ("judge", test_judge_failed)):
             t = time.time()
             try:
                 with contextlib.redirect_stdout(io.StringIO()): fn()

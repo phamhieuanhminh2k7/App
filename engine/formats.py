@@ -48,12 +48,13 @@ def session(logs, video):
     return out
 def notes_of(lines):
     """the owner's messages in order: the first is the brief, the others are notes; with what each answer cost"""
-    out, cur = [], None
+    out, cur, seen = [], None, {}
     for o in lines:
         if o["what"] == "owner": cur = {"at": o["at"], "text": o.get("text", ""), "worth": 0.0, "seconds": 0}; out.append(cur)
-        elif o["what"] == "done" and cur is not None:
+        elif o["what"] == "done":
             m = o.get("models") if isinstance(o.get("models"), dict) else {}
-            cur["worth"] = round(cur["worth"] + worth(m), 3); cur["seconds"] += int(o.get("seconds") or 0)
+            now, before = worth(m), seen.get(o.get("session"), 0.0); seen[o.get("session")] = now      # the program counts from its own start: each answer is the growth since the last one
+            if cur is not None: cur["worth"] = round(cur["worth"] + (now - before if now >= before else now), 3); cur["seconds"] += int(o.get("seconds") or 0)
     return out
 def add_example(fmt, n, project_dir, logs, input_file, media, accepted=True):
     """copies an accepted video and the record of the chat that made it into formats/<fmt>/examples/<n>/"""
