@@ -8,10 +8,12 @@ Words that come in by themselves are ONE text with "reveal": typed letter by let
 ## L2
 RECIPES (change ids, words and numbers)
 - Word by word: ONE text part with all the words, "start":"marker(<beat>)", "reveal":{"how":"words","length":1.2}.
-- Slide in: start it 300 px to the side with opacity 0, then "changes":[{"at":"<its start>","over":0.25,"ease":"smooth","set":{"x":540,"opacity":1}}].
+- Slide in: "enter":{"how":"slide","from":"left","length":0.3} on the text (it comes from outside that side and stops at its place).
+- On a plate (a caption bubble, a chat strip): a style with "label_box":{"color":[255,255,255],"corners":34}; the plate fits the text by itself.
 - Emphasis on one word: that word bigger (size x1.4) and "changes":[{"at":"marker(<beat>)","over":0.12,"ease":"pop","set":{"scale":1.15}},{"at":"marker(<beat>) + 0.12","over":0.12,"set":{"scale":1}}]. Only ONE emphasised word per beat.
 - Typed: ONE text part, "reveal":{"how":"letters","length":1.0} (about 0.08 s a letter).
 - Count up: ONE text part with the final number, "reveal":{"how":"count","length":1.5}.
+- Count down (6, 5, 4...): ONE text part with the LAST number, "text":"1", "reveal":{"how":"count","from":6,"length":2.5,"ease":"straight"}.
 - Out: "exit":{"how":"fade","length":0.15} or a change to opacity 0 before the next beat.
 - A big number: size 220-300, alone in the middle, a short pop.
 ## L3

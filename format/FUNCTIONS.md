@@ -196,11 +196,17 @@ All are properties, given with `add` or `set`. Times hang on words like everythi
 ### enter on a shot: the way from the shot before
 `{"do": "set", "items": "<shot>", "enter": {"how": "push", "from": "left", "length": 0.3}}`
 - **how:** `dissolve` (blends), `push` (pushes the old one out), `slide` (comes in over it), `whip` (a fast push with blur), `zoom` (flies through
-  the old one into the new), `wipe` (a straight edge crosses), `iris` (a circle opens from the middle), `mask` (a picture's shape opens: `"shape": "<image>"`).
+  the old one into the new), `wipe` (a straight edge crosses), `iris` (a circle opens from the middle), `mask` (a picture's shape opens: `"shape": "<image>"`),
+  `dip` (the old one washes to one colour, then the new one comes out of it: `"color": [255, 255, 255]`; black unless said).
 - **from:** `left`, `right`, `up`, `down`: the side the new shot comes from (push, slide, whip, wipe; right unless said).
-- It lies half before and half after the cut, so the cut stays on its word. Usual lengths: whip 0.2-0.3, push and slide 0.3-0.4, the others 0.4-0.7.
-- **Refuses:** on a thing that is not a shot (a sticker comes in with pop, fade, or changes); longer than twice the shorter of the two shots; mask
-  without a picture. On the first shot it is not seen (a warning).
+- **zoom** can blur on its way: `"blur": 0.3` (a zoom blur, strongest at the cut). **flash** (the shot starts white) takes a `color` too.
+- It lies half before and half after the cut, so the cut stays on its word. Usual lengths: whip 0.2-0.3, push and slide 0.3-0.4, dip 0.3-0.6, the others 0.4-0.7.
+- **Refuses:** on a thing that is not a shot (a sticker comes in with pop, fade, slide, or changes); longer than twice the shorter of the two shots; mask
+  without a picture; a colour on anything but dip and flash; blur on anything but zoom. On the first shot it is not seen (a warning).
+
+### enter on a sticker, a text or a cut-out: slide
+`"enter": {"how": "slide", "from": "left", "length": 0.35}`: it comes in from outside that side of its zone to its place, fast then slowing down
+(a banner, a chat strip, a sticker). Things stuck on it come along. Also `pop` and `fade`, as before.
 
 ### ramp on footage: slow to fast inside one shot
 `{"do": "set", "items": "<shot>", "ramp": [[0, 1], [0.4, 0.25], [0.6, 3], [1, 1]]}`
@@ -212,7 +218,12 @@ All are properties, given with `add` or `set`. Times hang on words like everythi
 ### reveal on a text: words that come in by themselves
 `"reveal": {"how": "letters", "length": 1.2}` types it; `{"how": "words", "length": 1}` one word after the other; `{"how": "words", "with": "line_04"}`
 each word when that voice line says it (words it does not say come with the one before); `{"how": "count", "length": 1.5}` counts the number in the
-text up from 0 (`from`: another start; `ease`: out unless said). The text keeps its place while it comes in. It starts with the text's own start.
+text up from 0 (`from`: another start; `ease`: out unless said). A `from` above the number counts **down**: `"text": "1", "reveal": {"how": "count",
+"from": 6, "length": 2.5, "ease": "straight"}` shows 6, 5, 4, 3, 2 for half a second each, then 1 (straight = even steps). The text keeps its place while it comes in. It starts with the text's own start.
+
+### A text on a plate (a caption bubble, a chat strip)
+Already one call: a style with `label_box` (`{"color": [255, 255, 255], "corners": 34, "opacity": 1}`) gives every text of that style a rounded plate that
+fits the text by itself (one line or several; the style's `width` and `height` fix its size instead). Such a label never leaves its zone.
 - **Refuses:** count without a number in the text; with that is not a voice line; letters or words without length or with.
 
 ### effects (more)
@@ -220,11 +231,20 @@ On a shot, beside the old ones: `vignette` (dark edges, strength 0 to 1), `glitc
 `grade` (`look`: warm, cold, vintage, punchy, noir; or `brightness`, `contrast`, `saturation` with 1 = as it is, `color` a tint with `strength`
 0 to 1), `motion_blur` (the camera's own movement smears the footage; strength 1 = one frame). On a sticker or a text only `motion_blur`: it smears
 along its own movement. Each with `start` and `length` or `end`, or the whole item.
+- `punch`: one call for a zoom punch. At `start` (the cut, unless said) the whole picture jumps to `strength` (1.25 unless said; 1.6 = hard) and
+  settles back within `length` (0.2 s unless said). `"flash": 0.8` adds a flash that is gone at half way (`color` its colour, white unless said).
+  `{"type": "punch", "start": "line_04.say(dead).start", "strength": 1.6, "flash": 0.8}`. A cut never lands inside a punch.
+- `zoom_blur`: the picture smeared outwards from its middle (strength 0.2 = to 20% larger). Also inside the zoom between shots: `"blur"`.
+  On a shot or a picture over the frame; not on a sticker or a text.
 
 ### changes (more)
 - `turn`: degrees around the upright middle line, like a card turned over (0 flat, 90 from the side, 180 its back, mirrored). Stickers, texts, cut-outs.
 - `ease`: straight, smooth, pop, and `in` (starts slow), `out` (ends slow), `back` (backs up a little first), `bounce` (lands and bounces), `elastic`
   (springs past several times).
+- **Repeats** (a pulse, a blink, a glow): `"every": 0.6` on a change. From `at`, every 0.6 s it goes to the values in half a round and comes back in the
+  other half, taking `over` each way (at most half of every; 0 = it blinks: on half a round, off the other half), until `until` (a time) or the end
+  of the item; then it is as before. Pulse: `{"at": "skull.start", "over": 0.3, "ease": "smooth", "every": 0.6, "set": {"scale": 1.2}}`; blink:
+  `{"at": "skull.start", "every": 0.4, "until": "skull.start + 2", "set": {"opacity": 0}}`. A cut never lands inside a repeat that goes on.
 
 ---
 

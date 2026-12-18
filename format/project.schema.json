@@ -145,10 +145,12 @@
       "additionalProperties": false,
       "required": ["how", "length"],
       "properties": {
-        "how": { "enum": ["pop", "fade", "dissolve", "flash", "shrink", "push", "slide", "whip", "zoom", "wipe", "iris", "mask"], "description": "pop: grows past its size and settles. flash: starts white. shrink: closes (for exit). From the shot before (a shot's enter only; half before and half after the cut): dissolve (blends), push (pushes the old one out), slide (slides in over it), whip (a fast push with blur), zoom (flies through the old one into the new), wipe (a straight edge crosses), iris (a growing circle), mask (a growing picture: shape)" },
+        "how": { "enum": ["pop", "fade", "dissolve", "flash", "shrink", "push", "slide", "whip", "zoom", "wipe", "iris", "mask", "dip"], "description": "pop: grows past its size and settles. flash: starts white (or color). shrink: closes (for exit). slide on a sticker, text or cut-out: comes in from a side of its zone to its place. From the shot before (a shot's enter only; half before and half after the cut): dissolve (blends), push (pushes the old one out), slide (slides in over it), whip (a fast push with blur), zoom (flies through the old one into the new; blur: a zoom blur on it), wipe (a straight edge crosses), iris (a growing circle), mask (a growing picture: shape), dip (the old one washes to one colour, then the new one comes out of it: color, black unless said)" },
         "length": { "type": "number", "exclusiveMinimum": 0 },
         "from": { "anyOf": [ { "type": "number", "minimum": 0 }, { "enum": ["left", "right", "up", "down"] } ], "description": "pop: the size it starts at (0.9 = 90%). push, slide, whip, wipe: the side the new shot comes from (right unless said)" },
-        "shape": { "$ref": "#/$defs/name", "description": "mask: a picture (image resource) whose shape opens onto the new shot" }
+        "shape": { "$ref": "#/$defs/name", "description": "mask: a picture (image resource) whose shape opens onto the new shot" },
+        "color": { "$ref": "#/$defs/color", "description": "dip: the colour it washes to (black unless said). flash: the flash's colour (white unless said)" },
+        "blur": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "zoom between shots: how strong the zoom blur is at the middle of the way (0.3 = a smear to 30% larger)" }
       }
     },
 
@@ -157,8 +159,9 @@
       "additionalProperties": false,
       "required": ["type"],
       "properties": {
-        "type": { "enum": ["dim", "edges", "vignette", "grey", "rewind", "drained", "flash", "shake", "glitch", "grade", "motion_blur", "muffle"], "description": "vignette: dark edges. glitch: colours split and slices jump. grade: brightness, contrast, saturation, a tint (color) or a named look. motion_blur: smears what moves (a shot's camera; a sticker's or a text's own movement)" },
-        "strength": { "type": "number", "description": "dim, edges, vignette, grey, flash: 0 to 1. shake, glitch: pixels. grade: how much of the tint (0 to 1). motion_blur: 1 = the movement of one frame. muffle: the highest tone kept, in Hz" },
+        "type": { "enum": ["dim", "edges", "vignette", "grey", "rewind", "drained", "flash", "shake", "glitch", "grade", "motion_blur", "muffle", "punch", "zoom_blur"], "description": "vignette: dark edges. glitch: colours split and slices jump. grade: brightness, contrast, saturation, a tint (color) or a named look. motion_blur: smears what moves (a shot's camera; a sticker's or a text's own movement). punch: the picture jumps to strength (1.25 unless said) at start and settles back by the end (0.2 s unless length or end), with a flash if said. zoom_blur: the picture smeared outwards from its middle" },
+        "strength": { "type": "number", "description": "dim, edges, vignette, grey, flash: 0 to 1. shake, glitch: pixels. grade: how much of the tint (0 to 1). motion_blur: 1 = the movement of one frame. muffle: the highest tone kept, in Hz. punch: the size it jumps to (1.6 = 160%). zoom_blur: how far the smear reaches (0.2 = 20% larger)" },
+        "flash": { "$ref": "#/$defs/share", "description": "punch: a flash with it, this bright at first (0 to 1), gone at half the punch; color: its colour" },
         "color": { "$ref": "#/$defs/color" },
         "look": { "enum": ["warm", "cold", "vintage", "punchy", "noir"], "description": "grade: a ready look; brightness, contrast, saturation, color said beside it win" },
         "brightness": { "type": "number", "minimum": 0, "description": "grade: 1 = as it is, 1.2 = brighter" },
@@ -178,6 +181,8 @@
       "properties": {
         "at": { "$ref": "#/$defs/time" },
         "over": { "type": "number", "minimum": 0 },
+        "every": { "type": "number", "exclusiveMinimum": 0, "description": "Repeats: every so many seconds it goes to the values (taking 'over') and back (taking 'over'), half a round there and half back; over 0 = blinks. Until 'until' or the end of the item; then it is as before" },
+        "until": { "$ref": "#/$defs/time", "description": "with every: when the repeating stops" },
         "ease": { "enum": ["straight", "smooth", "pop", "in", "out", "back", "bounce", "elastic"], "description": "straight (one speed) unless said. smooth: slow at both ends. in: starts slow. out: ends slow. pop: shoots past and settles. back: backs up a little first. bounce: lands and bounces. elastic: springs past several times" },
         "set": {
           "type": "object",

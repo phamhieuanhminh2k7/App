@@ -82,7 +82,9 @@ def read(path): return json.load(open(path, encoding="utf-8"), object_pairs_hook
 # =====================================================================================================
 class Refused(Exception): pass
 norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
-BETWEEN = ("dissolve", "push", "slide", "whip", "zoom", "wipe", "iris", "mask")       # ways from one shot into the next: half before, half after the cut
+BETWEEN = ("dissolve", "push", "slide", "whip", "zoom", "wipe", "iris", "mask", "dip")       # ways from one shot into the next: half before, half after the cut
+PUNCH = 0.2           # a punch without length or end: how long it takes to settle
+
 NUMBER = re.compile(r"\d[\d,]*(\.\d+)?")
 TIME = re.compile(r"^(?:marker\((?P<marker>[a-z0-9_]+)\)|(?P<item>[a-z][a-z0-9_]*)(?:\.say\((?P<say>[^()#]+?)(?: #(?P<nth>\d+))?\))?\.(?P<edge>start|end))(?: (?P<sign>[+-]) (?P<sec>[0-9.]+))?$")
 
@@ -245,7 +247,15 @@ class Project:
         for what in ("changes", "effects"):
             for c in it.get(what, []):
                 try:
-                    t = self.time(c.get("at", c.get("start", a)), i); e = self.time(c["end"], i) if "end" in c else t + c.get("over", c.get("length", 0))
+                    t = self.time(c.get("at", c.get("start", a)), i); e = self.time(c["end"], i) if "end" in c else t + c.get("over", c.get("length", PUNCH if c.get("type") == "punch" else 0))
+                    if "every" in c:                                        # a change that repeats: till 'until' or the end of the item
+                        u = self.time(c["until"], i) if "until" in c else b; e = t
+                        if c["every"] <= 0: self.bad(i, "a repeating change needs every: the seconds of one round, above 0")
+                        elif c.get("over", 0) > c["every"] / 2 + 1e-9: self.bad(i, f"a repeating change goes there and back in every {c['every']} s, so its over can be at most half of that ({c['every'] / 2:g} s)")
+                        if u <= t + 1e-6: self.bad(i, f"a repeating change stops (until, {u:.2f} s) before it begins ({t:.2f} s)")
+                        elif u > b + 0.05: self.warnings.append((i, f"a repeating change is cut short by {u - b:.2f} s: the item ends first"))
+                        if "glow" in c.get("set", {}): self.bad(i, "a background's glow cannot repeat; repeat a sticker's scale or opacity instead")
+                    elif "until" in c: self.bad(i, "until goes with every (a change that repeats)")
                     if t < a - 0.001 or t > b + 0.001: self.bad(i, f"one of its {what} begins at {t:.2f} s, outside the item ({a:.2f} to {b:.2f} s)")
                     elif e > b + 0.05: self.warnings.append((i, f"one of its {what} is cut short by {e - b:.2f} s"))
                 except Refused as err: self.bad(i, f"one of its {what}: {err}")
@@ -254,8 +264,11 @@ class Project:
     def moves(self, i, it, tr, par, a, b):
         """the newer ways in, ramps, reveals and effects: what each needs"""
         R = self.p["resources"]; e = it.get("enter") if isinstance(it.get("enter"), dict) else {}; how = e.get("how"); shot = tr["kind"] == "shots" and not par
-        if how in BETWEEN and how != "dissolve":
-            if not shot: self.bad(i, f"'{how}' goes from one shot to the next, so only a shot has it. A thing comes in with pop or fade, or with changes")
+        thing = it["kind"] in ("image", "text", "cutout") and not shot
+        if how == "slide" and thing:                                        # a sticker, a text or a cut-out slides in from a side of its zone
+            if isinstance(e.get("from"), (int, float)): self.bad(i, "'slide' comes from a side: left, right, up or down")
+        elif how in BETWEEN and how != "dissolve":
+            if not shot: self.bad(i, f"'{how}' goes from one shot to the next, so only a shot has it. A thing comes in with pop, fade or slide, or with changes")
             elif tr["items"][0]["id"] == i: self.warnings.append((i, f"it is the first shot: its way in ('{how}') has no shot before it and is not seen"))
             else:
                 prev = tr["items"][[x["id"] for x in tr["items"]].index(i) - 1]["id"]; pa, pb = self.span(prev)
@@ -263,6 +276,11 @@ class Project:
             if how == "mask" and R.get(e.get("shape"), {}).get("type") != "image": self.bad(i, "a mask needs shape: a picture (image resource) of the project")
             if isinstance(e.get("from"), (int, float)): self.bad(i, f"'{how}' comes from a side: left, right, up or down")
         elif isinstance(e.get("from"), str): self.bad(i, f"'from' as a side is for push, slide, whip and wipe; for '{how}' it is a size")
+        for w in ("enter", "exit"):
+            x = it.get(w) if isinstance(it.get(w), dict) else {}
+            if "color" in x and x.get("how") not in ("dip", "flash"): self.bad(i, f"a colour goes with dip or flash, not with '{x.get('how')}'")
+            if "blur" in x and x.get("how") != "zoom": self.bad(i, f"blur goes with the zoom between shots, not with '{x.get('how')}'")
+            if w == "exit" and x.get("how") in ("dip", "slide"): self.bad(i, f"'{x['how']}' is a way in: a shot dips into the next with the next shot's enter; a thing goes out with shrink or fade")
         ids = [x["id"] for x in tr["items"]]
         if shot and how in BETWEEN and real(e.get("length")) and ids.index(i) > 1:      # the way into the shot before must be over before this one begins
             prev = ids[ids.index(i) - 1]; pe = self.items[prev].get("enter") if isinstance(self.items[prev].get("enter"), dict) else {}; pa, pb = self.span(prev)
@@ -286,6 +304,10 @@ class Project:
             if it["kind"] in ("image", "text") and x["type"] != "motion_blur": self.bad(i, f"{'an image' if it['kind'] == 'image' else 'a text'} has only the effect motion_blur; '{x['type']}' goes on its shot")
             if x["type"] in ("grade",) and not ({"look", "brightness", "contrast", "saturation", "color"} & set(x)): self.bad(i, "grade needs a look (warm, cold, vintage, punchy, noir) or brightness, contrast, saturation or color")
             if x["type"] == "motion_blur" and it["kind"] in ("scene", "cutout", "box", "fill"): self.bad(i, f"motion_blur goes on moving footage, a sticker or a text, not on a {it['kind']}")
+            if x["type"] in ("punch", "zoom_blur") and it["kind"] not in ("clip", "scene"): self.bad(i, f"{x['type']} goes on a shot or a picture over the frame (clip or scene), not on a {it['kind']}")
+            if x["type"] == "punch" and real(x.get("strength")) and not 1 < x["strength"] <= 4: self.bad(i, "a punch's strength is the size it jumps to: above 1 (1.6 = 160%), at most 4")
+            if x["type"] == "zoom_blur" and real(x.get("strength")) and not 0 < x["strength"] <= 1: self.bad(i, "a zoom_blur's strength is how far the smear reaches: above 0, at most 1 (0.2 = 20% larger)")
+            if "flash" in x and x["type"] != "punch": self.bad(i, "flash (a strength 0 to 1) goes with punch; a flash alone is the effect flash")
     def from_to(self, i, seen=()):
         """which seconds of its resource an item plays"""
         it = self.items[i]; s = it.get("source", {}); a, b = self.span(i)
