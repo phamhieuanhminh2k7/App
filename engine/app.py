@@ -36,7 +36,7 @@ subprocess.Popen = Quiet
 class App:
     def __init__(self, port):
         self.port, self.key = port, secrets.token_urlsafe(24); self.address = f"http://127.0.0.1:{port}"; self.ears, self.guard, self.change = [], threading.Lock(), threading.RLock()
-        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.crew = None; self.news = []; self.mine = []; self.awake = False; self.works = {}
+        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.crew = None; self.news = []; self.mine = []; self.awake = False; self.works = {}; self.work_lock = threading.Lock(); self.picked = set(); self.planned = {}
         try: d = json.load(open(NOTE, encoding="utf-8"))
         except (OSError, ValueError): d = {}
         self.work = d.get("work") or ""; self.recent = d.get("recent") or ([self.work] if self.work else [])      # the folder Claude works in, and the ones before it
@@ -100,7 +100,17 @@ class App:
         try: r = subprocess.run([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(HERE, "pick.py"), what, begin or self.work or os.path.expanduser("~")], capture_output=True, text=True, encoding="utf-8")
         finally: self.picking.release()
         if r.returncode: print("pick:", r.stderr, flush=True); raise check.Refused("The window to choose could not be opened.")
-        return [x for x in r.stdout.splitlines() if x.strip()]
+        got = [x for x in r.stdout.splitlines() if x.strip()]; self.picked |= {same(os.path.realpath(x)) for x in got}; return got
+    def may(self, path, writing=False):
+        """nothing outside the app's folders, the chosen work folder, or what the owner chose in a window of Windows is read or written because a page or a tool said so
+        (writing: only the app's skills folder, the work folder, or a place chosen in the window "Save a copy")"""
+        p = str(path or "").strip().strip('"')
+        if not p: raise check.Refused("choose a file first")
+        q = same(os.path.realpath(os.path.abspath(p)))
+        roots = [os.path.join(APP, "skills"), *([self.work] if self.work else [])] if writing else [APP, *([self.work] if self.work else [])]
+        inside = lambda r: q == r or q.startswith(r.rstrip("\\/") + os.sep)
+        if any(inside(same(os.path.realpath(r))) for r in roots) or q in self.picked or any(inside(d) for d in self.picked if os.path.isdir(d)): return p.replace("\\", "/")
+        raise check.Refused(f"I only use files from this app, from the folder Claude works in, or ones you choose in the window: {os.path.basename(p) or p}")
     # ---------- files for Claude ----------
     def give(self, path, copied=False):
         """a file the owner adds to the next message. A chosen file stays where it is; a dropped or pasted one was copied into the video's folder"""
@@ -139,7 +149,7 @@ class App:
         while os.path.exists(os.path.join(APP, "projects", name)): name = f"{base}_{n}"; n += 1
         path = os.path.join(APP, "projects", name, "project.json"); ok, a = Edit(path).run([{"do": "new", "title": title, **SHAPES.get(shape, SHORT)}], "you")
         if not ok: raise check.Refused(a)
-        if fmt: FU.belong(os.path.dirname(path), fmt)
+        if fmt: SU.use(os.path.dirname(path), fmt)
         self.open(path, keep_chat)
     def remember(self):
         os.makedirs(os.path.dirname(NOTE), exist_ok=True)
@@ -338,11 +348,14 @@ class App:
         except (Exception, SystemExit) as e: print("tool", name, "failed:", repr(e), flush=True); return text(f"The app made a mistake ({e.__class__.__name__}: {e}). Nothing was changed by this call.", True)
     # ---------- formats: one kind of video of one channel (engine/formats_ui.py) ----------
     def reading(self): return {self.crew.given.get("format")} if self.crew and self.crew.running() and self.crew.given.get("format") else set()
-    def formats_list(self): return {"formats": SU.cards(self.reading()), "work": [w.view() for w in self.works.values()], "waiting": len(FU.waiting_all())}
+    def formats_list(self):
+        L, problem = SU.listing(); SU.settle(self.live()) if not self.live() else None; C = SU.cards(self.reading())
+        return {"formats": C, "work": [w.view() for w in self.works.values()], "waiting": sum(c.get("waiting") or 0 for c in C), "problem": problem, "running": SU.running_name(self)}
     def format_learn(self, a):
         fmt = re.sub(r"[^a-z0-9_]+", "_", str(a.get("format") or a.get("name") or "").lower()).strip("_")
         if not fmt: raise check.Refused("give the format a name")
         vids = [str(v) for v in (a.get("videos") or []) if str(v).strip()]
+        for v in vids: self.may(v)
         if fmt not in FU.names(): FU.formats.create(fmt, str(a.get("channel") or ""), str(a.get("about") or "")); diary.note("format", event="created", format=fmt, how="learn from finished videos")
         given, est = FU.learn_given(fmt, vids, a.get("titles") if isinstance(a.get("titles"), dict) else None); r = self.crew_start(given); self.tell({"type": "formats"}); return r, est
     def format_new(self, a):
@@ -358,12 +371,11 @@ class App:
         if video and os.path.isfile(video):
             try: shutil.copyfile(video, FU.formats.home(fmt, "examples", n, "video.mp4"))
             except OSError: pass
-        FU.belongs(self.show.dir) or FU.belong(self.show.dir, fmt); self.tell({"type": "formats"}); return n, c
+        SU.of(self.show.dir) or SU.use(self.show.dir, fmt); self.tell({"type": "formats"}); return n, c
     def format_start(self, fmt, kind, title, steps):
-        if any(w.state == "run" for w in self.works.values()): raise check.Refused("Other skill work is still running. Wait for it (status), or stop it.")
-        w = FU.Work(self, fmt, kind, title, steps); self.works[w.id] = w
+        w = FU.Work(self, fmt, kind, title, steps)
         if self.chat and self.show: w.entry = self.chat.say("work", w.words(), work=w.id, state="run")
-        threading.Thread(target=w.go, daemon=True).start(); return w
+        return self.begin(w)
     def format_dry(self, fmt, steps):
         """what the steps will cost, before anything is paid: the tools that know --dry say it; the others from what was measured"""
         out, env = [], {**os.environ, "FORMAT_APP": NOTE, "FORMAT_SPEND": FU.SPEND, "PYTHONIOENCODING": "utf-8"}
@@ -432,11 +444,26 @@ class App:
         if not (self.chat and getattr(self.chat, "session", None)): told.pop(p, None)
         if told.get(p, "") == key: return ""
         told[p] = key; return f"; skill {k['name']} (file {k['file'] or 'none yet'}): {SU.brief(k['name'])}".replace("\n", " ")[:900] if k else "; this video has no skill now"
+    def begin(self, w):
+        """the one place where long work starts: only one piece at a time, decided under a lock, so two quick clicks cannot start two paid jobs"""
+        with self.work_lock:
+            if any(x.state == "run" for x in self.works.values()): raise check.Refused("Other skill work is still running. Wait for it, or stop it.")
+            self.works[w.id] = w
+            for k in [k for k, x in self.works.items() if x.state != "run"][:-12]: self.works.pop(k, None)           # the finished ones are not kept for ever
+            threading.Thread(target=w.go, daemon=True).start()
+        return w
+    def busy(self): return any(x.state == "run" for x in self.works.values())
+    def live(self):
+        """what this app is working on now: a skill being created (its name) or a video being made ("run:" and the name)"""
+        return {(x.fmt if x.kind == "create" else "run:" + x.fmt) for x in self.works.values() if x.state == "run"}
     def skill_work(self, name, command):
         """creating a skill: tools/skill_create.py runs in the hidden helper copy of the app; its progress is in formats/<name>/create.json"""
-        w = FU.Work(self, name, "create", f"Creating the skill {SU.pretty(name)}", [command]); self.works[w.id] = w
-        if any(x.state == "run" for x in self.works.values() if x is not w): self.works.pop(w.id); raise check.Refused("Other skill work is still running. Wait for it, or stop it.")
-        threading.Thread(target=w.go, daemon=True).start(); return w
+        return self.begin(FU.Work(self, name, "create", f"Creating the skill {SU.pretty(name)}", [command]))
+    def shown(self, key):
+        """the plan with this key was shown to the owner (a plan is valid for an hour and for one start): the second step of every paid start"""
+        self.planned = {k: t for k, t in self.planned.items() if time.time() - t < 3600}; self.planned[key] = time.time()
+    def shown_before(self, key, what):
+        if self.planned.pop(key, None) is None: raise check.Refused(f"Show {what} and its cost first: nothing is paid before the plan has been shown.")
     def skill_projects(self): return SU.projects_made(self.videos())
     def money_words(self, pl):
         e = pl.get("estimate") or {}; steps = pl.get("steps") or []
@@ -451,23 +478,24 @@ class App:
             if what == "show":
                 need(); f = SU.file_of(name); return f"Skill file: {f or 'not written yet'}\n" + self.format_tool({**a, "do": "show", "format": name})
             if what == "open":
-                n = SU.open_file(a.get("file")); self.tell({"type": "formats"}); return f"Opened the skill {n} from {a.get('file')}. It is in the owner's list now."
+                n = SU.open_file(self.may(a.get("file"))); self.tell({"type": "formats"}); return f"Opened the skill {n} from {a.get('file')}. It is in the owner's list now."
             if what == "save":
-                need(); f = SU.save_to(name, a.get("file") or None); self.tell({"type": "formats"}); return f"The skill file is written: {f}"
+                need(); f = SU.save_to(name, self.may(a.get("file"), True) if a.get("file") else None); self.tell({"type": "formats"}); return f"The skill file is written: {f}"
             if what == "create":
-                pl = SU.plan({**a, "name": name}); key = json.dumps([name, a.get("videos"), a.get("examples"), a.get("words")], sort_keys=True)
+                for f in [*(a.get("videos") or []), *(a.get("examples") or [])]: self.may(f)
+                pl = SU.plan({**a, "name": name}); key = SU.plan_key({**a, "name": name})
                 if not a.get("go"):
-                    self.skill_asked = getattr(self, "skill_asked", set()) | {key}
+                    self.shown(key)
                     return "Nothing was started. The plan:\n" + self.money_words(pl) + "\nTell the owner this in two sentences; when they agree, call create again with the same arguments and go: true."
-                if key not in getattr(self, "skill_asked", set()): raise check.Refused("ask for the plan first: call create without go, tell the owner the cost, then call again with go: true")
+                self.shown_before(key, "the plan")
                 SU.start(self, {**a, "name": name}); self.tell({"type": "formats"}); return f"Started creating the skill {name}. The owner sees it live on the page Create a skill (Skills). Ask with status later."
             if what == "status" and (name and SU.progress(name)) and not a.get("id"):
-                c = SU.status(name); return f"{name}: {c.get('state')}, ${c.get('spent', 0):.2f} so far.\n" + "\n".join(f"- {s['title']}: {s['state']}" + (f" ({s['note']})" if s.get("note") else "") for s in c.get("steps", [])) + (f"\nFile: {c['file']}" if c.get("file") else "")
+                c = SU.status(name, name in self.live()); return f"{name}: {c.get('state')}, ${c.get('spent', 0):.2f} so far.\n" + "\n".join(f"- {s['title']}: {s['state']}" + (f" ({s['note']})" if s.get("note") else "") for s in c.get("steps", [])) + (f"\nFile: {c['file']}" if c.get("file") else "")
             if what == "stop" and name and (SU.progress(name) or {}).get("state") == "working" and not a.get("id"):
-                SU.stop(name, any(w.state == "run" and w.fmt == name for w in self.works.values())); self.tell({"type": "formats"}); return f"The creation of {name} is being stopped. What is done stays; the owner can go on."
+                SU.stop(name, name in self.live()); self.tell({"type": "formats"}); return f"The creation of {name} is being stopped. What is done stays; the owner can go on."
             if what == "use":
                 if not self.show: raise check.Refused("open a video first")
-                r = SU.use(self.show.dir, name or None, a.get("file")); diary.note("skill", event="used" if r else "left", skill=(r or {}).get("name"), video=self.name()); self.tell(self.state()); return f"This video now uses the skill {r['name']} ({r['file'] or 'no file yet'})." if r else "This video uses no skill now."
+                r = SU.use(self.show.dir, name or None, self.may(a.get("file")) if a.get("file") else None); diary.note("skill", event="used" if r else "left", skill=(r or {}).get("name"), video=self.name()); self.tell(self.state()); return f"This video now uses the skill {r['name']} ({r['file'] or 'no file yet'})." if r else "This video uses no skill now."
         except (ValueError, KeyError, OSError) as e: raise check.Refused(str(e))
         return self.format_tool({**a, "do": what, "format": name})
     def skill_do(self, a):
@@ -478,13 +506,21 @@ class App:
             if what == "pick_folder":                                                  # an input of many files is given by choosing the folder that holds them
                 for d in self.pick("pile")[:1]: return {"folder": d.replace("\\", "/"), "files": SU.files_in(d, a.get("kind"), a.get("pattern"))}
                 return {"files": []}
-            if what == "give": return {"ok": True, "needs": SU.give(name, str(a.get("id")), a.get("files") or [])}
-            if what == "inputs": return {"ok": True, "inputs": SU.inputs(name), "title": SU.pretty(name)}
-            if what == "run_plan": pl = SU.run_plan(name, a.get("input") or {}); return {"ok": True, **pl, "words": self.money_words(pl)}
+            if what == "give": return {"ok": True, "needs": SU.give(name, str(a.get("id")), [self.may(f) for f in a.get("files") or []])}
+            if what == "inputs": return {"ok": True, "inputs": SU.inputs(SU.known(name)), "title": SU.pretty(name)}
+            if what == "run_plan":
+                inp = self.run_input(a); pl = SU.run_plan(name, inp); self.shown(SU.run_key(name, inp)); return {"ok": True, **pl, "words": self.money_words(pl)}
             if what == "run_go":
-                inp = a.get("input") or {}; w = FU.Work(self, name, "run", f"Making a video with the skill {SU.pretty(name)}", [SU.run_command(name, inp)])
-                if any(x.state == "run" for x in self.works.values()): raise check.Refused("Other skill work is still running. Wait for it, or stop it.")
-                self.works[w.id] = w; threading.Thread(target=w.go, daemon=True).start(); diary.note("skill", event="used", skill=name, video="a new video made from its form"); return {"ok": True}
+                inp = self.run_input(a); SU.known(name); self.shown_before(SU.run_key(name, inp), "this video"); cmd = SU.run_command(name, inp)
+                try: self.begin(FU.Work(self, name, "run", f"Making a video with the skill {SU.pretty(name)}", [cmd]))
+                except check.Refused: self.shown(SU.run_key(name, inp)); raise                       # it was not started: the plan stays valid
+                diary.note("skill", event="used", skill=name, video="a new video made from its form"); return {"ok": True}
+            if what == "run_on_plan": r = SU.run_on_plan(name, a.get("run")); self.shown(SU.key_of("resume", name, r["id"])); return {"ok": True, **r}
+            if what == "run_on":
+                r = SU.run_on_plan(name, a.get("run")); key = SU.key_of("resume", name, r["id"]); self.shown_before(key, "what it still costs")
+                try: self.begin(FU.Work(self, name, "run", f"Going on with a video of the skill {SU.pretty(name)}", [SU.run_on_command(name, r["id"])]))
+                except check.Refused: self.shown(key); raise
+                diary.note("skill", event="used", skill=name, video="a video gone on with"); return {"ok": True}
             if what == "pick_skill":
                 for f in self.pick("skill", SU.SKILLS if os.path.isdir(SU.SKILLS) else None)[:1]: return {"file": f.replace("\\", "/")}
                 return {"file": ""}
@@ -492,25 +528,36 @@ class App:
                 for f in self.pick("saveskill", SU.default_file(name))[:1]: return {"file": f.replace("\\", "/")}
                 return {"file": ""}
             if what == "plan":
+                for f in [*(a.get("videos") or []), *(a.get("examples") or [])]: self.may(f)
                 try: pl = SU.plan(a)
                 except ValueError as e: return {"ok": False, "why": str(e)}
-                pl["payback"] = SU.payback(pl.get("estimate") or {}, [FU.card(n) for n in FU.names()])
+                pl["payback"] = SU.payback(pl.get("estimate") or {}, [FU.card(n) for n in SU.listed()]); self.shown(SU.plan_key(a))
                 return {"ok": True, **pl, "words": self.money_words(pl), "videos": FU.estimate(a.get("videos") or []) if a.get("videos") else None}
-            if what == "start": r = SU.start(self, a); self.tell({"type": "formats"}); return {"ok": True, "create": r}
+            if what == "start":
+                for f in [*(a.get("videos") or []), *(a.get("examples") or [])]: self.may(f)
+                self.shown_before(SU.plan_key(a), "the plan")
+                try: r = SU.start(self, a)
+                except (ValueError, check.Refused): self.shown(SU.plan_key(a)); raise
+                self.tell({"type": "formats"}); return {"ok": True, "create": r}
             if what == "go_on": r = SU.go_on(self, a); self.tell({"type": "formats"}); return {"ok": True, "create": r}
-            if what == "status": return {"ok": True, "create": SU.status(name)}
-            if what == "stop": r = SU.stop(name, any(w.state == "run" and w.fmt == name for w in self.works.values())); self.tell({"type": "formats"}); return {"ok": True, "create": r}
-            if what == "open": n = SU.open_file(a.get("file")); self.tell({"type": "formats"}); return {"ok": True, "name": n}
-            if what == "save": f = SU.save_to(FU.known(name), a.get("file") or None); self.tell({"type": "formats"}); return {"ok": True, "file": f}
+            if what == "status": return {"ok": True, "create": SU.status(name, name in self.live())}
+            if what == "stop": r = SU.stop(name, name in self.live()); self.tell({"type": "formats"}); return {"ok": True, "create": r}
+            if what == "open": n = SU.open_file(self.may(a.get("file"))); self.tell({"type": "formats"}); return {"ok": True, "name": n}
+            if what == "save": f = SU.save_to(name, self.may(a.get("file"), True) if a.get("file") else None, bool(a.get("share"))); self.tell({"type": "formats"}); return {"ok": True, "file": f}
             if what == "reveal":
-                f = a.get("file") or SU.file_of(name)
+                f = SU.file_of(name) if name else None
+                if not f and a.get("file"): f = self.may(a.get("file"))
                 if not f: raise check.Refused("this skill has no file yet")
                 self.reveal(f); return {"ok": True}
             if what == "use":
                 if not self.show: raise check.Refused("open a video first")
-                r = SU.use(self.show.dir, name or None, a.get("file") or None); diary.note("skill", event="used" if r else "left", skill=(r or {}).get("name"), video=self.name()); self.tell(self.state()); return {"ok": True, "skill": r}
+                r = SU.use(self.show.dir, name or None, self.may(a.get("file")) if a.get("file") else None); diary.note("skill", event="used" if r else "left", skill=(r or {}).get("name"), video=self.name()); self.tell(self.state()); return {"ok": True, "skill": r}
         except (ValueError, KeyError, OSError) as e: raise check.Refused(str(e))
         return None
+    def run_input(self, a):
+        """what the form of "make a video with this skill" sends: its files must be the owner's own choice, its text and title plain text"""
+        inp = a.get("input") if isinstance(a.get("input"), dict) else {}
+        return {"files": [self.may(f) for f in inp.get("files") or []], "text": str(inp.get("text") or "")[:8000], "title": " ".join(str(inp.get("title") or "").split())[:120]}
     def format_do(self, a):
         what = a.get("do"); fmt = str(a.get("name") or a.get("format") or "")
         try:
@@ -524,7 +571,7 @@ class App:
             if what == "keep_example": n, c = self.format_keep(fmt or None, (self.making or {}).get("file") if a.get("made") else None); return {"ok": True, "n": n, "cost": c.get("flagship")}
             if what == "belong":
                 if not self.show: raise check.Refused("open a video first")
-                FU.belong(self.show.dir, fmt or None); diary.note("format", event="video joined" if fmt else "video left", format=fmt or None, video=self.name()); self.tell(self.state()); return {"ok": True}
+                SU.use(self.show.dir, fmt or None); diary.note("format", event="video joined" if fmt else "video left", format=fmt or None, video=self.name()); self.tell(self.state()); return {"ok": True}
             if what == "stop": w = self.works.get(str(a.get("id"))); w and w.stop(); return {"ok": bool(w)}
         except (ValueError, KeyError, OSError) as e: raise check.Refused(str(e))
         return None
@@ -598,13 +645,20 @@ class App:
         """Windows must not fall asleep in the middle of it; the screen may"""
         on = self.settings.d["awake"] and self.working()
         if on != self.awake: self.awake = on; ctypes.windll.kernel32.SetThreadExecutionState(0x80000001 if on else 0x80000000)
-    def end(self): self.crew and self.crew.stop(); self.chat and self.chat.close(); os._exit(0)
+    def end(self):
+        for w in list(self.works.values()):                                     # what runs for the owner does not go on without the app: the helper copy and the step end with it
+            try: w.state == "run" and w.stop()
+            except Exception as e: print("end:", repr(e), flush=True)
+        try: FU.Helper.kill_all()
+        except Exception as e: print("end:", repr(e), flush=True)
+        self.crew and self.crew.stop(); self.chat and self.chat.close(); os._exit(0)
     def rest(self):
         """closes itself a while after its window was closed, when nothing is going on"""
         while True:
             time.sleep(5)
             try: self.stay_awake(); self.info.tick(bool(self.ears)); self.cover()
             except Exception as e: print("rest:", repr(e), flush=True)
+            if os.environ.get("APP_PARENT") and not FU.alive(os.environ["APP_PARENT"]): print("the app that started this copy is gone: closing", flush=True); self.end()          # the hidden helper copy never outlives its app
             if self.ears or self.working() or self.stays: self.seen = time.time()
             if time.time() - self.seen > 45: self.end()
 
@@ -660,7 +714,7 @@ class Answer(BaseHTTPRequestHandler):
             elif part == ["recordings"]: self.give(a.recordings())
             elif part == ["formats"]: self.give(a.formats_list())
             elif part == ["skills"]: self.give(a.formats_list())
-            elif part == ["skillmake"]: self.give({"projects": a.skill_projects(), "work": bool(a.work), "create": SU.say(SU.progress(q.get("name", [""])[0])) if q.get("name") else None, "open": bool(a.show)})
+            elif part == ["skillmake"]: self.give({"projects": a.skill_projects(), "work": bool(a.work), "running": SU.running_name(a), "create": SU.status(q.get("name", [""])[0], q.get("name", [""])[0] in a.live()) if q.get("name") and SU.progress(q.get("name", [""])[0]) else None, "open": bool(a.show)})
             elif part == ["format"]: n = q.get("name", [""])[0]; d = FU.detail(n, a.reading()); self.give({**d, **SU.extra(n), "jobs": SU.jobs(n, d["jobs"]), "versions": SU.versions(n, d["versions"]), "current": (SU.show(n).get("version") if SU.show(n).get("history") else d["current"])})
             elif part == ["formatfile"]: self.stream(q.get("path", [""])[0])
             elif not s: self.give(b"", "text/plain", code=404)
@@ -769,6 +823,9 @@ def main():
             continue
     else: raise SystemExit("no free port was found")
     app = Answer.app = App(port); app.stays = g.no_open; diary.note("app starts", address=app.address)
+    if not g.no_open:
+        ended = FU.orphans(); ended and print("ended what an earlier run left behind:", ended, flush=True)
+        FU.record(app=os.getpid()); SU.settle(())                              # a creation that said "working" when the app was closed is "stopped" now
     app.remember()
     if g.project and os.path.exists(g.project) and app.work: app.open(g.project)
     threading.Thread(target=app.rest, daemon=True).start(); url = f"{app.address}/?key={app.key}"; print(f"the app is at {url if g.no_open else app.address}", flush=True)
