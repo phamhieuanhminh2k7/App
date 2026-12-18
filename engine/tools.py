@@ -1,4 +1,4 @@
-# The app's tools for an agent (MCP, over its own input and output): edit, look, videos, export, crew, format. Any agent that speaks MCP can
+# The app's tools for an agent (MCP, over its own input and output): edit, look, videos, export, crew, skill. Any agent that speaks MCP can
 # use them. The work is done by the running app, so every change is seen in the preview at once.
 # Started by the app itself (engine/chat.py), which passes its address and key.
 import os, sys, json, urllib.request, urllib.error
@@ -20,12 +20,13 @@ TOOLS = [
      "use that box as a cut-out's crop and that second as its hold instead of guessing pixels. at alone: the numbered blocks of that frame and a picture with the numbers drawn on it, to choose one by number. "
      "in: a recording's id in the open video (or file: a path). About 0.3 s a frame read; a stretch is read every 0.5 s.",
      "inputSchema": {"type": "object", "properties": {"in": {"type": "string"}, "file": {"type": "string"}, "words": {"type": "string"}, "at": {"type": "number"}, "from": {"type": "number"}, "to": {"type": "number"}, "every": {"type": "number"}, "picture": {"type": "boolean"}}}},
-    {"name": "format", "description": "Formats: one kind of video of one channel, made first by a flagship with the owner's notes, then by cheaper agents (skill workflow-builder). do: "
-     "list | show (format) | learn (format, videos: [video files], channel, about, titles: {file: title}; the reader crew learns the style, about $0.27 a minute of video + $0.25-0.50) | "
-     "keep_example (the open video becomes an example of its format) | build (format, steps: [[\"format_build.py\", \"apart\", <format>], [\"format_replay.py\", \"edl\", <format>, \"--examples\", \"1,2\"], ...]: first call returns the expected cost and starts nothing; tell the owner, then call again with go: true) | "
-     "run / judge (format, steps of tools/format_run.py, format_judge.py, format_fact.py) | status (id) | stop (id) | update (format, note: the owner's words, scope: \"this video\" or \"from now on\") | queue (format) | answer (format, id, choice, note, scope) | back (format, version). "
-     "Long work runs in the background: it answers at once with an id; the owner sees it live.",
-     "inputSchema": {"type": "object", "required": ["do"], "properties": {"do": {"enum": ["list", "show", "learn", "keep_example", "build", "run", "judge", "status", "stop", "update", "queue", "answer", "back"]}, "format": {"type": "string"}, "videos": {"type": "array", "items": {"type": "string"}}, "channel": {"type": "string"}, "about": {"type": "string"}, "titles": {"type": "object"},
+    {"name": "skill", "description": "Skills: one kind of video of one channel, kept in ONE FILE (<Name>.skill, in D:/Claude/App/skills unless the owner saved a copy elsewhere); made first by a flagship with the owner's notes, then by cheaper agents (skill workflow-builder). do: "
+     "list | show (skill) | open (file: any .skill file) | save (skill, file: optional copy) | create (skill, about, videos: [finished video files], examples: [video folders made here], words: the owner's own words; the first call returns the plan and the cost and starts nothing: tell the owner; then call again with go: true) | "
+     "use (skill or file: the open video uses it; none: skill \"\") | learn (skill, videos: [video files]; the reader crew learns the style, about $0.27 a minute of video + $0.25-0.50) | "
+     "keep_example (the open video becomes an example of its skill) | build (skill, steps: [[\"format_build.py\", \"apart\", <skill>], ...]: first call returns the expected cost; then again with go: true) | "
+     "run / judge (skill, steps of tools/format_run.py, format_judge.py, format_fact.py) | status (skill or id) | stop (skill or id) | update (skill, note: the owner's words, scope: \"this video\" or \"from now on\") | queue (skill) | answer (skill, id, choice, note, scope) | back (skill, version). "
+     "Long work runs in the background: it answers at once; the owner sees it live.",
+     "inputSchema": {"type": "object", "required": ["do"], "properties": {"do": {"enum": ["list", "show", "open", "save", "create", "use", "learn", "keep_example", "build", "run", "judge", "status", "stop", "update", "queue", "answer", "back"]}, "skill": {"type": "string"}, "file": {"type": "string"}, "videos": {"type": "array", "items": {"type": "string"}}, "examples": {"type": "array", "items": {"type": "string"}}, "words": {"type": "string"}, "channel": {"type": "string"}, "about": {"type": "string"}, "titles": {"type": "object"},
                     "steps": {"type": "array", "items": {"type": "array", "items": {"type": "string"}}}, "go": {"type": "boolean"}, "id": {"type": "string"}, "note": {"type": "string"}, "scope": {"enum": ["this video", "from now on"]}, "choice": {"type": "string"}, "version": {"type": "integer"}, "video": {"type": "string"}}}}
 ]
 ONLY = [x for x in os.environ.get("EDITOR_TOOLS", "").split(",") if x]          # an agent of the crew gets only what its job needs

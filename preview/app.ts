@@ -9,7 +9,8 @@ import * as crew from "./crew.js";
 import * as formats from "./formats.js";
 import { make, menu, choice, close, question } from "./menu.js";
 
-type State = { version: number; problem: string; sound: number; left: number; changed: string[]; who: string; project: string | null; undo: number; redo: number; format?: string | null };
+type Skill = { name: string; file: string } | null;
+type State = { version: number; problem: string; sound: number; left: number; changed: string[]; who: string; project: string | null; undo: number; redo: number; format?: string | null; skill?: Skill };
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 let project: string | null = null, version = 0, busy: Promise<void> = Promise.resolve(), last: State | null = null;
 
@@ -35,7 +36,7 @@ const context = () => player.plan ? `the preview stands at ${marks.moment(player
 // ---------- news from the engine ----------
 function state(s: State) { busy = busy.then(() => take(s)).catch(e => note(`The preview could not follow: ${e}`)); }
 async function take(s: State) {
-  last = s; el("format").querySelector("span")!.textContent = s.format ? `Format: ${formats.pretty(s.format)}` : "No format";
+  last = s; { const k = s.skill?.name ?? s.format; const chip = el("format"); chip.querySelector("span")!.textContent = k ? `Skill: ${formats.pretty(k)}` : "Skill: none"; chip.title = s.skill?.file ? `The skill file of this video: ${s.skill.file}` : "The skill file this video uses. It decides which rules the crew follows"; }
   if (s.project !== project) { project = s.project; version = 0; el("empty").hidden = true; if (made) making(made); player.forget(); strip.clear(); el("cover").hidden = false; void list(); void chat.crewHere(); }
   if (!project) { if (!document.body.classList.contains("at-home")) goHome(); return; }
   if (s.version && s.version !== version) {
@@ -75,8 +76,10 @@ const when = (s: number) => { const d = new Date(s * 1000), n = Math.round((new 
 /** another video means another conversation: nothing that still works is stopped without a word */
 const leave = async () => { const ok = (composer.empty() || !!await question("Your message is not sent yet", "Going to another video throws it away.", "Throw it away")) && (!project || !(chat.atWork() || crewAtWork() || chat.restsUntil()) || !!await question(chat.atWork() || crewAtWork() ? "Claude is still working" : "Claude waits for the limit", `It is at work on "${videos.find(v => v.name === project)?.title ?? "another video"}". Going to another video stops it${chat.atWork() ? " and its subagents. What they did so far stays." : " from going on by itself."}`, "Stop it and go")); if (ok && !composer.empty()) composer.clear(); return ok; };
 async function chooseFormat() {
-  let L: { name: string }[] = []; try { L = (await (await fetch("/formats")).json()).formats ?? []; } catch { note("The formats could not be read."); return; } const mine = last?.format ?? null;
-  menu(el("format"), 300, box => box.append(make("div", "caption", "What kind of video is this?"), choice({ label: "No format", on: !mine, run: () => void post("format", { do: "belong", name: "" }) }), ...L.map(c => choice({ label: formats.pretty(c.name), on: c.name === mine, run: () => void post("format", { do: "belong", name: c.name }) }))));
+  let L: { name: string; file?: string | null }[] = []; try { L = (await (await fetch("/skills")).json()).formats ?? []; } catch { note("The skills could not be read."); return; } const mine = last?.skill?.name ?? last?.format ?? null;
+  menu(el("format"), 320, box => box.append(make("div", "caption", "Which skill does this video use?"), ...L.map(c => choice({ label: formats.pretty(c.name), about: c.file ?? "No file yet", on: c.name === mine, run: () => void post("skill", { do: "use", name: c.name }) })), make("hr"),
+    choice({ label: "Choose a file...", run: async () => { const f = await post("skill", { do: "pick_skill" }); if (!f?.file) return; const o = await post("skill", { do: "open", file: f.file }); if (o?.name) { await post("skill", { do: "use", name: o.name, file: f.file }); note(`This video uses the skill ${formats.pretty(o.name)}.`); } } }),
+    choice({ label: "None", on: !mine, run: () => void post("skill", { do: "use", name: "" }) })));
 }
 async function choose() {
   await list(); menu(el("videos"), 340, box => box.append(choice({ label: "+ New video...", run: async () => { const t = await question("New video", "It starts empty. Then tell Claude what to make.", "Start", "Its title"); if (t && await leave()) void post("new", { title: t }); } }), make("hr"), make("div", "caption", "Your videos"), ...videos.map(v => choice({ label: v.title, about: `Changed ${when(v.at)}`, on: v.name === project, run: async () => { if (v.name !== project && await leave()) void post("open", { name: v.name }); } }))));
@@ -86,7 +89,7 @@ function making(m: Made) {
   const b = el<HTMLButtonElement>("export"), was = exporting, here = m.busy && m.project === project; made = m; exporting = m.busy ? m.project ?? project ?? "" : ""; b.disabled = m.busy; b.title = m.busy && !here ? "Another video is being made into a file right now. One at a time" : "Makes the finished video file; you choose where it goes"; b.querySelector("span")!.textContent = here ? `Making the video: ${m.text}` : "Make the video file"; b.querySelector("i")!.style.width = here ? `${m.share * 100}%` : "0"; busyAt();
   if (!m.busy && was && m.project !== project) m.text = `"${videos.find(v => v.name === m.project)?.title ?? "Another video"}": ${m.text}`;
   if (!m.busy && was) tellOwner(m.text);
-  if (!m.busy && was) { const fmt = m.format, keep: [string, () => void][] = fmt && m.file ? [[`Keep as an example of ${formats.pretty(fmt)}`, async () => { const a = await post("format", { do: "keep_example", name: fmt, made: true }); if (a) note(`It is now example ${a.n} of ${formats.pretty(fmt)}.`); }]] : [];
+  if (!m.busy && was) { const fmt = m.format, keep: [string, () => void][] = fmt && m.file ? [[`Keep as an example of the skill ${formats.pretty(fmt)}`, async () => { const a = await post("format", { do: "keep_example", name: fmt, made: true }); if (a) note(`It is now example ${a.n} of ${formats.pretty(fmt)}.`); }]] : [];
     note(m.text, ...(m.file ? [["Show it in its folder", () => void post("reveal", { made: true })] as [string, () => void]] : []), ...keep); }
 }
 /** where it goes and what it is called, then it starts */

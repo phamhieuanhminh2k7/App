@@ -1,10 +1,11 @@
-// The page "Formats": one kind of video of one channel, how it is made, what it learnt, and what waits for the owner.
+// The page "Skills" (the code still says format): one kind of video of one channel, how it is made, what it learnt, and what waits for the owner.
 import { make, question } from "./menu.js";
 import * as crew from "./crew.js";
+import * as smake from "./skillmake.js";
 
 type Post = (what: string, body: object) => Promise<any | null>;
 type Price = { flagship: number | null; now: number | null; measured: boolean };
-export type Card = { name: string; channel: string; about: string; created: string; stage: "learning" | "flagship" | "trial" | "auto"; stands: string; more: string; examples: number; runs: number; waiting: number; price: Price; version: number; read: boolean };
+export type Card = { name: string; channel: string; about: string; created: string; stage: "learning" | "flagship" | "trial" | "auto"; stands: string; more: string; examples: number; runs: number; waiting: number; price: Price; version: number; read: boolean; file?: string | null };
 type Finding = { id: string; area: string; what: string; why: string; videos: string; try?: string };
 type Example = { n: string; title: string; brief: string; notes: string[]; cost: number | null; seconds: number; project: string; length: number | null; video: string | null };
 type Job = { id: string; what: string; who: string; level: string; price: number | null; before: number | null; before_who: string; score: number | null; best: number | null; verdict: string; runs: number };
@@ -15,7 +16,7 @@ type Detail = Card & { style: string; reader: string; summary: string; sure: Fin
 export type Work = { id: string; format: string; kind: string; title: string; state: "run" | "done" | "failed" | "stopped"; step: number; steps: number; now: string; started: number; ended: number | null; worth: number };
 
 let post: Post, note: (t: string) => void, page: HTMLElement | null = null, list: { formats: Card[]; work: Work[]; waiting: number } = { formats: [], work: [], waiting: 0 };
-let current: string | null = null, detail: Detail | null = null, round = 0, dirty = false;
+let current: string | null = null, detail: Detail | null = null, round = 0, dirty = false, making = false;
 const works = new Map<string, Work>(), learning = new Map<string, any>();
 const TABS: [string, string][] = [["what", "What it is"], ["workflow", "Workflow"], ["examples", "Examples"], ["learned", "Learned"], ["waiting", "Waiting for you"]];
 
@@ -63,8 +64,8 @@ async function load() {
 }
 function badge() { const b = document.querySelector<HTMLElement>("#home .rail [data-view=formats]"); if (!b) return; b.querySelector(".badge")?.remove(); const n = list.waiting; if (n > 0) { const s = make("span", "badge", String(n)); s.title = `${plural(n, "thing waits", "things wait")} for you`; s.setAttribute("aria-label", `${n} waiting for you`); b.append(s); } }
 export async function draw(to: HTMLElement) {
-  page = to; const mine = ++round; to.replaceChildren(make("div", "formats", "")); to.querySelector(".formats")!.append(make("div", "f-wait", "Reading the formats..."));
-  try { await load(); if (current) await loadOne(current); } catch { if (mine === round) to.replaceChildren(wrap(make("h1", "", "Formats"), make("div", "nothing", "The formats could not be read. Is the app's engine still running?"))); return; }
+  page = to; const mine = ++round; to.replaceChildren(make("div", "formats", "")); to.querySelector(".formats")!.append(make("div", "f-wait", "Reading the skills..."));
+  try { await load(); if (current) await loadOne(current); } catch { if (mine === round) to.replaceChildren(wrap(make("h1", "", "Skills"), make("div", "nothing", "The skills could not be read. Is the app's engine still running?"))); return; }
   if (mine === round) paint();
 }
 function wrap(...c: HTMLElement[]) { const b = make("div", "formats"); b.append(...c); return b; }
@@ -72,7 +73,7 @@ async function loadOne(name: string) { const r = await fetch(`/format?name=${enc
 /** news: something about the formats changed */
 export async function news() {
   try { await load(); if (current && shown()) await loadOne(current); } catch { return; }
-  if (!shown()) return;
+  if (!shown()) return; if (making) { smake.update(); return; }
   const typing = [...page!.querySelectorAll("textarea")].some(t => t.value.trim()) || [...page!.querySelectorAll("video")].some(v => !v.paused);      // do not take away what the owner is doing
   if (typing || document.querySelector("dialog[open]")) { dirty = true; return; } paint();
 }
@@ -95,15 +96,18 @@ function paintWork() {
 // ---------- the list ----------
 function paint() {
   if (!page) return; dirty = false; const at = page.scrollTop;
-  page.replaceChildren(current && detail ? one(detail) : many()); page.scrollTop = at; paintWork();
+  page.replaceChildren(making ? creating() : current && detail ? one(detail) : many()); page.scrollTop = at; paintWork();
+}
+function creating() {
+  return smake.page({ post, note, back: leave, open: n => { making = false; smake.leave(); smake.reset(); void open(n); }, skillOf: n => { const c = list.formats.find(x => x.name === n); return c ? { waiting: c.waiting, file: c.file ?? null } : null; }, reload: async () => { await load().catch(() => {}); } });
 }
 function many() {
-  const head = make("div", "head"), grid = make("div", "fgrid"), fresh = btn("", "new main", () => void create());
-  fresh.innerHTML = `<svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>`; fresh.append(make("span", "", "New format")); head.append(make("h1", "", "Formats"), fresh);
+  const head = make("div", "head"), grid = make("div", "fgrid"), fresh = btn("", "new main", () => { making = true; smake.reset(); paint(); page?.scrollTo(0, 0); }), have = btn("Open a skill file...", "", async () => { const f = await post("skill", { do: "pick_skill" }); if (!f?.file) return; const a = await post("skill", { do: "open", file: f.file }); if (a?.name) { note(`Opened the skill ${pretty(a.name)}.`); await load().catch(() => {}); await open(a.name); } });
+  fresh.innerHTML = `<svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>`; fresh.append(make("span", "", "Create a skill")); const acts = make("div", "fact"); acts.append(have, fresh); head.append(make("h1", "", "Skills"), acts);
   grid.setAttribute("role", "list");
   for (const c of list.formats) grid.append(cardOf(c));
-  if (!list.formats.length) grid.append(make("div", "nothing", "No formats yet. Make the first one with New format."));
-  return wrap(head, make("p", "f-about", "A format is one kind of video of one channel. The first ones are made with the strongest model and your notes; then the cheaper crew learns to make it the same way."), grid);
+  if (!list.formats.length) grid.append(make("div", "nothing", "No skills yet. Make the first one with Create a skill, or open a skill file you have."));
+  return wrap(head, make("p", "f-about", "A skill is one kind of video of one channel, kept in one file. The first videos are made with the strongest model and your notes; then the cheaper crew learns to make it the same way."), grid);
 }
 const pill = (c: Pick<Card, "stage" | "stands">) => make("span", `fpill st-${c.stage}`, c.stands);
 function cardOf(c: Card) {
@@ -113,51 +117,19 @@ function cardOf(c: Card) {
   if (c.channel) b.append(make("small", "fchan", c.channel)); b.append(make("span", "fmore", c.more));
   meta.append(make("span", "", plural(c.examples, "example", "examples")), make("span", "", prices(c.price))); b.append(meta);
   if (c.waiting > 0) b.append(make("span", "pill warn fwait", `${c.waiting} waiting for you`));
+  b.append(make("small", "ffile-path", c.file ?? "No file yet"));
   const slot = make("span", "fwork-slot"); slot.dataset.format = c.name; slot.hidden = true; b.append(slot); return b;
 }
-async function open(name: string) { current = name; round++; try { await loadOne(name); } catch { note("This format could not be read."); current = null; } paint(); page?.scrollTo(0, 0); }
-function leave() { current = null; detail = null; round++; void load().then(() => paint()).catch(() => paint()); }
-
-// ---------- a new format ----------
-type Mode = "learn" | "make";
-function create() {
-  const d = document.createElement("dialog"), f = document.createElement("form"), name = make("input") as HTMLInputElement, chan = make("input") as HTMLInputElement, about = make("input") as HTMLInputElement;
-  d.className = "make fnew"; name.placeholder = "Its name, for example Meme short"; name.maxLength = 60; name.setAttribute("aria-label", "Name"); chan.placeholder = "Its channel (if you like)"; chan.maxLength = 80; chan.setAttribute("aria-label", "Channel"); about.placeholder = "One sentence about it (if you like)"; about.maxLength = 300; about.setAttribute("aria-label", "About");
-  const modes = make("div", "fchoices"), more = make("div", "fmore-box"), row = make("div", "row"), no = make("button", "", "Cancel") as HTMLButtonElement, go = make("button", "main", "Start learning") as HTMLButtonElement;
-  modes.setAttribute("role", "radiogroup"); modes.setAttribute("aria-label", "How it starts"); no.type = "button"; go.type = "submit";
-  let mode: Mode = "learn", files: string[] = [], said = "", ask = 0;
-  for (const [k, t, a] of [["learn", "Learn from finished videos", "Pick videos that are already made. The crew watches them and writes down how they are made."], ["make", "Start from the videos I make here", "Make a few videos with Claude first. The format learns from them."]] as [Mode, string, string][]) {
-    const b = make("button", "shape") as HTMLButtonElement; b.type = "button"; b.setAttribute("role", "radio"); b.dataset.mode = k; b.append(make("b", "", t), make("small", "", a)); b.onclick = () => { mode = k; fill(); }; modes.append(b);
-  }
-  const ready = () => { go.textContent = mode === "learn" ? "Start learning" : "Create the format"; go.disabled = !name.value.trim() || (mode === "learn" && !files.length); };
-  const estimate = async () => { const n = ++ask; said = ""; fill(); if (!files.length) return; const a = await post("format", { do: "estimate", videos: files }); if (n !== ask) return; said = a?.words ?? ""; fill(); };
-  const fill = () => {
-    for (const b of modes.children as HTMLCollectionOf<HTMLElement>) b.setAttribute("aria-checked", String(b.dataset.mode === mode));
-    more.replaceChildren(); ready();
-    if (mode !== "learn") { more.append(make("p", "", "It starts empty. When a video you made here is good, keep it as an example, and the format grows from there.")); return; }
-    const pick = make("button", "", files.length ? "Choose more videos..." : "Choose videos...") as HTMLButtonElement; pick.type = "button";
-    pick.onclick = async () => { pick.disabled = true; pick.textContent = "Choosing..."; const a = await post("format", { do: "pick" }); const got: string[] = a?.files ?? []; if (got.length) { files = [...new Set([...files, ...got])]; void estimate(); } else fill(); };
-    more.append(pick, make("small", "fhint", "Two videos are enough for most rules."));
-    if (files.length) { const ul = make("div", "ffiles"); for (const p of files) { const r = make("div", "ffile"), x = make("button", "quiet", "×") as HTMLButtonElement; x.type = "button"; x.setAttribute("aria-label", `Remove ${p.split("/").pop()}`); x.onclick = () => { files = files.filter(y => y !== p); void estimate(); }; r.append(make("span", "", p.split("/").pop() ?? p), x); ul.append(r); } more.append(ul); }
-    if (said) more.append(make("p", "fsaid", said));
-  };
-  name.oninput = ready;
-  f.onsubmit = async e => {
-    e.preventDefault(); const nm = name.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""); if (!nm) return; go.disabled = true;
-    const body = { name: nm, channel: chan.value.trim(), about: about.value.trim() };
-    const a = mode === "learn" ? await post("format", { do: "learn", ...body, videos: files }) : await post("format", { do: "create", ...body });
-    if (!a) { ready(); return; } d.close(); d.remove(); if (a.run) learning.set(a.name ?? nm, a.run); await load().catch(() => {}); await open(a.name ?? nm);
-  };
-  no.onclick = () => { d.close(); d.remove(); }; d.onclose = () => d.remove(); row.append(no, go);
-  f.append(make("h2", "", "New format"), name, chan, about, make("div", "caption", "How does it start?"), modes, more, row); d.append(f); document.body.append(d); fill(); d.showModal(); name.focus();
-}
+async function open(name: string) { current = name; round++; try { await loadOne(name); } catch { note("This skill could not be read."); current = null; } paint(); page?.scrollTo(0, 0); }
+function leave() { making = false; smake.leave(); current = null; detail = null; round++; void load().then(() => paint()).catch(() => paint()); }
 
 // ---------- one format ----------
 function one(f: Detail) {
-  const head = make("div", "head fhead"), back = btn("", "quiet fback", leave); back.innerHTML = `<svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg>`; back.append("Formats"); back.setAttribute("aria-label", "Back to all formats");
+  const head = make("div", "head fhead"), back = btn("", "quiet fback", leave); back.innerHTML = `<svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg>`; back.append("Skills"); back.setAttribute("aria-label", "Back to all skills");
   const title = make("div", "ftitle"), h = make("h1", "", pretty(f.name)); title.append(h, pill(f)); head.append(back, title);
-  const sub = make("div", "fsub"); if (f.channel) sub.append(make("span", "", f.channel)); sub.append(make("span", "", prices(f.price))); if ((f.current ?? f.version) != null) sub.append(make("span", "", `Version ${f.current ?? f.version}`));
+  const sub = make("div", "fsub"); const file = list.formats.find(c => c.name === f.name)?.file; sub.append(make("span", "ffile-path", file ?? "No file yet")); if (f.channel) sub.append(make("span", "", f.channel)); sub.append(make("span", "", prices(f.price))); if ((f.current ?? f.version) != null) sub.append(make("span", "", `Version ${f.current ?? f.version}`));
   const box = wrap(head, make("p", "f-about", f.more), sub);
+  const fa = make("div", "row smk-row"); fa.append(btn("Show the file in its folder", "", () => void post("skill", { do: "reveal", name: f.name })), btn("Save a copy to...", "", async () => { const p = await post("skill", { do: "pick_save", name: f.name }); if (!p?.file) return; const r = await post("skill", { do: "save", name: f.name, file: p.file }); if (r?.file) note(`Saved a copy: ${r.file}`); })); box.append(fa);
   const live = make("div", "fwork-slot stoppable"); live.dataset.format = f.name; live.hidden = true; box.append(live);
   const run = learning.get(f.name); if (run) { const c = make("div", "flearn"); c.append(make("div", "caption", "The crew is watching the videos"), crew.card(run)); box.append(c); }
   const tabs = make("div", "levels ftabs"), body = make("div", "fbody"), want = sessionStorage.getItem("formatsTab") || "what", cur = TABS.some(t => t[0] === want) ? want : "what";
@@ -181,7 +153,7 @@ function tabWhat(f: Detail) {
   if (f.reader) { const d = document.createElement("details"), s = make("summary", "", "Learnt from the channel's videos"); d.className = "fread"; d.append(s, md(f.reader)); box.append(d); }
   if (f.sure.length) { const s = sec("Sure", "Seen again and again, so the crew keeps to it."); s.append(findings(f.sure, true)); box.append(s); }
   if (f.unsure.length) { const s = sec("To try", "Seen only a little. A try-out tells if it is worth keeping."); s.append(findings(f.unsure, false)); box.append(s); }
-  if (!box.childElementCount) box.append(make("div", "nothing", "Nothing is written about this format yet. It grows with every video you keep as an example."));
+  if (!box.childElementCount) box.append(make("div", "nothing", "Nothing is written about this skill yet. It grows with every video you keep as an example."));
   return box;
 }
 function tabWorkflow(f: Detail) {

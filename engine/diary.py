@@ -20,13 +20,18 @@ def note(kind, **more):
     except (OSError, ValueError) as e: print("diary:", e, flush=True)
 
 # ---------- reading it ----------
+def skill_words(o):
+    """a skill event in plain words"""
+    f, ev = str(o.get("skill") or "a skill").replace("_", " "), o.get("event")
+    return {"created": f"A new skill: {f}", "opened": f"Opened the skill file of {f}" + (f" ({o.get('file')})" if o.get("file") else ""), "saved": f"The skill file of {f} was written: {o.get('file')}", "used": f"A video now uses the skill {f}", "left": "A video stopped using its skill",
+            "learnt": f"The skill {f} learnt: {o.get('note')}", "answered": f"You answered a question of the skill {f}: {o.get('choice')}"}.get(ev, f"{f}: {ev}")
 def format_words(o):
     """a format event in plain words"""
-    f, ev = str(o.get("format") or "a format").replace("_", " "), o.get("event")
-    return {"created": f"A new format: {f}", "learnt": f"Learnt the style of {f} from finished videos: {o.get('findings')} findings, {o.get('sure')} sure", "built": f"Built the workflow of {f}", "ran": f"Made a video with the workflow of {f}",
+    f, ev = str(o.get("format") or "a skill").replace("_", " "), o.get("event")
+    return {"created": f"A new skill: {f}", "learnt": f"Learnt the style of {f} from finished videos: {o.get('findings')} findings, {o.get('sure')} sure", "built": f"Built the workflow of {f}", "ran": f"Made a video with the workflow of {f}",
             "judged": f"Judged a video of {f}", "updated": f"Taught {f}" + (f" ({o.get('scope')}): {o.get('note')}" if o.get("note") else ""), "answered": f"You answered a question of {f}: {o.get('choice')}" + (f" - {o.get('note')}" if o.get("note") else ""),
-            "went back": f"{f} went back to workflow version {o.get('to')}", "rule removed": f"A rule of {f} was removed: {o.get('text')}", "example kept": f"A video became example {o.get('example')} of {f}",
-            "video joined": f"A video now belongs to {f}", "video left": "A video left its format"}.get(ev, f"{f}: {ev}")
+            "went back": f"{f} went back to workflow version {o.get('to')}", "rule removed": f"A rule of the skill {f} was removed: {o.get('text')}", "example kept": f"A video became example {o.get('example')} of the skill {f}",
+            "video joined": f"A video now uses the skill {f}", "video left": "A video stopped using its skill"}.get(ev, f"{f}: {ev}")
 PRICE = {"fable": (8, 16, 0.2, 40), "opus": (4, 8, 0.2, 20), "sonnet": (2, 4, 0.1, 10), "haiku": (0.1, 0.2, 0.01, 0.5)}      # dollars for a million tokens: new, kept for an hour, read again, written (December 2026). Only to compare answers; a plan is not billed by it
 def worth(models):
     """what the tokens would cost without a plan: the fairest way to compare two answers"""
@@ -45,6 +50,7 @@ def told(day, in_words, titles=None):
             if w == "crew": e = entry(o, "crew", "The crew: " + (str(o.get("task"))[:200] if o.get("task") else str(o.get("flow")).replace("_", " "))); now["crew " + str(o.get("run"))] = e; continue
             if w == "crew job" and now.get("crew " + str(o.get("run"))): now["crew " + str(o.get("run"))]["steps"].append(f"{o.get('job')} ({o.get('model')}): ${o.get('worth', 0):.2f} of tokens"); continue
             if w == "crew done" and now.get("crew " + str(o.get("run"))): now["crew " + str(o.get("run"))].update(worth=o.get("worth") or 0, seconds=o.get("seconds") or 0, answer=str(o.get("report") or ""), problems=[] if o.get("state") == "done" else [f"It {'was stopped' if o.get('state') == 'stopped' else 'did not get through'}"]); continue
+            if w == "skill": e = entry(o, "format", skill_words(o)); e.update(worth=o.get("worth") or 0, answer=str(o.get("did") or "")[:2000]); e["video"] = o.get("skill") or e["video"]; continue
             if w == "format": e = entry(o, "format", format_words(o)); e.update(worth=o.get("worth") or 0, seconds=o.get("seconds") or 0, answer=str(o.get("said") or o.get("did") or "")[:2000], problems=[] if o.get("state") in (None, "done") else [f"It {'was stopped' if o.get('state') == 'stopped' else 'did not get through'}"]); e["video"] = o.get("format") or e["video"]; continue
             if w == "export": e = entry(o, "file", f"Started to make a video file: {o.get('name')}.mp4"); now["file"] = e; continue
             if w == "export done" and now.get("file"): now["file"].update(text=f"{'Made' if o.get('ok') else 'Could not make'} a video file: {os.path.basename(o.get('file') or '') or now['file']['text'].split(': ')[-1]}", seconds=o.get("seconds") or 0, answer=o.get("file") or "", problems=[o["why"]] if o.get("why") else []); continue

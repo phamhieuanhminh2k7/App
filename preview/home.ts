@@ -41,7 +41,7 @@ export function start(p: Post, n: (t: string) => void) {
   post = p; note = n; const home = $("#home"); home.replaceChildren();
   const rail = make("nav", "rail"); rail.setAttribute("aria-label", "Start page");
   rail.append(make("div", "brand", "Video app"));
-  for (const [k, t, d] of [["projects", "Projects", "M2.5 4.5h4l1.2 1.5h5.8v6.5h-11z"], ["formats", "Formats", "M3 2.5h10a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1zM3 9.5h10a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1zM4.5 7.9h7"], ["crew", "Crew", "M2.3 4a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M2.3 12a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M10.3 8a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M5.6 4.8l4.8 2.4M5.6 11.2l4.8-2.4"], ["history", "History", "M2.6 8a5.4 5.4 0 1 0 1.7-3.9L2.5 5.8M2.5 2.8v3h3M8 5.2V8l2 1.4"], ["settings", "Settings", "M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8 1.8v1.7M8 12.5v1.7M1.8 8h1.7M12.5 8h1.7M3.6 3.6l1.2 1.2M11.2 11.2l1.2 1.2M3.6 12.4l1.2-1.2M11.2 4.8l1.2-1.2"]]) {
+  for (const [k, t, d] of [["projects", "Projects", "M2.5 4.5h4l1.2 1.5h5.8v6.5h-11z"], ["formats", "Skills", "M3 2.5h10a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1zM3 9.5h10a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1zM4.5 7.9h7"], ["crew", "Crew", "M2.3 4a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M2.3 12a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M10.3 8a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0M5.6 4.8l4.8 2.4M5.6 11.2l4.8-2.4"], ["history", "History", "M2.6 8a5.4 5.4 0 1 0 1.7-3.9L2.5 5.8M2.5 2.8v3h3M8 5.2V8l2 1.4"], ["settings", "Settings", "M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8 1.8v1.7M8 12.5v1.7M1.8 8h1.7M12.5 8h1.7M3.6 3.6l1.2 1.2M11.2 11.2l1.2 1.2M3.6 12.4l1.2-1.2M11.2 4.8l1.2-1.2"]]) {
     const b = make("button", "go"); b.dataset.view = k; b.innerHTML = `<svg viewBox="0 0 16 16"><path d="${d}"/></svg>`; b.append(t); b.onclick = () => go(k); rail.append(b);
   }
   home.append(rail, make("div", "page")); go("projects", false);
@@ -135,9 +135,9 @@ function create() {
   }
   const mark = () => { for (const b of shapes.children as HTMLCollectionOf<HTMLElement>) { b.setAttribute("aria-checked", String(b.dataset.shape === shape)); b.tabIndex = b.dataset.shape === shape ? 0 : -1; } };
   shapes.onkeydown = e => { const k = SHAPES.findIndex(s => s[0] === shape), m = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0; if (!m) return; e.preventDefault(); shape = SHAPES[(k + m + 3) % 3][0]; mark(); (shapes.children[(k + m + 3) % 3] as HTMLElement).focus(); };
-  let fmt = ""; const kind = make("div", "kind"), pickKind = document.createElement("select"); kind.hidden = true; pickKind.setAttribute("aria-label", "Kind of video"); pickKind.onchange = () => { fmt = pickKind.value; };
+  let fmt = ""; const kind = make("div", "kind"), pickKind = document.createElement("select"); kind.hidden = true; pickKind.setAttribute("aria-label", "Skill"); pickKind.onchange = () => { fmt = pickKind.value; };
   void fetch("/formats").then(r => r.json()).then((a: { formats: { name: string }[] }) => { if (!a.formats?.length) return; for (const [v, t] of [["", "None"], ...a.formats.map(c => [c.name, formats.pretty(c.name)])]) { const o = document.createElement("option"); o.value = v; o.textContent = t; pickKind.append(o); } kind.hidden = false; }).catch(() => {});
-  kind.append(make("div", "caption", "Kind of video"), pickKind);
+  kind.append(make("div", "caption", "Skill"), pickKind);
   let from: Recording | null = null; const recs = make("div", "recs"), about = make("div", "caption", "Begin with a recording (if you like)"); recs.hidden = about.hidden = true;
   void fetch("/recordings").then(r => r.json()).then((L: Recording[]) => {
     if (!L.length) return; recs.hidden = about.hidden = false;
