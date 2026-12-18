@@ -82,6 +82,8 @@ def _say(text, err=False): return {"content": [{"type": "text", "text": text}], 
 def fetched(a):
     """the tool fetch, done here (code on this PC, a cheap model picks)"""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import finder, credits as C
+    v = a.get("video")
+    if v and not os.path.isfile(os.path.join(str(v), "project.json")): return _say("video must be the folder of a video (the folder that holds its project.json)", True)
     try:
         r = finder.fetch(a["line"], a["kind"], int(a.get("n") or 1), skill=a.get("skill"), video=a.get("video"), scope=a.get("scope") or ("video" if a.get("video") and not a.get("skill") else "skill"), tags=a.get("tags") or ())
     except Exception as e: return _say(f"fetch failed: {type(e).__name__}: {str(e)[:300]}", True)
@@ -92,10 +94,10 @@ def fetched(a):
     return _say(t)
 def voiced(a):
     """the tool voice, done here: the voice service by code; laid into the open video by the app's own edit calls"""
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import voice as V, credits as C
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import voice as V, credits as C, time
     if a.get("list"): return _say("Stock voices: " + ", ".join(f"{v['name']} ({v['about']})" for v in V.service("google").voices()))
     if not a.get("text") or not a.get("voice"): return _say("voice needs text and voice (a stock voice name; list: true lists them)", True)
-    try: r = V.make(a["text"], a["voice"], a.get("style", ""), float(a.get("speed") or 1.0), skill=a.get("skill"))
+    try: r = V.make(a["text"], a["voice"], a.get("style", ""), float(a.get("speed") or 1.0), skill=a.get("skill"), video=a.get("video") or ("chat " + time.strftime("%Y-%m-%d")))   # the credits of the day's chat voices count as one video
     except V.VoiceStopped as e: return _say(f"No voice: {e}. Nothing was made; do not make a voice any other way.", True)
     t = f"Voice take {r['file']}: {r['length']} s, {r['chars']} characters, {C.show(r['credits'])}{'' if r['paid'] else ' (made before: not paid again)'}." + (f" Not heard back by speech-to-text: {' '.join(r['not_heard'])}" if r.get("not_heard") else "")
     if a.get("add_at") is not None:

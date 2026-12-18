@@ -193,3 +193,11 @@ def after(d, name, project, video_file, res, hits, ask=True, transcribe=True):
                             videos=[{"label": "A", "path": video_file}], choices=["fine", "notes"])
             x["queue"] = q.get("id") if isinstance(q, dict) else None
     return rep
+
+def badness(rep):
+    """a sound check's measured faults as a number to compare (lower is better): faults with a number fix, words lost, loudness off its aim"""
+    M = rep.get("measured") or {}; n = sum(1 for f in rep.get("faults") or [] if f.get("fix") == "number")
+    return (n, M.get("words_lost") or 0, round(sum(abs(float(x.get("by", 0))) for x in rep.get("repairs") or [] if x.get("do") == "move"), 3))
+def better(after_, before):
+    """is the repaired video measured better than before (never 'good': only better by these numbers)"""
+    return badness(after_) < badness(before)

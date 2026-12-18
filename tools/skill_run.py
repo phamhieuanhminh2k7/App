@@ -115,13 +115,17 @@ def go(name, text, files, title, edl_file=None, against=None, judges=("sonnet", 
             fixes = [c for c in rep["repairs"] if c.get("do") in ("set", "move")]
             if fixes:
                 from format_lib import edit as do_edit
-                said = do_edit(fixes, "sound check"); rep["repaired"] = {"calls": fixes, "answer": said[:600]}
-                try:
+                said = do_edit(fixes, "sound check"); rep["repaired"] = {"calls": fixes, "answer": said[:600]}; kept = False
+                try:                                              # measured before and after: the repair is kept only when it measures better
                     from format_pair import render as rend
-                    res["video_file"] = rend(folder, F.home(name, out, "video.mp4")).replace("\\", "/")
-                    with safe.heavy(f"skill_run {name} sound check"): rep2 = SS.after(d, name, os.path.join(folder, "project.json"), res["video_file"], vres, hits, ask=False)
+                    v2 = rend(folder, F.home(name, out, "video_repaired.mp4")).replace("\\", "/")
+                    with safe.heavy(f"skill_run {name} sound check"): rep2 = SS.after(d, name, os.path.join(folder, "project.json"), v2, vres, hits, ask=False)
                     rep["after_repair"] = {"measured": rep2["measured"], "faults": rep2["faults"], "lines": rep2["lines"]}
+                    kept = SS.better(rep2, rep)
+                    if kept: res["video_file"] = v2
                 except Exception as e: rep["repair_error"] = str(e)[:300]
+                if not kept: rep["repair_undone"] = do_edit([{"do": "undo", "steps": 1}], "sound check: the repair did not measure better")[:300]
+                rep["repair_kept"] = kept
             for x in rep["listen"]:
                 q = SS.R.ask_owner(name, x["question"], why="only ears can judge this; what was measured is in sound_check.json of the run", kind="listen", moments=[x["at"]], videos=[{"label": "A", "path": res["video_file"]}], choices=["fine", "notes"], ref=f"{out}/sound_check.json")
                 x["queue"] = q.get("id")

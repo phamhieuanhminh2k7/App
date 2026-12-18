@@ -151,11 +151,22 @@ def peak_near(x, t, window=0.25):
     if not len(y) or y.max() < 1e-4: return None
     w = int(0.03 * SR); y = np.convolve(y, np.ones(w) / w, "same"); return round((a + int(np.argmax(y))) / SR, 3)
 
+def own_time(dr, i, peak=False):
+    """where one sound item really starts (or peaks), in video time, measured on its own samples as the mixer lays them"""
+    try: x = one(dr, i)
+    except Exception: return None
+    y = np.abs(x).max(axis=1) if len(x) else np.zeros(1)
+    if not len(y) or y.max() < 1e-4: return None
+    if peak:
+        w = max(1, int(0.03 * SR)); y = np.convolve(y, np.ones(w) / w, "same"); k = int(np.argmax(y))
+    else: k = int(np.argmax(y > y.max() * 0.2))
+    return round(dr.span(i)[0] + k / SR, 3)
+
 def check(project, video, script=None, targets=None, hits=None, transcribe=True):
     """project: the project.json the video was made from; video: the finished file; script: the words the voice should say.
     hits: [(time it should land, item id)] for effects (default: every sound item, at its start, against the nearest cut)."""
     from draw import Drawer
-    T = {**TARGETS, **(targets or {})}; dr = Drawer(project); out = {"measured": {}, "faults": [], "repairs": [], "listen": [], "lines": []}; M = out["measured"]
+    dr = Drawer(project); T = {**TARGETS, "lufs": float(dr.p.get("sound", {}).get("final_loudness", TARGETS["lufs"])), **(targets or {})}; out = {"measured": {}, "faults": [], "repairs": [], "listen": [], "lines": []}; M = out["measured"]     # the loudness aim: the project's own, unless the skill names one
     final = read(video); M["length"] = round(len(final) / SR, 2)
     M["lufs"] = round(lufs(final), 1); pk = float(np.abs(final).max()) if len(final) else 0.0; M["peak_db"] = round(float(db(pk)), 2)
     M["clipped_samples"] = int((np.abs(final) >= 0.999).sum())
@@ -194,12 +205,13 @@ def check(project, video, script=None, targets=None, hits=None, transcribe=True)
     # effects on their beats
     sounds = [i for i, it in dr.it.items() if it["kind"] == "sound"]
     if sounds:
-        S_ = _stem(dr, ("sound",)); cuts = sorted({round(dr.span(i)[0], 3) for i, it in dr.it.items() if dr.proj.track[i]["kind"] == "shots" and not dr.proj.parent.get(i)} | {round(t, 3) for t, _ in (hits or [])})
+        cuts = sorted({round(dr.span(i)[0], 3) for i, it in dr.it.items() if dr.proj.track[i]["kind"] == "shots" and not dr.proj.parent.get(i)} | {round(t, 3) for t, _ in (hits or [])})
         want = hits or [(min(cuts, key=lambda c: abs(c - dr.span(i)[0])) if cuts else dr.span(i)[0], i) for i in sounds]
         offs = []
         for t, i in want:
-            peak = dr.it.get(i, {}).get("align") == "peak"          # laid so that its loudest point is on the beat: its peak is measured
-            o = peak_near(S_, t) if peak else onset_near(S_, t)
+            if i not in dr.it: out["faults"].append({"kind": "effect", "what": f"the effect {i} is not in the video", "fix": "listen"}); continue
+            peak = dr.it[i].get("align") == "peak"                  # laid so that its loudest point is on the beat: its peak is measured
+            o = own_time(dr, i, peak)                               # measured on its OWN sound: another effect nearby is never taken for it
             if o is None: out["faults"].append({"kind": "effect", "what": f"no effect is heard near {t:.2f} s ({i})", "fix": "listen"}); continue
             offs.append(round(o - t, 3))
             if abs(o - t) > T["hit_off"]:
@@ -209,11 +221,11 @@ def check(project, video, script=None, targets=None, hits=None, transcribe=True)
         M["effects_per_minute"] = round(len(want) / max(dr.total, 1e-6) * 60, 1)
     # the final mix read back against the script
     if script and transcribe:
-        import measure, tempfile
-        tmp = os.path.join(tempfile.gettempdir(), f"check_{os.getpid()}.wav"); write(tmp, final)
+        import measure, safe
+        tmp = os.path.join(safe.tmpdir("check_"), "mix.wav"); write(tmp, final)          # on the app's drive (C: has little room)
         try: W = measure.word_times(tmp, " ".join(script.split()), M["length"])
         finally:
-            try: os.remove(tmp)
+            try: os.remove(tmp); os.rmdir(os.path.dirname(tmp))
             except OSError: pass
         lost = [w for w in W if w.get("guessed")]; M["words"] = len(W); M["words_lost"] = len(lost); M["lost"] = [f"{w['w']} ({w['s']:.1f} s)" for w in lost[:30]]
         M["share_heard"] = round(1 - len(lost) / max(1, len(W)), 3)

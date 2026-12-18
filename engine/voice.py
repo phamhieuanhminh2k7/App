@@ -18,7 +18,17 @@ import safe, credits as C
 DEFAULT_KEY_FILE = r"C:\Users\FPT\Documents\Claude\google_voice_key.txt"
 CACHE = os.environ.get("VOICE_CACHE") or os.path.join(APP, "cache", "voices")
 STATES = {"daily_limit": "waiting for the voice service's daily limit", "no_network": "waiting for the network: the voice service cannot be reached",
-          "no_key": "the voice service has no key: set where it is in the settings (voice_key_file)", "refused": "the voice service refused this text", "over": "over the allowance"}
+          "no_key": "the voice service has no key: set where it is in the settings (voice_key_file)", "refused": "the voice service refused this text", "over": "over the allowance",
+          "busy": "the voice service is busy (its limit per minute): try again in a minute", "bad_key": "the voice service does not accept the key: check the key file (voice_key_file)"}
+KEYLIKE = re.compile(r"AIza[0-9A-Za-z_\-]{20,}")                  # what a Google key looks like: never shown, whoever's it is
+def _clean(s, k=None):
+    """a text with any key in it made safe: the key itself and anything shaped like a Google key become [key]"""
+    s = str(s or "")
+    if k: s = s.replace(k, "[key]")
+    return KEYLIKE.sub("[key]", s)
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k): return None             # the key header never follows a redirect to another place
+def _open_direct(req, timeout=180): return urllib.request.build_opener(_NoRedirect).open(req, timeout=timeout)
 
 class VoiceStopped(Exception):
     """the service did not give a voice: state is daily_limit | no_network | no_key | refused | over. Never a crash, never a made-up voice."""
@@ -42,7 +52,7 @@ class Service:
 class Google(Service):
     """Google's directed voice (Gemini text-to-speech), the stock voices only. Request shape as the owner's tool
     animation channels/shared/tools/google_voice.py. One model for a whole video: a voice never changes model in the middle."""
-    name = "google"; URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
+    name = "google"; URL = "https://generativelanguage.googleapis.com/v1beta/interactions"; TIMEOUT = 180
     MODELS = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-3.1-flash-tts-preview"]
     VOICES = {"Zephyr": "bright", "Puck": "upbeat", "Charon": "informative", "Kore": "firm", "Fenrir": "excitable", "Leda": "youthful", "Orus": "firm",
               "Aoede": "breezy", "Callirrhoe": "easy-going", "Autonoe": "bright", "Enceladus": "breathy", "Iapetus": "clear", "Umbriel": "easy-going",
@@ -50,39 +60,60 @@ class Google(Service):
               "Achernar": "soft", "Alnilam": "firm", "Schedar": "even", "Gacrux": "mature", "Pulcherrima": "forward", "Achird": "friendly",
               "Zubenelgenubi": "casual", "Vindemiatrix": "gentle", "Sadachbia": "lively", "Sadaltager": "knowledgeable", "Sulafat": "warm"}
     def __init__(self, model_name=None, opener=None, key_path=None):
-        self._model = model_name or self.MODELS[0]; self._open = opener or urllib.request.urlopen; self._key_path = key_path
+        self._model = model_name or self.MODELS[0]; self._open = opener or _open_direct; self._key_path = key_path
     def model(self): return self._model
     def voices(self): return [{"name": k, "about": v} for k, v in self.VOICES.items()]
     def _key(self):
+        """the key, read at the moment of the call and never kept: one word of letters, digits, - and _ (anything else in the file is refused,
+        so a stray line can never make the request library print it)"""
         p = self._key_path or key_file()
         try:
-            with open(p, encoding="utf-8-sig") as f: k = f.read().strip()
-        except OSError: raise VoiceStopped("no_key", "the key file cannot be opened")
-        if len(k) < 20: raise VoiceStopped("no_key", "the key file is empty")
-        return k
+            with open(p, encoding="utf-8-sig") as f: raw = f.read(4096)
+        except (OSError, ValueError): raise VoiceStopped("no_key", "the key file cannot be opened") from None
+        words = [w for w in raw.split() if re.fullmatch(r"[A-Za-z0-9_\-]{20,200}", w)]; raw = None
+        if not words: raise VoiceStopped("no_key", "the key file holds no key (one line: the key alone)")
+        return words[0]
     def make(self, text, voice, style):
         if voice not in self.VOICES: raise VoiceStopped("refused", f"'{voice}' is not one of the service's stock voices")
-        k = self._key()
-        def clean(s): return str(s).replace(k, "[key]") if k else str(s)
+        k = self._key(); err = None
+        try: return self._call(k, text, voice, style)
+        except VoiceStopped as e: err = (e.state, _clean(e.detail, k)[:300], e.until)
+        except Exception as e: err = ("refused", f"the voice service's answer could not be read ({type(e).__name__})", None)
+        finally: k = None
+        raise VoiceStopped(*err)                  # raised outside the handlers: no chained exception, no frame that held the key
+    def _call(self, k, text, voice, style):
         body = {"model": self._model, "input": [{"type": "user_input", "content": [{"type": "text", "text": text, "annotations": [{"type": "speech_metadata", "style": style or "natural"}]}]}],
                 "response_format": {"type": "audio"}, "generation_config": {"speech_config": [{"voice": voice}]}}
         req = urllib.request.Request(self.URL, data=json.dumps(body).encode("utf-8"), headers={"x-goog-api-key": k, "Content-Type": "application/json"}, method="POST")
         try:
-            with self._open(req, timeout=180) as r: out = json.loads(r.read().decode("utf-8"))
+            with self._open(req, timeout=self.TIMEOUT) as r: raw = r.read(64 << 20)
         except urllib.error.HTTPError as e:
-            try: msg = clean(e.read().decode("utf-8", "replace")[:300])
+            try: msg = e.read(20000).decode("utf-8", "replace")
             except Exception: msg = ""
-            if e.code == 429: raise VoiceStopped("daily_limit", "Google's daily limit for this voice is reached; it resets at midnight Pacific time (15:00 here)", until="15:00")
+            try: msg = str((json.loads(msg).get("error") or {}).get("message") or msg)
+            except (ValueError, AttributeError): pass
+            msg = " ".join(_clean(msg, k).split()); low = msg.lower()       # cleaned BEFORE it is cut: a key across the cut is never half shown
+            if e.code == 429:
+                if "minute" in low: raise VoiceStopped("busy", msg[:200])
+                raise VoiceStopped("daily_limit", "Google's daily limit for this voice is reached; it resets at midnight Pacific time (15:00 here)", until="15:00")
             if e.code in (500, 502, 503, 504): raise VoiceStopped("no_network", f"Google answered {e.code}")
-            raise VoiceStopped("refused", f"HTTP {e.code} {msg}")
+            if e.code in (401, 403) or "api key" in low or "api_key" in low: raise VoiceStopped("bad_key", f"HTTP {e.code} {msg[:200]}")
+            if 300 <= e.code < 400: raise VoiceStopped("refused", f"HTTP {e.code}: the voice service sent the call elsewhere; not followed")
+            raise VoiceStopped("refused", f"HTTP {e.code} {msg[:200]}")
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
-            raise VoiceStopped("no_network", clean(getattr(e, "reason", e))[:200])
-        data = [c["data"] for s in out.get("steps", []) if s.get("type") == "model_output" for c in s.get("content", []) if c.get("type") == "audio"]
+            raise VoiceStopped("no_network", " ".join(_clean(getattr(e, "reason", e), k).split())[:200])
+        try:
+            out = json.loads(raw.decode("utf-8"))
+            data = [c["data"] for s in out.get("steps", []) if s.get("type") == "model_output" for c in s.get("content", []) if c.get("type") == "audio"]
+        except (ValueError, AttributeError, TypeError, KeyError): raise VoiceStopped("refused", "the voice service's answer could not be read")
         if not data: raise VoiceStopped("refused", "Google answered without sound")
-        raw = base64.b64decode(data[-1])
-        if raw[:4] == b"RIFF": sr, x = wavfile.read(io.BytesIO(raw))
-        else: sr, x = 24000, np.frombuffer(raw, dtype="<i2")
-        x = x.astype(float) / 32768
+        try:
+            raw = base64.b64decode(data[-1], validate=False)
+            if raw[:4] == b"RIFF": sr, x = wavfile.read(io.BytesIO(raw))
+            else: sr, x = 24000, np.frombuffer(raw[:len(raw) // 2 * 2], dtype="<i2")
+        except Exception: raise VoiceStopped("refused", "the voice service's sound could not be read")
+        if not len(x): raise VoiceStopped("refused", "Google answered an empty sound")
+        x = x.astype(float) / (32768 if x.dtype == np.int16 or x.dtype == "<i2" else 1)
         return (x if x.ndim == 1 else x.mean(axis=1)), sr, self._model
 
 class StandIn(Service):
@@ -115,31 +146,73 @@ def chars(text): return len(text)
 def _hash(svc, text, voice, style): return hashlib.sha256(json.dumps([svc.name, svc.model(), voice, style or "", text]).encode("utf-8")).hexdigest()[:20]
 
 def at_speed(src, dest, speed):
-    """the same take, faster or slower, same pitch (editing a real file)"""
+    """the same take, faster or slower, same pitch (editing a real file); written beside, then put in place (a killed run leaves no half file)"""
     steps, s = [], float(speed)
     while s > 2: steps.append(2.0); s /= 2
     while s < 0.5: steps.append(0.5); s /= 0.5
-    subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", src, "-af", ",".join(f"atempo={x:.4f}" for x in steps + [s]), dest], check=True)
+    part = dest + ".part.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", src, "-af", ",".join(f"atempo={x:.4f}" for x in steps + [s]), part], check=True)
+    os.replace(part, dest)
+
+MAX_CHARS = 1500                       # longer texts are said in parts (cut at sentence ends), each paid once and kept, then joined
+def split_text(text, most=None):
+    """-> parts of at most `most` characters, cut at sentence ends (else at commas, else between words); every word kept, in order"""
+    most = most or MAX_CHARS
+    text = " ".join(str(text).split())
+    if len(text) <= most: return [text]
+    out, cur = [], ""
+    def pieces(sent):
+        if len(sent) <= most: return [sent]
+        bits = re.split(r"(?<=[,;:])\s+", sent) if "," in sent or ";" in sent or ":" in sent else sent.split(" ")
+        if max(len(b) for b in bits) > most: bits = sent.split(" ")
+        res, c = [], ""
+        for b in bits:
+            if c and len(c) + 1 + len(b) > most: res.append(c); c = b
+            else: c = f"{c} {b}".strip()
+        return res + ([c] if c else [])
+    for sent in re.split(r"(?<=[.!?…])\s+", text):
+        for p in pieces(sent):
+            if cur and len(cur) + 1 + len(p) > most: out.append(cur); cur = p
+            else: cur = f"{cur} {p}".strip()
+    return out + ([cur] if cur else [])
+
+def _join(files, dest, gap=0.25):
+    """takes said one after another, a short silence between (a gap, not a sound), written whole or not at all"""
+    xs, sr = [], None
+    for f in files:
+        r, x = wavfile.read(f); sr = sr or r
+        if r != sr: raise VoiceStopped("refused", "the parts of a long text came back at different rates")
+        xs += [x, np.zeros(int(gap * sr), dtype=x.dtype)]
+    wavfile.write(dest + ".part.wav", sr, np.concatenate(xs[:-1])); os.replace(dest + ".part.wav", dest)
 
 def make(text, voice, style="", speed=1.0, svc="google", skill=None, video=None, words=True, folder=None):
     """one take. -> {file, length, chars, credits, paid, words, model, voice}. Raises VoiceStopped (a plain state) when there is no voice."""
     import resources as R
     svc = service(svc); text = " ".join(str(text).split())
     if not text: raise VoiceStopped("refused", "there are no words to say")
-    h = _hash(svc, text, voice, style); os.makedirs(CACHE, exist_ok=True); raw = os.path.join(CACHE, h + ".wav"); paid = 0.0; n = chars(text)
+    names = {v["name"] for v in svc.voices()}
+    if names and voice not in names: raise VoiceStopped("refused", f"'{voice}' is not one of the service's stock voices")
+    h = _hash(svc, text, voice, style); os.makedirs(CACHE, exist_ok=True); raw = os.path.join(CACHE, h + ".wav"); paid = 0.0; n = chars(text); cr_paid = 0.0
     meta_f = os.path.join(CACHE, h + ".json"); meta = safe.read_json(meta_f, {}) or {}
-    if not os.path.isfile(raw):
+    pieces = split_text(text, MAX_CHARS) if len(text) > MAX_CHARS else [text]
+    if not os.path.isfile(raw) and len(pieces) > 1:                       # a long text: in parts, each its own take (paid once, kept), then joined
+        parts = [make(p, voice, style, 1.0, svc, skill, video, words=False) for p in pieces]
+        _join([p["file"] for p in parts], raw); paid = sum(p["dollars"] for p in parts); cr_paid = sum(p["credits"] for p in parts)
+        meta = {"service": svc.name, "model": parts[0]["model"], "voice": voice, "style": style, "text": text, "chars": n, "parts": len(parts), "made": time.strftime("%Y-%m-%d %H:%M")}
+        safe.write_json(meta_f, meta)
+    elif not os.path.isfile(raw):
         cost = svc.price(n); cr = C.credits(cost, "google_voice" if svc.name == "google" else svc.name)
-        if skill:
-            try: R.allow(skill, f"voice: {text[:40]}", credits_=cr, video=video)
-            except R.Over as o: raise VoiceStopped("over", o.why)
+        try: hold = R.allow(skill, f"voice: {text[:40]}", credits_=cr, video=video)       # also with no skill: the app's own allowance
+        except R.Over as o: raise VoiceStopped("over", o.why)
         try: x, sr, model = svc.make(text, voice, style)
         except VoiceStopped as e:
-            R.book(skill, f"voice: {text[:60]}", source=f"{svc.name} voice", refused=e.plain()["words"], video=video, chars=n); raise
-        wavfile.write(raw + ".part.wav", sr, (np.clip(x, -1, 1) * 32767).astype(np.int16)); os.replace(raw + ".part.wav", raw); paid = cost
+            R.book(skill, f"voice: {text[:60]}", source=f"{svc.name} voice", refused=e.plain()["words"], video=video, chars=n, hold=hold); raise
+        except BaseException: R.end_hold(skill, hold); raise
+        paid = cost; cr_paid = cr                                         # paid: in the ledger at once, before anything else can fail
+        R.book(skill, f"voice ({voice}): {text[:60]}", source=f"{svc.name} voice {model}", dollars=cost, credits_=cr, video=video, chars=n, scope="video" if video else None, file=raw, hold=hold)
+        wavfile.write(raw + ".part.wav", sr, (np.clip(x, -1, 1) * 32767).astype(np.int16)); os.replace(raw + ".part.wav", raw)
         meta = {"service": svc.name, "model": model, "voice": voice, "style": style, "text": text, "chars": n, "dollars": cost, "made": time.strftime("%Y-%m-%d %H:%M")}
         safe.write_json(meta_f, meta)
-        R.book(skill, f"voice ({voice}): {text[:60]}", source=f"{svc.name} voice {model}", dollars=cost, credits_=cr, video=video, chars=n, scope="video" if video else None, file=raw)
     out = raw
     if speed and abs(float(speed) - 1) > 0.01:
         out = os.path.join(CACHE, f"{h}_x{float(speed):.3f}.wav")
@@ -147,10 +220,10 @@ def make(text, voice, style="", speed=1.0, svc="google", skill=None, video=None,
     if folder:
         os.makedirs(folder, exist_ok=True); dest = os.path.join(folder, os.path.basename(out))
         if not os.path.isfile(dest):
-            import shutil; shutil.copy2(out, dest)
+            import shutil; shutil.copy2(out, dest + ".part"); os.replace(dest + ".part", dest)
         out = dest
     sr, y = wavfile.read(out); length = round(len(y) / sr, 3)
-    res = {"file": out.replace("\\", "/"), "length": length, "chars": n, "dollars": round(paid, 6), "credits": C.voice_credits(n, svc.name) if paid else 0.0, "paid": bool(paid),
+    res = {"file": out.replace("\\", "/"), "length": length, "chars": n, "dollars": round(paid, 6), "credits": round(cr_paid, 3), "paid": bool(paid),
            "model": meta.get("model"), "voice": voice, "style": style, "speed": speed, "text": text}
     if words:
         wf = os.path.splitext(out)[0] + ".words.json"; W = safe.read_json(wf)
