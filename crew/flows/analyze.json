@@ -1,0 +1,14 @@
+{
+ "name": "Analyze the recording",
+ "about": "From a raw Among Us recording to its state file, second by second: code finds the sounds, the room names and the meetings and cuts the game into parts; cheap agents read the pictures of each part; one Opus reviewer corrects the key moments. Nothing is moved: the state file is saved in the work folder.",
+ "needs_from_you": "the recording, and a work folder for the pictures and the notes (work)",
+ "video": false,
+ "steps": [
+  {"id": "prepare", "title": "Get the recording ready", "about": "Frames, game sounds, room names, meetings, the parts. No Claude needed", "code": "prepare", "needs": []},
+  {"id": "watch", "title": "Watch", "agent": "game_watcher", "about": "Writes what happens in each part: kills, meetings, the chat, votes", "needs": ["prepare"], "each": "parts", "gives": ["rules", "part", "frames"], "makes": "watched", "task": "Write every event of your part, one line each."},
+  {"id": "place", "title": "Places", "agent": "place_follower", "about": "Writes where the owner is and who is near him, each second, with the players the watcher read", "needs": ["watch"], "each": "parts", "gives": ["map", "players", "part", "play"], "makes": "placed", "task": "Write where Salami is and who is on screen, for every second of play you were given."},
+  {"id": "check", "title": "Check", "agent": "game_checker", "about": "Finds wrong forms and plain contradictions in each part, sends them back once", "needs": ["watch", "place"], "each": "parts", "gives": ["part", "events", "placed"], "back_to": "watch", "rounds": 1, "task": "Check these notes."},
+  {"id": "review", "title": "Final review", "agent": "game_reviewer", "about": "Corrects the key moments from close pictures: who died, who called, who was voted out, the end", "needs": ["check"], "gives": ["part", "events", "moments"], "makes": "review", "task": "Review the notes of this game."},
+  {"id": "state", "title": "Build the state file", "about": "Joins it all into the state file, saves it in the work folder and stops. No Claude needed", "code": "game_state", "needs": ["review"]}
+ ]
+}

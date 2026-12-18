@@ -228,6 +228,13 @@ The owner asked for subagents that are mostly Haiku or Sonnet, with checkers, re
   (one Haiku checker for each part, sends mistakes back to its builder once) -> Sounds (Haiku) and Measure (code) -> Final review (Opus: sees every shot, sends mistakes back at most
   twice, writes the feedback). A builder that cannot do its part is replaced once by the next stronger model.
 - **Write the script** (`write_script`): Read the game (code) -> Write (Opus) -> Hook (Haiku) -> Facts (Sonnet) -> Final review (Opus) -> shows it and stops. The owner approves every script.
+- **Analyze the recording** (`analyze`): from the raw recording to its state file. Prepare (code: one frame a second, the owner's own tools for sounds and room names, meetings found
+  by their timer on screen, the game cut into parts) -> for each part a Watcher (Sonnet: what happens) and a Place follower (Haiku: where, who is near) -> a Haiku checker for each part,
+  back to its watcher once -> one Opus reviewer who sees close pictures of only the key moments (banners, votes, ejections, the seconds before a body) -> code builds the state file with
+  the owner's `game_state.py` and saves it in the work folder. Agents have no tools: they get pictures and answer in text.
+  On the game of 2026-12-17 (6 min) against the state file Fable made: 46 of 48 story facts right (players, what happened to each, the four meetings, who called, who was alive, the
+  end), place right in 25 of 30 sampled seconds, who is near exactly right in 17 of 30. $0.97 and about 5 minutes, against about $7.8 the old way ($5.9 main chat, $1.9 subagents).
+  It missed one death time: Pink's melting body in the hall, the very moment the owner's video stands on; Fable found that one by looking itself. Tested on one game only.
 - **Prepare the voice** (`prepare_voice`): after the script is approved. Read the script (code) -> Voice writer (Sonnet: the voice file in the form of the last video's) -> Voice
   checker (Haiku: every word once, nothing added) -> saved as `script/2 - voice.md`, and it stops: the voice itself is a paid service that needs the owner's yes. Three test runs: all
   570 words right and in order, $0.07 to $0.12, under a minute. It cut the script into 34 to 37 blocks where the owner's own file has 41.
@@ -250,6 +257,7 @@ Measured on "If I'm Wrong, Eject Me" (164 s, 42 lines), always the same script, 
 | Crew, Haiku builders | $0.49 | 8 min | 95 |
 | Crew, Haiku builders, and the director makes the plan too | $0.84 | 9 min | 88 |
 | Script crew (not the video): writer, hook, facts, review | $0.75 | 2.5 min | - |
+| Analysis crew (6-minute game): watchers, place followers, checkers, reviewer | $0.97 (old way about $7.8) | 5 min | - |
 | Voice file crew: writer and checker | $0.07 to $0.12 | under 1 min | - |
 | Do my notes: 3 small changes, checked | $0.014 | 30 s | - |
 
@@ -261,4 +269,6 @@ Measured on "If I'm Wrong, Eject Me" (164 s, 42 lines), always the same script, 
 - Two reviews of the crew's code (10 faults, mended) and three rounds of an agent using it like the owner (about 40 things, the wrong ones mended): a lone checker's card said "no
   problems" while it had found some; Claude wrote agent files by hand into the wrong folder (now the app's tool writes and checks them); a stopped crew could have gone on changing
   a video; a stopped run can now go on and builds only what is missing.
-- Not tested: a recording the crew has never seen; the analysis of a recording as a crew (that is still the skill `game-timeline`).
+- A whole Short with crews only, added up: analysis $0.97 + script $0.75 + voice file $0.10 + build $0.50 = about $2.3 (under 5% of a 5-hour limit), not counting the main chat's own
+  turns that start them. The same with Fable in the main chat was measured at about $16 (analysis and script $5.9 + $1.9, voice files $0.9, build $7.5).
+- Not tested: a recording no crew has seen before; a whole new video made with the crews from start to end in one go.
