@@ -120,3 +120,22 @@ Fields of the file (also in `show(name)`; `list()` adds `stage`, `next`, `counts
 - `estimate` (create.json and `create(..., go=False)`): also `so_far` (dollars spent), `to_come`, `video: {"flagship", "skill"}` (one video each way),
   `pays_back_after` (videos; null while the skill is only learning), `note`.
 - A temporary ("learning") skill's `writer.text` tells the flagship to make each first video in a fresh chat.
+
+## For the pages (added by the hardening of 2026-12-18; nothing above is renamed)
+- **The file is the only truth.** `formats/<name>/` is now a cache that may be deleted at any time; it is rebuilt from the file when the skill is
+  opened. So list skills with `skills.list()` (it reads `skills/*.skill` and `skills/index.json`), never by the folders in `formats/`.
+- **Read progress with `skills.status(name)`**, not by opening `create.json` yourself: `status()` sees a creator that was killed (app closed,
+  PC off) and turns "working" into "stopped" (the step goes back to "waiting"), and writes that into `create.json`.
+- New states of `create.json` and of `runs/<id>/run.json`: `"limit"` = waiting for the usage limit of the Claude plan (`until`: "HH:MM" or null,
+  `until_at`: seconds since 1970 or null; the step in work has state `"limit"`), `"over"` = stopped because it cost more than half again the
+  upper end of its estimate (`asks`: the plain question; going on is `create(name, ..., go=True)` / `run(..., go=True, resume=id)` again).
+  Both offer "Go on". A run also has `"stopped"` and `"failed"` (with `note`).
+- `skills.stop(name, run=None)`: with `run` (a run id) it stops that run after its step (the crew run in the app is stopped too).
+- `skills.run(name, input, go=True)` answers `{"busy": {skill, run, since}}` when a video is being made already (one at a time).
+  `skills.runs(name)` -> the run.json of every run, newest first.
+- Money: `estimate.from` = "measured" or "first guess"; after the job `estimate.real` = what it really cost; show both side by side.
+- `skills.save(name, path, share=True)`: "Save a copy to share": the copy leaves out the part `private` (paths of examples and material,
+  the examples' own beats and inputs). Offer it as its own button.
+- Each material item may carry `"trusted": false` (+ `note`): its path came from a file made on another PC; show "give it again".
+- `show(name)["privacy"]` = `{"replaced": n, "left": ["where a private word is still inside a template"]}`: words from the examples' own
+  inputs (names, chat lines, paths) were replaced in instructions, samples and rules when the file was saved.
