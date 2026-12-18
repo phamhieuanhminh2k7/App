@@ -9,6 +9,15 @@ The crew lives in `D:\Claude\App\crew\`: one file per agent (`agents\<id>.md`), 
 (`engine\crew.py`): no model is paid to hand work around. Each agent is a small Claude of its own that gets only what its step gives it. The owner
 sees agents and flows on the **Crew page** of the app and can switch steps off or change a model there.
 
+## Never write the files yourself
+The tool `crew` of the app writes them, into the crew of the app that is running, and checks them first:
+- `crew(make_agent: {id, title, about, model, effort, tools, prompt})`: a new agent, or a change to one the owner made. `tools`: "edit", "look", both, or "" (most agents need none).
+- `crew(make_flow: {id, name, about, needs_from_you, steps: [...]})`: a flow. It is refused with the reasons when something does not fit; the answer draws it.
+- `crew(show: "<flow id>")`: a flow as it is now, to change it: send it back whole with `make_flow`.
+- `crew(agent: "<id>", task: "...")`: one agent alone on the open video. Always do this with a new agent before it goes into a flow, on something small, and tell the owner what it found and cost.
+The app's own agents and flows are changed by the owner on the Crew page (model, instructions, leaving a step out), not by you; to change one, make a copy under a new id.
+The formats below are what `make_agent` and `make_flow` take; the files in `crew\agents` and `crew\flows` are only for reading.
+
 ## Design it backwards
 1. **Start from the result.** What does the owner get at the end (a built video, a script to approve)? What must be true of it?
 2. **Find what each piece depends on.** Script only? The notes of the game? The finished pictures? The sound? Write exactly that as `needs`. Two steps
@@ -25,7 +34,7 @@ sees agents and flows on the **Crew page** of the app and can switch steps off o
 
 ## What it costs (measured 2026-12-18, a Short of 164 s)
 Fable alone: about $7.50 of tokens. Opus alone: $3.56 in 17 min. The crew with Sonnet builders: $1.44 in 4 min. With Haiku builders: $0.49 in 8 min, as complete as Sonnet's in that test. All Haiku checkers together: 1 cent. The Opus final reviewer: about 22 cents. A whole script by the script crew: $0.75.
-part failed. Six Haiku checkers together: 1 cent. So checking is nearly free, building is where the money goes, Opus belongs at the two ends.
+So checking is nearly free, building is where the money goes, Opus belongs at the two ends.
 
 ## An agent: `crew\agents\<id>.md`
 ```
@@ -69,10 +78,10 @@ what to do now); `each: "parts"` (one agent per part of the story, after the cod
 A new kind of `gives` or `code` must be added in `engine\crew.py` first: ask the main session for it, do not write it yourself.
 
 ## Test before you trust it
-1. `python tools/crew_check.py <flow id>`: every mistake in plain words (unknown model, step nobody waits for, `back_to` without rounds...).
+1. `make_flow` checks it and says every mistake in plain words (unknown model, step nobody waits for, `back_to` without rounds...). `python tools/crew_check.py` does the same for all files at once.
 2. Test a new agent **alone** on something small: tool `crew` with `agent` and a short `task`. Look at its answer and its cost on the Crew page.
 3. Only then put it in a flow and run the flow once on a short video.
 
 ## Tell the owner
 Before you build: who does what, with which model, and what it should cost, in a few plain sentences. Show the flow as a picture in the chat:
-`python tools/crew_check.py --draw <flow id>` (steps on the same number work at the same time). Then say: "You can see it on the Crew page."
+the drawing that `make_flow` or `show` answers with. Then say: "You can see it on the Crew page."

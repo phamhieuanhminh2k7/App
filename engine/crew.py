@@ -39,7 +39,7 @@ def flows():
         if not d: continue
         d["id"] = os.path.basename(f)[:-5]
         for s in d["steps"]: s["code_name"], s["code"] = s.get("code"), bool(s.get("code")); [s.setdefault(k, v) for k, v in {"agent": None, "needs": [], "each": None, "back_to": None, "rounds": 0, "gives": [], "about": "", "task": ""}.items()]; s["off"] = s["id"] in off.get(d["id"], [])
-        out.append(d); d["likely"] = guess(d)
+        out.append(d); d["likely"] = guess(d); L = [x for x in own().get("costs", {}).get(d["id"], []) if x]; d["range"] = [min(L), max(L)] if L else None
     return out
 def guess(flow):
     """what a run of this flow is likely to cost, from what its agents cost last time -> dollars, or None before the first run"""
@@ -59,6 +59,33 @@ def wrong(flow, people):
     while (ready := [s for s in flow["steps"] if s["id"] not in done and all(n in done or n not in ids for n in s["needs"])]): done |= {s["id"] for s in ready}
     if len(done) < len(ids): out.append(f"these wait for each other in a circle: {', '.join(i for i in ids if i not in done)}")
     return out
+def write_agent(a):
+    """a new agent, or a changed one, written by the app itself so that it lands in the right place and is checked first -> its id"""
+    i = re.sub(r"[^a-z0-9_]+", "_", str(a.get("id") or a.get("title") or "").lower()).strip("_")[:40]; tools = [t for t in ([x.strip() for x in a["tools"].split(",")] if isinstance(a.get("tools"), str) else a.get("tools") or []) if t]
+    if not i or not str(a.get("prompt") or "").strip() or not a.get("title"): raise ValueError("an agent needs: id, title, about, model, effort, tools (edit, look or none), prompt (what it is told)")
+    if a.get("model", "haiku") not in MODELS or a.get("effort", "low") not in ("low", "medium", "high") or any(t not in ("edit", "look") for t in tools): raise ValueError("model is haiku, sonnet, opus or fable; effort is low, medium or high; tools are edit and look")
+    f = os.path.join(HOME, "agents", i + ".md"); old = agent(i)
+    if old and not old["own"] and not a.get("replace"): raise ValueError(f"'{i}' is one of the app's own agents. Change it on the Crew page, or give yours another id.")
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    with open(f, "w", encoding="utf-8", newline="\n") as h: h.write(f"---\ntitle: {a['title']}\nabout: {str(a.get('about') or '').replace(chr(10), ' ')}\nmodel: {a.get('model', 'haiku')}\neffort: {a.get('effort', 'low')}\ntools: {', '.join(tools)}\nmade_by: you\n---\n{str(a['prompt']).strip()}\n")
+    return i
+def write_flow(d):
+    """a new flow, or a changed one: only written when everything in it fits -> its id"""
+    i = re.sub(r"[^a-z0-9_]+", "_", str(d.get("id") or d.get("name") or "").lower()).strip("_")[:40]; steps = d.get("steps")
+    if not i or not isinstance(steps, list) or not steps: raise ValueError("a flow needs: id, name, about, steps (each: id, title, about, agent or code, needs, and if wanted each, gives, back_to, rounds, task)")
+    new = {"name": d.get("name") or i, "about": d.get("about") or "", "needs_from_you": d.get("needs_from_you") or "", "steps": steps}; test = json.loads(json.dumps(new)); test["id"] = i
+    for s in test["steps"]: s["code_name"], s["code"] = s.get("code"), bool(s.get("code")); [s.setdefault(k, v) for k, v in {"agent": None, "needs": [], "each": None, "back_to": None, "rounds": 0, "gives": [], "about": "", "task": "", "title": s.get("id", "")}.items()]; s["off"] = False
+    bad = wrong(test, [x["id"] for x in agents()]) + [f"'{s.get('id')}' has the code '{s['code_name']}', which the app does not have (there are: {', '.join(n[5:] for n in dir(Run) if n.startswith('code_'))})" for s in test["steps"] if s["code"] and not hasattr(Run, "code_" + str(s["code_name"]))]
+    if bad: raise ValueError("this flow does not fit yet: " + "; ".join(bad))
+    os.makedirs(os.path.join(HOME, "flows"), exist_ok=True)
+    with open(os.path.join(HOME, "flows", i + ".json"), "w", encoding="utf-8", newline="\n") as h: json.dump(new, h, ensure_ascii=False, indent=1)
+    return i
+def drawn(flow):
+    """a flow as a few lines of text: who waits for whom"""
+    out = []
+    for s in flow["steps"]:
+        a = agent(s["agent"]) if s["agent"] else None; out.append(f"{' + '.join(s['needs']) or 'start'} -> {s['id']}: {a['title'] + ' (' + a['model'].capitalize() + ')' if a else 'code'}" + (", one for each part" if s["each"] else "") + (f", sends back to {s['back_to']} at most {s['rounds']}x" if s["back_to"] else "") + (" [left out]" if s["off"] else ""))
+    return "\n".join(out)
 def change(a):
     """a setting the owner changed on the page"""
     with SAVING: _change(a)
@@ -351,7 +378,14 @@ class Run:
         if s["code"]:
             r, iss = getattr(self, "code_" + s["code_name"])(job); job["report"], job["issues"] = r, iss; return
         self.fresh(); text, pics = self.message(s, part); answer = self.ask(job, text, pics)
-        if not s["back_to"]: job["report"] = answer; self.answers[job["id"]] = answer; self.keeps(s, answer); return
+        if not s["back_to"]:
+            job["report"] = answer; self.answers[job["id"]] = answer; self.keeps(s, answer); m = re.search(r"\{.*\}", answer, re.S)
+            try: d = json.loads(m[0]) if m and '"issues"' in answer else None
+            except ValueError: d = None
+            if isinstance(d, dict) and isinstance(d.get("issues"), list):   # it answered with a list of what is wrong
+                L = [x for x in d["issues"] if isinstance(x, dict) and x.get("problem")]; job["issues"] = [{"at": x.get("at"), "text": f"{x['problem']}" + (f" -> {x['fix']}" if x.get("fix") else ""), "fixed": False} for x in L]
+                job["report"] = d.get("feedback") or ("Nothing wrong." if not L else f"{len(L)} problem{'s' if len(L) > 1 else ''} found"); self.report = job["report"] + ("\n" + "\n".join(f"- {x.get('at')} s {x.get('shot', '')}: {x['problem']}" for x in L) if L else "")
+            return
         for k in range(s["rounds"] + 1):
             d, found = self.issues(job, answer); job["report"] = d.get("feedback") or ("Nothing wrong." if not found else f"{len(found)} things to correct"); job["issues"] = [{"at": x.get("at"), "text": f"{x['problem']} -> {x.get('fix', '')}", "fixed": False} for x in found]; self.tell(True)
             if d.get("feedback"): self.report = d["feedback"]
@@ -397,7 +431,7 @@ class Run:
             for j in self.jobs:
                 if j["agent"] and j["ended"]: x = done.setdefault(j["agent"], {"worth": 0.0, "seconds": 0}); x["worth"] = round(x["worth"] + j["worth"], 3); x["seconds"] = round(max(x["seconds"], j["ended"] - j["started"]))
             if self.state == "done" and self.flow["id"] != "task":            # one small job must not pass for the cost of a whole run
-                with SAVING: d = own(); d.setdefault("last", {}).update(done); keep_own(d)
+                with SAVING: d = own(); d.setdefault("last", {}).update(done); c = d.setdefault("costs", {}).setdefault(self.flow["id"], []); c.append(self.out()["worth"]); del c[:-12]; keep_own(d)
             self.keep(); self.tell(True); diary.note("crew done", video=self.video, run=self.id, state=self.state, worth=self.out()["worth"], percent=self.percent, seconds=round(self.ended - self.started), report=self.report)
     def _go(self):
         started = set()
@@ -409,6 +443,7 @@ class Run:
             for j in self.jobs:
                 if j["id"] in started or j["state"] != "wait" or not self.ready(j): continue
                 s = next(x for x in self.steps if x["id"] == j["step"])
+                if self.given.get("resume") and j["part"] and (agent(s["agent"]) or {}).get("writes") and not any(i["id"] == f"todo_{j['part']}" for i in self.shots()) and not s["back_to"]: j.update(state="skipped", report="This part was built already."); started.add(j["id"]); self.tell(True); moved = True; continue
                 if s["off"] or (s.get("skip_if") and self.data.get(s["skip_if"])): j.update(state="skipped", report="Left out." if s["off"] else "There was a plan already."); started.add(j["id"]); self.tell(True); moved = True; continue
                 started.add(j["id"]); t = threading.Thread(target=self.one, args=(j, s), daemon=True); self.threads.append(t); t.start(); moved = True
             if all(j["state"] not in ("wait", "run") for j in self.jobs) and (self.parts or not any(s["each"] for s in self.steps) or any(j["state"] == "failed" for j in self.jobs)): break
@@ -473,7 +508,7 @@ class Setup:
         if plan: r.data["plan"] = {f"line_{int(m[1]):02d}": m[2].strip() for m in re.finditer(r"^\|\s*(\d+)[^|]*\|\s*(.+?)\s*\|\s*$", plan, re.M)}; m = re.search(r"^Never shown:\s*(.+)$", plan, re.M); r.data["never"] = m[1] if m else ""
         title = g.get("title") or (re.search(r"^Title card.*?\"(.+?)\"", plan, re.M) or [0, r.plan()["title"]])[1]
         have = {t["id"]: t["items"] for t in r.app.show.dr.p["tracks"]}
-        if any(not i["id"].startswith("todo_") for i in have["picture"]): raise RuntimeError("this video has pictures already; start a new one for the crew")
+        if any(not i["id"].startswith("todo_") for i in have["picture"]) and not g.get("resume"): raise RuntimeError("this video has pictures already; start a new one for the crew")
         names = [(f"line_{n:02d}", h or "part") for n, h, _ in blocks]
         if not have["voice"]: self.lay(blocks, takes, field, rec, state, title, g.get("music") or pick("audio/*146*.wav", "audio/*.wav", "audio/*.mp3"), pick)
         return self.divide(names, plan)

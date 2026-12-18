@@ -35,6 +35,9 @@ def told(day, in_words, titles=None):
             except (ValueError, KeyError): continue
             v = os.path.basename(str(o.get("video") or "")); e = now.get(v)
             if w == "owner": notes = [f"{m['note']}" for m in o.get("marks") or [] if isinstance(m, dict) and m.get("note")]; now[v] = entry(o, "ask", "\n".join([x for x in [o.get("text")] if x] + notes) or "(a file or a mark)"); continue
+            if w == "crew": e = entry(o, "crew", "The crew: " + (str(o.get("task"))[:200] if o.get("task") else str(o.get("flow")).replace("_", " "))); now["crew " + str(o.get("run"))] = e; continue
+            if w == "crew job" and now.get("crew " + str(o.get("run"))): now["crew " + str(o.get("run"))]["steps"].append(f"{o.get('job')} ({o.get('model')}): ${o.get('worth', 0):.2f} of tokens"); continue
+            if w == "crew done" and now.get("crew " + str(o.get("run"))): now["crew " + str(o.get("run"))].update(worth=o.get("worth") or 0, seconds=o.get("seconds") or 0, answer=str(o.get("report") or ""), problems=[] if o.get("state") == "done" else [f"It {'was stopped' if o.get('state') == 'stopped' else 'did not get through'}"]); continue
             if w == "export": e = entry(o, "file", f"Started to make a video file: {o.get('name')}.mp4"); now["file"] = e; continue
             if w == "export done" and now.get("file"): now["file"].update(text=f"{'Made' if o.get('ok') else 'Could not make'} a video file: {os.path.basename(o.get('file') or '') or now['file']['text'].split(': ')[-1]}", seconds=o.get("seconds") or 0, answer=o.get("file") or "", problems=[o["why"]] if o.get("why") else []); continue
             if w == "note" and str(o.get("text")).startswith("The limit has reset"): now[v] = entry(o, "auto", "Went on by itself after the limit had reset"); continue

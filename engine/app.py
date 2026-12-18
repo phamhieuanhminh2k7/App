@@ -244,7 +244,8 @@ class App:
             r = crew.Run(self, flow, a, program, a.get("title") or "")
         self.crew = r; diary.note("crew", video=self.name(), run=r.id, flow=r.flow["id"], task=a.get("task"), given=a); self.chat.say("crew", r.title, run=r.id); threading.Thread(target=self.crew_run, args=(r,), daemon=True).start(); return r
     def crew_run(self, r):
-        r.tell(True); r.go(); said = {"done": "is done", "stopped": "was stopped", "failed": "did not get through"}[r.state]; self.news.append(f"the crew ({r.title}) {said}: {r.report or next((j['report'] for j in r.jobs if j['report']), '')}"[:900])
+        r.tell(True); r.go(); said = {"done": "is done", "stopped": "was stopped", "failed": "did not get through"}[r.state]; words = r.report or next((j["report"] for j in r.jobs if j["report"]), ""); self.news.append(f"the crew ({r.title}) {said}: {words}"[:1500])
+        if self.chat and self.show and r.video == self.name(): self.chat.say("note", f"The crew {said}" + (f", after {round((r.ended - r.started) / 60) or 1} min" if r.ended else "") + (f": {words.splitlines()[0][:300]}" if words and r.state != "done" else "."))
     def crew_state(self):
         old = []
         for f in sorted(glob.glob(os.path.join(APP, "projects", "*", "crew", "*.json")), reverse=True)[:30]:
@@ -255,6 +256,10 @@ class App:
         what = a.get("do")
         if what == "start": return {"ok": True, "run": self.crew_start(a).out()}
         if what == "stop" and self.crew: self.crew.stop(a.get("job"))
+        elif what == "again" and not a.get("job"):
+            r = self.crew
+            if not r or r.running() or r.flow["id"] == "task" or not self.show or r.video != self.name(): raise check.Refused("There is no stopped run of this video to go on with.")
+            return {"ok": True, "run": self.crew_start({**r.given, "flow": r.flow["id"], "resume": True}).out()}
         elif what == "again":
             j = next((j for j in self.crew.jobs if j["id"] == a.get("job")), None) if self.crew else None
             if not j or not j["agent"] or not self.show or self.crew.video != self.name(): raise check.Refused("This job cannot be done again: its run is not open any more.")
@@ -284,6 +289,12 @@ class App:
                     self.open(hit[0]["path"], True); return text(f"\"{hit[0]['title']}\" is open")
                 return text("\n".join(f"{v['name']}: {v['title']}{'  (open)' if v['name'] == self.name() else ''}" for v in self.videos()) or "none yet")
             if name == "export": return text(self.export(a.get("folder"), a.get("name")))
+            if name == "crew" and (a.get("make_agent") or a.get("make_flow") or a.get("show")):
+                if a.get("make_agent"): i = crew.write_agent(a["make_agent"]); diary.note("crew agent written", agent=i); return text(f"The agent '{i}' is written and shows on the Crew page. Try it alone first: crew(agent: \"{i}\", task: ...) on a small thing, then tell the owner what it found and what it cost.")
+                if a.get("make_flow"): i = crew.write_flow(a["make_flow"]); diary.note("crew flow written", flow=i); f = next(x for x in crew.flows() if x["id"] == i); return text(f"The flow '{i}' is written and fits. It shows on the Crew page.\n{crew.drawn(f)}")
+                f = next((x for x in crew.flows() if x["id"] == a["show"]), None)
+                if not f: raise check.Refused(f"there is no flow '{a['show']}'. There are: {', '.join(x['id'] for x in crew.flows())}")
+                return text(crew.drawn(f) + "\n" + json.dumps({k: v for k, v in f.items() if k in ("name", "about", "steps")}, ensure_ascii=False)[:6000])
             if name == "crew":
                 if a.get("agent") or a.get("flow"): r = self.crew_start(a); return text(f"The crew works on \"{r.title}\". The owner sees it live and is told when it is done. End your turn now; do not wait or look.")
                 r = self.crew; return text("Agents: " + "; ".join(f"{x['id']} ({x['model']}): {x['about']}" for x in crew.agents()) + "\nFlows: " + "; ".join(f"{f['id']}: {f['about']}" for f in crew.flows()) + (f"\nLast run \"{r.title}\": {r.state}, {sum(j['state'] == 'done' for j in r.jobs)} of {len(r.jobs)} jobs done. {r.report}" if r else ""))

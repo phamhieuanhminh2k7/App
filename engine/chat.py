@@ -43,6 +43,7 @@ def in_words(name, a):
     if name == "mcp__editor__look": return f"Looks at the picture at {', '.join(str(x) for x in (a.get('at') or [])[:8])} s" if isinstance(a.get("at"), list) else "Looks at the picture"
     if name == "mcp__editor__videos": return f"Starts a new video: {a['new']}" if a.get("new") else f"Opens the video {a['open']}" if a.get("open") else "Lists the videos"
     if name == "mcp__editor__export": return "Makes the video file"
+    if name == "mcp__editor__crew": return f"Gives the crew's {str(a['agent']).replace('_', ' ')} a job" if a.get("agent") else f"Starts the crew: {str(a['flow']).replace('_', ' ')}" if a.get("flow") else f"Adds the agent {(a['make_agent'] or {}).get('title', '')} to the crew" if a.get("make_agent") else f"Writes the crew's flow {(a['make_flow'] or {}).get('name', '')}" if a.get("make_flow") else "Looks at the crew"
     if name in ("Bash", "PowerShell"): return a.get("description") or f"Runs: {short(a.get('command', ''), 80)}"
     if name == "Read": return f"Reads {f}"
     if name in ("Write", "Edit", "NotebookEdit"): return f"Writes {f}"
