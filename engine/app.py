@@ -270,6 +270,7 @@ class App:
         text = lambda s, bad=False: {"content": [{"type": "text", "text": s}], **({"isError": True} if bad else {})}
         try:
             if name != "videos" and not self.show: raise check.Refused("no video is open in the app")
+            if who.startswith("Crew:") and not (self.crew and self.crew.running() and self.crew.show is self.show): raise check.Refused("the crew was stopped")
             if name == "edit":
                 calls = a.get("calls"); calls = json.loads(calls) if isinstance(calls, str) else calls; calls = [calls] if isinstance(calls, dict) else calls
                 if not isinstance(calls, list) or not calls: raise check.Refused('send calls: a list like [{"do": "show"}]')

@@ -37,7 +37,7 @@ class Edit(Changes):
         self.path = os.path.abspath(path); self.dir = os.path.dirname(self.path); self.p = self.m = None; self.clean()
         if os.path.exists(self.path): self.stamp = os.stat(self.path).st_mtime_ns; self.p = check.read(self.path); self.m = check.read(os.path.join(self.dir, self.p["measured"]))
         else: self.stamp = 0
-    def clean(self): self.did, self.seen, self.warn, self.quiet, self.changed = [], [], [], set(), []       # what to tell; quiet: items whose own change was told already
+    def clean(self): self.did, self.seen, self.warn, self.quiet, self.changed, self.opened = [], [], [], set(), [], set()       # what to tell; quiet: items whose own change was told already
 
     # ---------- the functions ----------
     def new(self, title, width=1080, height=1920, fps=30, zones=None, picture_zone="frame", outside=None, voice_level=-16.2, final_loudness=-16.0, folders=None, note=None, over=False):
@@ -183,6 +183,10 @@ class Edit(Changes):
                 except TypeError as e: raise Refused(f"{do}: {e}. It takes: {', '.join(x for x in inspect.signature(f).parameters if x not in ('more', 'props'))}")
                 f(**c)
             n = None; self.need(); pr = self.project()
+            for t in self.p["tracks"]:              # the first shot was removed: whichever is first now begins the video
+                if t["id"] in self.opened and t["items"]:
+                    first = min(t["items"], key=lambda i: pr.when(("start", i["id"])))
+                    if pr.when(("start", first["id"])) > 1e-6: first["start"] = 0; pr = self.project()
             for t in self.p["tracks"]:              # shots lie in the order of their starts, whatever order they were added in
                 if t["kind"] == "shots": t["items"].sort(key=lambda i: pr.when(("start", i["id"])))
             pr = self.project(); total = pr.check(); bad = [f"  {w}: {x}" for w, x in pr.problems] + [f"  not built yet: {x}" for x in cannot(pr)]

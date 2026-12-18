@@ -117,7 +117,7 @@ class Changes:
                     if not i["parts"]:
                         if i["kind"] == "scene": raise Refused(f"nothing would be left in the scene '{i['id']}': remove the scene itself")
                         del i["parts"]
-            if t["kind"] == "shots" and first in gone and t["items"]: t["items"][0]["start"] = 0
+            if t["kind"] == "shots" and first in gone and t["items"]: self.opened.add(t["id"])      # the picture must begin at 0: seen to at the end of the calls, when new shots may have taken that place
         self.did.append(f"removed {', '.join(sorted(gone))}" + (f"; now tied: {'; '.join(tied[:8])}{' ...' if len(tied) > 8 else ''}" if tied else ""))
 
     # ---------- cut ----------

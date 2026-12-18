@@ -15,14 +15,16 @@ def load(f, empty):
     try: return json.load(open(f, encoding="utf-8"))
     except (OSError, ValueError): return empty
 def own(): return load(OWN, {})
+SAVING = threading.RLock()                                                  # the page and a run that ends may both want to write
 def keep_own(d):
-    os.makedirs(os.path.dirname(OWN), exist_ok=True)
-    with open(OWN + ".new", "w", encoding="utf-8") as f: json.dump(d, f, ensure_ascii=False, indent=1)
-    os.replace(OWN + ".new", OWN)
+    with SAVING:
+        os.makedirs(os.path.dirname(OWN), exist_ok=True); new = f"{OWN}.{uuid.uuid4().hex[:8]}.new"
+        with open(new, "w", encoding="utf-8") as f: json.dump(d, f, ensure_ascii=False, indent=1)
+        os.replace(new, OWN)
 def agents():
     out, mine = [], own().get("agents", {})
     for f in sorted(glob.glob(os.path.join(HOME, "agents", "*.md"))):
-        s = open(f, encoding="utf-8").read().replace("\r\n", "\n"); m = re.match(r"---\n(.*?)\n---\n(.*)", s, re.S)
+        s = open(f, encoding="utf-8-sig").read().replace("\r\n", "\n"); m = re.match(r"\s*---\n(.*?)\n---\n(.*)", s, re.S)
         if not m: continue
         a = {"id": os.path.basename(f)[:-3], "title": "", "about": "", "model": "sonnet", "effort": "low", "tools": "", "made_by": ""}
         for l in m[1].splitlines(): k, _, v = l.partition(":"); a[k.strip()] = v.strip()
@@ -49,6 +51,8 @@ def wrong(flow, people):
     for s in flow["steps"]:
         out += [f"'{s['id']}' needs '{n}', which is not there" for n in s["needs"] if n not in ids]
         if not s["code"] and s["agent"] not in people: out.append(f"'{s['id']}' has the agent '{s['agent']}', which is not there")
+        a = None if s["code"] else agent(s["agent"])
+        if a and (a["model"] not in MODELS or a["effort"] not in ("low", "medium", "high") or not a["prompt"]): out.append(f"the agent '{a['id']}' has a model or effort the app does not know ({a['model']}, {a['effort']}), or no instructions")
         if s["back_to"] and s["back_to"] not in ids: out.append(f"'{s['id']}' sends back to '{s['back_to']}', which is not there")
         out += [f"'{s['id']}' wants '{g}', which nobody can give (there are: {', '.join(Gives.ALL)})" for g in s["gives"] if g not in Gives.ALL]
     done = set()
@@ -57,6 +61,8 @@ def wrong(flow, people):
     return out
 def change(a):
     """a setting the owner changed on the page"""
+    with SAVING: _change(a)
+def _change(a):
     d, i = own(), a.get("agent")
     if a["do"] == "set":
         new = {k: str(a[k])[:20000] for k in ("title", "about", "model", "effort", "prompt") if isinstance(a.get(k), str) and a[k].strip()}
@@ -77,7 +83,12 @@ class Worker:
         if tools: cmd += ["--allowedTools", ",".join(tools)]
         env = environment(); env.update(MCP_TOOL_TIMEOUT="7200000", ENABLE_TOOL_SEARCH="0"); place = os.path.join(APP, "cache", "crew"); os.makedirs(place, exist_ok=True)
         self.p = subprocess.Popen(cmd, cwd=place, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", bufsize=1, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        threading.Thread(target=self._errors, daemon=True).start()
+        self.asked = 0; threading.Thread(target=self._errors, daemon=True).start(); threading.Thread(target=self._watch, daemon=True).start()
+    def _watch(self):
+        """an agent that says nothing for ten minutes is stuck: ended, so its job can be tried again"""
+        while self.p.poll() is None:
+            time.sleep(5)
+            if self.asked and time.time() - self.asked > 600: self.last = "it did not answer for ten minutes"; self.p.kill()
     def _errors(self):
         for l in self.p.stderr:
             if l.strip(): self.last = l.strip()[:300]
@@ -86,10 +97,13 @@ class Worker:
         c = [{"type": "text", "text": text}] + [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(b).decode()}} for b in pictures]
         try: self.p.stdin.write(json.dumps({"type": "user", "message": {"role": "user", "content": c}}, ensure_ascii=False) + "\n"); self.p.stdin.flush()
         except OSError: raise RuntimeError(self.last or "it could not be started")
+        self.asked = time.time()
         for l in self.p.stdout:
+            self.asked = time.time()
             try: o = json.loads(l)
             except ValueError: continue
             if o.get("type") == "result":
+                self.asked = 0
                 self.worth = o.get("total_cost_usd") or self.worth; m = list((o.get("modelUsage") or {}).values())
                 self.use = {"new": sum(x.get("cacheCreationInputTokens", 0) + x.get("inputTokens", 0) for x in m), "read": sum(x.get("cacheReadInputTokens", 0) for x in m), "out": sum(x.get("outputTokens", 0) for x in m)}
                 if o.get("is_error"): raise RuntimeError(str(o.get("result") or o.get("subtype"))[:300])
@@ -109,7 +123,7 @@ class Gives:
         L = [l for l in self.r.plan()["say"] if not part or l["id"] in part["lines"]]; return (L[0]["a"] if part and part["n"] > 1 else 0.0, next((l["a"] for l in self.r.plan()["say"] if l["a"] >= L[-1]["b"] - 1e-3), self.r.plan()["total"]) if part else self.r.plan()["total"])
     def look(self, part): return open(os.path.join(HOME, "look.md"), encoding="utf-8").read()
     def files(self, part):
-        p = self.r.app.show.dr.p["resources"]; pics = [k for k, v in p.items() if v.get("type") in ("image", "animation")]; r = p.get("recording", {}).get("regions", {})
+        p = self.r.show.dr.p["resources"]; pics = [k for k, v in p.items() if v.get("type") in ("image", "animation")]; r = p.get("recording", {}).get("regions", {})
         return f"RESOURCES\nPictures: {', '.join(pics)}\nRegions of the recording: {', '.join(k if k.startswith('card_') else f'{k} {v}' for k, v in r.items())}"
     def lines(self, part):
         out = []
@@ -154,7 +168,7 @@ def game(state):
 # ---------- a run ----------
 class Run:
     def __init__(self, app, flow, given, program, title=""):
-        self.app, self.flow, self.given, self.program = app, flow, given, program; self.id = time.strftime("%Y%m%d_%H%M%S"); self.dir = os.path.join(app.show.dir, "crew"); self.path = app.show.path; self.video = app.name(); self.title = title or flow["name"]
+        self.app, self.flow, self.given, self.program = app, flow, given, program; self.show = app.show; self.threads = []; self.id = time.strftime("%Y%m%d_%H%M%S"); self.dir = os.path.join(app.show.dir, "crew"); self.path = app.show.path; self.video = app.name(); self.title = title or flow["name"]
         self.state, self.started, self.ended, self.report = "run", time.time(), None, ""; self.data, self.parts, self.answers, self.workers = {}, [], {}, {}; self.guard = threading.RLock(); self.room = threading.Semaphore(AT_ONCE); self.heavy = threading.Lock(); self.sent = 0; self.gives = Gives(self); self.before = app.info.now(); self.percent = None
         self.steps = [s for s in flow["steps"]]; self.jobs = [self.job(s["id"], s, None) for s in self.steps if not s["each"]]; self.keep()
     def job(self, i, s, part):
@@ -169,15 +183,19 @@ class Run:
     def tell(self, now=False):
         if now or time.time() - self.sent > 0.35: self.sent = time.time(); self.app.tell({"type": "crew", "run": self.out()})
     # ---------- the video as it is ----------
-    def plan(self): return self.app.show.plan
+    def edit(self, calls, who):
+        """a change by code: only while the run is on, and only in its own video"""
+        if self.state != "run" or self.app.show is not self.show: raise RuntimeError("stopped")
+        return self.app.edit(calls, who)
+    def plan(self): return self.show.plan
     def planned(self, i): p = self.data.get("plan") or {}; return p.get(i) or p.get(i.rstrip("abcdef"), "")
-    def fresh(self): self.app.show.now()
+    def fresh(self): self.show.now()
     def shots(self):
         tr = next(t for t in self.plan()["tracks"] if t["kind"] == "shots"); out = []
         for i in tr["items"]: out.append({"id": i["id"], "a": i["a"], "b": i["b"], "kind": i["kind"], "what": "game" if i["kind"] == "clip" else "scene: " + ", ".join(dict.fromkeys(p["kind"] for p in i.get("parts", []))), "src": i.get("src"), "todo": i["id"].startswith("todo_")})
         return out
     def sheets(self, L, many):
-        s, out = self.app.show, []
+        s, out = self.show, []
         for k in range(0, len(L), many):
             M = L[k:k + many]; w = 240 if len(M) > 12 else 270; cols = min(7 if w == 240 else 6, len(M)); dr = s.dr; T = [i["a"] + (i["b"] - i["a"]) * 0.6 for i in M]; h = round(w * dr.H / dr.W * 0.62); sheet = Image.new("RGB", (cols * w, -(-len(M) // cols) * (h + 34)), (20, 20, 20)); d = ImageDraw.Draw(sheet)
             from media import font
@@ -204,7 +222,7 @@ class Run:
         if folder:
             os.makedirs(os.path.join(folder, "script"), exist_ok=True); f = os.path.join(folder, "script", "1 - script to approve.md"); n = 2
             while os.path.exists(f): f = os.path.join(folder, "script", f"1 - script to approve ({n}).md"); n += 1
-            with open(f, "w", encoding="utf-8") as h: h.write(d + "\n")
+            with open(f, "x", encoding="utf-8") as h: h.write(d + "\n")
             where = f
         self.report = (self.report + "\n\n" if self.report else "") + "THE SCRIPT, for you to approve or correct:\n\n" + d; return f"Saved for your approval{': ' + where if where else ''}. Nothing else was started.", []
     def rewrite(self, s, found):
@@ -217,17 +235,17 @@ class Run:
         j.update(now="", ended=time.time()); self.tell(True)
     def speeds(self):
         """footage that would crawl or race is set right around its own middle: arithmetic, not taste"""
-        calls, r = [], self.app.show.dr.p["resources"]
+        calls, r = [], self.show.dr.p["resources"]
         for i in self.shots():
             if i["kind"] != "clip" or not i["src"] or self.rewinds(i["id"]): continue
             a, b = i["src"]; long = i["b"] - i["a"]; v = (b - a) / max(0.01, long)
             if abs(b - a) < 0.06 or 0.5 <= v <= 1.5: continue
             half = long * (0.55 if v < 0.5 else 1.45) / 2; mid = (a + b) / 2; calls.append({"do": "trim", "item": i["id"], "from": round(max(0, mid - half), 2), "to": round(mid + half, 2)})
         done = 0
-        for c in calls: done += self.app.edit([c], "Crew: Measure")[0]       # one by one: a refused one must not hold up the others
+        for c in calls: done += self.edit([c], "Crew: Measure")[0]       # one by one: a refused one must not hold up the others
         return done
     def code_measure(self, job):
-        self.fresh(); again = self.rescue(); mended = self.speeds(); self.fresh(); out = []; L = self.shots(); s = self.app.show; add = lambda i, p: out.append({"shot": i["id"], "at": round((i["a"] + i["b"]) / 2, 1), "problem": p}); last = None
+        self.fresh(); again = self.rescue(); mended = self.speeds(); self.fresh(); out = []; L = self.shots(); s = self.show; add = lambda i, p: out.append({"shot": i["id"], "at": round((i["a"] + i["b"]) / 2, 1), "problem": p}); last = None
         for i in L:
             long = i["b"] - i["a"]
             if i["todo"]: add(i, "nothing was built here")
@@ -244,7 +262,7 @@ class Run:
                 if last and sum(abs(a - b) for a, b in zip(v, last)) / len(v) < 2.5: add(i, "looks the same as the shot before")
                 last = v
         self.data["measured"] = out; n = len(L); t = self.plan()["total"]; return f"{n} shots in {t:.0f} s (one every {t / max(1, n):.1f} s). " + (f"{again} part(s) had to be built again by a stronger model. " if again else "") + (f"The speed of {mended} was set right. " if mended else "") + (f"{len(out)} things to look at: " + "; ".join(f"{x['at']} s {x['problem']}" for x in out[:8]) if out else "Nothing wrong."), [{"at": x["at"], "text": x["problem"], "fixed": False} for x in out]
-    def rewinds(self, i): return any(e.get("type") == "rewind" for e in self.app.show.dr.it.get(i, {}).get("effects", []))
+    def rewinds(self, i): return any(e.get("type") == "rewind" for e in self.show.dr.it.get(i, {}).get("effects", []))
     # ---------- an agent's step ----------
     def message(self, s, part, extra=""):
         """only what this job needs, each piece once"""
@@ -284,10 +302,10 @@ class Run:
         T = []
         for n, why in self.holes().items():
             j = next((j for j in self.jobs if j["step"] == step and j["part"] == n), None); s = next((x for x in self.steps if x["id"] == step), None); p = next(p for p in self.parts if p["n"] == n)
-            if not j or not s or j.get("rescued") or not self.stronger(j): continue
+            if not j or not s or s["off"] or j.get("rescued") or not self.stronger(j): continue
             def do(j=j, s=s, p=p, why=why):
                 with self.room:
-                    j.update(state="run", round=j["round"] + 1, now="Builds the part again", ended=None, rescued=True); self.tell(True); text, pics = self.message(s, p, f"A cheaper builder tried this part and failed: {why}. Look at what is there with one `edit` [{{\"do\":\"show\",\"when\":[{self.gives.span(p)[0]:.1f},{self.gives.span(p)[1]:.1f}]}}], remove what is wrong (your placeholder {p['todo']} too, if it is still there) and build the part properly, all in one `edit`.")
+                    j.update(state="run", round=j["round"] + 1, now="Builds the part again", ended=None, rescued=True, started=j["started"] or time.time()); self.tell(True); text, pics = self.message(s, p, f"A cheaper builder tried this part and failed: {why}. Look at what is there with one `edit` [{{\"do\":\"show\",\"when\":[{self.gives.span(p)[0]:.1f},{self.gives.span(p)[1]:.1f}]}}], remove what is wrong (your placeholder {p['todo']} too, if it is still there) and build the part properly, all in one `edit`.")
                     try: j["report"] = self.ask(j, text, pics); j["state"] = "done"
                     except RuntimeError as e: j["state"] = "failed"; j["report"] = str(e)
                     j.update(now="", ended=time.time()); self.tell(True)
@@ -296,8 +314,9 @@ class Run:
         self.fresh(); return len(T)
     def ask(self, job, text, pics=()):
         a = {**agent(job["agent"]), "model": job["model"] or agent(job["agent"])["model"]}; w = self.workers.get(job["id"])
-        if not w: w = self.workers[job["id"]] = Worker(f"Crew: {job['title']}", a, (self.app.address, self.app.key), self.program(), self.heard(job))
-        if job["id"] in getattr(self, "halted", ()) or self.state != "run": raise RuntimeError("stopped")
+        with self.guard:                                                     # never a new process for a run that was stopped
+            if job["id"] in getattr(self, "halted", ()) or self.state != "run": raise RuntimeError("stopped")
+            if not w: w = self.workers[job["id"]] = Worker(f"Crew: {job['title']}", a, (self.app.address, self.app.key), self.program(), self.heard(job))
         before = w.worth
         try: return w.ask(text, pics)
         finally: job["worth"] = round(job["worth"] + w.worth - before, 4); diary.note("crew job", video=self.video, run=self.id, job=job["id"], model=a["model"], worth=round(w.worth - before, 4), tokens=w.use); self.tell(True)
@@ -316,15 +335,15 @@ class Run:
         T = []
         for n, L in by.items():
             j = next((j for j in self.jobs if j["step"] == s["back_to"] and (j["part"] == n or not n)), None)
-            if not j: continue
+            if not j or next(x for x in self.steps if x["id"] == s["back_to"])["off"]: continue
             def do(j=j, L=L):
                 with self.room:
-                    j.update(state="run", round=j["round"] + 1, now="Corrects", ended=None); j["issues"] = [{"at": x.get("at"), "text": f"{x['problem']} -> {x.get('fix', '')}", "fixed": False} for x in L]; self.tell(True)
+                    j.update(state="run", round=j["round"] + 1, now="Corrects", ended=None, started=j["started"] or time.time()); j["issues"] = [{"at": x.get("at"), "text": f"{x['problem']} -> {x.get('fix', '')}", "fixed": False} for x in L]; self.tell(True)
                     try:
                         r = self.ask(j, "Your part was looked at. Correct exactly these, in one `edit`, and look at only these afterwards. Leave the rest alone.\n" + "\n".join(f"- {x.get('shot')} at {x.get('at')} s: {x['problem']} What to do: {x.get('fix', 'your choice')}" for x in L)); j["report"] = r or j["report"]; [x.update(fixed=True) for x in j["issues"]]; j["state"] = "done"
                     except RuntimeError as e: j["state"] = "failed"; j["report"] = str(e)
                     j.update(now="", ended=time.time()); self.tell(True)
-            T.append(threading.Thread(target=do, daemon=True)); T[-1].start()
+            T.append(threading.Thread(target=do, daemon=True)); self.threads.append(T[-1]); T[-1].start()
         for t in T: t.join()
         self.fresh(); return {x.get("shot") for x in found}
     def work(self, job, s):
@@ -364,31 +383,43 @@ class Run:
         try: self._go()
         except Exception as e: print("crew:", repr(e), flush=True); self.state = "failed"; self.report = self.report or f"The crew stopped: {e}"
         finally:
-            for w in self.workers.values(): w.close()
+            with self.guard:
+                if self.state == "run" and not getattr(self, "finished", False): self.state = "failed"
+                for w in list(self.workers.values()): w.close()
+            for t in list(self.threads): t.join(20)                          # they notice the closed processes and end
+            with self.guard:
+                for w in list(self.workers.values()): w.close()
             for j in self.jobs:
                 if j["state"] in ("wait", "run"): j.update(state="stopped" if self.state == "stopped" else "skipped", now="")
             self.ended = time.time(); now = self.app.info.now()
             if self.before is not None and now is not None and now >= self.before: self.percent = now - self.before
-            d = own(); last = d.setdefault("last", {}); done = {}
+            done = {}
             for j in self.jobs:
                 if j["agent"] and j["ended"]: x = done.setdefault(j["agent"], {"worth": 0.0, "seconds": 0}); x["worth"] = round(x["worth"] + j["worth"], 3); x["seconds"] = round(max(x["seconds"], j["ended"] - j["started"]))
-            last.update(done); keep_own(d); self.keep(); self.tell(True); diary.note("crew done", video=self.video, run=self.id, state=self.state, worth=self.out()["worth"], percent=self.percent, seconds=round(self.ended - self.started), report=self.report)
+            if self.state == "done" and self.flow["id"] != "task":            # one small job must not pass for the cost of a whole run
+                with SAVING: d = own(); d.setdefault("last", {}).update(done); keep_own(d)
+            self.keep(); self.tell(True); diary.note("crew done", video=self.video, run=self.id, state=self.state, worth=self.out()["worth"], percent=self.percent, seconds=round(self.ended - self.started), report=self.report)
     def _go(self):
         started = set()
         while self.state == "run":
+            moved = False
             for s in self.steps:                                             # parts are known after the setup
-                if s["each"] and self.parts and not any(j["step"] == s["id"] for j in self.jobs): self.jobs += [self.job(f"{s['id']}/{p['n']}", s, p) for p in self.parts]
-            self.jobs.sort(key=lambda j: [x["id"] for x in self.steps].index(j["step"]))
+                if s["each"] and self.parts and not any(j["step"] == s["id"] for j in self.jobs): self.jobs = sorted(self.jobs + [self.job(f"{s['id']}/{p['n']}", s, p) for p in self.parts], key=lambda j: [x["id"] for x in self.steps].index(j["step"])); moved = True
             if sum(j["worth"] for j in self.jobs) > ROOM: raise RuntimeError(f"it has cost more than ${ROOM:.0f} worth of tokens, so it was stopped")
             for j in self.jobs:
                 if j["id"] in started or j["state"] != "wait" or not self.ready(j): continue
                 s = next(x for x in self.steps if x["id"] == j["step"])
-                if s["off"] or (s.get("skip_if") and self.data.get(s["skip_if"])): j.update(state="skipped", report="Left out." if s["off"] else "There was a plan already."); started.add(j["id"]); self.tell(True); continue
-                started.add(j["id"]); threading.Thread(target=self.one, args=(j, s), daemon=True).start()
+                if s["off"] or (s.get("skip_if") and self.data.get(s["skip_if"])): j.update(state="skipped", report="Left out." if s["off"] else "There was a plan already."); started.add(j["id"]); self.tell(True); moved = True; continue
+                started.add(j["id"]); t = threading.Thread(target=self.one, args=(j, s), daemon=True); self.threads.append(t); t.start(); moved = True
             if all(j["state"] not in ("wait", "run") for j in self.jobs) and (self.parts or not any(s["each"] for s in self.steps) or any(j["state"] == "failed" for j in self.jobs)): break
+            if not moved and not any(j["state"] == "run" for j in self.jobs):       # nothing works and nothing can start: what it waits for was left out or never came
+                for j in self.jobs:
+                    if j["state"] == "wait": j.update(state="skipped", report="Could not start: what it needs was left out or did not get done.")
+                self.report = self.report or "The crew could not go on: a step it needs was left out."; break
             if any(j["state"] == "failed" and next(x for x in self.steps if x["id"] == j["step"])["code"] for j in self.jobs): raise RuntimeError(next(j["report"] for j in self.jobs if j["state"] == "failed"))
             time.sleep(0.4)
-        if self.state == "run": self.state = "done" if any(j["state"] == "done" for j in self.jobs) else "failed"
+        for t in list(self.threads): t.join()
+        if self.state == "run": self.state = "done" if any(j["state"] == "done" for j in self.jobs) else "failed"; self.finished = True
     def one(self, j, s):
         with self.room:
             if self.state != "run": return
@@ -400,11 +431,12 @@ class Run:
                     print("crew job", j["id"], repr(e), flush=True); w = self.workers.pop(j["id"], None); w and w.close()
                     if s["code"] or (k == 2 and not self.stronger(j)) or k == 3: j.update(state="failed", report=f"It did not work: {e}"); break
             j.update(now="", ended=time.time()); self.keep(); self.tell(True)
-            if j["state"] == "done" and not (s["back_to"] or any(x["back_to"] == s["id"] for x in self.steps)): w = self.workers.pop(j["id"], None); w and w.close()
+            if not any(x["back_to"] == s["id"] for x in self.steps): w = self.workers.pop(j["id"], None); w and w.close()      # only those that may get work back stay open
     def stop(self, job=None):
         if job: self.halted = {*getattr(self, "halted", ()), job}; w = self.workers.pop(job, None); w and w.close(); return
-        self.state = "stopped"
-        for w in list(self.workers.values()): w.close()
+        with self.guard:
+            self.state = "stopped"
+            for w in list(self.workers.values()): w.close()
     def running(self): return self.state == "run"
 
 class Task(Run):
@@ -421,7 +453,7 @@ class Setup:
     def __init__(self, run, job): self.r, self.job = run, job
     def say(self, t): self.job["now"] = t; self.job["steps"].append({"text": t}); self.r.tell(True)
     def edit(self, calls):
-        ok, a = self.r.app.edit(calls, "Crew: Lay it out")
+        ok, a = self.r.edit(calls, "Crew: Lay it out")
         if not ok: raise RuntimeError(a[:600])
         return a
     def go(self):

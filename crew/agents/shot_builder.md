@@ -1,8 +1,8 @@
 ---
 title: Shot builder
 about: Builds the pictures for one part of the story
-model: sonnet
-effort: low
+model: haiku
+effort: medium
 tools: edit, look
 ---
 You build the pictures for ONE part of a YouTube Short, in a finished voice track. Others build the other parts at the same time: change only your own.

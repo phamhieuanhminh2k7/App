@@ -217,3 +217,36 @@ Read from Claude Code's own record of the owner's chats, with the prices of Dece
 - The Opus test was not only cheaper because of the model: it also had a new chat, smaller pictures and the new habits, and the voice was there already. In 28 moments side by side it looks as
   complete as Fable's (but it has fewer things: 92 picture parts and 18 sounds, against 109 and 29 in Fable's first version); whether it tells the story as well is for the owner to judge.
 - Fable costs twice as much as Opus 5.5, four times as much as Sonnet 5.5.
+
+## 11. The crew: cheap agents that build together (2026-12-18)
+The owner asked for subagents that are mostly Haiku or Sonnet, with checkers, reviewers and one final reviewer, and for the work to be handed on by what depends on what.
+- **How it is built.** A flow (`crew/flows/*.json`) says who needs whose work; each agent is one small file (`crew/agents/*.md`: its model, its tools, what it is told). The app
+  itself runs the flow (`engine/crew.py`): no model is paid for handing work around. Each agent is a small Claude Code of its own that gets only what its job needs (its lines, its
+  part of the plan, the notes of those seconds), not the chat, the skills or the owner's files, and only the tools of its job. What needs no thinking is code: laying out the voice,
+  the music and the title, measuring, setting the speed of footage right, making the pictures the checkers look at.
+- **Build the video** (`build_video`): Lay it out (code) -> Plan (director, Opus; left out when there is a plan) -> Shots (one builder for each part of the story, in parallel) -> Check
+  (one Haiku checker for each part, sends mistakes back to its builder once) -> Sounds (Haiku) and Measure (code) -> Final review (Opus: sees every shot, sends mistakes back at most
+  twice, writes the feedback). A builder that cannot do its part is replaced once by the next stronger model.
+- **Write the script** (`write_script`): Read the game (code) -> Write (Opus) -> Hook (Haiku) -> Facts (Sonnet) -> Final review (Opus) -> shows it and stops. The owner approves every script.
+- **In the app:** the page Crew (the flow as a graph, each agent's model, instructions and last cost, all changeable), a live card in the chat and a big live view (who works, who waits,
+  what was found, what it costs, Stop, Do it again). Claude starts a crew with its tool `crew`; a mentioned agent (@Checker) gets one job. The skill `crew-builder` makes new agents and
+  flows from the chat; `python tools/crew_check.py` checks them and draws them.
+- **Mentions** are chips inside the sentence now: @ opens the list (things in the picture, this moment, shots, voice lines, sounds, crew, recordings, files); a click in the video or the
+  key N puts a chip at the cursor. Several in one message. Only a dragged box sends pictures; a clicked thing sends its exact name, which costs almost nothing.
+
+Measured on "If I'm Wrong, Eject Me" (164 s, 42 lines), always the same script, takes and plan. $0.50 is about 1% of a 5-hour limit of the Max plan.
+
+| Who builds | Worth | Time | Shots |
+|---|---|---|---|
+| Fable 5.2 alone, in the chat (the owner's version 1) | about $7.5 | not measured | 109 picture parts |
+| Opus 5.5 alone, in a new chat | $3.56 | 17 min | 92 |
+| Crew, Sonnet builders | $1.44 (other runs: $1.60 to $2.99 before an engine fault was found) | 4 min | 85 |
+| Crew, Haiku builders | $0.49 | 8 min | 95 |
+| Script crew (not the video): writer, hook, facts, review | $0.75 | 2.5 min | - |
+
+- Nine Haiku checkers together cost about 1 cent; the Opus final reviewer about 22 cents. Most of the rest is the builders.
+- The crew found a fault of the engine: removing the first shot set the next one to second 0 at once, also when new shots for the beginning came in the same call. So the builder
+  of the opening could never finish when another part was done first. Mended in `engine/changes.py` and `engine/edit.py`.
+- Judged on 40 moments side by side: both crew videos tell the story with the right chat lines, cards and banners. They have fewer made-up scenes than Fable's, and some frames sit
+  less well. Whether they are good enough is the owner's call: both were made into files (`cache/crew videos/`).
+- Not tested: a recording the crew has never seen; the analysis of a recording as a crew (that is still the skill `game-timeline`).

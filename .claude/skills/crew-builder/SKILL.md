@@ -24,7 +24,7 @@ sees agents and flows on the **Crew page** of the app and can switch steps off o
    the feedback for the owner.
 
 ## What it costs (measured 2026-12-18, a Short of 164 s)
-Fable alone: about $7.50 of tokens. Opus alone: $3.56 in 17 min. The crew with Sonnet builders: $1.60 in 4.6 min. With Haiku builders: $0.47, but one
+Fable alone: about $7.50 of tokens. Opus alone: $3.56 in 17 min. The crew with Sonnet builders: $1.44 in 4 min. With Haiku builders: $0.49 in 8 min, as complete as Sonnet's in that test. All Haiku checkers together: 1 cent. The Opus final reviewer: about 22 cents. A whole script by the script crew: $0.75.
 part failed. Six Haiku checkers together: 1 cent. So checking is nearly free, building is where the money goes, Opus belongs at the two ends.
 
 ## An agent: `crew\agents\<id>.md`
