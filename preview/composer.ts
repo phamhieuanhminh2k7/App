@@ -16,7 +16,7 @@ export let noting = false;
 
 // ---------- chips ----------
 function chipOf(m: Mention, k = "") {
-  const c = make("span", `chip ${m.kind}`); c.append(make("i", "", ICON[m.kind] ?? "•"), make("span", "", m.label.length > 28 ? m.label.slice(0, 27) + "…" : m.label));
+  const c = make("span", `chip ${m.kind}`); c.append(make("i", "", ICON[m.kind] ?? "•"), make("span", "", m.label));
   if (k) { c.contentEditable = "false"; c.dataset.k = k; } else { c.tabIndex = 0; inLog.set(c, m); c.setAttribute("role", "button"); }
   c.setAttribute("aria-label", `${KIND[m.kind] ?? m.kind}: ${m.label}${m.at !== undefined ? ` at ${clock(m.at)}` : ""}`); return c;
 }

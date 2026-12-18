@@ -34,7 +34,7 @@ const context = () => player.plan ? `the preview stands at ${marks.moment(player
 // ---------- news from the engine ----------
 function state(s: State) { busy = busy.then(() => take(s)).catch(e => note(`The preview could not follow: ${e}`)); }
 async function take(s: State) {
-  last = s; if (s.project !== project) { project = s.project; version = 0; el("empty").hidden = true; if (made) making(made); player.forget(); strip.clear(); el("cover").hidden = false; void list(); }
+  last = s; if (s.project !== project) { project = s.project; version = 0; el("empty").hidden = true; if (made) making(made); player.forget(); strip.clear(); el("cover").hidden = false; void list(); void chat.crewHere(); }
   if (!project) { if (!document.body.classList.contains("at-home")) goHome(); return; }
   if (s.version && s.version !== version) {
     version = s.version; await player.load(version); el("cover").hidden = true; el("empty").hidden = player.plan.tracks.some(t => t.items.length > 0);
@@ -55,7 +55,7 @@ function goEdit() { close(); sessionStorage.setItem("view", "edit"); home.hide()
 /** the start page says in which video Claude is at work */
 /** a message of Windows, only while the owner looks at something else */
 function tellOwner(text: string) { if (!settings.tell || document.hasFocus() || !("Notification" in window) || Notification.permission !== "granted") return; const n = new Notification(videos.find(v => v.name === project)?.title ?? "Video app", { body: text, tag: "video-app" }); n.onclick = () => { window.focus(); n.close(); }; }
-let wasAtWork = false, crewRun: { state: string; video: string } | null = null, crewWorks = false;
+let wasAtWork = false, crewRun: { id: string; state: string; video: string } | null = null, crewWorks = false;
 const crewAtWork = () => crewRun?.state === "run";
 function busyAt() {
   const w = chat.atWork(); if (wasAtWork && !w) tellOwner(chat.restsUntil() ? "The limit is reached. Claude goes on by itself after the reset." : "Claude is done."); wasAtWork = w;
@@ -95,7 +95,7 @@ function makeFile() {
 }
 function connect() {
   const e = new EventSource("/events");
-  e.onmessage = m => { const o = JSON.parse(m.data); if (o.type === "state") state(o); else if (o.type === "chat") { chat.entry(o.entry); if (o.entry.kind === "ask" && !o.entry.done) tellOwner("Claude has a question for you."); } else if (o.type === "chat_all") chat.all(o); else if (o.type === "folder") chat.folders(o); else if (o.type === "choice") chat.took(o); else if (o.type === "claude") chat.know(o); else if (o.type === "live") chat.live(o.text); else if (o.type === "busy") { chat.setBusy(o.busy); busyAt(); } else if (o.type === "behind") { chat.waits(o); busyAt(); } else if (o.type === "resume") { chat.waitsFor(o.at); busyAt(); } else if (o.type === "making") making(o); else if (o.type === "crew") { crewRun = o.run; crew.live(o.run); busyAt(); } else if (o.type === "settings") { settings = o.settings; home.settings(o.settings); busyAt(); } };
+  e.onmessage = m => { const o = JSON.parse(m.data); if (o.type === "state") state(o); else if (o.type === "chat") { chat.entry(o.entry); if (o.entry.kind === "ask" && !o.entry.done) tellOwner("Claude has a question for you."); } else if (o.type === "chat_all") chat.all(o); else if (o.type === "folder") chat.folders(o); else if (o.type === "choice") chat.took(o); else if (o.type === "claude") chat.know(o); else if (o.type === "live") chat.live(o.text); else if (o.type === "busy") { chat.setBusy(o.busy); busyAt(); } else if (o.type === "behind") { chat.waits(o); busyAt(); } else if (o.type === "resume") { chat.waitsFor(o.at); busyAt(); } else if (o.type === "making") making(o); else if (o.type === "crew") { const fresh = crewRun?.video !== o.run?.video || crewRun?.id !== o.run?.id; crewRun = o.run; crew.live(o.run); if (fresh && o.run?.video === project) chat.crewNews(o.run.id); busyAt(); } else if (o.type === "settings") { settings = o.settings; home.settings(o.settings); busyAt(); } };
   e.onerror = () => { el("status").textContent = "The app's engine does not answer. Close this window and open the app again."; el("status").classList.add("bad"); };
 }
 

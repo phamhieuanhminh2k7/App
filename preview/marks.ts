@@ -61,7 +61,7 @@ export function setGuide(on: boolean) { guide = on; localStorage.setItem("guide"
 /** what the @ list offers from the video */
 export function choices(): Group[] {
   if (!player.plan) return []; const p = player.plan, t = player.now().at, s = player.shotAt(t), l = p.say.find(x => x.a <= t && t < x.b), span = (a: number, b: number) => `${clock(a)}-${clock(b)}`;
-  const lineOf = (x: typeof p.say[number]): Mention & { hint: string } => ({ kind: "line", id: x.id, label: short(x.text, 30), hint: `${x.id}, ${span(x.a, x.b)}`, about: `voice line ${x.id} (${x.a.toFixed(2)}-${x.b.toFixed(2)} s): "${x.text}"`, at: x.a });
+  const lineOf = (x: typeof p.say[number]): Mention & { hint: string } => ({ kind: "line", id: x.id, label: `line ${+(x.id.match(/\d+/)?.[0] ?? 0) || x.id} · ${x.text}`, hint: span(x.a, x.b), about: `voice line ${x.id} (${x.a.toFixed(2)}-${x.b.toFixed(2)} s): "${x.text}"`, at: x.a });
   const shotOf = (i: Item): Mention & { hint: string } => ({ kind: "shot", id: i.id, label: name(i), hint: span(i.a, i.b), about: exact(i), at: i.a });
   const word = l ? l.words.filter(w => w[1] <= t + 0.02).at(-1)?.[0] : "";
   return [

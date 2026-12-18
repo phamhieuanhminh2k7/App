@@ -147,6 +147,7 @@ class Gives:
     ALL = ("look", "files", "lines", "notes", "shots", "sheet", "measure", "script", "state", "draft", "example")
     def __init__(self, run): self.r = run
     def span(self, part):
+        if part and "a" in part: return part["a"], part["b"]
         L = [l for l in self.r.plan()["say"] if not part or l["id"] in part["lines"]]; return (L[0]["a"] if part and part["n"] > 1 else 0.0, next((l["a"] for l in self.r.plan()["say"] if l["a"] >= L[-1]["b"] - 1e-3), self.r.plan()["total"]) if part else self.r.plan()["total"])
     def look(self, part): return open(os.path.join(HOME, "look.md"), encoding="utf-8").read()
     def files(self, part):
@@ -481,6 +482,10 @@ class Task(Run):
         if not a: raise ValueError(f"there is no agent '{who}' in the crew. There are: {', '.join(x['id'] for x in agents())}")
         s = {"id": "task", "title": a["title"], "agent": who, "needs": [], "each": None, "back_to": None, "rounds": 0, "gives": ["look", "files", "shots", "lines"] if a["writes"] else ["shots", "lines"] if a["looks"] else ["lines", "shots", "sheet"], "task": task + "\n(The whole video is built already: there is no placeholder. Change only what this job asks for.)", "code": False, "code_name": None, "off": False, "about": ""}
         super().__init__(app, {"id": "task", "name": a["title"], "steps": [s]}, {"agent": who, "task": task}, program, a["title"]); self.jobs[0]["task"] = task[:2000]
+        m = re.search(r"(\d+(?::\d\d)?(?:\.\d+)?)\s*(?:s|sec|seconds)?\s*(?:to|-|–|until|and)\s*(\d+(?::\d\d)?(?:\.\d+)?)", task); sec = lambda x: clock(x) if ":" in x else float(x)
+        if m and sec(m[1]) < sec(m[2]) <= self.plan()["total"] + 5:      # "check 60 to 90 seconds": only that stretch is given to it
+            x, y = sec(m[1]), sec(m[2]); L = [l["id"] for l in self.plan()["say"] if l["b"] > x and l["a"] < y]
+            if L: self.parts = [{"n": 1, "title": f"{x:.0f} to {y:.0f} s", "lines": L, "todo": "none", "a": x, "b": y}]; self.jobs[0]["part"] = 1
 
 # ---------- laying out a new video from the files ----------
 class Setup:

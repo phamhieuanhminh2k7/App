@@ -101,7 +101,7 @@ function show(e: Entry) {
   const box = make("div", `line ${e.kind}`), low = lowNow(), old = shown.get(e.id); box.dataset.id = e.id;
   if (e.kind === "claude") { write(box, e.text); if (e.cost) box.append(cost(e.cost)); }
   else if (e.kind === "ask") card(e, box);
-  else if (e.kind === "crew") { const run = e.run!, was = runs.get(run); if (was) box.append(was); else void post("crew", { do: "run", id: run }).then((a: any) => { const r = a?.run ?? crew.runOf(run); if (r) { const c = crew.card(r); runs.set(run, c); box.append(c); } else box.append(make("div", "what", e.text)); if (low) toEnd(); }); }
+  else if (e.kind === "crew") { const run = e.run!, was = runs.get(run); if (was) box.append(was); else void post("crew", { do: "run", id: run }).then((a: any) => { const r = a?.run ?? crew.runOf(run); if (r) { const c = crew.card(r); runs.set(run, c); box.append(c); } else box.append(make("div", "what", e.text)); if (low) toEnd(); }); el("lines").querySelector(":scope > .crew-here:not(:has(.ccard))")?.remove(); }
   else if (e.helper) { helpers.set(e.id, e); box.append(helperLine(e)); }
   else if (e.kind === "tool") {
     const text = box.dataset.text = e.text + (e.steps ? ` (${e.steps} steps)` : ""), more = e.failed === "not done" ? "Not done." : e.failed ? "That did not work; Claude sees why." : e.result ?? "";
@@ -143,8 +143,24 @@ export function live(text: string) { const l = el("live"), low = lowNow(); write
 export function entry(e: Entry) { if (e.kind === "claude") live(""); el("hello").hidden = true; show(e); }
 export function all(s: All) {
   const log = el("log"), keep = log.scrollTop, low = !shown.size || lowNow(); el("lines").replaceChildren(); shown.clear(); helpers.clear(); given.clear(); others = s.others; behind = s.behind; for (const e of s.log) show(e); count();
-  el("hello").hidden = s.log.length > 0; live(s.live); setBusy(s.busy); waitsFor(s.resume); took(s); log.scrollTop = low ? log.scrollHeight : keep;
+  el("hello").hidden = s.log.length > 0; live(s.live); setBusy(s.busy); waitsFor(s.resume); took(s); log.scrollTop = low ? log.scrollHeight : keep; lastLog = s.log; void crewHere();
 }
+/** the crew's runs on this video that this chat has no line of (started elsewhere, or in another folder): their cards above the chat */
+let lastLog: Entry[] = [], crewAsk = 0;
+export async function crewHere() {
+  const n = ++crewAsk, v = crew.hooks.video(); let L: { id: string; video: string; started: number }[] = [];
+  if (v) try { const r = await fetch("/crew"); if (r.ok) L = (await r.json())?.runs ?? []; } catch { /* the engine is busy: next time */ }
+  const inLog = new Set(lastLog.filter(e => e.kind === "crew" && e.run).map(e => e.run!)), mine = L.filter(r => r.video === v && !inLog.has(r.id)).sort((a, b) => a.started - b.started), box = make("div", "crew-here");
+  box.append(make("div", "caption", "The crew on this video"));
+  for (const p of mine.slice(-3)) {
+    let c = runs.get(p.id); if (!c) { const a = await post("crew", { do: "run", id: p.id }).catch(() => null), r = a?.run ?? crew.runOf(p.id); if (n !== crewAsk) return; if (r) { c = crew.card(r); runs.set(p.id, c); } }
+    if (c) box.append(c);
+  }
+  if (n !== crewAsk) return; if (mine.length > 3) box.append(make("small", "crew-earlier", `and ${mine.length - 3} earlier ${mine.length - 3 === 1 ? "one" : "ones"} on the Crew page`));
+  const low = lowNow(); el("lines").querySelector(":scope > .crew-here")?.remove(); if (box.querySelector(".ccard")) el("lines").prepend(box); if (low) toEnd();
+}
+/** news of a run: one this chat does not show yet is brought in */
+export function crewNews(id: string) { if (!runs.get(id)?.isConnected) void crewHere(); }
 
 // ---------- the model, the effort, what it may do ----------
 const LEVELS = ["low", "medium", "high", "xhigh", "max"], LEVEL: Record<string, string> = { low: "Low", medium: "Medium", high: "High", xhigh: "Extra", max: "Max" };

@@ -58,7 +58,6 @@
 
 /* the side panel of one agent */
 .crew-side { position: fixed; right: 0; top: 0; z-index: 12; width: min(420px, 92vw); height: calc(100vh / var(--z)); overflow-y: auto; background: var(--card); border-left: 1px solid var(--line2); box-shadow: -16px 0 50px var(--shade); padding: 18px 20px 28px; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; animation: crew-in .16s ease-out; }
-@keyframes crew-in { from { transform: translateX(24px); opacity: 0; } }
 .cs-top { display: flex; align-items: center; gap: 8px; } .cs-top h2, .cs-top h3 { flex: 1; margin: 0; font-size: 18px; font-weight: 650; outline: 0; } .x { font-size: 20px; line-height: 1; width: 32px; height: 32px; padding: 0; flex: none; }
 .cs-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; } .cs-about { color: var(--soft); margin: 0 0 12px; }
 .cs-rel { display: grid; grid-template-columns: max-content 1fr; gap: 5px 14px; margin: 0 0 14px; font-size: 13px; } .cs-rel dt { color: var(--faint); } .cs-rel dd { margin: 0; }
@@ -96,7 +95,7 @@ dialog.clive:not([open]) { display: none; }
 .cl-head .dot { width: 9px; height: 9px; } .cl-facts { display: flex; gap: 14px; font-size: 13px; color: var(--soft); font-variant-numeric: tabular-nums; } .cl-facts .bad { color: var(--bad); } .cl-x { font-size: 22px; width: 34px; height: 34px; padding: 0; line-height: 1; }
 .cl-head .cc-bar { flex-basis: 100%; margin: 4px 0 0; }
 .cl-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 28vw, 440px); border-top: 1px solid var(--line); margin-top: 12px; }
-.cl-graph { overflow: auto; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; background: color-mix(in srgb, var(--side) 60%, var(--back)); display: flex; } .cl-graph .cg { overflow: visible; margin: auto; padding: 18px; }
+.cl-graph { overflow: auto; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; background: color-mix(in srgb, var(--side) 60%, var(--back)); display: flex; } .cl-graph .cg { overflow: visible; padding: 18px; }
 .cl-side { overflow-y: auto; padding: 16px 18px 24px; border-left: 1px solid var(--line); scrollbar-width: thin; scrollbar-color: var(--line2) transparent; outline: 0; }
 .cl-side h3 { font-size: 13px; font-weight: 600; margin: 16px 0 6px; } .cl-side .cs-top h3 { margin: 0; } .cl-side > h3:first-child { margin-top: 0; } .cl-side > .cs-top + h3 { font-size: 17px; margin: 6px 0 0; }
 .cl-line { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; padding: 7px 10px; margin-bottom: 5px; border-color: var(--line); border-radius: 10px; } .cl-line .words { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; } .cl-line b { font-weight: 550; font-size: 13px; } .cl-line small { color: var(--soft); font-size: 12px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } .cl-line.s-failed small { color: var(--bad); }
@@ -112,3 +111,37 @@ dialog.clive:not([open]) { display: none; }
 @media (max-width: 1100px) { .cl-body { grid-template-columns: minmax(0, 1fr) 320px; } }
 @media (prefers-reduced-motion: reduce) { .crew-side, .jm, .cc-lane i, .dot, .crew-now i, .cc-bar b { animation: none !important; transition: none !important; } }
 .cl-nowline.stopped { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--back)); }
+
+/* one name everywhere: the agent, and the step's own words small */
+.cn-sub { font-weight: 400; color: var(--faint); font-size: 11.5px; margin-left: 6px; } .cl-line .cn-sub { margin-left: 7px; }
+.cs-sub { color: var(--soft); font-size: 13px; margin: 2px 0 0; line-height: 1.4; }
+/* a step that was left out: its model greyed */
+.mtag.off { --mc: var(--faint); opacity: .7; text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--faint) 60%, transparent); }
+.cc-lane .marks small { color: var(--faint); font-size: 11px; }
+/* problems, with their moment */
+.cc-said.warn { color: var(--warn); font-weight: 550; } .cc-said.ok { color: var(--good); font-weight: 550; } .cc-said.bad { color: var(--bad); }
+.cc-issues { margin: 6px 0 2px; } .cc-issues li { font-size: 12.5px; line-height: 1.4; color: var(--text); } .cc-issues li span:not(.at) { font-weight: 400; }
+.cl-issues li > span:not(.at) { display: flex; flex-direction: column; gap: 2px; } .cl-issues .fix { color: var(--soft); font-size: 12.5px; }
+.cl-issues button.at { padding: 1px 8px; border-radius: 6px; background: color-mix(in srgb, var(--mark-ui) 10%, transparent); } .cl-issues button.at:hover { background: color-mix(in srgb, var(--mark-ui) 22%, transparent); }
+.cc-more { color: var(--faint); font-size: 12px; display: block; margin-top: 2px; }
+.cl-ok { color: var(--good); font-weight: 550; margin: 10px 0 4px; font-size: 13.5px; } .cl-ok::before { content: "\2713"; margin-right: 7px; }
+/* after a stop: what was done */
+.cl-done { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--soft); } .cl-done b { font-weight: 550; color: var(--text); }
+.cl-done li::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: var(--line3); } .cl-done li.all::before { background: var(--good); } .cl-done li.some::before { background: var(--warn); }
+.row.left small.quiet-p { align-self: center; margin: 0 0 0 10px; }
+/* the Crew page: the cost, the panel that does not cover the crew */
+#home .crew .likely { margin: 0 0 10px; color: var(--soft); font-size: 13px; font-variant-numeric: tabular-nums; }
+#home .crew.has-side { padding-right: calc(min(420px, 92vw) + 24px); }
+.crew-side { animation: none; box-shadow: -1px 0 0 var(--line), -10px 0 28px var(--shade); } .crew-side.enter { animation: crew-in .16s ease-out; }
+@keyframes crew-in { from { transform: translateX(24px); } }
+.cs-effect { margin: 8px 0 0; padding: 8px 10px; border-radius: 9px; background: var(--back); border: 1px solid var(--line); font-size: 12.5px; color: var(--soft); line-height: 1.45; }
+.cs-try { margin: 4px 0 8px; align-items: center; gap: 10px; } .cs-try small { color: var(--faint); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.cs-rel .link { padding: 0; border: 0; background: none; color: var(--text); text-decoration: underline; text-decoration-color: var(--line3); text-underline-offset: 3px; text-align: left; font-size: 13px; } .cs-rel .link:hover { text-decoration-color: currentColor; background: none; }
+/* the big view: the crew fits, and scrolls when it cannot */
+.cl-graph { justify-content: safe center; align-items: safe center; } .cl-graph .cg { margin: 0; flex: none; }
+/* the chat: the crew's runs on this video that the chat has no line of */
+.crew-here { margin: 0 0 14px; } .crew-here > .caption { padding: 0 0 6px; } .crew-here .ccard { margin-bottom: 8px; } .crew-earlier { color: var(--faint); font-size: 12px; display: block; text-align: center; }
+.clive.alone .cl-body { grid-template-columns: minmax(0, 1fr); } .clive.alone .cl-graph { display: none; } .clive.alone .cl-side { border-left: 0; width: min(760px, 100%); margin: 0 auto; padding-top: 22px; }
+.clive.alone { width: min(860px, calc(100vw - 48px)); height: min(760px, calc(100vh - 48px)); }
+.cn-sub2 { font-size: 11.5px; color: var(--faint); margin-top: -3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; } .cn:has(.cn-sub2) .cn-about, .cn:has(.cn-sub2) .cn-now { -webkit-line-clamp: 1; }
+.crew-flows button { white-space: nowrap; }

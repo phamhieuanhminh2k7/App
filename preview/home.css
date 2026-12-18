@@ -63,3 +63,7 @@ dialog.make .caption + .recs, .recs { display: flex; flex-direction: column; gap
 .switch:hover:not(:disabled) { background: var(--line3); } .switch[aria-checked=true], .switch[aria-checked=true]:hover:not(:disabled) { background: var(--clay); } .switch[aria-checked=true]::after { left: 21px; }
 @media (max-width: 1100px) { #home .set { flex-wrap: wrap; gap: 10px; } #home .where { max-width: 100%; } }
 @media (prefers-reduced-motion: reduce) { #home .working::before { animation: none; } }
+
+/* history: the crew's runs */
+.entry .ctag { display: inline-block; margin: 0 8px 0 0; padding: 0 6px; border: 1px solid color-mix(in srgb, var(--good) 45%, transparent); border-radius: 5px; color: var(--good); font-size: 11px; font-weight: 500; line-height: 17px; vertical-align: 1px; }
+.entry .side { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; } .entry .side .worth { font-size: 11.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
