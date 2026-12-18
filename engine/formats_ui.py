@@ -329,6 +329,8 @@ class Work:
             except Exception as e: print("helper stop:", repr(e), flush=True)
             record(step=None)
         self.settle()
+        try: self.app.after_work(self)
+        except Exception as e: print("after work:", repr(e), flush=True)
         self.ended = time.time(); self.worth = spent(first); self.tell(True)
         diary.note("format", event={"build": "built", "run": "ran", "judge": "judged", "update": "updated", "create": "skill made"}.get(self.kind, self.kind), format=self.fmt, work=self.id, state=self.state, worth=self.worth, seconds=round(self.ended - self.started), steps=[" ".join(s) for s in self.steps], said="\n".join(self.out[-8:]))
         self.app.news.append(f"the skill work ({self.title}) {self.state}: {self.out[-1] if self.out else ''}"[:600])

@@ -3,6 +3,8 @@ import { make, question } from "./menu.js";
 import * as crew from "./crew.js";
 import * as smake from "./skillmake.js";
 import * as skillrun from "./skillrun.js";
+import { cr, credits } from "./credits.js";
+import * as sound from "./skillsound.js";
 
 type Post = (what: string, body: object) => Promise<any | null>;
 type Path = { now: string; steps: { id: string; title: string; state: "done" | "now" | "later"; count: string }[]; next: { label: string; do: "learn" | "video" | "ask" | "waiting"; why: string; text: string } };
@@ -16,7 +18,7 @@ type Example = { n: string; title: string; brief: string; notes: string[]; cost:
 type Job = { id: string; what: string; who: string; level: string; price: number | null; before: number | null; before_who: string; score: number | null; best: number | null; verdict: string; runs: number; proven?: boolean | null };
 type Version = { version: number; why: string; saved: string; who: Record<string, string>; price: number | null; kept?: boolean };
 type Rule = { id: string; rule: string; scope: string; jobs: string[]; sure: string; source: { note?: string; video?: string; how?: string }; added: string; active: boolean };
-type Item = { id: string; kind: "compare" | "tryout" | "taste" | "watch"; question: string; videos: { label: string; path: string }[]; moments: number[]; why: string; made: string; choices?: string[]; scope_question?: boolean; answer: null | { choice: string; note: string; when: string } };
+type Item = { id: string; kind: "compare" | "tryout" | "taste" | "watch" | "question" | "listen"; ref?: string | null; question: string; videos: { label: string; path: string }[]; moments: number[]; why: string; made: string; choices?: string[]; scope_question?: boolean; answer: null | { choice: string; note: string; when: string } };
 type Made = { id: string; title: string; state: string; worth: number; seconds: number | null; video: string; note: string; until?: string | null; until_at?: number | null; left: number; goes_on: boolean };
 type Detail = Card & { kinds?: { name: string; what: string }[]; made?: Made[]; gone?: boolean; privacy?: string[]; about_skill?: string; needs: Need[]; proven: Record<string, boolean>; style: string; reader: string; summary: string; sure: Finding[]; unsure: Finding[]; open: string[]; tryouts: unknown[]; examples: Example[]; jobs: Job[]; versions: Version[]; current: number; rules: Rule[]; queue: Item[] };
 export type Work = { id: string; format: string; kind: string; title: string; state: "run" | "done" | "failed" | "stopped"; step: number; steps: number; now: string; started: number; ended: number | null; worth: number };
@@ -24,12 +26,12 @@ export type Work = { id: string; format: string; kind: string; title: string; st
 let post: Post, note: (t: string) => void, page: HTMLElement | null = null, list: { formats: Card[]; work: Work[]; waiting: number; problem?: string | null; running?: string | null } = { formats: [], work: [], waiting: 0 };
 let current: string | null = null, detail: Detail | null = null, round = 0, dirty = false, making = false;
 const works = new Map<string, Work>(), learning = new Map<string, any>();
-const TABS: [string, string][] = [["what", "What it is"], ["workflow", "Workflow"], ["needs", "What it needs from you"], ["examples", "Examples"], ["learned", "Learned"], ["waiting", "Waiting for you"]];
+const TABS: [string, string][] = [["what", "What it is"], ["workflow", "Workflow"], ["needs", "Resources"], ["voice", "Voice"], ["log", "Log"], ["examples", "Examples"], ["learned", "Learned"], ["waiting", "Waiting for you"]];
 
 // ---------- words ----------
 /** "meme_short" -> "Meme short" */
 export const pretty = (n: string) => { const s = n.replaceAll("_", " ").trim(); return s.charAt(0).toUpperCase() + s.slice(1); };
-const usd = (n: number) => n === 0 ? "free" : `$${n.toFixed(n < 0.1 ? 3 : 2)}`;
+const usd = (n: number) => cr(n);
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 const day = (s: string) => { const d = new Date(`${s.slice(0, 10)}T12:00`); return isNaN(+d) ? s : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -158,7 +160,8 @@ function one(f: Detail) {
   tabs.setAttribute("role", "tablist");
   const waiting = f.queue.filter(q => !q.answer).length;
   for (const [k, t] of TABS) { const b = make("button", k === cur ? "on" : "", k === "waiting" && waiting ? `${t} (${waiting})` : t); b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(k === cur)); b.onclick = () => { sessionStorage.setItem("formatsTab", k); paint(); }; tabs.append(b); }
-  body.append(cur === "what" ? tabWhat(f) : cur === "workflow" ? tabWorkflow(f) : cur === "needs" ? tabNeeds(f) : cur === "examples" ? tabExamples(f) : cur === "learned" ? tabLearned(f) : tabWaiting(f));
+  const sctx = { post, note, again: () => void news(), ask: (t: string) => hooks.ask(t) };
+  body.append(cur === "what" ? tabWhat(f) : cur === "workflow" ? tabWorkflow(f) : cur === "needs" ? sound.tabResources(f.name, sctx, f.needs.length ? [...tabNeeds(f).children] as HTMLElement[] : []) : cur === "voice" ? sound.tabVoice(f.name, sctx) : cur === "log" ? sound.tabLog(f.name, sctx) : cur === "examples" ? tabExamples(f) : cur === "learned" ? tabLearned(f) : tabWaiting(f));
   box.append(tabs, body); return box;
 }
 const sec = (title: string, hint = "") => { const s = make("section", "fsec"); s.append(make("h2", "", title)); if (hint) s.append(make("p", "fhint", hint)); return s; };
@@ -258,10 +261,10 @@ function tabLearned(f: Detail) {
 
 // ---------- waiting for you ----------
 function tabWaiting(f: Detail) {
-  const order = ["compare", "watch", "taste", "tryout"], box = make("div", "ftab"), open_ = f.queue.filter(q => !q.answer).sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind)), done = f.queue.filter(q => q.answer);
+  const order = ["compare", "watch", "listen", "question", "taste", "tryout"], box = make("div", "ftab"), open_ = f.queue.filter(q => !q.answer).sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind)), done = f.queue.filter(q => q.answer);
   const s = sec("Waiting for you", open_.length ? "The crew could not decide these alone. Your answer teaches them." : ""); box.append(s);
   if (!open_.length) s.append(make("div", "nothing", "Nothing waits for you."));
-  for (const q of open_.slice(0, 1)) s.append(item(f, q));
+  for (const q of open_.slice(0, 1)) s.append(q.kind === "listen" ? listenItem(f, q) : q.kind === "question" ? questionItem(f, q) : item(f, q));
   if (open_.length > 1) s.append(make("small", "fhint", `${open_.length - 1} more ${open_.length === 2 ? "waits" : "wait"} after this one.`));
   if (done.length) { const d = document.createElement("details"); d.className = "fread"; d.append(make("summary", "", `Answered (${done.length})`)); for (const q of done) { const a = make("div", "fanswered"); a.append(make("b", "", q.question), make("small", "", `You said: ${nice(q, q.answer!.choice)}${q.answer!.note ? ` · "${q.answer!.note}"` : ""} · ${day(q.answer!.when)}`)); d.append(a); } s.append(d); }
   return box;
@@ -279,6 +282,31 @@ function item(f: Detail, q: Item) {
   const row = make("div", "fchoice-row");
   for (const ch of choices) { const b = make("button", "", nice(q, ch)) as HTMLButtonElement; b.onclick = async () => { if (q.kind === "watch" && ch === "notes" && !text.value.trim()) { note("Write what to change first."); return; } if (q.kind === "watch" && ch === "notes" && !scope) { note("Choose first: does your note count for only this video, or from now on?"); sc.classList.add("fneeds"); return; } for (const x of row.querySelectorAll("button")) (x as HTMLButtonElement).disabled = true; const a = await post("format", { do: "answer", name: f.name, id: q.id, choice: ch, note: text.value.trim(), ...(q.scope_question && scope ? { scope } : {}) }); if (!a) { for (const x of row.querySelectorAll("button")) (x as HTMLButtonElement).disabled = false; return; } note(a.did && a.did.length > 14 ? a.did : `Your answer is kept${a.did ? ` (${a.did})` : ""}.`); await news(); if (shown() && dirty) paint(); }; row.append(b); }
   c.append(row, text); if (q.scope_question) c.append(sc); return c;
+}
+/** a stretch only ears can judge: it plays with sound, beside what was measured; nothing on this page says the sound is good */
+function listenItem(f: Detail, q: Item) {
+  const c = make("div", "fitem flisten"), v = q.videos[0]; c.append(make("div", "fq", q.question), make("small", "fwhy", "Only your ears can judge this. Turn the sound on and listen to the stretch."));
+  if (v) {
+    const e = document.createElement("video"); e.controls = true; e.preload = "metadata"; e.muted = false; e.className = "fone"; e.src = `/formatfile?path=${encodeURIComponent(v.path)}`; e.setAttribute("aria-label", "The stretch to listen to"); c.append(e);
+    const at = q.moments[0] ?? 0, from = Math.max(0, at - 2), to = at + 3, row = make("div", "row");
+    const stop = () => { if (e.currentTime >= to) { e.pause(); e.removeEventListener("timeupdate", stop); } };
+    row.append(btn(`Play the stretch (${clock(from)} to ${clock(to)})`, "main", () => { e.muted = false; e.currentTime = from; e.addEventListener("timeupdate", stop); void e.play().catch(() => note("The sound did not start: press play on the video.")); }), ...q.moments.map(m => btn(`Go to ${clock(m)}`, "quiet", () => { e.currentTime = Math.max(0, m - 1); })));
+    c.append(row);
+  }
+  const m = make("div", "fmeasured"); c.append(m); const rid = /runs\/(\d{4}_\d{6})\//.exec(q.ref ?? "")?.[1];
+  if (rid) void post("skill", { do: "sound_check", name: f.name, run: rid }).then(r => { const L: unknown[] = r?.lines ?? []; if (!L.length) return; m.append(make("div", "caption", "What was measured (not what it sounds like)")); const ul = make("ul", "fnotes"); for (const x of L) ul.append(make("li", "", typeof x === "string" ? x : JSON.stringify(x))); m.append(ul); });
+  const text = document.createElement("textarea"); text.rows = 2; text.className = "fnote"; text.placeholder = "What is wrong with it? Write it here"; text.setAttribute("aria-label", "What is wrong with it"); const row = make("div", "fchoice-row");
+  const answer = async (ch: string) => { if (ch === "notes" && !text.value.trim()) { note("Write what is wrong first."); text.focus(); return; } for (const x of row.querySelectorAll("button")) (x as HTMLButtonElement).disabled = true; const a = await post("format", { do: "answer", name: f.name, id: q.id, choice: ch, note: text.value.trim() }); if (!a) { for (const x of row.querySelectorAll("button")) (x as HTMLButtonElement).disabled = false; return; } note(ch === "fine" ? "Thank you: noted that it sounds right." : "Noted."); await news(); };
+  row.append(btn("Sounds right", "main", () => void answer("fine")), btn("Send my note", "", () => void answer("notes"))); c.append(row, text); return c;
+}
+/** a plain question; over the allowance it has its two ways out */
+function questionItem(f: Detail, q: Item) {
+  const c = make("div", "fitem fquestion"); c.append(make("div", "fq", q.question)); if (q.why) c.append(make("small", "fwhy", q.why));
+  const row = make("div", "fchoice-row"), over = /allowance|room|MB|credits|source/i.test(`${q.question} ${q.why}`);
+  const done = async (ch: string) => { const a = await post("format", { do: "answer", name: f.name, id: q.id, choice: ch, note: "" }); if (a) await news(); };
+  if (over) row.append(btn("Allow this once", "main", async () => { const r = await post("skill", { do: "allow_once", name: f.name, id: q.id }); if (r) { note(`${r.words} Press "Go on" on the video that stopped.`); await news(); } }), btn("Change the allowance", "", () => { sessionStorage.setItem("formatsTab", "needs"); paint(); }), btn("No", "quiet", () => void done("no")));
+  else row.append(btn("Yes", "main", () => void done("yes")), btn("No", "", () => void done("no")));
+  c.append(row); return c;
 }
 /** two (or more) videos that play as one: one button, one scrubber, jump marks */
 function together(q: Item) {
@@ -307,7 +335,7 @@ function together(q: Item) {
   bar.append(play, scrub, time); w.append(grid, bar); if (q.moments.length) { const j = make("div", "fjump-row"); j.append(make("small", "", "Jump to:"), jumps); w.append(j); } return w;
 }
 
-const RUN_WORDS: Record<string, string> = { working: "Being made", done: "Made", "done with problems": "Made, with problems", failed: "Did not work out", stopped: "Stopped", limit: "Waiting for your usage limit", over: "Stopped: it cost more than planned", "not built": "Not made: the skill is still learning", busy: "Waited: another video was being made" };
+const RUN_WORDS: Record<string, string> = { working: "Being made", done: "Made", "done with problems": "Made, with problems", failed: "Did not work out", stopped: "Stopped", limit: "Waiting for your usage limit", waiting: "Waiting for the voice service", over: "Stopped: over the price or the allowance", "not built": "Not made: the skill is still learning", busy: "Waited: another video was being made" };
 /** the videos made with this skill: what became of each, what it cost, and "Go on" where it stopped */
 function madeBox(f: Detail) {
   const s = sec("Videos made with this skill", "Newest first. A video that stopped can go on from its last finished step."); s.dataset.s = "made";
@@ -316,6 +344,8 @@ function madeBox(f: Detail) {
     w.append(top, make("span", `fmade-s st-${r.state.replaceAll(" ", "-")}`, RUN_WORDS[r.state] ?? r.state), make("small", "", [r.worth ? `cost ${usd(r.worth)}` : "", r.seconds ? `${r.seconds} s` : "", r.state === "limit" && (r.until || r.until_at) ? `goes on from ${r.until ?? new Date((r.until_at ?? 0) * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}` : ""].filter(Boolean).join(" · ")));
     if (r.note && r.state !== "done") w.append(make("small", "", r.note)); row.append(w);
     if (r.video && (r.state === "done" || r.state === "done with problems")) { const v = document.createElement("video"); v.controls = true; v.preload = "metadata"; v.src = `/formatfile?path=${encodeURIComponent(r.video)}`; v.className = "fmade-v"; row.append(v); }
+    if (r.state === "over") row.append(btn("Change the allowance", "quiet", () => { sessionStorage.setItem("formatsTab", "needs"); paint(); }));
+    if (r.state === "waiting") w.append(make("small", "", "The voice service has a limit for each day. What was made is kept and is not paid twice: press Go on when it has passed."));
     if (r.goes_on) row.append(btn(r.left > 0 ? `Go on (up to about ${usd(r.left)} more)` : "Go on", "main", async () => {
       const a = await post("skill", { do: "run_on_plan", name: f.name, run: r.id }); if (!a) return;
       if (!await question("Go on with this video?", `${a.state === "over" && a.note ? `${a.note} ` : ""}What was finished is kept.${a.state === "over" ? " Going on pays for the rest." : ` Going on costs ${a.left > 0 ? `up to about ${usd(a.left)} more` : "nothing more that was planned"}.`}`, "Go on")) return;

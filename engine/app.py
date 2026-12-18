@@ -13,7 +13,7 @@ from changes import History
 from chat import Chat, FIRST, same, program, size, in_words
 from claude_info import Info
 from library import Settings
-import render, library, diary, crew, formats_ui as FU, skills_ui as SU
+import render, library, diary, crew, credits, formats_ui as FU, skills_ui as SU, sound_ui as SD
 from media import font
 
 OUT = "D:/Claude/Finished videos" if os.path.isdir("D:/Claude") else os.path.join(os.path.expanduser("~"), "Videos").replace("\\", "/")      # where finished videos go until the owner chooses
@@ -36,7 +36,7 @@ subprocess.Popen = Quiet
 class App:
     def __init__(self, port):
         self.port, self.key = port, secrets.token_urlsafe(24); self.address = f"http://127.0.0.1:{port}"; self.ears, self.guard, self.change = [], threading.Lock(), threading.RLock()
-        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.crew = None; self.news = []; self.mine = []; self.awake = False; self.works = {}; self.work_lock = threading.Lock(); self.picked = set(); self.planned = {}
+        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.crew = None; self.news = []; self.mine = []; self.awake = False; self.works = {}; self.fetching = None; self.work_lock = threading.Lock(); self.picked = set(); self.planned = {}
         try: d = json.load(open(NOTE, encoding="utf-8"))
         except (OSError, ValueError): d = {}
         self.work = d.get("work") or ""; self.recent = d.get("recent") or ([self.work] if self.work else [])      # the folder Claude works in, and the ones before it
@@ -447,12 +447,31 @@ class App:
     def begin(self, w):
         """the one place where long work starts: only one piece at a time, decided under a lock, so two quick clicks cannot start two paid jobs"""
         with self.work_lock:
-            if any(x.state == "run" for x in self.works.values()): raise check.Refused("Other skill work is still running. Wait for it, or stop it.")
+            if self.busy(): raise check.Refused("Other skill work is still running. Wait for it, or stop it.")
             self.works[w.id] = w
             for k in [k for k, x in self.works.items() if x.state != "run"][:-12]: self.works.pop(k, None)           # the finished ones are not kept for ever
             threading.Thread(target=w.go, daemon=True).start()
         return w
-    def busy(self): return any(x.state == "run" for x in self.works.values())
+    def busy(self): return any(x.state == "run" for x in self.works.values()) or bool(self.fetching and self.fetching["state"] == "run")
+    def after_work(self, w):
+        """a piece of work of a skill ended: what "Allow this once" raised goes back"""
+        if w.fmt: SD.restore_once(w.fmt)
+    def fetch_start(self, n, kind, line):
+        """fetching one thing for a skill, in the background (the finder: a cheap model picks, code downloads, checks, cuts and measures); the page looks at self.fetching"""
+        with self.work_lock:
+            if self.busy(): raise check.Refused("Other skill work is still running. Wait for it, or stop it.")
+            self.fetching = f = {"skill": n, "kind": kind, "line": line, "state": "run", "started": time.time(), "words": "Looking for it...", "got": 0}
+            threading.Thread(target=self._fetch, args=(f,), daemon=True).start()
+        return f
+    def _fetch(self, f):
+        try:
+            import finder
+            r = finder.fetch(f["line"], f["kind"], 1, skill=f["skill"], scope="skill")
+            f["got"] = len(r["got"]); f["mb"] = r.get("mb", 0); f["credits"] = r.get("credits", 0); f["refused"] = [FU.plain(x) for x in r.get("refused") or []]; f["problems"] = [FU.plain(x) for x in (r.get("problems") or [])[:3]]
+            f["state"] = "done" if r["got"] else "refused" if r.get("refused") else "failed"
+            f["words"] = (f"Fetched {f['got']} file, {f['mb']} MB, {FU.cwords(f['credits'], 'free')}." if r["got"] else (" ".join(f["refused"]) or ("Nothing usable was found. " + " ".join(f["problems"])).strip()))
+        except Exception as e: print("fetch:", repr(e), flush=True); f["state"] = "failed"; f["words"] = f"The fetch did not work out ({e.__class__.__name__}: {str(e)[:160]})."
+        f["ended"] = time.time(); diary.note("skill", event="fetched", skill=f["skill"], kind=f["kind"], state=f["state"]); self.tell({"type": "formats"})
     def live(self):
         """what this app is working on now: a skill being created (its name) or a video being made ("run:" and the name)"""
         return {(x.fmt if x.kind == "create" else "run:" + x.fmt) for x in self.works.values() if x.state == "run"}
@@ -521,6 +540,39 @@ class App:
                 try: self.begin(FU.Work(self, name, "run", f"Going on with a video of the skill {SU.pretty(name)}", [SU.run_on_command(name, r["id"])]))
                 except check.Refused: self.shown(key); raise
                 diary.note("skill", event="used", skill=name, video="a video gone on with"); return {"ok": True}
+            if what == "allowance": return {"ok": True, **SD.allowance_page(name or None)}
+            if what == "set_allowance": r = SD.set_allowance(name, a.get("allowance")); self.tell({"type": "formats"}); return {"ok": True, "allowance": r, **{k: v for k, v in SD.allowance_page(name).items() if k != "allowance"}}
+            if what == "resources": return {"ok": True, **SD.resources_page(name)}
+            if what == "res_remove": return {"ok": True, **SD.remove(name, str(a.get("id") or ""))}
+            if what == "res_listened": return {"ok": True, **SD.listened(name, str(a.get("id") or ""), str(a.get("note") or ""))}
+            if what == "res_give": r = SD.give(name, self.may(a.get("file")), str(a.get("kind") or ""), str(a.get("tag") or ""), str(a.get("what") or "")[:160]); self.tell({"type": "formats"}); return {"ok": True, **r}
+            if what == "fetch_plan": pl = SD.fetch_plan(name, str(a.get("kind") or ""), a.get("line")); self.shown(SU.key_of("fetch", name, pl["kind"], pl["line"])); return {"ok": True, **pl}
+            if what == "fetch_go":
+                kind, line = str(a.get("kind") or ""), " ".join(str(a.get("line") or "").split())[:200]; self.shown_before(SU.key_of("fetch", name, kind, line), "what fetching costs")
+                try: f = self.fetch_start(SU.known(name), kind, line)
+                except check.Refused: self.shown(SU.key_of("fetch", name, kind, line)); raise
+                return {"ok": True, "fetching": f}
+            if what == "fetch_status": return {"ok": True, "fetching": self.fetching if self.fetching and self.fetching["skill"] == name else None}
+            if what == "voice": return {"ok": True, **SD.voice_page(name)}
+            if what == "set_voice": return {"ok": True, **SD.set_voice(name, str(a.get("role") or ""), str(a.get("voice") or ""), a.get("style"), a.get("speed"))}
+            if what == "sample_plan":
+                pl = SD.sample_plan(a.get("text"), str(a.get("voice") or ""), a.get("style"), a.get("speed")); self.shown(SU.key_of("sample", name, pl["text"], a.get("voice"), a.get("style") or "", a.get("speed") or 1)); return {"ok": True, **pl}
+            if what == "sample_go":
+                pl = SD.sample_plan(a.get("text"), str(a.get("voice") or ""), a.get("style"), a.get("speed")); key = SU.key_of("sample", name, pl["text"], a.get("voice"), a.get("style") or "", a.get("speed") or 1)
+                if pl["credits"]: self.shown_before(key, "what the sample costs")
+                r = SD.sample(name, a.get("text"), str(a.get("voice") or ""), a.get("style"), a.get("speed"))
+                if not r.get("ok") and pl["credits"]: self.shown(key)
+                self.tell({"type": "formats"}); return r
+            if what == "allow_once": r = SD.allow_once(name, a.get("id")); self.tell({"type": "formats"}); return {"ok": True, **r}
+            if what == "log": return {"ok": True, "lines": SD.log_page(name or None), "credits_per_dollar": credits.PER_DOLLAR}
+            if what == "sound_check": return {"ok": True, **SD.sound_check(name, a.get("run"))}
+            if what == "voice_key":
+                for f in self.pick("key")[:1]:
+                    self.picked.discard(same(os.path.realpath(f)))                         # chosen only to be the voice key: no page may read it through the other doors
+                    if not os.path.isfile(f): raise check.Refused("this file is not there")
+                    self.settings.change({"voice_key_file": f.replace("\\", "/")}); self.tell({"type": "settings", "settings": self.choices()}); return {"ok": True, "key": SD.key_state()}
+                return {"ok": False, "key": SD.key_state()}
+            if what == "voice_key_default": self.settings.change({"voice_key_file": ""}); self.tell({"type": "settings", "settings": self.choices()}); return {"ok": True, "key": SD.key_state()}
             if what == "pick_skill":
                 for f in self.pick("skill", SU.SKILLS if os.path.isdir(SU.SKILLS) else None)[:1]: return {"file": f.replace("\\", "/")}
                 return {"file": ""}
@@ -596,7 +648,7 @@ class App:
                 self.shut()
             if not library.bin(APP, v["name"]): raise check.Refused("It could not be moved to the recycle bin.")
             diary.note("moved to the recycle bin", video=v["name"])
-        elif what == "settings": self.settings.change(a); self.tell({"type": "settings", "settings": self.choices()})
+        elif what == "settings": self.settings.change({k: v for k, v in a.items() if k != "voice_key_file"}); self.tell({"type": "settings", "settings": self.choices()})
         elif what == "pick_out":
             for f in self.pick("out", self.out() if os.path.isdir(self.out()) else None)[:1]: self.settings.change({"out": f.replace("\\", "/")}); self.tell({"type": "settings", "settings": self.choices()})
             return {"ok": True, "out": self.out()}
@@ -631,7 +683,7 @@ class App:
             threading.Timer(0.3, self.end).start()
         else: return None
         return {"ok": True}
-    def choices(self): return {**self.settings.d, "out": self.out()}
+    def choices(self): return {**self.settings.d, "out": self.out(), "credits_per_dollar": credits.PER_DOLLAR, "voice_key": SD.key_state()}
     def working(self): return bool((self.chat and (self.chat.at_work() or self.chat.waits_for_limit())) or (self.crew and self.crew.running()) or (self.making and self.making["busy"]))
     def cover(self):
         """a small picture of the open video for the start page, a while after it changed"""
@@ -714,7 +766,7 @@ class Answer(BaseHTTPRequestHandler):
             elif part == ["recordings"]: self.give(a.recordings())
             elif part == ["formats"]: self.give(a.formats_list())
             elif part == ["skills"]: self.give(a.formats_list())
-            elif part == ["skillmake"]: self.give({"projects": a.skill_projects(), "work": bool(a.work), "running": SU.running_name(a), "create": SU.status(q.get("name", [""])[0], q.get("name", [""])[0] in a.live()) if q.get("name") and SU.progress(q.get("name", [""])[0]) else None, "open": bool(a.show)})
+            elif part == ["skillmake"]: self.give({"projects": a.skill_projects(), "work": bool(a.work), "running": SU.running_name(a), "create": SU.status(q.get("name", [""])[0], q.get("name", [""])[0] in a.live()) if q.get("name") and SU.progress(q.get("name", [""])[0]) else None, "open": bool(a.show), **SD.allowance_page(None)})
             elif part == ["format"]: n = q.get("name", [""])[0]; d = FU.detail(n, a.reading()); self.give({**d, **SU.extra(n), "jobs": SU.jobs(n, d["jobs"]), "versions": SU.versions(n, d["versions"]), "current": (SU.show(n).get("version") if SU.show(n).get("history") else d["current"])})
             elif part == ["formatfile"]: self.stream(q.get("path", [""])[0])
             elif not s: self.give(b"", "text/plain", code=404)
@@ -731,10 +783,10 @@ class Answer(BaseHTTPRequestHandler):
         except Exception as e: self.sorry(e)
     def stream(self, path):
         """a video or picture of a format (its runs, examples, the queue's videos), with Range, so the page can jump in it"""
-        f = os.path.abspath(path); ok = f.lower().endswith((".mp4", ".mov", ".webm", ".m4v", ".jpg", ".jpeg", ".png")) and os.path.isfile(f)
+        f = os.path.abspath(path); ok = f.lower().endswith((".mp4", ".mov", ".webm", ".m4v", ".jpg", ".jpeg", ".png", ".gif", ".webp", ".wav", ".mp3", ".ogg", ".m4a", ".flac", ".aac")) and os.path.isfile(f)
         listed = {os.path.normcase(os.path.abspath(v.get("path", ""))) for n in FU.names() for i in FU.queue(n) for v in i.get("videos", []) if isinstance(v, dict)}
         if not ok or not (os.path.normcase(f).startswith(os.path.normcase(APP) + os.sep) or os.path.normcase(f) in listed): return self.give(b"", "text/plain", code=404)
-        size = os.path.getsize(f); kind = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webm": "video/webm"}.get(os.path.splitext(f)[1].lower(), "video/mp4"); m = re.match(r"bytes=(\d*)-(\d*)", self.headers.get("Range", ""))
+        size = os.path.getsize(f); kind = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".gif": "image/gif", ".webp": "image/webp", ".webm": "video/webm", ".wav": "audio/wav", ".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".m4a": "audio/mp4", ".flac": "audio/flac", ".aac": "audio/aac"}.get(os.path.splitext(f)[1].lower(), "video/mp4"); m = re.match(r"bytes=(\d*)-(\d*)", self.headers.get("Range", ""))
         a0, b0 = (int(m[1]) if m[1] else max(0, size - int(m[2] or 0)), int(m[2]) if m[1] and m[2] else size - 1) if m else (0, size - 1); b0 = min(b0, size - 1)
         self.send_response(206 if m else 200); self.send_header("Content-Type", kind); self.send_header("Accept-Ranges", "bytes"); self.send_header("Content-Length", str(b0 - a0 + 1)); self.send_header("Cache-Control", "no-store")
         if m: self.send_header("Content-Range", f"bytes {a0}-{b0}/{size}")

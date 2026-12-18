@@ -1,22 +1,26 @@
 // The page "Create a skill": a name, what it learns from, the plan and the cost, the progress, the file. Nothing paid starts before the owner's click.
 import { make, question } from "./menu.js";
+import { cr } from "./credits.js";
 
 type Post = (what: string, body: object) => Promise<any | null>;
 type Step = { id: string; title: string; state: "waiting" | "working" | "done" | "failed" | "skipped" | "stopped"; cost: number | null; note: string };
 export type Create = { name: string; state: "waiting" | "working" | "done" | "failed" | "stopped" | "limit" | "over"; steps: Step[]; estimate?: { low: number; high: number; why: string; from?: string; real?: number }; file: string | null; spent: number; kind?: string | null; starting?: boolean; interrupted?: boolean; problem?: string; until?: string | null; until_at?: number | null; asks?: string };
-type Plan = { steps: { id?: string; title: string; cost?: number | null; low?: number | null }[]; estimate: { low: number; high: number; why: string; from?: string }; payback?: string };
+type Plan = { steps: { id?: string; title: string; cost?: number | null; low?: number | null }[]; estimate: { low: number; high: number; why: string; from?: string }; payback?: string; lines?: { what: string; words: string; mb?: number; credits?: number }[] };
+export type Allow = { storage_mb: number; source: string; credits_per_video: number };
+export type Source = { id: string; label: string; about: string };
 type Made = { name: string; title: string; folder: string; example_of: string[] };
 type Ctx = { post: Post; note: (t: string) => void; back: () => void; open: (name: string) => void; skillOf: (name: string) => { waiting: number; file: string | null } | null; reload: () => Promise<void> };
 
-const S = { name: "", about: "", videos: [] as string[], made: new Set<string>(), words: "", plan: null as Plan | null, planWhy: "", create: null as Create | null, key: "" };
+const S = { name: "", about: "", videos: [] as string[], made: new Set<string>(), words: "", plan: null as Plan | null, planWhy: "", create: null as Create | null, key: "", allow: { storage_mb: 1000, source: "free_licence", credits_per_video: 500 } as Allow };
+let sources: Source[] = [], freeMb: number | null = null;
 const DRAFT = "skillmake.draft";
 /** what was typed is kept in the browser until the creation starts or the owner clears it: a reload or a visit to another page loses nothing */
-const keep = () => { try { if (S.name || S.about || S.videos.length || S.made.size || S.words) localStorage.setItem(DRAFT, JSON.stringify({ name: S.name, about: S.about, videos: S.videos, made: [...S.made], words: S.words })); else localStorage.removeItem(DRAFT); } catch { /* storage is off: nothing is kept */ } };
+const keep = () => { try { if (S.name || S.about || S.videos.length || S.made.size || S.words) localStorage.setItem(DRAFT, JSON.stringify({ name: S.name, about: S.about, videos: S.videos, made: [...S.made], words: S.words, allow: S.allow })); else localStorage.removeItem(DRAFT); } catch { /* storage is off: nothing is kept */ } };
 const wipe = () => { try { localStorage.removeItem(DRAFT); } catch { /* nothing to remove */ } };
 /** puts the draft back (when the page is empty) */
-export function restore() { if (S.name || S.words || S.videos.length || S.made.size) return; try { const d = JSON.parse(localStorage.getItem(DRAFT) ?? "null"); if (d) { S.name = String(d.name ?? ""); S.about = String(d.about ?? ""); S.videos = Array.isArray(d.videos) ? d.videos.map(String) : []; S.made = new Set<string>((d.made ?? []).map(String)); S.words = String(d.words ?? ""); seeded = true; } } catch { /* a broken draft is no draft */ } }
+export function restore() { if (S.name || S.words || S.videos.length || S.made.size) return; try { const d = JSON.parse(localStorage.getItem(DRAFT) ?? "null"); if (d) { S.name = String(d.name ?? ""); S.about = String(d.about ?? ""); S.videos = Array.isArray(d.videos) ? d.videos.map(String) : []; S.made = new Set<string>((d.made ?? []).map(String)); S.words = String(d.words ?? ""); if (d.allow && typeof d.allow.storage_mb === "number") S.allow = { storage_mb: d.allow.storage_mb, source: String(d.allow.source ?? "free_licence"), credits_per_video: Number(d.allow.credits_per_video ?? 500) }; seeded = true; } } catch { /* a broken draft is no draft */ } }
 let ctx: Ctx, root: HTMLElement | null = null, projects: Made[] | null = null, videoOpen = false, ticker = 0, asked = 0, seeded = false;
-const usd = (n: number) => n === 0 ? "free" : `$${n.toFixed(n < 0.1 ? 3 : 2)}`;
+const usd = (n: number) => cr(n);
 const btn = (text: string, cls: string, fn: () => void) => { const b = make("button", cls, text) as HTMLButtonElement; b.type = "button"; b.onclick = fn; return b; };
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
 const base = (p: string) => p.split(/[\\/]/).filter(Boolean).pop() ?? p;
@@ -29,14 +33,14 @@ export function page(c: Ctx): HTMLElement {
   return box;
 }
 export function leave() { root = null; clearInterval(ticker); ticker = 0; if (S.create?.state === "done") reset(); }
-export function reset() { Object.assign(S, { name: "", about: "", videos: [], made: new Set<string>(), words: "", plan: null, planWhy: "", create: null, key: "" }); seeded = false; wipe(); }
+export function reset() { Object.assign(S, { name: "", about: "", videos: [], made: new Set<string>(), words: "", plan: null, planWhy: "", create: null, key: "", allow: { storage_mb: 1000, source: "free_licence", credits_per_video: 500 } }); seeded = false; wipe(); }
 const typed = () => !!(S.name.trim() || S.about.trim() || S.videos.length || S.words.trim() || [...S.made].some(f => !(projects ?? []).find(p => p.folder === f)?.example_of.length));
 let problem = "";
 async function load() {
   try {
     let a = await (await fetch(`/skillmake${S.name ? `?name=${encodeURIComponent(slug(S.name))}` : ""}`)).json();
     if (!S.name && a.running) { S.name = a.running; a = await (await fetch(`/skillmake?name=${encodeURIComponent(a.running)}`)).json(); }        // a creation is going on: come back to its progress
-    projects = a.projects ?? []; videoOpen = !!a.open; problem = ""; if (!seeded) { seeded = true; for (const p of projects!) if (p.example_of.length) S.made.add(p.folder); } if (a.create && (!S.create || a.create.name === S.create.name)) S.create = a.create;
+    projects = a.projects ?? []; videoOpen = !!a.open; problem = ""; sources = a.sources ?? sources; freeMb = a.free_mb ?? freeMb; if (!localStorage.getItem(DRAFT) && !S.create && a.allowance) S.allow = { storage_mb: a.allowance.storage_mb, source: a.allowance.source, credits_per_video: a.allowance.credits_per_video }; if (!seeded) { seeded = true; for (const p of projects!) if (p.example_of.length) S.made.add(p.folder); } if (a.create && (!S.create || a.create.name === S.create.name)) S.create = a.create;
   } catch { projects = projects ?? []; problem = "The app does not answer. Is it still running?"; }
   if (root?.isConnected) { draw(); if (S.create) watch(); }
 }
@@ -50,7 +54,7 @@ function watch() {
   }, 2000);
 }
 const ready = () => !!slug(S.name) && (S.videos.length > 0 || S.made.size > 0 || !!S.words.trim());
-const body = () => ({ name: slug(S.name), about: S.about.trim(), videos: S.videos, examples: [...S.made], words: S.words.trim() });
+const body = () => ({ name: slug(S.name), about: S.about.trim(), videos: S.videos, examples: [...S.made], words: S.words.trim(), allowance: S.allow });
 function replan() {
   const n = ++asked; S.plan = null; S.planWhy = ""; paintPlan(); if (!ready()) return;
   void ctx.post("skill", { do: "plan", ...body() }).then(a => { if (n !== asked) return; if (a?.estimate) S.plan = a; else if (a?.why) S.planWhy = a.why; paintPlan(); });
@@ -60,7 +64,7 @@ function replan() {
 function draw() {
   if (!root) return; const at = root.parentElement?.scrollTop ?? 0, field = document.activeElement as HTMLInputElement | null, was = field?.dataset.f, from = field?.selectionStart ?? null;
   const head = make("div", "head"), back = btn("", "quiet fback", ctx.back); back.innerHTML = `<svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg>`; back.append("Skills"); back.setAttribute("aria-label", "Back to all skills"); head.append(back, make("h1", "", "Create a skill"));
-  root.replaceChildren(head, make("p", "f-about", "A skill is one file that holds how one kind of video is made. Tell Claude what it learns from; it learns, and you get the file."), ...(S.create && S.create.state !== "waiting" || S.create?.starting ? [make("div", "smk-live"), one(), two(), three()] : [one(), two(), three(), make("div", "smk-live")]));
+  root.replaceChildren(head, make("p", "f-about", "A skill is one file that holds how one kind of video is made. Tell Claude what it learns from; it learns, and you get the file."), ...(S.create && S.create.state !== "waiting" || S.create?.starting ? [make("div", "smk-live"), one(), two(), allow(), three()] : [one(), two(), allow(), three(), make("div", "smk-live")]));
   progress(); paintPlan(); if (root.parentElement) root.parentElement.scrollTop = at;
   if (was) { const e = root.querySelector<HTMLInputElement>(`[data-f=${was}]`); if (e) { e.focus(); if (from !== null) try { e.setSelectionRange(from, from); } catch { /* a field without a cursor */ } } }
 }
@@ -95,8 +99,32 @@ function two() {
   s.append(a, b, c); return s;
 }
 let timer = 0;
+const mbWords = (mb: number) => mb >= 1000 ? `${+(mb / 1000).toFixed(2)} GB` : `${Math.round(mb)} MB`;
+/** step 3: what the skill may keep, fetch and spend. It is asked before anything is built, and can be changed later on the skill's page */
+export function allowForm(al: Allow, free: number | null, srcs: Source[], change: (a: Allow) => void, lock = false): HTMLElement {
+  const box = make("div", "smk-allow"), gb = al.storage_mb >= 1000 && al.storage_mb % 100 === 0;
+  const num = document.createElement("input"), unit = document.createElement("select"), room = make("p", "fhint"), cap = document.createElement("input");
+  num.type = "number"; num.min = "0"; num.step = "any"; num.inputMode = "decimal"; num.value = String(gb ? al.storage_mb / 1000 : al.storage_mb); num.setAttribute("aria-label", "Storage in the unit beside it"); num.disabled = lock; num.dataset.f = "storage";
+  for (const [v, t] of [["1", "MB"], ["1000", "GB"]]) { const o = document.createElement("option"); o.value = v; o.textContent = t; o.selected = (v === "1000") === gb; unit.append(o); } unit.setAttribute("aria-label", "MB or GB"); unit.disabled = lock;
+  const mb = () => Math.max(0, parseFloat(num.value || "0") * +unit.value || 0);
+  const said = () => { room.textContent = free === null ? "" : mb() > free ? `That is more than the ${mbWords(free)} free on this drive.` : `${mbWords(free)} are free on this drive.`; room.classList.toggle("warn-t", free !== null && mb() > free); };
+  const fire = () => { said(); change({ ...al, storage_mb: mb(), credits_per_video: Math.max(0, parseFloat(cap.value || "0") || 0) }); };
+  num.oninput = fire; unit.onchange = fire;
+  const r1 = make("div", "smk-field"), l1 = make("label", "caption", "How much storage may this skill use?"); l1.append(); r1.append(l1, make("div", "smk-inline"), room); r1.querySelector(".smk-inline")!.append(num, unit); said();
+  const r2 = make("div", "smk-field"); r2.append(make("div", "caption", "Where may it fetch sounds, pictures and clips from?"));
+  const grp = make("div", "smk-radios"); grp.setAttribute("role", "radiogroup"); grp.setAttribute("aria-label", "Where it may fetch from");
+  for (const x of srcs) { const l = document.createElement("label"), c = document.createElement("input"); c.type = "radio"; c.name = "src-" + (lock ? "l" : "c"); c.value = x.id; c.checked = al.source === x.id; c.disabled = lock; c.onchange = () => { al = { ...al, source: x.id }; change({ ...al, storage_mb: mb(), credits_per_video: Math.max(0, parseFloat(cap.value || "0") || 0) }); }; const w = make("span", "smk-opt"); w.append(make("b", "", x.label), make("small", "", x.about)); l.append(c, w); grp.append(l); }
+  r2.append(grp);
+  const r3 = make("div", "smk-field"); cap.type = "number"; cap.min = "0"; cap.step = "any"; cap.inputMode = "decimal"; cap.value = String(al.credits_per_video); cap.disabled = lock; cap.setAttribute("aria-label", "Most credits one video may cost"); cap.dataset.f = "cap"; cap.oninput = fire;
+  const l3 = make("div", "caption", "How many credits may one video cost at most?"), in3 = make("div", "smk-inline"); in3.append(cap, make("span", "", "credits")); r3.append(l3, in3, make("p", "fhint", "The voice and everything fetched for one video counts. Over it, the work stops and asks you."));
+  box.append(r1, r2, r3); return box;
+}
+function allow() {
+  const s = sec(3, "What it may use", "Asked now, before anything is built. You can change all three later on the skill's page."); s.dataset.s = "allow";
+  s.append(allowForm(S.allow, freeMb, sources, a => { S.allow = a; keep(); clearTimeout(timer); timer = window.setTimeout(replan, 400); }, locked())); return s;
+}
 function three() {
-  const s = sec(3, "What this will do and cost"); s.dataset.s = "plan"; return s;
+  const s = sec(4, "What this will do and cost"); s.dataset.s = "plan"; return s;
 }
 function paintPlan() {
   const s = root?.querySelector<HTMLElement>("[data-s=plan]"); if (!s) return; for (const e of [...s.children].slice(1)) e.remove();
@@ -106,9 +134,9 @@ function paintPlan() {
   if (!S.plan) { s.append(make("p", "fhint", "Working out the plan...")); return; }
   const ul = make("ol", "smk-plan"); for (const x of S.plan.steps) { const li = make("li", "", x.title); if (x.cost !== undefined && x.cost !== null) li.append(make("small", "", !x.cost ? " free" : x.low ? ` ${usd(x.low)} to ${usd(x.cost)}` : ` free, or up to ${usd(x.cost)}`)); ul.append(li); }
   const e = S.plan.estimate, cost = make("p", "fsaid", e.high <= 0 ? "It costs nothing." : `It costs about ${usd(e.low)} to ${usd(e.high)}${e.from ? ` (${e.from === "measured" ? "worked out from what earlier jobs cost" : "a first guess, not measured yet"})` : ""}.`); if (e.why) cost.append(" ", e.why);
-  const pay = S.plan.payback ? make("p", "fpay", S.plan.payback) : null;
+  const pay = S.plan.payback ? make("p", "fpay", S.plan.payback) : null, extra = make("ul", "smk-lines"); for (const x of S.plan.lines ?? []) { const li = make("li"); li.append(make("b", "", `${x.what}: `), x.words); extra.append(li); }
   const go = btn(e.high <= 0 ? "Start (free)" : `Start: it costs about ${usd(e.low)} to ${usd(e.high)}`, "main", () => void start()); (go as HTMLButtonElement).disabled = locked() || starting; if (starting) go.textContent = "Starting...";
-  s.append(ul, cost, ...(pay ? [pay] : []), go, make("small", "fhint", "Nothing is paid before you press this. This is the start: after it come first videos, the build and the trial."));
+  s.append(ul, ...(S.plan.lines?.length ? [extra] : []), cost, ...(pay ? [pay] : []), go, make("small", "fhint", "Nothing is paid before you press this. This is the start: after it come first videos, the build and the trial."));
 }
 let starting = false;
 async function start() {

@@ -4,6 +4,7 @@
 import * as crew from "./crew.js";
 import { make, menu, choice, close, question } from "./menu.js";
 import * as composer from "./composer.js";
+import { cr } from "./credits.js";
 import type { Mention, Group } from "./composer.js";
 type Question = { question: string; header?: string; multiSelect?: boolean; options: { label: string; description?: string }[] };
 type Given = { id: string; name: string; kind: string; size: number; thumb: string; path?: string };
@@ -271,7 +272,7 @@ function aimed(has: boolean) {
 }
 /** what a run of the notes crew cost before, for the menu */
 async function costOfCrew() {
-  try { const d = await (await fetch("/crew")).json(), f = (d?.flows ?? []).find((x: any) => x.id === "apply_notes"), $ = (w: number) => w < 0.01 ? "under 1 cent" : `$${w.toFixed(2)}`;
+  try { const d = await (await fetch("/crew")).json(), f = (d?.flows ?? []).find((x: any) => x.id === "apply_notes"), $ = (w: number) => cr(w);
     crewCost = f?.range && f.range[1] > f.range[0] * 1.15 ? ` A run cost ${$(f.range[0])} to ${$(f.range[1])} so far.` : f?.likely ? ` Last time ${$(f.likely)}.` : ""; } catch { /* keeps what it had */ }
 }
 let sendMenu: (() => void) | null = null;

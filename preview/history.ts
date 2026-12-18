@@ -1,11 +1,13 @@
 // The page "History": what was asked on a day, what Claude did for it, what it took of the plan, and what went wrong.
 import { make } from "./menu.js";
 import { write } from "./chat.js";
+import { cr } from "./credits.js";
+import { logTable } from "./skillsound.js";
 type Told = { at: string; kind: "ask" | "auto" | "file" | "crew" | "format"; video: string; text: string; steps: string[]; answer: string; problems: string[]; worth: number; seconds: number; subagents: number; percent?: number; light?: [number, number] };
 let day = "", round = 0;
 const named = (d: string) => { const t = new Date(`${d}T12:00`), n = Math.round((new Date().setHours(12, 0, 0, 0) - t.getTime()) / 864e5); return n === 0 ? "Today" : n === 1 ? "Yesterday" : t.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }); };
 const long = (s: number) => s < 60 ? `${Math.round(s)} s` : s < 3600 ? `${Math.round(s / 60)} min` : `${Math.floor(Math.round(s / 60) / 60)} h ${Math.round(s / 60) % 60} min`;
-const money = (w: number) => w < 0.01 ? "under $0.01" : `$${w.toFixed(2)}`;
+const money = (w: number) => cr(w);
 /** steps with the same beginning become one line: "Reads a file (14 times)" */
 function few(L: string[]) { const out: [string, number][] = []; for (const s of L) { const k = out.at(-1); if (k && k[0] === s) k[1]++; else out.push([s, 1]); } return out.map(([s, n]) => n > 1 ? `${s} (${n} times)` : s); }
 
@@ -31,5 +33,15 @@ export async function draw(page: HTMLElement) {
   const days: string[] = await (await fetch("/days")).json(); if (mine !== round) return; if (!days.length) { list.append(make("div", "nothing", "Nothing yet. Everything you and Claude do from now on is written down here.")); return; } if (!days.includes(day)) day = days[0];
   const pick = document.createElement("select"); pick.setAttribute("aria-label", "Day"); for (const d of days) { const o = document.createElement("option"); o.value = d; o.textContent = named(d); o.selected = d === day; pick.append(o); } pick.onchange = () => { day = pick.value; void draw(page); }; head.append(pick);
   const L: Told[] = await (await fetch(`/day/${day}`)).json(); if (mine !== round) return; const asked = L.filter(x => x.kind === "ask").length, crews = L.filter(x => x.kind === "crew").length, all = L.reduce((n, x) => n + (x.percent ?? 0), 0);
+  void fetch_log(box);
   list.append(L.length ? make("p", "sum", `${asked} ${asked === 1 ? "request" : "requests"}${crews ? `, ${crews} ${crews === 1 ? "crew run" : "crew runs"}` : ""}${all ? `. Together they took about ${all}% of a 5-hour limit${all > 100 ? ` (more than one)` : ""}` : ""}.`) : make("div", "nothing", "Nothing was asked on this day."), ...L.map(one));
+}
+
+/** every download and paid call of every skill, newest first */
+async function fetch_log(box: HTMLElement) {
+  try {
+    const r = await (await fetch("/skill", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ do: "log" }) })).json(), L = r?.lines ?? [];
+    box.querySelector(".fetchlog")?.remove(); const d = document.createElement("details"); d.className = "fread fetchlog"; d.append(make("summary", "", `Downloads and paid calls (${L.length})`));
+    d.append(L.length ? logTable(L.slice(0, 200), true) : make("p", "fhint", "Nothing has been fetched or paid for by a skill yet.")); box.append(d);
+  } catch { /* the app does not answer: the days above say so */ }
 }

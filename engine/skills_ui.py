@@ -138,6 +138,10 @@ def arguments(a):
     name = slug(a.get("name")); vids = [str(v) for v in a.get("videos") or []]; ex = [str(v) for v in a.get("examples") or []]
     if not name: raise ValueError("give the skill a name")
     return name, str(a.get("about") or "").strip(), vids, ex, str(a.get("words") or "").strip()
+def allowed(a):
+    """what the owner allowed this skill (storage, source, credits a video), checked; the defaults when the page sent nothing"""
+    import sound_ui as SD
+    return SD.clean_allowance(a.get("allowance"))
 def taken(name):
     """a skill file of this name exists already (and it is not a creation that can go on)"""
     return slug(name) in listed() and (progress(name) or {}).get("state") not in ("waiting", "working", "stopped", "failed", "limit", "over")
@@ -148,13 +152,15 @@ def plan(a):
     if taken(name): raise ValueError(f"there is a skill called {pretty(name)} already: choose another name")
     for v in vids:
         if not os.path.isfile(v) and not os.path.isdir(v): raise ValueError(f"this video is not there: {v}")
-    r = sure("estimate", vids, ex, words); steps = [{**x, "cost": (x.get("may_cost") or [0, 0])[1], "low": (x.get("may_cost") or [0, 0])[0]} for x in r["steps"] if x.get("state") != "skipped" and not (r.get("kind") == "rules" and x.get("id") in ("take_apart", "test", "who"))]      # your own words need no taking apart
-    return {"steps": steps, "estimate": r["estimate"], "kind": r.get("kind")}
+    al = allowed(a); r = sure("estimate", vids, ex, words); steps = [{**x, "cost": (x.get("may_cost") or [0, 0])[1], "low": (x.get("may_cost") or [0, 0])[0]} for x in r["steps"] if x.get("state") != "skipped" and not (r.get("kind") == "rules" and x.get("id") in ("take_apart", "test", "who"))]      # your own words need no taking apart
+    import sound_ui as SD
+    r["estimate"] = {**r["estimate"], "why": FU.plain(r["estimate"].get("why", "")), "note": FU.plain(r["estimate"].get("note", ""))}
+    return {"steps": steps, "estimate": r["estimate"], "kind": r.get("kind"), "lines": SD.lines_for_creation(al), "allowance": al}
 def key_of(*parts):
     """what a plan was made for: the start must be the same thing the owner was shown"""
     return hashlib.sha1(json.dumps(parts, sort_keys=True, ensure_ascii=False, default=str).encode("utf-8")).hexdigest()[:16]
 def plan_key(a):
-    n, about, v, e, w = arguments(a); return key_of("create", n, v, e, w)
+    n, about, v, e, w = arguments(a); return key_of("create", n, v, e, w, allowed(a))
 def payback(est, cards_):
     """the line under the cost: what creating costs, what one video costs with the flagship and with the skill, after how many it pays back"""
     if est.get("payback"): return str(est["payback"])
@@ -162,10 +168,10 @@ def payback(est, cards_):
     if hi <= 0: return ""
     v = est.get("video") or {}
     if v.get("flagship") is not None and v.get("skill") is not None:
-        a = est.get("pays_back_after"); return f"Creating it costs up to ${hi:.2f}. One video costs about ${v['flagship']:.2f} with the flagship and about ${v['skill']:.2f} with the skill." + (f" It pays back after about {a} video{'s' if a != 1 else ''}." if a else " It pays back only once it is built: first make one or two videos with it.")
+        a = est.get("pays_back_after"); D = FU.dwords; return f"Creating it costs up to {D(hi)}. One video costs about {D(v['flagship'])} with the flagship and about {D(v['skill'])} with the skill." + (f" It pays back after about {a} video{'s' if a != 1 else ''}." if a else " It pays back only once it is built: first make one or two videos with it.")
     fl = [c["price"]["flagship"] for c in cards_ if c["price"]["flagship"]]; nw = [c["price"]["now"] for c in cards_ if c["price"]["now"]]
     f, k = (sum(fl) / len(fl)) if fl else 2.0, (sum(nw) / len(nw)) if nw else 0.10; n = max(1, -(-hi // max(0.01, f - k)))
-    return f"Creating it costs up to ${hi:.2f}. One video costs about ${f:.2f} with the flagship and about ${k:.2f} with the skill. It pays back after about {int(n)} video{'s' if n != 1 else ''}."
+    D = FU.dwords; return f"Creating it costs up to {D(hi)}. One video costs about {D(f)} with the flagship and about {D(k)} with the skill. It pays back after about {int(n)} video{'s' if n != 1 else ''}."
 def command(a):
     """the tool of the creator, as the hidden helper runs it (the step of a Work); `--x=value` so a value that starts with a dash is still a value"""
     name, about, vids, ex, words = arguments(a)
@@ -175,6 +181,7 @@ def start(app, a):
     name, about, vids, ex, words = arguments(a)
     if app.busy(): raise ValueError("Other skill work is still running. Wait for it, or stop it.")
     plan(a)                                                                      # refuses when there is nothing to learn from, or the name is taken
+    import sound_ui as SD; SD.R.set_allowance(name, **allowed(a))                # what it may keep, fetch and spend: written before anything is made, and kept in the file when the file is written
     sure("create", name, about, videos=vids, examples=ex, words=words, go=False)     # writes the plan and the arguments the creator reads
     diary.note("skill", event="created", skill=name, how="the page Create a skill")
     try: app.skill_work(name, command(a))
@@ -189,7 +196,14 @@ def status(name, alive=None):
     n = slug(name)
     try: c = SK.status(n)                                                          # it sees a creator that was killed, and says so in create.json
     except Exception as e: print("skills.status:", repr(e), flush=True); c = progress(n)
+    if c and c.get("state") == "done": keep_allowance(n)
     return say(c, alive)
+def keep_allowance(n):
+    """the allowance was written beside the resources before the file existed: once the file is there it keeps it too"""
+    import sound_ui as SD
+    try:
+        if n in listed() and not show(n).get("allowance"): SD.R.set_allowance(n)
+    except Exception as e: print("allowance:", repr(e), flush=True)
 def stop(name, alive=True):
     """asks the creation to stop after its step (what is done stays); alive: a background job of this app is still at it"""
     n = slug(name)
@@ -205,7 +219,8 @@ def go_on(app, a):
     if not old: raise ValueError("what it was started with is not there any more: start it again")
     try: os.remove(formats.home(n, "create", "stop.json"))
     except OSError: pass
-    return start(app, {"name": n, "about": old.get("about", ""), "videos": old.get("videos", []), "examples": old.get("examples", []), "words": old.get("words", "")})
+    import sound_ui as SD
+    return start(app, {"name": n, "about": old.get("about", ""), "videos": old.get("videos", []), "examples": old.get("examples", []), "words": old.get("words", ""), "allowance": SD.R.allowance(n)})
 def running_name(app):
     """the skill that is being created now, if any"""
     return next((x.fmt for x in app.works.values() if x.state == "run" and x.kind == "create"), None)
@@ -263,7 +278,8 @@ def extra(name):
     for j in d.get("jobs") or []: pr[j.get("id")] = str(j.get("proven") or "").lower().startswith("whole")
     k = listed().get(n) or {}; f = file_of(n); st = d.get("style") or {}; F = [x for x in st.get("findings") or [] if isinstance(x, dict)]
     ok = lambda x: str(x.get("sure", "")).lower().startswith("sure")
-    r = {"file": f, "gone": gone(f), "path": path(n), "needs": needs(n), "proven": pr, "title": k.get("title") or pretty(n), "about_skill": FU.plain(d.get("about") or ""), "made": runs_of(n), "privacy": [FU.plain(x) for x in ((d.get("privacy") or {}).get("left") or [])][:6], **{a: b for a, b in words_of(k, {}).items() if a != "examples"}}      # "examples" there is a number: the page needs the list of examples
+    import sound_ui as SD
+    r = {"allowance": SD.allowance_page(n), "file": f, "gone": gone(f), "path": path(n), "needs": needs(n), "proven": pr, "title": k.get("title") or pretty(n), "about_skill": FU.plain(d.get("about") or ""), "made": runs_of(n), "privacy": [FU.plain(x) for x in ((d.get("privacy") or {}).get("left") or [])][:6], **{a: b for a, b in words_of(k, {}).items() if a != "examples"}}      # "examples" there is a number: the page needs the list of examples
     if st.get("summary"): r["summary"] = FU.plain(st["summary"])
     if F: r["sure"] = [{"id": x.get("id"), "area": "", "what": x.get("finding", ""), "why": x.get("why", ""), "videos": x.get("from", "")} for x in F if ok(x)]; r["unsure"] = [{"id": x.get("id"), "area": "", "what": x.get("finding", ""), "why": x.get("why", ""), "try": "", "videos": x.get("from", "")} for x in F if not ok(x)]
     B = d.get("beats") or {}
@@ -283,8 +299,10 @@ def files_in(folder, kind=None, pattern=None, limit=300):
     out = [os.path.join(folder, f).replace("\\", "/") for f in sorted(os.listdir(folder)) if os.path.isfile(os.path.join(folder, f)) and (not ext or f.lower().endswith(ext)) and (not pattern or fnmatch.fnmatch(f.lower(), str(pattern).lower()))]
     return out[:limit]
 def run_plan(name, inp):
-    n = known(name); r = sure("run", n, inp, go=False)
-    return {**(r.get("plan") or {}), "command": r.get("command")}
+    import sound_ui as SD
+    n = known(name); r = sure("run", n, inp, go=False); pl = r.get("plan") or {}
+    pl = {**pl, "estimate": {**(pl.get("estimate") or {}), "why": FU.plain((pl.get("estimate") or {}).get("why", ""))}, "note": FU.plain(pl.get("note", ""))}
+    return {**pl, "lines": SD.lines_for_video(n, pl, inp.get("text") or ""), "command": r.get("command")}
 def run_key(name, inp): return key_of("run", slug(name), [str(f) for f in inp.get("files") or []], str(inp.get("text") or ""), str(inp.get("title") or ""))
 def run_command(name, inp):
     n = known(name); c = ["skill_run.py", n, f"--text={inp.get('text') or ''}", f"--title={inp.get('title') or pretty(n)}"]
@@ -301,7 +319,7 @@ def runs_of(name, limit=12):
     for r in R[:limit]:
         est = r.get("estimate") or {}; left = max(0.0, float(est.get("high") or 0) - float(r.get("worth") or 0))
         out.append({"id": r.get("id"), "title": r.get("title") or "", "state": r.get("state") or "", "worth": round(float(r.get("worth") or 0), 3), "seconds": r.get("seconds"), "video": r.get("video_file") or "", "note": FU.plain(r.get("note") or r.get("asks") or ""),
-                    "until": r.get("until"), "until_at": r.get("until_at"), "left": round(left, 3), "goes_on": r.get("state") in ("stopped", "failed", "limit", "over") and bool(RUN_ID.fullmatch(str(r.get("id") or "")))})
+                    "until": r.get("until"), "until_at": r.get("until_at"), "left": round(left, 3), "goes_on": r.get("state") in ("stopped", "failed", "limit", "over", "waiting") and bool(RUN_ID.fullmatch(str(r.get("id") or "")))})
     return out
 def run_on_plan(name, rid):
     n = known(name)
