@@ -537,3 +537,72 @@ def crew_plan(fmt, edl, media, title, wf=None):
     for kind, j in (("text_over", "captions"), ("sound", "sound")):          # a job that is code: the cheapest model only sends the calls
         if J.get(j, {}).get("who") == "code": plan["who"][kind] = "haiku"; plan["level"][kind] = "L1"
     return plan
+
+# ---------- the waiting-for-you list (queue.json; contract in formats/README.md) and try-outs (tryouts.json) ----------
+def now(): return time.strftime("%Y-%m-%d %H:%M")
+def names(): return sorted(os.path.basename(d) for d in glob.glob(os.path.join(FORMATS, "*")) if os.path.isfile(os.path.join(d, "format.json")))
+def queue(fmt, waiting=False):
+    Q = read(fmt, "queue.json", {"items": []})["items"]
+    return [q for q in Q if q.get("answer") is None] if waiting else Q
+def waiting():
+    out = [{"format": f, "item": q} for f in names() for q in queue(f, waiting=True)]
+    return sorted(out, key=lambda x: x["item"].get("made", ""))
+def ask(fmt, kind, question, videos, moments=(), why="", choices=None, ref=None, **extra):
+    """adds one item for the owner. kind: compare | tryout | taste. videos: [{label, path}]"""
+    if kind not in ("compare", "tryout", "taste"): raise ValueError("kind is compare, tryout or taste")
+    Q = read(fmt, "queue.json", {"items": []}); n = 1 + max([int(re.sub(r"\D", "", q["id"]) or 0) for q in Q["items"]] or [0])
+    labels = [v["label"] for v in videos]
+    it = {"id": f"q{n}", "kind": kind, "question": question, "videos": [{"label": v["label"], "path": str(v["path"]).replace("\\", "/")} for v in videos],
+          "moments": [round(float(m), 1) for m in moments], "why": why, "made": now(),
+          "choices": choices or (labels + (["same"] if kind == "compare" else ["neither"] if kind == "tryout" else [])),
+          "scope_question": kind != "compare", "format": fmt, "ref": ref, "answer": None, **extra}
+    Q["items"].append(it); write(fmt, "queue.json", Q); return it
+def tryouts(fmt): return read(fmt, "tryouts.json", {"tryouts": []})["tryouts"]
+def tryout(fmt, finding, variants, videos, moments=(), source="", question=None):
+    """an unsure finding becomes two versions of one stretch (or a variant in the next video), and one plain question for the owner.
+    variants: {label: what that version does}; videos: [{label, path}] in the same labels"""
+    T = read(fmt, "tryouts.json", {"tryouts": []}); tid = f"t{len(T['tryouts']) + 1}"
+    q = ask(fmt, "tryout", question or f"Which way do you like better? {' / '.join(f'{k}: {v}' for k, v in variants.items())}", videos, moments,
+            why=f"unsure: {finding}", ref=f"tryouts/{tid}", tryout=tid)
+    T["tryouts"].append({"id": tid, "finding": finding, "from": source, "variant": variants, "videos": q["videos"], "queue_id": q["id"], "state": "waiting", "made": now()})
+    write(fmt, "tryouts.json", T); return T["tryouts"][-1]
+def _set_finding(fmt, finding, sure):
+    """marks a reader finding sure (or removed) in reader/style.json when its words match"""
+    S = read(fmt, "reader/style.json")
+    if not S: return False
+    hit = False
+    for f in S.get("findings", []):
+        t = str(f.get("finding") or f.get("text") or f.get("rule") or "")
+        if t and (t[:60] in finding or finding[:60] in t): f["sure"] = sure; f["settled_by"] = "owner"; hit = True
+    if hit: write(fmt, "reader/style.json", S)
+    return hit
+def answer(fmt, qid, choice, note="", scope=None, again=False):
+    """records the owner's answer and does what follows from it (see formats/README.md). Returns {item, did}"""
+    Q = read(fmt, "queue.json", {"items": []}); it = next((q for q in Q["items"] if q["id"] == qid), None)
+    if it is None: raise KeyError(f"no item {qid} in {fmt}")
+    if it.get("answer") and not again: return {"item": it, "did": "already answered"}
+    if it.get("choices") and choice not in it["choices"]: raise ValueError(f"choice is one of {it['choices']}")
+    scope = scope or ("from now on" if it["kind"] == "tryout" else "this video")
+    it["answer"] = {"choice": choice, "note": note, "when": now(), "scope": scope}; did = "recorded"
+    src = {"queue": qid, "video": ", ".join(v["path"] for v in it["videos"]), "how": it["kind"], "note": note}
+    if it["kind"] == "tryout":
+        T = read(fmt, "tryouts.json", {"tryouts": []}); t = next((x for x in T["tryouts"] if x["id"] == it.get("tryout") or x.get("queue_id") == qid), None)
+        if t:
+            if choice in t["variant"]:
+                r = learn(fmt, f"{t['finding']} -> the owner chose: {t['variant'][choice]}" + (f" ({note})" if note else ""), scope, t.get("jobs") or ["edl"], "sure", src)
+                t["state"], t["rule"] = "sure", r["id"]; _set_finding(fmt, t["finding"], "sure (owner)"); did = f"the finding is now sure: rule {r['id']} ({scope})"
+            else:
+                t["state"] = "removed"; _set_finding(fmt, t["finding"], "removed (owner)"); did = "the finding is removed: neither version"
+                if note: r = learn(fmt, note, scope, t.get("jobs") or ["edl"], "unsure", src); did += f"; the note became rule {r['id']} (unsure)"
+            t["settled"] = now(); write(fmt, "tryouts.json", T)
+    elif it["kind"] == "compare":
+        lost = it.get("crew") and choice not in (it["crew"], "same")
+        if note: r = learn(fmt, note, scope, it.get("jobs") or [], "sure" if scope == "from now on" else "unsure", src); did = f"the note became rule {r['id']} ({scope})"
+        if lost and it.get("ref"):
+            J = home(fmt, it["ref"] + ".json") if not it["ref"].endswith(".json") else home(fmt, it["ref"])
+            if os.path.exists(J): j = json.load(open(J, encoding="utf-8")); j["owner"] = it["answer"]; write(fmt, os.path.relpath(J, home(fmt)).replace("\\", "/"), j)
+            did += "; the crew lost this pair in the owner's eyes: the judge record keeps it, the faults go to the jobs that own them"
+        elif not note: did = "recorded" + ("; the crew holds in the owner's eyes" if it.get("crew") else "")
+    else:
+        if note: r = learn(fmt, note, scope, it.get("jobs") or [], "sure", src); did = f"the note became rule {r['id']} ({scope})"
+    write(fmt, "queue.json", Q); return {"item": it, "did": did}
