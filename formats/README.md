@@ -53,6 +53,8 @@ relative to the app folder (`D:\Claude\App`), with `/` or `\`.
 ```
 - `compare`: two (or more) videos of the same input; the choice is a label or `"same"`.
 - `tryout`: an unsure finding shown both ways; the choice is the label of the version the owner prefers, or `"neither"`.
+- `watch` (added): one video made by a skill in its trial (the first 3 videos of a new version); `choices` `["accept", "notes"]`, the note
+  with "only this video / from now on"; the item carries `version` (the skill's version). Accepted ones count for the trial.
 - `taste`: one video, a yes/no or short question (`choices` says which); used when a judge cannot settle a matter of taste.
 - An item is waiting while `answer` is `null`. Items are never deleted; answered ones stay as the record.
 
