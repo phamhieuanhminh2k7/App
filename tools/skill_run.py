@@ -6,7 +6,7 @@
 import os, sys, re, json, time, argparse
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path[:0] = [os.path.join(APP, "engine"), HERE]
 sys.stdout.reconfigure(encoding="utf-8")
-import skills as S, formats as F, safe
+import skills as S, formats as F, safe, credits as C, skill_sound as SS
 from skill_create import write_beats, clip_of, heavy_lock, heavy_free
 
 def plan_for(title, calls, total, beats, media, who):
@@ -26,11 +26,15 @@ def go(name, text, files, title, edl_file=None, against=None, judges=("sonnet", 
     if resume and not old: lock.free(); raise SystemExit(f"there is no run {rid} of {name} to go on with")
     res = old or {"id": rid, "skill": name, "file": S._file_of(name), "version": d.get("version"), "title": title, "state": "working", "steps": {}, "worth": 0.0, "cost": {}}
     res.update(state="working", pid=os.getpid(), note=""); cost = res.setdefault("cost", {})
+    if SS.part(d).get("provides"):                                      # what the skill's pieces name, from its own resources (fetched or given)
+        if SS.needs(d, name) and not (old or {}).get("steps", {}).get("sound"): res.setdefault("steps", {})["fetch"] = {"fetched": SS.fetch_missing(d, name)}
+        have = {os.path.splitext(os.path.basename(f))[0] for f in files}
+        files = [f for f in files if os.path.splitext(os.path.basename(f))[0] not in (SS.part(d).get("provides") or {})] + SS.provided_files(d, name, F.home(name, out, "provided"))
     plan_ = S.run(name, {"text": text, "files": files, "title": title})["plan"]; est = res.setdefault("estimate", plan_["estimate"])
     if against: jl, jh, _ = S.price("judge_pair", None, 2 * len(judges)); est["high"] = round(est["high"] + jh, 3); est["low"] = round(est["low"] + jl, 3)
     S.budget_set(est["high"], sum(cost.values()), res.get("cap"))
     def tell(**k):
-        res.update(k); res["worth"] = round(sum(cost.values()), 4); res["seconds"] = round(time.time() - t0); F.write(name, f"{out}/run.json", res); print(json.dumps(res, ensure_ascii=False), flush=True)
+        res.update(k); res["worth"] = round(sum(cost.values()), 4); res["worth_credits"] = C.credits(res["worth"]); res["seconds"] = round(time.time() - t0); F.write(name, f"{out}/run.json", res); print(json.dumps(res, ensure_ascii=False), flush=True)
     def stop_asked():
         f = F.home(name, out, "stop.json")
         if os.path.isfile(f):
@@ -59,11 +63,33 @@ def go(name, text, files, title, edl_file=None, against=None, judges=("sonnet", 
             F.write(name, f"{out}/edl.json", edl); res["steps"]["find"] = {"found": found, "missed": missed, "done": True}; tell()
         edl = safe.read_json(F.home(name, out, "edl.json"))
         if stop_asked(): raise Stopped()
+        snd = SS.part(d); has_sound = bool(snd.get("voice") or snd.get("music") or snd.get("effects")); vres = None
+        if has_sound and not done("sound"):                       # the sound: what the resources lack is fetched, the voice file written, the voices made and measured
+            fetched = SS.fetch_missing(d, name) if SS.needs(d, name) else []
+            cost["fetch"] = round(sum((x.get("credits") or 0) for x in fetched) / C.PER_DOLLAR, 4)
+            b0 = S.BUDGET["spent"]; vres = SS.make_voice(d, name, edl, F.home(name, out, "voice"), video_key=f"{name} run {rid}") if snd.get("voice") else None
+            if vres:
+                cost["voice_writer"] = round(S.BUDGET["spent"] - b0, 4) or vres["dollars_writer"]; cost["voice"] = round(vres["made"].get("dollars", 0), 6)
+                F.write(name, f"{out}/voice.json", vres)
+                if vres["made"]["state"] != "done":
+                    res["steps"]["sound"] = {"fetched": fetched, "voice": vres["made"]["state"], "done": False}
+                    tell(state="waiting" if vres["made"]["state"] in ("daily_limit", "no_network") else "over" if vres["made"]["state"] == "over" else "failed",
+                         note=f"{vres['made']['words']}: {vres['made'].get('detail', '')}. What was made is kept; Go on makes the rest (nothing is paid twice).", until=vres["made"].get("until")); return res
+                edl = SS.retime(d, edl, vres); F.write(name, f"{out}/edl.json", edl)
+            res["steps"]["sound"] = {"fetched": fetched, "voice": (vres or {}).get("made", {}).get("state"), "voice_chars": (vres or {}).get("made", {}).get("chars", 0),
+                                     "voice_problems": (vres or {}).get("problems"), "done": True}; tell()
+        if has_sound and vres is None: vres = safe.read_json(F.home(name, out, "voice.json"))
         calls = S.expand(d, edl, inp, {S._name(f) for f in inp["files"]}); TD, total = S.times(d, edl); F.write(name, f"{out}/calls.json", calls)
+        scalls, hits = [], []
+        if has_sound:
+            scalls, sfiles, snotes, hits = SS.calls(d, name, edl, TD, total, vres, f"{name} run {rid}"); scalls = S.gate(scalls, sfiles)
+            F.write(name, f"{out}/sound_calls.json", {"calls": scalls, "notes": snotes, "hits": hits}); res["steps"].setdefault("sound", {})["notes"] = snotes
         if not done("build"):
             folder = re.search(r"lie in (.+?)\s*$", tool("videos", {"new": title, "shape": (d.get("video") or {}).get("shape", "short")}))[1]; plan_now(); res["video"] = folder
             S.use(folder, S._file_of(name) or name)
-            plan = plan_for(title, calls, total, [(TD[k][0], b.get("kind")) for k, b in enumerate(edl.get("beats", []))], [], (d.get("writer") or {}).get("who", "opus")); F.write(name, f"{out}/plan.json", plan)
+            plan = plan_for(title, calls, total, [(TD[k][0], b.get("kind")) for k, b in enumerate(edl.get("beats", []))], [], (d.get("writer") or {}).get("who", "opus"))
+            if scalls: plan["calls"]["sound"] = scalls
+            F.write(name, f"{out}/plan.json", plan)
             r = post("/crew", {"do": "start", "plan": plan})
             if not r.get("ok"): tell(state="failed", note=f"the crew refused: {str(r)[:400]}"); return res
             while (s := get("/crew")["run"])["state"] == "run":
@@ -83,6 +109,22 @@ def go(name, text, files, title, edl_file=None, against=None, judges=("sonnet", 
             except safe.DiskFull: raise
             except Exception as e: res["render_error"] = str(e)[:300]
             tell()
+        if has_sound and res.get("video_file") and not done("sound_check"):     # nobody but the owner can hear: measured and read back; one repair round where the fix is a number
+            with safe.heavy(f"skill_run {name} sound check"): rep = SS.after(d, name, os.path.join(folder, "project.json"), res["video_file"], vres, hits, ask=False)
+            fixes = [c for c in rep["repairs"] if c.get("do") in ("set", "move")]
+            if fixes:
+                from format_lib import edit as do_edit
+                said = do_edit(fixes, "sound check"); rep["repaired"] = {"calls": fixes, "answer": said[:600]}
+                try:
+                    from format_pair import render as rend
+                    res["video_file"] = rend(folder, F.home(name, out, "video.mp4")).replace("\\", "/")
+                    with safe.heavy(f"skill_run {name} sound check"): rep2 = SS.after(d, name, os.path.join(folder, "project.json"), res["video_file"], vres, hits, ask=False)
+                    rep["after_repair"] = {"measured": rep2["measured"], "faults": rep2["faults"], "lines": rep2["lines"]}
+                except Exception as e: rep["repair_error"] = str(e)[:300]
+            for x in rep["listen"]:
+                q = SS.R.ask_owner(name, x["question"], why="only ears can judge this; what was measured is in sound_check.json of the run", kind="listen", moments=[x["at"]], videos=[{"label": "A", "path": res["video_file"]}], choices=["fine", "notes"], ref=f"{out}/sound_check.json")
+                x["queue"] = q.get("id")
+            F.write(name, f"{out}/sound_check.json", rep); res["steps"]["sound_check"] = {"lines": rep["lines"], "faults": len(rep["faults"]), "listen": len(rep["listen"]), "done": True}; tell()
         if against and res.get("video_file") and not res["steps"]["check"]["ok"]: res["steps"]["judge"] = {"skipped": "the video was not built as planned: not judged"}
         elif against and res.get("video_file") and not done("judge"):
             if stop_asked(): raise Stopped()

@@ -6,6 +6,7 @@
 #                 "timing": "voice" (the beats move to the measured words) | "beats" (the voice is laid on the beats as they are), "tail": 1.2},
 #     "music":   {"tag": "music_bed", "loudness": "voice - 18", "duck": {"by": 10}, "fade_in": 0.8, "fade_out": 1.5, "silent": ["end"]},
 #     "effects": {"card": {"tag": "hit", "at": "start", "loudness": "voice - 4"}, ...},       <- by kind of beat: a tag of the resources
+#     "provides": {"hit_deep": "hit", "react_shock": "shock"},   <- names the skill's own pieces use, filled from the resources by tag
 #     "targets": {"lufs": -14, "voice_over_music": 12}, "final_loudness": -14}
 # Nothing heard is made here: voices come from the voice service, music and effects from the skill's resources (real files).
 import os, sys, re, json, itertools
@@ -132,6 +133,18 @@ def calls(d, name, edl, TD, total, res, video_key=None):
     if s.get("final_loudness") is not None: rest.append({"do": "set", "items": "video", "final_loudness": s["final_loudness"]})
     return bring + rest, files, notes, hits
 
+def provided_files(d, name, folder):
+    """the files the skill's own pieces name (`provides`), made from its resources by tag: copies named as the pieces expect -> [paths]"""
+    import shutil; out = []; used = {}
+    for rid, tag in ((part(d).get("provides") or {}).items()):
+        pool = [x for x in R.items("skill", name) if tag in (x.get("tags") or []) and x["kind"] in ("sound", "clip", "picture", "music")]
+        if not pool: continue
+        x = pool[used.get(tag, 0) % len(pool)]; used[tag] = used.get(tag, 0) + 1
+        os.makedirs(folder, exist_ok=True); dest = os.path.join(folder, rid + os.path.splitext(x["path"])[1])
+        if not os.path.isfile(dest): shutil.copy2(x["path"], dest)
+        out.append(dest.replace("\\", "/"))
+    return out
+
 def needs(d, name):
     """the resources the sound part names that the skill does not have yet -> [(kind, tag, line)]"""
     s = part(d); out = []
@@ -139,6 +152,8 @@ def needs(d, name):
     if m and not R.items("skill", name, "music", [m["tag"]]): out.append(("music", m["tag"], m.get("what") or f"a music bed ({m['tag']}) to lie under the voice"))
     for kind, e in (s.get("effects") or {}).items():
         if not R.items("skill", name, "sound", [e["tag"]]): out.append(("sound", e["tag"], e.get("what") or f"a {e['tag']} sound on each {kind} beat"))
+    for tag, w in (s.get("wants") or {}).items():                 # what `provides` names: {tag: {"kind": "clip", "what": "..."}}
+        if not [x for x in R.items("skill", name, w.get("kind")) if tag in (x.get("tags") or [])]: out.append((w.get("kind", "sound"), tag, w.get("what") or tag))
     return out
 
 def fetch_missing(d, name, model="haiku", n_effects=2):
@@ -146,7 +161,8 @@ def fetch_missing(d, name, model="haiku", n_effects=2):
     import finder
     out = []
     for kind, tag, line in needs(d, name):
-        try: r = finder.fetch(line, kind, n_effects if kind == "sound" else 1, skill=name, tags=[tag], model=model)
+        n = int(((part(d).get("wants") or {}).get(tag) or {}).get("n") or (n_effects if kind == "sound" else 1))
+        try: r = finder.fetch(line, kind, n, skill=name, tags=[tag], model=model)
         except Exception as e: r = {"got": [], "refused": [], "problems": [f"{type(e).__name__}: {str(e)[:150]}"]}
         out.append({"kind": kind, "tag": tag, "line": line, "got": [x["id"] for x in r["got"]], "refused": r.get("refused"), "problems": r.get("problems"), "credits": r.get("credits", 0), "mb": r.get("mb", 0)})
     return out

@@ -158,3 +158,42 @@ Fields of the file (also in `show(name)`; `list()` adds `stage`, `next`, `counts
 - Each material item may carry `"trusted": false` (+ `note`): its path came from a file made on another PC; show "give it again".
 - `show(name)["privacy"]` = `{"replaced": n, "left": ["where a private word is still inside a template"]}`: words from the examples' own
   inputs (names, chat lines, paths) were replaced in instructions, samples and rules when the file was saved.
+
+## For the pages: sound, resources, the allowance, credits (added 2026-12-18 by the sound build)
+Nothing heard is made by Claude or by code: voices come only from the voice service, music and sound effects only from real files
+(given by the owner or fetched). Cutting, fading, volume, speed and mixing are editing.
+- **Money on screen is credits.** `engine/credits.py`: `credits(dollars, by)` (1000 = $1 for now; a rate per model or service in
+  `RATES`, overridable in `skills/credits.json`), `show(c)` -> "1,234 credits". Every cost the skills functions return keeps its dollar
+  field and gets `<field>_credits` beside it (`skills.run(...)["plan"]`, `run.json`'s `worth_credits`). Show credits, never dollars.
+- **The allowance, asked at "Create a skill" before anything is built**: `resources.set_allowance(name, storage_mb=1000, source=..., credits_per_video=...)`.
+  `source` is one of `resources.SOURCES`: `given` ("only what I give"), `free_licence` ("non-copyrighted only": free-licence libraries),
+  `public` ("free to download": anything publicly downloadable). Read it with `resources.allowance(name)`; it is also kept in the
+  file (`allowance`). Show: storage used of the allowance (`resources.used(name)["storage_mb"]`), the source option in its words.
+- **The resources of a skill** (`skills/<name> resources/`, index.json): `resources.summary(name)` -> allowance, used MB, every item
+  (id, kind, tags, what for, source {site, url, page, title, author}, licence, size, length, loudness, attack, description,
+  `listened`: false until the owner says so) and the ledger. A sound's description is "Not listened to: from its title and
+  measurements only": show that mark, and a play button; `resources.mark_listened(...)` when he has. Remove: `resources.remove(...)`.
+  Per-video resources live in `<video folder>/resources/` with the same index.
+- **The ledger**: `resources.ledger(name)` -> lines {when, what, from, mb, credits, dollars, chars (voices), skill, video, refused}.
+  A line with `refused` is something that was NOT fetched or paid (over the allowance, or a refusal of the voice service).
+- **Waiting list** (`formats.queue(name)`) has two new kinds: `question` (plain question with choices yes/no, e.g. "Give it more room?")
+  and `listen` (a stretch only ears can judge: `moments` [seconds], `videos` [{label, path}], choices fine/notes). A listen item
+  shows the measurements (the run's `sound_check.json`) beside the player; nothing on the page says the sound "is good".
+- **New run states** (`runs/<id>/run.json`): `"waiting"` with `note` "waiting for the voice service's daily limit: ..." (`until`
+  "15:00", Google's limit resets at midnight Pacific) or "waiting for the network ..."; `"over"` = over the allowance (`note` says
+  which). Both offer "Go on" (`run(..., go=True, resume=id)`): what was made is kept and never paid twice.
+- **Voice settings of a skill** (the file's `sound.voice`): the service (`google`), the roles with their stock voice, acting and speed
+  (`voice.service("google").voices()` lists the stock voices with one word each), which beat kinds each role says. Show them as a
+  small table; a voice must be picked from the list (no other names).
+- **The voice key**: the setting `voice_key_file` in the app's `cache/settings.json` (default
+  `C:\Users\FPT\Documents\Claude\google_voice_key.txt`). A page may show and change the PATH only; never read, show or send the key.
+- **Tools for the chat's Claude**: `fetch` (line, kind, n, skill | video) and `voice` (text, voice, style, speed, add_at) in
+  engine/tools.py; both answer in plain words with credits.
+- **Sound check of a run**: `runs/<id>/sound_check.json` = {measured, faults, repairs, after_repair, listen, lines}. Show `lines`.
+- **The `sound` part of a skill file** (shape and meaning in the head of `engine/skill_sound.py`): `voice` (service, writer model, the
+  beat field said, beat kind -> role or roles in turn, roles -> stock voice + acting + speed, timing `voice` = the beats move to the
+  measured words, or `beats`), `music` (tag of the resources, loudness against the voice, `duck`, fades, where it is silent),
+  `effects` (beat kind -> tag), `provides` (names the skill's own pieces use, filled from the resources by tag) and `wants` (what the
+  finder fetches for those tags), `targets` of the sound check. The runner: fetch what is missing (within the allowance) -> the
+  voice file (writer agent; the CODE checks every word once) -> the voices made and measured -> the beats re-timed -> voice, music
+  under it (ducked), effects on their beats -> render -> sound check, one repair round where the fix is a number -> listen items.

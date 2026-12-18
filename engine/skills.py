@@ -27,7 +27,7 @@ def _has(name): return _file_of(name) is not None
 def names(): return sorted(os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(SKILLS, "*.skill")) if re.fullmatch(r"[a-z0-9_]+", os.path.splitext(os.path.basename(f))[0]))
 SHAPE = {"style": dict, "needs": _list, "writer": dict, "beats": dict, "pieces": dict, "frame": dict, "jobs": _list, "checks": _list, "judge": dict, "rules": _list,
          "measured": dict, "examples": _list, "history": _list, "material": _list, "consts": dict, "timing": dict, "video": dict, "private": dict, "trial": _list,
-         "open_questions": _list, "material_missing": _list, "title": str, "about": str, "note": str, "state": str, "id": str, "name": str}
+         "open_questions": _list, "material_missing": _list, "sound": dict, "allowance": dict, "title": str, "about": str, "note": str, "state": str, "id": str, "name": str}
 def _depth(x, most=64):
     st = [(x, 1)]
     while st:
@@ -59,6 +59,14 @@ def validate(d, where="the file"):
     for j in d.get("jobs") or []:
         if j.get("who") is not None and j["who"] not in MODELS + ("code", "find"): raise SkillError(f"the job '{j.get('id')}' is done by '{j['who']}', which is not a model of the app")
     if any(x not in MODELS for x in (d.get("judge") or {}).get("by") or []): raise SkillError("a judge of this skill is not a model of the app")
+    if d.get("sound"):
+        import skill_sound
+        bad = skill_sound.check_part(d["sound"])
+        if bad: raise SkillError(f"the sound part of this skill: {bad[0]} ({where})")
+    if d.get("allowance"):
+        import resources
+        try: resources.check_allowance(d["allowance"])
+        except ValueError as e: raise SkillError(f"the allowance of this skill: {e} ({where})")
     return d
 _MEM = {}
 def _read(path):
@@ -1154,6 +1162,19 @@ def run(name, input, go=False, resume=None):  # noqa: A002
             "estimate": {"low": lo, "high": hi, "from": "measured" if "measured" in (f1, f2) else "first guess",
                          "why": "what this step really cost on this PC (the edit list may be written twice when code finds problems); finding, building and checking are done by code"}}
     if d.get("state") in ("learning", "rules"): plan["note"] = "This skill is still learning: the chat's Claude makes this video by its style and rules."
+    snd = d.get("sound") or {}
+    if snd.get("voice") or snd.get("music") or snd.get("effects"):              # the sound: the voice file, the voices (by characters), what the resources lack
+        import skill_sound, resources, credits as C
+        vw = (snd.get("voice") or {}).get("writer", "haiku"); vl, vh, _ = price("voice_writer", vw) if vw else (0.0, 0.0, "code")
+        chars = len(str(input.get("text") or "")) or 600; vd = C.voice_dollars(chars) if snd.get("voice") else 0.0
+        miss = skill_sound.needs(d, _slug(name)); fl, fh, _ = price("finder", "haiku", 3 * len(miss)) if miss else (0.0, 0.0, "")
+        plan["steps"].insert(2, {"id": "sound", "title": "The sound: " + ", ".join(x for x in ("the voice file and the voices" if snd.get("voice") else "", f"fetching {len(miss)} missing resource(s)" if miss else "", "music and effects from the resources") if x),
+                                 "low": round(vl + vd * 0.5 + fl, 4), "cost": round(2 * vh + vd + fh, 4), "voice_chars": chars if snd.get("voice") else 0})
+        plan["steps"].append({"id": "sound_check", "title": "Checking the sound by measurement and speech-to-text (nobody but you can hear it)", "low": 0, "cost": 0})
+        plan["estimate"]["low"] = round(plan["estimate"]["low"] + vl + fl, 4); plan["estimate"]["high"] = round(plan["estimate"]["high"] + 2 * vh + vd + fh, 4)
+        plan["allowance"] = resources.allowance(_slug(name))
+    import credits as C
+    plan = C.add_credits(plan)
     if not go: return {"plan": plan, "command": cmd}
     b = busy()
     if b: return {"busy": b, "plan": plan}

@@ -232,7 +232,7 @@ def cut(path, kind, dest):
         dest = os.path.splitext(dest)[0] + ".mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", path, "-t", str(LONGEST["clip"]), "-vf", "scale='min(720,iw)':-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-c:a", "aac", "-b:a", "128k", dest], check=True, timeout=600)
         return dest
-    dest = os.path.splitext(dest)[0] + ".wav"
+    dest = os.path.splitext(dest)[0] + (".ogg" if kind == "music" else ".wav")             # music is long: kept compressed (a tenth of the room)
     _, env, step = envelope(path)
     a, b = 0.0, None
     if kind == "sound" and env.max() > 0:
@@ -241,7 +241,7 @@ def cut(path, kind, dest):
         b = min(end, a + LONGEST["sound"])
     else: b = min(len(env) * step, LONGEST[kind])
     fade = 0.02 if kind == "sound" else 1.5
-    subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", path, "-af", f"afade=t=out:st={max(0, b - a - fade):.3f}:d={fade}", "-ar", "48000", "-ac", "2", dest], check=True, timeout=600)
+    subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", path, "-af", f"afade=t=out:st={max(0, b - a - fade):.3f}:d={fade}", "-ar", "48000", "-ac", "2", *(["-c:a", "libvorbis", "-q:a", "6"] if kind == "music" else []), dest], check=True, timeout=600)
     return dest
 
 def sound_words(c, f):
@@ -262,11 +262,28 @@ def fetch(line, kind, n=1, skill=None, video=None, scope="skill", tags=(), model
         try: R.allow(skill, f"{kind}: {line}", source_class="free_licence", video=video)
         except R.Over as o: res["refused"].append(o.why)
         return res
+    if kind == "clip" and option != "public":                      # clips come only from public video sites (no free-licence library of clips is searched)
+        try: R.allow(skill, f"{kind}: {line}", source_class="public", video=video)
+        except R.Over as o: res["refused"].append(o.why)
+        return res
     qs, w = queries(line, kind, model); res["dollars"] += w; cands = []; seen = set()
     for q in qs:
-        c, bad = search(q, kind, option); res["problems"] += bad
+        c, bad = search(q, kind, option); res["problems"] += [b for b in bad if b not in res["problems"]]
         for x in c:
             if x["url"] not in seen: seen.add(x["url"]); cands.append(x)
+    if not [x for x in cands if R.SOURCE_RANK.get(x["class"], 9) <= R.SOURCE_RANK.get(option, 0)]:      # nothing usable: plainer searches (the line's own words, then fewer)
+        pq = plain_query(line).split()
+        for q in dict.fromkeys([" ".join(pq), " ".join(pq[:2]), " ".join(pq[1:3]), pq[0] if pq else ""]):
+            if not q or q in qs: continue
+            c, bad = search(q, kind, option); res["problems"] += [b for b in bad if b not in res["problems"]]
+            for x in c:
+                if x["url"] not in seen: seen.add(x["url"]); cands.append(x)
+            if [x for x in cands if R.SOURCE_RANK.get(x["class"], 9) <= R.SOURCE_RANK.get(option, 0)]: break
+    allowed = [x for x in cands if R.SOURCE_RANK.get(x["class"], 9) <= R.SOURCE_RANK.get(option, 0)]
+    if cands and not allowed and skill:                                # only results the source option forbids: ask, do not fetch
+        try: R.allow(skill, f"{kind}: {line}", source_class=min((x["class"] for x in cands), key=lambda c: R.SOURCE_RANK.get(c, 9)), video=video)
+        except R.Over as o: res["refused"].append(o.why)
+    cands = allowed
     picks, w, why = pick(line, kind, cands, n + 2, model); res["dollars"] += w; res["why"] = why
     tmp_root = os.path.join(TMP, time.strftime("%H%M%S") + f"_{os.getpid()}"); os.makedirs(tmp_root, exist_ok=True)
     try:

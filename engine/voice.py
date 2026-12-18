@@ -90,6 +90,7 @@ class StandIn(Service):
     a copy of a real voice file made earlier by the real service (so the cache, ledger and timing can be tested without paying)"""
     name = "standin"
     def __init__(self, mode="limit"): self.mode = mode
+    def price(self, chars): return C.voice_dollars(chars, "google")          # priced as the real one, so the allowance is tested too
     def model(self): return "standin"
     def voices(self): return Google.VOICES and Google().voices()
     def make(self, text, voice, style):
@@ -103,6 +104,7 @@ class StandIn(Service):
 SERVICES = {"google": Google}
 def service(name="google", **k):
     if isinstance(name, Service): return name
+    if os.environ.get("VOICE_STANDIN"): return StandIn(os.environ["VOICE_STANDIN"])      # tests only: limit | offline (never a made-up sound)
     if name not in SERVICES: raise VoiceStopped("refused", f"there is no voice service '{name}' (there is: {', '.join(SERVICES)})")
     return SERVICES[name](**k)
 

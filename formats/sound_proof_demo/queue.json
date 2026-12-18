@@ -1,0 +1,72 @@
+{
+ "items": [
+  {
+   "id": "q1",
+   "kind": "question",
+   "question": "sound_proof_demo has used 0 of its 0 MB. Give it more room, or remove some of its resources?",
+   "videos": [],
+   "moments": [],
+   "why": "'music: Soulker - Calm (Cloud Rap Instrumental)' needs 2.2 MB; the skill uses 0.0 of its 0 MB.",
+   "made": "2026-12-18 23:25",
+   "choices": [
+    "yes",
+    "no"
+   ],
+   "scope_question": true,
+   "format": "sound_proof_demo",
+   "ref": null,
+   "answer": null
+  },
+  {
+   "id": "q2",
+   "kind": "question",
+   "question": "May sound_proof_demo take things from sources that are non-copyrighted only (free-licence libraries: public domain, CC0, CC BY)? Change the source option, or give the file yourself.",
+   "videos": [],
+   "moments": [],
+   "why": "'music: a calm music bed' comes from a source the skill may not use: it is non-copyrighted only (free-licence libraries: public domain, CC0, CC BY), and the skill allows only what I give.",
+   "made": "2026-12-18 23:25",
+   "choices": [
+    "yes",
+    "no"
+   ],
+   "scope_question": true,
+   "format": "sound_proof_demo",
+   "ref": null,
+   "answer": null
+  },
+  {
+   "id": "q3",
+   "kind": "question",
+   "question": "May sound_proof_demo take things from sources that are free to download (anything publicly downloadable)? Change the source option, or give the file yourself.",
+   "videos": [],
+   "moments": [],
+   "why": "'clip: reaction meme clip, shocked face' comes from a source the skill may not use: it is free to download (anything publicly downloadable), and the skill allows non-copyrighted only (free-licence libraries: public domain, CC0, CC BY).",
+   "made": "2026-12-18 23:25",
+   "choices": [
+    "yes",
+    "no"
+   ],
+   "scope_question": true,
+   "format": "sound_proof_demo",
+   "ref": null,
+   "answer": null
+  },
+  {
+   "id": "q4",
+   "kind": "question",
+   "question": "This video of sound_proof_demo would cost more than its 5.0 credits. Allow more credits per video?",
+   "videos": [],
+   "moments": [],
+   "why": "'voice: This narration is far too long for the f' costs 15 credits; this video has spent 0.0 credits of its 5.0 credits.",
+   "made": "2026-12-18 23:25",
+   "choices": [
+    "yes",
+    "no"
+   ],
+   "scope_question": true,
+   "format": "sound_proof_demo",
+   "ref": null,
+   "answer": null
+  }
+ ]
+}

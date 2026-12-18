@@ -198,7 +198,7 @@ def check(project, video, script=None, targets=None, hits=None, transcribe=True)
             offs.append(round(o - t, 3))
             if abs(o - t) > T["hit_off"]:
                 out["faults"].append({"kind": "effect", "what": f"{i} starts at {o:.2f} s, {abs(o - t) * 100:.0f} hundredths {'after' if o > t else 'before'} its beat at {t:.2f} s", "fix": "number"})
-                out["repairs"].append({"do": "move", "items": i, "by": round(t - o, 3)})
+                out["repairs"].append({"do": "move", "item": i, "by": round(t - o, 3)})
         M["effects"] = len(want); M["effect_offsets_s"] = offs; M["effects_on_beat"] = sum(1 for x in offs if abs(x) <= T["hit_off"])
         M["effects_per_minute"] = round(len(want) / max(dr.total, 1e-6) * 60, 1)
     # the final mix read back against the script
