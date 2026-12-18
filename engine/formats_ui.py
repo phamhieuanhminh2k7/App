@@ -6,6 +6,14 @@ import formats, diary
 APP = formats.APP; TOOLS = os.path.join(APP, "tools"); UI = os.path.join(APP, "cache", "formats-ui"); SPEND = os.path.join(UI, "spend.jsonl")
 PER_MINUTE, REASON = 0.27, (0.25, 0.50)                                       # the reader, measured: dollars a minute of video, and the reasoning once
 
+# ---------- plain words: what other tools wrote for themselves, said for the owner ----------
+PLAIN = [(r"\bback to v(\d+)\b", r"Went back to version \1"), (r"\bv(\d+)\b", r"version \1"), (r"\bIoU\b", "overlap"), (r"\bEDL\b|\bedl\b", "edit list"), (r"\breplay(?:ed|s)?\b(?: tests?)?", "practice run"),
+         (r"\bthe agents are\b", "the crew is"), (r"\bthe agents\b", "the crew"), (r"\bagents\b", "the crew"), (r"\bpair of\b", "two"), (r"\bpairs?\b", "two videos"), (r"\bqueue\b", "waiting list"), (r"\bworkflow\b", "way of making it"), (r"\bHaiku L\d\b", "Haiku"), (r"\bSonnet L\d\b", "Sonnet"), (r"\bOpus L\d\b", "Opus"), (r"\bL[123]\b", "")]
+def plain(t):
+    t = str(t or "")
+    for a, b in PLAIN: t = re.sub(a, b, t)
+    t = re.sub(r"\s{2,}", " ", t).strip()
+    return t[:1].upper() + t[1:]
 def now(): return time.strftime("%Y-%m-%d %H:%M")
 def names():
     f = getattr(formats, "names", None)
@@ -24,7 +32,7 @@ def runs(fmt):
 def queue(fmt, waiting=False):
     f = getattr(formats, "queue", None)
     items = f(fmt, waiting) if f else (formats.read(fmt, "queue.json") or {}).get("items", [])
-    return [i for i in items if not waiting or i.get("answer") is None]
+    return [{**i, **{k: plain(i[k]) for k in ("question", "why") if isinstance(i.get(k), str)}} for i in items if not waiting or i.get("answer") is None]
 def answer(fmt, qid, choice, note="", scope=None):
     f = getattr(formats, "answer", None)
     if f: out = f(fmt, qid, choice, note, scope) if scope else f(fmt, qid, choice, note)
@@ -44,7 +52,7 @@ def versions(fmt):
 def plain_why(t):
     t = str(t or ""); m = re.match(r"rule (r\d+): \{", t)
     if m: return f"Rule {m[1]} changed a setting (a size, place or colour)"
-    return re.sub(r"\{.*\}", "(a setting)", t)
+    return plain(re.sub(r"\{.*\}", "(a setting)", t))
 def back_to(fmt, n):
     f = formats.home(fmt, "versions", f"v{int(n)}.json")
     if not os.path.exists(f): raise ValueError(f"there is no version {n}")
@@ -63,7 +71,7 @@ def money(fmt, F, wf, R):
     est = round(sum(j.get("price") or 0 for j in wf["jobs"]), 3) if wf else None
     return {"flagship": round(sum(fl) / len(fl), 2) if fl else None, "now": round(sum(mine) / len(mine), 3) if mine else est, "measured": bool(mine)}
 def stage(F, wf, R, waiting, reading):
-    if reading: return "learning", "Learning from videos", "The reader crew is watching the videos."
+    if reading: return "learning", "Learning from videos", "The crew is watching the videos."
     if not wf: n = len(F.get("examples", [])); return "flagship", "The first ones are made with the flagship", f"{n} of 2 example videos so far." if n < 2 else "The examples are there: next the jobs are taken apart and tested."
     mine = [r for r in R if r.get("workflow") == wf.get("version")]; passed = [r for r in mine if str((r.get("judged") or {}).get("decision", "")).startswith("pass")]
     if waiting or len(passed) < 3: return "trial", "On trial", (f"{len(waiting)} thing{'s wait' if len(waiting) != 1 else ' waits'} for you. " if waiting else "") + f"{len(passed)} of the first 3 videos of version {wf.get('version')} passed the judges."
@@ -174,6 +182,41 @@ def spend_lines():
     try:
         with open(SPEND, encoding="utf-8") as h: return sum(1 for _ in h)
     except OSError: return 0
+# ---------- the hidden helper app: format work never touches the video the owner has open ----------
+def free_port():
+    import socket
+    with socket.socket() as k: k.bind(("127.0.0.1", 0)); return k.getsockname()[1]
+class Helper:
+    """a second copy of this app, hidden, on a port of its own with its own state: the tools of formats open their copies of videos in IT"""
+    def __init__(self): self.proc = None; self.dir = os.path.join(UI, "helper"); self.note = os.path.join(self.dir, "app.json")
+    def start(self, wait=60):
+        os.makedirs(self.dir, exist_ok=True)
+        for n in ("app.json", "app.log"):
+            try: os.remove(os.path.join(self.dir, n))
+            except OSError: pass
+        for n in ("claude.json", "settings.json"):                            # what the owner's app knows about Claude Code: no need to ask again
+            src = os.path.join(APP, "cache", n)
+            if os.path.isfile(src) and not os.path.isfile(os.path.join(self.dir, n)): shutil.copyfile(src, os.path.join(self.dir, n))
+        with open(self.note, "w", encoding="utf-8") as f: json.dump({"work": APP, "recent": [APP]}, f)          # its own folder: it needs one, and it must not be the owner's
+        env = {**os.environ, "APP_NOTE": self.note, "PYTHONIOENCODING": "utf-8"}
+        log = open(os.path.join(self.dir, "app.log"), "w", encoding="utf-8")
+        self.proc = subprocess.Popen([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(APP, "engine", "app.py"), "--no-open", "--port", str(free_port())], cwd=APP, env=env, stdout=log, stderr=subprocess.STDOUT, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        end = time.time() + wait
+        while time.time() < end:
+            if self.proc.poll() is not None: raise OSError("the background copy of the app did not start")
+            try:
+                d = json.load(open(self.note, encoding="utf-8"))
+                if d.get("pid") == self.proc.pid and d.get("address"):
+                    import urllib.request
+                    with urllib.request.urlopen(urllib.request.Request(d["address"] + "/videos", headers={"X-Key": d["key"]}), timeout=3) as r:
+                        if r.status == 200: return self.note
+            except (OSError, ValueError, KeyError): pass
+            time.sleep(0.5)
+        self.stop(); raise OSError("the background copy of the app took too long to start")
+    def stop(self):
+        if self.proc and self.proc.poll() is None: subprocess.run(["taskkill", "/T", "/F", "/PID", str(self.proc.pid)], capture_output=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        self.proc = None
+
 class Work:
     """one piece of long work: its steps run one after the other in the background; the chat and the Formats page see it live"""
     def __init__(self, app, fmt, kind, title, steps):
@@ -185,8 +228,9 @@ class Work:
         if self.state == "run": return f"{self.title}: step {self.step + 1} of {len(self.steps)}, {s} so far, ${self.worth:.2f}" + (f". Now: {self.last[:160]}" if self.last else "")
         return f"{self.title} {'is done' if self.state == 'done' else 'was stopped' if self.state == 'stopped' else 'did not get through'} after {s}, ${self.worth:.2f}." + (f" It said:\n" + "\n".join(self.out[-25:])[-2500:] if self.out else "")
     def go(self):
-        env = {**os.environ, "FORMAT_APP": os.path.join(APP, "cache", "app.json"), "FORMAT_SPEND": SPEND, "PYTHONIOENCODING": "utf-8"}; first = spend_lines()
+        first = spend_lines(); self.helper = Helper()
         try:
+            self.last = "getting ready"; self.tell(); env = {**os.environ, "FORMAT_APP": self.helper.start(), "FORMAT_SPEND": SPEND, "PYTHONIOENCODING": "utf-8"}; self.last = ""
             with open(self.log, "a", encoding="utf-8") as log:
                 for k, s in enumerate(self.steps):
                     if self.halt: break
@@ -198,6 +242,7 @@ class Work:
                     if self.proc.wait() != 0 and not self.halt: self.state = "failed"; break
             if self.state == "run": self.state = "stopped" if self.halt else "done"
         except OSError as e: self.state = "failed"; self.out.append(str(e))
+        finally: self.helper.stop()
         self.ended = time.time(); self.worth = spent(first); self.tell(True)
         diary.note("format", event={"build": "built", "run": "ran", "judge": "judged", "update": "updated"}.get(self.kind, self.kind), format=self.fmt, work=self.id, state=self.state, worth=self.worth, seconds=round(self.ended - self.started), steps=[" ".join(s) for s in self.steps], said="\n".join(self.out[-8:]))
         self.app.news.append(f"the format work ({self.title}) {self.state}: {self.out[-1] if self.out else ''}"[:600])

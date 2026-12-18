@@ -103,7 +103,7 @@ function many() {
   grid.setAttribute("role", "list");
   for (const c of list.formats) grid.append(cardOf(c));
   if (!list.formats.length) grid.append(make("div", "nothing", "No formats yet. Make the first one with New format."));
-  return wrap(head, make("p", "f-about", "A format is one kind of video of one channel. The first ones are made with the strongest model and your notes; then cheaper helpers learn to make it the same way."), grid);
+  return wrap(head, make("p", "f-about", "A format is one kind of video of one channel. The first ones are made with the strongest model and your notes; then the cheaper crew learns to make it the same way."), grid);
 }
 const pill = (c: Pick<Card, "stage" | "stands">) => make("span", `fpill st-${c.stage}`, c.stands);
 function cardOf(c: Card) {
@@ -126,7 +126,7 @@ function create() {
   const modes = make("div", "fchoices"), more = make("div", "fmore-box"), row = make("div", "row"), no = make("button", "", "Cancel") as HTMLButtonElement, go = make("button", "main", "Start learning") as HTMLButtonElement;
   modes.setAttribute("role", "radiogroup"); modes.setAttribute("aria-label", "How it starts"); no.type = "button"; go.type = "submit";
   let mode: Mode = "learn", files: string[] = [], said = "", ask = 0;
-  for (const [k, t, a] of [["learn", "Learn from finished videos", "Pick videos that are already made. The helpers watch them and write down how they are made."], ["make", "Start from the videos I make here", "Make a few videos with Claude first. The format learns from them."]] as [Mode, string, string][]) {
+  for (const [k, t, a] of [["learn", "Learn from finished videos", "Pick videos that are already made. The crew watches them and writes down how they are made."], ["make", "Start from the videos I make here", "Make a few videos with Claude first. The format learns from them."]] as [Mode, string, string][]) {
     const b = make("button", "shape") as HTMLButtonElement; b.type = "button"; b.setAttribute("role", "radio"); b.dataset.mode = k; b.append(make("b", "", t), make("small", "", a)); b.onclick = () => { mode = k; fill(); }; modes.append(b);
   }
   const ready = () => { go.textContent = mode === "learn" ? "Start learning" : "Create the format"; go.disabled = !name.value.trim() || (mode === "learn" && !files.length); };
@@ -159,7 +159,7 @@ function one(f: Detail) {
   const sub = make("div", "fsub"); if (f.channel) sub.append(make("span", "", f.channel)); sub.append(make("span", "", prices(f.price))); if ((f.current ?? f.version) != null) sub.append(make("span", "", `Version ${f.current ?? f.version}`));
   const box = wrap(head, make("p", "f-about", f.more), sub);
   const live = make("div", "fwork-slot stoppable"); live.dataset.format = f.name; live.hidden = true; box.append(live);
-  const run = learning.get(f.name); if (run) { const c = make("div", "flearn"); c.append(make("div", "caption", "The helpers are watching the videos"), crew.card(run)); box.append(c); }
+  const run = learning.get(f.name); if (run) { const c = make("div", "flearn"); c.append(make("div", "caption", "The crew is watching the videos"), crew.card(run)); box.append(c); }
   const tabs = make("div", "levels ftabs"), body = make("div", "fbody"), want = sessionStorage.getItem("formatsTab") || "what", cur = TABS.some(t => t[0] === want) ? want : "what";
   tabs.setAttribute("role", "tablist");
   const waiting = f.queue.filter(q => !q.answer).length;
@@ -179,7 +179,7 @@ function tabWhat(f: Detail) {
   if (f.summary) { const s = sec("In short"); s.append(make("p", "fsum", f.summary)); box.append(s); }
   if (f.style) { const s = sec("The style, in words"); s.append(md(f.style)); box.append(s); }
   if (f.reader) { const d = document.createElement("details"), s = make("summary", "", "Learnt from the channel's videos"); d.className = "fread"; d.append(s, md(f.reader)); box.append(d); }
-  if (f.sure.length) { const s = sec("Sure", "Seen again and again, so the helpers keep to it."); s.append(findings(f.sure, true)); box.append(s); }
+  if (f.sure.length) { const s = sec("Sure", "Seen again and again, so the crew keeps to it."); s.append(findings(f.sure, true)); box.append(s); }
   if (f.unsure.length) { const s = sec("To try", "Seen only a little. A try-out tells if it is worth keeping."); s.append(findings(f.unsure, false)); box.append(s); }
   if (!box.childElementCount) box.append(make("div", "nothing", "Nothing is written about this format yet. It grows with every video you keep as an example."));
   return box;
@@ -207,8 +207,8 @@ function tabWorkflow(f: Detail) {
     if (x.version === f.current) top.append(make("small", "pill ok", "in use"));
     w.append(top, make("span", "", x.why || "No reason written."), make("small", "", `${day(x.saved)}${x.price === null ? "" : ` · one video: ${usd(x.price)}`}`)); r.append(w);
     if (x.version !== f.current) r.append(btn("Go back to this one", "", async () => {
-      if (!await question(`Go back to version ${x.version}?`, `The helpers will make videos the way version ${x.version} did. Nothing is lost: the newer versions stay in the list.`, "Go back")) return;
-      if (await post("format", { do: "back", name: f.name, version: x.version })) { note(`Back to version ${x.version}.`); await news(); }
+      if (!await question(`Go back to version ${x.version}?`, `The crew will make videos the way version ${x.version} did. Nothing is lost: the newer versions stay in the list.`, "Go back")) return;
+      if (await post("format", { do: "back", name: f.name, version: x.version })) { note(`Went back to version ${x.version}.`); await news(); }
     }));
     v.append(r);
   }
@@ -233,11 +233,11 @@ function ruleLine(f: Detail, r: Rule) {
   w.append(make("span", "frule-t", r.rule)); const src = [r.source?.note ? `"${r.source.note.length > 160 ? r.source.note.slice(0, 160) + "..." : r.source.note}"` : "", r.source?.video ?? ""].filter(Boolean).join(" · "); if (src) w.append(make("small", "", `From: ${src}`));
   chips.append(make("span", "pill", r.scope === "this video" ? "This video only" : "From now on"), make("span", `pill ${r.sure === "sure" ? "ok" : "warn"}`, r.sure === "sure" ? "Sure" : "Not sure yet"), make("small", "", day(r.added))); if (!r.active) chips.append(make("span", "pill", "removed"));
   w.append(chips); c.append(w);
-  if (r.active) c.append(btn("Remove", "quiet", async () => { if (!await question("Remove this rule?", "The helpers stop following it. You can tell Claude to add it again.", "Remove")) return; if (await post("format", { do: "drop_rule", name: f.name, id: r.id })) await news(); }));
+  if (r.active) c.append(btn("Remove", "quiet", async () => { if (!await question("Remove this rule?", "The crew stops following it. You can tell Claude to add it again.", "Remove")) return; if (await post("format", { do: "drop_rule", name: f.name, id: r.id })) await news(); }));
   return c;
 }
 function tabLearned(f: Detail) {
-  const box = make("div", "ftab"), s = sec("What it learnt from you", "Every note you gave becomes a rule the helpers follow."); box.append(s);
+  const box = make("div", "ftab"), s = sec("What it learnt from you", "Every note you gave becomes a rule the crew follows."); box.append(s);
   const on = f.rules.filter(r => r.active), off = f.rules.filter(r => !r.active);
   for (const r of on) s.append(ruleLine(f, r)); if (!on.length) s.append(make("div", "nothing", "Nothing yet. Your notes on the videos end up here."));
   if (off.length) { const d = document.createElement("details"); d.className = "fread"; d.append(make("summary", "", `Removed (${off.length})`), ...off.map(r => ruleLine(f, r))); s.append(d); }
@@ -247,7 +247,7 @@ function tabLearned(f: Detail) {
 // ---------- waiting for you ----------
 function tabWaiting(f: Detail) {
   const box = make("div", "ftab"), open_ = f.queue.filter(q => !q.answer), done = f.queue.filter(q => q.answer);
-  const s = sec("Waiting for you", open_.length ? "The helpers could not decide these alone. Your answer teaches them." : ""); box.append(s);
+  const s = sec("Waiting for you", open_.length ? "The crew could not decide these alone. Your answer teaches them." : ""); box.append(s);
   if (!open_.length) s.append(make("div", "nothing", "Nothing waits for you."));
   for (const q of open_) s.append(item(f, q));
   if (done.length) { const d = document.createElement("details"); d.className = "fread"; d.append(make("summary", "", `Answered (${done.length})`)); for (const q of done) { const a = make("div", "fanswered"); a.append(make("b", "", q.question), make("small", "", `You said: ${nice(q, q.answer!.choice)}${q.answer!.note ? ` · "${q.answer!.note}"` : ""} · ${day(q.answer!.when)}`)); d.append(a); } s.append(d); }

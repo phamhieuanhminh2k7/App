@@ -63,6 +63,7 @@ class Chat:
         """folder: where this video's conversation is kept. work: the folder Claude works in. extra: more folders it may read. info: the models. before: the conversation that was open, whose model a new one takes over. settings(): what the owner chose for the whole app"""
         self.folder, self.work, self.extra, self.tell, self.address, self.key = folder, work, extra, tell, address, key; self.guard = threading.RLock(); self.proc = None; self.busy = False; self.live = ""; self.asks = {}; self.waiting = {}; self.helpers = {}; self.behind = []; self.last_error = ""; self.info = info; self.shorten = self.refused = self.halting = False; self.settings = settings or (lambda: {}); self.clock = None; self.begun = None; self.counts = {}; self.meter = {}; self.full = 0; self.resume = 0; self.refused = False
         d = self.read(); new = "model" not in d and before; self.model = before.model if new else str(d.get("model") or ""); self.effort = before.effort if new else d.get("effort") if d.get("effort") in LEVELS else ""; self.mode = d["mode"] if d.get("mode") in MODES else "default"; self.take(d["talks"])
+        self.moved = bool(before and self.session and os.path.abspath(before.folder) != os.path.abspath(folder))      # the owner opened another video that has a conversation of its own already
     def file(self): return os.path.join(self.folder, "chat.json")
     def read(self):
         """what is kept for this video. talks: one conversation for each folder Claude worked in, because Claude Code itself keeps them by folder"""
@@ -90,7 +91,7 @@ class Chat:
         """Claude opened another video: the conversation goes on there. If the owner comes back to this one, it goes its own way from here"""
         self.fork, f = True, self.fork; self.keep(); pics = os.path.join(self.folder, "marks")
         if os.path.isdir(pics) and os.path.abspath(folder) != os.path.abspath(self.folder): shutil.copytree(pics, os.path.join(folder, "marks"), dirs_exist_ok=True)
-        self.fork, self.folder = f, folder; self.talks = self.read()["talks"]; self.keep()
+        self.fork, self.folder = f, folder; self.talks = self.read()["talks"]; self.keep(); self.moved = True
     def state(self): return {"log": self.log[-self.MOST:], "busy": self.busy, **self.waits(), "live": self.live, "resume": self.resume, **self.choice()}
     def choice(self): return {"model": self.model, "effort": self.effort, "mode": self.mode, "context": self.context, "shorten": self.shorten}
     def say(self, kind, text, **more):
@@ -241,14 +242,14 @@ class Chat:
         from_ = self.session or self.notes_from                              # notes_from: the notes were made, but Claude never got them
         path = memory.place(self.work, from_) if from_ and (self.shorten or self.notes_from or self.settings().get("small", True)) and not self.behind and not (self.alive() and self.busy_before) else None
         if not path: return []
-        used, at, model = memory.state(path); now = (self.info.model(self.model or self.info.d["usual"]["model"]) or {}).get("id", ""); rested = time.time() - at > memory.RESTS
+        moved, self.moved = self.moved, False; used, at, model = memory.state(path); now = (self.info.model(self.model or self.info.d["usual"]["model"]) or {}).get("id", ""); rested = time.time() - at > memory.RESTS
         asked, self.shorten = self.shorten, False
-        if not asked and self.session and (used < memory.LONG or not (rested or (now and model and now != model))): return []
+        if not asked and self.session and (used < (memory.MOVED if moved else memory.LONG) or not (rested or moved or (now and model and now != model))): return []
         try: text = memory.notes(path, in_words)
         except Exception as e: print("notes:", repr(e), flush=True); self.session, self.notes_from = from_, None; return []      # then the whole conversation, as before
         if self.alive(): p, self.proc = self.proc, None; p.kill()
-        self.diary("light memory", tokens=used, notes=len(text) // 4, why="the owner asked" if asked else "rested" if rested else "another model", before=from_); self.notes_from, self.session, self.fork, self.context = from_, None, False, None; self.keep(); self.told()
-        self.say("note", f"To save your usage, Claude goes on from short notes of this chat (about {max(1, round(len(text) / 4000))},000 tokens instead of {used // 1000},000)" + ("." if asked else ": it had rested for more than an hour, so everything would have been read again." if rested else ": another model would have had to read everything again.")); return [{"type": "text", "text": text}]
+        self.diary("light memory", tokens=used, notes=len(text) // 4, why="the owner asked" if asked else "rested" if rested else "moved to another video" if moved else "another model", before=from_); self.notes_from, self.session, self.fork, self.context = from_, None, False, None; self.keep(); self.told()
+        self.say("note", f"To save your usage, Claude goes on from short notes of this chat (about {max(1, round(len(text) / 4000))},000 tokens instead of {used // 1000},000)" + ("." if asked else ": it had rested for more than an hour, so everything would have been read again." if rested else ": you moved on to another video, so everything would have been read again." if moved else ": another model would have had to read everything again.")); return [{"type": "text", "text": text}]
     # ---------- the limit of the plan ----------
     def wait_until(self, at, late=True):
         """goes on by itself when the limit has reset. 0: no longer. late: also if that moment has passed (else the panel offers a button)"""

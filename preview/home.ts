@@ -54,6 +54,9 @@ function go(k: string, load = true) {
 export function show() { document.body.classList.add("at-home"); document.title = "Video app"; go(view); }
 export function hide() { document.body.classList.remove("at-home"); }
 /** the videos in which something goes on right now, and what */
+/** the folder Claude works in (empty on a fresh copy: the start page asks for it) */
+let folder = "x";
+export function folderIs(f: string) { const was = folder; folder = f; if (was !== f && view === "projects" && document.querySelector("#home .projects")) drawProjects(); }
 export function atWork(L: Record<string, string>) { work = L; if (view === "projects") drawCards(); }
 
 async function refresh() {
@@ -70,6 +73,7 @@ function drawProjects() {
   const fresh = make("button", "new main"); fresh.innerHTML = `<svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>`; fresh.append(make("span", "", "New video")); fresh.onclick = () => void create();
   const top = make("div", "start"); top.append(fresh, make("p", "", "Start empty, then tell Claude what to make."));
   const grid = make("div", "grid"); grid.setAttribute("role", "list"); grid.onkeydown = arrows;
+  if (!folder) { const ask = make("div", "start"), b = make("button", "new main", "Choose a folder"); b.onclick = () => void post("pick", {}); ask.append(b, make("p", "", "Claude needs a folder to work in. It follows the rules and has the skills of that folder, so choose one of your own. You can change it later.")); page.append(ask); }
   page.append(head, top, grid); $("#home .page").replaceChildren(page); drawCards();
 }
 function drawCards() {

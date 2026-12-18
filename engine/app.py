@@ -5,7 +5,7 @@
 import os, re, sys, io, json, time, glob, uuid, base64, queue, shutil, socket, secrets, argparse, ctypes, threading, subprocess, urllib.request, urllib.error
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs, unquote
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); APP = os.path.dirname(HERE); PAGE = os.path.join(APP, "preview"); NOTE = os.path.join(APP, "cache", "app.json")
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); APP = os.path.dirname(HERE); PAGE = os.path.join(APP, "preview"); NOTE = os.environ.get("APP_NOTE") or os.path.join(APP, "cache", "app.json")      # APP_NOTE: the hidden helper copy that format work runs against has its own state
 from PIL import Image, ImageDraw, ImageOps
 from preview import Show, script
 from edit import Edit, check
@@ -39,8 +39,8 @@ class App:
         self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.crew = None; self.news = []; self.mine = []; self.awake = False; self.works = {}
         try: d = json.load(open(NOTE, encoding="utf-8"))
         except (OSError, ValueError): d = {}
-        self.work = d.get("work") or (FIRST if os.path.isdir(FIRST) else APP); self.recent = d.get("recent") or [self.work]      # the folder Claude works in, and the ones before it
-        self.info = Info(os.path.join(os.path.dirname(NOTE), "claude.json"), program, lambda: self.work if os.path.isdir(self.work) else APP, self.tell); self.info.ask()
+        self.work = d.get("work") or ""; self.recent = d.get("recent") or ([self.work] if self.work else [])      # the folder Claude works in, and the ones before it
+        self.info = Info(os.path.join(os.path.dirname(NOTE), "claude.json"), program, lambda: self.work if self.work and os.path.isdir(self.work) else APP, self.tell); self.info.ask()
     # ---------- telling the window ----------
     def tell(self, o):
         s = json.dumps(o, ensure_ascii=False)
@@ -53,6 +53,7 @@ class App:
     def recordings(self):
         """the raw recordings in the folder Claude works in, newest first: where a new video can begin"""
         out = []
+        if not self.work: return out
         for place, done in (("footage", False), ("analyzed footage/*", True)):
             for f in glob.glob(os.path.join(glob.escape(self.work), place, "*.*")):
                 if f.rsplit(".", 1)[-1].lower() in KINDS["video"]: out.append({"name": os.path.splitext(os.path.basename(f))[0], "path": f.replace("\\", "/"), "at": os.path.getmtime(f), "size": os.path.getsize(f), "analyzed": done})
@@ -73,6 +74,7 @@ class App:
         with self.change:
             path = os.path.abspath(path)
             if not os.path.exists(path): raise check.Refused(f"there is no project here: {path}")
+            if not self.work: raise check.Refused("Choose the folder Claude works in first: the start page asks for it.")
             if self.show and self.show.path == path: return
             if self.crew and self.crew.running(): self.crew.stop()           # it builds in the video that is open
             if self.show: self.show.over = True
@@ -95,7 +97,7 @@ class App:
     def pick(self, what, begin=None):
         """the window of Windows to choose a folder, or files"""
         if not self.picking.acquire(blocking=False): raise check.Refused("The window to choose is already open; it may be behind this one.")
-        try: r = subprocess.run([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(HERE, "pick.py"), what, begin or self.work], capture_output=True, text=True, encoding="utf-8")
+        try: r = subprocess.run([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(HERE, "pick.py"), what, begin or self.work or os.path.expanduser("~")], capture_output=True, text=True, encoding="utf-8")
         finally: self.picking.release()
         if r.returncode: print("pick:", r.stderr, flush=True); raise check.Refused("The window to choose could not be opened.")
         return [x for x in r.stdout.splitlines() if x.strip()]
@@ -132,6 +134,7 @@ class App:
         f = self.files.pop(i, None)
         if f and f["copied"] and os.path.exists(f["path"]): os.remove(f["path"])
     def new(self, title, keep_chat=False, shape="short", fmt=None):
+        if not self.work: raise check.Refused("Choose the folder Claude works in first: the start page asks for it.")
         title = " ".join(str(title).split())[:80] or "New video"; base = re.sub(r"[^a-z0-9]+", "_", title.lower()).strip("_")[:40] or "video"; name, n = base, 2
         while os.path.exists(os.path.join(APP, "projects", name)): name = f"{base}_{n}"; n += 1
         path = os.path.join(APP, "projects", name, "project.json"); ok, a = Edit(path).run([{"do": "new", "title": title, **SHAPES.get(shape, SHORT)}], "you")
@@ -678,7 +681,7 @@ def main():
     else: raise SystemExit("no free port was found")
     app = Answer.app = App(port); app.stays = g.no_open; diary.note("app starts", address=app.address)
     app.remember()
-    if g.project and os.path.exists(g.project): app.open(g.project)
+    if g.project and os.path.exists(g.project) and app.work: app.open(g.project)
     threading.Thread(target=app.rest, daemon=True).start(); url = f"{app.address}/?key={app.key}"; print(f"the app is at {url if g.no_open else app.address}", flush=True)
     if not g.no_open: window(url)
     try: server.serve_forever()

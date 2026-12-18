@@ -3,6 +3,7 @@
 # with these notes instead: what the owner and Claude said, every step in one line, and the last steps in full.
 # Made from the file Claude Code itself keeps. No model is asked for it.
 import os, re, json, datetime
+MOVED = 60_000                                                              # a conversation that moves on to another video: notes are worth it from here
 RESTS, LONG = 3480, 120_000                                                 # seconds a conversation stays ready (an hour, less a little), and from how many tokens on notes are worth it
 
 def place(work, session):
