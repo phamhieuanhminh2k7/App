@@ -478,6 +478,8 @@ def path(name, d=None):
     counts = {"examples": [ex, 2], "trial": [passed, TRIAL], "style": bool((d.get("style") or {}).get("findings")), "videos_made": len((d.get("measured") or {}).get("runs") or [])}
     if st in ("rules", "learning") and not counts["style"] and ex == 0:
         return {"stage": "learn", "counts": counts, "next": {"words": "Give two or more finished videos of this kind to learn the style, or make the first video in the chat.", "function": "skills.create(name, about, videos=[...])"}}
+    if st == "learning" and ex >= 1 and d.get("adopted"):
+        return {"stage": "build", "counts": counts, "next": {"words": f"Build it from its {ex} examples, so it runs from the file alone (its old workflow still makes it meanwhile).", "function": "skills.create(name, about, examples=[the examples' video folders], go=False)"}}
     if st in ("rules", "learning") or ex < 1:
         return {"stage": "first videos", "counts": counts, "next": {"words": f"Make a video of this kind in the chat with this skill (a fresh chat each), then give it here ({ex} of 2 made).", "function": "skills.create(name, about, examples=[video folders], go=False)"}}
     pairs = [q for q in formats.queue(name, waiting=True) if q.get("kind") == "compare"]
@@ -1062,6 +1064,15 @@ def stop(name, run=None):
     if st.get("state") == "working": formats.write(name, "create/stop.json", {"when": now()})
     else: st["state"] = "stopped"; formats.write(name, "create.json", st)
     return {"stopped": True}
+def go_on(name):
+    """a creation that stopped, failed, waits for the limit or went over its estimate is made ready to go on (finished steps are kept) -> create.json"""
+    st = status(name)
+    if st and st.get("steps") and st.get("state") in ("failed", "stopped", "limit", "over"):
+        if st["state"] == "over": st["cap"] = round(float(st.get("cost") or 0) + float((st.get("estimate") or {}).get("high") or 0), 2)     # the owner said go on: one more estimate's worth
+        for x in st["steps"]:
+            if x.get("state") in ("failed", "limit"): x["state"] = "waiting"
+        st["state"] = "waiting"; st.pop("asks", None); st.pop("until", None); st.pop("until_at", None); formats.write(name, "create.json", st)
+    return st
 def kind_of(videos, examples, words):
     return "full" if examples else "learning" if videos else "rules" if words else None
 def flagship_price(examples=()):
@@ -1105,12 +1116,7 @@ def create(name, about, videos=(), examples=(), words="", go=False, title=None):
     if _has(name) and (status(name) or {}).get("state") in ("done", None) and not go: raise SkillError(f"there is a skill '{name}' already: choose another name")
     os.makedirs(formats.home(name), exist_ok=True); args = {"name": name, "about": about, "videos": videos, "examples": examples, "words": words, "title": title}
     formats.write(name, "create/args.json", args); cmd = [sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(TOOLS, "skill_create.py"), name, "--go"]
-    st = status(name)
-    if st and st.get("steps") and st.get("state") in ("failed", "stopped", "limit", "over") and go:
-        if st["state"] == "over": st["cap"] = round(float(st.get("cost") or 0) + float((st.get("estimate") or {}).get("high") or 0), 2)     # the owner said go on: one more estimate's worth
-        for x in st["steps"]:
-            if x.get("state") in ("failed", "limit"): x["state"] = "waiting"
-        st["state"] = "waiting"; st.pop("asks", None); formats.write(name, "create.json", st)
+    st = go_on(name) if go else status(name)
     if not st or not st.get("steps"):
         e = estimate(videos, examples, words); st = {"name": name, "state": "waiting", "steps": e["steps"], "estimate": e["estimate"], "file": None, "cost": 0.0, "kind": e["kind"], "started": None, "updated": now()}
         formats.write(name, "create.json", st)

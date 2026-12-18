@@ -42,3 +42,8 @@ in the slot the find rule gives; never a region name taken from an example). The
 
 Checks: `{"id": "length", "what": "25 to 45 seconds", "rule": "25 <= total <= 45"}` (names: total, beats, kinds, edl) or per beat `{"per": "beat", "kinds": ["card"],
 "rule": "0.8 <= d <= 2.6", "what": "a card lasts 0.8-2.6 s"}` (names: the beat's slots, d, t, k, last). A failed check goes back to the writer once.
+
+Bounds (a skill file is data from anywhere): an expression has at most 2000 letters and one `for` per list; powers, repeats and `range`
+are bounded (values at most 100 000 long); one video's expansion at most 200 000 steps and 5000 calls. Every expanded call passes the gate:
+only `bring_in style mark end add show remove cut trim pause move set replace find` (never `new`, `take_over`, `undo`, `redo`); `bring_in`
+only of a file given for this video (its inputs and the material given); no other value may name a file or folder (`C:/...`, `\\server`, `..`).

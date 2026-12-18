@@ -4,8 +4,11 @@ A SKILL is everything the app knows about one kind of video ("POV meme Shorts in
 its style, what a new video needs from the owner, who does each job, the fixed look as reusable pieces, the rules
 learnt, the measured prices. It is ONE file, `skills/<Name>.skill` (JSON text, UTF-8), that the owner chooses when he
 edits a video. It holds no Python and no videos (examples are named by path with a small fingerprint; a skill still
-works when they are gone). The working store of the machinery stays `formats/<name>/` (see `formats/README.md`):
-every change re-saves the file; opening a file from anywhere loads it into the working store.
+works when they are gone). **The file is the only truth.** `formats/<name>/` is a cache (runs, the creation's state, copies of the
+examples, judge notes) that may be deleted at any time: what a rebuild needs comes back from the file and the examples' own folders.
+Every write is whole or nothing (written beside, then put in place) and holds the skill's lock (`skills/.locks/`), so two writers never
+interleave or lose each other's change. Paths and the examples' own inputs sit in ONE part of the file, `private` (see below).
+Exception: the three older formats adopted by `skills.adopt` keep their own data in `formats/<name>/` (their Python workflow): never delete those.
 
 Code: `engine/skills.py` (import it as `skills`). Command lines: `tools/skill_create.py`, `tools/skill_run.py`.
 
@@ -68,13 +71,17 @@ A template is a list of the app's edit calls (the same calls the tool `edit` tak
 | Function | Returns / does |
 |---|---|
 | `skills.list()` | `[{name, title, file, state, version, price: {flagship, now}, waiting, saved, note}]` every skill of the working store |
-| `skills.open(path)` | loads a `.skill` file into the working store -> `{name, file, did: "loaded"\|"updated"\|"renamed", was?}` (a different file whose name is taken loads as `<name>_2`, `did: "renamed"`) |
-| `skills.save(name, path=None)` | writes the file (default: the file it came from, else `skills/<name>.skill`) -> the path |
+| `skills.open(path)` | a `.skill` file from anywhere -> `{name, file, did: "loaded"\|"updated"\|"renamed"\|"kept", was?}`. The original is never written: the app works on its copy `skills/<name>.skill` (`from` = the original). Same id: `updated` when the file is newer, else `kept`; a different file whose name is taken loads as `<name>_2`, `did: "renamed"`. Paths in a file made on another PC are shown but never used until given again here |
+| `skills.save(name, path=None, share=False)` | -> the path. Without arguments: the skill's own file `skills/<name>.skill` (always up to date). `path`: a copy there. `share=True`: the copy leaves out the part `private` (default `skills/<name>_share.skill`) |
+| `skills.change(name, fn, why=None)` | the safe way to change a skill: under its lock, read the file again, `fn(skill)` changes it, write -> the skill |
+| `skills.adopt(name)` | an older format (`formats/<name>/`, no file) -> `skills/<name>.skill` by code: what it is, style, rules, who does each job, examples -> `{name, file, did: "adopted"\|"exists", carried, not_carried}`. Its folder is not touched |
+| `skills.go_on(name)` | a creation that stopped, failed, waits for the limit or went over its estimate is made ready to go on (also done by `create(..., go=True)`) |
+| `skills.runs(name)` / `skills.busy()` | every run (run.json), newest first / the video being made now or None |
 | `skills.show(name)` | the whole skill as in the file (a dict) |
 | `skills.brief(name)` | under 120 words for the chat's context: what it is, what it needs, how it is made, the rules that hold |
 | `skills.create(name, about, videos=[], examples=[], words="", go=False)` | `go=False`: nothing is paid -> `{name, plan: {steps: [{id, title, cost}], estimate: {low, high, why}}, command: [...]}`; `go=True`: starts the creator in the background -> `{job: name, pid, command}` |
-| `skills.status(name)` | the content of `formats/<name>/create.json` (below) or `None` |
-| `skills.stop(name)` | asks a running creation to stop after its current step -> `{stopped: true\|false}` |
+| `skills.status(name)` | the content of `formats/<name>/create.json` (below) or `None`; a creator that was killed shows as `stopped` |
+| `skills.stop(name, run=None)` | asks a running creation (or the run `run`) to stop after its current step -> `{stopped: true\|false}` |
 | `skills.use(video_folder, path_or_None)` | the skill a video is made with (`None` = none) -> `{name, file}` or `None`; written to `belongs.json` in the video's folder (`{format: name, skill: file}`) |
 | `skills.of(video_folder)` | `{name, file}` of the video's skill or `None` (reads `belongs.json`, also the old ones that name only a format) |
 | `skills.run(name, input, go=False)` | `input = {files: [paths], text: "what happens", title: "..."}`; `go=False` -> `{plan: {steps, estimate}, command}`; `go=True` -> `{job, pid, command}`; the run lands in `formats/<name>/runs/<id>/run.json` |
@@ -95,13 +102,25 @@ where it stopped (finished steps are kept). Every change prints ONE JSON line: t
 
 ### `formats/<name>/create.json`
 ```json
-{"name": "pov_meme", "state": "waiting|working|done|failed|stopped",
+{"name": "pov_meme", "state": "waiting|working|done|failed|stopped|limit|over",
  "steps": [{"id": "gather", "title": "Reading the examples and the style", "state": "waiting|working|done|failed|skipped", "cost": 0.0, "note": "plain words"}],
  "estimate": {"low": 0.4, "high": 1.6, "why": "plain words"},
  "file": "D:/Claude/App/skills/pov_meme.skill",   // or null until saved
  "cost": 0.0, "started": "...", "updated": "..."}
 ```
-`waiting` = the plan is shown and waits for `go`. The steps: `gather`, `take_apart`, `test`, `who`, `save`.
+`waiting` = the plan is shown and waits for `go`. The steps: `gather`, `take_apart`, `test`, `who`, `save`. Also `pid` (the creator),
+`until`/`until_at` (state `limit`), `asks` and `cap` (state `over`), `estimate.from` and, when done, `estimate.real`.
+
+### The private part, signing, the cost table
+- `private`: `{"note", "examples": [{name, path, seconds, items, hash, sig, beats, media, input, flagship_cost}], "material": {id: {path, sig}}}`.
+  The top-level `examples` keep `{name, seconds, items, hash}` (no path); `show()` adds `path` and `trusted` back, and material items their `path`.
+  Each path is signed with this PC's key (`skills/.machine`, never shared): a path whose signature fails (a file from elsewhere, or edited) is not used.
+- At every save, words that came from the examples' own input (players' names and tags, chat lines, paths) are replaced in the skill's WORDS
+  (instructions, samples, rules, notes, history) by made-up names and generic words; templates are never changed (the examples must rebuild),
+  what is found there is reported in `privacy.left` (where, never the word).
+- `skills/costs.json`: the real cost of every paid step per model (the last 20), updated by every call; every estimate comes from it
+  (`skills.price(step, model)`). A job stops before a paid call once it has cost 1.5 x the upper end of its estimate.
+- Files are at most 8 MB; their shape is checked when read (`skills.validate`); a skill's calls pass `skills.gate` (see LANGUAGE.md).
 
 ## Added: the path, inputs, material, proof per job, the trial, the money (see `SKILLS DESIGN.md`)
 Fields of the file (also in `show(name)`; `list()` adds `stage`, `next`, `counts`, `missing`):
