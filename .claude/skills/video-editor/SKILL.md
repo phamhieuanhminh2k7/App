@@ -45,6 +45,11 @@ Never read or write `project.json` or `measured.json` (they are large): `show` a
 - "Refused ... locked": the owner decided that once. Tell them the old decision. If they still want it, add `owner_said` with their words to the call.
 - Change only what was asked. If you notice something else, say it in one sentence.
 
+## Several small changes at once
+Three or more clear notes in one message ("bigger", "half a second longer", "quieter", each at its moment): give them to the crew, which costs the owner almost nothing:
+`crew(flow: "apply_notes", notes: [{at: 14.5, text: "the role screen bigger", about: "role_cut"}, {text: "the music a little quieter"}])`. Then end your turn; the owner sees what
+was done. Do them yourself when a note needs judgement, a new idea, or a question back.
+
 ## A new video from a recording
 The owner's steps, always in this order. Stop after each step marked **STOP** and wait for their answer.
 

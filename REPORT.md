@@ -228,6 +228,9 @@ The owner asked for subagents that are mostly Haiku or Sonnet, with checkers, re
   (one Haiku checker for each part, sends mistakes back to its builder once) -> Sounds (Haiku) and Measure (code) -> Final review (Opus: sees every shot, sends mistakes back at most
   twice, writes the feedback). A builder that cannot do its part is replaced once by the next stronger model.
 - **Write the script** (`write_script`): Read the game (code) -> Write (Opus) -> Hook (Haiku) -> Facts (Sonnet) -> Final review (Opus) -> shows it and stops. The owner approves every script.
+- **Do my notes** (`apply_notes`): small, clear changes on a finished video. Sort the notes (code: each note goes to the part of the video it speaks about) -> Fixer (Haiku, one for
+  each part that has notes; picture and sound) -> Note checker (Haiku: was each note really done; sends back once). In the chat box the send button has a choice: Claude, or the crew.
+  Three notes, one about sound: 30 seconds, $0.014. Two small changes in the main chat with Fable: $0.64 in a new chat, $3.9 in a very long one.
 - **In the app:** the page Crew (the flow as a graph, each agent's model, instructions and last cost, all changeable), a live card in the chat and a big live view (who works, who waits,
   what was found, what it costs, Stop, Do it again). Claude starts a crew with its tool `crew`; a mentioned agent (@Checker) gets one job. The skill `crew-builder` makes new agents and
   flows from the chat; `python tools/crew_check.py` checks them and draws them.
@@ -242,11 +245,16 @@ Measured on "If I'm Wrong, Eject Me" (164 s, 42 lines), always the same script, 
 | Opus 5.5 alone, in a new chat | $3.56 | 17 min | 92 |
 | Crew, Sonnet builders | $1.44 (other runs: $1.60 to $2.99 before an engine fault was found) | 4 min | 85 |
 | Crew, Haiku builders | $0.49 | 8 min | 95 |
+| Crew, Haiku builders, and the director makes the plan too | $0.84 | 9 min | 88 |
 | Script crew (not the video): writer, hook, facts, review | $0.75 | 2.5 min | - |
+| Do my notes: 3 small changes, checked | $0.014 | 30 s | - |
 
 - Nine Haiku checkers together cost about 1 cent; the Opus final reviewer about 22 cents. Most of the rest is the builders.
 - The crew found a fault of the engine: removing the first shot set the next one to second 0 at once, also when new shots for the beginning came in the same call. So the builder
   of the opening could never finish when another part was done first. Mended in `engine/changes.py` and `engine/edit.py`.
 - Judged on 40 moments side by side: both crew videos tell the story with the right chat lines, cards and banners. They have fewer made-up scenes than Fable's, and some frames sit
   less well. Whether they are good enough is the owner's call: both were made into files (`cache/crew videos/`).
+- Two reviews of the crew's code (10 faults, mended) and three rounds of an agent using it like the owner (about 40 things, the wrong ones mended): a lone checker's card said "no
+  problems" while it had found some; Claude wrote agent files by hand into the wrong folder (now the app's tool writes and checks them); a stopped crew could have gone on changing
+  a video; a stopped run can now go on and builds only what is missing.
 - Not tested: a recording the crew has never seen; the analysis of a recording as a crew (that is still the skill `game-timeline`).

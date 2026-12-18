@@ -9,7 +9,7 @@ type Question = { question: string; header?: string; multiSelect?: boolean; opti
 type Given = { id: string; name: string; kind: string; size: number; thumb: string; path?: string };
 type Step = { text: string; says?: boolean; bad?: boolean };
 type Helper = { name: string; kind: string; model: string; state: "run" | "done" | "failed" | "stopped"; now: string; started: number; ended: number | null; tokens: number; uses: number; told: string; steps: Step[]; more?: number; report: string };
-type Entry = { id: string; kind: "crew" | "you" | "claude" | "tool" | "ask" | "error" | "note"; text: string; running?: boolean; result?: string; failed?: string; steps?: number; ask?: string; detail?: string; always?: boolean; by?: string; helper?: Helper; run?: string; done?: string; cost?: { from: number; to: number; new: number; read: number; out: number }; marks?: { file: string; title: string; note?: string }[]; files?: Given[]; said?: string; mentions?: Mention[]; questions?: Question[] };
+type Entry = { id: string; kind: "crew" | "you" | "claude" | "tool" | "ask" | "error" | "note"; text: string; running?: boolean; result?: string; failed?: string; steps?: number; ask?: string; detail?: string; always?: boolean; by?: string; helper?: Helper; run?: string; done?: string; cost?: { from: number; to: number; new: number; read: number; out: number }; marks?: { file: string; title: string; note?: string }[]; files?: Given[]; said?: string; mentions?: Mention[]; questions?: Question[]; to?: string };
 type Full = { used: number; max: number; parts: { name: string; tokens: number; free: boolean }[] };
 export type Chosen = { model: string; effort: string; mode: string; context: Full | null; shorten?: boolean };
 export type All = Chosen & { log: Entry[]; busy: boolean; live: string; others: number; behind: number; resume: number };
@@ -107,6 +107,7 @@ function show(e: Entry) {
     const text = box.dataset.text = e.text + (e.steps ? ` (${e.steps} steps)` : ""), more = e.failed === "not done" ? "Not done." : e.failed ? "That did not work; Claude sees why." : e.result ?? "";
     box.dataset.state = e.running ? "run" : e.failed ? "bad" : "ok"; box.append(make("span", e.running ? "dot run" : e.failed ? "dot bad" : "dot"), make("span", "", text)); if (more) box.append(make("div", "result", more)); if (e.failed) box.title = e.failed;
   } else {
+    if (e.to === "crew") { box.classList.add("to-crew"); box.append(make("small", "to", "to the crew")); }
     for (const m of e.marks ?? []) { const d = make("div", "shown"); if (m.file) { const im = make("img") as HTMLImageElement; im.src = `/mark/${m.file}`; im.alt = ""; im.onload = () => { if (low) toEnd(); }; d.append(im); } d.append(make("small", "", m.title)); if (m.note) d.append(make("div", "", m.note)); box.append(d); }
     if (e.files?.length && !e.mentions) { const d = make("div", "given"); for (const f of e.files) d.append(chip(f)); box.append(d); } if (e.mentions && e.said !== undefined) composer.said(box, e.said, e.mentions); else if (e.text) box.append(e.text);
     for (const f of e.files ?? []) given.set(f.path ?? f.name, f);
@@ -140,7 +141,7 @@ function state() { const w = atWork(); if (w && !since) since = Date.now(); if (
 function doing() { if (busy) return stopping ? "Stopping" : "Claude is working"; const n = behind - others, L = [n > 0 ? `${n} ${n === 1 ? "subagent" : "subagents"}` : "", others > 0 ? `${others} ${others === 1 ? "step" : "steps"} in the background` : ""].filter(Boolean); return `Claude waits for ${L.join(" and ")}`; }
 function tick() { for (const x of document.querySelectorAll<HTMLElement>("[data-clock]")) { const h = helpers.get(x.dataset.clock!)?.helper; if (h) x.textContent = lasted(h); } if (!atWork()) return; const s = Math.floor((Date.now() - since) / 1000); el("working").querySelector("span")!.textContent = `${doing()}${s < 3 ? "" : s < 60 ? `, ${s} s` : `, ${Math.floor(s / 60)} min ${s % 60} s`}`; }
 export function live(text: string) { const l = el("live"), low = lowNow(); write(l, text); l.hidden = !text; if (low) toEnd(); }
-export function entry(e: Entry) { if (e.kind === "claude") live(""); el("hello").hidden = true; show(e); }
+export function entry(e: Entry) { if (e.kind === "claude") live(""); if (e.kind === "crew") lastLog = [...lastLog, e]; el("hello").hidden = true; show(e); }
 export function all(s: All) {
   const log = el("log"), keep = log.scrollTop, low = !shown.size || lowNow(); el("lines").replaceChildren(); shown.clear(); helpers.clear(); given.clear(); others = s.others; behind = s.behind; for (const e of s.log) show(e); count();
   el("hello").hidden = s.log.length > 0; live(s.live); setBusy(s.busy); waitsFor(s.resume); took(s); log.scrollTop = low ? log.scrollHeight : keep; lastLog = s.log; void crewHere();
@@ -154,7 +155,7 @@ export async function crewHere() {
   box.append(make("div", "caption", "The crew on this video"));
   for (const p of mine.slice(-3)) {
     let c = runs.get(p.id); if (!c) { const a = await post("crew", { do: "run", id: p.id }).catch(() => null), r = a?.run ?? crew.runOf(p.id); if (n !== crewAsk) return; if (r) { c = crew.card(r); runs.set(p.id, c); } }
-    if (c) box.append(c);
+    if (c && !c.closest(".line.crew") && !lastLog.some(e => e.kind === "crew" && e.run === p.id)) box.append(c);      // its line came meanwhile: the card stays there
   }
   if (n !== crewAsk) return; if (mine.length > 3) box.append(make("small", "crew-earlier", `and ${mine.length - 3} earlier ${mine.length - 3 === 1 ? "one" : "ones"} on the Crew page`));
   const low = lowNow(); el("lines").querySelector(":scope > .crew-here")?.remove(); if (box.querySelector(".ccard")) el("lines").prepend(box); if (low) toEnd();
@@ -242,7 +243,54 @@ async function add(L: File[]) {
     coming--; waiting();
   }
 }
-function buttons() { const has = !composer.empty(); el("stop").hidden = !busy; el("send").hidden = busy && !has; el<HTMLButtonElement>("send").disabled = !has || coming > 0; }
+function buttons() { const has = !composer.empty(); el("stop").hidden = !busy; el("sendbox").hidden = busy && !has; el<HTMLButtonElement>("send").disabled = !has || coming > 0; aimed(has); }
+
+// ---------- who gets the message: Claude, or the crew ----------
+const PIN = "sendToCrew", pinned = () => localStorage.getItem(PIN) === "1";
+let to: "claude" | "crew" = pinned() ? "crew" : "claude", said: "" | "block" | "refused" | "tip" = "", tipped = sessionStorage.getItem("crewTip") === "1", crewCost = "";
+const PLACE = { claude: "Write to Claude... Type @ to point at a thing, a moment, a sound or a subagent", crew: "Notes for the crew, one line for each change. Press N at a moment" };
+function aim(t: typeof to) { to = t; if (said !== "tip") under(""); buttons(); }
+/** the small line under the box: what must go before the crew can take it, what the app refused, or the one tip */
+function under(text: string, kind: typeof said = "", ...does: [string, () => void, string?][]) {
+  const t = el("toward"); said = text ? kind : ""; t.hidden = !text; t.className = kind === "tip" ? "tip" : kind ? "warn" : ""; t.replaceChildren(); if (!text) return; t.append(make("span", "", text));
+  for (const [w, f, label] of does) { const b = make("button", w === "×" ? "quiet x" : "", w); if (label) { b.setAttribute("aria-label", label); b.title = label; } b.onclick = f; t.append(b); }
+}
+const listed = (L: string[]) => L.length < 2 ? L.join("") : `${L.slice(0, -1).join(", ")} and ${L.at(-1)}`;
+function aimed(has: boolean) {
+  const crewNow = to === "crew", s = el("send"), say = el("say");
+  el("sendbox").classList.toggle("crew", crewNow); el("composer").classList.toggle("crew", crewNow); s.querySelector("b")!.textContent = crewNow ? "Crew" : "Claude";
+  s.setAttribute("aria-label", crewNow ? "Send to the crew" : "Send to Claude"); s.title = crewNow ? "Send to the crew (Enter). Shift+Enter: a new line" : "Send to Claude (Enter). Ctrl+Enter: to the crew. Shift+Enter: a new line";
+  say.dataset.placeholder = PLACE[to]; say.setAttribute("aria-label", crewNow ? "Notes for the crew, one line for each change. Type @ to mention something" : "Message to Claude. Type @ to mention something");
+  if (said === "block") { const b = composer.notes().blocked; if (!b.length) under(""); else under(`The crew cannot take ${listed(b)}: remove ${b.length === 1 && !b[0].endsWith("s") ? "it" : "them"} from the box, or send it to Claude.`, "block"); }
+  if (said === "tip" && (!has || crewNow)) under("");
+  if (!said && !tipped && has && !crewNow && composer.notes().moments >= 3) {
+    tipped = true; sessionStorage.setItem("crewTip", "1");
+    under("Tip: notes like these can go to the crew for almost nothing", "tip", ["Send to the crew instead", () => void toCrew()], ["×", () => { under(""); composer.focus(); }, "Hide this tip"]);
+  }
+}
+/** what a run of the notes crew cost before, for the menu */
+async function costOfCrew() {
+  try { const d = await (await fetch("/crew")).json(), f = (d?.flows ?? []).find((x: any) => x.id === "apply_notes"), $ = (w: number) => w < 0.01 ? "under 1 cent" : `$${w.toFixed(2)}`;
+    crewCost = f?.range && f.range[1] > f.range[0] * 1.15 ? ` A run cost ${$(f.range[0])} to ${$(f.range[1])} so far.` : f?.likely ? ` Last time ${$(f.likely)}.` : ""; } catch { /* keeps what it had */ }
+}
+let sendMenu: (() => void) | null = null;
+function whoMenu() {
+  sendMenu = menu(el("sendto"), 320, box => box.append(make("div", "caption", "Who gets your message"),
+    choice({ label: "Claude", about: "Thinks with you, can do anything. Costs most.", on: to === "claude", run: () => { localStorage.removeItem(PIN); aim("claude"); composer.focus(); } }),
+    choice({ label: "The crew", about: `Does small, clear changes fast, checked by a second agent. Costs almost nothing.${crewCost} Not for questions or new ideas.`, on: to === "crew", run: () => { aim("crew"); composer.focus(); } }),
+    make("hr"), choice({ label: "Keep sending to the crew", about: pinned() ? "On: the crew stays chosen" : "Off: after each message to the crew, Claude is chosen again", on: pinned(), run: () => { if (pinned()) localStorage.removeItem(PIN); else { localStorage.setItem(PIN, "1"); aim("crew"); } sendMenu?.(); } }, true),
+    make("p", "", "Ctrl+Enter always sends to the crew. Every line of your message is one note.")));
+  if (sendMenu) void costOfCrew().then(() => sendMenu?.());
+}
+/** the box, line by line, to the crew. Nothing is lost: when the app refuses, the box comes back with its reason */
+async function toCrew() {
+  if (coming || composer.empty()) return; const n = composer.notes();
+  if (n.blocked.length) { said = "block"; aimed(true); return; } if (!n.notes.length) return;
+  const html = composer.snapshot(); composer.clear(); under(""); let r: Response | null = null;
+  try { r = await fetch("/crew", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ do: "start", flow: "apply_notes", notes: n.notes, said: n.said }) }); } catch { /* said below */ }
+  if (!r?.ok) { const why = r ? (await r.text()).trim() : "The app's engine did not answer. Is it still running?"; composer.restore(html); under(why || "The crew could not start.", "refused", ["×", () => under(""), "Hide this"]); return; }
+  const a = await r.json().catch(() => null); if (a?.run) crew.live(a.run); if (!pinned()) aim("claude"); toEnd();
+}
 /** the subagents of the crew, the recordings and the files of this chat, for the @ list */
 let agentList: { at: number; list: Group["list"] } = { at: 0, list: [] }, recs: typeof agentList = { at: 0, list: [] };
 async function fetched(url: string, old: typeof agentList, f: (x: any) => Group["list"]) { if (Date.now() - old.at < 30000) return old; try { const r = await fetch(url); return { at: Date.now(), list: r.ok ? f(await r.json()) : [] }; } catch { return { at: Date.now(), list: [] }; } }
@@ -258,11 +306,12 @@ export function put(t: string) { composer.put(t); }
 export function start(p: Post, about: () => string, picks: () => Group[], note: (s: string) => void) {
   post = p; context = about; tellOwner = note; const log = el("log");
   const send = async () => {
-    if (coming || composer.empty()) return; const { text, mentions } = composer.read(), html = composer.snapshot(); composer.clear();
+    if (to === "crew") { await toCrew(); return; }
+    if (coming || composer.empty()) return; const { text, mentions } = composer.read(), html = composer.snapshot(); composer.clear(); if (said === "refused") under("");
     if (!await post("say", { text, context: context(), mentions, files: mentions.filter(m => m.kind === "file" && m.up).map(m => m.id) })) composer.restore(html);      // nothing written is ever lost
   };
-  composer.start({ changed: buttons, send: () => void send(), sources: [picks, fromApp], leave: () => {} });
-  el("send").onclick = () => void send(); el("stop").onclick = () => { stopping = true; tick(); void post("stop", {}); };
+  composer.start({ changed: buttons, send: () => void send(), crew: () => void toCrew(), sources: [picks, fromApp], leave: () => {} });
+  el("send").onclick = () => void send(); el("sendto").onclick = whoMenu; el("stop").onclick = () => { stopping = true; tick(); void post("stop", {}); };
   el("team").onclick = toTeam; el("composer").onclick = e => { if (e.target === el("composer")) composer.focus(); };
   el("fresh").onclick = async () => { if (shown.size) { if (atWork() && !await question("Start a new chat?", "Claude is still working: a new chat stops it, and its subagents. The video stays as it is.", "New chat")) return; await post("fresh", {}); } composer.focus(); };
   el("older").onclick = async () => { const L: { id: string; first: string; at: number; lines: number }[] = await (await fetch("/chats")).json(); menu(el("older"), 330, b => b.append(make("div", "caption", "Earlier chats about this video"), ...(L.length ? L.map(c => choice({ label: c.first, about: new Date(c.at * 1000).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), run: () => void post("chat_back", { id: c.id }) })) : [make("p", "", "None yet. A chat you leave with \"New chat\" is kept here.")]))); };

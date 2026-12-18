@@ -109,7 +109,9 @@ const cut = (t: string, n: number) => { t = t.replace(/\s+/g, " ").trim(); retur
 /** one name everywhere: where a step has an agent, the agent's title; the step's own title only as a small line when it says more */
 const near = (a: string, b: string) => b.toLowerCase().includes(a.toLowerCase().slice(0, 4));
 function stepName(s: Step) { const ag = s.code ? undefined : agentOf(s.agent); if (!ag) return { main: s.title, sub: "" }; return { main: ag.title, sub: s.each ? "for each part" : near(s.title, ag.title) ? "" : s.title }; }
-function jobName(j: Job) { const ag = agentOf(j.agent); if (!ag) return { main: j.title, sub: j.task ? cut(j.task, 90) : "" }; const i = j.title.indexOf(": "); return { main: ag.title, sub: j.task ? cut(j.task, 90) : i > 0 ? j.title.slice(i + 2) : near(j.title, ag.title) ? "" : j.title }; }
+function jobName(j: Job) { const ag = agentOf(j.agent); if (ag && NOTES.includes(ag.id)) return { main: j.title, sub: "" }; if (!ag) return { main: j.title, sub: j.task ? cut(j.task, 90) : "" }; const i = j.title.indexOf(": "); return { main: ag.title, sub: j.task ? cut(j.task, 90) : i > 0 ? j.title.slice(i + 2) : near(j.title, ag.title) ? "" : j.title }; }
+/** the agents of the owner's notes: their jobs are called by what they do and where ("Change: 0 to 30 s") */
+const NOTES = ["note_fixer", "note_checker"];
 const both = (n: { main: string; sub: string }) => n.sub ? `${n.main} (${n.sub})` : n.main;
 /** an agent that checks: it can send work back somewhere, or is called so */
 const checks = (id: string | null) => !!id && (!!data?.flows.some(f => f.steps.some(s => s.agent === id && s.back_to)) || /check|review|critic/i.test(`${id} ${agentOf(id)?.title ?? ""}`));
@@ -337,11 +339,11 @@ export function card(r: Run): HTMLElement {
   fillCard(c, r); if (!data) void load().then(() => { if (c.isConnected) fillCard(c, settle(latest?.id === r.id ? latest : r)); }).catch(() => {}); return c;
 }
 function fillCard(c: HTMLElement, r: Run) {
-  c.dataset.run = r.id; const n = count(r), f = flowOf(r.flow), run = r.state === "run";
+  c.dataset.run = r.id; const n = count(r), f = flowOf(r.flow), run = r.state === "run", mine = r.flow === "apply_notes";
   keep(c, () => {
     c.replaceChildren(); c.className = `ccard r-${r.state}`;
     const one = lone(r), j0 = r.jobs[0], head = make("div", "cc-head"), t = make("span", "words");
-    t.append(make("b", "", one ? runName(r) : `Crew: ${runName(r)}`), make("small", "", one ? (run ? `Working · ${took(r.started, null)}` : `${RUN[r.state]} in ${took(r.started, r.ended)}`) : run ? `${n.done} of ${n.all} done · ${took(r.started, null)}` : `${RUN[r.state]} · ${n.done} of ${n.all} done in ${took(r.started, r.ended)}`));
+    t.append(make("b", "", one ? runName(r) : mine ? "Your notes" : `Crew: ${runName(r)}`), make("small", "", one ? (run ? `Working · ${took(r.started, null)}` : `${RUN[r.state]} in ${took(r.started, r.ended)}`) : run ? `${n.done} of ${n.all} done · ${took(r.started, null)}` : `${RUN[r.state]} · ${n.done} of ${n.all} done in ${took(r.started, r.ended)}`));
     const pc = make("span", "cost", part(r, true)); pc.title = `${part(r)}. ${partTitle}`; head.append(make("span", `dot s-${run ? "run" : r.state === "done" ? "done" : r.state === "failed" ? "failed" : "stopped"}`), t, pc);
     if (run) { const s = btn("Stop", "", "stop", () => void stopAll(r)); s.title = one ? "Stop it. What it did so far stays" : "Stop the whole crew. What is done stays"; head.append(s); } c.append(head);
     if (one) { const task = taskOf(r); if (task) { const k = make("div", "cc-task", cut(task, 160)); k.title = task; c.append(k); } }
@@ -355,15 +357,29 @@ function fillCard(c: HTMLElement, r: Run) {
     }
     if (!one) { const bar = make("i", "cc-bar"), b = make("b"); b.style.width = `${n.all ? (100 * n.done) / n.all : 0}%`; bar.append(b); c.append(bar); }
     const lanes = make("div", "cc-lanes"); lanes.setAttribute("aria-hidden", "true");
-    for (const s of stepsOf(r)) { const L = jobsOf(r, s.id); if (!L.length && !s.off) continue; const st = stateOf(L, s.off), l = make("div", `cc-lane s-${st}`), nm = stepName(s); l.append(make("span", "", nm.main)); const m = make("span", "marks"); for (const j of L) m.append(make("i", `s-${j.state}${j.round > 1 ? " again" : ""}`)); if (st === "skipped") m.append(make("small", "", "left out")); l.append(m); lanes.append(l); }
+    for (const s of stepsOf(r)) { const L = jobsOf(r, s.id); if (!L.length && !s.off) continue; const st = stateOf(L, s.off), l = make("div", `cc-lane s-${st}`), nm = mine ? { main: s.title, sub: "" } : stepName(s); l.append(make("span", "", nm.main)); const m = make("span", "marks"); for (const j of L) m.append(make("i", `s-${j.state}${j.round > 1 ? " again" : ""}`)); if (st === "skipped") m.append(make("small", "", "left out")); l.append(m); lanes.append(l); }
     if (!one) c.append(lanes);
     const L = make("div", "cc-who"); for (const j of n.run.slice(0, 3)) { const w = make("div", "cc-job"), jn = jobName(j); w.append(tag(j.model, !j.model), make("b", "", one ? "Now" : jn.main), make("span", "", j.now || (!one && jn.sub) || "Working")); L.append(w); }
     if (n.run.length > 3) L.append(make("small", "", `and ${n.run.length - 3} more at work`)); if (L.childElementCount) c.append(L);
-    const bad = r.jobs.filter(j => j.state === "failed"), open_ = one ? 0 : r.jobs.reduce((k, j) => k + j.issues.filter(i => !i.fixed).length, 0);
+    if (mine && !run) notesDone(c, r);
+    const bad = r.jobs.filter(j => j.state === "failed"), open_ = one || (mine && !run) ? 0 : r.jobs.reduce((k, j) => k + j.issues.filter(i => !i.fixed).length, 0);
     if ((bad.length && !one) || open_) c.append(make("div", `cc-bad${bad.length ? "" : " soft"}`, [bad.length ? `${[...new Set(bad.map(j => jobName(j).main))].join(", ")} went wrong` : "", open_ ? `${open_} ${open_ === 1 ? "problem" : "problems"} ${run ? "found so far" : "left open: see what each one did"}` : ""].filter(Boolean).join(". ")));
     const more = btn(run ? (one ? "Watch it" : "Watch the crew") : one ? "See what it did" : "See what each one did", "quiet more", "open", () => open(latest?.id === r.id ? latest : r)); c.append(more);
     c.setAttribute("aria-label", `The crew: ${RUN[r.state]}, ${n.done} of ${n.all} done`);
   });
+}
+/** the owner's notes, done: one line for what each fixer changed, then what the checker still found */
+function notesDone(c: HTMLElement, r: Run) {
+  const fixes = jobsOf(r, "fix").filter(j => j.state !== "wait" && j.state !== "skipped"), ul = make("ul", "cc-notes");
+  for (const j of fixes) {
+    const first = jsonish(j.report) ? "" : j.report.split("\n").map(l => l.replace(/[*#`]/g, "").replace(/^\s*(?:[-•]|\d+[.)])\s*/, "").trim()).filter(Boolean).join(" · "), li = make("li", j.state === "failed" ? "bad" : "");
+    li.append(make("b", "", j.title.replace(/^[^:]*:\s*/, "")), make("span", "", first || STATE[j.state])); if (j.report) li.title = j.report; ul.append(li);
+  }
+  if (fixes.length) c.append(ul);
+  const last = new Map<string, Job>(); for (const j of jobsOf(r, "check")) { const k = String(j.part ?? j.title), o = last.get(k); if (!o || j.round >= o.round) last.set(k, j); }
+  const checks = [...last.values()], left = checks.flatMap(j => issuesOf(j).filter(i => !i.fixed));
+  if (left.length) { c.append(make("div", "cc-said warn", `The checker still found ${left.length === 1 ? "one thing" : `${left.length} things`}`)); const L = make("ul", "cl-issues cc-issues"); left.slice(0, 3).forEach((i, k) => L.append(issueLine(r, i, `left:${k}`, false))); c.append(L); if (left.length > 3) c.append(make("small", "cc-more", `and ${left.length - 3} more`)); }
+  else if (checks.length && checks.every(j => j.state === "done")) c.append(make("div", "cc-said ok", "The checker found every note done"));
 }
 async function stopAll(r: Run) { if (await question(lone(r) ? `Stop ${runName(r)}?` : "Stop the whole crew?", lone(r) ? "It stops now. What it changed so far stays (you can undo it)." : "Every agent stops now. What is done so far stays.", lone(r) ? "Stop it" : "Stop the crew")) await post("crew", { do: "stop" }); }
 

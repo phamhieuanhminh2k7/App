@@ -390,7 +390,7 @@ class Run:
                 with self.room:
                     j.update(state="run", round=j["round"] + 1, now="Corrects", ended=None, started=j["started"] or time.time()); j["issues"] = [{"at": x.get("at"), "text": f"{x['problem']} -> {x.get('fix', '')}", "fixed": False} for x in L]; self.tell(True)
                     try:
-                        r = self.ask(j, "Your part was looked at. Correct exactly these, in one `edit`, and look at only these afterwards. Leave the rest alone.\n" + "\n".join(f"- {x.get('shot')} at {x.get('at')} s: {x['problem']} What to do: {x.get('fix', 'your choice')}" for x in L)); j["report"] = r or j["report"]; [x.update(fixed=True) for x in j["issues"]]; j["state"] = "done"
+                        r = self.ask(j, "Your part was looked at. Correct exactly these, in one `edit`, and look at only these afterwards. Leave the rest alone.\n" + "\n".join(f"- {x.get('shot')} at {x.get('at')} s: {x['problem']} What to do: {x.get('fix', 'your choice')}" for x in L)); j["report"] = (j["report"] + "\nAfter the check: " if j["report"] and r else j["report"]) + (r or ""); [x.update(fixed=True) for x in j["issues"]]; j["state"] = "done"
                     except RuntimeError as e: j["state"] = "failed"; j["report"] = str(e)
                     j.update(now="", ended=time.time()); self.tell(True)
             T.append(threading.Thread(target=do, daemon=True)); self.threads.append(T[-1]); T[-1].start()

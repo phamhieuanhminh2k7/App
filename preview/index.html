@@ -52,12 +52,13 @@
       <div id="files" hidden></div>
       <div id="say" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Message to Claude. Type @ to mention something" data-placeholder="Write to Claude... Type @ to point at a thing, a moment, a sound or a subagent" spellcheck="true"></div>
       <div id="hint" hidden>Enter: watch on. Leave as many notes as you like, then send them all.</div>
+      <div id="toward" role="status" aria-live="polite" hidden></div>
       <div class="bar">
         <button id="attach" class="quiet" title="Add files from your PC. You can also drop them on the window, or paste a picture" aria-label="Add files"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button>
         <button id="mode" class="pick quiet" aria-haspopup="true" title="What Claude may do without asking"><span></span></button>
         <button id="model" class="pick quiet" aria-haspopup="true" title="Which Claude, and how long it thinks"><span></span></button>
         <button id="stop" title="Stop what Claude is doing" aria-label="Stop" hidden><svg viewBox="0 0 16 16"><path d="M4 4h8v8H4z"/></svg></button>
-        <button id="send" class="main" title="Send (Enter). Shift+Enter: a new line" aria-label="Send"><svg viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button>
+        <div id="sendbox" role="group" aria-label="Send"><button id="send" class="main" title="Send to Claude (Enter). Ctrl+Enter: to the crew. Shift+Enter: a new line" aria-label="Send to Claude"><svg class="up" viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg><svg class="ppl" viewBox="0 0 16 16"><circle cx="5.6" cy="5.2" r="2"/><path d="M2 13c0-2.1 1.6-3.6 3.6-3.6S9.2 10.9 9.2 13"/><path d="M10.6 3.4a1.8 1.8 0 1 1 0 3.6M11.4 9.5c1.6.2 2.8 1.6 2.8 3.5"/></svg><b>Claude</b></button><button id="sendto" class="main" aria-haspopup="true" aria-expanded="false" title="Who gets your message: Claude or the crew" aria-label="Who gets your message"><svg viewBox="0 0 16 16"><path d="m5 6.5 3 3 3-3"/></svg></button></div>
       </div>
     </div>
     <div id="meters"><button id="context" class="meter" aria-haspopup="true"></button><button id="usage" class="meter" aria-haspopup="true" hidden></button></div>

@@ -105,6 +105,26 @@ export function read(): { text: string; mentions: Mention[] } {
   };
   go(box); return { text: text.replace(/[ \t]+\n/g, "\n").trim(), mentions: L };
 }
+// ---------- the box as notes for the crew ----------
+export type Note = { at: number | null; text: string; about: string };
+const NOT_FOR_CREW: Record<string, string> = { file: "files", area: "dragged boxes", recording: "recordings", agent: "crew agents" };
+/** the second a chip stands for: a moment's own, the middle of an item's time */
+function midOf(m: Mention): number | undefined {
+  const p = player.plan; if (m.kind === "moment" || !p) return m.at; let x: { a: number; b: number } | undefined;
+  if (m.kind === "line") x = p.say.find(l => l.id === m.id); else if (m.kind === "sound") x = p.sounds.flatMap(t => t.items).find(i => i.id === m.id); else if (m.kind === "thing" || m.kind === "shot") x = player.items?.get(m.id);
+  return x ? Math.round((x.a + x.b) * 50) / 100 : m.at;
+}
+/** every line one note; its chips give the moment and the exact item. blocked: what the crew cannot take. moments: lines with a moment and words */
+export function notes(): { notes: Note[]; said: string; blocked: string[]; moments: number } {
+  const { text, mentions: L } = read(), out: Note[] = [], blocked = new Set<string>(); let moments = 0;
+  for (const line of text.split("\n")) {
+    const ms = [...line.matchAll(/\[(\d+)\]/g)].map(x => L[+x[1] - 1]).filter(m => m !== undefined), words = line.replace(/\[(\d+)\]/g, (_, n) => L[+n - 1]?.label ?? "").replace(/\s+/g, " ").trim();
+    if (!words) continue; for (const m of ms) if (NOT_FOR_CREW[m.kind]) blocked.add(NOT_FOR_CREW[m.kind]);
+    const at = ms.map(midOf).find(t => t !== undefined); if (ms.some(m => m.kind === "moment") && line.replace(/\[(\d+)\]/g, "").trim()) moments++;
+    out.push({ at: at === undefined ? null : Math.round(at * 100) / 100, text: words, about: ms.filter(m => m.kind !== "moment" && !NOT_FOR_CREW[m.kind]).map(m => m.about).join("; ") });
+  }
+  return { notes: out, said: out.map(n => n.text).join("\n"), blocked: [...blocked], moments };
+}
 export const empty = () => !box.querySelector(".chip") && !box.textContent!.replaceAll(ZW, "").trim();
 export const snapshot = () => box.innerHTML;
 /** after sending: empty, with one more Ctrl+Z to get it back */
@@ -173,7 +193,7 @@ function pick(k: number) {
   remember(r.m); chipIn(r.m); if (!SP.test(String(beside(1)))) run("insertText", " "); keep(); changed();
 }
 
-export function start(o: { changed: () => void; send: () => void; sources: (() => Group[] | Promise<Group[]>)[]; leave: () => void }) {
+export function start(o: { changed: () => void; send: () => void; crew: () => void; sources: (() => Group[] | Promise<Group[]>)[]; leave: () => void }) {
   box = document.getElementById("say")!; changed = () => { box.classList.toggle("blank", empty()); o.changed(); }; sources = o.sources; card.className = "chipcard";
   box.setAttribute("aria-autocomplete", "list"); box.setAttribute("aria-controls", "mention-list"); box.setAttribute("aria-expanded", "false");
   box.addEventListener("compositionstart", () => { composing = true; shut(); }); box.addEventListener("compositionend", () => { composing = false; void lookUp(); });
@@ -182,6 +202,7 @@ export function start(o: { changed: () => void; send: () => void; sources: (() =
     if (e.isComposing || e.keyCode === 229) return; const open = listOpen();
     if (open && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); moved = true; if (rows.length) mark((active + (e.key === "ArrowDown" ? 1 : -1) + rows.length) % rows.length); return; }
     if (open && (e.key === "Enter" || e.key === "Tab") && rows.length) { e.preventDefault(); pick(active); return; }
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !e.shiftKey) { e.preventDefault(); if (noting) { noting = false; hint(); } o.crew(); return; }      // Ctrl+Enter: to the crew, whoever is chosen
     const w0 = typed(); if (!open && (e.key === "Enter" || e.key === "Tab") && !e.shiftKey && w0?.q) { e.preventDefault(); void lookUp().then(() => latest).then(() => { const w = typed(); if (w?.node !== w0.node || w.q !== w0.q) return; if (rows.length && listOpen()) pick(active); else if (e.key === "Enter") o.send(); }); return; }      // typed faster than the list came
     if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); if (open) shut(); else { if (noting) { noting = false; hint(); } box.blur(); o.leave(); } return; }
     if (e.key === "Enter" && e.shiftKey) { e.preventDefault(); run("insertLineBreak"); return; }
