@@ -292,7 +292,7 @@ def test_adopt():
     r = S.adopt("old_fmt"); d = S.show("old_fmt")
     check("adopt: a file by code", r["did"] == "adopted" and d["rules"][0]["rule"] == "short lines" and [j["who"] for j in d["jobs"]] == ["sonnet", "code"] and d["examples"][0]["trusted"], str(r))
     check("adopt: says what it could not carry", r["not_carried"] and d["stage"] == "build")
-    check("adopt: the old folder untouched", all(sha(f) == h for f, h in H.items()) and all(os.path.isfile(f) for f in H))
+    check("adopt: the old folder untouched", all(sha(f) == h for f, h in H.items()) and sorted(H) == sorted(f for f in glob.glob(os.path.join(old, "**", "*"), recursive=True) if os.path.isfile(f)))
     check("adopt twice: exists", S.adopt("old_fmt")["did"] == "exists")
 
 def test_costs():

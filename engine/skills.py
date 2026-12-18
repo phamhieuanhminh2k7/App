@@ -223,7 +223,7 @@ def _put(name, d, why=None, cost=0.0, save_file=True, private_part=None):
             d["history"] = ((d.get("history") or []) + [{"version": d["version"], "when": now(), "what": why, "cost": round(cost, 4)}])[-KEEP_HISTORY:]
         d["saved"] = now(); d["name"] = name; d.setdefault("id", old.get("id") or "s-" + uuid.uuid4().hex[:8]); d.setdefault("skill", 1)
         _write(name, d, priv)
-        if why:
+        if why and not d.get("adopted"):                                     # an adopted format's folder is its own, not a cache: nothing is added to it
             try: formats.write(name, f"versions/skill_v{d['version']}.json", d)                # a snapshot in the cache (the file keeps the history list)
             except OSError: pass
     return show(name)
@@ -287,7 +287,7 @@ def list():  # noqa: A001
     for n in names():
         try: d = show(n)
         except SkillError as e: out.append({"name": n, "title": n, "file": os.path.join(SKILLS, n + ".skill").replace("\\", "/"), "state": "broken", "note": str(e), "version": None, "price": {}, "waiting": 0}); continue
-        m = d.get("measured") or {}; st = status(n) or {}
+        _cache(n, d); m = d.get("measured") or {}; st = status(n) or {}                       # the cache comes back for the pages that list formats/
         state = d.get("state", "ready") if st.get("state") not in ("working", "waiting", "limit") else "creating"
         out.append({"name": n, "title": d.get("title", n), "file": _file_of(n), "state": state, "version": d.get("version"),
                     "price": {"flagship": (m.get("flagship") or {}).get("price"), "now": (m.get("now") or {}).get("price")},
