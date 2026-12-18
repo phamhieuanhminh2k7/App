@@ -262,6 +262,26 @@ class Run:
         self.data["head"], self.data["notes"] = game(state); folder = str(g.get("folder") or ""); old = g.get("example") or next(iter(sorted((f for f in glob.glob(os.path.join(glob.escape(os.path.dirname(folder.rstrip("/\\"))), "video *", "script", "1 *.md")) if os.path.normcase(os.path.abspath(f)).find(os.path.normcase(os.path.abspath(folder))) < 0), key=os.path.getmtime, reverse=True)), None) if folder else None
         if old and os.path.isfile(old): self.data["example"] = open(old, encoding="utf-8").read()
         return f"{len(self.data['notes'])} seconds of the game read" + (f"; the model is {os.path.basename(os.path.dirname(os.path.dirname(old)))}" if old else "; no earlier script found as a model"), []
+    def code_read_script(self, job):
+        """the approved script of a video, and as a model the same kind of file from the video before: for work that follows the script"""
+        folder = str(self.given.get("folder") or ""); s = next((x for x in self.steps if x["id"] == job["step"]), {}); want = s.get("model_file") or "2*voice*.md"
+        f = self.given.get("script") or next(iter(sorted(glob.glob(os.path.join(glob.escape(folder), "script", "1 *.md")), key=os.path.getmtime, reverse=True)), None)
+        if not f or not os.path.isfile(f): raise RuntimeError(f"there is no approved script in {folder}/script")
+        self.data["script"] = open(f, encoding="utf-8").read(); here = os.path.normcase(os.path.abspath(folder))
+        old = self.given.get("example") or next(iter(sorted((x for x in glob.glob(os.path.join(glob.escape(os.path.dirname(folder.rstrip("/\\"))), "video *", "script", want)) if not os.path.normcase(os.path.abspath(x)).startswith(here)), key=os.path.getmtime, reverse=True)), None)
+        if old and os.path.isfile(old): self.data["example"] = open(old, encoding="utf-8").read()
+        rec = str(self.given.get("recording") or ""); state = str(self.given.get("state") or (os.path.splitext(rec)[0] + " - state.md" if rec else ""))
+        if os.path.isfile(state): self.data["head"], self.data["notes"] = game(state)
+        return f"Read {os.path.basename(f)}" + (f"; the model is {os.path.basename(old)} of {os.path.basename(os.path.dirname(os.path.dirname(old)))}" if old else "; no earlier file found as a model"), []
+    def code_save(self, job):
+        """what was written goes into a file of the video's folder (the step names it with "file"); never over a file that is there"""
+        s = next(x for x in self.steps if x["id"] == job["step"]); d = self.data.get(s.get("what") or "draft", "").strip(); folder = str(self.given.get("folder") or ""); name = str(s.get("file") or "")
+        if not d: raise RuntimeError("nothing was written")
+        if not folder or not name or ".." in name or os.path.isabs(name): raise RuntimeError("the flow does not say where to save it (folder, and file in the step)")
+        f = os.path.join(folder, name); os.makedirs(os.path.dirname(f), exist_ok=True); stem, ext = os.path.splitext(f); n = 2
+        while os.path.exists(f): f = f"{stem} ({n}){ext}"; n += 1
+        with open(f, "x", encoding="utf-8") as h: h.write(d + "\n")
+        self.report = (self.report + "\n\n" if self.report else "") + f"Saved: {f}"; return f"Saved as {os.path.basename(f)}. Nothing else was started.", []
     def code_show_script(self, job):
         """the script goes to the owner and nothing else happens: they approve every script themselves"""
         d = self.data.get("draft", "").strip(); folder = str(self.given.get("folder") or "")
