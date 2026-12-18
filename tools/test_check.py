@@ -66,6 +66,15 @@ BAD = [
     ("a count without a number", setv("message_count", text="many", reveal={"how": "count", "length": 1}), "number"),
     ("words following a thing that is not a voice line", setv("message_count", reveal={"how": "words", "with": "reactor"}), "voice line"),
     ("a glitch on a sticker", setv("message_sticker", effects=[{"type": "glitch"}]), "only the effect"),
+    ("a dip on a sticker", setv("message_sticker", enter={"how": "dip", "length": 0.4}), "only a shot"),
+    ("a colour on a push", setv("pick_sign", enter={"how": "push", "length": 0.3, "color": [255, 0, 0]}), "colour goes with dip"),
+    ("a punch on a text", setv("message_count", effects=[{"type": "punch"}]), "only the effect"),
+    ("a punch that shrinks", setv("pick_sign", effects=[{"type": "punch", "strength": 0.8}]), "above 1"),
+    ("a flash on a glitch", setv("pick_sign", effects=[{"type": "glitch", "flash": 0.5}]), "goes with punch"),
+    ("a repeat whose way there is longer than half a round", lambda p: it(p, "sus_green").update(changes=[{"at": "sus_green.start", "over": 0.3, "every": 0.4, "set": {"scale": 1.2}}]), "at most half"),
+    ("until without every", lambda p: it(p, "sus_green").update(changes=[{"at": "sus_green.start", "until": "sus_green.end", "set": {"scale": 1.2}}]), "goes with every"),
+    ("a slide in from a size", setv("message_sticker", enter={"how": "slide", "from": 0.5, "length": 0.3}), "from a side"),
+    ("a dip as a way out", setv("message_sticker", exit={"how": "dip", "length": 0.3}), "way in"),
     ("an ease that does not exist", lambda p: it(p, "sus_green").update(changes=[{"at": "sus_green.start", "over": 0.2, "ease": "wobbly", "set": {"turn": 90}}]), "wobbly"),
 ]
 GOOD_EDITS = [
@@ -75,6 +84,12 @@ GOOD_EDITS = [
     ("a sticker put at the top", lambda p: it(p, "stop_sticker").update(place={"x": 300, "y": 150}), lambda a, b: a == b),
     ("a whip into a shot, a ramp, a glitch and a look on it", setv("pick_sign", enter={"how": "whip", "from": "left", "length": 0.25}, ramp=[[0, 1], [0.5, 0.3], [1, 2]],
         effects=[{"type": "glitch", "length": 0.3}, {"type": "grade", "look": "warm"}]), lambda a, b: a == b),
+    ("a dip to white into a shot, a punch with a flash and a zoom blur on it", setv("pick_sign", enter={"how": "dip", "color": [255, 255, 255], "length": 0.4},
+        effects=[{"type": "punch", "strength": 1.6, "flash": 0.8}, {"type": "zoom_blur", "strength": 0.1, "length": 0.2}]), lambda a, b: a == b),
+    ("a sticker that slides in and pulses", setv("message_sticker", enter={"how": "slide", "from": "left", "length": 0.3},
+        changes=[{"at": "message_sticker.start", "over": 0.3, "every": 0.6, "until": "message_sticker.start + 1.2", "set": {"scale": 1.15}}]), lambda a, b: a == b),
+    ("a zoom between shots with a blur, a counter counting down", lambda p: (it(p, "pick_sign").update(enter={"how": "zoom", "blur": 0.3, "length": 0.4}),
+        it(p, "message_count").update(reveal={"how": "count", "from": 6, "length": 1, "ease": "straight"})), lambda a, b: a == b),
     ("a text that types itself and flips", setv("message_count", reveal={"how": "letters", "length": 0.5}, changes=[{"at": "message_count.start", "over": 0.4, "ease": "elastic", "set": {"turn": 180}}]), lambda a, b: a == b),
 ]
 

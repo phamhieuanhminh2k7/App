@@ -43,6 +43,14 @@ def smear(im, dx, dy, n=8):
         if abs(ox) >= W or abs(oy) >= H: continue
         to = out[max(0, oy):H + min(0, oy), max(0, ox):W + min(0, ox)]; to *= 1 - w; to += a[max(0, -oy):H - max(0, oy), max(0, -ox):W - max(0, ox)] * w
     return Image.fromarray(np.clip(out + 0.5, 0, 255).astype(np.uint8), im.mode)
+def zoomblur(im, k, n=8):
+    """a picture smeared outwards from its middle: copies up to k larger, laid one over the other, each lighter (as the preview does)"""
+    if k < 0.003: return im
+    W, H = im.size; out = np.asarray(im).astype(np.float32)
+    for j in range(1, n):
+        g = 1 + k * j / (n - 1); w, h = W / g, H / g; a = 1 / (j + 1)
+        out = out * (1 - a) + np.asarray(im.resize((W, H), Image.BILINEAR, box=((W - w) / 2, (H - h) / 2, (W + w) / 2, (H + h) / 2))).astype(np.float32) * a
+    return Image.fromarray(np.clip(out + 0.5, 0, 255).astype(np.uint8), im.mode)
 def turned(im, deg):
     """a picture turned around its upright middle line like a card, with a little perspective -> picture (as wide, a little taller), how much taller on each side"""
     g = math.radians(deg); c = math.cos(g); p = 0.18 * math.sin(g); w, h = im.size; n = 24
@@ -96,7 +104,7 @@ def cannot(proj):
             if not how: continue
             if shot: ok = ("flash", "fade") + BETWEEN if w == "enter" else ("fade",)
             elif k in ("scene", "fill") or (k == "clip" and "width" not in it): ok = ("fade",)
-            else: ok = ("pop", "fade") if w == "enter" else ("shrink", "fade")
+            else: ok = ("pop", "fade", "slide") if w == "enter" and k in ("image", "text", "cutout") else ("pop", "fade") if w == "enter" else ("shrink", "fade")
             if how not in ok: out.append(f"{i}: {w} '{how}' on a {k}" + (" (it only goes from one shot to the next)" if how in BETWEEN else ""))
         heard = k in ("voice", "music", "sound")
         out += [f"{i}: effect '{e['type']}' on a {k}" for e in it.get("effects", []) if (e["type"] == "muffle") != heard or (k == "cutout" and e["type"] not in ("grey",))]
@@ -125,17 +133,23 @@ class Drawer:
     def val(self, i, prop, base, t):
         """a property at second t, after the item's changes"""
         if i not in self._ch:
-            self._ch[i] = sorted(((self.proj.time(c["at"], i), c.get("over", 0), EASE[c.get("ease", "straight")], c["set"]) for c in self.it[i].get("changes", [])), key=lambda c: c[0])
+            b = self.span(i)[1]
+            self._ch[i] = sorted(((self.proj.time(c["at"], i), c.get("over", 0), EASE[c.get("ease", "straight")], c["set"], c.get("every"), self.proj.time(c["until"], i) if "until" in c else b)
+                                  for c in self.it[i].get("changes", [])), key=lambda c: c[0])
         v = base
-        for at, over, ease, to in self._ch[i]:
-            if prop in to and t >= at - EPS: v = mix(v, to[prop], ease((t - at) / over)) if over else to[prop]
+        for at, over, ease, to, every, until in self._ch[i]:
+            if prop not in to or t < at - EPS: continue
+            if every:                           # there and back, every so many seconds, till it stops: then as before
+                if t >= until - EPS: continue
+                ph = (t - at) % every; v = mix(v, to[prop], ease(min(ph, every - ph) / over) if over else 1.0 if ph < every / 2 else 0.0)
+            else: v = mix(v, to[prop], ease((t - at) / over)) if over else to[prop]
         return v
     def effects(self, i, t, kinds):
         if i not in self._fx:
             a, b = self.span(i); self._fx[i] = []
             for e in self.it[i].get("effects", []):
                 s = self.proj.time(e["start"], i) if "start" in e else a
-                self._fx[i].append((e, s, self.proj.time(e["end"], i) if "end" in e else s + e["length"] if "length" in e else b))
+                self._fx[i].append((e, s, self.proj.time(e["end"], i) if "end" in e else s + e["length"] if "length" in e else s + check.PUNCH if e["type"] == "punch" else b))
         return [(e, s, f) for e, s, f in self._fx[i] if e["type"] in kinds and s - EPS <= t < f - EPS]
     def size_now(self, i, t):
         """how large against its own size: the way in and out, the drift, the changes"""
@@ -220,7 +234,13 @@ class Drawer:
             l, tp, w, h = self.window(self.proj.parent[i], t, (zw, zh)); x, y = (pl["on_footage"][0] - l) * zw / w, (pl["on_footage"][1] - tp) * zh / h
         else: x, y = pl["x"], pl["y"]
         if pl: g = self.grown(pl["on"], t) if "on" in pl else 1.0; x, y = x + pl.get("dx", 0) * g, y + pl.get("dy", 0) * g
-        return self.val(i, "x", x, t), self.val(i, "y", y, t)
+        ox, oy = self.slid(i, t); return self.val(i, "x", x, t) + ox, self.val(i, "y", y, t) + oy
+    def slid(self, i, t):
+        """how far a sticker, a text or a cut-out that slides in still is from its place"""
+        it = self.it[i]; e = it.get("enter", {})
+        if e.get("how") != "slide" or it["kind"] not in ("image", "text", "cutout"): return 0.0, 0.0
+        k = 1 - ease_out((t - self.span(i)[0]) / e["length"]); dx, dy = SIDE[e.get("from", "right")]; zw, zh = self.zone_of(i)
+        return dx * zw * k, dy * zh * k
     def cutout_scale(self, i, t):
         s = self.stacked(i); k = s[2] if s else self.it[i].get("width", self.zone_of(i)[0] * 0.95) / self.piece(i, t)[0].width
         return k * self.size_now(i, t)
@@ -292,8 +312,9 @@ class Drawer:
         if d: sp, up = turned(sp, d)
         def at(t):
             x, y = self.where(i, t)
-            if half:                            # a label never leaves the zone
-                x = min(max(x, half[0] * k + 8), band.width - half[0] * k - 8); y = min(max(y, half[1] * k + 8), band.height - half[1] * k - 8)
+            if half:                            # a label never leaves the zone (but it may slide in from outside)
+                ox, oy = self.slid(i, t); x, y = x - ox, y - oy
+                x = min(max(x, half[0] * k + 8), band.width - half[0] * k - 8) + ox; y = min(max(y, half[1] * k + 8), band.height - half[1] * k - 8) + oy
             return round(x - ax * k), round(y - ay * k - up)
         self.put(band, i, t, sp, at, self.clear_now(i, t))
     def shown(self, i, t):
@@ -397,12 +418,17 @@ class Drawer:
         return Image.composite(Image.new("RGB", band.size, tuple(col)), band, self._vig[band.size].point(lambda v: int(v * k)))
     def apply(self, band, i, t, kinds):
         for e, s, f in self.effects(i, t, kinds):
-            ty = e["type"]; k = e.get("strength", {"dim": 0.5, "edges": 0.5, "vignette": 0.6, "grey": 1, "flash": 0.8, "shake": 16, "glitch": 14, "motion_blur": 1}.get(ty)); left = 1 - (t - s) / (f - s)
+            ty = e["type"]; k = e.get("strength", {"dim": 0.5, "edges": 0.5, "vignette": 0.6, "grey": 1, "flash": 0.8, "shake": 16, "glitch": 14, "motion_blur": 1, "punch": 1.25, "zoom_blur": 0.2}.get(ty)); left = 1 - (t - s) / (f - s)
             if ty == "dim": band = band.point(lambda v: int(v * (1 - k)))
             elif ty == "edges": band = self.edges(band, e.get("color", (0, 0, 0)), k)
             elif ty == "vignette": band = self.edges(band, (0, 0, 0), k)
             elif ty == "grade": band = grade(band, e)
             elif ty == "glitch": band = glitch(band, t, k)
+            elif ty == "zoom_blur": band = zoomblur(band, k)
+            elif ty == "punch":                 # jumps to k at its start and settles back; a flash with it, gone at half way
+                u = clamp((t - s) / (f - s)); z = 1 + (k - 1) * (1 - ease_out(u)); W, H = band.size
+                if z > 1.0005: w, h = W / z, H / z; band = band.resize(band.size, Image.BICUBIC, box=((W - w) / 2, (H - h) / 2, (W + w) / 2, (H + h) / 2))
+                if e.get("flash") and u < 0.5: band = Image.blend(band, Image.new("RGB", band.size, tuple(e.get("color", (255, 255, 255)))), clamp(e["flash"] * (1 - 2 * u)))
             elif ty == "motion_blur" and self.it[i]["kind"] == "clip" and "width" not in self.it[i]:       # the camera's own movement during the last frame
                 a = self.span(i)[0]; l, tp, w, h = self.window(i, t, band.size); l2, tp2, w2, h2 = self.window(i, max(a, t - 1 / self.fps), band.size)
                 band = smear(band, ((l + w / 2) - (l2 + w2 / 2)) * band.width / w * k, ((tp + h / 2) - (tp2 + h2 / 2)) * band.height / h * k)
@@ -420,7 +446,7 @@ class Drawer:
         return band
 
     # ---------- whole shots, whole frames ----------
-    UNDER = ("motion_blur", "dim", "edges", "vignette", "rewind"); OVER = ("grade", "grey", "drained", "glitch", "flash", "shake")
+    UNDER = ("motion_blur", "dim", "edges", "vignette", "rewind"); OVER = ("grade", "grey", "drained", "glitch", "flash", "shake", "punch", "zoom_blur")
     def parts(self, band, i, t):
         """the things lying on a shot. dim, edges and rewind touch the footage and its cut-outs, not the stickers and words on top"""
         under = False; draw = {"cutout": self.cutout, "image": self.image, "text": self.text, "box": self.box}
@@ -437,7 +463,7 @@ class Drawer:
             l, tp, w, h = self.window(i, t, size); band = self.media.frame(it["resource"], self.second(i, t)).resize(size, Image.BICUBIC, box=(l, tp, l + w, tp + h))
         else: band = self.background(i, t, size)
         band = self.parts(band, i, t)
-        if e.get("how") == "flash": band = Image.blend(band, Image.new("RGB", size, (255, 255, 255)), clamp(0.9 * (1 - (t - a) / e["length"])))
+        if e.get("how") == "flash": band = Image.blend(band, Image.new("RGB", size, tuple(e.get("color", (255, 255, 255)))), clamp(0.9 * (1 - (t - a) / e["length"])))
         return band
     def shots(self, tr, t, size):
         st = self.starts[tr["id"]]; ids = [x["id"] for x in tr["items"]]; n = max(0, bisect.bisect_right(st, t + EPS) - 1)
@@ -451,6 +477,9 @@ class Drawer:
         """the way from one shot into the next, u of the way through"""
         how = e["how"]; W, H = size; dx, dy = SIDE[e.get("from") if isinstance(e.get("from"), str) else "right"]; k = smooth(u)
         if how == "dissolve": return Image.blend(old, new, k)
+        if how == "dip":                        # the old one washes to one colour, the new one comes out of it
+            col = Image.new("RGB", size, tuple(e.get("color", (0, 0, 0))))
+            return Image.blend(old, col, smooth(2 * u)) if u < 0.5 else Image.blend(new, col, smooth(2 - 2 * u))
         if how in ("push", "slide", "whip"):
             if how == "whip": k = smooth(k)
             out = Image.new("RGB", size); x, y = int(dx * W * (1 - k)), int(dy * H * (1 - k))
@@ -458,7 +487,8 @@ class Drawer:
             return smear(out, dx * W * 0.3 * math.sin(math.pi * u), dy * H * 0.3 * math.sin(math.pi * u)) if how == "whip" else out
         if how == "zoom":                       # flies into the old one, and the new one comes from far away
             g = 3 ** k; out = old.resize(size, Image.BILINEAR, box=((W - W / g) / 2, (H - H / g) / 2, (W + W / g) / 2, (H + H / g) / 2)); w, h = int(W / 3 ** (1 - k)), int(H / 3 ** (1 - k))
-            top = out.copy(); top.paste(new.resize((w, h), Image.BILINEAR), (int((W - w) / 2), int((H - h) / 2))); return Image.blend(out, top, k)
+            top = out.copy(); top.paste(new.resize((w, h), Image.BILINEAR), (int((W - w) / 2), int((H - h) / 2))); out = Image.blend(out, top, k)
+            return zoomblur(out, e["blur"] * math.sin(math.pi * clamp(u))) if e.get("blur") else out
         m = Image.new("L", size, 0); d = ImageDraw.Draw(m)
         if how == "wipe":
             x, y = int(W * k), int(H * k)
