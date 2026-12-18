@@ -57,12 +57,25 @@ BAD = [
     ("a change outside its item", lambda p: it(p, "sus_green").update(changes=[{"at": 2, "set": {"opacity": 0.5}}]), "outside the item"),
     ("a marker that does not exist", setv("body_banner_7", start="marker(turn)"), "turn"),
     ("a missing start", lambda p: it(p, "alarm_body_3").pop("start"), "start"),
+    ("a way between shots on a sticker", setv("message_sticker", enter={"how": "push", "length": 0.3}), "only a shot"),
+    ("a side that does not exist", setv("pick_sign", enter={"how": "push", "from": "middle", "length": 0.3}), "middle"),
+    ("a way between shots longer than the shots", setv("pick_sign", enter={"how": "whip", "length": 30}), "at most"),
+    ("a mask without its picture", setv("pick_sign", enter={"how": "mask", "length": 0.5}), "shape"),
+    ("a ramp that stops", setv("pick_sign", ramp=[[0, 1], [1, 0]]), "above 0"),
+    ("a ramp with steps going back", setv("pick_sign", ramp=[[0, 1], [0.6, 2], [0.4, 1]]), "begin at 0"),
+    ("a count without a number", setv("message_count", text="many", reveal={"how": "count", "length": 1}), "number"),
+    ("words following a thing that is not a voice line", setv("message_count", reveal={"how": "words", "with": "reactor"}), "voice line"),
+    ("a glitch on a sticker", setv("message_sticker", effects=[{"type": "glitch"}]), "only the effect"),
+    ("an ease that does not exist", lambda p: it(p, "sus_green").update(changes=[{"at": "sus_green.start", "over": 0.2, "ease": "wobbly", "set": {"turn": 90}}]), "wobbly"),
 ]
 GOOD_EDITS = [
     ("the pause after 'What' half a second longer", setv("line_17", start="line_16.end + 1.35"), lambda a, b: abs(b - a - 0.5) < 1e-6),
     ("the thought line after it cut out, and the next tied to the one before", lambda p: (drop(p, "line_23"), it(p, "line_24").update(start="line_22.end + 0.1"),
         drop(p, "i_type_it"), drop(p, "nana_and_gray"), drop(p, "cut_i_type_it")), lambda a, b: a - b > 2),
     ("a sticker put at the top", lambda p: it(p, "stop_sticker").update(place={"x": 300, "y": 150}), lambda a, b: a == b),
+    ("a whip into a shot, a ramp, a glitch and a look on it", setv("pick_sign", enter={"how": "whip", "from": "left", "length": 0.25}, ramp=[[0, 1], [0.5, 0.3], [1, 2]],
+        effects=[{"type": "glitch", "length": 0.3}, {"type": "grade", "look": "warm"}]), lambda a, b: a == b),
+    ("a text that types itself and flips", setv("message_count", reveal={"how": "letters", "length": 0.5}, changes=[{"at": "message_count.start", "over": 0.4, "ease": "elastic", "set": {"turn": 180}}]), lambda a, b: a == b),
 ]
 
 fails = 0

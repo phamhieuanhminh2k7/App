@@ -52,7 +52,7 @@ A name tag on a player: `"style": "name_tag", "place": {"on_footage": [1500, 300
 More stickers: `resources\influencer\pictures\` (56 of the game's own pictures).
 
 ## Animating a thing
-Any image, text, cutout or small clip. `enter` and `exit` are ready-made (pop, fade; shrink, fade to go). Everything else is `changes`: from `at`, go to new values in `over` seconds; `ease`: straight, smooth, pop (shoots past and settles).
+Any image, text, cutout or small clip. `enter` and `exit` are ready-made (pop, fade; shrink, fade to go). Everything else is `changes`: from `at`, go to new values in `over` seconds; `ease`: straight, smooth, pop (shoots past and settles), in, out, back (winds up first), bounce (lands and bounces), elastic (springs).
 ```
 {"do": "set", "items": "watch", "enter": null, "changes": [{"at": "watch.start", "set": {"x": -200}}, {"at": "watch.start", "over": 0.3, "ease": "pop", "set": {"x": 430}}]}
 ```
@@ -64,6 +64,17 @@ Any image, text, cutout or small clip. `enter` and `exit` are ready-made (pop, f
 - A walk of a crewmate is straight at one speed (no ease). The owner finds drawn lines, crosses, bars and yellow or red words cheap.
 - The whole shot: `effects` (shake, flash, dim, edges, grey, drained, rewind), each with `start` and `length`; the camera is `view`.
 - A new animated sticker: an animated GIF or WebP, `bring_in` with type `animation`, then `add` kind `image`.
+
+## Between shots, speed, words, looks
+One recipe each. Numbers that work, and the usual mistake.
+- **A transition** is the later shot's `enter`; it lies half before, half after the cut: `{"do": "set", "items": "<later shot>", "enter": {"how": "whip", "from": "left", "length": 0.25}}`.
+  push, slide, whip, wipe take `from` (left, right, up, down); zoom, iris, dissolve do not; mask takes `"shape": "<a picture id>"`. whip 0.2-0.3, push/slide 0.3-0.4, the others 0.4-0.7. Mistake: on a sticker (it takes pop or fade).
+- **A speed ramp**: `{"do": "set", "items": "<shot>", "ramp": [[0, 1], [0.45, 0.25], [0.6, 3], [1, 1]]}`: [when 0..1, speed]. The shot still plays its source (choose it with `trim`). No own sound; put a whoosh where it gets fast. Mistake: speed 0 (use `trim` hold).
+- **Typed text**: add the text with `"reveal": {"how": "letters", "length": 1.0}`. Word by word with the voice: `{"how": "words", "with": "line_04"}`. Counting up: text `"1,000,000 views"`, `{"how": "count", "length": 1.5}`. Mistake: count with no digits in the text.
+- **A glitch on a word**: add to the shot's effects `{"type": "glitch", "start": "line_04.say(word).start", "length": 0.4}`; strength 10-20 (pixels).
+- **A look**: `{"type": "grade", "look": "warm"}` (cold, vintage, punchy, noir), or brightness, contrast, saturation (1 = as it is). Dark edges: `{"type": "vignette", "strength": 0.6}`.
+- **Motion blur**: `{"type": "motion_blur"}` in the effects of a shot with a fast camera move, or of a sticker or text that moves fast (the only effect they take).
+- **A card flip**: `"changes": [{"at": "<card>.start", "set": {"turn": 90}}, {"at": "<card>.start", "over": 0.5, "ease": "out", "set": {"turn": 0}}]`. Its other side: a second card that turns from 90 to 0 when the first reaches 90. Turn 180 shows it mirrored.
 
 ## A made-up scene (what the footage does not show)
 ```

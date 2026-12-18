@@ -13,8 +13,9 @@ THE BASICS
 - Changing: set, add, remove, move, cut (one item in two), trim ("hold": one still frame). A refused call changed nothing: read why, correct, send again.
 - The game lies in a band 1080 x 1137; place x, y are pixels of that band. The recording is 1920 x 1080. Each shot on "picture" lasts until the next starts; things on a shot are added with "to": the shot's id.
 - view (camera of a game shot): [[when, x, y, zoom], ...]; when 0..1 of the shot; x, y in the recording's pixels; zoom 1 = whole height; it glides smoothly between keys. when = (t - shot start) / shot length.
-- changes: [{"at": time, "over": s, "ease": "straight"|"smooth"|"pop", "set": {x, y, scale, opacity, rotation}}]; no "over" = at once. enter/exit: {"how": "pop"|"fade"|"dissolve"|"flash"|"shrink", "length": s}, null = none.
-- effects on a shot: [{"type": "flash"|"shake"|"dim"|"edges"|"grey"|"drained"|"rewind", "start": time, "length": s, "strength": ...}].
+- changes: [{"at": time, "over": s, "ease": "straight"|"smooth"|"pop"|"in"|"out"|"back"|"bounce"|"elastic", "set": {x, y, scale, opacity, rotation, turn}}]; no "over" = at once. turn = a card turned over (degrees). enter/exit of a thing: {"how": "pop"|"fade"|"shrink", "length": s}, null = none.
+- A shot's enter is the way from the shot before, half before and half after the cut: "dissolve"|"push"|"slide"|"whip"|"zoom"|"wipe"|"iris"|"mask"; push, slide, whip, wipe take "from": "left"|"right"|"up"|"down"; mask takes "shape": a picture id.
+- effects on a shot: [{"type": "flash"|"shake"|"dim"|"edges"|"vignette"|"grey"|"drained"|"rewind"|"glitch"|"grade"|"motion_blur", "start": time, "length": s, "strength": ...}]. On a sticker or text only "motion_blur".
 - `set` REPLACES a whole list: when you set effects, changes or view, write again the entries that were there (show lists them).
 
 RECIPES (change the ids, words and numbers)
@@ -28,6 +29,12 @@ RECIPES (change the ids, words and numbers)
 - Freeze frame on a word: {"do":"cut","item":"<shot>","at":"<word>.start","name":"<shot>_frozen"}, then show it to read its source "from", then {"do":"trim","item":"<shot>_frozen","hold":<that from>}, and stop its camera too: {"do":"set","items":"<shot>_frozen","view":[[0,x,y,zoom]]} with the camera it had at the cut. Never `pause`: that stops the voice and makes the video longer.
 - A label: {"do":"add","to":"<shot>","kind":"text","style":"heading","text":"PINK","size":90,"place":{"x":..,"y":..},"start":"<shot>.start","enter":{"how":"pop","length":0.15}}: white only, on or right beside the thing it names (look first), never covering it, inside x 100-980, y 150-1000.
 - One after the other: the same add several times, each start 0.08 s later, "enter":{"how":"pop","length":0.15}; 140 px or more apart; on a free part of the picture; the last one visible at least 0.3 s.
+- Transition into a shot: {"do":"set","items":"<later shot>","enter":{"how":"whip","from":"left","length":0.25}}. whip 0.2-0.3, push/slide 0.3-0.4, zoom/wipe/iris/dissolve 0.4-0.6. Never on a sticker or the first shot.
+- Speed ramp: {"do":"set","items":"<shot>","ramp":[[0,1],[0.45,0.25],[0.6,3],[1,1]]} ([when 0..1, speed]; never 0). The shot still plays its source; a ramped shot has no own_sound.
+- Typed text: add the text with "reveal":{"how":"letters","length":1.0}; word by word with the voice: {"how":"words","with":"line_04"}; a number counting up: "text":"1,000,000 views", "reveal":{"how":"count","length":1.5}.
+- Glitch on a word: add {"type":"glitch","start":"<word>.start","length":0.4,"strength":14} to the shot's effects (keep the old ones).
+- Colour look: {"type":"grade","look":"warm"} (cold, vintage, punchy, noir); dark edges {"type":"vignette","strength":0.6}. Motion blur: {"type":"motion_blur"} on a shot with a fast camera, or on a fast sticker.
+- Card flip: "changes":[{"at":"<card>.start","set":{"turn":90}},{"at":"<card>.start","over":0.5,"ease":"out","set":{"turn":0}}]. Drop with bounce: as "Drop in" with "ease":"bounce" and over 0.6.
 
 HOW TO WORK (few steps)
 1. One `edit` that only looks: show the item(s) and the take with the word. If a place in the picture matters (aiming, a label, free room for text): one `look` there.

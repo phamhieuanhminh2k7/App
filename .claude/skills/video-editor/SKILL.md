@@ -19,7 +19,7 @@ The preview follows every `edit` in half a second. Nothing is rendered to look a
 ## Before you write calls
 Read once per conversation, when you need them:
 - `D:\Claude\App\format\FUNCTIONS.md`: every function, what it takes, when it refuses.
-- `PATTERNS.md` beside this file: the owner's look, as calls you can copy (a shot, chat lines, a card, a sticker with its number, a made-up scene, a reaction, the music, the ending).
+- `PATTERNS.md` beside this file: the owner's look, as calls you can copy (a shot, chat lines, a card, a sticker with its number, a made-up scene, a reaction, the music, the ending; transitions, speed ramps, typed and counting text, glitch, looks, motion blur, a card flip).
 
 Read only the parts you need of a long file (Grep for the function, then those lines).
 

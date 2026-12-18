@@ -81,6 +81,8 @@ def read(path): return json.load(open(path, encoding="utf-8"), object_pairs_hook
 # =====================================================================================================
 class Refused(Exception): pass
 norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
+BETWEEN = ("dissolve", "push", "slide", "whip", "zoom", "wipe", "iris", "mask")       # ways from one shot into the next: half before, half after the cut
+NUMBER = re.compile(r"\d[\d,]*(\.\d+)?")
 TIME = re.compile(r"^(?:marker\((?P<marker>[a-z0-9_]+)\)|(?P<item>[a-z][a-z0-9_]*)(?:\.say\((?P<say>[^()#]+?)(?: #(?P<nth>\d+))?\))?\.(?P<edge>start|end))(?: (?P<sign>[+-]) (?P<sec>[0-9.]+))?$")
 
 def merged(style, own):
@@ -246,7 +248,38 @@ class Project:
                     if t < a - 0.001 or t > b + 0.001: self.bad(i, f"one of its {what} begins at {t:.2f} s, outside the item ({a:.2f} to {b:.2f} s)")
                     elif e > b + 0.05: self.warnings.append((i, f"one of its {what} is cut short by {e - b:.2f} s"))
                 except Refused as err: self.bad(i, f"one of its {what}: {err}")
+        self.moves(i, it, tr, par, a, b)
         if m.get("length"): self.source(i, it, r, m, a, b)
+    def moves(self, i, it, tr, par, a, b):
+        """the newer ways in, ramps, reveals and effects: what each needs"""
+        R = self.p["resources"]; e = it.get("enter") if isinstance(it.get("enter"), dict) else {}; how = e.get("how"); shot = tr["kind"] == "shots" and not par
+        if how in BETWEEN and how != "dissolve":
+            if not shot: self.bad(i, f"'{how}' goes from one shot to the next, so only a shot has it. A thing comes in with pop or fade, or with changes")
+            elif tr["items"][0]["id"] == i: self.warnings.append((i, f"it is the first shot: its way in ('{how}') has no shot before it and is not seen"))
+            else:
+                prev = tr["items"][[x["id"] for x in tr["items"]].index(i) - 1]["id"]; pa, pb = self.span(prev)
+                if e["length"] / 2 > min(b - a, pb - pa) + 0.001: self.bad(i, f"its '{how}' ({e['length']} s) lies half in this shot and half in '{prev}': at most {2 * min(b - a, pb - pa):.2f} s here")
+            if how == "mask" and R.get(e.get("shape"), {}).get("type") != "image": self.bad(i, "a mask needs shape: a picture (image resource) of the project")
+            if isinstance(e.get("from"), (int, float)): self.bad(i, f"'{how}' comes from a side: left, right, up or down")
+        elif isinstance(e.get("from"), str): self.bad(i, f"'from' as a side is for push, slide, whip and wipe; for '{how}' it is a size")
+        if "ramp" in it:
+            w = [k[0] for k in it["ramp"]]
+            if w != sorted(set(w)) or w[0] != 0 or w[-1] > 1: self.bad(i, "the ramp's steps must begin at 0 and go up to 1")
+            if any(k[1] <= 0 for k in it["ramp"]): self.bad(i, "a speed in the ramp must be above 0 (for a still frame use trim with hold)")
+            if "own_sound" in it: self.bad(i, "a ramped shot has no own sound (its sound would not follow the picture): take own_sound away, or lay a sound over it")
+            if "hold" in it.get("source", {}): self.bad(i, "a still frame cannot be ramped")
+            if R.get(it.get("resource"), {}).get("fixed_speed"): self.bad(i, f"this must keep its own speed. {R[it['resource']]['fixed_speed']}")
+        rv = it.get("reveal")
+        if rv:
+            if rv["how"] == "count" and not NUMBER.search(it.get("text", "")): self.bad(i, "count needs a number in the text, for example \"1,000,000 views\"")
+            if "with" in rv:
+                if rv["how"] != "words": self.bad(i, "with goes with how: words")
+                elif self.items.get(rv["with"], {}).get("kind") != "voice": self.bad(i, f"with must name a voice line; '{rv['with']}' is not one")
+            elif "length" not in rv: self.bad(i, f"reveal {rv['how']} needs a length (seconds)" + (", or with: a voice line" if rv["how"] == "words" else ""))
+        for x in it.get("effects", []):
+            if it["kind"] in ("image", "text") and x["type"] != "motion_blur": self.bad(i, f"{'an image' if it['kind'] == 'image' else 'a text'} has only the effect motion_blur; '{x['type']}' goes on its shot")
+            if x["type"] in ("grade",) and not ({"look", "brightness", "contrast", "saturation", "color"} & set(x)): self.bad(i, "grade needs a look (warm, cold, vintage, punchy, noir) or brightness, contrast, saturation or color")
+            if x["type"] == "motion_blur" and it["kind"] in ("scene", "cutout", "box", "fill"): self.bad(i, f"motion_blur goes on moving footage, a sticker or a text, not on a {it['kind']}")
     def from_to(self, i, seen=()):
         """which seconds of its resource an item plays"""
         it = self.items[i]; s = it.get("source", {}); a, b = self.span(i)

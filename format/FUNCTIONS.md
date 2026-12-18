@@ -111,7 +111,7 @@ pictures, animations, music, sounds and small clips. Voice takes and recordings 
   hung on a word follows the word. Parts that cross the cut are cut too.
 - **Answers:** both ids with their times.
 - **Refuses:** inside a spoken word (it answers with the nearest gap); in an animation that must play whole; in the middle of a
-  movement, a flash or a way in or out; a scene that lays its pieces out together while they do not all show; a shot with its own
+  movement, a flash or a way in or out; a ramped shot; a text whose words are still coming in; a scene that lays its pieces out together while they do not all show; a shot with its own
   sound at another speed than its picture.
 - **From your history:** the music at the last banner, so that the ending could be muffled.
 
@@ -149,7 +149,7 @@ pictures, animations, music, sounds and small clips. Voice takes and recordings 
 ### set(items, name: value ...)
 **For:** how something looks or sounds.
 - **Inputs:** `items`: one, or a list. One or more properties: volume, loudness, speed, place, width, height, size, text, opacity, view (the
-  camera), effects, enter, exit, changes over time, length or end (how long it shows). `x`, `y`, `dx`, `dy` move it
+  camera), ramp (speed inside a shot), reveal (words that come in), effects, enter, exit, changes over time, length or end (how long it shows). `x`, `y`, `dx`, `dy` move it
   in the picture. `null` takes a property away. `items: "video"`: title, voice_level, final_loudness, outside. `items`: a file's
   id: its regions (added to those it has), anchor, recolor. `volume=1.4` is "louder by ear, on top of what it was". `loudness=
   "voice - 14"` is "where it should sit against the voice", and the engine works out the rest from the measurement.
@@ -187,6 +187,44 @@ pictures, animations, music, sounds and small clips. Voice takes and recordings 
 - **Answers:** its second, what moved.
 - **Refuses:** removing a marker that things hang on.
 - **From your history:** the moment "the feeling turns" at the last banner: picture, colours, music and voice all change there.
+
+---
+
+## Ways between shots, speed, words that come in, looks
+All are properties, given with `add` or `set`. Times hang on words like everything else. A wrong value is refused with what is allowed.
+
+### enter on a shot: the way from the shot before
+`{"do": "set", "items": "<shot>", "enter": {"how": "push", "from": "left", "length": 0.3}}`
+- **how:** `dissolve` (blends), `push` (pushes the old one out), `slide` (comes in over it), `whip` (a fast push with blur), `zoom` (flies through
+  the old one into the new), `wipe` (a straight edge crosses), `iris` (a circle opens from the middle), `mask` (a picture's shape opens: `"shape": "<image>"`).
+- **from:** `left`, `right`, `up`, `down`: the side the new shot comes from (push, slide, whip, wipe; right unless said).
+- It lies half before and half after the cut, so the cut stays on its word. Usual lengths: whip 0.2-0.3, push and slide 0.3-0.4, the others 0.4-0.7.
+- **Refuses:** on a thing that is not a shot (a sticker comes in with pop, fade, or changes); longer than twice the shorter of the two shots; mask
+  without a picture. On the first shot it is not seen (a warning).
+
+### ramp on footage: slow to fast inside one shot
+`{"do": "set", "items": "<shot>", "ramp": [[0, 1], [0.4, 0.25], [0.6, 3], [1, 1]]}`
+- [when, speed]: when 0..1 of the shot, as in `view`; speeds against each other. The shot still plays exactly its source (`trim` chooses it), so
+  only where it is slow or fast changes. The speed goes smoothly from step to step.
+- **The sound:** a ramped shot has no own sound (it would not follow the picture). Lay a sound over it (a whoosh on the fast part).
+- **Refuses:** steps that do not begin at 0 or go down; a speed of 0 (use `trim` with `hold`); own_sound; a still frame; footage that keeps its own speed.
+
+### reveal on a text: words that come in by themselves
+`"reveal": {"how": "letters", "length": 1.2}` types it; `{"how": "words", "length": 1}` one word after the other; `{"how": "words", "with": "line_04"}`
+each word when that voice line says it (words it does not say come with the one before); `{"how": "count", "length": 1.5}` counts the number in the
+text up from 0 (`from`: another start; `ease`: out unless said). The text keeps its place while it comes in. It starts with the text's own start.
+- **Refuses:** count without a number in the text; with that is not a voice line; letters or words without length or with.
+
+### effects (more)
+On a shot, beside the old ones: `vignette` (dark edges, strength 0 to 1), `glitch` (colours split and slices jump; strength in pixels, 14),
+`grade` (`look`: warm, cold, vintage, punchy, noir; or `brightness`, `contrast`, `saturation` with 1 = as it is, `color` a tint with `strength`
+0 to 1), `motion_blur` (the camera's own movement smears the footage; strength 1 = one frame). On a sticker or a text only `motion_blur`: it smears
+along its own movement. Each with `start` and `length` or `end`, or the whole item.
+
+### changes (more)
+- `turn`: degrees around the upright middle line, like a card turned over (0 flat, 90 from the side, 180 its back, mirrored). Stickers, texts, cut-outs.
+- `ease`: straight, smooth, pop, and `in` (starts slow), `out` (ends slow), `back` (backs up a little first), `bounce` (lands and bounces), `elastic`
+  (springs past several times).
 
 ---
 

@@ -1,18 +1,78 @@
 # Draws one moment of a project: Drawer(project file).frame(t) -> the whole picture at second t.
 import os; os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")                  # else numpy reserves a gigabyte of memory it never uses here
-import os, sys, math, bisect
+import os, sys, re, math, bisect
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageOps, ImageChops
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(os.path.dirname(HERE), "tools")]
 import check
+from check import BETWEEN, NUMBER, norm
 from media import Media, font
 
 EPS = 1e-6
 def clamp(u): return min(1.0, max(0.0, u))
 def smooth(u): u = clamp(u); return u * u * (3 - 2 * u)
 def pop(u): u = clamp(u); c = 1.9; return 1 + (c + 1) * (u - 1) ** 3 + c * (u - 1) ** 2
-EASE = {"straight": clamp, "smooth": smooth, "pop": pop}
+def ease_in(u): return clamp(u) ** 3
+def ease_out(u): return 1 - (1 - clamp(u)) ** 3
+def back(u): u = clamp(u); return 2.70158 * u ** 3 - 1.70158 * u * u
+def bounce(u):
+    u = clamp(u)
+    for edge, at, top in ((1 / 2.75, 0, 0), (2 / 2.75, 1.5 / 2.75, 0.75), (2.5 / 2.75, 2.25 / 2.75, 0.9375), (1.0, 2.625 / 2.75, 0.984375)):
+        if u < edge or edge == 1.0: return 7.5625 * (u - at) ** 2 + top
+def elastic(u): u = clamp(u); return u if u in (0, 1) else 2 ** (-10 * u) * math.sin((u * 10 - 0.75) * 2 * math.pi / 3) + 1
+EASE = {"straight": clamp, "smooth": smooth, "pop": pop, "in": ease_in, "out": ease_out, "back": back, "bounce": bounce, "elastic": elastic}
+SIDE = {"left": (-1, 0), "right": (1, 0), "up": (0, -1), "down": (0, 1)}       # where the new shot comes from
+LOOKS = {"warm": {"saturation": 1.15, "color": (255, 170, 90), "strength": 0.12}, "cold": {"saturation": 0.9, "color": (80, 140, 255), "strength": 0.12},
+         "vintage": {"contrast": 0.85, "saturation": 0.7, "brightness": 1.04, "color": (255, 210, 150), "strength": 0.18}, "punchy": {"contrast": 1.25, "saturation": 1.35}, "noir": {"saturation": 0, "contrast": 1.35, "brightness": 0.95}}
+def ramped(keys, u):
+    """how far through its footage a ramped shot is at share u of its time: the speed goes straight from step to step"""
+    def area(x):
+        out = 0.0
+        for (p, a), (q, b) in zip(keys, keys[1:]):
+            if x <= p: break
+            r = min(x, q); out += (a + a + (b - a) * (r - p) / (q - p)) / 2 * (r - p)
+        return out + keys[-1][1] * max(0.0, x - keys[-1][0])
+    return area(clamp(u)) / area(1.0)
+def smear(im, dx, dy, n=8):
+    """a picture smeared along dx, dy: copies laid one over the other, each lighter (as the preview does)"""
+    if abs(dx) < 1 and abs(dy) < 1: return im
+    a = np.asarray(im).astype(np.float32); out = a.copy(); H, W = a.shape[:2]
+    for j in range(n):
+        f = j / (n - 1) - 0.5; ox, oy = int(dx * f), int(dy * f); w = 1 / (j + 1)
+        if abs(ox) >= W or abs(oy) >= H: continue
+        to = out[max(0, oy):H + min(0, oy), max(0, ox):W + min(0, ox)]; to *= 1 - w; to += a[max(0, -oy):H - max(0, oy), max(0, -ox):W - max(0, ox)] * w
+    return Image.fromarray(np.clip(out + 0.5, 0, 255).astype(np.uint8), im.mode)
+def turned(im, deg):
+    """a picture turned around its upright middle line like a card, with a little perspective -> picture (as wide, a little taller), how much taller on each side"""
+    g = math.radians(deg); c = math.cos(g); p = 0.18 * math.sin(g); w, h = im.size; n = 24
+    if c < 0: im = ImageOps.mirror(im)
+    H = int(h * (1 + abs(p))) + 1; out = blank((w, H)); c = abs(c)
+    for j in range(n):
+        s0, s1 = j * w // n, (j + 1) * w // n
+        if s1 <= s0: continue
+        x0, x1 = int(w / 2 + (s0 - w / 2) * c), int(w / 2 + (s1 - w / 2) * c); hh = int(h * (1 - 2 * p * ((s0 + s1) / 2 / w - 0.5)))
+        if x1 <= x0 or hh < 1: continue
+        out.paste(im.crop((s0, 0, s1, h)).resize((x1 - x0, hh), Image.BILINEAR), (x0, (H - hh) // 2))
+    return out, (H - h) / 2
+def grade(im, e):
+    """brightness, contrast and saturation as the browser's filters do them, then a tint"""
+    g = {**LOOKS.get(e.get("look"), {}), **{k: v for k, v in e.items() if k in ("brightness", "contrast", "saturation", "color", "strength")}}
+    a = np.asarray(im).astype(np.float32) / 255; b, k, s = g.get("brightness", 1), g.get("contrast", 1), g.get("saturation", 1)
+    if b != 1: a = np.clip(a * b, 0, 1)
+    if k != 1: a = np.clip((a - 0.5) * k + 0.5, 0, 1)
+    if s != 1:
+        m = np.array([[0.213 + 0.787 * s, 0.715 - 0.715 * s, 0.072 - 0.072 * s], [0.213 - 0.213 * s, 0.715 + 0.285 * s, 0.072 - 0.072 * s], [0.213 - 0.213 * s, 0.715 - 0.715 * s, 0.072 + 0.928 * s]], np.float32)
+        a = np.clip(a @ m.T, 0, 1)
+    if "color" in g: a = a + (np.array(g["color"], np.float32) / 255 - a) * g.get("strength", 0.15)
+    return Image.fromarray((a * 255 + 0.5).astype(np.uint8))
+def glitch(im, t, k):
+    """the colours split sideways and a few slices jump"""
+    a = np.asarray(im).copy(); d = int(k * math.sin(t * 47)); a[..., 0] = np.roll(a[..., 0], d, axis=1); a[..., 2] = np.roll(a[..., 2], -d, axis=1); h = a.shape[0]
+    for n in range(4):
+        y = int((math.sin(t * 29 + n * 2.3) * 0.5 + 0.5) * (h - 40)); hh = 6 + 10 * n
+        a[y:y + hh] = np.roll(a[y:y + hh], int(k * 3 * math.sin(t * 71 + n * 1.7)), axis=1)
+    return Image.fromarray(a)
 def mix(a, b, k): return [mix(x, y, k) for x, y in zip(a, b)] if isinstance(a, (list, tuple)) else a + (b - a) * k
 def fade(im, k):
     if k >= 1: return im
@@ -34,12 +94,12 @@ def cannot(proj):
         for w in ("enter", "exit"):
             how = it.get(w, {}).get("how")
             if not how: continue
-            if shot: ok = ("dissolve", "flash", "fade") if w == "enter" else ("fade",)
+            if shot: ok = ("flash", "fade") + BETWEEN if w == "enter" else ("fade",)
             elif k in ("scene", "fill") or (k == "clip" and "width" not in it): ok = ("fade",)
             else: ok = ("pop", "fade") if w == "enter" else ("shrink", "fade")
-            if how not in ok: out.append(f"{i}: {w} '{how}' on a {k}")
+            if how not in ok and not (how in BETWEEN and not shot): out.append(f"{i}: {w} '{how}' on a {k}")
         heard = k in ("voice", "music", "sound")
-        out += [f"{i}: effect '{e['type']}' on a {k}" for e in it.get("effects", []) if (e["type"] == "muffle") != heard]
+        out += [f"{i}: effect '{e['type']}' on a {k}" for e in it.get("effects", []) if (e["type"] == "muffle") != heard or (k == "cutout" and e["type"] not in ("grey",))]
     return out
 
 class Drawer:
@@ -55,7 +115,7 @@ class Drawer:
         c = self.p["canvas"]; self.W, self.H, self.fps = c["width"], c["height"], c["fps"]
         self.zones = {"frame": [0, 0, self.W, self.H], **c["zones"]}; self.count = int(round(self.total * self.fps))
         self.starts = {tr["id"]: [self.span(i["id"])[0] for i in tr["items"]] for tr in self.p["tracks"] if tr["kind"] == "shots"}
-        self._ch, self._fx, self._crops, self._sprites, self._bg, self._vig, self._stack = {}, {}, {}, {}, {}, {}, {}
+        self._ch, self._fx, self._crops, self._sprites, self._bg, self._vig, self._stack, self._rv = {}, {}, {}, {}, {}, {}, {}, {}
 
     # ---------- times and values ----------
     def span(self, i): return self.proj.span(i)
@@ -97,7 +157,8 @@ class Drawer:
         return k
     def second(self, i, t):
         """which second of its footage an item shows at t"""
-        a, b = self.span(i); x, y = self.proj.from_to(i); return x + (y - x) * clamp((t - a) / max(EPS, b - a))
+        a, b = self.span(i); x, y = self.proj.from_to(i); u = clamp((t - a) / max(EPS, b - a)); r = self.it[i].get("ramp")
+        return x + (y - x) * (ramped(r, u) if r else u)
 
     # ---------- the camera and the cut-out pieces ----------
     def fit(self, w, h, cx, cy, zoom, zone):
@@ -169,11 +230,29 @@ class Drawer:
         if len(self._sprites) > 250: self._sprites.clear()
         self._sprites[key] = v; return v
     def paste(self, band, im, x, y, k=1.0):
-        if k > 0.003: im = fade(im, k); band.paste(im, (int(x), int(y)), im)
+        if k <= 0.003: return
+        im = fade(im, k); x, y = int(x), int(y)
+        if band.mode != "RGBA": band.paste(im, (x, y), im); return
+        l, tp = max(0, -x), max(0, -y)                                      # on a layer of its own: the see-through parts stay see-through
+        if l < im.width and tp < im.height: band.alpha_composite(im, (x + l, y + tp), (l, tp))
+    def put(self, band, i, t, sp, at, k):
+        """a thing's picture at its place (at(t) -> left, top). With motion_blur: smeared along the way it came during the last frame"""
+        fx = self.effects(i, t, ("motion_blur",))
+        if fx:
+            dt = min(fx[0][0].get("strength", 1) / self.fps, t - self.span(i)[0]); x, y = at(t); x0, y0 = at(t - dt)      # never from before it was there
+            if abs(x - x0) + abs(y - y0) >= 1:
+                lay = blank(band.size)
+                for j in range(8): self.paste(lay, sp, *at(t - dt * (1 - j / 7)), 1 / (j + 1))
+                self.paste(band, lay, 0, 0, k); return
+        self.paste(band, sp, *at(t), k)
+    def turn(self, i, t): d = self.val(i, "turn", 0, t) % 360; return 0 if abs(d) < 0.05 or abs(d - 360) < 0.05 else d
     def cutout(self, band, i, t):
         it = self.it[i]; im, _ = self.piece(i, t); k = self.cutout_scale(i, t); w, h = int(im.width * k), int(im.height * k)
         if w < 2 or h < 2: return
-        x, y = self.where(i, t); self.card(band, im.resize((w, h), Image.LANCZOS), int(x - w / 2), int(y - h / 2), int(it.get("corners", 0) * k), it, self.clear_now(i, t))
+        x, y = self.where(i, t); im = im.resize((w, h), Image.LANCZOS); d = self.turn(i, t)
+        if not d: self.card(band, im, int(x - w / 2), int(y - h / 2), int(it.get("corners", 0) * k), it, self.clear_now(i, t)); return
+        M = 48; lay = blank((w + 2 * M, h + 2 * M)); self.card(lay, im, M, M, int(it.get("corners", 0) * k), it, 1.0); lay, up = turned(lay, d)
+        self.paste(band, lay, int(x - w / 2) - M, int(int(y - h / 2) - M - up), self.clear_now(i, t))
     def card(self, band, im, x, y, r, it, k):
         """a picture with round corners, a thin edge and a soft shadow"""
         w, h = im.size; m = Image.new("L", im.size, 0); round_box(ImageDraw.Draw(m), [0, 0, w - 1, h - 1], r, fill=255)
@@ -189,9 +268,10 @@ class Drawer:
         src = (rn, it.get("recolor"), it.get("faces") == "left", n); im, ax, ay, tall = self.media.picture(*src)
         s = it["height"] * self.size_now(i, t) / tall; w, h = int(im.width * s), int(im.height * s); rot = self.val(i, "rotation", it.get("rotation", 0), t)
         if w < 2 or h < 2: return
-        key = (*src, w, h, it.get("shadow", False), round(rot, 1))
+        d = self.turn(i, t); key = (*src, w, h, it.get("shadow", False), round(rot, 1), round(d, 1))
         if key not in self._sprites:
             sp = im.resize((w, h), Image.LANCZOS); cx, cy = w / 2 - ax * s, h / 2 - ay * s       # from the standing point to the middle
+            if d: sp = turned(sp, d)[0]
             if rot:
                 sp = sp.rotate(rot, expand=True, resample=Image.BICUBIC); g = math.radians(-rot)
                 cx, cy = cx * math.cos(g) - cy * math.sin(g), cx * math.sin(g) + cy * math.cos(g)
@@ -200,18 +280,52 @@ class Drawer:
                 sh, m = soft_shadow(sp, 9, 0.5); lay = blank((sh.width + 6, sh.height + 12)); lay.paste(sh, (6, 12))
                 top = blank(lay.size); top.paste(sp, (m, m)); lay.alpha_composite(top); sp, ox, oy = lay, ox - m, oy - m
             self.keep(key, (sp, ox, oy))
-        sp, ox, oy = self._sprites[key]; x, y = self.where(i, t); self.paste(band, sp, round(x + ox), round(y + oy), self.clear_now(i, t))
+        sp, ox, oy = self._sprites[key]
+        def at(t): x, y = self.where(i, t); return round(x + ox), round(y + oy)
+        self.put(band, i, t, sp, at, self.clear_now(i, t))
     def text(self, band, i, t):
-        k = self.size_now(i, t)
-        if k < 0.02: return
-        sp, ax, ay, half = self._sprites.get(("text", i)) or self.keep(("text", i), self.words(self.it[i])); x, y = self.where(i, t)
-        if half:                                # a label never leaves the zone
-            x = min(max(x, half[0] * k + 8), band.width - half[0] * k - 8); y = min(max(y, half[1] * k + 8), band.height - half[1] * k - 8)
+        k = self.size_now(i, t); now = self.shown(i, t)
+        if k < 0.02 or not now: return
+        sp, ax, ay, half = self._sprites.get(("text", i, now)) or self.keep(("text", i, now), self.words(self.it[i], now))
         if abs(k - 1) > 0.002: sp = sp.resize((max(2, int(sp.width * k)), max(2, int(sp.height * k))), Image.LANCZOS)
-        self.paste(band, sp, round(x - ax * k), round(y - ay * k), self.clear_now(i, t))
-    def words(self, it):
-        """a text as a picture: -> picture, the point placed on x y, half the size of its label"""
+        up = 0; d = self.turn(i, t)
+        if d: sp, up = turned(sp, d)
+        def at(t):
+            x, y = self.where(i, t)
+            if half:                            # a label never leaves the zone
+                x = min(max(x, half[0] * k + 8), band.width - half[0] * k - 8); y = min(max(y, half[1] * k + 8), band.height - half[1] * k - 8)
+            return round(x - ax * k), round(y - ay * k - up)
+        self.put(band, i, t, sp, at, self.clear_now(i, t))
+    def shown(self, i, t):
+        """the words of a text at t: all, or as far as they have come in"""
+        it = self.it[i]; r = it.get("reveal"); s = it["text"]
+        if not r: return s
+        a = self.span(i)[0]
+        if r["how"] == "count":
+            m = NUMBER.search(s); num = m.group(); dec = len(num.split(".")[1]) if "." in num else 0; goal = float(num.replace(",", "")); first = r.get("from", 0)
+            v = first + (goal - first) * EASE[r.get("ease", "out")]((t - a) / r["length"])
+            v = goal if t >= a + r["length"] - EPS else round(v, dec) if dec else math.floor(v) if goal >= first else math.ceil(v)
+            return s[:m.start()] + (f"{v:,.{dec}f}" if "," in num else f"{v:.{dec}f}") + s[m.end():]
+        if i not in self._rv: self._rv[i] = self.reveal_times(i, a)
+        times, ends = self._rv[i]; n = bisect.bisect_right(times, t + EPS); return s[:ends[n - 1]] if n else ""
+    def reveal_times(self, i, a):
+        """when each letter or word comes, and where it ends in the text"""
+        it = self.it[i]; r = it["reveal"]; s = it["text"]
+        if r["how"] == "letters": ends = [j + 1 for j in range(len(s))]; return [a + j * r["length"] / len(s) for j in range(len(s))], ends
+        ws = [(m.end(), m.group()) for m in re.finditer(r"\S+", s)]; ends = [e for e, _ in ws]
+        if "length" in r and "with" not in r: return [a + j * r["length"] / len(ws) for j in range(len(ws))], ends
+        v = self.it[r["with"]]; va = self.span(r["with"])[0]; src = v.get("source", {}); said = [(norm(w["w"]), va + (w["s"] - src.get("from", 0)) / src.get("speed", 1)) for w in self.proj.m[v["resource"]]["words"]]
+        out, k, last = [], 0, a
+        for _, w in ws:
+            hit = next((j for j in range(k, len(said)) if said[j][0] == norm(w)), None)
+            if hit is not None: last = max(last, said[hit][1]); k = hit + 1
+            out.append(last)
+        return out, ends
+    def words(self, it, now=None):
+        """a text as a picture: -> picture, the point placed on x y, half the size of its label. now: only these first letters, where they stand in the whole (a count: this number)"""
+        if now is not None and it.get("reveal", {}).get("how") == "count": it, now = {**it, "text": now}, None
         size = it["size"]; f = font(it["font"], size); lines = it["text"].split("\n"); step = size * 1.32; col = tuple(it.get("color", (255, 255, 255)))
+        part = None if now is None or now == it["text"] and not it.get("reveal") else now.split("\n")
         wide = max(f.getlength(l) for l in lines); tall = step * len(lines); pad = int(size * 0.8) + 30; lb = it.get("label_box"); al = it.get("align", "center")
         bw, bh = (it.get("width", wide + size * 0.82), it.get("height", tall + size * 0.04)) if lb else (wide, tall)
         im = blank((int(max(bw, wide)) + 2 * pad, int(max(bh, tall)) + 2 * pad)); cx, cy = im.width / 2, im.height / 2
@@ -222,7 +336,10 @@ class Drawer:
             top = blank(im.size); round_box(ImageDraw.Draw(top), box, r, fill=tuple(lb["color"]) + (int(255 * lb.get("opacity", 1)),)); im.alpha_composite(top)
         def write(dy, **kw):
             lay = blank(im.size); d = ImageDraw.Draw(lay)
-            for n, l in enumerate(lines): d.text((x, cy + (n - (len(lines) - 1) / 2) * step + dy), l, font=f, anchor={"center": "mm", "left": "lm", "right": "rm"}[al], **kw)
+            for n, l in enumerate(lines):
+                y = cy + (n - (len(lines) - 1) / 2) * step + dy
+                if part is None: d.text((x, y), l, font=f, anchor={"center": "mm", "left": "lm", "right": "rm"}[al], **kw)
+                elif n < len(part) and part[n]: d.text((x - {"center": f.getlength(l) / 2, "left": 0, "right": f.getlength(l)}[al], y), part[n], font=f, anchor="lm", **kw)
             im.alpha_composite(lay)
         if not lb and it.get("shadow"): write(max(2, size * 0.06), fill=(0, 0, 0, 150), **({"stroke_width": max(2, int(size * 0.07)), "stroke_fill": (0, 0, 0, 110)} if it.get("outline") else {}))
         elif not lb and it.get("outline"): write(0, fill=(0, 0, 0, 255), stroke_width=max(2, int(size * 0.15)), stroke_fill=(0, 0, 0, 255))
@@ -274,9 +391,15 @@ class Drawer:
         return Image.composite(Image.new("RGB", band.size, tuple(col)), band, self._vig[band.size].point(lambda v: int(v * k)))
     def apply(self, band, i, t, kinds):
         for e, s, f in self.effects(i, t, kinds):
-            ty = e["type"]; k = e.get("strength", {"dim": 0.5, "edges": 0.5, "grey": 1, "flash": 0.8, "shake": 16}.get(ty)); left = 1 - (t - s) / (f - s)
+            ty = e["type"]; k = e.get("strength", {"dim": 0.5, "edges": 0.5, "vignette": 0.6, "grey": 1, "flash": 0.8, "shake": 16, "glitch": 14, "motion_blur": 1}.get(ty)); left = 1 - (t - s) / (f - s)
             if ty == "dim": band = band.point(lambda v: int(v * (1 - k)))
             elif ty == "edges": band = self.edges(band, e.get("color", (0, 0, 0)), k)
+            elif ty == "vignette": band = self.edges(band, (0, 0, 0), k)
+            elif ty == "grade": band = grade(band, e)
+            elif ty == "glitch": band = glitch(band, t, k)
+            elif ty == "motion_blur" and self.it[i]["kind"] == "clip" and "width" not in self.it[i]:       # the camera's own movement during the last frame
+                a = self.span(i)[0]; l, tp, w, h = self.window(i, t, band.size); l2, tp2, w2, h2 = self.window(i, max(a, t - 1 / self.fps), band.size)
+                band = smear(band, ((l + w / 2) - (l2 + w2 / 2)) * band.width / w * k, ((tp + h / 2) - (tp2 + h2 / 2)) * band.height / h * k)
             elif ty == "grey": band = Image.blend(band, ImageOps.grayscale(band).convert("RGB"), k)
             elif ty == "flash": band = Image.blend(band, Image.new("RGB", band.size, tuple(e.get("color", (255, 255, 255)))), clamp(k * left))
             elif ty == "drained":
@@ -291,7 +414,7 @@ class Drawer:
         return band
 
     # ---------- whole shots, whole frames ----------
-    UNDER = ("dim", "edges", "rewind"); OVER = ("grey", "drained", "flash", "shake")
+    UNDER = ("motion_blur", "dim", "edges", "vignette", "rewind"); OVER = ("grade", "grey", "drained", "glitch", "flash", "shake")
     def parts(self, band, i, t):
         """the things lying on a shot. dim, edges and rewind touch the footage and its cut-outs, not the stickers and words on top"""
         under = False; draw = {"cutout": self.cutout, "image": self.image, "text": self.text, "box": self.box}
@@ -312,12 +435,33 @@ class Drawer:
         return band
     def shots(self, tr, t, size):
         st = self.starts[tr["id"]]; ids = [x["id"] for x in tr["items"]]; n = max(0, bisect.bisect_right(st, t + EPS) - 1)
-        for m in (n, n + 1):                    # a dissolve lies half before and half after the cut
+        for m in (n, n + 1):                    # a way from one shot into the next lies half before and half after the cut
             if 0 < m < len(ids):
                 e = self.it[ids[m]].get("enter", {})
-                if e.get("how") == "dissolve" and abs(t - st[m]) < e["length"] / 2: return Image.blend(self.shot(ids[m - 1], t, size), self.shot(ids[m], t, size), smooth((t - st[m]) / e["length"] + 0.5))
+                if e.get("how") in BETWEEN and abs(t - st[m]) < e["length"] / 2: return self.between(self.shot(ids[m - 1], t, size), self.shot(ids[m], t, size), e, (t - st[m]) / e["length"] + 0.5, size)
         out = self.shot(ids[n], t, size); k = self.clear_now(ids[n], t)
         return out if k >= 1 else Image.blend(Image.new("RGB", size), out, clamp(k))
+    def between(self, old, new, e, u, size):
+        """the way from one shot into the next, u of the way through"""
+        how = e["how"]; W, H = size; dx, dy = SIDE[e.get("from") if isinstance(e.get("from"), str) else "right"]; k = smooth(u)
+        if how == "dissolve": return Image.blend(old, new, k)
+        if how in ("push", "slide", "whip"):
+            if how == "whip": k = smooth(k)
+            out = Image.new("RGB", size); x, y = int(dx * W * (1 - k)), int(dy * H * (1 - k))
+            out.paste(old, (0, 0) if how == "slide" else (x - dx * W, y - dy * H)); out.paste(new, (x, y))
+            return smear(out, dx * W * 0.3 * math.sin(math.pi * u), dy * H * 0.3 * math.sin(math.pi * u)) if how == "whip" else out
+        if how == "zoom":                       # flies into the old one, and the new one comes from far away
+            g = 3 ** k; out = old.resize(size, Image.BILINEAR, box=((W - W / g) / 2, (H - H / g) / 2, (W + W / g) / 2, (H + H / g) / 2)); w, h = int(W / 3 ** (1 - k)), int(H / 3 ** (1 - k))
+            top = out.copy(); top.paste(new.resize((w, h), Image.BILINEAR), (int((W - w) / 2), int((H - h) / 2))); return Image.blend(out, top, k)
+        m = Image.new("L", size, 0); d = ImageDraw.Draw(m)
+        if how == "wipe":
+            x, y = int(W * k), int(H * k)
+            if x > 0 and y > 0: d.rectangle(([0, 0, x - 1, H] if dx < 0 else [W - x, 0, W, H]) if dx else [0, 0, W, y - 1] if dy < 0 else [0, H - y, W, H], fill=255)
+        elif how == "iris": r = k * math.hypot(W, H) / 2; d.ellipse([W / 2 - r, H / 2 - r, W / 2 + r, H / 2 + r], fill=255)
+        elif how == "mask":
+            sh = self.media.picture(e["shape"])[0]; g = u * u * 2.2 * max(W, H) / max(sh.size); w, h = int(sh.width * g), int(sh.height * g)
+            if w >= 1 and h >= 1: m.paste(sh.getchannel("A").resize((w, h), Image.BILINEAR), (int((W - w) / 2), int((H - h) / 2)))
+        return Image.composite(new, old, m)
     def over(self, band, i, t):
         """something on an overlay track"""
         it = self.it[i]; kind = it["kind"]; small = {"text": self.text, "image": self.image, "cutout": self.cutout}

@@ -20,6 +20,7 @@ Several lines one under the other: several parts, the later ones with their own 
 A crewmate stands on its x, y. crewmate_body = fallen, crewmate_ejected = drifting. Moving: "changes":[{"at":"alibi.start","over":0.8,"set":{"x":1000}}]; fading: "set":{"opacity":0}.
 5. "We have to go back to the beginning" and the like: a fast rewind, the only shot that may run backwards: "source":{"from":42,"to":18},"effects":[{"type":"rewind"}], then the first picture of the game.
 6. When the same kind of picture came twice (chat, chat), make the third one different: the player who said it, a close-up, the place.
+7. A cut is plain unless the task asks for more. A transition is the later shot's "enter", half before and half after the cut: {"how":"whip","from":"left","length":0.25} (also push, slide, zoom, wipe, iris, dissolve). At most one in four cuts.
 EXTRAS on a shot (to = the shot's id): a sticker {"do":"add","to":"my_eyes","kind":"image","id":"eye","style":"sticker","resource":"pic_eye","height":250,"place":{"x":540,"y":250},"start":"my_eyes.start + 0.06"}; a number stuck to it: kind "text", style "heading", "text":"16 s","size":105,"place":{"on":"eye","dx":150,"dy":4}. A whole-shot effect: "effects":[{"type":"rewind"}] (also shake, flash, dim, edges, grey, drained).
 
 THE OWNER'S TASTE (binding)

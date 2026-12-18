@@ -1,6 +1,6 @@
 # The plan the preview draws from: every time worked out, every style filled in, every word and character as a small
 # picture. So the preview never has to understand the language, and its timing cannot differ from the finished video.
-import os, json, hashlib
+import os, json, math, hashlib
 from PIL import Image
 from draw import EPS
 
@@ -35,8 +35,17 @@ def make(dr, folder):
         if k == "box": rn = dr.it[it["on"]]["resource"] if "on" in it else dr.it[par]["resource"]; o["around"] = dr.region(rn, it["around"])
         if k == "text":
             o["words"] = it["text"]
-            def write(): im, ax, ay, half = dr.words(it); return [keep(im)], ax, ay, half
-            f, ax, ay, half = once(("text", json.dumps({x: it.get(x) for x in ("text", "size", "font", "color", "label_box", "align", "width", "height", "shadow", "outline")})), write); o["pic"] = {"file": f[0], "ax": ax, "ay": ay, "half": half}
+            look = {x: it.get(x) for x in ("text", "size", "font", "color", "label_box", "align", "width", "height", "shadow", "outline", "reveal")}
+            def pic(now=None):
+                def write(): im, ax, ay, half = dr.words(it, now); return [keep(im)], ax, ay, half
+                f, ax, ay, half = once(("text", json.dumps(look), now), write); return {"file": f[0], "ax": ax, "ay": ay, "half": half}
+            o["pic"] = pic()
+            if "reveal" in it:                  # as far as the words have come, at every frame: the preview takes the last step before its moment
+                o["steps"] = []
+                for n in range(math.ceil(a * dr.fps - 1e-6), math.ceil(b * dr.fps - 1e-6)):
+                    now = dr.shown(i, n / dr.fps)
+                    if not o["steps"] or o["steps"][-1][1] != now: o["steps"].append([n / dr.fps, now])
+                o["steps"] = [[at, pic(now) if now else None] for at, now in o["steps"]]
         if k == "image":
             rn = it["resource"]; r = dr.p["resources"][rn]
             def open_it(): pics = [dr.media.picture(rn, it.get("recolor"), it.get("faces") == "left", j) for j in range(len(dr.media.opened(rn)[0]))]; return [keep(p[0]) for p in pics], pics[0][1:]
@@ -50,6 +59,8 @@ def make(dr, folder):
             elif "glow" in bg:
                 size = tuple(map(int, dr.zone_of(i))); steps = sorted([(a, 0)] + [(c["at"], c["over"]) for c in o["changes"] if "glow" in c["set"]])
                 o["glows"] = [{"at": at, "over": over, "file": once(("glow", size, bg.get("strength"), tuple(dr.val(i, "glow", bg["glow"], at + over + EPS))), lambda: [[keep(dr.background(i, at + over + EPS, size))]])[0][0]} for at, over in steps]
+        if it.get("enter", {}).get("how") == "mask":
+            sh = dr.media.picture(it["enter"]["shape"])[0]; o["enter"] = {**it["enter"], "pic": once(("shape", dr.media.mark(it["enter"]["shape"])), lambda: [[keep(sh)]])[0][0], "w": sh.width, "h": sh.height}
         if "parts" in it: o["parts"] = [item(c["id"]) for c in it["parts"]]
         return o
     def rim(w, h): dr.edges(Image.new("RGB", (w, h)), (0, 0, 0), 0); return [[keep(Image.merge("LA", (Image.new("L", (w, h)), dr._vig[(w, h)])).convert("RGBA"))]]

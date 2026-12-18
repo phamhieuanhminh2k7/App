@@ -2,7 +2,7 @@
 # They work on the project as written (with its ties), never on bare seconds, so what hung together stays together.
 import os, re, json, gzip, time, copy, hashlib, difflib
 import check
-from check import Refused, TIME, norm
+from check import Refused, TIME, BETWEEN, norm
 
 line = lambda x: json.dumps(x, ensure_ascii=False)
 mmss = lambda s: f"{int(s) // 60}:{int(s) % 60:02d}"
@@ -193,8 +193,12 @@ class Changes:
             for w in was.m[it["resource"]]["words"]:
                 if w["s"] + 0.01 < x < w["e"] - 0.01: raise Refused(f"{t:.2f} s is inside the word \"{w['w']}\". The nearest gaps: {back(w['s']):.2f} s and {back(w['e']):.2f} s")
         if r.get("fixed_speed") and r["type"] == "animation": raise Refused(f"'{i}' must play whole. {r['fixed_speed']}")
+        if "reveal" in full:
+            if "length" not in full["reveal"] or t < a + full["reveal"]["length"]: raise Refused(f"the words of '{i}' are still coming in (reveal) at {t:.2f} s: cut after they are all there")
+            rest.pop("reveal", None)
+        if "ramp" in full: raise Refused(f"'{i}' changes its speed inside (ramp): take the ramp away (set ramp: null), cut, then give each half its own ramp")
         for w, s0, e0 in (("enter", a, a + full.get("enter", {}).get("length", 0)), ("exit", b - full.get("exit", {}).get("length", 0), b)):
-            if w in full and s0 + 1e-6 < t < e0 - 1e-6 and full[w]["how"] != "dissolve": raise Refused(f"{t:.2f} s is in the middle of its way {'in' if w == 'enter' else 'out'} ({s0:.2f} to {e0:.2f} s)")
+            if w in full and s0 + 1e-6 < t < e0 - 1e-6 and full[w]["how"] not in BETWEEN: raise Refused(f"{t:.2f} s is in the middle of its way {'in' if w == 'enter' else 'out'} ({s0:.2f} to {e0:.2f} s)")
         for x, w in ((it, "exit"), (rest, "enter")):
             if w in full:
                 x.pop(w, None)
@@ -226,7 +230,7 @@ class Changes:
             if s >= t - 1e-6: two.append(c); continue
             one.append(c)
             if e <= t + 1e-6: now.update(c["set"]); continue
-            start = {p: now.get(p, full.get(p, full.get("place", {}).get(p, 1.0 if p in ("scale", "opacity", "volume") else 0.0 if p == "rotation" else None))) for p in c["set"]}
+            start = {p: now.get(p, full.get(p, full.get("place", {}).get(p, 1.0 if p in ("scale", "opacity", "volume") else 0.0 if p in ("rotation", "turn") else None))) for p in c["set"]}
             if c.get("ease", "straight") != "straight" or any(not isinstance(v, (int, float)) for v in start.values()): raise Refused(f"{t:.2f} s is in the middle of a movement of '{i}' ({s:.2f} to {e:.2f} s): cut before or after it")
             k = (t - s) / c["over"]; goal = dict(c["set"]); now.update({p: round(start[p] + (goal[p] - start[p]) * k, 4) for p in goal})
             two.append({"at": first, "over": number(e - t), "set": goal}); c["over"] = number(t - s); c["set"] = {p: now[p] for p in goal}

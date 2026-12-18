@@ -4,16 +4,17 @@
 
 // ---------- what the plan holds ----------
 export type Color = [number, number, number];
-export type Effect = { type: string; strength?: number; color?: Color; s: number; f: number };
-type Change = { at: number; over: number; ease: "straight" | "smooth" | "pop"; set: Record<string, any> };
+export type Effect = { type: string; strength?: number; color?: Color; look?: string; brightness?: number; contrast?: number; saturation?: number; s: number; f: number };
+type Change = { at: number; over: number; ease: string; set: Record<string, any> };
 type Place = { x?: number; y?: number; on?: string; on_footage?: [number, number]; dx?: number; dy?: number };
-type InOut = { how: string; length: number; from?: number };
+type InOut = { how: string; length: number; from?: number | string; shape?: string; pic?: string; w?: number; h?: number };
+type Pic = { file: string; ax: number; ay: number; half: [number, number] | null };
 export type Item = {
   id: string; kind: string; a: number; b: number; changes: Change[]; effects: Effect[]; parts?: Item[]; resource?: string; src?: [number, number];
   view?: number[][]; camera_part?: [number, number]; place?: Place; width?: number; height?: number; drift?: [number, number]; opacity?: number; rotation?: number; enter?: InOut; exit?: InOut;
   corners?: number; edge?: Color; edge_width?: number; shadow?: boolean; color?: Color; background?: any;
   box?: number[]; k?: number; at?: [number, number]; cover?: { area: number[]; color: Color }[]; around?: number[]; on?: string;
-  pic?: { file: string; ax: number; ay: number; half: [number, number] | null }; size?: number; words?: string; pics?: string[]; ax?: number; ay?: number; tall?: number; lasts?: number;
+  pic?: Pic; steps?: [number, Pic | null][]; ramp?: number[][]; size?: number; words?: string; pics?: string[]; ax?: number; ay?: number; tall?: number; lasts?: number;
   blur?: { resource: string; center: [number, number]; strength: number; of?: string; second?: number }; glows?: { at: number; over: number; file: string }[];
 };
 export type Track = { id: string; kind: string; zone: [number, number, number, number]; zone_name: string; items: Item[] };
@@ -30,7 +31,25 @@ const EPS = 1e-6;
 const clamp = (u: number) => Math.min(1, Math.max(0, u));
 const smooth = (u: number) => { u = clamp(u); return u * u * (3 - 2 * u); };
 const pop = (u: number) => { u = clamp(u); const c = 1.9; return 1 + (c + 1) * (u - 1) ** 3 + c * (u - 1) ** 2; };
-const EASE = { straight: clamp, smooth, pop };
+const back = (u: number) => { u = clamp(u); return 2.70158 * u ** 3 - 1.70158 * u * u; };
+function bounce(u: number) { u = clamp(u); for (const [edge, at, top] of [[1 / 2.75, 0, 0], [2 / 2.75, 1.5 / 2.75, 0.75], [2.5 / 2.75, 2.25 / 2.75, 0.9375], [1, 2.625 / 2.75, 0.984375]]) if (u < edge || edge === 1) return 7.5625 * (u - at) ** 2 + top; return 1; }
+const elastic = (u: number) => { u = clamp(u); return u === 0 || u === 1 ? u : 2 ** (-10 * u) * Math.sin((u * 10 - 0.75) * 2 * Math.PI / 3) + 1; };
+const EASE: Record<string, (u: number) => number> = { straight: clamp, smooth, pop, in: (u: number) => clamp(u) ** 3, out: (u: number) => 1 - (1 - clamp(u)) ** 3, back, bounce, elastic };
+const SIDE: Record<string, [number, number]> = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };          // where the new shot comes from
+const BETWEEN = ["dissolve", "push", "slide", "whip", "zoom", "wipe", "iris", "mask"];
+const LOOKS: Record<string, Record<string, any>> = {
+  warm: { saturation: 1.15, color: [255, 170, 90], strength: 0.12 }, cold: { saturation: 0.9, color: [80, 140, 255], strength: 0.12 },
+  vintage: { contrast: 0.85, saturation: 0.7, brightness: 1.04, color: [255, 210, 150], strength: 0.18 }, punchy: { contrast: 1.25, saturation: 1.35 }, noir: { saturation: 0, contrast: 1.35, brightness: 0.95 },
+};
+/** how far through its footage a ramped shot is at share u of its time: the speed goes straight from step to step */
+function ramped(keys: number[][], u: number) {
+  const area = (x: number) => {
+    let out = 0;
+    for (let n = 0; n + 1 < keys.length; n++) { const [p, a] = keys[n], [q, b] = keys[n + 1]; if (x <= p) break; const r = Math.min(x, q); out += (a + a + (b - a) * (r - p) / (q - p)) / 2 * (r - p); }
+    const l = keys[keys.length - 1]; return out + l[1] * Math.max(0, x - l[0]);
+  };
+  return area(clamp(u)) / area(1);
+}
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
 const css = (c: number[], alpha = 1) => `rgba(${c[0]},${c[1]},${c[2]},${alpha})`;
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -64,7 +83,8 @@ function frame(rn: string, sec: number): ImageBitmap {
 const on = (i: Item, t: number) => i.a - EPS <= t && t < i.b - EPS;
 const share = (i: Item, t: number) => clamp((t - i.a) / Math.max(EPS, i.b - i.a));
 const cam = (i: Item, t: number) => i.camera_part ? mix(i.camera_part[0], i.camera_part[1], share(i, t)) : share(i, t);   // half of a cut shot goes through half of the camera's move
-const second = (i: Item, t: number) => i.src![0] + (i.src![1] - i.src![0]) * share(i, t);
+const second = (i: Item, t: number) => i.src![0] + (i.src![1] - i.src![0]) * (i.ramp ? ramped(i.ramp, share(i, t)) : share(i, t));
+const turnOf = (i: Item, t: number) => { const d = ((val(i, "turn", 0, t) % 360) + 360) % 360; return d < 0.05 || d > 359.95 ? 0 : d; };
 function val(i: Item, prop: string, v: number, t: number): number {
   for (const c of i.changes) if (prop in c.set && t >= c.at - EPS) v = c.over ? mix(v, c.set[prop], EASE[c.ease]((t - c.at) / c.over)) : c.set[prop];
   return v;
@@ -74,7 +94,7 @@ function grown(i: Item, t: number): number { const h = host(i); return val(i, "s
 function faded(i: Item, t: number): number { const h = host(i); return val(i, "opacity", i.opacity ?? 1, t) * (h ? faded(h, t) / (h.opacity || 1) : 1); }
 function sizeNow(i: Item, t: number): number {
   let k = 1;
-  if (i.enter?.how === "pop") { const f = i.enter.from ?? 0; k *= f + (1 - f) * pop((t - i.a) / i.enter.length); }
+  if (i.enter?.how === "pop") { const f = typeof i.enter.from === "number" ? i.enter.from : 0; k *= f + (1 - f) * pop((t - i.a) / i.enter.length); }
   if (i.exit?.how === "shrink") k *= 1 - smooth((t - (i.b - i.exit.length)) / i.exit.length);
   if (i.drift) k *= mix(i.drift[0], i.drift[1], share(i, t));
   return k * grown(i, t);
@@ -124,18 +144,50 @@ function cover(c: Ctx, color: string, w: number, h: number, how: GlobalComposite
 }
 
 // ---------- effects ----------
-const UNDER = ["dim", "edges", "rewind"], OVER = ["grey", "drained", "flash", "shake"];
+const UNDER = ["motion_blur", "dim", "edges", "vignette", "rewind"], OVER = ["grade", "grey", "drained", "glitch", "flash", "shake"];
 function edges(c: Ctx, color: Color, k: number, w: number, h: number) {
   const mask = pictures.get(plan.edges[`${w}x${h}`])!, s = sheet("edges", w, h);
   s.drawImage(mask, 0, 0); s.globalCompositeOperation = "source-in"; s.fillStyle = css(color); s.fillRect(0, 0, w, h);
   c.save(); c.globalAlpha = clamp(k); c.drawImage(s.canvas, 0, 0); c.restore();
 }
 function copyOf(c: Ctx, w: number, h: number) { const s = sheet("copy", w, h); s.drawImage(c.canvas, 0, 0, w, h, 0, 0, w, h); return s.canvas; }
+/** smeared along dx, dy: copies laid one over the other, each lighter */
+function smear(c: Ctx, dx: number, dy: number, w: number, h: number) {
+  if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+  const im = copyOf(c, w, h); c.save();
+  for (let j = 0; j < 8; j++) { const f = j / 7 - 0.5, x = Math.trunc(dx * f), y = Math.trunc(dy * f); if (Math.abs(x) >= w || Math.abs(y) >= h) continue; c.globalAlpha = 1 / (j + 1); c.drawImage(im, x, y); }
+  c.restore();
+}
+/** the colours split sideways and a few slices jump */
+function glitch(c: Ctx, t: number, k: number, w: number, h: number) {
+  const d = Math.trunc(k * Math.sin(t * 47)), im = copyOf(c, w, h);
+  const one = (name: string, color: string, off: number) => { const s = sheet(name, w, h); for (const x of [off - w, off, off + w]) s.drawImage(im, x, 0); s.globalCompositeOperation = "multiply"; s.fillStyle = color; s.fillRect(0, 0, w, h); return s.canvas; };
+  const r = one("glitch_r", "#f00", d), g = one("glitch_g", "#0f0", 0), b = one("glitch_b", "#00f", -d);
+  c.save(); c.globalCompositeOperation = "copy"; c.drawImage(r, 0, 0); c.globalCompositeOperation = "lighter"; c.drawImage(g, 0, 0); c.drawImage(b, 0, 0); c.restore();
+  for (let n = 0; n < 4; n++) {
+    const y = Math.trunc((Math.sin(t * 29 + n * 2.3) * 0.5 + 0.5) * (h - 40)), hh = Math.min(6 + 10 * n, h - y), dd = Math.trunc(k * 3 * Math.sin(t * 71 + n * 1.7)), im2 = copyOf(c, w, h);
+    for (const x of [dd - w, dd, dd + w]) c.drawImage(im2, 0, y, w, hh, x, y, w, hh);
+  }
+}
+/** brightness, contrast and saturation with the browser's own filters, then a tint */
+function grade(c: Ctx, e: Effect, w: number, h: number) {
+  const g: Record<string, any> = { ...LOOKS[e.look ?? ""] }; for (const k of ["brightness", "contrast", "saturation", "color", "strength"] as const) if (e[k] !== undefined) g[k] = e[k];
+  const f = [["brightness", "brightness"], ["contrast", "contrast"], ["saturation", "saturate"]].filter(([k]) => g[k] !== undefined && g[k] !== 1).map(([k, css]) => `${css}(${g[k]})`).join(" ");
+  if (f) { const im = copyOf(c, w, h); c.save(); c.filter = f; c.globalCompositeOperation = "copy"; c.drawImage(im, 0, 0); c.restore(); }
+  if (g.color) cover(c, css(g.color), w, h, "source-over", g.strength ?? 0.15);
+}
 function apply(c: Ctx, i: Item, t: number, kinds: string[], w: number, h: number) {
   for (const e of effects(i, t, kinds)) {
-    const left = 1 - (t - e.s) / (e.f - e.s), k = e.strength ?? ({ dim: 0.5, edges: 0.5, grey: 1, flash: 0.8, shake: 16 } as Record<string, number>)[e.type];
+    const left = 1 - (t - e.s) / (e.f - e.s), k = e.strength ?? ({ dim: 0.5, edges: 0.5, vignette: 0.6, grey: 1, flash: 0.8, shake: 16, glitch: 14, motion_blur: 1 } as Record<string, number>)[e.type];
     if (e.type === "dim") cover(c, "#000", w, h, "source-over", k);
     else if (e.type === "edges") edges(c, e.color ?? [0, 0, 0], k, w, h);
+    else if (e.type === "vignette") edges(c, [0, 0, 0], k, w, h);
+    else if (e.type === "grade") grade(c, e, w, h);
+    else if (e.type === "glitch") glitch(c, t, k, w, h);
+    else if (e.type === "motion_blur" && i.kind === "clip" && !i.width) {               // the camera's own movement during the last frame
+      const [l, tp, ww, hh] = camera(i, t, w, h), [l2, tp2, w2, h2] = camera(i, Math.max(i.a, t - 1 / plan.fps), w, h);
+      smear(c, ((l + ww / 2) - (l2 + w2 / 2)) * w / ww * k, ((tp + hh / 2) - (tp2 + h2 / 2)) * h / hh * k, w, h);
+    }
     else if (e.type === "grey") cover(c, "#808080", w, h, "saturation", k);
     else if (e.type === "flash") cover(c, css(e.color ?? [255, 255, 255]), w, h, "source-over", k * left);
     else if (e.type === "drained") { cover(c, "#808080", w, h, "saturation", 0.4); cover(c, "#000", w, h, "source-over", 0.1); edges(c, [10, 30, 60], 0.5, w, h); }
@@ -153,6 +205,31 @@ function apply(c: Ctx, i: Item, t: number, kinds: string[], w: number, h: number
 }
 
 // ---------- one thing at a time ----------
+/** a picture turned around its upright middle line like a card, with a little perspective -> the picture (as wide, a little taller), how much taller on each side */
+function turnPic(src: CanvasImageSource, w: number, h: number, deg: number): [HTMLCanvasElement, number] {
+  const g = deg * Math.PI / 180, cs = Math.cos(g), p = 0.18 * Math.sin(g), c = Math.abs(cs), H = Math.trunc(h * (1 + Math.abs(p))) + 1, a = sheet(`turn_a${depth}`, w, h), b = sheet(`turn_b${depth}`, w, H);
+  if (cs < 0) a.setTransform(-1, 0, 0, 1, w, 0);
+  a.drawImage(src, 0, 0, w, h);
+  for (let j = 0; j < 24; j++) {
+    const s0 = Math.trunc(j * w / 24), s1 = Math.trunc((j + 1) * w / 24); if (s1 <= s0) continue;
+    const x0 = Math.trunc(w / 2 + (s0 - w / 2) * c), x1 = Math.trunc(w / 2 + (s1 - w / 2) * c), hh = Math.trunc(h * (1 - 2 * p * ((s0 + s1) / 2 / w - 0.5)));
+    if (x1 > x0 && hh >= 1) b.drawImage(a.canvas, s0, 0, s1 - s0, h, x0, Math.trunc((H - hh) / 2), x1 - x0, hh);
+  }
+  return [b.canvas, (H - h) / 2];
+}
+/** a thing painted at its place; with motion_blur smeared along the way it came during the last frame */
+function smeared(c: Ctx, i: Item, t: number, alpha: number, paint: (p: Ctx, t: number) => void) {
+  const e = effects(i, t, ["motion_blur"])[0];
+  if (e) {
+    const dt = Math.min((e.strength ?? 1) / plan.fps, t - i.a), [x, y] = where(i, t), [x0, y0] = where(i, t - dt);      // never from before it was there
+    if (Math.abs(x - x0) + Math.abs(y - y0) >= 1) {
+      const [w, h] = zoneOf.get(i.id)!, s = sheet(`smear${depth}`, w, h);
+      for (let j = 0; j < 8; j++) { s.globalAlpha = 1 / (j + 1); paint(s, t - dt * (1 - j / 7)); }
+      c.save(); c.globalAlpha = alpha; c.drawImage(s.canvas, 0, 0); c.restore(); return;
+    }
+  }
+  c.save(); c.globalAlpha = alpha; paint(c, t); c.restore();
+}
 function roundBox(c: Ctx, x: number, y: number, w: number, h: number, r: number) { c.beginPath(); c.roundRect(x, y, w, h, Math.max(0, Math.min(r, w / 2, h / 2))); }
 /** a picture with round corners, a thin edge and a soft shadow. paint draws it at 0, 0 */
 function card(c: Ctx, i: Item, x: number, y: number, w: number, h: number, r: number, alpha: number, paint: (c: Ctx) => void) {
@@ -165,26 +242,39 @@ function card(c: Ctx, i: Item, x: number, y: number, w: number, h: number, r: nu
 }
 function cutout(c: Ctx, i: Item, t: number) {
   const b = i.box!, k = i.k! * sizeNow(i, t), w = Math.trunc((b[2] - b[0]) * k), h = Math.trunc((b[3] - b[1]) * k); if (w < 2 || h < 2) return;
-  const [x, y] = where(i, t), im = frame(i.resource!, second(i, t)), kx = w / (b[2] - b[0]), ky = h / (b[3] - b[1]);
-  card(c, i, Math.trunc(x - w / 2), Math.trunc(y - h / 2), w, h, Math.trunc((i.corners ?? 0) * k), clearNow(i, t), p => {
+  const [x, y] = where(i, t), im = frame(i.resource!, second(i, t)), kx = w / (b[2] - b[0]), ky = h / (b[3] - b[1]), d = turnOf(i, t), X = Math.trunc(x - w / 2), Y = Math.trunc(y - h / 2);
+  const paint = (p: Ctx) => {
     p.drawImage(im, b[0], b[1], b[2] - b[0], b[3] - b[1], 0, 0, w, h);
     for (const v of i.cover ?? []) { p.fillStyle = css(v.color); p.fillRect((v.area[0] - b[0]) * kx, (v.area[1] - b[1]) * ky, (v.area[2] - v.area[0] + 1) * kx, (v.area[3] - v.area[1] + 1) * ky); }
     for (const e of effects(i, t, ["grey"])) cover(p, "#808080", w, h, "saturation", e.strength ?? 1);
-  });
+  };
+  if (!d) return card(c, i, X, Y, w, h, Math.trunc((i.corners ?? 0) * k), clearNow(i, t), paint);
+  const M = 48, s = sheet(`cardturn${depth}`, w + 2 * M, h + 2 * M); card(s, i, M, M, w, h, Math.trunc((i.corners ?? 0) * k), 1, paint);
+  const [tc, up] = turnPic(s.canvas, w + 2 * M, h + 2 * M, d); c.save(); c.globalAlpha = clearNow(i, t); c.drawImage(tc, X - M, Math.trunc(Y - M - up)); c.restore();
 }
 function image(c: Ctx, i: Item, t: number) {
   const n = i.pics!.length > 1 ? Math.min(i.pics!.length - 1, Math.max(0, Math.trunc(second(i, t) / i.lasts! * i.pics!.length))) : 0;
-  const im = pictures.get(i.pics![n])!, s = i.height! * sizeNow(i, t) / i.tall!, alpha = clearNow(i, t), [x, y] = where(i, t), turn = val(i, "rotation", i.rotation ?? 0, t);
+  const im = pictures.get(i.pics![n])!, s = i.height! * sizeNow(i, t) / i.tall!, alpha = clearNow(i, t), turn = val(i, "rotation", i.rotation ?? 0, t), d = turnOf(i, t);
   if (im.width * s < 2 || im.height * s < 2 || alpha <= 0.003) return;
-  c.save(); c.globalAlpha = alpha; c.translate(x, y); if (turn) c.rotate(-turn * Math.PI / 180);
-  if (i.shadow) { c.shadowColor = "rgba(0,0,0,0.5)"; c.shadowBlur = 18; c.shadowOffsetX = 6; c.shadowOffsetY = 12; }
-  c.drawImage(im, -i.ax! * s, -i.ay! * s, im.width * s, im.height * s); c.restore();
+  let pic: CanvasImageSource = im, px = -i.ax! * s, py = -i.ay! * s, pw = im.width * s, ph = im.height * s;
+  if (d) { const [tc, up] = turnPic(im, Math.trunc(pw), Math.trunc(ph), d); pic = tc; py -= up; pw = tc.width; ph = tc.height; }
+  smeared(c, i, t, alpha, (p, tt) => {
+    const [x, y] = where(i, tt); p.save(); p.translate(x, y); if (turn) p.rotate(-turn * Math.PI / 180);
+    if (i.shadow) { p.shadowColor = "rgba(0,0,0,0.5)"; p.shadowBlur = 18; p.shadowOffsetX = 6; p.shadowOffsetY = 12; }
+    p.drawImage(pic, px, py, pw, ph); p.restore();
+  });
 }
 function text(c: Ctx, i: Item, t: number, zw: number, zh: number) {
-  const k = sizeNow(i, t), p = i.pic!, im = pictures.get(p.file)!; if (k < 0.02) return;
-  let [x, y] = where(i, t);
-  if (p.half) { x = Math.min(Math.max(x, p.half[0] * k + 8), zw - p.half[0] * k - 8); y = Math.min(Math.max(y, p.half[1] * k + 8), zh - p.half[1] * k - 8); }
-  c.save(); c.globalAlpha = clearNow(i, t); c.drawImage(im, Math.round(x - p.ax * k), Math.round(y - p.ay * k), im.width * k, im.height * k); c.restore();
+  const k = sizeNow(i, t); let p = i.pic!;
+  if (i.steps) { let q: Pic | null = null; for (const [at, x] of i.steps) { if (at > t + EPS) break; q = x; } if (!q) return; p = q; }       // words that come in by themselves: as far as they have come
+  if (k < 0.02) return;
+  const im = pictures.get(p.file)!, d = turnOf(i, t); let pic: CanvasImageSource = im, pw = im.width * k, ph = im.height * k, up = 0;
+  if (d) { const [tc, u] = turnPic(im, Math.abs(k - 1) > 0.002 ? Math.max(2, Math.trunc(pw)) : im.width, Math.abs(k - 1) > 0.002 ? Math.max(2, Math.trunc(ph)) : im.height, d); pic = tc; pw = tc.width; ph = tc.height; up = u; }
+  smeared(c, i, t, clearNow(i, t), (q, tt) => {
+    let [x, y] = where(i, tt);
+    if (p.half) { x = Math.min(Math.max(x, p.half[0] * k + 8), zw - p.half[0] * k - 8); y = Math.min(Math.max(y, p.half[1] * k + 8), zh - p.half[1] * k - 8); }
+    q.drawImage(pic, Math.round(x - p.ax * k), Math.round(y - p.ay * k - up), pw, ph);
+  });
 }
 function box(c: Ctx, i: Item, t: number, zw: number, zh: number) {
   const a = i.around!, o = i.on ? items.get(i.on)! : null; let kx: number, ky: number, x: number, y: number;
@@ -240,8 +330,33 @@ function shot(c: Ctx, i: Item, t: number, w: number, h: number) {
 /** which shots are seen at t, and how far the second one has come in */
 function current(tr: Track, t: number): [Item, Item | null, number] {
   const L = tr.items; let n = 0; while (n + 1 < L.length && L[n + 1].a <= t + EPS) n++;
-  for (const m of [n, n + 1]) if (m > 0 && m < L.length) { const e = L[m].enter; if (e?.how === "dissolve" && Math.abs(t - L[m].a) < e.length / 2) return [L[m - 1], L[m], smooth((t - L[m].a) / e.length + 0.5)]; }
+  for (const m of [n, n + 1]) if (m > 0 && m < L.length) { const e = L[m].enter; if (e && BETWEEN.includes(e.how) && Math.abs(t - L[m].a) < e.length / 2) return [L[m - 1], L[m], (t - L[m].a) / e.length + 0.5]; }
   return [L[n], null, 0];
+}
+/** the way from one shot (drawn on s) into the next (on n), u of the way through */
+function between(s: Ctx, n: Ctx, e: InOut, u: number, W: number, H: number) {
+  const [dx, dy] = SIDE[typeof e.from === "string" ? e.from : "right"], how = e.how; let k = smooth(u);
+  if (how === "dissolve") { s.globalAlpha = k; s.drawImage(n.canvas, 0, 0); s.globalAlpha = 1; return; }
+  if (how === "push" || how === "slide" || how === "whip") {
+    if (how === "whip") k = smooth(k);
+    const x = Math.trunc(dx * W * (1 - k)), y = Math.trunc(dy * H * (1 - k));
+    if (how !== "slide") { const old = copyOf(s, W, H); cover(s, "#000", W, H); s.drawImage(old, x - dx * W, y - dy * H); }
+    s.drawImage(n.canvas, x, y);
+    if (how === "whip") smear(s, dx * W * 0.3 * Math.sin(Math.PI * u), dy * H * 0.3 * Math.sin(Math.PI * u), W, H);
+    return;
+  }
+  if (how === "zoom") {                                                 // flies into the old one, and the new one comes from far away
+    const g = 3 ** k, old = copyOf(s, W, H), w = Math.trunc(W / 3 ** (1 - k)), h = Math.trunc(H / 3 ** (1 - k));
+    s.drawImage(old, (W - W / g) / 2, (H - H / g) / 2, W / g, H / g, 0, 0, W, H); s.globalAlpha = k; s.drawImage(n.canvas, Math.trunc((W - w) / 2), Math.trunc((H - h) / 2), w, h); s.globalAlpha = 1; return;
+  }
+  s.save(); s.beginPath();
+  if (how === "wipe") { const x = Math.trunc(W * k), y = Math.trunc(H * k); if (dx) s.rect(dx < 0 ? 0 : W - x, 0, x, H); else s.rect(0, dy < 0 ? 0 : H - y, W, y); s.clip(); s.drawImage(n.canvas, 0, 0); }
+  else if (how === "iris") { s.arc(W / 2, H / 2, k * Math.hypot(W, H) / 2, 0, 2 * Math.PI); s.clip(); s.drawImage(n.canvas, 0, 0); }
+  else if (how === "mask") {
+    const g = u * u * 2.2 * Math.max(W, H) / Math.max(e.w!, e.h!), w = Math.trunc(e.w! * g), h = Math.trunc(e.h! * g);
+    if (w >= 1 && h >= 1) { const m = sheet("mask", W, H); m.drawImage(pictures.get(e.pic!)!, Math.trunc((W - w) / 2), Math.trunc((H - h) / 2), w, h); m.globalCompositeOperation = "source-in"; m.drawImage(n.canvas, 0, 0); s.drawImage(m.canvas, 0, 0); }
+  }
+  s.restore();
 }
 function over(c: Ctx, i: Item, t: number, w: number, h: number) {
   if (["text", "image", "cutout"].includes(i.kind)) return draw(c, i, t, w, h);
@@ -263,7 +378,7 @@ function drawAll(c: Ctx, t: number) {
     if (tr.kind === "shots") {
       if (!tr.items.length) continue;
       const [one, two, k] = current(tr, t), s = sheet("band", w, h); shot(s, one, t, w, h);
-      if (two) { const s2 = sheet("band2", w, h); shot(s2, two, t, w, h); s.globalAlpha = k; s.drawImage(s2.canvas, 0, 0); s.globalAlpha = 1; } else cover(s, "#000", w, h, "source-over", 1 - clearNow(one, t));
+      if (two) { const s2 = sheet("band2", w, h); shot(s2, two, t, w, h); between(s, s2, two.enter!, k, w, h); } else cover(s, "#000", w, h, "source-over", 1 - clearNow(one, t));
       if (outside.fill === "blurred_copy" && tr.zone_name === outside.of && (w !== W || h !== H)) {
         const [l, tp, ww, hh] = fit(w, h, w / 2, h / 2, 1, W, H); soft(c, s.canvas, l, tp, ww, hh, W, H, 4, 5 * H / hh); cover(c, "#000", W, H, "source-over", 1 - (outside.brightness ?? 1));
       }
