@@ -19,7 +19,7 @@ def free_mb():
     except OSError: return None
 def allowance_page(name=None):
     """the three things asked before a skill is made, and what each option means"""
-    a = R.allowance(name) if name else {**R.DEFAULT_ALLOWANCE}
+    a = R.allowance(name or None)
     return {"allowance": {"storage_mb": a["storage_mb"], "source": a["source"], "credits_per_video": a["credits_per_video"]}, "sources": SOURCES, "free_mb": free_mb(), "used_mb": R.used(name)["storage_mb"] if name else 0, "credits_per_dollar": C.PER_DOLLAR}
 def clean_allowance(a):
     """what a page sent -> the allowance in its true shape (plain ValueError otherwise)"""

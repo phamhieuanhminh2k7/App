@@ -247,8 +247,11 @@ def needs(name):
     n = slug(name); d = show(n); out = []
     for m in d.get("material") or []:
         f = [x for x in [m.get("path")] if x]
-        out.append({"id": m.get("id"), "what": m.get("what", ""), "why": m.get("why", ""), "kind": "file", "required": True, "many": (m.get("key") or m.get("id")) in ("meme", "voice", "sounds"), "files": f, "there": bool(m.get("have")),
-                    "instead": m.get("used_instead", ""), "where": m.get("there_in", ""), "trusted": m.get("trusted") is not False, "note": FU.plain(m.get("note") or "")})
+        key = m.get("key") or m.get("id"); held = _held(n, RES_KINDS.get(key, ())) if key != "voice" else []
+        there = bool(m.get("have")) or bool(held) or (key == "voice" and bool((d.get("sound") or {}).get("voice")))
+        where = m.get("there_in", "") or (f"its resources ({len(held)})" if held else "the voice service makes them" if key == "voice" and there else "")
+        out.append({"id": m.get("id"), "what": m.get("what", ""), "why": m.get("why", ""), "kind": "file", "required": True, "many": key in ("meme", "voice", "sounds"), "files": f, "there": there,
+                    "instead": re.sub(r"\s*\(a voice from a paid service only with your yes\)", "", m.get("used_instead", "")), "where": where, "trusted": m.get("trusted") is not False, "note": FU.plain(m.get("note") or "")})
     if out: return out
     for x in d.get("needs") or []:
         files = [f for f in (x.get("files") or [])]
@@ -328,3 +331,301 @@ def run_on_plan(name, rid):
     if not r or not r["goes_on"]: raise ValueError("this video cannot be gone on with")
     return r
 def run_on_command(name, rid): return ["skill_run.py", known(name), f"--resume={rid}", "--go"]
+
+# ---------- the canvas: a skill drawn as boxes joined by lines (plugs on the left, what it does in the middle, what comes out on the right) ----------
+# A new skill starts as a DRAFT (no file yet: skills.py makes a file only from something to learn from). The draft and the owner's "run without it"
+# choices are kept in the app's own state folder, beside app.json; nothing of the skill file is changed here.
+def canvas_dir(): return os.path.join(os.path.dirname(os.environ.get("APP_NOTE") or os.path.join(APP, "cache", "app.json")), "skill_canvas")
+def _cfile(n): return os.path.join(canvas_dir(), f"{slug(n)}.json")
+def canvas_state(n):
+    try:
+        with open(_cfile(n), encoding="utf-8") as f: d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError): return {}
+def _csave(n, d):
+    os.makedirs(canvas_dir(), exist_ok=True); t = _cfile(n) + ".tmp"
+    with open(t, "w", encoding="utf-8") as f: json.dump(d, f, ensure_ascii=False, indent=1)
+    os.replace(t, _cfile(n))
+def is_draft(n): return bool(canvas_state(n).get("draft")) and not file_of(n)
+def drafts():
+    """the skills started on the canvas whose file is not made yet -> [card]"""
+    out = []
+    try: L = sorted(os.listdir(canvas_dir()))
+    except OSError: return out
+    have = listed()
+    for f in L:
+        if not f.endswith(".json"): continue
+        n = f[:-5]; d = canvas_state(n)
+        if not d.get("draft") or n in have: continue
+        out.append({"name": n, "title": d.get("title") or pretty(n), "about": d.get("about") or "", "draft": True, "created": d.get("created", ""), "missing": len(graph(n)["build"]["missing"])})
+    return out
+def new_draft():
+    """an empty skill at once, with a name the owner changes in the top bar"""
+    have = set(listed()) | {x["name"] for x in drafts()}; i = 1
+    while (n := "new_skill" + (f"_{i}" if i > 1 else "")) in have or os.path.isfile(_cfile(n)) or progress(n): i += 1
+    _csave(n, {"draft": True, "title": "New skill" + (f" {i}" if i > 1 else ""), "about": "", "videos": [], "examples": [], "words": "", "created": time.strftime("%Y-%m-%d %H:%M"), "without": []}); return n
+def draft_set(n, a):
+    """what the owner plugged in or typed on the canvas. A draft keeps name, about, videos, examples, words, allowance; any skill keeps 'run without it'"""
+    n = slug(n); d = canvas_state(n); draft = is_draft(n)
+    if not draft and not file_of(n): raise ValueError("there is no skill called that")
+    if "without" in a:
+        d["without"] = sorted({str(x)[:80] for x in a.get("without") or []})
+    if draft:
+        for k in ("about", "words"):
+            if k in a: d[k] = str(a.get(k) or "")[:8000 if k == "words" else 200]
+        for k in ("videos", "examples"):
+            if k in a: d[k] = [str(x).replace("\\", "/") for x in a.get(k) or []][:200]
+        if isinstance(a.get("allowance"), dict): d["allowance"] = a["allowance"]
+        if "title" in a:
+            t = " ".join(str(a.get("title") or "").split())[:60]; m = slug(t)
+            if not m: raise ValueError("give it a name")
+            if m != n:
+                if m in listed() or os.path.isfile(_cfile(m)) or progress(m): raise ValueError(f"there is a skill called {t} already: choose another name")
+                d["title"] = t; _csave(m, d)
+                try: os.remove(_cfile(n))
+                except OSError: pass
+                return m
+            d["title"] = t
+    _csave(n, d); return n
+def draft_drop(n):
+    n = slug(n)
+    if not is_draft(n): raise ValueError("only a skill that is not made yet can be thrown away here")
+    os.remove(_cfile(n))
+def draft_body(n):
+    d = canvas_state(n); return {"name": slug(n), "about": d.get("about") or "", "videos": d.get("videos") or [], "examples": d.get("examples") or [], "words": d.get("words") or "", **({"allowance": d["allowance"]} if isinstance(d.get("allowance"), dict) else {})}
+
+RES_KINDS = {"meme": ("picture", "clip"), "sounds": ("sound",), "watermark": ("watermark", "picture"), "music": ("music",)}
+def _held(n, kinds, tags=()):
+    try:
+        import resources as R
+        return [x for x in R.items("skill", n) if x.get("kind") in kinds and (not tags or set(tags) & set(x.get("tags") or []))]
+    except Exception: return []
+def _short(t, most=70):
+    t = " ".join(str(t or "").split()); t = re.sub(r"\byour own\b|\bthe owner's\b", "your", t); return t if len(t) <= most else t[:most - 1].rsplit(" ", 1)[0] + "..."
+def key_there():
+    try: import voice as V; return os.path.isfile(V.key_file())
+    except Exception: return False
+MODEL = {"opus": "Opus", "sonnet": "Sonnet", "haiku": "Haiku", "fable": "Fable", "code": "code"}
+# The boxes come from DATA: skills/CANVAS.json (lanes, box kinds, `when` and `need` words, the bar's sentences; why: skills/CANVAS.md). This file only makes
+# one small real check for every word of `when` and `need`, and fills the boxes the file names; the page draws whatever comes out.
+def canvas_spec():
+    f = os.path.join(SK.SKILLS, "CANVAS.json")
+    with open(f if os.path.isfile(f) else os.path.join(SKILLS, "CANVAS.json"), encoding="utf-8") as h: return json.load(h)
+def claude_there():
+    import shutil
+    return bool(shutil.which("claude") or shutil.which("claude.exe") or os.path.isfile(os.path.join(os.environ.get("APPDATA", ""), "npm", "claude.cmd")))
+def _uses(n):
+    """how many skills use each service"""
+    out = {"claude": 0, "voice": 0}
+    for m in listed():
+        try: d = show(m)
+        except Exception: continue
+        out["claude"] += 1; out["voice"] += bool((d.get("sound") or {}).get("voice"))
+    return out
+class Facts:
+    """the skill's real facts, measured once per drawing"""
+    def __init__(self, n, draft, cs, d):
+        self.n, self.draft, self.cs, self.d = n, draft, cs, d
+        self.videos = cs.get("videos") or [] if draft else []
+        self.examples = (cs.get("examples") or []) if draft else (d.get("examples") or [])
+        self.words = (cs.get("words") or "").strip() if draft else ""
+        self.rules = [] if draft else [r for r in d.get("rules") or [] if r.get("active", True)]
+        self.findings = [] if draft else (d.get("style") or {}).get("findings") or []
+        self.snd = {} if draft else d.get("sound") or {}
+        self.built = (not draft) and d.get("state") in ("ready", "trial", "automated") and bool(d.get("pieces"))
+        self.jobs = [] if draft else [j for j in d.get("jobs") or [] if isinstance(j, dict)]
+        self.key = key_there(); self.claude = claude_there(); self.without = set(cs.get("without") or [])
+        self.material = [] if draft else self.items()
+    def items(self):
+        out = []
+        for m in self.d.get("material") or []:
+            key = m.get("key") or m.get("id")
+            if key == "voice" and self.snd.get("voice"): continue                   # voices come from the voice service: its own plug
+            H = _held(self.n, RES_KINDS.get(key, ()))
+            out.append({"id": str(m.get("id")), "what": m.get("what") or key, "there": bool(m.get("have")) or bool(H), "count": len(H), "mb": round(sum(float(x.get("size_mb") or 0) for x in H), 1), "fallback": m.get("used_instead") or "nothing in its place"})
+        if self.snd.get("music") or self.snd.get("effects"):
+            try:
+                import skill_sound; miss = skill_sound.needs(self.d, self.n)
+            except Exception: miss = []
+            for k, label, on in (("music", "Music", self.snd.get("music")), ("sound", "Sound effects", self.snd.get("effects"))):
+                if not on: continue
+                mk = [x for x in miss if x[0] == k]; H = _held(self.n, (k,))
+                out.append({"id": k, "what": label, "there": not mk, "count": len(H), "mb": round(sum(float(x.get("size_mb") or 0) for x in H), 1), "fallback": "the video has no " + label.lower(), "lack": mk})
+        for x in out: x["without"] = ("res:" + x["id"]) in self.without
+        return out
+    def when(self, w):
+        """a `when` of CANVAS.json: words joined by |"""
+        def one(t):
+            t = t.strip()
+            if t == "always": return True
+            if t == "built": return self.built
+            if t == "learning": return not self.built
+            if t.startswith("has:sound."): return bool(self.snd.get(t[10:]))
+            if t == "has:find": return any(j.get("id") == "find" for j in self.jobs) or any(isinstance(b, dict) and b.get("find") for b in (self.d.get("beats") or {}).values()) if isinstance(self.d.get("beats"), dict) else any(j.get("id") == "find" for j in self.jobs)
+            if t == "has:style": return bool(self.findings)
+            if t == "missing:material": return any(not x["there"] and not x["without"] for x in self.material)
+            print("CANVAS.json: unknown when", t, flush=True); return False
+        return any(one(t) for t in str(w or "always").split("|"))
+    def need(self, k):
+        """one `need` of CANVAS.json -> (met, plain words of what is missing)"""
+        if k == "name": return True, ""
+        if k == "videos": return bool(self.videos or self.findings), "finished videos to learn from"
+        if k == "examples>=2": return len(self.examples) >= 2, f"two videos made in the app as examples ({len(self.examples)} of 2)"
+        if k == "words": return bool(self.words or self.rules), "your own words"
+        if k == "style|words": return bool(self.findings or self.words or self.rules), "a style (from finished videos) or your own words"
+        if k == "service:claude": return self.claude, "Claude signed in for this app"
+        if k == "service:voice": return self.key, "the voice key file (its path is set and a file is there)"
+        if k == "allowance": return True, ""
+        if k == "built": return self.built, "it is built"
+        if k == "writer": return any(j.get("who") in ("opus", "sonnet", "haiku", "fable", "code") for j in self.jobs if j.get("id") in ("beats", "edl", "words")) or bool(self.d.get("writer")), "a model for its writer"
+        if k == "inputs": return True, ""                                          # asked in the form of every video
+        if k == "material":
+            L = [x["what"] for x in self.material if not x["there"] and not x["without"]]
+            return not L, "every resource there, or switched to run without it"
+        print("CANVAS.json: unknown need", k, flush=True); return False, k
+PROOF = {"whole video": "proven on a whole video", "tested alone": "tested alone", None: "not tested", "": "not tested"}
+def _job_words(j): return f"{MODEL.get(j.get('who'), j.get('who') or 'nobody')}, {PROOF.get(j.get('proven'), str(j.get('proven')))}"
+def graph(name, live=(), work=()):
+    """the canvas of one skill, from skills/CANVAS.json and real checks: lanes, boxes {id, lane, kind, label, line, state, panel, missing, compulsory, ...},
+    lines [from, to], the bar's sentence and what is missing to build and to run. state: plugged | ready | needs | unbuilt | working | failed | limit | optional | without | add"""
+    n = slug(name); draft = is_draft(n); cs = canvas_state(n)
+    d = {} if draft else show(n)
+    if not draft and not d: raise ValueError(f"there is no skill called {pretty(n)}")
+    spec = canvas_spec(); F = Facts(n, draft, cs, d); B = []; uses = _uses(n)
+    claimed = {x for k in spec["boxes"] for x in k.get("jobs") or []}
+    hist = (d.get("history") or [])[-1:] if not draft else []
+    last = hist[0] if hist else {}
+    def add(k, bid, label, line, extra=None):
+        need = [(x, *F.need(x)) for x in k.get("needs") or []]; miss = [w for _, ok, w in need if not ok]; comp = k.get("compulsory", "optional"); kind = k.get("kind")
+        if extra and extra.get("state"): st = extra["state"]
+        elif kind in ("plug", "each_material", "each_input"): st = "plugged" if not miss else "without" if (extra or {}).get("without") else "optional" if comp in ("optional", "required_flag") else "needs"
+        elif kind == "out": st = "ready"
+        elif kind == "step" and comp == "for_build" and not F.built: st = "unbuilt"
+        elif miss and F.built and comp == "for_follow": st = "optional"
+        else: st = "ready" if not miss else "unbuilt" if not F.built and comp in ("for_build", "for_run") and miss != [F.need("service:claude")[1]] else "optional" if comp == "optional" else "needs"
+        B.append({"id": bid, "lane": k.get("lane"), "kind": "plug" if kind in ("plug", "each_material", "each_input") else kind, "group": k.get("group", ""), "label": label, "line": line, "state": st,
+                  "panel": k.get("panel", "what"), "compulsory": comp, "missing": miss, "gives": list(k.get("gives") or []), "drop": bool(k.get("drop")), "can_without": comp == "for_run_or_without",
+                  "creation_step": k.get("creation_step"), "run_step": k.get("run_step"), "faint": False, **{x: y for x, y in (extra or {}).items() if x not in ("state", "without")}})
+    for k in spec["boxes"]:
+        kind = k.get("kind"); bid = k["id"]
+        if kind == "group": continue
+        if not F.when(k.get("when")):
+            if k.get("else") == "add": B.append({"id": bid, "lane": k.get("lane"), "kind": "plug", "group": k.get("group", ""), "label": k.get("add_title") or "+", "line": "Add it to this skill", "state": "add", "panel": k.get("panel"), "compulsory": "optional", "missing": [], "gives": [], "drop": False, "can_without": False, "faint": True})
+            continue
+        if kind == "each_material":
+            for x in F.material:
+                line = (f"There: {x['count']} file{'s' if x['count'] != 1 else ''}, {x['mb']:g} MB" if x["count"] else "There") if x["there"] else f"Runs without it: {_short(x['fallback'], 60)}" if x["without"] else (f"{len(x['lack'])} missing: {_short(x['lack'][0][2], 44)}" if x.get("lack") else "Missing")
+                add(k, "res:" + x["id"], _short(x["what"], 48), line, {"state": "plugged" if x["there"] else "without" if x["without"] else "needs", "missing": [] if x["there"] or x["without"] else [_short(x["what"], 60)], "fallback": x["fallback"]})
+            if not F.material and not draft: add(k, "res:add", "+ Resources", "Sounds, pictures, clips, music", {"state": "add", "faint": True})
+            continue
+        if kind == "each_input":
+            try: I = [] if draft else SK.inputs(d)
+            except Exception: I = []
+            for x in I: add(k, "in:" + str(x.get("id")), _short(x.get("what") or x.get("id"), 48), f"{'Required' if x.get('required', True) else 'Optional'}, {x.get('type')}: given for each video", {"state": "plugged" if x.get("required", True) else "optional"})
+            if not I: add(k, "in:none", "Asked for each video", "Worked out when it is built", {"state": "unbuilt"})
+            continue
+        if kind == "each_other_job":
+            for j in F.jobs:
+                if j.get("id") in claimed: continue
+                add(k, "job:" + str(j.get("id")), _short(j.get("what") or j.get("does") or j.get("id"), 48), _job_words(j), {"state": "ready" if F.built else "unbuilt", "faint": not F.built})
+            continue
+        line = ""
+        if bid == "src_videos": line = f"{len(F.videos)} chosen" if F.videos else f"The style is learnt ({len(F.findings)} findings)" if F.findings else "Optional: none given"
+        elif bid == "learn": line = "Done" if F.findings else "Watches the finished videos" if F.videos else "Nothing to watch yet"
+        elif bid == "style":
+            sure = sum(1 for f in F.findings if str(f.get("sure", "sure")) in ("sure", "True", "true")); line = f"{sure} sure, {len(F.findings) - sure} to try; {len(F.rules)} rules" if F.findings else f"From your {len(F.rules) or ''} rules".replace("  ", " ") if F.rules or F.words else "Needs finished videos or your words"
+        elif bid == "src_words": line = (f"{len(F.rules)} rule{'s' if len(F.rules) != 1 else ''}; newest: {_short(F.rules[-1].get('rule'), 50)}" if F.rules else _short(F.words, 60) if F.words else "Optional: always, never, what you like")
+        elif bid == "src_made": line = f"{len(F.examples)} of 2 first videos"
+        elif bid in ("take_apart", "test", "who"): line = "Done" if F.built else "Needs two first videos" if len(F.examples) < 2 else "Ready to build"
+        elif bid == "pieces": p = d.get("pieces") or []; bt = d.get("beats") or {}; line = f"{len(p)} pieces, {len(bt)} kinds of moments; version {d.get('version', 1)}: {_short(last.get('what'), 40)}" if F.built else "Not built yet"
+        elif bid == "svc_claude": line = ("Signed in" if F.claude else "Not signed in") + f"; used by {uses['claude']} skill{'s' if uses['claude'] != 1 else ''}"
+        elif bid == "svc_voice":
+            roles = ((F.snd.get("voice") or {}).get("roles") or {}); line = f"Key file {'there' if F.key else 'NOT there'}; {len(roles)} voice{'s' if len(roles) != 1 else ''}; used by {uses['voice']} skill{'s' if uses['voice'] != 1 else ''}"
+        elif bid == "allowance":
+            try:
+                import resources as R
+                al = (cs.get("allowance") if draft and isinstance(cs.get("allowance"), dict) else None) or R.allowance(None if draft else n); used = 0 if draft else R.used(n)["storage_mb"]
+                src = {"given": "only what you give", "free_licence": "non-copyrighted only", "public": "free to download"}.get(al.get("source"), al.get("source"))
+                line = f"{used:.0f} of {al['storage_mb']:g} MB; {src}; {int(al.get('credits_per_video') or 0):,} credits a video"
+            except Exception as e: line = f"Could not be read ({e.__class__.__name__})"
+        elif bid == "follow":
+            G = [j for j in F.jobs]; line = "Ready: ask for a video in the chat" if F.need("style|words")[0] else "Needs a style or your words"
+            add(k, bid, k["title"], line, {"jobs": [_job_words(j) and {"label": _short(j.get("what") or j.get("id"), 40), "who": MODEL.get(j.get("who"), j.get("who") or "")} for j in G]}); continue
+        elif bid in ("write", "find", "build", "music_fx", "check", "judge"):
+            j = next((j for j in F.jobs if j.get("id") in (k.get("jobs") or [])), None); line = _job_words(j) if j else "By code"
+        elif bid == "voice_file": vw = (F.snd.get("voice") or {}).get("writer"); line = f"{MODEL.get(vw, vw)} writes the lines" if vw else "Writes what is said"
+        elif bid == "voices": line = f"Up to {int((cs.get('allowance') or {}).get('credits_per_video') or 0) or 'the allowed'} credits a video".replace("Up to the allowed credits", "Within the credits allowed")
+        elif bid == "fetch": line = "Fetches what is missing, within the allowance"
+        elif bid == "sound_check": line = "Measured only: nobody but you can hear it"
+        elif bid == "out_video":
+            try: R_ = runs_of(n, 200) if not draft else []
+            except Exception: R_ = []
+            fl = ((d.get("measured") or {}).get("flagship") or {}).get("price"); line = f"{len(R_)} made with this skill" if R_ else "None made yet"
+        elif bid == "out_waiting":
+            try: w = 0 if draft else len(formats.queue(n, waiting=True))
+            except Exception: w = 0
+            add(k, bid, k["title"], f"{w} thing{'s' if w != 1 else ''} to look at" if w else "Nothing waits", {"state": "needs" if w else "ready", "count": w}); continue
+        add(k, bid, k.get("title", bid), line)
+    # a mark on boxes the newest version changed (by the words of its history line)
+    CHANGE_WORDS = {"voices": r"voice", "voice_file": r"voice", "svc_voice": r"voice", "music_fx": r"music|effect", "allowance": r"allowance", "pieces": r"piece|frame|beat", "write": r"writer|edit list|beats", "src_words": r"\brule", "find": r"\bfind", "check": r"\bcheck", "judge": r"judge"}
+    if last.get("what"):
+        lw = str(last["what"]).lower()
+        for b in B:
+            pat = CHANGE_WORDS.get(b["id"]) or (r"resource|sound|material" if b["id"].startswith("res:") else None)
+            if pat and re.search(pat, lw): b["changed"] = f"Changed in version {last.get('version')}: {_short(last['what'], 60)}"
+    ids = {b["id"] for b in B}
+    def targets(g):
+        return [x for x in ids if x == g or x.split(":")[0] == g]
+    L = [[b["id"], t] for b in B for g in b["gives"] for t in targets(g) if t != b["id"]]
+    for b in B:                                                              # boxes repeated per item give where their kind gives
+        if ":" in b["id"] and b["kind"] == "plug": pass
+    # live: the creation and a video being made
+    try: cr = status(n, n in live) if progress(n) else None
+    except Exception: cr = None
+    creating = cr if cr and cr.get("state") in ("working", "failed", "limit", "over", "stopped") else None
+    if creating:
+        for s_ in creating.get("steps") or []:
+            bx = next((x for x in B if x.get("creation_step") == s_.get("id")), None)
+            if not bx: continue
+            if s_.get("state") == "working": bx.update(state={"limit": "limit", "failed": "failed", "over": "failed"}.get(creating["state"], "working"), line=_short((creating.get("problem") or creating.get("asks")) if creating["state"] in ("failed", "over") else ("Waiting for your usage limit" if creating["state"] == "limit" else s_.get("note") or "Working..."), 60) or "Working...")
+            elif s_.get("state") == "failed": bx.update(state="failed", line=_short(creating.get("problem") or s_.get("note") or "Did not work", 60))
+            elif s_.get("state") == "done" and bx["state"] in ("unbuilt", "needs"): bx.update(state="ready", line="Done")
+    for w in work:
+        if w.get("format") != n or w.get("kind") != "run": continue
+        bx = next((x for x in B if x["id"] == "build"), None)
+        if bx and w.get("state") == "run": bx.update(state="working", line=_short(w.get("now") or "Making a video...", 60))
+        elif bx and w.get("state") == "failed": bx.update(state="failed", line=_short(w.get("now") or "The last video did not work", 60))
+    # what is missing, per purpose
+    def lst(L): seen = []; [seen.append(x) for x in L if x not in seen]; return seen
+    def gaps(purposes):
+        out = []
+        for b in B:
+            if b["compulsory"] in purposes and b["state"] in ("needs", "unbuilt") and b["missing"]:
+                for m in b["missing"]: out.append({"id": b["id"], "label": m[:1].upper() + m[1:]})
+        if any(b["id"].startswith("res:") and b["state"] == "needs" for b in B): out = [x for x in out if not x["id"].startswith(("build", "music_fx")) or x["label"] != "Every resource there, or switched to run without it"]
+        u = {}
+        for x in out: u.setdefault(x["label"], x)
+        return list(u.values())
+    follow = gaps(("for_follow",)); bmiss = gaps(("for_build",))
+    if draft: bmiss = []                                                     # a new skill is first made from what it learns from (skills.create): two examples are for the full build later
+    rmiss = gaps(("for_run", "for_run_or_without")) if F.built else bmiss + [{"id": "take_apart", "label": "It is built"}]
+    if not F.built and not bmiss: rmiss = [{"id": "take_apart", "label": "It is built (press Build)"}]
+    bar = spec.get("bar") or {}; fl = lambda t, L: str(t).replace("{n}", str(len(L))).replace("{list}", "; ".join(x["label"] for x in L)).replace("1 things are", "1 thing is")
+    nothing = draft and not (F.videos or F.examples or F.words)
+    if creating and creating["state"] == "working": words, show_ = "It is being built right now.", []
+    elif nothing: words, show_ = bar.get("empty", ""), follow
+    elif draft: words, show_ = (fl(bar.get("missing_build", ""), follow), follow) if follow else (bar.get("build", ""), [])
+    elif F.built: words, show_ = (fl(bar.get("missing_run", ""), rmiss), rmiss) if rmiss else (bar.get("run", ""), [])
+    elif follow: words, show_ = fl(bar.get("missing_build", ""), follow + bmiss), follow + bmiss
+    elif bmiss: words, show_ = str(bar.get("follow", "")).replace("{missing_for_build}", "; ".join(x["label"] for x in bmiss)), bmiss
+    else: words, show_ = bar.get("build", ""), []
+    for b in B: b.pop("creation_step", None)
+    return {"name": n, "title": (cs.get("title") if draft else d.get("title")) or pretty(n), "about": (cs.get("about") if draft else d.get("about")) or "", "draft": draft, "built": F.built,
+            "lanes": spec.get("lanes") or [], "states": spec.get("states") or {}, "boxes": B, "lines": L, "words": words, "missing": show_,
+            "build": {"ok": not bmiss and not follow and not (creating and creating["state"] == "working"), "missing": follow + bmiss}, "run": {"ok": not rmiss and F.built, "missing": rmiss},
+            "follow": {"ok": not follow}, "creating": creating["state"] if creating else None, "body": draft_body(n) if draft else None, "allowance": cs.get("allowance") if draft else None,
+            "version": d.get("version"), "last_change": last.get("what") or ""}
+def run_missing(name):
+    """what must be plugged in before a video is made with this skill (the canvas and the server say the same)"""
+    try: return graph(name)["run"]["missing"]
+    except ValueError: return []

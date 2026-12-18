@@ -350,7 +350,7 @@ class App:
     def reading(self): return {self.crew.given.get("format")} if self.crew and self.crew.running() and self.crew.given.get("format") else set()
     def formats_list(self):
         L, problem = SU.listing(); SU.settle(self.live()) if not self.live() else None; C = SU.cards(self.reading())
-        return {"formats": C, "work": [w.view() for w in self.works.values()], "waiting": sum(c.get("waiting") or 0 for c in C), "problem": problem, "running": SU.running_name(self)}
+        return {"formats": C, "drafts": SU.drafts(), "work": [w.view() for w in self.works.values()], "waiting": sum(c.get("waiting") or 0 for c in C), "problem": problem, "running": SU.running_name(self)}
     def format_learn(self, a):
         fmt = re.sub(r"[^a-z0-9_]+", "_", str(a.get("format") or a.get("name") or "").lower()).strip("_")
         if not fmt: raise check.Refused("give the format a name")
@@ -527,6 +527,16 @@ class App:
                 return {"files": []}
             if what == "give": return {"ok": True, "needs": SU.give(name, str(a.get("id")), [self.may(f) for f in a.get("files") or []])}
             if what == "inputs": return {"ok": True, "inputs": SU.inputs(SU.known(name)), "title": SU.pretty(name)}
+            if what == "canvas_new": n = SU.new_draft(); self.tell({"type": "formats"}); return {"ok": True, "name": n}
+            if what == "canvas_set":
+                for f in [*(a.get("videos") or []), *(a.get("examples") or [])]: self.may(f)
+                n = SU.draft_set(name, a); self.tell({"type": "formats"}); return {"ok": True, "name": n}
+            if what == "canvas_get": return {"ok": True, "without": SU.canvas_state(name).get("without") or []}
+            if what == "canvas_drop": SU.draft_drop(name); self.tell({"type": "formats"}); return {"ok": True}
+            if what in ("run_plan", "run_go", "run_on_plan", "run_on") and (miss := SU.run_missing(name)):
+                raise check.Refused("Not plugged in yet: " + "; ".join(x["label"] for x in miss) + ". Plug these in on the skill's canvas first (or choose Run without it).")
+            if what in ("plan", "start") and not (a.get("videos") or a.get("examples") or str(a.get("words") or "").strip()):
+                return {"ok": False, "why": "Not plugged in yet: something to learn from (finished videos, videos made in this app, or your own words)."} if what == "plan" else (_ for _ in ()).throw(check.Refused("Not plugged in yet: something to learn from (finished videos, videos made in this app, or your own words)."))
             if what == "run_plan":
                 inp = self.run_input(a); pl = SU.run_plan(name, inp); self.shown(SU.run_key(name, inp)); return {"ok": True, **pl, "words": self.money_words(pl)}
             if what == "run_go":
@@ -767,6 +777,7 @@ class Answer(BaseHTTPRequestHandler):
             elif part == ["formats"]: self.give(a.formats_list())
             elif part == ["skills"]: self.give(a.formats_list())
             elif part == ["skillmake"]: self.give({"projects": a.skill_projects(), "work": bool(a.work), "running": SU.running_name(a), "create": SU.status(q.get("name", [""])[0], q.get("name", [""])[0] in a.live()) if q.get("name") and SU.progress(q.get("name", [""])[0]) else None, "open": bool(a.show), **SD.allowance_page(None)})
+            elif part == ["skillgraph"]: self.give(SU.graph(q.get("name", [""])[0], a.live(), [w.view() for w in a.works.values()]))
             elif part == ["format"]: n = q.get("name", [""])[0]; d = FU.detail(n, a.reading()); self.give({**d, **SU.extra(n), "jobs": SU.jobs(n, d["jobs"]), "versions": SU.versions(n, d["versions"]), "current": (SU.show(n).get("version") if SU.show(n).get("history") else d["current"])})
             elif part == ["formatfile"]: self.stream(q.get("path", [""])[0])
             elif not s: self.give(b"", "text/plain", code=404)
@@ -810,6 +821,26 @@ class Answer(BaseHTTPRequestHandler):
         finally:
             with a.guard: a.ears.remove(q); a.seen = time.time()
     def do_POST(self):
+        if urlparse(self.path).path == "/canvas_drop":                          # a file dropped from Windows on a resource plug of the skill canvas
+            self.close_connection = True
+            if not self.mine() or self.headers.get("Content-Type") != "application/octet-stream": return self.give(b"", "text/plain", code=403)
+            try:
+                n = int(self.headers.get("Content-Length") or 0)
+                if n > 300_000_000: raise check.Refused("this file is bigger than 300 MB")
+                fn = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", os.path.basename(unquote(self.headers.get("X-Name", "")).replace("\\", "/"))).strip(" .")[-120:] or "file"
+                d = os.path.join(SU.canvas_dir(), "given", uuid.uuid4().hex[:8]); os.makedirs(d, exist_ok=True); path = os.path.join(d, fn)
+                with open(path, "wb") as f:
+                    left = n
+                    while left > 0:
+                        b = self.rfile.read(min(left, 1 << 20))
+                        if not b: break
+                        f.write(b); left -= len(b)
+                try: r = SD.give(unquote(self.headers.get("X-Skill", "")), path, unquote(self.headers.get("X-Kind", "")), "", "")
+                except ValueError as e: raise check.Refused(str(e))
+                finally: shutil.rmtree(d, ignore_errors=True)
+                self.app.tell({"type": "formats"}); return self.give({"ok": True, **r})
+            except (BrokenPipeError, ConnectionError): return
+            except Exception as e: return self.sorry(e)
         if urlparse(self.path).path == "/upload":
             self.close_connection = True                                     # after a refusal the rest of the file is not read
             if not self.mine() or self.headers.get("Content-Type") != "application/octet-stream": return self.give(b"", "text/plain", code=403)

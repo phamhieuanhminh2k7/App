@@ -44,28 +44,34 @@ try {
 
   // ---- 1. the Skills list ----
   await run(`for(let i=0;i<400;i++){ if(document.querySelectorAll('.fcard').length >= 2) return 1; if(i%30===0) document.querySelector('#home .rail [data-view=formats]')?.click(); await new Promise(r=>setTimeout(r,150)) } return 0`); check("the list shows the two skills (waited up to 60 s for the Skills page and its cards)", await until(`document.querySelectorAll('.fcard').length >= 2`), (await text()).slice(0, 300) + " LOG " + applog.slice(-600)); await noDollar("the Skills list");
-  // ---- 2. Create a skill: the allowance, the plan shown first, the draft kept ----
-  await run(`[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Create a skill')).click(); return 1`); await sleep(600);
-  check("Create: the allowance is asked (storage, source, credits)", await until(`document.querySelector('[data-f=storage]') && document.querySelectorAll('.smk-radios input').length === 3 && document.querySelector('[data-f=cap]')`));
-  check("Create: 1 GB by default, with the room on the drive", (await text()).includes("free on this drive") && await run(`return document.querySelector('[data-f=storage]').value === '1' && document.querySelector('.smk-inline select').selectedOptions[0].textContent === 'GB'`), await run(`return document.querySelector('[data-f=storage]').value + ' ' + document.querySelector('.smk-inline select').selectedOptions[0].textContent`));
-  await run(`const n=document.querySelector('[data-f=name]'); n.value='Page test skill'; n.dispatchEvent(new Event('input',{bubbles:true})); const w=document.querySelector('[data-f=words]'); w.value='Always a caption on the first second.'; w.dispatchEvent(new Event('input',{bubbles:true})); const c=document.querySelector('[data-f=cap]'); c.value='250'; c.dispatchEvent(new Event('input',{bubbles:true})); return 1`);
-  check("Create: the plan appears with downloads and voice as their own lines", await until(`document.querySelectorAll('.smk-lines li').length >= 2 && [...document.querySelectorAll('.smk-lines li')].some(l=>l.textContent.startsWith('Downloads')) && [...document.querySelectorAll('.smk-lines li')].some(l=>l.textContent.startsWith('Voice'))`));
-  await noDollar("Create a skill with its plan");
-  const refused = await post("skill", { do: "start", name: "page_test_skill", words: "x", allowance: { storage_mb: 1000, source: "given", credits_per_video: 1 } }); check("a start without a shown plan is refused", refused[0] === 400 && /first/i.test(refused[1]), JSON.stringify(refused));
-  await send("Page.reload"); await sleep(2000); await rail("formats"); await sleep(600);
-  await run(`const b=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Create a skill')); b&&b.click(); return 1`); await sleep(800);
-  check("Create: the draft survives a reload (name, words, credits)", await run(`return document.querySelector('[data-f=name]')?.value === 'Page test skill' && document.querySelector('[data-f=words]')?.value.startsWith('Always') && document.querySelector('[data-f=cap]')?.value === '250'`));
-  await run(`document.querySelector('.fback')?.click(); return 1`); await sleep(500);
-  // ---- 3. the faked states of a creation ----
-  await run(`localStorage.setItem('skillmake.draft', JSON.stringify({name:'Faked',about:'',videos:[],made:[],words:'x'})); return 1`);
-  const base = { name: "faked", steps: [{ id: "gather", title: "Reading the examples", state: "done", cost: 0.4, note: "" }, { id: "take_apart", title: "Taking the examples apart", state: "waiting", cost: null, note: "" }], estimate: { low: 0.1, high: 0.6, why: "" }, file: null, spent: 0.4 };
-  for (const [state, extra, want] of [["stopped", {}, "Stopped"], ["failed", { problem: "It broke" }, "did not work out"], ["limit", { until: "15:00" }, "usage limit"], ["over", { asks: "It has cost more than planned." }, "more than planned"], ["working", {}, "Progress"]]) {
-    await fake(`(s, o, j) => s.startsWith('/skillmake') ? { ...j, create: ${JSON.stringify({ ...base, state, ...extra })} } : (s === '/skill' && String(o?.body).includes('status')) ? { ok: true, create: ${JSON.stringify({ ...base, state, ...extra })} } : null`);
-    await rail("projects"); await sleep(200); await rail("formats"); await sleep(400); await run(`[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Create a skill'))?.click(); return 1`);
-    check(`Create, faked ${state}: says so`, await until(`document.querySelector('.smk-live')?.innerText.includes(${JSON.stringify(want)})`), (await run(`return document.querySelector('.smk-live')?.innerText.slice(0,120)`)));
-    await noDollar(`Create, faked ${state}`); await unfake(); await run(`document.querySelector('.fback')?.click(); return 1`); await sleep(300);
-  }
-  await run(`localStorage.removeItem('skillmake.draft'); return 1`);
+  // ---- 2. Create a skill: an empty skill at once, its canvas, the bar of what is not plugged in, Build and Make a video refused until plugged ----
+  await run(`sessionStorage.removeItem('skillView'); [...document.querySelectorAll('button')].find(b=>b.textContent.includes('Create a skill')).click(); return 1`);
+  check("Create a skill opens a canvas at once", await until(`document.querySelectorAll('.skc-box').length >= 6 && document.querySelector('.skc-name')`));
+  check("the canvas has lanes and lines", await run(`return document.querySelectorAll('.skc-lane').length >= 3 && document.querySelectorAll('.skc-lines path.edge').length >= 3`));
+  const draft = await run(`return document.querySelector('.skc')?.dataset.name`);
+  check("the bar says what is not plugged in, with a list", await run(`const b=document.querySelector('.skc-bar'); return !!b && /plugged in yet/i.test(b.innerText) && b.querySelectorAll('.skc-chip').length >= 1`), await run(`return document.querySelector('.skc-bar')?.innerText`));
+  check("Build and Make a video look refused", await run(`const B=[...document.querySelectorAll('.skc-head button')]; return B.find(b=>b.textContent==='Build')?.classList.contains('off') && B.find(b=>b.textContent==='Make a video')?.classList.contains('off')`));
+  const noBuild = await post("skill", { do: "start", name: draft, words: "", allowance: { storage_mb: 1000, source: "given", credits_per_video: 1 } }); check("the server refuses a build with nothing plugged in", noBuild[0] === 400 && /plugged in/i.test(noBuild[1]), JSON.stringify(noBuild));
+  const noRun = await post("skill", { do: "run_plan", name: draft, input: { text: "x" } }); check("the server refuses a video from a skill not plugged in", noRun[0] === 400 && /plugged in/i.test(noRun[1]), JSON.stringify(noRun));
+  const noPlan = await post("skill", { do: "start", name: "never_planned", words: "x", allowance: { storage_mb: 1000, source: "given", credits_per_video: 1 } }); check("a build without a shown plan is refused", noPlan[0] === 400 && /first/i.test(noPlan[1]), JSON.stringify(noPlan));
+  await noDollar("a new skill's canvas");
+  await run(`document.querySelector('.skc-box[data-id=src_words]').click(); return 1`);
+  check("a plug's panel opens at the side", await until(`document.querySelector('.skc-side textarea')`));
+  await run(`const t=document.querySelector('.skc-side textarea'); t.value='Always a caption on the first second.'; t.dispatchEvent(new Event('input',{bubbles:true})); t.dispatchEvent(new Event('blur')); return 1`);
+  check("plugging words in: the bar says Ready to build", await until(`/Ready to build/.test(document.querySelector('.skc-bar')?.innerText ?? '')`), await run(`return document.querySelector('.skc-bar')?.innerText`));
+  await run(`const n=document.querySelector('.skc-name'); n.value='Page test skill'; n.dispatchEvent(new Event('blur')); return 1`);
+  check("the name is changed in the top bar", await until(`document.querySelector('.skc')?.dataset.name === 'page_test_skill' || document.querySelector('.skc-name')?.value === 'Page test skill'`));
+  // ---- 3. the faked states on the boxes ----
+  await fake(`(s, o, j) => s.startsWith('/skillgraph') ? { ...j, creating: 'failed', boxes: j.boxes.map((b, i) => i === 1 ? { ...b, state: 'failed', line: 'It broke' } : i === 2 ? { ...b, state: 'working', line: 'Reading the videos' } : i === 3 ? { ...b, state: 'limit', line: 'Waiting for your usage limit' } : i === 4 ? { ...b, state: 'unbuilt', line: 'Not built yet' } : b) } : null`);
+  await rail("projects"); await rail("formats"); await run(`for(let i=0;i<60;i++){ const c=[...document.querySelectorAll('.fcard')].find(c=>c.textContent.includes('Page test skill')); if(c){c.click();return 1} await new Promise(r=>setTimeout(r,150)) } return 0`);
+  for (const [st, w] of [["failed", "It broke"], ["working", "Reading the videos"], ["limit", "usage limit"], ["unbuilt", "Not built yet"]]) check(`faked ${st}: the box says so`, await until(`[...document.querySelectorAll('.skc-box.st-${st}')].some(b=>b.innerText.includes(${JSON.stringify(w)}))`));
+  await noDollar("faked states"); await unfake();
+  await post("skill", { do: "canvas_drop", name: "page_test_skill" }); await post("skill", { do: "canvas_drop", name: draft });
+  // ---- the canvas of a real skill: its plugs, a resource's panel, "Run without it" ----
+  await rail("projects"); await rail("formats"); check("open a skill's canvas", await card("pov_yasb")); check("pov_yasb: the canvas", await until(`document.querySelectorAll('.skc-box').length >= 15`));
+  await run(`document.querySelector('.skc-box[data-id^="res:"]')?.click(); return 1`); check("a resource plug's panel shows its resources", await until(`document.querySelector('.skc-side .res-tab, .skc-side .res-bar')`));
+  await noDollar("pov_yasb's canvas");
+  await run(`sessionStorage.setItem('skillView','list'); document.querySelector('.fback')?.click(); return 1`); await sleep(400);
   // ---- 4. a skill's tabs ----
   await rail("projects"); await rail("formats"); check("open a skill", await card("pov_yasb"));
   check("the skill page opens", await until(`document.querySelector('.ftabs')`));
