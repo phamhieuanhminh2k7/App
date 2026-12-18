@@ -1,0 +1,104 @@
+# skills/ - what the app has learnt about making one kind of video, one FILE each
+
+A SKILL is everything the app knows about one kind of video ("POV meme Shorts in the YASB style", "text explainer"):
+its style, what a new video needs from the owner, who does each job, the fixed look as reusable pieces, the rules
+learnt, the measured prices. It is ONE file, `skills/<Name>.skill` (JSON text, UTF-8), that the owner chooses when he
+edits a video. It holds no Python and no videos (examples are named by path with a small fingerprint; a skill still
+works when they are gone). The working store of the machinery stays `formats/<name>/` (see `formats/README.md`):
+every change re-saves the file; opening a file from anywhere loads it into the working store.
+
+Code: `engine/skills.py` (import it as `skills`). Command lines: `tools/skill_create.py`, `tools/skill_run.py`.
+
+**Contract for pages and tools:** the fields and functions below stay. New fields may be ADDED; nothing is renamed or
+moved. Read any unknown field as optional. Times are local `YYYY-MM-DD HH:MM`; paths absolute Windows paths with `/`.
+
+## The file `<Name>.skill`
+
+```json
+{
+ "skill": 1,                                   // the file shape's version
+ "id": "s-3f2a9c1e",                           // tells two different files with the same name apart
+ "name": "pov_meme",                           // the working store formats/<name>/
+ "title": "POV meme Shorts (YASB style)",      // plain words for a page
+ "about": "what this kind of video is, two sentences",
+ "state": "ready",                             // "ready" (a workflow of its own) | "learning" (temporary: the flagship
+                                               //  follows it; make one or two videos, then build) | "rules" (words only:
+                                               //  rules for the chat's Claude) | "creating" | "failed"
+ "note": "plain words: where it stands, what to do next",
+ "version": 4, "made": "...", "saved": "...",
+ "style": {"summary": "...", "findings": [{"id": "f1", "finding": "...", "sure": "sure|unsure", "why": "...", "from": "..."}],
+           "tryouts": [{"id": "t1", "finding": "...", "state": "waiting|sure|removed"}]},
+ "needs": [{"id": "clip", "what": "the recording of one meeting", "kind": "video|audio|picture|text|folder", "required": true,
+            "many": false}],                   // what a new video needs from the owner
+ "writer": {"who": "opus", "text": "the edit-list writer's instruction", "sees": "sheet|frames|none"},
+                                               // the job that writes the BEATS of a new video
+ "beats": {"card": {"what": "one chat line alone on black, with a punch",
+                    "slots": {"hold": {"type": "seconds", "what": "..."}, "text": {"type": "text"},
+                              "big": {"type": "bool", "default": true}, "dur": {"type": "seconds", "default": 1.2}},
+                    "find": {"words": "${who} ${text}", "at": "=hold", "cut": "card", "gives": {"region": "crop", "hold": "hold"}},
+                    "pieces": ["card"]}},      // each beat kind: its slots, how it is found on screen, the pieces it expands into
+ "pieces": {"card": {"what": "...", "calls": [ {"do": "add", "to": "picture", "id": "${i}", "start": "=t", "...": "..."} ]}},
+                                               // reusable templates: lists of the app's edit calls with slots (see below)
+ "frame": {"start": [calls before the beats], "end": [calls after the beats]},   // also templates
+ "jobs": [{"id": "beats", "what": "...", "who": "code|haiku|sonnet|opus|find", "text": "instruction", "gets": "...",
+           "gives": "...", "after": ["..."], "verdict": "...", "price": 0.09, "confirmed": {"judge": "...", "holds": true} }],
+ "checks": [{"id": "length", "what": "...", "rule": "=25 <= total <= 45"}],     // checked by code on every new edit list
+ "judge": {"by": ["sonnet", "opus"], "fps": 2, "to_human": "plain words: when the owner is asked"},
+ "rules": [{"id": "r1", "rule": "...", "scope": "this video|from now on", "jobs": ["beats"], "sure": "sure|unsure",
+            "source": {"note": "...", "how": "owner|judge|tryout|example"}, "added": "...", "active": true}],
+ "measured": {"flagship": {"price": 2.2, "from": "..."}, "now": {"price": 0.08, "from": "..."},
+              "jobs": {"beats": {"who": "opus", "price": 0.09, "verdict": "...", "confirmed": true}}, "pairs": [...]},
+ "examples": [{"name": "1", "path": "D:/.../project folder", "seconds": 35.2, "calls": 61, "hash": "sha1 of project.json, 12 chars"}],
+ "history": [{"version": 4, "when": "...", "what": "plain words", "cost": 0.12}]   // the last 30 only
+}
+```
+
+### Templates (pieces, frame)
+A template is a list of the app's edit calls (the same calls the tool `edit` takes). While a beat is expanded:
+- a string `"=expr"` is replaced by the value of `expr` (any type); `"...${expr}..."` puts the value inside the text.
+- a call with `"if": "expr"` is kept only when `expr` is true; `"each": "expr"` repeats the call for every element
+  (`item`, `n` = its place from 0); `"stage": 0|1|2|3` orders the calls of the whole video (0 setup, 1 shots - default,
+  2 over the shots, 3 sounds and the end; kept in beat order inside a stage).
+- names an expression may use: the beat's slots; `t` (the beat's start), `d` (its length), `i` (`b01`...), `k` (its
+  place from 0), `last`, `first`, `total`, `beats` (number), `input` (the new video's inputs: `input.clip`, ...),
+  `have` (names of the media files), `skill`; functions `round min max abs int float str len`. Nothing else (no Python).
+
+## Functions (`engine/skills.py`)
+
+| Function | Returns / does |
+|---|---|
+| `skills.list()` | `[{name, title, file, state, version, price: {flagship, now}, waiting, saved, note}]` every skill of the working store |
+| `skills.open(path)` | loads a `.skill` file into the working store -> `{name, file, did: "loaded"\|"updated"\|"renamed", was?}` (a different file whose name is taken loads as `<name>_2`, `did: "renamed"`) |
+| `skills.save(name, path=None)` | writes the file (default: the file it came from, else `skills/<name>.skill`) -> the path |
+| `skills.show(name)` | the whole skill as in the file (a dict) |
+| `skills.brief(name)` | under 120 words for the chat's context: what it is, what it needs, how it is made, the rules that hold |
+| `skills.create(name, about, videos=[], examples=[], words="", go=False)` | `go=False`: nothing is paid -> `{name, plan: {steps: [{id, title, cost}], estimate: {low, high, why}}, command: [...]}`; `go=True`: starts the creator in the background -> `{job: name, pid, command}` |
+| `skills.status(name)` | the content of `formats/<name>/create.json` (below) or `None` |
+| `skills.stop(name)` | asks a running creation to stop after its current step -> `{stopped: true\|false}` |
+| `skills.use(video_folder, path_or_None)` | the skill a video is made with (`None` = none) -> `{name, file}` or `None`; written to `belongs.json` in the video's folder (`{format: name, skill: file}`) |
+| `skills.of(video_folder)` | `{name, file}` of the video's skill or `None` (reads `belongs.json`, also the old ones that name only a format) |
+| `skills.run(name, input, go=False)` | `input = {files: [paths], text: "what happens", title: "..."}`; `go=False` -> `{plan: {steps, estimate}, command}`; `go=True` -> `{job, pid, command}`; the run lands in `formats/<name>/runs/<id>/run.json` |
+| `skills.learn(name, note, scope)` | `scope` "this video" \| "from now on"; changes only the jobs and pieces the note touches, new version, re-check by code, file re-saved -> `{version, changed: [..], check: {ok, why}, cost, file}` |
+| `skills.queue(name)` | the waiting-for-you items (`formats/<name>/queue.json`, shape in `formats/README.md`) |
+| `skills.answer(name, id, choice, note="")` | as `formats.answer` -> `{item, did}` |
+
+A page that runs work in its hidden helper app may run the command lines itself instead of `go=True` (env `FORMAT_APP`
+= the helper's `cache/app.json`, `FORMAT_SPEND` = the spend file, as for the format tools).
+
+## Command lines
+```
+python tools/skill_create.py <name> --about "..." [--video <file>]... [--example <video folder>]... [--words "..."] [--go] [--stop]
+python tools/skill_run.py <name> --text "what happens" [--file <path>]... [--title "..."] [--go]
+```
+Without `--go` they print the plan and the expected cost and stop (nothing paid). With `--go` the creator goes on from
+where it stopped (finished steps are kept). Every change prints ONE JSON line: the whole `create.json` (or `run.json`).
+
+### `formats/<name>/create.json`
+```json
+{"name": "pov_meme", "state": "waiting|working|done|failed|stopped",
+ "steps": [{"id": "gather", "title": "Reading the examples and the style", "state": "waiting|working|done|failed|skipped", "cost": 0.0, "note": "plain words"}],
+ "estimate": {"low": 0.4, "high": 1.6, "why": "plain words"},
+ "file": "D:/Claude/App/skills/pov_meme.skill",   // or null until saved
+ "cost": 0.0, "started": "...", "updated": "..."}
+```
+`waiting` = the plan is shown and waits for `go`. The steps: `gather`, `take_apart`, `test`, `who`, `save`.
