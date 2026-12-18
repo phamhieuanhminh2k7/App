@@ -1,65 +1,294 @@
 # Skills: what the app has learnt about making one kind of video, as ONE file (skills/<Name>.skill, JSON) the owner chooses.
-# The contract (file shape, functions, command lines, create.json) is skills/README.md. The working store is formats/<name>/.
-# A skill holds no Python: its pieces are templates of the app's edit calls with slots, expanded here by a small expression
-# language (see README "Templates"); finding things on screen is engine/find.py; the calls go through the crew runner as a plan.
-import os, sys, re, json, ast, time, glob, uuid, shutil, hashlib, subprocess, copy
+# The contract (file shape, functions, command lines, create.json) is skills/README.md. The FILE is the only truth of what a skill is;
+# formats/<name>/ is a cache (runs, the creation's state, copies of the examples, judge notes) that may be deleted at any time and is
+# rebuilt from the file. Every write of the file is whole or nothing and holds the skill's lock (engine/safe.py).
+# A skill holds no Python: its pieces are templates of the app's edit calls with slots, expanded here by a small bounded expression
+# language (see README "Templates"); every expanded call passes `gate` (no file but the ones given, no other project); finding things on
+# screen is engine/find.py; the calls go through the crew runner as a plan.
+import os, sys, re, json, ast, time, glob, uuid, shutil, hashlib, hmac, subprocess, copy
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path[:0] = [HERE, os.path.join(APP, "tools")]
-import formats, builtins
+import formats, builtins, safe
+from safe import LimitReached, DiskFull
 _list, _open = builtins.list, builtins.open
-SKILLS = os.path.join(APP, "skills"); TOOLS = os.path.join(APP, "tools"); TEST = os.path.join(APP, "cache", "skills")
-GAPS = os.path.join(TEST, "gaps.md"); KEEP_HISTORY = 30; MODELS = ("haiku", "sonnet", "opus", "fable")
+SKILLS = os.environ.get("SKILLS_HOME") or os.path.join(APP, "skills"); TOOLS = os.path.join(APP, "tools")
+TEST = os.environ.get("SKILLS_CACHE") or os.path.join(APP, "cache", "skills")
+LOCKS = os.path.join(SKILLS, ".locks"); KEYF = os.path.join(SKILLS, ".machine"); COSTS = os.path.join(SKILLS, "costs.json")
+GAPS = os.path.join(TEST, "gaps.md"); KEEP_HISTORY = 30; MODELS = ("haiku", "sonnet", "opus", "fable"); MAX_FILE = 8 << 20
 class SkillError(Exception): pass
+class OverBudget(SkillError): pass
 def now(): return time.strftime("%Y-%m-%d %H:%M")
-def _slug(x): return re.sub(r"[^a-z0-9_]+", "_", str(x).lower()).strip("_") or "skill"
+def _slug(x): return re.sub(r"[^a-z0-9_]+", "_", str(x).lower()).strip("_")[:60] or "skill"
+def _ex(n): return re.sub(r"[^a-z0-9_]", "", str(n).lower())[:20] or "x"        # an example's name, safe in a path
 
-# ---------- the store ----------
-def _has(name): return os.path.isfile(formats.home(name, "skill.json"))
+# ---------- the file: read, checked, written whole under the skill's lock ----------
+def _file_of(name):
+    f = os.path.join(SKILLS, f"{_slug(name)}.skill"); return f.replace("\\", "/") if os.path.isfile(f) else None
+def _has(name): return _file_of(name) is not None
+def names(): return sorted(os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(SKILLS, "*.skill")) if re.fullmatch(r"[a-z0-9_]+", os.path.splitext(os.path.basename(f))[0]))
+SHAPE = {"style": dict, "needs": _list, "writer": dict, "beats": dict, "pieces": dict, "frame": dict, "jobs": _list, "checks": _list, "judge": dict, "rules": _list,
+         "measured": dict, "examples": _list, "history": _list, "material": _list, "consts": dict, "timing": dict, "video": dict, "private": dict, "trial": _list,
+         "open_questions": _list, "material_missing": _list, "title": str, "about": str, "note": str, "state": str, "id": str, "name": str}
+def _depth(x, most=64):
+    st = [(x, 1)]
+    while st:
+        y, k = st.pop()
+        if k > most: return False
+        if isinstance(y, dict): st += [(v, k + 1) for v in y.values()]
+        elif isinstance(y, _list): st += [(v, k + 1) for v in y]
+    return True
+def validate(d, where="the file"):
+    """the shape of a skill, checked before anything uses it -> d, or SkillError in plain words"""
+    if not isinstance(d, dict) or "skill" not in d or not isinstance(d.get("name"), str) or not d["name"].strip(): raise SkillError(f"this is not a skill file: {where}")
+    if not _depth(d): raise SkillError(f"this skill file is nested too deeply to be a skill: {where}")
+    for k, t in SHAPE.items():
+        if d.get(k) is not None and not isinstance(d[k], t): raise SkillError(f"this skill file is damaged: '{k}' must be {'an object' if t is dict else 'a list' if t is _list else 'words'} ({where})")
+    def objs(L, what):
+        if any(not isinstance(x, dict) for x in L or []): raise SkillError(f"this skill file is damaged: every element of '{what}' must be an object ({where})")
+    for k in ("needs", "jobs", "checks", "rules", "examples", "history", "material", "trial"): objs(d.get(k), k)
+    for k, kd in (d.get("beats") or {}).items():
+        if not isinstance(kd, dict) or not isinstance(kd.get("slots") or {}, dict) or any(not isinstance(v, dict) for v in (kd.get("slots") or {}).values()) or not isinstance(kd.get("pieces") or [], _list):
+            raise SkillError(f"this skill file is damaged: the beat kind '{k}' must be {{what, slots: {{...}}, pieces: [...]}} ({where})")
+        if kd.get("find") is not None and not isinstance(kd["find"], dict): raise SkillError(f"this skill file is damaged: the find rule of '{k}' must be an object ({where})")
+    for k, p in (d.get("pieces") or {}).items():
+        if not isinstance(p, dict) or not isinstance(p.get("calls") or [], _list): raise SkillError(f"this skill file is damaged: the piece '{k}' must be {{what, calls: [...]}} ({where})")
+    for k in ("start", "end"):
+        if not isinstance((d.get("frame") or {}).get(k) or [], _list): raise SkillError(f"this skill file is damaged: frame.{k} must be a list of calls ({where})")
+    if any(not isinstance(c.get("rule"), str) for c in d.get("checks") or []): raise SkillError(f"this skill file is damaged: every check needs a rule in words ({where})")
+    w = (d.get("writer") or {}).get("who")
+    if w is not None and w not in MODELS: raise SkillError(f"the writer of this skill is '{w}', which is not a model of the app ({', '.join(MODELS)})")
+    for j in d.get("jobs") or []:
+        if j.get("who") is not None and j["who"] not in MODELS + ("code", "find"): raise SkillError(f"the job '{j.get('id')}' is done by '{j['who']}', which is not a model of the app")
+    if any(x not in MODELS for x in (d.get("judge") or {}).get("by") or []): raise SkillError("a judge of this skill is not a model of the app")
+    return d
+_MEM = {}
+def _read(path):
+    """the file as stored (with its private part), from a small memory of the last read"""
+    try: st = os.stat(path)
+    except OSError: raise SkillError(f"there is no skill file {path}")
+    if st.st_size > MAX_FILE: raise SkillError(f"this skill file is too large to be a skill ({st.st_size >> 20} MB; at most {MAX_FILE >> 20}): {path}")
+    key = (st.st_mtime_ns, st.st_size); m = _MEM.get(path)
+    if m and m[0] == key: return copy.deepcopy(m[1])
+    try:
+        with _open(path, encoding="utf-8") as h: raw = h.read()
+        d = json.loads(raw)
+    except UnicodeDecodeError: raise SkillError(f"this is not a skill file (not text): {path}")
+    except (ValueError, RecursionError) as e: raise SkillError(f"this skill file is broken or cut short ({type(e).__name__}): {path}")
+    validate(d, path); _MEM[path] = (key, d); return copy.deepcopy(d)
+_HELD = {}
+class _locked:
+    """the skill's lock (re-entrant inside one process): no two writers interleave"""
+    def __init__(self, name): self.name = _slug(name)
+    def __enter__(self):
+        if _HELD.get(self.name): _HELD[self.name][1] += 1; return self
+        L = safe.Lock(os.path.join(LOCKS, f"{self.name}.lock"), f"skill {self.name}").wait(120); _HELD[self.name] = [L, 1]; return self
+    def __exit__(self, *a):
+        h = _HELD[self.name]; h[1] -= 1
+        if not h[1]: h[0].free(); del _HELD[self.name]
+
+# ---------- the private part: paths and the examples' own inputs, signed by this PC (a path from elsewhere is never used) ----------
+def _key():
+    k = safe.read_json(KEYF)
+    if not k:
+        os.makedirs(SKILLS, exist_ok=True); safe.write_json(KEYF, {"key": uuid.uuid4().hex + uuid.uuid4().hex, "note": "this PC's own key: it signs the paths in skill files; never share it"}); k = safe.read_json(KEYF)
+    return k["key"].encode()
+def _sig(*parts): return hmac.new(_key(), "|".join(str(p) for p in parts).encode("utf-8"), hashlib.sha256).hexdigest()[:24]
+def _ok(sig, *parts): return isinstance(sig, str) and hmac.compare_digest(sig, _sig(*parts))
+def _ex_ok(e): return _ok(e.get("sig"), "example", e.get("name"), e.get("path"), e.get("hash"))
+def _m_ok(m): return _ok(m.get("sig"), "material", m.get("id"), m.get("path"))
+def private(name):
+    """the private part of the file: {"examples": [{name, path, seconds, items, hash, sig, beats, media, input, flagship_cost}], "material": {id: {path, sig}}}"""
+    p = (_read(_file_of(name)) if _has(name) else {}).get("private") or {}
+    p.setdefault("examples", []); p.setdefault("material", {}); return p
+PRIVATE_NOTE = "Paths to the examples and material, and the examples' own inputs. A copy saved to share leaves this part out."
+
+# ---------- private names: words from the examples' own inputs never ride along in instructions, samples and rules ----------
+COMMON = set("""a an the and or but if then else when while of to in on at by for with from into onto over under up down out off is are was were be been
+being am do does did done have has had i you he she it we they me him her us them my your his its our their this that these those there here who what
+which why how all any each every some no not only just also very more most less much many one two three four five six seven eight nine ten first last
+next new old big small long short good bad best better yes ok okay oh hey hi wow lol bro guys man dude please thanks sorry well so too now never always
+again still yet video videos clip shot shots beat beats card cards line lines chat text caption captions meme memes sound sounds voice music pov
+picture pictures frame frames game player players round end start skill style red blue green yellow orange pink purple black white brown cyan lime
+maroon rose banana gray grey tan coral emergency meeting vote voted voting skip skipped impostor imposter crewmate crewmates sus kill killed body report
+reported task tasks vent vented ejected dead alive where why among us youtube shorts short title hook ending""".split())
+STAND = ["Alex", "Sam", "Robin", "Kim", "Jo", "Max", "Lee", "Ari", "Noa", "Pat", "Rae", "Tam"]
+PATH_RX = re.compile(r"(?:\b[A-Za-z]:[\\/]|(?<![\w\\])\\\\[\w.-]+\\|/Users/|/home/)[^\s\"'<>|]*(?:(?:[ ][^\s\"'<>|]*){0,3}?[ ][^\s\"'<>|]*[\\/][^\s\"'<>|]*)*")      # a path, also with spaces in its folders
+TAG = re.compile(r"^(?=.*[A-Z])(?=.*(\d|_|[a-z][A-Z]))|[A-Za-z]{3,}\d{2,}|\d{2,}[A-Za-z]{3,}")      # a player's tag: Joel2003, xX_Pro, TroLoL (not drop_turn, x300, mp4)
+NAME_SLOTS = re.compile(r"^(who|name|speaker|player|by|author|user)$", re.I)
+def private_words(priv):
+    """the proper names and literal texts that came from the examples' own input -> {"names": [...], "texts": [...]}"""
+    names_, texts = set(), set()
+    for e in (priv or {}).get("examples") or []:
+        B = (e.get("beats") or {}).get("beats") if isinstance(e.get("beats"), dict) else None
+        for b in B if isinstance(B, _list) else []:
+            if not isinstance(b, dict): continue
+            for k, v in b.items():
+                if k == "kind" or not isinstance(v, str) or len(v.strip()) < 3: continue
+                v = v.strip(); W = v.split()
+                if NAME_SLOTS.match(k) and len(W) <= 3: names_.add(v)
+                elif len(W) >= 3: texts.add(v)
+                else: names_.update(w for w in W if TAG.search(w) and w.lower() not in COMMON)
+        t = str(e.get("input") or "")
+        for q in re.findall(r"[\"“]([^\"”\n]{6,120})[\"”]", t):
+            if len(q.split()) >= 3: texts.add(q.strip())
+        for sent in re.split(r"(?<=[.!?:])\s+|\n+", t):
+            for w in re.findall(r"[A-Za-z][\w'-]*", sent):
+                if TAG.search(w) and w.lower() not in COMMON and len(w) >= 3: names_.add(w)          # a player's tag (digits, _, inner capitals); plain words stay
+    return {"names": sorted(n for n in names_ if n.lower() not in COMMON), "texts": sorted(texts, key=len, reverse=True)}
+SCRUB_PATHS = (("about",), ("title",), ("note",), ("learning_why",), ("style", "summary"), ("style", "from"), ("style", "findings", "*", "finding"), ("style", "findings", "*", "why"),
+               ("style", "tryouts", "*", "finding"), ("writer", "text"), ("writer", "sample"), ("jobs", "*", "text"), ("jobs", "*", "what"), ("jobs", "*", "gets"),
+               ("jobs", "*", "gives"), ("jobs", "*", "why"), ("jobs", "*", "verdict"), ("rules", "*", "rule"), ("rules", "*", "source"), ("history", "*", "what"),
+               ("open_questions",), ("checks", "*", "what"), ("material", "*", "what"), ("material", "*", "why"), ("material", "*", "used_instead"),
+               ("needs", "*", "what"), ("beats", "*", "what"), ("beats", "*", "slots", "*", "what"), ("pieces", "*", "what"), ("from",))
+TEMPLATE_PATHS = ("pieces", "frame", "consts", "beats", "checks")
+def scrub(d, priv):
+    """replaces the examples' own names (by made-up ones), literal texts (by generic words) and paths in the skill's WORDS -> (d, report).
+    Templates are never changed (the examples must still rebuild): a private word found there is only reported (`left`)"""
+    W = private_words(priv); rx = []
+    for k, n in enumerate(W["names"]): rx.append((n, re.compile(r"(?<![\w@])" + re.escape(n) + r"(?!\w)", re.I), STAND[k % len(STAND)] + ("" if k < len(STAND) else str(k // len(STAND) + 1))))
+    for t in W["texts"]: rx.append((t, re.compile(re.escape(t), re.I), "(a line from the video)"))
+    rep = {"replaced": 0, "left": []}
+    def clean(x):
+        if isinstance(x, str):
+            y = PATH_RX.sub("(a file of yours)", x)
+            for _, r, by in rx: y = r.sub(by, y)
+            if y != x: rep["replaced"] += 1
+            return y
+        if isinstance(x, dict): return {k: clean(v) for k, v in x.items()}
+        if isinstance(x, _list): return [clean(v) for v in x]
+        return x
+    def walk(o, P):
+        if not P or o is None: return
+        k, rest = P[0], P[1:]
+        if k == "*": keys = range(len(o)) if isinstance(o, _list) else _list(o.keys()) if isinstance(o, dict) else []
+        else: keys = [k] if isinstance(o, dict) and k in o else []
+        for key in keys:
+            if rest: walk(o[key], rest)
+            else: o[key] = clean(o[key])
+    for P in SCRUB_PATHS: walk(d, P)
+    for part in TEMPLATE_PATHS:
+        t = json.dumps(d.get(part), ensure_ascii=False)
+        for w, r, _ in rx:
+            if r.search(t): rep["left"].append(f"{part}: {'a line' if len(w.split()) >= 3 else 'a name'} from an example")         # never the word itself: this report is in a shared copy too
+        if PATH_RX.search(t): rep["left"].append(f"{part}: a path")
+    rep["left"] = sorted(set(rep["left"]))[:20]; rep["words"] = len(rx)
+    return d, rep
+
+# ---------- show, save, open ----------
 def show(name):
-    """the whole skill as in its file"""
-    d = formats.read(name, "skill.json")
-    if d is None: raise SkillError(f"there is no skill '{name}'")
+    """the whole skill as in its file (without its private part; examples and material paths shown as the page reads them)"""
+    f = _file_of(name)
+    if not f: raise SkillError(f"there is no skill '{name}'")
+    d = _read(f); p = d.pop("private", None) or {}
+    d["name"] = _slug(name)
+    d["examples"] = [{k: e.get(k) for k in ("name", "path", "seconds", "items", "hash")} | {"trusted": _ex_ok(e)} for e in p.get("examples") or []] if p.get("examples") else d.get("examples") or []
+    for m in d.get("material") or []:
+        pm = (p.get("material") or {}).get(m.get("id"))
+        if pm:
+            m["path"] = pm.get("path")
+            if _m_ok({"id": m.get("id"), **pm}): m["have"] = bool(m["path"] and os.path.exists(m["path"])) or bool(m.get("there_in")); m.pop("trusted", None)
+            else: m.update(have=bool(m.get("there_in")), trusted=False, note="given on another PC: give it again")
     if d.get("skill"): d.update({k: v for k, v in zip(("stage", "next", "counts"), path_parts(name, d))})
     return d
 def path_parts(name, d):
     try: p = path(name, d); return p["stage"], p["next"], p["counts"]
     except Exception: return d.get("stage"), d.get("next"), d.get("counts")
-def _file_of(name): return (formats.read(name, "file.json") or {}).get("file")
-def _put(name, d, why=None, cost=0.0, save_file=True):
-    """writes the working copy; a change with a why is a new version (bounded history); the file is re-saved"""
-    if why:
-        d["version"] = int(d.get("version") or 0) + 1
-        d["history"] = (d.get("history") or []) + [{"version": d["version"], "when": now(), "what": why, "cost": round(cost, 4)}]
-        d["history"] = d["history"][-KEEP_HISTORY:]
-        formats.write(name, f"versions/skill_v{d['version']}.json", d)
-    d["saved"] = now(); d = _derived(name, d); formats.write(name, "skill.json", d)
-    if not os.path.isfile(formats.home(name, "format.json")): formats.create(name, d.get("channel", ""), d.get("about", ""))
-    if save_file: save(name)
+def _stored(name, d, priv):
+    """the dict written to the file: the view's paths go back into the private part (only signed ones are carried)"""
+    d = copy.deepcopy(d)
+    for k in ("stage", "next", "counts"): d.pop(k, None)
+    d["examples"] = [{k: e.get(k) for k in ("name", "seconds", "items", "hash")} for e in priv.get("examples") or []] if priv.get("examples") else [{k: v for k, v in e.items() if k not in ("path", "trusted")} for e in d.get("examples") or []]
+    for m in d.get("material") or []:
+        for k in ("path", "trusted", "note"): m.pop(k, None)
+    d = _derived(name, d)
+    for k in ("stage", "next", "counts"): d.pop(k, None)
+    d, rep = scrub(d, priv); d["privacy"] = rep
+    if priv.get("examples") or priv.get("material"): d["private"] = {"note": PRIVATE_NOTE, **priv}
+    else: d.pop("private", None)
     return d
-def save(name, path=None):
-    """writes the .skill file (default: the file it came from, else skills/<name>.skill) -> the path"""
-    d = show(name); path = path or _file_of(name) or os.path.join(SKILLS, f"{name}.skill")
-    path = os.path.abspath(path).replace("\\", "/"); os.makedirs(os.path.dirname(path), exist_ok=True)
-    with _open(path + ".new", "w", encoding="utf-8") as f: json.dump(d, f, ensure_ascii=False, indent=1)
-    os.replace(path + ".new", path); formats.write(name, "file.json", {"file": path, "id": d.get("id")}); return path
+def _write(name, d, priv):
+    f = os.path.join(SKILLS, f"{_slug(name)}.skill").replace("\\", "/"); s = _stored(name, d, priv)
+    txt = json.dumps(s, ensure_ascii=False, indent=1)
+    if len(txt.encode("utf-8")) > MAX_FILE: raise SkillError(f"the skill would be larger than {MAX_FILE >> 20} MB: not saved")
+    safe.write_text(f, txt); _MEM.pop(f, None); _cache(name, s); return f
+def _put(name, d, why=None, cost=0.0, save_file=True, private_part=None):
+    """writes the skill (whole, under its lock); a change with a why is a new version (bounded history). The private part on disk is kept unless one is given.
+    What the owner gave meanwhile (material paths: private; accepted trial videos) is never lost"""
+    name = _slug(name)
+    with _locked(name):
+        old = _read(_file_of(name)) if _has(name) else {}
+        priv = private_part if private_part is not None else (old.get("private") or {"examples": [], "material": {}})
+        if old.get("trial"): d["trial"] = old["trial"] + [t for t in d.get("trial") or [] if t not in old["trial"]]
+        if why:
+            d["version"] = max(int(d.get("version") or 0), int(old.get("version") or 0)) + 1
+            d["history"] = ((d.get("history") or []) + [{"version": d["version"], "when": now(), "what": why, "cost": round(cost, 4)}])[-KEEP_HISTORY:]
+        d["saved"] = now(); d["name"] = name; d.setdefault("id", old.get("id") or "s-" + uuid.uuid4().hex[:8]); d.setdefault("skill", 1)
+        _write(name, d, priv)
+        if why:
+            try: formats.write(name, f"versions/skill_v{d['version']}.json", d)                # a snapshot in the cache (the file keeps the history list)
+            except OSError: pass
+    return show(name)
+def change(name, fn, why=None, cost=0.0):
+    """read the file again under its lock, let fn change the skill (a dict), write it -> the skill. Two writers never lose each other's change"""
+    with _locked(name):
+        d = show(name); fn(d); return _put(name, d, why, cost)
+def change_private(name, fn):
+    with _locked(name):
+        p = private(name); fn(p); return _put(name, show(name), None, 0.0, private_part=p)
+def save(name, path=None, share=False):
+    """writes the .skill file -> its path. path: a copy there (the skill's own file is skills/<name>.skill). share: the copy leaves out the private part"""
+    if not _has(name): raise SkillError(f"there is no skill '{name}'")
+    if not path and not share: return _file_of(name)
+    s = _read(_file_of(name))
+    if share: s.pop("private", None); s["examples"] = [{k: e.get(k) for k in ("name", "seconds", "items")} for e in s.get("examples") or []]; s["shared"] = now()
+    path = os.path.abspath(path or os.path.join(SKILLS, f"{_slug(name)}_share.skill")).replace("\\", "/")
+    if os.path.normcase(path) == os.path.normcase(os.path.abspath(_file_of(name))): return _file_of(name)
+    safe.write_json(path, s); return path
 def open(path):  # noqa: A001 (the contract's name)
-    """loads a .skill file into the working store -> {name, file, did}"""
-    path = os.path.abspath(path).replace("\\", "/")
-    with _open(path, encoding="utf-8") as f: d = json.load(f)
-    if not isinstance(d, dict) or "skill" not in d or not d.get("name"): raise SkillError(f"this is not a skill file: {path}")
-    d.setdefault("id", "s-" + uuid.uuid4().hex[:8]); base = _slug(d["name"])
-    same = next((n for n in formats.names() if _has(n) and show(n).get("id") == d["id"]), None)
+    """a .skill file from anywhere -> {name, file, did: loaded|renamed|updated|kept, was?}. The original is never written: the app works on its
+    copy skills/<name>.skill. Paths inside a file made on another PC are kept but not used until given again here"""
+    path = os.path.abspath(path).replace("\\", "/"); d = _read(path)
+    if safe.inside(path, SKILLS) and os.path.dirname(os.path.normcase(path)) == os.path.normcase(os.path.abspath(SKILLS)):
+        n = os.path.splitext(os.path.basename(path))[0]
+        if re.fullmatch(r"[a-z0-9_]+", n): return {"name": n, "file": _file_of(n), "did": "loaded"}
+    d.setdefault("id", "s-" + uuid.uuid4().hex[:8]); base = _slug(d["name"]); d["from"] = path
+    same = next((n for n in names() if _safe_id(n) == d["id"]), None)
     if same:
-        d["name"] = same; formats.write(same, "skill.json", d); formats.write(same, "file.json", {"file": path, "id": d["id"]}); return {"name": same, "file": path, "did": "updated"}
+        here = _read(_file_of(same))
+        if int(d.get("version") or 0) <= int(here.get("version") or 0): return {"name": same, "file": _file_of(same), "did": "kept", "why": "the skill here is as new or newer"}
+        mine = here.get("private") or {}; theirs = d.pop("private", None) or {}
+        p = {"examples": (mine.get("examples") or []) + [e for e in theirs.get("examples") or [] if _ex(e.get("name")) not in {_ex(x.get("name")) for x in mine.get("examples") or []}],
+             "material": {**{k: v for k, v in (theirs.get("material") or {}).items() if isinstance(v, dict)}, **(mine.get("material") or {})}}
+        _clean_private(p); _put(same, d, None, 0.0, private_part=p); return {"name": same, "file": _file_of(same), "did": "updated"}
     name, k = base, 1
-    while os.path.isdir(formats.home(name)): k += 1; name = f"{base}_{k}"
-    d["name"] = name; _put(name, d, save_file=False); formats.write(name, "file.json", {"file": path, "id": d["id"]})
-    return {"name": name, "file": path, "did": "loaded" if name == base else "renamed", **({"was": base} if name != base else {})}
+    while _has(name) or os.path.isdir(formats.home(name)): k += 1; name = f"{base}_{k}"
+    p = d.pop("private", None) or {}; _clean_private(p); d["name"] = name
+    with _locked(name): _write(name, d, p)
+    return {"name": name, "file": _file_of(name), "did": "loaded" if name == base else "renamed", **({"was": base} if name != base else {})}
+def _safe_id(n):
+    try: return _read(_file_of(n)).get("id")
+    except SkillError: return None
+def _clean_private(p):
+    """a private part from a file: only its known fields, example names safe in a path"""
+    E = []
+    for e in p.get("examples") or []:
+        if isinstance(e, dict): E.append({**{k: e.get(k) for k in ("path", "seconds", "items", "hash", "sig", "beats", "media", "input", "flagship_cost") if k in e}, "name": _ex(e.get("name"))})
+    p["examples"] = E; p["material"] = {str(k): {"path": v.get("path"), "sig": v.get("sig")} for k, v in (p.get("material") or {}).items() if isinstance(v, dict)}
+    return p
+def adopt_examples(name, examples, trust=True):
+    """example entries for the private part (signed when they come from this PC: given by the owner or found in the app's own folders)"""
+    out = []
+    for e in examples:
+        e = {**e, "name": _ex(e.get("name"))}
+        if trust: e["sig"] = _sig("example", e["name"], e.get("path"), e.get("hash"))
+        out.append(e)
+    return out
 def list():  # noqa: A001
     out = []
-    for n in formats.names():
-        if not _has(n): continue
-        d = show(n); m = d.get("measured") or {}; st = status(n) or {}
-        state = d.get("state", "ready") if st.get("state") not in ("working", "waiting") else "creating"
+    for n in names():
+        try: d = show(n)
+        except SkillError as e: out.append({"name": n, "title": n, "file": os.path.join(SKILLS, n + ".skill").replace("\\", "/"), "state": "broken", "note": str(e), "version": None, "price": {}, "waiting": 0}); continue
+        m = d.get("measured") or {}; st = status(n) or {}
+        state = d.get("state", "ready") if st.get("state") not in ("working", "waiting", "limit") else "creating"
         out.append({"name": n, "title": d.get("title", n), "file": _file_of(n), "state": state, "version": d.get("version"),
                     "price": {"flagship": (m.get("flagship") or {}).get("price"), "now": (m.get("now") or {}).get("price")},
                     "waiting": len(formats.queue(n, waiting=True)), "saved": d.get("saved"), "note": d.get("note", ""),
@@ -68,16 +297,135 @@ def list():  # noqa: A001
 def brief(name):
     """under 120 words for the chat's context"""
     d = show(name); w = [f"Skill {d.get('title', name)} (file {os.path.basename(_file_of(name) or name + '.skill')}, {d.get('state', 'ready')}): {d.get('about', '')}"]
-    if d.get("needs"): w.append("Needs: " + "; ".join(x["what"] for x in d["needs"] if x.get("required", True))[:160] + ".")
+    if d.get("needs"): w.append("Needs: " + "; ".join(str(x.get("what", "")) for x in d["needs"] if x.get("required", True))[:160] + ".")
     if d.get("state") == "learning": w.append("Still learning: follow its style and rules yourself, then let the app build it.")
-    elif d.get("jobs"): w.append("Made by: " + ", ".join(f"{j['id']} {j.get('who')}" for j in d["jobs"]) + ".")
-    R = [r["rule"] for r in d.get("rules", []) if r.get("active", True) and r.get("scope") == "from now on" and r.get("sure") == "sure"]
-    R += [f["finding"] for f in (d.get("style") or {}).get("findings", []) if f.get("sure") == "sure"]
+    elif d.get("jobs"): w.append("Made by: " + ", ".join(f"{j.get('id')} {j.get('who')}" for j in d["jobs"]) + ".")
+    R = [str(r.get("rule", "")) for r in d.get("rules", []) if r.get("active", True) and r.get("scope") == "from now on" and r.get("sure") == "sure"]
+    R += [str(f.get("finding", "")) for f in (d.get("style") or {}).get("findings", []) if isinstance(f, dict) and f.get("sure") == "sure"]
     t = " ".join(w)
     for r in R:
         if len((t + " Rule: " + r).split()) > 118: break
         t += " Rule: " + r
     return t
+
+# ---------- the cache formats/<name>/: rebuilt from the file whenever it is gone ----------
+def _cache(name, d=None):
+    """what the older readers of formats/<name>/ need (format.json, so the pages list it); everything else is made when used"""
+    try:
+        if not os.path.isfile(formats.home(name, "format.json")): formats.create(name, (d or {}).get("channel", ""), (d or {}).get("about", ""))
+    except (OSError, ValueError): pass
+def example_dir(name, n):
+    """formats/<name>/examples/<n>/ with what a rebuild needs (project.json, measured.json from the example's own folder when its fingerprint
+    still matches and the path was given on this PC; media.json, skill_beats.json, input.md from the file) -> the folder, or None"""
+    n = _ex(n); e = next((x for x in private(name).get("examples") or [] if x.get("name") == n), None); d = formats.home(name, "examples", n)
+    if e is None: return d if os.path.isfile(os.path.join(d, "project.json")) else None
+    os.makedirs(d, exist_ok=True)
+    if not os.path.isfile(os.path.join(d, "project.json")) and _ex_ok(e) and e.get("path"):
+        src = os.path.join(e["path"], "project.json")
+        try:
+            with _open(src, "rb") as h: raw = h.read()
+            if hashlib.sha1(raw).hexdigest()[:12] == e.get("hash"):
+                for f in ("measured.json",):
+                    if os.path.isfile(os.path.join(e["path"], f)): shutil.copyfile(os.path.join(e["path"], f), os.path.join(d, f))
+                safe.write_text(os.path.join(d, "project.json"), raw, "wb")
+        except OSError: pass
+    if e.get("media") is not None: formats.write(name, f"examples/{n}/media.json", e["media"])
+    if e.get("beats"): formats.write(name, f"examples/{n}/skill_beats.json", e["beats"])
+    if e.get("input") is not None and not os.path.isfile(os.path.join(d, "input.md")): formats.write(name, f"examples/{n}/input.md", e["input"])
+    return d if os.path.isfile(os.path.join(d, "project.json")) else None
+def example_beats(name):
+    """{example name: its edit list} from the file"""
+    return {e["name"]: e["beats"] for e in private(name).get("examples") or [] if e.get("beats")}
+def set_example_beats(name, eb):
+    """the edit lists of the examples (as the take-apart wrote them) into the file's private part; only examples the skill has"""
+    def f(p):
+        for e in p.get("examples") or []:
+            b = (eb or {}).get(e["name"]) or (eb or {}).get(str(e["name"]))
+            if isinstance(b, dict): e["beats"] = b
+    change_private(name, f)
+    for n, b in (eb or {}).items():
+        if isinstance(b, dict) and os.path.isdir(formats.home(name, "examples", _ex(n))): formats.write(name, f"examples/{_ex(n)}/skill_beats.json", b)
+
+# ---------- older files and older formats into the one store ----------
+def _example_entry(name, n, where=None):
+    """an example of the cache formats/<name>/examples/<n>/ as an entry of the private part (code; the copy of the accepted project is its fingerprint)"""
+    d = formats.home(name, "examples", n); pj = os.path.join(d, "project.json")
+    if not os.path.isfile(pj): return None
+    with _open(pj, "rb") as h: raw = h.read()
+    try: P = json.loads(raw)
+    except ValueError: return None
+    w = where or (formats.read(name, f"examples/{n}/where.json") or {}).get("project") or d
+    e = {"name": _ex(n), "path": str(w).replace("\\", "/"), "seconds": round(formats.tnum(P.get("end")), 2), "items": sum(len(t.get("items") or []) for t in P.get("tracks", [])), "hash": hashlib.sha1(raw).hexdigest()[:12]}
+    b = formats.read(name, f"examples/{n}/skill_beats.json") if os.path.isfile(os.path.join(d, "skill_beats.json")) else None
+    if b: e["beats"] = b
+    m = formats.read(name, f"examples/{n}/media.json") if os.path.isfile(os.path.join(d, "media.json")) else None
+    if m is not None: e["media"] = m
+    if os.path.isfile(os.path.join(d, "input.md")): e["input"] = formats.read(name, f"examples/{n}/input.md")
+    c = formats.read(name, f"examples/{n}/cost.json") if os.path.isfile(os.path.join(d, "cost.json")) else None
+    if c and c.get("flagship"): e["flagship_cost"] = c["flagship"]
+    return e
+def migrate(name, trust=False):
+    """a file of the first shape (paths and examples at the top, the examples' beats only in the cache) -> the private part. trust: the file was
+    made on this PC (the one-off move of the skills made before the store; never for a file opened from elsewhere)"""
+    with _locked(name):
+        s = _read(_file_of(name)); p = s.get("private") or {"examples": [], "material": {}}
+        if not p.get("examples"):
+            E = []
+            for x in s.get("examples") or []:
+                e = _example_entry(name, _ex(x.get("name")), x.get("path")) or {k: x.get(k) for k in ("path", "seconds", "items", "hash")} | {"name": _ex(x.get("name"))}
+                if x.get("hash"): e["hash"] = x["hash"]
+                E.append(e)
+            p["examples"] = adopt_examples(name, E, trust)
+        for m in s.get("material") or []:
+            if m.get("path") and m.get("id") not in (p.get("material") or {}):
+                p.setdefault("material", {})[m["id"]] = {"path": m["path"], **({"sig": _sig("material", m["id"], m["path"])} if trust else {})}
+        s.pop("private", None); _put(name, s, None, 0.0, private_part=_clean_private(p) if not trust else p)
+    return show(name)
+ADOPT_NOTE = ("Adopted from the older format formats/{n}/: its look and its jobs are Python code of the app (engine/formats.py, tools/format_*.py), not pieces "
+              "of a skill, so this file holds what code could carry over: what it is, its style, its rules, who does which job and what it cost, and its examples. "
+              "To make it run from the file alone, build it from its examples (Create a skill with these examples). Its folder formats/{n}/ holds the old format's "
+              "own data: it is not a cache, never delete it.")
+def adopt(name):
+    """an older format (formats/<name>/, no .skill file) -> skills/<name>.skill by code, where its data allows. Nothing of the folder is changed or deleted.
+    -> {name, file, did: "adopted"|"exists", carried: [...], not_carried: [...]}"""
+    name = _slug(name)
+    if _has(name): return {"name": name, "file": _file_of(name), "did": "exists", "carried": [], "not_carried": []}
+    F = formats.read(name, "format.json")
+    if not F: raise SkillError(f"there is no older format '{name}' (formats/{name}/format.json)")
+    carried, left = ["what it is"], []
+    sty = formats.read(name, "reader/style.json") if os.path.isfile(formats.home(name, "reader", "style.json")) else None
+    style = {"summary": "", "from": None, "findings": [], "tryouts": []}
+    if sty:
+        style.update(summary=str(sty.get("summary") or ""), findings=[{"id": f.get("id") or f"f{i + 1}", "finding": str(f.get("finding") or f.get("what") or ""), "why": str(f.get("why") or ""),
+                     "sure": "sure" if f.get("sure") is True or str(f.get("sure", "")).lower().startswith("sure") else "unsure"} for i, f in enumerate(sty.get("findings") or []) if isinstance(f, dict)]); carried.append(f"the style ({len(style['findings'])} findings)")
+    elif os.path.isfile(formats.home(name, "style.md")): style["summary"] = formats.read(name, "style.md")[:4000]; carried.append("the style (its words)")
+    L = (formats.read(name, "learned.json") or {}).get("rules") or []
+    rules = [{"id": f"r{k + 1}", "rule": str(r.get("rule") or r.get("note") or ""), "scope": r.get("scope") or "from now on", "jobs": r.get("jobs") or [], "sure": r.get("sure") or "sure",
+              "source": r.get("source") if isinstance(r.get("source"), dict) else {"how": "owner"}, "added": r.get("added") or r.get("when") or now(), "active": r.get("active", True)} for k, r in enumerate(L) if isinstance(r, dict)]
+    if rules: carried.append(f"{len(rules)} learnt rule(s)")
+    wf = formats.read(name, "workflow.json") or {}; jobs = []
+    for j in wf.get("jobs") or []:
+        if not isinstance(j, dict): continue
+        who_ = j.get("who") if j.get("who") in MODELS + ("code",) else "code" if j.get("who") in (None, "") else "opus"
+        jobs.append({"id": str(j.get("id")), "what": str(j.get("what") or j.get("owns") or ""), "who": who_, "text": str(j.get("text") or "")[:4000], **({"price": j["price"]} if isinstance(j.get("price"), (int, float)) else {}),
+                     **({"confirmed": j["confirmed"]} if isinstance(j.get("confirmed"), dict) else {}), "how": "Python code of the app (engine/formats.py)"})
+    if jobs: carried.append(f"who does each of its {len(jobs)} jobs")
+    E = [e for e in (_example_entry(name, n) for n in formats.examples(name)) if e]
+    if E: carried.append(f"{len(E)} example(s): their paths, fingerprints, inputs and files")
+    fl = [e["flagship_cost"] for e in E if e.get("flagship_cost")]
+    left += ["the look and the jobs themselves (Python code, not pieces): build the skill from its examples to carry them",
+             "the replays, judge records and tryouts (they stay in the folder)"]
+    if not E: left.append("examples: none were kept in the folder")
+    d = {"skill": 1, "id": "s-" + uuid.uuid4().hex[:8], "name": name, "title": name.replace("_", " ").capitalize() + (f" ({F.get('channel')})" if F.get("channel") else ""),
+         "about": str(F.get("about") or ""), "state": "learning", "note": ADOPT_NOTE.format(n=name), "version": 0, "made": now(), "video": {"shape": "short"}, "style": style,
+         "needs": [], "writer": {"who": "opus", "text": "Make this kind of video in the chat by its style and rules (the older format's workflow makes it in the app)."},
+         "timing": {"length": "dur"}, "consts": {}, "beats": {}, "pieces": {}, "frame": {}, "jobs": jobs, "checks": [], "judge": {"by": ["sonnet", "opus"], "fps": 2, "orders": 2},
+         "rules": rules, "measured": ({"flagship": {"price": round(sum(fl) / len(fl), 2), "from": f"the diary of {len(fl)} example chat(s)"}} if fl else {}),
+         "examples": [], "history": [], "open_questions": [], "adopted": {"from": f"formats/{name}", "when": now(), "workflow_version": F.get("workflow"), "carried": carried, "not_carried": left}}
+    if isinstance(F.get("material_missing"), _list): d["material_missing"] = [m for m in F["material_missing"] if isinstance(m, dict)]
+    validate(d, f"formats/{name}")
+    with _locked(name): _put(name, d, "adopted from the older format by code", 0.0, private_part={"examples": adopt_examples(name, E, True), "material": {}})
+    return {"name": name, "file": _file_of(name), "did": "adopted", "carried": carried, "not_carried": left}
 
 # ---------- which skill a video uses ----------
 def use(video_folder, path_or_none):
@@ -86,40 +434,43 @@ def use(video_folder, path_or_none):
         if os.path.isfile(b): os.remove(b)
         return None
     if os.path.isfile(path_or_none): name = open(path_or_none)["name"]
-    elif _has(path_or_none): name = path_or_none
+    elif _has(path_or_none): name = _slug(path_or_none)
     else: raise SkillError(f"no skill file or skill named {path_or_none}")
-    f = _file_of(name) or save(name)
-    with _open(b, "w", encoding="utf-8") as h: json.dump({"format": name, "skill": f}, h, ensure_ascii=False)
+    f = _file_of(name); safe.write_json(b, {"format": name, "skill": f}, indent=None)
     return {"name": name, "file": f}
 def of(video_folder):
     b = os.path.join(video_folder, "belongs.json")
-    if not os.path.isfile(b): return None
-    try:
-        with _open(b, encoding="utf-8") as h: d = json.load(h)
-    except (OSError, ValueError): return None
+    d = safe.read_json(b)
+    if not isinstance(d, dict): return None
     n = d.get("format") or d.get("skill_name")
     return {"name": n, "file": d.get("skill") or (_file_of(n) if n else None)} if n else None
 def queue(name): return formats.queue(name)
 def answer(name, id, choice, note="", scope=None):
-    """as formats.answer; a note with "from now on" is also learnt by the skill (skills.learn); an accepted "watch" counts for the trial"""
+    """as formats.answer; a note with "from now on" is also learnt by the skill (skills.learn); an accepted "watch" counts for the trial (kept in the file)"""
     r = formats.answer(name, id, choice, note, scope)
     it = r["item"]
     if it.get("kind") == "compare" and it.get("crew") and _has(name):        # the owner settles a pair: the skill's model jobs are proven (or not) on a whole video
-        d = show(name); holds = choice in (it["crew"], "same")
-        for j in d.get("jobs") or []:
-            if j.get("who") not in ("code", "find"): j["confirmed"] = {"judge": "owner", "holds": holds, "when": now(), "ref": it.get("ref")}
-        _put(name, d, f"the owner judged a pair: the skill's video {'holds' if holds else 'lost'}")
+        holds = choice in (it["crew"], "same")
+        def f(d):
+            for j in d.get("jobs") or []:
+                if j.get("who") not in ("code", "find"): j["confirmed"] = {"judge": "owner", "holds": holds, "when": now(), "ref": it.get("ref")}
+        change(name, f, f"the owner judged a pair: the skill's video {'holds' if holds else 'lost'}")
+    if it.get("kind") == "watch" and _has(name):
+        t = {"version": it.get("version"), "choice": choice, "when": now(), "item": it.get("id"), "run": it.get("ref")}
+        change(name, lambda d: d.setdefault("trial", []).append(t))
     if note and (scope or (it.get("answer") or {}).get("scope")) == "from now on" and _has(name): r["learnt"] = learn(name, note, "from now on")
-    elif _has(name): _put(name, show(name))                                 # the stage and the next step change: the file is re-saved
     return r
 
 # ---------- where a skill stands on its path (learn, first videos, build, trial, automated) and the ONE next step ----------
 STAGES = ("learn", "first videos", "build", "trial", "automated")
 TRIAL = 3
 def trial_of(name, d):
-    """the "watch" items of the current version: (passed, made)"""
-    W = [q for q in formats.queue(name) if q.get("kind") == "watch" and q.get("version") == d.get("version_built", d.get("version"))]
-    return sum(1 for q in W if (q.get("answer") or {}).get("choice") == "accept"), len(W)
+    """the trial of the current version: (passed, made). Accepted videos are kept in the file (`trial`); videos still waiting are in the cache's queue"""
+    v = d.get("version_built", d.get("version")); T = [t for t in d.get("trial") or [] if t.get("version") == v]
+    try: W = [q for q in formats.queue(name) if q.get("kind") == "watch" and q.get("version") == v]
+    except (OSError, ValueError): W = []
+    passed = sum(1 for t in T if t.get("choice") == "accept"); seen = {t.get("item") for t in T}
+    return passed, max(len(W), len(T) + sum(1 for q in W if q.get("id") not in seen and q.get("answer") is None))
 def path(name, d=None):
     """-> {stage, counts, next: {words, function}}"""
     d = d or show(name); ex = len(d.get("examples") or []); st = d.get("state", "ready"); passed, made = trial_of(name, d)
@@ -151,10 +502,15 @@ def inputs(d):
     return out
 def give(name, id, path):
     """the owner gives one thing of the material list -> the item"""
-    d = show(name); M = d.setdefault("material", [])
-    it = next((m for m in M if m.get("id") == id), None)
-    if not it: it = {"id": id, "what": id, "why": ""}; M.append(it)
-    it.update(path=os.path.abspath(path).replace("\\", "/"), have=os.path.exists(path), given=now()); _put(name, d, f"material given: {id}"); return it
+    full = os.path.abspath(path).replace("\\", "/"); id = str(id)
+    with _locked(name):
+        def f(d):
+            M = d.setdefault("material", []); it = next((m for m in M if m.get("id") == id), None)
+            if not it: M.append({"id": id, "what": id, "why": ""})
+            next(m for m in M if m.get("id") == id).update(have=os.path.exists(full), given=now())
+        change_private(name, lambda p: p.setdefault("material", {}).__setitem__(id, {"path": full, "sig": _sig("material", id, full)}))
+        d = change(name, f, f"material given: {id}")
+    return next(m for m in d["material"] if m.get("id") == id)
 MATERIAL_KINDS = [  # what a style may name that a new video cannot make by itself: (key, words that name it in the style, what, why, instead, words of a file name that is already there)
     ("meme", r"\bmemes?\b|reaction pictures?", "Meme and reaction pictures that answer each line", "the style answers every chat card with a meme or reaction picture", "your own reaction clips, when you give them", r"meme|reaction_pic"),
     ("voice", r"voiced|voices?\b|read aloud|reads? (each|the) (chat|card)", "Voices that read each chat card aloud", "the style has every chat card read by a voice", "no voice: a hit on each card instead (a voice from a paid service only with your yes)", r"voice|vo_"),
@@ -184,7 +540,7 @@ def fill_material(name, d=None, ask_model=True):
             out.append({"id": f"m{k + 1}", "key": f"m{k + 1}", "what": mm.get("what", ""), "why": mm.get("why") or "the style uses it", "have": False, "used_instead": mm.get("used_instead", ""), "path": None})
     if ask_model and text.strip():
         have = "; ".join(m["what"] for m in out) or "(none)"; asks = "; ".join(x.get("what", "") for x in d.get("needs") or []) or "(none)"
-        a, w = ask(f"skill {name}: material", "haiku", "You answer with JSON only.", f"{MATERIAL_ASK}\n\nSTYLE\n{text[:2500]}\n\nASKED OF THE OWNER FOR EACH VIDEO\n{asks[:900]}\n\nALREADY IN THE LIST\n{have}", effort="low")
+        a, w = ask(f"skill {name}: material", "haiku", "You answer with JSON only.", f"{MATERIAL_ASK}\n\nSTYLE\n{text[:2500]}\n\nASKED OF THE OWNER FOR EACH VIDEO\n{asks[:900]}\n\nALREADY IN THE LIST\n{have}", effort="low", step="material")
         d["material_cost"] = round(w, 4); d["material_by_model"] = not a.startswith("(failed")
         try:
             for x in (json_in(a).get("add") or [])[:3]:
@@ -196,9 +552,10 @@ def refresh_material(name, ask_model=True):
     """brings the material list of a skill up to date (one small model call, cents) and re-saves the file"""
     d = fill_material(name, show(name), ask_model); return _put(name, d, "the list of material it needs was worked out from its style", d.get("material_cost", 0.0)).get("material")
 def material_files(d):
+    """the files of the material given ON THIS PC (a path from a file made elsewhere is not used)"""
     out = []
     for m in d.get("material") or []:
-        p = m.get("path")
+        p = m.get("path") if m.get("trusted", True) else None
         if p and os.path.isdir(p): out += sorted(os.path.join(p, f).replace("\\", "/") for f in os.listdir(p))
         elif p and os.path.isfile(p): out.append(p)
     return out
@@ -237,10 +594,36 @@ def _num(x, d=0.0):
     try: return float(x)
     except (TypeError, ValueError): return d
 def _name(p): return re.sub(r"[^a-z0-9_]+", "_", os.path.splitext(os.path.basename(str(p or "")))[0].lower()).strip("_")
-FUNCS = {"round": round, "min": min, "max": max, "abs": abs, "int": int, "float": float, "str": str, "len": len, "sum": sum, "sorted": sorted, "range": range,
-         "list": lambda x=(): _list(x), "any": any, "all": all, "bool": bool, "wrap": _wrap, "half": _half, "fit": _fit, "num": _num, "name": _name,
-         "upper": lambda s: str(s or "").upper(), "lower": lambda s: str(s or "").lower(), "strip": lambda s: str(s or "").strip(), "replace": lambda s, a, b: str(s or "").replace(a, b),
-         "split": lambda s, sep=None: str(s or "").split(sep), "join": lambda L, sep=" ": sep.join(str(x) for x in (L or [])), "words": lambda s: str(s or "").split(),
+MOST_LEN, MOST_STEPS, MOST_CALLS, MOST_EXPR = 100_000, 200_000, 5000, 2000      # the bounds of the language: a crafted skill cannot hang the app or fill its memory
+_STEPS = [0]
+def budget(): _STEPS[0] = 0
+def _charge(n=1):
+    _STEPS[0] += n
+    if _STEPS[0] > MOST_STEPS: raise SkillError(f"the skill's templates take too many steps (more than {MOST_STEPS}): a loop that never ends, or a list far too long")
+def _big(x):
+    if isinstance(x, (str, _list, tuple)) and len(x) > MOST_LEN: raise SkillError(f"a value of the skill's templates grew too large ({len(x)} elements; at most {MOST_LEN})")
+    return x
+def _op_(op, a, b):
+    if op == "pow":
+        if isinstance(a, (int, float)) and isinstance(b, (int, float)) and (abs(b) > 64 or (abs(a) > 1e6 and abs(b) > 4)): raise SkillError(f"{a} ** {b} is too large for a skill")
+        return a ** b
+    if op == "lshift":
+        if isinstance(b, int) and b > 64: raise SkillError("a shift that large is not allowed in a skill")
+        return a << b
+    for x, y in ((a, b), (b, a)):                                             # "x" * n, [0] * n
+        if isinstance(x, (str, _list, tuple)) and isinstance(y, int) and not isinstance(y, bool) and len(x) * max(0, y) > MOST_LEN: raise SkillError(f"a repeat of {y} is too large for a skill")
+    return a * b
+def _it_(L):
+    if isinstance(L, range) and len(L) > MOST_LEN: raise SkillError(f"range of {len(L)} is too long for a skill (at most {MOST_LEN})")
+    L = _list(L) if not isinstance(L, (_list, tuple, str, dict)) else L; _charge(len(L)); return L
+def _range(*a):
+    r = range(*[int(x) for x in a])
+    if len(r) > MOST_LEN: raise SkillError(f"range of {len(r)} is too long for a skill (at most {MOST_LEN})")
+    return r
+FUNCS = {"round": round, "min": min, "max": max, "abs": abs, "int": int, "float": float, "str": str, "len": len, "sum": lambda x, s=0: sum(_it_(x), s), "sorted": lambda x, **k: sorted(_it_(x), **k), "range": _range,
+         "list": lambda x=(): _list(_it_(x)), "any": lambda x: any(_it_(x)), "all": lambda x: all(_it_(x)), "bool": bool, "wrap": _wrap, "half": _half, "fit": _fit, "num": _num, "name": _name,
+         "upper": lambda s: str(s or "").upper(), "lower": lambda s: str(s or "").lower(), "strip": lambda s: str(s or "").strip(), "replace": lambda s, a, b: _big(str(s or "").replace(str(a), str(b), max(0, MOST_LEN // max(1, len(str(b)))) if a else 0)),
+         "split": lambda s, sep=None: str(s or "").split(sep), "join": lambda L, sep=" ": _big(str(sep).join(str(x) for x in _it_(L or []))), "words": lambda s: str(s or "").split(),
          "startswith": lambda s, x: str(s or "").startswith(x), "endswith": lambda s, x: str(s or "").endswith(x), "contains": lambda s, x: x in (s or ""),
          "count": lambda L, x: sum(1 for y in (L or []) if y == x), "get": lambda d, k, e=None: (d or {}).get(k, e) if isinstance(d, dict) else e,
          "match": lambda pat, s: bool(re.search(pat, str(s or ""))), "lines": lambda s: str(s or "").split("\n"), "isnum": lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)}
@@ -253,6 +636,12 @@ class _Attr(ast.NodeTransformer):
         return n
     def visit_Attribute(self, n):
         self.generic_visit(n); return ast.copy_location(ast.Call(func=ast.Name("_get_", ast.Load()), args=[n.value, ast.Constant(n.attr)], keywords=[]), n)
+    def visit_BinOp(self, n):                                                # powers, shifts and repeats are bounded
+        self.generic_visit(n); op = {ast.Pow: "pow", ast.LShift: "lshift", ast.Mult: "mul"}.get(type(n.op))
+        if not op: return n
+        return ast.copy_location(ast.Call(func=ast.Name("_op_", ast.Load()), args=[ast.Constant(op), n.left, n.right], keywords=[]), n)
+    def visit_comprehension(self, n):                                        # every loop is counted against the skill's steps
+        self.generic_visit(n); n.iter = ast.copy_location(ast.Call(func=ast.Name("_it_", ast.Load()), args=[n.iter], keywords=[]), n.iter); return n
 _CODE = {}
 KW = ("from", "as", "with", "class", "pass", "return", "global", "del", "def", "yield", "import", "raise", "try", "while", "break", "continue", "except", "finally", "assert", "nonlocal", "lambda")
 _KW = re.compile(r"(?<![\w])(" + "|".join(KW) + r")(?!\w)")
@@ -264,13 +653,17 @@ def _kw(e):
     return "".join(out)
 def _compile(e):
     if e in _CODE: return _CODE[e]
+    if len(e) > MOST_EXPR: raise SkillError(f"an expression of the skill is too long ({len(e)} letters; at most {MOST_EXPR})")
     try: tree = ast.parse(_kw(e.strip()), mode="eval")
-    except SyntaxError as x: raise SkillError(f"cannot read the expression '{e}': {x.msg}")
+    except SyntaxError as x: raise SkillError(f"cannot read the expression '{e[:200]}': {x.msg}")
+    except (RecursionError, MemoryError, ValueError): raise SkillError(f"the expression '{e[:200]}' is nested too deeply")
     for n in ast.walk(tree):
         if not isinstance(n, OK_NODES): raise SkillError(f"'{e}': {type(n).__name__} is not allowed in a skill's expression")
         if isinstance(n, ast.Name) and n.id.startswith("_"): raise SkillError(f"'{e}': names may not start with _")
         if isinstance(n, ast.Attribute) and n.attr.startswith("_"): raise SkillError(f"'{e}': names may not start with _")
         if isinstance(n, ast.Call) and not (isinstance(n.func, ast.Name) and n.func.id in FUNCS): raise SkillError(f"'{e}': only these functions: {', '.join(FUNCS)}")
+        if isinstance(n, ast.ListComp) and len(n.generators) > 1: raise SkillError(f"'{e}': one 'for' in a list at a time")
+        if isinstance(n, ast.Call) and any(isinstance(a, ast.Starred) for a in n.args): raise SkillError(f"'{e}': *lists are not allowed in a skill's expression")
     tree = ast.fix_missing_locations(_Attr().visit(tree)); _CODE[e] = compile(tree, "<skill>", "eval"); return _CODE[e]
 def _get_(o, k):
     if not isinstance(o, dict): return None
@@ -278,15 +671,19 @@ def _get_(o, k):
 class _NS(dict):
     def __missing__(self, k):
         if k == "_get_": return _get_
+        if k == "_op_": return _op_
+        if k == "_it_": return _it_
         if k.startswith("_fn_"): return FUNCS[k[4:]]
         if k in FUNCS: return FUNCS[k]
         if k.endswith("_") and k[:-1] in KW: return self.get(k[:-1])
         return None
 def val(e, ns):
     """the value of one expression in a namespace"""
-    try: return eval(_compile(str(e)), {"__builtins__": {}, "_get_": _get_, **FUNCS}, _NS(ns))
+    _charge()
+    try: return _big(eval(_compile(str(e)), {"__builtins__": {}, "_get_": _get_, "_op_": _op_, "_it_": _it_, **FUNCS}, _NS(ns)))
     except SkillError: raise
-    except Exception as x: raise SkillError(f"'{e}' failed: {type(x).__name__}: {x}")
+    except RecursionError: raise SkillError(f"'{str(e)[:200]}' is nested too deeply")
+    except Exception as x: raise SkillError(f"'{str(e)[:200]}' failed: {type(x).__name__}: {str(x)[:200]}")
 def _show(v):
     if isinstance(v, float): v = round(v, 3); return str(int(v)) if v == int(v) else str(v)
     return "" if v is None else str(v)
@@ -294,14 +691,14 @@ def fill(x, ns):
     """a template value with the namespace filled in"""
     if isinstance(x, str):
         if x.startswith("="): return obj(val(x[1:], ns))
-        if "${" in x: return re.sub(r"\$\{([^{}]+)\}", lambda m: _show(val(m[1], ns)), x)
+        if "${" in x: return _big(re.sub(r"\$\{([^{}]+)\}", lambda m: _show(val(m[1], ns)), x))
         return x
     if isinstance(x, _list):
         out = []
         for y in x:
             if isinstance(y, dict) and ("each" in y or "if" in y):
                 if "each" in y:
-                    L = val(str(y["each"]).lstrip("="), ns) or []
+                    L = _it_(val(str(y["each"]).lstrip("="), ns) or [])
                     for n, it in enumerate(L):
                         ns2 = {**ns, "item": obj(it), "n": n, "items": L}
                         if "if" in y and not val(str(y["if"]).lstrip("="), ns2): continue
@@ -334,7 +731,9 @@ def times(skill, edl):
     return out, round(total, 3)
 def expand(skill, edl, inp=None, have=()):
     """the edit list's beats -> every edit call of the video (code; nothing paid)"""
-    edl = obj(edl); B = edl.get("beats") or []; TD, total = times(skill, edl); K = skill.get("beats") or {}; P = skill.get("pieces") or {}
+    budget(); edl = obj(edl); B = edl.get("beats") or []
+    if not isinstance(B, _list) or any(not isinstance(b, dict) for b in B): raise SkillError("the edit list's beats must be a list of objects")
+    TD, total = times(skill, edl); K = skill.get("beats") or {}; P = skill.get("pieces") or {}
     base = {"edl": edl, "input": obj(inp or {}), "have": sorted(have), "total": total, "beats": len(B), "skill": obj({k: skill.get(k) for k in ("name", "consts")}),
             "consts": obj(skill.get("consts") or {}), "kinds": [b.get("kind") for b in B]}
     calls = []
@@ -345,6 +744,7 @@ def expand(skill, edl, inp=None, have=()):
             try: got = fill([c], ns)
             except SkillError as e: raise SkillError(f"{where}: {e}")
             calls.extend((_num(st, stage_default), len(calls), _tidy(g)) for g in got)
+            if len(calls) > MOST_CALLS: raise SkillError(f"the skill makes more than {MOST_CALLS} calls for one video: a template repeats far too often")
     F = skill.get("frame") or {}
     emit(F.get("start"), _let(F.get("let"), {**base, "t": 0.0, "d": total}), 0, "frame.start")
     for k, b in enumerate(B):
@@ -365,13 +765,39 @@ def expand(skill, edl, inp=None, have=()):
             ns2 = dict(ns); ns2.update({x: obj(fill(y, ns)) for x, y in w.items()}); _let(P[pn].get("let"), ns2)
             emit(P[pn].get("calls"), ns2, 1, f"beat {k + 1} ({b.get('kind')}), piece {pn}")
     emit(F.get("end"), _let(F.get("let"), {**base, "t": total, "d": 0.0}), 3, "frame.end")
-    return [c for _, _, c in sorted(calls, key=lambda x: (x[0], x[1])) if c.get("do") != "new"]    # the video exists already (the runner makes it in the skill's shape)
+    out = [c for _, _, c in sorted(calls, key=lambda x: (x[0], x[1])) if c.get("do") != "new"]    # the video exists already (the runner makes it in the skill's shape)
+    return gate(out, (inp or {}).get("files") or [])
+# ---------- the gate: what a skill's calls may do (a skill file is data from anywhere) ----------
+SKILL_DO = ("bring_in", "style", "mark", "end", "add", "show", "remove", "cut", "trim", "pause", "move", "set", "replace", "find")
+PATHLIKE = re.compile(r"^[A-Za-z]:[\\/]|^[\\/]{2}|(^|[\\/])\.\.([\\/]|$)")
+def _norm(f): return os.path.normcase(os.path.abspath(str(f)))
+def gate(calls, files):
+    """every call a skill makes: only the edit functions a skill needs (never new, take_over, undo, redo); bring_in only of a file given for this
+    video (its inputs and material); no path anywhere else -> the calls, or SkillError in plain words"""
+    ok = {_norm(f) for f in files or []}
+    def paths(x, where):
+        if isinstance(x, str) and PATHLIKE.search(x): raise SkillError(f"{where}: a skill may not name a file or folder ('{x[:80]}'): files come from what is given for the video")
+        if isinstance(x, dict):
+            for k, v in x.items(): paths(v, where)
+        elif isinstance(x, _list):
+            for v in x: paths(v, where)
+    for k, c in enumerate(calls, 1):
+        if not isinstance(c, dict): raise SkillError(f"call {k}: a call must be an object")
+        do = c.get("do")
+        if do not in SKILL_DO: raise SkillError(f"call {k}: a skill may not use '{do}' (it may use: {', '.join(SKILL_DO)})")
+        if do == "bring_in":
+            for key in ("file", "analysis"):
+                if c.get(key) is not None and _norm(c[key]) not in ok: raise SkillError(f"call {k}: it brings in a file that was not given for this video: {os.path.basename(str(c[key]))}")
+            paths({x: y for x, y in c.items() if x not in ("file", "analysis")}, f"call {k}")
+        else: paths(c, f"call {k}")
+    return calls
 
 # ---------- checks by code ----------
 def check(skill, edl):
     """problems of an edit list (plain words), before anything is built"""
-    out = []; K = skill.get("beats") or {}; B = (edl or {}).get("beats")
+    budget(); out = []; K = skill.get("beats") or {}; B = (edl or {}).get("beats") if isinstance(edl, dict) else None
     if not isinstance(B, _list) or not B: return ["the edit list has no beats"]
+    if any(not isinstance(b, dict) for b in B): return ["every beat must be an object {\"kind\": ..., its slots}"]
     for k, b in enumerate(B):
         kd = K.get(b.get("kind"))
         if not kd: out.append(f"beat {k + 1}: unknown kind '{b.get('kind')}' (kinds: {', '.join(K)})"); continue
@@ -429,7 +855,7 @@ def gives(kd):
 def find_slots(skill, edl, inp, note=None):
     """for every beat whose kind has a find rule: code finds its words on screen and fills the slots it gives -> (edl, found, missed)"""
     import find as F
-    K = skill.get("beats") or {}; found = missed = 0; TD, total = times(skill, edl)
+    budget(); K = skill.get("beats") or {}; found = missed = 0; TD, total = times(skill, edl)
     for k, b in enumerate(edl.get("beats") or []):
         fr = (K.get(b.get("kind")) or {}).get("find")
         if not fr: continue
@@ -437,7 +863,8 @@ def find_slots(skill, edl, inp, note=None):
         clip = fill(fr.get("clip", "=input.clip"), ns); words = fill(fr.get("words", "${text}"), ns); at = _num(fill(fr.get("at", "=hold"), ns), -1)
         alt = fill(fr["alt"], ns) if fr.get("alt") else None
         if not clip or not os.path.isfile(str(clip)) or at < 0 or not str(words).strip(): missed += 1; continue
-        r = F.cut(str(clip), str(words).strip(), at, fr.get("cut", "strip"), alt=alt)
+        try: r = F.cut(str(clip), str(words).strip()[:300], at, fr.get("cut", "strip") if fr.get("cut") in ("strip", "card", "words") else "strip", alt=str(alt)[:300] if alt else None)
+        except Exception as e: r = None; note and note(f"finding failed near {at} s: {type(e).__name__}")         # OCR or ffmpeg on one beat (past the end of the clip...): that beat is not found
         if r:
             for slot, key in gives(K[b["kind"]]): b[slot] = r.get(key, b.get(slot))
             b["seen"] = r.get("text"); found += 1
@@ -453,15 +880,53 @@ def spend_file(): return os.environ.get("FORMAT_SPEND") or os.path.join(TEST, "s
 def book(what, worth, **more):
     f = spend_file(); os.makedirs(os.path.dirname(f), exist_ok=True)
     with _open(f, "a", encoding="utf-8") as h: h.write(json.dumps({"at": time.strftime("%H:%M:%S"), "what": what, "worth": round(worth, 4), **more}, ensure_ascii=False) + "\n")
-def ask(what, model, system, text, pics=(), effort="low"):
-    """one model, one question -> (answer, dollars); every dollar is booked"""
+# ---------- the money of one job: its cap (1.5 x the upper end of its estimate) and the measured table of real costs ----------
+BUDGET = {"cap": None, "spent": 0.0, "high": None}
+def budget_set(high, spent=0.0, cap=None):
+    """the job about to pay: it stops (OverBudget) before a paid call once it has cost more than half again the upper end of its estimate"""
+    BUDGET.update(high=high, spent=float(spent or 0), cap=cap if cap is not None else (round(1.5 * high, 4) if high else None))
+def _guard():
+    if BUDGET["cap"] is not None and BUDGET["spent"] > BUDGET["cap"]:
+        raise OverBudget(f"it has cost ${BUDGET['spent']:.2f}, more than half again the ${BUDGET['high']:.2f} planned: go on?")
+def ask(what, model, system, text, pics=(), effort="low", step=None):
+    """one model, one question -> (answer, dollars); every dollar is booked and measured (skills/costs.json under `step`).
+    Raises LimitReached when the usage limit of the Claude plan is reached (as engine/chat.py reads it), OverBudget before a call the plan did not show"""
     import crew, chat
-    w = crew.Worker(what, {"model": model, "effort": effort, "tools": [], "prompt": system}, ("", ""), chat.program(), lambda o: None)
+    if model not in MODELS: raise SkillError(f"'{model}' is not a model of the app")
+    _guard(); ev = {}
+    def heard(o):
+        if o.get("type") == "rate_limit_event" and (o.get("rate_limit_info") or {}).get("status") == "rejected": ev["at"] = (o["rate_limit_info"].get("resetsAt") or 0) or None; ev["hit"] = True
+    w = crew.Worker(what, {"model": model, "effort": effort, "tools": [], "prompt": system}, ("", ""), chat.program(), heard)
     try:
         try: a = w.ask(text, pics)
-        except RuntimeError as e: a = f"(failed: {e})"
+        except RuntimeError as e:
+            lim = safe.limit_in(str(e), ev.get("at")) if (ev.get("hit") or safe.LIMIT.search(str(e))) else None
+            if lim: raise lim
+            a = f"(failed: {e})"
         return a, w.worth
-    finally: w.close(); book(what, w.worth, model=model)
+    finally:
+        w.close(); book(what, w.worth, model=model); BUDGET["spent"] += w.worth or 0.0
+        if step and w.worth: measured_cost(step, model, w.worth)
+def costs():
+    """the measured table: {"steps": {step: {model: {"n", "low", "mean", "high", "last": [...]}}}}"""
+    return safe.read_json(COSTS, {"steps": {}})
+def measured_cost(step, model, dollars):
+    """one real cost into the table (kept for every step and model; the last 20 of each)"""
+    try:
+        with safe.Lock(os.path.join(LOCKS, "costs.lock"), "costs").wait(20):
+            T = costs(); c = T.setdefault("steps", {}).setdefault(step, {}).setdefault(str(model), {"n": 0, "last": []})
+            c["last"] = (c.get("last") or [])[-19:] + [round(float(dollars), 4)]; c["n"] = int(c.get("n") or 0) + 1
+            c["low"], c["high"], c["mean"] = min(c["last"]), max(c["last"]), round(sum(c["last"]) / len(c["last"]), 4); T["updated"] = now()
+            safe.write_json(COSTS, T)
+    except (OSError, TimeoutError): pass
+FIRST_GUESS = {"take_apart": (0.5, 1.6), "fix": (0.15, 0.35), "learning": (0.05, 0.5), "material": (0.0005, 0.003), "replay_beats": (0.001, 0.12), "write": (0.002, 0.12),
+               "learn": (0.1, 0.6), "judge_pair": (0.04, 0.14), "crew": (0.0, 0.03), "reader": (0.4, 1.0)}
+def price(step, model=None, n=1):
+    """(low, high, from) of n calls of one step, from the measured table (else a first guess, said so)"""
+    T = (costs().get("steps") or {}).get(step) or {}; c = T.get(str(model)) if model else None
+    if not c and T and not model: c = {"low": min(x["low"] for x in T.values()), "high": max(x["high"] for x in T.values())}
+    if c and c.get("high") is not None: return round(c["low"] * n, 4), round(c["high"] * n, 4), "measured"
+    lo, hi = FIRST_GUESS.get(step, (0.0, 0.5)); return round(lo * n, 4), round(hi * n, 4), "first guess"
 def json_in(a):
     a = re.sub(r"^```(?:json)?\s*|\s*```\s*$", "", a.strip())
     s = a.find("{")
@@ -478,10 +943,13 @@ def gap(name, what):
 
 # ---------- the test by code: an example's own beats, expanded, against the accepted video ----------
 def _example_files(name, n):
-    d = formats.home(name, "examples", n); return os.path.join(d, "project.json"), os.path.join(d, "measured.json")
+    d = example_dir(name, n) or formats.home(name, "examples", _ex(n)); return os.path.join(d, "project.json"), os.path.join(d, "measured.json")
 def media_of(name, n):
-    m = formats.read(name, f"examples/{n}/media.json") or []
-    return [os.path.join(APP, x) if not os.path.isabs(x) else x for x in m]
+    """the files given for an example (from the file's private part; used only when the example's path was given on this PC)"""
+    e = next((x for x in private(name).get("examples") or [] if x.get("name") == _ex(n)), None) if _has(name) else None
+    if e is not None: m = (e.get("media") or []) if _ex_ok(e) else []
+    else: m = formats.read(name, f"examples/{_ex(n)}/media.json") or []
+    return [os.path.join(APP, x) if not os.path.isabs(x) else x for x in m if isinstance(x, str)]
 def inputs_of(skill, files):
     """files given for a video -> the input names of the skill's needs (input.clip, input.sounds, ...); the material given is added"""
     files = __import__("builtins").list(files) + [m for m in material_files(skill) if m not in files]
@@ -501,19 +969,21 @@ def compare(name, skill, n, beats):
     """expand the example's own beats with the pieces, apply them offline to an empty copy of its project, compare with the accepted one
     -> {score 0-10, ok, why, diff (plain lines for the take-apart), refused?}"""
     import edit as E
-    pj, mj = _example_files(name, n)
-    if not os.path.isfile(pj): return {"score": None, "why": "the example's project is gone", "diff": ""}
+    n = _ex(n); pj, mj = _example_files(name, n)
+    if not os.path.isfile(pj) or not os.path.isfile(mj): return {"score": None, "why": "the example's project is gone", "diff": ""}
     ref = json.load(_open(pj, encoding="utf-8"))
     inp = inputs_of(skill, media_of(name, n)); have = {_name(f) for f in inp["files"]}
     try: C = expand(skill, beats, inp, have)
     except SkillError as e: return {"score": 0.0, "why": f"the pieces could not be expanded: {e}", "diff": f"EXPANSION FAILED: {e}", "refused": str(e)}
-    d = os.path.join(TEST, "test", name, n); shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+    d = os.path.join(TEST, "test", _slug(name), n)
+    if not safe.inside(d, os.path.join(TEST, "test")): raise SkillError("an example's test folder must lie in the app's cache")
+    shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
     blank = copy.deepcopy(ref); blank["styles"] = {}; blank["markers"] = {}; blank["end"] = 1.0
     for t in blank["tracks"]: t["items"] = []
     for r in blank.get("resources", {}).values(): r.pop("regions", None)
     E.write_project(os.path.join(d, "project.json"), blank); shutil.copyfile(mj, os.path.join(d, "measured.json"))
     res = set(ref.get("resources", {})); C2 = [c for c in C if not (c.get("do") == "bring_in" and c.get("id") in res)]
-    json.dump(C, _open(os.path.join(d, "calls.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    safe.write_json(os.path.join(d, "calls.json"), C, indent=0)
     ok, said = E.Edit(os.path.join(d, "project.json")).run(C2, "skill test")
     if not ok:
         m = re.search(r"at call (\d+)", str(said)); bad = C2[int(m[1]) - 1] if m and int(m[1]) <= len(C2) else None
@@ -567,49 +1037,80 @@ def diff(A, B, n=40):
 # ---------- create: the state a page sees (create.json) ----------
 STEPS = [("gather", "Reading the examples, the style and your words"), ("take_apart", "Taking the examples apart into the parts a video is made of"),
          ("test", "Rebuilding the examples from those parts to check them"), ("who", "Finding the cheapest model that does each job well enough"), ("save", "Saving the skill file")]
-def status(name): return formats.read(name, "create.json") if os.path.isdir(formats.home(name)) else None
-def stop(name):
+def _creator(name): return safe.Lock(os.path.join(LOCKS, f"create_{_slug(name)}.lock")).holder()
+def status(name):
+    """create.json, corrected: a creator that was killed (app or PC closed) is "stopped", never "working" for ever"""
+    f = formats.home(_slug(name), "create.json"); st = safe.read_json(f) if os.path.isfile(f) else None
+    if isinstance(st, dict) and st.get("state") == "working" and not _creator(name):
+        for x in st.get("steps") or []:
+            if x.get("state") == "working": x["state"] = "waiting"; x["note"] = "stopped in the middle (the app or the PC was closed): Go on does this step again"
+        st.update(state="stopped", note="The creator was stopped in the middle. Go on starts the unfinished step again; finished steps are kept.", updated=now())
+        try: formats.write(_slug(name), "create.json", st)
+        except OSError: pass
+    return st if isinstance(st, dict) else None
+def stop(name, run=None):
+    """asks a creation (or, with run = its id, a run) to stop after its current step -> {stopped}"""
+    name = _slug(name)
+    if run is not None:
+        r = safe.read_json(formats.home(name, "runs", _ex(run), "run.json"))
+        if not r or r.get("state") not in ("working", "limit"): return {"stopped": False}
+        formats.write(name, f"runs/{_ex(run)}/stop.json", {"when": now()})
+        if r.get("state") == "limit" or not safe.alive(r.get("pid")): r["state"] = "stopped"; formats.write(name, f"runs/{_ex(run)}/run.json", r)
+        return {"stopped": True}
     st = status(name)
-    if not st or st.get("state") not in ("working", "waiting"): return {"stopped": False}
-    formats.write(name, "create/stop.json", {"when": now()})
-    if st.get("state") == "waiting": st["state"] = "stopped"; formats.write(name, "create.json", st)
+    if not st or st.get("state") not in ("working", "waiting", "limit", "over"): return {"stopped": False}
+    if st.get("state") == "working": formats.write(name, "create/stop.json", {"when": now()})
+    else: st["state"] = "stopped"; formats.write(name, "create.json", st)
     return {"stopped": True}
 def kind_of(videos, examples, words):
     return "full" if examples else "learning" if videos else "rules" if words else None
+def flagship_price(examples=()):
+    """one video made by the flagship in a fresh chat: the examples' own diaries, else the measured $1.3-2.4"""
+    return 2.2
 def estimate(videos, examples, words):
-    """the plan: the steps, what each may cost, and why"""
-    k = kind_of(videos, examples, words); new_videos = [v for v in videos if not _style_folder(v)]
-    cost = {"gather": (0.0, 0.0), "take_apart": (0.0, 0.0), "test": (0.0, 0.0), "who": (0.0, 0.0), "save": (0.0, 0.0)}; why = []
-    if new_videos: cost["gather"] = (0.4 * len(new_videos), 1.0 * len(new_videos)); why.append(f"{len(new_videos)} finished video{'s' if len(new_videos) != 1 else ''} watched by helper models")
+    """the plan: the steps, what each may cost (from the measured table, skills/costs.json), and why"""
+    k = kind_of(videos, examples, words); new_videos = [v for v in videos if not _style_folder(v)]; ne = max(1, len(examples))
+    cost = {i: (0.0, 0.0) for i, _ in STEPS}; why = []; src = set()
+    def p(step, model=None, n=1):
+        lo, hi, f = price(step, model, n); src.add(f); return lo, hi
+    if new_videos: cost["gather"] = p("reader", None, len(new_videos)); why.append(f"{len(new_videos)} finished video{'s' if len(new_videos) != 1 else ''} watched by helper models")
     if k == "full":
-        cost["take_apart"] = (0.5, 1.6); cost["test"] = (0.0, 1.6); cost["who"] = (0.1, 0.5)
+        cost["take_apart"] = p("take_apart", "opus"); cost["test"] = (0.0, p("fix", "opus", 2)[1])
+        R = [p("replay_beats", m, ne) for m in ("opus", "sonnet", "haiku")]; cost["who"] = (sum(x[0] for x in R), 2 * sum(x[1] for x in R))
         why.append(f"Opus takes {len(examples)} example{'s' if len(examples) != 1 else ''} apart once; code then checks for free that the parts rebuild them, and only what does not match goes back to Opus (at most twice); cheaper models then write the examples again to find the cheapest one that is good enough")
-    elif k == "learning": cost["take_apart"] = (0.15, 0.5); why.append("a temporary skill from the style: Opus writes a first guess of the jobs and the instruction the flagship follows")
+    elif k == "learning": cost["take_apart"] = p("learning", "opus"); why.append("a temporary skill from the style: Opus writes a first guess of the jobs and the instruction the flagship follows")
     elif k == "rules": why.append("your words become rules marked sure, by code: nothing to pay")
-    full = k == "full"; fl = 2.2; sk = 0.1 if full else fl                     # one video: the flagship in a fresh chat (measured $1.3-2.4), the skill's (measured $0.07-0.11)
+    if k in ("full", "learning"): cost["save"] = p("material", "haiku")
+    full = k == "full"; fl = flagship_price(examples); wl, wh = p("write", "opus"); cl, ch = p("crew", None); sk = round((wl + wh) / 2 + (cl + ch) / 2, 3) if full else fl
     mid = sum(a + b for a, b in cost.values()) / 2; first = 0.0 if full or k is None else 2 * fl
     money = {"so_far": 0.0, "to_come": round(mid + first, 2), "video": {"flagship": fl, "skill": sk if full else None},
              "pays_back_after": (int(-(-(mid + first) // max(0.01, fl - sk))) if full else None),
-             "note": "the first two videos by the flagship, about $" + f"{fl:.2f}" + " each, are still to come" if not full else "the examples were made already"}
+             "note": "the first two videos by the flagship, about $" + f"{fl:.2f}" + " each, are still to come" if not full else "the examples were made already",
+             "from": "measured" if src == {"measured"} or not src else "measured where known, else a first guess" if "measured" in src else "first guess"}
     steps = [{"id": i, "title": t, "state": "waiting", "cost": 0.0, "note": "", "may_cost": [round(cost[i][0], 2), round(cost[i][1], 2)]} for i, t in STEPS]
     if k != "full":
-        for s in steps:
-            if s["id"] in ("test", "who"): s["state"] = "skipped"; s["note"] = "needs an example made in the app"
+        for x in steps:
+            if x["id"] in ("test", "who"): x["state"] = "skipped"; x["note"] = "needs an example made in the app"
     return {"kind": k, "steps": steps, "estimate": {"low": round(sum(a for a, _ in cost.values()), 2), "high": round(sum(b for _, b in cost.values()), 2), "why": "; ".join(why) or "nothing to pay", **money}}
 def _style_folder(v):
     v = str(v); return os.path.isdir(v) and os.path.isfile(os.path.join(v, "style.json"))
 def create(name, about, videos=(), examples=(), words="", go=False, title=None):
-    """go=False: the plan and the cost, nothing paid; go=True: the creator starts in the background"""
+    """go=False: the plan and the cost, nothing paid; go=True: the creator starts in the background (or goes on where it stopped)"""
     name = _slug(name); videos, examples = [str(v) for v in videos or ()], [str(e) for e in examples or ()]
+    if go and _creator(name): h = _creator(name); return {"job": name, "pid": h.get("pid"), "already": True, "command": []}
     if not (videos or examples or (words or "").strip()):
-        old = formats.read(name, "create/args.json") if os.path.isdir(formats.home(name)) else None
+        old = safe.read_json(formats.home(name, "create", "args.json"))
         if not old: raise SkillError("a skill is made from finished videos, examples made in the app, or your own words: give at least one")
         about, videos, examples, words, title = old["about"], old["videos"], old["examples"], old["words"], old.get("title")
-    if _has(name) and (status(name) or {}).get("state") == "done" and not go: raise SkillError(f"there is a skill '{name}' already: choose another name")
+    if _has(name) and (status(name) or {}).get("state") in ("done", None) and not go: raise SkillError(f"there is a skill '{name}' already: choose another name")
     os.makedirs(formats.home(name), exist_ok=True); args = {"name": name, "about": about, "videos": videos, "examples": examples, "words": words, "title": title}
     formats.write(name, "create/args.json", args); cmd = [sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(TOOLS, "skill_create.py"), name, "--go"]
     st = status(name)
-    if st and st.get("steps") and st.get("state") in ("failed", "stopped"): st["state"] = "waiting"; formats.write(name, "create.json", st)
+    if st and st.get("steps") and st.get("state") in ("failed", "stopped", "limit", "over") and go:
+        if st["state"] == "over": st["cap"] = round(float(st.get("cost") or 0) + float((st.get("estimate") or {}).get("high") or 0), 2)     # the owner said go on: one more estimate's worth
+        for x in st["steps"]:
+            if x.get("state") in ("failed", "limit"): x["state"] = "waiting"
+        st["state"] = "waiting"; st.pop("asks", None); formats.write(name, "create.json", st)
     if not st or not st.get("steps"):
         e = estimate(videos, examples, words); st = {"name": name, "state": "waiting", "steps": e["steps"], "estimate": e["estimate"], "file": None, "cost": 0.0, "kind": e["kind"], "started": None, "updated": now()}
         formats.write(name, "create.json", st)
@@ -617,19 +1118,43 @@ def create(name, about, videos=(), examples=(), words="", go=False, title=None):
     log = _open(formats.home(name, "create", "log.txt"), "a", encoding="utf-8")
     p = subprocess.Popen(cmd, cwd=APP, stdout=log, stderr=subprocess.STDOUT, env={**os.environ, "PYTHONIOENCODING": "utf-8"}, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     return {"job": name, "pid": p.pid, "command": cmd}
-def run(name, input, go=False):  # noqa: A002
-    """input = {files, text, title} -> the plan, or the run started in the background"""
+RUN_LOCK = os.path.join(LOCKS, "run.lock")
+def busy():
+    """the video being made now (one at a time: the app has one crew runner) -> {skill, run, since, pid} or None"""
+    h = safe.Lock(RUN_LOCK).holder()
+    if not h: return None
+    m = re.match(r"skill (\S+) run (\S+)", str(h.get("what") or "")); return {"skill": m[1] if m else None, "run": m[2] if m else None, "since": h.get("since"), "pid": h.get("pid")}
+def runs(name):
+    """every run of the skill (run.json), newest first; a run whose process is gone is "stopped", never "working" for ever"""
+    out = []
+    for f in sorted(glob.glob(formats.home(_slug(name), "runs", "*", "run.json")), reverse=True):
+        r = safe.read_json(f)
+        if not isinstance(r, dict): continue
+        if r.get("state") == "working" and not safe.alive(r.get("pid")):
+            r.update(state="stopped", note="stopped in the middle (the app or the PC was closed): Go on makes it from the last finished step")
+            try: safe.write_json(f, r)
+            except OSError: pass
+        out.append(r)
+    return out
+def run(name, input, go=False, resume=None):  # noqa: A002
+    """input = {files, text, title} -> the plan (from the measured table), or the run started in the background; resume = a run id to go on with"""
     d = show(name); cmd = [sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(TOOLS, "skill_run.py"), name, "--text", input.get("text", ""), "--title", input.get("title") or d.get("title", name)]
     for f in input.get("files") or []: cmd += ["--file", f]
-    w = (d.get("measured") or {}).get("now", {}).get("price")
-    lo, hi = round((w or 0.05) * 0.6, 2), round((w or 0.2) * 2, 2); who_ = str((d.get("writer") or {}).get("who", "opus")).capitalize()
-    plan = {"steps": [{"id": "write", "title": f"{who_} writes the list of moments of the video", "low": lo, "cost": hi}, {"id": "find", "title": "Finding things on screen", "low": 0, "cost": 0},
-                      {"id": "build", "title": "Building the video", "low": 0, "cost": 0}, {"id": "check", "title": "Checking the video", "low": 0, "cost": 0}],
-            "estimate": {"low": lo, "high": hi, "why": "the price of the last videos of this skill; finding, building and checking are done by code and are free" if w else "a first guess; finding, building and checking are done by code and are free"}}
+    who_ = str((d.get("writer") or {}).get("who", "opus")); who_ = who_ if who_ in MODELS else "opus"
+    wl, wh, f1 = price("write", who_); cl, ch, f2 = price("crew")
+    lo, hi = round(wl + cl, 3), round(2 * wh + ch, 3)
+    plan = {"steps": [{"id": "write", "title": f"{who_.capitalize()} writes the list of moments of the video", "low": wl, "cost": round(2 * wh, 3)}, {"id": "find", "title": "Finding things on screen", "low": 0, "cost": 0},
+                      {"id": "build", "title": "Building the video", "low": cl, "cost": ch}, {"id": "check", "title": "Checking the video", "low": 0, "cost": 0}],
+            "estimate": {"low": lo, "high": hi, "from": "measured" if "measured" in (f1, f2) else "first guess",
+                         "why": "what this step really cost on this PC (the edit list may be written twice when code finds problems); finding, building and checking are done by code"}}
     if d.get("state") in ("learning", "rules"): plan["note"] = "This skill is still learning: the chat's Claude makes this video by its style and rules."
     if not go: return {"plan": plan, "command": cmd}
-    cmd.append("--go"); os.makedirs(formats.home(name, "runs"), exist_ok=True)
-    p = subprocess.Popen(cmd, cwd=APP, stdout=_open(formats.home(name, "runs", "last_log.txt"), "w", encoding="utf-8"), stderr=subprocess.STDOUT, env={**os.environ, "PYTHONIOENCODING": "utf-8"}, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    b = busy()
+    if b: return {"busy": b, "plan": plan}
+    cmd.append("--go")
+    if resume: cmd += ["--resume", _ex(resume)]
+    os.makedirs(formats.home(_slug(name), "runs"), exist_ok=True)
+    p = subprocess.Popen(cmd, cwd=APP, stdout=_open(formats.home(_slug(name), "runs", "last_log.txt"), "w", encoding="utf-8"), stderr=subprocess.STDOUT, env={**os.environ, "PYTHONIOENCODING": "utf-8"}, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     return {"job": f"{name}-run", "pid": p.pid, "command": cmd}
 
 # ---------- learn: one note from the owner ----------
@@ -642,9 +1167,9 @@ LEARN = ("You keep a video SKILL up to date: JSON data (no code) that says how t
 def learn(name, note, scope="from now on", model="opus"):
     d = show(name); rule = {"id": f"r{len(d.get('rules', [])) + 1}", "rule": note, "scope": scope, "jobs": [], "sure": "sure", "source": {"note": note, "how": "owner"}, "added": now(), "active": True}
     if scope != "from now on":
-        d.setdefault("rules", []).append(rule); _put(name, d, f"a note for this video only: {note[:80]}"); return {"version": d["version"], "changed": [], "check": {"ok": True, "why": "nothing built changed"}, "cost": 0.0, "file": _file_of(name)}
+        d = change(name, lambda c: c.setdefault("rules", []).append({**rule, "id": f"r{len(c.get('rules') or []) + 1}"}), f"a note for this video only: {note[:80]}"); return {"version": d["version"], "changed": [], "check": {"ok": True, "why": "nothing built changed"}, "cost": 0.0, "file": _file_of(name)}
     part = {k: d.get(k) for k in ("writer", "jobs", "beats", "pieces", "checks", "frame", "consts")}
-    a, w = ask(f"learn {name}", model, "You change JSON data carefully and minimally.", LEARN + "\n\nTHE NOTE\n" + note + "\n\nTHE SKILL (the parts you may change)\n" + json.dumps(part, ensure_ascii=False), effort="low")
+    a, w = ask(f"learn {name}", model, "You change JSON data carefully and minimally.", LEARN + "\n\nTHE NOTE\n" + note + "\n\nTHE SKILL (the parts you may change)\n" + json.dumps(part, ensure_ascii=False), effort="low", step="learn")
     try: o = json_in(a); ch = o.get("changes") or {}
     except ValueError: return {"version": d.get("version"), "changed": [], "check": {"ok": False, "why": "the answer could not be read"}, "cost": w, "file": _file_of(name)}
     before = {n: (compare(name, d, n, b) or {}).get("score") for n, b in _example_beats(name).items()}
@@ -663,12 +1188,13 @@ def learn(name, note, scope="from now on", model="opus"):
     after = {n: (compare(name, new, n, b) or {}).get("score") for n, b in _example_beats(name).items()}
     broke = [n for n in after if before.get(n) is not None and (after[n] is None or after[n] < before[n] - 2.5 and not ch.get("pieces"))]
     rule.update(rule=o.get("rule") or note, jobs=o.get("touched") or [], source={**rule["source"], "why": o.get("why", "")})
-    new.setdefault("rules", []).append(rule); new = _put(name, new, f"from now on: {(o.get('rule') or note)[:80]}", w)
+    try: validate({**new, "skill": 1, "name": name}, "the change")
+    except SkillError as e: return {"version": d.get("version"), "changed": [], "check": {"ok": False, "why": f"the change was not taken: {e}"}, "cost": w, "file": _file_of(name)}
+    def apply(cur):
+        for k in ("writer", "jobs", "beats", "pieces", "checks", "frame", "consts"):
+            if k in new: cur[k] = new[k]
+        cur.setdefault("rules", []).append({**rule, "id": f"r{len(cur.get('rules') or []) + 1}"})
+    new = change(name, apply, f"from now on: {(o.get('rule') or note)[:80]}", w)
     return {"version": new["version"], "changed": o.get("touched") or [], "check": {"ok": not broke, "why": f"the examples rebuilt from their beats: before {before}, after {after} (0-10; a note that changes the look moves them on purpose)"},
             "cost": round(w, 4), "file": _file_of(name)}
-def _example_beats(name):
-    out = {}
-    for n in formats.examples(name):
-        b = formats.read(name, f"examples/{n}/skill_beats.json")
-        if b: out[n] = b
-    return out
+def _example_beats(name): return example_beats(name)
