@@ -247,8 +247,8 @@ class App:
         if said: self.chat.say("you", said, to="crew", **({"mentions": [{k: m.get(k) for k in ("n", "kind", "id", "label", "at") if isinstance(m, dict)} for m in chips[:30]]} if chips else {}))                        # the owner's own words, sent to the crew instead of Claude
         self.chat.say("crew", r.title, run=r.id); threading.Thread(target=self.crew_run, args=(r,), daemon=True).start(); return r
     def crew_run(self, r):
-        r.tell(True); r.go(); said = {"done": "is done", "stopped": "was stopped", "failed": "did not get through"}[r.state]; words = r.report or next((j["report"] for j in r.jobs if j["report"]), ""); self.news.append(f"the crew ({r.title}) {said}: {words}"[:1500])
-        if self.chat and self.show and r.video == self.name(): self.chat.say("note", f"The crew {said}" + (f", after {round(r.ended - r.started)} s" if r.ended and r.ended - r.started < 90 else f", after {round((r.ended - r.started) / 60)} min" if r.ended else "") + (f": {words.splitlines()[0][:300]}" if words else "."))
+        r.tell(True); r.go(); said = {"done": "is done", "stopped": "was stopped", "failed": "did not get through"}[r.state]; words = r.report or next((j["report"] for j in reversed(r.jobs) if j["report"] and j["state"] in ("done", "failed") and j["agent"]), ""); self.news.append(f"the crew ({r.title}) {said}: {words}"[:1500])
+        if self.chat and self.show and r.video == self.name(): self.chat.say("note", f"The crew {said}" + (f", after {round(r.ended - r.started)} s" if r.ended and r.ended - r.started < 90 else f", after {round((r.ended - r.started) / 60)} min" if r.ended else "") + (f": {words.splitlines()[0][:300]}" if words and r.state != "stopped" else ". What it did so far stays in the video." if r.state == "stopped" else "."))
     def crew_state(self):
         old = []
         for f in sorted(glob.glob(os.path.join(APP, "projects", "*", "crew", "*.json")), reverse=True)[:30]:
