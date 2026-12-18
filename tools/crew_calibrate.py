@@ -2,7 +2,7 @@
 # levels L1, L2, L3 of the library, each scored 0-10 (half by code: the beats' words on screen on time, nothing left, inside, not
 # overlapping; half by a blind Sonnet judge who sees frames only). A model stops climbing when its score rises less than 0.5.
 # The row goes into crew/capability.json, and the planner uses it from then on.
-# usage: python tools/crew_calibrate.py <kind> <test plan.json> [--models haiku,sonnet,opus] [--dry]
+# usage: python tools/crew_calibrate.py <kind> <test plan.json> [--models haiku,sonnet,opus] [--dry] [--cap 1.50] [--timeout 900]
 #   The test plan is a plan with ONE part (crew-director form) and a terse brief. The app must be running; each run makes a new video
 #   in it ("calibrate <kind> <model> <level>"), so do it when the owner is not working in the app. About $0.5 to $1 per kind.
 import os, sys, re, json, time, base64, urllib.request, argparse
@@ -48,7 +48,13 @@ def judge(pics, what):
         a = w.ask(f"{what}\n\nThe picture holds evenly spaced frames of the finished piece, each with its second. Score it 0 to 5 (one decimal): every beat shown and readable on time, what the brief asks for there, nothing overlapping, cut off or crowded, a clear hierarchy. 5 = a professional editor's work, 2.5 = understandable but amateur, 0 = broken.\nAnswer with JSON only: {{\"score\": x, \"why\": \"one sentence\"}}", pics)
         return float(json.loads(re.search(r"\{.*\}", a, re.S)[0])["score"]), w.worth
     finally: w.close()
-def once(kind, model, level, plan):
+def table():
+    """crew/capability.json as it is, or None when it cannot be read: then nothing is written over it"""
+    try: d = json.load(open(os.path.join(APP, "crew", "capability.json"), encoding="utf-8"))
+    except FileNotFoundError: return {"kinds": {}, "uses": {}}
+    except (OSError, ValueError): return None
+    return d if isinstance(d, dict) and isinstance(d.get("kinds", {}), dict) else None
+def once(kind, model, level, plan, limit):
     p = json.loads(json.dumps(plan)); p.update(who={kind: model}, level={kind: level}, layers=[], check=False, review=False)
     tool("videos", {"new": f"calibrate {kind} {model} {level}", "shape": "upright"})
     for _ in range(30):
@@ -57,27 +63,34 @@ def once(kind, model, level, plan):
         time.sleep(1)
     if not r.get("ok"): raise SystemExit(f"refused: {r}")
     t0 = time.time()
-    while (run := get("/crew")["run"])["state"] == "run": time.sleep(4)
+    while (run := get("/crew")["run"])["state"] == "run":
+        if time.time() - t0 > limit: post("/crew", {"do": "stop"}); raise SystemExit(f"{kind} {model} {level} took more than {limit} s, so it was stopped; nothing was written")
+        time.sleep(4)
     pl = get("/plan"); part = p["parts"][0]; T = [round(part["a"] + (part["b"] - part["a"]) * (k + 0.5) / 12, 2) for k in range(12)]
     o = post("/tool", {"name": "look", "args": {"at": T}}); pic = base64.b64decode(next(c["data"] for c in o["content"] if c["type"] == "image"))
     cs = code_score(pl, part["beats"]); es, jw = judge([pic], "THE BEATS\n" + "\n".join(f"{t} s: {w}" for t, w in part["beats"]) + f"\nTHE BRIEF\n{part.get('brief', '')}\nNOTES\n{p.get('notes', '')}")
     return {"score": round(cs + es, 1), "code": cs, "eye": es, "worth": round(run["worth"], 4), "judge": round(jw, 4), "seconds": round(time.time() - t0)}
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("kind"); ap.add_argument("plan"); ap.add_argument("--models", default="haiku,sonnet,opus"); ap.add_argument("--levels", default="L1,L2,L3"); ap.add_argument("--dry", action="store_true"); g = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("kind"); ap.add_argument("plan"); ap.add_argument("--models", default="haiku,sonnet,opus"); ap.add_argument("--levels", default="L1,L2,L3"); ap.add_argument("--dry", action="store_true"); ap.add_argument("--cap", type=float, default=1.50, help="the most all runs together may cost, in dollars"); ap.add_argument("--timeout", type=int, default=900, help="the most one run may take, in seconds"); g = ap.parse_args()
     import crew
     if g.kind not in crew.kinds()["kinds"]: raise SystemExit(f"there is no kind '{g.kind}' in crew/kinds.json")
-    plan = json.load(open(g.plan, encoding="utf-8")); cells, log = {}, []
+    if not g.dry and table() is None: raise SystemExit("crew/capability.json cannot be read, so nothing is measured: its table would be lost. Mend the file first")
+    plan = json.load(open(g.plan, encoding="utf-8")); cells, log, spent, most = {}, [], 0.0, 0.0
     for m in g.models.split(","):
         prev = None
         for l in g.levels.split(","):
-            r = once(g.kind, m, l, plan); log.append({"model": m, "level": l, **r}); print(f"{m} {l}: {r}", flush=True)
+            if spent + most > g.cap: print(f"the cap of ${g.cap:.2f} would be passed (${spent:.2f} spent, a run costs up to ${most:.2f}): no more runs", flush=True); break
+            r = once(g.kind, m, l, plan, g.timeout); spent += r["worth"] + r["judge"]; most = max(most, r["worth"] + r["judge"]); log.append({"model": m, "level": l, **r}); print(f"{m} {l}: {r}", flush=True)
             cells.setdefault(m, {})[l] = [r["score"], r["worth"], 1]
             if prev is not None and r["score"] - prev < 0.5: break                # it stopped rising: more instructions do not help this model
             prev = r["score"]
     row = {"source": f"calibration {time.strftime('%Y-%m-%d')}: {os.path.basename(g.plan)}, one run per cell", "cells": cells, "runs": log}
-    print("pick:", crew.pick(row))
+    print("pick:", crew.pick(row), f"(spent ${spent:.2f} of ${g.cap:.2f})")
     if not g.dry:
-        f = os.path.join(APP, "crew", "capability.json"); cap = crew.capability(); cap.setdefault("kinds", {})[g.kind] = row; cap.get("uses", {}).pop(g.kind, None)
-        with open(f, "w", encoding="utf-8") as h: json.dump(cap, h, ensure_ascii=False, indent=1)
+        f = os.path.join(APP, "crew", "capability.json"); cap = table()
+        if cap is None: raise SystemExit("crew/capability.json cannot be read any more, so the new row was not written: " + json.dumps(row, ensure_ascii=False))
+        cap.setdefault("kinds", {})[g.kind] = row; cap.get("uses", {}).pop(g.kind, None)
+        with open(f + ".new", "w", encoding="utf-8") as h: json.dump(cap, h, ensure_ascii=False, indent=1)
+        os.replace(f + ".new", f)
         print("written into crew/capability.json")
 if __name__ == "__main__": main()

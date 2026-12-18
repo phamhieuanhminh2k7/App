@@ -147,3 +147,90 @@ dialog.clive:not([open]) { display: none; }
 .crew-flows button { white-space: nowrap; }
 .cc-notes { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 3px; } .cc-notes li { font-size: 12.5px; line-height: 1.4; color: var(--soft); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .cc-notes li b { color: var(--text); font-weight: 600; margin-right: 6px; } .cc-notes li.bad span { color: var(--bad); }
+
+/* ---------- plans made on the fly: any video ---------- */
+/* the branch of a part, as a small tag */
+.btag { display: inline-block; border-radius: 5px; padding: 0 6px; font-size: 11px; line-height: 17px; font-weight: 500; white-space: nowrap; color: var(--bc, var(--soft)); background: color-mix(in srgb, var(--bc, var(--soft)) 13%, transparent); }
+.b-text { --bc: #d9a441; } .b-footage { --bc: #4fb3c9; } .b-mix { --bc: #c77dd1; } .b-title { --bc: #e07a5f; } .b-whole { --bc: var(--soft); }
+:root[data-theme=light] .b-text { --bc: #9a6a0c; } :root[data-theme=light] .b-footage { --bc: #11788f; } :root[data-theme=light] .b-mix { --bc: #8b3f97; } :root[data-theme=light] .b-title { --bc: #b4482b; }
+.cc-lane .btag { margin-left: 6px; font-size: 10px; line-height: 14px; padding: 0 4px; }
+.cc-lane i.ly { width: 7px; height: 7px; border-radius: 2px; align-self: center; }
+
+/* the graph: one band per part, in time order */
+.pg .pl-band { position: absolute; left: 0; right: 0; border-radius: 12px; background: color-mix(in srgb, var(--card) 35%, transparent); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.pg .pl-band.cut { background: none; border-style: dashed; border-color: color-mix(in srgb, var(--line2) 60%, transparent); }
+.pg .pl-band.end { background: color-mix(in srgb, var(--opus, var(--m-opus)) 5%, transparent); }
+.pl-label { position: absolute; left: 12px; top: 0; bottom: 0; width: 138px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 3px; min-width: 0; }
+.pl-label b { font-size: 13px; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pl-label > small:not(.btag) { color: var(--faint); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.pl-label.cut b { font-weight: 500; color: var(--soft); font-size: 12px; } .pl-label.cut small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.cn.pn .cn-main { padding: 8px 10px 7px; gap: 3px; } .cn.pn.layered .cn-main { padding-bottom: 28px; }
+.cn.pn .cn-top b { font-size: 13px; } .cn.pn .lv { font-size: 10.5px; color: var(--faint); font-variant-numeric: tabular-nums; flex: none; }
+.cn.pn .cn-top b { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; }
+.cn-who { display: flex; align-items: center; gap: 6px; min-width: 0; } .cn.pn .cn-now { flex: 1; min-width: 0; -webkit-line-clamp: 1; font-size: 12px; }
+.cn.pn .cn-foot .bad { color: var(--bad); }
+.cn.pn.layered .cn-foot { position: absolute; left: 10px; right: 10px; bottom: 26px; }
+.cg-lines .edge.near { stroke: var(--text); stroke-width: 2; stroke-dasharray: none; }
+/* the layers on the card of the job: who wrote its brief */
+.pn-layers { position: absolute; left: 6px; right: 6px; bottom: 5px; display: flex; align-items: center; gap: 3px; font-size: 11px; color: var(--faint); z-index: 1; border-top: 1px solid var(--line); padding-top: 3px; }
+.pn-layers > small { font-size: 11px; margin: 0 2px 0 3px; cursor: default; }
+.pn-layers .ly { display: inline-flex; align-items: center; gap: 4px; padding: 0 5px; height: 17px; font-size: 11px; border-radius: 5px; color: var(--mc); border: 1px solid color-mix(in srgb, var(--mc) 40%, transparent); background: none; }
+.pn-layers .ly i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--st); background: color-mix(in srgb, var(--st) 30%, transparent); } .pn-layers .ly.s-done i, .pn-layers .ly.s-failed i { background: var(--st); } .pn-layers .ly.s-run i { animation: beat .8s infinite alternate; }
+.pn-layers .ly:hover { background: color-mix(in srgb, var(--mc) 12%, transparent); } .pn-layers .ly.on { outline: 2px solid var(--text); outline-offset: 1px; }
+.pn-layers .ly-to { color: var(--line3); } .pn-layers .ly-last { color: var(--mc); font-weight: 600; }
+
+/* the side panel of a job of a plan */
+.cl-side .why { margin: 0 0 6px; font-size: 13px; line-height: 1.5; padding: 8px 10px; border-radius: 9px; background: var(--back); border-left: 3px solid var(--mc, var(--line3)); }
+.cl-side h4 { font-size: 12.5px; font-weight: 600; color: var(--soft); margin: 12px 0 5px; }
+.cl-side .brief { margin: 0; padding: 8px 10px; border-radius: 9px; background: color-mix(in srgb, var(--clay) 7%, var(--back)); border-left: 3px solid var(--clay); font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cs-rel .links { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; } .cs-rel .links .link { display: inline-flex; align-items: center; gap: 6px; } .cs-rel .links .dot { width: 7px; height: 7px; }
+.ibar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--line); gap: 2px; margin: 2px 0 6px; } .ibar i { display: block; min-width: 3px; }
+.ibar .fx, .ikey .fx::before { background: color-mix(in srgb, var(--soft) 45%, transparent); } .ibar .br, .ikey .br::before { background: var(--clay); } .ibar .wd, .ikey .wd::before { background: var(--m-sonnet); }
+.ikey { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--soft); } .ikey span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 7px; vertical-align: -1px; }
+.cl-side details.layer { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 6px; padding: 0 10px; }
+.cl-side details.layer > summary { display: flex; align-items: center; gap: 8px; padding: 7px 0; cursor: pointer; list-style: none; } .cl-side details.layer > summary::-webkit-details-marker { display: none; }
+.cl-side details.layer > summary::after { content: "\25B8"; margin-left: auto; color: var(--faint); } .cl-side details.layer[open] > summary::after { content: "\25BE"; }
+.cl-side details.layer summary .words { display: flex; flex-direction: column; line-height: 1.3; } .cl-side details.layer summary b { font-size: 13px; font-weight: 550; } .cl-side details.layer summary small { color: var(--faint); font-size: 12px; }
+.cl-side details.layer .report { margin: 0 0 6px; max-height: 320px; overflow-y: auto; } .cl-side details.layer .link { font-size: 12.5px; margin: 0 0 8px; }
+.cl-side summary:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; border-radius: 6px; }
+.cl-side .layer-text { font-size: 12.5px; }
+.cl-side .link { padding: 0; border: 0; background: none; color: var(--text); text-decoration: underline; text-decoration-color: var(--line3); text-underline-offset: 3px; text-align: left; font-size: 13px; } .cl-side .link:hover { text-decoration-color: currentColor; background: none; }
+details.capd { margin: 6px 0 4px; } details.capd > summary { cursor: pointer; font-size: 12.5px; color: var(--soft); padding: 3px 0; } details.capd > summary:hover { color: var(--text); }
+
+/* totals of a plan run */
+.tiers { display: flex; flex-direction: column; gap: 5px; }
+.tier { display: grid; grid-template-columns: minmax(96px, max-content) 1fr 58px; align-items: center; gap: 10px; font-size: 12.5px; }
+.tier .tn { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; } .tier .tn small { color: var(--faint); font-size: 11px; white-space: nowrap; }
+.tier .tb { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; } .tier .tb i { display: block; height: 100%; background: var(--mc, var(--line3)); border-radius: 4px; }
+.tier .tw { text-align: right; font-variant-numeric: tabular-nums; } .tier .tj { color: var(--faint); font-size: 11.5px; }
+.cl-side ul.flag { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.5; } .cl-side ul.flag li.quiet { color: var(--faint); font-size: 12.5px; }
+.byp { display: flex; flex-direction: column; gap: 4px; } .bp { display: grid; grid-template-columns: 8px 1fr auto 60px; gap: 9px; align-items: center; font-size: 13px; }
+.bp .words { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; } .bp .words b { font-weight: 550; } .bp .words small { color: var(--faint); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .bp .tw { text-align: right; font-variant-numeric: tabular-nums; color: var(--soft); }
+
+/* the page "Any video" */
+.crew-flows .any { font-weight: 600; }
+.any { max-width: 1180px; } .any h3 { font-size: 15px; font-weight: 650; margin: 26px 0 10px; } .any h3 small { font-weight: 400; color: var(--faint); font-size: 13px; }
+.any-how { margin: 0 0 6px; padding-left: 22px; color: var(--text); line-height: 1.6; max-width: 900px; } .any-how li::marker { color: var(--clay); font-weight: 600; }
+.branches { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; }
+.branch { border: 1px solid var(--line2); border-radius: 12px; background: var(--card); padding: 12px 14px; }
+.branch .bh { display: flex; align-items: center; gap: 8px; } .branch .bh b { font-size: 14px; } .branch p { margin: 4px 0 10px; color: var(--soft); font-size: 12.5px; line-height: 1.45; }
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.chain .ch { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line2); background: var(--back); font-size: 12px; font-weight: 550; }
+.chain .ch.code { border-style: dashed; } .chain .ch.chk { background: none; } .chain .arr { color: var(--faint); font-size: 13px; }
+.branch .between { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--soft); } .branch .between b { color: var(--b-footage, #4fb3c9); font-size: 15px; }
+.captwrap { overflow-x: auto; border: 1px solid var(--line2); border-radius: 12px; background: var(--card); }
+.captable { border-collapse: collapse; width: 100%; font-size: 13px; } .captable th { text-align: left; font-weight: 600; font-size: 12px; color: var(--faint); padding: 9px 12px; border-bottom: 1px solid var(--line2); white-space: nowrap; }
+.captable td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; } .captable tr:last-child td { border-bottom: 0; }
+.captable .jn b { display: block; font-weight: 600; } .captable .jn small { display: block; color: var(--faint); font-size: 12px; line-height: 1.35; max-width: 340px; }
+.captable .who { white-space: nowrap; } .captable .who .lv { margin-left: 6px; color: var(--faint); font-size: 11.5px; }
+.captable .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .captable .src { color: var(--faint); font-size: 12px; }
+.capwrap { margin: 6px 0 4px; } .capwrap .src { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--faint); font-size: 11.5px; margin-top: 4px; }
+.capwrap .src span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.capwrap .k-plat::before { border: 1.5px dashed var(--soft); } .capwrap .k-pick::before { background: color-mix(in srgb, var(--good) 30%, transparent); border: 1.5px solid var(--good); } .capwrap .k-mine::before { outline: 2px solid var(--clay); outline-offset: -2px; }
+.capgrid { border-collapse: separate; border-spacing: 3px; font-size: 12px; } .capgrid th { font-weight: 500; color: var(--faint); font-size: 11.5px; padding: 2px 6px; text-align: left; white-space: nowrap; }
+.capgrid td { width: 64px; padding: 4px 6px; border-radius: 6px; background: var(--back); border: 1.5px solid transparent; text-align: center; line-height: 1.2; }
+.capgrid td b { display: block; font-size: 13px; font-variant-numeric: tabular-nums; } .capgrid td small { color: var(--faint); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.capgrid td.none { color: var(--line3); background: none; } .capgrid td.plat { border: 1.5px dashed var(--soft); } .capgrid td.pick { background: color-mix(in srgb, var(--good) 18%, var(--back)); border: 1.5px solid var(--good); } .capgrid td.mine { box-shadow: 0 0 0 2px var(--clay); }
+.any details.capd { margin-top: 10px; } .any details.capd .capwrap { padding: 6px 0 0 4px; }
+.any .measure { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 10px 14px; border: 1px dashed var(--line2); border-radius: 11px; font-size: 13px; color: var(--soft); max-width: 900px; } .any .measure span { flex: 1; } .any .measure button { flex: none; }
+.any-runs { max-width: 980px; }
+@media (max-width: 1300px) { .captable .jn small { max-width: 240px; } }

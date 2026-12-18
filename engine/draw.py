@@ -97,7 +97,7 @@ def cannot(proj):
             if shot: ok = ("flash", "fade") + BETWEEN if w == "enter" else ("fade",)
             elif k in ("scene", "fill") or (k == "clip" and "width" not in it): ok = ("fade",)
             else: ok = ("pop", "fade") if w == "enter" else ("shrink", "fade")
-            if how not in ok and not (how in BETWEEN and not shot): out.append(f"{i}: {w} '{how}' on a {k}")
+            if how not in ok: out.append(f"{i}: {w} '{how}' on a {k}" + (" (it only goes from one shot to the next)" if how in BETWEEN else ""))
         heard = k in ("voice", "music", "sound")
         out += [f"{i}: effect '{e['type']}' on a {k}" for e in it.get("effects", []) if (e["type"] == "muffle") != heard or (k == "cutout" and e["type"] not in ("grey",))]
     return out
@@ -242,7 +242,7 @@ class Drawer:
             dt = min(fx[0][0].get("strength", 1) / self.fps, t - self.span(i)[0]); x, y = at(t); x0, y0 = at(t - dt)      # never from before it was there
             if abs(x - x0) + abs(y - y0) >= 1:
                 lay = blank(band.size)
-                for j in range(8): self.paste(lay, sp, *at(t - dt * (1 - j / 7)), 1 / (j + 1))
+                for j in range(8): self.paste(lay, sp, *at(t - dt * (1 - j / 7)), 1 / (8 - j))      # the oldest first and faintest, the newest last at full strength
                 self.paste(band, lay, 0, 0, k); return
         self.paste(band, sp, *at(t), k)
     def turn(self, i, t): d = self.val(i, "turn", 0, t) % 360; return 0 if abs(d) < 0.05 or abs(d - 360) < 0.05 else d
@@ -314,7 +314,13 @@ class Drawer:
         if r["how"] == "letters": ends = [j + 1 for j in range(len(s))]; return [a + j * r["length"] / len(s) for j in range(len(s))], ends
         ws = [(m.end(), m.group()) for m in re.finditer(r"\S+", s)]; ends = [e for e, _ in ws]
         if "length" in r and "with" not in r: return [a + j * r["length"] / len(ws) for j in range(len(ws))], ends
-        v = self.it[r["with"]]; va = self.span(r["with"])[0]; src = v.get("source", {}); said = [(norm(w["w"]), va + (w["s"] - src.get("from", 0)) / src.get("speed", 1)) for w in self.proj.m[v["resource"]]["words"]]
+        L = [r["with"]]                                                      # the line, and the lines that go on with the same recording after it
+        for o in L: L += [x for x, y in self.it.items() if y.get("kind") == "voice" and isinstance(y.get("source"), dict) and y["source"].get("continues") == o and x not in L]
+        said = []
+        for o in L:                                                          # only the words this line itself plays, as the plan's "say" has them
+            v = self.it[o]; va, vb = self.span(o); x, _ = self.proj.from_to(o); sp = v.get("source", {}).get("speed", 1); at = lambda w: va + (w["s"] - x) / sp
+            said += [(norm(w["w"]), at(w)) for w in self.proj.m[v["resource"]].get("words", []) if va - 0.05 <= at(w) < vb]
+        said.sort(key=lambda w: w[1])
         out, k, last = [], 0, a
         for _, w in ws:
             hit = next((j for j in range(k, len(said)) if said[j][0] == norm(w)), None)

@@ -224,7 +224,7 @@ function smeared(c: Ctx, i: Item, t: number, alpha: number, paint: (p: Ctx, t: n
     const dt = Math.min((e.strength ?? 1) / plan.fps, t - i.a), [x, y] = where(i, t), [x0, y0] = where(i, t - dt);      // never from before it was there
     if (Math.abs(x - x0) + Math.abs(y - y0) >= 1) {
       const [w, h] = zoneOf.get(i.id)!, s = sheet(`smear${depth}`, w, h);
-      for (let j = 0; j < 8; j++) { s.globalAlpha = 1 / (j + 1); paint(s, t - dt * (1 - j / 7)); }
+      for (let j = 0; j < 8; j++) { s.globalAlpha = 1 / (8 - j); paint(s, t - dt * (1 - j / 7)); }      // the oldest first and faintest, the newest last at full strength
       c.save(); c.globalAlpha = alpha; c.drawImage(s.canvas, 0, 0); c.restore(); return;
     }
   }

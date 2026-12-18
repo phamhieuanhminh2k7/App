@@ -74,6 +74,7 @@ def no_doubles(pairs):
         if k in d: raise ValueError(f"the name {k!r} is used twice in the same place")
         d[k] = v
     return d
+def real(x): return isinstance(x, (int, float)) and not isinstance(x, bool)
 def read(path): return json.load(open(path, encoding="utf-8"), object_pairs_hook=no_doubles)
 
 # =====================================================================================================
@@ -262,6 +263,11 @@ class Project:
             if how == "mask" and R.get(e.get("shape"), {}).get("type") != "image": self.bad(i, "a mask needs shape: a picture (image resource) of the project")
             if isinstance(e.get("from"), (int, float)): self.bad(i, f"'{how}' comes from a side: left, right, up or down")
         elif isinstance(e.get("from"), str): self.bad(i, f"'from' as a side is for push, slide, whip and wipe; for '{how}' it is a size")
+        ids = [x["id"] for x in tr["items"]]
+        if shot and how in BETWEEN and real(e.get("length")) and ids.index(i) > 1:      # the way into the shot before must be over before this one begins
+            prev = ids[ids.index(i) - 1]; pe = self.items[prev].get("enter") if isinstance(self.items[prev].get("enter"), dict) else {}; pa, pb = self.span(prev)
+            if pe.get("how") in BETWEEN and real(pe.get("length")) and pe["length"] / 2 + e["length"] / 2 > pb - pa + 0.001:
+                self.bad(i, f"its '{how}' ({e['length']} s) and the '{pe['how']}' into '{prev}' ({pe['length']} s) overlap: half of each lies in '{prev}', which is only {pb - pa:.2f} s long. Make one of them shorter, or '{prev}' longer")
         if "ramp" in it:
             w = [k[0] for k in it["ramp"]]
             if w != sorted(set(w)) or w[0] != 0 or w[-1] > 1: self.bad(i, "the ramp's steps must begin at 0 and go up to 1")

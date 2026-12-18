@@ -1,7 +1,7 @@
 # The crew: several cheap agents that build a video together. Who needs whose work is fixed in a flow (crew/flows/*.json), what each
 # agent is told in crew/agents/*.md. The app itself runs the flow: no model is paid for handing work around. Each agent is a small
 # Claude Code of its own that gets only what its job needs, so it stays cheap. What needs no thinking is done by code here.
-import os, io, re, sys, glob, json, time, uuid, shutil, base64, difflib, threading, subprocess
+import os, io, re, sys, glob, json, math, time, uuid, shutil, base64, difflib, threading, subprocess
 from PIL import Image, ImageDraw, ImageFont
 from claude_info import environment
 import diary
@@ -972,20 +972,59 @@ def fixed(kind, model, level, brief=""):
     if n == 0 and k.get("tools"): out.append("Use the tool `edit` to change the video and `look` to see it. Times can hang on markers: \"marker(p1_0) + 0.2\".")
     return "\n\n".join(x for x in out if x).strip()
 
+MOST_PARTS, MOST_JOBS, LONGEST = 30, 150, 1800                                # a plan larger than this is refused: one run, one PC
+def real(x): return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+def look_over(plan):
+    """the plan's own shape, said in plain words before anything is worked out: raises ValueError"""
+    if not isinstance(plan, dict): raise ValueError("a plan is an object: {title, parts: [{id, a, b, branch, beats: [[second, \"words\"], ...], brief}]}")
+    P = plan.get("parts")
+    if not isinstance(P, list) or not P: raise ValueError("a plan needs parts: [{id, a, b, branch, beats: [[second, \"words\"], ...], brief}]")
+    if len(P) > MOST_PARTS: raise ValueError(f"a plan has at most {MOST_PARTS} parts; this one has {len(P)}. Make longer parts, or two videos")
+    for k in ("title", "notes", "by", "transitions"):
+        if k in plan and plan[k] is not None and not isinstance(plan[k], str): raise ValueError(f"{k} must be words, not {type(plan[k]).__name__}")
+    for k in ("who", "level", "between"):
+        if k in plan and plan[k] is not None and not isinstance(plan[k], dict): raise ValueError(f"{k} must be an object like {{\"p1.text_anim\": \"sonnet\"}}" if k != "between" else "between must be an object like {\"p1>p2\": \"whip right\"}")
+    for k, v in (plan.get("who") or {}).items():
+        if v not in TIERS: raise ValueError(f"who: '{k}' gets '{v}', which is not a model (there are: {', '.join(TIERS)})")
+    for k, v in (plan.get("level") or {}).items():
+        if v not in LEVELS: raise ValueError(f"level: '{k}' gets '{v}', which is not a level (there are: {', '.join(LEVELS)})")
+    lay = plan.get("layers", [])
+    if lay != "auto" and (not isinstance(lay, list) or any(t not in TIERS for t in lay)): raise ValueError(f"layers is \"auto\" or a list of models ({', '.join(TIERS)}), like [\"sonnet\"]")
+    m = plan.get("media")
+    if m is not None and not isinstance(m, str) and not (isinstance(m, list) and all(isinstance(x, str) for x in m)): raise ValueError("media is a folder, or a list of files")
+    if "sound" in plan and not isinstance(plan["sound"], (str, bool, type(None))): raise ValueError("sound is true, or words that say which sounds")
+    if "review_rounds" in plan and (not isinstance(plan["review_rounds"], int) or isinstance(plan["review_rounds"], bool) or not 0 <= plan["review_rounds"] <= 3): raise ValueError("review_rounds is a whole number from 0 to 3")
+    seen, last = {}, None
+    for n, p in enumerate(P, 1):
+        if not isinstance(p, dict): raise ValueError(f"part {n} must be an object {{id, a, b, branch, beats, brief}}, not {type(p).__name__}")
+        raw = p.get("id") or f"p{n}"
+        if not isinstance(raw, (str, int)) or isinstance(raw, bool): raise ValueError(f"part {n}: its id must be a short name like \"p{n}\"")
+        pid = re.sub(r"[^a-z0-9_]", "_", str(raw).lower())
+        if pid in seen: raise ValueError(f"the parts '{seen[pid]}' and '{raw}' have the same id once written plainly ('{pid}'): give each part its own id")
+        seen[pid] = raw; a, b = p.get("a"), p.get("b")
+        if not real(a) or not real(b): raise ValueError(f"part {pid}: a and b (its first and last second) must be numbers")
+        if not 0 <= a < b <= LONGEST: raise ValueError(f"part {pid}: it must go from a smaller to a larger second, between 0 and {LONGEST} s (it has {a} to {b})")
+        if last and a < last[1] - 1e-3: raise ValueError(f"part {pid} ({a} to {b} s) begins before the part {last[0]} ends ({last[1]} s): the parts go one after the other")
+        last = (pid, b); beats = p.get("beats")
+        if not isinstance(beats, list) or not beats or any(not isinstance(x, (list, tuple)) or len(x) != 2 or not real(x[0]) or not isinstance(x[1], (str, int, float)) for x in beats): raise ValueError(f"part {pid}: beats must be [[second, \"words\"], ...]")
+        if any(not a - 1e-3 <= x[0] < b for x in beats): raise ValueError(f"part {pid}: every beat must lie inside {a}-{b} s")
+        br = p.get("brief")
+        if br is not None and not isinstance(br, str) and not (isinstance(br, dict) and all(isinstance(v, str) for v in br.values())): raise ValueError(f"part {pid}: brief is one line of words (or an object of words per job kind)")
+        if p.get("title") is not None and not isinstance(p["title"], str): raise ValueError(f"part {pid}: title must be words")
+    ids = list(seen); pairs = {f"{x}>{y}" for x, y in zip(ids, ids[1:])}
+    for k, v in (plan.get("between") or {}).items():
+        if k not in pairs: raise ValueError(f"between: '{k}' is not two neighbouring parts (there are: {', '.join(sorted(pairs)) or 'none'})")
+        if not isinstance(v, (str, bool, type(None))): raise ValueError(f"between: '{k}' gets words like \"whip right\", or false")
 def expand(plan):
     """a plan as the main Claude writes it -> (parts, jobs). Raises ValueError in plain words"""
-    K = kinds(); B, KK = K["branches"], K["kinds"]; cap = capability()
-    if not isinstance(plan, dict) or not isinstance(plan.get("parts"), list) or not plan["parts"]: raise ValueError("a plan needs parts: [{id, a, b, branch, beats: [[second, \"words\"], ...], brief}]")
-    by = plan.get("by", "fable"); by = by if by in TIERS else "fable"; parts, jobs, last = [], [], {}; force = plan.get("who") or {}; lv = plan.get("level") or {}
+    look_over(plan); K = kinds(); B, KK = K["branches"], K["kinds"]; cap = capability()
+    by = plan.get("by") or "fable"; by = by if by in TIERS else "fable"; parts, jobs, last = [], [], {}; force = plan.get("who") or {}; lv = plan.get("level") or {}
     def add(j): j.setdefault("needs", []); jobs.append(j); return j
     add({"id": "layout", "kind": "layout", "needs": [], "part": None})
     for n, p in enumerate(plan["parts"], 1):
         pid = re.sub(r"[^a-z0-9_]", "_", str(p.get("id") or f"p{n}").lower())
-        if p.get("branch") not in B or "jobs" not in B[p.get("branch")]: raise ValueError(f"part {pid}: branch '{p.get('branch')}' is unknown. There are: {', '.join(k for k, v in B.items() if 'jobs' in v)} (the Among Us Shorts use their own flows)")
-        try: a, b = float(p["a"]), float(p["b"])
-        except (KeyError, TypeError, ValueError): raise ValueError(f"part {pid}: a and b (its first and last second) are missing")
-        beats = [[float(t), str(w)] for t, w in (p.get("beats") or [])]
-        if not beats or any(not a - 1e-3 <= t < b for t, _ in beats): raise ValueError(f"part {pid}: beats must be [[second, \"words\"], ...] inside {a}-{b} s")
+        if not isinstance(p.get("branch"), str) or p["branch"] not in B or "jobs" not in B[p["branch"]]: raise ValueError(f"part {pid}: branch '{p.get('branch')}' is unknown. There are: {', '.join(k for k, v in B.items() if 'jobs' in v)} (the Among Us Shorts use their own flows)")
+        a, b = float(p["a"]), float(p["b"]); beats = [[float(t), str(w)] for t, w in p["beats"]]
         parts.append({"n": n, "id": pid, "a": a, "b": b, "branch": p["branch"], "beats": beats, "title": p.get("title") or pid, "todo": f"todo_{pid}", "lines": []})
         brief = p.get("brief") or ""; done = {}
         for bj in B[p["branch"]]["jobs"]:
@@ -1016,9 +1055,18 @@ def expand(plan):
         if prev: j["needs"].append(prev)
         j["layers"] = lay
     ids = [j["id"] for j in jobs]; done = set()
+    if len(jobs) > MOST_JOBS: raise ValueError(f"this plan makes {len(jobs)} jobs; at most {MOST_JOBS} fit in one run. Use fewer parts or layers")
+    if len(set(ids)) < len(ids): raise ValueError("two jobs got the same name: " + ", ".join(sorted({i for i in ids if ids.count(i) > 1})) + ". Give the parts other ids")
     while (ready := [j for j in jobs if j["id"] not in done and all(n in done for n in j["needs"])]): done |= {j["id"] for j in ready}
     if len(done) < len(ids): raise ValueError("these jobs wait for each other in a circle: " + ", ".join(i for i in ids if i not in done))
     return parts, jobs
+def checked(plan):
+    """a plan as it came (an object, or its JSON as words) -> (plan, parts, jobs). Whatever is wrong raises ValueError in plain words, never anything else"""
+    try: plan = json.loads(plan) if isinstance(plan, str) else plan
+    except ValueError as e: raise ValueError(f"the plan is not valid JSON: {e}")
+    try: return (plan, *expand(plan))
+    except ValueError: raise
+    except Exception as e: raise ValueError(f"the plan could not be read ({e.__class__.__name__}: {e}). Check its form against the skill crew-director")
 def level_of(kind, model, cap=None):
     """the plateau level of this model for this kind, when the planner chose the model itself"""
     c = cap or capability(); name = kind if kind in c["kinds"] else c.get("uses", {}).get(kind); return plateau(c["kinds"].get(name or "", {}).get("cells", {}).get(model, {})) or "L3"
@@ -1028,10 +1076,19 @@ def drawn_plan(parts, jobs):
 
 class PlanRun(Run):
     """runs a plan made on the fly: parallel where nothing depends, checkers per part, one final reviewer, a stronger model for a failed job"""
-    def __init__(self, app, plan, program):
-        parts, specs = expand(plan)
-        super().__init__(app, {"id": "plan", "name": plan.get("title") or "A plan", "steps": []}, plan, program, plan.get("title") or "")
-        self.parts, self.K = parts, kinds()["kinds"]; self.jobs = [self.pjob(s) for s in specs]; self.by = plan.get("by", "fable"); self.keep()
+    def __init__(self, app, plan, program, only=None):
+        """only: the id of one job that builds, done again alone on the video as it is (the others are left as they are)"""
+        plan, parts, specs = checked(plan)
+        if only is not None:
+            s = next((s for s in specs if s["id"] == only), None)
+            if not s or not kinds()["kinds"].get(s["kind"], {}).get("tools"): raise ValueError(f"only a job that builds can be done again alone; '{only}' is not one. Ask for the change in words instead")
+        super().__init__(app, {"id": "plan", "name": plan.get("title") or "A plan", "steps": []}, plan, program, (plan.get("title") or "A plan") + (f": {only} again" if only else ""))
+        self.parts, self.K = parts, kinds()["kinds"]; self.jobs = [self.pjob(s) for s in specs]; self.by = plan.get("by", "fable")
+        for j in self.jobs:
+            if only is None: continue
+            if j["id"] != only: j.update(state="skipped", report="Not part of this run.")
+            else: j["brief"] = (j["brief"] if isinstance(j["brief"], str) else "") + "\nDONE AGAIN at the owner's wish: the part is built already (no placeholder). Look at what is there first, then make it better; change only your own seconds."
+        self.keep()
     def pjob(self, s):
         k = self.K.get(s["kind"], {}); t = k.get("title", s["kind"]); p = next((p for p in self.parts if p["n"] == s.get("part")), None)
         title = f"{t}: {p['title']}" if p else f"{t}: {s['id'].split('.')[0]}" if s["kind"] == "transition" else t
@@ -1040,16 +1097,21 @@ class PlanRun(Run):
                 "for": s.get("for"), "writes_for": s.get("writes_for"), "target": s.get("target"), "between": s.get("between"), "state": "wait", "round": 1, "now": "", "started": None, "ended": None, "worth": 0.0, "uses": 0, "steps": [], "report": "", "issues": [], "part": s.get("part"), "use": {"new": 0, "read": 0, "out": 0}}
     def out(self):
         o = super().out(); o.update(kind="plan", by=getattr(self, "by", None), parts=[{k: p[k] for k in ("n", "id", "a", "b", "branch", "title", "beats")} for p in self.parts]); return o
-    def ready(self, j): return all(next((x["state"] for x in self.jobs if x["id"] == n), "done") in ("done", "failed", "skipped") for n in j["needs"])
+    def ready(self, j): return all(next((x["state"] for x in self.jobs if x["id"] == n), "done") in ("done", "failed", "skipped", "stopped") for n in j["needs"])
     def _go(self):
         started = set()
         while self.state == "run":
             if sum(j["worth"] for j in self.jobs) > ROOM: raise RuntimeError(f"it has cost more than ${ROOM:.0f} worth of tokens, so it was stopped")
             if any(j["state"] == "failed" and j["kind"] == "layout" for j in self.jobs): raise RuntimeError(next(j["report"] for j in self.jobs if j["kind"] == "layout"))
+            moved = False
             for j in self.jobs:
                 if j["id"] in started or j["state"] != "wait" or not self.ready(j): continue
-                started.add(j["id"]); t = threading.Thread(target=self.one, args=(j, None), daemon=True); self.threads.append(t); t.start()
+                started.add(j["id"]); t = threading.Thread(target=self.one, args=(j, None), daemon=True); self.threads.append(t); t.start(); moved = True
             if all(j["state"] not in ("wait", "run") for j in self.jobs): break
+            if not moved and not any(j["state"] == "run" or (j["state"] == "wait" and j["id"] in started) for j in self.jobs):       # nothing works and nothing can start
+                for j in self.jobs:
+                    if j["state"] == "wait": j.update(state="skipped", report="Could not start: what it needs did not get done.")
+                self.report = self.report or "The crew could not go on: a job it needs did not get done."; break
             time.sleep(0.4)
         for t in list(self.threads): t.join(600 if self.state == "run" else 30)
         if self.state == "run": self.state = "done" if any(j["state"] == "done" for j in self.jobs) else "failed"; self.finished = True
@@ -1066,6 +1128,15 @@ class PlanRun(Run):
                     if k == 2: j["level"] = level_of(j["kind"], j["model"])
             j.update(now="", ended=time.time()); self.keep(); self.tell(True)
             if j["kind"] in ("explain", "review", "check", "layout"): w = self.workers.pop(j["id"], None); w and w.close()
+            self.release()
+    def release(self):
+        """a builder is closed once the check of its part (or, without one, the final review) is done: about 300 MB each. A correction later opens it again with its part"""
+        with self.guard:
+            for i in list(self.workers):
+                j = next((x for x in self.jobs if x["id"] == i), None)
+                if not j or j["state"] in ("wait", "run"): continue
+                C = [c for c in self.jobs if c["kind"] == "check" and i in c["needs"]] or [c for c in self.jobs if c["kind"] == "review"]
+                if all(c["state"] not in ("wait", "run") for c in C): self.workers.pop(i).close()
     def ask(self, job, text, pics=()):
         k = self.K.get(job["kind"], {}); w = self.workers.get(job["id"])
         with self.guard:
@@ -1183,12 +1254,15 @@ class PlanRun(Run):
         self.fresh()
     # ---------- the layout: code, no model ----------
     def code_layout(self, j):
-        g = self.given; have = {t["id"]: t["items"] for t in self.show.dr.p["tracks"]}
-        if any(not i["id"].startswith("todo_") for i in have.get("picture", [])): raise RuntimeError("this video has pictures already: a plan builds into a new, empty video (tool videos, new)")
-        calls = [{"do": "style", "name": "headline", "font": "Arial Bold", "size": 104, "color": [255, 255, 255], "shadow": True},
+        g = self.given; p0 = self.show.dr.p; have = {t["id"]: t["items"] for t in p0["tracks"]}; mine = {p["todo"] for p in self.parts}
+        other = [(t, i["id"]) for t, L in have.items() for i in L if not (t == "picture" and i["id"] in mine)]
+        if other: raise RuntimeError(f"this video has things in it already ({', '.join(f'{i} on {t}' for t, i in other[:4])}{' and more' if len(other) > 4 else ''}): a plan builds into a new, empty video (tool videos, new)")
+        marks = p0.get("markers", {}); clash = [f"{p['id']}_{k}" for p in self.parts for k, (t, _) in enumerate(p["beats"]) if f"{p['id']}_{k}" in marks and not (real(at := (marks[f"{p['id']}_{k}"] or {}).get("at")) and abs(at - t) < 1e-3)]
+        if clash: raise RuntimeError(f"this video has markers of the same names at other seconds already ({', '.join(clash[:4])}): a plan builds into a new, empty video (tool videos, new)")
+        calls = [c for c in [{"do": "style", "name": "headline", "font": "Arial Bold", "size": 104, "color": [255, 255, 255], "shadow": True},
                  {"do": "style", "name": "body", "font": "Arial", "size": 64, "color": [235, 235, 240], "shadow": True},
                  {"do": "style", "name": "label", "font": "Arial Bold", "size": 52, "color": [255, 255, 255], "label_box": {"color": [16, 18, 26], "opacity": 0.9, "corners": 18}},
-                 {"do": "style", "name": "caption", "font": "Arial", "size": 44, "color": [220, 220, 228]}]
+                 {"do": "style", "name": "caption", "font": "Arial", "size": 44, "color": [220, 220, 228]}] if c["name"] not in p0.get("styles", {})]      # a style the video has keeps its own look
         files = g.get("media") or []; files = sorted(glob.glob(os.path.join(glob.escape(files), "*"))) if isinstance(files, str) else files; there = self.show.dr.p["resources"]; kind = {".mp4": "footage", ".mov": "footage", ".mkv": "footage", ".png": "image", ".jpg": "image", ".jpeg": "image", ".wav": "sound", ".mp3": "sound"}
         for f in files:
             i = re.sub(r"[^a-z0-9_]+", "_", os.path.splitext(os.path.basename(f))[0].lower()).strip("_"); t = kind.get(os.path.splitext(f)[1].lower())

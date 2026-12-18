@@ -237,8 +237,8 @@ class App:
         if self.show.problem or not self.show.plan: raise check.Refused(self.show.problem or "The video is still being opened. Try again in a moment.")
         if a.get("agent"): r = crew.Task(self, a["agent"], str(a.get("task") or ""), program)
         elif not a.get("flow") and a.get("plan"):                            # a plan made on the fly (crew-director); a flow's "plan" is its plan file
-            try: r = crew.PlanRun(self, json.loads(a["plan"]) if isinstance(a["plan"], str) else a["plan"], program)
-            except ValueError as e: raise check.Refused(f"the plan does not fit yet: {e}")
+            try: r = crew.PlanRun(self, a["plan"], program, a.get("again_job"))
+            except ValueError as e: raise check.Refused(str(e) if a.get("again_job") else f"the plan does not fit yet: {e}")
         else:
             flow = next((f for f in crew.flows() if f["id"] == (a.get("flow") or "build_video")), None)
             if not flow: raise check.Refused(f"there is no flow '{a.get('flow')}'. There are: {', '.join(f['id'] for f in crew.flows())}")
@@ -259,6 +259,10 @@ class App:
             if d: old.append({k: d.get(k) for k in ("id", "flow", "video", "title", "state", "started", "ended", "worth", "percent")}); old[-1]["state"] = "stopped" if d.get("state") == "run" and not (self.crew and self.crew.id == d.get("id") and self.crew.running()) else d.get("state")      # the app was closed in the middle of it
         return {"flows": crew.flows(), "agents": crew.agents(), "kinds": crew.kinds(), "capability": crew.capability(), "runs": sorted(old, key=lambda x: -(x["started"] or 0)), "run": self.crew.out() if self.crew else None}
     def crew_do(self, a):
+        try: return self._crew_do(a)
+        except check.Refused: raise
+        except (ValueError, KeyError, TypeError, AttributeError) as e: raise check.Refused(f"The crew could not do that: {e}")      # said in words, never a crash
+    def _crew_do(self, a):
         what = a.get("do")
         if what == "start":
             if a.get("said") and self.chat and not (self.crew and self.crew.running()): self.pending_said = str(a["said"])[:4000]; self.pending_chips = a.get("mentions") if isinstance(a.get("mentions"), list) else None
@@ -268,10 +272,13 @@ class App:
         elif what == "again" and not a.get("job"):
             r = self.crew
             if not r or r.running() or r.flow["id"] == "task" or not self.show or r.video != self.name(): raise check.Refused("There is no stopped run of this video to go on with.")
+            if isinstance(r, crew.PlanRun): raise check.Refused("A plan run cannot go on where it stopped: its parts were built side by side. Do a missing or weak part again with its own button (again on that job), or start the plan once more in a new, empty video.")
             return {"ok": True, "run": self.crew_start({**r.given, "flow": r.flow["id"], "resume": True}).out()}
         elif what == "again":
             j = next((j for j in self.crew.jobs if j["id"] == a.get("job")), None) if self.crew else None
-            if not j or not j["agent"] or not self.show or self.crew.video != self.name(): raise check.Refused("This job cannot be done again: its run is not open any more.")
+            if not j or not self.show or self.crew.video != self.name(): raise check.Refused("This job cannot be done again: its run is not open any more.")
+            if isinstance(self.crew, crew.PlanRun): return {"ok": True, "run": self.crew_start({"plan": self.crew.given, "again_job": j["id"]}).out()}
+            if not j["agent"]: raise check.Refused("This job is done by the app itself: it cannot be done again alone.")
             L = next((p["lines"] for p in self.crew.parts if p["n"] == j["part"]), None); s0 = next((x for x in self.crew.steps if x["id"] == j["step"]), {})
             self.crew_start({"agent": j["agent"], "task": j.get("task") or f"{s0.get('task') or j['title']}" + (f" Only for the lines {L[0]} to {L[-1]}: look at what is there first, then make it better." if L else "")})
         elif what == "run":
@@ -300,7 +307,9 @@ class App:
             if name == "export": return text(self.export(a.get("folder"), a.get("name")))
             if name == "crew" and a.get("show") == "kinds": return text(crew.kinds_text())
             if name == "crew" and a.get("check_plan"):
-                parts, jobs = crew.expand(json.loads(a["check_plan"]) if isinstance(a["check_plan"], str) else a["check_plan"]); return text("The plan fits. Who does what (nothing was started):\n" + crew.drawn_plan(parts, jobs) + f"\nLikely cost: about ${crew.likely(jobs):.2f}")
+                try: _, parts, jobs = crew.checked(a["check_plan"])
+                except ValueError as e: return text(f"The plan does not fit yet: {e}", True)
+                return text("The plan fits. Who does what (nothing was started):\n" + crew.drawn_plan(parts, jobs) + f"\nLikely cost: about ${crew.likely(jobs):.2f}")
             if name == "crew" and (a.get("make_agent") or a.get("make_flow") or a.get("show")):
                 if a.get("make_agent"): i = crew.write_agent(a["make_agent"]); diary.note("crew agent written", agent=i); return text(f"The agent '{i}' is written and shows on the Crew page. Try it alone first: crew(agent: \"{i}\", task: ...) on a small thing, then tell the owner what it found and what it cost.")
                 if a.get("make_flow"): i = crew.write_flow(a["make_flow"]); diary.note("crew flow written", flow=i); f = next(x for x in crew.flows() if x["id"] == i); return text(f"The flow '{i}' is written and fits. It shows on the Crew page.\n{crew.drawn(f)}")

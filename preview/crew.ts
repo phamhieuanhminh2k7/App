@@ -9,11 +9,19 @@ export type Step = { id: string; title: string; about: string; agent: string | n
 export type Flow = { id: string; name: string; about: string; steps: Step[]; likely?: number | null; range?: [number, number] | null };
 export type Agent = { id: string; title: string; about: string; model: Model; effort: "low" | "medium" | "high"; looks: boolean; writes: boolean; prompt: string; last: { worth: number; seconds: number } | null; own: boolean; changed?: boolean };
 type JobState = "wait" | "run" | "done" | "failed" | "stopped" | "skipped";
-export type Job = { id: string; step: string; title: string; agent: string | null; model: string | null; state: JobState; round: number; now: string; started: number | null; ended: number | null; worth: number; uses: number; steps: { text: string; says?: boolean; bad?: boolean }[]; report: string; issues: Issue[]; task?: string; part?: number | null };
+export type Job = { id: string; step: string; title: string; agent: string | null; model: string | null; state: JobState; round: number; now: string; started: number | null; ended: number | null; worth: number; uses: number; steps: { text: string; says?: boolean; bad?: boolean }[]; report: string; issues: Issue[]; task?: string; part?: number | null } & PlanJob;
+/** what a job of a plan has more: its kind, who and why, what it waits for, the brief and the layers of instructions above it */
+type PlanJob = { kind?: string; level?: string | null; why?: string; needs?: string[]; brief?: string; layers?: string[]; for?: string | null; writes_for?: string | null; target?: string | null; between?: [number, number] | null; use?: { new: number; read: number; out: number }; fixed_chars?: number };
+type Part = { n: number; id: string; a: number; b: number; branch: string; title: string; beats: [number, string][] };
+type Kind = { title: string; tools?: string[]; cards?: string[]; check?: boolean; builds?: boolean; role?: string; about?: string; code?: string };
+type Branch = { about: string; jobs?: { kind: string; needs: string[] }[]; flow?: string };
+type Kinds = { kinds: Record<string, Kind>; branches: Record<string, Branch>; tiers?: string[]; needs_of?: Record<string, string> };
+type Cells = Record<string, Record<string, [number | null, number, number]>>;
+type Capability = { about?: string; uses: Record<string, string>; kinds: Record<string, { source?: string; cells?: Cells; fixed?: { model: string; level?: string } }> };
 type Issue = { at: number | null; text: string; fixed: boolean };
-export type Run = { id: string; flow: string; video: string; title: string; state: "run" | "done" | "failed" | "stopped"; started: number; ended: number | null; worth: number; percent: number | null; jobs: Job[]; report: string };
+export type Run = { id: string; flow: string; video: string; title: string; state: "run" | "done" | "failed" | "stopped"; started: number; ended: number | null; worth: number; percent: number | null; jobs: Job[]; report: string; kind?: string; by?: string | null; parts?: Part[] };
 type Past = { id: string; flow: string; video: string; state: Run["state"]; started: number; ended: number | null; worth: number; percent: number | null; title?: string };
-type Data = { flows: Flow[]; agents: Agent[]; runs: Past[]; run: Run | null };
+type Data = { flows: Flow[]; agents: Agent[]; runs: Past[]; run: Run | null; kinds: Kinds; capability: Capability };
 type Post = (what: string, body: object) => Promise<any | null>;
 
 /** what the page asks of the rest of the app: a ready sentence for the chat */
@@ -79,7 +87,7 @@ function keep(root: HTMLElement, draw: () => void) {
 // ---------- the data ----------
 async function load(force = false) {
   if (data && !force) return; if (loading && !force) return loading;
-  loading = (async () => { const vs = fetch("/videos").then(x => x.ok ? x.json() : []).then((L: { name: string; title: string }[]) => { for (const v of L) titles.set(v.name, v.title); }).catch(() => {}); const r = await fetch("/crew"); await vs; if (!r.ok) throw new Error(String(r.status)); const d: Data = await r.json(); data = { flows: d.flows ?? [], agents: d.agents ?? [], runs: d.runs ?? [], run: d.run ?? null }; if (latest && (!data.run || data.run.id === latest.id)) data.run = latest; else if (data.run) latest = data.run; })();
+  loading = (async () => { const vs = fetch("/videos").then(x => x.ok ? x.json() : []).then((L: { name: string; title: string }[]) => { for (const v of L) titles.set(v.name, v.title); }).catch(() => {}); const r = await fetch("/crew"); await vs; if (!r.ok) throw new Error(String(r.status)); const d: Data = await r.json(); data = { flows: d.flows ?? [], agents: d.agents ?? [], runs: d.runs ?? [], run: d.run ?? null, kinds: d.kinds ?? { kinds: {}, branches: {} }, capability: d.capability ?? { uses: {}, kinds: {} } }; if (latest && (!data.run || data.run.id === latest.id)) data.run = latest; else if (data.run) latest = data.run; })();
   try { await loading; } finally { loading = null; }
 }
 const titles = new Map<string, string>();
@@ -89,7 +97,7 @@ const videoName = (r: { video: string; title?: string; flow: string }) => { cons
 const stateNow = (r: { id: string; state: Run["state"] }) => r.state === "run" && data && data.run?.id !== r.id && latest?.id !== r.id ? "stopped" : r.state;
 /** a run of one agent alone (not of a flow): its name is the agent's, and its title is the task it was given */
 const lone = (r: Run) => !flowOf(r.flow) && r.jobs.length <= 1;
-const runName = (r: Run) => lone(r) ? (r.jobs[0] ? jobName(r.jobs[0]).main : "One agent") : flowOf(r.flow)?.name ?? "The crew";
+const runName = (r: Run) => isPlan(r) ? "Any video" : lone(r) ? (r.jobs[0] ? jobName(r.jobs[0]).main : "One agent") : flowOf(r.flow)?.name ?? "The crew";
 /** what a single agent was asked, in the owner's words */
 const taskOf = (r: Run) => { const j = r.jobs[0], t = j?.task || (r.title && r.title !== runName(r) && r.title !== j?.title ? r.title : ""); return t; };
 const flowOf = (id: string) => data?.flows.find(f => f.id === id);
@@ -110,7 +118,7 @@ const cut = (t: string, n: number) => { t = t.replace(/\s+/g, " ").trim(); retur
 /** one name everywhere: where a step has an agent, the agent's title; the step's own title only as a small line when it says more */
 const near = (a: string, b: string) => b.toLowerCase().includes(a.toLowerCase().slice(0, 4));
 function stepName(s: Step) { const ag = s.code ? undefined : agentOf(s.agent); if (!ag) return { main: s.title, sub: "" }; return { main: ag.title, sub: s.each ? "for each part" : near(s.title, ag.title) ? "" : s.title }; }
-function jobName(j: Job) { const ag = agentOf(j.agent); if (ag && NOTES.includes(ag.id)) return { main: j.title, sub: "" }; if (!ag) return { main: j.title, sub: j.task ? cut(j.task, 90) : "" }; const i = j.title.indexOf(": "); return { main: ag.title, sub: j.task ? cut(j.task, 90) : i > 0 ? j.title.slice(i + 2) : near(j.title, ag.title) ? "" : j.title }; }
+function jobName(j: Job) { if (j.kind) return planName(j); const ag = agentOf(j.agent); if (ag && NOTES.includes(ag.id)) return { main: j.title, sub: "" }; if (!ag) return { main: j.title, sub: j.task ? cut(j.task, 90) : "" }; const i = j.title.indexOf(": "); return { main: ag.title, sub: j.task ? cut(j.task, 90) : i > 0 ? j.title.slice(i + 2) : near(j.title, ag.title) ? "" : j.title }; }
 /** the agents of the owner's notes: their jobs are called by what they do and where ("Change: 0 to 30 s") */
 const NOTES = ["note_fixer", "note_checker"];
 const both = (n: { main: string; sub: string }) => n.sub ? `${n.main} (${n.sub})` : n.main;
@@ -242,9 +250,10 @@ function paint() {
   keep(root, () => {
     root.replaceChildren(); const head = make("div", "head"), newer = btn("Make a new agent or crew", "", "new", () => hooks.ask("I want to change my crew. Make a new agent that ... It needs the work of ... and gives its work to ... Use Haiku or Sonnet if that is enough."));
     newer.title = "Writes a sentence for Claude in the chat, for you to finish"; head.append(make("h1", "", "Crew"), newer); root.append(head);
+    if (flowId === ANY) { tabs(root); planPage(root); root.classList.remove("has-side"); return; }
     if (!data!.flows.length) { root.append(make("div", "nothing", "No crew yet. A crew is a team of quick, cheap Claudes that make a video together, with checkers and one careful reviewer at the end. Start one with \"Make a new agent or crew\".")); drawRuns(root); return; }
     const f = flowOf(flowId) ?? data!.flows[0]; flowId = f.id;
-    if (data!.flows.length > 1) { const L = make("div", "levels crew-flows"); L.setAttribute("aria-label", "Crew"); for (const x of data!.flows) { const b = btn(x.name, x.id === f.id ? "on" : "", `flow:${x.id}`, () => { flowId = x.id; localStorage.setItem("crewFlow", x.id); picked = ""; paint(); }); b.setAttribute("aria-pressed", String(x.id === f.id)); L.append(b); } root.append(L); }
+    tabs(root);
     const r = data!.run; if (r && r.state === "run") { const c = count(r), live = make("div", "crew-now"); live.append(make("i"), make("span", "", `The crew is at work on "${r.title || r.video}": ${c.done} of ${c.all} done`), btn("Watch", "main", "watch", () => open(r))); root.append(live); }
     const about = make("p", "crew-about"); about.append(make("b", "", f.name), f.about ? ` · ${f.about}` : ""); root.append(about);
     if (f.likely || f.range) { const l = make("p", "likely", costLine(f)); l.title = partTitle; root.append(l); }
@@ -255,6 +264,13 @@ function paint() {
     drawRuns(root);
   });
   page.scrollTop = sc;
+}
+/** the ready-made flows, and "Any video": plans made on the fly */
+const ANY = "@any";
+function tabs(root: HTMLElement) {
+  const L = make("div", "levels crew-flows"); L.setAttribute("aria-label", "Crew"); const on = flowId === ANY ? ANY : (flowOf(flowId) ?? data!.flows[0])?.id;
+  for (const [id, name] of [...data!.flows.map(x => [x.id, x.name]), [ANY, "Any video"]]) { const b = btn(name, id === on ? "on" : "", `flow:${id}`, () => { flowId = id; localStorage.setItem("crewFlow", id); picked = ""; paint(); }); b.setAttribute("aria-pressed", String(id === on)); if (id === ANY) { b.classList.add("any"); b.title = "Plans made for any video: parts, branches, who does each job and why"; } L.append(b); }
+  root.append(L);
 }
 async function pick(s: Step) {
   const t = page?.querySelector<HTMLTextAreaElement>(".crew-side textarea"); if (t && t.dataset.was !== t.value && !await question("Your changes are not saved", "The new instructions for this agent are thrown away.", "Throw them away")) return;
@@ -312,7 +328,7 @@ function drawRuns(root: HTMLElement) {
 function runRow(r: Past) {
   {
     const b = btn("", `run-row r-${r.state}`, `run:${r.id}`, async () => { const a = await post("crew", { do: "run", id: r.id }); if (a?.run) open(a.run); });
-    const st = stateNow(r), w = make("span", "words"); w.append(make("b", "", videoName(r)), make("small", "", `${flowOf(r.flow)?.name ?? (r.title ? `${cut(r.title, 70)} alone` : "One agent alone")} · ${day(r.started)}`));
+    const st = stateNow(r), w = make("span", "words"); w.append(make("b", "", videoName(r)), make("small", "", `${r.flow === "plan" ? "Any video: a plan made for it" : flowOf(r.flow)?.name ?? (r.title ? `${cut(r.title, 70)} alone` : "One agent alone")} · ${day(r.started)}`));
     const c = make("span", "num", part(r)); c.title = partTitle;
     b.className = `run-row r-${st}`; b.append(make("span", `dot s-${st === "run" ? "run" : st === "done" ? "done" : st === "failed" ? "failed" : "stopped"}`), w, make("span", "state", st !== r.state ? "Cut off" : RUN[st] ?? st), make("span", "num", st === "run" ? took(r.started, null) : r.ended ? took(r.started, r.ended) : ""), c);
     b.title = st !== r.state ? "The app was closed while this crew worked. Open it to see how far it came" : "Open this run"; return b;
@@ -359,8 +375,8 @@ function fillCard(c: HTMLElement, r: Run) {
     if (!one) { const bar = make("i", "cc-bar"), b = make("b"); b.style.width = `${n.all ? (100 * n.done) / n.all : 0}%`; bar.append(b); c.append(bar); }
     const lanes = make("div", "cc-lanes"); lanes.setAttribute("aria-hidden", "true");
     for (const s of stepsOf(r)) { const L = jobsOf(r, s.id); if (!L.length && !s.off) continue; const st = stateOf(L, s.off), l = make("div", `cc-lane s-${st}`), nm = mine ? { main: s.title, sub: "" } : stepName(s); l.append(make("span", "", nm.main)); const m = make("span", "marks"); for (const j of L) m.append(make("i", `s-${j.state}${j.round > 1 ? " again" : ""}`)); if (st === "skipped") m.append(make("small", "", "left out")); l.append(m); lanes.append(l); }
-    if (!one) c.append(lanes);
-    const L = make("div", "cc-who"); for (const j of n.run.slice(0, 3)) { const w = make("div", "cc-job"), jn = jobName(j); w.append(tag(j.model, !j.model), make("b", "", one ? "Now" : jn.main), make("span", "", j.now || (!one && jn.sub) || "Working")); L.append(w); }
+    if (!one) c.append(isPlan(r) ? planLanes(r) : lanes);
+    const L = make("div", "cc-who"); for (const j of n.run.slice(0, 3)) { const w = make("div", "cc-job"), jn = jobName(j); w.append(tag(j.model, !j.model), make("b", "", one ? "Now" : isPlan(r) ? both(jn) : jn.main), make("span", "", j.now || (!one && jn.sub) || "Working")); L.append(w); }
     if (n.run.length > 3) L.append(make("small", "", `and ${n.run.length - 3} more at work`)); if (L.childElementCount) c.append(L);
     if (mine && !run) notesDone(c, r);
     const bad = r.jobs.filter(j => j.state === "failed"), open_ = one || (mine && !run) ? 0 : r.jobs.reduce((k, j) => k + j.issues.filter(i => !i.fixed).length, 0);
@@ -417,12 +433,13 @@ function fillBig() {
   });
   const say = box.querySelector<HTMLElement>(".cl-say")!, words = `${n.done} of ${n.all} done${n.bad ? `, ${n.bad} went wrong` : ""}. ${RUN[r.state]}.`; if (big.count !== words) { big.count = words; say.textContent = words; }
   const gbox = body.querySelector<HTMLElement>(".cl-graph")!, sx = gbox.scrollLeft, sy = gbox.scrollTop;
-  keep(gbox, () => gbox.replaceChildren(graph(f, { run: r, picked: big!.job, pick: (_s, j) => { if (!big) return; big.job = j?.id ?? ""; fillBig(); if (j) box.querySelector<HTMLElement>(".cl-side")?.focus({ preventScroll: true }); } })));
+  const pickJ = (j?: Job) => { if (!big) return; big.job = j?.id ?? ""; fillBig(); if (j) box.querySelector<HTMLElement>(".cl-side")?.focus({ preventScroll: true }); };
+  keep(gbox, () => gbox.replaceChildren(isPlan(r) ? planGraph(r, big!.job, pickJ) : graph(f, { run: r, picked: big!.job, pick: (_s, j) => pickJ(j) })));
   fit(); gbox.scrollLeft = sx; gbox.scrollTop = sy;
-  const at = gbox.querySelector<HTMLElement>(big.job ? ".cn.on" : ".cn.s-run"); if (at && (big.job ? big.job !== shownJob : now() > big.free)) { const a = at.getBoundingClientRect(), v = gbox.getBoundingClientRect(); if (a.left < v.left || a.right > v.right) gbox.scrollLeft += a.left - v.left - (v.width - a.width) / 2; }
+  const at = gbox.querySelector<HTMLElement>(big.job ? ".cn.on" : ".cn.s-run"); if (at && (big.job ? big.job !== shownJob : now() > big.free)) { const a = at.getBoundingClientRect(), v = gbox.getBoundingClientRect(); if (a.left < v.left || a.right > v.right) gbox.scrollLeft += a.left - v.left - (v.width - a.width) / 2; if (isPlan(r) && (a.top < v.top || a.bottom > v.bottom)) gbox.scrollTop += a.top - v.top - (v.height - a.height) / 2; }
   shownJob = big.job; const side = body.querySelector<HTMLElement>(".cl-side")!, job = r.jobs.find(j => j.id === big!.job), key = JSON.stringify(job ?? [r.state, r.report, r.jobs.map(j => [j.id, j.state, j.now, j.issues.length])]) + (job ? Math.floor(now()) : "");
   if (key === big.sideKey) return; big.sideKey = key; const sc = side.scrollTop, lists = [...side.querySelectorAll<HTMLElement>("[data-scroll]")].map(e => [e.dataset.scroll!, e.scrollTop] as const);
-  keep(side, () => { side.replaceChildren(); if (job) jobView(side, r, job); else overview(side, r); });
+  keep(side, () => { side.replaceChildren(); if (job && job.kind) planJobView(side, r, job); else if (job) jobView(side, r, job); else overview(side, r); });
   side.scrollTop = sc; for (const [k, t] of lists) { const e = side.querySelector<HTMLElement>(`[data-scroll="${k}"]`); if (e) e.scrollTop = t; }
 }
 function overview(to: HTMLElement, r: Run) {
@@ -441,7 +458,8 @@ function overview(to: HTMLElement, r: Run) {
   to.append(make("h3", "", "Problems")); if (!bad.length) to.append(make("p", "quiet-p", r.state === "run" ? "None so far." : "None."));
   for (const j of bad) to.append(line(j, j.state === "failed" ? (j.steps.filter(s => s.bad).at(-1)?.text ?? "It did not work") : (n => `${n === 1 ? "1 problem" : `${n} problems`} not fixed, like: ${cut(j.issues.find(i => !i.fixed)!.text.split(/\s*->\s*/)[0], 120)}`)(j.issues.filter(i => !i.fixed).length)));
   if (r.state === "run" && !n.run.length && !bad.length) to.append(make("p", "quiet-p", "Starting..."));
-  to.append(make("p", "quiet-p hint", "Click a step or one of its marks to see what that agent did."));
+  if (isPlan(r)) planTotals(to, r);
+  to.append(make("p", "quiet-p hint", isPlan(r) ? "Click a job, or a model under it (who wrote its brief), to see what it did and why." : "Click a step or one of its marks to see what that agent did."));
 }
 function jobView(to: HTMLElement, r: Run, j: Job) {
   const top = make("div", "cs-top"), backb = btn("All of the crew", "quiet back", "back", () => { if (big) { big.job = ""; fillBig(); to.focus({ preventScroll: true }); } });
@@ -459,4 +477,325 @@ function jobView(to: HTMLElement, r: Run, j: Job) {
   if (plain && !(L.length && /^\d+ (problems?|things?) (found|to correct)\.?$/i.test(plain))) { const d = make("div", "report"); write(d, plain); to.append(make("h3", "", j.state === "failed" ? "What went wrong" : j.state === "skipped" ? "Why it was left out" : "Its report"), d); }
   if (j.steps.length) { to.append(make("h3", "", "All its steps")); const o = make("ol", "did"); o.dataset.scroll = "steps"; for (const s of j.steps) o.append(make("li", s.says ? "says" : s.bad ? "wrong" : "", stepText(s))); to.append(o); }
   else if (j.state === "wait") to.append(make("p", "quiet-p", lone(r) ? "Starting..." : "It waits for the work it needs."));
+}
+
+// ---------- plans made on the fly: any video ----------
+// A plan run has no flow: its graph is made from what each job waits for (needs), in rows by part of the video, in time order.
+// Explainers (layers) are not boxes of their own: they sit on the card of the job they widen the brief for.
+export const isPlan = (r: { flow: string; kind?: string }) => r.flow === "plan" || r.kind === "plan";
+const LEVELS = ["L0", "L1", "L2", "L3"], TIERS = ["fable", "opus", "sonnet", "haiku"];
+const LEVEL_WORDS: Record<string, string> = { L0: "two sentences only", L1: "the editing functions", L2: "the functions and a recipe for each effect", L3: "functions, recipes, exact numbers and a fixed way of working" };
+const lvl = (l?: string | null) => l && LEVELS.includes(l) ? `level ${l.slice(1)}` : "";
+const BRANCH: Record<string, string> = { text: "Words only", footage: "Footage", mix: "Footage + pictures", title: "Title card", whole: "One does it all", game: "Among Us" };
+/** what each kind of job does, in the owner's words */
+const DOES: Record<string, string> = {
+  layout: "Lays out the timing: a marker for every beat, an empty placeholder for every part, the text styles and the media. Done by the app, no AI, free.",
+  text_anim: "Builds the words and shapes of its part on a plain background.",
+  shape_anim: "Animates pictures and shapes over the footage of its part.",
+  footage: "Lays the footage shots of its part.",
+  text_over: "Puts the words of its part over the footage that is already there.",
+  transition: "Makes the transition at the cut between two parts. It waits until both sides are built.",
+  sound: "Places the sound effects of the whole video, once every picture is done.",
+  title: "Builds the title card at the start of the video.",
+  whole: "Builds the whole video alone: every part, the transitions and the sounds.",
+  check: "Looks at pictures of its part and compares them with the brief. What is wrong goes back to the job that made it, once.",
+  review: "Looks at the whole finished video once, like a viewer. What is clearly wrong goes back to the jobs that made it.",
+  explain: "Widens a short brief into exact instructions for a cheaper model: places, sizes, times. It writes text only, it does not touch the video.",
+};
+const kindOf = (k?: string) => data?.kinds.kinds[k ?? ""];
+const kindTitle = (k?: string) => kindOf(k)?.title ?? (k ? k.replaceAll("_", " ") : "Job");
+const M = (m?: string | null) => MODEL[m ?? ""] ?? (m || "");
+const cents = (w: number) => w <= 0 ? "free" : w < 0.01 ? `$${w.toFixed(3)}` : money(w);
+const secs = (a: number, b: number) => `${+a.toFixed(1)}–${+b.toFixed(1)} s`;
+const thousands = (n: number) => n.toLocaleString("en-GB");
+const wordsIn = (t: string) => (t.match(/\S+/g) ?? []).length;
+const partOf = (r: Run, n?: number | null) => r.parts?.find(p => p.n === n);
+const layersOf = (r: Run, j: Job) => r.jobs.filter(x => x.kind === "explain" && x.for === j.id).sort((a, b) => a.id.localeCompare(b.id));
+const jobById = (r: Run, id?: string | null) => r.jobs.find(x => x.id === id);
+/** the run a job belongs to: the one in the big view, else the newest */
+const runOfJob = (j: Job) => big?.run.jobs.includes(j) ? big.run : latest?.jobs.includes(j) ? latest : null;
+function planName(j: Job): { main: string; sub: string } {
+  const r = runOfJob(j), p = r ? partOf(r, j.part) : undefined;
+  if (j.kind === "explain") { const t = r ? jobById(r, j.for) : undefined; const tn = t ? planName(t) : null; return { main: `Layer: ${M(j.model)} writes for ${M(j.writes_for)}`, sub: tn ? [tn.main, tn.sub].filter(Boolean).join(", ") : j.for ?? "" }; }
+  if (j.kind === "transition" && j.between && r) { const [x, y] = j.between.map(n => partOf(r, n)); return { main: "Transition", sub: x && y ? `${x.title} → ${y.title}` : "" }; }
+  return { main: kindTitle(j.kind), sub: p ? p.title : j.kind === "transition" ? j.id.split(".")[0].replace(">", " → ") : "" };
+}
+
+// who and why: the capability table, read as the planner reads it (engine/crew.py: plateau, pick)
+function plateau(cells: Record<string, [number | null, number, number]>) {
+  const L = LEVELS.filter(l => cells[l] && cells[l][0] != null).map(l => [l, cells[l][0]!] as const);
+  for (let k = 0; k < L.length; k++) { const rest = L.slice(k + 1).map(x => x[1]); if (Math.max(...(rest.length ? rest : [L[k][1]])) - L[k][1] < 0.5) return L[k][0]; }
+  return L.length ? L[L.length - 1][0] : null;
+}
+type Best = { model: string; level: string; score: number; cost: number; runs: number };
+function bests(cells: Cells): Best[] { return Object.entries(cells).flatMap(([m, c]) => { const l = plateau(c); return l ? [{ model: m, level: l, score: c[l][0]!, cost: c[l][1], runs: c[l][2] }] : []; }); }
+const NOISE = 0.6;
+function choose(cells: Cells) { const B = bests(cells); if (!B.length) return null; const top = Math.max(...B.map(b => b.score)); return B.filter(b => b.score >= top - NOISE).sort((a, b) => a.cost - b.cost || TIERS.indexOf(b.model) - TIERS.indexOf(a.model))[0]; }
+const rowName = (kind?: string) => { const c = data?.capability; if (!c || !kind) return ""; return kind in c.kinds ? kind : c.uses?.[kind] ?? ""; };
+/** "Haiku is enough here: more instructions stopped helping at level 2" */
+function whyText(j: Job, r?: Run): string {
+  if (!j.model) return "The app does it by itself: no AI, nothing to pay.";
+  if (j.kind === "check") return "Checking one part against its brief is simple work: Haiku, the cheapest, does it with its fixed instructions. This is fixed, not measured per video.";
+  if (j.kind === "review") return "The last look at the whole video needs the best judge: Opus, once per video. It is the biggest fixed cost of a crew.";
+  if (j.kind === "explain") { const t = r && jobById(r, j.for); return `The plan asked for layers: ${M(j.model)} widens the brief for ${M(j.writes_for)}${t ? `, who ${j.writes_for === t.model ? "does the job" : "widens it once more"}` : ""}. Measured on two test videos, a layer made the places more exact but did not raise the score clearly.`; }
+  // the row the planner used then (its "why" starts with the row's name); the table may have grown since
+  const then = (j.why ?? "").split(":")[0].trim(), name = then && data?.capability.kinds[then] ? then : rowName(j.kind), row = name ? data?.capability.kinds[name] : undefined;
+  if (row?.fixed) return `Fixed for this kind of job: ${M(row.fixed.model)}.`;
+  const cells = row?.cells; if (!cells) return `Not measured yet, so the safe choice: ${M(j.model)} with ${LEVEL_WORDS[j.level ?? ""] ?? "full instructions"}.`;
+  const pk = choose(cells), mine = cells[j.model]?.[j.level ?? ""], B = bests(cells), out: string[] = [];
+  const shared = name !== j.kind ? ` (measured on effects in general, shared by several kinds of job)` : "";
+  const nowName = rowName(j.kind), nowRow = data?.capability.kinds[nowName]?.cells, nowPk = nowRow ? choose(nowRow) : null;
+  if (pk && pk.model === j.model) {
+    out.push(`${M(j.model)} is enough here: more instructions stopped helping at ${lvl(pk.level)} (${LEVEL_WORDS[pk.level]}). Score ${pk.score} of 10 for about ${cents(pk.cost)} a try${shared}.`);
+    for (const b of B.filter(b => b.model !== pk.model).sort((a, b) => b.score - a.score)) out.push(`${M(b.model)} reaches ${b.score} at ${lvl(b.level)} for ${cents(b.cost)}${b.score - pk.score < NOISE ? (b.score > pk.score ? ": a little higher, but within the noise of the test" : ": not better") : ": better, but not enough to pay for it"}.`);
+  } else {
+    out.push(`The plan chose ${M(j.model)} for this job itself${pk ? `; the table would give it to ${M(pk.model)} at ${lvl(pk.level)}` : ""}${shared}.`);
+    if (mine) out.push(`${M(j.model)} at ${lvl(j.level)} scored ${mine[0] ?? "?"} of 10 for about ${cents(mine[1])}.`);
+  }
+  if (nowPk && (nowName !== name || nowPk.model !== pk?.model) && nowPk.model !== j.model) out.push(`Since then this kind of job was measured on its own: today the planner would give it to ${M(nowPk.model)} at ${lvl(nowPk.level)} (score ${nowPk.score} for ${cents(nowPk.cost)}).`);
+  if (j.round > 1) out.push(`It was sent back ${times(j.round - 1)} to correct its work.`);
+  return out.join(" ");
+}
+
+// ---------- the graph of a plan ----------
+const PW = 172, PH = 94, PGX = 30, PGY = 10, GUT = 146, LANE = 14;
+type Row = { key: string; label: () => HTMLElement; jobs: Job[]; kind: string };
+function planGraph(r: Run, picked: string, pick: (j?: Job) => void) {
+  const nodes = r.jobs.filter(j => j.kind !== "explain"), ids = new Set(nodes.map(j => j.id)), needs = (j: Job) => (j.needs ?? []).filter(n => ids.has(n));
+  const depth = new Map<string, number>(), at = (j: Job, seen = new Set<string>()): number => { if (depth.has(j.id)) return depth.get(j.id)!; if (seen.has(j.id)) return 0; seen.add(j.id); const d = Math.max(-1, ...needs(j).map(n => at(jobById(r, n)!, seen))) + 1; depth.set(j.id, d); return d; };
+  nodes.forEach(j => at(j));
+  const before = new Map<string, Set<string>>(), up = (id: string): Set<string> => { if (before.has(id)) return before.get(id)!; const s = new Set<string>(); before.set(id, s); for (const n of needs(jobById(r, id)!)) { s.add(n); for (const x of up(n)) s.add(x); } return s; };
+  // rows: a part, then the cut after it (its transitions), then the whole video at the end
+  const parts = [...(r.parts ?? [])].sort((a, b) => a.a - b.a), rows: Row[] = [];
+  const rowOf = (j: Job) => j.kind === "layout" ? "" : j.between ? `c${j.between[0]}` : j.part != null ? `p${j.part}` : "end";
+  for (const p of parts) {
+    rows.push({ key: `p${p.n}`, kind: "part", jobs: [], label: () => { const d = make("div", "pl-label"), t = make("b", "", p.title); t.title = `${p.id}: ${p.title}`; d.append(t, make("small", "", secs(p.a, p.b))); const g = make("small", `btag b-${p.branch}`, BRANCH[p.branch] ?? p.branch); g.title = data?.kinds.branches[p.branch]?.about ?? ""; d.append(g); return d; } });
+    const tj = nodes.find(j => j.between?.[0] === p.n);
+    if (tj) { const q = parts.find(x => x.n === tj.between![1]); rows.push({ key: `c${p.n}`, kind: "cut", jobs: [], label: () => { const d = make("div", "pl-label cut"); d.append(make("b", "", `Cut at ${q ? +q.a.toFixed(1) : "?"} s`), make("small", "", `${p.title} → ${q?.title ?? ""}`)); return d; } }); }
+  }
+  if (nodes.some(j => rowOf(j) === "end")) rows.push({ key: "end", kind: "end", jobs: [], label: () => { const d = make("div", "pl-label"); d.append(make("b", "", "Whole video"), make("small", "", "after every part")); return d; } });
+  for (const j of nodes) rows.find(x => x.key === rowOf(j))?.jobs.push(j);
+  const cols = Math.max(1, ...nodes.map(j => depth.get(j.id)! + 1)), X = (c: number) => GUT + 14 + c * (PW + PGX), pos = new Map<string, { x: number; y: number }>();
+  let y = 10; const bands: { y: number; h: number; row: Row }[] = [];
+  for (const row of rows) {
+    const byCol = new Map<number, Job[]>(); for (const j of row.jobs) { const c = depth.get(j.id)!; (byCol.get(c) ?? byCol.set(c, []).get(c)!).push(j); }
+    const many = Math.max(1, ...[...byCol.values()].map(L => L.length)), h = many * PH + (many - 1) * PGY + LANE;
+    for (const [c, L] of byCol) L.forEach((j, k) => pos.set(j.id, { x: X(c), y: y + LANE / 2 + ((many - L.length) * (PH + PGY)) / 2 + k * (PH + PGY) }));
+    bands.push({ y, h, row }); y += h + 8;
+  }
+  const lay = nodes.find(j => j.kind === "layout"), partBands = bands.filter(b => b.row.kind !== "end");
+  if (lay) { const a = partBands[0] ?? bands[0], b = partBands[partBands.length - 1] ?? bands[0]; pos.set(lay.id, { x: X(0), y: a && b ? Math.max(10, (a.y + b.y + b.h) / 2 - PH / 2) : 10 }); }
+  const wide = X(cols) - PGX + 14, high = Math.max(y, PH + 30), gid = `pg${++graphs}`;
+  const box = make("div", "cg-in pg"); box.style.width = `${wide}px`; box.style.height = `${high}px`;
+  for (const b of bands) { const band = make("div", `pl-band ${b.row.kind}`); band.style.top = `${b.y}px`; band.style.height = `${b.h}px`; band.append(b.row.label()); box.append(band); }
+  const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"); svg.setAttribute("width", String(wide)); svg.setAttribute("height", String(high)); svg.setAttribute("aria-hidden", "true"); svg.classList.add("cg-lines"); svg.style.width = `${wide}px`; svg.style.height = `${high}px`;
+  svg.innerHTML = `<defs>${["a", "l"].map(k => `<marker id="${gid}-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head-${k}" d="M1 1 9 5 1 9z"/></marker>`).join("")}</defs>`;
+  // the picked job's own arrows are drawn stronger
+  const pj = jobById(r, picked), focus = pj ? (pj.kind === "explain" ? pj.for ?? "" : pj.id) : "";
+  for (const j of nodes) {
+    const N = needs(j), b = pos.get(j.id); if (!b) continue;
+    for (const n of N) {
+      if (N.some(m => m !== n && up(m).has(n))) continue;      // drawn once: what a need already waits for is not drawn again
+      const a = pos.get(n); if (!a) continue; const s = jobById(r, n)!.state, x1 = a.x + PW + 2, y1 = a.y + PH / 2, x2 = b.x - 4, y2 = b.y + PH / 2, m = Math.max(x1 + 18, (x1 + x2) / 2);
+      const e = document.createElementNS(NS, "path"); e.setAttribute("d", `M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2}`); e.setAttribute("class", `edge${s === "done" ? " lit" : r.state === "run" ? " later" : ""}${focus && (j.id === focus || n === focus) ? " near" : ""}`); e.setAttribute("marker-end", `url(#${gid}-${s === "done" ? "l" : "a"})`); svg.append(e);
+    }
+  }
+  box.append(svg);
+  for (const j of nodes) {
+    const q = pos.get(j.id); if (!q) continue; const L = layersOf(r, j), node = make("div", `cn pn s-${j.state}`), nm = planName(j);
+    node.style.left = `${q.x}px`; node.style.top = `${q.y}px`; node.style.width = `${PW}px`; node.style.height = `${PH}px`;
+    node.classList.toggle("code", !j.model); node.classList.toggle("on", picked === j.id || L.some(x => x.id === picked)); node.classList.toggle("layered", L.length > 0);
+    const main = make("button", "cn-main") as HTMLButtonElement; main.type = "button"; main.dataset.k = `pick:${j.id}`; main.dataset.x = String(q.x); main.dataset.y = String(q.y);
+    const head = make("span", "cn-top"), b = make("b", "", nm.main); b.title = both(nm); head.append(b); main.append(head);
+    const line = j.state === "run" ? j.now || "Working" : j.state === "done" && j.round > 1 ? `Done, after ${j.round - 1 === 1 ? "one correction" : `${j.round - 1} corrections`}` : r.state !== "run" && j.state === "wait" ? "Did not start" : STATE[j.state];
+    const who = make("span", "cn-who"); who.append(tag(j.model, !j.model)); if (j.level && j.model) { const l = make("small", "lv", j.level); l.title = `Fixed instructions: ${lvl(j.level)}, ${LEVEL_WORDS[j.level] ?? ""}`; who.append(l); } who.append(make("span", `cn-now${j.state === "run" ? " live" : ""}`, line)); main.append(who);
+    const open_ = j.issues.filter(i => !i.fixed).length, foot = make("span", "cn-foot"), all = j.worth + L.reduce((n, x) => n + x.worth, 0);
+    foot.append(make("span", "", j.started ? took(j.started, j.ended) : ""), make("span", "cost", j.model ? (all ? cents(all) : "") : "free")); if (open_) foot.prepend(make("span", "bad", `${open_} open`)); main.append(foot);
+    main.setAttribute("aria-label", `${both(nm)}. ${j.model ? `${M(j.model)}, instructions ${lvl(j.level)}` : "Done by the app"}. ${line}.${L.length ? ` Its brief is widened by ${L.map(x => M(x.model)).join(", then ")}.` : ""} Waits for ${needs(j).map(n => both(planName(jobById(r, n)!))).join(", ") || "nothing"}.`);
+    main.onclick = () => pick(j); node.append(main);
+    if (L.length) {
+      const strip = make("span", "pn-layers"), pen = make("small", "", "✎"); pen.title = "Who wrote its brief, in order"; strip.append(pen);
+      for (const x of L) { const k = btn("", `ly s-${x.state} m-${x.model}${picked === x.id ? " on" : ""}`, `pick:${x.id}`, () => pick(x)); k.append(make("i"), M(x.model)); k.title = `${M(x.model)} widens the brief for ${M(x.writes_for)}: ${STATE[x.state]}${x.worth ? `, ${cents(x.worth)}` : ""}. Open its text`; k.setAttribute("aria-label", k.title); strip.append(k, make("span", "ly-to", "›")); }
+      strip.append(make("span", `ly-last m-${j.model}`, M(j.model))); node.append(strip);
+    }
+    box.append(node);
+  }
+  box.onkeydown = e => {
+    const t = e.target as HTMLElement, dir = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] } as Record<string, number[]>)[e.key]; if (!dir || !t.closest(".pn")) return;
+    const me = t.closest<HTMLElement>(".pn")!.querySelector<HTMLElement>(".cn-main")!, x = +me.dataset.x!, y_ = +me.dataset.y!, cost = (o: { dx: number; dy: number }) => dir[0] ? Math.abs(o.dx) + 3 * Math.abs(o.dy) : Math.abs(o.dy) + 3 * Math.abs(o.dx);
+    const to = [...box.querySelectorAll<HTMLElement>(".pn .cn-main")].filter(b => b !== me).map(b => ({ b, dx: +b.dataset.x! - x, dy: +b.dataset.y! - y_ })).filter(o => dir[0] ? Math.sign(o.dx) === dir[0] : Math.sign(o.dy) === dir[1]).sort((a, b) => cost(a) - cost(b))[0];
+    if (to) { e.preventDefault(); to.b.focus(); to.b.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+  };
+  box.dataset.wide = String(wide); const g = make("div", "cg"); g.setAttribute("role", "group"); g.setAttribute("aria-label", "The plan: one row for each part of the video, in time order. Arrows: what each job waits for. Arrow keys move between the jobs"); g.append(box); return g;
+}
+
+/** the chat card: one row per part, one mark per job (its layers too) */
+function planLanes(r: Run) {
+  const lanes = make("div", "cc-lanes"); lanes.setAttribute("aria-hidden", "true");
+  const owner = (j: Job) => j.kind === "explain" ? jobById(r, j.for) ?? j : j, rows: [string, Job[], string][] = [];
+  for (const p of [...(r.parts ?? [])].sort((a, b) => a.a - b.a)) rows.push([`${p.title} · ${secs(p.a, p.b)}`, r.jobs.filter(j => { const o = owner(j); return o.part === p.n && !o.between; }), p.branch]);
+  const cuts = r.jobs.filter(j => owner(j).between); if (cuts.length) rows.push(["Cuts", cuts, ""]);
+  const end = r.jobs.filter(j => { const o = owner(j); return o.part == null && !o.between; }); if (end.length) rows.push(["Whole video", end, ""]);
+  for (const [name, L, br] of rows) { const st = stateOf(L), l = make("div", `cc-lane s-${st}`), t = make("span", "", name); if (br) t.append(make("small", `btag b-${br}`, BRANCH[br] ?? br)); l.append(t); const m = make("span", "marks"); for (const j of L) m.append(make("i", `s-${j.state}${j.round > 1 ? " again" : ""}${j.kind === "explain" ? " ly" : ""}`)); l.append(m); lanes.append(l); }
+  return lanes;
+}
+
+// ---------- one job of a plan ----------
+function planJobView(to: HTMLElement, r: Run, j: Job) {
+  const go = (x?: Job) => { if (!big || !x) return; big.job = x.id; fillBig(); to.focus({ preventScroll: true }); };
+  const top = make("div", "cs-top"), backb = btn("The whole plan", "quiet back", "back", () => { if (big) { big.job = ""; fillBig(); to.focus({ preventScroll: true }); } });
+  const nm = planName(j), h = make("h3", "", nm.main); top.append(backb); to.append(top, h); if (nm.sub) to.append(make("p", "cs-sub", nm.sub));
+  const chips = make("div", "cs-chips"); chips.append(make("small", `pill st s-${j.state}`, STATE[j.state]), tag(j.model, !j.model)); if (j.level && j.model) { const l = make("small", "pill", `Instructions ${lvl(j.level)}`); l.title = LEVEL_WORDS[j.level] ?? ""; chips.append(l); } if (j.round > 1) chips.append(make("small", "pill warn", `Sent back ${times(j.round - 1)}`)); to.append(chips);
+  if (j.state === "run" && j.now) to.append(make("p", "cl-nowline", j.now));
+  const p = partOf(r, j.part), tgt = j.kind === "explain" ? jobById(r, j.for) : undefined;
+  to.append(make("p", "cs-about", j.kind === "explain" && tgt ? `Widens the brief of "${both(planName(tgt))}" for ${M(j.writes_for)}${j.writes_for === tgt.model ? ", who does the job" : ", who widens it once more"}. It writes text only, it does not touch the video.` : DOES[j.kind ?? ""] ?? kindOf(j.kind)?.role ?? ""));
+  const facts = make("dl", "cs-rel"), dd = (t: string, v: string | HTMLElement) => facts.append(make("dt", "", t), (d => (d.append(v), d))(make("dd")));
+  if (p) dd("Part", `${p.title}, ${secs(p.a, p.b)} · ${BRANCH[p.branch] ?? p.branch}`);
+  if (j.between) { const [x, y] = j.between.map(n => partOf(r, n)); if (x && y) dd("Cut", `${x.title} → ${y.title}, at ${+y.a.toFixed(1)} s`); }
+  const links = (L: Job[], none: string) => { if (!L.length) return none; const s = make("span", "links"); for (const x of L) { const b = btn(both(planName(x)), `quiet link`, `go:${x.id}`, () => go(x)); b.prepend(make("i", `dot s-${x.state}`)); b.title = `${STATE[x.state]}. Open it`; s.append(b); } return s; };
+  const gives = j.kind === "explain" ? r.jobs.filter(x => (x.needs ?? []).includes(j.id)) : r.jobs.filter(x => x.kind !== "explain" && (x.needs ?? []).includes(j.id));
+  dd("Waits for", links((j.needs ?? []).map(n => jobById(r, n)).filter((x): x is Job => !!x), "Nothing: it starts first"));
+  dd("Gives its work to", links(gives, "Nobody: it is the end"));
+  dd("Time", j.started ? `${took(j.started, j.ended)}${j.state === "run" ? " so far" : ""}` : "Not started");
+  dd("Cost", j.model ? `${cents(j.worth)}${j.use?.out ? ` · it wrote ${thousands(j.use.out)} tokens` : ""}` : "nothing: the app did it");
+  to.append(facts);
+  if (j.state === "run" || j.state === "wait") { const row = make("div", "row left"); row.append(btn("Stop this one", "", "stopone", () => void post("crew", { do: "stop", job: j.id }))); to.append(row); }
+  if (j.model) {
+    to.append(make("h3", "", "Who does it, and why"), make("p", `why m-${j.model}`, whyText(j, r)));
+    const th = (j.why ?? "").split(":")[0].trim(), rn = th && data?.capability.kinds[th] ? th : rowName(j.kind); if (rn && !["check", "review", "explain"].includes(j.kind ?? "")) { const d = document.createElement("details"); d.className = "capd"; const s = document.createElement("summary"); s.textContent = "All the measurements for this kind of job"; d.append(s, capGrid(rn, j.model, j.level ?? "")); to.append(d); }
+    instructions(to, r, j, tgt, go);
+  }
+  const I = issuesOf(j); if (I.length) { const ul = make("ul", "cl-issues"); I.forEach((i, k) => ul.append(issueLine(r, i, `at:${j.id}:${k}`, true, () => big?.box.close()))); to.append(make("h3", "", "Problems it found"), ul); }
+  else if (j.state === "done" && (j.kind === "check" || j.kind === "review")) to.append(make("p", "cl-ok", "Found no problems"));
+  const plain = jsonish(j.report) ? "" : j.report.trim();
+  if (plain && j.kind !== "explain" && !(I.length && /^\d+ (problems?|things?) (found|to correct)\.?$/i.test(plain))) { const d = make("div", "report"); write(d, plain); to.append(make("h3", "", j.state === "failed" ? "What went wrong" : "Its report"), d); }
+  if (j.steps.length && j.kind !== "explain") { to.append(make("h3", "", "All its steps")); const o = make("ol", "did"); o.dataset.scroll = "steps"; for (const s of j.steps) o.append(make("li", s.says ? "says" : s.bad ? "wrong" : "", stepText(s))); to.append(o); }
+  else if (j.state === "wait") to.append(make("p", "quiet-p", "It waits for the work it needs."));
+}
+/** what a job was told: the fixed part (library, free) and what was written for this video (the brief, the layers) */
+function instructions(to: HTMLElement, r: Run, j: Job, tgt: Job | undefined, go: (x?: Job) => void) {
+  const by = M(r.by ?? "fable") || "The planner";
+  if (j.kind === "explain") {
+    to.append(make("h3", "", `What ${M(j.model)} wrote for ${M(j.writes_for)}`));
+    if (j.report) { const d = make("div", "report layer-text"); write(d, j.report); to.append(d, make("p", "quiet-p", `${wordsIn(j.report)} words${j.use?.out ? ` · ${thousands(j.use.out)} tokens written` : ""} · ${cents(j.worth)}`)); }
+    else to.append(make("p", "quiet-p", j.state === "run" ? "It is writing..." : "Not written yet."));
+    if (tgt?.brief) to.append(make("h4", "", `The brief it widened (by ${by})`), make("blockquote", "brief", tgt.brief));
+    if (j.fixed_chars) to.append(make("p", "quiet-p", `Its own fixed instructions: ${thousands(j.fixed_chars)} letters from the library (how to write for ${M(j.writes_for)}), free.`));
+    return;
+  }
+  const L = layersOf(r, j), last = [...L].reverse().find(x => x.state === "done" && x.report), fixed_ = j.fixed_chars ?? 0, brief = (j.brief ?? "").length, wide = last?.report.length ?? 0, all = fixed_ + brief + wide;
+  to.append(make("h3", "", "What it was told"));
+  if (all) {
+    const bar = make("div", "ibar"); bar.setAttribute("role", "img");
+    for (const [n, cls, t] of [[fixed_, "fx", "Fixed: from the library, put together by code, free"], [brief, "br", `The brief, written by ${by}`], [wide, "wd", last ? `Widened by ${M(last.model)}` : ""]] as const) if (n) { const s = make("i", cls); s.style.flexGrow = String(n); s.title = `${t}: ${thousands(n)} letters`; bar.append(s); }
+    bar.setAttribute("aria-label", `${Math.round((100 * fixed_) / all)}% fixed, ${Math.round((100 * (brief + wide)) / all)}% written for this video`); to.append(bar);
+    const key = make("div", "ikey"); key.append(make("span", "fx", fixed_ ? `${Math.round((100 * fixed_) / all)}% fixed: ${LEVEL_WORDS[j.level ?? ""] ?? "the library"} (${thousands(fixed_)} letters, free)` : "Fixed part: counted when the job starts"), make("span", "br", `${wordsIn(j.brief ?? "")} words of brief by ${by}`)); if (last) key.append(make("span", "wd", `${wordsIn(last.report)} words widened by ${M(last.model)}`)); to.append(key);
+  }
+  to.append(make("h4", "", `The brief ${by} wrote`), make("blockquote", "brief", j.brief || "No brief: it follows the beats of its part."));
+  if (L.length) {
+    to.append(make("h4", "", L.length === 1 ? "The layer that widened it" : `The ${L.length} layers that widened it, in order`));
+    L.forEach((x, k) => {
+      const d = document.createElement("details"); d.className = "layer"; d.open = L.length === 1;
+      const s = document.createElement("summary"), t = make("span", "words"); t.append(make("b", "", `${k + 1}. ${M(x.model)} wrote for ${M(x.writes_for)}`), make("small", "", `${STATE[x.state]}${x.report ? ` · ${wordsIn(x.report)} words` : ""}${x.use?.out ? ` · ${thousands(x.use.out)} tokens` : ""} · ${cents(x.worth)}`)); s.append(make("i", `dot s-${x.state}`), t); d.append(s);
+      const body = make("div", "report layer-text"); if (x.report) write(body, x.report); else body.append(make("span", "quiet-p", x.state === "run" ? "It is writing..." : "Not written yet.")); d.append(body);
+      d.append(btn("Open this layer", "quiet link", `go:${x.id}`, () => go(x))); to.append(d);
+    });
+    if (L.length > 1) to.append(make("p", "quiet-p", `${M(j.model)} gets only the last layer's text, with the brief and the fixed instructions.`));
+  }
+}
+
+// ---------- totals of a plan run ----------
+function planTotals(to: HTMLElement, r: Run) {
+  const by = r.by ?? "fable", spent = r.jobs.reduce((n, j) => n + j.worth, 0);
+  to.append(make("h3", "", "Cost by model"));
+  const T = make("div", "tiers");
+  for (const m of TIERS) {
+    const L = r.jobs.filter(j => j.model === m), w = L.reduce((n, j) => n + j.worth, 0); if (!L.length && m !== by) continue;
+    const row = make("div", `tier m-${m}`), name = make("span", "tn"); name.append(tag(m)); if (m === by) name.append(make("small", "", "flagship"));
+    const bar = make("span", "tb"), b = make("i"); b.style.width = `${spent && w ? Math.max(1, (100 * w) / spent) : 0}%`; bar.append(b);
+    name.append(make("small", "tj", L.length ? `${L.length} ${L.length === 1 ? "job" : "jobs"}` : "planned it")); row.append(name, bar, make("span", "tw", L.length ? cents(w) : "—")); T.append(row);
+  }
+  const free = r.jobs.filter(j => !j.model).length; if (free) { const row = make("div", "tier"), nm = make("span", "tn"); nm.append(tag(null, true)); nm.append(make("small", "tj", `${free} ${free === 1 ? "job" : "jobs"}`)); row.append(nm, make("span", "tb"), make("span", "tw", "free")); T.append(row); }
+  to.append(T);
+  const briefs = r.jobs.filter(j => j.kind !== "explain" && j.brief).map(j => j.brief!), letters = briefs.reduce((n, b) => n + b.length, 0), own = r.jobs.filter(j => j.kind === "explain" && j.model === by), out = own.reduce((n, j) => n + (j.use?.out ?? 0), 0);
+  to.append(make("h3", "", `What the flagship (${M(by)}) wrote`));
+  const ul = make("ul", "flag"); ul.append(make("li", "", briefs.length ? `The briefs: ${briefs.length}, ${wordsIn(briefs.join(" "))} words, about ${thousands(Math.round(letters / 4))} tokens (counted from their length)` : "No briefs: every job follows the beats"));
+  if (own.length) ul.append(make("li", "", `Its own layers: ${own.length}, ${thousands(out)} tokens written, ${cents(own.reduce((n, j) => n + j.worth, 0))}`));
+  ul.append(make("li", "quiet", "Reading the script and writing the plan happened in the chat: those tokens are not in this run's numbers")); to.append(ul);
+  to.append(make("h3", "", "By part"));
+  const P = make("div", "byp"), owner = (j: Job) => j.kind === "explain" ? jobById(r, j.for) ?? j : j;
+  for (const p of [...(r.parts ?? [])].sort((a, b) => a.a - b.a)) {
+    const L = r.jobs.filter(j => owner(j).part === p.n && !owner(j).between), st = stateOf(L), row = make("div", `bp s-${st}`), t = make("span", "words");
+    t.append(make("b", "", p.title), make("small", "", `${secs(p.a, p.b)} · ${[...new Set(L.filter(j => j.kind !== "explain" && j.model).map(j => M(j.model)))].join(", ")}`));
+    row.append(make("i", `dot s-${st}`), t, make("small", `btag b-${p.branch}`, BRANCH[p.branch] ?? p.branch), make("span", "tw", cents(L.reduce((n, j) => n + j.worth, 0)))); P.append(row);
+  }
+  for (const [name, L] of [["Cuts", r.jobs.filter(j => owner(j).between)], ["Whole video", r.jobs.filter(j => owner(j).part == null && !owner(j).between && j.model)]] as const) if (L.length) { const st = stateOf(L), row = make("div", `bp s-${st}`), t = make("span", "words"); t.append(make("b", "", name), make("small", "", `${L.filter(j => j.kind !== "explain").length} jobs`)); row.append(make("i", `dot s-${st}`), t, make("span"), make("span", "tw", cents(L.reduce((n, j) => n + j.worth, 0)))); P.append(row); }
+  to.append(P);
+}
+
+// ---------- the page: "Any video" ----------
+/** the measured grid of one kind of job: every model at every level; where more instructions stop helping, and the choice, marked */
+function capGrid(name: string, mark = "", markLevel = "") {
+  const row = data?.capability.kinds[name], cells = row?.cells ?? {}, pk = choose(cells), t = make("table", "capgrid");
+  const hr = make("tr"); hr.append(make("th", "", "")); for (const l of LEVELS) { const th = make("th", "", `Level ${l.slice(1)}`); th.title = LEVEL_WORDS[l]; hr.append(th); } t.append(hr);
+  for (const m of [...TIERS].reverse().filter(m => cells[m])) {
+    const tr = make("tr"), th = make("th"); th.append(tag(m)); tr.append(th); const pl = plateau(cells[m]);
+    for (const l of LEVELS) {
+      const c = cells[m][l], td = make("td", `${c ? "" : "none"}${l === pl ? " plat" : ""}${pk && pk.model === m && pk.level === l ? " pick" : ""}${m === mark && l === markLevel ? " mine" : ""}`);
+      if (c) { td.append(make("b", "", c[0] == null ? "?" : String(c[0])), make("small", "", cents(c[1]))); td.title = `${M(m)} with ${LEVEL_WORDS[l]}: score ${c[0]} of 10, about ${cents(c[1])} a try, ${c[2]} ${c[2] === 1 ? "try" : "tries"}${l === pl ? ". More instructions stop helping here" : ""}${pk && pk.model === m && pk.level === l ? ". The planner picks this" : ""}`; }
+      else td.textContent = "–";
+      tr.append(td);
+    }
+    t.append(tr);
+  }
+  const w = make("div", "capwrap"); w.append(t); const key = make("small", "src"); key.append(make("span", "k-plat", "stops improving here"), make("span", "k-pick", "the planner's choice")); if (mark) key.append(make("span", "k-mine", "this job")); w.append(key); if (row?.source) w.append(make("small", "src", `Measured: ${row.source}`)); return w;
+}
+/** who the planner gives a kind of job to, as engine/crew.py decides it */
+function whoOf(kind: string): { model: string; level: string; fixed?: boolean } | null {
+  if (kind === "layout") return null; if (kind === "check") return { model: "haiku", level: "L1", fixed: true }; if (kind === "review") return { model: "opus", level: "L1", fixed: true };
+  const name = rowName(kind), row = name ? data?.capability.kinds[name] : undefined; if (row?.fixed) return { model: row.fixed.model, level: row.fixed.level ?? "L1", fixed: true };
+  const pk = row?.cells ? choose(row.cells) : null; return pk ? { model: pk.model, level: pk.level } : { model: "sonnet", level: "L3" };
+}
+function planPage(root: HTMLElement) {
+  const K = data!.kinds, sec = make("section", "any");
+  const intro = make("ol", "any-how");
+  intro.append(make("li", "", "Claude cuts your script into parts of 4 to 8 seconds, in time order, and writes a one-line brief for each."),
+    make("li", "", "Each part gets a branch: words only, footage, footage with pictures, or a title card. The branch decides its jobs and what waits for what."),
+    make("li", "", "For each job the app picks the cheapest model that does it as well as the best one (the table below) and adds its fixed instructions for free. Haiku checks each part; Opus looks at the whole video once."));
+  sec.append(make("p", "crew-about", "For a video that is not one of the ready-made crews, Claude makes a plan on the spot:"), intro);
+  sec.append(make("h3", "", "The branches"));
+  const grid = make("div", "branches");
+  for (const [id, b] of Object.entries(K.branches)) {
+    if (!b.jobs) continue; const c = make("div", "branch"), h = make("div", "bh"); h.append(make("b", "", BRANCH[id] ?? id), make("small", `btag b-${id}`, id)); c.append(h, make("p", "", b.about));
+    const chain = make("div", "chain"), box_ = (t: string, m: string | null, cls = "") => { const d = make("span", `ch ${cls}`); d.append(make("span", "", t), tag(m, m == null)); return d; };
+    chain.append(box_("Lay out", null, "code"));
+    for (const x of b.jobs) { const w = whoOf(x.kind); chain.append(make("span", "arr", "→"), box_(kindTitle(x.kind), w?.model ?? null)); }
+    if (b.jobs.some(x => kindOf(x.kind)?.check)) chain.append(make("span", "arr", "→"), box_("Check", "haiku", "chk"));
+    chain.append(make("span", "arr", "→"), box_("Final review", "opus", "chk")); c.append(chain);
+    if (b.jobs.some(x => x.kind === "footage")) { const n = make("div", "between"); n.append(make("b", "", "↔"), make("span", "", "Between two footage parts: a Transition, which waits for both sides")); c.append(n); }
+    chain.setAttribute("aria-label", `Lay out, then ${b.jobs.map(x => kindTitle(x.kind)).join(", then ")}${b.jobs.some(x => kindOf(x.kind)?.check) ? ", then a check" : ""}, then the final review`);
+    grid.append(c);
+  }
+  sec.append(grid, make("p", "quiet-p", "Sounds (if the plan asks for them) wait for every picture. Layers are optional: a stronger model widens a brief for a cheaper one (Fable → Opus → Sonnet → Haiku). Measured, they cost more and did not raise the score clearly."));
+  sec.append(make("h3", "", "Who does which job"));
+  const t = make("table", "captable"), hr = make("tr"); for (const x of ["Job", "Done by", "Score", "Cost a try", "More instructions stop helping at", "Measured on"]) hr.append(make("th", "", x)); t.append(hr);
+  for (const [k, kd] of Object.entries(K.kinds)) {
+    if (k === "explain") continue; const tr = make("tr"), w = whoOf(k), name = rowName(k), row = name ? data!.capability.kinds[name] : undefined, c = w ? row?.cells?.[w.model]?.[w.level] : undefined;
+    const j = make("td", "jn"); j.append(make("b", "", kd.title), make("small", "", DOES[k] ?? "")); tr.append(j);
+    const who_ = make("td", "who"); who_.append(tag(w?.model ?? null, !w)); if (w) who_.append(make("small", "lv", w.level)); tr.append(who_);
+    tr.append(make("td", "num", c && c[0] != null ? `${c[0]} / 10` : "—"), make("td", "num", !w ? "free" : c ? cents(c[1]) : k === "check" ? "about $0.001" : k === "review" ? "about $0.10" : "—"));
+    tr.append(make("td", "", !w ? "Done by the app" : w.fixed ? "Fixed role, not measured" : c ? `${lvl(w.level)}: ${LEVEL_WORDS[w.level]}` : "Not measured yet: Sonnet with everything"));
+    const src = make("td", "src", !w || w.fixed ? "" : name ? (name === k ? `its own test, ${c?.[2] ?? 0} ${c?.[2] === 1 ? "try" : "tries"}` : `effects in general, ${c?.[2] ?? 0} tries`) : "—"); if (row?.source) src.title = row.source; tr.append(src);
+    t.append(tr);
+  }
+  const tw = make("div", "captwrap"); tw.append(t); sec.append(tw);
+  sec.append(make("p", "quiet-p", "A score is out of 10: half from code that measures the result, half from a judge who does not know which model made it. Differences under about 1 point are within the noise of the test, so the cheaper model wins."));
+  for (const name of Object.keys(data!.capability.kinds)) { const d = document.createElement("details"); d.className = "capd"; const s = document.createElement("summary"); s.textContent = `All the measurements: ${name === "effect" ? "effects in general (used by most kinds of job)" : kindTitle(name)}`; d.append(s, capGrid(name)); sec.append(d); }
+  const nw = make("div", "measure"); nw.append(make("span", "", "A new kind of job? Claude measures it on Haiku, Sonnet and Opus at every level of instructions (tools/crew_calibrate.py, about $0.50) and adds its row here."), btn("Ask Claude to measure one", "", "measure", () => hooks.ask("Measure a new kind of job for the crew: ... Add it to crew/kinds.json with a card in crew/library, then run tools/crew_calibrate.py so its row goes into crew/capability.json.")));
+  sec.append(nw);
+  const L = (data!.runs ?? []).filter(x => x.flow === "plan").sort((a, b) => b.started - a.started);
+  const head = make("h3", "", "Plans run so far"); if (L.length) head.append(make("small", "", ` · ${L.length}, together ${money(L.reduce((n, x) => n + x.worth, 0))}`)); sec.append(head);
+  if (!L.length) sec.append(make("p", "quiet-p", "None yet. Give Claude a script in a video's chat and ask the crew to make it."));
+  const runs = make("div", "any-runs"); for (const x of L.slice(0, 12)) runs.append(runRow(x)); sec.append(runs);
+  root.append(sec);
 }
