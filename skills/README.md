@@ -102,3 +102,21 @@ where it stopped (finished steps are kept). Every change prints ONE JSON line: t
  "cost": 0.0, "started": "...", "updated": "..."}
 ```
 `waiting` = the plan is shown and waits for `go`. The steps: `gather`, `take_apart`, `test`, `who`, `save`.
+
+## Added: the path, inputs, material, proof per job, the trial, the money (see `SKILLS DESIGN.md`)
+Fields of the file (also in `show(name)`; `list()` adds `stage`, `next`, `counts`, `missing`):
+- `stage`: `"learn" | "first videos" | "build" | "trial" | "automated"` (`skills.STAGES`), recomputed on every read.
+  `counts`: `{"examples": [n, 2], "trial": [passed, 3], "style": true|false, "videos_made": k}`.
+  `next`: `{"words": "the ONE next step in plain words", "function": "the function that does it"}`. `skills.path(name)` returns `{stage, counts, next}`.
+- `inputs`: what a new video needs, typed for a form: `[{"id", "type": "recording|file|files|seconds|text|folder", "what", "required", "pattern"?}]`
+  (always one `text`: what happens / the idea or script; with a recording also `stretch`, type `seconds` = `[from, to]`).
+- `material`: what the style needs: `[{"id": "m1", "what", "why", "have": true|false, "used_instead", "path": null|path, "given"?}]`.
+  `skills.give(name, id, path)` -> the item (a file or a folder; new version, file re-saved). Missing material never stops a run: the nearest thing
+  is used and the item stays on the list; given material is added to every run's files.
+- each job: `"proven": "whole video" | "tested alone" | "not tested"` (only a whole video compared in pairs proves a job).
+- queue kind `"watch"` (see `formats/README.md`): the first 3 videos of a new version, one video each, choices `["accept", "notes"]`, field
+  `version`. No flagship copy is made for a new input; pairs only for examples that have a flagship video, and for try-outs.
+  `skills.answer(name, id, choice, note="", scope=None)`: a note "from now on" is also learnt (`skills.learn`).
+- `estimate` (create.json and `create(..., go=False)`): also `so_far` (dollars spent), `to_come`, `video: {"flagship", "skill"}` (one video each way),
+  `pays_back_after` (videos; null while the skill is only learning), `note`.
+- A temporary ("learning") skill's `writer.text` tells the flagship to make each first video in a fresh chat.
