@@ -144,7 +144,7 @@ class Worker:
 def clock(t): return int(t.split(":")[0]) * 60 + int(t.split(":")[1])
 class Gives:
     """each one makes a piece of the message for a job; part: None = the whole video"""
-    ALL = ("look", "files", "lines", "notes", "shots", "sheet", "measure", "script", "state", "draft", "example")
+    ALL = ("look", "files", "lines", "notes", "shots", "sheet", "measure", "script", "state", "draft", "example", "asked")
     def __init__(self, run): self.r = run
     def span(self, part):
         if part and "a" in part: return part["a"], part["b"]
@@ -171,6 +171,8 @@ class Gives:
             rows = [x for x in rows if x[0] in want]
         return "THE GAME, SECOND BY SECOND (second | place | what the owner does | who is near | what happens)\n" + "\n".join(f"{t} | {place} | {me[:90]} | {near} | {what[:260 if part else 170]}" for t, place, me, near, what in rows)
     def state(self, part): return "THE GAME IN SHORT\n" + self.r.data.get("head", "")[:9000]
+    def asked(self, part):
+        L = [x for x in self.r.data.get("asked", []) if not part or x["part"] == part["n"]]; return "WHAT THE OWNER ASKED FOR" + (" IN YOUR PART" if part else "") + "\n" + "\n".join(f"- {'at ' + format(x['at'], '.1f') + ' s' if x.get('at') is not None else 'in general'}{' (' + x['about'] + ')' if x.get('about') else ''}: {x['text']}" for x in L)
     def draft(self, part): return "THE SCRIPT AS IT IS NOW\n" + self.r.data.get("draft", "(nothing written yet)")
     def example(self, part): return "A SCRIPT THE OWNER APPROVED BEFORE (for its form and voice, not its story)\n" + self.r.data.get("example", "(none)")[:14000]
     def script(self, part): return "THE APPROVED SCRIPT\n" + self.r.data.get("script", "")
@@ -183,6 +185,7 @@ class Gives:
     def measure(self, part): return "WHAT THE MACHINE MEASURED\n" + ("\n".join(f"- {x['at']:.1f} s {x['shot']}: {x['problem']}" for x in self.r.data.get("measured", [])) or "nothing wrong")
     def sheet(self, part, only=None):
         """one picture of every shot, side by side -> [JPEG]"""
+        if part and part.get("whole"): return []                              # a note about the whole video: the list of shots is enough, eighty pictures are not worth it
         a, b = self.span(part); L = [i for i in self.r.shots() if a - 1e-3 <= i["a"] < b - 1e-3 and (only is None or i["id"] in only)]; return self.r.sheets(L, 28 if not part else 15)
 
 def game(state):
@@ -235,6 +238,23 @@ class Run:
         return out
     # ---------- the steps that code does ----------
     def code_setup(self, job): return Setup(self, job).go()
+    def code_notes(self, job):
+        """each note goes to the part of the video it speaks about; a note without a moment goes to every part it names, else to one builder for the whole"""
+        notes = [x for x in self.given.get("notes") or [] if isinstance(x, dict) and str(x.get("text") or "").strip()]
+        if not notes: raise RuntimeError("there are no notes to do")
+        if not self.shots() or all(i["todo"] for i in self.shots()): raise RuntimeError("this video is not built yet: there is nothing to change")
+        say = self.plan()["say"]; groups, cur = [], []
+        for l in say:                                                        # parts of about half a minute, cut between lines
+            if cur and l["b"] - cur[0]["a"] > 30: groups.append(cur); cur = []
+            cur.append(l)
+        if cur: groups.append(cur)
+        parts = [{"n": n, "title": f"{G[0]['a']:.0f} to {G[-1]['b']:.0f} s", "lines": [l["id"] for l in G], "todo": "none", "a": G[0]["a"] if n > 1 else 0.0, "b": groups[n]["a"] if False else (groups[n][0]["a"] if n < len(groups) else self.plan()["total"])} for n, G in enumerate(groups, 1)]
+        whole = {"n": len(parts) + 1, "title": "the whole video", "lines": [l["id"] for l in say], "todo": "none", "a": 0.0, "b": self.plan()["total"], "whole": True}; out = []
+        for x in notes:
+            at = x.get("at"); at = float(at) if isinstance(at, (int, float)) else None; p = next((p for p in parts if at is not None and p["a"] - 1e-3 <= at < p["b"]), None) or (parts[-1] if at is not None and parts else whole)
+            out.append({"at": at, "text": str(x["text"]).strip()[:1500], "about": str(x.get("about") or "")[:300], "part": p["n"]})
+        used = {x["part"] for x in out}; self.parts = [p for p in parts + [whole] if p["n"] in used]; self.data["asked"] = out
+        return f"{len(out)} note{'s' if len(out) > 1 else ''} for {len(self.parts)} part{'s' if len(self.parts) > 1 else ''} of the video", []
     def code_read_game(self, job):
         """the notes of a game, without a video: for work on the script"""
         g = self.given; rec = str(g.get("recording") or ""); state = str(g.get("state") or (os.path.splitext(rec)[0] + " - state.md" if rec else ""))
@@ -301,7 +321,8 @@ class Run:
             else: text.append(x)
         for n in s["needs"]:                                                 # what the ones before it said
             o = next(x for x in self.steps if x["id"] == n)
-            if not o["code"] and n not in ("plan",) and not (o["each"] and part): L = [f"- {j['title']}: {j['report'][:500]}" for j in self.jobs if j["step"] == n and j["report"] and not j["issues"]]; text += [f"WHAT {o['title'].upper()} SAID\n" + "\n".join(L)] if L and s.get("hears", False) else []
+            if not o["code"] and n not in ("plan",) and s.get("hears", False):      # a part hears only the one who worked on that part
+                L = [f"- {j['title']}: {j['report'][:700]}" for j in self.jobs if j["step"] == n and j["report"] and (not part or j["part"] in (None, part["n"])) and (part or not j["issues"])]; text += [f"WHAT {o['title'].upper()} SAID\n" + "\n".join(L)] if L else []
         idea = self.given.get("idea") if s["id"] in ("write", "plan") else None
         return "\n\n".join(text + ([extra] if extra else []) + ([f"WHAT THE OWNER WANTS THIS TIME: {idea}"] if idea else []) + ["YOUR JOB: " + (s["task"] or "Do your job.")]), pics
     def heard(self, job):
@@ -360,6 +381,7 @@ class Run:
         by = {}
         for x in found:
             t = float(x.get("at") or 0); hit = next((i for i in self.shots() if i["id"] == x.get("shot")), None); t = hit["a"] if hit else t; p = next((p for p in self.parts if self.gives.span(p)[0] - 1e-3 <= t < self.gives.span(p)[1]), self.parts[-1] if self.parts else None); by.setdefault(p["n"] if p else 0, []).append(x)
+        if job["part"]: by = {job["part"]: found}                             # a checker of one part sends back to the builder of that part, wherever the second lies
         T = []
         for n, L in by.items():
             j = next((j for j in self.jobs if j["step"] == s["back_to"] and (j["part"] == n or not n)), None)
@@ -447,6 +469,7 @@ class Run:
                 if self.given.get("resume") and j["part"] and (agent(s["agent"]) or {}).get("writes") and not any(i["id"] == f"todo_{j['part']}" for i in self.shots()) and not s["back_to"]: j.update(state="skipped", report="This part was built already."); started.add(j["id"]); self.tell(True); moved = True; continue
                 if s["off"] or (s.get("skip_if") and self.data.get(s["skip_if"])): j.update(state="skipped", report="Left out." if s["off"] else "There was a plan already."); started.add(j["id"]); self.tell(True); moved = True; continue
                 started.add(j["id"]); t = threading.Thread(target=self.one, args=(j, s), daemon=True); self.threads.append(t); t.start(); moved = True
+            if self.parts and any(s["each"] and not any(j["step"] == s["id"] for j in self.jobs) for s in self.steps): continue      # the parts have just become known: their jobs come first
             if all(j["state"] not in ("wait", "run") for j in self.jobs) and (self.parts or not any(s["each"] for s in self.steps) or any(j["state"] == "failed" for j in self.jobs)): break
             if not moved and not any(j["state"] == "run" for j in self.jobs):       # nothing works and nothing can start: what it waits for was left out or never came
                 for j in self.jobs:

@@ -242,7 +242,9 @@ class App:
             bad = crew.wrong(flow, [x["id"] for x in crew.agents()])
             if bad: raise check.Refused("this crew cannot work yet: " + "; ".join(bad))
             r = crew.Run(self, flow, a, program, a.get("title") or "")
-        self.crew = r; diary.note("crew", video=self.name(), run=r.id, flow=r.flow["id"], task=a.get("task"), given=a); self.chat.say("crew", r.title, run=r.id); threading.Thread(target=self.crew_run, args=(r,), daemon=True).start(); return r
+        self.crew = r; diary.note("crew", video=self.name(), run=r.id, flow=r.flow["id"], task=a.get("task"), given=a); said = getattr(self, "pending_said", ""); self.pending_said = ""
+        if said: self.chat.say("you", said, to="crew")                        # the owner's own words, sent to the crew instead of Claude
+        self.chat.say("crew", r.title, run=r.id); threading.Thread(target=self.crew_run, args=(r,), daemon=True).start(); return r
     def crew_run(self, r):
         r.tell(True); r.go(); said = {"done": "is done", "stopped": "was stopped", "failed": "did not get through"}[r.state]; words = r.report or next((j["report"] for j in r.jobs if j["report"]), ""); self.news.append(f"the crew ({r.title}) {said}: {words}"[:1500])
         if self.chat and self.show and r.video == self.name(): self.chat.say("note", f"The crew {said}" + (f", after {round((r.ended - r.started) / 60) or 1} min" if r.ended else "") + (f": {words.splitlines()[0][:300]}" if words and r.state != "done" else "."))
@@ -254,7 +256,9 @@ class App:
         return {"flows": crew.flows(), "agents": crew.agents(), "runs": sorted(old, key=lambda x: -(x["started"] or 0)), "run": self.crew.out() if self.crew else None}
     def crew_do(self, a):
         what = a.get("do")
-        if what == "start": return {"ok": True, "run": self.crew_start(a).out()}
+        if what == "start":
+            if a.get("said") and self.chat and not (self.crew and self.crew.running()): self.pending_said = str(a["said"])[:4000]
+            return {"ok": True, "run": self.crew_start(a).out()}
         if what == "stop" and self.crew: self.crew.stop(a.get("job"))
         elif what == "again" and not a.get("job"):
             r = self.crew

@@ -46,7 +46,7 @@ def check_flow(flow, people, raw):
     out += [f"flow '{fid}': {x}" for x in crew.wrong(flow, list(people))]
     ids = [s["id"] for s in steps]
     out += [f"flow '{fid}': two steps are called '{i}'" for i in sorted({i for i in ids if ids.count(i) > 1})]
-    makers = {s["id"] for s in steps if s["code"] and s["code_name"] == "setup"}         # only the setup knows the parts of the story
+    makers = {s["id"] for s in steps if s["code"] and s["code_name"] in ("setup", "notes")}      # these cut the video into parts
     for s, r in zip(steps, raw.get("steps", [])):
         w = f"flow '{fid}', step '{s['id']}'"
         out += [f"{w}: '{k}' means nothing to the app" for k in r if k not in STEP_KEYS]
@@ -66,7 +66,7 @@ def check_flow(flow, people, raw):
         if s["back_to"] and s["back_to"] in ids and s["back_to"] not in ancestors(steps, s["id"]): out.append(f"{w}: it sends back to '{s['back_to']}', which it does not wait for, so that work may not be done yet")
         if s["each"]:
             if s["each"] != "parts": out.append(f"{w}: each \"{s['each']}\" is not known; only \"parts\" (the parts of the story)")
-            elif not (ancestors(steps, s["id"]) & makers): out.append(f"{w}: it is done once for each part, but nothing before it cuts the video into parts (the code step 'setup' does)")
+            elif not (ancestors(steps, s["id"]) & makers): out.append(f"{w}: it is done once for each part, but nothing before it cuts the video into parts (the code steps setup and notes do)")
     needed = {n for s in steps for n in s["needs"]} | {s["back_to"] for s in steps if s["back_to"]}
     ends = [s["id"] for s in steps if s["id"] not in needed]
     if len(ends) > 1: out.append(f"flow '{fid}': nobody waits for {', '.join(repr(e) for e in ends)}; a flow should end in one step (the final review or showing the result). Is a 'needs' forgotten?")
