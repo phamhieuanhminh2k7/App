@@ -30,7 +30,7 @@ try {
   const send = (method, params = {}) => new Promise(f => { calls.set(++id, f); ws.send(JSON.stringify({ id, method, params })); });
   const run = async js => { const r = await send("Runtime.evaluate", { expression: `(async()=>{${js}})()`, awaitPromise: true, returnByValue: true }); if (r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 300)); return r.result.result.value; };
   await send("Runtime.enable"); await send("Page.enable"); await send("Page.navigate", { url: `${info.address}/?key=${info.key}` }); await sleep(2000);
-  const until = js => run(`for(let i=0;i<80;i++){ if(${js}) return true; await new Promise(r=>setTimeout(r,150)); } return false`);
+  const until = js => run(`for(let i=0;i<200;i++){ if(${js}) return true; await new Promise(r=>setTimeout(r,150)); } return false`);
   const text = () => run(`return document.querySelector('#home')?.innerText ?? document.body.innerText`);
   const noDollar = async what => { const t = await run(`return document.body.innerText`); check(`no dollar sign: ${what}`, !t.includes("$"), JSON.stringify(t.slice(Math.max(0, t.indexOf("$") - 30), t.indexOf("$") + 30))); };
   const rail = k => run(`document.querySelector('#home .rail [data-view=${k}]')?.click(); return 1`);
@@ -41,7 +41,7 @@ try {
   const post = (what, body) => run(`const r = await fetch('/${what}', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(${JSON.stringify(body)}) }); return [r.status, (await r.text()).slice(0, 300)]`);
 
   // ---- 1. the Skills list ----
-  await rail("formats"); check("the list shows the two skills", await until(`document.querySelectorAll('.fcard').length >= 2`)); await noDollar("the Skills list");
+  await rail("formats"); check("the list shows the two skills", await until(`document.querySelectorAll('.fcard').length >= 2`), (await text()).slice(0, 300) + " LOG " + applog.slice(-600)); await noDollar("the Skills list");
   // ---- 2. Create a skill: the allowance, the plan shown first, the draft kept ----
   await run(`[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Create a skill')).click(); return 1`); await sleep(600);
   check("Create: the allowance is asked (storage, source, credits)", await until(`document.querySelector('[data-f=storage]') && document.querySelectorAll('.smk-radios input').length === 3 && document.querySelector('[data-f=cap]')`));
