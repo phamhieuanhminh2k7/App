@@ -45,6 +45,7 @@ const pc = (w: number) => w / 0.5 < 1 ? "under 1%" : `${Math.round(w / 0.5)}%`;
 /** what a run of a crew costs: the span over past runs, and the last full one */
 function costLine(f: Flow) {
   const r = f.range, last = f.likely ? ` · last time ${money(f.likely)}` : "";
+  if (r && r[1] > r[0] * 1.15 && pc(r[0]) === pc(r[1])) return `A run costs ${pc(r[1])} of a 5-hour limit (${money(r[0])} to ${money(r[1])} of tokens)${last}`;
   if (r && r[1] > r[0] * 1.15) return `A run costs about ${pc(r[0]) === "under 1%" ? "under 1%" : pc(r[0])} to ${pc(r[1])} of a 5-hour limit (${money(r[0])} to ${money(r[1])} of tokens)${last}`;
   const w = r ? (r[0] + r[1]) / 2 : f.likely!; return `A run costs about ${pc(w)} of a 5-hour limit (${money(w)} of tokens)${r ? last : ", from the last run"}`;
 }

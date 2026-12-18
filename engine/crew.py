@@ -39,8 +39,8 @@ def flows():
         if not d: continue
         d["id"] = os.path.basename(f)[:-5]
         for s in d["steps"]: s["code_name"], s["code"] = s.get("code"), bool(s.get("code")); [s.setdefault(k, v) for k, v in {"agent": None, "needs": [], "each": None, "back_to": None, "rounds": 0, "gives": [], "about": "", "task": ""}.items()]; s["off"] = s["id"] in off.get(d["id"], [])
-        out.append(d); d["likely"] = guess(d); L = [x for x in own().get("costs", {}).get(d["id"], []) if x]; d["range"] = [min(L), max(L)] if L else None
-    return out
+        d["order"] = {"build_video": 0, "write_script": 1, "apply_notes": 2}.get(d["id"], 9); out.append(d); d["likely"] = guess(d); L = [x for x in own().get("costs", {}).get(d["id"], []) if x]; d["range"] = [min(L), max(L)] if L else None
+    return sorted(out, key=lambda d: d["order"])
 def guess(flow):
     """what a run of this flow is likely to cost, from what its agents cost last time -> dollars, or None before the first run"""
     last = own().get("last", {}); L = [last.get(s["agent"], {}).get("worth") for s in flow["steps"] if s["agent"] and not s["off"]]
@@ -536,7 +536,9 @@ class Setup:
         if plan: r.data["plan"] = {f"line_{int(m[1]):02d}": m[2].strip() for m in re.finditer(r"^\|\s*(\d+)[^|]*\|\s*(.+?)\s*\|\s*$", plan, re.M)}; m = re.search(r"^Never shown:\s*(.+)$", plan, re.M); r.data["never"] = m[1] if m else ""
         title = g.get("title") or (re.search(r"^Title card.*?\"(.+?)\"", plan, re.M) or [0, r.plan()["title"]])[1]
         have = {t["id"]: t["items"] for t in r.app.show.dr.p["tracks"]}
-        if any(not i["id"].startswith("todo_") for i in have["picture"]) and not g.get("resume"): raise RuntimeError("this video has pictures already; start a new one for the crew")
+        built = any(not i["id"].startswith("todo_") for i in have["picture"]); left = any(i["id"].startswith("todo_") for i in have["picture"])
+        if built and left: g["resume"] = True                                # a build that was stopped: it goes on with the parts that are still missing
+        elif built and not g.get("resume"): raise RuntimeError("this video is built already. For changes use the flow apply_notes, or start a new video for a new build")
         names = [(f"line_{n:02d}", h or "part") for n, h, _ in blocks]
         if not have["voice"]: self.lay(blocks, takes, field, rec, state, title, g.get("music") or pick("audio/*146*.wav", "audio/*.wav", "audio/*.mp3"), pick)
         return self.divide(names, plan)
@@ -583,5 +585,5 @@ class Setup:
         if cur: groups[-1].extend(cur) if groups and say[cur[-1][0]]["b"] - say[cur[0][0]]["a"] < 9 else groups.append(cur)
         r.parts = [{"n": n, "title": " and ".join(list(dict.fromkeys(h for _, h in G))[:2]), "lines": [i for i, _ in G], "todo": f"todo_{n}"} for n, G in enumerate(groups, 1)]
         there = {i["id"] for i in r.shots()}
-        if len(r.parts) > 1 and "todo_2" not in there: self.edit([self.empty(p["n"], "The crew builds this part", f"{p['lines'][0]}.start") for p in r.parts[1:]])
+        if len(r.parts) > 1 and "todo_2" not in there and not r.given.get("resume"): self.edit([self.empty(p["n"], "The crew builds this part", f"{p['lines'][0]}.start") for p in r.parts[1:]])
         r.fresh(); return f"{len(say)} lines, {r.plan()['total']:.0f} s, {len(r.parts)} parts: " + ", ".join(p["title"] for p in r.parts) + ("" if plan else ". No plan yet: the director makes one"), []

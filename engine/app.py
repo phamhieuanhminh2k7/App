@@ -248,7 +248,7 @@ class App:
         self.chat.say("crew", r.title, run=r.id); threading.Thread(target=self.crew_run, args=(r,), daemon=True).start(); return r
     def crew_run(self, r):
         r.tell(True); r.go(); said = {"done": "is done", "stopped": "was stopped", "failed": "did not get through"}[r.state]; words = r.report or next((j["report"] for j in r.jobs if j["report"]), ""); self.news.append(f"the crew ({r.title}) {said}: {words}"[:1500])
-        if self.chat and self.show and r.video == self.name(): self.chat.say("note", f"The crew {said}" + (f", after {round((r.ended - r.started) / 60) or 1} min" if r.ended else "") + (f": {words.splitlines()[0][:300]}" if words and r.state != "done" else "."))
+        if self.chat and self.show and r.video == self.name(): self.chat.say("note", f"The crew {said}" + (f", after {round(r.ended - r.started)} s" if r.ended and r.ended - r.started < 90 else f", after {round((r.ended - r.started) / 60)} min" if r.ended else "") + (f": {words.splitlines()[0][:300]}" if words else "."))
     def crew_state(self):
         old = []
         for f in sorted(glob.glob(os.path.join(APP, "projects", "*", "crew", "*.json")), reverse=True)[:30]:
@@ -301,7 +301,11 @@ class App:
                 if not f: raise check.Refused(f"there is no flow '{a['show']}'. There are: {', '.join(x['id'] for x in crew.flows())}")
                 return text(crew.drawn(f) + "\n" + json.dumps({k: v for k, v in f.items() if k in ("name", "about", "steps")}, ensure_ascii=False)[:6000])
             if name == "crew":
-                if a.get("agent") or a.get("flow"): r = self.crew_start(a); return text(f"The crew works on \"{r.title}\". The owner sees it live and is told when it is done. End your turn now; do not wait or look.")
+                if a.get("agent") or a.get("flow"):
+                    r = self.crew_start(a); t0 = time.time()
+                    while a.get("agent") and r.running() and time.time() - t0 < 100: time.sleep(1)      # one agent is quick: its answer comes back at once
+                    if not r.running(): return text(f"The crew's {r.title} {'is done' if r.state == 'done' else 'did not get through'} after {round(time.time() - t0)} s, for ${r.out()['worth']:.2f} of tokens (about {max(1, round(r.out()['worth'] * 2))}% of a 5-hour limit or less). The owner sees the same in the card. It said:\n{r.report or next((j['report'] for j in r.jobs if j['report']), 'nothing')}"[:6000])
+                    return text(f"The crew works on \"{r.title}\". The owner sees it live in the card below, and a line in the chat says when it is done; you will read the result with their next message. Tell them that in one sentence, without promising to report it yourself, and end your turn; do not wait or look.")
                 r = self.crew; return text("Agents: " + "; ".join(f"{x['id']} ({x['model']}): {x['about']}" for x in crew.agents()) + "\nFlows: " + "; ".join(f"{f['id']}: {f['about']}" for f in crew.flows()) + (f"\nLast run \"{r.title}\": {r.state}, {sum(j['state'] == 'done' for j in r.jobs)} of {len(r.jobs)} jobs done. {r.report}" if r else ""))
             raise check.Refused(f"there is no tool '{name}'")
         except (check.Refused, ValueError, KeyError, TypeError) as e: return text(f"Refused: {e}", True)
