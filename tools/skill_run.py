@@ -198,7 +198,7 @@ def jobs_of(st, s):
     for o in out.values():
         o["seconds"] = round(o.pop("b") - o.pop("a")) if o.get("a") and o.get("b") else (o.pop("a", None), o.pop("b", None), None)[2]; o["credits"] = C.credits(o["dollars"]); o["did"] = o["did"][-8:]
     return list(out.values())
-def go_workflow(name, files, title, resume=None, start=None, only=None, variant=None, rid=None, given=None):
+def go_workflow(name, files, title, resume=None, start=None, only=None, variant=None, rid=None, given=None, text=""):
     """the workflow from the first unfinished element: crew stages, the voice service, stops for the owner. `only`: one stage (try-outs),
     `variant`: (job, model) of a try-out. -> run.json"""
     name = S._slug(name); d = S.show(name); w = S.wf(d)
@@ -208,7 +208,7 @@ def go_workflow(name, files, title, resume=None, start=None, only=None, variant=
     old = safe.read_json(F.home(name, out, "run.json")) if resume else None
     if resume and not old: lock.free(); raise SystemExit(f"there is no run {rid} of {name} to go on with")
     res = old or {"id": rid, "skill": name, "file": S._file_of(name), "version": d.get("version"), "title": title, "workflow": True, "state": "working", "steps": {}, "worth": 0.0, "cost": {},
-                  "given": given or S.wf_given(d, files), **({"tryout": {"job": variant[0], "model": variant[1]}} if variant else {})}
+                  "given": given or {**S.wf_given(d, files), **({"idea": text[:4000]} if text.strip() else {})}, **({"tryout": {"job": variant[0], "model": variant[1]}} if variant else {})}
     res.update(state="working", pid=os.getpid(), note=""); res.pop("waiting", None); cost = res.setdefault("cost", {}); res.setdefault("estimate", S.wf_plan(name, d, old, start)["estimate"])
     def tell(**k):
         res.update(k); res["worth"] = round(sum(cost.values()), 4); res["worth_credits"] = C.credits(res["worth"]); res["seconds"] = round(time.time() - t0) + int((old or {}).get("seconds_before") or 0); F.write(name, f"{out}/run.json", res); print(json.dumps({k: v for k, v in res.items() if k != "live"}, ensure_ascii=False), flush=True)
@@ -282,6 +282,7 @@ def go_tryout(name, key, models, base, judge=True):
     name = S._slug(name); b = safe.read_json(F.home(name, "runs", S._ex(base), "run.json")); st = key.split("/")[0]
     base_score = {"issues": sum(j.get("issues", 0) for j in b["steps"][st]["jobs"]), "failed": sum(1 for j in b["steps"][st]["jobs"] if j.get("state") == "failed")}
     bj = next((j for j in b["steps"][st]["jobs"] if j["key"] == key), {})
+    d = S.show(name); j0 = S.wf(d)["jobs"].setdefault(key, {}); j0["trying"] = sorted(set(j0.get("trying") or []) | set(models)); S._wf_put(name, d, None)      # the crew gets the try-out's agents from the file
     for m in models:
         tid = f"t{time.strftime('%m%d_%H%M%S')}_{m}"; rid = f"try_{time.strftime('%m%d_%H%M%S')}"
         t = {"id": tid, "model": m, "base": b["id"], "run": rid, "base_model": bj.get("model"), "when": F.now(), "verdict": "working"}; S.tryout_result(name, key, t)
@@ -308,7 +309,7 @@ if __name__ == "__main__":
         go_tryout(g.name, g.tryout, [m for m in g.models.split(",") if m], g.base, not g.no_judge); sys.exit(0)
     if not g.go: print(json.dumps(S.run(g.name, {"files": g.file, "text": g.text, "title": g.title}), ensure_ascii=False)); sys.exit(0)
     if S.wf(S.show(g.name)):
-        go_workflow(g.name, g.file, g.title or S.show(g.name).get("title", g.name), g.resume); sys.exit(0)
+        go_workflow(g.name, g.file, g.title or S.show(g.name).get("title", g.name), g.resume, text=g.text); sys.exit(0)
     if g.resume:
         o = safe.read_json(F.home(S._slug(g.name), "runs", S._ex(g.resume), "input.json")) or {}
         g.text = g.text or o.get("text", ""); g.file = g.file or [f for f in o.get("files") or [] if f not in S.material_files(S.show(g.name))]

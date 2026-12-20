@@ -425,6 +425,7 @@ function canvasPanel(b: canvas.Box, g: canvas.Graph, again: () => void): HTMLEle
   }
   const sctx = { post, note, again: () => { void news(); again(); }, ask: (t: string) => hooks.ask(t) }, f = detail && detail.name === g.name ? detail : null, P = b.panel;
   const set = async (k: string, v: any) => { if (await post("skill", { do: "canvas_set", name: g.name, [k]: v })) again(); };
+  if (P === "wfjob") { box.append(wfPanel(b, g, again)); return box; }
   if (b.state === "add" && P === "voice") { box.append(make("p", "fhint", "This skill has no voice yet. Claude adds one: who speaks, with which voice, and what each says."), btn("Ask Claude to add a voice", "main", () => hooks.ask(`Add a voice to the skill ${g.title}: who speaks and what. Tell me what it costs first.`))); return box; }
   if (g.draft) {
     const body = g.body ?? {};
@@ -453,6 +454,63 @@ function canvasPanel(b: canvas.Box, g: canvas.Graph, again: () => void): HTMLEle
   if (P === "learn_from") box.append(btn("Learn from more finished videos...", "", async () => { const a = await post("skill", { do: "pick_videos" }); const got: string[] = a?.files ?? []; if (!got.length) return; const r = await post("format", { do: "learn", name: g.name, videos: got }); if (r?.estimate) { note(r.estimate.words); await news(); } }));
   if (P === "services") box.append(make("p", "fhint", "The Claude models are plugged in once for the whole app, through your Claude Code. Below: which model does which job of this skill."));
   box.append(tab); return box;
+}
+// ---------- a box of the skill's own workflow: what the job is, its model (a change is a draft until a whole video proves it), try-outs, its runs; a stop: the owner's answer ----------
+const MODEL_NAME: Record<string, string> = { haiku: "Haiku", sonnet: "Sonnet", opus: "Opus", fable: "Fable" };
+const STOP_CHOICES: Record<string, string[]> = { approve: ["approved", "stop"], record: ["done", "stop"], look: ["accept", "notes"], other: ["done", "stop"] };
+const PROOF_WORDS: Record<string, string> = { "whole video": "Proven on a whole video.", "tested alone": "Tested alone only: not proven on a whole video yet." };
+function wfPanel(b: canvas.Box, g: canvas.Graph, again: () => void): HTMLElement {
+  const box = make("div", "ftab");
+  if (!b.job) { box.append(make("p", "fhint", "Every box in \"Making one video\" is one step of this skill's own workflow: an agent (its model on the box), a step done by code, a service, or a stop where you are asked. The crew of the app runs it. A skill file made on another PC is shown, but it runs only after it is adopted again here.")); return box; }
+  box.append(make("p", "fhint", "Reading..."));
+  void (async () => {
+    const j = await post("skill", { do: "wf_job", name: g.name, job: b.job }); box.replaceChildren(); if (!j) return;
+    if (j.about) box.append(make("p", "", j.about));
+    if (j.kind === "stop") {
+      box.append(make("p", "", j.stop?.asks ?? ""));
+      if (b.state === "waiting" && b.queue) {
+        const row = make("div", "row");
+        for (const c of STOP_CHOICES[b.stop_kind ?? "other"] ?? ["done", "stop"]) row.append(btn(c[0].toUpperCase() + c.slice(1), c === "stop" || c === "notes" ? "" : "main", async () => {
+          if (!await post("format", { do: "answer", name: g.name, id: b.queue, choice: c })) return;
+          note(c === "stop" ? "The video stops here." : c === "notes" ? "Noted. Tell Claude in the chat what to change." : "Answered."); if (c !== "stop" && c !== "notes" && b.run) await goOn(g.name, b.run); again();
+        }));
+        box.append(row);
+      } else box.append(make("p", "fhint", "When a video reaches this stop, it waits for you here and in your waiting list. Nothing goes on before you answer."));
+      return;
+    }
+    if (j.kind === "agent") {
+      const st = make("div", "fsec"); st.append(make("h3", "", "Model"));
+      const sel = document.createElement("select"); sel.setAttribute("aria-label", "Model of this job");
+      for (const m of j.models) { const o = document.createElement("option"); o.value = m; o.textContent = MODEL_NAME[m] ?? m; sel.append(o); }
+      sel.value = j.draft?.model ?? j.model;
+      sel.onchange = async () => { if (await post("skill", { do: "wf_model", name: g.name, job: b.job, model: sel.value })) { note(sel.value === j.model ? "Back to the proven model." : `${MODEL_NAME[sel.value]} is a draft: the job runs with ${MODEL_NAME[j.model]} until a whole video proves it. Try it below.`); again(); } };
+      st.append(sel, make("p", "fhint", j.draft ? `Runs with ${MODEL_NAME[j.model]} now. ${MODEL_NAME[j.draft.model]} is a draft until a whole video proves it.` : `Runs with ${MODEL_NAME[j.model]}. ${PROOF_WORDS[j.proven] ?? "Not tested yet."}`));
+      box.append(st);
+      const tr = make("div", "fsec"); tr.append(make("h3", "", "Try it with other models"));
+      for (const t of j.tryouts ?? []) tr.append(make("p", "fhint", t.words));
+      if (!j.base) tr.append(make("p", "fhint", "A try-out does this job again on the inputs of a video where its stage was done. Make one video first."));
+      else {
+        const picks: string[] = [], row = make("div", "row");
+        for (const m of j.models.filter((x: string) => x !== j.model)) { const l = document.createElement("label"), c = document.createElement("input"); c.type = "checkbox"; c.checked = m === j.draft?.model; if (c.checked) picks.push(m); c.onchange = () => { const i = picks.indexOf(m); if (c.checked && i < 0) picks.push(m); if (!c.checked && i >= 0) picks.splice(i, 1); }; l.append(c, make("span", "", MODEL_NAME[m] ?? m)); row.append(l); }
+        tr.append(row, make("small", "fhint", "The same inputs, once per model; the checks score it. When the stage makes a whole video, the two videos are compared blind by two judges; only that proves a model."), btn("Try it...", "", async () => {
+          if (!picks.length) { note("Tick one model or more."); return; }
+          const pl = await post("skill", { do: "wf_tryout_plan", name: g.name, job: b.job, models: picks, base: j.base }); if (!pl) return;
+          if (!await question("Try this job with other models?", `${(pl.steps ?? []).map((x: any) => `- ${x.title}`).join("\n")}\n\n${pl.words ?? ""}\n\nNothing is paid before you press Try.`, "Try")) return;
+          if (await post("skill", { do: "wf_tryout_go", name: g.name, job: b.job, models: picks, base: j.base })) { note("The try-out runs. Its result lands on this box."); again(); }
+        }));
+      }
+      box.append(tr);
+    }
+    if ((j.runs ?? []).length) { const r = make("div", "fsec"), L = make("div", "skc-runs"); r.append(make("h3", "", "Its last runs")); for (const x of j.runs.slice().reverse()) L.append(make("span", "", `${x.when ?? ""}: ${MODEL_NAME[x.model] ?? x.model ?? "code"}, ${usd(x.dollars ?? 0)}, ${x.seconds ?? "?"} s${x.tryout ? " (try-out)" : ""}${x.state && x.state !== "done" ? `, ${x.state}` : ""}`)); r.append(L); box.append(r); }
+    if (j.instructions || j.task) { const d = document.createElement("details"), sm = document.createElement("summary"); sm.textContent = "Its instructions, word for word"; d.append(sm, ...(j.task ? [make("p", "", `Its job: ${j.task}`)] : []), ...(j.instructions ? [make("pre", "skc-instr", j.instructions)] : [])); box.append(d); }
+    if (j.from) box.append(make("small", "fhint", `From ${j.from}.`));
+  })();
+  return box;
+}
+async function goOn(name: string, rid: string) {
+  const a = await post("skill", { do: "run_on_plan", name, run: rid }); if (!a) return;
+  if (!await question("Go on with this video?", `What was finished is kept. Going on costs ${a.left > 0 ? `up to about ${usd(a.left)} more` : "what the next part costs"}; it stops again at the next place where you are asked.`, "Go on")) return;
+  if (await post("skill", { do: "run_on", name, run: rid })) note("Going on with the video.");
 }
 function makePanel(g: canvas.Graph) {
   const box = make("div", "ftab"); box.append(make("p", "fhint", "Given in the form of every video: you choose these when you make one."));

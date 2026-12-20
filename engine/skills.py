@@ -513,6 +513,13 @@ def trial_wants(name, d=None):
 def path(name, d=None):
     """-> {stage, counts, next: {words, function}}"""
     d = d or show(name); ex = len(d.get("examples") or []); st = d.get("state", "ready"); passed, made = trial_of(name, d)
+    if wf(d):                                                                # a workflow of agents: it is built when adopted; videos made with it are its trial
+        w = wf(d); made_ = len([r for r in runs(name) if not r.get("tryout")]) if _has(name) else 0; proven_ = sum(1 for k, j in (w.get("jobs") or {}).items() if j.get("proven") == "whole video")
+        counts = {"examples": [ex, 0], "trial": [passed, TRIAL], "style": bool((d.get("style") or {}).get("findings")), "videos_made": made_, "jobs_proven": proven_}
+        if not w.get("trusted"): return {"stage": "build", "counts": counts, "next": {"words": "This workflow was not written on this PC: adopt it again here before it runs.", "function": "skills.adopt_workflow(name)"}}
+        if not made_: return {"stage": "trial", "counts": counts, "next": {"words": "Make the first video with it: it stops at every place where you are asked, and each box shows what its job cost.", "function": "skills.run(name, input, go=True)"}}
+        if passed < TRIAL: return {"stage": "trial", "counts": counts, "next": {"words": f"Make videos with it and accept the good ones ({passed} of {TRIAL}). Try a cheaper model on a job from its box.", "function": "skills.run(name, input, go=True); skills.tryout(name, job, models, run)"}}
+        return {"stage": "automated", "counts": counts, "next": {"words": "Make videos. Try cheaper models job by job; a model counts only after a whole video holds.", "function": "skills.run(name, input, go=True)"}}
     if st in ("rules", "learning") and not d.get("adopted"): ex = max(ex, kept_examples(name))      # a first video kept with "Keep as an example" counts before the build takes it into the file
     proven = any(j.get("proven") == "whole video" for j in d.get("jobs") or [] if j.get("who") not in ("code", "find"))
     counts = {"examples": [ex, 2], "trial": [passed, TRIAL], "style": bool((d.get("style") or {}).get("findings")), "videos_made": len((d.get("measured") or {}).get("runs") or [])}
@@ -542,7 +549,7 @@ def inputs(d):
         t = "files" if n.get("many") else KINDS_IN.get(n.get("kind"), "file")
         out.append({"id": n["id"], "type": t, "kind": n.get("kind"), "what": n.get("what", ""), "required": n.get("required", True), **({"pattern": n["pattern"]} if n.get("pattern") else {})})
     if not any(x["type"] == "text" for x in out): out.append({"id": "text", "type": "text", "what": "what happens in it, or the idea or script", "required": not wf(d)})
-    if any(x["type"] == "recording" for x in out): out.append({"id": "stretch", "type": "seconds", "what": "which stretch of the recording (from, to); empty = all of it", "required": False})
+    if any(x["type"] == "recording" for x in out) and not wf(d): out.append({"id": "stretch", "type": "seconds", "what": "which stretch of the recording (from, to); empty = all of it", "required": False})
     return out
 def give(name, id, path):
     """the owner gives one thing of the material list -> the item"""
@@ -1571,7 +1578,7 @@ def wf_run(name, d, input, go=False, resume=None):  # noqa: A002
     cmd = [sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(TOOLS, "skill_run.py"), name, "--title", input.get("title") or d.get("title", name)]
     for f in input.get("files") or []: cmd += ["--file", f]
     import credits as C
-    plan = wf_plan(name, d, rec); plan["given"] = (rec or {}).get("given") or wf_given(d, input.get("files") or [])
+    plan = wf_plan(name, d, rec); plan["given"] = (rec or {}).get("given") or {**wf_given(d, input.get("files") or []), **({"idea": str(input["text"])[:4000]} if str(input.get("text") or "").strip() else {})}
     miss = [nd["what"] for nd in d.get("needs") or [] if nd.get("required", True) and nd.get("given_as") in WF_GIVEN and nd["given_as"] not in plan["given"]]
     if miss: plan["missing"] = miss; plan["note"] = "Not given yet: " + "; ".join(miss)
     if not (wf(d) or {}).get("trusted"): plan["note"] = "This workflow was not written by this app (another PC, or changed by hand): adopt it again here before it runs."
@@ -1607,7 +1614,6 @@ def tryout(name, key, models, base, go=False, judge=True):
     if not go: return p
     b = busy()
     if b: return {"busy": b, **p}
-    d = show(name); j = wf(d)["jobs"].setdefault(key, {}); j["trying"] = sorted(set((j.get("trying") or [])) | set(models)); _wf_put(name, d, None)
     cmd = p["command"] + ([] if judge else ["--no-judge"]); os.makedirs(formats.home(_slug(name), "runs"), exist_ok=True)
     pr = subprocess.Popen(cmd, cwd=APP, stdout=_open(formats.home(_slug(name), "runs", "last_tryout_log.txt"), "w", encoding="utf-8"), stderr=subprocess.STDOUT, env={**os.environ, "PYTHONIOENCODING": "utf-8"}, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     return {"job": f"{name}-tryout", "pid": pr.pid, **p}

@@ -4,12 +4,15 @@
 import { make } from "./menu.js";
 
 type Post = (what: string, body: object) => Promise<any | null>;
-export type Box = { id: string; lane: string; kind: "plug" | "step" | "result" | "out" | "each_other_job"; group: string; label: string; line: string; state: string; panel: string; compulsory: string; missing: string[]; drop: boolean; can_without: boolean; faint?: boolean; changed?: string; fallback?: string; jobs?: { label: string; who: string }[]; count?: number };
-export type Graph = { name: string; title: string; about: string; draft: boolean; built: boolean; lanes: { id: string; title: string; note: string }[]; states: Record<string, string>; boxes: Box[]; lines: [string, string][]; words: string; missing: { id: string; label: string }[]; build: { ok: boolean; missing: { id: string; label: string }[] }; run: { ok: boolean; missing: { id: string; label: string }[] }; follow: { ok: boolean }; creating: string | null; body: any; allowance: any; version?: number; last_change?: string };
+export type Box = { id: string; lane: string; kind: "plug" | "step" | "result" | "out" | "each_other_job" | "stop"; group: string; label: string; line: string; state: string; panel: string; compulsory: string; missing: string[]; drop: boolean; can_without: boolean; faint?: boolean; changed?: string; fallback?: string; jobs?: { label: string; who: string }[]; count?: number;
+  /** a box of the skill's own workflow: its job, the model it runs with now, a draft model, the newest try-out, a stop's question */
+  job?: string | null; model?: string | null; draft?: string | null; who?: string; tryout?: string; asks?: string; stop_kind?: string; queue?: string; run?: string };
+export type Graph = { name: string; title: string; about: string; draft: boolean; built: boolean; lanes: { id: string; title: string; note: string; wide?: boolean }[]; states: Record<string, string>; boxes: Box[]; lines: [string, string][]; words: string; missing: { id: string; label: string }[]; build: { ok: boolean; missing: { id: string; label: string }[] }; run: { ok: boolean; missing: { id: string; label: string }[] }; follow: { ok: boolean }; creating: string | null; body: any; allowance: any; version?: number; last_change?: string };
 export type Ctx = { post: Post; note: (t: string) => void; name: string; back: () => void; panel: (b: Box, g: Graph, again: () => void) => HTMLElement; top: (g: Graph, again: () => void, open: (id: string) => void) => HTMLElement[]; renamed: (n: string) => void; list: () => void };
 
 const W = 220, H = 78, GX = 70, GY = 14, LANE_GAP = 46, PAD = 26;
-const STATE_WORDS: Record<string, string> = { plugged: "Plugged in", ready: "Ready", needs: "Needs something", unbuilt: "Not built yet", working: "Working", failed: "Failed", limit: "Waiting for a limit", optional: "Optional", without: "Runs without it", add: "Add" };
+const STATE_WORDS: Record<string, string> = { plugged: "Plugged in", ready: "Ready", needs: "Needs something", unbuilt: "Not built yet", working: "Working", failed: "Failed", limit: "Waiting for a limit", optional: "Optional", without: "Runs without it", add: "Add", waiting: "Waiting for you" };
+const MODEL_WORDS: Record<string, string> = { haiku: "Haiku", sonnet: "Sonnet", opus: "Opus", fable: "Fable" };
 let view = { x: 0, y: 0, z: 1, fitted: "" }, opened: string | null = null, timer = 0;
 
 export async function load(name: string): Promise<Graph | null> {
@@ -65,7 +68,7 @@ function layout(g: Graph, room: number) {
   // A lane longer than the room wraps onto more rows (its plugs stay in the first column): the page scrolls down, nothing shrinks
   const D = depths(g), P = new Map<string, { x: number; y: number; h: number }>(), lanes: { id: string; title: string; note: string; x: number; y: number; w: number; h: number }[] = [];
   const used = g.lanes.filter(ln => g.boxes.some(b => b.lane === ln.id)), plugsOnly = (id: string) => g.boxes.filter(b => b.lane === id).every(b => b.kind === "plug");
-  const hOf = (b: Box) => H + (b.jobs?.length ? 10 + Math.min(6, b.jobs.length) * 17 : 0);
+  const hOf = (b: Box) => H + (b.jobs?.length ? 10 + Math.min(6, b.jobs.length) * 17 : 0) + (b.tryout ? 17 : 0);
   const place = (ln: { id: string; title: string; note: string }, x0: number, y0: number, shift: number, w0: number) => {
     const L = g.boxes.filter(b => b.lane === ln.id), cols = new Map<number, Box[]>(); for (const b of L) { const d = Math.max(0, (D.get(b.id) ?? 0) - shift); cols.set(d, [...(cols.get(d) ?? []), b]); }
     const hasPlugs = (cols.get(0) ?? []).some(b => b.kind === "plug"), first = hasPlugs ? 1 : 0, per = Math.max(1, Math.floor((w0 - 28 - first * (W + GX) + GX) / (W + GX)));
@@ -106,7 +109,10 @@ function space(g: Graph, open: (id: string) => void, again: () => void, c: Ctx) 
     const p = P.get(b.id); if (!p) continue; const e = make("button", `skc-box k-${b.kind} st-${b.state}${b.faint ? " faint" : ""}${opened === b.id ? " on" : ""}${b.compulsory === "optional" ? " opt" : ""}`) as HTMLButtonElement;
     e.type = "button"; e.dataset.id = b.id; e.style.left = `${p.x}px`; e.style.top = `${p.y}px`; e.style.width = `${W}px`; e.style.height = `${p.h}px`;
     const top = make("span", "skc-top"); top.append(make("i", "skc-dot"), make("b", "", b.label)); if (b.changed) { const m = make("span", "skc-new", "new"); m.title = b.changed; top.append(m); }
-    e.append(top, make("span", "skc-line", b.line || STATE_WORDS[b.state] || ""));
+    if (b.model) { const m = make("span", `skc-model${b.draft ? " draft" : ""}`, (MODEL_WORDS[b.model] ?? b.model) + (b.draft ? ` / draft ${MODEL_WORDS[b.draft] ?? b.draft}` : "")); m.title = b.draft ? `Runs with ${MODEL_WORDS[b.model]}; ${MODEL_WORDS[b.draft] ?? b.draft} is a draft until a whole video proves it` : `Runs with ${MODEL_WORDS[b.model] ?? b.model}`; top.append(m); }
+    else if (b.kind === "stop") top.append(make("span", "skc-model you", "You"));
+    e.append(top, make("span", "skc-line", (b.model ? b.line.replace(/^[^;]*; /, "") : b.line) || STATE_WORDS[b.state] || ""));
+    if (b.tryout) e.append(make("span", "skc-try", b.tryout));
     const svc = tagsOf(g, b.id, byId, LINES);
     if (svc.length) { const u = make("span", "skc-uses"); for (const s of svc.slice(0, 5)) { const t = make("span", `st-${s.state}`, short(s)); t.dataset.src = s.id; t.title = `Uses ${s.label}: ${s.line}`; u.append(t); } if (svc.length > 5) u.append(make("span", "", `+${svc.length - 5}`)); e.append(u); }
     e.onmouseenter = () => lightUp(inner, b.id, true); e.onmouseleave = () => lightUp(inner, b.id, false);
@@ -127,7 +133,7 @@ function space(g: Graph, open: (id: string) => void, again: () => void, c: Ctx) 
   const tools = make("div", "skc-tools"), zl = make("span", "skc-z"), b = (t: string, l: string, f: () => void) => { const x = make("button", "quiet", t) as HTMLButtonElement; x.type = "button"; x.setAttribute("aria-label", l); x.title = l; x.onclick = f; return x; };
   const fit = (all = false) => { const r = area.getBoundingClientRect(); if (!r.width) return; view.z = Math.min(1, Math.max(all ? 0.3 : 0.62, all ? Math.min(r.width / wide, r.height / high) : r.width / wide)); view.x = Math.max(0, (r.width - wide * view.z) / 2); view.y = 0; apply(); };
   tools.append(b("−", "Zoom out", () => { view.z = Math.max(0.3, view.z / 1.2); apply(); }), zl, b("+", "Zoom in", () => { view.z = Math.min(1.6, view.z * 1.2); apply(); }), b("Fit", "Show all of it", () => fit(true)));
-  const legend = make("div", "skc-legend"); for (const s of ["plugged", "needs", "unbuilt", "working", "failed", "optional", "without"]) legend.append(make("span", `st-${s}`, g.states[s] ?? STATE_WORDS[s]));
+  const legend = make("div", "skc-legend"); for (const s of ["plugged", "needs", "unbuilt", "working", "failed", "optional", "without", ...(g.boxes.some(x => x.state === "waiting") ? ["waiting"] : [])]) legend.append(make("span", `st-${s}`, g.states[s] ?? STATE_WORDS[s]));
   wrap.append(tools, legend);
   // the side panel of the box that is open
   const ob = opened ? g.boxes.find(x => x.id === opened) : null;
