@@ -14,7 +14,7 @@ export type Item = {
   view?: number[][]; camera_part?: [number, number]; place?: Place; width?: number; height?: number; drift?: [number, number]; opacity?: number; rotation?: number; enter?: InOut; exit?: InOut;
   corners?: number; edge?: Color; edge_width?: number; shadow?: boolean; color?: Color; background?: any;
   box?: number[]; k?: number; at?: [number, number]; cover?: { area: number[]; color: Color }[]; around?: number[]; on?: string;
-  pic?: Pic; steps?: [number, Pic | null][]; ramp?: number[][]; size?: number; words?: string; pics?: string[]; ax?: number; ay?: number; tall?: number; lasts?: number;
+  pic?: Pic; piece_pic?: string; steps?: [number, Pic | null][]; ramp?: number[][]; size?: number; words?: string; pics?: string[]; ax?: number; ay?: number; tall?: number; lasts?: number;
   blur?: { resource: string; center: [number, number]; strength: number; of?: string; second?: number }; glows?: { at: number; over: number; file: string }[];
 };
 export type Track = { id: string; kind: string; zone: [number, number, number, number]; zone_name: string; items: Item[] };
@@ -267,7 +267,7 @@ function card(c: Ctx, i: Item, x: number, y: number, w: number, h: number, r: nu
 }
 function cutout(c: Ctx, i: Item, t: number) {
   const b = i.box!, k = i.k! * sizeNow(i, t), w = Math.trunc((b[2] - b[0]) * k), h = Math.trunc((b[3] - b[1]) * k); if (w < 2 || h < 2) return;
-  const [x, y] = where(i, t), im = frame(i.resource!, second(i, t)), kx = w / (b[2] - b[0]), ky = h / (b[3] - b[1]), d = turnOf(i, t), X = Math.trunc(x - w / 2), Y = Math.trunc(y - h / 2);
+  const [x, y] = where(i, t), im = i.piece_pic ? pictures.get(i.piece_pic)! : frame(i.resource!, second(i, t)), kx = w / (b[2] - b[0]), ky = h / (b[3] - b[1]), d = turnOf(i, t), X = Math.trunc(x - w / 2), Y = Math.trunc(y - h / 2);
   const paint = (p: Ctx) => {
     p.drawImage(im, b[0], b[1], b[2] - b[0], b[3] - b[1], 0, 0, w, h);
     for (const v of i.cover ?? []) { p.fillStyle = css(v.color); p.fillRect((v.area[0] - b[0]) * kx, (v.area[1] - b[1]) * ky, (v.area[2] - v.area[0] + 1) * kx, (v.area[3] - v.area[1] + 1) * ky); }

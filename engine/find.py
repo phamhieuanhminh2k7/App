@@ -125,18 +125,34 @@ def match(words, blk):
     return best
 def lookup(words, cands, at_least=0.72):
     """the candidate that holds these words -> (candidate, score, words box) or (None, best score, None)"""
-    best = (None, 0.0, None)
+    best = (None, 0.0, None); typing = [c["box"] for c in cands if "send" in norm(c["text"])]     # the box one types in holds no sent message
     for c in cands:
+        if any(_inside(c["box"], b, 4) for b in typing): continue
         s, box, L = match(words, c)
         if s > best[1]: best = (c, s, box)
     return best if best[1] >= at_least else (None, best[1], None)
 
 # ---------- a found thing -> the box to cut (the layout rules the formats' flagship videos follow) ----------
+def chatlike(c):
+    """a chat message's strip: a long, low, light panel (not a vote card, a button or a whole window)"""
+    P = c["box"]; w, h = P[2] - P[0], P[3] - P[1]
+    return c.get("kind") == "panel" and 40 <= h <= 220 and w >= 3 * h and len(c.get("lines") or []) <= 4
+def chat_card(c, size, cands=()):
+    """the box of one chat message: from just before the speaker's avatar to just after the last letter (or the other way round
+    for one's own message), the strip's height with the avatar's hat above it; the empty rest of the strip is left out"""
+    W, H = size; P, T = c["box"], c["tight"]; h = P[3] - P[1]
+    if (T[0] + T[2]) / 2 > (P[0] + P[2]) / 2 and T[0] - P[0] > 2 * h:      # one's own message: the avatar at the right end of the strip
+        return [max(0, T[0] - int(0.16 * h)), max(0, P[1] - int(0.11 * h)), min(W, P[2] + 8), min(H, P[3] + 3)]
+    col = min([o["box"][0] for o in cands if o is not c and chatlike(o) and abs(o["box"][0] - P[0]) < 2 * h] + [P[0]])     # an avatar hides the strip's left end: the column's edge
+    x0 = min(T[0] - int(0.12 * h), max(col - 6, T[0] - int(1.6 * h)))
+    return [max(0, x0), max(0, P[1] - int(0.11 * h)), min(W, T[2] + int(0.16 * h), P[2] + 8), min(H, P[3] + 3)]
 def card(c, words_box=None, rule="strip", size=(1920, 1080), cands=()):
     """rule "words": only the matched words with a margin; "strip": the whole strip or block; "card": a chat card as the pov_meme
     flagship cut it (avatar + words, at least 520 px wide, from the avatar's side, the strip's height)"""
     W, H = size
     if rule == "words" and words_box: wb = words_box; m = int(0.45 * (wb[3] - wb[1])); return [max(0, wb[0] - m), max(0, wb[1] - m), min(W, wb[2] + m), min(H, wb[3] + m)]
+    if rule in ("card", "strip") and c["kind"] == "panel" and chatlike(c):
+        return chat_card(c, size, cands)                                    # a chat message: avatar, name and words, never the empty rest of the strip
     if rule == "card" and c["kind"] == "panel":
         P, Tt = c["box"], c["tight"]; right = (Tt[0] + Tt[2]) / 2 > (P[0] + P[2]) / 2 and Tt[0] - P[0] > 200; wdt = max(520, Tt[2] - Tt[0] + 40)
         col = min([o["box"][0] for o in cands if o["kind"] == "panel" and o["box"][2] - o["box"][0] > 0.8 * (P[2] - P[0])] + [P[0], Tt[0]])     # the chat column's left edge (avatars overhang the strip)

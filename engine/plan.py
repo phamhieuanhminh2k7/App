@@ -28,7 +28,9 @@ def make(dr, folder):
         o["effects"] = [{**{x: y for x, y in e.items() if x not in ("start", "end", "length")}, "s": s, "f": f} for e, s, f in dr._fx[i]]
         if k in ("clip", "cutout") or (k == "image" and dr.p["resources"][it["resource"]]["type"] == "animation"): o["src"] = list(dr.proj.from_to(i))
         if k == "cutout":
-            wide, _, box = dr.piece_size(i, a); o["box"] = box; st = dr.stacked(i); o["k"] = st[2] if st else it.get("width", dr.zone_of(i)[0] * 0.95) / wide
+            wide, _, box = dr.piece_size(i, a); o["box"] = box; st = dr.stacked(i); o["k"] = dr.base_scale(i, a)
+            if it.get("piece"):                 # a ready-made piece is its own picture (wrapped words, count badges): the page shows that picture
+                im, _ = dr.piece(i, a); o["piece_pic"] = once(("piece", i, json.dumps(dr.resolved(i)), im.size), lambda: [[keep(im.convert("RGB"))]])[0][0]; o["box"] = [0, 0, im.width, im.height]
             if st: o["at"] = list(st[:2])
             if "cover" in it:
                 fr = dr.media.frame(it["resource"], dr.second(i, a))
