@@ -9,6 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); 
 import crew, skills, diary
 from crew import Run, Gives, game
 
+STAND_IN = os.environ.get("SKILL_STAND_IN")                                    # free checks only: a JSON file {agent id: answer}; no model is called
 RUNS = os.environ.get("SKILL_RUNS") or os.path.join(APP, "cache", "skill runs")
 DATA = "workflow data.json"                                                   # in <folder>/records: what the steps left, for a box run alone later
 KEEP = ("script", "script_file", "example", "head", "side", "slots", "slots_text", "laid", "said", "paused", "log", "cut_list", "fit", "double", "allocator_notes", "unread", "measured", "stickers")
@@ -94,6 +95,9 @@ class SkillRun(Run):
         if self.show: self.show.now()
     def ask(self, job, text, pics=()):
         a = self.agent_def(job["agent"]); w = self.workers.get(job["id"])
+        if STAND_IN:
+            f = os.path.join(self.dir, self.id + " asked", job["id"] + f" {job['round']}.txt"); os.makedirs(os.path.dirname(f), exist_ok=True); open(f, "w", encoding="utf-8").write(text)
+            return str(json.load(open(STAND_IN, encoding="utf-8")).get(job["agent"]) or f"(stand-in {job['agent']})")
         with self.guard:
             if self.state != "run": raise RuntimeError("stopped")
             if not w: w = self.workers[job["id"]] = crew.Worker(f"Crew {self.id}: {job['title']}", a, (self.app.address, self.app.key), self.program(), self.heard(job))

@@ -521,3 +521,21 @@ only from real files (given or fetched). Cutting, fading, volume, speed, ducking
 Every price on a page is in credits (1,000 = $1 for now; `preview/credits.ts` on the page, `formats_ui.dwords` on the server, and every text sent to a window passes `nomoney_deep`). "Create a skill" asks the allowance (storage, source, credits a video) before the plan; a skill's page has the tabs Resources, Voice and Log; the waiting list knows "listen" and "over the allowance" (Allow this once, Change the allowance); Settings says what a credit is and keeps only the path of the voice key.
 Free smoke test of the pages (no model, nothing paid, about a minute): run `node tools/test_pages.mjs [port]` from `D:\Claude\App`.
 It starts a test copy on its own port with its own state and skills folder (under `cache\test_pages\`), drives the pages in headless Chrome, checks for dollar signs and console errors, and removes what it started.
+
+## 19. The simple app: a skill is one workflow (2026-12-20, evening)
+The owner: the app was confusing and the work was split into small cheap subagents; each step he named is ONE agent, all on Opus 5.5 to
+start, each with its own skill text that he builds with that agent one-to-one; branches like git; nothing but what makes a video.
+- **The file** (`skills/<Name>.skill`, `engine/skills.py`, `skills/README.md`): agents (model, effort, skill text, place on the grid), links,
+  branches (only what differs from main; "up to main" writes it in with one history line), history; signed by this PC.
+- **A run** (`engine/workflow.py`): one agent per box, in the order of the links, through the crew engine. Code steps are the agents' tools:
+  the script's code check (back to the same writer once), the voice service and word times, laying the slots and cut-outs, captions, music
+  and sounds by rule, the fit check. The owner's stops (script approved? side footage? make the voice?) are asked in the workflow's chat.
+  What is in the folder already is used. One box can run alone on a folder (`only`). Removed: copies per part, the hook critic, fact checker,
+  side checker, voice checker, Sonnet inside the sticker step (the effects agent now picks among the pieces code finds).
+- **The chats** (`engine/skill_chat.py`): the workflow's chat (tool `workflow`); one agent's chat on its own model with its own skill text,
+  tools `my_skill` (only its own text, on the page's branch), `run_my_step`, `look`.
+- **Removed**: formats, the skill creator, learn, first videos, build, trial, proofs, drafts, the waiting list, try-outs, the video reader,
+  the old flows and their agents, the Crew page's routes. Kept unreachable: the plan machinery in `engine/crew.py`.
+- **Proven**: `tools/test_skills.py` (55 free checks, stand-in agents); a free dry run of every code step on video 05's material with
+  stand-in agents; two smoke chats ($0.24). **Not done, as the owner said:** no whole video with real agents, no model comparisons. What
+  the earlier tests showed per job: `MODEL NOTES.md`.
