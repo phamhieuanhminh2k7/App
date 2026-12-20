@@ -4,7 +4,7 @@
 // explanation, says a dollar sign or throws an error, and stops what it started.
 // usage: node tools/test_pages.mjs [port] [--shots <folder>] [--standin <server.py>] [--chat]      (about a minute; needs Chrome)
 //   --chat: PAID (one short model call): one message to an agent's chat, its answer must come in the panel.   --shots: pictures at 1280 x 800 of each page into that folder.   --standin: a stand-in server instead of engine/app.py (it answers as the contract says).
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -18,14 +18,16 @@ for (const d of ["state", "skills", "work"]) mkdirSync(join(BOX, d), { recursive
 const SKILL = "Among Us Short", hasSkill = existsSync(join(APP, "skills", `${SKILL}.skill`));
 if (hasSkill) { cpSync(join(APP, "skills", `${SKILL}.skill`), join(BOX, "skills", `${SKILL}.skill`)); if (existsSync(join(APP, "skills", ".machine"))) cpSync(join(APP, "skills", ".machine"), join(BOX, "skills", ".machine")); }      // the PC's key too: the copy is trusted as the original
 writeFileSync(join(BOX, "state", "app.json"), JSON.stringify({ work: join(BOX, "work").replaceAll("\\", "/") }));
-const env = { ...process.env, APP_NOTE: join(BOX, "state", "app.json"), SKILLS_HOME: join(BOX, "skills"), FORMATS_HOME: join(BOX, "formats"), SKILLS_CACHE: join(BOX, "cache"), VOICE_STANDIN: "limit", VOICE_CACHE: join(BOX, "voices"), CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1", PYTHONIOENCODING: "utf-8", STANDIN_STEP: "0.6" };
+// the material of a stand-in run in a project (no model, no voice service: see tools/project_standin.py)
+const MAT = (() => { if (STANDIN) return { skip: "a stand-in server" }; const r = spawnSync("python", [join(APP, "tools", "project_standin.py"), join(BOX, "work", "material")], { encoding: "utf8", windowsHide: true }); try { return JSON.parse(r.stdout.trim().split("\n").pop()); } catch { return { skip: (r.stderr || "the material could not be made").slice(0, 200) }; } })();
+const env = { ...process.env, ...(MAT.answers ? { SKILL_STAND_IN: MAT.answers, SKILL_STAND_IN_WAIT: "2.5", HEAVY_LOCK: process.env.HEAVY_LOCK || join(APP, "cache", "heavy.lock") } : {}), APP_NOTE: join(BOX, "state", "app.json"), SKILLS_HOME: join(BOX, "skills"), FORMATS_HOME: join(BOX, "formats"), SKILLS_CACHE: join(BOX, "cache"), VOICE_STANDIN: "limit", VOICE_CACHE: join(BOX, "voices"), CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1", PYTHONIOENCODING: "utf-8", STANDIN_STEP: "0.6" };
 const app = STANDIN ? spawn("python", [STANDIN, join(APP, "preview"), String(PORT), join(BOX, "state", "app.json")], { env, cwd: APP, stdio: ["ignore", "pipe", "pipe"], windowsHide: true })
   : spawn("python", [join(APP, "engine", "app.py"), "--no-open", "--port", String(PORT)], { env, cwd: APP, stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
 let applog = ""; app.stdout.on("data", d => applog += d); app.stderr.on("data", d => applog += d);
 const dir = mkdtempSync(join(tmpdir(), "pages-test-")), chrome = spawn("C:/Program Files/Google/Chrome/Application/chrome.exe", ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--mute-audio", "--no-first-run", "--window-size=1280,800", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
-let code = 0;
+let code = 0, heldLock = ""; const leftovers = [];
 const killTree = p => { try { if (p?.pid) spawn("taskkill", ["/T", "/F", "/PID", String(p.pid)], { stdio: "ignore", windowsHide: true }); } catch { } };
-async function finish() { killTree(app); killTree(chrome); try { app.kill(); } catch { } try { chrome.kill(); } catch { } await sleep(2500); try { rmSync(dir, { recursive: true, force: true }); } catch { } for (let i = 0; i < 5; i++) { try { rmSync(join(APP, "cache", "test_pages"), { recursive: true, force: true }); break; } catch { await sleep(1000); } } }
+async function finish() { killTree(app); killTree(chrome); try { app.kill(); } catch { } try { chrome.kill(); } catch { } await sleep(2500); if (heldLock) try { rmSync(heldLock); } catch { } for (const p of leftovers) for (let i = 0; i < 5; i++) { try { rmSync(p, { recursive: true, force: true }); break; } catch { await sleep(1000); } } try { rmSync(dir, { recursive: true, force: true }); } catch { } for (let i = 0; i < 5; i++) { try { rmSync(join(APP, "cache", "test_pages"), { recursive: true, force: true }); break; } catch { await sleep(1000); } } }
 const t0 = Date.now();
 try {
   const cport = await new Promise((f, r) => { let s = ""; chrome.stderr.on("data", d => { s += d; const m = s.match(/127\.0\.0\.1:(\d+)/); if (m) f(m[1]); }); setTimeout(() => r(new Error("Chrome did not start")), 15000); });
@@ -161,7 +163,60 @@ try {
     await run(`for(let i=0;i<50;i++){ const c=[...document.querySelectorAll('#home .card')].find(c=>c.textContent.includes('Pages smoke test')); if(c){ c.querySelector('.open').click(); return 1 } await new Promise(r=>setTimeout(r,200)) } return 0`);
     check("the editor opens", await until(`!document.body.classList.contains('at-home') && document.querySelector('#videos span')?.textContent === 'Pages smoke test'`));
     check("the editor has no Skill chip and no crew button", await run(`return !document.querySelector('#format, #sendto')`)); check("the editor's chat is Claude's again", await run(`return document.querySelector('#say').dataset.placeholder === 'Write to Claude'`)); await noDollar("the editor");
-    await shot("8 the editor"); const made = (/files lie in (.+)$/m.exec(v)?.[1] ?? "").trim(); if (made && made.includes("test_pages")) try { rmSync(made, { recursive: true, force: true }); } catch { }
+    check("a video without a skill has no workflow panel", await until(`document.querySelector('#flow')?.hidden === true && !document.body.classList.contains('has-flow')`));
+    await shot("8 the editor"); const made = (/files lie in (.+)$/m.exec(v)?.[1] ?? "").trim(); if (made && resolve(made).startsWith(join(APP, "projects"))) leftovers.push(made);
+  }
+  if (!STANDIN && MAT.skip) console.log("skip  the editing page with a workflow:", MAT.skip);
+  if (!STANDIN && MAT.answers) { // ---- 10. the editing page of a video made with a skill: preview top left, the workflow under it, the chat on the right; a stand-in run ----
+    const v = await run(`const r = await fetch('/tool', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'videos', args: { new: 'Panel page test' } }) }); return (await r.json()).content?.[0]?.text ?? ''`);
+    const dirP = (/files lie in (.+)$/m.exec(v)?.[1] ?? "").trim(); check("the editor shows it", await until(`!document.body.classList.contains('at-home') && document.querySelector('#videos span')?.textContent === 'Panel page test'`)); check("a video for the workflow is made", !!dirP && resolve(dirP).startsWith(join(APP, "projects")), v.slice(0, 200));
+    try {
+      const work = spawnSync("python", [join(APP, "tools", "project_standin.py"), join(BOX, "work", "material"), join(dirP, "work")], { encoding: "utf8", windowsHide: true }); check("its work folder is filled (script, voice file, real takes)", work.status === 0 && existsSync(join(dirP, "work", "voice", "line03.wav")), work.stderr?.slice(0, 200));
+      writeFileSync(join(dirP, "skill.json"), JSON.stringify({ skill: SKILL, branch: "main", recording: MAT.recording }));
+      const S2 = await get(`/skill?name=${encodeURIComponent(SKILL)}&branch=main`), n = S2.agents.length;
+      await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 720, deviceScaleFactor: 1, mobile: false }); await reload(); await sleep(1500);
+      check("with skill.json: the workflow panel shows one box per agent", await until(`document.querySelectorAll('#flow .sk-node').length === ${n}`), String(await run(`return document.querySelectorAll('#flow .sk-node').length`)));
+      const order = (await get("/project/workflow"))?.agents.map(a => a.id) ?? [];
+      check("the boxes stand in the order of the links, with an arrow between each two", await run(`return [...document.querySelectorAll('#flow .sk-node')].map(x=>x.dataset.id).join(',') === ${JSON.stringify(order.join(","))} && document.querySelectorAll('#flow .flow-arrow').length === ${n - 1}`));
+      check("the panel's caption is the skill's name", await run(`return document.querySelector('#flow .flow-head')?.textContent === ${JSON.stringify(SKILL)}`));
+      const layout = async what => { const g = await run(`const r = s => document.querySelector(s).getBoundingClientRect(), st = r('#stage'), pic = r('#picture'), fl = r('#flow'), as = r('aside'), row = document.querySelector('#flow .flow-row'), nodes = [...document.querySelectorAll('#flow .sk-node')].map(x => x.getBoundingClientRect());
+          return { stage: [st.left, st.top, st.right, st.bottom], pic: [pic.width, pic.height], flow: [fl.left, fl.top, fl.right, fl.bottom], aside: [as.left, as.top, as.right, as.bottom], H: innerHeight, W: innerWidth, rowH: row.clientHeight, inside: nodes.every(b => b.bottom <= row.getBoundingClientRect().top + row.clientHeight + 0.5 && b.top >= fl.top), cut: [...document.querySelectorAll('#flow .sk-title')].some(t => t.scrollWidth > t.clientWidth + 1) }`);
+        check(`${what}: the preview is top left, the workflow under it, the chat on the right`, g.stage[0] < 20 && g.stage[1] < 80 && g.flow[1] >= g.stage[3] - 1 && Math.abs(g.flow[3] - g.H) < 2 && g.flow[0] < 2 && g.aside[0] >= g.flow[2] - 2 && g.aside[0] >= g.stage[2] - 2 && g.aside[3] >= g.H - 2, JSON.stringify(g));
+        check(`${what}: the panel is 160 to 190 px high, its boxes inside it, no name cut off`, g.flow[3] - g.flow[1] >= 160 && g.flow[3] - g.flow[1] <= 191 && g.inside && !g.cut, JSON.stringify(g));
+        check(`${what}: the preview keeps a fair size`, g.stage[3] - g.stage[1] >= 0.38 * g.H, JSON.stringify(g)); };
+      await layout("1280x720");
+      await run(`document.body.style.setProperty('--panel', '620px'); dispatchEvent(new Event('resize')); return 1`); await sleep(400); await layout("1280x720, the divider dragged"); await run(`document.body.style.removeProperty('--panel'); dispatchEvent(new Event('resize')); return 1`);
+      await send("Emulation.setDeviceMetricsOverride", { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false }); await sleep(600); await layout("1920x1080");
+      check("1920x1080: all the boxes are in sight without scrolling", await run(`const row = document.querySelector('#flow .flow-row'); return row.scrollWidth <= row.clientWidth + 1`));
+      await send("Emulation.setDeviceMetricsOverride", { width: 1600, height: 900, deviceScaleFactor: 1, mobile: false }); await sleep(600);
+      await run(`document.querySelector('#flow .sk-node')?.click(); return 1`); check("a box that has not worked: a click does nothing", await run(`await new Promise(r=>setTimeout(r,300)); return !document.querySelector('.menu')`));
+      await shot("edit page 1 before a run");
+      // the lock of heavy jobs (speech-to-text of the takes) is held while the run goes on
+      const HEAVY = env.HEAVY_LOCK; for (let i = 0; i < 600 && existsSync(HEAVY); i++) await sleep(2000); try { writeFileSync(HEAVY, `test_pages edit page run ${process.pid}`, { flag: "wx" }); heldLock = HEAVY; } catch { }
+      const r0 = await post("skill/run", { name: SKILL, branch: "main", recording: MAT.recording, project: true }); check("the run starts in the open project", r0[0] === 200, JSON.stringify(r0));
+      check("a question: the box that waits for the owner is marked", await until(`document.querySelector('#flow .sk-node.st-asking')?.dataset.id === 'script_writer'`), await run(`return [...document.querySelectorAll('#flow .sk-node')].map(x=>x.dataset.id+':'+x.className).join(' ')`));
+      check("the question is in the video's chat", await until(`[...document.querySelectorAll('#lines .ask .options button')].length >= 2`)); await sleep(500);
+      await shot("edit page 3 at a question");
+      await run(`[...document.querySelectorAll('#lines .ask .options button')][0].click(); document.querySelector('#lines .ask button.main').click(); return 1`);
+      check("during the run: the box at work is marked", await run(`for(let i=0;i<1200;i++){ if(document.querySelector('#flow .sk-node.st-working')) return true; await new Promise(r=>setTimeout(r,100)); } return false`));
+      check("a done box shows its time", await until(`[...document.querySelectorAll('#flow .sk-node.st-done .sk-took')].some(t => / s$/.test(t.textContent))`)); await sleep(300);
+      await shot("edit page 2 during a run");
+      check("after the voice the preview shows the video, not Empty", await run(`for(let i=0;i<3000;i++){ if(document.querySelector('#flow .sk-node.st-done[data-id="voice_writer"]')) break; await new Promise(r=>setTimeout(r,200)); } await new Promise(r=>setTimeout(r,1500)); return document.querySelector('#empty').hidden && document.querySelector('#cover').hidden && /of \\d/.test(document.querySelector('#time').textContent)`), await run(`return [document.querySelector('#empty').hidden, document.querySelector('#cover').hidden, document.querySelector('#time').textContent].join(' | ')`));
+      await shot("edit page 2b after the voice");
+      check("the run ends: every box done", await run(`for(let i=0;i<4500;i++){ const N=[...document.querySelectorAll('#flow .sk-node')]; if(N.length && N.every(x=>/st-(done|skipped)/.test(x.className))) return true; if(N.some(x=>/st-failed/.test(x.className))) return false; await new Promise(r=>setTimeout(r,200)); } return false`), await run(`return [...document.querySelectorAll('#flow .sk-node')].map(x=>x.dataset.id+':'+x.className.replace('sk-node','')).join(' ')`));
+      if (heldLock) { try { rmSync(heldLock); } catch { } heldLock = ""; }
+      check("each agent's line in the chat says what it did", await until(`/Allocator: done.*slots laid/.test(document.querySelector('#lines').innerText)`), await run(`return document.querySelector('#lines').innerText.slice(-600)`));
+      check("after the run the preview shows the cut video", await run(`return document.querySelector('#empty').hidden && document.querySelector('#cover').hidden`));
+      await sleep(800); await shot("edit page 4 after a run");
+      await run(`document.querySelector('#flow .sk-node[data-id="allocator"]').click(); return 1`);
+      check("a click on a done box shows what it reported", await until(`/slots laid/.test(document.querySelector('.menu.flow-card')?.innerText ?? '') && /Opus|Sonnet|Haiku|Fable/.test(document.querySelector('.menu.flow-card .flow-meta')?.textContent ?? '')`), await run(`return document.querySelector('.menu')?.innerText ?? 'no card'`));
+      await shot("edit page 5 the card of a done box"); await noDollar("the editing page with a workflow");
+      await run(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); return 1`);
+      await run(`document.documentElement.dataset.theme = 'light'; return 1`); await sleep(300); await shot("edit page 6 after a run, light theme");
+      await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 720, deviceScaleFactor: 1, mobile: false }); await sleep(500); await shot("edit page 7 at 1280x720, light theme");
+      await run(`document.documentElement.dataset.theme = 'dark'; return 1`); await sleep(300); await shot("edit page 8 at 1280x720");
+      await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+    } finally { if (heldLock) { try { rmSync(heldLock); } catch { } heldLock = ""; } if (dirP && resolve(dirP).startsWith(join(APP, "projects"))) { await post("skill/stop", {}); leftovers.push(dirP); } }
   }
   check("no page of the old app is left", await run(`return !document.querySelector('.skc, .ftabs, .crew, .ccard, #format, #sendto')`));
   check("no error in the console of any page", errors.length === 0, errors.slice(0, 3).join(" | "));

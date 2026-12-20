@@ -324,11 +324,55 @@ class App:
         except (ValueError, skills.SkillError) as e: raise check.Refused(str(e))
         self.crew = r; diary.note("skill run", skill=n, branch=r.branch, run=r.id, only=only, folder=folder, recording=recording)
         threading.Thread(target=self.skill_ran, args=(r,), daemon=True).start(); return r
+    def project_skill(self):
+        """the skill the open project is made with (its skill.json) -> {skill, branch, recording} or None"""
+        if not self.show: return None
+        try: d = json.load(open(os.path.join(self.show.dir, "skill.json"), encoding="utf-8"))
+        except (OSError, ValueError): return None
+        return d if isinstance(d, dict) and d.get("skill") else None
+    def project_run(self):
+        """the run that makes the open project (never one of another project or of the Skills page)"""
+        r = self.crew
+        if not (self.show and isinstance(r, workflow.SkillRun) and r.given.get("project") and not r.only): return None
+        return r if os.path.normcase(os.path.abspath(r.given["project"])) == os.path.normcase(os.path.abspath(self.show.path)) else None
+    def project_workflow(self):
+        """GET /project/workflow: the open project's skill as a row of boxes, live from its run, else as the run left them (work/records/boxes.json)"""
+        k = self.project_skill()
+        if not k: return None
+        n, b = k["skill"], k.get("branch") or skills.MAIN; r = self.project_run(); live = r if r and r.running() else None
+        try: d = skills.read(n); A = {a["id"]: a for a in skills.agents(d, b)}; order = skills.order(d); links = d["links"]
+        except (skills.SkillError, OSError): A, order, links = {}, [], []
+        if live: B = live.boxes(); rep = live.box_reports()
+        else:
+            try: f = json.load(open(os.path.join(self.show.dir, "work", "records", workflow.BOXES), encoding="utf-8"))
+            except (OSError, ValueError): f = {}
+            if r and not f: f = r.boxes_file()
+            B = {i: x for i, x in (f.get("boxes") or {}).items()}; rep = {i: str(x.get("report") or "") for i, x in B.items()}
+        agents = [{"id": i, "title": A[i]["title"], "model": A[i]["model"], "state": (B.get(i) or {}).get("state") or "", "credits": (B.get(i) or {}).get("credits"), "seconds": (B.get(i) or {}).get("seconds"), "report": rep.get(i, "")[:1500]} for i in order]
+        return {"skill": n, "branch": b, "recording": k.get("recording") or "", "agents": agents, "links": links, "run": live.view() if live else None}
+    def project_tool(self, a):
+        """the tool workflow in the open video's chat: the run of the skill this project is made with"""
+        k = self.project_skill()
+        if not k: raise check.Refused("this video was not made with a skill: there is no workflow to run here")
+        what = a.get("do") or "status"; r = self.project_run()
+        if what == "run":
+            if r and r.running(): raise check.Refused("the workflow of this video is running already")
+            r = self.skill_start(k["skill"], k.get("branch"), k.get("recording") or "", project=True); return f"The workflow runs (branch {r.branch}). The owner sees each box under the preview; its questions come here."
+        if what == "answer":
+            if not r or not r.waiting: raise check.Refused("the workflow is not waiting for an answer")
+            r.answer(str(a.get("answer") or "")); return "Passed on to the workflow."
+        if what == "stop":
+            if not r or not r.running(): raise check.Refused("the workflow of this video is not running")
+            r.stop(); return "The workflow is being stopped."
+        v = self.project_workflow(); R = v["run"]
+        return "\n".join([f"Skill {v['skill']}, branch {v['branch']}. " + (f"Run: {R['state']}, {R['credits']} credits, {R['seconds']} s" + (f"; waiting for the owner: {R['waiting']['question']}" if R.get("waiting") else "") if R else "No run going on.")]
+                         + [f"- {x['title']} ({x['id']}, {x['model']}): {x['state'] or '-'}" + (f", {x['credits']} credits, {x['seconds']} s" if x.get("credits") is not None else "") + (f": {workflow.first_sentence(x['report'])}" if x.get("report") else "") for x in v["agents"]])
     def skill_ran(self, r):
         r.go(); c = self.chat if r.given.get("project") else self.skill_chats.get((r.skill, r.branch, ""))
         if c: c.say("note", f"The run {'is done' if r.state == 'done' else 'was stopped' if r.state == 'stopped' else 'did not get through'}" + (f": {r.report.splitlines()[0][:300]}" if r.report and r.state == "failed" else ".") + f" {r.out()['credits']:,} credits, {round((r.ended or time.time()) - r.started)} s.")
     def skill_tool(self, name, a, who):
-        """the tools of the skills' chats; who says which chat (the app gave it to that chat's tools)"""
+        """the tools of the skills' chats; who says which chat (the app gave it to that chat's tools). The video's own chat has the tool workflow for its project"""
+        if name == "workflow" and not who: return self.project_tool(a)
         try: n, b, agent = json.loads(who[len("Skill "):])
         except (ValueError, TypeError): raise check.Refused("this tool belongs to a skill's chat")
         if name == "workflow":
@@ -543,7 +587,7 @@ class Answer(BaseHTTPRequestHandler):
     app = None; protocol_version = "HTTP/1.1"
     def log_message(self, *a): pass
     def give(self, body, kind="application/json", keep=False, code=200, more=()):
-        body = body if isinstance(body, bytes) else json.dumps(SU.nomoney_deep(body) if self.path.split("?")[0].strip("/") in ("skills", "skill", "skill/agent", "history", "days") or self.path.startswith("/day/") else body, ensure_ascii=False).encode(); self.send_response(code)
+        body = body if isinstance(body, bytes) else json.dumps(SU.nomoney_deep(body) if self.path.split("?")[0].strip("/") in ("skills", "skill", "skill/agent", "history", "days", "project/workflow") or self.path.startswith("/day/") else body, ensure_ascii=False).encode(); self.send_response(code)
         for k, v in (("Content-Type", kind), ("Content-Length", str(len(body))), ("Cache-Control", "max-age=86400" if keep else "no-store"), *more): self.send_header(k, v)
         self.end_headers(); self.wfile.write(body)
     def mine(self):
@@ -570,6 +614,7 @@ class Answer(BaseHTTPRequestHandler):
             elif part == ["skills"]: self.give(skills.listing())
             elif part == ["skill"]: self.give(a.skill_view(q.get("name", [""])[0], q.get("branch", [None])[0]))
             elif part == ["skill", "agent"]: x = skills.agent(skills.read(q.get("name", [""])[0]), q.get("branch", [None])[0] or skills.MAIN, q.get("agent", [""])[0]); self.give({k: x.get(k) for k in ("id", "title", "model", "effort", "skill", "tools")})
+            elif part == ["project", "workflow"]: self.give(a.project_workflow())
             elif part == ["chats"] and a.panel_key: self.give(a.panel().earlier())
             elif not s: self.give(b"", "text/plain", code=404)
             elif part == ["steps"]: self.give(a.steps())
