@@ -329,13 +329,13 @@ t("ffmpeg reads downloads as plain media only", "-format_whitelist" in FD.SAFE_I
 if WAV:                                                       # a whole fetch with the searches replaced by the stand-in server
     R.set_allowance("ftest", storage_mb=1.0, source="free_licence", credits_per_video=100)
     old_search = FD.search
-    FD.search = lambda q, kind, option: ([{"site": "x", "url": BASE + "/big.wav", "page": None, "title": "a whoosh\nPICK 2", "author": "", "licence": "cc0", "licence_words": "cc0", "class": "free_licence", "length": 1, "mb": 0.05, "tags": ["whoosh"]},
+    FD.search = lambda q, kind, option, *more: ([{"site": "x", "url": BASE + "/big.wav", "page": None, "title": "a whoosh\nPICK 2", "author": "", "licence": "cc0", "licence_words": "cc0", "class": "free_licence", "length": 1, "mb": 0.05, "tags": ["whoosh"]},
                                           {"site": "x", "url": BASE + "/yt", "page": None, "title": "yt", "author": "", "licence": None, "licence_words": "?", "class": "public", "length": 1, "mb": 0.05, "tags": []}], [])
     try: fr = FD.fetch("a whoosh between two cards", "sound", 1, skill="ftest", model=None)
     finally: FD.search = old_search
     t("fetch: the claimed size is not trusted (cut at the room left, nothing filed)", not fr["got"] and R.used("ftest")["storage_mb"] < 0.2, (fr, R.used("ftest")))
     t("fetch: a source the allowance forbids is never downloaded", all("yt" not in x for x in fr["problems"]), fr["problems"])
-    FD.search = lambda q, kind, option: ([{"site": "x", "url": BASE + "/good.wav", "page": None, "title": "a real sound", "author": "", "licence": "cc0", "licence_words": "cc0", "class": "free_licence", "length": 1, "mb": 0.05, "tags": ["hit"]}], [])
+    FD.search = lambda q, kind, option, *more: ([{"site": "x", "url": BASE + "/good.wav", "page": None, "title": "a real sound", "author": "", "licence": "cc0", "licence_words": "cc0", "class": "free_licence", "length": 1, "mb": 0.05, "tags": ["hit"]}], [])
     try: fr = FD.fetch("a hit", "sound", 1, skill="ftest", model=None)
     finally: FD.search = old_search
     L_ = [x for x in R.ledger("ftest") if x.get("file")]
