@@ -83,6 +83,8 @@ def attach(Run, Gives, Setup):
             for a, b, _ in C: want |= set(range(int(a) - 1, int(b) + 2))
             text.append("THE CUTS THE SCRIPT WRITER CHOSE (seconds of the recording: use only these)\n" + "\n".join(f"- {a:g}-{b:g}: {w}" for a, b, w in C)); rows = [x for x in rows if x[0] in want]
         else: text.append("THE SCRIPT HAS NO CUT LIST: the whole game is open to you.")
+        ev = re.search(r"^##+\s*Real events told\b.*?\n(.*?)(?=^##+ |\Z)", r.data.get("script", ""), re.M | re.S | re.I)
+        if ev and ev[1].strip(): text.append("THE REAL EVENTS THE SENTENCES TELL (the script writer's list: second of the recording, which part, what): show these moments where their sentence is said\n" + ev[1].strip())
         m = re.search(r"^##+\s*Side footage\b.*?\n(.*?)(?=^##+ |\Z)", r.data.get("script", ""), re.M | re.S | re.I); S = r.data.get("side") or []
         if m and m[1].strip(): text.append("SIDE FOOTAGE THE SCRIPT ASKED THE OWNER FOR\n" + m[1].strip())
         if S: text.append("SIDE FOOTAGE THAT IS THERE (use it like the recording, with \"res\")\n" + "\n".join(f"- res \"{i}\": {name}, {long:.1f} s long" + (f"; on screen: {said}" if said else "") for i, name, long, said in S))
