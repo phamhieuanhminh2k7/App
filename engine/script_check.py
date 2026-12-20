@@ -236,6 +236,7 @@ def attach(Run, Gives):
         except (OSError, ValueError, KeyError): names = []
         folder = str(self.r.given.get("folder") or ""); work = os.path.dirname(folder.rstrip("/\\")) if folder else os.path.join(crew.GAME, "work"); out = []
         for n in names:
+            if not os.path.isfile(os.path.join(work, n, "script", "1 - script to approve.md")) and os.path.isfile(os.path.join(crew.GAME, "work", n, "script", "1 - script to approve.md")): work = os.path.join(crew.GAME, "work")      # the video's folder is not beside the approved ones: they are read where they lie
             d = os.path.join(work, n, "script"); f = os.path.join(d, "1 - script to approve.md")
             if not os.path.isfile(f) or os.path.normcase(os.path.abspath(os.path.join(work, n))) == os.path.normcase(os.path.abspath(folder or "-")): continue
             t = open(f, encoding="utf-8").read()

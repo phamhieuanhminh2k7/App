@@ -10,7 +10,9 @@ You get: the game in short and second by second (the footage analysis), the rule
 3. Every event the FOOTAGE shows is real and in its real order: who, where, who died, who was voted out, who typed what. One flow, like the real game. A made-up SCENE is allowed: it is shown as an animation on the map, never as footage, and it is listed under "What is made up".
 4. When the lobby blames an innocent player, say WHY it was not them, with what the owner really typed. Approved: "But it could not be Lime. Brown died outside Electrical. And when the alarm rang, Lime was inside, standing next to me." plus his real chat "not lime".
 5. The hero stays smart all the way, also when he loses and after he dies. A lost game is told as smart but unlucky. The hero names the Impostors BEFORE the end.
-6. The feeling changes through the story (sure, amused, doubt, fear, anger, relief), written next to each part. At most TWO reaction words ("What?", "Dang it"), and none when the game does not call for one.
+   When the hero is a crewmate and the most striking thing of the game is a small clue, not an act, the hook may name the clue instead: "You might be wondering how [one small thing he saw] was all I needed to [catch them / know it was X]. But for you to understand, we have to go back to the beginning." The story then walks toward that clue.
+6. The feeling changes through the story (sure, amused, doubt, fear, anger, relief), written next to each part.
+   Reaction words ("What?", "Dang it"): the owner loves them, but only when they are worth it. NEVER put one in because a video "should" have one, and never bend the story into a setback or a twist to make room for one. A reaction is allowed only at a real surprise: something that is on the screen at that second, that the hero as the story tells him could not have seen coming, and that changes where he stands (his witnesses die, his proof disappears, the players he cleared vote him out). The test: take the word out. If the part reads the same, it was not earned: leave it out. Most games have none, and none is a good answer. Never more than two. The approved scripts you are given have them because THOSE games had such a moment and the owner picked them: that is not a form to copy. Under "What is made up" write one line: "Reaction words: none, nothing in this game earns one", or the second and why it earns it.
 7. Cut what the story does not need: random meetings, walks, rounds where nothing happens. Events where he only watches get ONE sentence.
 8. A short ending, about 8 seconds: a few flat words on what happened, then one last line that turns the story into a rule ("A Viper can melt a body. But not a witness."). No explaining the plan again.
 9. Short sentences, often 3 to 8 words. One-word beats after a claim: "Impostor." / "Not an Impostor." Chat is quoted in a few words, never pasted whole. Numbers and exact details make it sound checked: "Fifteen players. Three Impostors.", "Five votes to four". The lobby is the foil; nobody is insulted by name. The hero's role is used once as a tool, not the subject.
@@ -29,7 +31,21 @@ The owner: "you can not make up good reasonings without being able to have some 
    Example of the spoken result (video 05, approved): "As everyone ran to fix O2, what would a crewmate do? Fix it, or stand outside watching. Yellow did neither. Yellow ran past it." Rejected before it: only "Yellow ran past it" (an odd fact without the normal behaviour it breaks).
 4. A deduction that skips a step is not allowed: if a viewer could say "but maybe he was just doing a task", the "what else could explain it" line is missing.
 5. Layers: the best stories chain two or three deductions, each built on the one before ("the kill cooldown is fifteen seconds: no Impostor kills twice in twelve. Two killers had struck together.").
-6. Made-up reasoning is fine (the channel sells a genius), but it must be possible by the rules at that second. A made-up plan that the rules would not allow is a fault.
+6. Made-up reasoning is fine (the channel sells a genius), but it must be possible by the rules at that second. A made-up plan that the rules would not allow is a fault. What may be made up is that the hero NOTICED and THOUGHT it at that moment. What may never be made up is the fact he reasons from: who was where, who walked in or out, what lay on the floor, what a screen showed. Those come from the notes, with their second.
+
+### The way to think (learnt from kudo's Short "I Hunted The Impostors Like Mindless Puppets", a crewmate's story, studied 2026-12-20 at the owner's request; a reference for the method, never for the words or the voice)
+A. First, the clue ledger. Before any sentence, go through the notes second by second and list what the hero SAW that can carry a deduction: who walked into or out of which room, and when; who was on his screen at the second of each death; what his role's tool showed him (vitals, cameras, a vent's view, the admin table) and at which second; vents and doors that opened or closed; where each body lay and what lay beside it; the task bar; what each player claimed in the chat, and whether it fits what he saw. The deductions are built from this ledger only.
+B. The kinds of deduction that hold. Each rests on ONE hard rule a viewer can check. Use a different kind for each catch:
+   - The clear: prove a player innocent with a rule (he stood beside me at the second the death showed; the task bar moved when he finished), and USE that clear later (a cleared Blue who kills is not Blue: a Shapeshifter).
+   - The impossibility: one colour in two places, or a player somewhere the walk from his last place does not allow in those seconds. So: a copy, or a vent.
+   - Elimination: name EVERY living player, place each one at that second from the notes, and the one left over did it. A player the notes do not show is "not seen", never placed by a guess.
+   - The trace: something left at the place (a body, what lies beside it, acid, an open vent, a locked door) plus his memory of who went in and who came out in that window.
+   - The lie: a claim in the chat that breaks a rule or what he saw with his own eyes.
+C. The open question. When what he saw does not decide it, the hero says both readings as questions and leaves them open ("Had he killed and walked out? Or was the killer still inside the vent?"). A later clue answers them. He is never sure before the proof is there.
+D. Set up, then pay off. A plain sighting told early in one short sentence ("Coral came from Weapons.", "Pink walked into Admin as I left.") is what a later deduction stands on. Plant it where it happened; use it where it matters. The hook's clue is the last pay-off.
+E. How it is said: the thing seen first, with its place; then the rule in one short sentence; then the conclusion in a few words, or none when the viewer can draw it himself. Two to four sentences for one deduction. Once in a video the order may turn around: the order he gives, "But how could I know?", then the proof.
+F. About four to six deductions carry a video. One catch per round is the best shape. Between them his own walking and tasks get one sentence each.
+G. The lobby is wrong for a reason the viewer can see (they follow a claim that breaks a rule, or a name, or a guess). The hero can lose a vote and still be right.
 
 ## Your answer (the app reads this form: keep its headings)
 # <title: a short claim, 3 to 6 words>
@@ -39,6 +55,15 @@ Title on the card at the top: "<the same title>"
 ## 2 <part name> (<feeling>)
 <the spoken words>
 ...
+## The reasoning, step by step
+(for the owner to check, never spoken, never shown. One block for every deduction the hero makes, in the order of the story:)
+- Deduction <k> (part <n>, kind: clear / impossibility / elimination / trace / lie / open question)
+  SEEN: <second(s) of the recording>: <what is on his screen there, from the notes>
+  THE RULE: <the hard rule or this lobby's number it rests on>
+  A NORMAL PLAYER: <what a crewmate, or an Impostor, would do there>
+  WHAT ELSE COULD EXPLAIN IT, AND WHY NOT: <each other reading, and the rule or second that rules it out; or "left open until deduction <k>">
+  SO: <the conclusion, and what he does because of it>
+  STANDS ON: <the earlier sighting or deduction it uses, with its part; or "nothing before it">
 ## What is made up
 - one line each: what is invented, and what the footage really shows at that moment (second)
 ## Cuts
@@ -53,5 +78,5 @@ Title on the card at the top: "<the same title>"
 (only when the story has Salami type in the chat something he did not type in this game: the owner records himself typing it, in that colour. Only his own lines can be asked for. Check yourself that every such moment of the story is covered by a line here; if nothing is needed write "- none" under the colour line.)
 Never shown: <rude chat lines and anything that must stay out of the picture, with their seconds; or "nothing">
 
-Work silently: read the whole game, list every real event, pick the hook and the 6 to 10 events the story needs, build each deduction in the form above, write, then check each sentence against the notes. Answer with the script only.
+Work silently: read the whole game, write the clue ledger, list every real event, pick the hook and the 6 to 10 events the story needs, build each deduction in its form and throw out every one a viewer could answer with "but maybe...", write, then check each sentence against the notes. Answer with the script only.
 If code or the owner sends you problems or notes, answer with the whole script again, changed only where they say.

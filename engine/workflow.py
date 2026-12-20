@@ -72,6 +72,8 @@ class SkillRun(Run):
         folder = g.get("folder")
         if not folder: raise ValueError("say which folder the video is made in")
         os.makedirs(folder, exist_ok=True)
+        made = os.path.join(folder, "analysis", os.path.splitext(os.path.basename(g.get("recording") or "-"))[0] + " - state.md")      # analysed in this folder before: not analysed again
+        if not g.get("state") and os.path.isfile(made): g["state"] = made
         self.waiting = None; self.answered = threading.Event(); self.answer_text = None; self.note = ""
         super().__init__(app, {"id": "skill", "name": self.skill, "steps": steps, "video": True}, g, program, f"{self.skill}" + (f": {self.defs[only]['title']} alone" if only else ""))
         self.show = app.show if only and role(only) is not ROLES["analysis"] and only in self.after_video() else None
@@ -223,7 +225,10 @@ class SkillRun(Run):
         """the owner's first stop: is the script approved? His words go back to the script writer, until he approves"""
         if self.approved(): self.data["script"] = self.data["draft"]; return "The script was approved before.", []
         while True:
-            f = self.data["script_file"]
+            f = self.data["script_file"]; c = self.chat_of() if self.chat_of else None
+            if c and hasattr(c, "say"):                                        # the owner reads the script in the app, in the workflow's chat, above the question
+                try: c.say("claude", open(f, encoding="utf-8").read().strip())
+                except OSError: pass
             a = self.wait_owner(job, f"Is this script approved? It is in {f}", ["Approved", "Stop"])
             if a.lower().startswith("approved") or a.lower() in ("yes", "ok", "approve"):
                 open(os.path.join(self.folder(), "script", "approved.txt"), "w", encoding="utf-8").write(os.path.basename(f) + "\n"); self.data["script"] = self.data["draft"]; return f"You approved {os.path.basename(f)}.", []

@@ -16,3 +16,6 @@ skills/.machine
 
 # the old formats (removed 2026-12-20): their runs and examples are left on disk, untracked
 formats/
+
+# The work folders of videos made through the app from the owner's recordings (analysis, scripts, voice): private
+work/
