@@ -226,6 +226,14 @@ def remove(scope, owner, rid):
             if safe.inside(p, folder_of(scope, owner)) and os.path.isfile(p): os.remove(p)
         I["items"] = keep; _write_index(scope, owner, I); return bool(gone)
 
+def update(scope, owner, rid, **fields):
+    """puts more facts on a filed entry (what a later look at it found: its feeling, where it fits ...); never its id, file, scope or kind. -> the entry or None"""
+    for k in ("id", "file", "scope", "kind", "added"): fields.pop(k, None)
+    with _index_lock(scope, owner):
+        I = index(scope, owner); e = next((x for x in I["items"] if x["id"] == rid), None)
+        if e is None: return None
+        e.update(fields); _write_index(scope, owner, I); return dict(e)
+
 def mark_listened(scope, owner, rid, note=""):
     with _index_lock(scope, owner):
         I = index(scope, owner)

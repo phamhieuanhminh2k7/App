@@ -15,6 +15,7 @@ UA = "video-app-finder/1.0"
 TMP = os.path.join(APP, "cache", "fetch_tmp")
 MAX_FILE_MB = 60                             # one download never bigger than this
 FREE = {"cc0": "public domain (CC0)", "pdm": "public domain", "by": "CC BY (name the author)", "by-sa": "CC BY-SA (name the author, share alike)"}
+PICTURE_MAX = {"still": 640, "animated": 256}               # the longest side a picture is kept at (a filed 4000-pixel sticker was 20 MB)
 LONGEST = {"sound": 4.0, "music": 180.0, "clip": 12.0}       # what is kept of a file, in seconds
 AGENT = os.path.join(APP, "crew", "agents", "finder.md")
 
@@ -49,10 +50,15 @@ def _line(x, n):
     return " ".join(re.sub(r"[\x00-\x1f\x7f\u2028\u2029]", " ", str(x or "")).split())[:n]
 
 SEEN = os.path.join(APP, "cache", "fetch_search")              # answers of the libraries, kept a day (they limit how often one may ask)
+def _blocked_file(url): return os.path.join(SEEN, "blocked_" + re.sub(r"[^a-z0-9]", "_", (urllib.parse.urlsplit(url).hostname or "x").lower()) + ".json")
 def _get_json(url, timeout=25):
+    """a library's answer as a dict, kept a day. When a library says "too many requests, come back in N seconds" with a long N (its daily limit),
+    that is written down and the library is not asked again until then: every line of a long job would otherwise wait 80 s for nothing"""
     import hashlib
     f = os.path.join(SEEN, hashlib.sha256(url.encode()).hexdigest()[:20] + ".json")
     if os.path.isfile(f) and time.time() - os.path.getmtime(f) < 86400: return safe.read_json(f, {})
+    bf = _blocked_file(url); b = safe.read_json(bf, {}) if os.path.isfile(bf) else {}
+    if b.get("until", 0) > time.time(): raise urllib.error.URLError(f"this library said to wait until {time.strftime('%H:%M', time.localtime(b['until']))} (its daily limit): not asked")
     for wait in (0, 4, 12):
         time.sleep(wait)
         try:
@@ -62,13 +68,19 @@ def _get_json(url, timeout=25):
             if not isinstance(d, dict): raise ValueError("the answer is not a search answer")
             os.makedirs(SEEN, exist_ok=True); safe.write_json(f, d); return d
         except urllib.error.HTTPError as e:
-            if e.code != 429 or wait == 12: raise
+            if e.code != 429: raise
+            try: ra = float(e.headers.get("Retry-After") or 0)
+            except ValueError: ra = 0
+            if ra > 60: os.makedirs(SEEN, exist_ok=True); safe.write_json(bf, {"until": time.time() + min(ra, 86400)}); raise
+            if wait == 12: raise
 
 # ---------- search ----------
-def openverse(query, kind, n=20):
-    """free-licence results: sounds (kind sound or music) or pictures"""
+def openverse(query, kind, n=20, ext=None):
+    """free-licence results: sounds (kind sound or music) or pictures. ext: only these file types for pictures ("png,gif,webp": what can have a
+    see-through background; the default asks for any, photos and drawings in SVG included, and an SVG can never be filed)"""
     what = "audio" if kind in ("sound", "music") else "images"
     q = {"q": query, "page_size": n, "license": "cc0,pdm,by,by-sa"}
+    if ext and what == "images": q["extension"] = ext
     if kind == "music": q["source"] = "jamendo,ccmixter,wikimedia_audio"      # (the category filter of the API answers nothing)
     try: d = _get_json(f"https://api.openverse.org/v1/{what}/?" + urllib.parse.urlencode(q))
     except Exception as e: return [], f"Openverse: {str(e)[:120]}"
@@ -138,14 +150,69 @@ def youtube(query, kind, n=8):
                     "author": _line(e.get("channel") or e.get("uploader"), 80), "licence": None, "licence_words": "unknown (public on YouTube)", "class": "public", "length": e.get("duration"), "mb": None, "tags": []})
     return out, None
 
-def search(query, kind, option):
-    """-> (candidates, problems). option: the skill's source option; 'given' searches nothing"""
+# Google's Noto emoji: every one a see-through picture, many also animated. Free to use (static: Apache 2.0, animated: CC BY 4.0, "Google").
+# The names come from the Unicode table that ships with Python (plus a few joined emoji it has no name for), so nothing is listed by hand.
+import unicodedata
+NOTO = "https://fonts.gstatic.com/s/e/notoemoji/latest/"
+JOINED = {"face exhaling": "1f62e_200d_1f4a8", "face in clouds": "1f636_200d_1f32b_fe0f", "face with spiral eyes": "1f635_200d_1f4ab", "heart on fire": "2764_fe0f_200d_1f525",
+          "head shaking horizontally": "1f642_200d_2194_fe0f", "head shaking vertically": "1f642_200d_2195_fe0f", "eye in speech bubble": "1f441_fe0f_200d_1f5e8_fe0f"}
+ALIASES = {"hot face": "overheated face", "cold face": "freezing face", "zany face": "grinning face with one large and one small eye", "partying face": "face with party horn and party hat",
+           "pleading face": "face with pleading eyes", "grinning squinting face": "smiling face with open mouth and tightly-closed eyes", "squinting face with stuck-out tongue": "face with stuck-out tongue and tightly-closed eyes",
+           "face with steam from nose": "face with look of triumph", "face with hand over mouth": "smiling face with smiling eyes and hand covering mouth", "eggplant": "aubergine", "alien": "extraterrestrial alien",
+           "face palm": "face palm", "shrug": "shrug", "scream": "face screaming in fear", "locked": "lock", "target": "direct hit", "red circle": "large red circle", "prohibited": "prohibited sign",
+           "folded hands": "person with folded hands", "puzzle piece": "jigsaw puzzle piece", "chess pawn": "black chess pawn", "downcast face with sweat": "face with cold sweat", "sweat droplets": "splashing sweat symbol",
+           "timer clock": "timer clock", "stop sign": "octagonal sign"}      # the names people say (Unicode's short names) -> the names the table has
+_names = None
+def emoji_names():
+    """-> {name: 'codepoints joined by _'} of every emoji the Unicode table names (one code point), plus JOINED"""
+    global _names
+    if _names is None:
+        _names = dict(JOINED)
+        for cp in list(range(0x2600, 0x27c0)) + list(range(0x1f300, 0x1faff)) + list(range(0x231a, 0x2400)) + [0x2b50, 0x2b55, 0x203c, 0x2049, 0x2753, 0x2757, 0x23f0, 0x23f3, 0x231b]:
+            try: n = unicodedata.name(chr(cp)).lower()
+            except ValueError: continue
+            _names.setdefault(n, f"{cp:x}")
+    for a, t in ALIASES.items():
+        if t in _names: _names.setdefault(a, _names[t])
+    return _names
+def _animated(code):
+    """does Google have an animated version? (asked once, kept a day)"""
+    f = os.path.join(SEEN, f"noto_{code}.json")
+    if os.path.isfile(f) and time.time() - os.path.getmtime(f) < 86400 * 30: return bool(safe.read_json(f, {}).get("a"))
+    try:
+        req = urllib.request.Request(NOTO + f"{code}/512.webp", headers={"User-Agent": UA}, method="HEAD")
+        with urllib.request.urlopen(req, timeout=15) as r: a = r.status == 200
+    except Exception: a = False
+    os.makedirs(SEEN, exist_ok=True); safe.write_json(f, {"a": a}); return a
+def emoji(query, kind="picture", n=12, animated=True):
+    """Noto emoji whose name has the query's words (all of them, then any). Each gives a still picture and, when Google has one, an animated one"""
+    words = [w for w in re.findall(r"[a-z]+", query.lower()) if w not in STOP and w not in ("emoji", "sticker", "animated")]
+    if not words: return [], None
+    scored = []
+    for name, code in emoji_names().items():
+        nw = set(re.findall(r"[a-z]+", name)); hit = sum(w in nw for w in words)
+        if hit: scored.append((-hit, len(nw), name, code))
+    scored.sort()
+    if scored and -scored[0][0] == len(words): scored = [x for x in scored if -x[0] == len(words)]      # every word matched somewhere: only those
+    out = []
+    for _, _, name, code in scored[:n]:
+        base = {"site": "noto emoji", "page": f"https://googlefonts.github.io/noto-emoji-animation/", "title": _line(name, 60), "author": "Google", "length": None, "tags": ["emoji"] + name.split()[:3], "width": 512, "height": 512, "class": "free_licence"}
+        if animated and _animated(code): out.append({**base, "url": NOTO + f"{code}/512.webp", "licence": "cc-by", "licence_words": "CC BY 4.0 (Google, Noto Emoji animated)", "title": name + " (animated)", "mb": 0.5})
+        out.append({**base, "url": NOTO + f"{code}/512.png", "licence": "apache-2.0", "licence_words": "Apache 2.0 (Google, Noto Emoji)", "mb": 0.03})
+    return out, None
+SOURCES = {"openverse": openverse, "commons": commons, "archive": archive, "emoji": emoji}      # the names a caller can ask for
+def search(query, kind, option, sources=None, ext=None):
+    """-> (candidates, problems). option: the skill's source option; 'given' searches nothing. sources: only these libraries
+    (names in SOURCES), default all that fit the kind; ext: file types for pictures (see openverse)"""
     if option == "given": return [], ["the skill takes only what you give: nothing is searched"]
     got, bad = [], []
     if kind in ("sound", "music", "picture", "watermark"):
-        for src in (openverse, commons, archive) if kind != "picture" else (openverse, commons):
-            c, p = src(query, "picture" if kind == "watermark" else kind); got += c; bad += [p] if p else []
-    if option == "public" and kind in ("sound", "music", "clip"):
+        for name in sources or (("openverse", "commons", "archive") if kind != "picture" else ("openverse", "commons", "emoji")):
+            src = SOURCES[name]
+            if name == "emoji" and kind != "picture": continue
+            if name == "archive" and kind == "picture": continue
+            c, p = (src(query, kind, ext=ext) if name == "openverse" else src(query, "picture" if kind == "watermark" else kind)); got += c; bad += [p] if p else []
+    if option == "public" and kind in ("sound", "music", "clip") and (not sources or "youtube" in sources):
         c, p = youtube(query + (" sound effect" if kind == "sound" else ""), kind); got += c; bad += [p] if p else []
     return got, bad
 
@@ -184,6 +251,27 @@ def describe_picture(path, model="haiku"):
         im.seek(0); im = im.convert("RGB"); im.thumbnail((512, 512)); b = io.BytesIO(); im.save(b, "JPEG", quality=80)
     d, w = _ask("finder: describe", "DESCRIBE", [b.getvalue()], model=model)
     return str(d.get("description", ""))[:160], [str(t)[:20] for t in (d.get("tags") or [])][:5], w
+
+def sheet(paths, cell=300, cols=3):
+    """up to 6 pictures (a moving one by its middle frame) on one grey sheet, each numbered at its top left -> JPEG bytes"""
+    from PIL import Image, ImageDraw, ImageSequence; import io
+    rows = (len(paths) + cols - 1) // cols; S = Image.new("RGB", (cols * cell, rows * cell), (128, 128, 128)); d = ImageDraw.Draw(S)
+    for i, p in enumerate(paths):
+        x, y = (i % cols) * cell, (i // cols) * cell
+        with Image.open(p) as im:
+            n = getattr(im, "n_frames", 1)
+            if n > 1: im.seek(n // 2)
+            im = im.convert("RGBA"); im.thumbnail((cell - 20, cell - 20), Image.LANCZOS); S.paste(im, (x + (cell - im.width) // 2, y + (cell - im.height) // 2), im)
+        d.rectangle([x, y, x + 34, y + 30], fill=(0, 0, 0)); d.text((x + 8, y + 8), str(i + 1), fill=(255, 255, 0)); d.rectangle([x, y, x + cell - 1, y + cell - 1], outline=(60, 60, 60))
+    b = io.BytesIO(); S.save(b, "JPEG", quality=85); return b.getvalue()
+
+def cards(paths, model="haiku"):
+    """up to 6 pictures looked at together -> ({n: card}, dollars). The cards are what the chooser's tags are made of"""
+    d, w = _ask("finder: cards", "CARDS", [sheet(paths)], model=model); out = {}
+    for c in d.get("cards") or []:
+        try: out[int(c["n"])] = c
+        except (KeyError, ValueError, TypeError): pass
+    return out, w
 
 # ---------- download, check, cut, measure ----------
 # yt-dlp: isolated python (nothing imported from the working folder or the user's site), no config file, no plugins, no commands run
@@ -313,14 +401,18 @@ def cut(path, kind, dest):
     """the useful part of a real file (editing only): a sound from just before it starts to where it has died away, at most LONGEST;
     music and clips from the start, at most LONGEST, with short fades. -> dest"""
     if kind in ("picture", "watermark"):
-        from PIL import Image
+        from PIL import Image, ImageSequence
         with Image.open(path) as im:
             frames = getattr(im, "n_frames", 1)
             if frames > 1:                                   # re-saved frame by frame: nothing that rode along in the file is kept
-                from PIL import ImageSequence
-                dest = os.path.splitext(dest)[0] + ".gif"; fr = [f.convert("RGBA") for f in ImageSequence.Iterator(im)][:600]
-                fr[0].save(dest, save_all=True, append_images=fr[1:], loop=0, duration=im.info.get("duration", 80), disposal=2); return dest
-            dest = os.path.splitext(dest)[0] + ".png"; im.convert("RGBA").save(dest); return dest
+                side = PICTURE_MAX["animated"]; step = 2 if frames > 40 else 1; ms = []; fr = []
+                for k, f in enumerate(ImageSequence.Iterator(im)):
+                    if k % step == 0 and len(fr) < 240:
+                        f = f.convert("RGBA"); f.thumbnail((side, side), Image.LANCZOS); fr.append(f.copy()); ms.append(int(f.info.get("duration") or im.info.get("duration") or 33) * step)
+                if im.format == "WEBP":                      # soft edges and see-through kept (a GIF has only on or off)
+                    dest = os.path.splitext(dest)[0] + ".webp"; fr[0].save(dest, save_all=True, append_images=fr[1:], duration=ms, loop=0, quality=60, method=4, minimize_size=True); return dest
+                dest = os.path.splitext(dest)[0] + ".gif"; fr[0].save(dest, save_all=True, append_images=fr[1:], loop=0, duration=ms, disposal=2); return dest
+            dest = os.path.splitext(dest)[0] + ".png"; f = im.convert("RGBA"); f.thumbnail((PICTURE_MAX["still"],) * 2, Image.LANCZOS); f.save(dest, optimize=True); return dest
     if kind == "clip":
         dest = os.path.splitext(dest)[0] + ".mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", *SAFE_IN, "-i", path, "-t", str(LONGEST["clip"]), "-vf", "scale='min(720,iw)':-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-c:a", "aac", "-b:a", "128k", dest], check=True, timeout=600)
@@ -344,8 +436,10 @@ def sound_words(c, f):
     return f"\"{c['title']}\" ({c['site']}); {f.get('length', 0):.1f} s, {sharp}, peak {f.get('peak')} dB. Not listened to: from its title and measurements only."
 
 # ---------- the whole fetch ----------
-def fetch(line, kind, n=1, skill=None, video=None, scope="skill", tags=(), model="haiku", option=None, est_mb=None):
+def fetch(line, kind, n=1, skill=None, video=None, scope="skill", tags=(), model="haiku", option=None, est_mb=None, sources=None, ext=None, query=None, describe=True):
     """one line of the material list -> up to n files in the index. Checked against the allowance BEFORE each download.
+    sources: only these libraries ("openverse", "commons", "archive", "emoji", "youtube"); ext: file types for pictures ("png,gif,webp");
+    query: the search words when the line is a sentence about what it is for; describe=False: the picture is not looked at here (a later step does it)
     -> {"got": [...], "refused": [...], "problems": [...], "credits": spent on models, "mb": downloaded}"""
     if kind not in ("sound", "music", "picture", "clip", "watermark"): raise ValueError("kind is sound, music, picture, clip or watermark")
     owner = skill if scope == "skill" else video
@@ -361,16 +455,16 @@ def fetch(line, kind, n=1, skill=None, video=None, scope="skill", tags=(), model
         try: R.allow(skill, f"{kind}: {line}", source_class="public", video=video)
         except R.Over as o: res["refused"].append(o.why)
         return res
-    qs, w = queries(line, kind, model); res["dollars"] += w; cands = []; seen = set()
+    qs, w = ([query], 0.0) if query else queries(line, kind, model); res["dollars"] += w; cands = []; seen = set()
     for q in qs:
-        c, bad = search(q, kind, option); res["problems"] += [b for b in bad if b not in res["problems"]]
+        c, bad = search(q, kind, option, sources, ext); res["problems"] += [b for b in bad if b not in res["problems"]]
         for x in c:
             if x["url"] not in seen: seen.add(x["url"]); cands.append(x)
     if not [x for x in cands if R.SOURCE_RANK.get(x["class"], 9) <= R.SOURCE_RANK.get(option, 0)]:      # nothing usable: plainer searches (the line's own words, then fewer)
         pq = plain_query(line).split()
         for q in dict.fromkeys([" ".join(pq), " ".join(pq[:2]), " ".join(pq[1:3]), pq[0] if pq else ""]):
             if not q or q in qs: continue
-            c, bad = search(q, kind, option); res["problems"] += [b for b in bad if b not in res["problems"]]
+            c, bad = search(q, kind, option, sources, ext); res["problems"] += [b for b in bad if b not in res["problems"]]
             for x in c:
                 if x["url"] not in seen: seen.add(x["url"]); cands.append(x)
             if [x for x in cands if R.SOURCE_RANK.get(x["class"], 9) <= R.SOURCE_RANK.get(option, 0)]: break
@@ -405,7 +499,7 @@ def fetch(line, kind, n=1, skill=None, video=None, scope="skill", tags=(), model
                 else:
                     from PIL import Image
                     with Image.open(out) as im: facts = {"width": im.width, "height": im.height}
-                    if model:
+                    if model and describe:
                         desc, more, w = describe_picture(out, model); res["dollars"] += w
                     else: desc = f"\"{c['title']}\" ({c['site']}). Not looked at."
                 size = os.path.getsize(out) / 1e6
