@@ -27,7 +27,7 @@ def _has(name): return _file_of(name) is not None
 def names(): return sorted(os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(SKILLS, "*.skill")) if re.fullmatch(r"[a-z0-9_]+", os.path.splitext(os.path.basename(f))[0]))
 SHAPE = {"style": dict, "needs": _list, "writer": dict, "beats": dict, "pieces": dict, "frame": dict, "jobs": _list, "checks": _list, "judge": dict, "rules": _list,
          "measured": dict, "examples": _list, "history": _list, "material": _list, "consts": dict, "timing": dict, "video": dict, "private": dict, "trial": _list,
-         "open_questions": _list, "material_missing": _list, "sound": dict, "allowance": dict, "title": str, "about": str, "note": str, "state": str, "id": str, "name": str}
+         "open_questions": _list, "material_missing": _list, "sound": dict, "allowance": dict, "workflow": dict, "title": str, "about": str, "note": str, "state": str, "id": str, "name": str}
 def _depth(x, most=64):
     st = [(x, 1)]
     while st:
@@ -67,6 +67,7 @@ def validate(d, where="the file"):
         import resources
         try: resources.check_allowance(d["allowance"])
         except ValueError as e: raise SkillError(f"the allowance of this skill: {e} ({where})")
+    if d.get("workflow") is not None: wf_check(d["workflow"], where)
     return d
 _MEM = {}
 def _read(path):
@@ -195,6 +196,7 @@ def show(name):
             m["path"] = pm.get("path")
             if _m_ok({"id": m.get("id"), **pm}): m["have"] = bool(m["path"] and os.path.exists(m["path"])) or bool(m.get("there_in")); m.pop("trusted", None)
             else: m.update(have=bool(m.get("there_in")), trusted=False, note="given on another PC: give it again")
+    if isinstance(d.get("workflow"), dict): d["workflow"]["trusted"] = wf_trusted(d["workflow"], p)
     if d.get("skill"): d.update({k: v for k, v in zip(("stage", "next", "counts"), path_parts(name, d))})
     return d
 def path_parts(name, d):
@@ -204,13 +206,14 @@ def _stored(name, d, priv):
     """the dict written to the file: the view's paths go back into the private part (only signed ones are carried)"""
     d = copy.deepcopy(d)
     for k in ("stage", "next", "counts"): d.pop(k, None)
+    if isinstance(d.get("workflow"), dict): d["workflow"].pop("trusted", None)
     d["examples"] = [{k: e.get(k) for k in ("name", "seconds", "items", "hash")} for e in priv.get("examples") or []] if priv.get("examples") else [{k: v for k, v in e.items() if k not in ("path", "trusted")} for e in d.get("examples") or []]
     for m in d.get("material") or []:
         for k in ("path", "trusted", "note"): m.pop(k, None)
     d = _derived(name, d)
     for k in ("stage", "next", "counts"): d.pop(k, None)
     d, rep = scrub(d, priv); d["privacy"] = rep
-    if priv.get("examples") or priv.get("material"): d["private"] = {"note": PRIVATE_NOTE, **priv}
+    if priv.get("examples") or priv.get("material") or priv.get("workflow"): d["private"] = {"note": PRIVATE_NOTE, **priv}
     else: d.pop("private", None)
     return d
 def _write(name, d, priv):
@@ -469,6 +472,10 @@ def answer(name, id, choice, note="", scope=None):
     """as formats.answer; a note with "from now on" is also learnt by the skill (skills.learn); an accepted "watch" counts for the trial (kept in the file)"""
     r = formats.answer(name, id, choice, note, scope)
     it = r["item"]
+    if it.get("kind") == "compare" and it.get("tryout") and it.get("job") and _has(name):     # a try-out of a workflow job: the owner settled the pair
+        w = wf(show(name)) or {}; t = next((x for x in ((w.get("jobs") or {}).get(it["job"]) or {}).get("tryouts") or [] if x.get("id") == it["tryout"]), None)
+        if t: tryout_result(name, it["job"], {**t, "verdict": "held" if choice in (it.get("crew"), "same") else "lost", "by": "owner"})
+        return r
     if it.get("kind") == "compare" and it.get("crew") and _has(name):        # the owner settles a pair: the skill's model jobs are proven (or not) on a whole video
         holds = choice in (it["crew"], "same")
         def f(d):
@@ -534,7 +541,7 @@ def inputs(d):
         if n.get("material"): continue
         t = "files" if n.get("many") else KINDS_IN.get(n.get("kind"), "file")
         out.append({"id": n["id"], "type": t, "kind": n.get("kind"), "what": n.get("what", ""), "required": n.get("required", True), **({"pattern": n["pattern"]} if n.get("pattern") else {})})
-    if not any(x["type"] == "text" for x in out): out.append({"id": "text", "type": "text", "what": "what happens in it, or the idea or script", "required": True})
+    if not any(x["type"] == "text" for x in out): out.append({"id": "text", "type": "text", "what": "what happens in it, or the idea or script", "required": not wf(d)})
     if any(x["type"] == "recording" for x in out): out.append({"id": "stretch", "type": "seconds", "what": "which stretch of the recording (from, to); empty = all of it", "required": False})
     return out
 def give(name, id, path):
@@ -965,7 +972,8 @@ def measured_cost(step, model, dollars):
             safe.write_json(COSTS, T)
     except (OSError, TimeoutError): pass
 FIRST_GUESS = {"take_apart": (0.5, 1.6), "fix": (0.15, 0.35), "learning": (0.05, 0.5), "material": (0.0005, 0.003), "replay_beats": (0.001, 0.12), "write": (0.002, 0.12),
-               "learn": (0.1, 0.6), "judge_pair": (0.04, 0.14), "crew": (0.0, 0.03), "reader": (0.4, 1.0)}
+               "learn": (0.1, 0.6), "judge_pair": (0.04, 0.14), "crew": (0.0, 0.03), "reader": (0.4, 1.0),
+               "crew_job:haiku": (0.002, 0.04), "crew_job:sonnet": (0.02, 0.35), "crew_job:opus": (0.08, 1.5), "crew_job:fable": (0.08, 1.5)}
 def price(step, model=None, n=1):
     """(low, high, from) of n calls of one step, from the measured table (else a first guess, said so)"""
     T = (costs().get("steps") or {}).get(step) or {}; c = T.get(str(model)) if model else None
@@ -1205,7 +1213,9 @@ def flagship_for(name, files):
     return None
 def run(name, input, go=False, resume=None):  # noqa: A002
     """input = {files, text, title} -> the plan (from the measured table), or the run started in the background; resume = a run id to go on with"""
-    d = show(name); cmd = [sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(TOOLS, "skill_run.py"), name, "--text", input.get("text", ""), "--title", input.get("title") or d.get("title", name)]
+    d = show(name)
+    if wf(d): return wf_run(name, d, input, go, resume)
+    cmd = [sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(TOOLS, "skill_run.py"), name, "--text", input.get("text", ""), "--title", input.get("title") or d.get("title", name)]
     for f in input.get("files") or []: cmd += ["--file", f]
     who_ = str((d.get("writer") or {}).get("who", "opus")); who_ = who_ if who_ in MODELS else "opus"
     wl, wh, f1 = price("write", who_); cl, ch, f2 = price("crew")
@@ -1282,3 +1292,335 @@ def learn(name, note, scope="from now on", model="opus"):
     return {"version": new["version"], "changed": o.get("touched") or [], "check": {"ok": not broke, "why": f"the examples rebuilt from their beats: before {before}, after {after} (0-10; a note that changes the look moves them on purpose)"},
             "cost": round(w, 4), "file": _file_of(name)}
 def _example_beats(name): return example_beats(name)
+
+# ==================== a WORKFLOW of agents in the skill (the owner's own design) ====================
+# One skill file may hold `workflow`: its agents (instructions, model, effort, tools), its stages in order - a stage of crew steps (who needs
+# what, steps done by code, one agent per part, send-backs), a STOP for the owner ("he approves the script", "he records the side footage")
+# or a service step (the voice) - and per job: the model now, a draft model, how far it is proven, the measured credits and seconds, its
+# try-outs. Data only. The crew engine runs it (engine/crew.py loads `crew_parts()`), so there is one engine, not two. A workflow is signed
+# with this PC's key when the app itself writes it (adopt, the owner's changes on the canvas): one from elsewhere, or edited by hand,
+# is shown but never run until it is adopted here again.
+WF_STEP_KEYS = {"id", "title", "about", "agent", "code", "needs", "each", "only", "gives", "back_to", "rounds", "task", "hears", "makes", "file", "what", "tell", "skip_if", "model_file", "uses"}
+WF_STOP_KINDS = ("approve", "record", "look", "other"); WF_SERVICES = ("voice",); WF_PROOF = ("not tested", "tested alone", "whole video")
+WF_GIVEN = ("folder", "recording", "state", "script", "example", "idea", "music", "plan", "title")      # what an input may be handed to the crew as
+def wf(d):
+    """the skill's workflow, or None"""
+    w = (d or {}).get("workflow"); return w if isinstance(w, dict) and w.get("stages") else None
+def _wid(x): return isinstance(x, str) and bool(re.fullmatch(r"[a-z0-9_]{1,40}", x))
+def wf_check(w, where="the file"):
+    """the shape of a workflow, in plain words when it is wrong"""
+    def bad(m): raise SkillError(f"the workflow of this skill: {m} ({where})")
+    A, S, J = w.get("agents") or {}, w.get("stages") or [], w.get("jobs") or {}
+    if not isinstance(A, dict) or not isinstance(S, _list) or not isinstance(J, dict): bad("agents and jobs must be objects, stages a list")
+    for i, a in A.items():
+        if not _wid(i) or not isinstance(a, dict): bad(f"the agent '{i}' is not well formed")
+        if a.get("model") not in MODELS: bad(f"the agent '{i}' has the model '{a.get('model')}' ({', '.join(MODELS)})")
+        if a.get("effort", "low") not in ("low", "medium", "high"): bad(f"the agent '{i}' has an effort the app does not know")
+        if not isinstance(a.get("tools") or [], _list) or any(t not in ("edit", "look") for t in a.get("tools") or []): bad(f"the agent '{i}' may only have the tools edit and look")
+        if not isinstance(a.get("prompt"), str) or not a["prompt"].strip() or len(a["prompt"]) > 60000: bad(f"the agent '{i}' has no instructions, or too long ones")
+    seen = set()
+    for st in S:
+        if not isinstance(st, dict) or not _wid(st.get("id")) or st["id"] in seen: bad("every stage needs an id of its own (a-z, 0-9, _)")
+        seen.add(st["id"])
+        if st.get("stop") is not None:
+            sp = st["stop"]
+            if not isinstance(sp, dict) or sp.get("kind") not in WF_STOP_KINDS or not str(sp.get("asks") or "").strip(): bad(f"the stop '{st['id']}' needs a kind ({', '.join(WF_STOP_KINDS)}) and what it asks")
+            continue
+        if st.get("service") is not None:
+            sv = st["service"]
+            if not isinstance(sv, dict) or sv.get("name") not in WF_SERVICES: bad(f"the service step '{st['id']}' names a service the app does not have")
+            continue
+        steps = st.get("steps")
+        if not isinstance(steps, _list) or not steps: bad(f"the stage '{st['id']}' has no steps")
+        ids = [x.get("id") for x in steps if isinstance(x, dict)]
+        for x in steps:
+            if not isinstance(x, dict) or not _wid(x.get("id")): bad(f"a step of '{st['id']}' has no id")
+            extra = set(x) - WF_STEP_KEYS
+            if extra: bad(f"the step '{st['id']}/{x['id']}' holds what a step may not hold: {', '.join(sorted(extra))}")
+            if bool(x.get("agent")) == bool(x.get("code")): bad(f"the step '{st['id']}/{x['id']}' must be done by one agent or by code")
+            if x.get("agent") and x["agent"] not in A: bad(f"the step '{st['id']}/{x['id']}' names the agent '{x['agent']}', which the workflow does not hold")
+            if x.get("code") and not _wid(x["code"]): bad(f"the step '{st['id']}/{x['id']}' names a code that is not a plain name")
+            if any(n not in ids for n in x.get("needs") or []) or (x.get("back_to") and x["back_to"] not in ids): bad(f"the step '{st['id']}/{x['id']}' needs or sends back to a step that is not in its stage")
+            if x.get("file") is not None and (not isinstance(x["file"], str) or PATHLIKE.search(x["file"]) or os.path.isabs(x["file"])): bad("a step may only name a file inside the video's own folder")
+    for k, j in J.items():
+        if not isinstance(j, dict): bad(f"the job '{k}' is not an object")
+        if j.get("model") is not None and j["model"] not in MODELS: bad(f"the job '{k}' has a model the app does not know")
+        if (j.get("draft") or {}).get("model") not in (None,) + MODELS: bad(f"the draft of '{k}' has a model the app does not know")
+        if j.get("proven") not in (None,) + WF_PROOF: bad(f"the job '{k}' says it is proven as '{j.get('proven')}'")
+        if any(m not in MODELS for m in j.get("trying") or []): bad(f"the job '{k}' tries a model the app does not know")
+    for r in w.get("resources") or []:
+        if not isinstance(r, dict) or not _wid(r.get("id")) or (r.get("app") is not None and (PATHLIKE.search(str(r["app"])) or os.path.isabs(str(r["app"])))): bad("a resource needs an id, and may name only a folder inside the app")
+    def walk(x, at):
+        if isinstance(x, str) and PATHLIKE.search(x): bad(f"'{at}' names a file or folder outside the app: a workflow names no paths")
+        if isinstance(x, dict): [walk(v, f"{at}.{k}") for k, v in x.items()]
+        elif isinstance(x, _list): [walk(v, at) for v in x]
+    walk({k: v for k, v in w.items() if k != "agents"}, "workflow")
+    return w
+def wf_digest(w): return hashlib.sha1(json.dumps({"agents": w.get("agents"), "stages": w.get("stages"), "resources": w.get("resources")}, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+def wf_trusted(w, priv): return _ok(((priv or {}).get("workflow") or {}).get("sig"), "workflow", wf_digest(w))
+def _wf_put(name, d, why, cost=0.0):
+    """write the skill with its workflow signed by this PC (only the app's own code calls this)"""
+    with _locked(name):
+        p = private(name) if _has(name) else {"examples": [], "material": {}}
+        p["workflow"] = {"sig": _sig("workflow", wf_digest(d["workflow"])), "when": now()}
+        d["workflow"].pop("trusted", None); return _put(name, d, why, cost, private_part=p)
+def job_keys(w):
+    """every job of a workflow in order: (key "stage/step", stage, step) for agent and code steps, (stage id, stage, None) for stops and services"""
+    out = []
+    for st in w.get("stages") or []:
+        if st.get("steps"): out += [(f"{st['id']}/{x['id']}", st, x) for x in st["steps"]]
+        else: out.append((st["id"], st, None))
+    return out
+def job_model(w, key):
+    """the model a job runs with now: the proven choice of the job, else its agent's own"""
+    st, x = next(((s, x) for k, s, x in job_keys(w) if k == key), (None, None))
+    if not x or not x.get("agent"): return None
+    return ((w.get("jobs") or {}).get(key) or {}).get("model") or (w.get("agents") or {}).get(x["agent"], {}).get("model")
+def wf_flow_id(n, stage, variant=None): return f"sk__{n}__{stage}" + (f"__try__{variant[0].replace('/', '_')}__{variant[1]}" if variant else "")
+def wf_agent_id(n, stage, step, model): return f"sk__{n}__{stage}__{step}__{model}"
+_PARTS = {"key": None, "v": None}
+def crew_parts():
+    """the agents and flows that the skills' workflows hold, in the crew's own form (engine/crew.py adds them to its own). Only signed workflows.
+    -> {"agents": [{id, title, about, model, effort, tools ("edit, look"), prompt, made_by: "skill", skill}], "flows": [{id, name, about, steps, skill, stage, video?}]}"""
+    key = tuple((n, os.path.getmtime(f)) for n in names() if (f := _file_of(n)))
+    if _PARTS["key"] == key: return copy.deepcopy(_PARTS["v"])
+    agents, flows, seen = [], [], set()
+    for n in names():
+        try: raw = _read(_file_of(n))
+        except SkillError: continue
+        w = raw.get("workflow")
+        if not isinstance(w, dict) or not w.get("stages") or not wf_trusted(w, raw.get("private")): continue
+        A, J = w.get("agents") or {}, w.get("jobs") or {}
+        for st in w["stages"]:
+            if not st.get("steps"): continue
+            for v in [None] + [(k, m) for k, j in J.items() if k.startswith(st["id"] + "/") for m in j.get("trying") or []]:
+                steps = []
+                for x in st["steps"]:
+                    y = {k: copy.deepcopy(val) for k, val in x.items() if k != "uses"}
+                    if x.get("agent"):
+                        jk = f"{st['id']}/{x['id']}"; a = A[x["agent"]]; model = (v[1] if v and v[0] == jk else None) or (J.get(jk) or {}).get("model") or a["model"]
+                        y["agent"] = aid = wf_agent_id(n, st["id"], x["id"], model)
+                        if aid not in seen:
+                            seen.add(aid); agents.append({"id": aid, "title": a.get("title") or x["agent"], "about": a.get("about") or "", "model": model, "effort": a.get("effort", "low"), "tools": ", ".join(a.get("tools") or []), "prompt": a["prompt"], "made_by": "skill", "skill": n})
+                    steps.append(y)
+                flows.append({"id": wf_flow_id(n, st["id"], v), "name": f"{raw.get('title') or n}: {st.get('title') or st['id']}" + (f" (try-out: {v[1].capitalize()} for {v[0]})" if v else ""), "about": st.get("about") or "",
+                              "needs_from_you": "", "made_by": "skill", "skill": n, "stage": st["id"], **({"video": False} if st.get("video") is False else {}), "steps": steps})
+    _PARTS.update(key=key, v={"agents": agents, "flows": flows}); return copy.deepcopy(_PARTS["v"])
+
+# ---------- adopt: crew flows (crew/flows/*.json, crew/agents/*.md) -> one skill with their agents; again = updated, what the skill learnt is kept ----------
+CREW = os.path.join(APP, "crew")
+def _crew_agent(i):
+    f = os.path.join(CREW, "agents", f"{i}.md")
+    s = _open(f, encoding="utf-8-sig").read().replace("\r\n", "\n"); m = re.match(r"\s*---\n(.*?)\n---\n(.*)", s, re.S)
+    if not m: raise SkillError(f"the agent {i} has no header (crew/agents/{i}.md)")
+    a = {"title": "", "about": "", "model": "sonnet", "effort": "low", "tools": ""}
+    for l in m[1].splitlines(): k, _, v = l.partition(":"); a[k.strip()] = v.strip()
+    return {"title": a["title"] or i, "about": a["about"], "model": a["model"] if a["model"] in MODELS else "sonnet", "effort": a["effort"] if a["effort"] in ("low", "medium", "high") else "low",
+            "tools": [t.strip() for t in a["tools"].split(",") if t.strip() in ("edit", "look")], "prompt": m[2].strip(), "from": f"crew/agents/{i}.md", "hash": hashlib.sha1(m[2].strip().encode("utf-8")).hexdigest()[:12]}
+# the owner's Among Us workflow (OWNER DESIGN.md): which crew flows, in which order, and where he is asked. Data for adopt_workflow, nothing else
+AMONG_US = {
+    "title": "Among Us Short (your workflow)", "workflow_about": "The owner's own workflow (his design of 2026-12-20): crew stages, stops for him, the voice service. Run by the crew engine.",
+    "about": "A Short from one Among Us recording: a script writer picks the cuts and asks for side footage, you approve, the voice comes first, then the allocator, effects, animations, captions and music, a fit check and a rater. You are asked at every stop.",
+    "needs": [{"id": "recording", "what": "the analyzed recording (its '- state.md' beside it)", "kind": "video", "required": True, "given_as": "recording"},
+              {"id": "folder", "what": "the video's work folder (script, voice, side footage, audio go in it)", "kind": "folder", "required": True, "given_as": "folder"}],
+    "resources": [{"id": "stickers", "what": "Stickers and memes", "held": ["picture", "sticker", "meme"], "why": "agent 2 picks stickers that say what the sentence says"},
+                  {"id": "anim", "what": "Animation pieces (in the game's look)", "app": "crew/kit", "why": "agent 3 names a piece instead of animating from scratch"},
+                  {"id": "music", "what": "Background music", "held": ["music"], "or_input": "folder", "why": "agent 4 lays the music; the video's folder audio/ may hold it"}],
+    "stages": [
+        {"id": "script", "title": "Write the script", "flow": "write_short_script", "video": False},
+        {"id": "approve_script", "title": "You approve the script", "stop": {"kind": "approve", "asks": "Read the script (script/1 - script to approve.md in the video's folder). Correct it, or say it is approved: nothing else starts before you do.", "gives": "the approved script"}},
+        {"id": "record_side", "title": "You record the side footage", "stop": {"kind": "record", "asks": "Record the side footage the script asks for (chat typing: your colour and what to type) and put the clips in the folder 'side footage' of the video's folder. If it asks for none, say done.", "gives": "the side footage"}, "uses": ["in:folder"]},
+        {"id": "voice", "title": "Write the voice file", "flow": "prepare_voice", "video": False},
+        {"id": "voice_yes", "title": "You say yes to the voice", "stop": {"kind": "approve", "asks": "Read the voice file (script/2 - voice.md). Say yes to record it: Google's voice is a paid service, about 17 credits for every 1,000 characters.", "gives": "your yes for the voice"}},
+        {"id": "voice_record", "title": "Record the voice", "service": {"name": "voice", "file": "script/2 - voice.md", "into": "voice"}, "uses": ["service:voice", "in:folder"]},
+        {"id": "video", "title": "Make the video", "flow": "make_short", "video": True},
+        {"id": "look", "title": "You look at it", "stop": {"kind": "look", "asks": "Watch the video and read the rater's verdict. Say what to change, or accept it. Nothing is changed until you say so.", "gives": "your verdict"}}],
+    "uses": {"script/read": ["in:recording"], "video/setup": ["in:recording", "in:folder"], "video/effects": ["res:stickers"], "video/animate": ["res:anim"], "video/finish": ["res:music"]},
+}
+def adopt_workflow(name="among_us_short", spec=None):
+    """crew flows -> skills/<name>.skill with a workflow (agents copied from crew/agents/*.md). Adopting again takes the crew's new steps and
+    instructions and KEEPS what the skill learnt: the model chosen per job, drafts, proofs, measured credits and seconds, try-outs, rules, history.
+    A job whose agent's instructions changed since its proof is marked so. -> {name, file, did: adopted|updated, carried, not_carried, changed}"""
+    spec = spec or AMONG_US; name = _slug(name); agents, stages, left, changed = {}, [], [], []
+    for st in spec["stages"]:
+        if st.get("flow"):
+            fl = safe.read_json(os.path.join(CREW, "flows", st["flow"] + ".json"))
+            if not isinstance(fl, dict) or not fl.get("steps"): raise SkillError(f"there is no crew flow '{st['flow']}' (crew/flows/{st['flow']}.json)")
+            steps = []
+            for s in fl["steps"]:
+                y = {k: copy.deepcopy(v) for k, v in s.items() if k in WF_STEP_KEYS}; drop = sorted(set(s) - WF_STEP_KEYS)
+                if drop: left.append(f"{st['id']}/{s.get('id')}: {', '.join(drop)}")
+                if s.get("agent") and s["agent"] not in agents: agents[s["agent"]] = _crew_agent(s["agent"])
+                u = spec.get("uses", {}).get(f"{st['id']}/{s.get('id')}")
+                if u: y["uses"] = _list(u)
+                steps.append(y)
+            stages.append({"id": st["id"], "title": st.get("title") or fl.get("name") or st["id"], "about": fl.get("about") or "", "from_flow": st["flow"], "video": st.get("video", fl.get("video", True)) is not False, "steps": steps})
+            if stages[-1]["video"]: stages[-1].pop("video")
+            else: stages[-1]["video"] = False
+        elif st.get("steps"):                                                # a stage written in the spec itself, with the spec's own agents
+            for x in st["steps"]:
+                if x.get("agent") and x["agent"] not in agents:
+                    a = (spec.get("agents") or {}).get(x["agent"])
+                    if not isinstance(a, dict): raise SkillError(f"the step '{st['id']}/{x.get('id')}' names the agent '{x['agent']}', which the spec does not hold")
+                    agents[x["agent"]] = {**copy.deepcopy(a), "hash": hashlib.sha1(str(a.get("prompt", "")).strip().encode("utf-8")).hexdigest()[:12]}
+            stages.append(copy.deepcopy(st))
+        else: stages.append(copy.deepcopy(st))
+    old = show(name) if _has(name) else None; ow = wf(old) or {}
+    jobs = copy.deepcopy(ow.get("jobs") or {})
+    for i, a in agents.items():
+        was = (ow.get("agents") or {}).get(i)
+        if was and was.get("hash") != a["hash"]:
+            changed.append(i)
+            for k, st, x in job_keys({"stages": stages}):
+                if x and x.get("agent") == i and k in jobs: jobs[k]["instructions_changed"] = now()
+    keys = {k for k, _, _ in job_keys({"stages": stages})}
+    for k, st, x in job_keys({"stages": stages}):
+        if st.get("stop"): continue
+        j = jobs.setdefault(k, {}); j.setdefault("proven", "not tested")
+        if x and x.get("agent"): j.setdefault("model", agents[x["agent"]]["model"])
+    gone = [k for k in jobs if k not in keys]
+    for k in gone: jobs[k]["gone"] = True
+    w = {"about": spec.get("workflow_about") or "A workflow of agents: crew stages, stops for you, service steps. Run by the crew engine.", "from": [s["flow"] for s in spec["stages"] if s.get("flow")], "adopted": now(),
+         "agents": agents, "stages": stages, "jobs": jobs, "resources": copy.deepcopy(spec.get("resources") or [])}
+    wf_check(w, "the crew flows")
+    if old:
+        d = old; d["workflow"] = w; d["needs"] = copy.deepcopy(spec.get("needs") or []); why = "adopted again from the crew flows" + (f"; new instructions for {', '.join(changed)}" if changed else ""); did = "updated"
+    else:
+        d = {"skill": 1, "id": "s-" + uuid.uuid4().hex[:8], "name": name, "title": spec.get("title") or name, "about": spec.get("about") or "", "state": "ready", "note": "Made by a workflow of agents (the crew engine runs it); you are asked at every stop.",
+             "version": 0, "made": now(), "video": {"shape": "short"}, "style": {"summary": "", "findings": [], "tryouts": []}, "needs": copy.deepcopy(spec.get("needs") or []), "writer": {}, "jobs": [], "checks": [],
+             "judge": {"by": ["sonnet", "opus"], "fps": 2, "orders": 2}, "rules": [], "measured": {}, "examples": [], "history": [], "workflow": w}
+        why = "adopted from the crew flows " + ", ".join(w["from"]); did = "adopted"
+    validate({**d, "workflow": {k: v for k, v in w.items()}}, "the adopted workflow")
+    _wf_put(name, d, why)
+    return {"name": name, "file": _file_of(name), "did": did, "carried": [f"{len(agents)} agents", f"{len(stages)} stages ({sum(1 for s in stages if s.get('stop'))} stops for you)", "the models, proofs and costs learnt before" if old else "the agents' own models"],
+            "not_carried": left, "changed": changed, "gone": gone}
+
+# ---------- the owner's changes: a model per job is a DRAFT until a whole video proves it ----------
+def set_job_model(name, key, model):
+    """the owner picks a model for one job on the canvas: kept as a draft; the job runs with its proven model until a try-out holds on a whole video
+    -> the job"""
+    if model not in MODELS: raise SkillError(f"'{model}' is not a model of the app ({', '.join(MODELS)})")
+    d = show(name); w = wf(d)
+    if not w: raise SkillError("this skill has no workflow")
+    if job_model(w, key) is None: raise SkillError(f"'{key}' is not a job done by an agent")
+    j = w.setdefault("jobs", {}).setdefault(key, {})
+    if model == job_model(w, key): j.pop("draft", None); why = f"{key}: the draft model was taken back"
+    else: j["draft"] = {"model": model, "when": now(), "note": "a draft until a whole video proves it"}; why = f"{key}: draft model {model} (not proven yet)"
+    _wf_put(name, d, why); return wf(show(name))["jobs"][key]
+def job_measured(name, key, rec):
+    """one run of one job into the skill: the last 10 per job ({run, model, credits, seconds, state, tryout?})"""
+    def f(d):
+        w = wf(d)
+        if not w: return
+        j = w.setdefault("jobs", {}).setdefault(key, {}); j["runs"] = (j.get("runs") or [])[-9:] + [rec]
+        if not rec.get("tryout"): j["last"] = rec
+    with _locked(name):
+        d = show(name); f(d); _put(name, d, None)
+
+# ---------- making a video with a workflow: the plan (from what each job really cost), the run (tools/skill_run.py), the stops, the try-outs ----------
+def wf_given(d, files):
+    """the files given for a video -> what the crew is handed ({folder, recording, ...}) by the skill's needs (`given_as`)"""
+    g, ext = {}, {"video": (".mp4", ".mov", ".mkv", ".webm"), "audio": (".wav", ".mp3", ".m4a", ".ogg"), "picture": (".png", ".jpg", ".jpeg", ".webp"), "text": (".md", ".txt")}
+    for nd in d.get("needs") or []:
+        k = nd.get("given_as")
+        if k not in WF_GIVEN: continue
+        if nd.get("kind") == "folder": f = next((x for x in files if os.path.isdir(x)), None)
+        else: f = next((x for x in files if os.path.isfile(x) and (not ext.get(nd.get("kind")) or str(x).lower().endswith(ext[nd["kind"]]))), None)
+        if f: g[k] = os.path.abspath(f).replace("\\", "/")
+    return g
+def wf_job_price(w, key, model=None):
+    """(low, high, from) of one job: its own measured runs with that model, else the measured table, else a first guess"""
+    model = model or job_model(w, key); R = [r for r in ((w.get("jobs") or {}).get(key) or {}).get("runs") or [] if r.get("model") == model and isinstance(r.get("dollars"), (int, float)) and r.get("state") == "done"]
+    if R: L = [r["dollars"] for r in R]; return round(min(L), 4), round(max(L), 4), "measured"
+    return price("crew_job:" + str(model))
+def stop_answer(name, rec, sid):
+    """the owner's answer to a stop of a run: the choice, or None while it waits"""
+    q = ((rec or {}).get("steps") or {}).get(sid, {}).get("queue")
+    if not q: return None
+    it = next((x for x in formats.queue(_slug(name)) if x.get("id") == q), None)
+    return ((it or {}).get("answer") or {}).get("choice") if it else None
+STOP_GO_ON = ("done", "approved", "yes", "accept")
+def wf_plan(name, d, rec=None, start=None):
+    """the plan of what runs now, up to the next stop for the owner -> {steps, estimate, waits?}"""
+    w = wf(d); done = (rec or {}).get("steps") or {}; steps, lo, hi, waits = [], 0.0, 0.0, None; on = start is None
+    for st in w["stages"]:
+        on = on or st["id"] == start
+        if not on or (done.get(st["id"]) or {}).get("done"): continue
+        if st.get("stop"):
+            if (stop_answer(name, rec, st["id"]) or "") in STOP_GO_ON: continue
+            steps.append({"id": st["id"], "kind": "stop", "title": f"Then it waits for you: {st.get('title') or st['id']}", "asks": st["stop"]["asks"], "low": 0.0, "cost": 0.0}); waits = st["id"]; break
+        if st.get("service"):
+            c = 0.0
+            if st["service"]["name"] == "voice":
+                import credits as C
+                f = os.path.join(str((rec or {}).get("given", {}).get("folder") or ""), st["service"].get("file") or "")
+                try: c = C.voice_dollars(len(_open(f, encoding="utf-8").read()) // 2)
+                except (OSError, AttributeError): c = 0.03
+            steps.append({"id": st["id"], "kind": "service", "title": st.get("title") or st["id"], "low": round(c * 0.8, 4), "cost": round(c, 4)}); lo += c * 0.8; hi += c; continue
+        J = []; a = b = 0.0
+        for x in st["steps"]:
+            k = f"{st['id']}/{x['id']}"
+            if not x.get("agent"): J.append({"key": k, "who": "code"}); continue
+            l, h, fr = wf_job_price(w, k); many = 4 if x.get("each") else 1; rounds = 1 + int(x.get("rounds") or 0) if any(y.get("back_to") == x["id"] for y in st["steps"]) else 1
+            a += l * many; b += h * many * rounds; J.append({"key": k, "who": job_model(w, k), "from": fr})
+        steps.append({"id": st["id"], "kind": "crew", "title": st.get("title") or st["id"], "low": round(a, 4), "cost": round(b, 4), "jobs": J}); lo += a; hi += b
+    return {"steps": steps, "estimate": {"low": round(lo, 3), "high": round(hi, 3), "from": "measured where a job ran before, else a first guess",
+            "why": "each job's own runs with its model (parts counted as 4, a send-back as one more round); it stops at the next stop and waits for you"}, **({"waits": waits} if waits else {})}
+def wf_run(name, d, input, go=False, resume=None):  # noqa: A002
+    rec = safe.read_json(formats.home(_slug(name), "runs", _ex(resume), "run.json")) if resume else None
+    cmd = [sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(TOOLS, "skill_run.py"), name, "--title", input.get("title") or d.get("title", name)]
+    for f in input.get("files") or []: cmd += ["--file", f]
+    import credits as C
+    plan = wf_plan(name, d, rec); plan["given"] = (rec or {}).get("given") or wf_given(d, input.get("files") or [])
+    miss = [nd["what"] for nd in d.get("needs") or [] if nd.get("required", True) and nd.get("given_as") in WF_GIVEN and nd["given_as"] not in plan["given"]]
+    if miss: plan["missing"] = miss; plan["note"] = "Not given yet: " + "; ".join(miss)
+    if not (wf(d) or {}).get("trusted"): plan["note"] = "This workflow was not written by this app (another PC, or changed by hand): adopt it again here before it runs."
+    plan = C.add_credits(plan)
+    if not go: return {"plan": plan, "command": cmd}
+    if plan.get("missing") or not wf(d).get("trusted"): raise SkillError(plan["note"])
+    b = busy()
+    if b: return {"busy": b, "plan": plan}
+    cmd.append("--go")
+    if resume: cmd += ["--resume", _ex(resume)]
+    os.makedirs(formats.home(_slug(name), "runs"), exist_ok=True)
+    p = subprocess.Popen(cmd, cwd=APP, stdout=_open(formats.home(_slug(name), "runs", "last_log.txt"), "w", encoding="utf-8"), stderr=subprocess.STDOUT, env={**os.environ, "PYTHONIOENCODING": "utf-8"}, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    return {"job": f"{name}-run", "pid": p.pid, "command": cmd}
+def tryout_plan(name, key, models, base):
+    """try this job with these models: the job's stage again on the same inputs as the run `base`, once per model -> {plan, command}"""
+    d = show(name); w = wf(d); models = [m for m in dict.fromkeys(models) if m]
+    if not w or job_model(w, key) is None: raise SkillError(f"'{key}' is not a job done by an agent")
+    if any(m not in MODELS for m in models) or not models: raise SkillError(f"try it with models of the app: {', '.join(MODELS)}")
+    rec = safe.read_json(formats.home(_slug(name), "runs", _ex(base), "run.json")); st = key.split("/")[0]
+    if not rec or not ((rec.get("steps") or {}).get(st) or {}).get("done"): raise SkillError("a try-out replays a job on the inputs of a video where its stage was done: choose such a video")
+    S = next(s for s in w["stages"] if s["id"] == st); whole = S.get("video", True) is not False and bool(rec.get("video_file"))
+    base_cost = sum(j.get("dollars") or 0 for j in rec["steps"][st].get("jobs") or [])
+    steps = []
+    for m in models:
+        l, h, fr = wf_job_price(w, key, m); now_ = ((w["jobs"].get(key) or {}).get("last") or {}).get("dollars") or 0.0; rest = max(0.0, base_cost - now_)
+        steps.append({"id": m, "title": f"{m.capitalize()} does '{key}': the stage '{S.get('title')}' again on the same inputs" + ("; then a blind compare of the two whole videos" if whole else " (scored by its checks; a whole video proves it later)"), "low": round(rest + l, 4), "cost": round(rest + h + (price("judge_pair", None, 4)[1] if whole else 0), 4)})
+    import credits as C
+    plan = C.add_credits({"steps": steps, "estimate": {"low": round(sum(x["low"] for x in steps), 3), "high": round(sum(x["cost"] for x in steps), 3), "from": "the stage's cost in that video, with this job's own price per model"}, "whole": whole})
+    return {"plan": plan, "command": [sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(TOOLS, "skill_run.py"), name, "--tryout", key, "--models", ",".join(models), "--base", _ex(base), "--go"]}
+def tryout(name, key, models, base, go=False, judge=True):
+    """go=False: the plan; go=True: the try-out starts in the background (the job's draft models are written into the file as `trying`, so the crew has them)"""
+    p = tryout_plan(name, key, models, base)
+    if not go: return p
+    b = busy()
+    if b: return {"busy": b, **p}
+    d = show(name); j = wf(d)["jobs"].setdefault(key, {}); j["trying"] = sorted(set((j.get("trying") or [])) | set(models)); _wf_put(name, d, None)
+    cmd = p["command"] + ([] if judge else ["--no-judge"]); os.makedirs(formats.home(_slug(name), "runs"), exist_ok=True)
+    pr = subprocess.Popen(cmd, cwd=APP, stdout=_open(formats.home(_slug(name), "runs", "last_tryout_log.txt"), "w", encoding="utf-8"), stderr=subprocess.STDOUT, env={**os.environ, "PYTHONIOENCODING": "utf-8"}, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    return {"job": f"{name}-tryout", "pid": pr.pid, **p}
+def tryout_result(name, key, t):
+    """a try-out's result onto its job (the box shows it): {id, model, run, base, score, verdict: held|lost|waiting|alone, ...}. A verdict 'held' on a whole
+    video makes the model the job's own (proven); the draft goes"""
+    def f(d):
+        w = wf(d); j = w["jobs"].setdefault(key, {}); T = [x for x in j.get("tryouts") or [] if x.get("id") != t["id"]]; j["tryouts"] = (T + [t])[-12:]
+        if t.get("verdict") in ("held", "lost", "alone", "failed"): j["trying"] = [m for m in j.get("trying") or [] if m != t.get("model")] or None
+        if j.get("trying") is None: j.pop("trying", None)
+        if t.get("verdict") == "held" and t.get("whole"):
+            j["model"] = t["model"]; j["proven"] = "whole video"; j["proof"] = {"how": t.get("by") or "judge", "when": now(), "tryout": t["id"]}
+            if (j.get("draft") or {}).get("model") == t["model"]: j.pop("draft", None)
+        elif t.get("verdict") in ("alone",) and j.get("proven") in (None, "not tested") and t.get("model") == j.get("model"): j["proven"] = "tested alone"
+    with _locked(name):
+        d = show(name); f(d); return _wf_put(name, d, f"try-out of {key} with {t.get('model')}: {t.get('verdict')}")
