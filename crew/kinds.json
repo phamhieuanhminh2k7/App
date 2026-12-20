@@ -1,30 +1,246 @@
 {
  "about": "The kinds of job a plan can hold, and the branches: which jobs a part of a video gets and what each needs. Read by engine/crew.py (expand). WHO does a kind comes from capability.json.",
  "kinds": {
-  "layout":     {"title": "Lay out the timing", "code": "layout", "about": "Markers for every beat, a placeholder per part, the styles and the media. No Claude needed"},
-  "text_anim":  {"title": "Text animation", "tools": ["edit", "look"], "cards": ["basics", "text", "shapes"], "check": true, "builds": true, "role": "You build the words and shapes of ONE part of a video, on an empty background. Others build the other parts at the same time: change only your own seconds. Your part starts as a placeholder shot (named in your message): remove it in the same edit that adds your first shot, which starts where it started."},
-  "shape_anim": {"title": "Picture animation", "tools": ["edit", "look"], "cards": ["basics", "shapes"], "check": true, "builds": false, "role": "You animate pictures and shapes on the shots of ONE part of a video. Change only your own seconds."},
-  "footage":    {"title": "Footage shots", "tools": ["edit", "look"], "cards": ["basics", "footage"], "check": false, "builds": true, "role": "You lay the footage shots of ONE part of a video. Others build the other parts at the same time: change only your own seconds. Your part starts as a placeholder shot (named in your message): remove it in the same edit that adds your first shot, which starts where it started."},
-  "text_over":  {"title": "Words on the footage", "tools": ["edit", "look"], "cards": ["basics", "text"], "check": true, "builds": false, "role": "You put the words of ONE part over its footage shots, which are there already. Do not change the shots themselves."},
-  "transition": {"title": "Transition", "tools": ["edit"], "cards": ["basics", "footage", "transition"], "recipes": "^Transition into a shot$", "check": false, "builds": false, "role": "You make ONE transition between two neighbouring shots. Change only those two shots."},
-  "sound":      {"title": "Sounds", "tools": ["edit"], "cards": ["basics", "sound"], "check": false, "builds": false, "role": "You place the sound effects of the whole video, after the pictures are done."},
-  "title":      {"title": "Title card", "tools": ["edit", "look"], "cards": ["basics", "text", "shapes"], "check": true, "builds": true, "role": "You build the title card of the video, its first seconds. Your part starts as a placeholder shot: remove it in the same edit that adds your first shot."},
-  "whole":      {"title": "The whole video", "tools": ["edit", "look"], "cards": ["basics", "text", "shapes", "footage", "transition", "sound"], "recipes": "^Transition into a shot$|^Speed ramp$|^Typed text$|^Card flip$", "check": false, "builds": true, "role": "You build the WHOLE video alone, from the script and the editing notes: every part, the transitions and the sounds. The video starts as placeholder shots (todo_...): remove each in the same edit that adds the shots that replace it."},
-  "check":      {"title": "Check", "cards": ["check"], "pictures": true, "role": ""},
-  "review":     {"title": "Final review", "cards": ["review"], "pictures": true, "role": ""},
-  "explain":    {"title": "Explain", "cards": ["explain"], "role": ""}
+  "layout": {
+   "title": "Lay out the timing",
+   "code": "layout",
+   "about": "Markers for every beat, a placeholder per part, the styles and the media. No Claude needed"
+  },
+  "text_anim": {
+   "title": "Text animation",
+   "tools": [
+    "edit",
+    "look"
+   ],
+   "cards": [
+    "basics",
+    "text",
+    "shapes"
+   ],
+   "check": true,
+   "builds": true,
+   "role": "You build the words and shapes of ONE part of a video, on an empty background. Others build the other parts at the same time: change only your own seconds. Your part starts as a placeholder shot (named in your message): remove it in the same edit that adds your first shot, which starts where it started."
+  },
+  "shape_anim": {
+   "title": "Picture animation",
+   "tools": [
+    "edit",
+    "look"
+   ],
+   "cards": [
+    "basics",
+    "shapes"
+   ],
+   "check": true,
+   "builds": false,
+   "role": "You animate pictures and shapes on the shots of ONE part of a video. Change only your own seconds."
+  },
+  "footage": {
+   "title": "Footage shots",
+   "tools": [
+    "edit",
+    "look"
+   ],
+   "cards": [
+    "basics",
+    "footage"
+   ],
+   "check": false,
+   "builds": true,
+   "role": "You lay the footage shots of ONE part of a video. Others build the other parts at the same time: change only your own seconds. Your part starts as a placeholder shot (named in your message): remove it in the same edit that adds your first shot, which starts where it started."
+  },
+  "text_over": {
+   "title": "Words on the footage",
+   "tools": [
+    "edit",
+    "look"
+   ],
+   "cards": [
+    "basics",
+    "text"
+   ],
+   "check": true,
+   "builds": false,
+   "role": "You put the words of ONE part over its footage shots, which are there already. Do not change the shots themselves."
+  },
+  "transition": {
+   "title": "Transition",
+   "tools": [
+    "edit"
+   ],
+   "cards": [
+    "basics",
+    "footage",
+    "transition"
+   ],
+   "recipes": "^Transition into a shot$",
+   "check": false,
+   "builds": false,
+   "role": "You make ONE transition between two neighbouring shots. Change only those two shots."
+  },
+  "sound": {
+   "title": "Sounds",
+   "tools": [
+    "edit"
+   ],
+   "cards": [
+    "basics",
+    "sound"
+   ],
+   "check": false,
+   "builds": false,
+   "role": "You place the sound effects of the whole video, after the pictures are done."
+  },
+  "title": {
+   "title": "Title card",
+   "tools": [
+    "edit",
+    "look"
+   ],
+   "cards": [
+    "basics",
+    "text",
+    "shapes"
+   ],
+   "check": true,
+   "builds": true,
+   "role": "You build the title card of the video, its first seconds. Your part starts as a placeholder shot: remove it in the same edit that adds your first shot."
+  },
+  "whole": {
+   "title": "The whole video",
+   "tools": [
+    "edit",
+    "look"
+   ],
+   "cards": [
+    "basics",
+    "text",
+    "shapes",
+    "footage",
+    "transition",
+    "sound"
+   ],
+   "recipes": "^Transition into a shot$|^Speed ramp$|^Typed text$|^Card flip$",
+   "check": false,
+   "builds": true,
+   "role": "You build the WHOLE video alone, from the script and the editing notes: every part, the transitions and the sounds. The video starts as placeholder shots (todo_...): remove each in the same edit that adds the shots that replace it."
+  },
+  "check": {
+   "title": "Check",
+   "cards": [
+    "check"
+   ],
+   "pictures": true,
+   "role": ""
+  },
+  "review": {
+   "title": "Final review",
+   "cards": [
+    "review"
+   ],
+   "pictures": true,
+   "role": ""
+  },
+  "explain": {
+   "title": "Explain",
+   "cards": [
+    "explain"
+   ],
+   "role": ""
+  }
  },
  "branches": {
-  "text":    {"about": "Words and shapes on a plain background. Needs only the script: starts at once after the layout", "jobs": [{"kind": "text_anim", "needs": ["layout"]}]},
-  "footage": {"about": "Footage with words on top. The shots must be laid before the words; a transition needs both neighbours", "jobs": [{"kind": "footage", "needs": ["layout"]}, {"kind": "text_over", "needs": ["footage"]}]},
-  "mix":     {"about": "Footage with moving pictures and words on top", "jobs": [{"kind": "footage", "needs": ["layout"]}, {"kind": "shape_anim", "needs": ["footage"]}, {"kind": "text_over", "needs": ["shape_anim"]}]},
-  "title":   {"about": "A title card alone", "jobs": [{"kind": "title", "needs": ["layout"]}]},
-  "whole":   {"about": "One agent builds everything (a small video, or the flagship alone): no checks between parts", "jobs": [{"kind": "whole", "needs": ["layout"]}]},
-  "game":    {"about": "The owner's Among Us Shorts: one kind of video among others. They have their own ready-made flows (analyze, write_script, prepare_voice, build_video, apply_notes), started with crew(flow: ...)", "flow": "build_video"}
+  "text": {
+   "about": "Words and shapes on a plain background. Needs only the script: starts at once after the layout",
+   "jobs": [
+    {
+     "kind": "text_anim",
+     "needs": [
+      "layout"
+     ]
+    }
+   ]
+  },
+  "footage": {
+   "about": "Footage with words on top. The shots must be laid before the words; a transition needs both neighbours",
+   "jobs": [
+    {
+     "kind": "footage",
+     "needs": [
+      "layout"
+     ]
+    },
+    {
+     "kind": "text_over",
+     "needs": [
+      "footage"
+     ]
+    }
+   ]
+  },
+  "mix": {
+   "about": "Footage with moving pictures and words on top",
+   "jobs": [
+    {
+     "kind": "footage",
+     "needs": [
+      "layout"
+     ]
+    },
+    {
+     "kind": "shape_anim",
+     "needs": [
+      "footage"
+     ]
+    },
+    {
+     "kind": "text_over",
+     "needs": [
+      "shape_anim"
+     ]
+    }
+   ]
+  },
+  "title": {
+   "about": "A title card alone",
+   "jobs": [
+    {
+     "kind": "title",
+     "needs": [
+      "layout"
+     ]
+    }
+   ]
+  },
+  "whole": {
+   "about": "One agent builds everything (a small video, or the flagship alone): no checks between parts",
+   "jobs": [
+    {
+     "kind": "whole",
+     "needs": [
+      "layout"
+     ]
+    }
+   ]
+  }
  },
- "between": {"about": "Where two neighbouring parts both have footage, a transition job joins them; it needs both sides' last picture job", "kind": "transition"},
- "tiers": ["haiku", "sonnet", "opus", "fable"],
- "price": {"haiku": 1, "sonnet": 3, "opus": 5, "fable": 10, "about": "relative prices per token (Opus 5.5 = 5; Fable twice Opus)"},
+ "between": {
+  "about": "Where two neighbouring parts both have footage, a transition job joins them; it needs both sides' last picture job",
+  "kind": "transition"
+ },
+ "tiers": [
+  "haiku",
+  "sonnet",
+  "opus",
+  "fable"
+ ],
+ "price": {
+  "haiku": 1,
+  "sonnet": 3,
+  "opus": 5,
+  "fable": 10,
+  "about": "relative prices per token (Opus 5.5 = 5; Fable twice Opus)"
+ },
  "needs_of": {
   "haiku": "Haiku follows recipes literally and guesses when a number is missing: give every position, size and time, one line per thing on screen.",
   "sonnet": "Sonnet needs exact numbers and the order of work; it can choose sizes itself when given a range.",

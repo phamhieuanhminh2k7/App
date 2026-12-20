@@ -4,7 +4,7 @@
 import os, sys, json, shutil, tempfile, io, urllib.error
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE)
 T = tempfile.mkdtemp(prefix="test_sound_", dir=os.path.join(APP, "cache") if os.path.isdir(os.path.join(APP, "cache")) else None)
-os.environ["SKILLS_HOME"] = os.path.join(T, "skills"); os.environ["VOICE_CACHE"] = os.path.join(T, "voices"); os.environ["FORMATS_HOME"] = os.path.join(T, "formats"); os.environ["RESOURCES_HOME"] = os.path.join(T, "app")
+os.environ["SKILLS_HOME"] = os.path.join(T, "skills"); os.environ["VOICE_CACHE"] = os.path.join(T, "voices"); os.environ["RESOURCES_HOME"] = os.path.join(T, "app")
 sys.path[:0] = [os.path.join(APP, "engine"), HERE]
 import numpy as np
 import credits as C, resources as R, voice as V, skill_sound as SS, sound
@@ -20,8 +20,6 @@ t("credits beside dollars", C.add_credits({"worth": 0.5, "x": [{"cost": 0.01}]})
 t("voice credits by characters", 0 < C.voice_credits(1000) < 100)
 
 # the allowance
-import formats as F
-F.FORMATS = os.path.join(T, "formats")
 a = R.set_allowance("demo", storage_mb=1, source="free_licence", credits_per_video=10)
 t("allowance set", a["storage_mb"] == 1 and a["source"] == "free_licence")
 try: R.check_allowance({"source": "anything"}); t("bad source refused", False)
@@ -38,8 +36,8 @@ except R.Over: pass
 t("within the allowance passes (and holds what it let pass)", h0 is not None and R.used("demo")["by_video"].get("v1") == 5.0)
 R.end_hold("demo", h0); t("an ended hold counts no more", R.used("demo")["by_video"].get("v1", 0) == 0)
 L = R.ledger("demo"); t("each refusal in the ledger", len([x for x in L if x.get("refused")]) == 3, L)
-Q = F.queue("demo"); qs = [q for q in (Q.get("items") if isinstance(Q, dict) else Q) if q.get("kind") == "question"]
-t("each refusal a question in the waiting list", len(qs) == 3, Q)
+qs = [q for q in R.questions("demo") if q.get("kind") == "question"]
+t("each refusal a question for the owner", len(qs) == 3, qs)
 R.book("demo", "voice test", dollars=0.004, video="v1", chars=200)
 t("ledger in credits", R.ledger("demo")[-1]["credits"] == 4.0)
 t("spent per video counted", R.used("demo")["by_video"]["v1"] == 4.0)
