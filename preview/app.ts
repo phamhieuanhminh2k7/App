@@ -58,7 +58,7 @@ function goEdit() { close(); skills.leave(); sessionStorage.setItem("view", "edi
 function tellOwner(text: string) { if (!settings.tell || document.hasFocus() || !("Notification" in window) || Notification.permission !== "granted") return; const n = new Notification(videos.find(v => v.name === project)?.title ?? "Video app", { body: text, tag: "video-app" }); n.onclick = () => { window.focus(); n.close(); }; }
 let wasAtWork = false;
 function busyAt() {
-  const w = chat.atWork(); if (wasAtWork && !w) tellOwner(chat.restsUntil() ? "The limit is reached. Claude goes on by itself after the reset." : "Claude is done."); wasAtWork = w;
+  const w = chat.atWork(); if (wasAtWork && !w) tellOwner(chat.restsUntil() ? "Limit reached" : "Claude is done."); wasAtWork = w;
   if (settings.tell && "Notification" in window && Notification.permission === "default") void Notification.requestPermission();
   const r = chat.restsUntil(), L: Record<string, string> = {}; if (exporting) L[exporting] = "Making the file";
   if (project && (chat.atWork() || r)) L[project] = chat.atWork() ? "Working" : `Goes on at ${new Date(r * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`; home.atWork(L); }

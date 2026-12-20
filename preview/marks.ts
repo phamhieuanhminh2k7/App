@@ -84,7 +84,7 @@ export function draw() {
   if (guide && player.plan.H > player.plan.W) { const { W, H } = player.plan; box([0, H * 0.8, W, H * 0.2], "guide", "Title and channel"); box([W * 0.87, H * 0.45, W * 0.13, H * 0.35], "guide"); box([0, 0, W, H * 0.065], "guide"); }
   if (pulled) box(pulled, "pull"); top.replaceChildren(...boxes);
   const row = el("things"), sign = `${playing} ${L.map(x => x.key + x.text).join("|")}`; if (row.dataset.sign !== sign) {
-    row.dataset.sign = sign; row.replaceChildren(...L.map(x => { const b = document.createElement("button"); b.textContent = x.text; b.dataset.key = x.key; b.title = "Click to tell Claude about this one"; b.onmouseenter = () => { hover = x.key; draw(); }; b.onmouseleave = () => { hover = null; draw(); }; b.onclick = () => { player.play(false); markThing(x); }; return b; }));
+    row.dataset.sign = sign; row.replaceChildren(...L.map(x => { const b = document.createElement("button"); b.textContent = x.text; b.dataset.key = x.key; b.title = ""; b.onmouseenter = () => { hover = x.key; draw(); }; b.onmouseleave = () => { hover = null; draw(); }; b.onclick = () => { player.play(false); markThing(x); }; return b; }));
   }
   for (const b of row.children) b.classList.toggle("on", (b as HTMLElement).dataset.key === hover);
 }

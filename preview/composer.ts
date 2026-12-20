@@ -32,7 +32,7 @@ function showCard(c: HTMLElement) {
   const m = mentionOf(c); if (!m || cardFor === c) return; cardFor = c; card.replaceChildren(); const pic = m.crop || (m.file && m.kind === "area" ? `/mark/${m.file}` : m.thumb ? `/mark/${m.thumb}` : "");
   if (pic) { const im = make("img") as HTMLImageElement; im.src = pic; im.alt = ""; card.append(im); }
   card.append(make("small", "", KIND[m.kind] ?? m.kind), make("b", "", m.label)); if (m.id && m.id !== m.label && !m.up && m.kind !== "moment") card.append(make("code", "", m.id));
-  if (m.at !== undefined) card.append(make("small", "", `At ${clock(m.at)} (${m.at.toFixed(2)} s). Click to go there`));
+  if (m.at !== undefined) card.append(make("small", "", `${clock(m.at)} (${m.at.toFixed(2)} s)`));
   if (["agent", "line", "recording", "file", "sound"].includes(m.kind) && m.about) card.append(make("p", "", m.about.length > 220 ? m.about.slice(0, 220) + "…" : m.about));
   document.body.append(card); card.hidden = false; const r = c.getBoundingClientRect(), z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--z")) || 1; card.style.zoom = String(z);
   const w = card.offsetWidth * z, h = card.offsetHeight * z; card.style.left = `${Math.max(8, Math.min(r.left, innerWidth - w - 8)) / z}px`; card.style.top = `${(r.top - h - 8 > 8 ? r.top - h - 8 : r.bottom + 8) / z}px`;

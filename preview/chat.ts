@@ -123,7 +123,7 @@ function show(e: Entry) {
 export function waitsFor(at: number) {
   resume = at; const b = el("resume"); b.hidden = !at; if (!at) return; const later = at * 1000 > Date.now();
   const x = (t: string, cls: string, yes: boolean) => { const y = make("button", cls, t); y.onclick = () => void post("go_on", { yes }); return y; };
-  b.replaceChildren(make("span", "", later ? `The limit resets soon: Claude goes on by itself at ${new Date(at * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}` : "Claude was stopped by the limit, which has reset since"), x(later ? "Don't" : "Not now", "quiet", false), ...(later ? [] : [x("Go on", "main", true)]));
+  b.replaceChildren(make("span", "", later ? `Goes on at ${new Date(at * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}` : "Limit reset"), x(later ? "Don't" : "Not now", "quiet", false), ...(later ? [] : [x("Go on", "main", true)]));
 }
 export const restsUntil = () => resume * 1000 > Date.now() ? resume : 0;
 let stopping = false;
