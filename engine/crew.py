@@ -1550,3 +1550,6 @@ Run.code_prepare = _prepare
 # --- the owner's workflow for a Short: slots, place, captions, fit (engine/crew_slots.py) ---
 import crew_slots as _slots
 _slots.attach(Run, Gives, Setup)
+# --- the script checks by code and the stop for the side footage (engine/script_check.py) ---
+import script_check as _script_check
+_script_check.attach(Run, Gives)
