@@ -107,7 +107,7 @@ try {
   await run(`document.querySelector('.sk-branch').click(); return 1`); check("the branch menu has New branch", await until(`[...document.querySelectorAll('.menu .choice')].some(c=>c.textContent.startsWith('New branch'))`));
   await run(`[...document.querySelectorAll('.menu .choice')].find(c=>c.textContent.startsWith('New branch')).click(); return 1`); await until(`document.querySelector('dialog input')`);
   await run(`const i=document.querySelector('dialog input'); i.value='test branch'; i.closest('form').requestSubmit(); return 1`);
-  check("a branch is made and shown", await until(`document.querySelector('.sk-branch span')?.textContent === 'test branch'`));
+  check("a branch is made and shown", await until(`document.querySelector('.sk-branch span')?.textContent === 'test branch'`), await run(`return document.querySelector('#note')?.innerText ?? ''`));
   await clickNode(A.id); await until(`document.querySelector('#skillhead .sk-modelpick')`); await run(`document.querySelector('#skillhead .sk-modelpick').click(); return 1`); await until(`document.querySelector('.menu .choice')`);
   await run(`[...document.querySelectorAll('.menu .choice')].find(c=>c.textContent.startsWith('Haiku')).click(); return 1`);
   check("on the branch, the model changes", await until(`document.querySelector('.sk-node[data-id="${A.id}"] .sk-model')?.textContent === 'Haiku 5.5'`));
