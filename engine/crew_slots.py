@@ -185,7 +185,9 @@ def attach(Run, Gives, Setup):
                 if s["kind"] == "footage":                                   # typed words (an ejection): wait until all of them are there
                     for dt in [x * 0.3 for x in range(-6, 16)]:
                         c, sc, _ = _find.lookup(w, _find.at(f, max(0, h + dt))["cands"], 0.0)
-                        if c and sc >= 0.93: return {"hold": round(h + dt + 0.4, 2), "text": c["text"][:80], "how": "typed words complete"}
+                        if c and sc >= 0.93:
+                            c2, sc2, _ = _find.lookup(w, _find.at(f, max(0, h + dt + 0.4))["cands"], 0.0)      # still there a moment later (the screen may end right after)
+                            return {"hold": round(h + dt + (0.4 if c2 and sc2 >= 0.93 else 0), 2), "text": c["text"][:80], "how": "typed words complete"}
                     return None
                 for t0 in (h, h + 1.5, h - 1.5, h + 3):
                     d = _find.cut(f, w, max(0, t0), "strip", (-3, 4))
