@@ -433,7 +433,7 @@ def attach(Run, Gives, Setup):
     _init = Run.__init__
     def init(self, *a, **k): _init(self, *a, **k); self.room2 = threading.Semaphore(3)      # corrections run beside the fit step, which holds a place of its own
     Run.__init__ = init
-    attach_record(Run); attach_tests(Run)
+    attach_record(Run); attach_tests(Run); attach_finish_rules(Run)
 
 def attach_record(Run):
     """the plain record of a run for the owner: per step the model, credits, seconds and what it changed; the rating's proposals
@@ -509,3 +509,35 @@ def attach_tests(Run):
             self.answers["allocate"] = open(str(src), encoding="utf-8").read(); job["report"] = f"The slots were read from {os.path.basename(str(src))} (no model)."; job["model"] = None; return
         return _work(self, job, s)
     Run.ask, Run.work = ask, work
+
+def attach_finish_rules(Run):
+    """agent 4's music and sounds by the owner's rules, as code (given "finish_by": "code"): to compare with the finisher agent"""
+    def code_finish_rules(self, job):
+        self.fresh(); total = self.plan()["total"]; m = self.show.dr.proj.m; p = self.show.dr.p["resources"]
+        long = lambda k: (m.get(k) or {}).get("length") or (m.get(k) or {}).get("duration") or 0
+        music = [k for k, v in p.items() if v.get("type") == "music"]; music = next((k for k in music if long(k) >= total), max(music, key=long, default=None))
+        calls = [{"do": "add", "to": "music", "kind": "music", "id": "music_main", "start": 0, "resource": music, "source": {"from": 0}, "loudness": "voice - 14.3", "fade_in": 0.5, "fade_out": 1.2}] if music else []
+        shots = sorted(self.shots(), key=lambda i: i["a"]); at = lambda t: next((i for i in shots if abs(i["a"] - t) < 0.08), None)
+        S = sorted(self.data.get("slots", []), key=lambda s: s["a"]); used = []; n_short = 0; prev = None
+        free = lambda t, gap=2.5: all(abs(t - u) >= gap for u in used)
+        for s in S:                                                          # the alarms first: they belong to a banner
+            if s.get("what") == "banner" and at(s["a"]):
+                w = (s.get("note", "") + " " + s.get("id", "")).lower(); r = "body_reported" if re.search(r"report|body|dead", w) else "emergency_meeting"
+                calls.append({"do": "add", "to": "sounds", "kind": "sound", "id": f"al_{at(s['a'])['id']}"[:40], "style": "game_alarm", "align": "peak", "start": f"{at(s['a'])['id']}.start + 0.2", "resource": r, "loudness": "voice - 4"}); used.append(s["a"] + 0.2)
+        last_long = -99
+        for s in S:
+            i = at(s["a"]); k = s["kind"]
+            if not i or s["a"] < 0.5: prev = s; continue
+            new_thing = k == "animation" or (k == "chat" and (prev or {}).get("kind") != "chat") or s.get("what") == "grid" or (k == "footage" and s.get("words"))
+            if new_thing and s["a"] - last_long >= 6 and free(s["a"]): calls.append({"do": "add", "to": "sounds", "kind": "sound", "id": f"ws_{i['id']}"[:40], "style": "whoosh_scene", "align": "peak", "start": f"{i['id']}.start - 0.09", "resource": "whoosh_long"}); used.append(s["a"]); last_long = s["a"]
+            elif s.get("what") == "card" and n_short < 8 and free(s["a"]): calls.append({"do": "add", "to": "sounds", "kind": "sound", "id": f"cut_{i['id']}"[:40], "style": "whoosh_cut", "align": "peak", "start": f"{i['id']}.start - 0.1", "resource": "whoosh_short"}); used.append(s["a"]); n_short += 1
+            prev = s
+        ok, a = self.edit(calls, "Crew: Music and sounds")
+        if not ok: raise RuntimeError(f"the music and sounds were refused: {a[:400]}")
+        return f"By rule (code): music {music} ({long(music):.0f} s) and {len(calls) - 1} sounds.", []
+    Run.code_finish_rules = code_finish_rules
+    _work = Run.work
+    def work(self, job, s):
+        if s["id"] == "finish" and self.given.get("finish_by") == "code": job["model"] = None; r, iss = self.code_finish_rules(job); job["report"], job["issues"] = r, iss; return
+        return _work(self, job, s)
+    Run.work = work
