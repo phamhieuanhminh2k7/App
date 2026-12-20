@@ -1,13 +1,13 @@
 {
  "name": "Write the script (with cuts and side footage)",
- "about": "From an analyzed recording to a script for the owner to approve, with the cuts of footage the video will be built from and the list of what the owner must record on the side. It stops there: no voice, no video.",
+ "about": "From an analyzed recording to a script for the owner to approve, with the cuts of footage the video will be built from and the list of what the owner must record on the side. It stops there (your first stop): no voice, no video. After your yes, the flow 'Side footage' says what to record.",
  "needs_from_you": "an analyzed recording (its '- state.md' beside it) and the video's work folder",
  "made_by": "you",
  "steps": [
   {
    "id": "read",
    "title": "Read the game",
-   "about": "Reads the notes of the game and the last approved script. No Claude needed",
+   "about": "Reads the notes of the game. No Claude needed",
    "code": "read_game",
    "needs": []
   },
@@ -15,14 +15,16 @@
    "id": "write",
    "title": "Write",
    "agent": "short_writer",
-   "about": "Writes the spoken script, chooses the cuts and lists the side footage",
+   "about": "Writes the spoken script, chooses the cuts, lists the real events and the side footage",
    "needs": [
     "read"
    ],
    "gives": [
     "state",
-    "notes",
-    "example"
+    "game_full",
+    "models",
+    "card",
+    "rules_full"
    ],
    "task": "Write the script of this game, with its cuts and its side footage."
   },
@@ -50,7 +52,7 @@
     "hook"
    ],
    "gives": [
-    "notes",
+    "game_full",
     "draft"
    ],
    "back_to": "write",
@@ -58,20 +60,29 @@
    "task": "Check the facts of this script."
   },
   {
-   "id": "side",
-   "title": "Cuts and side footage",
-   "agent": "side_checker",
-   "about": "Checks that the cuts cover the story and that the side footage is enough, sends it back once",
+   "id": "check",
+   "title": "Cuts and side footage (code)",
+   "about": "Code checks the cuts, the real events, the chat lines and the colour; sends what is wrong back once. No Claude needed for the check",
+   "code": "check_script",
    "needs": [
     "facts"
+   ]
+  },
+  {
+   "id": "side",
+   "title": "Real events listed",
+   "agent": "side_checker",
+   "about": "Finds a sentence that tells a real event but is missing from the list (what code cannot see), sends it back once",
+   "needs": [
+    "check"
    ],
    "gives": [
-    "notes",
+    "game_full",
     "draft"
    ],
    "back_to": "write",
    "rounds": 1,
-   "task": "Check the cuts and the side footage of this script."
+   "task": "Check the real events of this script."
   },
   {
    "id": "review",
@@ -83,6 +94,7 @@
    ],
    "gives": [
     "state",
+    "card",
     "draft"
    ],
    "hears": true,
