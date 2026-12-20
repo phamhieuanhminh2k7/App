@@ -156,5 +156,65 @@ t("without a chat's name the tools are refused", tool_refused("my_skill", {"do":
 r0 = APPM.App.tool(types.SimpleNamespace(show=None, skill_tool=lambda *a: (_ for _ in ()).throw(APPM.check.Refused("x")), crew=None), "edit", {"calls": [{"do": "show"}]}, who("finisher"))
 t("an agent's chat cannot change the video by hand", r0.get("isError"), r0)
 
+# ---------- a run in a project (a test copy of the app, stand-in agents): the editing page's panel, and what the video holds after each step ----------
+import project_standin as PS, subprocess, urllib.request, urllib.error, safe
+why = PS.ready(); made = []
+if why: print("skip ", "a run in a project:", why)
+else:
+    import skill_build; skill_build.build("among us short (first draft)"); SK = "Among Us Short"
+    note = os.path.join(T, "state", "app.json"); os.makedirs(os.path.dirname(note)); M = PS.box(os.path.join(T, "work", "material"))      # inside the folder Claude works in: the app reads it
+    json.dump({"work": os.path.join(T, "work").replace("\\", "/")}, open(note, "w", encoding="utf-8"))
+    PORT = 8796; env = {**os.environ, "APP_NOTE": note, "SKILL_STAND_IN": M["answers"], "SKILL_STAND_IN_WAIT": "1.5", "VOICE_STANDIN": "limit", "VOICE_CACHE": os.path.join(T, "voices"), "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "PYTHONIOENCODING": "utf-8", "HEAVY_LOCK": safe.HEAVY}
+    srv = subprocess.Popen([sys.executable, os.path.join(APP, "engine", "app.py"), "--no-open", "--port", str(PORT)], env=env, cwd=APP, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    def call(path, body=None):
+        k = json.load(open(note, encoding="utf-8"))
+        q = urllib.request.Request(f"http://127.0.0.1:{PORT}{path}", None if body is None else json.dumps(body).encode(), {"X-Key": k["key"], **({"Content-Type": "application/json"} if body is not None else {})})
+        try:
+            with urllib.request.urlopen(q, timeout=60) as a: b = a.read(); return json.loads(b) if b else None
+        except urllib.error.HTTPError as e: return {"refused": e.read().decode("utf-8", "replace")}
+    def flow(): return call("/project/workflow")
+    def there(title):
+        wait(lambda: any(v["title"] == title for v in call("/videos") or []), 30); return os.path.dirname(next(v["path"] for v in call("/videos") if v["title"] == title))
+    def box_of(v, i): return next((a for a in (v or {}).get("agents", []) if a["id"] == i), {})
+    def reached(i, s=600):
+        """the box is done (False at once when a box failed)"""
+        return wait(lambda: box_of(flow(), i).get("state") == "done" or any(a["state"] == "failed" for a in (flow() or {}).get("agents", [])), s) and box_of(flow(), i).get("state") == "done"
+    try:
+        with safe.heavy("test_skills: a run in a project (speech-to-text of three takes)"):
+            wait(lambda: (json.load(open(note, encoding="utf-8")) or {}).get("key") and call("/videos") is not None, 60)
+            call("/new", {"title": "Panel test"}); p = there("Panel test"); made.append(p)
+            t("a new video is made in its project", wait(lambda: os.path.isfile(os.path.join(p, "project.json")), 30), p)
+            t("without skill.json the project has no workflow", flow() is None)
+            PS.work(os.path.join(p, "work"))
+            r0 = call("/skill/run", {"name": SK, "branch": "main", "recording": M["recording"], "project": True}); t("the run starts in the project", r0 and r0.get("ok"), r0)
+            v = flow(); t("the panel: one box per agent, in the order of the links", [a["id"] for a in (v or {}).get("agents", [])] == S.order(S.read(SK)) and v["skill"] == SK and v["branch"] == "main", v)
+            t("the run stops at the script: the script writer waits for the owner", wait(lambda: box_of(flow(), "script_writer").get("state") == "waiting for you", 60), flow())
+            v = flow(); t("live: the run's view comes with the boxes", (v.get("run") or {}).get("state") == "waiting for you" and box_of(v, "analysis").get("state") in ("done", "skipped"), v.get("run"))
+            st = call("/tool", {"name": "workflow", "args": {"do": "status"}, "who": ""}); t("the video's chat reads the workflow (tool workflow, status)", "waiting for the owner" in json.dumps(st), st)
+            an = call("/tool", {"name": "workflow", "args": {"do": "answer", "answer": "Approved"}, "who": ""}); t("the video's chat answers the stop (tool workflow, answer)", "Passed on" in json.dumps(an), an)
+            t("after the voice box: the voice lines are in the video, no footage yet", reached("voice_writer"), [(a["id"], a["state"], a["report"][:300]) for a in flow()["agents"] if a["state"] == "failed"])
+            pl = call("/plan"); T_ = {x.get("id"): x["items"] for x in pl["tracks"]}
+            t("  ... the voice: three lines", [l["id"] for l in pl["say"]] == ["line_01", "line_02", "line_03"], [l["id"] for l in pl["say"]])
+            t("  ... the picture: no footage, only the blank place for what comes", T_.get("picture") and all(i["id"].startswith("todo_") or i.get("kind") != "clip" for i in T_.get("picture", [])), [(i["id"], i.get("kind")) for i in T_.get("picture", [])])
+            vb = box_of(flow(), "voice_writer"); t("a done box has its seconds and its report", vb.get("seconds") is not None and "lines" in vb.get("report", ""), vb)
+            t("after the allocator: the cut footage is in the video", reached("allocator", 300), [(a["id"], a["state"], a["report"][:300]) for a in flow()["agents"] if a["state"] == "failed"])
+            pl = call("/plan"); clips = [i for x in pl["tracks"] if x.get("id") == "picture" for i in x["items"] if i.get("kind") == "clip"]
+            t("  ... three clips of the recording", len(clips) == 3, [(i["id"], i.get("kind")) for x in pl["tracks"] for i in x["items"]][:12])
+            t("the run ends", wait(lambda: flow() and flow()["run"] is None and (all(a["state"] in ("done", "skipped", "failed") for a in flow()["agents"]) or any(a["state"] == "failed" for a in flow()["agents"])), 900), [(a["id"], a["state"]) for a in flow()["agents"]])
+            v = flow(); fails = [(a["id"], a["report"][:200]) for a in v["agents"] if a["state"] == "failed"]; t("every box is done", not fails, fails)
+            f = os.path.join(p, "work", "records", W.BOXES); t("after the run the panel reads the boxes from the file the run kept", os.path.isfile(f) and json.load(open(f, encoding="utf-8"))["boxes"]["allocator"]["state"] == box_of(v, "allocator")["state"] == "done")
+            t("a box's report is kept (at most 1,500 letters)", 0 < len(box_of(v, "allocator")["report"]) <= 1500 and "slots laid" in box_of(v, "allocator")["report"], box_of(v, "allocator"))
+            # a run of the Skills page (a folder, not this project) does not show in this project's panel
+            f4 = os.path.join(T, "work", "skills page run"); PS.work(f4)
+            r1 = call("/skill/run", {"name": SK, "branch": "main", "recording": M["recording"], "folder": f4}); wait(lambda: (call(f"/skill?name={urllib.request.quote(SK)}").get("run") or {}).get("state") == "waiting for you", 60)
+            v2 = flow(); t("a run of another place does not show in this project's panel", r1.get("ok") and v2["run"] is None and box_of(v2, "script_writer")["state"] == "done", (r1, v2["run"], box_of(v2, "script_writer").get("state")))
+            call("/skill/stop", {"name": SK}); wait(lambda: (call(f"/skill?name={urllib.request.quote(SK)}").get("run") or {}).get("state") not in ("working", "waiting for you"), 30)
+            nb = call("/tool", {"name": "workflow", "args": {"do": "status"}, "who": "Skill " + json.dumps([SK, "main", "finisher"])}); t("an agent's chat still cannot run the workflow", "Refused" in json.dumps(nb), nb)
+            call("/new", {"title": "Panel test two"}); p2 = there("Panel test two"); made.append(p2)
+            t("another project without a skill: no workflow, and the tool says so", flow() is None and "Refused" in json.dumps(call("/tool", {"name": "workflow", "args": {"do": "run"}, "who": ""})))
+    finally:
+        subprocess.run(["taskkill", "/T", "/F", "/PID", str(srv.pid)], capture_output=True); time.sleep(1.5)
+        for p in made: shutil.rmtree(p, ignore_errors=True)
+
 shutil.rmtree(T, ignore_errors=True)
 print(f"{ok} passed, {bad} failed"); sys.exit(1 if bad else 0)

@@ -47,7 +47,9 @@ Never read or write `project.json` or `measured.json` (they are large): `show` a
 - Change only what was asked. If you notice something else, say it in one sentence.
 
 ## A new video from a recording
-A whole Among Us Short is made by the skill "Among Us Short" on the page Skills: its workflow (one agent per step: script writer, voice instructions, allocator, effects, animator, finisher, two reviewers) runs from the recording and the video's work folder, and asks the owner at his stops in its own chat (skill `workflow`). When the owner asks for a new video here, tell him that in one sentence. Here you change the video that is open.
+A whole Among Us Short is made by a skill's workflow (one agent per step: script writer, voice instructions, allocator, effects, animator, finisher, two reviewers). The owner starts it with New video (a recording and a skill): the run makes the video in its project and asks its stops in this chat; its boxes show under the preview.
+The tool `workflow` carries it on from here: `status` (where each box stands), `run` (starts or continues the project's skill; what is in its work folder is reused, nothing is paid twice), `answer` (his words at a stop: Approved, Make the voice, Go without, Stop, or what the script writer should change), `stop`.
+Run it only when he asks; a video that was not made with a skill has no workflow. Here you change the video that is open.
 Only when he asks you to build one BY HAND, follow these steps; stop after each step marked **STOP** and wait for his answer.
 
 1. **Which recording.** They leave raw recordings in `D:\Claude\Among us (2)\footage\`. "My newest" = the last one there. If it is empty, the analyzed ones are in `analyzed footage\<day>\`.

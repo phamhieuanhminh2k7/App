@@ -12,6 +12,7 @@ from crew import Run, Gives, game
 STAND_IN = os.environ.get("SKILL_STAND_IN")                                    # free checks only: a JSON file {agent id: answer}; no model is called
 RUNS = os.environ.get("SKILL_RUNS") or os.path.join(APP, "cache", "skill runs")
 DATA = "workflow data.json"                                                   # in <folder>/records: what the steps left, for a box run alone later
+BOXES = "boxes.json"                                                          # in <folder>/records: each box's state, credits, seconds and report (the editing page's panel)
 KEEP = ("script", "script_file", "example", "head", "side", "slots", "slots_text", "laid", "said", "paused", "log", "cut_list", "fit", "double", "allocator_notes", "unread", "measured", "stickers")
 FRAME = ("\n\n---\nYou are the agent '{title}' of the workflow '{skill}', one step of making a video. The text above is your own skill: "
          "it was written with the owner and is your instructions. You get what the earlier steps made; your answer goes to the next step.")
@@ -45,6 +46,11 @@ def story_title(text):
 def newest(folder, *pats):
     L = [f for p in pats for f in glob.glob(os.path.join(glob.escape(folder), p))]
     return max(L, key=os.path.getmtime) if L else None
+def first_sentence(t, most=140):
+    """the first sentence of a report, without the marks of markdown"""
+    t = next((l for l in (re.sub(r"^[#>*\-\s`|]+|[*`_]+", "", x).strip() for x in str(t or "").splitlines()) if l), "")
+    m = re.match(r"(.+?[.!?])(\s|$)", t); t = m[1] if m else t
+    return t if len(t) <= most else t[:most - 1].rstrip() + "…"
 def free_name(f):
     stem, ext = os.path.splitext(f); n = 2
     while os.path.exists(f): f = f"{stem} ({n}){ext}"; n += 1
@@ -103,6 +109,10 @@ class SkillRun(Run):
         a = self.agent_def(job["agent"]); w = self.workers.get(job["id"])
         if STAND_IN:
             f = os.path.join(self.dir, self.id + " asked", job["id"] + f" {job['round']}.txt"); os.makedirs(os.path.dirname(f), exist_ok=True); open(f, "w", encoding="utf-8").write(text)
+            t0 = time.time(); job["worth"] = round(job["worth"] + 0.01, 4)              # a stand-in "works" a moment (SKILL_STAND_IN_WAIT seconds) and costs 10 make-believe credits, so a page can be seen at work
+            while time.time() - t0 < float(os.environ.get("SKILL_STAND_IN_WAIT") or 0):
+                if self.state != "run": raise RuntimeError("stopped")
+                time.sleep(0.1)
             return str(json.load(open(STAND_IN, encoding="utf-8")).get(job["agent"]) or f"(stand-in {job['agent']})")
         with self.guard:
             if self.state != "run": raise RuntimeError("stopped")
@@ -132,6 +142,23 @@ class SkillRun(Run):
             st = "waiting for you" if "ask" in S else "working" if "run" in S else "failed" if "failed" in S else "stopped" if "stopped" in S else "waiting" if "wait" in S else "skipped" if all(x == "skipped" for x in S) else "done"
             R[i] = {"state": st, "credits": round(b["worth"] * 1000), "seconds": round(b["b"] - b["a"]) if b["a"] and b["b"] else None}
         return R
+    def box_reports(self):
+        """per box: what its jobs reported, joined, at most 1,500 letters -> {id: text}"""
+        R = {}
+        for j in self.jobs:
+            t = str(j.get("report") or "").strip()
+            if t: R[j["box"]] = (R[j["box"]] + "\n" + t if j["box"] in R else t)
+        return {k: v[:1500] for k, v in R.items()}
+    def box_said(self, box):
+        """what a box did, in a few words: the first sentence of its last plain report (at most 140 letters)"""
+        L = [str(j.get("report") or "").strip() for j in self.jobs if j["box"] == box]
+        L = [t for t in L if t and not t.startswith("Nothing to record")] or [t for t in L if t]
+        return first_sentence(L[-1]) if L else ""
+    def boxes_file(self):
+        """the boxes as they stand, kept in the folder: the editing page shows them also after the app was closed"""
+        B = self.boxes(); rep = self.box_reports()
+        return {"skill": self.skill, "branch": self.branch, "run": self.id, "state": self.state, "at": round(time.time()),
+                "boxes": {k: {**v, "report": rep.get(k, "")} for k, v in B.items()}}
     def out(self):
         o = super().out(); o.update(skill=self.skill, branch=self.branch, only=self.only, folder=self.given.get("folder"), recording=self.given.get("recording"), boxes=self.boxes(), waiting=self.waiting, note=self.note,
                                      credits=round(sum(j["worth"] for j in self.jobs) * 1000), seconds=round((self.ended or time.time()) - self.started)); return o
@@ -151,6 +178,8 @@ class SkillRun(Run):
                 M[os.path.normcase(os.path.abspath(self.show.path))] = self.folder(); json.dump(M, open(m, "w", encoding="utf-8"), ensure_ascii=False)
             f = os.path.join(self.records(), DATA); old = json.load(open(f, encoding="utf-8")) if os.path.isfile(f) else {}
             old.update(x); json.dump(old, open(f + ".new", "w", encoding="utf-8"), ensure_ascii=False); os.replace(f + ".new", f)
+            if self.given.get("project") and not self.only:                     # a run in a project: its boxes, for the editing page's panel
+                b = os.path.join(self.records(), BOXES); json.dump(self.boxes_file(), open(b + ".new", "w", encoding="utf-8"), ensure_ascii=False); os.replace(b + ".new", b)
         except (OSError, ValueError, TypeError) as e: print("skill run: save", repr(e), flush=True)
     def load(self):
         f = os.path.join(self.folder(), "records", DATA)
@@ -371,7 +400,8 @@ class SkillRun(Run):
         c = self.chat_of() if self.given.get("project") and self.chat_of else None
         if not c or not hasattr(c, "say"): return
         b = self.boxes().get(j["box"]) or {}; t = self.defs[j["box"]]["title"]; st = b.get("state") or "working"; on = st in ("working", "waiting", "waiting for you")
-        text = t if on else f"{t}: {st}" + (f" · {b['credits']:,} credits" if b.get("credits") else "") + (f" · {b['seconds']} s" if b.get("seconds") else "")
+        said = "" if on else self.box_said(j["box"])
+        text = t if on else f"{t}: {st}" + (f" · {b['credits']:,} credits" if b.get("credits") else "") + (f" · {b['seconds']} s" if b.get("seconds") else "") + (f" · {said}" if said else "")
         try:
             e = self.lines.get(j["box"])
             if not e: self.lines[j["box"]] = c.say("work", text, state="run" if on else "done")

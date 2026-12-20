@@ -6,6 +6,7 @@ import * as chat from "./chat.js";
 import * as composer from "./composer.js";
 import * as home from "./home.js";
 import * as skills from "./skills.js";
+import * as flow from "./flow.js";
 import { make, menu, choice, close, question } from "./menu.js";
 
 type State = { version: number; problem: string; sound: number; left: number; changed: string[]; who: string; project: string | null; undo: number; redo: number };
@@ -35,7 +36,7 @@ const context = () => player.plan ? `the preview stands at ${marks.moment(player
 function state(s: State) { busy = busy.then(() => take(s)).catch(e => note(`The preview could not follow: ${e}`)); }
 async function take(s: State) {
   last = s;
-  if (s.project !== project) { project = s.project; version = 0; el("empty").hidden = true; if (made) making(made); player.forget(); strip.clear(); el("cover").hidden = false; void list(); }
+  if (s.project !== project) { project = s.project; version = 0; el("empty").hidden = true; if (made) making(made); player.forget(); strip.clear(); el("cover").hidden = false; void list(); void flow.load(); }
   if (!project) { if (!document.body.classList.contains("at-home")) goHome(); return; }
   if (s.version && s.version !== version) {
     version = s.version; await player.load(version); el("cover").hidden = true; el("empty").hidden = player.plan.tracks.some(t => t.items.length > 0);
@@ -94,7 +95,7 @@ function makeFile() {
 }
 function connect() {
   const e = new EventSource("/events");
-  e.onmessage = m => { const o = JSON.parse(m.data); if (o.type === "state") state(o); else if (o.type === "chat") { chat.entry(o.entry); if (o.entry.kind === "ask" && !o.entry.done) tellOwner("A question"); } else if (o.type === "chat_all") chat.all(o); else if (o.type === "folder") { chat.folders(o); home.folderIs(o.work); } else if (o.type === "choice") chat.took(o); else if (o.type === "claude") chat.know(o); else if (o.type === "live") chat.live(o.text); else if (o.type === "busy") { chat.setBusy(o.busy); busyAt(); } else if (o.type === "behind") { chat.waits(o); busyAt(); } else if (o.type === "resume") { chat.waitsFor(o.at); busyAt(); } else if (o.type === "making") making(o); else if (o.type === "skill") skills.news(o); else if (o.type === "settings") { settings = o.settings; home.settings(o.settings); busyAt(); } };
+  e.onmessage = m => { const o = JSON.parse(m.data); if (o.type === "state") state(o); else if (o.type === "chat") { chat.entry(o.entry); if (o.entry.kind === "ask" && !o.entry.done) tellOwner("A question"); } else if (o.type === "chat_all") chat.all(o); else if (o.type === "folder") { chat.folders(o); home.folderIs(o.work); } else if (o.type === "choice") chat.took(o); else if (o.type === "claude") chat.know(o); else if (o.type === "live") chat.live(o.text); else if (o.type === "busy") { chat.setBusy(o.busy); busyAt(); } else if (o.type === "behind") { chat.waits(o); busyAt(); } else if (o.type === "resume") { chat.waitsFor(o.at); busyAt(); } else if (o.type === "making") making(o); else if (o.type === "skill") { skills.news(o); void flow.load(); } else if (o.type === "settings") { settings = o.settings; home.settings(o.settings); busyAt(); } };
   e.onerror = () => { el("status").textContent = "The app does not answer"; el("status").classList.add("bad"); };
 }
 

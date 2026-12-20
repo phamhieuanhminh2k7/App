@@ -41,6 +41,21 @@ nav { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); 
 #play { width: 38px; height: 38px; border-radius: 50%; padding: 0; justify-content: center; background: var(--text); border-color: var(--text); color: var(--on-play); } #play:hover { background: var(--play-hover); } #play svg { width: 17px; height: 17px; fill: currentColor; stroke: none; } #play .halt, #play.on .go { display: none; } #play.on .halt { display: inline; }
 #strip { display: block; width: 100%; height: 106px; flex: none; cursor: ew-resize; touch-action: none; }
 #here { display: flex; align-items: center; gap: 10px; padding: 2px 12px 10px; min-height: 42px; font-size: 12px; color: var(--faint); flex: none; } #here > span { white-space: nowrap; } #things { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; padding: 3px 1px; }
+/* the workflow of the skill this video is made with: under the preview, its agents in one row, the boxes of the Skills grid (skills.css) */
+#flow { flex: none; height: 202px; display: flex; flex-direction: column; border-top: 1px solid var(--line); background: var(--side); }
+.flow-head { flex: none; padding: 9px 16px 0; font-size: 12px; font-weight: 600; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.flow-row { flex: 1; min-height: 0; display: flex; align-items: flex-start; padding: 14px 16px 10px; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
+#flow .sk-node { position: relative; flex: none; width: 100px; cursor: default; }
+#flow .sk-node.worked { cursor: pointer; } #flow .sk-node.worked:focus-visible { outline: none; } #flow .sk-node.worked:focus-visible .sk-box { outline: 2px solid var(--clay); outline-offset: 2px; }
+#flow .sk-title { max-width: 100px; font-size: 12.5px; line-height: 1.2; margin-top: 7px; }
+.flow-arrow { flex: 1 1 44px; min-width: 44px; max-width: 84px; height: 12px; margin: 30px -12px 0; pointer-events: none; } .flow-arrow svg { width: 100%; height: 12px; display: block; }      /* the nine boxes of a skill fit the app's own window (1560 wide) without scrolling; on a wider one the arrows stretch */
+.flow-arrow .edge { fill: none; stroke: var(--line3); stroke-width: 2; } .flow-arrow .arrow { fill: none; stroke: var(--line3); stroke-width: 1.6; }
+.flow-arrow.live .edge { stroke: var(--clay); stroke-dasharray: 7 6; animation: flow 0.9s linear infinite; } .flow-arrow.live .arrow { stroke: var(--clay); }
+.menu.flow-card .flow-report { padding: 2px 8px 8px; font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 260px; overflow: auto; }
+.menu.flow-card .flow-meta { padding: 6px 8px 4px; border-top: 1px solid var(--line); font-size: 12px; color: var(--soft); font-variant-numeric: tabular-nums; }
+@media (max-height: 860px) { body.has-flow #strip { height: 80px; } body.has-flow #here { min-height: 34px; padding-bottom: 4px; } body.has-flow #spoken { margin-top: 4px; } body.has-flow nav { padding: 4px 12px 5px; } body.has-flow #flow { height: 194px; } body.has-flow .flow-head { padding-top: 7px; } body.has-flow .flow-row { padding-top: 11px; } }
+body.full #flow { display: none; }
+@media (prefers-reduced-motion: reduce) { .flow-arrow.live .edge { animation: none; } }
 #things button { font-size: 12px; padding: 3px 10px; border-radius: 13px; white-space: nowrap; color: var(--soft); border-color: var(--line); } #things button.on, #things button:hover { border-color: var(--mark-ui); color: var(--mark-ui); }
 
 /* the conversation */

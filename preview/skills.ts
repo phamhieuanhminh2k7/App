@@ -5,7 +5,7 @@ import { credits } from "./credits.js";
 
 type Post = (what: string, body: object) => Promise<any | null>;
 type Listed = { name: string; file?: string; agents: number; branches: string[] };
-type Agent = { id: string; title: string; model: string; x?: number; y?: number; state?: string; credits?: number; seconds?: number };
+export type Agent = { id: string; title: string; model: string; x?: number; y?: number; state?: string; credits?: number; seconds?: number };
 type Run = { id: string; state: string; waiting?: { agent: string; question: string; answers: string[] } | null } | null;
 type Skill = { name: string; branch: string; branches: string[]; agents: Agent[]; links: [string, string][]; run: Run };
 
@@ -14,7 +14,7 @@ let at: { name: string; branch: string } | null = null, chosen = "", skill: Skil
 const view = { x: 0, y: 0, z: 1 }, place = new Map<string, { x: number; y: number }>();
 const BOX = 72, WIDE = 140, PX = 150, PY = 150, ROW = 210;
 export const MODELS: [string, string][] = [["fable", "Fable 5.2"], ["opus", "Opus 5.5"], ["sonnet", "Sonnet 5.5"], ["haiku", "Haiku 5.5"]];
-const modelName = (m: string) => MODELS.find(x => x[0] === m)?.[1] ?? (m ? m[0].toUpperCase() + m.slice(1) : "");
+export const modelName = (m: string) => MODELS.find(x => x[0] === m)?.[1] ?? (m ? m[0].toUpperCase() + m.slice(1) : "");
 const SVG = "http://www.w3.org/2000/svg";
 const svg = (tag: string, a: Record<string, string | number> = {}) => { const e = document.createElementNS(SVG, tag); for (const k in a) e.setAttribute(k, String(a[k])); return e; };
 const ICONS: Record<string, string> = {
@@ -105,19 +105,27 @@ function layout() {
     top += (tall - 1) * PY + ROW;
   }
 }
-const STATE: Record<string, string> = { waiting: "Waiting", working: "Working", done: "Done", failed: "Failed", skipped: "Skipped", stopped: "Stopped", "waiting for you": "Waiting for you" };
+export const STATE: Record<string, string> = { waiting: "Waiting", working: "Working", done: "Done", failed: "Failed", skipped: "Skipped", stopped: "Stopped", "waiting for you": "Waiting for you" };
 const live = (r: Run) => !!r && (r.state === "working" || r.state === "waiting for you");
 const cls = (st: string) => st === "waiting for you" ? "asking" : st.replace(/\W+/g, "-");
+/** credits and seconds, as under a box */
+export const took = (c?: number | null, s?: number | null) => [c ? credits(c) : "", s ? `${Math.round(s)} s` : ""].filter(Boolean).join(" · ");
+/** one agent's box as the grid draws it: its icon in its colour, the state badge, its name, its model, and when it worked its credits and seconds (the editing page's panel draws the same) */
+export function node(a: Agent, i: number, st: string) {
+  const n = make("div", "sk-node"), b = make("div", "sk-box");
+  n.dataset.id = a.id; n.style.setProperty("--hue", HUES[i % HUES.length]); if (st) n.classList.add(`st-${cls(st)}`);
+  b.innerHTML = `<svg viewBox="0 0 16 16"><path d="${ICONS[a.id] ?? ANY}"/></svg>`; b.append(make("i", "port in"), make("i", "port out")); if (st) { const g = make("span", "badge"); g.title = STATE[st] ?? st; b.append(g); }
+  n.append(b, make("div", "sk-title", a.title), make("div", "sk-model", modelName(a.model)));
+  if ((a.credits ?? 0) > 0 || (a.seconds ?? 0) > 0) n.append(make("div", "sk-took", took(a.credits, a.seconds)));
+  return n;
+}
 function paint() {
   const world = document.querySelector<HTMLElement>(".sk-world"), s = skill; if (!world || !s) return;
   for (const n of [...world.querySelectorAll(".sk-node")]) n.remove();
   const waits = s.run?.waiting?.agent ?? "";
   s.agents.forEach((a, i) => {
-    const p = place.get(a.id)!, n = make("div", "sk-node"), b = make("div", "sk-box"), st = a.id === waits ? "waiting for you" : a.state ?? "";
-    n.dataset.id = a.id; n.style.left = `${p.x - (WIDE - BOX) / 2}px`; n.style.top = `${p.y}px`; n.style.setProperty("--hue", HUES[i % HUES.length]); if (st) n.classList.add(`st-${cls(st)}`); if (a.id === chosen) n.classList.add("sel");
-    b.innerHTML = `<svg viewBox="0 0 16 16"><path d="${ICONS[a.id] ?? ANY}"/></svg>`; b.append(make("i", "port in"), make("i", "port out")); if (st) { const g = make("span", "badge"); g.title = STATE[st] ?? st; b.append(g); }
-    n.append(b, make("div", "sk-title", a.title), make("div", "sk-model", modelName(a.model)));
-    if ((a.credits ?? 0) > 0 || (a.seconds ?? 0) > 0) n.append(make("div", "sk-took", [a.credits ? credits(a.credits) : "", a.seconds ? `${Math.round(a.seconds)} s` : ""].filter(Boolean).join(" · ")));
+    const p = place.get(a.id)!, n = node(a, i, a.id === waits ? "waiting for you" : a.state ?? "");
+    n.style.left = `${p.x - (WIDE - BOX) / 2}px`; n.style.top = `${p.y}px`; if (a.id === chosen) n.classList.add("sel");
     drags(n, a.id); world.append(n);
   });
   links(); const t = document.querySelector<HTMLElement>(".sk-state"); if (t) t.textContent = s.run ? STATE[s.run.state] ?? "" : "";
