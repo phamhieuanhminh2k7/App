@@ -205,7 +205,8 @@ def p_room(K, s):
     for k, c in enumerate(bodies):
         p = S[len(crew) + k]; a = Actor(K, c["who"]); g = c.get("vanish", s.get("vanish"))
         a.body(0, d, p, c.get("faces"), None if g is None else float(g)); actors.append(a)
-    return {"view": K.view([(0, mid)]), "actors": actors}
+    drift = 18 * d                                  # the camera drifts a little: a still room never looks frozen
+    return {"view": K.view([(0, [mid[0] - drift, mid[1]]), (d, [mid[0] + drift, mid[1]])]), "actors": actors}
 
 def p_kill(K, s):
     """the impostor steps up to the victim and kills: a flash, the victim becomes a body, the impostor stands over it (then: stays | walks_away | vents)"""
@@ -220,7 +221,9 @@ def p_kill(K, s):
     if after == "walks_away" and d - tk > 0.6:
         Q = [[vp[0] + side * 40, vp[1]], [vp[0] + side * 600, vp[1] + 60]]; killer.walk(tk + 0.25, d, Q, 0, length(Q))
         killer.stand(tk, tk + 0.25, Q[0], facing(Q[0], Q[1]))
-    else: killer.stand(tk, d, [vp[0] + side * 40, vp[1]], facing(kp0, vp))
+    else:                                           # it steps back off the body, so the body is seen
+        Q = [[vp[0] + side * 40, vp[1]], [vp[0] + side * 150, vp[1] - 10]]; killer.walk(tk + 0.15, min(d, tk + 0.45), Q, 0, length(Q)); killer.stand(tk, tk + 0.15, Q[0], facing(kp0, vp))
+        killer.stand(min(d, tk + 0.45), d, Q[1], facing(Q[1], vp))
     actors = [killer, victim]
     for c in crew_list(s.get("others")):
         p = spots_of(e, 1, c.get("spot", 3))[0]; a = Actor(K, c["who"], c.get("label")); a.stand(0, d, p, facing(p, vp)); actors.append(a)
@@ -344,6 +347,9 @@ def animate(ed, piece, id=None, start=None, end=None, length=None, **slots):
     if piece not in PIECES: raise Refused(f"there is no piece '{piece}'. Pieces: " + "; ".join(f"{n} ({v[1]})" for n, v in PIECES.items()))
     if not id or not re.fullmatch(r"[a-z][a-z0-9_]*", str(id)): raise Refused("animate needs id: a name in small letters (the slot's name)")
     pr = ed.project(); todo = f"todo_{id}"
+    if id in pr.items and pr.items[id].get("made_up") or (id in pr.items and piece == "go_back" and pr.items[id]["kind"] == "clip"):   # sent again: the new one takes its place
+        if start is None: start = round(pr.span(id)[0], 3)
+        ed.remove(items=id, then="stop"); pr = ed.project()
     if start is None and todo in pr.items: start = round(pr.span(todo)[0], 3)
     if start is None: raise Refused("animate needs start: the second it begins (or a slot todo_<id> to fill)")
     if todo in pr.items: ed.remove(items=todo, then="stop")

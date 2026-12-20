@@ -46,6 +46,8 @@ def main():
         ok(not good and "Kitchen" in said, "a wrong place is refused, nothing changed")
         good, said = e.run([{"do": "animate", "piece": "kill", "id": "x2", "start": 1.0, "killer": "yellow"}])
         ok(not good and "victim" in said, "a missing slot is named")
+        good, said = e.run([{"do": "animate", "piece": "room", "id": "p03", "place": "O2", "crew": ["red"]}])
+        ok(good and "p03: room" in said, "a piece sent again for the same slot takes the old one's place (the correction after a look)")
     finally: shutil.rmtree(d, ignore_errors=True)
     print("ALL GOOD" if not fails else f"{len(fails)} FAILED"); sys.exit(1 if fails else 0)
 

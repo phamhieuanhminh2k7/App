@@ -38,6 +38,7 @@ def project(folder, b, kind):
     calls = [{"do": "new", "title": b[0], "zones": {"band": [0, 388, 1080, 1137]}, "picture_zone": "band", "outside": {"fill": "color", "color": [10, 10, 14]}},
              {"do": "bring_in", "id": "recording", "file": REC, "type": "footage"},
              {"do": "style", "name": "heading", "font": "Arial Bold", "size": 60, "color": [255, 255, 255], "outline": True}, {"do": "end", "at": b[1]},
+             {"do": "style", "name": "made_up", "enter": {"how": "dissolve", "length": 0.09}},
              {"do": "add", "to": "picture", "kind": "scene", "id": "todo_" + b[0], "start": 0, "background": {"color": [0, 0, 0]}, "parts": [{"id": f"todo_{b[0]}_n", "kind": "text", "style": "heading", "size": 40, "text": "(animation)", "place": {"x": 540, "y": 560}}]}]
     if kind == "old":                                        # the first attempt's pictures, with every colour
         F = A.files(); calls += [{"do": "bring_in", "id": "crewmate", "file": F["animkit_sheet"], "type": "image", "piece_at": [80, 100], "anchor": [89.7, 192.1], "tall": 170, "recolor": A.COLORS},
