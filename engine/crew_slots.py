@@ -267,6 +267,14 @@ def attach(Run, Gives, Setup):
         self.fresh(); now = {i["id"]: i for i in self.shots()}
         S = [s for s in S if s["item"] in now]
         for s in S: s["a"], s["b"] = now[s["item"]]["a"], now[s["item"]]["b"]
+        if self.given.get("stickers", "sonnet") != "none":
+            try:
+                C2 = lay_stickers(self, self.given.get("stickers", "sonnet"))
+                if C2:
+                    ok2, a2 = self.edit(C2, "Crew: Stickers")
+                    if not ok2: bad.append(f"the stickers were refused: {a2[:160]}")
+            except Exception as e: bad.append(f"the sticker chooser failed: {e!r}"[:200])
+        job["worth"] = round(job.get("worth", 0) + self.data.get("sticker_dollars", 0), 4)
         self.data["slots"] = S; self.data["laid"] = {s["item"]: (round(s["a"], 2), round(s["b"], 2)) for s in S}; self.data["said"] = [(l["id"], round(l["a"], 2), round(l["b"], 2)) for l in self.plan()["say"]]
         with open(os.path.join(self.dir, self.id + ".slots.txt"), "w", encoding="utf-8") as h: json.dump(S, h, ensure_ascii=False, indent=1)
         return f"{len(S)} slots laid: " + ", ".join(f"{n} {k}" for k, n in kinds.items()) + (". Not usable: " + "; ".join(bad[:6]) if bad else "."), [{"at": None, "text": b, "fixed": False} for b in bad]
@@ -461,7 +469,7 @@ def attach_record(Run):
             what = "; ".join(f"{k} {len(v)}" for k, v in ch.items()) or ("nothing to do" if "Nothing of this kind" in str(j.get("report")) else "-")
             said = str(j.get('report') or '').splitlines()[0][:110] if j.get('report') else ''
             if j["step"] == "allocate" and said.startswith("{"): said = f"{len(self.data.get('slots', []))} slots" + (f", {len([p for p in self.data.get('paused', []) if p[0] is not None])} pauses in the voice" if self.data.get('paused') else "")
-            rows.append(f"| {who} | {j.get('model') or 'code'} | {cr(j.get('worth', 0))} | {secs(j)} | {what} | {said} |")
+            rows.append(f"| {who} | {j.get('model') or ('code + ' + str(self.given.get('stickers', 'sonnet')) + ' (stickers)' if j['step'] == 'place' else 'code')} | {cr(j.get('worth', 0))} | {secs(j)} | {what} | {said} |")
         total = sum(j.get("worth", 0) for j in self.jobs); took = round(time.time() - self.started)
         out = [f"# The record of a run: {self.title} ({self.id})", "", f"Flow make_short. {len(self.data.get('slots', []))} slots, {self.plan()['total']:.1f} s of video. All in: {cr(total)} credits (1000 credits = $1), {took // 60} min {took % 60} s.", "",
                "| Step | Model | Credits | Seconds | What it changed (items) | What it said |", "|---|---|---|---|---|---|"] + rows
@@ -541,3 +549,18 @@ def attach_finish_rules(Run):
         if s["id"] == "finish" and self.given.get("finish_by") == "code": job["model"] = None; r, iss = self.code_finish_rules(job); job["report"], job["issues"] = r, iss; return
         return _work(self, job, s)
     Run.work = work
+
+def lay_stickers(self, model="sonnet"):
+    """the sticker chooser (engine/stickers.py, code finds up to 3 pieces per sentence, a model picks one or none, never twice, at most 4 a minute)
+    -> the calls that lay them over the frame, about 1.2 s from the start of their sentence. Code lays them: nobody guesses a place"""
+    import stickers, resources as RS
+    say = self.plan()["say"]; lines = [{"id": l["id"], "text": l["text"], "a": l["a"], "b": l["b"]} for l in say]
+    plan = stickers.for_lines(lines, canvas=(1080, 1920), model=model); self.data["stickers"] = plan; calls = []; root = RS.folder_of("skill", stickers.SKILL)
+    for x in plan:
+        p = x["pick"]
+        if not p: continue
+        rid = "st_" + re.sub(r"[^a-z0-9_]", "_", p["id"].lower())[:30]; b = p["box"]
+        if rid not in self.show.dr.p["resources"]: calls.append({"do": "bring_in", "id": rid, "file": os.path.join(root, p["file"]).replace("\\", "/"), "type": "animation" if p.get("animated") else "image"})
+        calls.append({"do": "add", "to": "over_frame", "kind": "image", "id": f"{rid}_{x['line'][5:]}", "style": "sticker", "resource": rid, "height": int(b[3] - b[1]), "place": {"x": int((b[0] + b[2]) / 2), "y": int((b[1] + b[3]) / 2)}, "start": f"{x['line']}.start + 0.15", "end": f"{x['line']}.start + 1.35"})
+    self.data["sticker_dollars"] = round(sum(x.get("dollars") or 0 for x in plan), 4)
+    return calls

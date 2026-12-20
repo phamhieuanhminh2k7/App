@@ -17,7 +17,7 @@ What you do, slot by slot (THE SLOTS lists them):
 3. Effects, few, and only where the words carry them:
    - a punch-in on the one word that matters in a slot (the camera still, then closer within 0.1 s, aimed at the thing named);
    - a way in ("enter") on at most one cut in four, never on the first shot of the video: {"do":"set","items":"<item>","enter":{"how":"whip","from":"left","length":0.25}};
-   - a sticker from the Pictures only when it says what the sentence says, at most two in your part, never the same one twice, at the top of the band.
+   - no stickers: code chose and laid them already (over the frame); never add, move or remove one.
 
 Never: change the start of a slot, the seconds of footage it plays (source), the voice; never `pause`, `move`, `cut` or `trim`. No yellow or red words, no drawn lines, crosses or arrows.
 
