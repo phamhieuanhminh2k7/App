@@ -30,14 +30,20 @@ def agents():
         for l in m[1].splitlines(): k, _, v = l.partition(":"); a[k.strip()] = v.strip()
         a["id"] = os.path.basename(f)[:-3]; a["prompt"] = m[2].strip(); a.update({k: v for k, v in mine.get(a["id"], {}).items() if k in KEYS}); a["changed"] = a["id"] in mine; t = [x.strip() for x in a["tools"].split(",") if x.strip()]
         out.append({**a, "tools": t, "looks": "look" in t, "writes": "edit" in t, "own": a["made_by"] == "you", "last": own().get("last", {}).get(a["id"])})
+    for a in skill_parts()["agents"]:                                         # the agents a skill's workflow holds: changed in the skill, not here
+        t = [x.strip() for x in a["tools"].split(",") if x.strip()]; out.append({**a, "tools": t, "looks": "look" in t, "writes": "edit" in t, "own": False, "changed": False, "last": own().get("last", {}).get(a["id"])})
     return out
+def skill_parts():
+    """the loader of the agents and flows that skill files hold (engine/skills.py, crew_parts): one engine runs both"""
+    try: import skills; return skills.crew_parts()
+    except Exception as e: print("crew: the skills' workflows could not be read:", repr(e), flush=True); return {"agents": [], "flows": []}
 def agent(i): return next((a for a in agents() if a["id"] == i), None)
 def flows():
     out, off = [], own().get("off", {})
-    for f in sorted(glob.glob(os.path.join(HOME, "flows", "*.json"))):
-        d = load(f, None)
+    for f in sorted(glob.glob(os.path.join(HOME, "flows", "*.json"))) + skill_parts()["flows"]:
+        d = load(f, None) if isinstance(f, str) else f
         if not d: continue
-        d["id"] = os.path.basename(f)[:-5]
+        d["id"] = os.path.basename(f)[:-5] if isinstance(f, str) else d["id"]
         for s in d["steps"]: s["code_name"], s["code"] = s.get("code"), bool(s.get("code")); [s.setdefault(k, v) for k, v in {"agent": None, "needs": [], "each": None, "back_to": None, "rounds": 0, "gives": [], "about": "", "task": ""}.items()]; s["off"] = s["id"] in off.get(d["id"], [])
         d["order"] = {"analyze": -1, "write_script": 0, "prepare_voice": 1, "build_video": 2, "apply_notes": 3}.get(d["id"], 9); out.append(d); d["likely"] = guess(d); L = [x for x in own().get("costs", {}).get(d["id"], []) if x]; d["range"] = [min(L), max(L)] if L else None
     return sorted(out, key=lambda d: d["order"])
@@ -1544,3 +1550,6 @@ Run.code_prepare = _prepare
 # --- the owner's workflow for a Short: slots, place, captions, fit (engine/crew_slots.py) ---
 import crew_slots as _slots
 _slots.attach(Run, Gives, Setup)
+# --- the script checks by code and the stop for the side footage (engine/script_check.py) ---
+import script_check as _script_check
+_script_check.attach(Run, Gives)

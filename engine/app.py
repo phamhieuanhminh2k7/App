@@ -543,6 +543,15 @@ class App:
                 n = SU.draft_set(name, a); self.tell({"type": "formats"}); return {"ok": True, "name": n}
             if what == "canvas_get": return {"ok": True, "without": SU.canvas_state(name).get("without") or []}
             if what == "canvas_drop": SU.draft_drop(name); self.tell({"type": "formats"}); return {"ok": True}
+            if what == "wf_job": return {"ok": True, **SU.wf_job(name, str(a.get("job") or ""))}       # a skill's workflow: one box's panel, its model (a draft), try-outs
+            if what == "wf_model": j = SU.sure("set_job_model", SU.known(name), str(a.get("job") or ""), str(a.get("model") or "")); self.tell({"type": "formats"}); return {"ok": True, "job": j}
+            if what in ("wf_tryout_plan", "wf_tryout_go"):
+                job, models, base = str(a.get("job") or ""), [str(m) for m in a.get("models") or []][:3], str(a.get("base") or ""); p = SU.sure("tryout_plan", SU.known(name), job, models, base); key = SU.key_of("tryout", name, job, models, base)
+                if what == "wf_tryout_plan": self.shown(key); return {"ok": True, **p["plan"], "words": self.money_words(p["plan"])}
+                self.shown_before(key, "what the try-out costs")
+                try: self.begin(FU.Work(self, name, "run", f"Trying the job {job} of {SU.pretty(name)} with {', '.join(models)}", [["skill_run.py", SU.known(name), "--tryout", job, "--models", ",".join(models), "--base", base, "--go"]]))
+                except check.Refused: self.shown(key); raise
+                return {"ok": True}
             if what in ("run_plan", "run_go", "run_on_plan", "run_on") and (miss := SU.run_missing(name)):
                 raise check.Refused("Not plugged in yet: " + "; ".join(x["label"] for x in miss) + ". Plug these in on the skill's canvas first (or choose Run without it).")
             if what in ("plan", "start") and not (a.get("videos") or a.get("examples") or str(a.get("words") or "").strip()):

@@ -3,7 +3,7 @@
 # Steps: the edit list by the model the skill names (code checks it, one retry) -> code finds things on screen (find rules) -> code expands the
 # pieces -> the calls go through the crew runner as a plan (`calls`, `who: "code"`) into a new video of the app (FORMAT_APP) -> render ->
 # checks by code -> with --against: the blind pair judge; what needs the owner goes to queue.json. Without --go: the plan and the cost only.
-import os, sys, re, json, time, argparse
+import os, sys, re, json, time, shutil, argparse
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path[:0] = [os.path.join(APP, "engine"), HERE]
 sys.stdout.reconfigure(encoding="utf-8")
 import skills as S, formats as F, safe, credits as C, skill_sound as SS
@@ -167,10 +167,149 @@ def go(name, text, files, title, edl_file=None, against=None, judges=("sonnet", 
         return res
     finally: lock.free()
 
+# ---------- a skill whose file holds a WORKFLOW of agents: its stages run through the crew engine of the app, it stops for the owner and goes on ----------
+WAIT_WORDS = {"approve": ["approved", "stop"], "record": ["done", "stop"], "look": ["accept", "notes"], "other": ["done", "stop"]}
+def crew_stage(name, flow_id, given, title, video, res, tell, stop_asked, live_key):
+    """one stage: its crew flow started in the app (FORMAT_APP), watched until it ends -> the crew's run (its jobs)"""
+    from format_lib import post, get, tool, plan_now
+    if video and not res.get("video"):
+        folder = re.search(r"lie in (.+?)\s*$", tool("videos", {"new": title, "shape": "short"}))[1]; plan_now(); res["video"] = folder; S.use(folder, S._file_of(name) or name)
+    elif video: tool("videos", {"open": os.path.basename(res["video"].rstrip("/\\"))}); plan_now()
+    r = post("/crew", {"do": "start", "flow": flow_id, "title": title, **given})
+    if not r.get("ok"): raise RuntimeError(f"the crew refused: {str(r.get('text') or r)[:400]}")
+    rid = r["run"]["id"]
+    while True:
+        s = (get("/crew") or {}).get("run") or {}
+        if s.get("id") == rid and s.get("state") != "run": break
+        res["live"] = {"stage": live_key, "jobs": [{"id": j["id"], "step": j["step"], "state": j["state"], "model": j.get("model"), "now": str(j.get("now") or "")[:120]} for j in s.get("jobs") or []]}; tell()
+        if stop_asked(): post("/crew", {"do": "stop"}); raise Stopped()
+        time.sleep(3)
+    res.pop("live", None); return s
+def jobs_of(st, s):
+    """the crew's jobs of one stage, per job of the skill ("stage/step"): model, credits, seconds, state, what it did"""
+    out = {}
+    for j in s.get("jobs") or []:
+        k = f"{st['id']}/{j['step']}"; o = out.setdefault(k, {"key": k, "model": j.get("model"), "dollars": 0.0, "a": None, "b": None, "state": "done", "parts": 0, "did": [], "issues": 0, "report": ""})
+        o["dollars"] = round(o["dollars"] + float(j.get("worth") or 0), 4); o["parts"] += 1; o["issues"] += len(j.get("issues") or [])
+        if j.get("started"): o["a"] = min(o["a"] or j["started"], j["started"])
+        if j.get("ended"): o["b"] = max(o["b"] or j["ended"], j["ended"])
+        if j["state"] != "done": o["state"] = j["state"] if o["state"] == "done" else o["state"]
+        o["did"] += [x["text"] for x in j.get("steps") or [] if not x.get("says")][-4:]; o["report"] = (o["report"] + " " + str(j.get("report") or "")).strip()[:400]
+    for o in out.values():
+        o["seconds"] = round(o.pop("b") - o.pop("a")) if o.get("a") and o.get("b") else (o.pop("a", None), o.pop("b", None), None)[2]; o["credits"] = C.credits(o["dollars"]); o["did"] = o["did"][-8:]
+    return list(out.values())
+def go_workflow(name, files, title, resume=None, start=None, only=None, variant=None, rid=None, given=None, text=""):
+    """the workflow from the first unfinished element: crew stages, the voice service, stops for the owner. `only`: one stage (try-outs),
+    `variant`: (job, model) of a try-out. -> run.json"""
+    name = S._slug(name); d = S.show(name); w = S.wf(d)
+    rid = rid or (S._ex(resume) if resume else time.strftime("%m%d_%H%M%S")); out = f"runs/{rid}"; t0 = time.time()
+    lock = safe.Lock(S.RUN_LOCK, f"skill {name} run {rid}")
+    if not lock.take(): print(json.dumps({"skill": name, "state": "busy", "busy": S.busy()}, ensure_ascii=False), flush=True); return {"state": "busy", "busy": S.busy()}
+    old = safe.read_json(F.home(name, out, "run.json")) if resume else None
+    if resume and not old: lock.free(); raise SystemExit(f"there is no run {rid} of {name} to go on with")
+    res = old or {"id": rid, "skill": name, "file": S._file_of(name), "version": d.get("version"), "title": title, "workflow": True, "state": "working", "steps": {}, "worth": 0.0, "cost": {},
+                  "given": given or {**S.wf_given(d, files), **({"idea": text[:4000]} if text.strip() else {})}, **({"tryout": {"job": variant[0], "model": variant[1]}} if variant else {})}
+    res.update(state="working", pid=os.getpid(), note=""); res.pop("waiting", None); cost = res.setdefault("cost", {}); res.setdefault("estimate", S.wf_plan(name, d, old, start)["estimate"])
+    def tell(**k):
+        res.update(k); res["worth"] = round(sum(cost.values()), 4); res["worth_credits"] = C.credits(res["worth"]); res["seconds"] = round(time.time() - t0) + int((old or {}).get("seconds_before") or 0); F.write(name, f"{out}/run.json", res); print(json.dumps({k: v for k, v in res.items() if k != "live"}, ensure_ascii=False), flush=True)
+    def stop_asked():
+        f = F.home(name, out, "stop.json")
+        if os.path.isfile(f):
+            try: os.remove(f)
+            except OSError: pass
+            return True
+        return False
+    try:
+        if not w or not w.get("trusted"): tell(state="failed", note="This workflow was not written by this app (another PC, or changed by hand): adopt it again here before it runs."); return res
+        on = start is None
+        for st in w["stages"]:
+            on = on or st["id"] == start
+            if not on: continue
+            if only and st["id"] != only: continue
+            rec = res["steps"].get(st["id"]) or {}
+            if rec.get("done"): continue
+            if stop_asked(): raise Stopped()
+            if st.get("stop"):
+                if only: continue
+                ch = S.stop_answer(name, res, st["id"])
+                if ch in S.STOP_GO_ON: res["steps"][st["id"]] = {**rec, "done": True, "answer": ch}; tell(); continue
+                if ch: tell(state="stopped", note=f"You answered '{ch}' at: {st.get('title')}. Nothing goes on."); return res
+                if not rec.get("queue"):
+                    q = F.ask(name, "question", st["stop"]["asks"], [], why=f"{st.get('title')} (video {title})", choices=WAIT_WORDS.get(st["stop"]["kind"], ["done", "stop"]), ref=f"{out}/run.json", stop=st["id"], run=rid, scope_question=False)
+                    res["steps"][st["id"]] = {"queue": q["id"], "asked": F.now()}
+                tell(state="waiting for you", waiting={"step": st["id"], "asks": st["stop"]["asks"], "queue": res["steps"][st["id"]]["queue"]}, note=f"Waiting for you: {st.get('title')}. Go on when it is done."); return res
+            if st.get("service"):
+                if only: continue
+                sv = st["service"]; folder = res["given"].get("folder")
+                if sv["name"] == "voice":
+                    import voice as V
+                    vf = os.path.join(folder or "", sv.get("file") or "")
+                    if not folder or not os.path.isfile(vf): raise RuntimeError(f"the voice file is not there: {vf}")
+                    roles = ((d.get("sound") or {}).get("voice") or {}).get("roles") or {}; t1 = time.time()
+                    made = V.make_file(open(vf, encoding="utf-8").read(), F.home(name, out, "voice"), roles, skill=name, video=f"{name} run {rid}")
+                    cost[st["id"]] = round(float(made.get("dollars") or 0), 4)
+                    if made.get("state") != "done":
+                        res["steps"][st["id"]] = {"done": False, "state": made.get("state")}
+                        tell(state="waiting" if made.get("state") in ("daily_limit", "no_network") else "failed", note=f"The voice service: {made.get('words') or made.get('state')}. What was made is kept; Go on makes the rest.", until=made.get("until")); return res
+                    into = os.path.join(folder, sv.get("into") or "voice"); os.makedirs(into, exist_ok=True)
+                    for b in made["blocks"]: shutil.copyfile(b["file"], os.path.join(into, f"line{int(b['n']):02d}.wav"))
+                    F.write(name, f"{out}/voice_words.json", made)
+                    rec = {"done": True, "jobs": [{"key": st["id"], "model": None, "dollars": cost[st["id"]], "credits": C.credits(cost[st["id"]]), "seconds": round(time.time() - t1), "state": "done", "did": [f"{len(made['blocks'])} takes, {made.get('chars', 0)} characters, every word timed"]}]}
+                    res["steps"][st["id"]] = rec; S.job_measured(name, st["id"], {"run": rid, **rec["jobs"][0], "when": F.now()}); tell(); continue
+            fid = S.wf_flow_id(name, st["id"], variant if variant and variant[0].startswith(st["id"] + "/") else None)
+            s = crew_stage(name, fid, res["given"], title, st.get("video", True) is not False, res, tell, stop_asked, st["id"])
+            J = jobs_of(st, s); cost[st["id"]] = round(sum(j["dollars"] for j in J), 4)
+            res["steps"][st["id"]] = {"done": s["state"] == "done", "state": s["state"], "crew_run": s.get("id"), "report": str(s.get("report") or "")[:1500], "jobs": J}
+            for j in J: S.job_measured(name, j["key"], {"run": rid, "when": F.now(), **({"tryout": True} if variant else {}), **{k: j.get(k) for k in ("model", "dollars", "credits", "seconds", "state", "parts", "issues")}})
+            tell()
+            if s["state"] != "done": tell(state="failed" if s["state"] == "failed" else "stopped", note=f"{st.get('title')}: {str(s.get('report') or 'the crew did not get through')[:300]}"); return res
+        if res.get("video"):
+            try:
+                from format_pair import render as rend
+                res["video_file"] = rend(res["video"], F.home(name, out, "video.mp4")).replace("\\", "/")
+            except Exception as e: res["render_error"] = str(e)[:300]
+        res["estimate"]["real"] = round(sum(cost.values()), 4); tell(state="done", note=""); return res
+    except Stopped: tell(state="stopped", note="Stopped. Go on makes it from the last finished stage."); return res
+    except safe.LimitReached as x: tell(state="limit", until=x.until(), until_at=x.at, note="The usage limit of your Claude plan is reached" + (f"; it resets at {x.until()}" if x.until() else "") + ". Go on then."); return res
+    except Exception as e:
+        try: tell(state="failed", note=f"{type(e).__name__}: {str(e)[:300]}")
+        except OSError: print(json.dumps({"id": rid, "state": "failed", "note": str(e)[:300]}), flush=True)
+        return res
+    finally: lock.free()
+def go_tryout(name, key, models, base, judge=True):
+    """try one job with other models: its stage again on the inputs of the run `base`, once per model; scored by what its checks found
+    (issues, failed jobs); with a whole video: a blind compare with the base video (two judges, both orders), else the owner decides"""
+    name = S._slug(name); b = safe.read_json(F.home(name, "runs", S._ex(base), "run.json")); st = key.split("/")[0]
+    base_score = {"issues": sum(j.get("issues", 0) for j in b["steps"][st]["jobs"]), "failed": sum(1 for j in b["steps"][st]["jobs"] if j.get("state") == "failed")}
+    bj = next((j for j in b["steps"][st]["jobs"] if j["key"] == key), {})
+    d = S.show(name); j0 = S.wf(d)["jobs"].setdefault(key, {}); j0["trying"] = sorted(set(j0.get("trying") or []) | set(models)); S._wf_put(name, d, None)      # the crew gets the try-out's agents from the file
+    for m in models:
+        tid = f"t{time.strftime('%m%d_%H%M%S')}_{m}"; rid = f"try_{time.strftime('%m%d_%H%M%S')}"
+        t = {"id": tid, "model": m, "base": b["id"], "run": rid, "base_model": bj.get("model"), "when": F.now(), "verdict": "working"}; S.tryout_result(name, key, t)
+        r = go_workflow(name, [], f"{b.get('title')} (try-out {m})", only=st, variant=(key, m), rid=rid, given=b.get("given"))
+        r["given"] = b.get("given"); F.write(name, f"runs/{rid}/run.json", r)
+        sr = (r.get("steps") or {}).get(st) or {}; J = sr.get("jobs") or []; me = next((j for j in J if j["key"] == key), {})
+        t.update(score={"issues": sum(j.get("issues", 0) for j in J), "failed": sum(1 for j in J if j.get("state") == "failed"), "base": base_score}, credits=me.get("credits"), seconds=me.get("seconds"), base_credits=bj.get("credits"))
+        if r.get("state") != "done": t.update(verdict="failed", why=str(r.get("note") or "")[:300]); S.tryout_result(name, key, t); continue
+        if r.get("video_file") and b.get("video_file"):
+            t["whole"] = True
+            if judge:
+                from format_pair import judge as jd
+                j = jd(b["video_file"], r["video_file"], (b.get("tryout", {}).get("model") or "now", m), name, ("sonnet", "opus"), inp=b.get("title", ""), crew="tryout", rid=f"tr{rid}"); t["judge"] = {k: j.get(k) for k in ("verdict", "why", "to_human", "id")}
+                if not j["to_human"] and j["verdict"] in ("a", "b", "tie"): t.update(verdict="held" if j["verdict"] in ("b", "tie") else "lost", by="judges (Sonnet and Opus, both orders)"); S.tryout_result(name, key, t); continue
+            q = F.ask(name, "compare", f"Which video is better? One job ('{key}') was done by {m.capitalize()} in B.", [{"label": "A", "path": b["video_file"]}, {"label": "B", "path": r["video_file"]}], why="a try-out of one job: the judges did not settle it" if judge else "a try-out of one job", crew="B", tryout=tid, job=key, ref=f"runs/{rid}/run.json")
+            t.update(verdict="waiting", queue=q["id"]); S.tryout_result(name, key, t); continue
+        t.update(verdict="alone", why="no whole video was made by this stage: only its checks scored it"); S.tryout_result(name, key, t)
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("name"); ap.add_argument("--text", default=""); ap.add_argument("--file", action="append", default=[]); ap.add_argument("--title")
-    ap.add_argument("--go", action="store_true"); ap.add_argument("--edl"); ap.add_argument("--against"); ap.add_argument("--judges", default="sonnet,opus"); ap.add_argument("--no-render", action="store_true"); ap.add_argument("--resume"); g = ap.parse_args()
+    ap.add_argument("--go", action="store_true"); ap.add_argument("--edl"); ap.add_argument("--against"); ap.add_argument("--judges", default="sonnet,opus"); ap.add_argument("--no-render", action="store_true"); ap.add_argument("--resume")
+    ap.add_argument("--tryout"); ap.add_argument("--models", default=""); ap.add_argument("--base"); ap.add_argument("--no-judge", action="store_true"); g = ap.parse_args()
+    if g.tryout:
+        go_tryout(g.name, g.tryout, [m for m in g.models.split(",") if m], g.base, not g.no_judge); sys.exit(0)
     if not g.go: print(json.dumps(S.run(g.name, {"files": g.file, "text": g.text, "title": g.title}), ensure_ascii=False)); sys.exit(0)
+    if S.wf(S.show(g.name)):
+        go_workflow(g.name, g.file, g.title or S.show(g.name).get("title", g.name), g.resume, text=g.text); sys.exit(0)
     if g.resume:
         o = safe.read_json(F.home(S._slug(g.name), "runs", S._ex(g.resume), "input.json")) or {}
         g.text = g.text or o.get("text", ""); g.file = g.file or [f for f in o.get("files") or [] if f not in S.material_files(S.show(g.name))]
