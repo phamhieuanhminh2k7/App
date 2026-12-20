@@ -395,7 +395,7 @@ def attach(Run, Gives, Setup):
                         if w <= 0 or h <= 0 or (p, q) in seen: continue
                         share = w * h / max(1.0, min((r1 - l1) * (b1 - t1), (r2 - l2) * (b2 - t2)))
                         A1, A2 = (r1 - l1) * (b1 - t1), (r2 - l2) * (b2 - t2)
-                        if max(A1, A2) > 4 * min(A1, A2) and max(A1, A2) > 0.3 * 1080 * 1137: continue      # a figure standing on a picture that fills the band (a map, a room): that is its ground
+                        if max(A1, A2) > 4 * min(A1, A2) and share > 0.5: continue      # a figure standing on a picture that fills the band (a map, a room): that is its ground
                         par = {x["id"]: x["parent"] for x in self.now_items()}
                         if share > 0.3 and par.get(p) != q and par.get(q) != p and not (str(self.show.dr.it.get(q, {}).get("place", {}).get("on")) == p or str(self.show.dr.it.get(p, {}).get("place", {}).get("on")) == q): seen.add((p, q)); add(q, t, f"{q} lies on top of {p} ({share:.0%} of the smaller one is covered) at {t:.1f} s", f"Move {q} to a free place, or remove it.")
         # 5. a wrong picture: a slot that must show words (a chat line, a card, typed words) is read back from the finished picture
