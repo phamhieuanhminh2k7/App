@@ -135,6 +135,7 @@
         },
         "same_colors_as": { "$ref": "#/$defs/name" },
         "fixed_speed": { "type": "string", "description": "Why this must play at its own speed. Calls that would change the speed are refused." },
+        "loop": { "type": "boolean", "description": "Animation: starts again from its first frame when it ends (a walk cycle), so the item lasts as long as its shot or its own end says" },
         "private": { "type": "boolean", "description": "Never uploaded or shared as it is" }
       }
     },
@@ -190,6 +191,7 @@
           "minProperties": 1,
           "properties": {
             "x": { "type": "number" }, "y": { "type": "number" },
+            "spot_x": { "type": "number", "description": "place on_footage: the spot of the footage or picture under it moves (its own pixels): a character walking on a map" }, "spot_y": { "type": "number" },
             "scale": { "type": "number", "minimum": 0 },
             "opacity": { "$ref": "#/$defs/share" },
             "rotation": { "type": "number", "description": "degrees" },
@@ -256,6 +258,8 @@
         "blur": { "const": "own", "description": "The same, taken from the first cutout of this scene" },
         "color": { "$ref": "#/$defs/color" },
         "glow": { "$ref": "#/$defs/color", "description": "Near black with a soft light of this colour" },
+        "picture": { "$ref": "#/$defs/name", "description": "A large still picture (an image resource, e.g. a whole map) seen through a moving window, like a camera on footage" },
+        "view": { "$ref": "#/$defs/view", "description": "With picture: the camera on it, [when, x, y, zoom] in the picture's pixels. Unlike a clip's camera it goes from step to step at one speed (it can follow a walking character)" },
         "strength": { "$ref": "#/$defs/share" },
         "box": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4, "description": "x, y, width, height: only a panel, the picture below stays visible around it" },
         "opacity": { "$ref": "#/$defs/share" },

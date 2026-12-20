@@ -93,7 +93,7 @@ async function load(force = false) {
 }
 const titles = new Map<string, string>();
 /** what the owner calls the video of a run: its title, not the folder (a run's own title is often just the crew's name) */
-const videoName = (r: { video: string; title?: string; flow: string }) => { const n = r.video.split("/").pop() ?? r.video; return titles.get(r.video) ?? titles.get(n) ?? (r.title && r.title !== flowOf(r.flow)?.name ? r.title : n.replaceAll("_", " ")); };
+const videoName = (r: { video: string; title?: string; flow: string }) => { const n = (r.video ?? "").split("/").pop() ?? r.video; return titles.get(r.video) ?? titles.get(n) ?? (r.title && r.title !== flowOf(r.flow)?.name ? r.title : n.replaceAll("_", " ")); };
 /** a run that says "at work" but is not the one this app runs was cut off (the app was closed meanwhile) */
 const stateNow = (r: { id: string; state: Run["state"] }) => r.state === "run" && data && data.run?.id !== r.id && latest?.id !== r.id ? "stopped" : r.state;
 /** a run of one agent alone (not of a flow): its name is the agent's, and its title is the task it was given */
