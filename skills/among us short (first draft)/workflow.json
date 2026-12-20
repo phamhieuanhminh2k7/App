@@ -2,16 +2,16 @@
  "name": "Among Us Short",
  "about": "The owner's workflow for an Among Us Short (his design of 2026-12-20): one agent per step he named, all on Opus to start. These files are the first drafts; tools/skill_build.py builds skills/Among Us Short.skill from them once. After that the .skill file is the truth (the owner changes it with each agent).",
  "agents": [
-  {"id": "analysis", "title": "Footage analysis", "model": "sonnet", "effort": "medium", "x": 60, "y": 220},
-  {"id": "script_writer", "title": "Script writer", "model": "opus", "effort": "high", "x": 300, "y": 120},
-  {"id": "voice_writer", "title": "Voice instructions", "model": "opus", "effort": "high", "x": 540, "y": 220,
+  {"id": "analysis", "title": "Footage analysis", "model": "sonnet", "effort": "medium"},
+  {"id": "script_writer", "title": "Script writer", "model": "opus", "effort": "high"},
+  {"id": "voice_writer", "title": "Voice instructions", "model": "opus", "effort": "high",
    "voices": {"narrator": {"voice": "Orus", "style": "", "speed": 1.0}}},
-  {"id": "allocator", "title": "Allocator", "model": "opus", "effort": "high", "x": 780, "y": 120},
-  {"id": "effects", "title": "Effects", "model": "opus", "effort": "high", "x": 1020, "y": 220},
-  {"id": "animator", "title": "Animator", "model": "opus", "effort": "high", "x": 1260, "y": 120},
-  {"id": "finisher", "title": "Finisher", "model": "opus", "effort": "high", "x": 1500, "y": 220},
-  {"id": "workflow_reviewer", "title": "Workflow reviewer", "model": "opus", "effort": "high", "x": 1740, "y": 120},
-  {"id": "final_reviewer", "title": "Final reviewer", "model": "opus", "effort": "high", "x": 1980, "y": 220}
+  {"id": "allocator", "title": "Allocator", "model": "opus", "effort": "high"},
+  {"id": "effects", "title": "Effects", "model": "opus", "effort": "high"},
+  {"id": "animator", "title": "Animator", "model": "opus", "effort": "high"},
+  {"id": "finisher", "title": "Finisher", "model": "opus", "effort": "high"},
+  {"id": "workflow_reviewer", "title": "Workflow reviewer", "model": "opus", "effort": "high"},
+  {"id": "final_reviewer", "title": "Final reviewer", "model": "opus", "effort": "high"}
  ],
  "links": [["analysis", "script_writer"], ["script_writer", "voice_writer"], ["voice_writer", "allocator"], ["allocator", "effects"], ["effects", "animator"], ["animator", "finisher"], ["finisher", "workflow_reviewer"], ["workflow_reviewer", "final_reviewer"]]
 }
