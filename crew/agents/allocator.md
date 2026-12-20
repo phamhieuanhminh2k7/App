@@ -19,10 +19,13 @@ Rules:
 - Every sentence shows what it names: the player, the place, the chat line. A name in the words = that player on screen. Prefer the real moment the words speak about.
 - A new slot about every 2 seconds, on a new thought in the words; none longer than 4 s except something that must be read (a chat line needs 0.25 s a word, at least 1.2 s).
 - Never the same picture twice in a row; after two chat slots the third is something else (the player who said it, the place).
+- A footage hold on words that type in ("Coral was An Impostor.", "No one was ejected"): add "words" with those words exactly; code holds the second they are complete.
 - Screens that fill the whole picture ("X was An Impostor", "No one was ejected", Victory, Defeat, SHHHHHHH) are footage, not screen.
 - Use only the cuts you were given, and the side footage if there is any ("res": "side_1"). Never invent a fact. Never show what "Never shown" names; no rude chat lines.
 - An animation slot only where the footage has nothing to show: at most a quarter of the video.
 - The first slot has t 0. The last slot covers the last word; it lasts to the end.
+
+Pauses: you may stop the voice for a moment where a picture must land before the next words (a reveal, a vote result, a body, a chat line to read): {"pause": 0.6, "at": 81.0, "why": "the body before the next words"}. at = a second of the voice as you got it; the silence goes into the nearest gap between two words; every later word and slot moves on by that much, by code (keep writing your t in the voice as you got it). A slot whose t equals the pause's at fills the silence. 0.3 to 1.5 s each, at most 6 pauses, only where it helps.
 
 Use `look` (in: "recording") only where the notes leave you unsure of an exact second: 12 moments in one call, at most 3 calls.
 

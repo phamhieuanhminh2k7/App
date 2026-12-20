@@ -23,6 +23,18 @@ def short_id(s, used):
     while i in used: i = f"{base}_{k}"; k += 1
     used.add(i); return i
 
+def read_pauses(answer):
+    """the pauses the allocator put into the voice: {"pause": seconds, "at": a second of the voice as given} -> [(at, length)]"""
+    out = []
+    for l in answer.splitlines():
+        l = l.strip().rstrip(",")
+        if not l.startswith("{") or '"pause"' not in l: continue
+        try: d = json.loads(l)
+        except ValueError: continue
+        at, n = num(d.get("at", d.get("t"))), num(d.get("pause"))
+        if at is not None and n is not None and 0.15 <= n <= 2.5: out.append((at, round(n, 2)))
+    return sorted(out)[:12]
+
 def read_slots(answer):
     """the allocator's answer: one JSON object per line -> (slots in order of time, what was wrong with the others)"""
     out, bad = [], []
@@ -31,6 +43,7 @@ def read_slots(answer):
         if not l.startswith("{"): continue
         try: d = json.loads(l)
         except ValueError: bad.append(f"not readable: {l[:80]}"); continue
+        if "pause" in d and "kind" not in d: continue                        # a pause in the voice, read by read_pauses
         t, k = num(d.get("t")), str(d.get("kind") or "").lower()
         if t is None or k not in KINDS: bad.append(f"needs t (a second of the video) and kind ({', '.join(KINDS)}): {l[:80]}"); continue
         d["t"], d["kind"] = max(0.0, t), k
@@ -82,7 +95,7 @@ def attach(Run, Gives, Setup):
         def one(s):
             src = f"recording {s['from']:g}-{s['to']:g} s" if s["kind"] in ("footage", "rewind") and s.get("from") is not None else f"recording at {s['hold']:g} s" if s.get("hold") is not None else "-"
             if s.get("res"): src = src.replace("recording", s["res"])
-            found = f" | found by code: hold {s['found']['hold']:g}, crop {s['found']['box']}" if s.get("found") else ""
+            found = " | CUT OUT BY CODE already: give it nothing but at most one effect" if s.get("built") else f" | found by code: hold {s['found']['hold']:g}, crop {s['found'].get('region') or s['found'].get('box')}" if s.get("found") and s["found"].get("box") else ""
             return f"{s['item']} | {s['a']:.2f}-{s['b']:.2f} s, starts at {json.dumps(s.get('start', 0))} | {s['kind']}" + (f" ({s['what']})" if s.get("what") else "") + f" | {src} | {s.get('note', '')}" + (f" | words to cut out: \"{s['words']}\"" if s.get("words") else "") + found
         return "THE SLOTS (item in the video | seconds of the video and its start as you must write it | kind | where it comes from | what it is for)\n" + "\n".join(one(s) for s in L) + "\nThe timing is fixed: never change when a slot starts or ends, and never the voice."
     def audio(self, part):
@@ -142,22 +155,78 @@ def attach(Run, Gives, Setup):
         if t < 0.05 or not say: return 0
         l = next((x for x in reversed(say) if x["a"] <= t + 0.02), say[0]); d = round(t - l["a"], 2)
         return f"{l['id']}.start" if abs(d) < 0.03 else f"{l['id']}.start + {d}" if d > 0 else f"{l['id']}.start - {-d}"
+    def regions(self, res):
+        return (self.show.dr.p["resources"].get(res) or {}).get("regions") or {}
     def found(self, s):
-        """a chat line or a card, looked up on screen by code: the second to hold and its box -> {hold, box} or None"""
+        """a chat line or a vote card, looked up on screen by code -> {hold, box or region, text, how} or None.
+        A chat line: find.cut (it waits until the line stands still, never the typing box). A card: only inside the vote-card places
+        (card_RC) of the recording, the one whose text holds the name. Typed words of a footage slot ("words" on a hold): the second
+        they are complete."""
         if not s.get("words"): return None
         try:
             import find as _find
-            f = self.show.dr.media.path(s.get("res") or "recording")
-            with self.heavy: d = _find.find(f, str(s["words"]), max(0, float(s["hold"]) - 5), float(s["hold"]) + 5)
-            return {"hold": round(float(d["at"]), 2), "box": [int(x) for x in d["box"]], "text": d.get("text", "")[:80]} if d.get("found") else None
+            res = s.get("res") or "recording"; f = self.show.dr.media.path(res); w = str(s["words"]); h = float(s.get("hold") if s.get("hold") is not None else s.get("from") or 0); R = regions(self, res)
+            bad = lambda txt: bool(re.search(r"\bsend\b|has voted|who is the impostor|remaining\.?$", str(txt), re.I))
+            with self.heavy:
+                if s["kind"] == "screen" and s.get("what") == "card":
+                    cards = {k: v for k, v in R.items() if k.startswith("card_")}; q = _find.norm(w)
+                    for dt in sorted((x * 0.5 for x in range(-16, 31)), key=lambda x: (abs(x), -x)):          # a card is hidden while the chat is open: any second of the same meeting will do
+                        d = _find.at(f, max(0, h + dt))
+                        for c in d["cands"]:
+                            cx, cy = (c["box"][0] + c["box"][2]) / 2, (c["box"][1] + c["box"][3]) / 2
+                            k = next((k for k, b in cards.items() if b[0] - 12 <= c["box"][0] and c["box"][2] <= b[2] + 12 and b[1] - 12 <= c["box"][1] and c["box"][3] <= b[3] + 12), None)      # wholly inside one card place: a chat line over the cards is wider
+                            T = _find.norm(c["text"])
+                            if k and q and len(T) <= len(q) + 2 and any(_find._sim(q, T[i:i + len(q)]) >= 0.8 for i in range(len(T))): return {"hold": round(h + dt, 2), "region": k, "box": cards[k], "text": c["text"][:80], "how": "card place"}
+                    return None
+                if s["kind"] == "footage":                                   # typed words (an ejection): wait until all of them are there
+                    for dt in [x * 0.3 for x in range(-6, 16)]:
+                        c, sc, _ = _find.lookup(w, _find.at(f, max(0, h + dt))["cands"], 0.0)
+                        if c and sc >= 0.93: return {"hold": round(h + dt + 0.4, 2), "text": c["text"][:80], "how": "typed words complete"}
+                    return None
+                for t0 in (h, h + 1.5, h - 1.5, h + 3):
+                    d = _find.cut(f, w, max(0, t0), "strip", (-3, 4))
+                    if d and not bad(d.get("text")): return {"hold": round(float(d["hold"]), 2), "box": [int(x) for x in d["crop"]], "text": str(d.get("text", ""))[:80], "how": "chat line"}
+            return None
         except Exception as e: print("crew place: find", repr(e), flush=True); return None
+    def cutout(self, s, start, res):
+        """the cut-out of a chat or screen slot, built by code (no model guesses a box) -> an add call, or None when nothing was found"""
+        F, what, hold = s.get("found"), s.get("what"), float(s["hold"])
+        if s["kind"] == "chat":
+            if not F: return None
+            return {"do": "add", "to": "picture", "kind": "scene", "id": s["slot"], "style": "chat", "start": start, "parts": [{"id": s["slot"] + "_b", "kind": "cutout", "style": "bubble", "resource": res, "source": {"hold": F["hold"]}, "crop": F["box"]}]}
+        if what == "card":
+            if not F: return None
+            return {"do": "add", "to": "picture", "kind": "scene", "id": s["slot"], "style": "on_blur", "start": start, "parts": [{"id": s["slot"] + "_c", "kind": "cutout", "style": "card", "resource": res, "source": {"hold": F["hold"]}, "crop": F.get("region") or F["box"]}]}
+        if what in SCREENS and what in regions(self, res):
+            src = {"from": hold, "to": hold + 1} if what == "banner" else {"hold": hold}
+            return {"do": "add", "to": "picture", "kind": "scene", "id": s["slot"], "style": "on_blur", "start": start, "parts": [{"id": s["slot"] + "_c", "kind": "cutout", "style": "banner" if what == "banner" else "screen", "resource": res, "source": src, "crop": what}]}
+        return None
     def code_place(self, job):
-        S, bad = read_slots(self.answers.get("allocate") or self.data.get("slots_text") or "")
+        answer = self.answers.get("allocate") or self.data.get("slots_text") or ""
+        S, bad = read_slots(answer)
         if len(S) < 3: raise RuntimeError("the allocator gave no usable slots" + (": " + "; ".join(bad[:3]) if bad else ""))
-        self.fresh(); total = self.plan()["total"]; S = [s for s in S if s["t"] < total - 0.3]; used = {i["id"] for i in self.now_items()}; calls, kinds = [], {}
+        self.fresh(); paused = []
+        if not self.data.get("paused"):                                      # the allocator's pauses in the voice, latest first, so every "at" means the voice as it was given
+            for at, n in sorted(read_pauses(answer), reverse=True):
+                before = [t for l in self.plan()["say"] for _, t in l["words"]]
+                ok, a = self.edit([{"do": "pause", "at": round(at, 2), "length": n}], "Crew: Allocate")
+                if not ok: bad.append(f"the pause of {n} s at {at:.2f} s was refused: {a[:160]}"); continue
+                self.fresh(); after = [t for l in self.plan()["say"] for _, t in l["words"]]
+                k = next((k for k, (x, y) in enumerate(zip(before, after)) if y - x > n / 2), None)
+                if k is None: continue
+                q = before[k]; paused.append((round(q, 2), n))
+                for s in S:                                                  # what comes after the silence moves with the voice; a slot that starts in the gap fills the silence
+                    if s.get("t0", s["t"]) >= q - 0.03: s.setdefault("t0", s["t"]); s["t"] = round(s["t"] + n, 2)
+            self.data["paused"] = paused or [(None, 0)]
+        total = self.plan()["total"]; S = [s for s in S if s["t"] < total - 0.3]; used = {i["id"] for i in self.now_items()}; calls, kinds = [], {}
         for k, s in enumerate(S):
             s["a"], s["b"] = s["t"], S[k + 1]["t"] if k + 1 < len(S) else total; s["slot"] = short_id(s.get("id") or s.get("note") or s["kind"], used); kind = s["kind"]; kinds[kind] = kinds.get(kind, 0) + 1; start = s["start"] = anchor(self, s["a"]); res = s.get("res") or "recording"
-            if kind in ("chat", "screen"): s["found"] = found(self, s)
+            if kind in ("chat", "screen") or (kind == "footage" and s.get("words") and num(s.get("hold")) is not None): s["found"] = found(self, s)
+            if kind == "footage" and s.get("found"): s["hold"] = s["found"]["hold"]
+            if kind in ("chat", "screen"):
+                c = cutout(self, s, start, res)
+                if c: s["item"] = s["slot"]; s["built"] = "code"; calls.append(c); continue
+                if s.get("words"): bad.append(f"{s['slot']} at {s['a']:.1f} s: \"{s['words']}\" was not found on screen near {s['hold']} s; it shows the whole game screen for the effects agent")
             if kind == "animation":
                 s["item"] = "todo_" + s["slot"]; calls.append({"do": "add", "to": "picture", "kind": "scene", "id": s["item"], "style": "made_up", "made_up": True, "start": start, "background": {"glow": [30, 34, 44], "strength": 0.3}, "parts": [{"id": s["item"] + "_text", "kind": "text", "style": "heading", "text": "animation", "size": 52, "place": {"x": 540, "y": 560}}]})
             elif kind in ("chat", "screen"):
@@ -175,7 +244,16 @@ def attach(Run, Gives, Setup):
                         if not 0.5 <= v <= 1.5: half = long * (0.55 if v < 0.5 else 1.45) / 2; mid = (f + t) / 2; f, t = max(0.0, mid - half), mid + half; s["from"], s["to"] = round(f, 2), round(t, 2)
                         src = {"from": round(f, 2), "to": round(t, 2)}
                 calls.append({"do": "add", "to": "picture", "kind": "clip", "id": s["item"], "start": start, "resource": res, "source": src, "view": NEUTRAL})
-        todo = [i["id"] for i in self.shots() if i["todo"]]; first = [{"do": "remove", "items": todo, "then": "stop"}] if todo else []
+        C, seen = cut_list(self), []                                         # the allocator's choices checked by code, for the record (not refused)
+        for s in S:
+            if (s.get("res") or "recording") != "recording": continue
+            x = [float(v) for v in (s.get("hold"), s.get("from"), s.get("to")) if num(v) is not None]
+            if C and x and not all(any(a - 1 <= v <= b + 1 for a, b, _ in C) for v in x): bad.append(f"{s['slot']} at {s['a']:.1f} s uses seconds {', '.join(f'{v:g}' for v in x)} of the recording, outside the script writer's cuts")
+            mid = sum(x) / len(x) if x else None; same = next((o for o, m, kd in seen if mid is not None and abs(m - mid) < 0.6 and kd == s.get("what", s["kind"])), None)
+            if same: bad.append(f"{s['slot']} at {s['a']:.1f} s shows the same moment of the recording as {same}")
+            if mid is not None: seen.append((s["slot"], mid, s.get("what", s["kind"])))
+        self.data["allocator_notes"] = list(bad)
+        todo = [i["id"] for i in self.shots() if i["todo"]]; first =[{"do": "remove", "items": todo, "then": "stop"}] if todo else []
         ok, a = self.edit(first + calls, "Crew: Place")
         if not ok:                                                           # one refused slot must not hold up the others: one by one, the refused ones become blank slots the fit check reports
             ok0, a0 = self.edit(first + calls[:1], "Crew: Place")
@@ -246,6 +324,34 @@ def attach(Run, Gives, Setup):
         last = next((x for x in reversed(self.data.get("log", [])) if x["ok"] and any(c["id"] == item for c in x["calls"])), None); who = (last or {}).get("who", "")
         step = next((s["id"] for s in self.steps if not s["code"] and who.startswith(s["title"])), None)
         return (step or ("animate" if str(item).startswith("todo_") else "effects")), n
+    def read_back(self, shots):
+        """every slot that must show words, read back from the finished picture by Windows text reading -> [(slot, why)]"""
+        import find as _find
+        L = [s for s in self.data.get("slots", []) if s.get("words") and s["kind"] in ("chat", "screen", "footage")]; out = []
+        for s in L:
+            i = next((i for i in shots.values() if abs(i["a"] - s["a"]) < 0.08), None)
+            if not i: continue
+            s["now"], s["mid"] = i["id"], round(i["a"] + (i["b"] - i["a"]) * 0.6, 2)
+        L = [s for s in L if s.get("now")]
+        with self.show.drawing:
+            self.show.dr.media.fetch(self.show.dr.needs([s["mid"] for s in L]))
+            for s in L:
+                try: im = self.show.dr.frame(s["mid"]).convert("RGB")
+                except Exception as e: print("crew fit: frame", repr(e), flush=True); continue
+                c, sc, _ = _find.lookup(str(s["words"]), [b for b in _find.blocks(im) if (b["box"][1] + b["box"][3]) / 2 < CAP_Y - 120], 0.0)      # not the captions: they say the same words
+                s["read_back"] = round(sc, 2)
+                if sc < 0.72: out.append((s, f"the picture does not show \"{s['words']}\" (read back: {(c or {}).get('text', 'nothing')[:60]!r})"))
+        return out
+    def focused(self, s, L):
+        """the message for a correction: only the problems and the slots they touch (not the whole part again)"""
+        ids = {x["shot"] for x in L}; at = [x["at"] for x in L]
+        rows = [x for x in self.data.get("slots", []) if x.get("item") in ids or x.get("now") in ids or any(x["a"] - 0.1 <= t < x["b"] for t in at)]
+        def one(x): return f"{x.get('now') or x['item']} | {x['a']:.2f}-{x['b']:.2f} s, starts at {json.dumps(x.get('start', 0))} | {x['kind']}" + (f" ({x['what']})" if x.get("what") else "") + (f" | recording {x.get('hold', x.get('from'))} s" if x.get("hold") is not None or x.get("from") is not None else "") + f" | {x.get('note', '')}" + (f" | words: \"{x['words']}\"" if x.get("words") else "")
+        said = [f"{l['id']}: \"{l['text']}\"" for l in self.plan()["say"] if any(l["a"] - 0.5 <= t <= l["b"] + 0.5 for t in at)]
+        return ("You did a job on this video before. Code put the crew's work together and found these problems in YOUR work. Correct exactly these, in one `edit`, then `look` once at only these moments. Leave everything else alone; never change when a slot starts, the voice, or another agent's items.\n"
+                + "\n".join(f"- {x['shot']} at {x['at']} s: {x['problem']} What to do: {x['fix']}" for x in L)
+                + "\n\nTHE SLOTS THEY TOUCH (item | seconds, start as you must write it | kind | source | what it is for)\n" + "\n".join(one(x) for x in rows)
+                + ("\n\nWHAT IS SAID THERE\n" + "\n".join(said) if said else "") + "\nAnswer in at most 3 short lines.")
     def code_fit(self, job):
         self.fresh(); out = []; add = lambda item, t, p, fix: out.append({"shot": item, "at": round(t, 1), "problem": p, "fix": fix})
         shots = {i["id"]: i for i in self.shots()}; laid = self.data.get("laid", {}); starts = sorted(i["a"] for i in shots.values())
@@ -277,7 +383,10 @@ def attach(Run, Gives, Setup):
                         share = w * h / max(1.0, min((r1 - l1) * (b1 - t1), (r2 - l2) * (b2 - t2)))
                         par = {x["id"]: x["parent"] for x in self.now_items()}
                         if share > 0.3 and par.get(p) != q and par.get(q) != p and not (str(self.show.dr.it.get(q, {}).get("place", {}).get("on")) == p or str(self.show.dr.it.get(p, {}).get("place", {}).get("on")) == q): seen.add((p, q)); add(q, t, f"{q} lies on top of {p} ({share:.0%} of the smaller one is covered) at {t:.1f} s", f"Move {q} to a free place, or remove it.")
-        # 5. what the machine measures on every shot (black, too long, the same picture twice, footage too fast or slow)
+        # 5. a wrong picture: a slot that must show words (a chat line, a card, typed words) is read back from the finished picture
+        wrong = read_back(self, shots)
+        for s, why in wrong: add(s["now"], s["mid"], why, f"Show \"{s['words']}\" in this slot: the line or card must be readable and nothing else of the chat.")
+        # 6. what the machine measures on every shot (black, too long, the same picture twice, footage too fast or slow)
         r, _ = self.code_measure(job); seen_by_machine = [x for x in self.data.get("measured", []) if "nothing was built" not in x["problem"]]
         self.data["fit"] = out; self.data["double"] = double
         # back to the agent it belongs to, once
@@ -294,7 +403,7 @@ def attach(Run, Gives, Setup):
                     was = j["state"]; j.update(state="run", round=j["round"] + 1, now="Corrects what the fit check found", ended=None, started=j["started"] or time.time()); j["issues"] = [{"at": x["at"], "text": f"{x['problem']} -> {x['fix']}", "fixed": False} for x in L]; self.tell(True)
                     j["model"] = j["model"] or (self.agent_of(j) or {}).get("model")
                     try:
-                        text, pics = self.message(s, p, "The crew's work was put together and checked by code. In YOUR work these things are wrong. Correct exactly these in one `edit`, look once at only these moments, and leave everything else alone. Never change when a slot starts.\n" + "\n".join(f"- {x['shot']} at {x['at']} s: {x['problem']} What to do: {x['fix']}" for x in L))
+                        text, pics = focused(self, s, L), []
                         rr = self.ask(j, text, pics); j["report"] = (j["report"] + "\nAfter the fit check: " if j["report"] else "") + (rr or ""); [x.update(fixed=True) for x in j["issues"]]; j["state"] = "done"
                     except RuntimeError as e: j["state"] = was if was == "done" else "failed"; j["report"] = (j["report"] + "\n" if j["report"] else "") + f"The correction did not work: {e}"
                     j.update(now="", ended=time.time()); w = self.workers.pop(j["id"], None); w and w.close(); self.tell(True)
@@ -320,3 +429,55 @@ def attach(Run, Gives, Setup):
     _init = Run.__init__
     def init(self, *a, **k): _init(self, *a, **k); self.room2 = threading.Semaphore(3)      # corrections run beside the fit step, which holds a place of its own
     Run.__init__ = init
+    attach_record(Run)
+
+def attach_record(Run):
+    """the plain record of a run for the owner: per step the model, credits, seconds and what it changed; the rating's proposals
+    numbered, waiting for the owner (the rater changes nothing; the owner says which to do)"""
+    _edit = Run.edit
+    def edit(self, calls, who):                                              # the code steps of this flow are in the log too (who changed what)
+        ok, a = _edit(self, calls, who)
+        if self.flow.get("id") == "make_short": self.logged(who, calls, ok)
+        return ok, a
+    Run.edit = edit
+    def code_record(self, job):
+        cr = lambda d: f"{round(d * 1000):,}"
+        secs = lambda j: round((j.get("ended") or time.time()) - j["started"]) if j.get("started") else 0
+        did = {}
+        for x in self.data.get("log", []):
+            if not x["ok"]: continue
+            for c in x["calls"]:
+                k = {"add": "added", "set": "changed", "remove": "removed", "pause": "paused the voice", "replace": "replaced", "trim": "trimmed", "move": "moved", "cut": "cut"}.get(c["do"], c["do"])
+                did.setdefault(x["who"], {}).setdefault(k, set()).add(c["id"])
+        rows = []
+        for j in self.jobs:
+            if j["id"] == job["id"]: continue
+            who = j["title"]; ch = did.get(who) or did.get(re.sub(r"^Crew:\s*", "", who)) or {}
+            if j["step"] in ("place", "captions", "setup") and not ch: ch = did.get({"place": "Place", "captions": "Captions", "setup": "Lay it out"}[j["step"]], {})
+            what = "; ".join(f"{k} {len(v)}" for k, v in ch.items()) or ("nothing to do" if "Nothing of this kind" in str(j.get("report")) else "-")
+            rows.append(f"| {who} | {j.get('model') or 'code'} | {cr(j.get('worth', 0))} | {secs(j)} | {what} | {str(j.get('report') or '').splitlines()[0][:110] if j.get('report') else ''} |")
+        total = sum(j.get("worth", 0) for j in self.jobs); took = round(time.time() - self.started)
+        out = [f"# The record of a run: {self.title} ({self.id})", "", f"Flow make_short. {len(self.data.get('slots', []))} slots, {self.plan()['total']:.1f} s of video. All in: {cr(total)} credits (1000 credits = $1), {took // 60} min {took % 60} s.", "",
+               "| Step | Model | Credits | Seconds | What it changed (items) | What it said |", "|---|---|---|---|---|---|"] + rows
+        P = [p for p in self.data.get("paused", []) if p[0] is not None]
+        if P: out += ["", "Pauses the allocator put into the voice: " + ", ".join(f"{n} s before the word at {q} s" for q, n in P) + "."]
+        A = self.data.get("allocator_notes") or []
+        if A: out += ["", "## What code noticed in the allocator's slots", *[f"- {x}" for x in A[:20]]]
+        F = self.data.get("fit") or []
+        out += ["", "## Fit check (code read the log of who changed what)", *([f"- {x['at']} s {x['shot']}: {x['problem']}" for x in F[:20]] or ["- everything fits"])]
+        if self.data.get("double"): out += [f"- touched by two agents: {i} ({', '.join(w)})" for i, w in list(self.data["double"].items())[:10]]
+        m = re.search(r"\{.*\}", self.answers.get("review") or "", re.S); R = {}
+        try: R = json.loads(m[0]) if m else {}
+        except ValueError: R = {}
+        if R:
+            out += ["", f"## The final rating: {R.get('rating')} of 10", "", str(R.get("feedback", "")), "", "Nothing was changed. To have some of these done, tell Claude for example \"do 1, 3 and 5 of the rating\".", ""]
+            out += [f"{k}. {x.get('at')} s, {x.get('shot')}: {x.get('problem')} Proposal: {x.get('fix')}" for k, x in enumerate(R.get("issues", []), 1)]
+            with open(os.path.join(self.dir, self.id + ".rating.json"), "w", encoding="utf-8") as h: json.dump({"rating": R.get("rating"), "notes": [{"n": k, "at": x.get("at"), "about": x.get("shot"), "text": f"{x.get('problem')} {x.get('fix')}"} for k, x in enumerate(R.get("issues", []), 1)]}, h, ensure_ascii=False, indent=1)
+        text = "\n".join(out) + "\n"
+        for d in [self.dir] + ([os.path.join(str(self.given["folder"]), "records")] if self.given.get("folder") and os.path.isdir(str(self.given["folder"])) else []):
+            try:
+                os.makedirs(d, exist_ok=True)
+                with open(os.path.join(d, f"{self.id} record.md"), "w", encoding="utf-8") as h: h.write(text)
+            except OSError: pass
+        return f"The record is written: {self.id} record.md ({cr(total)} credits in all).", []
+    Run.code_record = code_record

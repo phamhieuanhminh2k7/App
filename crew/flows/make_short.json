@@ -108,7 +108,7 @@
    "id": "review",
    "title": "Final rating",
    "agent": "final_rater",
-   "about": "Rates the whole video and proposes what to change. Changes nothing",
+   "about": "Rates the whole video and proposes what to change. Changes nothing: its proposals wait in the record until the owner says which to do",
    "needs": [
     "fit"
    ],
@@ -118,6 +118,15 @@
     "sheet"
    ],
    "task": "Rate the whole video."
+  },
+  {
+   "id": "record",
+   "title": "The record",
+   "about": "Writes the plain record of the run for the owner: per step the model, credits, seconds and what it changed; the rating's proposals numbered. Changes nothing in the video. No Claude needed",
+   "code": "record",
+   "needs": [
+    "review"
+   ]
   }
  ]
 }
