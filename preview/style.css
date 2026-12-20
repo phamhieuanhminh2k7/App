@@ -117,9 +117,7 @@ body > #note { position: fixed; z-index: 25; left: auto; right: 22px; bottom: 22
 
 /* who gets the message: Claude, or the crew */
 #sendbox { display: flex; flex: none; margin-left: 6px; } #sendbox button { height: 32px; justify-content: center; }
-#send { padding: 0 9px 0 8px; border-radius: 9px 0 0 9px; gap: 5px; font-size: 12.5px; } #send b { font-weight: 600; }
-#sendto { width: 22px; padding: 0; border-radius: 0 9px 9px 0; border-left-color: color-mix(in srgb, var(--on-accent) 30%, var(--clay)); } #sendto svg { width: 13px; height: 13px; }
-#sendbox:not(.crew) .ppl, #sendbox.crew .up { display: none; }
+#send { width: 34px; padding: 0; border-radius: 9px; }
 #sendbox.crew button { background: var(--crew); border-color: var(--crew); color: var(--on-crew); } #sendbox.crew button:hover:not(:disabled) { background: var(--crew2); border-color: var(--crew2); } #sendbox.crew #sendto { border-left-color: color-mix(in srgb, var(--on-crew) 30%, var(--crew)); }
 #sendbox.crew :focus-visible, #sendbox:not(.crew) :focus-visible { outline-offset: 2px; }
 #composer.crew, #composer.crew:focus-within { border-color: var(--crew); } #composer.crew:focus-within { box-shadow: 0 0 0 1px var(--crew); }
