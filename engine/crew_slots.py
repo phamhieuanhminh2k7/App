@@ -408,9 +408,9 @@ def attach(Run, Gives, Setup):
         # 6. what the machine measures on every shot (black, too long, the same picture twice, footage too fast or slow)
         r, _ = self.code_measure(job); seen_by_machine = [x for x in self.data.get("measured", []) if "nothing was built" not in x["problem"]]
         self.data["fit"] = out; self.data["double"] = double
-        # back to the agent it belongs to, once
+        # back to the agent it belongs to, once (a skill's run: the workflow reviewer decides that instead)
         sent = {}
-        for x in out:
+        for x in ([] if getattr(self, "fit_only", False) else out):
             st, n = owner_of(self, x["shot"], x["at"]); sent.setdefault((st, n), []).append(x)
         T = []
         for (st, n), L in sent.items():
