@@ -167,7 +167,7 @@ class Project:
         if kind in ("voice", "sound"):
             s = it.get("source", {}); whole = (s["to"] if "to" in s else res.get("length", 0)) - s.get("from", 0)
             return self.when(("start", i)) + whole / s.get("speed", 1)
-        if kind == "image" and r.get("type") == "animation": return self.when(("start", i)) + res["length"] / it.get("source", {}).get("speed", 1)
+        if kind == "image" and r.get("type") == "animation" and not r.get("loop"): return self.when(("start", i)) + res["length"] / it.get("source", {}).get("speed", 1)
         if on in self.items: return self.when(("end", on))
         if par: return self.when(("end", par))
         return self.when(("project", ""))
@@ -228,7 +228,8 @@ class Project:
         for k in ("on",):
             on = it.get(k) or it.get("place", {}).get("on")
             if on and (on not in self.items or self.parent[on] != par): self.bad(i, f"it is stuck on '{on}', which is not in the same shot")
-        if "on_footage" in it.get("place", {}) and self.items[par or i]["kind"] != "clip": self.bad(i, "it is stuck on a spot of footage, but there is no moving footage under it")
+        if "on_footage" in it.get("place", {}) and self.items[par or i]["kind"] != "clip" and "picture" not in self.items[par or i].get("background", {}): self.bad(i, "it is stuck on a spot of footage, but there is no moving footage or picture under it")
+        if kind == "scene" and "picture" in it.get("background", {}): self.picture_view(i, it["background"])
         if kind == "text" and not ("size" in it and "font" in it): self.bad(i, "this text has no size or no font")
         if it.get("duck") and kind != "music": self.bad(i, "only music goes down under the voice (duck); a voice or a sound does not")
         if kind == "image" and "recolor" in it:
@@ -262,6 +263,14 @@ class Project:
                 except Refused as err: self.bad(i, f"one of its {what}: {err}")
         self.moves(i, it, tr, par, a, b)
         if m.get("length"): self.source(i, it, r, m, a, b)
+    def picture_view(self, i, bg):
+        """a scene seen through a camera on a large picture (a map): the picture must be an image, the camera inside it"""
+        r = self.p["resources"].get(bg["picture"]); m = self.m.get(bg["picture"], {})
+        if not r or r["type"] != "image": self.bad(i, f"its background picture '{bg['picture']}' is not an image of the project"); return
+        keys = bg.get("view") or []; w = [k[0] for k in keys]
+        if keys and (w != sorted(set(w)) or w[0] != 0 or w[-1] > 1): self.bad(i, "the camera's steps must begin at 0 and go up to 1")
+        for k in keys:
+            if not (0 <= k[1] <= m.get("width", 9e9) and 0 <= k[2] <= m.get("height", 9e9) and k[3] > 0): self.bad(i, f"the camera looks outside the picture: {k}")
     def moves(self, i, it, tr, par, a, b):
         """the newer ways in, ramps, reveals and effects: what each needs"""
         R = self.p["resources"]; e = it.get("enter") if isinstance(it.get("enter"), dict) else {}; how = e.get("how"); shot = tr["kind"] == "shots" and not par
@@ -325,6 +334,7 @@ class Project:
     def source(self, i, it, r, m, a, b):
         try: x, y = self.from_to(i)
         except Refused as e: self.bad(i, str(e)); return
+        if r.get("loop") and min(x, y) >= 0: return                        # a loop plays on as long as it is asked to
         if max(x, y) > m["length"] + 0.05 or min(x, y) < 0:
             if it["kind"] == "clip" and r["type"] == "footage" and "to" not in it["source"] and "hold" not in it["source"]: self.warnings.append((i, f"the footage ends {max(x, y) - m['length']:.2f} s too early: its last frame stands still"))
             else: self.bad(i, f"it needs second {max(x, y):.2f} of '{it['resource']}', which is {m['length']:.2f} s long")
