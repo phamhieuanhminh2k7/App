@@ -429,7 +429,7 @@ def attach(Run, Gives, Setup):
     _init = Run.__init__
     def init(self, *a, **k): _init(self, *a, **k); self.room2 = threading.Semaphore(3)      # corrections run beside the fit step, which holds a place of its own
     Run.__init__ = init
-    attach_record(Run)
+    attach_record(Run); attach_tests(Run)
 
 def attach_record(Run):
     """the plain record of a run for the owner: per step the model, credits, seconds and what it changed; the rating's proposals
@@ -481,3 +481,25 @@ def attach_record(Run):
             except OSError: pass
         return f"The record is written: {self.id} record.md ({cr(total)} credits in all).", []
     Run.code_record = code_record
+
+def attach_tests(Run):
+    """for trying models per job on the same input: given "models" {step: model} chooses the model of a step; given "slots_from" (a file
+    with an allocator's answer) stands in for the allocator. Every first message a job gets is kept beside the run (<run> asked/<job>.txt):
+    what each agent was told can be read later"""
+    _ask, _work = Run.ask, Run.work
+    def ask(self, job, text, pics=()):
+        m = (self.given.get("models") or {}).get(job["step"])
+        if m and not job.get("forced"): job["model"] = m; job["forced"] = True
+        f = os.path.join(self.dir, self.id + " asked", job["id"].replace("/", "_") + ".txt")
+        if not os.path.exists(f):
+            try:
+                os.makedirs(os.path.dirname(f), exist_ok=True)
+                with open(f, "w", encoding="utf-8") as h: h.write(text + (f"\n\n[{len(pics)} pictures]" if pics else ""))
+            except OSError: pass
+        return _ask(self, job, text, pics)
+    def work(self, job, s):
+        src = self.given.get("slots_from")
+        if s["id"] == "allocate" and src and os.path.exists(str(src)):
+            self.answers["allocate"] = open(str(src), encoding="utf-8").read(); job["report"] = f"The slots were read from {os.path.basename(str(src))} (no model)."; job["model"] = None; return
+        return _work(self, job, s)
+    Run.ask, Run.work = ask, work
