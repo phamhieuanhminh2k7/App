@@ -10,8 +10,8 @@ APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.inse
 import crew
 
 AGENT_KEYS = {"title", "about", "model", "effort", "tools", "made_by"}
-STEP_KEYS = {"id", "title", "about", "agent", "code", "needs", "each", "gives", "back_to", "rounds", "task", "skip_if", "hears", "makes", "file", "what", "tell", "model_file"}
-FLOW_KEYS = {"name", "about", "needs_from_you", "steps", "video"}
+STEP_KEYS = {"id", "title", "about", "agent", "code", "needs", "each", "gives", "back_to", "rounds", "task", "skip_if", "hears", "makes", "file", "what", "tell", "model_file", "only"}
+FLOW_KEYS = {"name", "about", "needs_from_you", "steps", "video", "made_by"}
 EFFORTS = ("low", "medium", "high"); TOOLS = ("edit", "look")
 
 def check_agent_file(f):
@@ -48,7 +48,7 @@ def check_flow(flow, people, raw):
     out += [f"flow '{fid}': {x}" for x in crew.wrong(flow, list(people))]
     ids = [s["id"] for s in steps]
     out += [f"flow '{fid}': two steps are called '{i}'" for i in sorted({i for i in ids if ids.count(i) > 1})]
-    makers = {s["id"] for s in steps if s["code"] and s["code_name"] in ("setup", "notes", "prepare")}      # these cut the video (or the recording) into parts
+    makers = {s["id"] for s in steps if s["code"] and s["code_name"] in ("setup", "setup_short", "notes", "prepare")}      # these cut the video (or the recording) into parts
     for s, r in zip(steps, raw.get("steps", [])):
         w = f"flow '{fid}', step '{s['id']}'"
         out += [f"{w}: '{k}' means nothing to the app" for k in r if k not in STEP_KEYS]

@@ -654,7 +654,7 @@ class Setup:
         if built and left: g["resume"] = True                                # a build that was stopped: it goes on with the parts that are still missing
         elif built and not g.get("resume"): raise RuntimeError("this video is built already. For changes use the flow apply_notes, or start a new video for a new build")
         names = [(f"line_{n:02d}", h or "part") for n, h, _ in blocks]
-        if not have["voice"]: self.lay(blocks, takes, field, rec, state, title, g.get("music") or pick("audio/*146*.wav", "audio/*.wav", "audio/*.mp3"), pick)
+        if not have["voice"]: self.lay(blocks, takes, field, rec, state, title, None if g.get("music") == "none" else (g.get("music") or pick("audio/*146*.wav", "audio/*.wav", "audio/*.mp3")), pick)
         return self.divide(names, plan)
     def empty(self, n, words, start): return {"do": "add", "to": "picture", "kind": "scene", "id": f"todo_{n}", "style": "made_up", "made_up": True, "start": start, "background": {"glow": [30, 34, 44], "strength": 0.3}, "parts": [{"id": f"todo_{n}_text", "kind": "text", "style": "heading", "text": words, "size": 52, "place": {"x": 540, "y": 560}}]}
     def take(self, n, file, words, pick):
@@ -1541,3 +1541,6 @@ def _prepare(self, job):
     return self.code_reader_prepare(job) if self.flow.get("id") == "read_video" else _game_prepare(self, job)
 Run.code_prepare = _prepare
 # --- end of video reader ---
+# --- the owner's workflow for a Short: slots, place, captions, fit (engine/crew_slots.py) ---
+import crew_slots as _slots
+_slots.attach(Run, Gives, Setup)

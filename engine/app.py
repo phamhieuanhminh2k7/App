@@ -315,7 +315,9 @@ class App:
             if name == "edit":
                 calls = a.get("calls"); calls = json.loads(calls) if isinstance(calls, str) else calls; calls = [calls] if isinstance(calls, dict) else calls
                 if not isinstance(calls, list) or not calls: raise check.Refused('send calls: a list like [{"do": "show"}]')
-                ok, s = self.edit(calls, re.sub(r"^Crew \S+:", "Crew:", who) or "Claude"); return text(s, not ok)
+                ok, s = self.edit(calls, re.sub(r"^Crew \S+:", "Crew:", who) or "Claude")
+                if who.startswith("Crew") and self.crew and hasattr(self.crew, "logged"): self.crew.logged(who, calls, ok)      # the run's own log: who touched what (the fit check reads it)
+                return text(s, not ok)
             if name == "look": f, s = self.look(a["at"], a.get("in")); return {"content": [{"type": "image", "data": base64.b64encode(f).decode(), "mimeType": "image/jpeg"}, *([{"type": "text", "text": s}] if s else [])]}
             if name == "videos":
                 if a.get("new"): self.new(a["new"], True, a.get("shape")); return text(f"The empty video \"{a['new']}\" is open. Its files lie in {self.show.dir}")

@@ -24,6 +24,26 @@ The tool `crew` of the app writes them, into the crew of the app that is running
 The app's own agents and flows are changed by the owner on the Crew page (model, instructions, leaving a step out), not by you; to change one, make a copy under a new id.
 The formats below are what `make_agent` and `make_flow` take; the files in `crew\agents` and `crew\flows` are only for reading.
 
+## The owner's workflow for a Short: `make_short` (2026-12-20)
+The owner designed this one himself; it replaces `build_video` for new Shorts (the old flow stays). Code for it: `engine\crew_slots.py`.
+
+| Step | Who | What it does |
+|---|---|---|
+| `setup` | code `setup_short` | recording, voice (every word timed), side footage from `<folder>\side footage\`, the music to choose from. Lays no music |
+| `allocate` | **allocator** (Opus), agent 1 | one slot after the other for the whole voice: footage (cut to fit), chat, screen, animation (left blank), rewind. It alone owns the timing |
+| `place` | code | lays the slots: footage as clips, chat and screens as `raw_<name>` (the whole frame, with the line found on screen by code), animations as blank `todo_<name>` |
+| `effects` | **slot_effects** (Haiku), agent 2, one per part | camera, cut-outs in place of `raw_...`, zooms, stickers, ways in. Never the timing |
+| `animate` | **slot_animator** (Sonnet), agent 3, only parts with a blank slot (`"only": "animation"`) | fills `todo_...` |
+| `captions` | code | the spoken words under the picture, two or three at a time |
+| `finish` | **finisher** (Haiku), agent 4 | music and sounds |
+| `fit` | code | the workflow check: blank slots, a cut of the allocator that is gone, a moved voice line, one thing touched by two agents, things on top of each other. Each problem goes back ONCE to the agent that last touched the item (the run's log, `<run>.log.jsonl`); the rest is in the report |
+| `review` | **final_rater** (Opus) | a rating out of 10, problems with a proposal each. Changes nothing: the owner decides |
+
+The script before it: flow `write_short_script` (agent **short_writer**: the script plus `## Cuts`, `## Side footage` and `Never shown:`; **side_checker** checks them). The allocator works only from those cuts.
+New things a step can be given: `words` (every word with its second), `cuts` (the script's cuts, the notes of only those seconds, the side footage), `slots` (the slots of a part with each start as it must be written), `audio` (music and sounds that are there), `log` (who changed what).
+Measured on its first two runs (a Short of 164 s, 85 slots): about $1.10 and 10 to 16 minutes: allocator $0.53, nine effects agents $0.18, three animators $0.22, finisher $0.01, rater $0.16.
+Start it: `crew(flow: "make_short", folder: <the video's work folder>, recording: <the analyzed recording>, plan: "new", title: ...)` on an empty video.
+
 ## Design it backwards
 1. **Start from the result.** What does the owner get at the end (a built video, a script to approve)? What must be true of it?
 2. **Find what each piece depends on.** Script only? The notes of the game? The finished pictures? The sound? Write exactly that as `needs`. Two steps

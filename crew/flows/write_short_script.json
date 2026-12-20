@@ -1,0 +1,103 @@
+{
+ "name": "Write the script (with cuts and side footage)",
+ "about": "From an analyzed recording to a script for the owner to approve, with the cuts of footage the video will be built from and the list of what the owner must record on the side. It stops there: no voice, no video.",
+ "needs_from_you": "an analyzed recording (its '- state.md' beside it) and the video's work folder",
+ "made_by": "you",
+ "steps": [
+  {
+   "id": "read",
+   "title": "Read the game",
+   "about": "Reads the notes of the game and the last approved script. No Claude needed",
+   "code": "read_game",
+   "needs": []
+  },
+  {
+   "id": "write",
+   "title": "Write",
+   "agent": "short_writer",
+   "about": "Writes the spoken script, chooses the cuts and lists the side footage",
+   "needs": [
+    "read"
+   ],
+   "gives": [
+    "state",
+    "notes",
+    "example"
+   ],
+   "task": "Write the script of this game, with its cuts and its side footage."
+  },
+  {
+   "id": "hook",
+   "title": "Hook",
+   "agent": "hook_critic",
+   "about": "Judges the first two sentences, sends them back once",
+   "needs": [
+    "write"
+   ],
+   "gives": [
+    "draft"
+   ],
+   "back_to": "write",
+   "rounds": 1,
+   "task": "Judge the hook."
+  },
+  {
+   "id": "facts",
+   "title": "Facts",
+   "agent": "fact_checker",
+   "about": "Checks every real event against the notes, sends mistakes back once",
+   "needs": [
+    "hook"
+   ],
+   "gives": [
+    "notes",
+    "draft"
+   ],
+   "back_to": "write",
+   "rounds": 1,
+   "task": "Check the facts of this script."
+  },
+  {
+   "id": "side",
+   "title": "Cuts and side footage",
+   "agent": "side_checker",
+   "about": "Checks that the cuts cover the story and that the side footage is enough, sends it back once",
+   "needs": [
+    "facts"
+   ],
+   "gives": [
+    "notes",
+    "draft"
+   ],
+   "back_to": "write",
+   "rounds": 1,
+   "task": "Check the cuts and the side footage of this script."
+  },
+  {
+   "id": "review",
+   "title": "Final review",
+   "agent": "script_reviewer",
+   "about": "Reads it last, sends it back at most once, writes the feedback",
+   "needs": [
+    "side"
+   ],
+   "gives": [
+    "state",
+    "draft"
+   ],
+   "hears": true,
+   "back_to": "write",
+   "rounds": 1,
+   "task": "Review the script."
+  },
+  {
+   "id": "show",
+   "title": "Show it to you",
+   "about": "Saves the script for your approval and stops. No Claude needed",
+   "code": "show_script",
+   "needs": [
+    "review"
+   ]
+  }
+ ]
+}
