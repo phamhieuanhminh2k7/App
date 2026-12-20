@@ -82,17 +82,12 @@
   {
    "id": "finish",
    "title": "Music and sounds",
-   "agent": "finisher",
-   "about": "Agent 4: the background music and the sound effects",
+   "about": "Agent 4's job by the owner's rules, as code: the music under the whole video (never none), an alarm on every banner, a long whoosh where something new comes in (one every 6 s at most), a short one on a card. No Claude needed (Haiku missed alarms and left the music out)",
    "needs": [
     "effects",
     "animate"
    ],
-   "gives": [
-    "shots",
-    "audio"
-   ],
-   "task": "Lay the music and the sounds."
+   "code": "finish_rules"
   },
   {
    "id": "fit",

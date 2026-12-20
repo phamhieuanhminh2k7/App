@@ -546,7 +546,6 @@ def attach_finish_rules(Run):
     Run.code_finish_rules = code_finish_rules
     _work = Run.work
     def work(self, job, s):
-        if s["id"] == "finish" and self.given.get("finish_by") == "code": job["model"] = None; r, iss = self.code_finish_rules(job); job["report"], job["issues"] = r, iss; return
         return _work(self, job, s)
     Run.work = work
 
