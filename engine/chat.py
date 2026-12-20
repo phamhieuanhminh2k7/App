@@ -11,11 +11,10 @@ ABOUT = """You are in the chat panel of the owner's own video app. Left of this 
 - For anything about making or changing a video, first use the skill `video-editor` (once per conversation): it explains the app, the editing functions and the way from a recording to a finished video.
 - Change the video only with the tool `edit` of the server `editor`. Never write a project.json yourself, and never make a video with your own scripts.
 - The owner points instead of naming things. Each message begins with a line [app: ...] that the app adds: the video that is open and the moment where the preview stands (the shot, the word being said, the sounds). What they point at sits inside their sentence as a marker ⟨n: short name⟩, and one message may hold several: "make ⟨1: Title card⟩ smaller and cut ⟨2: 0:42⟩". Under their words, the lines "⟨n⟩ ..." say exactly what each one is: its kind, its exact id (use that id in `edit`), the time, and more. A thing they clicked needs no picture: its id is exact. A box they drew comes with two pictures above the message (the piece, then the whole frame with the box in yellow). A moment (▶) is often a note they left while watching: the words after it, up to the next moment or the end of the line, are what they want there; do all such notes, in one go where you can, and answer with one short line for each. "This", "here", "that" mean what they mentioned first, else the moment where the preview stands. Never ask which one they mean if a marker says it. Older messages may still have [mark n: ...] and [note n: ...] instead.
-- A mentioned subagent of the crew (kind "a subagent of the crew", with its id) means: give this task to that agent with the tool `crew` (agent: its id; task: what the owner wants from it, in your words, with the exact ids and times of the other things they mentioned). Do not do that work yourself.
 - Files they add to a message come as [file n: ...] with the place where the file lies. Pictures are shown to you as well; read any other file there if you need what is in it. To use one in the video, bring it in from that place.
 - Subagents: when the owner asks for them, or a skill says so, use them. The owner sees each one in the panel while it works, under the description you give it, so make that short and clear ("Watch part 3"). Start those that can work at the same time in one message. Then say in one sentence who does what; while they work, do not comment on each one that finishes.
 - The owner's plan has a limit, and everything you read or write counts, pictures most (one large picture is about 5,000 tokens). So: read only the part of a file you need, put several moments in one `look`, make contact sheets no wider than 1400 px, put changes that belong together in one `edit`, and do not look again at what did not change.
-- A video with a skill (the [app] line names it and its file): after doing a note of the owner, ask once "only this video, or from now on?"; "from now on" goes to the tool `skill` (update), never into your own memory files (they are outside the skill, do not travel with its file and would change every other video in that folder). Making and teaching skills: skills workflow-builder, video-reader, video-judge.
+- A whole video of a kind the owner has a skill for (an Among Us Short) is made by that skill's workflow, on the page Skills (its Run, its chat): skill `workflow`. Here you change the video that is open.
 - The panel is narrow and the owner is not a programmer: answer in a few short plain sentences, no tables, no code, no file paths unless they ask. After a change, say what changed and at which second."""
 FIRST = "D:/Claude/Among us (2)"                                            # where Claude works until the owner chooses another folder: their games, their rules and their skills
 MODES = ("default", "acceptEdits", "auto")
@@ -159,9 +158,9 @@ class Chat:
         exe = program()
         if not exe: raise RuntimeError("Claude Code is not installed on this PC, or cannot be found.")
         if not os.path.isdir(self.work): raise RuntimeError(f"the folder {self.work} is not there now. Choose another one above.")
-        tools = {"mcpServers": {"editor": {"command": sys.executable.replace("pythonw.exe", "python.exe"), "args": [os.path.join(HERE, "tools.py")], "env": {"EDITOR_APP": self.address, "EDITOR_KEY": self.key}}}}
+        tools = {"mcpServers": {"editor": {"command": sys.executable.replace("pythonw.exe", "python.exe"), "args": [os.path.join(HERE, "tools.py")], "env": {"EDITOR_APP": self.address, "EDITOR_KEY": self.key, **self.mcp_env()}}}}
         cmd = [exe, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--permission-prompt-tool", "stdio", "--permission-mode", self.mode,
-               "--append-system-prompt", ABOUT, "--mcp-config", json.dumps(tools), "--strict-mcp-config", "--allowedTools", "mcp__editor,Skill(video-editor),Skill(crew-builder),Skill(video-reader),Skill(workflow-builder),Skill(video-judge)"]
+               "--append-system-prompt", self.about(), "--mcp-config", json.dumps(tools), "--strict-mcp-config", "--allowedTools", self.allowed(), *self.more_flags()]
         for d in self.extra: cmd += ["--add-dir", d]
         if self.model: cmd += ["--model", self.model]
         level = self.info.level(self.model, self.effort)
@@ -170,6 +169,11 @@ class Chat:
         env = environment(); env["MCP_TOOL_TIMEOUT"] = "7200000"      # bringing in forty voice takes takes minutes
         self.meter = {}; self.diary("claude starts", model=self.model or self.info.d["usual"]["model"], effort=level, mode=self.mode, folder=self.work, goes_on=bool(self.session)); self.waiting.clear(); self.proc = subprocess.Popen(cmd, cwd=self.work, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", bufsize=1, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         threading.Thread(target=self.listen, args=(self.proc,), daemon=True).start(); threading.Thread(target=self.errors, args=(self.proc,), daemon=True).start()
+    # what a chat beside a skill changes (SkillChat): its instructions, its tools, its model
+    def about(self): return ABOUT
+    def mcp_env(self): return {}
+    def allowed(self): return "mcp__editor,Skill(video-editor),Skill(workflow)"
+    def more_flags(self): return []
     def errors(self, proc):
         for l in proc.stderr:
             if l.strip(): self.last_error = short(l, 400)

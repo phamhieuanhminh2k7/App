@@ -80,9 +80,8 @@ for name, text, needle in T:
 L = sc.side_list(GOOD, r"C:\work\video 06")
 print(("ok  " if '"trust me"' in L and "Rose" in L and "side footage" in L else "FAIL") + "  the plain list for the owner:\n      " + L.replace("\n", "\n      "))
 fails += not ('"trust me"' in L and "Rose" in L)
-# the two flows, with this file's steps attached as engine/crew.py will attach them (crew_check, nothing run, nothing paid)
-import crew, crew_check
-if not hasattr(crew.Run, "code_check_script"): sc.attach(crew.Run, crew.Gives)
-for fl in ("write_short_script", "side_footage"):
-    r = crew_check.main([fl]); fails += r != 0; print(("ok  " if r == 0 else "FAIL") + f"  the flow {fl} fits")
+# the skill's script writer uses this file's check and stops (engine/workflow.py): they are there (nothing run, nothing paid)
+import workflow
+for n in ("code_check_script", "code_approve", "code_side"):
+    there = hasattr(workflow.SkillRun, n); fails += not there; print(("ok  " if there else "FAIL") + f"  the script writer's step {n[5:]} is in the workflow")
 print("all passed" if not fails else f"{fails} FAILED"); sys.exit(1 if fails else 0)

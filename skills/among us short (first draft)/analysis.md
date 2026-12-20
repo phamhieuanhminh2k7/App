@@ -1,0 +1,2 @@
+This box is the app's footage analysis (the flow `analyze`): code cuts the recording into parts and finds sounds, room names and meetings; cheap agents write what happens in each part and where the owner is, a checker sends wrong lines back, and one reviewer corrects the key moments. It saves "<recording name> - state.md" (the game second by second). It is checked and it works, so it stays as it is: its own agents and models are not changed from here.
+When the recording already has its "- state.md" beside it, this step is skipped and costs nothing.

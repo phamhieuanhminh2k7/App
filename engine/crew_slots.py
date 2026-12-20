@@ -408,9 +408,9 @@ def attach(Run, Gives, Setup):
         # 6. what the machine measures on every shot (black, too long, the same picture twice, footage too fast or slow)
         r, _ = self.code_measure(job); seen_by_machine = [x for x in self.data.get("measured", []) if "nothing was built" not in x["problem"]]
         self.data["fit"] = out; self.data["double"] = double
-        # back to the agent it belongs to, once
+        # back to the agent it belongs to, once (a skill's run: the workflow reviewer decides that instead)
         sent = {}
-        for x in out:
+        for x in ([] if getattr(self, "fit_only", False) else out):
             st, n = owner_of(self, x["shot"], x["at"]); sent.setdefault((st, n), []).append(x)
         T = []
         for (st, n), L in sent.items():
@@ -478,7 +478,7 @@ def attach_record(Run):
             if j["step"] == "allocate" and said.startswith("{"): said = f"{len(self.data.get('slots', []))} slots" + (f", {len([p for p in self.data.get('paused', []) if p[0] is not None])} pauses in the voice" if self.data.get('paused') else "")
             rows.append(f"| {who} | {j.get('model') or ('code + ' + str(self.given.get('stickers', 'sonnet')) + ' (stickers)' if j['step'] == 'place' else 'code')} | {cr(j.get('worth', 0))} | {secs(j)} | {what} | {said} |")
         total = sum(j.get("worth", 0) for j in self.jobs); took = round(time.time() - self.started)
-        out = [f"# The record of a run: {self.title} ({self.id})", "", f"Flow make_short. {len(self.data.get('slots', []))} slots, {self.plan()['total']:.1f} s of video. All in: {cr(total)} credits (1000 credits = $1), {took // 60} min {took % 60} s.", "",
+        out = [f"# The record of a run: {self.title} ({self.id})", "", f"{getattr(self, 'record_head', 'Flow make_short.')} {len(self.data.get('slots', []))} slots, {self.plan()['total']:.1f} s of video. All in: {cr(total)} credits (1000 credits = $1), {took // 60} min {took % 60} s.", "",
                "| Step | Model | Credits | Seconds | What it changed (items) | What it said |", "|---|---|---|---|---|---|"] + rows
         P = [p for p in self.data.get("paused", []) if p[0] is not None]
         if P: out += ["", "Pauses the allocator put into the voice: " + ", ".join(f"{n} s before the word at {q} s" for q, n in P) + "."]
