@@ -524,7 +524,7 @@ def attach_finish_rules(Run):
         self.fresh(); total = self.plan()["total"]; m = self.show.dr.proj.m; p = self.show.dr.p["resources"]
         long = lambda k: (m.get(k) or {}).get("length") or (m.get(k) or {}).get("duration") or 0
         music = [k for k, v in p.items() if v.get("type") == "music"]; music = next((k for k in music if long(k) >= total), max(music, key=long, default=None))
-        calls = [{"do": "add", "to": "music", "kind": "music", "id": "music_main", "start": 0, "resource": music, "source": {"from": 0}, "loudness": "voice - 14.3", "fade_in": 0.5, "fade_out": 1.2}] if music else []
+        calls = [{"do": "add", "to": "music", "kind": "music", "id": "music_main", "start": 0, "resource": music, "source": {"from": 0}, "loudness": "voice - 14.3", "fade_in": 0.5, "fade_out": 1.2, **({"end": round(long(music) - 0.1, 2)} if long(music) < total else {})}] if music else []
         shots = sorted(self.shots(), key=lambda i: i["a"]); at = lambda t: next((i for i in shots if abs(i["a"] - t) < 0.08), None)
         S = sorted(self.data.get("slots", []), key=lambda s: s["a"]); used = []; n_short = 0; prev = None
         free = lambda t, gap=2.5: all(abs(t - u) >= gap for u in used)

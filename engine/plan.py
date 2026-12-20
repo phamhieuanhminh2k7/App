@@ -57,7 +57,7 @@ def make(dr, folder):
             bg = it.get("background", {})
             if "blur_at" in bg or "blur" in bg:
                 rn, s, cut = dr.blur_from(i, a); m = dr.proj.m[rn]; own = "blur_at" not in bg; c = [m["width"] / 2, m["height"] / 2]
-                if cut and own and not it.get("layout", {}).get("stack"): r = dr.region(rn, dr.it[cut]["crop"]); c = [(r[0] + r[2]) / 2, (r[1] + r[3]) / 2]
+                if cut and own and not it.get("layout", {}).get("stack"): r = dr.area_of(cut); c = [(r[0] + r[2]) / 2, (r[1] + r[3]) / 2]
                 o["blur"] = {"resource": rn, "center": c, "strength": bg.get("strength", 0.32), **({"of": cut} if own else {"second": s})}
             elif "glow" in bg:
                 size = tuple(map(int, dr.zone_of(i))); steps = sorted([(a, 0)] + [(c["at"], c["over"]) for c in o["changes"] if "glow" in c["set"]])
