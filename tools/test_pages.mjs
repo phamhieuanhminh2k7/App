@@ -2,7 +2,7 @@
 // skills folder (a copy of two skill files), drives the Skills list, "Create a skill", a skill's tabs, the faked states (stopped, failed, usage limit, over,
 // voice limit, over the allowance), the editor's Skill chip and the form "Make a video", checks that no page says a dollar sign or throws an error, and
 // stops what it started. usage: node tools/test_pages.mjs [port]      (about a minute; needs Chrome and skills/text_explainer.skill, skills/pov_yasb.skill)
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -15,6 +15,8 @@ try { rmSync(join(APP, "cache", "test_pages"), { recursive: true, force: true })
 rmSync(BOX, { recursive: true, force: true }); mkdirSync(join(BOX, "state"), { recursive: true }); mkdirSync(join(BOX, "skills"), { recursive: true }); mkdirSync(join(BOX, "work"), { recursive: true });
 for (const n of ["text_explainer", "pov_yasb"]) { cpSync(join(APP, "skills", n + ".skill"), join(BOX, "skills", n + ".skill")); if (existsSync(join(APP, "skills", n + " resources"))) cpSync(join(APP, "skills", n + " resources"), join(BOX, "skills", n + " resources"), { recursive: true }); }
 writeFileSync(join(BOX, "state", "app.json"), JSON.stringify({ work: join(BOX, "work").replaceAll("\\", "/") }));
+// a skill with a workflow of agents (two Haiku agents and a stop), written by the app's own code into the test copy's skills folder (signed there)
+const wfMade = spawnSync("python", ["-c", `import sys,json; sys.path.insert(0, r"${join(APP, "engine")}"); import skills as S; S.adopt_workflow("page_flow", {"title": "Page flow", "about": "two agents and a stop", "needs": [], "agents": {"a1": {"title": "One", "model": "haiku", "effort": "low", "tools": [], "prompt": "Say one word."}, "a2": {"title": "Two", "model": "haiku", "effort": "low", "tools": [], "prompt": "Say one line."}}, "stages": [{"id": "one", "title": "First", "video": False, "steps": [{"id": "x", "agent": "a1", "task": "go"}]}, {"id": "ok", "title": "You approve", "stop": {"kind": "approve", "asks": "Is it fine?"}}, {"id": "two", "title": "Second", "video": False, "steps": [{"id": "z", "agent": "a2", "task": "go"}]}]}); print("made")`], { env: { ...process.env, SKILLS_HOME: join(BOX, "skills"), FORMATS_HOME: join(BOX, "formats"), SKILLS_CACHE: join(BOX, "cache"), PYTHONIOENCODING: "utf-8" }, encoding: "utf8" });
 const env = { ...process.env, APP_NOTE: join(BOX, "state", "app.json"), SKILLS_HOME: join(BOX, "skills"), FORMATS_HOME: join(BOX, "formats"), SKILLS_CACHE: join(BOX, "cache"), VOICE_STANDIN: "limit", VOICE_CACHE: join(BOX, "voices"), CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1", PYTHONIOENCODING: "utf-8" };
 const app = spawn("python", [join(APP, "engine", "app.py"), "--no-open", "--port", String(PORT)], { env, cwd: APP, stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
 let applog = ""; app.stdout.on("data", d => applog += d); app.stderr.on("data", d => applog += d);
@@ -72,6 +74,18 @@ try {
   await run(`document.querySelector('.skc-box[data-id^="res:"]')?.click(); return 1`); check("a resource plug's panel shows its resources", await until(`document.querySelector('.skc-side .res-tab, .skc-side .res-bar')`));
   await noDollar("pov_yasb's canvas");
   await run(`sessionStorage.setItem('skillView','list'); document.querySelector('.fback')?.click(); return 1`); await sleep(400);
+  // ---- a skill with its own workflow: a box per agent with its model, a stop, the panel of a job, a model change is a draft ----
+  check("the workflow skill was written by the app's code", /made/.test(wfMade.stdout ?? ""), (wfMade.stderr ?? "").slice(-300));
+  await run(`sessionStorage.removeItem('skillView'); return 1`); await rail("projects"); await rail("formats"); check("open the workflow skill's canvas", await card("page_flow"));
+  check("its own steps are boxes, with their model", await until(`document.querySelector('.skc-box[data-id="wf:one/x"] .skc-model')?.textContent === 'Haiku' && document.querySelector('.skc-box[data-id="wf:ok"].k-stop')`));
+  check("each stage has its lane", await run(`return [...document.querySelectorAll('.skc-lane-t b')].some(b=>/1: First/i.test(b.textContent))`));
+  check("the fixed chain's boxes are not drawn", await run(`return !document.querySelector('.skc-box[data-id="write"], .skc-box[data-id="take_apart"]')`));
+  await run(`document.querySelector('.skc-box[data-id="wf:two/z"]').click(); return 1`);
+  check("a job's panel: its model and its instructions", await until(`document.querySelector('.skc-side select') && document.querySelector('.skc-side pre.skc-instr')?.textContent.includes('Say one line')`));
+  await run(`const s=document.querySelector('.skc-side select'); s.value='sonnet'; s.dispatchEvent(new Event('change')); return 1`);
+  check("a model changed is a draft until a whole video proves it", await until(`/draft Sonnet/.test(document.querySelector('.skc-box[data-id="wf:two/z"] .skc-model')?.textContent ?? '')`));
+  const tp = await post("skill", { do: "wf_tryout_go", name: "page_flow", job: "two/z", models: ["sonnet"], base: "x" }); check("a try-out is refused without a video to replay", tp[0] === 400, JSON.stringify(tp));
+  await noDollar("a workflow skill's canvas"); await run(`sessionStorage.setItem('skillView','list'); document.querySelector('.fback')?.click(); return 1`); await sleep(400);
   // ---- 4. a skill's tabs ----
   await rail("projects"); await rail("formats"); check("open a skill", await card("pov_yasb"));
   check("the skill page opens", await until(`document.querySelector('.ftabs')`));
