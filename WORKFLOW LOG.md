@@ -261,3 +261,27 @@ Still missing on this path:
 - **Moments shown twice:** 18 in the best run (the run's own record), not 9.
 - **The usage limit** stopped two agents (the flow and the cut-outs) from 13:29 to 15:50; both went on afterwards and lost nothing.
 - **One free check was wrong after the merges:** the sound check skipped a part when no test sound was there, so every agent saw it pass; on the full copy it failed. Mended; 124 pass.
+
+## 9. The first real use: two new recordings, and a crewmate script (2026-12-20, evening)
+Done by Claude as the developer and as the user of the app only (no helpers of its own), at the owner's request.
+
+What was run, all through the skill's page:
+- Footage analysis of both new recordings. It is the owner's own analysis: his tools in `Among us (2)\tools` (the game's sounds, the room names, the state file) and his watcher and places instructions, with a checker and a reviewer added.
+  - Crewmate game (173351, 8 min 26 s): 1,304 credits, 3 min 44 s. Impostor game (171611, 12 min 21 s): 1,800 credits, 10 min 14 s.
+- The script of the crewmate game by the Script writer (Opus 5.5): 606 spoken words, 11 parts, 6 deductions, no reaction word. 2,583 credits and 12 min 41 s for this one step. It waits for the owner's approval in the workflow's chat.
+
+What went wrong, and what was done:
+1. **The meetings were not found.** This lobby shows no countdown in a meeting, which is what the app read; and the owner's sound tool heard only 1 of the 4 meetings (and one that was not there). So the game was cut in the middle of meetings and the notes came out wrong: they said the owner died at 2:27 (he won the game), had no places for a whole round, and a wrong reporter. Mended: code now reads every second's whole screen with the Windows text reader (free, under a minute) and finds a meeting by its own screens. After that: 4 of 4 meetings in the crewmate game, 6 in the Impostor game. The first, wrong analysis cost 1,044 credits.
+2. **A wrong line could kill a player in the notes** ("BODY Salami walks back into Weapons"). Mended: a BODY line that names no body stays a plain line.
+3. **A folder's own analysis was not found again**, so a second run would have analysed (and paid) again. Mended.
+4. **The approved example scripts were not found** when the video's folder is not inside `Among us (2)\work`. Mended: they are read where they lie.
+5. **Opus's safety filter refused the script** ("looked like a request for Claude's internal reasoning") after 10 minutes, twice: 1,827 credits lost. The cause was Claude's new wording in the Script writer's text ("The reasoning, step by step", "for yourself first", "work silently"). Reworded as "The hero's deductions": it went through.
+6. **A message meant for the Footage analysis box went to the workflow's chat** (the click missed the box), and that chat started a whole run on the Impostor game. It was stopped right after the analysis: no script was written for that game.
+7. The script was only a file path in the chat. Now the script itself is shown in the workflow's chat, above the question.
+
+What the app still lacks (seen in this use):
+- No way on the page to analyse a recording again, or to run only the analysis, except by writing to the Footage analysis box's chat. Wrong notes had to be removed by hand.
+- When an agent fails, the page shows nothing: the reason is only in `cache\app.log`, and the step is tried again silently (and paid again).
+- The Footage analysis box's chat cannot say what the analysis found ("the step returned no text").
+- The script step is slow and dear on Opus at high effort: about 13 minutes and 2,600 credits.
+- The notes are still only as good as the cheap watchers: nobody checked them against the owner's eyes. Known doubts in the crewmate game: whether Maroon left or died, the kind of sabotage at 5:48.

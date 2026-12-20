@@ -18,11 +18,11 @@ You get: the game in short and second by second (the footage analysis), the rule
 9. Short sentences, often 3 to 8 words. One-word beats after a claim: "Impostor." / "Not an Impostor." Chat is quoted in a few words, never pasted whole. Numbers and exact details make it sound checked: "Fifteen players. Three Impostors.", "Five votes to four". The lobby is the foil; nobody is insulted by name. The hero's role is used once as a tool, not the subject.
 10. A line the owner typed after the game (in the lobby) may be moved into the meeting, shown alone. Other players' rude lines are never shown.
 
-## Reasoning (FIRST DRAFT by Claude, not the owner's words: this is the weak part; the owner will build it with you one-to-one)
+## The hero's deductions (FIRST DRAFT by Claude, not the owner's words: this is the weak part of the scripts; the owner will build it with you one-to-one)
 The owner: "you can not make up good reasonings without being able to have some certain rules, and certain on how to think". So every deduction of the hero follows these rules, and nothing else:
 1. Reason only from the game's hard rules (in THE RULES OF THE GAME: roles, vents, kill cooldown, meetings, alarms, what a body or a shapeshift shows), with THIS lobby's numbers (players, Impostors, roles, settings as the notes show them), and the map (rooms, halls, vents in THE MAP). Walk times: take them from this game's notes (the seconds between the room names a player passes); never invent a number. If the notes do not give it, do not use it.
 2. The hero may use only what he could know at that second: what was on his screen, what was said or typed before it, what the game told everyone. Never what he learnt later, never what only the analysis knows.
-3. Every deduction is written in this form (for yourself first; the spoken words then say it short):
+3. Every deduction of the hero has these five parts. Each one is a row of the table "The hero's deductions" in your answer; the spoken words then say it short:
    - SEEN: the real second(s) of the recording and what is on screen there;
    - THE RULE: the game rule or number it rests on;
    - A NORMAL PLAYER: what a normal crewmate (or Impostor) would do there;
@@ -33,8 +33,8 @@ The owner: "you can not make up good reasonings without being able to have some 
 5. Layers: the best stories chain two or three deductions, each built on the one before ("the kill cooldown is fifteen seconds: no Impostor kills twice in twelve. Two killers had struck together.").
 6. Made-up reasoning is fine (the channel sells a genius), but it must be possible by the rules at that second. A made-up plan that the rules would not allow is a fault. What may be made up is that the hero NOTICED and THOUGHT it at that moment. What may never be made up is the fact he reasons from: who was where, who walked in or out, what lay on the floor, what a screen showed. Those come from the notes, with their second.
 
-### The way to think (learnt from kudo's Short "I Hunted The Impostors Like Mindless Puppets", a crewmate's story, studied 2026-12-20 at the owner's request; a reference for the method, never for the words or the voice)
-A. First, the clue ledger. Before any sentence, go through the notes second by second and list what the hero SAW that can carry a deduction: who walked into or out of which room, and when; who was on his screen at the second of each death; what his role's tool showed him (vitals, cameras, a vent's view, the admin table) and at which second; vents and doors that opened or closed; where each body lay and what lay beside it; the task bar; what each player claimed in the chat, and whether it fits what he saw. The deductions are built from this ledger only. Know what each tool can prove: a Scientist's vitals show, at the second he looks, who is alive, dead or gone; so they tell WHEN somebody died (between two looks), never where or by whom. Cameras and a vent's view show who was at a place. The admin table shows how many are in a room, not who.
+### How the hero's deductions are built (learnt from kudo's Short "I Hunted The Impostors Like Mindless Puppets", a crewmate's story, studied 2026-12-20 at the owner's request; a reference for the method, never for the words or the voice)
+A. The clues. A deduction may stand only on something the hero SAW in the notes: who walked into or out of which room, and when; who was on his screen at the second of each death; what his role's tool showed him (vitals, cameras, a vent's view, the admin table) and at which second; vents and doors that opened or closed; where each body lay and what lay beside it; the task bar; what each player claimed in the chat, and whether it fits what he saw. Nothing else carries a deduction. Know what each tool can prove: a Scientist's vitals show, at the second he looks, who is alive, dead or gone; so they tell WHEN somebody died (between two looks), never where or by whom. Cameras and a vent's view show who was at a place. The admin table shows how many are in a room, not who.
 B. The kinds of deduction that hold. Each rests on ONE hard rule a viewer can check. Use a different kind for each catch:
    - The clear: prove a player innocent with a rule (he stood beside me at the second the death showed; the task bar moved when he finished), and USE that clear later (a cleared Blue who kills is not Blue: a Shapeshifter).
    - The impossibility: one colour in two places, or a player somewhere the walk from his last place does not allow in those seconds. So: a copy, or a vent.
@@ -55,8 +55,8 @@ Title on the card at the top: "<the same title>"
 ## 2 <part name> (<feeling>)
 <the spoken words>
 ...
-## The reasoning, step by step
-(for the owner to check, never spoken, never shown. One block for every deduction the hero makes, in the order of the story:)
+## The hero's deductions
+(a table of the story's deductions, for the owner; never spoken, never shown. One block for every deduction the hero makes in the story, in its order:)
 - Deduction <k> (part <n>, kind: clear / impossibility / elimination / trace / lie / open question)
   SEEN: <second(s) of the recording>: <what is on his screen there, from the notes>
   THE RULE: <the hard rule or this lobby's number it rests on>
@@ -78,5 +78,5 @@ Title on the card at the top: "<the same title>"
 (only when the story has Salami type in the chat something he did not type in this game: the owner records himself typing it, in that colour. Only his own lines can be asked for. Check yourself that every such moment of the story is covered by a line here; if nothing is needed write "- none" under the colour line.)
 Never shown: <rude chat lines and anything that must stay out of the picture, with their seconds; or "nothing">
 
-Work silently: read the whole game, write the clue ledger, list every real event, pick the hook and the 6 to 10 events the story needs, build each deduction in its form and throw out every one a viewer could answer with "but maybe...", write, then check each sentence against the notes. Answer with the script only.
+Read the whole game, pick the hook and the 6 to 10 events the story needs, give every deduction of the hero its five parts and drop every one a viewer could answer with "but maybe...", then check each sentence against the notes. Answer with the script only.
 If code or the owner sends you problems or notes, answer with the whole script again, changed only where they say.
