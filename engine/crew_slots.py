@@ -192,18 +192,15 @@ def attach(Run, Gives, Setup):
             return None
         except Exception as e: print("crew place: find", repr(e), flush=True); return None
     def cutout(self, s, start, res):
-        """the cut-out of a chat or screen slot, built by code (no model guesses a box) -> an add call, or None when nothing was found"""
-        F, what, hold = s.get("found"), s.get("what"), float(s["hold"])
-        if s["kind"] == "chat":
-            if not F: return None
-            return {"do": "add", "to": "picture", "kind": "scene", "id": s["slot"], "style": "chat", "start": start, "parts": [{"id": s["slot"] + "_b", "kind": "cutout", "style": "bubble", "resource": res, "source": {"hold": F["hold"]}, "crop": F["box"]}]}
-        if what == "card":
-            if not F: return None
-            return {"do": "add", "to": "picture", "kind": "scene", "id": s["slot"], "style": "on_blur", "start": start, "parts": [{"id": s["slot"] + "_c", "kind": "cutout", "style": "card", "resource": res, "source": {"hold": F["hold"]}, "crop": F.get("region") or F["box"]}]}
-        if what in SCREENS and what in regions(self, res):
-            src = {"from": hold, "to": hold + 1} if what == "banner" else {"hold": hold}
-            return {"do": "add", "to": "picture", "kind": "scene", "id": s["slot"], "style": "on_blur", "start": start, "parts": [{"id": s["slot"] + "_c", "kind": "cutout", "style": "banner" if what == "banner" else "screen", "resource": res, "source": src, "crop": what}]}
-        return None
+        """the cut-out of a chat or screen slot as a ready-made piece of engine/cutout.py (code finds it and draws it big and sharp);
+        the second is the one code found when it found one (a card: the meeting screen with the chat closed) -> an add call"""
+        F, what = s.get("found") or {}, str(s.get("what") or "").lower(); src = {"hold": float(F.get("hold", s["hold"]))}
+        if s["kind"] == "chat": part = {"piece": "chat_line", "words": str(s.get("words") or ""), **{k: str(s[k]) for k in ("who", "colour") if s.get(k)}}; style = "chat"
+        elif what == "card": part = {"piece": "vote_card", "words": str(s.get("words") or "")}; style = "on_blur"
+        elif what == "grid" and isinstance(s.get("counts"), dict) and s["counts"]: part = {"piece": "vote_grid", "counts": {str(k): int(v) for k, v in s["counts"].items() if num(v) is not None}}; style = "on_blur"
+        elif what == "banner": part = {"piece": "banner_line"}; style = "on_blur"; src = {"hold": float(s["hold"])}
+        else: part = {"style": "screen", "crop": what if what in SCREENS and what in regions(self, res) else "grid"}; style = "on_blur"
+        return {"do": "add", "to": "picture", "kind": "scene", "id": s["slot"], "style": style, "start": start, "parts": [{"id": s["slot"] + "_c", "kind": "cutout", "resource": res, "source": src, **part}]}
     def code_place(self, job):
         answer = self.answers.get("allocate") or self.data.get("slots_text") or ""
         S, bad = read_slots(answer)
@@ -228,8 +225,9 @@ def attach(Run, Gives, Setup):
             if kind == "footage" and s.get("found"): s["hold"] = s["found"]["hold"]
             if kind in ("chat", "screen"):
                 c = cutout(self, s, start, res)
+                if s.get("words") and not s.get("found"): bad.append(f"{s['slot']} at {s['a']:.1f} s: \"{s['words']}\" not found near {s['hold']} s by place; the piece looks for it itself")
                 if c: s["item"] = s["slot"]; s["built"] = "code"; calls.append(c); continue
-                if s.get("words"): bad.append(f"{s['slot']} at {s['a']:.1f} s: \"{s['words']}\" was not found on screen near {s['hold']} s; it shows the whole game screen for the effects agent")
+
             if kind == "animation":
                 s["item"] = "todo_" + s["slot"]; calls.append({"do": "add", "to": "picture", "kind": "scene", "id": s["item"], "style": "made_up", "made_up": True, "start": start, "background": {"glow": [30, 34, 44], "strength": 0.3}, "parts": [{"id": s["item"] + "_text", "kind": "text", "style": "heading", "text": "animation", "size": 52, "place": {"x": 540, "y": 560}}]})
             elif kind in ("chat", "screen"):
@@ -397,7 +395,9 @@ def attach(Run, Gives, Setup):
                         if share > 0.3 and par.get(p) != q and par.get(q) != p and not (str(self.show.dr.it.get(q, {}).get("place", {}).get("on")) == p or str(self.show.dr.it.get(p, {}).get("place", {}).get("on")) == q): seen.add((p, q)); add(q, t, f"{q} lies on top of {p} ({share:.0%} of the smaller one is covered) at {t:.1f} s", f"Move {q} to a free place, or remove it.")
         # 5. a wrong picture: a slot that must show words (a chat line, a card, typed words) is read back from the finished picture
         wrong = read_back(self, shots)
-        for s, why in wrong: add(s["now"], s["mid"], why, f"Show \"{s['words']}\" in this slot: the line or card must be readable and nothing else of the chat.")
+        for s, why in wrong:
+            if s.get("built") == "code": self.data.setdefault("unread", []).append({"shot": s["now"], "at": s["mid"], "problem": why + " (a ready-made piece laid by code: for the record and the rater, no agent can mend it)"})
+            else: add(s["now"], s["mid"], why, f"Show \"{s['words']}\" in this slot: the line or card must be readable and nothing else of the chat.")
         # 6. what the machine measures on every shot (black, too long, the same picture twice, footage too fast or slow)
         r, _ = self.code_measure(job); seen_by_machine = [x for x in self.data.get("measured", []) if "nothing was built" not in x["problem"]]
         self.data["fit"] = out; self.data["double"] = double
@@ -477,7 +477,7 @@ def attach_record(Run):
         if P: out += ["", "Pauses the allocator put into the voice: " + ", ".join(f"{n} s before the word at {q} s" for q, n in P) + "."]
         A = self.data.get("allocator_notes") or []
         if A: out += ["", "## What code noticed in the allocator's slots", *[f"- {x}" for x in A[:20]]]
-        F = self.data.get("fit") or []
+        F = (self.data.get("fit") or []) + (self.data.get("unread") or [])
         out += ["", "## Fit check (code read the log of who changed what)", *([f"- {x['at']} s {x['shot']}: {x['problem']}" for x in F[:20]] or ["- everything fits"])]
         if self.data.get("double"): out += [f"- touched by two agents: {i} ({', '.join(w)})" for i, w in list(self.data["double"].items())[:10]]
         m = re.search(r"\{.*\}", self.answers.get("review") or "", re.S); R = {}
