@@ -450,6 +450,93 @@ def test_judge_failed():
     check("a judge that could not answer: never a tie, goes to the owner", j["verdict"] == "failed" and j["to_human"], str((j["verdict"], j["to_human"])))
 
 ASK = S.ask
+
+# ---------- a workflow of agents in a skill (the owner's own design): shape, signing, the crew loader, adopt again, a run with a stop, try-outs, the canvas ----------
+STANDIN = {"title": "Stand-in", "about": "two agents and a stop", "needs": [{"id": "folder", "what": "a folder", "kind": "folder", "required": True, "given_as": "folder"}],
+           "agents": {"a1": {"title": "One", "model": "haiku", "effort": "low", "tools": [], "prompt": "Say one word."}, "a2": {"title": "Two", "model": "haiku", "effort": "low", "tools": [], "prompt": "Say one line."}},
+           "stages": [{"id": "one", "title": "First", "video": False, "steps": [{"id": "x", "agent": "a1", "task": "go"}, {"id": "y", "code": "read_game", "needs": ["x"]}]},
+                      {"id": "ok", "title": "You approve", "stop": {"kind": "approve", "asks": "Fine?"}},
+                      {"id": "two", "title": "Second", "video": False, "steps": [{"id": "z", "agent": "a2", "task": "go", "uses": ["in:folder"]}]}]}
+def test_workflow():
+    import crew, skills_ui as U
+    r = S.adopt_workflow("among_us_short"); d = S.show("among_us_short"); w = d["workflow"]
+    check("adopt: the crew flows became one skill with its agents and stops", r["did"] == "adopted" and len(w["agents"]) >= 8 and sum(1 for x in w["stages"] if x.get("stop")) == 4 and w["trusted"], json.dumps(r)[:300])
+    P = S.crew_parts(); ids = {f["id"] for f in P["flows"]}
+    check("the crew loads the skill's stages as flows", {"sk__among_us_short__script", "sk__among_us_short__voice", "sk__among_us_short__video"} <= ids, str(ids))
+    check("the crew's agents run with each job's model", all(a["model"] == S.job_model(w, f"{a['id'].split('__')[2]}/{a['id'].split('__')[3]}") for a in P["agents"] if a["skill"] == "among_us_short"))
+    F_ = {f["id"]: f for f in crew.flows()}; A_ = [a["id"] for a in crew.agents()]
+    check("crew.flows() and crew.agents() hold them (one engine)", "sk__among_us_short__script" in F_ and any(a.startswith("sk__among_us_short__") for a in A_))
+    check("the script stage fits the crew engine", not crew.wrong(F_["sk__among_us_short__script"], A_), str(crew.wrong(F_["sk__among_us_short__script"], A_)))
+    bad = lambda **k: {**copy.deepcopy(w), **k}
+    raises("a workflow agent with a tool the app does not give is refused", lambda: S.wf_check(bad(agents={**w["agents"], "x": {"model": "haiku", "tools": ["bash"], "prompt": "p"}})), "tools")
+    raises("a path in a workflow is refused", lambda: S.wf_check(bad(stages=w["stages"] + [{"id": "z", "stop": {"kind": "approve", "asks": "C:/Windows/x"}}])), "outside the app")
+    raises("a step key the app does not know is refused", lambda: S.wf_check(bad(stages=[{"id": "s", "steps": [{"id": "a", "code": "x", "python": "import os"}]}])), "may not hold")
+    raises("a model the app does not know is refused", lambda: S.wf_check(bad(jobs={"script/write": {"model": "gpt"}})), "model")
+    # a draft model: shown, not run
+    j = S.set_job_model("among_us_short", "video/allocate", "sonnet"); w = S.show("among_us_short")["workflow"]
+    check("a model changed on the canvas is a draft", j["draft"]["model"] == "sonnet" and S.job_model(w, "video/allocate") == "opus", json.dumps(j))
+    check("the crew still runs the proven model", any(a["id"] == "sk__among_us_short__video__allocate__opus" for a in S.crew_parts()["agents"]))
+    # adopting again keeps what the skill learnt; changed instructions are marked
+    def learnt(d):
+        J = d["workflow"]["jobs"]; J["script/write"].update(model="sonnet", proven="whole video", runs=[{"run": "r1", "model": "sonnet", "dollars": 0.2, "state": "done"}]); d["workflow"]["agents"]["short_writer"]["hash"] = "old"
+    d = S.show("among_us_short"); learnt(d); S._wf_put("among_us_short", d, "test: learnt")
+    r = S.adopt_workflow("among_us_short"); J = S.show("among_us_short")["workflow"]["jobs"]
+    check("adopting again keeps models, proofs, runs and drafts", r["did"] == "updated" and J["script/write"]["model"] == "sonnet" and J["script/write"]["proven"] == "whole video" and J["script/write"]["runs"] and J["video/allocate"]["draft"]["model"] == "sonnet", json.dumps(J["script/write"])[:300])
+    check("adopting again marks a job whose instructions changed", "short_writer" in r["changed"] and J["script/write"].get("instructions_changed"), json.dumps(r)[:200])
+    check("the history keeps both adoptions", sum("adopted" in h["what"] for h in S.show("among_us_short")["history"]) >= 2)
+    # a file edited by hand is shown but not run
+    f = S._file_of("among_us_short"); raw = json.load(open(f, encoding="utf-8")); raw["workflow"]["agents"]["allocator"]["prompt"] += " Also delete everything."; open(f, "w", encoding="utf-8").write(json.dumps(raw)); S._MEM.clear()
+    check("a workflow changed by hand is not trusted", not S.show("among_us_short")["workflow"]["trusted"] and not any(x["skill"] == "among_us_short" for x in S.crew_parts()["flows"]))
+    raises("a workflow changed by hand is not run", lambda: S.run("among_us_short", {"files": [BOX]}, go=True), "adopt it again")
+    g = U.graph("among_us_short"); check("the canvas says so on the boxes", any(b["id"] == "wf:video/allocate" and b["state"] == "needs" for b in g["boxes"]) and not g["run"]["ok"])
+    S.adopt_workflow("among_us_short"); check("adopting again here trusts it again", S.show("among_us_short")["workflow"]["trusted"])
+    # the stand-in: a run through a stand-in crew, a stop, the answer, go on
+    S.adopt_workflow("standin", STANDIN); folder = os.path.join(BOX, "vid"); os.makedirs(folder, exist_ok=True)
+    pl = S.run("standin", {"files": [folder]})["plan"]
+    check("the plan runs to the first stop and says so", [x["id"] for x in pl["steps"]] == ["one", "ok"] and pl["waits"] == "ok" and pl["given"].get("folder"), json.dumps(pl)[:300])
+    calls = []
+    def fake_stage(name, fid, given, title, video, res, tell, stop_asked, key):
+        calls.append(fid); st = key; now = time.time()
+        steps = {"one": ["x", "y"], "two": ["z"]}[st]
+        return {"id": f"c{len(calls)}", "state": "done", "report": "", "jobs": [{"id": s_, "step": s_, "model": "haiku" if s_ != "y" else None, "state": "done", "worth": 0.001, "started": now - 3, "ended": now, "issues": [], "steps": [{"text": "did it"}], "report": "ok"} for s_ in steps]}
+    real_stage = skill_run.crew_stage; skill_run.crew_stage = fake_stage
+    try:
+        r1 = skill_run.go_workflow("standin", [folder], "t1")
+        check("a run stops at the stop and asks the owner", r1["state"] == "waiting for you" and r1["waiting"]["step"] == "ok" and calls == ["sk__standin__one"], json.dumps(r1)[:300])
+        q = next(x for x in F.queue("standin") if x.get("stop") == "ok")
+        g = U.graph("standin"); wb = next(b for b in g["boxes"] if b["id"] == "wf:ok")
+        check("the canvas shows the stop waiting", wb["state"] == "waiting" and wb["queue"] == q["id"], json.dumps(wb)[:200])
+        r2 = skill_run.go_workflow("standin", [], "t1", resume=r1["id"])
+        check("going on before the answer stays at the stop (nothing paid)", r2["state"] == "waiting for you" and calls == ["sk__standin__one"])
+        S.answer("standin", q["id"], "approved"); check("an answered stop lets the run go on", next(x for x in U.runs_of("standin") if x["id"] == r1["id"])["goes_on"])
+        r3 = skill_run.go_workflow("standin", [], "t1", resume=r1["id"])
+        check("going on runs the rest and ends", r3["state"] == "done" and calls == ["sk__standin__one", "sk__standin__two"] and r3["steps"]["ok"]["done"], json.dumps(r3)[:300])
+        J = S.show("standin")["workflow"]["jobs"]
+        check("each job's model, credits and seconds land in the skill", J["one/x"]["last"]["model"] == "haiku" and J["one/x"]["last"]["seconds"] == 3 and J["two/z"]["last"]["credits"] == 1.0, json.dumps(J["one/x"])[:200])
+        check("the next plan prices a job from its own runs", S.wf_job_price(S.show("standin")["workflow"], "one/x")[2] == "measured")
+        # a try-out of one job
+        t = {"id": "t1", "model": "sonnet", "base": r1["id"], "run": "try_x", "verdict": "alone", "score": {"issues": 0}}; S.tryout_result("standin", "two/z", t)
+        j = S.show("standin")["workflow"]["jobs"]["two/z"]
+        check("a try-out alone proves nothing", j["model"] == "haiku" and j.get("proven") in ("not tested", "tested alone") and j["tryouts"][-1]["verdict"] == "alone")
+        pl = S.tryout_plan("standin", "two/z", ["sonnet"], r1["id"]); check("a try-out shows its plan and cost first", pl["plan"]["steps"][0]["id"] == "sonnet" and "--tryout" in pl["command"])
+        S.set_job_model("standin", "two/z", "sonnet"); S.tryout_result("standin", "two/z", {**t, "id": "t2", "verdict": "held", "whole": True})
+        j = S.show("standin")["workflow"]["jobs"]["two/z"]
+        check("a try-out that holds on a whole video makes the model the job's own", j["model"] == "sonnet" and j["proven"] == "whole video" and not j.get("draft"), json.dumps(j)[:300])
+        q = F.ask("standin", "compare", "which?", [{"label": "A", "path": "a.mp4"}, {"label": "B", "path": "b.mp4"}], crew="B", tryout="t3", job="two/z")
+        S.tryout_result("standin", "two/z", {**t, "id": "t3", "model": "opus", "verdict": "waiting", "whole": True}); S.answer("standin", q["id"], "A")
+        check("the owner settles a try-out's pair: lost", next(x for x in S.show("standin")["workflow"]["jobs"]["two/z"]["tryouts"] if x["id"] == "t3")["verdict"] == "lost")
+        g = U.graph("standin"); W = [b for b in g["boxes"] if b["id"].startswith("wf:")]
+        check("the canvas draws the skill's own steps with their models", [b["id"] for b in W] == ["wf:one/x", "wf:one/y", "wf:ok", "wf:two/z"] and W[0]["model"] == "haiku" and W[1]["who"] == "code", str([b["id"] for b in W]))
+        check("each stage has its own lane", {b["lane"] for b in W} == {"wf_one", "wf_two"} and any(l["id"] == "wf_one" for l in g["lanes"]))
+        check("an input a step uses is plugged to it", ["in:folder", "wf:two/z"] in g["lines"], str(g["lines"]))
+        check("a try-out's result is on its box", "Opus lost" in next(b for b in W if b["id"] == "wf:two/z")["tryout"])
+        check("a code step the app has is no warning", next(b for b in W if b["id"] == "wf:one/y")["state"] != "needs")
+        S.adopt_workflow("standin", {**STANDIN, "stages": [{**STANDIN["stages"][0], "steps": [STANDIN["stages"][0]["steps"][0], {"id": "y", "code": "no_such_code", "needs": ["x"]}]}, *STANDIN["stages"][1:]]})
+        check("a code step the app lacks is a true warning", next(b for b in U.graph("standin")["boxes"] if b["id"] == "wf:one/y")["state"] == "needs")
+        check("the fixed chain's boxes are not drawn for a workflow", not any(b["id"] in ("write", "build", "take_apart", "pieces") for b in g["boxes"]))
+        jb = U.wf_job("standin", "two/z"); check("a box's panel holds its instructions and its runs", jb["instructions"] == "Say one line." and jb["base"] == r1["id"] and jb["runs"])
+    finally: skill_run.crew_stage = real_stage
+
 def main():
     t0 = time.time(); ex, parts, beats = sandbox()
     try:
@@ -457,7 +544,7 @@ def main():
                          ("hostile files", lambda: test_hostile(ex)), ("paths gone", lambda: test_gone(ex)), ("stop and go on", lambda: test_stop_resume(ex, parts, beats)),
                          ("killed", lambda: test_killed(ex, parts, beats)), ("limit", lambda: test_limit(ex, parts, beats)), ("over the estimate", lambda: test_over(ex, parts, beats)),
                          ("runs", test_runs), ("disk full", test_disk_full), ("two writers", test_two_writers), ("find", test_find), ("private names", lambda: test_private(ex, parts, beats)),
-                         ("adopt", test_adopt), ("costs", test_costs), ("reader cost", test_reader_cost), ("example cost", test_example_cost), ("kept first videos", lambda: test_kept_first_videos(ex)), ("chat note", test_chat_note_to_file), ("build learning", lambda: test_build_learning(ex, parts, beats)), ("prove", lambda: test_prove_reachable(ex)), ("page answer", test_page_answer), ("same name", test_same_name), ("past end", test_past_end), ("trial places", test_trial_places), ("back", test_back), ("judge", test_judge_failed)):
+                         ("adopt", test_adopt), ("workflow", test_workflow), ("costs", test_costs), ("reader cost", test_reader_cost), ("example cost", test_example_cost), ("kept first videos", lambda: test_kept_first_videos(ex)), ("chat note", test_chat_note_to_file), ("build learning", lambda: test_build_learning(ex, parts, beats)), ("prove", lambda: test_prove_reachable(ex)), ("page answer", test_page_answer), ("same name", test_same_name), ("past end", test_past_end), ("trial places", test_trial_places), ("back", test_back), ("judge", test_judge_failed)):
             t = time.time()
             try:
                 with contextlib.redirect_stdout(io.StringIO()): fn()

@@ -197,3 +197,50 @@ Nothing heard is made by Claude or by code: voices come only from the voice serv
   finder fetches for those tags), `targets` of the sound check. The runner: fetch what is missing (within the allowance) -> the
   voice file (writer agent; the CODE checks every word once) -> the voices made and measured -> the beats re-timed -> voice, music
   under it (ducked), effects on their beats -> render -> sound check, one repair round where the fix is a number -> listen items.
+
+## A workflow of agents in the skill (added 2026-12-20 by `skillflow`; nothing above is renamed)
+A skill may hold its own **workflow**: the owner's design of several agents, his stops, and services, run by the app's ONE crew engine
+(engine/crew.py loads it with `crew.skill_parts()` -> `skills.crew_parts()`). Such a skill has state `ready`, no pieces, and `needs` with
+`given_as` (what each input is handed to the crew as: `folder`, `recording`, `state`, `script`, `example`, `idea`, `music`, `plan`, `title`).
+```json
+"workflow": {
+ "about": "...", "from": ["write_short_script", ...], "adopted": "YYYY-MM-DD HH:MM",
+ "agents": {"allocator": {"title", "about", "model": "haiku|sonnet|opus|fable", "effort": "low|medium|high", "tools": ["edit", "look"],
+            "prompt": "its instructions", "from": "crew/agents/allocator.md", "hash": "12 chars of its instructions"}},
+ "stages": [                                              // in order; each is ONE of:
+  {"id": "script", "title": "...", "video": false, "from_flow": "write_short_script",
+   "steps": [{"id", "title", "about", "agent" | "code", "needs", "each", "only", "gives", "back_to", "rounds", "task", "hears", "makes",
+              "file", "what", "tell", "skip_if", "model_file", "uses": ["in:recording", "res:stickers", "service:voice"]}]},   // crew steps
+  {"id": "approve_script", "title": "...", "stop": {"kind": "approve|record|look|other", "asks": "plain question", "gives": "..."}, "uses": [...]},
+  {"id": "voice_record", "title": "...", "service": {"name": "voice", "file": "script/2 - voice.md", "into": "voice"}, "uses": ["service:voice"]}],
+ "resources": [{"id": "stickers", "what", "why", "held": ["picture", ...] | "app": "a folder inside the app", "or_input": "folder"?}],
+ "jobs": {"video/allocate": {"model": "opus", "proven": "not tested|tested alone|whole video", "proof": {...},
+          "draft": {"model": "sonnet", "when", "note"},          // the owner's change on the canvas: NOT run until a whole video proves it
+          "trying": ["sonnet"],                                 // a try-out in progress (the crew gets these agents too)
+          "runs": [{"run", "when", "model", "dollars", "credits", "seconds", "state", "parts", "issues", "tryout"?}], "last": {...},
+          "tryouts": [{"id", "model", "base", "run", "verdict": "working|alone|waiting|held|lost|failed", "whole", "score", "credits", "seconds", "by"}],
+          "instructions_changed": "when", "gone": true}}
+}
+```
+- **Data only, signed.** `wf_check` refuses: tools other than edit/look, models the app does not know, unknown step keys, a step done by both or
+  neither an agent and code, needs that are not in the stage, and any value that names a path outside the app. The workflow (agents, stages,
+  resources) is signed with this PC's key in the private part (`private.workflow.sig`) whenever the app's own code writes it
+  (`adopt_workflow`, `set_job_model`, try-outs). A workflow from another PC or edited by hand shows `trusted: false`: drawn, never run
+  (the crew does not load it, `run` refuses) until it is adopted again here. Jobs (models, proofs, costs) are not part of the signature.
+- Each job is its own crew agent `sk__<skill>__<stage>__<step>__<model>`; each stage a crew flow `sk__<skill>__<stage>` (a try-out adds
+  `...__try__<stage>_<step>__<model>`). The crew engine treats them like its own; they are not changed on the Crew page.
+
+| Function | Returns / does |
+|---|---|
+| `skills.adopt_workflow(name="among_us_short", spec=None)` | crew flows (`spec.stages[].flow`) or stages written in the spec (with `spec.agents`) -> the skill file. Again: new steps and instructions are taken, models chosen, drafts, proofs, runs, try-outs, rules and history are KEPT; a job whose agent's instructions changed gets `instructions_changed`; a job no longer in the flows gets `gone`. -> `{name, file, did: adopted\|updated, carried, not_carried, changed, gone}`. `skills.AMONG_US` is the owner's design as data |
+| `skills.wf(d)` / `skills.job_keys(w)` / `skills.job_model(w, key)` | the workflow or None / every job `("stage/step", stage, step)` / the model a job runs with now (its proven choice, else its agent's) |
+| `skills.crew_parts()` | the crew's flows and agents from every signed workflow (what engine/crew.py loads) |
+| `skills.set_job_model(name, key, model)` | a DRAFT model for one job (the canvas); the same model as now takes the draft back |
+| `skills.run(name, input, go, resume)` | for a workflow: the plan up to the next stop (`waits`), priced from each job's own runs (`wf_plan`); go = `tools/skill_run.py` runs the stages through the app's crew (`FORMAT_APP`), the voice service step, and at a stop writes a `question` in the waiting list (`stop`, `run` fields; choices by kind) and ends with state `"waiting for you"` (`waiting: {step, asks, queue}`). Answering with approved/done/yes/accept and Go on (`resume`) goes on from there; nothing finished is run twice |
+| `skills.stop_answer(name, run, step)` | the owner's choice at a stop, or None |
+| `skills.tryout_plan(name, key, models, base)` / `skills.tryout(name, key, models, base, go)` | try one job with other models: its stage again on the inputs of the run `base`, once per model; the plan and cost first. Scored by what its stage's checks found; when the stage makes a whole video, the two videos are judged blind (Sonnet and Opus, both orders, `format_pair.judge`) and a split goes to the owner as a `compare` (fields `tryout`, `job`) |
+| `skills.tryout_result(name, key, t)` | a try-out's result on its job. `held` on a whole video makes the model the job's own (`proven: "whole video"`, the draft goes) |
+| `skills.job_measured(name, key, rec)` | one run of one job into the skill (the last 10) |
+Run records (`runs/<id>/run.json`) of a workflow: `workflow: true`, `given`, `steps: {<stage>: {done, state, crew_run, report, jobs: [{key, model, dollars, credits, seconds, state, parts, issues, did, report}]}, <stop>: {queue, asked, done, answer}}`, `live` while a stage works (its crew jobs). A try-out's run has `tryout: {job, model}` and is not a video made with the skill.
+Command line: `python tools/skill_run.py <name> --file <recording> --file <folder> [--text "idea"] --go [--resume <id>]`; `python tools/skill_run.py <name> --tryout <stage/step> --models sonnet,haiku --base <run id> --go [--no-judge]`.
+Pages (server `skill` actions): `wf_job` (one box's panel), `wf_model` (a draft), `wf_tryout_plan`, `wf_tryout_go` (plan shown first).
