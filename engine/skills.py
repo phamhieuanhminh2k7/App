@@ -53,7 +53,7 @@ def validate(d, where="the file"):
     return d
 def order(d):
     """the agents in the order of the links (a run goes this way); ties by their place on the grid, left to right -> [id]"""
-    ids = [a["id"] for a in d["agents"]]; x = {a["id"]: (a.get("x", 0), a.get("y", 0)) for a in d["agents"]}; before = {i: {a for a, b in d["links"] if b == i} for i in ids}; out = []
+    ids = [a["id"] for a in d["agents"]]; x = {a["id"]: (a.get("x") or 0, a.get("y") or 0) for a in d["agents"]}; before = {i: {a for a, b in d["links"] if b == i} for i in ids}; out = []
     while len(out) < len(ids):
         ready = sorted((i for i in ids if i not in out and before[i] <= set(out)), key=lambda i: x[i])
         if not ready: raise SkillError("its links go round in a circle")
@@ -106,7 +106,7 @@ def agents(d, branch=MAIN):
     """the agents with the branch's changes laid over main -> [{id, title, model, effort, skill, tools, x, y, changed}]"""
     ch = ((d.get("branches") or {}).get(branch) or {}).get("changes") or {} if branch and branch != MAIN else {}
     if branch and branch != MAIN and branch not in (d.get("branches") or {}): raise SkillError(f"there is no branch '{branch}'")
-    return [{"title": a["id"].replace("_", " ").capitalize(), "effort": "high", "skill": "", "tools": [], "x": 0, "y": 0, **a, **ch.get(a["id"], {}), "changed": sorted(ch.get(a["id"], {}))} for a in d["agents"]]
+    return [{"title": a["id"].replace("_", " ").capitalize(), "effort": "high", "skill": "", "tools": [], "x": None, "y": None, **a, **ch.get(a["id"], {}), "changed": sorted(ch.get(a["id"], {}))} for a in d["agents"]]      # no place yet: the page lays the boxes out
 def agent(d, branch, aid):
     a = next((a for a in agents(d, branch) if a["id"] == aid), None)
     if not a: raise SkillError(f"there is no agent '{aid}' in this skill")
@@ -161,8 +161,8 @@ def branch_delete(name, b):
 BOXES = [("analysis", "Footage analysis", "sonnet"), ("script_writer", "Script writer", "opus"), ("voice_writer", "Voice instructions", "opus"), ("allocator", "Allocator", "opus"),
          ("effects", "Effects", "opus"), ("animator", "Animator", "opus"), ("finisher", "Finisher", "opus"), ("workflow_reviewer", "Workflow reviewer", "opus"), ("final_reviewer", "Final reviewer", "opus")]
 def blank():
-    """a new skill: the owner's steps as boxes in a row, each with an empty skill text (he builds each one with its agent)"""
-    A = [{"id": i, "title": t, "model": m, "effort": "high", "skill": "", "x": 80 + 260 * k, "y": 200 if k % 2 == 0 else 330} for k, (i, t, m) in enumerate(BOXES)]
+    """a new skill: the owner's steps as boxes linked in a row, each with an empty skill text (he builds each one with its agent); the page places them"""
+    A = [{"id": i, "title": t, "model": m, "effort": "high", "skill": ""} for i, t, m in BOXES]
     return {"kind": "workflow", "version": 0, "agents": A, "links": [[a["id"], b["id"]] for a, b in zip(A, A[1:])], "branches": {}, "history": []}
 def new(name, d=None):
     n = clean_name(name); f = path(n)
