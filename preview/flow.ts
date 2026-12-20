@@ -8,7 +8,7 @@ type Box = Agent & { state: string; report?: string };
 type Flow = { skill: string; branch: string; agents: Box[]; links: [string, string][]; run: { state: string; waiting?: { agent: string } | null } | null } | null;
 let flow: Flow = null, asking = false, again = false, working = "";
 const el = () => document.getElementById("flow");
-const ARROW = `<svg viewBox="0 0 74 12"><path class="edge" d="M11 6H66"/><path class="arrow" d="M61 2l5 4-5 4"/></svg>`;
+const ARROW = `<svg viewBox="0 0 74 12" preserveAspectRatio="none"><path class="edge" d="M11 6H66"/><path class="arrow" d="M61 2l5 4-5 4"/></svg>`;
 
 /** asks the server again (when a project opens, and at every change of a run) */
 export async function load() {
