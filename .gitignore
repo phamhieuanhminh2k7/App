@@ -5,27 +5,11 @@ __pycache__/
 projects/
 logs/
 
-# Formats: the accepted videos, the runs and their pictures come from private recordings. The workflow and style text stay in git.
-formats/*/examples/
-formats/*/runs/
-formats/*/replay/*.jpg
-formats/*/tryouts/
-
-# Skills (skills/<Name>.skill, formats/<name>/): what a skill needs to keep working is in git (skill.json, file.json, format.json, learned.json, queue.json, reader/, create_report.md).
-# Working state of a creation, and the snapshots of old versions (the file keeps its own history list), are not; nor are the test outputs of the skills made so far (they name the owner's in-game player).
-formats/*/create.json
-formats/*/create/
-formats/*/versions/skill_v*.json
-formats/pov_yasb/judge/
-formats/pov_yasb/replay/
-formats/text_explainer/judge/
-formats/text_explainer/replay/
-formats/yasb_learning/judge/
-formats/yasb_learning/replay/
-formats/calm_story_rules/judge/
-formats/calm_story_rules/replay/
-
 # Resources of skills (downloaded media, made voices) and their ledgers: never committed
 skills/* resources/
 skills/credits.json
-formats/sound_proof_demo/
+
+# A skill file (skills/<Name>.skill) is the truth once written: it is built from its first drafts (skills/<name> (first draft)/) and then changed in the app
+skills/*.skill
+skills/.locks/
+skills/.machine
