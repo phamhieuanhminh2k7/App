@@ -444,7 +444,7 @@ def attach(Run, Gives, Setup):
         with open(os.path.join(self.dir, self.id + ".fit.txt"), "w", encoding="utf-8") as h: json.dump({"found": out, "double": double, "left": left}, h, ensure_ascii=False, indent=1)
         return text, [{"at": x["at"], "text": f"{x['shot']}: {x['problem']}", "fixed": bool(T) and not any(x["shot"] in l for l in left)} for x in out]
     Run.code_fit = code_fit
-    Run.agent_of = lambda self, j: next((a for a in __import__("crew").agents() if a["id"] == j["agent"]), None)
+    Run.agent_of = lambda self, j: __import__("crew").agent(j["agent"])        # also an agent of a skill's workflow
     _init = Run.__init__
     def init(self, *a, **k): _init(self, *a, **k); self.room2 = threading.Semaphore(3)      # corrections run beside the fit step, which holds a place of its own
     Run.__init__ = init

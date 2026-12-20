@@ -228,7 +228,21 @@ A skill may hold its own **workflow**: the owner's design of several agents, his
   (`adopt_workflow`, `set_job_model`, try-outs). A workflow from another PC or edited by hand shows `trusted: false`: drawn, never run
   (the crew does not load it, `run` refuses) until it is adopted again here. Jobs (models, proofs, costs) are not part of the signature.
 - Each job is its own crew agent `sk__<skill>__<stage>__<step>__<model>`; each stage a crew flow `sk__<skill>__<stage>` (a try-out adds
-  `...__try__<stage>_<step>__<model>`). The crew engine treats them like its own; they are not changed on the Crew page.
+  `...__try__<stage>_<step>__<model>`). The crew engine treats them like its own; they are not changed on the Crew page and not listed there
+  (`crew.agents()` is the crew's own; `crew.agents(True)` and `crew.agent(id)` also find a skill's).
+- **What the owner brings already (Part 3).** A stage or stop may say `done_when` (a file pattern inside the video's folder, never `..`):
+  when it is there before the stage ran, the stage is *given*, not made again (`skills.wf_given_already`). Among Us: `script/1 *.md` (the
+  script stage), `script/2*voice*.md` (the voice file), `voice/line*.wav` (the voice's yes and the paid voice step). The approval stop is
+  never skipped: it asks its `given_asks` instead ("A script is in the folder already: is it the one you approved?").
+- `when: {"issues_in": "<stage>"}`: the stage or stop is needed only when that stage of this run reported something to do (side footage).
+  `must_be_clear: "<stop>"`: a check that still finds something sends the run back to that stop. A stop may have its own `choices` and
+  `on: {"<choice>": {"write": "<file in the folder>", "text": "..."}}` (the answer "go without" writes `side footage/go without.txt`).
+- A resource may say `tags` / `tags_not` beside `held`: Among Us stickers = pictures without the tag `animkit`, animation pieces = with it.
+- Adopting again keeps a job's model only when a whole video proved it (`proof`); any other model follows the crew's agent of the day
+  (the old one is noted under `was`); a step that became code loses its model.
+- The runner (`tools/skill_run.py`) puts the crew's plain record (`<run> record.md`) on each job (`record`: per step what it changed and
+  said), makes the video file before a `look` stop, gives the crew the story's title from the approved script, and keeps the run's title
+  when the owner goes on.
 
 | Function | Returns / does |
 |---|---|

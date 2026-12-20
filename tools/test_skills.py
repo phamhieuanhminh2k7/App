@@ -464,8 +464,15 @@ def test_workflow():
     P = S.crew_parts(); ids = {f["id"] for f in P["flows"]}
     check("the crew loads the skill's stages as flows", {"sk__among_us_short__script", "sk__among_us_short__voice", "sk__among_us_short__video"} <= ids, str(ids))
     check("the crew's agents run with each job's model", all(a["model"] == S.job_model(w, f"{a['id'].split('__')[2]}/{a['id'].split('__')[3]}") for a in P["agents"] if a["skill"] == "among_us_short"))
-    F_ = {f["id"]: f for f in crew.flows()}; A_ = [a["id"] for a in crew.agents()]
-    check("crew.flows() and crew.agents() hold them (one engine)", "sk__among_us_short__script" in F_ and any(a.startswith("sk__among_us_short__") for a in A_))
+    F_ = {f["id"]: f for f in crew.flows()}; A_ = [a["id"] for a in crew.agents(True)]
+    check("crew.flows() and crew.agents(with_skills) hold them (one engine)", "sk__among_us_short__script" in F_ and any(a.startswith("sk__among_us_short__") for a in A_))
+    check("the crew's own list of agents does not hold a skill's agents (they are the skill's)", not any(a["id"].startswith("sk__") for a in crew.agents()) and crew.agent(next(a for a in A_ if a.startswith("sk__"))) is not None)
+    w0 = {"stages": [{"id": "s", "flow": "x", "done_when": "script/1 *.md"}, {"id": "r", "when": {"issues_in": "s"}, "stop": {"kind": "record", "asks": "a"}}]}
+    tmp = os.path.join(S.APP, "cache", "test_skills_given"); os.makedirs(os.path.join(tmp, "script"), exist_ok=True); open(os.path.join(tmp, "script", "1 - script to approve.md"), "w").write("x")
+    check("a stage whose result is in the video's folder already is given, not made again (an approved script, the voice takes)", bool(S.wf_given_already(w0["stages"][0], tmp)) and not S.wf_given_already({"done_when": "voice/line*.wav"}, tmp) and not S.wf_given_already({"done_when": "../x"}, tmp))
+    check("a stop needed only when a stage reported something waits only then (side footage)", not S.wf_needed(w0["stages"][1], {"steps": {"s": {"jobs": [{"issues": 0}]}}}) and S.wf_needed(w0["stages"][1], {"steps": {"s": {"jobs": [{"issues": 2}]}}}))
+    import shutil; shutil.rmtree(tmp, ignore_errors=True)
+    check("the gate lets a skill call animate (the animation kit)", S.gate([{"do": "animate", "slot": "x", "piece": "room"}], []) and True)
     check("the script stage fits the crew engine", not crew.wrong(F_["sk__among_us_short__script"], A_), str(crew.wrong(F_["sk__among_us_short__script"], A_)))
     bad = lambda **k: {**copy.deepcopy(w), **k}
     raises("a workflow agent with a tool the app does not give is refused", lambda: S.wf_check(bad(agents={**w["agents"], "x": {"model": "haiku", "tools": ["bash"], "prompt": "p"}})), "tools")

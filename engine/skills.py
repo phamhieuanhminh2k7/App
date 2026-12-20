@@ -819,7 +819,7 @@ def expand(skill, edl, inp=None, have=()):
     out = [c for _, _, c in sorted(calls, key=lambda x: (x[0], x[1])) if c.get("do") != "new"]    # the video exists already (the runner makes it in the skill's shape)
     return gate(out, (inp or {}).get("files") or [])
 # ---------- the gate: what a skill's calls may do (a skill file is data from anywhere) ----------
-SKILL_DO = ("bring_in", "style", "mark", "end", "add", "show", "remove", "cut", "trim", "pause", "move", "set", "replace", "find")
+SKILL_DO = ("bring_in", "style", "mark", "end", "add", "show", "remove", "cut", "trim", "pause", "move", "set", "replace", "find", "animate")      # animate: a piece of the animation kit (engine/animkit.py); a cut-out's ready-made `piece` is an add
 PATHLIKE = re.compile(r"^[A-Za-z]:[\\/]|^[\\/]{2}|(^|[\\/])\.\.([\\/]|$)")
 def _norm(f): return os.path.normcase(os.path.abspath(str(f)))
 def gate(calls, files):
@@ -1430,18 +1430,20 @@ AMONG_US = {
     "about": "A Short from one Among Us recording: a script writer picks the cuts and asks for side footage, you approve, the voice comes first, then the allocator, effects, animations, captions and music, a fit check and a rater. You are asked at every stop.",
     "needs": [{"id": "recording", "what": "the analyzed recording (its '- state.md' beside it)", "kind": "video", "required": True, "given_as": "recording"},
               {"id": "folder", "what": "the video's work folder (script, voice, side footage, audio go in it)", "kind": "folder", "required": True, "given_as": "folder"}],
-    "resources": [{"id": "stickers", "what": "Stickers and memes", "held": ["picture", "sticker", "meme"], "why": "agent 2 picks stickers that say what the sentence says"},
-                  {"id": "anim", "what": "Animation pieces (in the game's look)", "app": "crew/kit", "why": "agent 3 names a piece instead of animating from scratch"},
-                  {"id": "music", "what": "Background music", "held": ["music"], "or_input": "folder", "why": "agent 4 lays the music; the video's folder audio/ may hold it"}],
+    "resources": [{"id": "stickers", "what": "Stickers and memes", "held": ["picture"], "tags_not": ["animkit"], "why": "place lays stickers that say what the sentence says (engine/stickers.py)"},
+                  {"id": "anim", "what": "Animation pieces (in the game's look)", "held": ["picture"], "tags": ["animkit"], "why": "agent 3 names a piece of the kit instead of animating from scratch (engine/animkit.py)"},
+                  {"id": "music", "what": "Background music", "held": ["music"], "or_input": "folder", "why": "music and sounds are laid by rule; the video's folder audio/ holds the music"}],
     "stages": [
-        {"id": "script", "title": "Write the script", "flow": "write_short_script", "video": False},
-        {"id": "approve_script", "title": "You approve the script", "stop": {"kind": "approve", "asks": "Read the script (script/1 - script to approve.md in the video's folder). Correct it, or say it is approved: nothing else starts before you do.", "gives": "the approved script"}},
-        {"id": "record_side", "title": "You record the side footage", "stop": {"kind": "record", "asks": "Record the side footage the script asks for (chat typing: your colour and what to type) and put the clips in the folder 'side footage' of the video's folder. If it asks for none, say done.", "gives": "the side footage"}, "uses": ["in:folder"]},
-        {"id": "voice", "title": "Write the voice file", "flow": "prepare_voice", "video": False},
-        {"id": "voice_yes", "title": "You say yes to the voice", "stop": {"kind": "approve", "asks": "Read the voice file (script/2 - voice.md). Say yes to record it: Google's voice is a paid service, about 17 credits for every 1,000 characters.", "gives": "your yes for the voice"}},
-        {"id": "voice_record", "title": "Record the voice", "service": {"name": "voice", "file": "script/2 - voice.md", "into": "voice"}, "uses": ["service:voice", "in:folder"]},
+        {"id": "script", "title": "Write the script", "flow": "write_short_script", "video": False, "done_when": "script/1 *.md", "given_words": "your approved script is in the folder already"},
+        {"id": "approve_script", "title": "You approve the script", "stop": {"kind": "approve", "asks": "Read the script (script/1 - script to approve.md in the video's folder). Correct it, or say it is approved: nothing else starts before you do.", "gives": "the approved script", "given_asks": "A script is in the video's folder already (script/1 - script to approve.md): is it the one you approved? Say approved, or correct it first. Nothing is voiced or edited before you do."}},
+        {"id": "side", "title": "What you must record", "flow": "side_footage", "video": False},
+        {"id": "record_side", "title": "You record the side footage", "when": {"issues_in": "side"}, "stop": {"kind": "record", "asks": "Record the side footage listed in 'side footage/TO RECORD.txt' of the video's folder (your colour, the exact words) and put the clips in that folder; then say done. Or go without: those moments become animations.", "gives": "the side footage", "choices": ["done", "go without", "stop"], "on": {"go without": {"write": "side footage/go without.txt", "text": "go without"}}}, "uses": ["in:folder"]},
+        {"id": "side_check", "title": "Is the side footage there", "flow": "side_footage", "video": False, "when": {"issues_in": "side"}, "must_be_clear": "record_side"},
+        {"id": "voice", "title": "Write the voice file", "flow": "prepare_voice", "video": False, "done_when": "script/2*voice*.md", "given_words": "the voice file is in the folder already"},
+        {"id": "voice_yes", "title": "You say yes to the voice", "done_when": "voice/line*.wav", "stop": {"kind": "approve", "asks": "Read the voice file (script/2 - voice.md). Say yes to record it: Google's voice is a paid service, about 17 credits for every 1,000 characters.", "gives": "your yes for the voice"}},
+        {"id": "voice_record", "title": "Record the voice", "done_when": "voice/line*.wav", "given_words": "the takes are in the folder already: nothing to pay", "service": {"name": "voice", "file": "script/2 - voice.md", "into": "voice"}, "uses": ["service:voice", "in:folder"]},
         {"id": "video", "title": "Make the video", "flow": "make_short", "video": True},
-        {"id": "look", "title": "You look at it", "stop": {"kind": "look", "asks": "Watch the video and read the rater's verdict. Say what to change, or accept it. Nothing is changed until you say so.", "gives": "your verdict"}}],
+        {"id": "look", "title": "You look at it", "stop": {"kind": "look", "asks": "Watch the video and read the rater's verdict (its record is in the folder 'records'). Say what to change, or accept it. Nothing is changed until you say so.", "gives": "your verdict"}}],
     "uses": {"script/read": ["in:recording"], "video/setup": ["in:recording", "in:folder"], "video/effects": ["res:stickers"], "video/animate": ["res:anim"], "video/finish": ["res:music"]},
 }
 def adopt_workflow(name="among_us_short", spec=None):
@@ -1461,7 +1463,7 @@ def adopt_workflow(name="among_us_short", spec=None):
                 u = spec.get("uses", {}).get(f"{st['id']}/{s.get('id')}")
                 if u: y["uses"] = _list(u)
                 steps.append(y)
-            stages.append({"id": st["id"], "title": st.get("title") or fl.get("name") or st["id"], "about": fl.get("about") or "", "from_flow": st["flow"], "video": st.get("video", fl.get("video", True)) is not False, "steps": steps})
+            stages.append({"id": st["id"], "title": st.get("title") or fl.get("name") or st["id"], "about": fl.get("about") or "", "from_flow": st["flow"], "video": st.get("video", fl.get("video", True)) is not False, "steps": steps, **{k: copy.deepcopy(st[k]) for k in WF_STAGE_MORE if k in st}})
             if stages[-1]["video"]: stages[-1].pop("video")
             else: stages[-1]["video"] = False
         elif st.get("steps"):                                                # a stage written in the spec itself, with the spec's own agents
@@ -1484,10 +1486,14 @@ def adopt_workflow(name="among_us_short", spec=None):
     for k, st, x in job_keys({"stages": stages}):
         if st.get("stop"): continue
         j = jobs.setdefault(k, {}); j.setdefault("proven", "not tested")
-        if x and x.get("agent"): j.setdefault("model", agents[x["agent"]]["model"])
+        crew_m = agents[x["agent"]]["model"] if x and x.get("agent") else None
+        if j.get("proof"): continue                                           # a model a whole video proved is the skill's own: kept
+        if j.get("model") and j["model"] != crew_m: j.setdefault("was", []).append({"model": j["model"], "until": now(), "why": "not proven in the skill; the crew's step is now " + (crew_m or "code")})
+        if crew_m: j["model"] = crew_m
+        else: j.pop("model", None)
     gone = [k for k in jobs if k not in keys]
     for k in gone: jobs[k]["gone"] = True
-    w = {"about": spec.get("workflow_about") or "A workflow of agents: crew stages, stops for you, service steps. Run by the crew engine.", "from": [s["flow"] for s in spec["stages"] if s.get("flow")], "adopted": now(),
+    w = {"about": spec.get("workflow_about") or "A workflow of agents: crew stages, stops for you, service steps. Run by the crew engine.", "from": _list(dict.fromkeys(s["flow"] for s in spec["stages"] if s.get("flow"))), "adopted": now(),
          "agents": agents, "stages": stages, "jobs": jobs, "resources": copy.deepcopy(spec.get("resources") or [])}
     wf_check(w, "the crew flows")
     if old:
@@ -1546,13 +1552,33 @@ def stop_answer(name, rec, sid):
     if not q: return None
     it = next((x for x in formats.queue(_slug(name)) if x.get("id") == q), None)
     return ((it or {}).get("answer") or {}).get("choice") if it else None
-STOP_GO_ON = ("done", "approved", "yes", "accept")
-def wf_plan(name, d, rec=None, start=None):
-    """the plan of what runs now, up to the next stop for the owner -> {steps, estimate, waits?}"""
+STOP_GO_ON = ("done", "approved", "yes", "accept", "go without")
+WF_STAGE_MORE = ("done_when", "given_words", "skip_if_given", "when", "must_be_clear")      # what a stage may say beside its flow (checked in wf_check)
+def wf_given_already(st, folder):
+    """a stage or stop whose result is in the video's folder before it ran (`done_when`: a file pattern inside the folder) -> the file, or None"""
+    pat = st.get("done_when")
+    if not pat or not folder or PATHLIKE.search(str(pat)) or os.path.isabs(str(pat)) or ".." in str(pat): return None
+    L = sorted(glob.glob(os.path.join(glob.escape(str(folder)), str(pat)))); return L[0].replace("\\", "/") if L else None
+def wf_needed(st, rec):
+    """a stage or stop with `when: {issues_in: <stage>}` is needed only when that stage of this run reported something to do"""
+    w = st.get("when") or {}
+    if not w.get("issues_in"): return True
+    r = ((rec or {}).get("steps") or {}).get(w["issues_in"]) or {}
+    return r.get("given") is None and sum(int(j.get("issues") or 0) for j in r.get("jobs") or []) > 0
+def wf_plan(name, d, rec=None, start=None, folder=None):
+    """the plan of what runs now, up to the next stop for the owner -> {steps, estimate, waits?}. What the video's folder holds already
+    (`done_when`) is not made again; a stage or stop needed only `when` another reported something is said so"""
     w = wf(d); done = (rec or {}).get("steps") or {}; steps, lo, hi, waits = [], 0.0, 0.0, None; on = start is None
+    folder = folder or ((rec or {}).get("given") or {}).get("folder"); given = {k for k, v in done.items() if v.get("given")}
     for st in w["stages"]:
         on = on or st["id"] == start
         if not on or (done.get(st["id"]) or {}).get("done"): continue
+        f = wf_given_already(st, folder) if not done.get(st["id"]) else None
+        if f or (st.get("skip_if_given") and st["skip_if_given"] in given):
+            given.add(st["id"]); steps.append({"id": st["id"], "kind": "given", "title": f"Given already, not made again: {st.get('title') or st['id']}" + (f" ({st['given_words']})" if st.get("given_words") else ""), "low": 0.0, "cost": 0.0}); continue
+        if rec is not None and st.get("when") and not wf_needed(st, rec) and (st["when"].get("issues_in") in done): continue
+        maybe = bool(st.get("when")) and not (rec is not None and wf_needed(st, rec))
+        if st.get("stop") and maybe: steps.append({"id": st["id"], "kind": "stop", "title": f"Only if needed, it waits for you: {st.get('title') or st['id']}", "asks": st["stop"]["asks"], "low": 0.0, "cost": 0.0}); continue
         if st.get("stop"):
             if (stop_answer(name, rec, st["id"]) or "") in STOP_GO_ON: continue
             steps.append({"id": st["id"], "kind": "stop", "title": f"Then it waits for you: {st.get('title') or st['id']}", "asks": st["stop"]["asks"], "low": 0.0, "cost": 0.0}); waits = st["id"]; break
@@ -1578,7 +1604,8 @@ def wf_run(name, d, input, go=False, resume=None):  # noqa: A002
     cmd = [sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(TOOLS, "skill_run.py"), name, "--title", input.get("title") or d.get("title", name)]
     for f in input.get("files") or []: cmd += ["--file", f]
     import credits as C
-    plan = wf_plan(name, d, rec); plan["given"] = (rec or {}).get("given") or {**wf_given(d, input.get("files") or []), **({"idea": str(input["text"])[:4000]} if str(input.get("text") or "").strip() else {})}
+    gv = (rec or {}).get("given") or {**wf_given(d, input.get("files") or []), **({"idea": str(input["text"])[:4000]} if str(input.get("text") or "").strip() else {})}
+    plan = wf_plan(name, d, rec, folder=gv.get("folder")); plan["given"] = gv
     miss = [nd["what"] for nd in d.get("needs") or [] if nd.get("required", True) and nd.get("given_as") in WF_GIVEN and nd["given_as"] not in plan["given"]]
     if miss: plan["missing"] = miss; plan["note"] = "Not given yet: " + "; ".join(miss)
     if not (wf(d) or {}).get("trusted"): plan["note"] = "This workflow was not written by this app (another PC, or changed by hand): adopt it again here before it runs."

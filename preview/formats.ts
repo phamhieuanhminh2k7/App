@@ -467,10 +467,10 @@ function wfPanel(b: canvas.Box, g: canvas.Graph, again: () => void): HTMLElement
     const j = await post("skill", { do: "wf_job", name: g.name, job: b.job }); box.replaceChildren(); if (!j) return;
     if (j.about) box.append(make("p", "", j.about));
     if (j.kind === "stop") {
-      box.append(make("p", "", j.stop?.asks ?? ""));
+      const said = make("p", "", (b.state === "waiting" && b.asks) || j.stop?.asks || ""); said.style.whiteSpace = "pre-line"; box.append(said);     // what was asked this time (with the list of side footage)
       if (b.state === "waiting" && b.queue) {
         const row = make("div", "row");
-        for (const c of STOP_CHOICES[b.stop_kind ?? "other"] ?? ["done", "stop"]) row.append(btn(c[0].toUpperCase() + c.slice(1), c === "stop" || c === "notes" ? "" : "main", async () => {
+        for (const c of j.stop?.choices ?? STOP_CHOICES[b.stop_kind ?? "other"] ?? ["done", "stop"]) row.append(btn(c[0].toUpperCase() + c.slice(1), c === "stop" || c === "notes" ? "" : "main", async () => {
           if (!await post("format", { do: "answer", name: g.name, id: b.queue, choice: c })) return;
           note(c === "stop" ? "The video stops here." : c === "notes" ? "Noted. Tell Claude in the chat what to change." : "Answered."); if (c !== "stop" && c !== "notes" && b.run) await goOn(g.name, b.run); again();
         }));
@@ -502,6 +502,7 @@ function wfPanel(b: canvas.Box, g: canvas.Graph, again: () => void): HTMLElement
       box.append(tr);
     }
     if ((j.runs ?? []).length) { const r = make("div", "fsec"), L = make("div", "skc-runs"); r.append(make("h3", "", "Its last runs")); for (const x of j.runs.slice().reverse()) L.append(make("span", "", `${x.when ?? ""}: ${MODEL_NAME[x.model] ?? x.model ?? "code"}, ${usd(x.dollars ?? 0)}, ${x.seconds ?? "?"} s${x.tryout ? " (try-out)" : ""}${x.state && x.state !== "done" ? `, ${x.state}` : ""}`)); r.append(L); box.append(r); }
+    if (j.record?.rows?.length) { const r = make("div", "fsec"), L = make("div", "skc-runs"); r.append(make("h3", "", "What it did in the last video")); for (const x of j.record.rows) L.append(make("span", "", `${x.step}: ${x.changed && x.changed !== "-" ? `${x.changed}. ` : ""}${x.said}`)); r.append(L); if (j.record.file) r.append(make("small", "fhint", `The whole record: ${j.record.file}`)); box.append(r); }
     if (j.instructions || j.task) { const d = document.createElement("details"), sm = document.createElement("summary"); sm.textContent = "Its instructions, word for word"; d.append(sm, ...(j.task ? [make("p", "", `Its job: ${j.task}`)] : []), ...(j.instructions ? [make("pre", "skc-instr", j.instructions)] : [])); box.append(d); }
     if (j.from) box.append(make("small", "fhint", `From ${j.from}.`));
   })();

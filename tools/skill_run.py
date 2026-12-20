@@ -189,7 +189,8 @@ def jobs_of(st, s):
     """the crew's jobs of one stage, per job of the skill ("stage/step"): model, credits, seconds, state, what it did"""
     out = {}
     for j in s.get("jobs") or []:
-        k = f"{st['id']}/{j['step']}"; o = out.setdefault(k, {"key": k, "model": j.get("model"), "dollars": 0.0, "a": None, "b": None, "state": "done", "parts": 0, "did": [], "issues": 0, "report": ""})
+        k = f"{st['id']}/{j['step']}"; o = out.setdefault(k, {"key": k, "model": None, "dollars": 0.0, "a": None, "b": None, "state": "done", "parts": 0, "did": [], "issues": 0, "report": ""})
+        o["model"] = o["model"] or (j.get("model") if float(j.get("worth") or 0) > 0 or j.get("uses") else None)     # a part with nothing to do was code
         o["dollars"] = round(o["dollars"] + float(j.get("worth") or 0), 4); o["parts"] += 1; o["issues"] += len(j.get("issues") or [])
         if j.get("started"): o["a"] = min(o["a"] or j["started"], j["started"])
         if j.get("ended"): o["b"] = max(o["b"] or j["ended"], j["ended"])
@@ -198,6 +199,24 @@ def jobs_of(st, s):
     for o in out.values():
         o["seconds"] = round(o.pop("b") - o.pop("a")) if o.get("a") and o.get("b") else (o.pop("a", None), o.pop("b", None), None)[2]; o["credits"] = C.credits(o["dollars"]); o["did"] = o["did"][-8:]
     return list(out.values())
+def story_title(folder):
+    """the title the approved script puts on the card at the top ("Title on the card at the top: **"..."**", or "Title card: "..."") -> text or None"""
+    import glob as G
+    for f in sorted(G.glob(os.path.join(G.escape(folder or ""), "script", "1*.md")))[-1:] if folder else []:
+        m = re.search(r"^Title (?:on the card[^:]*|card[^:]*):\s*\**\s*\"(.+?)\"", open(f, encoding="utf-8").read(), re.M | re.I)
+        if m: return m[1].strip()
+    return None
+def record_of(crew_id, folder):
+    """the crew's plain record of one run (`<run> record.md`, in the video's folder 'records' or beside the run) -> (path, rows of its table)"""
+    if not crew_id: return None, []
+    import glob as G
+    L = [f for f in ([os.path.join(folder, "records", f"{crew_id} record.md")] if folder else []) + G.glob(os.path.join(S.APP, "projects", "*", "crew", f"{crew_id} record.md")) + G.glob(os.path.join(S.APP, "cache", "crew", "runs", f"{crew_id} record.md")) if os.path.isfile(f)]
+    if not L: return None, []
+    rows = []
+    for l in open(L[0], encoding="utf-8").read().splitlines():
+        c = [x.strip() for x in l.strip().strip("|").split("|")]
+        if l.startswith("|") and len(c) >= 6 and c[0] not in ("Step", "---") and not set(c[0]) <= {"-"}: rows.append({"step": c[0], "model": c[1], "credits": c[2], "seconds": c[3], "changed": c[4], "said": c[5][:300]})
+    return L[0].replace("\\", "/"), rows
 def go_workflow(name, files, title, resume=None, start=None, only=None, variant=None, rid=None, given=None, text=""):
     """the workflow from the first unfinished element: crew stages, the voice service, stops for the owner. `only`: one stage (try-outs),
     `variant`: (job, model) of a try-out. -> run.json"""
@@ -210,8 +229,9 @@ def go_workflow(name, files, title, resume=None, start=None, only=None, variant=
     res = old or {"id": rid, "skill": name, "file": S._file_of(name), "version": d.get("version"), "title": title, "workflow": True, "state": "working", "steps": {}, "worth": 0.0, "cost": {},
                   "given": given or {**S.wf_given(d, files), **({"idea": text[:4000]} if text.strip() else {})}, **({"tryout": {"job": variant[0], "model": variant[1]}} if variant else {})}
     res.update(state="working", pid=os.getpid(), note=""); res.pop("waiting", None); cost = res.setdefault("cost", {}); res.setdefault("estimate", S.wf_plan(name, d, old, start)["estimate"])
+    title = res.get("title") or title                                         # going on keeps the run's own title (not the skill's name)
     def tell(**k):
-        res.update(k); res["worth"] = round(sum(cost.values()), 4); res["worth_credits"] = C.credits(res["worth"]); res["seconds"] = round(time.time() - t0) + int((old or {}).get("seconds_before") or 0); F.write(name, f"{out}/run.json", res); print(json.dumps({k: v for k, v in res.items() if k != "live"}, ensure_ascii=False), flush=True)
+        res.update(k); res["worth"] = round(sum(cost.values()), 4); res["worth_credits"] = C.credits(res["worth"]); res["seconds"] = round(time.time() - t0) + int((old or {}).get("seconds") or 0); F.write(name, f"{out}/run.json", res); print(json.dumps({k: v for k, v in res.items() if k != "live"}, ensure_ascii=False), flush=True)
     def stop_asked():
         f = F.home(name, out, "stop.json")
         if os.path.isfile(f):
@@ -229,15 +249,35 @@ def go_workflow(name, files, title, resume=None, start=None, only=None, variant=
             rec = res["steps"].get(st["id"]) or {}
             if rec.get("done"): continue
             if stop_asked(): raise Stopped()
+            folder = res["given"].get("folder")
+            if not rec and not only:                                          # what the folder holds already is not made again (an approved script, the voice takes)
+                f = S.wf_given_already(st, folder); src = st.get("skip_if_given")
+                if f or (src and (res["steps"].get(src) or {}).get("given")):
+                    res["steps"][st["id"]] = {"done": True, "given": (f or "").replace((folder or "").replace("\\", "/") + "/", "") or f"given with {src}"}; tell(); continue
+            if st.get("when") and not S.wf_needed(st, res): res["steps"][st["id"]] = {"done": True, "skipped": "not needed"}; tell(); continue
             if st.get("stop"):
                 if only: continue
+                if st["stop"]["kind"] == "look" and res.get("video") and not res.get("video_file"):     # the owner looks at a video: it is made before he is asked
+                    tell(note="Making the video file to look at")
+                    try:
+                        from format_pair import render as rend
+                        res["video_file"] = rend(res["video"], F.home(name, out, "video.mp4")).replace("\\", "/")     # render holds the one-heavy-job lock itself
+                    except Exception as e: res["render_error"] = str(e)[:300]
+                asks = (st["stop"].get("given_asks") if any((res["steps"].get(x["id"]) or {}).get("given") for x in w["stages"][:[y["id"] for y in w["stages"]].index(st["id"])]) else None) or st["stop"]["asks"]
+                src = (res["steps"].get((st.get("when") or {}).get("issues_in") or "") or {}).get("report")
+                if src: asks = f"{asks}\n\n{src}"                                 # what the stage before it found (the list of side footage to record)
                 ch = S.stop_answer(name, res, st["id"])
-                if ch in S.STOP_GO_ON: res["steps"][st["id"]] = {**rec, "done": True, "answer": ch}; tell(); continue
+                if ch in S.STOP_GO_ON:
+                    act = ((st["stop"].get("on") or {}).get(ch) or {})
+                    if act.get("write") and folder:                         # an answer that leaves a file for the crew ("go without")
+                        f = os.path.abspath(os.path.join(folder, act["write"]))
+                        if os.path.commonpath([os.path.abspath(folder), f]) == os.path.abspath(folder): os.makedirs(os.path.dirname(f), exist_ok=True); open(f, "w", encoding="utf-8").write(str(act.get("text") or ch) + "\n")
+                    res["steps"][st["id"]] = {**rec, "done": True, "answer": ch}; tell(); continue
                 if ch: tell(state="stopped", note=f"You answered '{ch}' at: {st.get('title')}. Nothing goes on."); return res
                 if not rec.get("queue"):
-                    q = F.ask(name, "question", st["stop"]["asks"], [], why=f"{st.get('title')} (video {title})", choices=WAIT_WORDS.get(st["stop"]["kind"], ["done", "stop"]), ref=f"{out}/run.json", stop=st["id"], run=rid, scope_question=False)
+                    q = F.ask(name, "question", asks, [], why=f"{st.get('title')} (video {title})", choices=st["stop"].get("choices") or WAIT_WORDS.get(st["stop"]["kind"], ["done", "stop"]), ref=f"{out}/run.json", stop=st["id"], run=rid, scope_question=False)
                     res["steps"][st["id"]] = {"queue": q["id"], "asked": F.now()}
-                tell(state="waiting for you", waiting={"step": st["id"], "asks": st["stop"]["asks"], "queue": res["steps"][st["id"]]["queue"]}, note=f"Waiting for you: {st.get('title')}. Go on when it is done."); return res
+                tell(state="waiting for you", waiting={"step": st["id"], "asks": asks, "queue": res["steps"][st["id"]]["queue"]}, note=f"Waiting for you: {st.get('title')}. Go on when it is done."); return res
             if st.get("service"):
                 if only: continue
                 sv = st["service"]; folder = res["given"].get("folder")
@@ -257,13 +297,20 @@ def go_workflow(name, files, title, resume=None, start=None, only=None, variant=
                     rec = {"done": True, "jobs": [{"key": st["id"], "model": None, "dollars": cost[st["id"]], "credits": C.credits(cost[st["id"]]), "seconds": round(time.time() - t1), "state": "done", "did": [f"{len(made['blocks'])} takes, {made.get('chars', 0)} characters, every word timed"]}]}
                     res["steps"][st["id"]] = rec; S.job_measured(name, st["id"], {"run": rid, **rec["jobs"][0], "when": F.now()}); tell(); continue
             fid = S.wf_flow_id(name, st["id"], variant if variant and variant[0].startswith(st["id"] + "/") else None)
-            s = crew_stage(name, fid, res["given"], title, st.get("video", True) is not False, res, tell, stop_asked, st["id"])
-            J = jobs_of(st, s); cost[st["id"]] = round(sum(j["dollars"] for j in J), 4)
-            res["steps"][st["id"]] = {"done": s["state"] == "done", "state": s["state"], "crew_run": s.get("id"), "report": str(s.get("report") or "")[:1500], "jobs": J}
+            s = crew_stage(name, fid, res["given"], story_title(folder) or title, st.get("video", True) is not False, res, tell, stop_asked, st["id"])
+            J = jobs_of(st, s); cost[st["id"]] = round(sum(j["dollars"] for j in J), 4); rp, rows = record_of(s.get("id"), folder)
+            for j in J:                                                       # the crew's own plain record: per step what it changed and said
+                t = next((x.get("title") for x in st["steps"] if f"{st['id']}/{x['id']}" == j["key"]), "") or ""
+                mine = [r for r in rows if r["step"] == t or r["step"].startswith(t + ":")]
+                if mine: j["record"] = [{k: r[k] for k in ("step", "changed", "said")} for r in mine][:12]
+            res["steps"][st["id"]] = {"done": s["state"] == "done", "state": s["state"], "crew_run": s.get("id"), "report": str(s.get("report") or "")[:1500], "jobs": J, **({"record": rp} if rp else {})}
+            if s["state"] == "done" and st.get("must_be_clear") and sum(j.get("issues", 0) for j in J):     # not clear yet: ask again at its stop
+                res["steps"].pop(st["id"], None); res["steps"].pop(st["must_be_clear"], None)
+                tell(state="stopped", note=f"{st.get('title')}: {str(s.get('report') or J[0].get('report') or 'not clear yet')[:300]} Go on asks you again."); return res
             for j in J: S.job_measured(name, j["key"], {"run": rid, "when": F.now(), **({"tryout": True} if variant else {}), **{k: j.get(k) for k in ("model", "dollars", "credits", "seconds", "state", "parts", "issues")}})
             tell()
             if s["state"] != "done": tell(state="failed" if s["state"] == "failed" else "stopped", note=f"{st.get('title')}: {str(s.get('report') or 'the crew did not get through')[:300]}"); return res
-        if res.get("video"):
+        if res.get("video") and not res.get("video_file"):
             try:
                 from format_pair import render as rend
                 res["video_file"] = rend(res["video"], F.home(name, out, "video.mp4")).replace("\\", "/")

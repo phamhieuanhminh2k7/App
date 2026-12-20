@@ -446,7 +446,7 @@ class Facts:
     def items(self):
         out = []
         for r in (self.w or {}).get("resources") or []:                     # a workflow's resources: each a real check (the skill keeps such files, or the app's folder holds files)
-            H = _held(self.n, tuple(r.get("held") or ()))
+            H = [x for x in _held(self.n, tuple(r.get("held") or ()), tuple(r.get("tags") or ())) if not set(r.get("tags_not") or ()) & set(x.get("tags") or [])]
             there_app = bool(r.get("app")) and os.path.isdir(os.path.join(APP, r["app"])) and any(os.scandir(os.path.join(APP, r["app"])))
             out.append({"id": r["id"], "what": r.get("what") or r["id"], "there": bool(H) or there_app, "count": len(H), "mb": round(sum(float(x.get("size_mb") or 0) for x in H), 1),
                         "fallback": "taken from the video's folder when it holds it" if r.get("or_input") else "the agent works without it", "or_input": r.get("or_input"), "why": r.get("why", "")})
@@ -530,16 +530,18 @@ def wf_boxes(n, d, F):
         rec = ((r0 or {}).get("steps") or {}).get(st["id"]) or {}
         if st.get("steps") or not lanes:                                     # a lane per crew stage; the stops and services after it join its lane (what runs before you are asked)
             lane[0] = f"wf_{st['id']}"; lanes.append({"id": lane[0], "title": f"Making one video, {len(lanes) + 1}: {st.get('title') or st['id']}", "note": "left to right; it runs until it asks you", "wide": True})
+        gone_by = "Given: it was in the folder" if rec.get("given") else ("Not needed this time" if rec.get("skipped") else "")
         if st.get("stop"):
             bid = f"wf:{st['id']}"; waiting = (r0 or {}).get("state") == "waiting for you" and ((r0 or {}).get("waiting") or {}).get("step") == st["id"]
-            box(bid, st.get("title") or st["id"], "stop", ("Waiting for you: " + _short(st["stop"]["asks"], 80)) if waiting else ("Done: " + str(rec.get("answer"))) if rec.get("done") else "You: " + _short(st["stop"].get("gives") or st["stop"]["asks"], 60),
-                "waiting" if waiting else "ready", [], st["id"], {"asks": st["stop"]["asks"], "stop_kind": st["stop"]["kind"], **({"queue": (r0.get("waiting") or {}).get("queue"), "run": r0.get("id")} if waiting else {})})
+            asks = ((r0.get("waiting") or {}).get("asks") if waiting else None) or st["stop"]["asks"]       # what was asked this time (an approved script in the folder is asked otherwise)
+            box(bid, st.get("title") or st["id"], "stop", ("Waiting for you: " + _short(asks, 80)) if waiting else ("Done: " + str(rec.get("answer"))) if rec.get("answer") else gone_by if gone_by else "You: " + _short(st["stop"].get("gives") or st["stop"]["asks"], 60),
+                "waiting" if waiting else "ready", [], st["id"], {"asks": asks, "stop_kind": st["stop"]["kind"], **({"queue": (r0.get("waiting") or {}).get("queue"), "run": r0.get("id")} if waiting else {})})
             L += [[p, bid] for p in prev_end]; prev_end = [bid]
             for u in st.get("uses") or []: L.append([u.replace("service:", "svc_"), bid])
             continue
         if st.get("service"):
             bid = f"wf:{st['id']}"; sv = st["service"]; ok = F.key if sv["name"] == "voice" else True; j = J.get(st["id"]) or {}; last = j.get("last") or {}
-            box(bid, st.get("title") or st["id"], "step", ("Voice service" if sv["name"] == "voice" else sv["name"]) + (f"; last: {_cr(last.get('credits'))}, {_secs(last.get('seconds'))}" if last else "; paid in credits"),
+            box(bid, st.get("title") or st["id"], "step", ("Voice service" if sv["name"] == "voice" else sv["name"]) + (f"; {gone_by}" if gone_by else f"; last: {_cr(last.get('credits'))}, {_secs(last.get('seconds'))}" if last else "; paid in credits"),
                 "failed" if rec and rec.get("done") is False else "ready" if ok else "needs", [] if ok else ["the voice key file (its path is set and a file is there)"], st["id"], {"service": sv["name"], "who": "service"})
             L += [[p, bid] for p in prev_end]; prev_end = [bid]
             for u in st.get("uses") or []: L.append([{"service:voice": "svc_voice"}.get(u, u), bid])
@@ -554,8 +556,8 @@ def wf_boxes(n, d, F):
             else:
                 who = "code"
                 if not code_there(x["code"]): miss.append(f"the app's own code step '{x['code']}'")
-            proof = PROOF.get(j.get("proven"), str(j.get("proven") or "not tested")) if x.get("agent") else ""
-            cost = f"last: {_cr(last.get('credits'))}, {_secs(last.get('seconds'))}" if last else "not run yet"
+            proof = PROOF.get(j.get("proven"), str(j.get("proven") or "not tested")) if x.get("agent") and not gone_by else ""
+            cost = gone_by if gone_by else (f"last: {_cr(last.get('credits'))}, {_secs(last.get('seconds'))}" if last else "not run yet")
             T = j.get("tryouts") or []; tline = tryout_words(T[-1]) if T else ""
             state = "needs" if miss else "ready"
             if rec.get("jobs"):
@@ -586,6 +588,7 @@ def wf_job(name, key):
             "about": a.get("about") or (x or {}).get("about") or st.get("about") or "", "task": (x or {}).get("task") or "", "instructions": a.get("prompt") or "", "from": a.get("from") or st.get("from_flow") or "",
             "model": SK.job_model(w, key), "agent_model": a.get("model"), "draft": j.get("draft"), "proven": j.get("proven"), "proof": j.get("proof"), "runs": (j.get("runs") or [])[-5:], "tryouts": [{**t, "words": tryout_words(t)} for t in (j.get("tryouts") or [])[-6:]],
             "models": list(SK.MODELS), "each": bool((x or {}).get("each")), "needs": (x or {}).get("needs") or [], "back_to": (x or {}).get("back_to"), "rounds": (x or {}).get("rounds"), "tools": a.get("tools") or [],
+            "record": next(({"file": (r.get("steps") or {}).get(st["id"], {}).get("record"), "rows": q.get("record") or []} for r in R for q in (r.get("steps") or {}).get(st["id"], {}).get("jobs") or [] if q.get("key") == key and (q.get("record") or (r.get("steps") or {}).get(st["id"], {}).get("record"))), None),
             "stop": st.get("stop"), "base": R[0]["id"] if R else None, "trusted": bool(w.get("trusted")), "rule": "A change of model is a draft: the job runs with its proven model until a try-out holds on a whole video."}
 def graph(name, live=(), work=()):
     """the canvas of one skill, from skills/CANVAS.json and real checks: lanes, boxes {id, lane, kind, label, line, state, panel, missing, compulsory, ...},

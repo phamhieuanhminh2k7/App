@@ -21,7 +21,8 @@ def keep_own(d):
         os.makedirs(os.path.dirname(OWN), exist_ok=True); new = f"{OWN}.{uuid.uuid4().hex[:8]}.new"
         with open(new, "w", encoding="utf-8") as f: json.dump(d, f, ensure_ascii=False, indent=1)
         os.replace(new, OWN)
-def agents():
+def agents(with_skills=False):
+    """the crew's agents; with_skills: also the agents a skill's workflow holds (they belong to the skill: not listed on the Crew page)"""
     out, mine = [], own().get("agents", {})
     for f in sorted(glob.glob(os.path.join(HOME, "agents", "*.md"))):
         s = open(f, encoding="utf-8-sig").read().replace("\r\n", "\n"); m = re.match(r"\s*---\n(.*?)\n---\n(.*)", s, re.S)
@@ -30,14 +31,14 @@ def agents():
         for l in m[1].splitlines(): k, _, v = l.partition(":"); a[k.strip()] = v.strip()
         a["id"] = os.path.basename(f)[:-3]; a["prompt"] = m[2].strip(); a.update({k: v for k, v in mine.get(a["id"], {}).items() if k in KEYS}); a["changed"] = a["id"] in mine; t = [x.strip() for x in a["tools"].split(",") if x.strip()]
         out.append({**a, "tools": t, "looks": "look" in t, "writes": "edit" in t, "own": a["made_by"] == "you", "last": own().get("last", {}).get(a["id"])})
-    for a in skill_parts()["agents"]:                                         # the agents a skill's workflow holds: changed in the skill, not here
+    for a in (skill_parts()["agents"] if with_skills else []):               # the agents a skill's workflow holds: changed in the skill, not here
         t = [x.strip() for x in a["tools"].split(",") if x.strip()]; out.append({**a, "tools": t, "looks": "look" in t, "writes": "edit" in t, "own": False, "changed": False, "last": own().get("last", {}).get(a["id"])})
     return out
 def skill_parts():
     """the loader of the agents and flows that skill files hold (engine/skills.py, crew_parts): one engine runs both"""
     try: import skills; return skills.crew_parts()
     except Exception as e: print("crew: the skills' workflows could not be read:", repr(e), flush=True); return {"agents": [], "flows": []}
-def agent(i): return next((a for a in agents() if a["id"] == i), None)
+def agent(i): return next((a for a in agents(str(i).startswith("sk__")) if a["id"] == i), None)
 def flows():
     out, off = [], own().get("off", {})
     for f in sorted(glob.glob(os.path.join(HOME, "flows", "*.json"))) + skill_parts()["flows"]:
@@ -56,7 +57,7 @@ def wrong(flow, people):
     ids = [s["id"] for s in flow["steps"]]; out = []
     for s in flow["steps"]:
         out += [f"'{s['id']}' needs '{n}', which is not there" for n in s["needs"] if n not in ids]
-        if not s["code"] and s["agent"] not in people: out.append(f"'{s['id']}' has the agent '{s['agent']}', which is not there")
+        if not s["code"] and s["agent"] not in people and not (str(s["agent"]).startswith("sk__") and agent(s["agent"])): out.append(f"'{s['id']}' has the agent '{s['agent']}', which is not there")
         a = None if s["code"] else agent(s["agent"])
         if a and (a["model"] not in MODELS or a["effort"] not in ("low", "medium", "high") or not a["prompt"]): out.append(f"the agent '{a['id']}' has a model or effort the app does not know ({a['model']}, {a['effort']}), or no instructions")
         if s["back_to"] and s["back_to"] not in ids: out.append(f"'{s['id']}' sends back to '{s['back_to']}', which is not there")
