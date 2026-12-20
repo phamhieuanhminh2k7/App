@@ -320,10 +320,15 @@ def runs_of(name, limit=12):
     out = []
     try: R = SK.runs(slug(name))
     except Exception as e: print("skills.runs:", repr(e), flush=True); return out
-    for r in R[:limit]:
+    d_ = None
+    for r in [x for x in R if not x.get("tryout")][:limit]:                   # a try-out of one job is not a video made with the skill
         est = r.get("estimate") or {}; left = max(0.0, float(est.get("high") or 0) - float(r.get("worth") or 0))
+        if r.get("workflow") and r.get("state") not in ("done", "working"):    # a workflow goes on to its next stop: what that part may cost, from each job's own runs
+            try: d_ = d_ or show(slug(name)); left = float(SK.wf_plan(slug(name), d_, r)["estimate"]["high"])
+            except Exception: pass
         out.append({"id": r.get("id"), "title": r.get("title") or "", "state": r.get("state") or "", "worth": round(float(r.get("worth") or 0), 3), "seconds": r.get("seconds"), "video": r.get("video_file") or "", "note": FU.plain(r.get("note") or r.get("asks") or ""),
-                    "until": r.get("until"), "until_at": r.get("until_at"), "left": round(left, 3), "goes_on": r.get("state") in ("stopped", "failed", "limit", "over", "waiting") and bool(RUN_ID.fullmatch(str(r.get("id") or "")))})
+                    "until": r.get("until"), "until_at": r.get("until_at"), "left": round(left, 3), "goes_on": (r.get("state") in ("stopped", "failed", "limit", "over", "waiting") or (r.get("state") == "waiting for you" and (SK.stop_answer(slug(name), r, (r.get("waiting") or {}).get("step")) or "") in SK.STOP_GO_ON)) and bool(RUN_ID.fullmatch(str(r.get("id") or ""))),
+                    **({"waiting": r["waiting"]} if r.get("state") == "waiting for you" and r.get("waiting") else {})})
     return out
 def run_on_plan(name, rid):
     n = known(name)
@@ -435,10 +440,16 @@ class Facts:
         self.snd = {} if draft else d.get("sound") or {}
         self.built = (not draft) and d.get("state") in ("ready", "trial", "automated") and bool(d.get("pieces"))
         self.jobs = [] if draft else [j for j in d.get("jobs") or [] if isinstance(j, dict)]
+        self.w = None if draft else SK.wf(d); self.built = self.built or bool(self.w and d.get("state") == "ready")
         self.key = key_there(); self.claude = claude_there(); self.without = set(cs.get("without") or [])
         self.material = [] if draft else self.items()
     def items(self):
         out = []
+        for r in (self.w or {}).get("resources") or []:                     # a workflow's resources: each a real check (the skill keeps such files, or the app's folder holds files)
+            H = _held(self.n, tuple(r.get("held") or ()))
+            there_app = bool(r.get("app")) and os.path.isdir(os.path.join(APP, r["app"])) and any(os.scandir(os.path.join(APP, r["app"])))
+            out.append({"id": r["id"], "what": r.get("what") or r["id"], "there": bool(H) or there_app, "count": len(H), "mb": round(sum(float(x.get("size_mb") or 0) for x in H), 1),
+                        "fallback": "taken from the video's folder when it holds it" if r.get("or_input") else "the agent works without it", "or_input": r.get("or_input"), "why": r.get("why", "")})
         for m in self.d.get("material") or []:
             key = m.get("key") or m.get("id")
             if key == "voice" and self.snd.get("voice"): continue                   # voices come from the voice service: its own plug
@@ -461,12 +472,16 @@ class Facts:
             if t == "always": return True
             if t == "built": return self.built
             if t == "learning": return not self.built
+            if t == "pieces": return self.built and not self.w
+            if t == "has:workflow": return bool(self.w)
+            if t == "no:workflow": return not self.w
+            if t.startswith("uses:"): return any(t[5:] in (x.get("uses") or []) for st in (self.w or {}).get("stages") or [] for x in [st, *(st.get("steps") or [])])
             if t.startswith("has:sound."): return bool(self.snd.get(t[10:]))
             if t == "has:find": return any(j.get("id") == "find" for j in self.jobs) or any(isinstance(b, dict) and b.get("find") for b in (self.d.get("beats") or {}).values()) if isinstance(self.d.get("beats"), dict) else any(j.get("id") == "find" for j in self.jobs)
             if t == "has:style": return bool(self.findings)
             if t == "missing:material": return any(not x["there"] and not x["without"] for x in self.material)
             print("CANVAS.json: unknown when", t, flush=True); return False
-        return any(one(t) for t in str(w or "always").split("|"))
+        return any(all(one(x) for x in t.split("&")) for t in str(w or "always").split("|"))
     def need(self, k):
         """one `need` of CANVAS.json -> (met, plain words of what is missing)"""
         if k == "name": return True, ""
@@ -486,13 +501,99 @@ class Facts:
         print("CANVAS.json: unknown need", k, flush=True); return False, k
 PROOF = {"whole video": "proven on a whole video", "tested alone": "tested alone", None: "not tested", "": "not tested"}
 def _job_words(j): return f"{MODEL.get(j.get('who'), j.get('who') or 'nobody')}, {PROOF.get(j.get('proven'), str(j.get('proven')))}"
+# ---------- a skill's own WORKFLOW drawn in the lane "Making one video": a box per agent, code step, service step and stop for the owner ----------
+def _secs(x):
+    if not isinstance(x, (int, float)): return ""
+    return f"{int(x)} s" if x < 90 else f"{round(x / 60)} min"
+def _cr(x):
+    try: return "under 1 credit" if 0 < float(x) < 1 else f"{int(round(float(x))):,} credits"
+    except (TypeError, ValueError): return ""
+def tryout_words(t):
+    """one try-out in the words a box shows"""
+    m = MODEL.get(t.get("model"), t.get("model")); v = t.get("verdict")
+    return {"held": f"{m} held on 1 whole video", "lost": f"{m} lost on 1 whole video", "waiting": f"{m}: waiting for the judge or you", "alone": f"{m}: tried alone ({(t.get('score') or {}).get('issues', 0)} problems found; {_cr(t.get('credits'))})", "failed": f"{m}: the try-out failed", "working": f"{m}: being tried"}.get(v, f"{m}: {v}")
+def code_there(name):
+    try: import crew; return hasattr(crew.Run, "code_" + str(name))
+    except Exception: return False
+def wf_boxes(n, d, F):
+    """-> (boxes, lines): the workflow's own steps, in order, with their model, last cost, proof, state and plugs; every warning is one real check"""
+    w = F.w; J = w.get("jobs") or {}; B, L = [], []; trusted = bool(w.get("trusted"))
+    try: R = [r for r in SK.runs(n) if not r.get("tryout")]
+    except Exception: R = []
+    r0 = R[0] if R else None; live = (r0 or {}).get("live") if (r0 or {}).get("state") == "working" else None
+    prev_end = []
+    lane = ["video"]; lanes = []
+    def box(bid, label, kind, line, state, missing, job=None, extra=None):
+        B.append({"id": bid, "lane": lane[0], "kind": kind, "group": "", "label": label, "line": line, "state": state, "panel": "wfjob", "compulsory": "for_run", "missing": missing, "gives": [], "drop": False,
+                  "can_without": False, "faint": False, "job": job, **(extra or {})})
+    for st in w.get("stages") or []:
+        rec = ((r0 or {}).get("steps") or {}).get(st["id"]) or {}
+        if st.get("steps") or not lanes:                                     # a lane per crew stage; the stops and services after it join its lane (what runs before you are asked)
+            lane[0] = f"wf_{st['id']}"; lanes.append({"id": lane[0], "title": f"Making one video, {len(lanes) + 1}: {st.get('title') or st['id']}", "note": "left to right; it runs until it asks you", "wide": True})
+        if st.get("stop"):
+            bid = f"wf:{st['id']}"; waiting = (r0 or {}).get("state") == "waiting for you" and ((r0 or {}).get("waiting") or {}).get("step") == st["id"]
+            box(bid, st.get("title") or st["id"], "stop", ("Waiting for you: " + _short(st["stop"]["asks"], 80)) if waiting else ("Done: " + str(rec.get("answer"))) if rec.get("done") else "You: " + _short(st["stop"].get("gives") or st["stop"]["asks"], 60),
+                "waiting" if waiting else "ready", [], st["id"], {"asks": st["stop"]["asks"], "stop_kind": st["stop"]["kind"], **({"queue": (r0.get("waiting") or {}).get("queue"), "run": r0.get("id")} if waiting else {})})
+            L += [[p, bid] for p in prev_end]; prev_end = [bid]
+            for u in st.get("uses") or []: L.append([u.replace("service:", "svc_"), bid])
+            continue
+        if st.get("service"):
+            bid = f"wf:{st['id']}"; sv = st["service"]; ok = F.key if sv["name"] == "voice" else True; j = J.get(st["id"]) or {}; last = j.get("last") or {}
+            box(bid, st.get("title") or st["id"], "step", ("Voice service" if sv["name"] == "voice" else sv["name"]) + (f"; last: {_cr(last.get('credits'))}, {_secs(last.get('seconds'))}" if last else "; paid in credits"),
+                "failed" if rec and rec.get("done") is False else "ready" if ok else "needs", [] if ok else ["the voice key file (its path is set and a file is there)"], st["id"], {"service": sv["name"], "who": "service"})
+            L += [[p, bid] for p in prev_end]; prev_end = [bid]
+            for u in st.get("uses") or []: L.append([{"service:voice": "svc_voice"}.get(u, u), bid])
+            continue
+        ids = [x["id"] for x in st["steps"]]; needed = {nn for x in st["steps"] for nn in x.get("needs") or []}
+        for x in st["steps"]:
+            key = f"{st['id']}/{x['id']}"; bid = f"wf:{key}"; j = J.get(key) or {}; last = j.get("last") or {}; miss = []
+            if x.get("agent"):
+                model = SK.job_model(w, key); draft = (j.get("draft") or {}).get("model")
+                if not trusted: miss.append("the workflow adopted again on this PC (it was not written here)")
+                who = MODEL.get(model, model) + (f" (draft: {MODEL.get(draft, draft)})" if draft else "")
+            else:
+                who = "code"
+                if not code_there(x["code"]): miss.append(f"the app's own code step '{x['code']}'")
+            proof = PROOF.get(j.get("proven"), str(j.get("proven") or "not tested")) if x.get("agent") else ""
+            cost = f"last: {_cr(last.get('credits'))}, {_secs(last.get('seconds'))}" if last else "not run yet"
+            T = j.get("tryouts") or []; tline = tryout_words(T[-1]) if T else ""
+            state = "needs" if miss else "ready"
+            if rec.get("jobs"):
+                me = next((q for q in rec["jobs"] if q["key"] == key), None)
+                if me and me.get("state") == "failed": state = "failed"
+            if live and live.get("stage") == st["id"]:
+                Lj = [q for q in live.get("jobs") or [] if q.get("step") == x["id"]]
+                if any(q["state"] == "run" for q in Lj): state = "working"; cost = _short(next(q["now"] for q in Lj if q["state"] == "run") or "Working...", 60)
+            box(bid, x.get("title") or x["id"], "step", f"{who}" + (f"; {proof}" if proof else "") + f"; {cost}", state, miss, key,
+                {"who": who, "model": SK.job_model(w, key), "draft": (j.get("draft") or {}).get("model"), "proven": j.get("proven"), "cost": cost, "tryout": tline, "each": bool(x.get("each")), "back_to": f"wf:{st['id']}/{x['back_to']}" if x.get("back_to") else None,
+                 **({"changed": "Its instructions changed since it was proven" } if j.get("instructions_changed") and j.get("proven") == "whole video" else {})})
+            if x.get("needs"): L += [[f"wf:{st['id']}/{nn}", bid] for nn in x["needs"]]
+            else: L += [[p, bid] for p in prev_end]
+            for u in x.get("uses") or []: L.append([{"service:voice": "svc_voice"}.get(u, u), bid])
+        prev_end = [f"wf:{st['id']}/{i}" for i in ids if i not in needed]
+    L += [[p, "out_video"] for p in prev_end]
+    return B, L, lanes
+def wf_job(name, key):
+    """what the panel of one box shows: its instructions in plain words, the model now and the draft, the proof, the last runs, the try-outs"""
+    d = show(known(name)); w = SK.wf(d)
+    if not w: raise ValueError("this skill has no workflow")
+    st, x = next(((s_, x_) for k, s_, x_ in SK.job_keys(w) if k == key), (None, None))
+    if not st: raise ValueError(f"there is no job {key}")
+    j = (w.get("jobs") or {}).get(key) or {}; a = (w.get("agents") or {}).get((x or {}).get("agent") or "") or {}
+    try: R = [r for r in SK.runs(slug(name)) if not r.get("tryout") and ((r.get("steps") or {}).get(st["id"]) or {}).get("done")]
+    except Exception: R = []
+    return {"key": key, "title": (x or st).get("title") or key, "kind": "stop" if st.get("stop") else "service" if st.get("service") else "agent" if (x or {}).get("agent") else "code",
+            "about": a.get("about") or (x or {}).get("about") or st.get("about") or "", "task": (x or {}).get("task") or "", "instructions": a.get("prompt") or "", "from": a.get("from") or st.get("from_flow") or "",
+            "model": SK.job_model(w, key), "agent_model": a.get("model"), "draft": j.get("draft"), "proven": j.get("proven"), "proof": j.get("proof"), "runs": (j.get("runs") or [])[-5:], "tryouts": [{**t, "words": tryout_words(t)} for t in (j.get("tryouts") or [])[-6:]],
+            "models": list(SK.MODELS), "each": bool((x or {}).get("each")), "needs": (x or {}).get("needs") or [], "back_to": (x or {}).get("back_to"), "rounds": (x or {}).get("rounds"), "tools": a.get("tools") or [],
+            "stop": st.get("stop"), "base": R[0]["id"] if R else None, "trusted": bool(w.get("trusted")), "rule": "A change of model is a draft: the job runs with its proven model until a try-out holds on a whole video."}
 def graph(name, live=(), work=()):
     """the canvas of one skill, from skills/CANVAS.json and real checks: lanes, boxes {id, lane, kind, label, line, state, panel, missing, compulsory, ...},
     lines [from, to], the bar's sentence and what is missing to build and to run. state: plugged | ready | needs | unbuilt | working | failed | limit | optional | without | add"""
     n = slug(name); draft = is_draft(n); cs = canvas_state(n)
     d = {} if draft else show(n)
     if not draft and not d: raise ValueError(f"there is no skill called {pretty(n)}")
-    spec = canvas_spec(); F = Facts(n, draft, cs, d); B = []; uses = _uses(n)
+    spec = canvas_spec(); F = Facts(n, draft, cs, d); B = []; uses = _uses(n); extra_lines, extra_lanes = [], []
     claimed = {x for k in spec["boxes"] for x in k.get("jobs") or []}
     hist = (d.get("history") or [])[-1:] if not draft else []
     last = hist[0] if hist else {}
@@ -516,7 +617,8 @@ def graph(name, live=(), work=()):
         if kind == "each_material":
             for x in F.material:
                 line = (f"There: {x['count']} file{'s' if x['count'] != 1 else ''}, {x['mb']:g} MB" if x["count"] else "There") if x["there"] else f"Runs without it: {_short(x['fallback'], 60)}" if x["without"] else (f"{len(x['lack'])} missing: {_short(x['lack'][0][2], 44)}" if x.get("lack") else "Missing")
-                add(k, "res:" + x["id"], _short(x["what"], 48), line, {"state": "plugged" if x["there"] else "without" if x["without"] else "needs", "missing": [] if x["there"] or x["without"] else [_short(x["what"], 60)], "fallback": x["fallback"]})
+                if not x["there"] and x.get("or_input") and not x["without"]: line = "None kept: " + _short(x["fallback"], 50)
+                add(k, "res:" + x["id"], _short(x["what"], 48), line, {"state": "plugged" if x["there"] else "without" if x["without"] else "optional" if x.get("or_input") else "needs", "missing": [] if x["there"] or x["without"] or x.get("or_input") else [_short(x["what"], 60)], "fallback": x["fallback"]})
             if not F.material and not draft: add(k, "res:add", "+ Resources", "Sounds, pictures, clips, music", {"state": "add", "faint": True})
             continue
         if kind == "each_input":
@@ -525,6 +627,11 @@ def graph(name, live=(), work=()):
             for x in I: add(k, "in:" + str(x.get("id")), _short(x.get("what") or x.get("id"), 48), f"{'Required' if x.get('required', True) else 'Optional'}, {x.get('type')}: given for each video", {"state": "plugged" if x.get("required", True) else "optional"})
             if not I: add(k, "in:none", "Asked for each video", "Worked out when it is built", {"state": "unbuilt"})
             continue
+        if kind == "each_workflow_step":
+            wb, wl, wlanes = wf_boxes(n, d, F); B.extend(wb); extra_lines.extend(wl); extra_lanes.extend(wlanes); continue
+        if kind == "workflow_from":
+            w = F.w; ok = bool(w.get("trusted")); fl = ", ".join(w.get("from") or []) or "its own stages"
+            add(k, bid, k.get("title", bid), (f"From {fl}; adopted {w.get('adopted', '')}" if ok else "Not written by this app: adopt it again here before it runs")[:120], {"state": "plugged" if ok else "needs", "missing": [] if ok else ["the workflow adopted again on this PC"]}); continue
         if kind == "each_other_job":
             for j in F.jobs:
                 if j.get("id") in claimed: continue
@@ -582,6 +689,7 @@ def graph(name, live=(), work=()):
     def targets(g):
         return [x for x in ids if x == g or x.split(":")[0] == g]
     L = [[b["id"], t] for b in B for g in b["gives"] for t in targets(g) if t != b["id"]]
+    L += [l for k_, l in enumerate(extra_lines) if l[0] in ids and l[1] in ids and l not in extra_lines[:k_] and l not in L]
     for b in B:                                                              # boxes repeated per item give where their kind gives
         if ":" in b["id"] and b["kind"] == "plug": pass
     # live: the creation and a video being made
@@ -626,7 +734,7 @@ def graph(name, live=(), work=()):
     else: words, show_ = bar.get("build", ""), []
     for b in B: b.pop("creation_step", None)
     return {"name": n, "title": (cs.get("title") if draft else d.get("title")) or pretty(n), "about": (cs.get("about") if draft else d.get("about")) or "", "draft": draft, "built": F.built,
-            "lanes": spec.get("lanes") or [], "states": spec.get("states") or {}, "boxes": B, "lines": L, "words": words, "missing": show_,
+            "lanes": [x for ln in spec.get("lanes") or [] for x in ([*extra_lanes, {**ln, "title": "The video", "note": "what comes out", "wide": True}] if ln.get("id") == "video" and extra_lanes else [ln])], "states": spec.get("states") or {}, "boxes": B, "lines": L, "words": words, "missing": show_,
             "build": {"ok": not bmiss and not follow and not (creating and creating["state"] == "working"), "missing": follow + bmiss}, "run": {"ok": not rmiss and F.built, "missing": rmiss},
             "follow": {"ok": not follow}, "creating": creating["state"] if creating else None, "body": draft_body(n) if draft else None, "allowance": cs.get("allowance") if draft else None,
             "version": d.get("version"), "last_change": last.get("what") or ""}

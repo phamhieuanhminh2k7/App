@@ -73,3 +73,23 @@ unfinished, not broken.
   how long it took and what it cost (the run's own records). Version history with a way back is a
   paid extra elsewhere; here it is part of the skill.
 - **A change is a draft until it is proven**: the version that makes videos is the last proven one.
+
+## A skill that holds a workflow of agents (added 2026-12-20)
+
+The owner designed his own workflow (several agents, stops where he is asked). Such a skill is not built from pieces, so the canvas
+draws what the skill itself holds instead of the fixed chain:
+- "How this skill is made" holds one box, **The workflow of agents**: where it was adopted from, and whether this PC wrote it (only then
+  it runs). The boxes of the fixed chain (videos made here, take apart, rebuild, find the cheapest model, pieces, style, words) are not
+  drawn (`no:workflow`): the workflow does not use them.
+- **"Making one video" becomes one lane per crew stage**, titled "Making one video, 1: Write the script", ...: the stops and services
+  that follow a stage join its lane, so a lane is what runs before the owner is asked. Each box is one agent, one code step, one
+  service or one stop for the owner. An agent's box carries its model (a draft: "Opus / draft Sonnet"), how far it is proven, the
+  credits and seconds of its last run, and its newest try-out ("Sonnet held on 1 whole video", "Sonnet lost", "tried alone").
+  A stop is round and says "You"; when a video waits there it is lit ("Waiting for you") and its panel answers it and goes on.
+- Plugs a step names in `uses` (the voice service, a resource, an input) are tags on that box, lit together on hover.
+- **Every warning is one real check:** an agent's box warns only when the workflow is not signed on this PC; a code step only when the
+  app has no such code (`crew.Run.code_<name>`); the voice step only when the key file is not there; a resource only when the skill
+  keeps no such files and the app's folder holds none (a resource that may come from the video's folder is optional, not a warning).
+- The panel of a box: what the job is (its `about`, its task), its instructions word for word (folded), the model (a change is a
+  draft: the job keeps running with its proven model until a try-out holds on a whole video), "Try it with other models" (plan and
+  credits first; needs a video where its stage was done), its last runs.
