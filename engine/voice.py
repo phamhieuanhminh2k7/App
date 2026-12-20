@@ -313,7 +313,8 @@ def write_file(lines, roles, title="the video", model="haiku", what="voice write
     roles_txt = "\n".join(f"- {k}: {voice_of(k, roles)['voice']}; acting: {voice_of(k, roles)['style'] or 'natural'}" for k in dict.fromkeys([r for r, _ in lines]))
     words_txt = "\n".join(f"[{r}] {t}" for r, t in lines); script = " ".join(t for _, t in lines)
     if not model: return plain_file(lines, title), 0.0, []
-    a = open(os.path.join(APP, "crew", "agents", "voice_writer.md"), encoding="utf-8").read().split("---", 2)[2].strip()
+    a = ("You write the voice file for Google's voice: one block per line given, in order, every word exactly once and nothing added. Each block:\n"
+         "## NN role\nVoice: <one of THE VOICES>\nSay: <the words>\nHow: <the acting in a few plain words>\nPace: <words a minute, 150-240>\nLoud: <dB, -2 to 2>\nGap: <seconds of silence after it>\nAnswer with the file only.")
     task = f"Write the voice file (there is NO example: use the general form).\nTITLE: {title}\nTHE VOICES\n{roles_txt}\nTHE WORDS TO SAY\n{words_txt}"
     spent = 0.0; text = ""
     for round_ in range(2):

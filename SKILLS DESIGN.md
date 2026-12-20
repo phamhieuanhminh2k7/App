@@ -1,3 +1,5 @@
+> Replaced on 2026-12-20: a skill is now ONE workflow of agents (one per step the owner named), see skills/README.md. This page is the design of the older skill path, kept for its history.
+
 # Skills: what the app needs, and why
 
 Written 2026-12-18 from the three rounds of tests of that day (REPORT.md sections 14 and 15, and the

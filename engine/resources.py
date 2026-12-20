@@ -8,7 +8,7 @@
 # every paid call is checked against it BEFORE it happens (allow) and written to the ledger (book): what, from where,
 # size, credits, when, for which skill or video. Over the allowance nothing is fetched: a plain question goes into the
 # skill's waiting list instead (ask_owner).
-import os, sys, json, time, re, glob, hashlib, shutil
+import os, sys, json, time, re, glob, hashlib, shutil, uuid
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path[:0] = [HERE]
 import safe, credits as C
 
@@ -192,11 +192,14 @@ def _append(f, x):
         h.write((json.dumps(x, ensure_ascii=False) + "\n").encode("utf-8")); h.flush()
 
 def ask_owner(name, question, why="", kind="question", moments=(), videos=(), **extra):
-    """one plain question (kind question) or a stretch to listen to (kind listen) into the skill's waiting list (formats/<name>/queue.json)"""
-    import formats as F
-    try: return F.ask(slug(name), kind, question, list(videos), moments, why=why, choices=extra.pop("choices", ["yes", "no"]), **extra)
-    except ValueError:                             # an older formats.ask that knows only compare/tryout/taste/watch
-        with F._qlock(slug(name)): return F._ask(slug(name), kind, question, list(videos), moments, why=why, choices=extra.pop("choices", ["yes", "no"]), **extra)
+    """one plain question (kind question) or a stretch to listen to (kind listen) for the owner: kept in the skill's resources (questions.jsonl), never asked by a model"""
+    q = {"id": "q" + uuid.uuid4().hex[:8], "at": now(), "kind": kind, "question": str(question)[:2000], "why": str(why)[:600], "moments": list(moments), "videos": [str(v) for v in videos], **{k: v for k, v in extra.items() if isinstance(v, (str, int, float, list))}}
+    f = os.path.join(skill_folder(name), "questions.jsonl"); os.makedirs(os.path.dirname(f), exist_ok=True)
+    with open(f, "a", encoding="utf-8") as h: h.write(json.dumps(q, ensure_ascii=False) + "\n")
+    return q
+def questions(name):
+    try: return [json.loads(l) for l in open(os.path.join(skill_folder(name), "questions.jsonl"), encoding="utf-8") if l.strip()]
+    except (OSError, ValueError): return []
 
 # ---------- filing a file ----------
 def new_id(I, kind, title):
