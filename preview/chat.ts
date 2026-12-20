@@ -1,10 +1,8 @@
 // The panel beside the preview: talking to Claude Code. It shows what Claude says and does, the questions it asks, which model
 // works, how full the conversation is and how much of the plan is used.
 // All text is put in as text, never as page code: nothing Claude or a file says can act on this window.
-import * as crew from "./crew.js";
 import { make, menu, choice, close, question } from "./menu.js";
 import * as composer from "./composer.js";
-import { cr } from "./credits.js";
 import type { Mention, Group } from "./composer.js";
 type Question = { question: string; header?: string; multiSelect?: boolean; options: { label: string; description?: string }[] };
 type Given = { id: string; name: string; kind: string; size: number; thumb: string; path?: string };
@@ -97,19 +95,16 @@ function toTeam() { const run = team().find(e => e.helper!.state === "run"), ask
 export const atWork = () => busy || behind > 0;
 export function waits(w: { others: number; behind: number }) { others = w.others; behind = w.behind; state(); }
 
-const runs = new Map<string, HTMLElement>();
 function show(e: Entry) {
   const box = make("div", `line ${e.kind}`), low = lowNow(), old = shown.get(e.id); box.dataset.id = e.id;
-  if (e.kind === "claude") { write(box, e.text); if (e.cost) box.append(cost(e.cost)); }
+  if (e.kind === "claude") write(box, e.text);
   else if (e.kind === "ask") card(e, box);
-  else if (e.kind === "crew") { const run = e.run!, was = runs.get(run); if (was) box.append(was); else void post("crew", { do: "run", id: run }).then((a: any) => { const r = a?.run ?? crew.runOf(run); if (r) { const c = crew.card(r); runs.set(run, c); box.append(c); } else box.append(make("div", "what", e.text)); if (low) toEnd(); }); el("lines").querySelector(":scope > .crew-here:not(:has(.ccard))")?.remove(); }
-  else if (e.kind === "work") { const run = e.state === "run", c = make("div", `fwork-chat${run ? " run" : ""}`); c.append(make("i"), make("span", "", e.text)); if (run && e.work) { const b = make("button", "", "Stop") as HTMLButtonElement; b.onclick = () => { b.disabled = true; void post("format", { do: "stop", id: e.work }); }; c.append(b); } box.append(c); }
+  else if (e.kind === "crew" || e.kind === "work") box.append(make("span", e.state === "run" ? "dot run" : "dot"), e.text);
   else if (e.helper) { helpers.set(e.id, e); box.append(helperLine(e)); }
   else if (e.kind === "tool") {
     const text = box.dataset.text = e.text + (e.steps ? ` (${e.steps} steps)` : ""), more = e.failed === "not done" ? "Not done." : e.failed ? "That did not work; Claude sees why." : e.result ?? "";
     box.dataset.state = e.running ? "run" : e.failed ? "bad" : "ok"; box.append(make("span", e.running ? "dot run" : e.failed ? "dot bad" : "dot"), make("span", "", text)); if (more) box.append(make("div", "result", more)); if (e.failed) box.title = e.failed;
   } else {
-    if (e.to === "crew") { box.classList.add("to-crew"); box.append(make("small", "to", "to the crew")); }
     for (const m of e.marks ?? []) { const d = make("div", "shown"); if (m.file) { const im = make("img") as HTMLImageElement; im.src = `/mark/${m.file}`; im.alt = ""; im.onload = () => { if (low) toEnd(); }; d.append(im); } d.append(make("small", "", m.title)); if (m.note) d.append(make("div", "", m.note)); box.append(d); }
     if (e.files?.length && !e.mentions) { const d = make("div", "given"); for (const f of e.files) d.append(chip(f)); box.append(d); } if (e.mentions && e.said !== undefined) composer.said(box, e.said, e.mentions); else if (e.text) box.append(e.text);
     for (const f of e.files ?? []) given.set(f.path ?? f.name, f);
@@ -124,16 +119,11 @@ function show(e: Entry) {
   shown.set(e.id, box); const g = box.closest<HTMLDetailsElement>("details.steps"); if (g?.classList.contains("steps") && e.kind === "tool" && !e.helper) sum(g); if (e.helper) count();
   if (low || (!old && e.kind === "you") || (e.kind === "ask" && !e.done)) toEnd();
 }
-/** how much of the 5-hour limit an answer took */
-function cost(c: NonNullable<Entry["cost"]>) {
-  const n = Math.round(c.to - c.from), d = make("small", `cost${n >= 10 ? " much" : ""}`, n < 1 ? "Took less than 1% of your 5-hour limit" : `Took ${n}% of your 5-hour limit (now ${Math.round(c.to)}%)`);
-  d.title = `New text taken in: ${many(c.new)} tokens. Already known text read again: ${many(c.read)}. Written by Claude: ${many(c.out)}.\nOther chats that ran at the same time are counted in the percentage too.`; return d;
-}
 /** Claude was stopped by the limit: when it goes on, or a button to go on */
 export function waitsFor(at: number) {
   resume = at; const b = el("resume"); b.hidden = !at; if (!at) return; const later = at * 1000 > Date.now();
   const x = (t: string, cls: string, yes: boolean) => { const y = make("button", cls, t); y.onclick = () => void post("go_on", { yes }); return y; };
-  b.replaceChildren(make("span", "", later ? `The limit resets soon: Claude goes on by itself at ${new Date(at * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}` : "Claude was stopped by the limit, which has reset since"), x(later ? "Don't" : "Not now", "quiet", false), ...(later ? [] : [x("Go on", "main", true)]));
+  b.replaceChildren(make("span", "", later ? `Goes on at ${new Date(at * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}` : "Limit reset"), x(later ? "Don't" : "Not now", "quiet", false), ...(later ? [] : [x("Go on", "main", true)]));
 }
 export const restsUntil = () => resume * 1000 > Date.now() ? resume : 0;
 let stopping = false;
@@ -143,31 +133,15 @@ function state() { const w = atWork(); if (w && !since) since = Date.now(); if (
 function doing() { if (busy) return stopping ? "Stopping" : "Claude is working"; const n = behind - others, L = [n > 0 ? `${n} ${n === 1 ? "subagent" : "subagents"}` : "", others > 0 ? `${others} ${others === 1 ? "step" : "steps"} in the background` : ""].filter(Boolean); return `Claude waits for ${L.join(" and ")}`; }
 function tick() { for (const x of document.querySelectorAll<HTMLElement>("[data-clock]")) { const h = helpers.get(x.dataset.clock!)?.helper; if (h) x.textContent = lasted(h); } if (!atWork()) return; const s = Math.floor((Date.now() - since) / 1000); el("working").querySelector("span")!.textContent = `${doing()}${s < 3 ? "" : s < 60 ? `, ${s} s` : `, ${Math.floor(s / 60)} min ${s % 60} s`}`; }
 export function live(text: string) { const l = el("live"), low = lowNow(); write(l, text); l.hidden = !text; if (low) toEnd(); }
-export function entry(e: Entry) { if (e.kind === "claude") live(""); if (e.kind === "crew") lastLog = [...lastLog, e]; el("hello").hidden = true; show(e); }
+export function entry(e: Entry) { if (e.kind === "claude") live(""); el("hello").hidden = true; show(e); }
 export function all(s: All) {
   const log = el("log"), keep = log.scrollTop, low = !shown.size || lowNow(); el("lines").replaceChildren(); shown.clear(); helpers.clear(); given.clear(); others = s.others; behind = s.behind; for (const e of s.log) show(e); count();
-  el("hello").hidden = s.log.length > 0; live(s.live); setBusy(s.busy); waitsFor(s.resume); took(s); log.scrollTop = low ? log.scrollHeight : keep; lastLog = s.log; void crewHere();
+  el("hello").hidden = s.log.length > 0; live(s.live); setBusy(s.busy); waitsFor(s.resume); took(s); log.scrollTop = low ? log.scrollHeight : keep;
 }
-/** the crew's runs on this video that this chat has no line of (started elsewhere, or in another folder): their cards above the chat */
-let lastLog: Entry[] = [], crewAsk = 0;
-export async function crewHere() {
-  const n = ++crewAsk, v = crew.hooks.video(); let L: { id: string; video: string; started: number }[] = [];
-  if (v) try { const r = await fetch("/crew"); if (r.ok) L = (await r.json())?.runs ?? []; } catch { /* the engine is busy: next time */ }
-  const inLog = new Set(lastLog.filter(e => e.kind === "crew" && e.run).map(e => e.run!)), mine = L.filter(r => r.video === v && !inLog.has(r.id)).sort((a, b) => a.started - b.started), box = make("div", "crew-here");
-  box.append(make("div", "caption", "The crew on this video"));
-  for (const p of mine.slice(-3)) {
-    let c = runs.get(p.id); if (!c) { const a = await post("crew", { do: "run", id: p.id }).catch(() => null), r = a?.run ?? crew.runOf(p.id); if (n !== crewAsk) return; if (r) { c = crew.card(r); runs.set(p.id, c); } }
-    if (c && !c.closest(".line.crew") && !lastLog.some(e => e.kind === "crew" && e.run === p.id)) box.append(c);      // its line came meanwhile: the card stays there
-  }
-  if (n !== crewAsk) return; if (mine.length > 3) box.append(make("small", "crew-earlier", `and ${mine.length - 3} earlier ${mine.length - 3 === 1 ? "one" : "ones"} on the Crew page`));
-  const low = lowNow(); el("lines").querySelector(":scope > .crew-here")?.remove(); if (box.querySelector(".ccard")) el("lines").prepend(box); if (low) toEnd();
-}
-/** news of a run: one this chat does not show yet is brought in */
-export function crewNews(id: string) { if (!runs.get(id)?.isConnected) void crewHere(); }
 
 // ---------- the model, the effort, what it may do ----------
 const LEVELS = ["low", "medium", "high", "xhigh", "max"], LEVEL: Record<string, string> = { low: "Low", medium: "Medium", high: "High", xhigh: "Extra", max: "Max" };
-const MODES: [string, string, string][] = [["default", "Asks first", "Claude asks before each new step. Changing the video needs no question: you can undo it."], ["acceptEdits", "Writes files", "Claude may write files without asking, and asks before other steps."], ["auto", "Auto", "Claude decides by itself what is safe, and asks about the rest."]];
+const MODES: [string, string][] = [["default", "Asks first"], ["acceptEdits", "Writes files"], ["auto", "Auto"]];
 /** Claude Code calls one model now by its short name (fable), now by its long one (claude-fable-5-2) */
 const model = () => { const v = chosen.model || info.usual.model, L = info.models; return v ? L.find(m => m.value === v) ?? L.find(m => m.id === v) ?? L.find(m => m.id.startsWith(`claude-${v}-`) && !m.more) : undefined; };
 /** the effort that really counts: a model that does not know the chosen one takes the next lower one */
@@ -180,15 +154,13 @@ export function took(c: Chosen) { chosen = { model: c.model, effort: c.effort, m
 export function know(i: Info) { info = i; names(); }
 /** a limit whose time has come starts again at 0, without waiting for anybody */
 function passed() { const L = info.limits.filter(l => l.until && new Date(l.until).getTime() < Date.now()); if (!L.length) return; for (const l of L) { l.percent = 0; l.until = null; } names(); void post("usage", {}); }
-/** how fast each one uses up the plan, from its prices in December 2026 */
-const RATE: [string, string][] = [["claude-fable-5-2", "Uses your plan about twice as fast as Opus"], ["claude-sonnet-5-5", "Uses your plan about half as fast as Opus"], ["claude-haiku-5-5", "Uses very little of your plan"]];
 function models() {
-  let more = !!model()?.more; const row = (m: Model) => choice({ label: m.name, about: m.more ? undefined : [m.about, RATE.find(r => m.id.startsWith(r[0]))?.[1]].filter(Boolean).join(". "), on: m === model(), tag: m.value === info.usual.model ? "default" : undefined, run: () => void post("choose", { model: m.value }) });
+  let more = !!model()?.more; const row = (m: Model) => choice({ label: m.name, on: m === model(), tag: m.value === info.usual.model ? "default" : undefined, run: () => void post("choose", { model: m.value }) });
   again = menu(el("model"), 310, box => {
     box.append(make("div", "caption", "Model"), ...info.models.filter(m => !m.more).map(row)); const old = info.models.filter(m => m.more);
     if (old.length) { const b = choice({ label: "More models", hint: more ? "▾" : "▸", run: () => { more = !more; again?.(); } }, true); b.setAttribute("aria-expanded", String(more)); box.append(b); if (more) { const d = make("div", "older"); d.append(...old.map(row)); box.append(d); } }
-    const can = model()?.levels ?? LEVELS; box.append(make("hr"), make("div", "caption", "Effort")); if (!can.length) { box.append(make("p", "", "This model has no effort to choose.")); return; }
-    const seg = make("div", "levels"); for (const l of LEVELS.filter(x => can.includes(x))) { const b = make("button", l === level() ? "on" : "", LEVEL[l]); b.onclick = () => void post("choose", { effort: l }); seg.append(b); } box.append(seg, make("p", "", "Higher: Claude thinks longer, and uses more of your plan."));
+    const can = model()?.levels ?? LEVELS; box.append(make("hr"), make("div", "caption", "Effort")); if (!can.length) return;
+    const seg = make("div", "levels"); for (const l of LEVELS.filter(x => can.includes(x))) { const b = make("button", l === level() ? "on" : "", LEVEL[l]); b.onclick = () => void post("choose", { effort: l }); seg.append(b); } box.append(seg);
   });
 }
 
@@ -207,18 +179,17 @@ function meters() {
 }
 function contextMenu() {
   again = menu(el("context"), 330, box => {
-    const c = chosen.context; box.append(make("div", "caption", "Context window")); if (!c) { box.append(make("p", "", "How much Claude has in mind in this conversation. It shows after your first message.")); return; }
-    const head = make("div", "big"); head.append(make("b", "", many(c.used)), c.max ? ` of ${many(c.max)} tokens, ${Math.round(part())}% full` : " tokens. How much this model can hold shows after your next message."); box.append(head); if (c.max) box.append(bar(part()));
-    if (c.used > 40000) { const s = choice({ label: chosen.shorten ? "It will be shortened with your next message" : "Shorten it now", about: chosen.shorten ? "Click to leave it as it is." : "Claude goes on from short notes of this chat. Good when a new part of the work begins.", on: chosen.shorten, run: () => void post("shorten", { yes: !chosen.shorten }) }, true); box.append(s); }
-    const t = make("div", "parts"); for (const x of [...c.parts].sort((a, b) => Number(a.free) - Number(b.free) || b.tokens - a.tokens)) t.append(make("span", x.free ? "free" : "", x.name), make("span", x.free ? "free" : "", many(x.tokens))); box.append(t, make("p", "", "About 35k of it is always there: Claude's own instructions, tools and skills. A long conversation costs more with every step. When it has rested for more than an hour, Claude goes on from short notes of it (you can switch that off in Settings). A new chat starts almost empty."));
+    const c = chosen.context; box.append(make("div", "caption", "Context window")); if (!c) return;
+    const head = make("div", "big"); head.append(make("b", "", many(c.used)), c.max ? ` of ${many(c.max)} tokens` : " tokens"); box.append(head); if (c.max) box.append(bar(part()));
+    if (c.used > 40000) { const s = choice({ label: "Shorten it", on: chosen.shorten, run: () => void post("shorten", { yes: !chosen.shorten }) }, true); box.append(s); }
+    const t = make("div", "parts"); for (const x of [...c.parts].sort((a, b) => Number(a.free) - Number(b.free) || b.tokens - a.tokens)) t.append(make("span", x.free ? "free" : "", x.name), make("span", x.free ? "free" : "", many(x.tokens))); box.append(t);
   });
 }
 function usageMenu() {
   if (Date.now() / 1000 - info.at > 30) void post("usage", {});
   again = menu(el("usage"), 330, box => {
     box.append(make("div", "caption", `Your Claude plan${info.plan ? ` (${info.plan[0].toUpperCase()}${info.plan.slice(1)})` : ""}`));
-    for (const l of info.limits) { const d = make("div", "limit"), h = make("div", "head"); h.append(make("span", "", l.name), make("b", "", `${Math.round(l.percent)}%`)); d.append(h, bar(l.percent), make("small", "", until(l.until) || "Has just started again")); box.append(d); }
-    const ago = Math.round((Date.now() / 1000 - info.at) / 60); box.append(make("p", "", `This counts everything you do with Claude, not only this app. ${ago < 1 ? "Just updated." : `Updated ${ago} min ago.`}`));
+    for (const l of info.limits) { const d = make("div", "limit"), h = make("div", "head"); h.append(make("span", "", l.name), make("b", "", `${Math.round(l.percent)}%`)); d.append(h, bar(l.percent), make("small", "", until(l.until))); box.append(d); }
   });
 }
 
@@ -228,10 +199,10 @@ const called = (f: string, all: string[]) => { const p = f.split("/").filter(Boo
 const known = () => [...new Set([...where.recent, ...where.elsewhere, where.work])];
 export function folders(s: Folders) {
   where = s; el("folder").querySelector("span")!.textContent = called(s.work, known()); const there = el("elsewhere"); there.replaceChildren(); if (!s.elsewhere.length) return;
-  there.append(make("p", "", "Each folder has its own conversation about a video. You also talked about this one in:")); for (const f of s.elsewhere) { const b = make("button", "", called(f, known())); b.title = f; b.onclick = () => void post("folder", { path: f }); there.append(b); }
+  there.append(make("div", "caption", "Also in")); for (const f of s.elsewhere) { const b = make("button", "", called(f, known())); b.title = f; b.onclick = () => void post("folder", { path: f }); there.append(b); }
 }
 function folderMenu() {
-  menu(el("folder"), 340, box => { box.append(make("div", "caption", "Claude works in"), ...known().map(f => choice({ label: called(f, known()), about: f, on: f === where.work, run: () => void post("folder", { path: f }) })), make("hr"), choice({ label: "Another folder...", run: () => void post("pick", {}) }), make("p", "", "Claude follows the rules and has the skills of this folder. Only choose folders of your own.")); });
+  menu(el("folder"), 340, box => { box.append(make("div", "caption", "Claude works in"), ...known().map(f => choice({ label: called(f, known()), about: f, on: f === where.work, run: () => void post("folder", { path: f }) })), make("hr"), choice({ label: "Another folder...", run: () => void post("pick", {}) })); });
 }
 
 // ---------- files ----------
@@ -245,61 +216,14 @@ async function add(L: File[]) {
     coming--; waiting();
   }
 }
-function buttons() { const has = !composer.empty(); el("stop").hidden = !busy; el("sendbox").hidden = busy && !has; el<HTMLButtonElement>("send").disabled = !has || coming > 0; aimed(has); }
+function buttons() { const has = !composer.empty(); el("stop").hidden = !busy; el("sendbox").hidden = busy && !has; el<HTMLButtonElement>("send").disabled = !has || coming > 0; }
 
-// ---------- who gets the message: Claude, or the crew ----------
-const PIN = "sendToCrew", pinned = () => localStorage.getItem(PIN) === "1";
-let to: "claude" | "crew" = pinned() ? "crew" : "claude", said: "" | "block" | "refused" | "tip" = "", tipped = sessionStorage.getItem("crewTip") === "1", crewCost = "";
-const PLACE = { claude: "Write to Claude... Type @ to point at a thing, a moment, a sound or a subagent", crew: "Notes for the crew, one line for each change. Press N at a moment" };
-function aim(t: typeof to) { to = t; if (said !== "tip") under(""); buttons(); }
-/** the small line under the box: what must go before the crew can take it, what the app refused, or the one tip */
-function under(text: string, kind: typeof said = "", ...does: [string, () => void, string?][]) {
-  const t = el("toward"); said = text ? kind : ""; t.hidden = !text; t.className = kind === "tip" ? "tip" : kind ? "warn" : ""; t.replaceChildren(); if (!text) return; t.append(make("span", "", text));
-  for (const [w, f, label] of does) { const b = make("button", w === "×" ? "quiet x" : "", w); if (label) { b.setAttribute("aria-label", label); b.title = label; } b.onclick = f; t.append(b); }
-}
-const listed = (L: string[]) => L.length < 2 ? L.join("") : `${L.slice(0, -1).join(", ")} and ${L.at(-1)}`;
-function aimed(has: boolean) {
-  const crewNow = to === "crew", s = el("send"), say = el("say");
-  el("sendbox").classList.toggle("crew", crewNow); el("composer").classList.toggle("crew", crewNow); s.querySelector("b")!.textContent = crewNow ? "Crew" : "Claude";
-  s.setAttribute("aria-label", crewNow ? "Send to the crew" : "Send to Claude"); s.title = crewNow ? "Send to the crew (Enter). Shift+Enter: a new line" : "Send to Claude (Enter). Ctrl+Enter: to the crew. Shift+Enter: a new line";
-  say.dataset.placeholder = PLACE[to]; say.setAttribute("aria-label", crewNow ? "Notes for the crew, one line for each change. Type @ to mention something" : "Message to Claude. Type @ to mention something");
-  if (said === "block") { const b = composer.notes().blocked; if (!b.length) under(""); else under(`The crew cannot take ${listed(b)}: remove ${b.length === 1 && !b[0].endsWith("s") ? "it" : "them"} from the box, or send it to Claude.`, "block"); }
-  if (said === "tip" && (!has || crewNow)) under("");
-  if (!said && !tipped && has && !crewNow && composer.notes().moments >= 3) {
-    tipped = true; sessionStorage.setItem("crewTip", "1");
-    under("Tip: notes like these can go to the crew for almost nothing", "tip", ["Send to the crew instead", () => void toCrew()], ["×", () => { under(""); composer.focus(); }, "Hide this tip"]);
-  }
-}
-/** what a run of the notes crew cost before, for the menu */
-async function costOfCrew() {
-  try { const d = await (await fetch("/crew")).json(), f = (d?.flows ?? []).find((x: any) => x.id === "apply_notes"), $ = (w: number) => cr(w);
-    crewCost = f?.range && f.range[1] > f.range[0] * 1.15 ? ` A run cost ${$(f.range[0])} to ${$(f.range[1])} so far.` : f?.likely ? ` Last time ${$(f.likely)}.` : ""; } catch { /* keeps what it had */ }
-}
-let sendMenu: (() => void) | null = null;
-function whoMenu() {
-  sendMenu = menu(el("sendto"), 320, box => box.append(make("div", "caption", "Who gets your message"),
-    choice({ label: "Claude", about: "Thinks with you, can do anything. Costs most.", on: to === "claude", run: () => { localStorage.removeItem(PIN); aim("claude"); composer.focus(); } }),
-    choice({ label: "The crew", about: `Does small, clear changes fast, checked by a second agent. Costs almost nothing.${crewCost} Not for questions or new ideas.`, on: to === "crew", run: () => { aim("crew"); composer.focus(); } }),
-    make("hr"), choice({ label: "Keep sending to the crew", about: pinned() ? "On: the crew stays chosen" : "Off: after each message to the crew, Claude is chosen again", on: pinned(), run: () => { if (pinned()) localStorage.removeItem(PIN); else { localStorage.setItem(PIN, "1"); aim("crew"); } sendMenu?.(); } }, true),
-    make("p", "", "Ctrl+Enter always sends to the crew. Every line of your message is one note.")));
-  if (sendMenu) void costOfCrew().then(() => sendMenu?.());
-}
-/** the box, line by line, to the crew. Nothing is lost: when the app refuses, the box comes back with its reason */
-async function toCrew() {
-  if (coming || composer.empty()) return; const n = composer.notes();
-  if (n.blocked.length) { said = "block"; aimed(true); return; } if (!n.notes.length) return;
-  const html = composer.snapshot(); composer.clear(); under(""); let r: Response | null = null;
-  try { r = await fetch("/crew", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ do: "start", flow: "apply_notes", notes: n.notes, said: n.said }) }); } catch { /* said below */ }
-  if (!r?.ok) { const why = r ? (await r.text()).trim() : "The app's engine did not answer. Is it still running?"; composer.restore(html); under(why || "The crew could not start.", "refused", ["×", () => under(""), "Hide this"]); return; }
-  const a = await r.json().catch(() => null); if (a?.run) crew.live(a.run); if (!pinned()) aim("claude"); toEnd();
-}
-/** the subagents of the crew, the recordings and the files of this chat, for the @ list */
-let agentList: { at: number; list: Group["list"] } = { at: 0, list: [] }, recs: typeof agentList = { at: 0, list: [] };
-async function fetched(url: string, old: typeof agentList, f: (x: any) => Group["list"]) { if (Date.now() - old.at < 30000) return old; try { const r = await fetch(url); return { at: Date.now(), list: r.ok ? f(await r.json()) : [] }; } catch { return { at: Date.now(), list: [] }; } }
+/** the recordings and the files of this chat, for the @ list */
+let recs: { at: number; list: Group["list"] } = { at: 0, list: [] };
+async function fetched(url: string, old: typeof recs, f: (x: any) => Group["list"]) { if (Date.now() - old.at < 30000) return old; try { const r = await fetch(url); return { at: Date.now(), list: r.ok ? f(await r.json()) : [] }; } catch { return { at: Date.now(), list: [] }; } }
 const fromApp = async (): Promise<Group[]> => {
-  [agentList, recs] = await Promise.all([fetched("/crew", agentList, d => (Array.isArray(d?.agents) ? d.agents : []).map((a: any) => ({ kind: "agent", id: String(a.id), label: String(a.title || a.id), hint: [a.model ? String(a.model)[0].toUpperCase() + String(a.model).slice(1) : "", a.about].filter(Boolean).join(" · ").slice(0, 90), about: String(a.about || "") }))),
-    fetched("/recordings", recs, d => (Array.isArray(d) ? d : []).map((x: any) => ({ kind: "recording", id: String(x.name), label: String(x.name), hint: `${x.analyzed ? "Analyzed" : "Not analyzed yet"}, ${size(x.size)}`, about: `the recording ${x.path}${x.analyzed ? " (analyzed)" : ""}`, file: String(x.path) })))]);
-  return [{ caption: "Crew", list: agentList.list }, { caption: "Recordings", list: recs.list }, { caption: "Files of this chat", list: [...given.values()].reverse().map(f => ({ ...fileOf(f, false), hint: size(f.size) })) }];
+  recs = await fetched("/recordings", recs, d => (Array.isArray(d) ? d : []).map((x: any) => ({ kind: "recording", id: String(x.name), label: String(x.name), hint: size(x.size), about: `the recording ${x.path}${x.analyzed ? " (analyzed)" : ""}`, file: String(x.path) })));
+  return [{ caption: "Recordings", list: recs.list }, { caption: "Files of this chat", list: [...given.values()].reverse().map(f => ({ ...fileOf(f, false), hint: size(f.size) })) }];
 };
 
 export const changed = () => buttons();
@@ -308,23 +232,21 @@ export function put(t: string) { composer.put(t); }
 export function start(p: Post, about: () => string, picks: () => Group[], note: (s: string) => void) {
   post = p; context = about; tellOwner = note; const log = el("log");
   const send = async () => {
-    if (to === "crew") { await toCrew(); return; }
-    if (coming || composer.empty()) return; const { text, mentions } = composer.read(), html = composer.snapshot(); composer.clear(); if (said === "refused") under("");
+    if (coming || composer.empty()) return; const { text, mentions } = composer.read(), html = composer.snapshot(); composer.clear();
     if (!await post("say", { text, context: context(), mentions, files: mentions.filter(m => m.kind === "file" && m.up).map(m => m.id) })) composer.restore(html);      // nothing written is ever lost
   };
-  composer.start({ changed: buttons, send: () => void send(), crew: () => void toCrew(), sources: [picks, fromApp], leave: () => {} });
-  el("send").onclick = () => void send(); el("sendto").onclick = whoMenu; el("stop").onclick = () => { stopping = true; tick(); void post("stop", {}); };
+  composer.start({ changed: buttons, send: () => void send(), crew: () => void send(), sources: [picks, fromApp], leave: () => {} });
+  el("send").onclick = () => void send(); el("stop").onclick = () => { stopping = true; tick(); void post("stop", {}); };
   el("team").onclick = toTeam; el("composer").onclick = e => { if (e.target === el("composer")) composer.focus(); };
-  el("fresh").onclick = async () => { if (shown.size) { if (atWork() && !await question("Start a new chat?", "Claude is still working: a new chat stops it, and its subagents. The video stays as it is.", "New chat")) return; await post("fresh", {}); } composer.focus(); };
-  el("older").onclick = async () => { const L: { id: string; first: string; at: number; lines: number }[] = await (await fetch("/chats")).json(); menu(el("older"), 330, b => b.append(make("div", "caption", "Earlier chats about this video"), ...(L.length ? L.map(c => choice({ label: c.first, about: new Date(c.at * 1000).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), run: () => void post("chat_back", { id: c.id }) })) : [make("p", "", "None yet. A chat you leave with \"New chat\" is kept here.")]))); };
+  el("fresh").onclick = async () => { if (shown.size) { if (atWork() && !await question("Start a new chat?", "", "New chat")) return; await post("fresh", {}); } composer.focus(); };
+  el("older").onclick = async () => { const L: { id: string; first: string; at: number; lines: number }[] = await (await fetch("/chats")).json(); menu(el("older"), 330, b => b.append(make("div", "caption", "Earlier chats"), ...(L.length ? L.map(c => choice({ label: c.first, about: new Date(c.at * 1000).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), run: () => void post("chat_back", { id: c.id }) })) : [make("p", "", "None")]))); };
   el("model").onclick = models; el("context").onclick = contextMenu; el("usage").onclick = usageMenu; el("folder").onclick = folderMenu;
-  el("mode").onclick = () => { menu(el("mode"), 320, b => b.append(make("div", "caption", "What Claude may do"), ...MODES.map(([v, label, about]) => choice({ label, about, on: v === chosen.mode, run: () => void post("choose", { mode: v }) })))); };
+  el("mode").onclick = () => { menu(el("mode"), 320, b => b.append(make("div", "caption", "What Claude may do"), ...MODES.map(([v, label]) => choice({ label, on: v === chosen.mode, run: () => void post("choose", { mode: v }) })))); };
   el("attach").onclick = async () => { const a = await post("attach", {}); for (const f of a?.files ?? []) composer.point(fileOf(f, true)); };
   addEventListener("paste", e => { const L = [...(e.clipboardData?.files ?? [])]; if (L.length) { e.preventDefault(); void add(L); } });
   let deep = 0; const has = (e: DragEvent) => !!e.dataTransfer?.types.includes("Files"), off = () => { deep = 0; el("drop").hidden = true; };
   addEventListener("dragenter", e => { if (has(e)) { deep++; close(); el("drop").hidden = false; } }); addEventListener("dragleave", e => { if (has(e) && --deep <= 0) off(); }); addEventListener("dragover", e => { if (has(e)) e.preventDefault(); });
   addEventListener("drop", e => { if (!has(e)) return; e.preventDefault(); off(); void add([...e.dataTransfer!.files]); });
   const down = () => { el("down").hidden = log.scrollHeight - log.scrollTop - log.clientHeight < 200; }; log.onscroll = down; new ResizeObserver(down).observe(el("lines")); el("down").onclick = () => log.scrollTo({ top: log.scrollHeight, behavior: "smooth" });
-  for (const b of document.querySelectorAll<HTMLElement>("#hello button[data-say]")) b.onclick = () => put(b.dataset.say ?? "");
   setInterval(() => { tick(); passed(); }, 1000); buttons();
 }
