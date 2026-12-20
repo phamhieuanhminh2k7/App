@@ -285,3 +285,23 @@ What the app still lacks (seen in this use):
 - The Footage analysis box's chat cannot say what the analysis found ("the step returned no text").
 - The script step is slow and dear on Opus at high effort: about 13 minutes and 2,600 credits.
 - The notes are still only as good as the cheap watchers: nobody checked them against the owner's eyes. Known doubts in the crewmate game: whether Maroon left or died, the kind of sabotage at 5:48.
+
+## 10. Where a video is made: the project, not the Skills page (2026-12-20, night)
+The owner: "I am supposed to work in project, in the editing page, right? and the skill only responsible for building." Then: "I want the
+watching section at the top left, the agent workflow showing in the bottom and the chat is in the right", and to see each agent's work
+as it is done.
+
+What changed:
+- New video (Projects) asks for the recording and the skill (a branch is its own choice). The run works in the project's own folder.
+- The editing page: the preview top left, under it the skill's agents in one row (the same boxes as on the Skills grid), the chat on the
+  right. The box at work is marked, a done box shows its credits and time, and a click on it shows what that agent reported.
+- The run's questions (script approved, side footage, the voice) and one line per agent come in the project's chat. The chat can also
+  carry on or stop the workflow.
+- The Skills page only builds: it has no Run button. A recording analysed once is not analysed again for another video.
+
+What went wrong: the Run button, the folder question and the approval had been built on the Skills page, which is not where the owner
+works. The builder agent changed three files of the owner's running app for about three minutes by mistake and put them back.
+
+Checked only with stand-in agents (free): the preview follows each step (after the voice: the voice lines and no picture; after the
+allocator: the cuts). Not checked: a real paid run on the new page; the nine boxes fit the app's own window (1560 wide), on a narrower
+one the row scrolls sideways.
