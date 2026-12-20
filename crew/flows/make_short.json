@@ -82,17 +82,12 @@
   {
    "id": "finish",
    "title": "Music and sounds",
-   "agent": "finisher",
-   "about": "Agent 4: the background music and the sound effects",
+   "about": "Agent 4's job by the owner's rules, as code: the music under the whole video (never none), an alarm on every banner, a long whoosh where something new comes in (one every 6 s at most), a short one on a card. No Claude needed (Haiku missed alarms and left the music out)",
    "needs": [
     "effects",
     "animate"
    ],
-   "gives": [
-    "shots",
-    "audio"
-   ],
-   "task": "Lay the music and the sounds."
+   "code": "finish_rules"
   },
   {
    "id": "fit",
@@ -108,7 +103,7 @@
    "id": "review",
    "title": "Final rating",
    "agent": "final_rater",
-   "about": "Rates the whole video and proposes what to change. Changes nothing",
+   "about": "Rates the whole video and proposes what to change. Changes nothing: its proposals wait in the record until the owner says which to do",
    "needs": [
     "fit"
    ],
@@ -118,6 +113,15 @@
     "sheet"
    ],
    "task": "Rate the whole video."
+  },
+  {
+   "id": "record",
+   "title": "The record",
+   "about": "Writes the plain record of the run for the owner: per step the model, credits, seconds and what it changed; the rating's proposals numbered. Changes nothing in the video. No Claude needed",
+   "code": "record",
+   "needs": [
+    "review"
+   ]
   }
  ]
 }
