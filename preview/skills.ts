@@ -42,7 +42,7 @@ export function news(o: { name?: string }) { if (at && (!o.name || o.name === at
 
 // ---------- the list ----------
 async function list() {
-  leave(); at = null; chosen = ""; sessionStorage.removeItem("skill"); if (!page) return;
+  leave(); at = null; skill = null; chosen = ""; place.clear(); sessionStorage.removeItem("skill"); if (!page) return;
   const box = make("div", "projects skills"), head = make("div", "head"), grid = make("div", "grid"), fresh = make("button", "new main"), top = make("div", "start");
   head.append(make("h1", "", "Skills")); fresh.innerHTML = `<svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>`; fresh.append(make("span", "", "New skill")); fresh.onclick = () => void create(); top.append(fresh);
   box.append(head, top, grid); page.replaceChildren(box);
@@ -75,9 +75,9 @@ async function open(name: string, branch: string) {
   const box = make("div", "sk"), top = make("div", "sk-top"), back = make("button", "quiet sk-back"), title = make("b", "sk-name", name), branchB = make("button", "pick quiet sk-branch"), run = make("button", "main sk-run"), ground = make("div", "sk-ground"), world = make("div", "sk-world"), lines = svg("svg", { class: "sk-lines" });
   back.innerHTML = `<svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg>`; back.setAttribute("aria-label", "Skills"); back.title = "Skills"; back.onclick = () => void list();
   branchB.innerHTML = `<svg viewBox="0 0 16 16"><path d="M5 3v10M5 9c0-3 6-2 6-5M11 3.5v.5"/><circle cx="5" cy="13" r="1.3"/><circle cx="5" cy="3" r="1.3"/><circle cx="11" cy="3" r="1.3"/></svg>`; branchB.append(make("span", "", branch)); branchB.onclick = () => branches(branchB);
-  run.onclick = () => void (skill?.run && ["run", "running", "waiting", "asking"].includes(skill.run.state) ? stop() : start_());
+  run.onclick = () => void (skill?.run && live(skill.run) ? stop() : start_());
   top.append(back, title, branchB, make("span", "sk-state"), run); lines.append(arrowhead()); world.append(lines); ground.append(world); box.append(top, ground); page.replaceChildren(box);
-  pans(ground); const first = !skill || skill.name !== name; if (skill && !first) paint(); await load(); if (first || !same) fit(); else apply(); talk(); head();
+  pans(ground); const first = !skill || skill.name !== name; if (skill && !first && skill.agents.every(a => place.has(a.id))) paint(); await load(); if (first || !same) fit(); else apply(); talk(); head();
 }
 function arrowhead() { const d = svg("defs"), m = svg("marker", { id: "sk-arrow", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }); m.append(svg("path", { d: "M1 1.5 9 5 1 8.5", class: "arrow" })); d.append(m); return d; }
 async function load() {
@@ -87,7 +87,7 @@ async function load() {
   const given = s.agents.every(a => Number.isFinite(a.x) && Number.isFinite(a.y)) && new Set(s.agents.map(a => `${a.x},${a.y}`)).size === s.agents.length;
   if (given) for (const a of s.agents) place.set(a.id, { x: a.x!, y: a.y! });
   if (s.agents.some(a => !place.has(a.id))) layout();
-  paint(); const on = !!s.run && ["run", "running", "waiting", "asking"].includes(s.run.state);
+  paint(); const on = live(s.run);
   if (on && !polling) polling = window.setInterval(() => void load(), 2000); if (!on && polling) { clearInterval(polling); polling = 0; }
   if (s.run?.waiting && !was?.waiting && chosen && document.getElementById("say")?.textContent === "") select("");
 }
@@ -105,21 +105,23 @@ function layout() {
     top += (tall - 1) * PY + ROW;
   }
 }
-const STATE: Record<string, string> = { waiting: "Waiting", working: "Working", run: "Working", done: "Done", failed: "Failed", asking: "Waiting for you" };
+const STATE: Record<string, string> = { waiting: "Waiting", working: "Working", done: "Done", failed: "Failed", skipped: "Skipped", stopped: "Stopped", "waiting for you": "Waiting for you" };
+const live = (r: Run) => !!r && (r.state === "working" || r.state === "waiting for you");
+const cls = (st: string) => st === "waiting for you" ? "asking" : st.replace(/\W+/g, "-");
 function paint() {
   const world = document.querySelector<HTMLElement>(".sk-world"), s = skill; if (!world || !s) return;
   for (const n of [...world.querySelectorAll(".sk-node")]) n.remove();
   const waits = s.run?.waiting?.agent ?? "";
   s.agents.forEach((a, i) => {
-    const p = place.get(a.id)!, n = make("div", "sk-node"), b = make("div", "sk-box"), st = a.id === waits ? "asking" : a.state ?? "";
-    n.dataset.id = a.id; n.style.left = `${p.x - (WIDE - BOX) / 2}px`; n.style.top = `${p.y}px`; n.style.setProperty("--hue", HUES[i % HUES.length]); if (st) n.classList.add(`st-${st}`); if (a.id === chosen) n.classList.add("sel");
+    const p = place.get(a.id)!, n = make("div", "sk-node"), b = make("div", "sk-box"), st = a.id === waits ? "waiting for you" : a.state ?? "";
+    n.dataset.id = a.id; n.style.left = `${p.x - (WIDE - BOX) / 2}px`; n.style.top = `${p.y}px`; n.style.setProperty("--hue", HUES[i % HUES.length]); if (st) n.classList.add(`st-${cls(st)}`); if (a.id === chosen) n.classList.add("sel");
     b.innerHTML = `<svg viewBox="0 0 16 16"><path d="${ICONS[a.id] ?? ANY}"/></svg>`; b.append(make("i", "port in"), make("i", "port out")); if (st) { const g = make("span", "badge"); g.title = STATE[st] ?? st; b.append(g); }
     n.append(b, make("div", "sk-title", a.title), make("div", "sk-model", modelName(a.model)));
     if ((a.credits ?? 0) > 0 || (a.seconds ?? 0) > 0) n.append(make("div", "sk-took", [a.credits ? credits(a.credits) : "", a.seconds ? `${Math.round(a.seconds)} s` : ""].filter(Boolean).join(" · ")));
     drags(n, a.id); world.append(n);
   });
-  links(); const t = document.querySelector<HTMLElement>(".sk-state"); if (t) t.textContent = s.run ? STATE[s.run.state] ?? (s.run.state === "stopped" ? "Stopped" : "") : "";
-  const r = document.querySelector<HTMLElement>(".sk-run"); if (r) { const on = !!s.run && ["run", "running", "waiting", "asking"].includes(s.run.state); r.textContent = on ? "Stop" : "Run"; r.classList.toggle("main", !on); }
+  links(); const t = document.querySelector<HTMLElement>(".sk-state"); if (t) t.textContent = s.run ? STATE[s.run.state] ?? "" : "";
+  const r = document.querySelector<HTMLElement>(".sk-run"); if (r) { const on = live(s.run); r.textContent = on ? "Stop" : "Run"; r.classList.toggle("main", !on); }
   const bb = document.querySelector(".sk-branch span"); if (bb) bb.textContent = s.branch;
 }
 /** a line with round corners through the points */
@@ -147,7 +149,7 @@ function links() {
 // ---------- moving around ----------
 function apply() {
   const w = document.querySelector<HTMLElement>(".sk-world"), g = document.querySelector<HTMLElement>(".sk-ground"); if (!w || !g) return;
-  w.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.z})`; const k = 22 * view.z; g.style.backgroundSize = `${k}px ${k}px`; g.style.backgroundPosition = `${view.x}px ${view.y}px`;
+  w.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.z})`; let k = 22 * view.z; while (k < 13) k *= 2; g.style.backgroundSize = `${k}px ${k}px`; g.style.backgroundPosition = `${view.x}px ${view.y}px`;
 }
 function fit() {
   const g = document.querySelector<HTMLElement>(".sk-ground"); if (!g || !place.size) { apply(); return; }
@@ -212,7 +214,7 @@ function branches(from: HTMLElement) {
   });
 }
 // ---------- a run ----------
-async function stop() { if (at && await post("skill/stop", { name: at.name, branch: at.branch })) void load(); }
+async function stop() { if (at && await post("skill/stop", { name: at.name })) void load(); }
 function start_() {
   if (!at) return; const here = { ...at }, d = document.createElement("dialog"), f = document.createElement("form"), row = make("div", "row"), no = make("button", "", "Cancel") as HTMLButtonElement, ok = make("button", "main", "Run") as HTMLButtonElement;
   const field = (label: string, what: string) => { const i = make("input") as HTMLInputElement, b = make("button", "", "Choose...") as HTMLButtonElement, w = make("div", "sk-path"); i.setAttribute("aria-label", label); i.dataset.what = what; i.value = localStorage.getItem(`run-${what}`) ?? ""; b.type = "button"; b.onclick = async () => { const a = await post("skill/pick", { what }); if (a?.path) { i.value = a.path; check(); } }; i.oninput = () => check(); w.append(i, b); f.append(make("div", "caption", label), w); return i; };

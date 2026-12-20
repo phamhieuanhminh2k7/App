@@ -2,21 +2,21 @@
 // skills folder (a copy of "Among Us Short.skill" when it is there, else a new skill), drives the menu, the Skills list, one skill's grid (boxes, lines,
 // a box's chat with its model and its skill text, branches, a moved box), Settings and its History link, checks that no page holds a paragraph of
 // explanation, says a dollar sign or throws an error, and stops what it started.
-// usage: node tools/test_pages.mjs [port] [--shots <folder>] [--standin <server.py>]      (about a minute; needs Chrome)
-//   --shots: pictures at 1280 x 800 of each page into that folder.   --standin: a stand-in server instead of engine/app.py (it answers as the contract says).
+// usage: node tools/test_pages.mjs [port] [--shots <folder>] [--standin <server.py>] [--chat]      (about a minute; needs Chrome)
+//   --chat: PAID (one short model call): one message to an agent's chat, its answer must come in the panel.   --shots: pictures at 1280 x 800 of each page into that folder.   --standin: a stand-in server instead of engine/app.py (it answers as the contract says).
 import { spawn } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 const args = process.argv.slice(2), opt = k => { const i = args.indexOf(k); if (i < 0) return ""; const v = args[i + 1]; args.splice(i, 2); return v; };
-const SHOTS = opt("--shots"), STANDIN = opt("--standin");
+const SHOTS = opt("--shots"), STANDIN = opt("--standin"), CHAT = args.includes("--chat") ? (args.splice(args.indexOf("--chat"), 1), true) : false;
 const APP = resolve(new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), PORT = Number(args[0] || 8793), BOX = join(APP, "cache", "test_pages", String(process.pid));
 const sleep = ms => new Promise(f => setTimeout(f, ms)); const fails = []; let ok = 0;
 let last = ""; const check = (what, cond, more = "") => { last = what; if (cond) ok++; else { fails.push(`${what} ${more}`.trim()); console.log("FAIL", what, more); } };
 try { rmSync(join(APP, "cache", "test_pages"), { recursive: true, force: true }); } catch { }
 for (const d of ["state", "skills", "work"]) mkdirSync(join(BOX, d), { recursive: true });
 const SKILL = "Among Us Short", hasSkill = existsSync(join(APP, "skills", `${SKILL}.skill`));
-if (hasSkill) cpSync(join(APP, "skills", `${SKILL}.skill`), join(BOX, "skills", `${SKILL}.skill`));
+if (hasSkill) { cpSync(join(APP, "skills", `${SKILL}.skill`), join(BOX, "skills", `${SKILL}.skill`)); if (existsSync(join(APP, "skills", ".machine"))) cpSync(join(APP, "skills", ".machine"), join(BOX, "skills", ".machine")); }      // the PC's key too: the copy is trusted as the original
 writeFileSync(join(BOX, "state", "app.json"), JSON.stringify({ work: join(BOX, "work").replaceAll("\\", "/") }));
 const env = { ...process.env, APP_NOTE: join(BOX, "state", "app.json"), SKILLS_HOME: join(BOX, "skills"), FORMATS_HOME: join(BOX, "formats"), SKILLS_CACHE: join(BOX, "cache"), VOICE_STANDIN: "limit", VOICE_CACHE: join(BOX, "voices"), CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1", PYTHONIOENCODING: "utf-8", STANDIN_STEP: "0.6" };
 const app = STANDIN ? spawn("python", [STANDIN, join(APP, "preview"), String(PORT), join(BOX, "state", "app.json")], { env, cwd: APP, stdio: ["ignore", "pipe", "pipe"], windowsHide: true })
@@ -84,10 +84,12 @@ try {
   check("a box clicked: the chat is that agent's", await until(`window.__asked.some(([u,b])=>u.includes('skill/chat') && b.includes('"agent":"${A.id}"'))`));
   check("above the chat: its name, its model, Skill", await until(`document.querySelector('#skillhead b')?.textContent === ${JSON.stringify(A.title)} && document.querySelector('#skillhead .sk-modelpick') && [...document.querySelectorAll('#skillhead button')].some(b=>b.textContent==='Skill')`), await run(`return document.querySelector('#skillhead')?.innerText`));
   check("the box is marked", await run(`return document.querySelector('.sk-node.sel')?.dataset.id === '${A.id}'`));
+  if (CHAT) { await run(`const b=document.querySelector('#say'); b.focus(); document.execCommand('insertText', false, 'In one short sentence: what is your job?'); return 1`); await sleep(300); await run(`document.querySelector('#send').click(); return 1`);
+    check("an agent's chat answers in the panel", await run(`for(let i=0;i<900;i++){ if(document.querySelector('#lines .line.claude')) return true; await new Promise(r=>setTimeout(r,200)); } return false`), await run(`return document.querySelector('#lines')?.innerText.slice(0,300) ?? ''`)); await sleep(1500); await shot("3b an agent's answer"); }
   await run(`document.querySelector('#skillhead .sk-modelpick').click(); return 1`); check("the model picker has the four models", await until(`[...document.querySelectorAll('.menu .choice .head')].map(x=>x.textContent).join(',') === 'Fable 5.2,Opus 5.5,Sonnet 5.5,Haiku 5.5'`), await run(`return document.querySelector('.menu')?.innerText`));
   await shot("3 a box clicked, its chat");
   await run(`[...document.querySelectorAll('.menu .choice')].find(c=>c.textContent.startsWith('Sonnet')).click(); return 1`);
-  check("a model chosen shows on the box", await until(`document.querySelector('.sk-node[data-id="${A.id}"] .sk-model')?.textContent === 'Sonnet 5.5'`));
+  check("a model chosen shows on the box", await until(`document.querySelector('.sk-node[data-id="${A.id}"] .sk-model')?.textContent === 'Sonnet 5.5'`), await run(`return document.querySelector('#note')?.innerText ?? ''`));
   check("the model is kept by the server", (await get(`/skill?name=${encodeURIComponent(SKILL)}&branch=main`))?.agents.find(a => a.id === A.id)?.model === "sonnet");
   await post("skill/agent", { name: SKILL, branch: "main", agent: A.id, model: A.model }); await reload(); await until(`document.querySelectorAll('.sk-node').length === ${S.agents.length}`); await clickNode(A.id); await until(`document.querySelector('#skillhead .sk-skill')`);
   await run(`[...document.querySelectorAll('#skillhead button')].find(b=>b.textContent==='Skill').click(); return 1`);
@@ -141,8 +143,8 @@ try {
     check("after the run each box shows its credits and seconds", await run(`return [...document.querySelectorAll('.sk-took')].length === ${S.agents.length} && /credit/.test(document.querySelector('.sk-took').textContent)`));
     await shot("7 a run done"); await noDollar("a run");
   } else {
-    await run(`const real=window.__real; window.fetch = async (u,o) => { const r = await real(u,o); if (!String(u).startsWith('/skill?')) return r; const j = await r.clone().json(); const ids=j.agents.map(a=>a.id); j.agents = j.agents.map((a,i)=> ({...a, state: i<1?'done':i===1?'asking':'waiting', ...(i<1?{credits:120,seconds:42}:{})})); j.run = {id:'t', state:'waiting', waiting:{agent: ids[1], question:'Is this script approved?', answers:['Approved','Change it']}}; return new Response(JSON.stringify(j), {status:200, headers:{'Content-Type':'application/json'}}); }; return 1`);
-    await reload();
+    await run(`const real=window.__real; window.fetch = async (u,o) => { const r = await real(u,o); if (!String(u).startsWith('/skill?')) return r; const j = await r.clone().json(); const ids=j.agents.map(a=>a.id); j.agents = j.agents.map((a,i)=> ({...a, state: i<1?'done':i===1?'waiting for you':'waiting', ...(i<1?{credits:120,seconds:42}:{})})); j.run = {id:'t', state:'waiting for you', waiting:{agent: ids[1], question:'Is this script approved?', answers:['Approved','Change it']}}; return new Response(JSON.stringify(j), {status:200, headers:{'Content-Type':'application/json'}}); }; return 1`);
+    await run(`document.querySelector('.sk-back').click(); return 1`); await until(`document.querySelector('#home .skills .card')`); await run(`[...document.querySelectorAll('#home .card')].find(c=>c.querySelector('.title').textContent===${JSON.stringify(SKILL)}).querySelector('.open').click(); return 1`);
     check("faked run: the box that waits is marked", await until(`document.querySelector('.sk-node.st-asking')`)); check("faked run: a done box shows its credits", await until(`/credit/.test(document.querySelector('.sk-took')?.textContent ?? '')`));
     await shot("6 a run waiting for you (faked states)"); await noDollar("a faked run");
     await run(`window.fetch = window.__real; return 1`);

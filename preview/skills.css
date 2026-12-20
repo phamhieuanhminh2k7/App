@@ -49,7 +49,7 @@ body.at-skill #folder, body.at-skill #older, body.at-skill #elsewhere, body.at-a
 .st-failed .sk-box { border-color: var(--red); } .st-failed .badge { background: var(--red); } .st-failed .badge::after { content: "×"; color: #fff; font-size: 13px; font-weight: 700; line-height: 1; margin-top: -2px; }
 .st-asking .sk-box { border-color: var(--warn); box-shadow: 0 0 0 4px color-mix(in srgb, var(--warn) 25%, transparent); animation: ask 1.1s ease-in-out infinite alternate; } .st-asking .badge { background: var(--warn); } .st-asking .badge::after { content: "?"; color: #1d1f22; font-size: 11px; font-weight: 800; line-height: 1; }
 @keyframes ask { to { box-shadow: 0 0 0 8px color-mix(in srgb, var(--warn) 8%, transparent); } }
-.st-waiting .sk-box { opacity: .75; }
+.st-waiting .sk-box, .st-skipped .sk-box, .st-stopped .sk-box { opacity: .75; }
 
 /* the skill text, and Run */
 dialog.sk-text { width: min(980px, 92vw); height: min(86vh, 900px); padding: 18px 20px 16px; } dialog.sk-text form { display: flex; flex-direction: column; height: 100%; gap: 10px; }
