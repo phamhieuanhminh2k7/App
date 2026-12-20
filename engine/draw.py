@@ -8,6 +8,7 @@ sys.path[:0] = [HERE, os.path.join(os.path.dirname(HERE), "tools")]
 import check
 from check import BETWEEN, NUMBER, norm
 from media import Media, font
+import cutout
 
 EPS = 1e-6
 def clamp(u): return min(1.0, max(0.0, u))
@@ -91,6 +92,11 @@ def soft_shadow(im, blur, dark):
     a = Image.new("L", (im.width + 2 * m, im.height + 2 * m), 0); a.paste(im.getchannel("A").point(lambda v: int(v * dark)), (m, m))
     s = a.resize((max(1, a.width // q), max(1, a.height // q)), Image.BILINEAR).filter(ImageFilter.GaussianBlur(blur / q)).resize(a.size, Image.BILINEAR)
     out = Image.new("RGBA", a.size, (0, 0, 0, 0)); out.putalpha(s); return out, m
+def enlarge(im, w, h):
+    """a cut-out to w x h. Made larger, it is sharpened by as much as it was spread (small game letters stay crisp, not blurred)"""
+    k = w / max(1, im.width); out = im.resize((w, h), Image.LANCZOS)
+    if k > 1.15: out = out.filter(ImageFilter.UnsharpMask(radius=max(1.0, 0.75 * k), percent=int(90 + 45 * (k - 1)), threshold=2))
+    return out
 def round_box(d, box, r, **kw): d.rounded_rectangle(box, radius=r, **kw)
 def blank(size): return Image.new("RGBA", size, (0, 0, 0, 0))
 
@@ -124,6 +130,11 @@ class Drawer:
         self.zones = {"frame": [0, 0, self.W, self.H], **c["zones"]}; self.count = int(round(self.total * self.fps))
         self.starts = {tr["id"]: [self.span(i["id"])[0] for i in tr["items"]] for tr in self.p["tracks"] if tr["kind"] == "shots"}
         self._ch, self._fx, self._crops, self._sprites, self._bg, self._vig, self._stack, self._rv = {}, {}, {}, {}, {}, {}, {}, {}
+        self._res = {}
+        for it in self.it.values():                                          # a ready-made piece (cutout.py) brings its own look, unless the item says otherwise
+            if it.get("kind") == "cutout" and it.get("piece") in cutout.LOOK:
+                for k, v in cutout.LOOK[it["piece"]].items(): it.setdefault(k, v)
+                it.pop("trim", None)
 
     # ---------- times and values ----------
     def span(self, i): return self.proj.span(i)
@@ -171,6 +182,9 @@ class Drawer:
         return k
     def second(self, i, t):
         """which second of its footage an item shows at t"""
+        if self.it[i].get("piece") in cutout.LOOK and self.it[i].get("kind") == "cutout":
+            r = self.resolved(i)
+            if r.get("found"): return float(r["hold"])
         a, b = self.span(i); x, y = self.proj.from_to(i); u = clamp((t - a) / max(EPS, b - a)); r = self.it[i].get("ramp")
         return x + (y - x) * (ramped(r, u) if r else u)
 
@@ -194,12 +208,27 @@ class Drawer:
             if p[0] <= u < q[0]: c = mix(p[1:], q[1:], (u - p[0]) / (q[0] - p[0]))
         return self.fit(m["width"], m["height"], *c, zone)
     def region(self, rn, crop): return self.p["resources"][rn]["regions"][crop] if isinstance(crop, str) else crop
+    def resolved(self, i):
+        """where a ready-made piece is in its recording: found by code once (kept in cache/find/)"""
+        if i not in self._res:
+            it = self.it[i]; src = it.get("source", {}); t = src.get("hold", src.get("from", 0))
+            try: self._res[i] = cutout.resolve(self.media.path(it["resource"]), it["piece"], float(t), str(it.get("words", "")), str(it.get("who", "")), str(it.get("colour", it.get("color", ""))), it.get("counts"))
+            except Exception as e: print(f"{i}: the piece '{it['piece']}' could not be looked up: {e!r}", flush=True); self._res[i] = {"found": False, "hold": t}
+            if not self._res[i].get("found") and it.get("crop") is not None: self._res[i] = {"found": True, "hold": t, "crop": [int(v) for v in self.region(it["resource"], it["crop"])], "given": True}
+        return self._res[i]
+    def area_of(self, i):
+        """the area of the footage a cut-out shows"""
+        it = self.it[i]
+        if it.get("piece") in cutout.LOOK: return self.piece_size(i, self.span(i)[0])[2]
+        return self.region(it["resource"], it["crop"])
     def piece(self, i, t):
         """the cut-out picture of an item, and the area of the footage it is"""
         it = self.it[i]; rn = it["resource"]; s = self.second(i, t); grey = [e.get("strength", 1) for e, _, _ in self.effects(i, t, ("grey",))]
         key = (i, self.media.index(rn, s), *grey)
         if key not in self._crops:
-            fr = self.media.frame(rn, s); box = [int(v) for v in self.region(rn, it["crop"])]; im = fr.crop(box)
+            fr = self.media.frame(rn, s)
+            if it.get("piece") in cutout.LOOK: im, box = cutout.make(it["piece"], fr, self.resolved(i), it)
+            else: box = [int(v) for v in self.region(rn, it["crop"])]; im = fr.crop(box)
             if it.get("trim") == "words":       # keep only the columns that hold a picture or words
                 g = np.asarray(im.convert("L"))[44:-24, 22:-22]; cols = np.where((g < 150).sum(axis=0) > 1)[0]
                 if len(cols):
@@ -214,7 +243,7 @@ class Drawer:
         return self._crops[key]
     def piece_size(self, i, t):
         """-> width, height, area of a cut-out, without reading the picture again when it is known"""
-        it = self.it[i]; rn = it["resource"]; key = ("piece", rn, self.media.mark(rn), self.media.index(rn, self.second(i, t)), str(self.region(rn, it["crop"])), it.get("trim"))
+        it = self.it[i]; rn = it["resource"]; key = ("piece", rn, self.media.mark(rn), self.media.index(rn, self.second(i, t)), str(self.resolved(i) if it.get("piece") in cutout.LOOK else self.region(rn, it["crop"])), it.get("trim"), it.get("piece"), it.get("max_scale"), it.get("width"))
         if key not in self.known: im, area = self.piece(i, t); self.known[key] = (im.width, im.height, area)
         return self.known[key]
     def stack(self, i):
@@ -224,7 +253,9 @@ class Drawer:
             if lay.get("stack"):
                 ids = [c["id"] for c in sc["parts"] if c["kind"] == "cutout" and "place" not in self.it[c["id"]]]
                 ims = [self.piece_size(c, self.span(c)[0]) for c in ids]; zw, zh = self.zone_of(i); gap = lay.get("gap", 34)
-                k = min([min(lay.get("max_scale", 2.0), lay.get("max_width", zw * 0.926) / w) for w, _, _ in ims] or [1])
+                k = min([min(self.it[c].get("max_scale", lay.get("max_scale", 2.0)), lay.get("max_width", zw * 0.926) / w) for c, (w, _, _) in zip(ids, ims)] or [1])
+                tall = sum(h for _, h, _ in ims) * k + gap * (len(ims) - 1)
+                if tall > zh * 0.96: k *= (zh * 0.96 - gap * (len(ims) - 1)) / max(1, tall - gap * (len(ims) - 1))        # never taller than the band
                 y = lay.get("center_y", zh / 2) - (sum(h * k for _, h, _ in ims) + gap * (len(ims) - 1)) / 2
                 for c, (_, h, _) in zip(ids, ims): out[c] = (zw / 2, y + h * k / 2, k); y += h * k + gap
             self._stack[i] = out
@@ -250,9 +281,14 @@ class Drawer:
         if e.get("how") != "slide" or it["kind"] not in ("image", "text", "cutout"): return 0.0, 0.0
         k = 1 - ease_out((t - self.span(i)[0]) / e["length"]); dx, dy = SIDE[e.get("from", "right")]; zw, zh = self.zone_of(i)
         return dx * zw * k, dy * zh * k
-    def cutout_scale(self, i, t):
-        s = self.stacked(i); k = s[2] if s else self.it[i].get("width", self.zone_of(i)[0] * 0.95) / self.piece(i, t)[0].width
-        return k * self.size_now(i, t)
+    def base_scale(self, i, t):
+        """how much larger than in the recording a cut-out is drawn (before its way in and drift): its width, never more than
+        max_scale when it has one (the ready-made pieces do): a small piece blown up past that only gets soft"""
+        s = self.stacked(i)
+        if s: return s[2]
+        it = self.it[i]; w, h, _ = self.piece_size(i, t); zw, zh = self.zone_of(i); k = min(it.get("width", zw * 0.95) / w, it.get("max_scale", 1e9))
+        return min(k, zh * 0.96 / h) if it.get("piece") else k                 # a ready-made piece also stays inside the band's height
+    def cutout_scale(self, i, t): return self.base_scale(i, t) * self.size_now(i, t)
 
     # ---------- one thing at a time ----------
     def keep(self, key, v):
@@ -278,7 +314,7 @@ class Drawer:
     def cutout(self, band, i, t):
         it = self.it[i]; im, _ = self.piece(i, t); k = self.cutout_scale(i, t); w, h = int(im.width * k), int(im.height * k)
         if w < 2 or h < 2: return
-        x, y = self.where(i, t); im = im.resize((w, h), Image.LANCZOS); d = self.turn(i, t)
+        x, y = self.where(i, t); im = enlarge(im, w, h) if it.get("piece") or it.get("sharpen") else im.resize((w, h), Image.LANCZOS); d = self.turn(i, t)
         if not d: self.card(band, im, int(x - w / 2), int(y - h / 2), int(it.get("corners", 0) * k), it, self.clear_now(i, t)); return
         M = 48; lay = blank((w + 2 * M, h + 2 * M)); self.card(lay, im, M, M, int(it.get("corners", 0) * k), it, 1.0); lay, up = turned(lay, d)
         self.paste(band, lay, int(x - w / 2) - M, int(int(y - h / 2) - M - up), self.clear_now(i, t))
@@ -408,7 +444,7 @@ class Drawer:
         it = self.it[i]; bg = it.get("background", {})
         if "blur_at" in bg or "blur" in bg:
             rn, s, cut = self.blur_from(i, t); m = self.proj.m[rn]; cx, cy = m["width"] / 2, m["height"] / 2; k = bg.get("strength", 0.32)
-            if cut and "blur" in bg and "blur_at" not in bg and not it.get("layout", {}).get("stack"): a = self.region(rn, self.it[cut]["crop"]); cx, cy = (a[0] + a[2]) / 2, (a[1] + a[3]) / 2
+            if cut and "blur" in bg and "blur_at" not in bg and not it.get("layout", {}).get("stack"): a = self.area_of(cut); cx, cy = (a[0] + a[2]) / 2, (a[1] + a[3]) / 2
             l, tp, w, h = self.fit(m["width"], m["height"], cx, cy, 1.2 + 0.1 * self.cam(i, t), size)
             small = self.media.frame(rn, s).resize((size[0] // 8, size[1] // 8), Image.BICUBIC, box=(l, tp, l + w, tp + h)).filter(ImageFilter.GaussianBlur(2))
             return small.resize(size, Image.BICUBIC).point(lambda v: int(v * k))

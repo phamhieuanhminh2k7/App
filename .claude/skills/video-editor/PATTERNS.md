@@ -42,6 +42,30 @@ A part of the screen as a card, with one row boxed:
 ```
 `banner` instead of `screen` for the wide meeting banners; `card` with `"width": 860` for a vote card.
 
+### Ready-made pieces: chat line, vote card, vote result, banner (use these; never build them from a crop by hand)
+Give the recording, its second and the words; code finds the thing on screen (`engine/cutout.py`, Windows text reading) and draws
+it big and sharp in the owner's look (white edge, round corners, shadow, pop in). No `crop`, no `style` needed.
+```
+{"do": "add", "to": "picture", "kind": "scene", "id": "coral_says", "style": "chat", "start": "line_04.say(lime viper).start", "parts": [
+  {"id": "coral_line", "kind": "cutout", "piece": "chat_line", "resource": "recording", "source": {"hold": 59.5}, "words": "lime viper", "who": "remember", "colour": "Coral"}]}
+{"do": "add", "to": "picture", "kind": "scene", "id": "coral_card", "style": "on_blur", "start": "...", "parts": [
+  {"id": "coral_card_c", "kind": "cutout", "piece": "vote_card", "resource": "recording", "source": {"hold": 95.5}, "words": "remember"}]}
+{"do": "add", "to": "picture", "kind": "scene", "id": "the_votes", "style": "on_blur", "start": "...", "parts": [
+  {"id": "the_votes_c", "kind": "cutout", "piece": "vote_grid", "resource": "recording", "source": {"hold": 95.5}, "counts": {"remember": 5, "impostor": 4, "Skipped": 1}}]}
+{"do": "add", "to": "picture", "kind": "scene", "id": "body_banner", "style": "on_blur", "start": "...", "parts": [
+  {"id": "body_banner_c", "kind": "cutout", "piece": "banner_line", "resource": "recording", "source": {"hold": 43}}]}
+```
+- `chat_line`: the background of the chat for what one person said: avatar, name and words alone, on the game's own strip. `words`:
+  the message as the state file has it; `who` (the name) and `colour` tell apart the same words said twice. A message still being
+  typed in the box does not count. A long message wraps into 2-3 lines (its own words moved, never re-typed). Several in one
+  `chat` scene stand one under the other.
+- `vote_card`: one player's card; `words` = the name written on the card.
+- `vote_grid`: the result made readable: the cards that got votes, most first, each with "5 votes" big beside it, and the skips.
+  `counts` = the votes per name on the cards (the state file's VOTE line) and "Skipped". Use it at a second the results show.
+- `banner_line`: "Dead body reported" / "Emergency meeting": code holds the first second the banner stands still.
+- `source.hold` is a second near the moment (the state file's second is fine): code moves to the nearest second it reads (up to
+  3 s before, 4 s after). Not found: the middle of the screen is shown and the preview shows it; give the words as the screen has them.
+
 ## Things on a shot (`to` = the shot's id)
 A sticker with its number (the number is stuck to it):
 ```

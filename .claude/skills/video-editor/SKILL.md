@@ -19,6 +19,7 @@ The preview follows every `edit` in half a second. Nothing is rendered to look a
 ## Before you write calls
 Read once per conversation, when you need them:
 - `D:\Claude\App\format\FUNCTIONS.md`: every function, what it takes, when it refuses. Newest (not in PATTERNS.md yet): a dip to white or black between shots (`enter` dip), a zoom punch in one call (effect `punch`, with `flash`), `zoom_blur` (also `blur` on the zoom between shots), counting down (`reveal` count with `from` above the number), changes that repeat (`every`: a pulse, a blink), stickers and texts that slide in (`enter` slide), text plates (style `label_box`).
+- Chat lines, vote cards, the vote result and the meeting banners are READY-MADE pieces: `"piece": "chat_line" | "vote_card" | "vote_grid" | "banner_line"` with the recording, the second and the words; code finds and draws them (PATTERNS.md, "Ready-made pieces"). Never cut them from a crop by hand.
 - `PATTERNS.md` beside this file: the owner's look, as calls you can copy (a shot, chat lines, a card, a sticker with its number, a made-up scene, a reaction, the music, the ending; transitions, speed ramps, typed and counting text, glitch, looks, motion blur, a card flip).
 
 Read only the parts you need of a long file (Grep for the function, then those lines).
