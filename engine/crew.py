@@ -739,9 +739,30 @@ def who_made(rec, work):
     except Exception: return None, f"The crew's note in the work folder ({MARK}) cannot be read. Give it a new, empty folder."
     if os.path.isfile(rec) and any(m.get(k) != v for k, v in known(rec).items()): return None, f"This work folder holds the analysis of another recording ({os.path.basename(str(m.get('recording')))}). Give this one a new, empty folder."
     return m, None
+IN_MEETING = re.compile(r"Who Is The|Voting Results|was (?:not )?An Imp|Imp\w+ remain|No one was ejected|verdict is in|has spoken|\b\d{1,3}/100\b|\bSend\b|SKIP VOTE", re.I)
+SURE_MEETING = re.compile(r"Who Is The|Voting Results|was (?:not )?An Imp|Imp\w+ remain|No one was ejected|verdict is in", re.I)
+def screen_meetings(tsv, n):
+    """the meetings as the screens show them (screens.tsv: one line per second, the text read on the whole frame) -> [{a, b, votes}], or [] when the screens were not read.
+    A meeting: seconds whose screen is the meeting's (its title, the open chat, the results, the ejection text), at most 14 s apart, with at least one sure screen.
+    It starts at the banner (the unreadable seconds just before) and ends a few seconds after its last screen."""
+    try: T = {int(f.split(".")[0]) - 1: t for f, _, t in (l.rstrip("\n").partition("\t") for l in open(tsv, encoding="utf-8-sig")) if f.split(".")[0].isdigit()}
+    except OSError: return []
+    play = min((s for s, t in T.items() if "TASKS" in t.upper()), default=None)          # the task bar: the game has begun (the lobby's chat is not a meeting)
+    if play is None: return []
+    hits = sorted(s for s, t in T.items() if s > play and IN_MEETING.search(t)); groups = []
+    for s in hits:
+        if groups and s - groups[-1][-1] <= 20: groups[-1].append(s)
+        else: groups.append([s])
+    out = []
+    for g in groups:
+        if not any(SURE_MEETING.search(T[s]) for s in g): continue            # only a chat box: a ghost reading the chat during play
+        blank = [s for s in range(max(play, g[0] - 8), g[0]) if not T.get(s, "").strip()]
+        out.append({"a": max(0, min(blank) if blank else g[0] - 5), "b": min(n, g[-1] + 3), "votes": next((s for s in g if re.search(r"Voting Results", T[s], re.I)), None)})
+    return out
+
 class Game:
     """the recording's frames, sounds, room names and meetings, all in the work folder the flow was given; the owner's tools are run where they are. In that folder only what the crew made itself is ever deleted or written over: its list is kept in MARK"""
-    PRODUCTS = {"frames": ["frames"], "rooms": ["room_strips", "room_strips.tsv", "rooms.tsv"], "timer": ["timer_strips", "timer.tsv"], "sounds": ["watch"]}
+    PRODUCTS = {"frames": ["frames"], "rooms": ["room_strips", "room_strips.tsv", "rooms.tsv"], "timer": ["timer_strips", "timer.tsv"], "screens": ["screens.tsv"], "sounds": ["watch"]}
     def __init__(self, run): self.r = run; g = run.given; self.rec = os.path.abspath(str(g.get("recording") or "")); self.raw = str(g.get("work") or ""); self.work = os.path.abspath(self.raw) if self.raw else ""; self.mark = None
     def call(self, what, cmd, limit, raw=False):
         """a tool the crew can stop: killed at Stop, or when it takes longer than limit seconds"""
@@ -808,10 +829,21 @@ class Game:
                 if k % 50 == 0 and self.r.state != "run": raise RuntimeError("stopped")
                 im = Image.open(f); W, H = im.size; im.crop((round(W * .646), round(H * .837), round(W * .9375), round(H * .911))).resize((560, 80)).save(os.path.join(d, os.path.basename(f)[:-4] + ".png"))
             self.tool("reading the meeting timer", "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", os.path.join(tools, "ocr_folder.ps1"), d, timer)
+        def screens():
+            """every second's whole screen read by the Windows text reader: a meeting is found by its own screens, also in a lobby that shows no countdown and when the game's sounds are not heard"""
+            import tempfile
+            d = tempfile.mkdtemp(prefix="crew_screens_")
+            try:
+                for k, f in enumerate(sorted(glob.glob(os.path.join(work, "frames", "*.jpg")))):
+                    if k % 50 == 0 and self.r.state != "run": raise RuntimeError("stopped")
+                    Image.open(f).convert("L").save(os.path.join(d, os.path.basename(f)[:-4] + ".png"))
+                self.tool("reading the screens", "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", os.path.join(tools, "ocr_folder.ps1"), d, os.path.join(work, "screens.tsv"))
+            finally: shutil.rmtree(d, ignore_errors=True)
         timer = os.path.join(work, "timer.tsv")
         make("frames", "Takes one frame a second", lambda: (os.makedirs(os.path.join(work, "frames"), exist_ok=True), self.tool("taking the frames", "ffmpeg", "-v", "error", "-y", "-i", rec, "-vf", "fps=1,scale=960:-2", "-q:v", "3", os.path.join(work, "frames", "%04d.jpg"))))
         make("rooms", "Reads the room names", lambda: self.tool("reading the room names", py, "-I", os.path.join(tools, "room_labels.py"), rec, work))
         make("timer", "Reads the meeting timer", timer_strips)          # the meeting's own timer: "Voting Begins In", "Voting Ends In", "Proceeding In"
+        make("screens", "Reads the meeting screens", screens)
         make("sounds", "Listens for the game's sounds (about two minutes)", lambda: self.tool("finding the game's sounds", py, "-I", os.path.join(tools, "watch_game.py"), rec, os.path.join(work, "watch"), GAME))
         say("Finds the meetings and cuts the game into parts")
         sounds = [(e["t"], e["event"]) for e in json.load(open(os.path.join(work, "watch", "events.json"), encoding="utf-8"))["events"]]
@@ -829,8 +861,15 @@ class Game:
             (t0, k0, _), (t1, k1, v1) = m["first"], m["last"]; a = t0 - {"Begins": 7, "Ends": 25, "Proceeding": 50}[k0]
             s = [x for x, e in sounds if e in ("body reported", "emergency meeting") and a - 8 <= x <= a + 3]; a = int(s[0]) if s else a
             meets.append({"a": max(0, a), "b": min(n, t1 + v1 + {"Begins": 35, "Ends": 5, "Proceeding": 0}[k1] + 9), "votes": next((t for t, k, _ in m["all"] if k == "Proceeding"), None)})
-        for x, e in sounds:                                                 # a meeting whose timer stayed hidden (the chat over it)
-            if e in ("body reported", "emergency meeting") and x > 20 and not any(m["a"] - 8 <= x <= m["b"] for m in meets): meets.append({"a": int(x), "b": min(n, int(x) + 70), "votes": None})
+        seen = screen_meetings(os.path.join(work, "screens.tsv"), n)
+        if seen:                                                            # the meeting screens themselves are the truth; the timer and the sounds only sharpen them
+            for m in seen:
+                s = [x for x, e in sounds if e in ("body reported", "emergency meeting") and m["a"] - 6 <= x <= m["a"] + 4]; m["a"] = int(s[0]) if s else m["a"]
+                m["votes"] = m["votes"] if m["votes"] is not None else next((t["votes"] for t in meets if t["votes"] is not None and m["a"] <= t["votes"] <= m["b"]), None)
+            meets = seen
+        else:
+            for x, e in sounds:                                             # a meeting whose timer stayed hidden (the chat over it)
+                if e in ("body reported", "emergency meeting") and x > 20 and not any(m["a"] - 8 <= x <= m["b"] for m in meets): meets.append({"a": int(x), "b": min(n, int(x) + 70), "votes": None})
         meets.sort(key=lambda m: m["a"])
         for k in range(len(meets) - 1, 0, -1):
             if meets[k]["a"] <= meets[k - 1]["b"]: meets[k - 1]["b"] = max(meets[k - 1]["b"], meets[k]["b"]); del meets[k]
@@ -950,6 +989,8 @@ class Game:
         self.forget([x for x in self.mark["made"] if x.startswith(("parts/", "places/"))])      # the notes an earlier run wrote here, by the crew's own list
         for d in ("parts", "places"): os.makedirs(self.mine(d), exist_ok=True)
         self.left = 0; lines = {p["n"]: [l for l in self.said("watched", p["n"]).split("\n") if l] for p in P}; fixed = self.correct(lines)
+        for k in lines:                                                     # a BODY line that names no body ("BODY Salami walks back into Weapons") would kill the player in the state file: it stays as a plain line
+            lines[k] = [re.sub(r"^(\s*\d+:\d\d:\d\d)\s+BODY\b", r"\1", l) if re.match(r"\s*\d+:\d\d:\d\d\s+BODY\b", l) and not re.search(r"\bbody\b|\bbodies\b|alarm|acid|corpse|dead", l, re.I) else l for l in lines[k]]
         for p in P:
             open(self.mine(f"parts/part_{p['n']}.md"), "w", encoding="utf-8").write("\n".join(lines[p["n"]]) + "\n")
             here = [l for l in self.said("placed", p["n"]).split("\n") if re.match(r"\s*\d+:\d\d:\d\d", l)] + [f"{hms(m['a'])}-{hms(m['b'] - 1)} | meeting | - | -" for m in g["meetings"] if p["a"] <= m["a"] < p["b"]]
