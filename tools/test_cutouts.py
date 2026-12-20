@@ -229,7 +229,7 @@ def pairs(ids, name="before-after", per=2):
     try: font = ImageFont.truetype("arialbd.ttf", 34)
     except OSError: font = ImageFont.load_default()
     R = {}
-    for way in ("old", "new", "old_flow", "new_flow"):
+    for way in ("old", "new", "old_flow", "new_flow", "new_grid"):
         f = os.path.join(OUT, way, "results.json")
         if os.path.exists(f): R.update({(way.split("_")[0], r["id"]): (r, os.path.join(OUT, way, r["id"] + ".jpg")) for r in json.load(open(f, encoding="utf-8"))})
     out = []
