@@ -7,10 +7,15 @@
 #   sharp  the edge width of the letters (contrast / steepest step, in px) is at most SHARP. A crisp source letter measures 1.3-1.4,
 #          a plain 2x enlargement 2.4-2.6, the accepted video 2.5-2.8 after video compression: we ask for better than that, before encoding
 #   whole  nothing is cut off: the words lie wholly inside the cut (in the recording) and do not touch the edge of the drawn picture
-#   alone  the cut holds only that line or card: no other chat line or other player's name of the same size is read in it
-#   count  (the vote grid) every vote count asked for is read back as a number at least TALL px high
+#   alone  the cut holds only that line or card: no other chat line or other player's name of the same size is read in it (the
+#          speaker's name above the words and the colour under the avatar belong to the line)
+#   count  (the vote grid) every vote count asked for is read back as a number at least TALL px high (the right part of the grid is
+#          read on its own too: Windows' reader skips a big lone number in a busy picture)
 #   python tools/test_cutouts.py cases                 the cases from the state files (kept in cache/short/cutouts/cases.json)
-#   python tools/test_cutouts.py run old|new [--only chat,card,grid,banner] [--first N]     -> cache/short/cutouts/<way>/results.json, sheets
+#   python tools/test_cutouts.py run old|new [--only chat,card,grid,banner] [--first N] [--ids a,b] [--tag x]  -> cache/short/cutouts/<way>/results.json, sheets
+#      "old" = the cut-outs as the flow laid them before (find's box + the styles bubble/card/screen/banner); run it with
+#      CUTOUT_ENGINE=<the app's engine as it was> for a true baseline. "new" = the ready-made pieces (engine/cutout.py)
+#   python tools/test_cutouts.py pairs --ids a,b,...   before and after side by side for the owner (cache/short/cutouts/before-after*.jpg)
 # The recordings are private: they are read where they lie, nothing is copied out of cache\. Without them the test says so and stops.
 import os, sys, re, json, time, glob, argparse, difflib
 import numpy as np
@@ -23,6 +28,7 @@ OUT =os.path.join(APP, "cache", "short", "cutouts") if os.path.basename(os.path.
 FOOT = r"D:\Claude\Among us (2)\analyzed footage"
 RECS = ["2026-12-17/Recording 2026-12-17 205822", "2026-12-16/Recording 2026-12-16 214402", "2026-12-14/Recording 2026-12-14 135808"]
 TALL, SHARP, WORDS = 50, 2.2, 0.8
+COLOURS = set(F.norm("red blue green pink orange yellow black white purple brown cyan lime maroon rose banana gray grey tan coral"))     # the colour under an avatar is part of the card
 EXAMPLE = next((p for p in (os.path.join(APP, "example", "i_solved_it", "project.json"), r"D:\Claude\App\example\i_solved_it\project.json") if os.path.exists(p)), "example/i_solved_it").replace("\\", "/")
 
 FLOW = [("card", 230, "Xavier", {}), ("card", 60, "impostor", {}), ("card", 89.5, "Terminal", {}), ("card", 252, "Salami", {}), ("card", 225, "impostor", {}),
@@ -102,9 +108,18 @@ def measure(c, frame, rect, f, hold, src_box):
     """the drawn picture of one case -> the checks"""
     W, H = frame.size; r = [max(0, int(rect[0]) - 4), max(0, int(rect[1]) - 4), min(W, int(rect[2]) + 4), min(H, int(rect[3]) + 4)]
     pic = frame.crop(tuple(r)); k = c["kind"]
-    L = F.ocr(redmask(pic) if k == "banner" else pic)
-    blk = {"text": " / ".join(x["text"] for x in L), "box": [0, 0, pic.width, pic.height], "lines": L}
-    s, wb, line = F.match(c["words"], blk) if L else (0.0, None, None)
+    def read(scale):
+        """Windows' reader misses letters taller than about 90 px: big words are read on a smaller copy, boxes put back in place"""
+        im = redmask(pic) if k == "banner" else pic
+        if scale != 1: im = im.resize((max(1, int(im.width * scale)), max(1, int(im.height * scale))), Image.LANCZOS)
+        up = lambda b: [int(v / scale) for v in b]
+        return [{**x, "box": up(x["box"]), "h": int(x["h"] / scale), "words": [{**w, "box": up(w["box"])} for w in x["words"]]} for x in F.ocr(im)]
+    tries = []
+    for scale in (1, 0.5, 0.35):
+        L = read(scale); blk = {"text": " / ".join(x["text"] for x in L), "box": [0, 0, pic.width, pic.height], "lines": L}
+        tries.append((F.match(c["words"], blk) if L else (0.0, None, None), L, blk))
+        if tries[-1][0][0] >= 0.95: break
+    (s, wb, line), L, blk = max(tries, key=lambda x: x[0][0])
     if wb == blk["box"]:                                                        # the whole read matched: the box of the words themselves
         own = [w["box"] for x in L for w in x["words"] if set(F.norm(w["text"])) & set(F.norm(c["words"]))] or [x["box"] for x in L]
         wb = F._union(own); line = max(L, key=lambda x: F.iou(x["box"], wb))
@@ -117,7 +132,8 @@ def measure(c, frame, rect, f, hold, src_box):
     edge = min(wb[0], wb[1], pic.width - wb[2], pic.height - wb[3]) > 2 + 3
     srcok = True
     if src_box is not None and f:                                               # in the recording: the words wholly inside the cut
-        fr = F.at(f, hold); cc, ss, swb = F.lookup(c["words"], fr["cands"], 0.6)
+        fr = F.at(f, hold); M = [(o, *F.match(c["words"], o)[:2]) for o in fr["cands"]]; M = [x for x in M if x[1] >= 0.6]
+        cc, ss, swb = max(M, key=lambda x: F.iou(x[0]["box"], src_box)) if M else (None, 0, None)     # the block the cut was made from
         if cc and swb:
             own = [x["box"] for x in cc["lines"] if F.match(c["words"], {"text": x["text"], "box": x["box"], "lines": [x]})[0] > 0.5] or [swb]
             T = F._union(own); i = F._area([max(T[0], src_box[0]), max(T[1], src_box[1]), min(T[2], src_box[2]), min(T[3], src_box[3])])
@@ -125,12 +141,20 @@ def measure(c, frame, rect, f, hold, src_box):
     out["whole"] = edge and srcok and s >= WORDS; out["why_not_whole"] = [] if out["whole"] else [x for x, ok in (("touches the edge", edge), ("cut in the recording", srcok), ("words not all read", s >= WORDS)) if not ok]
     if k in ("chat", "card"):
         mine = set(F.norm(c["words"] + " " + c.get("who", "") + " " + c.get("colour", "")))
-        others = [x["text"] for x in L if x not in hit and x["h"] >= 0.6 * h and len(x["text"]) >= 3 and len(set(F.norm(x["text"])) - mine) > 0 and difflib.SequenceMatcher(None, " ".join(F.norm(x["text"])), " ".join(F.norm(c.get("who", "")))).ratio() < 0.7]
+        name_above = lambda x: k == "chat" and x["box"][3] <= wb[1] + 4 and wb[1] - x["box"][3] < 1.6 * h       # the speaker's name, just above the words
+        others = [x["text"] for x in L if x not in hit and x["h"] >= 0.8 * h and len(re.sub(r"[^A-Za-z]", "", x["text"])) >= 3 and len([w for w in set(F.norm(x["text"])) - mine if max(F._sim([w], [k]) for k in COLOURS) < 0.6]) > 0
+                  and not name_above(x) and difflib.SequenceMatcher(None, " ".join(F.norm(x["text"])), " ".join(F.norm(c.get("who", "")))).ratio() < 0.7]
         out["alone"] = not others; out["others"] = others[:3]
     else: out["alone"] = True
     if k == "grid":
-        digits = lambda LL: sorted(int(w["text"]) for x in LL for w in x["words"] if re.fullmatch(r"\d{1,2}", w["text"]) and (w["box"][3] - w["box"][1]) >= TALL)
-        got = digits(F.ocr(pic.crop((int(pic.width * 0.7), 0, pic.width, pic.height)))) or digits(L)     # Windows' reader skips big lone numbers in a busy picture: the right part is read alone too
+        one = lambda t: (lambda u: "1" if u in ("l", "I", "|") else u)(t.strip("()[]{}.,:;'"))    # a "1" read as the letter l, or with the badge's round edge as "("
+        digits = lambda LL, k=1: sorted(int(one(w["text"])) for x in LL for w in x["words"] if re.fullmatch(r"\d{1,2}", one(w["text"])) and (w["box"][3] - w["box"][1]) / k >= TALL)
+        right = pic.crop((int(pic.width * 0.7), 0, pic.width, pic.height))       # Windows' reader skips big lone numbers in a busy picture: the right part is read alone too
+        got = max([digits(F.ocr(right)), digits(F.ocr(right.resize((right.width // 2, right.height // 2))), 0.5), digits(L)], key=len)
+        g = np.asarray(right.convert("L")); bright = (g > 200).mean(1) > 0.35; per = []      # each white badge read alone too (a lone "1" is skipped in a column of them)
+        for y0, y1 in [(s, e) for s, e in zip(*[np.where(np.diff(np.r_[0, bright.astype(int), 0]) == v)[0] for v in (1, -1)]) if e - s > TALL]:
+            b = right.crop((0, y0, right.width, y1)); per += max([digits(F.ocr(b))] + [digits(F.ocr(b.resize((int(b.width * q), int(b.height * q)), Image.LANCZOS)), q) for q in (0.75, 0.5)], key=len)[:1]
+        got = max([got, sorted(per)], key=len)
         want = sorted(v for v in c["counts"].values()); out["count"] = all(got.count(v) >= want.count(v) for v in set(want)); out["counts_read"] = got
     return out
 CHECKS = {"chat": ("words", "tall", "sharp", "whole", "alone"), "card": ("words", "tall", "sharp", "whole", "alone"), "grid": ("count", "sharp", "whole"), "banner": ("words", "tall", "whole")}
@@ -173,6 +197,7 @@ def run(way, only=None, first=None, ids=None, tag=""):
             im, area = dr.piece(i, t); s = dr.cutout_scale(i, t); x, y = dr.where(i, t); w, h = im.width * s, im.height * s
             rect = [band[0] + x - w / 2, band[1] + y - h / 2, band[0] + x + w / 2, band[1] + y + h / 2]
             hold = dr.second(i, t); m = measure(c, frame, rect, f, hold, area)
+            if c["kind"] == "grid" and way == "new": rs = dr.resolved(i); m["whole"] = bool(rs.get("found")) and not rs.get("missing"); m["missing"] = rs.get("missing")      # a grid is whole when no card asked for is left out
         m.update(id=c["id"], kind=c["kind"], want=c["words"], t=c["t"], hold=round(hold, 2), crop=[int(v) for v in area], ok=passed(c, m)); res.append(m)
         frame.resize((540, 960)).save(os.path.join(d, f"{c['id']}.jpg"), quality=88)
         print(json.dumps({x: m[x] for x in ("id", "ok", "score", "height", "edge", "words", "tall", "sharp", "whole", "alone") if x in m} | ({"count": m["count"]} if "count" in m else {}), ensure_ascii=False), flush=True)

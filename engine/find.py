@@ -136,7 +136,7 @@ def lookup(words, cands, at_least=0.72):
 def chatlike(c):
     """a chat message's strip: a long, low, light panel (not a vote card, a button or a whole window)"""
     P = c["box"]; w, h = P[2] - P[0], P[3] - P[1]
-    return c.get("kind") == "panel" and 40 <= h <= 220 and w >= 3 * h and len(c.get("lines") or []) <= 4
+    return c.get("kind") == "panel" and 40 <= h <= 220 and (w >= 5 * h or (w >= 800 and w >= 3 * h)) and len(c.get("lines") or []) <= 4      # a vote card is about 4.5 times as wide as tall (500 px), a chat row 6-9 times (900+ px)
 def chat_card(c, size, cands=()):
     """the box of one chat message: from just before the speaker's avatar to just after the last letter (or the other way round
     for one's own message), the strip's height with the avatar's hat above it; the empty rest of the strip is left out"""

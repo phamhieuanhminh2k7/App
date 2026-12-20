@@ -27,44 +27,47 @@ def _cache(f, *p):
     os.makedirs(F.CACHE, exist_ok=True); return os.path.join(F.CACHE, "piece_" + F._key(f, *p) + ".json")
 def resolve(f, piece, t, words="", who="", colour="", counts=None):
     """where the piece is: {"found", "hold", "crop", ...}; kept in cache/find/"""
-    c = _cache(f, piece, round(float(t), 2), str(words), str(who), str(colour), json.dumps(counts or {}, sort_keys=True), 6)
+    c = _cache(f, piece, round(float(t), 2), str(words), str(who), str(colour), json.dumps(counts or {}, sort_keys=True), 10)
     if os.path.exists(c):
         try: return json.load(open(c, encoding="utf-8"))
         except ValueError: pass
     r = {"chat_line": chat, "vote_card": card, "vote_grid": grid, "banner_line": banner}[piece](f, float(t), words=words, who=who, colour=colour, counts=counts or {})
     import safe; safe.write_json(c, r, indent=None); return r
 
-def _score(words, who, colour, c):
-    s, wb, L = F.match(words, c)
-    if s and (who or colour):                                                 # the speaker's name or colour in the same block settles a tie
-        bonus = max([F._sim(F.norm(x), F.norm(c["text"].replace(" / ", " "))[:len(F.norm(x)) + 3]) for x in (who, colour) if x] + [0])
-        bonus = max(bonus, max((F._sim(F.norm(x), F.norm(L2["text"])) for x in (who, colour) if x for L2 in c["lines"]), default=0))
-        s += 0.1 * bonus
-    return s, wb, L
-def _best(words, who, colour, cands, at_least=0.72):
-    best = (None, 0.0, None, None); typing = [c["box"] for c in cands if "send" in F.norm(c["text"])]     # the box one types in: not a sent message
+def _has(c, x):
+    """this block carries the name or colour x (the speaker's name above the words, the colour under the avatar)"""
+    return bool(x) and any(F._sim(F.norm(x), F.norm(w["text"])) >= 0.75 for L in c["lines"] for w in [L] + L["words"])
+def _best(words, who, colour, cands, at_least=0.78, need_who=False):
+    """the block that holds these words: ranked by how well the words match, the speaker's name or colour breaking ties. The words
+    themselves must match well (the name never lifts a poor match over the bar). need_who: only blocks of that speaker"""
+    best = (None, 0.0, None, None, 0.0); typing = [c["box"] for c in cands if "send" in F.norm(c["text"])]     # the box one types in: not a sent message
     for c in cands:
         if any(F._inside(c["box"], b, 4) for b in typing): continue
-        s, wb, L = _score(words, who, colour, c)
-        if s > best[1]: best = (c, s, wb, L)
-    return best if best[1] >= at_least else (None, best[1], None, None)
-def _steady(f, t, words, who, colour, tries=(0, 0.3, 0.6, 0.9)):
+        s, wb, L = F.match(words, c)
+        if s < at_least: continue
+        mine = _has(c, who) if who else _has(c, colour)      # a colour word can also be in a message ("lime viper"): the name first
+        if need_who and not mine: continue
+        if s + 0.1 * mine > best[4]: best = (c, s, wb, L, s + 0.1 * mine)
+    return best[:4]
+def _steady(f, t, words, who, colour, need_who=False, tries=(0, 0.3, 0.6, 0.9)):
     """the first of these seconds where the words are on screen and stand still (not sliding in or scrolling)"""
     for k in tries:
-        tt = round(t + k, 2); d = F.at(f, tt); c, s, wb, L = _best(words, who, colour, d["cands"])
+        tt = round(t + k, 2); d = F.at(f, tt); c, s, wb, L = _best(words, who, colour, d["cands"], need_who=need_who)
         if not c: return None
-        near = [_best(words, who, colour, F.at(f, round(tt + e, 2))["cands"]) for e in (-0.12, 0.12)]
+        near = [_best(words, who, colour, F.at(f, round(tt + e, 2))["cands"], need_who=need_who) for e in (-0.12, 0.12)]
         if all(x[0] and F.iou(x[0]["box"], c["box"]) > 0.9 for x in near): return tt, d, c, wb, L
     return tt, d, c, wb, L
 def _search(f, t, words, who, colour, before=3, after=4):
-    """at t; else the nearest second in t-before .. t+after where it reads"""
-    r = _steady(f, t, words, who, colour)
-    if r: return r
-    S = F.stretch(f, max(0.0, t - before), t + after, 0.5)                    # the nearest second where it reads (a message still being typed does not count)
-    for fr in sorted(S, key=lambda x: abs(x["t"] - t) + (0.25 if x["t"] < t else 0)):
-        if _best(words, who, colour, fr["cands"])[0]:
-            r = _steady(f, fr["t"], words, who, colour)
-            if r: return r
+    """at t; else the nearest second in t-before .. t+after where it reads. With who or colour given: first only that speaker's lines"""
+    S = None
+    for need in ([True, False] if (who or colour) else [False]):
+        r = _steady(f, t, words, who, colour, need)
+        if r: return r
+        S = S or F.stretch(f, max(0.0, t - before), t + after, 0.5)           # the nearest second where it reads (a message still being typed does not count)
+        for fr in sorted(S, key=lambda x: abs(x["t"] - t) + (0.25 if x["t"] < t else 0)):
+            if _best(words, who, colour, fr["cands"], need_who=need)[0]:
+                r = _steady(f, fr["t"], words, who, colour, need)
+                if r: return r
     return None
 
 def chat_box(c, wb, size, cands=()):
@@ -85,17 +88,43 @@ def chat(f, t, words="", who="", colour="", **_):
     return {"found": True, "hold": tt, "crop": box, "text": c["text"], "lines": lines, "message": msg["box"] if msg else wb, "message_words": [w["box"] for w in msg["words"]] if msg else [],
             "bg": None, "kind": c["kind"]}
 
-def cells(size):
+TABLET = (75, 78, 85)                                                        # the grey of the meeting tablet between the cards
+def _runs(on, lo, hi):
+    """the stretches where on is False, from lo to hi in length -> [(start, end)]"""
+    out, s = [], None
+    for k, v in enumerate(list(on) + [True]):
+        if not v and s is None: s = k
+        elif v and s is not None:
+            if lo <= k - s <= hi: out.append((s, k))
+            s = None
+    return out
+def cells(f, t, size): return measured(f, t) or usual(size)
+def measured(f, t):
+    """the vote cards' places on this frame, read from the picture: the tablet's grey lies between them -> [[x0, y0, x1, y1]].
+    The layout differs between recordings (1914 x 1078, 1918 x 1198 ...): measured, not assumed. A card whose art is grey itself
+    is put back from the rows of the other columns. The usual places if none are seen"""
+    try:
+        im = F.frame(f, t); a = np.asarray(im.convert("RGB")).astype(np.int16); H, W = a.shape[:2]
+        m = (np.abs(a - np.array(TABLET)).max(2) < 16)
+        cols = _runs(m[int(0.18 * H):int(0.82 * H)].mean(0) > 0.55, int(0.2 * W), int(0.33 * W))
+        rows = max(([r for r in _runs(m[:, x0 + 12:x1 - 12].mean(1) > 0.55, int(0.07 * H), int(0.15 * H)) if 0.08 * H < r[0] and r[1] < 0.95 * H] for x0, x1 in cols), key=len, default=[])
+        if len(cols) >= 2 and len(rows) >= 2: return [[x0, y0, x1, y1] for x0, x1 in cols for y0, y1 in rows]
+    except Exception: pass
+    return None                                                               # no tablet grey between the cards: the chat lies over them, or no vote screen
+def usual(size):
     W0, H0, x0, dx, y0, dy, w, h = GRID; sx, sy = size[0] / W0, size[1] / H0
-    return {(r, k): [int((x0 + dx * k) * sx), int((y0 + dy * r) * sy), int((x0 + dx * k + w) * sx), int((y0 + dy * r + h) * sy)] for r in range(5) for k in range(3)}
-def _cell_of(box, size):
+    return [[int((x0 + dx * k) * sx), int((y0 + dy * r) * sy), int((x0 + dx * k + w) * sx), int((y0 + dy * r + h) * sy)] for r in range(5) for k in range(3)]
+def _cell_of(box, C):
     cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
-    for rc, b in cells(size).items():
+    for b in C:
         if b[0] - 6 <= cx <= b[2] + 6 and b[1] - 6 <= cy <= b[3] + 6: return b
     return None
-def _name_on(d, name):
-    """the card of the vote screen that carries this name -> its box or None"""
-    best = (0.0, None); chat = [c["box"] for c in d["cands"] if F.chatlike(c) or "send" in F.norm(c["text"])]
+def _chat_over(d):
+    """the chat window's lines and the typing box on this frame (they lie over the cards while the chat is open)"""
+    return [c["box"] for c in d["cands"] if F.chatlike(c) or "send" in F.norm(c["text"])]
+def _name_on(d, name, C):
+    """the card of the vote screen that carries this name, with no chat over it -> its box or None"""
+    best = (0.0, None); chat = _chat_over(d); bar = 0.7 if len(re.sub(r"\W", "", name)) < 6 else 0.6
     for c in d["cands"]:
         if F.chatlike(c) or any(F._inside(c["box"], b, 4) for b in chat): continue      # a chat line or the typing box over the cards: not a card
         for L in c["lines"]:
@@ -103,42 +132,74 @@ def _name_on(d, name):
             for w in [L] + [{"text": x["text"], "box": x["box"]} for x in L["words"]]:
                 s = F._sim(F.norm(name), F.norm(w["text"]))
                 if s > best[0]:
-                    b = _cell_of(w["box"], d["size"])
-                    if b: best = (s, b)
-    return best[1] if best[0] >= 0.7 else None
+                    b = _cell_of(w["box"], C)
+                    if b and not any(F._area([max(b[0], x[0]), max(b[1], x[1]), min(b[2], x[2]), min(b[3], x[3])]) > 0 for x in chat): best = (s, b)
+    return best[1] if best[0] >= bar else None
+NEAR = (0, 0.5, 1.0, -0.5, 1.5, 2.0, -1.0, 3.0, -2.0, 4.0, -3.0, 6.0, -5.0, 8.0, -7.0, 10.0, -9.0, 12.0)     # the cards show only while the chat is closed
+def _card_at(f, tt, words, strict=True):
+    d = F.at(f, tt)
+    if not any(F._sim(F.norm(words), F.norm(w["text"])) >= 0.6 for c in d["cands"] for L in c["lines"] for w in [L] + L["words"]): return None
+    C = measured(f, tt) if strict else cells(f, tt, d["size"])
+    b = _name_on(d, words, C) if C else None
+    return {"found": True, "hold": tt, "crop": [max(0, b[0] - 4), max(0, b[1] - 4), min(d["size"][0], b[2] + 4), min(d["size"][1], b[3] + 4)]} if b else None
 def card(f, t, words="", **_):
-    for k in (0, 0.5, 1.0, -0.5, 1.5, 2.0, -1.0, 3.0, -2.0, 4.0, -3.0):     # the cards show while the chat is closed
-        if t + k < 0: continue
-        d = F.at(f, round(t + k, 2)); b = _name_on(d, words)
-        if b: return {"found": True, "hold": round(t + k, 2), "crop": [max(0, b[0] - 4), max(0, b[1] - 4), min(d["size"][0], b[2] + 4), min(d["size"][1], b[3] + 4)]}
+    """one player's card: the nearest second it shows whole (the tablet's grey seen between the cards, no chat over them); else the
+    vote result of that meeting (all cards show); last, any second its name is read on a card"""
+    for k in NEAR:
+        if t + k >= 0:
+            r = _card_at(f, round(t + k, 2), words)
+            if r: return r
+    for fr in F.stretch(f, t + 13, t + 133, 3.0):                             # the chat stays open: the vote result comes within two minutes
+        if any("voting results" in " ".join(F.norm(c["text"])) or "proceeding" in " ".join(F.norm(c["text"])) for c in fr["cands"]):
+            for tt in (fr["t"] + 0.5, fr["t"], fr["t"] + 1.5):
+                r = _card_at(f, round(tt, 2), words)
+                if r: return r
+    for k in NEAR:
+        if t + k >= 0:
+            r = _card_at(f, round(t + k, 2), words, strict=False)
+            if r: return r
     return {"found": False, "hold": t}
 def grid(f, t, counts=None, **_):
-    counts = {k: int(v) for k, v in (counts or {}).items() if int(v) > 0}
-    for k in (0, 0.5, 1.0, 1.5, -0.5, 2.0):
-        tt = round(t + k, 2); d = F.at(f, tt); rows = []
-        for name, n in sorted(counts.items(), key=lambda x: -x[1]):
-            if name.lower().startswith("skip"):
-                W0, H0, x0, dx, y0, dy, w, h = GRID; sx, sy = d["size"][0] / W0, d["size"][1] / H0
-                rows.append({"name": name, "n": n, "box": [int(x0 * sx), int((y0 + 5 * dy - 14) * sy), int((x0 + w) * sx), int((y0 + 5 * dy + h - 14) * sy)]}); continue
-            b = _name_on(d, name)
-            if b: rows.append({"name": name, "n": n, "box": b})
-        named = [x for x in counts if not x.lower().startswith("skip")]
-        if named and len([r for r in rows if not r["name"].lower().startswith("skip")]) >= max(1, len(named) - 1):
-            return {"found": True, "hold": tt, "rows": rows[:5], "crop": F._union([r["box"] for r in rows[:5]])}
-    return {"found": False, "hold": t}
+    """the cards of the names in counts, read over a few seconds around t (a name the reader misses once is read in another frame;
+    the cards stay in their places), held at the second that shows most of them"""
+    counts = {k: int(v) for k, v in (counts or {}).items() if int(v) > 0}; named = [x for x in counts if not x.lower().startswith("skip")]
+    if not named: return {"found": False, "hold": t}
+    seen, best = {}, None
+    for k in NEAR[:8]:
+        if t + k < 0: continue
+        tt = round(t + k, 2); d = F.at(f, tt); M = measured(f, tt); C = M or usual(d["size"]); got = 0
+        for name in named:
+            b = _name_on(d, name, C)
+            if b:
+                got += 1
+                if M or name not in seen: seen[name] = b if M or name not in seen else seen[name]
+        score = got + (0.5 if M else 0)                                       # a frame with the cards seen whole (chat closed) first
+        if got and (best is None or score > best[1]): best = (tt, score, C, d["size"])
+        if got == len(named) and M: break
+    if not best or len(seen) < max(1, len(named) - 1): return {"found": False, "hold": t}
+    tt, _, C, size = best; rows = []
+    for name, n in sorted(counts.items(), key=lambda x: -x[1]):
+        if name.lower().startswith("skip"):                                     # the skips: below the first column of cards
+            c0 = min(C, key=lambda b: (b[0], -b[3])); last = max((b for b in C if abs(b[0] - c0[0]) < 20), key=lambda b: b[3]); h = last[3] - last[1]
+            rows.append({"name": name, "n": n, "box": [last[0], min(size[1] - h, last[3] + int(0.12 * h)), last[2], min(size[1], last[3] + int(1.12 * h))]})
+        elif name in seen: rows.append({"name": name, "n": n, "box": seen[name]})
+    return {"found": True, "hold": tt, "rows": rows[:5], "crop": F._union([r["box"] for r in rows[:5]]), "missing": [x for x in named if x not in seen]}
 def banner(f, t, words="", **_):
-    """the first steady second of the white banner strip with red words, from t-1 to t+4"""
-    prev = None
-    for k in [x / 4 for x in range(-4, 17)]:
-        tt = round(t + k, 2)
-        if tt < 0: continue
-        im = F.frame(f, tt); W, H = im.size; s = _strip(im)
-        if s and prev and abs(s[0] - prev[1][0]) < 6 and abs(s[1] - prev[1][1]) < 6:
-            hold = prev[0]; sh = s[1] - s[0]; x0, x1 = _red_span(im, s)                # around the words, with the scene below (the body, the button)
-            x0, x1 = max(0, x0 - int(0.6 * sh)), min(W, x1 + int(0.6 * sh)); top = max(0, int(s[0] - 0.35 * sh))
-            return {"found": True, "hold": hold, "crop": [x0, top, x1, min(H, top + int((x1 - x0) * 0.95))]}
-        prev = (tt, s) if s else None
-    return {"found": False, "hold": t}
+    """the banner at the second its red words stand most in the middle, wholly on screen (they glide across the whole time it shows).
+    Looked for from 3 s before to 8 s after t (the state file's second is the button or the report)"""
+    best = None
+    for tt, im in F.frames(f, max(0.0, t - 3), t + 8, 0.25):
+        W, H = im.size; s = _strip(im)
+        if not s: continue
+        sp = _red_span(im, s); wide = sp[1] - sp[0]
+        if not (0.3 * W <= wide <= 0.8 * W and sp[0] > 0.03 * W and sp[1] < 0.97 * W): continue
+        off = abs((sp[0] + sp[1]) / 2 - W / 2)
+        if best is None or off < best[0]: best = (off, tt, s, sp, W, H)
+        elif best and tt - best[1] > 1.5: break
+    if not best: return {"found": False, "hold": t}
+    _, tt, s, (x0, x1), W, H = best; sh = s[1] - s[0]                           # around the words, with the scene below (the body, the button)
+    x0, x1 = max(0, x0 - int(0.45 * sh)), min(W, x1 + int(0.45 * sh)); top = max(0, int(s[0] - 0.3 * sh))
+    return {"found": True, "hold": round(tt, 2), "crop": [x0, top, x1, min(H, top + int((x1 - x0) * 0.95))]}
 def _red_span(im, s):
     """the left and right end of the banner's red words"""
     a = np.asarray(im.convert("RGB").crop((0, s[0], im.width, s[1]))).astype(int); a = a[(a.min(2) > 225).mean(1) > 0.4]           # only the rows of the white strip
