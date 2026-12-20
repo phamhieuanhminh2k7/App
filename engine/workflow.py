@@ -59,6 +59,7 @@ class SkillRun(Run):
         if not d["trusted"]: raise ValueError(f"the file of '{name}' was changed outside the app: it does not run until it is opened again with the app")
         self.skill, self.branch, self.only, self.chat_of = d["name"], branch or skills.MAIN, only, chat       # chat(): the workflow's chat, where the stops are asked
         self.defs = {a["id"]: a for a in skills.agents(d, self.branch)}; order = skills.order(d)
+        self.record_head = f"Skill {d['name']}, branch {self.branch}."
         if only and only not in self.defs: raise ValueError(f"there is no agent '{only}' in this skill")
         steps, prev = [], None
         for aid in ([only] if only else order):

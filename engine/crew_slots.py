@@ -478,7 +478,7 @@ def attach_record(Run):
             if j["step"] == "allocate" and said.startswith("{"): said = f"{len(self.data.get('slots', []))} slots" + (f", {len([p for p in self.data.get('paused', []) if p[0] is not None])} pauses in the voice" if self.data.get('paused') else "")
             rows.append(f"| {who} | {j.get('model') or ('code + ' + str(self.given.get('stickers', 'sonnet')) + ' (stickers)' if j['step'] == 'place' else 'code')} | {cr(j.get('worth', 0))} | {secs(j)} | {what} | {said} |")
         total = sum(j.get("worth", 0) for j in self.jobs); took = round(time.time() - self.started)
-        out = [f"# The record of a run: {self.title} ({self.id})", "", f"Flow make_short. {len(self.data.get('slots', []))} slots, {self.plan()['total']:.1f} s of video. All in: {cr(total)} credits (1000 credits = $1), {took // 60} min {took % 60} s.", "",
+        out = [f"# The record of a run: {self.title} ({self.id})", "", f"{getattr(self, 'record_head', 'Flow make_short.')} {len(self.data.get('slots', []))} slots, {self.plan()['total']:.1f} s of video. All in: {cr(total)} credits (1000 credits = $1), {took // 60} min {took % 60} s.", "",
                "| Step | Model | Credits | Seconds | What it changed (items) | What it said |", "|---|---|---|---|---|---|"] + rows
         P = [p for p in self.data.get("paused", []) if p[0] is not None]
         if P: out += ["", "Pauses the allocator put into the voice: " + ", ".join(f"{n} s before the word at {q} s" for q, n in P) + "."]
