@@ -11,7 +11,7 @@ from check import Refused, Project
 from changes import Changes, History, line, close, anchor_item, edge_of, split, join
 from draw import cannot
 
-CAN = ("new", "take_over", "bring_in", "style", "mark", "end", "add", "show", "remove", "cut", "trim", "pause", "move", "set", "replace", "find")
+CAN = ("new", "take_over", "bring_in", "style", "mark", "end", "add", "show", "remove", "cut", "trim", "pause", "move", "set", "replace", "find", "animate")
 
 def write_project(path, p):
     """one line for each thing, so a person can read it too"""
@@ -138,6 +138,9 @@ class Edit(Changes):
         elif to in ids and ids[to]["kind"] in ("clip", "scene"): ids[to].setdefault("parts", []).append(it)
         else: raise Refused(f"there is no track or shot '{to}'" + close(to, [t["id"] for t in self.p["tracks"]] + list(ids)))
         self.did.append(id)
+    def animate(self, piece, id=None, start=None, end=None, length=None, **slots):
+        """a piece of the animation kit (engine/animkit.py), drawn with the game's own art on the real map: walk, room, kill, report, shapeshift, vent, ejected, map, go_back"""
+        import animkit; animkit.animate(self, piece, id, start, end, length, **slots)
     def show(self, what=None, when=None):
         """what is in the video: everything in short, one item, or what is seen and heard at a second (or between two)"""
         self.need(); pr = self.project(); say = self.seen.append

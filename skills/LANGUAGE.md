@@ -47,3 +47,7 @@ Bounds (a skill file is data from anywhere): an expression has at most 2000 lett
 are bounded (values at most 100 000 long); one video's expansion at most 200 000 steps and 5000 calls. Every expanded call passes the gate:
 only `bring_in style mark end add show remove cut trim pause move set replace find` (never `new`, `take_over`, `undo`, `redo`); `bring_in`
 only of a file given for this video (its inputs and the material given); no other value may name a file or folder (`C:/...`, `\\server`, `..`).
+
+A skill's `workflow` (README "A workflow of agents") holds NO calls and no expressions: agents, steps, stops and services are data that the
+crew engine runs; the edit calls its agents make go through the app's own `edit` tool and its checks, as every crew agent's do. Its values may
+not name a file or folder outside the app (the same rule as above); a step's `file` is a path inside the video's own folder.

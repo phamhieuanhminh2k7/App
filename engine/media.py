@@ -73,7 +73,8 @@ class Media:
             self._open[rn] = (fr, off)
         return self._open[rn]
     def animation_frame(self, rn, sec):
-        n = len(self.opened(rn)[0]); return min(n - 1, max(0, int(sec / self.m[rn]["length"] * n)))
+        n = len(self.opened(rn)[0]); k = int(sec / self.m[rn]["length"] * n)
+        return k % n if self.p["resources"][rn].get("loop") else min(n - 1, max(0, k))       # a loop (a walk cycle) starts again
     def picture(self, rn, color=None, left=False, k=0):
         """-> RGBA picture, the point that stands on x y, the height that 'height' means (all in its own pixels)"""
         key = (rn, color, left, k)

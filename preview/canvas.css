@@ -67,3 +67,13 @@ button.off { opacity: .5; }
 .skc-head button.off, button.off { opacity: .45; background: var(--card); border-color: var(--line2); color: var(--soft); cursor: not-allowed; }
 .skc-side { position: fixed; top: 0; bottom: auto; height: calc(100vh / var(--z)); z-index: 12; }
 .skc-box:has(.skc-uses) .skc-line { -webkit-line-clamp: 1; }
+
+/* the boxes of a skill's own workflow: the model it runs with (a draft is dashed), a stop for the owner, the newest try-out */
+.skc-model { flex: none; font-size: 10.5px; font-weight: 600; padding: 0 6px; border-radius: 5px; border: 1px solid var(--line2); color: var(--soft); }
+.skc-model.draft { border-style: dashed; color: var(--warn); } .skc-model.you { color: var(--clay); border-color: color-mix(in srgb, var(--clay) 50%, var(--line2)); }
+.skc-box.k-stop { border-radius: 26px; border-style: dashed; }
+.skc-box.st-waiting { --st: var(--clay); background: color-mix(in srgb, var(--clay) 12%, var(--card)); border-style: solid; box-shadow: 0 0 0 1px var(--clay); }
+.skc-legend .st-waiting { --st: var(--clay); }
+.skc-try { font-size: 11.5px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.skc-side pre.skc-instr { white-space: pre-wrap; font-size: 12px; line-height: 1.45; max-height: 340px; overflow-y: auto; background: var(--back); border-radius: 8px; padding: 8px 10px; }
+.skc-side .skc-runs { font-size: 12.5px; color: var(--soft); display: flex; flex-direction: column; gap: 2px; }

@@ -194,10 +194,18 @@ class Drawer:
         hh = min(h, w * zone[1] / zone[0]) / zoom; ww = hh * zone[0] / zone[1]; hh, ww = min(hh, h), min(ww, w)
         return min(max(cx - ww / 2, 0), w - ww), min(max(cy - hh / 2, 0), h - hh), ww, hh
     def window(self, i, t, zone):
+        if self.it[i]["kind"] == "scene": return self.picture_window(i, t, zone)
         it = self.it[i]; m = self.proj.m[it["resource"]]; keys = it.get("view") or [[0, m["width"] / 2, m["height"] / 2, 1.0]]; u = self.cam(i, t)
         c = keys[-1][1:] if u >= keys[-1][0] else keys[0][1:]
         for p, q in zip(keys, keys[1:]):
             if p[0] <= u < q[0]: c = mix(p[1:], q[1:], smooth((u - p[0]) / (q[0] - p[0])))
+        return self.fit(m["width"], m["height"], *c, zone)
+    def picture_window(self, i, t, zone):
+        """a scene's camera on its large background picture (a map): from step to step at one speed, so it can follow a walker"""
+        bg = self.it[i]["background"]; m = self.proj.m[bg["picture"]]; keys = bg.get("view") or [[0, m["width"] / 2, m["height"] / 2, 1.0]]; u = self.u(i, t)
+        c = keys[-1][1:] if u >= keys[-1][0] else keys[0][1:]
+        for p, q in zip(keys, keys[1:]):
+            if p[0] <= u < q[0]: c = mix(p[1:], q[1:], (u - p[0]) / (q[0] - p[0]))
         return self.fit(m["width"], m["height"], *c, zone)
     def region(self, rn, crop): return self.p["resources"][rn]["regions"][crop] if isinstance(crop, str) else crop
     def resolved(self, i):
@@ -262,7 +270,8 @@ class Drawer:
         if not pl: x, y = zw / 2, zh / 2
         elif "on" in pl: x, y = self.where(pl["on"], t)
         elif "on_footage" in pl:
-            l, tp, w, h = self.window(self.proj.parent[i], t, (zw, zh)); x, y = (pl["on_footage"][0] - l) * zw / w, (pl["on_footage"][1] - tp) * zh / h
+            l, tp, w, h = self.window(self.proj.parent[i], t, (zw, zh)); fx, fy = self.val(i, "spot_x", pl["on_footage"][0], t), self.val(i, "spot_y", pl["on_footage"][1], t)
+            x, y = (fx - l) * zw / w, (fy - tp) * zh / h
         else: x, y = pl["x"], pl["y"]
         if pl: g = self.grown(pl["on"], t) if "on" in pl else 1.0; x, y = x + pl.get("dx", 0) * g, y + pl.get("dy", 0) * g
         ox, oy = self.slid(i, t); return self.val(i, "x", x, t) + ox, self.val(i, "y", y, t) + oy
@@ -439,6 +448,9 @@ class Drawer:
             l, tp, w, h = self.fit(m["width"], m["height"], cx, cy, 1.2 + 0.1 * self.cam(i, t), size)
             small = self.media.frame(rn, s).resize((size[0] // 8, size[1] // 8), Image.BICUBIC, box=(l, tp, l + w, tp + h)).filter(ImageFilter.GaussianBlur(2))
             return small.resize(size, Image.BICUBIC).point(lambda v: int(v * k))
+        if "picture" in bg:                         # a camera on a large still picture
+            im = self.media.picture(bg["picture"])[0]; l, tp, w, h = self.picture_window(i, t, size)
+            return im.resize(size, Image.BICUBIC, box=(l, tp, l + w, tp + h)).convert("RGB")
         if "glow" in bg:
             g = tuple(round(v) for v in self.val(i, "glow", bg["glow"], t)); k = bg.get("strength", 0.55); key = (g, k, size)
             if key not in self._bg:

@@ -1,0 +1,70 @@
+{
+ "about": "The Skeld in pixels of the full map picture (8565 x 4794, about the scale of a 1080p recording: a crewmate is about 110 px tall). Measured by eye on the map with a grid (2026-12-20). floor = where one stands in the place; view = the camera's middle; spots = places for several crewmates; nodes and links = the walkable lines (rooms, doors, halls); vents with their groups (links both ways).",
+ "crewmate_px": 110,
+ "rooms": {
+  "Cafeteria": {"aliases": ["caf", "cafe", "cafeteria", "the button", "emergency button", "button"], "floor": "caf", "view": [4830, 1250], "spots": [[4830, 1450], [4500, 1150], [5160, 1150], [4830, 1800], [4560, 1380], [5100, 1380]], "button": [4830, 1080]},
+  "Weapons": {"aliases": ["weapons", "wep", "weps", "weapon"], "floor": "weap", "view": [6650, 1050], "spots": [[6650, 1150], [6500, 1250], [6800, 1250], [6550, 1050], [6750, 1050]]},
+  "O2": {"aliases": ["o2", "oxy", "oxygen"], "floor": "o2", "view": [6250, 1850], "spots": [[6200, 1880], [6100, 1950], [6300, 1930], [6150, 1800], [6330, 1820]]},
+  "Navigation": {"aliases": ["navigation", "nav"], "floor": "nav", "view": [7950, 2120], "spots": [[7950, 2120], [7850, 2000], [7850, 2250], [8100, 2050], [8100, 2200]]},
+  "Shields": {"aliases": ["shields", "shield"], "floor": "shields", "view": [6650, 3480], "spots": [[6650, 3480], [6500, 3400], [6800, 3400], [6550, 3600], [6750, 3600]]},
+  "Communications": {"aliases": ["communications", "comms", "comm"], "floor": "comms", "view": [5700, 4000], "spots": [[5700, 4050], [5550, 3950], [5850, 3950], [5600, 4150], [5800, 4150]]},
+  "Storage": {"aliases": ["storage", "stor"], "floor": "stor", "view": [4700, 3500], "spots": [[4600, 4050], [5050, 3470], [5050, 3100], [4300, 4050], [4850, 4100]]},
+  "Admin": {"aliases": ["admin", "administration"], "floor": "admin", "view": [5750, 2750], "spots": [[5450, 2750], [5450, 2950], [5800, 3020], [6100, 2800], [5600, 2600]]},
+  "Electrical": {"aliases": ["electrical", "elec", "electric"], "floor": "elec", "view": [3500, 3200], "spots": [[3450, 3250], [3300, 3350], [3600, 3350], [3330, 3240], [3620, 3240]]},
+  "Lower Engine": {"aliases": ["lower engine", "lower", "le", "engine bottom", "bottom engine"], "floor": "le", "view": [1950, 3200], "spots": [[1950, 2950], [2230, 3000], [2230, 3300], [1750, 2950], [2100, 2900]]},
+  "Upper Engine": {"aliases": ["upper engine", "upper", "ue", "engine top", "top engine"], "floor": "ue", "view": [1950, 1250], "spots": [[2000, 1430], [2230, 1400], [2230, 1150], [1750, 1430], [2150, 1480]]},
+  "Security": {"aliases": ["security", "sec", "cams", "cameras"], "floor": "sec", "view": [2600, 2100], "spots": [[2600, 2150], [2500, 2300], [2700, 2300], [2500, 2000], [2700, 2050]]},
+  "Reactor": {"aliases": ["reactor", "reac"], "floor": "reac", "view": [1150, 2150], "spots": [[1150, 2150], [1300, 2050], [1300, 2280], [1100, 2380], [1150, 1950]]},
+  "MedBay": {"aliases": ["medbay", "med", "medical", "med bay"], "floor": "med", "view": [3450, 1800], "spots": [[3450, 1850], [3300, 1950], [3600, 1950], [3350, 1700], [3550, 1700]]}
+ },
+ "halls": {
+  "hall top-left": {"aliases": ["hall top left", "top left hall", "hall upper engine", "hall to medbay", "hall cafeteria-engine", "hall cafeteria engine"], "floor": "htl_mid", "view": [3100, 1080], "spots": [[3100, 1080], [2900, 1080], [3300, 1080], [2700, 1080], [3500, 1080]]},
+  "hall engines": {"aliases": ["hall engines", "engine hall", "hall reactor", "hall reactor-security", "hall to security", "hall to reactor", "left hall"], "floor": "he_mid", "view": [1940, 2170], "spots": [[1940, 2170], [1940, 1950], [1940, 2400], [1750, 2170], [2150, 2170]]},
+  "hall bottom-left": {"aliases": ["hall bottom left", "bottom left hall", "hall to electrical", "hall storage-electrical", "hall storage electrical", "hall lower engine"], "floor": "hbl_c2", "view": [2900, 3600], "spots": [[2800, 3600], [2800, 3400], [2800, 3800], [2600, 3380], [3050, 3860]]},
+  "hall Cafeteria-Storage": {"aliases": ["hall cafeteria storage", "hall cafeteria-storage", "hall to admin", "hall to storage", "middle hall", "admin hall"], "floor": "hcs_mid", "view": [4860, 2450], "spots": [[4860, 2450], [4860, 2250], [4860, 2650], [5050, 2535], [4860, 2100]]},
+  "hall Cafeteria-Weapons": {"aliases": ["hall cafeteria weapons", "hall cafeteria-weapons", "hall to weapons"], "floor": "hcw_mid", "view": [6050, 1000], "spots": [[6050, 1000], [5950, 1000], [6150, 1000], [6000, 1050], [6100, 950]]},
+  "hall right": {"aliases": ["hall right", "right hall", "hall to o2", "hall o2", "hall to navigation", "hall navigation", "hall weapons-shields", "hall to nav"], "floor": "hr_vent", "view": [6900, 2200], "spots": [[6700, 2430], [6700, 2650], [7125, 2200], [6950, 2430], [6700, 1890]]},
+  "hall Storage-Shields": {"aliases": ["hall storage shields", "hall storage-shields", "hall to shields", "hall to comms", "hall to communications", "bottom hall", "the hall to shields"], "floor": "hss_mid", "view": [5700, 3470], "spots": [[5700, 3470], [5500, 3470], [5900, 3470], [5300, 3470], [6100, 3470]]}
+ },
+ "nodes": {
+  "caf": [4830, 1450], "caf_w": [4500, 1150], "caf_e": [5160, 1150], "caf_L": [3900, 1080], "caf_R": [5800, 1000], "caf_B": [4860, 1950],
+  "htl_mid": [3100, 1080], "htl_med": [3340, 1080], "htl_ue": [2300, 1080], "ue_door": [2230, 1150], "ue_side": [2230, 1400], "ue": [2000, 1430],
+  "med_door": [3340, 1300], "med": [3450, 1850],
+  "he_top": [1940, 1560], "he_mid": [1940, 2170], "he_bot": [1940, 2800], "reac_door": [1550, 2170], "reac": [1150, 2150], "sec_door": [2340, 2170], "sec": [2600, 2150],
+  "le": [1950, 2950], "le_side": [2230, 2980], "le_exit": [2300, 3380],
+  "hbl_c1": [2800, 3380], "hbl_c2": [2800, 3860], "elec_hall": [3280, 3860], "elec_door": [3280, 3560], "elec": [3450, 3250],
+  "stor_L": [4100, 3860], "stor": [4600, 4050], "stor_SE": [5050, 3980], "stor_E": [5050, 3470], "stor_NE": [5050, 3100], "stor_N": [4860, 2950],
+  "hcs_mid": [4860, 2250], "hcs_admin": [4860, 2535], "admin_door": [5330, 2535], "admin": [5450, 2750],
+  "hss_E": [5160, 3470], "hss_mid": [5700, 3470], "hss_comms": [5910, 3470], "comms_door": [5910, 3760], "comms": [5700, 4050], "shields_W": [6230, 3470], "shields": [6650, 3480],
+  "hcw_mid": [6050, 1000], "hcw_E": [6225, 1000], "weap": [6650, 1150], "weap_S": [6700, 1450],
+  "hr_top": [6700, 1890], "o2_door": [6420, 1890], "o2": [6200, 1880], "hr_j1": [7125, 1890], "nav_j": [7125, 2120], "nav_door": [7720, 2120], "nav": [7950, 2120],
+  "hr_j2": [7125, 2430], "hr_vent": [6700, 2430], "shields_N": [6700, 3100]
+ },
+ "links": [
+  ["caf", "caf_w"], ["caf", "caf_e"], ["caf", "caf_B"], ["caf_w", "caf_L"], ["caf_e", "caf_R"],
+  ["caf_L", "htl_med"], ["htl_med", "htl_mid"], ["htl_mid", "htl_ue"], ["htl_ue", "ue_door"], ["ue_door", "ue_side"], ["ue_side", "ue"], ["htl_med", "med_door"], ["med_door", "med"],
+  ["ue", "he_top"], ["he_top", "he_mid"], ["he_mid", "he_bot"], ["he_mid", "reac_door"], ["reac_door", "reac"], ["he_mid", "sec_door"], ["sec_door", "sec"], ["he_bot", "le"],
+  ["le", "le_side"], ["le_side", "le_exit"], ["le_exit", "hbl_c1"], ["hbl_c1", "hbl_c2"], ["hbl_c2", "elec_hall"], ["elec_hall", "elec_door"], ["elec_door", "elec"], ["elec_hall", "stor_L"],
+  ["stor_L", "stor"], ["stor", "stor_SE"], ["stor_SE", "stor_E"], ["stor_E", "stor_NE"], ["stor_NE", "stor_N"], ["stor_N", "hcs_admin"], ["hcs_admin", "hcs_mid"], ["hcs_mid", "caf_B"],
+  ["hcs_admin", "admin_door"], ["admin_door", "admin"],
+  ["stor_E", "hss_E"], ["hss_E", "hss_mid"], ["hss_mid", "hss_comms"], ["hss_comms", "comms_door"], ["comms_door", "comms"], ["hss_comms", "shields_W"], ["shields_W", "shields"],
+  ["caf_R", "hcw_mid"], ["hcw_mid", "hcw_E"], ["hcw_E", "weap"], ["weap", "weap_S"], ["weap_S", "hr_top"], ["hr_top", "o2_door"], ["o2_door", "o2"], ["hr_top", "hr_j1"], ["hr_j1", "nav_j"],
+  ["nav_j", "nav_door"], ["nav_door", "nav"], ["nav_j", "hr_j2"], ["hr_j2", "hr_vent"], ["hr_vent", "shields_N"], ["shields_N", "shields"]
+ ],
+ "vents": {
+  "Upper Engine": {"at": [2230, 800], "room": "Upper Engine", "group": "left top"},
+  "Reactor top": {"at": [1045, 1800], "room": "Reactor", "group": "left top"},
+  "Reactor bottom": {"at": [1240, 2500], "room": "Reactor", "group": "left bottom"},
+  "Lower Engine": {"at": [2240, 3710], "room": "Lower Engine", "group": "left bottom"},
+  "MedBay": {"at": [3075, 2008], "room": "MedBay", "group": "middle left"},
+  "Security": {"at": [2725, 2500], "room": "Security", "group": "middle left"},
+  "Electrical": {"at": [3225, 2700], "room": "Electrical", "group": "middle left"},
+  "Cafeteria": {"at": [5750, 1310], "room": "Cafeteria", "group": "middle"},
+  "Admin": {"at": [5440, 3044], "room": "Admin", "group": "middle"},
+  "hall right": {"at": [6670, 2416], "room": "hall right", "group": "middle"},
+  "Weapons": {"at": [6550, 650], "room": "Weapons", "group": "right top"},
+  "Navigation top": {"at": [7870, 1830], "room": "Navigation", "group": "right top"},
+  "Navigation bottom": {"at": [7870, 2410], "room": "Navigation", "group": "right bottom"},
+  "Shields": {"at": [6700, 3825], "room": "Shields", "group": "right bottom"}
+ }
+}
