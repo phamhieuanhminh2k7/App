@@ -156,6 +156,14 @@ try {
   check("Settings never shows a key", !/AIza/.test(await run(`return document.body.innerText`)));
   await run(`[...document.querySelectorAll('#home .settings button')].find(b=>b.textContent==='Show').click(); return 1`); check("Settings opens History", await until(`document.querySelector('#home .history')`)); await noParagraph("History");
   await rail("projects"); check("Projects again", await until(`document.querySelector('#home .projects')`));
+  if (!STANDIN) { // ---- 9. the editor of a video: it opens, it has no Skill chip and no crew button, the chat is the video's again ----
+    const v = await run(`const r = await fetch('/tool', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'videos', args: { new: 'Pages smoke test' } }) }); return (await r.json()).content?.[0]?.text ?? ''`);
+    check("a test video is made", /Pages smoke test|files lie in/.test(v), v.slice(0, 200)); await rail("projects"); await sleep(800);
+    await run(`for(let i=0;i<50;i++){ const c=[...document.querySelectorAll('#home .card')].find(c=>c.textContent.includes('Pages smoke test')); if(c){ c.querySelector('.open').click(); return 1 } await new Promise(r=>setTimeout(r,200)) } return 0`);
+    check("the editor opens", await until(`!document.body.classList.contains('at-home') && document.querySelector('#videos span')?.textContent === 'Pages smoke test'`));
+    check("the editor has no Skill chip and no crew button", await run(`return !document.querySelector('#format, #sendto')`)); check("the editor's chat is Claude's again", await run(`return document.querySelector('#say').dataset.placeholder === 'Write to Claude'`)); await noDollar("the editor");
+    await shot("8 the editor"); const made = (/files lie in (.+)$/m.exec(v)?.[1] ?? "").trim(); if (made && made.includes("test_pages")) try { rmSync(made, { recursive: true, force: true }); } catch { }
+  }
   check("no page of the old app is left", await run(`return !document.querySelector('.skc, .ftabs, .crew, .ccard, #format, #sendto')`));
   check("no error in the console of any page", errors.length === 0, errors.slice(0, 3).join(" | "));
   console.log(`${ok} checks passed, ${fails.length} failed, ${Math.round((Date.now() - t0) / 1000)} s`);

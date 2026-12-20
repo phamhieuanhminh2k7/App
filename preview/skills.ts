@@ -34,7 +34,7 @@ export function start(p: Post, n: (t: string) => void) {
 export function draw(into: HTMLElement) { page = into; if (at) void open(at.name, at.branch); else void list(); }
 /** leaving the Skills page: the chat panel goes back to the video's chat */
 export function leave() {
-  document.body.classList.remove("at-skill", "at-agent"); el("skillhead")?.remove(); clearInterval(polling); polling = 0;
+  document.body.classList.remove("at-skill", "at-agent"); el("skillhead")?.remove(); const say = el("say"); if (say) say.dataset.placeholder = "Write to Claude"; clearInterval(polling); polling = 0;
   if (talking) { talking = ""; void post("skill/chat", {}); }
 }
 /** news from the app about a skill's run */
