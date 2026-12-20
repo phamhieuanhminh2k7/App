@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); 
 import crew, skills, diary
 from crew import Run, Gives, game
 
-RUNS = os.path.join(APP, "cache", "skill runs")
+RUNS = os.environ.get("SKILL_RUNS") or os.path.join(APP, "cache", "skill runs")
 DATA = "workflow data.json"                                                   # in <folder>/records: what the steps left, for a box run alone later
 KEEP = ("script", "script_file", "example", "head", "side", "slots", "slots_text", "laid", "said", "paused", "log", "cut_list", "fit", "double", "allocator_notes", "unread", "measured", "stickers")
 FRAME = ("\n\n---\nYou are the agent '{title}' of the workflow '{skill}', one step of making a video. The text above is your own skill: "

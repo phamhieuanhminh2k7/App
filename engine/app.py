@@ -406,7 +406,7 @@ class App:
                 return {"path": got[0].replace("\\", "/") if got else None}
             if what == "skill/chat":
                 if not name: self.panel_key = None; c = self.chat
-                else: c = self.skill_chat(name, branch, a.get("agent")); self.panel_key = c.key()
+                else: c = self.skill_chat(name, branch, a.get("agent")); self.panel_key = c.ident()
                 self.tell({"type": "chat_all", **(c.state() if c else {"log": [], "busy": False, "behind": 0, "others": 0, "live": "", "resume": 0, "model": "", "effort": "", "mode": "default", "context": None, "shorten": False})}); return {"ok": True}
         except (skills.SkillError, OSError, TimeoutError) as e: raise check.Refused(str(e))
         return None
@@ -417,7 +417,7 @@ class App:
         talk = self.panel_key and what in ("say", "attach", "stop", "fresh", "choose", "go_on", "shorten", "chat_back", "answer", "stop_helper", "drop", "usage")      # a skill's chat is in the panel
         if talk:
             c = self.panel()
-            if what == "say": c.ask(a["text"], f"{c.context()[:-1]}; {a.get('context', '')}]", [], [self.files.pop(i) for i in a.get("files") or [] if i in self.files], a.get("mentions") or [])
+            if what == "say": c.ask(a["text"], f"{c.line()[:-1]}; {a.get('context', '')}]", [], [self.files.pop(i) for i in a.get("files") or [] if i in self.files], a.get("mentions") or [])
             elif what == "answer": c.answer(a["ask"], bool(a.get("yes")), bool(a.get("always")), a.get("answers"))
             elif what == "stop": c.stop(); r = self.crew if isinstance(self.crew, workflow.SkillRun) and self.crew.only and self.crew.skill == c.skill else None; r and r.running() and r.stop()
             elif what == "fresh": c.fresh()

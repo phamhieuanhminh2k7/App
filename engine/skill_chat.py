@@ -25,7 +25,7 @@ class SkillChat(Chat):
         folder = os.path.join(os.path.dirname(os.environ.get("APP_NOTE") or os.path.join(APP, "cache", "app.json")), "skill chats", skills.slug(skill), skills.slug(self.branch), agent or "_workflow")
         super().__init__(folder, app.work if app.work and os.path.isdir(app.work) else APP, [d for d in (APP, "D:/Claude") if os.path.isdir(d)], tell, app.address, app.key, app.info, None, lambda: app.settings.d)
         if self.agent_id: a = self.me(); self.model, self.effort = a["model"], a.get("effort") or "high"
-    def key(self): return (self.skill, self.branch, self.agent_id or "")
+    def ident(self): return (self.skill, self.branch, self.agent_id or "")
     def me(self): return skills.agent(skills.read(self.skill), self.branch, self.agent_id)
     def who(self): return "Skill " + json.dumps([self.skill, self.branch, self.agent_id or ""], ensure_ascii=False)
     # ---------- what makes it this chat ----------
@@ -41,7 +41,7 @@ class SkillChat(Chat):
         if self.agent_id:
             a = self.me(); self.model, self.effort = a["model"], a.get("effort") or "high"
         super().start()
-    def context(self):
+    def line(self):
         r = self.app.crew if getattr(self.app.crew, "skill", None) == self.skill else None
         return f"[app: skill \"{self.skill}\", branch {self.branch}; " + (f"your one-to-one chat (agent {self.agent_id})" if self.agent_id else "the workflow's chat") + (f"; a run is {r.view()['state']}" if r and r.running() else "") + "]"
     def choose(self, model=None, effort=None, mode=None):
