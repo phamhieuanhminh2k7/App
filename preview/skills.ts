@@ -75,7 +75,7 @@ async function open(name: string, branch: string) {
   const box = make("div", "sk"), top = make("div", "sk-top"), back = make("button", "quiet sk-back"), title = make("b", "sk-name", name), branchB = make("button", "pick quiet sk-branch"), run = make("button", "main sk-run"), ground = make("div", "sk-ground"), world = make("div", "sk-world"), lines = svg("svg", { class: "sk-lines" });
   back.innerHTML = `<svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg>`; back.setAttribute("aria-label", "Skills"); back.title = "Skills"; back.onclick = () => void list();
   branchB.innerHTML = `<svg viewBox="0 0 16 16"><path d="M5 3v10M5 9c0-3 6-2 6-5M11 3.5v.5"/><circle cx="5" cy="13" r="1.3"/><circle cx="5" cy="3" r="1.3"/><circle cx="11" cy="3" r="1.3"/></svg>`; branchB.append(make("span", "", branch)); branchB.onclick = () => branches(branchB);
-  run.onclick = () => void (skill?.run && live(skill.run) ? stop() : start_());
+  run.onclick = () => void stop(); run.hidden = true;
   top.append(back, title, branchB, make("span", "sk-state"), run); lines.append(arrowhead()); world.append(lines); ground.append(world); box.append(top, ground); page.replaceChildren(box);
   pans(ground); const first = !skill || skill.name !== name; if (skill && !first && skill.agents.every(a => place.has(a.id))) paint(); await load(); if (first || !same) fit(); else apply(); talk(); head();
 }
@@ -121,7 +121,7 @@ function paint() {
     drags(n, a.id); world.append(n);
   });
   links(); const t = document.querySelector<HTMLElement>(".sk-state"); if (t) t.textContent = s.run ? STATE[s.run.state] ?? "" : "";
-  const r = document.querySelector<HTMLElement>(".sk-run"); if (r) { const on = live(s.run); r.textContent = on ? "Stop" : "Run"; r.classList.toggle("main", !on); }
+  const r = document.querySelector<HTMLElement>(".sk-run"); if (r) { const on = live(s.run); r.textContent = "Stop"; r.classList.remove("main"); r.hidden = !on; }
   const bb = document.querySelector(".sk-branch span"); if (bb) bb.textContent = s.branch;
 }
 /** a line with round corners through the points */
@@ -215,13 +215,3 @@ function branches(from: HTMLElement) {
 }
 // ---------- a run ----------
 async function stop() { if (at && await post("skill/stop", { name: at.name })) void load(); }
-function start_() {
-  if (!at) return; const here = { ...at }, d = document.createElement("dialog"), f = document.createElement("form"), row = make("div", "row"), no = make("button", "", "Cancel") as HTMLButtonElement, ok = make("button", "main", "Run") as HTMLButtonElement;
-  const field = (label: string, what: string) => { const i = make("input") as HTMLInputElement, b = make("button", "", "Choose...") as HTMLButtonElement, w = make("div", "sk-path"); i.setAttribute("aria-label", label); i.dataset.what = what; i.value = localStorage.getItem(`run-${what}`) ?? ""; b.type = "button"; b.onclick = async () => { const a = await post("skill/pick", { what }); if (a?.path) { i.value = a.path; check(); } }; i.oninput = () => check(); w.append(i, b); f.append(make("div", "caption", label), w); return i; };
-  d.className = "sk-rundlg"; f.append(make("h2", "", "Run")); const rec = field("Recording", "recording"), dir = field("Folder", "folder"); no.type = "button"; row.append(no, ok); f.append(row); d.append(f); document.body.append(d);
-  const check = () => { ok.disabled = !rec.value.trim() || !dir.value.trim(); }; check();
-  const end = () => { d.close(); d.remove(); }; no.onclick = end; d.oncancel = e => { e.preventDefault(); end(); };
-  f.onsubmit = async e => { e.preventDefault(); const r = rec.value.trim().replace(/^"|"$/g, ""), o = dir.value.trim().replace(/^"|"$/g, ""); if (!r || !o) return; ok.disabled = true;
-    const a = await post("skill/run", { name: here.name, branch: here.branch, recording: r, folder: o }); if (!a) { ok.disabled = false; return; } localStorage.setItem("run-recording", r); localStorage.setItem("run-folder", o); end(); select(""); void load(); };
-  d.showModal(); rec.focus();
-}

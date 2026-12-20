@@ -129,9 +129,8 @@ try {
   await reload(); await until(`document.querySelectorAll('.sk-node').length === ${S.agents.length}`);
   const pos = await run(`const P={}; for (const n of document.querySelectorAll('.sk-node')) P[n.dataset.id]=[parseFloat(n.style.left), parseFloat(n.style.top)]; return P`), file = await get(`/skill?name=${encodeURIComponent(SKILL)}&branch=main`);
   check("after a reload the boxes stand where they were left", file.agents.every(a => Math.abs(pos[a.id][1] - a.y) < 1), JSON.stringify([pos[B0], file.agents.find(a => a.id === B0)]));
-  // ---- 7. Run asks for the recording and the folder, and nothing else ----
-  await run(`[...document.querySelectorAll('.sk-run')][0].click(); return 1`); check("Run asks for two paths", await until(`document.querySelectorAll('dialog.sk-rundlg input').length === 2`));
-  await noParagraph("Run"); await run(`[...document.querySelectorAll('dialog.sk-rundlg button')].find(b=>b.textContent==='Cancel').click(); return 1`);
+  // ---- 7. a video is made in its project (New video: recording and skill); the Skills page shows a run and can stop it ----
+  check("the Skills page only builds: no Run button while nothing runs", await run(`const r = document.querySelector('.sk-run'); return !r || r.hidden`));
   // a run that waits for the owner: the stand-in runs one; the real server is shown faked states (a real run costs money)
   if (STANDIN) {
     await post("skill/run", { name: SKILL, branch: "main", recording: "D:/x.mp4", folder: "D:/y" });

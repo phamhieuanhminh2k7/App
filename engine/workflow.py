@@ -68,12 +68,15 @@ class SkillRun(Run):
                 s = {"id": sid if sid not in [x["id"] for x in steps] else f"{aid}_{sid}", "title": self.defs[aid]["title"] if how == "agent" else f"{self.defs[aid]['title']}: {sid.replace('_', ' ')}", "box": aid, "agent": aid if how == "agent" else None,
                      "code": how == "code", "code_name": sid if how == "code" else None, "needs": [prev] if prev else [], "each": None, "back_to": None, "rounds": 0, "gives": list(r.get("gives") or []) if how == "agent" else [], "task": r.get("task", ""), "off": False, "about": ""}
                 steps.append(s); prev = s["id"]
-        g = {k: str(v) for k, v in (given or {}).items() if k in ("recording", "folder", "state") and v}; g["stickers"] = "none"
+        g = {k: str(v) for k, v in (given or {}).items() if k in ("recording", "folder", "state", "project") and v}; g["stickers"] = "none"; self.lines = {}
         folder = g.get("folder")
         if not folder: raise ValueError("say which folder the video is made in")
         os.makedirs(folder, exist_ok=True)
         made = os.path.join(folder, "analysis", os.path.splitext(os.path.basename(g.get("recording") or "-"))[0] + " - state.md")      # analysed in this folder before: not analysed again
         if not g.get("state") and os.path.isfile(made): g["state"] = made
+        if not g.get("state") and g.get("recording"):                          # the same recording analysed for another video: its notes are used, it is not analysed (and paid) again
+            old = [f for p in ("work/*/analysis", "projects/*/work/analysis") for f in glob.glob(os.path.join(glob.escape(APP), p, glob.escape(os.path.basename(made))))]
+            if old: g["state"] = max(old, key=os.path.getmtime)
         self.waiting = None; self.answered = threading.Event(); self.answer_text = None; self.note = ""
         super().__init__(app, {"id": "skill", "name": self.skill, "steps": steps, "video": True}, g, program, f"{self.skill}" + (f": {self.defs[only]['title']} alone" if only else ""))
         self.show = app.show if only and role(only) is not ROLES["analysis"] and only in self.after_video() else None
@@ -258,6 +261,7 @@ class SkillRun(Run):
             if not f: raise RuntimeError(f"there is no approved script in {self.folder()}\\script")
             self.data["script"] = open(f, encoding="utf-8").read(); self.data["script_file"] = f
         old = sorted((x for x in glob.glob(os.path.join(glob.escape(os.path.dirname(self.folder().rstrip("/\\"))), "*", "script", "2*voice*.md")) if not os.path.normcase(os.path.abspath(x)).startswith(os.path.normcase(os.path.abspath(self.folder())))), key=os.path.getmtime)
+        old = old or sorted(glob.glob(os.path.join(glob.escape(crew.GAME), "work", "video *", "script", "2*voice*.md")), key=os.path.getmtime)      # the voice files of the owner's approved videos, read where they lie
         if old: self.data["example"] = open(old[-1], encoding="utf-8").read()
         f = newest(self.folder(), "script/2*voice*.md")
         if f: self.data["voice_file"] = f; return f"The voice file in the folder is used: {os.path.basename(f)}", []
@@ -293,7 +297,9 @@ class SkillRun(Run):
     def code_setup(self, job):
         """a new video in the app, the recording, the voice laid and every word timed (kept per folder), the side footage, the music"""
         t = story_title(self.data.get("script", "")) or os.path.basename(self.folder().rstrip("/\\"))
-        self.app.new(t, by_run=True); self.show = self.app.show; self.path = self.show.path; self.video = self.app.name()
+        if self.given.get("project") and os.path.isfile(self.given["project"]): self.app.open(self.given["project"], by_run=True)      # made in a project: the video is that project
+        else: self.app.new(t, by_run=True)
+        self.show = self.app.show; self.path = self.show.path; self.video = self.app.name()
         if self.show.problem or not self.show.plan:
             for _ in range(100):
                 time.sleep(0.2)
@@ -360,9 +366,20 @@ class SkillRun(Run):
             if j["state"] in ("failed", "stopped"): break
         if self.state == "run": self.state = "done" if all(j["state"] in ("done", "skipped") for j in self.jobs) else "failed"; self.finished = True
         self.report = next((j["report"] for j in reversed(self.jobs) if j["state"] == "failed"), "") or self.report
+    def progress(self, j):
+        """one line per agent in the video's chat (a run made in a project): working, then done with its credits and time"""
+        c = self.chat_of() if self.given.get("project") and self.chat_of else None
+        if not c or not hasattr(c, "say"): return
+        b = self.boxes().get(j["box"]) or {}; t = self.defs[j["box"]]["title"]; st = b.get("state") or "working"; on = st in ("working", "waiting", "waiting for you")
+        text = t if on else f"{t}: {st}" + (f" · {b['credits']:,} credits" if b.get("credits") else "") + (f" · {b['seconds']} s" if b.get("seconds") else "")
+        try:
+            e = self.lines.get(j["box"])
+            if not e: self.lines[j["box"]] = c.say("work", text, state="run" if on else "done")
+            else: e.update(text=text, state="run" if on else "done"); c.again(e)
+        except Exception as x: print("skill run: progress", repr(x), flush=True)
     def one(self, j, s):
         if self.state != "run": return
-        j.update(state="run", started=time.time(), now="Starts"); self.tell(True)
+        j.update(state="run", started=time.time(), now="Starts"); self.tell(True); self.progress(j)
         for k in (1, 2):
             try: self.work(j, s); j["state"] = "skipped" if j["state"] == "skipped" else "done"; break
             except Stopped: j["state"] = "stopped"; self.state = "stopped"; break
@@ -370,7 +387,7 @@ class SkillRun(Run):
                 if self.state != "run": j["state"] = "stopped"; break
                 print("skill job", j["id"], repr(e), flush=True); w = self.workers.pop(j["id"], None); w and w.close()
                 if s["code"] or k == 2: j.update(state="failed", report=f"It did not work: {e}"); break
-        j.update(now="", ended=time.time()); self.keep(); self.tell(True)
+        j.update(now="", ended=time.time()); self.keep(); self.tell(True); self.progress(j)
         if s["id"] not in ("write",): w = self.workers.pop(j["id"], None); w and w.close()
     def go(self):
         try: super().go()

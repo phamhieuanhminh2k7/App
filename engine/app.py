@@ -308,18 +308,24 @@ class App:
         B = r.boxes() if r else (last or {}).get("boxes") or {}
         for a in v["agents"]: a.update({"state": "", "credits": None, "seconds": None, **B.get(a["id"], {})})
         v["run"] = r.view() if r else (last or {}).get("view"); return v
-    def skill_start(self, name, branch=None, recording="", folder="", only=None, chat=None):
+    def skill_start(self, name, branch=None, recording="", folder="", only=None, chat=None, project=False):
+        """project: the run makes the video that is open, in that project's own folder (work), and asks its questions in that video's chat"""
         n = skills.read(name)["name"]
         if self.crew and self.crew.running(): raise check.Refused("A run is still going on. Wait until it is done, or stop it.")
+        if project:
+            if not self.show: raise check.Refused("Open a video first.")
+            folder = os.path.join(self.show.dir, "work").replace("\\", "/")
         if not folder: raise check.Refused("say the folder of the video")
         folder = self.may(folder); recording = self.may(recording) if recording else ""
         if not only and not recording: raise check.Refused("say the recording")
-        try: r = workflow.SkillRun(self, n, branch, {"recording": recording, "folder": folder}, program, only, lambda: self.skill_chat(n, branch))
+        given = {"recording": recording, "folder": folder, **({"project": self.show.path} if project else {})}
+        if project: json.dump({"skill": n, "branch": branch or skills.MAIN, "recording": recording}, open(os.path.join(self.show.dir, "skill.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        try: r = workflow.SkillRun(self, n, branch, given, program, only, (lambda: self.chat) if project else (lambda: self.skill_chat(n, branch)))
         except (ValueError, skills.SkillError) as e: raise check.Refused(str(e))
         self.crew = r; diary.note("skill run", skill=n, branch=r.branch, run=r.id, only=only, folder=folder, recording=recording)
         threading.Thread(target=self.skill_ran, args=(r,), daemon=True).start(); return r
     def skill_ran(self, r):
-        r.go(); c = self.skill_chats.get((r.skill, r.branch, ""))
+        r.go(); c = self.chat if r.given.get("project") else self.skill_chats.get((r.skill, r.branch, ""))
         if c: c.say("note", f"The run {'is done' if r.state == 'done' else 'was stopped' if r.state == 'stopped' else 'did not get through'}" + (f": {r.report.splitlines()[0][:300]}" if r.report and r.state == "failed" else ".") + f" {r.out()['credits']:,} credits, {round((r.ended or time.time()) - r.started)} s.")
     def skill_tool(self, name, a, who):
         """the tools of the skills' chats; who says which chat (the app gave it to that chat's tools)"""
@@ -391,7 +397,7 @@ class App:
                 c = self.skill_chats.get((skills.read(name)["name"], branch or skills.MAIN, x["id"]))
                 if c and (a.get("model") or a.get("skill") is not None) and c.alive() and not c.at_work(): c.close()      # its chat goes on with the new model and text
                 return {"ok": True, "agent": {k: x.get(k) for k in ("id", "title", "model", "effort", "skill", "tools")}}
-            if what == "skill/run": r = self.skill_start(name, branch, str(a.get("recording") or ""), str(a.get("folder") or "")); return {"ok": True, "run": r.view()}
+            if what == "skill/run": r = self.skill_start(name, branch, str(a.get("recording") or ""), str(a.get("folder") or ""), project=bool(a.get("project"))); return {"ok": True, "run": r.view()}
             if what == "skill/stop":
                 r = self.skill_run(skills.read(name)["name"]) if name else self.crew
                 if r and r.running(): r.stop()

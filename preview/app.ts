@@ -63,7 +63,7 @@ function busyAt() {
   const r = chat.restsUntil(), L: Record<string, string> = {}; if (exporting) L[exporting] = "Making the file";
   if (project && (chat.atWork() || r)) L[project] = chat.atWork() ? "Working" : `Goes on at ${new Date(r * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`; home.atWork(L); }
 home.hooks.open = async name => { if (name !== project) { if (!await leave() || !await post("open", { name })) return; } goEdit(); };
-home.hooks.create = async (title, shape, ask) => { if (await leave() && await post("new", { title, shape })) { goEdit(); if (ask) chat.put(ask); } };
+home.hooks.create = async (title, shape, ask, run) => { if (await leave() && await post("new", { title, shape })) { goEdit(); if (run) void post("skill/run", { ...run, project: true }); else if (ask) chat.put(ask); } };
 type Settings = { out: string; tell?: boolean; phone?: boolean; [k: string]: unknown };
 let settings: Settings = { out: "" }, exporting = "", made: Made | null = null; type Made = { busy: boolean; text: string; share: number; file: string; project?: string };
 let videos: { name: string; title: string; at: number }[] = [];

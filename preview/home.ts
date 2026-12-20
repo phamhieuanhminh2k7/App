@@ -7,7 +7,7 @@ import { setRate } from "./credits.js";
 type Video = { name: string; title: string; at: number; made?: number; length: number | null; width: number | null; height: number | null; size: number; example: boolean; working?: boolean };
 type Look = { theme: string; accent: string; text: string };
 type Post = (what: string, body: object) => Promise<any | null>;
-export const hooks = { open: async (_name: string) => {}, create: async (_title: string, _shape: string, _ask?: string) => {} };
+export const hooks = { open: async (_name: string) => {}, create: async (_title: string, _shape: string, _ask?: string, _run?: { name: string; branch: string; recording: string }) => {} };
 
 let post: Post, note: (t: string) => void, videos: Video[] = [], S: Record<string, any> = {}, work: Record<string, string> = {}, view = sessionStorage.getItem("homeView") || "projects";
 const root = document.documentElement, light = matchMedia("(prefers-color-scheme: light)"), $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
@@ -141,8 +141,13 @@ function create() {
     if (!L.length) return; recs.hidden = about.hidden = false;
     for (const r of L.slice(0, 8)) { const b = make("button", "rec") as HTMLButtonElement; b.type = "button"; b.setAttribute("aria-pressed", "false"); b.append(make("b", "", r.name), make("small", "", `${new Date(r.at * 1000).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })} · ${bytes(r.size)}${r.analyzed ? " · analyzed" : ""}`)); b.onclick = () => { from = from === r ? null : r; for (const x of recs.children) x.setAttribute("aria-pressed", String(x === b && !!from)); }; recs.append(b); }
   }).catch(() => {});
-  mark(); row.append(no, ok); f.append(make("h2", "", "New video"), t, make("div", "caption", "Shape"), shapes, about, recs, row); d.append(f); document.body.append(d);
-  f.onsubmit = e => { e.preventDefault(); const title = t.value.trim() || "New video"; localStorage.setItem("shape", shape); d.close(); d.remove(); void hooks.create(title, shape, from ? `Make a new video from the recording "${from.name}". ${from.analyzed ? "It is analyzed already." : "Analyze it first."} Show me the script to approve before anything else.` : undefined); };
+  let way: { name: string; branch: string } | null = null; const ways = make("div", "recs"), wayCap = make("div", "caption", "Skill"); ways.hidden = wayCap.hidden = true;
+  void fetch("/skills").then(r => r.json()).then((L: { name: string; branches: string[]; trusted: boolean }[]) => {
+    const all = L.filter(s => s.trusted).flatMap(s => [{ name: s.name, branch: "main" }, ...s.branches.filter(b => b !== "main").map(b => ({ name: s.name, branch: b }))]); if (!all.length) return; ways.hidden = wayCap.hidden = false; way = all[0];
+    for (const w of all) { const b = make("button", "rec") as HTMLButtonElement; b.type = "button"; b.setAttribute("aria-pressed", String(w === way)); b.append(make("b", "", w.name), make("small", "", w.branch === "main" ? "" : w.branch)); b.onclick = () => { way = way === w ? null : w; for (const x of ways.children) x.setAttribute("aria-pressed", String(x === b && !!way)); }; ways.append(b); }
+  }).catch(() => {});
+  mark(); row.append(no, ok); f.append(make("h2", "", "New video"), t, make("div", "caption", "Shape"), shapes, about, recs, wayCap, ways, row); d.append(f); document.body.append(d);
+  f.onsubmit = e => { e.preventDefault(); const title = t.value.trim() || "New video"; localStorage.setItem("shape", shape); d.close(); d.remove(); void hooks.create(title, shape, from ? `Make a new video from the recording "${from.name}". ${from.analyzed ? "It is analyzed already." : "Analyze it first."} Show me the script to approve before anything else.` : undefined, from && way ? { name: way.name, branch: way.branch, recording: from.path } : undefined); };
   no.onclick = () => { d.close(); d.remove(); }; d.onclose = () => d.remove(); d.showModal(); t.focus();
 }
 

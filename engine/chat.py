@@ -368,8 +368,23 @@ class Chat:
         x = json.load(open(f, encoding="utf-8")); self.close(); self.put_away(); self.talks[same(self.work)] = {k: x.get(k) for k in ("work", "session", "context", "last", "warm", "notes_from", "log")}; self.take(self.talks); self.keep(); os.remove(f); self.tell({"type": "chat_all", **self.state()})
     def fresh(self): self.diary("new chat"); self.close(); self.put_away(); self.wait_until(0); self.notes_from = None; self.last, self.warm, self.session, self.log, self.fork, self.context = 0, "", None, [], False, None; self.keep(); self.tell({"type": "chat_all", **self.state()})
 
+    # ---------- the stops of a skill's run (its questions for the owner), asked in this chat: the video's, or the workflow's ----------
+    def ask_stop(self, run, question, options):
+        i = f"stop_{run.id}_{int(time.time())}"
+        e = self.say("ask", "", ask=i, questions=[{"question": question, "header": "The run", "options": [{"label": o, "description": ""} for o in options], "multiSelect": False}])
+        self.__dict__.setdefault("stops", {})[i] = (run, e)
+    def stop_done(self, run):
+        for i, (r, e) in list(self.__dict__.setdefault("stops", {}).items()):
+            if r is run:
+                self.stops.pop(i); e.setdefault("done", run.answer_text or "Answered"); self.again(e)
     # ---------- its questions ----------
     def answer(self, i, yes, always=False, answers=None):
+        if i in self.__dict__.setdefault("stops", {}):
+            run, e = self.stops[i]; text = next(iter((answers or {}).values()), None) if answers else None
+            text = str(text or ("Approved" if yes else "Stop")); e["done"] = text; self.again(e); self.diary("answer", question="the run's stop", answer=text)
+            try: run.answer(text)
+            except ValueError: pass
+            return
         q = self.asks.pop(i, None)
         if not q: return
         if yes:

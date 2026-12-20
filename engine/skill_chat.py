@@ -51,20 +51,3 @@ class SkillChat(Chat):
             if self.alive() and not self.at_work(): self.close()                # the next message starts on the new model, the same conversation
             self.keep(); self.told(); return
         return super().choose(None if self.agent_id else model, effort, mode)
-    # ---------- the run's stops ----------
-    def ask_stop(self, run, question, options):
-        i = f"stop_{run.id}_{int(time.time())}"
-        e = self.say("ask", "", ask=i, questions=[{"question": question, "header": "The run", "options": [{"label": o, "description": ""} for o in options], "multiSelect": False}])
-        self.stops[i] = (run, e)
-    def stop_done(self, run):
-        for i, (r, e) in list(self.stops.items()):
-            if r is run:
-                self.stops.pop(i); e.setdefault("done", run.answer_text or "Answered"); self.again(e)
-    def answer(self, i, yes, always=False, answers=None):
-        if i in self.stops:
-            run, e = self.stops[i]; text = next(iter((answers or {}).values()), None) if answers else None
-            text = str(text or ("Approved" if yes else "Stop")); e["done"] = text; self.again(e); self.diary("answer", question="the run's stop", answer=text)
-            try: run.answer(text)
-            except ValueError: pass
-            return
-        return super().answer(i, yes, always, answers)
