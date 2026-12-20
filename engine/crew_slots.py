@@ -174,6 +174,7 @@ def attach(Run, Gives, Setup):
                     cards = {k: v for k, v in R.items() if k.startswith("card_")}; q = _find.norm(w)
                     for dt in sorted((x * 0.5 for x in range(-16, 31)), key=lambda x: (abs(x), -x)):          # a card is hidden while the chat is open: any second of the same meeting will do
                         d = _find.at(f, max(0, h + dt))
+                        if any(re.search(r"\bsend\b|/100\b", c["text"], re.I) for c in d["cands"]) or not any(re.search(r"impostor\?|voting|skip", c["text"], re.I) for c in d["cands"]): continue          # the chat is open over the cards, or it is not the meeting screen
                         for c in d["cands"]:
                             cx, cy = (c["box"][0] + c["box"][2]) / 2, (c["box"][1] + c["box"][3]) / 2
                             k = next((k for k, b in cards.items() if b[0] - 12 <= c["box"][0] and c["box"][2] <= b[2] + 12 and b[1] - 12 <= c["box"][1] and c["box"][3] <= b[3] + 12), None)      # wholly inside one card place: a chat line over the cards is wider
@@ -372,7 +373,8 @@ def attach(Run, Gives, Setup):
             if not x["ok"]: continue
             for c in x["calls"]:
                 if c["do"] in ("set", "remove", "trim", "move", "cut", "replace") or (c["do"] == "add" and c["as"] == "id"): by.setdefault(c["id"], set()).add(x["who"])
-        double = {i: sorted(w) for i, w in by.items() if len({re.sub(r":.*", "", x) for x in w}) > 1 and not i.startswith(("todo_", "raw_"))}
+        CODE = ("Place", "Lay it out", "Captions", "Allocate")                     # code lays what an agent then works on: not a clash
+        double = {i: sorted(w) for i, w in by.items() if len({re.sub(r":.*", "", x) for x in w if x not in CODE}) > 1 and not i.startswith(("todo_", "raw_"))}
         # 4. things on top of each other
         seen = set()
         for i in shots.values():
@@ -457,7 +459,9 @@ def attach_record(Run):
             who = j["title"]; ch = did.get(who) or did.get(re.sub(r"^Crew:\s*", "", who)) or {}
             if j["step"] in ("place", "captions", "setup") and not ch: ch = did.get({"place": "Place", "captions": "Captions", "setup": "Lay it out"}[j["step"]], {})
             what = "; ".join(f"{k} {len(v)}" for k, v in ch.items()) or ("nothing to do" if "Nothing of this kind" in str(j.get("report")) else "-")
-            rows.append(f"| {who} | {j.get('model') or 'code'} | {cr(j.get('worth', 0))} | {secs(j)} | {what} | {str(j.get('report') or '').splitlines()[0][:110] if j.get('report') else ''} |")
+            said = str(j.get('report') or '').splitlines()[0][:110] if j.get('report') else ''
+            if j["step"] == "allocate" and said.startswith("{"): said = f"{len(self.data.get('slots', []))} slots" + (f", {len([p for p in self.data.get('paused', []) if p[0] is not None])} pauses in the voice" if self.data.get('paused') else "")
+            rows.append(f"| {who} | {j.get('model') or 'code'} | {cr(j.get('worth', 0))} | {secs(j)} | {what} | {said} |")
         total = sum(j.get("worth", 0) for j in self.jobs); took = round(time.time() - self.started)
         out = [f"# The record of a run: {self.title} ({self.id})", "", f"Flow make_short. {len(self.data.get('slots', []))} slots, {self.plan()['total']:.1f} s of video. All in: {cr(total)} credits (1000 credits = $1), {took // 60} min {took % 60} s.", "",
                "| Step | Model | Credits | Seconds | What it changed (items) | What it said |", "|---|---|---|---|---|---|"] + rows
