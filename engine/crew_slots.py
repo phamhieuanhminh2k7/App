@@ -6,6 +6,7 @@
 #   other; each problem goes back once to the agent it belongs to. The final rater only writes: it changes nothing.
 # Everything here that needs no thinking is code: no model is paid for it.
 import os, re, json, glob, time, threading
+COLOURS = ("red", "blue", "green", "pink", "orange", "yellow", "black", "white", "purple", "brown", "cyan", "lime", "maroon", "rose", "banana", "gray", "grey", "tan", "coral")
 KINDS = ("footage", "chat", "screen", "animation", "rewind")
 SCREENS = ("banner", "dead_screen", "role_screen", "my_role", "grid", "card")
 NEUTRAL = [[0, 960, 540, 1.15]]                                              # the camera of a cut before the effects agent has aimed it
@@ -349,6 +350,7 @@ def attach(Run, Gives, Setup):
                 except Exception as e: print("crew fit: frame", repr(e), flush=True); continue
                 c, sc, _ = _find.lookup(str(s["words"]), [b for b in _find.blocks(im) if (b["box"][1] + b["box"][3]) / 2 < CAP_Y - 120], 0.0)      # not the captions: they say the same words
                 s["read_back"] = round(sc, 2)
+                if sc < 0.72 and s.get("what") == "card" and c and re.search(r"\b(" + "|".join(COLOURS) + r")\b", c.get("text", ""), re.I): s["read_back"] = "colour shown"; continue      # a card piece shows the colour under the name
                 if sc < 0.72: out.append((s, f"the picture does not show \"{s['words']}\" (read back: {(c or {}).get('text', 'nothing')[:60]!r})"))
         return out
     def focused(self, s, L):
@@ -366,7 +368,8 @@ def attach(Run, Gives, Setup):
         shots = {i["id"]: i for i in self.shots()}; laid = self.data.get("laid", {}); starts = sorted(i["a"] for i in shots.values())
         # 1. blank frames: a slot nobody filled
         for i in shots.values():
-            if i["id"].startswith("todo_"): add(i["id"], i["a"], "this slot is still blank: no animation was built", f"Build the animation of this slot: remove {i['id']} and add the scene at the same start, in one edit.")
+            kids = [x["id"] for x in self.now_items() if x.get("parent") == i["id"]]
+            if i["id"].startswith("todo_") and all(k.endswith("_text") for k in kids): add(i["id"], i["a"], "this slot is still blank: no animation was built", f"Build the animation of this slot: remove {i['id']} and add the scene at the same start, in one edit.")
             elif i["id"].startswith("raw_"): add(i["id"], i["a"], "this slot still shows the whole game screen: the chat line or screen was not cut out", f"Remove {i['id']} and add the cut-out scene at the same start, in one edit.")
         # 2. the timing belongs to the allocator: every cut it made must still be a cut, and the voice must not have moved
         for item, (a, b) in laid.items():
@@ -391,6 +394,8 @@ def attach(Run, Gives, Setup):
                         w, h = min(r1, r2) - max(l1, l2), min(b1, b2) - max(t1, t2)
                         if w <= 0 or h <= 0 or (p, q) in seen: continue
                         share = w * h / max(1.0, min((r1 - l1) * (b1 - t1), (r2 - l2) * (b2 - t2)))
+                        A1, A2 = (r1 - l1) * (b1 - t1), (r2 - l2) * (b2 - t2)
+                        if max(A1, A2) > 4 * min(A1, A2) and max(A1, A2) > 0.3 * 1080 * 1137: continue      # a figure standing on a picture that fills the band (a map, a room): that is its ground
                         par = {x["id"]: x["parent"] for x in self.now_items()}
                         if share > 0.3 and par.get(p) != q and par.get(q) != p and not (str(self.show.dr.it.get(q, {}).get("place", {}).get("on")) == p or str(self.show.dr.it.get(p, {}).get("place", {}).get("on")) == q): seen.add((p, q)); add(q, t, f"{q} lies on top of {p} ({share:.0%} of the smaller one is covered) at {t:.1f} s", f"Move {q} to a free place, or remove it.")
         # 5. a wrong picture: a slot that must show words (a chat line, a card, typed words) is read back from the finished picture
