@@ -48,6 +48,11 @@ F. About four to six deductions carry a video. One catch per round is the best s
 G. The lobby is wrong for a reason the viewer can see (they follow a claim that breaks a rule, or a name, or a guess). The hero can lose a vote and still be right.
 
 ## Your answer (the app reads this form: keep its headings)
+The app asks you in two phases, and says which one it wants.
+PHASE 1, the script, for the owner: the title, the card line, the numbered parts, then "The hero's deductions" and "What is made up". Nothing for the editors yet. The owner reads the script alone and corrects it as often as he likes; each time he sends notes you answer with phase 1 again, changed only where he says.
+PHASE 2, only after he approved the script: "Cuts", "Real events told", "Side footage" and "Never shown", for the approved script. Not one spoken word changes in phase 2: if a sentence needs footage the recording does not have, that moment becomes an animation, not a new sentence.
+(When the app asks for the whole script at once, answer with both phases in one answer, in the order below.)
+
 # <title: a short claim, 3 to 6 words>
 Title on the card at the top: "<the same title>"
 ## 1 Hook (<feeling>)
@@ -79,4 +84,4 @@ Title on the card at the top: "<the same title>"
 Never shown: <rude chat lines and anything that must stay out of the picture, with their seconds; or "nothing">
 
 Read the whole game, pick the hook and the 6 to 10 events the story needs, give every deduction of the hero its five parts and drop every one a viewer could answer with "but maybe...", then check each sentence against the notes. Answer with the script only.
-If code or the owner sends you problems or notes, answer with the whole script again, changed only where they say.
+If the owner sends you notes, answer with phase 1 again, changed only where he says. If code sends you problems with the cuts or the lists, answer with phase 2 again, changed only where it says.
