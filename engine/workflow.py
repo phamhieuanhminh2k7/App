@@ -346,11 +346,14 @@ class SkillRun(Run):
         if not self.takes_missing(): return "The voice takes are there already: nothing was made.", []
         import voice as V
         roles = self.defs.get("voice_writer", {}).get("voices") or {"narrator": {"voice": "Orus"}}
-        made = V.make_file(open(self.data["voice_file"], encoding="utf-8").read(), os.path.join(self.dir, self.id + " voice"), roles, skill=skills.slug(self.skill), video=f"{self.skill} {self.id}")
+        def tell(k, n): job["now"] = f"Makes the voice: {k} of {n} lines"; self.tell(True)
+        made = V.make_file(open(self.data["voice_file"], encoding="utf-8").read(), os.path.join(self.dir, self.id + " voice"), roles, skill=skills.slug(self.skill), video=f"{self.skill} {self.id}", tell=tell)
         job["worth"] = round(float(made.get("dollars") or 0), 4); job["model"] = "Google voice"
         if made.get("state") != "done": raise RuntimeError(f"the voice service: {made.get('words') or made.get('state')}")
         into = os.path.join(self.folder(), "voice"); os.makedirs(into, exist_ok=True)
-        for b in made["blocks"]: shutil.copyfile(b["file"], os.path.join(into, f"line{int(b['n']):02d}.wav"))
+        for b in made["blocks"]:
+            shutil.copy2(b["file"], os.path.join(into, f"line{int(b['n']):02d}.wav")); w = os.path.splitext(b["file"])[0] + ".words.json"      # its word times go with it: laying the voice does not time the words again
+            if os.path.isfile(w): shutil.copyfile(w, os.path.join(into, f"line{int(b['n']):02d}.words.json"))
         return f"{len(made['blocks'])} takes made, {made.get('chars', 0)} characters", []
     def code_setup(self, job):
         """a new video in the app, the recording, the voice laid and every word timed (kept per folder), the side footage, the music"""

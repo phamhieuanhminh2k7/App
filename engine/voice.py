@@ -278,7 +278,7 @@ def voice_of(role, roles):
     n = (roles or {}).get("narrator") or {"voice": "Charon"}; n = {"voice": n} if isinstance(n, str) else n
     return {"voice": n.get("voice", "Charon"), "style": n.get("style", ""), "speed": n.get("speed", 1.0)}
 
-def make_file(voice_file, folder, roles, svc="google", skill=None, video=None, start=0.0):
+def make_file(voice_file, folder, roles, svc="google", skill=None, video=None, start=0.0, tell=None):
     """every recorded block (Pace 0 = not recorded) made and measured, laid one after another with its Gap.
     -> {"blocks": [{n, part, role, file, start, end, words:[{w,s,e}] in video time}], "end", "chars", "credits", "paid", "state"}
     Stops at the first block the service does not give, with the plain state; what was made is kept (and never paid again)."""
@@ -286,6 +286,7 @@ def make_file(voice_file, folder, roles, svc="google", skill=None, video=None, s
     for b in blocks:
         if b.get("pace") == 0 and b.get("how", "").lower().startswith("not recorded"): continue
         v = voice_of(b.get("voice") or "narrator", roles); style = "; ".join(x for x in (v["style"], b.get("how", "")) if x)
+        if tell: tell(len(out) + 1, sum(1 for x in blocks if not (x.get("pace") == 0 and x.get("how", "").lower().startswith("not recorded"))))
         try: r = make(b["say"], v["voice"], style, v.get("speed", 1.0), svc, skill, video, folder=folder)
         except VoiceStopped as e: return {"blocks": out, "end": round(t, 3), **tot, "state": e.state, "words": e.plain()["words"], "detail": e.detail, "until": e.until}
         tot["chars"] += r["chars"]; tot["credits"] += r["credits"]; tot["dollars"] += r["dollars"]; tot["paid"] += r["paid"]
