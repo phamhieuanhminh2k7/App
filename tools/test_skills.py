@@ -62,6 +62,7 @@ class Stand:
     def __init__(self, who, a, server, program, heard): self.a, self.worth, self.use = a, 0.0, {}
     def ask(self, text, pics=()):
         CALLS.append({"id": self.a["id"], "model": self.a["model"], "prompt": self.a["prompt"], "text": text}); self.worth += 0.01
+        if self.a["id"] == "script_writer" and TWO: return LISTS if ("PHASE 2" in text or "Code checked" in text) else SPOKEN.replace("wondering", "wondering, shorter" if "The owner read your script" in text else "wondering")
         if self.a["id"] == "script_writer": return SCRIPT + ("\n(rewritten)" if "The owner read your script" in text else "")
         return f"done by {self.a['id']}"
     def close(self): pass
@@ -81,6 +82,9 @@ STATE = """# The game
 | 0:01 | Cafeteria | Cafeteria | walks | Lime | - | - | the game starts |
 | 0:02 | Cafeteria | Cafeteria | walks | Lime | - | - | Lime walks |
 """
+TWO = False                                                                   # True: the script writer answers as the two phases ask (the script alone, then the lists)
+SPOKEN = "# I knew it\nTitle on the card at the top: \"I knew it\"\n## 1 Hook (sure)\nYou might be wondering.\n## The hero's deductions\n- Deduction 1 (part 1, kind: clear)\n## What is made up\n- nothing\n"
+LISTS = "## Cuts\n- 1-2 (c1): the start\n## Real events told\n- 1 (part 1, c1): the game starts\n## Side footage\n- colour: Rose\n- none\nNever shown: nothing\n"
 SCRIPT = "# I knew it\nTitle on the card at the top: \"I knew it\"\n## 1 Hook (sure)\nYou might be wondering.\n## Cuts\n- 1-2 (c1): the start\n## Real events told\n- 1 (part 1, c1): the game starts\n## Side footage\n- colour: Rose\n- none\nNever shown: nothing\n"
 folder = os.path.join(T, "video 01"); os.makedirs(folder); rec = os.path.join(T, "rec.mp4"); open(rec, "wb").close(); open(os.path.join(T, "rec - state.md"), "w", encoding="utf-8").write(STATE)
 order = S.new("Order Test", {"kind": "workflow", "agents": [{"id": "c_note", "title": "C", "model": "sonnet", "skill": "I am C.", "x": 0, "y": 0}, {"id": "a_note", "title": "A", "model": "haiku", "skill": "I am A.", "x": 500, "y": 0}, {"id": "b_note", "title": "B", "model": "opus", "skill": "I am B.", "x": 100, "y": 0}],
@@ -123,12 +127,43 @@ r.answer("make the hook shorter"); t("his words go back to the same script write
 r.answer("Approved"); th.join(20)
 t("approved: it goes on and ends", r.state == "done", (r.state, r.report))
 t("the approved script is marked as approved", open(os.path.join(f2, "script", "approved.txt"), encoding="utf-8").read().strip() == os.path.basename(r.data["script_file"]))
-t("a script the writer rewrote is a new file: nothing is written over", len(os.listdir(os.path.join(f2, "script"))) == 3, os.listdir(os.path.join(f2, "script")))
+t("a script the writer rewrote is a new file: nothing is written over", sorted(os.listdir(os.path.join(f2, "script"))) == ["1 - script to approve (2).md", "1 - script to approve.md", "1 - script with cuts.md", "approved.txt"], os.listdir(os.path.join(f2, "script")))
 CALLS.clear(); ch.asked.clear(); r = W.SkillRun(FakeApp(), sw, None, {"recording": rec, "folder": f2}, lambda: "claude", chat=lambda: ch); r.go()
 t("an approved script in the folder is used: not written again, not asked again", r.state == "done" and not CALLS and not ch.asked, (r.state, CALLS, ch.asked))
 f3 = os.path.join(T, "video 03"); os.makedirs(f3); CALLS.clear()
 r = W.SkillRun(FakeApp(), sw, None, {"recording": rec, "folder": f3}, lambda: "claude", chat=lambda: ch); th = threading.Thread(target=r.go); th.start(); wait(lambda: r.waiting is not None)
 r.stop(); th.join(20); t("Stop at a stop ends the run, nothing goes on", r.state == "stopped" and r.boxes()["script_writer"]["state"] in ("stopped", "failed"), (r.state, r.boxes()))
+
+# ---------- two phases: first the script alone for the owner; only after his yes the cuts and lists for the other agents ----------
+TWO = True
+class Chat2(Chat):
+    said = []
+    def say(self, kind, text, **more): self.said.append((kind, text)); return {"text": text}
+    def again(self, e): pass
+c2 = Chat2(); c2.asked = []; CALLS.clear(); f4 = os.path.join(T, "video 04"); os.makedirs(f4); sd = os.path.join(f4, "script")
+r = W.SkillRun(FakeApp(), sw, None, {"recording": rec, "folder": f4}, lambda: "claude", chat=lambda: c2); th = threading.Thread(target=r.go); th.start()
+t("phase 1: the writer is asked for the script alone, then the run waits for the owner", wait(lambda: r.waiting is not None) and len(CALLS) == 1 and "PHASE 1" in CALLS[0]["text"] and "PHASE 2" not in CALLS[0]["text"], [c["text"][-200:] for c in CALLS])
+shown = [x for k, x in c2.said if k == "claude"]
+t("the owner is shown the script only: no deductions, no cuts, no lists", len(shown) == 1 and "## 1 Hook" in shown[0] and "You might be wondering." in shown[0] and not any(w in shown[0] for w in ("Cuts", "deductions", "made up", "Real events", "Side footage")), shown)
+t("the question names no file path", c2.asked[-1][0] == "Is this script approved?", c2.asked)
+t("before his yes there are no cuts anywhere", os.listdir(sd) == ["1 - script to approve.md"] and "## Cuts" not in open(os.path.join(sd, "1 - script to approve.md"), encoding="utf-8").read(), os.listdir(sd))
+r.answer("make the hook shorter")
+t("his words bring a new script, again without cuts, and the question again", wait(lambda: len(CALLS) == 2 and len(c2.asked) == 2 and r.waiting is not None) and "make the hook shorter" in CALLS[1]["text"] and "PHASE 2" not in CALLS[1]["text"] and "wondering, shorter" in [x for k, x in c2.said if k == "claude"][-1] and not any("## Cuts" in open(os.path.join(sd, x), encoding="utf-8").read() for x in os.listdir(sd)), (len(CALLS), os.listdir(sd)))
+r.answer("Approved"); th.join(20)
+t("phase 2, after his yes: the same writer is asked for the cuts, with the approved script", r.state == "done" and len(CALLS) in (3, 4) and "PHASE 2" in CALLS[2]["text"] and "THE SCRIPT THE OWNER APPROVED" in CALLS[2]["text"] and "wondering, shorter" in CALLS[2]["text"], (r.state, r.report, len(CALLS)))
+full = open(os.path.join(sd, "1 - script with cuts.md"), encoding="utf-8").read() if os.path.isfile(os.path.join(sd, "1 - script with cuts.md")) else ""
+t("the approved words and the cuts are one file, which is the approved script", "wondering, shorter" in full and "## Cuts" in full and "## The hero's deductions" in full and open(os.path.join(sd, "approved.txt"), encoding="utf-8").read().strip() == "1 - script with cuts.md" and r.data.get("script") == r.data.get("draft") and "## Cuts" in r.data["script"], os.listdir(sd))
+CALLS.clear(); c2.asked.clear(); r = W.SkillRun(FakeApp(), sw, None, {"recording": rec, "folder": f4}, lambda: "claude", chat=lambda: c2); r.go()
+t("run again on that folder: nothing is written or asked again", r.state == "done" and not CALLS and not c2.asked, (r.state, len(CALLS), c2.asked))
+# the app was closed between the script and his words: a new run, the writer gets the game again with its script and his words
+f5 = os.path.join(T, "video 05"); os.makedirs(f5); CALLS.clear(); c2.asked.clear()
+r = W.SkillRun(FakeApp(), sw, None, {"recording": rec, "folder": f5}, lambda: "claude", chat=lambda: c2); th = threading.Thread(target=r.go); th.start(); wait(lambda: r.waiting is not None); r.stop(); th.join(20)
+CALLS.clear(); c2.asked.clear(); r = W.SkillRun(FakeApp(), sw, None, {"recording": rec, "folder": f5}, lambda: "claude", chat=lambda: c2); th = threading.Thread(target=r.go); th.start()
+t("a later run finds the script that waits and asks again, without writing", wait(lambda: r.waiting is not None) and not CALLS and len(c2.asked) == 1, (len(CALLS), c2.asked))
+r.answer("more tension"); wait(lambda: len(CALLS) == 1 and len(c2.asked) == 2 and r.waiting is not None)
+t("his words after a restart: the writer gets the game, its script and his words (phase 1)", len(CALLS) == 1 and "more tension" in CALLS[0]["text"] and "YOUR SCRIPT AS IT IS" in CALLS[0]["text"] and "PHASE 1" in CALLS[0]["text"] and "THE GAME" in CALLS[0]["text"].upper(), CALLS[0]["text"][:300] if CALLS else "")
+r.answer("Approved"); th.join(20); t("then approved: the cuts are written and it ends", r.state == "done" and any("PHASE 2" in c["text"] for c in CALLS) and os.path.isfile(os.path.join(f5, "script", "1 - script with cuts.md")), (r.state, r.report))
+TWO = False
 
 # ---------- the chats' tools: an agent changes only its own skill text ----------
 import app as APPM

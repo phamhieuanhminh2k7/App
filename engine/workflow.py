@@ -17,10 +17,24 @@ KEEP = ("script", "script_file", "example", "head", "side", "slots", "slots_text
 FRAME = ("\n\n---\nYou are the agent '{title}' of the workflow '{skill}', one step of making a video. The text above is your own skill: "
          "it was written with the owner and is your instructions. You get what the earlier steps made; your answer goes to the next step.")
 # what each kind of box does: its steps (code, the agent, code), what its agent is given, its tools, how many turns it may take
+PHASE_1 = ("PHASE 1: THE SCRIPT, FOR THE OWNER. Write the script of this game, and nothing for the editors yet. Answer with exactly these, in the form of your skill: the title line, "
+           "the line \"Title on the card at the top\", the numbered parts (## 1 Hook ... with their feelings and their spoken words), then \"## The hero's deductions\" and \"## What is made up\". "
+           "Do NOT write \"## Cuts\", \"## Real events told\", \"## Side footage\" or \"Never shown\" now: the owner reads the script first, and only after he approved it are you asked for those.")
+PHASE_2 = ("PHASE 2: FOR THE OTHER AGENTS. The owner approved the script below. Not one spoken word of it may change. Write now only what the editors need, in the form of your skill, and nothing else: "
+           "\"## Cuts\", \"## Real events told\", \"## Side footage\" and the line \"Never shown: ...\". Start your answer with the line \"## Cuts\".")
+LISTS = re.compile(r"^##\s+(?:cuts|real events|side footage)\b|^never shown\b", re.I | re.M)      # where the editors' lists begin in a script
+def spoken_only(text):
+    """what the owner reads at the approval: the title and the spoken parts, without the deductions, what is made up, the cuts and the lists"""
+    m = re.search(r"^##\s+(?!\d+\s)", text or "", re.M); return (text[:m.start()] if m else text or "").strip()
+def without_lists(text):
+    m = LISTS.search(text or ""); return (text[:m.start()] if m else text or "").strip()
+def has_cuts(text):
+    import script_check as SC
+    return bool(SC.parse(text or "")["cuts"])
 ROLES = {
     "analysis": {"steps": [("analysis", "code")], "tools": []},
-    "script_writer": {"steps": [("read", "code"), ("write", "agent"), ("check_script", "code"), ("approve", "code"), ("side", "code")], "gives": ["state", "game_full", "rules_full", "skeld", "models"], "tools": [], "turns": 6,
-                      "task": "Write the script of this game: the hook, the story, the cuts, the real events and the side footage, in the form of your skill."},
+    "script_writer": {"steps": [("read", "code"), ("write", "agent"), ("approve", "code"), ("cuts", "agent"), ("check_script", "code"), ("side", "code")], "gives": ["state", "game_full", "rules_full", "skeld", "models"], "tools": [], "turns": 6,
+                      "task": PHASE_1, "tasks": {"cuts": PHASE_2}},      # phase 1: the script alone, for the owner; phase 2, only after his yes: the cuts and lists for the other agents
     "voice_writer": {"steps": [("read_voice", "code"), ("voice_write", "agent"), ("voice_ok", "code"), ("voice", "code"), ("setup", "code")], "gives": ["script", "example"], "tools": [], "turns": 4,
                      "task": "Write the voice file of THE APPROVED SCRIPT, in the form of your skill."},
     "allocator": {"steps": [("allocate", "agent"), ("place", "code")], "gives": ["lines", "words", "cuts", "files"], "tools": ["look"], "turns": 12,
@@ -72,7 +86,7 @@ class SkillRun(Run):
             r = role(aid)
             for sid, how in r["steps"]:
                 s = {"id": sid if sid not in [x["id"] for x in steps] else f"{aid}_{sid}", "title": self.defs[aid]["title"] if how == "agent" else f"{self.defs[aid]['title']}: {sid.replace('_', ' ')}", "box": aid, "agent": aid if how == "agent" else None,
-                     "code": how == "code", "code_name": sid if how == "code" else None, "needs": [prev] if prev else [], "each": None, "back_to": None, "rounds": 0, "gives": list(r.get("gives") or []) if how == "agent" else [], "task": r.get("task", ""), "off": False, "about": ""}
+                     "code": how == "code", "code_name": sid if how == "code" else None, "needs": [prev] if prev else [], "each": None, "back_to": None, "rounds": 0, "gives": list(r.get("gives") or []) if how == "agent" else [], "task": (r.get("tasks") or {}).get(sid) or r.get("task", ""), "off": False, "about": ""}
                 steps.append(s); prev = s["id"]
         g = {k: str(v) for k, v in (given or {}).items() if k in ("recording", "folder", "state", "project") and v}; g["stickers"] = "none"; self.lines = {}
         folder = g.get("folder")
@@ -113,7 +127,7 @@ class SkillRun(Run):
             while time.time() - t0 < float(os.environ.get("SKILL_STAND_IN_WAIT") or 0):
                 if self.state != "run": raise RuntimeError("stopped")
                 time.sleep(0.1)
-            return str(json.load(open(STAND_IN, encoding="utf-8")).get(job["agent"]) or f"(stand-in {job['agent']})")
+            d = json.load(open(STAND_IN, encoding="utf-8")); return str(d.get(f"{job['agent']}:{job['step']}") or d.get(job["agent"]) or f"(stand-in {job['agent']})")
         with self.guard:
             if self.state != "run": raise RuntimeError("stopped")
             if not w: w = self.workers[job["id"]] = crew.Worker(f"Crew {self.id}: {job['title']}", a, (self.app.address, self.app.key), self.program(), self.heard(job))
@@ -237,40 +251,55 @@ class SkillRun(Run):
         f = os.path.join(self.folder(), "script", "approved.txt")
         return os.path.isfile(f) and open(f, encoding="utf-8").read().strip() == os.path.basename(self.data.get("script_file") or "-")
     def code_check_script(self, job):
-        """the code check of cuts, chat lines and colour: what is wrong goes back to the same script writer once"""
-        if getattr(self, "given_script", False): return "The script came from the folder: it was not written again.", []
+        """after the cuts were written: the code check of cuts, chat lines and colour. What is wrong goes back to the same script writer once; the approved spoken words stay as they are"""
+        if getattr(self, "given_script", False) and not getattr(self, "cuts_written", False) and not getattr(self, "rewritten", False): self.data["script"] = self.data["draft"]; return "The script came from the folder: it was not written again.", []
         import script_check as SC
         st, rec = self.state_file(), str(self.given.get("recording") or ""); rec = rec if os.path.isfile(rec) else None
         r = SC.check(self.data.get("draft", ""), st, rec); found = r["issues"]
         if found:
-            w = next(j for j in self.jobs if j["step"] == "write"); w.update(state="run", round=w["round"] + 1, now="Corrects what code found"); self.tell(True)
-            try: self.data["draft"] = self.ask(w, "Code checked your script. Correct exactly these and leave the rest word for word. Answer with the whole script again and nothing else.\n" + "\n".join(f"- {x['problem']} What to do: {x.get('fix', 'your choice')}" for x in found)).strip()
+            w = next((j for j in self.jobs if j["step"] == "cuts" and j["id"] in self.workers), None) or next(j for j in self.jobs if j["step"] == "write")
+            w.update(state="run", round=w["round"] + 1, now="Corrects what code found"); self.tell(True)
+            try:
+                head = "" if w["id"] in self.workers else self.message(next(x for x in self.steps if x["id"] == "cuts"), None)[0] + "\n\nTHE APPROVED SCRIPT WITH YOUR LISTS\n" + self.data["draft"] + "\n\n"
+                ans = self.ask(w, head + "Code checked your cuts and lists. Correct exactly these in \"## Cuts\", \"## Real events told\", \"## Side footage\" and \"Never shown\"; the spoken parts are approved and stay word for word. Answer with those lists again, starting with the line \"## Cuts\", and nothing else.\n" + "\n".join(f"- {x['problem']} What to do: {x.get('fix', 'your choice')}" for x in found)).strip()
+                m = LISTS.search(ans)
+                if m: self.data["draft"] = without_lists(self.data["draft"]) + "\n\n" + ans[m.start():].strip()
             finally: w.update(state="done", now="")
             r = SC.check(self.data["draft"], st, rec)
-        f = r["facts"]; self.write_script()
+        f = r["facts"]; self.write_full(); self.data["script"] = self.data["draft"]
         return f"{f['spoken_words']} words (about {f['voice_s']} s); {f['cuts']} cuts, {f['cuts_s']:.0f} s of footage; side footage: {len(f['side'])}" + ("; still wrong: " + "; ".join(x["problem"] for x in r["issues"]) if r["issues"] else (". Corrected once." if found else ". Nothing wrong.")), [{"at": x["at"], "text": f"{x['problem']} -> {x['fix']}", "fixed": False} for x in r["issues"]]
+    def write_full(self):
+        """the approved script with its cuts and lists: its own file, which counts as approved (the spoken words are the ones he approved)"""
+        f = getattr(self, "full_file", None) or free_name(os.path.join(self.folder(), "script", "1 - script with cuts.md")); self.full_file = f; os.makedirs(os.path.dirname(f), exist_ok=True)
+        with open(f, "w", encoding="utf-8") as h: h.write(self.data["draft"].strip() + "\n")
+        self.data["script_file"] = f; open(os.path.join(self.folder(), "script", "approved.txt"), "w", encoding="utf-8").write(os.path.basename(f) + "\n"); return f
     def write_script(self):
         f = free_name(os.path.join(self.folder(), "script", "1 - script to approve.md")); os.makedirs(os.path.dirname(f), exist_ok=True)
         with open(f, "x", encoding="utf-8") as h: h.write(self.data["draft"].strip() + "\n")
         self.data["script_file"] = f; return f
     def code_approve(self, job):
-        """the owner's first stop: is the script approved? His words go back to the script writer, until he approves"""
-        if self.approved(): self.data["script"] = self.data["draft"]; return "The script was approved before.", []
+        """the owner's first stop: is the script approved? He reads the script alone (no cuts, no lists). His words go back to the script writer, until he approves"""
+        if self.approved(): return "The script was approved before.", []
+        if not self.data.get("script_file"): self.write_script()
         while True:
             f = self.data["script_file"]; c = self.chat_of() if self.chat_of else None
-            if c and hasattr(c, "say"):                                        # the owner reads the script in the app, in the workflow's chat, above the question
-                try: c.say("claude", open(f, encoding="utf-8").read().strip())
+            if c and hasattr(c, "say"):                                        # the owner reads the script in the app, in the chat, above the question
+                try: c.say("claude", spoken_only(self.data["draft"]))
                 except OSError: pass
-            a = self.wait_owner(job, f"Is this script approved? It is in {f}", ["Approved", "Stop"])
+            a = self.wait_owner(job, "Is this script approved?", ["Approved", "Stop"])
             if a.lower().startswith("approved") or a.lower() in ("yes", "ok", "approve"):
-                open(os.path.join(self.folder(), "script", "approved.txt"), "w", encoding="utf-8").write(os.path.basename(f) + "\n"); self.data["script"] = self.data["draft"]; return f"You approved {os.path.basename(f)}.", []
+                open(os.path.join(self.folder(), "script", "approved.txt"), "w", encoding="utf-8").write(os.path.basename(f) + "\n"); return f"You approved {os.path.basename(f)}.", []
             if a.lower() in ("stop", "no", ""): raise Stopped("stopped at the script")
-            w = next(j for j in self.jobs if j["step"] == "write"); w.update(state="run", round=w["round"] + 1, now="Rewrites with your words"); self.tell(True)
+            w = next(j for j in self.jobs if j["step"] == "write"); w.update(state="run", round=w["round"] + 1, now="Rewrites with your words", model=self.defs[w["box"]]["model"]); self.tell(True)
             try:
-                head = "" if w["id"] in self.workers else "YOUR SCRIPT AS IT IS\n" + self.data["draft"] + "\n\n"
-                self.data["draft"] = self.ask(w, head + "The owner read your script and said:\n" + a + "\nRewrite it as he says; leave the rest word for word. Answer with the whole script again and nothing else.").strip()
+                said = "The owner read your script and said:\n" + a + "\nRewrite the script as he says; leave the rest word for word. Answer as in PHASE 1: the whole script again (title, the card line, the numbered parts, The hero's deductions, What is made up), no cuts and no lists, and nothing else."
+                if w["id"] in self.workers: text = said
+                else: text = self.message(next(x for x in self.steps if x["id"] == "write"), None)[0] + "\n\nYOUR SCRIPT AS IT IS\n" + without_lists(self.data["draft"]) + "\n\n" + said      # the app was closed since: the writer gets the game again
+                self.data["draft"] = without_lists(re.sub(r"^```\w*\n|```\s*$", "", self.ask(w, text).strip())); self.rewritten = True
             finally: w.update(state="done", now="")
             self.write_script()
+    def cuts_skipped(self):
+        return has_cuts(self.data.get("draft", ""))
     def code_side(self, job):
         """the owner's second stop, only when the script asks for side footage"""
         import script_check as SC
@@ -365,14 +394,20 @@ class SkillRun(Run):
             if s["code_name"] == "fit": self.fit_only = True
             r, iss = getattr(self, "code_" + s["code_name"])(job); job["report"], job["issues"] = r, iss; return
         if s["id"] == "write" and getattr(self, "given_script", False): job.update(model=None, report="The script in the folder is used."); job["state"] = "skipped"; return
+        if s["id"] == "cuts" and self.cuts_skipped(): job.update(model=None, report="The approved script has its cuts already."); return
         if s["id"] == "voice_write" and self.data.get("voice_file"): job.update(model=None, report="The voice file in the folder is used."); return
         if s["id"] == "animate" and not any(x.get("kind") == "animation" for x in self.data.get("slots", [])) and not any(i["todo"] for i in self.shots()): job.update(model=None, report="There is nothing to animate."); return
         self.fresh(); text, pics = self.message(s, None)
+        if s["id"] == "cuts": text += "\n\nTHE SCRIPT THE OWNER APPROVED\n" + self.data["draft"]
         if s["id"] == "workflow_review": text = "WHAT CODE FOUND (the fit check)\n" + str(next((j["report"] for j in self.jobs if j["step"] == "fit"), "")) + "\n\n" + text
         if s["id"] == "finish": text = "WHAT CODE LAID BY RULE\n" + "\n".join(str(j["report"]) for j in self.jobs if j["step"] in ("captions", "finish_rules")) + "\n\n" + text
         if s["agent"] not in ROLES: text = "THE APPROVED SCRIPT\n" + (self.data.get("script") or "(none)") + "\n\n" + text
         answer = self.ask(job, text, pics); job["report"] = answer; self.answers[s["id"]] = answer; self.keeps(s, answer)
-        if s["id"] == "write": self.data["draft"] = re.sub(r"^```\w*\n|```\s*$", "", answer.strip())
+        if s["id"] == "write": self.data["draft"] = re.sub(r"^```\w*\n|```\s*$", "", answer.strip()); self.write_script(); job["report"] = spoken_only(self.data["draft"])
+        if s["id"] == "cuts":
+            m = LISTS.search(answer)
+            if not m: raise RuntimeError("the script writer gave no cuts (a part starting with ## Cuts)")
+            self.data["draft"] = without_lists(self.data["draft"]) + "\n\n" + answer[m.start():].strip(); self.cuts_written = True; job["report"] = "The cuts and the lists for the editors are written."
         if s["agent"] not in ROLES:
             f = free_name(os.path.join(self.records(), f"{s['agent']}.md")); open(f, "x", encoding="utf-8").write(answer + "\n")
         d, L = self.issues_of(answer) if s["id"] in ("workflow_review", "review") else ({}, [])
@@ -418,7 +453,7 @@ class SkillRun(Run):
                 print("skill job", j["id"], repr(e), flush=True); w = self.workers.pop(j["id"], None); w and w.close()
                 if s["code"] or k == 2: j.update(state="failed", report=f"It did not work: {e}"); break
         j.update(now="", ended=time.time()); self.keep(); self.tell(True); self.progress(j)
-        if s["id"] not in ("write",): w = self.workers.pop(j["id"], None); w and w.close()
+        if s["id"] not in ("write", "cuts"): w = self.workers.pop(j["id"], None); w and w.close()
     def go(self):
         try: super().go()
         finally:
