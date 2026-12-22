@@ -18,7 +18,7 @@ button:disabled { opacity: .45; cursor: default; }
 .box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
 #left { grid-area: left; } #mid { grid-area: mid; } #right { grid-area: right; } #time { grid-area: time; } #flow { grid-area: flow; position: relative; }
 .head { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px; border-bottom: 1px solid var(--line); flex: none; }
-.head b { font-weight: 600; } .sp { flex: 1; } .dim { color: var(--dim); } .faint { color: var(--faint); }
+.head b { font-weight: 600; } #status.call { color: var(--warn); cursor: pointer; text-decoration: underline dotted; } .sp { flex: 1; } .dim { color: var(--dim); } .faint { color: var(--faint); }
 .body { flex: 1; min-height: 0; overflow: auto; padding: 10px; }
 .tabs { display: flex; gap: 4px; } .tabs button { border-color: transparent; background: none; color: var(--dim); } .tabs button.on { background: var(--panel2); color: var(--text); border-color: var(--line); }
 .pill { font-size: 11px; padding: 1px 8px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--line); color: var(--dim); }
@@ -221,6 +221,9 @@ let SPEED = 1, running = false, sel = "", follow = true, scale = 1, announced = 
 // what a box shows, from its steps
 function stateOf(a) { const S = a.steps; return S.some(s => s.state === "failed") ? "failed" : S.some(s => s.state === "working") ? "working" : S.some(s => s.gives.some(g => R[g].state === "approval")) ? "ask" : S.some(s => s.state === "check") ? "check" : S.every(s => s.state === "done") ? "done" : "idle"; }
 const spentOf = a => a.steps.reduce((n, s) => n + s.spent, 0);
+// the user is in the middle of writing: nothing may pull the page away from under his hands
+const typing = () => document.activeElement === $("#say") && $("#say").value.trim() !== "";
+const waiting = () => [...Object.values(R).filter(r => r.state === "approval" || r.state === "give").map(r => r.id), ...AG.filter(a => stateOf(a) === "failed").map(a => a.id)];
 
 // ---------- drawing ----------
 const canvas = $("#canvas"), wires = $("#wires"), scroll = $("#scroll");
@@ -264,7 +267,7 @@ function paint() {
     e.path.setAttribute("class", "wire" + (hold ? " hold" : live ? " live" : "")); if (e.head) e.head.setAttribute("class", "ah" + (live ? " live" : "")); (e.marks || []).forEach((m, i) => m.setAttribute("class", (m.tagName === "circle" ? "mk" : "mks") + (hold ? " hold" : ""))); }
   const w = AG.filter(a => stateOf(a) === "working").map(a => a.name), need = STEPS.some(s => s.state === "failed") || Object.values(R).some(r => r.state === "approval" || r.state === "give");
   $("#run").disabled = R.footage.state !== "ready"; $("#run").innerHTML = running ? "&#9632; Stop" : "&#9654; Run";
-  $("#status").textContent = R.footage.state !== "ready" ? "Drag a recording onto the workflow" : need ? "Waits for you" + (w.length ? " · working: " + w.join(", ") : "") : w.length ? "Working: " + w.join(", ") : announced ? "Finished" : running ? "Running" : "Stopped";
+  $("#status").classList.toggle("call", !!need); $("#status").textContent = R.footage.state !== "ready" ? "Drag a recording onto the workflow" : need ? "Waits for you: " + waiting().length + (w.length ? " · working: " + w.join(", ") : "") : w.length ? "Working: " + w.join(", ") : announced ? "Finished" : running ? "Running" : "Stopped";
   const total = STEPS.reduce((n, s) => n + s.spent, 0); $("#credits").textContent = total ? total.toLocaleString("en") + " credits" : ""; $("#notes").textContent = "Notes " + NOTES.filter(n => n.open).length; frame();
 }
 function size() { const h = scroll.clientHeight - 4; scale = Math.max(0.6, Math.min(1.2, h / H)); canvas.style.transform = `scale(${scale})`; const z = $("#sizer"); z.style.width = W * scale + "px"; z.style.height = H * scale + "px"; frame(); }
@@ -293,7 +296,7 @@ function line(who, text, buttons) {
 }
 function ask() { const a = byA[sel], r = R[sel]; $("#who").textContent = a ? a.name : r && r.maker ? r.maker.agent.name : "Video"; $("#say").placeholder = r && r.maker ? "Your note on " + r.name + (at != null && r.stage ? " at " + clock(at) : "") : "Write to " + (a ? a.name : "the video"); }
 function askApproval(r, s, after) {
-  select(r.id); show(r); if (r.asked) r.asked.querySelectorAll("button").forEach(b => b.disabled = true);
+  if (!typing()) { select(r.id); show(r); } if (r.asked) r.asked.querySelectorAll("button").forEach(b => b.disabled = true);
   r.asked = line(s.agent.name, after ? `Done with your note. I kept the rest of my work and changed only what the note touches. <b>${r.name} v${r.v}</b> waits for your approval before anything goes on.` : `<b>${r.name}</b> is ready. I stop here until you approve it.`,
     [["Approve", () => approve(r.id), true], ["Give feedback", () => { select(r.id); pendingNote = r.id; $("#say").focus(); }]]);
 }
@@ -321,7 +324,7 @@ function start(s) { s.mode = s.state === "check" ? "adjust" : ""; s.state = "wor
 function finish(s) {
   const a = s.agent;
   if (s.mode === "note") { const r = R[s.target]; r.v++; r.state = "approval"; r.afterNote = true; s.state = "done"; s.mode = ""; s.spent += Math.round(s.cr * 0.3); askApproval(r, s, true); return; }
-  if (s.failOnce) { const why = s.failOnce; s.failOnce = ""; s.state = "failed"; s.gives.forEach(g => R[g].state = "empty"); select(a.id); line(a.name, `I stopped: ${why}.`, [["Go on", () => { s.state = "todo"; running = true; paint(); }, true]]); return; }
+  if (s.failOnce) { const why = s.failOnce; s.failOnce = ""; s.state = "failed"; s.gives.forEach(g => R[g].state = "empty"); if (!typing()) select(a.id); line(a.name, `I stopped: ${why}.`, [["Go on", () => { s.state = "todo"; running = true; paint(); }, true]]); return; }
   const adj = s.mode === "adjust"; s.spent += Math.round(s.cr * (adj ? 0.25 : 1)); s.state = "done"; s.mode = ""; if (backOn === a.id) backOn = "";
   for (const g of s.gives) { const r = R[g]; r.v = Math.max(1, r.v + (adj ? 1 : r.v ? 0 : 1)); r.state = r.approval && !adj ? "approval" : "ready"; if (r.state === "approval") askApproval(r, s); }
   if (s.sendBack) { const b = byA[s.sendBack]; s.sendBack = ""; backOn = b.id; b.steps.forEach(recheck); recheck(s); show(b); line(a.name, `Two things are laid over each other at 1:12: a subtitle and a meme. I sent it back to <b>${b.name}</b>. Nothing for you to do.`); }
@@ -331,7 +334,7 @@ function tick() {
   if (running) {
     for (const s of STEPS) if (s.state === "working") { s.left -= 0.2 * SPEED; if (s.left <= 0) finish(s); }
     for (const s of STEPS) if ((s.state === "todo" || s.state === "check") && s.reads.every(ready) && (s.i === 0 || s.agent.steps[s.i - 1].state === "done")) start(s);
-    if (!askedSide && ready("side_ask") && R.side.state === "empty") { askedSide = true; R.side.state = "give"; show(R.side); tab("mat"); const give = how => () => { R.side.state = "ready"; R.side.v = 1; $("#sideitem").hidden = how === "none"; running = true; paint(); };
+    if (!askedSide && ready("side_ask") && R.side.state === "empty") { askedSide = true; R.side.state = "give"; if (!typing()) { show(R.side); tab("mat"); } const give = how => () => { R.side.state = "ready"; R.side.v = 1; $("#sideitem").hidden = how === "none"; running = true; paint(); };
       line("Script writer", "The script needs side footage: 2 short clips. Record them and drop them on <b>Side footage</b>. The rest goes on meanwhile.", [["I dropped them", give("some"), true], ["Go without", give("none")]]); }
     if (!announced && STEPS.every(s => s.state === "done") && Object.values(R).every(r => r.state === "ready")) { announced = true; running = false; select("final"); show(R.final); line("Final reviewer", "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note."); }
   }
@@ -398,6 +401,7 @@ $("#rec1").addEventListener("dragstart", e => e.dataTransfer.setData("text/plain
 scroll.addEventListener("dragover", e => { e.preventDefault(); scroll.classList.add("over"); }); scroll.addEventListener("dragleave", () => scroll.classList.remove("over"));
 scroll.addEventListener("drop", e => { e.preventDefault(); scroll.classList.remove("over"); give(); });
 $("#run").onclick = () => { running = !running; paint(); };
+let turn = 0; $("#status").onclick = () => { const L = waiting(); if (!L.length) return; const id = L[turn++ % L.length]; select(id); show(node(id)); };
 $("#follow").onclick = e => { follow = !follow; e.target.classList.toggle("on", follow); };
 $("#legendb").onclick = e => { $("#legend").hidden = !$("#legend").hidden; e.target.classList.toggle("on", !$("#legend").hidden); };
 $("#notes").onclick = () => line("Video", NOTES.length ? NOTES.map(n => `${n.open ? "open" : "closed"} · on ${R[n.on].name}: "${n.text.replace(/</g, "&lt;")}"`).join("<br>") : "No notes yet.");
