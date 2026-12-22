@@ -1,0 +1,519 @@
+{
+ "name": "Talking video",
+ "resources": [
+  {
+   "id": "footage",
+   "name": "Footage",
+   "kind": "video",
+   "type": "variable",
+   "x": 60,
+   "y": 80,
+   "about": "what was filmed of the subject, and older videos of the person"
+  },
+  {
+   "id": "notes",
+   "name": "Notes of the person",
+   "kind": "text",
+   "type": "variable",
+   "x": 60,
+   "y": 200,
+   "about": "his own thoughts and opinions about the subject"
+  },
+  {
+   "id": "conditions",
+   "name": "Conditions",
+   "kind": "text",
+   "type": "variable",
+   "x": 60,
+   "y": 320,
+   "about": "what may not be shown and until when; what the sponsor must have"
+  },
+  {
+   "id": "footage_list",
+   "name": "Footage list",
+   "kind": "list",
+   "type": "made",
+   "x": 460,
+   "y": 80,
+   "about": "what is seen in each stretch, what is unsure, what is private"
+  },
+  {
+   "id": "facts",
+   "name": "Facts",
+   "kind": "list",
+   "type": "made",
+   "x": 460,
+   "y": 320,
+   "about": "every number and name with its source"
+  },
+  {
+   "id": "script",
+   "name": "Script",
+   "kind": "text",
+   "type": "made",
+   "x": 860,
+   "y": 140,
+   "gate": true,
+   "about": "short paragraphs to say, each with what should be seen"
+  },
+  {
+   "id": "missing_pictures",
+   "name": "Missing pictures",
+   "kind": "list",
+   "type": "made",
+   "x": 860,
+   "y": 320,
+   "about": "what the script wants to show and nobody has filmed"
+  },
+  {
+   "id": "recording",
+   "name": "Recording of the talk",
+   "kind": "video",
+   "type": "variable",
+   "x": 1060,
+   "y": 140,
+   "about": "the person says the script to the camera, all takes",
+   "asked_by": "script"
+  },
+  {
+   "id": "extra_footage",
+   "name": "Extra footage",
+   "kind": "video",
+   "type": "variable",
+   "x": 1060,
+   "y": 320,
+   "about": "the missing pictures, filmed or found by the user",
+   "asked_by": "missing_pictures"
+  },
+  {
+   "id": "spoken_words",
+   "name": "Spoken words",
+   "kind": "text",
+   "type": "made",
+   "x": 1460,
+   "y": 80,
+   "about": "every take with its words, their seconds and which take is best"
+  },
+  {
+   "id": "say_again",
+   "name": "Say these again",
+   "kind": "list",
+   "type": "made",
+   "x": 1460,
+   "y": 200,
+   "about": "lines said wrong or missing, with the reason"
+  },
+  {
+   "id": "retakes",
+   "name": "Repeated lines",
+   "kind": "video",
+   "type": "variable",
+   "x": 1660,
+   "y": 200,
+   "about": "the lines said again by the person",
+   "asked_by": "say_again"
+  },
+  {
+   "id": "talk_cut",
+   "name": "The talk, cut",
+   "kind": "change",
+   "type": "made",
+   "x": 2060,
+   "y": 140,
+   "gate": true,
+   "about": "the clean talk; everything after hangs on its words"
+  },
+  {
+   "id": "picture_cut",
+   "name": "Pictures laid",
+   "kind": "change",
+   "type": "made",
+   "x": 2460,
+   "y": 80,
+   "about": "his face or a picture, for every second"
+  },
+  {
+   "id": "places",
+   "name": "Places",
+   "kind": "list",
+   "type": "made",
+   "x": 2460,
+   "y": 260,
+   "about": "second, spoken word, what appears, which part of the picture is free, where a subject ends"
+  },
+  {
+   "id": "graphics",
+   "name": "Graphics",
+   "kind": "change",
+   "type": "made",
+   "x": 2860,
+   "y": 200,
+   "about": "names, prices, cards, table, marks"
+  },
+  {
+   "id": "graphics_log",
+   "name": "Graphics log",
+   "kind": "log",
+   "type": "made",
+   "x": 2860,
+   "y": 320,
+   "about": "what moves, when and how long"
+  },
+  {
+   "id": "colour",
+   "name": "Colour",
+   "kind": "change",
+   "type": "made",
+   "x": 2860,
+   "y": 80,
+   "about": "one look over all cameras and rooms"
+  },
+  {
+   "id": "sound",
+   "name": "Sound",
+   "kind": "change",
+   "type": "made",
+   "x": 3260,
+   "y": 260,
+   "about": "clean voice, music at the turns, noises on movements"
+  },
+  {
+   "id": "review",
+   "name": "Final review",
+   "kind": "text",
+   "type": "made",
+   "x": 3660,
+   "y": 140,
+   "gate": true,
+   "about": "what the watcher found; the user sees the finished video here"
+  },
+  {
+   "id": "title_and_cover",
+   "name": "Title and cover idea",
+   "kind": "text",
+   "type": "made",
+   "x": 1460,
+   "y": 320,
+   "about": "several titles and cover ideas in words"
+  }
+ ],
+ "agents": [
+  {
+   "id": "footage_reader",
+   "name": "Footage reader",
+   "kind": "crew",
+   "model": "sonnet",
+   "x": 260,
+   "y": 80,
+   "reads": [
+    "footage",
+    "conditions"
+   ],
+   "instructions": "Know what was filmed and where, so nobody has to watch it again.",
+   "steps": [
+    {
+     "works": [
+      "watch each file",
+      "write down what is seen"
+     ],
+     "gives": [
+      "footage_list"
+     ],
+     "after": null
+    }
+   ],
+   "crew": {
+    "rule": "one per given file",
+    "size": "one file",
+    "jobs": []
+   }
+  },
+  {
+   "id": "fact_finder",
+   "name": "Fact finder",
+   "kind": "one",
+   "model": "sonnet",
+   "x": 260,
+   "y": 320,
+   "reads": [
+    "notes",
+    "conditions"
+   ],
+   "instructions": "One true number for everything that is said and shown.",
+   "steps": [
+    {
+     "works": [
+      "collect the facts with their sources"
+     ],
+     "gives": [
+      "facts"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "script_writer",
+   "name": "Script writer",
+   "kind": "one",
+   "model": "opus",
+   "x": 660,
+   "y": 200,
+   "reads": [
+    "notes",
+    "facts",
+    "footage_list",
+    "conditions"
+   ],
+   "instructions": "Turn the person's thoughts into a talk with one point that he can say his own way.",
+   "steps": [
+    {
+     "works": [
+      "write the script"
+     ],
+     "gives": [
+      "script"
+     ],
+     "after": null
+    },
+    {
+     "works": [
+      "list the pictures nobody has"
+     ],
+     "gives": [
+      "missing_pictures"
+     ],
+     "after": "script"
+    }
+   ]
+  },
+  {
+   "id": "take_listener",
+   "name": "Take listener",
+   "kind": "one",
+   "model": "sonnet",
+   "x": 1260,
+   "y": 140,
+   "reads": [
+    "recording",
+    "script",
+    "facts"
+   ],
+   "instructions": "Know every take, and ask at once for what must be said again.",
+   "steps": [
+    {
+     "works": [
+      "write down every take with its seconds",
+      "compare with the script and the facts"
+     ],
+     "gives": [
+      "spoken_words",
+      "say_again"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "talk_cutter",
+   "name": "Talk cutter",
+   "kind": "one",
+   "model": "opus",
+   "x": 1860,
+   "y": 140,
+   "reads": [
+    "recording",
+    "spoken_words",
+    "retakes",
+    "script"
+   ],
+   "instructions": "Leave the clean talk that everything else hangs on.",
+   "steps": [
+    {
+     "works": [
+      "choose the takes",
+      "cut the talk"
+     ],
+     "gives": [
+      "talk_cut"
+     ],
+     "after": null
+    }
+   ],
+   "waits": [
+    "retakes"
+   ]
+  },
+  {
+   "id": "picture_editor",
+   "name": "Picture editor",
+   "kind": "one",
+   "model": "opus",
+   "x": 2260,
+   "y": 140,
+   "reads": [
+    "talk_cut",
+    "script",
+    "footage",
+    "footage_list",
+    "extra_footage"
+   ],
+   "instructions": "Decide for every second what is seen, and give out the places to the others.",
+   "steps": [
+    {
+     "works": [
+      "lay the pictures",
+      "give out the places"
+     ],
+     "gives": [
+      "picture_cut",
+      "places"
+     ],
+     "after": null
+    }
+   ],
+   "waits": [
+    "extra_footage"
+   ]
+  },
+  {
+   "id": "graphics_maker",
+   "name": "Graphics maker",
+   "kind": "one",
+   "model": "opus",
+   "x": 2660,
+   "y": 260,
+   "reads": [
+    "places",
+    "talk_cut",
+    "facts",
+    "conditions"
+   ],
+   "instructions": "Make names and numbers readable at the moment they are spoken.",
+   "steps": [
+    {
+     "works": [
+      "draw and place the graphics"
+     ],
+     "gives": [
+      "graphics",
+      "graphics_log"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "colour_keeper",
+   "name": "Colour keeper",
+   "kind": "one",
+   "model": "sonnet",
+   "x": 2660,
+   "y": 80,
+   "reads": [
+    "picture_cut"
+   ],
+   "instructions": "Make all cameras and rooms look like one video.",
+   "steps": [
+    {
+     "works": [
+      "set the colour of each shot"
+     ],
+     "gives": [
+      "colour"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "sound_maker",
+   "name": "Sound maker",
+   "kind": "one",
+   "model": "sonnet",
+   "x": 3060,
+   "y": 260,
+   "reads": [
+    "talk_cut",
+    "places",
+    "graphics_log"
+   ],
+   "instructions": "Everything heard except the words.",
+   "steps": [
+    {
+     "works": [
+      "clean the voice",
+      "place music and noises",
+      "even the loudness"
+     ],
+     "gives": [
+      "sound"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "final_watcher",
+   "name": "Final watcher",
+   "kind": "one",
+   "model": "opus",
+   "x": 3460,
+   "y": 140,
+   "reads": [
+    "talk_cut",
+    "picture_cut",
+    "graphics",
+    "colour",
+    "sound",
+    "facts",
+    "conditions"
+   ],
+   "instructions": "Watch it as a stranger, and find what is wrong or may not be shown.",
+   "steps": [
+    {
+     "works": [
+      "watch the whole video",
+      "check numbers, conditions and the ad mark"
+     ],
+     "gives": [
+      "review"
+     ],
+     "after": null
+    }
+   ],
+   "finds": "send_back",
+   "back": [
+    "talk_cutter",
+    "picture_editor",
+    "graphics_maker",
+    "colour_keeper",
+    "sound_maker"
+   ]
+  },
+  {
+   "id": "packager",
+   "name": "Packager",
+   "kind": "one",
+   "model": "opus",
+   "x": 1260,
+   "y": 320,
+   "reads": [
+    "script",
+    "footage_list"
+   ],
+   "instructions": "The promise that the first sentence keeps.",
+   "steps": [
+    {
+     "works": [
+      "propose titles and covers"
+     ],
+     "gives": [
+      "title_and_cover"
+     ],
+     "after": null
+    }
+   ]
+  }
+ ]
+}

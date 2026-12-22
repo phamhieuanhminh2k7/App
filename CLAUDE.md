@@ -35,6 +35,16 @@ The owner's own app for making videos with agents, on this PC (a Python server a
 - A stress test ran seven large workflows through the engine with stand-in agents (`research\STRESS TEST.md`); the
   thirteen faults it found are repaired except one left on purpose (a script changed by a reviewer after approval does
   not come back to its gate). `python tools\stress_faults.py` shows each case in ten seconds.
+- **`research\breakdown\` is the newest and the one to read (2026-12-22):** six kinds of video (complex animation,
+  documentary, generated product ad, marketing campaign, Minecraft shorts, talking video), each from ONE real finished
+  video taken apart the owner's way (`BRIEF.md` there is the method, in his words). Start with `GAPS SIDE BY SIDE.md`:
+  seventeen things the app's logic cannot do, by how many kinds needed them (rows that live alone, asking back, one
+  fact followed through, a question with choices, a shelf above the video came back in all six), and the seven
+  assumptions of today's logic they come from. Each kind's folder has `BREAKDOWN.md`, `boxes.png` (drawn in the
+  builder), `boxes.json`, `WALK.md` (a cheap agent's questions). On paper only: nothing was run. The owner has not
+  judged it yet. `python tools\boxes_show.py --serve 8795` + `node tools\boxes_shots.mjs` draw the boxes again in a
+  separate copy of the app (its own skills folder `cache\breakdown\skills`, never the owner's).
+- `research\ASTRA.md`: what GPT-6.3 Astra (sees and hears) could do in the app, its limits and prices; read, not tested.
 - `research\simulation\` holds seven workflows designed on paper by the skill `workflow-builder` (take the video apart
   into components, attach them): one `WORKFLOW.md` per kind, `SIDE BY SIDE.md`, and `FOUNDATION.md` (a first, too
   coarse reading of their overlap: the owner wants it at the level of the smallest boxes, each with its reads, works,

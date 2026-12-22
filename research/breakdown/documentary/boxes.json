@@ -1,0 +1,529 @@
+{
+ "name": "Documentary",
+ "resources": [
+  {
+   "id": "topic",
+   "name": "Topic",
+   "kind": "text",
+   "type": "variable",
+   "x": 60,
+   "y": 160,
+   "about": "The story and what the user finds interesting in it"
+  },
+  {
+   "id": "sponsor_brief",
+   "name": "Sponsor brief",
+   "kind": "text",
+   "type": "variable",
+   "x": 60,
+   "y": 320,
+   "about": "What the sponsor pays for; may be left empty"
+  },
+  {
+   "id": "research",
+   "name": "Research",
+   "kind": "list",
+   "type": "made",
+   "x": 420,
+   "y": 200,
+   "gate": true,
+   "about": "Numbered facts with source, date, place and who; what is disputed; the angle"
+  },
+  {
+   "id": "archive_list",
+   "name": "Archive list",
+   "kind": "list",
+   "type": "made",
+   "x": 780,
+   "y": 80,
+   "about": "Real photos, clips and papers that exist: where, whose, which seconds, what is said"
+  },
+  {
+   "id": "script",
+   "name": "Script",
+   "kind": "text",
+   "type": "made",
+   "x": 1140,
+   "y": 200,
+   "about": "Rows: spoken words or a real clip, the fact numbers, what the viewer must see"
+  },
+  {
+   "id": "fact_check",
+   "name": "Fact check",
+   "kind": "text",
+   "type": "made",
+   "x": 1340,
+   "y": 320,
+   "gate": true,
+   "about": "Every claim checked; approved together with the script"
+  },
+  {
+   "id": "narration",
+   "name": "Narration",
+   "kind": "sound",
+   "type": "made",
+   "x": 1700,
+   "y": 300,
+   "about": "The narrator's voice, with every word timed"
+  },
+  {
+   "id": "sound_line",
+   "name": "Sound line",
+   "kind": "list",
+   "type": "made",
+   "x": 1700,
+   "y": 220,
+   "about": "Seconds of every script row, with room for the real clips"
+  },
+  {
+   "id": "shot_list",
+   "name": "Shot list",
+   "kind": "list",
+   "type": "made",
+   "x": 2060,
+   "y": 200,
+   "about": "Every shot: seconds, kind, what it shows, who makes it, its source, what is used again"
+  },
+  {
+   "id": "picture_requests",
+   "name": "Picture requests",
+   "kind": "text",
+   "type": "made",
+   "x": 2060,
+   "y": 320,
+   "about": "What is missing and only the user can get"
+  },
+  {
+   "id": "user_pictures",
+   "name": "Pictures from the user",
+   "kind": "video",
+   "type": "variable",
+   "x": 2240,
+   "y": 320,
+   "asked_by": "picture_requests",
+   "about": "What the user fetched, bought or got leave for"
+  },
+  {
+   "id": "look_pictures",
+   "name": "Look pictures",
+   "kind": "video",
+   "type": "made",
+   "x": 2420,
+   "y": 60,
+   "gate": true,
+   "about": "One still of each place and each figure"
+  },
+  {
+   "id": "scene_shots",
+   "name": "Scene shots",
+   "kind": "video",
+   "type": "made",
+   "x": 2420,
+   "y": 140,
+   "about": "The rebuilt scenes, shot by shot"
+  },
+  {
+   "id": "picture_shots",
+   "name": "Picture shots",
+   "kind": "video",
+   "type": "made",
+   "x": 2420,
+   "y": 240,
+   "about": "Photos, photo wall, map and papers, moving"
+  },
+  {
+   "id": "labels",
+   "name": "Labels",
+   "kind": "change",
+   "type": "made",
+   "x": 2420,
+   "y": 320,
+   "about": "Date, place and source lines, chapter and title cards"
+  },
+  {
+   "id": "cut",
+   "name": "Cut",
+   "kind": "change",
+   "type": "made",
+   "x": 2780,
+   "y": 160,
+   "about": "All pictures laid on the sound line, with the real clips"
+  },
+  {
+   "id": "cut_log",
+   "name": "Cut log",
+   "kind": "log",
+   "type": "made",
+   "x": 2780,
+   "y": 280,
+   "about": "What stands where, and which sources were really used"
+  },
+  {
+   "id": "sound_layer",
+   "name": "Music and effects",
+   "kind": "change",
+   "type": "made",
+   "x": 3140,
+   "y": 140,
+   "about": "Music, effects and quiet places under the voice"
+  },
+  {
+   "id": "package",
+   "name": "Title, thumbnail, sources",
+   "kind": "text",
+   "type": "made",
+   "x": 3140,
+   "y": 320,
+   "about": "Titles, a thumbnail idea, description, public source list"
+  },
+  {
+   "id": "review",
+   "name": "Review",
+   "kind": "text",
+   "type": "made",
+   "x": 3500,
+   "y": 200,
+   "about": "What was sent back and what the user should look at"
+  }
+ ],
+ "agents": [
+  {
+   "id": "researcher",
+   "name": "Researcher",
+   "kind": "one",
+   "model": "opus",
+   "x": 240,
+   "y": 200,
+   "reads": [
+    "topic"
+   ],
+   "instructions": "Turn a topic into facts that can be trusted, each with its source",
+   "steps": [
+    {
+     "works": [
+      "find and read the sources",
+      "write the numbered facts, the disputes and the angle"
+     ],
+     "gives": [
+      "research"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "archive_finder",
+   "name": "Archive finder",
+   "kind": "one",
+   "model": "sonnet",
+   "x": 600,
+   "y": 80,
+   "reads": [
+    "research"
+   ],
+   "instructions": "Find the real pictures and voices of this story, with owner and rights",
+   "steps": [
+    {
+     "works": [
+      "search photos, clips and papers",
+      "note source, rights and the good seconds"
+     ],
+     "gives": [
+      "archive_list"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "script_writer",
+   "name": "Script writer",
+   "kind": "one",
+   "model": "opus",
+   "x": 960,
+   "y": 200,
+   "reads": [
+    "research",
+    "archive_list",
+    "sponsor_brief"
+   ],
+   "instructions": "Tell the facts as a story, around the real voices that exist",
+   "steps": [
+    {
+     "works": [
+      "write the script in rows"
+     ],
+     "gives": [
+      "script"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "fact_checker",
+   "name": "Fact checker",
+   "kind": "one",
+   "model": "opus",
+   "x": 1240,
+   "y": 320,
+   "reads": [
+    "script",
+    "research"
+   ],
+   "instructions": "Be the second pair of eyes: every claim must stand on its source",
+   "steps": [
+    {
+     "works": [
+      "check every row against its source"
+     ],
+     "gives": [
+      "fact_check"
+     ],
+     "after": null
+    }
+   ],
+   "finds": "send_back",
+   "back": [
+    "script_writer",
+    "researcher"
+   ]
+  },
+  {
+   "id": "narrator",
+   "name": "Narrator",
+   "kind": "tool",
+   "x": 1520,
+   "y": 260,
+   "reads": [
+    "script",
+    "fact_check"
+   ],
+   "instructions": "Speak the approved script and give the seconds everything else hangs on",
+   "steps": [
+    {
+     "works": [
+      "speak the rows",
+      "leave room for the real clips"
+     ],
+     "gives": [
+      "narration",
+      "sound_line"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "art_director",
+   "name": "Art director",
+   "kind": "one",
+   "model": "opus",
+   "x": 1880,
+   "y": 200,
+   "reads": [
+    "script",
+    "archive_list",
+    "sound_line"
+   ],
+   "instructions": "Give every second one picture, one maker and one place before anything dear is made",
+   "steps": [
+    {
+     "works": [
+      "give out the shots",
+      "say what is missing"
+     ],
+     "gives": [
+      "shot_list",
+      "picture_requests"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "scene_maker",
+   "name": "Scene maker",
+   "kind": "crew",
+   "model": "sonnet",
+   "x": 2240,
+   "y": 100,
+   "reads": [
+    "shot_list"
+   ],
+   "instructions": "Rebuild the moments no camera saw",
+   "steps": [
+    {
+     "works": [
+      "make one still of each place and figure"
+     ],
+     "gives": [
+      "look_pictures"
+     ],
+     "after": null
+    },
+    {
+     "works": [
+      "make the shots of each place"
+     ],
+     "gives": [
+      "scene_shots"
+     ],
+     "after": "look_pictures"
+    }
+   ],
+   "crew": {
+    "rule": "one per place",
+    "size": "all shots in that place",
+    "jobs": []
+   }
+  },
+  {
+   "id": "picture_animator",
+   "name": "Picture animator",
+   "kind": "one",
+   "model": "sonnet",
+   "x": 2240,
+   "y": 240,
+   "reads": [
+    "shot_list",
+    "archive_list",
+    "user_pictures"
+   ],
+   "instructions": "Make real pictures and written lines move",
+   "steps": [
+    {
+     "works": [
+      "animate photos, wall, map and papers",
+      "set the date, place and source lines"
+     ],
+     "gives": [
+      "picture_shots",
+      "labels"
+     ],
+     "after": null
+    }
+   ],
+   "waits": [
+    "user_pictures"
+   ]
+  },
+  {
+   "id": "editor",
+   "name": "Editor",
+   "kind": "one",
+   "model": "opus",
+   "x": 2600,
+   "y": 200,
+   "reads": [
+    "shot_list",
+    "sound_line",
+    "narration",
+    "archive_list",
+    "scene_shots",
+    "picture_shots",
+    "labels"
+   ],
+   "instructions": "Make one film of all the pieces",
+   "steps": [
+    {
+     "works": [
+      "lay the shots and the real clips on the sound line",
+      "build the teasers and the title sequence"
+     ],
+     "gives": [
+      "cut",
+      "cut_log"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "sound_maker",
+   "name": "Sound maker",
+   "kind": "one",
+   "model": "sonnet",
+   "x": 2960,
+   "y": 140,
+   "reads": [
+    "cut",
+    "cut_log",
+    "script"
+   ],
+   "instructions": "Give the film its music, effects and silences",
+   "steps": [
+    {
+     "works": [
+      "choose and lay music and effects"
+     ],
+     "gives": [
+      "sound_layer"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "packager",
+   "name": "Packager",
+   "kind": "one",
+   "model": "opus",
+   "x": 2960,
+   "y": 320,
+   "reads": [
+    "script",
+    "research",
+    "cut_log"
+   ],
+   "instructions": "Make people click for the right reason, and publish the sources",
+   "steps": [
+    {
+     "works": [
+      "write titles, thumbnail idea, description and source list"
+     ],
+     "gives": [
+      "package"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "final_reviewer",
+   "name": "Final reviewer",
+   "kind": "one",
+   "model": "opus",
+   "x": 3320,
+   "y": 200,
+   "reads": [
+    "cut",
+    "sound_layer",
+    "cut_log",
+    "shot_list",
+    "research"
+   ],
+   "instructions": "See the whole film once as a stranger and as a checker",
+   "steps": [
+    {
+     "works": [
+      "watch the film",
+      "compare it with the facts and the shot list"
+     ],
+     "gives": [
+      "review"
+     ],
+     "after": null
+    }
+   ],
+   "finds": "send_back",
+   "back": [
+    "script_writer",
+    "scene_maker",
+    "picture_animator",
+    "editor",
+    "sound_maker"
+   ]
+  }
+ ]
+}

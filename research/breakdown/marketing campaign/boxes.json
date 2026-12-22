@@ -1,0 +1,779 @@
+{
+ "name": "Marketing campaign",
+ "resources": [
+  {
+   "id": "client_brief",
+   "name": "Client's wish",
+   "kind": "text",
+   "type": "variable",
+   "x": 0,
+   "y": 80,
+   "about": "what is sold, to whom, where, by when, with how much money"
+  },
+  {
+   "id": "facts",
+   "name": "Facts and proof",
+   "kind": "list",
+   "type": "variable",
+   "x": 0,
+   "y": 145,
+   "about": "what may be claimed and what proves it; the client's own research"
+  },
+  {
+   "id": "brand_kit",
+   "name": "Brand kit",
+   "kind": "list",
+   "type": "variable",
+   "x": 0,
+   "y": 210,
+   "about": "logo, letters, colours, the line, the character, the song, what is forbidden, what may be used where and until when"
+  },
+  {
+   "id": "last_round",
+   "name": "What the last round taught",
+   "kind": "text",
+   "type": "variable",
+   "x": 0,
+   "y": 275,
+   "about": "empty for a first campaign"
+  },
+  {
+   "id": "brief",
+   "name": "Brief",
+   "kind": "text",
+   "type": "made",
+   "x": 400,
+   "y": 130,
+   "gate": true,
+   "about": "one page: goal, one message, audiences, what stays fixed, how it is judged"
+  },
+  {
+   "id": "market_notes",
+   "name": "Audience and place notes",
+   "kind": "list",
+   "type": "made",
+   "x": 400,
+   "y": 240,
+   "about": "per audience what makes them choose; per place its length, shape and rules"
+  },
+  {
+   "id": "idea",
+   "name": "The idea and its frame",
+   "kind": "text",
+   "type": "made",
+   "x": 800,
+   "y": 80,
+   "gate": true,
+   "about": "the one idea, and the parts every video shares"
+  },
+  {
+   "id": "scripts",
+   "name": "Scripts",
+   "kind": "text",
+   "type": "made",
+   "x": 800,
+   "y": 170,
+   "gate": true,
+   "about": "the scenes written once each, then one script per version"
+  },
+  {
+   "id": "versions",
+   "name": "Version table",
+   "kind": "list",
+   "type": "made",
+   "x": 800,
+   "y": 260,
+   "about": "one row per video: audience, place, length, shape, language, scenes, own or shared"
+  },
+  {
+   "id": "legal_lines",
+   "name": "Rules sheet",
+   "kind": "list",
+   "type": "made",
+   "x": 1200,
+   "y": 80,
+   "gate": true,
+   "about": "per version: the lines that must be on screen, what is not allowed, which right is missing"
+  },
+  {
+   "id": "draft",
+   "name": "Rough drafts",
+   "kind": "video",
+   "type": "made",
+   "x": 1200,
+   "y": 180,
+   "about": "still pictures with the words, one per version to be tested"
+  },
+  {
+   "id": "test_answers",
+   "name": "Answers of the test viewers",
+   "kind": "list",
+   "type": "variable",
+   "x": 1400,
+   "y": 250,
+   "asked_by": "draft",
+   "about": "what people of each audience felt, second by second"
+  },
+  {
+   "id": "test_report",
+   "name": "Test findings",
+   "kind": "list",
+   "type": "made",
+   "x": 1800,
+   "y": 250,
+   "about": "which scene of which version loses people, and why"
+  },
+  {
+   "id": "local_scripts",
+   "name": "Local scripts",
+   "kind": "text",
+   "type": "made",
+   "x": 2200,
+   "y": 120,
+   "gate": true,
+   "about": "each script as people there would say it, with its seconds"
+  },
+  {
+   "id": "plan",
+   "name": "Assignments",
+   "kind": "list",
+   "type": "made",
+   "x": 2600,
+   "y": 120,
+   "about": "per version and second: which scene, whose work, shared or own"
+  },
+  {
+   "id": "shoot_list",
+   "name": "Filming list",
+   "kind": "list",
+   "type": "made",
+   "x": 2600,
+   "y": 230,
+   "about": "what to film once, and what to film again per audience in the same place"
+  },
+  {
+   "id": "footage",
+   "name": "Footage",
+   "kind": "video",
+   "type": "variable",
+   "x": 2800,
+   "y": 300,
+   "asked_by": "shoot_list",
+   "about": "the filmed clips"
+  },
+  {
+   "id": "clip_notes",
+   "name": "Footage notes",
+   "kind": "list",
+   "type": "made",
+   "x": 3200,
+   "y": 300,
+   "about": "per clip: the scene, the usable seconds, what is wrong or missing"
+  },
+  {
+   "id": "voice",
+   "name": "Voices",
+   "kind": "sound",
+   "type": "made",
+   "x": 3200,
+   "y": 80,
+   "about": "the character's and the narrator's lines, per language"
+  },
+  {
+   "id": "voice_time",
+   "name": "Voice times",
+   "kind": "list",
+   "type": "made",
+   "x": 3200,
+   "y": 140,
+   "about": "every word with its second"
+  },
+  {
+   "id": "lead_cut",
+   "name": "Lead video",
+   "kind": "change",
+   "type": "made",
+   "x": 3600,
+   "y": 100,
+   "gate": true,
+   "about": "the most important version, cut"
+  },
+  {
+   "id": "version_cuts",
+   "name": "All other cuts",
+   "kind": "change",
+   "type": "made",
+   "x": 3600,
+   "y": 190,
+   "about": "every other version, from the same cut scenes"
+  },
+  {
+   "id": "cut_log",
+   "name": "Cut log",
+   "kind": "log",
+   "type": "made",
+   "x": 3600,
+   "y": 280,
+   "about": "per version: what lies where, and from which shared scene it comes"
+  },
+  {
+   "id": "character",
+   "name": "Character shots",
+   "kind": "change",
+   "type": "made",
+   "x": 4000,
+   "y": 100,
+   "about": "the character in every place kept for it, mouth per language"
+  },
+  {
+   "id": "character_log",
+   "name": "Character log",
+   "kind": "log",
+   "type": "made",
+   "x": 4000,
+   "y": 200,
+   "about": "where the character stands in the picture"
+  },
+  {
+   "id": "finish",
+   "name": "Titles, music, end card",
+   "kind": "change",
+   "type": "made",
+   "x": 4400,
+   "y": 120,
+   "about": "title words, subtitles, legal lines, end card, music, loudness, shapes"
+  },
+  {
+   "id": "finish_log",
+   "name": "Finish log",
+   "kind": "log",
+   "type": "made",
+   "x": 4400,
+   "y": 220,
+   "about": "what lies where"
+  },
+  {
+   "id": "review",
+   "name": "Review",
+   "kind": "list",
+   "type": "made",
+   "x": 4800,
+   "y": 220,
+   "about": "what was sent back and what is left"
+  },
+  {
+   "id": "final",
+   "name": "Finished videos",
+   "kind": "video",
+   "type": "made",
+   "x": 4800,
+   "y": 120,
+   "gate": true,
+   "about": "one file per row of the version table"
+  },
+  {
+   "id": "delivery",
+   "name": "Delivery list",
+   "kind": "list",
+   "type": "made",
+   "x": 5200,
+   "y": 120,
+   "about": "file names, place, day, text; and the request for the numbers"
+  },
+  {
+   "id": "numbers",
+   "name": "Numbers from the places",
+   "kind": "list",
+   "type": "variable",
+   "x": 5400,
+   "y": 240,
+   "asked_by": "delivery",
+   "about": "what each file did, weeks later"
+  },
+  {
+   "id": "learnt",
+   "name": "What we learnt",
+   "kind": "text",
+   "type": "made",
+   "x": 5800,
+   "y": 170,
+   "about": "what to keep, stop, change in the next round"
+  }
+ ],
+ "agents": [
+  {
+   "id": "brief_maker",
+   "name": "Brief maker",
+   "kind": "one",
+   "model": "opus",
+   "x": 200,
+   "y": 170,
+   "reads": [
+    "client_brief",
+    "facts",
+    "brand_kit",
+    "last_round"
+   ],
+   "instructions": "turn a wish into one page everybody can work from, then find what moves each audience and what each place asks",
+   "steps": [
+    {
+     "works": [
+      "find what is missing in the wish",
+      "write the brief"
+     ],
+     "gives": [
+      "brief"
+     ],
+     "after": null
+    },
+    {
+     "works": [
+      "look up each audience",
+      "look up the rules of each place"
+     ],
+     "gives": [
+      "market_notes"
+     ],
+     "after": "brief"
+    }
+   ]
+  },
+  {
+   "id": "writer",
+   "name": "Campaign writer",
+   "kind": "one",
+   "model": "opus",
+   "x": 600,
+   "y": 170,
+   "reads": [
+    "brief",
+    "market_notes",
+    "facts",
+    "brand_kit"
+   ],
+   "instructions": "one idea that carries every version, and the words of every version",
+   "steps": [
+    {
+     "works": [
+      "find the idea",
+      "fix the shared frame"
+     ],
+     "gives": [
+      "idea"
+     ],
+     "after": null
+    },
+    {
+     "works": [
+      "write every scene once",
+      "choose the scenes of each version",
+      "write each version for its own length"
+     ],
+     "gives": [
+      "scripts",
+      "versions"
+     ],
+     "after": "idea"
+    }
+   ]
+  },
+  {
+   "id": "rules_checker",
+   "name": "Rules checker",
+   "kind": "one",
+   "model": "opus",
+   "x": 1000,
+   "y": 80,
+   "reads": [
+    "scripts",
+    "versions",
+    "facts",
+    "brand_kit",
+    "market_notes"
+   ],
+   "instructions": "stop a wrong claim, a missing right or a missing legal line before money is spent",
+   "steps": [
+    {
+     "works": [
+      "check every claim",
+      "check every right",
+      "write the lines each version must carry"
+     ],
+     "gives": [
+      "legal_lines"
+     ],
+     "after": null
+    }
+   ],
+   "finds": "send_back",
+   "back": [
+    "writer"
+   ]
+  },
+  {
+   "id": "draft_maker",
+   "name": "Draft maker",
+   "kind": "tool",
+   "x": 1000,
+   "y": 200,
+   "reads": [
+    "scripts",
+    "versions"
+   ],
+   "instructions": "make the scripts visible cheaply so that strangers can judge them",
+   "steps": [
+    {
+     "works": [
+      "one still per scene",
+      "lay the stills to the script"
+     ],
+     "gives": [
+      "draft"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "test_reader",
+   "name": "Numbers reader (before filming)",
+   "kind": "one",
+   "model": "opus",
+   "x": 1600,
+   "y": 250,
+   "reads": [
+    "draft",
+    "test_answers",
+    "versions",
+    "brief"
+   ],
+   "instructions": "tell which scene to repair for which audience, and what is only luck",
+   "steps": [
+    {
+     "works": [
+      "read the answers per version and per scene"
+     ],
+     "gives": [
+      "test_report"
+     ],
+     "after": null
+    }
+   ],
+   "finds": "send_back",
+   "back": [
+    "writer"
+   ]
+  },
+  {
+   "id": "local_writer",
+   "name": "Local writers",
+   "kind": "crew",
+   "model": "opus",
+   "x": 2000,
+   "y": 120,
+   "reads": [
+    "scripts",
+    "versions",
+    "legal_lines",
+    "market_notes",
+    "test_report"
+   ],
+   "instructions": "the same job of each line in another language, in the same seconds",
+   "steps": [
+    {
+     "works": [
+      "write each script for its audience",
+      "count the seconds",
+      "translate back for the user"
+     ],
+     "gives": [
+      "local_scripts"
+     ],
+     "after": null
+    }
+   ],
+   "crew": {
+    "rule": "one subagent per language",
+    "size": "1 per language",
+    "jobs": []
+   }
+  },
+  {
+   "id": "allocator",
+   "name": "Allocator",
+   "kind": "one",
+   "model": "opus",
+   "x": 2400,
+   "y": 170,
+   "reads": [
+    "local_scripts",
+    "versions",
+    "legal_lines",
+    "brand_kit"
+   ],
+   "instructions": "decide what is made once and what per version, and give every maker its places",
+   "steps": [
+    {
+     "works": [
+      "divide the scenes into shared and own",
+      "give out the places",
+      "write the filming list"
+     ],
+     "gives": [
+      "plan",
+      "shoot_list"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "footage_reader",
+   "name": "Footage reader",
+   "kind": "crew",
+   "model": "sonnet",
+   "x": 3000,
+   "y": 300,
+   "reads": [
+    "footage",
+    "plan"
+   ],
+   "instructions": "know what was really filmed and what is missing",
+   "steps": [
+    {
+     "works": [
+      "look at each clip",
+      "mark the usable seconds",
+      "name what is missing"
+     ],
+     "gives": [
+      "clip_notes"
+     ],
+     "after": null
+    }
+   ],
+   "crew": {
+    "rule": "one subagent per clip",
+    "size": "1 per clip",
+    "jobs": []
+   }
+  },
+  {
+   "id": "voice_maker",
+   "name": "Voice maker",
+   "kind": "tool",
+   "x": 3000,
+   "y": 100,
+   "reads": [
+    "local_scripts"
+   ],
+   "instructions": "the character's and the narrator's lines in every language",
+   "steps": [
+    {
+     "works": [
+      "make each line",
+      "time every word"
+     ],
+     "gives": [
+      "voice",
+      "voice_time"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "editor",
+   "name": "Editor",
+   "kind": "one",
+   "model": "opus",
+   "x": 3400,
+   "y": 170,
+   "reads": [
+    "plan",
+    "clip_notes",
+    "voice",
+    "voice_time"
+   ],
+   "instructions": "cut every scene once, then build every version from the same scenes",
+   "steps": [
+    {
+     "works": [
+      "cut the scenes",
+      "build the lead video"
+     ],
+     "gives": [
+      "lead_cut"
+     ],
+     "after": null
+    },
+    {
+     "works": [
+      "build the other versions",
+      "write down what lies where"
+     ],
+     "gives": [
+      "version_cuts",
+      "cut_log"
+     ],
+     "after": "lead_cut"
+    }
+   ]
+  },
+  {
+   "id": "animator",
+   "name": "Character animator",
+   "kind": "one",
+   "model": "opus",
+   "x": 3800,
+   "y": 130,
+   "reads": [
+    "lead_cut",
+    "version_cuts",
+    "cut_log",
+    "voice_time",
+    "brand_kit"
+   ],
+   "instructions": "put the character into the places kept for it, the same character everywhere",
+   "steps": [
+    {
+     "works": [
+      "make each character shot once",
+      "fit the mouth per language"
+     ],
+     "gives": [
+      "character",
+      "character_log"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "side_things",
+   "name": "Side things",
+   "kind": "one",
+   "model": "sonnet",
+   "x": 4200,
+   "y": 170,
+   "reads": [
+    "cut_log",
+    "character",
+    "character_log",
+    "legal_lines",
+    "local_scripts",
+    "brand_kit"
+   ],
+   "instructions": "everything that lies over the picture or runs under it, per version and place",
+   "steps": [
+    {
+     "works": [
+      "title words and subtitles",
+      "legal lines",
+      "end card",
+      "music and loudness",
+      "other shapes"
+     ],
+     "gives": [
+      "finish",
+      "finish_log"
+     ],
+     "after": null
+    }
+   ],
+   "waits": [
+    "character",
+    "character_log"
+   ]
+  },
+  {
+   "id": "reviewer",
+   "name": "Reviewer",
+   "kind": "one",
+   "model": "opus",
+   "x": 4600,
+   "y": 170,
+   "reads": [
+    "finish",
+    "finish_log",
+    "character_log",
+    "cut_log",
+    "versions",
+    "brief",
+    "legal_lines"
+   ],
+   "instructions": "see each version as its own audience would, and the whole set side by side",
+   "steps": [
+    {
+     "works": [
+      "check each row against the table",
+      "compare the set",
+      "hand over what is good"
+     ],
+     "gives": [
+      "review",
+      "final"
+     ],
+     "after": null
+    }
+   ],
+   "finds": "send_back",
+   "back": [
+    "editor",
+    "animator",
+    "side_things"
+   ]
+  },
+  {
+   "id": "packer",
+   "name": "Packer",
+   "kind": "tool",
+   "x": 5000,
+   "y": 170,
+   "reads": [
+    "final",
+    "versions"
+   ],
+   "instructions": "no file goes out under a wrong name",
+   "steps": [
+    {
+     "works": [
+      "name the files",
+      "write the list per place and day"
+     ],
+     "gives": [
+      "delivery"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "results_reader",
+   "name": "Numbers reader (after it ran)",
+   "kind": "one",
+   "model": "opus",
+   "x": 5600,
+   "y": 170,
+   "reads": [
+    "numbers",
+    "delivery",
+    "versions",
+    "brief"
+   ],
+   "instructions": "what the campaign taught, without believing luck",
+   "steps": [
+    {
+     "works": [
+      "join the numbers to the rows",
+      "say what is known and what is not"
+     ],
+     "gives": [
+      "learnt"
+     ],
+     "after": null
+    }
+   ]
+  }
+ ]
+}

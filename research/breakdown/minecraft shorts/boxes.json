@@ -1,0 +1,584 @@
+{
+ "name": "Minecraft Shorts",
+ "resources": [
+  {
+   "id": "question",
+   "name": "Question",
+   "kind": "text",
+   "type": "variable",
+   "x": 60,
+   "y": 140,
+   "about": "what the user wants to know about the game, as loose as he likes"
+  },
+  {
+   "id": "house_look",
+   "name": "House look",
+   "kind": "text",
+   "type": "variable",
+   "x": 60,
+   "y": 260,
+   "about": "the channel's figure, lettering and habits"
+  },
+  {
+   "id": "game_access",
+   "name": "Game access",
+   "kind": "text",
+   "type": "variable",
+   "x": 60,
+   "y": 340,
+   "about": "where the user's game is, its version, and what may be done with it"
+  },
+  {
+   "id": "trial_plan",
+   "name": "Trial plan",
+   "kind": "text",
+   "type": "made",
+   "x": 460,
+   "y": 60,
+   "about": "what is tried, on which world, what counts as what"
+  },
+  {
+   "id": "results",
+   "name": "Results",
+   "kind": "list",
+   "type": "made",
+   "x": 460,
+   "y": 200,
+   "about": "every number, each with a name and how it was counted"
+  },
+  {
+   "id": "moments",
+   "name": "Moments",
+   "kind": "list",
+   "type": "made",
+   "x": 460,
+   "y": 300,
+   "about": "places in the world where something worth showing happens"
+  },
+  {
+   "id": "truth_notes",
+   "name": "Truth notes",
+   "kind": "log",
+   "type": "made",
+   "x": 860,
+   "y": 140,
+   "about": "what holds, and how strongly each number may be said"
+  },
+  {
+   "id": "script",
+   "name": "Script",
+   "kind": "text",
+   "type": "made",
+   "x": 1260,
+   "y": 120,
+   "gate": true,
+   "about": "the spoken lines, and what is seen under each"
+  },
+  {
+   "id": "voice_text",
+   "name": "Voice text",
+   "kind": "text",
+   "type": "made",
+   "x": 1260,
+   "y": 280,
+   "about": "the lines with pace and mood"
+  },
+  {
+   "id": "voice",
+   "name": "Voice",
+   "kind": "sound",
+   "type": "made",
+   "x": 1660,
+   "y": 340,
+   "about": "the narrator"
+  },
+  {
+   "id": "word_times",
+   "name": "Word times",
+   "kind": "list",
+   "type": "made",
+   "x": 1660,
+   "y": 240,
+   "about": "every word with its seconds"
+  },
+  {
+   "id": "shot_orders",
+   "name": "Shot orders",
+   "kind": "list",
+   "type": "made",
+   "x": 2060,
+   "y": 100,
+   "about": "per shot: seconds, place, what must happen, what must be seen"
+  },
+  {
+   "id": "label_orders",
+   "name": "Label orders",
+   "kind": "list",
+   "type": "made",
+   "x": 2060,
+   "y": 300,
+   "about": "per label: which number, when, in which part of the screen"
+  },
+  {
+   "id": "scenes",
+   "name": "Scenes",
+   "kind": "list",
+   "type": "made",
+   "x": 2460,
+   "y": 100,
+   "about": "per scene: the place, who is there, who does what at which moment"
+  },
+  {
+   "id": "takes",
+   "name": "Takes",
+   "kind": "list",
+   "type": "made",
+   "x": 2860,
+   "y": 60,
+   "about": "the recorded scenes: what happened, not yet a picture"
+  },
+  {
+   "id": "body_log",
+   "name": "Body log",
+   "kind": "log",
+   "type": "made",
+   "x": 2860,
+   "y": 180,
+   "about": "where each main figure is at every moment, and when it lands"
+  },
+  {
+   "id": "camera_moves",
+   "name": "Camera moves",
+   "kind": "list",
+   "type": "made",
+   "x": 3260,
+   "y": 120,
+   "about": "per shot: camera points, view, seconds"
+  },
+  {
+   "id": "stills",
+   "name": "Stills",
+   "kind": "list",
+   "type": "made",
+   "x": 3660,
+   "y": 60,
+   "gate": true,
+   "about": "three pictures per shot, in the order of the script"
+  },
+  {
+   "id": "clips",
+   "name": "Clips",
+   "kind": "video",
+   "type": "made",
+   "x": 3660,
+   "y": 160,
+   "about": "one upright clip per shot, without any words on it"
+  },
+  {
+   "id": "screen_log",
+   "name": "Screen log",
+   "kind": "log",
+   "type": "made",
+   "x": 3660,
+   "y": 260,
+   "about": "where the main figure and the busy parts are on the screen, by second"
+  },
+  {
+   "id": "the_cut",
+   "name": "The cut",
+   "kind": "change",
+   "type": "made",
+   "x": 4060,
+   "y": 200,
+   "about": "voice and clips together"
+  },
+  {
+   "id": "side_change",
+   "name": "Side things: change",
+   "kind": "change",
+   "type": "made",
+   "x": 4460,
+   "y": 160,
+   "about": "all that is laid over the film"
+  },
+  {
+   "id": "side_log",
+   "name": "Side things: log",
+   "kind": "log",
+   "type": "made",
+   "x": 4460,
+   "y": 280,
+   "about": "what was laid where, and which number it shows"
+  },
+  {
+   "id": "final_video",
+   "name": "Final video",
+   "kind": "video",
+   "type": "made",
+   "x": 4860,
+   "y": 140,
+   "about": "the finished Short"
+  },
+  {
+   "id": "review_notes",
+   "name": "Review notes",
+   "kind": "log",
+   "type": "made",
+   "x": 4860,
+   "y": 260,
+   "about": "what was seen, what was sent back, what is left for the user"
+  }
+ ],
+ "agents": [
+  {
+   "id": "experimenter",
+   "name": "Experimenter",
+   "kind": "one",
+   "model": "opus",
+   "x": 260,
+   "y": 140,
+   "reads": [
+    "question",
+    "game_access"
+   ],
+   "instructions": "Turn the question into a fair trial with fixed rules, and bring back true counts and the places where things happened.",
+   "steps": [
+    {
+     "works": [
+      "fix the question and its rules"
+     ],
+     "gives": [
+      "trial_plan"
+     ],
+     "after": null
+    },
+    {
+     "works": [
+      "run the trial",
+      "count",
+      "note the places"
+     ],
+     "gives": [
+      "results",
+      "moments"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "truth_checker",
+   "name": "Truth checker",
+   "kind": "one",
+   "model": "opus",
+   "x": 660,
+   "y": 140,
+   "reads": [
+    "trial_plan",
+    "results"
+   ],
+   "instructions": "Find what is wrong or unfair in the counting before anything is built on it.",
+   "steps": [
+    {
+     "works": [
+      "test the rules and the sums"
+     ],
+     "gives": [
+      "truth_notes"
+     ],
+     "after": null
+    }
+   ],
+   "finds": "send_back",
+   "back": [
+    "experimenter"
+   ]
+  },
+  {
+   "id": "script_writer",
+   "name": "Script writer",
+   "kind": "one",
+   "model": "opus",
+   "x": 1060,
+   "y": 200,
+   "reads": [
+    "results",
+    "moments",
+    "truth_notes"
+   ],
+   "instructions": "Tell the result as one question answered at the end, where every line can be shown.",
+   "steps": [
+    {
+     "works": [
+      "write the script"
+     ],
+     "gives": [
+      "script"
+     ],
+     "after": null
+    },
+    {
+     "works": [
+      "write the text for the voice"
+     ],
+     "gives": [
+      "voice_text"
+     ],
+     "after": "script"
+    }
+   ]
+  },
+  {
+   "id": "voice_maker",
+   "name": "Voice maker",
+   "kind": "tool",
+   "x": 1460,
+   "y": 280,
+   "reads": [
+    "voice_text"
+   ],
+   "instructions": "Speak the lines and time every word.",
+   "steps": [
+    {
+     "works": [
+      "make the voice",
+      "time the words"
+     ],
+     "gives": [
+      "voice",
+      "word_times"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "director",
+   "name": "Director",
+   "kind": "one",
+   "model": "opus",
+   "x": 1860,
+   "y": 160,
+   "reads": [
+    "script",
+    "word_times",
+    "moments",
+    "results"
+   ],
+   "instructions": "Give every word a picture, and give every maker its part and its place on the screen.",
+   "steps": [
+    {
+     "works": [
+      "share out the seconds",
+      "give out the places"
+     ],
+     "gives": [
+      "shot_orders",
+      "label_orders"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "scene_maker",
+   "name": "Scene maker",
+   "kind": "one",
+   "model": "opus",
+   "x": 2260,
+   "y": 100,
+   "reads": [
+    "shot_orders",
+    "moments",
+    "house_look",
+    "game_access"
+   ],
+   "instructions": "Make what happens inside the game: the place, the bodies, what moves and when.",
+   "steps": [
+    {
+     "works": [
+      "set the places",
+      "set the figures and their moves"
+     ],
+     "gives": [
+      "scenes"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "stage",
+   "name": "Game: play the scenes",
+   "kind": "tool",
+   "x": 2660,
+   "y": 100,
+   "reads": [
+    "scenes"
+   ],
+   "instructions": "Play each scene in the user's game once and keep the recording.",
+   "steps": [
+    {
+     "works": [
+      "set up",
+      "play",
+      "record"
+     ],
+     "gives": [
+      "takes",
+      "body_log"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "camera",
+   "name": "Camera",
+   "kind": "one",
+   "model": "opus",
+   "x": 3060,
+   "y": 120,
+   "reads": [
+    "shot_orders",
+    "takes",
+    "body_log"
+   ],
+   "instructions": "Choose from where, how near and how moving we see each shot.",
+   "steps": [
+    {
+     "works": [
+      "place and move the camera"
+     ],
+     "gives": [
+      "camera_moves"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "film",
+   "name": "Game: film",
+   "kind": "tool",
+   "x": 3460,
+   "y": 120,
+   "reads": [
+    "camera_moves",
+    "takes"
+   ],
+   "instructions": "Turn the recorded scenes and the camera moves into pictures, first a few, then all.",
+   "steps": [
+    {
+     "works": [
+      "take three pictures per shot"
+     ],
+     "gives": [
+      "stills"
+     ],
+     "after": null
+    },
+    {
+     "works": [
+      "film every shot",
+      "note where things are on the screen"
+     ],
+     "gives": [
+      "clips",
+      "screen_log"
+     ],
+     "after": "stills"
+    }
+   ]
+  },
+  {
+   "id": "cut",
+   "name": "Cut",
+   "kind": "tool",
+   "x": 3860,
+   "y": 200,
+   "reads": [
+    "clips",
+    "voice",
+    "shot_orders"
+   ],
+   "instructions": "Lay the clips under the voice.",
+   "steps": [
+    {
+     "works": [
+      "lay the clips"
+     ],
+     "gives": [
+      "the_cut"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "side_things",
+   "name": "Side things",
+   "kind": "one",
+   "model": "sonnet",
+   "x": 4260,
+   "y": 240,
+   "reads": [
+    "the_cut",
+    "label_orders",
+    "word_times",
+    "screen_log",
+    "body_log",
+    "results",
+    "house_look"
+   ],
+   "instructions": "Everything laid over the film: subtitles, counters, hearts, music and noises, without covering what matters.",
+   "steps": [
+    {
+     "works": [
+      "subtitles, counters, hearts",
+      "music and noises"
+     ],
+     "gives": [
+      "side_change",
+      "side_log"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "final_reviewer",
+   "name": "Final reviewer",
+   "kind": "one",
+   "model": "opus",
+   "x": 4660,
+   "y": 200,
+   "reads": [
+    "side_change",
+    "side_log",
+    "script",
+    "results"
+   ],
+   "instructions": "See the whole as a viewer does and hold every number against the results.",
+   "steps": [
+    {
+     "works": [
+      "watch the whole",
+      "compare the numbers"
+     ],
+     "gives": [
+      "final_video",
+      "review_notes"
+     ],
+     "after": null
+    }
+   ],
+   "finds": "send_back",
+   "back": [
+    "scene_maker",
+    "camera",
+    "side_things"
+   ]
+  }
+ ]
+}
