@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "app", "runtimeExecutable": "python", "runtimeArgs": ["engine/app.py", "example/i_solved_it/project.json", "--no-open", "--port", "8790"], "port": 8790 }
+    { "name": "app", "runtimeExecutable": "python", "runtimeArgs": ["engine/app.py", "example/i_solved_it/project.json", "--no-open", "--port", "8790"], "port": 8790 },
+    { "name": "design", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "8791", "--bind", "127.0.0.1", "--directory", "design"], "port": 8791 }
   ]
 }

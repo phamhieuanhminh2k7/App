@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skills: the skill page (design mock)</title>
+<style>
+:root { --bg: #0e0e10; --panel: #1a1b1e; --panel2: #232428; --line: #2c2d33; --line2: #43444d; --text: #e9e9ec; --dim: #9c9da6; --faint: #6c6d76; --acc: #e0825f; --ok: #4cc38a; --warn: #e5b454; --bad: #e5645f; --blue: #6aa7f0; }
+* { box-sizing: border-box; } [hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 13px/1.35 "Segoe UI", system-ui, sans-serif; overflow: hidden; user-select: none; }
+a { color: inherit; text-decoration: none; } a.go { background: var(--acc); color: #1a0f0a; font-weight: 600; border-radius: 6px; padding: 5px 11px; }
+button { font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+button:hover { border-color: var(--line2); } button.on { border-color: var(--acc); color: var(--acc); } button.prim { background: var(--acc); border-color: var(--acc); color: #1a0f0a; font-weight: 600; }
+button:disabled { opacity: .45; cursor: default; }
+input, select, textarea { font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; outline: none; min-width: 0; }
+input:focus, select:focus, textarea:focus { border-color: var(--line2); } textarea { resize: none; }
+::-webkit-scrollbar { width: 8px; height: 8px; } ::-webkit-scrollbar-thumb { background: var(--line2); border-radius: 4px; } ::-webkit-scrollbar-track { background: transparent; }
+#app { display: grid; height: 100vh; padding: 6px; gap: 6px; grid-template-columns: 250px minmax(0, 1fr) 340px; grid-template-rows: 26px minmax(0, 1fr); grid-template-areas: "top top top" "tree main right"; }
+#app.wide { grid-template-columns: minmax(0, 1fr) 340px; grid-template-areas: "top top" "main right"; } #app.wide #tree { display: none; }
+#listb { padding: 0 7px; line-height: 20px; }
+#top { grid-area: top; display: flex; align-items: center; gap: 8px; padding: 0 6px; color: var(--dim); } #top a:hover { color: var(--text); } #top b { color: var(--text); font-weight: 600; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.head { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px; border-bottom: 1px solid var(--line); flex: none; }
+.head b { font-weight: 600; } .sp { flex: 1; } .dim { color: var(--dim); } .faint { color: var(--faint); }
+.body { flex: 1; min-height: 0; overflow: auto; padding: 10px; }
+.pill { font-size: 11px; padding: 1px 8px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--line); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cut { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+/* the tree */
+#tree { grid-area: tree; } #tree .body { padding: 6px; }
+.row { display: flex; align-items: center; gap: 7px; height: 26px; padding: 0 8px 0 4px; border-radius: 5px; cursor: pointer; color: var(--text); } .row:hover { background: var(--panel2); } .row.on { background: #2b2420; color: var(--acc); }
+.row .ar { width: 16px; text-align: center; color: var(--faint); font-size: 10px; flex: none; } .row .ar.open { transform: rotate(90deg); } .row small { margin-left: auto; color: var(--faint); }
+.row .cnt { margin-left: 0; } .row .plus { margin-left: auto; padding: 0 6px; color: var(--faint); font-size: 15px; } .row .plus:hover { color: var(--acc); }
+.row.vid { padding-left: 27px; } .row.vid small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: transparent; border: 1.5px solid var(--faint); } .dot.finished { background: var(--ok); border-color: var(--ok); } .dot.waits { background: var(--warn); border-color: var(--warn); } .dot.working { background: var(--acc); border-color: var(--acc); }
+#main { grid-area: main; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+#sname { font-weight: 600; background: none; border-color: transparent; width: 138px; padding-left: 4px; } #sname:hover, #sname:focus { border-color: var(--line2); }
+/* the builder */
+#build { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+#flow { flex: 1; position: relative; } #edit { flex: none; height: 424px; max-height: 52%; position: relative; } #edit.small { height: 172px; }
+#status { position: absolute; left: 10px; bottom: 8px; max-width: 70%; font-size: 12px; padding: 3px 9px; border-radius: 6px; background: var(--panel2); border: 1px solid var(--line2); pointer-events: none; } #status:empty { display: none; } .vr { width: 1px; height: 18px; background: var(--line2); flex: none; }
+#mini { height: 26px; position: relative; flex: none; border-bottom: 1px solid var(--line); cursor: pointer; background: #151619; overflow: hidden; }
+#mini b, #mini i { position: absolute; border-radius: 2px; background: #5a5b66; } #mini b { height: 6px; } #mini i { height: 2px; } #mini .c { background: var(--acc); }
+#win { position: absolute; top: 2px; bottom: 2px; border: 1px solid var(--acc); border-radius: 4px; background: rgba(224, 130, 95, .1); pointer-events: none; }
+#view { flex: 1; min-height: 0; position: relative; overflow: hidden; cursor: grab; background-image: radial-gradient(#26272c 1px, transparent 1px); background-size: 18px 18px; }
+#view.drag { cursor: grabbing; } #view.link, #view.link .card, #view.link .chip { cursor: crosshair; }
+#canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; } #wires { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+.wire { fill: none; stroke: #6d6e79; stroke-width: 1.5; stroke-linejoin: round; pointer-events: none; } .wire.live { stroke: #8f909b; } .wire.back { stroke-dasharray: 5 5; stroke: var(--blue); opacity: .75; } .wire.selw { stroke: var(--acc); stroke-width: 2.2; opacity: 1; }
+.hit { fill: none; stroke: transparent; stroke-width: 11; pointer-events: stroke; cursor: pointer; }
+.mk { fill: var(--panel); stroke: #8f909b; stroke-width: 1.5; pointer-events: none; } .mks { fill: none; stroke: #8f909b; stroke-width: 1.5; stroke-linecap: round; pointer-events: none; }
+.ah { fill: #6d6e79; pointer-events: none; } .ah.live { fill: #8f909b; } .ah.on { fill: var(--blue); } .ah.selw { fill: var(--acc); }
+.card { position: absolute; width: 172px; min-height: 66px; background: var(--panel2); border: 1px solid var(--line2); border-radius: 8px; padding: 6px 8px 8px; cursor: pointer; }
+.card.crew { box-shadow: 4px 4px 0 -1px var(--panel2), 4px 4px 0 0 var(--line2), 8px 8px 0 -1px var(--panel2), 8px 8px 0 0 var(--line2); }
+.card.tool { border-style: dashed; }
+.card .ct { font-size: 12.5px; font-weight: 700; min-height: 17px; } .card .mb { font-size: 10px; color: var(--dim); }
+.card ol { margin: 4px 0 0; padding-left: 0; list-style-position: inside; font-size: 10.5px; color: var(--dim); } .card ol li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card ol li.after { list-style: none; color: var(--faint); font-size: 9.5px; text-transform: uppercase; letter-spacing: .05em; margin-top: 2px; }
+.chip { position: absolute; width: 150px; height: 28px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line2); display: flex; align-items: center; gap: 6px; padding: 0 9px; font-size: 11.5px; cursor: pointer; white-space: nowrap; }
+.chip span.n { overflow: hidden; text-overflow: ellipsis; flex: 1; } .chip i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--faint); flex: none; }
+.chip.variable { border-style: dashed; }
+.gate { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; transform: rotate(45deg); border-radius: 4px; background: #3a3018; border: 1.5px solid var(--warn); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.gate::after { content: ""; width: 5px; height: 9px; margin: -2px 0 0 0; border: solid var(--warn); border-width: 0 2px 2px 0; }
+.sel { outline: 2px solid var(--acc); outline-offset: 2px; }
+.menu { position: absolute; background: var(--panel2); border: 1px solid var(--line2); border-radius: 8px; padding: 4px; z-index: 6; box-shadow: 0 6px 20px #0008; } .menu div { display: flex; align-items: center; gap: 10px; padding: 5px 10px 5px 8px; border-radius: 5px; cursor: pointer; white-space: nowrap; } .menu div:hover { background: #303138; } .menu svg { overflow: visible; flex: none; } .menu .no { color: var(--faint); cursor: default; }
+#legend { position: absolute; right: 10px; top: 72px; background: var(--panel2); border: 1px solid var(--line2); border-radius: 8px; padding: 8px 12px; font-size: 12px; z-index: 5; } #legend div { display: flex; align-items: center; gap: 8px; margin: 5px 0; } #legend svg { flex: none; overflow: visible; } #legend .gate { position: static; margin: 0 14px 0 12px; width: 14px; height: 14px; } #legend .chip { position: static; width: 46px; height: 14px; }
+/* the editor */
+.cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 302px 284px minmax(0, 1fr); } .cols > div { padding: 10px; overflow: hidden auto; border-right: 1px solid var(--line); min-width: 0; } .cols > div:last-child { border: 0; }
+.cols .in { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; margin-top: 10px; } .in > div { min-width: 0; }
+.cols.two { grid-template-columns: 1fr 1fr; }
+.kv { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 7px 8px; align-items: start; } .kv > div:nth-child(odd) { color: var(--faint); padding-top: 3px; } .kv > div:nth-child(even) { min-height: 24px; padding-top: 1px; } .kv input, .kv select, .kv textarea { width: 100%; } .kv .plain { padding-top: 3px; color: var(--dim); }
+.grp { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); margin: 12px 0 6px; display: flex; align-items: center; min-height: 20px; } .grp:first-child { margin-top: 0; } .grp button, .lk { margin-left: auto; font-size: 11px; padding: 1px 8px; text-transform: none; letter-spacing: 0; color: var(--dim); }
+.tag { display: inline-block; font-size: 11px; line-height: 16px; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--line2); margin: 0 4px 4px 0; color: var(--dim); cursor: pointer; } .tag:hover { color: var(--text); }
+.tag.fixed { border-color: #6b5238; color: #d0a27a; } .tag.variable { border-style: dashed; } .tag.add { border-style: dashed; background: none; } .x { color: var(--faint); cursor: pointer; padding: 0 0 0 5px; } .x:hover { color: var(--bad); }
+.work { display: grid; grid-template-columns: 16px minmax(0, 1fr) 16px; gap: 3px 5px; align-items: center; margin-bottom: 7px; } .work > .nr { color: var(--faint); text-align: right; } .work .gv { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; } .work .gv select, .kv select.mini { width: auto; font-size: 11px; padding: 0 2px; height: 19px; color: var(--dim); margin: 0 4px 4px 0; max-width: 150px; } .work .gv select.gsel { width: 20px; appearance: none; text-align: center; padding: 0; border-style: dashed; border-radius: 10px; } .work .gv .faint { font-size: 11px; margin: 0 6px 4px 0; }
+.li { display: flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 4px; background: var(--panel2); font-size: 12px; } .chk { flex: 1; min-width: 0; outline: none; user-select: text; cursor: text; overflow-wrap: anywhere; } .li small { color: var(--faint); display: block; font-size: 10.5px; } .li .x { margin-left: auto; } .li.new { border-color: var(--acc); }
+#instr { width: 100%; height: 132px; display: block; font-size: 12px; line-height: 1.45; user-select: text; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; } th { position: sticky; top: 0; background: var(--panel); text-align: left; font-weight: 400; color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; padding: 7px 10px; border-bottom: 1px solid var(--line); } td { padding: 6px 10px; border-bottom: 1px solid var(--line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dim); } td:first-child { color: var(--text); font-weight: 600; } tbody tr { cursor: pointer; } tbody tr:hover { background: var(--panel2); }
+/* chat */
+#right { grid-area: right; } #lines { display: flex; flex-direction: column; gap: 8px; user-select: text; }
+.ln2 { max-width: 92%; padding: 7px 10px; border-radius: 8px; background: var(--panel2); border: 1px solid var(--line); overflow-wrap: anywhere; } .ln2 .w { font-size: 11px; color: var(--acc); margin-bottom: 2px; } .ln2.you { align-self: flex-end; background: #2b2420; border-color: #4a372c; } .ln2.you .w { display: none; }
+.say { display: flex; gap: 6px; padding: 8px; border-top: 1px solid var(--line); flex: none; } .say textarea { flex: 1; padding: 6px 8px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top"></div>
+  <section class="box" id="tree"><div class="head"><b>Skills</b><span class="sp"></span><button id="newskill">New skill</button></div><div class="body" id="rows"></div></section>
+  <div id="main">
+    <div id="build">
+      <section class="box" id="flow">
+        <div class="head">
+          <input id="sname" title="Name of the skill"><select id="branch" title="Branch"></select><button id="up">Up to main</button><span class="vr"></span>
+          <button id="addA">+ Agent</button><button id="addR">+ Resource</button><button id="linkb">Link &#9662;</button><button id="gateb">Gate</button><button id="del">Delete</button>
+          <span class="sp"></span><button id="legendb">Legend</button><a class="go" href="workflow page.html">New video</a>
+        </div>
+        <div id="mini"></div>
+        <div id="view"><div id="canvas"></div><div id="status" class="dim cut"></div></div>
+        <div class="menu" id="linkm" hidden></div>
+        <div id="legend" hidden></div>
+      </section>
+      <section class="box" id="edit"></section>
+    </div>
+  </div>
+  <section class="box" id="right">
+    <div class="head"><b>Chat</b><span id="who" class="pill"></span></div>
+    <div class="body" id="lines"></div>
+    <div class="say"><textarea id="say" rows="2"></textarea><button id="send" class="prim">&#8593;</button></div>
+  </section>
+</div>
+<input type="file" id="files" multiple hidden>
+<script>
+// A design mock: nothing here runs a model, makes a sound or saves anything. A reload brings the sample data back.
+const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const CW = 172, PW = 150, PH = 28, SC = 0.92, VIDEO = "workflow page.html";
+
+// ---------- the sample skills ----------
+// res = resources. type: variable (you give it) or made. Fixed ones live inside an agent (its "fixed"). approval = the work stops there (the gate).
+// ag = agents. A work gives resources; a work with "after" starts once that resource has the approval.
+// links = what goes INTO an agent: resource -> agent ("" gives, crew, wait, back), or resource -> resource (give: waits for you).
+const w = (t, gives = [], after = "") => ({ t, gives, after });
+const agent = o => ({ kind: "one", model: "Opus 5.6", crew: "", rule: "", fixed: [], always: [], works: [], breaks: "once", finds: "", instr: "", examples: [], checks: [], rules: [], ...o });
+const res = (name, kind, x, y, o) => ({ name, kind, x, y, type: "made", approval: false, ...(o || {}) });
+function amongUs() {
+  return {
+    res: {
+      footage: res("Footage", "video", 16, 200, { type: "variable" }), translation: res("Footage translation", "text", 418, 200), script: res("Script", "text", 820, 200, { approval: true }),
+      voice_ins: res("Voice instruction", "text", 1050, 105), model_script: res("Model script", "text", 1050, 170), cutouts: res("Cut-out footage", "video and text", 1050, 215), side_ask: res("Side footage request", "list", 1050, 300),
+      side: res("Side footage", "video", 1240, 300, { type: "variable" }), voice: res("Voice", "sound", 1452, 85), voice_time: res("Voice timeline", "list", 1452, 125), side_cut: res("Side cut-outs", "video and text", 1642, 300),
+      assign: res("Assignments", "list", 2052, 190, { approval: true }), cut: res("Change: the cut", "video", 2290, 190), fx_log: res("Effects: log", "list", 2502, 60), fx: res("Effects: change", "video", 2502, 100),
+      an: res("Animation: change", "video", 2502, 290), an_log: res("Animation: log", "list", 2502, 330), sd: res("Side things: change", "video", 2912, 175), sd_log: res("Side things: log", "list", 2912, 215),
+      review: res("Workflow review", "list", 3322, 195), final: res("Final video", "video", 3724, 195),
+    },
+    ag: [
+      agent({ id: "analysis", name: "Footage analysis", kind: "crew", model: "Sonnet 5.6", crew: "2 jobs per part", x: 206, y: 200, rule: "The game is cut into parts. Each part gets two subagents with different jobs: events, places. Code joins their lines.",
+        works: [w("events: what happens"), w("places: where he is, who is there"), w("join into one translation", ["translation"])],
+        instr: "Read the pictures at 1 frame a second.\nOne line per second: the time, then what is seen.\nWrite only what is on the screen.\nA name that cannot be read: write \"unreadable\".", examples: ["translation of Video 4.txt"], checks: ["Every second has a line", "No line without a time"], rules: [{ t: "Say the colour of every player in the room.", d: "18 Dec", v: "Video 4" }] }),
+      agent({ id: "writer", name: "Script writer", x: 608, y: 200, fixed: ["Approved scripts (5)", "Narrator's character"],
+        works: [w("write the script", ["script"]), w("voice instruction", ["voice_ins"], "script"), w("model script", ["model_script"], "script"), w("cut out the footage", ["cutouts"], "script"), w("ask for side footage", ["side_ask"], "script")],
+        instr: "Read the whole translation before the first line.\nOpen with the question the viewer wants answered.\nParts: hook, bridge, clues, the catch, the ending.\nEvery clue is something seen in the footage, with its time.\nWrite in the narrator's character.\nShort sentences. No word the narrator would not say.",
+        examples: ["script of Video 3.txt", "script of Video 4.txt", "script of Video 5.txt"], checks: ["Every clue has a time in the footage", "The hook does not name the impostor", "Under 180 seconds when read"],
+        rules: [{ t: "Keep the secret until the catch.", d: "20 Dec", v: "Video 5" }, { t: "Say why a clue matters right after it.", d: "18 Dec", v: "Video 4" }, { t: "The bridge is one sentence.", d: "15 Dec", v: "Video 3" }] }),
+      agent({ id: "voice_tool", name: "Voice maker", kind: "tool", x: 1240, y: 105, works: [w("make the voice", ["voice"]), w("time every word", ["voice_time"])], instr: "Voice: the narrator of this skill.\nOne sound file per line.\nLines that did not change are not made again.", checks: ["Every line has a sound file"] }),
+      agent({ id: "side_an", name: "Side footage analysis", kind: "crew", model: "Sonnet 5.6", crew: "1 per clip", x: 1430, y: 300, rule: "One subagent per clip.", works: [w("review each clip"), w("cut out and translate", ["side_cut"])], instr: "Compare each clip with what the request asked for.\nCut out the usable seconds.\nTranslate them like the game footage.", checks: ["Every clip has a verdict"] }),
+      agent({ id: "alloc", name: "Allocator", x: 1840, y: 190, works: [w("allocate the parts", ["assign"]), w("cut the video", ["cut"], "assign")], instr: "For each part of the script: which footage, which resource, which agent.\nThe picture shows what the voice says at that second.\nNo second without a picture.", checks: ["No gap in the timeline", "Every part has footage"], rules: [{ t: "Hold a clue on screen for at least 2 seconds.", d: "20 Dec", v: "Video 5" }] }),
+      agent({ id: "fxa", name: "Effects", x: 2290, y: 80, fixed: ["Effects and memes (42)"], always: ["model_script", "voice_time"], works: [w("effects and memes", ["fx", "fx_log"])], instr: "Work only on the parts assigned to you.\nAn effect starts on the word it belongs to.\nWrite every change in the log with its time.", examples: ["effects of Video 5.mp4"], checks: ["Every effect is in the log"], rules: [{ t: "Never the same meme twice in one video.", d: "15 Dec", v: "Video 3" }] }),
+      agent({ id: "ana", name: "Animation", x: 2290, y: 310, fixed: ["Sticker library"], always: ["model_script", "voice_time"], works: [w("animations", ["an", "an_log"])], instr: "Work only on the parts assigned to you.\nStickers come from the library.\nWrite every change in the log with its time.", examples: ["animation of Video 5.mp4"], checks: ["Every animation is in the log"] }),
+      agent({ id: "sda", name: "Side things", model: "Sonnet 5.6", x: 2700, y: 195, fixed: ["Music and sounds"], always: ["model_script", "voice_time"], works: [w("subtitles"), w("music and sounds"), w("nothing laid over another", ["sd", "sd_log"])], instr: "Subtitles follow the voice timeline.\nMusic stays under the voice.\nMove a subtitle that covers an effect.", checks: ["Every word has a subtitle", "Nothing covers a subtitle"] }),
+      agent({ id: "wrev", name: "Workflow reviewer", x: 3110, y: 195, finds: "back", works: [w("read every change log"), w("find what overlaps", ["review"])], instr: "Compare the three logs second by second.\nName the agent, the time and the problem.", checks: ["Every problem names one agent"] }),
+      agent({ id: "frev", name: "Final reviewer", x: 3512, y: 195, finds: "tell", works: [w("watch the whole video", ["final"])], instr: "Watch from the first second to the last.\nCompare with the approved script.", checks: ["The length matches the voice"] }),
+    ],
+    links: [["footage", "analysis", "crew"], ["translation", "writer"], ["voice_ins", "voice_tool"], ["side_ask", "side", "give"], ["side", "side_an", "crew"], ["model_script", "alloc"], ["voice_time", "alloc"], ["cutouts", "alloc"], ["side_cut", "alloc"], ["assign", "fxa"], ["assign", "ana"],
+      ["fx", "sda", "wait"], ["an", "sda", "wait"], ["cut", "sda"], ["fx_log", "wrev"], ["an_log", "wrev"], ["sd_log", "wrev"], ["review", "frev"], ["review", "fxa", "back"], ["review", "sda", "back"], ["review", "ana", "back"]].map(([from, to, kind]) => ({ from, to, kind: kind || "" })),
+  };
+}
+function mandarin() {
+  return { res: { idea: res("Story idea", "text", 16, 190, { type: "variable" }), story: res("Story", "text", 418, 190, { approval: true }), lines: res("Voice instruction", "text", 648, 150), pics: res("Picture list", "list", 648, 230), voice: res("Voice", "sound", 1050, 150), final: res("Final video", "video", 1452, 190) },
+    ag: [agent({ id: "sw", name: "Story writer", x: 206, y: 190, fixed: ["Approved stories (2)"], works: [w("write the story", ["story"]), w("voice instruction", ["lines"], "story"), w("list the pictures", ["pics"], "story")], instr: "Words a beginner knows.\nThe story is told slowly, then at normal speed." }),
+      agent({ id: "vm", name: "Voice maker", kind: "tool", x: 838, y: 150, works: [w("make the voice", ["voice"])], instr: "Two speeds: slow, normal." }), agent({ id: "fm", name: "Film maker", x: 1240, y: 190, fixed: ["Pictures"], works: [w("draw the pictures"), w("put the film together", ["final"])], instr: "One picture per sentence." })],
+    links: [["idea", "sw"], ["lines", "vm"], ["voice", "fm"], ["pics", "fm"]].map(([from, to]) => ({ from, to, kind: "" })) };
+}
+const empty = () => ({ res: {}, ag: [], links: [] });
+function shorter() { const f = amongUs(), a = f.ag.find(x => x.id === "writer"); a.works[0].t = "write the script, hook under 5 s"; a.instr = "The hook is one sentence, under 5 seconds.\n" + a.instr; a.rules.unshift({ t: "Cut the greeting.", d: "21 Dec", v: "Video 5" }); return f; }
+const vid = (name, state, date, branch = "") => ({ name, state, date, branch }), SN = { finished: "finished", waits: "waits for you", working: "working", none: "not started" };
+const SKILLS = [
+  { name: "Among Us Short", open: true, branches: { main: amongUs(), "shorter hook": shorter() }, videos: [vid("Video 6", "waits", "22 Dec"), vid("Video 5", "finished", "20 Dec", "shorter hook"), vid("Video 4", "finished", "18 Dec"), vid("Video 3", "finished", "15 Dec")] },
+  { name: "Slow Mandarin story", branches: { main: mandarin() }, videos: [vid("Video 2", "finished", "19 Dec"), vid("Video 1", "finished", "12 Dec")] },
+  { name: "Stream clip", branches: { main: empty() }, videos: [] },
+];
+SKILLS.forEach(s => s.branch = "main");
+
+// ---------- where we are ----------
+let S = null, sel = "", selW = null, link = null, count = 0; const pan = { x: 0, y: 6 }, CHATS = new Map();
+const F = () => S.branches[S.branch], ag = id => F().ag.find(a => a.id === id), rs = id => F().res[id], node = id => ag(id) || rs(id);
+const makerOf = id => F().ag.find(a => a.works.some(k => k.gives.includes(id))), givesOf = a => a.works.flatMap(k => k.gives);
+const readsOf = a => F().links.filter(l => l.to === a.id && l.kind !== "back"), reviewer = a => !!a.finds || F().links.some(l => l.kind === "back" && givesOf(a).includes(l.from));
+const pathOf = s => "#" + encodeURIComponent(s.name);
+function go(s) { if (location.hash === pathOf(s)) open(s); else location.hash = pathOf(s); }
+function route() { let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { /* a name with a bare % */ } if (!h.startsWith("shot=")) open(SKILLS.find(s => s.name === h) || SKILLS[0]); }
+function open(s) { S = s; S.open = true; pan.x = 0; pan.y = 6; all(); }
+function all() { sel = ""; selW = null; link = null; crumb(); tree(); branches(); choose(""); }
+function crumb() { $("#top").innerHTML = `<button id="listb" title="Show or hide the list of skills" class="${$("#app").classList.contains("wide") ? "" : "on"}">&#9776;</button><span>Skills</span><span>/</span><b>${esc(S.name)}</b>`; $("#listb").onclick = () => { $("#app").classList.toggle("wide"); crumb(); clamp(); frame(); }; }
+
+// ---------- the list: every skill, with its videos collapsed inside it ----------
+function tree() {
+  const t = $("#rows"); t.innerHTML = "";
+  for (const s of SKILLS) {
+    const r = el("div", "row" + (S === s ? " on" : ""), `<span class="ar${s.open ? " open" : ""}">&#9654;</span><span class="cut">${esc(s.name)}</span><small class="cnt">${s.videos.length}</small><a class="plus" href="${VIDEO}" title="New video">+</a>`);
+    r.onclick = e => { if (e.target.closest(".plus")) return; if (e.target.closest(".ar")) { s.open = !s.open; tree(); } else go(s); }; t.append(r); if (!s.open) continue;
+    for (const v of s.videos) { const a = el("a", "row vid", `<span class="dot ${v.state}"></span><span class="cut">${v.name}</span>${v.branch ? `<small>${esc(v.branch)}</small>` : ""}`); a.href = VIDEO; a.title = SN[v.state] + ", " + v.date; t.append(a); }
+  }
+}
+function branches() { const p = $("#branch"); p.innerHTML = Object.keys(S.branches).map(b => `<option${b === S.branch ? " selected" : ""}>${esc(b)}</option>`).join(""); $("#up").hidden = S.branch === "main"; $("#sname").value = S.name; }
+$("#branch").onchange = e => { S.branch = e.target.value; all(); };
+$("#up").onclick = () => { S.branches.main = structuredClone(F()); S.branch = "main"; all(); };
+$("#sname").onchange = e => { const n = e.target.value.trim(); if (n && !SKILLS.some(s => s !== S && s.name === n)) { S.name = n; history.replaceState(null, "", pathOf(S)); } $("#sname").value = S.name; crumb(); tree(); };
+$("#sname").onkeydown = e => { if (e.key === "Enter") e.target.blur(); };
+
+// ---------- drawing the workflow: always all of it, from the data ----------
+const canvas = $("#canvas"), view = $("#view"), mini = $("#mini"), NS = "http://www.w3.org/2000/svg";
+const gateX = r => r.x + PW + 30;
+let BOX = {}; // the place of every drawn thing: left, middle height, width, height
+function draw() {
+  const f = F(); canvas.innerHTML = ""; BOX = {};
+  const svg = document.createElementNS(NS, "svg"); svg.id = "wires"; canvas.append(svg);
+  const sv = (t, a, e) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); if (e) n.wire = e; svg.append(n); return n; };
+  const lit = id => sel === id || (link && link.from === id);
+  for (const a of f.ag) {
+    const c = el("div", `card ${a.kind}${lit(a.id) ? " sel" : ""}`); c.dataset.id = a.id; let last = "";
+    c.innerHTML = `<div class="ct cut">${esc(a.name)}</div><div class="mb cut">${a.kind === "tool" ? "Tool: code, no model" : a.model}${a.kind === "crew" ? " · crew" + (a.crew ? ", " + esc(a.crew) : "") : ""}</div><ol>${a.works.map(k => { const h = k.after && k.after !== last ? '<li class="after">after your approval</li>' : ""; last = k.after; return h + `<li>${esc(k.t)}</li>`; }).join("")}</ol>`;
+    let n = 0; $$("li:not(.after)", c).forEach(li => li.value = ++n); canvas.append(c);
+    const h = c.offsetHeight; c.style.left = a.x + "px"; c.style.top = a.y - h / 2 + "px"; BOX[a.id] = { x: a.x, y: a.y, w: CW, h };
+  }
+  for (const k in f.res) {
+    const r = f.res[k], c = el("div", `chip ${r.type}${lit(k) ? " sel" : ""}`, `<i></i><span class="n">${esc(r.name)}</span>`); c.dataset.id = k; c.style.left = r.x + "px"; c.style.top = r.y - PH / 2 + "px"; canvas.append(c); BOX[k] = { x: r.x, y: r.y, w: PW, h: PH };
+    if (r.approval) { const g = el("div", "gate"); g.dataset.id = k; g.title = "Stops here for your approval"; g.style.left = gateX(r) + "px"; g.style.top = r.y + "px"; canvas.append(g); BOX["gate " + k] = { x: gateX(r) - 11, y: r.y, w: 22, h: 22 }; }
+  }
+  const out = id => f.res[id] && f.res[id].approval ? "gate " + id : id, E = [];
+  for (const a of f.ag) for (const k of a.works) for (const g of k.gives) E.push({ from: k.after ? out(k.after) : a.id, to: g, kind: "", work: k });
+  for (const k in f.res) if (f.res[k].approval) E.push({ from: k, to: "gate " + k, kind: "", gate: k });
+  for (const l of f.links) E.push({ from: out(l.from), to: l.to, kind: l.kind, link: l });
+  // several wires into one agent: each gets its own height, and its own place to turn, so they do not cross
+  for (const a of f.ag) {
+    const I = E.filter(e => e.to === a.id && e.kind !== "back").sort((p, q) => BOX[p.from].y - BOX[q.from].y), b = BOX[a.id], step = Math.min(16, (b.h - 24) / Math.max(1, I.length - 1));
+    I.forEach((e, i) => { const y = BOX[e.from].y; e.ty = b.y + (i - (I.length - 1) / 2) * step; if (Math.abs(e.ty - y) <= 6) e.ty = y; });
+    let n = 0; I.filter(e => e.ty > BOX[e.from].y).forEach(e => e.turn = n++); n = 0; I.filter(e => e.ty < BOX[e.from].y).reverse().forEach(e => e.turn = n++); if (I.length === 1) I[0].turn = null;
+  }
+  for (const e of E) {
+    const s = BOX[e.from], t = BOX[e.to], on = selW && (selW.link ? selW.link === e.link : selW.work && selW.work === e.work && selW.to === e.to), c = on ? " selw" : ""; let d;
+    if (e.kind === "back") {
+      const x1 = s.x + s.w / 2, x2 = t.x + t.w / 2, under = t.y > s.y + 20, near = Object.values(BOX).filter(b => b.x < Math.max(x1, x2) + 6 && b.x + b.w > Math.min(x1, x2) - 6), rail = under ? Math.max(...near.map(b => b.y + b.h / 2)) + 16 : Math.min(...near.map(b => b.y - b.h / 2)) - 14, end = under ? t.y + t.h / 2 : t.y - t.h / 2;
+      d = `M${x1} ${under ? s.y + s.h / 2 : s.y - s.h / 2}V${rail}H${x2}V${end}`; sv("path", { class: "hit", d }, e); sv("path", { class: "wire back" + c, d }); sv("path", { class: "ah on" + c, d: under ? `M${x2 - 4} ${end + 7}l4 -7 4 7z` : `M${x2 - 4} ${end - 7}l4 7 4 -7z` }); continue;
+    }
+    const x1 = s.x + s.w, y1 = s.y, x2 = t.x, y2 = e.ty ?? t.y, m = x1 + 14;
+    if (e.gate) d = `M${x1} ${y1}H${x2}`;
+    else if (x2 - x1 >= 24) { const far = x2 - x1 > 150, mx = e.turn == null && !far ? Math.round((x1 + x2) / 2) : Math.max(Math.min(x1 + 22, x2 - 10), x2 - 14 - 7 * (e.turn || 0)); d = y1 === y2 ? `M${x1} ${y1}H${x2}` : `M${x1} ${y1}H${mx}V${y2}H${x2}`; }
+    else { const gap = Math.abs(t.y - s.y) - (t.h + s.h) / 2, my = gap > 12 ? (t.y > s.y ? s.y + s.h / 2 + gap / 2 : s.y - s.h / 2 - gap / 2) : Math.max(s.y + s.h / 2, t.y + t.h / 2) + 16; d = `M${x1} ${y1}H${x1 + 24}V${my}H${x2 - 18}V${y2}H${x2}`; }
+    sv("path", { class: "hit", d }, e); sv("path", { class: "wire live" + c, d }); if (!e.gate) sv("path", { class: "ah live" + c, d: `M${x2 - 7} ${y2 - 4}l7 4-7 4z` });
+    if (e.kind === "crew") sv("path", { class: "mks", d: `M${x1 + 8} ${y1}l10 -6M${x1 + 8} ${y1}l10 6` });
+    if (e.kind === "give" || e.kind === "wait") { sv("circle", { class: "mk", cx: m, cy: y1, r: 6 }); sv("path", { class: "mks", d: e.kind === "give" ? `M${m - 3} ${y1}h6M${m} ${y1 - 3}v6` : `M${m - 2} ${y1 - 2.5}v5M${m + 2} ${y1 - 2.5}v5` }); }
+  }
+  frame(); buttons();
+}
+// the thin bar: the whole workflow, and the part that is in view
+let X0 = 0, XW = 1;
+function frame() {
+  canvas.style.transform = `translate(${pan.x}px, ${pan.y}px) scale(${SC})`; view.style.backgroundPosition = `${pan.x}px ${pan.y}px`;
+  const B = Object.values(BOX), vw = view.clientWidth / SC, x0 = Math.min(0, ...B.map(b => b.x)), x1 = Math.max(vw, ...B.map(b => b.x + b.w)) + 16, y0 = Math.min(20, ...B.map(b => b.y)), y1 = Math.max(330, ...B.map(b => b.y)); X0 = x0; XW = x1 - x0;
+  mini.innerHTML = Object.entries(BOX).filter(([k]) => !k.startsWith("gate ")).map(([k, b]) => { const t = ag(k) ? "b" : "i"; return `<${t}${k === sel ? ' class="c"' : ""} style="left:${100 * (b.x - X0) / XW}%;width:${100 * b.w / XW}%;top:${3 + 14 * (b.y - y0) / (y1 - y0)}px"></${t}>`; }).join("") + `<div id="win" style="left:${100 * (-pan.x / SC - X0) / XW}%;width:${100 * vw / XW}%"></div>`;
+}
+function clamp() { const B = Object.values(BOX); if (!B.length) return; const vw = view.clientWidth, vh = view.clientHeight, l = Math.min(...B.map(b => b.x)) * SC, r = Math.max(...B.map(b => b.x + b.w)) * SC, t = Math.min(...B.map(b => b.y - b.h / 2)) * SC, u = Math.max(...B.map(b => b.y + b.h / 2)) * SC; pan.x = Math.min(vw - 120 - l, Math.max(120 - r, pan.x)); pan.y = Math.min(vh - 60 - t, Math.max(60 - u, pan.y)); }
+function show(id) { const b = BOX[id]; if (!b) return; const vw = view.clientWidth, vh = view.clientHeight, l = b.x * SC, r = (b.x + b.w) * SC, t = (b.y - b.h / 2) * SC, u = (b.y + b.h / 2) * SC; if (l + pan.x < 20 || r + pan.x > vw - 40) pan.x = Math.min(0, vw / 2 - (l + r) / 2); if (t + pan.y < 8) pan.y = 12 - t; else if (u + pan.y > vh - 12) pan.y = vh - 16 - u; frame(); }
+
+// ---------- changing the workflow ----------
+const KINDS = { "": "gives", crew: "crew of subagents", give: "waits for you to give", wait: "waits for another agent", back: "sent back by a reviewer" };
+function status(t) { $("#status").textContent = t || ""; $("#status").title = t || ""; }
+function buttons() { $("#gateb").disabled = !rs(sel); $("#gateb").classList.toggle("on", !!(rs(sel) && rs(sel).approval)); $("#del").disabled = !sel && !selW; $("#linkb").classList.toggle("on", !!link); view.classList.toggle("link", !!link); }
+function setMaker(id, a) { F().ag.forEach(x => x.works.forEach(k => k.gives = k.gives.filter(g => g !== id))); if (a) { if (!a.works.length) a.works.push(w("new work")); const k = a.works.filter(x => x.after !== id).pop() || a.works[0]; k.gives.push(id); rs(id).type = "made"; } }
+function setGate(id, on) { rs(id).approval = on; if (!on) F().ag.forEach(a => a.works.forEach(k => { if (k.after === id) k.after = ""; })); }
+function setKind(a, kind) { a.kind = kind; const I = readsOf(a); if (kind !== "crew") I.forEach(l => { if (l.kind === "crew") l.kind = ""; }); else if (!I.some(l => l.kind === "crew")) { const l = I.find(x => !x.kind); if (l) l.kind = "crew"; } }
+function connect(from, to, kind) { // gives back why it cannot be, or ""
+  const a = ag(from), b = ag(to), f = F(); if (from === to) return "Not to itself";
+  if (a && b) return "An agent links to a resource, not to an agent";
+  if (a) { if (kind) return `"${KINDS[kind]}" starts at a resource`; const m = makerOf(to); if (m) return `${rs(to).name} is already made by ${m.name}`; setMaker(to, a); return ""; }
+  if (kind === "give" ? b : !b) return kind === "give" ? "The target is the resource you give" : "The target is an agent";
+  if (kind === "give") { if (makerOf(to)) return `${rs(to).name} is made by ${makerOf(to).name}`; rs(to).type = "variable"; }
+  if (kind === "back" && !makerOf(from)) return "The source is what a reviewer gives";
+  const same = f.links.find(l => l.from === from && l.to === to && (l.kind === "back") === (kind === "back")); if (same) same.kind = kind; else f.links.push({ from, to, kind });
+  if (kind === "crew") b.kind = "crew"; return "";
+}
+function remove() {
+  const f = F();
+  if (selW) { if (selW.link) f.links = f.links.filter(l => l !== selW.link); else if (selW.work) selW.work.gives = selW.work.gives.filter(g => g !== selW.to); }
+  else if (ag(sel)) { f.ag = f.ag.filter(a => a.id !== sel); f.links = f.links.filter(l => l.to !== sel); }
+  else if (rs(sel)) { setGate(sel, false); setMaker(sel, null); f.links = f.links.filter(l => l.from !== sel && l.to !== sel); f.ag.forEach(a => a.always = a.always.filter(x => x !== sel)); delete f.res[sel]; }
+  choose("");
+}
+function free(wd, h) { let x = Math.round((view.clientWidth / 2 - pan.x) / SC - wd / 2), y = Math.round((view.clientHeight / 2 - pan.y) / SC); const hit = () => Object.values(BOX).some(b => x < b.x + b.w + 14 && x + wd + 14 > b.x && Math.abs(y - b.y) < (h + b.h) / 2 + 10); for (let i = 0; i < 60 && hit(); i++) y += 20; return { x, y }; }
+function fresh(base, list) { let n = base, i = 2; while (list.some(x => x.name === n)) n = base + " " + i++; return n; }
+function newRes() { const id = "n" + ++count; F().res[id] = res(fresh("New resource", Object.values(F().res)), "text", 0, 0, { type: "variable" }); return id; }
+$("#addA").onclick = () => { const id = "n" + ++count, p = free(CW, 80); F().ag.push(agent({ id, name: fresh("New agent", F().ag), works: [w("new work")], ...p })); choose(id); $("#ename").select(); };
+$("#addR").onclick = () => { const p = free(PW, PH), id = newRes(); Object.assign(rs(id), p); choose(id); $("#ename").select(); };
+$("#gateb").onclick = () => { if (rs(sel)) { setGate(sel, !rs(sel).approval); choose(sel); } };
+$("#del").onclick = remove;
+const LSV = { "": '<path class="wire live" d="M2 7H44"/><path class="ah live" d="M37 3l7 4-7 4z"/>', crew: '<path class="wire live" d="M2 7H44"/><path class="mks" d="M14 7l10-6M14 7l10 6"/>', give: '<path class="wire live" d="M2 7H44"/><circle class="mk" cx="18" cy="7" r="6"/><path class="mks" d="M15 7h6M18 4v6"/>', wait: '<path class="wire live" d="M2 7H44"/><circle class="mk" cx="18" cy="7" r="6"/><path class="mks" d="M16 4.5v5M20 4.5v5"/>', back: '<path class="wire back" d="M2 7H44"/><path class="ah on" d="M9 3L2 7l7 4z"/>' };
+const lsv = k => `<svg width="46" height="14">${LSV[k]}</svg>`;
+$("#linkm").innerHTML = Object.keys(KINDS).map(k => `<div data-k="${k}">${lsv(k)}${KINDS[k]}</div>`).join("");
+$("#legend").innerHTML = Object.keys(KINDS).map(k => `<div>${lsv(k)}${KINDS[k]}</div>`).join("") + `<div><span class="gate"></span>stops for your approval</div><div><span class="chip"></span>made</div><div><span class="chip variable"></span>variable: you give it</div>`;
+$("#linkb").onclick = e => { e.stopPropagation(); if (link) { link = null; status(""); draw(); return; } const m = $("#linkm"); m.style.left = $("#linkb").offsetLeft + "px"; m.style.top = "36px"; m.hidden = !m.hidden; };
+$$("#linkm div").forEach(d => d.onclick = () => { link = { kind: d.dataset.k, from: "" }; $("#linkm").hidden = true; status(`${KINDS[link.kind]}: click the source`); draw(); });
+$("#legendb").onclick = e => { $("#legend").hidden = !$("#legend").hidden; e.target.classList.toggle("on", !$("#legend").hidden); };
+addEventListener("click", e => { if (!e.target.closest("#linkm, #linkb")) $("#linkm").hidden = true; const t = $("#testm"); if (t && !e.target.closest("#testb")) t.hidden = true; });
+function press(id, wire) { // a click on the workflow, without a drag
+  if (link) {
+    if (!id) { link = null; status(""); draw(); return; }
+    if (!link.from) { link.from = id; status(`${KINDS[link.kind]}: ${node(id).name} > click the target`); draw(); return; }
+    const why = connect(link.from, id, link.kind); if (why) { status(why); link.from = ""; draw(); return; }
+    link = null; choose(id); return;
+  }
+  if (wire && !wire.gate) { sel = ""; selW = wire; edit(); chat(); draw(); const n = k => k.startsWith("gate ") ? rs(k.slice(5)).name + " (approved)" : node(k).name; status(`${n(wire.from)} > ${n(wire.to)}: ${KINDS[wire.kind]}`); return; }
+  choose(id);
+}
+let grab = null;
+view.addEventListener("mousedown", e => { if (e.button) return; if (document.activeElement) document.activeElement.blur(); const n = e.target.closest(".card, .chip, .gate"), id = n ? n.dataset.id : "", o = id ? node(id) : pan; grab = { id, wire: e.target.wire, o, x: e.clientX, y: e.clientY, ox: o.x, oy: o.y, moved: false }; e.preventDefault(); });
+addEventListener("mousemove", e => {
+  if (!grab) return; const dx = e.clientX - grab.x, dy = e.clientY - grab.y; if (!grab.moved && Math.hypot(dx, dy) < 4) return; grab.moved = true; view.classList.add("drag");
+  if (grab.id) { grab.o.x = Math.round(grab.ox + dx / SC); grab.o.y = Math.round(grab.oy + dy / SC); draw(); } else { pan.x = grab.ox + dx; pan.y = grab.oy + dy; clamp(); frame(); }
+});
+addEventListener("mouseup", () => { if (!grab) return; const g = grab; grab = null; view.classList.remove("drag"); if (!g.moved) press(g.id, g.wire); });
+view.addEventListener("wheel", e => { e.preventDefault(); if (e.shiftKey) pan.y -= e.deltaY; else pan.x -= e.deltaY || e.deltaX; clamp(); frame(); }, { passive: false });
+let mdown = false; const jump = e => { const b = mini.getBoundingClientRect(); pan.x = view.clientWidth / 2 - ((e.clientX - b.left) / b.width * XW + X0) * SC; clamp(); frame(); };
+mini.addEventListener("mousedown", e => { mdown = true; jump(e); }); addEventListener("mousemove", e => { if (mdown) jump(e); }); addEventListener("mouseup", () => mdown = false);
+addEventListener("keydown", e => { if (e.key === "Escape") { link = null; $("#linkm").hidden = true; status(""); draw(); } if (e.key === "Delete" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable && (sel || selW)) remove(); });
+
+// ---------- the editor ----------
+function choose(id) { sel = id && node(id) ? id : ""; selW = null; status(""); edit(); chat(); draw(); if (sel) show(sel); }
+const tagOf = (id, x) => { const r = rs(id); return `<span class="tag ${r.type}" data-go="${id}">${esc(r.name)}${x ? `<span class="x" data-x="${x}" title="Remove">&times;</span>` : ""}</span>`; };
+const opts = (list, now) => list.map(([v, t]) => `<option value="${v}"${v === now ? " selected" : ""}>${esc(t)}</option>`).join("");
+const names = f => f.length === 1 ? f[0].name : `Files (${f.length})`; let onFiles = null;
+function files(f) { onFiles = f; $("#files").value = ""; $("#files").click(); } $("#files").onchange = e => { if (e.target.files.length && onFiles) { onFiles([...e.target.files]); edit(); } };
+function edit() {
+  const E = $("#edit"), a = ag(sel), r = rs(sel); E.classList.toggle("small", !!r); const old = $$(".cols > div", E).map(d => d.scrollTop), who = E.dataset.of; E.dataset.of = sel;
+  if (a) editAgent(E, a); else if (r) editRes(E, r); else {
+    E.innerHTML = `<div style="overflow:auto;flex:1"><table><colgroup><col style="width:17%"><col style="width:15%"><col style="width:23%"><col style="width:25%"><col style="width:20%"></colgroup><thead><tr><th>Agent</th><th>Kind</th><th>Input</th><th>Works</th><th>Output</th></tr></thead><tbody>${F().ag.map(x => `<tr data-go="${x.id}">${[x.name, x.kind === "tool" ? "Tool" : x.model + (x.kind === "crew" ? ", crew" : ""), [...readsOf(x).map(l => rs(l.from).name), ...x.fixed].join(", "), x.works.map(k => k.t).join(", "), givesOf(x).map(g => rs(g).name).join(", ")].map(t => `<td title="${esc(t)}">${esc(t)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+  $$("[data-go]", E).forEach(t => t.onclick = e => { if (!e.target.closest(".x")) choose(t.dataset.go); });
+  if (who === sel) $$(".cols > div", E).forEach((d, i) => d.scrollTop = old[i] || 0);
+}
+const redo = () => { edit(); draw(); };
+function editAgent(E, a) {
+  const own = givesOf(a), gated = own.filter(g => rs(g).approval), done = S.videos.filter(v => v.state === "finished"), I = readsOf(a);
+  E.innerHTML = `<div class="head"><b id="etitle" class="cut">${esc(a.name)}</b><span class="sp"></span><button id="testb">Test this agent &#9662;</button></div>
+  <div class="menu" id="testm" style="right:10px;top:36px" hidden>${done.length ? done.map(v => `<div><span class="dot finished"></span>${v.name}<span class="faint">${v.date}</span></div>`).join("") : '<div class="no">No finished videos</div>'}</div>
+  <div class="cols"><div><div class="kv">
+    <div>Name</div><div><input id="ename" value="${esc(a.name)}"></div>
+    <div>Kind</div><div><select id="ekind">${opts([["one", "One model"], ["crew", "Crew of subagents"], ["tool", "Tool: code, no model"]], a.kind)}</select></div>
+    ${a.kind === "tool" ? "" : `<div>Model</div><div><select id="emodel">${opts([["Opus 5.6", "Opus 5.6"], ["Sonnet 5.6", "Sonnet 5.6"]], a.model)}</select></div>`}
+    ${a.kind === "crew" ? `<div>Crew</div><div><input id="ecrew" value="${esc(a.crew)}"></div><div>Rules of assigning</div><div><textarea id="erule" rows="4">${esc(a.rule)}</textarea></div>` : ""}
+    <div>Reads</div><div>${I.map((l, i) => tagOf(l.from, "r" + i)).join("")}${a.fixed.map((f, i) => `<span class="tag fixed">${esc(f)}<span class="x" data-x="f${i}" title="Remove">&times;</span></span>`).join("")}<button class="tag add fixed" id="addfix">+ add files</button></div>
+    ${a.always.length ? `<div>Always gets</div><div>${a.always.map(id => tagOf(id)).join("")}</div>` : ""}
+    <div>When it breaks</div><div><select id="ebreaks">${opts([["once", "Try once more, then stop"], ["stop", "Stop at once"]], a.breaks)}</select></div>
+    <div>After a note</div><div class="plain">Keeps its work, changes only what the note touches, then waits for approval</div>
+    ${reviewer(a) ? `<div>When it finds a problem</div><div><select id="efinds">${opts([["back", "Sends it back by itself"], ["tell", "Tells me"]], a.finds || "back")}</select></div>` : ""}
+  </div></div>
+  <div><div class="grp">Works<button id="addwork">+ work</button></div>${a.works.map((k, i) => `<div class="work" data-i="${i}"><span class="nr">${i + 1}</span><input class="wt" value="${esc(k.t)}"><span class="x" data-x="w${i}" title="Remove">&times;</span>
+    <div class="gv"><span class="faint">gives</span>${k.gives.map(g => tagOf(g)).join("")}<select class="gsel mini" title="Gives"><option value="">+</option>${opts(own.filter(g => !k.gives.includes(g)).map(g => [g, rs(g).name]))}<option value="new">New resource</option></select>${gated.some(g => !k.gives.includes(g)) ? `<select class="asel" title="Starts">${opts([["", "starts at once"], ...gated.filter(g => !k.gives.includes(g)).map(g => [g, "after " + rs(g).name + " approved"])], k.after)}</select>` : ""}</div></div>`).join("")}</div>
+  <div><div class="grp">Instructions</div><textarea id="instr">${esc(a.instr)}</textarea><div class="in"><div><div class="grp">Learnt rules</div>${a.rules.map((x, i) => `<div class="li${x.fresh ? " new" : ""}"><span>${esc(x.t)}<small>${x.d} · ${esc(x.v)}</small></span><span class="x" data-x="l${i}" title="Remove">&times;</span></div>`).join("") || '<div class="faint">none</div>'}</div>
+    <div><div class="grp">Examples<button id="addex">+ add files</button></div>${a.examples.map((x, i) => `<div class="li"><span class="cut">${esc(x)}</span><span class="x" data-x="e${i}" title="Remove">&times;</span></div>`).join("") || '<div class="faint">none</div>'}
+    <div class="grp">Checks<button id="addch">+ check</button></div>${a.checks.map((x, i) => `<div class="li"><span class="chk" contenteditable="plaintext-only" data-i="${i}">${esc(x)}</span><span class="x" data-x="c${i}" title="Remove">&times;</span></div>`).join("") || '<div class="faint">none</div>'}</div></div></div></div>`;
+  $("#testb").onclick = () => { $("#testm").hidden = !$("#testm").hidden; };
+  $("#ename").oninput = e => { a.name = e.target.value; $("#etitle").textContent = a.name; $("#who").textContent = a.name; $("#say").placeholder = "Write to " + a.name; draw(); };
+  $("#ename").onchange = e => { if (!a.name.trim()) { a.name = "Agent"; redo(); } chat(); };
+  $("#ekind").onchange = e => { setKind(a, e.target.value); redo(); };
+  if ($("#emodel")) $("#emodel").onchange = e => { a.model = e.target.value; draw(); };
+  if ($("#ecrew")) { $("#ecrew").oninput = e => { a.crew = e.target.value; draw(); }; $("#erule").oninput = e => a.rule = e.target.value; }
+  $("#ebreaks").onchange = e => a.breaks = e.target.value; if ($("#efinds")) $("#efinds").onchange = e => a.finds = e.target.value;
+  $("#addfix").onclick = () => files(f => a.fixed.push(names(f))); $("#addex").onclick = () => files(f => a.examples.push(...f.map(x => x.name)));
+  $("#instr").oninput = e => a.instr = e.target.value;
+  $("#addwork").onclick = () => { a.works.push(w("new work", [], (a.works.at(-1) || {}).after || "")); redo(); $$(".wt", E).pop().select(); };
+  $("#addch").onclick = () => { a.checks.push("new check"); edit(); getSelection().selectAllChildren($$(".chk", E).pop()); }; $$(".chk", E).forEach(i => i.oninput = () => a.checks[+i.dataset.i] = i.textContent);
+  $$(".work", E).forEach(d => {
+    const k = a.works[+d.dataset.i]; $(".wt", d).oninput = e => { k.t = e.target.value; draw(); };
+    $(".gsel", d).onchange = e => { let g = e.target.value; if (!g) return; if (g === "new") { const p = BOX[a.id]; g = newRes(); Object.assign(rs(g), { type: "made", x: Math.round(p.x + p.w + 40), y: a.y }); while (Object.entries(BOX).some(([, b]) => Math.abs(b.y - rs(g).y) < (b.h + PH) / 2 + 6 && b.x < rs(g).x + PW && b.x + b.w > rs(g).x)) rs(g).y += 20; } else a.works.forEach(x => x.gives = x.gives.filter(y => y !== g)); if (k.after === g) k.after = ""; k.gives.push(g); redo(); };
+    if ($(".asel", d)) $(".asel", d).onchange = e => { k.after = e.target.value; redo(); };
+  });
+  $$(".x", E).forEach(x => x.onclick = () => { const t = x.dataset.x[0], i = +x.dataset.x.slice(1); if (t === "r") F().links = F().links.filter(l => l !== I[i]); else ({ f: a.fixed, w: a.works, l: a.rules, e: a.examples, c: a.checks })[t].splice(i, 1); redo(); });
+}
+function editRes(E, r) {
+  const id = sel, m = makerOf(id), R = F().links.filter(l => l.from === id && ag(l.to));
+  E.innerHTML = `<div class="head"><b id="etitle" class="cut">${esc(r.name)}</b></div><div class="cols two"><div><div class="kv">
+    <div>Name</div><div><input id="ename" value="${esc(r.name)}"></div>
+    <div>Type</div><div><select id="etype">${opts([["variable", "Variable: you give it"], ["made", "Made in the workflow"]], r.type)}</select></div>
+    <div>Kind</div><div><select id="erk">${opts(["text", "video", "sound", "list", "video and text"].map(x => [x, x]), r.kind)}</select></div></div></div>
+    <div><div class="kv"><div>Made by</div><div>${r.type === "made" ? `<select id="emaker">${opts([["", "nobody"], ...F().ag.map(a => [a.id, a.name])], m ? m.id : "")}</select>` : `<div class="plain">you</div>`}</div>
+    <div>Read by</div><div>${R.map((l, i) => `<span class="tag" data-go="${l.to}">${esc(ag(l.to).name)}${l.kind === "back" ? " (sent back)" : ""}<span class="x" data-x="${i}" title="Remove">&times;</span></span>`).join("")}${m && m.works.some(k => k.after === id) ? `<span class="tag" data-go="${m.id}">${esc(m.name)} (after approval)</span>` : ""}<select class="mini" id="eread" style="width:auto"><option value="">+</option>${opts(F().ag.filter(a => a !== m && !R.some(l => l.to === a.id)).map(a => [a.id, a.name]))}</select></div>
+    <div>Stops for approval</div><div><button data-on="1" class="${r.approval ? "on" : ""}">On</button> <button data-on="" class="${r.approval ? "" : "on"}">Off</button></div></div></div></div>`;
+  $("#ename").oninput = e => { r.name = e.target.value; $("#etitle").textContent = r.name; draw(); }; $("#ename").onchange = () => { if (!r.name.trim()) { r.name = "Resource"; redo(); } };
+  $("#etype").onchange = e => { r.type = e.target.value; if (r.type !== "made") setMaker(id, null); redo(); chat(); };
+  $("#erk").onchange = e => r.kind = e.target.value;
+  if ($("#emaker")) $("#emaker").onchange = e => { const a = ag(e.target.value); if (a) F().links = F().links.filter(l => !(l.from === id && l.to === a.id)); setMaker(id, a); redo(); chat(); };
+  $("#eread").onchange = e => { if (e.target.value) connect(id, e.target.value, ""); redo(); };
+  $$("[data-on]", E).forEach(b => b.onclick = () => { setGate(id, !!b.dataset.on); redo(); });
+  $$(".x", E).forEach(x => x.onclick = () => { F().links = F().links.filter(l => l !== R[+x.dataset.x]); redo(); });
+}
+
+// ---------- the chat: one per agent, and one for the whole workflow ----------
+const talker = () => ag(sel) || (rs(sel) && makerOf(sel)) || null;
+function talk() { const a = talker(), k = a || F(); if (!CHATS.has(k)) CHATS.set(k, []); return CHATS.get(k); }
+function chat() { const a = talker(); $("#who").textContent = a ? a.name : "Whole workflow"; $("#say").placeholder = "Write to " + (a ? a.name : "the whole workflow"); $("#lines").innerHTML = talk().map(l => `<div class="ln2${l.you ? " you" : ""}"><div class="w">${esc(l.you ? "you" : a ? a.name : "Workflow")}</div><div>${esc(l.t)}</div></div>`).join(""); $("#lines").scrollTop = 1e6; }
+function send() {
+  const t = $("#say").value.trim(), a = talker(); if (!t) return; $("#say").value = ""; talk().push({ you: true, t });
+  if (a) { a.rules.forEach(x => delete x.fresh); a.rules.unshift({ t, d: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" }), v: "this chat", fresh: true }); }
+  talk().push({ t: a ? "Design mock: no model answers here. Your line is now in my learnt rules." : "Design mock: no model answers here." }); edit(); chat(); if (a && ag(sel)) $$(".cols > div")[2].scrollTop = 0;
+}
+$("#send").onclick = send; $("#say").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
+$("#newskill").onclick = () => { const s = { name: fresh("New skill", SKILLS), branch: "main", branches: { main: empty() }, videos: [] }; SKILLS.push(s); go(s); setTimeout(() => $("#sname").select(), 50); };
+addEventListener("hashchange", route); addEventListener("resize", () => { clamp(); frame(); });
+route();
+
+// ---------- for pictures of one state: "skill page.html#shot=agent" ----------
+const shot = (location.hash.match(/^#shot=(\w+)/) || [])[1];
+if (shot) {
+  const A = SKILLS[0], at = x => { pan.x = -x * SC; frame(); }; open(A);
+  const states = { builder: () => {}, wide: () => $("#listb").click(), branch: () => { A.branch = "shorter hook"; all(); }, middle: () => at(960), end: () => at(2230), last: () => at(2920), agent: () => choose("writer"), crew: () => choose("analysis"), reviewer: () => choose("wrev"), resource: () => choose("script"),
+    link: () => $("#linkb").click(), linking: () => { $("#linkb").click(); $('#linkm [data-k=""]').click(); press("translation"); }, legend: () => $("#legendb").click(), test: () => { choose("writer"); $("#testb").click(); }, chat: () => { choose("writer"); $("#say").value = "Name the room before the clue."; send(); }, mandarin: () => open(SKILLS[1]), empty: () => open(SKILLS[2]) };
+  (states[shot] || states.builder)(); document.title = "ready";
+}
+</script>
+</body>
+</html>
