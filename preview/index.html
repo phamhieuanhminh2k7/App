@@ -56,6 +56,7 @@
     <button id="down" title="Go to the newest message" aria-label="Go to the newest message" hidden><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button>
     <div id="resume" hidden></div>
     <button id="team" hidden></button>
+    <div id="reach" hidden><div class="segs" role="group" aria-label="How far the note goes"></div><input id="rwhen" aria-label="Which videos" placeholder="Only when..." maxlength="200" hidden><input id="rwhy" aria-label="Because" placeholder="Because..." maxlength="200" hidden></div>
     <div id="composer">
       <div id="files" hidden></div>
       <div id="say" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Message to Claude. Type @ to mention something" data-placeholder="Write to Claude" spellcheck="true"></div>
@@ -74,7 +75,7 @@
 </aside>
   <section class="box" id="line"><canvas id="strip"></canvas></section>
   <section class="box" id="flow" aria-label="Workflow">
-    <div class="head"><button id="run" class="main" disabled>&#9654; Run</button><button id="fstatus"></button><span class="sp"></span><span id="fcredits"></span><button id="notes" aria-haspopup="true">Notes 0</button><button id="follow" class="on">Follow</button><button id="flegend">Legend</button></div>
+    <div class="head"><button id="run" class="main" disabled>&#9654; Run</button><button id="fstatus"></button><span class="sp"></span><input id="word" aria-label="Your word on this video" placeholder="Your word on it" maxlength="300" hidden><span id="fcredits"></span><span id="fexpect"></span><button id="notes" aria-haspopup="true">Notes 0</button><button id="decided" aria-haspopup="true">Decisions 0</button><button id="follow" class="on">Follow</button><button id="flegend">Legend</button></div>
     <div class="overview" id="vmini"></div><div class="ground" id="vview"></div>
   </section>
 </div>

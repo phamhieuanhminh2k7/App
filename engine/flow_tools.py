@@ -7,7 +7,7 @@
 import os, re, sys, io, json, glob, time, math, shutil, hashlib, threading, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
 import safe, crew, workflow, credits as C, flow_skill as FS                   # workflow: it adds the skill's own gives (skeld, sticker_choices) to the crew's
-from flow import Broke, Stopped, content, clock
+from flow import Broke, Stopped, Paused, content, clock
 KEEP = ("head", "notes_of", "side", "slots", "laid", "said", "paused", "log", "fit", "double", "allocator_notes", "measured", "unread", "placed", "lay")
 SHORT_PAGE = {"width": 1080, "height": 1920, "fps": 30, "zones": {"band": [0, 388, 1080, 1137]}, "picture_zone": "band", "outside": {"fill": "blurred_copy", "of": "band", "brightness": 0.8}}
 CLIPS = (".mp4", ".mkv", ".mov", ".webm", ".avi", ".m4v")
@@ -126,12 +126,34 @@ class AnalysisRun(crew.Run):
     def tell(self, now=False):
         if not hasattr(self, "of"): return
         w = round(sum(x["worth"] for x in self.jobs), 4); self.of.spend(w - self.paid, "sonnet"); self.paid = w; busy = [x for x in self.jobs if x["state"] == "run"]; done = sum(x["state"] in ("done", "skipped") for x in self.jobs)
+        try: self.of.room()
+        except Paused: self.full = True                                        # who is at work finishes; nobody new begins
+        except Stopped: pass
         try: self.of.tell(", ".join(x["title"] for x in busy[:3]) + (f" and {len(busy) - 3} more" if len(busy) > 3 else "") or "Works", done / max(1, len(self.jobs)))
         except Stopped: pass
+    # at the ceiling it stops between two helpers. What the helpers have written is kept, so nobody is asked and paid twice
+    full, kept = False, {}
+    def ready(self, job): return not self.full and super().ready(job)
+    def one(self, j, s):
+        k = self.kept.get(j["id"])
+        if not k: return super().one(j, s)
+        self.data.update(k["data"]); self.answers[j["id"]] = k["answer"]; self.report = k["report"] or self.report; j.update(state="done", report=k["answer"], started=time.time(), ended=time.time()); self.tell(True)
+    def ask(self, job, text, pics=()):
+        k = self.kept.get(job["id"])                                          # its conversation ended when the work stopped: it is shown what it had written
+        if k and job["id"] not in self.workers: text = f"WHAT YOU WROTE EARLIER\n{next(iter(k['data'].values()), k['answer'])}\n\n{text}"
+        return super().ask(job, text, pics)
+    def so_far(self):
+        """{job: what it wrote}: of the helpers that are done, for the next time"""
+        out = {}
+        for j in self.jobs:
+            s = next((x for x in self.steps if x["id"] == j["step"]), None)
+            if j["state"] != "done" or not s or s["code"]: continue
+            what = s.get("makes") or {"plan": "plan", "write": "draft"}.get(s["id"]); d = [k for k in (f"{what}/{j['part']}", what) if what and isinstance(self.data.get(k), str)][:1]; out[j["id"]] = {"answer": self.answers.get(j["id"]) or j["report"], "report": self.report if s["back_to"] else "", "data": {k: self.data[k] for k in d}}
+        return out
 
 @tool("among_us_analysis", "an Among Us recording -> the game second by second (per part an events watcher and a place follower, checked, joined by code)")
 def analysis(job, maker):
-    run = job.run; rec = next((f for x in job.agent["reads"] for f in job.read(x).get("files") or []), "")
+    run = job.run; rec = next((f for x in job.reads for f in job.read(x).get("files") or []), "")
     if not os.path.isfile(rec): raise Broke(f"the recording is not there: {rec or 'none was given'}", True)
     name = os.path.splitext(os.path.basename(rec))[0] + " - state.md"; work = os.path.join(run.folder, "flow", "analysis"); st = None
     if not job.again:                                                         # analysed before, for this video or another one: not paid twice
@@ -140,8 +162,11 @@ def analysis(job, maker):
     if not st:
         f = next((f for f in crew.flows() if f["id"] == "analyze"), None)
         if not f: raise Broke("the analysis flow is missing (crew/flows/analyze.json)", True)
-        r = AnalysisRun(Desk(maker, run, False), f, {"recording": rec, "work": work}, maker.host.program, "Footage analysis"); r.paid = 0.0; r.of = job; job.procs.append(r.stop)
-        r.go(); job.check(); r.tell(True)
+        r = AnalysisRun(Desk(maker, run, False), f, {"recording": rec, "work": work}, maker.host.program, "Footage analysis"); r.paid = 0.0; r.of = job; job.procs.append(r.stop); half = os.path.join(work, "half done.json"); r.kept = safe.read_json(half, {}) or {} if job.resume or job.leave else {}
+        if job.leave: return {**made(job, {}, "\n\n".join(f"## {k}\n{x['answer']}" for k, x in r.kept.items()) + "\n\n(Left out: the rest of the analysis)"), "said": ""}
+        r.go(); job.check()
+        if r.full and r.state != "failed" and any(j["state"] == "skipped" for j in r.jobs) and not glob.glob(os.path.join(glob.escape(work), glob.escape(name[:-3]) + "*.md")): safe.write_json(half, r.so_far()); raise Paused("the ceiling is reached")
+        r.tell(True)
         if r.state != "done": raise RuntimeError(f"the footage analysis did not get through: {r.report[:300]}")
         L = glob.glob(os.path.join(glob.escape(work), glob.escape(name[:-3]) + "*.md"))
         if not L: raise RuntimeError("the footage analysis made no notes")
@@ -183,8 +208,10 @@ def say_line(job, b, voice, style, slug):
     import voice as V
     for k in range(5):
         job.check(); real = not os.environ.get("VOICE_STANDIN"); cached = os.path.isfile(os.path.join(V.CACHE, V._hash(V.service(), " ".join(b["say"].split()), voice, style) + ".wav"))
-        while real and not cached and time.time() - LAST_CALL[0] < 6.5: job.check(); time.sleep(0.2)      # the service allows ten a minute
-        if not cached: LAST_CALL[0] = time.time()
+        while real and not cached and not job.leave and time.time() - LAST_CALL[0] < 6.5: job.check(); time.sleep(0.2)      # the service allows ten a minute
+        if not cached:
+            if job.leave: return None                                          # he left the rest at the ceiling: only what is there already
+            job.room(V.service().price(len(" ".join(b["say"].split()))), "google_voice"); LAST_CALL[0] = time.time()
         try: r = V.make(b["say"], voice, style, 1.0, "google", slug, job.run.name, words=False); job.spend(r["dollars"], "google_voice"); return r
         except V.VoiceStopped as e:
             if e.state != "busy" or k == 4: raise
@@ -210,7 +237,7 @@ def voice_note(job, maker, text, lines):
 @tool("voice_maker", "a voice instruction -> the voice, line by line, brought to its pace, every word timed, laid into the video", notes=True)
 def voice_maker(job, maker):
     import voice as V, voice_pace as P
-    run = job.run; src = next((x for x in job.agent["reads"] if run.Q[x]["kind"] in ("text", "list")), None); text = job.read(src)["text"] if src else ""; mem = run.d.setdefault("voice", {}); over = mem.setdefault("over", {})
+    run = job.run; src = next((x for x in job.reads if run.Q[x]["kind"] in ("text", "list")), None); text = job.read(src)["text"] if src else ""; mem = run.d.setdefault("voice", {}); over = mem.setdefault("over", {})
     blocks = V.parse(text); norm = lambda t: " ".join(t.lower().split())
     if not blocks: raise Broke("the voice instruction has no lines (a line starts with ## 01 <part>)")
     def mine(B): return [{**b, **over.get(norm(b["say"]), {})} for b in B]      # what his notes changed stays, also when the instruction is written anew
@@ -234,6 +261,7 @@ def voice_maker(job, maker):
             except V.VoiceStopped as e:
                 why = {"daily_limit": "the voice service's daily limit was reached", "over": "the skill's allowance for the voice is used up"}.get(e.state) or e.plain()["words"]
                 raise Broke(f"{why} at line {k} of {len(blocks)}. The {k - 1} line{'s' if k != 2 else ''} before it are kept", e.state not in ("no_network", "refused", "busy"))
+            if not r: left.append(f"line {b['n']} (\"{b['say'][:60]}\") is not made: you left the rest"); continue
             n = len(V.spoken_words(b["say"]).split()); i = key_of(os.path.basename(r["file"]), b["pace"], b["loud"], b.get("keep") or keep, pitch, pace_k); dest = os.path.join(takes, i + ".wav")
             if not os.path.isfile(dest): m = P.bring(r["file"], dest, n, b["pace"], b["loud"], b.get("keep") or keep, pitch, pace_k); safe.write_json(dest[:-4] + ".pace.json", m)
         lines.append({"n": b["n"], "part": b["part"], "say": " ".join(V.spoken_words(b["say"]).split()), "gap": b.get("gap", 0.1), "file": dest.replace("\\", "/"), "key": i, "how": b["how"]})
@@ -247,7 +275,7 @@ def voice_maker(job, maker):
         safe.write_json(wf, W)
     job.tell("Lays the voice into the video"); b = bench(job, maker); lay_voice(job, b, lines); T = timeline(b)
     changed = [l["n"] for l in lines if l["key"] not in (mem.get("keys") or [])]; mem["keys"] = [l["key"] for l in lines]; b.save()
-    return {**made(job, {"sound": content("\n".join(f"{l['n']:02d} {l['part']}: {l['say']}" for l in lines), [l["file"] for l in lines]), "*": content(T)}), "said": "; ".join(left) or f"made or changed: lines {', '.join(map(str, changed))}" if changed or left else "no line changed"}
+    return {**made(job, {"sound": content("\n".join([f"{l['n']:02d} {l['part']}: {l['say']}" for l in lines] + [f"(Left out: {x})" for x in left if job.leave]), [l["file"] for l in lines]), "*": content(T)}), "said": "; ".join(left) or f"made or changed: lines {', '.join(map(str, changed))}" if changed or left else "no line changed"}
 def as_file(text, blocks):
     """the voice file with the blocks as they count now"""
     head = re.split(r"^##\s+\d+", text, maxsplit=1, flags=re.M)[0].strip(); num = lambda x: f"{x:g}"
@@ -413,7 +441,7 @@ def side_clips(job):
 def nothing(job):
     """is there nothing to do for this agent? -> why, or ''"""
     m = job.run.maker
-    if m.spec is not None and not m.spec.get("hooks") or job.notes or job.problems: return ""
+    if m.spec is not None and not m.spec.get("hooks") or job.notes or job.problems or job.requests or job.answers or job.decided: return ""
     if "animation_slots" in (job.step.get("before") or []):
         b = bench(job)
         if b.data.get("slots") is not None and not any(s["kind"] == "animation" for s in b.data["slots"]) and not any(x["todo"] for x in crew.Run.shots(b)): return "There is nothing to animate."
@@ -472,7 +500,7 @@ def finishing(job, out):
     """the last hand of code on an answer: a voice file always carries the narrator's character line, word for word as the skill holds it"""
     run = job.run
     for g in list(out):
-        if not any(a["tool"] == "voice_maker" and g in a["reads"] for a in run.skill["agents"]): continue
+        if not any(a["tool"] == "voice_maker" and g in FS.all_reads(a) for a in run.skill["agents"]): continue
         who = fixed_character(run); t = out[g]; head = re.split(r"^##\s+\d+", t, maxsplit=1, flags=re.M)[0]
         if not who or not re.search(r"^##\s+\d+", t, re.M): continue
         if CHARACTER.search(head): out[g] = t if job.mode else CHARACTER.sub(lambda m: "Character: " + who, t, count=1)

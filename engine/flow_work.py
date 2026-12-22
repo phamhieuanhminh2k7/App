@@ -7,7 +7,7 @@
 import os, re, sys, io, json, glob, time, difflib, threading, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
 import safe, diary, flow_skill as FS
-from flow import Broke, Stopped, content, clock, own_words
+from flow import Broke, Stopped, Paused, content, clock, own_words
 ROOM = threading.Semaphore(4)                                                 # models at the same time on this PC (each takes about 300 MB)
 BY_CODE = ("change", "log", "video", "sound")                                 # kinds an agent never writes as text
 MARK = re.compile(r"^\s*=== ?([a-z][a-z0-9_]*)( ?: ?change)? ?===\s*$", re.M)
@@ -15,9 +15,19 @@ FRAME = ("\n\n---\nYou are the agent \"{name}\" of the workflow \"{skill}\", one
          "You get what the agents before you made; what you answer goes to the agents after you. Where the text above names a phase or an answer form, the job in the message says which one is wanted now.")
 
 # ---------- what it is told ----------
-def system(a, skill):
+def reach_of(x): return x.get("reach") or "always"
+def options(a, but=()): return [x for x in a["rules"] if reach_of(x) == "option" and x.get("note") not in but]
+def taught(a, but=()):
+    """what the owner taught it, by how far it reaches: what is for always, what is only for some videos, and what it may do. but: the notes of this very video, which it has as notes"""
+    R = [x for x in a["rules"] if not x.get("note") or x["note"] not in but]; why = lambda x: f" (because {x['reason'].rstrip('.')})" if x.get("reason") else ""; out = []
+    if (L := [x for x in R if reach_of(x) == "always"]): out.append("Always:\n" + "\n".join(f"- {x['text']}{why(x)}" for x in L))
+    if (L := [x for x in R if reach_of(x) == "when"]): out.append("Only in the case that is named, and in no other video:\n" + "\n".join(f"- Only when this is so: {x['when']}. Then: {x['text']}{why(x)}" for x in L))
+    if (L := options(a, but)): out.append("You may, where it fits; never force these. Most videos need few of them or none, and leaving them out is never a fault:\n" + "\n".join(f"{k}. {x['text']}{why(x)}" for k, x in enumerate(L, 1)))
+    return "\n\n".join(out)
+def notes_here(run): return {x["id"] for x in run.r["notes"]}
+def system(a, skill, but=()):
     t = a["instructions"].strip() or "(Your skill text is still empty: the owner will write it with you. Do your work as well as you can.)"
-    if a["rules"]: t += "\n\n## What the owner taught you (these come first)\n" + "\n".join(f"- {r['text']}" for r in a["rules"])
+    if (rules := taught(a, but)): t += "\n\n## What the owner taught you (these come first)\n" + rules
     if a["checks"]: t += "\n\n## Check yourself before you answer\n" + "\n".join(f"- {c}" for c in a["checks"])
     return t + FRAME.format(name=a["name"], skill=skill)
 def small(f): return f.lower().endswith((".md", ".txt", ".json", ".csv", ".srt")) and os.path.getsize(f) < 60_000
@@ -41,11 +51,55 @@ def diff(old, new):
     a, b = old.splitlines(), new.splitlines(); out = [l for l in difflib.unified_diff(a, b, lineterm="", n=0) if not l.startswith(("---", "+++", "@@"))]; t = "\n".join(("was: " if l[0] == "-" else "now: ") + l[1:] for l in out)
     return t if len(t) < 0.8 * (len(old) + len(new)) else ""
 def texts_of(job): return [g for g in job.gives if job.run.Q[g]["kind"] not in BY_CODE]
-def judging(job): return bool(job.agent["finds"]) and (job.passes or job.mode != "note")      # it looks for faults now; on a note about its own work it is an agent like any other
-def work_of(job): return [g for g in texts_of(job) if not job.agent["finds"] or (own_words(job.run.Q[g]) and not job.passes)]      # what it writes itself; a review is put together from the faults it found
+def judging(job): return bool(job.agent["finds"]) and (job.passes or job.mode not in ("note", "request"))      # it looks for faults now; on a note about its own work it is an agent like any other
+def work_of(job): return [g for g in texts_of(job) if not job.agent["finds"] or job.mode == "request" or (own_words(job.run.Q[g]) and not job.passes)]      # what it writes itself; a review is put together from the faults it found
 FOUND = "what_i_found"
-def form(job, back=()):
-    """the form of the answer"""
+def form(job, back=()): return the_form(job, back) + more_forms(job)
+def more_forms(job):
+    """what it may write besides: asking back, a question to the owner, its answer to who asked, which options it took. Nothing of it has to be used"""
+    Q, out = job.run.Q, []; R, q = job.asks_left, job.questions_left
+    if job.requests: out.append("To the agent that asked, beside what you change, or alone when you cannot help:\n=== answer to the request ===\none or two sentences")
+    if R and job.may_ask:
+        out.append(f"ONLY WHEN YOU CANNOT DO WITHOUT IT, you may stop and ask instead of answering ({R} time{'s' if R > 1 else ''} at most). Then give only this, and none of your work; you are asked again with the answer:\n=== need more: <id> ===\none more thing that is missing in it (nothing in it is wrong), in one or two sentences\nor, when a piece of it cannot be done as it is given:\n=== cannot do: <id> ===\nwhich piece, and why\nI offer: what you can do instead\nThe id is one of: "
+                   + ", ".join(f"{x} ({Q[x]['name']})" for x in job.may_ask))
+    out += [f"The owner has gone without {z['name']}, or it was not needed, for many videos: ask for it in {Q[z['asked_by']]['name']} only when the video cannot be made without it." for i, z in Q.items() if i in job.run.r["off"] and z.get("asked_by") in job.gives]
+    if q:
+        kinds = job.agent.get("questions") or []; late = [k["name"] for k in kinds if f"{job.agent['id']}?{k['name']}" in job.run.r["off"]]
+        out.append("Something that only the owner can decide you may ask him, seldom:\n=== question for the owner ===\nthe question\n- a choice\n- another choice\nMy guess: the choice you would take\n(2 to 4 choices; one may be \"Not now\", which lets the video rest.) With your guess, give it beside your finished work: you go on, and he may answer later. Without a guess, give it alone: you wait for him."
+                   + ("\nHe expects these kinds of question from you; name the kind in the marker, like === question for the owner: " + kinds[0]["name"] + " ===\n" + "\n".join(f"- {k['name']}" + (f": {k['about']}" if k.get("about") else "") + (" (not needed for many videos: only when it really matters)" if k["name"] in late else "") for k in kinds) if kinds else ""))
+    if (L := options(job.agent, notes_here(job.run))) and not job.passes and job.mode in ("", "adjust"): out.append("At the very end, which of the numbered things you may do (\"You may, where it fits\") are in your work now; none is a good answer:\n=== options used ===\n" + ("their numbers" if len(L) > 1 else "1") + ", or none")
+    return "".join("\n\n" + x for x in out)
+DOOR = re.compile(r"^[ \t]*=== ?(need more|cannot do|question for the owner|answer to the request|options used)[ \t]*(?::[ \t]*(.*?))?[ \t]*===[ \t]*$", re.M | re.I)
+WORK = re.compile(r"^[ \t]*=== ?[a-z][a-z0-9_]*(?: ?: ?change)? ?===[ \t]*$|^\s*(?:```\w*\s*)?\{\s*\"(?:issues|feedback)\"", re.M)
+plain = lambda t: re.sub(r"[^a-z0-9]", "", str(t or "").lower())
+def doors(job, answer):
+    """what it wrote besides its work -> (the rest of the answer, what it asks, its answer to who asked, {rule: was it used})"""
+    M = list(DOOR.finditer(answer))
+    if not M: return answer, [], "", {}
+    ends = sorted([m.start() for m in M] + [m.start() for m in WORK.finditer(answer)] + [len(answer)]); rest, at, asks, reply, used = "", 0, [], "", {}; Q = job.run.Q
+    for m in M:
+        end = next(e for e in ends if e >= m.end()); rest += answer[at:m.start()]; at = end; t = bare(answer[m.end():end]); what, name = m[1].lower(), (m[2] or "").strip()
+        if what == "answer to the request": reply = t; continue
+        if what == "options used":
+            L = options(job.agent, notes_here(job.run)); N = {int(x) for x in re.findall(r"\d+", t)}
+            if N or re.search(r"\bnone\b", t, re.I): used = {x["text"]: k in N for k, x in enumerate(L, 1)}
+            continue
+        if what == "question for the owner":
+            if not job.questions_left: raise BadAnswer("you cannot ask the owner again now: decide it yourself and give your work")
+            g = re.search(r"^[ \t*]*My guess:?[ \t*]*(.*)$", t, re.M | re.I); body = t[:g.start()] + t[g.end():] if g else t; C = [c.strip() for c in re.findall(r"^[ \t]*(?:[-*\u2022]|\d+[.)])[ \t]+(.+)$", body, re.M)]; q = "\n".join(l for l in body.splitlines() if not re.match(r"[ \t]*(?:[-*\u2022]|\d+[.)])[ \t]+", l)).strip()
+            if not q or not 2 <= len(C) <= 4: raise BadAnswer("a question to the owner needs its words and 2 to 4 choices, each on a line that starts with -")
+            guess = g[1].strip() if g else ""; k = plain(guess); guess = next((c for c in C if k and plain(c) == k), None) or next((c for c in C if len(k) > 3 and (plain(c).startswith(k) or k.startswith(plain(c)))), None) or (C[int(guess) - 1] if guess.isdigit() and 0 < int(guess) <= len(C) else guess)
+            if re.match(r"(not now|none|no guess)\b", guess, re.I): guess = ""
+            asks.append({"what": "question", "text": q, "choices": C, "guess": guess, "name": next((x["name"] for x in job.agent.get("questions") or [] if plain(x["name"]) == plain(name)), "")}); continue
+        if not job.asks_left: raise BadAnswer("you cannot ask for more now: do it with what you have, and give your work")
+        on = next((i for i in job.may_ask if plain(name) in (plain(i), plain(Q[i]["name"]))), None)
+        if not on: raise BadAnswer(f"\"{name}\" is not something you can ask about; you can ask about: {', '.join(job.may_ask) or 'nothing'}")
+        o = re.search(r"^[ \t*]*I offer:?[ \t*]*", t, re.M | re.I)
+        if not t: raise BadAnswer("say what is missing or what cannot be done")
+        asks.append({"what": "more" if what == "need more" else "change", "on": on, "text": (t[:o.start()] if o else t).strip(), "offer": t[o.end():].strip() if o else ""})
+    return rest + answer[at:], asks, reply, used
+def stops(asks): return any(x["what"] != "question" or not x["guess"] for x in asks)
+def the_form(job, back=()):
     Q, T = job.run.Q, work_of(job); name = lambda g: f"=== {g} ===   ({Q[g]['name']}{': ' + Q[g]['about'] if Q[g].get('about') else ''})"
     if judging(job):
         A = job.run.A; many = [i for i in back if len(A[i]["steps"]) > 1]; things = lambda i: "; its things: " + ", ".join(g for s in A[i]["steps"] for g in s["gives"]) if i in many else ""
@@ -69,6 +123,7 @@ def message(job, seen, tools):
     for x in job.used:
         c = job.read(x); new = seen.get(x) != job.used[x]
         if x in skip or not (new or x == job.step["after"]): continue
+        if job.answers and new and seen.get(x) and (d := diff((run.load_content(x, seen[x]) or {"text": ""})["text"], c["text"])): text.append(f"WHAT CHANGED IN {Q[x]['name'].upper()} SINCE YOU READ IT\n{d}"); continue      # it goes on in the middle of its work: the rest it knows
         text.append(("YOU MADE THIS IN AN EARLIER STEP\n" if x in mine else "") + told(Q[x], c) if x != job.step["after"] else "THE OWNER APPROVED THIS. NOT ONE WORD OF IT MAY CHANGE\n" + told(Q[x], c))
     for g in a["gets"]:                                                        # what code puts together for it; "live": the video as it is now, told anew each time
         if g.get("step") not in (None, job.n) or not (fresh or g.get("live") or any(x in job.used and seen.get(x) != job.used[x] for x in [g.get("instead"), *(g.get("instead_of") or [])])): continue
@@ -76,6 +131,7 @@ def message(job, seen, tools):
         if isinstance(v, tuple): text.append(v[0]); pics += v[1]
         elif isinstance(v, list): pics += v
         elif v: text.append(v)
+    text += decided(job, seen)
     before = T.before(job)
     if before: text.append("WHAT CODE DID AND FOUND BEFORE YOU\n" + before)
     if job.mode or job.again:
@@ -89,16 +145,36 @@ def message(job, seen, tools):
     if job.missing: text.append("NEW: you are asked for this too now: " + ", ".join(Q[g]["name"] for g in job.missing if g in Q))
     if job.problems: text.append("A REVIEWER SENT YOUR WORK BACK. CORRECT EXACTLY THESE\n" + "\n".join("- " + (f"at {p['at']} s: " if p.get("at") is not None else "") + (f"{p['item']}: " if p.get("item") else "") + str(p["problem"]) + (f" What to do: {p['fix']}" if p.get("fix") else "") + (" (It may be about another step of your work, which is asked too: then change nothing here.)" if p.get("shared") else "") for p in job.problems))
     if job.left: text.append(unmended(job))
-    if job.notes: text.append("THE OWNER'S NOTE\n" + "\n".join(f"- on {Q[x['on']]['name']}" + (f", at {clock(x['at'])} ({x['at']} s of the video)" if x.get("at") is not None else "") + f": {x['text']}" for x in job.notes))
+    text += asked_of_it(job)
+    if job.notes: text.append("THE OWNER'S NOTE (for this video)\n" + "\n".join(f"- on {Q[x['on']]['name']}" + (f", at {clock(x['at'])} ({x['at']} s of the video)" if x.get("at") is not None else "") + f": {x['text']}" for x in job.notes))
     todo = f"YOUR JOB NOW: {'; '.join(job.step['works']) or 'your step'}."
     if job.passes: todo = "YOUR JOB NOW: the owner wrote a note on what you looked at. You change nothing yourself. Say whose work each note is about: one issue for each, with that agent, the second, the owner's wish in \"problem\" and exactly what to change in \"fix\"."
     elif job.mode == "note": todo += " Your work is done already. Change only what the owner's note touches."
-    elif job.mode == "adjust": todo += " Your work is done already. Keep it, and change only what follows from " + ("what was sent back" if job.problems else "what changed above") + "."
+    elif job.mode == "request": todo += " Your work is done already. Keep it word for word, and change only what the request above needs."
+    elif job.mode == "adjust": todo += " Your work is done already. Keep it, and change only what follows from " + ("what was sent back" if job.problems else "the owner's decision" if job.decided else "what changed above") + "."
     elif job.again: todo += " The owner wants this done once more from the start; your earlier work is above" + (" and its things are still in the video: take out what you replace." if "edit" in tools else ".")
     if "edit" in tools: todo += " You work on the video itself, with the tool edit. Touch only what is yours: the voice, the timing and other agents' things stay as they are."
-    if job.step["after"] and not job.mode: todo += f" The owner has approved {Q[job.step['after']]['name']}: now comes only what follows it."
+    if job.answers: text += [f"WHAT YOU HAD WHEN YOU STOPPED TO ASK\n{job.draft}"] * bool(job.draft and fresh) + ["WHAT YOU ASKED, AND THE ANSWER\n" + answers(job, seen)]; todo += " You had stopped to ask; the answer is above. Go on with it now."
+    if job.step["after"] and not job.mode and job.step["after"] in run.r["off"]: todo += f" {Q[job.step['after']]['name']} stands as it is: now comes only what follows it."
+    elif job.step["after"] and not job.mode: todo += f" The owner has approved {Q[job.step['after']]['name']}: now comes only what follows it."
     return "\n\n".join(text + [todo + "\n" + form(job, whom(job))]), pics
 
+def answers(job, seen=None):
+    L = job.answers[(seen or {}).get("?answers", 0):] or job.answers; Q = job.run.Q; name = lambda x: Q[x["on"]]["name"] if x["on"] in Q else x["on"]
+    return "\n".join(f"- You asked the owner: {x['text']}\n  He decided: {x['answer']}" if x["what"] == "question" else f"- About {name(x)}: {x['text']}\n  " + (f"It was done: {x['answer']}. {name(x)} is new, read what changed in it." if x["ok"] else f"It was not done: {x['answer']}. Do your work with what there is.") for x in L)
+def decided(job, seen=None):
+    """the decisions of this video, for everybody who works after them; and to who judges, the guesses nobody has confirmed"""
+    D = [x for x in job.run.r["questions"] if x["state"] == "answered"]; G = [x for x in job.run.r["questions"] if x["state"] == "guess"] if job.agent["finds"] else []; k = (len(D), len(G)); out = []
+    if seen is not None and seen.get("?decided") == k: return []
+    if D: out.append("DECISIONS OF THIS VIDEO. The owner decided this. Keep to it. No reviewer may ask for the opposite\n" + "\n".join(f"- {x['text']} -> {x['answer']}" for x in D))
+    if G: out.append("OPEN GUESSES: agents went on with these, and the owner has not answered yet. Name them in your feedback; a guess is not a fault\n" + "\n".join(f"- {job.run.split(x['step'])[0]['name']}: {x['text']} -> guessed: {x['guess']}" for x in G))
+    return out
+def asked_of_it(job):
+    Q, out = job.run.Q, []; R = [x for x in job.run.r["requests"] if x["id"] in job.requests]; who = lambda x: job.run.split(x["step"])[0]["name"]; of = lambda x: Q[x["src"]]["name"] + (f" (it reads {Q[x['on']]['name']}, which code makes from it)" if x["src"] != x["on"] else "")
+    if (L := [x for x in R if x["kind"] == "more"]): out.append("ANOTHER AGENT NEEDS ONE MORE THING. Nothing you made is wrong. Add it where it belongs and leave every line that is there as it is, word for word. When you cannot give it, say so\n" + "\n".join(f"- {who(x)}, of {of(x)}: {x['text']}" for x in L))
+    if (L := [x for x in R if x["kind"] == "change"]): out.append("ANOTHER AGENT CANNOT DO A PIECE AS YOU GAVE IT. Take what it offers, or give that piece another way; change nothing else\n" + "\n".join(f"- {who(x)}, about {of(x)}: {x['text']}" + (f" It offers: {x['offer']}" if x["offer"] else "") for x in L))
+    if job.decided: out.append("THE OWNER DECIDED OTHERWISE THAN YOU GUESSED. Change only what his answer touches\n" + "\n".join(f"- {x['question']}\n  You guessed: {x['guess']}. He decided: {x['answer']}" for x in job.decided))
+    return out
 def unmended(job): return "YOU SENT THIS BACK AND IT CAME BACK UNCHANGED. Name again what must still be corrected, and let go what you accept\n" + "\n".join(f"- {x['who']}: {x['problem']}" + (f" It said: {x['said']}" if x.get("said") else "") for x in job.left)
 
 # ---------- what it answers ----------
@@ -169,6 +245,7 @@ class StandIn:
                 if not ok: raise RuntimeError(f"stand-in edit: {s[:300]}")
             a = a.get("text")
         if a is not None: return a if isinstance(a, str) else json.dumps(a)
+        if job.mode == "request": S = {x["src"] for x in job.run.r["requests"] if x["id"] in job.requests}; return "\n".join(f"=== {g} ===\n{(job.earlier(g) or {}).get('text', '')}\n(stand-in) one more line {uuid_()}" for g in work_of(job) if g in S) + "\n=== answer to the request ===\nIt is there now."
         T = [g for g in work_of(job) if job.mode != "note" or g in job.targets]; mine = "\n".join(f"=== {g} ===\n(stand-in) {job.run.Q[g]['name']}, {job.mode or 'first'} {uuid_()}" for g in T)
         if judging(job): return (mine + f"\n=== {FOUND} ===\n" if mine else "") + json.dumps({"issues": [], "feedback": "stand-in: nothing found"})
         return mine or "stand-in: done"
@@ -197,7 +274,7 @@ class Maker:
             if not tool: raise Broke("no tool is chosen for this box; there are: " + ", ".join(T.TOOLS), True)
             if tool not in T.TOOLS: raise Broke(f"the app has no tool '{tool}'; there are: " + ", ".join(T.TOOLS), True)
             t = T.TOOLS[tool]; T.unknown(job, True)
-            if (job.notes or job.problems) and not t.get("notes"):
+            if (job.notes or job.problems or job.requests or job.decided) and not (t.get("notes") and job.notes):
                 if a["kind"] == "crew" and a["model"] and texts_of(job): return self.one(job)          # a crew's text that code put together: its model changes what the words touch
                 if job.notes: return {"unread": "this is made by code, which cannot read a note. Write it on " + " or ".join(job.run.Q[x]["name"] for x in job.used)}
             return t["fn"](job, self)
@@ -221,7 +298,7 @@ class Maker:
         a, Q = job.agent, job.run.Q; K = [Q[g]["kind"] for g in job.gives]
         if "change" in K or ("video" in K and not a["finds"]): return ["edit", "look"]
         if a["tools"] is not None: return [t for t in a["tools"] if t == "look"]
-        return ["look"] if "video" in K or any(Q[x]["kind"] in ("video", "change") and self.has_picture(job.run) for x in a["reads"]) else []
+        return ["look"] if "video" in K or any(Q[x]["kind"] in ("video", "change") and self.has_picture(job.run) for x in job.reads) else []
     def has_picture(self, run): s = self.host.show(run); return bool(s and s.plan)
     def edit(self, run, aid, calls):
         """an agent changes the video (its tool edit): only while it works and only when its step gives a change. What it did goes into its log"""
@@ -284,7 +361,7 @@ class Maker:
                 if c.get("type") == "tool_use":
                     try: job.tell(in_words(c["name"], c.get("input") or {}) or "Works")
                     except Stopped: return
-        d = {"id": a["id"], "title": a["name"], "model": a["model"] or "sonnet", "effort": a.get("effort") or "high", "tools": tools, "turns": turns or (60 if "edit" in tools else 12), "prompt": prompt or system(a, job.run.d.get("skill"))}
+        d = {"id": a["id"], "title": a["name"], "model": a["model"] or "sonnet", "effort": a.get("effort") or "high", "tools": tools, "turns": turns or (60 if "edit" in tools else 12), "prompt": prompt or system(a, job.run.d.get("skill"), notes_here(job.run))}
         return self.host.worker(who or f"Flow {json.dumps([job.run.name, a['id']], ensure_ascii=False)}", d, heard)
     def talk(self, job, w, text, pics=()):
         """one question -> the answer; paid at once, kept beside the run"""
@@ -315,25 +392,26 @@ class Maker:
         import flow_tools as T
         run, a = job.run, job.agent; why = T.nothing(job)
         if why: return {**{g: content(why) for g in job.gives if not job.earlier(g)}, "said": why, **({"issues": []} if judging(job) else {})}
-        tools = self.tools_of(job)
+        tools = self.tools_of(job); mine = system(a, run.d.get("skill"), notes_here(run))
         with self.guard: s = self.open.get(a["id"])
-        if s and (not self.alive(s["w"]) or s["tools"] != tools or s["prompt"] != system(a, run.d.get("skill"))): self.shut(a["id"]); s = None
-        text, pics = message(job, s["seen"] if s else None, tools); long = len(system(a, run.d.get("skill")))
+        if s and (not self.alive(s["w"]) or s["tools"] != tools or s["prompt"] != mine): self.shut(a["id"]); s = None
+        text, pics = message(job, s["seen"] if s else None, tools); long = len(mine)
         if not s:
             prompt = None
-            if long > 24000: prompt = "Your instructions are the first part of the first message." + FRAME.format(name=a["name"], skill=run.d.get("skill")); text = "YOUR INSTRUCTIONS\n" + system(a, run.d.get("skill")) + "\n\n" + text      # Windows: a command line has an end
-            s = {"w": self.worker(job, tools, prompt=prompt), "seen": {}, "tools": tools, "prompt": system(a, run.d.get("skill"))}
+            if long > 24000: prompt = "Your instructions are the first part of the first message." + FRAME.format(name=a["name"], skill=run.d.get("skill")); text = "YOUR INSTRUCTIONS\n" + mine + "\n\n" + text      # Windows: a command line has an end
+            s = {"w": self.worker(job, tools, prompt=prompt), "seen": {}, "tools": tools, "prompt": mine}
             with self.guard: self.open[a["id"]] = s
         if isinstance(s["w"], StandIn): s["w"].job = job
         try:
-            answer = self.talk(job, s["w"], text, pics); s["seen"].update(job.used); out, issues, said = self.understood(job, s["w"], answer)
+            answer = self.talk(job, s["w"], text, pics); s["seen"].update({**job.used, "?answers": len(job.answers), "?decided": (sum(x["state"] == "answered" for x in run.r["questions"]), sum(x["state"] == "guess" for x in run.r["questions"]) if a["finds"] else 0)}); out, issues, said, besides = self.understood(job, s["w"], answer)
         except BaseException: self.shut(a["id"]); raise
+        if stops(besides["asks"]): return besides                              # it waits for an answer, and its conversation with it
         rest = a["steps"][job.n + 1:]                                          # it stays open only while it will be asked again after the owner's yes
         if not rest or not rest[0]["after"]: self.shut(a["id"])
         res = {g: content(t, none=self.asks_nothing(run, g, t)) for g, t in out.items()}; res.update({g: content(readable(issues, said), data={"waiting": True}) for g in (lacks(job, out) if judging(job) else [])}); res.update(self.by_code(job, readable(issues, said) if judging(job) else "" if texts_of(job) else answer))
         res["said"] = said or ("" if texts_of(job) else answer)
         if judging(job): res["issues"] = issues
-        return res
+        return {**res, **besides}
     def alive(self, w): return isinstance(w, StandIn) or not hasattr(w, "p") or w.p.poll() is None
     def asks_nothing(self, run, g, t):
         from flow import is_none
@@ -341,8 +419,12 @@ class Maker:
     def understood(self, job, w, answer):
         """the answer in its parts; one that does not have the form, or that code finds wrong, goes back once"""
         import flow_tools as T
+        asks, reply, used = [], "", {}
         for k in (0, 1, 2):
-            try: out, issues, said = read(job, answer); bad = None
+            try:
+                rest, asks, reply, used = doors(job, answer); bad = None
+                if stops(asks): return {}, [], "", {"asks": asks, "draft": rest.strip()[:60000]}
+                out, issues, said = ({}, [], "") if (reply or asks) and job.mode and not rest.strip() else read(job, rest)
             except BadAnswer as e: bad = str(e)
             if bad:
                 if k == 2: raise Broke(f"its answer did not have the form that was asked for ({bad})")
@@ -352,17 +434,17 @@ class Maker:
             job.tell("Corrects what code found"); was = job.mode, job.earlier; full = dict(out); job.mode = job.mode or "adjust"; job.earlier = lambda g, o=was[1]: content(full[g]) if g in full else o(g)      # it changes what it has just written
             try:
                 answer = self.talk(job, w, "Code looked at your answer. Correct exactly these:\n" + "\n".join(f"- {x}" for x in wrong[:20]) + "\n\n" + form(job, whom(job)))
-                try: new, i2, s2 = read(job, answer); out = {**full, **new}; issues, said = (i2, s2) if i2 or s2 else (issues, said)
+                try: rest, _, r2, u2 = doors(job, answer); reply, used = r2 or reply, u2 or used; new, i2, s2 = read(job, rest); out = {**full, **new}; issues, said = (i2, s2) if i2 or s2 else (issues, said)
                 except BadAnswer as e: print("flow: the correction could not be read", e, flush=True); out = full
             finally: job.mode, job.earlier = was
             break
-        return T.finishing(job, out), issues, said
+        return T.finishing(job, out), issues, said, {"asks": asks, "reply": reply, "used": used}
     # ---------- a crew: the same small job given out ----------
     def units(self, job):
         """who gets what, by the crew's rule: one subagent per given file, per part, line or row of a text, or per whatever the rule names, when the headings of a text name it too
         -> [(name, text, files)]. job.shared: what everybody gets; job.why: what of the rule could not be followed, in plain words"""
-        a, Q = job.agent, job.run.Q; crew = a["crew"] or {}; rule = f"{crew.get('rule', '')} {crew.get('size', '')}".lower(); C = [(x, job.read(x)) for x in job.used]; F = [(x, f) for x, c in C if x in a["reads"] for f in c.get("files") or []]; holds = {x for x, _ in F}; why = []
-        W = [(x, c) for x, c in C if x not in holds and (c["text"].strip() or c.get("files"))]; cuts = [(x, c["text"].strip()) for x, c in W if x in a["reads"] and not c.get("none") and c["text"].strip()]; n, word = unit_of(rule); stem = word[:-1] if word.endswith("s") and len(word) > 3 else word
+        a, Q = job.agent, job.run.Q; crew = a["crew"] or {}; rule = f"{crew.get('rule', '')} {crew.get('size', '')}".lower(); C = [(x, job.read(x)) for x in job.used]; F = [(x, f) for x, c in C if x in job.reads for f in c.get("files") or []]; holds = {x for x, _ in F}; why = []
+        W = [(x, c) for x, c in C if x not in holds and (c["text"].strip() or c.get("files"))]; cuts = [(x, c["text"].strip()) for x, c in W if x in job.reads and not c.get("none") and c["text"].strip()]; n, word = unit_of(rule); stem = word[:-1] if word.endswith("s") and len(word) > 3 else word
         def everybody(skip=(), files=False): return "\n\n".join(told(Q[x], c) for x, c in (C if files else W) if x not in skip and (c["text"].strip() or c.get("files")))
         job.shared, job.why = "", ""
         if F and not (stem in BY_SHAPE and cuts):                              # one subagent per given file
@@ -410,38 +492,59 @@ class Maker:
         same = "|" + safe_hash(job.shared) if job.shared else ""                # what everybody gets changed: every piece looks again
         marks = {id(u): (f"{u[2][0]}|{os.path.getmtime(u[2][0])}" if u[2] else safe_hash(re.sub(r"\APART \d+ OF \d+\n", "", u[1]))) + same for u in U}; key = lambda u, j: f"{j['name']}|{marks[id(u)]}"
         about = self.about(U, [n["text"] for n in job.notes] + [" ".join(str(p.get(x) or "") for x in ("item", "problem", "fix")) for p in job.problems]); every = job.again or job.missing
+        half = set((run.d.get("half") or {}).get(job.key) or []) if job.resume else set(); asked, stop, left = [], [], []      # half: the pieces that were done before it stopped to ask, or at the ceiling
         full = lambda had: had is not None and all(g in had for g in G) and bool(G or had.get("_done"))
+        besides = {"asks": [], "reply": "", "used": {}}
         def do(u, j):
             k = key(u, j); had = kept.get(k)
+            if full(had) and k in half: out[k] = had; done[0] += 1; return
             if full(had) and not every and not (job.left and had.get("_issues")) and (not (job.notes or job.problems) or about is not None and id(u) not in about): out[k] = had; done[0] += 1; return      # this one did not change, and no word is about it: not done, not paid again
+            if job.leave:                                                      # he left the rest: what was there before stays, what is not there is named
+                if full(had): out[k] = had
+                else: left.append((u, j))
+                return
             w = None
             try:
                 with room:
-                    w = self.worker(job, tools, turns=None if edits else 8); x = StepOf(job, had); pics = list(eyes) + (T.pictures(u[2], job) if u[2] and self.spec is None else []); mine = {g: t for g, t in (had or {}).items() if not g.startswith("_")}
-                    body = "\n\n".join(own_things(a) + ([shared] if shared else []) + [u[1]] + ([T.seen_words(u[2])] if u[2] and self.spec is None else [])
+                    if asked: return                                           # one of them asks: the others that have not begun wait with it
+                    job.room(); w = self.worker(job, tools, turns=None if edits else 8); x = StepOf(job, had); pics = list(eyes) + (T.pictures(u[2], job) if u[2] and self.spec is None else []); mine = {g: t for g, t in (had or {}).items() if not g.startswith("_")}
+                    body = "\n\n".join(own_things(a) + ([shared] if shared else []) + decided(job) + [u[1]] + ([T.seen_words(u[2])] if u[2] and self.spec is None else [])
                         + ([f"YOUR EARLIER WORK\n" + "\n".join(f"=== {g} ===\n{t}" for g, t in mine.items())] if mine else []) + ([f"THE OWNER'S NOTE (it may not touch your part: then nothing changes)\n" + "\n".join("- " + n["text"] for n in job.notes)] if job.notes else [])
-                        + (["A REVIEWER SENT YOUR WORK BACK (it may not be about your part: then nothing changes)\n" + "\n".join("- " + (f"at {p['at']} s: " if p.get("at") is not None else "") + str(p["problem"]) + " " + str(p.get("fix") or "") for p in job.problems)] if job.problems else []) + ([unmended(job)] if job.left else [])
+                        + (["A REVIEWER SENT YOUR WORK BACK (it may not be about your part: then nothing changes)\n" + "\n".join("- " + (f"at {p['at']} s: " if p.get("at") is not None else "") + str(p["problem"]) + " " + str(p.get("fix") or "") for p in job.problems)] if job.problems else []) + ([unmended(job)] if job.left else []) + asked_of_it(job) + (["WHAT YOUR CREW ASKED, AND THE ANSWER\n" + answers(job)] if job.answers else [])
                         + [f"YOU ARE ONE OF A CREW. {(a['crew'] or {}).get('rule', '')}\nYOUR JOB NOW: " + (f"{j['name']}: {j['text']}".strip(": ") or "; ".join(job.step["works"])) + "." + (" You work on the video itself, with the tool edit, at the same time as the others of your crew. Touch only what belongs to your own part." if edits else "") + "\n" + form(x, whom(job))])
                     ans = self.talk(job, w, body, pics)
-                    try: got, found, said = read(x, ans)
-                    except BadAnswer as e: got, found, said = read(x, self.talk(job, w, f"Your answer could not be read: {e}. Give it again.\n" + form(x, whom(job))))
+                    def hear(ans):
+                        rest, asks, reply, used = doors(x, ans); return (({}, [], "") if stops(asks) or (reply or asks) and x.mode and not rest.strip() else read(x, rest)), asks, reply, used
+                    try: (got, found, said), asks, reply, used = hear(ans)
+                    except BadAnswer as e: (got, found, said), asks, reply, used = hear(self.talk(job, w, f"Your answer could not be read: {e}. Give it again.\n" + form(x, whom(job))))
+                    if stops(asks): asked.extend(asks); return
+                    besides["asks"] += asks; besides["reply"] = " ".join(t for t in (besides["reply"], reply) if t); besides["used"] = {t: besides["used"].get(t) or yes for t, yes in {**besides["used"], **used}.items()}
                 out[k] = {**(had or {}), **got, "_done": 1, "_issues": found, "_said": said}
                 with run.lock: kept[k] = out[k]; done[0] += 1
                 job.tell(f"{done[0]} of {len(todo)} done", done[0] / len(todo))
+            except Paused as e: stop.append(e)
             except Exception as e: wrong.append(e)
             finally: w and w.close()
         TH = [threading.Thread(target=do, args=x, daemon=True) for x in todo]; [t.start() for t in TH]
         for t in TH: t.join()
         job.check()
+        if asked or stop or wrong:
+            with run.lock: run.d.setdefault("half", {})[job.key] = list(out)
         if wrong: raise next((e for e in wrong if isinstance(e, (Stopped, safe.LimitReached))), None) or RuntimeError(f"{len(wrong)} of {len(todo)} subagents did not get through: {wrong[0]}")
-        with run.lock: run.d["crews"][job.key] = {key(u, j): out[key(u, j)] for u, j in todo}
+        if asked: return {"asks": together(asked), "draft": ""}
+        if stop: job.tell(f"{len(out)} of {len(todo)} done"); raise stop[0]
+        todo = [x for x in todo if key(*x) in out]; gone = ", ".join(u[0] + (f": {j['name']}" if j["name"] else "") for u, j in left)
+        if gone: job.why = (job.why + " " if job.why else "") + f"You left the rest, so these were not done: {gone}."
+        if not todo: return {**{g: content(f"(left out: {gone})", none=True) for g in G if not job.earlier(g)}, **self.by_code(job), "said": "", **({"issues": []} if judging(job) else {}), "tell": job.why}
+        with run.lock: run.d["crews"][job.key] = {key(u, j): out[key(u, j)] for u, j in todo}; (run.d.get("half") or {}).pop(job.key, None)
         res = {}; O = [out[key(u, j)] for u, j in todo]; issues = [x for o in O for x in o.get("_issues") or []]; said = " ".join(o["_said"].strip() for o in O if o.get("_said")); tell = job.why
         for g in G:                                                            # code puts the pieces together, in the order of the units
             P = [(u, j, out[key(u, j)].get(g, "").strip()) for u, j in todo]; t = P[0][2] if len(P) == 1 else "\n\n".join(f"## {u[0]}{': ' + j['name'] if j['name'] and len(J) > 1 else ''}\n{t}" for u, j, t in P if t)
+            if gone and t: t += f"\n\n(Left out: {gone})"
             late = judging(job) and own_words(run.Q[g]) and any(not t for _, _, t in P); res[g] = content(readable(issues, said) if late else t, data={"waiting": True} if late else None, none=not late and self.asks_nothing(run, g, t))
         bad = T.check(job, {g: c["text"] for g, c in res.items()}) if G else []
         if bad: tell = (tell + "\n" if tell else "") + "Code looked at what my crew made together and found this, which is still in it:\n" + "\n".join(f"- {x}" for x in bad[:12])
-        return {**res, **self.by_code(job, readable(issues, said) if judging(job) else ""), "said": said[:400] if judging(job) else "", **({"issues": issues} if judging(job) else {}), **({"tell": tell} if tell else {})}
+        return {**res, **self.by_code(job, readable(issues, said) if judging(job) else ""), "said": said[:400] if judging(job) else "", **({"issues": issues} if judging(job) else {}), **({"tell": tell} if tell else {}), **besides}
     def about(self, U, words):
         """which subagents words are for: those whose file, heading or number they name; None: everybody (they name none of them, or speak of all)"""
         out = set()
@@ -482,10 +585,22 @@ def by_name(t, stem):
     top = min(own); cut = [(p, yes and lev == top) for p, lev, yes in H if lev <= top]; ends = [p for p, _ in cut[1:]] + [len(t)]; first = t[:cut[0][0]].strip()
     return "\n\n".join(x for x in [first] + [t[p:e].strip() for (p, yes), e in zip(cut, ends) if not yes] if x), [t[p:e].strip() for (p, yes), e in zip(cut, ends) if yes]
 def safe_hash(t): import hashlib; return hashlib.sha1(t.encode("utf-8")).hexdigest()[:12]
+def together(asks):
+    """what several of a crew ask of the same thing is one request; the same question is asked once"""
+    out = []
+    for x in asks:
+        y = next((y for y in out if y["what"] == x["what"] and (y["on"] == x["on"] if x["what"] != "question" else y["text"] == x["text"])), None)
+        if not y: out.append(dict(x))
+        elif x["what"] != "question":
+            for k in ("text", "offer"):
+                if x[k] and x[k] not in y[k]: y[k] = (y[k] + "\n" + x[k]).strip()
+    return out
 class StepOf:
     """a job as one subagent sees it: its earlier work is only its own piece"""
     passes = False
-    def __init__(self, job, had): self.run, self.agent, self.gives, self.mode, self.step, self.had = job.run, job.agent, job.gives, job.mode if had else "", job.step, had or {}
+    def __init__(self, job, had):
+        for k in ("requests", "may_ask", "asks_left", "questions_left"): setattr(self, k, getattr(job, k))
+        self.run, self.agent, self.gives, self.mode, self.step, self.had = job.run, job.agent, job.gives, job.mode if had else "", job.step, had or {}
     def earlier(self, g): return content(self.had[g]) if g in self.had else None
 def readable(issues, said):
     """a review for the owner's eyes"""

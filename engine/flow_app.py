@@ -1,8 +1,8 @@
 # The skills of format 2 and the runs of their videos inside the app: the routes /flow/... of the contract (REAL BUILD.md, section 4),
 # what the runs need of the app (a project that need not be the open one, a model at work, the tools of an agent), and the chat with one agent.
-import os, re, sys, json, glob, uuid, shutil, threading, subprocess
+import os, re, sys, json, glob, time, uuid, shutil, threading, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
-import check, crew, diary, library, safe, flow, flow_skill as FS, flow_work, flow_tools
+import check, crew, diary, library, safe, flow, flow_skill as FS, flow_work, flow_tools, flow_learn as FL
 from chat import program
 from edit import Edit
 from preview import Show
@@ -13,7 +13,7 @@ def raw_items(p): return {x["id"]: json.dumps({k: v for k, v in x.items() if k !
 
 class Flows:
     program = staticmethod(program)
-    def __init__(self, app): self.app, self.runs, self.shows, self.guard, self.chats, self.tests = app, {}, {}, threading.RLock(), {}, {}
+    def __init__(self, app): self.app, self.runs, self.shows, self.guard, self.chats, self.tests = app, {}, {}, threading.RLock(), {}, {}; self.learners, self.trials = {}, set()
     address = property(lambda s: s.app.address); key = property(lambda s: s.app.key)
     # ---------- what a run needs of the app ----------
     def worker(self, who, a, heard): return crew.Worker(who, a, (self.app.address, self.app.key), program(), heard)
@@ -61,7 +61,7 @@ class Flows:
             if not r:
                 f = os.path.join(d, "flow.json"); old = None if os.path.isfile(f) else safe.read_json(os.path.join(d, "skill.json"))
                 if not os.path.isfile(f) and not (isinstance(old, dict) and old.get("skill")): raise check.Refused("this video was not made with a skill")
-                m = flow_work.Maker(self); r = flow.FlowRun(d, m, self.app.tell, "projects/" + os.path.basename(d), {"skill": old["skill"], "branch": old.get("branch") or FS.MAIN, "old": True} if old else None); r.closed += [m.shut, lambda: self.close_show(r)]; self.runs[same(d)] = r
+                m = flow_work.Maker(self); r = flow.FlowRun(d, m, self.app.tell, "projects/" + os.path.basename(d), {"skill": old["skill"], "branch": old.get("branch") or FS.MAIN, "old": True} if old else None); r.closed += [m.shut, lambda: self.close_show(r)]; r.finished.append(lambda: self.learner(r.d["skill"]).soon()); self.runs[same(d)] = r
             return r
     def videos(self):
         """every video that was made with a skill -> [{name, title, state, branch, skill}], the newest first"""
@@ -85,8 +85,12 @@ class Flows:
         for n in FS.names():
             try: b = FS.branches(FS.read(n)); bad = ""
             except (FS.SkillError, OSError) as e: b, bad = [FS.MAIN], str(e)
-            out.append({"name": n, "branches": b, "videos": [{k: v[k] for k in ("name", "title", "state", "branch")} for v in V if v["skill"] == n], **({"problem": bad} if bad else {})})
+            out.append({"name": n, "branches": b, "videos": [{k: v[k] for k in ("name", "title", "state", "branch")} for v in V if v["skill"] == n], "proposals": self.new_ones(n), **({"problem": bad} if bad else {})})
         return {"skills": out}
+    def new_ones(self, name):
+        """how many proposals of the learner wait for him"""
+        try: return sum(p["state"] == "new" for p in (FS.read(name).get("learn") or {}).get("proposals") or [])
+        except (FS.SkillError, OSError): return 0
     def materials(self, r):
         given = {}
         for i, x in r.R.items():
@@ -127,9 +131,9 @@ class Flows:
                 if not r or g != f:
                     d = safe.read_json(g)
                     if isinstance(d, dict): safe.write_json(g, {**d, **new})
-    def ops(self, name, branch, ops):
-        n = FS.apply(name, branch, ops)
-        if n != name: self.moved(lambda v: v["skill"] == name, {"skill": n}); self.drop_chats(name)
+    def ops(self, name, branch, ops, did=None):
+        n = FS.apply(name, branch, ops, did)
+        if n != name: self.moved(lambda v: v["skill"] == name, {"skill": n}); self.drop_chats(name); l = self.learners.pop(name, None); l and l.close()
         for k, c in list(self.chats.items()):
             if k[0] == n and c.alive() and not c.at_work(): c.close()          # the next message starts it with the new instructions
         self.told(n, name if n != name else None); diary.note("flow skill changed", skill=n, branch=branch or FS.MAIN, ops=[o.get("op") for o in ops]); return n
@@ -151,43 +155,93 @@ class Flows:
         return FS.view(name, branch)
     def test(self, name, branch, aid, video):
         """one agent alone on what a finished video holds: on a copy, thrown away afterwards, so that video stays as it is. What it made comes as lines of its chat"""
+        r, a, to, src = self.copy_of(name, branch, aid, video); c = self.chat(name, branch, aid)
+        def heard(k, r, out, s, j):
+            for g in j.gives:
+                if out.get(g) and (t := flow_tools.view(r, g, out[g]).strip()): c.say("claude", f"**{r.Q[g]['name']}**\n{t[:12000]}")
+            c.say("note", f"{'; '.join(j.step['works']) or a['name']}: done, {round(s['credits']):,} credits")
+        c.say("note", f"Test on {flow_tools.title_of(src)}"); threading.Thread(target=self.tested, args=(r, aid, to, heard, lambda e: e and c.say("error", f"The test stopped: {e}")), daemon=True).start()
+    def copy_of(self, name, branch, aid, video):
         src = self.run(video); d = FS.read(name); a = next((a for a in FS.on(d, branch)["agents"] if a["id"] == aid), None)
         if not a: raise check.Refused(f"there is no agent '{aid}' in this skill")
         if not d["trusted"]: raise check.Refused(f"the file of the skill '{name}' was changed outside the app: it does not run")
         if src.d.get("old") or src.d.get("skill") != d["name"] or src.r["state"] != "finished": raise check.Refused("a test needs a finished video of this skill")
-        if any(t.d.get("testing") == (name, aid) for t in self.tests.values()): raise check.Refused(f"{a['name']} is being tested already")
-        c = self.chat(name, branch, aid); i = "test/" + uuid.uuid4().hex[:8]; to = safe.tmpdir("flow_test_")
+        if any(t.d.get("testing") == [name, aid] for t in self.tests.values()): raise check.Refused(f"{a['name']} is being tested already")
+        i = "test/" + uuid.uuid4().hex[:8]; to = safe.tmpdir("flow_test_")
         with src.lock:
-            state = {**json.loads(json.dumps(src.d)), "skill": d["name"], "branch": branch}; shutil.copytree(os.path.join(src.folder, "flow"), os.path.join(to, "flow"), ignore=shutil.ignore_patterns("analysis", "asked"))
+            state = {**json.loads(json.dumps(src.d)), "skill": d["name"], "branch": branch, "testing": [name, aid]}; shutil.copytree(os.path.join(src.folder, "flow"), os.path.join(to, "flow"), ignore=shutil.ignore_patterns("analysis", "asked"))
             for f in ("project.json", "measured.json"):
                 if os.path.isfile(os.path.join(src.folder, f)): shutil.copyfile(os.path.join(src.folder, f), os.path.join(to, f))
-        f = os.path.join(to, "project.json"); p = safe.read_json(f)
+        state["run"].update(requests=[], hold=None, notes=[]); f = os.path.join(to, "project.json"); p = safe.read_json(f)      # its rules count here, also those from this video's own notes
         if p:
             for k, v in (p.get("folders") or {}).items():                      # a folder inside the video's own is read where it lies
                 if not os.path.isabs(v): x = os.path.join(src.folder, v); p["folders"][k] = os.path.abspath(x if os.path.exists(x) else os.path.join(APP, v)).replace("\\", "/")
             safe.write_json(f, p)
-        safe.write_json(os.path.join(to, "flow.json"), state); r = flow.FlowRun(to, flow_work.Maker(self), name=i); r.d["testing"] = (name, aid); self.tests[i] = r
-        c.say("note", f"Test on {flow_tools.title_of(src)}"); threading.Thread(target=self.tested, args=(r, aid, c, to), daemon=True).start()
-    def tested(self, r, aid, c, to):
-        a = r.A[aid]; r.rouse(aid)                                             # also an agent the skill got after that video was finished
+        safe.write_json(os.path.join(to, "flow.json"), state); r = flow.FlowRun(to, flow_work.Maker(self), name=i); self.tests[i] = r; return r, a, to, src
+    def tested(self, r, aid, to, heard, over):
+        a, bad = r.A[aid], None; r.rouse(aid)                                  # also an agent the skill got after that video was finished
         try:
             for n in range(len(a["steps"])):
                 k = f"{aid}.{n}"; used = {x: r.R[x]["v"] for x in r.needs(k)}; lack = [r.Q[x]["name"] for x, v in used.items() if not v]
                 if lack: raise flow.Broke(f"this video has no {', '.join(lack)}")
                 j = flow.Job(r, a, n, "", used, {}, 1); j.again = "edit" in r.maker.tools_of(j); s = r.S[k]; s.update(state="working", job=j.id, t0=None, credits=0); r.jobs[k] = j; out = r.maker(j); r.jobs.pop(k, None); s["state"] = "done"
                 for g in j.gives:
-                    if out.get(g):
-                        r.store(g, out[g]); t = flow_tools.view(r, g, out[g]).strip()
-                        if t: c.say("claude", f"**{r.Q[g]['name']}**\n{t[:12000]}")
-                c.say("note", f"{'; '.join(j.step['works']) or a['name']}: done, {round(s['credits']):,} credits")
-        except Exception as e: c.say("error", f"The test stopped: {e}")
-        finally: self.tests.pop(r.name, None); r.rest(); shutil.rmtree(to, ignore_errors=True)
+                    if out.get(g): r.store(g, out[g])
+                heard(k, r, out, s, j)
+        except Exception as e: bad = e
+        finally: self.tests.pop(r.name, None); r.rest(); shutil.rmtree(to, ignore_errors=True); over(bad)
+    # ---------- the learner of a project, and its proposals ----------
+    def learner(self, name):
+        with self.guard: return self.learners.setdefault(name, Learner(self, name))
+    def project(self, name): n = FS.read(name)["name"]; l = self.learners.get(n); return {"project": FL.project(n, bool(l and l.works), self.trials)}
+    def heard_of(self, name): self.app.tell({"type": "flow_skill", "name": name})
+    def proposal(self, name, i, do):
+        """his answer to a proposal"""
+        d = FS.read(name); name = d["name"]; p = FL.proposal(d, i); b = p["branch"] if p["branch"] in d["branches"] else FS.MAIN; trial = f"try {i}"
+        if i in self.trials: raise check.Refused("it is being tried at this moment")
+        if do == "yes":
+            if p["state"] == "yes": raise check.Refused("you have said yes to this already")
+            if not p["ops"]: raise check.Refused("the app cannot do this by itself")
+            ops = [{**o, "date": FS.now()[:10]} if o["op"] == "rule.add" else o for o in p["ops"]]
+            try: back = FL.rows(d, b, ops)[1]
+            except StopIteration: raise check.Refused("what it is about was changed since")
+            self.ops(name, b, ops, f"Learner: {p['text']}"); FL.set_proposal(name, i, state="yes", back=back)
+        elif do == "back":
+            if p["state"] != "yes": raise check.Refused("there is nothing to take back")
+            self.ops(name, b, FL.taken_back(d, b, p["back"]), f"Taken back: {p['text']}"); FL.set_proposal(name, i, state="back")
+        elif do == "no":
+            if p["state"] == "yes": raise check.Refused("you have said yes to this: take it back instead")
+            FL.set_proposal(name, i, state="no")
+        elif do == "try": self.try_it(name, b, p, trial); self.heard_of(name); return {"ok": True, **self.project(name)}
+        else: raise check.Refused("do is yes, no, try or back")
+        self.end_trial(name, trial); self.heard_of(name); return {"ok": True, **self.project(name)}
+    def end_trial(self, name, trial):
+        if trial in FS.read(name)["branches"]: FS.branch(name, "delete", trial); self.drop_chats(name, trial)
+    def try_it(self, name, b, p, trial):
+        """the change on a branch of its own, and the agent it is about does its own step again on a copy of a finished video: he sees before and after"""
+        d = FS.read(name); aid = FL.one_agent(d, b, p["ops"]) if p["ops"] and p["state"] != "yes" else None
+        if not aid: raise check.Refused("this cannot be tried on one agent")
+        V = [v for v in self.videos() if v["skill"] == name and v["state"] == "finished" and safe.read_json(os.path.join(APP, v["name"], "flow.json"))]; mine = {x["name"] for x in p["videos"]}; v = next((v for v in V if v["name"] in mine), V[0] if V else None)
+        if not v: raise check.Refused("there is no finished video to try it on")
+        self.end_trial(name, trial); FS.branch(name, "new", trial, b)
+        try: FS.apply(name, trial, p["ops"]); r, a, to, src = self.copy_of(name, trial, aid, v["name"])
+        except Exception: self.end_trial(name, trial); raise
+        G = [g for s in a["steps"] for g in s["gives"]]; show = lambda run, g, c: {"id": g, "name": run.Q[g]["name"], "text": flow_tools.view(run, g, c).strip()[:20000]}
+        t = {"state": "working", "video": v["title"], "agent": aid, "credits": {"before": round(sum(s["credits"] for k, s in src.S.items() if k.rsplit(".", 1)[0] == aid)), "after": 0}, "error": "", "before": [show(src, g, c) for g in G if g in src.R and (c := src.load_content(g, src.R[g]["v"]))], "after": []}
+        self.trials.add(p["id"]); FL.set_proposal(name, p["id"], trial=t)
+        def heard(k, r, out, s, j): t["credits"]["after"] += round(s["credits"]); t["after"] += [show(r, g, out[g]) for g in j.gives if out.get(g)]
+        def over(bad):
+            t.update(state="failed" if bad else "done", error=str(bad or ""))
+            def fn(d): FL.proposal(d, p["id"])["trial"] = t; l = FL.of(d); l["credits"] = round((l.get("credits") or 0) + t["credits"]["after"], 1)
+            try: FS.change(name, fn)
+            finally: self.trials.discard(p["id"]); self.heard_of(name)
+        threading.Thread(target=self.tested, args=(r, aid, to, heard, over), daemon=True).start()
     def drop_chats(self, name, branch=None):
         for k in [k for k in self.chats if k[0] == name and branch in (None, k[1])]: self.chats.pop(k).close()
     def chat(self, name, branch, agent):
         d = FS.read(name); b = branch or FS.MAIN; o = FS.on(d, b); k = (d["name"], b, agent or "")
-        if agent and not any(a["id"] == agent for a in o["agents"]): raise check.Refused(f"there is no agent '{agent}' in this skill")
-        if k not in self.chats: self.chats[k] = FlowChat(self.app, d["name"], b, agent or None)
+        if agent and agent != FL.ME and not any(a["id"] == agent for a in o["agents"]): raise check.Refused(f"there is no agent '{agent}' in this skill")
+        if k not in self.chats: self.chats[k] = (LearnerChat if agent == FL.ME else FlowChat)(self.app, d["name"], b, agent or None)
         return self.chats[k]
     # ---------- the tools an agent uses ----------
     def tool(self, name, a, who):
@@ -207,14 +261,18 @@ class Flows:
                 return self.app.look(a["at"], a.get("in"), s)
             raise check.Refused(f"there is no tool '{name}' here")
         n, b, agent = L
+        if name == "propose":
+            if agent != FL.ME: raise check.Refused("only the learner proposes")
+            L = a.get("proposals"); L = json.loads(L) if isinstance(L, str) else L; made = FL.take_in(n, L, FL.before(os.path.join(ROOT, "_"), n)); self.heard_of(n)
+            return (f"{len(made)} of {len(L or [])} are before the owner now" + "".join(f"\n- {p['text']}" + ("" if p["ops"] else " (as words: the app cannot write this one itself)") + "".join(f"\n  {r['what']}: {r['was'] or '-'} -> {r['now'] or '-'}" for r in p["change"]) for p in made)) if made else "Nothing new: he has answered these before, or they change nothing.", False
         if name == "my_skill":
-            if not agent: raise check.Refused("this tool belongs to an agent's own chat")
+            if not agent or agent == FL.ME: raise check.Refused("this tool belongs to an agent's own chat")
             me = next(x for x in FS.on(FS.read(n), b)["agents"] if x["id"] == agent); what = a.get("do") or "read"; t = me["instructions"]
             if what == "read": return f"Your instructions (branch {b}, {len(t)} letters):\n{t or '(empty)'}", False
             if what == "write": t = str(a.get("text") or "")
             elif what == "rule":
                 if not str(a.get("text") or "").strip(): raise check.Refused("a rule needs its words (text)")
-                self.ops(n, b, [{"op": "rule.add", "id": agent, "text": a["text"]}]); return "The rule is learnt.", False
+                R = {k: a.get(k) for k in ("reach", "when", "reason") if a.get(k)}; self.ops(n, b, [{"op": "rule.add", "id": agent, "text": a["text"], "reach": "option", **R}]); return f"The rule is learnt ({dict(always='for every video', when='only when ' + str(R.get('when')), option='as something you may do where it fits')[R.get('reach', 'option')]}).", False
             elif what == "replace":
                 old = str(a.get("old") or "")
                 if not old or t.count(old) != 1: raise check.Refused("old must be a piece of your instructions that is there exactly once (read them first)")
@@ -227,13 +285,18 @@ class Flows:
             ops = a.get("ops"); ops = json.loads(ops) if isinstance(ops, str) else ops
             if a.get("do") != "change" and not ops: return json.dumps(FS.view(n, b), ensure_ascii=False), False
             if any(isinstance(o, dict) and o.get("op") == "rename" for o in ops): raise check.Refused("the owner names his skills himself")
-            self.ops(n, b, ops); return "The skill is changed; the owner sees it.", False
+            ops = [{"reach": "option", **o} if isinstance(o, dict) and o.get("op") == "rule.add" else o for o in ops]; self.ops(n, b, ops); return "The skill is changed; the owner sees it.", False
         raise check.Refused(f"there is no tool '{name}' here")
     def chat_tool(self, a):
         """the tool workflow in the open video's chat"""
         r = self.run(self.app.name()); what = a.get("do") or "status"; v = r.view(); wait = [i for i, x in v["resources"].items() if x["state"] == "approval"]
         if what == "run": r.start(); return "The workflow runs. The owner sees every step under the preview."
         if what == "stop": r.stop(); return "The workflow is stopped."
+        Q = [q for q in v["questions"] if q["state"] == "open"]
+        if what == "answer" and re.match(r"not now\b", str(a.get("answer") or "").strip(), re.I): r.park(re.sub(r"^not now\W*", "", str(a["answer"]).strip(), flags=re.I)); return "The video rests. Everything made is kept."
+        if what == "answer" and v["hold"]:
+            t = str(a.get("answer") or "").strip().lower(); r.leave() if t.startswith("leave") else r.go_on() if re.match(r"(go on|yes|ok)\b", t) else (_ for _ in ()).throw(check.Refused("the ceiling is reached: the answer is \"Go on\" or \"Leave the rest\"")); return "Passed on."
+        if what == "answer" and len(Q) == 1 and not wait: r.answer(Q[0]["id"], text=str(a.get("answer") or "")); return "Passed on."
         if what == "answer":
             t = str(a.get("answer") or "").strip(); give = [i for i, x in v["resources"].items() if x["state"] == "give"]
             if re.match(r"go without\b", t, re.I) and give: r.give(give[0], None); return "Passed on."
@@ -241,12 +304,13 @@ class Flows:
             if re.match(r"(approved?|yes|ok)\b\W*$", t, re.I): r.approve(wait[0])
             else: r.note(wait[0], t)
             return "Passed on."
-        return "\n".join([f"Skill {r.d['skill']}, branch {r.d.get('branch') or FS.MAIN}: {r.status()}, {v['credits']} credits." + (f" Waits for the owner's approval: {', '.join(r.Q[i]['name'] for i in wait)}." if wait else "")] + [f"- {r.split(k)[0]['name']}, {'; '.join(r.step(k)['works'])}: {s['state']}" + (f", {s['credits']} credits" if s["credits"] else "") + (f": {s['error']}" if s["error"] else "") for k, s in v["steps"].items()])
+        return "\n".join([f"Skill {r.d['skill']}, branch {r.d.get('branch') or FS.MAIN}: {r.status()}, {v['credits']} credits." + (f" Waits for the owner's approval: {', '.join(r.Q[i]['name'] for i in wait)}." if wait else "") + (f" Not now: {v['parked']['why']}." if v["parked"] else "") + (" The ceiling of credits is reached: go on, or leave the rest?" if v["hold"] else "")] + [f"- Question of {r.split(q['step'])[0]['name']}{' (it went on with its guess: ' + q['guess'] + ')' if q['state'] == 'guess' else ''}: {q['text']} [{' | '.join(q['choices'])}]" for q in v["questions"] if q["state"] in ("open", "guess") and q["step"] in r.S] + [f"- {r.split(k)[0]['name']}, {'; '.join(r.step(k)['works'])}: {s['state']}" + (f", {s['credits']} credits" if s["credits"] else "") + (f": {s['error']}" if s["error"] else "") for k, s in v["steps"].items()])
     # ---------- the routes ----------
     def get(self, what, q):
         try:
             if what == "skills": return self.skills()
             if what == "skill": return {"skill": FS.view(q.get("name", ""), q.get("branch"))}
+            if what == "project": return self.project(q.get("name", ""))
             if what == "tools": return {"tools": flow_tools.listing()}
             if what == "skill/chat": c = self.chat(q.get("name", ""), q.get("branch"), q.get("agent")); return {"lines": c.lines()}
             if what == "video": return self.video(q.get("name", ""))
@@ -267,6 +331,7 @@ class Flows:
                 do, b = a.get("do"), str(a.get("branch") or ""); B = FS.branch(name, do, b, a.get("from"))
                 if do in ("up", "delete"): self.moved(lambda v: v["skill"] == name and v["branch"] == b, {"branch": FS.MAIN}); self.drop_chats(name, b)
                 self.told(name); return {"ok": True, "branches": B}
+            if what == "proposal": return self.proposal(name, str(a.get("id") or ""), a.get("do"))
             if what == "skill/chat": self.chat(name, branch, a.get("agent")).tell_it(str(text or "")); return {"ok": True}
             if what == "skill/pick": return self.pick(name, branch, str(a.get("id") or ""), a.get("to"))
             if what == "skill/test": self.test(name, branch or FS.MAIN, str(a.get("agent") or ""), a.get("video")); return {"ok": True}
@@ -280,18 +345,23 @@ class Flows:
             elif do == "run": r.start()
             elif do == "stop": r.stop()
             elif do == "approve": r.approve(str(a.get("resource") or ""))
-            elif do == "note": r.note(str(a.get("on") or ""), text, a.get("at"))
+            elif do == "note": r.note(str(a.get("on") or ""), text, a.get("at"), a.get("reach"), a.get("when"), a.get("reason"))
+            elif do == "answer": r.answer(str(a.get("id") or ""), a.get("choice"), text)
+            elif do == "leave": r.leave()
+            elif do == "park": r.park(text)
+            elif do == "word": r.say_word(text)
             elif do == "again": r.again(str(a.get("agent") or ""))
-            elif do == "go_on": r.go_on(str(a.get("agent") or ""))
+            elif do == "go_on": r.go_on(str(a.get("agent") or "") or None)
             else: return None
-            diary.note("flow", video=r.name, do=do, on=a.get("resource") or a.get("on") or a.get("agent"), text=text, at=a.get("at")); return {"ok": True}
+            diary.note("flow", video=r.name, do=do, on=a.get("resource") or a.get("on") or a.get("agent") or a.get("id"), text=text, at=a.get("at"), reach=a.get("reach"), choice=a.get("choice")); return {"ok": True}
         except (FS.SkillError, flow.Refused, TimeoutError) as e: raise check.Refused(str(e))
     # ---------- the app closes, or a video goes ----------
-    def at_work(self): return any(r.at_work() for r in list(self.runs.values())) or bool(self.tests) or any(c.at_work() for c in list(self.chats.values()))
+    def at_work(self): return any(r.at_work() for r in list(self.runs.values())) or bool(self.tests) or any(l.works for l in list(self.learners.values())) or any(c.at_work() for c in list(self.chats.values()))
     def forget(self, folder):
         with self.guard: r = self.runs.pop(same(folder), None)
         if r: r.stop(); r.rest()
     def end(self):
+        for l in list(self.learners.values()): l.close()
         for r in list(self.runs.values()):
             try: r.stop() if r.at_work() else r.rest()
             except Exception as e: print("flows: end", repr(e), flush=True)
@@ -300,18 +370,55 @@ class Flows:
             try: c.close()
             except Exception as e: print("flows: end", repr(e), flush=True)
 
+class Learner:
+    """the learner of one project, at work by itself: some minutes after the last finished video, never while a video of the project is being made. Opening the app never starts it"""
+    def __init__(self, flows, name): self.flows, self.name, self.works, self.clock, self.w, self.more = flows, name, False, None, None, False
+    def soon(self, wait=None):
+        c, self.clock, self.more = self.clock, None, self.works; c and c.cancel()
+        if self.works: return                                                  # it works at this moment: what is new comes after
+        self.clock = threading.Timer(float(os.environ.get("LEARN_WAIT") or 300) if wait is None else wait, self.go); self.clock.daemon = True; self.clock.start()
+    def close(self):
+        c, self.clock = self.clock, None; c and c.cancel(); w = self.w; w and w.close()
+    def busy(self): return any(r.d.get("skill") == self.name and r.at_work() for r in list(self.flows.runs.values()))
+    def ask(self, text):
+        spec = flow_work.stand_in()
+        if spec is not None: return json.dumps(spec.get(FL.ME) or {"proposals": []}), 0.01      # free checks: no model
+        self.w = self.flows.worker(f"Learner {self.name}", {"id": FL.ME, "title": "Learner", "model": "opus", "effort": "high", "tools": [], "turns": 4, "prompt": FL.PROMPT}, lambda o: None)
+        try:
+            with flow_work.ROOM: return self.w.ask(text), self.w.worth
+        finally: w, self.w = self.w, None; w.close()
+    def go(self):
+        self.clock = None
+        if self.works: return
+        if self.busy(): return self.soon(max(1.0, float(os.environ.get("LEARN_WAIT") or 300) / 5))
+        try:
+            if not FL.unread(FS.read(self.name)): return
+            self.works = True; self.flows.heard_of(self.name); made = FL.learn(self.name, self.ask); diary.note("flow learner", skill=self.name, proposals=[p["text"] for p in made])
+        except Exception as e: print("flows: learner", repr(e), flush=True)
+        finally:
+            if self.works:
+                self.works = False; self.flows.heard_of(self.name)
+                if self.more: self.soon()
+
 AGENT = """
 
 ---
 THE FRAME (from the app, not part of your instructions): you are the agent "{title}" of the skill "{skill}" (branch {branch}), model {model}. The text above is your own instructions when a video runs you.
 You read: {reads}. Your work: {works}. You give: {gives}.
-The owner is working with you one-to-one to build these instructions. When he corrects you, keep it with the tool `my_skill` so it holds next time: a correction as one short rule (do: rule), a change of how you work in the instructions themselves (read them first; change only what he asked; keep the answer forms the app reads), and say in one line what you changed. You can change nothing else: not other agents, not a video, not files.
+The owner is working with you one-to-one to build these instructions. When he corrects you, keep it with the tool `my_skill` so it holds next time: a correction as one short rule (do: rule), with how far it reaches: "always" only when he said it is for every video; "when" with the case, when it is for one kind of video; else "option", something you may do where it fits, with the reason he gave. He has seen agents force one remark into every video: never make more of his words than he said. A change of how you work in the instructions themselves (read them first; change only what he asked; keep the answer forms the app reads), and say in one line what you changed. You can change nothing else: not other agents, not a video, not files.
 Answer in a few short plain sentences: he is not a programmer."""
 WHOLE = """You are the chat beside the drawing of the skill "{skill}" (branch {branch}) in the owner's video app. The owner is not a programmer: answer in a few short plain sentences.
 A skill is resources and agents. An agent has a name, reads resources, works, and gives resources; it is linked to resources only, never to another agent. A resource with a gate stops the work until he approves it.
 The skill now:
 {drawing}
 Your tool `skill_ops` reads the whole skill as data and changes it (agents, resources, lines). Change only what he asks for, then say in one line what you changed."""
+LEARNER = """
+
+---
+THE FRAME (from the app): you talk with the owner about his project "{skill}". Below is what the record holds; videos marked as earlier were finished before the app kept records. When something should change, put it before him with the tool `propose` (it only shows him the proposal; he says yes or no on the page), and say in one line what you proposed. Answer in a few short plain sentences: he is not a programmer.
+{ops}
+
+{reading}"""
 class FlowChat(SkillChat):
     """the chat with one agent of a skill, or about the whole skill: its lines go to the page as events {type: flow_chat, name, agent, who, text}"""
     def __init__(self, app, skill, branch, agent):
@@ -336,3 +443,9 @@ class FlowChat(SkillChat):
         if self.at_work(): raise check.Refused("it is still answering")
         if os.environ.get("FLOW_STAND_IN"): self.say("you", text); self.say("claude", f"(stand-in) I read: {text[:200]}"); return      # free checks: no model
         self.ask(text, self.line())
+class LearnerChat(FlowChat):
+    """the chat with the learner of the project: it sees every finished video, also those from before the app kept records"""
+    def me(self): return {"title": "Learner", "model": "opus", "effort": "high", "skill": FL.PROMPT, "a": {}}
+    def about(self): old = FL.before(os.path.join(ROOT, "_"), self.skill); return FL.PROMPT + LEARNER.format(skill=self.skill, ops=FL.OPS, reading=FL.reading(self.skill, (), [{**v, "title": FL.title(v) + " (earlier)"} for v in old]))[:20000]
+    def mcp_env(self): return {"EDITOR_WHO": self.who(), "EDITOR_TOOLS": "propose"}
+    def line(self): return f"[app: skill \"{self.skill}\"; the learner's chat]"
