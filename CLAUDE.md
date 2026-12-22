@@ -4,6 +4,8 @@ Read this instead of reading the app. Keep it current: when you change something
 same piece of work, and move the date. Last brought up to date: 2026-12-22.
 
 The owner is not a programmer: plain words, short, results as pictures. He designs the app; discuss before big building.
+**Read `USER.md` beside this file before you answer him or design anything**: how he thinks, how he takes a thing apart,
+the words he uses in his own sense, and what he assumes you already see.
 
 ## What it is
 The owner's own app for making videos with agents, on this PC (a Python server and pages in a window). The idea in his words:
