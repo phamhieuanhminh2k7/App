@@ -354,6 +354,7 @@ def post(path, a):
     if path.startswith("flow/video/"):
         v = video(a["video"]); do = path.rsplit("/", 1)[1]
         if do == "pick": MATERIALS.append({"id": f"rec{len(MATERIALS)}", "name": f"Recording {len(MATERIALS)}.mp4", "length": 402}); return {"materials": mats(v)}
+        if do == "add": MATERIALS.extend({"id": i, "name": UPLOADED[i], "length": 30} for i in a["files"]); return {"materials": mats(v)}
         if do == "give": v.give(a["resource"], a.get("material"))
         elif do == "run":
             if v.state == "finished": raise Refused("Everything is done")
@@ -377,6 +378,7 @@ def post(path, a):
         return {"ok": True}
     if path == "fresh": SHOWN.log.clear(); tell(chat(SHOWN)); return {"ok": True}
     if path in ("choose", "usage", "stop", "go_on", "shorten", "logs", "reveal", "edit", "picture", "pick", "pick_out", "attach", "version", "answer", "export", "skill"): return {"ok": True, "files": []}
+UPLOADED = {}
 _scripts = {}
 def script(name):
     f = os.path.join(PAGE, name); s = os.stat(f).st_mtime_ns
@@ -424,6 +426,8 @@ class Answer(BaseHTTPRequestHandler):
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
         if not self.mine(): return self.give(b"", "text/plain", 403)
+        if urlparse(self.path).path == "/upload":                             # a dropped file: only its name is kept
+            i = secrets.token_hex(4); n = unquote(self.headers.get("X-Name", "file")); UPLOADED[i] = n; return self.give({"id": i, "name": n, "kind": "video", "size": len(body), "thumb": "", "path": "D:/Dropped/" + n})
         try:
             with GUARD: out = post(urlparse(self.path).path.strip("/"), json.loads(body or b"{}"))
             self.give(out if out is not None else b"", code=200 if out is not None else 404)
