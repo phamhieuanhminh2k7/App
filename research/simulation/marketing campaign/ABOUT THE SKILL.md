@@ -1,0 +1,19 @@
+# About the skill (workflow-builder), after the marketing campaign
+
+The steps work, also for a set of videos over weeks. What was unclear, missing or in the way, with the wording I would change.
+
+1. **Step 1 speaks of one video.** For a set it says nothing. Change: "Write one typical finished video of this kind **(if the result is a set: one of them, and then the set: how many, what is the same in all, what differs, what happens after the last file)**".
+2. **Step 1 sends you to find out how such videos are made, but steps 2-6 do not know "after the video".** Going live, numbers, a second round were found only because the order named them. Add to step 2: "Ask also what happens after the final video: who signs, where it goes, what comes back, what the next one takes from this one."
+3. **Circles that are not circles.** One agent writes the same thing in a first and a later pass (voice lines for the pilot, then the rest). The skill only says "split one of them". Add under *A circle*: "or let the same maker work twice: first for one item, later for all. Write it as two works that give the same thing."
+4. **First one, then all.** The most useful move here (one pilot before forty files) is not in the skill. Add under *Gates*: "Where many items are made, let one be finished completely and approved before the others start."
+5. **A thing whose rows have their own state.** The skill has resources, crews and gates for whole things. Add to *Per item*: "Say whether a gate, a note and a 'make again' belong to the whole thing or to one row."
+6. **Several reviewers of one thing.** "Say how often each may send back" is not enough: two checkers can push a maker in a circle. Add: "Verdicts on one thing go back together; say who decides when two of them clash."
+7. **Section 4 has no size.** Here it is over 300 rows. Nobody reads that as one table. Change section 4: "first how many of each kind, **then one table per agent**". I did it so.
+8. **"Write the list once as data and make the tables from it with a small script"** is right and found real breaks (the ledger waited for the files, the files for the ledger; the pilot waited for German). But it stands in the section about what you leave, after step 6. Move it to step 5: "Write the agents as data now; let a small script look for circles **before** the walk." Say also what the script must leave out: "do not count what is sent back, asked back, starts the next round, or is kept from an earlier video."
+9. **What "one connection" is when an agent reads a thing in three works** is not said. Add: "one row for each pair of agent and thing, with all its kinds."
+10. **The user as a reader.** Things made for the user to do (a shopping or shooting list) look like "a give nobody needs: drop it". Change to: "drop it, unless it is the result **or an order to the user**."
+11. **Marking `exists`** is unclear for a thing a plain model can write. Change: "`exists` = the app has the kind of maker it needs, even if this agent is not written yet." And the list itself says two things that do not fit: the app has "a voice from a voice service" and has no "payment to outside services".
+12. **Second round:** which new components "think" is a matter of taste (a cover picture, a ledger). Harmless, but say: "in doubt, ask for the card; it costs one more card, not one more subagent."
+13. **Working files.** The skill does not say where they live. Three simulations at once shared one scratch folder; mine were in a folder of their own and were not hit, others were. Add: "Working files go into `work\` in the result folder, under names that begin with the kind of video."
+
+What I would leave exactly as it is: the card; not telling the subagents what the others said (the clash over sound from the footage, "yes" against "not cleared", was found that way); the two shortcuts at the start of step 4; opening the app's list last.
