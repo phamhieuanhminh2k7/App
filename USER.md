@@ -208,6 +208,19 @@ such an agent is a hole in the design.
   same type". So a note has a REACH (this video; this kind of video; where it fits; always) and a REASON (people stay
   longer; I track positions). Keep both with it. A note alone never becomes "always". The same holds for Claude
   working with him: what he asks for once is for that case, unless he says it is a rule.
+- **2026-12-22. Building from a found flaw needs no reconfirming.** He said "build them first" about the gaps the
+  research found and Build 2 does not cover; I said it back, gave an order and asked whether to start. "there are
+  nothing to reconfirm with me here. It is just building based the flaw. You will need to reconfirm and discuss when
+  it is something general from me." So: say it back and discuss when what he gives is GENERAL (an idea, a direction,
+  a word that holds a whole thing). When the thing to build is already exact on paper (a gap with its real case, a
+  fault with its check), a go is a go: build, prove it, show it.
+- **2026-12-22. A test keeps everything that is easy as it is, and tests only the hard part.** For a test video of
+  another channel's kind he said "use his voice, and script for our video" and I read it as "pull his words out to
+  learn how he writes". He meant: the original's own sound (voice, music, effects) and script ARE the test video's;
+  only the picture is made anew. "Sound effects, background music, and voice are kind of easy. The hard thing is just
+  the animation. I want when I review your work, I got the full experience of the viewer." So when something cannot
+  be made here (no voice key), do not hand him a video with a hole in it: take that part finished from the original,
+  so what he watches is whole and the only thing that differs is the part under test.
 - **2026-12-22. When he says "they are my suggestions only, I am not sure how, and what they are"**, the idea is his
   to hold loosely and mine to make exact: say what each suggestion would BE in the app (what it is, what goes in,
   what comes out, when it acts), tie it to what was already found, and let him correct. Do not hand the question back.

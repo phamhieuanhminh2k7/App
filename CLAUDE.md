@@ -80,7 +80,17 @@ The owner's own app for making videos with agents, on this PC (a Python server a
 ## The free checks (no model, nothing paid)
 `python tools\test_flow.py` (the engine) · `node tools\test_flowpages.mjs` (the pages on a stand-in) ·
 `node tools\test_flowpages.mjs 8798 --engine` (the pages on the real engine with stand-in agents) ·
-`python tools\crew_check.py` · `python tools\test_skills.py`
+`python tools\crew_check.py` · `python tools\test_skills.py` ·
+`node tools\test_flowpages.mjs 8799 --count` (build 2's pages on the REAL engine with stand-in agents, its own project
+"Count shorts", no voice needed: 100 checks; the engine runs two whole videos first, so what the project learnt is its own)
+
+## Build 2 (branch `build-2`, 2026-12-23)
+An agent working at two moments, asking back (an agent, or the owner), a question with choices and a guess, not now,
+expected credits with a warning and a ceiling, what switches itself off, the learner with its proposals, a note with its
+reach. Engine: 233 checks. Pages on the stand-in: 262. Pages joined to the real engine: 100 (`--count`). Not proven: any
+of it with a real model. `--engine` (the Among Us walk on the real engine) needs real voice takes in `cache\voices`
+and `example\i_solved_it`, which lie only on the first PC (`D:\Claude\App`); on the second PC the app lies in
+`Documents\Claude\App` and those two checks skip.
 
 ## Rules here
 - Do only what the owner asked. No explanations, tips or notes by Claude on a page.

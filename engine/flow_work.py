@@ -231,7 +231,7 @@ def issues_of(text):
 # ---------- free checks: an agent without a model ----------
 class StandIn:
     """answers from the file of FLOW_STAND_IN: {"<agent>.<n>[:note|:adjust|:again]" or "<agent>": answer or [answers one after the other]}; an answer is a text, or
-    {"text", "edit": [calls], "fail": why}. What the file does not name is made up from the names of the things it gives"""
+    {"text", "edit": [calls], "fail": why, "cost": dollars it takes beside the cent every answer takes}. What the file does not name is made up from the names of the things it gives"""
     used = {}
     def __init__(self, job, spec): self.job, self.spec, self.worth, self.use = job, spec, 0.0, {}
     def ask(self, text, pics=()):
@@ -239,6 +239,7 @@ class StandIn:
         while time.time() - t0 < stop: job.check(); job.tell("Works", (time.time() - t0) / stop); time.sleep(0.05)
         a = self.of(job, self.spec)
         if isinstance(a, dict):
+            self.worth += float(a.get("cost") or 0)
             if a.get("fail"): raise RuntimeError(a["fail"])
             if a.get("edit"):
                 ok, s = job.run.maker.edit(job.run, job.agent["id"], a["edit"])
@@ -251,8 +252,9 @@ class StandIn:
         return mine or "stand-in: done"
     @classmethod
     def of(cls, job, spec):
-        for k in (f"{job.key}:again" if job.again else "", f"{job.key}:{job.mode}", job.key if job.mode in ("", "adjust") else "", job.agent["id"] if not job.mode else ""):
-            if k and k in spec:
+        pre = "test/" if job.run.d.get("testing") else job.run.title() + "/"      # an answer for one video only ("Count 3/writer.0"), or for a test of an agent ("test/writer.0"), comes before the one for every video
+        for k in [p + k for k in (f"{job.key}:again" if job.again else "", f"{job.key}:{job.mode}", job.key if job.mode in ("", "adjust") else "", job.agent["id"] if not job.mode else "") if k for p in (pre, "")]:
+            if k in spec:
                 a = spec[k]
                 if isinstance(a, list): n = cls.used[(id(job.run), k)] = cls.used.get((id(job.run), k), -1) + 1; a = a[min(n, len(a) - 1)]
                 return a
@@ -491,14 +493,15 @@ class Maker:
         code = T.before(job); more = [v if isinstance(v, tuple) else ("", v) if isinstance(v, list) else (v, []) for v in (T.get(g["give"], job) for g in a["gets"] if g.get("step") in (None, job.n))]; shared = "\n\n".join(t for t in (job.shared, *(m[0] for m in more), f"WHAT CODE DID AND FOUND BEFORE YOU\n{code}" if code else "") if t); eyes = [p for m in more for p in m[1]]
         same = "|" + safe_hash(job.shared) if job.shared else ""                # what everybody gets changed: every piece looks again
         marks = {id(u): (f"{u[2][0]}|{os.path.getmtime(u[2][0])}" if u[2] else safe_hash(re.sub(r"\APART \d+ OF \d+\n", "", u[1]))) + same for u in U}; key = lambda u, j: f"{j['name']}|{marks[id(u)]}"
-        about = self.about(U, [n["text"] for n in job.notes] + [" ".join(str(p.get(x) or "") for x in ("item", "problem", "fix")) for p in job.problems]); every = job.again or job.missing
+        asked_here = [x for x in run.r["requests"] if x["id"] in job.requests and x["state"] == "open"]      # what another agent asks of this crew goes, like a note, to the subagents it names, else to all
+        about = self.about(U, [n["text"] for n in job.notes] + [" ".join(str(p.get(x) or "") for x in ("item", "problem", "fix")) for p in job.problems] + [f"{x['text']} {x['offer']}" for x in asked_here]); every = job.again or job.missing
         half = set((run.d.get("half") or {}).get(job.key) or []) if job.resume else set(); asked, stop, left = [], [], []      # half: the pieces that were done before it stopped to ask, or at the ceiling
         full = lambda had: had is not None and all(g in had for g in G) and bool(G or had.get("_done"))
         besides = {"asks": [], "reply": "", "used": {}}
         def do(u, j):
             k = key(u, j); had = kept.get(k)
             if full(had) and k in half: out[k] = had; done[0] += 1; return
-            if full(had) and not every and not (job.left and had.get("_issues")) and (not (job.notes or job.problems) or about is not None and id(u) not in about): out[k] = had; done[0] += 1; return      # this one did not change, and no word is about it: not done, not paid again
+            if full(had) and not every and not (job.left and had.get("_issues")) and (not (job.notes or job.problems or asked_here) or about is not None and id(u) not in about): out[k] = had; done[0] += 1; return      # this one did not change, and no word is about it: not done, not paid again
             if job.leave:                                                      # he left the rest: what was there before stays, what is not there is named
                 if full(had): out[k] = had
                 else: left.append((u, j))

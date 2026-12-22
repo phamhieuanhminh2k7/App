@@ -555,7 +555,11 @@ class FlowRun:
             for g in () if did else self.way(q["src"], q["on"]):
                 if self.R[g]["state"] == "check" and self.S["{}.{}".format(*self.maker_of[g])]["state"] == "done": self.R[g]["state"] = "ready"
     def question(self, k, x):
-        guess = x.get("guess") or None; q = {"id": uuid.uuid4().hex[:8], "step": k, "name": x.get("name") or "", "text": str(x["text"])[:3000], "choices": [str(c)[:500] for c in x["choices"]], "guess": guess, "state": "guess" if guess else "open", "answer": "", "at": round(time.time(), 2)}
+        guess = x.get("guess") or None; old = next((y for y in self.r["questions"] if y["step"] == k and y["text"] == str(x["text"])[:3000] and y["state"] in ("answered", "guess", "open") and not y.get("old")), None)
+        if old:                                                               # asked already in this video: it is not put before him twice, and what he answered stands
+            if old["state"] == "answered" and not guess: self.goes_on(k, {"what": "question", "on": "", "text": old["text"], "answer": old["answer"], "ok": True})
+            return
+        q = {"id": uuid.uuid4().hex[:8], "step": k, "name": x.get("name") or "", "text": str(x["text"])[:3000], "choices": [str(c)[:500] for c in x["choices"]], "guess": guess, "state": "guess" if guess else "open", "answer": "", "at": round(time.time(), 2)}
         self.r["questions"].append(q); self.say(self.split(k)[0]["name"], q["text"] + (f"\nI go on with my guess: {guess}" if guess else ""), {"kind": "question", "question": q["id"]})
     def answer(self, i, choice=None, text=None):
         """his answer to a question, or in words to a request"""
