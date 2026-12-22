@@ -29,8 +29,9 @@ The owner's own app for making videos with agents, on this PC (a Python server a
   cut, effects, animation, side things, the reviewer sending work back by itself, the one-to-one chat with an agent.
 - NOT proven yet: the owner has not judged that video (the final reviewer gave it 7.5 of 10 with eight proposals); notes
   on a finished video; giving a recording through the file window or by dropping it; nobody has listened to any sound.
-- `research\` holds the domain studies (how other kinds of video are made and what the app lacks for them): `BRIEF.md`
-  and one folder per domain.
+- `research\` holds six domain studies (how other kinds of video are made and what the app lacks for them): start with
+  `SYNTHESIS.md` (one page across all six: every study's first need is a list whose rows live alone), then a domain's
+  `REPORT.md`. They are designs on paper; none of their workflows has been run in the engine.
 - It is a test. The owner's real videos are still made in their own folders (`D:\Claude\Among us (2)` and the others on
   the map in `D:\Claude\CLAUDE.md`). The only skill is "Among Us Short".
 
