@@ -9,7 +9,7 @@ import * as list from "./list.js";
 type Post = (what: string, body: object) => Promise<any | null>;
 type Said = { who: string; text: string };
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-let post: Post, S: Skill | null = null, G: Graph, name = "", link: { kind: string; from: string } | null = null, legendBox: HTMLElement | null = null, chain: Promise<unknown> = Promise.resolve(), waits = 0, renaming = false, talkAt = "", round = 0;
+let post: Post, S: Skill | null = null, G: Graph, name = "", link: { kind: string; from: string } | null = null, legendBox: HTMLElement | null = null, chain: Promise<unknown> = Promise.resolve(), waits = 0, renaming = false, talkAt = "", round = 0, tools: { id: string; about: string }[] = [];
 export const shown = () => name;
 
 // ---------- opening, and what the server says ----------
@@ -20,7 +20,7 @@ export async function open(n: string, branch?: string) {
   if (!r.ok) { say((await r.text()) || "This skill cannot be read"); return; } take((await r.json()).skill, true); sessionStorage.setItem("branches", JSON.stringify({ ...branchKept(), [n]: S!.branch })); if (other) G.home(); talkAt = ""; void talk();
 }
 function take(s: Skill, redraw: boolean) {
-  S = s; G.set(s); const h = el<HTMLInputElement>("sname"); if (document.activeElement !== h) h.value = s.name; el("branch").querySelector("span")!.textContent = s.branch; el("up").hidden = s.branch === "main"; buttons(); if (redraw) edit();
+  S = s; G.set(s); const h = el<HTMLInputElement>("sname"); if (document.activeElement !== h) h.value = s.name; el("branch").querySelector("span")!.textContent = s.branch; el("up").hidden = s.branch === "main"; buttons(); if (redraw) edit(); if (s.trusted === false) say("Changed outside the app: it does not run");
 }
 /** sends changes, one after the other. redraw: the editor is drawn again from the answer (not while something is being typed) */
 function ops(L: object[], redraw = true, then?: () => void) {
@@ -108,9 +108,10 @@ function editAgent(E: HTMLElement, a0: Agent) {
   one.append(kv(["Name", field(a0.name, v => { title.textContent = el("talkwho").textContent = v; live(a => { a.name = v; }); }, () => { const n = A().name.trim() || "Agent"; set({ name: n }, false); }, "ename")],
     ["Kind", pick([["one", "One model"], ["crew", "Crew of subagents"], ["tool", "Tool: code, no model"]], a0.kind, v => set({ kind: v, model: v === "tool" ? null : A().model ?? "opus", crew: v === "crew" ? A().crew ?? { rule: "", size: "" } : null }), "", "Kind")],
     a0.kind === "tool" ? null : ["Model", pick(MODELS, a0.model ?? "opus", v => set({ model: v }), "", "Model")],
-    a0.kind === "tool" || a0.tool ? ["Code", field(a0.tool ?? "", v => { A().tool = v; }, () => set({ tool: A().tool || null }, false))] : null,
-    a0.kind === "crew" ? ["Crew", field(a0.crew?.size ?? "", v => live(a => { a.crew = { rule: a.crew?.rule ?? "", size: v }; }), () => set({ crew: A().crew }, false))] : null,
-    a0.kind === "crew" ? ["Rules of assigning", field(a0.crew?.rule ?? "", v => { A().crew = { size: A().crew?.size ?? "", rule: v }; }, () => set({ crew: A().crew }, false), "", 4)] : null,
+    a0.kind === "tool" || a0.tool ? ["Code", tools.length ? pick([["", "none"], ...tools.map(t => [t.id, t.id.replaceAll("_", " ")] as [string, string]), ...(a0.tool && !tools.some(t => t.id === a0.tool) ? [[a0.tool, a0.tool] as [string, string]] : [])], a0.tool ?? "", v => set({ tool: v || null }), "", "Code") : field(a0.tool ?? "", v => { A().tool = v; }, () => set({ tool: A().tool || null }, false))] : null,
+    a0.kind === "crew" ? ["Crew", field(a0.crew?.size ?? "", v => live(a => { a.crew = { ...a.crew, rule: a.crew?.rule ?? "", size: v }; }), () => set({ crew: A().crew }, false))] : null,
+    a0.kind === "crew" ? ["Rules of assigning", field(a0.crew?.rule ?? "", v => { A().crew = { ...A().crew, size: A().crew?.size ?? "", rule: v }; }, () => set({ crew: A().crew }, false), "", 4)] : null,
+    a0.kind === "crew" ? ["Jobs", field((a0.crew?.jobs ?? []).map(j => j.text ? `${j.name}: ${j.text}` : j.name).join("\n"), v => { A().crew = { rule: "", size: "", ...A().crew, jobs: v.split("\n").filter(l => l.trim()).map(l => { const [n, ...t] = l.split(":"); return { name: n.trim(), text: t.join(":").trim() }; }) }; }, () => set({ crew: A().crew }, false), "", 3)] : null,
     ["Reads", fixed], ["Always gets", always],
     ["When it breaks", pick([["retry_once", "Once more, then stop"], ["stop", "Stop at once"]], a0.breaks, v => set({ breaks: v }), "", "When it breaks")], ["After a note", make("div", "plain", "Keeps its work, changes what the note touches, waits for approval")],
     a0.finds || back.length ? ["When it finds a problem", pick([["send_back", "Sends it back by itself"], ["tell_me", "Tells me"]], a0.finds ?? "send_back", v => set({ finds: v }), "", "When it finds a problem")] : null));
@@ -125,11 +126,13 @@ function editAgent(E: HTMLElement, a0: Agent) {
   });
   // what it knows
   const text = field(a0.instructions, v => { A().instructions = v; }, () => set({ instructions: A().instructions }, false), "instr", 7), inn = make("div", "in"), left = make("div"), right = make("div"), none = () => make("div", "faint", "none");
-  left.append(group("Learnt rules"), ...(a0.rules.length ? a0.rules.map((x, i) => { const l = make("div", "li"), w = make("span", "grow", x.text), s = [x.date, x.video].filter(Boolean).join(" · "); if (s) w.append(make("small", "", s)); l.append(w, cross(() => ops([{ op: "rule.delete", id, index: i }]))); return l; }) : [none()]));
+  left.append(group("Learnt rules"), ...(a0.rules.length ? a0.rules.map((x, i) => { const l = make("div", "li"), w = make("span", "grow", x.text), s = [dayOf(x.date), x.video].filter(Boolean).join(" · "); if (s) w.append(make("small", "", s)); l.append(w, cross(() => ops([{ op: "rule.delete", id, index: i }]))); return l; }).reverse() : [none()]));
   right.append(group("Examples", button("+ add files", () => void files(id, "examples"), "", "addex")), ...(a0.examples.length ? a0.examples.map((x, i) => { const l = make("div", "li"), w = make("span", "grow cut", x); w.title = x; l.append(w, cross(() => set({ examples: A().examples.filter((_, k) => k !== i) }))); return l; }) : [none()]),
     group("Checks", button("+ check", () => { set({ checks: [...A().checks, "new check"] }); }, "", "addch")), ...(a0.checks.length ? a0.checks.map((x, i) => { const l = make("div", "li"), c = make("span", "chk grow", x); c.setAttribute("contenteditable", "plaintext-only"); c.setAttribute("role", "textbox"); typed(c, () => { A().checks[i] = c.textContent ?? ""; }, () => set({ checks: A().checks }, false)); l.append(c, cross(() => set({ checks: A().checks.filter((_, k) => k !== i) }))); return l; }) : [none()]));
   inn.append(left, right); three.append(group("Instructions"), text, inn); cols.append(one, two, three); E.append(head, cols);
 }
+/** a day as the owner says it: 22 Dec */
+const dayOf = (d: string) => /^\d{4}-\d\d-\d\d$/.test(d) ? new Date(`${d}T12:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : d;
 /** a step gives one more resource: one of the agent's others, a free one, or a new one beside it */
 function gives(id: string, i: number, g: string) {
   const a = agentOf(S!, id)!, L = steps(a).map(k => ({ ...k, gives: k.gives.filter(x => x !== g) })), more: object[] = [];
@@ -161,7 +164,7 @@ async function talk() {
   if (k === talkAt) { el("talklines").replaceChildren(...L.map(lineOf)); el("talklines").scrollTop = 1e6; }
 }
 /** a line of a chat came */
-export function told(o: { name: string; agent: string | null; who: string; text: string }) { if (!S || o.name !== S.name || (o.agent ?? "") !== (talker()?.id ?? "")) return; const L = el("talklines"); L.append(lineOf(o)); L.scrollTop = 1e6; }
+export function told(o: { name: string; branch?: string; agent: string | null; who: string; text: string }) { if (!S || o.name !== S.name || (o.branch && o.branch !== S.branch) || (o.agent ?? "") !== (talker()?.id ?? "")) return; const L = el("talklines"); L.append(lineOf(o)); L.scrollTop = 1e6; }
 async function send() { const t = el<HTMLTextAreaElement>("talksay"), text = t.value.trim(); if (!text || !S) return; t.value = ""; if (!await post("flow/skill/chat", { name: S.name, branch: S.branch, agent: talker()?.id ?? null, text })) t.value = t.value || text; }
 
 // ---------- branches, and the start ----------
@@ -170,7 +173,7 @@ function branches(from: HTMLElement) {
   menu(from, 220, box => { box.append(...all.map(b => choice({ label: b, on: b === s.branch, run: () => void open(name, b) })), make("hr"), choice({ label: "New branch...", run: async () => { const n = await question("New branch", "", "Make", "Name"); if (n) void doit("new", n); } })); if (s.branch !== "main") box.append(choice({ label: "Delete branch...", run: async () => { if (await question(`Delete "${s.branch}"?`, "", "Delete")) void doit("delete", s.branch); } })); });
 }
 export function start(p: Post) {
-  post = p; G = new Graph(el("sview"), el("smini"), true); G.onPick = press; G.onMoved = (id, x, y) => ops([{ op: "move", id, x, y }], false);
+  post = p; void fetch("/flow/tools").then(r => r.ok ? r.json() : null).then(a => { tools = a?.tools ?? []; }).catch(() => {}); G = new Graph(el("sview"), el("smini"), true); G.onPick = press; G.onMoved = (id, x, y) => ops([{ op: "move", id, x, y }], false);
   el("newskill").onclick = () => void list.newSkill(); el("newvideo").onclick = () => S && void list.newVideo(S.name, S.branch); el("branch").onclick = () => branches(el("branch"));
   el("up").onclick = async () => { if (!S) return; const a = await post("flow/branch", { name: S.name, do: "up", branch: S.branch }); if (a) { await list.load(); void open(name, "main"); } };
   const n = el<HTMLInputElement>("sname"); n.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); n.blur(); } }; n.onchange = async () => { const to = n.value.trim(); if (renaming) return; if (!S || !to || to === S.name) { if (S) n.value = S.name; return; } renaming = true; await chain; renaming = false; if (!S) return; const was = S.name, a = await post("flow/skill", { name: was, branch: S.branch, ops: [{ op: "rename", to }] }); if (!a?.ok) { n.value = was; say(a?.why ?? "Not renamed"); return; } name = to; take(a.skill, true); talkAt = ""; void talk(); history.replaceState(null, "", `#skill/${encodeURIComponent(to)}`); dispatchEvent(new HashChangeEvent("hashchange")); void list.load(); };

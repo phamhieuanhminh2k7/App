@@ -5,12 +5,12 @@ import { make } from "./menu.js";
 export type Res = { id: string; name: string; type: "variable" | "made"; kind: string; gate: boolean; about: string; x: number; y: number; asked_by?: string | null };
 export type Step = { works: string[]; gives: string[]; after: string | null };
 export type Rule = { text: string; date: string; video: string };
-export type Agent = { id: string; name: string; kind: "one" | "crew" | "tool"; model: string | null; reads: string[]; waits?: string[]; fixed: { name: string; count: number }[]; always: string[]; steps: Step[]; crew: { rule: string; size: string } | null; tool: string | null; breaks: string; finds: string | null; instructions: string; examples: string[]; checks: string[]; rules: Rule[]; x: number; y: number };
-export type Skill = { name: string; branch: string; resources: Res[]; agents: Agent[]; back: { from: string; to: string }[] };
+export type Agent = { id: string; name: string; kind: "one" | "crew" | "tool"; model: string | null; reads: string[]; waits?: string[]; fixed: { name: string; count: number }[]; always: string[]; steps: Step[]; crew: { rule: string; size: string; jobs?: { name: string; text: string }[] } | null; tool: string | null; breaks: string; finds: string | null; instructions: string; examples: string[]; checks: string[]; rules: Rule[]; x: number; y: number };
+export type Skill = { name: string; branch: string; resources: Res[]; agents: Agent[]; back: { from: string; to: string }[]; trusted?: boolean };
 export type RunRes = { state: "empty" | "making" | "approval" | "give" | "ready" | "check"; v: number; notes: { text: string; at: number | null; v: number }[] };
 export type RunStep = { state: "todo" | "working" | "done" | "check" | "failed"; mode: "" | "note" | "adjust"; now: string; progress: number; credits: number; seconds: number; error: string };
 export type Ask = { kind: "approve" | "give" | "go_on"; resource?: string; agent?: string };
-export type Run = { state: "new" | "running" | "stopped" | "finished"; credits: number; resources: Record<string, RunRes>; steps: Record<string, RunStep>; notes: { id: string; on: string; at: number | null; text: string; open: boolean }[]; back: string | null; says: { id: string; who: string; text: string; ask: Ask | null; done: boolean }[] };
+export type Run = { state: "new" | "running" | "stopped" | "finished"; credits: number; resources: Record<string, RunRes>; steps: Record<string, RunStep>; notes: { id: string; on: string; at: number | null; text: string; open: boolean }[]; back: string | null; says: { id: string; who: string; text: string; ask: Ask | null; done: boolean }[]; wrong?: string };
 
 export const MODELS: [string, string][] = [["opus", "Opus 5.6"], ["sonnet", "Sonnet 5.6"]];
 export const modelName = (m: string | null) => MODELS.find(x => x[0] === m)?.[1] ?? (m || "");

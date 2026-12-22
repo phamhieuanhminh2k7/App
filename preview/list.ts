@@ -4,7 +4,7 @@ import type { Run } from "./graph.js";
 
 type Post = (what: string, body: object) => Promise<any | null>;
 export type Listed = { name: string; title: string; state: string; branch: string };
-type Row = { name: string; branches: string[]; videos: Listed[] };
+type Row = { name: string; branches: string[]; videos: Listed[]; problem?: string };
 export const SAYS: Record<string, string> = { new: "not started", working: "working", waits: "waits for you", stopped: "stopped", failed: "stopped by a problem", finished: "finished" };
 let post: Post, L: Row[] = [], others: Listed[] = [], here = { skill: "", video: "" }, asked = 0, changed: () => void = () => {};
 const open = new Set<string>(JSON.parse(sessionStorage.getItem("open") || "[]"));
@@ -42,7 +42,7 @@ function lineOf(v: Listed, branch: string) {
   b.title = SAYS[v.state] ?? ""; b.onclick = () => go("video", v.name); b.oncontextmenu = e => { e.preventDefault(); things(v, b); }; return b;
 }
 function group(name: string, videos: Listed[], skill: Row | null) {
-  const key = skill ? name : "", r = make("div", `row${skill && here.skill === name && !here.video ? " on" : ""}`), ar = make("button", `ar${open.has(key) ? " open" : ""}`), t = make("button", "name cut", name), out: HTMLElement[] = [r]; if (skill) r.dataset.skill = name;
+  const key = skill ? name : "", r = make("div", `row${skill && here.skill === name && !here.video ? " on" : ""}`), ar = make("button", `ar${open.has(key) ? " open" : ""}`), t = make("button", "name cut", name), out: HTMLElement[] = [r]; if (skill) { r.dataset.skill = name; r.title = skill.problem ?? ""; }
   const flip = () => { if (open.has(key)) open.delete(key); else open.add(key); keep(); paint(); }; ar.setAttribute("aria-label", `Videos of ${name}`); ar.setAttribute("aria-expanded", String(open.has(key))); ar.onclick = flip; t.onclick = () => { if (skill) go("skill", name); else flip(); };
   r.append(ar, t, make("small", "cnt", String(videos.length))); if (skill) { const p = make("button", "plus", "+"); p.title = "New video"; p.setAttribute("aria-label", `New video of ${name}`); p.onclick = () => void newVideo(name); r.append(p); }
   if (open.has(key)) out.push(...videos.map(v => lineOf(v, v.branch && v.branch !== "main" ? v.branch : ""))); return out;

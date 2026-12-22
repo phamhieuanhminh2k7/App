@@ -47,7 +47,7 @@ async function take(s: State) {
       const L = s.changed.map(i => player.items.get(i) ?? player.plan.sounds.flatMap(t => t.items).find(x => x.id === i)).filter(i => i !== undefined).sort((m, n) => m.a - n.a); strip.flash(L.map(i => [i.a, i.b])); marks.flash(s.changed);
       const t = player.now(); if (L.length && s.who === "Claude" && !t.playing && !L.some(i => i.a <= t.at && t.at < i.b)) player.jump(Math.min(L[0].a + 0.3, (L[0].a + L[0].b) / 2));
     }
-    label(); void strip.fill();
+    label(); void strip.fill(); if (page === "video" && player.plan.title !== list.videoOf(project)?.title) void list.load();      // a run gives the video the title of its script
   }
   if (s.sound && s.sound === s.version) await player.listen(s.sound);
   el("cover").textContent = s.problem && !version ? "Cannot be shown" : "Opening...";

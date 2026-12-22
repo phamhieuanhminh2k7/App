@@ -47,8 +47,8 @@ function all() { status(); details(); says(); target(); void paper(); }
 const needed = () => V ? V.skill.resources.filter(r => r.type === "variable" && !r.asked_by && resState(V!.run, r.id).state === "empty") : [];
 function status() {
   if (!V) return; const { skill: s, run: r } = V, w = s.agents.filter(a => stateOf(r, a) === "working").map(a => a.name), n = waiting(s, r).length, need = needed(), b = el<HTMLButtonElement>("run"), f = el<HTMLButtonElement>("fstatus"), on = r.state === "running";
-  b.textContent = on ? "■ Stop" : "▶ Run"; b.disabled = !on && (need.length > 0 || r.state === "finished" || !s.agents.length); f.classList.toggle("call", n > 0); f.disabled = !n;
-  f.textContent = !s.agents.length ? "No agents" : need.length ? `Needs ${need.map(x => x.name).join(", ")}` : n ? `Waits for you: ${n}${w.length ? ` · working: ${w.join(", ")}` : ""}` : r.state === "stopped" ? "Stopped" : w.length ? `Working: ${w.join(", ")}` : r.state === "finished" ? "Finished" : on ? "Running" : "Ready to run";
+  b.textContent = on ? "■ Stop" : "▶ Run"; b.disabled = !on && (need.length > 0 || !!r.wrong || r.state === "finished" || !s.agents.length); f.classList.toggle("call", n > 0); f.disabled = !n;
+  f.title = r.wrong ?? ""; f.textContent = r.wrong ? r.wrong : !s.agents.length ? "No agents" : r.state === "finished" && !n && !w.length ? "Finished" : need.length ? `Needs ${need.map(x => x.name).join(", ")}` : n ? `Waits for you: ${n}${w.length ? ` · working: ${w.join(", ")}` : ""}` : r.state === "stopped" ? "Stopped" : w.length ? `Working: ${w.join(", ")}` : r.state === "finished" ? "Finished" : on ? "Running" : "Ready to run";
   el("fcredits").textContent = r.credits ? credits(r.credits) : ""; el("notes").textContent = `Notes ${r.notes.filter(x => x.open).length}`;
 }
 const act = (what: string, body: object = {}) => post(`flow/video/${what}`, { video: name, ...body });
@@ -78,6 +78,11 @@ function materials() {
   if (!V) return; const M = V.materials, box = el("mat"), imp = make("button", "import", "Import..."); imp.onclick = () => void bring(); box.replaceChildren(imp); if (M.variable.length) box.append(make("div", "grp", "This video (variable)"));
   for (const m of M.variable) { const d = make("div", "item"); d.draggable = true; d.dataset.material = m.id; d.append(make("i"), make("span", "cut", m.name), make("small", "", long(m))); d.title = m.name; d.ondragstart = e => { e.dataTransfer!.setData("text/material", m.id); e.dataTransfer!.effectAllowed = "copy"; }; d.ondblclick = () => { const r = wants(); if (r) void give(r.id, m.id); }; box.append(d); }
   if (M.fixed.length) box.append(make("div", "grp", "In the skill (fixed)")); for (const f of M.fixed) { const d = make("div", "item fixed"); d.append(make("i"), make("span", "cut", f.count > 1 ? `${f.name} (${f.count})` : f.name), make("small", "", f.agent)); box.append(d); }
+}
+/** recordings dropped from Windows on the materials or on the workflow: they are taken in, and one that is missing is given */
+async function dropped(L: File[], at = "") {
+  const ids: string[] = []; for (const f of L) { note(`${f.name}...`); const r = await fetch("/upload", { method: "POST", headers: { "Content-Type": "application/octet-stream", "X-Name": encodeURIComponent(f.name) }, body: f }).catch(() => null); if (r?.ok) ids.push((await r.json()).id); else { note(r ? await r.text() : `${f.name} could not be added`); return; } }
+  const had = new Set(V?.materials.variable.map(m => m.id)), a = await act("add", { files: ids }); if (!a?.materials || !V) return; note(""); V.materials = a.materials; materials(); const fresh = V.materials.variable.filter(m => !had.has(m.id)).map(m => m.id), to = resOf(V.skill, at)?.type === "variable" ? at : ""; if (to && fresh.length) void give(to, fresh.length === 1 ? fresh[0] : fresh);
 }
 async function bring() { const a = await act("pick"); if (a?.materials && V) { V.materials = a.materials; materials(); } return a; }
 /** the variable resource a recording goes to when none is named: the one that is asked for, else the first that is missing */
@@ -148,6 +153,7 @@ export function start(p: Post, n: (t: string) => void) {
   post = p; note = n; const view = el("vview"); G = new Graph(view, el("vmini"), false); G.onPick = id => select(id); const pan = () => { if (follow && V?.run.state === "running") { follow = false; el("follow").classList.remove("on"); } }; G.onPan = pan;
   view.addEventListener("dragover", e => { if (e.dataTransfer?.types.includes("text/material")) { e.preventDefault(); view.classList.add("over"); } }); view.addEventListener("dragleave", () => view.classList.remove("over"));
   view.addEventListener("drop", e => { const m = e.dataTransfer?.getData("text/material"); view.classList.remove("over"); if (!m || !V) return; e.preventDefault(); const x = resOf(V.skill, G.at(e.clientX, e.clientY)), r = x?.type === "variable" ? x : wants(); if (r) void give(r.id, m); });
+  for (const [box, on] of [[el("left"), false], [view, true]] as [HTMLElement, boolean][]) box.addEventListener("drop", e => { const L = [...(e.dataTransfer?.files ?? [])]; if (!L.length || !V) return; e.preventDefault(); void dropped(L, on ? G.at(e.clientX, e.clientY) || (wants()?.id ?? "") : ""); });
   el("run").onclick = () => void act(V?.run.state === "running" ? "stop" : "run"); el("fstatus").onclick = () => { if (!V) return; const L = waiting(V.skill, V.run); if (!L.length) return; const id = L[turn++ % L.length]; select(id); G.show(id, true); };
   el("follow").onclick = () => { follow = !follow; el("follow").classList.toggle("on", follow); if (follow && V) { const a = V.skill.agents.find(x => stateOf(V!.run, x) === "working"); if (a) G.show(a.id, true); } };
   el("flegend").onclick = () => { if (legendBox) { legendBox.remove(); legendBox = null; } else { legendBox = legend(); el("flow").append(legendBox); } el("flegend").classList.toggle("on", !!legendBox); };
