@@ -29,10 +29,10 @@ addEventListener("keydown", e => {
 }, true);
 
 /** a question in the middle of the window. With a field: the text that was written, else "yes"; null if the owner changed their mind */
-export function question(title: string, about: string, yes: string, field?: string): Promise<string | null> {
+export function question(title: string, about: string, yes: string, field?: string, value = ""): Promise<string | null> {
   return new Promise(done => {
     const d = document.createElement("dialog"), f = document.createElement("form"), input = document.createElement("input"), row = make("div", "row"), no = make("button", "", "Cancel") as HTMLButtonElement, ok = make("button", "main", yes) as HTMLButtonElement; let answer: string | null = null;
-    no.type = "button"; f.append(make("h2", "", title)); if (about) f.append(make("p", "", about)); if (field !== undefined) { input.placeholder = field; input.maxLength = 80; f.append(input); } row.append(no, ok); f.append(row); d.append(f); document.body.append(d);
-    f.onsubmit = e => { e.preventDefault(); answer = field === undefined ? "yes" : input.value.trim() || null; if (answer) end(); }; const end = () => { d.close(); d.remove(); done(answer); }; no.onclick = () => end(); d.oncancel = e => { e.preventDefault(); end(); }; d.showModal(); (field !== undefined ? input : ok).focus();
+    no.type = "button"; f.append(make("h2", "", title)); if (about) f.append(make("p", "", about)); if (field !== undefined) { input.placeholder = field; input.maxLength = 80; input.value = value; f.append(input); } row.append(no, ok); f.append(row); d.append(f); document.body.append(d);
+    f.onsubmit = e => { e.preventDefault(); answer = field === undefined ? "yes" : input.value.trim() || null; if (answer) end(); }; const end = () => { d.close(); d.remove(); done(answer); }; no.onclick = () => end(); d.oncancel = e => { e.preventDefault(); end(); }; d.showModal(); (field !== undefined ? input : ok).focus(); if (value) input.select();
   });
 }

@@ -1,0 +1,220 @@
+// The drawing of a workflow, for both pages: agents are cards, resources are pills, a gate is a diamond, and the lines between them are
+// routed here (never through a box). On a skill's page the boxes are dragged and linked; on a video's page the same drawing shows its run.
+import { make } from "./menu.js";
+
+export type Res = { id: string; name: string; type: "variable" | "made"; kind: string; gate: boolean; about: string; x: number; y: number; asked_by?: string | null };
+export type Step = { works: string[]; gives: string[]; after: string | null };
+export type Rule = { text: string; date: string; video: string };
+export type Agent = { id: string; name: string; kind: "one" | "crew" | "tool"; model: string | null; reads: string[]; waits?: string[]; fixed: { name: string; count: number }[]; always: string[]; steps: Step[]; crew: { rule: string; size: string } | null; tool: string | null; breaks: string; finds: string | null; instructions: string; examples: string[]; checks: string[]; rules: Rule[]; x: number; y: number };
+export type Skill = { name: string; branch: string; resources: Res[]; agents: Agent[]; back: { from: string; to: string }[] };
+export type RunRes = { state: "empty" | "making" | "approval" | "give" | "ready" | "check"; v: number; notes: { text: string; at: number | null; v: number }[] };
+export type RunStep = { state: "todo" | "working" | "done" | "check" | "failed"; mode: "" | "note" | "adjust"; now: string; progress: number; credits: number; seconds: number; error: string };
+export type Ask = { kind: "approve" | "give" | "go_on"; resource?: string; agent?: string };
+export type Run = { state: "new" | "running" | "stopped" | "finished"; credits: number; resources: Record<string, RunRes>; steps: Record<string, RunStep>; notes: { id: string; on: string; at: number | null; text: string; open: boolean }[]; back: string | null; says: { id: string; who: string; text: string; ask: Ask | null; done: boolean }[] };
+
+export const MODELS: [string, string][] = [["opus", "Opus 5.6"], ["sonnet", "Sonnet 5.6"]];
+export const modelName = (m: string | null) => MODELS.find(x => x[0] === m)?.[1] ?? (m || "");
+export const KINDS: [string, string][] = [["", "gives"], ["crew", "crew of subagents"], ["give", "waits for you to give"], ["wait", "waits for another agent"], ["back", "sent back by a reviewer"]];
+export const kindName = (k: string) => KINDS.find(x => x[0] === k)?.[1] ?? k;
+export const resOf = (s: Skill, id: string) => s.resources.find(r => r.id === id);
+export const agentOf = (s: Skill, id: string) => s.agents.find(a => a.id === id);
+export const makerOf = (s: Skill, id: string) => s.agents.find(a => a.steps.some(k => k.gives.includes(id)));
+export const givesOf = (a: Agent) => a.steps.flatMap(k => k.gives);
+
+// ---------- what a run says about an agent ----------
+const NONE: RunStep = { state: "todo", mode: "", now: "", progress: 0, credits: 0, seconds: 0, error: "" };
+export const stepsOf = (r: Run, a: Agent) => a.steps.map((_, i) => r.steps[`${a.id}.${i}`] ?? NONE);
+export const resState = (r: Run, id: string): RunRes => r.resources[id] ?? { state: "empty", v: 0, notes: [] };
+/** one word for the whole box, from its steps */
+export function stateOf(r: Run, a: Agent) {
+  const S = stepsOf(r, a), any = (x: string) => S.some(s => s.state === x);
+  return any("failed") ? "failed" : any("working") ? "working" : givesOf(a).some(g => resState(r, g).state === "approval") ? "ask" : any("check") ? "check" : S.length && S.every(s => s.state === "done") ? "done" : "idle";
+}
+export const AGENT_SAYS: Record<string, string> = { idle: "waiting", working: "working", ask: "waits for your approval", done: "done", check: "to adjust", failed: "stopped" };
+export const RES_SAYS: Record<string, string> = { empty: "not made yet", making: "being made", approval: "waits for your approval", give: "waits for you to give it", ready: "ready", check: "to be adjusted" };
+export const spentOf = (r: Run, a: Agent) => stepsOf(r, a).reduce((n, s) => n + (s.credits || 0), 0);
+/** everything that waits for the owner: approvals, things to give, broken agents */
+export const waiting = (s: Skill, r: Run) => [...s.resources.filter(x => ["approval", "give"].includes(resState(r, x.id).state)).map(x => x.id), ...s.agents.filter(a => stateOf(r, a) === "failed").map(a => a.id)];
+
+// ---------- the lines ----------
+type Box = { x: number; y: number; w: number; h: number };      // left, middle height, width, height
+type P = [number, number];
+type Seg = { a: P; b: P; from: string };
+export type Wire = { from: string; to: string; kind: string; a: string; b: string; step?: number; turn?: number };      // from and to: the ids; a and b: the drawn boxes (a gate stands for its resource)
+export const CARD = 172, PILL = 150, TALL = 28;
+const GAP = 5;
+
+export function wiresOf(s: Skill): Wire[] {
+  const has = new Set([...s.resources, ...s.agents].map(x => x.id)), out = (id: string) => resOf(s, id)?.gate ? `gate ${id}` : id, W: Wire[] = [];
+  for (const a of s.agents) a.steps.forEach((k, i) => { for (const g of k.gives) W.push({ from: k.after ?? a.id, to: g, kind: "", a: k.after ? out(k.after) : a.id, b: g, step: i }); });
+  for (const r of s.resources) { if (r.gate) W.push({ from: r.id, to: r.id, kind: "gate", a: r.id, b: `gate ${r.id}` }); if (r.asked_by) W.push({ from: r.asked_by, to: r.id, kind: "give", a: out(r.asked_by), b: r.id }); }
+  for (const a of s.agents) for (const r of a.reads) W.push({ from: r, to: a.id, kind: a.kind === "crew" ? "crew" : a.waits?.includes(r) ? "wait" : "", a: out(r), b: a.id });
+  for (const b of s.back) W.push({ from: b.from, to: b.to, kind: "back", a: b.from, b: b.to });
+  return W.filter(w => has.has(w.from) && has.has(w.to));
+}
+const through = (p: P, q: P, r: number[]) => Math.max(p[0], q[0]) > r[0] && Math.min(p[0], q[0]) < r[2] && Math.max(p[1], q[1]) > r[1] && Math.min(p[1], q[1]) < r[3];
+/** what a way costs: through a box is the worst, then along another line, then over one, then corners and length */
+function cost(L: P[], from: string, rects: number[][], done: Seg[]) {
+  let c = 0;
+  for (let i = 1; i < L.length; i++) {
+    const p = L[i - 1], q = L[i], flat = p[1] === q[1]; c += (Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1])) * 0.2 + 8; if (p[0] === q[0] && p[1] === q[1]) continue;
+    for (const r of rects) if (through(p, q, r)) c += 5000;
+    for (const s of done) {
+      if (s.from === from) continue; const f2 = s.a[1] === s.b[1];
+      if (flat === f2) { const k = flat ? 1 : 0, l = 1 - k; if (Math.abs(p[k] - s.a[k]) < 6) { const o = Math.min(Math.max(p[l], q[l]), Math.max(s.a[l], s.b[l])) - Math.max(Math.min(p[l], q[l]), Math.min(s.a[l], s.b[l])); if (o > 0) c += 200 + o; } }
+      else { const h = flat ? [p, q] : [s.a, s.b], v = flat ? [s.a, s.b] : [p, q]; if (v[0][0] > Math.min(h[0][0], h[1][0]) && v[0][0] < Math.max(h[0][0], h[1][0]) && h[0][1] > Math.min(v[0][1], v[1][1]) && h[0][1] < Math.max(v[0][1], v[1][1])) c += 25; }
+    }
+  } return c;
+}
+/** the way of every line, in corners. BOX: where everything stands */
+export function route(W: Wire[], BOX: Record<string, Box>): Map<Wire, P[]> {
+  const ways = new Map<Wire, P[]>(), done: Seg[] = [], ids = Object.keys(BOX), rect = (b: Box, g: number) => [b.x - g, b.y - b.h / 2 - g, b.x + b.w + g, b.y + b.h / 2 + g];
+  const ins = new Map<string, Wire[]>(), outs = new Map<string, number>(), port = new Map<Wire, number>();
+  for (const w of W) { if (w.kind === "back" || w.kind === "gate") continue; (ins.get(w.b) ?? ins.set(w.b, []).get(w.b)!).push(w); outs.set(w.a, (outs.get(w.a) ?? 0) + 1); }
+  for (const [id, L] of ins) {      // each line into a box has its own height, straight from where it comes when it can be
+    const b = BOX[id], lo = b.y - b.h / 2 + 10, hi = b.y + b.h / 2 - 10; if (L.length === 1) { const y = BOX[L[0].a].y; port.set(L[0], y > lo && y < hi && b.h > 40 ? y : b.y); continue; }
+    L.sort((p, q) => BOX[p.a].y - BOX[q.a].y || BOX[q.a].x - BOX[p.a].x); const gap = Math.min(9, (hi - lo) / (L.length - 1)), Y = L.map(w => Math.max(lo, Math.min(hi, BOX[w.a].y)));
+    for (let i = 1; i < Y.length; i++) Y[i] = Math.max(Y[i], Y[i - 1] + gap); if (Y[Y.length - 1] > hi) { Y[Y.length - 1] = hi; for (let i = Y.length - 2; i >= 0; i--) Y[i] = Math.min(Y[i], Y[i + 1] - gap); }
+    L.forEach((w, i) => port.set(w, Y[i]));
+  }
+  const rails = [...new Set(ids.flatMap(i => { const b = BOX[i]; return [b.y - b.h / 2 - 12, b.y + b.h / 2 + 14, b.y - b.h / 2 - 20, b.y + b.h / 2 + 22]; }).map(Math.round))];
+  const far = (w: Wire) => Math.abs(BOX[w.a].y - (port.get(w) ?? BOX[w.b].y)) + (w.kind === "back" ? 1e5 : 0) + Math.abs(BOX[w.b].x - BOX[w.a].x) / 1000;
+  for (const w of [...W].sort((p, q) => far(p) - far(q))) {
+    const s = BOX[w.a], t = BOX[w.b], rects = ids.map(i => rect(BOX[i], i === w.a || i === w.b ? -0.5 : GAP)); let best: P[] = [], least = Infinity;
+    const at = (L: P[], more = 0) => { const c = cost(L, w.a, rects, done) + more; if (c < least) { least = c; best = L; } };
+    if (w.kind === "gate") at([[s.x + s.w, s.y], [t.x, t.y]]);
+    else if (w.kind === "back") {
+      const x1 = s.x + s.w / 2, x2 = t.x + t.w / 2;
+      for (const y of rails) for (const d of [0, 24, -24]) for (const e of [0, 24, -24]) { const up1 = y < s.y, up2 = y < t.y, y1 = up1 ? s.y - s.h / 2 : s.y + s.h / 2, y2 = up2 ? t.y - t.h / 2 : t.y + t.h / 2; if ((up1 ? y1 - y : y - y1) < 10 || (up2 ? y2 - y : y - y2) < 10) continue; at([[x1 + d, y1], [x1 + d, y], [x2 + e, y], [x2 + e, y2]], Math.abs(d) + Math.abs(e)); }
+    } else {
+      const x1 = s.x + s.w, y1 = s.y, x2 = t.x, y2 = port.get(w) ?? t.y, m = w.kind ? 28 : 14, wide = x2 - x1;
+      if (wide >= m + 10) {
+        if (y1 === y2) at([[x1, y1], [x2, y2]]);
+        else {
+          const want = wide < 70 ? Math.max(x1 + m, x1 + wide / 2) : (outs.get(w.a) ?? 1) > 1 && (ins.get(w.b)?.length ?? 1) < 2 ? x1 + Math.max(m, 20) : x2 - 20, X = new Set([Math.round(want)]);
+          for (let k = 0; k < 9; k++) { X.add(Math.round(x1 + m + 7 * k)); X.add(Math.round(x2 - 11 - 7 * k)); } if (wide > 150) for (const i of ids) { const b = BOX[i]; X.add(Math.round(b.x - 12)); X.add(Math.round(b.x + b.w + 12)); }
+          for (const x of X) if (x >= x1 + m - 1 && x <= x2 - 10) at([[x1, y1], [x, y1], [x, y2], [x2, y2]], Math.abs(x - want) * 0.3);
+        }
+      }
+      if (least > 4000) for (const y of rails) for (const a of [m, m + 7, m + 14, m + 21]) for (const b of [12, 19, 26, 33]) at([[x1, y1], [x1 + a, y1], [x1 + a, y], [x2 - b, y], [x2 - b, y2], [x2, y2]], a + b);
+    }
+    ways.set(w, best); for (let i = 1; i < best.length; i++) done.push({ a: best[i - 1], b: best[i], from: w.a });
+  }
+  return ways;
+}
+
+// ---------- the signs on the lines, and the legend ----------
+const NS = "http://www.w3.org/2000/svg";
+const svg = (t: string, a: Record<string, string | number>) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, String(a[k])); return e; };
+const mark = (k: string, x: number, y: number) => k === "crew" ? [svg("path", { class: "mks", d: `M${x - 6} ${y}l10 -6M${x - 6} ${y}l10 6` })] : k === "give" || k === "wait" ? [svg("circle", { class: "mk", cx: x, cy: y, r: 6 }), svg("path", { class: "mks", d: k === "give" ? `M${x - 3} ${y}h6M${x} ${y - 3}v6` : `M${x - 2} ${y - 2.5}v5M${x + 2} ${y - 2.5}v5` })] : [];
+/** a small sample of a line, for the legend and the Link menu */
+export function sample(k: string) { const s = svg("svg", { width: 46, height: 14, class: "sample" }); s.append(svg("path", { class: k === "back" ? "wire back on" : "wire live", d: "M2 7H44" }), svg("path", { class: k === "back" ? "ah on" : "ah live", d: k === "back" ? "M9 3L2 7l7 4z" : "M37 3l7 4-7 4z" }), ...mark(k, 18, 7)); return s; }
+export function legend() {
+  const box = make("div", "legend"), row = (a: Element, t: string) => { const d = make("div"); d.append(a, make("span", "", t)); box.append(d); };
+  for (const [k, t] of KINDS) row(sample(k), t); row(make("span", "gate"), "stops for your approval"); row(make("span", "pill"), "made"); row(make("span", "pill variable"), "variable: you give it"); return box;
+}
+
+// ---------- the drawing ----------
+export class Graph {
+  skill: Skill | null = null; run: Run | null = null; sel = ""; wire: Wire | null = null; linkFrom = ""; linking = false;
+  pan = { x: 0, y: 0 }; scale = 1; BOX: Record<string, Box> = {}; ways = new Map<Wire, P[]>();
+  /** what the page does: a thing or a line was clicked; a box was dragged to a new place */
+  onPick: (id: string, wire: Wire | null) => void = () => {}; onMoved: (id: string, x: number, y: number) => void = () => {}; onPan: () => void = () => {};
+  private canvas = make("div", "canvas"); private cards = new Map<string, HTMLElement>(); private lines = new Map<Wire, { path: Element; head: Element | null; marks: Element[] }>(); private X0 = 0; private XW = 1; private later = 0; private held = "";
+  private view: HTMLElement; private mini: HTMLElement; private edit: boolean;
+  constructor(view: HTMLElement, mini: HTMLElement, edit: boolean) { this.view = view; this.mini = mini; this.edit = edit; view.append(this.canvas); this.hands(); }
+
+  set(s: Skill | null) {
+    if (this.held && s) { const a = this.skill && (agentOf(this.skill, this.held) ?? resOf(this.skill, this.held)), b = agentOf(s, this.held) ?? resOf(s, this.held); if (a && b) { b.x = a.x; b.y = a.y; } }      // what is being dragged stays under the hand
+    this.skill = s; if (this.sel && s && !agentOf(s, this.sel) && !resOf(s, this.sel)) this.sel = ""; this.draw();
+  }
+  /** all of it, from the skill */
+  draw() {
+    const s = this.skill, c = this.canvas; c.replaceChildren(); this.cards.clear(); this.lines.clear(); this.BOX = {}; this.ways.clear(); if (!s) { this.frame(); return; }
+    const lines = svg("svg", { class: "wires" }); c.append(lines);
+    for (const a of s.agents) {
+      const e = make("div", `card ${a.kind}`), top = make("div", "ct cut", a.name), what = a.kind === "tool" ? "Tool: code, no model" : modelName(a.model) + (a.kind === "crew" ? ` · crew${a.crew?.size ? `, ${a.crew.size}` : ""}` : ""), list = make("ol"); let n = 0; e.dataset.id = a.id; e.title = "";
+      a.steps.forEach((k, i) => { if (k.after) list.append(make("li", "after", "after your approval")); for (const w of k.works) { const li = make("li", "", w) as HTMLLIElement; li.value = ++n; li.dataset.step = String(i); li.dataset.work = w; list.append(li); } });
+      e.append(top, make("div", "mb cut", what), list); if (!this.edit) { const f = make("div", "cf"); f.append(make("span", "st"), make("span", "cr")); e.append(f, make("div", "bar")); }
+      c.append(e); this.cards.set(a.id, e); const h = e.offsetHeight; e.style.left = `${a.x}px`; e.style.top = `${a.y - h / 2}px`; this.BOX[a.id] = { x: a.x, y: a.y, w: CARD, h };
+    }
+    for (const r of s.resources) {
+      const e = make("div", `pill ${r.type}`); e.dataset.id = r.id; e.append(make("i"), make("span", "n", r.name), make("span", "v")); e.style.left = `${r.x}px`; e.style.top = `${r.y - TALL / 2}px`; e.title = r.name; c.append(e); this.cards.set(r.id, e); this.BOX[r.id] = { x: r.x, y: r.y, w: PILL, h: TALL };
+      if (r.gate) { const g = make("div", "gate"), x = r.x + PILL + 30; g.dataset.id = r.id; g.title = "Stops for your approval"; g.style.left = `${x}px`; g.style.top = `${r.y}px`; c.append(g); this.cards.set(`gate ${r.id}`, g); this.BOX[`gate ${r.id}`] = { x: x - 13, y: r.y, w: 26, h: 26 }; }
+    }
+    const W = wiresOf(s); this.ways = route(W, this.BOX);
+    for (const w of [...W].sort((p, q) => Number(q.kind === "back") - Number(p.kind === "back"))) {
+      const L = this.ways.get(w)!, [x, y] = L[L.length - 1], [px, py] = L[L.length - 2] ?? L[0], d = "M" + L.map(p => p.join(" ")).join("L"); if (this.edit && w.kind !== "gate") { const hit = svg("path", { class: "hit", d }); (hit as any).wire = w; lines.append(hit); }
+      const path = svg("path", { d }), head = w.kind === "gate" ? null : svg("path", { d: px === x ? py < y ? `M${x - 4} ${y - 7}l4 7 4-7z` : `M${x - 4} ${y + 7}l4-7 4 7z` : `M${x - 7} ${y - 4}l7 4-7 4z` }), marks = mark(w.kind, L[0][0] + 14, L[0][1]);
+      lines.append(path); if (head) lines.append(head); lines.append(...marks); this.lines.set(w, { path, head, marks });
+    }
+    this.paint();
+  }
+  /** the states, without drawing anything anew */
+  paint(run?: Run | null) {
+    if (run !== undefined) this.run = run; const s = this.skill, r = this.run; if (!s) return; const lit = (id: string) => this.sel === id || this.linkFrom === id ? " sel" : "";
+    for (const a of s.agents) {
+      const e = this.cards.get(a.id)!, st = r ? stateOf(r, a) : ""; e.className = `card ${a.kind}${st ? ` s-${st}` : ""}${lit(a.id)}`; if (!r || this.edit) continue;
+      const S = stepsOf(r, a), w = S.find(k => k.state === "working"), n = spentOf(r, a); e.querySelector(".st")!.textContent = w?.mode === "note" ? "works on your note" : w?.mode === "adjust" ? "adjusts, keeps its work" : AGENT_SAYS[st]; e.querySelector(".cr")!.textContent = n ? `${Math.round(n).toLocaleString("en")} cr` : ""; e.querySelector<HTMLElement>(".bar")!.style.width = w ? `${Math.round(100 * w.progress)}%` : "0";
+      for (const li of e.querySelectorAll<HTMLElement>("li[data-step]")) { const k = S[Number(li.dataset.step)]; li.className = k.state === "working" && (!k.now || k.now === li.dataset.work || !a.steps[Number(li.dataset.step)].works.includes(k.now)) ? "now" : k.state === "done" ? "ok" : ""; }
+    }
+    for (const x of s.resources) {
+      const e = this.cards.get(x.id)!, q = r ? resState(r, x.id) : null; e.className = `pill ${x.type}${q ? ` r-${q.state}` : ""}${lit(x.id)}`; e.querySelector(".v")!.textContent = q && q.v > 1 ? `v${q.v}` : "";
+      const g = this.cards.get(`gate ${x.id}`); if (g) g.className = `gate${!q ? "" : q.state === "approval" ? " wait" : ["ready", "check"].includes(q.state) ? " ok" : " off"}`;
+    }
+    for (const [w, l] of this.lines) {
+      const sel = this.wire && this.wire.from === w.from && this.wire.to === w.to && this.wire.kind === w.kind && w.kind !== "gate" ? " selw" : ""; let c = " live";
+      if (w.kind === "back") c = ` back${this.edit || r?.back === w.to ? " on" : ""}`;
+      else if (r) {
+        const from = resOf(s, w.from), to = resOf(s, w.to), a = agentOf(s, w.to), q = from ? resState(r, from.id).state : "", ok = from ? q === "ready" : ["ready", "approval", "check"].includes(resState(r, w.to).state);
+        const hold = (w.kind === "gate" && q === "approval") || (w.kind === "give" && !!to && resState(r, to.id).state === "give") || (w.kind === "wait" && !!a && q !== "ready" && ["idle", "check"].includes(stateOf(r, a)) && a.reads.some(x => resState(r, x).state === "ready")); c = hold ? " hold" : ok ? " live" : "";
+      }
+      l.path.setAttribute("class", `wire${c}${sel}`); l.head?.setAttribute("class", `ah${c}${sel}`); for (const m of l.marks) m.setAttribute("class", `${m.tagName === "circle" ? "mk" : "mks"}${c === " hold" ? c : ""}`);
+    }
+    this.view.classList.toggle("link", this.linking); this.frame();
+  }
+  // ---------- what is in sight ----------
+  private span() { const B = Object.values(this.BOX), all = [...this.ways.values()].flat(); return B.length ? { l: Math.min(...B.map(b => b.x)), r: Math.max(...B.map(b => b.x + b.w)), t: Math.min(...B.map(b => b.y - b.h / 2), ...all.map(p => p[1])), b: Math.max(...B.map(b => b.y + b.h / 2), ...all.map(p => p[1])) } : null; }
+  /** as large as the height allows; a workflow is as long as it is, so it is moved left and right */
+  fit(most = 1.1, least = 0.6) { const s = this.span(), vh = this.view.clientHeight; if (!vh) return; this.scale = s ? Math.max(least, Math.min(most, (vh - 28) / (s.b - s.t))) : Math.min(1, most); this.pan.y = s ? Math.max(12 - s.t * this.scale, (vh - (s.t + s.b) * this.scale) / 2) : 0; this.clamp(); this.frame(); }
+  home() { const s = this.span(); this.pan.x = s ? 16 - s.l * this.scale : 0; this.fit(...(this.edit ? [0.92, 0.7] as const : [] as const)); this.pan.x = s ? 16 - s.l * this.scale : 0; this.frame(); }
+  private clamp() {
+    const s = this.span(); if (!s) return; const k = this.scale, vw = this.view.clientWidth, vh = this.view.clientHeight, free = this.edit ? 160 : 16;
+    if ((s.r - s.l) * k + 32 < vw && !this.edit) this.pan.x = 16 - s.l * k; else this.pan.x = Math.min(free - s.l * k, Math.max(vw - free - s.r * k, this.pan.x));
+    if ((s.b - s.t) * k + 24 <= vh && !this.edit) this.pan.y = (vh - (s.t + s.b) * k) / 2; else this.pan.y = Math.min(Math.max(12, this.edit ? vh - 60 : 12) - s.t * k, Math.max(Math.min(vh - 12, this.edit ? 60 : vh - 12) - s.b * k, this.pan.y));
+  }
+  frame() {
+    const { x, y } = this.pan, k = this.scale; this.canvas.style.transform = `translate(${x}px, ${y}px) scale(${k})`; this.view.style.backgroundPosition = `${x}px ${y}px`; const s = this.span(), m = this.mini; m.replaceChildren(); if (!s) return;
+    const vw = this.view.clientWidth / k; this.X0 = s.l - 12; this.XW = Math.max(vw, s.r - s.l + 24); const T = (v: number) => 4 + 13 * (v - s.t) / Math.max(1, s.b - s.t), r = this.run, S = this.skill!;
+    for (const id in this.BOX) { if (id.startsWith("gate ")) continue; const b = this.BOX[id], a = agentOf(S, id), e = make(a ? "b" : "i", r ? a ? `s-${stateOf(r, a)}` : `r-${resState(r, id).state}` : id === this.sel ? "c" : ""); e.style.cssText = `left:${100 * (b.x - this.X0) / this.XW}%;width:${100 * b.w / this.XW}%;top:${T(b.y)}px`; m.append(e); }
+    const w = make("div", "win"), l = Math.max(0, 100 * (-x / k - this.X0) / this.XW), e = Math.min(100, 100 * (-x / k - this.X0 + vw) / this.XW); w.style.cssText = `left:${l}%;width:${Math.max(1, e - l)}%`; m.append(w);
+  }
+  /** brings a box into sight; middle: into the middle, as the run goes on */
+  show(id: string, middle = false) {
+    const b = this.BOX[id]; if (!b) return; const k = this.scale, vw = this.view.clientWidth, vh = this.view.clientHeight, l = b.x * k + this.pan.x, r = l + b.w * k, t = (b.y - b.h / 2) * k + this.pan.y, u = t + b.h * k;
+    if (middle || l < 20 || r > vw - 40) this.pan.x = vw / 2 - (b.x + b.w / 2) * k; if (t < 8) this.pan.y += 12 - t; else if (u > vh - 8) this.pan.y -= u - vh + 12;
+    if (middle) { this.canvas.classList.add("glide"); clearTimeout(this.later); this.later = window.setTimeout(() => this.canvas.classList.remove("glide"), 350); } this.clamp(); this.frame();
+  }
+  /** a free place near the middle of what is in sight */
+  free(w: number, h: number) { const k = this.scale, x = Math.round((this.view.clientWidth / 2 - this.pan.x) / k - w / 2); let y = Math.round((this.view.clientHeight / 2 - this.pan.y) / k); while (Object.values(this.BOX).some(b => x < b.x + b.w + 14 && x + w + 14 > b.x && Math.abs(y - b.y) < (h + b.h) / 2 + 10)) y += 20; return { x, y }; }
+  /** which box is at a point of the window */
+  at(x: number, y: number) { return document.elementFromPoint(x, y)?.closest<HTMLElement>(".card, .pill, .gate")?.dataset.id ?? ""; }
+  private hands() {
+    const v = this.view; let g: { id: string; wire: Wire | null; x: number; y: number; ox: number; oy: number; moved: boolean } | null = null, next = 0;
+    v.addEventListener("pointerdown", e => {
+      if (e.button) return; (document.activeElement as HTMLElement | null)?.blur(); const n = (e.target as HTMLElement).closest<HTMLElement>(".card, .pill, .gate"), id = n?.dataset.id ?? "", s = this.skill, o = this.edit && id && s ? agentOf(s, id) ?? resOf(s, id)! : this.pan;
+      g = { id, wire: (e.target as any).wire ?? null, x: e.clientX, y: e.clientY, ox: o.x, oy: o.y, moved: false }; e.preventDefault();
+    });
+    addEventListener("pointermove", e => {
+      if (!g) return; const dx = e.clientX - g.x, dy = e.clientY - g.y; if (!g.moved && Math.hypot(dx, dy) < 4) return; g.moved = true; this.held = this.edit ? g.id : ""; v.classList.add("drag"); this.canvas.classList.remove("glide");
+      if (this.edit && g.id && this.skill) { const o = agentOf(this.skill, g.id) ?? resOf(this.skill, g.id); if (!o) return; o.x = Math.round(g.ox + dx / this.scale); o.y = Math.round(g.oy + dy / this.scale); if (!next) next = requestAnimationFrame(() => { next = 0; this.draw(); }); }
+      else { this.pan.x = g.ox + dx; this.pan.y = g.oy + dy; this.clamp(); this.frame(); this.onPan(); }
+    });
+    addEventListener("pointerup", () => { if (!g) return; const q = g; g = null; this.held = ""; v.classList.remove("drag"); if (!q.moved) this.onPick(q.id, q.wire); else if (this.edit && q.id && this.skill) { const o = agentOf(this.skill, q.id) ?? resOf(this.skill, q.id); if (o) { this.draw(); this.onMoved(q.id, o.x, o.y); } } });
+    addEventListener("pointercancel", () => { g = null; v.classList.remove("drag"); });
+    v.addEventListener("wheel", e => { e.preventDefault(); this.canvas.classList.remove("glide"); if (e.shiftKey) this.pan.y -= e.deltaY || e.deltaX; else this.pan.x -= e.deltaY || e.deltaX; this.clamp(); this.frame(); this.onPan(); }, { passive: false });
+    let down = false; const jump = (e: PointerEvent) => { const b = this.mini.getBoundingClientRect(); this.canvas.classList.remove("glide"); this.pan.x = v.clientWidth / 2 - ((e.clientX - b.left) / b.width * this.XW + this.X0) * this.scale; this.clamp(); this.frame(); this.onPan(); };
+    this.mini.addEventListener("pointerdown", e => { down = true; jump(e); }); addEventListener("pointermove", e => { if (down) jump(e); }); addEventListener("pointerup", () => { down = false; });
+    let w = 0, h = 0; new ResizeObserver(() => { const a = v.clientWidth, b = v.clientHeight; if (a === w && b === h) return; const first = !h; w = a; h = b; if (!b) return; if (first) this.home(); else if (this.edit) this.frame(); else this.fit(); }).observe(v);
+  }
+}
