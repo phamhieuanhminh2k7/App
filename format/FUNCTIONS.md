@@ -226,7 +226,8 @@ text up from 0 (`from`: another start; `ease`: out unless said). A `from` above 
 
 ### A text on a plate (a caption bubble, a chat strip)
 Already one call: a style with `label_box` (`{"color": [255, 255, 255], "corners": 34, "opacity": 1}`) gives every text of that style a rounded plate that
-fits the text by itself (one line or several; the style's `width` and `height` fix its size instead). Such a label never leaves its zone.
+fits the text by itself (one line or several; the style's `width` and `height` fix its size instead). Such a label never leaves its zone: it is pushed back to 8 points
+inside. For a shape or a strip that shall touch the edge, stand half outside or wait outside, say `"over_edge": true` on the text or its style.
 - **Refuses:** count without a number in the text; with that is not a voice line; letters or words without length or with.
 
 ### effects (more)

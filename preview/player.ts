@@ -14,7 +14,7 @@ export type Item = {
   view?: number[][]; camera_part?: [number, number]; place?: Place; width?: number; height?: number; drift?: [number, number]; opacity?: number; rotation?: number; enter?: InOut; exit?: InOut;
   corners?: number; edge?: Color; edge_width?: number; shadow?: boolean; color?: Color; background?: any;
   box?: number[]; k?: number; at?: [number, number]; cover?: { area: number[]; color: Color }[]; around?: number[]; on?: string;
-  pic?: Pic; piece_pic?: string; steps?: [number, Pic | null][]; ramp?: number[][]; size?: number; words?: string; pics?: string[]; ax?: number; ay?: number; tall?: number; lasts?: number;
+  over_edge?: boolean; pic?: Pic; piece_pic?: string; steps?: [number, Pic | null][]; ramp?: number[][]; size?: number; words?: string; pics?: string[]; ax?: number; ay?: number; tall?: number; lasts?: number;
   blur?: { resource: string; center: [number, number]; strength: number; of?: string; second?: number }; glows?: { at: number; over: number; file: string }[];
 };
 export type Track = { id: string; kind: string; zone: [number, number, number, number]; zone_name: string; items: Item[] };
@@ -297,7 +297,7 @@ function text(c: Ctx, i: Item, t: number, zw: number, zh: number) {
   if (d) { const [tc, u] = turnPic(im, Math.abs(k - 1) > 0.002 ? Math.max(2, Math.trunc(pw)) : im.width, Math.abs(k - 1) > 0.002 ? Math.max(2, Math.trunc(ph)) : im.height, d); pic = tc; pw = tc.width; ph = tc.height; up = u; }
   smeared(c, i, t, clearNow(i, t), (q, tt) => {
     let [x, y] = where(i, tt);
-    if (p.half) { const [ox, oy] = slid(i, tt); x = Math.min(Math.max(x - ox, p.half[0] * k + 8), zw - p.half[0] * k - 8) + ox; y = Math.min(Math.max(y - oy, p.half[1] * k + 8), zh - p.half[1] * k - 8) + oy; }
+    if (p.half && !i.over_edge) { const [ox, oy] = slid(i, tt); x = Math.min(Math.max(x - ox, p.half[0] * k + 8), zw - p.half[0] * k - 8) + ox; y = Math.min(Math.max(y - oy, p.half[1] * k + 8), zh - p.half[1] * k - 8) + oy; }
     q.drawImage(pic, Math.round(x - p.ax * k), Math.round(y - p.ay * k - up), pw, ph);
   });
 }

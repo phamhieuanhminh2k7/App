@@ -87,7 +87,7 @@ The owner's own app for making videos with agents, on this PC (a Python server a
 ## Build 2 (branch `build-2`, 2026-12-23)
 An agent working at two moments, asking back (an agent, or the owner), a question with choices and a guess, not now,
 expected credits with a warning and a ceiling, what switches itself off, the learner with its proposals, a note with its
-reach. Engine: 233 checks. Pages on the stand-in: 262. Pages joined to the real engine: 100 (`--count`). Not proven: any
+reach. Engine: 263 checks (30 of them prove the repairs after the first real runs: `research\three kinds\ENGINE REPAIRS.md`). Pages on the stand-in: 262. Pages joined to the real engine: 100 (`--count`). Not proven: any
 of it with a real model. `--engine` (the Among Us walk on the real engine) needs real voice takes in `cache\voices`
 and `example\i_solved_it`, which lie only on the first PC (`D:\Claude\App`); on the second PC the app lies in
 `Documents\Claude\App` and those two checks skip.

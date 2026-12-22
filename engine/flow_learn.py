@@ -36,6 +36,8 @@ def told(run):
     L += [f"{who(x['step'])} asked {'the owner' if x['to'] == 'you' else who(x['to'])} for {'one more thing' if x['kind'] == 'more' else 'another way'} ({name(x['on'])}): {x['text'][:300]} -> {x['state']}: {x['answer'][:300]}" for x in r["requests"]]
     L += [f"{who(x['step'])} asked the owner: {x['text'][:300]} (guess: {x['guess'] or 'none'}) -> {x['answer'][:300] if x['state'] == 'answered' else 'not answered'}" for x in r["questions"]]
     L += [f"{who(k)}, step {int(k.rsplit('.', 1)[1]) + 1}: {round(s['credits']):,} credits, {round(s['seconds'])} s" + (f" (usually {round(E[k]['credits']):,})" if E.get(k) else "") for k, s in run.S.items() if s["credits"] or s["seconds"]]
+    from flow_work import closing
+    L += [" ".join(t.split())[:900] for t in dict.fromkeys(closing(run, i) for i in run.Q) if t]      # where an agent that works on the video struggled
     for a in run.skill["agents"]:
         if a["finds"] == "tell_me":
             for x in [x for x in r["says"] if x["who"] == a["name"] and not x["ask"] and not x["text"].startswith("The video is finished")][-2:]: L.append(f"{a['name']} said: {x['text'][:1500]}")

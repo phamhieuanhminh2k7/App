@@ -39,7 +39,7 @@ def in_words(name, a):
         calls = a.get("calls") if isinstance(a.get("calls"), list) else []; say = []
         for c in calls[:4]:
             if isinstance(c, dict): w = c.get("item") or c.get("items") or c.get("id") or c.get("what") or c.get("words") or c.get("name") or c.get("resource") or c.get("title") or ""; say.append(f"{str(c.get('do', '')).replace('_', ' ')} {', '.join(map(str, w[:3])) if isinstance(w, list) else w}".strip())
-        look = all(isinstance(c, dict) and c.get("do") in ("show", "find") for c in calls); return ("Looks at the video: " if look else "Changes the video: ") + ", ".join(say) + (f" and {len(calls) - 4} more" if len(calls) > 4 else "")
+        look = all(isinstance(c, dict) and c.get("do") in ("show", "find", "how") for c in calls); return ("Looks at the video: " if look else "Changes the video: ") + ", ".join(say) + (f" and {len(calls) - 4} more" if len(calls) > 4 else "")
     if name == "mcp__editor__look": return f"Looks at the picture at {', '.join(str(x) for x in (a.get('at') or [])[:8])} s" if isinstance(a.get("at"), list) else "Looks at the picture"
     if name == "mcp__editor__videos": return f"Starts a new video: {a['new']}" if a.get("new") else f"Opens the video {a['open']}" if a.get("open") else "Lists the videos"
     if name == "mcp__editor__export": return "Makes the video file"

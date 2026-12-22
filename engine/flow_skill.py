@@ -3,8 +3,9 @@
 #   resource: {id, name, type variable|made, kind text|list|video|sound|change|log, gate, about, x, y, asked_by (the resource that asks the owner for it)}
 #   agent:    {id, name, kind one|crew|tool, model, reads, fixed [{name, files, text}], always, steps [{works, gives, after, ...}], crew {rule, size, jobs},
 #              tool, breaks, finds, instructions, examples [{name, file|text}], checks, rules, x, y, back [agent ids], waits [resource ids], gets, tools, effort}
+#   an agent with fresh: true reads everything as if for the first time, every time: it is never told what changed, nor what it said before.
 #   a step may have reads of its own (reads); without them the agent's count. A resource, an agent or a kind of question may carry off_after: N.
-#   beside them, one for the whole project: numbers {asks, warn, stop, video}, and learn, what the finished videos left (engine/flow_learn.py).
+#   beside them, one for the whole project: numbers {asks, warn, stop, video}, shape (of its videos, SHAPES; nothing said = short), and learn, what the finished videos left (engine/flow_learn.py).
 #   a step may also carry what only code knows: tool (this step is registered code), before [code that runs first], check (code that looks at the answer).
 # A branch holds only what differs from main, per item and field; "up to main" writes it into main. Every write is whole, under the skill's lock.
 import os, re, sys, json, glob, uuid, copy, time, threading
@@ -25,10 +26,11 @@ TYPES, KINDS = ("variable", "made"), ("text", "list", "video", "sound", "change"
 WHO, MODELS, BREAKS, FINDS = ("one", "crew", "tool"), ("opus", "sonnet"), ("retry_once", "stop"), ("send_back", "tell_me")
 R_KEYS = {"name": "", "type": "variable", "kind": "text", "gate": False, "about": "", "x": 0, "y": 0, "asked_by": None, "view": None, "off_after": None}
 A_KEYS = {"name": "", "kind": "one", "model": "opus", "reads": [], "fixed": [], "always": [], "steps": [], "crew": None, "tool": None, "breaks": "retry_once", "finds": None, "instructions": "",
-          "examples": [], "checks": [], "rules": [], "x": 0, "y": 0, "back": [], "waits": [], "gets": [], "tools": None, "effort": "high", "off_after": None, "questions": []}
+          "examples": [], "checks": [], "rules": [], "x": 0, "y": 0, "back": [], "waits": [], "gets": [], "tools": None, "effort": "high", "off_after": None, "questions": [], "fresh": False}
 HIDDEN = ("tool", "before", "check")                                          # of a step: the pages do not know them, so a new list of steps keeps them
 S_KEYS, C_KEYS = ("works", "gives", "after", "reads", *HIDDEN), ("rule", "size", "jobs")
 NUMBERS = {"asks": 2, "warn": 2, "stop": 5, "video": None}                    # requests a step may make; times the expected credits: a warning, the ceiling; the sum for a whole video
+SHAPES = ("short", "upright", "wide")                                         # of a video, as engine/app.py SHAPES has them: short = upright with the picture in a band and a blurred copy around it; upright and wide = the picture fills it
 REACH = ("always", "when", "option")
 MAX = 4 << 20
 LONG = 60                                                                     # letters of a name: the drawing has no room for more
@@ -87,11 +89,14 @@ def kinds_of_question(v):
         if n.lower() in [o["name"].lower() for o in out]: bad(f"there are two kinds of question named '{n}'")
         N = after_videos(q.get("off_after")); out.append({"name": n, "about": str(q.get("about") or "")[:1000], **({"off_after": N} if N else {})})
     return out
-def bare(base):
+def bare(base, old=None):
     """what this build added is written only when it is set: a skill without it stays as it was"""
     N = after_videos(base.pop("off_after", None))
     if N: base["off_after"] = N
     if not base.get("questions"): base.pop("questions", None)
+    if "fresh" in base:
+        base["fresh"] = bool(base["fresh"])
+        if not base["fresh"] and "fresh" not in (old or {}): del base["fresh"]      # taken back is kept as a no: on a branch it says something else than main
     return base
 def step(s, old=()):
     if not isinstance(s, dict): bad("a step is {works, gives, after}")
@@ -146,7 +151,7 @@ def agent(a, old=None):
     if base["finds"] is not None and base["finds"] not in FINDS: bad(f"finds is one of {', '.join(FINDS)}")
     base["name"] = " ".join(str(base["name"] or "").split())[:60] or bad("an agent needs a name"); base["x"], base["y"] = place(base)
     if not base["steps"]: base["steps"] = [{"works": [], "gives": [], "after": None}]
-    return bare(base)
+    return bare(base, old)
 
 def tidy(d):
     """what hangs on something that is not there any more is let go; a resource an agent gives is a made one"""
@@ -228,7 +233,7 @@ def validate(d, where="the file"):
     try:
         for r in d["resources"]: resource(r)
         for a in d["agents"]: agent(a)
-        check(d)
+        check(d); d.get("shape") in (None, *SHAPES) or bad(f"the shape of its videos is one of {', '.join(SHAPES)}, not '{d['shape']}'")
     except (KeyError, TypeError, AttributeError) as e: bad(f"{where}: it is broken ({type(e).__name__})")
     if not isinstance(d.get("branches"), dict) or not all(isinstance(b, dict) and isinstance(b.get("changes", {}), dict) for b in d["branches"].values()): bad(f"{where}: its branches are broken")
     return d
@@ -393,14 +398,20 @@ def set_numbers(d, s):
     new["asks"] = int(new["asks"]); d["numbers"] = {k: v for k, v in new.items() if v != NUMBERS[k]}
     if not d["numbers"]: del d["numbers"]
     return "the numbers: " + ", ".join(f"{k} {new[k] if new[k] is not None else 'none'}" for k in s)
+def set_shape(d, to):
+    """which shape the videos of this project have; it holds for those made from now on"""
+    if to not in SHAPES: bad(f"the shape of the videos is one of {', '.join(SHAPES)}, not '{to}'")
+    if to == SHAPES[0]: d.pop("shape", None)
+    else: d["shape"] = to
+    return f"the shape of the videos: {to}"
 def carried(o):
     """everything on a drawing that carries a number -> {key: N}"""
     return {**{r["id"]: r["off_after"] for r in o["resources"] if r.get("off_after")}, **{a["id"]: a["off_after"] for a in o["agents"] if a.get("off_after")}, **{f"{a['id']}?{q['name']}": q["off_after"] for a in o["agents"] for q in a.get("questions") or [] if q.get("off_after")}}
 def apply(name, branch_, ops, did=None):
     """-> the name of the skill afterwards (rename is an op too). Refused whole when one op does not fit. did: the line of the history, else it is made from the ops"""
     if not isinstance(ops, list) or not ops: bad("ops is a list")
-    b = branch_ or MAIN; to = [o for o in ops if isinstance(o, dict) and o.get("op") == "rename"]; nums = [o for o in ops if isinstance(o, dict) and o.get("op") == "numbers"]; rest = [o for o in ops if o not in to and o not in nums]
-    if rest or nums:
+    b = branch_ or MAIN; to = [o for o in ops if isinstance(o, dict) and o.get("op") == "rename"]; nums = [o for o in ops if isinstance(o, dict) and o.get("op") == "numbers"]; form = [o for o in ops if isinstance(o, dict) and o.get("op") == "shape"]; rest = [o for o in ops if o not in to and o not in nums and o not in form]
+    if rest or nums or form:
         with _locked(name):
             d = read(name)
             if not d["trusted"]: bad(f"the file of '{name}' was changed outside the app: it cannot be changed or run")
@@ -410,7 +421,7 @@ def apply(name, branch_, ops, did=None):
             else: d["branches"][b]["changes"] = diff({"resources": d["resources"], "agents": d["agents"]}, own)
             for k, v in carried(own).items():
                 if N.get(k) != v: d.setdefault("learn", {}).setdefault("from", {})[k] = round(time.time(), 2)      # the counting starts when he types the number
-            line_ = ("; ".join(said)[:300] + ("" if b == MAIN else f" (branch {b})")) if said else ""; line_ = "; ".join(x for x in [line_, *(set_numbers(d, o.get("set")) for o in nums)] if x)
+            line_ = ("; ".join(said)[:300] + ("" if b == MAIN else f" (branch {b})")) if said else ""; line_ = "; ".join(x for x in [line_, *(set_numbers(d, o.get("set")) for o in nums), *(set_shape(d, o.get("to")) for o in form)] if x)
             write(name, d, did or line_ or None)
     for o in to: name = rename(name, o.get("to"))
     return name
@@ -445,8 +456,8 @@ def view(name, branch_=None):
     """SKILL of the contract. More than it says: a resource's asked_by, an agent's waits, back, tools and effort, a crew's jobs, the branches"""
     d = read(name); b = branch_ or MAIN; o = on(d, b)
     def count_of(key, x): q, r, _ = quiet(d, key, x.get("off_after")); return {"off_after": x.get("off_after"), "off": {"since": r["title"], "at": time.strftime("%Y-%m-%d", time.localtime(r["at"]))} if r else None, "quiet": q}
-    A = [{**{k: a.get(k, A_KEYS.get(k)) for k in ("id", "name", "kind", "model", "reads", "always", "tool", "breaks", "finds", "instructions", "checks", "x", "y", "back", "waits", "tools", "effort")}, **count_of(a["id"], a), "questions": [{"name": q["name"], "about": q.get("about", ""), **count_of(f"{a['id']}?{q['name']}", q)} for q in a.get("questions") or []],
+    A = [{**{k: a.get(k, A_KEYS.get(k)) for k in ("id", "name", "kind", "model", "reads", "always", "tool", "breaks", "finds", "instructions", "checks", "x", "y", "back", "waits", "tools", "effort", "fresh")}, **count_of(a["id"], a), "questions": [{"name": q["name"], "about": q.get("about", ""), **count_of(f"{a['id']}?{q['name']}", q)} for q in a.get("questions") or []],
           "rules": [{"text": r["text"], "date": r.get("date", ""), "video": r.get("video", ""), "reach": r.get("reach") or "always", "when": r.get("when", ""), "reason": r.get("reason", "")} for r in a["rules"]],
           "fixed": [{"name": f["name"], "count": count(f)} for f in a["fixed"]], "steps": [{**{k: s[k] for k in ("works", "gives", "after")}, "reads": s.get("reads") or []} for s in a["steps"]], "crew": a["crew"], "examples": [e["name"] for e in a["examples"]]} for a in o["agents"]]
-    return {"name": d["name"], "branch": b, "format": 2, "numbers": numbers(d), "resources": [{**{k: r.get(k, R_KEYS.get(k)) for k in ("id", "name", "type", "kind", "gate", "about", "x", "y", "asked_by")}, **count_of(r["id"], r)} for r in o["resources"]], "agents": A,
+    return {"name": d["name"], "branch": b, "format": 2, "numbers": numbers(d), "shape": d.get("shape") or SHAPES[0], "resources": [{**{k: r.get(k, R_KEYS.get(k)) for k in ("id", "name", "type", "kind", "gate", "about", "x", "y", "asked_by")}, **count_of(r["id"], r)} for r in o["resources"]], "agents": A,
             "back": [{"from": a["id"], "to": t} for a in o["agents"] for t in a["back"]], "branches": branches(d), "trusted": d["trusted"]}

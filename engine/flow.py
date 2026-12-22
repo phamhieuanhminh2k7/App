@@ -1,7 +1,8 @@
 # The run of ONE video through a skill of format 2 (engine/flow_skill.py): any workflow the builder can draw. This file is only the rules of
 # a run; what an agent or a tool really does is engine/flow_work.py and engine/flow_tools.py (a "maker": it gets a Job, it gives back contents).
 #   a step starts when all it reads is ready; several run at once; a note goes to the step that made the thing and its new version waits for the
-#   owner, always; on his yes everything finished after it adjusts, without asking; a reviewer sends work back by itself; a step that breaks is
+#   owner, always; on his yes everything finished after it adjusts, without asking; a reviewer sends work back by itself (never what he
+#   approved after his own note: that stands, and the reviewer tells him); a step that breaks is
 #   tried once more, then it stops with a plain reason and "go on" starts it again. Nothing asks before it spends credits.
 #   an agent may stop to ask: for one more thing, or for another way, of the maker of what it reads (a request), or the owner (a question; with a
 #   guess it goes on and is told later). Only the asker waits. What a step usually costs is known from the videos before (engine/flow_learn.py): above
@@ -10,7 +11,7 @@
 import os, re, sys, json, time, uuid, threading
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import safe, credits as C, flow_skill as FS
-ROUNDS = 2                                                                    # how often ONE reviewer may send ONE thing back by itself. Counted anew when the owner writes a note on that thing, or when the run has finished
+ROUNDS = 2                                                                    # how often ONE reviewer may send ONE thing back by itself. Counted anew when the owner writes a note on that thing (what he then approves is not sent back at all), or when the run has finished
 SAYS = 300
 class Stopped(RuntimeError): pass
 class Broke(RuntimeError):
@@ -55,7 +56,7 @@ class Job:
     def __init__(self, run, a, n, mode, used, pend, attempt):
         self.run, self.agent, self.n, self.mode, self.used, self.attempt = run, a, n, mode, used, attempt; self.id = uuid.uuid4().hex[:8]; self.key = f"{a['id']}.{n}"; self.step = a["steps"][n]; self.halt = threading.Event(); self.procs = []
         self.notes, self.problems, self.again, self.missing, self.before = pend.get("notes") or [], pend.get("problems") or [], bool(pend.get("again")), pend.get("missing") or [], pend.get("before") or {}; self.left = pend.get("left") or []; self.t0 = time.time()
-        self.requests, self.answers, self.decided, self.follow, self.draft = pend.get("requests") or [], pend.get("answers") or [], pend.get("decided") or [], pend.get("follow") or [], pend.get("draft") or ""; self.leave, self.resume = bool(pend.get("leave")), bool(pend.get("resume") or pend.get("answers"))
+        self.requests, self.answers, self.decided, self.follow, self.draft = pend.get("requests") or [], pend.get("answers") or [], pend.get("decided") or [], pend.get("follow") or [], pend.get("draft") or ""; self.sent = bool(pend.get("sent") or pend.get("problems")); self.leave, self.resume = bool(pend.get("leave")), bool(pend.get("resume") or pend.get("answers"))
         self.reads = FS.reads_of(a, n); own = {g for m in a["steps"][:n] for g in m["gives"]}; self.may_ask = [x for x in used if x not in own and used[x]]      # what it may turn to the maker of
         self.passes = bool(a["finds"]) and mode == "note" and not any(x["on"] in run.Q and own_words(run.Q[x["on"]]) for x in self.notes)      # a note on a reviewer's remarks is about somebody else's work; on what it writes itself it is for the reviewer
         shut = self.passes or self.leave or run.d.get("testing"); self.asks_left, self.questions_left = (0, 0) if shut else run.asks_left(self.key)
@@ -99,6 +100,10 @@ class FlowRun:
         for k, v in (("state", "new"), ("resources", {}), ("steps", {}), ("notes", []), ("backs", []), ("says", []), ("sent", {}), ("mending", {}), ("asleep", []), ("parked", None), ("word", ""), ("off", []), ("hold", None), ("requests", []), ("questions", []), ("used", {}), ("looked", {}), ("went_back", [])): r.setdefault(k, v)
         r.pop("rounds", None); r["ended"] = bool(r.get("ended") or r["state"] == "finished")      # ended: it was finished once, so what the skill gets later sleeps in it
         self.R, self.S = r["resources"], r["steps"]; self.skill = None; self.stamp = None; self.wrong = ""
+        for x in r["notes"]:                                                   # a video from before this was kept: a note that is done and closed had his yes
+            if x.get("done") and not x.get("open") and "yes" not in x:
+                x["yes"] = True
+                if x["on"] in self.R: self.R[x["on"]]["stands"] = True
         if any(s["state"] == "working" for s in self.S.values()):              # the app was closed in the middle of paid work: it does not start again by itself
             for k, s in self.S.items():
                 if s["state"] == "working": s["t0"] = None; self.put_back(k)
@@ -178,8 +183,8 @@ class FlowRun:
             E, whole = self.usually(); pick = lambda x, *K: {k: x[k] for k in K}
             return json.loads(json.dumps({"state": "finished" if self.d.get("old") else self.r["state"], "credits": round(sum(s["credits"] for s in self.S.values())), "parked": self.r["parked"], "word": self.r["word"], "off": self.r["off"], "expected": whole, "hold": self.held(),
                     "requests": [pick(x, "id", "step", "on", "to", "kind", "text", "offer", "state", "answer", "v", "at") for x in self.r["requests"]], "questions": [pick(x, "id", "step", "name", "text", "choices", "guess", "state", "answer", "at") for x in self.r["questions"]], "resources": {i: {"state": r["state"], "v": r["v"], "notes": r["notes"]} for i, r in self.R.items()},
-                    "steps": {k: {**{x: s[x] for x in ("state", "mode", "now", "progress", "error")}, "credits": round(s["credits"]), "seconds": round(s["seconds"] + (time.time() - s["t0"] if s["state"] == "working" and s.get("t0") else 0)), "waits": s.get("waits"), "over": s.get("over") or "", "expected": E.get(k)} for k, s in self.S.items()},
-                    "notes": [{"reach": "video", "when": "", **{k: v for k, v in x.items() if k not in ("reason", "from")}} for x in self.r["notes"]], "back": (self.r["backs"] or [None])[0], "says": [{k: x.get(k) for k in ("id", "who", "text", "ask", "done", "at")} for x in self.r["says"]], **({"wrong": self.wrong} if self.wrong else {})}))
+                    "steps": {k: {**{x: s[x] for x in ("state", "mode", "now", "progress", "error")}, **{x: s[x] for x in ("said", "refused") if s.get(x)}, "credits": round(s["credits"]), "seconds": round(s["seconds"] + (time.time() - s["t0"] if s["state"] == "working" and s.get("t0") else 0)), "waits": s.get("waits"), "over": s.get("over") or "", "expected": E.get(k)} for k, s in self.S.items()},
+                    "notes": [{"reach": "video", "when": "", **{k: v for k, v in x.items() if k not in ("reason", "from", "yes")}} for x in self.r["notes"]], "back": (self.r["backs"] or [None])[0], "says": [{k: x.get(k) for k in ("id", "who", "text", "ask", "done", "at")} for x in self.r["says"]], **({"wrong": self.wrong} if self.wrong else {})}))
     def tell(self, now=False):
         """at most about three times a second; the last state always goes out"""
         with self.lock:
@@ -318,7 +323,9 @@ class FlowRun:
                 if self.R[g]["state"] == "check" and self.S["{}.{}".format(*self.maker_of[g])]["state"] == "done": self.R[g]["state"] = "ready"
             if r.pop("after_note", None):
                 for x in self.r["notes"]:
-                    if x["on"] == rid and x["open"] and x.get("done"): x["open"] = False
+                    if x["on"] == rid and x["open"] and x.get("done"):
+                        x["open"] = False; x["yes"] = True
+                        for g in group: self.R[g]["stands"] = True             # his note, and his yes on what came of it: no reviewer undoes that
                 D = [k for k in self.downstream(group) if self.S[k]["state"] in ("done", "check")]
                 for k in D: self.recheck(k)
                 if D: self.say("Video", "Passed on. These keep their work and only adjust to the change: " + ", ".join(dict.fromkeys(self.split(k)[0]["name"] for k in D)) + ".")
@@ -382,7 +389,7 @@ class FlowRun:
             keys = [f"{agent}.{n}" for n in range(len(a["steps"]))]
             if any(self.S[k]["state"] == "working" for k in keys): raise Refused(f"{a['name']} is at work")
             if any(self.S[k]["state"] == "failed" for k in keys): return self.go_on(agent)
-            for k in keys: self.drop(k)
+            for k in keys: self.drop(k); [self.R[g].pop("stands", None) for g in self.gives(k)]      # he wants it anew: what he approved of the old work stands no more
             first = keys[0]
             if any(x in self.r["asleep"] for k in keys for x in (k, *self.step(k)["gives"])): self.rouse(agent)
             todo = [k for k in keys if self.S[k]["state"] == "left"]
@@ -723,6 +730,7 @@ class FlowRun:
                     self.store(g, c); new.append(g)
                     if (job.mode == "request" or job.follow and "change" not in job.follow) and pure(old, c): r.setdefault("plus", []).append(r["v"]); grew.append(g)
             del self.jobs[k]; s.update(state="done", now="", progress=1, job=None, used=job.used, ran=True, seconds=round(s["seconds"] + time.time() - s["t0"], 1), t0=None, tries=0); s.pop("held", None); s.pop("prev", None); asks = []
+            if said: s["said"] = said                                          # its closing words, kept with the step
             for t, yes in (out.get("used") or {}).items(): u = self.r["used"].setdefault(job.agent["id"], {}); u[t] = bool(u.get(t) or yes)
             if out.get("issues") is not None and job.agent["finds"] and not job.passes: self.r["looked"][job.agent["id"]] = bool(self.r["looked"].get(job.agent["id"]) or any(isinstance(x, dict) and str(x.get("problem") or "").strip() for x in out["issues"]))
             sent = bool(out.get("issues") is not None and job.agent["finds"] and not job.passes and self.found(k, job, out["issues"], said))      # first what it found: nothing is asked of the owner while work goes back
@@ -748,6 +756,7 @@ class FlowRun:
                 if job.mode == "note" and not job.passes: continue
                 if job.mode == "request" and r["state"] == "approval": continue
                 if job.mode == "request" and g in new and g not in grew and self.stops(g) and not r.get("wait"): r.update(state="approval", after_note=True); asks.append((g, f"{self.Q[g]['name']} v{r['v']}: you had approved it, and another agent asked for something else in it. It waits for your approval.")); continue
+                if job.mode == "adjust" and job.sent and g in new and r.get("stands"): r.pop("wait", None); r.update(state="approval", after_note=True); asks.append((g, f"{self.Q[g]['name']} v{r['v']}: you had approved it after your note, and it changed because a reviewer sent work back. It waits for your approval.")); continue
                 if sent: r["state"] = "ready"; r["wait"] = bool(r.get("wait") or (self.stops(g) and job.mode == "")); continue      # the question comes when the work is back
                 if r.pop("wait", None) or (self.stops(g) and job.mode == ""): r["state"] = "approval"; asks.append((g, f"{self.Q[g]['name']}{' v' + str(r['v']) if r['v'] > 1 else ''} is ready. I stop here until you approve it."))
                 else: r["state"] = "ready"
@@ -774,21 +783,28 @@ class FlowRun:
         return next((i for x, i in L if x == n), None) or next((i for x, i in L if n and len(n) > 3 and (x.startswith(n) or n.startswith(x))), None)
     def steps_for(self, i, p):
         """which steps of an agent a fault goes to: the one that gives the thing the reviewer names, else every step that can read it, in their order"""
-        K = [f"{i}.{n}" for n in range(len(self.A[i]["steps"]))]; K = [k for k in K if k not in self.r["asleep"] and any(self.R[g]["v"] for g in self.gives(k))]; H = [k for k in K if self.hears(k, True)]; plain = lambda x: re.sub(r"[^a-z0-9]", "", str(x or "").lower())
-        k = next((k for k in K for g in self.gives(k) if plain(p.get("thing")) and plain(p["thing"]) in (plain(g), plain(self.Q[g]["name"]))), None)
+        K = [f"{i}.{n}" for n in range(len(self.A[i]["steps"]))]; K = [k for k in K if k not in self.r["asleep"] and any(self.R[g]["v"] for g in self.gives(k))]; H = [k for k in K if self.hears(k, True)]; g = self.thing(K, p); k = g and "{}.{}".format(*self.maker_of[g])
         if k and k not in H: a = self.step(k)["after"]; k = "{}.{}".format(*self.maker_of[a]) if a in self.maker_of else None      # code made it from what was approved before
         return [k] if k in H else H
+    def thing(self, K, p):
+        """the thing a reviewer names, among what these steps give -> its id or None"""
+        plain = lambda x: re.sub(r"[^a-z0-9]", "", str(x or "").lower()); return next((g for k in K for g in self.gives(k) if plain(p.get("thing")) and plain(p["thing"]) in (plain(g), plain(self.Q[g]["name"]))), None)
+    def not_his(self, to, p):
+        """of the steps a fault would go to, those a reviewer may send it to by himself: not where the thing it is about was approved by the owner after his own note. A fault that names another thing of that step goes there; one that names none does not"""
+        his = lambda k: [g for g in self.gives(k) if self.R[g].get("stands")]; g = self.thing(to, p); return [k for k in to if not his(k) or g and not self.R[g].get("stands")]
     def routes(self, a, issues):
-        """where each fault can go -> ({(agent, steps): faults}, faults sent back twice already, faults nobody can be sent, faults of what code made)"""
-        may = self.may_get_back(a) if a["finds"] == "send_back" else []; send, over, rest, code = {}, [], [], []
+        """where each fault can go -> ({(agent, steps): faults}, faults sent back twice already, faults nobody can be sent, faults of what code made, faults of what he approved after his note)"""
+        may = self.may_get_back(a) if a["finds"] == "send_back" else []; send, over, rest, code, his = {}, [], [], [], []
         for x in issues:
             i = self.who(x.get("agent"), may)
             if not i or not any(self.R[g]["v"] for s in self.A[i]["steps"] for g in s["gives"] if g in self.R): rest.append(x); continue
             to = self.steps_for(i, x)
-            if not to: code.append((i, x))
+            if not to: code.append((i, x)); continue
+            to, all_ = self.not_his(to, x), to
+            if not to: his.append((i, x, [g for k in all_ for g in self.gives(k) if self.R[g].get("stands")]))
             elif self.r["sent"].get(f"{a['id']}>{','.join(to)}", 0) >= ROUNDS: over.append((i, x))
             else: send.setdefault((i, tuple(to)), []).append(x)
-        return send, over, rest, code
+        return send, over, rest, code, his
     def sends(self, a, issues):
         with self.lock: return bool(self.routes(a, issues)[0])
     def found(self, k, job, issues, said):
@@ -796,7 +812,7 @@ class FlowRun:
         a = job.agent; L = [x for x in issues if isinstance(x, dict) and str(x.get("problem") or "").strip()]; one = lambda x: (f"{x['at']} s: " if x.get("at") not in (None, "") else "") + str(x["problem"]).strip(); names = lambda P: ", ".join(dict.fromkeys(self.A[i]["name"] for i, _ in P)); lines = lambda P: "\n".join(f"- {one(x)}" for x in P[:12])
         if not L: return False
         if a["finds"] == "tell_me": self.say(a["name"], (said + "\n" if said else "") + "\n".join(f"- {one(x)}" + (f" Proposal: {x['fix']}" if x.get("fix") else "") for x in L[:12])); return False
-        send, over, rest, code = self.routes(a, L)
+        send, over, rest, code, his = self.routes(a, L)
         for (i, to), P in send.items():
             x = f"{a['id']}>{','.join(to)}"; self.r["sent"][x] = self.r["sent"].get(x, 0) + 1; T = [{**{y: p.get(y) for y in ("at", "item", "problem", "fix") if p.get(y) not in (None, "")}, "id": uuid.uuid4().hex[:8], **({"shared": True} if len(to) > 1 else {})} for p in P]
             for p in T: self.r["mending"][p["id"]] = {"from": k, "steps": list(to), "new": False, "said": "", "problem": p["problem"]}
@@ -805,8 +821,10 @@ class FlowRun:
             if i not in self.r["backs"]: self.r["backs"].append(i)
             for d in self.downstream([g for s in to for g in self.gives(s)]):
                 if self.S[d]["state"] == "done": self.recheck(d)
+                if self.S[d]["state"] in ("check", "working"): self.S[d].setdefault("pend", {})["sent"] = True      # what changes there now changes because of a reviewer
             self.say(a["name"], "\n".join(one(x) for x in P[:6]) + f"\nI sent it back to {self.A[i]['name']}. Nothing for you to do.")
         if over: self.say(a["name"], f"Still there after two corrections, so I do not send it back again:\n{lines([x for _, x in over])}\nIt stays like this unless you write a note on the work of {names(over)}.")
+        if his: self.say(a["name"], f"You approved {', '.join(dict.fromkeys(self.Q[g]['name'] for _, _, G in his for g in G))} after your note, so it stands and I send nothing back. I would still change:\n{lines([x for _, x, _ in his])}\nIt stays like this unless you write a note on it.")
         if code: self.say(a["name"], f"Seen, not sent back, because the work of {names(code)} is made by code, which cannot read a fault:\n{lines([x for _, x in code])}")
         if rest: self.say(a["name"], "Seen, not sent back:\n" + lines(rest))
         return bool(send)

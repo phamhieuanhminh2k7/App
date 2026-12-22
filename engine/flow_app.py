@@ -100,7 +100,7 @@ class Flows:
         r = self.run(name); r.refresh(); d = r.d; return {"video": {"name": r.name, "title": flow_tools.title_of(r), "skill": d["skill"], "branch": d.get("branch") or FS.MAIN}, "skill": FS.view(d["skill"], d.get("branch")), "run": r.view(), "materials": self.materials(r)}
     def new_video(self, a):
         d = FS.read(str(a.get("skill") or "")); b = a.get("branch") or FS.MAIN; FS.on(d, b); n = sum(v["skill"] == d["name"] for v in self.videos()) + 1
-        self.app.new(str(a.get("title") or "").strip() or f"Video {n}"); folder = self.app.show.dir; safe.write_json(os.path.join(folder, "flow.json"), {"skill": d["name"], "branch": b, "materials": []}); diary.note("flow video", video=self.app.name(), skill=d["name"], branch=b)
+        self.app.new(str(a.get("title") or "").strip() or f"Video {n}", shape=d.get("shape") or FS.SHAPES[0]); folder = self.app.show.dir; safe.write_json(os.path.join(folder, "flow.json"), {"skill": d["name"], "branch": b, "materials": []}); diary.note("flow video", video=self.app.name(), skill=d["name"], branch=b)
         self.app.tell({"type": "flow_skill", "name": d["name"]}); return {"ok": True, "video": "projects/" + os.path.basename(folder)}
     def add(self, r, files):
         with r.lock:
@@ -317,7 +317,7 @@ class Flows:
             if what == "video/resource":
                 r = self.run(q.get("name", "")); i = q.get("id", ""); x = r.R.get(i)
                 if not x: raise check.Refused("there is no such resource in this workflow")
-                v = int(q.get("v") or x["v"]); c = r.load_content(i, v) if 0 < v <= x["v"] else None; return {"kind": r.Q[i]["kind"], "v": v if c else 0, "text": flow_tools.view(r, i, c) if c else ""}
+                v = int(q.get("v") or x["v"]); c = r.load_content(i, v) if 0 < v <= x["v"] else None; return {"kind": r.Q[i]["kind"], "v": v if c else 0, "text": flow_tools.view(r, i, c) + ("\n\n" + more if v == x["v"] and (more := flow_work.closing(r, i)) else "") if c else ""}
         except (FS.SkillError, flow.Refused, TimeoutError) as e: raise check.Refused(str(e))
         return None
     def post(self, what, a):
