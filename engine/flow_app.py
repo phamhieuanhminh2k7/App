@@ -274,7 +274,8 @@ class Flows:
             if not what.startswith("video/"): return None
             r = self.run(a.get("video") or a.get("name") or ""); do = what[6:]
             if do == "pick": self.add(r, self.app.pick("files")); return {"materials": self.materials(r)}
-            if do == "add": F = [self.app.files.pop(i)["path"] for i in a.get("files") or [] if i in self.app.files]; self.add(r, F); return {"materials": self.materials(r)}      # what was dropped on the page (POST /upload copied it into the video)
+            if do == "add":                                                  # what was dropped on the page (POST /upload copied it into the video), or files named by their place on this PC (they stay where they are, as with the file window)
+                F = [self.app.files.pop(i)["path"] for i in a.get("files") or [] if i in self.app.files] + [os.path.abspath(str(p)) for p in a.get("paths") or [] if os.path.isfile(str(p))]; self.add(r, F); return {"materials": self.materials(r)}
             if do == "give": r.give(str(a.get("resource") or ""), a.get("material"), a.get("add"))
             elif do == "run": r.start()
             elif do == "stop": r.stop()
