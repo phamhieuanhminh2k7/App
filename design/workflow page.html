@@ -15,6 +15,11 @@ button:disabled { opacity: .45; cursor: default; }
 #app { display: grid; height: 100vh; padding: 6px; gap: 6px; grid-template-columns: 34fr 34fr 32fr; grid-template-rows: 26px 44fr 74px 48fr; grid-template-areas: "top top top" "left mid right" "time time time" "flow flow flow"; }
 #app.chatfull { grid-template-areas: "top top top" "left mid right" "time time right" "flow flow right"; }
 #top { grid-area: top; display: flex; align-items: center; gap: 8px; padding: 0 6px; color: var(--dim); } #top a:hover { color: var(--text); } #top b { color: var(--text); font-weight: 600; }
+#list { position: fixed; left: 6px; top: 34px; width: 260px; max-height: 70vh; overflow: auto; z-index: 20; background: var(--panel2); border: 1px solid var(--line2); border-radius: 8px; padding: 6px; box-shadow: 0 8px 30px #000a; }
+#list .row { display: flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 5px; } #list .row:hover, #list .kids a:hover { background: #2c2d33; } #list small { margin-left: auto; color: var(--faint); font-size: 11px; }
+#list .ar { width: 0; height: 0; border: 5px solid transparent; border-left-color: var(--dim); margin: 0 0 0 4px; cursor: pointer; transition: transform .1s; } #list .sk.open .ar { transform: rotate(90deg) translate(2px, 2px); }
+#list .kids { display: none; } #list .sk.open .kids { display: block; } #list .kids a { display: flex; align-items: center; gap: 7px; padding: 4px 6px 4px 26px; border-radius: 5px; color: var(--dim); } #list .kids a.on { color: var(--text); background: #2b2420; } #list .kids a.new { color: var(--faint); }
+#list .d { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); } #list .d.ok { background: var(--ok); } #list .d.warn { background: var(--warn); }
 .box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
 #left { grid-area: left; } #mid { grid-area: mid; } #right { grid-area: right; } #time { grid-area: time; } #flow { grid-area: flow; position: relative; }
 .head { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px; border-bottom: 1px solid var(--line); flex: none; }
@@ -105,7 +110,15 @@ button:disabled { opacity: .45; cursor: default; }
 </head>
 <body>
 <div id="app">
-  <div id="top"><a href="folders.html">&#8249; Skills</a><span>/</span><a href="folders.html#Among Us Short">Among Us Short</a><span>/</span><b>Video 6</b></div>
+  <div id="top"><a href="#" id="listb">&#9776; Skills</a><span>/</span><a href="skill page.html#Among Us Short">Among Us Short</a><span>/</span><b>Video 6</b></div>
+  <div id="list" hidden>
+    <div class="sk open"><div class="row"><i class="ar"></i><a href="skill page.html#Among Us Short">Among Us Short</a><small>4</small></div>
+      <div class="kids"><a class="on"><i class="d warn"></i>Video 6<small>waits for you</small></a><a href="workflow page.html"><i class="d ok"></i>Video 5<small>shorter hook</small></a><a href="workflow page.html"><i class="d ok"></i>Video 4</a><a href="workflow page.html"><i class="d ok"></i>Video 3</a><a href="workflow page.html" class="new">+ New video</a></div></div>
+    <div class="sk"><div class="row"><i class="ar"></i><a href="skill page.html#Slow Mandarin story">Slow Mandarin story</a><small>2</small></div>
+      <div class="kids"><a href="workflow page.html"><i class="d ok"></i>Video 2</a><a href="workflow page.html"><i class="d ok"></i>Video 1</a><a href="workflow page.html" class="new">+ New video</a></div></div>
+    <div class="sk"><div class="row"><i class="ar"></i><a href="skill page.html#Stream clip">Stream clip</a><small>0</small></div>
+      <div class="kids"><a href="workflow page.html" class="new">+ New video</a></div></div>
+  </div>
   <section class="box" id="left">
     <div class="head"><div class="tabs"><button data-tab="mat" class="on">Materials</button><button data-tab="det">Details</button></div></div>
     <div class="body" id="mat">
@@ -361,7 +374,7 @@ function details() {
       <div>When it breaks</div><div class="dim">tries once more, then stops and tells you; what it made is kept</div>
       <div>After a note</div><div class="dim">keeps its earlier work, changes only what the note touches, then waits for your approval</div>
       <div>Now</div><div>${AT[st]}${spentOf(a) ? " · " + spentOf(a).toLocaleString("en") + " credits" : ""}</div></div>
-      <div class="acts"><button id="again" ${st === "done" ? "" : "disabled"}>Run again from here</button><a href="folders.html#Among Us Short">Its instructions, examples and checks are in the skill</a></div>`;
+      <div class="acts"><button id="again" ${st === "done" ? "" : "disabled"}>Run again from here</button><a href="skill page.html#Among Us Short">Its instructions, examples and checks are in the skill</a></div>`;
     $("#again").onclick = () => { for (const s of a.steps) { recheck(s); s.gives.forEach(g => downstream(g).filter(x => x.state === "done").forEach(recheck)); } announced = false; running = true; paint(); details(); };
   } else if (r) {
     const readers = [...new Set(STEPS.filter(s => s.reads.includes(r.id)).map(s => s.agent.name))];
@@ -407,6 +420,10 @@ $("#legendb").onclick = e => { $("#legend").hidden = !$("#legend").hidden; e.tar
 $("#notes").onclick = () => line("Video", NOTES.length ? NOTES.map(n => `${n.open ? "open" : "closed"} · on ${R[n.on].name}: "${n.text.replace(/</g, "&lt;")}"`).join("<br>") : "No notes yet.");
 $("#full").onclick = e => { $("#app").classList.toggle("chatfull"); e.target.classList.toggle("on"); size(); timeline(); };
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => tab(b.dataset.tab));
+// the list of skills, each with its videos collapsed inside it; the same list is on the skill's page
+$("#listb").onclick = e => { e.preventDefault(); $("#list").hidden = !$("#list").hidden; };
+document.querySelectorAll("#list .ar").forEach(a => a.onclick = () => a.closest(".sk").classList.toggle("open"));
+addEventListener("mousedown", e => { if (!e.target.closest("#list, #listb")) $("#list").hidden = true; });
 $("#send").onclick = send; $("#say").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
 addEventListener("resize", () => { size(); timeline(); }); size(); details(); preview(); timeline(); paint();
 
@@ -425,7 +442,7 @@ if (shot) (async () => {
     ["adjust", async () => { at = 42; await note("an", "The arrow comes too late. Bring it in with the word."); press("Approve"); await wait(() => stateOf(byA.sda) === "working"); running = false; select("sda"); }],
   ];
   const to = shot === "chat" ? "done" : shot;
-  if (shot === "start") $("#legendb").click(); else for (const [n, f] of steps) { await f(); if (n === to) break; }
+  if (shot === "list") $("#listb").click(); else if (shot === "start") $("#legendb").click(); else for (const [n, f] of steps) { await f(); if (n === to) break; }
   if (shot === "chat") $("#full").click(); size(); const n = node(sel); if (n) scroll.scrollLeft = (n.x + n.w / 2) * scale - scroll.clientWidth / 2; paint(); timeline();
   document.title = "ready";
 })();
