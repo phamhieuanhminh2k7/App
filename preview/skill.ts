@@ -90,7 +90,7 @@ const group = (t: string, ...b: HTMLElement[]) => { const g = make("div", "grp",
 const button = (t: string, f: () => void, cls = "", id = "") => { const b = make("button", cls, t); if (id) b.id = id; b.onclick = f; return b; };
 
 function edit() {
-  const E = el("edit"), old = [...E.querySelectorAll<HTMLElement>(".cols > div")].map(d => d.scrollTop), was = E.dataset.of, a = chosen(), r = chosenRes(); E.dataset.of = G.sel; E.classList.toggle("small", !!r); E.replaceChildren(); if (!S) return;
+  const E = el("edit"), old = [...E.querySelectorAll<HTMLElement>(".cols > div")].map(d => d.scrollTop), was = E.dataset.of, a = chosen(), r = chosenRes(); E.dataset.of = G.sel; E.classList.toggle("small", !!r); E.replaceChildren(); el("build").classList.toggle("none", !S); if (!S) return;
   if (a) editAgent(E, a); else if (r) editRes(E, r); else table(E); if (was === G.sel) E.querySelectorAll<HTMLElement>(".cols > div").forEach((d, i) => { d.scrollTop = old[i] ?? 0; });
 }
 /** every agent in one line: name, kind, input, works, output */
