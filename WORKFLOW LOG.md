@@ -305,3 +305,42 @@ works. The builder agent changed three files of the owner's running app for abou
 Checked only with stand-in agents (free): the preview follows each step (after the voice: the voice lines and no picture; after the
 allocator: the cuts). Not checked: a real paid run on the new page; the nine boxes fit the app's own window (1560 wide), on a narrower
 one the row scrolls sideways.
+
+## Part 11: the new app built for real and its first whole video (2026-12-22)
+
+What was built: the owner's own design (a project is a skill; agents link to resources only; gates inside an agent; notes
+that go back to their agent; reviewers that send work back) as a new engine (`engine\flow*.py`) and new pages (home, the
+skill page, the video page). Built by two Opus 5.6 helpers from one brief (`cache\short-log\REAL BUILD.md`), joined, then
+tested with real models.
+
+The real tests (all in the app, on the games of 2026-12-20):
+| Test | Result |
+|---|---|
+| Script, crewmate game (Opus 5.6) | 4 min 35 s, 979 credits ("I Guarded a Dead Button", about 600 words, no forced reaction word) |
+| A narrow note on it | 6 s, 327 credits; 37 of 38 lines identical, only the part named changed; waited for approval |
+| The four outputs after the gate | 2 min 6 s, 565 credits; the narrator's character line is in the voice instruction |
+| The voice breaking | Google's daily limit at line 13 of 40: plain reason, 12 lines kept; went on at 15:02 without making them again |
+| The voice measured | 605 words, 2:47, 217 words a minute (video 05: 210; the old app: 115); each line within 0.8 % of its pace; 7 words not heard |
+| The plan gate | 4 min 17 s, 819 credits, 108 slots; approved |
+| Cut, effects, animation, side things, both reviewers | 16 minutes; the workflow reviewer sent work back three times by itself; final reviewer 7.5 of 10 |
+| A note on the finished video at 1:50 | Animation changed one scene in under a minute (about 390 credits); after approval the later agents adjusted in 3 minutes (about 850 credits); final reviewer 8 of 10 |
+| Script, Impostor game | 3 min 17 s, 819 credits; a broad note ("about 450 words, keep hook and ending") gave 459 words in 75 s, hook and ending word for word |
+| One-to-one chat with the Script writer on a test branch | answered in 24 s, changed its own instructions on the branch only |
+| The app restarted in the middle of a run | the run went on where it was |
+The whole video: 9,021 credits, about 40 minutes of work plus the wait for the voice limit.
+
+What went wrong:
+- Effects and Animation started when the plan was approved, before the cut was laid (my design of the mock): the workflow
+  reviewer caught it and sent Effects back. Mended: both now read the cut.
+- An added whoosh was lost each time Side things rebuilt the sounds; the reviewer sent it back until its limit of two.
+  Reported as back after the last adjust; not checked by ear (nobody has listened to anything).
+- The checks that count videos failed on the app itself because the owner's old videos are in the list (mended).
+- A recording can only be given by the Windows file window or by dropping it (a drop copies the whole file). For the
+  tests a way by its place on disk was added (`POST /flow/video/add {paths}`).
+
+What is lacking (seen in these tests):
+- The word timing is the slow part of the voice (about 24 s a line).
+- The plan is shown as lines with "|", not as a table. A skill cannot be deleted. The run's lines stand below the general
+  chat's lines after a reload.
+- The video's quality is judged only by the agents: the owner has not judged it, and the script is still near 600 words
+  because the Script writer's own instructions say 500 to 630.
