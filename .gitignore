@@ -11,6 +11,7 @@ skills/credits.json
 
 # A skill file (skills/<Name>.skill) is the truth once written: it is built from its first drafts (skills/<name> (first draft)/) and then changed in the app
 skills/*.skill
+skills/*.flow
 skills/.locks/
 skills/.machine
 

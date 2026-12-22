@@ -2,7 +2,7 @@
 # usage: python tools/check.py <project.json>           problems and warnings, in plain words
 #        python tools/check.py <project.json> --times   also the start and end of every item
 # It changes nothing. Exit code 0 = no problems. It needs nothing but Python.
-import sys, os, json, re
+import sys, os, json, re, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FORMAT = os.path.join(os.path.dirname(HERE), "format")
@@ -75,7 +75,13 @@ def no_doubles(pairs):
         d[k] = v
     return d
 def real(x): return isinstance(x, (int, float)) and not isinstance(x, bool)
-def read(path): return json.load(open(path, encoding="utf-8"), object_pairs_hook=no_doubles)
+def read(path):
+    for k in range(20):                                                       # Windows: a file that is being put in place at this moment cannot be opened: it is a moment later
+        try:
+            with open(path, encoding="utf-8") as f: return json.load(f, object_pairs_hook=no_doubles)
+        except PermissionError:
+            if k == 19: raise
+            time.sleep(0.05 * (k + 1))
 
 # =====================================================================================================
 # 2. the meaning
