@@ -1,0 +1,751 @@
+{
+ "kind": "flow",
+ "format": 2,
+ "name": "Minecraft Short",
+ "resources": [
+  {
+   "id": "idea",
+   "name": "Idea",
+   "kind": "text",
+   "x": 16,
+   "y": 200,
+   "type": "variable",
+   "about": "the owner's wish in his own words; may be only 'something with villagers'"
+  },
+  {
+   "id": "premise",
+   "name": "Premise",
+   "kind": "text",
+   "x": 418,
+   "y": 200,
+   "type": "made",
+   "about": "the one question, the kind (fact, experiment, build, story), the payoff, what is claimed as true"
+  },
+  {
+   "id": "trial_ask",
+   "name": "Trial request",
+   "kind": "list",
+   "x": 418,
+   "y": 260,
+   "type": "made",
+   "about": "what must be tried in the real game before anything is written; empty when nothing is claimed"
+  },
+  {
+   "id": "trial_log",
+   "name": "Trial log",
+   "kind": "log",
+   "x": 820,
+   "y": 260,
+   "type": "made",
+   "about": "what the game really did: commands, counts, times, pictures of moments; 'nothing to try' when the request is empty"
+  },
+  {
+   "id": "script",
+   "name": "Script",
+   "kind": "text",
+   "x": 1222,
+   "y": 200,
+   "type": "made",
+   "gate": true,
+   "view": "spoken",
+   "about": "the spoken words, and under each line what is seen"
+  },
+  {
+   "id": "voice_ins",
+   "name": "Voice instruction",
+   "kind": "text",
+   "x": 1424,
+   "y": 85,
+   "type": "made",
+   "about": "the voice file: each line with its acting and pace"
+  },
+  {
+   "id": "beats",
+   "name": "Beats",
+   "kind": "list",
+   "x": 1424,
+   "y": 200,
+   "type": "made",
+   "about": "one row per picture: the words it covers, what must be seen, who acts, what must not be shown yet"
+  },
+  {
+   "id": "set_list",
+   "name": "Set list",
+   "kind": "list",
+   "x": 1424,
+   "y": 300,
+   "type": "made",
+   "about": "one row per set: place, size, look, time, weather, actors and props with ids, what the camera must be able to see"
+  },
+  {
+   "id": "voice",
+   "name": "Voice",
+   "kind": "sound",
+   "x": 1826,
+   "y": 65,
+   "type": "made"
+  },
+  {
+   "id": "voice_time",
+   "name": "Voice timeline",
+   "kind": "list",
+   "x": 1826,
+   "y": 105,
+   "type": "made",
+   "about": "every word with the second it is said"
+  },
+  {
+   "id": "set_files",
+   "name": "Set files",
+   "kind": "list",
+   "x": 1826,
+   "y": 300,
+   "type": "made",
+   "about": "one build file per set: commands or structure, bounds, named spots (marks) with coordinates"
+  },
+  {
+   "id": "world",
+   "name": "World",
+   "kind": "list",
+   "x": 2228,
+   "y": 270,
+   "type": "made",
+   "about": "the built world: its folder on this PC, the game version, the sets with bounds and marks; needs a new kind 'world'"
+  },
+  {
+   "id": "set_pics",
+   "name": "Set pictures",
+   "kind": "list",
+   "x": 2228,
+   "y": 330,
+   "type": "made",
+   "about": "four pictures per set and the builder's measured report; needs a new kind 'pictures'"
+  },
+  {
+   "id": "set_review",
+   "name": "Set review",
+   "kind": "list",
+   "x": 2630,
+   "y": 330,
+   "type": "made",
+   "about": "what is wrong with a set, or that it is fine"
+  },
+  {
+   "id": "acting",
+   "name": "Acting",
+   "kind": "list",
+   "x": 3032,
+   "y": 260,
+   "type": "made",
+   "about": "per take: actors with marks, moves and actions by game tick"
+  },
+  {
+   "id": "shots",
+   "name": "Shot list",
+   "kind": "list",
+   "x": 3032,
+   "y": 200,
+   "type": "made",
+   "about": "per shot: take, start and end, camera points, view angle, what is in frame, safe areas"
+  },
+  {
+   "id": "stills",
+   "name": "Stills",
+   "kind": "list",
+   "x": 3032,
+   "y": 140,
+   "type": "made",
+   "gate": true,
+   "about": "three pictures per shot from the real game, in the order of the voice: the film as a picture book; needs a new kind 'pictures'"
+  },
+  {
+   "id": "clips",
+   "name": "Clips",
+   "kind": "video",
+   "x": 3434,
+   "y": 170,
+   "type": "made",
+   "about": "one upright clip per shot, named by the shot's id"
+  },
+  {
+   "id": "film_log",
+   "name": "Filming log",
+   "kind": "log",
+   "x": 3434,
+   "y": 230,
+   "type": "made",
+   "about": "per shot what the game measured: who was in frame, how large, hidden or not, camera inside a block, land not loaded"
+  },
+  {
+   "id": "shot_review",
+   "name": "Shot review",
+   "kind": "list",
+   "x": 3836,
+   "y": 200,
+   "type": "made",
+   "about": "per shot: good, or the one thing to change"
+  },
+  {
+   "id": "cut",
+   "name": "Change: the cut",
+   "kind": "change",
+   "x": 4238,
+   "y": 170,
+   "type": "made",
+   "about": "the clips laid on the voice"
+  },
+  {
+   "id": "fin",
+   "name": "Finish: change",
+   "kind": "change",
+   "x": 4640,
+   "y": 150,
+   "type": "made"
+  },
+  {
+   "id": "fin_log",
+   "name": "Finish: log",
+   "kind": "log",
+   "x": 4640,
+   "y": 210,
+   "type": "made"
+  },
+  {
+   "id": "final",
+   "name": "Final video",
+   "kind": "video",
+   "x": 5042,
+   "y": 180,
+   "type": "made"
+  }
+ ],
+ "agents": [
+  {
+   "id": "idea_maker",
+   "name": "Idea maker",
+   "x": 206,
+   "y": 200,
+   "reads": [
+    "idea"
+   ],
+   "fixed": [
+    {
+     "name": "Approved premises",
+     "files": []
+    },
+    {
+     "name": "What the game can and cannot show",
+     "text": "Bodies, crowds, blocks, machines, weather, light: yes. Faces that change, lips that move: no. Pinned game version: written here by the owner's setup."
+    }
+   ],
+   "instructions": "You work on a Minecraft Short that is filmed inside the game by code. No person plays or holds a camera. Turn the wish into ONE question a child understands, with an answer that is seen, not told. Name the kind: fact, experiment, build or story. Write the payoff as one picture. List every claim about how the game behaves in the trial request: a claim nobody tried is not used. Never rebuild another maker's video. If the idea needs a face to change, change the idea.",
+   "steps": [
+    {
+     "works": [
+      "choose the one question and the payoff",
+      "list what must be tried in the game"
+     ],
+     "gives": [
+      "premise",
+      "trial_ask"
+     ],
+     "after": null,
+     "check": [
+      "trial_ask_shape"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trial",
+   "name": "Game trial",
+   "kind": "tool",
+   "tool": "minecraft_trial",
+   "x": 620,
+   "y": 260,
+   "reads": [
+    "trial_ask"
+   ],
+   "breaks": "stop",
+   "instructions": "Opens a fresh flat test world of the pinned version, runs each trial's commands, reads the results from the game (counts, positions, ticks, messages), takes the asked pictures and writes the log. Repeats a trial with chance in it as often as asked. An empty request gives a log that says 'nothing to try'.",
+   "steps": [
+    {
+     "works": [
+      "try each claim in the real game",
+      "write down what happened"
+     ],
+     "gives": [
+      "trial_log"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "script_writer",
+   "name": "Script writer",
+   "x": 1022,
+   "y": 200,
+   "reads": [
+    "premise",
+    "trial_log"
+   ],
+   "fixed": [
+    {
+     "name": "Approved scripts",
+     "files": []
+    },
+    {
+     "name": "Narrator's character",
+     "text": "(the owner's narrator line for this kind of video)"
+    }
+   ],
+   "instructions": "You work on a Minecraft Short that is filmed inside the game by code. No person plays or holds a camera. **One question, one answer, at most 85 words for 25 seconds; never above 45 seconds.** The narrator speaks about 200 words a\nminute here; the best of this kind go faster (m), so short words and no filler.\n- **First line: the viewer's own world, with something wrong in it.** Speak to \"you\" or name the odd thing at once (m).\n  Good: \"Foxes run from you. This one will die for you.\" Bad: \"Today we look at trust in Minecraft.\"\n- **The first picture is already the odd thing.** No walking in, no landscape, no title.\n- **Hold the answer.** Write the payoff first, as one picture. Then strike out every line and every prop that gives it away\n  earlier (m). In the beats, fill \"must not be shown yet\" for each picture before the payoff.\n- **Every sentence can be filmed.** Under each line write what is SEEN: who, does what, where. \"He felt betrayed\" cannot be\n  filmed; \"the villager turns his back and shuts the door\" can. No line may need a face to change or lips to move.\n- **A new picture every 1.5 to 4 seconds** (m): about one beat for every 5 to 13 words. Vary it: a long one before the turn, short ones\n  in the action.\n- **Join lines with \"but\" and \"so\", never with \"and then\".** Each line changes what we expect.\n- **Only what the trial log says.** If the log says 14 of 20 foxes attacked, write \"most\", or the number; never \"always\".\n  A trial that surprised us is better than the idea we had: change the script to it.\n- **A story is played as a story.** Never say or hint that an invented scene happened to a real player.\n- **Last line: the payoff, then stop.** If the first line can follow the last one naturally, the video loops (m); never bend the\n  ending for it. No \"subscribe\".\n- **Cheap to stage.** At most three sets, four named actors, and one big effect. Reuse a set from another side before asking for a new one.\n\nAfter the approval, make the beats (every word belongs to exactly one) and the set list. For each set write what the camera\nmust be able to see from where, not only what the place is: \"a well in the yard, seen from the gate, with the hill behind\".",
+   "steps": [
+    {
+     "works": [
+      "write the script"
+     ],
+     "gives": [
+      "script"
+     ],
+     "after": null
+    },
+    {
+     "works": [
+      "voice instruction",
+      "beats",
+      "set list"
+     ],
+     "gives": [
+      "voice_ins",
+      "beats",
+      "set_list"
+     ],
+     "after": "script",
+     "check": [
+      "voice_words",
+      "beats_cover_script"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "voice_maker",
+   "name": "Voice maker",
+   "kind": "tool",
+   "tool": "voice_maker",
+   "x": 1625,
+   "y": 85,
+   "reads": [
+    "voice_ins"
+   ],
+   "instructions": "The app's existing voice maker: the voice service, then every word timed.",
+   "steps": [
+    {
+     "works": [
+      "make the voice",
+      "time every word"
+     ],
+     "gives": [
+      "voice",
+      "voice_time"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "set_builder",
+   "name": "Set builder",
+   "kind": "crew",
+   "model": "opus",
+   "x": 1625,
+   "y": 300,
+   "reads": [
+    "set_list"
+   ],
+   "always": [
+    "beats"
+   ],
+   "crew": {
+    "rule": "one subagent per set in the set list; each writes the build file of its own set and its marks",
+    "size": "1 per set, at most 3",
+    "jobs": [
+     {
+      "name": "builder",
+      "text": "write the build of this one set"
+     }
+    ]
+   },
+   "fixed": [
+    {
+     "name": "Set library",
+     "files": []
+    },
+    {
+     "name": "Block palettes",
+     "files": []
+    },
+    {
+     "name": "Commands of the pinned version",
+     "files": []
+    }
+   ],
+   "instructions": "You work on a Minecraft Short that is filmed inside the game by code. No person plays or holds a camera. **You build a film set, not a house: only what the camera sees, and that part well.** Tests of models as Minecraft builders find\nthem weak at planning in space ([MineAnyBuild](https://arxiv.org/html/2505.20148v3)) and prone to dropping one axis or mixing up left and right\n([Madge and Poesio](https://arxiv.org/html/2407.12734v1)). So never trust the picture in your head: count, write down, check.\n- **Axes first.** Write at the top: x grows to the east, z grows to the south, y grows up; the camera stands at ... and looks toward ...; ground is\n  y = 64. Every coordinate follows from this corner, never from \"left\" or \"behind\".\n- **Build in layers, in this order:** ground, big shape, roof, openings, depth, light, small things. One group of commands per layer with one\n  line on what it is, so one layer can be repaired alone.\n- **Write code for repetition.** Fences, roofs, trees, crowds: a loop with numbers, not fifty lines by hand.\n- **Scale to the actor.** An actor is 1.8 blocks tall. Doors 2 high, rooms at least 4 high and 7 wide, or no camera fits. Paths 3 wide.\n- **Depth is what separates a build from a box.** No wall longer than 5 blocks without something 1 block in or out: a beam, a sill, a post. The roof\n  stands out 1 block. Behind the action always something farther away: a hill, trees, a second house.\n- **Three materials and one accent.** One for mass, one for frame, one for ground; the accent only where the eye must go. Mix two similar blocks on\n  big faces, about one in six, never in a regular pattern.\n- **The actor must stand out from what is behind him**: a dark skin before a light wall. Name the background block at each mark.\n- **Light by hand.** Light sources hidden behind beams. Every mark has light 10 or more, unless the beat wants darkness.\n- **Ask the library first.** An approved set, changed, beats a new one.\n- **Marks.** Give each place where an actor stands or a camera looks a name and coordinates, on solid ground with 2 free blocks above:\n  `{\"mark\": \"gate\", \"pos\": [12, 65, -4], \"faces\": \"south\"}`.\n- **Before you answer**, take three marks and three walls, and work out from the commands which block is really there.",
+   "checks": [
+    "blocks_exist",
+    "inside_bounds"
+   ],
+   "steps": [
+    {
+     "works": [
+      "write the build of each set",
+      "name the marks"
+     ],
+     "gives": [
+      "set_files"
+     ],
+     "after": null,
+     "check": [
+      "blocks_exist",
+      "inside_bounds"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage",
+   "name": "Stage",
+   "kind": "tool",
+   "tool": "minecraft_build",
+   "x": 2027,
+   "y": 300,
+   "reads": [
+    "set_files"
+   ],
+   "breaks": "stop",
+   "instructions": "Makes or opens this video's own world, clears and rebuilds only the sets whose file changed, stands everything still (no random mobs, no fire spread, fixed time), checks every block against the file, saves the world, and takes four pictures of each set: from the front, from above, from the main mark at eye height, and in an upright frame.",
+   "steps": [
+    {
+     "works": [
+      "build each set in the world",
+      "check every block",
+      "take four pictures of each set"
+     ],
+     "gives": [
+      "world",
+      "set_pics"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "set_reviewer",
+   "name": "Set reviewer",
+   "x": 2429,
+   "y": 330,
+   "reads": [
+    "set_pics"
+   ],
+   "always": [
+    "set_list"
+   ],
+   "finds": "send_back",
+   "back": [
+    "set_builder"
+   ],
+   "tools": [
+    "look"
+   ],
+   "instructions": "You work on a Minecraft Short that is filmed inside the game by code. No person plays or holds a camera. Look at every picture of every set and say first what you see, before reading what it should be. Send a set back only for: not recognisable in one second; a hole, a floating or missing part; the place where the action happens is hidden or too dark; walls of one flat block with no depth; no room for the camera. Say which set, where (coordinates) and what to change. At most two rounds; after that write it as an open problem and let it pass.",
+   "steps": [
+    {
+     "works": [
+      "say what each set looks like",
+      "find what is wrong"
+     ],
+     "gives": [
+      "set_review"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "shot_director",
+   "name": "Shot director",
+   "x": 2831,
+   "y": 200,
+   "reads": [
+    "beats",
+    "voice_time",
+    "world",
+    "set_review"
+   ],
+   "always": [
+    "script",
+    "set_pics"
+   ],
+   "tools": [
+    "look"
+   ],
+   "fixed": [
+    {
+     "name": "Shot types with their camera points",
+     "files": []
+    },
+    {
+     "name": "Actions actors can do",
+     "files": []
+    }
+   ],
+   "instructions": "You work on a Minecraft Short that is filmed inside the game by code. No person plays or holds a camera. **The words decide what we look at; the seconds decide how long; you decide from where.** You get every word with its second. A shot starts\nup to 0.15 seconds before the word it belongs to, and its key moment falls on the word that names it.\n- **One shot, one thing.** Say it in five words (\"the fox turns on the wolf\"). If you need \"and\", make two shots.\n- **Frame for a phone.** Upright, 1080 by 1920. The main thing fills 35 to 70 percent of the height and stays in the middle three fifths. Nothing\n  important in the top 12 percent, the bottom 20 percent or the right 12 percent: the player's buttons lie there. Captions take the middle third.\n- **View angle 40 to 50 for people and things, 60 to 70 for places** (m). The game's own 70 to 90 makes it look like play, not film.\n- **The camera nearly always moves, slowly and for a reason** (m): toward the thing (it matters), away (we see where we are), along with\n  the actor (we go with him), around a build (it is big). At most one still shot in eight, kept for the shock. Two camera points are enough; three at most.\n  Never faster than a third of the picture's width a second, except in a chase.\n- **Eye height of the actor by default** (1.6 blocks above his feet). Low for power, high for loneliness or a crowd.\n- **Change enough between neighbours**: the size (wide, middle, near) or the side by at least 30 degrees; never both the same. Stay on one side of two who\n  face each other.\n- **First shot near, not wide.** The odd thing must be readable at once on a small picture.\n- **The payoff gets the longest shot**, and the plainest: nothing else moves.\n- **Actors can do only what is in the list of actions**: walk, run, sneak, jump, look at, use, hit, ride, fall, vanish. Feeling is shown by\n  distance, speed, turning the head and what they do with a thing. A crowd that turns at once is stronger than any one actor.\n- **Mobs do not obey.** An animal that must hit its mark is moved by code, tick by tick; its own mind is used only when the trial showed it does this alone.\n- **Take and shot are two things.** Act the scene once; film it from several sides. Change a camera without touching the acting; touch the acting only when\n  what happens is wrong.\n- **When a shot comes back**, change that shot only, and write in one line what you changed and why.",
+   "steps": [
+    {
+     "works": [
+      "plan the takes and the acting",
+      "plan every shot and its camera"
+     ],
+     "gives": [
+      "acting",
+      "shots"
+     ],
+     "after": null,
+     "check": [
+      "shots_cover_voice",
+      "camera_free",
+      "actions_known"
+     ]
+    },
+    {
+     "works": [
+      "act each take once and take three pictures per shot"
+     ],
+     "gives": [
+      "stills"
+     ],
+     "after": null,
+     "tool": "minecraft_stills"
+    }
+   ]
+  },
+  {
+   "id": "film",
+   "name": "Film",
+   "kind": "tool",
+   "tool": "minecraft_film",
+   "x": 3233,
+   "y": 200,
+   "reads": [
+    "shots",
+    "acting",
+    "world",
+    "stills"
+   ],
+   "breaks": "stop",
+   "instructions": "Runs for minutes. For each take whose acting changed: loads the saved world, starts the replay recording, runs the acting tick by tick, stops. For each shot whose camera or take changed: renders 1080x1920 at 60 pictures a second to one clip. Writes per half second who is in frame, how large, hidden or not, and whether the camera is in a block. Keeps every finished clip; goes on from the first missing one. Stops with a plain reason when the game does not answer for two minutes.",
+   "steps": [
+    {
+     "works": [
+      "record each take",
+      "render each shot",
+      "measure each shot"
+     ],
+     "gives": [
+      "clips",
+      "film_log"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "shot_checker",
+   "name": "Shot checker",
+   "kind": "crew",
+   "model": "sonnet",
+   "effort": "medium",
+   "x": 3635,
+   "y": 200,
+   "reads": [
+    "clips",
+    "film_log"
+   ],
+   "always": [
+    "shots",
+    "beats"
+   ],
+   "finds": "send_back",
+   "back": [
+    "shot_director"
+   ],
+   "tools": [
+    "look"
+   ],
+   "crew": {
+    "rule": "one subagent per shot; it gets a sheet of pictures (two a second, more around the key moment), the shot's row and the measured log",
+    "size": "1 per shot, 4 at a time",
+    "jobs": [
+     {
+      "name": "checker",
+      "text": "check this one shot"
+     }
+    ]
+   },
+   "instructions": "You work on a Minecraft Short that is filmed inside the game by code. No person plays or holds a camera. Write what you see in the pictures first; only then read what the shot should show. Trust the measured log for numbers and your eyes for meaning. Send a shot back only for: the thing the words name is not visible when they are said; the actor is hidden, cut off or smaller than a sixth of the height; the camera is inside a block or passes through one; missing land; a jump in the movement between neighbouring pictures; something shown that the beat says must stay hidden. One shot, one fix.",
+   "steps": [
+    {
+     "works": [
+      "say what is seen in each shot",
+      "compare it with the beat"
+     ],
+     "gives": [
+      "shot_review"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "cutter",
+   "name": "Cut",
+   "kind": "tool",
+   "tool": "lay_shots",
+   "x": 4037,
+   "y": 170,
+   "reads": [
+    "clips",
+    "shots",
+    "voice",
+    "voice_time",
+    "shot_review"
+   ],
+   "instructions": "Lays each clip under its words by the shot's start and end word, with the voice; no clip is stretched; a gap or an overlap over one picture is an error.",
+   "steps": [
+    {
+     "works": [
+      "lay the clips on the voice"
+     ],
+     "gives": [
+      "cut"
+     ],
+     "after": null
+    }
+   ]
+  },
+  {
+   "id": "finisher",
+   "name": "Finisher",
+   "model": "sonnet",
+   "x": 4439,
+   "y": 180,
+   "reads": [
+    "cut"
+   ],
+   "always": [
+    "script",
+    "voice_time",
+    "beats"
+   ],
+   "fixed": [
+    {
+     "name": "Music and sounds",
+     "files": []
+    },
+    {
+     "name": "Caption style",
+     "files": []
+    }
+   ],
+   "gets": [
+    {
+     "give": "lines",
+     "live": true,
+     "instead": "voice_time"
+    }
+   ],
+   "instructions": "You work on a Minecraft Short that is filmed inside the game by code. No person plays or holds a camera. Captions of one to three words in the middle third, never over the thing being shown. A label or a number only where the picture cannot say it. At most one sound for the turn and one for the payoff, from the library; music under the voice. Nothing that needs explaining. Say in the log every thing you laid and why.",
+   "steps": [
+    {
+     "works": [
+      "captions",
+      "labels and numbers",
+      "music and sounds"
+     ],
+     "gives": [
+      "fin",
+      "fin_log"
+     ],
+     "after": null,
+     "before": [
+      "captions",
+      "music_by_rule"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "final_reviewer",
+   "name": "Final reviewer",
+   "x": 4841,
+   "y": 180,
+   "reads": [
+    "fin",
+    "fin_log"
+   ],
+   "always": [
+    "script",
+    "trial_log",
+    "shot_review"
+   ],
+   "finds": "tell_me",
+   "tools": [
+    "look"
+   ],
+   "instructions": "You work on a Minecraft Short that is filmed inside the game by code. No person plays or holds a camera. See the whole video as pictures in order with the words. Check: does the first second raise the question; is the payoff shown and not only said; does every spoken claim and number agree with the trial log word by word; is anything covered by a caption or by the buttons of the Shorts player; is any problem left open by the other reviewers. Tell the owner in at most five plain lines. Change nothing.",
+   "steps": [
+    {
+     "works": [
+      "watch the whole video as pictures",
+      "hold every claim against the trial log"
+     ],
+     "gives": [
+      "final"
+     ],
+     "after": null,
+     "before": [
+      "fit_check"
+     ]
+    }
+   ]
+  }
+ ],
+ "branches": {},
+ "notes": {
+  "what": "Design on paper, 2026-12-22, from the study beside it. Not signed and not run. Empty 'files' lists are the owner's libraries, still to be filled.",
+  "tools": {
+   "minecraft_trial": "NEW. run commands in a test world, read results from the game, pictures of moments",
+   "minecraft_build": "NEW. build files into the video's world, verify every block, four pictures per set",
+   "minecraft_stills": "NEW. act each take, then three upright pictures per shot from its camera points; quick and small",
+   "minecraft_film": "NEW. record takes as replays, render every shot to a clip, measure who is in frame; minutes long, goes on after a break",
+   "lay_shots": "NEW, small. clips under their words; close to the existing cut_video",
+   "voice_maker": "exists",
+   "captions": "exists",
+   "music_by_rule": "exists",
+   "fit_check": "exists",
+   "look": "exists for the video; must also open the pictures of a resource"
+  },
+  "checks": {
+   "trial_ask_shape": "NEW, small. every trial has commands, what to measure, how often",
+   "voice_words": "exists",
+   "beats_cover_script": "NEW, small. every spoken word belongs to exactly one beat",
+   "blocks_exist": "NEW, small. every block and creature name is in the pinned version's own list",
+   "inside_bounds": "NEW, small. nothing is built outside its set",
+   "shots_cover_voice": "NEW, small. the shots fill the voice with no gap",
+   "camera_free": "NEW, small. the camera path crosses no solid block of the set files",
+   "actions_known": "NEW, small. only actions from the list, only marks that exist"
+  }
+ }
+}

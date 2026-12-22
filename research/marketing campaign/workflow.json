@@ -1,0 +1,1179 @@
+{
+ "name": "Marketing campaign",
+ "format": 2,
+ "resources": [
+  {
+   "id": "message",
+   "name": "The message",
+   "kind": "text",
+   "x": 0,
+   "y": 200,
+   "type": "variable",
+   "about": "the user's one message: what is sold, to whom, by when, with what budget"
+  },
+  {
+   "id": "brand_kit",
+   "name": "Brand kit",
+   "kind": "list",
+   "x": 0,
+   "y": 320,
+   "type": "variable",
+   "about": "logo files, colours, fonts, end card, tone, words that must or must not be said, legal lines per claim and market, voice, cleared music, who approves what"
+  },
+  {
+   "id": "material",
+   "name": "Material",
+   "kind": "video",
+   "x": 0,
+   "y": 80,
+   "type": "variable",
+   "about": "the user's footage, photos, product shots, and a finished master without text on it if there is one; each with its proof of right"
+  },
+  {
+   "id": "last_round",
+   "name": "Last round",
+   "kind": "text",
+   "x": 0,
+   "y": 440,
+   "type": "variable",
+   "about": "what the round before taught and the message it proposed; empty in the first round"
+  },
+  {
+   "id": "material_book",
+   "name": "Material book",
+   "kind": "list",
+   "x": 400,
+   "y": 80,
+   "type": "made",
+   "about": "per shot: seconds, what is seen, where the subject is in the frame, burnt-in text, faces, marks of others, right to use in paid ads"
+  },
+  {
+   "id": "questions",
+   "name": "Questions to the user",
+   "kind": "list",
+   "x": 800,
+   "y": 320,
+   "type": "made",
+   "about": "at most seven, only those that change the campaign; may be empty"
+  },
+  {
+   "id": "answers",
+   "name": "Answers and proof",
+   "kind": "text",
+   "x": 1000,
+   "y": 320,
+   "type": "variable",
+   "about": "the user's answers and the proof of each claim (test, price list, terms)",
+   "asked_by": "questions"
+  },
+  {
+   "id": "brief",
+   "name": "Campaign brief",
+   "kind": "text",
+   "x": 1400,
+   "y": 200,
+   "type": "made",
+   "about": "one page: one goal with a number and a date, one audience, one message, its proof, what is left out, how it will be judged, who approves what",
+   "gate": true
+  },
+  {
+   "id": "concepts",
+   "name": "Concepts",
+   "kind": "list",
+   "x": 1400,
+   "y": 320,
+   "type": "made",
+   "about": "2 to 4 different reasons to buy, each with its audience, proof, opening pictures and hooks",
+   "gate": true
+  },
+  {
+   "id": "table",
+   "name": "Version table",
+   "kind": "list",
+   "x": 1800,
+   "y": 260,
+   "type": "made",
+   "about": "one row per file: short code, concept, script, hook, length, language, shape, place, what it tests, date, state",
+   "gate": true,
+   "view": "table"
+  },
+  {
+   "id": "scripts",
+   "name": "Scripts",
+   "kind": "list",
+   "x": 2200,
+   "y": 200,
+   "type": "made",
+   "about": "one item per script: spoken words, words on screen, picture wish and seconds per part, claim numbers, post text"
+  },
+  {
+   "id": "claim_report",
+   "name": "Claim check",
+   "kind": "list",
+   "x": 2600,
+   "y": 120,
+   "type": "made",
+   "about": "per sentence: claim, proof, legal line needed, verdict"
+  },
+  {
+   "id": "script_sheet",
+   "name": "Scripts to approve",
+   "kind": "list",
+   "x": 2600,
+   "y": 240,
+   "type": "made",
+   "about": "every script with its claims, proof and legal lines side by side, open doubts first",
+   "gate": true,
+   "view": "table"
+  },
+  {
+   "id": "market_scripts",
+   "name": "Scripts per market",
+   "kind": "list",
+   "x": 3000,
+   "y": 240,
+   "type": "made",
+   "about": "one item per script and language: words, back translation, seconds counted, acting; the source language is copied by code",
+   "gate": true,
+   "view": "table"
+  },
+  {
+   "id": "voices",
+   "name": "Voices",
+   "kind": "sound",
+   "x": 3400,
+   "y": 180,
+   "type": "made",
+   "about": "one item per script and language"
+  },
+  {
+   "id": "voice_times",
+   "name": "Voice timelines",
+   "kind": "list",
+   "x": 3400,
+   "y": 260,
+   "type": "made",
+   "about": "one item per script and language: every word with its second"
+  },
+  {
+   "id": "masters",
+   "name": "Change: the masters",
+   "kind": "change",
+   "x": 3800,
+   "y": 120,
+   "type": "made",
+   "about": "one item per concept, in the source language: named parts (hook, body, proof, end), text and picture and sound kept apart",
+   "gate": true
+  },
+  {
+   "id": "masters_log",
+   "name": "Masters: log",
+   "kind": "log",
+   "x": 3800,
+   "y": 200,
+   "type": "made",
+   "about": "which shot, music and part stands where, and why"
+  },
+  {
+   "id": "cuts",
+   "name": "Change: the cuts",
+   "kind": "change",
+   "x": 4200,
+   "y": 120,
+   "type": "made",
+   "about": "one item per script and language: the parts of the master laid to that voice"
+  },
+  {
+   "id": "cuts_log",
+   "name": "Cuts: log",
+   "kind": "log",
+   "x": 4200,
+   "y": 200,
+   "type": "made",
+   "about": "what was kept, shortened or replaced against the master"
+  },
+  {
+   "id": "rows_first",
+   "name": "Change: laid out by rule",
+   "kind": "change",
+   "x": 4600,
+   "y": 120,
+   "type": "made",
+   "about": "one item per table row: the cut in its shape with captions, legal line and end card from the kit"
+  },
+  {
+   "id": "faults",
+   "name": "Faults found by code",
+   "kind": "list",
+   "x": 4600,
+   "y": 220,
+   "type": "made",
+   "about": "per row: outside the safe area, text too long, too short on screen, wrong colour, missing legal line, wrong length, subject cut off"
+  },
+  {
+   "id": "rows",
+   "name": "Change: the versions",
+   "kind": "change",
+   "x": 5000,
+   "y": 120,
+   "type": "made",
+   "about": "one item per table row, faults repaired"
+  },
+  {
+   "id": "rows_log",
+   "name": "Versions: log",
+   "kind": "log",
+   "x": 5000,
+   "y": 220,
+   "type": "made",
+   "about": "per row: what differs from its cut and why"
+  },
+  {
+   "id": "brand_report",
+   "name": "Brand review",
+   "kind": "list",
+   "x": 5400,
+   "y": 220,
+   "type": "made",
+   "about": "per row: passed, or the fault, where it was born (master, cut, layout) and who must repair it"
+  },
+  {
+   "id": "row_sheet",
+   "name": "Versions to approve",
+   "kind": "list",
+   "x": 5800,
+   "y": 160,
+   "type": "made",
+   "about": "a small preview per row, what differs from its parent, who has signed what",
+   "gate": true,
+   "view": "table"
+  },
+  {
+   "id": "files",
+   "name": "Finished videos",
+   "kind": "video",
+   "x": 6200,
+   "y": 120,
+   "type": "made",
+   "about": "one file per approved row, never changed after it was posted"
+  },
+  {
+   "id": "delivery",
+   "name": "Delivery pack",
+   "kind": "list",
+   "x": 6600,
+   "y": 120,
+   "type": "made",
+   "about": "per row: file, short code, ad name, post text, link, date, place, labels to set"
+  },
+  {
+   "id": "results_ask",
+   "name": "Request for numbers",
+   "kind": "list",
+   "x": 6600,
+   "y": 240,
+   "type": "made",
+   "about": "per place: which report, which columns, from which day, on which date to fetch it"
+  },
+  {
+   "id": "posted",
+   "name": "What went live",
+   "kind": "list",
+   "x": 6800,
+   "y": 120,
+   "type": "variable",
+   "about": "per row: the day and place it really went live; the user ticks it",
+   "asked_by": "delivery"
+  },
+  {
+   "id": "results",
+   "name": "Numbers",
+   "kind": "list",
+   "x": 6800,
+   "y": 240,
+   "type": "variable",
+   "about": "the report files from the ad places, given on each of the asked dates",
+   "asked_by": "results_ask"
+  },
+  {
+   "id": "scoreboard",
+   "name": "Scoreboard",
+   "kind": "list",
+   "x": 7200,
+   "y": 180,
+   "type": "made",
+   "about": "numbers per row and added up per concept, hook, length, language, with how sure each difference is; names that matched no row",
+   "view": "table"
+  },
+  {
+   "id": "learnings",
+   "name": "What we learnt",
+   "kind": "text",
+   "x": 7600,
+   "y": 120,
+   "type": "made",
+   "about": "known, likely, not known; keep, stop, change; each with its numbers",
+   "gate": true
+  },
+  {
+   "id": "next_message",
+   "name": "Message for the next round",
+   "kind": "text",
+   "x": 7600,
+   "y": 240,
+   "type": "made",
+   "about": "the proposed next round, ready to be given to a new run"
+  }
+ ],
+ "agents": [
+  {
+   "id": "material_reader",
+   "name": "Material reader",
+   "kind": "crew",
+   "model": "sonnet",
+   "x": 200,
+   "y": 80,
+   "reads": [
+    "material"
+   ],
+   "steps": [
+    {
+     "works": [
+      "watch each file",
+      "write its usable shots",
+      "say what may not be used"
+     ],
+     "gives": [
+      "material_book"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "Read one file. For every shot: from, to, what is seen, the box around the main subject at the start and at the end (so it can be cropped to tall or square), free space for words, burnt-in text, faces, marks and music of others. A face without a release, or a file without a proof of right for PAID ADS, is marked 'not for ads'. Describe only what is seen; never guess a product fact from a picture.",
+   "crew": {
+    "rule": "one subagent per file; code joins their lines",
+    "size": "1 per file",
+    "jobs": []
+   },
+   "tools": [
+    "look"
+   ]
+  },
+  {
+   "id": "questioner",
+   "name": "Questioner",
+   "kind": "one",
+   "model": "opus",
+   "x": 600,
+   "y": 320,
+   "reads": [
+    "message",
+    "brand_kit",
+    "material_book",
+    "last_round"
+   ],
+   "steps": [
+    {
+     "works": [
+      "compare the message with what a brief needs",
+      "write the questions that change the campaign"
+     ],
+     "gives": [
+      "questions"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "List what is missing for a brief: one goal with a number and a date, the audience, the offer, the budget, the places, the proof of each claim, who must approve. Ask at most seven questions, each with a proposed answer the user can accept with one word. Never ask what the kit, the material or the last round already says. Nothing missing: give an empty list."
+  },
+  {
+   "id": "strategist",
+   "name": "Strategist",
+   "kind": "one",
+   "model": "opus",
+   "x": 1200,
+   "y": 260,
+   "reads": [
+    "message",
+    "answers",
+    "brand_kit",
+    "material_book",
+    "last_round"
+   ],
+   "steps": [
+    {
+     "works": [
+      "write the brief"
+     ],
+     "gives": [
+      "brief"
+     ],
+     "after": null
+    },
+    {
+     "works": [
+      "find the concepts and their hooks"
+     ],
+     "gives": [
+      "concepts"
+     ],
+     "after": "brief"
+    }
+   ],
+   "instructions": "See REPORT.md section 4.1. One brief is one goal, one audience, one message. The message is plain, not a slogan, and stands on proof. A concept is a different REASON to buy, not a new first line. Each concept can be shown with the material there is. From the second round on, say of each concept: kept, changed or new, and which finding it rests on.",
+   "fixed": [
+    {
+     "name": "Briefs that worked",
+     "files": []
+    }
+   ]
+  },
+  {
+   "id": "version_planner",
+   "name": "Version planner",
+   "kind": "one",
+   "model": "opus",
+   "x": 1600,
+   "y": 260,
+   "reads": [
+    "brief",
+    "concepts",
+    "brand_kit"
+   ],
+   "steps": [
+    {
+     "works": [
+      "choose lengths, shapes and languages per place",
+      "choose what is tested",
+      "write one row per file"
+     ],
+     "gives": [
+      "table"
+     ],
+     "after": null,
+     "check": [
+      "table_check"
+     ]
+    }
+   ],
+   "instructions": "Do not multiply everything by everything. A row exists because a place needs it or because it answers one question. Give the count of scripts, voices and files, and what they need in views before the test can answer. Hooks are tested in one length, one language, one place; shapes and languages are never tests. A tight budget gets fewer rows, not thinner tests. Fixed for a row: its short code. Dates come from the brief; keep at least one free slot per week for the second round.",
+   "fixed": [
+    {
+     "name": "Rules of the places",
+     "text": "lengths, shapes, sizes, safe areas and text limits per place, each with its source and the day it was read; checked again every three months"
+    }
+   ]
+  },
+  {
+   "id": "script_writer",
+   "name": "Script writer",
+   "kind": "one",
+   "model": "opus",
+   "x": 2000,
+   "y": 200,
+   "reads": [
+    "brief",
+    "concepts",
+    "table",
+    "brand_kit",
+    "material_book"
+   ],
+   "steps": [
+    {
+     "works": [
+      "write every script for its own length",
+      "number the claims",
+      "write the post texts"
+     ],
+     "gives": [
+      "scripts"
+     ],
+     "after": null,
+     "check": [
+      "script_seconds",
+      "forbidden_words"
+     ]
+    }
+   ],
+   "instructions": "See REPORT.md section 4.2. A length is a form, not a cut: 6 seconds holds one thing seen, 15 one reason, 30 a reason with its proof, 60 a small story. The first picture and first words carry the hook without sound. Leave room: a text that fills its seconds in English will not fit in German. Use only claims that have a number in the brief.",
+   "fixed": [
+    {
+     "name": "Approved scripts of the brand",
+     "files": []
+    }
+   ]
+  },
+  {
+   "id": "claim_checker",
+   "name": "Claim checker",
+   "kind": "one",
+   "model": "opus",
+   "x": 2400,
+   "y": 180,
+   "reads": [
+    "scripts",
+    "brief",
+    "answers",
+    "brand_kit"
+   ],
+   "steps": [
+    {
+     "works": [
+      "take every claim out of every script",
+      "compare it with its proof",
+      "lay the sheet for approval"
+     ],
+     "gives": [
+      "claim_report",
+      "script_sheet"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "For every sentence and every word on screen: is it a claim (number, comparison, result, price, 'best', 'free', a customer's words)? Which proof carries it, and does the proof say THIS? Which legal line of the kit belongs to it, in which market? Say 'supported', 'needs a line', 'not supported'. Not supported goes back to the writer. A customer's words need the real customer and his permission. You do not judge taste and you are not a lawyer: a doubt goes on top of the sheet for the person who signs for legal.",
+   "finds": "send_back",
+   "back": [
+    "script_writer"
+   ]
+  },
+  {
+   "id": "market_writers",
+   "name": "Market writers",
+   "kind": "crew",
+   "model": "opus",
+   "x": 2800,
+   "y": 240,
+   "reads": [
+    "scripts",
+    "script_sheet",
+    "table",
+    "brand_kit"
+   ],
+   "steps": [
+    {
+     "works": [
+      "write each script again for the market",
+      "count the seconds",
+      "translate it back in plain words"
+     ],
+     "gives": [
+      "market_scripts"
+     ],
+     "after": null,
+     "check": [
+      "script_seconds",
+      "forbidden_words"
+     ]
+    }
+   ],
+   "instructions": "You are one language and write all its scripts, so the brand sounds like one person. Do the same job in the same seconds, not the same words: a hook that lives on a pun is replaced by a hook that does its work. Never change a number, a price, a claim or a legal line; the legal line is the one of that market in the kit, word for word. No line for that market: leave the place marked and say so. Give the literal back translation and one line on what you changed and why. Mark how names and numbers are said, and the acting.",
+   "crew": {
+    "rule": "one subagent per language, all scripts; the source language is copied by code",
+    "size": "1 per language",
+    "jobs": []
+   }
+  },
+  {
+   "id": "voice_maker",
+   "name": "Voice maker",
+   "kind": "tool",
+   "x": 3200,
+   "y": 220,
+   "reads": [
+    "market_scripts",
+    "brand_kit"
+   ],
+   "steps": [
+    {
+     "works": [
+      "make each voice",
+      "time every word"
+     ],
+     "gives": [
+      "voices",
+      "voice_times"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "No model. The app's voice maker, once per script and language, with the brand's chosen voice for that language. Finished items are never made or paid again.",
+   "tool": "voice_maker"
+  },
+  {
+   "id": "master_editor",
+   "name": "Master editor",
+   "kind": "one",
+   "model": "opus",
+   "x": 3600,
+   "y": 160,
+   "reads": [
+    "concepts",
+    "scripts",
+    "script_sheet",
+    "material",
+    "material_book",
+    "voices",
+    "voice_times",
+    "brand_kit"
+   ],
+   "steps": [
+    {
+     "works": [
+      "cut one master per concept from named parts",
+      "choose the music"
+     ],
+     "gives": [
+      "masters",
+      "masters_log"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "Cut the longest script of each concept first, in the source language. Build it from parts that can stand alone: hook, body, proof, end card. Keep words, pictures and sound on separate layers; put nothing into the picture that a language or a shape must change. Show the product early and the brand more than once, not only at the end. Prefer shots whose subject can be cropped to tall and square. Only music cleared for paid ads on the places in the table.",
+   "fixed": [
+    {
+     "name": "Music cleared for ads",
+     "files": []
+    }
+   ],
+   "tools": [
+    "look"
+   ]
+  },
+  {
+   "id": "cut_editors",
+   "name": "Cut editors",
+   "kind": "crew",
+   "model": "sonnet",
+   "x": 4000,
+   "y": 160,
+   "reads": [
+    "masters",
+    "masters_log",
+    "scripts",
+    "voice_times",
+    "material_book"
+   ],
+   "steps": [
+    {
+     "works": [
+      "lay the parts to this script",
+      "fit them to each language's voice"
+     ],
+     "gives": [
+      "cuts",
+      "cuts_log"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You get one script and all its languages. Start from the master of its concept; take whole parts, never the first seconds of each. If the script asks for a shot the master does not have, take it from the material book. Six seconds: one shot or two, product and brand from the first second. A longer language gets a shorter picture list, not a faster voice. Write what differs from the master.",
+   "crew": {
+    "rule": "one subagent per script, all its languages",
+    "size": "1 per script",
+    "jobs": []
+   },
+   "tools": [
+    "look"
+   ]
+  },
+  {
+   "id": "layout_maker",
+   "name": "Layout maker",
+   "kind": "tool",
+   "x": 4400,
+   "y": 160,
+   "reads": [
+    "cuts",
+    "table",
+    "market_scripts",
+    "voice_times",
+    "material_book",
+    "brand_kit"
+   ],
+   "steps": [
+    {
+     "works": [
+      "lay each row out in its shape",
+      "put captions, legal line and end card",
+      "check every row"
+     ],
+     "gives": [
+      "rows_first",
+      "faults"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "No model. A row is its cut plus differences. Crop by the subject box, place words inside the safe area, take every colour, font, logo and line from the kit. Then run the row check.",
+   "tool": "layout_by_rule"
+  },
+  {
+   "id": "layout_fixers",
+   "name": "Layout fixers",
+   "kind": "crew",
+   "model": "sonnet",
+   "x": 4800,
+   "y": 160,
+   "reads": [
+    "rows_first",
+    "faults"
+   ],
+   "steps": [
+    {
+     "works": [
+      "repair only the rows with a fault"
+     ],
+     "gives": [
+      "rows",
+      "rows_log"
+     ],
+     "after": null,
+     "check": [
+      "row_check"
+     ]
+    }
+   ],
+   "instructions": "You get one row that failed and its faults. Repair the layout only: move, break the line, choose another crop or another shot of the same part. Never change a word, a claim or the length. If it cannot be repaired without changing words, say so: it goes back to the writer of that language. Rows without a fault pass unchanged, without a subagent.",
+   "crew": {
+    "rule": "one subagent per row that has a fault; the others are passed on by code",
+    "size": "1 per faulty row",
+    "jobs": []
+   },
+   "tools": [
+    "look"
+   ]
+  },
+  {
+   "id": "brand_reviewer",
+   "name": "Brand reviewer",
+   "kind": "one",
+   "model": "opus",
+   "x": 5200,
+   "y": 220,
+   "reads": [
+    "rows",
+    "rows_log",
+    "cuts_log",
+    "masters_log",
+    "faults",
+    "brief",
+    "brand_kit"
+   ],
+   "steps": [
+    {
+     "works": [
+      "judge each master once",
+      "judge each row by what differs",
+      "find where a fault was born"
+     ],
+     "gives": [
+      "brand_report"
+     ],
+     "after": null,
+     "before": [
+      "contact_sheets"
+     ]
+    }
+   ],
+   "instructions": "Judge as the brand, not as a designer. First each concept as a whole: does it say the one message, is the product seen early, would a stranger name the brand with the sound off? Then each row only by its difference: the first second, the crop, the last second, the words in that language. The same fault in five rows is ONE fault in their parent: name the parent. Send a fault to the agent where it was born. Two rounds at most; what is left goes on the approval sheet in plain words.",
+   "finds": "send_back",
+   "back": [
+    "master_editor",
+    "cut_editors",
+    "layout_fixers"
+   ],
+   "tools": [
+    "look"
+   ]
+  },
+  {
+   "id": "proof_maker",
+   "name": "Proof maker",
+   "kind": "tool",
+   "x": 5600,
+   "y": 180,
+   "reads": [
+    "rows",
+    "brand_report"
+   ],
+   "steps": [
+    {
+     "works": [
+      "make a small preview of every row",
+      "lay the sheet for signing"
+     ],
+     "gives": [
+      "row_sheet"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "No model. Small previews one after the other under the heavy lock; only rows that changed are made again.",
+   "tool": "proof_maker"
+  },
+  {
+   "id": "exporter",
+   "name": "Exporter",
+   "kind": "tool",
+   "x": 6000,
+   "y": 140,
+   "reads": [
+    "rows",
+    "row_sheet"
+   ],
+   "steps": [
+    {
+     "works": [
+      "export every approved row"
+     ],
+     "gives": [
+      "files"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "No model. One at a time, goes on after a stop, only approved rows, only rows that changed.",
+   "tool": "export_rows"
+  },
+  {
+   "id": "packer",
+   "name": "Packer",
+   "kind": "tool",
+   "x": 6400,
+   "y": 160,
+   "reads": [
+    "files",
+    "table",
+    "market_scripts",
+    "brief",
+    "script_sheet"
+   ],
+   "steps": [
+    {
+     "works": [
+      "name the files",
+      "write the delivery pack",
+      "write the request for numbers"
+     ],
+     "gives": [
+      "delivery",
+      "results_ask"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "No model. It posts nothing.",
+   "tool": "delivery_pack"
+  },
+  {
+   "id": "numbers_keeper",
+   "name": "Numbers keeper",
+   "kind": "tool",
+   "x": 7000,
+   "y": 180,
+   "reads": [
+    "posted",
+    "results",
+    "table"
+   ],
+   "steps": [
+    {
+     "works": [
+      "match every line of the reports to a row",
+      "add up",
+      "say how sure each difference is"
+     ],
+     "gives": [
+      "scoreboard"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "No model. Never guesses a match: a line without a code is listed as unmatched.",
+   "tool": "numbers_keeper"
+  },
+  {
+   "id": "analyst",
+   "name": "Results analyst",
+   "kind": "one",
+   "model": "opus",
+   "x": 7400,
+   "y": 180,
+   "reads": [
+    "scoreboard",
+    "brief",
+    "concepts",
+    "table",
+    "market_scripts"
+   ],
+   "steps": [
+    {
+     "works": [
+      "say what is known, likely and not known",
+      "say what to keep, stop and change"
+     ],
+     "gives": [
+      "learnings"
+     ],
+     "after": null
+    },
+    {
+     "works": [
+      "write the message for the next round"
+     ],
+     "gives": [
+      "next_message"
+     ],
+     "after": "learnings"
+    }
+   ],
+   "instructions": "See REPORT.md section 4.3. Read only differences the scoreboard calls sure. Never compare rows that ran in different places, weeks or audiences as if they were a test. Name the winner's reason as a guess, and propose the row that would test it. 'We do not know yet' is a good answer."
+  }
+ ],
+ "code": {
+  "look": {
+   "state": "exists",
+   "must": "any moment of a video as a picture; must take a row code and open that row"
+  },
+  "voice_maker": {
+   "state": "exists",
+   "must": "voice with every word timed; needs: many items in one run, a voice per language, stop at the daily limit and go on per item"
+  },
+  "table_check": {
+   "state": "new",
+   "must": "short codes unique; length and shape allowed for the place; counts of scripts, voices and files; views needed per test from the size of the difference looked for"
+  },
+  "script_seconds": {
+   "state": "new",
+   "must": "count the spoken seconds per language from the voice's known pace; refuse a script over its length"
+  },
+  "forbidden_words": {
+   "state": "new",
+   "must": "compare spoken words, words on screen and post texts with the kit: forbidden words, words that must be there, exact legal lines"
+  },
+  "layout_by_rule": {
+   "state": "new",
+   "must": "per row: parent cut plus differences; crop by subject box; place captions, legal line, logo and end card from the kit inside the safe area of the place; run row_check; write rows and faults"
+  },
+  "row_check": {
+   "state": "new",
+   "must": "per row: exact length, size, safe area, letter size, reading time of every text, colours and fonts in the kit, legal line present and long enough, subject inside the crop, sound level, end card"
+  },
+  "contact_sheets": {
+   "state": "new",
+   "must": "one picture per parent: its rows side by side at the first second, the middle and the last second"
+  },
+  "proof_maker": {
+   "state": "new",
+   "must": "small preview per row with its code, what differs from its parent, claims, signatures so far; can be saved as a folder to send by hand"
+  },
+  "export_rows": {
+   "state": "new",
+   "must": "queue of exports under the heavy lock; only approved and changed rows; a posted file is never written over"
+  },
+  "delivery_pack": {
+   "state": "new",
+   "must": "folder per place and date, ad names that begin with the short code, post texts, a table; the request for numbers with columns and dates; never posts"
+  },
+  "numbers_keeper": {
+   "state": "new",
+   "must": "read CSV reports of Meta, TikTok, Google, YouTube; match by short code; keep each delivery with its date; add up by concept, hook, length, language; range of chance for each rate; list unmatched lines and rows without enough views"
+  }
+ },
+ "proposed": {
+  "note": "not in the engine's model today; see REPORT.md section 6",
+  "run": "one run = one round of a campaign; the next round is a new run",
+  "items": {
+   "material_book": [
+    "file"
+   ],
+   "concepts": [
+    "concept"
+   ],
+   "table": [
+    "row"
+   ],
+   "scripts": [
+    "script"
+   ],
+   "claim_report": [
+    "script"
+   ],
+   "script_sheet": [
+    "script"
+   ],
+   "market_scripts": [
+    "script",
+    "language"
+   ],
+   "voices": [
+    "script",
+    "language"
+   ],
+   "voice_times": [
+    "script",
+    "language"
+   ],
+   "masters": [
+    "concept"
+   ],
+   "masters_log": [
+    "concept"
+   ],
+   "cuts": [
+    "script",
+    "language"
+   ],
+   "cuts_log": [
+    "script",
+    "language"
+   ],
+   "rows_first": [
+    "row"
+   ],
+   "faults": [
+    "row"
+   ],
+   "rows": [
+    "row"
+   ],
+   "rows_log": [
+    "row"
+   ],
+   "brand_report": [
+    "row"
+   ],
+   "row_sheet": [
+    "row"
+   ],
+   "files": [
+    "row"
+   ],
+   "delivery": [
+    "row"
+   ],
+   "posted": [
+    "row"
+   ],
+   "results": [
+    "place",
+    "date"
+   ],
+   "scoreboard": [
+    "row"
+   ]
+  },
+  "item_made_from": {
+   "script": [
+    "concept"
+   ],
+   "script+language": [
+    "script"
+   ],
+   "row": [
+    "script",
+    "language"
+   ]
+  },
+  "start_per_item": [
+   "market_writers",
+   "voice_maker",
+   "master_editor",
+   "cut_editors",
+   "layout_maker",
+   "layout_fixers",
+   "proof_maker",
+   "exporter"
+  ],
+  "scope": {
+   "brand_kit": "user"
+  },
+  "kit_version": "pinned when the run starts; a newer kit is offered, never taken silently",
+  "fill_from": {
+   "last_round": [
+    "previous run: learnings",
+    "previous run: next_message"
+   ]
+  },
+  "may_be_empty": [
+   "last_round",
+   "questions",
+   "answers"
+  ],
+  "source_language_skips_gate": [
+   "market_scripts"
+  ],
+  "signs": {
+   "brief": [
+    "marketer",
+    "client"
+   ],
+   "concepts": [
+    "marketer",
+    "client"
+   ],
+   "table": [
+    "marketer"
+   ],
+   "script_sheet": [
+    "marketer: words",
+    "legal: claims and lines"
+   ],
+   "market_scripts": [
+    "native reader of that language"
+   ],
+   "masters": [
+    "marketer",
+    "client"
+   ],
+   "row_sheet": [
+    "marketer: all",
+    "client: one per concept",
+    "legal: only rows whose words or lines changed after script_sheet"
+   ],
+   "learnings": [
+    "marketer"
+   ]
+  },
+  "due": {
+   "posted": "the row's date in the table",
+   "results": "the dates in results_ask"
+  },
+  "notes_to": {
+   "script_sheet": "script_writer",
+   "row_sheet": "by the scope of the note: masters, cuts or rows",
+   "delivery": "version_planner"
+  },
+  "note_scope": [
+   "this row",
+   "all rows made from the same parent",
+   "the master",
+   "the kit"
+  ],
+  "rounds": {
+   "claim_checker": 2,
+   "brand_reviewer": 2
+  },
+  "locked_when": {
+   "rows": "posted",
+   "files": "posted"
+  },
+  "crew_only_for": {
+   "layout_fixers": "items with a line in faults"
+  },
+  "example_count": {
+   "concepts": 2,
+   "scripts": 11,
+   "languages": 2,
+   "voices": 22,
+   "rows": 42
+  },
+  "to_fill_with_the_owner": [
+   "Briefs that worked",
+   "Approved scripts of the brand",
+   "Music cleared for ads",
+   "Rules of the places"
+  ]
+ }
+}

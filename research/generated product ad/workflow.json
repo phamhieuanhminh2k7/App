@@ -1,0 +1,1175 @@
+{
+ "name": "Generated product ad",
+ "format": 2,
+ "resources": [
+  {
+   "id": "brief",
+   "name": "Brief",
+   "kind": "text",
+   "x": 0,
+   "y": 120,
+   "type": "variable",
+   "about": "product, buyer, the one message, where it will run, wanted action, deadline"
+  },
+  {
+   "id": "photos",
+   "name": "Product photos",
+   "kind": "list",
+   "x": 0,
+   "y": 220,
+   "type": "variable",
+   "about": "3 to 8 sharp real photos: front with readable label, sides, in a hand for size"
+  },
+  {
+   "id": "brand",
+   "name": "Brand kit",
+   "kind": "list",
+   "x": 0,
+   "y": 320,
+   "type": "variable",
+   "about": "logo file, colours, typeface, words to use and to avoid; go without is allowed"
+  },
+  {
+   "id": "limits",
+   "name": "Limits",
+   "kind": "text",
+   "x": 0,
+   "y": 420,
+   "type": "variable",
+   "about": "most money for this ad in dollars, lengths, formats, countries, whether a person may appear"
+  },
+  {
+   "id": "sheet",
+   "name": "Product sheet",
+   "kind": "text",
+   "x": 420,
+   "y": 150,
+   "type": "made",
+   "about": "numbered facts with proof; what it cannot do; every word on the label; what no photo shows",
+   "gate": true
+  },
+  {
+   "id": "ask",
+   "name": "Request to the owner",
+   "kind": "list",
+   "x": 420,
+   "y": 270,
+   "type": "made",
+   "about": "missing photos, proofs, a real clip of the product at work; may be empty"
+  },
+  {
+   "id": "extra",
+   "name": "Extra material",
+   "kind": "list",
+   "x": 560,
+   "y": 340,
+   "type": "variable",
+   "about": "what the owner brings after the request; go without is allowed",
+   "asked_by": "ask"
+  },
+  {
+   "id": "product_cut",
+   "name": "Clean product pictures",
+   "kind": "list",
+   "x": 800,
+   "y": 320,
+   "type": "made",
+   "about": "cut-outs of the real photos, flat label, measured colours, size and outline of the product"
+  },
+  {
+   "id": "concepts",
+   "name": "Three concepts",
+   "kind": "text",
+   "x": 800,
+   "y": 120,
+   "type": "made",
+   "about": "three different ideas with first and last picture; the owner keeps one",
+   "gate": true
+  },
+  {
+   "id": "draft",
+   "name": "Script",
+   "kind": "text",
+   "x": 1000,
+   "y": 160,
+   "type": "made",
+   "about": "spoken and written words with seconds and fact numbers"
+  },
+  {
+   "id": "claims",
+   "name": "Checked script",
+   "kind": "list",
+   "x": 1400,
+   "y": 160,
+   "type": "made",
+   "about": "every line with its proof or its fault, and the labels the law or platform asks for",
+   "gate": true
+  },
+  {
+   "id": "voice_ins",
+   "name": "Voice instruction",
+   "kind": "text",
+   "x": 1800,
+   "y": 60,
+   "type": "made",
+   "about": "every line with acting and pace; empty when the ad has no voice"
+  },
+  {
+   "id": "model_script",
+   "name": "Model script",
+   "kind": "text",
+   "x": 1800,
+   "y": 120,
+   "type": "made",
+   "about": "the script as the agents read it"
+  },
+  {
+   "id": "voice",
+   "name": "Voice",
+   "kind": "sound",
+   "x": 2200,
+   "y": 40,
+   "type": "made",
+   "about": "the lines from the voice service"
+  },
+  {
+   "id": "voice_time",
+   "name": "Voice timeline",
+   "kind": "list",
+   "x": 2200,
+   "y": 100,
+   "type": "made",
+   "about": "every word with the second it is said; for an ad without voice, the seconds of the written words"
+  },
+  {
+   "id": "shots",
+   "name": "Shot list",
+   "kind": "list",
+   "x": 2600,
+   "y": 200,
+   "type": "made",
+   "about": "one row per shot: seconds, words, method A to E, first and last picture, movement, tries, spare plan"
+  },
+  {
+   "id": "spend",
+   "name": "Spending plan",
+   "kind": "list",
+   "x": 3000,
+   "y": 200,
+   "type": "made",
+   "about": "price of each shot, service, most tries, total and ceiling; the yes to spend",
+   "gate": true
+  },
+  {
+   "id": "look",
+   "name": "Look sheet",
+   "kind": "list",
+   "x": 3400,
+   "y": 140,
+   "type": "made",
+   "about": "the world, the light, the invented person, the product in them"
+  },
+  {
+   "id": "frames",
+   "name": "First and last pictures",
+   "kind": "list",
+   "x": 3800,
+   "y": 200,
+   "type": "made",
+   "about": "candidates per shot with what each cost"
+  },
+  {
+   "id": "board",
+   "name": "Storyboard",
+   "kind": "list",
+   "x": 4200,
+   "y": 200,
+   "type": "made",
+   "about": "the chosen pictures in order with the words under them and the money used",
+   "gate": true
+  },
+  {
+   "id": "takes",
+   "name": "Rough takes",
+   "kind": "list",
+   "x": 4600,
+   "y": 200,
+   "type": "made",
+   "about": "small cheap clips per shot"
+  },
+  {
+   "id": "picks",
+   "name": "Chosen takes",
+   "kind": "list",
+   "x": 5000,
+   "y": 200,
+   "type": "made",
+   "about": "take and seconds per shot, beside the real photo; shots that fell back to the spare plan",
+   "gate": true
+  },
+  {
+   "id": "clips",
+   "name": "Final clips",
+   "kind": "list",
+   "x": 5400,
+   "y": 200,
+   "type": "made",
+   "about": "full-size silent clips, saved on the PC"
+  },
+  {
+   "id": "cut",
+   "name": "Change: the cut",
+   "kind": "change",
+   "x": 5800,
+   "y": 150,
+   "type": "made",
+   "about": "the master in its first format"
+  },
+  {
+   "id": "cut_log",
+   "name": "Cut: log",
+   "kind": "log",
+   "x": 5800,
+   "y": 230,
+   "type": "made",
+   "about": "what lies where"
+  },
+  {
+   "id": "tx",
+   "name": "Text: change",
+   "kind": "change",
+   "x": 6200,
+   "y": 60,
+   "type": "made",
+   "about": "words on screen, captions, end card, AI label"
+  },
+  {
+   "id": "tx_log",
+   "name": "Text: log",
+   "kind": "log",
+   "x": 6200,
+   "y": 120,
+   "type": "made",
+   "about": "what was added, seconds"
+  },
+  {
+   "id": "so",
+   "name": "Sound: change",
+   "kind": "change",
+   "x": 6200,
+   "y": 260,
+   "type": "made",
+   "about": "music and sounds from the licensed library, voice level"
+  },
+  {
+   "id": "so_log",
+   "name": "Sound: log",
+   "kind": "log",
+   "x": 6200,
+   "y": 320,
+   "type": "made",
+   "about": "what was added, licence of each"
+  },
+  {
+   "id": "versions",
+   "name": "Versions",
+   "kind": "list",
+   "x": 6600,
+   "y": 150,
+   "type": "made",
+   "about": "the other formats and lengths, each a video of its own"
+  },
+  {
+   "id": "vs_log",
+   "name": "Versions: log",
+   "kind": "log",
+   "x": 6600,
+   "y": 230,
+   "type": "made",
+   "about": "what was moved or cut in each"
+  },
+  {
+   "id": "review",
+   "name": "Workflow review",
+   "kind": "list",
+   "x": 7000,
+   "y": 200,
+   "type": "made",
+   "about": "what overlaps or is outside the safe area, per version"
+  },
+  {
+   "id": "final",
+   "name": "Final ad",
+   "kind": "video",
+   "x": 7400,
+   "y": 200,
+   "type": "made",
+   "about": "the master and its versions, with what the reviewer found",
+   "gate": true
+  },
+  {
+   "id": "package",
+   "name": "Delivery",
+   "kind": "list",
+   "x": 7800,
+   "y": 200,
+   "type": "made",
+   "about": "files by platform, AI labels to switch on, rights sheet, what was paid"
+  }
+ ],
+ "agents": [
+  {
+   "id": "brief_reader",
+   "name": "Brief reader",
+   "kind": "one",
+   "x": 210,
+   "y": 220,
+   "reads": [
+    "brief",
+    "photos",
+    "brand",
+    "limits"
+   ],
+   "steps": [
+    {
+     "works": [
+      "read the brief and look at every photo",
+      "write the numbered facts, each with its proof",
+      "copy every word printed on the product",
+      "list what the product cannot do and what no photo shows"
+     ],
+     "gives": [
+      "sheet"
+     ],
+     "after": null
+    },
+    {
+     "works": [
+      "ask for what is missing"
+     ],
+     "gives": [
+      "ask"
+     ],
+     "after": "sheet"
+    }
+   ],
+   "instructions": "Write the only book of facts this ad may use. A fact needs a proof: a line of the brief, something seen in a photo, a test or paper of the owner. Mark each 'proven', 'the owner says so' or 'not known'. Copy the label letter by letter; what you cannot read is 'not readable', never guessed. Write the size, what is in the box, how it opens, what it does and how fast, and then what it does NOT do. Refuse medical, money and environmental promises without a paper. After approval ask only for what changes the ad: a sharper label, the back, a hand for size, a clip of the product at work.",
+   "tools": [
+    "look"
+   ],
+   "model": "opus"
+  },
+  {
+   "id": "photo_preparer",
+   "name": "Photo preparer",
+   "kind": "tool",
+   "x": 680,
+   "y": 330,
+   "reads": [
+    "photos",
+    "extra"
+   ],
+   "steps": [
+    {
+     "works": [
+      "cut the product out of its background",
+      "straighten and crop the label",
+      "measure colour, outline and proportions",
+      "warn of blur and glare"
+     ],
+     "gives": [
+      "product_cut"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "No model. The original photo is kept and never altered.",
+   "tool": "photo_prep"
+  },
+  {
+   "id": "concept_writer",
+   "name": "Concept writer",
+   "kind": "one",
+   "x": 620,
+   "y": 140,
+   "reads": [
+    "sheet",
+    "limits"
+   ],
+   "steps": [
+    {
+     "works": [
+      "three concepts of different kinds"
+     ],
+     "gives": [
+      "concepts"
+     ],
+     "after": null
+    },
+    {
+     "works": [
+      "write the script of the kept concept"
+     ],
+     "gives": [
+      "draft"
+     ],
+     "after": "concepts"
+    }
+   ],
+   "instructions": "You find the one idea of a 6 to 30 second ad, then write it. The product sheet is your only book of facts.\n- **One sentence first:** \"For [buyer] who [moment of need], this [product] [one thing it does], and you can see it when [picture].\" If the picture is missing, it is not an ad idea yet. \"Premium quality for your lifestyle\" has no picture. \"The cup you can knock over on your laptop\" has one, if the sheet says the lid seals.\n- **Give three concepts that differ in KIND, not in words.** Choose from: the problem and its end; the product in an impossible place that nobody takes for real (a giant shoe as a boat); one detail very close; the making of it; a small story of one person; a comparison with the old way (never a named rival). For each: the sentence, the first picture, the last picture, the words on the end card, what must be generated, what real photos carry, and its greatest risk.\n- **Prefer ideas that forgive.** Generated footage is good at light, weather, places, scale, materials and one simple act. It is bad at small print, hands doing fine work, liquids poured exactly, a product being opened, two people touching it. An idea that hangs on one of these is marked \"needs a real clip\".\n- **Show what it is, exaggerate only what nobody believes.** A flying sofa is a joke. A cleaning spray that clears a stain in one wipe is a promise: only with proof in the sheet.\n- **The first second is already the ad.** Start inside the action. Product or its problem on screen at once, brand by second 3, one call to act at the end. It must work with the sound off.\n- **Count the words.** Two and a half spoken words a second at most: 6 s = 12 words, 15 s = 32, 30 s = 65. On-screen text: at most 6 words at a time, on screen long enough to read twice. Never say what the picture already shows.\n- **No false mouths.** No customer who does not exist, no \"I have used it for a month\", no star ratings, no expert in a white coat, no real or famous person, nobody who resembles one. An invented presenter speaks for the brand, not as a buyer.\n- Beside every line write the number of the fact it stands on. A line without a number may be a joke or a feeling, never a claim.\nExample, 15 s, an enamel mug: \"It fell off a truck. (F3: enamel on steel; F7: drop test film of the maker) / It fell off a roof. / Now it's just prettier.\" End card: real photo, name, price, \"Chip it yourself.\" Works silent, one idea, two facts.",
+   "fixed": [
+    {
+     "name": "Ads the owner likes, and why",
+     "files": []
+    }
+   ],
+   "model": "opus"
+  },
+  {
+   "id": "claims_checker",
+   "name": "Claims checker",
+   "kind": "one",
+   "x": 1200,
+   "y": 160,
+   "reads": [
+    "draft",
+    "sheet",
+    "limits"
+   ],
+   "steps": [
+    {
+     "works": [
+      "put every word and every promised picture beside the sheet",
+      "say which labels are needed where it will run"
+     ],
+     "gives": [
+      "claims"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You are the regulator reading this ad, not its friend. For each spoken line, written line and described picture ask what a buyer would believe after one look. Compare that belief with the sheet: proven, said by the owner only, not proven, false. A picture is a claim: size, speed, number, result, how real it looks. A small disclaimer does not repair a false picture. No invented customer, rating, expert, or known person. List the labels to use: an invented human performer, a realistic generated scene, the rules of the platform and the countries in Limits; write 'ask a lawyer' where you are not sure. Send false and unproven lines back with the fact that is missing. At most two rounds.",
+   "finds": "send_back",
+   "back": [
+    "concept_writer"
+   ],
+   "model": "opus"
+  },
+  {
+   "id": "voice_writer",
+   "name": "Voice writer",
+   "kind": "one",
+   "x": 1600,
+   "y": 90,
+   "reads": [
+    "draft",
+    "claims"
+   ],
+   "steps": [
+    {
+     "works": [
+      "voice instruction",
+      "model script"
+     ],
+     "gives": [
+      "voice_ins",
+      "model_script"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "Keep every word. Per line: feeling, pace, pause, how the brand name is said. Speak like a person at a table, not like an announcer. No voice in the concept: an empty voice instruction and only the model script, with a second for every written line.",
+   "fixed": [
+    {
+     "name": "The brand's voice (a stock voice of the service)",
+     "files": []
+    }
+   ],
+   "model": "sonnet"
+  },
+  {
+   "id": "voice_maker",
+   "name": "Voice maker",
+   "kind": "tool",
+   "x": 2000,
+   "y": 70,
+   "reads": [
+    "voice_ins",
+    "model_script"
+   ],
+   "steps": [
+    {
+     "works": [
+      "make the voice",
+      "time every word"
+     ],
+     "gives": [
+      "voice",
+      "voice_time"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "The app's voice maker. With an empty instruction it makes nothing and gives the seconds of the written words.",
+   "tool": "voice_maker"
+  },
+  {
+   "id": "shot_planner",
+   "name": "Shot planner",
+   "kind": "one",
+   "x": 2400,
+   "y": 200,
+   "reads": [
+    "sheet",
+    "product_cut",
+    "draft",
+    "claims",
+    "voice_time",
+    "limits"
+   ],
+   "steps": [
+    {
+     "works": [
+      "cut the script into shots",
+      "choose the method of each shot",
+      "describe first and last picture and the movement",
+      "write a spare plan for each"
+     ],
+     "gives": [
+      "shots"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You turn the script into shots that can really be made, for the least money, with the product true in each.\n- **Give each shot one method, and take the first that works:**\n  A. *Real photo, moved in the app.* Free, exact. Every shot where the label must be read, and always the end card.\n  B. *Generated world, real product laid on it.* The clip holds no product; the cut-out photo is added in the edit. For a still product on a table, stone, water. Ask for an empty, lit place for it and note where the light comes from.\n  C. *Generated shot with the product, from an approved first and last picture.* When light, hands or movement must touch the product. The dear and risky one.\n  D. *Generated shot without the product.* Weather, a face, a street, the problem.\n  E. *A real clip from the owner.* Whatever proves what the product does. A demonstration is never generated.\n  In a 15 second ad of six shots, aim for two A, one B, two C, one D.\n- **One shot, one movement.** Either the camera moves, or the thing moves, or the light moves. \"Slow push in, steam rises\" is the limit.\n- **For C:** product turned 15 degrees at most between first and last picture; lid stays shut (write it: \"the lid stays closed the whole time\"); no side that no photo shows; whole product inside the frame with air around it; label at least a quarter of the frame height if it must be read, or so small nobody tries.\n- **Hands:** one hand, a simple hold, fingers visible at the start. No unscrewing, no typing, no tying.\n- **Order five seconds, use two.** Write which two you want. Movement starts at once, so the good part is early.\n- **Frame for all formats:** what matters stays in the middle square of the tall picture; captions and buttons of the platform sit above and below.\n- **Neighbours must match:** same light direction, same colour of light, same surface, same size of product beside a hand. Change size or angle clearly at each cut; two nearly equal pictures look like a fault.\n- **Write for each shot:** number, seconds in the ad, words it lies under, method, first picture, last picture, movement, what must never change, how often to try (C 4, B and D 2), and what we use if it fails. The spare plan is always an A shot. Then no shot can hold up the ad.\nBad: \"Dynamic shot of the bottle spinning through splashing water, logo visible.\" Four risks, three movements. Good: \"C. Bottle stands on wet black stone, front to us, cap closed. First: wide, dark. Last: 20 % closer, light has crossed the label from left to right. Only the light and the camera move.\"",
+   "always": [
+    "model_script"
+   ],
+   "fixed": [
+    {
+     "name": "What each service can do",
+     "text": "kept by the owner: service, model, length, sizes, first and last frame, own sound, price, what it refuses, date checked"
+    }
+   ],
+   "tools": [
+    "look"
+   ],
+   "model": "opus"
+  },
+  {
+   "id": "price_keeper",
+   "name": "Price keeper",
+   "kind": "tool",
+   "x": 2800,
+   "y": 200,
+   "reads": [
+    "shots",
+    "limits"
+   ],
+   "steps": [
+    {
+     "works": [
+      "ask the service what each order would cost",
+      "add pictures, rough takes, final clips and spare tries",
+      "compare with the ceiling"
+     ],
+     "gives": [
+      "spend"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "No model and no buying. Over the ceiling: turn the dearest shot to its spare plan, one by one, and say so.",
+   "tool": "price_plan"
+  },
+  {
+   "id": "look_maker",
+   "name": "Look maker",
+   "kind": "one",
+   "x": 3200,
+   "y": 160,
+   "reads": [
+    "spend",
+    "shots",
+    "product_cut",
+    "sheet"
+   ],
+   "steps": [
+    {
+     "works": [
+      "one picture of the world and its light",
+      "one sheet of the invented person, if any",
+      "the product in that world"
+     ],
+     "gives": [
+      "look"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "Settle the world once, so all shots share it. One change per order. Always send the real cut-out, never describe the product in words alone. Write in each order what must not change: words on the label, logo, colour, shape, cap. A person is invented, an adult, and must not resemble anybody known; never from a photo of a real person. At most 8 pictures.",
+   "tools": [
+    "buy_picture",
+    "look"
+   ],
+   "model": "opus"
+  },
+  {
+   "id": "frame_makers",
+   "name": "Picture makers",
+   "kind": "crew",
+   "x": 3600,
+   "y": 200,
+   "reads": [
+    "look",
+    "shots",
+    "product_cut"
+   ],
+   "steps": [
+    {
+     "works": [
+      "write the order for the first and the last picture",
+      "make and look, at most 3 tries each",
+      "keep the best two"
+     ],
+     "gives": [
+      "frames"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You make the first and the last picture of ONE shot (only the first for methods B and D; nothing for A and E). Start the last picture from the first, so only what moves has changed. Compare with the real photo before you give it. Put the wanted format in the picture: the clip copies its shape. Say what is still wrong.",
+   "crew": {
+    "rule": "one subagent per shot with method B, C or D",
+    "size": "1 per shot",
+    "jobs": []
+   },
+   "tools": [
+    "buy_picture",
+    "look"
+   ],
+   "model": "sonnet"
+  },
+  {
+   "id": "product_judge",
+   "name": "Picture judge",
+   "kind": "one",
+   "x": 4000,
+   "y": 200,
+   "reads": [
+    "frames",
+    "product_cut",
+    "sheet",
+    "shots"
+   ],
+   "steps": [
+    {
+     "works": [
+      "compare every picture with the real photo",
+      "check that neighbours match",
+      "choose first and last for each shot",
+      "lay the storyboard"
+     ],
+     "gives": [
+      "board"
+     ],
+     "after": null,
+     "before": [
+      "product_match"
+     ]
+    }
+   ],
+   "instructions": "Judge pictures by the list of the Take judge, points 1 to 5, against the real photos. Then look at the row as a whole: one light, one world, clear changes of size, product at once, brand by second 3, a story without sound. A wrong picture costs cents now and dollars later: be hard. Send back at most twice per shot, then use its spare plan.",
+   "finds": "send_back",
+   "back": [
+    "frame_makers"
+   ],
+   "tools": [
+    "look"
+   ],
+   "model": "opus"
+  },
+  {
+   "id": "clip_makers",
+   "name": "Clip makers",
+   "kind": "crew",
+   "x": 4400,
+   "y": 200,
+   "reads": [
+    "board",
+    "shots"
+   ],
+   "steps": [
+    {
+     "works": [
+      "write the movement in a few words",
+      "order rough takes, silent",
+      "read the refusal if there is one"
+     ],
+     "gives": [
+      "takes"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You order the takes of ONE shot. The pictures already say what is seen: write only what moves, how fast, and what stays still. Always: 'no text, no subtitles, no music; the product, its label and its lid do not change'. Order two takes, see them judged, then the rest. After a judge's fault change one thing. A refusal is read and told, never worked around.",
+   "crew": {
+    "rule": "one subagent per shot with method B, C or D",
+    "size": "1 per shot",
+    "jobs": []
+   },
+   "tool": "clip_orders",
+   "tools": [
+    "buy_clip"
+   ],
+   "model": "sonnet"
+  },
+  {
+   "id": "take_judge",
+   "name": "Take judge",
+   "kind": "one",
+   "x": 4800,
+   "y": 200,
+   "reads": [
+    "takes",
+    "board",
+    "product_cut",
+    "sheet"
+   ],
+   "steps": [
+    {
+     "works": [
+      "look at 12 frames of each take",
+      "name the fault and the second",
+      "choose the seconds to use, a new try, or the spare plan"
+     ],
+     "gives": [
+      "picks"
+     ],
+     "after": null,
+     "before": [
+      "take_sheets",
+      "product_match"
+     ]
+    }
+   ],
+   "instructions": "You choose takes. Assume each one is wrong and look for the fault. Compare with the REAL photos, never with the picture before it: each copy drifts a little and looks fine beside the last.\n- **Look at 12 frames of each take, not at the ends.** Faults hide in the middle: a lid that opens and closes, a sixth finger for half a second, a handle that changes side. Then look at the frames around the fastest movement one by one.\n- **Go down this list and stop at the first \"no\":**\n  1. Same product? Outline, proportions, cap, seams, number of parts, colour, material.\n  2. Label: same words, same letters, same logo, same place, in every frame where it is large enough to read. One wrong letter is a no. Too small to read is a yes only if nobody would try.\n  3. Does it do only what the product sheet says it does? Size beside the hand, number of pieces, foam, shine, speed, result. A prettier product than the real one is also a no.\n  4. Bodies: fingers, teeth, eyes, joints; does the hand carry weight; does cloth pass through things?\n  5. World: shadows on the right side, things that appear or vanish, letters invented in the background, a brand that is not ours, a face like a known person.\n  6. Is the wanted movement there, and does it start and stop where the edit needs it?\n- **Give seconds, not a mark.** \"Take 3: use 0.4 to 2.6; at 2.9 the cap grows.\" Two clean seconds are enough; a beautiful take with no clean two seconds is a no.\n- **Say why in the words of an order.** Not \"looks off\": \"the turn is too large; last picture at 10 degrees\" or \"words on the label melt when the camera nears; keep the distance\". Change ONE thing per new try. The same fault twice means the plan is wrong, not the luck: ask for the simpler method, not a third try.\n- **After four tries, or when the shot's money is used, choose the spare plan.** Never ask for more money by yourself.\n- **You see pictures, not movement.** Flicker, rubbery motion and wrong speed can pass you. Say \"movement not judged\" beside each choice: the owner watches those two seconds before the dear version is made.\n- An open doubt goes to the owner with the frame beside the real photo. Never round a doubt up to a yes.",
+   "finds": "send_back",
+   "back": [
+    "clip_makers"
+   ],
+   "tools": [
+    "look"
+   ],
+   "model": "opus"
+  },
+  {
+   "id": "clip_finisher",
+   "name": "Clip finisher",
+   "kind": "tool",
+   "x": 5200,
+   "y": 200,
+   "reads": [
+    "picks"
+   ],
+   "steps": [
+    {
+     "works": [
+      "make the full-size version of the chosen takes",
+      "save the files, take the sound track out",
+      "compare with the approved rough take and the real label"
+     ],
+     "gives": [
+      "clips"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "No model. A full-size clip that drifted from its rough take is marked and the shot uses its spare plan.",
+   "tool": "clip_finish"
+  },
+  {
+   "id": "editor",
+   "name": "Editor",
+   "kind": "one",
+   "x": 5600,
+   "y": 200,
+   "reads": [
+    "clips",
+    "product_cut",
+    "shots",
+    "voice_time"
+   ],
+   "steps": [
+    {
+     "works": [
+      "lay the shots on the words",
+      "move the real photos",
+      "lay the real product on generated worlds",
+      "build the end card from the real photo and the logo file"
+     ],
+     "gives": [
+      "cut",
+      "cut_log"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "Lay the approved seconds, no more. Cut on movement; most shots 1.2 to 2.5 seconds, the end card at least 2. Real product on a generated world: same light side, a soft contact shadow, same grain, small moves only. The end card always uses the real photo and the real logo. If a clip looks weaker than the still, use the still.",
+   "always": [
+    "model_script",
+    "sheet"
+   ],
+   "fixed": [
+    {
+     "name": "Brand kit of this client",
+     "files": []
+    }
+   ],
+   "tools": [
+    "edit",
+    "look"
+   ],
+   "model": "opus"
+  },
+  {
+   "id": "text_maker",
+   "name": "Text",
+   "kind": "one",
+   "x": 6000,
+   "y": 90,
+   "reads": [
+    "cut",
+    "claims"
+   ],
+   "steps": [
+    {
+     "works": [
+      "words on screen and captions",
+      "end card words",
+      "AI label where the claims list asks for it"
+     ],
+     "gives": [
+      "tx",
+      "tx_log"
+     ],
+     "after": null,
+     "before": [
+      "captions"
+     ]
+    }
+   ],
+   "instructions": "Only words from the checked script. At most 6 at a time, readable twice, inside the safe area of the platform, never on the product or a face. The AI label is plain and stays long enough to read.",
+   "always": [
+    "model_script",
+    "voice_time"
+   ],
+   "tools": [
+    "edit",
+    "look"
+   ],
+   "model": "sonnet"
+  },
+  {
+   "id": "sound_layer",
+   "name": "Sound",
+   "kind": "one",
+   "x": 6000,
+   "y": 290,
+   "reads": [
+    "cut",
+    "voice"
+   ],
+   "steps": [
+    {
+     "works": [
+      "choose music and sounds from the licensed library",
+      "set levels under the voice"
+     ],
+     "gives": [
+      "so",
+      "so_log"
+     ],
+     "after": null,
+     "before": [
+      "music_by_rule"
+     ]
+    }
+   ],
+   "instructions": "Only the library, and only tracks whose licence names paid ads on every platform in Limits. Nothing in it fits: leave it silent and say so. Never ask any service to make a sound. Write the licence of each piece in the log. You cannot hear: write 'measured, not heard'.",
+   "always": [
+    "model_script",
+    "voice_time"
+   ],
+   "fixed": [
+    {
+     "name": "Music and sounds licensed for paid ads",
+     "files": []
+    }
+   ],
+   "tools": [
+    "edit"
+   ],
+   "model": "sonnet"
+  },
+  {
+   "id": "version_makers",
+   "name": "Version makers",
+   "kind": "crew",
+   "x": 6400,
+   "y": 190,
+   "reads": [
+    "cut",
+    "tx",
+    "so",
+    "limits"
+   ],
+   "steps": [
+    {
+     "works": [
+      "lay the ad out again for one format or length",
+      "shorten by taking shots out, not by speeding up"
+     ],
+     "gives": [
+      "versions",
+      "vs_log"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You make ONE version from the master. Square: the middle square, text placed again. Wide: the tall shot beside the real product on the brand's colour, or a wide picture if the storyboard has one; no stretching, no blur behind. Six seconds: first shot, product, end card. The claim must stay as true when shortened: a condition may not be cut away from its promise.",
+   "crew": {
+    "rule": "one subagent per format and length named in Limits, besides the master",
+    "size": "1 per version",
+    "jobs": []
+   },
+   "tools": [
+    "edit",
+    "look"
+   ],
+   "model": "sonnet"
+  },
+  {
+   "id": "workflow_reviewer",
+   "name": "Workflow reviewer",
+   "kind": "one",
+   "x": 6800,
+   "y": 200,
+   "reads": [
+    "cut_log",
+    "tx_log",
+    "so_log",
+    "vs_log"
+   ],
+   "steps": [
+    {
+     "works": [
+      "read every log",
+      "find what overlaps or leaves the safe area, in each version"
+     ],
+     "gives": [
+      "review"
+     ],
+     "after": null,
+     "before": [
+      "fit_check"
+     ]
+    }
+   ],
+   "instructions": "Look at each version at the moments the logs and the fit check name. Send each fault to the agent that made it, with the second. At most two rounds.",
+   "finds": "send_back",
+   "back": [
+    "editor",
+    "text_maker",
+    "sound_layer",
+    "version_makers"
+   ],
+   "tools": [
+    "look"
+   ],
+   "model": "opus"
+  },
+  {
+   "id": "final_reviewer",
+   "name": "Final reviewer",
+   "kind": "one",
+   "x": 7200,
+   "y": 200,
+   "reads": [
+    "review",
+    "versions",
+    "claims"
+   ],
+   "steps": [
+    {
+     "works": [
+      "see the whole ad as a stranger, without sound",
+      "see it once as the regulator",
+      "tell the owner what is weak"
+     ],
+     "gives": [
+      "final"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "First: what is sold, by whom, what should I do? If a stranger cannot answer from pictures alone, say so. Then: would a buyer who gets the parcel feel cheated by any picture? Then the labels. Few points, worst first, each with version and second. Say what you cannot judge: sound and smoothness of movement.",
+   "finds": "tell_me",
+   "always": [
+    "sheet"
+   ],
+   "tools": [
+    "look"
+   ],
+   "model": "opus"
+  },
+  {
+   "id": "delivery",
+   "name": "Delivery",
+   "kind": "tool",
+   "x": 7600,
+   "y": 200,
+   "reads": [
+    "final",
+    "claims"
+   ],
+   "steps": [
+    {
+     "works": [
+      "export each version in its size",
+      "write the rights sheet and the labels to switch on",
+      "add up what was paid"
+     ],
+     "gives": [
+      "package"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "No model. Nothing is posted.",
+   "tool": "deliver_ad"
+  }
+ ],
+ "code": {
+  "photo_prep": {
+   "state": "new",
+   "must": "cut the background away with a small local picture model, straighten and crop the label, measure colours, outline, proportions, blur; keep the originals; one picture at a time"
+  },
+  "price_plan": {
+   "state": "new",
+   "must": "read each order's price from the service's estimate call, or the dated price table; multiply by most tries; total against the ceiling; never submits"
+  },
+  "wallet": {
+   "state": "new",
+   "must": "the only code that may submit a paid order. Holds the approved ceiling, reserves the price before sending, refuses over the shot's or the ad's limit, one fixed order number per try so a repeat after a crash is never paid twice, books what was really charged or returned"
+  },
+  "buy_picture": {
+   "state": "new",
+   "must": "through the wallet: send text and reference pictures, wait, save the file and its cost; give the plain reason of a refusal"
+  },
+  "buy_clip": {
+   "state": "new",
+   "must": "through the wallet: send first and last picture and movement, sound off where possible, wait or go on after a restart from the saved order number, save the file before the service deletes it"
+  },
+  "clip_orders": {
+   "state": "new",
+   "must": "run one clip maker per shot, two takes first, collect takes; at most as many at once as the service allows"
+  },
+  "product_match": {
+   "state": "new",
+   "must": "compare a picture with the real photo: letters read on the label against the sheet, colour difference, outline difference; numbers and the two crops side by side, no verdict"
+  },
+  "take_sheets": {
+   "state": "new",
+   "must": "12 frames per take on one sheet, closer around the fastest movement, with a crop of the product beside the real one"
+  },
+  "clip_finish": {
+   "state": "new",
+   "must": "order the full version of the chosen rough take where the service offers it, else keep the take; remove the sound track; compare with the rough take; spare plan when it drifted"
+  },
+  "deliver_ad": {
+   "state": "new",
+   "must": "export each version one at a time under the heavy lock; check size and length; write the rights sheet from the logs, the labels and the wallet's total"
+  },
+  "voice_maker": {
+   "state": "exists",
+   "must": "the app's voice maker; must accept an empty instruction and another voice than the narrator's"
+  },
+  "captions": {
+   "state": "exists",
+   "must": "captions from the word times; must know the safe area of a format"
+  },
+  "music_by_rule": {
+   "state": "exists",
+   "must": "music by rule; must refuse a track without a licence for paid ads"
+  },
+  "fit_check": {
+   "state": "exists",
+   "must": "what overlaps; must run per version"
+  },
+  "look": {
+   "state": "exists",
+   "must": "any moment as a picture; must also open a picture or a clip that is not in the video yet"
+  },
+  "edit": {
+   "state": "exists",
+   "must": "change the video; must address one version"
+  }
+ },
+ "proposed": {
+  "note": "not in the engine's model today; see REPORT.md section 6",
+  "money": {
+   "spend_gate": "spend",
+   "ceiling_from": "limits",
+   "behind_wallet": [
+    "look_maker",
+    "frame_makers",
+    "clip_makers",
+    "clip_finisher"
+   ],
+   "new_yes_when": "an approved ceiling would be passed, also in a note or an adjust"
+  },
+  "rounds": {
+   "claims_checker": 2,
+   "product_judge": 2,
+   "take_judge": 2,
+   "workflow_reviewer": 2
+  },
+  "items": {
+   "shots": "shot",
+   "frames": "shot",
+   "board": "shot",
+   "takes": "shot",
+   "picks": "shot",
+   "clips": "shot",
+   "versions": "format"
+  },
+  "pick_one": [
+   "concepts"
+  ],
+  "may_be_empty": [
+   "ask",
+   "extra",
+   "brand",
+   "voice_ins",
+   "voice",
+   "frames",
+   "takes",
+   "clips",
+   "versions"
+  ],
+  "notes_to": {
+   "claims": "concept_writer",
+   "spend": "shot_planner",
+   "board": "frame_makers",
+   "picks": "clip_makers",
+   "final": "the agent whose work the note is about"
+  },
+  "to_fill_with_the_owner": [
+   "Ads the owner likes, and why",
+   "The brand's voice (a stock voice of the service)",
+   "What each service can do",
+   "Music and sounds licensed for paid ads"
+  ]
+ }
+}
