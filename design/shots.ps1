@@ -1,6 +1,6 @@
 # Pictures of the design mock at one moment each (headless Chrome, nothing else): design\shots\<name>.png
 # usage: powershell -File design\shots.ps1 [names...]
-param([string[]]$names = @("start", "script", "note", "middle", "broke", "done", "adjust", "chat"))
+param([string[]]$names = @("start", "script", "note", "broke", "plan", "back", "done", "adjust", "chat"))
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $out = Join-Path $here "shots"; New-Item -ItemType Directory -Force $out | Out-Null
 $chrome = "C:\Program Files\Google\Chrome\Application\chrome.exe"

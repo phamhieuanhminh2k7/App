@@ -2,26 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Workflow page (design mock)</title>
+<title>A video: the workflow page (design mock)</title>
 <style>
 :root { --bg: #0e0e10; --panel: #1a1b1e; --panel2: #232428; --line: #2c2d33; --line2: #43444d; --text: #e9e9ec; --dim: #9c9da6; --faint: #6c6d76; --acc: #e0825f; --ok: #4cc38a; --warn: #e5b454; --bad: #e5645f; --blue: #6aa7f0; }
 * { box-sizing: border-box; } [hidden] { display: none !important; }
 html, body { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--text); font: 13px/1.35 "Segoe UI", system-ui, sans-serif; overflow: hidden; user-select: none; }
+a { color: inherit; text-decoration: none; }
 button { font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
 button:hover { border-color: var(--line2); } button.on { border-color: var(--acc); color: var(--acc); } button.prim { background: var(--acc); border-color: var(--acc); color: #1a0f0a; font-weight: 600; }
 button:disabled { opacity: .45; cursor: default; }
-#app { display: grid; height: 100vh; padding: 6px; gap: 6px; grid-template-columns: 34fr 34fr 32fr; grid-template-rows: 54fr 46fr; grid-template-areas: "left mid right" "flow flow flow"; }
-#app.chatfull { grid-template-areas: "left mid right" "flow flow right"; }
+#app { display: grid; height: 100vh; padding: 6px; gap: 6px; grid-template-columns: 34fr 34fr 32fr; grid-template-rows: 26px 44fr 74px 48fr; grid-template-areas: "top top top" "left mid right" "time time time" "flow flow flow"; }
+#app.chatfull { grid-template-areas: "top top top" "left mid right" "time time right" "flow flow right"; }
+#top { grid-area: top; display: flex; align-items: center; gap: 8px; padding: 0 6px; color: var(--dim); } #top a:hover { color: var(--text); } #top b { color: var(--text); font-weight: 600; }
 .box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
-#left { grid-area: left; } #mid { grid-area: mid; } #right { grid-area: right; } #flow { grid-area: flow; position: relative; }
+#left { grid-area: left; } #mid { grid-area: mid; } #right { grid-area: right; } #time { grid-area: time; } #flow { grid-area: flow; position: relative; }
 .head { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px; border-bottom: 1px solid var(--line); flex: none; }
 .head b { font-weight: 600; } .sp { flex: 1; } .dim { color: var(--dim); } .faint { color: var(--faint); }
 .body { flex: 1; min-height: 0; overflow: auto; padding: 10px; }
 .tabs { display: flex; gap: 4px; } .tabs button { border-color: transparent; background: none; color: var(--dim); } .tabs button.on { background: var(--panel2); color: var(--text); border-color: var(--line); }
 .pill { font-size: 11px; padding: 1px 8px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--line); color: var(--dim); }
 /* materials */
-.drop { border: 1px dashed var(--line2); border-radius: 8px; padding: 18px; text-align: center; color: var(--dim); margin-bottom: 10px; }
+.drop { border: 1px dashed var(--line2); border-radius: 8px; padding: 14px; text-align: center; color: var(--dim); margin-bottom: 10px; }
 .grp { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); margin: 12px 0 6px; }
 .item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 5px; background: var(--panel2); }
 .item[draggable=true] { cursor: grab; } .item .k { width: 26px; height: 20px; border-radius: 3px; background: linear-gradient(135deg, #39414f, #232830); flex: none; } .item.fixed .k { background: linear-gradient(135deg, #4a3a2c, #2a211b); }
@@ -31,7 +33,7 @@ button:disabled { opacity: .45; cursor: default; }
 .kv { display: grid; grid-template-columns: 118px 1fr; gap: 6px 10px; } .kv > div:nth-child(odd) { color: var(--faint); }
 .tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--line2); margin: 0 4px 3px 0; color: var(--dim); }
 .tag.fixed { border-color: #6b5238; color: #d0a27a; } .tag.variable { border-style: dashed; }
-.acts { margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
+.acts { margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap; } .acts a { font-size: 12px; color: var(--dim); align-self: center; text-decoration: underline; }
 /* preview */
 #pv { display: flex; align-items: center; justify-content: center; padding: 8px; }
 .frame { height: 100%; aspect-ratio: 9 / 16; max-width: 100%; border-radius: 6px; background: #060607; border: 1px solid var(--line); position: relative; overflow: hidden; }
@@ -45,7 +47,7 @@ button:disabled { opacity: .45; cursor: default; }
 .paper { width: 100%; height: 100%; overflow: auto; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
 .paper h4 { margin: 0 0 10px; font-size: 14px; } .paper .p { margin: 10px 0 5px; color: var(--dim); font-size: 12px; }
 .paper .ln { height: 8px; border-radius: 4px; background: #3a3b43; margin: 6px 0; } .paper .ln.new { background: var(--acc); }
-.tbar { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-top: 1px solid var(--line); color: var(--dim); flex: none; }
+.tbar { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 10px; border-top: 1px solid var(--line); color: var(--dim); flex: none; }
 /* chat */
 #lines { display: flex; flex-direction: column; gap: 8px; user-select: text; }
 .ln2 { max-width: 92%; padding: 7px 10px; border-radius: 8px; background: var(--panel2); border: 1px solid var(--line); } .ln2 .w { font-size: 11px; color: var(--acc); margin-bottom: 2px; }
@@ -53,20 +55,34 @@ button:disabled { opacity: .45; cursor: default; }
 .ln2 .bs { margin-top: 7px; display: flex; gap: 6px; flex-wrap: wrap; }
 .say { display: flex; gap: 6px; padding: 8px; border-top: 1px solid var(--line); flex: none; }
 .say textarea { flex: 1; resize: none; background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font: inherit; outline: none; } .say textarea:focus { border-color: var(--line2); }
+/* the timeline: one strip */
+#time { position: relative; padding: 4px 10px 6px; cursor: pointer; }
+#ruler { height: 14px; position: relative; font-size: 10px; color: var(--faint); } #ruler span { position: absolute; top: 0; transform: translateX(-50%); }
+#strip { flex: 1; position: relative; border-radius: 5px; background: #141518; border: 1px solid var(--line); overflow: hidden; }
+#strip .empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--faint); font-size: 12px; }
+#strip .part { position: absolute; top: 0; bottom: 0; border-right: 1px solid #0e0e10; background: #2a2b31; font-size: 10.5px; color: var(--dim); padding: 2px 6px; white-space: nowrap; overflow: hidden; } #strip .part.cut { background: linear-gradient(180deg, #2c3d4d, #23313d); color: #c3ccd6; }
+#strip .m { position: absolute; width: 9px; height: 9px; margin-left: -4px; cursor: pointer; } #strip .m.fx { bottom: 12px; background: #f0d264; border-radius: 2px; transform: rotate(8deg); } #strip .m.an { bottom: 12px; background: var(--bad); border-radius: 50%; } #strip .m:hover { outline: 2px solid #fff; }
+#strip .lane { position: absolute; left: 0; right: 0; height: 3px; } #strip .lane.sub { bottom: 7px; background: repeating-linear-gradient(90deg, #d9d9de 0 14px, transparent 14px 20px); } #strip .lane.mus { bottom: 2px; background: #7b6fd6; }
+#playhead { position: absolute; top: 4px; bottom: 6px; width: 2px; margin-left: -1px; background: var(--acc); pointer-events: none; }
 /* the workflow */
+#mini { height: 26px; position: relative; flex: none; border-bottom: 1px solid var(--line); cursor: pointer; background: #151619; }
+#mini b, #mini i { position: absolute; border-radius: 2px; background: #3d3e47; } #mini b { height: 6px; } #mini i { height: 2px; }
+#mini .s-working, #mini .r-making { background: var(--acc); } #mini .s-done, #mini .r-ready { background: var(--ok); } #mini .s-ask, #mini .r-approval, #mini .r-give { background: var(--warn); } #mini .s-check, #mini .r-check { background: var(--blue); } #mini .s-failed { background: var(--bad); }
+#win { position: absolute; top: 2px; bottom: 2px; border: 1px solid var(--acc); border-radius: 4px; background: rgba(224, 130, 95, .1); pointer-events: none; }
 #scroll { flex: 1; min-height: 0; overflow-x: auto; overflow-y: hidden; cursor: grab; background-image: radial-gradient(#26272c 1px, transparent 1px); background-size: 18px 18px; }
 #scroll.drag { cursor: grabbing; } #scroll.over { outline: 2px dashed var(--acc); outline-offset: -4px; }
 #canvas { position: relative; transform-origin: 0 0; }
 #wires { position: absolute; left: 0; top: 0; pointer-events: none; }
 .wire { fill: none; stroke: #4a4b55; stroke-width: 1.5; stroke-linejoin: round; } .wire.live { stroke: #8f909b; } .wire.hold { stroke: var(--warn); }
-.mk { fill: var(--panel); stroke: #8f909b; stroke-width: 1.5; } .mk.hold { stroke: var(--warn); } .ah { fill: #4a4b55; } .ah.live { fill: #8f909b; } .mkd { fill: #8f909b; } .mkd.hold { fill: var(--warn); }
-.card { position: absolute; width: 172px; height: 108px; background: var(--panel2); border: 1px solid var(--line2); border-radius: 8px; padding: 6px 8px; cursor: pointer; display: flex; flex-direction: column; }
+.wire.back { stroke-dasharray: 5 5; opacity: .45; } .wire.back.on { stroke: var(--blue); opacity: 1; }
+.mk { fill: var(--panel); stroke: #8f909b; stroke-width: 1.5; } .mk.hold { stroke: var(--warn); } .mks { fill: none; stroke: #8f909b; stroke-width: 1.5; stroke-linecap: round; } .mks.hold { stroke: var(--warn); }
+.ah { fill: #4a4b55; } .ah.live { fill: #8f909b; } .ah.on { fill: var(--blue); }
+.card { position: absolute; width: 172px; background: var(--panel2); border: 1px solid var(--line2); border-radius: 8px; padding: 6px 8px; cursor: pointer; display: flex; flex-direction: column; }
 .card.crew { box-shadow: 4px 4px 0 -1px var(--panel2), 4px 4px 0 0 var(--line2), 8px 8px 0 -1px var(--panel2), 8px 8px 0 0 var(--line2); }
 .card.tool { border-style: dashed; }
-.card .ct { display: flex; align-items: baseline; gap: 6px; } .card .ct b { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
-.card .mb { font-size: 10px; color: var(--dim); white-space: nowrap; }
-.card .sub { font-size: 10px; color: var(--faint); margin-top: -1px; }
-.card ol { margin: 3px 0 0; padding-left: 15px; font-size: 10.5px; color: var(--dim); flex: 1; overflow: hidden; } .card ol li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .ct b { font-size: 12.5px; white-space: nowrap; } .card .mb { font-size: 10px; color: var(--dim); white-space: nowrap; }
+.card ol { margin: 4px 0 0; padding-left: 0; list-style-position: inside; font-size: 10.5px; color: var(--dim); flex: 1; overflow: hidden; } .card ol li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card ol li.after { list-style: none; color: var(--faint); font-size: 9.5px; text-transform: uppercase; letter-spacing: .05em; margin-top: 2px; } .card ol li.now { color: var(--acc); } .card ol li.ok { color: #7c9d8c; }
 .card .cf { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--faint); }
 .card .bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--acc); border-radius: 0 0 0 8px; }
 .card.s-working { border-color: var(--acc); } .card.s-working .st { color: var(--acc); }
@@ -79,18 +95,17 @@ button:disabled { opacity: .45; cursor: default; }
 .chip.r-making i { border-color: var(--acc); background: var(--acc); animation: pulse 1s infinite; } .chip.r-ready i { border-color: var(--ok); background: var(--ok); }
 .chip.r-approval, .chip.r-give { border-color: var(--warn); } .chip.r-approval i, .chip.r-give i { border-color: var(--warn); background: var(--warn); animation: pulse 1s infinite; }
 .chip.r-check i { border-color: var(--blue); background: var(--blue); }
+.gate { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; transform: rotate(45deg); border-radius: 4px; background: var(--panel); border: 1.5px solid #6c6d76; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.gate::after { content: ""; width: 5px; height: 9px; margin: -2px 0 0 0; border: solid #6c6d76; border-width: 0 2px 2px 0; }
+.gate.wait { border-color: var(--warn); background: #3a3018; animation: pulse 1s infinite; } .gate.wait::after { border-color: var(--warn); } .gate.ok { border-color: var(--ok); background: #173326; } .gate.ok::after { border-color: var(--ok); }
 .sel { outline: 2px solid var(--acc); outline-offset: 2px; }
-@keyframes pulse { 50% { opacity: .35; } }
-#canvas.far .card ol, #canvas.far .card .cf, #canvas.far .card .mb, #canvas.far .card .sub, #canvas.far .chip .v { display: none; } #canvas.far .card .ct b { font-size: 22px; white-space: normal; line-height: 1.1; } #canvas.far .chip { font-size: 0; } #canvas.far .chip i { width: 14px; height: 14px; }
-#mini { height: 26px; position: relative; flex: none; border-bottom: 1px solid var(--line); cursor: pointer; background: #151619; }
-#mini b, #mini i { position: absolute; border-radius: 2px; background: #3d3e47; } #mini b { height: 6px; } #mini i { height: 2px; }
-#mini .s-working, #mini .r-making { background: var(--acc); } #mini .s-done, #mini .r-ready { background: var(--ok); } #mini .s-ask, #mini .r-approval, #mini .r-give { background: var(--warn); } #mini .s-check, #mini .r-check { background: var(--blue); } #mini .s-failed { background: var(--bad); }
-#win { position: absolute; top: 2px; bottom: 2px; border: 1px solid var(--acc); border-radius: 4px; background: rgba(224, 130, 95, .1); pointer-events: none; }
-#legend { position: absolute; right: 10px; top: 70px; background: var(--panel2); border: 1px solid var(--line2); border-radius: 8px; padding: 8px 12px; font-size: 12px; z-index: 5; } #legend div { display: flex; align-items: center; gap: 8px; margin: 4px 0; } #legend svg { flex: none; }
+@keyframes pulse { 50% { opacity: .4; } }
+#legend { position: absolute; right: 10px; top: 70px; background: var(--panel2); border: 1px solid var(--line2); border-radius: 8px; padding: 8px 12px; font-size: 12px; z-index: 5; } #legend div { display: flex; align-items: center; gap: 8px; margin: 5px 0; } #legend svg { flex: none; overflow: visible; } #legend .gate { position: static; margin: 0 14px 0 12px; width: 14px; height: 14px; }
 </style>
 </head>
 <body>
 <div id="app">
+  <div id="top"><a href="folders.html">&#8249; Skills</a><span>/</span><a href="folders.html#Among Us Short">Among Us Short</a><span>/</span><b>Video 6</b></div>
   <section class="box" id="left">
     <div class="head"><div class="tabs"><button data-tab="mat" class="on">Materials</button><button data-tab="det">Details</button></div></div>
     <div class="body" id="mat">
@@ -99,8 +114,8 @@ button:disabled { opacity: .45; cursor: default; }
       <div class="item" draggable="true" id="rec1"><span class="k"></span>Recording 1.mp4<small>8:31</small></div>
       <div class="item" id="sideitem" hidden><span class="k"></span>Side footage (2 clips)<small>0:24</small></div>
       <div class="grp">In the skill (fixed)</div>
-      <div class="item fixed"><span class="k"></span>Model scripts (5)<small>Script writer</small></div>
-      <div class="item fixed"><span class="k"></span>Narrator's character<small>Voice instructions</small></div>
+      <div class="item fixed"><span class="k"></span>Approved scripts (5)<small>Script writer</small></div>
+      <div class="item fixed"><span class="k"></span>Narrator's character<small>Script writer</small></div>
       <div class="item fixed"><span class="k"></span>Effects and memes (42)<small>Effects</small></div>
       <div class="item fixed"><span class="k"></span>Sticker library<small>Animation</small></div>
       <div class="item fixed"><span class="k"></span>Music and sounds<small>Side things</small></div>
@@ -110,13 +125,14 @@ button:disabled { opacity: .45; cursor: default; }
   <section class="box" id="mid">
     <div class="head"><b>Preview</b><span id="pwhat" class="dim"></span></div>
     <div class="body" id="pv"></div>
-    <div class="tbar"><span>&#9654;</span><span id="ptime">00:00 / 00:00</span></div>
+    <div class="tbar"><span>&#9654;</span><span id="ptime">0:00 / 0:00</span></div>
   </section>
   <section class="box" id="right">
     <div class="head"><b>Chat</b><span id="who" class="pill">Video</span><span class="sp"></span><button id="full" title="Open the chat down to the bottom">&#10530;</button></div>
     <div class="body" id="lines"></div>
     <div class="say"><textarea id="say" rows="2" placeholder="Write to the video"></textarea><button id="send" class="prim">&#8593;</button></div>
   </section>
+  <section class="box" id="time"><div id="ruler"></div><div id="strip"></div><div id="playhead" hidden></div></section>
   <section class="box" id="flow">
     <div class="head">
       <button id="run" class="prim" disabled>&#9654; Run</button><span id="status" class="dim">Drag a recording onto the workflow</span><span class="sp"></span>
@@ -126,10 +142,11 @@ button:disabled { opacity: .45; cursor: default; }
     <div id="scroll"><div id="sizer"><div id="canvas"><svg id="wires"></svg></div></div></div>
     <div id="legend" hidden>
       <div><svg width="46" height="14"><path class="wire live" d="M2 7H44"/><path class="ah live" d="M37 3l7 4-7 4z"/></svg>gives</div>
-      <div><svg width="46" height="14"><path class="wire live" d="M2 7H44"/><path class="mk" d="M22 1L10 7l12 6z"/></svg>a crew of subagents</div>
-      <div><svg width="46" height="14"><path class="wire live" d="M2 7H44"/><path class="mk" d="M12 1l12 6-12 6z"/></svg>waits for your approval</div>
-      <div><svg width="46" height="14"><path class="wire live" d="M2 7H44"/><circle class="mk" cx="16" cy="7" r="5"/><circle class="mkd" cx="16" cy="7" r="1.8"/></svg>waits for you to give something</div>
-      <div><svg width="46" height="14"><path class="wire live" d="M2 7H44"/><circle class="mk" cx="16" cy="7" r="5"/></svg>waits for another agent</div>
+      <div><svg width="46" height="14"><path class="wire live" d="M2 7H44"/><path class="mks" d="M14 7l10-6M14 7l10 6"/></svg>split among a crew of subagents</div>
+      <div><span class="gate wait"></span>stops here for your approval; what leaves it comes after</div>
+      <div><svg width="46" height="14"><path class="wire live" d="M2 7H44"/><circle class="mk" cx="18" cy="7" r="6"/><path class="mks" d="M15 7h6M18 4v6"/></svg>waits for you to give something</div>
+      <div><svg width="46" height="14"><path class="wire live" d="M2 7H44"/><circle class="mk" cx="18" cy="7" r="6"/><path class="mks" d="M16 4.5v5M20 4.5v5"/></svg>waits for another agent</div>
+      <div><svg width="46" height="14"><path class="wire back on" d="M2 7H44"/><path class="ah on" d="M9 3L2 7l7 4z"/></svg>sent back by a reviewer</div>
     </div>
   </section>
 </div>
@@ -137,81 +154,93 @@ button:disabled { opacity: .45; cursor: default; }
 // A design mock: nothing here runs a model, makes a sound or touches a file. Every step is a timer.
 const $ = (s, e = document) => e.querySelector(s);
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
-const K = 1.08, CW = 172, CH = 108, PW = 150, PH = 28, W = Math.round(3800 * K), H = 372;
+const CW = 172, PW = 150, PH = 28, W = 3900, H = 376, LONG = 168;
+// resources: what agents read and give. variable = the user gives it; approval = the work stops there for the user's yes
 const R = {
   footage: { name: "Footage", type: "variable", kind: "video", x: 16, y: 200 },
-  translation: { name: "Footage translation", kind: "text", x: 400, y: 200 },
-  script: { name: "Script", kind: "text", x: 784, y: 200, approval: true },
-  voice_ins: { name: "Voice instruction", kind: "text", x: 1168, y: 105 },
-  model_script: { name: "Model script", kind: "text", x: 1168, y: 175 },
-  cutouts: { name: "Cut-out footage", kind: "video and text", x: 1168, y: 215 },
-  side_ask: { name: "Side footage request", kind: "list", x: 1168, y: 300 },
-  side: { name: "Side footage", type: "variable", kind: "video", x: 1340, y: 300 },
-  voice: { name: "Voice", kind: "sound", x: 1552, y: 85, stage: 1 },
-  voice_time: { name: "Voice timeline", kind: "list", x: 1552, y: 125 },
-  side_cut: { name: "Side cut-outs", kind: "video and text", x: 1724, y: 300 },
-  assign: { name: "Assignments", kind: "list", x: 2112, y: 170, approval: true },
-  cut: { name: "Change: the cut", kind: "video", x: 2112, y: 212, stage: 2 },
-  fx_log: { name: "Effects: log", kind: "list", x: 2496, y: 75 },
-  fx: { name: "Effects: change", kind: "video", x: 2496, y: 115, stage: 3 },
-  an: { name: "Animation: change", kind: "video", x: 2496, y: 285, stage: 4 },
-  an_log: { name: "Animation: log", kind: "list", x: 2496, y: 325 },
-  sd: { name: "Side things: change", kind: "video", x: 2880, y: 180, stage: 5 },
-  sd_log: { name: "Side things: log", kind: "list", x: 2880, y: 220 },
-  review: { name: "Workflow review", kind: "list", x: 3264, y: 200 },
-  final: { name: "Final video", kind: "video", x: 3648, y: 200, stage: 5 },
+  translation: { name: "Footage translation", kind: "text", x: 418, y: 200, about: "the game at 1 frame a second, written as text" },
+  script: { name: "Script", kind: "text", x: 820, y: 200, approval: true },
+  voice_ins: { name: "Voice instruction", kind: "text", x: 1050, y: 105 },
+  model_script: { name: "Model script", kind: "text", x: 1050, y: 170, about: "the script as the agents read it" },
+  cutouts: { name: "Cut-out footage", kind: "video and text", x: 1050, y: 215 },
+  side_ask: { name: "Side footage request", kind: "list", x: 1050, y: 300 },
+  side: { name: "Side footage", type: "variable", kind: "video", x: 1240, y: 300 },
+  voice: { name: "Voice", kind: "sound", x: 1452, y: 85, stage: 1 },
+  voice_time: { name: "Voice timeline", kind: "list", x: 1452, y: 125 },
+  side_cut: { name: "Side cut-outs", kind: "video and text", x: 1642, y: 300 },
+  assign: { name: "Assignments", kind: "list", x: 2052, y: 190, approval: true, about: "the plan: which footage, which resource and which agent for each part" },
+  cut: { name: "Change: the cut", kind: "video", x: 2290, y: 190, stage: 2 },
+  fx_log: { name: "Effects: log", kind: "list", x: 2502, y: 60 },
+  fx: { name: "Effects: change", kind: "video", x: 2502, y: 100, stage: 3 },
+  an: { name: "Animation: change", kind: "video", x: 2502, y: 290, stage: 4 },
+  an_log: { name: "Animation: log", kind: "list", x: 2502, y: 330 },
+  sd: { name: "Side things: change", kind: "video", x: 2912, y: 175, stage: 5 },
+  sd_log: { name: "Side things: log", kind: "list", x: 2912, y: 215 },
+  review: { name: "Workflow review", kind: "list", x: 3322, y: 195 },
+  final: { name: "Final video", kind: "video", x: 3724, y: 195, stage: 5 },
 };
+// agents: one box each. steps = its works in order; a step with "after" starts once that resource has the user's approval
 const AG = [
-  { id: "analysis", name: "Footage analysis", kind: "crew", model: "Sonnet 5.6", n: 2, x: 188, y: 200, reads: ["footage"], gives: ["translation"], works: ["watch the footage, in 2 halves", "join into one translation"], dur: 3.2, cr: 1300, rule: "the recording is split in 2 halves by time, one subagent each; the first one joins the results" },
-  { id: "writer", name: "Script writer", kind: "one", model: "Opus 5.6", x: 572, y: 200, reads: ["translation"], gives: ["script"], works: ["write the script"], dur: 3.4, cr: 2100, fixed: ["Model scripts (5)"] },
-  { id: "voice_ins_a", name: "Voice instructions", kind: "one", model: "Opus 5.6", x: 956, y: 105, reads: ["script"], gives: ["voice_ins"], works: ["write how each line is spoken"], dur: 2.4, cr: 330, fixed: ["Narrator's character"] },
-  { id: "writer2", name: "Script writer", sub: "the same agent, after approval", kind: "one", model: "Opus 5.6", x: 956, y: 245, reads: ["script"], gives: ["model_script", "cutouts", "side_ask"], works: ["the model script", "cut out the footage", "ask for side footage"], dur: 2.8, cr: 600 },
-  { id: "voice_tool", name: "Voice maker", kind: "tool", model: "Tool", x: 1340, y: 105, reads: ["voice_ins"], gives: ["voice", "voice_time"], works: ["make the voice (paid)", "time every word"], dur: 2.6, cr: 120, paid: true },
-  { id: "side_an", name: "Side footage analysis", kind: "crew", model: "Sonnet 5.6", n: 2, x: 1512, y: 300, reads: ["side"], gives: ["side_cut"], works: ["review each clip", "cut out and translate"], dur: 2.2, cr: 300, rule: "one subagent per clip" },
-  { id: "alloc", name: "Allocator", kind: "one", model: "Opus 5.6", x: 1900, y: 190, reads: ["model_script", "voice_time", "cutouts", "side_cut"], gives: ["assign", "cut"], works: ["allocate the parts", "cut the video"], dur: 3.2, cr: 1500 },
-  { id: "fxa", name: "Effects", kind: "one", model: "Opus 5.6", x: 2284, y: 95, reads: ["assign"], gives: ["fx_log", "fx"], works: ["effects and memes"], dur: 3, cr: 900, failOnce: true, fixed: ["Effects and memes (42)"], always: true },
-  { id: "ana", name: "Animation", kind: "one", model: "Opus 5.6", x: 2284, y: 305, reads: ["assign"], gives: ["an", "an_log"], works: ["animations"], dur: 3.8, cr: 1400, fixed: ["Sticker library"], always: true },
-  { id: "sda", name: "Side things", kind: "one", model: "Sonnet 5.6", x: 2668, y: 200, reads: ["fx", "an"], gives: ["sd", "sd_log"], works: ["subtitles", "music and sounds", "nothing laid over another"], dur: 2.4, cr: 500, fixed: ["Music and sounds"], always: true },
-  { id: "wrev", name: "Workflow reviewer", kind: "one", model: "Opus 5.6", x: 3052, y: 200, reads: ["fx_log", "an_log", "sd_log"], gives: ["review"], works: ["read every change log", "find what overlaps"], dur: 2, cr: 400 },
-  { id: "frev", name: "Final reviewer", kind: "one", model: "Opus 5.6", x: 3436, y: 200, reads: ["review"], gives: ["final"], works: ["watch the whole video"], dur: 2.4, cr: 600 },
+  { id: "analysis", name: "Footage analysis", kind: "crew", model: "Sonnet 5.6", crew: "2 jobs per part", x: 206, y: 200, h: 120, reads: ["footage"], rule: "the game is cut into parts; each part gets two subagents with different jobs (events, places); code joins their lines", cr: 1300,
+    steps: [{ works: ["events: what happens", "places: where he is, who is there", "join into one translation"], gives: ["translation"], dur: 3.2 }] },
+  { id: "writer", name: "Script writer", kind: "one", model: "Opus 5.6", x: 608, y: 200, h: 150, reads: ["translation"], fixed: ["Approved scripts (5)", "Narrator's character"], cr: 2700,
+    steps: [{ works: ["write the script"], gives: ["script"], dur: 3.4 }, { after: "script", works: ["voice instruction", "model script", "cut out the footage", "ask for side footage"], gives: ["voice_ins", "model_script", "cutouts", "side_ask"], dur: 2.8 }] },
+  { id: "voice_tool", name: "Voice maker", kind: "tool", model: "Tool", x: 1240, y: 105, h: 108, reads: ["voice_ins"], cr: 120,
+    steps: [{ works: ["make the voice", "time every word"], gives: ["voice", "voice_time"], dur: 2.6, failOnce: "the voice service's daily limit was reached at line 31 of 45. The 31 lines are kept" }] },
+  { id: "side_an", name: "Side footage analysis", kind: "crew", model: "Sonnet 5.6", crew: "1 per clip", x: 1430, y: 300, h: 108, reads: ["side"], rule: "one subagent per clip", cr: 300,
+    steps: [{ works: ["review each clip", "cut out and translate"], gives: ["side_cut"], dur: 2.2 }] },
+  { id: "alloc", name: "Allocator", kind: "one", model: "Opus 5.6", x: 1840, y: 190, h: 120, reads: ["model_script", "voice_time", "cutouts", "side_cut"], cr: 1500,
+    steps: [{ works: ["allocate the parts"], gives: ["assign"], dur: 3 }, { after: "assign", works: ["cut the video"], gives: ["cut"], dur: 2 }] },
+  { id: "fxa", name: "Effects", kind: "one", model: "Opus 5.6", x: 2290, y: 80, h: 100, reads: ["assign"], fixed: ["Effects and memes (42)"], always: true, cr: 900, steps: [{ works: ["effects and memes"], gives: ["fx_log", "fx"], dur: 3 }] },
+  { id: "ana", name: "Animation", kind: "one", model: "Opus 5.6", x: 2290, y: 310, h: 100, reads: ["assign"], fixed: ["Sticker library"], always: true, cr: 1400, steps: [{ works: ["animations"], gives: ["an", "an_log"], dur: 3.8 }] },
+  { id: "sda", name: "Side things", kind: "one", model: "Sonnet 5.6", x: 2700, y: 195, h: 120, reads: ["fx", "an", "cut"], fixed: ["Music and sounds"], always: true, cr: 500, steps: [{ works: ["subtitles", "music and sounds", "nothing laid over another"], gives: ["sd", "sd_log"], dur: 2.4 }] },
+  { id: "wrev", name: "Workflow reviewer", kind: "one", model: "Opus 5.6", x: 3110, y: 195, h: 108, reads: ["fx_log", "an_log", "sd_log"], cr: 400, finds: "sends the work back by itself (a setting of this agent)",
+    steps: [{ works: ["read every change log", "find what overlaps"], gives: ["review"], dur: 2, sendBack: "sda" }] },
+  { id: "frev", name: "Final reviewer", kind: "one", model: "Opus 5.6", x: 3512, y: 195, h: 108, reads: ["review"], cr: 600, finds: "tells you (a setting of this agent)", steps: [{ works: ["watch the whole video"], gives: ["final"], dur: 2.4 }] },
 ];
+const GATES = { g_script: { of: "script", x: 1000, y: 200 }, g_assign: { of: "assign", x: 2232, y: 190 } };
 const EDGES = [
-  ["footage", "analysis", "crew"], ["analysis", "translation"], ["translation", "writer"], ["writer", "script"],
-  ["script", "voice_ins_a", "approval"], ["script", "writer2", "approval"],
-  ["voice_ins_a", "voice_ins"], ["voice_ins", "voice_tool"], ["voice_tool", "voice"], ["voice_tool", "voice_time"],
-  ["writer2", "model_script"], ["writer2", "cutouts"], ["writer2", "side_ask"],
-  ["side_ask", "side", "wait_user"], ["side", "side_an", "crew"], ["side_an", "side_cut"],
-  ["model_script", "alloc", "", { ty: 175 }], ["voice_time", "alloc", "", { ty: 160, mx: 1876 }], ["cutouts", "alloc", "", { ty: 215 }], ["side_cut", "alloc", "", { ty: 225, mx: 1880 }],
-  ["alloc", "assign"], ["alloc", "cut"], ["assign", "fxa", "approval"], ["assign", "ana", "approval"],
+  ["footage", "analysis", "crew"], ["analysis", "translation"], ["translation", "writer"], ["writer", "script"], ["script", "g_script"],
+  ["g_script", "voice_ins"], ["g_script", "model_script"], ["g_script", "cutouts"], ["g_script", "side_ask"],
+  ["voice_ins", "voice_tool"], ["voice_tool", "voice"], ["voice_tool", "voice_time"],
+  ["side_ask", "side", "give"], ["side", "side_an", "crew"], ["side_an", "side_cut"],
+  ["model_script", "alloc", "", { ty: 170 }], ["voice_time", "alloc", "", { ty: 155, mx: 1816 }], ["cutouts", "alloc", "", { ty: 215 }], ["side_cut", "alloc", "", { ty: 230, mx: 1818 }],
+  ["alloc", "assign"], ["assign", "g_assign"], ["g_assign", "cut"], ["g_assign", "fxa"], ["g_assign", "ana"],
   ["fxa", "fx_log"], ["fxa", "fx"], ["ana", "an"], ["ana", "an_log"],
-  ["fx", "sda", "wait_agent", { ty: 185 }], ["an", "sda", "wait_agent", { ty: 215 }], ["sda", "sd"], ["sda", "sd_log"],
-  ["fx_log", "wrev", "", { ty: 180, mx: 3030 }], ["an_log", "wrev", "", { ty: 220, mx: 3038 }], ["sd_log", "wrev", "", { ty: 205 }],
+  ["fx", "sda", "wait", { ty: 175 }], ["an", "sda", "wait", { ty: 215 }], ["cut", "sda", "", { ty: 195 }], ["sda", "sd"], ["sda", "sd_log"],
+  ["fx_log", "wrev", "", { ty: 172, mx: 3086 }], ["an_log", "wrev", "", { ty: 218, mx: 3092 }], ["sd_log", "wrev", "", { ty: 200 }],
   ["wrev", "review"], ["review", "frev"], ["frev", "final"],
+  ["review", "fxa", "back", { d: "M3397 181V12H2376V30", hx: 2376, hy: 30, up: false }], ["review", "sda", "back", { d: "M3397 181V12H2786V135", hx: 2786, hy: 135, up: false }], ["review", "ana", "back", { d: "M3397 209V368H2376V360", hx: 2376, hy: 360, up: true }],
 ].map(([from, to, kind, o]) => ({ from, to, kind: kind || "", ...(o || {}) }));
-for (const n of [...Object.values(R), ...AG]) n.x = Math.round(n.x * K); for (const e of EDGES) if (e.mx) e.mx = Math.round(e.mx * K);
-const byA = Object.fromEntries(AG.map(a => [a.id, a]));
+const byA = Object.fromEntries(AG.map(a => [a.id, a])), STEPS = [];
 for (const k in R) Object.assign(R[k], { id: k, w: PW, v: 0, state: "empty", notes: [] });
-for (const a of AG) { Object.assign(a, { state: "idle", w: CW, spent: 0, left: 0, mode: "" }); for (const g of a.gives) R[g].maker = a.id; }
-const node = id => byA[id] || R[id];
-let SPEED = 1, running = false, sel = "", follow = true, far = false, scale = 1, announced = false, askedSide = false, pendingNote = "", NOTES = [];
+for (const k in GATES) Object.assign(GATES[k], { id: k, x: GATES[k].x - 10, w: 20 });
+for (const a of AG) { a.w = CW; a.steps.forEach((s, i) => { Object.assign(s, { agent: a, i, reads: s.after ? [s.after] : a.reads, state: "todo", left: 0, total: 1, mode: "", spent: 0, cr: Math.round(a.cr / a.steps.length) }); STEPS.push(s); s.gives.forEach(g => R[g].maker = s); }); }
+const node = id => byA[id] || R[id] || GATES[id];
+let SPEED = 1, running = false, sel = "", follow = true, scale = 1, announced = false, askedSide = false, pendingNote = "", at = null, NOTES = [], backOn = "";
+// what a box shows, from its steps
+function stateOf(a) { const S = a.steps; return S.some(s => s.state === "failed") ? "failed" : S.some(s => s.state === "working") ? "working" : S.some(s => s.gives.some(g => R[g].state === "approval")) ? "ask" : S.some(s => s.state === "check") ? "check" : S.every(s => s.state === "done") ? "done" : "idle"; }
+const spentOf = a => a.steps.reduce((n, s) => n + s.spent, 0);
 
 // ---------- drawing ----------
 const canvas = $("#canvas"), wires = $("#wires"), scroll = $("#scroll");
 canvas.style.width = W + "px"; canvas.style.height = H + "px"; wires.setAttribute("width", W); wires.setAttribute("height", H);
 const NS = "http://www.w3.org/2000/svg", sv = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); wires.append(e); return e; };
 for (const e of EDGES) {
-  const s = node(e.from), t = node(e.to), x1 = s.x + s.w, y1 = s.y, x2 = t.x, y2 = e.ty ?? t.y, mx = e.mx ?? Math.round(x1 + (x2 - x1) / 2);
-  e.path = sv("path", { class: "wire", d: `M${x1} ${y1}H${mx}V${y2}H${x2}` }); e.head = sv("path", { class: "ah", d: `M${x2 - 7} ${y2 - 4}l7 4-7 4z` });
-  if (e.kind === "crew") e.mark = sv("path", { class: "mk", d: `M${x1 + 17} ${y1 - 6}L${x1 + 6} ${y1}l11 6z` });
-  if (e.kind === "approval") e.mark = sv("path", { class: "mk", d: `M${x1 + 5} ${y1 - 6}l11 6-11 6z` });
-  if (e.kind.startsWith("wait")) { e.mark = sv("circle", { class: "mk", cx: x1 + 11, cy: y1, r: 5 }); if (e.kind === "wait_user") e.dot = sv("circle", { class: "mkd", cx: x1 + 11, cy: y1, r: 1.8 }); }
+  if (e.kind === "back") { e.path = sv("path", { class: "wire back", d: e.d }); e.head = sv("path", { class: "ah", d: e.up ? `M${e.hx - 4} ${e.hy + 7}l4 -7 4 7z` : `M${e.hx - 4} ${e.hy - 7}l4 7 4 -7z` }); continue; }
+  const s = node(e.from), t = node(e.to), x1 = s.x + s.w, y1 = s.y, x2 = t.x, y2 = e.ty ?? t.y, mx = e.mx ?? Math.round(x1 + (x2 - x1) / 2), m = x1 + 14;
+  e.path = sv("path", { class: "wire", d: `M${x1} ${y1}H${mx}V${y2}H${x2}` }); if (!GATES[e.to]) e.head = sv("path", { class: "ah", d: `M${x2 - 7} ${y2 - 4}l7 4-7 4z` });
+  if (e.kind === "crew") e.marks = [sv("path", { class: "mks", d: `M${x1 + 8} ${y1}l10 -6M${x1 + 8} ${y1}l10 6` })];
+  if (e.kind === "give") e.marks = [sv("circle", { class: "mk", cx: m, cy: y1, r: 6 }), sv("path", { class: "mks", d: `M${m - 3} ${y1}h6M${m} ${y1 - 3}v6` })];
+  if (e.kind === "wait") e.marks = [sv("circle", { class: "mk", cx: m, cy: y1, r: 6 }), sv("path", { class: "mks", d: `M${m - 2} ${y1 - 2.5}v5M${m + 2} ${y1 - 2.5}v5` })];
 }
 for (const a of AG) {
-  const c = a.el = el("div", `card ${a.kind}`); c.style.left = a.x + "px"; c.style.top = (a.y - CH / 2) + "px"; c.dataset.id = a.id;
-  c.innerHTML = `<div class="ct"><b>${a.name}</b></div><div class="mb">${a.kind === "tool" ? "Tool: code, no model" : a.model}${a.n ? " ×" + a.n + " · crew" : ""}${a.sub ? " · after approval" : ""}</div><ol>${a.works.map(w => `<li>${w}</li>`).join("")}</ol><div class="cf"><span class="st"></span><span class="cr"></span></div><div class="bar"></div>`;
+  const c = a.el = el("div", `card ${a.kind}`); c.style.left = a.x + "px"; c.style.top = (a.y - a.h / 2) + "px"; c.style.height = a.h + "px"; c.dataset.id = a.id; let n = 0;
+  c.innerHTML = `<div class="ct"><b>${a.name}</b></div><div class="mb">${a.kind === "tool" ? "Tool: code, no model" : a.model}${a.crew ? " · crew, " + a.crew : ""}</div><ol>${a.steps.map((s, i) => (i ? `<li class="after">after your approval</li>` : "") + s.works.map(w => `<li data-step="${i}" value="${++n}">${w}</li>`).join("")).join("")}</ol><div class="cf"><span class="st"></span><span class="cr"></span></div><div class="bar"></div>`;
   canvas.append(c);
 }
 for (const k in R) { const r = R[k], c = r.el = el("div", "chip" + (r.type === "variable" ? " variable" : "")); c.style.left = r.x + "px"; c.style.top = (r.y - PH / 2) + "px"; c.dataset.id = k; c.innerHTML = `<i></i><span class="n">${r.name}</span><span class="v"></span>`; canvas.append(c); }
+for (const k in GATES) { const g = GATES[k], c = g.el = el("div", "gate"); c.style.left = (g.x + 10) + "px"; c.style.top = g.y + "px"; c.dataset.id = g.of; c.title = "Stops here for your approval"; canvas.append(c); }
 // the whole workflow in one thin bar: what is done, what works, what waits for you; the frame is what the strip shows now
 const mini = $("#mini");
 for (const n of [...AG, ...Object.values(R)]) { const m = n.mini = el(byA[n.id] === n ? "b" : "i"); m.style.left = (100 * n.x / W) + "%"; m.style.width = (100 * n.w / W) + "%"; m.style.top = (3 + 15 * n.y / H) + "px"; mini.append(m); }
@@ -219,22 +248,42 @@ function frame() { const all = W * scale, w = $("#win"); w.style.left = (100 * s
 function jump(e) { const b = mini.getBoundingClientRect(); scroll.scrollLeft = (e.clientX - b.left) / b.width * W * scale - scroll.clientWidth / 2; }
 let miniDown = false; mini.addEventListener("mousedown", e => { miniDown = true; jump(e); }); addEventListener("mousemove", e => { if (miniDown) jump(e); }); addEventListener("mouseup", () => miniDown = false);
 scroll.addEventListener("scroll", frame);
-const AT = { idle: "waiting", working: "working", ask: "needs your yes", done: "done", check: "to adjust", failed: "broke" };
+const AT = { idle: "waiting", working: "working", ask: "waits for your approval", done: "done", check: "to adjust", failed: "broke" };
 const RT = { empty: "not made yet", making: "being made", approval: "waits for your approval", give: "waits for you to give it", ready: "ready", check: "to be adjusted" };
+const clock = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
 function paint() {
-  for (const a of AG) a.mini.className = "s-" + a.state; for (const k in R) R[k].mini.className = "r-" + R[k].state; frame();
-  for (const a of AG) { a.el.className = `card ${a.kind} s-${a.state}` + (sel === a.id ? " sel" : ""); $(".st", a.el).textContent = a.state === "working" && a.mode ? (a.mode === "note" ? "works on your note" : "adjusts, keeps its work") : AT[a.state]; $(".cr", a.el).textContent = a.spent ? a.spent.toLocaleString("en") + " cr" : ""; $(".bar", a.el).style.width = a.state === "working" ? Math.round(100 * (1 - a.left / a.total)) + "%" : "0"; }
-  for (const k in R) { const r = R[k]; r.el.className = `chip r-${r.state}` + (r.type === "variable" ? " variable" : "") + (sel === k ? " sel" : ""); $(".v", r.el).textContent = r.state === "empty" && r.type === "variable" ? "drop" : r.v > 1 ? "v" + r.v : ""; }
-  for (const e of EDGES) { const s = node(e.from), t = node(e.to); const live = R[e.from] ? R[e.from].state === "ready" : ["ready", "approval", "check"].includes(R[e.to].state);
-    const hold = (e.kind === "approval" && R[e.from].state === "approval") || (e.kind === "wait_user" && R[e.to].state === "give") || (e.kind === "wait_agent" && R[e.from].state !== "ready" && ["idle", "check"].includes(t.state) && t.reads.some(x => R[x].state === "ready"));
-    e.path.setAttribute("class", "wire" + (hold ? " hold" : live ? " live" : "")); e.head.setAttribute("class", "ah" + (live ? " live" : "")); if (e.mark) e.mark.setAttribute("class", "mk" + (hold ? " hold" : "")); if (e.dot) e.dot.setAttribute("class", "mkd" + (hold ? " hold" : "")); }
-  const w = AG.filter(a => a.state === "working").map(a => a.name), need = AG.some(a => a.state === "ask" || a.state === "failed") || Object.values(R).some(r => r.state === "approval" || r.state === "give");
+  for (const a of AG) { const st = stateOf(a), w = a.steps.find(s => s.state === "working"); a.mini.className = "s-" + st; a.el.className = `card ${a.kind} s-${st}` + (sel === a.id ? " sel" : "");
+    $(".st", a.el).textContent = w && w.mode ? (w.mode === "note" ? "works on your note" : "adjusts, keeps its work") : AT[st]; const sp = spentOf(a); $(".cr", a.el).textContent = sp ? sp.toLocaleString("en") + " cr" : ""; $(".bar", a.el).style.width = w ? Math.round(100 * (1 - w.left / w.total)) + "%" : "0";
+    a.el.querySelectorAll("li[data-step]").forEach(li => { const s = a.steps[+li.dataset.step]; li.className = s.state === "working" ? "now" : s.state === "done" ? "ok" : ""; }); }
+  for (const k in R) { const r = R[k]; r.mini.className = "r-" + r.state; r.el.className = `chip r-${r.state}` + (r.type === "variable" ? " variable" : "") + (sel === k ? " sel" : ""); $(".v", r.el).textContent = r.state === "empty" && r.type === "variable" ? "drop" : r.v > 1 ? "v" + r.v : ""; }
+  for (const k in GATES) { const g = GATES[k], s = R[g.of].state; g.el.className = "gate" + (s === "approval" ? " wait" : s === "ready" || s === "check" ? " ok" : ""); }
+  for (const e of EDGES) {
+    if (e.kind === "back") { const on = backOn === e.to; e.path.setAttribute("class", "wire back" + (on ? " on" : "")); e.head.setAttribute("class", "ah" + (on ? " on" : "")); continue; }
+    const t = node(e.to), src = GATES[e.from] ? R[GATES[e.from].of] : R[e.from], live = src ? src.state === "ready" : ["ready", "approval", "check"].includes((R[e.to] || {}).state);
+    const hold = (GATES[e.to] && src.state === "approval") || (e.kind === "give" && R[e.to].state === "give") || (e.kind === "wait" && src.state !== "ready" && ["idle", "check"].includes(stateOf(t)) && t.reads.some(x => R[x].state === "ready"));
+    e.path.setAttribute("class", "wire" + (hold ? " hold" : live ? " live" : "")); if (e.head) e.head.setAttribute("class", "ah" + (live ? " live" : "")); (e.marks || []).forEach((m, i) => m.setAttribute("class", (m.tagName === "circle" ? "mk" : "mks") + (hold ? " hold" : ""))); }
+  const w = AG.filter(a => stateOf(a) === "working").map(a => a.name), need = STEPS.some(s => s.state === "failed") || Object.values(R).some(r => r.state === "approval" || r.state === "give");
   $("#run").disabled = R.footage.state !== "ready"; $("#run").innerHTML = running ? "&#9632; Stop" : "&#9654; Run";
   $("#status").textContent = R.footage.state !== "ready" ? "Drag a recording onto the workflow" : need ? "Waits for you" + (w.length ? " · working: " + w.join(", ") : "") : w.length ? "Working: " + w.join(", ") : announced ? "Finished" : running ? "Running" : "Stopped";
-  const total = AG.reduce((n, a) => n + a.spent, 0); $("#credits").textContent = total ? total.toLocaleString("en") + " credits" : ""; $("#notes").textContent = "Notes " + NOTES.filter(n => n.open).length;
+  const total = STEPS.reduce((n, s) => n + s.spent, 0); $("#credits").textContent = total ? total.toLocaleString("en") + " credits" : ""; $("#notes").textContent = "Notes " + NOTES.filter(n => n.open).length; frame();
 }
-function size() { const h = scroll.clientHeight - 4; scale = far ? Math.min(1, scroll.clientWidth / W) : Math.max(0.6, Math.min(1.2, h / H)); canvas.style.transform = `scale(${scale})`; canvas.classList.toggle("far", far); const z = $("#sizer"); z.style.width = W * scale + "px"; z.style.height = H * scale + "px"; }
-function show(n) { if (follow && !far) scroll.scrollTo({ left: Math.max(0, (n.x + n.w / 2) * scale - scroll.clientWidth / 2), behavior: SPEED > 1 ? "instant" : "smooth" }); }
+function size() { const h = scroll.clientHeight - 4; scale = Math.max(0.6, Math.min(1.2, h / H)); canvas.style.transform = `scale(${scale})`; const z = $("#sizer"); z.style.width = W * scale + "px"; z.style.height = H * scale + "px"; frame(); }
+function show(n) { if (follow) scroll.scrollTo({ left: Math.max(0, (n.x + n.w / 2) * scale - scroll.clientWidth / 2), behavior: SPEED > 1 ? "instant" : "smooth" }); }
+
+// ---------- the timeline: one strip; it fills as the work is done; a click points at a moment ----------
+const PARTS = [[0, "Hook"], [9, "Bridge"], [16, "The first clue"], [52, "The second clue"], [96, "The catch"], [150, "The ending"]], FX = [12, 47, 88, 131], AN = [22, 42, 70, 104, 140];
+$("#ruler").innerHTML = Array.from({ length: 6 }, (_, i) => `<span style="left:${100 * i * 30 / LONG}%">${clock(i * 30)}</span>`).join("");
+const has = id => R[id].v > 0 && R[id].state !== "empty";
+function timeline() {
+  const s = $("#strip"), pct = t => 100 * t / LONG + "%";
+  if (!has("voice_time")) { s.innerHTML = `<div class="empty">The timeline fills when the voice is made</div>`; $("#playhead").hidden = true; return; }
+  s.innerHTML = PARTS.map(([t, n], i) => `<div class="part${has("cut") ? " cut" : ""}" style="left:${pct(t)};width:${pct((PARTS[i + 1] ? PARTS[i + 1][0] : LONG) - t)}">${n}</div>`).join("")
+    + (has("fx") ? FX.map(t => `<div class="m fx" data-on="fx" data-t="${t}" style="left:${pct(t)}" title="An effect at ${clock(t)}"></div>`).join("") : "") + (has("an") ? AN.map(t => `<div class="m an" data-on="an" data-t="${t}" style="left:${pct(t)}" title="An animation at ${clock(t)}"></div>`).join("") : "")
+    + (has("sd") ? `<div class="lane sub" title="Subtitles"></div><div class="lane mus" title="Music"></div>` : "");
+  const p = $("#playhead"), b = s.getBoundingClientRect(), o = $("#time").getBoundingClientRect(); p.hidden = at == null; if (at != null) p.style.left = (b.left - o.left + b.width * at / LONG) + "px";
+}
+$("#time").addEventListener("click", e => { if (!has("voice_time")) return; const b = $("#strip").getBoundingClientRect(), m = e.target.closest(".m"); at = m ? +m.dataset.t : Math.max(0, Math.min(LONG, Math.round((e.clientX - b.left) / b.width * LONG)));
+  if (m) select(m.dataset.on, true); else if (!R[sel] || !R[sel].stage) select(["sd", "an", "fx", "cut", "voice"].find(has) || "", true); else { ask(); preview(); } timeline(); });
 
 // ---------- the chat ----------
 function line(who, text, buttons) {
@@ -242,82 +291,83 @@ function line(who, text, buttons) {
   if (buttons) { const b = el("div", "bs"); for (const [t, f, prim] of buttons) { const x = el("button", prim ? "prim" : "", t); x.onclick = () => { b.querySelectorAll("button").forEach(y => y.disabled = true); f(); }; b.append(x); } l.append(b); }
   $("#lines").append(l); $("#lines").scrollTop = 1e6; return l;
 }
-function askApproval(r, a, after) {
+function ask() { const a = byA[sel], r = R[sel]; $("#who").textContent = a ? a.name : r && r.maker ? r.maker.agent.name : "Video"; $("#say").placeholder = r && r.maker ? "Your note on " + r.name + (at != null && r.stage ? " at " + clock(at) : "") : "Write to " + (a ? a.name : "the video"); }
+function askApproval(r, s, after) {
   select(r.id); show(r); if (r.asked) r.asked.querySelectorAll("button").forEach(b => b.disabled = true);
-  r.asked = line(a.name, after ? `Done with your note. I kept the rest of my work and changed only what the note touches. <b>${r.name} v${r.v}</b> waits for your approval before anything goes on.` : `<b>${r.name}</b> is ready. It waits for your approval.`,
-    [["Approve", () => approve(r.id), true], ["Give feedback", () => { select(r.id); pendingNote = r.id; $("#say").placeholder = "Your note on " + r.name; $("#say").focus(); }]]);
+  r.asked = line(s.agent.name, after ? `Done with your note. I kept the rest of my work and changed only what the note touches. <b>${r.name} v${r.v}</b> waits for your approval before anything goes on.` : `<b>${r.name}</b> is ready. I stop here until you approve it.`,
+    [["Approve", () => approve(r.id), true], ["Give feedback", () => { select(r.id); pendingNote = r.id; $("#say").focus(); }]]);
 }
 function approve(id) {
   const r = R[id]; if (r.state !== "approval") return; r.state = "ready"; if (r.asked) r.asked.querySelectorAll("button").forEach(b => b.disabled = true);
-  if (r.afterNote) { r.afterNote = false; NOTES.filter(n => n.on === id).forEach(n => n.open = false); const D = downstream(id).filter(a => a.state === "done"); for (const a of D) { a.state = "check"; a.gives.forEach(g => { if (R[g].state === "ready") R[g].state = "check"; }); }
-    line("Video", D.length ? "Passed on. These keep their work and only adjust to the change: " + [...new Set(D.map(a => a.name))].join(", ") + "." : "Passed on."); announced = false; }
+  if (r.afterNote) { r.afterNote = false; NOTES.filter(n => n.on === id).forEach(n => n.open = false); const D = downstream(id).filter(s => s.state === "done"); D.forEach(recheck);
+    line("Video", D.length ? "Passed on. These keep their work and only adjust to the change: " + [...new Set(D.map(s => s.agent.name))].join(", ") + "." : "Passed on."); announced = false; }
   running = true; paint(); details();
 }
-function downstream(id, seen = new Set()) { for (const a of AG) if (a.reads.includes(id) && !seen.has(a)) { seen.add(a); a.gives.forEach(g => downstream(g, seen)); } return [...seen]; }
-function rework(id, text) {
-  const r = R[id], a = byA[r.maker]; NOTES.push({ on: id, text, open: true }); r.notes.push(text); r.state = "making"; a.state = "working"; a.mode = "note"; a.target = id; a.left = a.total = 2.4; running = true; announced = false; show(a); paint();
-}
+function recheck(s) { s.state = "check"; s.gives.forEach(g => { if (R[g].state === "ready") R[g].state = "check"; }); }
+function downstream(id, seen = new Set()) { for (const s of STEPS) if (s.reads.includes(id) && !seen.has(s)) { seen.add(s); s.gives.forEach(g => downstream(g, seen)); } return [...seen]; }
+function rework(id, text) { const r = R[id], s = r.maker; NOTES.push({ on: id, text, open: true }); r.notes.push(text); r.state = "making"; s.state = "working"; s.mode = "note"; s.target = id; s.left = s.total = 2.4; running = true; announced = false; show(s.agent); paint(); }
 function send() {
-  const t = $("#say").value.trim(); if (!t) return; $("#say").value = ""; line("you", t.replace(/</g, "&lt;"));
-  const id = pendingNote || (R[sel] ? sel : byA[sel] ? byA[sel].gives.find(g => ["ready", "approval"].includes(R[g].state)) : ""); pendingNote = ""; $("#say").placeholder = "Write to " + $("#who").textContent;
+  const t = $("#say").value.trim(); if (!t) return; $("#say").value = "";
+  const id = pendingNote || (R[sel] ? sel : byA[sel] ? byA[sel].steps.flatMap(s => s.gives).find(g => ["ready", "approval"].includes(R[g].state)) : ""); pendingNote = "";
+  line("you", (id && R[id].stage && at != null ? `<span class="dim">${clock(at)}</span> · ` : "") + t.replace(/</g, "&lt;"));
   if (id && R[id].maker && ["ready", "approval"].includes(R[id].state)) rework(id, t);
   else if (id) line("Video", `${R[id].name} is not made yet, so there is nothing to change.`);
-  else line("Video", "Click the thing your note is about (a resource or an agent), then write the note. In the real app a note without a target would be handed to the agent that owns it.");
+  else line("Video", "Click what your note is about (a resource, an agent or a moment on the timeline), then write it.");
 }
 
 // ---------- the pretend run ----------
 const ready = id => R[id].state === "ready";
-function start(a) { a.mode = a.state === "check" ? "adjust" : ""; a.state = "working"; a.left = a.total = a.mode ? a.dur * 0.45 : a.dur; a.gives.forEach(g => R[g].state = "making"); show(a); }
-function finish(a) {
-  if (a.mode === "note") { const r = R[a.target]; r.v++; r.state = "approval"; r.afterNote = true; a.state = "done"; a.mode = ""; a.spent += Math.round(a.cr * 0.3); askApproval(r, a, true); return; }
-  if (a.failOnce) { a.failOnce = false; a.state = "failed"; a.gives.forEach(g => R[g].state = "empty"); select(a.id); line(a.name, "I broke: the model stopped answering. Nothing was lost. I tried once more by myself and it failed again, so I stopped.", [["Try again", () => { a.state = "idle"; running = true; paint(); }, true]]); return; }
-  const adj = a.mode === "adjust"; a.spent += Math.round(a.cr * (adj ? 0.25 : 1)); a.state = "done"; a.mode = "";
-  for (const g of a.gives) { const r = R[g]; r.v = Math.max(1, r.v + (adj ? 1 : r.v ? 0 : 1)); r.state = r.approval && !adj ? "approval" : "ready"; if (r.state === "approval") askApproval(r, a); }
-  if (!sel || (R[sel] && R[sel].stage)) preview();
+function start(s) { s.mode = s.state === "check" ? "adjust" : ""; s.state = "working"; s.left = s.total = s.mode ? s.dur * 0.45 : s.dur; s.gives.forEach(g => R[g].state = "making"); show(s.agent); }
+function finish(s) {
+  const a = s.agent;
+  if (s.mode === "note") { const r = R[s.target]; r.v++; r.state = "approval"; r.afterNote = true; s.state = "done"; s.mode = ""; s.spent += Math.round(s.cr * 0.3); askApproval(r, s, true); return; }
+  if (s.failOnce) { const why = s.failOnce; s.failOnce = ""; s.state = "failed"; s.gives.forEach(g => R[g].state = "empty"); select(a.id); line(a.name, `I stopped: ${why}.`, [["Go on", () => { s.state = "todo"; running = true; paint(); }, true]]); return; }
+  const adj = s.mode === "adjust"; s.spent += Math.round(s.cr * (adj ? 0.25 : 1)); s.state = "done"; s.mode = ""; if (backOn === a.id) backOn = "";
+  for (const g of s.gives) { const r = R[g]; r.v = Math.max(1, r.v + (adj ? 1 : r.v ? 0 : 1)); r.state = r.approval && !adj ? "approval" : "ready"; if (r.state === "approval") askApproval(r, s); }
+  if (s.sendBack) { const b = byA[s.sendBack]; s.sendBack = ""; backOn = b.id; b.steps.forEach(recheck); recheck(s); show(b); line(a.name, `Two things are laid over each other at 1:12: a subtitle and a meme. I sent it back to <b>${b.name}</b>. Nothing for you to do.`); }
+  timeline(); if (!sel || (R[sel] && R[sel].stage)) preview();
 }
 function tick() {
   if (running) {
-    for (const a of AG) if (a.state === "working") { a.left -= 0.2 * SPEED; if (a.left <= 0) finish(a); }
-    for (const a of AG) { if (a.state !== "idle" && a.state !== "check") continue; if (!a.reads.every(ready)) continue;
-      if (a.paid && !a.allowed) { a.was = a.state; a.state = "ask"; select(a.id); show(a); line(a.name, "Make the voice? It is a paid service: about 60 credits for this video.", [["Make the voice", () => { a.allowed = true; a.state = a.was; running = true; paint(); }, true], ["Not now", () => { }]]); continue; }
-      start(a); }
-    if (!askedSide && ready("side_ask") && R.side.state === "empty") { askedSide = true; R.side.state = "give"; show(R.side); const give = how => () => { R.side.state = "ready"; R.side.v = 1; $("#sideitem").hidden = how === "none"; running = true; paint(); };
-      line("Script writer", "The script needs side footage: 2 short clips. Record them and drop them on <b>Side footage</b>.", [["I dropped them", give("some"), true], ["Go without", give("none")]]); }
-    if (!announced && AG.every(a => a.state === "done") && Object.values(R).every(r => r.state === "ready")) { announced = true; running = false; select("final"); show(R.final); line("Final reviewer", "The video is finished. To change something, click what it is about (a resource or an agent) and write your note."); }
+    for (const s of STEPS) if (s.state === "working") { s.left -= 0.2 * SPEED; if (s.left <= 0) finish(s); }
+    for (const s of STEPS) if ((s.state === "todo" || s.state === "check") && s.reads.every(ready) && (s.i === 0 || s.agent.steps[s.i - 1].state === "done")) start(s);
+    if (!askedSide && ready("side_ask") && R.side.state === "empty") { askedSide = true; R.side.state = "give"; show(R.side); tab("mat"); const give = how => () => { R.side.state = "ready"; R.side.v = 1; $("#sideitem").hidden = how === "none"; running = true; paint(); };
+      line("Script writer", "The script needs side footage: 2 short clips. Record them and drop them on <b>Side footage</b>. The rest goes on meanwhile.", [["I dropped them", give("some"), true], ["Go without", give("none")]]); }
+    if (!announced && STEPS.every(s => s.state === "done") && Object.values(R).every(r => r.state === "ready")) { announced = true; running = false; select("final"); show(R.final); line("Final reviewer", "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note."); }
   }
   paint();
 }
 setInterval(tick, 200);
 
 // ---------- choosing: details, chat, preview ----------
-function select(id) { sel = id; pendingNote = ""; const a = byA[id], r = R[id]; $("#who").textContent = a ? a.name : r && r.maker ? byA[r.maker].name : "Video"; $("#say").placeholder = r && r.maker ? "Your note on " + r.name : "Write to " + $("#who").textContent; if (id) tab("det"); details(); preview(); paint(); }
+function select(id, keepTime) { sel = id; pendingNote = ""; if (!keepTime) at = null; ask(); if (id) tab("det"); details(); preview(); timeline(); paint(); }
 function tab(t) { document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t)); $("#mat").hidden = t !== "mat"; $("#det").hidden = t !== "det"; }
 const tagOf = id => `<span class="tag ${R[id].type || ""}">${R[id].name}</span>`;
 function details() {
   const d = $("#det"), a = byA[sel], r = R[sel];
   if (a) {
-    d.innerHTML = `<h3>${a.name}<span>${a.sub || ""}</span></h3><div class="kv">
-      <div>Kind</div><div>${a.kind === "crew" ? `A crew of ${a.n} subagents · ${a.model}` : a.kind === "tool" ? "A tool: code, no model" : "One model · " + a.model}</div>
+    const st = stateOf(a); let n = 0;
+    d.innerHTML = `<h3>${a.name}</h3><div class="kv">
+      <div>Kind</div><div>${a.kind === "crew" ? `A crew of subagents · ${a.model} · ${a.crew}` : a.kind === "tool" ? "A tool: code, no model" : "One model · " + a.model}</div>
       ${a.rule ? `<div>Rules of assigning</div><div>${a.rule}</div>` : ""}
       <div>Reads</div><div>${a.reads.map(tagOf).join("")}${(a.fixed || []).map(x => `<span class="tag fixed">${x}</span>`).join("")}</div>
-      ${a.always ? `<div>Always gets</div><div><span class="tag">Script</span><span class="tag">Voice timeline</span></div>` : ""}
-      <div>Works</div><div>${a.works.map((w, i) => `${i + 1}. ${w}`).join("<br>")}</div>
-      <div>Gives</div><div>${a.gives.map(g => tagOf(g) + (R[g].approval ? " <span class='faint'>needs your approval</span><br>" : "")).join("")}</div>
-      <div>Instructions</div><div class="dim">its skill text <button>Open</button></div>
-      <div>Examples</div><div class="dim">${a.kind === "tool" ? "none" : "the approved outputs it copies from"}</div>
-      <div>Checks</div><div class="dim">${a.kind === "tool" ? "every line was heard" : "what is tested before its work is passed on"}</div>
-      <div>Learnt rules</div><div class="dim">none yet</div>
-      <div>When it breaks</div><div class="dim">tries once more, then stops and tells you; its earlier work is kept</div>
-      <div>Now</div><div>${AT[a.state]}${a.spent ? " · " + a.spent.toLocaleString("en") + " credits" : ""}</div></div>
-      <div class="acts"><button id="again" ${a.state === "done" ? "" : "disabled"}>Run again from here</button></div>`;
-    $("#again").onclick = () => { a.state = "check"; a.gives.forEach(g => R[g].state = "check"); for (const b of downstream(a.gives[0])) if (b.state === "done") { b.state = "check"; b.gives.forEach(g => R[g].state = "check"); } for (const g of a.gives) for (const b of downstream(g)) if (b.state === "done") { b.state = "check"; b.gives.forEach(x => R[x].state = "check"); } announced = false; running = true; paint(); details(); };
+      ${a.always ? `<div>Always gets</div><div><span class="tag">Model script</span><span class="tag">Voice timeline</span></div>` : ""}
+      <div>Works</div><div>${a.steps.map((s, i) => (i ? `<span class="faint">after your approval of ${R[s.after].name}</span><br>` : "") + s.works.map(w => `${++n}. ${w}`).join("<br>")).join("<br>")}</div>
+      <div>Gives</div><div>${a.steps.flatMap(s => s.gives).map(g => tagOf(g) + (R[g].approval ? " <span class='faint'>stops for your approval</span><br>" : "")).join("")}</div>
+      ${a.finds ? `<div>When it finds a problem</div><div>${a.finds}</div>` : ""}
+      <div>When it breaks</div><div class="dim">tries once more, then stops and tells you; what it made is kept</div>
+      <div>After a note</div><div class="dim">keeps its earlier work, changes only what the note touches, then waits for your approval</div>
+      <div>Now</div><div>${AT[st]}${spentOf(a) ? " · " + spentOf(a).toLocaleString("en") + " credits" : ""}</div></div>
+      <div class="acts"><button id="again" ${st === "done" ? "" : "disabled"}>Run again from here</button><a href="folders.html#Among Us Short">Its instructions, examples and checks are in the skill</a></div>`;
+    $("#again").onclick = () => { for (const s of a.steps) { recheck(s); s.gives.forEach(g => downstream(g).filter(x => x.state === "done").forEach(recheck)); } announced = false; running = true; paint(); details(); };
   } else if (r) {
-    const readers = AG.filter(x => x.reads.includes(r.id)).map(x => x.name);
+    const readers = [...new Set(STEPS.filter(s => s.reads.includes(r.id)).map(s => s.agent.name))];
     d.innerHTML = `<h3>${r.name}<span>${r.v > 1 ? "v" + r.v : ""}</span></h3><div class="kv">
       <div>Type</div><div>${r.type === "variable" ? "variable: you give it" : "made in the workflow"} · ${r.kind}</div>
-      <div>Made by</div><div>${r.maker ? byA[r.maker].name : "you"}</div>
-      <div>Read by</div><div>${readers.length ? [...new Set(readers)].join(", ") : "nobody: it is a result"}</div>
-      ${r.approval ? "<div>Gate</div><div>waits for your approval before it is passed on</div>" : ""}
+      ${r.about ? `<div>What it is</div><div>${r.about}</div>` : ""}
+      <div>Made by</div><div>${r.maker ? r.maker.agent.name : "you"}</div>
+      <div>Read by</div><div>${readers.length ? readers.join(", ") : "nobody: it is a result"}</div>
+      ${r.approval ? "<div>Gate</div><div>the work stops here for your approval; what leaves the gate comes after</div>" : ""}
       <div>Now</div><div>${RT[r.state]}</div>
       <div>Your notes</div><div>${r.notes.length ? r.notes.map((n, i) => `v${i + 2}: "${n.replace(/</g, "&lt;")}"`).join("<br>") : "<span class='dim'>none</span>"}</div></div>
       <div class="acts">${r.state === "approval" ? '<button class="prim" id="ap">Approve</button>' : ""}${r.maker ? `<button id="fb" ${["ready", "approval"].includes(r.state) ? "" : "disabled"}>Give feedback</button>` : ""}</div>`;
@@ -325,21 +375,21 @@ function details() {
   } else d.innerHTML = `<div class="dim">Click an agent or a resource in the workflow.</div>`;
 }
 function preview() {
-  const r = R[sel], p = $("#pv"); let stage = Math.max(0, ...Object.values(R).filter(x => x.stage && ["ready", "check"].includes(x.state)).map(x => x.stage));
+  const r = R[sel], p = $("#pv"); let stage = Math.max(0, ...Object.values(R).filter(x => x.stage && has(x.id)).map(x => x.stage));
   if (r && !r.stage && r.kind !== "video" && r.state !== "empty" && r.state !== "making") {
-    $("#pwhat").textContent = r.name + (r.v > 1 ? " v" + r.v : ""); const parts = r.id === "script" || r.id === "model_script" ? ["Hook", "Bridge", "The first clue", "The second clue", "The catch", "The ending"] : ["", "", "", ""];
+    $("#pwhat").textContent = r.name + (r.v > 1 ? " v" + r.v : ""); const parts = r.id === "script" || r.id === "model_script" ? PARTS.map(x => x[1]) : ["", "", "", ""];
     p.innerHTML = `<div class="paper"><h4>${r.name}${r.v > 1 ? " · v" + r.v : ""}</h4>${parts.map((t, i) => `${t ? `<div class="p">${i + 1} · ${t}</div>` : ""}<div class="ln${r.v > 1 && i === 2 ? " new" : ""}" style="width:${88 - i * 7}%"></div><div class="ln" style="width:${62 + i * 5}%"></div>`).join("")}${r.v > 1 ? '<div class="p">The marked line is what your note changed.</div>' : ""}</div>`; return;
   }
-  if (r && r.stage && ["ready", "check", "approval"].includes(r.state)) stage = r.stage;
+  if (r && r.stage && has(r.id)) stage = r.stage;
   const names = ["", "Blank, with the voice", "The cut, with the voice", "With the effects", "With the animation", "With subtitles and music"];
-  $("#pwhat").textContent = stage ? names[stage] : ""; $("#ptime").textContent = stage ? "00:00 / 02:48" : "00:00 / 00:00";
-  p.innerHTML = stage ? `<div class="frame">${stage >= 2 ? '<div class="foot"></div>' : ""}${stage >= 3 ? '<div class="fxb"></div>' : ""}${stage >= 4 ? '<div class="anb"></div>' : ""}${stage >= 5 ? '<div class="sub"></div>' : ""}<div class="wave">${Array.from({ length: 34 }, (_, i) => `<i style="height:${25 + Math.round(70 * Math.abs(Math.sin(i * 1.7)))}%"></i>`).join("")}</div><div class="lab">${names[stage]}</div></div>` : `<div class="none">No video yet</div>`;
+  $("#pwhat").textContent = stage ? names[stage] : ""; $("#ptime").textContent = stage ? clock(at || 0) + " / " + clock(LONG) : "0:00 / 0:00";
+  p.innerHTML = stage ? `<div class="frame">${stage >= 2 ? '<div class="foot"></div>' : ""}${stage >= 3 ? '<div class="fxb"></div>' : ""}${stage >= 4 ? '<div class="anb"></div>' : ""}${stage >= 5 ? '<div class="sub"></div>' : ""}<div class="wave">${Array.from({ length: 34 }, (_, i) => `<i style="height:${25 + Math.round(70 * Math.abs(Math.sin(i * 1.7 + (at || 0))))}%"></i>`).join("")}</div><div class="lab">${names[stage]}</div></div>` : `<div class="none">No video yet</div>`;
 }
 
 // ---------- hands: clicks, dragging, the buttons ----------
-canvas.addEventListener("click", e => { const n = e.target.closest(".card, .chip"); if (moved) return; select(n ? n.dataset.id : ""); if (!n) { $("#who").textContent = "Video"; $("#say").placeholder = "Write to the video"; } });
 let moved = false, grab = null;
-scroll.addEventListener("mousedown", e => { if (e.target.closest(".card, .chip")) return; grab = { x: e.clientX, l: scroll.scrollLeft }; moved = false; scroll.classList.add("drag"); });
+canvas.addEventListener("click", e => { const n = e.target.closest(".card, .chip, .gate"); if (moved) return; select(n ? n.dataset.id : ""); });
+scroll.addEventListener("mousedown", e => { if (e.target.closest(".card, .chip, .gate")) return; grab = { x: e.clientX, l: scroll.scrollLeft }; moved = false; scroll.classList.add("drag"); });
 addEventListener("mousemove", e => { if (!grab) return; if (Math.abs(e.clientX - grab.x) > 3) moved = true; scroll.scrollLeft = grab.l - (e.clientX - grab.x); });
 addEventListener("mouseup", () => { grab = null; scroll.classList.remove("drag"); setTimeout(() => moved = false); });
 scroll.addEventListener("wheel", e => { scroll.scrollLeft += e.deltaY || e.deltaX; e.preventDefault(); }, { passive: false });
@@ -351,28 +401,28 @@ $("#run").onclick = () => { running = !running; paint(); };
 $("#follow").onclick = e => { follow = !follow; e.target.classList.toggle("on", follow); };
 $("#legendb").onclick = e => { $("#legend").hidden = !$("#legend").hidden; e.target.classList.toggle("on", !$("#legend").hidden); };
 $("#notes").onclick = () => line("Video", NOTES.length ? NOTES.map(n => `${n.open ? "open" : "closed"} · on ${R[n.on].name}: "${n.text.replace(/</g, "&lt;")}"`).join("<br>") : "No notes yet.");
-$("#full").onclick = e => { $("#app").classList.toggle("chatfull"); e.target.classList.toggle("on"); size(); };
+$("#full").onclick = e => { $("#app").classList.toggle("chatfull"); e.target.classList.toggle("on"); size(); timeline(); };
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => tab(b.dataset.tab));
 $("#send").onclick = send; $("#say").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
-addEventListener("resize", size); size(); details(); preview(); paint();
+addEventListener("resize", () => { size(); timeline(); }); size(); details(); preview(); timeline(); paint();
 
-// ---------- for pictures of one moment: "workflow page.html#shot=script" (start, note, middle, broke, done, adjust, chat) ----------
+// ---------- for pictures of one moment: "workflow page.html#shot=script" (start, note, broke, plan, back, done, adjust, chat) ----------
 const shot = (location.hash.match(/shot=(\w+)/) || [])[1];
 if (shot) (async () => {
-  SPEED = 10; const wait = async f => { for (let i = 0; i < 400 && !f(); i++) await new Promise(r => setTimeout(r, 50)); }, press = t => { const b = [...document.querySelectorAll("#lines button:not(:disabled)")].filter(x => x.textContent === t).pop(); if (b) b.click(); };
-  const note = async (id, t) => { select(id); $("#say").value = t; send(); await wait(() => R[id].state === "approval"); };
+  SPEED = 10; const wait = async f => { for (let i = 0; i < 600 && !f(); i++) await new Promise(r => setTimeout(r, 50)); }, press = t => { const b = [...document.querySelectorAll("#lines button:not(:disabled)")].filter(x => x.textContent === t).pop(); if (b) b.click(); };
+  const note = async (id, t) => { select(id, true); $("#say").value = t; send(); await wait(() => R[id].state === "approval"); };
   const steps = [
     ["script", async () => { give(); await wait(() => R.script.state === "approval"); }],
     ["note", async () => { await note("script", "The hook gives the answer away. Keep the secret until the catch."); }],
-    ["middle", async () => { press("Approve"); await wait(() => byA.voice_tool.state === "ask"); press("Make the voice"); await wait(() => R.side.state === "give"); press("I dropped them"); await wait(() => R.assign.state === "approval"); }],
-    ["broke", async () => { press("Approve"); await wait(() => byA.fxa.state === "failed"); }],
-    ["done", async () => { press("Try again"); await wait(() => announced); }],
-    ["adjust", async () => { await note("an", "The arrow at 0:42 comes too late. Bring it in with the word."); press("Approve"); await wait(() => byA.sda.state === "working"); running = false; select("sda"); }],
+    ["broke", async () => { press("Approve"); await wait(() => STEPS.some(s => s.state === "failed")); }],
+    ["plan", async () => { press("Go on"); press("I dropped them"); await wait(() => R.assign.state === "approval"); }],
+    ["back", async () => { press("Approve"); await wait(() => backOn && stateOf(byA.sda) === "working"); if (shot === "back") { running = false; select("sda"); } }],
+    ["done", async () => { running = true; await wait(() => announced); }],
+    ["adjust", async () => { at = 42; await note("an", "The arrow comes too late. Bring it in with the word."); press("Approve"); await wait(() => stateOf(byA.sda) === "working"); running = false; select("sda"); }],
   ];
   const to = shot === "chat" ? "done" : shot;
   if (shot === "start") $("#legendb").click(); else for (const [n, f] of steps) { await f(); if (n === to) break; }
-  if (shot === "chat") $("#full").click(); paint();
-  if (location.hash.includes("at=")) scroll.scrollLeft = +location.hash.match(/at=(\d+)/)[1];
+  if (shot === "chat") $("#full").click(); paint(); timeline();
   document.title = "ready";
 })();
 </script>
