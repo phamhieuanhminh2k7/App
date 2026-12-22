@@ -48,7 +48,7 @@ const needed = () => V ? V.skill.resources.filter(r => r.type === "variable" && 
 function status() {
   if (!V) return; const { skill: s, run: r } = V, w = s.agents.filter(a => stateOf(r, a) === "working").map(a => a.name), n = waiting(s, r).length, need = needed(), b = el<HTMLButtonElement>("run"), f = el<HTMLButtonElement>("fstatus"), on = r.state === "running";
   b.textContent = on ? "■ Stop" : "▶ Run"; b.disabled = !on && (need.length > 0 || r.state === "finished" || !s.agents.length); f.classList.toggle("call", n > 0); f.disabled = !n;
-  f.textContent = !s.agents.length ? "No agents" : need.length ? `Needs ${need.map(x => x.name).join(", ")}` : n ? `Waits for you: ${n}${w.length ? ` · working: ${w.join(", ")}` : ""}` : w.length ? `Working: ${w.join(", ")}` : r.state === "finished" ? "Finished" : on ? "Running" : r.state === "new" ? "Ready to run" : "Stopped";
+  f.textContent = !s.agents.length ? "No agents" : need.length ? `Needs ${need.map(x => x.name).join(", ")}` : n ? `Waits for you: ${n}${w.length ? ` · working: ${w.join(", ")}` : ""}` : r.state === "stopped" ? "Stopped" : w.length ? `Working: ${w.join(", ")}` : r.state === "finished" ? "Finished" : on ? "Running" : "Ready to run";
   el("fcredits").textContent = r.credits ? credits(r.credits) : ""; el("notes").textContent = `Notes ${r.notes.filter(x => x.open).length}`;
 }
 const act = (what: string, body: object = {}) => post(`flow/video/${what}`, { video: name, ...body });
@@ -114,7 +114,7 @@ function ofRes(d: HTMLElement, x: Res) {
   if (q.state === "approval") acts.append(button("Approve", () => void act("approve", { resource: x.id }), "main")); if (m) acts.append(button("Give feedback", writeNote, "", !["ready", "approval"].includes(q.state)));
   const mine = x.type === "variable" && ["empty", "give"].includes(q.state), words = mine && x.kind === "text" ? make("textarea", "words") as HTMLTextAreaElement : null;
   if (words) { words.rows = 6; words.setAttribute("aria-label", x.name); acts.append(button("Give", () => { if (words.value.trim()) { const t = words.value.trim(); words.blur(); void give(x.id, { text: t }); } }, "main")); } else if (mine && (q.state === "give" || !x.asked_by)) acts.append(button("Choose...", b => giveMenu(b, x.id), "main")); if (mine && q.state === "give") acts.append(button("Go without", () => void give(x.id, null)));
-  d.append(h3(x.name, q.v > 1 ? `v${q.v}` : ""), kv(["Now", make("span", `now-${q.state}`, RES_SAYS[q.state])], ["Type", `${x.type === "variable" ? "Variable: you give it" : "Made in the workflow"} · ${x.kind}`], x.about ? ["What it is", x.about] : null, ["Made by", m ? agent(m) : "you"], ["Read by", ...(readers.length ? readers.map(agent) : ["nobody: a result"])], x.gate ? ["Gate", "Stops for your approval"] : null, m ? ["Your notes", notes] : null)); if (words) d.append(words); d.append(acts);
+  d.append(h3(x.name, q.v > 1 ? `v${q.v}` : ""), kv(["Now", make("span", `now-${q.state}`, q.state === "empty" && !m ? "not given yet" : RES_SAYS[q.state])], ["Type", `${x.type === "variable" ? "Variable: you give it" : "Made in the workflow"} · ${x.kind}`], x.about ? ["What it is", x.about] : null, ["Made by", m ? agent(m) : "you"], ["Read by", ...(readers.length ? readers.map(agent) : ["nobody: a result"])], x.gate ? ["Gate", "Stops for your approval"] : null, m ? ["Your notes", notes] : null)); if (words) d.append(words); d.append(acts);
 }
 
 // ---------- the preview: the video, or the words of what is chosen ----------

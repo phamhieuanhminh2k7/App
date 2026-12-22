@@ -112,7 +112,7 @@ function editAgent(E: HTMLElement, a0: Agent) {
     a0.kind === "crew" ? ["Crew", field(a0.crew?.size ?? "", v => live(a => { a.crew = { rule: a.crew?.rule ?? "", size: v }; }), () => set({ crew: A().crew }, false))] : null,
     a0.kind === "crew" ? ["Rules of assigning", field(a0.crew?.rule ?? "", v => { A().crew = { size: A().crew?.size ?? "", rule: v }; }, () => set({ crew: A().crew }, false), "", 4)] : null,
     ["Reads", fixed], ["Always gets", always],
-    ["When it breaks", pick([["retry_once", "Try once more, then stop"], ["stop", "Stop at once"]], a0.breaks, v => set({ breaks: v }), "", "When it breaks")], ["After a note", make("div", "plain", "Keeps its work, changes what the note touches, waits for approval")],
+    ["When it breaks", pick([["retry_once", "Once more, then stop"], ["stop", "Stop at once"]], a0.breaks, v => set({ breaks: v }), "", "When it breaks")], ["After a note", make("div", "plain", "Keeps its work, changes what the note touches, waits for approval")],
     a0.finds || back.length ? ["When it finds a problem", pick([["send_back", "Sends it back by itself"], ["tell_me", "Tells me"]], a0.finds ?? "send_back", v => set({ finds: v }), "", "When it finds a problem")] : null));
   // its works, step by step
   const mod = (f: (L: Step[]) => void) => { const L = steps(A()); f(L); set({ steps: joined(L) }); }; let n = 0;

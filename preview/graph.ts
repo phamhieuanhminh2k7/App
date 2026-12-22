@@ -72,7 +72,7 @@ export function route(W: Wire[], BOX: Record<string, Box>): Map<Wire, P[]> {
   const ins = new Map<string, Wire[]>(), outs = new Map<string, number>(), port = new Map<Wire, number>();
   for (const w of W) { if (w.kind === "back" || w.kind === "gate") continue; (ins.get(w.b) ?? ins.set(w.b, []).get(w.b)!).push(w); outs.set(w.a, (outs.get(w.a) ?? 0) + 1); }
   for (const [id, L] of ins) {      // each line into a box has its own height, straight from where it comes when it can be
-    const b = BOX[id], lo = b.y - b.h / 2 + 10, hi = b.y + b.h / 2 - 10; if (L.length === 1) { const y = BOX[L[0].a].y; port.set(L[0], y > lo && y < hi && b.h > 40 ? y : b.y); continue; }
+    const b = BOX[id], lo = b.y - b.h / 2 + 7, hi = b.y + b.h / 2 - 7; if (L.length === 1) { const y = BOX[L[0].a].y; port.set(L[0], y > lo && y < hi && b.h > 40 ? y : b.y); continue; }
     L.sort((p, q) => BOX[p.a].y - BOX[q.a].y || BOX[q.a].x - BOX[p.a].x); const gap = Math.min(9, (hi - lo) / (L.length - 1)), Y = L.map(w => Math.max(lo, Math.min(hi, BOX[w.a].y)));
     for (let i = 1; i < Y.length; i++) Y[i] = Math.max(Y[i], Y[i - 1] + gap); if (Y[Y.length - 1] > hi) { Y[Y.length - 1] = hi; for (let i = Y.length - 2; i >= 0; i--) Y[i] = Math.min(Y[i], Y[i + 1] - gap); }
     L.forEach((w, i) => port.set(w, Y[i]));
@@ -215,6 +215,7 @@ export class Graph {
     v.addEventListener("wheel", e => { e.preventDefault(); this.canvas.classList.remove("glide"); if (e.shiftKey) this.pan.y -= e.deltaY || e.deltaX; else this.pan.x -= e.deltaY || e.deltaX; this.clamp(); this.frame(); this.onPan(); }, { passive: false });
     let down = false; const jump = (e: PointerEvent) => { const b = this.mini.getBoundingClientRect(); this.canvas.classList.remove("glide"); this.pan.x = v.clientWidth / 2 - ((e.clientX - b.left) / b.width * this.XW + this.X0) * this.scale; this.clamp(); this.frame(); this.onPan(); };
     this.mini.addEventListener("pointerdown", e => { down = true; jump(e); }); addEventListener("pointermove", e => { if (down) jump(e); }); addEventListener("pointerup", () => { down = false; });
+    if (this.edit) addEventListener("resize", () => { if (v.clientHeight) this.fit(0.92, 0.7); });
     let w = 0, h = 0; new ResizeObserver(() => { const a = v.clientWidth, b = v.clientHeight; if (a === w && b === h) return; const first = !h; w = a; h = b; if (!b) return; if (first) this.home(); else if (this.edit) this.frame(); else this.fit(); }).observe(v);
   }
 }

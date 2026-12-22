@@ -38,7 +38,7 @@ body { font-size: 13px; line-height: 1.35; } #top { height: 32px; margin: 0 6px;
 
 /* a skill */
 #skillpage { grid-template-columns: 250px minmax(0, 1fr) 340px; grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "tree build talk" "tree edit talk"; } body.wide #skillpage { grid-template-columns: minmax(0, 1fr) 340px; grid-template-areas: "build talk" "edit talk"; } body.wide #tree { display: none; }
-#build { grid-area: build; } #edit { grid-area: edit; height: min(424px, 50vh); } #edit.small { height: 196px; } #talk { grid-area: talk; } #build > .head { gap: 6px; } #build .vr { width: 1px; height: 18px; background: var(--line2); flex: none; } #branch { flex: 0 1 auto; }
+#build { grid-area: build; } #edit { grid-area: edit; height: min(424px, 50vh); } #edit.small { height: 214px; } #talk { grid-area: talk; } #build > .head { gap: 6px; } #build .vr { width: 1px; height: 18px; background: var(--line2); flex: none; } #branch { flex: 0 1 auto; }
 #sname { font-weight: 600; background: none; border-color: transparent; border-radius: 6px; width: 140px; min-width: 60px; padding: 3px 5px; } #sname:hover, #sname:focus { border-color: var(--line2); }
 #sstatus { position: absolute; left: 10px; bottom: 8px; max-width: 80%; font-size: 12px; padding: 3px 9px; border-radius: 6px; background: var(--card); border: 1px solid var(--line2); color: var(--soft); pointer-events: none; } #sstatus:empty { display: none; }
 .menu .choice .sample { flex: none; width: 46px; height: 14px; }
@@ -68,8 +68,11 @@ body.reading #picture, body.reading #over { visibility: hidden; } #paper { posit
 #fstatus { background: none; border: 0; padding: 3px 2px; color: var(--soft); overflow: hidden; text-overflow: ellipsis; min-width: 0; opacity: 1; } #flow > .head #fstatus:hover { background: none; } #fstatus.call { color: var(--warn); text-decoration: underline dotted; } #fcredits { color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
 #left .body, #talk .body, #edit, #tree .body, #right footer, #right #log { zoom: var(--z); }
 
+@container (max-width: 460px) { #mid nav { grid-template-columns: auto auto minmax(0, 1fr); gap: 8px; } }
+body:not([data-page=video]) #status:not(.bad) { visibility: hidden; }
+
 /* full screen: the picture alone, its buttons and the timeline when the mouse moves */
 body.full #top, body.full #left, body.full #right, body.full #flow { display: none; } body.full #videopage { display: block; inset: 0; padding: 0; background: #000; } body.full #mid, body.full #line { border: 0; border-radius: 0; background: none; } body.full #mid { position: absolute; inset: 0; } body.full #mid > .head { display: none; } body.full #mid #stage { position: absolute; inset: 0; padding: 0; } body.full #picture { border-radius: 0; } body.full #cover { background: #000; } body.full #paper { display: none; }
 body.full #mid nav { position: absolute; left: 0; right: 0; bottom: 106px; z-index: 3; border: 0; transition: opacity .25s; background: linear-gradient(transparent, #000a 40%); color: #eceef1; } body.full #mid nav #time, body.full #mid nav .quiet { color: #eceef1; } body.full #line { position: absolute; left: 0; right: 0; bottom: 0; height: 106px; z-index: 3; background: #000a; transition: opacity .25s; } body.full.still { cursor: none; } body.full.still #mid nav, body.full.still #line { opacity: 0; }
-@media (max-width: 1400px) { #skillpage { grid-template-columns: 210px minmax(0, 1fr) 280px; } body.wide #skillpage { grid-template-columns: minmax(0, 1fr) 280px; } }
+@media (max-width: 1400px) { #edit .kv { grid-template-columns: 72px minmax(0, 1fr); } #skillpage { grid-template-columns: 210px minmax(0, 1fr) 280px; } body.wide #skillpage { grid-template-columns: minmax(0, 1fr) 280px; } }
 @media (prefers-reduced-motion: reduce) { .canvas.glide { transition: none !important; } }
