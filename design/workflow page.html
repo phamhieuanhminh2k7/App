@@ -426,7 +426,7 @@ if (shot) (async () => {
   ];
   const to = shot === "chat" ? "done" : shot;
   if (shot === "start") $("#legendb").click(); else for (const [n, f] of steps) { await f(); if (n === to) break; }
-  if (shot === "chat") $("#full").click(); paint(); timeline();
+  if (shot === "chat") $("#full").click(); size(); const n = node(sel); if (n) scroll.scrollLeft = (n.x + n.w / 2) * scale - scroll.clientWidth / 2; paint(); timeline();
   document.title = "ready";
 })();
 </script>
