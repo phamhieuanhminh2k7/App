@@ -194,6 +194,20 @@ such an agent is a hole in the design.
   make changes of almost everything ... reduce the resolution, zoom out, and so on." The limits of somebody else's
   tool are not boundaries when Claude can make the tool. His Minecraft work is in `D:\Claude\Minecraft`; a running
   game window is fine with him.
+- **2026-12-22. Research that was made for building ends with the proposal to build.** After the six breakdowns and
+  the learner page I closed with two small open points. "Like, why didnt you tell me or ask me for you to go fix or
+  add functions? That was what the research before was for?" I had even written "nothing is built until you choose
+  which gaps to close" and then never put that choice in front of him. When findings are in, the last thing in my
+  message is: what I would build, in which order and why, what stays untouched, what it costs, and the plain
+  question whether to start. Waiting for his go does not mean keeping quiet about the next step.
+- **2026-12-22. A note is not a rule for every video.** "Another thing I noticed from agents is that it will take
+  the feedbacks too seriously. I dont want this to happen in my app." Two cases from his Among Us work: he wanted
+  plot-twist words like "dang it" and "what" so people stay longer, and the agent "tried to force those 2 plot twists
+  in every single video which sounds really awkward"; he wanted a way to see who is in the lobby for one type of
+  video where he tracks everybody's position, "and for every video now, it made that dashboard even as it is not the
+  same type". So a note has a REACH (this video; this kind of video; where it fits; always) and a REASON (people stay
+  longer; I track positions). Keep both with it. A note alone never becomes "always". The same holds for Claude
+  working with him: what he asks for once is for that case, unless he says it is a rule.
 - **2026-12-22. When he says "they are my suggestions only, I am not sure how, and what they are"**, the idea is his
   to hold loosely and mine to make exact: say what each suggestion would BE in the app (what it is, what goes in,
   what comes out, when it acts), tie it to what was already found, and let him correct. Do not hand the question back.
