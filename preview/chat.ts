@@ -246,7 +246,7 @@ export function start(p: Post, about: () => string, picks: () => Group[], note: 
   addEventListener("paste", e => { const L = [...(e.clipboardData?.files ?? [])]; if (L.length) { e.preventDefault(); void add(L); } });
   let deep = 0; const has = (e: DragEvent) => !!e.dataTransfer?.types.includes("Files"), off = () => { deep = 0; el("drop").hidden = true; };
   addEventListener("dragenter", e => { if (has(e)) { deep++; close(); el("drop").hidden = false; } }); addEventListener("dragleave", e => { if (has(e) && --deep <= 0) off(); }); addEventListener("dragover", e => { if (has(e)) e.preventDefault(); });
-  addEventListener("drop", e => { if (!has(e)) return; e.preventDefault(); off(); void add([...e.dataTransfer!.files]); });
+  addEventListener("drop", e => { if (!has(e)) return; const taken = e.defaultPrevented; e.preventDefault(); off(); if (!taken) void add([...e.dataTransfer!.files]); });
   const down = () => { el("down").hidden = log.scrollHeight - log.scrollTop - log.clientHeight < 200; }; log.onscroll = down; new ResizeObserver(down).observe(el("lines")); el("down").onclick = () => log.scrollTo({ top: log.scrollHeight, behavior: "smooth" });
   setInterval(() => { tick(); passed(); }, 1000); buttons();
 }

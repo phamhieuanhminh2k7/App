@@ -238,7 +238,8 @@ def make(text, voice, style="", speed=1.0, svc="google", skill=None, video=None,
 # ---------- the voice file: blocks, each with its voice ----------
 # ## NN <part>          the block (two digits from 01)
 # Voice: <role>        (optional; a role of the skill's `sound.voice.roles`, or a stock voice name; default: narrator)
-# Say: <the exact words>      How: <the acting>      Pace: <words a minute, 0 = not recorded>      Loud: <dB>      Gap: <seconds after>      Keep: <optional>
+# Say: <the exact words>      How: <the acting>      Pace: <words a minute, 0 = its own speed, or not recorded when How says so>      Loud: <dB>      Gap: <seconds after>      Keep: <optional: pauses kept inside>
+# Base: <optional: its own character line instead of the narrator's>
 BLOCK = re.compile(r"^##\s+(\d+)\s+(.*)$")
 def parse(text):
     """voice file -> [{n, part, voice, say, how, pace, loud, gap}]"""
@@ -247,7 +248,7 @@ def parse(text):
         m = BLOCK.match(line.strip())
         if m: cur = {"n": int(m[1]), "part": m[2].strip(), "voice": "narrator", "say": "", "how": "", "pace": 0, "loud": 0.0, "gap": 0.12}; out.append(cur); continue
         if cur is None: continue
-        m = re.match(r"^(Voice|Say|How|Pace|Loud|Gap|Keep):\s*(.*)$", line.strip())
+        m = re.match(r"^(Voice|Say|How|Pace|Loud|Gap|Keep|Base):\s*(.*)$", line.strip())
         if not m: continue
         k, v = m[1].lower(), m[2].strip()
         try: cur[k] = float(v) if k in ("pace", "loud", "gap", "keep") else v

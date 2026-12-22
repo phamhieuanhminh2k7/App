@@ -4,7 +4,7 @@
 # All calls of one list happen, or none does. The answer says what was done, what to watch out for, and the video's length.
 # new, bring_in, style, mark, add, end, show are here; remove, cut, trim, move, set, replace, find, undo, redo in changes.py.
 # FUNCTIONS.md explains each in plain words.
-import os, sys, json, copy, hashlib, inspect
+import os, sys, json, copy, time, hashlib, inspect
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(os.path.dirname(HERE), "tools")]
 import check, measure, analysis
 from check import Refused, Project
@@ -30,7 +30,11 @@ def write_measured(path, m):
     save(path, '{"format": 1, "resources": {\n' + ",\n".join(f"{line(k)}: {line(v)}" for k, v in m["resources"].items()) + "\n}}\n")
 def save(path, text):
     with open(path + ".new", "w", encoding="utf-8", newline="\n") as f: f.write(text)
-    os.replace(path + ".new", path)
+    for k in range(20):                                                       # Windows: somebody who reads the old file at this moment holds it: a moment later it is free
+        try: os.replace(path + ".new", path); return
+        except PermissionError:
+            if k == 19: raise
+            time.sleep(0.05 * (k + 1))
 
 class Edit(Changes):
     def __init__(self, path):
