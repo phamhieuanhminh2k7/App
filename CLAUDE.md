@@ -60,6 +60,28 @@ The owner's own app for making videos with agents, on this PC (a Python server a
 - It is a test. The owner's real videos are still made in their own folders (`D:\Claude\Among us (2)` and the others on
   the map in `D:\Claude\CLAUDE.md`). The only skill is "Among Us Short".
 
+## The night of 23 December 2026 (second PC): eight kinds, and the first real runs of build 2
+- `research\three kinds\` holds EIGHT kinds of video (the folder kept its first name): 2D animation, long talk cut,
+  screen tutorial, gameplay highlights, faceless stock short, cooking short, product review, data story. Each has a
+  `BREAKDOWN.md`, a `WORKFLOW.md` made by the skill `workflow-builder` (its data in `work\flow.py`, checked by the
+  builder), and `boxes.png`. Three were researched without pictures: read their `SEEN AFTERWARDS.md` first.
+- Start with `GAPS OF EIGHT KINDS.md` (gaps and missing tools by how many kinds need them), `THE BUILDER.md` (the
+  agent the owner wants inside the app, on paper), `SKILL NOTES.md` (how the skill held up), `ENGINE REPAIRS.md`.
+- **Build 2 ran with real models for the first time**, in test copies of the app with no gates: an animation twice
+  (four Opus agents; 2,695 then 1,510 credits) and a cut from a 71-minute podcast three times (427 to 777 credits).
+  All finished at the first try. What each run showed and cost: `work\real run.md` in those two kinds.
+  The scripts: `work\run_in_app.py`, `run_in_app_2.py`. The tools of the talk cut: `engine\flow_tools_talk.py`.
+- Seven faults those runs showed are repaired with checks; what is still wrong is listed at the end of each
+  `real run.md` (the yes is asked before a reviewer has read the new version; the yes locks the whole list; closing
+  words cut at 400 letters; a new video is 1 second long; `fresh` and `shape` have no switch on the page).
+- First videos by hand in each kind's `result\`: data story (v2 is the corrected one), animation, talk cut, tutorial.
+- NOT proven: nobody has watched any of these videos move or listened to them; the owner has judged none.
+- YouTube refuses automated access from this PC (a bot wall): it was not gone around. `tools\watch.mjs` saves picture
+  sheets of a playing video and stops at that wall. The sheets used tonight were taken by Claude in the visible
+  browser and lie in `cache\watch\<id>\`.
+- OneDrive has TWO folders that both look like "Tài liệu" (accents stored differently). Tools given a full path can
+  write into the wrong one: use paths relative to the app's folder.
+
 ## Where things are
 | Place | What |
 |---|---|
