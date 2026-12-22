@@ -19,13 +19,18 @@ The owner's own app for making videos with agents, on this PC (a Python server a
 - Nothing asks before it spends credits. Money on screen is credits (1000 = 1 dollar).
 
 ## Where it stands (2026-12-22)
-- Built for real today: the engine of such workflows and the pages (the skill page = the builder; the video page =
-  materials, preview, chat, timeline, the running workflow). A home page with the projects is being added.
-- Proven with real models: the script (Opus 5.6), notes on it, the gate, the Script writer's four other outputs, the voice
-  with the narrator's character (about 192 words a minute before the pace step), the stop at Google's daily voice limit, a
-  restart in the middle of a run, the one-to-one chat with an agent.
-- NOT proven yet: everything after the voice in a real run (allocator, effects, animation, side things, the reviewers),
-  notes on a finished video, giving a recording through the file window or by dropping it.
+- Built for real today: the engine of such workflows and the pages (the home page = the projects, each opening to its
+  videos; the skill page = the builder; the video page = materials, preview, chat, the timeline under the preview, the
+  running workflow with a row of the agents and their states).
+- Proven with real models: one whole video from the recording to the final review ("I Guarded a Dead Button",
+  `projects\test_1_the_crewmate_game`, 7,780 credits, about 35 minutes of work without the wait for the voice limit):
+  the script (Opus 5.6), notes on it, the gates, the voice with the narrator's character (217 words a minute, the owner's
+  own video 05 has 210), the stop at Google's daily voice limit and the going on, a restart in the middle of a run, the
+  cut, effects, animation, side things, the reviewer sending work back by itself, the one-to-one chat with an agent.
+- NOT proven yet: the owner has not judged that video (the final reviewer gave it 7.5 of 10 with eight proposals); notes
+  on a finished video; giving a recording through the file window or by dropping it; nobody has listened to any sound.
+- `research\` holds the domain studies (how other kinds of video are made and what the app lacks for them): `BRIEF.md`
+  and one folder per domain.
 - It is a test. The owner's real videos are still made in their own folders (`D:\Claude\Among us (2)` and the others on
   the map in `D:\Claude\CLAUDE.md`). The only skill is "Among Us Short".
 
