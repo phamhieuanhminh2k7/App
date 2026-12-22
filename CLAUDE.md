@@ -29,6 +29,13 @@ The owner's own app for making videos with agents, on this PC (a Python server a
   cut, effects, animation, side things, the reviewer sending work back by itself, the one-to-one chat with an agent.
 - NOT proven yet: the owner has not judged that video (the final reviewer gave it 7.5 of 10 with eight proposals); notes
   on a finished video; giving a recording through the file window or by dropping it; nobody has listened to any sound.
+- A stress test ran seven large workflows through the engine with stand-in agents (`research\STRESS TEST.md`); the
+  thirteen faults it found are repaired except one left on purpose (a script changed by a reviewer after approval does
+  not come back to its gate). `python tools\stress_faults.py` shows each case in ten seconds.
+- `research\simulation\` holds seven workflows designed on paper by the skill `workflow-builder` (take the video apart
+  into components, attach them): one `WORKFLOW.md` per kind, `SIDE BY SIDE.md`, and `FOUNDATION.md` (a first, too
+  coarse reading of their overlap: the owner wants it at the level of the smallest boxes, each with its reads, works,
+  gates and who gets what).
 - `research\` holds six domain studies (how other kinds of video are made and what the app lacks for them): start with
   `SYNTHESIS.md` (one page across all six: every study's first need is a list whose rows live alone), then a domain's
   `REPORT.md`. They are designs on paper; none of their workflows has been run in the engine.
