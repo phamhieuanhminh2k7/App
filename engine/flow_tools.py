@@ -543,3 +543,4 @@ def seen_words(files):
             out.append(f"WORDS ON SCREEN IN {os.path.basename(f)} (read by code)\n" + ("\n".join(f"{x.get('first', x.get('at'))}-{x.get('last', '')} s: {str(x.get('text') or x.get('words'))[:120]}" for x in T[:60]) or "none"))
         except Exception as e: print("flow: words of a clip", repr(e), flush=True)
     return "\n\n".join(out)
+import flow_tools_talk                                                        # the tools of a cut from one long talk: they add themselves to TOOLS and CHECKS
