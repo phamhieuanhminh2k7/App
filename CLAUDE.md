@@ -1,0 +1,61 @@
+# The video app (`D:\Claude\App`)
+
+Read this instead of reading the app. Keep it current: when you change something it describes, change the line here in the
+same piece of work, and move the date. Last brought up to date: 2026-12-22.
+
+The owner is not a programmer: plain words, short, results as pictures. He designs the app; discuss before big building.
+
+## What it is
+The owner's own app for making videos with agents, on this PC (a Python server and pages in a window). The idea in his words:
+"for power user"; a PROJECT is a skill: one workflow of agents that makes one kind of video; each VIDEO runs that workflow.
+- **Resources** are what agents read and give (the footage, the script, the voice...). An agent links to resources only, never
+  to another agent. A resource is *variable* (the owner gives it per video) or *made*; an agent's own *fixed* resources
+  (approved scripts, effects, music) live inside the agent.
+- **An agent** has a name, what it reads, its works in order, what it gives. Kinds: one model (Opus 5.6 or Sonnet 5.6), a
+  crew of subagents for simple repeated work, or a tool (code, no model).
+- **A gate** on a resource: the agent's work stops there for the owner's approval; what reads it comes after.
+- **A note** of the owner goes to the agent that made the thing; it keeps its work and changes only what the note touches;
+  the new version waits for approval; the agents after it adjust without redoing. A reviewer may send work back by itself.
+- Nothing asks before it spends credits. Money on screen is credits (1000 = 1 dollar).
+
+## Where it stands (2026-12-22)
+- Built for real today: the engine of such workflows and the pages (the skill page = the builder; the video page =
+  materials, preview, chat, timeline, the running workflow). A home page with the projects is being added.
+- Proven with real models: the script (Opus 5.6), notes on it, the gate, the Script writer's four other outputs, the voice
+  with the narrator's character (about 192 words a minute before the pace step), the stop at Google's daily voice limit, a
+  restart in the middle of a run, the one-to-one chat with an agent.
+- NOT proven yet: everything after the voice in a real run (allocator, effects, animation, side things, the reviewers),
+  notes on a finished video, giving a recording through the file window or by dropping it.
+- It is a test. The owner's real videos are still made in their own folders (`D:\Claude\Among us (2)` and the others on
+  the map in `D:\Claude\CLAUDE.md`). The only skill is "Among Us Short".
+
+## Where things are
+| Place | What |
+|---|---|
+| `Open the app.cmd` | starts the app (its address and key are then in `cache\app.json`) |
+| `engine\flow.py` | the rules of a run: steps, gates, notes, adjusting, sending back, breaking, going on |
+| `engine\flow_skill.py` | a skill in format 2 (`skills\<Name>.flow`, signed; branches hold only what differs; history) |
+| `engine\flow_work.py` | what an agent is told and how its answer is read; one model, a crew; the free stand-ins |
+| `engine\flow_tools.py`, `voice.py`, `voice_pace.py` | the code tools: the analysis, the voice maker (character line, pace step), the cut, captions, music, the fit check |
+| `engine\flow_app.py`, `app.py` | the server: the routes `/flow/...`, the events, the chats |
+| `engine\crew.py`, `crew_slots.py`, `workflow.py`, `skills.py` | the older engine, still used by the tools above; the old skill file `.skill` |
+| `preview\` | the pages (TypeScript, compiled by the server): `app.ts` the frame, `skill.ts`, `video.ts`, `graph.ts` the drawing, `list.ts`, `settings.ts`; the player, the timeline strip and the chat are `player.ts`, `strip.ts`, `chat.ts` |
+| `skills\among us short (first draft)\` | the agents' texts the skill is built from (`python tools\flow_build.py`) |
+| `projects\<video>\` | a video: `project.json`, `flow.json` (its run), `flow\` (every resource, version by version) |
+| `design\` | the clickable mock the owner approved (`index.html`) and its pictures |
+| `cache\short-log\REAL BUILD.md` | the brief of the build: the owner's words, the model, the messages between pages and engine |
+| `REPORT.md`, `WORKFLOW LOG.md`, `MODEL NOTES.md` | long history; read only the part you need |
+
+## The free checks (no model, nothing paid)
+`python tools\test_flow.py` (the engine) · `node tools\test_flowpages.mjs` (the pages on a stand-in) ·
+`node tools\test_flowpages.mjs 8798 --engine` (the pages on the real engine with stand-in agents) ·
+`python tools\crew_check.py` · `python tools\test_skills.py`
+
+## Rules here
+- Do only what the owner asked. No explanations, tips or notes by Claude on a page.
+- Nobody makes anything that is heard (no synthesized sound, voice or music, not even for a test). Voices come only from
+  the voice service, through the app's code. Nobody opens, prints or copies the voice key file.
+- `D:\Claude\Among us (2)` is read only. Recordings are private: never uploaded or copied off this PC.
+- One heavy job at a time on this PC (renders, stills, speech-to-text).
+- Git here is local only: commit, never push. Stop only programs you started.
+- Never say the sound is good: measure it, and listen by transcript.
