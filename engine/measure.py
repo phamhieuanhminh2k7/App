@@ -65,5 +65,12 @@ def word_times(path, text, length):
 def facts(path, kind, text=None):
     if kind in ("footage", "image", "animation"): return picture_facts(path, kind)
     out = sound_facts(path, kind == "voice")
-    if kind == "voice": out["words"] = word_times(path, text, out["length"])
+    if kind == "voice": out["words"] = kept_words(path, text) or word_times(path, text, out["length"])
     return out
+
+def kept_words(path, text):
+    """the word times the voice step made for this very take (<take>.words.json beside it): the same words are never timed twice"""
+    try: W = json.load(open(os.path.splitext(path)[0] + ".words.json", encoding="utf-8"))
+    except (OSError, ValueError): return None
+    ok = isinstance(W, list) and W and all(isinstance(x, dict) and isinstance(x.get("s"), (int, float)) and isinstance(x.get("e"), (int, float)) for x in W)
+    return W if ok and [x.get("w") for x in W] == str(text or "").split() else None
