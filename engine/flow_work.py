@@ -409,11 +409,11 @@ class Maker:
         code = T.before(job); more = [v if isinstance(v, tuple) else ("", v) if isinstance(v, list) else (v, []) for v in (T.get(g["give"], job) for g in a["gets"] if g.get("step") in (None, job.n))]; shared = "\n\n".join(t for t in (job.shared, *(m[0] for m in more), f"WHAT CODE DID AND FOUND BEFORE YOU\n{code}" if code else "") if t); eyes = [p for m in more for p in m[1]]
         same = "|" + safe_hash(job.shared) if job.shared else ""                # what everybody gets changed: every piece looks again
         marks = {id(u): (f"{u[2][0]}|{os.path.getmtime(u[2][0])}" if u[2] else safe_hash(re.sub(r"\APART \d+ OF \d+\n", "", u[1]))) + same for u in U}; key = lambda u, j: f"{j['name']}|{marks[id(u)]}"
-        about = self.about(U, [n["text"] for n in job.notes] + [" ".join(str(p.get(x) or "") for x in ("item", "problem", "fix")) for p in job.problems]); every = job.again or job.missing or job.left
+        about = self.about(U, [n["text"] for n in job.notes] + [" ".join(str(p.get(x) or "") for x in ("item", "problem", "fix")) for p in job.problems]); every = job.again or job.missing
         full = lambda had: had is not None and all(g in had for g in G) and bool(G or had.get("_done"))
         def do(u, j):
             k = key(u, j); had = kept.get(k)
-            if full(had) and not every and (not (job.notes or job.problems) or about is not None and id(u) not in about): out[k] = had; done[0] += 1; return      # this one did not change, and no word is about it: not done, not paid again
+            if full(had) and not every and not (job.left and had.get("_issues")) and (not (job.notes or job.problems) or about is not None and id(u) not in about): out[k] = had; done[0] += 1; return      # this one did not change, and no word is about it: not done, not paid again
             w = None
             try:
                 with room:

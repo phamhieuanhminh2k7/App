@@ -456,7 +456,7 @@ class FlowRun:
     def finish(self, k, job, out):
         with self.lock:
             if not self.mine(k, job) or k not in self.S: return
-            s = self.S[k]; new = []; said = " ".join(str(out.get("said") or "").split())[:400]
+            s = self.S[k]; new = []; job.gives = [g for g in job.gives if g in self.R]; said = " ".join(str(out.get("said") or "").split())[:400]
             for g in job.gives:
                 if g not in self.R: continue
                 c, r = out.get(g), self.R[g]; old = self.load_content(g, r["v"]) if r["v"] else None

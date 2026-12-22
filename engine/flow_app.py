@@ -169,7 +169,7 @@ class Flows:
         safe.write_json(os.path.join(to, "flow.json"), state); r = flow.FlowRun(to, flow_work.Maker(self), name=i); r.d["testing"] = (name, aid); self.tests[i] = r
         c.say("note", f"Test on {flow_tools.title_of(src)}"); threading.Thread(target=self.tested, args=(r, aid, c, to), daemon=True).start()
     def tested(self, r, aid, c, to):
-        a = r.A[aid]
+        a = r.A[aid]; r.rouse(aid)                                             # also an agent the skill got after that video was finished
         try:
             for n in range(len(a["steps"])):
                 k = f"{aid}.{n}"; used = {x: r.R[x]["v"] for x in r.needs(k)}; lack = [r.Q[x]["name"] for x, v in used.items() if not v]

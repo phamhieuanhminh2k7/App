@@ -52,6 +52,10 @@ What each workflow meets of the faults below (E = engine fault number in section
 
 ## 2. Faults of the engine, worst first
 
+*Repaired on the same day (2026-12-22), after this was written: E1 to E13 as far as the data of a skill allows it. The text below is
+how it was. Left: what needs the model of a skill changed (section 6), and "an approved script changed by a reviewer does not come
+back", which is a rule. `python tools\stress_faults.py` shows how each case is now.*
+
 Each has a small drawing that shows it: `python tools\stress_faults.py` runs them all in about ten seconds. "Case" is the name
 to give it, for example `python tools\stress_faults.py crews`. In the drawings below, `w -> x` means agent w gives x.
 
