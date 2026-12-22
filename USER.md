@@ -221,6 +221,13 @@ such an agent is a hole in the design.
   the animation. I want when I review your work, I got the full experience of the viewer." So when something cannot
   be made here (no voice key), do not hand him a video with a hole in it: take that part finished from the original,
   so what he watches is whole and the only thing that differs is the part under test.
+- **2026-12-23. Work that does not depend on each other runs side by side, and the time I name is the longest road,
+  not the sum.** He gave three kinds of video to research, build and run; I added them up to "16 to 19 hours" as if
+  one helper did one after the other. "I was asking you to, assigning multiple subagents for multiple tasks at once
+  ... so they don't have to wait for each other." It is his own rule for workflows (what does not collide runs at the
+  same time) applied to my work. So: say what truly cannot run together (one PC for heavy jobs, one screen, two
+  writers of one file) and run everything else at once. Readers and watchers are Sonnet or Haiku; Opus where a helper
+  builds or holds a whole; my own turns stay short. Usage is to be invested, not burnt on random tasks.
 - **2026-12-22. When he says "they are my suggestions only, I am not sure how, and what they are"**, the idea is his
   to hold loosely and mine to make exact: say what each suggestion would BE in the app (what it is, what goes in,
   what comes out, when it acts), tie it to what was already found, and let him correct. Do not hand the question back.
