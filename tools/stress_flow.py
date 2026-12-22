@@ -57,12 +57,15 @@ Q = urllib.request.quote
 def base():
     env = dict(os.environ); os.environ["SKILLS_HOME"] = os.path.join(tempfile.gettempdir(), "unused"); sys.path.insert(0, HERE); import flow_build; os.environ.clear(); os.environ.update(env)
     return {"name": "Among Us Short", "resources": flow_build.RESOURCES, "agents": flow_build.agents()}
+def own_words(q): sys.path.insert(0, os.path.join(APP, "engine")); import flow; return flow.own_words(q)      # is it the reviewer's own work, or only its remarks?
 def workflow(name): return base() if name == "base" else json.load(open(os.path.join(APP, "research", name, "workflow.json"), encoding="utf-8"))
 
 # ---------- a. loading ----------
 def load(app, name, w, bend=None):
     """through the doors of the builder page. -> what was refused, what was let go without a word, the size of the file"""
     skill, rep = w["name"], {"refused": [], "bent": [], "dropped": []}; w = json.loads(json.dumps(w))
+    for a in w["agents"]:                                                      # the doors refuse a field the app does not know (the talking video's "hidden"): it is taken out here, and said
+        for k in [k for k in a if k not in A_KEYS]: rep["bent"].append(f"agent {a['id']}: the field '{k}' taken out, the app does not know it"); del a[k]
     for f in bend or []: rep["bent"].append(f(w))
     o = app.call("/flow/skill/new", {"name": skill}); rep["refused"] += [f"new: {o}"] if "refused" in (o or {}) else []
     ops = [{"op": "resource.add", "resource": r} for r in w["resources"]] + [{"op": "agent.add", "agent": a} for a in w["agents"]]; t0 = time.time(); o = app.call("/flow/skill", {"name": skill, "branch": "main", "ops": ops}); rep["seconds"] = round(time.time() - t0, 2)
@@ -116,7 +119,7 @@ class Video:
         return self.do("run")
     def drive(self, until=None, limit=150, without=(), hold=(), idle=False):
         """gives and approves until the end, or until until(run) -> finished | until | failed | stuck | waits (only held gates are left) | slow"""
-        t0 = time.time(); still = 0
+        t0 = time.time(); still = 0; empty = {}
         while time.time() - t0 < limit:
             r = self.run(); S, W = r["steps"], [i for i, x in r["resources"].items() if x["state"] == "approval"]; G = [i for i, x in r["resources"].items() if x["state"] == "give"]
             if until and until(r): return "until"
@@ -126,7 +129,8 @@ class Video:
                 go = [i for i in W if i not in hold]
                 if G or go:
                     still = 0
-                    for i in G: self.give(i, without)
+                    for i in G: self.give(i, without); empty[i] = empty.get(i, 0) + (i in without)
+                    if max(empty.values(), default=0) > 3: return "asks for it again: nothing can be made without"
                     for i in go: self.do("approve", resource=i)
                     time.sleep(0.05); continue
             if not work:
@@ -200,7 +204,7 @@ def tests(app, name, w, bend=None):
     out["reviewers"] = []
     for aid in P["send"]:
         a = next(x for x in d["agents"] if x["id"] == aid); to = (a["back"] or [None])[0]; issue = {"issues": [{"agent": to, "at": 1, "problem": f"problem found by {aid}", "fix": "correct it"}], "feedback": "not good yet"}
-        ans = answers(d); ans.pop(f"{aid}.0", None); ans[f"{aid}.0"] = json.dumps(issue); app.answers(ans); v = Video(app, S, d, f"{name} back"); v.start(); end = v.drive(limit=200); L = v.trace(); says = [s["text"][:160] for s in v.run()["says"] if s["who"] == a["name"]]; got = [x for x in L if x["e"] == "begin" and x["pend"].get("problems")]
+        ans = answers(d); ans.pop(f"{aid}.0", None); ans[f"{aid}.0"] = "\n".join(f"=== {g} ===\n{rows(v.R[g]['name'], 0)}" for g in a["steps"][0]["gives"] if own_words(v.R[g])) + "\n=== what_i_found ===\n" + json.dumps(issue) if any(own_words(v.R[g]) for g in a["steps"][0]["gives"]) else json.dumps(issue); app.answers(ans); v = Video(app, S, d, f"{name} back"); v.start(); end = v.drive(limit=200); L = v.trace(); says = [s["text"][:160] for s in v.run()["says"] if s["who"] == a["name"]]; got = [x for x in L if x["e"] == "begin" and x["pend"].get("problems")]
         out["reviewers"].append({"reviewer": aid, "to": to, "kind": a["kind"], "end": end, "left": v.left() if end != "finished" else {}, "reviewed": sum(x["e"] == "begin" and x["k"] == f"{aid}.0" for x in L), "sent back to step": sorted({x["k"] for x in got}), "times": len(got), "steps of it": [s["gives"] for s in v.A[to]["steps"]] if to else None, "tool step": bool(to and (v.A[to]["steps"][-1].get("tool") or v.A[to]["kind"] == "tool")), "says": says[-3:], "wrong starts": sorted(set(wrong_starts(L))), "its own resource reads": {g: v.res(g)["text"][:80] for g in a["steps"][0]["gives"]}}); print("  back", json.dumps(out["reviewers"][-1])[:900], flush=True)
     # a step that breaks twice, then goes on
     b = P["break"]; ans = answers(d); good = ans.get(f"{b}.0"); ans[f"{b}.0"] = [{"fail": "it broke"}, {"fail": "it broke again"}, *([good] * 40)]; app.answers(ans); v = Video(app, S, d, f"{name} break"); v.start(); e1 = v.drive(); L = v.trace(); r = v.run(); o = v.do("go_on", agent=b); e2 = v.drive(); L2 = v.trace(); out["break"] = {"agent": b, "stopped as": e1, "error": r["steps"][f"{b}.0"]["error"], "others done": sum(s["state"] == "done" for s in r["steps"].values()), "after go on": e2, "done twice": sorted({x["k"] for x in L2 if x["e"] == "end" and sum(y["e"] == "end" and y["k"] == x["k"] for y in L2) > 1}), "wrong starts": wrong_starts(L2)}; print("  break", json.dumps(out["break"])[:500], flush=True)

@@ -367,6 +367,15 @@ BEFORE = {}
 def before_hook(i):
     def f(fn): BEFORE[i] = fn; return fn
     return f
+def unknown(job, code=False):
+    """a check, code or a hand that the skill names and the app does not have: the step stops before anything is asked or paid. code: the step itself is a tool"""
+    m = job.run.maker
+    if m.spec is not None and not m.spec.get("hooks"): return
+    c = job.step.get("check") or []; c = [c] if isinstance(c, str) else c; b = job.step.get("before") or []; hands = job.agent["tools"] or []
+    L = [f"the check '{x}'" for x in c if x not in CHECKS] + [f"the code '{x}'" for x in b if x not in BEFORE] + ([] if code else [f"the hand '{x}' (an agent's hands are edit and look)" for x in hands if x not in ("edit", "look")])
+    if L: raise Broke(f"the app does not have {', '.join(L)}. Nothing was asked and nothing paid: build it first, or take it out of this agent", True)
+    if code and (b or c): raise Broke(f"{', '.join([*b, *c])} cannot run here: this step is code itself, and only an agent's work is checked or prepared by other code", True)
+    if not code and "edit" in hands and not any(job.run.Q[g]["kind"] in ("change", "video") for s in job.agent["steps"] for g in s["gives"] if g in job.run.Q): raise Broke("it has the hand 'edit', but nothing it gives is a change of the video, so it could not use it: let it give one, or take the hand away", True)
 def before(job):
     m = job.run.maker
     if m.spec is not None and not m.spec.get("hooks"): return ""

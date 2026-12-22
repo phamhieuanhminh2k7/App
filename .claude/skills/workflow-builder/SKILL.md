@@ -59,6 +59,8 @@ WHEN SOMETHING BEFORE ME CHANGES: <what I can keep and what I must make again>
 I COST: <rough: model work, a paid service, minutes; heavy on the PC or not>
 ```
 How to run it, so it stays cheap:
+- Keep every working file (the brief, the cards, your scripts) in a folder `work` inside your own result folder,
+  never in a scratch folder: other work running at the same time shares it and files of the same name replace each other.
 - Write the description of step 1, the component names and the card ONCE into one file. Each subagent reads only that
   file and writes its cards to its own file, at most 400 words a card. Join the files; never retype a card.
 - **Every fresh subagent costs its own start-up (about 60,000 tokens), however short its card.** So group: one subagent

@@ -15,13 +15,24 @@ R_KEYS = {"name": "", "type": "variable", "kind": "text", "gate": False, "about"
 A_KEYS = {"name": "", "kind": "one", "model": "opus", "reads": [], "fixed": [], "always": [], "steps": [], "crew": None, "tool": None, "breaks": "retry_once", "finds": None, "instructions": "",
           "examples": [], "checks": [], "rules": [], "x": 0, "y": 0, "back": [], "waits": [], "gets": [], "tools": None, "effort": "high"}
 HIDDEN = ("tool", "before", "check")                                          # of a step: the pages do not know them, so a new list of steps keeps them
+S_KEYS, C_KEYS = ("works", "gives", "after", *HIDDEN), ("rule", "size", "jobs")
 MAX = 4 << 20
+LONG = 60                                                                     # letters of a name: the drawing has no room for more
 ID = re.compile(r"^[a-z][a-z0-9_]{0,39}$")
 def home(): return OLD.SKILLS
 def path(name): return os.path.join(home(), clean_name(name) + ".flow")
 def bad(why): raise SkillError(why)
 
 # ---------- the shape ----------
+def known(o, what):
+    """what comes in through a door is refused when a part of it would be forgotten or cut: never without a word"""
+    K = {"agent": A_KEYS, "resource": R_KEYS}[what]; who = str(o.get("name") or o.get("id") or f"this {what}")[:LONG]; odd = [k for k in o if k not in K and k != "id"]
+    if what == "agent":
+        odd += [f"{k} (in a step)" for s in o.get("steps") or [] if isinstance(s, dict) for k in s if k not in S_KEYS]
+        if isinstance(o.get("crew"), dict): odd += [f"{k} (in the crew)" for k in o["crew"] if k not in C_KEYS]
+    if odd: bad(f"{who}: the app does not know {', '.join(dict.fromkeys(odd))}, so it would be forgotten: take it out, or say it in words the agent reads")
+    n = len(" ".join(str(o.get("name") or "").split()))
+    if n > LONG: bad(f"the name '{who}...' has {n} letters; a name has at most {LONG}")
 def words_list(v, what):
     if not isinstance(v, list) or not all(isinstance(x, str) for x in v): bad(f"{what} is a list of texts")
     return [x for x in v]
@@ -104,8 +115,8 @@ def tidy(d):
             if s["after"] not in R or not R[s["after"]]["gate"]: s["after"] = None
     return d
 def needs(d, a, n):
-    """what a step waits for: the agent's reads, the resource whose approval it comes after, and what it always gets (never what is made from its own work)"""
-    s = a["steps"][n]; return list(dict.fromkeys(a["reads"] + ([s["after"]] if s["after"] else []) + [x for x in a["always"] if x not in made_from(d, a)]))
+    """what a step waits for: the agent's reads, the resource whose approval it comes after, what its own earlier steps made, and what it always gets (never what is made from its own work)"""
+    s = a["steps"][n]; return list(dict.fromkeys(a["reads"] + ([s["after"]] if s["after"] else []) + [g for m in a["steps"][:n] for g in m["gives"]] + [x for x in a["always"] if x not in made_from(d, a)]))
 def made_from(d, a, memo=None):
     """every resource that comes, over any road, from this agent's work (by reads, after and ask) -> {resource id}"""
     seen, todo = set(), [g for s in a["steps"] for g in s["gives"]]
@@ -114,7 +125,10 @@ def made_from(d, a, memo=None):
         if g in seen: continue
         seen.add(g); todo += [r["id"] for r in d["resources"] if r.get("asked_by") == g]
         for b in d["agents"]:
-            hit = g in b["reads"]; todo += [x for s in b["steps"] if hit or s["after"] == g for x in s["gives"]]
+            hit = g in b["reads"]
+            for s in b["steps"]:                                               # a later step comes from everything its agent made before
+                if hit or s["after"] == g: todo += s["gives"]
+                hit = hit or g in s["gives"] or s["after"] == g
     return seen
 def check(d):
     """what a drawing may never be: two makers of one thing, work that waits for itself"""
@@ -135,6 +149,14 @@ def check(d):
         for a, n in new: done.add((a["id"], n)); have |= set(a["steps"][n]["gives"])
         have |= more
     if len(done) < len(L): bad("these wait for each other in a circle: " + ", ".join(dict.fromkeys(a["name"] for a, n in L if (a["id"], n) not in done)))
+    return d
+def no_circle(d):
+    """what an agent "always gets" is waited for as well: two that always get each other's work would wait for ever"""
+    made = {g for a in d["agents"] for s in a["steps"] for g in s["gives"]}; have, L, grew = set(), [(a, n) for a in d["agents"] for n in range(len(a["steps"]))], True
+    while grew:
+        new = {r["id"] for r in d["resources"] if r["id"] not in made and (not r["asked_by"] or r["asked_by"] in have)}; go = [(a, n) for a, n in L if all(x in have | new for x in needs(d, a, n))]; grew = bool(go or new - have)
+        have |= new | {g for a, n in go for g in a["steps"][n]["gives"]}; L = [x for x in L if x not in go]
+    if L: bad("these wait for each other for ever, because of what they always get: " + ", ".join(dict.fromkeys(a["name"] for a, _ in L)))
     return d
 def validate(d, where="the file"):
     if not isinstance(d, dict) or d.get("kind") != "flow" or d.get("format") != 2: bad(f"{where}: this is not a skill of this app (format 2)")
@@ -208,7 +230,9 @@ def new(name, d=None):
     with _locked(n):
         if os.path.exists(path(n)): bad(f"there is a skill '{n}' already")
         d = copy.deepcopy(d) if d else {"resources": [], "agents": []}
-        d["resources"] = [{"id": r["id"], **resource(r)} for r in d["resources"]]; d["agents"] = [{"id": a["id"], **agent(a)} for a in d["agents"]]; tidy(d); write(n, {**d, "kind": "flow", "format": 2, "branches": d.get("branches") or {}, "history": []}, "made")
+        for r in d["resources"]: known(r, "resource")
+        for a in d["agents"]: known(a, "agent")
+        d["resources"] = [{"id": r["id"], **resource(r)} for r in d["resources"]]; d["agents"] = [{"id": a["id"], **agent(a)} for a in d["agents"]]; no_circle(check(tidy(d))); write(n, {**d, "kind": "flow", "format": 2, "branches": d.get("branches") or {}, "history": []}, "made")
     return n
 def rename(name, to):
     to = clean_name(to); a, b = path(name), path(to)
@@ -231,7 +255,7 @@ def branch(name, do, b, source=None):
             d = read(name)
             if not d["trusted"]: bad(f"the file of '{name}' was changed outside the app: it cannot be changed or run")
             if b not in d["branches"]: bad(f"there is no branch '{b}'")
-            own = on(d, b); c = d["branches"].pop(b).get("changes") or {}; before = diff(own, {"resources": d["resources"], "agents": d["agents"]}); d.update(own); check(d); write(name, d, f"branch {b} up to main: " + (", ".join(i for k in c.values() for i in k) or "no changes"), before=before)
+            own = on(d, b); c = d["branches"].pop(b).get("changes") or {}; before = diff(own, {"resources": d["resources"], "agents": d["agents"]}); d.update(own); no_circle(check(d)); write(name, d, f"branch {b} up to main: " + (", ".join(i for k in c.values() for i in k) or "no changes"), before=before)
     elif do == "delete":
         def fn(d):
             if d["branches"].pop(b, None) is None: bad(f"there is no branch '{b}'")
@@ -256,12 +280,14 @@ def do_op(d, o, author=""):
     if what in ("agent.add", "resource.add"):
         k = what.split(".")[0]; new = o.get(k)
         if not isinstance(new, dict): bad(f"{what} needs {k}")
+        known(new, k)
         i = fresh_id(new.get("id") or new.get("name"), taken); L[k].append({"id": i, **(agent if k == "agent" else resource)(new)}); return f"{L[k][-1]['name']} added"
     if what in ("agent.set", "resource.set"):
         k = what.split(".")[0]; x = one(L[k], o.get("id"), k); s = o.get("set")
         if not isinstance(s, dict): bad(f"{what} needs set")
         odd = [f for f in s if f not in (A_KEYS if k == "agent" else R_KEYS) and f != "id"]
         if odd: bad(f"there is no {', '.join(odd)} here")
+        known(s, k)
         if s.get("type") == "variable" and any(x["id"] in st["gives"] for a in d["agents"] for st in a["steps"]): bad(f"{x['name']} is made by an agent: take that line out first")
         x.update((agent if k == "agent" else resource)(s, x)); return f"{x['name']}: {', '.join(s)}"
     if what in ("agent.delete", "resource.delete"):
@@ -284,7 +310,7 @@ def apply(name, branch_, ops):
         with _locked(name):
             d = read(name)
             if not d["trusted"]: bad(f"the file of '{name}' was changed outside the app: it cannot be changed or run")
-            own = on(d, b); said = [x for x in (do_op(own, o) for o in rest) if x]; check(tidy(own))
+            own = on(d, b); said = [x for x in (do_op(own, o) for o in rest) if x]; no_circle(check(tidy(own)))
             if b == MAIN: d.update(own)
             else: d["branches"][b]["changes"] = diff({"resources": d["resources"], "agents": d["agents"]}, own)
             write(name, d, ("; ".join(said)[:300] + ("" if b == MAIN else f" (branch {b})")) if said else None)
