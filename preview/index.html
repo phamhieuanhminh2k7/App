@@ -7,14 +7,16 @@
 <link rel="stylesheet" href="/flow.css">
 <script>{ let k = {}; try { k = JSON.parse(localStorage.getItem("look") || "{}"); } catch {} const d = document.documentElement; d.dataset.theme = k.theme === "system" ? matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark" : k.theme || "dark"; d.dataset.accent = k.accent || "clay"; d.dataset.text = k.text || "normal"; }</script>
 <body>
-<div id="top"><button id="listb" title="Skills" aria-label="Skills">&#9776;</button><div id="crumbs"></div><span id="status"></span>
+<div id="top"><button id="listb" title="Projects" aria-label="Projects">&#9776;</button><div id="crumbs"></div><span id="status"></span>
     <button id="export" aria-haspopup="true" title="Export"><i></i><span>Export</span></button>
   <button id="gear" class="quiet" title="Settings" aria-label="Settings"><svg viewBox="0 0 16 16"><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8 1.8v1.7M8 12.5v1.7M1.8 8h1.7M12.5 8h1.7M3.6 3.6l1.2 1.2M11.2 11.2l1.2 1.2M3.6 12.4l1.2-1.2M11.2 4.8l1.2-1.2"/></svg></button></div>
 <div id="list" hidden></div>
+<div id="side" role="navigation" hidden><button id="tohome">Projects</button><button id="toprefs">Settings</button></div>
+<section class="box" id="homepage" hidden><div class="head"><button id="newproject" class="main">New project</button></div><div class="body" id="projects"></div></section>
 <div id="skillpage" hidden>
-  <section class="box" id="tree"><div class="head"><b>Skills</b><span class="sp"></span><button id="newskill">New skill</button></div><div class="body" id="rows"></div></section>
+  <section class="box" id="tree"><div class="head"><b>Projects</b><span class="sp"></span><button id="newskill">New project</button></div><div class="body" id="rows"></div></section>
   <section class="box none" id="build">
-    <div class="head"><input id="sname" aria-label="Name of the skill"><button id="branch" class="pick" aria-haspopup="true" title="Branch"><span></span></button><button id="up">Up to main</button><span class="vr"></span>
+    <div class="head"><input id="sname" aria-label="Name of the project"><button id="branch" class="pick" aria-haspopup="true" title="Branch"><span></span></button><button id="up">Up to main</button><span class="vr"></span>
       <button id="addA">+ Agent</button><button id="addR">+ Resource</button><button id="linkb" class="pick" aria-haspopup="true">Link</button><button id="gateb">Gate</button><button id="del">Delete</button>
       <span class="sp"></span><button id="legendb">Legend</button><button id="newvideo" class="main">New video</button></div>
     <div class="overview" id="smini"></div><div class="ground" id="sview"></div><div id="sstatus"></div>

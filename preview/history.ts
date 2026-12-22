@@ -12,7 +12,7 @@ function few(L: string[]) { const out: [string, number][] = []; for (const s of 
 
 function one(x: Told) {
   const d = document.createElement("details"), s = make("summary"), w = make("div", "words"), side = make("div", "side"); d.className = `entry k-${x.kind}`;
-  const first = [x.text.replace(/^The crew: (.)/, (_, c: string) => c.toUpperCase()).split("\n").filter(Boolean).join(" / ")], t = make("b", "", first[0].length > 220 ? first[0].slice(0, 220) + "..." : first[0]); if (x.kind === "crew") t.prepend(make("small", "ctag", "Crew")); else if (x.kind === "format") t.prepend(make("small", "ctag", "Skill")); w.append(t);
+  const first = [x.text.replace(/^The crew: (.)/, (_, c: string) => c.toUpperCase()).split("\n").filter(Boolean).join(" / ")], t = make("b", "", first[0].length > 220 ? first[0].slice(0, 220) + "..." : first[0]); if (x.kind === "crew") t.prepend(make("small", "ctag", "Crew")); else if (x.kind === "format") t.prepend(make("small", "ctag", "Project")); w.append(t);
   w.append(make("small", "", [x.video.replaceAll("_", " "), x.steps.length ? `${x.steps.length} ${x.steps.length === 1 ? "step" : "steps"}` : "", x.subagents ? `${x.subagents} ${x.subagents === 1 ? "subagent" : "subagents"}` : "", x.seconds ? long(x.seconds) : ""].filter(Boolean).join(" · ")));
   for (const p of x.problems) w.append(make("small", "wrong", p));
   const part = x.percent ?? (x.worth ? x.worth * 2 : undefined);      // not measured: worked out from its tokens

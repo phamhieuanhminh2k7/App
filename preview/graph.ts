@@ -30,7 +30,9 @@ export function stateOf(r: Run, a: Agent) {
   const S = stepsOf(r, a), any = (x: string) => S.some(s => s.state === x);
   return any("failed") ? "failed" : any("working") ? "working" : givesOf(a).some(g => resState(r, g).state === "approval") ? "ask" : any("check") ? "check" : S.length && S.every(s => s.state === "done") ? "done" : "idle";
 }
-export const AGENT_SAYS: Record<string, string> = { idle: "waiting", working: "working", ask: "waits for your approval", done: "done", check: "to adjust", failed: "stopped" };
+export const AGENT_SAYS: Record<string, string> = { idle: "waiting", working: "working", ask: "waits for your approval", done: "done", check: "to adjust", failed: "broke" };
+/** the same in the row of names, where there is little room */
+const SHORT: Record<string, string> = { ...AGENT_SAYS, ask: "waits for you" };
 export const RES_SAYS: Record<string, string> = { empty: "not made yet", making: "being made", approval: "waits for your approval", give: "waits for you to give it", ready: "ready", check: "to be adjusted" };
 export const spentOf = (r: Run, a: Agent) => stepsOf(r, a).reduce((n, s) => n + (s.credits || 0), 0);
 /** everything that waits for the owner: approvals, things to give, broken agents */
@@ -120,9 +122,41 @@ export class Graph {
   pan = { x: 0, y: 0 }; scale = 1; BOX: Record<string, Box> = {}; ways = new Map<Wire, P[]>();
   /** what the page does: a thing or a line was clicked; a box was dragged to a new place */
   onPick: (id: string, wire: Wire | null) => void = () => {}; onMoved: (id: string, x: number, y: number) => void = () => {}; onPan: () => void = () => {};
-  private canvas = make("div", "canvas"); private cards = new Map<string, HTMLElement>(); private lines = new Map<Wire, { path: Element; head: Element | null; marks: Element[] }>(); private X0 = 0; private XW = 1; private later = 0; private held = "";
+  private canvas = make("div", "canvas"); private cards = new Map<string, HTMLElement>(); private lines = new Map<Wire, { path: Element; head: Element | null; marks: Element[] }>(); private row = make("div", "names"); private chips = new Map<string, HTMLElement>(); private named = ""; private sight = ""; private later = 0; private held = "";
   private view: HTMLElement; private mini: HTMLElement; private edit: boolean;
-  constructor(view: HTMLElement, mini: HTMLElement, edit: boolean) { this.view = view; this.mini = mini; this.edit = edit; view.append(this.canvas); this.hands(); }
+  constructor(view: HTMLElement, mini: HTMLElement, edit: boolean) { this.view = view; this.mini = mini; this.edit = edit; view.append(this.canvas); this.hands(); this.bar(); }
+
+  // ---------- the row of names above the drawing: every agent, its state, and which of them are in sight below ----------
+  private bar() {
+    const more = (way: number, t: string, label: string) => { const b = make("button", "more", t); b.setAttribute("aria-label", label); b.onclick = () => { const r = this.row, L = [...this.chips.values()], c = way > 0 ? L.find(e => e.offsetLeft + e.offsetWidth > r.scrollLeft + r.clientWidth + 1) : L.reverse().find(e => e.offsetLeft < r.scrollLeft - 1); if (c) r.scrollLeft = way > 0 ? c.offsetLeft : c.offsetLeft + c.offsetWidth - r.clientWidth; }; return b; };
+    this.mini.append(more(-1, "‹", "Agents before"), this.row, more(1, "›", "Agents after")); this.row.addEventListener("scroll", () => this.whole()); new ResizeObserver(() => { this.room(); this.near(true); }).observe(this.mini);
+    this.mini.addEventListener("wheel", e => { e.preventDefault(); this.row.scrollLeft += e.deltaY || e.deltaX; }, { passive: false });
+    this.row.addEventListener("click", e => { const id = (e.target as HTMLElement).closest<HTMLElement>(".an")?.dataset.agent; if (!id) return; this.onPick(id, null); this.show(id, true); this.onPan(); });
+  }
+  /** the names, from left to right as the agents stand on the drawing */
+  private names() {
+    const L = [...this.skill?.agents ?? []].sort((a, b) => a.x - b.x || a.y - b.y), k = JSON.stringify(L.map(a => [a.id, a.name])); if (k === this.named) return; this.named = k; this.chips.clear(); this.sight = "";
+    this.row.replaceChildren(...L.map(a => { const b = make("button", "an"); b.dataset.agent = a.id; if (!this.edit) b.append(make("i")); b.append(make("span", "", a.name)); if (!this.edit) b.append(make("small"), make("em")); this.chips.set(a.id, b); return b; }));
+  }
+  /** what the run says of each: an agent whose input the owner still has to give waits for him too */
+  private states() {
+    const s = this.skill!, r = this.edit ? null : this.run;
+    for (const a of s.agents) {
+      const c = this.chips.get(a.id); if (!c) continue; let st = r ? stateOf(r, a) : ""; if (r && st === "idle" && a.reads.some(x => resState(r, x).state === "give")) st = "ask"; c.className = `an${st ? ` s-${st}` : ""}${this.sel === a.id ? " sel" : ""}`; if (this.edit) continue;
+      const w = r && stepsOf(r, a).find(k => k.state === "working"), n = w ? Math.round(100 * w.progress) : 0; c.querySelector("small")!.textContent = (SHORT[st] ?? "") + (n ? ` ${n}%` : ""); c.querySelector("em")!.style.width = `${n}%`; c.title = SHORT[st] ?? "";
+    } this.room();
+  }
+  /** the state words of all when there is room, else only of those where something happens; then the row scrolls */
+  private room() { const m = this.mini, r = this.row, at = r.scrollLeft; if (!r.clientWidth) return; m.classList.remove("tight", "over"); for (const c of ["tight", "over"]) if (r.scrollWidth > r.clientWidth) m.classList.add(c); r.scrollLeft = at; this.whole(); }
+  /** a name stands there whole or not at all */
+  private whole() { const r = this.row, l = r.scrollLeft, w = r.clientWidth, [a, b] = this.mini.querySelectorAll<HTMLButtonElement>(".more"); a.disabled = b.disabled = true; for (const c of this.chips.values()) { const before = c.offsetLeft < l - 1, after = c.offsetLeft + c.offsetWidth > l + w + 1; c.classList.toggle("off", before || after); if (before) a.disabled = false; if (after) b.disabled = false; } }
+  /** marks the agents that are in sight below; the row goes along when others come into sight */
+  private near(again = false) {
+    const k = this.scale, vw = this.view.clientWidth, vh = this.view.clientHeight, on: HTMLElement[] = []; let ids = "";
+    for (const [id, c] of this.chips) { const b = this.BOX[id], x = b ? (b.x + b.w / 2) * k + this.pan.x : -1, y = b ? b.y * k + this.pan.y : -1, h = x > 0 && x < vw && y > 0 && y < vh; c.classList.toggle("here", h); if (h) { on.push(c); ids += `${id} `; } }
+    if (ids !== this.sight || again) { this.sight = ids; this.bring(on); }
+  }
+  private bring(L: HTMLElement[]) { const r = this.row; if (!L.length) return; const a = L[0].offsetLeft, b = L[L.length - 1].offsetLeft + L[L.length - 1].offsetWidth; if (b - a > r.clientWidth || a < r.scrollLeft) r.scrollLeft = a; else if (b > r.scrollLeft + r.clientWidth) r.scrollLeft = b - r.clientWidth; this.whole(); }
 
   set(s: Skill | null) {
     if (this.held && s) { const a = this.skill && (agentOf(this.skill, this.held) ?? resOf(this.skill, this.held)), b = agentOf(s, this.held) ?? resOf(s, this.held); if (a && b) { b.x = a.x; b.y = a.y; } }      // what is being dragged stays under the hand
@@ -130,7 +164,7 @@ export class Graph {
   }
   /** all of it, from the skill */
   draw() {
-    const s = this.skill, c = this.canvas; c.replaceChildren(); this.cards.clear(); this.lines.clear(); this.BOX = {}; this.ways.clear(); if (!s) { this.frame(); return; }
+    const s = this.skill, c = this.canvas; c.replaceChildren(); this.cards.clear(); this.lines.clear(); this.BOX = {}; this.ways.clear(); this.names(); if (!s) { this.frame(); return; }
     const lines = svg("svg", { class: "wires" }); c.append(lines);
     for (const a of s.agents) {
       const e = make("div", `card ${a.kind}`), top = make("div", "ct cut", a.name), what = a.kind === "tool" ? "Tool: code, no model" : modelName(a.model) + (a.kind === "crew" ? ` · crew${a.crew?.size ? `, ${a.crew.size}` : ""}` : ""), list = make("ol"); let n = 0; e.dataset.id = a.id; e.title = "";
@@ -171,7 +205,7 @@ export class Graph {
       }
       l.path.setAttribute("class", `wire${c}${sel}`); l.head?.setAttribute("class", `ah${c}${sel}`); for (const m of l.marks) m.setAttribute("class", `${m.tagName === "circle" ? "mk" : "mks"}${c === " hold" ? c : ""}`);
     }
-    this.view.classList.toggle("link", this.linking); this.frame();
+    this.view.classList.toggle("link", this.linking); this.states(); this.frame();
   }
   // ---------- what is in sight ----------
   private span() { const B = Object.values(this.BOX), all = [...this.ways.values()].flat(); return B.length ? { l: Math.min(...B.map(b => b.x)), r: Math.max(...B.map(b => b.x + b.w)), t: Math.min(...B.map(b => b.y - b.h / 2), ...all.map(p => p[1])), b: Math.max(...B.map(b => b.y + b.h / 2), ...all.map(p => p[1])) } : null; }
@@ -183,17 +217,12 @@ export class Graph {
     if ((s.r - s.l) * k + 32 < vw && !this.edit) this.pan.x = 16 - s.l * k; else this.pan.x = Math.min(free - s.l * k, Math.max(vw - free - s.r * k, this.pan.x));
     if ((s.b - s.t) * k + 24 <= vh && !this.edit) this.pan.y = (vh - (s.t + s.b) * k) / 2; else this.pan.y = Math.min(Math.max(12, this.edit ? vh - 60 : 12) - s.t * k, Math.max(Math.min(vh - 12, this.edit ? 60 : vh - 12) - s.b * k, this.pan.y));
   }
-  frame() {
-    const { x, y } = this.pan, k = this.scale; this.canvas.style.transform = `translate(${x}px, ${y}px) scale(${k})`; this.view.style.backgroundPosition = `${x}px ${y}px`; const s = this.span(), m = this.mini; m.replaceChildren(); if (!s) return;
-    const vw = this.view.clientWidth / k; this.X0 = s.l - 12; this.XW = Math.max(vw, s.r - s.l + 24); const T = (v: number) => 4 + 13 * (v - s.t) / Math.max(1, s.b - s.t), r = this.run, S = this.skill!;
-    for (const id in this.BOX) { if (id.startsWith("gate ")) continue; const b = this.BOX[id], a = agentOf(S, id), e = make(a ? "b" : "i", r ? a ? `s-${stateOf(r, a)}` : `r-${resState(r, id).state}` : id === this.sel ? "c" : ""); e.style.cssText = `left:${100 * (b.x - this.X0) / this.XW}%;width:${100 * b.w / this.XW}%;top:${T(b.y)}px`; m.append(e); }
-    const w = make("div", "win"), l = Math.max(0, 100 * (-x / k - this.X0) / this.XW), e = Math.min(100, 100 * (-x / k - this.X0 + vw) / this.XW); w.style.cssText = `left:${l}%;width:${Math.max(1, e - l)}%`; m.append(w);
-  }
+  frame() { const { x, y } = this.pan; this.canvas.style.transform = `translate(${x}px, ${y}px) scale(${this.scale})`; this.view.style.backgroundPosition = `${x}px ${y}px`; this.near(); }
   /** brings a box into sight; middle: into the middle, as the run goes on */
   show(id: string, middle = false) {
     const b = this.BOX[id]; if (!b) return; const k = this.scale, vw = this.view.clientWidth, vh = this.view.clientHeight, l = b.x * k + this.pan.x, r = l + b.w * k, t = (b.y - b.h / 2) * k + this.pan.y, u = t + b.h * k;
     if (middle || l < 20 || r > vw - 40) this.pan.x = vw / 2 - (b.x + b.w / 2) * k; if (t < 8) this.pan.y += 12 - t; else if (u > vh - 8) this.pan.y -= u - vh + 12;
-    if (middle) { this.canvas.classList.add("glide"); clearTimeout(this.later); this.later = window.setTimeout(() => this.canvas.classList.remove("glide"), 350); } this.clamp(); this.frame();
+    if (middle) { this.canvas.classList.add("glide"); clearTimeout(this.later); this.later = window.setTimeout(() => this.canvas.classList.remove("glide"), 350); } this.clamp(); this.frame(); const c = this.chips.get(id); if (c) this.bring([c]);
   }
   /** a free place near the middle of what is in sight */
   free(w: number, h: number) { const k = this.scale, x = Math.round((this.view.clientWidth / 2 - this.pan.x) / k - w / 2); let y = Math.round((this.view.clientHeight / 2 - this.pan.y) / k); while (Object.values(this.BOX).some(b => x < b.x + b.w + 14 && x + w + 14 > b.x && Math.abs(y - b.y) < (h + b.h) / 2 + 10)) y += 20; return { x, y }; }
@@ -213,8 +242,6 @@ export class Graph {
     addEventListener("pointerup", () => { if (!g) return; const q = g; g = null; this.held = ""; v.classList.remove("drag"); if (!q.moved) this.onPick(q.id, q.wire); else if (this.edit && q.id && this.skill) { const o = agentOf(this.skill, q.id) ?? resOf(this.skill, q.id); if (o) { this.draw(); this.onMoved(q.id, o.x, o.y); } } });
     addEventListener("pointercancel", () => { g = null; v.classList.remove("drag"); });
     v.addEventListener("wheel", e => { e.preventDefault(); this.canvas.classList.remove("glide"); if (e.shiftKey) this.pan.y -= e.deltaY || e.deltaX; else this.pan.x -= e.deltaY || e.deltaX; this.clamp(); this.frame(); this.onPan(); }, { passive: false });
-    let down = false; const jump = (e: PointerEvent) => { const b = this.mini.getBoundingClientRect(); this.canvas.classList.remove("glide"); this.pan.x = v.clientWidth / 2 - ((e.clientX - b.left) / b.width * this.XW + this.X0) * this.scale; this.clamp(); this.frame(); this.onPan(); };
-    this.mini.addEventListener("pointerdown", e => { down = true; jump(e); }); addEventListener("pointermove", e => { if (down) jump(e); }); addEventListener("pointerup", () => { down = false; });
     if (this.edit) addEventListener("resize", () => { if (v.clientHeight) this.fit(0.92, 0.7); });
     let w = 0, h = 0; new ResizeObserver(() => { const a = v.clientWidth, b = v.clientHeight; if (a === w && b === h) return; const first = !h; w = a; h = b; if (!b) return; if (first) this.home(); else if (this.edit) this.frame(); else this.fit(); }).observe(v);
   }

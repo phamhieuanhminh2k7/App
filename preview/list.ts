@@ -1,4 +1,5 @@
-// The list of skills, each with its videos collapsed inside it. The same list is the column of a skill's page and the drop-down of a video's page.
+// The projects (a project is a skill), each with its videos collapsed inside it: the home page, and the short list that is the column of a
+// skill's page and the drop-down of a video's page.
 import { make, menu, choice, question } from "./menu.js";
 import type { Run } from "./graph.js";
 
@@ -6,7 +7,7 @@ type Post = (what: string, body: object) => Promise<any | null>;
 export type Listed = { name: string; title: string; state: string; branch: string };
 type Row = { name: string; branches: string[]; videos: Listed[]; problem?: string };
 export const SAYS: Record<string, string> = { new: "not started", working: "working", waits: "waits for you", stopped: "stopped", failed: "stopped by a problem", finished: "finished" };
-let post: Post, L: Row[] = [], others: Listed[] = [], here = { skill: "", video: "" }, asked = 0, changed: () => void = () => {};
+let post: Post, L: Row[] = [], others: Listed[] = [], here = { skill: "", video: "" }, asked = 0, changed: () => void = () => {}, tell: (t: string) => void = () => {};
 const open = new Set<string>(JSON.parse(sessionStorage.getItem("open") || "[]"));
 export const skills = () => L;
 export const videosOf = (skill: string) => L.find(s => s.name === skill)?.videos ?? [];
@@ -32,7 +33,7 @@ export async function newVideo(skill: string, branch = "main") {
   const n = Math.max(0, ...videosOf(skill).map(v => Number(/^Video (\d+)$/.exec(v.title)?.[1] ?? 0))) + 1, title = await question("New video", "", "Make", "Title", `Video ${n}`); if (!title) return;
   const a = await post("flow/video/new", { skill, branch, title }); if (a?.video) { await load(); go("video", a.video); }
 }
-export async function newSkill() { const n = await question("New skill", "", "Make", "Name"); if (!n) return; const a = await post("flow/skill/new", { name: n }); if (a) { await load(); go("skill", a.name ?? n); } }
+export async function newSkill() { const n = await question("New project", "", "Make", "Name"); if (!n) return; const a = await post("flow/skill/new", { name: n }); if (a) { await load(); go("skill", a.name ?? n); } }
 function things(v: Listed, from: HTMLElement) {
   menu(from, 230, box => box.append(choice({ label: "Rename...", run: async () => { const t = await question("Rename", "", "Rename", "Title", v.title); if (t && t !== v.title && await post("rename", { name: v.name, title: t })) void load(); } }),
     choice({ label: "Move to the recycle bin...", run: async () => { if (!await question(`Move "${v.title}" to the recycle bin?`, "", "Move to the bin") || !await post("bin", { name: v.name })) return; if (here.video === v.name) location.hash = here.skill ? `skill/${encodeURIComponent(here.skill)}` : ""; void load(); } })));
@@ -47,5 +48,21 @@ function group(name: string, videos: Listed[], skill: Row | null) {
   r.append(ar, t, make("small", "cnt", String(videos.length))); if (skill) { const p = make("button", "plus", "+"); p.title = "New video"; p.setAttribute("aria-label", `New video of ${name}`); p.onclick = () => void newVideo(name); r.append(p); }
   if (open.has(key)) out.push(...videos.map(v => lineOf(v, v.branch && v.branch !== "main" ? v.branch : ""))); return out;
 }
-function paint() { for (const host of document.querySelectorAll<HTMLElement>("#rows, #list")) { const top = host.scrollTop; host.replaceChildren(...L.flatMap(s => group(s.name, s.videos, s)), ...(others.length ? group("Without a skill", others, null) : [])); host.scrollTop = top; } }
-export function start(p: Post, onChange: () => void) { post = p; changed = onChange; }
+// ---------- the home page ----------
+const LOOSE = "Without a project", shown = new Set<string>((() => { try { return JSON.parse(localStorage.getItem("shown") || "[]"); } catch { return []; } })());      // the projects that stand open there
+function project(name: string, videos: Listed[], skill: Row | null) {
+  const key = skill ? name : "", on = shown.has(key), r = make("div", "proj"), ar = make("button", `ar${on ? " open" : ""}`), t = make("button", "name cut", name), n = videos.filter(v => v.state === "waits" || v.state === "failed").length, w = make("span", "waits"), out: HTMLElement[] = [r]; r.dataset.project = key;
+  const flip = () => { if (on) shown.delete(key); else shown.add(key); localStorage.setItem("shown", JSON.stringify([...shown])); paint(); [...document.querySelectorAll<HTMLElement>("#projects .proj")].find(p => p.dataset.project === key)?.querySelector<HTMLElement>(".ar")?.focus(); };
+  ar.setAttribute("aria-label", `Videos of ${name}`); ar.setAttribute("aria-expanded", String(on)); r.onclick = flip; if (skill) r.oncontextmenu = e => { e.preventDefault(); doing(name, t); }; if (n) w.append(make("span", "state waits"), `${n} ${n === 1 ? "waits" : "wait"} for you`);
+  r.append(ar, t, make("span", "cnt", `${videos.length} ${videos.length === 1 ? "video" : "videos"}`), skill?.problem ? make("span", "wrong cut", skill.problem) : w); if (!on) return out;
+  if (skill) { const d = make("div", "pdo"), a = make("button", "", "Open the skill"), b = make("button", "", "New video"); a.onclick = () => go("skill", name); b.onclick = () => void newVideo(name); d.append(a, b); out.push(d); }
+  for (const v of videos) { const b = make("button", "pvid"), s = make("span", "word", SAYS[v.state] ?? ""); b.dataset.video = v.name; b.append(make("span", `state ${v.state || "none"}`), make("span", "cut", v.title), make("span", "cut faint", v.branch && v.branch !== "main" ? v.branch : ""), s); b.onclick = () => go("video", v.name); b.oncontextmenu = e => { e.preventDefault(); things(v, b); }; out.push(b); } return out;
+}
+/** the menu of a project (right click) */
+function doing(name: string, from: HTMLElement) {
+  menu(from, 230, box => box.append(choice({ label: "Open the skill", run: () => go("skill", name) }), choice({ label: "New video", run: () => void newVideo(name) }), choice({ label: "Rename...", run: async () => {
+    const to = await question("Rename", "", "Rename", "Name", name); if (!to || to === name) return; const a = await post("flow/skill", { name, branch: "main", ops: [{ op: "rename", to }] }); if (!a) return; if (!a.ok) { tell(a.why ?? "Not renamed"); return; }
+    for (const [S, k] of [[shown, "shown"], [open, ""]] as [Set<string>, string][]) if (S.delete(name)) { S.add(to); if (k) localStorage.setItem(k, JSON.stringify([...S])); else keep(); } void load(); } })));
+}
+function paint() { const home = document.getElementById("projects")!, was = home.scrollTop; home.replaceChildren(...L.flatMap(s => project(s.name, s.videos, s)), ...(others.length ? project(LOOSE, others, null) : [])); home.scrollTop = was; for (const host of document.querySelectorAll<HTMLElement>("#rows, #list")) { const top = host.scrollTop; host.replaceChildren(...L.flatMap(s => group(s.name, s.videos, s)), ...(others.length ? group(LOOSE, others, null) : [])); host.scrollTop = top; } }
+export function start(p: Post, onChange: () => void, note: (t: string) => void) { post = p; changed = onChange; tell = note; }

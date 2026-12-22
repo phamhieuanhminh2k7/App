@@ -1,7 +1,7 @@
 // The strip under the preview: the whole video as one film, from its start to its end. Drag the white line to any moment.
 import * as player from "./player.js";
 
-const TOP = 22, TALL = 62, SIDE = 12;                                      // room for the time above, the film, the margin left and right
+const TOP = 20, TALL = 32, SIDE = 12;                                      // room for the time above, the film, the margin left and right
 let c: CanvasRenderingContext2D, dirty = true, drag = false, over: number | null = null, lit: [number, number][] = [], litAt = 0, round = 0;
 type Small = { sign: string; pic: ImageBitmap };
 let film: (Small | null)[] = [];
@@ -36,9 +36,9 @@ function draw() {
   film.forEach((f, k) => { if (f) c.drawImage(f.pic, SIDE + k * full / film.length, TOP, full / film.length + 0.5, TALL); });
   for (const [a, b] of lit) { c.fillStyle = `rgba(255,216,74,${0.6 * Math.max(0, glow)})`; c.fillRect(X(a), TOP, Math.max(4, X(b) - X(a)), TALL); }
   c.restore();
-  const t = player.now().at, x = X(t), every = [5, 10, 15, 30, 60, 120, 300].find(s => s / player.plan.total * full >= 62) ?? 600; c.fillStyle = ink.time; for (let s = 0; s <= player.plan.total; s += every) c.fillText(clock(s), Math.max(SIDE + 10, X(s)), TOP + TALL + 11);
+  const t = player.now().at, x = X(t), every = [5, 10, 15, 30, 60, 120, 300].find(s => s / player.plan.total * full >= 62) ?? 600; c.fillStyle = ink.time; for (let s = 0; s <= player.plan.total; s += every) c.fillText(clock(s), Math.min(w - SIDE - 10, Math.max(SIDE + 10, X(s))), TOP + TALL + 10);
   if (over !== null && !drag) { c.fillStyle = ink.hover; c.fillRect(X(over) - 0.5, TOP, 1, TALL); label(over, ink.tip, ink["tip-text"]); }
-  c.fillStyle = ink.head; c.beginPath(); c.roundRect(x - 2, TOP - 4, 4, TALL + 8, 2); c.fill(); if (over === null || drag) label(t, ink.head, ink["head-text"]);
+  c.fillStyle = ink.head; c.beginPath(); c.roundRect(x - 2, TOP - 4, 4, TALL + 6, 2); c.fill(); if (over === null || drag) label(t, ink.head, ink["head-text"]);
 }
 /** the moment, in seconds and in minutes */
 function label(t: number, back: string, front: string) { const s = `${t.toFixed(1)} s${t >= 60 ? `  (${clock(t)})` : ""}`, w = c.measureText(s).width + 14, x = Math.min(wide() - w - 2, Math.max(2, X(t) - w / 2)); c.fillStyle = back; c.beginPath(); c.roundRect(x, 0, w, 17, 4); c.fill(); c.fillStyle = front; c.fillText(s, x + w / 2, 9); }

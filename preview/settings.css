@@ -1,5 +1,5 @@
 /* The settings and the page History. Colours come from style.css */
-#prefs { position: absolute; inset: 38px 0 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; zoom: var(--z); }
+#prefs { position: absolute; inset: 38px 0 0 calc(162px / var(--z)); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; zoom: var(--z); }
 #prefs .settings, #prefs .history { margin: 0 auto; }
 #prefs h1 { font-size: 22px; font-weight: 650; margin: 0; flex: 1; } #prefs .head { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; } #prefs .nothing { color: var(--soft); padding: 30px 0; text-align: center; border: 1px dashed var(--line2); border-radius: 12px; }
 /* history */
