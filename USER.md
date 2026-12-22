@@ -1,8 +1,26 @@
 # The owner: how he thinks, and what he assumes you already see
 
-Read this before you answer him or design anything for him. It is written from working with him, mostly in his own
-words. He adds to it and corrects it; when he corrects you on how he thinks, put the correction here.
+**This is for Claude working with the owner in a chat. It is not for the agents of the app**: it is never part of a
+skill, of an agent's instructions or of a workflow. His words: "The user.md is not for agent. This is for you. ... You
+gotta understand my own assumptions. You gotta understand how to ask me. You understand how I abstract things and how
+you gotta dissect those abstract things for you to understand what I mean."
+Read it before you answer him or design anything for him. It is written from working with him, mostly in his own
+words. When he corrects you on how he thinks, put the correction here.
 Last brought up to date: 2026-12-22.
+
+## How to take apart what he says
+He names a whole thing with one word and means all that is inside it. Before you answer:
+1. **Find the finished thing he sees.** What would be on the screen, or in the app, if it were done his way?
+2. **Take his word apart at his level.** If he gave an example, the example IS the level: the same size of part, the
+   same kind of detail. His example for an ad: "The AI generated person as reference, the model generating background
+   based om the AI generated person reference, the sound effect, the cut, the director."
+3. **Ask yourself what matters to him in it**, and which rule of his it follows. He does not want every part listed:
+   he wants the parts that matter.
+4. **Say it back with one example at that level**, short, and let him correct it. Then ask only what is still open,
+   one thing at a time, in his terms. Do not ask him to choose between options he never had in mind.
+5. **Keep what he said he does not care about out of your answer.** On agents: "don't design how it works. Design the
+   goal of the agent, what agent it is, and what is the goal of agent being there, what type of input in turn into
+   output, and that's the only thing I care."
 
 ## First: he has a finished picture in his head, and he talks from inside it
 He speaks short, and assumes you see the version he sees. Most of what went wrong with him was an agent filling the gap
