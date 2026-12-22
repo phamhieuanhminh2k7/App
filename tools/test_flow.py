@@ -189,14 +189,15 @@ else:
     note = os.environ["APP_NOTE"]; PORT = 8797; env = {**os.environ, "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "PYTHONIOENCODING": "utf-8", "FLOW_STAND_IN_WAIT": "0.2"}; log = open(os.path.join(T, "app.log"), "w")
     srv = subprocess.Popen([sys.executable, os.path.join(APP, "engine", "app.py"), "--no-open", "--port", str(PORT)], env=env, cwd=APP, stdout=log, stderr=subprocess.STDOUT, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)); EV = []
     def call(path, body=None, raw=None, more={}):
-        k = json.load(open(note, encoding="utf-8")); q = urllib.request.Request(f"http://127.0.0.1:{PORT}{path}", raw if raw is not None else None if body is None else json.dumps(body).encode(), {"X-Key": k["key"], "Content-Type": "application/octet-stream" if raw is not None else "application/json", **more})
+        k = KEY or json.load(open(note, encoding="utf-8")); q = urllib.request.Request(f"http://127.0.0.1:{PORT}{path}", raw if raw is not None else None if body is None else json.dumps(body).encode(), {"X-Key": k["key"], "Content-Type": "application/octet-stream" if raw is not None else "application/json", **more})
         try:
             with urllib.request.urlopen(q, timeout=120) as a: b = a.read(); return json.loads(b) if b else None
         except urllib.error.HTTPError as e: return {"refused": e.read().decode("utf-8", "replace"), "code": e.code}
+    KEY = None
     def planned(d):
         """what lies in the project: {track: {item: {a, b}}}"""
         import check as CK
-        pr = CK.Project(json.load(open(os.path.join(d, "project.json"), encoding="utf-8")), json.load(open(os.path.join(d, "measured.json"), encoding="utf-8"))); return {x["id"]: {i["id"]: dict(zip("ab", pr.span(i["id"]))) for i in x["items"]} for x in pr.p["tracks"]}
+        pr = CK.Project(CK.read(os.path.join(d, "project.json")), CK.read(os.path.join(d, "measured.json"))); return {x["id"]: {i["id"]: dict(zip("ab", pr.span(i["id"]))) for i in x["items"]} for x in pr.p["tracks"]}
     def hear():
         k = json.load(open(note, encoding="utf-8"))
         try:
@@ -211,7 +212,7 @@ else:
         def up():
             try: return bool(json.load(open(note, encoding="utf-8")).get("key")) and call("/videos") is not None
             except (OSError, ValueError): return False
-        t("a test copy of the app starts", wait(up, 60)); threading.Thread(target=hear, daemon=True).start()
+        t("a test copy of the app starts", wait(up, 60)); KEY = json.load(open(note, encoding="utf-8")); threading.Thread(target=hear, daemon=True).start()
         L = call("/flow/skills"); t("GET /flow/skills", all(set(x) >= {"name", "branches", "videos"} for x in L["skills"]) and "Real Tools" in [x["name"] for x in L["skills"]], L)
         K = call(f"/flow/skill?name={Q('Real Tools')}&branch=main")["skill"]
         t("GET /flow/skill: the fields of the contract", set(K) >= {"name", "branch", "format", "resources", "agents", "back"} and set(K["agents"][0]) >= {"id", "name", "kind", "model", "reads", "fixed", "always", "steps", "crew", "tool", "breaks", "finds", "instructions", "examples", "checks", "rules", "x", "y", "waits"} and set(K["resources"][0]) >= {"id", "name", "type", "kind", "gate", "about", "x", "y", "asked_by"} and set(K["agents"][0]["steps"][0]) == {"works", "gives", "after"} and set(K["agents"][0]["crew"]) >= {"rule", "size"})
@@ -244,7 +245,7 @@ else:
         P3 = plan(); b1 = long(P3); t("  ... only line 2 is another take, everything else hangs on as before", b1["line_02"] != b0["line_02"] and b1["line_01"] == b0["line_01"] and b1["line_03"] == b0["line_03"] and list(P3["picture"]) == ["start", "lime", "alibi"] and "meme" in P3["over_frame"], (b0, b1)); do("approve", resource="voice"); t("  ... on his yes the rest adjusts", fin(), fails())
         t("an agent that is not at work cannot touch the video", tool("edit", {"calls": [{"do": "show"}]}, "Flow", VN, "effects").get("isError")); o = tool("workflow", {"do": "status"}); t("the video's chat reads the workflow", "Real Tools" in json.dumps(o) and "finished" in json.dumps(o), o)
         # an agent tested alone on the finished video: that video is not touched
-        def print_of(): return {str(p.relative_to(os.path.join(APP, VN))): hashlib.sha1(p.read_bytes()).hexdigest() for p in Path(APP, VN).rglob("*") if p.is_file() and "cache" not in p.parts}
+        print_of = lambda: {str(p.relative_to(os.path.join(APP, VN))): hashlib.sha1(p.read_bytes()).hexdigest() for p in Path(APP, VN).rglob("*") if p.is_file() and "cache" not in p.parts}
         h0, n0, r0 = print_of(), len(talk()), run(); o = call("/flow/skill/test", {"name": "Real Tools", "branch": "main", "agent": "effects", "video": VN}); t("POST /flow/skill/test: what the agent made comes in its chat", o == {"ok": True} and wait(lambda: any("credits" in e["text"] or "stopped" in e["text"] for e in talk()[n0:]), 90) and any("meme_again" in e["text"] and e["who"] == "Effects" for e in talk()[n0:]), [e["text"][:300] for e in talk()[n0:]]); t("  ... and the finished video is exactly as it was", print_of() == h0 and run() == r0 and "meme_again" not in plan()["over_frame"], [k for k in set(h0) | set(print_of()) if h0.get(k) != print_of().get(k)])
         o = call("/flow/video/new", {"skill": "Real Tools", "branch": "main", "title": ""}); V2 = o["video"]; made.append(os.path.join(APP, V2)); t("a test needs a finished video", "refused" in call("/flow/skill/test", {"name": "Real Tools", "agent": "effects", "video": V2})); do("again", agent="effects"); t("a run goes on while another video is open", fin(120) and call("/flow/video?name=" + Q(V2))["video"]["title"] == "Video 2" and "meme_again" in json.dumps(res("fx_log")), fails())
         call("/new", {"title": "No skill"}); made.append(os.path.join(APP, next(x["name"] for x in call("/videos") if x["title"] == "No skill"))); t("a video without a skill: /flow/video says so", "refused" in call("/flow/video?name=" + Q("projects/" + os.path.basename(made[-1]))))

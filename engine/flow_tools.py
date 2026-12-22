@@ -271,8 +271,8 @@ def lay_voice(job, b, lines):
         b.fresh_show(); b.data["lay"] = {"k": n, "lines": [{k: l[k] for k in ("n", "key", "gap", "say")} for l in lines]}; b.data["said"] = [(l["id"], round(l["a"], 2), round(l["b"], 2)) for l in b.plan()["say"]]
     finally: b.job_now = None; b.given["folder"] = b.home
 def title_of(run):
-    try: return json.load(open(os.path.join(run.folder, "project.json"), encoding="utf-8"))["title"]
-    except (OSError, ValueError, KeyError): return "New video"
+    try: return safe.read_json(os.path.join(run.folder, "project.json"))["title"]
+    except (TypeError, KeyError): return "New video"
 def copy_take(l, to):
     shutil.copyfile(l["file"], to); w = l["file"][:-4] + ".words.json"
     if os.path.isfile(w): shutil.copyfile(w, to[:-4] + ".words.json")

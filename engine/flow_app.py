@@ -70,7 +70,7 @@ class Flows:
             d = os.path.dirname(f); r = self.runs.get(same(d)); k = r.d if r else safe.read_json(os.path.join(d, "flow.json")); old = False
             if not k: k, old = safe.read_json(os.path.join(d, "skill.json")), True
             if not isinstance(k, dict) or not k.get("skill"): continue
-            try: t = json.load(open(f, encoding="utf-8")).get("title") or os.path.basename(d)
+            try: t = check.read(f).get("title") or os.path.basename(d)
             except (OSError, ValueError): continue
             state = "finished" if old or k.get("old") else r.status() if r else self.state_of(k); out.append({"name": "projects/" + os.path.basename(d), "title": t, "state": state, "branch": k.get("branch") or FS.MAIN, "skill": k["skill"]})
         return out

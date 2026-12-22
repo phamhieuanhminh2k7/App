@@ -178,8 +178,13 @@ def read(name):
     f = path(name)
     if not os.path.isfile(f): bad(f"there is no skill '{name}'")
     if os.path.getsize(f) > MAX: bad(f"the file of '{name}' is too large to be a skill")
-    try: d = json.load(open(f, encoding="utf-8"))
-    except (ValueError, UnicodeDecodeError) as e: bad(f"the file of '{name}' is broken ({type(e).__name__})")
+    for k in range(20):
+        try:
+            with open(f, encoding="utf-8") as h: d = json.load(h); break
+        except PermissionError:                                                # it is being put in place at this very moment
+            if k == 19: raise
+            time.sleep(0.05 * (k + 1))
+        except (ValueError, UnicodeDecodeError) as e: bad(f"the file of '{name}' is broken ({type(e).__name__})")
     validate(d, os.path.basename(f)); ok = trusted(d); d.pop("sig", None); d["name"] = os.path.splitext(os.path.basename(f))[0]; d["trusted"] = ok; return d
 def write(name, d, did=None, **more):
     d = copy.deepcopy(d); d.pop("trusted", None); d["name"] = clean_name(name); d.update(kind="flow", format=2); d.setdefault("branches", {}); d.setdefault("history", [])

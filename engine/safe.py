@@ -26,9 +26,12 @@ def write_text(path, text, mode="w"):
 def write_json(path, data, indent=1): return write_text(path, json.dumps(data, ensure_ascii=False, indent=indent))
 def read_json(path, empty=None):
     """a missing or broken file -> empty (a broken one is never half-read)"""
-    try:
-        with open(path, encoding="utf-8") as h: return json.load(h)
-    except (OSError, ValueError, RecursionError): return empty
+    for k in range(10):
+        try:
+            with open(path, encoding="utf-8") as h: return json.load(h)
+        except PermissionError: time.sleep(0.02 * (k + 1))                     # Windows: it is being put in place at this very moment
+        except (OSError, ValueError, RecursionError): return empty
+    return empty
 
 def alive(pid):
     """is this process still running (Windows and others)"""
