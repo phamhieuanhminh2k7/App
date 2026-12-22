@@ -125,8 +125,8 @@ the last. At each step: does it have everything its card needs, in the form it n
 the changes: the user changes the script late; one item of a list is refused; a service is down for an hour; he gives
 nothing where he was asked; a reviewer sends work back twice. Each time say exactly what must be made again and what is
 kept. Wherever the walk breaks, go back to step 4.
-Only now compare with what the app has (the list at the end of this file) and mark each component `exists`, `missing`
-or `not checked`.
+Only now open the file `WHAT THE APP HAS.md` beside this skill (not before: it must not bend the design) and mark each
+component `exists`, `missing` or `not checked`.
 
 ## What you leave
 One file, in exactly these sections, so that workflows of different kinds can be laid side by side. Sections 2, 3, 4 and
@@ -154,14 +154,3 @@ has no maker, which has no reader and where a circle is.
   judgements to one agent. Where no thinking is needed, it is a tool.
 - The user's words for things. Plain language. A table where things are compared.
 - Say what you do not know. A guess is marked as a guess.
-
-## What the app has today (look only after the walk; brought up to date 2026-12-22)
-Agents of the kinds one model (Opus 5.6, Sonnet 5.6), crew (one subagent per given file, or the built-in analysis of a
-game recording by parts) and tool; gates; notes that go back to the maker and later agents that adjust; a reviewer that
-sends work back; steps that run side by side. Tools: reading a game recording into text second by second; a voice from
-a voice service with every word timed and brought to a written pace; laying footage and cutting it by seconds; crop and
-camera moves on footage; text, stickers and simple drawn scenes timed to spoken words; captions from the word times;
-music and sound effects from a library by rule; a look at any moment as a picture; a check that nothing lies over
-another thing; export. It has NO: generated pictures, clips or music; web research; pictures or tables as kinds of
-resource; lists whose rows have their own state; anything kept from video to video; several shapes of one video;
-payment to outside services; a cut by spoken words; a link to a game or to other programs.
