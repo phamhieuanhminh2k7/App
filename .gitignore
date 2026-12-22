@@ -9,9 +9,8 @@ logs/
 skills/* resources/
 skills/credits.json
 
-# A skill file (skills/<Name>.skill) is the truth once written: it is built from its first drafts (skills/<name> (first draft)/) and then changed in the app
-skills/*.skill
-skills/*.flow
+# The skill files (skills/<Name>.flow, .skill) ARE saved since 2026-12-22, so another PC has the projects: there run `python tools/trust_skill.py` once.
+# This PC's own key (skills/.machine) is never saved or shared.
 skills/.locks/
 skills/.machine
 
