@@ -34,10 +34,10 @@ RESOURCES = [
     R("side_cut", "Side cut-outs", "list", 1642, 300, about="the usable seconds of the side footage and what is seen in them"),
     R("assign", "Assignments", "list", 2052, 190, gate=True, view="slots", about="the plan: which footage, which resource and which agent for each part"),
     R("cut", "Change: the cut", "change", 2290, 190),
-    R("fx_log", "Effects: log", "log", 2502, 60), R("fx", "Effects: change", "change", 2502, 100),
-    R("an", "Animation: change", "change", 2502, 290), R("an_log", "Animation: log", "log", 2502, 330),
-    R("sd", "Side things: change", "change", 2912, 175), R("sd_log", "Side things: log", "log", 2912, 215),
-    R("review", "Workflow review", "list", 3322, 195), R("final", "Final video", "video", 3724, 195)]
+    R("fx_log", "Effects: log", "log", 2692, 60), R("fx", "Effects: change", "change", 2692, 100),
+    R("an", "Animation: change", "change", 2692, 290), R("an_log", "Animation: log", "log", 2692, 330),
+    R("sd", "Side things: change", "change", 3102, 175), R("sd_log", "Side things: log", "log", 3102, 215),
+    R("review", "Workflow review", "list", 3512, 195), R("final", "Final video", "video", 3914, 195)]
 
 def agents():
     always = ["model_script", "voice_time"]; beside = "\n\nEffects and Animation work on the same video at the same time: touch only what is yours."
@@ -57,18 +57,18 @@ def agents():
         {"id": "allocator", "name": "Allocator", "x": 1840, "y": 190, "reads": ["model_script", "voice_time", "cutouts", "side_cut"], "tools": ["look"], "instructions": text("allocator.md") + "\n\n" + text("allocator.md", new=True),
          "gets": live("lines", "words", "cuts", "files", step=0, instead_of=["voice_time", "cutouts"]),
          "steps": [step(["allocate the parts"], ["assign"], before=["side_clips"], check=["slots"]), step(["cut the video"], ["cut"], "assign", tool="cut_video")]},
-        {"id": "effects", "name": "Effects", "x": 2290, "y": 80, "reads": ["assign"], "always": always, "fixed": [{"name": "Effects and memes", "files": ["skills/among_us_short resources/stickers/index.json"]}],
+        {"id": "effects", "name": "Effects", "x": 2480, "y": 80, "reads": ["assign", "cut"], "always": always, "fixed": [{"name": "Effects and memes", "files": ["skills/among_us_short resources/stickers/index.json"]}],
          "instructions": text("effects.md", ("The animator comes after you and fills the slots named todo_...", "The agent Animation fills the slots named todo_...")) + beside,
          "gets": [{"give": "look"}] + live("files", "lines", "slots", "sticker_choices", instead_of=["assign", "voice_time", "fixed:Effects and memes"]), "steps": [step(["effects and memes"], ["fx_log", "fx"])]},
-        {"id": "animation", "name": "Animation", "x": 2290, "y": 310, "reads": ["assign"], "always": always, "fixed": [{"name": "Sticker library", "files": ["skills/among_us_short resources/index.json"]}], "instructions": text("animator.md") + beside,
+        {"id": "animation", "name": "Animation", "x": 2480, "y": 310, "reads": ["assign", "cut"], "always": always, "fixed": [{"name": "Sticker library", "files": ["skills/among_us_short resources/index.json"]}], "instructions": text("animator.md") + beside,
          "gets": live("files", "lines", "slots", instead_of=["assign", "voice_time", "fixed:Sticker library"]), "steps": [step(["animations"], ["an", "an_log"], before=["animation_slots"])]},
-        {"id": "side_things", "name": "Side things", "model": "sonnet", "x": 2700, "y": 195, "reads": ["fx", "an", "cut"], "waits": ["fx", "an"], "always": always, "fixed": [{"name": "Music and sounds", "files": ["example/i_solved_it/project.json"]}],
+        {"id": "side_things", "name": "Side things", "model": "sonnet", "x": 2890, "y": 195, "reads": ["fx", "an", "cut"], "waits": ["fx", "an"], "always": always, "fixed": [{"name": "Music and sounds", "files": ["example/i_solved_it/project.json"]}],
          "instructions": text("finisher.md", ("(WHAT CODE LAID BY RULE says what)", "(WHAT CODE DID AND FOUND BEFORE YOU says what)")), "gets": live("lines", "audio", "slots", instead_of=["voice_time", "fixed:Music and sounds"]),
          "steps": [step(["subtitles", "music and sounds", "nothing laid over another"], ["sd", "sd_log"], before=["captions", "music_by_rule"])]},
-        {"id": "workflow_reviewer", "name": "Workflow reviewer", "x": 3110, "y": 195, "reads": ["fx_log", "an_log", "sd_log"], "finds": "send_back", "back": ["effects", "animation", "side_things"], "tools": ["look"],
+        {"id": "workflow_reviewer", "name": "Workflow reviewer", "x": 3300, "y": 195, "reads": ["fx_log", "an_log", "sd_log"], "finds": "send_back", "back": ["effects", "animation", "side_things"], "tools": ["look"],
          "instructions": text("workflow_reviewer.md", ("- animator: ", "- animation: "), ("- finisher: ", "- side_things: "), ("WHAT CODE FOUND (the fit check", "WHAT CODE DID AND FOUND (the fit check")) + "\n\n" + text("workflow_reviewer.md", new=True),
          "gets": live("log"), "steps": [step(["read every change log", "find what overlaps"], ["review"], before=["fit_check"])]},
-        {"id": "final_reviewer", "name": "Final reviewer", "x": 3512, "y": 195, "reads": ["review"], "finds": "tell_me", "tools": ["look"], "instructions": text("final_reviewer.md") + "\n\n" + text("final_reviewer.md", new=True), "gets": live("lines", "measure", "sheet"),
+        {"id": "final_reviewer", "name": "Final reviewer", "x": 3702, "y": 195, "reads": ["review"], "finds": "tell_me", "tools": ["look"], "instructions": text("final_reviewer.md") + "\n\n" + text("final_reviewer.md", new=True), "gets": live("lines", "measure", "sheet"),
          "steps": [step(["watch the whole video"], ["final"])]}]
 def build(name=NAME): return FS.new(name, {"resources": RESOURCES, "agents": agents()})
 
