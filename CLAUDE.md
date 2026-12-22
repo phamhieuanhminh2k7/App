@@ -44,6 +44,11 @@ The owner's own app for making videos with agents, on this PC (a Python server a
   builder), `boxes.json`, `WALK.md` (a cheap agent's questions). On paper only: nothing was run. The owner has not
   judged it yet. `python tools\boxes_show.py --serve 8795` + `node tools\boxes_shots.mjs` draw the boxes again in a
   separate copy of the app (its own skills folder `cache\breakdown\skills`, never the owner's).
+- `research\breakdown\THE LEARNER.md` (the owner's idea, made exact on paper, not judged by him yet): a workflow that
+  gets better by itself. A learner (an agent of the project that reads what happened in each finished video and
+  proposes rules, branches, stops, cheaper models), a branch that switches itself off when it was not needed five
+  videos in a row, and expected credits per step with a warning above them. His Minecraft film mod, written by Claude
+  in another chat, is in `D:\Claude\Minecraft\film-mod` (a scene file in, a clip out).
 - `research\ASTRA.md`: what GPT-6.3 Astra (sees and hears) could do in the app, its limits and prices; read, not tested.
 - `research\simulation\` holds seven workflows designed on paper by the skill `workflow-builder` (take the video apart
   into components, attach them): one `WORKFLOW.md` per kind, `SIDE BY SIDE.md`, and `FOUNDATION.md` (a first, too

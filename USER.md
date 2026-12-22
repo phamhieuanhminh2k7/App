@@ -179,3 +179,24 @@ such an agent is a hole in the design.
   said to you all along ... then give me one full plan of how you are going to do it." Before answering such a
   question, go through all his earlier points (this file, top to bottom) and give ONE plan from the first step to
   what he gets in his hands, where each of his points has its place. His example names one step; it is not the scope.
+- **2026-12-22. Do not put a rule in his mouth.** I told him "your rule says recordings never leave this PC". He: "I
+  didnt say that rules?" The line stands in notes that Claude sessions wrote (the map, the Among Us folder, the app's
+  CLAUDE.md), and it was about not publishing or sharing; I stretched it to "nothing may go to a model service".
+  When I lean on a rule, say where it is written and what it literally says, and do not widen it. The same with the
+  sound rule: he means "agents not making sound effect themself. Those sound effects are horrible", which is about
+  Claude synthesizing sound, not about every sound that some model makes.
+- **2026-12-22. What the script says is not what has to be built.** A helper called "a million players" a real
+  boundary and I repeated it. "Bruh, who needs a million player? That is the problem in your thinking in general. A
+  million player in the script doesnt means a million player in real life. Just simulate what is likely to happen,
+  and for the animation, just make a thousand at max." The viewer needs it to LOOK like it; the making only needs
+  what is on the screen. Before calling something impossible, ask what really has to be on the screen and what the
+  cheapest thing is that shows it. And a tool Claude writes itself has no fixed limits: "as you make mods, you can
+  make changes of almost everything ... reduce the resolution, zoom out, and so on." The limits of somebody else's
+  tool are not boundaries when Claude can make the tool. His Minecraft work is in `D:\Claude\Minecraft`; a running
+  game window is fine with him.
+- **2026-12-22. When he says "they are my suggestions only, I am not sure how, and what they are"**, the idea is his
+  to hold loosely and mine to make exact: say what each suggestion would BE in the app (what it is, what goes in,
+  what comes out, when it acts), tie it to what was already found, and let him correct. Do not hand the question back.
+- **2026-12-22. A question of mine with two choices must be answerable without reading my mind.** I ended with "the
+  five gaps that came back in all six, or one kind in full?" He: "I dont understand your 2 choices for you question?"
+  Ask what he wants to do next in plain words, and say what would happen for each choice.

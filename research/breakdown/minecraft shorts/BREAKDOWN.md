@@ -4,6 +4,25 @@
 Marks: **SEEN** = in the video (or measured on it by code). **MAKER SAYS** = the maker's own words, with the link.
 **MY REASONING** = my conclusion; it can be wrong.
 
+> **Corrected by the owner the same evening (22 December 2026). Read this before sections 5b, 7 and 8.**
+> 1. **A million in the script is not a million on the screen.** "A million player in the script doesnt means a
+>    million player in real life. Just simulate what is likely to happen, and for the animation, just make a thousand
+>    at max." So the count is done by code (as this file says), and the picture only has to LOOK like the crowd:
+>    at most about a thousand bodies, with a wider view or a smaller size where that helps. The "million bodies"
+>    and "128 GB" lines in section 8 are not boundaries.
+> 2. **The link to the game is not something to find among other people's tools: the owner already has his own.**
+>    `D:\Claude\Minecraft\film-mod` is a mod written by Claude in another chat (game 26.4.1). It reads one scene file
+>    (camera points over time, a crowd of copies, a blast, shakes, labels), draws any moment of it, and films it;
+>    `film.sh <scene> <out>` gives a clip, stills or a picture sheet. A first test clip exists (`tnt_test.mp4`).
+>    This was read, not run, by the one who wrote this note. So the table "What exists today" in 5b and the
+>    "nearest whole chain" with the closed mod MineCut are no longer the way.
+> 3. **A tool Claude writes can be changed by Claude.** "as you make mods, you can make changes of almost everything
+>    ... reduce the resolution, zoom out, and so on." When a shot needs something the mod cannot do, the answer is
+>    a change to the mod, not a boundary. A running game window on the PC is fine with the owner.
+> What stays true: gaps 1 to 12 of section 7 are about the app's logic and do not depend on which mod films.
+> New from point 3: **a tool of the workflow can grow** (an agent asks for a change to the tool, it is made once
+> and every later video has it). The app has no place for that today.
+
 ## 1. The video taken
 
 | | |

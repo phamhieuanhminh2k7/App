@@ -73,16 +73,23 @@ the first two by themselves.
 - **Makers side by side.** Mostly yes. Not inside the game (there is one game), and not for shots that meet
   (one starts from the real last picture of the other).
 
-## 4. Only the owner can decide these
+## 4. Four points put to the owner, and his answers (the same evening)
 
-1. In generated ads the speech and noises are made inside the clip by the clip model. His rule says sound comes
-   only from a library or the voice service.
-2. GPT-6.3 Astra (`research\ASTRA.md`) would be the one model that hears. Using it sends pictures and sound of a
-   video to OpenAI. His rule says recordings never leave this PC.
-3. "Nothing asks before it spends" was decided for the app's own credits. Four kinds spend the user's money at
-   another company, in sums that are not cents.
-4. Filming inside Minecraft by code needs mods on his PC. The nearest chain of tools includes MineCut, a closed
-   mod by an unknown maker.
+1. **Sound made inside a generated clip.** His rule is about agents making sound themselves: "the rules are for
+   agent not making sound effect themself. Those sound effects are horrible." He added a branch: when the sound
+   agent lacks material it asks to download; five videos in a row without asking, and the branch goes.
+   (That a clip model's own sound is therefore allowed is my reading; he has not said it in these words.)
+2. **Sending pictures and sound to OpenAI for Astra.** I had written "his rule says recordings never leave this
+   PC". He: "I didnt say that rules?" The line is in notes written by Claude and was about not publishing. Whether
+   to reword it is still open.
+3. **Spending.** "every actions, take money. So, you cant ask for every actions ... May be a warn or something if
+   the credit for one action went above expected."
+4. **The Minecraft mod.** Claude writes it; his own is in `D:\Claude\Minecraft\film-mod`. A million in the script is
+   at most a thousand on the screen. The correction stands at the top of the Minecraft breakdown.
+
+From his answers came two things no helper found: **18. the workflow changes from its own videos** (a learner,
+branches that remove themselves, expected credits) and **19. a tool of the workflow can grow**. They are written
+out in `THE LEARNER.md`, with the seventeen gaps above marked against them.
 
 ## 5. A cheap agent walked each workflow with no explanation
 
