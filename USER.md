@@ -110,3 +110,17 @@ such an agent is a hole in the design.
   do I know what depends on each other? Everything got a place."
 - **2026-12-22. This file is to be kept up.** "I told you to write the skill about how to work with me. Update it every
   single time I scream in your face."
+- **2026-12-22. After he explains, give it back in two parts.** First what he is telling me, said abstractly in one or
+  two sentences. Then the same thing broken into tasks I can actually do, numbered, each concrete enough that he can
+  fix it. No loose words: "I don't want to hear something ... like you want to run an imaginary simulation of the
+  workflow. This is not something that clear. It can only be unclear in my mind ... But I don't accept it in the form
+  of a word coming out of your explanations." A vague idea is his to hold; my part is to make it exact and let him
+  correct it. He does not want questions while I work it out: "I don't want you to ask question as you actually do it,
+  but I will ask you a question."
+- **2026-12-22. How he finds what is missing: he asks each step for its limits.** "as you write the script, will you
+  have enough information to make it up every single thing ... No, of course you cannot. Understand your limitation
+  and like maybe just go research ... when you go to the research skill, what will be the limitation there? The
+  limitation might be the ability to read news or the accessibility to some sources." Start from nothing, take one step,
+  ask what it cannot do with what it has; each limit calls for another step, a connection, or something from the user
+  (a permission, an account, a paid service). Those are the gaps of the foundation: "There are a lot of interaction,
+  firstly, with user and the agents itself that we haven't added that might be needed."
