@@ -17,7 +17,7 @@ const branchKept = () => { try { return JSON.parse(sessionStorage.getItem("branc
 export async function open(n: string, branch?: string) {
   const other = n !== name || (branch && branch !== S?.branch); name = n; const b = branch ?? branchKept()[n] ?? "main", mine = ++round; if (other) { S = null; G.sel = ""; G.wire = null; stopLink(); G.set(null); edit(); }
   let r = await fetch(`/flow/skill?name=${encodeURIComponent(n)}&branch=${encodeURIComponent(b)}`); if (!r.ok && b !== "main") r = await fetch(`/flow/skill?name=${encodeURIComponent(n)}&branch=main`); if (mine !== round) return;
-  if (!r.ok) { say((await r.text()) || "This skill cannot be read"); return; } take((await r.json()).skill, true); sessionStorage.setItem("branches", JSON.stringify({ ...branchKept(), [n]: S!.branch })); if (other) G.home(); talkAt = ""; void talk();
+  if (!r.ok) { say((await r.text()) || "This project cannot be read"); return; } take((await r.json()).skill, true); sessionStorage.setItem("branches", JSON.stringify({ ...branchKept(), [n]: S!.branch })); if (other) G.home(); talkAt = ""; void talk();
 }
 function take(s: Skill, redraw: boolean) {
   S = s; G.set(s); const h = el<HTMLInputElement>("sname"); if (document.activeElement !== h) h.value = s.name; el("branch").querySelector("span")!.textContent = s.branch; el("up").hidden = s.branch === "main"; buttons(); if (redraw) edit(); if (s.trusted === false) say("Changed outside the app: it does not run");

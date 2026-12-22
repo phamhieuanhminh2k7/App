@@ -1,4 +1,4 @@
-// The window: its pages (a skill, a video, the settings, the history) and what joins the preview, the strip, the marks and the conversation.
+// The window: its pages (the home page with the projects, a skill, a video, the settings, the history). On screen a skill is called a project and what joins the preview, the strip, the marks and the conversation.
 import * as player from "./player.js";
 import * as strip from "./strip.js";
 import * as marks from "./marks.js";
@@ -58,19 +58,19 @@ async function take(s: State) {
 let page = "", wanted = "";
 const at = () => { const [k, ...n] = location.hash.slice(1).split("/"); let name = n.join("/"); try { name = decodeURIComponent(name); } catch { /* a name with a bare % */ } return { k, name }; };
 async function route() {
-  let { k, name } = at(); close(); if (k === "skill" && !name || !["skill", "video", "settings", "history"].includes(k)) { const L = list.skills(), was = localStorage.getItem("lastskill"); name = L.find(s => s.name === was)?.name ?? L[0]?.name ?? ""; k = "skill"; if (name) window.history.replaceState(null, "", `#skill/${encodeURIComponent(name)}`); }
-  if (page === "video" && k !== "video") { if (player.plan) player.play(false); setFull(false); } page = k; document.body.dataset.page = k; el("skillpage").hidden = k !== "skill"; el("videopage").hidden = k !== "video"; el("prefs").hidden = k !== "settings" && k !== "history"; el("list").hidden = true; el("export").hidden = k !== "video"; el("gear").classList.toggle("on", k === "settings"); wanted = k === "video" ? name : "";
-  if (k === "skill" && name) { localStorage.setItem("lastskill", name); list.at(name, ""); await skill.open(name); }
+  let { k, name } = at(); close(); if (["skill", "video"].includes(k) ? !name : !["settings", "history"].includes(k)) { k = "home"; name = ""; if (location.hash !== "#home") window.history.replaceState(null, "", "#home"); }
+  if (page === "video" && k !== "video") { if (player.plan) player.play(false); setFull(false); } page = k; document.body.dataset.page = k; el("homepage").hidden = k !== "home"; el("side").hidden = k === "skill" || k === "video"; el("tohome").classList.toggle("on", k === "home"); el("toprefs").classList.toggle("on", k !== "home"); el("listb").hidden = k !== "skill" && k !== "video"; el("gear").hidden = k === "home"; el("skillpage").hidden = k !== "skill"; el("videopage").hidden = k !== "video"; el("prefs").hidden = k !== "settings" && k !== "history"; el("list").hidden = true; el("export").hidden = k !== "video"; el("gear").classList.toggle("on", k === "settings"); wanted = k === "video" ? name : "";
+  if (k === "skill" && name) { list.at(name, ""); await skill.open(name); }
   else if (k === "video") { const v = list.videoOf(name), s = list.skills().find(s => s.videos.some(x => x.name === name)); list.at(s?.name ?? "", name); if (name !== project && !await openVideo(name)) return; await video.open(name); if (!v) void list.load(); dispatchEvent(new Event("resize")); requestAnimationFrame(chat.toEnd); }
-  else if (k === "settings") settings.draw(); else if (k === "history") void history.draw(el("prefs"), () => { location.hash = "settings"; }).catch(() => note("History cannot be read"));
+  else if (k === "home") list.at("", ""); else if (k === "settings") settings.draw(); else if (k === "history") void history.draw(el("prefs"), () => { location.hash = "settings"; }).catch(() => note("History cannot be read"));
   titled();
 }
 /** the server opens the video: another video means another conversation, so nothing that still works is stopped without a word */
 async function openVideo(name: string) { if (await leave() && await post("open", { name })) return true; if (project) list.go("video", project); else location.hash = ""; return false; }
 /** where the owner is, above the page */
 function titled() {
-  const c = el("crumbs"), { k, name } = at(), v = list.videoOf(name), s = k === "video" ? list.skills().find(x => x.videos.some(y => y.name === name))?.name ?? "" : k === "skill" ? name : "", link = (t: string, f: () => void) => { const b = make("button", "crumb", t); b.onclick = f; return b; }, P: HTMLElement[] = [link("Skills", () => { location.hash = `skill/${encodeURIComponent(s || localStorage.getItem("lastskill") || "")}`; })];
-  if (k === "video") { if (s) P.push(link(s, () => list.go("skill", s))); P.push(make("b", "cut", v?.title ?? name)); } else if (k === "skill") { if (name) P.push(make("b", "cut", name)); } else P.push(make("b", "", k === "history" ? "History" : "Settings"));
+  const c = el("crumbs"), { k, name } = at(), v = list.videoOf(name), s = k === "video" ? list.skills().find(x => x.videos.some(y => y.name === name))?.name ?? "" : k === "skill" ? name : "", link = (t: string, f: () => void) => { const b = make("button", "crumb", t); b.onclick = f; return b; }, P: HTMLElement[] = [k === "home" || !k ? make("b", "", "Projects") : link("Projects", () => { location.hash = "home"; })];
+  if (k === "video") { if (s) P.push(link(s, () => list.go("skill", s))); P.push(make("b", "cut", v?.title ?? name)); } else if (k === "skill") { if (name) P.push(make("b", "cut", name)); } else if (k === "settings" || k === "history") P.push(make("b", "", k === "history" ? "History" : "Settings"));
   c.replaceChildren(...P.flatMap((x, i) => i ? [make("span", "faint", "/"), x] : [x])); document.title = k === "video" ? `${v?.title ?? name} - Video app` : k === "skill" && name ? `${name} - Video app` : "Video app"; el("listb").classList.toggle("on", k === "skill" ? !document.body.classList.contains("wide") : !el("list").hidden);
 }
 const nameOf = (n: string | null | undefined) => list.videoOf(n ?? "")?.title ?? "";
@@ -112,7 +112,7 @@ function connect() {
 /** a message while something of the workflow is chosen goes to the agent that made it, as a note */
 async function talk(what: string, body: any) { if (what !== "say") return post(what, body); const n = await video.noted(body.text, body.mentions ?? []); return n.mine ? n.ok ? { ok: true } : null : post(what, body); }
 const go = () => { if (player.plan) player.play(!player.now().playing); };
-strip.start(el<HTMLCanvasElement>("strip")); marks.start(); chat.start(talk, context, marks.choices, note); settings.start(post); list.start(post, titled); skill.start(post); video.start(post, note); marks.onPoint(composer.point); player.onChange(label); void list.load().then(() => { addEventListener("hashchange", () => void route()); connect(); });
+strip.start(el<HTMLCanvasElement>("strip")); marks.start(); chat.start(talk, context, marks.choices, note); settings.start(post); list.start(post, titled, note); skill.start(post); video.start(post, note); marks.onPoint(composer.point); player.onChange(label); void list.load().then(() => { addEventListener("hashchange", () => void route()); connect(); });
 { const v = el("loud").querySelector("input")!, kept = localStorage.getItem("loud"); v.value = kept ?? "100"; player.loud(Number(v.value) / 100); v.oninput = () => { player.loud(Number(v.value) / 100); localStorage.setItem("loud", v.value); }; v.onchange = () => v.blur(); }
 el("noting").onclick = () => { if (isFull()) setFull(false); marks.noteHere(); }; { const g = el("guide"), set = () => g.classList.toggle("on", marks.guided()); g.onclick = () => { marks.setGuide(!marks.guided()); set(); }; set(); }
 el("snap").onclick = async () => { const a = await post("picture", { at: player.now().at }); if (a?.ok) note(a.name, ["Show", () => void post("reveal", { out: true })]); };
@@ -122,6 +122,7 @@ el("versions").onclick = async () => {
 };
 el("play").onclick = go; el("undo").onclick = () => void back("undo"); el("redo").onclick = () => void back("redo"); el("export").onclick = makeFile;
 el("gear").onclick = () => { if (page === "settings") window.history.back(); else location.hash = "settings"; };
+el("tohome").onclick = () => { location.hash = "home"; }; el("toprefs").onclick = () => { location.hash = "settings"; }; el("newproject").onclick = () => void list.newSkill();
 el("listb").onclick = () => { if (page === "skill") { document.body.classList.toggle("wide"); localStorage.setItem("wide", document.body.classList.contains("wide") ? "1" : ""); } else el("list").hidden = !el("list").hidden; titled(); }; if (localStorage.getItem("wide")) document.body.classList.add("wide");
 addEventListener("pointerdown", e => { const t = e.target as HTMLElement; if (!el("list").hidden && !t.closest("#list, #listb, .menu, dialog")) { el("list").hidden = true; titled(); } });
 // full screen: the picture alone; the controls come when the mouse moves
