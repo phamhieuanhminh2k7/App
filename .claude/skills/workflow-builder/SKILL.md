@@ -116,7 +116,8 @@ subagents." So:
 - Keep apart only what must be apart: two different judgements (a maker and the reviewer of its work), work that runs
   side by side, work on another model, a crew, a tool.
 - Aim at the fewest agents that keep those apart. A workflow for a Short is usually about ten agents, not twenty-five.
-Write the agents: name | kind and model | reads | its works in order, each with what it gives | gates between them.
+Write the agents: name | kind and model | its works in order, each work with what THAT work reads and what it gives |
+gates between them. (An agent's later work often reads things its first work must not wait for.)
 
 ### 6. Walk one video through it
 Pick one imaginary video with **flawed** input: write down three things that are wrong with or missing from what the
@@ -135,7 +136,7 @@ one resource): write the list once as data and make the tables from it with a sm
 has no maker, which has no reader and where a circle is.
 1. **The finished video** (step 1).
 2. **Components**: component | what it is | made by (agent) | exists, missing or not checked.
-3. **Agents** (step 5): agent | kind and model | reads | works in order and what each gives.
+3. **Agents** (step 5): agent | kind and model | works in order, each with what it reads and what it gives.
 4. **Connections**: from | to | kind | what passes | must have or better with | why. This table is the heart.
 5. **The order**: what starts when, what runs side by side, in a few lines.
 6. **Gates**: what the user approves, where, and what a wrong yes costs.
