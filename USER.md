@@ -91,3 +91,22 @@ such an agent is a hole in the design.
 - Plain language, short, results as pictures. He is not a programmer.
 - Never ask him to pick the story or the angle of a video. The quality of a script is its reasoning.
 - He checks the final result himself. Tell him what is not verified; never say a sound is good.
+
+## Corrections, newest last (add one every time he has to shout)
+- **2026-12-22. When he says discuss, discuss.** I launched an agent in the middle of a conversation about what he
+  meant. "Just fucking discuss with me." Nothing is started while he is still explaining. Talk first, in short turns,
+  until he says go.
+- **2026-12-22. An example of his is an illustration, never material.** He mentioned hand tracking to show the KIND of
+  thing that can matter in a video; I took it as a fact about talking videos and built rules on it. "I gave you an
+  example about the hand movement, and then you immediately take it and analyze it. That's just fucking stupid." This
+  corrects point 2 of "How to take apart what he says": his example shows the size and kind of a part; the content
+  must come from the real thing (real videos, real makers' workflows), never from his example and never from my head.
+- **2026-12-22. What the work is for.** "We are focused on the foundation of the app, which are the gap of the logic.
+  We are not going to care about the skill ... We gotta care about what those skills can be about." The app's logic
+  came from his own workflow; he wants it to carry his users' workflows. So: take a REAL workflow of another kind of
+  video, lay it into our logic, and find where our logic cannot hold it. What any one skill says inside does not matter.
+- **2026-12-22. What "the goal of the video" means to him.** The spine is the script: "how do they write the script and
+  how do they base on the script to develop other things? What are other things? And okay, based on other things, how
+  do I know what depends on each other? Everything got a place."
+- **2026-12-22. This file is to be kept up.** "I told you to write the skill about how to work with me. Update it every
+  single time I scream in your face."
