@@ -498,11 +498,11 @@ def pictures(files, job, most=10):
     return out
 def seen_words(files):
     """the words on screen in the clips, read by code: free"""
-    import find; out = []
+    import find, script_check; out = []
     for f in files:
         if not f.lower().endswith(CLIPS): continue
         try:
-            with safe.heavy("reading a clip"): T = find.texts(f, 0, 1e9, 1.0)
+            with safe.heavy("reading a clip"): T = find.texts(f, 0, min(600.0, script_check.length(f) or 60.0), 1.0)
             out.append(f"WORDS ON SCREEN IN {os.path.basename(f)} (read by code)\n" + ("\n".join(f"{x.get('first', x.get('at'))}-{x.get('last', '')} s: {str(x.get('text') or x.get('words'))[:120]}" for x in T[:60]) or "none"))
         except Exception as e: print("flow: words of a clip", repr(e), flush=True)
     return "\n\n".join(out)
