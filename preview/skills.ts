@@ -13,7 +13,7 @@ let post: Post, note: (t: string) => void, page: HTMLElement | null = null;
 let at: { name: string; branch: string } | null = null, chosen = "", skill: Skill | null = null, talking = "", polling = 0;
 const view = { x: 0, y: 0, z: 1 }, place = new Map<string, { x: number; y: number }>();
 const BOX = 72, WIDE = 140, PX = 150, PY = 150, ROW = 210;
-export const MODELS: [string, string][] = [["fable", "Fable 5.2"], ["opus", "Opus 5.5"], ["sonnet", "Sonnet 5.5"], ["haiku", "Haiku 5.5"]];
+export const MODELS: [string, string][] = [["fable", "Fable 5.2"], ["opus", "Opus 5.6"], ["sonnet", "Sonnet 5.6"], ["haiku", "Haiku 5.5"]];
 export const modelName = (m: string) => MODELS.find(x => x[0] === m)?.[1] ?? (m ? m[0].toUpperCase() + m.slice(1) : "");
 const SVG = "http://www.w3.org/2000/svg";
 const svg = (tag: string, a: Record<string, string | number> = {}) => { const e = document.createElementNS(SVG, tag); for (const k in a) e.setAttribute(k, String(a[k])); return e; };
