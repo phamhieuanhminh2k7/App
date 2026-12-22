@@ -44,4 +44,4 @@ def bring(src, dest, words, pace=0, loud=0.0, keep=KEEP, pitch=PITCH, pace_k=PAC
     finally:
         for e in (".in.wav", ".out.wav", ".done.wav"):
             if os.path.exists(stem + e): os.remove(stem + e)
-    long = len(z) / SR; return {"length": round(long, 3), "wpm": round(words / long * 60) if long else 0, "raw_wpm": round(wpm), "asked": round(pace), "pause_cut": round(cut, 2), "speed": round(speed, 3), "pitch": pitch}
+    long = len(z) / SR; return {"length": round(long, 3), "wpm": round(words / long * 60) if long else 0, "raw_wpm": round(wpm), "asked": round(pace), "pause_cut": round(float(cut), 2), "speed": round(speed, 3), "pitch": pitch}

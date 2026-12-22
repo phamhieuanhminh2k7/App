@@ -53,10 +53,10 @@ class Job:
         if self.halt.is_set(): raise Stopped("stopped")
 
 class FlowRun:
-    def __init__(self, folder, maker, tell=lambda o: None, name=None):
+    def __init__(self, folder, maker, tell=lambda o: None, name=None, start=None):
         """folder: the video's own. maker(job) -> {resource id: content, "issues": [...], "said": text}. tell(event)"""
         self.folder, self.maker, self.out = os.path.abspath(folder), maker, tell; self.name = name or "projects/" + os.path.basename(self.folder); self.lock = threading.RLock(); self.jobs = {}; self.sent = 0.0; self.later = None; self.closed = []      # closed: what to call when the run rests
-        d = safe.read_json(self.file(), {}) or {}; self.d = d; self.d.setdefault("materials", []); r = d.setdefault("run", {}); self.r = r
+        d = start or safe.read_json(self.file(), {}) or {}; self.d = d; self.d.setdefault("materials", []); r = d.setdefault("run", {}); self.r = r
         for k, v in (("state", "new"), ("resources", {}), ("steps", {}), ("notes", []), ("backs", []), ("says", [])): r.setdefault(k, v)
         self.R, self.S = r["resources"], r["steps"]; self.skill = None; self.stamp = None; self.wrong = ""
         if any(s["state"] == "working" for s in self.S.values()):              # the app was closed in the middle of paid work: it does not start again by itself
@@ -68,7 +68,7 @@ class FlowRun:
     def file(self): return os.path.join(self.folder, "flow.json")
     def save(self):
         with self.lock:
-            if os.path.isdir(self.folder): safe.write_json(self.file(), self.d)
+            if os.path.isdir(self.folder) and not self.d.get("old"): safe.write_json(self.file(), self.d)
     def content_file(self, rid, v): return os.path.join(self.folder, "flow", rid, f"v{v}.json")
     def load_content(self, rid, v): return safe.read_json(self.content_file(rid, v)) if v else None
     def store(self, rid, c):
@@ -100,9 +100,9 @@ class FlowRun:
     # ---------- telling ----------
     def view(self):
         with self.lock:
-            return json.loads(json.dumps({"state": self.r["state"], "credits": round(sum(s["credits"] for s in self.S.values())), "resources": {i: {"state": r["state"], "v": r["v"], "notes": r["notes"]} for i, r in self.R.items()},
+            return json.loads(json.dumps({"state": "finished" if self.d.get("old") else self.r["state"], "credits": round(sum(s["credits"] for s in self.S.values())), "resources": {i: {"state": r["state"], "v": r["v"], "notes": r["notes"]} for i, r in self.R.items()},
                     "steps": {k: {**{x: s[x] for x in ("state", "mode", "now", "progress", "error")}, "credits": round(s["credits"]), "seconds": round(s["seconds"] + (time.time() - s["t0"] if s["state"] == "working" and s.get("t0") else 0))} for k, s in self.S.items()},
-                    "notes": self.r["notes"], "back": (self.r["backs"] or [None])[0], "says": [{k: x.get(k) for k in ("id", "who", "text", "ask", "done")} for x in self.r["says"]], **({"wrong": self.wrong} if self.wrong else {})}))
+                    "notes": self.r["notes"], "back": (self.r["backs"] or [None])[0], "says": [{k: x.get(k) for k in ("id", "who", "text", "ask", "done", "at")} for x in self.r["says"]], **({"wrong": self.wrong} if self.wrong else {})}))
     def tell(self, now=False):
         """at most about three times a second; the last state always goes out"""
         with self.lock:
@@ -113,7 +113,7 @@ class FlowRun:
             self.sent = time.time(); self.later = None; v = self.view()
         self.out({"type": "flow", "video": self.name, "run": v})
     def say(self, who, text, ask=None):
-        x = {"id": uuid.uuid4().hex[:8], "who": who, "text": str(text)[:6000], "ask": ask, "done": ask is None}; self.r["says"].append(x); del self.r["says"][:-SAYS]; return x
+        x = {"id": uuid.uuid4().hex[:8], "who": who, "text": str(text)[:6000], "ask": ask, "done": ask is None, "at": round(time.time(), 2)}; self.r["says"].append(x); del self.r["says"][:-SAYS]; return x
     def answered(self, kind, what):
         for x in self.r["says"]:
             if x["ask"] and not x["done"] and x["ask"]["kind"] == kind and what in (x["ask"].get("resource"), x["ask"].get("agent")): x["done"] = True
@@ -133,7 +133,7 @@ class FlowRun:
         while todo:
             g = todo.pop()
             for q in self.Q.values():
-                if q.get("ask") == g and self.loose(q["id"]) and self.R[q["id"]]["state"] == "ready" and self.R[q["id"]].get("asked_v") != self.R[g]["v"]: todo.append(q["id"])
+                if q.get("asked_by") == g and self.loose(q["id"]) and self.R[q["id"]]["state"] == "ready" and self.R[q["id"]].get("asked_v") != self.R[g]["v"]: todo.append(q["id"])
             for k in self.S:
                 if k not in seen and g in self.needs(k): seen.add(k); todo += self.step(k)["gives"]
         return [k for k in self.order() if k in seen]
@@ -149,6 +149,7 @@ class FlowRun:
     # ---------- the owner's hands ----------
     def open(self):
         self.refresh()
+        if self.d.get("old"): raise Refused("this video was made before the new workflow: it can be looked at and changed in its chat; for the workflow start a new video")
         if self.wrong: raise Refused(self.wrong)
     def wake(self):
         """anything he does goes on with the run"""
@@ -192,18 +193,23 @@ class FlowRun:
             self.open(); r, q = self.R.get(rid), self.Q.get(rid)
             if not r: raise Refused("there is no such resource in this workflow")
             if not self.loose(rid): raise Refused(f"{q['name']} is made by {self.A[self.maker_of[rid][0]]['name']}: it is not given")
-            if materials is None: c = content("(gone without: the owner has none)", none=True); r["given"] = None
+            words = str(materials.get("text") or "").strip() if isinstance(materials, dict) else None
+            if words is not None:
+                if not words or q["kind"] not in ("text", "list"): raise Refused(f"{q['name']} needs {'words' if not words else 'a file'}")
+                c = content(words); r["given"] = None
+            elif materials is None: c = content("(gone without: the owner has none)", none=True); r["given"] = None
             else:
                 ids = [materials] if not isinstance(materials, list) else materials; M = {m["id"]: m for m in self.d["materials"]}
                 if not ids or any(i not in M for i in ids): raise Refused("this is not in the video's materials")
-                more = q.get("ask") if add is None else add                    # what was asked for in the middle comes clip by clip; the first recording is one
-                if not q.get("ask") and r["v"] and r.get("given") != ids and any(self.S[k]["state"] in ("done", "check", "working") for k in self.downstream([rid])): raise Refused(f"{q['name']} is used already: start a new video for another one")
+                more = q.get("asked_by") if add is None else add                    # what was asked for in the middle comes clip by clip; the first recording is one
+                if not q.get("asked_by") and r["v"] and r.get("given") != ids and any(self.S[k]["state"] in ("done", "check", "working") for k in self.downstream([rid])): raise Refused(f"{q['name']} is used already: start a new video for another one")
                 old = (r.get("given") or []) if more and r["state"] == "ready" else []; ids = list(dict.fromkeys(old + ids))
-                if r["v"] and r.get("given") == ids and r["state"] == "ready": return self.wake()
+                if r["v"] and r.get("given") == ids and r["state"] == "ready": return self.wake() if self.r["state"] != "new" else None
                 r["given"] = ids; c = content(self.given_text(q, [M[i] for i in ids]), [M[i]["path"] for i in ids], {"materials": ids})
-            self.store(rid, c); r["state"] = "ready"; r["asked_v"] = self.R[q["ask"]]["v"] if q.get("ask") else 0; self.answered("give", rid); self.r["rounds"] = 0
+            self.store(rid, c); r["state"] = "ready"; r["asked_v"] = self.R[q["asked_by"]]["v"] if q.get("asked_by") else 0; self.answered("give", rid); self.r["rounds"] = 0
             for k in self.downstream([rid]): self.S[k]["state"] == "done" and self.recheck(k)
-            self.wake()
+            if self.r["state"] == "new": self.changed()                       # the first thing given does not start the run: Run does
+            else: self.wake()
     def given_text(self, q, M):
         out = []
         for m in M:
@@ -285,7 +291,7 @@ class FlowRun:
         for i, q in self.Q.items():
             r = self.R[i]
             if not self.loose(i) or not (any(i in self.needs(k) for k in self.S)): continue
-            by = q.get("ask")
+            by = q.get("asked_by")
             if by:
                 b = self.R[by]
                 if b["state"] != "ready" or (r["state"] in ("ready", "give") and r.get("asked_v") == b["v"]): continue

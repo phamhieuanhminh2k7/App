@@ -226,8 +226,8 @@ def voice_maker(job, maker):
         if not_recorded(b):
             f = reaction(b)
             if not f: left.append(f"line {b['n']} (\"{b['say']}\") is not recorded and no such reaction is in your folder: it is left out"); continue
-            i = "own_" + key_of(f, os.path.getsize(f)); dest = os.path.join(takes, i + ".wav")
-            if not os.path.isfile(dest): shutil.copyfile(f, dest)
+            i = "own_" + key_of(f, os.path.getsize(f), b["loud"], pitch); dest = os.path.join(takes, i + ".wav")
+            if not os.path.isfile(dest): P.bring(f, dest, len(b["say"].split()), 0, b["loud"], keep, pitch, pace_k)      # as he did it: its own speed, the common pitch and level
         else:
             style = " ".join(x for x in (str(b.get("base") or "").strip() or who, b["how"].strip()) if x)      # the character line goes with every request
             try: r = say_line(job, b, b["voice"] if b.get("voice") in V.Google.VOICES else voice, style, slug)
@@ -324,7 +324,7 @@ def slots_now(b):
     return "\n".join(out)
 def bring_side(job, b):
     """the clips the owner gave, brought into the video as side_1, side_2, ..."""
-    run = job.run; F = [f for i, q in run.Q.items() if q.get("ask") and q["kind"] == "video" and run.loose(i) and run.R[i]["v"] for f in (run.load_content(i, run.R[i]["v"]) or {}).get("files") or [] if f.lower().endswith(CLIPS)]; side = []
+    run = job.run; F = [f for i, q in run.Q.items() if q.get("asked_by") and q["kind"] == "video" and run.loose(i) and run.R[i]["v"] for f in (run.load_content(i, run.R[i]["v"]) or {}).get("files") or [] if f.lower().endswith(CLIPS)]; side = []
     for k, f in enumerate(F, 1):
         i = f"side_{k}"
         if i in b.show.dr.p["resources"] and not any(x[0] == i and x[1] == os.path.basename(f) for x in b.data.get("side") or []): i = f"side_{k}_{key_of(f)[:4]}"

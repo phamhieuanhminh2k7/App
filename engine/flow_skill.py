@@ -1,6 +1,6 @@
 # A skill in FORMAT 2: resources + agents + where they sit on the drawing. One file each, skills/<Name>.flow (JSON, data only), beside the
 # old skills/<Name>.skill and signed with the same key of this PC (engine/skills.py): a file changed outside the app opens but does not run.
-#   resource: {id, name, type variable|made, kind text|list|video|sound|change|log, gate, about, x, y, ask (the resource that asks the owner for it)}
+#   resource: {id, name, type variable|made, kind text|list|video|sound|change|log, gate, about, x, y, asked_by (the resource that asks the owner for it)}
 #   agent:    {id, name, kind one|crew|tool, model, reads, fixed [{name, files, text}], always, steps [{works, gives, after, ...}], crew {rule, size, jobs},
 #              tool, breaks, finds, instructions, examples [{name, file|text}], checks, rules, x, y, back [agent ids], waits [resource ids], gets, tools, effort}
 #   a step may also carry what only code knows: tool (this step is registered code), before [code that runs first], check (code that looks at the answer).
@@ -11,7 +11,7 @@ import skills as OLD
 from skills import SkillError, clean_name, clean_branch, slug, now, MAIN, _locked, _sig, trusted
 TYPES, KINDS = ("variable", "made"), ("text", "list", "video", "sound", "change", "log")
 WHO, MODELS, BREAKS, FINDS = ("one", "crew", "tool"), ("opus", "sonnet"), ("retry_once", "stop"), ("send_back", "tell_me")
-R_KEYS = {"name": "", "type": "variable", "kind": "text", "gate": False, "about": "", "x": 0, "y": 0, "ask": None, "view": None}
+R_KEYS = {"name": "", "type": "variable", "kind": "text", "gate": False, "about": "", "x": 0, "y": 0, "asked_by": None, "view": None}
 A_KEYS = {"name": "", "kind": "one", "model": "opus", "reads": [], "fixed": [], "always": [], "steps": [], "crew": None, "tool": None, "breaks": "retry_once", "finds": None, "instructions": "",
           "examples": [], "checks": [], "rules": [], "x": 0, "y": 0, "back": [], "waits": [], "gets": [], "tools": None, "effort": "high"}
 HIDDEN = ("tool", "before", "check")                                          # of a step: the pages do not know them, so a new list of steps keeps them
@@ -52,7 +52,7 @@ def resource(r, old=None):
         if k in R_KEYS: base[k] = v
     if base["type"] not in TYPES: bad(f"a resource's type is one of {', '.join(TYPES)}")
     if base["kind"] not in KINDS: bad(f"a resource's kind is one of {', '.join(KINDS)}")
-    base["name"] = " ".join(str(base["name"] or "").split())[:60] or bad("a resource needs a name"); base["gate"] = bool(base["gate"]); base["about"] = str(base["about"] or "")[:2000]; base["ask"] = base["ask"] or None
+    base["name"] = " ".join(str(base["name"] or "").split())[:60] or bad("a resource needs a name"); base["gate"] = bool(base["gate"]); base["about"] = str(base["about"] or "")[:2000]; base["asked_by"] = base["asked_by"] or None
     base["x"], base["y"] = place(base); return base
 def place(o):
     try: return round(float(o.get("x") or 0)), round(float(o.get("y") or 0))
@@ -94,8 +94,8 @@ def tidy(d):
     """what hangs on something that is not there any more is let go; a resource an agent gives is a made one"""
     R = {r["id"]: r for r in d["resources"]}; A = {a["id"] for a in d["agents"]}; made = {g for a in d["agents"] for s in a["steps"] for g in s["gives"]}
     for r in d["resources"]:
-        if r["id"] in made: r["type"] = "made"; r["ask"] = None
-        if r.get("ask") not in R or r.get("ask") == r["id"]: r["ask"] = None
+        if r["id"] in made: r["type"] = "made"; r["asked_by"] = None
+        if r.get("asked_by") not in R or r.get("asked_by") == r["id"]: r["asked_by"] = None
     for a in d["agents"]:
         for k in ("reads", "always", "waits"): a[k] = [x for x in a[k] if x in R]
         a["waits"] = [x for x in a["waits"] if x in a["reads"]]; a["back"] = [x for x in a["back"] if x in A and x != a["id"]]
@@ -112,7 +112,7 @@ def made_from(d, a, memo=None):
     while todo:
         g = todo.pop()
         if g in seen: continue
-        seen.add(g); todo += [r["id"] for r in d["resources"] if r.get("ask") == g]
+        seen.add(g); todo += [r["id"] for r in d["resources"] if r.get("asked_by") == g]
         for b in d["agents"]:
             hit = g in b["reads"]; todo += [x for s in b["steps"] if hit or s["after"] == g for x in s["gives"]]
     return seen
@@ -127,7 +127,7 @@ def check(d):
             for g in s["gives"]:
                 if g in maker: bad(f"{R[g]['name']} is already made by {maker[g]}")
                 maker[g] = a["name"]
-    L = [(a, n) for a in d["agents"] for n in range(len(a["steps"]))]; done, have = set(), {i for i in R if i not in maker and not R[i]["ask"]}; asked = {i: R[i]["ask"] for i in R if i not in maker and R[i]["ask"]}
+    L = [(a, n) for a in d["agents"] for n in range(len(a["steps"]))]; done, have = set(), {i for i in R if i not in maker and not R[i]["asked_by"]}; asked = {i: R[i]["asked_by"] for i in R if i not in maker and R[i]["asked_by"]}
     while True:
         new = [(a, n) for a, n in L if (a["id"], n) not in done and (n == 0 or (a["id"], n - 1) in done) and all(x in have for x in a["reads"] + ([a["steps"][n]["after"]] if a["steps"][n]["after"] else []))]
         more = {i for i, q in asked.items() if q in have and i not in have}
@@ -213,13 +213,13 @@ def rename(name, to):
         if not d["trusted"]: bad(f"the file of '{name}' was changed outside the app: it cannot be changed or run")
         os.replace(a, b); write(to, d, f"renamed from {name}")
     return to
-def branch(name, do, b):
+def branch(name, do, b, source=None):
     """new, up, delete -> the branches there are now"""
     if do == "new":
         b = clean_branch(b)
         def fn(d):
             if b in d["branches"]: bad(f"there is a branch '{b}' already")
-            d["branches"][b] = {"made": now(), "changes": {}}
+            on(d, source); d["branches"][b] = {"made": now(), "changes": copy.deepcopy(d["branches"][source].get("changes") or {}) if source and source != MAIN else {}}
         change(name, fn, f"new branch {b}")
     elif do == "up":
         with _locked(name):
@@ -300,9 +300,9 @@ def count(x):
         except (OSError, ValueError, AttributeError): return 1
     return len(F) or (1 if x.get("text") else 0)
 def view(name, branch_=None):
-    """SKILL of the contract. More than it says: a resource's ask, an agent's waits, back, tools and effort, a crew's jobs, the branches"""
+    """SKILL of the contract. More than it says: a resource's asked_by, an agent's waits, back, tools and effort, a crew's jobs, the branches"""
     d = read(name); b = branch_ or MAIN; o = on(d, b)
     A = [{**{k: a.get(k, A_KEYS.get(k)) for k in ("id", "name", "kind", "model", "reads", "always", "tool", "breaks", "finds", "instructions", "checks", "rules", "x", "y", "back", "waits", "tools", "effort")},
           "fixed": [{"name": f["name"], "count": count(f)} for f in a["fixed"]], "steps": [{k: s[k] for k in ("works", "gives", "after")} for s in a["steps"]], "crew": a["crew"], "examples": [e["name"] for e in a["examples"]]} for a in o["agents"]]
-    return {"name": d["name"], "branch": b, "format": 2, "resources": [{k: r.get(k, R_KEYS.get(k)) for k in ("id", "name", "type", "kind", "gate", "about", "x", "y", "ask")} for r in o["resources"]], "agents": A,
+    return {"name": d["name"], "branch": b, "format": 2, "resources": [{k: r.get(k, R_KEYS.get(k)) for k in ("id", "name", "type", "kind", "gate", "about", "x", "y", "asked_by")} for r in o["resources"]], "agents": A,
             "back": [{"from": a["id"], "to": t} for a in o["agents"] for t in a["back"]], "branches": branches(d), "trusted": d["trusted"]}

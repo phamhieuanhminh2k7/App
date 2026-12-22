@@ -129,7 +129,7 @@ def issues_of(text):
 
 # ---------- free checks: an agent without a model ----------
 class StandIn:
-    """answers from the file of FLOW_STAND_IN: {"<agent>.<n>[:note|:adjust]" or "<agent>": answer or [answers one after the other]}; an answer is a text, or
+    """answers from the file of FLOW_STAND_IN: {"<agent>.<n>[:note|:adjust|:again]" or "<agent>": answer or [answers one after the other]}; an answer is a text, or
     {"text", "edit": [calls], "fail": why}. What the file does not name is made up from the names of the things it gives"""
     used = {}
     def __init__(self, job, spec): self.job, self.spec, self.worth, self.use = job, spec, 0.0, {}
@@ -149,7 +149,7 @@ class StandIn:
         return "\n".join(f"=== {g} ===\n(stand-in) {job.run.Q[g]['name']}, {job.mode or 'first'} {uuid_()}" for g in T) or "stand-in: done"
     @classmethod
     def of(cls, job, spec):
-        for k in (f"{job.key}:{job.mode}", job.key if job.mode in ("", "adjust") else "", job.agent["id"] if not job.mode else ""):
+        for k in (f"{job.key}:again" if job.again else "", f"{job.key}:{job.mode}", job.key if job.mode in ("", "adjust") else "", job.agent["id"] if not job.mode else ""):
             if k and k in spec:
                 a = spec[k]
                 if isinstance(a, list): n = cls.used[(id(job.run), k)] = cls.used.get((id(job.run), k), -1) + 1; a = a[min(n, len(a) - 1)]
@@ -256,9 +256,12 @@ class Maker:
         return self.host.worker(who or f"Flow {json.dumps([job.run.name, a['id']], ensure_ascii=False)}", d, heard)
     def talk(self, job, w, text, pics=()):
         """one question -> the answer; paid at once, kept beside the run"""
-        kill = w.close; job.procs.append(kill); d = os.path.join(job.run.folder, "flow", "asked"); os.makedirs(d, exist_ok=True); k = len(glob.glob(os.path.join(glob.escape(d), job.key + " *.txt"))) + 1
-        try: open(os.path.join(d, f"{job.key} {k:03d}{' ' + job.mode if job.mode else ''}.txt"), "w", encoding="utf-8").write(text + (f"\n\n[{len(pics)} pictures]" if pics else ""))
-        except OSError: pass
+        kill = w.close; job.procs.append(kill); d = os.path.join(job.run.folder, "flow", "asked"); os.makedirs(d, exist_ok=True)
+        with self.guard:
+            k = len(glob.glob(os.path.join(glob.escape(d), job.key + " *.txt"))) + 1
+            try:
+                with open(os.path.join(d, f"{job.key} {k:03d}{' ' + job.mode if job.mode else ''}.txt"), "w", encoding="utf-8") as h: h.write(text + (f"\n\n[{len(pics)} pictures]" if pics else ""))
+            except OSError: pass
         before = w.worth
         try:
             while not ROOM.acquire(timeout=0.5): job.check()
@@ -302,7 +305,7 @@ class Maker:
     def alive(self, w): return isinstance(w, StandIn) or not hasattr(w, "p") or w.p.poll() is None
     def asks_nothing(self, run, g, t):
         from flow import is_none
-        return any(q.get("ask") == g for q in run.Q.values()) and is_none(t)
+        return any(q.get("asked_by") == g for q in run.Q.values()) and is_none(t)
     def understood(self, job, w, answer):
         """the answer in its parts; one that does not have the form, or that code finds wrong, goes back once"""
         import flow_tools as T
@@ -327,9 +330,9 @@ class Maker:
     # ---------- a crew: the same small job given out ----------
     def units(self, job):
         """who gets what, by the crew's rule: one subagent per given file, else per part of a text -> [(name, text, files)]"""
-        rule = (job.agent["crew"] or {}).get("rule", "").lower() + " " + (job.agent["crew"] or {}).get("size", "").lower(); C = [(x, job.read(x)) for x in job.agent["reads"]]; F = [(x, f) for x, c in C for f in c.get("files") or []]; whole = "\n\n".join(told(job.run.Q[x], c) for x, c in C if c["text"].strip() and not c.get("files"))
+        rule = (job.agent["crew"] or {}).get("rule", "").lower() + " " + (job.agent["crew"] or {}).get("size", "").lower(); C = [(x, job.read(x)) for x in job.agent["reads"]]; F = [(x, f) for x, c in C for f in c.get("files") or []]; W = [(x, c) for x, c in C if c["text"].strip() and not c.get("files")]; whole = W[0][1]["text"].strip() if len(W) == 1 else "\n\n".join(told(job.run.Q[x], c) for x, c in W)
         if F and not re.search(r"\bper (part|line|paragraph)", rule): return [(f"{x}_{k} = {os.path.basename(f)}", f"{job.run.Q[x]['name']} {k} of {len(F)}: {os.path.basename(f)}" + ("\n\n" + whole if whole else ""), [f]) for k, (x, f) in enumerate(F, 1)]
-        if re.search(r"\bper line", rule): L = [l for l in whole.splitlines()[1:] if l.strip()]
+        if re.search(r"\bper line", rule): L = [l for l in whole.splitlines() if l.strip()]
         elif re.search(r"\b(per|each|a) (part|paragraph|section)|into parts", rule) or len(whole) > 60000:
             L = [p for p in re.split(r"\n(?=##+ )", whole) if p.strip()]; L = L if len(L) > 1 else [p for p in re.split(r"\n\s*\n", whole) if p.strip()]
         else: L = [whole]

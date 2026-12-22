@@ -13,7 +13,7 @@ from changes import History
 from chat import Chat, FIRST, same, program, size, in_words
 from claude_info import Info
 from library import Settings
-import render, library, diary, crew, credits, skills, workflow, skills_ui as SU
+import render, library, diary, crew, credits, skills, workflow, skills_ui as SU, flow_app
 from skill_chat import SkillChat
 CHAT_EVENTS = ("chat", "chat_all", "busy", "live", "behind", "resume", "choice")
 from media import font
@@ -38,7 +38,7 @@ subprocess.Popen = Quiet
 class App:
     def __init__(self, port):
         self.port, self.key = port, secrets.token_urlsafe(24); self.address = f"http://127.0.0.1:{port}"; self.ears, self.guard, self.change = [], threading.Lock(), threading.RLock()
-        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.crew = None; self.news = []; self.mine = []; self.awake = False; self.picked = set(); self.skill_chats = {}; self.panel_key = None
+        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.crew = None; self.news = []; self.mine = []; self.awake = False; self.picked = set(); self.skill_chats = {}; self.panel_key = None; self.flows = flow_app.Flows(self)
         try: d = json.load(open(NOTE, encoding="utf-8"))
         except (OSError, ValueError): d = {}
         self.work = d.get("work") or ""; self.recent = d.get("recent") or ([self.work] if self.work else [])      # the folder Claude works in, and the ones before it
@@ -68,7 +68,7 @@ class App:
         """no video is open any more"""
         with self.change:
             if self.chat: self.chat.close()
-            if self.show: self.show.over = True
+            if self.show and not self.flows.let_go(self.show): self.show.over = True
             self.show = self.chat = None; self.tell(self.state())
     def name(self): return None if not self.show else os.path.relpath(self.show.dir, APP).replace("\\", "/") if os.path.splitdrive(self.show.dir)[0].lower() == os.path.splitdrive(APP)[0].lower() else self.show.dir
     def open(self, path, keep_chat=False, by_run=False):
@@ -79,8 +79,10 @@ class App:
             if not self.work: raise check.Refused("Choose the folder Claude works in first: the start page asks for it.")
             if self.show and self.show.path == path: return
             if self.crew and self.crew.running() and not by_run: self.crew.stop()      # it builds in the video that is open (a skill's run opens its own)
-            if self.show: self.show.over = True
-            self.mine = []; self.show = Show(path, lambda: self.tell(self.state())); threading.Thread(target=self.show.watch, daemon=True).start()
+            if self.show and not self.flows.let_go(self.show): self.show.over = True      # a workflow that is at work in it goes on with it
+            self.mine = []; self.show = self.flows.adopt(path)
+            if self.show: self.show.tell = lambda: self.tell(self.state())
+            else: self.show = Show(path, lambda: self.tell(self.state())); threading.Thread(target=self.show.watch, daemon=True).start()
             if self.chat and keep_chat: self.chat.go_along(self.show.dir)
             else:
                 if self.chat: self.chat.close()
@@ -163,8 +165,8 @@ class App:
             if who == "you" and ok and any(c.get("do") not in ("show", "find") for c in calls): self.mine.append("went back to an earlier version" if calls[0].get("do") == "undo" else "went forward again to a newer version" if calls[0].get("do") == "redo" else "changed something by hand")
             if who == "you": diary.note("change", video=self.name(), by=who, calls=calls, ok=ok, answer=a[:1000])
             return ok, a
-    def look(self, at, place=None):
-        s = self.show
+    def look(self, at, place=None, show=None):
+        s = show or self.show
         if not s.dr: raise check.Refused(s.problem or "the project is still being opened")
         if place and place != "video":
             m, media = s.dr.proj.m.get(place, {}), s.dr.media
@@ -262,6 +264,11 @@ class App:
     def tool(self, name, a, who=""):
         text = lambda s, bad=False: {"content": [{"type": "text", "text": SU.nomoney(s)}], **({"isError": True} if bad else {})}
         try:
+            if who.startswith(("Flow ", "FlowSkill ")):                         # an agent of a skill of format 2 at work, or its chat beside the builder
+                s, more = self.flows.tool(name, a, who)
+                if isinstance(s, bytes): return {"content": [{"type": "image", "data": base64.b64encode(s).decode(), "mimeType": "image/jpeg"}, *([{"type": "text", "text": more}] if more else [])]}
+                return text(s, bool(more))
+            if name == "workflow" and not who and self.show and os.path.isfile(os.path.join(self.show.dir, "flow.json")): return text(self.flows.chat_tool(a))
             if name in ("workflow", "my_skill", "run_my_step"): return text(self.skill_tool(name, a, who))
             if name != "videos" and not self.show and not (name == "crew" and any(f["id"] == a.get("flow") and f.get("video") is False for f in crew.flows())): raise check.Refused("no video is open in the app")
             if who.startswith("Crew") and not (self.crew and self.crew.running() and self.crew.show is self.show and who.startswith(f"Crew {self.crew.id}:")): raise check.Refused("the crew was stopped")
@@ -462,6 +469,7 @@ class App:
         return None
     def post(self, what, a):
         if what == "tool": return self.tool(a.get("name"), a.get("args") or {}, a.get("who") or "")
+        if what.startswith("flow/"): return self.flows.post(what[5:], a)
         if what == "skill" or what.startswith("skill/"): return self.skill_post(what, a)
         if what == "crew" and a.get("do") == "stop": self.crew and self.crew.stop(a.get("job")); return {"ok": True}
         talk = self.panel_key and what in ("say", "attach", "stop", "fresh", "choose", "go_on", "shorten", "chat_back", "answer", "stop_helper", "drop", "usage")      # a skill's chat is in the panel
@@ -496,6 +504,7 @@ class App:
             if v["name"] == self.name():
                 if self.working(): raise check.Refused("Claude is still working on this video, or its file is being made.")
                 self.shut()
+            self.flows.forget(os.path.dirname(v["path"]))
             if not library.bin(APP, v["name"]): raise check.Refused("It could not be moved to the recycle bin.")
             diary.note("moved to the recycle bin", video=v["name"])
         elif what == "settings": self.settings.change({k: v for k, v in a.items() if k != "voice_key_file"}); self.tell({"type": "settings", "settings": self.choices()})
@@ -534,7 +543,7 @@ class App:
         else: return None
         return {"ok": True}
     def choices(self): return {**self.settings.d, "out": self.out(), "credits_per_dollar": credits.PER_DOLLAR, "voice_key": SU.key_state()}
-    def working(self): return bool((self.chat and (self.chat.at_work() or self.chat.waits_for_limit())) or any(c.at_work() for c in self.skill_chats.values()) or (self.crew and self.crew.running()) or (self.making and self.making["busy"]))
+    def working(self): return bool((self.chat and (self.chat.at_work() or self.chat.waits_for_limit())) or any(c.at_work() for c in self.skill_chats.values()) or (self.crew and self.crew.running()) or self.flows.at_work() or (self.making and self.making["busy"]))
     def cover(self):
         """a small picture of the open video for the start page, a while after it changed"""
         s = self.show
@@ -548,7 +557,7 @@ class App:
         on = self.settings.d["awake"] and self.working()
         if on != self.awake: self.awake = on; ctypes.windll.kernel32.SetThreadExecutionState(0x80000001 if on else 0x80000000)
     def end(self):
-        self.crew and self.crew.stop(); self.chat and self.chat.close()
+        self.crew and self.crew.stop(); self.flows.end(); self.chat and self.chat.close()
         for c in list(self.skill_chats.values()):
             try: c.close()
             except Exception as e: print("end:", repr(e), flush=True)
@@ -611,6 +620,8 @@ class Answer(BaseHTTPRequestHandler):
             elif part == ["days"]: self.give(diary.days())
             elif part[0] == "day" and len(part) == 2 and part[1] in diary.days(): self.give(diary.told(part[1], in_words, {os.path.basename(v["name"]): v["title"] for v in library.projects(APP)}))
             elif part == ["recordings"]: self.give(a.recordings())
+            elif part[0] == "flow" and len(part) > 1:
+                o = a.flows.get("/".join(part[1:]), {k: v[0] for k, v in q.items()}); self.give(o if o is not None else b"", code=200 if o is not None else 404)
             elif part == ["skills"]: self.give(skills.listing())
             elif part == ["skill"]: self.give(a.skill_view(q.get("name", [""])[0], q.get("branch", [None])[0]))
             elif part == ["skill", "agent"]: x = skills.agent(skills.read(q.get("name", [""])[0]), q.get("branch", [None])[0] or skills.MAIN, q.get("agent", [""])[0]); self.give({k: x.get(k) for k in ("id", "title", "model", "effort", "skill", "tools")})

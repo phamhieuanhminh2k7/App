@@ -28,7 +28,7 @@ RESOURCES = [
     R("model_script", "Model script", "text", 1050, 170, about="the script as the agents read it"),
     R("cutouts", "Cut-out footage", "list", 1050, 215, about="the seconds of the recording the story uses"),
     R("side_ask", "Side footage request", "list", 1050, 300, about="what the owner has to record"),
-    R("side", "Side footage", "video", 1240, 300, type="variable", ask="side_ask", about="the clips the owner recorded for this video"),
+    R("side", "Side footage", "video", 1240, 300, type="variable", asked_by="side_ask", about="the clips the owner recorded for this video"),
     R("voice", "Voice", "sound", 1452, 85),
     R("voice_time", "Voice timeline", "list", 1452, 125, about="every word with the second it is said"),
     R("side_cut", "Side cut-outs", "list", 1642, 300, about="the usable seconds of the side footage and what is seen in them"),
