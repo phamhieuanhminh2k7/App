@@ -434,6 +434,7 @@
    "reads": [
     "draft",
     "sheet",
+    "extra",
     "limits"
    ],
    "steps": [
@@ -521,6 +522,7 @@
    "y": 200,
    "reads": [
     "sheet",
+    "extra",
     "product_cut",
     "draft",
     "claims",
@@ -796,6 +798,7 @@
    "y": 200,
    "reads": [
     "clips",
+    "extra",
     "product_cut",
     "shots",
     "voice_time"
@@ -1065,11 +1068,11 @@
   },
   "buy_picture": {
    "state": "new",
-   "must": "through the wallet: send text and reference pictures, wait, save the file and its cost; give the plain reason of a refusal"
+   "must": "through the wallet: lay the reference pictures where the service can fetch them (its own upload), send text and pictures, wait, save the file and its cost; give the plain reason of a refusal"
   },
   "buy_clip": {
    "state": "new",
-   "must": "through the wallet: send first and last picture and movement, sound off where possible, wait or go on after a restart from the saved order number, save the file before the service deletes it"
+   "must": "through the wallet: send first and last picture and movement, sound off where possible, wait or go on after a restart from the saved order number, take out any sound, save the file before the service deletes it"
   },
   "clip_orders": {
    "state": "new",
