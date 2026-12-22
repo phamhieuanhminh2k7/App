@@ -3,3 +3,4 @@
 *_share.skill
 # skill files hold a private part (the examples own inputs and paths): never in git
 *.skill
+*.flow
