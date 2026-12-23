@@ -1,4 +1,4 @@
-# The video app (`D:\Claude\App`)
+﻿# The video app (`D:\Claude\App`)
 
 Read this instead of reading the app. Keep it current: when you change something it describes, change the line here in the
 same piece of work, and move the date. Last brought up to date: 2026-12-22.
@@ -79,17 +79,25 @@ The owner's own app for making videos with agents, on this PC (a Python server a
 - YouTube refuses automated access from this PC (a bot wall): it was not gone around. `tools\watch.mjs` saves picture
   sheets of a playing video and stops at that wall. The sheets used tonight were taken by Claude in the visible
   browser and lie in `cache\watch\<id>\`.
-- OneDrive has TWO folders that both look like "Tài liệu" (accents stored differently). Tools given a full path can
+- OneDrive has TWO folders that both look like "TÃ i liá»‡u" (accents stored differently). Tools given a full path can
   write into the wrong one: use paths relative to the app's folder.
 
-## Minecraft filming on the second PC (set up 2026-12-23, nothing filmed yet)
-- A local Minecraft server (Java 26.4.1, Mojang's own file; the owner agreed to the EULA in chat) lies OUTSIDE the
-  app, in `C:\Users\Quan\mc-film\server`: flat world, creative, reachable from this PC only (`localhost`).
-  Start it with the game's own Java: `java -Xmx4G -jar server.jar nogui` in that folder.
-- `python tools\mc_rcon.py "<command>" ...` sends it commands (the password stays in the server's folder).
-  `python tools\mc_shot.py out.png` takes one picture of the game window (not minimized; it may lie behind others).
-- The plan for filming: the owner joins `localhost`, F3+P once, F1 once; the game clock stopped (`tick freeze`),
-  the scene set by commands, one picture per frame (`tick step`). The film tool itself is NOT built, nothing tried.
+## Minecraft filming on the second PC (2026-12-23: the film mod works, one test scene filmed)
+- The owner's rule: nobody plays and he is not needed. No Launcher, no account, no player's view: a mod does it all.
+- **The film mod** lies OUTSIDE the app, in `C:\Users\Quan\mc-film\mod` (Fabric's example mod for 26.4.1 with one
+  file changed; a copy of that file is `tools\mc_film_mod\ExampleModClient.java`). Its Java build kit is the folder
+  `C:\Users\Quan\mc-film\jdk\jdk-25.0.5.1+2` (no install). Start the game: set `JAVA_HOME` to that folder, then
+  `.\gradlew.bat runClient` in the mod's folder (in the background; ready when `run\film\status.txt` says `ready`).
+  It opens the flat world `film` by itself and hides the bars.
+- **A job** is a list of frames in `run\film\job.json`: each frame may run commands, set the camera
+  (`[x, y, z, yaw, pitch]`), set the field of view, and save a picture. `tools\mc_film.py` writes jobs, waits and
+  joins the pictures (`python tools\mc_film.py test`: 90 frames of 720 x 1280 in 24 seconds).
+- Learnt: with `tick freeze` new things do not appear and do not turn, so the clock runs and only the daytime is
+  stopped. A display block's state is written `block_state:{id:"minecraft:..."}`. A block's middle is at +0.5.
+- Tried: one 3-second test scene (camera on a curve, a turning block), looked at as six frames. Not tried: a figure,
+  long scenes, shaders, 1080 x 1920 (the window must fit the screen).
+- A local server from the first try lies in `C:\Users\Quan\mc-film\server` (the owner agreed to Mojang's EULA in
+  chat); it is not used any more.
 - Still missing: the test video "Minecraft Recipes Are Broken" as an mp4 in the app's folder (the owner brings it).
 
 ## Where things are
@@ -110,9 +118,9 @@ The owner's own app for making videos with agents, on this PC (a Python server a
 | `REPORT.md`, `WORKFLOW LOG.md`, `MODEL NOTES.md` | long history; read only the part you need |
 
 ## The free checks (no model, nothing paid)
-`python tools\test_flow.py` (the engine) · `node tools\test_flowpages.mjs` (the pages on a stand-in) ·
-`node tools\test_flowpages.mjs 8798 --engine` (the pages on the real engine with stand-in agents) ·
-`python tools\crew_check.py` · `python tools\test_skills.py` ·
+`python tools\test_flow.py` (the engine) Â· `node tools\test_flowpages.mjs` (the pages on a stand-in) Â·
+`node tools\test_flowpages.mjs 8798 --engine` (the pages on the real engine with stand-in agents) Â·
+`python tools\crew_check.py` Â· `python tools\test_skills.py` Â·
 `node tools\test_flowpages.mjs 8799 --count` (build 2's pages on the REAL engine with stand-in agents, its own project
 "Count shorts", no voice needed: 100 checks; the engine runs two whole videos first, so what the project learnt is its own)
 
