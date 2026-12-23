@@ -19,7 +19,7 @@
     return (key ? bytes(o.body).then(function (b) { return signed(u.pathname + u.search, o, b); }) : fetch(u.pathname + u.search, { headers: o.headers })).then(function (r) {
       var why = r.headers.get("X-Away") || "", c = /^clock (\d+)$/.exec(why); if (r.status !== 403 || !why || again) return r;
       if (c) { off = +c[1] - Math.floor(Date.now() / 1000); return send(url, o, true); }
-      if (asked) return r; asked = true; var k = prompt("The key your PC shows in Settings, Phone"); if (!plain(k)) return r; keep(k); return send(url, o, true);
+      if (asked) return r; asked = true; var k = prompt("The key your PC shows in Settings, Phone"); if (!plain(k)) return r; keep(k); return send(url, o, true).then(function (r) { if (r.status === 403 && r.headers.get("X-Away") === "key") asked = false; return r; });      // a wrong one is asked for again
     });
   };
   var can = function () { return away && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; };
@@ -36,7 +36,7 @@
     can: can,                                                                // false on an iPhone until the page is on the home screen and opened from there
     on: function () { return can() && Notification.permission === "granted" && localStorage.getItem("phone.push") === "1"; },
     push: function () { return Notification.requestPermission().then(function (p) { if (p !== "granted") throw new Error("Notifications are not allowed in this phone's settings."); return subscribe(); }).then(function () { localStorage.setItem("phone.push", "1"); }); },      // only from a touch
-    quiet: function () { localStorage.removeItem("phone.push"); return window.PhoneAPI.do("push", { off: true }); }
+    quiet: function () { return window.PhoneAPI.do("push", { off: true }).then(function () { localStorage.removeItem("phone.push"); }); }
   };
   if (can()) {
     navigator.serviceWorker.addEventListener("message", function (e) { if (e.data && e.data.open) location.hash = "#" + e.data.open; });

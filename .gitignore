@@ -4,6 +4,7 @@ cache/
 __pycache__/
 projects/
 logs/
+trash/
 
 # Resources of skills (downloaded media, made voices) and their ledgers: never committed
 skills/* resources/

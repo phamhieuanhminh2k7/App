@@ -5,7 +5,7 @@
 #     with it one-to-one. Its tools: read and change its OWN skill text (on the branch the page is on), run its own step alone, look.
 import os, json, time
 from chat import Chat, same
-import skills, diary
+import skills, diary, places
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE)
 
 WORKFLOW = """You are the chat beside the workflow "{skill}" (branch {branch}) in the owner's video app. The owner is not a programmer: answer in a few short plain sentences.
@@ -22,7 +22,7 @@ Answer in a few short plain sentences: he is not a programmer."""
 class SkillChat(Chat):
     def __init__(self, app, skill, branch, agent, tell):
         self.app, self.skill, self.branch, self.agent_id = app, skill, branch or skills.MAIN, agent or None; self.stops = {}
-        folder = os.path.join(os.path.dirname(os.environ.get("APP_NOTE") or os.path.join(APP, "cache", "app.json")), "skill chats", skills.slug(skill), skills.slug(self.branch), agent or "_workflow")
+        folder = os.path.join(places.STATE, "skill chats", skills.slug(skill), skills.slug(self.branch), agent or "_workflow")
         super().__init__(folder, app.work if app.work and os.path.isdir(app.work) else APP, [d for d in (APP, "D:/Claude") if os.path.isdir(d)], tell, app.address, app.key, app.info, None, lambda: app.settings.d)
         if self.agent_id: a = self.me(); self.model, self.effort = a["model"], a.get("effort") or "high"
     def ident(self): return (self.skill, self.branch, self.agent_id or "")

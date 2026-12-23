@@ -10,7 +10,7 @@ const www = path.join(here, 'www');
 
 fs.rmSync(www, { recursive: true, force: true });
 fs.mkdirSync(www);
-for (const f of ['app.css', 'app.js', 'scenes.js']) fs.copyFileSync(path.join(phone, 'h', f), path.join(www, f));
+for (const f of ['app.css', 'app.js', 'scenes.js', 'away.js', 'manifest.json', 'icon.png']) fs.copyFileSync(path.join(phone, 'h', f), path.join(www, f));
 fs.copyFileSync(path.join(phone, 'api.js'), path.join(www, 'api.js'));
 
 const page = fs.readFileSync(path.join(phone, 'h', 'index.html'), 'utf8');

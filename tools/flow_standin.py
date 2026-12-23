@@ -530,6 +530,7 @@ def get(path, q):
     if path == "videos": return [{"name": v.name, "title": v.title, "at": v.at, "length": LONG, "width": 1080, "height": 1920, "size": 1, "example": False} for v in VIDEOS.values()]
     if path == "days": return []
     if path == "lead": return lead()
+    if path == "desk/notifications": return {"waits": sum(v.word() == "waits" for v in VIDEOS.values()), "items": []}      # only the count of the bar; the real route is engine/desk.py
     if path in ("recordings", "chats", "steps"): return []
     if path == "plan" and SHOWN: return plan(SHOWN)
 def mats(v): return {"variable": MATERIALS, "fixed": [{"name": x["name"], "agent": a["name"], "count": x["count"]} for a in v.flow()["agents"] for x in a["fixed"]]}
@@ -638,7 +639,7 @@ class Answer(BaseHTTPRequestHandler):
         if not self.mine(): return self.give(b"This window has no key.", "text/plain", 403)
         try:
             if not p: return self.give(open(os.path.join(PAGE, "index.html"), "rb").read(), "text/html; charset=utf-8")
-            if re.fullmatch(r"[a-z]+\.js", p) and os.path.exists(os.path.join(PAGE, p[:-3] + ".ts")): return self.give(script(p[:-3] + ".ts"), "text/javascript; charset=utf-8")
+            if re.fullmatch(r"[a-z_]+\.js", p) and os.path.exists(os.path.join(PAGE, p[:-3] + ".ts")): return self.give(script(p[:-3] + ".ts"), "text/javascript; charset=utf-8")
             if re.fullmatch(r"[a-z]+\.css", p) and os.path.exists(os.path.join(PAGE, p)): return self.give(open(os.path.join(PAGE, p), "rb").read(), "text/css; charset=utf-8")
             if p == "events": return self.events()
             if p.startswith("frame/"): return self.give(frame(int(p.split("/")[-1])), "image/jpeg")

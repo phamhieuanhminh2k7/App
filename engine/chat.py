@@ -85,7 +85,11 @@ class Chat:
     def _keep(self):
         os.makedirs(self.folder, exist_ok=True)
         with open(self.file() + ".new", "w", encoding="utf-8") as f: self.talks[same(self.work)] = {"work": self.work, "session": self.session, "fork": self.fork, "context": self.context, "last": self.last, "warm": self.warm, "resume": self.resume, "notes_from": self.notes_from, "log": self.log[-self.MOST:]}; json.dump({"model": self.model, "effort": self.effort, "mode": self.mode, "talks": self.talks}, f, ensure_ascii=False)
-        os.replace(self.file() + ".new", self.file())
+        for k in range(7):                                                    # Windows: another thread or a virus scanner holds the file for a moment
+            try: os.replace(self.file() + ".new", self.file()); return
+            except PermissionError:
+                if k == 6: raise
+                time.sleep(0.05 * (k + 1))
     def go_along(self, folder):
         """Claude opened another video: the conversation goes on there. If the owner comes back to this one, it goes its own way from here"""
         self.fork, f = True, self.fork; self.keep(); pics = os.path.join(self.folder, "marks")

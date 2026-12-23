@@ -4,8 +4,8 @@
 import os, io, re, sys, glob, json, math, time, uuid, shutil, base64, difflib, threading, subprocess
 from PIL import Image, ImageDraw, ImageFont
 from claude_info import environment
-import diary
-HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); HOME = os.path.join(APP, "crew"); OWN = os.path.join(APP, "cache", "crew_own.json")
+import diary, places
+HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); HOME = os.path.join(APP, "crew"); OWN = os.path.join(places.STATE, "crew_own.json")
 AT_ONCE, ROOM = 4, 8.0                                                      # agents at the same time (each takes about 300 MB), and the most one run may be worth in dollars
 KEYS = ("title", "about", "model", "effort", "tools", "prompt")
 MODELS = ("haiku", "sonnet", "opus", "fable")
@@ -112,7 +112,7 @@ class Worker:
         cmd = [program, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--model", a["model"], "--effort", a["effort"], "--system-prompt", a["prompt"] + "\n\nYou work alone and without the owner: never ask, decide. Nobody reads what you write while you work, so write nothing between the steps.",
                "--tools", "", "--mcp-config", json.dumps(mcp), "--strict-mcp-config", "--setting-sources", "", "--disable-slash-commands", "--no-session-persistence", "--max-turns", str(a.get("turns") or 24)]
         if tools: cmd += ["--allowedTools", ",".join(tools)]
-        env = environment(); env.update(MCP_TOOL_TIMEOUT="7200000", ENABLE_TOOL_SEARCH="0", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1"); place = os.path.join(APP, "cache", "crew"); os.makedirs(place, exist_ok=True)
+        env = environment(); env.update(MCP_TOOL_TIMEOUT="7200000", ENABLE_TOOL_SEARCH="0", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1"); place = os.path.join(places.STATE, "crew"); os.makedirs(place, exist_ok=True)
         self.p = subprocess.Popen(cmd, cwd=place, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", bufsize=1, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         self.asked = 0; threading.Thread(target=self._errors, daemon=True).start(); threading.Thread(target=self._watch, daemon=True).start()
     def _watch(self):
@@ -229,7 +229,7 @@ def game(state):
 # ---------- a run ----------
 class Run:
     def __init__(self, app, flow, given, program, title=""):
-        self.app, self.flow, self.given, self.program = app, flow, given, program; self.show = app.show; self.threads = []; self.id = time.strftime("%Y%m%d_%H%M%S"); self.dir = os.path.join(app.show.dir, "crew") if app.show else os.path.join(APP, "cache", "crew", "runs"); self.path = app.show.path if app.show else None; self.game = Game(self); self.video = app.name(); self.title = title or flow["name"]
+        self.app, self.flow, self.given, self.program = app, flow, given, program; self.show = app.show; self.threads = []; self.id = time.strftime("%Y%m%d_%H%M%S"); self.dir = os.path.join(app.show.dir, "crew") if app.show else os.path.join(places.STATE, "crew", "runs"); self.path = app.show.path if app.show else None; self.game = Game(self); self.video = app.name(); self.title = title or flow["name"]
         self.state, self.started, self.ended, self.report = "run", time.time(), None, ""; self.data, self.parts, self.answers, self.workers = {}, [], {}, {}; self.guard = threading.RLock(); self.room = threading.Semaphore(AT_ONCE); self.heavy = threading.Lock(); self.sent = 0; self.procs = set(); self.busy = True; self.gives = Gives(self); self.before = app.info.now(); self.percent = None
         self.steps = [s for s in flow["steps"]]; self.jobs = [self.job(s["id"], s, None) for s in self.steps if not s["each"]]; self.keep()
     def job(self, i, s, part):

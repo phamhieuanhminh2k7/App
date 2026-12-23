@@ -125,8 +125,24 @@ The owner's app for making videos with agents, on this PC (a Python server and p
   the thing; a note goes on word for word and reaches this video unless his own words say more; nothing starts without his words.
 - Other code calls `app.lead.state()` and `app.lead.say(text, file, video)`; the phone door does. Routes: `GET /lead`, `POST /lead`, event `lead`.
 - Checks: `python tools\test_lead.py` (66, free). One real talk of 13 messages: 77 credits (`research\phone\the assistant, first real talk.md`).
-  The owner has not judged it. The checks that make videos (`test_lead`, `test_phone`, `test_phone_page`, `test_relay`, `test_away_page`, `--count`) must not run side by side:
-  some delete each other's videos in `projects\`.
+  The owner has not judged it.
+- It never shows a program's own error: `human()` in `lead.py` makes one plain sentence of it, the raw words go to the log and stay in Activity's Details.
+
+## The desktop's left bar (2026-12-23)
+- Top to bottom: search (Ctrl+K), Lead (the assistant), Notifications (what waits for the owner, with its count), Projects (pictures or rows; import,
+  export, trash), Activity (what ran, what stopped and why), Usage (credits), then recent videos, Settings and the profile.
+- Notifications are the phone's own inbox: an answer on one is an answer on both. "Not yet" asks what should change, or leaves it for later.
+- A stranger sees a first run: a sign-in front without real accounts, then "New project" or "Import a project". An import asks first.
+- The product's name stands in ONE place: the `<title>` of `preview\index.html` (now "Video app"). The first run, the window, Windows' messages
+  and the phone's manifest read it there. The Android project has a name of its own (`phone\android\capacitor.config.json`).
+- Settings, Models: the model of a new agent (`agent_model`). Settings, Phone: a new key for the relay.
+- The plan and the owner's words: `design\DESKTOP ROUND.md`; pictures in `design\desktop round\`, and there `leftovers.md` (what checks left behind, for him to decide).
+- Proven: by the checks, with stand-in agents. NOT proven: the owner has not judged it; accounts, plan and payment are empty fronts for his friend to build.
+
+## The phone app (2026-12-23)
+- Design H (`phone\h`): Profile, the assistant, Notifications, Projects. The door on the PC (`engine\phone_app.py`) is off until Settings, Phone.
+- From outside only through a relay (`relay\`), off until an address is set. An Android project exists, no app was built from it.
+- Proven: by the checks, in a headless Chrome on this PC. NOT proven: a real phone, a real relay host, a real notification.
 
 ## Where things are
 | Place | What |
@@ -137,10 +153,13 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 | `engine\flow_work.py` | what an agent is told and how its answer is read; one model, a crew; the free stand-ins |
 | `engine\flow_tools.py`, `voice.py`, `voice_pace.py` | the code tools: the analysis, the voice maker (character line, pace step), the cut, captions, music, the fit check |
 | `engine\flow_app.py`, `app.py` | the server: the routes `/flow/...`, the events, the chats |
-| `engine\phone_app.py` | the phone door: a second server, off until Settings turns it on; serves the chosen page of `phone\` (design H by default, `phone\h`, joined to the real runs; its assistant only tells what happened, no agent answers there yet) and the routes `/phone/...` (`phone\BACKEND.md`). After a change of the page: `python tools\phone_single.py` |
+| `engine\places.py` | where the videos, skills, logs and the app's state lie; a test copy (`APP_NOTE` set) gets its own beside its note. Nobody builds these paths by hand |
+| `engine\desk.py` | the places of the desktop's left bar: notifications (the phone's inbox, same code), activity with errors in human words (`WHY`), usage, search, the trash (`trash\`, things are only renamed into it), a problem reported (one zip in `logs\`), a project as one file, the profile (`account()` is the seam for real accounts). Its routes: `engine\DESK ROUTES.md` |
+| `engine\phone_app.py` | the phone door: a second server, off until Settings turns it on; serves the chosen page of `phone\` (design H by default, `phone\h`, joined to the real runs) and the routes `/phone/...` (`phone\BACKEND.md`). After a change of the page: `python tools\phone_single.py` |
 | `relay\`, `engine\phone_link.py` | the way to the phone page from outside, with notifications: off until Settings, Phone, Relay holds an address. Works in the checks on this PC; no real host, no real phone, no real notification yet (`relay\README.md`) |
 | `engine\crew.py`, `crew_slots.py`, `workflow.py`, `skills.py` | the older engine, still used by the tools above; the old skill file `.skill` |
-| `preview\` | the pages (TypeScript, compiled by the server): `app.ts` the frame, `skill.ts`, `video.ts`, `graph.ts` the drawing, `list.ts`, `settings.ts`; the player, the timeline strip and the chat are `player.ts`, `strip.ts`, `chat.ts` |
+| `preview\` | the pages (TypeScript, compiled by the server): `app.ts` the frame and the addresses, `bar.ts` the left bar (marks, count, narrow), `list.ts` Projects, `lead.ts` the assistant (one element: its own place, or the panel at the right), `skill.ts`, `video.ts`, `graph.ts` the drawing, `settings.ts`; the player, the timeline strip and the chat are `player.ts`, `strip.ts`, `chat.ts` |
+| `preview\place_*.ts` | the places of the bar, one file each: `place_lead`, `place_notifications`, `place_activity`, `place_usage`, `place_profile` (each exports `title()`, `open(given)` and, if it wants the engine's messages, `news(message)`; the types are in `place.ts`); `place_search.ts` is the search field. `place_start.ts` is the first run; `name.ts` the product's name |
 | `skills\among us short (first draft)\` | the agents' texts the skill is built from (`python tools\flow_build.py`) |
 | `projects\<video>\` | a video: `project.json`, `flow.json` (its run), `flow\` (every resource, version by version) |
 | `design\` | the clickable mock the owner approved (`index.html`) and its pictures |
@@ -148,17 +167,21 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 | `REPORT.md`, `WORKFLOW LOG.md`, `MODEL NOTES.md` | long history; read only the part you need |
 
 ## The free checks (no model, nothing paid)
-`python tools\test_flow.py` (the engine) Â· `node tools\test_flowpages.mjs` (the pages on a stand-in) Â·
-`node tools\test_flowpages.mjs 8798 --engine` (the pages on the real engine with stand-in agents) Â·
-`python tools\test_phone.py` (the phone door, 90 checks), `node tools\test_phone_page.mjs` (the phone page H on real data in a headless Chrome, 51 checks, three minutes, pictures in `phone\h\shots-live`), `python tools\test_relay.py` (the relay, 59 checks), `node tools\test_away_page.mjs` (the settings page and design H through the relay, 37 checks, three minutes, pictures in `phone\h\shots-away`) Â·
-`python tools\crew_check.py` Â· `python tools\test_skills.py` Â·
-`node tools\test_flowpages.mjs 8799 --count` (build 2's pages on the REAL engine with stand-in agents, its own project
-"Count shorts", no voice needed: 100 checks; the engine runs two whole videos first, so what the project learnt is its own)
+**`python tools\check_all.py`** runs all of them one after the other (about 15 minutes), one line each, and at the end says whether anything in the real
+`projects\`, `skills\`, `logs\`, `trash\` or `cache\` changed. With a part of a name it runs only those: `python tools\check_all.py desk lead`.
+Every check works in a folder of its own (Windows' temp folder) and deletes nothing outside it, so checks may run side by side. On 2026-12-23:
+`test_flow.py` 263 (engine), `test_lead.py` 70 (assistant), `test_phone.py` 93 (phone door), `test_desk.py` 85 (the bar's routes, trash, report),
+`test_relay.py` 60, `crew_check.py`, `test_skills.py` 66, `test_flowpages.mjs` 340 (pages on a stand-in), `test_flowpages.mjs 8799 --count` 100
+(build 2's pages on the real engine), `test_phone_page.mjs` 51, `test_away_page.mjs` 37 (through the relay), `test_settings_page.mjs` 30,
+`test_place_activity.mjs` 32, `test_place_notifications.mjs` 37, `test_place_profile.mjs` 33, `test_place_projects.mjs` 44.
+- Skipped on the second PC: `test_flowpages.mjs 8798 --engine` and parts of `test_flow` and `test_skills` (they need real voice takes and `example\i_solved_it`).
+- A new check: set `APP_NOTE` to a file in its own folder BEFORE anything of `engine\` is imported; the rest follows from it. The app refuses to start otherwise.
+- `run_in_app*.py` in `research\` are no checks but paid runs: they name the real `projects\` on purpose (`PROJECTS_HOME`).
 
 ## Build 2 (branch `build-2`, 2026-12-23)
 An agent working at two moments, asking back (an agent, or the owner), a question with choices and a guess, not now,
 expected credits with a warning and a ceiling, what switches itself off, the learner with its proposals, a note with its
-reach. Engine: 263 checks (30 of them prove the repairs after the first real runs: `research\three kinds\ENGINE REPAIRS.md`). Pages on the stand-in: 262. Pages joined to the real engine: 100 (`--count`). Not proven: any
+reach. Engine: 263 checks (30 of them prove the repairs after the first real runs: `research\three kinds\ENGINE REPAIRS.md`). Pages on the stand-in: 340. Pages joined to the real engine: 100 (`--count`). Not proven: any
 of it with a real model. `--engine` (the Among Us walk on the real engine) needs real voice takes in `cache\voices`
 and `example\i_solved_it`, which lie only on the first PC (`D:\Claude\App`); on the second PC the app lies in
 `Documents\Claude\App` and those two checks skip.

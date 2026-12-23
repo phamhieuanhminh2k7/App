@@ -19,6 +19,15 @@ use), the design that is served (H unless another is chosen; every folder `phone
 the PC answers 401 to everything but the pairing. A page opened from somewhere else has no `boot.js`: there a 401 means "pair".
 `?demo...` in the address leaves the page on the made-up data.
 
+## From outside, through a relay (`engine/phone_link.py`, `relay/README.md`)
+Off until Settings, Phone, Relay holds an address (`POST /phone {do: "relay", relay}` on the app's own server; "" turns it off). `Phone.link` starts and
+stops with the door. `view()["link"]` is what the settings page shows: `connected`, `since`, `problem`, `open` (the address for the phone, with the key), `key`.
+- Design H loads `away.js` before `api.js`: behind a relay it signs every request, at home it does nothing. `api.js` calls `PhoneAway.fetch` when it is there.
+- `POST /phone/do/push {subscription}` or `{off: true}` exists only there: the link answers it, not the door.
+- Notifications: the link reads `state()["inbox"]` and asks the relay for each new thing once. `Phone.his()` marks what his own touch on the phone caused.
+- A touch opens `#notifications/<id>`; one that the page does not know yet is waited for.
+- `single.html` leaves out `away.js`, the manifest and the icon (`tools/phone_single.py`).
+
 ## The routes (header `X-Phone: <token>`; refusals are one plain sentence)
 - `POST /phone/do/pair {code}`: `{ok, token}`. The only one without a token.
 - `GET /phone/state`: everything, built anew from the engine's runs at each question.
@@ -66,13 +75,13 @@ the PC answers 401 to everything but the pairing. A page opened from somewhere e
 - Its name is `POST /phone {do: "lead", name}`, also a field on the PC's settings page.
 
 ## Not built
-- Reaching the PC away from home: a relay service both sides connect out to, with encryption (a server, monthly cost).
-- An encrypted connection at home: today it is plain http, so somebody on the same network can read along. The relay brings it.
-- Notifications: an app in the stores, Apple's and Google's push services, and a server of ours that sends to them.
+- A relay on a real host (it runs only in the checks, on this PC), and the real sending of notifications (needs the package `cryptography` there).
+- An encrypted connection at home: today it is plain http, so somebody on the same network can read along.
 - Real accounts and billing: a sign-in service, a payment service, and credits counted on a server instead of on the PC.
 
 ## The checks (free, stand-in agents, 127.0.0.1)
 - `python tools/test_phone.py`: the door.
 - `node tools/test_phone_page.mjs`: design H on real data in a headless Chrome, about three minutes; it starts `tools/phone_copy.py` (a test
   copy of the app with its door open) and leaves a picture of every step in `phone/h/shots-live/`.
+- `python tools/test_relay.py` and `node tools/test_away_page.mjs`: the way through a relay (pictures in `phone/h/shots-away/`).
 - After a change in `phone/h` or `phone/api.js`: `python tools/phone_single.py` builds `phone/h/single.html` again.

@@ -8,7 +8,7 @@
 # The id is the first part of the address: http://<id>.localhost:8870/ . So each PC's page is an origin of its own in the phone's browser.
 # A line, after "101": the relay writes {"ping":1} now and then, and the PC {"pong":1}. A request is one line of JSON {method, path, headers, length} and
 # the body; the PC says {"got":1} at once, then one line {status, headers, length} and the body. After that the line is free again.
-import os, re, sys, json, time, base64, hashlib, asyncio, argparse
+import os, re, sys, json, time, uuid, base64, hashlib, asyncio, argparse
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import push
 MOST, PIECE, LINES = 8 << 20, 1 << 16, 32                                     # the largest body of one request (the page sends pieces of 4 MB); what is passed on at a time; lines per PC
@@ -57,7 +57,7 @@ async def pipe(r, w, n):
         w.write(x); n -= len(x); await asyncio.wait_for(w.drain(), STALL)
 
 class Relay:
-    def __init__(self, a): self.a, self.pcs = a, {}; self.push = push.Push(a.home, a.contact or f"https://{a.domain}"); self.allow = os.path.join(a.home, "allowed.txt")
+    def __init__(self, a): self.a, self.pcs, self.sent = a, {}, {}; self.push = push.Push(a.home, a.contact or f"https://{a.domain}"); self.allow = os.path.join(a.home, "allowed.txt")
     def may(self, i):
         """if home/allowed.txt is there, only the ids in it are served"""
         if not os.path.isfile(self.allow): return True
@@ -151,12 +151,22 @@ class Relay:
         if (how, path) == ("GET", "/relay/ok"): return await self.say(w, 200, {"ok": True, "pcs": sum(bool(p.lines) for p in self.pcs.values())})
         if (how, path) == ("GET", "/relay/push"): return await self.say(w, *((200, {"key": self.push.key}) if self.push.key else (503, self.push.problem)))
         if (how, path) == ("POST", "/relay/notify"):
-            self.pc_of(H)
+            i = self.pc_of(H)
             try: a = json.loads(body); to = a["to"][:20]; words = {k: str(a.get(k) or "")[:300] for k in ("title", "body", "tag", "open")}
             except (ValueError, KeyError, TypeError): raise No(400, "This is not a notification.")
             if not self.push.key: return await self.say(w, 503, self.push.problem)
-            done = await asyncio.gather(*(asyncio.to_thread(self.push.send, s, words) for s in to)); return await self.say(w, 200, {"sent": done.count("sent"), "gone": [s["endpoint"] for s, d in zip(to, done) if d == "gone"], "bad": [d for d in done if d not in ("sent", "gone")]})
+            done = await asyncio.gather(*(self.once(i, s, words) for s in to)); return await self.say(w, 200, {"sent": done.count("sent"), "gone": [s["endpoint"] for s, d in zip(to, done) if d == "gone"], "bad": [d for d in done if d not in ("sent", "gone")]})
         raise No(404, "There is nothing here.")
+    async def once(self, i, sub, words):
+        """a PC that did not hear the answer asks again: the same notification goes to the same phone only once. Only a hash of it is remembered, in memory"""
+        k = hashlib.sha256(json.dumps([i, sub, words["tag"] or uuid.uuid4().hex]).encode()).digest()
+        if k in self.sent: return "sent"
+        self.sent[k] = True; d = "not sent"
+        try: d = await asyncio.to_thread(self.push.send, sub, words)
+        finally:
+            if d != "sent": self.sent.pop(k, None)
+        while len(self.sent) > 20000: del self.sent[next(iter(self.sent))]
+        return d
 
 async def serve(a):
     relay = Relay(a); s = await asyncio.start_server(relay.meet, a.bind, a.port, limit=PIECE); print(f"relay: http://<id of a PC>.{a.domain}:{s.sockets[0].getsockname()[1]}/  notifications: {relay.push.problem or 'on'}", flush=True)

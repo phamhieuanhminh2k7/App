@@ -10,7 +10,7 @@
 # A branch holds only what differs from main, per item and field; "up to main" writes it into main. Every write is whole, under the skill's lock.
 import os, re, sys, json, glob, uuid, copy, time, threading
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
-import skills as OLD
+import places, skills as OLD
 from skills import SkillError, clean_name, clean_branch, slug, now, MAIN, _sig, trusted
 ONE = threading.RLock()
 class _locked(OLD._locked):
@@ -431,7 +431,7 @@ def files_of(x):
     """the files a fixed resource names: full paths, or under the app's folder; * stands for many -> [path]"""
     out = []
     for f in x.get("files") or []:
-        f = f if os.path.isabs(f) else os.path.join(APP, f); out += sorted(glob.glob(f)) if glob.has_magic(f) else [f] if os.path.exists(f) else []
+        f = f if os.path.isabs(f) else places.at(f); out += sorted(glob.glob(f)) if glob.has_magic(f) else [f] if os.path.exists(f) else []
     return [os.path.abspath(f).replace("\\", "/") for f in out]
 def count(x):
     F = files_of(x)

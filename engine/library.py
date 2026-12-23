@@ -1,6 +1,6 @@
 # The videos outside the editor: the list for the start page, their covers, rename, copy, the recycle bin, and the settings.
 # Pure functions: the server calls them. Names from the page are checked before anything is touched.
-import os, re, json, shutil, subprocess, ctypes
+import os, re, json, shutil, subprocess, ctypes, places
 from ctypes import wintypes
 
 NAME = re.compile(r"^(projects|example)/[\w\- .()]+$")
@@ -10,7 +10,7 @@ LEFT_OUT = {"cache", "history", "marks", "chat.json", "video.mp4"}          # wh
 def folder(app, name):
     """the project folder of a name from the page, or ValueError"""
     if not isinstance(name, str) or not NAME.match(name) or name.endswith((".", " ")) or "/.." in name: raise ValueError(f"not a video: {name!r}")
-    root = os.path.realpath(os.path.join(app, name.split("/")[0])); d = os.path.realpath(os.path.join(app, name))
+    root = os.path.realpath(places.top(app, name.split("/")[0])); d = os.path.realpath(os.path.join(places.top(app, name.split("/")[0]), name.split("/")[1]))
     if os.path.dirname(d) != root or not os.path.isfile(os.path.join(d, "project.json")): raise ValueError(f"not a video: {name!r}")
     return d
 
@@ -50,7 +50,7 @@ def length(d, p):
 def projects(app):
     out = []
     for kind in ("projects", "example"):
-        top = os.path.join(app, kind)
+        top = places.top(app, kind)
         try: names = os.listdir(top)
         except OSError: continue
         for n in names:
@@ -74,6 +74,9 @@ def keep_cover(project_dir, jpeg, length=None):
 
 def cover(app, name):
     d = folder(app, name); c = os.path.join(d, "cache", "cover.jpg"); v = os.path.join(d, "video.mp4")
+    if not os.path.isfile(c):                                            # the picture the phone door made of it (engine/phone_app.py, Posters)
+        try: p = os.path.join(d, "cache", "phone", os.path.basename(str(read(os.path.join(d, "cache", "phone", "poster.json"))["file"]))); c = p if os.path.isfile(p) else c
+        except (OSError, ValueError, KeyError, TypeError): pass
     if not os.path.isfile(c) and os.path.isfile(v):
         os.makedirs(os.path.dirname(c), exist_ok=True)
         try: subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-ss", "1", "-i", v, "-frames:v", "1", "-vf", "scale=-2:'min(480,ih)'", "-q:v", "4", c], timeout=20,
@@ -101,12 +104,13 @@ def copy(app, name):
     old = folder(app, name); p = read(os.path.join(old, "project.json")); first = re.sub(r" \(copy(?: \d+)?\)$", "", p["title"])[:68]; there = {v["title"] for v in projects(app)}; title, k = f"{first} (copy)", 2
     while title in there: title = f"{first} (copy {k})"; k += 1
     base = re.sub(r"[^a-z0-9]+", "_", title.lower()).strip("_")[:40] or "video"; n, k = base, 2
-    while os.path.exists(os.path.join(app, "projects", n)): n = f"{base}_{k}"; k += 1
-    new = os.path.join(app, "projects", n); os.makedirs(os.path.join(app, "projects"), exist_ok=True)
+    home = places.top(app, "projects")
+    while os.path.exists(os.path.join(home, n)): n = f"{base}_{k}"; k += 1
+    new = os.path.join(home, n); os.makedirs(home, exist_ok=True)
     shutil.copytree(old, new, ignore=lambda d, names: [x for x in names if os.path.samefile(d, old) and x in LEFT_OUT])
     o = os.path.normcase(os.path.realpath(old))
     for k2, v in (p.get("folders") or {}).items():                   # media inside the old folder: the copy's own; inside its cache (not copied): still the old one
-        full = os.path.realpath(v if os.path.isabs(v) else os.path.join(old, v) if os.path.exists(os.path.join(old, v)) else os.path.join(app, v)); rel = os.path.relpath(os.path.normcase(full), o) if os.path.splitdrive(full)[0].lower() == os.path.splitdrive(o)[0].lower() else ".."
+        full = os.path.realpath(v if os.path.isabs(v) else os.path.join(old, v) if os.path.exists(os.path.join(old, v)) else places.at(v) if not os.path.isabs(v) and v.replace("\\", "/").startswith("projects/") else os.path.join(app, v)); rel = os.path.relpath(os.path.normcase(full), o) if os.path.splitdrive(full)[0].lower() == os.path.splitdrive(o)[0].lower() else ".."
         if rel.startswith(".."): p["folders"][k2] = v if os.path.isabs(v) else full.replace("\\", "/")
         elif rel.split(os.sep)[0] in LEFT_OUT: p["folders"][k2] = full.replace("\\", "/")
         else: p["folders"][k2] = os.path.join(new, os.path.relpath(full, os.path.realpath(old))).replace("\\", "/").rstrip("/.") or new.replace("\\", "/")
@@ -133,7 +137,7 @@ def bin(app, name):
 class Settings:
     ACCENTS = ["clay", "blue", "green", "violet", "rose"]
     RULES = {"theme": ("dark", ["system", "dark", "light"]), "accent": ("clay", ACCENTS), "text": ("normal", ["small", "normal", "large"]),
-             "out": ("", str), "small": (True, bool), "resume": (True, bool), "awake": (True, bool), "tell": (False, bool), "guard": (0, [0, 15, 30, 50]), "phone": (False, bool), "voice_key_file": ("", str), "lead_model": ("sonnet", ["sonnet", "opus"])}
+             "out": ("", str), "small": (True, bool), "resume": (True, bool), "awake": (True, bool), "tell": (False, bool), "guard": (0, [0, 15, 30, 50]), "phone": (False, bool), "voice_key_file": ("", str), "lead_model": ("sonnet", ["sonnet", "opus"]), "agent_model": ("opus", ["opus", "sonnet"]), "user_name": ("", "name")}
 
     def __init__(self, file):
         self.file = file; self.d = {k: v[0] for k, v in self.RULES.items()}
@@ -146,7 +150,7 @@ class Settings:
         for k, v in dict(new).items():
             if k not in self.RULES: continue
             ok = self.RULES[k][1]
-            if (isinstance(ok, list) and v in ok) or (ok is bool and isinstance(v, bool)) or (ok is str and isinstance(v, str) and len(v) < 1000 and (not v or os.path.isabs(v))):
+            if (isinstance(ok, list) and v in ok) or (ok is bool and isinstance(v, bool)) or (ok is str and isinstance(v, str) and len(v) < 1000 and (not v or os.path.isabs(v))) or (ok == "name" and isinstance(v, str) and len(v) <= 60 and (not v or v.isprintable())):
                 if self.d[k] != v: self.d[k] = v; did[k] = v
         if did and keep: os.makedirs(os.path.dirname(os.path.abspath(self.file)), exist_ok=True); save(self.file, self.d)
         return did

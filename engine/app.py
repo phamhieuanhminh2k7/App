@@ -5,7 +5,7 @@
 import os, re, sys, io, json, time, glob, uuid, base64, queue, shutil, socket, secrets, argparse, ctypes, threading, subprocess, urllib.request, urllib.error
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs, unquote
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); APP = os.path.dirname(HERE); PAGE = os.path.join(APP, "preview"); NOTE = os.environ.get("APP_NOTE") or os.path.join(APP, "cache", "app.json")      # APP_NOTE: a test copy of the app has its own state
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import places; APP = os.path.dirname(HERE); PAGE = os.path.join(APP, "preview"); NOTE = places.NOTE      # APP_NOTE: a test copy of the app has its own state
 from PIL import Image, ImageDraw, ImageOps
 from preview import Show, script
 from edit import Edit, check
@@ -13,7 +13,7 @@ from changes import History
 from chat import Chat, FIRST, same, program, size, in_words
 from claude_info import Info
 from library import Settings
-import render, library, diary, crew, credits, skills, workflow, skills_ui as SU, flow_app, phone_app, lead
+import render, library, diary, crew, credits, skills, workflow, skills_ui as SU, flow_app, phone_app, lead, desk
 from skill_chat import SkillChat
 CHAT_EVENTS = ("chat", "chat_all", "busy", "live", "behind", "resume", "choice")
 from media import font
@@ -37,8 +37,9 @@ subprocess.Popen = Quiet
 
 class App:
     def __init__(self, port):
+        if bool(os.environ.get("APP_NOTE")) != places.COPY: raise RuntimeError("APP_NOTE has to be set before anything of the engine is imported: this copy would work in the real folders")
         self.port, self.key = port, secrets.token_urlsafe(24); self.address = f"http://127.0.0.1:{port}"; self.ears, self.guard, self.change = [], threading.Lock(), threading.RLock()
-        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.crew = None; self.news = []; self.mine = []; self.awake = False; self.picked = set(); self.skill_chats = {}; self.panel_key = None; self.flows = flow_app.Flows(self); self.phone = phone_app.Phone(self, os.path.dirname(NOTE)); self.lead = lead.Lead(self, os.path.dirname(NOTE))
+        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.crew = None; self.news = []; self.mine = []; self.awake = False; self.picked = set(); self.skill_chats = {}; self.panel_key = None; self.flows = flow_app.Flows(self); self.phone = phone_app.Phone(self, os.path.dirname(NOTE)); self.lead = lead.Lead(self, os.path.dirname(NOTE)); self.desk = desk.Desk(self, os.path.dirname(NOTE))
         try: d = json.load(open(NOTE, encoding="utf-8"))
         except (OSError, ValueError): d = {}
         self.work = d.get("work") or ""; self.recent = d.get("recent") or ([self.work] if self.work else [])      # the folder Claude works in, and the ones before it
@@ -71,7 +72,7 @@ class App:
             if self.chat: self.chat.close()
             if self.show and not self.flows.let_go(self.show): self.show.over = True
             self.show = self.chat = None; self.tell(self.state())
-    def name(self): return None if not self.show else os.path.relpath(self.show.dir, APP).replace("\\", "/") if os.path.splitdrive(self.show.dir)[0].lower() == os.path.splitdrive(APP)[0].lower() else self.show.dir
+    def name(self): return None if not self.show else places.name(self.show.dir)
     def open(self, path, keep_chat=False, by_run=False):
         """keep_chat: Claude opened it, so the conversation goes along"""
         with self.change:
@@ -112,7 +113,7 @@ class App:
         p = str(path or "").strip().strip('"')
         if not p: raise check.Refused("choose a file first")
         q = same(os.path.realpath(os.path.abspath(p)))
-        roots = [os.path.join(APP, "skills"), *([self.work] if self.work else [])] if writing else [APP, *([self.work] if self.work else [])]
+        roots = [places.SKILLS, *([self.work] if self.work else [])] if writing else [APP, places.PROJECTS, places.SKILLS, *([self.work] if self.work else [])]
         inside = lambda r: q == r or q.startswith(r.rstrip("\\/") + os.sep)
         if any(inside(same(os.path.realpath(r))) for r in roots) or q in self.picked or any(inside(d) for d in self.picked if os.path.isdir(d)): return p.replace("\\", "/")
         raise check.Refused(f"I only use files from this app, from the folder Claude works in, or ones you choose in the window: {os.path.basename(p) or p}")
@@ -156,8 +157,8 @@ class App:
         """show=False: made from the phone, so what is open on the PC stays open"""
         if not self.work: raise check.Refused("Choose the folder Claude works in first: the start page asks for it.")
         title = " ".join(str(title).split())[:80] or "New video"; base = re.sub(r"[^a-z0-9]+", "_", title.lower()).strip("_")[:40] or "video"; name, n = base, 2
-        while os.path.exists(os.path.join(APP, "projects", name)): name = f"{base}_{n}"; n += 1
-        path = os.path.join(APP, "projects", name, "project.json"); ok, a = Edit(path).run([{"do": "new", "title": title, **SHAPES.get(shape, SHORT)}], "you")
+        while os.path.exists(os.path.join(places.PROJECTS, name)) or desk.holds(name): name = f"{base}_{n}"; n += 1
+        path = os.path.join(places.PROJECTS, name, "project.json"); ok, a = Edit(path).run([{"do": "new", "title": title, **SHAPES.get(shape, SHORT)}], "you")
         if not ok: raise check.Refused(a)
         if show: self.open(path, keep_chat, by_run)
         return path
@@ -271,7 +272,10 @@ class App:
     def tool(self, name, a, who=""):
         text = lambda s, bad=False: {"content": [{"type": "text", "text": SU.nomoney(s)}], **({"isError": True} if bad else {})}
         try:
-            if who == "Lead": return text(self.lead.tool(name, a))             # the assistant of the whole app
+            if who == "Lead":                                                  # the assistant of the whole app: it reads a refusal in words, and never a program's error, or it would say it to him
+                try: return text(self.lead.tool(name, a))
+                except check.Refused: raise
+                except Exception as e: import traceback; print("lead tool", name, "failed:", traceback.format_exc().encode("ascii", "backslashreplace").decode(), flush=True); return text(f"Refused: {e}" if isinstance(e, ValueError) and not isinstance(e, (json.JSONDecodeError, UnicodeError)) and not lead.RAW.search(str(e)) else "This did not work: the app made a mistake, and nothing was passed on. Tell him that in one plain sentence.", True)
             if who.startswith(("Flow ", "FlowSkill ")):                         # an agent of a skill of format 2 at work, or its chat beside the builder
                 s, more = self.flows.tool(name, a, who)
                 if isinstance(s, bytes): return {"content": [{"type": "image", "data": base64.b64encode(s).decode(), "mimeType": "image/jpeg"}, *([{"type": "text", "text": more}] if more else [])]}
@@ -442,7 +446,7 @@ class App:
                     n = skills.rename(name, a.get("to")); [c.close() for k, c in list(self.skill_chats.items()) if k[0] == name]; self.skill_chats = {k: c for k, c in self.skill_chats.items() if k[0] != name}; diary.note("skill", event="renamed", skill=name, to=n); return {"ok": True, "name": n}
                 if do == "delete":
                     if self.skill_run(name) and self.skill_run(name).running(): raise check.Refused("a run of this skill is going on")
-                    skills.delete(name); diary.note("skill", event="deleted", skill=name); return {"ok": True}
+                    i = self.desk.put("old skill", name); diary.note("skill", event="deleted", skill=name); return {"ok": True, "id": i}
                 raise check.Refused("do is new, rename or delete")
             if what == "skill/branch":
                 do, b = a.get("do"), str(a.get("branch") or "")
@@ -480,6 +484,7 @@ class App:
         if what.startswith("flow/"): return self.flows.post(what[5:], a)
         if what == "phone": return self.phone.hand(a)
         if what == "lead": return self.lead.post(a)
+        if what.startswith("desk/"): return self.desk.post(what[5:], a)
         if what == "skill" or what.startswith("skill/"): return self.skill_post(what, a)
         if what == "crew" and a.get("do") == "stop": self.crew and self.crew.stop(a.get("job")); return {"ok": True}
         talk = self.panel_key and what in ("say", "attach", "stop", "fresh", "choose", "go_on", "shorten", "chat_back", "answer", "stop_helper", "drop", "usage")      # a skill's chat is in the panel
@@ -510,19 +515,18 @@ class App:
             if self.show and v["name"] == self.name(): self.show.now()
         elif what == "copy": return {"ok": True, "name": library.copy(APP, self.there(a["name"])["name"])}
         elif what == "bin":
-            v = self.there(a["name"])
-            if v["name"] == self.name():
-                if self.working(): raise check.Refused("Claude is still working on this video, or its file is being made.")
-                self.shut()
-            self.flows.forget(os.path.dirname(v["path"]))
-            if not library.bin(APP, v["name"]): raise check.Refused("It could not be moved to the recycle bin.")
-            diary.note("moved to the recycle bin", video=v["name"])
+            if not str(a["name"]).startswith("projects/"): raise check.Refused("An example stays.")
+            return {"ok": True, "id": self.desk.put("video", a["name"])}      # the app's own trash (engine/desk.py)
         elif what == "settings": self.settings.change({k: v for k, v in a.items() if k != "voice_key_file"}); self.tell({"type": "settings", "settings": self.choices()})
         elif what == "pick_out":
             for f in self.pick("out", self.out() if os.path.isdir(self.out()) else None)[:1]: self.settings.change({"out": f.replace("\\", "/")}); self.tell({"type": "settings", "settings": self.choices()})
             return {"ok": True, "out": self.out()}
         elif what == "reveal":
             if a.get("out"): os.makedirs(self.out(), exist_ok=True); self.reveal(self.out())
+            elif a.get("project_file"):                                      # a project he has just exported (engine/desk.py), and no other file
+                f = str(a["project_file"]).replace("\\", "/")
+                if f not in self.desk.exported: raise check.Refused("This file was not exported here.")
+                self.reveal(f)
             elif a.get("made"): self.reveal((self.making or {}).get("file") or self.out())
             else: self.reveal(os.path.dirname(self.there(a["name"])["path"]))
         elif what == "logs": os.makedirs(diary.LOGS, exist_ok=True); self.reveal(diary.LOGS)
@@ -622,7 +626,7 @@ class Answer(BaseHTTPRequestHandler):
             with open(path, "rb") as f: self.give(f.read(), kind, keep)
         try:
             if part == [""]: file(os.path.join(PAGE, "index.html"), KIND[".html"])
-            elif len(part) == 1 and re.fullmatch(r"[a-z]+\.js", part[0]) and os.path.exists(os.path.join(PAGE, part[0][:-3] + ".ts")): self.give(script(part[0][:-3] + ".ts"), "text/javascript; charset=utf-8")
+            elif len(part) == 1 and re.fullmatch(r"[a-z_]+\.js", part[0]) and os.path.exists(os.path.join(PAGE, part[0][:-3] + ".ts")): self.give(script(part[0][:-3] + ".ts"), "text/javascript; charset=utf-8")
             elif len(part) == 1 and re.fullmatch(r"[a-z]+\.css", part[0]) and os.path.exists(os.path.join(PAGE, part[0])): file(os.path.join(PAGE, part[0]), KIND[".css"])
             elif part == ["events"]: self.events()
             elif part == ["videos"]: self.give(a.videos())
@@ -633,6 +637,7 @@ class Answer(BaseHTTPRequestHandler):
             elif part[0] == "flow" and len(part) > 1:
                 o = a.flows.get("/".join(part[1:]), {k: v[0] for k, v in q.items()}); self.give(o if o is not None else b"", code=200 if o is not None else 404)
             elif part == ["lead"]: self.give(a.lead.page())
+            elif part[0] == "desk" and len(part) == 2: o = a.desk.get(part[1], {k: v[0] for k, v in q.items()}); self.give(o if o is not None else b"", code=200 if o is not None else 404)
             elif part == ["skills"]: self.give(skills.listing())
             elif part == ["skill"]: self.give(a.skill_view(q.get("name", [""])[0], q.get("branch", [None])[0]))
             elif part == ["skill", "agent"]: x = skills.agent(skills.read(q.get("name", [""])[0]), q.get("branch", [None])[0] or skills.MAIN, q.get("agent", [""])[0]); self.give({k: x.get(k) for k in ("id", "title", "model", "effort", "skill", "tools")})
@@ -727,7 +732,7 @@ def main():
                     time.sleep(0.5)
             continue
     else: raise SystemExit("no free port was found")
-    app = Answer.app = App(port); app.stays = g.no_open; diary.note("app starts", address=app.address)
+    app = Answer.app = App(port); app.stays = g.no_open; diary.note("app starts", address=app.address, copy=places.COPY)
     app.remember(); app.phone.wake()
     if g.project and os.path.exists(g.project) and app.work: app.open(g.project)
     threading.Thread(target=app.rest, daemon=True).start(); url = f"{app.address}/?key={app.key}"; print(f"the app is at {url if g.no_open else app.address}", flush=True)

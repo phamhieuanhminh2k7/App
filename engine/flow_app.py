@@ -7,7 +7,7 @@ from chat import program
 from edit import Edit
 from preview import Show
 from skill_chat import SkillChat
-ROOT = os.path.join(APP, "projects")
+import places; ROOT = places.PROJECTS
 def same(p): return os.path.normcase(os.path.abspath(p))
 def raw_items(p): return {x["id"]: json.dumps({k: v for k, v in x.items() if k != "parts"}, sort_keys=True) for t in (p or {}).get("tracks", []) for i in t["items"] for x in [i] + i.get("parts", [])}
 
@@ -123,7 +123,7 @@ class Flows:
     def moved(self, fit, new):
         """the videos of a renamed skill, or of a branch that is gone, follow"""
         for v in self.videos():
-            f = os.path.join(APP, v["name"], "flow.json"); r = self.runs.get(same(os.path.dirname(f)))
+            f = os.path.join(places.at(v["name"]), "flow.json"); r = self.runs.get(same(os.path.dirname(f)))
             if not fit(v): continue
             if r:
                 with r.lock: r.d.update(new); r.stamp = None; r.save()
@@ -132,6 +132,9 @@ class Flows:
                     d = safe.read_json(g)
                     if isinstance(d, dict): safe.write_json(g, {**d, **new})
     def ops(self, name, branch, ops, did=None):
+        """the one door for changes of a skill, from the page and from the chat beside it. A new agent without a model gets the one of the settings"""
+        S = getattr(self.app, "settings", None); usual = S.d["agent_model"] if S else "opus"
+        ops = [{**o, "agent": {"model": usual, **o["agent"]}} if isinstance(o, dict) and o.get("op") == "agent.add" and isinstance(o.get("agent"), dict) and o["agent"].get("kind") != "tool" else o for o in ops] if isinstance(ops, list) else ops
         n = FS.apply(name, branch, ops, did)
         if n != name: self.moved(lambda v: v["skill"] == name, {"skill": n}); self.drop_chats(name); l = self.learners.pop(name, None); l and l.close()
         for k, c in list(self.chats.items()):
@@ -175,7 +178,7 @@ class Flows:
         state["run"].update(requests=[], hold=None, notes=[]); f = os.path.join(to, "project.json"); p = safe.read_json(f)      # its rules count here, also those from this video's own notes
         if p:
             for k, v in (p.get("folders") or {}).items():                      # a folder inside the video's own is read where it lies
-                if not os.path.isabs(v): x = os.path.join(src.folder, v); p["folders"][k] = os.path.abspath(x if os.path.exists(x) else os.path.join(APP, v)).replace("\\", "/")
+                if not os.path.isabs(v): x = os.path.join(src.folder, v); p["folders"][k] = os.path.abspath(x if os.path.exists(x) else places.at(v)).replace("\\", "/")
             safe.write_json(f, p)
         safe.write_json(os.path.join(to, "flow.json"), state); r = flow.FlowRun(to, flow_work.Maker(self), name=i); self.tests[i] = r; return r, a, to, src
     def tested(self, r, aid, to, heard, over):
@@ -221,7 +224,7 @@ class Flows:
         """the change on a branch of its own, and the agent it is about does its own step again on a copy of a finished video: he sees before and after"""
         d = FS.read(name); aid = FL.one_agent(d, b, p["ops"]) if p["ops"] and p["state"] != "yes" else None
         if not aid: raise check.Refused("this cannot be tried on one agent")
-        V = [v for v in self.videos() if v["skill"] == name and v["state"] == "finished" and safe.read_json(os.path.join(APP, v["name"], "flow.json"))]; mine = {x["name"] for x in p["videos"]}; v = next((v for v in V if v["name"] in mine), V[0] if V else None)
+        V = [v for v in self.videos() if v["skill"] == name and v["state"] == "finished" and safe.read_json(os.path.join(places.at(v["name"]), "flow.json"))]; mine = {x["name"] for x in p["videos"]}; v = next((v for v in V if v["name"] in mine), V[0] if V else None)
         if not v: raise check.Refused("there is no finished video to try it on")
         self.end_trial(name, trial); FS.branch(name, "new", trial, b)
         try: FS.apply(name, trial, p["ops"]); r, a, to, src = self.copy_of(name, trial, aid, v["name"])
@@ -353,7 +356,7 @@ class Flows:
             elif do == "again": r.again(str(a.get("agent") or ""))
             elif do == "go_on": r.go_on(str(a.get("agent") or "") or None)
             else: return None
-            diary.note("flow", video=r.name, do=do, on=a.get("resource") or a.get("on") or a.get("agent") or a.get("id"), text=text, at=a.get("at"), reach=a.get("reach"), choice=a.get("choice")); return {"ok": True}
+            diary.note("flow", video=r.name, do=do, on=a.get("resource") or a.get("on") or a.get("agent") or a.get("id"), text=text, moment=a.get("at"), reach=a.get("reach"), choice=a.get("choice")); return {"ok": True}
         except (FS.SkillError, flow.Refused, TimeoutError) as e: raise check.Refused(str(e))
     # ---------- the app closes, or a video goes ----------
     def at_work(self): return any(r.at_work() for r in list(self.runs.values())) or bool(self.tests) or any(l.works for l in list(self.learners.values())) or any(c.at_work() for c in list(self.chats.values()))
@@ -422,7 +425,7 @@ THE FRAME (from the app): you talk with the owner about his project "{skill}". B
 class FlowChat(SkillChat):
     """the chat with one agent of a skill, or about the whole skill: its lines go to the page as events {type: flow_chat, name, agent, who, text}"""
     def __init__(self, app, skill, branch, agent):
-        self.seen = {}; self.out = app.tell; super().__init__(app, skill, branch, agent, self.heard_line); self.folder = os.path.join(os.path.dirname(os.environ.get("APP_NOTE") or os.path.join(APP, "cache", "app.json")), "flow chats", FS.slug(skill), FS.slug(self.branch), agent or "_skill"); self.take(self.read()["talks"])
+        self.seen = {}; self.out = app.tell; super().__init__(app, skill, branch, agent, self.heard_line); self.folder = os.path.join(places.STATE, "flow chats", FS.slug(skill), FS.slug(self.branch), agent or "_skill"); self.take(self.read()["talks"])
     def view(self): return FS.on(FS.read(self.skill), self.branch)
     def me(self): a = next((a for a in self.view()["agents"] if a["id"] == self.agent_id), None) or {}; return {"title": a.get("name", ""), "model": a.get("model") or "sonnet", "effort": a.get("effort") or "high", "skill": a.get("instructions", ""), "a": a}
     def about(self):

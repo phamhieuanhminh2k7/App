@@ -9,7 +9,7 @@ import os, re, sys, json, time, subprocess, urllib.request, urllib.parse, urllib
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.abspath(os.path.join(HERE, "..", "..", "..")); T, PORT = os.environ.get("MC_RUN_HOME") or os.path.join(APP, "cache", "mc app run", "app"), 8773
 note = os.path.join(T, "state", "app.json"); LOG = os.path.join(T, "run log.txt"); LAST = os.path.join(T, "video.txt"); N = "Minecraft Short"
 os.makedirs(os.path.dirname(note), exist_ok=True); os.environ.pop("FLOW_STAND_IN", None)
-os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), APP_NOTE=note, LEARN_WAIT="999999"); sys.path[:0] = [os.path.join(APP, "engine")]; sys.stdout.reconfigure(encoding="utf-8")
+os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), APP_NOTE=note, PROJECTS_HOME=os.path.join(APP, "projects"), LEARN_WAIT="999999"); sys.path[:0] = [os.path.join(APP, "engine")]; sys.stdout.reconfigure(encoding="utf-8")
 read = lambda *p: open(os.path.join(APP, *p), encoding="utf-8").read()
 
 # ---------- what is given for this video ----------

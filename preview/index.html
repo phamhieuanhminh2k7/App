@@ -7,13 +7,25 @@
 <link rel="stylesheet" href="/flow.css">
 <script>{ let k = {}; try { k = JSON.parse(localStorage.getItem("look") || "{}"); } catch {} const d = document.documentElement; d.dataset.theme = k.theme === "system" ? matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark" : k.theme || "dark"; d.dataset.accent = k.accent || "clay"; d.dataset.text = k.text || "normal"; }</script>
 <body>
-<div id="top"><button id="listb" title="Projects" aria-label="Projects">&#9776;</button><div id="crumbs"></div><span id="status"></span>
+<div id="top"><button id="listb" title="Projects" aria-label="Projects">&#9776;</button><div id="crumbs"></div><div id="tools"></div><span id="status"></span>
     <button id="export" aria-haspopup="true" title="Export"><i></i><span>Export</span></button>
-  <button id="gear" class="quiet" title="Settings" aria-label="Settings"><svg viewBox="0 0 16 16"><path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8 1.8v1.7M8 12.5v1.7M1.8 8h1.7M12.5 8h1.7M3.6 3.6l1.2 1.2M11.2 11.2l1.2 1.2M3.6 12.4l1.2-1.2M11.2 4.8l1.2-1.2"/></svg></button></div>
+  <button id="newproject" class="main">New project</button>
+  <button id="askb" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3.7" r="1.9"/><circle cx="3.6" cy="12.3" r="1.9"/><circle cx="12.4" cy="12.3" r="1.9"/><path d="M8 5.6V8M3.6 10.4V8h8.8v2.4"/></svg><span id="askname" class="cut">Lead</span></button></div>
 <div id="list" hidden></div>
-<div id="side" role="navigation" hidden><button id="tohome">Projects</button><button id="toprefs">Settings</button></div>
-<section class="box" id="homepage" hidden><div class="head"><button id="newproject" class="main">New project</button></div><div class="body" id="projects"></div></section>
-<section class="box" id="lead" hidden><div class="head"><b id="leadname" class="cut"></b><span class="sp"></span><span id="leaddot" class="dot"></span><span id="leadnow" class="cut"></span></div><div class="body" id="leadlines"></div><div id="leadfiles" hidden></div>
+<div id="side" role="navigation" aria-label="Places">
+  <div class="find"><label id="finder"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.3"/><path d="m10.3 10.3 3.2 3.2"/></svg><input id="find" type="text" placeholder="Search" title="Search (Ctrl+K)" aria-label="Search projects and videos" role="combobox" aria-controls="found" aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false" maxlength="80"></label><button id="narrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3h11v10h-11zM6.3 3v10"/></svg></button><button id="findb" title="Search (Ctrl+K)" aria-label="Search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.3"/><path d="m10.3 10.3 3.2 3.2"/></svg></button><div id="found" role="listbox" aria-label="Found" hidden></div></div>
+  <button id="tolead" data-go="lead"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3.7" r="1.9"/><circle cx="3.6" cy="12.3" r="1.9"/><circle cx="12.4" cy="12.3" r="1.9"/><path d="M8 5.6V8M3.6 10.4V8h8.8v2.4"/></svg><span class="cut">Lead</span><em class="works"><i></i><i></i><i></i><i></i></em></button>
+  <button id="tonotifications" data-go="notifications"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.4 11.6c1-1 1.3-2 1.3-4.2a3.3 3.3 0 0 1 6.6 0c0 2.2.3 3.2 1.3 4.2zM6.9 13.7h2.2"/></svg><span class="cut">Notifications</span><b id="waiting" hidden></b></button>
+  <button id="tohome" data-go="home"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7h11v6.5h-11zM3.8 4.7h8.4M5.2 2.4h5.6"/></svg><span class="cut">Projects</span></button>
+  <button id="toactivity" data-go="activity"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.8 8.6h2.9l2-5.2 2.9 9.2 1.9-4h2.7"/></svg><span class="cut">Activity</span></button>
+  <button id="tousage" data-go="usage"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.5V9.2M8 13.5v-11M13 13.5V6.4"/></svg><span class="cut">Usage</span></button>
+  <div class="sp"></div>
+  <button id="toprefs" data-go="settings"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="9.8" cy="4.6" r="1.8"/><circle cx="6.2" cy="11.4" r="1.8"/><path d="M2 4.6h6M11.6 4.6H14M2 11.4h2.4M8 11.4h6"/></svg><span class="cut">Settings</span></button>
+  <button id="toprofile" data-go="profile"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.3" r="2.7"/><path d="M2.9 13.8a5.1 5.1 0 0 1 10.2 0"/></svg><span class="cut">Not signed in</span></button>
+</div>
+<section class="box" id="homepage" hidden><div class="body" id="projects"></div></section>
+<section class="box" id="place" hidden><div class="body" id="placebody"></div></section>
+<section class="box" id="lead" hidden><div class="head"><b id="leadname" class="cut"></b><span class="sp"></span><em id="leaddot" class="works"><i></i><i></i><i></i><i></i></em><span id="leadnow" class="cut"></span></div><div class="body" id="leadlines"></div><div id="leadfiles" hidden></div>
   <div class="write"><button id="leadattach" class="quiet" title="Add files" aria-label="Add files"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button><textarea id="leadsay" rows="2" aria-label="Message"></textarea><button id="leadstop" title="Stop" aria-label="Stop" hidden><svg viewBox="0 0 16 16"><path d="M4 4h8v8H4z"/></svg></button><button id="leadsend" class="main" aria-label="Send">&#8593;</button></div></section>
 <div id="skillpage" hidden>
   <section class="box" id="tree"><div class="head"><b>Projects</b><span class="sp"></span><button id="newskill">New project</button></div><div class="body" id="rows"></div></section>

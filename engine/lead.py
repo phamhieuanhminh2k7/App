@@ -44,6 +44,14 @@ STOP = re.compile(r"\b(stop|halt|pause|cancel|hold|dừng)\b", re.I)
 WIDE = {"always": re.compile(r"\b(always|every (single )?(video|one|time)|all (the |my |of the )?(\w+ )?videos|each video|any video|from now on|in (the )?future|next videos|mọi video|luôn)\b", re.I),
         "kind": re.compile(r"\b(videos? like|like this one|(this|that|these|those|such) (kind|type|sort)s?|(kind|type|sort) of videos?|when(ever)?|videos (with|about|where|that)|loại)\b", re.I)}
 def plain(t): return " ".join(re.sub(r"[‘’]", "'", re.sub(r"[“”]", '"', str(t or ""))).split())
+RAW = re.compile(r"\b[A-Za-z_]*(Error|Exception|Traceback|Interrupt)\b|\berrno\b|\bwinerror\b|\b0x[0-9a-f]+|\.pyw?\b|[{}\[\]<>]|\\\\|[A-Za-z]:[/\\\\]|\b(NoneType|HTTP|API)\b|\bexit code\b|^'[^']*'\.?$", re.I); logged = set()
+def human(raw, unknown="The app does not know the reason."):
+    """a reason as he may read it: the app's own words for it, the engine's when they are plain, never a program's. The raw one goes to the log, once"""
+    import desk                                                               # it needs this file's neighbours loaded first
+    t = re.sub(r"^I stopped[:.]?\s*", "", " ".join(str(raw or "").split())); words = desk.plain(t)[0] if t else ""
+    if not words and not RAW.search(t): return t
+    if t not in logged: logged.add(t); print("lead: the raw reason:", ascii(t[:600]), flush=True)
+    return words[:1].upper() + words[1:] or unknown
 def tokens(*L): return {w for t in L for w in re.findall(r"\w+", plain(t).lower().replace("'", ""))}
 def cut(words, said):
     """his own words, exactly as they stand in what he wrote, or None: found whatever the spaces, quotes and capitals are"""
@@ -165,14 +173,14 @@ class Lead:
             if k == "give" and x["state"] == "new": continue                  # what a video that has not begun lacks is no news
             if k == "told":
                 if title == "The video is ready": line(T(y["at"]), f"{t} is ready.")
-                elif title == "The work cannot go on": line(T(y["at"]), f"{title}. {y['text']}", y["id"])
-            else: line(T(y["at"]), f"{who} asks: {title}" if k == "question" and who else f"{title}: " + re.sub(r"^I stopped[:.]?\s*", "", y["text"]) if k == "permission" else f"{title}.", y["id"])
+                elif title == "The work cannot go on": line(T(y["at"]), f"{title}. {human(y['text'])}", y["id"])
+            else: line(T(y["at"]), f"{who} asks: {title}" if k == "question" and who else f"{title}: " + human(y["text"]) if k == "permission" else f"{title}.", y["id"])
         return L
     def talk(self):
         out = []
         for e in list(self.chat.log):
             if e["kind"] not in ("you", "claude", "error") or not (str(e.get("text") or "").strip() or e.get("files")): continue
-            f = next(iter(e.get("files") or []), None); out.append({"who": "you" if e["kind"] == "you" else "lead", "text": e["text"], "at": e["at"], **{k: e[k] for k in ("video", "card", "choices") if e.get(k)}, **({"file": f["name"]} if f else {})})
+            f = next(iter(e.get("files") or []), None); out.append({"who": "you" if e["kind"] == "you" else "lead", "text": e["text"] if e["kind"] != "error" else human(e["text"], f"{self.name} stopped. Write again."), "at": e["at"], **{k: e[k] for k in ("video", "card", "choices") if e.get(k)}, **({"file": f["name"]} if f else {})})
         return out
     def now(self, B):
         if self.at_work(): e = next((e for e in reversed(self.chat.log) if e["kind"] in ("tool", "you")), None); return NOW.get(e["text"].rsplit(" ", 1)[-1], "Thinks") if e and e.get("running") else "Thinks"
@@ -198,7 +206,7 @@ class Lead:
     def block(self, B, video):
         """the state of everything at this moment, before each of his messages"""
         T = {x["id"]: x for x in B}; W = {"new": "not started", "working": "being made", "waits": "waits for him", "finished": "ready", "stopped": "stopped", "failed": "stopped by a problem", "parked": "put aside"}; last = sorted(B, key=lambda x: os.path.getmtime(os.path.join(x["run"].folder, "flow.json")) if os.path.isfile(os.path.join(x["run"].folder, "flow.json")) else 0, reverse=True)
-        L = [f"[app: read from the engine at {time.strftime('%H:%M:%S')}. Projects: " + (", ".join(FS.names()) or "none") + "."] + [f"- video {x['id']}: \"{x['title']}\" in {x['project']}: {W.get(x['state'], x['state'])}" + "".join(f"; {a['name']} {'works' if a['state'] == 'working' else 'stopped'}" + (f": {a['work']}" if a["work"] else "") for a in x["agents"] if a["state"] in ("working", "failed")) for x in last[:20]]
+        L = [f"[app: read from the engine at {time.strftime('%H:%M:%S')}. Projects: " + (", ".join(FS.names()) or "none") + "."] + [f"- video {x['id']}: \"{x['title']}\" in {x['project']}: {W.get(x['state'], x['state'])}" + "".join(f"; {a['name']} {'works' if a['state'] == 'working' else 'stopped'}" + (f": {human(a['work']) if a['state'] == 'failed' else a['work']}" if a["work"] else "") for a in x["agents"] if a["state"] in ("working", "failed")) for x in last[:20]]
         if len(last) > 20: L.append(f"- and {len(last) - 20} older ones")
         L += ["Waits for him:"] + ([self.item(x, y) for x in last for y in x["items"] if self.live(y)] or ["- nothing"])
         if video: L.append(f"He writes this while he looks at the video {video}, \"{T[video]['title']}\".")
@@ -258,8 +266,8 @@ class Lead:
         if a.get("read"):
             g = self.thing(r, a["read"]); o = self.app.flows.get("video/resource", {"name": r.name, "id": g})
             return f"{r.Q[g]['name']}, version {o['v']}:\n{o['text'][:8000]}" if o["v"] else f"{r.Q[g]['name']} is not made yet"
-        return "\n".join([f"\"{x['title']}\" in {x['project']}: {x['state']}, {r.view()['credits']} credits."] + [f"- agent {g['name']}: {g['state']}" + (f", {g['work']}" if g["work"] else "") + "; makes " + (", ".join(f"{r.Q[i]['name']} (version {r.R[i]['v']}{', ' + r.R[i]['state'] if r.R[i]['state'] != 'ready' else ''})" if r.R[i]["v"] else f"{r.Q[i]['name']} (not made yet)" for i in g["gives"] if i in r.R) or "nothing") for g in x["agents"]]
-                         + ["Files he gave: " + (", ".join(m["name"] for m in r.d["materials"]) or "none"), "Waits for him:"] + ([self.item(x, y) + (f"\n  {y['text'][:800]}" if y.get("text") else "") for y in x["items"] if self.live(y)] or ["- nothing"]))
+        return "\n".join([f"\"{x['title']}\" in {x['project']}: {x['state']}, {r.view()['credits']} credits."] + [f"- agent {g['name']}: {g['state']}" + (f", {human(g['work']) if g['state'] == 'failed' else g['work']}" if g["work"] else "") + "; makes " + (", ".join(f"{r.Q[i]['name']} (version {r.R[i]['v']}{', ' + r.R[i]['state'] if r.R[i]['state'] != 'ready' else ''})" if r.R[i]["v"] else f"{r.Q[i]['name']} (not made yet)" for i in g["gives"] if i in r.R) or "nothing") for g in x["agents"]]
+                         + ["Files he gave: " + (", ".join(m["name"] for m in r.d["materials"]) or "none"), "Waits for him:"] + ([self.item(x, y) + (f"\n  {(human(y['text']) if y['kind'] == 'permission' else y['text'])[:800]}" if y.get("text") else "") for y in x["items"] if self.live(y)] or ["- nothing"]))
     @staticmethod
     def thing(r, name):
         t = tokens(name) - {"the", "a"}; hit = [i for i, q in r.Q.items() if name == i or tokens(q["name"]) - {"the", "a"} == t]

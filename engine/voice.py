@@ -13,7 +13,7 @@ import os, sys, io, re, json, time, base64, hashlib, subprocess, urllib.request,
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path[:0] = [HERE]
 import numpy as np
 from scipy.io import wavfile
-import safe, credits as C
+import safe, places, credits as C
 
 DEFAULT_KEY_FILE = r"C:\Users\FPT\Documents\Claude\google_voice_key.txt"
 CACHE = os.environ.get("VOICE_CACHE") or os.path.join(APP, "cache", "voices")
@@ -36,7 +36,7 @@ class VoiceStopped(Exception):
         super().__init__(STATES.get(state, state) + (f": {detail}" if detail else "")); self.state, self.detail, self.until = state, detail, until
     def plain(self): return {"state": self.state, "words": STATES.get(self.state, self.state), "detail": self.detail, "until": self.until}
 
-def settings_file(): return os.path.join(os.path.dirname(os.environ.get("APP_NOTE") or os.path.join(APP, "cache", "app.json")), "settings.json")
+def settings_file(): return os.path.join(places.STATE, "settings.json")
 def key_file():
     s = safe.read_json(settings_file(), {}) or {}
     return s.get("voice_key_file") or DEFAULT_KEY_FILE

@@ -26,6 +26,7 @@
   var DEEP = { projects: 1, skill: 2, video: 3, watch: 4 };
   var calm = matchMedia("(prefers-reduced-motion:reduce)");
 
+  var AWAY = window.PhoneAway, wish = "", ringing = false;                    // AWAY: the way from outside (away.js; not in single.html). wish: the notification the page was opened for
   var S = null, base = "", param = "", over = "", drawn = {}, open = null, kept = {}, told = {}, sending = [], files = [], fresh = [], fileFor = "", seen = null, known = null, holdTill = 0, quietTill = 0, bannerTo = "", bannerT = 0, playT = 0, mine = [], off = "", asking = false, reach = "video", draft = "", making = false, all = false, tops = {}, from = null, pushed = false;
   var by = function (L, id) { return (L || []).filter(function (x) { return x.id === id; })[0]; };
   var video = function (id) { return by(S.videos, id); }, item = function (id) { return by(S.inbox, id); }, project = function (id) { return by(S.projects, id); };
@@ -131,7 +132,7 @@
       var a = S.account, p = S.pc, L = p.limits || {}, day = a.renews && new Date(a.renews).toLocaleDateString("en-GB", { day: "numeric", month: "long" });
       var lim = function (t, n) { return n == null || n === "" ? "" : '<div class="lim"><span>' + t + "</span>" + bar(n / 100) + "<em>" + n + "%</em></div>"; };
       var has = function (x) { return x !== "" && x != null; }, plan = a.plan ? '<div class="set"><span>' + esc(a.plan) + " plan</span><em>" + (day ? "Renews " + day : "") + "</em></div>" : "";
-      return '<div class="head"><h1>' + esc(a.name || a.email || "Profile") + '</h1></div><div class="scroll acc" id="scroll">' + (has(a.credits) ? '<div class="card"><div class="big">' + num(a.credits) + '</div><p>credits left</p>' + (has(a.spent_month) ? '<div class="set"><span>Used this month</span><em>' + num(a.spent_month) + "</em></div>" : "") + plan + "</div>" : a.plan ? '<div class="card one">' + plan + "</div>" : "") + '<div class="card"><div class="pc"><i class="dot ' + (p.state === "on" ? "done" : "stopped") + '"></i><b>' + esc(p.name) + "</b><em>" + esc(p.state === "on" ? "On, " + p.working + " working" : p.state.charAt(0).toUpperCase() + p.state.slice(1) + ", seen " + ago(p.seen)) + "</em></div>" + lim("5 hours", L.five_hours) + lim("Week", L.week) + '<button class="set" data-act="unpair"><span>Pair another PC</span>' + I.next + '</button></div><button class="b mid out" data-act="signout">Sign out</button></div>'; },
+      return '<div class="head"><h1>' + esc(a.name || a.email || "Profile") + '</h1></div><div class="scroll acc" id="scroll">' + (has(a.credits) ? '<div class="card"><div class="big">' + num(a.credits) + '</div><p>credits left</p>' + (has(a.spent_month) ? '<div class="set"><span>Used this month</span><em>' + num(a.spent_month) + "</em></div>" : "") + plan + "</div>" : a.plan ? '<div class="card one">' + plan + "</div>" : "") + '<div class="card"><div class="pc"><i class="dot ' + (p.state === "on" ? "done" : "stopped") + '"></i><b>' + esc(p.name) + "</b><em>" + esc(p.state === "on" ? "On, " + p.working + " working" : p.state.charAt(0).toUpperCase() + p.state.slice(1) + ", seen " + ago(p.seen)) + "</em></div>" + lim("5 hours", L.five_hours) + lim("Week", L.week) + (AWAY && AWAY.can() ? '<button class="set" data-act="ring"><span>Notifications on this phone</span><em>' + (AWAY.on() ? "On" : "Off") + "</em></button>" : "") + '<button class="set" data-act="unpair"><span>Pair another PC</span>' + I.next + '</button></div><button class="b mid out" data-act="signout">Sign out</button></div>'; },
     assistant: function () { return '<div class="head talk"><h1>' + esc(S.lead.name) + '</h1><button id="now" data-go="watching"></button></div><div id="lines" aria-live="polite"></div><form id="form"><button type="button" class="ic" data-act="attach" aria-label="Send a file">' + I.plus + '</button><textarea id="say" rows="1" autocomplete="off" enterkeyhint="send" placeholder="Message ' + esc(S.lead.name) + '" aria-label="Message"></textarea><button class="ic send" aria-label="Send">' + I.send + "</button></form>"; },
     notifications: function () { return '<div class="head"><h1>Notifications</h1><div class="chips">' + [["", "Waiting"], ["1", "All"]].map(function (c) { return '<button data-act="filter" data-id="' + c[0] + '" class="' + (all === !!c[0] ? "on" : "") + '">' + c[1] + "</button>"; }).join("") + '</div></div><div class="scroll" id="scroll"><div id="notes"></div></div>'; },
     projects: function () {
@@ -262,7 +263,8 @@
       put($("tabs"), t("profile", I.profile, "Profile") + t("assistant", I.lead, S.lead.name) + t("notifications", I.bell, "Notifications", n) + t("projects", I.folder, "Projects"));
     }
     document.title = S.lead.name;
-    if (b === "notifications") { notes(newBox); if (want) { history.replaceState(null, "", "#notifications"); if (!waits(item(want) || {}) && !all) { all = true; draw(); } setTimeout(function () { show(want); }, 30); } }
+    if (b === "notifications") { notes(newBox); if (want) { history.replaceState(null, "", "#notifications"); wish = want; } if (wish && item(wish)) { want = wish; wish = ""; if (!waits(item(want)) && !all) { all = true; draw(); } setTimeout(function () { show(want); }, 30); } }      // one that is newer than what the page knows comes with the next look at the PC
+    else wish = "";
     if (b === "video") videoParts(newBox); if (b === "watch" && newBox) watching();
     if (newBox && $("scroll")) $("scroll").scrollTop = $("scroll")._top || 0;
     if (b === "assistant") put($("now"), (S.lead.state === "working" && now() ? WORKS : "") + "<span>" + esc(now()) + "</span>");
@@ -338,6 +340,7 @@
     else if (a === "run" || a === "stop") { quietTill = Date.now() + 1500; act(a, { video: i }).catch(function () { }); }
     else if (a === "play") play();
     else if (a === "banner") { $("banner").classList.remove("up"); if (bannerTo) go(bannerTo); }
+    else if (a === "ring") { if (ringing) return; ringing = true; (AWAY.on() ? AWAY.quiet() : AWAY.push()).catch(function (e) { banner(S.pc.name || "PC", e.message, ""); }).then(function () { ringing = false; draw(); }); }
     else if (a === "unpair") act("unpair").catch(function () { });
     else if (a === "signout") PhoneAPI.do("signout").then(function () { told = {}; mine = []; seen = null; known = null; go("signin", true); return load(); });
   });
@@ -360,7 +363,7 @@
     if (c.id === "words") c.form.lastChild.disabled = !c.value.trim();
     if (c.id === "title") $("create").disabled = making || !c.value.trim();
     if (c.id === "code") { var S6 = c.parentNode.querySelectorAll("span"), fill = function (n) { [].forEach.call(S6, function (s, i) { s.textContent = n[i] || ""; s.className = i === n.length ? "here" : ""; }); }, n = c.value = c.value.replace(/\D/g, "").slice(0, 6); fill(n);
-      if (n.length === 6) PhoneAPI.do("pair", { code: n }).then(function () { return load(true); }).catch(function (x) { view.querySelector(".err").textContent = x.message; c.value = ""; fill(""); }); }
+      if (n.length === 6) PhoneAPI.do("pair", { code: n }).then(function () { if (AWAY && AWAY.on()) AWAY.push().catch(function () { }); return load(true); }).catch(function (x) { view.querySelector(".err").textContent = x.message; c.value = ""; fill(""); }); }
   });
   document.addEventListener("keydown", function (e) { if (e.target.id === "say" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); var t = e.target.value.trim(); if (t) say(t); } if (e.key === "Escape" && over) close(); });
   $("file").addEventListener("change", function () {

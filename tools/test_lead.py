@@ -2,13 +2,13 @@
 # own model that calls the real tools. No model, nothing paid, no sound. Its own skills folder, port and notes; the videos it makes in projects\ are deleted.
 #   python tools/test_lead.py [port]
 import os, sys, json, time, shutil, tempfile, threading, urllib.request
-HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); os.makedirs(os.path.join(APP, "cache"), exist_ok=True); PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8890
-T = tempfile.mkdtemp(prefix="test_lead_", dir=os.path.join(APP, "cache")); note = os.path.join(T, "state", "app.json"); os.makedirs(os.path.dirname(note)); os.makedirs(os.path.join(T, "work"))
+HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8890
+T = tempfile.mkdtemp(prefix="test_lead_"); note = os.path.join(T, "state", "app.json"); os.makedirs(os.path.dirname(note)); os.makedirs(os.path.join(T, "work"))
 os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=note, PHONE_BIND="127.0.0.1", HEAVY_LOCK=os.path.join(T, "heavy.lock"), LEARN_WAIT="600"); os.environ.pop("FLOW_STAND_IN_WAIT", None); os.environ.pop("LEAD_REAL", None)
 json.dump({"work": os.path.join(T, "work").replace("\\", "/")}, open(note, "w", encoding="utf-8"))
 SCRIPT = "=== script ===\n# The count\n\n## Shot 1\nThe line of shot 1.\n\n## Shot 2\nThe line of shot 2."
 SPEC = {"writer.0": SCRIPT, "filmer.0": "=== shots ===\nThe shots.", "judge.0": "=== review ===\nfine",
-    "Red Boats/filmer.0": ["=== question for the owner: button ===\nHow big is the button?\n- Fill the frame\n- Keep it far", "=== shots ===\nThe shots."], "Broken Bridge/filmer.0": {"fail": "The PC went to sleep."}}
+    "Red Boats/filmer.0": ["=== question for the owner: button ===\nHow big is the button?\n- Fill the frame\n- Keep it far", "=== shots ===\nThe shots."], "Broken Bridge/filmer.0": {"fail": "The PC went to sleep."}, "Odd Tower/filmer.0": {"fail": "KeyError: 'x7' at 0x7ffe"}}
 def answers(lead=()):
     safe.write_json(os.environ["FLOW_STAND_IN"], {**SPEC, "_lead": list(lead)})
 sys.path[:0] = [os.path.join(APP, "engine"), HERE]
@@ -106,6 +106,9 @@ try:
     # ---------- a run that breaks ----------
     app.phone.act("approve", {"id": item(b, "approve")}, {"id": "x"}); t("a run that stops comes by itself, with its reason", wait(lambda: any(x.startswith("Filmer stopped: The PC went to sleep") for x in texts()), 40), texts()); k = item(b, "permission")
     o = one("What stopped?", "settle", item=k, do="answer", choice="Go on", his_words="What stopped?"); t("it does not try again by its own judgement", o[0] and run(b).S["filmer.0"]["state"] == "failed", o); n = sum(z["ask"] == {"kind": "go_on", "agent": "filmer"} for z in run(b).r["says"]); o = one("Let the filmer of the bridge go on", "settle", item=k, do="answer", choice="Go on", his_words="Let the filmer of the bridge go on"); t("his go on: it tries again", not o[0] and wait(lambda: sum(z["ask"] == {"kind": "go_on", "agent": "filmer"} for z in run(b).r["says"]) == n + 1, 30), o)
+    y = new("Odd Tower"); app.phone.act("approve", {"id": item(y, "approve")}, {"id": "x"}); wait(lambda: item(y, "permission"), 40); app.lead.chat.say("error", "Claude Code stopped. Traceback (most recent call last): KeyError: 'x8'"); app.lead.chat.say("error", "TypeError: 'x9' in C:/a/b.py"); W = texts(); O = [one("What is going on?", "overview")[1], one("How is the odd tower?", "overview", video=y)[1]]
+    t("a program's own error never stands in the talk: one plain sentence instead", any(x == "Filmer stopped: The app does not know the reason." for x in W) and "Claude ended in the middle of the work." in W and "Lead stopped. Write again." in W and not any(LD.RAW.search(x) or "x7" in x or "x8" in x for x in W), W[-8:]); t("  ... nor in what it reads about the videos", not any("KeyError" in x or "x7" in x for x in O), O); t("  ... the raw words stay in the run, for the log and for Activity", "KeyError" in run(y).S["filmer.0"]["error"])
+    was_ = app.lead.do_overview; app.lead.do_overview = lambda a: {}["x7"]; o = one("What is going on?", "overview"); app.lead.do_overview = was_; t("  ... nor what one of its own tools breaks with", o[0] and "x7" not in o[1] and "plain sentence" in o[1], o); app.flows.post("video/stop", {"video": f"projects/{y}"})
     # ---------- what it sees ----------
     o = one("What is going on?", "overview")[1]; t("overview: every video, its state, what waits", all(x in o for x in ('"Red Boats" in Count Shorts: ready', '"Green Tower"', "The script waits for your approval", "Projects: Count Shorts, Talk Cut")), o); o = one("Read me the script of the tower", "overview", video=c, read="The script")[1]; t("  ... the text of a thing", o.startswith("The script, version ") and "(stand-in) The script, note" in o, o); o = one("How is the tower?", "overview", video=c)[1]; t("  ... one video with its agents", "agent Script writer" in o and "The script (version" in o, o)
     run(c).approve("script"); B = app.lead.block(app.lead.look(), ""); t("its picture is fresh: what changed behind its back is in the next message", f'video {c}: "Green Tower" in Count Shorts: waits' not in B and item(c, "approve") == "", B)
@@ -119,13 +122,13 @@ try:
         with urllib.request.urlopen(q, timeout=30) as a: return json.loads(a.read() or b"null")
     call("/phone", {"do": "lead", "name": " Mai "}); t("the name setting", call("/lead")["name"] == "Mai" and "You are Mai" in app.lead.chat.about() and app.choices()["phone_door"]["lead"] == "Mai" and wait(lambda: any(e["type"] == "lead" and e["name"] == "Mai" for e in EV)))
     call("/settings", {"lead_model": "opus"}); t("the model setting: Sonnet, or Opus", app.lead.chat.want() == ("Mai", "opus")); call("/settings", {"lead_model": "haiku"}); t("  ... and no other", app.lead.chat.want()[1] == "opus"); answers([{"when": "", "text": "Good evening."}]); t("the page's routes: say, and the state with busy", call("/lead", {"do": "say", "text": "Good evening, Mai"}) == {"ok": True} and wait(lambda: texts()[-1] == "Good evening.") and call("/lead")["busy"] is False)
-    was = app.lead.state(); app.flows.end(); app = fresh(p); now = app.lead.state(); K = lambda s: [(l["who"], l["text"]) for l in s["lines"] if "stopped" not in l["text"] and "wait" not in l["text"]]; t("the talk and the name survive a restart", K(now)[-12:] == K(was)[-12:] and now["name"] == "Mai" and len(now["lines"]) > 20, (K(was)[-4:], K(now)[-4:])); app.lead.heard({"type": "flow_skill"}); shutil.rmtree(os.path.join(APP, "projects", a), ignore_errors=True); t("a video that is gone takes its lines along", wait(lambda: not any("Red Boats\" is" in x for x in texts())), texts())
+    was = app.lead.state(); app.flows.end(); app = fresh(p); now = app.lead.state(); K = lambda s: [(l["who"], l["text"]) for l in s["lines"] if "stopped" not in l["text"] and "wait" not in l["text"]]; t("the talk and the name survive a restart", K(now)[-12:] == K(was)[-12:] and now["name"] == "Mai" and len(now["lines"]) > 20, (K(was)[-4:], K(now)[-4:])); app.lead.heard({"type": "flow_skill"}); shutil.rmtree(os.path.join(AP.places.PROJECTS, a), ignore_errors=True); t("a video that is gone takes its lines along", wait(lambda: not any("Red Boats\" is" in x for x in texts())), texts())
 except Exception:
     import traceback; traceback.print_exc(); bad += 1
 finally:
     try: app.flows.end(); app.lead.close()
     except Exception as e: print(repr(e))
     main and main.shutdown(); time.sleep(0.5)
-    for n in MADE: away(os.path.join(APP, "projects", n))
+    for n in MADE: away(os.path.join(AP.places.PROJECTS, n))
     away(T)
 print(f"{ok} passed, {bad} failed"); sys.stdout.flush(); os._exit(1 if bad else 0)

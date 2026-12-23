@@ -3,8 +3,8 @@
 # its word check, duck in the language and the mix, the sound part's shape.   python tools/test_sound.py
 import os, sys, json, shutil, tempfile, io, urllib.error
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE)
-T = tempfile.mkdtemp(prefix="test_sound_", dir=os.path.join(APP, "cache") if os.path.isdir(os.path.join(APP, "cache")) else None)
-os.environ["SKILLS_HOME"] = os.path.join(T, "skills"); os.environ["VOICE_CACHE"] = os.path.join(T, "voices"); os.environ["RESOURCES_HOME"] = os.path.join(T, "app")
+T = tempfile.mkdtemp(prefix="test_sound_")
+os.environ["SKILLS_HOME"] = os.path.join(T, "skills"); os.environ["VOICE_CACHE"] = os.path.join(T, "voices"); os.environ["RESOURCES_HOME"] = os.path.join(T, "app"); os.environ["APP_NOTE"] = os.path.join(T, "own", "app.json")
 sys.path[:0] = [os.path.join(APP, "engine"), HERE]
 import numpy as np
 import credits as C, resources as R, voice as V, skill_sound as SS, sound

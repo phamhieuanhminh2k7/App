@@ -3,8 +3,8 @@
 # it makes in projects\ are deleted at the end.
 #   python tools/test_phone.py [port]
 import os, re, sys, json, time, shutil, socket, tempfile, threading, subprocess, http.client, urllib.parse
-HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); os.makedirs(os.path.join(APP, "cache"), exist_ok=True); PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8860
-T = tempfile.mkdtemp(prefix="test_phone_", dir=os.path.join(APP, "cache")); note = os.path.join(T, "state", "app.json"); os.makedirs(os.path.dirname(note)); os.makedirs(os.path.join(T, "work"))
+HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8860
+T = tempfile.mkdtemp(prefix="test_phone_"); note = os.path.join(T, "state", "app.json"); os.makedirs(os.path.dirname(note)); os.makedirs(os.path.join(T, "work"))
 os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=note, PHONE_BIND="127.0.0.1", HEAVY_LOCK=os.path.join(T, "heavy.lock"), LEARN_WAIT="600"); os.environ.pop("FLOW_STAND_IN_WAIT", None)
 json.dump({"work": os.path.join(T, "work").replace("\\", "/")}, open(note, "w", encoding="utf-8"))
 SCRIPT = "=== script ===\n# The count\n\n## Shot 1\nThe line of shot 1.\n\n## Shot 2\nThe line of shot 2."
@@ -52,7 +52,7 @@ try:
     for p in range(PORT, PORT + 20):
         try: main = AP.Server(("127.0.0.1", p), AP.Answer); break
         except OSError: continue
-    real = set(os.listdir(os.path.join(APP, "projects"))) if os.path.isdir(os.path.join(APP, "projects")) else set(); app = AP.Answer.app = AP.App(p); every = app.flows.videos; app.flows.videos = lambda: [v for v in every() if os.path.basename(v["name"]) not in real]      # his own videos are not looked at
+    assert AP.places.PROJECTS.startswith(T); app = AP.Answer.app = AP.App(p)
     threading.Thread(target=main.serve_forever, daemon=True).start(); door = app.phone
     FS.new("Phone Shorts", {"resources": [{"id": "idea", "name": "Idea", "type": "variable"}, {"id": "clip", "name": "The recording", "type": "variable", "kind": "video"}, {"id": "script", "name": "The script", "gate": True}, {"id": "shots", "name": "Shots"}, {"id": "review", "name": "Review", "kind": "list"}],
         "agents": [{"id": "writer", "name": "Script writer", "model": "opus", "reads": ["idea"], "steps": [{"works": ["write"], "gives": ["script"]}], "x": 0}, {"id": "filmer", "name": "Filmer", "model": "sonnet", "reads": ["script", "clip"], "steps": [{"works": ["film"], "gives": ["shots"]}], "x": 300}, {"id": "judge", "name": "Judge", "model": "sonnet", "reads": ["shots"], "steps": [{"works": ["judge"], "gives": ["review"]}], "x": 600}]})
@@ -114,7 +114,7 @@ try:
     t("  ... and stands in the talk with that agent", any(y["who"] == "you" and y["text"] == "Shorten shot 2." and y["reach"] == "kind" and y["reason"] == "people leave" for y in talk) and talk[-1]["who"] == "Script writer", talk)
     t("the old approval cannot be used for the new version", do("approve", id=x["id"])[0] == 400 and r.R["script"]["state"] == "approval"); y = box(A, "approve")[0]
     # ---------- not yet ----------
-    c, a, _ = do("not_yet", id=y["id"]); z = box(A, "approve")[0]; t("not yet: it stays open, marked as put aside, and nothing in the run changes", c == 200 and z["id"] == y["id"] and z["aside"] is True and r.R["script"]["state"] == "approval" and r.r["state"] == "running" and "aside" not in next(x for x in state()["inbox"] if x["id"] == q["id"]), (a, z))
+    heard_ = []; tell_ = app.tell; app.tell = lambda o: (o.get("type") == "desk" and heard_.append(o), tell_(o))[1]; c, a, _ = do("not_yet", id=y["id"]); app.tell = tell_; z = box(A, "approve")[0]; t("not yet: the desktop is told at once", heard_ == [{"type": "desk", "what": "notifications"}], heard_); t("not yet: it stays open, marked as put aside, and nothing in the run changes", c == 200 and z["id"] == y["id"] and z["aside"] is True and r.R["script"]["state"] == "approval" and r.r["state"] == "running" and "aside" not in next(x for x in state()["inbox"] if x["id"] == q["id"]), (a, z))
     t("  ... and it is kept on the disk, so a new start of the app knows it", list(PA.Phone(app, os.path.join(T, "state")).aside) == [y["id"]]); t("  ... an answered one, or one that asks for nothing, cannot be put aside", do("not_yet", id=x["id"])[0] == 400 and do("not_yet", id="nonsense")[0] == 400)
     c, a, _ = do("approve", id=y["id"])
     t("his yes on the phone moves the run on", c == 200 and r.R["script"]["state"] == "ready" and wait(lambda: agent(A, "filmer")["state"] == "asked"), (a, vid(A))); t("  ... and stays readable", any(z["id"] == y["id"] and z["answer"] == "Approved" for z in box(A, "approve", False)))
@@ -133,12 +133,14 @@ try:
     good, said = app.flows.edit(rc, [{"do": "style", "name": "plain", "font": "Arial Bold", "size": 80, "color": [255, 255, 255]}, {"do": "add", "to": "over_frame", "kind": "text", "id": "word", "style": "plain", "text": "One", "start": 0, "end": 1, "place": {"x": 540, "y": 900}}], "you")[:2]
     t("(a small silent video for the check)", good, said); t("something to see, and its copy not made yet", vid(C)["preview"]["url"] == "")
     film = lambda: vid(C)["preview"]["poster"]; t("a small picture of it is made in the background, without rendering the video", wait(film, 60) and vid(C)["preview"]["url"] == ""); k = tick(C)[C]["ticket"]; c, a, h = ask("GET", vid(C)["preview"]["poster"] + "&ticket=" + k, token=""); t("the picture", c == 200 and h["content-type"] == "image/jpeg" and a[:2] == b"\xff\xd8" and len(a) < 200_000, (c, h))
+    import library; b = library.cover(APP, "projects/" + C); t("  ... and the desktop shows the same picture", b == a and not os.path.isfile(os.path.join(AP.places.PROJECTS, C, "cache", "cover.jpg")))
     t("  ... and it is the cover of its project", state()["projects"][0]["cover"] == vid(C)["preview"]["poster"])
     film = look(k=k); t("(the small copy is asked for)", ask("GET", film, token="")[0] == 404)
     t("it is made in the background, by the app's own render", wait(lambda: vid(C)["preview"]["url"], 240), app.phone.copies.bad); c, whole, h = ask("GET", film, token=""); t("the preview, whole", c == 200 and h["content-type"] == "video/mp4" and h["accept-ranges"] == "bytes" and whole[4:8] == b"ftyp" and vid(C)["seconds"] > 0, (c, h))
     c, a, h = ask("GET", film, token="", Range="bytes=100-299"); t("a part of it", c == 206 and a == whole[100:300] and h["content-range"] == f"bytes 100-299/{len(whole)}", h); c, a, h = ask("GET", film, token="", Range="bytes=-50"); t("  ... its end; its rest; past its end", c == 206 and a == whole[-50:] and ask("GET", film, token="", Range=f"bytes={len(whole) - 7}-")[1] == whole[-7:] and ask("GET", film, token="", Range=f"bytes={len(whole)}-")[0] == 416)
     t("a ticket is for one video, for these two addresses, and holds no longer than ten minutes", ask("GET", look(v=A, k=k), token="")[0] == 401 and ask("GET", f"/phone/state?ticket={k}", token="")[0] == 401 and ask("GET", "/phone/state", token=k)[0] == 401 and PA.TICKET == 600)
     door.tickets[PA.sha(k)]["until"] = time.time() - 1; t("  ... then it opens nothing", ask("GET", film, token="")[:2] == (401, "This address is too old. Open the video again.")); t("  ... and only its hash is kept", k not in json.dumps(door.tickets))
+    c, a, _ = ask("GET", "/manifest.json", token=""); t("the name on the phone's home screen is the product's, the one of preview/index.html", c == 200 and (a if isinstance(a, dict) else json.loads(a))["name"] == AP.places.product_name() != "", a)
     # ---------- the assistant ----------
     lead = state()["lead"]; L = lead["lines"]; I = {x["id"]: x for x in state()["inbox"]}; T_ = [x["text"] for x in L]; t("the assistant's lines are what happened: started, waits, asks, stopped with its reason, ready, a file he sent", all(any(w in x for x in T_) for w in ('"First" started in Phone Shorts.', "The script waited for your approval.", "Filmer asks: How big is the button?", "Filmer stopped: The PC went to sleep.", '"First" is ready.', '"Taught" stopped. You stopped it.', '"Broken" rests.', 'Sent round 14.mp4 for "First"')), T_)
     t("  ... each points at a video, and at its notification where there is one", all(x["video"] in MADE and ("card" not in x or x["card"] in I) for x in L) and [x["at"] for x in L] == sorted(x["at"] for x in L)); t("  ... its state says what is at work", lead["name"] == "Lead" and lead["state"] == "idle" and "wait" in lead["now"] or lead["now"] == "Nothing is at work", lead["now"])
@@ -153,5 +155,5 @@ try:
 except Exception as e: import traceback; traceback.print_exc(); bad += 1; print("FAIL", "the check broke off:", repr(e))
 finally:
     door and door.close(); main and app.flows.end(); main and app.shut(); main and main.shutdown(); time.sleep(0.5)
-    for d in [os.path.join(APP, "projects", n) for n in MADE] + [T]: away(d)
+    for d in [T]: away(d)
 print(f"{ok} passed, {bad} failed"); sys.stdout.flush(); os._exit(1 if bad else 0)

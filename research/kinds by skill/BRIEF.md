@@ -69,3 +69,25 @@ check to run, a rule). Include the helpers' wrong turns you see in their work ev
 credits and minutes per agent, every break, the engine's gaps), `FAILURES.md`, and `REPORT.md` (at most 500
 words: what is proven, what is not, the best video of each step by file name).
 Your last message to me: ten lines at most.
+
+## Changes for the evening of 23 December 2026 (these override the rules above where they differ)
+The owner chose this work again with many tokens to spend: "Going with the first one. You can try multiple domain.
+I dont want to try it out with minecraft, but something you can do it directly, right away. I will give you the API
+keys of my google studio. You will use voice from it. No need to ask permission."
+- **The voice is allowed now, in one way only**: through the app's own code (`engine/voice.py`, the maker the app's
+  voice tool uses; read `CLAUDE.md` and that file's head). The key is a file the owner places himself; the setting
+  `voice_key_file` says where. NOBODY opens, prints, copies or logs that file or the key, and nobody calls the voice
+  service except through `engine/voice.py`. Check whether a key is there with the app's own `key_state()` (it says
+  only found or missing). While it is missing: work silent with estimated word times, and add the voice as soon as
+  it is there. The service has a daily limit: make the voice ONCE per order (one script of 120 to 160 words), keep
+  the takes, and let every remake reuse the same voice and its real word times. Never make a voice for a test line.
+- Still nothing else that is heard: no music, no sound effects, nothing synthesized by you.
+- Other leads work on other kinds at the same time, and another helper is finishing a pass over the app's code
+  (`engine/desk.py`, `engine/phone_app.py`, `preview/`, `tools/test_*`): do not touch those. Your code lives in your
+  own folder and in ONE new file `engine/flow_tools_<kind>.py` (plus the one import line at the end of
+  `engine/flow_tools.py`, read again right before you add it).
+- The checks must never touch the owner's real `projects\` or `skills\`: every test copy of the app gets its own
+  skills folder, its own projects folder and its own port (ask the app's code how; `tools/test_desk.py` shows it).
+- Git: do not commit; the main session does.
+- A folder for your kind may already hold a few minutes of work from this morning: read it, keep what is true.
+- You may and should start helpers of your own side by side (readers on "sonnet", builders on "opus" or "sonnet").

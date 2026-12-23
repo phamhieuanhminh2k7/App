@@ -1,4 +1,4 @@
-// The assistant of the whole app (engine/lead.py): its panel beside the projects on the home page. What it writes is shown as in the chat (chat.ts).
+// The assistant of the whole app (engine/lead.py): its place in the bar and, the same element, the panel at the right of the other pages (app.ts says which). What it writes is shown as in the chat (chat.ts).
 import { make } from "./menu.js";
 import { write } from "./chat.js";
 import * as list from "./list.js";
@@ -7,7 +7,10 @@ type Line = { who: "you" | "lead"; text: string; at: string; card?: string; vide
 type Lead = { name: string; state: "idle" | "working"; now: string; busy: boolean; lines: Line[] };
 type Post = (what: string, body: object) => Promise<any | null>;
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-let post: Post, S: Lead | null = null, files: string[] = [], sending = false, first = true;
+let post: Post, S: Lead | null = null, files: string[] = [], sending = false, first = true, changed: () => void = () => {};
+export const name = () => S?.name || "Lead";
+export const now = () => S?.now ?? "";
+export const working = () => S?.state === "working";
 
 const send = async (text: string) => {
   if (sending || (!text.trim() && !files.length)) return; sending = true; const F = files; files = []; given();
@@ -25,10 +28,10 @@ export function draw() {
   el("leadname").textContent = S.name; el("leadnow").textContent = S.now; el("leaddot").classList.toggle("run", S.state === "working"); el("leadstop").hidden = !S.busy; el("leadsend").hidden = S.busy; el<HTMLTextAreaElement>("leadsay").placeholder = `Write to ${S.name}`;
   L.replaceChildren(...S.lines.map(row), ...(S.busy ? [(() => { const w = make("div", "thinks"); w.append(make("span", "dot run"), S!.now); return w; })()] : [])); L.scrollTop = low ? L.scrollHeight : was;
 }
-export function news(s: Lead) { S = s; draw(); }
+export function news(s: Lead) { S = s; draw(); changed(); }
 export async function open() { try { const r = await fetch("/lead"); if (r.ok) { first = true; news(await r.json()); } } catch { /* the status line says that the app does not answer */ } }
-export function start(p: Post) {
-  post = p; const t = el<HTMLTextAreaElement>("leadsay"); el("leadsend").onclick = () => void send(t.value); el("leadstop").onclick = () => void post("lead", { do: "stop" });
+export function start(p: Post, onChange: () => void) {
+  post = p; changed = onChange; const t = el<HTMLTextAreaElement>("leadsay"); el("leadsend").onclick = () => void send(t.value); el("leadstop").onclick = () => void post("lead", { do: "stop" });
   t.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!S?.busy) void send(t.value); } };
   el("leadattach").onclick = async () => { const a = await post("lead", { do: "pick" }); files = [...new Set([...files, ...(a?.files ?? [])])]; given(); };
 }

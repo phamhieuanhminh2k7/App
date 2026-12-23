@@ -6,7 +6,7 @@
 # The inputs of the Among Us code are found by their ids: script, cutouts, side_ask, assign, voice_time.
 import os, re, sys, io, json, glob, time, math, shutil, hashlib, threading, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
-import safe, crew, workflow, credits as C, flow_skill as FS                   # workflow: it adds the skill's own gives (skeld, sticker_choices) to the crew's
+import safe, places, crew, workflow, credits as C, flow_skill as FS                   # workflow: it adds the skill's own gives (skeld, sticker_choices) to the crew's
 from flow import Broke, Stopped, Paused, content, clock
 KEEP = ("head", "notes_of", "side", "slots", "laid", "said", "paused", "log", "fit", "double", "allocator_notes", "measured", "unread", "placed", "lay")
 SHORT_PAGE = {"width": 1080, "height": 1920, "fps": 30, "zones": {"band": [0, 388, 1080, 1137]}, "picture_zone": "band", "outside": {"fill": "blurred_copy", "of": "band", "brightness": 0.8}}
@@ -157,7 +157,7 @@ def analysis(job, maker):
     if not os.path.isfile(rec): raise Broke(f"the recording is not there: {rec or 'none was given'}", True)
     name = os.path.splitext(os.path.basename(rec))[0] + " - state.md"; work = os.path.join(run.folder, "flow", "analysis"); st = None
     if not job.again:                                                         # analysed before, for this video or another one: not paid twice
-        L = [f for f in (os.path.join(os.path.dirname(rec), name), os.path.join(work, name)) if os.path.isfile(f)] or [f for p in ("projects/*/flow/analysis", "projects/*/work/analysis", "work/*/analysis") for f in glob.glob(os.path.join(glob.escape(APP), p, glob.escape(name)))]
+        L = [f for f in (os.path.join(os.path.dirname(rec), name), os.path.join(work, name)) if os.path.isfile(f)] or [f for top, p in ((places.PROJECTS, "*/flow/analysis"), (places.PROJECTS, "*/work/analysis"), (APP, "work/*/analysis")) for f in glob.glob(os.path.join(glob.escape(top), p, glob.escape(name)))]
         st = max(L, key=os.path.getmtime) if L else None
     if not st:
         f = next((f for f in crew.flows() if f["id"] == "analyze"), None)

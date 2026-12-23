@@ -4,15 +4,15 @@
 #   what the phone sees is built anew at every question from the engine's own runs (engine/flow.py); nothing is kept twice, except what was
 #   answered on the phone (cache\phone\answers.json) and uploads that are not finished (cache\phone\uploads).
 # What the engine does not know stays empty ("" or [], and 0 for a number of credits): phone\BACKEND.md has the list.
-import os, re, sys, json, time, glob, uuid, shutil, socket, hashlib, secrets, threading, subprocess
+import os, re, sys, json, time, glob, uuid, shutil, socket, hashlib, secrets, threading, contextlib, subprocess
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs, unquote
 from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE); PAGES = os.path.join(APP, "phone")
-import check, diary, library, safe, flow, flow_skill as FS, flow_tools, skills_ui as SU
+import check, diary, library, places, safe, flow, flow_skill as FS, flow_tools, phone_link, skills_ui as SU
 CODE_FOR, TRIES, KEEP, TICKET = 600, 5, 7 * 86400, 600                                     # a code's life in seconds; wrong tries before another code; how long an unfinished upload is kept
 MODELS = {"opus": "Opus 5.6", "sonnet": "Sonnet 5.6"}; STATES = {"waits": "waiting", "finished": "done", "failed": "stopped", "parked": "stopped"}
-FILES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json", ".woff2": "font/woff2"}
+FILES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json", ".json": "application/manifest+json", ".woff2": "font/woff2"}
 Refused = check.Refused; NO = (Refused, ValueError)                             # what is refused in plain words, by the app or by the engine
 class Wrong(ValueError):
     """an answer with a code of its own"""
@@ -58,6 +58,7 @@ class Phone:
         for f in glob.glob(os.path.join(glob.escape(self.home), "uploads", "*.json")):
             u = safe.read_json(f)
             if isinstance(u, dict) and u.get("id"): self.ups[u["id"]] = Upload(self, u)
+        self.link = phone_link.Link(self)                                      # the way from outside, through a relay: off until its address is set
     # ---------- on and off, and what the settings page shows ----------
     def save(self): safe.write_json(self.file, self.d)
     def told(self): self.app.tell({"type": "settings", "settings": self.app.choices()})
@@ -74,17 +75,19 @@ class Phone:
                 except OSError: continue
             else: raise OSError("no free port was found")
             s.phone, self.server, self.port, self.local = self, s, p, to == "127.0.0.1"; threading.Thread(target=s.serve_forever, daemon=True).start(); threading.Thread(target=self.watch, args=(s,), daemon=True).start(); diary.note("phone door", event="open", port=p)
+        self.link.start()
     def close(self):
         with self.guard: s, self.server, self.code = self.server, None, None
-        self.copies.stop(); self.tickets.clear()
+        self.link.stop(); self.copies.stop(); self.tickets.clear()
         if s: s.shutdown(); s.server_close(); diary.note("phone door", event="closed")
     def address(self): return f"http://{'127.0.0.1' if self.local else here()}:{self.port}" if self.server else ""
     def pages(self): return [x for x in "abcdefgh" if os.path.isfile(os.path.join(PAGES, x, "index.html"))]
     def view(self):
         """for the settings page of the PC"""
+        link = self.link.view()                                                # asked for before the door's own lock is taken: the two locks are never held together
         with self.guard:
             c = self.code if self.code and self.code["until"] > time.time() else None
-            return {"on": bool(self.server), "address": self.address(), "code": c["code"] if c else "", "until": c["until"] if c else 0, "page": self.d["page"], "pages": self.pages(), "lead": self.d["lead"], "problem": self.problem, "phones": [{"id": p["id"], "name": p["name"], "at": p["at"], "seen": p.get("seen") or p["at"]} for p in self.d["phones"]]}
+            return {"on": bool(self.server), "address": self.address(), "code": c["code"] if c else "", "until": c["until"] if c else 0, "page": self.d["page"], "pages": self.pages(), "lead": self.d["lead"], "problem": self.problem, "link": link, "phones": [{"id": p["id"], "name": p["name"], "at": p["at"], "seen": p.get("seen") or p["at"]} for p in self.d["phones"]]}
     def new_code(self, until=None): self.code = {"code": f"{secrets.randbelow(10 ** 6):06d}", "until": until or time.time() + CODE_FOR}; self.wrong = 0
     def hand(self, a):
         """POST /phone on the app's own server: the owner's hand on the settings page"""
@@ -105,7 +108,13 @@ class Phone:
             with self.guard: self.d["page"] = a["page"]; self.save()
         elif do == "lead":                                                    # the name the assistant has on the phone
             with self.guard: self.d["lead"] = " ".join(str(a.get("name") or "").split())[:24] or "Lead"; self.save()
-        else: raise Refused("do is on, off, code, remove, page or lead")
+        elif do == "relay":                                                   # the address of the relay; "" turns it off
+            try: self.link.set(a.get("relay"))
+            except ValueError as e: raise Refused(str(e))
+        elif do == "renew":                                                   # another key for the way through the relay: every phone needs the new address
+            if not self.link.d["relay"]: raise Refused("There is no relay.")
+            self.link.renew()
+        else: raise Refused("do is on, off, code, remove, page, lead, relay or renew")
         self.told(); return {"ok": True, "phone": self.view()}
     def forget(self, i):
         with self.guard: self.d["phones"] = [p for p in self.d["phones"] if p["id"] != i]; self.save(); self.tickets = {k: t for k, t in self.tickets.items() if t["phone"] != i}
@@ -206,7 +215,7 @@ class Phone:
         return one, inbox, self.talks(r, i, says, notes)
     def bare(self, i, v):
         """a video whose workflow cannot be read any more (its skill is gone): what its own files still say"""
-        d = os.path.join(APP, "projects", i); k = safe.read_json(os.path.join(d, "flow.json"), {}) or {}; S = (k.get("run") or {}).get("steps") or {}
+        d = os.path.join(places.PROJECTS, i); k = safe.read_json(os.path.join(d, "flow.json"), {}) or {}; S = (k.get("run") or {}).get("steps") or {}
         try: at = max(os.path.getmtime(f) for f in (os.path.join(d, "flow.json"), os.path.join(d, "project.json")) if os.path.isfile(f))
         except ValueError: at = 0
         try: r = self.app.flows.run(f"projects/{i}"); src = self.copies.source(r); ready = self.copies.ready(r); long = self.seconds(r, src)
@@ -337,7 +346,7 @@ class Phone:
             self.aside[x["id"]] = time.time()
             for k in sorted(self.aside, key=self.aside.get)[:-300]: del self.aside[k]
             safe.write_json(os.path.join(self.home, "aside.json"), self.aside)
-        diary.note("flow", video=r.name, do="not yet", on=x["_do"][1] if len(x["_do"]) > 1 else x["_do"][0]); return {"ok": True}
+        diary.note("flow", video=r.name, do="not yet", on=x["_do"][1] if len(x["_do"]) > 1 else x["_do"][0]); self.app.tell({"type": "desk", "what": "notifications"}); return {"ok": True}
     def item(self, i):
         for v in self.app.flows.videos():
             n = os.path.basename(v["name"])
@@ -352,7 +361,7 @@ class Phone:
         raise Refused("This is not asked any more.")
     # ---------- what the phone does ----------
     def act(self, what, a, me):
-        fl = self.app.flows; go = lambda do, r, **x: fl.post(f"video/{do}", {"video": r.name, **x}); text = str(a.get("text") or "").strip()
+        fl = self.app.flows; go = lambda do, r, **x: (fl.post(f"video/{do}", {"video": r.name, **x}), self.his(r)); text = str(a.get("text") or "").strip()
         if what in ("signin", "signout"): return {"ok": True}                 # there are no accounts yet: nothing is checked and nothing is kept
         if what == "unpair": self.forget(me["id"]); self.told(); return {"ok": True}
         if what == "approve":
@@ -384,6 +393,10 @@ class Phone:
             for x in asked: r.R[x["_do"][1]]["state"] != "approval" and self.keep(x, f"Note: {text}")
         else: r.teach(i, text, reach, None, a.get("reason")); diary.note("flow", video=r.name, do="teach", on=i, text=text, reach=reach)
         return {"ok": True}
+    def his(self, r):
+        """what a video says at once because of what he did on the phone (it is ready with his last yes, it ends as he chose, it cannot go on) is no news to him: no notification.
+        What an agent does afterwards is"""
+        i = os.path.basename(r.folder); self.link.skip([ident(i, "told", x["id"]) for x in list(r.r["says"]) if x.get("news") in ("finished", "stuck")])
     def answer(self, r, x, choice, text, go):
         do, said = x["_do"], str(choice or text or "").strip(); low = said.lower().strip(" .")
         if do[0] == "approve": raise Refused("This waits for your approval: approve it, or write a note.")
@@ -656,6 +669,8 @@ class Answer(BaseHTTPRequestHandler):
         root = os.path.join(PAGES, self.server.phone.d["page"]); f = os.path.join(PAGES, "api.js") if part == ["api.js"] else os.path.join(root, *(part if part != [""] else ["index.html"])); kind = FILES.get(os.path.splitext(f)[1].lower())
         if not kind or part[0].startswith("shots") or not os.path.isfile(f) or part != ["api.js"] and not safe.inside(f, root): return self.give("There is no such page.".encode(), "text/plain; charset=utf-8", 404)
         with open(f, "rb") as h: b = h.read()
+        if part[-1] == "manifest.json" and places.product_name():                  # the name on the phone is the product's
+            with contextlib.suppress(ValueError): b = json.dumps({**json.loads(b), "name": places.product_name(), "short_name": places.product_name()}, ensure_ascii=False).encode()
         if f.endswith("index.html"):
             t = b.decode("utf-8"); boot = '<script src="/boot.js"></script>'; t, n = re.subn(r"(<script[^>]*\bsrc=[\"']?(?:\.\./)?api\.js[\"']?[^>]*>\s*</script>)", lambda m: m[1] + boot, t, count=1); b = t.encode()
             if not n: print("phone: the page does not load api.js, so it cannot be told where it is", flush=True)

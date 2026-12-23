@@ -1,7 +1,7 @@
 # The diary: everything that happens in the app, one line of JSON each, in logs/<day>.jsonl. So it can be seen later what was
 # said, what Claude did, what it cost and what went wrong. Stays on this PC (git leaves it out). To read it: tools/what_happened.py
-import os, re, json, time, threading
-HERE = os.path.dirname(os.path.abspath(__file__)); LOGS = os.path.join(os.path.dirname(HERE), "logs"); guard = threading.Lock()
+import os, re, json, time, threading, places
+HERE = os.path.dirname(os.path.abspath(__file__)); LOGS = places.LOGS; guard = threading.Lock()
 
 def tidy(x, most=20000):
     """whole texts, but no pictures: those would make the diary huge"""
@@ -13,7 +13,7 @@ def tidy(x, most=20000):
 def note(kind, **more):
     """must never disturb the app: a diary that cannot be written is only said once in app.log"""
     try:
-        s = json.dumps({"at": time.strftime("%Y-%m-%d %H:%M:%S"), "what": kind, **tidy(more)}, ensure_ascii=False, default=str)
+        s = json.dumps({"at": time.strftime("%Y-%m-%d %H:%M:%S"), "t": round(time.time(), 3), "what": kind, **tidy(more)}, ensure_ascii=False, default=str)
         with guard:
             os.makedirs(LOGS, exist_ok=True)
             with open(os.path.join(LOGS, time.strftime("%Y-%m-%d") + ".jsonl"), "a", encoding="utf-8") as f: f.write(s + "\n")

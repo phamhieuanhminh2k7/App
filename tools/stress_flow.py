@@ -14,7 +14,7 @@ BY_CODE = ("change", "log", "video", "sound")
 class App:
     """a test copy of the real app on its own port"""
     def __init__(self):
-        os.makedirs(os.path.join(APP, "cache"), exist_ok=True); self.T = tempfile.mkdtemp(prefix="stress_", dir=os.path.join(APP, "cache")); self.note = os.path.join(self.T, "state", "app.json"); os.makedirs(os.path.dirname(self.note)); os.makedirs(os.path.join(self.T, "work"))
+        self.T = tempfile.mkdtemp(prefix="stress_"); self.note = os.path.join(self.T, "state", "app.json"); os.makedirs(os.path.dirname(self.note)); os.makedirs(os.path.join(self.T, "work"))
         json.dump({"work": os.path.join(self.T, "work").replace("\\", "/")}, open(self.note, "w")); self.answers({}); self.made, self.p, self.ev, self.wait, self.pids = [], None, [], "0.15", []
         self.env = {**os.environ, "STRESS_HOME": self.T, "SKILLS_HOME": os.path.join(self.T, "skills"), "FLOW_STAND_IN": os.path.join(self.T, "answers.json"), "VOICE_CACHE": os.path.join(self.T, "voices"), "VOICE_STANDIN": "limit", "APP_NOTE": self.note, "RESOURCES_HOME": os.path.join(self.T, "res"),
                     "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "PYTHONIOENCODING": "utf-8", "HEAVY_LOCK": os.path.join(APP, "cache", "heavy.lock")}
@@ -50,8 +50,8 @@ class App:
         f = os.path.join(self.T, "materials", name); os.makedirs(os.path.dirname(f), exist_ok=True); open(f, "w").write(words); return f.replace("\\", "/")
     def close(self):
         self.kill()
-        for v in dict.fromkeys(self.made): shutil.rmtree(os.path.join(APP, v), ignore_errors=True)
-        shutil.rmtree(self.T, ignore_errors=True); return {"videos": list(dict.fromkeys(self.made)), "folder": self.T, "left": [x for x in [*(os.path.join(APP, v) for v in self.made), self.T] if os.path.exists(x)]}
+        for v in dict.fromkeys(self.made): shutil.rmtree(os.path.join(self.T, "state", v), ignore_errors=True)
+        shutil.rmtree(self.T, ignore_errors=True); return {"videos": list(dict.fromkeys(self.made)), "folder": self.T, "left": [x for x in [*(os.path.join(self.T, "state", v) for v in self.made), self.T] if os.path.exists(x)]}
 
 Q = urllib.request.quote
 def base():
@@ -168,7 +168,7 @@ def beside(L):
         elif x["e"] in ("end", "fail", "dropped"): at.discard(x["k"])
         if len(at) > len(best): best = set(at)
     return sorted(best)
-def size(app, v): f = os.path.join(APP, v.name, "flow.json"); return round(os.path.getsize(f) / 1024, 1)
+def size(app, v): f = os.path.join(app.T, "state", v.name, "flow.json"); return round(os.path.getsize(f) / 1024, 1)
 
 # ---------- b. and c.: one workflow through all of it ----------
 def pick(d):
@@ -218,7 +218,7 @@ def tests(app, name, w, bend=None):
     print("  gates", json.dumps(out["gates held"])[:900], flush=True); return out
 
 if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8"); want = [x for x in sys.argv[1:] if x in ALL] or ALL; f = os.path.join(APP, "cache", "stress_results.json"); app = App(); res = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {}
+    sys.stdout.reconfigure(encoding="utf-8"); want = [x for x in sys.argv[1:] if x in ALL] or ALL; f = os.path.join(tempfile.gettempdir(), "stress_results.json"); app = App(); res = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {}
     try:
         app.start()
         for name in want:

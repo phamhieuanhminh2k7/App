@@ -3,7 +3,7 @@
 # answer goes back as it comes. A line that breaks is opened again by itself.
 #   What the relay may not do: everything under /phone/ that comes this way must be signed (X-Away) with a key made here, which the phone gets in the part
 #   of the address after "#" (never sent anywhere) or typed by hand. So the token and the code, which the relay does see, are worth nothing to it.
-#   phone: the door's Phone (uses .home, .server, .port, .who(token), .d["phones"], .state()). Kept in its home: link.json (relay, secret, key, the phones that want
+#   phone: the door's Phone (uses .home, .server, .port, .who(token), .d["phones"], .state(), and .told() when the connection comes or goes). Kept in its home: link.json (relay, secret, key, the phones that want
 #   notifications, what they were told).
 import os, sys, ssl, hmac, json, time, base64, socket, hashlib, secrets, threading, http.client
 from urllib.parse import urlparse, unquote
@@ -11,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import safe
 IDLE, MOST, BODY, WINDOW = 4, 16, 8 << 20, 300                                # free lines kept open; lines at most; the largest body; how old a signature may be, in seconds
 PASS = ("x-phone", "content-type", "range", "if-range", "user-agent"); HOP = {"connection", "keep-alive", "transfer-encoding", "content-length", "server", "date"}
+MANY = 5000                                                                   # how many notifications are remembered as told
 QUIET, LOOK = 50, 8                                                           # a line on which no ping came for so long is dead; seconds between two looks for news
 
 def ident(secret): return base64.b32encode(hashlib.sha256(b"phone relay " + secret.encode()).digest()).decode().lower()[:26]      # the same as in relay.py
@@ -29,10 +30,12 @@ class Link:
     # ---------- on and off ----------
     def set(self, relay):
         """the address of a relay from the settings; "" turns this off"""
-        a = str(relay or "").strip().rstrip("/"); a = a if "://" in a or not a else "https://" + a
+        a = str(relay or "").strip().rstrip("/"); a = a if "://" in a or not a else ("http://" if a.split(":")[0] in ("127.0.0.1", "localhost") else "https://") + a
         if a:
             u = urlparse(a)
-            if u.scheme not in ("http", "https") or not u.hostname or u.path or u.query or u.username: raise ValueError("This is not the address of a relay.")
+            try: port = u.port != 0
+            except ValueError: port = False
+            if not port or u.scheme not in ("http", "https") or not u.hostname or u.path or u.query or u.fragment or u.username or any(c.isspace() for c in a): raise ValueError("This is not the address of a relay.")
             if u.scheme == "http" and u.hostname not in ("127.0.0.1", "localhost"): raise ValueError("A relay outside this PC must have an https address.")
         self.stop(); self.d["relay"] = a; self.save(); self.start()
     def renew(self): self.d["key"] = new_key(); self.save()                   # every phone has to be given the new key
@@ -47,9 +50,13 @@ class Link:
         for s in L: shut(s)
         self.mark(False, "")
     def mark(self, on, problem=None):
+        """never called with the guard held: the settings page is told, and that asks the door"""
         with self.guard:
+            was = self.connected, self.problem
             if on != self.connected: self.connected, self.since = on, time.time()
             if problem is not None: self.problem = problem
+            new = was != (self.connected, self.problem)
+        if new and hasattr(self.phone, "told"): self.phone.told()
     def address(self):
         if not self.d["relay"]: return ""
         u = urlparse(self.d["relay"]); h = "localhost" if u.hostname == "127.0.0.1" else u.hostname; return f"{u.scheme}://{ident(self.d['secret'])}.{h}" + (f":{u.port}" if u.port else "")
@@ -100,8 +107,10 @@ class Link:
             if s: shut(s)
             with self.guard:
                 if me in self.lines: self.lines[me] = (None, False)
-                if not mine.is_set() and not any(x for x, _ in self.lines.values()): self.mark(False)
-                if mine.is_set() or self.idle() > IDLE: self.lines.pop(me, None); return
+                gone = not mine.is_set() and not any(x for x, _ in self.lines.values()); over = mine.is_set() or self.idle() > IDLE
+                if over: self.lines.pop(me, None)
+            if gone: self.mark(False)
+            if over: return
             fails += 1; mine.wait(min(30, 0.25 * 2 ** min(fails, 7)) * (0.7 + secrets.randbelow(60) / 100))
     # ---------- one request ----------
     def serve(self, q, f, s):
@@ -148,9 +157,10 @@ class Link:
         except Exception as e: raise Refused(getattr(e, "code", 401), str(e))
         s = a.get("subscription") or {}; k = s.get("keys") or {}
         if not a.get("off") and not (str(s.get("endpoint", "")).startswith("https://") and len(str(s["endpoint"])) < 2000 and k.get("p256dh") and k.get("auth")): raise Refused(400, "This is not a subscription.")
+        first = not a.get("off") and not self.wanting(); there = [x["id"] for x in self.phone.state()["inbox"]] if first else []
         with self.guard:
             self.d["push"] = [x for x in self.d["push"] if x["phone"] != me] + ([] if a.get("off") else [{"phone": me, "sub": {"endpoint": s["endpoint"], "keys": {"p256dh": str(k["p256dh"])[:200], "auth": str(k["auth"])[:100]}}}])
-            if self.d["told"] is None: self.d["told"] = [x["id"] for x in self.phone.state()["inbox"]]      # what waits already is not news
+            if first: self.d["told"] = list(dict.fromkeys([*(self.d["told"] or []), *there]))[-MANY:]      # nobody was told until now: what is there already is not news
             self.save()
         return {"ok": True}
     def wanting(self): P = {p["id"] for p in self.phone.d["phones"]}; return [x["sub"] for x in self.d["push"] if x["phone"] in P]      # a phone that was removed is told nothing more
@@ -160,16 +170,21 @@ class Link:
             try:
                 if self.connected and self.wanting(): self.tell()
             except Exception as e: print("phone link: notifications", repr(e), flush=True)
+    def skip(self, ids):
+        """these are no news: he caused them himself"""
+        with self.guard:
+            new = [i for i in ids if self.d["told"] is not None and i not in self.d["told"]]
+            if new: self.d["told"] = (self.d["told"] + new)[-MANY:]; self.save()
     def tell(self):
-        S = self.phone.state(); T = {v["id"]: v["title"] for v in S["videos"]}
+        young = time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(time.time() - 1)); S = self.phone.state(); T = {v["id"]: v["title"] for v in S["videos"]}
         for x in reversed(S["inbox"]):                                        # the oldest first
-            if x["id"] in self.d["told"]: continue
+            if x["id"] in self.d["told"] or x.get("at", "") > young: continue     # one that is this new waits for the next look: skip() may still come
             title = words(x) if x.get("open") and not x.get("aside") else ""
             if title:
-                to = self.wanting(); c, a = self.post({"to": to, "title": title, "body": T.get(x["video"], ""), "tag": x["id"], "open": f"video/{x['video']}" if x["kind"] == "told" else f"notifications/{x['id']}"})
+                to = self.wanting(); c, a = self.post({"to": to, "title": title, "body": T.get(x["video"], ""), "tag": x["id"], "open": f"notifications/{x['id']}"})
                 if c != 200: self.notices = a if isinstance(a, str) else "The relay did not take a notification."; return      # tried again at the next look
-                self.notices = "; ".join(a["bad"]); self.d["push"] = [p for p in self.d["push"] if p["sub"]["endpoint"] not in a["gone"]]
-            self.d["told"] = (self.d["told"] + [x["id"]])[-2000:]; self.save()
+                with self.guard: self.notices = "; ".join(a["bad"]); self.d["push"] = [p for p in self.d["push"] if p["sub"]["endpoint"] not in a["gone"]]
+            self.skip([x["id"]])
     def post(self, a):
         u = urlparse(self.d["relay"]); c = (http.client.HTTPSConnection if u.scheme == "https" else http.client.HTTPConnection)(u.hostname, u.port, timeout=40)
         try:
