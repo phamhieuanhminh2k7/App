@@ -15,16 +15,15 @@ import uuid
 
 HOME = os.path.join(os.path.expanduser("~"), "mc-film")
 FILM = os.path.join(HOME, "mod", "run", "film")
-# Several games run side by side, each a copy of the mod with its own world and its own line of jobs.
-# A job goes to the game of its name; any other name goes to the first game. All games report into one folder.
-GAMES = {"figure": "mod2", "camera": "mod3", "clock": "mod4", "sets": "mod5"}
+# Several games can run side by side: each is a copy of the mod's folder (mod2, mod3 ...) with its own world
+# and its own line of jobs, started the same way. All of them report into the first game's folder "done".
 
 
-def line(name):
-    """The folder of waiting jobs for this name."""
-    game = GAMES.get(name.split("-")[0].split("_")[0].split(" ")[0], "mod")
+def line(game="mod"):
+    """The folder of waiting jobs of one game."""
     d = os.path.join(HOME, game, "run", "film", "jobs")
-    return d if os.path.isdir(os.path.dirname(d)) else os.path.join(FILM, "jobs")
+    os.makedirs(d, exist_ok=True)
+    return d
 
 
 def look(cam, at):
@@ -54,11 +53,12 @@ def status():
         return ""
 
 
-def run(frames, out, size=None, wait=3600, name="job"):
+def run(frames, out, size=None, wait=3600, name="job", game="mod"):
     """Put the job in the mod's line and wait until it is done. Returns the mod's last word
-    ("done N" or "error: ..."). Many jobs may wait at once; the mod takes them one after another."""
+    ("done N" or "error: ..."). Many jobs may wait at once; a game takes them one after another.
+    `game` names the game that films it ("mod", "mod2" ...): it must be running."""
     os.makedirs(out, exist_ok=True)
-    jobs, done = line(name), os.path.join(FILM, "done")
+    jobs, done = line(game), os.path.join(FILM, "done")
     os.makedirs(jobs, exist_ok=True)
     job = {"out": out.replace("\\", "/"), "frames": frames}
     if size:

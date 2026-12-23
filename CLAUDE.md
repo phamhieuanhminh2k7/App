@@ -89,13 +89,16 @@ The owner's own app for making videos with agents, on this PC (a Python server a
   `C:\Users\Quan\mc-film\jdk\jdk-25.0.5.1+2` (no install). Start the game: set `JAVA_HOME` to that folder, then
   `.\gradlew.bat runClient` in the mod's folder (in the background; ready when `run\film\status.txt` says `ready`).
   It opens the flat world `film` by itself and hides the bars.
-- **A job** is a list of frames in `run\film\job.json`: each frame may run commands, set the camera
-  (`[x, y, z, yaw, pitch]`), set the field of view, and save a picture. `tools\mc_film.py` writes jobs, waits and
-  joins the pictures (`python tools\mc_film.py test`: 90 frames of 720 x 1280 in 24 seconds).
-- Learnt: with `tick freeze` new things do not appear and do not turn, so the clock runs and only the daytime is
-  stopped. A display block's state is written `block_state:{id:"minecraft:..."}`. A block's middle is at +0.5.
-- Tried: one 3-second test scene (camera on a curve, a turning block), looked at as six frames. Not tried: a figure,
-  long scenes, shaders, 1080 x 1920 (the window must fit the screen).
+- **A job** is a list of frames: each frame may run commands, set the camera (`[x, y, z, yaw, pitch]`), set the
+  field of view, and save a picture. `tools\mc_film.py` puts jobs in a game's line (`run\film\jobs`), waits and
+  joins the pictures. About 4 pictures a second. Copies of the mod (`mod2` to `mod5`) are games of their own for
+  work side by side (`run(..., game="mod3")`); five fit in this PC's memory.
+- **The skill is `.claude\skills\minecraft-film\SKILL.md`**: the way of working, the proven recipes, the traps.
+  It was written from `research\minecraft film\`: three pages read online, five tests in the game (figure, items,
+  camera, clock, sets), and five remakes of the picture of Half Slab's "Minecraft Recipes Are Broken" from his
+  script (`remake\<helper>\remake.mp4`, on this disk only; judged best: `camera`, then `clock`).
+- NOT proven: nobody has watched any clip move (all judged by stills and numbers); shaders (only read about); the
+  remakes are silent and their word times are estimated, because the video file is not on this PC.
 - A local server from the first try lies in `C:\Users\Quan\mc-film\server` (the owner agreed to Mojang's EULA in
   chat); it is not used any more.
 - Still missing: the test video "Minecraft Recipes Are Broken" as an mp4 in the app's folder (the owner brings it).
