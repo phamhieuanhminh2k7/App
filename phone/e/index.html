@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0f11">
+<title>Lead</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <main id="view"></main>
+  <div id="shade" data-act="close"></div>
+  <section id="talk" class="sheet" aria-label="Talk"><header class="grab" data-act="close"><i></i><b id="tname"></b><span id="tnow"></span></header><div id="lines" aria-live="polite"></div></section>
+  <div id="dock">
+    <button id="now" data-act="talk"></button>
+    <div id="about"></div>
+    <form id="form"><label class="ic" aria-label="Send a file"><input id="file" type="file" multiple></label><textarea id="say" rows="1" autocomplete="off" enterkeyhint="send"></textarea><button class="ic send" aria-label="Send"></button></form>
+  </div>
+  <section id="over" class="sheet" aria-label="Details"></section>
+  <button id="banner" data-act="banner"></button>
+</div>
+<script src="../api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
