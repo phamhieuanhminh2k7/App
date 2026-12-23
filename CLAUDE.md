@@ -82,6 +82,16 @@ The owner's own app for making videos with agents, on this PC (a Python server a
 - OneDrive has TWO folders that both look like "Tài liệu" (accents stored differently). Tools given a full path can
   write into the wrong one: use paths relative to the app's folder.
 
+## Minecraft filming on the second PC (set up 2026-12-23, nothing filmed yet)
+- A local Minecraft server (Java 26.4.1, Mojang's own file; the owner agreed to the EULA in chat) lies OUTSIDE the
+  app, in `C:\Users\Quan\mc-film\server`: flat world, creative, reachable from this PC only (`localhost`).
+  Start it with the game's own Java: `java -Xmx4G -jar server.jar nogui` in that folder.
+- `python tools\mc_rcon.py "<command>" ...` sends it commands (the password stays in the server's folder).
+  `python tools\mc_shot.py out.png` takes one picture of the game window (not minimized; it may lie behind others).
+- The plan for filming: the owner joins `localhost`, F3+P once, F1 once; the game clock stopped (`tick freeze`),
+  the scene set by commands, one picture per frame (`tick step`). The film tool itself is NOT built, nothing tried.
+- Still missing: the test video "Minecraft Recipes Are Broken" as an mp4 in the app's folder (the owner brings it).
+
 ## Where things are
 | Place | What |
 |---|---|
