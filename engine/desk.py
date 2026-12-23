@@ -5,7 +5,7 @@
 import os, re, sys, json, glob, time, uuid, stat, shutil, socket, hashlib, platform, threading, contextlib, unicodedata, zipfile
 from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE); import places; ROOT = places.PROJECTS
-import check, credits as C, diary, library, safe, flow, flow_skill as FS, flow_tools, skills as OLD
+import check, credits as C, diary, library, safe, flow, flow_skill as FS, flow_tools, skills as OLD, skills_ui as SU
 Refused = check.Refused; NO = (Refused, ValueError, OSError); ME = {"id": "desk"}
 TRASH = os.path.join(places.STATE if places.COPY else APP, "trash")      # a test copy of the app has its own
 STOPS = ("failed", "file_failed", "stuck", "stopped", "parked")                 # what "Stops and failures" shows

@@ -26,6 +26,7 @@ SHAPES = {"upright": {"width": 1080, "height": 1920, **PLAIN}, "wide": {"width":
 SHORT = {"width": 1080, "height": 1920, "fps": 30, "zones": {"band": [0, 388, 1080, 1137]}, "picture_zone": "band", "outside": {"fill": "blurred_copy", "of": "band", "brightness": 0.8}}
 KIND = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8"}
 
+NO_FOLDER = "Choose the folder Claude works in: Settings, General."
 KINDS = {"picture": ("jpg", "jpeg", "png", "webp", "gif", "bmp"), "video": ("mp4", "mov", "mkv", "webm", "avi", "m4v"), "sound": ("mp3", "wav", "m4a", "ogg", "flac", "aac"), "PDF": ("pdf",)}
 def version():
     """of the program itself: an app that was left open from before a change is not the same one"""
@@ -79,7 +80,7 @@ class App:
         with self.change:
             path = os.path.abspath(path)
             if not os.path.exists(path): raise check.Refused(f"there is no project here: {path}")
-            if not self.work: raise check.Refused("Choose the folder Claude works in first: the start page asks for it.")
+            if not self.work: raise check.Refused(NO_FOLDER)
             if self.show and self.show.path == path: return
             if self.crew and self.crew.running() and not by_run: self.crew.stop()      # it builds in the video that is open (a skill's run opens its own)
             if self.show and not self.flows.let_go(self.show): self.show.over = True      # a workflow that is at work in it goes on with it
@@ -93,6 +94,9 @@ class App:
             diary.note("video", opened=self.name(), by="the skill's run" if by_run else "Claude" if keep_chat else "you"); self.remember(); self.tell(self.state()); self.panel_key or self.tell({"type": "chat_all", **self.chat.state()}); self.tell(self.folders())
     # ---------- the folder Claude works in ----------
     def folders(self): return {"type": "folder", "work": self.work, "recent": [f for f in self.recent if f == self.work or os.path.isdir(f)], "elsewhere": self.chat.elsewhere() if self.chat else []}
+    def usual(self):
+        """the folder that is proposed while none was chosen. It is made only when it is taken"""
+        name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "", places.product_name()).strip(" .") or "Claude"; return os.path.join(os.path.expanduser("~"), "Videos", name).replace("\\", "/")
     def work_in(self, folder):
         """stays until the owner chooses another one, also after the app was closed"""
         if safe.network(folder) and not self.chosen(folder) and str(folder).replace("\\", "/") not in self.recent: raise check.Refused("Choose this folder in the window.")
@@ -166,7 +170,7 @@ class App:
         if f and f["copied"] and os.path.exists(f["path"]): os.remove(f["path"])
     def new(self, title, keep_chat=False, shape="short", by_run=False, show=True):
         """show=False: made from the phone, so what is open on the PC stays open"""
-        if not self.work: raise check.Refused("Choose the folder Claude works in first: the start page asks for it.")
+        if show and not self.work: raise check.Refused(NO_FOLDER)      # only a video that is opened here needs it: the pages ask for it before (preview/folder.ts)
         title = " ".join(str(title).split())[:80] or "New video"; base = re.sub(r"[^a-z0-9]+", "_", title.lower()).strip("_")[:40] or "video"; name, n = base, 2
         while os.path.exists(os.path.join(places.PROJECTS, name)) or desk.holds(name): name = f"{base}_{n}"; n += 1
         path = os.path.join(places.PROJECTS, name, "project.json"); ok, a = Edit(path).run([{"do": "new", "title": title, **SHAPES.get(shape, SHORT)}], "you")
@@ -556,7 +560,9 @@ class App:
         elif what == "stop": self.chat.stop()
         elif what == "stop_helper": self.chat.stop_helper(a.get("id"))
         elif what == "fresh": self.chat.fresh()
-        elif what == "folder": self.work_in(a["path"])
+        elif what == "folder":
+            if a.get("usual"): os.makedirs(self.usual(), exist_ok=True)
+            self.work_in(self.usual() if a.get("usual") else a["path"])
         elif what == "pick":
             for f in self.pick("folder")[:1]: self.work_in(f)
         elif what == "attach": return {"files": [self.give(f) for f in self.pick("files")]}
@@ -649,6 +655,7 @@ class Answer(BaseHTTPRequestHandler):
             elif part == ["days"]: self.give(diary.days())
             elif part[0] == "day" and len(part) == 2 and part[1] in diary.days(): self.give(diary.told(part[1], in_words, {os.path.basename(v["name"]): v["title"] for v in library.projects(APP)}))
             elif part == ["recordings"]: self.give(a.recordings())
+            elif part == ["folder"]: self.give({"work": a.work, "there": bool(a.work) and os.path.isdir(a.work), "usual": a.usual()})
             elif part[0] == "flow" and len(part) > 1:
                 o = a.flows.get("/".join(part[1:]), {k: v[0] for k, v in q.items()}); self.give(o if o is not None else b"", code=200 if o is not None else 404)
             elif part == ["lead"]: self.give(a.lead.page())

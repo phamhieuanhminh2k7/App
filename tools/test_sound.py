@@ -137,7 +137,7 @@ def real_wav():
         for f in sorted(glob.glob(os.path.join(APP, pat))):
             if "_x" not in os.path.basename(f) and os.path.getsize(f) > 20000: return f
     return None
-WAV = real_wav()
+WAV = real_wav(); WAV_MB = os.path.getsize(WAV) / 1e6 * 2 + 1 if WAV else 1
 
 # ---- a stand-in web server on 127.0.0.1 that gives the hostile answers ----
 SENT = {"big": 0, "hdr": {}}
@@ -333,6 +333,7 @@ if WAV:                                                       # a whole fetch wi
     finally: FD.search = old_search
     t("fetch: the claimed size is not trusted (cut at the room left, nothing filed)", not fr["got"] and R.used("ftest")["storage_mb"] < 0.2, (fr, R.used("ftest")))
     t("fetch: a source the allowance forbids is never downloaded", all("yt" not in x for x in fr["problems"]), fr["problems"])
+    R.set_allowance("ftest", storage_mb=WAV_MB, source="free_licence", credits_per_video=100)      # room for this PC's real sound, whatever its length
     FD.search = lambda q, kind, option, *more: ([{"site": "x", "url": BASE + "/good.wav", "page": None, "title": "a real sound", "author": "", "licence": "cc0", "licence_words": "cc0", "class": "free_licence", "length": 1, "mb": 0.05, "tags": ["hit"]}], [])
     try: fr = FD.fetch("a hit", "sound", 1, skill="ftest", model=None)
     finally: FD.search = old_search

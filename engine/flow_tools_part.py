@@ -35,11 +35,16 @@ def text_with(job, mark): return next((t for x in job.used for t in [job.read(x)
 def out(job, text, files=(), data=None, said="", **by):
     """the first thing the step gives gets text, files and data; others by the kind that is named"""
     Q = job.run.Q; return {**{g: by.get(Q[g]["kind"]) or content(text, files, data) for g in job.gives}, "said": said}
+def written(t):
+    """word times that a tool only wrote as text: "Line 3, 6.10-8.42: The@6.10 hair@6.31" (the 2D explainer's voice tool)"""
+    W = [{"w": w, "s": float(s), "line": int(l[1])} for l in re.finditer(r"^Line (\d+)[^:\n]*:(.*)$", t, re.M) for w, s in re.findall(r"(\S+?)@(\d+\.\d+)", l[2])]
+    return {"lines": [{"words": [{**w, "e": min(v["s"], w["s"] + .12 + .07 * len(w["w"])) if v else w["s"] + .4} for w, v in zip(W, W[1:] + [None]) if w["line"] == n]} for n in range(1, W[-1]["line"] + 1)]} if W else None
 @tool("part_free", "The finished main film, measured at every breath of the voice: where the picture waits, where it is calm, where the voice is silent")
 def part_free(job, maker):
     import part as P
     f = film(job); w = data(job, "words"); t = data(job, "times")
     if not w and t: w = safe.read_json(t)
+    if not w: w = written(text_with(job, r"\S@\d+\.\d"))
     if not w: raise Broke("the seconds of the words are not there", True)
     job.tell("Measures the main film"); T = P.heard(f, P.times_of(w if isinstance(w, dict) else {"words": w})); R = P.free(f, T)
     return out(job, f"The main film lasts {P.frames_of(f) / 30:.1f} s.\n" + P.free_text(R), [], {"T": T, "film": f.replace("\\", "/"), "end": P.frames_of(f)}, f"{len(R)} breaths; the picture waits in {sum(r['still'] >= 1.2 for r in R)} of them")
@@ -75,23 +80,23 @@ CHECKS["part_words"] = part_words
 def part_look(job, maker):
     import part as P
     D, bad, tell, F, d = laid(job, text_with(job, '"screens"'))
-    if bad: raise Broke("; ".join(bad[:4]))
-    job.tell("Draws the places"); S = P.look(data(job, "film"), D, data(job, "L"), data(job, "T"), F, os.path.join(folder(job), "looks"), tell); return out(job, f"{len(S)} places, one sheet each.\n" + "\n".join("- " + t for t in tell), S, None, f"{len(S)} sheets")
+    if not F: raise Broke("not one place can be drawn: " + "; ".join(bad[:4]))
+    job.tell("Draws the places"); S = P.look(data(job, "film"), D, data(job, "L"), data(job, "T"), F, os.path.join(folder(job), "looks"), ["{0}, STILL WRONG, {1}".format(*re.match(r"(\w+)[,:]? *(.*)", b).groups()) if re.match(r"w\d", b) else b for b in bad] + tell); return out(job, f"{len(S)} places, one sheet each.\n" + "\n".join("- " + t for t in bad + tell), S, None, f"{len(S)} sheets" + (f", {len(bad)} things still wrong" if bad else ""))
 @tool("part_join", "The main film with the words in their places, the log of places, and what strikes in them")
 def part_join(job, maker):
     import part as P
     D, bad, tell, F, d = laid(job, text_with(job, '"screens"')); L, base = data(job, "L"), data(job, "film")
-    if bad: raise Broke("; ".join(bad[:4]))
+    out_ = [p["id"] for p in L if p["id"] not in F or any(re.match(rf"{p['id']}\b", b) for b in bad)]; F = {k: v for k, v in F.items() if k not in out_}      # a place that is still wrong is not taken: the main picture stays there, and it is said
     to = os.path.join(d, "film with words.mp4"); log, hits = P.handed(D, L, F); a, b = P.log_text(log, hits)
     if not os.path.isfile(to):
         with safe.heavy("words are laid into a film"): job.tell("Lays the words into the film"); P.join(base, D, L, F, to)
-    m = P.same_outside(base, to, L)
+    m = P.same_outside(base, to, [p for p in L if p["id"] in F])
     if m["outside, the worst picture"] > 4: raise Broke(f"the main picture was changed outside the places: {m}")
-    sheet = os.path.join(d, "old above new.png"); P.pairs(base, to, sheet, L=L); s = a + f"\nMeasured: the main picture outside these places is as it was ({m['outside']} of 255, only from saving it again; inside {m['inside']})."
+    sheet = os.path.join(d, "old above new.png"); P.pairs(base, to, sheet, L=[p for p in L if p["id"] in F]); s = a + f"\nMeasured: the main picture outside these places is as it was ({m['outside']} of 255, only from saving it again; inside {m['inside']})." + (f"\nNOT TAKEN, the main picture stays: {', '.join(out_)}, because: {'; '.join(b for b in bad)[:600]}" if out_ else "")
     q = {}
     for g in job.gives:
         k, n = job.run.Q[g]["kind"], (job.run.Q[g]["name"] + " " + job.run.Q[g]["about"]).lower(); q[g] = content("The film with the words", [to]) if k == "video" else content(b, [], {"hits": hits, "T": data(job, "T"), "end": P.frames_of(to)}) if "hits" in n else content("Old above new, a picture every two seconds.\n" + s, [sheet]) if "old above new" in n else content(s, [], {"log": log})
-    return {**q, "said": f"{len(log)} places joined, {len(hits)} hits told on"}
+    return {**q, "said": f"{len(log)} places joined, {len(hits)} hits told on" + (f"; left out because still wrong: {', '.join(out_)}" if out_ else "")}
 
 # ---------- the sound ----------
 def request_of(t):

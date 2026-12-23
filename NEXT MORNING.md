@@ -60,14 +60,23 @@ The ten to fix first, each to one helper with a check that proves it:
    end four kinds' programs.
 2. An agent stopped midway restarts without knowing its half-done edits are in the video.
 3. A stopped agent's credits count as 0; a crash loses finished crew pieces.
-4. "$3 billion" in a script becomes "3,000 credits billion" (the money rewriting) on the phone, in Notifications
-   and in agents' tool answers.
-5. A new PC cannot make a video: no start page asks for the work folder.
-6. After one lost connection the builder silently stops saving until reload.
+4. DONE (24 December): the rewriting is gone; dollars in a script, a question, an agent's words or a tool's answer stay
+   as written, and the app says its own costs in credits where it makes them. Check: `python tools/test_money.py`.
+5. DONE (24 December): the first run, a new video and opening a video ask for the work folder in one step, with a
+   proposed one (`preview/folder.ts`); the phone and the assistant make a video without it. Check:
+   `node tools/test_place_first_video.mjs`.
+6. DONE (24 December): the builder sends again until it is answered, never twice, and shows "Not saved", then
+   "Saved" (`preview/saving.ts`, `Flows.once`). Check: `node tools/test_place_saving.mjs`. Left: when the app itself
+   was closed and started again, the old window keeps "Not saved" until a new window of the app is opened in the
+   same browser on the same address; closing the old window before that loses those changes (finding 26, not touched).
 7. The phone's "Choose the file" can fill the wrong thing; a fully arrived file can stay unused.
 8. Four rules for a video's state, five counts of what waits; the phone hides Stop while agents still spend.
 9. A slow start can open a second server on the same videos.
-10. `check_all.py` hides skips and omits `test_sound.py`; 21 of 24 code tools have no real check.
+10. DONE for `check_all.py` (24 December): it shows passed, failed and skipped with the reasons, fails when a check is
+   missing, did not start or gave no count, takes in every `tools/test_*` by itself, and ends with ALL GREEN or NOT
+   GREEN. Check: `python tools/test_check_all.py`. The whole run was NOT done yet (E1). LEFT: 18 of the 21 code tools
+   still have no real case; three have one (`python tools/test_tools.py`: talk_cut, map_voice, map_film). The list,
+   with the one case each needs: `research/code read/TOOLS WITHOUT A CHECK.md`.
 ASK THE OWNER: should giving the last material start the video everywhere, or nowhere? Today only the PC's video
 page does. Also: full paths again wrote into the twin accent folder; look there for stray files of helpers.
 

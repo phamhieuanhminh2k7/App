@@ -559,3 +559,4 @@ import flow_tools_words                                                       # 
 import flow_tools_data                                                        # the tools of a data story: charts drawn by code, a narrator (research/kinds by skill/data story/app run)
 import flow_tools_explainer                                                   # the tools of a 2D explainer animation: pictures drawn by code, a narrator (research/kinds by skill/animation 2d/app run)
 import flow_tools_part                                                        # two parts for any finished film: the words that take a few places, and the sound (request, then the owner's own files) (research/kinds by skill/words as a part/app run)
+import flow_tools_tutorial                                                    # the tools of a screen tutorial: a real page filmed by code (research/kinds by skill/screen tutorial/app run)

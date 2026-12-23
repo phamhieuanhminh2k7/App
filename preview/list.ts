@@ -2,6 +2,7 @@
 // skill's page and the drop-down of a video's page. The home page has two views: pictures (a project is a large tile, its videos are smaller ones
 // inside it, at the address #home/<project>) and rows (they open in place). Its tools: the view, import, export, the trash (at #home//trash).
 import { make, menu, choice, question } from "./menu.js";
+import * as folder from "./folder.js";
 import { stateOf, waiting, type Run, type Skill } from "./graph.js";
 
 type Post = (what: string, body: object) => Promise<any | null>;
@@ -39,6 +40,7 @@ function keep() { sessionStorage.setItem("open", JSON.stringify([...open])); }
 
 /** a new video of a skill: its title, then it opens */
 export async function newVideo(skill: string, branch = "main") {
+  if (!await folder.ready(post)) return;
   const n = Math.max(0, ...videosOf(skill).map(v => Number(/^Video (\d+)$/.exec(v.title)?.[1] ?? 0))) + 1, title = await question("New video", "", "Make", "Title", `Video ${n}`); if (!title) return;
   const a = await post("flow/video/new", { skill, branch, title }); if (a?.video) { await load(); go("video", a.video); }
 }

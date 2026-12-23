@@ -13,7 +13,7 @@ def raw_items(p): return {x["id"]: json.dumps({k: v for k, v in x.items() if k !
 
 class Flows:
     program = staticmethod(program)
-    def __init__(self, app): self.app, self.runs, self.shows, self.guard, self.chats, self.tests = app, {}, {}, threading.RLock(), {}, {}; self.learners, self.trials = {}, set()
+    def __init__(self, app): self.app, self.runs, self.shows, self.guard, self.chats, self.tests = app, {}, {}, threading.RLock(), {}, {}; self.learners, self.trials = {}, set(); self.saved, self.saving = {}, threading.Lock()
     address = property(lambda s: s.app.address); key = property(lambda s: s.app.key)
     # ---------- what a run needs of the app ----------
     def worker(self, who, a, heard): return crew.Worker(who, a, (self.app.address, self.app.key), program(), heard)
@@ -132,6 +132,17 @@ class Flows:
                 if not r or g != f:
                     d = safe.read_json(g)
                     if isinstance(d, dict): safe.write_json(g, {**d, **new})
+    def once(self, i, do):
+        """a page that got no answer sends the same change again, with the same id (preview/saving.ts): it is done one time, and the answer is the one it had"""
+        if not isinstance(i, str) or not 8 <= len(i) <= 64: return do()
+        with self.saving:
+            if i not in self.saved:
+                try: self.saved[i] = (do(), None)
+                except FS.SkillError as e: self.saved[i] = (None, str(e))
+                while len(self.saved) > 500: self.saved.pop(next(iter(self.saved)))
+            n, why = self.saved[i]
+        if why is not None: raise FS.SkillError(why)
+        return n
     def ops(self, name, branch, ops, did=None):
         """the one door for changes of a skill, from the page and from the chat beside it. A new agent without a model gets the one of the settings"""
         S = getattr(self.app, "settings", None); usual = S.d["agent_model"] if S else "opus"
@@ -328,7 +339,7 @@ class Flows:
         name, branch, text = str(a.get("name") or ""), a.get("branch") or None, a.get("text")
         try:
             if what == "skill":
-                try: n = self.ops(name, branch, a.get("ops")); return {"ok": True, "skill": FS.view(n, branch)}
+                try: n = self.once(a.get("id"), lambda: self.ops(name, branch, a.get("ops"))); return {"ok": True, "skill": FS.view(n, branch)}
                 except FS.SkillError as e: return {"ok": False, "why": str(e)}
             if what == "skill/new": n = FS.new(name); diary.note("flow skill", event="made", skill=n); self.app.tell({"type": "flow_skill", "name": n}); return {"ok": True, "name": n}
             if what == "branch":

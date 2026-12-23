@@ -5,23 +5,29 @@ import { write } from "./chat.js";
 import { Graph, CARD, PILL, TALL, KINDS, MODELS, kindName, modelName, resOf, agentOf, makerOf, givesOf, readsOf, sample, legend } from "./graph.js";
 import type { Skill, Agent, Res, Step, Wire, Rule, Kind, Off, Numbers } from "./graph.js";
 import * as list from "./list.js";
+import * as saving from "./saving.js";
 import { credits } from "./credits.js";
 
 type Post = (what: string, body: object) => Promise<any | null>;
+/** changes that are on their way, in their order. redraw: the editor is drawn again from the answer; then: what happens once it is there; to: the new name, when it is a rename */
+type Change = { name: string; branch: string; ops: any[]; redraw: boolean; then?: () => void; to?: string };
 type Said = { who: string; text: string };
 type Paper = { id: string; name: string; text: string };
 type Proposal = { id: string; at: string; branch: string; about: string; kind: string; text: string; videos: { name: string; title: string }[]; change: { what: string; was: string; now: string }[]; can: { yes: boolean; try: boolean }; state: "new" | "yes" | "no" | "back"; trial: null | { state: "working" | "done" | "failed"; video: string; agent: string; credits: { before: number; after: number }; error: string; before: Paper[]; after: Paper[] } };
 type Project = { name: string; proposals: Proposal[]; history: { at: string | number; did: string }[]; learner: { state: "rests" | "works"; credits: number } };
 const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-let post: Post, S: Skill | null = null, G: Graph, name = "", link: { kind: string; from: string } | null = null, legendBox: HTMLElement | null = null, chain: Promise<unknown> = Promise.resolve(), waits = 0, renaming = false, talkAt = "", round = 0, tools: { id: string; about: string }[] = [], learner = false, P: Project | null = null;
+let post: Post, S: Skill | null = null, G: Graph, name = "", link: { kind: string; from: string } | null = null, legendBox: HTMLElement | null = null, chain: Promise<unknown> = Promise.resolve(), queue: Change[] = [], refused = false, talkAt = "", round = 0, tools: { id: string; about: string }[] = [], learner = false, P: Project | null = null;
 export const shown = () => name;
 
 // ---------- opening, and what the server says ----------
 const branchKept = () => { try { return JSON.parse(sessionStorage.getItem("branches") || "{}"); } catch { return {}; } };
 export async function open(n: string, branch?: string) {
   const other = n !== name || (branch && branch !== S?.branch); name = n; const b = branch ?? branchKept()[n] ?? "main", mine = ++round; if (other) { S = null; G.sel = ""; G.wire = null; learner = list.wish.learner === n; P = null; stopLink(); G.set(null); edit(); } else if (list.wish.learner === n) learner = true; list.wish.learner = "";
-  let r = await fetch(`/flow/skill?name=${encodeURIComponent(n)}&branch=${encodeURIComponent(b)}`); if (!r.ok && b !== "main") r = await fetch(`/flow/skill?name=${encodeURIComponent(n)}&branch=main`); if (mine !== round) return;
-  if (!r.ok) { say((await r.text()) || "This project cannot be read"); return; } take((await r.json()).skill, true); sessionStorage.setItem("branches", JSON.stringify({ ...branchKept(), [n]: S!.branch })); if (other) G.home(); talkAt = ""; void talk(); void project();
+  let s: Skill; try {
+    let r = await fetch(`/flow/skill?name=${encodeURIComponent(n)}&branch=${encodeURIComponent(b)}`); if (!r.ok && b !== "main") r = await fetch(`/flow/skill?name=${encodeURIComponent(n)}&branch=main`); if (mine !== round) return;
+    if (!r.ok) { say((await r.text()) || "This project cannot be read"); return; } s = (await r.json()).skill; if (mine !== round) return;
+  } catch { if (mine === round) say("The app does not answer"); return; }
+  take(s, true); if (saving.lost()) queue.forEach(shownHere); sessionStorage.setItem("branches", JSON.stringify({ ...branchKept(), [n]: S!.branch })); if (other) G.home(); talkAt = ""; void talk(); void project();
 }
 /** what the learner of this project proposes, and what was done with it */
 async function project() { const n = name; let p: Project | null = null; try { const r = await fetch(`/flow/project?name=${encodeURIComponent(n)}`); if (r.ok) p = (await r.json()).project; } catch { /* the button stays without a count */ } if (n !== name) return; const same = JSON.stringify(p) === JSON.stringify(P); P = p; badge(); if (learner && !same) edit(); }
@@ -31,16 +37,36 @@ function take(s: Skill, redraw: boolean) {
   S = s; G.set(s); const h = el<HTMLInputElement>("sname"); if (document.activeElement !== h) h.value = s.name; el("branch").querySelector("span")!.textContent = s.branch; el("up").hidden = s.branch === "main"; el("trustb").onclick = async () => { if (await list.trust(name)) { say(""); await open(name); } }; buttons(); if (redraw) edit(); el("trustb").hidden = !s.outside; if (s.outside) say("Not trusted yet: it does not run"); else if (s.trusted === false) say("Changed outside the app: it does not run");
 }
 /** sends changes, one after the other. redraw: the editor is drawn again from the answer (not while something is being typed) */
-function ops(L: object[], redraw = true, then?: () => void) {
-  if (!S) return; const at = { name: S.name, branch: S.branch }; waits++;
+function ops(L: object[], redraw = true, then?: () => void) { if (S) save({ name: S.name, branch: S.branch, ops: structuredClone(L), redraw, then }); }
+const here = (c: Change) => !!S && S.name === c.name && S.branch === c.branch, typing = () => { const t = document.activeElement as HTMLElement | null; return !!t && el("edit").contains(t) && (/INPUT|TEXTAREA/.test(t.tagName) || t.isContentEditable); };
+function save(c: Change) {
+  queue.push(c); if (saving.lost()) shownHere(c);
   chain = chain.then(async () => {
-    const a = await post("flow/skill", { ...at, ops: L }); waits--; if (!S || S.name !== at.name || S.branch !== at.branch) return;
-    if (!a?.ok) { await open(name, at.branch); say(a?.why ?? "Not changed"); return; } if (!waits) { take(a.skill, redraw); then?.(); }
-  });
+    const a = await saving.deliver({ name: c.name, branch: c.branch, ops: c.ops }), late = saving.lost(), mine = here(c); queue.shift();      // the first in the line is this one
+    if (!a.ok) refused = true; else if (c.to) { const was = c.name; for (const x of queue) if (x.name === was) x.name = a.skill.name; if (mine) S!.name = a.skill.name; renamed(was, a.skill.name, mine); }
+    if (!queue.length) { saving.done(!refused); refused = false; }
+    if (!mine) return; if (!a.ok) { if (c.to) el<HTMLInputElement>("sname").value = c.name; await open(name, c.branch); say(a.why ?? "Not changed"); return; }
+    if (!queue.length) take(a.skill, c.redraw && !(late && typing())); if (!queue.length || late) after(c);
+  }).catch(e => { console.error(e); });
+}
+function after(c: Change) { const f = c.then; c.then = undefined; f?.(); }
+/** while the app does not answer, a change is seen at once and the next one builds on it */
+function shownHere(c: Change) { if (!here(c)) return; for (const o of c.ops) inPlace(S!, structuredClone(o)); G.set(S); if (c.redraw && !typing()) edit(); buttons(); after(c); }
+function inPlace(s: Skill, o: any) {
+  const none = { off_after: null, off: null, quiet: 0 }, a = agentOf(s, o.id), r = resOf(s, o.id);
+  if (o.op === "agent.add") { if (!agentOf(s, o.agent.id)) s.agents.push({ model: "opus", ...none, ...o.agent }); } else if (o.op === "resource.add") { if (!resOf(s, o.resource.id)) s.resources.push({ asked_by: null, ...none, ...o.resource }); }
+  else if (o.op === "agent.delete") { s.agents = s.agents.filter(x => x !== a); s.back = s.back.filter(b => b.from !== o.id && b.to !== o.id); }
+  else if (o.op === "resource.delete") { const cut = (L: string[]) => L.filter(x => x !== o.id); s.resources = s.resources.filter(x => x !== r); for (const x of s.resources) if (x.asked_by === o.id) x.asked_by = null; for (const x of s.agents) { x.reads = cut(x.reads); x.always = cut(x.always); x.waits = cut(x.waits ?? []); for (const k of x.steps) { k.reads = cut(k.reads); k.gives = cut(k.gives); if (k.after === o.id) k.after = null; } } }
+  else if (o.op === "agent.set" && a) { const { back, ...set } = o.set; Object.assign(a, set); if (back) s.back = [...s.back.filter(b => b.from !== a.id), ...back.map((to: string) => ({ from: a.id, to }))]; } else if (o.op === "resource.set" && r) Object.assign(r, o.set);
+  else if (o.op === "move") Object.assign(a ?? r ?? {}, { x: o.x, y: o.y }); else if (o.op === "rule.set" && a?.rules[o.index]) Object.assign(a.rules[o.index], o.set); else if (o.op === "rule.delete" && a) a.rules.splice(o.index, 1); else if (o.op === "numbers") Object.assign(s.numbers, o.set);
+}
+/** the project has its new name */
+function renamed(was: string, to: string, mine: boolean) {
+  if (name === was) name = to; if (mine) { talkAt = ""; void talk(); if (!el("skillpage").hidden) { history.replaceState(null, "", `#skill/${encodeURIComponent(to)}`); dispatchEvent(new HashChangeEvent("hashchange")); } } void list.load();
 }
 let soon = 0;
 /** the skill was changed somewhere else too (a chat, another window) */
-export function news(n: string) { if (n !== name) return; void project(); clearTimeout(soon); soon = window.setTimeout(async () => { if (waits || !S) return; const r = await fetch(`/flow/skill?name=${encodeURIComponent(name)}&branch=${encodeURIComponent(S.branch)}`); if (!r.ok || waits || !S) return; const s = (await r.json()).skill; if (JSON.stringify(s) !== JSON.stringify(S)) take(s, !el("edit").contains(document.activeElement)); }, 250); }
+export function news(n: string) { if (n !== name) return; void project(); clearTimeout(soon); soon = window.setTimeout(async () => { if (queue.length || !S) return; const r = await fetch(`/flow/skill?name=${encodeURIComponent(name)}&branch=${encodeURIComponent(S.branch)}`).catch(() => null); if (!r?.ok || queue.length || !S) return; const s = (await r.json()).skill; if (JSON.stringify(s) !== JSON.stringify(S)) take(s, !el("edit").contains(document.activeElement)); }, 250); }
 const say = (t: string) => { const s = el("sstatus"); s.textContent = t; };
 
 // ---------- changing the workflow ----------
@@ -225,11 +251,13 @@ function branches(from: HTMLElement) {
   menu(from, 220, box => { box.append(...all.map(b => choice({ label: b, on: b === s.branch, run: () => void open(name, b) })), make("hr"), choice({ label: "New branch...", run: async () => { const n = await question("New branch", "", "Make", "Name"); if (n) void doit("new", n); } })); if (s.branch !== "main") box.append(choice({ label: "Delete branch...", run: async () => { if (await question(`Delete "${s.branch}"?`, "", "Delete")) void doit("delete", s.branch); } })); });
 }
 export function start(p: Post) {
-  post = p; void fetch("/flow/tools").then(r => r.ok ? r.json() : null).then(a => { tools = a?.tools ?? []; }).catch(() => {}); G = new Graph(el("sview"), el("smini"), true); G.onPick = press; G.onMoved = (id, x, y) => ops([{ op: "move", id, x, y }], false);
+  post = p; saving.start(el("ssaved"), lost => { if (lost) queue.forEach(shownHere); else if (!S && name && !el("skillpage").hidden) void open(name); });
+  addEventListener("beforeunload", e => { if (saving.lost() && queue.length) e.preventDefault(); });
+  void fetch("/flow/tools").then(r => r.ok ? r.json() : null).then(a => { tools = a?.tools ?? []; }).catch(() => {}); G = new Graph(el("sview"), el("smini"), true); G.onPick = press; G.onMoved = (id, x, y) => ops([{ op: "move", id, x, y }], false);
   { const b = make("button", "learner"); b.id = "learner"; b.append(make("i"), make("span", "", "Learner"), make("small")); b.onclick = learn; el("smini").append(b); }
   el("newskill").onclick = () => void list.newSkill(); el("newvideo").onclick = () => S && void list.newVideo(S.name, S.branch); el("branch").onclick = () => branches(el("branch"));
   el("up").onclick = async () => { if (!S) return; const a = await post("flow/branch", { name: S.name, do: "up", branch: S.branch }); if (a) { await list.load(); void open(name, "main"); } };
-  const n = el<HTMLInputElement>("sname"); n.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); n.blur(); } }; n.onchange = async () => { const to = n.value.trim(); if (renaming) return; if (!S || !to || to === S.name) { if (S) n.value = S.name; return; } renaming = true; await chain; renaming = false; if (!S) return; const was = S.name, a = await post("flow/skill", { name: was, branch: S.branch, ops: [{ op: "rename", to }] }); if (!a?.ok) { n.value = was; say(a?.why ?? "Not renamed"); return; } name = to; take(a.skill, true); talkAt = ""; void talk(); history.replaceState(null, "", `#skill/${encodeURIComponent(to)}`); dispatchEvent(new HashChangeEvent("hashchange")); void list.load(); };
+  const n = el<HTMLInputElement>("sname"); n.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); n.blur(); } }; n.onchange = () => { if (!S) return; const to = n.value.trim(), now = queue.filter(c => c.to && here(c)).pop()?.to ?? S.name; if (!to || to === now) { n.value = now; return; } save({ name: S.name, branch: S.branch, ops: [{ op: "rename", to }], redraw: true, to }); };
   el("addA").onclick = () => { if (!S) return; const id = newId("a"), p = G.free(CARD, 80); ops([{ op: "agent.add", agent: { id, name: fresh("New agent", S.agents), kind: "one", reads: [], waits: [], fixed: [], always: [], steps: [{ works: ["new work"], gives: [], after: null, reads: [] }], crew: null, tool: null, breaks: "retry_once", finds: null, instructions: "", examples: [], checks: [], rules: [], questions: [], ...p } }], true, () => { choose(id); focusName(); }); };
   el("addR").onclick = () => { if (!S) return; const id = newId("r"), p = G.free(PILL, TALL); ops([{ op: "resource.add", resource: { id, name: fresh("New resource", S.resources), type: "variable", kind: "text", gate: false, about: "", ...p } }], true, () => { choose(id); focusName(); }); };
   el("gateb").onclick = () => { const r = chosenRes(); if (r) ops([{ op: "resource.set", id: r.id, set: { gate: !r.gate } }]); }; el("del").onclick = remove;

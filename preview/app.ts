@@ -12,6 +12,7 @@ import * as settings from "./settings.js";
 import * as history from "./history.js";
 import * as bar from "./bar.js";
 import * as search from "./place_search.js";
+import * as folder from "./folder.js";
 import type { Place } from "./place.js";
 import * as placeLead from "./place_lead.js";
 import * as placeNotifications from "./place_notifications.js";
@@ -27,8 +28,10 @@ const el = <T extends HTMLElement>(id: string) => document.getElementById(id) as
 let project: string | null = null, version = 0, busy: Promise<void> = Promise.resolve(), last: State | null = null;
 
 async function post(what: string, body: object): Promise<any> {
-  const r = await fetch(`/${what}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-  if (!r.ok) { note(await r.text()); return null; } return r.json();
+  try {
+    const r = await fetch(`/${what}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!r.ok) { note(await r.text()); return null; } return await r.json();
+  } catch { note("The app does not answer."); return null; }
 }
 let fading = 0;
 /** a short message over the picture, or over the page. With buttons it stays a little longer */
@@ -85,7 +88,7 @@ async function route() {
   titled();
 }
 /** the server opens the video: another video means another conversation, so nothing that still works is stopped without a word */
-async function openVideo(name: string) { if (await leave() && await post("open", { name })) return true; if (project) list.go("video", project); else location.hash = ""; return false; }
+async function openVideo(name: string) { if (await leave() && await folder.ready(post, false) && await post("open", { name })) return true; if (project) list.go("video", project); else location.hash = ""; return false; }
 /** where the owner is, above the page */
 function titled() {
   const c = el("crumbs"), { k, name } = at(), v = list.videoOf(name), s = k === "video" ? list.skills().find(x => x.videos.some(y => y.name === name))?.name ?? "" : k === "skill" ? name : "", link = (t: string, f: () => void) => { const b = make("button", "crumb", t); b.onclick = f; return b; }, P: HTMLElement[] = k === "skill" || k === "video" ? [link("Projects", () => { location.hash = "home"; })] : k === "history" ? [link("Settings", () => { location.hash = "settings"; }), make("b", "", "History")] : [make("b", "", k === "settings" ? "Settings" : PLACES[k]?.title() ?? "Projects")];
