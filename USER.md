@@ -242,3 +242,9 @@ such an agent is a hole in the design.
   So: every design question starts from a stranger who installs it, signs in and pays (accounts and billing come
   later, but the screens are drawn as if they exist; today it runs on his Claude subscription). Never ask him whether
   it is for him alone. And a rule he already disowned is never brought back to him as his.
+- **2026-12-23. Do not bring back to him what he already settled.** A helper flagged that a product may not sell
+  access through a Claude subscription, and I passed it on as news. He: "I told you that later on my app will use API
+  keys and there will be my own subscription and it will not be Claude subscription. There will be a lot of other
+  agents as well. I only use subscription for now to test it out." So: the product will have its OWN subscription and
+  run on API keys, with models of other makers too; the Claude subscription is only today's test rig. Before passing
+  on a helper's warning, check whether he has already answered it; if he has, drop it.
