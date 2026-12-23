@@ -1,0 +1,1076 @@
+{
+ "length": 45.1,
+ "fps": 30,
+ "frames": 1353,
+ "estimated": true,
+ "beats": [
+  {
+   "beat": "claim",
+   "start": 0.0,
+   "end": 2.68,
+   "first frame": 1,
+   "last frame": 80,
+   "words": "Realistic crafting recipes would break Minecraft."
+  },
+  {
+   "beat": "button 1",
+   "start": 2.68,
+   "end": 7.08,
+   "first frame": 81,
+   "last frame": 212,
+   "words": "One button takes a whole block of oak planks to craft, which is way too much."
+  },
+  {
+   "beat": "button 2",
+   "start": 7.08,
+   "end": 12.57,
+   "first frame": 213,
+   "last frame": 377,
+   "words": "If you actually cut the planks into buttons, you would get over 80 of them, or a button this big."
+  },
+  {
+   "beat": "cake 1",
+   "start": 12.57,
+   "end": 14.2,
+   "first frame": 378,
+   "last frame": 426,
+   "words": "A cake is only this large."
+  },
+  {
+   "beat": "cake 2",
+   "start": 14.2,
+   "end": 19.83,
+   "first frame": 427,
+   "last frame": 595,
+   "words": "But in reality, you need 3,000 L of milk, over 50 kilos of wheat, two sugar, and one egg to craft it,"
+  },
+  {
+   "beat": "cake 3",
+   "start": 19.83,
+   "end": 22.01,
+   "first frame": 596,
+   "last frame": 660,
+   "words": "which would make it around this size."
+  },
+  {
+   "beat": "boat 1",
+   "start": 22.01,
+   "end": 24.55,
+   "first frame": 661,
+   "last frame": 736,
+   "words": "A boat takes five entire wood blocks to craft,"
+  },
+  {
+   "beat": "boat 2",
+   "start": 24.55,
+   "end": 28.31,
+   "first frame": 737,
+   "last frame": 849,
+   "words": "which would make it just a tiny bit bigger than its original size."
+  },
+  {
+   "beat": "boat 3",
+   "start": 28.31,
+   "end": 31.31,
+   "first frame": 850,
+   "last frame": 939,
+   "words": "I think you can fit slightly more people in it now."
+  },
+  {
+   "beat": "tools 1",
+   "start": 31.31,
+   "end": 32.99,
+   "first frame": 940,
+   "last frame": 990,
+   "words": "Anyways, now for some tools."
+  },
+  {
+   "beat": "tools 2",
+   "start": 32.99,
+   "end": 36.12,
+   "first frame": 991,
+   "last frame": 1084,
+   "words": "You need six wood blocks and an iron ingot for a shield,"
+  },
+  {
+   "beat": "tools 3",
+   "start": 36.12,
+   "end": 39.25,
+   "first frame": 1085,
+   "last frame": 1178,
+   "words": "and three stone blocks and two sticks for a stone axe."
+  },
+  {
+   "beat": "tools 4",
+   "start": 39.25,
+   "end": 41.65,
+   "first frame": 1179,
+   "last frame": 1250,
+   "words": "I think you can see where this is going."
+  },
+  {
+   "beat": "end",
+   "start": 41.65,
+   "end": 45.1,
+   "first frame": 1251,
+   "last frame": 1353,
+   "words": "Combine these two and you get the largest set of tools ever."
+  }
+ ],
+ "words": [
+  {
+   "beat": "claim",
+   "word": "Realistic",
+   "start": 0.0,
+   "end": 0.5
+  },
+  {
+   "beat": "claim",
+   "word": "crafting",
+   "start": 0.5,
+   "end": 0.95
+  },
+  {
+   "beat": "claim",
+   "word": "recipes",
+   "start": 0.95,
+   "end": 1.36
+  },
+  {
+   "beat": "claim",
+   "word": "would",
+   "start": 1.36,
+   "end": 1.68
+  },
+  {
+   "beat": "claim",
+   "word": "break",
+   "start": 1.68,
+   "end": 2.0
+  },
+  {
+   "beat": "claim",
+   "word": "Minecraft.",
+   "start": 2.0,
+   "end": 2.68
+  },
+  {
+   "beat": "button 1",
+   "word": "One",
+   "start": 2.68,
+   "end": 2.9
+  },
+  {
+   "beat": "button 1",
+   "word": "button",
+   "start": 2.9,
+   "end": 3.27
+  },
+  {
+   "beat": "button 1",
+   "word": "takes",
+   "start": 3.27,
+   "end": 3.58
+  },
+  {
+   "beat": "button 1",
+   "word": "a",
+   "start": 3.58,
+   "end": 3.72
+  },
+  {
+   "beat": "button 1",
+   "word": "whole",
+   "start": 3.72,
+   "end": 4.04
+  },
+  {
+   "beat": "button 1",
+   "word": "block",
+   "start": 4.04,
+   "end": 4.36
+  },
+  {
+   "beat": "button 1",
+   "word": "of",
+   "start": 4.36,
+   "end": 4.54
+  },
+  {
+   "beat": "button 1",
+   "word": "oak",
+   "start": 4.54,
+   "end": 4.76
+  },
+  {
+   "beat": "button 1",
+   "word": "planks",
+   "start": 4.76,
+   "end": 5.13
+  },
+  {
+   "beat": "button 1",
+   "word": "to",
+   "start": 5.13,
+   "end": 5.31
+  },
+  {
+   "beat": "button 1",
+   "word": "craft,",
+   "start": 5.31,
+   "end": 5.67
+  },
+  {
+   "beat": "button 1",
+   "word": "which",
+   "start": 5.67,
+   "end": 5.99
+  },
+  {
+   "beat": "button 1",
+   "word": "is",
+   "start": 5.99,
+   "end": 6.17
+  },
+  {
+   "beat": "button 1",
+   "word": "way",
+   "start": 6.17,
+   "end": 6.4
+  },
+  {
+   "beat": "button 1",
+   "word": "too",
+   "start": 6.4,
+   "end": 6.62
+  },
+  {
+   "beat": "button 1",
+   "word": "much.",
+   "start": 6.62,
+   "end": 7.08
+  },
+  {
+   "beat": "button 2",
+   "word": "If",
+   "start": 7.08,
+   "end": 7.26
+  },
+  {
+   "beat": "button 2",
+   "word": "you",
+   "start": 7.26,
+   "end": 7.49
+  },
+  {
+   "beat": "button 2",
+   "word": "actually",
+   "start": 7.49,
+   "end": 7.94
+  },
+  {
+   "beat": "button 2",
+   "word": "cut",
+   "start": 7.94,
+   "end": 8.17
+  },
+  {
+   "beat": "button 2",
+   "word": "the",
+   "start": 8.17,
+   "end": 8.39
+  },
+  {
+   "beat": "button 2",
+   "word": "planks",
+   "start": 8.39,
+   "end": 8.76
+  },
+  {
+   "beat": "button 2",
+   "word": "into",
+   "start": 8.76,
+   "end": 9.03
+  },
+  {
+   "beat": "button 2",
+   "word": "buttons,",
+   "start": 9.03,
+   "end": 9.48
+  },
+  {
+   "beat": "button 2",
+   "word": "you",
+   "start": 9.48,
+   "end": 9.71
+  },
+  {
+   "beat": "button 2",
+   "word": "would",
+   "start": 9.71,
+   "end": 10.03
+  },
+  {
+   "beat": "button 2",
+   "word": "get",
+   "start": 10.03,
+   "end": 10.25
+  },
+  {
+   "beat": "button 2",
+   "word": "over",
+   "start": 10.25,
+   "end": 10.53
+  },
+  {
+   "beat": "button 2",
+   "word": "80",
+   "start": 10.53,
+   "end": 10.71
+  },
+  {
+   "beat": "button 2",
+   "word": "of",
+   "start": 10.71,
+   "end": 10.89
+  },
+  {
+   "beat": "button 2",
+   "word": "them,",
+   "start": 10.89,
+   "end": 11.21
+  },
+  {
+   "beat": "button 2",
+   "word": "or",
+   "start": 11.21,
+   "end": 11.39
+  },
+  {
+   "beat": "button 2",
+   "word": "a",
+   "start": 11.39,
+   "end": 11.52
+  },
+  {
+   "beat": "button 2",
+   "word": "button",
+   "start": 11.52,
+   "end": 11.89
+  },
+  {
+   "beat": "button 2",
+   "word": "this",
+   "start": 11.89,
+   "end": 12.16
+  },
+  {
+   "beat": "button 2",
+   "word": "big.",
+   "start": 12.16,
+   "end": 12.57
+  },
+  {
+   "beat": "cake 1",
+   "word": "A",
+   "start": 12.57,
+   "end": 12.7
+  },
+  {
+   "beat": "cake 1",
+   "word": "cake",
+   "start": 12.7,
+   "end": 12.98
+  },
+  {
+   "beat": "cake 1",
+   "word": "is",
+   "start": 12.98,
+   "end": 13.16
+  },
+  {
+   "beat": "cake 1",
+   "word": "only",
+   "start": 13.16,
+   "end": 13.43
+  },
+  {
+   "beat": "cake 1",
+   "word": "this",
+   "start": 13.43,
+   "end": 13.7
+  },
+  {
+   "beat": "cake 1",
+   "word": "large.",
+   "start": 13.7,
+   "end": 14.2
+  },
+  {
+   "beat": "cake 2",
+   "word": "But",
+   "start": 14.2,
+   "end": 14.43
+  },
+  {
+   "beat": "cake 2",
+   "word": "in",
+   "start": 14.43,
+   "end": 14.61
+  },
+  {
+   "beat": "cake 2",
+   "word": "reality,",
+   "start": 14.61,
+   "end": 15.06
+  },
+  {
+   "beat": "cake 2",
+   "word": "you",
+   "start": 15.06,
+   "end": 15.29
+  },
+  {
+   "beat": "cake 2",
+   "word": "need",
+   "start": 15.29,
+   "end": 15.56
+  },
+  {
+   "beat": "cake 2",
+   "word": "3,000",
+   "start": 15.56,
+   "end": 15.88
+  },
+  {
+   "beat": "cake 2",
+   "word": "L",
+   "start": 15.88,
+   "end": 16.02
+  },
+  {
+   "beat": "cake 2",
+   "word": "of",
+   "start": 16.02,
+   "end": 16.2
+  },
+  {
+   "beat": "cake 2",
+   "word": "milk,",
+   "start": 16.2,
+   "end": 16.52
+  },
+  {
+   "beat": "cake 2",
+   "word": "over",
+   "start": 16.52,
+   "end": 16.79
+  },
+  {
+   "beat": "cake 2",
+   "word": "50",
+   "start": 16.79,
+   "end": 16.97
+  },
+  {
+   "beat": "cake 2",
+   "word": "kilos",
+   "start": 16.97,
+   "end": 17.29
+  },
+  {
+   "beat": "cake 2",
+   "word": "of",
+   "start": 17.29,
+   "end": 17.47
+  },
+  {
+   "beat": "cake 2",
+   "word": "wheat,",
+   "start": 17.47,
+   "end": 17.83
+  },
+  {
+   "beat": "cake 2",
+   "word": "two",
+   "start": 17.83,
+   "end": 18.06
+  },
+  {
+   "beat": "cake 2",
+   "word": "sugar,",
+   "start": 18.06,
+   "end": 18.42
+  },
+  {
+   "beat": "cake 2",
+   "word": "and",
+   "start": 18.42,
+   "end": 18.65
+  },
+  {
+   "beat": "cake 2",
+   "word": "one",
+   "start": 18.65,
+   "end": 18.87
+  },
+  {
+   "beat": "cake 2",
+   "word": "egg",
+   "start": 18.87,
+   "end": 19.1
+  },
+  {
+   "beat": "cake 2",
+   "word": "to",
+   "start": 19.1,
+   "end": 19.28
+  },
+  {
+   "beat": "cake 2",
+   "word": "craft",
+   "start": 19.28,
+   "end": 19.6
+  },
+  {
+   "beat": "cake 2",
+   "word": "it,",
+   "start": 19.6,
+   "end": 19.83
+  },
+  {
+   "beat": "cake 3",
+   "word": "which",
+   "start": 19.83,
+   "end": 20.15
+  },
+  {
+   "beat": "cake 3",
+   "word": "would",
+   "start": 20.15,
+   "end": 20.46
+  },
+  {
+   "beat": "cake 3",
+   "word": "make",
+   "start": 20.46,
+   "end": 20.74
+  },
+  {
+   "beat": "cake 3",
+   "word": "it",
+   "start": 20.74,
+   "end": 20.92
+  },
+  {
+   "beat": "cake 3",
+   "word": "around",
+   "start": 20.92,
+   "end": 21.28
+  },
+  {
+   "beat": "cake 3",
+   "word": "this",
+   "start": 21.28,
+   "end": 21.55
+  },
+  {
+   "beat": "cake 3",
+   "word": "size.",
+   "start": 21.55,
+   "end": 22.01
+  },
+  {
+   "beat": "boat 1",
+   "word": "A",
+   "start": 22.01,
+   "end": 22.14
+  },
+  {
+   "beat": "boat 1",
+   "word": "boat",
+   "start": 22.14,
+   "end": 22.41
+  },
+  {
+   "beat": "boat 1",
+   "word": "takes",
+   "start": 22.41,
+   "end": 22.73
+  },
+  {
+   "beat": "boat 1",
+   "word": "five",
+   "start": 22.73,
+   "end": 23.0
+  },
+  {
+   "beat": "boat 1",
+   "word": "entire",
+   "start": 23.0,
+   "end": 23.37
+  },
+  {
+   "beat": "boat 1",
+   "word": "wood",
+   "start": 23.37,
+   "end": 23.64
+  },
+  {
+   "beat": "boat 1",
+   "word": "blocks",
+   "start": 23.64,
+   "end": 24.0
+  },
+  {
+   "beat": "boat 1",
+   "word": "to",
+   "start": 24.0,
+   "end": 24.18
+  },
+  {
+   "beat": "boat 1",
+   "word": "craft,",
+   "start": 24.18,
+   "end": 24.55
+  },
+  {
+   "beat": "boat 2",
+   "word": "which",
+   "start": 24.55,
+   "end": 24.86
+  },
+  {
+   "beat": "boat 2",
+   "word": "would",
+   "start": 24.86,
+   "end": 25.18
+  },
+  {
+   "beat": "boat 2",
+   "word": "make",
+   "start": 25.18,
+   "end": 25.45
+  },
+  {
+   "beat": "boat 2",
+   "word": "it",
+   "start": 25.45,
+   "end": 25.64
+  },
+  {
+   "beat": "boat 2",
+   "word": "just",
+   "start": 25.64,
+   "end": 25.91
+  },
+  {
+   "beat": "boat 2",
+   "word": "a",
+   "start": 25.91,
+   "end": 26.04
+  },
+  {
+   "beat": "boat 2",
+   "word": "tiny",
+   "start": 26.04,
+   "end": 26.32
+  },
+  {
+   "beat": "boat 2",
+   "word": "bit",
+   "start": 26.32,
+   "end": 26.54
+  },
+  {
+   "beat": "boat 2",
+   "word": "bigger",
+   "start": 26.54,
+   "end": 26.91
+  },
+  {
+   "beat": "boat 2",
+   "word": "than",
+   "start": 26.91,
+   "end": 27.18
+  },
+  {
+   "beat": "boat 2",
+   "word": "its",
+   "start": 27.18,
+   "end": 27.4
+  },
+  {
+   "beat": "boat 2",
+   "word": "original",
+   "start": 27.4,
+   "end": 27.86
+  },
+  {
+   "beat": "boat 2",
+   "word": "size.",
+   "start": 27.86,
+   "end": 28.31
+  },
+  {
+   "beat": "boat 3",
+   "word": "I",
+   "start": 28.31,
+   "end": 28.45
+  },
+  {
+   "beat": "boat 3",
+   "word": "think",
+   "start": 28.45,
+   "end": 28.77
+  },
+  {
+   "beat": "boat 3",
+   "word": "you",
+   "start": 28.77,
+   "end": 28.99
+  },
+  {
+   "beat": "boat 3",
+   "word": "can",
+   "start": 28.99,
+   "end": 29.22
+  },
+  {
+   "beat": "boat 3",
+   "word": "fit",
+   "start": 29.22,
+   "end": 29.45
+  },
+  {
+   "beat": "boat 3",
+   "word": "slightly",
+   "start": 29.45,
+   "end": 29.9
+  },
+  {
+   "beat": "boat 3",
+   "word": "more",
+   "start": 29.9,
+   "end": 30.17
+  },
+  {
+   "beat": "boat 3",
+   "word": "people",
+   "start": 30.17,
+   "end": 30.54
+  },
+  {
+   "beat": "boat 3",
+   "word": "in",
+   "start": 30.54,
+   "end": 30.72
+  },
+  {
+   "beat": "boat 3",
+   "word": "it",
+   "start": 30.72,
+   "end": 30.9
+  },
+  {
+   "beat": "boat 3",
+   "word": "now.",
+   "start": 30.9,
+   "end": 31.31
+  },
+  {
+   "beat": "tools 1",
+   "word": "Anyways,",
+   "start": 31.31,
+   "end": 31.76
+  },
+  {
+   "beat": "tools 1",
+   "word": "now",
+   "start": 31.76,
+   "end": 31.99
+  },
+  {
+   "beat": "tools 1",
+   "word": "for",
+   "start": 31.99,
+   "end": 32.21
+  },
+  {
+   "beat": "tools 1",
+   "word": "some",
+   "start": 32.21,
+   "end": 32.49
+  },
+  {
+   "beat": "tools 1",
+   "word": "tools.",
+   "start": 32.49,
+   "end": 32.99
+  },
+  {
+   "beat": "tools 2",
+   "word": "You",
+   "start": 32.99,
+   "end": 33.21
+  },
+  {
+   "beat": "tools 2",
+   "word": "need",
+   "start": 33.21,
+   "end": 33.48
+  },
+  {
+   "beat": "tools 2",
+   "word": "six",
+   "start": 33.48,
+   "end": 33.71
+  },
+  {
+   "beat": "tools 2",
+   "word": "wood",
+   "start": 33.71,
+   "end": 33.98
+  },
+  {
+   "beat": "tools 2",
+   "word": "blocks",
+   "start": 33.98,
+   "end": 34.35
+  },
+  {
+   "beat": "tools 2",
+   "word": "and",
+   "start": 34.35,
+   "end": 34.57
+  },
+  {
+   "beat": "tools 2",
+   "word": "an",
+   "start": 34.57,
+   "end": 34.76
+  },
+  {
+   "beat": "tools 2",
+   "word": "iron",
+   "start": 34.76,
+   "end": 35.03
+  },
+  {
+   "beat": "tools 2",
+   "word": "ingot",
+   "start": 35.03,
+   "end": 35.34
+  },
+  {
+   "beat": "tools 2",
+   "word": "for",
+   "start": 35.34,
+   "end": 35.57
+  },
+  {
+   "beat": "tools 2",
+   "word": "a",
+   "start": 35.57,
+   "end": 35.71
+  },
+  {
+   "beat": "tools 2",
+   "word": "shield,",
+   "start": 35.71,
+   "end": 36.12
+  },
+  {
+   "beat": "tools 3",
+   "word": "and",
+   "start": 36.12,
+   "end": 36.34
+  },
+  {
+   "beat": "tools 3",
+   "word": "three",
+   "start": 36.34,
+   "end": 36.66
+  },
+  {
+   "beat": "tools 3",
+   "word": "stone",
+   "start": 36.66,
+   "end": 36.98
+  },
+  {
+   "beat": "tools 3",
+   "word": "blocks",
+   "start": 36.98,
+   "end": 37.34
+  },
+  {
+   "beat": "tools 3",
+   "word": "and",
+   "start": 37.34,
+   "end": 37.57
+  },
+  {
+   "beat": "tools 3",
+   "word": "two",
+   "start": 37.57,
+   "end": 37.8
+  },
+  {
+   "beat": "tools 3",
+   "word": "sticks",
+   "start": 37.8,
+   "end": 38.16
+  },
+  {
+   "beat": "tools 3",
+   "word": "for",
+   "start": 38.16,
+   "end": 38.38
+  },
+  {
+   "beat": "tools 3",
+   "word": "a",
+   "start": 38.38,
+   "end": 38.52
+  },
+  {
+   "beat": "tools 3",
+   "word": "stone",
+   "start": 38.52,
+   "end": 38.84
+  },
+  {
+   "beat": "tools 3",
+   "word": "axe.",
+   "start": 38.84,
+   "end": 39.25
+  },
+  {
+   "beat": "tools 4",
+   "word": "I",
+   "start": 39.25,
+   "end": 39.38
+  },
+  {
+   "beat": "tools 4",
+   "word": "think",
+   "start": 39.38,
+   "end": 39.7
+  },
+  {
+   "beat": "tools 4",
+   "word": "you",
+   "start": 39.7,
+   "end": 39.93
+  },
+  {
+   "beat": "tools 4",
+   "word": "can",
+   "start": 39.93,
+   "end": 40.15
+  },
+  {
+   "beat": "tools 4",
+   "word": "see",
+   "start": 40.15,
+   "end": 40.38
+  },
+  {
+   "beat": "tools 4",
+   "word": "where",
+   "start": 40.38,
+   "end": 40.7
+  },
+  {
+   "beat": "tools 4",
+   "word": "this",
+   "start": 40.7,
+   "end": 40.97
+  },
+  {
+   "beat": "tools 4",
+   "word": "is",
+   "start": 40.97,
+   "end": 41.15
+  },
+  {
+   "beat": "tools 4",
+   "word": "going.",
+   "start": 41.15,
+   "end": 41.65
+  },
+  {
+   "beat": "end",
+   "word": "Combine",
+   "start": 41.65,
+   "end": 42.06
+  },
+  {
+   "beat": "end",
+   "word": "these",
+   "start": 42.06,
+   "end": 42.38
+  },
+  {
+   "beat": "end",
+   "word": "two",
+   "start": 42.38,
+   "end": 42.6
+  },
+  {
+   "beat": "end",
+   "word": "and",
+   "start": 42.6,
+   "end": 42.83
+  },
+  {
+   "beat": "end",
+   "word": "you",
+   "start": 42.83,
+   "end": 43.06
+  },
+  {
+   "beat": "end",
+   "word": "get",
+   "start": 43.06,
+   "end": 43.29
+  },
+  {
+   "beat": "end",
+   "word": "the",
+   "start": 43.29,
+   "end": 43.51
+  },
+  {
+   "beat": "end",
+   "word": "largest",
+   "start": 43.51,
+   "end": 43.92
+  },
+  {
+   "beat": "end",
+   "word": "set",
+   "start": 43.92,
+   "end": 44.15
+  },
+  {
+   "beat": "end",
+   "word": "of",
+   "start": 44.15,
+   "end": 44.33
+  },
+  {
+   "beat": "end",
+   "word": "tools",
+   "start": 44.33,
+   "end": 44.65
+  },
+  {
+   "beat": "end",
+   "word": "ever.",
+   "start": 44.65,
+   "end": 45.1
+  }
+ ]
+}

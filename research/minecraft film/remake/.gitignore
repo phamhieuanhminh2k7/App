@@ -1,0 +1,3 @@
+# the five finished videos are 40 MB each: they stay on the disk, not in git
+remake.mp4
+__pycache__/
