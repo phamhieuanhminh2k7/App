@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0f11">
+<title>Projects</title>
+<meta name="claude:search" content="A clickable phone-size mock of a companion app for steering video-making agents on a PC. Four buttons at the bottom: profile, the assistant agent, notifications where decisions are answered, and projects as big picture tiles that open to a grid of videos. A video shows its agents at work. Dark, made-up data only.">
+<style>
+:root{--back:#0e0f11;--side:#16181b;--card:#1a1d20;--lift:#282c32;--line:#2b2f35;--line2:#3d424a;--line3:#6b7079;--text:#eceef1;--soft:#a7aeb8;--faint:#8b929d;--good:#57b583;--bad:#ff9b8a;--warn:#e6b34d;--accent:#d97757;--on-accent:#1a110d;--crew:#5bbfc8;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--back);overflow:hidden;overscroll-behavior:none}
+body{font:400 17px/25px "Segoe UI Variable Text",-apple-system,"SF Pro Text",Roboto,"Segoe UI",sans-serif;color:var(--text);-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit;background:none;border:0;outline:0;padding:0;border-radius:0}
+button{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+em,i,u{font-style:normal;text-decoration:none}b{font-weight:600}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+textarea:focus-visible,.field:focus-visible,.code input:focus-visible{outline:0}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+svg.sc{width:100%;height:100%;stroke:none;opacity:.93}
+.nx{width:18px;height:18px;color:var(--line3)}.ok{width:20px;height:20px;color:var(--good);stroke-width:2.2}
+time,.r em,.r i,.c,.spent,.set em,.lim em,.time,.badge{font-variant-numeric:tabular-nums}
+#app{position:relative;width:100%;max-width:430px;height:var(--h,100dvh);margin:0 auto;overflow:hidden;overflow:clip;--tabs:calc(68px + env(safe-area-inset-bottom))}
+#app.black{background:#000}
+#view{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+#app.tabbed #view{padding-bottom:var(--tabs)}
+#view.right{animation:right .22s var(--ease)}#view.fade{animation:fade .18s ease-out}
+#view.into{animation:into .24s var(--ease)}#view.outof{animation:outof .2s var(--ease)}
+@keyframes right{from{transform:translateX(40px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+@keyframes into{from{transform:scale(.86);opacity:0}}
+@keyframes outof{from{transform:scale(1.06);opacity:0}}
+@keyframes rise{from{transform:translateY(12px);opacity:0}}
+
+/* the four places */
+#tabs{position:absolute;left:0;right:0;bottom:0;height:var(--tabs);padding:0 4px env(safe-area-inset-bottom);display:none;grid-template-columns:repeat(4,1fr);background:var(--side);border-top:1px solid var(--line);z-index:3}
+#app.tabbed #tabs{display:grid}
+#app.keys #tabs{display:none}#app.keys #view{padding-bottom:0}
+#tabs button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--faint);font-size:12.5px;line-height:16px;min-width:0;transition:color .15s}
+#tabs svg{transition:transform .15s}#tabs button.on{color:var(--text);font-weight:600}
+#tabs button:active svg{transform:scale(.88)}
+#tabs span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tabs em{position:absolute;left:50%;top:7px;margin-left:5px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--warn);color:#1b1404;font-size:12px;line-height:19px;font-weight:600;text-align:center;box-shadow:0 0 0 2px var(--side)}
+
+/* shared pieces */
+.head{flex:none;min-height:72px;display:flex;align-items:center;padding:8px 20px 4px;gap:4px}
+.head h1{font-size:28px;line-height:35px;font-weight:600;letter-spacing:-.3px;min-width:0}
+.head .ic{margin-left:-14px}
+.ic{flex:none;width:48px;height:48px;display:grid;place-items:center;color:var(--soft);border-radius:12px;transition:background .15s}
+.ic:active{color:var(--text);background:var(--lift)}
+.dot{flex:none;display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line3)}
+.dot.done{background:var(--good)}.dot.working{background:var(--accent);animation:pulse 2s ease-in-out infinite}.dot.asked{background:var(--warn)}.dot.failed{background:var(--bad)}.dot.idle{background:none;border:1.5px solid var(--line3)}
+@keyframes pulse{50%{opacity:.45}}
+.scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 28px;scrollbar-width:none}
+.scroll::-webkit-scrollbar,#lines::-webkit-scrollbar{display:none}
+.b{width:100%;min-height:50px;padding:7px 16px;border:1px solid var(--line2);border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;font-size:17px;line-height:22px;transition:transform .12s,opacity .2s,background .15s}
+.b.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.b.mid{justify-content:center}.b.main svg{color:inherit}
+.b small{font-size:14px;font-weight:400}
+.b:active{transform:scale(.975);background:var(--lift)}.b.main:active{background:#c4664a}
+.b:disabled{background:none;border-color:var(--line);color:var(--faint);font-weight:400;transform:none}
+.foot{flex:none;padding:10px 20px 14px}.foot .b{min-height:54px}
+.pick{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.pick.two{flex-direction:row-reverse}.pick.two .b{flex:1;justify-content:center;text-align:center}
+.chosen .b{opacity:.25;pointer-events:none}.chosen .b.its{opacity:1}
+.bar{height:3px;border-radius:2px;background:var(--line2);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);transition:width .25s linear}
+.duo{flex:1;min-width:0;display:block}
+.duo b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16.5px;line-height:22px}
+.duo small{display:flex;align-items:center;gap:7px;color:var(--soft);font-size:15px;line-height:20px;margin-top:1px;overflow:hidden;white-space:nowrap}
+.duo small .dot{width:8px;height:8px}.duo small .ok{width:16px;height:16px}
+.th{flex:none;display:block;width:36px;height:52px;border-radius:7px;overflow:hidden}
+.th img,.pic img,.pic video{width:100%;height:100%;object-fit:cover;display:block}
+.pic{position:relative;display:block;overflow:hidden;border-radius:12px;background:var(--lift)}
+.badge{position:absolute;right:10px;top:10px;height:26px;padding:0 10px;border-radius:13px;background:var(--warn);color:#1b1404;font-size:14px;line-height:26px;font-weight:600}
+.play{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#eceef1;color:#0e0f11;display:grid;place-items:center;transition:opacity .2s,transform .15s}
+.play svg{fill:currentColor;stroke:none;width:18px;height:18px}
+.pic>time{position:absolute;right:8px;bottom:8px;padding:0 7px;border-radius:6px;background:#0e0f11;font-size:13.5px;line-height:22px}
+.strip{display:flex;gap:3px}
+.strip i{flex:1;height:4px;border-radius:2px;background:var(--line2);overflow:hidden}
+.strip b{display:block;height:100%;background:var(--accent);transition:width .25s linear}
+.strip .done{background:#468f68}.strip .asked{background:var(--warn)}.strip .stopped b{background:var(--soft)}.strip .failed b{background:var(--bad)}
+.cr{position:relative;height:5px;border-radius:3px;background:var(--line2)}
+.cr i{display:block;height:100%;border-radius:3px;background:var(--soft)}.cr i.more{background:var(--warn)}
+.cr b{position:absolute;top:-3px;width:2px;height:11px;margin-left:-1px;background:var(--text)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.sub{display:flex;justify-content:space-between;font-weight:400;font-size:16px;line-height:22px;color:var(--soft);padding:22px 2px 9px}
+#vdone{font-size:15px;color:var(--faint)}
+
+/* the block */
+.chips{margin-left:auto;display:flex;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--side)}
+.chips button{min-height:40px;padding:0 13px;border-radius:9px;color:var(--soft);font-size:15px;transition:background .15s,color .15s}
+.chips .on,.seg .on{background:var(--lift);color:var(--text);font-weight:600}
+.n{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;margin-bottom:12px;transition:background .2s,border-color .2s}
+.n.in{animation:rise .22s var(--ease)}
+.h{display:flex;gap:12px;align-items:center}.tv{border-radius:7px;transition:transform .12s}.tv:active{transform:scale(.94)}
+.h .th{width:32px;height:44px}
+.tt{flex:1;min-width:0;text-align:left;font-size:15px;line-height:21px;padding:2px 0}.tt.solo{width:100%}
+.m{display:flex;align-items:center;gap:8px;color:var(--soft)}.m>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m time,.line time{color:var(--faint);font-size:14px}
+.of{display:block;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t{display:block;width:100%;text-align:left;font-weight:600;font-size:21px;line-height:27px;letter-spacing:-.2px;padding:8px 0 5px;text-wrap:balance}
+.tt.solo+.t{padding-top:4px;margin-bottom:0}
+.p{color:var(--soft);font-size:16px;line-height:22px;text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.quote{display:block;width:100%;text-align:left;background:var(--back);border:1px solid var(--line);border-radius:10px;margin:4px 0 9px;padding:11px 14px 0;transition:background .15s}
+.quote:active{background:var(--lift)}
+.quote span{display:block;white-space:pre-line;font-size:16px;line-height:24px}
+.quote em{display:flex;align-items:center;justify-content:space-between;color:var(--soft);font-size:15px;min-height:40px}
+.spent{display:grid;grid-template-columns:1fr auto;gap:7px 0;color:var(--faint);font-size:14px;line-height:18px;margin-top:13px}.spent .cr{grid-column:1/3}
+.upl{margin-top:14px;font-size:16px}.upl .bar{margin-top:8px}
+.line{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 14px 8px 16px;text-align:left}
+.n.shut,.n.quiet{padding:0}.n.shut:active{background:var(--lift)}
+.n.quiet{background:none;border-color:transparent;margin-bottom:2px}.n.quiet.fresh{border-color:var(--line);margin-bottom:12px}
+.n.quiet .line{padding-left:12px;padding-right:10px}.n.quiet .dot{margin:0 5px 0 6px}
+.n.quiet b{font-weight:400;color:var(--soft)}.n.quiet small{color:var(--faint)}.n.quiet.fresh small{color:var(--text)}
+.part{color:var(--faint);font-size:15px;line-height:20px;padding:14px 4px 6px}
+.empty{color:var(--faint);text-align:center;padding:38vh 0 0}
+
+/* the assistant */
+.head.talk{display:block;padding:12px 20px 11px;border-bottom:1px solid var(--line)}
+.talk h1{font-size:22px;line-height:27px}
+#now{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:16px;line-height:24px;min-width:0;padding:5px 12px 11px 0;margin-bottom:-11px}
+#now span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#now:active{color:var(--text)}
+.works{flex:none;display:inline-flex;gap:3px;align-items:center}
+.works i{width:9px;height:4px;border-radius:2px;background:var(--accent);opacity:.25;animation:works 1.6s ease-in-out infinite}
+.works i:nth-child(2){animation-delay:.2s}.works i:nth-child(3){animation-delay:.4s}.works i:nth-child(4){animation-delay:.6s}
+@keyframes works{0%,70%,100%{opacity:.25}25%{opacity:1}}
+.thinks{padding:4px 0}.thinks .works i{width:14px;height:5px}
+#lines{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 20px 18px;display:flex;flex-direction:column;gap:20px;scrollbar-width:none}
+#lines>:first-child{margin-top:auto}
+.when{flex:none;text-align:center;color:var(--faint);font-size:14px;line-height:18px;margin:4px 0 -4px}
+.l{flex:none}.l.in{animation:rise .22s var(--ease)}
+.l.you{align-self:flex-end;max-width:84%;background:var(--lift);border-radius:16px;padding:11px 16px;overflow-wrap:anywhere}
+.file{display:flex;gap:12px;align-items:center;width:264px}.file>div,.f>div{flex:1;min-width:0}.file span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file svg,.f svg{color:var(--soft)}.file .bar{margin:7px 0 4px}
+.row{width:100%;min-height:68px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:7px 14px 7px 8px;margin-top:11px;display:flex;align-items:center;gap:12px;text-align:left;transition:background .15s,transform .12s}
+.row:active{background:var(--lift);transform:scale(.985)}
+#form{flex:none;margin:0 14px 12px;display:flex;align-items:flex-end;background:var(--card);border:1px solid var(--line2);border-radius:18px;min-height:56px;padding:3px}
+#form:focus-within,.note:focus,.field:focus{border-color:var(--line3)}
+#say{flex:1;min-width:0;resize:none;height:48px;max-height:123px;padding:11px 4px 12px;line-height:25px}
+textarea::placeholder,.field::placeholder{color:var(--faint);opacity:1}
+#file{position:absolute;opacity:0;width:1px;height:1px;bottom:0;pointer-events:none}
+.send{visibility:hidden;opacity:0;transform:scale(.8);color:var(--on-accent)!important;background:var(--accent)!important;border-radius:14px;transition:transform .15s,opacity .15s}
+#form.full .send{visibility:visible;opacity:1;transform:none}
+
+/* projects: big pictures; inside, smaller ones */
+.skill{position:relative;display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line2);border-radius:16px;margin-bottom:18px;transition:transform .15s var(--ease),background .15s}
+.skill.pile{margin-top:9px;margin-bottom:22px}
+.skill.pile:before{content:"";position:absolute;left:14px;right:14px;top:-8px;height:20px;border:1px solid var(--line2);border-bottom:0;border-radius:12px 12px 0 0;background:var(--lift);z-index:-1}
+#view:has(.skill){z-index:0}
+.skill:active,.tile:active{transform:scale(.965)}.skill:active{background:var(--lift)}
+.skill .pic{height:172px;border-radius:15px 15px 0 0}
+.cap{display:block;padding:12px 16px 15px}
+.r{display:flex;align-items:baseline;gap:10px}
+.cap .r b{flex:1;font-size:21px;line-height:27px;letter-spacing:-.2px}.cap .r i{color:var(--soft);font-size:15px}
+.cap .k{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:16px;line-height:22px;margin-top:2px}
+.cap .strip{margin-top:11px}
+.about{color:var(--soft);font-size:16px;line-height:23px;margin:-6px 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 14px}
+.tile{text-align:left;min-width:0;align-self:start;transition:transform .15s var(--ease)}
+.tile .pic{aspect-ratio:9/16}.tile.dim .pic svg.sc{opacity:.6}
+.pic>.bar{position:absolute;left:0;right:0;bottom:0;height:5px;border-radius:0;background:#0e0f11}.tile .pic>.bar~time,.tile time{bottom:13px}.tile b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16.5px;line-height:21px;margin-top:9px;text-wrap:balance}
+.tile .s{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:15px;line-height:20px;margin-top:5px;font-variant-numeric:tabular-nums}
+.tile .w1{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--faint);margin-top:2px}
+
+/* a video */
+.vh{min-height:64px;padding-bottom:2px}.vh>div{min-width:0}.vh small{display:block;color:var(--soft);font-size:14.5px;line-height:19px}
+.vh h1{font-size:19px;line-height:25px;letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vstrip{flex:none;padding:6px 20px 12px;border-bottom:1px solid var(--line)}
+#vstrip+.scroll{padding-top:14px}
+.first{display:flex;gap:18px;margin-bottom:14px}
+.first .pic{flex:none;width:150px;aspect-ratio:9/16;transition:transform .15s var(--ease)}button.pic:active{transform:scale(.97)}
+.pic.none svg{opacity:.35}.pic.none small{position:absolute;left:8px;right:8px;bottom:10px;text-align:center;font-size:14px;line-height:18px;color:var(--soft)}
+#vnow{flex:1;min-width:0;display:flex;flex-direction:column}
+.st{display:flex;align-items:center;gap:9px;font-size:20px;line-height:27px;font-weight:600}
+.do{color:var(--soft);font-size:16px;line-height:22px;margin-top:3px}
+.do small{display:block;color:var(--faint);font-size:14.5px;line-height:19px}.st+.do{margin-top:6px}.do+.do{margin-top:9px}
+.ce{color:var(--faint);font-size:14px;line-height:18px;margin-top:8px}
+.c{color:var(--soft);font-size:15px;line-height:20px;margin-top:auto;padding:12px 0 9px}.c b{color:var(--text);font-size:17px}
+.low{margin-top:12px;min-height:46px}
+.ags{overflow:hidden}
+.ag+.ag{border-top:1px solid var(--line)}
+.ag button{position:relative;display:block;width:100%;text-align:left;padding:11px 16px 12px 38px;min-height:64px;transition:background .15s}
+.ag button:active{background:var(--lift)}
+.ag .dot{position:absolute;left:16px;top:20px}
+.ag:not(:last-child) button:before{content:"";position:absolute;left:20px;top:35px;bottom:-14px;width:1px;background:var(--line2)}
+.ag .r b{flex:1;font-size:16.5px;line-height:22px}.ag .r em{font-size:15px;color:var(--soft)}
+.ag.done em{color:var(--good)}.ag.working em{color:var(--accent)}.ag.asked em{color:var(--warn)}.ag.failed em{color:var(--bad)}
+.ag.waiting b,.ag.waiting em{color:var(--faint);font-weight:400}
+.ag .k{color:var(--faint);font-size:14.5px;line-height:20px;margin-top:1px}.ag .k>span{flex:1;min-width:0}
+u{color:var(--crew)}
+.ag .bar{margin-top:8px}.ag.stopped .bar i{background:var(--soft)}.ag.failed .bar i{background:var(--bad)}
+.large{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:0 20px}
+.large .pic{flex:1;min-height:0;aspect-ratio:9/16;max-width:100%}
+.large .play{width:64px;height:64px;margin:-32px 0 0 -32px}.large .play svg{width:26px;height:26px}
+.time{display:flex;align-items:center;gap:12px;width:100%;color:var(--soft);font-size:15px;padding:12px 0 4px}.time .bar{flex:1}
+.playing .play{opacity:0}h1.small{font-size:17px;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* sign in, pair, profile */
+.field,.note{width:100%;height:54px;border:1px solid var(--line2);border-radius:12px;padding:0 16px;background:var(--card);margin-bottom:12px}
+.f{display:flex;gap:12px;align-items:center;padding:4px 2px 14px}.f span{display:block;overflow-wrap:anywhere}.f .bar{margin-top:7px}
+.add{justify-content:flex-start}.add svg{color:var(--soft);margin-left:-3px}
+.plain{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 28px 18vh}
+.plain h1{font-size:28px;line-height:35px;font-weight:600;letter-spacing:-.2px;margin-bottom:26px;text-wrap:balance}.plain .b{min-height:54px}
+.err{color:var(--bad);font-size:16px;margin-top:12px}.err:empty{min-height:12px;margin:0}
+.code{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.code span{height:62px;border:1px solid var(--line2);border-radius:12px;background:var(--card);display:grid;place-items:center;font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.code span.here{border-color:var(--accent)}
+.code input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+.acc{display:flex;flex-direction:column;gap:12px;padding-bottom:16px}.acc .card{padding:16px 16px 0;flex:none}
+.big{font-size:44px;line-height:50px;font-weight:600;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.big+p{color:var(--soft);margin-bottom:14px}
+.set{border-top:1px solid var(--line);width:100%;min-height:54px;display:flex;align-items:center;gap:12px;text-align:left}
+.set>span{flex:1}.set em,.pc em{color:var(--soft);font-size:16px}
+.pc{display:flex;align-items:center;gap:10px;margin-bottom:12px}.pc b{flex:1;font-size:19px}
+.lim{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:15px;line-height:30px}.lim span{width:58px}.lim .bar{flex:1}.lim .bar i{background:var(--soft)}.lim em{width:38px;text-align:right}
+.lim+.set{margin-top:12px}.set:active{color:var(--soft)}
+.out{margin-top:auto;flex:none}
+.seg{display:flex;border:1px solid var(--line2);border-radius:12px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;min-height:42px;border-radius:9px;color:var(--soft);font-size:16px;transition:background .15s,color .15s}
+
+/* a sheet */
+#shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .22s;z-index:7}
+#app.over #shade{opacity:.6;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:calc(100% - 64px - env(safe-area-inset-top));background:var(--side);border-top:1px solid var(--line2);border-radius:20px 20px 0 0;padding:0 20px calc(18px + env(safe-area-inset-bottom));transform:translateY(102%);visibility:hidden;transition:transform .24s var(--ease),visibility 0s .24s;z-index:8;display:flex;flex-direction:column}
+#app.over .sheet{transform:none;visibility:visible;transition:transform .24s var(--ease)}
+.sheet.drag{transition:none!important}.sheet>*{flex:none}
+.grab{height:32px;margin:0 -20px;position:relative;touch-action:none;cursor:pointer}
+.grab i{position:absolute;left:50%;top:9px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--line2)}
+.sheet h2{font-size:23px;line-height:29px;font-weight:600;letter-spacing:-.2px;margin-bottom:14px;text-wrap:balance}
+.w{display:flex;flex-wrap:wrap;gap:2px 16px;color:var(--soft);font-size:15px;line-height:21px;margin:-9px 0 16px;font-variant-numeric:tabular-nums}
+.w .s{display:flex;align-items:center;gap:7px;color:var(--text)}
+#who .bar{margin-top:-2px}#who .do{margin:8px 0 16px}
+.sheet .read{flex:0 1 auto;overflow-y:auto;font-size:18px;line-height:28px;padding-bottom:4px}
+.read p+p{margin-top:9px}.read p+.q{margin-top:16px}.read .q{color:var(--soft);font-size:17px;line-height:25px}
+.end{border-top:1px solid var(--line);margin:14px -20px 0;padding:0 20px}
+.note{height:92px;padding:12px 16px;resize:none;display:block}
+.rows{overflow-y:auto;flex:0 1 auto!important}.rows .row:first-child{margin-top:0}.rows .strip{margin-top:7px}
+#last{flex:0 1 auto;overflow-y:auto}#last:empty{display:none}#last .row{padding-left:16px;min-height:54px;margin:0 0 14px}
+#last p{margin-bottom:14px;color:var(--text);animation:rise .22s var(--ease)}
+#last p.you{width:fit-content;max-width:88%;margin-left:auto;background:var(--lift);border-radius:16px;padding:10px 14px}
+#last small{display:block;color:var(--soft);font-size:14px;line-height:19px;margin-top:3px}
+
+/* the banner and the lock screen */
+#banner{position:absolute;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:9;background:var(--lift);border:1px solid var(--line2);border-radius:16px;padding:13px 16px;text-align:left;font-size:16px;line-height:22px;transform:translateY(-140%);visibility:hidden;transition:transform .24s var(--ease),visibility 0s .24s}
+#banner.up{transform:none;visibility:visible;transition:transform .24s var(--ease)}
+#banner b{display:block}#banner span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lock{flex:1;display:flex;flex-direction:column;padding:72px 14px 40px}
+.lock .day{text-align:center;color:var(--soft);font-size:19px}
+.lock .clock{text-align:center;font-size:88px;line-height:96px;font-weight:300;letter-spacing:-2px;font-variant-numeric:tabular-nums;margin-bottom:auto}
+.push{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px 12px 12px;margin-top:10px;animation:rise .22s var(--ease) backwards;transition:background .15s}
+.push+.push{animation-delay:.1s}.push:active{background:var(--lift)}.push .th{width:44px;height:64px}
+.push>span:last-child{flex:1;min-width:0}.push u{display:flex;justify-content:space-between;color:var(--faint);font-size:15px;line-height:20px}
+.push b{display:block;font-size:16.5px}.push em{display:block;color:var(--soft);font-size:15px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:370px){.head h1{font-size:25px}.vh h1{font-size:18px}.chips button{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.works i{opacity:.7}}
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="view"></main>
+  <nav id="tabs"></nav>
+  <div id="shade" data-act="close"></div>
+  <section id="over" class="sheet" aria-label="Details"></section>
+  <button id="banner" data-act="banner"></button>
+  <input id="file" type="file" multiple tabindex="-1" aria-hidden="true">
+</div>
+<script>
+// The phone app's one door to the PC. A plain script (no modules, no build): it works from a file too.
+// PhoneAPI.state() gives the whole picture; PhoneAPI.do(what, body) changes it; PhoneAPI.upload() sends a file in pieces.
+// Two modes: "demo" (made-up data kept in this page; nothing is sent anywhere) and "live" (the PC's phone door, engine/phone_app.py).
+// The shapes are the contract in SPEC.md: the demo and the PC answer in exactly the same form.
+(function () {
+  var KEY = "phone.link", link = {}; try { link = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { }
+  var min = function (n) { return new Date(Date.now() - n * 60000).toISOString(); };
+  var A = function (id, name, kind, model, state, share, credits, work) { return { id: id, name: name, kind: kind, model: model, state: state, share: share, credits: credits, work: work }; };
+  var demo = {
+    v: 1, signed: false, paired: false,
+    account: { name: "Mika Tran", email: "mika@example.com", plan: "Creator", credits: 41250, per_dollar: 1000, renews: "2027-01-14", spent_month: 18750,
+      bills: [{ at: "2026-12-14", text: "Creator plan, 60,000 credits", amount: "$60.00" }, { at: "2026-11-14", text: "Creator plan, 60,000 credits", amount: "$60.00" }] },
+    pc: { name: "Studio PC", state: "on", seen: min(0), working: 2, version: "2.0", limits: { five_hours: 56, week: 66 }, disk_free_gb: 212 },
+    projects: [
+      { id: "among", name: "Among Us Short", kind: "Gameplay short with a narrator", agents: 9, branch: "main", learnt: 3 },
+      { id: "mc", name: "Minecraft Short", kind: "Animated explainer filmed in Minecraft", agents: 7, branch: "main", learnt: 0 },
+      { id: "talk", name: "Talk Cut", kind: "Short cut from a long conversation", agents: 5, branch: "tighter-hooks", learnt: 1 }],
+    videos: [
+      { id: "v1", project: "among", title: "I Guarded a Dead Button", state: "waiting", credits: 4413, expected: 7800, ceiling: 10000, seconds: 0, updated: min(4), preview: null,
+        agents: [A("a1", "Reads the recording", "tool", "", "done", 1, 0, ""), A("a2", "Script writer", "model", "Opus 5.6", "waiting", 1, 1240, "The script waits for your approval"),
+          A("a3", "Voice", "tool", "", "waiting", 0, 0, ""), A("a4", "Allocator", "model", "Sonnet 5.6", "waiting", 0, 0, ""), A("a5", "Cutter", "crew", "Sonnet 5.6", "waiting", 0, 0, ""),
+          A("a6", "Effects", "model", "Sonnet 5.6", "waiting", 0, 0, ""), A("a7", "Side things", "model", "Sonnet 5.6", "waiting", 0, 0, ""), A("a8", "Captions", "tool", "", "waiting", 0, 0, ""), A("a9", "Final reviewer", "model", "Opus 5.6", "waiting", 0, 0, "")],
+        materials: [{ id: "m1", name: "round 14 full.mp4", kind: "video", size: 3221225472, from: "you", v: 1 }, { id: "m2", name: "The script", kind: "text", size: 2140, from: "Script writer", v: 2, state: "approval" }, { id: "m3", name: "What happened in the game", kind: "list", size: 6800, from: "Reads the recording", v: 1 }] },
+      { id: "v2", project: "mc", title: "Minecraft Recipes Are Broken", state: "working", credits: 5120, expected: 7600, ceiling: 9000, seconds: 22, updated: min(1), preview: { url: "", poster: "", seconds: 22 },
+        agents: [A("b1", "Planner", "model", "Sonnet 5.6", "done", 1, 610, ""), A("b2", "Plan judge", "model", "Sonnet 5.6", "done", 1, 190, ""), A("b3", "Set builder", "crew", "Sonnet 5.6", "done", 1, 880, ""),
+          A("b4", "Place judge", "crew", "Sonnet 5.6", "done", 1, 90, ""), A("b5", "Shot writer", "crew", "Sonnet 5.6", "working", 0.62, 3286, "Writing shot 21 of 33"), A("b6", "Films the stills", "tool", "", "working", 0.4, 0, "13 of 33 filmed"),
+          A("b7", "Shot judge", "crew", "Sonnet 5.6", "asked", 0.29, 64, "Asked you one question"), A("b8", "Films the video", "tool", "", "waiting", 0, 0, ""), A("b9", "Film judge", "crew", "Sonnet 5.6", "waiting", 0, 0, "")],
+        materials: [{ id: "m4", name: "script.txt", kind: "text", size: 3100, from: "you", v: 1 }, { id: "m5", name: "voice.mp3", kind: "sound", size: 1048576, from: "you", v: 1 }, { id: "m6", name: "The plan", kind: "list", size: 9100, from: "Planner", v: 2 }, { id: "m7", name: "Stills of the shots", kind: "pictures", size: 18874368, from: "Films the stills", v: 1 }] },
+      { id: "v3", project: "talk", title: "Why most channels stall at 10k", state: "done", credits: 612, expected: 700, ceiling: 1500, seconds: 58, updated: min(190), preview: { url: "", poster: "", seconds: 58 },
+        agents: [A("c1", "Transcript", "tool", "", "done", 1, 0, ""), A("c2", "Finds the moments", "model", "Opus 5.6", "done", 1, 310, ""), A("c3", "Cutter", "tool", "", "done", 1, 0, ""), A("c4", "Captions", "tool", "", "done", 1, 0, ""), A("c5", "Reviewer", "model", "Sonnet 5.6", "done", 1, 302, "")],
+        materials: [{ id: "m8", name: "episode 41.mp4", kind: "video", size: 5905580032, from: "you", v: 1 }, { id: "m9", name: "The final video", kind: "video", size: 24117248, from: "Cutter", v: 3 }] },
+      { id: "v4", project: "among", title: "The Vent Nobody Checked", state: "working", credits: 2980, expected: 7800, ceiling: 10000, seconds: 0, updated: min(2), preview: null,
+        agents: [A("a1", "Reads the recording", "tool", "", "done", 1, 0, ""), A("a2", "Script writer", "model", "Opus 5.6", "done", 1, 1310, ""), A("a3", "Voice", "tool", "", "stopped", 0.55, 0, "Stopped at the daily voice limit. Goes on at 09:00."),
+          A("a4", "Allocator", "model", "Sonnet 5.6", "working", 0.7, 420, "Giving each scene its footage"), A("a5", "Cutter", "crew", "Sonnet 5.6", "waiting", 0, 0, ""), A("a6", "Effects", "model", "Sonnet 5.6", "waiting", 0, 0, ""), A("a7", "Side things", "model", "Sonnet 5.6", "waiting", 0, 0, ""), A("a8", "Captions", "tool", "", "waiting", 0, 0, ""), A("a9", "Final reviewer", "model", "Opus 5.6", "waiting", 0, 0, "")],
+        materials: [{ id: "m10", name: "round 15 full.mp4", kind: "video", size: 2791728742, from: "you", v: 1 }, { id: "m11", name: "The script", kind: "text", size: 2260, from: "Script writer", v: 1 }] },
+      { id: "v5", project: "talk", title: "The one habit that fixed my editing", state: "new", credits: 0, expected: 700, ceiling: 1500, seconds: 0, updated: min(35), preview: null,
+        agents: [A("c1", "Transcript", "tool", "", "waiting", 0, 0, ""), A("c2", "Finds the moments", "model", "Opus 5.6", "waiting", 0, 0, ""), A("c3", "Cutter", "tool", "", "waiting", 0, 0, ""), A("c4", "Captions", "tool", "", "waiting", 0, 0, ""), A("c5", "Reviewer", "model", "Sonnet 5.6", "waiting", 0, 0, "")],
+        materials: [], needs: [{ id: "n1", name: "The conversation", kind: "video" }] },
+      { id: "v6", project: "mc", title: "Every Minecraft Boat Is Wrong", state: "stopped", credits: 1840, expected: 7600, ceiling: 9000, seconds: 0, updated: min(1300), preview: null,
+        agents: [A("b1", "Planner", "model", "Sonnet 5.6", "done", 1, 640, ""), A("b2", "Plan judge", "model", "Sonnet 5.6", "done", 1, 200, ""), A("b3", "Set builder", "crew", "Sonnet 5.6", "failed", 0.3, 1000, "The PC went to sleep in the middle of its work"), A("b5", "Shot writer", "crew", "Sonnet 5.6", "waiting", 0, 0, "")],
+        materials: [{ id: "m12", name: "script.txt", kind: "text", size: 2900, from: "you", v: 1 }] }],
+    inbox: [
+      { id: "i1", video: "v1", agent: "a2", kind: "approve", resource: "m2", title: "The script v2 waits for your approval", text: "Cold open on the dead button. 142 words, about 41 seconds at the narrator's pace. I kept the ending and changed only the two lines your note touched.", body: "I stood on a button that did nothing.\nFor four rounds.\nEverybody else ran tasks. I guarded a floor tile.\n...\nAnd the one time I stepped off, that was the round they needed it.", cost: "After your yes the voice is made (paid, about 900 credits) and five agents start from this text.", at: min(4), open: true },
+      { id: "i2", video: "v2", agent: "b7", kind: "question", title: "Giant button: small and far, or filling the frame?", text: "In shot 4 the button is 3 blocks wide and the camera stands 14 blocks away. The words say \"a button the size of a house\".", choices: ["Fill the frame", "Keep it far, add a figure for size", "Leave it"], guess: "Fill the frame", waits: false, cost: "I go on with my guess in 10 minutes. A different answer later re-films 3 shots (about 240 credits).", at: min(2), open: true },
+      { id: "i3", video: "v4", agent: "a3", kind: "told", title: "Stopped at the daily voice limit", text: "31 of 56 lines are spoken. The rest goes on by itself at 09:00. Nothing for you to do.", at: min(26), open: true },
+      { id: "i4", video: "v2", agent: "b5", kind: "credits", title: "Above the expected credits", text: "Shot writer has used 3,286 credits; 2,400 were expected for this step. The ceiling of the video is 9,000.", choices: ["Go on", "Stop this video"], guess: "Go on", cost: "Stopping keeps everything made so far.", at: min(7), open: true },
+      { id: "i5", video: "v6", agent: "b3", kind: "permission", title: "Go on after the PC slept?", text: "Set builder was cut off at 30 percent. 4 of 11 places are built and kept.", choices: ["Go on", "Not now"], cost: "Going on costs about 700 credits for the 7 places left.", at: min(1300), open: true },
+      { id: "i6", video: "v5", agent: "c1", kind: "give", title: "The conversation is missing", text: "This video cannot start without its recording.", needs: "n1", at: min(35), open: true },
+      { id: "i7", video: "v3", agent: "c5", kind: "told", title: "The video is ready", text: "58 seconds. I sent the cut back once for a caption that covered the speaker's mouth; it is repaired.", at: min(190), open: false, answer: "Seen" }],
+    chats: {
+      "v1/a2": [{ who: "you", text: "The second line is too slow. Get to the button faster.", at: min(31), reach: "video" }, { who: "Script writer", text: "Done with your note. I kept the rest and changed lines 2 and 3. The script v2 waits for your approval.", at: min(4) }],
+      "v2/b7": [{ who: "Shot judge", text: "Shot 4: the giant button is small and far away, and the label \"1 BUTTON\" is cut off at the right edge. I sent it back to Shot writer.", at: min(9) }],
+      "v3/c2": [{ who: "you", text: "Always open on the strongest sentence, not on the question that led to it.", at: min(400), reach: "always", reason: "People leave in the first two seconds" }, { who: "Finds the moments", text: "Kept as a rule of this project, with your reason. It held in this video: the cut opens on \"Most channels stall because they copy the wrong thing\".", at: min(398) }] },
+    uploads: [],
+    // the ONE agent the user talks with on the phone. It passes his words to the agents on the PC and brings back what they need from him.
+    // a line may carry: card (an inbox id, drawn as a decision or approval inside the talk), video (an id, drawn as a small preview or progress), file (a name he sent)
+    lead: { name: "Lead", state: "working", now: "Watching 2 videos", lines: [
+      { who: "you", text: "Make the boat one next. Same style as the recipes video.", at: min(1310) },
+      { who: "lead", text: "Started \"Every Minecraft Boat Is Wrong\" in Minecraft Short.", video: "v6", at: min(1309) },
+      { who: "lead", text: "The PC went to sleep while the sets were being built. 4 of 11 are kept.", card: "i5", at: min(1300) },
+      { who: "lead", text: "\"Why most channels stall at 10k\" is ready. 58 seconds.", video: "v3", at: min(190) },
+      { who: "you", text: "The second line of the button script is too slow.", at: min(31) },
+      { who: "lead", text: "Told the Script writer. It changed two lines and kept the rest.", card: "i1", at: min(4) },
+      { who: "lead", text: "One thing in the recipes video:", card: "i2", at: min(2) }] }
+  };
+  var sleep = function (ms) { return new Promise(function (f) { setTimeout(f, ms); }); };
+  var find = function (L, id) { return L.filter(function (x) { return x.id === id; })[0]; };
+  var D = {                                                                 // what each action does to the made-up data
+    signin: function (a) { demo.signed = true; }, signout: function () { demo.signed = false; demo.paired = false; },
+    pair: function (a) { if (!/^\d{6}$/.test(String(a.code || ""))) throw new Error("That code is not six digits."); demo.paired = true; }, unpair: function () { demo.paired = false; },
+    approve: function (a) { var i = find(demo.inbox, a.id), v = find(demo.videos, i.video); i.open = false; demo.lead.lines.push({ who: "lead", text: "Approved. The next agents have started.", at: min(0) }); i.answer = "Approved"; v.state = "working"; find(v.agents, i.agent).state = "done"; var n = v.agents[v.agents.indexOf(find(v.agents, i.agent)) + 1]; if (n) { n.state = "working"; n.work = "Started after your yes"; } },
+    answer: function (a) { var i = find(demo.inbox, a.id); i.open = false; demo.lead.lines.push({ who: "lead", text: "Done: " + (a.choice || a.text || "seen") + ".", at: min(0) }); i.answer = a.choice || a.text || "Seen"; var v = find(demo.videos, i.video), g = find(v.agents, i.agent); if (g && g.state === "asked") { g.state = "working"; g.work = "Going on with your answer"; } if (i.kind === "permission" && a.choice === "Go on") { v.state = "working"; g.state = "working"; } if (a.choice === "Stop this video") v.state = "stopped"; },
+    note: function (a) { var k = a.video + "/" + a.agent, v = find(demo.videos, a.video), g = find(v.agents, a.agent); (demo.chats[k] = demo.chats[k] || []).push({ who: "you", text: a.text, at: min(0), reach: a.reach || "video", reason: a.reason || "" }); demo.chats[k].push({ who: g.name, text: a.reach && a.reach !== "video" ? "Kept as a rule (" + a.reach + ")" + (a.reason ? ", with your reason" : "") + ". I change only what it touches." : "Got it. I keep my work and change only what your note touches.", at: min(0) }); },
+    say: function (a) { var L = demo.lead.lines, t = String(a.text || ""); L.push({ who: "you", text: t, file: a.file || "", video: a.video || "", at: min(0) }); L.push({ who: "lead", text: a.file ? "Got " + a.file + ". Which video is it for?" : /stop/i.test(t) ? "Which video should stop?" : "On it. I will come back when there is something to decide.", at: min(0) }); },
+    run: function (a) { var v = find(demo.videos, a.video); v.state = "working"; var g = v.agents.filter(function (x) { return x.state !== "done"; })[0]; if (g) { g.state = "working"; g.work = "Started"; } }, stop: function (a) { find(demo.videos, a.video).state = "stopped"; },
+    new_video: function (a) { var p = find(demo.projects, a.project), old = demo.videos.filter(function (v) { return v.project === a.project; })[0], id = "v" + (demo.videos.length + 1); demo.videos.unshift({ id: id, project: a.project, title: a.title || "New video", state: "new", credits: 0, expected: old ? old.expected : 0, ceiling: old ? old.ceiling : 0, seconds: 0, updated: min(0), preview: null, agents: (old ? old.agents : []).map(function (g) { return A(g.id, g.name, g.kind, g.model, "waiting", 0, 0, ""); }), materials: [] }); return { video: id }; }
+  };
+  var live = function (path, o) { o = o || {}; o.headers = Object.assign({ "X-Phone": link.token || "" }, o.headers || {}); return fetch(link.base + "/phone/" + path, o).then(function (r) { if (r.status === 401) { link.token = ""; save(); } if (!r.ok) return r.text().then(function (t) { throw new Error(t || "The PC did not answer (" + r.status + ")"); }); return r.json(); }, function () { throw new Error("The PC cannot be reached."); }); };
+  var save = function () { try { localStorage.setItem(KEY, JSON.stringify(link)); } catch (e) { } };
+  window.PhoneAPI = {
+    mode: function () { return link.base ? "live" : "demo"; },
+    connect: function (base) { link = base ? { base: String(base).replace(/\/+$/, "") } : {}; save(); },                 // "" goes back to the demo
+    state: function () { return link.base ? live("state") : sleep(60).then(function () { return JSON.parse(JSON.stringify(demo)); }); },
+    do: function (what, body) {
+      if (link.base) return live("do/" + what, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) }).then(function (r) { if (what === "pair" && r.token) { link.token = r.token; save(); } return r; });
+      return sleep(120).then(function () { if (!D[what]) throw new Error("Unknown: " + what); var r = D[what](body || {}) || {}; demo.v++; r.ok = true; return r; });
+    },
+    upload: function (video, file, need, heard) {                             // need: the id of a missing material, or "". heard({have, size, done})
+      var size = file.size, name = file.name, PIECE = 4 * 1024 * 1024;
+      if (!link.base) return (function step(have) { heard && heard({ have: have, size: size, done: have >= size }); if (have >= size) { var v = find(demo.videos, video); v.materials.push({ id: "m" + Date.now(), name: name, kind: /^video/.test(file.type) ? "video" : /^audio/.test(file.type) ? "sound" : /^image/.test(file.type) ? "picture" : "file", size: size, from: "you", v: 1 }); if (need) { v.needs = (v.needs || []).filter(function (n) { return n.id !== need; }); demo.inbox.forEach(function (i) { if (i.needs === need) { i.open = false; i.answer = "Given"; } }); } demo.v++; return Promise.resolve({ ok: true }); } return sleep(250).then(function () { return step(Math.min(size, have + Math.max(PIECE, size / 12))); }); })(0);
+      return live("upload/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ video: video, name: name, size: size, need: need || "" }) }).then(function (u) {
+        return (function step(have) { heard && heard({ have: have, size: size, done: have >= size }); if (have >= size) return { ok: true, id: u.id };
+          return live("upload/" + u.id + "?at=" + have, { method: "PUT", headers: { "Content-Type": "application/octet-stream" }, body: file.slice(have, have + PIECE) }).then(function (r) { return step(r.have); }, function () { return sleep(3000).then(function () { return live("upload/" + u.id); }).then(function (r) { return step(r.have); }); }); })(u.have || 0); });
+    },
+    preview: function (video) { return link.base ? link.base + "/phone/preview?video=" + encodeURIComponent(video) + "&t=" + encodeURIComponent(link.token || "") : ""; },
+    resource: function (video, id) { return link.base ? live("resource?video=" + encodeURIComponent(video) + "&id=" + encodeURIComponent(id)) : sleep(60).then(function () { var i = demo.inbox.filter(function (x) { return x.resource === id; })[0]; return { text: i ? i.body : "(made-up material: nothing to show)" }; }); }
+  };
+})();
+</script>
+<script>
+// Stand-in frames for the made-up videos: plain flat scenes (360 x 640), tinted per project. The subject stands in the middle band
+// (y 222 to 417), so the same drawing works as a tall tile and as a wide cover. A real poster always replaces them.
+(function () {
+  var R = function (x, y, w, h, f, r) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + f + '"' + (r ? ' rx="' + r + '"' : "") + "/>"; };
+  var P = function (p, f) { return '<polygon points="' + p + '" fill="' + f + '"/>'; };
+  var E = function (x, y, a, b, f) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + a + '" ry="' + b + '" fill="' + f + '"/>'; };
+  var D = function (d, f) { return '<path d="' + d + '" fill="' + f + '"/>'; };
+  var box = function (x, y, w, h, d, a, b, c) { var k = d / 2; return P([x, y, x + d, y - k, x + w + d, y - k, x + w, y].join(" "), b) + P([x + w, y, x + w + d, y - k, x + w + d, y + h - k, x + w, y + h].join(" "), c) + R(x, y, w, h, a); };
+  var many = function (n, f) { var s = ""; for (var i = 0; i < n; i++) s += f(i); return s; };
+  var SCENE = {
+    v1: function () {                                                        // a room, one button nobody needs
+      return R(0, 0, 360, 640, "#4a332c") + R(0, 0, 360, 118, "#2b1f1c") + R(96, 96, 168, 12, "#d0a78a") +
+        R(18, 146, 98, 200, "#583d34") + R(130, 146, 100, 200, "#3a2823") + R(244, 146, 98, 200, "#583d34") + R(142, 160, 76, 186, "#2a1d1a") + R(30, 166, 74, 44, "#6b4a3e") + R(256, 166, 74, 44, "#6b4a3e") + R(40, 178, 34, 6, "#c98a6b") + R(266, 178, 50, 6, "#c98a6b") + R(266, 190, 30, 6, "#a06c55") +
+        R(0, 346, 360, 12, "#8a5a45") + R(0, 358, 360, 282, "#5d4137") + P("96 358 132 358 60 640 0 640 0 560", "#67493e") + P("228 358 264 358 360 560 360 640 300 640", "#67493e") + P("0 440 360 440 360 446 0 446", "#4c342c") + P("0 540 360 540 360 548 0 548", "#4c342c") +
+        P("108 384 252 384 284 446 76 446", "#93674f") + E(180, 418, 62, 17, "#4c342c") + D("M126 336V412a54 15 0 0 0 108 0V336z", "#a99b92") + D("M190 336V427a54 15 0 0 0 44-15V336z", "#877a72") + E(180, 336, 54, 16, "#c9bcb2") + D("M142 318V334a38 11 0 0 0 76 0V318z", "#a8432f") + E(180, 317, 38, 12, "#d8694c"); },
+    v4: function () {                                                        // a corridor, a hatch left open in the wall
+      return R(0, 0, 360, 640, "#241a19") + P("0 0 360 0 236 200 124 200", "#33251f") + P("140 20 220 20 200 150 160 150", "#cfa587") + P("0 0 124 200 124 402 0 640", "#59403a") + P("360 0 236 200 236 402 360 640", "#4a342f") + P("124 402 236 402 360 640 0 640", "#6b4c41") +
+        P("152 402 208 402 236 640 124 640", "#7b5849") + R(124, 200, 112, 202, "#38292a") + R(148, 240, 64, 162, "#b0745a") + R(156, 250, 48, 152, "#d39a78") + R(178, 250, 4, 152, "#b0745a") +
+        P("360 214 236 262 236 274 360 238", "#8a5a48") + P("360 262 236 288 236 296 360 280", "#6e4839") +
+        P("4 222 108 251 108 367 4 422", "#8a6a5c") + P("14 240 98 263 98 357 14 400", "#120c0d") + many(3, function (i) { var a = 246 + i * 27, b = 267 + i * 16; return P([14, a, 98, b, 98, b + 9, 14, a + 15].join(" "), "#b8a99e"); }) + P("14 330 24 326 92 402 80 408", "#b8a99e") + P("108 367 108 376 4 434 4 422", "#33251f") +
+        P("270 330 330 344 330 388 270 364", "#2a1d1c") + P("278 342 306 348 306 354 278 348", "#7fb08f") + P("278 354 320 364 320 370 278 360", "#8a5a48"); },
+    v2: function () {                                                        // a button the size of a house
+      return R(0, 0, 360, 640, "#4d7f86") + R(0, 0, 360, 150, "#447279") + R(268, 86, 52, 52, "#ddd19a") + R(24, 122, 110, 18, "#7fa5a8") + R(54, 106, 60, 16, "#7fa5a8") + R(196, 196, 84, 14, "#6f989c") +
+        R(0, 322, 70, 90, "#3c6a62") + R(40, 296, 90, 116, "#366158") + R(230, 310, 60, 100, "#3c6a62") + R(280, 286, 80, 124, "#366158") + R(0, 392, 360, 130, "#548a4e") + R(0, 392, 360, 8, "#6aa35f") +
+        many(12, function (i) { return R((i * 83) % 340, 412 + (i * 37) % 92, 22, 10, i % 2 ? "#4a7d46" : "#61985a"); }) + R(0, 522, 360, 118, "#6b4f38") + many(12, function (i) { return R((i * 67) % 340, 532 + (i * 29) % 92, 24, 14, i % 2 ? "#5c4330" : "#7a5c43"); }) + many(9, function (i) { return R(i * 42, 522, 22, 12, "#548a4e"); }) +
+        box(64, 276, 176, 126, 48, "#9a9c96", "#bfc1ba", "#73756f") + many(9, function (i) { return R(74 + (i * 53) % 142, 288 + (i * 31) % 98, 22, 12, i % 2 ? "#8b8d87" : "#a9aba4"); }) + P("64 402 240 402 288 378 300 384 246 412 64 412", "#416f3e") +
+        box(318, 372, 8, 32, 4, "#6b4f38", "#7a5c43", "#523b29") + box(304, 340, 34, 34, 10, "#3f7440", "#5a9455", "#315c34") + R(20, 376, 5, 28, "#8a6a48") + R(40, 376, 5, 28, "#8a6a48") + R(14, 382, 36, 5, "#a17f59") + R(14, 393, 36, 5, "#a17f59"); },
+    v6: function () {                                                        // a boat of planks on flat water
+      return R(0, 0, 360, 640, "#5a7f8c") + R(0, 0, 360, 130, "#4e7280") + R(46, 104, 48, 48, "#e0cf9b") + R(190, 142, 120, 18, "#83a3ad") + R(222, 126, 58, 16, "#83a3ad") + R(0, 262, 110, 48, "#46705f") + R(30, 244, 54, 20, "#46705f") + R(250, 254, 110, 56, "#3d6456") + R(290, 236, 70, 20, "#3d6456") +
+        R(0, 302, 360, 338, "#2f6474") + R(0, 302, 360, 8, "#5f94a0") + many(20, function (i) { return R((i * 97) % 330, 322 + i * 16, 44 + (i * 13) % 40, 5, i % 3 ? "#3a7485" : "#2a5a69"); }) +
+        R(76, 392, 226, 12, "#234d5a") + R(100, 412, 180, 8, "#275462") + box(74, 334, 190, 56, 40, "#9a7449", "#4f3823", "#6f5232") + R(74, 350, 190, 4, "#7f5e3a") + R(74, 370, 190, 4, "#7f5e3a") + R(120, 334, 4, 16, "#7f5e3a") + R(196, 354, 4, 16, "#7f5e3a") +
+        box(66, 312, 22, 62, 40, "#ab8455", "#c29a68", "#7a5b38") + box(250, 312, 22, 62, 40, "#ab8455", "#c29a68", "#7a5b38") + P("150 300 158 296 214 400 204 404", "#c29a68") + P("200 396 216 390 230 416 212 420", "#ab8455"); },
+    v3: function () {                                                        // one speaker, a microphone, two lines of captions
+      return R(0, 0, 360, 640, "#33425c") + R(22, 96, 112, 190, "#50688d") + R(74, 96, 6, 190, "#33425c") + R(22, 188, 112, 6, "#33425c") + R(238, 262, 104, 8, "#5b6f92") + R(250, 220, 14, 42, "#8a6a5a") + R(267, 212, 12, 50, "#7d8fae") + R(282, 226, 16, 36, "#a4785f") + R(304, 236, 26, 26, "#5f7f78") + R(238, 160, 104, 8, "#5b6f92") + R(252, 124, 40, 36, "#46597a") + R(300, 118, 12, 42, "#7d8fae") +
+        '<g transform="translate(180 296) scale(.72) translate(-180 -312)">' + D("M66 640V486q0-72 76-80h76q76 8 76 80v154z", "#748bb3") + D("M154 406h52l-26 36z", "#dfe4ec") + R(160, 350, 40, 62, "#b38d77", 12) + R(142, 254, 76, 116, "#cda58d", 36) + D("M136 306q-6-68 44-68t44 68q-8-32-28-36-34 4-46-4-10 10-14 40z", "#3a2f33") + D("M134 312q-6-84 46-84t46 84h-9q4-74-37-74t-37 74z", "#1c2433") + R(126, 296, 18, 40, "#1c2433", 8) + R(216, 296, 18, 40, "#1c2433", 8) +
+        P("360 470 272 412 278 402 360 454", "#1c2433") + R(250, 340, 34, 70, "#1c2433", 17) + R(250, 372, 34, 5, "#8fa3c6") + "</g>" + R(0, 462, 360, 178, "#4a3c3c") + R(0, 462, 360, 10, "#6b5550") + R(66, 502, 228, 32, "#eceef1", 5) + R(104, 542, 152, 32, "#eceef1", 5) + R(80, 514, 200, 8, "#33425c", 4) + R(118, 554, 124, 8, "#33425c", 4); },
+    v5: function () {                                                        // a desk at night, an editor open on the screen
+      return R(0, 0, 360, 640, "#2a364d") + R(34, 90, 84, 112, "#3a4a68") + R(44, 100, 64, 92, "#50688d") + R(236, 128, 96, 8, "#4b5d7e") + R(246, 92, 14, 36, "#7d8fae") + R(264, 100, 12, 28, "#a4785f") + R(284, 84, 16, 44, "#5b6f92") +
+        P("292 238 336 262 360 402 236 402", "#46587a") + R(66, 226, 196, 132, "#10151f", 6) + R(74, 234, 180, 76, "#50688d") + D("M104 310v-20q0-22 24-22t24 22v20z", "#cda58d") + R(118, 244, 20, 26, "#cda58d", 9) + R(170, 250, 66, 8, "#dfe4ec") + R(170, 266, 44, 8, "#8fa3c6") +
+        R(74, 316, 60, 10, "#d08a6c") + R(138, 316, 38, 10, "#a4785f") + R(180, 316, 74, 10, "#d08a6c") + R(74, 330, 180, 8, "#5f9a86") + R(74, 342, 104, 8, "#8fa3c6") + R(160, 312, 2, 42, "#eceef1") + R(150, 358, 28, 28, "#1a2130") + R(122, 384, 84, 8, "#1a2130") +
+        P("284 226 306 214 328 250 288 262", "#e6cf9c") + P("300 222 306 218 326 330 320 332", "#7d8fae") + P("326 326 332 330 312 392 304 392", "#7d8fae") + R(292, 390, 40, 8, "#7d8fae") + R(28, 358, 24, 34, "#c9806a", 4) + R(0, 392, 360, 18, "#8c6a55") + R(0, 410, 360, 230, "#1f2839") + R(30, 410, 14, 230, "#6b5040") + R(316, 410, 14, 230, "#6b5040") + R(118, 470, 124, 150, "#3a4a68", 22) + R(170, 610, 20, 30, "#141a26"); }
+  };
+  var TONE = { among: ["#4a332c", "#5d4137", "#93674f", "#c9bcb2", "#6b4a3e"], mc: ["#4d7f86", "#548a4e", "#9a7449", "#c29a68", "#6f5232"], talk: ["#33425c", "#1f2839", "#748bb3", "#8fa3c6", "#50688d"], none: ["#30353d", "#262a30", "#5a626d", "#7a838f", "#454c56"] };
+  // a video without a drawing of its own: its project's colours, blocks placed by its id
+  var plain = function (v) { var t = TONE[v.project] || TONE.none, n = 7; String(v.id).split("").forEach(function (c) { n = (n * 31 + c.charCodeAt(0)) % 997; }); return R(0, 0, 360, 640, t[0]) + R(0, 396, 360, 244, t[1]) + many(3, function (i) { var w = 54 + (n * (i + 3)) % 50, h = 46 + (n * (i + 5)) % 90; return box(24 + i * 104, 420 - h + i * 8, w, h, 24, t[2], t[3], t[4]); }); };
+  window.scene = function (v) { return '<svg class="sc" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + (PhoneAPI.mode() === "demo" && SCENE[v.id] || function () { return plain(v); })() + "</svg>"; };
+})();
+</script>
+<script>
+// Design H: the owner's four places, with D and E's blocks and the first round's substance. Everything is drawn from PhoneAPI.state();
+// the page itself only remembers what is open, what was just touched and what is being sent.
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, app = $("app"), view = $("view"), Q = new URLSearchParams(location.search);
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+  var svg = function (d, c) { return '<svg viewBox="0 0 24 24" aria-hidden="true"' + (c ? ' class="' + c + '"' : "") + ">" + d + "</svg>"; };
+  var I = { back: svg('<path d="M15 5l-7 7 7 7"/>'), next: svg('<path d="M9 5l7 7-7 7"/>', "nx"), x: svg('<path d="M6 6l12 12M18 6L6 18"/>'), plus: svg('<path d="M12 5v14M5 12h14"/>'), send: svg('<path d="M12 19V5M6 11l6-6 6 6"/>'),
+    play: svg('<path d="M8 5.5v13l11-6.5z"/>'), pause: svg('<path d="M7 5.5h3.500v13H7zM13.500 5.500H17v13h-3.500z"/>'), ok: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', "ok"), file: svg('<path d="M7 3.500h7l4 4v13H7zM14 3.500v4h4"/>'),
+    profile: svg('<circle cx="12" cy="8.5" r="3.75"/><path d="M4.75 20c.7-3.6 3.6-5.5 7.250-5.500s6.550 1.900 7.250 5.500"/>'),
+    lead: svg('<circle cx="12" cy="6" r="2.750"/><circle cx="5.500" cy="18" r="2.250"/><circle cx="18.500" cy="18" r="2.250"/><path d="M12 8.750V12M5.500 15.750V14a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1.750"/>'),
+    bell: svg('<path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.500 2 6.500H4S6 15 6 10zM10 19.750a2.200 2.200 0 0 0 4 0"/>'),
+    folder: svg('<rect x="3.500" y="8.500" width="17" height="11.500" rx="2"/><path d="M6 5.750h12M8.500 3.250h7"/>') };
+  var WORKS = '<span class="works" aria-hidden="true"><i></i><i></i><i></i><i></i></span>', GRAB = '<div class="grab" data-act="close"><i></i></div>';
+  // the made-up notifications said shorter; any other is drawn with its own words, two lines of them, the rest behind a touch
+  var SHORT = {
+    "Giant button: small and far, or filling the frame?": ["How big should the button look?", "Goes with its guess in 10 minutes. Changing it later costs 240 credits."],
+    "The script v2 waits for your approval": ["Approve the new script?", "Makes the voice: about 900 credits."],
+    "Above the expected credits": ["Keep spending on this video?", "This step used 3,286 credits, not 2,400."],
+    "Go on after the PC slept?": ["Go on after the PC slept?", "The 7 places left cost about 700 credits."],
+    "The conversation is missing": ["Send the conversation", "The video starts when it arrives."],
+    "Stopped at the daily voice limit": ["Voice goes on at 09:00", ""] };
+  var WORD = { waiting: "Waits for you", working: "Working", done: "Ready", "new": "New", stopped: "Stopped", failed: "Failed" };
+  var AWORD = { waiting: "Waiting", working: "Working", asked: "Asks you", done: "Done", stopped: "Stopped", failed: "Failed" };
+  var REACH = [["video", "This video"], ["kind", "This kind"], ["always", "Always"]];
+  var TAB = { profile: "profile", assistant: "assistant", notifications: "notifications", projects: "projects", skill: "projects", video: "projects" };
+  var DEEP = { projects: 1, skill: 2, video: 3, watch: 4 };
+  var calm = matchMedia("(prefers-reduced-motion:reduce)");
+
+  var S = null, base = "", param = "", over = "", drawn = {}, open = null, kept = {}, told = {}, sending = [], files = [], fresh = [], fileFor = "", seen = null, known = null, holdTill = 0, quietTill = 0, bannerTo = "", bannerT = 0, playT = 0, reach = "video", draft = "", making = false, all = false, tops = {}, from = null, pushed = false;
+  var by = function (L, id) { return (L || []).filter(function (x) { return x.id === id; })[0]; };
+  var video = function (id) { return by(S.videos, id); }, item = function (id) { return by(S.inbox, id); }, project = function (id) { return by(S.projects, id); };
+  var agent = function (v, id) { return by((v || {}).agents, id) || {}; };
+  var newest = function (a, b) { return a.at < b.at ? 1 : a.at > b.at ? -1 : 0; };
+  var latest = function (L) { return L.slice().sort(function (a, b) { return a.updated < b.updated ? 1 : -1; }); };
+  var put = function (el, html) { if (el && drawn[el.id] !== html) { drawn[el.id] = html; el.innerHTML = html; return true; } };
+  var go = function (h, instead) { pushed = !instead && location.hash !== "#" + h && /^(text|notyet|agent|new|fix|which|watching)\b/.test(h); if (instead || location.hash === "#" + h) history.replaceState(null, "", "#" + h); else history.pushState(null, "", "#" + h); draw(true); };
+  var here = function () { return base + (param ? "/" + param : ""); };
+  var kindOf = function (i) { return i.kind === "approve" ? "approve" : (i.choices || []).length ? "choose" : i.kind === "give" ? "give" : ""; };
+  var waits = function (i) { return i.open && !!kindOf(i) && !told[i.id]; };
+  var waiting = function (test) { return S.inbox.filter(function (i) { return waits(i) && (!test || test(i)); }).sort(newest); };
+  var made = function (i) { return i.title.replace(/( v\d+)? waits for your approval$/, ""); };
+  var low = function (s) { return s.charAt(0).toLowerCase() + s.slice(1); };
+  var num = function (n) { return Number(n || 0).toLocaleString("en-US"); };
+  var words = function (i) { return SHORT[i.title] || [made(i) !== i.title ? "Approve " + low(made(i)) + "?" : i.title, i.cost || i.text || ""]; };
+  var ago = function (t) { var m = Math.max(0, Math.round((Date.now() - new Date(t)) / 60000)); return m < 1 ? "now" : m < 60 ? m + " min" : m < 1440 ? Math.floor(m / 60) + " h" : Math.floor(m / 1440) + " d"; };
+  var share = function (v) { return v.state === "done" ? 1 : v.agents.length ? v.agents.reduce(function (n, a) { return n + (a.share || 0); }, 0) / v.agents.length : 0; };
+  var clock = function (s) { return s ? Math.floor(s / 60) + ":" + ("0" + Math.round(s % 60)).slice(-2) : ""; };
+  var bar = function (n) { return '<div class="bar"><i style="width:' + Math.round(n * 100) + '%"></i></div>'; };
+  var many = function (n, w) { return n + " " + w + (n === 1 ? "" : "s"); };
+  var busy = function (v) { return v.agents.filter(function (g) { return g.state === "working"; }).sort(function (x, y) { return y.share - x.share; })[0]; };
+  var doing = function (v) {                                                 // one line of what a video does now
+    var a = busy(v), f = v.agents.filter(function (g) { return g.state === "failed" || g.state === "stopped"; })[0], left = v.agents.filter(function (g) { return g.state !== "done"; });
+    if (v.state === "working") return a ? a.work || a.name : "";
+    if (v.state === "done") return clock(v.seconds) ? v.seconds + " seconds" : "";
+    if (v.state === "waiting") { var w = waiting(function (i) { return i.video === v.id; })[0]; return w ? agent(v, w.agent).name + " asks you" : ""; }
+    if (v.state === "new") return (v.needs || []).length ? v.needs[0].name + " is missing" : "Not started";
+    return f ? f.name + " " + f.state : left.length + " agents left";
+  };
+  var asks = function (v, g) { return waiting(function (i) { return i.video === v.id && i.agent === g.id && /^(approve|question|give)$/.test(i.kind); }).length > 0; };
+  var stateOf = function (v, g) { return asks(v, g) ? "asked" : g.state === "asked" ? "working" : g.state; };
+  var strip = function (v) { return '<div class="strip">' + v.agents.map(function (g) { var s = stateOf(v, g), part = s === "working" || s === "stopped" || s === "failed"; return '<i class="' + s + '">' + (part ? '<b style="width:' + Math.round(Math.max(.08, g.share || 0) * 100) + '%"></b>' : "") + "</i>"; }).join("") + "</div>"; };
+  var credits = function (v) { var top = Math.max(v.ceiling || 0, v.expected || 0, v.credits, 1); return '<div class="cr"><i style="width:' + 100 * v.credits / top + '%"' + (v.expected && v.credits > v.expected ? ' class="more"' : "") + "></i>" + (v.expected ? '<b style="left:' + 100 * v.expected / top + '%"></b>' : "") + "</div>"; };
+  var live = function () { return S.videos.filter(function (v) { return v.state === "working"; }); };
+  var now = function () { return /^Watching/.test(S.lead.now || "") && live().length ? "Watching " + many(live().length, "video") : /^Watching/.test(S.lead.now || "") ? "" : S.lead.now || ""; };
+
+  // a frame: the real poster when there is one, otherwise a stand-in scene
+  function pic(v) { var p = v.preview || {}; return p.poster ? '<img alt="" src="' + esc(p.poster) + '">' : scene(v); }
+  function thumb(v) { return '<span class="th">' + pic(v) + "</span>"; }
+
+  // a list whose rows keep their element, so that a block can open, settle and arrive softly
+  function sync(box, rows, first) {
+    if (!box) return; var old = {}, grew = false; [].forEach.call(box.children, function (c) { old[c._k] = c; });
+    rows.forEach(function (r, n) {
+      var c = old[r[0]]; delete old[r[0]];
+      if (!c) { c = document.createElement("div"); c._k = r[0]; c.className = r[1] + (first ? "" : " in"); c.innerHTML = r[2]; grew = true; }
+      else if (c._c !== r[1] || c._h !== r[2]) {
+        var turned = c._c !== r[1], h0 = turned && c.offsetHeight, i = c.querySelector(".bar i"), w = i && /width:(\d+)%/.exec(r[2]);
+        if (turned) c.className = r[1];
+        if (w && c._h.replace(/width:\d+%/, "") === r[2].replace(/width:\d+%/, "")) i.style.width = w[1] + "%"; else if (c._h !== r[2]) c.innerHTML = r[2];
+        if (turned && !calm.matches && c.animate) { c.animate([{ height: h0 + "px", overflow: "hidden" }, { height: c.offsetHeight + "px", overflow: "hidden" }], { duration: 230, easing: "cubic-bezier(.2,.7,.2,1)" }); [].forEach.call(c.children, function (x) { x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 230 }); }); }
+      }
+      c._c = r[1]; c._h = r[2];
+      if (box.children[n] !== c) box.insertBefore(c, box.children[n] || null);
+    });
+    Object.keys(old).forEach(function (k) { old[k].remove(); });
+    return grew;
+  }
+
+  // ---- the block: one thing an agent wants, with its answers
+  function buttons(i) {
+    var k = kindOf(i), g = i.guess, up = sending.filter(function (u) { return u.card === i.id; })[0], id = esc(i.id);
+    if (k === "approve") return '<div class="pick two"><button class="b main" data-act="yes" data-id="' + id + '"><span>Approve</span></button><button class="b" data-go="notyet/' + id + '"><span>Not yet</span></button></div>';
+    if (k === "give") return up ? '<div class="upl"><span>' + esc(up.name) + "</span>" + bar(up.have) + "</div>" : '<div class="pick"><button class="b main mid" data-act="give" data-id="' + id + '"><span>Choose the file</span></button></div>';
+    if (k !== "choose") return "";
+    var two = i.choices.length === 2 && i.choices.join("").length < 26;
+    return '<div class="pick' + (two ? " two" : "") + '">' + i.choices.map(function (c, n) { return '<button class="b' + (c === g || (!g && !n && i.kind === "permission") ? " main" : "") + '" data-act="choose" data-id="' + id + '" data-n="' + n + '"><span>' + esc(c) + "</span>" + (c === g && !two ? "<small>its guess</small>" : "") + "</button>"; }).join("") + "</div>";
+  }
+  var said = function (i) { return told[i.id] ? "Not yet" : i.answer && i.answer !== "Seen" ? i.answer : ""; };
+  function inside(i, v) {
+    var w = words(i), h = '<p class="p">' + esc(w[1]) + "</p>";
+    if (i.kind === "approve" && i.body) h = '<button class="quote" data-go="text/' + esc(i.id) + '"><span>' + esc(i.body.split("\n").slice(0, 2).join("\n")) + "</span><em>Read " + esc(low(made(i))) + I.next + "</em></button>" + h;
+    if (i.kind === "credits" && v.ceiling) h += '<div class="spent">' + credits(v) + "<span>" + num(v.credits) + "</span><span>" + num(v.ceiling) + " ceiling</span></div>";
+    return h + buttons(i);
+  }
+  function block(i) {                                                        // in Notifications: whose it is, what it asks, the answers
+    var v = video(i.video) || { agents: [], id: i.video }, w = words(i), id = esc(i.id);
+    if (!waits(i)) return ["i" + i.id, "n quiet" + (kept[i.id] ? " fresh" : ""), '<button class="line" data-go="video/' + esc(v.id) + '">' + (said(i) ? I.ok : '<i class="dot ' + (v.state === "done" ? "done" : "stopped") + '"></i>') + '<span class="duo"><b>' + esc(w[0]) + "</b><small>" + esc(said(i) || v.title) + "</small></span><time>" + ago(i.at) + "</time></button>"];
+    return ["i" + i.id, "n", '<div class="h"><button class="tv" data-go="video/' + esc(v.id) + '" aria-label="' + esc(v.title) + '">' + thumb(v) + '</button><button class="tt" data-go="text/' + id + '"><span class="m"><span>' + esc(agent(v, i.agent).name) + "</span><time>" + ago(i.at) + '</time></span><span class="of">' + esc(v.title) + '</span></button></div><button class="t" data-go="text/' + id + '">' + esc(w[0]) + "</button>" + inside(i, v)];
+  }
+  function own(i, one) {                                                     // on a video's page: closed to one line until it is touched
+    var v = video(i.video), w = words(i), id = esc(i.id), is = waits(i) && (one || open === i.id);
+    if (!waits(i)) return ["i" + i.id, "n quiet fresh", '<div class="line">' + I.ok + '<span class="duo"><b>' + esc(w[0]) + "</b><small>" + esc(said(i)) + "</small></span></div>"];
+    if (!is) return ["i" + i.id, "n shut", '<button class="line" data-act="open" data-id="' + id + '"><i class="dot asked"></i><span class="duo"><b>' + esc(w[0]) + "</b><small>" + esc(agent(v, i.agent).name) + "</small></span>" + I.next + "</button>"];
+    return ["i" + i.id, "n", '<button class="tt solo" data-go="text/' + id + '"><span class="m"><i class="dot asked"></i><span>' + esc(agent(v, i.agent).name) + "</span><time>" + ago(i.at) + '</time></span></button><button class="t" data-go="text/' + id + '">' + esc(w[0]) + "</button>" + inside(i, v)];
+  }
+
+  // ---- the screens
+  var SCREEN = {
+    signin: function () { return '<form class="plain" id="signin"><h1>Sign in</h1><input class="field" id="email" type="email" required autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email"><button class="b main mid">Continue</button><p class="err" role="alert"></p></form>'; },
+    pair: function () { return '<div class="head"><button class="ic" data-act="signout" aria-label="Back">' + I.back + '</button></div><form class="plain" id="pair"><h1>Type the code your PC shows</h1><div class="code"><span class="here"></span><span></span><span></span><span></span><span></span><span></span><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Code"></div><p class="err" role="alert"></p></form>'; },
+    lock: function () {
+      var d = new Date(), i = waiting()[0], n = S.inbox.filter(function (x) { return !kindOf(x) && (video(x.video) || {}).state === "done"; }).sort(newest)[0];
+      var push = function (x, to) { var v = video(x.video); return '<button class="push" data-go="' + to + '">' + thumb(v) + "<span><u>" + esc(agent(v, x.agent).name) + "<i>" + ago(x.at) + "</i></u><b>" + esc(words(x)[0]) + "</b><em>" + esc(v.title) + "</em></span></button>"; };
+      return '<div class="lock"><div class="day">' + d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) + '</div><div class="clock">' + d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2) + "</div>" + (i ? push(i, "notifications/" + esc(i.id)) : "") + (n ? push(n, "video/" + esc(n.video)) : "") + "</div>"; },
+    profile: function () {
+      var a = S.account, p = S.pc, L = p.limits || {}, day = a.renews && new Date(a.renews).toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+      var lim = function (t, n) { return n == null ? "" : '<div class="lim"><span>' + t + "</span>" + bar(n / 100) + "<em>" + n + "%</em></div>"; };
+      return '<div class="head"><h1>' + esc(a.name || a.email) + '</h1></div><div class="scroll acc" id="scroll"><div class="card"><div class="big">' + (a.credits === "" || a.credits == null ? "–" : num(a.credits)) + '</div><p>credits left</p><div class="set"><span>Used this month</span><em>' + num(a.spent_month) + '</em></div><div class="set"><span>' + esc(a.plan) + " plan</span><em>" + (day ? "Renews " + day : "") + '</em></div></div><div class="card"><div class="pc"><i class="dot ' + (p.state === "on" ? "done" : "stopped") + '"></i><b>' + esc(p.name) + "</b><em>" + esc(p.state === "on" ? "On, " + p.working + " working" : p.state.charAt(0).toUpperCase() + p.state.slice(1) + ", seen " + ago(p.seen)) + "</em></div>" + lim("5 hours", L.five_hours) + lim("Week", L.week) + '<button class="set" data-act="unpair"><span>Pair another PC</span>' + I.next + '</button></div><button class="b mid out" data-act="signout">Sign out</button></div>'; },
+    assistant: function () { return '<div class="head talk"><h1>' + esc(S.lead.name) + '</h1><button id="now" data-go="watching"></button></div><div id="lines" aria-live="polite"></div><form id="form"><button type="button" class="ic" data-act="attach" aria-label="Send a file">' + I.plus + '</button><textarea id="say" rows="1" autocomplete="off" enterkeyhint="send" placeholder="Message ' + esc(S.lead.name) + '" aria-label="Message"></textarea><button class="ic send" aria-label="Send">' + I.send + "</button></form>"; },
+    notifications: function () { return '<div class="head"><h1>Notifications</h1><div class="chips">' + [["", "Waiting"], ["1", "All"]].map(function (c) { return '<button data-act="filter" data-id="' + c[0] + '" class="' + (all === !!c[0] ? "on" : "") + '">' + c[1] + "</button>"; }).join("") + '</div></div><div class="scroll" id="scroll"><div id="notes"></div></div>'; },
+    projects: function () {
+      return '<div class="head"><h1>Projects</h1></div><div class="scroll" id="scroll">' + S.projects.map(function (p) {
+        var V = latest(S.videos.filter(function (v) { return v.project === p.id; })), c = V.filter(function (v) { return v.state !== "new"; })[0] || V[0], w = waiting(function (i) { return V.some(function (v) { return v.id === i.video; }); }).length, on = V.filter(function (v) { return v.state === "working"; })[0];
+        return '<button class="skill' + (V.length > 1 ? " pile" : "") + '" data-go="skill/' + esc(p.id) + '"><span class="pic">' + (c ? pic(c) : scene({ id: p.id, project: p.id })) + (w ? '<em class="badge">' + w + (w === 1 ? " waits" : " wait") + "</em>" : "") + '</span><span class="cap"><span class="r"><b>' + esc(p.name) + "</b><i>" + many(V.length, "video") + '</i></span><span class="k">' + (on ? '<i class="dot working"></i><span>' + esc(doing(on)) + "</span>" : "<span>" + esc(p.kind) + "</span>") + "</span>" + (on ? strip(on) : "") + "</span></button>"; }).join("") + "</div>"; },
+    skill: function () {
+      var p = project(param); if (!p) return SCREEN.projects(); var V = latest(S.videos.filter(function (v) { return v.project === p.id; }));
+      return '<div class="head"><button class="ic" data-go="projects" aria-label="Projects">' + I.back + "</button><h1>" + esc(p.name) + '</h1></div><div class="scroll" id="scroll"><p class="about">' + esc(p.kind) + "<br>" + many(p.agents, "agent") + (p.learnt ? ", " + many(p.learnt, "rule") + " learnt" : "") + '</p><div class="grid">' + V.map(function (v) {
+        var n = waiting(function (i) { return i.video === v.id; }).length, on = v.state === "working";
+        return '<button class="tile' + (v.state === "new" ? " dim" : "") + '" data-go="video/' + esc(v.id) + '"><span class="pic">' + pic(v) + (n ? '<em class="badge">' + n + (n === 1 ? " waits" : " wait") + "</em>" : "") + (v.preview ? '<span class="play">' + I.play + "</span><time>" + clock(v.preview.seconds || v.seconds) + "</time>" : "") + (on ? bar(share(v)) : "") + "</span><b>" + esc(v.title) + '</b><span class="s"><i class="dot ' + (v.state === "waiting" ? "asked" : v.state === "new" ? "idle" : esc(v.state)) + '"></i>' + esc(WORD[v.state] || v.state) + (on ? " " + Math.round(share(v) * 100) + "%" : "") + '</span><span class="s w1">' + esc(doing(v)) + "</span></button>"; }).join("") + '</div></div><div class="foot"><button class="b main mid" data-go="new/' + esc(p.id) + '">' + I.plus + "New video</button></div>"; },
+    video: function () {
+      var v = video(param); if (!v) return SCREEN.projects(); var p = project(v.project) || {};
+      return '<div class="head vh"><button class="ic" data-go="skill/' + esc(v.project) + '" aria-label="' + esc(p.name) + '">' + I.back + '</button><div><small>' + esc(p.name) + "</small><h1>" + esc(v.title) + '</h1></div></div><div id="vstrip"></div><div class="scroll" id="scroll" data-v="' + esc(v.id) + '"><div class="first"><' + (v.preview ? 'button class="pic" aria-label="Play" data-go="watch/' + esc(v.id) + '"' : 'div class="pic none"') + ">" + pic(v) + (v.preview ? '<span class="play">' + I.play + "</span><time>" + clock(v.preview.seconds || v.seconds) + "</time>" : "<small>No preview yet</small>") + "</" + (v.preview ? "button" : "div") + '><div id="vnow"></div></div><div id="vwaits"></div><h2 class="sub"><span>Agents</span><span id="vdone"></span></h2><div class="card ags" id="vags"></div></div>'; },
+    watch: function () {
+      var v = video(param); if (!v || !v.preview) return SCREEN.video(); var u = v.preview.url || PhoneAPI.preview(v.id), len = clock(v.preview.seconds || v.seconds);
+      return '<div class="head"><button class="ic" data-go="video/' + esc(v.id) + '" aria-label="Close">' + I.x + '</button><h1 class="small">' + esc(v.title) + '</h1></div><div class="large"><button class="pic" data-act="play" aria-label="Play">' + (u ? '<video playsinline preload="metadata" src="' + esc(u) + '"' + (v.preview.poster ? ' poster="' + esc(v.preview.poster) + '"' : "") + "></video>" : pic(v)) + '<span class="play">' + I.play + '</span></button><div class="time"><span id="at">0:00</span><div class="bar"><i id="played" style="width:0"></i></div><span>' + len + '</span></div></div><div class="foot"><button class="b mid" data-go="fix/' + esc(v.id) + '">Change something</button></div>'; }
+  };
+
+  function videoParts(firstTime) {
+    var v = video(param); if (!v || !$("vnow")) return;
+    var L = S.inbox.filter(function (i) { return i.video === v.id && (waits(i) || kept[i.id]); }).sort(newest), W = L.filter(waits), on = v.state === "working", s = v.state === "waiting" ? "asked" : v.state === "new" ? "idle" : v.state;
+    put($("vstrip"), strip(v));
+    put($("vnow"), '<p class="st"><i class="dot ' + esc(s) + '"></i>' + esc(WORD[v.state] || v.state) + '</p>' + (on ? v.agents.filter(function (g) { return g.work && /^(working|stopped)$/.test(g.state); }).sort(function (a, b) { return (b.state === "working") - (a.state === "working"); }).slice(0, 2).map(function (g) { return '<p class="do"><small>' + esc(g.name) + "</small>" + esc(g.state === "stopped" ? "Stopped at " + Math.round(g.share * 100) + "%" : g.work) + "</p>"; }).join("") : '<p class="do">' + esc(doing(v)) + "</p>") + '<p class="c"><b>' + num(v.credits) + "</b> of " + num(v.expected) + " credits</p>" + credits(v) + (v.ceiling ? '<p class="ce">Ceiling ' + num(v.ceiling) + "</p>" : "") +
+      (on ? '<button class="b mid low" data-act="stop" data-id="' + esc(v.id) + '">Stop</button>' : v.state === "done" ? '<button class="b mid low main" data-go="watch/' + esc(v.id) + '">Watch</button>' : /^(new|stopped)$/.test(v.state) && !W.some(function (i) { return i.kind === "permission"; }) && !(v.needs || []).length ? '<button class="b mid low main" data-act="run" data-id="' + esc(v.id) + '">' + (v.state === "new" ? "Start" : "Go on") + "</button>" : ""));
+    sync($("vwaits"), L.map(function (i) { return own(i, W.length === 1); }), firstTime);
+    put($("vdone"), v.agents.filter(function (g) { return g.state === "done"; }).length + " of " + v.agents.length + " done");
+    sync($("vags"), v.agents.map(function (g) {
+      var s = stateOf(v, g), half = s === "working" || (s === "stopped" && g.share < 1) || s === "failed", work = s === "asked" || s === "waiting" || s === "done" ? "" : g.work;
+      return ["g" + g.id, "ag " + s, '<button data-go="agent/' + esc(v.id) + "/" + esc(g.id) + '"><i class="dot ' + (s === "waiting" ? "idle" : s) + '"></i><span class="r"><b>' + esc(g.name) + "</b><em>" + AWORD[s] + (half && g.share ? " " + Math.round(g.share * 100) + "%" : "") + '</em></span><span class="r k"><span>' + (g.kind === "crew" ? '<u>Crew</u>' : g.kind === "tool" ? "Tool" : esc(g.model)) + (work ? " · " + esc(work) : g.kind === "crew" ? " · " + esc(g.model) : "") + "</span>" + (g.credits ? "<i>" + num(g.credits) + " cr</i>" : "") + "</span>" + (half ? bar(g.share) : "") + "</button>"]; }), firstTime);
+  }
+
+  // ---- notifications: what waits, then the rest; what was answered on this visit keeps its place
+  function notes(firstTime) {
+    var up = S.inbox.filter(function (i) { return waits(i) || kept[i.id]; }).sort(newest), down = all ? S.inbox.filter(function (i) { return up.indexOf(i) < 0; }).sort(newest) : [];
+    sync($("notes"), up.map(block).concat(up.length ? [] : [["none", "empty", "Nothing waits"]], down.length ? [["part", "part", "Earlier"]] : [], down.map(block)), firstTime);
+  }
+  function show(id) { var box = $("scroll"), c = [].filter.call(($("notes") || $("vwaits") || { children: [] }).children, function (x) { return x._k === "i" + id; })[0]; if (!c) return; var r = c.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.top < b.top || r.bottom > b.bottom - 8) box.scrollTo({ top: box.scrollTop + Math.min(r.top - b.top - 4, r.bottom - b.bottom + 14), behavior: calm.matches ? "auto" : "smooth" }); }
+
+  // ---- the talk
+  function line(l) {
+    var i = l.card && item(l.card), v = l.video && video(l.video), h = "<div>" + esc(l.text) + "</div>";
+    var row = function (to, v, a, b) { return h + '<button class="row" data-go="' + to + '">' + thumb(v) + '<span class="duo"><b>' + esc(a) + "</b><small>" + b + "</small></span>" + I.next + "</button>"; };
+    if (l.who === "you") return esc(l.text || l.file);
+    if (i && video(i.video)) return row("notifications/" + esc(i.id), video(i.video), words(i)[0], waits(i) ? '<i class="dot asked"></i>Waits for you' : I.ok + esc(said(i) || "Seen"));
+    if (v) return row("video/" + esc(v.id), v, v.title, '<i class="dot ' + (v.state === "waiting" ? "asked" : esc(v.state)) + '"></i>' + esc(WORD[v.state] || v.state) + (v.state === "working" ? " " + Math.round(share(v) * 100) + "%" : ""));
+    return h;
+  }
+  var when = function (t) { var d = new Date(t), n = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / 864e5); return (n < 1 ? "Today" : n === 1 ? "Yesterday" : d.toLocaleDateString("en-GB", { day: "numeric", month: "long" })) + " " + d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2); };
+  function lines(firstTime) {
+    var box = $("lines"), key = function (l) { return l.at + l.who + l.text; }, L = S.lead.lines, t = Date.now(), wait = false; if (!seen) { seen = {}; L.forEach(function (l) { seen[key(l)] = 1; }); }
+    var news = null, list = L.filter(function (l) { var k = key(l); if (seen[k]) return true; if (l.who !== "you" && t < holdTill) { wait = true; return false; } seen[k] = 1; if (l.who !== "you") news = l; return true; });
+    if (wait) setTimeout(draw, holdTill - t + 20);
+    if (!box) { if (news && t > quietTill) banner(S.lead.name, news.text, "assistant"); return; }
+    var end = firstTime || box.scrollHeight - box.scrollTop - box.clientHeight < 80, up = sending.filter(function (u) { return u.talk; }), was = 0, rows = [];
+    list.forEach(function (l) { if (new Date(l.at) - was > 36e5) rows.push(["t" + key(l), "when", when(l.at)]); was = +new Date(l.at); rows.push(["k" + key(l), "l " + (l.who === "you" ? "you" : "lead"), line(l)]); });
+    up.forEach(function (u) { rows.push(["u" + u.id, "l you file", I.file + "<div><span>" + esc(u.name) + "</span>" + bar(u.have) + "</div>"]); });
+    if (wait) rows.push(["wave", "l lead thinks", WORKS]);
+    var grew = sync(box, rows, firstTime);
+    if (firstTime || (grew && end) || up.length) box.scrollTop = box.scrollHeight;
+  }
+  function banner(who, text, to) { bannerTo = to; $("banner").innerHTML = "<b>" + esc(who) + "</b><span>" + esc(text) + "</span>"; $("banner").classList.add("up"); clearTimeout(bannerT); bannerT = setTimeout(function () { $("banner").classList.remove("up"); }, 5000); }
+  function arrived() {                                                       // a notification that was not there before
+    var L = S.inbox.filter(function (i) { return known && !known[i.id]; }); known = known || {}; S.inbox.forEach(function (i) { known[i.id] = 1; });
+    var i = L.sort(newest)[0]; if (i && base !== "notifications" && base !== "lock") banner(agent(video(i.video), i.agent).name, words(i)[0], "notifications/" + i.id);
+  }
+
+  // ---- the sheets: an agent, a text to read, "not yet", a new video, which video a file is for, what is being watched
+  function agentSheet(el, p) {
+    var v = video(p[1]), g = agent(v, p[2]); if (!g.id) return; var s = stateOf(v, g), q = waiting(function (i) { return i.video === v.id && i.agent === g.id; })[0];
+    if (el._for !== over) { reach = "video"; el._for = over; el.innerHTML = GRAB + '<div id="who"></div><div id="last"></div><form id="teach"><textarea class="note" id="words" placeholder="Write a note" aria-label="Note"></textarea><div class="seg">' + REACH.map(function (r) { return '<button type="button" data-act="reach" data-id="' + r[0] + '" class="' + (r[0] === reach ? "on" : "") + '">' + r[1] + "</button>"; }).join("") + '</div><input class="field" id="why" placeholder="Why (optional)" aria-label="Why" hidden><button class="b main mid" disabled>Send</button></form>'; drawn.last = drawn.who = null; }
+    put($("who"), "<h2>" + esc(g.name) + '</h2><p class="w"><span class="s ' + s + '"><i class="dot ' + (s === "waiting" ? "idle" : s) + '"></i>' + AWORD[s] + (s === "working" ? " " + Math.round(g.share * 100) + "%" : "") + "</span><span>" + (g.kind === "crew" ? "<u>Crew</u> · " + esc(g.model) : g.kind === "tool" ? "Tool" : esc(g.model)) + "</span>" + (g.credits ? "<span>" + num(g.credits) + " credits</span>" : "") + "</p>" + (s === "working" ? bar(g.share) + '<p class="do">' + esc(g.work) + "</p>" : ""));
+    var L = (S.chats[p[1] + "/" + p[2]] || []).slice(-4), word = { kind: "This kind", always: "Always" };
+    if (put($("last"), L.map(function (c) { return '<p class="' + (c.who === "you" ? "you" : "") + '">' + esc(c.text) + (word[c.reach] ? "<small>" + word[c.reach] + (c.reason ? ": " + esc(c.reason) : "") + "</small>" : "") + "</p>"; }).join("") + (q ? '<button class="row" data-act="to" data-id="' + esc(q.id) + '"><i class="dot asked"></i><span class="duo"><b>' + esc(words(q)[0]) + "</b></span>" + I.next + "</button>" : ""))) $("last").scrollTop = 1e5;
+  }
+  function pickVideo(title, V, act) { return GRAB + "<h2>" + title + '</h2><div class="rows">' + V.map(function (x) { return '<button class="row" ' + act + esc(x.id) + '">' + thumb(x) + '<span class="duo"><b>' + esc(x.title) + "</b><small>" + esc(doing(x)) + "</small>" + (x.state === "working" && !/which/.test(over) ? strip(x) : "") + "</span>" + I.next + "</button>"; }).join("") + "</div>"; }
+  function sheet() {
+    var el = $("over"), p = over.split("/"), i, key = over, v;
+    if (p[0] === "agent") return agentSheet(el, p);
+    if (p[0] === "which" || p[0] === "watching") key += S.v;
+    if (el._for === key) return; el._for = key;
+    var ask = function (id, h, ph) { el.innerHTML = GRAB + "<h2>" + h + '</h2><form id="' + id + '"><textarea class="note" id="words" placeholder="' + esc(ph) + '" aria-label="Note"></textarea><button class="b main mid" disabled>Send</button></form>'; };
+    if (p[0] === "which") { el.innerHTML = pickVideo("Which video is it for?", S.videos.filter(function (x) { return x.state !== "done"; }).sort(function (a, b) { return (b.needs || []).length - (a.needs || []).length || (a.updated < b.updated ? 1 : -1); }).slice(0, 5), 'data-act="for" data-id="'); return; }
+    if (p[0] === "watching") { el.innerHTML = pickVideo(live().length ? "Working now" : "Nothing is working", latest(live()), 'data-go="video/'); return; }
+    if (p[0] === "new") { fresh = []; drawn.flist = null; el.innerHTML = GRAB + '<h2>New video</h2><form id="make"><input class="field" id="title" autocomplete="off" enterkeyhint="done" placeholder="Name" aria-label="Name"><div id="flist"></div><button type="button" class="b add" data-act="addfile">' + I.plus + '<span>Add files</span></button><p class="err" role="alert"></p><button class="b main mid" id="create" disabled>Create</button></form>'; return; }
+    if (p[0] === "fix") { v = video(p[1]); ask("fix", "What should change?", "Message " + S.lead.name); return; }
+    i = item(p[1]); if (!i) return; v = video(i.video);
+    if (p[0] === "notyet") { ask("change", "What should change?", "Write to " + agent(v, i.agent).name); return; }
+    var paint = function (h) { if (over === key) el.innerHTML = GRAB + '<h2>' + esc(i.kind === "approve" ? made(i) : i.title) + '</h2><p class="w"><span>' + esc(agent(v, i.agent).name) + "</span><span>" + esc(v.title) + '</span></p><div class="read">' + h + "</div>" + (waits(i) ? '<div class="end">' + buttons(i) + "</div>" : ""); }, q = '<p class="q">' + esc(i.text) + "</p>" + (i.cost ? '<p class="q">' + esc(i.cost) + "</p>" : "");
+    if (i.kind !== "approve") return paint(q);
+    PhoneAPI.resource(i.video, i.resource).then(function (r) { paint(String(r.text).split("\n").map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + '<p class="q">' + esc(i.cost) + "</p>"); }, function (e) { paint('<p class="q">' + esc(e.message) + "</p>"); });
+  }
+
+  // ---- drawing it all
+  function draw(turn) {
+    if (!S) return;
+    var h = location.hash.slice(1).split("/").map(decodeURIComponent), was = base, wasAt = here(), b = h[0], p = h[1] || "", o = "", stay = base === "video" || base === "notifications";
+    if (b === "text" || b === "notyet") { o = b + "/" + p; b = stay ? base : "notifications"; p = base === "video" ? param : ""; } else if (b === "agent") { o = h.slice(0, 3).join("/"); b = "video"; } else if (b === "new") { o = "new/" + p; b = "skill"; } else if (b === "fix") { o = "fix/" + p; b = "watch"; } else if (b === "which") { o = files.length ? "which" : ""; b = "assistant"; p = ""; } else if (b === "watching") { o = b; b = "assistant"; }
+    if (b === "video" && !video(p) || b === "skill" && !project(p)) { b = "projects"; p = o = ""; }
+    if (b === "watch" && !(video(p) || {}).preview) { b = video(p) ? "video" : "projects"; o = ""; }
+    if (!SCREEN[b]) { b = waiting()[0] ? "notifications" : "assistant"; p = ""; }
+    if (b !== "lock") { if (!S.signed) b = "signin"; else if (!S.paired) b = "pair"; else if (b === "signin" || b === "pair") { b = waiting()[0] ? "notifications" : "assistant"; p = ""; } if (b === "signin" || b === "pair") { o = ""; p = ""; } }
+    var want = ""; if (b === "notifications") { want = p; p = ""; }
+    if ($("scroll")) tops[wasAt] = $("scroll").scrollTop;
+    base = b; param = p; over = o;
+    var changed = wasAt !== here(), keys = app.classList.contains("keys"), box;
+    app.className = (TAB[b] ? "tabbed " : "") + (b === "watch" ? "black " : "") + (o ? "over " : "") + (keys ? "keys" : "");
+    if (changed) { clearInterval(playT); kept = {}; open = null; if (was !== "video") all = b === "notifications" ? all : false; }
+    if (changed || !/^(signin|pair|watch)$/.test(b)) {
+      var html = SCREEN[b](), top = $("scroll") && $("scroll").scrollTop;
+      if (drawn.view !== html) {
+        drawn = { view: html, tabs: drawn.tabs, last: drawn.last, who: drawn.who, flist: drawn.flist }; view.innerHTML = html;
+        var up = (DEEP[b] || 0) - (DEEP[was] || 0), inner = DEEP[b] && DEEP[was] && up;
+        if ((box = $("scroll"))) box._top = changed ? (inner < 0 ? tops[here()] || 0 : 0) : top;
+        if (changed && turn) { view.className = ""; void view.offsetWidth; if (from) { view.style.transformOrigin = from; } view.className = inner ? (up > 0 ? from ? "into" : "right" : "outof") : "fade"; }
+        if (b === "assistant") { $("say").value = draft; size(); }
+        var newBox = true;
+      }
+    }
+    from = null;
+    if (TAB[b]) {
+      var n = waiting().length, t = function (id, icon, name, count) { return '<button data-go="' + id + '" class="' + (TAB[b] === id ? "on" : "") + '">' + icon + (count ? "<em>" + count + "</em>" : "") + "<span>" + esc(name) + "</span></button>"; };
+      put($("tabs"), t("profile", I.profile, "Profile") + t("assistant", I.lead, S.lead.name) + t("notifications", I.bell, "Notifications", n) + t("projects", I.folder, "Projects"));
+    }
+    document.title = S.lead.name;
+    if (b === "notifications") { notes(newBox); if (want) { history.replaceState(null, "", "#notifications"); if (!waits(item(want) || {}) && !all) { all = true; draw(); } setTimeout(function () { show(want); }, 30); } }
+    if (b === "video") videoParts(newBox);
+    if (newBox && $("scroll")) $("scroll").scrollTop = $("scroll")._top || 0;
+    if (b === "assistant") put($("now"), (S.lead.state === "working" && now() ? WORKS : "") + "<span>" + esc(now()) + "</span>");
+    if (TAB[b]) lines(newBox);
+    if (o) sheet(); else $("over")._for = "";
+  }
+  var load = function (turn) { return PhoneAPI.state().then(function (s) { S = s; draw(turn === true); arrived(); }, function () { if (S && S.pc.state === "on") { S.pc.state = "off"; draw(); } }); };
+  var act = function (what, body) { return PhoneAPI.do(what, body).then(function (r) { return load().then(function () { return r; }); }, function (e) { banner(S.pc.name, e.message, ""); throw e; }); };
+  var close = function () { if (over === "which") files = []; if (document.activeElement) document.activeElement.blur(); if (pushed) { pushed = false; history.back(); } else go(here(), true); };
+
+  function answered(btn, what, body) {                                       // the chosen button stays, the others fade, then the block settles into one quiet line where it is
+    var box = btn.parentNode, id = body.id; if (box.classList.contains("chosen")) return; box.classList.add("chosen"); btn.classList.add("its"); btn.innerHTML = "<span>" + btn.firstChild.textContent + "</span>" + I.ok;
+    setTimeout(function () { if (over) close(); settle(id); act(what, body).catch(function () { delete kept[id]; [].forEach.call(($("notes") || $("vwaits") || {}).children || [], function (c) { c._h = ""; }); draw(); }); }, 320);
+  }
+  function settle(id) { kept[id] = 1; quietTill = Date.now() + 1500; if (base === "video") open = (waiting(function (i) { return i.video === param && i.id !== id; })[0] || {}).id; }
+  function say(text, about) {
+    holdTill = Date.now() + 1300; draft = ""; if ($("say")) { $("say").value = ""; size(); }
+    return act("say", { text: text, video: about || "" }).catch(function () { draft = text; if ($("say")) { $("say").value = text; size(); } });
+  }
+  function sendTo(id, L, card, talk, heard) {                                // files go one after the other; a missing material is filled by the first that fits
+    return L.reduce(function (before, f) { return before.then(function () {
+      var v = video(id), n = ((v && v.needs) || []).filter(function (x) { return card || !x.kind || (f.type || "").indexOf(x.kind === "sound" ? "audio" : x.kind) === 0; })[0], u = { id: Date.now() + f.name, name: f.name, have: 0, card: card, talk: talk }; sending.push(u); draw();
+      return PhoneAPI.upload(id, f, n ? n.id : "", function (x) { u.have = x.size ? x.have / x.size : 1; if (heard) heard(f, u.have); draw(); }).then(function () { sending.splice(sending.indexOf(u), 1); if (talk) return say("Sent " + f.name + " for \"" + v.title + "\""); return load(); }, function (e) { sending.splice(sending.indexOf(u), 1); banner(S.pc.name, e.message, ""); draw(); });
+    }); }, Promise.resolve());
+  }
+  function flist() { put($("flist"), fresh.map(function (f, n) { return '<div class="f">' + I.file + "<div><span>" + esc(f.name) + "</span>" + (making ? '<div class="bar"><i id="f' + n + '" style="width:0"></i></div>' : "") + "</div></div>"; }).join("")); }
+  function play() {
+    var hold = view.querySelector(".large .pic"), f = hold.querySelector("video"), v = video(param), len, t0, i = $("played"), on = !hold.classList.contains("playing"), at = function (s) { $("at").textContent = clock(Math.floor(s)) || "0:00"; }; hold.classList.toggle("playing", on); clearInterval(playT);
+    if (f) { if (on) f.play(); else f.pause(); if (on) playT = setInterval(function () { i.style.width = 100 * f.currentTime / (f.duration || 1) + "%"; at(f.currentTime); if (f.ended) { clearInterval(playT); hold.classList.remove("playing"); } }, 200); return; }
+    len = (v.preview.seconds || 1) * 1000; t0 = Date.now() - (parseFloat(i.style.width) || 0) / 100 * len; if (!on) return;
+    playT = setInterval(function () { var p = Math.min(1, (Date.now() - t0) / len); i.style.width = p * 100 + "%"; at(p * len / 1000); if (p === 1) { clearInterval(playT); hold.classList.remove("playing"); i.style.width = 0; at(0); } }, 200);
+  }
+  function size() { var s = $("say"); s.style.height = "48px"; s.style.height = Math.min(123, Math.max(48, s.scrollHeight)) + "px"; $("form").classList.toggle("full", !!s.value.trim()); }
+  function choose(what) { fileFor = what; $("file").value = ""; $("file").multiple = what.indexOf("give/") !== 0; $("file").click(); }
+
+  // ---- touches
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-go],[data-act]"), a, i; if (!b) return;
+    if (b.dataset.go) { if (/^(skill|tile|pic)\b/.test(b.className) || b.classList.contains("tv")) { var r = b.getBoundingClientRect(), o = app.getBoundingClientRect(); from = Math.round(r.left - o.left + r.width / 2) + "px " + Math.round(r.top - o.top + r.height / 2) + "px"; } go(b.dataset.go); return; }
+    a = b.dataset.act; i = b.dataset.id;
+    if (a === "close") close();
+    else if (a === "open") { open = i; draw(); setTimeout(function () { show(i); }, 250); }
+    else if (a === "to") { open = i; close(); setTimeout(function () { show(i); }, 250); }
+    else if (a === "filter") { all = !!i; [].forEach.call(b.parentNode.children, function (c) { c.className = c === b ? "on" : ""; }); drawn.view = SCREEN.notifications(); kept = {}; $("scroll").scrollTop = 0; notes(); }
+    else if (a === "yes") answered(b, "approve", { id: i });
+    else if (a === "choose") answered(b, "answer", { id: i, choice: item(i).choices[+b.dataset.n] });
+    else if (a === "give") choose("give/" + i);
+    else if (a === "attach") choose("talk");
+    else if (a === "addfile") choose("new");
+    else if (a === "for") { var L = files; files = []; go("assistant", true); sendTo(i, L, "", true); }
+    else if (a === "reach") { reach = i; [].forEach.call(b.parentNode.children, function (c) { c.className = c === b ? "on" : ""; }); $("why").hidden = i === "video"; }
+    else if (a === "run" || a === "stop") { quietTill = Date.now() + 1500; act(a, { video: i }).catch(function () { }); }
+    else if (a === "play") play();
+    else if (a === "banner") { $("banner").classList.remove("up"); if (bannerTo) go(bannerTo); }
+    else if (a === "unpair") act("unpair").catch(function () { });
+    else if (a === "signout") PhoneAPI.do("signout").then(function () { told = {}; seen = null; go("signin", true); return load(); });
+  });
+  document.addEventListener("submit", function (e) {
+    e.preventDefault(); var f = e.target, t, p = over.split("/"), bad = function (x) { var q = f.querySelector(".err"); if (q) q.textContent = x.message; };
+    if (f.id === "form") { t = $("say").value.trim(); if (t) say(t); }
+    if (f.id === "signin") PhoneAPI.do("signin", { email: $("email").value }).then(function () { return load(true); }).catch(bad);
+    if (f.id === "teach" && (t = $("words").value.trim())) { var why = reach === "video" ? "" : $("why").value.trim(); quietTill = Date.now() + 1500; $("words").value = $("why").value = ""; f.lastChild.disabled = true; act("note", { video: p[1], agent: p[2], text: t, reach: reach, reason: why }).catch(function () { $("words").value = t; $("why").value = why; f.lastChild.disabled = false; }); }
+    if (f.id === "change" && (t = $("words").value.trim())) { var i = item(p[1]); told[i.id] = 1; close(); settle(i.id); draw(); act("note", { video: i.video, agent: i.agent, text: t, reach: "video", reason: "" }).catch(function () { delete told[i.id]; delete kept[i.id]; draw(); }); }
+    if (f.id === "fix" && (t = $("words").value.trim())) { go("assistant", true); say(t, p[1]); }
+    if (f.id === "make" && !making && (t = $("title").value.trim())) {
+      making = true; $("create").disabled = true; var at = over, L = fresh.slice(); flist();
+      PhoneAPI.do("new_video", { project: param, title: t }).then(function (r) { return load().then(function () { return sendTo(r.video, L, "", false, function (file, n) { var x = $("f" + L.indexOf(file)); if (x) x.style.width = n * 100 + "%"; }); }).then(function () { making = false; if (over === at) go("video/" + r.video, true); }); }).catch(function (x) { making = false; if ($("create")) $("create").disabled = false; flist(); bad(x); });
+    }
+  });
+  document.addEventListener("input", function (e) {
+    var c = e.target;
+    if (c.id === "say") { draft = c.value; size(); }
+    if (c.id === "words") c.form.lastChild.disabled = !c.value.trim();
+    if (c.id === "title") $("create").disabled = making || !c.value.trim();
+    if (c.id === "code") { var S6 = c.parentNode.querySelectorAll("span"), fill = function (n) { [].forEach.call(S6, function (s, i) { s.textContent = n[i] || ""; s.className = i === n.length ? "here" : ""; }); }, n = c.value = c.value.replace(/\D/g, "").slice(0, 6); fill(n);
+      if (n.length === 6) PhoneAPI.do("pair", { code: n }).then(function () { return load(true); }).catch(function (x) { view.querySelector(".err").textContent = x.message; c.value = ""; fill(""); }); }
+  });
+  document.addEventListener("keydown", function (e) { if (e.target.id === "say" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); var t = e.target.value.trim(); if (t) say(t); } if (e.key === "Escape" && over) close(); });
+  $("file").addEventListener("change", function () {
+    var L = [].slice.call(this.files), p = fileFor.split("/"); if (!L.length) return;
+    if (p[0] === "new") { fresh = fresh.concat(L); flist(); }
+    else if (p[0] === "give") { var i = item(p[1]); quietTill = Date.now() + 9000; kept[i.id] = 1; sendTo(i.video, L, i.id, false).then(function () { if (!item(i.id).open) { settle(i.id); draw(); } }); }
+    else { files = L; go("which"); }
+  });
+  // a sheet follows the finger down
+  var y0, drag;
+  document.addEventListener("touchstart", function (e) { y0 = e.touches[0].clientY; drag = e.target.closest(".grab,.sheet h2") && $("over"); }, { passive: true });
+  document.addEventListener("touchmove", function (e) { if (!drag) return; drag.classList.add("drag"); drag.style.transform = "translateY(" + Math.max(0, e.touches[0].clientY - y0) + "px)"; }, { passive: true });
+  document.addEventListener("touchend", function (e) { if (!drag) return; drag.classList.remove("drag"); drag.style.transform = ""; if (e.changedTouches[0].clientY - y0 > 90) close(); drag = null; });
+  window.addEventListener("hashchange", function () { draw(true); }); window.addEventListener("popstate", function () { draw(true); });
+  var vv = window.visualViewport, tall = innerHeight, fit = function () {      // the keyboard: the page takes what is left and the four buttons step aside
+    var h = vv ? vv.height : innerHeight, typing = /^(TEXTAREA|INPUT)$/.test((document.activeElement || {}).tagName); tall = typing ? Math.max(tall, innerHeight) : innerHeight;
+    app.style.setProperty("--h", h + "px"); app.classList.toggle("keys", typing && h < tall - 150); window.scrollTo(0, 0); var L = $("lines"); if (L && typing) L.scrollTop = L.scrollHeight; };
+  if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); } fit();
+  app.addEventListener("scroll", function () { app.scrollTop = 0; });
+
+  // ?demo=signed starts signed in and paired; &news=1 shows a notification arriving
+  var start = Promise.resolve();
+  if (Q.get("demo") === "signed" && PhoneAPI.mode() === "demo") start = PhoneAPI.do("signin", { email: "mika@example.com" }).then(function () { return PhoneAPI.do("pair", { code: "123456" }); });
+  start.then(function () { return load(); }).then(function () { if (Q.get("news")) setTimeout(function () { var i = item("i2"); banner(agent(video(i.video), i.agent).name, words(i)[0], "notifications/i2"); }, 400); setInterval(load, 2000); });
+})();
+</script>
+</body>
+</html>

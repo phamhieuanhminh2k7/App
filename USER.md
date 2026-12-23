@@ -263,3 +263,10 @@ such an agent is a hole in the design.
   videos inside). When he says "I haven't thought of how" and then reacts to drawings, the drawings pull his own
   picture out: two rounds of cheap pictures did that. Take his "maybe one agent that works with me" as a part, not
   the whole.
+- **2026-12-23. Fourth round of the phone, and what he had meant.** F and G (his four buttons, very plain) were too
+  simple. "It needs to look complicated where it is complicated ... I don't want it to look too simple but not too
+  professional as well. Bring the convenient feeling ... without making it feel too simple." The feeling he liked was
+  D and E's: "It feels more like Claude ... It's just about interaction. It's about how you design the block." The
+  projects must look "like how it is in the computer": a skill as a big photo, smaller photos (its videos) inside.
+  "I don't like light mode. That's a personal preference." So: dark only, always. And "easy" from him never means
+  "strip the substance": keep the real detail where the thing has it, and put the ease into how each block behaves.
