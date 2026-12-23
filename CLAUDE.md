@@ -125,7 +125,7 @@ The owner's app for making videos with agents, on this PC (a Python server and p
   the thing; a note goes on word for word and reaches this video unless his own words say more; nothing starts without his words.
 - Other code calls `app.lead.state()` and `app.lead.say(text, file, video)`; the phone door does. Routes: `GET /lead`, `POST /lead`, event `lead`.
 - Checks: `python tools\test_lead.py` (66, free). One real talk of 13 messages: 77 credits (`research\phone\the assistant, first real talk.md`).
-  The owner has not judged it. The checks that make videos (`test_lead`, `test_phone`, `test_phone_page`, `--count`) must not run side by side:
+  The owner has not judged it. The checks that make videos (`test_lead`, `test_phone`, `test_phone_page`, `test_relay`, `test_away_page`, `--count`) must not run side by side:
   some delete each other's videos in `projects\`.
 
 ## Where things are
@@ -138,6 +138,7 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 | `engine\flow_tools.py`, `voice.py`, `voice_pace.py` | the code tools: the analysis, the voice maker (character line, pace step), the cut, captions, music, the fit check |
 | `engine\flow_app.py`, `app.py` | the server: the routes `/flow/...`, the events, the chats |
 | `engine\phone_app.py` | the phone door: a second server, off until Settings turns it on; serves the chosen page of `phone\` (design H by default, `phone\h`, joined to the real runs; its assistant only tells what happened, no agent answers there yet) and the routes `/phone/...` (`phone\BACKEND.md`). After a change of the page: `python tools\phone_single.py` |
+| `relay\`, `engine\phone_link.py` | the way to the phone page from outside, with notifications: off until Settings, Phone, Relay holds an address. Works in the checks on this PC; no real host, no real phone, no real notification yet (`relay\README.md`) |
 | `engine\crew.py`, `crew_slots.py`, `workflow.py`, `skills.py` | the older engine, still used by the tools above; the old skill file `.skill` |
 | `preview\` | the pages (TypeScript, compiled by the server): `app.ts` the frame, `skill.ts`, `video.ts`, `graph.ts` the drawing, `list.ts`, `settings.ts`; the player, the timeline strip and the chat are `player.ts`, `strip.ts`, `chat.ts` |
 | `skills\among us short (first draft)\` | the agents' texts the skill is built from (`python tools\flow_build.py`) |
@@ -149,7 +150,7 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 ## The free checks (no model, nothing paid)
 `python tools\test_flow.py` (the engine) Â· `node tools\test_flowpages.mjs` (the pages on a stand-in) Â·
 `node tools\test_flowpages.mjs 8798 --engine` (the pages on the real engine with stand-in agents) Â·
-`python tools\test_phone.py` (the phone door, 90 checks), `node tools\test_phone_page.mjs` (the phone page H on real data in a headless Chrome, 51 checks, three minutes, pictures in `phone\h\shots-live`) Â·
+`python tools\test_phone.py` (the phone door, 90 checks), `node tools\test_phone_page.mjs` (the phone page H on real data in a headless Chrome, 51 checks, three minutes, pictures in `phone\h\shots-live`), `python tools\test_relay.py` (the relay, 59 checks), `node tools\test_away_page.mjs` (the settings page and design H through the relay, 37 checks, three minutes, pictures in `phone\h\shots-away`) Â·
 `python tools\crew_check.py` Â· `python tools\test_skills.py` Â·
 `node tools\test_flowpages.mjs 8799 --count` (build 2's pages on the REAL engine with stand-in agents, its own project
 "Count shorts", no voice needed: 100 checks; the engine runs two whole videos first, so what the project learnt is its own)
@@ -168,5 +169,5 @@ and `example\i_solved_it`, which lie only on the first PC (`D:\Claude\App`); on 
   the voice service, through the app's code. Nobody opens, prints or copies the voice key file.
 - `D:\Claude\Among us (2)` is read only.
 - One heavy job at a time on this PC (renders, stills, speech-to-text).
-- Git here is local only: commit, never push. Stop only programs you started.
+- Git: commit and push to GitHub (`origin`); the owner removed the old "never push" line on 2026-12-23. Stop only programs you started.
 - Never say the sound is good: measure it, and listen by transcript.
