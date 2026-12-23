@@ -554,3 +554,4 @@ def seen_words(files):
     return "\n\n".join(out)
 import flow_tools_talk                                                        # the tools of a cut from one long talk: they add themselves to TOOLS and CHECKS
 import flow_tools_mc                                                          # the tools of a video filmed in Minecraft (research/minecraft film/app run)
+import flow_tools_map                                                         # the tools of a story told on a map (research/kinds by skill/map story/app run)

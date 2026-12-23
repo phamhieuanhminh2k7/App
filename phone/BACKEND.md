@@ -45,7 +45,7 @@ stops with the door. `view()["link"]` is what the settings page shows: `connecte
   video's title). To an agent that has made nothing yet, `kind` and `always` become a rule at once; `video` is refused.
 - `POST /phone/do/run`, `stop {video}`: run also starts again what broke. It never goes past a ceiling by itself.
 - `POST /phone/do/new_video {project, title}`: `{video}`; what is open on the PC stays open.
-- `POST /phone/do/unpair`: this phone is out.
+- `POST /phone/do/unpair`: this phone is out. A phone that is not used for 30 days (Settings, Phone) is out as well: 401, pair again.
 - `GET /phone/resource?video=&id=`: the text of a material.
 - `POST /phone/upload/start`, `PUT /phone/upload/<id>?at=`, `GET /phone/upload/<id>`: a file in pieces. A wrong place is
   answered 409 with the true `have`. An unfinished one is kept 7 days, also over a new start of the app.

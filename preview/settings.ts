@@ -81,7 +81,7 @@ function phone(to: HTMLElement) {
   }
   group(to, "This PC", ...R);
   group(to, "Paired phones", ...(d.phones?.length ? d.phones.map(p => row(p.name, said(value(`Last seen ${when(p.seen)}`, button("Remove", () => void hand({ do: "remove", id: p.id }), `Remove ${p.name}, paired ${when(p.at)}`))))) : [make("p", "none", "None")]),
-    row("Remove when not used for", choose([[7, "7 days"], [30, "30 days"], [90, "90 days"], [365, "A year"]], S.phone_days ?? 30, v => void change("phone_days", v), t => `Remove when not used for: ${t}`)));
+    ...(d.phones?.length ? [row("Remove when not used for", choose([[7, "7 days"], [30, "30 days"], [90, "90 days"], [365, "A year"]], S.phone_days ?? 30, v => void change("phone_days", v), t => `Remove when not used for: ${t}`))] : []));
   if (!d.on) return;
   const l = d.link, r = field("relayset", "Relay", l?.relay ?? "", relay => hand({ do: "relay", relay })), A = [row("Relay", r)]; r.className = "long";
   if (l?.relay) {

@@ -5,8 +5,8 @@ uncommitted changes, while small fixes were still going in (`engine/places.py` a
 functions up by name, not by line. Nothing was run for this page except four harmless probes, named where they are used.
 "Not confirmed" = I could not see it in the code. Sizes in part 5 are my rough guesses in working days of one person.
 
-**Before anybody but the owner uses it: do the first seven rows of 4.1.** Until then keep the phone door off on
-networks you do not trust, and import no project file from a stranger.
+**Before anybody but the owner uses it: rows 1, 3 and 8 of 4.1 (what is closed since, and what is not, stands in the last
+column there).** Until then keep the phone door off on networks you do not trust, and trust no project file of a stranger.
 
 ## 1. What exists
 
@@ -56,6 +56,7 @@ Free checks (no model, nothing paid, stand-in agents; run ONE at a time):
 |---|---|
 | `python tools/test_flow.py`, `test_skills.py`, `test_lead.py`, `test_desk.py` | engine, project files, assistant, desk |
 | `python tools/test_phone.py`, `test_relay.py` | phone door, relay |
+| `python tools/test_security.py` | the holes of part 4, with hostile requests (3 minutes; its case numbers stand in 4.1) |
 | `node tools/test_flowpages.mjs`; the same with `8799 --count` | pages on a stand-in; pages on the real engine |
 | `node tools/test_phone_page.mjs`, `test_away_page.mjs`, `test_settings_page.mjs`, `test_place_*.mjs` | pages in a headless Chrome |
 
@@ -109,7 +110,8 @@ relay every `/phone/...` request also needs the signature `X-Away`, except OPTIO
 | GET `/desk/search?q=`, `/desk/recent` | find; the last 12 videos |
 | GET, POST `/desk/trash` | list; put, restore, empty |
 | POST `/desk/report` `{text}` | writes a problem report zip into `logs/`. Sends nothing |
-| POST `/desk/export`, `/desk/import` | a project as one file, out and in |
+| POST `/desk/export`, `/desk/import` | a project as one file, out and in. What comes in is not trusted and does not run |
+| POST `/desk/trust_look`, `/desk/trust` `{project, sign}` | what an imported project could run, in words; his yes to exactly that |
 | GET `/desk/profile` | name, account seam, PC, phones |
 
 Beside them on the local server, same rule: POST `/phone` (door, code, phones, relay), GET and POST `/lead`, `/flow/...`
@@ -147,25 +149,29 @@ claude.ai login or plan limits without approval. Customers need API keys. Read t
 
 ### 4.1 Weaknesses, worst first
 
-| # | Where | What could happen | How bad | Fix |
-|---|---|---|---|---|
-| 1 | `flow_tools_mc.guard()`, `compiled()`, `NAMES` | Python written by an agent is run with `exec` behind a word filter. The filter lets `gi_frame` through (probe: harmless code reached `sys` and the real `open`) and numpy's `tofile` (probe: allowed), which writes files. The check `mc_sets` runs such code without Minecraft. So **an imported project, or a prompt hidden in material, can run any program on the PC** once a video with these tools runs | Critical | Take `mc_*` out of `TOOLS` and `CHECKS` for customers now. Later: no `exec`; a small language of its own, or a real sandbox (another user or container, no network, no disk). A longer word list is not a fix |
-| 2 | `Phone.act("say")` -> `Lead.say()` | The phone may send `file` as a full path on the PC. The PC page's way checks it with `App.may()`; the phone's way does not. Then "attach that file to video X" makes it a material, and `GET /phone/resource` gives its text (txt, md, csv, json, srt under 2 MB): the voice key, `cache/app.json`, `cache/phone/link.json`. Pictures go to the model. A network path (`\\host\...`) makes Windows contact that host at once, usually with the user's login hash. The page itself never sends a path | Critical together with 3 | In `act("say")` take only the ids of finished uploads of this phone. Refuse every path |
-| 3 | `phone_app.Door`, all of it | Plain http on 0.0.0.0. Anybody on the same Wi-Fi who can listen in reads the code, the token, scripts and films. The token never runs out, so he is the phone from then on: approves, starts videos, and has 2. An active one changes the page | High | TLS (part 5, step 2). Until then sign requests at home too, bind to the home network's address only, let tokens run out |
-| 4 | `phone_app.Answer.page()` | No token needed: `GET /%5C%5Chost%5Cshare%5Ca.js`. `os.path.join` gives `\\host\share\a.js` (probe), and `os.path.isfile` touches it BEFORE `safe.inside` refuses. The PC contacts a stranger's file server and may give its login hash. Works through the relay as well: page files need no signature | High | Refuse any part with `\`, `:` or `..` before touching the disk. Better: a fixed list of files made at the start |
-| 5 | `Desk.bring()` | It checks `files` of an agent's own resources and `file` of its examples. But `flow_skill.named()` allows both names in both, and `flow_work.own_things()` reads both. So `fixed: [{name, file: "cache/phone/link.json"}]` comes in, and on a run the content is given to the agent. Showing the project already touches such paths (`flow_skill.count`), network paths too | High | Handle `file` and `files` in both lists; refuse every path that is not in the zip. Rebuild the project from known fields instead of keeping the raw one |
-| 6 | `Desk.bring()` -> `flow_skill.new()` | An imported project is signed as trusted at once. Its instructions are a stranger's prompts, its ceilings are the stranger's numbers, and nothing says so when it is run. `FlowChat` puts those instructions into a chat that may `Read`, `Glob` and `Grep` (`SkillChat.allowed`) with no limit on the folder (limit by the program: not confirmed) | High | Mark it "from outside" until the user looked at it; use the PC's own ceilings; take the file tools out of these chats, or hold them to one folder |
-| 7 | `phone_link.Link.check()` | A path that begins with `//phone/` is read as a page file, so no signature is asked. Python's server then turns `//` into `/` (seen in its source), and the door reads `/phone/...`. The link drops the token there, so what opens is **pairing without the relay key**: from the internet somebody can try codes, and a hijacked relay can use a code it sees passing | Medium | Refuse paths with `//`; read the path once and hand on exactly what was checked. Add a check to `test_relay.py` |
-| 8 | the relay as a whole | Whoever runs or takes it reads scripts, notes, films, the code, the phone's token and the PC's secret. It serves the page, so a changed page steals the key. Answers of the PC are not signed: it can show "Approve the title" over the id of something else | High once it is public | The page from a store app; encrypt both ways between phone and PC with a key the relay never has; pin it when pairing |
-| 9 | `relay.Relay` | Without `allowed.txt` anybody can make a secret and use it. No limits per address, per PC, in bytes or connections. Any such "PC" can send notifications through your push key to addresses it knows | High once it is public | Always need an account's token for a line; count and limit; a limit on `/relay/notify` |
-| 10 | `Phone.upload_start()`, `Upload` | No largest size and no largest number: a phone can fill the disk down to 2 GB and make any number of unfinished uploads. Any type is taken when `need` is empty (`.exe`, `.lnk`, `CLAUDE.md`). Nothing opens them, but they lie in the video's `files/`. Whether the video chat would read such a `CLAUDE.md` as instructions: not confirmed | Medium | A list of types; limits per file, phone and day; look at the content, not at the name |
-| 11 | `flow_app.add()`, `phone_app.Copies.length()`, `app.small_copy()` | ffmpeg and ffprobe open files from phones without limits. A "video" can be a playlist that names other files, and ffmpeg has had many holes. `finder.SAFE_IN` shows the careful way, but only `finder.py` uses it | Medium | `SAFE_IN` everywhere, a time limit everywhere, a process with few rights |
-| 12 | phone tokens (`Phone.pair`, `api.js`, `away.js`) | Token and relay key lie in `localStorage`, with no end and no lock. Who has the open phone has everything until it is removed on the PC (that works at once, tickets too). The Android project has `allowBackup="true"` | Medium | Tokens that renew; the phone's key store; fingerprint before a yes and before spending; `allowBackup="false"` |
-| 13 | `Phone.act("run")`, `"new_video"`, `"say"` | No limit on how often. A taken phone can start videos without end; a ceiling holds only if the project has one | Medium | A sum per day for the account, checked where the money is counted |
-| 14 | `Door`, `relay.meet()`, `app.Answer.do_POST` | One thread per connection without a limit. Wrong codes hold one lock for up to 3 s, so somebody can keep the owner from pairing. The local server reads the whole body before it looks at the key: a web page can make it eat memory | Low to medium | Limits on connections and per address; look at the key first; a largest body |
-| 15 | secrets as plain files | `cache/app.json` (key), `phone/link.json` (relay key and secret), `skills/.machine`, the voice key file. The app lies in a OneDrive folder on this PC, so copies may be in the cloud (sync not confirmed). The local key also stands in the command line of each `claude` process | Medium | Windows' own store (DPAPI); app data outside OneDrive |
-| 16 | `diary.note()`, `logs/` | Every message, note and answer in full, kept for ever | Medium for customers | Part 5, step 8 |
-| 17 | `Lead.do_run_video()`, `do_stop_video()` | The guard looks for a word like "start" but not for a "not" before it: "don't start it yet" passes. Then only the model stands between him and spent credits | Low | The test with `NO`, as `do_settle` has it |
+The last column: the state on 23 December 2026, after the first repairs. "Closed" names the case of `tools/test_security.py` that
+proves it. The same check was run on the code from before: the cases of rows 2, 4, 5, 6 and of the token's end fail there, and for row 7
+the pairing code was used up in the middle of 4a, which only a pairing does; the later cases of parts 2 to 6 could not run there (they use what is new). The other columns stand as they were written, before the repairs.
+
+| # | Where | What could happen | How bad | Fix | State |
+|---|---|---|---|---|---|
+| 1 | `flow_tools_mc.guard()`, `compiled()`, `NAMES` | Python written by an agent is run with `exec` behind a word filter. The filter lets `gi_frame` through (probe: harmless code reached `sys` and the real `open`) and numpy's `tofile` (probe: allowed), which writes files. The check `mc_sets` runs such code without Minecraft. So **an imported project, or a prompt hidden in material, can run any program on the PC** once a video with these tools runs | Critical | Take `mc_*` out of `TOOLS` and `CHECKS` for customers now. Later: no `exec`; a small language of its own, or a real sandbox (another user or container, no network, no disk). A longer word list is not a fix | **Still open.** The filter can be climbed as before. New: an imported project cannot run it before his yes, and the question says so in plain words (3e, 3g, 3k to 3m). See 4.5 |
+| 2 | `Phone.act("say")` -> `Lead.say()` | The phone may send `file` as a full path on the PC. The PC page's way checks it with `App.may()`; the phone's way does not. Then "attach that file to video X" makes it a material, and `GET /phone/resource` gives its text (txt, md, csv, json, srt under 2 MB): the voice key, `cache/app.json`, `cache/phone/link.json`. Pictures go to the model. A network path (`\\host\...`) makes Windows contact that host at once, usually with the user's login hash. The page itself never sends a path | Critical together with 3 | In `act("say")` take only the ids of finished uploads of this phone. Refuse every path | **Closed, proven by 1a to 1e.** Only the id or the name of its own upload, and only a name goes on. The PC's page: only files chosen in the window (1f, 1g) |
+| 3 | `phone_app.Door`, all of it | Plain http on 0.0.0.0. Anybody on the same Wi-Fi who can listen in reads the code, the token, scripts and films. The token never runs out, so he is the phone from then on: approves, starts videos, and has 2. An active one changes the page | High | TLS (part 5, step 2). Until then sign requests at home too, bind to the home network's address only, let tokens run out | **Still open:** plain http, all networks. Better: a token ends after 30 days without use (5a to 5f) |
+| 4 | `phone_app.Answer.page()` | No token needed: `GET /%5C%5Chost%5Cshare%5Ca.js`. `os.path.join` gives `\\host\share\a.js` (probe), and `os.path.isfile` touches it BEFORE `safe.inside` refuses. The PC contacts a stranger's file server and may give its login hash. Works through the relay as well: page files need no signature | High | Refuse any part with `\`, `:` or `..` before touching the disk. Better: a fixed list of files made at the start | **Closed, proven by 2a, 2b**; the app's own server by 2c to 2e |
+| 5 | `Desk.bring()` | It checks `files` of an agent's own resources and `file` of its examples. But `flow_skill.named()` allows both names in both, and `flow_work.own_things()` reads both. So `fixed: [{name, file: "cache/phone/link.json"}]` comes in, and on a run the content is given to the agent. Showing the project already touches such paths (`flow_skill.count`), network paths too | High | Handle `file` and `files` in both lists; refuse every path that is not in the zip. Rebuild the project from known fields instead of keeping the raw one | **Closed, proven by 3a to 3c.** Rebuilt from known fields, for main and every branch |
+| 6 | `Desk.bring()` -> `flow_skill.new()` | An imported project is signed as trusted at once. Its instructions are a stranger's prompts, its ceilings are the stranger's numbers, and nothing says so when it is run. `FlowChat` puts those instructions into a chat that may `Read`, `Glob` and `Grep` (`SkillChat.allowed`) with no limit on the folder (limit by the program: not confirmed) | High | Mark it "from outside" until the user looked at it; use the PC's own ceilings; take the file tools out of these chats, or hold them to one folder | **Closed, proven by 3d to 3j:** unsigned, does not run, no chat, no test, until he trusts what was shown. Still open: its ceilings are the stranger's numbers (the question names the one for a video), and the file tools of these chats after the yes |
+| 7 | `phone_link.Link.check()` | A path that begins with `//phone/` is read as a page file, so no signature is asked. Python's server then turns `//` into `/` (seen in its source), and the door reads `/phone/...`. The link drops the token there, so what opens is **pairing without the relay key**: from the internet somebody can try codes, and a hijacked relay can use a code it sees passing | Medium | Refuse paths with `//`; read the path once and hand on exactly what was checked. Add a check to `test_relay.py` | **Closed, proven by 4a to 4e** (31 ways of writing the address) |
+| 8 | the relay as a whole | Whoever runs or takes it reads scripts, notes, films, the code, the phone's token and the PC's secret. It serves the page, so a changed page steals the key. Answers of the PC are not signed: it can show "Approve the title" over the id of something else | High once it is public | The page from a store app; encrypt both ways between phone and PC with a key the relay never has; pin it when pairing | **Still open** |
+| 9 | `relay.Relay` | Without `allowed.txt` anybody can make a secret and use it. No limits per address, per PC, in bytes or connections. Any such "PC" can send notifications through your push key to addresses it knows | High once it is public | Always need an account's token for a line; count and limit; a limit on `/relay/notify` | **Still open:** `allowed.txt` is not needed, no limit in bytes. Better: limits on connections, on waiting requests and on notifications (4h; the first two have no case) |
+| 10 | `Phone.upload_start()`, `Upload` | No largest size and no largest number: a phone can fill the disk down to 2 GB and make any number of unfinished uploads. Any type is taken when `need` is empty (`.exe`, `.lnk`, `CLAUDE.md`). Nothing opens them, but they lie in the video's `files/`. Whether the video chat would read such a `CLAUDE.md` as instructions: not confirmed | Medium | A list of types; limits per file, phone and day; look at the content, not at the name | **Closed, proven by 2g, 2h, 6a to 6c.** Not looked at: the content of a file, only its name |
+| 11 | `flow_app.add()`, `phone_app.Copies.length()`, `app.small_copy()` | ffmpeg and ffprobe open files from phones without limits. A "video" can be a playlist that names other files, and ffmpeg has had many holes. `finder.SAFE_IN` shows the careful way, but only `finder.py` uses it | Medium | `SAFE_IN` everywhere, a time limit everywhere, a process with few rights | **Partly.** Lengths, small copies, posters and thumbnails read plain media only (6h). Still open: `media.py`, `script_check.py`, `flow_tools.pictures()`, the footage analysis; no process with few rights |
+| 12 | phone tokens (`Phone.pair`, `api.js`, `away.js`) | Token and relay key lie in `localStorage`, with no end and no lock. Who has the open phone has everything until it is removed on the PC (that works at once, tickets too). The Android project has `allowBackup="true"` | Medium | Tokens that renew; the phone's key store; fingerprint before a yes and before spending; `allowBackup="false"` | **Partly.** Tokens end and a removed phone is out at once (5a to 5g). Still open: `localStorage`, no fingerprint, `allowBackup` |
+| 13 | `Phone.act("run")`, `"new_video"`, `"say"` | No limit on how often. A taken phone can start videos without end; a ceiling holds only if the project has one | Medium | A sum per day for the account, checked where the money is counted | **Still open** |
+| 14 | `Door`, `relay.meet()`, `app.Answer.do_POST` | One thread per connection without a limit. Wrong codes hold one lock for up to 3 s, so somebody can keep the owner from pairing. The local server reads the whole body before it looks at the key: a web page can make it eat memory | Low to medium | Limits on connections and per address; look at the key first; a largest body | **Closed, proven by 5h to 5n, 6d, 6e** for codes, bodies and connections of one place. Still open: somebody can use up his codes, then he has to make a new one |
+| 15 | secrets as plain files | `cache/app.json` (key), `phone/link.json` (relay key and secret), `skills/.machine`, the voice key file. The app lies in a OneDrive folder on this PC, so copies may be in the cloud (sync not confirmed). The local key also stands in the command line of each `claude` process | Medium | Windows' own store (DPAPI); app data outside OneDrive | **Still open.** Better: no page and no tool gets these files (2k) |
+| 16 | `diary.note()`, `logs/` | Every message, note and answer in full, kept for ever | Medium for customers | Part 5, step 8 | **Still open** |
+| 17 | `Lead.do_run_video()`, `do_stop_video()` | The guard looks for a word like "start" but not for a "not" before it: "don't start it yet" passes. Then only the model stands between him and spent credits | Low | The test with `NO`, as `do_settle` has it | **Still open** |
 
 ### 4.2 What the builders named, checked
 
@@ -173,17 +179,17 @@ claude.ai login or plan limits without approval. Customers need API keys. Read t
 |---|---|
 | Plain http at home | True: 3 |
 | The relay reads everything; a hijacked one can change the page | True: 8. Besides, the token it sees works at home, where no signature is asked |
-| An imported project is signed as trusted | True, and worse than said: 1, 5, 6 |
+| An imported project is signed as trusted | Was true. Since 23 December it is kept unsigned until he trusts it (3d to 3j) |
 | The report zip can hold short pieces of raw errors | True. `Desk.scrub()` takes out paths, keys, mail addresses and long quotes, and cuts at 200 to 300 letters; a short name or sentence can stay. Video and project titles are in it whole. It is only written on the PC, sent nowhere |
-| Six-digit code | About 500 tries fit into its ten minutes (one at a time, up to 2 s each, new code after five): about 1 in 2,000 for each code shown. Fine at home, thin on the internet (7). Use a QR code with a long secret, and "Allow this phone?" on the PC |
+| Six-digit code | Was: about 500 tries in its ten minutes. Now fifteen wrong ones in all for each code he makes, five from one place, then a wait of 1, 2, 4... minutes (5h to 5l): about 1 in 67,000. Use a QR code with a long secret, and "Allow this phone?" on the PC |
 | Short tickets for previews | True and sound: ten minutes, one video, kept as a hash, gone with the phone. They do stand in addresses: keep them out of a proxy's log |
 
 ### 4.3 What a hidden prompt can do
 
 Scripts, transcripts, file names and pictures are read by agents and by the assistant, and nothing marks them as "not orders".
 - **Agents of a run:** started with `--tools ""`, so no files, shell or web, only `edit` and `look`
-  (`flow_work.Maker.tools_of`). That is a good wall. Holes: 1, and `edit.bring_in`, which takes any path on the PC
-  as a picture or sound for the video.
+  (`flow_work.Maker.tools_of`). That is a good wall. Holes: 1, and `edit.bring_in`, which takes any path on this PC
+  as a picture or sound for the video (one on another machine is refused since 23 December: 2l).
 - **The assistant** reads titles, questions and scripts (`overview`). Its guards are in code (`hear`, `cut`, `among`,
   `do_settle`): a yes needs his own words from his latest message, a word of yes and the name of the thing. I found no
   way to approve without him. What is left: `ask` can show choices that mislead, and his touch then counts as his
@@ -200,6 +206,8 @@ Scripts, transcripts, file names and pictures are read by agents and by the assi
 - **Tokens:** 32 random bytes, only the hash kept, compared in constant time.
 - **The signature through the relay:** HMAC over method, path, time, one-time number and body; five minutes; not twice. The key
   is strong and stands after `#`, which no browser sends. Apart from 7 it holds.
+- **Addresses:** `safe.address()` reads a path once, for the relay (its own copy), the link, the door and the app's server. What can be
+  read in two ways is refused. `safe.served()` opens a page file, `safe.network()` tells a path on another machine from its text alone.
 - **Upload names:** `App.place_for()` takes the last part of the name, removes bad characters and never writes over a file.
   Upload ids are random and bound to their phone. I found no way out of the folder.
 - **Video names:** `Phone.run()` and `library.folder()` check the name and then the real place. `..` does not pass.
@@ -211,11 +219,32 @@ Scripts, transcripts, file names and pictures are read by agents and by the assi
 - **HTML:** the phone page escapes with `esc()`, the PC pages mostly set text. I did not follow every place, and there is no
   Content-Security-Policy: add one.
 
+### 4.5 What a real fence for code written by agents needs
+
+`flow_tools_mc.guard()` is a word filter and stays climbable. Until there is a real one, the only protection is the yes: a project from a
+file does not run before it, and the question says that its agents write code (`Desk.would_run`, `flow_tools.runs_code`). **A new file of
+tools that runs what an agent wrote (code, a web page, a command) must say `RUNS_CODE = True`**; one with `exec` or `eval` in it is found by itself.
+His own projects with such tools have no fence at all: a sentence hidden in a material could make an agent write harmful code.
+- Best: no Python. A list of shots as data (move, turn, place, keys over time), read by code of ours.
+- Else the code runs as somebody who can do nothing: a process of its own under another Windows identity (AppContainer or a second user
+  without rights), with no network, no reading outside one empty folder, no writing but one result file of a fixed form, no child
+  processes, and a limit on time and memory (a Job object). Linux: a container with the same limits, no network, read-only.
+- The parent takes the result as numbers only, checks every one, and never unpickles or runs anything that comes back.
+- Checks: code that tries `open`, sockets, `ctypes`, `gi_frame`, numpy's `tofile` and endless loops ends with nothing done.
+
+### 4.6 Seen on the way, still open
+
+- The chats beside the builder may `Read`, `Glob` and `Grep` anywhere on the PC once a project is trusted (row 6).
+- The page of the PC may name any file in the app's folder, the work folder and the videos (`App.may()`), except the files with keys (2k).
+- The export of a finished video goes into any folder of this PC that the chat beside a video names.
+- A film that is already being sent to a phone runs to its end when the phone is removed; everything else stops at once (5g).
+- The phone's own count of wrong codes trusts what the relay says about who asks. A relay that lies gets fifteen tries, not five.
+
 ## 5. What is yours to build, in this order
 
 | # | What | Needs | Size |
 |---|---|---|---|
-| 0 | Rows 1, 2, 4, 5, 6, 7 of 4.1, each with a check that fails before the fix | nothing | 2 to 4 days |
+| 0 | What is left of rows 1, 6, 9, 11, 13, 14 of 4.1 | 4.5 for row 1 | 1 to 2 days, the sandbox 5 to 10 |
 | 1 | Real accounts and sessions | A ready-made service (Supabase, Clerk; compared in `making the real app.md`), a small server with a database. Fill `signIn` and `account()`; a list of devices with "remove"; one account, several PCs | 4 to 6 days |
 | 2 | HTTPS everywhere | A domain, a certificate for `*.relay...`. A home PC gets no normal certificate easily: send home traffic through the relay too, or let the store app pin the PC's own certificate when pairing | 2 to 5 days |
 | 3 | The relay on a real host | A small server, Caddy before it (`relay/README.md`). A token per PC and per user from step 1; limits on bytes, requests, connections; watching; then encryption between phone and PC (row 8) | 4 days, encryption 4 to 8 more |

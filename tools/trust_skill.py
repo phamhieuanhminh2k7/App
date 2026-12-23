@@ -9,6 +9,7 @@ import skills as S
 look = "--look" in sys.argv
 for f in sorted(glob.glob(os.path.join(S.SKILLS, "*.flow")) + glob.glob(os.path.join(S.SKILLS, "*.skill"))):
     d = json.load(open(f, encoding="utf-8")); d.pop("trusted", None); was = S.trusted(d)
+    if d.get("outside") and not was: print("from a file:     " + os.path.basename(f) + " (trust it in the app: there it says what will run)"); continue
     if not was and not look:
         d["sig"] = S._sig(d); tmp = f + ".tmp"
         json.dump(d, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, indent=1); os.replace(tmp, f)

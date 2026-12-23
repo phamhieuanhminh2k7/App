@@ -171,9 +171,10 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 `projects\`, `skills\`, `logs\`, `trash\` or `cache\` changed. With a part of a name it runs only those: `python tools\check_all.py desk lead`.
 Every check works in a folder of its own (Windows' temp folder) and deletes nothing outside it, so checks may run side by side. On 2026-12-23:
 `test_flow.py` 263 (engine), `test_lead.py` 70 (assistant), `test_phone.py` 93 (phone door), `test_desk.py` 85 (the bar's routes, trash, report),
-`test_relay.py` 60, `crew_check.py`, `test_skills.py` 66, `test_flowpages.mjs` 340 (pages on a stand-in), `test_flowpages.mjs 8799 --count` 100
+`test_relay.py` 60, `test_security.py` 65 (hostile requests; what is closed and what not: `BACKEND HANDOVER.md` 4.1), `crew_check.py`, `test_skills.py` 66, `test_flowpages.mjs` 340 (pages on a stand-in), `test_flowpages.mjs 8799 --count` 100
 (build 2's pages on the real engine), `test_phone_page.mjs` 51, `test_away_page.mjs` 37 (through the relay), `test_settings_page.mjs` 30,
-`test_place_activity.mjs` 32, `test_place_notifications.mjs` 37, `test_place_profile.mjs` 33, `test_place_projects.mjs` 44.
+`test_place_activity.mjs` 32, `test_place_notifications.mjs` 37, `test_place_profile.mjs` 33, `test_place_projects.mjs` 50.
+- A project from a file does not run until the owner presses Trust. A new file of tools that runs what an agent wrote says `RUNS_CODE = True`, so the question tells him.
 - Skipped on the second PC: `test_flowpages.mjs 8798 --engine` and parts of `test_flow` and `test_skills` (they need real voice takes and `example\i_solved_it`).
 - A new check: set `APP_NOTE` to a file in its own folder BEFORE anything of `engine\` is imported; the rest follows from it. The app refuses to start otherwise.
 - `run_in_app*.py` in `research\` are no checks but paid runs: they name the real `projects\` on purpose (`PROJECTS_HOME`).
