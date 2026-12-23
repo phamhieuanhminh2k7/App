@@ -365,7 +365,7 @@ class Flows:
             elif do == "run": r.start()
             elif do == "stop": r.stop()
             elif do == "approve": r.approve(str(a.get("resource") or ""))
-            elif do == "note": r.note(str(a.get("on") or ""), text, a.get("at"), a.get("reach"), a.get("when"), a.get("reason"))
+            elif do == "note": r.note(str(a.get("on") or ""), text, a.get("at"), a.get("reach"), a.get("when"), a.get("reason"), a.get("pieces"))
             elif do == "answer": r.answer(str(a.get("id") or ""), a.get("choice"), text)
             elif do == "leave": r.leave()
             elif do == "park": r.park(text)

@@ -17,7 +17,7 @@ class Number(Laid):
         it = s.it; bare = s.mode == "behind"; f = s.when(it); v = str(it["value"]); size = 290 * k * (1.25 if bare else 1); fn = s.fnt(True); most = 880 if bare else 800 * k; size *= min(1, most * (.84 if s.K == "sticker" else 1) / wide(v, fn, size)); st, note = it.get("strike"), it.get("note"); s.ground_under = s.K != "sticker"
         if (s.K == "tape" or s.K == "none" and not s.ins) and not bare: s.on_col = bgr(colour(s.L, "paper")) if s.K == "tape" else s.dark_col()
         W_ = lambda t, z, **q: s.words(t, z, bare=bare and s.K != "sticker", **q)
-        V = W_(v, size, loud=True); O = W_(st, size * .52, loud=True) if st else None; N = [W_(l, 74 * k, quiet=s.K == "none") for l in wrap(cased(s.L, note), s.fnt(quiet=s.K == "none"), 74 * k, 760 * k)] if note else []
+        s.keep = True; V = W_(v, size, loud=True); O = W_(st, size * .52, loud=True) if st else None; s.keep = False; N = [W_(l, 74 * k, quiet=s.K == "none") for l in wrap(cased(s.L, note), s.fnt(quiet=s.K == "none"), 74 * k, 760 * k)] if note else []
         air = (20 if bare or s.ins else 62 if s.K != "none" else 34) * k; gap = 46 * k; y = air; w = max([V.w, O.w if O else 0] + [n.w for n in N]) + 2 * air + (60 * k if s.K == "sticker" else 0); h = 2 * air + V.h + (O.h + gap if O else 0) + (gap * 1.15 + sum(n.h + 34 * k for n in N) - 34 * k if N else 0)
         left = s.K == "card" and not s.ins; X = lambda p: (air + p.w / 2) if left else w / 2                        # a card is set to the left edge, everything else stands in the middle
         h1 = air * 2 + O.h if O else h
@@ -40,7 +40,7 @@ class Number(Laid):
                 q = clamp((tick(s.L, ff) - f0) / n); x = a + (b - a) * (1 - (1 - q) ** 2.2); pic = W_(written(p, x) if q < 1 else v, size, loud=True); e = ff - f1; g = 1 + .07 * math.sin(clamp(e / 7) * math.pi) if s.K in ("sticker", "card") and 0 <= e < 7 else 1; z = pic.p if not s.L["line"]["boil"] else dry(boiled(pic.p, vv), vv + 3); return spun(z, g, g, 0) if g != 1 else z
             s.parts.append(Part(X(V), y, f0, make=now, live=True))
         elif s.K == "sticker":                                                 # every figure is a sticker of its own
-            G = [s.words(c, size, loud=True, col="second" if i % 2 else "text") for i, c in enumerate(v)]; tot = sum(g.w for g in G) + size * .1 * (len(G) - 1); x = w / 2 - tot / 2; g0 = font(fn, int(size)); base = y
+            s.keep = True; G = [s.words(c, size, loud=True, col="second" if i % 2 else "text") for i, c in enumerate(v)]; s.keep = False; tot = sum(g.w for g in G) + size * .1 * (len(G) - 1); x = w / 2 - tot / 2; g0 = font(fn, int(size)); base = y
             for i, (c, g) in enumerate(zip(v, G)): small = c in ".,"; s.say(x + g.w / 2, base + (0 if small else (-8, 9)[i % 2] * k), g, f + i * 2, 0 if small else (-4, 5, -3)[i % 3]); x += g.w + size * .1
         else: s.say(X(V), y, V, f)
         y += V.h / 2
@@ -126,12 +126,12 @@ class Chart(Laid):
         return w, h
     def lines(s, X, m, k, top):
         """points joined in time. The scale begins a little under the lowest value (a line shows change, a bar shows size)"""
-        air = 110 * k; w = 860 * k; H0 = 330 * k; h = 100 * k + top + H0 + 210 * k; base = h - 110 * k; s.ground(w, h, what="card"); step = (w - 2 * air) / (len(X) - 1); lo = min(x[2] for x in X); d = (m - lo) or 1; P = [(air + step * i, base - 60 * k - H0 * (a - lo) / d) for i, (_, _, a, _) in enumerate(X)]; hue = "second" if s.K == "tape" else "accent"
+        air = 150 * k; w = 860 * k; H0 = 330 * k; h = 100 * k + top + H0 + 210 * k; base = h - 110 * k; s.ground(w, h, what="card"); step = (w - 2 * air) / (len(X) - 1); lo = min(x[2] for x in X); d = (m - lo) or 1; P = [(air + step * i, base - 60 * k - H0 * (a - lo) / d) for i, (_, _, a, _) in enumerate(X)]; hue = "second" if s.K == "tape" else "accent"
         vz = min([70 * k] + [70 * k * step * .92 / wide(v, s.fnt(True), int(70 * k)) for _, v, *_ in X]); nz = min([54 * k] + [54 * k * step * .92 / wide(cased(s.L, n), s.fnt(), int(54 * k)) for n, *_ in X])
         for i, ((n, v, a, f), p) in enumerate(zip(X, P)):
             c = s.col(hue, least=3); wd = s.L["line"]["wide"] * (1.2 if s.K != "none" else 1.4); r = wd * (1.3 if s.K != "tape" else 1.0)
             if i: s.rule([P[i - 1], p], f - 6 if f - 6 > X[i - 1][3] else f, wd=wd, c=c, n=10)
-            z = np.zeros((70, 70), np.uint8); cv2.circle(z, (280, 280), int(r * 8), 255, -1, cv2.LINE_AA, 3); s.parts.append(Part(*p, f, pre([(z, c)]))); near = [(P[j][1] - p[1]) * (1 if j > i else -1) for j in (i - 1, i + 1) if 0 <= j < len(P)] if 0 < i < len(P) - 1 else [0]; sh = -.62 if min(near) < -20 * k and max(near) <= 0 else .62 if max(near) > 20 * k and min(near) >= 0 else 0; V = s.words(v, vz, loud=True, cut=False); s.say(p[0] + sh * V.w, p[1] - (62 if not sh else 40) * k, V, f + 2); s.say(p[0], base + 26 * k, s.words(n, nz, cut=False), s.f0)
+            z = np.zeros((70, 70), np.uint8); cv2.circle(z, (280, 280), int(r * 8), 255, -1, cv2.LINE_AA, 3); s.parts.append(Part(*p, f, pre([(z, c)]))); near = [(P[j][1] - p[1]) * (1 if j > i else -1) for j in (i - 1, i + 1) if 0 <= j < len(P)]; sh = -.62 if min(near) < -20 * k and max(near) <= 0 else .62 if max(near) > 20 * k and min(near) >= 0 else 0; V = s.words(v, vz, loud=True, cut=False); sh = 0 if i in (0, len(P) - 1) else sh; j = 1 if i == 0 else i - 1; lift = max(0, (p[1] - P[j][1]) / step) * V.w / 2 if i in (0, len(P) - 1) else 0; s.say(clamp(p[0] + sh * V.w, V.w / 2 + 34 * k, w - V.w / 2 - 34 * k), p[1] - (62 if not sh else 40) * k - lift, V, f + 2); s.say(p[0], base + 26 * k, s.words(n, nz, cut=False), s.f0)
         return w, h
 @functools.lru_cache(200)
 def _col(w, h, c, e):
@@ -172,7 +172,7 @@ class Label(Laid):
     """at [x, y] 0-1 of the footage as it is on the first word (or "seen": word or second), "say": words. The pointer stays on its spot while the camera moves"""
     r = 60; tight = (1, .9, .8, .7, .62); tilt = .3
     def prepare(s):
-        a = s.it.get("at") or [.5, .5]; s.half = (abs(a[2] - a[0]) * W / 2, abs(a[3] - a[1]) * H / 2) if len(a) == 4 else (s.it.get("r", .11) * W,) * 2; a = [(a[0] + a[2]) / 2, (a[1] + a[3]) / 2] if len(a) == 4 else a; seen = s.it.get("seen"); at = s.f0 if seen is None else round(seen * FPS) if isinstance(seen, (int, float)) else s.on(seen); s.spot = Spot(s.show, *a, min(at, s.f0), max(s.f1, at + 1), at); s.lost = None
+        a = s.it.get("at") or [.5, .5]; s.half = (abs(a[2] - a[0]) * W / 2, abs(a[3] - a[1]) * H / 2) if len(a) == 4 else (s.it.get("r", .11) * W,) * 2; a = [(a[0] + a[2]) / 2, (a[1] + a[3]) / 2] if len(a) == 4 else a; seen = s.it.get("seen"); at = s.f0 if seen is None else round(seen * FPS) if isinstance(seen, (int, float)) else s.on(seen); s.spot = Spot(s.show, *a, min(at, s.f0), max(s.f1, at + 1), at, r=70 if s.it["thing"] != "box" else int(clamp(sum(s.half) / 4, 45, 120))); s.lost = None
         if s.spot.last < s.f1 or s.spot.first > s.f0:
             s.lost = "; ".join(s.spot.why); f0, f1 = max(s.f0, s.spot.first), min(s.f1, s.spot.last)
             if f1 - f0 < 24: raise Wrong(f"thing {s.k + 1} ({s.it['thing']}): {s.lost}; only {max(0, f1 - f0) / FPS:.1f} s are left: take the words where it is seen, or freeze the picture there (move \"freeze\")")
@@ -193,7 +193,7 @@ class Label(Laid):
         if s.K == "tape": p = line_pic(s.L, curve(a, b, .16), acc, wd, u, v, s.seed, e, 58)
         elif s.K == "sticker": p = line_pic(s.L, curve(a, b, .22), acc, wd, u * g, v, s.seed, None, 58, rim=True)
         else:
-            w = {"card": 5}.get(s.K, 3); c = (255, 255, 255) if s.K == "card" else bgr(colour(s.L, "text")); p = line_pic(s.L, [a, b], c, w, u, v, s.seed, e, up=4 if s.K == "card" else 3); lay(img, *p, alpha=al, mask=mask); r = 15 if s.K == "card" else 11; t = np.linspace(0, 6.3, 30); k = ease(u * 3 - 2, "out")
+            w = {"card": 5}.get(s.K, 4); c = (255, 255, 255) if s.K == "card" else bgr(colour(s.L, "text")); p = line_pic(s.L, [a, b], c, w, u, v, s.seed, e, up=4); lay(img, *p, alpha=al, mask=mask); r = 15 if s.K == "card" else 11; t = np.linspace(0, 6.3, 30); k = ease(u * 3 - 2, "out")
             if k > 0:
                 if s.K == "card": m = np.zeros((60, 60), np.uint8); cv2.circle(m, (240, 240), int(r * k * 8), 255, -1, cv2.LINE_AA, 3); m2 = np.zeros((60, 60), np.uint8); cv2.circle(m2, (240, 240), int((r + 6) * k * 8), 255, -1, cv2.LINE_AA, 3); p = (pre([(m2, (255, 255, 255)), (m, acc)]), *q[:2])
                 else: p = line_pic(s.L, [(q[0] + math.cos(z) * r, q[1] + math.sin(z) * r) for z in t], c, w, k, v, s.seed, e, up=3)

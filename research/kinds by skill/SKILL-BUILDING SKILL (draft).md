@@ -93,7 +93,7 @@ Do not wait for all helpers: go on with whoever is ready [22].
 2. For each agent write one line: **what must it have SEEN to write this?** Today only a crew gets pictures: so a crew that describes, before the one who writes [10].
 3. Give each agent the house's limits, what the colours mean, the approved notes, and the doubts of the maker before it [6, 10].
 4. One code check sends an answer back once, not until it is right. So a tool that meets a faulty piece leaves it out and NAMES it [4, 14].
-5. A judge's remark names the piece by its number and the change to make. Until the engine has a field for it, never let it write "all, every, each, other, whole, both, rest": one such word asks the whole crew again. Read the credits after the first send-back [10, 14].
+5. A judge's remark names the piece by its number and the change to make. For a crew's work the engine asks it for the field "pieces" (names, or "all"); only that field decides who works again. Read the credits after the first send-back [10, 14].
 6. Judges get pictures at the moments that matter, not by the clock [10, 12].
 7. **When a check is a gate:** when it is free, has passed step 1.3, and what follows is dear. Else it is advice, and a judge reads it.
 8. Rehearse free with stand-ins, with wrong answers played too, to the very last step. The paid run starts only on the rehearsal's last line [16].

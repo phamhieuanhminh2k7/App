@@ -178,8 +178,8 @@ class Map(Clip):
         it = s.it; long = (s.f1 - s.f0) / FPS + .2; sec = lambda w, d: round((s.on(w) - s.f0) / FPS, 2) if w else d
         if it.get("film"): F = load(it["film"]) if isinstance(it["film"], str) else dict(it["film"])
         else:
-            P = it["places"]; N = list(P); when = it.get("when") or {}; big = 1 if s.mode == "insert" else min(1.9, 1 / float(it.get("wide", .6))); c = {"tape": "red", "card": "yellow", "sticker": "purple", "none": "#8a5a3a"}[s.K]; t0 = {n: sec(when.get(n), .6 + .5 * i) for i, n in enumerate(N)}; A = np.array([P[n] for n in N], float); mid = (A.max(0) + A.min(0)) / 2; span_ = max(8 / 111, (A[:, 0].max() - A[:, 0].min()) * math.cos(math.radians(mid[1])), (A[:, 1].max() - A[:, 1].min()) * .8) * 111; km = float(it.get("wide km", clamp(span_ * 1.9, 60, 8200)))
-            F = {"places": P, "camera": [{"at": 0, "take": 0.05, "look": [round(float(v), 3) for v in mid], "wide": min(9000, km * 1.9)}, {"at": .1, "look": [round(float(v), 3) for v in mid], "wide": km, "tilt": 25, "take": 1.6}], "things": [{"do": "paint", "who": w, "color": {"card": "blue", "sticker": "green"}.get(s.K, "sand"), "at": .2} for w in it.get("land") or []] + [{"do": "dot", "place": n, "color": c, "at": t0[n], "size": round(14 * big)} for n in N] + [{"do": "label", "kind": "small", "text": n, "place": n, "at": t0[n], "size": round(58 * big), "dy": round(-50 * big), "color": "black" if s.K != "card" else "white"} for n in N]}
+            big = 1 if s.mode == "insert" else min(1.9, 1 / float(it.get("wide", .6))); P = it["places"]; N = list(P); when = it.get("when") or {}; c = {"tape": "red", "card": "yellow", "sticker": "purple", "none": "#8a5a3a"}[s.K]; t0 = {n: sec(when.get(n), .6 + .5 * i) for i, n in enumerate(N)}; A = np.array([P[n] for n in N], float); mid = (A.max(0) + A.min(0)) / 2; span_ = max(8 / 111, (A[:, 0].max() - A[:, 0].min()) * math.cos(math.radians(mid[1])), (A[:, 1].max() - A[:, 1].min()) * .8) * 111; km = float(it.get("wide km", clamp(span_ * 1.9 * math.sqrt(big), 60, 8200)))
+            F = {"places": P, "camera": [{"at": 0, "take": 0.05, "look": [round(float(v), 3) for v in mid], "wide": min(9000, km * 1.9)}, {"at": .1, "look": [round(float(v), 3) for v in mid], "wide": km, "tilt": 25, "take": 1.6}], "things": [{"do": "paint", "who": w, "color": {"card": "blue", "sticker": "green"}.get(s.K, "sand"), "at": .2} for w in it.get("land") or []] + [{"do": "dot", "place": n, "color": c, "at": t0[n], "size": round(14 * big)} for n in N] + [{"do": "label", "kind": "small", "text": n, "place": n, "at": t0[n], "size": round(58 * big), "dy": round(-50 * big), "color": "white" if s.K in ("card", "sticker") else "black"} for n in N]}
             if it.get("route"): R = it["route"]; F["things"].append({"do": "line", "points": R, "color": c, "width": round(12 * big), "head": it.get("head", "dot"), "curve": "great", "at": sec(when.get("route"), t0[R[0]] + .3), "take": max(.8, t0[R[-1]] - t0[R[0]])})
             if it.get("title"): F["things"].append({"do": "title", "text": it["title"], "at": .3})
         F.setdefault("style", s.STYLE[s.K]); F.setdefault("length", round(long, 2)); d = json.dumps(F, sort_keys=True, ensure_ascii=False); key = hashlib.md5((d + str(os.path.getmtime(MAPTOOL))).encode()).hexdigest()[:14]; q = os.path.join(BIG, "cache", f"map_{key}"); out = q + ".mp4"
@@ -247,7 +247,6 @@ class Words(Laid):
         L = [[]]; gap = size * ({"tape": .62, "sticker": .56}.get(s.K, .34))
         for i, w in enumerate(T):
             t = cased(s.L, re.sub(r"[.,;:]+$", "", w["w"])); f = max(s.f0, s.show.at(s.a + i)); hot = plain(w["w"]) in X
-            if hot and L[-1] and L[-1][0][3] and sum(wide(q[0], fn, int(q[2])) + gap for q in L[-1]) + wide(t, fn, int(size)) < most * .7 and False: pass
             if hot: z = min(size * 2.1, size * .96 * most / wide(t, fn, int(size))); L.append([(t, f, z, True)]); L.append([])
             else:
                 if L[-1] and sum(wide(q[0], fn, int(size)) + gap for q in L[-1]) + wide(t, fn, int(size)) > most: L.append([])
@@ -262,7 +261,7 @@ class Words(Laid):
                 tw = wide(t, fn, int(z)); r = np.random.default_rng(s.seed + n); n += 1; cy = y + lh / 2
                 if s.K == "tape":                                              # every word written on its own strip
                     c = bgr(colour(s.L, col if hot else "paper")); a = float(r.uniform(-2.2, 2.2)); s.parts.append(Part(x + tw / 2, cy, f, tape(tw + z * .5, z * 1.22, s.seed + n, c), turn=a)); s.say(x + tw / 2, cy, s.words(t, z, loud=True, on=c), f, a)
-                elif s.K == "sticker": s.say(x + tw / 2, cy + (6 if n % 2 else -6) * k, s.words(t, max(z, 118) if z > 90 else z, loud=True, col=col if hot else "text"), f, (-3.5, 3)[n % 2])
+                elif s.K == "sticker": s.say(x + tw / 2, cy + (6 if n % 2 else -6) * k, s.words(t, z, loud=True, col=col if hot else "text"), f, (-3.5, 3)[n % 2])
                 else: s.say(x + tw / 2, cy, s.words(t, z, loud=True, col="accent" if hot else "text"), f)
                 x += tw + gap
             y += lh

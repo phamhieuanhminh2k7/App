@@ -1,6 +1,6 @@
 # Free checks of what a run must hold to when it is broken off (Stop, a break, the app dying) and of what only one may do at a time. No model, nothing paid, no
 # sound: the agents are played here, the video files are real ones of its own.
-#   python tools/test_runs.py [lock | stop | edits | credits | crew | app ...]      about a minute; everything lies in a folder of its own, also the lock for heavy work
+#   python tools/test_runs.py [lock | stop | edits | credits | crew | named | app ...]      about a minute; everything lies in a folder of its own, also the lock for heavy work
 import os, re, sys, json, time, types, shutil, tempfile, threading, subprocess, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); T = tempfile.mkdtemp(prefix="test_runs_"); ENG = os.path.join(APP, "engine")
 os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), FLOW_STAND_IN=os.path.join(T, "answers.json"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=os.path.join(T, "state", "app.json"), HEAVY_LOCK=os.path.join(T, "heavy.lock"), PYTHONIOENCODING="utf-8", PHONE_BIND="127.0.0.1", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1"); os.environ.pop("FLOW_STAND_IN_WAIT", None)
@@ -182,6 +182,39 @@ def pieces():
     asked.clear(); hang[0] = True; reached.clear(); r = video([Q_("plan"), Q_("got", "change")], [P_("w", ["idea"], ["plan"]), P_("team", ["plan"], ["got"], kind="crew", model="sonnet", crew={"rule": "one subagent per scene"})], lays); reached.wait(10); r.stop(); wait(lambda: not r.ending); hang[0] = False; asked.clear(); r.start()
     t("a crew that works on the video: only the broken piece goes on, and it alone is told what is in already", done(r) and asked == [(6, False)] and sorted(things(r)) == sorted([f"{x}{k}" for x in "ab" for k in range(1, 7)]), (asked, things(r), said(r)))
 
+def named():
+    """a remark for a crew says in a field which pieces it is for: those work again, whatever its words are"""
+    SHOTS = "\n\n".join(f"## Shot {k} | {k}-{k + 1} s\nwords {k}" for k in range(1, 25)); BOTH = "both are too dark, the rest is fine"; asked, texts, judged, forms = [], [], [0], []; none = object()
+    def faults(*L): return json.dumps({"issues": [{"agent": "team", "problem": p, "fix": "lighter", **({} if v is none else {"pieces": v})} for p, v in L], "feedback": "seen"})
+    def go(*says, crew_judge=False, plan=SHOTS):
+        """one video: the judge says these one after the other, then that all is well"""
+        for L in (asked, texts, forms): L.clear()
+        judged[0] = 0; says = list(says)
+        def play(w, text):
+            i = w.job.agent["id"]; w.worth += 0.01
+            if i == "w": return "=== plan ===\n" + plan
+            if i == "team": k = int(re.search(r"## Shot (\d+)", text)[1]); texts.append((k, text)); asked.append(k); return f"=== got ===\nshot {k}, {len(asked)}"
+            judged[0] += 1; forms.append(text); return says.pop(0) if says and (not crew_judge or "PART 7 OF" in text or "could not be read" in text) else faults()
+        J = dict(kind="crew", model="sonnet", crew={"rule": "one subagent per part"}) if crew_judge else {}
+        r = video([Q_("plan"), Q_("got"), Q_("review", "list")], [P_("w", ["idea"], ["plan"]), P_("team", ["plan"], ["got"], kind="crew", model="sonnet", crew={"rule": "one subagent per shot"}), P_("judge", ["got"], ["review"], finds="send_back", back=["team"], **J)], play); done(r, 30); return r
+    paid = lambda r: round(r.S["team.0"]["credits"]); again = lambda: sorted(asked[24:]); fine = lambda r: r.r["state"] == "finished"
+    r = go(faults((BOTH, ["Shot 3", "Shot 7"]))); t("a judge faults pieces 3 and 7 of 24 with the words \"both ... the rest\": those two work again, and two are paid", fine(r) and again() == [3, 7] and paid(r) == 26 * 10 and judged[0] == 2, (again(), paid(r), judged, said(r)))
+    t("  ... the judge was told the names of the pieces, and he reads which ones went back", "Shot 1, Shot 2, Shot 3" in forms[0] and '"pieces"' in forms[0] and "sent it back to Team: Shot 3, Shot 7." in said(r), (forms[0][-900:], said(r)))
+    r = go(faults(("too dark", ["Shot 3"]), ("a beret is missing", 7))); x = dict(texts[24:]); t("two remarks: each piece hears only its own; a bare number is a name too", again() == [3, 7] and "too dark" in x[3] and "beret" not in x[3] and "beret" in x[7] and "too dark" not in x[7], again())
+    r = go(faults(("too dark", "all"))); t("\"all\" in the field: all 24", fine(r) and again() == list(range(1, 25)) and paid(r) == 48 * 10 and judged[0] == 2, (again(), paid(r)))
+    r = go(faults((BOTH, ["Shot 3", "Shot 99"])), faults((BOTH, ["Shot 3", "Shot 7"]))); t("a piece that is not there: refused once with the real names, then taken", fine(r) and again() == [3, 7] and judged[0] == 3 and "Shot 99" in forms[1] and "Its pieces are: Shot 1, Shot 2" in forms[1], (again(), judged, forms[1][:500]))
+    r = go(*[faults((BOTH, ["Shot 3", "Shot 99"]))] * 2); t("  ... named again: it goes to the piece that is there, he is told, and nobody asks a third time", fine(r) and again() == [3] and judged[0] == 3 and "it named Shot 99, which is not there" in said(r), (again(), judged, said(r)))
+    r = go(*[faults(("all of them: " + BOTH, none))] * 2); t("an answer without the field, twice: nobody works again, nothing is paid for it, he is told, the video goes on", fine(r) and again() == [] and paid(r) == 24 * 10 and judged[0] == 2 and "did not say which pieces of the work of Team" in said(r) and BOTH in said(r), (again(), judged, said(r)))
+    r = go(faults((BOTH, none)), faults((BOTH, ["Shot 7"]))); t("  ... the field is there when it is asked for it: that piece", again() == [7] and judged[0] == 2 + 1, (again(), judged))
+    r = go(faults((BOTH, ["part 7"])), crew_judge=True); t("a judge that is a crew itself: the same", fine(r) and again() == [7] and paid(r) == 25 * 10, (again(), paid(r), said(r)))
+    r = go(faults((BOTH, none)), faults((BOTH, ["Shot 7"])), crew_judge=True); t("  ... also when it has to be asked for the field", again() == [7], (again(), said(r)))
+    r = go(faults(("x", [2])), faults(("x", ["Shot 2"])), plan=SHOTS.replace("## Shot 1 |", "## Shot 0 |").replace("## Shot 2 |", "## Shot 1 |").replace("## Shot 3 |", "## Shot 2 |")); t("a number that could be two pieces (Shot 2 is the third) is asked about, not guessed", fine(r) and again() == [2] and judged[0] == 3, (again(), judged))
+    r = go(); r.note("got", BOTH, pieces=["Shot 3", "Shot 7"]); wait(lambda: r.R["got"]["state"] == "approval"); t("a note of the owner with the pieces known: only those", again() == [3, 7], again()); r.approve("got"); done(r)
+    try: r.note("got", "darker", pieces=["Shot 99"]); no = ""
+    except flow.Refused as e: no = str(e)
+    t("  ... a piece that is not there is refused with the real names, and nothing starts", "Shot 1, Shot 2" in no and fine(r) and len(r.r["notes"]) == 1, no)
+    n = len(asked); r.note("got", BOTH); wait(lambda: r.R["got"]["state"] == "approval" and len(asked) >= n + 24); t("  ... without the pieces his words are read as before: he is never passed over", len(asked) == n + 24, len(asked) - n)
+
 def app():
     """one app for one folder of videos"""
     import socket
@@ -200,7 +233,7 @@ def app():
     c = python(code + "app.running = lambda: None; print('lock', app.alone(patience=1))", env=env, cwd=APP); w = c.communicate(timeout=60)[0]; t("  ... and while the first is too busy to answer it says so and starts no second one", "The app is open already, but it does not answer" in w and "lock None" in w and "WINDOW" not in w, w)
     one.kill(); one.wait(); d = go(port); t("the first one died, its lock is still there: the next start works", os.path.isfile(os.path.join(st, "app.lock")) and wait(lambda: (answers() or {}).get("pid") == d.pid, 40) and info().get("pid") == d.pid, (info(), d.poll())); d.kill(); d.wait()
 
-ALL = {"lock": lock, "stop": stop, "edits": edits, "credits": credits, "crew": pieces, "app": app}
+ALL = {"lock": lock, "stop": stop, "edits": edits, "credits": credits, "crew": pieces, "named": named, "app": app}
 try:
     for k, f in ALL.items():
         if len(sys.argv) < 2 or k in sys.argv[1:]:

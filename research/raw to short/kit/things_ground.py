@@ -226,7 +226,7 @@ class Laid(Thing):
     def fnt(s, loud=False, quiet=False): t = s.L["type"]; return t["loud"] if loud or s.K == "tape" and not quiet else t["font"] if s.K == "tape" or not quiet else t["quiet"]
     def words(s, t, size, loud=False, quiet=False, col="text", on=None, cut=None, bare=False):
         """letters as this look makes them. cut: on a sticker look every word is cut out with a white rim (usual when nothing is under it)"""
-        t = cased(s.L, t); size = max(40, int(size)); f = s.fnt(loud, quiet); cut = (not s.ground_under) if cut is None else cut
+        t = str(t) if s.keep else cased(s.L, t); size = max(40, int(size)); f = s.fnt(loud, quiet); cut = (not s.ground_under) if cut is None else cut
         if s.K == "sticker" and cut and size < 118: e = bgr(colour(s.L, "edge")); k = bgr(colour(s.L, col)) if col != "text" else (255, 255, 255); k = readable(k, e); return text(t, f, size, e, None, 0, k, int(size * .2), max(3, int(size * .07)))       # small ones: dark letters on one white shape, never an outline that eats them
         if s.K == "sticker" and cut: c = bgr(colour(s.L, "text" if col == "text" else col)); e = bgr(colour(s.L, "edge")); return text(t, f, size, c, e, max(4, int(size * .07)), (255, 255, 255), max(5, int(size * .075)), max(3, int(size * .05)))
         if bare: e = bgr(colour(s.L, "edge")); return text(t, f, size, readable(bgr(colour(s.L, col)), e), e, max(4, int(size * .05)))       # straight on the footage: a dark rim keeps it readable
@@ -247,7 +247,7 @@ class Laid(Thing):
         elif not s.ins: s.on_col = s.dark_col(); P = [s.words(l, size, loud) for l in L]; s.parts.append(Part(x + w / 2, y + h / 2, f0, make=lambda u, v, f: shade(w, h, s.L, s.dark()), ground=True, still=True))
         for i, p in enumerate(P): s.say(x + w / 2, y + h / 2 + (i - (len(L) - 1) / 2) * lh, p, f0)
         s.on_col = q; return w, h
-    ground_under = True; wh = (0, 0)
+    ground_under = True; keep = False; wh = (0, 0)
     def say(s, x, y, pic, f0, turn=0, side="mid", **k):
         """puts letters: x is the middle, the left end or the right end of the ink"""
         x = x + pic.w / 2 if side == "left" else x - pic.w / 2 if side == "right" else x

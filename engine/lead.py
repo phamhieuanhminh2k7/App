@@ -340,7 +340,7 @@ class Lead:
         if when and not cut(when, s): raise Refused("when must be his own words for which videos he means")
         self.meant(x, [y for y in self.look() if y["state"] != "finished" and any(h["id"] == g["id"] and any(i in y["run"].R and y["run"].R[i]["v"] for i in h["gives"]) for h in y["agents"])], s, lambda y: [y["project"]])
         why, when, n = cut(why, s) if why else "", cut(when, s) if when else "", len(r.r["notes"]); on = self.thing(r, a["thing"]) if a.get("thing") else ""; before = {i: q["v"] for i, q in r.R.items()}; at = round(time.time(), 2)
-        if on or reach == "kind" and when: self.app.flows.post("video/note", {"video": r.name, "on": on or g["id"], "text": text, "reach": {"kind": "when"}.get(reach, reach), "when": when, "reason": why})
+        if on or a.get("pieces") or reach == "kind" and when: self.app.flows.post("video/note", {"video": r.name, "on": on or g["id"], "text": text, "reach": {"kind": "when"}.get(reach, reach), "when": when, "reason": why, "pieces": a.get("pieces")})
         else: self.app.phone.act("note", {"video": x["id"], "agent": g["id"], "text": text, "reach": reach, "reason": why}, ME)
         z = r.r["notes"][-1] if len(r.r["notes"]) > n else None; who = r.A[r.maker_of[z["on"]][0]]["name"] if z else g["name"]; got = z["text"] if z else text      # who has it, and what it says, as the engine wrote it down
         self.chat.say("claude", f"Told the {who}: \"{got}\"" + {"video": "", "kind": f". For videos of this kind{': ' + when if when else ''}.", "always": f". For every video of {x['project']}."}[reach] + (f" Because {re.sub(r'^(because|since|as) ', '', why, flags=re.I)}" if why else ""), video=x["id"], at=at); self.told = True

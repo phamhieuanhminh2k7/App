@@ -117,7 +117,7 @@ First say to yourself what a stranger would see in these six pictures with the s
 - the six pictures are nearly the same although something should happen.
 You see single pictures, never the movement. Small differences from the plan that work are not faults. At most three faults, the worst first.
 
-In "item" write exactly: Shot and its number, like "Shot 7". In "fix" say what to change in plain words with places (x, y) and sizes, for somebody who cannot see the picture: what is where now, and where it should be. Never use the words all, every, each, other, whole, both or rest in item, problem or fix, and name no second shot: your words are sent by code to the artist of the shot they name.
+In "item" write exactly: Shot and its number, like "Shot 7". In "fix" say what to change in plain words with places (x, y) and sizes, for somebody who cannot see the picture: what is where now, and where it should be. In "pieces" name exactly that shot, like ["Shot 7"]: only this field decides who works again. Each fault is about one shot.
 If the shot works, give an empty list."""
 
 SEEFILM = """You are the last pair of eyes on a vertical animated explainer. You did not make it. You get about half of it as one picture a second, with the second over each and the subtitles in it. Under them stands which shot is seen when. You also get the plan. You see single pictures, never the movement, and you hear nothing.
@@ -127,7 +127,7 @@ Look for what only the film shows, and what is plainly wrong:
 - the same actor or thing that suddenly looks different; a picture that says something untrue;
 - neighbouring shots that look the same, so that nothing new is seen for many seconds;
 - a picture in which the subject cannot be found, is cut off, or lies under the subtitles.
-At most four faults, the worst first, one item for each shot. In "item" write exactly: Shot and its number, like "Shot 7". In "fix" say exactly what to change, for somebody who cannot see it. Never use the words all, every, each, other, whole, both or rest in item, problem or fix, and name only one shot in each: your words are sent by code to the artist of the shot they name.
+At most four faults, the worst first, one item for each shot. In "item" write exactly: Shot and its number, like "Shot 7". In "fix" say exactly what to change, for somebody who cannot see it. In "pieces" name exactly that shot, like ["Shot 7"]: only this field decides who works again. Each fault is about one shot.
 The feedback for the owner: at most two plain sentences on this part of the film."""
 
 def skill():

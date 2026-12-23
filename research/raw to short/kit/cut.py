@@ -1,5 +1,6 @@
 # CUTTING: the raw film + what was seen + a plan -> an upright film of the wanted length, its facts (base.json: words with their new seconds, faces, joins) and a log of what went and why.
 #   python cut.py seen_folder plan.json base.mp4         (plan.json may be {}: then only dead air, um and repeats go)
+#   python cut.py check seen_folder plan.json            how long it gets, piece by piece, and what goes; nothing is drawn
 #   python cut.py again base.mp4                         listens to the cut film once more and compares: are all words whole?
 # plan.json: {"pace": "breaths" | "natural" | "tight",  "keep": [{"from": "words", "to": "words", "near": second, "why": "..."}, {"at": [12.0, 15.5], "why": "shows the fan"}],   in the order they shall come; left out = everything
 #             "drop": [{"from": "...", "to": "...", "near": s, "why": "..."}],  "leave": ["um#2"] (not taken out),  "hold": ["word"] (the pause BEFORE this word stays whole),
@@ -62,8 +63,8 @@ def pieces(S, plan):
         o = good[-1] if good else None
         if o and not p["new"]:
             p["a"] = max(p["a"], o["b"]); p["b"] = max(p["b"], p["a"] + .1)
-            if p["a"] - o["b"] > .3 and max(o.get("dd", 0), p.get("da", 0)) < S.talk - 8: o["dd"] = p["da"] = min(S.floor, o["dd"], p["da"])     # a noisy place (a street): nobody speaks there, only the place is heard
-        if o and not p["new"] and p["w"] and o["w"] and (not S.clean(o["dd"]) or not S.clean(p["da"])) and 0 <= p["a"] - o["b"] < 1.2 and not any(away.get(i, "").startswith("not") or away.get(i) not in ("um", "said again right after") for i in range(o["w"][-1] + 1, p["w"][0])):
+            if p["a"] - o["b"] > .3 and max(o.get("dd", 0), p.get("da", 0)) < S.talk - 8: o["noisy"] = p["noisy"] = True     # a noisy place (a street): nobody speaks there, only the place is heard; said openly in the log
+        if o and not p["new"] and p["w"] and o["w"] and not (o.get("noisy") and p.get("noisy") and o["b"] < p["a"] - .3) and (not S.clean(o["dd"]) or not S.clean(p["da"])) and 0 <= p["a"] - o["b"] < 1.2 and not any(away.get(i, "").startswith("not") or away.get(i) not in ("um", "said again right after") for i in range(o["w"][-1] + 1, p["w"][0])):
             mid = range(o["w"][-1] + 1, p["w"][0]); log.append({"from": o["b"], "to": p["a"], "words": " ".join(T[i]["w"] for i in mid), "why": "LEFT IN: a cut here would be heard inside the voice"}); o["b"], o["dd"] = p["b"], p["dd"]; o["w"] = o["w"] + list(mid) + p["w"]
         else: good.append(dict(p))
     for p in good:
@@ -124,7 +125,7 @@ def cut(seen, plan, out, tell=print):
                 wav(out + ".t.wav", x); t = "atempo=" + ",atempo=".join([f"{by ** (1 / (m := max(1, math.ceil(math.log(max(by, 1 / by), 2))))):.5f}"] * m); subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", out + ".t.wav", "-af", t, out + ".u.wav"], check=True, **QUIET); x = sound(out + ".u.wav", SR, 2) * (.3 if by > 1.6 else 1.); os.remove(out + ".t.wav"); os.remove(out + ".u.wav")
             want = int(round((N + n) / FPS * SR)) - sum(len(s) for s in snd); x = np.concatenate([x, np.zeros((max(0, want - len(x)), 2), np.float32)])[:want].copy(); q = int(FADE * SR); x[:q] *= np.linspace(0, 1, q)[:, None]; x[-q:] *= np.linspace(1, 0, q)[:, None]; snd.append(x)
             words += [{**{z: T[i][z] for z in ("w", "db", "force", "stress", "filler") if z in T[i]}, "s": round(clamp(N / FPS + (T[i]["s"] - p["a"]) / by, N / FPS, (N + n) / FPS), 3), "e": round(clamp(N / FPS + (T[i]["e"] - p["a"]) / by, N / FPS, (N + n) / FPS), 3), "src": T[i]["s"]} for i in p["w"] if p["a"] - .05 <= (T[i]["s"] + T[i]["e"]) / 2 < p["b"] + .02]
-            if k: gone = p["a"] - P[k - 1]["b"]; joins.append({"f": N, "kind": "jump" if 0 <= gone < 6 and not p["new"] else "speed" if abs(gone) < .001 else "take", "gone": round(gone, 2), "why": p["why"], "clean": bool(S.clean(P[k - 1].get("dd", -90)) and S.clean(p.get("da", -90))), "db": [round(P[k - 1].get("dd", -90) - S.talk, 1), round(p.get("da", -90) - S.talk, 1)]})
+            if k: gone = p["a"] - P[k - 1]["b"]; joins.append({"f": N, "kind": "jump" if 0 <= gone < 6 and not p["new"] else "speed" if abs(gone) < .001 else "take", "gone": round(gone, 2), "why": p["why"], "noisy": bool(p.get("noisy") and P[k - 1].get("noisy")), "clean": bool(S.clean(P[k - 1].get("dd", -90)) and S.clean(p.get("da", -90))), "db": [round(P[k - 1].get("dd", -90) - S.talk, 1), round(p.get("da", -90) - S.talk, 1)]})
             tails.append((head, tail)); rows.append(f"{N / FPS:6.2f} to {(N + n) / FPS:6.2f} s  =  raw {p['a']:.2f} to {p['b']:.2f}" + (f" ({by} times as fast)" if by != 1 else "") + f"  | {' '.join(T[i]['w'] for i in p['w'])[:110] or '(no words)'} | frame: {what}" + (f" | {p['why']}" if p["why"] and p["new"] else "")); N += n
             if k % 10 == 9: tell(f"{k + 1} of {len(P)} pieces")
     if joins:
@@ -136,8 +137,8 @@ def cut(seen, plan, out, tell=print):
     wav(out + ".wav", np.concatenate(snd)); subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", out + ".silent.mp4", "-i", out + ".wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", out], check=True, **QUIET); os.remove(out + ".silent.mp4"); os.remove(out + ".wav")
     for a, b in zip(words, words[1:]): a["gap"] = round(b["s"] - a["e"], 2)
     if words: words[-1]["gap"] = round(N / FPS - words[-1]["e"], 2)
-    d = {"n": N, "long": round(N / FPS, 2), "words": words, "joins": joins, "face": face, "source": S.f, "talk_db": S.talk, "whole": whole, "film": I}; save(out[:-4] + ".json", d); bad = [j for j in joins if not j["clean"]]
-    t = [f"CUT: {I['long']:.1f} s raw -> {N / FPS:.1f} s. {len(P)} pieces, {len(joins)} joins; {len(joins) - len(bad)} of them lie in silence (at least {CLEAN} dB under the voice)" + ("" if not bad else "; NOT in silence: " + ", ".join(f"{j['f'] / FPS:.2f} s ({max(j['db']):.0f} dB)" for j in bad)), "", "THE FILM NOW", *rows, "", "WHAT WENT, AND WHY (raw seconds)", *[f"{r['from']:7.2f} to {r['to']:7.2f}  {r['to'] - r['from']:5.2f} s  {r['why']}" + (f": \"{r['words'][:140]}\"" if r["words"] else "") for r in log if r["to"] - r["from"] > .1 or r["words"]], "", "THE WORDS NOW (second of each)", " ".join(f"{w['w']}{'*' if w.get('stress') else ''}@{w['s']:.2f}" for w in words)]
+    d = {"n": N, "long": round(N / FPS, 2), "words": words, "joins": joins, "face": face, "source": S.f, "talk_db": S.talk, "whole": whole, "film": I}; save(out[:-4] + ".json", d); bad = [j for j in joins if not j["clean"] and not j["noisy"]]; loud = [j for j in joins if not j["clean"] and j["noisy"]]
+    t = [f"CUT: {I['long']:.1f} s raw -> {N / FPS:.1f} s. {len(P)} pieces, {len(joins)} joins; {len(joins) - len(bad) - len(loud)} of them lie in silence (at least {CLEAN} dB under the voice)" + (f"; {len(loud)} lie between words, but the place itself is loud there (8 to {CLEAN} dB under the voice): the noise may jump at {', '.join(f'{j['f'] / FPS:.2f}' for j in loud)} s" if loud else "") + ("" if not bad else "; IN OR NEAR A VOICE, listen: " + ", ".join(f"{j['f'] / FPS:.2f} s ({max(j['db']):.0f} dB)" for j in bad)), "", "THE FILM NOW", *rows, "", "WHAT WENT, AND WHY (raw seconds)", *[f"{r['from']:7.2f} to {r['to']:7.2f}  {r['to'] - r['from']:5.2f} s  {r['why']}" + (f": \"{r['words'][:140]}\"" if r["words"] else "") for r in log if r["to"] - r["from"] > .1 or r["words"]], "", "THE WORDS NOW (second of each)", " ".join(f"{w['w']}{'*' if w.get('stress') else ''}@{w['s']:.2f}" for w in words)]
     with open(out[:-4] + ".cut.txt", "w", encoding="utf-8") as h: h.write("\n".join(t) + "\n")
     tell(t[0]); return d
 def again(base, tell=print):
@@ -153,6 +154,10 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     try:
         if len(a) == 2 and a[0] == "again": again(a[1])
+        elif len(a) == 3 and a[0] == "check":
+            S = Source(a[1]); P, log = pieces(S, load(a[2])); t = 0
+            for p in P: d = (p["b"] - p["a"]) / p["by"]; print(f"{t:6.2f}  raw {p['a']:.2f} to {p['b']:.2f}  " + " ".join(S.T[i]["w"] for i in p["w"])); t += d
+            print(f"TOGETHER {t:.1f} s in {len(P)} pieces; gone:", *[f"  {r['from']:.1f} to {r['to']:.1f} {r['why']}: {r['words'][:90]}" for r in log if r["words"] and r["why"] != "not among what is kept"], sep="\n")
         elif len(a) == 3: cut(a[0], load(a[1]), a[2])
         else: print(open(__file__, encoding="utf-8").read().split("\nimport")[0])
     except Wrong as e: print("WRONG:", e); sys.exit(1)

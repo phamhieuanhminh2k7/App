@@ -1,6 +1,7 @@
 # SEEING: one raw video -> one file that every later agent reads instead of the video.
 #   python see.py raw.mp4 out_folder [--fast]     writes seen.json (for code), seen.txt (for agents: a line a second, then the sentences), stills\sheet 1.jpg ... and stills\ASK.md
 #   python see.py said out_folder words.txt       puts the words of whoever looked at the stills ("7 | a man holds a fan up to the lens") into both files
+#   python see.py join raw.mp4 a.mp4 b.mp4 ...    several clips -> one raw film first
 # No model but the two small ones on this PC (speech, faces). --fast: the small speech model.
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from core import *
@@ -135,7 +136,7 @@ def stills(f, I, R, out, most=24):
     n = math.ceil(len(P) / per)
     with open(os.path.join(out, "ASK.md"), "w", encoding="utf-8") as h_: h_.write(f"Look at the {n} sheets beside this file (sheet 1.jpg ...). {len(P)} numbered stills from one raw phone video.\nAnswer with one line for each still and nothing else:\nnumber | what is seen: who, doing what, what is held or shown and where in the picture, the place; words that can be read | what a viewer would look at first (left, middle, right; high, low)\nPlain words, at most 25 a line. Only what is seen; if it is not clear, write \"not clear\".\n")
     return [{"n": i + 1, "t": t} for i, t in enumerate(T)], n
-def clockk(t): return f"{int(t // 60)}:{t % 60:04.1f}"
+def clockk(t): t = round(t, 1); return f"{int(t // 60)}:{t % 60:04.1f}"
 def told(d):
     """seen.txt: what agents read"""
     T, I = d["words"], d["film"]; P = [w["gap"] for w in T if w["gap"] > .15]; F = [q for q in d["seconds"] if q["face"]]; n = max(1, len(d["seconds"]))
@@ -172,6 +173,15 @@ def see(f, out, fast=False, tell=print):
     save(os.path.join(out, "seen.json"), d)
     with open(os.path.join(out, "seen.txt"), "w", encoding="utf-8") as h: h.write(told(d))
     tell(f"{len(st)} stills on {ns} sheets for eyes; done in {time.time() - t0:.0f} s"); return d
+def join(files, out):
+    """several clips -> one raw film, in the order given, in the size of most of them (one that stands the other way is cut to fit: said in the answer)"""
+    I = [probe(f) for f in files]; up = sum(i["h"] >= i["w"] for i in I) * 2 >= len(I); same = [i for i in I if (i["h"] >= i["w"]) == up]; w, h = max(((i["w"], i["h"]) for i in same), key=lambda q: q[0] * q[1]); k = min(1, 1920 / max(w, h)); w, h = int(w * k) // 2 * 2, int(h * k) // 2 * 2; P = []; F = []; a = []
+    for n, (f, i) in enumerate(zip(files, I)): a += ["-i", f]; F.append(f"[{n}:v:0]" + ("zscale=t=linear:npl=203,tonemap=mobius,zscale=p=bt709:t=bt709:m=bt709:r=tv,format=yuv420p," if i["hdr"] else "") + f"fps=30,scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},setsar=1,format=yuv420p[v{n}];" + (f"[{n}:a:0]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{i['long']}[a{n}];" if i["sound"] else f"anullsrc=r=48000:cl=stereo,atrim=0:{i['long']}[a{n}];")); P.append(f"[v{n}][a{n}]")
+    r = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", *a, "-filter_complex", "".join(F) + "".join(P) + f"concat=n={len(files)}:v=1:a=1[v][a]", "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "15", "-preset", "veryfast", "-c:a", "aac", "-b:a", "256k", out], capture_output=True, text=True, **QUIET)
+    if r.returncode: raise Wrong("the clips could not be joined: " + r.stderr[-300:])
+    t = 0; R = []
+    for f, i in zip(files, I): R.append(f"{t:.2f} s: {os.path.basename(f)}" + ("" if (i["h"] >= i["w"]) == up else " (it stands the other way: cut to fit)")); t += i["long"]
+    return R
 def said(out, text):
     d = load(os.path.join(out, "seen.json"))
     for m in re.finditer(r"^\W*(\d+)\s*\|\s*(.+)$", text, re.M):
@@ -182,6 +192,7 @@ def said(out, text):
     return sum("said" in s for s in d["stills"]), len(d["stills"])
 if __name__ == "__main__":
     a = [x for x in sys.argv[1:] if x != "--fast"]
-    if len(a) == 3 and a[0] == "said": print("%d of %d stills have words now" % said(a[1], open(a[2], encoding="utf-8").read()))
+    if len(a) > 3 and a[0] == "join": print("\n".join(join(a[2:], a[1])))
+    elif len(a) == 3 and a[0] == "said": print("%d of %d stills have words now" % said(a[1], open(a[2], encoding="utf-8").read()))
     elif len(a) == 2: see(a[0], a[1], "--fast" in sys.argv)
     else: print(open(__file__, encoding="utf-8").read().split("\nimport")[0])

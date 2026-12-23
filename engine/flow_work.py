@@ -6,7 +6,7 @@
 # An agent that was stopped or broke in the middle of its edits is told what of them is in the video when it starts again. (Taking them back would throw
 # paid work away, and is not safe: several agents and the owner change the same video at the same time, and may have hung their things on these.)
 # FLOW_STAND_IN (a JSON file, free checks only): no model is called, the answers come from the file or are made up from the names.
-import os, re, sys, io, json, glob, time, difflib, threading, subprocess
+import os, re, sys, io, json, glob, time, types, difflib, threading, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
 import safe, diary, flow_skill as FS
 from flow import Broke, Stopped, Paused, content, clock, own_words
@@ -115,7 +115,8 @@ def the_form(job, back=()):
     if judging(job):
         A = job.run.A; many = [i for i in back if len(A[i]["steps"]) > 1 or len(G := A[i]["steps"][0]["gives"]) > 1 and any((job.run.R.get(g) or {}).get("stands") for g in G)]; things = lambda i: "; its things: " + ", ".join(g for s in A[i]["steps"] for g in s["gives"]) if i in many else ""
         who = "; the agent is one of: " + ", ".join(f"{i} ({A[i]['name']}{things(i)})" for i in back) if back else ""
-        js = "{\"issues\": [{" + ("\"agent\": \"<id>\", " if back else "") + ("\"thing\": \"<which of its things is wrong, or null>\", " if many else "") + "\"item\": \"<the thing in the video, if you know it>\", \"at\": <second of the video or null>, \"problem\": \"one sentence\", \"fix\": \"exactly what to change\"}], \"feedback\": \"a few plain sentences for the owner\"}" + who + ". No problem: an empty list."
+        crews = crews_in(job.run, back); who += pieces_told(job.run, crews) if crews else ""
+        js = "{\"issues\": [{" + ("\"agent\": \"<id>\", " if back else "") + ("\"pieces\": [\"<a piece of a crew's work that must be done again>\"], " if crews else "") + ("\"thing\": \"<which of its things is wrong, or null>\", " if many else "") + "\"item\": \"<the thing in the video, if you know it>\", \"at\": <second of the video or null>, \"problem\": \"one sentence\", \"fix\": \"exactly what to change\"}], \"feedback\": \"a few plain sentences for the owner\"}" + who + ". No problem: an empty list."
         if not T: return "Answer with JSON only: " + js
         L = "\n".join(name(g) for g in T); again = all(job.earlier(g) for g in T) and not anew(job)
         return (f"Answer in two parts. First your own work, {'only what has to change of it' if again else 'each thing whole'}, under its marker line:\n{L}\n" + ("What you do not name stays as it is.\n" if again else "")
@@ -200,6 +201,7 @@ def unmended(job): return "YOU SENT THIS BACK AND IT CAME BACK UNCHANGED. Name a
 
 # ---------- what it answers ----------
 class BadAnswer(ValueError): pass
+class BadAddress(BadAnswer): """a fault for a crew that names none of its pieces, or one that is not there"""
 def bare(t): return re.sub(r"^\s*```\w*\s*\n|\n\s*```\s*$", "", t.strip()).strip()
 def patched(old, block):
     P = re.findall(r"^<<<<[^\n]*\n(.*?)\n====[^\n]*\n(.*?)\n?>>>>", block, re.M | re.S)
@@ -232,14 +234,14 @@ def blocks(job, answer, T, M):
             out[m[1]] = patched(c["text"], t)
         else: out[m[1]] = bare(t)
     return out
-def read(job, answer):
-    """-> ({resource id: text}, the faults it found, its words for the owner)"""
+def read(job, answer, strict=False):
+    """-> ({resource id: text}, the faults it found, its words for the owner). strict: a fault that does not say which pieces of a crew's work it is for goes back to the reviewer"""
     if not judging(job): return parse(job, answer), [], ""
     T, W = texts_of(job), work_of(job); mine = {}
     if W:                                                                      # its own work, then the faults
         at = next((m for m in MARK.finditer(answer) if m[1] == FOUND), None) or re.search(r'(?:```\w*\s*)?\{\s*"(?:issues|feedback)"', answer); words, answer = (answer[:at.start()], answer[at.start():]) if at else (answer, ""); M = list(MARK.finditer(words))
         mine = blocks(job, words, W, M) if M else {W[0]: bare(words)} if len(W) == 1 and bare(words) and (anew(job) or not job.earlier(W[0])) else {}; mine = {g: t for g, t in mine.items() if t.strip()}
-    issues, said = issues_of(answer) if not W or "{" in answer or not mine else ([], ""); lack = lacks(job, mine)
+    issues, said = issues_of(answer) if not W or "{" in answer or not mine else ([], ""); addressed(job, issues, strict); lack = lacks(job, mine)
     if lack and not job.run.sends(job.agent, issues): raise BadAnswer(f"missing: {', '.join(lack)}. Nothing goes back to anybody now, so your own work is needed whole")
     return {**{g: readable(issues, said) for g in T if g not in W and not own_words(job.run.Q[g])}, **mine}, issues, said
 def issues_of(text):
@@ -248,6 +250,63 @@ def issues_of(text):
     except ValueError: d = None
     if not isinstance(d, dict) or not isinstance(d.get("issues"), list): raise BadAnswer("the answer is not the JSON that was asked for")
     return [x for x in d["issues"] if isinstance(x, dict) and x.get("problem")], str(d.get("feedback") or "")
+
+# ---------- which pieces of a crew's work a remark is for: a field of the remark, never a word in its text ----------
+def plain_name(t): return " ".join(str(int(x)) if x.isdecimal() else x for x in re.findall(r"[^\W\d_]+|\d+", str(t).lower()))
+def short(h): m = re.match(r"[^\W\d]+(?: [^\W\d]+)?[ ]?\d+(?![^\W_]|\.\d)", h); return [m[0]] if m else []
+def names_of(U):
+    """the pieces of a crew's work -> [{"ids": the names a remark may use, "also": other ways to say it, "hint": its first words, when it has no name}]"""
+    P, count = [], {}
+    for k, (name, text, files) in enumerate(U, 1):
+        if files: L = [[os.path.basename(files[0])]]; also = {f"part {k}", name.split(" = ")[0], os.path.splitext(L[0][0])[0]}
+        else:
+            H = re.findall(r"^(#+)[ \t]+(.+?)[ \t]*$", text, re.M); L = [[*short(h), h] for lev, h in H if lev == H[0][0]]; also = {f"part {k}", *(h for x in L for h in x)}      # "Shot 7 | 3:thousands" is called Shot 7
+        P.append((k, L, also, re.sub(r"\s+", " ", re.sub(r"\APART \d+ OF \d+\n", "", text)).strip()[:50]))
+        for x in {plain_name(h) for h in sum(L, [])}: count[x] = count.get(x, 0) + 1
+    out = []
+    for k, L, also, hint in P:
+        ids = [i for i in (next((h for h in x if plain_name(h) and count[plain_name(h)] == 1), None) for x in L) if i]; own = f"part {k}" if f"part {k}" not in count else f"piece {k}"
+        n = {m[1] for x in L for h in x[:1] if (m := re.search(r"(\d+)$", plain_name(os.path.splitext(h)[0])))}; out.append({"ids": ids or [own], "also": {plain_name(x) for x in also} | {str(k)} | n, "hint": "" if ids else hint})
+    return out
+def find_pieces(P, refs):
+    """-> ({number of the piece from 0: its name}, what names no piece, or more than one)"""
+    hit, bad = {}, []; own = {plain_name(i): (k, i) for k, p in enumerate(P) for i in p["ids"]}
+    for x in refs:
+        n = plain_name(x); L = [own[n]] if n in own and not n.isdecimal() else [(k, p["ids"][0]) for k, p in enumerate(P) if n in p["also"]]
+        if n and len(L) == 1: hit[L[0][0]] = L[0][1]
+        else: bad.append(str(x))
+    return hit, bad
+def refs_of(v):
+    """the field as it was written -> "all", or a list of names"""
+    L = [str(x).strip() for x in (v if isinstance(v, list) else [v]) if isinstance(x, (str, int)) and not isinstance(x, bool) and str(x).strip()]; return "all" if len(L) == 1 and L[0].lower() == "all" else L
+def address(S, v):
+    """S: the pieces of each step a remark can go to -> ("all" or the names of the pieces, what is no piece)"""
+    refs = refs_of(v)
+    if refs == "all": return "all", []
+    if len(refs) == 1 and re.search(r"[,;]", refs[0]) and all(find_pieces(P, refs)[1] for P in S): refs = [x.strip() for x in re.split(r"[,;]", refs[0]) if x.strip()]
+    F = [find_pieces(P, refs) for P in S]; return list(dict.fromkeys(i for hit, _ in F for i in hit.values())), [x for x in refs if all(x in bad for _, bad in F)]
+def crews_in(run, among):
+    """of these agents, the crews whose work is in more than one piece -> {agent id: [the pieces of each of its steps]}"""
+    out = {}
+    for i in among:
+        S = [run.pieces(f"{i}.{n}") for n in range(len(run.A[i]["steps"]))]
+        if any(len(P) > 1 for P in S): out[i] = [P for P in S if P]
+    return out
+def list_of(S): return ", ".join(dict.fromkeys(i + (f" ({p['hint']}...)" if p["hint"] else "") for P in S for p in P for i in p["ids"]))
+def pieces_told(run, crews):
+    return "".join(f". The work of {i} is in pieces, each made by a helper of its own: {list_of(S)}" for i, S in crews.items()) + ". A problem of such work must name in \"pieces\" exactly the pieces that must be done again, by these names (\"pieces\": \"all\" only when truly every one must be done again); only this field decides who works again, never the words of the problem"
+def addressed(job, issues, strict):
+    """puts the field "pieces" of each fault right: "all", or the names of pieces that are there; none when it says none. strict: then the reviewer is asked, once"""
+    run, back, wrong = job.run, whom(job), []; crews = crews_in(run, back) if back and issues else {}
+    for x in issues:
+        with run.lock: i = run.who(x.get("agent"), back); K = run.steps_for(i, x) if i in crews else []; goes = K and (job.passes or any(run.routes(job.agent, [{**x, "pieces": "all"}])[0]))
+        S = [P for P in map(run.pieces, K) if P]; v = x.pop("pieces", None); x.pop("astray", None)
+        if not any(len(P) > 1 for P in S): continue
+        to, bad = address(S, v)
+        if to: x["pieces"] = to
+        if bad: x["astray"] = bad
+        if goes and (bad or not to): wrong.append(f"the problem \"{str(x['problem'])[:80]}\" " + (f"names {', '.join(bad)} in \"pieces\", which is no single piece of the work of {i}" if bad else f"does not say in \"pieces\" which pieces of the work of {i} must be done again") + f". Its pieces are: {list_of(S)}")
+    if strict and wrong: raise BadAddress("; ".join(wrong))
 
 # ---------- free checks: an agent without a model ----------
 class StandIn:
@@ -288,7 +347,7 @@ def stand_in():
 # ---------- the makers ----------
 class Maker:
     """does the steps of one video's run. host: the app (worker(who, agent, heard), show(run), edit(run, calls, who), look)"""
-    def __init__(self, host): self.host, self.open, self.guard, self.spec, self.bench = host, {}, threading.RLock(), stand_in(), None      # open: an agent's conversation that goes on {agent id: {"w", "seen"}}
+    def __init__(self, host): self.host, self.open, self.guard, self.spec, self.bench = host, {}, threading.RLock(), stand_in(), None; self.parts = {}      # open: an agent's conversation that goes on {agent id: {"w", "seen"}}
     def __call__(self, job):
         import flow_tools as T
         a = job.agent; tool = job.step.get("tool") or (a["tool"] if a["kind"] != "one" else None)
@@ -310,6 +369,13 @@ class Maker:
         s = a["steps"][n]; tool = s.get("tool") or (a["tool"] if a["kind"] != "one" else None)
         if not tool and a["kind"] != "tool" or a["kind"] == "crew" and a["model"] and any(Q[g]["kind"] not in BY_CODE for g in s["gives"] if g in Q): return True
         return not faults and bool((T.TOOLS.get(tool) or {}).get("notes"))
+    def pieces(self, run, k):
+        """the pieces a crew's step gave out, as they were when it worked; [] when it is no crew, or code put its work together"""
+        a, n = run.split(k); s = run.S.get(k) or {}
+        if a["kind"] != "crew" or a["steps"][n].get("tool") or a["tool"]: return []
+        used = s.get("used") or {x: run.R[x]["v"] for x in run.needs(k)}; mark = json.dumps([used, a["crew"], a["reads"]], sort_keys=True, default=str); had = self.parts.get((run.folder, k))
+        if not had or had[0] != mark: j = types.SimpleNamespace(run=run, agent=a, used=used, reads=FS.reads_of(a, n), read=lambda x: run.load_content(x, used.get(x) or 0) or content(none=True)); had = self.parts[(run.folder, k)] = (mark, names_of(self.units(j)))
+        return had[1]
     def fake(self, job):
         """a tool in a free check"""
         a = StandIn(job, self.spec); t = a.ask(""); job.spend(a.worth); d = {}
@@ -486,17 +552,18 @@ class Maker:
     def understood(self, job, w, answer):
         """the answer in its parts; one that does not have the form, or that code finds wrong, goes back once"""
         import flow_tools as T
-        asks, reply, used = [], "", {}
+        asks, reply, used, strict = [], "", {}, True
         for k in (0, 1, 2):
             try:
                 rest, asks, reply, used = doors(job, answer); bad = None
                 if stops(asks): return {}, [], "", {"asks": asks, "draft": rest.strip()[:60000]}
-                out, issues, said = ({}, [], "") if (reply or asks) and job.mode and not rest.strip() else read(job, rest)
+                out, issues, said = ({}, [], "") if (reply or asks) and job.mode and not rest.strip() else read(job, rest, strict)
+            except BadAddress as e: bad = str(e); strict = False               # asked once: after that it goes where it says, or nowhere, and he is told
             except BadAnswer as e: bad = str(e)
             if bad:
                 if k == 2: raise Broke(f"its answer did not have the form that was asked for ({bad})")
                 answer = self.talk(job, w, f"Your answer could not be read: {bad}. Give it again.\n" + form(job, whom(job))); continue
-            wrong = T.check(job, out) if out and k == 0 else []
+            wrong = T.check(job, out) if out and (k == 0 or k == 1 and not strict) else []
             if not wrong: break
             job.tell("Corrects what code found"); was = job.mode, job.earlier; full = dict(out); job.mode = job.mode or "adjust"; job.earlier = lambda g, o=was[1]: content(full[g]) if g in full else o(g)      # it changes what it has just written
             try:
@@ -559,7 +626,15 @@ class Maker:
         same = "|" + safe_hash(job.shared) if job.shared else ""                # what everybody gets changed: every piece looks again
         marks = {id(u): (f"{u[2][0]}|{os.path.getmtime(u[2][0])}" if u[2] else safe_hash(re.sub(r"\APART \d+ OF \d+\n", "", u[1]))) + same for u in U}; key = lambda u, j: f"{j['name']}|{marks[id(u)]}"
         asked_here = [x for x in run.r["requests"] if x["id"] in job.requests and x["state"] == "open"]      # what another agent asks of this crew goes, like a note, to the subagents it names, else to all
-        about = self.about(U, [n["text"] for n in job.notes] + [" ".join(str(p.get(x) or "") for x in ("item", "problem", "fix")) for p in job.problems] + [f"{x['text']} {x['offer']}" for x in asked_here]); every = job.again or job.missing
+        names, gone_ = names_of(U), []
+        def meant(x, words=None):
+            """who a remark is for, by its field; a note or a request without one, by the pieces it names. None: everybody"""
+            if x.get("pieces") == "all" or len(U) < 2: return None
+            if not x.get("pieces"): return set() if words is None else self.about(U, [words])
+            hit, bad = find_pieces(names, x["pieces"]); gone_.extend(bad); return {id(U[k]) for k in hit}
+        faults = [(p, meant(p)) for p in job.problems]; notes = [(x, meant(x, x["text"])) for x in job.notes]; L = [w for _, w in faults + notes] + [meant({}, f"{x['text']} {x['offer']}") for x in asked_here]; about = None if any(w is None for w in L) else set().union(*L)
+        if gone_: job.why = (job.why + " " if job.why else "") + f"I was sent a remark on {', '.join(dict.fromkeys(gone_))}, which is not in my work any more."
+        every = job.again or job.missing
         asked, stop, left = [], [], []; what = safe_hash(json.dumps([[x.get("id") or x for x in L] for L in (job.notes, job.problems, asked_here)] + [bool(job.again), job.missing, job.left, job.decided, job.follow], sort_keys=True, ensure_ascii=False, default=str))      # what this round was asked for
         with run.lock:                                                         # half: the pieces of this very round that are done, however it was broken off (a question, the ceiling, a break, Stop, a crash): never done and paid again
             H = run.d.setdefault("half", {}); old = H.get(job.key) or {}; old = {"keys": old} if isinstance(old, list) else old; half = set(old.get("keys") or []) if job.resume or old.get("what") == what else set(); H[job.key] = {"what": what, "keys": sorted(half)}; round_ = H[job.key]["keys"]
@@ -578,16 +653,23 @@ class Maker:
                 with room, safe.working_for(job):
                     if asked: return                                           # one of them asks: the others that have not begun wait with it
                     job.room(); w = self.worker(job, tools, turns=None if edits else 8, piece=piece if edits else ""); x = StepOf(job, None if anew(job) else had); pics = list(eyes) + (T.pictures(u[2], job) if u[2] and self.spec is None else []); mine = {g: t for g, t in (had or {}).items() if not g.startswith("_") and not anew(job)}
+                    for_it = [p for p, w in faults if w is None or id(u) in w]; its_notes = [x for x, w in notes if not x.get("pieces") or w is None or id(u) in w]; loose = any(p.get("pieces") in (None, "all") for p in for_it)
                     body = "\n\n".join(own_things(a) + ([shared] if shared else []) + decided(job) + standing(job) + [u[1]] + ([T.seen_words(u[2])] if u[2] and self.spec is None else [])
-                        + ([f"YOUR EARLIER WORK\n" + "\n".join(f"=== {g} ===\n{t}" for g, t in mine.items())] if mine else []) + ([f"THE OWNER'S NOTE (it may not touch your part: then nothing changes)\n" + "\n".join("- " + n["text"] for n in job.notes)] if job.notes else [])
+                        + ([f"YOUR EARLIER WORK\n" + "\n".join(f"=== {g} ===\n{t}" for g, t in mine.items())] if mine else []) + ([f"THE OWNER'S NOTE (it may not touch your part: then nothing changes)\n" + "\n".join("- " + n["text"] for n in its_notes)] if its_notes else [])
                         + [h for h in [self.half_told(job, piece)] if edits and h]
-                        + (["A REVIEWER SENT YOUR WORK BACK (it may not be about your part: then nothing changes)\n" + "\n".join("- " + (f"at {p['at']} s: " if p.get("at") is not None else "") + str(p["problem"]) + " " + str(p.get("fix") or "") for p in job.problems)] if job.problems else []) + ([unmended(job)] if job.left and not anew(job) else []) + asked_of_it(job) + (["WHAT YOUR CREW ASKED, AND THE ANSWER\n" + answers(job)] if job.answers else [])
+                        + (["A REVIEWER SENT YOUR WORK BACK" + (" (it may not be about your part: then nothing changes)" if loose else ". CORRECT EXACTLY THESE") + "\n" + "\n".join("- " + (f"at {p['at']} s: " if p.get("at") is not None else "") + str(p["problem"]) + " " + str(p.get("fix") or "") for p in for_it)] if for_it else []) + ([unmended(job)] if job.left and not anew(job) else []) + asked_of_it(job) + (["WHAT YOUR CREW ASKED, AND THE ANSWER\n" + answers(job)] if job.answers else [])
                         + [f"YOU ARE ONE OF A CREW. {(a['crew'] or {}).get('rule', '')}\nYOUR JOB NOW: " + (f"{j['name']}: {j['text']}".strip(": ") or "; ".join(job.step["works"])) + "." + (" You work on the video itself, with the tool edit, at the same time as the others of your crew. Touch only what belongs to your own part." if edits else "") + "\n" + form(x, whom(job))])
                     ans = self.talk(job, w, body, pics)
-                    def hear(ans):
-                        rest, asks, reply, used = doors(x, ans); return (({}, [], "") if stops(asks) or (reply or asks) and x.mode and not rest.strip() else read(x, rest)), asks, reply, used
-                    try: (got, found, said), asks, reply, used = hear(ans)
-                    except BadAnswer as e: (got, found, said), asks, reply, used = hear(self.talk(job, w, f"Your answer could not be read: {e}. Give it again.\n" + form(x, whom(job))))
+                    def hear(ans, strict):
+                        rest, asks, reply, used = doors(x, ans); return (({}, [], "") if stops(asks) or (reply or asks) and x.mode and not rest.strip() else read(x, rest, strict)), asks, reply, used
+                    strict, again = True, True
+                    while True:                                                # once for the form, once for the pieces a fault is for
+                        try: (got, found, said), asks, reply, used = hear(ans, strict); break
+                        except BadAddress as e: why, strict = e, False
+                        except BadAnswer as e:
+                            if not again: raise
+                            why, again = e, False
+                        ans = self.talk(job, w, f"Your answer could not be read: {why}. Give it again.\n" + form(x, whom(job)))
                     if stops(asks): asked.extend(asks); return
                     besides["asks"] += asks; besides["reply"] = " ".join(t for t in (besides["reply"], reply) if t); besides["used"] = {t: besides["used"].get(t) or yes for t, yes in {**besides["used"], **used}.items()}
                 if not G and not judging(job) and not said: said = bare(DOOR.split(ans)[0])[:300]      # it works on the video: these are its closing words
@@ -687,6 +769,7 @@ class StepOf:
         for k in ("requests", "may_ask", "asks_left", "questions_left"): setattr(self, k, getattr(job, k))
         self.run, self.agent, self.gives, self.mode, self.step, self.had = job.run, job.agent, job.gives, job.mode if had else "", job.step, had or {}
     def earlier(self, g): return content(self.had[g]) if g in self.had else None
+def pieces_in(x): p = x.get("pieces"); return "" if not p else " (every piece)" if p == "all" else f" ({', '.join(p)})"
 def readable(issues, said):
     """a review for the owner's eyes"""
-    return "\n".join([said.strip()] * bool(said.strip()) + [f"- " + (f"{x['at']} s, " if x.get("at") not in (None, "") else "") + (f"{x['agent']}: " if x.get("agent") else "") + str(x["problem"]) + (f" -> {x['fix']}" if x.get("fix") else "") for x in issues]) or "Nothing found."
+    return "\n".join([said.strip()] * bool(said.strip()) + [f"- " + (f"{x['at']} s, " if x.get("at") not in (None, "") else "") + (f"{x['agent']}{pieces_in(x)}: " if x.get("agent") else "") + str(x["problem"]) + (f" -> {x['fix']}" if x.get("fix") else "") for x in issues]) or "Nothing found."

@@ -351,8 +351,9 @@ class FlowRun:
                 if D: self.say("Video", "Passed on. These keep their work and only adjust to the change: " + ", ".join(dict.fromkeys(self.split(k)[0]["name"] for k in D)) + ".")
                 else: self.say("Video", "Passed on.")
             self.wake()
-    def note(self, on, text, at=None, reach=None, when=None, reason=None):
-        """his words about a thing go to the step that made it. They are for this video, unless he says that they reach further"""
+    def note(self, on, text, at=None, reach=None, when=None, reason=None, pieces=None):
+        """his words about a thing go to the step that made it. They are for this video, unless he says that they reach further.
+        pieces: which pieces of a crew's work they are for (names, or "all"), when that is known; without it, the pieces his words name, else all"""
         with self.lock:
             self.open(); text = str(text or "").strip()[:4000]
             if not text: raise Refused("write the note first")
@@ -363,12 +364,17 @@ class FlowRun:
             if self.loose(on): raise Refused(f"{self.Q[on]['name']} is yours: give another one instead of a note")
             if not self.R[on]["v"]: raise Refused(f"{self.Q[on]['name']} is not made yet, so there is nothing to change")
             about, on = on, self.source(on); r, (i, n) = self.R[on], self.maker_of[on]; k = f"{i}.{n}"
+            if pieces and len(P := self.pieces(k)) > 1:
+                from flow_work import address, list_of
+                pieces, bad = address([P], pieces)
+                if bad or not pieces: raise Refused(f"{', '.join(bad) or 'that'} is no piece of {self.Q[on]['name']}. Its pieces are: {list_of([P])}")
+            else: pieces = None
             if k in self.r["asleep"]: self.rouse(i)
             at = round(float(at), 2) if isinstance(at, (int, float)) and not isinstance(at, bool) else None
-            x = {"id": uuid.uuid4().hex[:8], "on": on, "at": at, "text": text, "open": True, "reach": reach, "when": when, **({"reason": reason} if reason else {})}; self.r["notes"].append(x); r["notes"].append({"text": text, "at": at, "v": r["v"]}); self.count_anew(lambda who, steps: k in steps, [k])
+            x = {"id": uuid.uuid4().hex[:8], "on": on, "at": at, "text": text, "open": True, "reach": reach, "when": when, **({"reason": reason} if reason else {}), **({"pieces": pieces} if pieces else {})}; self.r["notes"].append(x); r["notes"].append({"text": text, "at": at, "v": r["v"]}); self.count_anew(lambda who, steps: k in steps, [k])
             self.say("you", (f"{clock(at)} · " if at is not None else "") + text, note=x["id"], to=i); self.answered("approve", on)
             if about != on: self.say("Video", f"{self.Q[about]['name']} is made by code, which cannot read a note. It is made from {self.Q[on]['name']}, so your note went there, to {self.A[i]['name']}.", to=self.maker_of[about][0])
-            self.S[k].setdefault("pend", {}).setdefault("notes", []).append({k2: x[k2] for k2 in ("id", "on", "at", "text")})
+            self.S[k].setdefault("pend", {}).setdefault("notes", []).append({k2: x[k2] for k2 in ("id", "on", "at", "text", "pieces") if k2 in x})
             if not self.A[i]["finds"] or own_words(self.Q[on]): self.keep_rule(i, x)      # a note on a reviewer's remarks is about somebody else: there it is written
             self.wake(); return x["id"]
     def teach(self, aid, text, reach, when=None, reason=None):
@@ -813,6 +819,9 @@ class FlowRun:
         """the agents a reviewer may send work back to: the lines drawn, else everybody whose work it reads, over any road"""
         if a["back"]: return [x for x in a["back"] if x in self.A]
         mine = {g for s in a["steps"] for g in s["gives"]}; return [b["id"] for b in self.skill["agents"] if b["id"] != a["id"] and FS.made_from(self.skill, b) & mine]
+    def pieces(self, k):
+        """the pieces of a crew's step, by name; [] for any other"""
+        f = getattr(self.maker, "pieces", None); return f(self, k) if f else []
     def who(self, name, among):
         """an agent by its id or name, however the reviewer wrote it"""
         n = re.sub(r"[^a-z0-9]", "", str(name or "").lower()); L = [(re.sub(r"[^a-z0-9]", "", x), i) for i in among for x in (i, self.A[i]["name"])]
@@ -829,8 +838,8 @@ class FlowRun:
         """of the steps a fault would go to, those a reviewer may send it to by himself: not where the thing it is about was approved by the owner after his own note. A fault that names another thing of that step goes there; one that names none does not"""
         his = lambda k: [g for g in self.gives(k) if self.R[g].get("stands")]; g = self.thing(to, p); return [k for k in to if not his(k) or g and not self.R[g].get("stands")]
     def routes(self, a, issues):
-        """where each fault can go -> ({(agent, steps): faults}, faults sent back twice already, faults nobody can be sent, faults of what code made, faults of what he approved after his note)"""
-        may = self.may_get_back(a) if a["finds"] == "send_back" else []; send, over, rest, code, his = {}, [], [], [], []
+        """where each fault can go -> ({(agent, steps): faults}, faults sent back twice already, faults nobody can be sent, faults of what code made, faults of what he approved after his note, faults for a crew that do not say for which of its pieces)"""
+        may = self.may_get_back(a) if a["finds"] == "send_back" else []; send, over, rest, code, his, lost = {}, [], [], [], [], []
         for x in issues:
             i = self.who(x.get("agent"), may)
             if not i or not any(self.R[g]["v"] for s in self.A[i]["steps"] for g in s["gives"] if g in self.R): rest.append(x); continue
@@ -839,8 +848,9 @@ class FlowRun:
             to, all_ = self.not_his(to, x), to
             if not to: his.append((i, x, [g for k in all_ for g in self.gives(k) if self.R[g].get("stands")]))
             elif self.r["sent"].get(f"{a['id']}>{','.join(to)}", 0) >= ROUNDS: over.append((i, x))
+            elif not x.get("pieces") and any(len(self.pieces(k)) > 1 for k in to): lost.append((i, x))      # never guessed from its words
             else: send.setdefault((i, tuple(to)), []).append(x)
-        return send, over, rest, code, his
+        return send, over, rest, code, his, lost
     def sends(self, a, issues):
         with self.lock: return bool(self.routes(a, issues)[0])
     def found(self, k, job, issues, said):
@@ -848,9 +858,9 @@ class FlowRun:
         a = job.agent; L = [x for x in issues if isinstance(x, dict) and str(x.get("problem") or "").strip()]; one = lambda x: (f"{x['at']} s: " if x.get("at") not in (None, "") else "") + str(x["problem"]).strip(); names = lambda P: ", ".join(dict.fromkeys(self.A[i]["name"] for i, _ in P)); lines = lambda P: "\n".join(f"- {one(x)}" for x in P[:12])
         if not L: return False
         if a["finds"] == "tell_me": self.say(a["name"], (said + "\n" if said else "") + "\n".join(f"- {one(x)}" + (f" Proposal: {x['fix']}" if x.get("fix") else "") for x in L[:12]), news="told"); return False
-        send, over, rest, code, his = self.routes(a, L)
+        send, over, rest, code, his, lost = self.routes(a, L); astray = lambda x: f" (it named {', '.join(x['astray'])}, which is not there)" if x.get("astray") else ""; to_whom = lambda i, P: self.A[i]["name"] + (": " + ("every piece" if any(x["pieces"] == "all" for x in P) else ", ".join(dict.fromkeys(y for x in P for y in x["pieces"]))) if all(x.get("pieces") for x in P) else "")
         for (i, to), P in send.items():
-            x = f"{a['id']}>{','.join(to)}"; self.r["sent"][x] = self.r["sent"].get(x, 0) + 1; T = [{**{y: p.get(y) for y in ("at", "item", "problem", "fix") if p.get(y) not in (None, "")}, "id": uuid.uuid4().hex[:8], **({"shared": True} if len(to) > 1 else {})} for p in P]
+            x = f"{a['id']}>{','.join(to)}"; self.r["sent"][x] = self.r["sent"].get(x, 0) + 1; T = [{**{y: p.get(y) for y in ("at", "item", "problem", "fix", "pieces") if p.get(y) not in (None, "")}, "id": uuid.uuid4().hex[:8], **({"shared": True} if len(to) > 1 else {})} for p in P]
             for p in T: self.r["mending"][p["id"]] = {"from": k, "steps": list(to), "new": False, "said": "", "problem": p["problem"]}
             for s in to: self.recheck(s, problems=T)
             self.r["went_back"] = (self.r["went_back"] + [{"by": a["id"], "to": i, "problems": [str(p["problem"])[:300] for p in T[:6]]}])[-40:]
@@ -858,11 +868,12 @@ class FlowRun:
             for d in self.downstream([g for s in to for g in self.gives(s)]):
                 if self.S[d]["state"] == "done": self.recheck(d)
                 if self.S[d]["state"] in ("check", "working"): self.S[d].setdefault("pend", {})["sent"] = True      # what changes there now changes because of a reviewer
-            self.say(a["name"], "\n".join(one(x) for x in P[:6]) + f"\nI sent it back to {self.A[i]['name']}. Nothing for you to do.")
+            self.say(a["name"], "\n".join(one(x) + astray(x) for x in P[:6]) + f"\nI sent it back to {to_whom(i, P)}. Nothing for you to do.")
         if over: self.say(a["name"], f"Still there after two corrections, so I do not send it back again:\n{lines([x for _, x in over])}\nIt stays like this unless you write a note on the work of {names(over)}.")
         if his: self.say(a["name"], f"You approved {', '.join(dict.fromkeys(self.Q[g]['name'] for _, _, G in his for g in G))} after your note, so it stands and I send nothing back. I would still change:\n{lines([x for _, x, _ in his])}\nIt stays like this unless you write a note on it.")
         if code: self.say(a["name"], f"Seen, not sent back, because the work of {names(code)} is made by code, which cannot read a fault:\n{lines([x for _, x in code])}")
         if rest: self.say(a["name"], "Seen, not sent back:\n" + lines(rest))
+        if lost: self.say(a["name"], f"Seen, not sent back, because I did not say which pieces of the work of {names(lost)} it is about, so nobody did anything again:\n" + "\n".join(f"- {one(x)}{astray(x)}" for _, x in lost[:12]) + f"\nIt stays like this unless you write a note on the work of {names(lost)}.")
         return bool(send)
     def mended(self, k, job, new, said):
         """work that was sent back is done: was anything changed? What came back as it was goes before the reviewer once more, who then insists or lets it be"""
@@ -892,8 +903,8 @@ class FlowRun:
             on = next((g for q in K for g in self.gives(q) if self.R[g]["v"] and self.Q[g]["kind"] != "log"), None)
             if not on: continue
             at = p.get("at") if isinstance(p.get("at"), (int, float)) else None; text = f"{str(p.get('problem') or '').strip()} {str(p.get('fix') or '').strip()}".strip()
-            x = {"id": uuid.uuid4().hex[:8], "on": on, "at": at, "text": text, "open": True, **far}; self.r["notes"].append(x); self.keep_rule(i, x); self.R[on]["notes"].append({"text": text, "at": at, "v": self.R[on]["v"]})
-            self.S["{}.{}".format(*self.maker_of[on])].setdefault("pend", {}).setdefault("notes", []).append({y: x[y] for y in ("id", "on", "at", "text")}); self.count_anew(lambda who, steps, k2="{}.{}".format(*self.maker_of[on]): k2 in steps, ["{}.{}".format(*self.maker_of[on])]); sent.append(self.A[i]["name"])
+            x = {"id": uuid.uuid4().hex[:8], "on": on, "at": at, "text": text, "open": True, **far, **({"pieces": p["pieces"]} if p.get("pieces") else {})}; self.r["notes"].append(x); self.keep_rule(i, x); self.R[on]["notes"].append({"text": text, "at": at, "v": self.R[on]["v"]})
+            self.S["{}.{}".format(*self.maker_of[on])].setdefault("pend", {}).setdefault("notes", []).append({y: x[y] for y in ("id", "on", "at", "text", "pieces") if y in x}); self.count_anew(lambda who, steps, k2="{}.{}".format(*self.maker_of[on]): k2 in steps, ["{}.{}".format(*self.maker_of[on])]); sent.append(self.A[i]["name"])
         self.say(a["name"], (said + "\n" if said else "") + (f"Your note went to {', '.join(dict.fromkeys(sent))}." if sent else "I found nobody whose work this note is about. Click the thing it is about and write it there."))
     def settle(self):
         """is it finished?"""

@@ -40,7 +40,7 @@ owner, not judged). Only Screen tutorial is still open. Found on the way: (1) DO
 Natural Earth itself (public domain; `research/kinds by skill/map story/tool/data/SOURCE.md`), no other program's files
 are read; (2) the 2D run cost 16,580 credits because
 a remark without the name of its piece made all 24 shot artists work again: a remark needs a field naming its
-piece (engine); (3) the one lock for heavy work cost a lead over an hour of waiting (see D.1).
+piece (engine; DONE 24 December: the field `pieces`, check `python tools/test_runs.py named`, not yet with a real model); (3) the one lock for heavy work cost a lead over an hour of waiting (see D.1).
 Tonight's own wish: a one-shot wake-up at 03:47 restarts what is unfinished after the usage reset.
 
 Brief for a lead that continues a kind: "You continue ONE kind of video, <kind>. Read `research/kinds by skill/BRIEF.md`

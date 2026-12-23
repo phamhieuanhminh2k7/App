@@ -14,7 +14,7 @@ In `edit.json`: `"captions": true` (the look decides everything), `false`, or ch
 
 | Look | Kind |
 |---|---|
-| raw | a crooked strip of torn tape, all words at once, a rough red underline drawn while the stressed word is said. `"ground": "marker"` = white on a broad marker stroke instead (written, not looked at) |
+| raw | a crooked strip of torn tape, all words at once, a rough red underline drawn while the stressed word is said. `"ground": "marker"` = white on a broad marker stroke instead |
 | clean | a dark card with a thin rim; words light up when said, the stressed one in the accent colour |
 | playful | one or two huge bouncing words with a thick rim, a little turned; the stressed one bigger and pink |
 | calm | whole phrases in serif that fade, the stressed word in italic, a soft shade only as dark as the picture needs |

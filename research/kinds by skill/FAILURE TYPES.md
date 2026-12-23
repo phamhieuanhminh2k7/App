@@ -323,7 +323,7 @@ Kinds: words on screen, animation 2d, words as a part, minecraft film, long talk
 | W run | the whole score is written again for one line | in the credits | 109 credits |
 
 **Prevents it:** A field in the remark: which piece. A faulty piece is left out and named, the rest goes on. A correction gives only the changed piece.
-**Belongs in:** engine (the field; on 24 December it still guesses from words like "all", "both", "rest"); tool (piece by piece).
+**Belongs in:** engine (DONE 24 December: a reviewer's remark names its pieces in the field "pieces"; its words decide nothing); tool (piece by piece).
 
 ### 15. The check cried too often, so the real fault drowned
 Many false faults. Helpers argue with the check, or stop reading it.

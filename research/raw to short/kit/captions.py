@@ -174,9 +174,9 @@ class Captions:
     # ----- how dark must the ground be here? measured on the frame itself -----
     def ground(s, img, q, f, want):
         """how much of the dark ground (0-1) is needed so that the text can be read on what is really under it; it only grows while a group is there"""
-        if f != q.at + 1 or f % 5 == 0:
+        if f != q.at + 1 or f % 3 == 0:
             a = img[max(0, int(q.y)):int(q.y + q.h):7, max(0, int(q.x)):int(q.x + q.w):7]; v = grey(float(np.percentile(light(a, True), 93))) if a.size else 128; q.under = max(getattr(q, "under", 0), v); t = float(light(s.C["text"])); need = next((k for k in ((0., *np.arange(.3, .96, .05)) if s.kind == "shade" else np.arange(.3, .96, .05)) if ratio(t, float(light(mixed((v, v, v), s.C["edge"], k)))) >= want), .95); q.need = max(getattr(q, "need", 0), need)
-        q.level = q.need if f != q.at + 1 else min(q.need, q.level + .04); q.at = f; return math.ceil(q.level * 20 - .01) / 20
+        q.level = q.need if f != q.at + 1 else min(q.need, q.level + .1); q.at = f; return math.ceil(q.level * 20 - .01) / 20
     # ----- one frame -----
     def draw(s, img, f):
         for q in s.G:
@@ -193,9 +193,9 @@ class Captions:
             return np.array(im)
         k = min(1., (f - q.f0 + 1) / 4) if q.f0 else 1.; k = min(k, (q.f1 - f) / 4) if not q.next else k; s.stick(img, s.once(q, ("card", g, n, v), make), q.x, q.y + 10 * (1 - ease(k)), ease(k))
     def draw_shade(s, img, q, f):
-        g = s.ground(img, q, f, 7.); m = 100                                   # the shade reaches further than the words and has no edge
+        g = s.ground(img, q, f, 7.5); m = 130                                   # the shade reaches further than the words and has no edge
         def make():
-            w, h = int(q.w + 2 * m), int(q.h + 2 * m); c = np.zeros((h // 4, w // 4), np.float32); cv2.rectangle(c, (m // 4 - 7, m // 4 - 4), (w // 4 - m // 4 + 7, h // 4 - m // 4 + 4), 1., -1); c = cv2.resize(cv2.GaussianBlur(c, (0, 0), 8), (w, h), interpolation=cv2.INTER_CUBIC); a = np.zeros((h, w, 4), np.uint8); a[..., :3] = s.C["edge"]; a[..., 3] = np.clip(c * 255 * min(1, g * 1.04), 0, 255); im = Image.fromarray(a)
+            w, h = int(q.w + 2 * m), int(q.h + 2 * m); c = np.zeros((h // 4, w // 4), np.float32); cv2.rectangle(c, (m // 4 - 11, m // 4 - 7), (w // 4 - m // 4 + 11, h // 4 - m // 4 + 7), 1., -1); c = cv2.resize(cv2.GaussianBlur(c, (0, 0), 7), (w, h), interpolation=cv2.INTER_CUBIC); a = np.zeros((h, w, 4), np.uint8); a[..., :3] = s.C["edge"]; a[..., 3] = np.clip(c * 255 * min(1, g * 1.04), 0, 255); im = Image.fromarray(a)
             for t in q.W: s.write(im, {**t, "x": t["x"] + m, "y": t["y"] + m}, mixed(s.C["text"], s.C["accent"], .6) if t["stress"] else s.C["text"])
             return np.array(im)
         n = q.f1 - q.f0; k = ease((f - q.f0 + 1) / min(9, max(2, n * .3)), "sine") if q.f0 else 1.; k = min(k, ease((q.f1 - f) / min(6 if q.next else 10, max(2, n * .25)), "sine")); s.stick(img, s.once(q, ("shade", g), make), q.x - m, q.y - m, k)
