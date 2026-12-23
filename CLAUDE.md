@@ -108,6 +108,9 @@ The owner's own app for making videos with agents, on this PC (a Python server a
   remakes are silent and their word times are estimated, because the video file is not on this PC.
 - A local server from the first try lies in `C:\Users\Quan\mc-film\server` (the owner agreed to Mojang's EULA in
   chat); it is not used any more.
+- **Filmed inside the app by cheap agents (23 December):** the workflow "Minecraft Short" (seven agents, all Sonnet, and four
+  code tools in `engine\flow_tools_mc.py`) ran in a test copy; only the first 22 seconds were filmed. What ran, what it cost,
+  what broke, how to go on: `research\minecraft film\app run\real run.md`. The owner has not judged it.
 - Still missing: the test video "Minecraft Recipes Are Broken" as an mp4 in the app's folder (the owner brings it).
 
 ## Where things are

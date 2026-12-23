@@ -544,3 +544,4 @@ def seen_words(files):
         except Exception as e: print("flow: words of a clip", repr(e), flush=True)
     return "\n\n".join(out)
 import flow_tools_talk                                                        # the tools of a cut from one long talk: they add themselves to TOOLS and CHECKS
+import flow_tools_mc                                                          # the tools of a video filmed in Minecraft (research/minecraft film/app run)
