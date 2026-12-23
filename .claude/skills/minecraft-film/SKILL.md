@@ -50,6 +50,8 @@ Ground: first free layer y = -60; a block's middle is +0.5. Yaw: 0 south, 90 wes
 Then kill your old tags, build, settle 30+. Last frame: kill your tags, `tick unfreeze`, `tick rate 20`, `time set noon`.
 
 ### 3a. A figure that acts
+**Use the skinned figure first** (proved 23 December 2026, after the owner said of five remakes: "The problem I see in every video is the skin itself"): the game's real player body in our own stone-grey skin with a half-slab head, eyes and four faces. `MF/tests/skin/FINDINGS.md` has the exact lines; `MF/tests/skin/figure.py` gives the commands (summon, pose, walk, hold, scale 0.5 to 3) and `Twin` (boxes cut from the same skin) for what the body cannot do: falling, lying, free limb angles. Its resource pack must be put into each game once, with the game stopped: `python "research/minecraft film/tests/skin/make_pack.py" mod`. No whole video has used it yet. The table below is what was known before it.
+
 | Kind | For |
 |---|---|
 | **Own figure of boxes** (six displays or more) | any limb angle, sitting, falling, any size. All five remakes used one: `man()`, `Fig`, `pose()` |

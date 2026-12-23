@@ -97,6 +97,13 @@ The owner's own app for making videos with agents, on this PC (a Python server a
   It was written from `research\minecraft film\`: three pages read online, five tests in the game (figure, items,
   camera, clock, sets), and five remakes of the picture of Half Slab's "Minecraft Recipes Are Broken" from his
   script (`remake\<helper>\remake.mp4`, on this disk only; judged best: `camera`, then `clock`).
+- The owner watched the five remakes: "The animation are all good. The problem I see in every video is the skin
+  itself." A skinned figure was then made (`research\minecraft film\tests\skin\`: the real player body, our own
+  skin, a half-slab head with eyes); he has not judged it yet and no whole video uses it.
+- `research\kinds by skill\BRIEF.md`: the brief for taking any other kind the same way (tests, a model video,
+  remakes, the skill tested on a fresh cheap agent, a run in the app, and a list of wrong turns as types). Four
+  kinds were started with it and stopped after minutes because the PC had to be handed back. The second PC is his
+  brother's: he wants tokens spent fast and wide, never time.
 - NOT proven: nobody has watched any clip move (all judged by stills and numbers); shaders (only read about); the
   remakes are silent and their word times are estimated, because the video file is not on this PC.
 - A local server from the first try lies in `C:\Users\Quan\mc-film\server` (the owner agreed to Mojang's EULA in

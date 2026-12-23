@@ -1,0 +1,22 @@
+{
+ "question": "Where does Britain's electricity come from?",
+ "finding": "Coal made 65 of every 100 units of UK electricity in 1990 and about 0.1 in 2025. Gas and wind grew.",
+ "sources": {
+  "s1": {"name": "Our World in Data, share of electricity from coal (Ember, Energy Institute and others)", "address": "https://ourworldindata.org/grapher/share-electricity-coal.csv?tab=line&csvType=filtered&useColumnShortNames=true&country=~GBR&time=1990..2025", "read": "2026-12-23", "says": "Share of electricity generation from coal, percent of total electricity produced"},
+  "s2": {"name": "Our World in Data, share of electricity from wind", "address": "https://ourworldindata.org/grapher/share-electricity-wind.csv?tab=line&csvType=filtered&useColumnShortNames=true&country=~GBR&time=1990..2025", "read": "2026-12-23", "says": "wind_share_of_electricity__pct"},
+  "s3": {"name": "Our World in Data, share of electricity from gas", "address": "https://ourworldindata.org/grapher/share-electricity-gas.csv?tab=line&csvType=filtered&useColumnShortNames=true&country=~GBR&time=1990..2025", "read": "2026-12-23", "says": "gas_share_of_electricity__pct"}
+ },
+ "series": {
+  "coal": {"name": "Coal", "unit": "%", "source": "s1", "points": {"1990": 64.56294, "1995": 45.99905, "2000": 31.811913, "2005": 33.799423, "2010": 28.160498, "2012": 39.242035, "2015": 22.392067, "2016": 9.042397, "2018": 5.0425453, "2020": 1.8369321, "2022": 1.8300574, "2024": 0.6686374, "2025": 0.11289385}},
+  "wind": {"name": "Wind", "unit": "%", "source": "s2", "points": {"1990": 0.0031274431, "1995": 0.11558294, "2000": 0.2492972, "2005": 0.728003, "2010": 2.6932943, "2012": 5.452497, "2015": 11.883614, "2016": 10.955834, "2018": 17.051174, "2020": 24.369967, "2022": 24.711937, "2024": 29.307432, "2025": 29.366083}},
+  "gas": {"name": "Gas", "unit": "%", "source": "s3", "points": {"1990": 1.5637217, "1995": 18.890404, "2000": 39.272266, "2005": 38.31806, "2010": 45.974453, "2012": 27.529062, "2015": 29.47443, "2016": 42.198833, "2018": 39.396572, "2020": 36.058655, "2022": 38.5452, "2024": 30.370214, "2025": 31.100546}}
+ },
+ "facts": {},
+ "read_twice": true,
+ "unsure": [
+  "Coal, wind and gas do not add to 100. Nuclear, other sources and the rest are missing. Do not draw them as a full pie.",
+  "Share of electricity made in the UK, not of all energy and not counting imports as a source.",
+  "The 2025 value may be revised. Coal 2025 is not exactly zero on the page.",
+  "The wind and gas metadata pages were not opened; unit is taken from the column name."
+ ]
+}

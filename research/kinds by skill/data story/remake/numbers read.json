@@ -1,0 +1,556 @@
+{
+ "made": "2026-12-23",
+ "how": "Pages read through a fetch tool that summarises; words_on_page are short fragments as it returned them.",
+ "not_found": [
+  "estimated second and middle fifth",
+  "ideal second and middle fifth",
+  "exact ideal fourth and bottom fifth"
+ ],
+ "figures": [
+  {
+   "value": 84,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: actual, top fifth",
+   "address": "https://journalistsresource.org/economics/perceptions-income-inequality-u-s/",
+   "words_on_page": "upper quintile held 84%",
+   "read": "once"
+  },
+  {
+   "value": 84,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: actual, top fifth",
+   "address": "https://www.scientificamerican.com/article/economic-inequality-it-s-far-worse-than-you-think/",
+   "words_on_page": "more than 84% of the wealth",
+   "read": "once"
+  },
+  {
+   "value": 84,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: actual, top fifth",
+   "address": "https://crr.bc.edu/how-rich-is-rich/",
+   "words_on_page": "actual 84% (Wolff 2001)",
+   "read": "once"
+  },
+  {
+   "value": 59,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: estimated, top fifth",
+   "address": "https://journalistsresource.org/economics/perceptions-income-inequality-u-s/",
+   "words_on_page": "vastly underestimated: 59%",
+   "read": "once"
+  },
+  {
+   "value": 59,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: estimated, top fifth",
+   "address": "https://www.scientificamerican.com/article/economic-inequality-it-s-far-worse-than-you-think/",
+   "words_on_page": "richest fifth held 59%",
+   "read": "once"
+  },
+  {
+   "value": 59,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: estimated, top fifth",
+   "address": "https://crr.bc.edu/how-rich-is-rich/",
+   "words_on_page": "estimated 59%",
+   "read": "once"
+  },
+  {
+   "value": 32,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: ideal, top fifth",
+   "address": "https://journalistsresource.org/economics/perceptions-income-inequality-u-s/",
+   "words_on_page": "top quintile to own just 32%",
+   "read": "once"
+  },
+  {
+   "value": 32,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: ideal, top fifth",
+   "address": "https://www.scientificamerican.com/article/economic-inequality-it-s-far-worse-than-you-think/",
+   "words_on_page": "top quintile 32%",
+   "read": "once"
+  },
+  {
+   "value": 32,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: ideal, top fifth",
+   "address": "https://crr.bc.edu/how-rich-is-rich/",
+   "words_on_page": "ideal 32%",
+   "read": "once"
+  },
+  {
+   "value": 11,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: actual, second fifth",
+   "address": "https://journalistsresource.org/economics/perceptions-income-inequality-u-s/",
+   "words_on_page": "followed by 11%, 4%, 0.2%",
+   "read": "twice (same page)"
+  },
+  {
+   "value": 4,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: actual, middle fifth",
+   "address": "https://journalistsresource.org/economics/perceptions-income-inequality-u-s/",
+   "words_on_page": "followed by 11%, 4%, 0.2%",
+   "read": "twice (same page)"
+  },
+  {
+   "value": 0.2,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: actual, fourth fifth",
+   "address": "https://journalistsresource.org/economics/perceptions-income-inequality-u-s/",
+   "words_on_page": "followed by 11%, 4%, 0.2% and 0.1%",
+   "read": "twice"
+  },
+  {
+   "value": 0.2,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: actual, fourth fifth",
+   "address": "https://www.harvardmagazine.com/2011/10/what-we-know-about-wealth",
+   "words_on_page": "0.2 percent and 0.1 percent, respectively",
+   "read": "twice (print page: https://www.harvardmagazine.com/print/33374)"
+  },
+  {
+   "value": 0.1,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: actual, bottom fifth",
+   "address": "https://journalistsresource.org/economics/perceptions-income-inequality-u-s/",
+   "words_on_page": "followed by 11%, 4%, 0.2% and 0.1%",
+   "read": "twice"
+  },
+  {
+   "value": 0.1,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: actual, bottom fifth",
+   "address": "https://www.harvardmagazine.com/2011/10/what-we-know-about-wealth",
+   "words_on_page": "0.2 percent and 0.1 percent, respectively",
+   "read": "twice (print page: https://www.harvardmagazine.com/print/33374)"
+  },
+  {
+   "value": 0.3,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: actual, bottom two fifths together",
+   "address": "https://www.scientificamerican.com/article/economic-inequality-it-s-far-worse-than-you-think/",
+   "words_on_page": "a paltry 0.3%",
+   "read": "once"
+  },
+  {
+   "value": 9,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: estimated, bottom two fifths together",
+   "address": "https://www.scientificamerican.com/article/economic-inequality-it-s-far-worse-than-you-think/",
+   "words_on_page": "bottom 40% held 9%",
+   "read": "once"
+  },
+  {
+   "value": 25,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: ideal, bottom two fifths together",
+   "address": "https://www.scientificamerican.com/article/economic-inequality-it-s-far-worse-than-you-think/",
+   "words_on_page": "bottom two quintiles 25%",
+   "read": "once"
+  },
+  {
+   "value": 6,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: estimated, fourth fifth",
+   "address": "https://www.harvardmagazine.com/2011/10/what-we-know-about-wealth",
+   "words_on_page": "respondents estimated / would like these groups to hold",
+   "read": "twice, same publisher (print page https://www.harvardmagazine.com/print/33374)",
+   "note": "one publisher only"
+  },
+  {
+   "value": 3,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: estimated, bottom fifth",
+   "address": "https://www.harvardmagazine.com/2011/10/what-we-know-about-wealth",
+   "words_on_page": "respondents estimated / would like these groups to hold",
+   "read": "twice, same publisher (print page https://www.harvardmagazine.com/print/33374)",
+   "note": "one publisher only"
+  },
+  {
+   "value": 15,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: ideal, fourth fifth (about)",
+   "address": "https://www.harvardmagazine.com/2011/10/what-we-know-about-wealth",
+   "words_on_page": "respondents estimated / would like these groups to hold",
+   "read": "twice, same publisher (print page https://www.harvardmagazine.com/print/33374)",
+   "note": "one publisher only; page says 'about'"
+  },
+  {
+   "value": 10,
+   "unit": "percent of wealth",
+   "what": "Norton & Ariely 2011: ideal, bottom fifth (about)",
+   "address": "https://www.harvardmagazine.com/2011/10/what-we-know-about-wealth",
+   "words_on_page": "respondents estimated / would like these groups to hold",
+   "read": "twice, same publisher (print page https://www.harvardmagazine.com/print/33374)",
+   "note": "one publisher only; page says 'about'"
+  },
+  {
+   "value": 8.6,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, Top 0.1%, 1989 Q3",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1989-07-01",
+   "words_on_page": "Share of Total Net Worth, Top 0.1%",
+   "read": "twice",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1989-07-01",
+    "https://fred.stlouisfed.org/data/WFRBSTP1300.txt"
+   ]
+  },
+  {
+   "value": 8.7,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, Top 0.1%, 1989 Q4",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+   "words_on_page": "Share of Total Net Worth, Top 0.1%",
+   "read": "twice",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+    "https://fred.stlouisfed.org/data/WFRBSTP1300.txt"
+   ]
+  },
+  {
+   "value": 8.7,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, Top 0.1%, 1990 Q1",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+   "words_on_page": "Share of Total Net Worth, Top 0.1%",
+   "read": "twice",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+    "https://fred.stlouisfed.org/data/WFRBSTP1300.txt"
+   ]
+  },
+  {
+   "value": 12.9,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, Top 0.1%, 2026 Q2",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+   "words_on_page": "Share of Total Net Worth, Top 0.1%",
+   "read": "three times",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+    "https://fred.stlouisfed.org/data/WFRBSTP1300.txt",
+    "https://fred.stlouisfed.org/series/WFRBSTP1300"
+   ]
+  },
+  {
+   "value": 12.9,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, Top 0.1%, 2026 Q3",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+   "words_on_page": "Share of Total Net Worth, Top 0.1%",
+   "read": "three times",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+    "https://fred.stlouisfed.org/data/WFRBSTP1300.txt",
+    "https://fred.stlouisfed.org/series/WFRBSTP1300"
+   ]
+  },
+  {
+   "value": 14.2,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, 99th to 99.9th, 1989 Q3",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1989-07-01",
+   "words_on_page": "Share of Total Net Worth, 99th to 99.9th",
+   "read": "once",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1989-07-01"
+   ]
+  },
+  {
+   "value": 14.2,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, 99th to 99.9th, 1989 Q4",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+   "words_on_page": "Share of Total Net Worth, 99th to 99.9th",
+   "read": "once",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01"
+   ]
+  },
+  {
+   "value": 14.1,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, 99th to 99.9th, 1990 Q1",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+   "words_on_page": "Share of Total Net Worth, 99th to 99.9th",
+   "read": "once",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01"
+   ]
+  },
+  {
+   "value": 16.2,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, 99th to 99.9th, 2026 Q2",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+   "words_on_page": "Share of Total Net Worth, 99th to 99.9th",
+   "read": "once",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01"
+   ]
+  },
+  {
+   "value": 16.1,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, 99th to 99.9th, 2026 Q3",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+   "words_on_page": "Share of Total Net Worth, 99th to 99.9th",
+   "read": "once",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01"
+   ]
+  },
+  {
+   "value": 22.8,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, Top 1%, 1989 Q3",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1989-07-01",
+   "words_on_page": "Share of Total Net Worth, Top 1%",
+   "read": "twice",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1989-07-01",
+    "https://fred.stlouisfed.org/data/WFRBST01134.txt"
+   ]
+  },
+  {
+   "value": 22.9,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, Top 1%, 1989 Q4",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+   "words_on_page": "Share of Total Net Worth, Top 1%",
+   "read": "twice",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+    "https://fred.stlouisfed.org/data/WFRBST01134.txt"
+   ]
+  },
+  {
+   "value": 22.8,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, Top 1%, 1990 Q1",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+   "words_on_page": "Share of Total Net Worth, Top 1%",
+   "read": "twice",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+    "https://fred.stlouisfed.org/data/WFRBST01134.txt"
+   ]
+  },
+  {
+   "value": 29.1,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, Top 1%, 2026 Q2",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+   "words_on_page": "Share of Total Net Worth, Top 1%",
+   "read": "three times",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+    "https://fred.stlouisfed.org/data/WFRBST01134.txt",
+    "https://fred.stlouisfed.org/series/WFRBST01134"
+   ]
+  },
+  {
+   "value": 29.0,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, Top 1%, 2026 Q3",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+   "words_on_page": "Share of Total Net Worth, Top 1%",
+   "read": "three times",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+    "https://fred.stlouisfed.org/data/WFRBST01134.txt",
+    "https://fred.stlouisfed.org/series/WFRBST01134"
+   ]
+  },
+  {
+   "value": 38.0,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, 90th to 99th, 1989 Q3",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1989-07-01",
+   "words_on_page": "Share of Total Net Worth, 90th to 99th",
+   "read": "twice",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1989-07-01",
+    "https://fred.stlouisfed.org/data/WFRBSN09161.txt"
+   ]
+  },
+  {
+   "value": 37.9,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, 90th to 99th, 1989 Q4",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+   "words_on_page": "Share of Total Net Worth, 90th to 99th",
+   "read": "twice",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+    "https://fred.stlouisfed.org/data/WFRBSN09161.txt"
+   ]
+  },
+  {
+   "value": 37.6,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, 90th to 99th, 1990 Q1",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+   "words_on_page": "Share of Total Net Worth, 90th to 99th",
+   "read": "twice",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+    "https://fred.stlouisfed.org/data/WFRBSN09161.txt"
+   ]
+  },
+  {
+   "value": 38.7,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, 90th to 99th, 2026 Q2",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+   "words_on_page": "Share of Total Net Worth, 90th to 99th",
+   "read": "three times",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+    "https://fred.stlouisfed.org/data/WFRBSN09161.txt",
+    "https://fred.stlouisfed.org/series/WFRBSN09161"
+   ]
+  },
+  {
+   "value": 38.6,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, 90th to 99th, 2026 Q3",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+   "words_on_page": "Share of Total Net Worth, 90th to 99th",
+   "read": "three times",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+    "https://fred.stlouisfed.org/data/WFRBSN09161.txt",
+    "https://fred.stlouisfed.org/series/WFRBSN09161"
+   ]
+  },
+  {
+   "value": 35.7,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, 50th to 90th, 1989 Q3",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1989-07-01",
+   "words_on_page": "Share of Total Net Worth, 50th to 90th",
+   "read": "twice",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1989-07-01",
+    "https://fred.stlouisfed.org/data/WFRBSN40188.txt"
+   ]
+  },
+  {
+   "value": 35.9,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, 50th to 90th, 1989 Q4",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+   "words_on_page": "Share of Total Net Worth, 50th to 90th",
+   "read": "twice",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+    "https://fred.stlouisfed.org/data/WFRBSN40188.txt"
+   ]
+  },
+  {
+   "value": 36.1,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, 50th to 90th, 1990 Q1",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+   "words_on_page": "Share of Total Net Worth, 50th to 90th",
+   "read": "twice",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+    "https://fred.stlouisfed.org/data/WFRBSN40188.txt"
+   ]
+  },
+  {
+   "value": 29.8,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, 50th to 90th, 2026 Q2",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+   "words_on_page": "Share of Total Net Worth, 50th to 90th",
+   "read": "three times",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+    "https://fred.stlouisfed.org/data/WFRBSN40188.txt",
+    "https://fred.stlouisfed.org/series/WFRBSN40188"
+   ]
+  },
+  {
+   "value": 29.9,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, 50th to 90th, 2026 Q3",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+   "words_on_page": "Share of Total Net Worth, 50th to 90th",
+   "read": "three times",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+    "https://fred.stlouisfed.org/data/WFRBSN40188.txt",
+    "https://fred.stlouisfed.org/series/WFRBSN40188"
+   ]
+  },
+  {
+   "value": 3.5,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, Bottom 50%, 1989 Q3",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1989-07-01",
+   "words_on_page": "Share of Total Net Worth, Bottom 50%",
+   "read": "twice",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1989-07-01",
+    "https://fred.stlouisfed.org/data/WFRBSB50215.txt"
+   ]
+  },
+  {
+   "value": 3.3,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, Bottom 50%, 1989 Q4",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+   "words_on_page": "Share of Total Net Worth, Bottom 50%",
+   "read": "twice",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+    "https://fred.stlouisfed.org/data/WFRBSB50215.txt"
+   ]
+  },
+  {
+   "value": 3.5,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, Bottom 50%, 1990 Q1",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+   "words_on_page": "Share of Total Net Worth, Bottom 50%",
+   "read": "twice",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=1990-01-01",
+    "https://fred.stlouisfed.org/data/WFRBSB50215.txt"
+   ]
+  },
+  {
+   "value": 2.4,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, Bottom 50%, 2026 Q2",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+   "words_on_page": "Share of Total Net Worth, Bottom 50%",
+   "read": "three times",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+    "https://fred.stlouisfed.org/data/WFRBSB50215.txt",
+    "https://fred.stlouisfed.org/series/WFRBSB50215"
+   ]
+  },
+  {
+   "value": 2.5,
+   "unit": "percent of net worth",
+   "what": "Fed DFA share of net worth, Bottom 50%, 2026 Q3",
+   "address": "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+   "words_on_page": "Share of Total Net Worth, Bottom 50%",
+   "read": "three times",
+   "all_addresses_read": [
+    "https://fred.stlouisfed.org/release/tables?eid=813804&rid=453&od=2026-07-01",
+    "https://fred.stlouisfed.org/data/WFRBSB50215.txt",
+    "https://fred.stlouisfed.org/series/WFRBSB50215"
+   ]
+  }
+ ]
+}

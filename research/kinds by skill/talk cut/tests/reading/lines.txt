@@ -1,0 +1,701 @@
+[1] 0:00 8s Today I'm chatting with Sergey Levin, who is a professor of computer science at UC Berkeley and one of the co-founders of physical intelligence, which is a robotics model company.
+[2] 0:08 4s And he's widely regarded as one of the world's leading experts in reinforcement learning.
+[3] 0:12 15s I think the big question that people have right now about robotics models is just whether it will end up being the same thing that the labs are doing or very closely descendant from what the labs are doing in the way that say they're computer use models or descendant from the models they're developing.
+[4] 0:27 4s And this is maybe like a deeper question just about like, will there be an intelligence explosion?
+[5] 0:33 5s Where the labs are trying to develop AIs that are really good at doing MO research.
+[6] 0:38 8s And one of the tasks of MO research is developing data efficient algorithms that make an AI really good at say rapidly learning a new video game.
+[7] 0:46 14s And it seems like the skill which in humans allows us to rapidly learn a new video game is very linked to the skill which allows us to rapidly learn to tele-operate a new piece of robotics hardware much better than current software, current models can like tele-operate a piece of robotics hardware.
+[8] 1:01 7s And so if that's the case, a vision that you could have is there's gonna be what happened in mathematics happened to ML next year or in 2028.
+[9] 1:09 10s And when that happens, you'll have AIs that are basically can like learn to operate robots about as well as humans can learn to operate robots within a matter of like hours to days.
+[10] 1:19 1s What do you think that vision?
+[11] 1:20 1s There's a lot wrapped up in that question.
+[12] 1:22 8s I think that a big part of it is the extent to which the AI problem is a data problem or an algorithms problem.
+[13] 1:30 7s So basically when it comes down to like what's the right lesson to learn from the past five to 10 years of AI research.
+[14] 1:39 4s If we look at the progress in the field, there's definitely progress on algorithms.
+[15] 1:43 5s But on the whole, a lot of the capabilities are driven more by data than they are by algorithms.
+[16] 1:49 3s And I think there's actually like a very fundamental reason why that's the case.
+[17] 1:53 8s So insofar as your algorithm is better than random guessing, it's because your algorithm, you know, brought the constructor model or whatever.
+[18] 2:02 2s It's because it knows something about the domain that it's in.
+[19] 2:04 8s The more your model understands about the world, the world that it's in, the more effectively can acquire behaviors or solve problems in that world.
+[20] 2:13 11s And the problem is that we often can't train our models on the entire universe, not even on this planet because the universe is really big, the planet is really big, so we pick some slice of that.
+[21] 2:25 8s And then the game that we can play is, okay, how do we pick that slice so that when we use only that slice, we get good results on like the thing we really want.
+[22] 2:34 1s And that's basically the problem of data.
+[23] 2:38 9s The thing that we've seen again and again is that we can build very good solutions in domains where we get data.
+[24] 2:49 3s So language is a great example of this because you can get lots of language data.
+[25] 2:52 7s Computer vision, it was actually harder, but you can also get computer vision data and with like a bit more work, you can get into a form where it's effective.
+[26] 3:00 6s Domains like math and code are very good because you can essentially auto-generate lots of data.
+[27] 3:06 2s But there are other domains that are much harder, right?
+[28] 3:08 16s So there's a reason why, for instance, your favorite AI assistant will produce like infuriating writing that everybody can recognize instantly as being AI-generated because that's a much harder domain to train on directly because you train on directly.
+[29] 3:25 3s You can actually show your writing to people and see how they react and stuff like that.
+[30] 3:28 1s It's not impossible, it's just harder.
+[31] 3:29 3s So I think there's a reason why we see this sort of like jagged frontier of capabilities.
+[32] 3:33 2s And I think what it points to is that data is important.
+[33] 3:36 9s I do wanna address one important point, which is this doesn't mean that you can't have a really powerful kind of meta-learning system that learns to adapt very effectively.
+[34] 3:46 1s It doesn't mean that at all.
+[35] 3:47 1s Yeah, I think you can have that system.
+[36] 3:48 4s I think the key is that system needs to really understand the universe that it's in.
+[37] 3:53 7s So ironically enough, getting lots of data to really understand a particular universe is what enables you to then master other skills with less data.
+[38] 4:01 1s Yeah, that makes sense.
+[39] 4:02 8s I mean, I guess it just comes down to a question about what will it be generalizing from and how good could we expect that generalization to be?
+[40] 4:11 5s Like within the domains in which AIs are trained, I think their meta-learning is quite exceptional.
+[41] 4:18 8s Obviously, if anybody's used a coding agent, they're able to get it to write code and even do things like beyond writing code that are quite different for anything that was plausibly in the data distribution.
+[42] 4:27 16s Now, I think what the labs are anticipating doing is that now we have these agents which are really good at basically building simulations, building video games, building animated motion graphics that are derived from a game engine that they wrote themselves or built in Blender or something.
+[43] 4:44 3s Hypothetically, I think you could do is like, hey, here's a video of the world.
+[44] 4:48 10s Redereive that video just from code, including all the contact forces and dynamics and deformation and everything, such that a judge cannot tell the difference between the real video and the simulation.
+[45] 4:59 8s And you might think that this seems implausible or something, but it just seems like the models have gotten incredibly good at simulation over the last few months, the way they've gotten incredibly good at math.
+[46] 5:08 6s And so you could have maybe more progress over the course of six months or a year on this kind of simulation, it just seems like it would be very powerful.
+[47] 5:15 14s And it might still not be as good as the real world, but it just like, the generalization gap would be much smaller such that getting really good at the task of manipulating hardware in these simulated worlds would with slight amounts of iTunes, at least theoretically,
+[48] 5:29 6s lead to AIs that are really good at adapting in simulated worlds and new kinds of hardware, new kinds of tasks that they would do in those simulated worlds.
+[49] 5:37 5s And then also the task of building simulations that really replicate the physical world and the dynamics of the physical world.
+[50] 5:42 10s And then it seems then the generalization gap seems like within the bounds of what we can expect out of deep learning, especially out of the further progress in an ML that might hypothetically happen as a result of RSI.
+[51] 5:53 3s I think building simulation is very useful.
+[52] 5:56 5s And I think that this is a tool that's going to be tremendously useful for a lot of robotics problems.
+[53] 6:02 2s But there is a challenge here.
+[54] 6:04 2s I could explain this challenge maybe with an example.
+[55] 6:06 11s So a few years back when people really started using AI assistance when chat GPT came out and so on, one of the dominant ways to train LLMs with RL was with RLHF.
+[56] 6:18 5s And RLHF was a really good idea because with RLHF you could actually get a model to generate texts that people like.
+[57] 6:24 15s But one of the things that people quickly noticed is that when the LLM is trained to generate texts that sort of like looks right, that essentially tricks people into thinking that it's good, sometimes it's good, but sometimes it'll like kind of produce things that look reasonable and very convincing but are actually completely wrong.
+[58] 6:40 0s That's hallucinations.
+[59] 6:41 8s Now these days that situation is a lot better and one of the things that really changed is LLMs are increasingly trained for actual outcomes.
+[60] 6:50 6s This is sometimes referred to as RL from verifier feedback or whatever you want to call it, but it's essentially like RL, like actual RL.
+[61] 6:57 11s And that works a lot better because when you're training for outcomes, it actually achieves the task like the coding agent is trained to like actually produce working code rather than just produce code that is indistinguishable to you from good code.
+[62] 7:09 4s And I think that's a very important lesson which is that the objective that you optimize for really matters.
+[63] 7:14 8s The trouble with getting a robot to actually do something is like it really needs to do that thing in the situation that it's situated in.
+[64] 7:22 7s And it's not that simulation is like uniquely hard in that respect, like if you train it in a overly contrived laboratory environment, you actually have the same problem.
+[65] 7:30 1s So you have to optimize the right objective.
+[66] 7:32 6s And the trouble is that like the better your model gets and the better your algorithm gets, the more effectively it'll optimize its objective.
+[67] 7:39 1s So you end up in like an arms race.
+[68] 7:41 2s And again, this is like not a new thing.
+[69] 7:43 3s This actually has happened before in other domains.
+[70] 7:46 5s And it's not a bad thing either because every time this has happened, it has yielded very useful tools.
+[71] 7:50 2s Like RLHF was very good.
+[72] 7:53 2s It was a useful tool, but it was a part of the solution.
+[73] 7:56 4s And I think that these kinds of things that produce plausible outputs can be a part of the solution.
+[74] 8:00 1s But I think there's more that's needed.
+[75] 8:01 3s And what's needed is to really optimize the objective that you wanna accomplish.
+[76] 8:05 6s I know we're getting in a rabbit hole, but I'm so tempted to keep going deeper in this rabbit hole because this is the part that I find especially interesting.
+[77] 8:12 10s Because I think all these other questions about like timelines and hardware and whatever ultimately come down to this deeper question, which I think you are one of the world leading experts on and we're like, what is intelligence?
+[78] 8:23 1s How can be trained?
+[79] 8:24 2s So it's worth going deeper into this.
+[80] 8:26 11s I mean, this, when you say RLVR gets past this sort of gap from simulation because you're actually optimizing for the thing you want.
+[81] 8:37 6s I don't know if that's the best way to describe it because actually you are training in simulation, right?
+[82] 8:43 7s Like my understanding is that the way these models are mostly learning or doing RL is not that like end users are using cloth to do something and the model is like learning from that.
+[83] 8:51 7s It's really like there's all these environment companies that are basically making simulations and those simulations are generalizing to real things that users want.
+[84] 8:59 6s And so I understand it's a different kind of like generalization gap because it's still both things happening on a computer.
+[85] 9:06 6s But in one case, you have like an actual user who might like want different things and is like interacting with it and changing the software and changing its feedback.
+[86] 9:12 3s And in another case, it's just like all fake judgment calls by LLMs.
+[87] 9:17 1s So anyways, I don't know.
+[88] 9:18 3s I feel like this is a real gap to kind of, we can cross it, right?
+[89] 9:21 10s I think that example actually illustrates the point because it is actually the user interactions that are probably the kind of the roughest edge, right?
+[90] 9:31 9s Like this is maybe a bit too much of a tangent but LLMs should in principle understand a lot about people because they're trained on stuff that people produced.
+[91] 9:40 9s So you would think that of all the things that an LLM would be excellent at, it's like intuitive psychology, like understanding how users think and intuiting their intent.
+[92] 9:50 1s But this is actually not that easy.
+[93] 9:52 7s And I think it's because it's actually quite a struggle to train the models to bring that knowledge to bear without that interaction.
+[94] 10:01 1s Now they're still very useful.
+[95] 10:02 5s Like you can still get them to do lots of things but it is I think very illuminating as to where the rough edges are.
+[96] 10:08 4s The freeform writing is another example or AI assistance.
+[97] 10:11 9s Like these are all domains that have progressed quite a bit but they have not seen nearly as much of an explosion as domains that are very verifiable.
+[98] 10:21 0s Yeah, yeah.
+[99] 10:22 8s Okay, so what is it gonna be different about, because obviously all the Foundation Labs like OpenAI and Thropic, et cetera, are spinning up robotics teams.
+[100] 10:32 4s What is gonna be different about the way you guys are approaching the challenge of building robotics models?
+[101] 10:37 3s I am certainly not the only one that's going to say that data is really important.
+[102] 10:40 4s In fact, probably if you talk to most people that work on foundation models, they'll agree with that statement.
+[103] 10:45 2s And I don't think there's any reason why
+[104] 10:48 7s other companies can't do the same thing that physical intelligence is doing because if it's about data, that's not a deep profound realization.
+[105] 10:56 2s But that's always the case with technology development.
+[106] 10:59 8s In the end, you have to actually put the focus on that topic, execute on it really well and get it to really work.
+[107] 11:08 18s I think there's one thing that is different, which is that I think robotics more so than other domains will be greatly improved by being able to leverage experience from deployed robotic systems for the reason that it'll be much more plentiful than other data sources.
+[108] 11:26 2s And that is a big difference between robotics and other areas, right?
+[109] 11:29 4s Because if we're talking about computer vision, well, you can get lots of images from the web.
+[110] 11:33 3s If you're talking about autonomous driving, well, people drive cars all the time.
+[111] 11:36 14s But in robotics, because there isn't a huge deployment base of robots, there is a lot more power in creating kind of a self-improvement loop, something where you can actually leverage experience from deployed systems to make your models better.
+[112] 11:51 3s And I think that is to some extent unique in robotics.
+[113] 11:54 15s Yeah, in that world, if the data fly will matter, it seems like the company which is able to manufacture the most amount of robots would, or at least make it so that if a robot is manufactured, it is their models which are deployed.
+[114] 12:10 5s And the telemetry shared with them would be in a position to win.
+[115] 12:15 4s I mean, there's a question of what happens at the level of companies at the level of countries.
+[116] 12:19 7s It is a wide-known fact that almost all the robotics equipment manufactured today is being manufactured in China.
+[117] 12:27 17s At the level of companies, it does seem like, in Dropbox, sitting on $200 billion of cash is like, I don't know how much it costs to manufacture robots or spin up the factories and stuff, but then if it just becomes like an industrial question of who can make the car factories but for robots,
+[118] 12:46 7s it does seem like it will be this industrial kind of process that either China or like these really big companies would be in a position to absorb.
+[119] 12:53 1s It's a very interesting question.
+[120] 12:54 3s I mean, I think there's no doubt that at some level, robotics is an industrial problem.
+[121] 12:57 4s It's just an industrial problem that is very deeply tied to the underlying tech.
+[122] 13:02 3s And depending on how the tech evolves, the industrial problem changes, right?
+[123] 13:06 7s But it's not always the case that whoever has the most money ends up with a better solution, right?
+[124] 13:16 6s It used to be that an anthropic had a lot less money than OpenAI, for example, and yet they managed pretty well and it used to be that OpenAI had less money than Google.
+[125] 13:24 2s So the tech matters.
+[126] 13:26 8s The other thing is, you know, robotics is, I think it's very tempting for people to think of robots in a very homogeneous way.
+[127] 13:34 4s Like, you kind of think of a robot as basically like a mechanical version of a person.
+[128] 13:39 2s But I don't think that's the future that we're gonna get.
+[129] 13:41 12s I think the future we're going to get is kind of like what we saw with computers, that you know, you could have a computer that sits on your desk, you'd have a laptop, you could have a computer in your pocket and there isn't like one arch type of a computer.
+[130] 13:53 9s And what really made computing explode and become so ubiquitous was a nice way to decompose it into a hardware problem and a software problem.
+[131] 14:02 2s And the operating system incidentally is what enables that, right?
+[132] 14:05 10s The operating system makes it possible for lots of people to innovate on computer hardware, for other people to innovate on applications using their understanding of that application domain and to have this interface that supports that.
+[133] 14:15 4s And I think that interface for a robot would be this intelligence layer.
+[134] 14:20 4s So you could imagine a situation where you're like, okay, everybody else buys the robots,
+[135] 14:25 7s but if you want to get the highest throughput, you want to basically, you have it, you want it doing your job.
+[136] 14:33 4s Like you want it, you know, packaging food or moving things around in a warehouse or something.
+[137] 14:38 5s And if you use PI's models, then you'll just get like higher throughput out of that robot.
+[138] 14:43 3s You'll just be like 10 % more efficient or they're like make less mistakes or something.
+[139] 14:47 8s And in exchange for getting 10 % more tasks done with the same amount of capital equipment, you're willing to give PI the ability to like learn on that data.
+[140] 14:56 9s And then like that data ends up being something that like then makes so that like now your model is like 20 % better than the competitors that like getting tasks done in the same amount of time or something like that.
+[141] 15:04 2s And there's lots of ways that this kind of thing could work.
+[142] 15:07 11s I don't think I could like produce an entire business model in a 30 second answer, but I think that, you know, it may be that things will work differently.
+[143] 15:18 6s It may be that there will be some sort of a consortium, shared data, whatever.
+[144] 15:24 15s Like there's many ways to imagine the kind of stuff playing out, but I think that what I'm fairly convinced of is that a future where robotics really works is going to be heterogeneous in the sense that we'll want many different kinds of robots
+[145] 15:40 4s and where data from robots will be important for making models better.
+[146] 15:45 7s One reason that it's hard to catch all the bugs in your software is that even simple programs have this combinatorial explosion of things that can go wrong.
+[147] 15:53 7s And you can't enumerate these things and test them out one by one, nor can you hope to just stumble upon them in random rollouts.
+[148] 15:59 6s You need a way to intelligently reduce the search space in order to make testing tractable.
+[149] 16:05 8s That's why my sponsor, Antithesis, runs your software inside a deterministic computer that they use to actively steer your tests towards bugs.
+[150] 16:14 6s This steering relies on AlphaGo-style tree search, except the wind condition is breaking your software.
+[151] 16:20 7s To choose its moves, Antithesis uses heuristics built up from years of building and testing distributed systems.
+[152] 16:27 6s The team behind Antithesis previously built FoundationDB, which is the database that powers iCloud.
+[153] 16:33 7s To score its positions, Antithesis checks whether it's reached new code or a rare state or a situation new flat is important.
+[154] 16:40 9s So a high-scoring position usually means that it's in an under-explored part of your software state space, which is exactly where bugs are most likely to hide.
+[155] 16:49 11s When it reaches a position like that, Antithesis saves the exact moment and forks dozens of parallel timelines, searching thoroughly enough that you can either find a bug or gain confidence that there isn't one.
+[156] 17:01 4s Go to Antithesis.com slash to our cache to learn more.
+[157] 17:09 11s How do you think about the progress you've seen in robotics, not only over the last two years that you've been doing physical intelligence, but maybe over the last 15 years that you've been doing machine learning research?
+[158] 17:21 15s Yeah, so I guess if we go back about 15 years, this was right around the time when deep learning was taking off and the big milestone around that time, which was 2016 a few years later, was AlphaGo.
+[159] 17:36 18s And I think that one of the dominant ideas in robotic learning at that time was the idea that we could have robots learn from scratch through autonomous interaction and actually get to some interesting level of performance.
+[160] 17:55 7s And that was a very radical idea at the time, like that was coming on the heels of a different wave of AI technologies.
+[161] 18:03 9s So kind of the deep learning transformation, this was around the time when there was a lot of excitement about deep RL and the idea was, well, you could turn on the machine and we'll start moving and do a bunch of stuff kind of from scratch.
+[162] 18:13 2s And I think that was a good idea, but it was an idea that was missing something.
+[163] 18:16 1s So I worked on this quite a bit.
+[164] 18:18 7s Back then we had this project that was nicknamed the Arm Farm at Google where we set up lots of robots in a room and we had them exploring.
+[165] 18:25 5s And I think it was a very interesting set of experiments to do that showed some very nice results.
+[166] 18:30 3s Like you actually get interesting behaviors through exploration, but it was missing something.
+[167] 18:34 4s And what it was missing was prior knowledge.
+[168] 18:38 2s It was missing an understanding of the world.
+[169] 18:40 5s So you could have a system that could try out a bunch of stuff and it could do really well at motor skills like picking up objects.
+[170] 18:45 4s But what you couldn't do is you couldn't tell it like, hey, now figure out how to cook a meal, for instance.
+[171] 18:51 8s So what I think was perhaps the most important transformation after that is the coming together of robotics and foundation models.
+[172] 19:00 10s And this happened in the 2020s and this was basically the event that most directly inspired us to start physical intelligence as a company.
+[173] 19:11 8s The idea at the time was, well, okay, there were LLMs and LLMs were really good at getting semantic knowledge.
+[174] 19:21 7s And in the early 2020s, people also figured out how to take LLMs and connect them to vision, get them to actually perceive the world.
+[175] 19:29 1s And that was very powerful.
+[176] 19:30 11s It was actually quite a radical idea compared to how computer vision had been done previously to that because now instead of having a vision system that is trained for a specific task like classifying image net, you get kind of a general purpose vision system.
+[177] 19:42 12s So the idea was, well, let's take all of the stuff about having robots explore the world and collect experience and connect it with a prior knowledge in language models in the same way that vision had been connected to language models.
+[178] 19:55 9s And it was, in robotics context, this was a very weird idea because robotics, you know, on the surface looks about as far away from LLMs as it could get.
+[179] 20:04 5s Now, of course, these days we wouldn't see it that way but back then this was considered kind of a really strange thing to do.
+[180] 20:09 9s But it turned out to work really well and the reason it worked well is that it kind of patched that hole in traditional robotic learning which was the whole of prior knowledge.
+[181] 20:19 5s And once you bring to bear prior knowledge and you can have a machine that goes out into the world and does stuff,
+[182] 20:25 10s then essentially what you get is the beginnings of a solution to what is probably the hardest problem in robotics, which is the problem of robustness, okay?
+[183] 20:35 1s So robustness, what does that mean?
+[184] 20:36 7s That means that you can put a robot onto the world and it can do some complex task and it will do it reliably.
+[185] 20:44 2s And that basically breaks down to two parts.
+[186] 20:47 3s The thing it's supposed to do, the expected case should work really well.
+[187] 20:50 4s And then when something goes wrong, the unexpected case, it should handle it with common sense.
+[188] 20:55 5s So if you practice something, if you get lots of data for it, then you do a really good job of the expected case and that's really, really important.
+[189] 21:00 10s But if you have common sense, then you can also handle the unexpected case because if something goes wrong, you're like, hey, okay, I was supposed to be assembling this thing but I dropped this part, so what I do, well, I should pick it up off the floor.
+[190] 21:10 4s And maybe if it needs to be clean, maybe I should like, you know, clean it off or something, right, so that's the common sense.
+[191] 21:14 6s And if you get both of those things together and integrate them properly, then you can have an actual robust system.
+[192] 21:21 2s And that's what put us on the path that we're on now.
+[193] 21:24 13s Okay, so I wanna hear your perspective on what maybe the next two to five years will look like in robotics, maybe in AI generally, like what kinds of landmarks can we expect?
+[194] 21:38 12s Will the progress in robotics look more like what we've seen in say, mathematics, where we went from getting high school level performance to superhuman within a matter of like a year or two?
+[195] 21:50 13s Or will it look something like personal assistants where it's like, yeah, there's, or maybe creative writing as you mentioned, yeah, there's like progress over time but it's not really clear how far it's getting and it's certainly not getting to like broadly human level extremely rapidly.
+[196] 22:04 6s It's a very nuanced question because robotics is in some ways easier and in some ways a lot harder.
+[197] 22:12 8s I think that a major milestone that will probably be an inflection is when there are a lot of robots out in the world.
+[198] 22:22 11s Insofar as AI is a data problem, robotics has a very tough version of that problem and robots that are out there in the world in large numbers will, to a large extent, bridge that problem.
+[199] 22:33 9s But that means that right now, we're gonna see seemingly slower progress in terms of robots being around us until there's enough of them and then it takes off.
+[200] 22:43 1s The more technical part of this,
+[201] 22:47 8s I think last time we talked, I gave you some non-answer about the number, I'll still give you a non-answer, but I think I said something like, oh, like single digits, right?
+[202] 22:56 2s Until there's like robots that are actually practically usable.
+[203] 22:58 1s Single digit years, sorry?
+[204] 23:00 1s Yeah, yeah.
+[205] 23:01 3s I think if anything, these things are progressing faster than I would have thought.
+[206] 23:04 3s And what I wanna emphasize here is, I think there's stages to this.
+[207] 23:08 6s There is a bootstrapping stage where the problem is, how do you get something to be useful enough?
+[208] 23:14 2s And then there is the continual improvement stage.
+[209] 23:17 10s Now, to me, the continual improvement stage is by far the most interesting because that's kind of what I would call real AI, AI that actually improves continually through its experience, explores the world, learns more things about it.
+[210] 23:29 8s This is not the most economically relevant thing, but the thing I would be most excited about is the first time that we send an AI powered robot to go explore another planet.
+[211] 23:38 5s That would be amazing because then it's truly exploring and finding things that no human had ever seen.
+[212] 23:43 10s While that's maybe a whimsical example, I think it illustrates a point that it's actually the continual improvement phase that is the most powerful because that's when you can have machines that figure out how to do things that people could never figure out.
+[213] 23:53 7s They could figure out how to control embodiments that people can maybe think of building but never think of controlling.
+[214] 24:01 2s And that's the most important part.
+[215] 24:03 13s And then to bootstrap that, we need to get that robustness problem really nicely squared away, get machines that are really good at doing the thing that they're supposed to do in distribution and have the common sense and repertoire of skills to recover from the unexpected.
+[216] 24:17 20s But I do want your sense of how fast these things are gonna happen because somebody can be listening to this and I think, or I am listening to this and I want to know should I expect basically next year having robots that are capable of going to an Airbnb and then a guest has just left and they turn over the whole thing,
+[217] 24:37 9s clean everything and it's ready for the next guest or something like get an unopened IKEA box of random piece of furniture and have to assemble it.
+[218] 24:46 1s Is this the kind of thing that we can expect?
+[219] 24:48 7s I know it's obviously a probability, things may or may not happen but is this a plausible thing in a year, in five years?
+[220] 24:55 11s As you see things unfold, when should we - I'm gonna slightly evade your question for the reason that I honestly don't know the answer but I do think I could say a few things about those examples and maybe something a little bit more satisfying to make it up to you.
+[221] 25:08 7s So for your two examples, interestingly enough the IKEA furniture example is probably infinitely easier than the Airbnb example.
+[222] 25:15 0s Why?
+[223] 25:15 7s Well, because with the IKEA furniture you kind of know what you're getting and all you have to do is deal with that domain whereas with the Airbnb you could find anything in there.
+[224] 25:23 3s And I think that example, it's a very, I think you gave two very nice examples.
+[225] 25:27 7s I think it kind of illustrates why there's so much uncertainty because it's the unpredictable nature of the real world that results in the complexity.
+[226] 25:34 9s And there's a big difference here between, let's say a coding agent and a robot because with a coding agent, it is a, to a large extent, a human in the loop process.
+[227] 25:43 7s Even a very autonomous coding agent, like if you're gonna delegate some large thing to it, it's working with a person or a human team and things like that.
+[228] 25:51 5s Like, you know, there's a reason why coding agents haven't fully supplanted all human software engineers.
+[229] 25:57 8s But with a robot, the value really comes from letting it clean the Airbnb on its own because if it requires, you know, a team of people that are working with it, it sort of defeats the point.
+[230] 26:05 4s So I think the IKEA furniture stuff will happen much sooner.
+[231] 26:09 2s The Airbnb thing will happen much later.
+[232] 26:11 2s Is the IKEA thing plausible to you in a year?
+[233] 26:14 1s Yeah, I think so.
+[234] 26:15 13s I think that there's a lot of asterisks attached to that which is, well, is it like any IKEA item that you bring to your home and drop in front of a robot or is it, you know, a fixed set of items?
+[235] 26:29 3s But I think in general, this is a much, much more manageable problem.
+[236] 26:32 9s Yeah, I mean, that would be pretty wild because I think people are not anticipating that in a year or two you could have, I don't know, I've like a somewhat like IKEA furniture.
+[237] 26:41 4s It's like, it takes a human, it's like an hour long task.
+[238] 26:46 6s It's like requires manipulating lots of things and so the way it's, I'm sorry, I'm not bragging about a something like IKEA furniture.
+[239] 26:52 1s Compared to robots.
+[240] 26:53 1s I can believe you're excellent like IKEA furniture.
+[241] 26:55 11s But I do wanna double click on something there because I think what you're bringing up is a very, there's like a very interesting aspect of the robotics problem wrapped up in that which is one would think that to do a task that takes an hour,
+[242] 27:07 3s you just need very good skills for each of the stages of that task.
+[243] 27:10 1s That is not true.
+[244] 27:12 6s To do a task that takes an hour, you need a huge repertoire of skills to handle all the things that will go wrong.
+[245] 27:18 3s So, and this is like little stuff that we hardly think about because people are so good at this.
+[246] 27:22 5s But if you pick up the little screw and then you drop it and it rolls under the couch.
+[247] 27:28 0s Right.
+[248] 27:28 1s What are you gonna do, right?
+[249] 27:30 5s So, generally people aren't too perturbed by this because you know how to move a couch out of the way and you know how to get the screw.
+[250] 27:35 6s But the point is that each of those little, each of the stages has these branching points with a million possibilities that need to happen.
+[251] 27:41 13s And that's why general purpose models are so important because if you have a general purpose model that has a broad repertoire of motor skills, then it can correct all those mistakes and do tasks that take a really long time.
+[252] 27:55 6s But if it can only do the stages of the task, then you're exponentially less likely to finish the task the longer it is.
+[253] 28:02 2s I am a bit confused about this way of thinking about it because,
+[254] 28:06 2s so you guys were just releasing your new model Pi One.
+[255] 28:08 10s And one of the things you guys talked about in the announcement is that, I'm sure people have seen this meter horizon length thing where the, you know, the length of the programming task that the AI's can do has been increasing over time.
+[256] 28:18 3s As measured by how long it would take a human to do that same task.
+[257] 28:22 2s And you guys are seeing a similar trend in robotics.
+[258] 28:24 3s But it's a bit confusing, or the fact that that's happening is not confusing.
+[259] 28:27 10s The confusing thing is like how to think about it because it's sort of over determined that AI's in general are really getting much better at keeping track of plans over long periods of time.
+[260] 28:37 1s It's like, you just have to ask for a fable.
+[261] 28:39 3s It can just like look at an image and be like, hey, that screw rolled under the couch.
+[262] 28:42 1s You probably need to move the couch now.
+[263] 28:44 1s That's like the next step.
+[264] 28:45 6s Whereas an AI maybe two years ago wouldn't have that same ability to put together a long, put together a plan and deal with mistakes.
+[265] 28:52 11s And it feels like the missing thing is just that like low level motor policy or like actually figuring out how to move the couch and figuring out how to grab the screw from under the couch and sneak it in there and things like that.
+[266] 29:02 2s So maybe that's the wrong way to think about it.
+[267] 29:04 3s But it does seem like the, it's a short horizon thing that's a bottleneck, no?
+[268] 29:07 2s And like the other thing is kind of over determined from general AI progress.
+[269] 29:11 1s It's a bit of both.
+[270] 29:12 4s And let me try to think of a concise way to answer this.
+[271] 29:16 4s So it comes down to how you represent the world.
+[272] 29:21 5s So the problem is that the real world doesn't present clean abstractions.
+[273] 29:26 11s So if you're implementing a piece of code, you would have clean abstractions, you would have an API and every time you call, every time you make a call to like add two numbers together, you're gonna get the sum of those two numbers.
+[274] 29:37 2s You're not gonna like randomly get division some of the time.
+[275] 29:40 3s The real world basically never has clean abstractions.
+[276] 29:44 16s There's a, one example I can give you, this is actually like a real thing that we encountered when we were evaluating PyOne is, we have this cooking task and one of the ingredients that we have in our evaluation set is this plastic container with mushrooms with a plastic piece of film on top and you have to peel it back.
+[277] 30:00 4s I really hate these things as the little tab always breaks off and then you have to like fumble with it for a while.
+[278] 30:05 7s And this is like a nice example of a case where the low-level physical behaviors really tie very deeply to high-level planning.
+[279] 30:12 5s Because you could say, okay, maybe what I should do is I should grasp this little plastic tab and pull on it.
+[280] 30:18 2s Okay, fine, maybe sometimes you pull on it and it works.
+[281] 30:20 1s Sometimes it doesn't work.
+[282] 30:21 2s Sometimes the little tab breaks off and you have to do something different.
+[283] 30:24 3s Sometimes it's not there to begin with and you have to fumble with some other piece.
+[284] 30:27 3s And sometimes you have to decide that like, hey, this isn't working, let me like get a knife and like slice it open.
+[285] 30:31 5s And the problem is that those decisions are very intimately tied to the low-level behaviors.
+[286] 30:36 5s So, you know, it's certainly, if I was doing this, I can't just like look at the thing and say like, oh, I'm gonna have to get the knife.
+[287] 30:41 2s I try with it, play with it a little bit.
+[288] 30:44 2s And the other thing is I hardly have to think about it.
+[289] 30:47 3s Like sort of the physical representation just sort of like come to mind.
+[290] 30:52 12s It's always very hard to describe these things for exactly the same reason why it's hard to implement them, which is we represent the world in these very physical ways because it's so intuitive to us.
+[291] 31:05 3s And because they're so intuitive, we can't explain it in words.
+[292] 31:08 1s In fact, it actually goes the other way.
+[293] 31:10 8s We actually use physical analogies to help us intuit complex abstract concepts because the physical stuff is just so natural to us.
+[294] 31:18 6s We'll say like, hey, that company has a lot of momentum or that person hit like a wall in their research.
+[295] 31:24 6s And these are bizarre things to say if you think about them logically, but they completely make sense to us because it's so natural to us to think that way.
+[296] 31:31 2s Yeah, I mean, that's really interesting.
+[297] 31:33 1s And I get your point.
+[298] 31:35 7s So this brings us back to the question we started with, which is will the Foundation Labs just eat the software part of this puzzle?
+[299] 31:42 8s So I get your point that if you're thinking about astro-controlling a robot, maybe it's like me, I'm like, I wanna open this cabinet and I go tell my Siamese twin to open the door.
+[300] 31:51 3s And then I do the thinking about like, well, did the cabinet door open properly or not?
+[301] 31:55 2s And it would be better if the whole thing was unified.
+[302] 31:57 3s I wonder how you think about things like Skydive that just came out the other day.
+[303] 32:01 6s This is OpenAI's native computer use agent, which I think they said is a five Hertz.
+[304] 32:07 3s So it just like incredibly rapidly able to take actions on your computer.
+[305] 32:11 16s We don't know how it's trained or how it works, but it seems like it interleaves audio, video, taking actions, understanding what's happening on the computer, what you're asking it to do all at once in the kind of way in which, which is getting closer to the way humans think and operate their body at the same time.
+[306] 32:28 7s Do you feel like that is coming close to the kind of architecture which would be applicable to robotics as well?
+[307] 32:35 11s Yeah, I think it's not an accident that the perception capabilities of these kind of AI agents have increased at around the same time when companies really started focusing on computer use.
+[308] 32:47 1s That's not an accident at all.
+[309] 32:48 16s And I think this like really to me supports this idea that understanding action and interaction is really fundamental to kind of real AI, that really deeply solves the kind of problems that people can solve.
+[310] 33:05 2s So I think it's a very nice illustration.
+[311] 33:06 4s I think that the lesson I would take away from it is like, that's very good.
+[312] 33:10 2s And what we need to do is we need to go to the next level.
+[313] 33:12 11s We need to go to the point where we have systems that are trained by understanding interaction in the physical world, the kind of interaction that we can do intuitively and without necessarily relying on the clean up instructions.
+[314] 33:24 2s But I think there is a very important lesson there.
+[315] 33:26 9s And I think the really important lesson is that if you train for interaction, for actions, then that really drives a lot of this kind of deeper understanding.
+[316] 33:35 7s There's this very well-known experiment on the development of visual acuity in kittens.
+[317] 33:43 8s So some researchers took juvenile cats and they put them in this contraption where basically you have two cats.
+[318] 33:52 2s One of them gets to walk around and look at stuff.
+[319] 33:54 8s The other one is sitting in a little basket so that it sees everything that the first cat sees, but it doesn't get to actually control the movement.
+[320] 34:02 2s So basically one of them controls the experiences of the other.
+[321] 34:05 5s And what the researchers did is they let them do their thing for a while.
+[322] 34:10 5s These were juvenile cats, so it was like during the critical period when they're developing basically their ability to see.
+[323] 34:16 5s And then after they had their little experience, they do a test of visual acuity, basically figure out how well did their visual system develop.
+[324] 34:22 2s And they're both seeing the same thing, but one of them is controlling the motions.
+[325] 34:24 5s And what they found is that the cat that was passive develops much worse visual acuity than the one that was controlling the movements.
+[326] 34:30 9s To me, the lesson from this kind of stuff is that I think it offers a hint as to why people can learn things seemingly very efficiently.
+[327] 34:40 6s Why a four-year-old can develop more sophisticated motor control than the best robots we can build.
+[328] 34:46 15s That even though the total amount of data might seem like it's not as large, the quality of the experience is very high because you're controlling what you do in the world, observing its consequences, and it's coming at you with the full richness of the physical experience.
+[329] 35:02 8s This is kind of an abstract thing because this is not something that we've seen happen with learning purely from language.
+[330] 35:11 5s Language sort of distills out human experience into a particular form that's very convenient for learning.
+[331] 35:17 1s But I think it's kind of like the tip of the iceberg.
+[332] 35:18 8s There's sort of the iceberg of all the cognitive abilities you can get, and the part above the water is the part that we can express in these kind of symbolic ways.
+[333] 35:26 5s And the part below the water is all the stuff that it turns out to be very hard, but it's very hard for us to express.
+[334] 35:31 4s So there's a bunch of reasons why you might want to vibe code some internal tools at work.
+[335] 35:36 4s For example, maybe you want to consolidate all your customer information in one place.
+[336] 35:40 5s You want to get your deal information from Salesforce, your billing history from Stripe, your useless data from Snowflake.
+[337] 35:45 5s Right now, companies basically have two options for giving vibe-coded apps access to internal data.
+[338] 35:51 5s One option is to have IT set up custom connections and permissions per app.
+[339] 35:56 3s This keeps data secure, but slows everything down.
+[340] 35:59 5s The other option is to just let employees wire their apps directly to company tools.
+[341] 36:04 2s This is fast, but it's a huge security risk.
+[342] 36:07 3s You end up with apps with no login or access controls.
+[343] 36:10 5s My sponsor, WorkOS, built Atlas to give companies a third option.
+[344] 36:16 5s Your IT department connects tools like Salesforce and Stripe to Atlas ahead of time.
+[345] 36:21 7s That way, if your app needs to connect to one of those tools, your agent can send a request through Atlas and IT can just press yes or no.
+[346] 36:28 2s Once your app is ready, Atlas will host it.
+[347] 36:30 3s Since your colleagues want to use it, they can log in with their company credentials.
+[348] 36:34 5s Because Atlas works with your identity provider, it already knows your existing roles and groups.
+[349] 36:39 8s So if you end up launching that customer dashboard, you can give it just to the sales team while keeping everyone else out without having to set up permissions yourself.
+[350] 36:48 1s Atlas is in early access.
+[351] 36:50 4s Get access at workos.com slash atlas.
+[352] 36:55 3s Here's how I see the cruxes in this robotics conversation.
+[353] 36:59 7s There is this one crux of, well, if you get an intelligence explosion and you have this learning algorithm, they can really rapidly learn to do robotics.
+[354] 37:07 3s Is that how you get wide diffusion of robotics?
+[355] 37:10 13s Or is it going to be similar to the way in which AI's got better at, say, coding or math or these other knowledge work skills where they're really derpy, they're really short horizon at first, and then they have to get better and better in this like fledgling way.
+[356] 37:23 5s And I guess that is just an open question that depends on whether we're going to get some intelligence explosions soon.
+[357] 37:28 15s In the world where we don't, I think the deployment and diffusion of AI's in knowledge work has a lot of interesting and hard to anticipate ex-ante lessons
+[358] 37:45 1s about the economy, honestly.
+[359] 37:47 5s Like one of these things is the difference between being able to do tasks and doing jobs end to end.
+[360] 37:53 17s It's been very striking that you have these benchmarks, like GDP valve, and you have AI's that are getting more than 50 % on GDP valve, which is supposed to be like the face value or the face promise of this kind of benchmark is that if you can master this benchmark and you can like do all the jobs,
+[361] 38:10 1s but it's clearly not the case, right?
+[362] 38:11 6s As far as economists can tell, there's been very little impact from current AI's on white collar employment.
+[363] 38:19 12s And so that's interesting to consider in the context of robotics, where I don't know, maybe the robotics is a different kind of domain where maybe just this kind of like ability to reliably do singular tasks is enough to fully automate many jobs.
+[364] 38:31 10s But I wonder if you think about that, where we've seen these things are like, you know, they can like make you a spreadsheet and they can like make you a cool video, but I'm not like, I'm gonna, this is gonna replace my video editor,
+[365] 38:41 1s or this can replace an accountant.
+[366] 38:43 10s So I'm not an economist, I'm not very well positioned to talk about the economic part of this, but from an AI standpoint, there's an interesting, I think, lesson to be learned from this.
+[367] 38:53 2s I think there's a reason why this is the case.
+[368] 38:55 15s And the reason is that the more you go from an individual task, like writing a piece of code to what will be an entire job that a person might do, the harder it is to kind of put it in a box, the harder it is to delineate its boundaries,
+[369] 39:10 0s right?
+[370] 39:14 17s Something I'm very familiar with, a person working on building AI systems, their job might involve writing a bunch of code, running a bunch of experiments, but it might also involve like going and figuring out where to get data, and it might involve like going and interviewing somebody for,
+[371] 39:31 4s to hire them to join the company, and it might involve like many other things.
+[372] 39:35 0s Going on a podcast.
+[373] 39:36 1s Going on a podcast, that's right.
+[374] 39:37 12s And basically, once you expand those boundaries enough, eventually they encompass a very large fraction of the kinds of things that you see in the greater, wider world.
+[375] 39:50 3s And it's hard to like put them inside this box of like, oh, you're just writing software.
+[376] 39:54 2s So, I think it is part of that theme.
+[377] 39:56 1s Now, what does that imply for robots?
+[378] 39:59 4s I think in the long run, I'll start with like the big picture and then I'll talk about the smaller picture.
+[379] 40:03 16s In the long run, in terms of the big picture, I am very optimistic, perhaps a little bit irrationally so, that AI systems that are trained on embodied physical experience, the kind of experience that we ourselves used to learn, will see the world more like how we see it.
+[380] 40:20 8s And I think that that will be, that will bring us much closer to AI systems that reproduce some of our flexibility and some of our adaptability.
+[381] 40:28 10s So, I think in terms of the big picture, the true reason why I work on robotics is because I think that that is the way to get AI systems that are as flexible as humans are.
+[382] 40:38 11s But in terms of the smaller picture, I think that there's no reason to think that robots won't be useful if they can act in a partially independent way.
+[383] 40:50 4s So, certainly there are some places where you just kind of want to like throw them out there and forget about it.
+[384] 40:54 3s There's other cases where they might be working on a team with people.
+[385] 40:57 2s They might be working under partial oversight and things like that.
+[386] 41:00 1s And that's actually a good thing.
+[387] 41:01 7s Like that's the kind of environment where we won't see like mechanical people walking onto a job site.
+[388] 41:07 8s What we'll see is increasingly more and more sort of ubiquitous automated work all around us supporting what people already do.
+[389] 41:16 3s And this is not just like sort of like a politician's answer to say like, oh, everything will be okay.
+[390] 41:20 5s But this is actually my answer based on exactly the observations you made about how this has panned out in other domains.
+[391] 41:25 9s Another interesting thing that's happened is that we have AIs that can do many parts of what a mid-tier software engineer does, but importantly not all parts of it.
+[392] 41:36 7s And yet, what has happened is not that like all the accountants or large amounts of lawyers and large amounts of software engineers have gotten laid off.
+[393] 41:44 6s Instead, the economic impact is just that like the mom and pop accounting shop just works the exact same as they used to before.
+[394] 41:50 4s But now every Jane's reader is using a million dollars of claw tokens or something, right?
+[395] 41:55 9s And so this intensification has been, I think, a counterintuitive aspect about how AIs have been deployed in knowledge work so far.
+[396] 42:05 12s And I wonder what the analogous thing is for robotics, where I think in the naive way we think about automation is that there's this tie that is like slowly replacing individual humans with robots.
+[397] 42:17 4s But I wonder if there's going to be some intensification thing, like what is the intensification thing in robotics look like?
+[398] 42:22 1s It's a very good question.
+[399] 42:23 4s I think it takes a great deal of imagination to answer that.
+[400] 42:27 2s I don't think I have enough imagination to like answer it accurately.
+[401] 42:30 3s But just to kind of, you know, share a few thoughts about this.
+[402] 42:33 2s I do think that personal computers are a really nice analogy.
+[403] 42:36 5s Like, you know, before personal computers were a thing, the way people thought about computing is like it's an industrial device.
+[404] 42:41 1s It's the size of a room.
+[405] 42:42 2s You get it and you use it to solve like some really difficult problem.
+[406] 42:45 5s Like you're going to use it to like crunch through a bunch of numbers for building your like space rocket or something.
+[407] 42:50 2s But when personal computers became a thing, you just stick them everywhere.
+[408] 42:53 2s Like you have a computer in your refrigerator.
+[409] 42:55 3s Your refrigerator probably doesn't need a computer, but it makes it like a little bit nicer.
+[410] 42:58 4s So now imagine that physical stuff becomes that ubiquitous.
+[411] 43:03 6s Like you could have a robot arm whose sole job is to be in your refrigerator to like sort the different foods that you keep there.
+[412] 43:10 2s No other job at all besides that, right?
+[413] 43:12 7s You could, you know, you go to the grocery store and there's robots that will like, you know, pack your groceries and bring things to you and stuff like that.
+[414] 43:19 9s And there could be different robots for different jobs, very heterogeneous, but running a model that sort of understands physical interaction.
+[415] 43:29 2s So it's almost like it's hard to imagine.
+[416] 43:30 5s It's probably as hard for us to imagine now as it would have been to imagine personal computers in like the sixties and seventies.
+[417] 43:36 12s But I think, you know, if we look back on that, perhaps like the lesson we should take away is that it won't pan out in the kind of like science fiction way of like mechanical people replace normal people.
+[418] 43:48 9s It'll pan out in this way where it sort of becomes ubiquitous all around us and we'll be sitting around in like 2050 asking where are all the robots when we're like surrounded by robots on all sides.
+[419] 43:57 2s Yeah, I think that parts of that seem correct.
+[420] 43:59 17s But I do feel like the difference between the physical world and the knowledge work world is that explosions in digital space just don't really have the same impact if you like write a million times the amount of code because you're bottleneck on the physical world.
+[421] 44:16 3s In many cases, not nothing much happens.
+[422] 44:20 18s Whereas if there is broad physical automation, I think it's pretty likely that you have an explosion in the productive capacity of the economy where you have factories, building factories, you know, if you have the kind of thing that's happening, coding happen in the physical world where like labor is automated,
+[423] 44:38 7s including the labor to not just like build factories, but to like mine and to like transport things and do logistics and everything.
+[424] 44:47 7s The there's a question of whether I'll be reflected in GDP, but at least a physical productive capacity, the physical production of the economy would like radically expand.
+[425] 44:54 4s And I just feel like that would feel different in a way that just more knowledge work doesn't feel different.
+[426] 44:58 2s Well, I would hope so.
+[427] 45:00 8s But, you know, if we're talking about day to day life, right, like I guess let me put it this way.
+[428] 45:09 4s If you go out on the street in San Francisco, you'll see lots of Waymos driving around.
+[429] 45:14 0s Right.
+[430] 45:14 2s You'll see a lot of robots controlling cars.
+[431] 45:18 3s But would you say that the experience of having a car has changed drastically?
+[432] 45:21 1s I don't know.
+[433] 45:22 9s I feel like if the Waymo feels more like a compiler from the 70s or something, whereas really the thing I'm imagining is like a swarm of cloud agents.
+[434] 45:31 6s But for the physical world, you're like, I bought this plot of land and then you come back a month later and there's like a mansion on it.
+[435] 45:37 6s I mean, I'm sure over time there will be significant changes to the to the industrial stuff that most people don't see.
+[436] 45:43 0s Right.
+[437] 45:44 14s And I suspect that in reality, those changes will have more to do with things that aren't being done now, actually being possible less so than things that are being done, staying exactly the same, but just with humans being replaced by robots.
+[438] 45:59 1s Which is like I think what we usually see with tech.
+[439] 46:00 3s What we usually see with tech is not just like a one-to-one replacement.
+[440] 46:03 1s This was a person.
+[441] 46:04 1s Now it's a machine.
+[442] 46:05 2s But we see an expansion of what can be done.
+[443] 46:07 7s And usually that expansion creates more demand for people to do things because now there's like all these other things that we as a human civilization can accomplish.
+[444] 46:14 6s I mean, there might be in the sense of this is this is getting beyond just a raw, raw AI conversation.
+[445] 46:20 3s But I think it's worth mentioning that might be true up to a point.
+[446] 46:22 1s But, you know,
+[447] 46:25 13s unless there are tasks which we just like for humans to do for their own sake, like we want a human opera singer or ballerina, like full physical automation does mean it is different from previous kinds of productivity improvements.
+[448] 46:39 4s Whereas if you can do everything you can do, I think it's like bad news for humans as laborers.
+[449] 46:45 5s It might still make us wealthy if there's redistribution or if just like the economy grows and your stock market valuation grows.
+[450] 46:50 3s I mean, this is a question that I think a lot of people in the audience will have.
+[451] 46:54 3s Why is it good to automate physical human labor?
+[452] 46:57 1s Yeah, I think it's totally fair question.
+[453] 47:00 3s The way I'd answer it is this that there
+[454] 47:04 4s are a lot of things that could be done to create
+[455] 47:10 3s economic productivity, make life better, you know, what have you.
+[456] 47:13 2s And some of those things are physical things.
+[457] 47:16 1s Some of them are not.
+[458] 47:17 2s And some fraction of those things are being done now.
+[459] 47:19 0s Right.
+[460] 47:20 6s Increasing the availability of physical work means that we collectively can do more of those things.
+[461] 47:27 0s Right.
+[462] 47:28 6s So my literal answer to your question is like, that's why it's good because there are more things that could be done.
+[463] 47:34 5s Now, I think that it's inevitable as technology progresses that the things that people do will change.
+[464] 47:41 1s That goes without question.
+[465] 47:43 5s I think it's also true that because technology progresses unpredictably, we won't necessarily know how it will change.
+[466] 47:49 2s That's what makes technology quite scary sometimes.
+[467] 47:52 5s But on the flip side, if you look at how we've benefited from technological advances in the past,
+[468] 47:58 5s basically, in the end, people always found some way to make technological progress be a net positive for us.
+[469] 48:04 13s Stepping back, I think it is an intellectually coherent position and one that I myself hold, which is that automating physical production is good, but it will still result in most people losing their jobs.
+[470] 48:18 4s Because unlike previous technology, this is not just taking a part of what humans do.
+[471] 48:22 4s The promise of AGI is to do everything that humans can do.
+[472] 48:27 4s And there might be certain things where people are hired just because people want people around.
+[473] 48:31 11s But like realistically, it really does seem like if you can actually do even the even the thing like the barista does, even the thing that the mechanic does, that it would result in a lot of jobs lost in a way that wouldn't come back.
+[474] 48:42 7s But it would just result in so much wealth that if you live in a society that is democratic and can do a redistribution, that everybody would be better off.
+[475] 48:50 11s But I think it's worth just being honest about that is the end state, which might still be a net improvement over now, where I think a lot of people have to do jobs that either they don't make it that much money from or which they don't like.
+[476] 49:02 3s But I think one where it's like, well, there'll be like these new jobs.
+[477] 49:05 4s I think it's at least I find it less plausible that that will actually happen.
+[478] 49:10 1s I mean, it's a valid point.
+[479] 49:11 11s I think part of why it's sometimes misleading to think about these things purely in terms of the end state is that the journey to get there might be quite complex.
+[480] 49:23 0s Right.
+[481] 49:24 6s So, you know, there could be all sorts of end states to the same extent for for software automation.
+[482] 49:29 0s Right.
+[483] 49:31 6s But as you pointed out before, we haven't seen a world where all software engineers suddenly find themselves out of a trap.
+[484] 49:37 4s But at the same time, the nature of the software engineering work is changing dramatically.
+[485] 49:41 2s And who knows how it will change the next year or the year after that.
+[486] 49:43 5s But in that case, I just think it's because we haven't, as you mentioned, we haven't actually automated the job of a software engineer.
+[487] 49:48 0s Yeah, that's right.
+[488] 49:49 3s And we might get there in a year or two.
+[489] 49:53 10s But, you know, if like Microsoft really thought that the clock could do everything and software engineers would do, I really do think those software engineers would get fired and they wouldn't.
+[490] 50:03 5s Yeah, there's like not some new thing that a 40 year old IT person is going to like figure out how to do.
+[491] 50:09 0s Yeah.
+[492] 50:09 16s My point is that the the path like the actual course of events in the future, it's very hard to predict from imagining an end state of a infinitely capable AI system or even an AI system with some hypothetical future capability.
+[493] 50:26 12s Because in reality, what tends to happen is that exactly as you observed before, that some capabilities become really good, whereas others become, you know, progress more slowly and you get this kind of jagged frontier with these things.
+[494] 50:39 7s And and the dynamics of how this evolves over time actually might end up mattering a great deal for us.
+[495] 50:46 2s So some of those dynamics might evolve very quickly, some more slowly.
+[496] 50:49 4s Yeah, I don't want to get hung up on this because I want to ask you about actual robotics research.
+[497] 50:53 8s But the reason I wanted to clarify this is like I think sometimes people in the tech industry are just not being straight up about what the promise of this technology is.
+[498] 51:02 12s Like it is like capital will substitute for labor and there could be like vast amounts of abundance if there is like significant redistribution or just like the wealth, your wealth in the stock market grows a bunch.
+[499] 51:15 4s But I think sometimes people hide the ball and say like, well, there will be all these like new jobs.
+[500] 51:19 2s And I think that's like not really where the technology is like promising.
+[501] 51:21 2s I think that's a valid point.
+[502] 51:23 11s I do think that there is a subtlety there that is important, which is oftentimes what we get is not replacement, but we get some kind of we get some new capabilities.
+[503] 51:34 2s Like that's certainly what we had with with computing.
+[504] 51:36 8s So I think your point is very valid that I do think that we should be upfront about the potential for technology to displace jobs.
+[505] 51:45 1s Like that is absolutely a thing.
+[506] 51:47 11s But at the same time, I think we should not fall into the trap of thinking of AI advances as direct replacement because AI advances lead to new capabilities.
+[507] 51:58 7s It's not like a one dimensional line where you you trade off like this is the fraction of things that humans do and this is the fraction of things that machines do.
+[508] 52:05 2s In reality, you get more stuff being done.
+[509] 52:08 2s Yeah, I mean, I agree that will happen as well.
+[510] 52:09 8s But one of the things I expect is one of the reasons the frontier labs are so gung ho about robotics is that they want to stamp out gigawatts.
+[511] 52:18 1s They want to build more and more data centers.
+[512] 52:19 14s And this is maybe one of the ways that this intensification happens where there's thousands of people that are required to build the data center or to wire it up, including things which I think your current models are like starting to show some promise out of,
+[513] 52:33 2s you know, wiring things together and stuff.
+[514] 52:35 6s This is like a large fraction of the labor in building a data center is just wiring the rack together or wiring the rack to other racks.
+[515] 52:43 6s And I feel like people have this idea that the way the highest value use case of robotics is like a household robot or something.
+[516] 52:49 8s But it might just be actually if you can save a week in getting a data center out that's like worth tens of millions of dollars, if not more.
+[517] 52:58 3s It's interesting to think about like the ways in which the first robots will actually be applied.
+[518] 53:02 1s It is interesting.
+[519] 53:03 7s And I think that, you know, one of the things that's important to keep in mind is that flexibility is a very important determining factor in what the robot can do.
+[520] 53:11 12s Meaning that what prevents robots from being able to do more things than are done currently with traditional automation is not just the ability to carry out like one specific skill like in your data center example.
+[521] 53:24 2s It's not just their ability to plug or unplug a cable.
+[522] 53:26 4s It's their ability to deal with all of the unexpected things that happen in those domains.
+[523] 53:32 12s As far as home robots, the thing that's interesting about that about home robots is that in some sense, that's one of the extreme points on the spectrum in terms of the amount of complexity you have to deal with.
+[524] 53:44 8s And from an AI standpoint, this is really interesting because humans are remarkably good at dealing with that kind of complexity and machines generally are much less good at it.
+[525] 53:53 3s So I think that from that standpoint that this presents a really interesting challenge.
+[526] 53:56 12s But also more practically, it, I think, is a very good motivation for why we should work on general purpose systems because of the general, it's actually the generality that's holding back the robots from doing all these other things.
+[527] 54:09 7s In order to build AI for trading, my sponsor, Jane Street, ends up doing a bunch of research on the science of deep learning.
+[528] 54:16 9s That's because they train their own multi-trillion parameter models from scratch and they often care about different capabilities and trade-offs than what most of the ML literature focuses on.
+[529] 54:25 6s Two Jane Street researchers, Alex and Nithya, recently published a blog post about some of the science they've been doing.
+[530] 54:31 8s In this case, studying the scaling laws for data weighting, which is just a practice of emphasizing some training data over the rest.
+[531] 54:39 9s I'll link to the full post in the episode notes, but at a high level, they found evidence to suggest that classic scaling laws do not hold for data weighting.
+[532] 54:48 5s Small models ignore weighting because they only have space to learn concepts that generalize across the training data.
+[533] 54:54 7s Medium-sized models, on the other hand, are sensitive to weighting, but as you keep scaling up, large models start ignoring it again.
+[534] 55:02 2s They have enough capacity to just learn everything.
+[535] 55:04 3s If you're excited by this sort of work, Jane Street is always hiring.
+[536] 55:07 5s Check out their research and engineering roles at JaneStreet.com slash ThorpeKesh.
+[537] 55:14 5s What does a hardware quality and quantity look like right now?
+[538] 55:19 4s If we do have models in a year or two, which will be...
+[539] 55:25 2s Maybe you don't think this will happen in a year or two.
+[540] 55:26 4s I am actually just curious about what you expect this to happen, but comparable to a human teleoperating robot.
+[541] 55:31 2s If you had to give a median year, that might happen.
+[542] 55:34 13s I think the reason that it's hard for me to answer that question is that I wonder if that's not quite the right metric, because if you have data of a human teleoperating robot for that thing, then it's a fairly easy problem.
+[543] 55:47 2s But if you don't, then it's a harder problem.
+[544] 55:49 1s Yeah, I suppose you don't.
+[545] 55:49 1s It's just like fully general.
+[546] 55:51 9s It's like if you personally want to tell a robot, I would have no preference between like you teleoperating a robot and this high-piped robot.
+[547] 55:59 4s But in that case, that question is equivalent to saying, when will you have a machine that has all the capabilities of a person?
+[548] 56:04 0s Yeah.
+[549] 56:05 10s Because you can tell your operator robot to do... If the robot is sufficiently capable to do most anything that you could do yourself in your life.
+[550] 56:14 0s Yeah.
+[551] 56:14 6s So I think that in that case, your question is equivalent to asking when we have AI that is as capable as a human in all domains.
+[552] 56:22 1s That's a very big question.
+[553] 56:24 4s I don't think I have a more informed answer for you than anybody else in that respect.
+[554] 56:28 2s So I think these things are progressing very quickly.
+[555] 56:30 12s But at the same time, as I mentioned before, the depth of human capability, particularly for the things that are really hard for us to simulate, really hard for us to generate automatically, the depth of human capability there is actually quite large.
+[556] 56:44 3s There's something deep there and I wonder if I could like elicit it.
+[557] 56:48 3s But maybe it's worth just staying on the hardware for one second.
+[558] 56:51 4s So the way you phrased that your answer there suggests that you think hardware is not the bottleneck.
+[559] 56:56 3s If you think teleoperation gives you everything that humans can do.
+[560] 56:59 2s I wouldn't say that hardware is not the bottleneck.
+[561] 57:03 2s But it depends on what you're considering it a bottleneck for.
+[562] 57:06 3s I think hardware is not the bottleneck for development of AI technology.
+[563] 57:10 12s But certainly it'll be the case once robotic foundation models are capable enough that we will want to develop better hardware to automate particular things.
+[564] 57:23 0s Right.
+[565] 57:23 6s So maybe if you're doing construction, perhaps you want a robot that's like 40 feet tall and can lift objects that weigh 10 tons.
+[566] 57:30 5s And if you're performing surgery, you want a robot that's tiny and has really small end-effectors, right?
+[567] 57:35 15s So basically, to kind of turn this question around, I think it's more like the AI progress will make it easier for us to experiment with all sorts of hardware that actually solves the problem we want to solve without worrying about how it's going to be controlled.
+[568] 57:51 0s Yeah.
+[569] 57:51 3s So you are the world expert here and what's going to happen to the robotic models.
+[570] 57:54 5s And I appreciate your epistemic humility in not wanting to give a specific year.
+[571] 58:00 11s But can you give us something on the lines of, hey, are we seeing kinds of, you know, GPT-3 type scaling laws where it's clear that some recipe, if scaled up enough, would give us certain perplexity?
+[572] 58:11 3s Perplexity is obviously not on the y-axis here, but I'm curious, what is the y-axis?
+[573] 58:15 1s What's the x-axis?
+[574] 58:16 3s So we thought about the y-axis question quite a bit.
+[575] 58:21 8s It's very hard to figure out what actually goes on the y-axis if you want to quantify robot capability in a very general way.
+[576] 58:28 6s It's easier if you want to just solve the technical problem of like figuring out, okay, how many parameters do I need, how much data you need, like that stuff is doable.
+[577] 58:35 2s But if you want to quantify capability, that's tough.
+[578] 58:38 9s After we thought about it for a while, we decided, let's try to quantify capability in terms of the duration of a task that the robot can do.
+[579] 58:48 7s And there's a subtle reason why that's a good metric because what we really want to quantify is flexibility and generality.
+[580] 58:55 4s Like, can it do lots of things and can it intelligently decide what to do in the moment?
+[581] 58:59 9s The reason that task duration, if done correctly, is a reasonable proxy for this is that the longer your task is, the more things go wrong.
+[582] 59:08 3s So it's actually the things going wrong that are the interesting bit.
+[583] 59:11 5s If you can make a task arbitrarily long in a boring way, like you just say, okay, move your arm up and down five million times.
+[584] 59:17 1s So you don't want to do that.
+[585] 59:17 10s But if you pick a task that is realistic and that has many steps, then the reason that measures generality is each of those steps has some probability of something unexpected happening.
+[586] 59:28 5s And your ability to recover basically quantifies the degree to which you have a large enough repertoire of skills.
+[587] 59:34 3s And also the common sense to deploy that repertoire.
+[588] 59:37 2s So that, I think, is a good metric.
+[589] 59:39 2s There might be a better metric, but that one seems pretty nice so far.
+[590] 59:41 8s And when we apply that metric to our models, well, one thing that we learned is that our old models are not very good.
+[591] 59:50 1s So that's reasonable.
+[592] 59:52 8s But the other thing that we saw is that the improvements we had been making to our model over the summer and the last few months actually made them rapidly increasing capability.
+[593] 60:00 6s And those improvements, to a very large extent, come from improving the model's ability to connect understanding to behavior.
+[594] 60:07 12s So not just in having much finer dexterity, although it doesn't have finer dexterity too, but specifically in the ability to connect common sense, like looking at the scene and figure out, okay, here's what's going wrong, to the ability to actually correct it.
+[595] 60:19 14s And that's interesting because in some ways this is closest to this idea of extracting representations from your experience that help you understand the world, specifically helping ground things, helping to connect knowledge.
+[596] 60:35 3s Now, of course, from there we can ask the question, okay, how will this improve in the future?
+[597] 60:38 7s So right now, if we actually look at how models have changed in the last few months, we see very rapid improvement on that metric.
+[598] 60:48 4s Now, it's sort of easy to say, okay, the line is going up and to the right, therefore it'll go up and to the right faster.
+[599] 60:53 3s But, of course, the next thing you want to ask is, okay, what's going to actually make it progress?
+[600] 60:58 4s And I think this is a place where we have guesses, but I don't think we have concrete answers.
+[601] 61:02 6s Certainly more data helps to progress, probably model size helps to progress as well, but I think that's to be answered.
+[602] 61:08 7s I mean, I am curious how good they are in things which are not demos or which are the kinds of tasks you specifically trained them for.
+[603] 61:15 7s Where you guys have this footage where it's, you know, wiring things together or it's in this kitchen and it's like making zucchini.
+[604] 61:23 4s But if I had this in the studio and it was on treads, could I say, hey,
+[605] 61:28 5s there's some fiction books in this nonfiction section, go find them and put them in the other shelf and reorganize things.
+[606] 61:34 0s Yeah.
+[607] 61:34 11s So the way that we set up the evaluation for the task horizon is we actually generate prompts synthetically.
+[608] 61:46 8s The way that we generate the prompts, we basically told an LM, like, hey, you know, here's what you've got.
+[609] 61:54 7s Like, these are the objects, this is the scene, et cetera, here's like a picture of it and propose a variety of tasks for the robot to do.
+[610] 62:01 1s Now, it doesn't do all of those tasks.
+[611] 62:03 2s There's a large fraction of those for which it fails.
+[612] 62:05 6s But the point is that those tasks are actually generated synthetically to provide broad coverage.
+[613] 62:11 6s We can quantify afterwards, like, you know, what fraction of those generated prompts are novel, meaning they're not present in a training set.
+[614] 62:17 6s And there, it's kind of obvious what happens, which is like the really short stuff, which is like pick up the cup, you know, a lot of that is present in training.
+[615] 62:23 5s But as you get longer, rapidly, you get to less and less of it where for the longest task, none of them are present in training.
+[616] 62:29 0s Yeah.
+[617] 62:30 1s So it sounds like the answer is no.
+[618] 62:31 1s Well, I don't know.
+[619] 62:32 1s I'd have to test it.
+[620] 62:33 3s So there's certainly some tasks that will work and some tasks that will not work.
+[621] 62:36 0s Yeah.
+[622] 62:37 4s And, you know, it's like the meter plot that you mentioned before, right?
+[623] 62:42 4s So the idea is that you quantify what is the duration at which some fraction of tasks succeed.
+[624] 62:46 0s Yeah.
+[625] 62:47 5s Well, it's interesting because I get aired on this one when he was on the podcast, that it's extremely asymmetric.
+[626] 62:52 3s Or it really depends on the domain, the meter graph and knowledge work.
+[627] 62:56 0s That's right.
+[628] 62:56 6s Where it's some tasks like mathematics, it's like maybe a century of human equivalent time.
+[629] 63:02 4s And in some tasks, like being your personal assistant, it might be on the order of like five minutes.
+[630] 63:07 2s And I wonder if a similar thing is true in robotics.
+[631] 63:09 1s That's a very good point.
+[632] 63:10 11s And certainly if we added, you know, prompts for repairing underwater cables or something, okay, probably it would be like 0 % because that's so different from anything that we've done.
+[633] 63:22 17s And, you know, I think that maybe the useful and constructive way to think about this is the purpose of that exercise at this stage is not actually to show that we have the best possible model in the world, it's to show that we have a recipe,
+[634] 63:39 0s right?
+[635] 63:39 1s Once you have a recipe, then you can apply it.
+[636] 63:41 6s So if you want to do a repair of underwater cables, then, you know, presumably you need to figure out some way to get the model to understand that domain.
+[637] 63:47 7s Stepping that from physical intelligence and even robotics, I want to ask you as an all researcher this question.
+[638] 63:55 12s So it seems like one of the key advantages that digital minds should have eventually is the ability to learn from vastly more experience than a human can experience over their lifetime.
+[639] 64:07 8s Where a human lives for 70 years and learns over the course of 70 years, whatever new skills and domains that they might need to master.
+[640] 64:17 10s Whereas AIs that are as data efficient as humans could just like, you know, you could have like millions of deployed AIs that are doing physical work, that are in cognitive work, that are learning new domains.
+[641] 64:27 6s And so you could just have way, way more amortized expertise and skill.
+[642] 64:32 5s So as an RL researcher, I want to ask you how you think about this problem of learning from deployed experience.
+[643] 64:38 12s Is it a real problem in the sense that I think a lot of people have this perspective that while in context learning is, you know, you're thinking at a level of like you need to weight updates from experience.
+[644] 64:50 8s But what you really needed was just a meta learning algorithm that is amortized in the form of these neural network weights that is really good at adapting.
+[645] 64:58 6s You actually had this famous paper, you know, about the building a model that is really good at meta learning.
+[646] 65:04 2s And then that's what we've done in context learning.
+[647] 65:06 9s That whenever some new user is using this to do something on their computer or like build a new program, I can really rapidly iterate on feedback and understand what's happening and make plans.
+[648] 65:16 9s As a sort of level of like algorithms, I wonder if you think you see another step change in the capabilities from this problem being solved, or does it feel like that's actually the wrong way to think about it because it's like already solved.
+[649] 65:26 13s I think in the long run, weight updates are actually really important if you want continual learning to really work because what you would like to do via continual learning is learn new things like gain new knowledge.
+[650] 65:40 5s And when you gain new knowledge, you should also be connecting it to all the things you've learned before.
+[651] 65:45 4s So you might learn something that kind of allows you to see something from their past in a new way.
+[652] 65:49 16s But I think that actually both of those things are very useful because if you can adapt very quickly with essentially short-term memory, which is what in context learning is, then you can much more quickly explore some new domain.
+[653] 66:05 3s So if you make a mistake, certainly in motor control, it happens all the time.
+[654] 66:08 3s If you make one mistake, you'd like to do it differently the next time, right?
+[655] 66:11 16s So being able to change very quickly like that, like that's going to come from keeping track of context, but ruminating on that experience and reconceptualizing in a way that connects to everything else you've learned so far should come from weight updates.
+[656] 66:27 5s And I think you actually do need both of those things because in the long run, like here's kind of the optimistic view of this.
+[657] 66:33 12s In the long run, if we can get AI that improves continually, it should be able to find things, explore the world, discover things that people never discovered.
+[658] 66:46 6s And it's kind of crazy to imagine that everything that it will need in its weights is stuff that we know today, right?
+[659] 66:52 5s So I think that this ability to do weight updates from continual experience will be important.
+[660] 66:57 2s I think there are many ways it could be set up.
+[661] 67:00 2s Again, I'm a reinforcement learning researcher.
+[662] 67:02 2s I tend to view the world through the lens of reinforcement learning.
+[663] 67:04 4s But I don't think the particular algorithm is like the thing that's set in stone.
+[664] 67:08 2s I think the key is the model should get better, the whole model.
+[665] 67:11 0s Yeah.
+[666] 67:11 11s As somebody who has been doing our research for 10, 15 years, I mean, for the audience who if they don't know, you did some of the foundational work in getting deep reinforcement learning to work in the last decade.
+[667] 67:22 6s And so now we have LLMs that are maybe the majority of their compute is in reinforcement learning.
+[668] 67:29 4s And that's getting them to do all this crazy mathematics.
+[669] 67:34 2s They're now transformed software engineering.
+[670] 67:37 12s And it seems like the way that this training happens is just very, you know, some like some derivative of this, a very basic reinforcement learning of, hey, if you did the thing correctly, you get more reward.
+[671] 67:49 3s And if you did it wrong, you get less reward, you know, with modifications.
+[672] 67:52 1s Is that surprising to you?
+[673] 67:54 5s Would you have expected if I went back to 2016 Sergey and they told them this is how we got RL to work on LLMs?
+[674] 67:59 4s Is that what you would expect it or yeah, what's your sense on how things have shaken out?
+[675] 68:04 3s I think it generally makes sense.
+[676] 68:08 2s I don't quite remember what I expected that 10 years ago.
+[677] 68:10 12s But the reason that it makes sense is that policy gradient methods are, you know, it's basically kind of like the purest way to instantiate gradient ascent or gradient descent.
+[678] 68:22 1s For large models,
+[679] 68:25 4s for any RL method, you basically need two parts.
+[680] 68:29 3s You need a model and you need a way to optimize that model.
+[681] 68:33 8s And the way that RL for LLMs works today is that we use policy gradient methods to optimize the model.
+[682] 68:41 7s And the model is generally constructed by hand or synthesized from, you know, existing human design parts.
+[683] 68:49 6s And that makes sense because then you know that your model is a good model because you built it.
+[684] 68:55 5s And then you know that the algorithm is going to work because it's just a straight up gradient ascent method.
+[685] 69:01 5s The part where that becomes difficult is when you can't construct the model, right?
+[686] 69:06 4s And again, to our earlier discussion, I think that's exactly where you start seeing all the gaps.
+[687] 69:10 4s So what I would say is it makes total sense that that recipe works.
+[688] 69:14 5s And I think that the utility of that recipe is very dependent on having that model.
+[689] 69:20 4s The model, in this case, just to be clear, means like your coding environment or whatever.
+[690] 69:23 2s Maybe final question, what isn't the biggest surprise over the last 10 years?
+[691] 69:27 8s I think actually one of the things that has been surprising to me is the way the coding agents have panned out, both in terms of what they're good at and what they're less good at.
+[692] 69:37 3s I mean, I think in hindsight, it's sort of easy to say like, hey, it's kind of obvious.
+[693] 69:40 13s But to me, it was actually surprising because on the one hand, coding agents are really good at figuring out some consequences of their actions, right?
+[694] 69:53 7s They can, you know, it's very hard for me as a computer programmer to like look at code I've written and just like imagine like, okay, this is going to run or this is not going to run.
+[695] 70:01 5s Whereas coding agents seem to be very good at it and they're very good at also, you know, running the smoke tests and testing things and so on.
+[696] 70:07 14s But at the same time, like I am actually kind of surprised by what you said before that there hasn't been more automation, that there's this kind of like weird fuzzy line between what a coding agent can do and what a person needs to kind of like spoon feed it.
+[697] 70:21 5s And I think it is easy to kind of go back and like rationalize, yeah, this is why it's happening this way.
+[698] 70:26 1s But it is interesting.
+[699] 70:27 10s And I think there's something there about what AI is, what's sort of like an easy problem for AI and what's a hard problem for AI.
+[700] 70:38 1s Sorry, thanks so much for coming on the podcast.
+[701] 70:40 0s Thank you.
