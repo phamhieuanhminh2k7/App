@@ -1,4 +1,4 @@
-﻿# The video app (`D:\Claude\App`)
+# The video app (`D:\Claude\App`)
 
 Read this instead of reading the app. Keep it current: when you change something it describes, change the line here in the
 same piece of work, and move the date. Last brought up to date: 2026-12-22.
