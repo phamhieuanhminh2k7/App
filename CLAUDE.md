@@ -9,7 +9,10 @@ how he thinks, how to take apart what he says, the words he uses in his own sens
 It is for you, not for the agents of the app: never put it into a skill, a workflow or an agent's instructions.
 
 ## What it is
-The owner's own app for making videos with agents, on this PC (a Python server and pages in a window). The idea in his words:
+**It is a product for other people (a SaaS), not the owner's private tool** (his words, 2026-12-23): accounts and billing
+come later; today it runs on his own Claude subscription. Design every screen as a stranger's app. A phone app is
+planned: the PC stays the workplace, the phone uploads, previews, answers and teaches the agents.
+The owner's app for making videos with agents, on this PC (a Python server and pages in a window). The idea in his words:
 "for power user"; a PROJECT is a skill: one workflow of agents that makes one kind of video; each VIDEO runs that workflow.
 - **Resources** are what agents read and give (the footage, the script, the voice...). An agent links to resources only, never
   to another agent. A resource is *variable* (the owner gives it per video) or *made*; an agent's own *fixed* resources
@@ -149,7 +152,7 @@ and `example\i_solved_it`, which lie only on the first PC (`D:\Claude\App`); on 
 - Do only what the owner asked. No explanations, tips or notes by Claude on a page.
 - Nobody makes anything that is heard (no synthesized sound, voice or music, not even for a test). Voices come only from
   the voice service, through the app's code. Nobody opens, prints or copies the voice key file.
-- `D:\Claude\Among us (2)` is read only. Recordings are private: never uploaded or copied off this PC.
+- `D:\Claude\Among us (2)` is read only.
 - One heavy job at a time on this PC (renders, stills, speech-to-text).
 - Git here is local only: commit, never push. Stop only programs you started.
 - Never say the sound is good: measure it, and listen by transcript.
