@@ -1,0 +1,70 @@
+# What to run next (written 24 December 2026, 01:00, when the 5-hour usage was at 87%)
+
+For Claude in the next session. The owner said: "when it reached 95%, log every works for agents to run the next
+morning." Read `CLAUDE.md` and `USER.md` first. Everything below can be handed to fresh helpers: each item says where
+its state lies on disk, what is done, what is left, and the brief to give. Helpers on Opus or Sonnet; the owner
+guards Fable usage (weekly Fable was at 75%, weekly all models at 88%: check `get_usage` before starting anything
+wide, and tell him the weekly number).
+
+## A. Kinds of video by mass trying (brief: `research/kinds by skill/BRIEF.md`, all of it incl. the evening section)
+| Kind | Folder | State when this was written | Left to do |
+|---|---|---|---|
+| Words on screen | `research/kinds by skill/words on screen/` | DONE, all five steps; `REPORT.md`; the owner judged it "very good" but too thin to stand alone | nothing; see D |
+| Data story | `.../data story/` | DONE, all five steps; `REPORT.md`; videos sent, owner has not judged | repair the too-small line chart (its own named weakness); rerun one app video |
+| Map story | `.../map story/` | skill written (`.claude/skills/map-story/`), cheap-agent tests made, app run under way | read its folder; if no `REPORT.md`, finish step 5 and write it |
+| 2D explainer | `.../animation 2d/` | skill written (`.claude/skills/explainer-2d/`), cheap-agent tests started | finish step 4 and 5, write `REPORT.md` |
+| Screen tutorial | `.../screen tutorial/` | skill written (`.claude/skills/screen-tutorial/`), behind the others | finish steps 3 to 5, write `REPORT.md` |
+Brief for a lead that continues a kind: "You continue ONE kind of video, <kind>. Read `research/kinds by skill/BRIEF.md`
+fully and your folder (`FAILURES.md`, what lies in `tests/`, `remake/`, `from skill/`, `app run/`): say first which
+of the five steps are truly done (a step is done when its file exists AND you looked at its pictures), then finish
+the rest. Ten lines at the end."
+Then, when all five have a `REPORT.md`: ONE helper joins the five `FAILURES.md` (and
+`research/minecraft film/SKILL NOTES.md`) into `research/kinds by skill/FAILURE TYPES.md`: each type once, without
+naming a kind, how many kinds hit it, how it was noticed, what prevents it; and from that a first draft of the
+skill-building skill the owner wants ("automate the skill building skill"). His three open questions from me on
+that idea were never answered (failures of the process or of the result; lessons in the skill-builder skill or in a
+Builder agent; read the helpers' trails).
+
+## B. Words on screen as a part of other workflows, with a Sound part
+Folder `research/kinds by skill/words as a part/` (started 00:20). The owner: "I couldnt think of how it will work
+with other agents in other workflow. I should not be that stand alone", and "What is lack now is may be just the
+sound effect and back ground music." The brief is the long prompt of that helper; its five steps: the part said in
+the app's logic and laid into three workflows as data; a Sound agent that writes a sound request and a tool that only
+places the owner's own sounds (never makes any); one combined video side by side with its original; one run in the
+app; `REPORT.md`. Continue from what lies in the folder. OPEN WITH THE OWNER: does he have a folder of sound effects
+and music he owns (probably on the first PC)?
+
+## C. The engine's word timing (two kinds found it independently)
+`engine/measure.py`: word times begin up to 1.5 s early after pauses, and numbers ("twenty-five" heard as "25")
+lose the words after them (34 of 131 lost in one take). A helper was repairing it with a new check
+`tools/test_measure.py` on the real takes in `cache/voices/`. If that check does not exist or does not pass: redo
+it. Never call the voice service for this; never open the key file.
+
+## D. Read of the whole code
+`research/code read/REPORT.md` (a helper was writing it): contradictions across the parts, words that differ between
+desktop, phone and assistant, checks that prove nothing, what breaks with real use, "the ten to fix first". If the
+report is there: fix its ten, one helper per area, each with a check. If not: run the read again (brief = that
+helper's prompt: read only, six sub-helpers by area, then the joins).
+
+## E. Owed on the app
+1. `python tools/check_all.py` on a QUIET PC (no other helper running): every line green, by Claude's own run.
+   So far no single run was fully green because the PC was at 100%; single checks pass when run alone.
+2. Then merge `build-2` into `main` and push both (the owner allowed pushing; GitHub sign-in is cached).
+3. Commit note: leads' moving files broke `git add -A`; use `git add -A -- . ':!research/kinds by skill'` while
+   leads run, and add that folder when they have stopped.
+4. Still open in security (the friend's, `BACKEND HANDOVER.md` section 4): a real fence for agent-written code,
+   HTTPS, the relay reading everything, a spending limit, keys as plain files.
+5. Not built: "Open in the skill" from a video's agent; one projects list on the skill's page (today two);
+   the skill page's line "Changed outside the app: it does not run" (run `tools/trust_skill.py` on this PC, and
+   say it in plain words on the page).
+6. Not started, on the owner's list of token-heavy work: break-it helpers (3), the cheap-agent test on every
+   screen (5), one whole video proven by its result (2).
+
+## F. Waiting on the owner
+- His verdict on the data story videos (sound above all); the product's name (one constant, `preview/name.ts`).
+- The Android SDK licence (https://developer.android.com/studio/terms) and a way to run the app (an Android phone
+  on a cable, or virtualization switched on in his brother's PC): `research/phone/android build.md`.
+- Whether the assistant's "start a new video" should begin working at once (it does today, which spends credits).
+- The voice key lies in `..\google_voice_key.txt` beside the app's folder, inside OneDrive (so a copy is in his
+  cloud); the app's setting points at it. Nobody opens it.
+- The PC is his brother's; he wants it shut down when the work is done.
