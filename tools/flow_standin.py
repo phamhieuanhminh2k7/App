@@ -457,7 +457,9 @@ def more():
     tell({"type": "flow_skill", "name": n})
 add(Video("projects/video_6", "Video 6", "Among Us Short")); add(Video("projects/video_5", "Video 5", "Among Us Short", "shorter hook", True)); add(Video("projects/video_4", "Video 4", "Among Us Short", done=True)); add(Video("projects/video_3", "Video 3", "Among Us Short", done=True))
 add(Video("projects/mandarin_2", "Video 2", "Slow Mandarin story", done=True)); add(Video("projects/mandarin_1", "Video 1", "Slow Mandarin story", done=True)); add(Video("projects/old_test", "A first test", None))
-SHOWN = None; SETTINGS = {"out": "D:/Finished videos", "theme": "dark", "accent": "clay", "text": "normal", "tell": False, "phone": False, "small": True, "resume": True, "awake": True, "guard": 30, "credits_per_dollar": 1000, "voice_key": {"path": "", "there": False, "default": True}}
+SHOWN = None; SETTINGS = {"out": "D:/Finished videos", "theme": "dark", "accent": "clay", "text": "normal", "tell": False, "phone": False, "small": True, "resume": True, "awake": True, "guard": 30, "credits_per_dollar": 1000, "voice_key": {"path": "", "there": False, "default": True}, "lead_model": "sonnet", "phone_door": {"on": False, "lead": "Lead"}}
+LEAD = []
+def lead(): return {"name": SETTINGS["phone_door"]["lead"], "state": "idle", "now": "1 thing waits for you", "busy": False, "lines": [{**x, **({} if n == len(LEAD) - 1 else {"choices": []})} for n, x in enumerate(LEAD)]}
 def video(n):
     if n not in VIDEOS: raise Refused("There is no such video")
     return VIDEOS[n]
@@ -527,6 +529,7 @@ def get(path, q):
         v = video(q.get("name")); r = v.res(q.get("id")); n = int(q.get("v") or v.R[r["id"]]["v"]); g = v.given.get(r["id"]); return {"kind": r["kind"], "v": n, "text": g["text"] if isinstance(g, dict) else text_of(v, r, n)}
     if path == "videos": return [{"name": v.name, "title": v.title, "at": v.at, "length": LONG, "width": 1080, "height": 1920, "size": 1, "example": False} for v in VIDEOS.values()]
     if path == "days": return []
+    if path == "lead": return lead()
     if path in ("recordings", "chats", "steps"): return []
     if path == "plan" and SHOWN: return plan(SHOWN)
 def mats(v): return {"variable": MATERIALS, "fixed": [{"name": x["name"], "agent": a["name"], "count": x["count"]} for a in v.flow()["agents"] for x in a["fixed"]]}
@@ -598,6 +601,13 @@ def post(path, a):
     if path == "bin":
         v = video(a["name"]); del VIDEOS[v.name]
         if SHOWN is v: SHOWN = None; tell(state())
+        return {"ok": True}
+    if path == "phone" and a.get("do") == "lead": SETTINGS["phone_door"] = {**SETTINGS["phone_door"], "lead": a.get("name") or "Lead"}; tell({"type": "settings", "settings": SETTINGS}); tell({"type": "lead", **lead()}); return {"ok": True, "phone": SETTINGS["phone_door"]}
+    if path == "lead":                                                       # the assistant: what it says here is written down, no model answers
+        if a["do"] == "pick": return {"files": ["D:/Work/round 5.mp4"]}
+        if a["do"] == "say":
+            v = next(iter(VIDEOS)); at = time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime()); LEAD.append({"who": "you", "text": a["text"], "at": at, **({"file": a["files"][0].split("/")[-1]} if a.get("files") else {})})
+            LEAD.append({"who": "lead", "text": "Which video do you mean?", "choices": ["The first one", "The second one"], "at": at} if "shorter" in a["text"] else {"who": "lead", "text": "Told the Script writer: \"make the hook shorter\"", "video": v.split("/")[-1], "at": at}); tell({"type": "lead", **lead()})
         return {"ok": True}
     if path == "settings": SETTINGS.update(a); tell({"type": "settings", "settings": SETTINGS}); return {"ok": True}
     if path == "say":

@@ -1,0 +1,19 @@
+{
+  "name": "lead-phone",
+  "version": "1.0.0",
+  "description": "The phone page (phone/h) as an Android app",
+  "scripts": {
+    "www": "node build.mjs",
+    "sync": "node build.mjs && cap sync android"
+  },
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  },
+  "private": true
+}

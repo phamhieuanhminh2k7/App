@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Lead</string>
+    <string name="title_activity_main">Lead</string>
+    <string name="package_name">app.lead.phone</string>
+    <string name="custom_url_scheme">app.lead.phone</string>
+</resources>

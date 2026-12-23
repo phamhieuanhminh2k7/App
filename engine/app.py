@@ -13,7 +13,7 @@ from changes import History
 from chat import Chat, FIRST, same, program, size, in_words
 from claude_info import Info
 from library import Settings
-import render, library, diary, crew, credits, skills, workflow, skills_ui as SU, flow_app, phone_app
+import render, library, diary, crew, credits, skills, workflow, skills_ui as SU, flow_app, phone_app, lead
 from skill_chat import SkillChat
 CHAT_EVENTS = ("chat", "chat_all", "busy", "live", "behind", "resume", "choice")
 from media import font
@@ -38,7 +38,7 @@ subprocess.Popen = Quiet
 class App:
     def __init__(self, port):
         self.port, self.key = port, secrets.token_urlsafe(24); self.address = f"http://127.0.0.1:{port}"; self.ears, self.guard, self.change = [], threading.Lock(), threading.RLock()
-        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.crew = None; self.news = []; self.mine = []; self.awake = False; self.picked = set(); self.skill_chats = {}; self.panel_key = None; self.flows = flow_app.Flows(self); self.phone = phone_app.Phone(self, os.path.dirname(NOTE))
+        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.crew = None; self.news = []; self.mine = []; self.awake = False; self.picked = set(); self.skill_chats = {}; self.panel_key = None; self.flows = flow_app.Flows(self); self.phone = phone_app.Phone(self, os.path.dirname(NOTE)); self.lead = lead.Lead(self, os.path.dirname(NOTE))
         try: d = json.load(open(NOTE, encoding="utf-8"))
         except (OSError, ValueError): d = {}
         self.work = d.get("work") or ""; self.recent = d.get("recent") or ([self.work] if self.work else [])      # the folder Claude works in, and the ones before it
@@ -48,6 +48,7 @@ class App:
         s = json.dumps(SU.nomoney_deep(o), ensure_ascii=False)             # nothing the owner reads says dollars, whoever wrote the text
         with self.guard: ears = list(self.ears)
         for q in ears: q.put(s)
+        self.lead.heard(o)
     def state(self): s = self.show; return {"type": "state", "version": s.version, "problem": s.problem, "sound": s.sound, "left": s.left, "changed": s.changed, "who": s.who, "project": self.name(), "undo": s.steps()[0], "redo": s.steps()[1], "format": None, "skill": None} if s else {"type": "state", "version": 0, "problem": "", "sound": 0, "left": 0, "changed": [], "who": "", "project": None, "undo": 0, "redo": 0, "format": None, "skill": None}
     # ---------- the videos ----------
     def videos(self):
@@ -270,6 +271,7 @@ class App:
     def tool(self, name, a, who=""):
         text = lambda s, bad=False: {"content": [{"type": "text", "text": SU.nomoney(s)}], **({"isError": True} if bad else {})}
         try:
+            if who == "Lead": return text(self.lead.tool(name, a))             # the assistant of the whole app
             if who.startswith(("Flow ", "FlowSkill ")):                         # an agent of a skill of format 2 at work, or its chat beside the builder
                 s, more = self.flows.tool(name, a, who)
                 if isinstance(s, bytes): return {"content": [{"type": "image", "data": base64.b64encode(s).decode(), "mimeType": "image/jpeg"}, *([{"type": "text", "text": more}] if more else [])]}
@@ -477,6 +479,7 @@ class App:
         if what == "tool": return self.tool(a.get("name"), a.get("args") or {}, a.get("who") or "")
         if what.startswith("flow/"): return self.flows.post(what[5:], a)
         if what == "phone": return self.phone.hand(a)
+        if what == "lead": return self.lead.post(a)
         if what == "skill" or what.startswith("skill/"): return self.skill_post(what, a)
         if what == "crew" and a.get("do") == "stop": self.crew and self.crew.stop(a.get("job")); return {"ok": True}
         talk = self.panel_key and what in ("say", "attach", "stop", "fresh", "choose", "go_on", "shorten", "chat_back", "answer", "stop_helper", "drop", "usage")      # a skill's chat is in the panel
@@ -550,7 +553,7 @@ class App:
         else: return None
         return {"ok": True}
     def choices(self): return {**self.settings.d, "out": self.out(), "credits_per_dollar": credits.PER_DOLLAR, "voice_key": SU.key_state(), "phone_door": self.phone.view()}
-    def working(self): return bool((self.chat and (self.chat.at_work() or self.chat.waits_for_limit())) or any(c.at_work() for c in self.skill_chats.values()) or (self.crew and self.crew.running()) or self.flows.at_work() or (self.making and self.making["busy"]))
+    def working(self): return bool((self.chat and (self.chat.at_work() or self.chat.waits_for_limit())) or any(c.at_work() for c in self.skill_chats.values()) or (self.crew and self.crew.running()) or self.flows.at_work() or self.lead.at_work() or (self.making and self.making["busy"]))
     def cover(self):
         """a small picture of the open video for the start page, a while after it changed"""
         s = self.show
@@ -564,7 +567,7 @@ class App:
         on = self.settings.d["awake"] and self.working()
         if on != self.awake: self.awake = on; ctypes.windll.kernel32.SetThreadExecutionState(0x80000001 if on else 0x80000000)
     def end(self):
-        self.crew and self.crew.stop(); self.phone.close(); self.flows.end(); self.chat and self.chat.close()
+        self.crew and self.crew.stop(); self.phone.close(); self.lead.close(); self.flows.end(); self.chat and self.chat.close()
         for c in list(self.skill_chats.values()):
             try: c.close()
             except Exception as e: print("end:", repr(e), flush=True)
@@ -629,6 +632,7 @@ class Answer(BaseHTTPRequestHandler):
             elif part == ["recordings"]: self.give(a.recordings())
             elif part[0] == "flow" and len(part) > 1:
                 o = a.flows.get("/".join(part[1:]), {k: v[0] for k, v in q.items()}); self.give(o if o is not None else b"", code=200 if o is not None else 404)
+            elif part == ["lead"]: self.give(a.lead.page())
             elif part == ["skills"]: self.give(skills.listing())
             elif part == ["skill"]: self.give(a.skill_view(q.get("name", [""])[0], q.get("branch", [None])[0]))
             elif part == ["skill", "agent"]: x = skills.agent(skills.read(q.get("name", [""])[0]), q.get("branch", [None])[0] or skills.MAIN, q.get("agent", [""])[0]); self.give({k: x.get(k) for k in ("id", "title", "model", "effort", "skill", "tools")})

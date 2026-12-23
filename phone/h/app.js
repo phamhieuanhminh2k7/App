@@ -26,22 +26,26 @@
   var DEEP = { projects: 1, skill: 2, video: 3, watch: 4 };
   var calm = matchMedia("(prefers-reduced-motion:reduce)");
 
-  var S = null, base = "", param = "", over = "", drawn = {}, open = null, kept = {}, told = {}, sending = [], files = [], fresh = [], fileFor = "", seen = null, known = null, holdTill = 0, quietTill = 0, bannerTo = "", bannerT = 0, playT = 0, reach = "video", draft = "", making = false, all = false, tops = {}, from = null, pushed = false;
+  var S = null, base = "", param = "", over = "", drawn = {}, open = null, kept = {}, told = {}, sending = [], files = [], fresh = [], fileFor = "", seen = null, known = null, holdTill = 0, quietTill = 0, bannerTo = "", bannerT = 0, playT = 0, mine = [], off = "", asking = false, reach = "video", draft = "", making = false, all = false, tops = {}, from = null, pushed = false;
   var by = function (L, id) { return (L || []).filter(function (x) { return x.id === id; })[0]; };
   var video = function (id) { return by(S.videos, id); }, item = function (id) { return by(S.inbox, id); }, project = function (id) { return by(S.projects, id); };
   var agent = function (v, id) { return by((v || {}).agents, id) || {}; };
   var newest = function (a, b) { return a.at < b.at ? 1 : a.at > b.at ? -1 : 0; };
   var latest = function (L) { return L.slice().sort(function (a, b) { return a.updated < b.updated ? 1 : -1; }); };
   var put = function (el, html) { if (el && drawn[el.id] !== html) { drawn[el.id] = html; el.innerHTML = html; return true; } };
-  var go = function (h, instead) { pushed = !instead && location.hash !== "#" + h && /^(text|notyet|agent|new|fix|which|watching)\b/.test(h); if (instead || location.hash === "#" + h) history.replaceState(null, "", "#" + h); else history.pushState(null, "", "#" + h); draw(true); };
+  var go = function (h, instead) { pushed = !instead && location.hash !== "#" + h && /^(text|notyet|write|agent|new|fix|whose|which|watching)\b/.test(h); if (instead || location.hash === "#" + h) history.replaceState(null, "", "#" + h); else history.pushState(null, "", "#" + h); draw(true); };
   var here = function () { return base + (param ? "/" + param : ""); };
-  var kindOf = function (i) { return i.kind === "approve" ? "approve" : (i.choices || []).length ? "choose" : i.kind === "give" ? "give" : ""; };
-  var waits = function (i) { return i.open && !!kindOf(i) && !told[i.id]; };
+  var kindOf = function (i) { return i.kind === "approve" ? "approve" : i.kind === "give" ? "give" : (i.choices || []).length ? "choose" : ""; };
+  var can = function (i) { return i.open && !!kindOf(i) && !told[i.id]; };     // it can still be answered; "aside": he said "Not yet" and it stays there quietly
+  var waits = function (i) { return can(i) && !i.aside; };
+  var need = function (i) { return by((video(i.video) || {}).needs, i.needs) || {}; }, real = function () { return PhoneAPI.mode() === "live"; };
   var waiting = function (test) { return S.inbox.filter(function (i) { return waits(i) && (!test || test(i)); }).sort(newest); };
   var made = function (i) { return i.title.replace(/( v\d+)? waits for your approval$/, ""); };
   var low = function (s) { return s.charAt(0).toLowerCase() + s.slice(1); };
   var num = function (n) { return Number(n || 0).toLocaleString("en-US"); };
-  var words = function (i) { return SHORT[i.title] || [made(i) !== i.title ? "Approve " + low(made(i)) + "?" : i.title, i.cost || i.text || ""]; };
+  var more = function (i) { var t = String(i.text || "").trim(); return t.indexOf(i.title) === 0 ? t.slice(i.title.length).trim() : t; };
+  var words = function (i) { return !real() && SHORT[i.title] || [i.kind === "approve" && made(i) !== i.title ? "Approve " + low(made(i)).replace(/^the /, / v\d+ waits/.test(i.title) ? "the new " : "the ") + "?" : i.title, i.kind === "approve" ? i.cost || i.text || "" : more(i) || i.cost || ""]; };
+  var plain = function (t) { return String(t || "").split("\n").map(function (x) { return x.replace(/^\s*#+\s*/, "").trim(); }).filter(Boolean); };
   var ago = function (t) { var m = Math.max(0, Math.round((Date.now() - new Date(t)) / 60000)); return m < 1 ? "now" : m < 60 ? m + " min" : m < 1440 ? Math.floor(m / 60) + " h" : Math.floor(m / 1440) + " d"; };
   var share = function (v) { return v.state === "done" ? 1 : v.agents.length ? v.agents.reduce(function (n, a) { return n + (a.share || 0); }, 0) / v.agents.length : 0; };
   var clock = function (s) { return s ? Math.floor(s / 60) + ":" + ("0" + Math.round(s % 60)).slice(-2) : ""; };
@@ -51,10 +55,10 @@
   var doing = function (v) {                                                 // one line of what a video does now
     var a = busy(v), f = v.agents.filter(function (g) { return g.state === "failed" || g.state === "stopped"; })[0], left = v.agents.filter(function (g) { return g.state !== "done"; });
     if (v.state === "working") return a ? a.work || a.name : "";
-    if (v.state === "done") return clock(v.seconds) ? v.seconds + " seconds" : "";
-    if (v.state === "waiting") { var w = waiting(function (i) { return i.video === v.id; })[0]; return w ? agent(v, w.agent).name + " asks you" : ""; }
+    if (v.state === "done") return clock(v.seconds) ? Math.round(v.seconds) + " seconds" : "";
+    if (v.state === "waiting") { var w = waiting(function (i) { return i.video === v.id; })[0]; return w ? (agent(v, w.agent).name || "It") + " asks you" : S.inbox.some(function (i) { return i.video === v.id && i.aside && can(i); }) ? "You said not yet" : ""; }
     if (v.state === "new") return (v.needs || []).length ? v.needs[0].name + " is missing" : "Not started";
-    return f ? f.name + " " + f.state : left.length + " agents left";
+    return f ? f.name + " " + f.state : left.length ? many(left.length, "agent") + " left" : "";
   };
   var asks = function (v, g) { return waiting(function (i) { return i.video === v.id && i.agent === g.id && /^(approve|question|give)$/.test(i.kind); }).length > 0; };
   var stateOf = function (v, g) { return asks(v, g) ? "asked" : g.state === "asked" ? "working" : g.state; };
@@ -90,28 +94,29 @@
   function buttons(i) {
     var k = kindOf(i), g = i.guess, up = sending.filter(function (u) { return u.card === i.id; })[0], id = esc(i.id);
     if (k === "approve") return '<div class="pick two"><button class="b main" data-act="yes" data-id="' + id + '"><span>Approve</span></button><button class="b" data-go="notyet/' + id + '"><span>Not yet</span></button></div>';
-    if (k === "give") return up ? '<div class="upl"><span>' + esc(up.name) + "</span>" + bar(up.have) + "</div>" : '<div class="pick"><button class="b main mid" data-act="give" data-id="' + id + '"><span>Choose the file</span></button></div>';
+    if (k === "give") { var text = /^(text|list)$/.test(need(i).kind); return up ? '<div class="upl"><span>' + esc(up.name) + "</span>" + bar(up.have) + "</div>" : '<div class="pick">' + (text ? '<button class="b main mid" data-go="write/' + id + '"><span>Write it</span></button>' : "") + '<button class="b mid' + (text ? "" : " main") + '" data-act="give" data-id="' + id + '"><span>Choose the file</span></button>' + (i.choices || []).map(function (c, n) { return '<button class="b mid" data-act="choose" data-id="' + id + '" data-n="' + n + '"><span>' + esc(c) + "</span></button>"; }).join("") + "</div>"; }
     if (k !== "choose") return "";
     var two = i.choices.length === 2 && i.choices.join("").length < 26;
     return '<div class="pick' + (two ? " two" : "") + '">' + i.choices.map(function (c, n) { return '<button class="b' + (c === g || (!g && !n && i.kind === "permission") ? " main" : "") + '" data-act="choose" data-id="' + id + '" data-n="' + n + '"><span>' + esc(c) + "</span>" + (c === g && !two ? "<small>its guess</small>" : "") + "</button>"; }).join("") + "</div>";
   }
-  var said = function (i) { return told[i.id] ? "Not yet" : i.answer && i.answer !== "Seen" ? i.answer : ""; };
+  var said = function (i) { return told[i.id] || (i.aside && i.open) ? "Not yet" : i.answer && i.answer !== "Seen" ? i.answer : ""; };
   function inside(i, v) {
     var w = words(i), h = '<p class="p">' + esc(w[1]) + "</p>";
-    if (i.kind === "approve" && i.body) h = '<button class="quote" data-go="text/' + esc(i.id) + '"><span>' + esc(i.body.split("\n").slice(0, 2).join("\n")) + "</span><em>Read " + esc(low(made(i))) + I.next + "</em></button>" + h;
+    if (i.kind === "approve" && i.body) h = '<button class="quote" data-go="text/' + esc(i.id) + '"><span>' + esc(plain(i.body).slice(0, 2).join("\n")) + "</span><em>Read " + esc(low(made(i))) + I.next + "</em></button>" + h;
     if (i.kind === "credits" && v.ceiling) h += '<div class="spent">' + credits(v) + "<span>" + num(v.credits) + "</span><span>" + num(v.ceiling) + " ceiling</span></div>";
     return h + buttons(i);
   }
   function block(i) {                                                        // in Notifications: whose it is, what it asks, the answers
     var v = video(i.video) || { agents: [], id: i.video }, w = words(i), id = esc(i.id);
-    if (!waits(i)) return ["i" + i.id, "n quiet" + (kept[i.id] ? " fresh" : ""), '<button class="line" data-go="video/' + esc(v.id) + '">' + (said(i) ? I.ok : '<i class="dot ' + (v.state === "done" ? "done" : "stopped") + '"></i>') + '<span class="duo"><b>' + esc(w[0]) + "</b><small>" + esc(said(i) || v.title) + "</small></span><time>" + ago(i.at) + "</time></button>"];
-    return ["i" + i.id, "n", '<div class="h"><button class="tv" data-go="video/' + esc(v.id) + '" aria-label="' + esc(v.title) + '">' + thumb(v) + '</button><button class="tt" data-go="text/' + id + '"><span class="m"><span>' + esc(agent(v, i.agent).name) + "</span><time>" + ago(i.at) + '</time></span><span class="of">' + esc(v.title) + '</span></button></div><button class="t" data-go="text/' + id + '">' + esc(w[0]) + "</button>" + inside(i, v)];
+    if (!waits(i)) return ["i" + i.id, "n quiet" + (kept[i.id] ? " fresh" : ""), '<button class="line" data-go="' + (can(i) ? "text/" + id : "video/" + esc(v.id)) + '">' + (can(i) ? '<i class="dot stopped"></i>' : said(i) ? I.ok : '<i class="dot ' + (v.state === "done" ? "done" : "stopped") + '"></i>') + '<span class="duo"><b>' + esc(w[0]) + "</b><small>" + esc(i.aside && can(i) && !kept[i.id] ? v.title : said(i) || v.title) + "</small></span><time>" + ago(i.at) + "</time></button>"];
+    return ["i" + i.id, "n", '<div class="h"><button class="tv" data-go="video/' + esc(v.id) + '" aria-label="' + esc(v.title) + '">' + thumb(v) + '</button><button class="tt" data-go="text/' + id + '"><span class="m"><span>' + esc(agent(v, i.agent).name || "Video") + "</span><time>" + ago(i.at) + '</time></span><span class="of">' + esc(v.title) + '</span></button></div><button class="t" data-go="text/' + id + '">' + esc(w[0]) + "</button>" + inside(i, v)];
   }
   function own(i, one) {                                                     // on a video's page: closed to one line until it is touched
     var v = video(i.video), w = words(i), id = esc(i.id), is = waits(i) && (one || open === i.id);
+    if (can(i) && i.aside) return ["i" + i.id, "n quiet fresh", '<button class="line" data-go="text/' + id + '"><i class="dot stopped"></i><span class="duo"><b>' + esc(w[0]) + "</b><small>Not yet</small></span>" + I.next + "</button>"];
     if (!waits(i)) return ["i" + i.id, "n quiet fresh", '<div class="line">' + I.ok + '<span class="duo"><b>' + esc(w[0]) + "</b><small>" + esc(said(i)) + "</small></span></div>"];
-    if (!is) return ["i" + i.id, "n shut", '<button class="line" data-act="open" data-id="' + id + '"><i class="dot asked"></i><span class="duo"><b>' + esc(w[0]) + "</b><small>" + esc(agent(v, i.agent).name) + "</small></span>" + I.next + "</button>"];
-    return ["i" + i.id, "n", '<button class="tt solo" data-go="text/' + id + '"><span class="m"><i class="dot asked"></i><span>' + esc(agent(v, i.agent).name) + "</span><time>" + ago(i.at) + '</time></span></button><button class="t" data-go="text/' + id + '">' + esc(w[0]) + "</button>" + inside(i, v)];
+    if (!is) return ["i" + i.id, "n shut", '<button class="line" data-act="open" data-id="' + id + '"><i class="dot asked"></i><span class="duo"><b>' + esc(w[0]) + "</b><small>" + esc(agent(v, i.agent).name || "Video") + "</small></span>" + I.next + "</button>"];
+    return ["i" + i.id, "n", '<button class="tt solo" data-go="text/' + id + '"><span class="m"><i class="dot asked"></i><span>' + esc(agent(v, i.agent).name || "Video") + "</span><time>" + ago(i.at) + '</time></span></button><button class="t" data-go="text/' + id + '">' + esc(w[0]) + "</button>" + inside(i, v)];
   }
 
   // ---- the screens
@@ -124,35 +129,36 @@
       return '<div class="lock"><div class="day">' + d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) + '</div><div class="clock">' + d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2) + "</div>" + (i ? push(i, "notifications/" + esc(i.id)) : "") + (n ? push(n, "video/" + esc(n.video)) : "") + "</div>"; },
     profile: function () {
       var a = S.account, p = S.pc, L = p.limits || {}, day = a.renews && new Date(a.renews).toLocaleDateString("en-GB", { day: "numeric", month: "long" });
-      var lim = function (t, n) { return n == null ? "" : '<div class="lim"><span>' + t + "</span>" + bar(n / 100) + "<em>" + n + "%</em></div>"; };
-      return '<div class="head"><h1>' + esc(a.name || a.email) + '</h1></div><div class="scroll acc" id="scroll"><div class="card"><div class="big">' + (a.credits === "" || a.credits == null ? "–" : num(a.credits)) + '</div><p>credits left</p><div class="set"><span>Used this month</span><em>' + num(a.spent_month) + '</em></div><div class="set"><span>' + esc(a.plan) + " plan</span><em>" + (day ? "Renews " + day : "") + '</em></div></div><div class="card"><div class="pc"><i class="dot ' + (p.state === "on" ? "done" : "stopped") + '"></i><b>' + esc(p.name) + "</b><em>" + esc(p.state === "on" ? "On, " + p.working + " working" : p.state.charAt(0).toUpperCase() + p.state.slice(1) + ", seen " + ago(p.seen)) + "</em></div>" + lim("5 hours", L.five_hours) + lim("Week", L.week) + '<button class="set" data-act="unpair"><span>Pair another PC</span>' + I.next + '</button></div><button class="b mid out" data-act="signout">Sign out</button></div>'; },
+      var lim = function (t, n) { return n == null || n === "" ? "" : '<div class="lim"><span>' + t + "</span>" + bar(n / 100) + "<em>" + n + "%</em></div>"; };
+      var has = function (x) { return x !== "" && x != null; }, plan = a.plan ? '<div class="set"><span>' + esc(a.plan) + " plan</span><em>" + (day ? "Renews " + day : "") + "</em></div>" : "";
+      return '<div class="head"><h1>' + esc(a.name || a.email || "Profile") + '</h1></div><div class="scroll acc" id="scroll">' + (has(a.credits) ? '<div class="card"><div class="big">' + num(a.credits) + '</div><p>credits left</p>' + (has(a.spent_month) ? '<div class="set"><span>Used this month</span><em>' + num(a.spent_month) + "</em></div>" : "") + plan + "</div>" : a.plan ? '<div class="card one">' + plan + "</div>" : "") + '<div class="card"><div class="pc"><i class="dot ' + (p.state === "on" ? "done" : "stopped") + '"></i><b>' + esc(p.name) + "</b><em>" + esc(p.state === "on" ? "On, " + p.working + " working" : p.state.charAt(0).toUpperCase() + p.state.slice(1) + ", seen " + ago(p.seen)) + "</em></div>" + lim("5 hours", L.five_hours) + lim("Week", L.week) + '<button class="set" data-act="unpair"><span>Pair another PC</span>' + I.next + '</button></div><button class="b mid out" data-act="signout">Sign out</button></div>'; },
     assistant: function () { return '<div class="head talk"><h1>' + esc(S.lead.name) + '</h1><button id="now" data-go="watching"></button></div><div id="lines" aria-live="polite"></div><form id="form"><button type="button" class="ic" data-act="attach" aria-label="Send a file">' + I.plus + '</button><textarea id="say" rows="1" autocomplete="off" enterkeyhint="send" placeholder="Message ' + esc(S.lead.name) + '" aria-label="Message"></textarea><button class="ic send" aria-label="Send">' + I.send + "</button></form>"; },
     notifications: function () { return '<div class="head"><h1>Notifications</h1><div class="chips">' + [["", "Waiting"], ["1", "All"]].map(function (c) { return '<button data-act="filter" data-id="' + c[0] + '" class="' + (all === !!c[0] ? "on" : "") + '">' + c[1] + "</button>"; }).join("") + '</div></div><div class="scroll" id="scroll"><div id="notes"></div></div>'; },
     projects: function () {
-      return '<div class="head"><h1>Projects</h1></div><div class="scroll" id="scroll">' + S.projects.map(function (p) {
+      return '<div class="head"><h1>Projects</h1></div><div class="scroll" id="scroll">' + (S.projects.length ? "" : '<p class="empty">No projects on the PC yet</p>') + S.projects.map(function (p) {
         var V = latest(S.videos.filter(function (v) { return v.project === p.id; })), c = V.filter(function (v) { return v.state !== "new"; })[0] || V[0], w = waiting(function (i) { return V.some(function (v) { return v.id === i.video; }); }).length, on = V.filter(function (v) { return v.state === "working"; })[0];
-        return '<button class="skill' + (V.length > 1 ? " pile" : "") + '" data-go="skill/' + esc(p.id) + '"><span class="pic">' + (c ? pic(c) : scene({ id: p.id, project: p.id })) + (w ? '<em class="badge">' + w + (w === 1 ? " waits" : " wait") + "</em>" : "") + '</span><span class="cap"><span class="r"><b>' + esc(p.name) + "</b><i>" + many(V.length, "video") + '</i></span><span class="k">' + (on ? '<i class="dot working"></i><span>' + esc(doing(on)) + "</span>" : "<span>" + esc(p.kind) + "</span>") + "</span>" + (on ? strip(on) : "") + "</span></button>"; }).join("") + "</div>"; },
+        return '<button class="skill' + (V.length > 1 ? " pile" : "") + '" data-go="skill/' + esc(p.id) + '"><span class="pic">' + (p.cover ? '<img alt="" src="' + esc(p.cover) + '">' : c ? pic(c) : scene({ id: p.id, project: p.id })) + (w ? '<em class="badge">' + w + (w === 1 ? " waits" : " wait") + "</em>" : "") + '</span><span class="cap"><span class="r"><b>' + esc(p.name) + "</b><i>" + many(V.length, "video") + '</i></span><span class="k">' + (on ? '<i class="dot working"></i><span>' + esc(doing(on)) + "</span>" : "<span>" + esc(p.kind || many(p.agents, "agent")) + "</span>") + "</span>" + (on ? strip(on) : "") + "</span></button>"; }).join("") + "</div>"; },
     skill: function () {
       var p = project(param); if (!p) return SCREEN.projects(); var V = latest(S.videos.filter(function (v) { return v.project === p.id; }));
-      return '<div class="head"><button class="ic" data-go="projects" aria-label="Projects">' + I.back + "</button><h1>" + esc(p.name) + '</h1></div><div class="scroll" id="scroll"><p class="about">' + esc(p.kind) + "<br>" + many(p.agents, "agent") + (p.learnt ? ", " + many(p.learnt, "rule") + " learnt" : "") + '</p><div class="grid">' + V.map(function (v) {
+      return '<div class="head"><button class="ic" data-go="projects" aria-label="Projects">' + I.back + "</button><h1>" + esc(p.name) + '</h1></div><div class="scroll" id="scroll"><p class="about">' + (p.kind ? esc(p.kind) + "<br>" : "") + many(p.agents, "agent") + (p.learnt ? ", " + many(p.learnt, "rule") + " learnt" : "") + '</p>' + (V.length ? "" : '<p class="empty">No videos yet</p>') + '<div class="grid' + (V.length < 3 ? " g" + V.length : "") + '">' + V.map(function (v) {
         var n = waiting(function (i) { return i.video === v.id; }).length, on = v.state === "working";
         return '<button class="tile' + (v.state === "new" ? " dim" : "") + '" data-go="video/' + esc(v.id) + '"><span class="pic">' + pic(v) + (n ? '<em class="badge">' + n + (n === 1 ? " waits" : " wait") + "</em>" : "") + (v.preview ? '<span class="play">' + I.play + "</span><time>" + clock(v.preview.seconds || v.seconds) + "</time>" : "") + (on ? bar(share(v)) : "") + "</span><b>" + esc(v.title) + '</b><span class="s"><i class="dot ' + (v.state === "waiting" ? "asked" : v.state === "new" ? "idle" : esc(v.state)) + '"></i>' + esc(WORD[v.state] || v.state) + (on ? " " + Math.round(share(v) * 100) + "%" : "") + '</span><span class="s w1">' + esc(doing(v)) + "</span></button>"; }).join("") + '</div></div><div class="foot"><button class="b main mid" data-go="new/' + esc(p.id) + '">' + I.plus + "New video</button></div>"; },
     video: function () {
       var v = video(param); if (!v) return SCREEN.projects(); var p = project(v.project) || {};
       return '<div class="head vh"><button class="ic" data-go="skill/' + esc(v.project) + '" aria-label="' + esc(p.name) + '">' + I.back + '</button><div><small>' + esc(p.name) + "</small><h1>" + esc(v.title) + '</h1></div></div><div id="vstrip"></div><div class="scroll" id="scroll" data-v="' + esc(v.id) + '"><div class="first"><' + (v.preview ? 'button class="pic" aria-label="Play" data-go="watch/' + esc(v.id) + '"' : 'div class="pic none"') + ">" + pic(v) + (v.preview ? '<span class="play">' + I.play + "</span><time>" + clock(v.preview.seconds || v.seconds) + "</time>" : "<small>No preview yet</small>") + "</" + (v.preview ? "button" : "div") + '><div id="vnow"></div></div><div id="vwaits"></div><h2 class="sub"><span>Agents</span><span id="vdone"></span></h2><div class="card ags" id="vags"></div></div>'; },
     watch: function () {
-      var v = video(param); if (!v || !v.preview) return SCREEN.video(); var u = v.preview.url || PhoneAPI.preview(v.id), len = clock(v.preview.seconds || v.seconds);
-      return '<div class="head"><button class="ic" data-go="video/' + esc(v.id) + '" aria-label="Close">' + I.x + '</button><h1 class="small">' + esc(v.title) + '</h1></div><div class="large"><button class="pic" data-act="play" aria-label="Play">' + (u ? '<video playsinline preload="metadata" src="' + esc(u) + '"' + (v.preview.poster ? ' poster="' + esc(v.preview.poster) + '"' : "") + "></video>" : pic(v)) + '<span class="play">' + I.play + '</span></button><div class="time"><span id="at">0:00</span><div class="bar"><i id="played" style="width:0"></i></div><span>' + len + '</span></div></div><div class="foot"><button class="b mid" data-go="fix/' + esc(v.id) + '">Change something</button></div>'; }
+      var v = video(param); if (!v || !v.preview) return SCREEN.video(); var u = v.preview.url, len = clock(v.preview.seconds || v.seconds);
+      return '<div class="head"><button class="ic" data-go="video/' + esc(v.id) + '" aria-label="Close">' + I.x + '</button><h1 class="small">' + esc(v.title) + '</h1></div><div class="large"><button class="pic" data-act="play" aria-label="Play">' + (u ? '<video playsinline preload="metadata" src="' + esc(u) + '"' + (v.preview.poster ? ' poster="' + esc(v.preview.poster) + '"' : "") + "></video>" : pic(v)) + '<span class="play"' + (u || !real() ? "" : " hidden") + ">" + I.play + '</span></button><p class="making" id="making"></p><div class="time"><span id="at">0:00</span><div class="bar"><i id="played" style="width:0"></i></div><span>' + len + '</span></div></div><div class="foot"><button class="b mid" data-go="' + (real() ? "whose/" : "fix/") + esc(v.id) + '">Change something</button></div>'; }
   };
 
   function videoParts(firstTime) {
     var v = video(param); if (!v || !$("vnow")) return;
-    var L = S.inbox.filter(function (i) { return i.video === v.id && (waits(i) || kept[i.id]); }).sort(newest), W = L.filter(waits), on = v.state === "working", s = v.state === "waiting" ? "asked" : v.state === "new" ? "idle" : v.state;
+    var L = S.inbox.filter(function (i) { return i.video === v.id && (can(i) || kept[i.id]); }).sort(newest), W = L.filter(waits), on = v.state === "working", s = v.state === "waiting" ? "asked" : v.state === "new" ? "idle" : v.state;
     put($("vstrip"), strip(v));
-    put($("vnow"), '<p class="st"><i class="dot ' + esc(s) + '"></i>' + esc(WORD[v.state] || v.state) + '</p>' + (on ? v.agents.filter(function (g) { return g.work && /^(working|stopped)$/.test(g.state); }).sort(function (a, b) { return (b.state === "working") - (a.state === "working"); }).slice(0, 2).map(function (g) { return '<p class="do"><small>' + esc(g.name) + "</small>" + esc(g.state === "stopped" ? "Stopped at " + Math.round(g.share * 100) + "%" : g.work) + "</p>"; }).join("") : '<p class="do">' + esc(doing(v)) + "</p>") + '<p class="c"><b>' + num(v.credits) + "</b> of " + num(v.expected) + " credits</p>" + credits(v) + (v.ceiling ? '<p class="ce">Ceiling ' + num(v.ceiling) + "</p>" : "") +
-      (on ? '<button class="b mid low" data-act="stop" data-id="' + esc(v.id) + '">Stop</button>' : v.state === "done" ? '<button class="b mid low main" data-go="watch/' + esc(v.id) + '">Watch</button>' : /^(new|stopped)$/.test(v.state) && !W.some(function (i) { return i.kind === "permission"; }) && !(v.needs || []).length ? '<button class="b mid low main" data-act="run" data-id="' + esc(v.id) + '">' + (v.state === "new" ? "Start" : "Go on") + "</button>" : ""));
+    put($("vnow"), '<p class="st"><i class="dot ' + esc(s) + '"></i>' + esc(WORD[v.state] || v.state) + '</p>' + (on ? v.agents.filter(function (g) { return g.work && /^(working|stopped)$/.test(g.state); }).sort(function (a, b) { return (b.state === "working") - (a.state === "working"); }).slice(0, 2).map(function (g) { return '<p class="do"><small>' + esc(g.name) + "</small>" + esc(g.state === "stopped" ? "Stopped at " + Math.round(g.share * 100) + "%" : g.work) + "</p>"; }).join("") : '<p class="do">' + esc(doing(v)) + "</p>") + '<p class="c"><b>' + num(v.credits) + "</b>" + (v.expected ? " of " + num(v.expected) : "") + " credits</p>" + (v.expected || v.ceiling ? credits(v) : "") + (v.ceiling ? '<p class="ce">Ceiling ' + num(v.ceiling) + "</p>" : "") +
+      (on ? '<button class="b mid low" data-act="stop" data-id="' + esc(v.id) + '">Stop</button>' : v.state === "done" && v.preview ? '<button class="b mid low main" data-go="watch/' + esc(v.id) + '">Watch</button>' : /^(new|stopped)$/.test(v.state) && !W.some(function (i) { return i.kind === "permission"; }) && !(v.needs || []).length ? '<button class="b mid low main" data-act="run" data-id="' + esc(v.id) + '">' + (v.state === "new" ? "Start" : "Go on") + "</button>" : ""));
     sync($("vwaits"), L.map(function (i) { return own(i, W.length === 1); }), firstTime);
-    put($("vdone"), v.agents.filter(function (g) { return g.state === "done"; }).length + " of " + v.agents.length + " done");
+    put($("vdone"), !v.agents.length ? "" : v.agents.filter(function (g) { return g.state === "done"; }).length + " of " + v.agents.length + " done");
     sync($("vags"), v.agents.map(function (g) {
       var s = stateOf(v, g), half = s === "working" || (s === "stopped" && g.share < 1) || s === "failed", work = s === "asked" || s === "waiting" || s === "done" ? "" : g.work;
       return ["g" + g.id, "ag " + s, '<button data-go="agent/' + esc(v.id) + "/" + esc(g.id) + '"><i class="dot ' + (s === "waiting" ? "idle" : s) + '"></i><span class="r"><b>' + esc(g.name) + "</b><em>" + AWORD[s] + (half && g.share ? " " + Math.round(g.share * 100) + "%" : "") + '</em></span><span class="r k"><span>' + (g.kind === "crew" ? '<u>Crew</u>' : g.kind === "tool" ? "Tool" : esc(g.model)) + (work ? " · " + esc(work) : g.kind === "crew" ? " · " + esc(g.model) : "") + "</span>" + (g.credits ? "<i>" + num(g.credits) + " cr</i>" : "") + "</span>" + (half ? bar(g.share) : "") + "</button>"]; }), firstTime);
@@ -160,29 +166,31 @@
 
   // ---- notifications: what waits, then the rest; what was answered on this visit keeps its place
   function notes(firstTime) {
-    var up = S.inbox.filter(function (i) { return waits(i) || kept[i.id]; }).sort(newest), down = all ? S.inbox.filter(function (i) { return up.indexOf(i) < 0; }).sort(newest) : [];
-    sync($("notes"), up.map(block).concat(up.length ? [] : [["none", "empty", "Nothing waits"]], down.length ? [["part", "part", "Earlier"]] : [], down.map(block)), firstTime);
+    var up = S.inbox.filter(function (i) { return waits(i) || kept[i.id]; }).sort(newest), later = S.inbox.filter(function (i) { return i.aside && can(i) && !kept[i.id]; }).sort(newest), down = all ? S.inbox.filter(function (i) { return up.indexOf(i) < 0 && later.indexOf(i) < 0; }).sort(newest) : [];
+    sync($("notes"), up.map(block).concat(up.length ? [] : [["none", "empty" + (later.length || down.length ? " short" : ""), "Nothing waits"]], later.length ? [["later", "part", "Not yet"]] : [], later.map(block), down.length ? [["part", "part", "Earlier"]] : [], down.map(block)), firstTime);
   }
   function show(id) { var box = $("scroll"), c = [].filter.call(($("notes") || $("vwaits") || { children: [] }).children, function (x) { return x._k === "i" + id; })[0]; if (!c) return; var r = c.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.top < b.top || r.bottom > b.bottom - 8) box.scrollTo({ top: box.scrollTop + Math.min(r.top - b.top - 4, r.bottom - b.bottom + 14), behavior: calm.matches ? "auto" : "smooth" }); }
 
   // ---- the talk
   function line(l) {
     var i = l.card && item(l.card), v = l.video && video(l.video), h = "<div>" + esc(l.text) + "</div>";
+    if ((l.choices || []).length) return h + '<section class="pick">' + l.choices.map(function (c) { return '<button class="b" data-act="tell"><span>' + esc(c) + "</span></button>"; }).join("") + "</section>";      // its question: what he touches is sent as his message
     var row = function (to, v, a, b) { return h + '<button class="row" data-go="' + to + '">' + thumb(v) + '<span class="duo"><b>' + esc(a) + "</b><small>" + b + "</small></span>" + I.next + "</button>"; };
     if (l.who === "you") return esc(l.text || l.file);
-    if (i && video(i.video)) return row("notifications/" + esc(i.id), video(i.video), words(i)[0], waits(i) ? '<i class="dot asked"></i>Waits for you' : I.ok + esc(said(i) || "Seen"));
+    if (i && video(i.video)) return row("notifications/" + esc(i.id), video(i.video), words(i)[0], waits(i) ? '<i class="dot asked"></i>Waits for you' : can(i) ? '<i class="dot stopped"></i>Not yet' : I.ok + "<span>" + esc(said(i) || "Settled") + "</span>");
     if (v) return row("video/" + esc(v.id), v, v.title, '<i class="dot ' + (v.state === "waiting" ? "asked" : esc(v.state)) + '"></i>' + esc(WORD[v.state] || v.state) + (v.state === "working" ? " " + Math.round(share(v) * 100) + "%" : ""));
     return h;
   }
   var when = function (t) { var d = new Date(t), n = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / 864e5); return (n < 1 ? "Today" : n === 1 ? "Yesterday" : d.toLocaleDateString("en-GB", { day: "numeric", month: "long" })) + " " + d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2); };
   function lines(firstTime) {
-    var box = $("lines"), key = function (l) { return l.at + l.who + l.text; }, L = S.lead.lines, t = Date.now(), wait = false; if (!seen) { seen = {}; L.forEach(function (l) { seen[key(l)] = 1; }); }
+    var box = $("lines"), key = function (l) { return l.at + l.who + (l.card || l.text); }, L = mine.length ? S.lead.lines.concat(mine).sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; }) : S.lead.lines, t = Date.now(), wait = false; if (!seen) { seen = {}; L.forEach(function (l) { seen[key(l)] = 1; }); }
     var news = null, list = L.filter(function (l) { var k = key(l); if (seen[k]) return true; if (l.who !== "you" && t < holdTill) { wait = true; return false; } seen[k] = 1; if (l.who !== "you") news = l; return true; });
     if (wait) setTimeout(draw, holdTill - t + 20);
-    if (!box) { if (news && t > quietTill) banner(S.lead.name, news.text, "assistant"); return; }
+    if (!box) { if (news && t > quietTill && !real()) banner(S.lead.name, news.text, "assistant"); return; }
     var end = firstTime || box.scrollHeight - box.scrollTop - box.clientHeight < 80, up = sending.filter(function (u) { return u.talk; }), was = 0, rows = [];
     list.forEach(function (l) { if (new Date(l.at) - was > 36e5) rows.push(["t" + key(l), "when", when(l.at)]); was = +new Date(l.at); rows.push(["k" + key(l), "l " + (l.who === "you" ? "you" : "lead"), line(l)]); });
     up.forEach(function (u) { rows.push(["u" + u.id, "l you file", I.file + "<div><span>" + esc(u.name) + "</span>" + bar(u.have) + "</div>"]); });
+    if (!rows.length && !wait) rows.push(["none", "empty", "Nothing has happened yet"]);
     if (wait) rows.push(["wave", "l lead thinks", WORKS]);
     var grew = sync(box, rows, firstTime);
     if (firstTime || (grew && end) || up.length) box.scrollTop = box.scrollHeight;
@@ -190,7 +198,7 @@
   function banner(who, text, to) { bannerTo = to; $("banner").innerHTML = "<b>" + esc(who) + "</b><span>" + esc(text) + "</span>"; $("banner").classList.add("up"); clearTimeout(bannerT); bannerT = setTimeout(function () { $("banner").classList.remove("up"); }, 5000); }
   function arrived() {                                                       // a notification that was not there before
     var L = S.inbox.filter(function (i) { return known && !known[i.id]; }); known = known || {}; S.inbox.forEach(function (i) { known[i.id] = 1; });
-    var i = L.sort(newest)[0]; if (i && base !== "notifications" && base !== "lock") banner(agent(video(i.video), i.agent).name, words(i)[0], "notifications/" + i.id);
+    var i = L.sort(newest)[0]; if (i && !making && base !== "notifications" && base !== "lock" && !(base === "video" && param === i.video)) banner(agent(video(i.video), i.agent).name || (video(i.video) || {}).title, words(i)[0], "notifications/" + i.id);
   }
 
   // ---- the sheets: an agent, a text to read, "not yet", a new video, which video a file is for, what is being watched
@@ -211,19 +219,22 @@
     if (p[0] === "which") { el.innerHTML = pickVideo("Which video is it for?", S.videos.filter(function (x) { return x.state !== "done"; }).sort(function (a, b) { return (b.needs || []).length - (a.needs || []).length || (a.updated < b.updated ? 1 : -1); }).slice(0, 5), 'data-act="for" data-id="'); return; }
     if (p[0] === "watching") { el.innerHTML = pickVideo(live().length ? "Working now" : "Nothing is working", latest(live()), 'data-go="video/'); return; }
     if (p[0] === "new") { fresh = []; drawn.flist = null; el.innerHTML = GRAB + '<h2>New video</h2><form id="make"><input class="field" id="title" autocomplete="off" enterkeyhint="done" placeholder="Name" aria-label="Name"><div id="flist"></div><button type="button" class="b add" data-act="addfile">' + I.plus + '<span>Add files</span></button><p class="err" role="alert"></p><button class="b main mid" id="create" disabled>Create</button></form>'; return; }
+    if (p[0] === "whose") { v = video(p[1]); el.innerHTML = GRAB + "<h2>Which agent should change it?</h2><div class=\"rows\">" + v.agents.map(function (g) { return '<button class="row slim" data-go="agent/' + esc(v.id) + "/" + esc(g.id) + '"><span class="duo"><b>' + esc(g.name) + "</b></span>" + I.next + "</button>"; }).join("") + "</div>"; return; }
     if (p[0] === "fix") { v = video(p[1]); ask("fix", "What should change?", "Message " + S.lead.name); return; }
     i = item(p[1]); if (!i) return; v = video(i.video);
-    if (p[0] === "notyet") { ask("change", "What should change?", "Write to " + agent(v, i.agent).name); return; }
-    var paint = function (h) { if (over === key) el.innerHTML = GRAB + '<h2>' + esc(i.kind === "approve" ? made(i) : i.title) + '</h2><p class="w"><span>' + esc(agent(v, i.agent).name) + "</span><span>" + esc(v.title) + '</span></p><div class="read">' + h + "</div>" + (waits(i) ? '<div class="end">' + buttons(i) + "</div>" : ""); }, q = '<p class="q">' + esc(i.text) + "</p>" + (i.cost ? '<p class="q">' + esc(i.cost) + "</p>" : "");
+    if (p[0] === "notyet") { ask("change", "What should change?", "Write to " + agent(v, i.agent).name); el.querySelector("form").lastChild.insertAdjacentHTML("beforebegin", '<button type="button" class="b mid gap" data-act="aside" data-id="' + esc(i.id) + '">Leave it for later</button>'); return; }
+    if (p[0] === "write") { ask("write", made(i).replace(/ is (missing|needed)$/, ""), "Write it here"); return; }
+    var paint = function (h) { if (over === key) el.innerHTML = GRAB + '<h2>' + esc(i.kind === "approve" ? made(i) : i.title) + '</h2><p class="w"><span>' + esc(agent(v, i.agent).name) + "</span><span>" + esc(v.title) + '</span></p><div class="read">' + h + "</div>" + (can(i) ? '<div class="end">' + buttons(i) + "</div>" : ""); }, q = '<p class="q">' + esc(i.text) + "</p>" + (i.cost ? '<p class="q">' + esc(i.cost) + "</p>" : "");
     if (i.kind !== "approve") return paint(q);
-    PhoneAPI.resource(i.video, i.resource).then(function (r) { paint(String(r.text).split("\n").map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + '<p class="q">' + esc(i.cost) + "</p>"); }, function (e) { paint('<p class="q">' + esc(e.message) + "</p>"); });
+    PhoneAPI.resource(i.video, i.resource).then(function (r) { paint(String(r.text).split("\n").map(function (t) { var m = /^\s*#+\s*(.*)/.exec(t); return m ? "<h3>" + esc(m[1]) + "</h3>" : t.trim() || !real() ? "<p>" + esc(t) + "</p>" : ""; }).join("") + '<p class="q">' + esc(i.cost) + "</p>"); }, function (e) { paint('<p class="q">' + esc(e.message) + "</p>"); });
   }
 
   // ---- drawing it all
   function draw(turn) {
-    if (!S) return;
+    $("off").textContent = off; app.classList.toggle("off", !!off); if (!S) return;
     var h = location.hash.slice(1).split("/").map(decodeURIComponent), was = base, wasAt = here(), b = h[0], p = h[1] || "", o = "", stay = base === "video" || base === "notifications";
-    if (b === "text" || b === "notyet") { o = b + "/" + p; b = stay ? base : "notifications"; p = base === "video" ? param : ""; } else if (b === "agent") { o = h.slice(0, 3).join("/"); b = "video"; } else if (b === "new") { o = "new/" + p; b = "skill"; } else if (b === "fix") { o = "fix/" + p; b = "watch"; } else if (b === "which") { o = files.length ? "which" : ""; b = "assistant"; p = ""; } else if (b === "watching") { o = b; b = "assistant"; }
+    if (b === "text" || b === "notyet" || b === "write") { if (!item(p)) b = "video"; }
+    if (b === "text" || b === "notyet" || b === "write") { o = b + "/" + p; b = stay ? base : "notifications"; p = base === "video" ? param : ""; } else if (b === "agent") { o = h.slice(0, 3).join("/"); b = "video"; } else if (b === "new") { o = "new/" + p; b = "skill"; } else if (b === "fix" || b === "whose") { o = b + "/" + p; b = "watch"; } else if (b === "which") { o = files.length ? "which" : ""; b = "assistant"; p = ""; } else if (b === "watching") { o = b; b = "assistant"; }
     if (b === "video" && !video(p) || b === "skill" && !project(p)) { b = "projects"; p = o = ""; }
     if (b === "watch" && !(video(p) || {}).preview) { b = video(p) ? "video" : "projects"; o = ""; }
     if (!SCREEN[b]) { b = waiting()[0] ? "notifications" : "assistant"; p = ""; }
@@ -232,7 +243,7 @@
     if ($("scroll")) tops[wasAt] = $("scroll").scrollTop;
     base = b; param = p; over = o;
     var changed = wasAt !== here(), keys = app.classList.contains("keys"), box;
-    app.className = (TAB[b] ? "tabbed " : "") + (b === "watch" ? "black " : "") + (o ? "over " : "") + (keys ? "keys" : "");
+    app.className = (TAB[b] ? "tabbed " : "") + (b === "watch" ? "black " : "") + (o ? "over " : "") + (off ? "off " : "") + (keys ? "keys" : "");
     if (changed) { clearInterval(playT); kept = {}; open = null; if (was !== "video") all = b === "notifications" ? all : false; }
     if (changed || !/^(signin|pair|watch)$/.test(b)) {
       var html = SCREEN[b](), top = $("scroll") && $("scroll").scrollTop;
@@ -252,14 +263,19 @@
     }
     document.title = S.lead.name;
     if (b === "notifications") { notes(newBox); if (want) { history.replaceState(null, "", "#notifications"); if (!waits(item(want) || {}) && !all) { all = true; draw(); } setTimeout(function () { show(want); }, 30); } }
-    if (b === "video") videoParts(newBox);
+    if (b === "video") videoParts(newBox); if (b === "watch" && newBox) watching();
     if (newBox && $("scroll")) $("scroll").scrollTop = $("scroll")._top || 0;
     if (b === "assistant") put($("now"), (S.lead.state === "working" && now() ? WORKS : "") + "<span>" + esc(now()) + "</span>");
     if (TAB[b]) lines(newBox);
     if (o) sheet(); else $("over")._for = "";
   }
-  var load = function (turn) { return PhoneAPI.state().then(function (s) { S = s; draw(turn === true); arrived(); }, function () { if (S && S.pc.state === "on") { S.pc.state = "off"; draw(); } }); };
-  var act = function (what, body) { return PhoneAPI.do(what, body).then(function (r) { return load().then(function () { return r; }); }, function (e) { banner(S.pc.name, e.message, ""); throw e; }); };
+  var EMPTY = function () { return { v: 0, signed: true, paired: false, account: {}, pc: { name: "PC", state: "off", limits: {} }, projects: [], videos: [], inbox: [], chats: {}, uploads: [], lead: { name: "Lead", state: "", now: "", lines: [] } }; };
+  var turns = 0, load = function (turn) {
+    var n = ++turns; asking = true;
+    return PhoneAPI.state().then(function (s) { if (n !== turns) return; asking = false; off = ""; S = s; draw(turn === true); arrived(); },
+      function (e) { if (n !== turns) return; asking = false; if (e.code === 401) { off = ""; S = S || EMPTY(); S.paired = false; } else { off = e.message + " Trying again."; if (S) S.pc.state = "off"; } draw(); });      // what was seen last stays on the page
+  };
+  var act = function (what, body) { return PhoneAPI.do(what, body).then(function (r) { return load().then(function () { return r; }); }, function (e) { banner(S.pc.name || "PC", e.message, ""); if (e.code !== 0) load(); throw e; }); };
   var close = function () { if (over === "which") files = []; if (document.activeElement) document.activeElement.blur(); if (pushed) { pushed = false; history.back(); } else go(here(), true); };
 
   function answered(btn, what, body) {                                       // the chosen button stays, the others fade, then the block settles into one quiet line where it is
@@ -269,18 +285,32 @@
   function settle(id) { kept[id] = 1; quietTill = Date.now() + 1500; if (base === "video") open = (waiting(function (i) { return i.video === param && i.id !== id; })[0] || {}).id; }
   function say(text, about) {
     holdTill = Date.now() + 1300; draft = ""; if ($("say")) { $("say").value = ""; size(); }
+    if (real()) return PhoneAPI.do("say", { text: text, video: about || "" }).then(function () { return load(); }, function (e) {      // what the PC refuses stands in the talk, on this phone only
+      if (!e.code) { banner(S.pc.name || "PC", e.message, ""); draft = text; if ($("say")) { $("say").value = text; size(); } return; }
+      var t = Date.now(), a = { who: "you", text: text, at: new Date(t).toISOString() }, b = { who: "lead", text: e.message, at: new Date(t + 1).toISOString() }; holdTill = 0; mine.push(a, b); mine = mine.slice(-20); draw(); });
     return act("say", { text: text, video: about || "" }).catch(function () { draft = text; if ($("say")) { $("say").value = text; size(); } });
   }
   function sendTo(id, L, card, talk, heard) {                                // files go one after the other; a missing material is filled by the first that fits
     return L.reduce(function (before, f) { return before.then(function () {
       var v = video(id), n = ((v && v.needs) || []).filter(function (x) { return card || !x.kind || (f.type || "").indexOf(x.kind === "sound" ? "audio" : x.kind) === 0; })[0], u = { id: Date.now() + f.name, name: f.name, have: 0, card: card, talk: talk }; sending.push(u); draw();
-      return PhoneAPI.upload(id, f, n ? n.id : "", function (x) { u.have = x.size ? x.have / x.size : 1; if (heard) heard(f, u.have); draw(); }).then(function () { sending.splice(sending.indexOf(u), 1); if (talk) return say("Sent " + f.name + " for \"" + v.title + "\""); return load(); }, function (e) { sending.splice(sending.indexOf(u), 1); banner(S.pc.name, e.message, ""); draw(); });
+      return PhoneAPI.upload(id, f, n ? n.id : "", function (x) { u.have = x.size ? x.have / x.size : 1; if (heard) heard(f, u.have); draw(); }).then(function () { sending.splice(sending.indexOf(u), 1); if (talk && !real()) return say("Sent " + f.name + " for \"" + v.title + "\""); return load(); }, function (e) { sending.splice(sending.indexOf(u), 1); banner(S.pc.name || "PC", e.message, ""); draw(); });
     }); }, Promise.resolve());
   }
   function flist() { put($("flist"), fresh.map(function (f, n) { return '<div class="f">' + I.file + "<div><span>" + esc(f.name) + "</span>" + (making ? '<div class="bar"><i id="f' + n + '" style="width:0"></i></div>' : "") + "</div></div>"; }).join("")); }
+  function watching(old) {                                                    // the PC makes the small copy when it is first wanted; an address that got too old is asked for again
+    var id = param, box = view.querySelector(".large .pic"), f = box && box.querySelector("video"); if (base !== "watch" || !real() || (f && !old)) return;
+    PhoneAPI.watch(id).then(function (r) {
+      if (base !== "watch" || param !== id || !$("making")) return; $("making").textContent = r.url ? "" : r.say;
+      if (!r.url) { setTimeout(function () { watching(old); }, 2000); return; }
+      var at = f ? f.currentTime : 0; if (f) f.remove(); else { var g = box.querySelector("img,svg.sc"); if (g) g.remove(); }
+      f = document.createElement("video"); f.playsInline = true; f.preload = "metadata"; f.src = r.url; if (at) f.currentTime = at; box.insertBefore(f, box.firstChild); box.querySelector(".play").hidden = false; box.classList.remove("playing");
+    }, function (e) { if ($("making")) $("making").textContent = e.message; setTimeout(function () { watching(old); }, 3000); });
+  }
+  document.addEventListener("error", function (e) { var t = e.target; if (t.tagName === "VIDEO") { if (t._again) return; t._again = 1; watching(true); } else if (t.tagName === "IMG") t.style.visibility = "hidden"; }, true);
   function play() {
     var hold = view.querySelector(".large .pic"), f = hold.querySelector("video"), v = video(param), len, t0, i = $("played"), on = !hold.classList.contains("playing"), at = function (s) { $("at").textContent = clock(Math.floor(s)) || "0:00"; }; hold.classList.toggle("playing", on); clearInterval(playT);
-    if (f) { if (on) f.play(); else f.pause(); if (on) playT = setInterval(function () { i.style.width = 100 * f.currentTime / (f.duration || 1) + "%"; at(f.currentTime); if (f.ended) { clearInterval(playT); hold.classList.remove("playing"); } }, 200); return; }
+    if (!f && real()) { hold.classList.remove("playing"); return; }
+    if (f) { if (on) f.play().catch(function () { hold.classList.remove("playing"); }); else f.pause(); if (on) playT = setInterval(function () { i.style.width = 100 * f.currentTime / (f.duration || 1) + "%"; at(f.currentTime); if (f.ended) { clearInterval(playT); hold.classList.remove("playing"); } }, 200); return; }
     len = (v.preview.seconds || 1) * 1000; t0 = Date.now() - (parseFloat(i.style.width) || 0) / 100 * len; if (!on) return;
     playT = setInterval(function () { var p = Math.min(1, (Date.now() - t0) / len); i.style.width = p * 100 + "%"; at(p * len / 1000); if (p === 1) { clearInterval(playT); hold.classList.remove("playing"); i.style.width = 0; at(0); } }, 200);
   }
@@ -298,7 +328,9 @@
     else if (a === "filter") { all = !!i; [].forEach.call(b.parentNode.children, function (c) { c.className = c === b ? "on" : ""; }); drawn.view = SCREEN.notifications(); kept = {}; $("scroll").scrollTop = 0; notes(); }
     else if (a === "yes") answered(b, "approve", { id: i });
     else if (a === "choose") answered(b, "answer", { id: i, choice: item(i).choices[+b.dataset.n] });
+    else if (a === "aside") { quietTill = Date.now() + 1500; close(); settle(i); item(i).aside = true; draw(); act("not_yet", { id: i }).catch(function () { delete kept[i]; draw(); }); }
     else if (a === "give") choose("give/" + i);
+    else if (a === "tell") say(b.textContent);
     else if (a === "attach") choose("talk");
     else if (a === "addfile") choose("new");
     else if (a === "for") { var L = files; files = []; go("assistant", true); sendTo(i, L, "", true); }
@@ -307,7 +339,7 @@
     else if (a === "play") play();
     else if (a === "banner") { $("banner").classList.remove("up"); if (bannerTo) go(bannerTo); }
     else if (a === "unpair") act("unpair").catch(function () { });
-    else if (a === "signout") PhoneAPI.do("signout").then(function () { told = {}; seen = null; go("signin", true); return load(); });
+    else if (a === "signout") PhoneAPI.do("signout").then(function () { told = {}; mine = []; seen = null; known = null; go("signin", true); return load(); });
   });
   document.addEventListener("submit", function (e) {
     e.preventDefault(); var f = e.target, t, p = over.split("/"), bad = function (x) { var q = f.querySelector(".err"); if (q) q.textContent = x.message; };
@@ -315,6 +347,7 @@
     if (f.id === "signin") PhoneAPI.do("signin", { email: $("email").value }).then(function () { return load(true); }).catch(bad);
     if (f.id === "teach" && (t = $("words").value.trim())) { var why = reach === "video" ? "" : $("why").value.trim(); quietTill = Date.now() + 1500; $("words").value = $("why").value = ""; f.lastChild.disabled = true; act("note", { video: p[1], agent: p[2], text: t, reach: reach, reason: why }).catch(function () { $("words").value = t; $("why").value = why; f.lastChild.disabled = false; }); }
     if (f.id === "change" && (t = $("words").value.trim())) { var i = item(p[1]); told[i.id] = 1; close(); settle(i.id); draw(); act("note", { video: i.video, agent: i.agent, text: t, reach: "video", reason: "" }).catch(function () { delete told[i.id]; delete kept[i.id]; draw(); }); }
+    if (f.id === "write" && (t = $("words").value.trim())) { var w = item(p[1]); close(); settle(w.id); act("answer", { id: w.id, text: t }).catch(function () { delete kept[w.id]; draw(); }); }
     if (f.id === "fix" && (t = $("words").value.trim())) { go("assistant", true); say(t, p[1]); }
     if (f.id === "make" && !making && (t = $("title").value.trim())) {
       making = true; $("create").disabled = true; var at = over, L = fresh.slice(); flist();
@@ -351,5 +384,5 @@
   // ?demo=signed starts signed in and paired; &news=1 shows a notification arriving
   var start = Promise.resolve();
   if (Q.get("demo") === "signed" && PhoneAPI.mode() === "demo") start = PhoneAPI.do("signin", { email: "mika@example.com" }).then(function () { return PhoneAPI.do("pair", { code: "123456" }); });
-  start.then(function () { return load(); }).then(function () { if (Q.get("news")) setTimeout(function () { var i = item("i2"); banner(agent(video(i.video), i.agent).name, words(i)[0], "notifications/i2"); }, 400); setInterval(load, 2000); });
+  start.then(function () { return load(); }).then(function () { if (Q.get("news")) setTimeout(function () { var i = item("i2"); banner(agent(video(i.video), i.agent).name, words(i)[0], "notifications/i2"); }, 400); setInterval(function () { if (!asking) load(); }, 2000); });
 })();

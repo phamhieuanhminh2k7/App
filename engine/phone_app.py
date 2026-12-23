@@ -10,7 +10,7 @@ from urllib.parse import urlparse, parse_qs, unquote
 from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE); PAGES = os.path.join(APP, "phone")
 import check, diary, library, safe, flow, flow_skill as FS, flow_tools, skills_ui as SU
-CODE_FOR, TRIES, KEEP = 600, 5, 7 * 86400                                     # a code's life in seconds; wrong tries before another code; how long an unfinished upload is kept
+CODE_FOR, TRIES, KEEP, TICKET = 600, 5, 7 * 86400, 600                                     # a code's life in seconds; wrong tries before another code; how long an unfinished upload is kept
 MODELS = {"opus": "Opus 5.6", "sonnet": "Sonnet 5.6"}; STATES = {"waits": "waiting", "finished": "done", "failed": "stopped", "parked": "stopped"}
 FILES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json", ".woff2": "font/woff2"}
 Refused = check.Refused; NO = (Refused, ValueError)                             # what is refused in plain words, by the app or by the engine
@@ -52,8 +52,9 @@ def phone_name(agent):
 class Phone:
     def __init__(self, app, home):
         self.app, self.file, self.home = app, os.path.join(home, "phone.json"), os.path.join(home, "phone"); self.guard, self.pairing = threading.RLock(), threading.Lock(); self.server = None; self.port = 0; self.problem = ""; self.code = None; self.wrong = 0
-        d = safe.read_json(self.file, {}); d = d if isinstance(d, dict) else {}; self.d = {"on": bool(d.get("on")), "page": d.get("page") or "a", "phones": d.get("phones") or [], "since": d.get("since") or 0}
-        self.log = safe.read_json(os.path.join(self.home, "answers.json"), {}) or {}; self.ups = {}; self.copies = Copies(self); self.sizes = {}; self.states = {}
+        d = safe.read_json(self.file, {}); d = d if isinstance(d, dict) else {}; self.d = {"on": bool(d.get("on")), "page": d.get("page") or "h", "lead": d.get("lead") or "Lead", "phones": d.get("phones") or [], "since": d.get("since") or 0}
+        self.log = safe.read_json(os.path.join(self.home, "answers.json"), {}) or {}; self.ups = {}; self.copies = Copies(self); self.posters = Posters(self); self.sizes = {}; self.states = {}; self.tickets = {}; self.first = {}
+        self.aside = safe.read_json(os.path.join(self.home, "aside.json"), {}) or {}      # what he answered with "Not yet": {the id: when}
         for f in glob.glob(os.path.join(glob.escape(self.home), "uploads", "*.json")):
             u = safe.read_json(f)
             if isinstance(u, dict) and u.get("id"): self.ups[u["id"]] = Upload(self, u)
@@ -75,7 +76,7 @@ class Phone:
             s.phone, self.server, self.port, self.local = self, s, p, to == "127.0.0.1"; threading.Thread(target=s.serve_forever, daemon=True).start(); threading.Thread(target=self.watch, args=(s,), daemon=True).start(); diary.note("phone door", event="open", port=p)
     def close(self):
         with self.guard: s, self.server, self.code = self.server, None, None
-        self.copies.stop()
+        self.copies.stop(); self.tickets.clear()
         if s: s.shutdown(); s.server_close(); diary.note("phone door", event="closed")
     def address(self): return f"http://{'127.0.0.1' if self.local else here()}:{self.port}" if self.server else ""
     def pages(self): return [x for x in "abcdefgh" if os.path.isfile(os.path.join(PAGES, x, "index.html"))]
@@ -83,7 +84,7 @@ class Phone:
         """for the settings page of the PC"""
         with self.guard:
             c = self.code if self.code and self.code["until"] > time.time() else None
-            return {"on": bool(self.server), "address": self.address(), "code": c["code"] if c else "", "until": c["until"] if c else 0, "page": self.d["page"], "pages": self.pages(), "problem": self.problem, "phones": [{"id": p["id"], "name": p["name"], "at": p["at"], "seen": p.get("seen") or p["at"]} for p in self.d["phones"]]}
+            return {"on": bool(self.server), "address": self.address(), "code": c["code"] if c else "", "until": c["until"] if c else 0, "page": self.d["page"], "pages": self.pages(), "lead": self.d["lead"], "problem": self.problem, "phones": [{"id": p["id"], "name": p["name"], "at": p["at"], "seen": p.get("seen") or p["at"]} for p in self.d["phones"]]}
     def new_code(self, until=None): self.code = {"code": f"{secrets.randbelow(10 ** 6):06d}", "until": until or time.time() + CODE_FOR}; self.wrong = 0
     def hand(self, a):
         """POST /phone on the app's own server: the owner's hand on the settings page"""
@@ -102,10 +103,12 @@ class Phone:
         elif do == "page":
             if a.get("page") not in self.pages(): raise Refused("There is no such page.")
             with self.guard: self.d["page"] = a["page"]; self.save()
-        else: raise Refused("do is on, off, code, remove or page")
+        elif do == "lead":                                                    # the name the assistant has on the phone
+            with self.guard: self.d["lead"] = " ".join(str(a.get("name") or "").split())[:24] or "Lead"; self.save()
+        else: raise Refused("do is on, off, code, remove, page or lead")
         self.told(); return {"ok": True, "phone": self.view()}
     def forget(self, i):
-        with self.guard: self.d["phones"] = [p for p in self.d["phones"] if p["id"] != i]; self.save()
+        with self.guard: self.d["phones"] = [p for p in self.d["phones"] if p["id"] != i]; self.save(); self.tickets = {k: t for k, t in self.tickets.items() if t["phone"] != i}
         diary.note("phone door", event="phone removed")
     def watch(self, mine):
         """while the door is open: a code that ran out goes from the settings page, a video that has just been finished gets its small copy, old pieces are thrown away"""
@@ -139,6 +142,22 @@ class Phone:
         if time.time() - (p.get("seen") or 0) > 60:
             with self.guard: p["seen"] = time.time(); self.save()
         return p
+    def ticket(self, a, me):
+        """tickets for pictures and previews, because a <video> and an <img> can send no header: each opens the poster and the preview of ONE video, for ten
+        minutes, and nothing else. want: he wants to watch it now, so its small copy is made when there is none"""
+        L = a.get("videos"); out, now = {}, time.time()
+        if not isinstance(L, list) or len(L) > 500: raise Refused("Which videos?")
+        with self.guard: self.tickets = {k: t for k, t in self.tickets.items() if t["until"] > now}
+        for i in dict.fromkeys(map(str, L)):
+            try: r = self.run(i)
+            except NO: continue                                                # it is gone since the phone last looked
+            t = secrets.token_urlsafe(24); say = self.copies.want(r) if a.get("want") else ""
+            with self.guard: self.tickets[sha(t)] = {"video": i, "phone": me["id"], "until": now + TICKET}
+            out[i] = {"ticket": t, "seconds": TICKET, "ready": bool(self.copies.ready(r)), "say": say}
+        return {"ok": True, "tickets": out}
+    def may_see(self, ticket, video):
+        t = self.tickets.get(sha(ticket)) if ticket else None
+        if not t or t["until"] <= time.time() or t["video"] != str(video or ""): raise Wrong(401, "This address is too old. Open the video again.")
     # ---------- the picture of everything ----------
     def run(self, video):
         if not re.fullmatch(r"[\w\- .()]+", str(video or "")): raise Refused("There is no such video.")
@@ -156,12 +175,13 @@ class Phone:
                 one, items, talk = self.bare(i, v), [], {}
             V.append(one); inbox += items; chats.update(talk)
         V.sort(key=lambda x: x["updated"], reverse=True); info = self.app.info; info.past(); L = {x["kind"]: x["percent"] for x in info.d.get("limits") or []}
-        [x.pop("_do", None) for x in inbox]; now = time.time()
+        [x.pop("_do", None) for x in inbox]; now = time.time(); P = self.projects()
+        for p in P: p["cover"] = next((v["preview"]["poster"] for v in V if v["project"] == p["id"] and v["preview"] and v["preview"]["poster"]), "")
         o = {"v": int(now * 1000), "signed": True, "paired": True,
              "account": {"name": "", "email": "", "plan": f"Claude {info.d['plan']}" if info.d.get("plan") else "", "credits": "", "per_dollar": 1000, "renews": "", "spent_month": "", "bills": []},      # no accounts yet: only the plan the PC works with is known
              "pc": {"name": socket.gethostname(), "state": "on", "seen": iso(now), "working": sum(any(a["state"] == "working" for a in v["agents"]) for v in V), "version": datetime.fromtimestamp(self.app.version / 1e9).strftime("%Y.%m.%d"), "limits": {"five_hours": L.get("session", ""), "week": L.get("weekly_all", "")}, "disk_free_gb": round((safe.free_bytes(APP) or 0) / 1e9)},
-             "projects": self.projects(), "videos": V, "inbox": self.sorted(inbox), "chats": chats, "uploads": [u.view() for u in list(self.ups.values()) if not u.d.get("done")],
-             "lead": {"name": "Lead", "state": "", "now": "", "lines": []}}    # the one agent he would talk with on the phone: the engine has none yet
+             "projects": P, "videos": V, "inbox": self.sorted(inbox), "chats": chats, "uploads": [u.view() for u in list(self.ups.values()) if not u.d.get("done")],
+             "lead": self.app.lead.state()}
         return SU.nomoney_deep(o)
     def sorted(self, L): L.sort(key=lambda x: x["at"], reverse=True); return [x for x in L if x["open"]] + [x for x in L if not x["open"]][:60]
     def projects(self):
@@ -182,7 +202,7 @@ class Phone:
         except OSError: at = os.path.getmtime(os.path.join(r.folder, "project.json"))
         st = (v or {}).get("state") if old else r.status(); src = self.copies.source(r); long = self.seconds(r, src); ready = self.copies.ready(r)
         one = {"id": i, "project": FS.slug(r.d["skill"]), "title": flow_tools.title_of(r), "state": STATES.get(st, st), "credits": w["credits"], "expected": round(w["expected"]["credits"] or 0), "ceiling": round(top), "seconds": long, "updated": iso(at),
-               "preview": {"url": f"/phone/preview?video={i}" if ready else "", "poster": "", "seconds": long} if src else None, "agents": agents, "materials": mats, "needs": needs}
+               "preview": {"url": f"/phone/preview?video={i}" if ready else "", "poster": self.posters.of(r, src, i, long), "seconds": long} if src else None, "agents": agents, "materials": mats, "needs": needs}
         return one, inbox, self.talks(r, i, says, notes)
     def bare(self, i, v):
         """a video whose workflow cannot be read any more (its skill is gone): what its own files still say"""
@@ -191,7 +211,7 @@ class Phone:
         except ValueError: at = 0
         try: r = self.app.flows.run(f"projects/{i}"); src = self.copies.source(r); ready = self.copies.ready(r); long = self.seconds(r, src)
         except Exception: src = ready = None; long = 0
-        return {"id": i, "project": FS.slug(v["skill"]), "title": v["title"], "state": STATES.get(v["state"], v["state"]), "credits": round(sum(x.get("credits") or 0 for x in S.values())), "expected": 0, "ceiling": 0, "seconds": long, "updated": iso(at), "preview": {"url": f"/phone/preview?video={i}" if ready else "", "poster": "", "seconds": long} if src else None, "agents": [], "materials": [], "needs": []}
+        return {"id": i, "project": FS.slug(v["skill"]), "title": v["title"], "state": STATES.get(v["state"], v["state"]), "credits": round(sum(x.get("credits") or 0 for x in S.values())), "expected": 0, "ceiling": 0, "seconds": long, "updated": iso(at), "preview": {"url": f"/phone/preview?video={i}" if ready else "", "poster": self.posters.of(r, src, i, long), "seconds": long} if src else None, "agents": [], "materials": [], "needs": []}
     def seconds(self, r, src):
         if not src: return 0
         c = self.copies.ready(r)
@@ -250,7 +270,7 @@ class Phone:
     # ---------- the inbox ----------
     def inbox(self, r, w, i, says):
         """everything that asks or tells. Each item is one thing of the engine; its hidden _do says what an answer to it does"""
-        out, since = [], self.d["since"]; one = lambda *key, **x: {"id": ident(i, *key), "video": i, **x}; E = {k: s["expected"]["credits"] for k, s in w["steps"].items() if s.get("expected")}; about = lambda n: f"{round(n):,} credits"
+        out, since = [], self.d["since"]; one = lambda *key, **x: {"id": ident(i, *key), "video": i, **x}; since_ = lambda s, k=None: iso(s["at"] if s else self.first.setdefault(i, time.time())); E = {k: s["expected"]["credits"] for k, s in w["steps"].items() if s.get("expected")}; about = lambda n: f"{round(n):,} credits"
         first = lambda rid: next((r.split(k)[0]["id"] for k in r.order() if rid in r.needs(k)), ""); open_ = lambda kind, what=None: next((x for x in reversed(says) if x["ask"] and not x["done"] and x["ask"]["kind"] == kind and (what is None or what in (x["ask"].get("resource"), x["ask"].get("agent"), x["ask"].get("question")))), None)
         def after(rid):
             """what a yes sets going: known from the drawing, and its credits from the videos before"""
@@ -262,7 +282,7 @@ class Phone:
         for g, x in r.R.items():
             if x["state"] != "approval": continue
             s = open_("approve", g); a = r.maker_of[g][0] if g in r.maker_of else ""; st = r.S.get("{}.{}".format(*r.maker_of[g]), {}) if a else {}; c = r.load_content(g, x["v"]); name = r.Q[g]["name"] + (f" v{x['v']}" if x["v"] > 1 else "")
-            out.append(one("approve", s["id"] if s else f"{g} {x['v']}", agent=a, kind="approve", resource=g, title=f"{name} waits for your approval", text=st.get("said") or (s["text"] if s else ""), body=flow_tools.view(r, g, c)[:20000] if c else "", cost=after(g), at=iso(s["at"] if s else time.time()), open=True, _do=("approve", g)))
+            out.append(one("approve", s["id"] if s else f"{g} {x['v']}", agent=a, kind="approve", resource=g, title=f"{name} waits for your approval", text=st.get("said") or (s["text"] if s else ""), body=flow_tools.view(r, g, c)[:20000] if c else "", cost=after(g), at=since_(s), open=True, _do=("approve", g)))
         # what he has to give
         R = {q["id"]: q for q in w["requests"]}
         for g in self.missing(r):
@@ -278,9 +298,9 @@ class Phone:
         # what stopped, and the ceiling
         for a in r.skill["agents"]:
             k = next((k for k in r.S if k.rsplit(".", 1)[0] == a["id"] and r.S[k]["state"] == "failed"), None)
-            if k: s = open_("go_on", a["id"]); out.append(one("go_on", s["id"] if s else k, agent=a["id"], kind="permission", title=f"{a['name']} stopped", text=r.S[k]["error"], choices=["Go on", "Not now"], cost=f"This step usually takes about {about(E[k])}." if E.get(k) else "", at=iso(s["at"] if s else time.time()), open=True, _do=("go_on", a["id"])))
+            if k: s = open_("go_on", a["id"]); out.append(one("go_on", s["id"] if s else k, agent=a["id"], kind="permission", title=f"{a['name']} stopped", text=r.S[k]["error"], choices=["Go on", "Not now"], cost=f"This step usually takes about {about(E[k])}." if E.get(k) else "", at=since_(s), open=True, _do=("go_on", a["id"])))
         h = w["hold"]
-        if h: s = open_("ceiling"); out.append(one("ceiling", s["id"] if s else h["limit"], agent=r.split(h["step"])[0]["id"] if h["step"] in r.S else "", kind="credits", title=f"The ceiling is reached: {about(h['limit'])}", text=s["text"] if s else "", choices=["Go on", "Leave the rest"], cost=f"Not done yet: {names(h['missing'], 6)}." if h["missing"] else "", at=iso(s["at"] if s else time.time()), open=True, _do=("ceiling",)))
+        if h: s = open_("ceiling"); out.append(one("ceiling", s["id"] if s else h["limit"], agent=r.split(h["step"])[0]["id"] if h["step"] in r.S else "", kind="credits", title=f"The ceiling is reached: {about(h['limit'])}", text=s["text"] if s else "", choices=["Go on", "Leave the rest"], cost=f"Not done yet: {names(h['missing'], 6)}." if h["missing"] else "", at=since_(s), open=True, _do=("ceiling",)))
         # plain news, and what was asked and answered before
         N = {}
         for a in r.skill["agents"]: N.setdefault(a["name"], a["id"])
@@ -299,12 +319,25 @@ class Phone:
         for x in out:
             y = mine.pop(x["id"], None)
             if y and not (x["open"] and x.get("_do", [""])[0] in ("approve", "give", "question", "ceiling", "go_on") and not (y["answer"] == "Not now" and w["state"] == "parked")): x.update(open=False, answer=y["answer"])
+        for x in out:
+            if x["open"] and x["id"] in self.aside: x["aside"] = True
         return out + [{**y["item"], "open": False, "answer": y["answer"]} for y in mine.values()]
     def keep(self, item, answer):
         with self.guard:
             self.log[item["id"]] = {"answer": str(answer)[:500], "at": time.time(), "item": {k: (v[:4000] if isinstance(v, str) else v) for k, v in item.items() if k != "_do"}}
             for k in sorted(self.log, key=lambda k: self.log[k]["at"])[:-300]: del self.log[k]
             safe.write_json(os.path.join(self.home, "answers.json"), self.log)
+    def put_aside(self, r, x, go):
+        """\"Not yet\". The engine's own \"not now\" (park) lets the WHOLE video rest, so it is used only where the video stands still anyway: an agent that broke.
+        For an approval or a question it would stop the agents that work on beside it. There the gate simply stays shut, as it does without an answer; the door
+        only remembers that he has seen it and does not want to be asked now. He may still approve or answer; a new version of the text asks again."""
+        if x["_do"][0] == "go_on": return self.answer(r, x, "Not now", "", go)
+        if x["_do"][0] not in ("approve", "question", "give", "ceiling"): raise Refused("This asks for nothing.")
+        with self.guard:
+            self.aside[x["id"]] = time.time()
+            for k in sorted(self.aside, key=self.aside.get)[:-300]: del self.aside[k]
+            safe.write_json(os.path.join(self.home, "aside.json"), self.aside)
+        diary.note("flow", video=r.name, do="not yet", on=x["_do"][1] if len(x["_do"]) > 1 else x["_do"][0]); return {"ok": True}
     def item(self, i):
         for v in self.app.flows.videos():
             n = os.path.basename(v["name"])
@@ -327,11 +360,13 @@ class Phone:
             if x["_do"][0] != "approve": raise Refused("This does not wait for your approval.")
             go("approve", r, resource=x["_do"][1]); self.keep(x, "Approved"); return {"ok": True}
         if what == "answer": return self.answer(*self.item(str(a.get("id") or "")), a.get("choice"), text, go)
+        if what == "not_yet": return self.put_aside(*self.item(str(a.get("id") or "")), go)
+        if what == "tickets": return self.ticket(a, me)
         if what == "new_video":
             n = next((n for n in FS.names() if FS.slug(n) == a.get("project")), None)
             if not n: raise Refused("There is no such project.")
             return {"ok": True, "video": os.path.basename(fl.new_video({"skill": n, "title": a.get("title")}, show=False)["video"])}
-        if what == "say": raise Refused("The PC has no lead agent yet. Write to the agent whose work it is.")
+        if what == "say": self.app.lead.say(text, a.get("file"), a.get("video")); return {"ok": True}      # the assistant of the app (engine/lead.py)
         if what not in ("note", "run", "stop"): raise Wrong(404, f"The PC does not know: {what[:40]}")
         r = self.run(a.get("video"))
         if what == "stop": go("stop", r); return {"ok": True}
@@ -500,7 +535,7 @@ class Copies:
             with safe.heavy("a small copy for the phone"):
                 if s[0] == "file": raw = os.path.join(tmp, "video." + s[2].rsplit(".", 1)[-1]); shutil.copyfile(s[2], raw)
                 else:
-                    self.proc = p = subprocess.Popen([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(HERE, "render.py"), s[2], "--out", raw], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)); last = ""
+                    self.proc = p = subprocess.Popen([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(HERE, "render.py"), s[2], "--out", raw], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)); last = ""
                     for l in p.stdout:
                         last = l.strip() or last; g = re.match(r"picture (\d+) of (\d+)", l)
                         if g: self.now["at"] = f"{round(100 * int(g[1]) / int(g[2]))}%"
@@ -512,6 +547,46 @@ class Copies:
                     try: os.remove(f)                                         # a phone may be playing it at this moment: then the next time
                     except OSError: pass
         finally: self.proc = None; shutil.rmtree(tmp, ignore_errors=True)
+
+class Posters:
+    """one small picture of each video as it is now, made in the background one after another, kept beside its small copy. While a newer one is made the last one stays"""
+    def __init__(self, phone): self.phone, self.guard, self.line, self.busy, self.tried, self.have = phone, threading.Lock(), [], False, {}, {}
+    def kept(self, r):
+        d = self.phone.copies.folder(r)
+        if d not in self.have:
+            x = safe.read_json(os.path.join(d, "poster.json")) if os.path.isdir(d) else None; self.have[d] = x if isinstance(x, dict) and os.path.isfile(os.path.join(d, str(x.get("file")))) else None
+        return self.have[d]
+    def file(self, r): x = self.kept(r); f = os.path.join(self.phone.copies.folder(r), x["file"]) if x else ""; return f if f and os.path.isfile(f) else ""
+    def of(self, r, src, i, long):
+        """-> its address, "" while there is none. Asked with every state, so a change is seen here"""
+        x = self.kept(r)
+        if src and (not x or x["stamp"] != src[1]):
+            k = (r.folder, src[1]); now = time.time(); at = self.tried.get(k, 0)
+            if now - at > 120 and now - os.path.getmtime(src[2]) > 3:          # not in the middle of an agent's changes, and a picture that failed waits before the next try
+                with self.guard:
+                    self.tried[k] = now; self.line = [y for y in self.line if y[0] is not r] + [(r, src, long)]
+                    if not self.busy: self.busy = True; threading.Thread(target=self.work, daemon=True).start()
+        return f"/phone/poster?video={i}&v={x['stamp'][-12:]}" if x else ""
+    def work(self):
+        while True:
+            with self.guard:
+                if not self.line or not self.phone.server: self.line.clear(); self.busy = False; return
+                r, src, long = self.line.pop(0)
+            try: self.make(r, src, long)
+            except Exception as e: print("phone: poster", ascii(" ".join(str(e).split())[-300:]), flush=True)
+    def make(self, r, src, long):
+        d = self.phone.copies.folder(r); os.makedirs(d, exist_ok=True); c = self.phone.copies.ready(r); film = src[2] if src[0] == "file" else c["path"] if c and c["stamp"] == src[1] else ""; name = f"poster_{src[1]}.jpg"; tmp = os.path.join(d, "poster_making.jpg"); quiet = {"stdin": subprocess.DEVNULL, "capture_output": True, "timeout": 300, "creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0)}
+        at = (self.phone.copies.length(film) if film else long or 0) * 0.3
+        if not film:                                                           # the project has no small copy of this moment: the app's own drawing of ONE picture, not the whole video
+            film = os.path.join(d, "poster_making.png"); p = subprocess.run([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(HERE, "phone_picture.py"), src[2], str(at), film], **quiet); at = 0
+            if p.returncode: raise RuntimeError(p.stderr.decode("utf-8", "replace")[-300:])
+        p = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", *(["-ss", f"{at:.2f}"] if at else []), "-i", film, "-frames:v", "1", "-vf", "scale='if(gt(iw,ih),-2,480)':'if(gt(iw,ih),480,-2)'", "-q:v", "4", tmp], **quiet)
+        if p.returncode or not os.path.isfile(tmp): raise RuntimeError(p.stderr.decode("utf-8", "replace")[-300:] or "no picture came")
+        os.replace(tmp, os.path.join(d, name)); x = {"file": name, "stamp": src[1], "at": time.time()}; safe.write_json(os.path.join(d, "poster.json"), x); self.have[d] = x
+        for f in glob.glob(os.path.join(glob.escape(d), "poster_*")):
+            if os.path.basename(f) != name:
+                try: os.remove(f)
+                except OSError: pass
 
 class Door(ThreadingHTTPServer):
     daemon_threads = True; allow_reuse_address = False; phone = None
@@ -544,11 +619,13 @@ class Answer(BaseHTTPRequestHandler):
         ph = self.server.phone; u = urlparse(self.path); part = unquote(u.path).strip("/").split("/"); q = {k: v[0] for k, v in parse_qs(u.query).items()}
         if how != "GET": self.close_connection = how == "PUT"                 # after a refusal the rest of a piece is not read
         try:
-            if ph.server is not self.server: raise Wrong(503, "The phone door is closed.")
+            if ph.server is not self.server: self.close_connection = True; raise Wrong(503, "The phone door is closed.")      # this line belongs to a door that is gone: the phone has to come in anew
             if part[0] != "phone": return self.page(part) if how == "GET" else self.give(b"", "text/plain", 404)
             what = "/".join(part[1:])
             if how == "POST" and what == "do/pair": return self.give(ph.pair(self.body().get("code"), self.headers.get("User-Agent")))
-            try: me = ph.who(self.headers.get("X-Phone") or (q.get("t") if what == "preview" else None))
+            try:
+                if how == "GET" and what in ("preview", "poster") and not self.headers.get("X-Phone"): ph.may_see(q.get("ticket"), q.get("video")); me = None
+                else: me = ph.who(self.headers.get("X-Phone"))
             except Wrong: self.close_connection = True; raise
             if how == "PUT" and len(part) == 3 and part[1] == "upload":
                 try: at, n = int(q.get("at")), int(self.headers.get("Content-Length"))
@@ -560,6 +637,10 @@ class Answer(BaseHTTPRequestHandler):
             if how == "GET" and what == "state": return self.give(ph.state())
             if how == "GET" and what == "resource": return self.give(ph.resource(q.get("video"), q.get("id", "")))
             if how == "GET" and what == "preview": return self.film(ph.run(q.get("video")))
+            if how == "GET" and what == "poster":
+                f = ph.posters.file(ph.run(q.get("video")))
+                if not f: raise Wrong(404, "There is no picture of this video yet.")
+                with open(f, "rb") as h: return self.give(h.read(), "image/jpeg")
             if how == "GET" and len(part) == 3 and part[1] == "upload": x = ph.upload(part[2], me); x.whole(); return self.give({"have": x.have})
             raise Wrong(404, "The PC does not know this.")
         except Wrong as e: self.sorry(e.code, e.what)
@@ -573,7 +654,7 @@ class Answer(BaseHTTPRequestHandler):
         """the phone page that is chosen in the settings, and the shared api.js"""
         if part == ["boot.js"]: return self.give(BOOT.encode(), FILES[".js"])
         root = os.path.join(PAGES, self.server.phone.d["page"]); f = os.path.join(PAGES, "api.js") if part == ["api.js"] else os.path.join(root, *(part if part != [""] else ["index.html"])); kind = FILES.get(os.path.splitext(f)[1].lower())
-        if not kind or part[0] == "shots" or not os.path.isfile(f) or part != ["api.js"] and not safe.inside(f, root): return self.give("There is no such page.".encode(), "text/plain; charset=utf-8", 404)
+        if not kind or part[0].startswith("shots") or not os.path.isfile(f) or part != ["api.js"] and not safe.inside(f, root): return self.give("There is no such page.".encode(), "text/plain; charset=utf-8", 404)
         with open(f, "rb") as h: b = h.read()
         if f.endswith("index.html"):
             t = b.decode("utf-8"); boot = '<script src="/boot.js"></script>'; t, n = re.subn(r"(<script[^>]*\bsrc=[\"']?(?:\.\./)?api\.js[\"']?[^>]*>\s*</script>)", lambda m: m[1] + boot, t, count=1); b = t.encode()

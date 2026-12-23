@@ -30,7 +30,7 @@ function pickOne(k: string, L: [number, string][]) { const s = make("div", "leve
 function toggle(k: string, label: string, about: string) {
   const b = make("button", "switch"); b.setAttribute("role", "switch"); b.setAttribute("aria-checked", String(!!S[k])); b.setAttribute("aria-label", label); b.onclick = () => void change(k, !S[k]); return row(label, about, b);
 }
-type Door = { on: boolean; address: string; code: string; until: number; page: string; pages: string[]; problem: string; phones: { id: string; name: string; at: number; seen: number }[] };
+type Door = { on: boolean; address: string; code: string; until: number; page: string; pages: string[]; lead: string; problem: string; phones: { id: string; name: string; at: number; seen: number }[] };
 /** the phone: its door on this PC (engine/phone_app.py), the pairing code, the paired phones */
 function phone(s: HTMLElement) {
   const d = (S.phone_door ?? {}) as Partial<Door>, go = async (body: object) => { const a = await post("phone", body); if (a?.phone) settings({ phone_door: a.phone }); }, when = (t: number) => new Date(t * 1000).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -68,7 +68,9 @@ export function draw() {
   const mo = sec("Voice"), key = (S.voice_key ?? {}) as { path?: string; there?: boolean; default?: boolean }, kp = make("div", "where"), kc = make("code", "", key.path || "None"), kb = make("button", "", "Choose..."), kd = make("button", "quiet", "Usual place") as HTMLButtonElement;
   kc.title = key.path || ""; kb.onclick = async () => { const a = await post("skill", { do: "voice_key" }); if (a?.key) settings({ voice_key: a.key }); }; kd.onclick = async () => { const a = await post("skill", { do: "voice_key_default" }); if (a?.key) settings({ voice_key: a.key }); }; kd.hidden = !!key.default; kp.append(kc, kb, kd);
   mo.append(row("Voice key", "", kp));
-  phone(sec("Phone"));
+  const as = sec("Assistant"), nm = make("input") as HTMLInputElement, was = String(S.phone_door?.lead ?? "Lead"); nm.value = was; nm.maxLength = 24; nm.id = "leadset"; nm.setAttribute("aria-label", "Name of the assistant"); nm.onkeydown = e => { if (e.key === "Enter") nm.blur(); };
+  nm.onchange = async () => { const a = await post("phone", { do: "lead", name: nm.value.trim() }); if (a?.phone) settings({ phone_door: a.phone }); else nm.value = was; }; const md = make("div", "levels"); for (const [k, t] of [["sonnet", "Sonnet 5.6"], ["opus", "Opus 5.6"]]) { const b = make("button", (S.lead_model || "sonnet") === k ? "on" : "", t); b.setAttribute("aria-pressed", String((S.lead_model || "sonnet") === k)); b.onclick = () => void change("lead_model", k); md.append(b); }
+  as.append(row("Name", "", nm), row("Model", "", md)); phone(sec("Phone"));
   const hist = sec("History"), open = make("button", "", "Show"), logs = make("button", "", "Logs"), hw = make("div", "where"); open.onclick = () => { location.hash = "history"; }; logs.onclick = () => void post("logs", {}); hw.append(open, logs);
   hist.append(row("History", "", hw));
   const had = (document.activeElement as HTMLElement | null)?.getAttribute("aria-label") ?? (document.activeElement as HTMLElement | null)?.textContent;

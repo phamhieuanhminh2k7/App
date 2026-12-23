@@ -1,7 +1,7 @@
 # The video app (`D:\Claude\App`)
 
 Read this instead of reading the app. Keep it current: when you change something it describes, change the line here in the
-same piece of work, and move the date. Last brought up to date: 2026-12-22.
+same piece of work, and move the date. Last brought up to date: 2026-12-23.
 
 The owner is not a programmer: plain words, short, results as pictures. He designs the app; discuss before big building.
 **If you are Claude talking with the owner, read `USER.md` beside this file before you answer him or design anything**:
@@ -116,6 +116,18 @@ The owner's app for making videos with agents, on this PC (a Python server and p
   what broke, how to go on: `research\minecraft film\app run\real run.md`. The owner has not judged it.
 - Still missing: the test video "Minecraft Recipes Are Broken" as an mp4 in the app's folder (the owner brings it).
 
+## The assistant (2026-12-23)
+- ONE agent of the whole app, "Lead" until the owner names it (Settings, Assistant; also its model: Sonnet 5.6 or Opus 5.6). `engine\lead.py`:
+  its instructions, its nine tools, its lines. A chat like the others (`chat.py`); its tools are in `tools.py`, only for `EDITOR_WHO=Lead`.
+- On the PC a panel beside the projects (`preview\lead.ts`), on the phone the second button: one talk, kept in `cache\lead\chat.json`.
+- Lines about what happened (started, waits, asks, stopped, ready) are read from the runs, no model. A note leaves "Told the ...: his words".
+- **What it may not do stands in the code, not only in its instructions:** a yes needs his latest message, a word of yes in it and the name of
+  the thing; a note goes on word for word and reaches this video unless his own words say more; nothing starts without his words.
+- Other code calls `app.lead.state()` and `app.lead.say(text, file, video)`; the phone door does. Routes: `GET /lead`, `POST /lead`, event `lead`.
+- Checks: `python tools\test_lead.py` (66, free). One real talk of 13 messages: 77 credits (`research\phone\the assistant, first real talk.md`).
+  The owner has not judged it. The checks that make videos (`test_lead`, `test_phone`, `test_phone_page`, `--count`) must not run side by side:
+  some delete each other's videos in `projects\`.
+
 ## Where things are
 | Place | What |
 |---|---|
@@ -125,7 +137,7 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 | `engine\flow_work.py` | what an agent is told and how its answer is read; one model, a crew; the free stand-ins |
 | `engine\flow_tools.py`, `voice.py`, `voice_pace.py` | the code tools: the analysis, the voice maker (character line, pace step), the cut, captions, music, the fit check |
 | `engine\flow_app.py`, `app.py` | the server: the routes `/flow/...`, the events, the chats |
-| `engine\phone_app.py` | the phone door: a second server, off until Settings turns it on; serves the chosen page of `phone\` and the routes `/phone/...` (`phone\BACKEND.md`) |
+| `engine\phone_app.py` | the phone door: a second server, off until Settings turns it on; serves the chosen page of `phone\` (design H by default, `phone\h`, joined to the real runs; its assistant only tells what happened, no agent answers there yet) and the routes `/phone/...` (`phone\BACKEND.md`). After a change of the page: `python tools\phone_single.py` |
 | `engine\crew.py`, `crew_slots.py`, `workflow.py`, `skills.py` | the older engine, still used by the tools above; the old skill file `.skill` |
 | `preview\` | the pages (TypeScript, compiled by the server): `app.ts` the frame, `skill.ts`, `video.ts`, `graph.ts` the drawing, `list.ts`, `settings.ts`; the player, the timeline strip and the chat are `player.ts`, `strip.ts`, `chat.ts` |
 | `skills\among us short (first draft)\` | the agents' texts the skill is built from (`python tools\flow_build.py`) |
@@ -137,7 +149,7 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 ## The free checks (no model, nothing paid)
 `python tools\test_flow.py` (the engine) Â· `node tools\test_flowpages.mjs` (the pages on a stand-in) Â·
 `node tools\test_flowpages.mjs 8798 --engine` (the pages on the real engine with stand-in agents) Â·
-`python tools\test_phone.py` (the phone door, 72 checks) Â·
+`python tools\test_phone.py` (the phone door, 90 checks), `node tools\test_phone_page.mjs` (the phone page H on real data in a headless Chrome, 51 checks, three minutes, pictures in `phone\h\shots-live`) Â·
 `python tools\crew_check.py` Â· `python tools\test_skills.py` Â·
 `node tools\test_flowpages.mjs 8799 --count` (build 2's pages on the REAL engine with stand-in agents, its own project
 "Count shorts", no voice needed: 100 checks; the engine runs two whole videos first, so what the project learnt is its own)

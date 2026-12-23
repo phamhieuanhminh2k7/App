@@ -12,9 +12,9 @@
       bills: [{ at: "2026-12-14", text: "Creator plan, 60,000 credits", amount: "$60.00" }, { at: "2026-11-14", text: "Creator plan, 60,000 credits", amount: "$60.00" }] },
     pc: { name: "Studio PC", state: "on", seen: min(0), working: 2, version: "2.0", limits: { five_hours: 56, week: 66 }, disk_free_gb: 212 },
     projects: [
-      { id: "among", name: "Among Us Short", kind: "Gameplay short with a narrator", agents: 9, branch: "main", learnt: 3 },
-      { id: "mc", name: "Minecraft Short", kind: "Animated explainer filmed in Minecraft", agents: 7, branch: "main", learnt: 0 },
-      { id: "talk", name: "Talk Cut", kind: "Short cut from a long conversation", agents: 5, branch: "tighter-hooks", learnt: 1 }],
+      { id: "among", name: "Among Us Short", kind: "Gameplay short with a narrator", agents: 9, branch: "main", learnt: 3, cover: "" },
+      { id: "mc", name: "Minecraft Short", kind: "Animated explainer filmed in Minecraft", agents: 7, branch: "main", learnt: 0, cover: "" },
+      { id: "talk", name: "Talk Cut", kind: "Short cut from a long conversation", agents: 5, branch: "tighter-hooks", learnt: 1, cover: "" }],
     videos: [
       { id: "v1", project: "among", title: "I Guarded a Dead Button", state: "waiting", credits: 4413, expected: 7800, ceiling: 10000, seconds: 0, updated: min(4), preview: null,
         agents: [A("a1", "Reads the recording", "tool", "", "done", 1, 0, ""), A("a2", "Script writer", "model", "Opus 5.6", "waiting", 1, 1240, "The script waits for your approval"),
@@ -70,17 +70,30 @@
     pair: function (a) { if (!/^\d{6}$/.test(String(a.code || ""))) throw new Error("That code is not six digits."); demo.paired = true; }, unpair: function () { demo.paired = false; },
     approve: function (a) { var i = find(demo.inbox, a.id), v = find(demo.videos, i.video); i.open = false; demo.lead.lines.push({ who: "lead", text: "Approved. The next agents have started.", at: min(0) }); i.answer = "Approved"; v.state = "working"; find(v.agents, i.agent).state = "done"; var n = v.agents[v.agents.indexOf(find(v.agents, i.agent)) + 1]; if (n) { n.state = "working"; n.work = "Started after your yes"; } },
     answer: function (a) { var i = find(demo.inbox, a.id); i.open = false; demo.lead.lines.push({ who: "lead", text: "Done: " + (a.choice || a.text || "seen") + ".", at: min(0) }); i.answer = a.choice || a.text || "Seen"; var v = find(demo.videos, i.video), g = find(v.agents, i.agent); if (g && g.state === "asked") { g.state = "working"; g.work = "Going on with your answer"; } if (i.kind === "permission" && a.choice === "Go on") { v.state = "working"; g.state = "working"; } if (a.choice === "Stop this video") v.state = "stopped"; },
+    not_yet: function (a) { var i = find(demo.inbox, a.id); if (!i || !i.open) throw new Error("This is not asked any more."); i.aside = true; },      // it stays open: it can still be approved or answered
     note: function (a) { var k = a.video + "/" + a.agent, v = find(demo.videos, a.video), g = find(v.agents, a.agent); (demo.chats[k] = demo.chats[k] || []).push({ who: "you", text: a.text, at: min(0), reach: a.reach || "video", reason: a.reason || "" }); demo.chats[k].push({ who: g.name, text: a.reach && a.reach !== "video" ? "Kept as a rule (" + a.reach + ")" + (a.reason ? ", with your reason" : "") + ". I change only what it touches." : "Got it. I keep my work and change only what your note touches.", at: min(0) }); },
     say: function (a) { var L = demo.lead.lines, t = String(a.text || ""); L.push({ who: "you", text: t, file: a.file || "", video: a.video || "", at: min(0) }); L.push({ who: "lead", text: a.file ? "Got " + a.file + ". Which video is it for?" : /stop/i.test(t) ? "Which video should stop?" : "On it. I will come back when there is something to decide.", at: min(0) }); },
     run: function (a) { var v = find(demo.videos, a.video); v.state = "working"; var g = v.agents.filter(function (x) { return x.state !== "done"; })[0]; if (g) { g.state = "working"; g.work = "Started"; } }, stop: function (a) { find(demo.videos, a.video).state = "stopped"; },
     new_video: function (a) { var p = find(demo.projects, a.project), old = demo.videos.filter(function (v) { return v.project === a.project; })[0], id = "v" + (demo.videos.length + 1); demo.videos.unshift({ id: id, project: a.project, title: a.title || "New video", state: "new", credits: 0, expected: old ? old.expected : 0, ceiling: old ? old.ceiling : 0, seconds: 0, updated: min(0), preview: null, agents: (old ? old.agents : []).map(function (g) { return A(g.id, g.name, g.kind, g.model, "waiting", 0, 0, ""); }), materials: [] }); return { video: id }; }
   };
-  var live = function (path, o) { o = o || {}; o.headers = Object.assign({ "X-Phone": link.token || "" }, o.headers || {}); return fetch(link.base + "/phone/" + path, o).then(function (r) { if (r.status === 401) { link.token = ""; save(); } if (!r.ok) return r.text().then(function (t) { throw new Error(t || "The PC did not answer (" + r.status + ")"); }); return r.json(); }, function () { throw new Error("The PC cannot be reached."); }); };
+  var live = function (path, o) { o = o || {}; o.headers = Object.assign({ "X-Phone": link.token || "" }, o.headers || {}); return fetch(link.base + "/phone/" + path, o).then(function (r) { if (r.status === 401) { link.token = ""; save(); } if (!r.ok) return r.text().then(function (t) { var e = new Error(t || "The PC did not answer (" + r.status + ")"); e.code = r.status; throw e; }); return r.json(); }, function () { var e = new Error("The PC cannot be reached."); e.code = 0; throw e; }); };      // e.code: the PC's answer, 0 when there was none
+  // a <video> or an <img> sends no token, and a token does not belong into an address: they get a ticket, good for ten minutes and for one video.
+  // state() asks for the ones it needs by itself and puts whole addresses into preview.url, preview.poster and cover.
+  var tickets = {}, good = function (id) { var t = tickets[id]; return t && t.until > Date.now() + 120000 ? t : null; };
+  var ask = function (ids, want) { return live("do/tickets", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ videos: ids, want: !!want }) }).then(function (r) { Object.keys(r.tickets).forEach(function (id) { var t = r.tickets[id]; tickets[id] = { ticket: t.ticket, until: Date.now() + t.seconds * 1000, ready: t.ready, say: t.say }; }); }); };
+  var address = function (what, id) { var t = tickets[id]; return link.base && t && t.until > Date.now() ? link.base + "/phone/" + what + "?video=" + encodeURIComponent(id) + "&ticket=" + encodeURIComponent(t.ticket) : ""; };
+  var whole = function (path) { var m = /[?&]video=([^&]+)/.exec(path || ""), t = m && tickets[decodeURIComponent(m[1])]; return !path ? "" : t ? link.base + path + "&ticket=" + encodeURIComponent(t.ticket) : ""; };
+  var look = function (s) {
+    var need = s.videos.filter(function (v) { return v.preview && (v.preview.url || v.preview.poster) && !good(v.id); }).map(function (v) { return v.id; });
+    var fill = function () { s.videos.forEach(function (v) { if (v.preview) { v.preview.url = whole(v.preview.url); v.preview.poster = whole(v.preview.poster); } }); s.projects.forEach(function (p) { p.cover = whole(p.cover); }); return s; };
+    return need.length ? ask(need).then(fill, fill) : fill();
+  };
+  var state = function () { var c = window.AbortController && new AbortController(), t = c && setTimeout(function () { c.abort(); }, 15000), end = function () { clearTimeout(t); }; return live("state", c ? { signal: c.signal } : {}).then(function (s) { end(); return look(s); }, function (e) { end(); throw e; }); };      // a PC that has gone to sleep answers nothing at all
   var save = function () { try { localStorage.setItem(KEY, JSON.stringify(link)); } catch (e) { } };
   window.PhoneAPI = {
     mode: function () { return link.base ? "live" : "demo"; },
-    connect: function (base) { link = base ? { base: String(base).replace(/\/+$/, "") } : {}; save(); },                 // "" goes back to the demo
-    state: function () { return link.base ? live("state") : sleep(60).then(function () { return JSON.parse(JSON.stringify(demo)); }); },
+    connect: function (base) { link = base ? { base: String(base).replace(/\/+$/, "") } : {}; tickets = {}; save(); },                 // "" goes back to the demo
+    state: function () { return link.base ? state() : sleep(60).then(function () { return JSON.parse(JSON.stringify(demo)); }); },
     do: function (what, body) {
       if (link.base) return live("do/" + what, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) }).then(function (r) { if (what === "pair" && r.token) { link.token = r.token; save(); } return r; });
       return sleep(120).then(function () { if (!D[what]) throw new Error("Unknown: " + what); var r = D[what](body || {}) || {}; demo.v++; r.ok = true; return r; });
@@ -92,7 +105,9 @@
         return (function step(have) { heard && heard({ have: have, size: size, done: have >= size }); if (have >= size) return { ok: true, id: u.id };
           return live("upload/" + u.id + "?at=" + have, { method: "PUT", headers: { "Content-Type": "application/octet-stream" }, body: file.slice(have, have + PIECE) }).then(function (r) { return step(r.have); }, function () { return sleep(3000).then(function () { return live("upload/" + u.id); }).then(function (r) { return step(r.have); }); }); })(u.have || 0); });
     },
-    preview: function (video) { return link.base ? link.base + "/phone/preview?video=" + encodeURIComponent(video) + "&t=" + encodeURIComponent(link.token || "") : ""; },
+    preview: function (video) { return address("preview", video); },          // an address for a <video>, good for some minutes; "" in the demo, and while there is no ticket yet
+    poster: function (video) { return address("poster", video); },            // the same for an <img>
+    watch: function (video) { return link.base ? ask([video], true).then(function () { var t = tickets[video] || {}; return { url: t.ready ? address("preview", video) : "", say: t.say || "" }; }) : sleep(60).then(function () { return { url: "", say: "" }; }); },      // he wants to see it now: a new ticket, and the PC makes the small copy if there is none (say: how far it is)
     resource: function (video, id) { return link.base ? live("resource?video=" + encodeURIComponent(video) + "&id=" + encodeURIComponent(id)) : sleep(60).then(function () { var i = demo.inbox.filter(function (x) { return x.resource === id; })[0]; return { text: i ? i.body : "(made-up material: nothing to show)" }; }); }
   };
 })();

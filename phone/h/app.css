@@ -242,5 +242,24 @@ u{color:var(--crew)}
 .push+.push{animation-delay:.1s}.push:active{background:var(--lift)}.push .th{width:44px;height:64px}
 .push>span:last-child{flex:1;min-width:0}.push u{display:flex;justify-content:space-between;color:var(--faint);font-size:15px;line-height:20px}
 .push b{display:block;font-size:16.5px}.push em{display:block;color:var(--soft);font-size:15px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* joined to the PC */
+#off{position:absolute;left:0;right:0;bottom:0;height:0;display:none;align-items:center;justify-content:center;background:var(--lift);color:var(--text);font-size:15px;line-height:20px;text-align:center;padding:0 16px;z-index:3}
+#app.off #off{display:flex;height:40px}#app.off.tabbed #off{bottom:var(--tabs)}#app.off #view{padding-bottom:40px}#app.off.tabbed #view{padding-bottom:calc(var(--tabs) + 40px)}
+#app.off.keys #off{bottom:0}#app.off.keys #view{padding-bottom:40px}
+.empty.short{padding:26px 0 18px}
+.b.gap{margin-bottom:10px}
+.making{color:var(--soft);font-size:16px;line-height:22px;text-align:center;padding-top:12px}.making:empty{display:none}
+.read h3{font-size:18px;line-height:26px;font-weight:600;margin-top:16px}.read h3:first-child{margin-top:0}.read h3+p{margin-top:3px}
+.acc .card.one{padding-top:0}.acc .card.one .set{border-top:0}
+.row.slim{min-height:54px;padding-left:16px}
+/* few videos: larger pictures instead of an empty half */
+.g1{grid-template-columns:1fr}.g1 .pic{aspect-ratio:4/5}.g2 .pic{aspect-ratio:9/19.5}
+.g1 b,.g2 b{font-size:18px;line-height:23px}
+/* real titles are long: two lines, then cut */
+.t,.cap .r b,.sheet h2,.head h1,.do,.cap .k>span,.ag .k>span,.ag .r b,.l.lead>div{overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.vh h1,h1.small{display:block;overflow-wrap:normal}.l.lead>div{-webkit-line-clamp:5}.ag .k>span{-webkit-line-clamp:2}.cap .k>span{-webkit-line-clamp:1}
+.tile b,.duo b,.b span,.p,.quote span,.read p{overflow-wrap:anywhere}.r>b{min-width:0}.r em,.cap .r i{flex:none}.quote span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.t{padding-bottom:0;margin-bottom:5px}
+.p{-webkit-line-clamp:3}.duo small>span{min-width:0;overflow:hidden;text-overflow:ellipsis}.n .line .duo small{display:block;text-overflow:ellipsis}
 @media (max-width:370px){.head h1{font-size:25px}.vh h1{font-size:18px}.chips button{padding:0 10px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.works i{opacity:.7}}

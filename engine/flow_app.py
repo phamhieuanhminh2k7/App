@@ -363,7 +363,7 @@ class Flows:
     def end(self):
         for l in list(self.learners.values()): l.close()
         for r in list(self.runs.values()):
-            try: r.stop() if r.at_work() else r.rest()
+            try: r.stop("The app on the PC was closed in the middle of the work.") if r.at_work() else r.rest()
             except Exception as e: print("flows: end", repr(e), flush=True)
         for r in list(self.tests.values()): [j.halt.set() for j in r.jobs.values()]; r.rest()
         for c in list(self.chats.values()):

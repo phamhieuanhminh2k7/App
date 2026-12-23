@@ -107,7 +107,8 @@ class FlowRun:
         if any(s["state"] == "working" for s in self.S.values()):              # the app was closed in the middle of paid work: it does not start again by itself
             for k, s in self.S.items():
                 if s["state"] == "working": s["t0"] = None; self.put_back(k)
-            if r["state"] == "running": r["state"] = "stopped"
+            if r["state"] == "running":
+                r["state"] = "stopped"; at = os.path.getmtime(self.file()) if os.path.isfile(self.file()) else time.time(); r["halted"] = {"at": round(at, 2), "why": "The app on the PC was closed in the middle of the work."}
         self.refresh()
     # ---------- the file, and the skill as it is now ----------
     def file(self): return os.path.join(self.folder, "flow.json")
@@ -237,17 +238,18 @@ class FlowRun:
         if self.wrong: raise Refused(self.wrong)
     def wake(self):
         """anything he does goes on with the run"""
-        if self.r["state"] == "new": import flow_learn; self.r["off"] = flow_learn.off_now(self)      # what is switched off is fixed for this video when it starts
-        self.r["state"] = "running"; self.r["parked"] = None; self.pump()
+        if self.r["state"] == "new": import flow_learn; self.r["began"] = round(time.time(), 2); self.r["off"] = flow_learn.off_now(self)      # what is switched off is fixed for this video when it starts
+        self.r["state"] = "running"; self.r["parked"] = None; self.r.pop("halted", None); self.pump()
     def start(self):
         with self.lock:
             self.open()
             if not self.S: raise Refused("this skill has no agents yet")
             if self.r["state"] != "finished": self.wake()
-    def stop(self):
+    def stop(self, why="You stopped it."):
+        """why: kept with the time, for the phone (engine/phone_app.py)"""
         with self.lock:
             if self.r["state"] != "running" and not (self.r["state"] == "parked" and self.at_work()): return
-            if self.r["state"] == "running": self.r["state"] = "stopped"
+            if self.r["state"] == "running": self.r["state"] = "stopped"; self.r["halted"] = {"at": round(time.time(), 2), "why": why}
             for k in list(self.S): self.halt_job(k); self.put_back(k)
             self.changed()
         self.rest()

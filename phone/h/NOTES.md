@@ -11,16 +11,17 @@ Dark only. Amber = waits for you, clay = working and the main action, green = do
 
 Weak
 - The pictures are drawn stand-ins (`scenes.js`), only for the six made-up videos; any other gets plain blocks. A real
-  `preview.poster` replaces them. A video without a preview needs a frame from the PC to look like this.
+  `preview.poster` replaces them; a project shows its `cover`.
 - The made-up notifications are shortened by hand (`SHORT` in `app.js`); real ones show their own title and two lines.
-- With two videos in a project the lower part of its page is empty.
-- The API has no "not yet": after a reload that approval waits again.
+- "Not yet" without words puts the approval aside under "Not yet" (`aside`); it can be opened and approved later.
 - News takes two short lines, not one. No field for the PC's address, no bills, no materials list.
 
 Not checked
-- A real phone, its keyboard, iOS Safari, a real video file, the live door on the PC. Movement was not watched, only its
+- A real phone, its keyboard, iOS Safari. (The live door: `node tools/test_phone_page.mjs`, pictures in `shots-live/`.) Movement was not watched, only its
   end states were pictured.
 
 For pictures: `?demo=signed` + `#lock`, `#notifications`, `#text/i1`, `#notyet/i1`, `#assistant`, `#watching`, `#projects`,
 `#skill/mc`, `#new/mc`, `#video/v2`, `#agent/v2/b7`, `#watch/v3`, `#profile`; `&news=1` shows the banner.
-`single.html` is `index.html` with the css, `../api.js`, `scenes.js` and `app.js` pasted in: build it again after a change.
+`single.html` is `index.html` with the css, `../api.js`, `scenes.js` and `app.js` pasted in: `python tools/phone_single.py` after a change.
+Live: videos whose project is gone from the PC are not shown under Projects. "Change something" asks which agent, because nobody
+answers for the assistant yet; what it says to a message stays on this phone until the page is loaded again.
