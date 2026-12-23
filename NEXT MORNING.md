@@ -46,6 +46,23 @@ desktop, phone and assistant, checks that prove nothing, what breaks with real u
 report is there: fix its ten, one helper per area, each with a check. If not: run the read again (brief = that
 helper's prompt: read only, six sub-helpers by area, then the joins).
 
+**Update 01:20: the read is DONE** (`research/code read/REPORT.md`, six helpers' notes beside it; no code changed).
+The ten to fix first, each to one helper with a check that proves it:
+1. The "one heavy job" lock expires after 20 minutes while a film may take 60, so several draw at once; Stop cannot
+   end four kinds' programs.
+2. An agent stopped midway restarts without knowing its half-done edits are in the video.
+3. A stopped agent's credits count as 0; a crash loses finished crew pieces.
+4. "$3 billion" in a script becomes "3,000 credits billion" (the money rewriting) on the phone, in Notifications
+   and in agents' tool answers.
+5. A new PC cannot make a video: no start page asks for the work folder.
+6. After one lost connection the builder silently stops saving until reload.
+7. The phone's "Choose the file" can fill the wrong thing; a fully arrived file can stay unused.
+8. Four rules for a video's state, five counts of what waits; the phone hides Stop while agents still spend.
+9. A slow start can open a second server on the same videos.
+10. `check_all.py` hides skips and omits `test_sound.py`; 21 of 24 code tools have no real check.
+ASK THE OWNER: should giving the last material start the video everywhere, or nowhere? Today only the PC's video
+page does. Also: full paths again wrote into the twin accent folder; look there for stray files of helpers.
+
 ## E. Owed on the app
 1. `python tools/check_all.py` on a QUIET PC (no other helper running): every line green, by Claude's own run.
    So far no single run was fully green because the PC was at 100%; single checks pass when run alone.
