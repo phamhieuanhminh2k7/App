@@ -5,7 +5,7 @@
 import os, re, sys, json, glob, time, uuid, stat, shutil, socket, hashlib, platform, threading, contextlib, unicodedata, zipfile
 from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE); import places; ROOT = places.PROJECTS
-import check, credits as C, diary, library, safe, flow, flow_skill as FS, flow_tools, skills as OLD, skills_ui as SU
+import check, credits as C, diary, library, safe, flow, flow_skill as FS, flow_tools, skills as OLD
 Refused = check.Refused; NO = (Refused, ValueError, OSError); ME = {"id": "desk"}
 TRASH = os.path.join(places.STATE if places.COPY else APP, "trash")      # a test copy of the app has its own
 STOPS = ("failed", "file_failed", "stuck", "stopped", "parked")                 # what "Stops and failures" shows
@@ -170,7 +170,7 @@ class Desk:
                 if y["kind"] == "give" and y["open"]: q = x["run"].Q[y["needs"]]["kind"]; y.update(needs_kind=q, file=q not in ("text", "list") and not y["_do"][2])      # file: words cannot answer it, a file has to come
             L += x["items"]; V[i] = {"title": x["title"], "project": x["project"], "name": v["name"], "state": x["state"]}; A.update({f"{i}/{a['id']}": a["name"] for a in x["agents"]})
         for x in L: x.pop("_do", None)
-        return SU.nomoney_deep(self.app.phone.sorted(L)), V, A
+        return self.app.phone.sorted(L), V, A
     def notifications(self): L, V, A = self.items(); n = self.waiting(L); return {"waiting": n, "waits": n, "items": L, "videos": V, "agents": A}
     def settle(self, a):
         """through the phone's own hands: what is allowed, what it does and what stays readable are the same"""
@@ -286,7 +286,7 @@ class Desk:
         out = sorted((x for x in out if ms(x["at"]) > ms(t0) and (not t1 or ms(x["at"]) < ms(t1)) and (not want or x["kind"] in want)), key=lambda x: x["at"], reverse=True); n = min(MOST, len(out))
         while 0 < n < len(out) and ms(out[n]["at"]) == ms(out[n - 1]["at"]): n += 1      # what happened in one moment is never cut in two: the next page begins before it
         more = len(out) > n
-        return SU.nomoney_deep({"items": [{**x, "at": stamp(x["at"])} for x in out[:n]], "more": more, "problems": bad})
+        return {"items": [{**x, "at": stamp(x["at"])} for x in out[:n]], "more": more, "problems": bad}
     # ---------- 3. credits ----------
     def drawing(self, project):
         """the names of a project's agents and what each step gives, also of one that lies in the trash -> ({agent: name}, {step: [resource]})"""

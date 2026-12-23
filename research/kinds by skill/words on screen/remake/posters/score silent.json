@@ -1,0 +1,3570 @@
+{
+ "title": "Forty-two folds (posters)",
+ "times": "../times guessed.json",
+ "look": {
+  "font": "impact",
+  "case": "upper",
+  "ground": "paper",
+  "text": "ink",
+  "lead": 1,
+  "colours": {
+   "paper": "#F2EEE6",
+   "ink": "#16161A",
+   "accent": "#E5391C",
+   "night": "#12131A",
+   "hot": "#FF5A36",
+   "shade": "#D8D0BF"
+  }
+ },
+ "screens": [
+  {
+   "lines": [
+    {
+     "say": "Take",
+     "size": 455.18,
+     "xy": [
+      520.0,
+      864.0
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "a sheet of",
+     "size": 210.54,
+     "xy": [
+      520.0,
+      822.0
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "paper.",
+     "size": 330.82,
+     "xy": [
+      520.0,
+      1184.0
+     ],
+     "in": "cut",
+     "colour": "accent"
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "take",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 3.20365,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "take",
+     "at": "a-3",
+     "over": 6,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.19025,
+     "dx": 0.0,
+     "dy": -362.0
+    },
+    {
+     "do": "stretch",
+     "of": "a",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.94995,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "sheet",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.94995,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "of",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.94995,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "paper",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.15305,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "paper",
+     "at": "paper-1",
+     "over": 5,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.95908,
+     "dx": 0.0,
+     "dy": 0.0
+    }
+   ],
+   "camera": [
+    {
+     "do": "punch",
+     "at": "paper",
+     "power": 0.05
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "[paper.]",
+     "size": 330.82,
+     "xy": [
+      520.0,
+      1184.0
+     ],
+     "in": "cut",
+     "colour": "accent"
+    },
+    {
+     "say": "It is",
+     "size": 120,
+     "xy": [
+      191.39999999999998,
+      780
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "nothing.",
+     "size": 120,
+     "xy": [
+      533.7,
+      780
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "A tenth of a",
+     "size": 120,
+     "xy": [
+      379.5,
+      960
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "millimetre.",
+     "size": 120,
+     "xy": [
+      371.0859375,
+      1090
+     ],
+     "in": "cut"
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "paper",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.95908,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "paper",
+     "at": "nothing-3",
+     "over": 7,
+     "ease": "in",
+     "sx": 1.0,
+     "sy": 0.03444,
+     "dx": 0.0,
+     "dy": -319.5
+    }
+   ],
+   "enter": {
+    "how": "clear",
+    "over": 4
+   },
+   "shapes": [
+    {
+     "kind": "rect",
+     "x": 520,
+     "y": 864.5,
+     "w": 860,
+     "h": 9,
+     "colour": "accent",
+     "in": "cut",
+     "at": "nothing+3"
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "Now",
+     "size": 457.45,
+     "xy": [
+      520.0,
+      599.0
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "fold it.",
+     "size": 294.65,
+     "xy": [
+      520.0,
+      717.0
+     ],
+     "in": "cut",
+     "colour": "accent"
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "now",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.6582,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "now",
+     "at": "fold-4",
+     "over": 5,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 0.56517,
+     "dx": 0.0,
+     "dy": -205.0
+    },
+    {
+     "do": "stretch",
+     "of": "fold",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.59757,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "it",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.59757,
+     "dx": 0.0,
+     "dy": 0.0
+    }
+   ],
+   "enter": "cut",
+   "ground": "accent",
+   "shapes": [
+    {
+     "kind": "rect",
+     "x": 540,
+     "y": 480,
+     "w": 1080,
+     "h": 960,
+     "colour": "paper",
+     "in": "cut"
+    },
+    {
+     "kind": "rect",
+     "x": 540,
+     "y": 1440,
+     "w": 1080,
+     "h": 961,
+     "colour": "paper",
+     "in": "cut",
+     "back": false,
+     "moves": [
+      {
+       "at": "it+4",
+       "sy": 0.004,
+       "dy": -480,
+       "over": 6,
+       "ease": "in",
+       "colour": "#A89F8C"
+      },
+      {
+       "at": "it+10",
+       "sy": 1,
+       "dy": -480,
+       "over": 6,
+       "ease": "out",
+       "colour": "shade"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "Two",
+     "size": 477.69,
+     "xy": [
+      520.0,
+      604.0
+     ],
+     "in": "pop",
+     "colour": "ink"
+    },
+    {
+     "say": "layers.",
+     "size": 290.59,
+     "xy": [
+      520.0,
+      1220.0
+     ],
+     "in": "cut",
+     "colour": "paper"
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "two",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.61344,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "layers",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.16786,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "layers",
+     "at": "layers-1",
+     "over": 5,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.84651,
+     "dx": 0.0,
+     "dy": 0.0
+    }
+   ],
+   "enter": "cut",
+   "ground": "accent",
+   "shapes": [
+    {
+     "kind": "rect",
+     "x": 540,
+     "y": 480,
+     "w": 1080,
+     "h": 960,
+     "colour": "shade",
+     "in": "cut"
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "Fold",
+     "size": 464.86,
+     "xy": [
+      520.0,
+      572.0
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "again.",
+     "size": 337.92,
+     "xy": [
+      520.0,
+      1156.0
+     ],
+     "in": "cut",
+     "colour": "accent"
+    },
+    {
+     "say": "Four.",
+     "size": 395.4,
+     "xy": [
+      520.0,
+      426.0
+     ],
+     "in": "cut",
+     "colour": "ink"
+    },
+    {
+     "show": "Four.",
+     "size": 395.4,
+     "xy": [
+      520.0,
+      718.0
+     ],
+     "in": "cut",
+     "at": "four-1",
+     "colour": "ink"
+    },
+    {
+     "show": "Four.",
+     "size": 395.4,
+     "xy": [
+      520.0,
+      1010.0
+     ],
+     "in": "cut",
+     "at": "four-1",
+     "colour": "accent"
+    },
+    {
+     "show": "Four.",
+     "size": 395.4,
+     "xy": [
+      520.0,
+      1302.0
+     ],
+     "in": "cut",
+     "at": "four-1",
+     "colour": "accent"
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "fold",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.49007,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "again",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 2.04986,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "fold",
+     "at": "again+11",
+     "over": 5,
+     "ease": "in",
+     "sx": 1.0,
+     "sy": 0.72405,
+     "dx": 0.0,
+     "dy": -146.0
+    },
+    {
+     "do": "move",
+     "of": "again",
+     "at": "again+11",
+     "over": 5,
+     "ease": "in",
+     "sx": 1.0,
+     "sy": 0.99606,
+     "dx": 0.0,
+     "dy": -438.0
+    },
+    {
+     "do": "fade",
+     "of": [
+      "fold",
+      "again"
+     ],
+     "at": "four-2",
+     "over": 1
+    },
+    {
+     "do": "stretch",
+     "of": "four",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.85125,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "four#2",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.85125,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "four#3",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.85125,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "four#4",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.85125,
+     "dx": 0.0,
+     "dy": 0.0
+    }
+   ],
+   "enter": "cut",
+   "camera": [
+    {
+     "do": "punch",
+     "at": "four-2",
+     "power": 0.06
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "Again.",
+     "size": 337.92,
+     "xy": [
+      520.0,
+      864.0
+     ],
+     "in": "cut",
+     "colour": "accent"
+    },
+    {
+     "say": "Eight.",
+     "size": 357.79,
+     "xy": [
+      520.0,
+      353.0
+     ],
+     "in": "cut",
+     "colour": "ink"
+    },
+    {
+     "show": "Eight.",
+     "size": 357.79,
+     "xy": [
+      520.0,
+      499.0
+     ],
+     "in": "cut",
+     "at": "eight-1",
+     "colour": "ink"
+    },
+    {
+     "show": "Eight.",
+     "size": 357.79,
+     "xy": [
+      520.0,
+      645.0
+     ],
+     "in": "cut",
+     "at": "eight-1",
+     "colour": "ink"
+    },
+    {
+     "show": "Eight.",
+     "size": 357.79,
+     "xy": [
+      520.0,
+      791.0
+     ],
+     "in": "cut",
+     "at": "eight-1",
+     "colour": "ink"
+    },
+    {
+     "show": "Eight.",
+     "size": 357.79,
+     "xy": [
+      520.0,
+      937.0
+     ],
+     "in": "cut",
+     "at": "eight-1",
+     "colour": "accent"
+    },
+    {
+     "show": "Eight.",
+     "size": 357.79,
+     "xy": [
+      520.0,
+      1083.0
+     ],
+     "in": "cut",
+     "at": "eight-1",
+     "colour": "accent"
+    },
+    {
+     "show": "Eight.",
+     "size": 357.79,
+     "xy": [
+      520.0,
+      1229.0
+     ],
+     "in": "cut",
+     "at": "eight-1",
+     "colour": "accent"
+    },
+    {
+     "show": "Eight.",
+     "size": 357.79,
+     "xy": [
+      520.0,
+      1375.0
+     ],
+     "in": "cut",
+     "at": "eight-1",
+     "colour": "accent"
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "again",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 4.15746,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "again",
+     "at": "again+10",
+     "over": 6,
+     "ease": "in",
+     "sx": 1.0,
+     "sy": 2.04986,
+     "dx": 0.0,
+     "dy": -292.0
+    },
+    {
+     "do": "fade",
+     "of": "again",
+     "at": "eight-2",
+     "over": 1
+    },
+    {
+     "do": "stretch",
+     "of": "eight",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.4431,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "eight#2",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.4431,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "eight#3",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.4431,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "eight#4",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.4431,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "eight#5",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.4431,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "eight#6",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.4431,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "eight#7",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.4431,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "eight#8",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.4431,
+     "dx": 0.0,
+     "dy": 0.0
+    }
+   ],
+   "enter": "cut",
+   "camera": [
+    {
+     "do": "punch",
+     "at": "eight-2",
+     "power": 0.06
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "Every fold",
+     "size": 198.39,
+     "xy": [
+      520.0,
+      694.0
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "doubles",
+     "size": 249.64,
+     "xy": [
+      520.0,
+      627.0
+     ],
+     "in": "cut",
+     "colour": "accent"
+    },
+    {
+     "say": "everything",
+     "size": 183.96,
+     "xy": [
+      520.0,
+      1097.0
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "before it.",
+     "size": 221.44,
+     "xy": [
+      520.0,
+      1331.0
+     ],
+     "in": "cut"
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "every",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 4.99152,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "fold",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 4.99152,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "every",
+     "at": "doubles-5",
+     "over": 5,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.24173,
+     "dx": 0.0,
+     "dy": -305.0
+    },
+    {
+     "do": "move",
+     "of": "fold",
+     "at": "doubles-5",
+     "over": 5,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.24173,
+     "dx": 0.0,
+     "dy": -305.0
+    },
+    {
+     "do": "stretch",
+     "of": "doubles",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.12358,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "doubles",
+     "at": "doubles+4",
+     "over": 6,
+     "ease": "back",
+     "sx": 1.0,
+     "sy": 2.24716,
+     "dx": 0.0,
+     "dy": 115.0
+    },
+    {
+     "do": "stretch",
+     "of": "everything",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.36564,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "before",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.20057,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "it",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.20057,
+     "dx": 0.0,
+     "dy": 0.0
+    }
+   ],
+   "enter": "cut"
+  },
+  {
+   "lines": [
+    {
+     "say": "Seven",
+     "size": 362.87,
+     "xy": [
+      520.0,
+      572.0
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "folds:",
+     "size": 337.92,
+     "xy": [
+      520.0,
+      1156.0
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "thick",
+     "size": 363.64,
+     "xy": [
+      520.0,
+      1177.0
+     ],
+     "in": "cut",
+     "colour": "accent"
+    },
+    {
+     "say": "as a finger.",
+     "size": 182.78,
+     "xy": [
+      520.0,
+      1345.0
+     ],
+     "in": "cut"
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "seven",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.90891,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "folds",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 2.04986,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "seven",
+     "at": "thick-6",
+     "over": 5,
+     "ease": "in",
+     "sx": 1.0,
+     "sy": 0.29575,
+     "dx": 0.0,
+     "dy": -240.0
+    },
+    {
+     "do": "move",
+     "of": "folds",
+     "at": "thick-6",
+     "over": 5,
+     "ease": "in",
+     "sx": 1.0,
+     "sy": 0.31758,
+     "dx": 0.0,
+     "dy": -720.0
+    },
+    {
+     "do": "stretch",
+     "of": "thick",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.30183,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "thick",
+     "at": "thick+3",
+     "over": 4,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 0.60366,
+     "dx": 0.0,
+     "dy": -45.0
+    },
+    {
+     "do": "move",
+     "of": "thick",
+     "at": "thick+8",
+     "over": 4,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.20732,
+     "dx": 0.0,
+     "dy": -90.0
+    },
+    {
+     "do": "move",
+     "of": "thick",
+     "at": "thick+13",
+     "over": 4,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 2.3878,
+     "dx": 0.0,
+     "dy": -176.0
+    },
+    {
+     "do": "stretch",
+     "of": "as",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.26765,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "a",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.26765,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "finger",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.26765,
+     "dx": 0.0,
+     "dy": 0.0
+    }
+   ],
+   "enter": "cut"
+  },
+  {
+   "lines": [
+    {
+     "say": "And here your",
+     "size": 146.38,
+     "xy": [
+      520.0,
+      594.0
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "hands",
+     "size": 326.38,
+     "xy": [
+      520.0,
+      702.0
+     ],
+     "in": "cut",
+     "colour": "accent"
+    },
+    {
+     "say": "give up.",
+     "size": 276.26,
+     "xy": [
+      520.0,
+      1212.0
+     ],
+     "in": "cut"
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "and",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 5.09855,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "here",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 5.09855,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "your",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 5.09855,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "and",
+     "at": "hands-4",
+     "over": 5,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.09969,
+     "dx": 0.0,
+     "dy": -240.0
+    },
+    {
+     "do": "move",
+     "of": "here",
+     "at": "hands-4",
+     "over": 5,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.09969,
+     "dx": 0.0,
+     "dy": -240.0
+    },
+    {
+     "do": "move",
+     "of": "your",
+     "at": "hands-4",
+     "over": 5,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.09969,
+     "dx": 0.0,
+     "dy": -240.0
+    },
+    {
+     "do": "stretch",
+     "of": "hands",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.14946,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "hands",
+     "at": "hands-1",
+     "over": 5,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.92805,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "give",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 2.01297,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "up",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 2.01297,
+     "dx": 0.0,
+     "dy": 2.1
+    },
+    {
+     "do": "lean",
+     "of": "hands",
+     "at": "give-1",
+     "turn": 9,
+     "over": 6
+    },
+    {
+     "do": "fall",
+     "of": "hands",
+     "at": "up",
+     "over": 13,
+     "turn": 40
+    }
+   ],
+   "enter": "cut"
+  },
+  {
+   "lines": [
+    {
+     "say": "The paper",
+     "size": 215.56,
+     "xy": [
+      520.0,
+      694.0
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "fights",
+     "size": 316.18,
+     "xy": [
+      520.0,
+      972.0
+     ],
+     "in": "slam",
+     "colour": "ink"
+    },
+    {
+     "say": "back.",
+     "size": 374.68,
+     "xy": [
+      520.0,
+      1197.0
+     ],
+     "in": "cut"
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "the",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 4.76827,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "paper",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 4.76827,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "the",
+     "at": "fights-4",
+     "over": 5,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.12747,
+     "dx": 0.0,
+     "dy": -310.0
+    },
+    {
+     "do": "move",
+     "of": "paper",
+     "at": "fights-4",
+     "over": 5,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.12747,
+     "dx": 0.0,
+     "dy": -310.0
+    },
+    {
+     "do": "stretch",
+     "of": "fights",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 3.61021,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "fights",
+     "at": "back-4",
+     "over": 6,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.64311,
+     "dx": 0.0,
+     "dy": -255.0
+    },
+    {
+     "do": "stretch",
+     "of": "back",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.58185,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "back",
+     "at": "start",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.02929,
+     "dx": 0.0,
+     "dy": 238.5
+    },
+    {
+     "do": "move",
+     "of": "back",
+     "at": "back-4",
+     "over": 6,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.58185,
+     "dx": 0.0,
+     "dy": -238.5
+    }
+   ],
+   "enter": "cut",
+   "ground": "accent",
+   "text": "paper",
+   "camera": [
+    {
+     "at": "start",
+     "turn": -5,
+     "zoom": 0.97,
+     "over": 0
+    },
+    {
+     "do": "shake",
+     "at": "fights",
+     "power": 26
+    },
+    {
+     "do": "shake",
+     "at": "back",
+     "power": 40
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "But numbers",
+     "size": 157.8,
+     "xy": [
+      520.0,
+      694.0
+     ],
+     "in": "cut"
+    },
+    {
+     "show": "128",
+     "size": 214,
+     "xy": [
+      239.26500000000001,
+      620
+     ],
+     "in": "cut",
+     "at": "numbers+7",
+     "colour": "ink"
+    },
+    {
+     "show": "256",
+     "size": 214,
+     "xy": [
+      256.385,
+      620
+     ],
+     "in": "cut",
+     "at": "numbers+10",
+     "colour": "ink"
+    },
+    {
+     "show": "512",
+     "size": 214,
+     "xy": [
+      239.21484375,
+      620
+     ],
+     "in": "cut",
+     "at": "numbers+13",
+     "colour": "ink"
+    },
+    {
+     "show": "1,024",
+     "size": 214,
+     "xy": [
+      308.78156250000006,
+      620
+     ],
+     "in": "cut",
+     "at": "numbers+16",
+     "colour": "ink"
+    },
+    {
+     "show": "2,048",
+     "size": 214,
+     "xy": [
+      325.4,
+      620
+     ],
+     "in": "cut",
+     "at": "numbers+19",
+     "colour": "ink"
+    },
+    {
+     "show": "4,096",
+     "size": 214,
+     "xy": [
+      330.21500000000003,
+      620
+     ],
+     "in": "cut",
+     "at": "numbers+22",
+     "colour": "ink"
+    },
+    {
+     "show": "8,192",
+     "size": 214,
+     "xy": [
+      313.095,
+      620
+     ],
+     "in": "cut",
+     "at": "numbers+25",
+     "colour": "ink"
+    },
+    {
+     "show": "16,384",
+     "size": 214,
+     "xy": [
+      368.735,
+      620
+     ],
+     "in": "cut",
+     "at": "numbers+28",
+     "colour": "ink"
+    },
+    {
+     "show": "32,768",
+     "size": 214,
+     "xy": [
+      369.805,
+      620
+     ],
+     "in": "cut",
+     "at": "numbers+31",
+     "colour": "ink"
+    },
+    {
+     "show": "65,536",
+     "size": 214,
+     "xy": [
+      389.59999999999997,
+      620
+     ],
+     "in": "cut",
+     "at": "numbers+34",
+     "colour": "ink"
+    },
+    {
+     "show": "131,072",
+     "size": 214,
+     "xy": [
+      392.27500000000003,
+      620
+     ],
+     "in": "cut",
+     "at": "numbers+37",
+     "colour": "ink"
+    },
+    {
+     "show": "262,144",
+     "size": 214,
+     "xy": [
+      414.19328125,
+      620
+     ],
+     "in": "cut",
+     "at": "numbers+40",
+     "colour": "ink"
+    },
+    {
+     "show": "524,288",
+     "size": 214,
+     "xy": [
+      433.938125,
+      620
+     ],
+     "in": "cut",
+     "at": "numbers+43",
+     "colour": "ink"
+    },
+    {
+     "say": "never get",
+     "size": 217.46,
+     "xy": [
+      520.0,
+      860.0
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "tired.",
+     "size": 359.08,
+     "xy": [
+      520.0,
+      1212.0
+     ],
+     "in": "cut"
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "but",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 6.27538,
+     "dx": 0.0,
+     "dy": 6.24
+    },
+    {
+     "do": "stretch",
+     "of": "numbers",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 6.27538,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "but",
+     "at": "numbers+3",
+     "over": 5,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.48383,
+     "dx": 0.0,
+     "dy": -315.67
+    },
+    {
+     "do": "move",
+     "of": "numbers",
+     "at": "numbers+3",
+     "over": 5,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.48383,
+     "dx": 0.0,
+     "dy": -310.0
+    },
+    {
+     "do": "fade",
+     "of": "128",
+     "at": "numbers+9",
+     "over": 1
+    },
+    {
+     "do": "fade",
+     "of": "256",
+     "at": "numbers+12",
+     "over": 1
+    },
+    {
+     "do": "fade",
+     "of": "512",
+     "at": "numbers+15",
+     "over": 1
+    },
+    {
+     "do": "fade",
+     "of": "1024",
+     "at": "numbers+18",
+     "over": 1
+    },
+    {
+     "do": "fade",
+     "of": "2048",
+     "at": "numbers+21",
+     "over": 1
+    },
+    {
+     "do": "fade",
+     "of": "4096",
+     "at": "numbers+24",
+     "over": 1
+    },
+    {
+     "do": "fade",
+     "of": "8192",
+     "at": "numbers+27",
+     "over": 1
+    },
+    {
+     "do": "fade",
+     "of": "16384",
+     "at": "numbers+30",
+     "over": 1
+    },
+    {
+     "do": "fade",
+     "of": "32768",
+     "at": "numbers+33",
+     "over": 1
+    },
+    {
+     "do": "fade",
+     "of": "65536",
+     "at": "numbers+36",
+     "over": 1
+    },
+    {
+     "do": "fade",
+     "of": "131072",
+     "at": "numbers+39",
+     "over": 1
+    },
+    {
+     "do": "fade",
+     "of": "262144",
+     "at": "numbers+42",
+     "over": 1
+    },
+    {
+     "do": "stretch",
+     "of": "never",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.1216,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "get",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.1216,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "tired",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.60748,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "tired",
+     "at": "tired+4",
+     "over": 7,
+     "ease": "in",
+     "sx": 1.0,
+     "sy": 0.70503,
+     "dx": 0.0,
+     "dy": 128.0
+    },
+    {
+     "do": "move",
+     "of": "tired",
+     "at": "tired+11",
+     "over": 6,
+     "ease": "back",
+     "sx": 1.0,
+     "sy": 1.60748,
+     "dx": 0.0,
+     "dy": -128.0
+    }
+   ],
+   "enter": "cut",
+   "ground": "accent",
+   "text": "paper"
+  },
+  {
+   "lines": [
+    {
+     "say": "So keep",
+     "size": 282.89,
+     "xy": [
+      520.0,
+      694.0
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "folding,",
+     "size": 255.95,
+     "xy": [
+      520.0,
+      962.0
+     ],
+     "in": "cut",
+     "colour": "ink"
+    },
+    {
+     "say": "in your",
+     "size": 281.97,
+     "xy": [
+      520.0,
+      902.0
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "head.",
+     "size": 394.5,
+     "xy": [
+      520.0,
+      1222.0
+     ],
+     "in": "cut"
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "so",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 3.5004,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "keep",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 3.5004,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "so",
+     "at": "folding-4",
+     "over": 5,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 0.74146,
+     "dx": 0.0,
+     "dy": -320.0
+    },
+    {
+     "do": "move",
+     "of": "keep",
+     "at": "folding-4",
+     "over": 5,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 0.74146,
+     "dx": 0.0,
+     "dy": -320.0
+    },
+    {
+     "do": "stretch",
+     "of": "folding",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 4.12715,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "folding",
+     "at": "folding+6",
+     "over": 6,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.3642,
+     "dx": 0.0,
+     "dy": -320.0
+    },
+    {
+     "do": "stretch",
+     "of": "in",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.6747,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "your",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.6747,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "head",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.399,
+     "dx": 0.0,
+     "dy": 0.0
+    }
+   ],
+   "enter": "cut",
+   "ground": "accent",
+   "text": "paper"
+  },
+  {
+   "lines": [
+    {
+     "say": "Ten:",
+     "size": 100,
+     "xy": [
+      540,
+      864
+     ],
+     "painted": true
+    },
+    {
+     "show": "10",
+     "size": 950.28,
+     "xy": [
+      520.0,
+      864.0
+     ],
+     "in": "cut",
+     "at": "ten-2",
+     "colour": "paper"
+    },
+    {
+     "say": "as",
+     "size": 130,
+     "xy": [
+      156.625,
+      850
+     ],
+     "in": "cut"
+    },
+    {
+     "show": "10 cm",
+     "size": 130,
+     "xy": [
+      799.2,
+      850
+     ],
+     "in": "cut",
+     "at": "as-2",
+     "colour": "hot"
+    },
+    {
+     "say": "wide",
+     "size": 117.36,
+     "xy": [
+      520.0,
+      1080.0
+     ],
+     "in": "cut",
+     "colour": "hot"
+    },
+    {
+     "say": "as your hand.",
+     "size": 150.48,
+     "xy": [
+      520.0,
+      1347.0
+     ],
+     "in": "cut"
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "10",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.47839,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "10",
+     "at": "as-4",
+     "over": 6,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 0.60573,
+     "dx": 0.0,
+     "dy": -340.0
+    },
+    {
+     "do": "stretch",
+     "of": "wide",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 3.23576,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "wide",
+     "at": "wide-1",
+     "over": 7,
+     "ease": "back",
+     "sx": 3.5833,
+     "sy": 3.23576,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "as#2",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.50736,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "your",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.50736,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "hand",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.50736,
+     "dx": 0.0,
+     "dy": 0.0
+    }
+   ],
+   "enter": {
+    "how": "zoom",
+    "from": "head",
+    "over": 8
+   },
+   "ground": "night",
+   "text": "paper"
+  },
+  {
+   "lines": [
+    {
+     "say": "Twenty-three:",
+     "size": 100,
+     "xy": [
+      540,
+      864
+     ],
+     "painted": true
+    },
+    {
+     "show": "23",
+     "size": 843.14,
+     "xy": [
+      520.0,
+      724.0
+     ],
+     "in": "cut",
+     "at": "twenty-three-2",
+     "colour": "paper"
+    },
+    {
+     "row": "count",
+     "id": "count",
+     "from": 0.1,
+     "to": 839,
+     "format": "{:,.0f} M",
+     "xy": [
+      520,
+      1310
+     ],
+     "w": 860,
+     "h": 200,
+     "at": "twentythree-2",
+     "until": "taller-6",
+     "over": 18,
+     "colour": "hot",
+     "ease": "out"
+    },
+    {
+     "say": "taller",
+     "size": 326.45,
+     "xy": [
+      520.0,
+      1135.5
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "than the tallest",
+     "size": 126.2,
+     "xy": [
+      520.0,
+      1227.0
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "building on Earth.",
+     "size": 112.71,
+     "xy": [
+      520.0,
+      1377.0
+     ],
+     "in": "cut"
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "23",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.26126,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "23",
+     "at": "taller-4",
+     "over": 6,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 0.27771,
+     "dx": 0.0,
+     "dy": -340.0
+    },
+    {
+     "do": "move",
+     "of": "count",
+     "at": "taller-4",
+     "dy": -752,
+     "scale": 0.6,
+     "over": 6,
+     "ease": "hard"
+    },
+    {
+     "do": "stretch",
+     "of": "taller",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.0349,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "taller",
+     "at": "taller-2",
+     "over": 8,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.93875,
+     "dx": 0.0,
+     "dy": -245.5
+    },
+    {
+     "do": "stretch",
+     "of": "than",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.21754,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "the",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.21754,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "tallest",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.21754,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "building",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.36327,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "on",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.36327,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "earth",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.36327,
+     "dx": 0.0,
+     "dy": 0.0
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "down",
+    "over": 8
+   },
+   "ground": "night",
+   "text": "paper"
+  },
+  {
+   "lines": [
+    {
+     "say": "Thirty:",
+     "size": 100,
+     "xy": [
+      540,
+      864
+     ],
+     "painted": true
+    },
+    {
+     "show": "30",
+     "size": 815.17,
+     "xy": [
+      520.0,
+      724.0
+     ],
+     "in": "cut",
+     "at": "thirty-2",
+     "colour": "paper"
+    },
+    {
+     "row": "count",
+     "id": "count",
+     "from": 0.839,
+     "to": 107,
+     "format": "{:,.0f} KM",
+     "xy": [
+      520,
+      1310
+     ],
+     "w": 860,
+     "h": 200,
+     "at": "thirty-2",
+     "until": "you-9",
+     "over": 13,
+     "colour": "hot",
+     "ease": "out"
+    },
+    {
+     "say": "you are in",
+     "size": 130,
+     "xy": [
+      540,
+      640
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "space.",
+     "size": 327.04,
+     "xy": [
+      520.0,
+      880.0
+     ],
+     "in": "cut",
+     "colour": "paper"
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "30",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.30454,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "30",
+     "at": "you-8",
+     "scale": 0.12,
+     "dy": 560,
+     "over": 12,
+     "ease": "soft"
+    },
+    {
+     "do": "fade",
+     "of": "30",
+     "at": "you-2",
+     "over": 5
+    },
+    {
+     "do": "move",
+     "of": "count",
+     "at": "you-8",
+     "dy": 130,
+     "scale": 0.5,
+     "over": 10
+    },
+    {
+     "do": "stretch",
+     "of": "space",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.59662,
+     "dx": 0.0,
+     "dy": 0.0
+    }
+   ],
+   "enter": "cut",
+   "ground": "night",
+   "text": "paper",
+   "shapes": [
+    {
+     "kind": "circle",
+     "x": 540,
+     "y": 3020,
+     "r": 1500,
+     "colour": "accent",
+     "in": "cut",
+     "moves": [
+      {
+       "at": "you-8",
+       "dy": 60,
+       "over": 14
+      }
+     ]
+    },
+    {
+     "kind": "circle",
+     "x": 180,
+     "y": 330,
+     "r": 6,
+     "colour": "paper",
+     "at": "you",
+     "in": "grow"
+    },
+    {
+     "kind": "circle",
+     "x": 860,
+     "y": 250,
+     "r": 9,
+     "colour": "paper",
+     "at": "you",
+     "in": "grow"
+    },
+    {
+     "kind": "circle",
+     "x": 700,
+     "y": 480,
+     "r": 5,
+     "colour": "paper",
+     "at": "you",
+     "in": "grow"
+    },
+    {
+     "kind": "circle",
+     "x": 300,
+     "y": 1130,
+     "r": 7,
+     "colour": "paper",
+     "at": "you",
+     "in": "grow"
+    },
+    {
+     "kind": "circle",
+     "x": 930,
+     "y": 1240,
+     "r": 5,
+     "colour": "paper",
+     "at": "you",
+     "in": "grow"
+    },
+    {
+     "kind": "circle",
+     "x": 90,
+     "y": 620,
+     "r": 5,
+     "colour": "paper",
+     "at": "you",
+     "in": "grow"
+    },
+    {
+     "kind": "circle",
+     "x": 620,
+     "y": 1270,
+     "r": 8,
+     "colour": "paper",
+     "at": "you",
+     "in": "grow"
+    },
+    {
+     "kind": "circle",
+     "x": 430,
+     "y": 190,
+     "r": 5,
+     "colour": "paper",
+     "at": "you",
+     "in": "grow"
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "Forty-two",
+     "size": 100,
+     "xy": [
+      540,
+      864
+     ],
+     "painted": true
+    },
+    {
+     "show": "42",
+     "size": 868.69,
+     "xy": [
+      520.0,
+      724.0
+     ],
+     "in": "cut",
+     "at": "forty-two-2",
+     "colour": "hot"
+    },
+    {
+     "say": "folds,",
+     "size": 341.95,
+     "xy": [
+      520.0,
+      1347.0
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "and you have",
+     "size": 110,
+     "xy": [
+      388.3578125,
+      836
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "passed",
+     "size": 290.58,
+     "xy": [
+      520.0,
+      992.0
+     ],
+     "in": "cut",
+     "colour": "hot"
+    },
+    {
+     "say": "the",
+     "size": 110,
+     "xy": [
+      540,
+      1190
+     ],
+     "in": "cut",
+     "colour": "night"
+    },
+    {
+     "say": "Moon.",
+     "size": 200,
+     "xy": [
+      540,
+      1340
+     ],
+     "in": "cut",
+     "colour": "night"
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "42",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.24697,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "42",
+     "at": "start",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.75791,
+     "dx": 0.0,
+     "dy": 241.0
+    },
+    {
+     "do": "stretch",
+     "of": "folds",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.60104,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "42",
+     "at": "folds+6",
+     "over": 11,
+     "ease": "out",
+     "sx": 1.0,
+     "sy": 0.50337,
+     "dx": 0.0,
+     "dy": -501.0
+    },
+    {
+     "do": "move",
+     "of": "folds",
+     "at": "folds+6",
+     "over": 11,
+     "ease": "out",
+     "sx": 1.0,
+     "sy": 0.32314,
+     "dx": 0.0,
+     "dy": -637.0
+    },
+    {
+     "do": "stretch",
+     "of": "passed",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.73864,
+     "dx": 0.0,
+     "dy": 0.0
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "down",
+    "over": 8
+   },
+   "ground": "night",
+   "text": "paper",
+   "shapes": [
+    {
+     "kind": "circle",
+     "id": "disc",
+     "x": 540,
+     "y": 460,
+     "r": 180,
+     "colour": "paper",
+     "in": "cut",
+     "moves": [
+      {
+       "at": "folds+6",
+       "dy": 1010,
+       "scale": 2.0,
+       "over": 11,
+       "ease": "out"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "Forty-two.",
+     "size": 100,
+     "xy": [
+      540,
+      864
+     ],
+     "painted": true
+    },
+    {
+     "show": "42",
+     "size": 868.69,
+     "xy": [
+      520.0,
+      724.0
+     ],
+     "in": "cut",
+     "at": "forty-two.-2",
+     "colour": "hot"
+    },
+    {
+     "say": "Not a",
+     "size": 120,
+     "xy": [
+      221.7,
+      820
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "million.",
+     "size": 100,
+     "xy": [
+      540,
+      864
+     ],
+     "painted": true
+    },
+    {
+     "show": "1,000,000",
+     "size": 223.38,
+     "xy": [
+      520.0,
+      975.0
+     ],
+     "in": "cut",
+     "at": "million-2"
+    },
+    {
+     "say": "Not a",
+     "size": 120,
+     "xy": [
+      221.7,
+      1145
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "thousand.",
+     "size": 100,
+     "xy": [
+      540,
+      864
+     ],
+     "painted": true
+    },
+    {
+     "show": "1,000",
+     "size": 406.62,
+     "xy": [
+      520.0,
+      1327.5
+     ],
+     "in": "cut",
+     "at": "thousand-2"
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "42",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.24697,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "42",
+     "at": "start",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.64738,
+     "dx": 0.0,
+     "dy": 140.0
+    },
+    {
+     "do": "move",
+     "of": "42",
+     "at": "not-5",
+     "over": 6,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 0.64637,
+     "dx": 0.0,
+     "dy": -350.0
+    },
+    {
+     "do": "stretch",
+     "of": "1000000",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.84094,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "1000",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.61143,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "strike",
+     "of": "1000000",
+     "at": "million+5",
+     "colour": "accent",
+     "by": 34
+    },
+    {
+     "do": "strike",
+     "of": "1000",
+     "at": "thousand+5",
+     "colour": "accent",
+     "by": 46
+    }
+   ],
+   "enter": "cut",
+   "ground": "night",
+   "text": "paper"
+  },
+  {
+   "lines": [
+    {
+     "say": "That is what",
+     "size": 150,
+     "colour": "ink",
+     "in": "cut"
+    },
+    {
+     "say": "doubling",
+     "size": 250,
+     "colour": "ink",
+     "in": "slam"
+    },
+    {
+     "say": "does.",
+     "size": 250,
+     "colour": "ink",
+     "in": "slam"
+    }
+   ],
+   "acts": [],
+   "enter": "cut",
+   "ground": "night",
+   "text": "paper",
+   "paint": "double_words",
+   "note": {
+    "word": "fold",
+    "at": [
+     "is",
+     "what",
+     "doubling",
+     "doubling+6",
+     "does",
+     "does+6"
+    ],
+    "first": [
+     540,
+     864,
+     1000,
+     1500
+    ],
+    "other": "paper",
+    "colour": "accent",
+    "over": 6
+   },
+   "gap": 84,
+   "marks": [
+    {
+     "do": "box",
+     "of": [
+      "that",
+      "is",
+      "what"
+     ],
+     "at": "start",
+     "over": 1,
+     "pad": 30,
+     "colour": "paper"
+    },
+    {
+     "do": "box",
+     "of": "doubling",
+     "at": "doubling-2",
+     "over": 3,
+     "pad": 30,
+     "colour": "paper"
+    },
+    {
+     "do": "box",
+     "of": "does",
+     "at": "does-2",
+     "over": 3,
+     "pad": 30,
+     "colour": "paper"
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "It looks like",
+     "size": 120,
+     "xy": [
+      397.171875,
+      700
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "nothing,",
+     "size": 240.22,
+     "xy": [
+      520.0,
+      830.0
+     ],
+     "in": "cut",
+     "colour": "accent"
+    },
+    {
+     "say": "nothing,",
+     "size": 240.22,
+     "xy": [
+      520.0,
+      944.0
+     ],
+     "in": "cut",
+     "colour": "accent"
+    },
+    {
+     "say": "nothing.",
+     "size": 239.22,
+     "xy": [
+      520.0,
+      1148.0
+     ],
+     "in": "cut",
+     "colour": "accent"
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "nothing",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.27599,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "nothing#2",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.55197,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "nothing#3",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.22348,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "fade",
+     "of": [
+      "it",
+      "looks",
+      "like"
+     ],
+     "at": "nothing#3+10",
+     "over": 4
+    },
+    {
+     "do": "move",
+     "of": "nothing",
+     "at": "nothing#3+10",
+     "over": 5,
+     "ease": "in",
+     "sx": 1.0,
+     "sy": 0.0414,
+     "dx": 0.0,
+     "dy": 34.5
+    },
+    {
+     "do": "move",
+     "of": "nothing#2",
+     "at": "nothing#3+10",
+     "over": 5,
+     "ease": "in",
+     "sx": 1.0,
+     "sy": 0.0414,
+     "dx": 0.0,
+     "dy": -79.5
+    },
+    {
+     "do": "move",
+     "of": "nothing#3",
+     "at": "nothing#3+10",
+     "over": 5,
+     "ease": "in",
+     "sx": 1.0,
+     "sy": 0.04588,
+     "dx": 0.0,
+     "dy": -283.5
+    },
+    {
+     "do": "fade",
+     "of": [
+      "nothing",
+      "nothing#2",
+      "nothing#3"
+     ],
+     "at": "nothing#3+15",
+     "over": 1
+    }
+   ],
+   "enter": "cut",
+   "shapes": [
+    {
+     "kind": "rect",
+     "x": 520,
+     "y": 864.5,
+     "w": 860,
+     "h": 9,
+     "colour": "accent",
+     "in": "cut",
+     "at": "nothing#3+14"
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "And then it is",
+     "size": 110,
+     "xy": [
+      394.425,
+      340
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "everything.",
+     "size": 100,
+     "xy": [
+      540,
+      864
+     ],
+     "painted": true
+    },
+    {
+     "show": "every",
+     "size": 368.31,
+     "xy": [
+      520.0,
+      859.5
+     ],
+     "in": "cut",
+     "at": "everything-1",
+     "colour": "paper"
+    },
+    {
+     "show": "thing.",
+     "size": 339.92,
+     "xy": [
+      520.0,
+      869.5
+     ],
+     "in": "cut",
+     "at": "everything-1",
+     "colour": "paper"
+    }
+   ],
+   "acts": [
+    {
+     "do": "colour",
+     "of": [
+      "and",
+      "then",
+      "it",
+      "is"
+     ],
+     "at": "everything-2",
+     "colour": "paper",
+     "over": 1
+    },
+    {
+     "do": "stretch",
+     "of": "every",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.03093,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "thing",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.03229,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "every",
+     "at": "everything-1",
+     "over": 7,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.70468,
+     "dx": 0.0,
+     "dy": -187.5
+    },
+    {
+     "do": "move",
+     "of": "thing",
+     "at": "everything-1",
+     "over": 7,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.77947,
+     "dx": 0.0,
+     "dy": 322.5
+    }
+   ],
+   "enter": "clear",
+   "shapes": [
+    {
+     "kind": "rect",
+     "x": 520,
+     "y": 864.5,
+     "w": 860,
+     "h": 9,
+     "colour": "accent",
+     "in": "cut",
+     "until": "everything-1"
+    },
+    {
+     "kind": "rect",
+     "x": 540,
+     "y": 960,
+     "w": 1300,
+     "h": 2300,
+     "colour": "accent",
+     "in": "cut",
+     "at": "everything-1"
+    }
+   ],
+   "camera": [
+    {
+     "do": "shake",
+     "at": "everything+2",
+     "power": 34,
+     "over": 14
+    },
+    {
+     "at": "everything+5",
+     "zoom": 1.08,
+     "over": 30,
+     "ease": "out",
+     "on": [
+      530,
+      880
+     ]
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "So if your",
+     "size": 110,
+     "xy": [
+      540,
+      700
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "*small* thing",
+     "size": 110,
+     "xy": [
+      540,
+      825
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "still looks",
+     "size": 110,
+     "xy": [
+      540,
+      950
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "small,",
+     "size": 110,
+     "xy": [
+      540,
+      1075
+     ],
+     "in": "cut",
+     "colour": "accent"
+    }
+   ],
+   "acts": [
+    {
+     "do": "shrink",
+     "of": "small#2",
+     "at": "small#2+4",
+     "scale": 0.6,
+     "over": 8
+    }
+   ],
+   "enter": "cut"
+  },
+  {
+   "lines": [
+    {
+     "say": "maybe it is",
+     "size": 192.43,
+     "xy": [
+      520.0,
+      644.0
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "not",
+     "size": 563.93,
+     "xy": [
+      520.0,
+      732.0
+     ],
+     "in": "cut",
+     "colour": "accent"
+    },
+    {
+     "say": "failing.",
+     "size": 279.7,
+     "xy": [
+      520.0,
+      1205.0
+     ],
+     "in": "cut"
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "maybe",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 4.51216,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "it",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 4.51216,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "is",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 4.51216,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "maybe",
+     "at": "not-4",
+     "over": 5,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.21676,
+     "dx": 0.0,
+     "dy": -260.0
+    },
+    {
+     "do": "move",
+     "of": "it",
+     "at": "not-4",
+     "over": 5,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.21676,
+     "dx": 0.0,
+     "dy": -260.0
+    },
+    {
+     "do": "move",
+     "of": "is",
+     "at": "not-4",
+     "over": 5,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.21676,
+     "dx": 0.0,
+     "dy": -260.0
+    },
+    {
+     "do": "stretch",
+     "of": "not",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.0865,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "not",
+     "at": "not-1",
+     "over": 5,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 0.9861,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "failing",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.70041,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "lean",
+     "of": "failing",
+     "at": "failing+3",
+     "turn": 8,
+     "over": 6,
+     "ease": "in"
+    },
+    {
+     "do": "lean",
+     "of": "failing",
+     "at": "failing+10",
+     "turn": 0,
+     "over": 6
+    }
+   ],
+   "enter": "cut"
+  },
+  {
+   "lines": [
+    {
+     "say": "Maybe you are only on",
+     "size": 93.3,
+     "xy": [
+      520.0,
+      339.0
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "fold seven.",
+     "size": 189.01,
+     "xy": [
+      520.0,
+      552.0
+     ],
+     "in": "cut",
+     "colour": "accent"
+    },
+    {
+     "row": "dots",
+     "n": 42,
+     "cols": 7,
+     "lit": 7,
+     "xy": [
+      520,
+      1118
+     ],
+     "w": 902,
+     "h": 773,
+     "at": "start",
+     "over": 10,
+     "until": "seven-2",
+     "colour": "accent"
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "maybe",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.3333,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "you",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.3333,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "are",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.3333,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "only",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.3333,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "on",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.3333,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "fold",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.78077,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "stretch",
+     "of": "seven",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 1.78077,
+     "dx": 0.0,
+     "dy": 0.0
+    }
+   ],
+   "enter": "cut"
+  },
+  {
+   "lines": [
+    {
+     "say": "Keep",
+     "size": 468.66,
+     "xy": [
+      520.0,
+      864.0
+     ],
+     "in": "cut"
+    },
+    {
+     "say": "folding.",
+     "size": 254.81,
+     "xy": [
+      520.0,
+      1400.0
+     ],
+     "in": "cut",
+     "colour": "accent"
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "keep",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 3.11145,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "keep",
+     "at": "folding-4",
+     "over": 6,
+     "ease": "hard",
+     "sx": 1.0,
+     "sy": 1.38287,
+     "dx": 0.0,
+     "dy": -320.0
+    },
+    {
+     "do": "stretch",
+     "of": "folding",
+     "at": "start-1",
+     "over": 1,
+     "ease": "soft",
+     "sx": 1.0,
+     "sy": 0.38287,
+     "dx": 0.0,
+     "dy": 0.0
+    },
+    {
+     "do": "move",
+     "of": "folding",
+     "at": "folding+2",
+     "over": 4,
+     "ease": "back",
+     "sx": 1.0,
+     "sy": 0.74181,
+     "dx": 0.0,
+     "dy": -37.5
+    },
+    {
+     "do": "move",
+     "of": "folding",
+     "at": "folding+7",
+     "over": 4,
+     "ease": "back",
+     "sx": 1.0,
+     "sy": 1.47405,
+     "dx": 0.0,
+     "dy": -76.5
+    },
+    {
+     "do": "move",
+     "of": "folding",
+     "at": "folding+12",
+     "over": 4,
+     "ease": "back",
+     "sx": 1.0,
+     "sy": 2.9481,
+     "dx": 0.0,
+     "dy": -154.0
+    }
+   ],
+   "enter": "cut"
+  }
+ ]
+}

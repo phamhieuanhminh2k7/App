@@ -28,8 +28,9 @@ def takes():
     for root in dict.fromkeys((APP, main_app())):
         found = {}
         for j in glob.glob(os.path.join(root, "cache", "voices", "*.json")):
+            if j.endswith(".words.json"): continue                           # the word times beside a take are not takes
             try: t = json.load(open(j, encoding="utf-8")).get("text")
-            except (OSError, ValueError): continue
+            except (OSError, ValueError, AttributeError): continue      # <take>.words.json is a list, not a take
             w = j[:-5] + ".wav"
             for k, (_, say) in enumerate(LINES):
                 if t == say and os.path.isfile(w) and os.path.getsize(w) > 20000: found.setdefault(k, w)

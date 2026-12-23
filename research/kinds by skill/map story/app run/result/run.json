@@ -1,0 +1,45 @@
+{
+ "credits": 1640,
+ "steps": {
+  "writer.0": {
+   "credits": 58,
+   "seconds": 26,
+   "tries": null
+  },
+  "fact_judge.0": {
+   "credits": 35,
+   "seconds": 9,
+   "tries": null
+  },
+  "narrator.0": {
+   "credits": 14,
+   "seconds": 160,
+   "tries": null
+  },
+  "film_writer.0": {
+   "credits": 1212,
+   "seconds": 529,
+   "tries": null
+  },
+  "draft.0": {
+   "credits": 0,
+   "seconds": 1577,
+   "tries": null
+  },
+  "picture_judge.0": {
+   "credits": 233,
+   "seconds": 36,
+   "tries": null
+  },
+  "shoot.0": {
+   "credits": 0,
+   "seconds": 288,
+   "tries": null
+  },
+  "final_judge.0": {
+   "credits": 88,
+   "seconds": 129,
+   "tries": null
+  }
+ }
+}

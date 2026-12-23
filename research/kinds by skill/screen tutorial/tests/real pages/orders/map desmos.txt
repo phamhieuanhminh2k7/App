@@ -1,3 +1,30 @@
-ORDER WRONG: the page is open but "ready" (".dcg-expressionitem, .dcg-container") never came
-(map: 18 s)
-STOPPED: the page was not filmed to the end
+
+(map: 25 s)
+page: Desmos | Graphing Calculator | picture: C:\Users\Quan\kinds-work\screen tutorial\real pages map desmos\map\p00000.jpg
+      #dcg-header-container   [div] at 0,0 700x46 letters 14
+CLICK text=Open File (ctrl+o)   [button] at 2,0 40x46
+      text=Untitled Graph   or #dcg-graph-title-text   [div] at 55,13 103x20 letters 16
+CLICK text=Save   [button] at 170,6 64x34 letters 14
+CLICK text=Log In   [button] at 338,5 65x35 letters 14
+CLICK text=Sign Up   [button] at 412,5 77x35 letters 14
+CLICK text=Math Art Contest   or #dcg-popover-anchor--95cf77ba-8a3c-40bc-a888-36952f852826   [div] at 498,0 40x46
+CLICK text=Share Graph   or #dcg-popover-anchor--345410ef-d268-4712-857d-22b398a6ade4   [div] at 538,0 40x46
+CLICK text=Help   or #dcg-popover-anchor--775e93ac-9b8b-46c5-8da0-b644815b2ec9   [div] at 578,0 40x46
+CLICK text=Language   or #dcg-popover-anchor--782be0de-01d2-4bdf-a10b-b2c57b4279a0   [div] at 618,0 40x46
+CLICK text=Tools   or #dcg-popover-anchor--357e097e-5449-42f7-86bb-861e5b776a63   [div] at 658,0 40x46
+      #graph-container   [div] at 0,46 700x724 letters 16
+CLICK text=Add Item   or #dcg-popover-anchor--d6f0270a-c7b7-4633-a8d2-32061b7e7c5a   [div] at 4,50 40x40
+CLICK text=Undo   [button] at 104,50 40x40
+CLICK text=Redo   [button] at 142,50 40x40
+CLICK text=Edit Expression List   [button] at 237,50 40x40
+CLICK text=Hide Expression List   [button] at 275,50 40x40
+CLICK text=Expression 1   [div] at 0,93 319x56 letters 10
+CLICK text=Delete: Expression 1   [div] at 288,94 30x34
+CLICK text=Close Message   [i] at 259,659 30x30
+CLICK text=Log in   [button] at 79,661 51x27 letters 15
+CLICK text=sign up   [button] at 143,661 59x27 letters 15
+CLICK text=Graph Settings   or #dcg-popover-anchor--44fb6987-4e7e-49d0-9d16-bf1d5d26d716   [div] at 658,51 37x37
+CLICK text=Zoom In   [button] at 659,94 36x35
+CLICK text=Zoom Out   [button] at 659,129 36x35
+CLICK text=Show Keypad   [div] at 5,724 77x41
+      #whitebg   [img] at 0,60 1x1

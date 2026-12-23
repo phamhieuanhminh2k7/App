@@ -1,0 +1,10 @@
+--- the kit's check
+14.6 s, 438 pictures, 1 scenes of 14.6 to 14.6 s; movement 0.00 (mean change of a picture)
+4 things to look at:
+EMPTY  0.00-14.60 s  scene 1: the lowest third of the picture is one bare colour
+EMPTY  0.00-14.60 s  scene 1: the part under the subtitles (y 1530 to 1880) of the picture is one bare colour
+STILL  1.00-14.60 s  scene 1: nothing moves for 13.6 s
+EMPTY  1.00-14.60 s  scene 1: the upper third of the picture is one bare colour
+--- the longer check: 2 more
+LONG SCENE  0.00-14.60 s  scene 1: 14.6 s: a new picture is due after 6
+QUIET LONG  0.00-14.60 s  scene 1: nothing new for 14.6 s, only small life; rests are 0.5 to 1.5 s

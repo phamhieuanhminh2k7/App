@@ -1,0 +1,9 @@
+{"title": "Can people read your text?", "start": "https://webaim.org/resources/contrastchecker/", "stage": [700, 770], "ready": "#Hex1", "pointer": [560, 700],
+ "open": {"say": "Grey text looks elegant, until nobody can read it. This free page checks it for you.", "show": 3},
+ "steps": [
+  {"say": "Open the *Contrast Checker* from WebAIM and ^scroll down to the two colours.", "do": "scroll", "at": "body", "by": [0, 440], "look": "all"},
+  {"say": "On the left, ^type the colour of your text. This one is a light grey.", "do": "type", "at": "#Hex1", "words": "AAAAAA", "enter": true, "see": {"js": "document.querySelector('#ratio').innerText.startsWith('2.3')"}, "look": "#ratioContainer", "mark": "#ratio", "label": "too low"},
+  {"say": "Two point three to one. Below it, *Normal Text* gets the word *Fail*.", "do": "hover", "at": "#normalAA", "near": 1.6, "point": [1.3, 0.7], "look": "#normalAA", "mark": ["#normalAA", "#normalAAA"], "spot": false},
+  {"say": "So take a darker grey and ^type it in the same place.", "do": "type", "at": "#Hex1", "words": "555555", "enter": true, "see": {"js": "document.querySelector('#normalAAA').innerText=='Pass'"}, "look": "#ratioContainer", "mark": "#ratio", "label": "much better"},
+  {"say": "Still grey, but now both lines say *Pass*.", "do": "hover", "at": "#normalAA", "near": 1.6, "point": [1.3, 0.7], "look": "#normalAA", "mark": ["#normalAA", "#normalAAA"], "spot": false}],
+ "end": {"say": "Normal text needs four point five or more."}}

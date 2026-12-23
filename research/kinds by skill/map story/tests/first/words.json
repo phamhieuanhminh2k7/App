@@ -1,0 +1,131 @@
+{
+ "length": 10.14,
+ "estimated": true,
+ "words": [
+  {
+   "word": "Every",
+   "start": 0.15,
+   "end": 0.54
+  },
+  {
+   "word": "ship",
+   "start": 0.54,
+   "end": 0.88
+  },
+  {
+   "word": "from",
+   "start": 0.88,
+   "end": 1.21
+  },
+  {
+   "word": "Shanghai",
+   "start": 1.21,
+   "end": 1.76
+  },
+  {
+   "word": "to",
+   "start": 1.76,
+   "end": 1.99
+  },
+  {
+   "word": "Rotterdam",
+   "start": 1.99,
+   "end": 2.6
+  },
+  {
+   "word": "wants",
+   "start": 2.6,
+   "end": 2.99
+  },
+  {
+   "word": "to",
+   "start": 2.99,
+   "end": 3.21
+  },
+  {
+   "word": "go",
+   "start": 3.21,
+   "end": 3.44
+  },
+  {
+   "word": "through",
+   "start": 3.44,
+   "end": 3.94
+  },
+  {
+   "word": "the",
+   "start": 3.94,
+   "end": 4.22
+  },
+  {
+   "word": "Suez",
+   "start": 4.22,
+   "end": 4.55
+  },
+  {
+   "word": "Canal.",
+   "start": 4.55,
+   "end": 4.94
+  },
+  {
+   "word": "Close",
+   "start": 5.21,
+   "end": 5.6
+  },
+  {
+   "word": "it,",
+   "start": 5.6,
+   "end": 5.83
+  },
+  {
+   "word": "and",
+   "start": 5.94,
+   "end": 6.22
+  },
+  {
+   "word": "the",
+   "start": 6.22,
+   "end": 6.5
+  },
+  {
+   "word": "ship",
+   "start": 6.5,
+   "end": 6.84
+  },
+  {
+   "word": "has",
+   "start": 6.84,
+   "end": 7.12
+  },
+  {
+   "word": "to",
+   "start": 7.12,
+   "end": 7.35
+  },
+  {
+   "word": "go",
+   "start": 7.35,
+   "end": 7.57
+  },
+  {
+   "word": "around",
+   "start": 7.57,
+   "end": 8.02
+  },
+  {
+   "word": "all",
+   "start": 8.02,
+   "end": 8.3
+  },
+  {
+   "word": "of",
+   "start": 8.3,
+   "end": 8.53
+  },
+  {
+   "word": "Africa.",
+   "start": 8.53,
+   "end": 8.97
+  }
+ ]
+}

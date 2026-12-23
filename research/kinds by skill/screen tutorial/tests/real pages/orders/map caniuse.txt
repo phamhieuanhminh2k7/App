@@ -1,3 +1,36 @@
-ORDER WRONG: the page is open but "ready" ("input") never came
-(map: 24 s)
-STOPPED: the page was not filmed to the end
+
+(map: 16 s)
+page: Can I use... Support tables for HTML5, CSS3, etc | picture: C:\Users\Quan\kinds-work\screen tutorial\real pages map caniuse\map\p00000.jpg
+      #main   [div] at 3,0 679x2060 letters 16
+      text=Home News Compare browsers About   or #tab-container   [nav] at 17,0 651x52 letters 20
+CLICK text=Home   [a] at 17,0 83x52 letters 20
+CLICK text=News   [a] at 103,0 77x52 letters 20
+CLICK text=Compare browsers   [a] at 383,0 199x52 letters 20
+CLICK text=About   [a] at 586,0 82x52 letters 20
+CLICK text=Can I use   [a] at 89,80 99x32 letters 24
+CLICK #feat_search   or input[name="search"]   [input:text] at 194,78 268x37 letters 24
+CLICK text=Settings   [button] at 485,81 112x35 letters 20
+      #home   [section] at 17,146 651x1228 letters 16
+CLICK text=Index of features   [a] at 17,146 495x38 letters 16
+CLICK text=Filter features   [button] at 527,146 141x38 letters 16
+      text=Latest features   [h4] at 17,195 147x59 letters 22
+CLICK text=Lazy loading via attribute for video & audio   [a] at 39,276 319x22 letters 16
+CLICK text=CSS Grid Lanes   [a] at 39,306 112x22 letters 16
+CLICK text=CSS if() function   [a] at 39,336 117x22 letters 16
+CLICK text=View Transitions (cross-document)   [a] at 39,367 256x22 letters 16
+CLICK text=WebAssembly Import/Export of Mutable Globals   [a] at 39,397 300x44 letters 16
+      text=Most searched features   [h4] at 408,195 234x59 letters 22
+CLICK text=AVIF   [a] at 433,276 32x22 letters 16
+CLICK text=WebP   [a] at 433,306 43x22 letters 16
+CLICK text=CSS Grid   [a] at 433,336 64x22 letters 16
+CLICK text=dvh (Small, Large, and Dynamic viewport units)   [a] at 433,367 232x44 letters 16
+CLICK text=Flexbox   [a] at 433,420 58x22 letters 16
+      text=Test a feature   [h4] at 17,472 136x59 letters 22
+CLICK text=BrowserStack   [a] at 178,548 101x22 letters 16
+CLICK text=IE 11   [a] at 39,675 36x22 letters 16
+CLICK text=Safari 17   [a] at 39,705 65x22 letters 16
+CLICK text=Safari on iPhone 14   [a] at 197,675 145x22 letters 16
+CLICK text=Chrome on Galaxy S23   [a] at 197,705 169x22 letters 16
+      text=Did you know?   [h4] at 408,472 143x59 letters 22
+CLICK text=vote to have it included   [a] at 408,596 174x22 letters 16
+CLICK text=submit it yourself   [a] at 478,644 130x22 letters 16

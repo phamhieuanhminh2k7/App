@@ -9,13 +9,13 @@ You write ONE file, the **score** (JSON). Code sets the letters, puts every word
 
     K="research/kinds by skill/words on screen/tool/kinetic.py"
     python "$K" check score.json                 WRONG lines must go; think about every note
-    python "$K" look  score.json out.png 1,2,3   pictures of those screens, one per new word (12 screens at most in one go)
-    python "$K" make  score.json out.mp4         the film with the voice, "out sheet.png" (a picture a second), and what was measured (2 to 8 minutes: run it in the background)
+    python "$K" look  score.json out.png 1,2,3   pictures of those screens, one per new word (5 screens in one go, else they get tiny)
+    python "$K" make  score.json out.mp4         the film with the voice, "out sheet.png" (a picture a second), and what was measured (1 to 15 minutes, by how busy the PC is: start it with your shell tool's own background switch, not with `&` or `nohup`; one film at a time to one name)
 
 The word times come as a file (`times.json`, with the sound's name inside). No voice yet: `python "$K" time script.txt times.json` guesses them. Voice: `voice/make_voice.py` beside the tool's folder (once per script; its head says how); it also corrects the times: the machine that hears words puts a word after a pause up to 1.5 seconds too early.
 
 ## The way of working
-1. **Read the script as thoughts.** Cut it into 16 to 26 screens; one thought = one screen, 2 to 7 words. A screen ends where the voice pauses. Never leave one short word for a screen of its own.
+1. **Read the script as thoughts.** Cut it into 16 to 26 screens; one thought = one screen, 2 to 7 words. A screen ends where the voice pauses (a sentence end), so a fast sentence may put 10 words on one screen. The last word of a screen has to stay 14 frames after it is heard (the check counts); too short = give the word to the next screen, or take the next words onto this one. Never leave one short word for a screen of its own.
 2. **Find the story's 2 or 3 turns.** Only there the ground changes colour (quiet ground > loud ground > dark > quiet again at the end).
 3. **Choose the hero**: one word or number that comes back, bigger, and in the last screen.
 4. **Give each screen its picture** from the table below: at least 6 screens must ACT their meaning. A stranger without sound should get it.
@@ -35,9 +35,9 @@ The word times come as a file (`times.json`, with the sound's name inside). No v
 ```
 **Every spoken word stands on one screen, once, in the voice's order**, written as in the script. `*word*` = stressed (accent colour; on a poster its line is more than twice as high). One stressed line per screen.
 
-**`"poster": true` is the usual screen.** Every line gets the full width and the lines share the whole height; a line alone stands giant and makes room when the next comes. You give no sizes. Best with 2 to 4 lines of 1 to 3 words. Without `poster` the lines are a small pile in the middle: for the quiet moments (`size` 100 to 150, or s, m, l, xl, fill).
+**`"poster": true` is the usual screen.** Every line gets the full width and the lines share the whole height; a line alone stands giant and makes room when the next comes. You give no sizes. Two of three screens are posters. Best with 2 to 4 lines of 1 to 3 words. **Little words (and, at, the, it is, so, to) never stand alone on a line**: they would be the biggest thing on the screen; put them before the next word ("and *everybody*"). Without `poster` the lines are a small pile in the middle: for the quiet moments (`size` 100 to 150, or s, m, l, xl, fill; a line too long for the width is shrunk, so at most 4 words, or 2 lines).
 
-**A line** is a text or an object: `say` (spoken) or `show` (nobody says it; needs `at`), `colour`, `size`, `font` (impact, narrow, black, serif italic ...), `in` (pop, cut, rise, drop, slam, left, right, letters, grow, stretch), `weight` (its share of a poster's height), `align`, `gap`, `turn` and `xy` [x, y] (placed freely, only without poster). `[word]` = the word from the screen before stays and moves here (not spoken); `{word}` = the same and spoken again; both only after `clear`. `Twenty-three:=23` = the voice says the first, the picture shows the second.
+**A line** is a text or an object: `say` (spoken) or `show` (nobody says it; needs `at`), `colour`, `size`, `font` (impact, narrow, black, serif italic ...), `in` (pop, cut, rise, drop, slam, left, right, letters, grow, stretch), `weight` (its share of a poster's height), `align`, `gap`, `turn` and `xy` [x, y] (its middle there; only without poster; it is NOT shrunk to fit and ignores the other lines: rarely needed). `[word]` = the word from the screen before stays and moves here (not spoken); `{word}` = the same and spoken again; both only after `clear`. `Twenty-three:=23` = the voice says the first, the picture shows the second.
 Rows instead of words, `{"row": ...}`: `bar` (from, to 0-1, h, at) | `dots` (n, lit, cols, h, `at` they come, `until` the lit ones light up) | `count` (from, to, format "{:,.0f} m", h, `at`, `until` the word on which it ends) | `space` (h).
 
 **A moment** (`at`, `until`): "fold" when that word is heard; "fold#2" the second "fold" of the screen; "fold+6" six frames later (30 frames = 1 s); "start", "end-10". Left out = when the word itself is heard.
@@ -46,7 +46,7 @@ Rows instead of words, `{"row": ...}`: `bar` (from, to 0-1, h, at) | `dots` (n, 
 
 **acts** `{"do", "of": word, list or "all", "at"}`: grow, shrink, dim, fade, colour, lift, fall, shake, punch, press, stretch, lean, split, strike, repeat (n, dy), scatter, letters, move. Also `over` (frames), `scale`, `sx`, `sy`, `dx`, `dy`, `turn`, `alpha`, `colour`, `ease` (out, in, soft, back, hard, bounce), `every`.
 **marks** `{"do": underline, strike, ring or box, "of", "at", "colour"}`. **shapes**: `{"kind": rect (x, y, w, h), circle (x, y, r), ring, line, arrow (x, y, x2, y2, thick), "colour", "at", "until", "moves": [{"at", "dx", "dy", "scale", "over"}]}`, x, y = middle, picture 1080 x 1920. **camera**: `[{"do": "punch", "at": word}, {"do": "shake", "at": word}, {"at": word, "zoom": 1.5, "on": word, "over": 14}]`.
-Full list, painted moves and how to write your own: `tool/CARD.md`.
+Full list, painted moves and how to draw something of your own with a small Python function (`paint`): `research/kinds by skill/words on screen/tool/CARD.md`. **The words are the picture.** No drawn people, faces, clothes or doors: cheap little figures push the words aside and look poor (seen in two test films). Simple shapes only (dots, bars, circles, lines, blocks, at most staring eyes), in 4 screens at most; `paint` only when no act can say it. In every drawing call x, y is the MIDDLE of the thing.
 
 ## What to show when
 | The words | The picture |
@@ -75,8 +75,10 @@ Colour sets that work (ground, text, accent): paper as above; night #12131A #F2E
 - Words painted by a function (`painted`, `paint`) are checked by nobody: look at them.
 - Contrast under 4.5 only for giant words. Words stay in x 90-950, y 288-1440.
 - At most one movement at a time besides the arriving word. Move with a reason.
+- After a loud screen the next one must not begin with one small word in an empty picture: make it a poster (a first line alone then stands large).
 - Facts: write only what a source says; a wrong number is the worst fault.
 - The picture reader cannot open files in the app's folder (accents in its name): write pictures to look at into `C:/Users/Quan/kinds-work/words/see/`. Write files with relative paths from the shell.
 
-## Not proven
-Nobody has watched these films move or listened to them: judged from pictures and numbers. All voices tried: two of Google's, English.
+## What is proven, and what is not
+Four fresh agents (two on Sonnet, two on Haiku) made a whole usable film from this skill at their first try; the app's own agents made one for 874 credits (`research/kinds by skill/words on screen/app run/`). Weakest point of all: the half second in which a new screen shows only its first word.
+Nobody has watched these films move or listened to them: judged from pictures and numbers. Tried only in English, with three of Google's voices.

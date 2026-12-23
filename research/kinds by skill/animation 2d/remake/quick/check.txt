@@ -1,0 +1,20 @@
+48.3 s, 1449 pictures, 27 scenes of 0.6 to 3.8 s; movement 4.87 (mean change of a picture)
+18 things to look at:
+WORD SAID TWICE  0.00-0.03 s  scene 1: at() takes the FIRST line of a word. Did you mean it? "this" taken from line 1, also in 12; "tree" taken from line 1, also in 7, 12; "cannot" taken from line 2, also in 4; "water" taken from line 2, also in 3, 5, 9, 10; "leaves" taken from line 3, also in 8, 11; "bubbles" taken from line 4, also in 10; "freeze" taken from line 4, also in 9. Another line: at("12:this")
+WORDS AT THE EDGE  0.97-1.10 s  scene 2: "R.I.P." is 404 points too near the edge or outside
+HALF OUT  0.97-1.77 s  scene 2: "stone" rests with 74% of it outside the picture
+HALF OUT  3.17-4.33 s  scene 4: "dog" rests with 22% of it outside the picture
+FACE UNDER THE SUBTITLES  7.17-7.60 s  scene 6: 100% of a face lies in the band y 1385 to 1515
+FACE UNDER THE SUBTITLES  13.30-13.73 s  scene 9: 100% of a face lies in the band y 1385 to 1515
+WORDS TOO SHORT  15.33-15.90 s  scene 9: "air" is there for 0.57 s; 0.7 s to read it
+SMALL  17.27-20.23 s  scene 11: the largest named thing is only 422 points high: bring the main thing to 600 to 950, or go closer with g.cam
+THERE AT ONCE  17.33-17.40 s  scene 11: "big" stands there from one picture to the next; pop() or out() brings it
+FACE UNDER THE SUBTITLES  18.40-18.80 s  scene 11: 94% of a face lies in the band y 1385 to 1515
+FACE UNDER THE SUBTITLES  19.77-20.23 s  scene 11: 32% of a face lies in the band y 1385 to 1515
+HALF OUT  24.03-26.10 s  scene 13: "tree" rests with 21% of it outside the picture
+WORDS TOO SHORT  25.37-26.10 s  scene 13: "TO DO" is there for 0.73 s; 0.9 s to read it
+SMALL  38.47-40.07 s  scene 20: the largest named thing is only 407 points high: bring the main thing to 600 to 950, or go closer with g.cam
+WORDS TOO SHORT  42.07-42.63 s  scene 22: "SPRING" is there for 0.57 s; 0.7 s to read it
+WORDS AT THE EDGE  44.50-44.67 s  scene 24: "R.I.P." is 405 points too near the edge or outside
+HALF OUT  44.50-45.33 s  scene 24: "stone" rests with 73% of it outside the picture
+OVER EACH OTHER  46.30-47.30 s  scene 26: "owl" and "tree" cover each other by 100% (of the smaller one)

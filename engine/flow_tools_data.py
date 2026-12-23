@@ -130,7 +130,7 @@ def plain(files, d, name):
 def own(job): d = os.path.join(job.run.folder, "flow", "data"); os.makedirs(d, exist_ok=True); return d
 @tool("data_draft", "Sheets of the moments of a data story that matter (after each change, in the middle of each movement, before the next change), and what code found")
 def data_draft(job, maker):
-    d = story(job); job.tell("Draws the stills"); ok, F, out = kit(job, d, "stills", 1500)
+    d = story(job); job.tell("Draws the stills"); ok, F, out = kit(job, d, "stills", 700)
     if not ok: raise Broke("the story cannot be drawn: " + "; ".join(F[:4]))
     P = plain(sorted(glob.glob(os.path.join(d, "out", "stills *.png")), key=lambda f: int(re.search(r"(\d+)\.png$", f)[1])), own(job), "sheet")
     return {**made(job, {"*": content("Found by code: " + ("; ".join(F) or "nothing") + f"\n{len(P)} sheets, their pictures in the order of the film, the second in yellow.", P)}), "said": f"{len(P)} sheets, {len(F)} things found by code"}

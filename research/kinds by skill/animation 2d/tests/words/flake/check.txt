@@ -1,0 +1,4 @@
+18.0 s, 539 pictures, 5 scenes of 2.7 to 4.6 s; movement 2.00 (mean change of a picture)
+2 things to look at:
+WORD SAID MORE THAN ONCE: at() takes the first one. Write at("4:word") or at("word", 2) if you mean another: grows (line 3, line 4)
+WORDS AT THE EDGE  0.83-1.23 s  scene 1: "WHY" is 7 points too near the edge or outside

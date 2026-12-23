@@ -1,0 +1,570 @@
+{
+ "style": "night",
+ "words": "words.json",
+ "places": {
+  "Changi": [
+   103.989,
+   1.359
+  ],
+  "JFK": [
+   -73.779,
+   40.64
+  ],
+  "Top": [
+   18.08,
+   87.47
+  ],
+  "Pac": [
+   190,
+   10
+  ]
+ },
+ "lines": {
+  "short way": [
+   [
+    103.99,
+    1.36
+   ],
+   [
+    103.84,
+    4.8
+   ],
+   [
+    103.68,
+    8.25
+   ],
+   [
+    103.53,
+    11.7
+   ],
+   [
+    103.36,
+    15.14
+   ],
+   [
+    103.2,
+    18.59
+   ],
+   [
+    103.03,
+    22.03
+   ],
+   [
+    102.84,
+    25.48
+   ],
+   [
+    102.65,
+    28.92
+   ],
+   [
+    102.45,
+    32.36
+   ],
+   [
+    102.22,
+    35.81
+   ],
+   [
+    101.98,
+    39.25
+   ],
+   [
+    101.71,
+    42.69
+   ],
+   [
+    101.42,
+    46.14
+   ],
+   [
+    101.08,
+    49.58
+   ],
+   [
+    100.69,
+    53.02
+   ],
+   [
+    100.23,
+    56.46
+   ],
+   [
+    99.68,
+    59.89
+   ],
+   [
+    99.01,
+    63.33
+   ],
+   [
+    98.15,
+    66.76
+   ],
+   [
+    97.01,
+    70.18
+   ],
+   [
+    95.42,
+    73.59
+   ],
+   [
+    93.03,
+    76.99
+   ],
+   [
+    89,
+    80.35
+   ],
+   [
+    80.82,
+    83.61
+   ],
+   [
+    57.82,
+    86.5
+   ],
+   [
+    -8.1,
+    87.27
+   ],
+   [
+    -46.56,
+    84.86
+   ],
+   [
+    -58.37,
+    81.68
+   ],
+   [
+    -63.58,
+    78.35
+   ],
+   [
+    -66.49,
+    74.97
+   ],
+   [
+    -68.34,
+    71.56
+   ],
+   [
+    -69.63,
+    68.14
+   ],
+   [
+    -70.59,
+    64.71
+   ],
+   [
+    -71.33,
+    61.28
+   ],
+   [
+    -71.92,
+    57.84
+   ],
+   [
+    -72.41,
+    54.41
+   ],
+   [
+    -72.83,
+    50.97
+   ],
+   [
+    -73.19,
+    47.52
+   ],
+   [
+    -73.5,
+    44.08
+   ],
+   [
+    -73.78,
+    40.64
+   ]
+  ],
+  "back way": [
+   [
+    -73.78,
+    40.64
+   ],
+   [
+    -73.5,
+    44.08
+   ],
+   [
+    -73.19,
+    47.52
+   ],
+   [
+    -72.83,
+    50.97
+   ],
+   [
+    -72.41,
+    54.41
+   ],
+   [
+    -71.92,
+    57.84
+   ],
+   [
+    -71.33,
+    61.28
+   ],
+   [
+    -70.59,
+    64.71
+   ],
+   [
+    -69.63,
+    68.14
+   ],
+   [
+    -68.34,
+    71.56
+   ],
+   [
+    -66.49,
+    74.97
+   ],
+   [
+    -63.58,
+    78.35
+   ],
+   [
+    -58.37,
+    81.68
+   ],
+   [
+    -46.56,
+    84.86
+   ],
+   [
+    -8.1,
+    87.27
+   ]
+  ],
+  "straight": [
+   [
+    103.989,
+    1.359
+   ],
+   [
+    180,
+    20.5
+   ],
+   [
+    286.221,
+    40.64
+   ]
+  ]
+ },
+ "camera": [
+  {
+   "at": 0,
+   "look": [
+    188,
+    20
+   ],
+   "wide": 26000,
+   "flat": true,
+   "cut": true
+  },
+  {
+   "at": 5.3,
+   "look": [
+    20,
+    62
+   ],
+   "wide": 10500,
+   "tilt": 0,
+   "cut": true
+  },
+  {
+   "at": 8.7,
+   "look": "Changi",
+   "wide": 4500,
+   "tilt": 30,
+   "take": 2,
+   "up": 0.12
+  },
+  {
+   "at": "Follow",
+   "follow": "short way",
+   "wide": 5000,
+   "tilt": 30,
+   "take": 1.4
+  },
+  {
+   "at": "Pole",
+   "look": "Top",
+   "wide": 6000,
+   "tilt": 45,
+   "take": 1.6
+  },
+  {
+   "at": "Canada",
+   "look": [
+    -30,
+    68
+   ],
+   "wide": 9000,
+   "tilt": 40,
+   "take": 1.8
+  },
+  {
+   "at": "But",
+   "look": [
+    -160,
+    20
+   ],
+   "wide": 10500,
+   "tilt": 0,
+   "take": 1.4
+  },
+  {
+   "at": "Coming",
+   "look": [
+    -40,
+    60
+   ],
+   "wide": 9000,
+   "tilt": 35,
+   "take": 2
+  },
+  {
+   "at": "pole#2",
+   "look": "Top",
+   "wide": 9000,
+   "tilt": 25,
+   "cut": true
+  },
+  {
+   "at": "Which",
+   "look": "Top",
+   "wide": 9000,
+   "tilt": 30,
+   "take": 1.4
+  },
+  {
+   "at": "flat#2",
+   "look": [
+    188,
+    20
+   ],
+   "wide": 26000,
+   "flat": true,
+   "cut": true
+  }
+ ],
+ "things": [
+  {
+   "do": "dot",
+   "place": "Changi",
+   "text": "Singapore",
+   "color": "yellow",
+   "pulse": true,
+   "at": 0,
+   "until": 8.6,
+   "side": "up"
+  },
+  {
+   "do": "dot",
+   "place": "Changi",
+   "text": "Singapore",
+   "color": "yellow",
+   "pulse": true,
+   "at": "longest",
+   "until": "Follow",
+   "side": "left"
+  },
+  {
+   "do": "dot",
+   "place": "JFK",
+   "text": "New York",
+   "color": "yellow",
+   "pulse": true,
+   "at": "New",
+   "until": 5.2,
+   "side": "left"
+  },
+  {
+   "do": "line",
+   "name": "straight",
+   "points": "straight",
+   "color": "red",
+   "width": 8,
+   "dash": true,
+   "head": "plane",
+   "at": 3,
+   "until": 5.2
+  },
+  {
+   "do": "dot",
+   "place": "Top",
+   "pulse": true,
+   "color": "yellow",
+   "at": "shortest",
+   "until": "Which"
+  },
+  {
+   "do": "label",
+   "text": "top of the world",
+   "place": "Top",
+   "kind": "small",
+   "at": "top",
+   "until": 10
+  },
+  {
+   "do": "label",
+   "text": "longest flight",
+   "place": "Changi",
+   "kind": "tag",
+   "at": 10.5,
+   "until": 12.3
+  },
+  {
+   "do": "label",
+   "text": "Airbus A350",
+   "place": "Changi",
+   "kind": "tag",
+   "at": "Airbus",
+   "until": 14.6
+  },
+  {
+   "do": "line",
+   "name": "short way",
+   "points": "short way",
+   "color": "red",
+   "width": 10,
+   "head": "plane",
+   "at": "Follow",
+   "until": "always",
+   "by": {
+    "26": "Pole",
+    "33": "Canada",
+    "40": "kilometres"
+   }
+  },
+  {
+   "do": "label",
+   "text": "87 N",
+   "place": "Top",
+   "kind": "tag",
+   "color": "yellow",
+   "at": 20.1,
+   "until": 22
+  },
+  {
+   "do": "number",
+   "to": 15349,
+   "after": " km",
+   "at": "15,349",
+   "lands": "kilometres",
+   "until": "But",
+   "y": 285
+  },
+  {
+   "do": "title",
+   "text": "Not always",
+   "at": "But",
+   "until": "always",
+   "y": 285
+  },
+  {
+   "do": "dot",
+   "place": "Pac",
+   "pulse": true,
+   "color": "yellow",
+   "at": "Going",
+   "until": "Coming"
+  },
+  {
+   "do": "label",
+   "text": "Pacific",
+   "place": "Pac",
+   "kind": "sea",
+   "at": 31.4,
+   "until": "Coming"
+  },
+  {
+   "do": "number",
+   "to": 17250,
+   "after": " km",
+   "at": "17,250",
+   "lands": "kilometres#2",
+   "until": "Coming",
+   "y": 285
+  },
+  {
+   "do": "dot",
+   "place": "JFK",
+   "text": "New York",
+   "color": "yellow",
+   "pulse": true,
+   "at": "New#2",
+   "until": "pole#2",
+   "side": "right"
+  },
+  {
+   "do": "line",
+   "name": "back way",
+   "points": "back way",
+   "color": "yellow",
+   "width": 10,
+   "head": "plane",
+   "at": "Coming",
+   "by": {
+    "14": "pole#2"
+   },
+   "until": 43.9
+  },
+  {
+   "do": "title",
+   "text": "18 to 19 hours",
+   "at": "Both",
+   "until": "Which",
+   "y": 285
+  },
+  {
+   "do": "title",
+   "text": "Which is shorter?",
+   "at": "Which",
+   "until": 42,
+   "y": 285
+  },
+  {
+   "do": "line",
+   "name": "straight2",
+   "points": "straight",
+   "color": "red",
+   "width": 8,
+   "dash": true,
+   "head": "plane",
+   "at": "flat#2",
+   "take": 1.2
+  },
+  {
+   "do": "dot",
+   "place": "Changi",
+   "text": "Singapore",
+   "color": "yellow",
+   "pulse": true,
+   "at": "flat#2",
+   "side": "right"
+  },
+  {
+   "do": "dot",
+   "place": "JFK",
+   "text": "New York",
+   "color": "yellow",
+   "pulse": true,
+   "at": "flat#2",
+   "side": "left"
+  }
+ ]
+}

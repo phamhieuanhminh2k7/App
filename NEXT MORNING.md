@@ -14,6 +14,14 @@ wide, and tell him the weekly number).
 | Map story | `.../map story/` | skill written (`.claude/skills/map-story/`), cheap-agent tests made, app run under way | read its folder; if no `REPORT.md`, finish step 5 and write it |
 | 2D explainer | `.../animation 2d/` | skill written (`.claude/skills/explainer-2d/`), cheap-agent tests started | finish step 4 and 5, write `REPORT.md` |
 | Screen tutorial | `.../screen tutorial/` | skill written (`.claude/skills/screen-tutorial/`), behind the others | finish steps 3 to 5, write `REPORT.md` |
+**Update 01:55:** Map story and 2D explainer are DONE too (all five steps, `REPORT.md` in each; videos sent to the
+owner, not judged). Only Screen tutorial is still open. Found on the way: (1) the map's shapes were taken from files
+of another program on this PC (Proton VPN, based on Natural Earth): replace with Natural Earth itself (public
+domain) once the owner allows the download, before anything is published; (2) the 2D run cost 16,580 credits because
+a remark without the name of its piece made all 24 shot artists work again: a remark needs a field naming its
+piece (engine); (3) the one lock for heavy work cost a lead over an hour of waiting (see D.1).
+Tonight's own wish: a one-shot wake-up at 03:47 restarts what is unfinished after the usage reset.
+
 Brief for a lead that continues a kind: "You continue ONE kind of video, <kind>. Read `research/kinds by skill/BRIEF.md`
 fully and your folder (`FAILURES.md`, what lies in `tests/`, `remake/`, `from skill/`, `app run/`): say first which
 of the five steps are truly done (a step is done when its file exists AND you looked at its pictures), then finish

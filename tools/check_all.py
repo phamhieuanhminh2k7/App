@@ -2,7 +2,7 @@
 # usage: python tools/check_all.py [a part of a name ...]      without a name all of them, about twenty minutes. The whole words of each lie in <temp>\app checks\
 import os, re, sys, time, glob, tempfile, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); OUT = os.path.join(tempfile.gettempdir(), "app checks"); os.makedirs(OUT, exist_ok=True); sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-ALL = [["python", "test_flow.py"], ["python", "test_lead.py"], ["python", "test_phone.py"], ["python", "test_desk.py"], ["python", "test_relay.py"], ["python", "test_security.py"], ["python", "crew_check.py"], ["python", "test_skills.py"],
+ALL = [["python", "test_flow.py"], ["python", "test_measure.py"], ["python", "test_lead.py"], ["python", "test_phone.py"], ["python", "test_desk.py"], ["python", "test_relay.py"], ["python", "test_security.py"], ["python", "crew_check.py"], ["python", "test_skills.py"],
        ["node", "test_flowpages.mjs"], ["node", "test_flowpages.mjs", "8799", "--count"], ["node", "test_phone_page.mjs"], ["node", "test_away_page.mjs"], ["node", "test_settings_page.mjs"], *(["node", os.path.basename(f)] for f in sorted(glob.glob(os.path.join(HERE, "test_place_*.mjs"))))]
 def real():
     """every file of the owner's that no check may touch: name -> (size, time)"""

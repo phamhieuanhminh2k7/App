@@ -1,0 +1,5 @@
+// the cut of the subtitles, old kit against new, on one script:  node chunks.mjs <folder>
+import fs from "node:fs"; import vm from "node:vm"; import path from "node:path"; const here = import.meta.dirname, T = fs.readFileSync(path.join(process.argv[2], "times.json"), "utf8");
+for (const [name, more] of [["kit", ""], ["new", fs.readFileSync(path.join(here, "parts.js"), "utf8")]]) { const c = vm.createContext({ console, OffscreenCanvas: class {}, Path2D: class {} }); vm.runInContext(fs.readFileSync(path.join(here, "../../kit/kit.js"), "utf8") + "\n;" + more + `\n;TIMES = ${T};`, c);
+  const C = vm.runInContext("chunks().map(c => ({ t: c.map(w => w.w).join(' '), n: c.length, d: c[c.length-1].e - c[0].s, end: /[.,?!:;]$/.test(c[c.length-1].w) }))", c), weak = /\b(a|an|the|of|to|in|on|at|for|by|with|from|as|and|or|your|its|is|would|that|this)$/i;
+  console.log(`${name}: ${C.length} pieces, alone ${C.filter(x => x.n === 1).length}, ending on a small word ${C.filter(x => !x.end && weak.test(x.t)).length}, under half a second ${C.filter(x => x.d < .5).length}, longest ${Math.max(...C.map(x => x.t.length))} letters\n   ${C.map(x => x.t).join(" | ")}`); }

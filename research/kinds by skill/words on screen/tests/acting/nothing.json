@@ -1,0 +1,120 @@
+{
+ "title": "nothing",
+ "times": "nothing times.json",
+ "code": "moves.py",
+ "look": {
+  "colours": {
+   "night": "#12131A",
+   "soft": "#9A968C"
+  }
+ },
+ "screens": [
+  {
+   "paint": "level",
+   "lines": [
+    {
+     "say": "It looks like",
+     "size": 90
+    },
+    {
+     "say": "nothing,",
+     "size": 150
+    },
+    {
+     "say": "nothing,",
+     "size": 150
+    },
+    {
+     "say": "nothing.",
+     "size": 150
+    },
+    {
+     "say": "And then it is",
+     "size": 90,
+     "gap": 90
+    },
+    {
+     "say": "everything.",
+     "size": "fill"
+    }
+   ],
+   "note": {
+    "at": [
+     "start",
+     "looks",
+     "nothing",
+     "nothing#2",
+     "nothing#3",
+     "and",
+     "it#2",
+     "is",
+     "everything",
+     "everything+5"
+    ]
+   }
+  },
+  {
+   "ground": "night",
+   "text": "paper",
+   "enter": "cut",
+   "lines": [
+    {
+     "say": "If your small",
+     "size": 90,
+     "xy": [
+      540,
+      620
+     ]
+    },
+    {
+     "say": "thing still looks",
+     "size": 90,
+     "xy": [
+      540,
+      730
+     ]
+    },
+    {
+     "say": "*small,*",
+     "size": 66,
+     "xy": [
+      540,
+      1000
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "do": "fade",
+     "of": [
+      "if",
+      "your",
+      "small",
+      "thing",
+      "still",
+      "looks"
+     ],
+     "at": "small#2+8",
+     "over": 10
+    }
+   ],
+   "camera": [
+    {
+     "at": "small#2+16",
+     "zoom": 4.0,
+     "on": "small#2",
+     "over": 34
+    }
+   ]
+  },
+  {
+   "ground": "night",
+   "text": "paper",
+   "enter": "cut",
+   "lines": [
+    "keep",
+    "*folding.*"
+   ]
+  }
+ ]
+}

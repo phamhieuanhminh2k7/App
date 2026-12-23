@@ -1,0 +1,36 @@
+{
+ "title": "squoosh",
+ "start": "https://squoosh.app/",
+ "stage": [
+  700,
+  770
+ ],
+ "ready": "text=Paste",
+ "steps": [
+  {
+   "say": "Go down to the *examples*.",
+   "do": "scroll",
+   "at": "text=Paste",
+   "by": [
+    0,
+    300
+   ],
+   "look": "all"
+  },
+  {
+   "say": "Click the *first one*.",
+   "do": "click",
+   "at": "text=2.8MB",
+   "see": {
+    "gone": "text=Paste"
+   },
+   "look": "all"
+  },
+  {
+   "say": "And wait for it.",
+   "do": "look",
+   "look": "all",
+   "hold": 2
+  }
+ ]
+}

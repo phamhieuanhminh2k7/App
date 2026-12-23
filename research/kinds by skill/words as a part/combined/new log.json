@@ -1,0 +1,115 @@
+{
+ "log": [
+  {
+   "place": "w1",
+   "how": "insert",
+   "from": 4.1,
+   "to": 6.67,
+   "box": [
+    0,
+    0,
+    1080,
+    1920
+   ],
+   "words": "They were not even close."
+  },
+  {
+   "place": "w2",
+   "how": "insert",
+   "from": 36.53,
+   "to": 39.07,
+   "box": [
+    0,
+    0,
+    1080,
+    1920
+   ],
+   "words": "Those numbers are from two thousand one."
+  },
+  {
+   "place": "w4",
+   "how": "insert",
+   "from": 51.33,
+   "to": 52.33,
+   "box": [
+    0,
+    0,
+    1080,
+    1920
+   ],
+   "words": "The truth was"
+  }
+ ],
+ "hits": [
+  {
+   "at": 4.1,
+   "place": "w1",
+   "word": "They",
+   "what": "the words take the whole picture",
+   "strong": 2
+  },
+  {
+   "at": 5.03,
+   "place": "w1",
+   "word": "close.",
+   "what": "a word lands hard",
+   "strong": 3
+  },
+  {
+   "at": 5.04,
+   "place": "w1",
+   "word": "close.",
+   "what": "the Words agent: a dull heavy hit",
+   "strong": 3
+  },
+  {
+   "at": 5.5,
+   "place": "w1",
+   "word": "close.",
+   "what": "a word splits in two",
+   "strong": 3
+  },
+  {
+   "at": 6.67,
+   "place": "w1",
+   "word": "",
+   "what": "the main picture comes back",
+   "strong": 1
+  },
+  {
+   "at": 36.53,
+   "place": "w2",
+   "word": "Those",
+   "what": "the words take the whole picture",
+   "strong": 2
+  },
+  {
+   "at": 37.73,
+   "place": "w2",
+   "word": "Those",
+   "what": "a number arrives",
+   "strong": 2
+  },
+  {
+   "at": 39.07,
+   "place": "w2",
+   "word": "",
+   "what": "the main picture comes back",
+   "strong": 1
+  },
+  {
+   "at": 51.33,
+   "place": "w4",
+   "word": "The",
+   "what": "the words take the whole picture",
+   "strong": 2
+  },
+  {
+   "at": 52.33,
+   "place": "w4",
+   "word": "",
+   "what": "the main picture comes back",
+   "strong": 1
+  }
+ ]
+}

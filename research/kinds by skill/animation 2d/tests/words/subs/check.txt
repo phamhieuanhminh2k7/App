@@ -1,0 +1,9 @@
+52.6 s, 1578 pictures, 12 scenes of 2.3 to 7.4 s; movement 0.18 (mean change of a picture)
+7 things to look at:
+WORD SAID MORE THAN ONCE: at() takes the first one. Write at("4:word") or at("word", 2) if you mean another: were (line 9, line 12)
+EMPTY  0.00-38.70 s  scene 1: the part under the subtitles (y 1530 to 1880) of the picture is one bare colour
+EMPTY  9.37-12.37 s  scene 3: the lowest third of the picture is one bare colour
+EMPTY  26.70-32.90 s  scene 7: the lowest third of the picture is one bare colour
+EMPTY  38.93-52.60 s  scene 12: the part under the subtitles (y 1530 to 1880) of the picture is one bare colour
+WORDS AT THE EDGE  40.53-40.77 s  scene 12: "+12%" is 14 points too near the edge or outside
+EMPTY  45.00-48.17 s  scene 10: the lowest third of the picture is one bare colour

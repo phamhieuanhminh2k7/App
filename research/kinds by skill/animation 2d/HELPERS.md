@@ -20,3 +20,4 @@ subtitles, drawn by code) is made WELL, and write it down as a skill a cheap age
 *Works* (with the exact code to copy, short), *Does not work*, *Not tried*, *Faults of the kit* (with the repair), and **Wrong turns** (each: what happened, how you noticed or that it was luck,
 what it cost, the type said without naming animation, what would have prevented it). Be honest: hidden wrong turns are the ones that cost later.
 Your last message: ten lines at most.
+**Later note:** the parts of the five testing helpers now lie in `kit/`; `CARD.md` names them all.

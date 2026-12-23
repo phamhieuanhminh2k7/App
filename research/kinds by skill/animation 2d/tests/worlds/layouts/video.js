@@ -1,0 +1,20 @@
+// each still is one recipe; the numbers are the recipe
+const man = (g, x, y, h, o = {}) => g.person({ x, y, h, shirt: "#e8604c", ...o });
+// A one actor: feet at y 1330, 850 high, middle x 460; house far; earth below
+scene(0, 3, g => outdoors(g, { hour: 17.8, season: 1.1, house: [880, 210] }, (g, L) => stand(g, 470, 1320, L, g => man(g, 470, 1320, 900, { face: { mood: "happy", look: [.6, -.4] } }))));
+// B cause above, effect below
+scene(3, 6, (g, t) => outdoors(g, { hour: 11, season: .4, near: false, sun: false }, (g, L) => { g.glow(540, 330, 420, "#ffe27a", .5); g.sun(540, 330, 135); g.face(540, 345, 190, { mood: "proud" }); for (const d of [-1, 0, 1]) g.arrow([540 + d * 150, 560 - Math.abs(d) * 30], [540 + d * 150, d ? 800 : 690], { color: "#ff9d2e", w: 18 }); stand(g, 540, 1330, L, g => thing(g, "plant", 540, 1330, 560, { face: { mood: "joy" } })); }));
+// C above and under the ground: ground line y 760
+scene(6, 9, g => underground(g, { land: 760, hour: 13, season: 2.05, earth: { worm: [120, 1660] } }, (g, L) => { for (const [x, l, a, s] of [[490, 700, -.6, 3], [540, 820, 0, 8], [590, 700, .6, 5]]) root(g, x, 735, l, { angle: a, seed: s, w: 46 }); stand(g, 540, 740, L, g => yearTree(g, 540, 740, 690, { season: 2.05, face: { mood: "calm" } })); g.text("what you see", 835, 640, { size: 52, font: "hand", plate: "#fffaf0" }); g.text("what holds it", 250, 1250, { size: 52, font: "hand", plate: "#fffaf0" }); }));
+// D one above the other
+scene(9, 12, g => panels(g, g => outdoors(g, { hour: 12, season: 1, cut: false, near: false }, (g, L) => stand(g, 540, 1320, L, g => man(g, 540, 1320, 590, { face: { mood: "joy" }, handR: [.42, .95], handL: [-.42, .95] }))), g => outdoors(g, { hour: 12, season: 3, cut: false, near: false }, (g, L) => stand(g, 540, 1320, L, g => man(g, 540, 1320, 590, { shirt: "#3a7fb5", face: { mood: "cold" }, handR: [-.05, .5], handL: [.05, .5], armsFront: true }))), { base: g => { thing(g, "thermometer", 230, 1870, 320, { level: .95 }); thing(g, "thermometer", 850, 1870, 320, { level: .12 }); g.text("+30", 410, 1760, { size: 90, color: "#ff9a7a" }); g.text("-10", 670, 1760, { size: 90, color: "#8fc8ff" }); } }));
+// E side by side: tall things only
+scene(12, 15, g => panels(g, g => outdoors(g, { hour: 12, season: 1, near: false }, (g, L) => stand(g, 540, 1320, L, g => yearTree(g, 540, 1320, 620, { season: 1, face: { mood: "happy" } }))), g => outdoors(g, { hour: 22.5, season: 3, near: false }, (g, L) => stand(g, 540, 1320, L, g => yearTree(g, 540, 1320, 620, { season: 3, face: { mood: "cold" } }))), { dir: "across" }));
+// F table top, a thing 700 high; wood
+scene(15, 18, (g, t) => room(g, { hour: 21.5, stand: false, near: false, lamp: .5 }, (g, L) => { tableTop(g, { y: 1190, cloth: null }); g.glow(800, 900, 560, "#ffcf7a", .5); thing(g, "lamp", 860, 1280, 560, { on: 1 }); L.side = 1; L.slant = -.5; stand(g, 380, 1310, L, g => thing(g, "clock", 380, 1310, 660, { time: 11.6, face: { mood: "worried" } })); }));
+// G small against big: the big one is cut by the edge
+scene(18, 21, g => city(g, { hour: 12, car: 650, near: false }, (g, L) => { stand(g, 760, 1340, L, g => g.at({ x: 800, y: 1345 }, g => thing(g, "germ", 0, 0, 1150, { face: { mood: "angry", look: [-.8, .6] } }))); stand(g, 180, 1345, L, g => man(g, 180, 1345, 380, { face: { mood: "shocked", look: [1, -.8] }, handR: [.2, .85], handL: [-.25, .8] })); }));
+// H inside the body, I moon, J school board
+scene(21, 23, g => vessel(g, {}, (g, L) => stand(g, 0, 0, L, g => thing(g, "germ", 540, 1180, 720, { face: { mood: "proud" } }))));
+scene(23, 24, g => space(g, { below: "moon" }, (g, L) => stand(g, 330, 1340, L, g => man(g, 330, 1340, 760, { shirt: "#f4f6fb", pants: "#dfe4ee", hat: (g, r) => { g.circle(0, 0, r * 1.45, { fill: "rgba(190,230,255,.25)" }); } }))));
+scene(24, 99, g => paper(g, { board: true, title: "Heat goes up" }, g => { g.arrow([540, 1000], [540, 420], { color: "#ffc93c", w: 26 }); thing(g, "pot", 540, 1240, 260, { hot: 1 }); g.text("hot air", 800, 700, { size: 76, font: "hand", color: "#fff" }); }));

@@ -1,0 +1,23 @@
+{
+ "title": "crontab",
+ "start": "https://crontab.guru/",
+ "stage": [
+  700,
+  770
+ ],
+ "ready": "#input",
+ "steps": [
+  {
+   "say": "Type *0 9 * * 1-5* here.",
+   "do": "type",
+   "at": "#input",
+   "see": {
+    "js": "document.querySelector('#hr').innerText.includes('09:00')"
+   },
+   "words": "0 9 * * 1-5",
+   "look": "#hr",
+   "mark": "#hr",
+   "label": "in plain words"
+  }
+ ]
+}

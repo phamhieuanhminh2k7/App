@@ -28,7 +28,7 @@ for name, ch in (("scale", A), ("race", B), ("guess", G), ("cross", K)):
     print(name, bad, "largest step of a visible name in one picture:", jump, "places changed:", {i: [round(s, 1) for s in q] for i, q in ch.swaps.items()})
 # out of the finished pictures: where is the white heart of the bright pen?
 import numpy as np
-for name, ch, L in (("scale", A, [(3, 2013, 10), (5.8, 2013, 100), (8.6, 2020, 100), (11, 2025, 100)]), ("race", B, [(2.4, 2015, 100), (7, 2025, 100)]), ("guess", G, [(2.7, 2000, 70), (4.8, 2012, 70), (10, 2025, 70)]), ("cross", K, [(6.9, 2016, 70)])):
+for name, ch, L in (("scale", A, [(3, 2013, 10), (5.8, 2013, 100), (8.6, 2020, 100), (11, 2025, 100)]), ("race", B, [(2.4, 2015, 100), (7, 2025, 100)]), ("guess", G, [(2.7, 2000, 70), (4.8, 2012, 70), (10, 2025, 70)]), ("cross", K, [(10, 2025, 70)])):
     for t, year, hi in L:
         im = np.asarray(picture(D[name][0], t)).astype(int); i = ch.ids[0]; X = ch.X(year); M = (im.min(2) > 215); M[:, :int(X - 12)] = 0; M[:, int(X + 12):] = 0; M[:ch.box[1] - 15] = 0; M[ch.box[3] + 15:] = 0
         ys, xs = np.nonzero(M); val = (ch.box[3] - ys.mean() - .5) / (ch.box[3] - ch.box[1]) * hi; print(f"{name} {t} s: {i} {year} read out of the picture {val:.2f}, source {dict(R[i])[year]}, x off by {xs.mean() + .5 - X:.1f}")

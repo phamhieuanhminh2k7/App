@@ -9,7 +9,7 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import parse_qs
 from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE); PAGES = os.path.join(APP, "phone")
-import check, diary, library, places, safe, flow, flow_skill as FS, flow_tools, phone_link, skills_ui as SU
+import check, diary, library, places, safe, flow, flow_skill as FS, flow_tools, phone_link
 ALL, SHUT, AT_ONCE = 15, 60, 8                                                # wrong tries for one code of his, whoever tries: then it is gone; seconds one source is shut out after TRIES wrong ones (twice as long each time, an hour at most); tries that may stand in line
 CROWD, EACH = 256, 48                                                         # connections at once: in all, and from one address
 FILE, OPEN, DAY = 50 << 30, 20, 300                                           # of uploads: the largest file; unfinished ones of a phone; files of a phone in a day
@@ -224,7 +224,7 @@ class Phone:
              "pc": {"name": socket.gethostname(), "state": "on", "seen": iso(now), "working": sum(any(a["state"] == "working" for a in v["agents"]) for v in V), "version": datetime.fromtimestamp(self.app.version / 1e9).strftime("%Y.%m.%d"), "limits": {"five_hours": L.get("session", ""), "week": L.get("weekly_all", "")}, "disk_free_gb": round((safe.free_bytes(APP) or 0) / 1e9)},
              "projects": P, "videos": V, "inbox": self.sorted(inbox), "chats": chats, "uploads": [u.view() for u in list(self.ups.values()) if not u.d.get("done")],
              "lead": self.app.lead.state()}
-        return SU.nomoney_deep(o)
+        return o
     def sorted(self, L): L.sort(key=lambda x: x["at"], reverse=True); return [x for x in L if x["open"]] + [x for x in L if not x["open"]][:60]
     def projects(self):
         out = []
@@ -468,7 +468,7 @@ class Phone:
     def resource(self, video, i):
         r = self.run(video)
         with r.lock:
-            if i in r.R: o = self.app.flows.get("video/resource", {"name": r.name, "id": i}); return SU.nomoney_deep({"text": o["text"], "kind": o["kind"], "v": o["v"]})
+            if i in r.R: o = self.app.flows.get("video/resource", {"name": r.name, "id": i}); return {"text": o["text"], "kind": o["kind"], "v": o["v"]}
             m = next((m for m in r.d["materials"] if m["id"] == i), None)
         if not m: raise Refused("There is no such material in this video.")
         t = ""

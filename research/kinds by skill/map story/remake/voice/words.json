@@ -1,0 +1,761 @@
+{
+ "length": 46.43,
+ "estimated": false,
+ "words": [
+  {
+   "word": "Almost",
+   "start": 0.0,
+   "end": 0.3
+  },
+  {
+   "word": "every",
+   "start": 0.3,
+   "end": 0.8
+  },
+  {
+   "word": "piece",
+   "start": 0.8,
+   "end": 0.98
+  },
+  {
+   "word": "of",
+   "start": 0.98,
+   "end": 1.18
+  },
+  {
+   "word": "land",
+   "start": 1.18,
+   "end": 1.32
+  },
+  {
+   "word": "on",
+   "start": 1.32,
+   "end": 1.5
+  },
+  {
+   "word": "Earth",
+   "start": 1.5,
+   "end": 1.68
+  },
+  {
+   "word": "is",
+   "start": 1.68,
+   "end": 1.92
+  },
+  {
+   "word": "claimed",
+   "start": 1.92,
+   "end": 2.22
+  },
+  {
+   "word": "by",
+   "start": 2.22,
+   "end": 2.48
+  },
+  {
+   "word": "somebody.",
+   "start": 2.48,
+   "end": 2.84
+  },
+  {
+   "word": "Not",
+   "start": 3.16,
+   "end": 3.34
+  },
+  {
+   "word": "this",
+   "start": 3.34,
+   "end": 3.54
+  },
+  {
+   "word": "one.",
+   "start": 3.54,
+   "end": 3.74
+  },
+  {
+   "word": "It",
+   "start": 4.12,
+   "end": 4.2
+  },
+  {
+   "word": "sits",
+   "start": 4.2,
+   "end": 4.44
+  },
+  {
+   "word": "right",
+   "start": 4.44,
+   "end": 4.72
+  },
+  {
+   "word": "here,",
+   "start": 4.72,
+   "end": 5.06
+  },
+  {
+   "word": "between",
+   "start": 5.2,
+   "end": 5.4
+  },
+  {
+   "word": "Egypt",
+   "start": 5.4,
+   "end": 5.74
+  },
+  {
+   "word": "and",
+   "start": 5.74,
+   "end": 6.0
+  },
+  {
+   "word": "Sudan.",
+   "start": 6.0,
+   "end": 6.3
+  },
+  {
+   "word": "In",
+   "start": 6.78,
+   "end": 6.86
+  },
+  {
+   "word": "1899,",
+   "start": 6.86,
+   "end": 7.4
+  },
+  {
+   "word": "the",
+   "start": 7.82,
+   "end": 7.92
+  },
+  {
+   "word": "border",
+   "start": 7.92,
+   "end": 8.14
+  },
+  {
+   "word": "was",
+   "start": 8.14,
+   "end": 8.36
+  },
+  {
+   "word": "one",
+   "start": 8.36,
+   "end": 8.64
+  },
+  {
+   "word": "straight",
+   "start": 8.64,
+   "end": 9.0
+  },
+  {
+   "word": "line",
+   "start": 9.0,
+   "end": 9.24
+  },
+  {
+   "word": "across",
+   "start": 9.24,
+   "end": 9.5
+  },
+  {
+   "word": "the",
+   "start": 9.5,
+   "end": 9.72
+  },
+  {
+   "word": "desert.",
+   "start": 9.72,
+   "end": 9.92
+  },
+  {
+   "word": "Simple.",
+   "start": 10.3,
+   "end": 10.52
+  },
+  {
+   "word": "Then",
+   "start": 10.94,
+   "end": 11.12
+  },
+  {
+   "word": "in",
+   "start": 11.12,
+   "end": 11.34
+  },
+  {
+   "word": "1902,",
+   "start": 11.34,
+   "end": 11.96
+  },
+  {
+   "word": "a",
+   "start": 12.28,
+   "end": 12.4
+  },
+  {
+   "word": "second",
+   "start": 12.4,
+   "end": 12.76
+  },
+  {
+   "word": "line",
+   "start": 12.76,
+   "end": 12.98
+  },
+  {
+   "word": "was",
+   "start": 12.98,
+   "end": 13.16
+  },
+  {
+   "word": "drawn,",
+   "start": 13.16,
+   "end": 13.44
+  },
+  {
+   "word": "because",
+   "start": 13.44,
+   "end": 13.78
+  },
+  {
+   "word": "the",
+   "start": 13.78,
+   "end": 13.98
+  },
+  {
+   "word": "tribes",
+   "start": 13.98,
+   "end": 14.26
+  },
+  {
+   "word": "living",
+   "start": 14.26,
+   "end": 14.56
+  },
+  {
+   "word": "there",
+   "start": 14.56,
+   "end": 14.82
+  },
+  {
+   "word": "didn't",
+   "start": 14.82,
+   "end": 15.16
+  },
+  {
+   "word": "fit",
+   "start": 15.16,
+   "end": 15.34
+  },
+  {
+   "word": "the",
+   "start": 15.34,
+   "end": 15.52
+  },
+  {
+   "word": "first",
+   "start": 15.52,
+   "end": 15.7
+  },
+  {
+   "word": "one.",
+   "start": 15.7,
+   "end": 15.96
+  },
+  {
+   "word": "It",
+   "start": 16.18,
+   "end": 16.3
+  },
+  {
+   "word": "dips",
+   "start": 16.3,
+   "end": 16.56
+  },
+  {
+   "word": "down",
+   "start": 16.56,
+   "end": 16.82
+  },
+  {
+   "word": "here,",
+   "start": 16.82,
+   "end": 17.18
+  },
+  {
+   "word": "and",
+   "start": 17.18,
+   "end": 17.5
+  },
+  {
+   "word": "bends",
+   "start": 17.5,
+   "end": 17.7
+  },
+  {
+   "word": "up",
+   "start": 17.7,
+   "end": 17.88
+  },
+  {
+   "word": "here.",
+   "start": 17.88,
+   "end": 18.14
+  },
+  {
+   "word": "So",
+   "start": 18.36,
+   "end": 18.5
+  },
+  {
+   "word": "now",
+   "start": 18.5,
+   "end": 18.78
+  },
+  {
+   "word": "there",
+   "start": 18.78,
+   "end": 18.92
+  },
+  {
+   "word": "are",
+   "start": 18.92,
+   "end": 19.1
+  },
+  {
+   "word": "two",
+   "start": 19.1,
+   "end": 19.24
+  },
+  {
+   "word": "maps.",
+   "start": 19.24,
+   "end": 19.56
+  },
+  {
+   "word": "Egypt",
+   "start": 19.96,
+   "end": 20.26
+  },
+  {
+   "word": "says",
+   "start": 20.26,
+   "end": 20.5
+  },
+  {
+   "word": "the",
+   "start": 20.5,
+   "end": 20.7
+  },
+  {
+   "word": "straight",
+   "start": 20.7,
+   "end": 21.0
+  },
+  {
+   "word": "line",
+   "start": 21.0,
+   "end": 21.2
+  },
+  {
+   "word": "is",
+   "start": 21.2,
+   "end": 21.36
+  },
+  {
+   "word": "right.",
+   "start": 21.36,
+   "end": 21.56
+  },
+  {
+   "word": "Sudan",
+   "start": 21.84,
+   "end": 22.12
+  },
+  {
+   "word": "says",
+   "start": 22.12,
+   "end": 22.42
+  },
+  {
+   "word": "the",
+   "start": 22.42,
+   "end": 22.6
+  },
+  {
+   "word": "bent",
+   "start": 22.6,
+   "end": 22.76
+  },
+  {
+   "word": "one",
+   "start": 22.76,
+   "end": 22.92
+  },
+  {
+   "word": "is.",
+   "start": 22.92,
+   "end": 23.12
+  },
+  {
+   "word": "Why?",
+   "start": 23.54,
+   "end": 23.74
+  },
+  {
+   "word": "Because",
+   "start": 23.98,
+   "end": 24.22
+  },
+  {
+   "word": "of",
+   "start": 24.22,
+   "end": 24.42
+  },
+  {
+   "word": "this",
+   "start": 24.42,
+   "end": 24.62
+  },
+  {
+   "word": "triangle.",
+   "start": 24.62,
+   "end": 25.0
+  },
+  {
+   "word": "It's",
+   "start": 25.26,
+   "end": 25.62
+  },
+  {
+   "word": "ten",
+   "start": 25.62,
+   "end": 25.74
+  },
+  {
+   "word": "times",
+   "start": 25.74,
+   "end": 26.08
+  },
+  {
+   "word": "bigger,",
+   "start": 26.08,
+   "end": 26.42
+  },
+  {
+   "word": "and",
+   "start": 26.64,
+   "end": 26.88
+  },
+  {
+   "word": "it",
+   "start": 26.88,
+   "end": 26.96
+  },
+  {
+   "word": "has",
+   "start": 26.96,
+   "end": 27.1
+  },
+  {
+   "word": "a",
+   "start": 27.1,
+   "end": 27.3
+  },
+  {
+   "word": "coast",
+   "start": 27.3,
+   "end": 27.46
+  },
+  {
+   "word": "on",
+   "start": 27.46,
+   "end": 27.62
+  },
+  {
+   "word": "the",
+   "start": 27.62,
+   "end": 27.72
+  },
+  {
+   "word": "Red",
+   "start": 27.72,
+   "end": 27.84
+  },
+  {
+   "word": "Sea.",
+   "start": 27.84,
+   "end": 28.1
+  },
+  {
+   "word": "Both",
+   "start": 28.46,
+   "end": 28.66
+  },
+  {
+   "word": "countries",
+   "start": 28.66,
+   "end": 29.04
+  },
+  {
+   "word": "want",
+   "start": 29.04,
+   "end": 29.3
+  },
+  {
+   "word": "it.",
+   "start": 29.3,
+   "end": 29.52
+  },
+  {
+   "word": "But",
+   "start": 29.52,
+   "end": 29.82
+  },
+  {
+   "word": "whoever",
+   "start": 29.82,
+   "end": 30.14
+  },
+  {
+   "word": "claims",
+   "start": 30.14,
+   "end": 30.54
+  },
+  {
+   "word": "the",
+   "start": 30.54,
+   "end": 30.72
+  },
+  {
+   "word": "triangle",
+   "start": 30.72,
+   "end": 31.04
+  },
+  {
+   "word": "has",
+   "start": 31.04,
+   "end": 31.32
+  },
+  {
+   "word": "to",
+   "start": 31.32,
+   "end": 31.54
+  },
+  {
+   "word": "give",
+   "start": 31.54,
+   "end": 31.72
+  },
+  {
+   "word": "up",
+   "start": 31.72,
+   "end": 32.0
+  },
+  {
+   "word": "this",
+   "start": 32.0,
+   "end": 32.38
+  },
+  {
+   "word": "little",
+   "start": 32.38,
+   "end": 32.62
+  },
+  {
+   "word": "piece.",
+   "start": 32.62,
+   "end": 32.96
+  },
+  {
+   "word": "So",
+   "start": 33.32,
+   "end": 33.38
+  },
+  {
+   "word": "Egypt",
+   "start": 33.38,
+   "end": 33.86
+  },
+  {
+   "word": "says",
+   "start": 33.86,
+   "end": 34.12
+  },
+  {
+   "word": "it's",
+   "start": 34.12,
+   "end": 34.38
+  },
+  {
+   "word": "Sudan's.",
+   "start": 34.38,
+   "end": 34.84
+  },
+  {
+   "word": "And",
+   "start": 34.84,
+   "end": 35.1
+  },
+  {
+   "word": "Sudan",
+   "start": 35.1,
+   "end": 35.4
+  },
+  {
+   "word": "says",
+   "start": 35.4,
+   "end": 35.72
+  },
+  {
+   "word": "it's",
+   "start": 35.72,
+   "end": 35.96
+  },
+  {
+   "word": "Egypt's.",
+   "start": 35.96,
+   "end": 36.56
+  },
+  {
+   "word": "In",
+   "start": 36.72,
+   "end": 36.82
+  },
+  {
+   "word": "2014,",
+   "start": 36.82,
+   "end": 37.34
+  },
+  {
+   "word": "an",
+   "start": 37.58,
+   "end": 37.68
+  },
+  {
+   "word": "American",
+   "start": 37.68,
+   "end": 38.06
+  },
+  {
+   "word": "even",
+   "start": 38.06,
+   "end": 38.32
+  },
+  {
+   "word": "planted",
+   "start": 38.32,
+   "end": 38.7
+  },
+  {
+   "word": "a",
+   "start": 38.7,
+   "end": 38.88
+  },
+  {
+   "word": "flag",
+   "start": 38.88,
+   "end": 39.16
+  },
+  {
+   "word": "here,",
+   "start": 39.16,
+   "end": 39.42
+  },
+  {
+   "word": "so",
+   "start": 39.42,
+   "end": 39.58
+  },
+  {
+   "word": "his",
+   "start": 39.58,
+   "end": 39.7
+  },
+  {
+   "word": "daughter",
+   "start": 39.7,
+   "end": 39.92
+  },
+  {
+   "word": "could",
+   "start": 39.92,
+   "end": 40.1
+  },
+  {
+   "word": "be",
+   "start": 40.1,
+   "end": 40.2
+  },
+  {
+   "word": "a",
+   "start": 40.2,
+   "end": 40.38
+  },
+  {
+   "word": "princess.",
+   "start": 40.38,
+   "end": 40.68
+  },
+  {
+   "word": "Nobody",
+   "start": 41.32,
+   "end": 41.5
+  },
+  {
+   "word": "recognised",
+   "start": 41.5,
+   "end": 41.96
+  },
+  {
+   "word": "it.",
+   "start": 41.96,
+   "end": 42.26
+  },
+  {
+   "word": "Two",
+   "start": 42.26,
+   "end": 42.74
+  },
+  {
+   "word": "thousand",
+   "start": 42.74,
+   "end": 43.22
+  },
+  {
+   "word": "square",
+   "start": 43.22,
+   "end": 43.46
+  },
+  {
+   "word": "kilometres,",
+   "start": 43.46,
+   "end": 43.88
+  },
+  {
+   "word": "and",
+   "start": 43.88,
+   "end": 44.3
+  },
+  {
+   "word": "still,",
+   "start": 44.3,
+   "end": 44.72
+  },
+  {
+   "word": "nobody",
+   "start": 44.72,
+   "end": 45.36
+  },
+  {
+   "word": "wants",
+   "start": 45.36,
+   "end": 45.64
+  },
+  {
+   "word": "it.",
+   "start": 45.64,
+   "end": 45.82
+  }
+ ]
+}

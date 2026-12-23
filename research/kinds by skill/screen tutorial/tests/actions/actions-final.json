@@ -1,0 +1,86 @@
+{
+ "title": "Plan a party board",
+ "start": "research/kinds by skill/screen tutorial/tests/actions/board.html",
+ "stage": [
+  660,
+  730
+ ],
+ "ready": "#new",
+ "steps": [
+  {
+   "say": "Press ^*Shift* and N to start a card.",
+   "do": "keys",
+   "keys": "Shift+N",
+   "see": "#dlg"
+  },
+  {
+   "say": "Type what needs ^doing.",
+   "do": "type",
+   "at": "#title",
+   "words": "Buy candles",
+   "see": {
+    "js": "document.querySelector('#title').value==='Buy candles'"
+   },
+   "look": "#dlg"
+  },
+  {
+   "say": "Choose the ^column.",
+   "do": "choose",
+   "at": "#col",
+   "value": "Doing",
+   "see": {
+    "js": "document.querySelector('#col').value==='ldoing'"
+   },
+   "look": "#dlg"
+  },
+  {
+   "say": "Then ^*Add card*.",
+   "do": "click",
+   "at": "#save",
+   "see": "#fresh",
+   "mark": "#fresh",
+   "label": "new card"
+  },
+  {
+   "say": "Drag a card when its ^work starts.",
+   "do": "drag",
+   "at": "text=Order flowers",
+   "to": "#ldoing",
+   "see": {
+    "js": "document.querySelector('#ldoing').textContent.includes('Order flowers')"
+   },
+   "look": "all"
+  },
+  {
+   "say": "^Right-click the one that matters most.",
+   "do": "right",
+   "at": "text=Book the hall",
+   "see": "#ctx"
+  },
+  {
+   "say": "And ^*Pin card*.",
+   "do": "click",
+   "at": "#pin",
+   "see": ".card.pin",
+   "mark": ".card.pin",
+   "label": "pinned"
+  },
+  {
+   "say": "The ^*Done* list scrolls to the last card.",
+   "do": "scroll",
+   "at": "#ldone",
+   "to": "text=Save the date",
+   "look": "all"
+  },
+  {
+   "say": "Last, ^*Share* the board with your helpers.",
+   "do": "click",
+   "at": "#share",
+   "see": "#toast",
+   "look": "#toast"
+  }
+ ],
+ "end": {
+  "say": "Your plan is ready."
+ }
+}

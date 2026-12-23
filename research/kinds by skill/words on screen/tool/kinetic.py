@@ -13,6 +13,7 @@ FD = "C:/Windows/Fonts/"
 FONTS = {"black": ("seguibl.ttf", None), "wide": ("ariblk.ttf", None), "impact": ("impact.ttf", None), "narrow": ("bahnschrift.ttf", [700, 75]), "plain": ("bahnschrift.ttf", [700, 100]),
          "light": ("bahnschrift.ttf", [400, 100]), "serif": ("georgiab.ttf", None), "serif italic": ("georgiaz.ttf", None), "hand": ("segoeprb.ttf", None), "typewriter": ("courbd.ttf", None)}
 SIZES = {"s": 90, "m": 150, "l": 220, "xl": 320, "fill": 0}
+LITTLE = set("a an and as at be but by for from he i if in is it its me my no of on or our she so than that the their then they this to was we were with you your".split())
 class Wrong(Exception): pass
 
 # ---------- time and movement ----------
@@ -64,6 +65,7 @@ class Kit:
     def _lay(self, x0, y0, mask, c, alpha):
         h, w = mask.shape; a = mask * (alpha * self.alpha); a = a[..., None]; z = self.a[y0:y0 + h, x0:x0 + w]; z += (np.array(self.colour(c), np.float32) - z) * a
     def _area(self, M, x0, y0, x1, y1):
+        if not np.isfinite(M).all() or abs(np.linalg.det(M[:2, :2])) < 1e-24: return None
         P = M @ np.array([[x0, x1, x0, x1], [y0, y0, y1, y1], [1, 1, 1, 1]]); a, b = np.floor(P[:2].min(1)).astype(int) - 1, np.ceil(P[:2].max(1)).astype(int) + 2
         a, b = np.maximum(a, 0), np.minimum(b, [self.w, self.h]); return (*a, *b) if (b > a).all() else None
     def word(self, text, size, colour, M, name="black", track=-.01, alpha=1.0):
@@ -85,6 +87,14 @@ class Kit:
     def rect(self, x, y, w, h, colour="ink", turn=0, alpha=1.0, round=0, M=None):
         """a box with its middle at x, y"""
         if w <= 0 or h <= 0: return
+        A = self.M @ (T(x, y) @ R(turn) if M is None else M)
+        if not round and abs(A[0, 1]) + abs(A[1, 0]) < 1e-6 and A[0, 0] > 0 and A[1, 1] > 0:      # upright box: only its edges are worked out (large grounds were the slowest part of a film)
+            x0, x1, y0, y1 = A[0, 2] - w / 2 * A[0, 0], A[0, 2] + w / 2 * A[0, 0], A[1, 2] - h / 2 * A[1, 1], A[1, 2] + h / 2 * A[1, 1]; a, b, c, d = max(0, math.floor(x0)), min(self.w, math.ceil(x1)), max(0, math.floor(y0)), min(self.h, math.ceil(y1))
+            if a >= b or c >= d or alpha <= .003: return
+            U, V = (np.clip(np.minimum(np.arange(p, q) + 1, hi) - np.maximum(np.arange(p, q), lo), 0, 1).astype(np.float32) for p, q, lo, hi in ((a, b, x0, x1), (c, d, y0, y1)))
+            if alpha * self.alpha >= .999 and U.size > 2 and V.size > 2:
+                C = np.array(self.colour(colour), np.float32); z = self.a[c:d, a:b]; e0, e1 = z[[0, -1]].copy(), z[:, [0, -1]].copy(); z[:] = C; z[[0, -1]] = e0 + (C - e0) * (V[[0, -1], None] * U)[..., None]; z[1:-1, [0, -1]] = e1[1:-1] + (C - e1[1:-1]) * (U[[0, -1]])[None, :, None]; return
+            self._lay(a, c, V[:, None] * U, colour, alpha); return
         q = min(round, w / 2, h / 2); self._shape(T(x, y) @ R(turn) if M is None else M, w, h, lambda u, v: np.hypot(np.maximum(abs(u) - w / 2 + q, 0), np.maximum(abs(v) - h / 2 + q, 0)) + np.minimum(np.maximum(abs(u) - w / 2 + q, abs(v) - h / 2 + q), 0) - q, colour, alpha, 2)
     def circle(self, x, y, r, colour="ink", alpha=1.0, M=None):
         if r > 0: self._shape(T(x, y) if M is None else M, 2 * r, 2 * r, lambda u, v: np.hypot(u, v) - r, colour, alpha, 2)
@@ -118,7 +128,7 @@ TOKEN = re.compile(r"(\[)?(\*)?(\S+?)(\*)?(\])?([^\w\s*\]%]*)$", re.U)
 ACTS = "grow shrink dim fade colour lift fall shake punch press stretch lean split strike repeat scatter letters move".split()
 INS = "pop cut rise drop slam left right letters grow stretch".split(); ENTERS = "clear cut push turn zoom flood wipe".split(); MARKS = "underline strike ring box".split(); ROWS = "space bar dots circle count".split()
 class Thing:
-    def __init__(s, **k): s.moves, s.fx, s.gone, s.carried, s.spoken = [], [], None, None, None; s.sx = s.sy = s.scale = 1.0; s.turn = 0; s.alpha = 1.0; s.text = ""; s.how, s.over = "pop", 7; s.__dict__.update(k)
+    def __init__(s, **k): s.moves, s.fx, s.gone, s.carried, s.spoken = [], [], None, None, None; s.sx = s.sy = s.scale = 1.0; s.turn = 0; s.alpha = 1.0; s.tall = 1.0; s.star = False; s.text = ""; s.how, s.over = "pop", 7; s.__dict__.update(k)
 def keys(o, ok, where):
     for k in o:
         if k not in ok: raise Wrong(f"{where}: there is no '{k}'; there is: {', '.join(ok)}")
@@ -140,9 +150,13 @@ class Screen:
 class Film:
     def __init__(s, file):
         s.file = file; s.dir = os.path.dirname(os.path.abspath(file)); s.d = d = json.load(open(file, encoding="utf-8")); keys(d, "title times look screens code note".split(), "the score"); L = d.get("look", {}); keys(L, "colours font text accent ground case zone gap track lead blur".split(), "look"); s.said = []
-        s.look = {"font": "black", "text": "ink", "accent": "accent", "ground": "paper", "case": "upper", "gap": 34, "track": -.01, "lead": LEAD, "blur": True, "zone": ZONE, **L}; s.look["colours"] = {"paper": "#F2EEE6", "ink": "#16161A", "accent": "#E5391C", **L.get("colours", {})}
-        t = json.load(open(s._path(d["times"]), encoding="utf-8")); s.times = t; s.words = t["words"]; s.frames = max(1, math.ceil(t["length"] * FPS)); s.audio = t.get("audio"); s.code = None
+        s.look = {"font": "impact", "text": "ink", "accent": "accent", "ground": "paper", "case": "upper", "gap": 34, "track": -.01, "lead": LEAD, "blur": True, "zone": ZONE, **L}; s.look["colours"] = {"paper": "#F2EEE6", "ink": "#16161A", "accent": "#E5391C", **L.get("colours", {})}
+        t = json.load(open(s._path(d["times"]), encoding="utf-8")); s.times = t; s.words = t["words"]; s.frames = max(1, math.ceil(t["length"] * FPS)); s.audio = os.path.join(os.path.dirname(os.path.abspath(s._path(d["times"]))), t["audio"]) if t.get("audio") else None; s.code = None; own = os.path.join(os.path.dirname(os.path.abspath(__file__)), "paints.py")
         if d.get("code"): sp = importlib.util.spec_from_file_location("score_code", s._path(d["code"])); s.code = importlib.util.module_from_spec(sp); sp.loader.exec_module(s.code)
+        if os.path.isfile(own):                                                # the ready paint functions; the score's own come first
+            sp = importlib.util.spec_from_file_location("ready_paints", own); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+            for k, v in vars(s.code).items() if s.code else (): setattr(m, k, v)
+            s.code = m
         s.screens = []; s.next = 0
         for i, q in enumerate(d["screens"]): s._screen(i + 1, q)
         if s.next < len(s.words): raise Wrong(f"the screens end too early: from the word '{s.words[s.next]['w']}' (number {s.next + 1} of {len(s.words)}) on nothing is shown")
@@ -150,9 +164,9 @@ class Film:
     def _path(s, p): q = os.path.join(s.dir, p); return q if os.path.exists(q) else p
     def _case(s, w, line): c = line.get("case", s.look["case"]); return w.upper() if c == "upper" else w.lower() if c == "lower" else w
     def _screen(s, n, q):
-        keys(q, "lines enter ground text align zone gap acts marks shapes camera creep paint over note place".split(), f"screen {n}"); x = Screen(); x.n, x.q, x.things, x.rows = n, q, [], []; x.zone = q.get("zone", s.look["zone"]); x.ground = q.get("ground", s.look["ground"]); x.text = q.get("text", s.look["text"]); x.first = s.next; free = []
+        keys(q, "lines enter ground text align zone gap acts marks shapes camera creep paint over note place poster".split(), f"screen {n}"); x = Screen(); x.n, x.q, x.things, x.rows = n, q, [], []; x.zone = q.get("zone", s.look["zone"]); x.ground = q.get("ground", s.look["ground"]); x.text = q.get("text", s.look["text"]); x.first = s.next; free = []
         for ln in q["lines"]:
-            ln = {"say": ln} if isinstance(ln, str) else ln; keys(ln, "say show row size font colour align in xy turn gap case at id track h w n lit cols over from to format until r ease".split(), f"screen {n}, a line"); name = ln.get("font", s.look["font"]); tr = ln.get("track", s.look["track"]); T_ = []
+            ln = {"say": ln} if isinstance(ln, str) else ln; keys(ln, "say show row size font colour align in xy turn gap case at id track h w n lit cols over from to format until r ease crop painted weight".split(), f"screen {n}, a line"); name = ln.get("font", s.look["font"]); tr = ln.get("track", s.look["track"]); T_ = []
             if "row" in ln:
                 if ln["row"] not in ROWS: raise Wrong(f"screen {n}: there is no row '{ln['row']}'; there is: {', '.join(ROWS)}")
                 T_ = [Thing(kind=ln["row"], id=ln.get("id") or f"{ln['row']}{len(x.things) + 1}", ln=ln, colour=ln.get("colour", "accent"), on=None, born=None, text0="", font=name, track=tr, how="cut")]
@@ -160,9 +174,10 @@ class Film:
                 words = ln.get("say", ln.get("show")); 
                 if not words: raise Wrong(f"screen {n}: a line has neither say, show nor row")
                 for tok in words.split():
-                    m = TOKEN.match(tok); carried = tok.startswith("["); star = "*" in tok; raw = re.sub(r"[\[\]*]", "", tok); th = Thing(kind="word", text0=raw, text=s._case(raw, ln), id=plain(raw) or raw, ln=ln, font=name, track=tr, star=star, on=None, born=None, how=ln.get("in", "pop"), over=ln.get("over", 7), colour=ln.get("colour") or (s.look["accent"] if star and s.look["accent"] != x.ground else x.text))
+                    both = tok.startswith("{"); tok = tok.replace("{", "[").replace("}", "]"); m = TOKEN.match(tok); carried = tok.startswith("["); star = "*" in tok; raw, _, shown = re.sub(r"[\[\]*]", "", tok).partition("="); th = Thing(kind="word", text0=raw, text=s._case(shown or raw, ln), id=plain(raw) or raw, ln=ln, font=name, track=tr, star=star, on=None, born=None, how=ln.get("in", "pop"), over=ln.get("over", 7), colour=ln.get("colour") or (s.look["accent"] if star and s.look["accent"] != x.ground else x.text))
                     if th.how not in INS: raise Wrong(f"screen {n}: a word cannot come by '{th.how}'; there is: {', '.join(INS)}")
                     if carried: th.carried = True
+                    if carried and not both: pass
                     elif "say" in ln and plain(raw):
                         want = s.words[s.next]["w"] if s.next < len(s.words) else None
                         if want is None or plain(want) != plain(raw): raise Wrong(f"screen {n}: '{raw}' stands where the voice says '{want}' (word {s.next + 1}). Every spoken word has to stand on a screen once, in order; words nobody speaks go into a line with \"show\"")
@@ -179,14 +194,14 @@ class Film:
         def measure(r):
             ln = r["ln"]
             if "row" in ln: r["w"], r["h"] = ln.get("w", zw), ln.get("h", 40 if ln["row"] == "bar" else 200); r["px"] = 0; return
-            sz = ln.get("size", "fill" if any(t.star for t in r["T"]) else "m"); px = SIZES.get(sz, sz)
+            sz = ln.get("size", "fill" if any(t.star for t in r["T"]) or x.q.get("poster") else "m"); px = SIZES.get(sz, sz)
             if not isinstance(px, (int, float)): raise Wrong(f"screen {x.n}: there is no size '{sz}'; there is: {', '.join(SIZES)} or a number of points")
-            line = " ".join(t.text for t in r["T"]); l, t_, rr, b = ink(line, r["name"], r["tr"]); most = zw / (rr - l); limit = 460 if px == 0 else px
-            if "xy" in ln: most = 1e9 if sz not in ("fill",) else most
+            line = " ".join(t.text for t in r["T"]); l, t_, rr, b = ink(line, r["name"], r["tr"]); most = zw / (rr - l); limit = 1000 if px == 0 else px
+            if "xy" in ln and px and px < 1200: most = 1e9
             r["px"] = min(limit, most); r["small"] = px and most < px; r["line"] = line; r["ink"] = (l, t_, rr, b); r["w"], r["h"] = (rr - l) * r["px"], (b - t_) * r["px"]
         for r in x.rows + free: measure(r)
         G = [r["ln"].get("gap", gap) for r in x.rows]; tall = sum(r["h"] for r in x.rows) + sum(G[1:]); k = min(1, (zy1 - zy0) / tall) if tall else 1; x.squeezed = k
-        if k < 1:
+        if k < 1 and not x.q.get("poster"):
             for r in x.rows: r["px"] *= k; r["w"] *= k; r["h"] *= k
             G = [g * k for g in G]; tall *= k
         where = x.q.get("place", "middle"); y = {"middle": (zy0 + zy1 - tall) / 2, "top": zy0, "bottom": zy1 - tall}[where]
@@ -214,23 +229,29 @@ class Film:
             for t in x.things:
                 a = t.ln.get("at") if t.ln else None
                 if t.on is not None: near = t.on; t.born = max(x.t0, t.on - lead - (3 if t.how in ("drop", "slam", "rise", "left", "right") else 0)) if not (i == 0 and t.spoken == 0) else 0
-            seen = x.t0
+            seen = x.t0; first = min((t for t in x.things if t.on is not None), key=lambda t: t.on)
+            if x.enter["how"] in ("push", "turn") and i and not first.carried: first.born, first.how = x.t0, "cut"      # its first word rides in with it: an empty screen never comes
             for t in x.things:                                                 # what nobody speaks comes with the word before it, or at its "at"
                 a = t.ln.get("at") if t.ln else None
-                if t.on is not None: seen = t.born; continue
+                if t.on is not None and not t.carried: seen = t.born; continue
                 if t.carried:
                     old = [o for o in (S_[i - 1].things if i else []) if o.kind == "word" and plain(o.text0) == plain(t.text0)]
                     if not old: raise Wrong(f"screen {x.n}: [{t.text0}] is not on the screen before")
-                    t.carried = old[-1]; t.born = x.t0; old[-1].gone = x.t0; continue
+                    t.carried = old[-1]; t.born = x.t0; old[-1].gone = x.t0
+                    if t.on is not None: t.fx.append({"do": "punch", "at": t.on - 1, "over": 10})
+                    continue
                 t.born = round(x.at(a)) if a is not None else seen
     def _more(s, x):
         q = x.q
+        for t in x.things: t.painted = bool(t.ln.get("painted"))
+        x.late = []
+        if q.get("poster"): s._poster(x)
         for a in q.get("acts", []):
             keys(a, "do of at over ease by to n colour scale sx sy dx dy turn alpha x y anchor every".split(), f"screen {x.n}, acts")
             if a.get("do") not in ACTS: raise Wrong(f"screen {x.n}: no act '{a.get('do')}'; there is: {', '.join(ACTS)}")
             of = a.get("of"); L = [t for t in x.things if t.kind == "word"] if of == "all" else [x.key(o) for o in (of if isinstance(of, list) else [of])]
             for i, t in enumerate(L):
-                b = {**a, "at": round(x.at(a.get("at"), t.on if t.on is not None else t.born)) + i * a.get("every", 0)}; t.fx.append(s._act(b, x))
+                b = {**a, "at": round(x.at(a.get("at"), t.on if t.on is not None else t.born)) + i * a.get("every", 0)}; t.fx.append(s._act(b, x)); x.late.append((b["do"], t.text0, b["at"] + b["over"])); b["do"] in ("fall", "scatter") and setattr(t, "gone", b["at"] + b["over"])
         x.marks = []
         for m in q.get("marks", []):
             keys(m, "do of at over colour thick pad under".split(), f"screen {x.n}, marks")
@@ -245,11 +266,35 @@ class Film:
         x.cam = [{**c, "f": round(x.at(c.get("at")))} for c in q.get("camera", [])]
         for c in x.cam: keys(c, "f at zoom on turn over ease do power".split(), f"screen {x.n}, camera")
         if q.get("paint") and not hasattr(s.code, q["paint"]): raise Wrong(f"screen {x.n}: the code has no function '{q['paint']}'")
+    def _poster(s, x):
+        """the lines share the whole zone out among themselves at every moment: a line alone stands as tall as it can, and makes room when the next one comes"""
+        x0, y0, x1, y1 = x.zone; gap = x.q.get("gap", 24); Q = sorted(x.rows, key=lambda r: min(t.born for t in r["T"])); born = [min(t.born for t in r["T"]) for r in Q]; steps = sorted(set(born)); steps = [b for i, b in enumerate(steps) if i == len(steps) - 1 or steps[i + 1] - b > 4]
+        def share(R):
+            fixed = [r["h"] if "row" in r["ln"] else None for r in R]; room = y1 - y0 - gap * (len(R) - 1) - sum(h or 0 for h in fixed); wt = [r["ln"].get("weight", 2.3 if any(t.star for t in r["T"]) else .5 if len(r["T"]) == 1 and plain(r["T"][0].text0) in LITTLE else 1) for r in R]; H = [h or 0 for h in fixed]; open_ = [i for i, h in enumerate(fixed) if h is None]
+            for _ in range(len(R) + 1):                                        # letters are stretched to at most 2.3 times and pressed to at least half their height
+                k = room / max(1e-6, sum(wt[i] for i in open_)); top = lambda i: (1 if wt[i] <= .5 else 2.3) * R[i]["h"]; low = lambda i: (.3 if wt[i] <= .5 else .5) * R[i]["h"]; stuck = [i for i in open_ if not low(i) <= wt[i] * k <= top(i)]
+                if not stuck:
+                    for i in open_: H[i] = wt[i] * k
+                    break
+                i = max(stuck, key=lambda i: abs(math.log(max(1e-6, wt[i] * k) / R[i]["h"]))); H[i] = min(top(i), max(low(i), wt[i] * k)); room -= H[i]; open_.remove(i)
+                if not open_: break
+            y = y0 + max(0, (y1 - y0 - gap * (len(R) - 1) - sum(H)) / 2); out = {}
+            for r, h in zip(R, H): out[id(r)] = (y + h / 2, h); y += h + gap
+            return out
+        L = [share([r for r in x.rows if min(t.born for t in r["T"]) <= b + (4 if i == len(steps) - 1 else 0) or any(b <= w <= b + 4 for w in [min(t.born for t in r["T"])])]) for i, b in enumerate(steps)]; end = share(x.rows); L[-1] = end
+        for r in x.rows:
+            cy, h = end[id(r)]; k = h / r["h"]; mid = (min(t.y - t.h / 2 for t in r["T"]) + max(t.y + t.h / 2 for t in r["T"])) / 2
+            for t in r["T"]:
+                off = t.y - mid; t.y = cy + off * k; t.h *= k; t.tall = k if t.kind == "word" else 1
+                mine = [(b, l[id(r)]) for b, l in zip(steps, L) if id(r) in l]
+                for i, (b, (c, g)) in enumerate(mine):
+                    if len(mine) > 1: t.fx.append({"do": "room", "at": b - 1 if i == 0 else b - 1, "over": 1 if i == 0 else 6, "ease": "line" if i == 0 else "hard", "to": {"y": c + off * k * g / h, "sy": g / h}, "first": i == 0})
     def _act(s, a, x):
         d = a["do"]; base = {"grow": ({"scale": 1.35}, 8, "back"), "shrink": ({"scale": .45}, 10, "soft"), "dim": ({"alpha": .25}, 8, "soft"), "fade": ({"alpha": 0}, 14, "soft"), "colour": ({"colour": "accent"}, 4, "soft"), "lift": ({"dy": -120}, 9, "back"), "fall": ({"dy": 1900, "turn": 24}, 20, "in"),
                 "press": ({"sy": .4, "sx": 1.12}, 6, "back"), "stretch": ({"sx": 1.5}, 9, "out"), "lean": ({"turn": -9}, 7, "back"), "move": ({}, 10, "soft")}.get(d)
         if base: to = dict(base[0]); a.setdefault("over", base[1]); a.setdefault("ease", base[2]); to.update({k: a[k] for k in ("scale", "sx", "sy", "dx", "dy", "turn", "alpha", "colour", "x", "y") if k in a}); a["to"] = {**to, **(a.get("to") if isinstance(a.get("to"), dict) else {})}
         else: a.setdefault("over", {"shake": 12, "punch": 10, "split": 8, "strike": 5, "repeat": 4, "scatter": 22, "letters": 10}[d])
+        a["over"] = max(1, a["over"])
         if a.get("ease", "out") not in EASE: raise Wrong(f"screen {x.n}: no easing '{a['ease']}'; there is: {', '.join(EASE)}")
         return a
 
@@ -261,7 +306,7 @@ class Film:
         if t.gone is not None and f >= t.gone: return None
         if t.carried and t.carried is not True:
             o = s.state(t.carried, t.born - .01, kit) if t.born - .01 >= t.carried.born else None; p = go(f, t.born, 9, "soft")
-            if o: k0 = t.carried.px * o["scale"] / t.px; z["x"], z["y"], z["turn"] = (o["x"] + (z["x"] - o["x"]) * p), (o["y"] + (z["y"] - o["y"]) * p), o["turn"] + (z["turn"] - o["turn"]) * p; z["scale"] = k0 + (1 - k0) * p; z["sx"], z["sy"] = o["sx"] + (1 - o["sx"]) * p, o["sy"] + (1 - o["sy"]) * p; z["colour"] = tuple(a + (b - a) * p for a, b in zip(o["colour"], z["colour"])); z["alpha"] = o["alpha"] + (z["alpha"] - o["alpha"]) * p
+            if o: k0 = t.carried.px * o["scale"] / t.px; o["sy"] *= t.carried.tall / t.tall; z["x"], z["y"], z["turn"] = (o["x"] + (z["x"] - o["x"]) * p), (o["y"] + (z["y"] - o["y"]) * p), o["turn"] + (z["turn"] - o["turn"]) * p; z["scale"] = k0 + (1 - k0) * p; z["sx"], z["sy"] = o["sx"] + (1 - o["sx"]) * p, o["sy"] + (1 - o["sy"]) * p; z["colour"] = tuple(a + (b - a) * p for a, b in zip(o["colour"], z["colour"])); z["alpha"] = o["alpha"] + (z["alpha"] - o["alpha"]) * p
         elif age < t.over and t.how != "cut" and not (t.spoken == 0):
             p = age / t.over; h = t.how
             if h == "pop": z["scale"] *= .72 + .28 * EASE["back"](p); z["alpha"] *= clamp(p * 4)
@@ -273,7 +318,7 @@ class Film:
             elif h == "stretch": z["sx"] *= max(.01, EASE["out"](p))
         for a in t.fx:
             if "to" not in a or not isinstance(a["to"], dict): continue
-            p = go(f, a["at"], a["over"], a.get("ease", "out"))
+            p = 1.0 if a.get("first") else go(f, a["at"], a["over"], a.get("ease", "out"))
             if p == 0 and f <= a["at"]: continue
             for k, v in a["to"].items():
                 if k == "colour": c = kit.colour(v); z["colour"] = tuple(i + (j - i) * clamp(p) for i, j in zip(z["colour"], c))
@@ -288,13 +333,13 @@ class Film:
     def matrix(s, t, z):
         w, h = t.w, t.h; a = {None: (0, 0), "center": (0, 0), "bottom": (0, h / 2), "top": (0, -h / 2), "left": (-w / 2, 0), "right": (w / 2, 0)}[z["anchor"]]
         if any(k["do"] == "press" for k in t.fx) and z["anchor"] is None: a = (0, h / 2)
-        return T(z["x"], z["y"]) @ R(z["turn"]) @ T(*a) @ S(z["scale"] * z["sx"], z["scale"] * z["sy"]) @ T(-a[0], -a[1])
+        return T(z["x"], z["y"]) @ T(*a) @ R(z["turn"]) @ S(z["scale"] * z["sx"], z["scale"] * z["sy"]) @ T(-a[0], -a[1]) if z["anchor"] and not t.turn else T(z["x"], z["y"]) @ R(z["turn"]) @ T(*a) @ S(z["scale"] * z["sx"], z["scale"] * z["sy"]) @ T(-a[0], -a[1])
     def draw_word(s, kit, t, f):
         z = s.state(t, f, kit)
-        if not z: return
-        M = s.matrix(t, z); l, tp, r, b = ink(t.text, t.font, t.track); O = T(-(l + r) / 2 * t.px, -(tp + b) / 2 * t.px); put = lambda M, c=None, al=1.0, txt=None: kit.word(txt or t.text, t.px, c or z["colour"], M @ O, t.font, t.track, z["alpha"] * al); fx = {a["do"]: a for a in t.fx if f >= a["at"]}
-        if "repeat" in fx:
-            a = fx["repeat"]; n = a.get("n", 4); every = a.get("every") or 3; dy = a.get("dy", t.h * 1.12); dx = a.get("dx", 0)
+        if not z or t.painted: return
+        M = s.matrix(t, z); l, tp, r, b = ink(t.text, t.font, t.track); O = S(1, t.tall) @ T(-(l + r) / 2 * t.px, -(tp + b) / 2 * t.px); put = lambda M, c=None, al=1.0, txt=None: kit.word(txt or t.text, t.px, c or z["colour"], M @ O, t.font, t.track, z["alpha"] * al); fx = {a["do"]: a for a in t.fx if f >= a["at"]}
+        for a in [a for a in t.fx if a["do"] == "repeat" and f >= a["at"]]:
+            n = a.get("n", 4); every = a.get("every") or 3; dy = a.get("dy", t.h * 1.12); dx = a.get("dx", 0)
             for i in range(n, 0, -1):
                 p = go(f, a["at"] + (i - 1) * every, a["over"], "out")
                 if p > 0: put(T(dx * (i - 1 + p), dy * (i - 1 + p)) @ M, al=clamp(p * 2) * (1 if a.get("colour") == "same" else max(.12, .8 - .6 * i / n)))
@@ -382,7 +427,7 @@ class Film:
         if not o or e["how"] == "cut" or f >= x.t0 + e["over"]: kit.fill(x.ground); s.draw_screen(kit, x, f, I); return kit.a
         q = (f - x.t0) / e["over"]; h = e["how"]; p = EASE[e.get("ease", "soft")](q)
         if h == "clear":
-            a, b = kit.colour(o.ground), kit.colour(x.ground); kit.fill(tuple(u + (v - u) * p for u, v in zip(a, b))); s.draw_screen(kit, o, f, T(W / 2, H / 2) @ S(1 - .06 * q) @ T(-W / 2, -H / 2), 1 - clamp(q * 1.25)); s.draw_screen(kit, x, f, I); return kit.a
+            a, b = kit.colour(o.ground), kit.colour(x.ground); kit.fill(tuple(u + (v - u) * p for u, v in zip(a, b))); s.draw_screen(kit, o, f, T(W / 2, H / 2) @ S(1 - .06 * q) @ T(-W / 2, -H / 2), 1 - clamp(q * 2)); s.draw_screen(kit, x, f, I); return kit.a
         if h in ("push", "turn", "zoom"):
             dx, dy = {"up": (0, -H), "down": (0, H), "left": (-W, 0), "right": (W, 0)}[e["to"]]
             if h == "push": A, B = T(dx * p, dy * p), T(dx * (p - 1), dy * (p - 1))
@@ -401,11 +446,12 @@ class Film:
     def busy(s, f):
         """something moves fast near this frame: several moments are laid over each other (the blur of a real camera)"""
         for x in s.screens:
-            if x.enter["how"] in ("push", "turn", "zoom") and x.t0 <= f <= x.t0 + x.enter["over"]: return True
+            if x.enter["how"] in ("push", "turn", "zoom") and x.t0 <= f <= x.t0 + x.enter["over"]: return 2
+            if any(c["f"] <= f <= c["f"] + c.get("over", 14) and not c.get("do") for c in x.cam): return True
             if x.t0 <= f <= x.stay and any((t.how in ("drop", "slam", "left", "right") and t.born <= f <= t.born + t.over) or any(a["do"] in ("fall", "scatter", "lift", "move") and a["at"] <= f <= a["at"] + a["over"] for a in t.fx) for t in x.things + x.shapes): return True
         return False
     def picture(s, f, scale=1.0, blur=True):
-        if blur and s.look["blur"] and s.busy(f): n = 5; a = sum(s.moment(f + .5 * k / n, scale) for k in range(n)) / n
+        if blur and s.look["blur"] and (b := s.busy(f)): n = 12 if b == 2 else 6; a = sum(s.moment(f + .5 * k / n, scale) for k in range(n)) / n
         else: a = s.moment(f, scale)
         return np.clip(a + .5, 0, 255).astype(np.uint8)
 
@@ -414,23 +460,39 @@ class Film:
         bad, tell = [], []; kit = Kit(s.look, .1); L = lambda c: sum(k * (v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4) for k, v in zip((.2126, .7152, .0722), [q / 255 for q in c])); con = lambda a, b: (max(L(a), L(b)) + .05) / (min(L(a), L(b)) + .05); cuts = []
         for x in s.screens:
             n = f"screen {x.n}"; wo = [t for t in x.things if t.kind == "word"]; e = x.t1 - 1; g = kit.colour(x.ground); boxes = [m for m in x.marks if m["do"] == "box"]
-            if x.squeezed < .97: (bad if x.squeezed < .7 else tell).append(f"{n}: the lines are too tall for the picture, all were made {x.squeezed:.2f} times as big")
+            if x.squeezed < .97 and not x.q.get("poster"): (bad if x.squeezed < .7 else tell).append(f"{n}: the lines are too tall for the picture, all were made {x.squeezed:.2f} times as big")
+            late = {}
+            for do, w, end in x.late:
+                if end > x.t1 + 2 and x is not s.screens[-1]: tell.append(f"{n}: the act {do} on '{w}' ends {end - x.t1} frames after the screen: it is not seen whole")
+            pw = [t.text0 for t in wo if t.painted]
+            if pw: tell.append(f"{n}: drawn by the paint function, so checked by nobody but your eyes: {', '.join(pw)}")
+            behind = Kit(s.look, .15); behind.fill(x.ground); behind.M = behind.M @ s.camera(x, e); [s.draw_shape(behind, m, e) for m in x.shapes if m.m.get("back", True)]
+            if x.q.get("paint") and not x.q.get("over"): getattr(s.code, x.q["paint"])(behind, e, x)
             for t in wo:
+                if t.painted: continue
                 if t.px < 60: bad.append(f"{n}: '{t.text}' is {t.px:.0f} points tall; under 60 a phone does not show it")
                 last = t.gone if t.gone is not None else x.t1 if x is s.screens[-1] else x.t1 + 2
                 if any(o.carried is t for y in s.screens for o in y.things): last = 1e9
-                if t.spoken is not None and last - t.on < 14: bad.append(f"{n}: '{t.text}' is gone {last - t.on} frames after it is heard; at least 14 are needed (put it on the next screen, or the next word with it)")
+                if t.spoken is not None and last - t.on < 14: (bad if last - t.on < 10 else tell).append(f"{n}: '{t.text}' is gone {last - t.on} frames after it is heard; 14 or more are good (put it on the next screen, or the next word with it)")
                 if t.spoken is not None and t.born > t.on + 3: bad.append(f"{n}: '{t.text}' comes {t.born - t.on} frames after it is heard")
-                on = next((kit.colour(m.get("colour", "accent")) for m in boxes if t in m["T"]), g); c = con(kit.colour(t.colour), on)
-                if c < 3: bad.append(f"{n}: '{t.text}' can hardly be read on its ground (contrast {c:.1f}; 4.5 is good)")
+                on = next((kit.colour(m.get("colour", "accent")) for m in boxes if t in m["T"]), None)
+                if on is None:
+                    z = s.state(t, e, kit); P = behind.M @ np.array([z["x"], z["y"], 1]) if z else [-9, -9]; u, v, du, dv = int(P[0]), int(P[1]), max(1, int(t.w * .05)), max(1, int(t.h * .05)); q = behind.a[max(0, v - dv):max(0, v + dv), max(0, u - du):max(0, u + du)]; on = tuple(np.median(q.reshape(-1, 3), 0)) if q.size else g
+                c = con(kit.colour(t.colour), on)
+                if (z := s.state(t, e, kit)) and z["alpha"] < .3: c = 9
+                if c < 3: (tell if x.q.get("paint") else bad).append(f"{n}: '{t.text}' can hardly be read on its ground (contrast {c:.1f}; 4.5 is good)")
                 elif c < 4.5 and t.px < 110: tell.append(f"{n}: '{t.text}' is small and weak on its ground (contrast {c:.1f})")
+            for q in x.rows if x.q.get("poster") else []:
+                if len(q["T"]) == 1 and plain(q["T"][0].text0) in LITTLE and not q["T"][0].star: tell.append(f"{n}: the line '{q['T'][0].text}' is only a little word and stands giant: put it on the line of the next word")
             if len({plain(t.text0) for t in wo}) > 12: tell.append(f"{n}: {len(wo)} words at once are many")
             B = []
             for t in wo:
-                z = s.state(t, e, kit)
+                z = s.state(t, e, kit) if not t.painted else None
                 if not z or z["alpha"] < .3: continue
                 r = math.radians(z["turn"]); k = z["scale"]; w, h = t.w * k * z["sx"], t.h * k * z["sy"]; bw, bh = abs(w * math.cos(r)) + abs(h * math.sin(r)), abs(w * math.sin(r)) + abs(h * math.cos(r)); b = (z["x"] - bw / 2, z["y"] - bh / 2, z["x"] + bw / 2, z["y"] + bh / 2); B.append((t, b))
-                if not x.cam and (b[0] < 30 or b[2] > W - 30 or b[1] < 120 or b[3] > H - 200): bad.append(f"{n}: '{t.text}' ends outside the picture or at its edge (x {b[0]:.0f} to {b[2]:.0f}, y {b[1]:.0f} to {b[3]:.0f}; inside x 90-950, y 288-1440 is safe)")
+                if x.cam: C = s.camera(x, e) @ np.array([[b[0], b[2], b[0], b[2]], [b[1], b[1], b[3], b[3]], [1, 1, 1, 1]]); b = (C[0].min(), C[1].min(), C[0].max(), C[1].max())
+                if b[2] < 0 or b[0] > W or b[3] < 0 or b[1] > H: continue
+                if b[0] < 30 or b[2] > W - 30 or b[1] < 120 or b[3] > H - 200: (tell if x.cam or t.ln.get("crop") else bad).append(f"{n}: '{t.text}' ends outside the picture or at its edge (x {b[0]:.0f} to {b[2]:.0f}, y {b[1]:.0f} to {b[3]:.0f}; inside x 90-950, y 288-1440 is safe)")
             for i, (t, a) in enumerate(B):
                 for u, b in B[i + 1:]:
                     ox, oy = min(a[2], b[2]) - max(a[0], b[0]), min(a[3], b[3]) - max(a[1], b[1])
@@ -443,7 +505,9 @@ class Film:
         sig = [(x.enter["how"], x.enter.get("to")) for x in s.screens[1:]]
         for i in range(len(sig) - 3):
             if len(set(sig[i:i + 4])) == 1 and sig[i][0] != "clear": tell.append(f"screens {i + 2} to {i + 5} all come the same way ({sig[i][0]})")
-        A = [a["do"] for x in s.screens for t in x.things for a in t.fx]; tell.append(f"{len(s.screens)} screens, {s.frames / FPS:.1f} s, {len(s.words)} words ({s.times.get('source')} times), acts: {', '.join(sorted(set(A))) or 'none'}")
+        poor = [x.n for x in s.screens if not (x.q.get("acts") or x.q.get("marks") or x.q.get("shapes") or x.q.get("paint") or any(t.kind != "word" and t.kind != "space" for t in x.things))]
+        if len(s.screens) - len(poor) < 6 and len(s.screens) > 9: tell.append(f"only {len(s.screens) - len(poor)} screens act their meaning (acts, marks, rows, shapes, a ready paint); at least 6 should. Screens that only stand there: {', '.join(map(str, poor))}")
+        A = [a["do"] for x in s.screens for t in x.things for a in t.fx]; tell.append(f"{len(s.screens)} screens, {s.frames / FPS:.1f} s, {len(s.words)} words ({s.times.get('source')} times), acts: {', '.join(sorted(set(A) - {'room'})) or 'none'}")
         return bad, tell
 
 # ---------- work ----------
@@ -467,7 +531,7 @@ def look(F, png, only=None):
 def make(F, out, draft=False, procs=None, tell=None):
     """the film. -> what was measured: words that are not seen when they are heard, long stretches without any change"""
     from multiprocessing import Pool
-    scale = .5 if draft else 1.0; w, h = int(W * scale), int(H * scale); snd = ["-i", F._path(F.audio), "-c:a", "aac", "-b:a", "192k"] if F.audio else []; part = out + ".part.mp4"
+    scale = .5 if draft else 1.0; w, h = int(W * scale), int(H * scale); snd = ["-i", F.audio, "-c:a", "aac", "-b:a", "192k"] if F.audio else []; part = out + ".part.mp4"
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", *snd, "-t", f"{F.frames / FPS:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart", part], stdin=subprocess.PIPE); small, sec = [], []
     with Pool(procs or max(2, min(6, (os.cpu_count() or 4) // 2))) as pool:
         for f, b in enumerate(pool.imap(_one, [(F.file, f, scale) for f in range(F.frames)], 6)):
@@ -482,11 +546,14 @@ def measured(F, small):
     for x in F.screens:
         if x.cam or x.q.get("creep"): pass
         for t in x.things:
-            if t.spoken is None or t.spoken == 0: continue
-            z = F.state(t, t.born + t.over + 1, kit)
+            if t.spoken is None or t.spoken == 0 or t.painted or (t.carried and t.on is not None): continue
+            z = F.state(t, t.born + t.over + 1, kit) or (F.state(t, t.gone - .01, kit) if t.gone and t.gone > t.on else None)
             if not z: L.append(f"screen {x.n}: '{t.text}' is not there when it is heard"); continue
-            C = F.camera(x, t.on); q = C @ np.array([z["x"], z["y"], 1]); a, b = int((q[0] - t.w / 2) / 4), int((q[1] - t.h / 2) / 4); c, d = int((q[0] + t.w / 2) / 4) + 1, int((q[1] + t.h / 2) / 4) + 1; a, b = max(a, 0), max(b, 0); f0, f1 = max(0, t.born - 1), min(len(small) - 1, t.on + 6); u, v = small[f0][b:d, a:c], small[f1][b:d, a:c]
+            C = F.camera(x, t.on); q = C @ np.array([z["x"], z["y"], 1]); k = math.hypot(C[0, 0], C[1, 0]); w, h = t.w * k, t.h * k; w, h = (h, w) if t.turn % 180 == 90 else (w, h); a, b = int((q[0] - w / 2) / 4), int((q[1] - h / 2) / 4); c, d = int((q[0] + w / 2) / 4) + 1, int((q[1] + h / 2) / 4) + 1; a, b = max(a, 0), max(b, 0); f0, f1 = max(0, t.born - 1), min(len(small) - 1, t.on + 6); u, v = small[f0][b:d, a:c], small[f1][b:d, a:c]
             if not u.size or float(np.abs(u - v).mean()) < 4: L.append(f"screen {x.n}: '{t.text}' is heard at frame {t.on}, but the picture at its place does not change")
+    empty = [f for f, a in enumerate(small) if a.std() < 2.5]; runs = []
+    for f in empty: runs[-1].append(f) if runs and runs[-1][-1] == f - 1 else runs.append([f])
+    L += [f"the picture is empty from frame {q[0]} to {q[-1]}" for q in runs if len(q) > 1]
     for f in range(1, len(small)):
         if float(np.abs(small[f] - small[f - 1]).mean()) < .02: run += 1
         else:

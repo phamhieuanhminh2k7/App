@@ -1,0 +1,10 @@
+The shortest way from Singapore to New York goes over the top of the world.
+On a flat map, the flight looks like a straight line across the Pacific.
+Stretch a string between the two airports on a globe, and it rises over Asia, crosses the North Pole, and falls down over Canada.
+That path is 15,349 kilometres.
+Singapore Airlines flies it with an Airbus A350 that has 161 seats, and the trip takes about 18 to 19 hours.
+But the plane does not always take the string.
+The flight from Singapore usually goes east, over the Pacific: about 17,250 kilometres.
+The flight back from New York usually goes over the pole, and some days over the Atlantic: 16,500 kilometres.
+So the shortest road is not always the road the plane takes.
+Put the string on your flat map, and ask: which way did the plane go?

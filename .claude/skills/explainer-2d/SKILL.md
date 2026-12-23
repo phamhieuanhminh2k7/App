@@ -12,7 +12,7 @@ Work from the app's folder with relative paths (accents in the full path break t
 ## 1. The way of working
 1. **Script** (`script.txt`, one sentence a line; skip if you were given one). 11 to 14 sentences, 120 to 145 words, 6 to 15 words each. Line 1 = a threat, a riddle or an odd fact about something everybody knows, no greeting. Then a chain of "but" and "so": what should go wrong, why, the trick, the price, the answer. The last line pays off line 1. Each sentence has a VERB that can be seen. Only facts you are sure of; "can", "most", "many" where there are exceptions.
 2. **Clock.** With a voice: `times.json` and `voice.wav` are given; never change them. Without: `node "A/kit/film.mjs" times <folder>`.
-3. **Plan** (`PLAN.md`), the step that decides everything. One row for each picture: line, words, what is seen, what moves on which word, how large, the mood of the actor. 16 to 25 pictures for 50 seconds: most sentences have two beats, so two pictures or one great change. Then ask of every row:
+3. **Plan** (`PLAN.md`), the step that decides everything. One row for each picture: line, words, what is seen, what moves on which word, how large, the mood of the actor. 16 to 25 pictures for 50 seconds: divide a sentence at the word where something new is seen. Then ask of every row:
    - Sound off: does the picture SAY the sentence? A noun beside a word is decoration. Draw the verb: "ice cannot hold air" = a block of ice with arms, and a bubble that slips out of its hug.
    - What is different before the word and after it?
    - Is it another picture than the row before (size, place or colour)? Two rows alike: change one.
@@ -20,7 +20,7 @@ Work from the app's folder with relative paths (accents in the full path break t
    - The five kinds of picture, mix them: the actor in its place · very close face · inside (dive, cut open, cells, pipes) · two things compared · a joke that is also true.
 4. **Colour list** in the plan: 5 or 6 colours, each with ONE meaning everywhere (blue = water, gold = sugar). The same thing always looks the same: draw it with ONE function of your own and use it in every scene.
 5. **Build** scene by scene: write 3 or 4 scenes, `look` at each (its start, just before and on each important word, its end), repair, go on. Open the picture every time. Say what you SEE, not what you wanted.
-6. **`sheet`**: the whole video, one picture a second. Hold it against section 2. Then **`check`**: answer EVERY line, repair it or say why it is meant. Two rounds at least.
+6. **`sheet`**: the whole video, one picture a second. Lay it beside `A/remake/quick/sheet 1.jpg`: are your things as large, your pictures as full and as different? If not, rebuild those scenes. Then **`check`** (BARE and SMALL are never meant): go through EVERY line: repair it, or write in `NOTES.md` why it is meant (a shiver, a thing cut by the edge on purpose). Two rounds at least.
 7. **`film`** last (minutes; run it alone, in the background). Afterwards look at some pictures out of the finished mp4.
 
 ## 2. What a good picture has
@@ -31,12 +31,13 @@ Work from the app's folder with relative paths (accents in the full path break t
 - **Rest** 0.4 to 0.6 seconds after a payoff, before the cut.
 - **A reaction:** the face changes with the event, `mood: ["worried", "joy", lin(t, a, a + .2)]`, and the body does something (`do: [cheer(...)]`).
 - **The first picture** (second 0) already shows the actor and the trouble. The last shows the actor again, changed.
+- **The background belongs to the story**: not a bare wall and a tiled floor behind everything. Fill it with the actor, go closer, or use another place of the card.
 - **At most 6 labels** in the video, 1 to 3 words, never the word that is just spoken.
 
 ## 3. Recipes that held up
 ```js
 // the actor in its place; the place once, as a function, so every scene shows the same one
-function home(g, t, does) { outdoors(g, { hour: 12, season: 1 }, (g, L) => stand(g, 470, 1310, L, g => alive(g, { id: "hero", x: 470, y: 1310, w: 420, h: 520, legs: 90, ...does }, g => myDrawing(g)))); }
+function home(g, t, does) { outdoors(g, { hour: 12, season: 1 }, (g, L) => stand(g, 470, 1310, L, g => alive(g, { id: "hero", x: 470, y: 1310, w: 420, h: 520, legs: 90, ...does }, g => g.drop(0, 0, 200)))); }      // instead of the drop: any drawing round 0, 0, w wide and h high
 scene(from(2), at("away"), (g, t) => g.cam({ x: 470, y: 1000, zoom: 1.5 }, g => home(g, t, { face: { mood: "worried" } })));       // close; a hard cut on a word
 // a window into the small, then the camera goes in: the same function on both sides
 scene(from(3), to(3), (g, t) => dive(g, { k: ease(t, at("inside") - .5, at("inside") + .4), x: 540, y: 900, r: 70, ring: pop(t, from(3)), outer: g => home(g, t, {}), inner: g => inside(g, t) }));
@@ -62,6 +63,8 @@ for (let i = 0; i < 14; i++) g.at({ x: rnd(i) * W, y: 200 + i * 80 + wave(t, 2, 
 - Inner pictures of a `dive` must be painted from x -570 to 1650, y -150 to 2070, or their edge shows.
 - Your own names may be the same as the kit's; inside your file yours win. Do not name a thing `at`, `out`, `line`, `mix`, `t`.
 - A blink can fall on the great moment: `blink: false` in the face.
+- A ready drawing brings its own meaning: `cells` are green like a leaf until you give `fill` and `core`. Ask of each one: is it true HERE?
+- `alive`: y is the ground; the body hangs `legs` above it.
 - The check finds faults, never beauty: "nothing found" is not "good".
 
 ## 5. What four videos of the same script all got wrong (judged side by side)
@@ -75,4 +78,5 @@ for (let i = 0; i < 14; i++) g.at({ x: rnd(i) * W, y: 200 + i * 80 + wave(t, 2, 
 Only when the order says so, only through the app's own code: `python "A/remake/voice.py" <folder>` (once for an order; it writes `voice.wav` and `times.json`). Nothing else that is heard is made, ever.
 
 ## 7. Not proven
+Who can do it: two fresh Sonnets each made a good video at the first try with this file (`A/from skill/popcorn 2`, 6 minutes; `fridge 1`). A fresh Haiku made a poor one, and after two tests (SMALL, BARE) were added a second Haiku a usable, plainer one (`A/from skill/popcorn haiku`: only 13 pictures, one of them wrong: green leaf cells inside a corn kernel).
 Nobody has watched these videos move or judged the voice by ear. Another look without the ink line is possible (`A/remake/poster/`), but nearly everything had to be drawn anew. Figures seen from behind, running, handing things over: not tried.

@@ -1,0 +1,285 @@
+{
+ "title": "The spotlight effect",
+ "times": "../times.json",
+ "look": {
+  "font": "impact",
+  "case": "upper",
+  "colours": {
+   "cream": "#F6EFE2",
+   "ink": "#1E1A16",
+   "accent": "#E8432B"
+  },
+  "ground": "cream",
+  "text": "ink"
+ },
+ "screens": [
+  {
+   "poster": true,
+   "lines": [
+    "You walk",
+    "into a",
+    "room,"
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "and",
+    "*everybody*",
+    "looks at you."
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "That is how",
+     "size": 110
+    },
+    {
+     "say": "it feels.",
+     "size": 110
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "At",
+    "Cornell",
+    "University,"
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "students had",
+    "to put on",
+    "an",
+    "*embarrassing*"
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "accent",
+   "text": "ink",
+   "lines": [
+    "T-shirt.",
+    "A huge",
+    "face of",
+    {
+     "say": "*Barry Manilow.*",
+     "colour": "ink"
+    }
+   ],
+   "camera": [
+    {
+     "do": "punch",
+     "at": "Manilow"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "cream",
+   "text": "ink",
+   "lines": [
+    "Then, one at",
+    "a time, they",
+    "walked into a",
+    "room of other",
+    "*students.*"
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "Afterwards",
+    "they were asked:"
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "how many",
+    "*noticed?*"
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "They guessed:",
+    "nearly",
+    "*half.*"
+   ]
+  },
+  {
+   "enter": "cut",
+   "ground": "ink",
+   "text": "cream",
+   "lines": [
+    {
+     "say": "The truth?",
+     "size": "l"
+    },
+    {
+     "say": "Less than a",
+     "size": "m"
+    },
+    {
+     "row": "dots",
+     "n": 24,
+     "lit": 6,
+     "cols": 8,
+     "h": 150,
+     "at": "Less",
+     "until": "quarter"
+    },
+    {
+     "say": "*quarter.*",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "ground": "cream",
+   "text": "ink",
+   "lines": [
+    "*Half*",
+    "as many",
+    "as they thought."
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ink",
+   "text": "cream",
+   "lines": [
+    "It is",
+    "called the",
+    "*spotlight*",
+    "effect."
+   ]
+  },
+  {
+   "poster": true,
+   "ground": "ink",
+   "text": "cream",
+   "lines": [
+    "You stand in",
+    "the middle",
+    "of your",
+    "*own life.*"
+   ]
+  },
+  {
+   "poster": true,
+   "ground": "ink",
+   "text": "cream",
+   "lines": [
+    "So you think",
+    "you stand in",
+    "the middle",
+    "of",
+    "*theirs*"
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "cream",
+   "text": "ink",
+   "lines": [
+    "But",
+    "look",
+    "*around.*"
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "Everyone is",
+    "holding a",
+    "*spotlight.*"
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "And everyone",
+    "points it at",
+    "*themselves.*"
+   ],
+   "acts": [
+    {
+     "do": "shake",
+     "of": "themselves"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "The stain on",
+    "your",
+    "*shirt.*"
+   ],
+   "acts": [
+    {
+     "do": "shake",
+     "of": "shirt"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "The wrong",
+    "*word.*"
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "The bad",
+    "*haircut.*"
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "Almost",
+    "nobody",
+    "*saw it.*"
+   ],
+   "acts": [
+    {
+     "do": "dim",
+     "of": "nobody"
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "So go on.",
+     "size": 110
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "Walk",
+    "*in.*"
+   ]
+  }
+ ]
+}

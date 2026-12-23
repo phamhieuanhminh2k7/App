@@ -1,0 +1,3 @@
+const ALL = Object.keys(THINGS); const page1 = ALL.slice(0, 12), page2 = ALL.slice(12);
+const grid = (g, list, face) => { g.fill(["#fff3dc", "#ffdfb0"]); list.forEach((n, i) => { const x = 190 + i % 3 * 350, y = 330 + Math.floor(i / 3) * 440, wide = { car: 130, brain: 220, bed: 150, pot: 190, cloud: 130, book: 240 }[n] || 280; thing(g, n, x, y, wide, { shadow: true, open: (n === "book" && !face) || (n === "fridge" && !face) ? .8 : 0, hot: 1, lit: 1, smoke: 1, face: face && !["lungs","window","bed"].includes(n) && { mood: Object.keys(MOODS)[i] } }); g.text(n, x, y + 60, { size: 50 }); }); };
+scene(0, 5, g => grid(g, page1)); scene(5, 10, g => grid(g, page2)); scene(10, 15, g => grid(g, page1, 1)); scene(15, 99, g => grid(g, page2, 1));

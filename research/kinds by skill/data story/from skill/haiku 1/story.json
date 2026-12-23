@@ -1,0 +1,173 @@
+{
+ "source": "Our World in Data, from IEA Global EV Outlook",
+ "foot": {
+  "strip": "nor"
+ },
+ "beats": [
+  {
+   "line": 1,
+   "paper": "night",
+   "title": "New cars in *Norway*,\n2025",
+   "picture": {
+    "kind": "number",
+    "value": "nor.2025",
+    "unit": "%",
+    "note": "of new cars had a plug",
+    "thing": "person",
+    "on": "ninety-seven"
+   }
+  },
+  {
+   "line": 2,
+   "paper": "cream",
+   "title": "In *2011*",
+   "picture": {
+    "kind": "number",
+    "value": "nor.2011",
+    "unit": "%",
+    "note": "of new cars had a plug",
+    "thing": "person",
+    "on": "one"
+   }
+  },
+  {
+   "line": 3,
+   "paper": "black",
+   "title": "Then *how?*",
+   "picture": {
+    "kind": "words",
+    "text": "?",
+    "hero": true,
+    "note": "How does a country change?"
+   }
+  },
+  {
+   "line": 4,
+   "paper": "cream",
+   "title": "*Slowly*, at first",
+   "picture": {
+    "kind": "line",
+    "hero": "nor",
+    "unit": "%",
+    "top": 100,
+    "ticks": [
+     50,
+     100
+    ],
+    "stops": [
+     {
+      "year": 2011
+     },
+     {
+      "year": 2015,
+      "on": "twenty-two",
+      "keep": true
+     },
+     {
+      "year": 2019,
+      "on": "fifty-six",
+      "keep": true
+     },
+     {
+      "year": 2020,
+      "on": "seventy-five",
+      "keep": true
+     }
+    ]
+   }
+  },
+  {
+   "line": 5,
+   "paper": "cream",
+   "title": "Then it *tipped*",
+   "picture": "same"
+  },
+  {
+   "line": 6,
+   "paper": "black",
+   "title": "Norway and the world, *2020*",
+   "picture": {
+    "kind": "columns",
+    "unit": "%",
+    "bars": [
+     {
+      "name": "Norway",
+      "value": "nor.2020",
+      "on": "seventy-five"
+     },
+     {
+      "name": "world",
+      "value": "wrl.2020",
+      "on": "four",
+      "hero": true
+     }
+    ]
+   }
+  },
+  {
+   "line": 7,
+   "paper": "slate",
+   "title": "And *China?*",
+   "picture": {
+    "kind": "words",
+    "text": "?",
+    "hero": true,
+    "note": "Take a guess"
+   }
+  },
+  {
+   "line": 8,
+   "paper": "cream",
+   "title": "China, *2020* and 2025",
+   "picture": {
+    "kind": "columns",
+    "unit": "%",
+    "bars": [
+     {
+      "name": "2020",
+      "value": "chn.2020",
+      "on": "six",
+      "nth": 1
+     },
+     {
+      "name": "2025",
+      "value": "chn.2025",
+      "on": "fifty-three",
+      "hero": true
+     }
+    ]
+   }
+  },
+  {
+   "line": 9,
+   "paper": "cream",
+   "title": "2020 to 2025: *five* years",
+   "picture": {
+    "kind": "words",
+    "text": "5 years",
+    "on": "five",
+    "note": "China, from 2020 to 2025"
+   }
+  },
+  {
+   "line": 10,
+   "paper": "ice",
+   "title": "New cars *sold*,\nnot cars on the road",
+   "picture": {
+    "kind": "number",
+    "value": "nor.2025",
+    "unit": "%",
+    "note": "of new cars sold had a plug",
+    "thing": "person",
+    "hero": true,
+    "on": "old",
+    "nth": 1
+   }
+  }
+ ],
+ "allow": [
+  "50%",
+  "100%",
+  "5"
+ ]
+}

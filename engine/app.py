@@ -47,7 +47,7 @@ class App:
         self.info = Info(os.path.join(os.path.dirname(NOTE), "claude.json"), program, lambda: self.work if self.work and os.path.isdir(self.work) else APP, self.tell); self.info.ask()
     # ---------- telling the window ----------
     def tell(self, o):
-        s = json.dumps(SU.nomoney_deep(o), ensure_ascii=False)             # nothing the owner reads says dollars, whoever wrote the text
+        s = json.dumps(o, ensure_ascii=False)             # as it was written: "$5" in a script or an agent's words is content (the app says its own costs in credits where it makes them)
         with self.guard: ears = list(self.ears)
         for q in ears: q.put(s)
         self.lead.heard(o)
@@ -282,7 +282,7 @@ class App:
         said = {"done": "is done", "stopped": "was stopped", "failed": "did not get through"}[r.state]; words = r.report or next((j["report"] for j in reversed(r.jobs) if j["report"] and j["state"] in ("done", "failed") and j["agent"]), ""); self.news.append(f"the crew ({r.title}) {said}: {words}"[:1500])
         if self.chat and self.show and r.video == self.name(): self.chat.say("note", f"The crew {said}" + (f", after {round(r.ended - r.started)} s" if r.ended and r.ended - r.started < 90 else f", after {round((r.ended - r.started) / 60)} min" if r.ended else "") + (f": {words.splitlines()[0][:300]}" if words and r.state != "stopped" else ". What it did so far stays in the video." if r.state == "stopped" else "."))
     def tool(self, name, a, who=""):
-        text = lambda s, bad=False: {"content": [{"type": "text", "text": SU.nomoney(s)}], **({"isError": True} if bad else {})}
+        text = lambda s, bad=False: {"content": [{"type": "text", "text": str(s or "")}], **({"isError": True} if bad else {})}
         try:
             if who == "Lead":                                                  # the assistant of the whole app: it reads a refusal in words, and never a program's error, or it would say it to him
                 try: return text(self.lead.tool(name, a))
@@ -622,7 +622,7 @@ class Answer(BaseHTTPRequestHandler):
     app = None; protocol_version = "HTTP/1.1"
     def log_message(self, *a): pass
     def give(self, body, kind="application/json", keep=False, code=200, more=()):
-        body = body if isinstance(body, bytes) else json.dumps(SU.nomoney_deep(body) if self.path.split("?")[0].strip("/") in ("skills", "skill", "skill/agent", "history", "days", "project/workflow") or self.path.startswith("/day/") else body, ensure_ascii=False).encode(); self.send_response(code)
+        body = body if isinstance(body, bytes) else json.dumps(body, ensure_ascii=False).encode(); self.send_response(code)
         for k, v in (("Content-Type", kind), ("Content-Length", str(len(body))), ("Cache-Control", "max-age=86400" if keep else "no-store"), *more): self.send_header(k, v)
         self.end_headers(); self.wfile.write(body)
     def mine(self):

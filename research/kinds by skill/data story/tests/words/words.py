@@ -30,7 +30,7 @@ LOOKS = {
                (247, 244, 236), (172, 178, 194), (255, 140, 70), "din", "din", "dinsemi", 92),
  "paper": Look("paper", (247, 239, 226), (28, 26, 25), (28, 26, 25), (99, 88, 76), (148, 135, 117), (205, 32, 24), (255, 250, 242),
                (250, 244, 234), (190, 180, 168), (255, 128, 112), "sitka", "cambria", "semi", 86),
- "signal": Look("signal", (255, 208, 0), (18, 18, 18), (18, 18, 18), (84, 66, 0), (150, 113, 0), (18, 18, 18), (255, 208, 0),
+ "signal": Look("signal", (255, 208, 0), (52, 47, 38), (18, 18, 18), (84, 66, 0), (150, 113, 0), (18, 18, 18), (255, 208, 0),
                (255, 255, 255), (190, 190, 190), (255, 208, 0), "black", "black", "bold", 80, True)}
 def lum(c): v = [x / 255 / 12.92 if x / 255 <= .04045 else ((x / 255 + .055) / 1.055) ** 2.4 for x in c]; return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]
 def contrast(a, b): a, b = sorted((lum(a), lum(b)), reverse=True); return (a + .05) / (b + .05)
@@ -57,7 +57,7 @@ def crowd(p, L, on=(1,), a=1, xs=(200, 510, 820), y=1622):
 # ---------- the headline ----------
 class Head:
     """beats: [(second, "line one\\nline *two*"), ...]. Lines hang on fixed base lines; a line that stays the same does not move at all; only changed lines change:
-    the old one goes in .14 s, then the new one comes from 22 points lower in .3 s. The first beat is complete in the first picture."""
+    the old one goes in .1 s, then the new one comes from 22 points lower in .25 s. The first beat is complete in the first picture."""
     def __init__(self, L, beats, x=62, y=282, size=None, room=898, leading=1.1):
         self.L, self.x, self.y, self.B = L, x, y, [(s, w.split("\n")) for s, w in sorted(beats)]; size = size or L.head_size
         while max(wide(l.replace("*", ""), size, L.head) for _, b in self.B for l in b) > room: size -= 1      # one size for ALL beats: no jump
@@ -77,8 +77,8 @@ class Head:
         for i in range(max(len(new), len(old))):
             n, o = (v[i] if i < len(v) else "" for v in (new, old)); y = self.y + i * self.step
             if n == o: self.line(p, n, y, 1)
-            elif t < s + .14: self.line(p, o, y, 1 - ease(t, s, s + .14))
-            else: q = out(t, s + .14, s + .44); self.line(p, n, y + 22 * (1 - q), q)
+            elif t < s + .1: self.line(p, o, y, 1 - ease(t, s, s + .1))
+            else: q = out(t, s + .1, s + .35); self.line(p, n, y + 22 * (1 - q), q)
 
 # ---------- the one large number ----------
 class Count:

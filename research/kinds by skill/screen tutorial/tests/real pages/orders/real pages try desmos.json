@@ -1,0 +1,20 @@
+{
+ "title": "desmos",
+ "start": "https://www.desmos.com/calculator",
+ "stage": [
+  700,
+  770
+ ],
+ "ready": "text=Add Item",
+ "steps": [
+  {
+   "say": "Click the first *line* and type a times x squared.",
+   "do": "type",
+   "at": "text=Expression 1",
+   "see": "has=add slider",
+   "words": "y=ax^2",
+   "clear": false,
+   "look": "all"
+  }
+ ]
+}

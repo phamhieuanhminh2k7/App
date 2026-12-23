@@ -1,0 +1,741 @@
+{
+ "length": 47.47,
+ "estimated": true,
+ "words": [
+  {
+   "word": "The",
+   "start": 0.15,
+   "end": 0.37
+  },
+  {
+   "word": "shortest",
+   "start": 0.37,
+   "end": 0.79
+  },
+  {
+   "word": "way",
+   "start": 0.79,
+   "end": 1
+  },
+  {
+   "word": "from",
+   "start": 1,
+   "end": 1.26
+  },
+  {
+   "word": "Singapore",
+   "start": 1.26,
+   "end": 1.72
+  },
+  {
+   "word": "to",
+   "start": 1.72,
+   "end": 1.9
+  },
+  {
+   "word": "New",
+   "start": 1.9,
+   "end": 2.11
+  },
+  {
+   "word": "York",
+   "start": 2.11,
+   "end": 2.37
+  },
+  {
+   "word": "goes",
+   "start": 2.37,
+   "end": 2.63
+  },
+  {
+   "word": "over",
+   "start": 2.63,
+   "end": 2.88
+  },
+  {
+   "word": "the",
+   "start": 2.88,
+   "end": 3.1
+  },
+  {
+   "word": "top",
+   "start": 3.1,
+   "end": 3.32
+  },
+  {
+   "word": "of",
+   "start": 3.32,
+   "end": 3.49
+  },
+  {
+   "word": "the",
+   "start": 3.49,
+   "end": 3.7
+  },
+  {
+   "word": "world.",
+   "start": 3.7,
+   "end": 4
+  },
+  {
+   "word": "On",
+   "start": 4.21,
+   "end": 4.38
+  },
+  {
+   "word": "a",
+   "start": 4.38,
+   "end": 4.52
+  },
+  {
+   "word": "flat",
+   "start": 4.52,
+   "end": 4.77
+  },
+  {
+   "word": "map,",
+   "start": 4.77,
+   "end": 4.99
+  },
+  {
+   "word": "the",
+   "start": 5.07,
+   "end": 5.29
+  },
+  {
+   "word": "flight",
+   "start": 5.29,
+   "end": 5.63
+  },
+  {
+   "word": "looks",
+   "start": 5.63,
+   "end": 5.93
+  },
+  {
+   "word": "like",
+   "start": 5.93,
+   "end": 6.18
+  },
+  {
+   "word": "a",
+   "start": 6.18,
+   "end": 6.32
+  },
+  {
+   "word": "straight",
+   "start": 6.32,
+   "end": 6.74
+  },
+  {
+   "word": "line",
+   "start": 6.74,
+   "end": 6.99
+  },
+  {
+   "word": "across",
+   "start": 6.99,
+   "end": 7.33
+  },
+  {
+   "word": "the",
+   "start": 7.33,
+   "end": 7.55
+  },
+  {
+   "word": "Pacific.",
+   "start": 7.55,
+   "end": 7.93
+  },
+  {
+   "word": "Stretch",
+   "start": 8.14,
+   "end": 8.52
+  },
+  {
+   "word": "a",
+   "start": 8.52,
+   "end": 8.65
+  },
+  {
+   "word": "string",
+   "start": 8.65,
+   "end": 8.99
+  },
+  {
+   "word": "between",
+   "start": 8.99,
+   "end": 9.37
+  },
+  {
+   "word": "the",
+   "start": 9.37,
+   "end": 9.59
+  },
+  {
+   "word": "two",
+   "start": 9.59,
+   "end": 9.8
+  },
+  {
+   "word": "airports",
+   "start": 9.8,
+   "end": 10.23
+  },
+  {
+   "word": "on",
+   "start": 10.23,
+   "end": 10.4
+  },
+  {
+   "word": "a",
+   "start": 10.4,
+   "end": 10.53
+  },
+  {
+   "word": "globe,",
+   "start": 10.53,
+   "end": 10.83
+  },
+  {
+   "word": "and",
+   "start": 10.91,
+   "end": 11.13
+  },
+  {
+   "word": "it",
+   "start": 11.13,
+   "end": 11.3
+  },
+  {
+   "word": "rises",
+   "start": 11.3,
+   "end": 11.6
+  },
+  {
+   "word": "over",
+   "start": 11.6,
+   "end": 11.86
+  },
+  {
+   "word": "Asia,",
+   "start": 11.86,
+   "end": 12.12
+  },
+  {
+   "word": "crosses",
+   "start": 12.2,
+   "end": 12.58
+  },
+  {
+   "word": "the",
+   "start": 12.58,
+   "end": 12.8
+  },
+  {
+   "word": "North",
+   "start": 12.8,
+   "end": 13.09
+  },
+  {
+   "word": "Pole,",
+   "start": 13.09,
+   "end": 13.35
+  },
+  {
+   "word": "and",
+   "start": 13.43,
+   "end": 13.65
+  },
+  {
+   "word": "falls",
+   "start": 13.65,
+   "end": 13.95
+  },
+  {
+   "word": "down",
+   "start": 13.95,
+   "end": 14.2
+  },
+  {
+   "word": "over",
+   "start": 14.2,
+   "end": 14.46
+  },
+  {
+   "word": "Canada.",
+   "start": 14.46,
+   "end": 14.8
+  },
+  {
+   "word": "That",
+   "start": 15.01,
+   "end": 15.26
+  },
+  {
+   "word": "path",
+   "start": 15.26,
+   "end": 15.52
+  },
+  {
+   "word": "is",
+   "start": 15.52,
+   "end": 15.7
+  },
+  {
+   "word": "15,349",
+   "start": 15.7,
+   "end": 16.82
+  },
+  {
+   "word": "kilometres.",
+   "start": 16.82,
+   "end": 17.33
+  },
+  {
+   "word": "Singapore",
+   "start": 17.54,
+   "end": 18
+  },
+  {
+   "word": "Airlines",
+   "start": 18,
+   "end": 18.42
+  },
+  {
+   "word": "flies",
+   "start": 18.42,
+   "end": 18.72
+  },
+  {
+   "word": "it",
+   "start": 18.72,
+   "end": 18.89
+  },
+  {
+   "word": "with",
+   "start": 18.89,
+   "end": 19.15
+  },
+  {
+   "word": "an",
+   "start": 19.15,
+   "end": 19.32
+  },
+  {
+   "word": "Airbus",
+   "start": 19.32,
+   "end": 19.66
+  },
+  {
+   "word": "A350",
+   "start": 19.66,
+   "end": 20.38
+  },
+  {
+   "word": "that",
+   "start": 20.38,
+   "end": 20.63
+  },
+  {
+   "word": "has",
+   "start": 20.63,
+   "end": 20.85
+  },
+  {
+   "word": "161",
+   "start": 20.85,
+   "end": 21.52
+  },
+  {
+   "word": "seats,",
+   "start": 21.52,
+   "end": 21.82
+  },
+  {
+   "word": "and",
+   "start": 21.9,
+   "end": 22.12
+  },
+  {
+   "word": "the",
+   "start": 22.12,
+   "end": 22.33
+  },
+  {
+   "word": "trip",
+   "start": 22.33,
+   "end": 22.59
+  },
+  {
+   "word": "takes",
+   "start": 22.59,
+   "end": 22.89
+  },
+  {
+   "word": "about",
+   "start": 22.89,
+   "end": 23.19
+  },
+  {
+   "word": "18",
+   "start": 23.19,
+   "end": 23.73
+  },
+  {
+   "word": "to",
+   "start": 23.73,
+   "end": 23.91
+  },
+  {
+   "word": "19",
+   "start": 23.91,
+   "end": 24.45
+  },
+  {
+   "word": "hours.",
+   "start": 24.45,
+   "end": 24.75
+  },
+  {
+   "word": "But",
+   "start": 24.96,
+   "end": 25.18
+  },
+  {
+   "word": "the",
+   "start": 25.18,
+   "end": 25.39
+  },
+  {
+   "word": "plane",
+   "start": 25.39,
+   "end": 25.69
+  },
+  {
+   "word": "does",
+   "start": 25.69,
+   "end": 25.95
+  },
+  {
+   "word": "not",
+   "start": 25.95,
+   "end": 26.16
+  },
+  {
+   "word": "always",
+   "start": 26.16,
+   "end": 26.5
+  },
+  {
+   "word": "take",
+   "start": 26.5,
+   "end": 26.76
+  },
+  {
+   "word": "the",
+   "start": 26.76,
+   "end": 26.97
+  },
+  {
+   "word": "string.",
+   "start": 26.97,
+   "end": 27.31
+  },
+  {
+   "word": "The",
+   "start": 27.52,
+   "end": 27.74
+  },
+  {
+   "word": "flight",
+   "start": 27.74,
+   "end": 28.08
+  },
+  {
+   "word": "from",
+   "start": 28.08,
+   "end": 28.33
+  },
+  {
+   "word": "Singapore",
+   "start": 28.33,
+   "end": 28.8
+  },
+  {
+   "word": "usually",
+   "start": 28.8,
+   "end": 29.18
+  },
+  {
+   "word": "goes",
+   "start": 29.18,
+   "end": 29.43
+  },
+  {
+   "word": "east,",
+   "start": 29.43,
+   "end": 29.69
+  },
+  {
+   "word": "over",
+   "start": 29.77,
+   "end": 30.03
+  },
+  {
+   "word": "the",
+   "start": 30.03,
+   "end": 30.25
+  },
+  {
+   "word": "Pacific:",
+   "start": 30.25,
+   "end": 30.63
+  },
+  {
+   "word": "about",
+   "start": 30.71,
+   "end": 31.01
+  },
+  {
+   "word": "17,250",
+   "start": 31.01,
+   "end": 32.14
+  },
+  {
+   "word": "kilometres.",
+   "start": 32.14,
+   "end": 32.64
+  },
+  {
+   "word": "The",
+   "start": 32.85,
+   "end": 33.06
+  },
+  {
+   "word": "flight",
+   "start": 33.06,
+   "end": 33.4
+  },
+  {
+   "word": "back",
+   "start": 33.4,
+   "end": 33.66
+  },
+  {
+   "word": "from",
+   "start": 33.66,
+   "end": 33.92
+  },
+  {
+   "word": "New",
+   "start": 33.92,
+   "end": 34.13
+  },
+  {
+   "word": "York",
+   "start": 34.13,
+   "end": 34.39
+  },
+  {
+   "word": "usually",
+   "start": 34.39,
+   "end": 34.77
+  },
+  {
+   "word": "goes",
+   "start": 34.77,
+   "end": 35.03
+  },
+  {
+   "word": "over",
+   "start": 35.03,
+   "end": 35.28
+  },
+  {
+   "word": "the",
+   "start": 35.28,
+   "end": 35.5
+  },
+  {
+   "word": "pole,",
+   "start": 35.5,
+   "end": 35.76
+  },
+  {
+   "word": "and",
+   "start": 35.84,
+   "end": 36.06
+  },
+  {
+   "word": "some",
+   "start": 36.06,
+   "end": 36.31
+  },
+  {
+   "word": "days",
+   "start": 36.31,
+   "end": 36.57
+  },
+  {
+   "word": "over",
+   "start": 36.57,
+   "end": 36.83
+  },
+  {
+   "word": "the",
+   "start": 36.83,
+   "end": 37.04
+  },
+  {
+   "word": "Atlantic:",
+   "start": 37.04,
+   "end": 37.46
+  },
+  {
+   "word": "16,500",
+   "start": 37.55,
+   "end": 38.67
+  },
+  {
+   "word": "kilometres.",
+   "start": 38.67,
+   "end": 39.18
+  },
+  {
+   "word": "So",
+   "start": 39.39,
+   "end": 39.56
+  },
+  {
+   "word": "the",
+   "start": 39.56,
+   "end": 39.78
+  },
+  {
+   "word": "shortest",
+   "start": 39.78,
+   "end": 40.2
+  },
+  {
+   "word": "road",
+   "start": 40.2,
+   "end": 40.46
+  },
+  {
+   "word": "is",
+   "start": 40.46,
+   "end": 40.63
+  },
+  {
+   "word": "not",
+   "start": 40.63,
+   "end": 40.85
+  },
+  {
+   "word": "always",
+   "start": 40.85,
+   "end": 41.18
+  },
+  {
+   "word": "the",
+   "start": 41.18,
+   "end": 41.4
+  },
+  {
+   "word": "road",
+   "start": 41.4,
+   "end": 41.66
+  },
+  {
+   "word": "the",
+   "start": 41.66,
+   "end": 41.87
+  },
+  {
+   "word": "plane",
+   "start": 41.87,
+   "end": 42.17
+  },
+  {
+   "word": "takes.",
+   "start": 42.17,
+   "end": 42.47
+  },
+  {
+   "word": "Put",
+   "start": 42.68,
+   "end": 42.89
+  },
+  {
+   "word": "the",
+   "start": 42.89,
+   "end": 43.11
+  },
+  {
+   "word": "string",
+   "start": 43.11,
+   "end": 43.45
+  },
+  {
+   "word": "on",
+   "start": 43.45,
+   "end": 43.62
+  },
+  {
+   "word": "your",
+   "start": 43.62,
+   "end": 43.88
+  },
+  {
+   "word": "flat",
+   "start": 43.88,
+   "end": 44.13
+  },
+  {
+   "word": "map,",
+   "start": 44.13,
+   "end": 44.35
+  },
+  {
+   "word": "and",
+   "start": 44.43,
+   "end": 44.65
+  },
+  {
+   "word": "ask:",
+   "start": 44.65,
+   "end": 44.86
+  },
+  {
+   "word": "which",
+   "start": 44.95,
+   "end": 45.25
+  },
+  {
+   "word": "way",
+   "start": 45.25,
+   "end": 45.46
+  },
+  {
+   "word": "did",
+   "start": 45.46,
+   "end": 45.68
+  },
+  {
+   "word": "the",
+   "start": 45.68,
+   "end": 45.89
+  },
+  {
+   "word": "plane",
+   "start": 45.89,
+   "end": 46.19
+  },
+  {
+   "word": "go?",
+   "start": 46.19,
+   "end": 46.36
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "title": "carry",
+ "times": "carry times.json",
+ "look": {
+  "font": "black",
+  "colours": {
+   "paper": "#F2EEE6",
+   "ink": "#16161A",
+   "accent": "#E5391C",
+   "night": "#12131A",
+   "sun": "#FFC53D"
+  }
+ },
+ "screens": [
+  {
+   "lines": [
+    {
+     "say": "Now",
+     "xy": [
+      520,
+      560
+     ],
+     "size": 150
+    },
+    {
+     "say": "fold",
+     "xy": [
+      520,
+      760
+     ],
+     "size": 300,
+     "colour": "accent",
+     "in": "slam"
+    },
+    {
+     "say": "it.",
+     "xy": [
+      520,
+      960
+     ],
+     "size": 150
+    }
+   ]
+  },
+  {
+   "enter": "clear",
+   "lines": [
+    {
+     "show": "[fold]",
+     "xy": [
+      520,
+      760
+     ],
+     "size": 300,
+     "colour": "accent"
+    },
+    {
+     "say": "Two layers.",
+     "xy": [
+      520,
+      970
+     ],
+     "size": 140
+    }
+   ]
+  },
+  {
+   "enter": "clear",
+   "lines": [
+    {
+     "show": "[fold]",
+     "xy": [
+      520,
+      760
+     ],
+     "size": 300,
+     "colour": "accent"
+    },
+    {
+     "say": "Fold",
+     "xy": [
+      520,
+      760
+     ],
+     "size": 300,
+     "colour": "accent",
+     "in": "cut"
+    },
+    {
+     "say": "again.",
+     "xy": [
+      520,
+      960
+     ],
+     "size": 150
+    },
+    {
+     "say": "Four.",
+     "xy": [
+      520,
+      1160
+     ],
+     "size": 240
+    }
+   ],
+   "acts": [
+    {
+     "do": "fade",
+     "of": "fold",
+     "at": "fold#2-3",
+     "over": 1
+    },
+    {
+     "do": "punch",
+     "of": "fold#2",
+     "at": "fold#2"
+    }
+   ]
+  },
+  {
+   "enter": "clear",
+   "lines": [
+    {
+     "say": "Every",
+     "xy": [
+      520,
+      560
+     ],
+     "size": 150
+    },
+    {
+     "show": "[fold]",
+     "xy": [
+      520,
+      760
+     ],
+     "size": 300,
+     "colour": "accent"
+    },
+    {
+     "say": "fold",
+     "xy": [
+      520,
+      760
+     ],
+     "size": 300,
+     "colour": "accent",
+     "in": "cut"
+    },
+    {
+     "say": "doubles",
+     "xy": [
+      520,
+      980
+     ],
+     "size": 190
+    },
+    {
+     "say": "everything",
+     "xy": [
+      520,
+      1150
+     ],
+     "size": 130
+    },
+    {
+     "say": "before it.",
+     "xy": [
+      520,
+      1290
+     ],
+     "size": 130
+    }
+   ],
+   "acts": [
+    {
+     "do": "fade",
+     "of": "fold",
+     "at": "fold#2-3",
+     "over": 1
+    }
+   ]
+  }
+ ]
+}

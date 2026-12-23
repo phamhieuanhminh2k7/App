@@ -1,0 +1,92 @@
+{
+  "style": "paper",
+  "words": "words.json",
+  "lines": {
+    "canal": [[32.56,29.9],[32.57,30.25],[32.3,30.6],[32.31,31.28]],
+    "suez": [[121.5,31.35],[122.45,31.1],[123.0,29.5],[121.5,26.5],[119.8,24.8],[118.5,22.8],[114.5,19.0],[111.5,13.0],[107.0,6.0],[104.8,1.45],[104.1,1.25],[103.6,1.13],[102.0,2.0],[100.3,3.3],[98.0,5.2],[95.0,6.1],[88.0,5.7],[80.5,5.6],[73.0,8.0],[60.0,12.5],[53.0,13.0],[48.0,12.2],[44.0,12.0],[43.35,12.6],[42.6,14.0],[39.8,18.5],[37.0,23.0],[34.6,27.0],[33.8,27.9],[33.1,28.7],[32.56,29.9],[32.57,30.25],[32.3,30.6],[32.31,31.28],[30.0,32.6],[24.0,34.2],[16.0,35.5],[11.5,37.3],[8.0,37.8],[2.0,36.9],[-2.0,36.2],[-5.55,35.95],[-7.5,36.0],[-10.5,36.4],[-11.0,39.5],[-9.9,43.4],[-6.0,48.3],[-3.0,49.6],[1.45,51.0],[2.8,51.7],[4.05,51.98]],
+    "cape": [[95.0,6.1],[80.0,-6.0],[60.0,-24.0],[45.0,-31.0],[30.0,-34.0],[20.0,-35.6],[17.5,-34.5],[10.0,-22.0],[4.0,-5.0],[-8.0,3.0],[-13.5,5.8],[-17.0,10.0],[-18.5,15.0],[-18.0,22.0],[-19.2,28.5],[-14.0,32.0],[-10.5,36.4],[-11.0,39.5],[-9.9,43.4],[-6.0,48.3],[-3.0,49.6],[1.45,51.0],[2.8,51.7],[4.05,51.98]],
+    "capefull": [[121.5,31.35],[122.45,31.1],[123.0,29.5],[121.5,26.5],[119.8,24.8],[118.5,22.8],[114.5,19.0],[111.5,13.0],[107.0,6.0],[104.8,1.45],[104.1,1.25],[103.6,1.13],[102.0,2.0],[100.3,3.3],[98.0,5.2],[95.0,6.1],[80.0,-6.0],[60.0,-24.0],[45.0,-31.0],[30.0,-34.0],[20.0,-35.6],[17.5,-34.5],[10.0,-22.0],[4.0,-5.0],[-8.0,3.0],[-13.5,5.8],[-17.0,10.0],[-18.5,15.0],[-18.0,22.0],[-19.2,28.5],[-14.0,32.0],[-10.5,36.4],[-11.0,39.5],[-9.9,43.4],[-6.0,48.3],[-3.0,49.6],[1.45,51.0],[2.8,51.7],[4.05,51.98]],
+    "loop": [[-10.8,38.5],[-14.0,32.0],[-19.2,28.5],[-18.0,22.0],[-18.5,15.0],[-17.0,10.0],[-13.5,5.8],[-8.0,3.0],[4.0,-5.0],[10.0,-22.0],[17.5,-34.5],[20.0,-35.6],[30.0,-34.0],[38.0,-26.0],[41.0,-18.0],[42.0,-11.0],[48.0,-3.0],[55.0,8.0],[58.0,12.5]],
+    "redsea": [[43.35,12.6],[42.6,14.0],[39.8,18.5],[37.0,23.0],[34.6,27.0],[33.8,27.9],[33.1,28.7],[32.56,29.9]]
+  },
+  "camera": [
+    {"at": 0, "look": [32.45,30.55], "wide": 700, "take": 0.5},
+    {"at": "desert", "look": [20,-5], "wide": 9500, "take": 2.2},
+    {"at": "A#3-0.5", "look": [82,34], "wide": 10000, "take": 1.2},
+    {"at": "The#2-0.1", "look": [98,10], "wide": 5800, "take": 1.3},
+    {"at": "Then-0.4", "look": [41,21], "wide": 4200, "take": 1.7},
+    {"at": "This-0.2", "look": [32.45,30.55], "wide": 620, "tilt": 15, "take": 1.65},
+    {"at": "lets", "look": [12,40], "wide": 4600, "take": 1.75},
+    {"at": "But-0.5", "look": [38,21.2], "wide": 3300, "up": 0.08, "take": 1.2},
+    {"at": "must", "look": [64,-3], "wide": 7600, "take": 1.2},
+    {"at": "It#3+0.2", "look": [34,-27], "wide": 4800, "tilt": 12, "take": 1.4},
+    {"at": "Now-0.2", "look": [-3,2], "wide": 9200, "take": 1.5},
+    {"at": "Only-0.2", "look": [-9,38.8], "wide": 3200, "up": 0.08, "take": 1.1},
+    {"at": "That#2-0.3", "look": [62,12], "wide": 10000, "take": 1.5},
+    {"at": "So#2-0.3", "look": [32.45,30.55], "wide": 700, "take": 2.3}
+  ],
+  "things": [
+    {"do": "paint", "who": "Africa", "color": "yellow", "alpha": 0.55, "at": 0},
+    {"do": "paint", "who": "MG", "color": "orange", "at": "Madagascar", "until": "rounds"},
+    {"do": "paint", "who": "PT", "color": "green", "at": "Portugal", "until": "That#2"},
+    {"do": "paint", "who": "Africa", "color": "yellow", "alpha": 0.9, "at": "bottom", "until": "Now"},
+
+    {"do": "line", "points": "canal", "color": "red", "width": 16, "at": 0, "take": 1.1},
+    {"do": "label", "text": "Egypt", "kind": "country", "place": [30.7,29.8], "at": 0, "until": "saves+0.3"},
+    {"do": "icon", "name": "ship", "place": [32.56,29.9], "to": [32.31,31.28], "goes": "through", "take": 0.9, "size": 100, "color": "black", "at": 0, "until": "saves+0.4"},
+
+    {"do": "line", "points": "loop", "color": "purple", "width": 10, "at": "around-0.2", "take": 1.4, "until": "A#3"},
+    {"do": "dot", "place": [32.35,30.6], "color": "red", "pulse": true, "at": "trip", "until": "A#3"},
+    {"do": "label", "text": "Africa", "kind": "country", "place": [19,7], "at": "Africa", "until": "A#3"},
+
+    {"do": "icon", "name": "ship", "place": [128,27], "size": 90, "color": "black", "at": "Shanghai+0.2", "until": "The#2"},
+    {"do": "dot", "place": [121.5,31.35], "color": "red", "at": "Shanghai", "until": "Then"},
+    {"do": "label", "text": "Shanghai", "kind": "small", "place": [121.5,31.35], "dx": -130, "dy": -80, "size": 52, "at": "Shanghai", "until": "Then"},
+    {"do": "dot", "place": [4.05,51.98], "text": "Rotterdam", "side": "right", "color": "red", "pulse": true, "at": "Rotterdam", "until": "The#2"},
+
+    {"do": "line", "points": "suez", "color": "red", "width": 11, "head": "ship", "at": "The#2", "by": {"10": "Singapore", "16": "Ocean", "23": "Red", "30": "line#2", "31": "It#2", "33": "into#2", "36": "Sea#2", "41": "Gibraltar", "50": "after Rotterdam#2"}, "until": "close"},
+    {"do": "dot", "place": [103.8,1.35], "color": "black", "pulse": true, "at": "past-0.25", "until": "Then"},
+    {"do": "label", "text": "Singapore", "kind": "small", "place": [103.8,1.35], "dy": 80, "size": 52, "at": "past-0.2", "until": "Then"},
+    {"do": "label", "text": "Indian Ocean", "kind": "sea", "place": [86,-2], "at": "Indian", "until": "Then"},
+
+    {"do": "label", "text": "Red Sea", "kind": "sea", "place": [39,20], "dx": -110, "at": "Red", "until": "This"},
+    {"do": "dot", "place": [32.35,30.6], "color": "red", "pulse": true, "at": "thin#2", "until": "This+0.4"},
+
+    {"do": "label", "text": "Suez Canal", "kind": "small", "place": [32.4,30.65], "dx": 250, "size": 58, "at": "Suez", "until": "It#2"},
+    {"do": "number", "to": 190, "after": " km", "at": "about", "lands": "kilometres", "until": "It#2"},
+
+    {"do": "label", "text": "Mediterranean Sea", "kind": "sea", "place": [17.5,33.4], "size": 46, "at": "Mediterranean", "until": "But"},
+    {"do": "dot", "place": [-5.55,35.95], "text": "Gibraltar", "side": "down", "color": "black", "at": "Gibraltar", "until": "But-0.5", "fade": 0.1},
+    {"do": "dot", "place": [4.05,51.98], "text": "Rotterdam", "side": "right", "color": "red", "pulse": true, "at": "Rotterdam#2", "until": "But"},
+
+    {"do": "line", "points": "suez", "color": "red", "width": 9, "dash": true, "at": "close", "take": 0.1, "until": "At-0.2"},
+    {"do": "line", "points": "redsea", "color": "black", "width": 28, "at": "Red#2-0.3", "take": 1.0, "until": "It#3"},
+    {"do": "icon", "name": "cross", "place": [32.4,30.4], "size": 120, "color": "black", "how": "drop", "at": "close", "until": "It#3"},
+    {"do": "label", "text": "dead end", "kind": "small", "place": [46.2,23], "size": 96, "at": "dead", "until": "southwest"},
+
+    {"do": "line", "points": "cape", "color": "purple", "width": 11, "head": "ship", "at": "across-0.1", "by": {"1": "Indian#2+0.1", "2": "Ocean#2+0.4", "3": "Madagascar", "4": "rounds", "5": "Agulhas", "7": "Now", "8": "climb", "12": "Dakar", "15": "Portugal", "16": "meet", "17": "after again", "23": "detour+0.3"}, "until": "At-0.2"},
+    {"do": "label", "text": "Indian Ocean", "kind": "sea", "place": [83,-20], "size": 62, "color": "black", "at": "the#11-0.2", "until": "It#3+0.3"},
+    {"do": "label", "text": "Madagascar", "kind": "small", "place": [47,-18.5], "at": "south#2", "until": "Then#2+0.6"},
+    {"do": "label", "text": "Africa", "kind": "country", "place": [24,-27], "at": "Africa#2", "until": "Now"},
+    {"do": "dot", "place": [20,-34.8], "text": "Cape Agulhas", "side": "up", "color": "black", "pulse": true, "at": "Cape", "until": "Now"},
+
+    {"do": "dot", "place": [-17.45,14.7], "text": "Dakar", "side": "right", "color": "black", "at": "past#2-0.2", "until": "Only", "fade": 0.1},
+    {"do": "label", "text": "Portugal", "kind": "small", "place": [-8,40.2], "dx": -250, "size": 60, "color": "black", "at": "Portugal", "until": "That#2"},
+    {"do": "dot", "place": [-10.5,36.4], "color": "black", "pulse": true, "at": "meet", "until": "That#2"},
+
+    {"do": "label", "text": "via Suez", "kind": "small", "place": [66,19], "color": "red", "size": 54, "at": "kilometres#2-0.6", "until": "So#2-0.4"},
+    {"do": "label", "text": "via Africa", "kind": "small", "place": [61,-13], "color": "purple", "size": 54, "at": "kilometres#2-0.4", "until": "So#2-0.4"},
+    {"do": "number", "to": 6000, "before": "+", "after": " km", "at": "about#2", "lands": "kilometres#2", "until": "At-0.2"},
+
+    {"do": "line", "points": "capefull", "color": "purple", "width": 11, "head": "ship", "at": "same-0.2", "take": 2.65, "until": "So#2+1"},
+    {"do": "line", "points": "suez", "color": "red", "width": 11, "head": "ship", "at": "same-0.2", "take": 2.0, "until": "So#2+1"},
+    {"do": "dot", "place": [4.05,51.98], "color": "black", "pulse": true, "at": "At", "until": "So#2-0.4"},
+    {"do": "number", "to": 8, "before": "+", "after": " days", "at": "over", "lands": "week", "until": "So#2"},
+
+    {"do": "line", "points": "canal", "color": "red", "width": 16, "head": "ship", "size": 130, "at": "if", "take": 3.4},
+    {"do": "icon", "name": "box", "place": [32.56,29.9], "to": [32.31,31.28], "goes": "if", "take": 3.4, "size": 58, "color": "orange", "at": "your"},
+    {"do": "label", "text": "your shoes", "kind": "small", "place": [32.57,30.25], "dx": 220, "size": 56, "at": "shoes", "until": "line#3-0.25", "fade": 0.05},
+    {"do": "label", "text": "your shoes", "kind": "small", "place": [32.31,31.0], "dx": 240, "size": 56, "at": "line#3-0.2"},
+    {"do": "icon", "name": "clock", "place": [32.35,30.6], "dx": -230, "size": 140, "color": "black", "how": "drop", "at": "wait-0.2"}
+  ]
+}

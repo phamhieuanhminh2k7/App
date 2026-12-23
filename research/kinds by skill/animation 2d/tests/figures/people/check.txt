@@ -1,0 +1,3 @@
+28.3 s, 848 pictures, 5 scenes of 2.6 to 10.2 s; movement 1.29 (mean change of a picture)
+1 thing to look at:
+EMPTY  10.43-12.33 s  scene 2: the lowest third of the picture is one bare colour

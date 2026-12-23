@@ -1,0 +1,45 @@
+{
+ "credits": 855,
+ "steps": {
+  "writer.0": {
+   "credits": 98,
+   "seconds": 56,
+   "tries": null
+  },
+  "judge.0": {
+   "credits": 26,
+   "seconds": 8,
+   "tries": null
+  },
+  "narrator.0": {
+   "credits": 12,
+   "seconds": 25,
+   "tries": null
+  },
+  "designer.0": {
+   "credits": 419,
+   "seconds": 187,
+   "tries": null
+  },
+  "draft.0": {
+   "credits": 0,
+   "seconds": 18,
+   "tries": null
+  },
+  "eyes.0": {
+   "credits": 260,
+   "seconds": 31,
+   "tries": null
+  },
+  "film.0": {
+   "credits": 0,
+   "seconds": 91,
+   "tries": null
+  },
+  "last.0": {
+   "credits": 40,
+   "seconds": 17,
+   "tries": null
+  }
+ }
+}

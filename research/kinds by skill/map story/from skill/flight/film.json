@@ -1,0 +1,396 @@
+{
+ "style": "paper",
+ "words": "words.json",
+ "places": {
+  "Singapore": [
+   103.99,
+   1.36
+  ],
+  "New York": [
+   -73.78,
+   40.64
+  ],
+  "Pole": [
+   0,
+   90
+  ],
+  "Pacific": [
+   -150,
+   15
+  ],
+  "Flat": [
+   -120,
+   25
+  ]
+ },
+ "lines": {
+  "great": [
+   [
+    103.99,
+    1.36
+   ],
+   [
+    -73.78,
+    40.64
+   ]
+  ],
+  "flat": [
+   [
+    103.99,
+    1.36
+   ],
+   [
+    150,
+    20
+   ],
+   [
+    -120,
+    30
+   ],
+   [
+    -73.78,
+    40.64
+   ]
+  ],
+  "pacific": [
+   [
+    103.989,
+    1.359
+   ],
+   [
+    108,
+    6
+   ],
+   [
+    116,
+    15
+   ],
+   [
+    122,
+    23
+   ],
+   [
+    135,
+    32
+   ],
+   [
+    150,
+    40
+   ],
+   [
+    170,
+    47
+   ],
+   [
+    -170,
+    50
+   ],
+   [
+    -150,
+    50
+   ],
+   [
+    -130,
+    47
+   ],
+   [
+    -110,
+    45
+   ],
+   [
+    -90,
+    43
+   ],
+   [
+    -73.779,
+    40.64
+   ]
+  ]
+ },
+ "camera": [
+  {
+   "at": 0,
+   "look": [
+    "Singapore",
+    "New York"
+   ],
+   "tilt": 0,
+   "cut": true
+  },
+  {
+   "at": 4.2,
+   "look": [
+    "Singapore",
+    "New York"
+   ],
+   "tilt": 0,
+   "take": 1.5
+  },
+  {
+   "at": "Stretch",
+   "look": [
+    0,
+    72
+   ],
+   "wide": 6000,
+   "tilt": 45,
+   "take": 2.0
+  },
+  {
+   "at": 12.2,
+   "look": "Pole",
+   "wide": 2600,
+   "tilt": 50,
+   "take": 1.5
+  },
+  {
+   "at": "Canada",
+   "look": [
+    -70,
+    55
+   ],
+   "wide": 8200,
+   "tilt": 35,
+   "take": 2.2
+  },
+  {
+   "at": "Singapore Airlines",
+   "look": "Singapore",
+   "wide": 4000,
+   "tilt": 20,
+   "take": 2.6
+  },
+  {
+   "at": 22.0,
+   "look": "Singapore",
+   "wide": 2600,
+   "tilt": 20,
+   "take": 1.5
+  },
+  {
+   "at": "But",
+   "look": [
+    "Singapore",
+    "New York"
+   ],
+   "tilt": 0,
+   "take": 2.2
+  },
+  {
+   "at": 27.8,
+   "look": [
+    170,
+    25
+   ],
+   "wide": 6000,
+   "tilt": 20,
+   "take": 2.2
+  },
+  {
+   "at": "The flight back",
+   "look": [
+    0,
+    70
+   ],
+   "wide": 6000,
+   "tilt": 45,
+   "take": 2.2
+  },
+  {
+   "at": 35.5,
+   "look": "Pole",
+   "wide": 3000,
+   "tilt": 50,
+   "take": 1.5
+  },
+  {
+   "at": 39.39,
+   "look": [
+    "Singapore",
+    "New York"
+   ],
+   "tilt": 0,
+   "take": 1.5
+  },
+  {
+   "at": 42.6,
+   "look": "Pole",
+   "wide": 6000,
+   "tilt": 40,
+   "take": 1.2
+  },
+  {
+   "at": 44.9,
+   "look": [
+    "Singapore",
+    "New York"
+   ],
+   "tilt": 0,
+   "take": 1.5
+  }
+ ],
+ "things": [
+  {
+   "do": "dot",
+   "place": "Pole",
+   "text": "North Pole",
+   "color": "red",
+   "at": 2.5,
+   "until": 8.0,
+   "side": "down"
+  },
+  {
+   "do": "dot",
+   "place": "Singapore",
+   "text": "Singapore",
+   "pulse": true,
+   "color": "red",
+   "at": 0,
+   "side": "right",
+   "until": 39.3
+  },
+  {
+   "do": "dot",
+   "place": "New York",
+   "text": "New York",
+   "pulse": true,
+   "color": "red",
+   "at": 0,
+   "side": "left",
+   "until": 39.3
+  },
+  {
+   "do": "line",
+   "points": "flat",
+   "color": "grey",
+   "width": 8,
+   "dash": true,
+   "at": 4.2,
+   "until": 8.0
+  },
+  {
+   "do": "label",
+   "text": "Flat map",
+   "place": "Flat",
+   "kind": "tag",
+   "color": "grey",
+   "at": 4.4,
+   "until": 8.0
+  },
+  {
+   "do": "line",
+   "points": "great",
+   "curve": "great",
+   "color": "red",
+   "width": 12,
+   "head": "plane",
+   "arc": 3000,
+   "at": "Stretch",
+   "until": 25.0
+  },
+  {
+   "do": "measure",
+   "a": "Singapore",
+   "b": "New York",
+   "text": "15,349 km",
+   "at": 15.0,
+   "until": 17.4
+  },
+  {
+   "do": "number",
+   "to": 161,
+   "after": " seats",
+   "y": 285,
+   "at": "161",
+   "until": 24.5
+  },
+  {
+   "do": "line",
+   "points": "pacific",
+   "curve": "smooth",
+   "color": "orange",
+   "width": 12,
+   "head": "plane",
+   "at": 27.5,
+   "until": 33.0
+  },
+  {
+   "do": "label",
+   "text": "Pacific",
+   "place": "Pacific",
+   "kind": "sea",
+   "color": "blue",
+   "at": 28.0,
+   "until": 33.0
+  },
+  {
+   "do": "number",
+   "to": 17250,
+   "after": " km",
+   "y": 285,
+   "at": "17,250",
+   "lands": "kilometres#2",
+   "until": 33.0
+  },
+  {
+   "do": "line",
+   "points": [
+    [
+     -73.78,
+     40.64
+    ],
+    [
+     103.99,
+     1.36
+    ]
+   ],
+   "curve": "great",
+   "color": "blue",
+   "width": 12,
+   "head": "plane",
+   "arc": 3000,
+   "at": 33.0,
+   "until": 39.4
+  },
+  {
+   "do": "number",
+   "to": 16500,
+   "after": " km",
+   "y": 285,
+   "at": "16,500",
+   "lands": "kilometres#3",
+   "until": 38.9
+  },
+  {
+   "do": "title",
+   "text": "The shortest road",
+   "sub": "not always flown",
+   "at": 39.4,
+   "until": 42.5
+  },
+  {
+   "do": "title",
+   "text": "Which way?",
+   "at": 45.0,
+   "until": 47.5
+  },
+  {
+   "do": "dot",
+   "place": "Singapore",
+   "text": "Singapore",
+   "pulse": true,
+   "color": "red",
+   "at": 44.9,
+   "side": "right"
+  },
+  {
+   "do": "dot",
+   "place": "New York",
+   "text": "New York",
+   "pulse": true,
+   "color": "red",
+   "at": 44.9,
+   "side": "left"
+  }
+ ]
+}

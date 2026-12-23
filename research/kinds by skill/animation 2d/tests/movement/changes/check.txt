@@ -1,3 +1,6 @@
-23.0 s, 689 pictures, 11 scenes of 1.1 to 3.3 s; movement 4.33 (mean change of a picture)
-1 thing to look at:
-WORDS TOO SHORT  11.93-12.57 s  scene 7: "salt" is there for 0.63 s; 0.7 s to read it
+--- the kit's check
+23.0 s, 689 pictures, 11 scenes of 1.4 to 3.3 s; movement 3.91 (mean change of a picture)
+nothing found by numbers. Now look at the pictures: numbers do not see an ugly or a wrong one.
+--- the longer check: 2 more
+WORD SAID TWICE  0.00-0.03 s  scene 1: at("sea") means line 5, but the word is in lines 5, 6, 9: write at("9:sea") or the line you mean
+WORD SAID TWICE  0.00-0.03 s  scene 1: at("salt") means line 6, but the word is in lines 6, 8: write at("8:salt") or the line you mean

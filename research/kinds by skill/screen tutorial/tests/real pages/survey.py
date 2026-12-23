@@ -1,7 +1,7 @@
 """Maps many real pages, three at a time: python survey.py [name ...]   (run from the app's folder)"""
 import json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
-HERE = "research/kinds by skill/screen tutorial/tests/real pages/"; T = "research/kinds by skill/screen tutorial/tool/tutorial.py"
+HERE = "research/kinds by skill/screen tutorial/tests/real pages/"; T = os.environ.get('TUT') or "research/kinds by skill/screen tutorial/tool/tutorial.py"
 P = {"wikipedia": "https://en.wikipedia.org/wiki/Honey_bee", "osm": "https://www.openstreetmap.org/#map=14/48.8566/2.3522", "excalidraw": "https://excalidraw.com/", "tldraw": "https://www.tldraw.com/",
  "regex101": "https://regex101.com/", "regexr": "https://regexr.com/", "json": "https://jsonformatter.org/", "contrast": "https://webaim.org/resources/contrastchecker/", "oklch": "https://oklch.com/", "mdn": "https://developer.mozilla.org/en-US/docs/Web/CSS/border-radius",
  "desmos": "https://www.desmos.com/calculator", "desmos4": "https://www.desmos.com/fourfunction", "squoosh": "https://squoosh.app/", "svgomg": "https://jakearchibald.github.io/svgomg/", "crontab": "https://crontab.guru/", "caniuse": "https://caniuse.com/", "units": "https://www.unitconverters.net/", "fonts": "https://fonts.google.com/", "time": "https://www.timeanddate.com/worldclock/converter.html"}

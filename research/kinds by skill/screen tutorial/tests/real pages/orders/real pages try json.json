@@ -1,0 +1,22 @@
+{
+ "title": "json",
+ "start": "https://jsonformatter.org/",
+ "stage": [
+  1000,
+  1100
+ ],
+ "ready": "text=Upload Data",
+ "steps": [
+  {
+   "say": "Click the *left* box and paste your data.",
+   "do": "type",
+   "at": ".ace_content",
+   "see": {
+    "js": "document.body.innerText.includes('Ada')"
+   },
+   "words": "{\"name\":\"Ada\",\"age\":36}",
+   "clear": false,
+   "look": "all"
+  }
+ ]
+}

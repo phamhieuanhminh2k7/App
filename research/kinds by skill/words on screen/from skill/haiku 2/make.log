@@ -1,0 +1,6 @@
+note: screen 9: 'THOUGHT.' is gone 13 frames after it is heard; 14 or more are good (put it on the next screen, or the next word with it)
+note: screen 12: 'THEIRS.' is gone 13 frames after it is heard; 14 or more are good (put it on the next screen, or the next word with it)
+note: 18 screens, 45.7 s, 127 words (voice Sulafat, gemini-3.8-flash-tts times), acts: punch, shake
+no fault found by the checks
+measured: every word is seen when it is heard
+film -> haiku 2/film.mp4

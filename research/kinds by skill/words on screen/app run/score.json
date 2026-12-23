@@ -1,0 +1,653 @@
+{
+ "title": "Exam night: red pen on paper, a midnight memory, a blue plan",
+ "times": "times 0e5f61a3.json",
+ "look": {
+  "font": "impact",
+  "ground": "paper",
+  "text": "ink",
+  "colours": {
+   "paper": "#F3EEE2",
+   "ink": "#16161A",
+   "accent": "#D9301A",
+   "night": "#12131A",
+   "hot": "#FF6A45",
+   "blue": "#1E37D8",
+   "white": "#FFFFFF",
+   "sun": "#FFD84A"
+  }
+ },
+ "screens": [
+  {
+   "poster": true,
+   "lines": [
+    "One",
+    "*night.*"
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "Every page.",
+     "size": 130,
+     "xy": [
+      540,
+      390
+     ]
+    },
+    {
+     "say": "*Stacked*",
+     "size": 210,
+     "xy": [
+      540,
+      580
+     ]
+    },
+    {
+     "say": "to the ceiling.",
+     "size": 110,
+     "xy": [
+      540,
+      760
+     ]
+    }
+   ],
+   "shapes": [
+    {
+     "kind": "rect",
+     "x": 540,
+     "y": 1400,
+     "w": 620,
+     "h": 62,
+     "colour": "ink",
+     "at": "Every"
+    },
+    {
+     "kind": "rect",
+     "x": 565,
+     "y": 1320,
+     "w": 600,
+     "h": 62,
+     "colour": "ink",
+     "at": "page"
+    },
+    {
+     "kind": "rect",
+     "x": 525,
+     "y": 1240,
+     "w": 610,
+     "h": 62,
+     "colour": "ink",
+     "at": "Stacked"
+    },
+    {
+     "kind": "rect",
+     "x": 555,
+     "y": 1160,
+     "w": 590,
+     "h": 62,
+     "colour": "ink",
+     "at": "Stacked+6"
+    },
+    {
+     "kind": "rect",
+     "x": 520,
+     "y": 1080,
+     "w": 600,
+     "h": 62,
+     "colour": "ink",
+     "at": "to"
+    },
+    {
+     "kind": "rect",
+     "x": 560,
+     "y": 1000,
+     "w": 580,
+     "h": 62,
+     "colour": "ink",
+     "at": "the"
+    },
+    {
+     "kind": "rect",
+     "x": 535,
+     "y": 920,
+     "w": 600,
+     "h": 62,
+     "colour": "accent",
+     "at": "ceiling"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "You read until",
+    "the words",
+    "*blur.*"
+   ],
+   "acts": [
+    {
+     "do": "repeat",
+     "of": "blur",
+     "n": 3,
+     "dy": 18,
+     "at": "blur+4",
+     "over": 10
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "It feels finished.",
+     "size": 120
+    }
+   ],
+   "marks": [
+    {
+     "do": "underline",
+     "of": "finished",
+     "at": "finished",
+     "colour": "accent"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    "But memory",
+    {
+     "say": "*leaks.*",
+     "colour": "hot"
+    },
+    {
+     "row": "bar",
+     "from": 1,
+     "to": 0.15,
+     "h": 100,
+     "at": "leaks",
+     "colour": "hot"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "Around",
+     "size": 120
+    },
+    {
+     "say": "eighteen",
+     "colour": "hot"
+    },
+    {
+     "say": "eighty-five,",
+     "colour": "hot"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    "Hermann",
+    "Ebbinghaus",
+    "tested his",
+    {
+     "say": "*own* memory.",
+     "colour": "paper"
+    }
+   ],
+   "marks": [
+    {
+     "do": "underline",
+     "of": "own",
+     "at": "own",
+     "colour": "hot"
+    }
+   ]
+  },
+  {
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "He learned",
+     "size": 190
+    },
+    {
+     "say": "lists",
+     "size": 260
+    },
+    {
+     "say": "of *nonsense*",
+     "size": 185,
+     "colour": "hot"
+    },
+    {
+     "say": "syllables.",
+     "size": 210
+    },
+    {
+     "show": "DAX  BOK  YAT",
+     "size": 160,
+     "font": "serif italic",
+     "at": "nonsense",
+     "gap": 60
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "One *day*",
+     "colour": "hot"
+    },
+    "later,"
+   ]
+  },
+  {
+   "poster": true,
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    "he learned",
+    "a list",
+    {
+     "say": "*again.*",
+     "colour": "hot"
+    },
+    {
+     "show": "DAX  BOK  YAT",
+     "font": "serif italic",
+     "at": "list"
+    }
+   ],
+   "acts": [
+    {
+     "do": "punch",
+     "of": "again",
+     "at": "again+4"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    "This time,"
+   ]
+  },
+  {
+   "poster": true,
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    "he saved",
+    "only about",
+    {
+     "say": "a *third*",
+     "colour": "hot"
+    },
+    "of the work.",
+    {
+     "row": "dots",
+     "n": 24,
+     "lit": 8,
+     "cols": 8,
+     "h": 240,
+     "at": "about",
+     "until": "work",
+     "colour": "hot"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "blue",
+   "text": "white",
+   "lines": [
+    "So split",
+    {
+     "say": "the *stack.*",
+     "colour": "sun"
+    }
+   ],
+   "acts": [
+    {
+     "do": "split",
+     "of": "stack",
+     "at": "stack+3"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "ground": "blue",
+   "text": "white",
+   "lines": [
+    "A little today.",
+    {
+     "row": "bar",
+     "from": 0,
+     "to": 0.3,
+     "h": 70,
+     "at": "today",
+     "colour": "sun"
+    },
+    "A little",
+    {
+     "say": "another *day.*",
+     "colour": "sun"
+    },
+    {
+     "row": "bar",
+     "from": 0,
+     "to": 0.3,
+     "h": 70,
+     "at": "day",
+     "colour": "sun"
+    },
+    "Researchers"
+   ]
+  },
+  {
+   "poster": true,
+   "ground": "blue",
+   "text": "white",
+   "lines": [
+    "[Researchers]",
+    "combined",
+    {
+     "say": "*hundreds*",
+     "colour": "sun"
+    },
+    "of comparisons:",
+    {
+     "row": "dots",
+     "n": 120,
+     "lit": 120,
+     "cols": 20,
+     "h": 260,
+     "at": "hundreds",
+     "until": "comparisons",
+     "colour": "sun"
+    }
+   ]
+  },
+  {
+   "ground": "blue",
+   "text": "white",
+   "lines": [
+    {
+     "say": "learning in",
+     "size": 110,
+     "xy": [
+      540,
+      370
+     ]
+    },
+    {
+     "say": "*one block,*",
+     "size": 165,
+     "xy": [
+      540,
+      530
+     ],
+     "colour": "sun"
+    },
+    {
+     "say": "or spread out",
+     "size": 120,
+     "xy": [
+      540,
+      1000
+     ]
+    },
+    {
+     "say": "in time.",
+     "size": 120,
+     "xy": [
+      540,
+      1150
+     ]
+    }
+   ],
+   "shapes": [
+    {
+     "kind": "rect",
+     "x": 540,
+     "y": 760,
+     "w": 380,
+     "h": 220,
+     "colour": "sun",
+     "at": "block"
+    },
+    {
+     "kind": "rect",
+     "x": 180,
+     "y": 1340,
+     "w": 110,
+     "h": 150,
+     "colour": "sun",
+     "at": "spread"
+    },
+    {
+     "kind": "rect",
+     "x": 420,
+     "y": 1340,
+     "w": 110,
+     "h": 150,
+     "colour": "sun",
+     "at": "out"
+    },
+    {
+     "kind": "rect",
+     "x": 660,
+     "y": 1340,
+     "w": 110,
+     "h": 150,
+     "colour": "sun",
+     "at": "in#2"
+    },
+    {
+     "kind": "rect",
+     "x": 890,
+     "y": 1340,
+     "w": 110,
+     "h": 150,
+     "colour": "sun",
+     "at": "time"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "ground": "blue",
+   "text": "white",
+   "lines": [
+    "One block",
+    "left about",
+    {
+     "say": "*thirty-seven:=37*",
+     "colour": "sun"
+    },
+    "percent remembered.",
+    {
+     "row": "bar",
+     "from": 0,
+     "to": 0.37,
+     "h": 110,
+     "at": "thirty-seven",
+     "colour": "white"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "ground": "blue",
+   "text": "white",
+   "lines": [
+    "Spread out, about",
+    {
+     "say": "*forty-seven:=47*",
+     "colour": "sun"
+    },
+    "percent.",
+    {
+     "row": "bar",
+     "from": 0.37,
+     "to": 0.47,
+     "h": 110,
+     "at": "forty-seven",
+     "colour": "sun"
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "poster": true,
+   "lines": [
+    "Those are",
+    "*averages.*"
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "They come from",
+    "*word lists*",
+    "and similar."
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "*No* promise",
+    "for your exam."
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "lines": [
+    "But your",
+    "*next one*",
+    "is coming."
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "Open the book",
+     "size": 125,
+     "xy": [
+      540,
+      420
+     ]
+    },
+    {
+     "say": "*early.*",
+     "size": 220,
+     "xy": [
+      540,
+      620
+     ]
+    },
+    {
+     "say": "Close it.",
+     "size": 150,
+     "xy": [
+      540,
+      860
+     ]
+    }
+   ],
+   "shapes": [
+    {
+     "kind": "rect",
+     "x": 385,
+     "y": 1220,
+     "w": 290,
+     "h": 380,
+     "colour": "ink",
+     "at": "Open",
+     "until": "Close"
+    },
+    {
+     "kind": "rect",
+     "x": 695,
+     "y": 1220,
+     "w": 290,
+     "h": 380,
+     "colour": "ink",
+     "at": "Open",
+     "until": "Close"
+    },
+    {
+     "kind": "rect",
+     "x": 540,
+     "y": 1220,
+     "w": 300,
+     "h": 390,
+     "colour": "accent",
+     "at": "Close"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "Come back",
+    "*tomorrow.*"
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "lines": [
+    "Not one",
+    "*night.*"
+   ],
+   "marks": [
+    {
+     "do": "strike",
+     "of": "night",
+     "at": "night+3",
+     "colour": "ink"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "Give it more",
+    {
+     "say": "*days.*",
+     "in": "slam"
+    }
+   ],
+   "camera": [
+    {
+     "do": "punch",
+     "at": "days"
+    }
+   ]
+  }
+ ]
+}

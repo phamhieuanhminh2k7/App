@@ -51,7 +51,10 @@ function cutaway(g, o) {
 Pen.prototype.shapePath = function (p, o = {}) { this._paint(p, o, o.box || [0, 0, W, H]); };
 
 // ---------- from the whole into its inside, and back ----------
-/** k 0: the whole picture `outer(g, k)`; k 1: only the picture `inner(g, k)`; between: a ring at x, y (radius r) grows until it is the picture. No cut, no jump.
+/** the ground of a picture that is dived into: wide and high enough for the round window (g.fill of the kit is only 1920 high) */
+const wide = (g, colors) => g.rect(W / 2, H / 2, W * 3, H * 1.3, { fill: colors, line: 0 });
+/** IMPORTANT for inner: paint x -570 to 1650 and y -150 to 2070, more than the picture, or its edges show in the ring.
+ *  k 0: the whole picture `outer(g, k)`; k 1: only the picture `inner(g, k)`; between: a ring at x, y (radius r) grows until it is the picture. No cut, no jump.
  *  Both are drawn as ordinary full pictures of 1080 x 1920. The way back is the same with k from 1 to 0. ring: 0..1 how much of the ring is there before the dive (inside it the inner picture is already seen, tiny) */
 function dive(g, { k, x, y, r = 70, outer, inner, ring = 1, color = "#ffffff" }) {
   if (k >= 1) return inner(g, 1); const c = g.c, R = Math.hypot(W, H) / 2 + 12, Z = R / r, z = Z ** k, u = (z - 1) / (Z - 1), px = mix(x, W / 2, u), py = mix(y, H / 2, u), rr = r * z * Math.min(1, k > 0 ? 1 : ring);
@@ -78,10 +81,11 @@ function pipe(g, path, o = {}) {
 function bubble(g, x, y, r, o = {}) { if (r < 1) return; const b = o.still ? 0 : .025 * Math.sin(g.t * 5 + x); g.at({ x, y, sx: (o.long ?? 1) * (1 + b), sy: 1 - b }, () => { g.circle(0, 0, r, { fill: o.fill || "rgba(236,248,255,.88)", line: Math.min(LOOK.line, r * .22), ink: o.ink }); if (r > 9) { g.circle(r * .12, r * .14, r * .72, { fill: "rgba(150,205,240,.35)", line: 0 }); g.oval(-r * .38, -r * .42, r * .42, r * .26, { fill: "#ffffff", line: 0 }); } }); }
 /** a water molecule; face: as in g.face */
 function molecule(g, x, y, r, o = {}) { g.at({ x, y, r: o.r ?? 0 }, () => { for (const d of [-1, 1]) g.circle(d * r * .78, r * .62, r * .5, { fill: "#f4f8ff", line: LOOK.line, shade: "#cfdcf2" }); g.circle(0, 0, r, { fill: o.fill || "#2f7fe0", line: LOOK.line, shade: true }); g.oval(-r * .4, -r * .5, r * .42, r * .24, { fill: "rgba(255,255,255,.6)", line: 0 }); if (o.face) g.at({ r: -(o.r ?? 0) }, () => g.face(0, r * .08, r * 1.45, o.face)); }); }
-/** links in a row along a path that pull each other. moved: points gone (stop it before the snap); snap 0..1: it breaks at `at`, the ends fly apart by `gap`; strain 0..1: the link at the break stretches first; draw(g, i, k, side): one link, side -1 before the break, 1 after it */
+/** links in a row along a path that pull each other. moved: points gone (stop it before the snap); snap 0..1: it breaks at `at`, the ends fly apart by `gap`; strain 0..1: the link at the break stretches first; wedge: a thing of this radius stands at the break and pushes the links away; draw(g, i, k, side): one link, side -1 before the break, 1 after it */
 function chain(g, path, o) {
   const T = path.place ? path : track(path), n = o.n ?? 9, at = o.at ?? .5, snap = o.snap ?? 0, L = [], pull = (o.gap ?? 240) * snap + (o.strain ?? 0) * 34; for (let i = 0; i < n; i++) L.push([i, (((i / n) + (o.moved ?? 0) / T.len) % 1 + 1) % 1]); L.sort((a, b) => a[1] - b[1]);
-  const P = L.map(([i, k]) => { const side = k < at ? -1 : 1, d = Math.abs(k - at) * T.len, q = T.place(k), s = pull * side * (snap ? 1 : Math.exp(-d / 420)); return { i, k, side, x: q[0] + Math.cos(q[2]) * s, y: q[1] + Math.sin(q[2]) * s, w: q[2] }; });
+  const near = [-1, 1].map(z => Math.min(9e9, ...L.filter(([, k]) => (k < at ? -1 : 1) === z).map(([, k]) => Math.abs(k - at) * T.len)));
+  const P = L.map(([i, k]) => { const side = k < at ? -1 : 1, d = Math.abs(k - at) * T.len, q = T.place(k), s = side * (pull * mix(Math.exp(-d / 420), 1, snap) + Math.max(0, (o.wedge ?? 0) - near[side < 0 ? 0 : 1]) * mix(Math.exp(-(d - near[side < 0 ? 0 : 1]) / 700), 1, snap)); return { i, k, side, x: q[0] + Math.cos(q[2]) * s, y: q[1] + Math.sin(q[2]) * s, w: q[2] }; });
   P.forEach((p, j) => { const q = P[j + 1]; if (q && !(snap > 0 && p.side !== q.side)) { g.line([[p.x, p.y], [q.x, q.y]], { w: o.w ?? 22, color: LOOK.ink }); g.line([[p.x, p.y], [q.x, q.y]], { w: (o.w ?? 22) - 13, color: o.color || "#ffd84d" }); } }); for (const p of P) g.at({ x: p.x, y: p.y }, () => o.draw(g, p.i, p.k, p.side)); return P;
 }
 /** warm air: wavy lines that rise from y over a width w */
@@ -96,6 +100,8 @@ function wire(g, path, o = {}) { const T = path.place ? path : track(path), w = 
 
 // ---------- living cells ----------
 const FIELDS = new Map();
+/** which cell stands nearest to a place: nearest({ size, seed }, 540, 800) -> i, for a face or a first victim */
+function nearest(o, x, y) { return field(o.x ?? 0, o.y ?? 0, o.w ?? W, o.h ?? H, o.size ?? 220, o.seed ?? 1).reduce((a, b) => Math.hypot(a.x - x, a.y - y) < Math.hypot(b.x - x, b.y - y) ? a : b).i; }
 function field(x, y, w, h, size, seed) { const key = [x, y, w, h, size, seed].join(); let F = FIELDS.get(key); if (F) return F; F = []; const nx = Math.ceil(w / size) + 2, ny = Math.ceil(h / (size * .88)) + 2; for (let r = -1; r < ny; r++) for (let c = -1; c < nx; c++) { const n = seed * 997 + r * 61 + c * 7 + 500; F.push({ i: F.length, x: x + (c + .5 * (r & 1) + .25 + .74 * (rnd(n) - .5)) * size, y: y + (r + .5 + .7 * (rnd(n + .37) - .5)) * size * .88, big: (rnd(n + .71) - .4) * size * size * .3, n }); } for (const a of F) a.near = F.filter(b => b !== a && Math.hypot(a.x - b.x, a.y - b.y) < size * 2.5); FIELDS.set(key, F); return F; }
 /** living cells that fill a part of the picture without a grid: each has its own size, all lean on each other and move a little.
  *  size: about the width of one; fill, wall (between them), core (the kernel); state(i, x, y): what one cell does: { fill, hurt 0..1 (shrinks, browns), push: [dx, dy], face: {...} } */
@@ -119,7 +125,7 @@ function crystal(g, x, y, o = {}) {
 /** the same tips without drawing: ask for them BEFORE the cells are drawn */
 function tipsOf(o) { return crystal(null, o.x, o.y, o); }
 /** 0..1: how far any of these needles has gone into a round thing at x, y with radius r. Work out the tips with k of the same second BEFORE you draw the cells */
-function hurtBy(needles, x, y, r) { let m = 0; for (const [a, b] of needles) { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, u = clamp(((x - a[0]) * dx + (y - a[1]) * dy) / L, 0, L), d = Math.hypot(a[0] + dx / L * u - x, a[1] + dy / L * u - y); m = Math.max(m, clamp((r - d) / (r * .5))); } return m; }
+function hurtBy(needles, x, y, r) { let m = 0; for (const [a, b] of needles) { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, u = clamp(((x - a[0]) * dx + (y - a[1]) * dy) / L, 0, L), d = Math.hypot(a[0] + dx / L * u - x, a[1] + dy / L * u - y); m = Math.max(m, clamp((r - d) / (r * .5)) * clamp((L - 30) / 90)); } return m; }
 
 // ---------- a level that rises in any shape ----------
 /** form: points or p => p.arc(...) (then give box); k 0..1 how full; color; glass: what the empty part looks like; boil 0..1: bubbles */
@@ -132,8 +138,8 @@ function level(g, form, o = {}) {
 // ---------- waves ----------
 /** a line that swings, from a to b; it dies away at both ends. moved: points it has gone */
 function swing(g, a, b, o = {}) { const d = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / d, (b[1] - a[1]) / d], n = Math.ceil(d / 10), q = []; for (let i = 0; i <= n; i++) { const s = i / n * d, k = i / n, m = Math.min(1, k * 5, (1 - k) * 5), v = (o.size ?? 60) * m * Math.sin((s - (o.moved ?? g.t * 500)) / (o.long ?? 160) * Math.PI * 2); q.push([a[0] + u[0] * s - u[1] * v, a[1] + u[1] * s + u[0] * v]); } g.line(q, { w: o.w ?? 14, color: o.color, draw: o.draw }); }
-/** air that carries a sound: dots crowd and part. The wave goes to the right (r turns it). front: how far it has come, in points; before it the air rests */
-function air(g, x, y, w, h, o = {}) { const long = o.long ?? 230, amp = o.size ?? 34, m = o.moved ?? g.t * 420, dx = o.step ?? 44, c = g.c, front = o.front ?? 1e9; g.at({ x, y, r: o.r ?? 0 }, () => { for (const pass of [0, 1]) { c.fillStyle = pass ? o.tight || "#ff8a4c" : o.color || "#5f8fc4"; c.beginPath(); for (let i = 0, X = dx / 2; X < w; X += dx, i++) for (let Y = dx / 2, j = 0; Y < h; Y += dx, j++) { const n = i * 71 + j, bx = X + (rnd(n) - .5) * dx * .7, by = Y + (rnd(n + .5) - .5) * dx * .7 - h / 2, on = clamp((front - bx) / 90), f = (bx - m) / long * Math.PI * 2, crowd = -Math.cos(f) * on; if ((crowd > .45) !== !!pass) continue; const R = (o.dot ?? 8) * (1 + .35 * Math.max(0, crowd)), px = bx + amp * Math.sin(f) * on; c.moveTo(px + R, by); c.arc(px, by, R, 0, 7); } c.fill(); } }); }
+/** air that carries a sound: dots crowd and part. The wave goes to the right (r turns it). front: how far it has come, in points; before it the air rests; start: where the mouth is (left of it the air rests) */
+function air(g, x, y, w, h, o = {}) { const long = o.long ?? 230, amp = o.size ?? 34, m = o.moved ?? g.t * 420, dx = o.step ?? 44, c = g.c, front = o.front ?? 1e9; g.at({ x, y, r: o.r ?? 0 }, () => { for (const pass of [0, 1]) { c.fillStyle = pass ? o.tight || "#ff8a4c" : o.color || "#5f8fc4"; c.beginPath(); for (let i = 0, X = dx / 2; X < w; X += dx, i++) for (let Y = dx / 2, j = 0; Y < h; Y += dx, j++) { const n = i * 71 + j, bx = X + (rnd(n) - .5) * dx * .7, by = Y + (rnd(n + .5) - .5) * dx * .7 - h / 2, on = clamp((front - bx) / 90) * clamp((bx - (o.start ?? -1e9)) / 60), f = (bx - m) / long * Math.PI * 2, crowd = -Math.cos(f) * on; if ((crowd > .45) !== !!pass) continue; const R = (o.dot ?? 8) * (1 + .35 * Math.max(0, crowd)) * (o.soft === false ? 1 : clamp(Math.min(Y, h - Y) / (h * .22) + .15)), px = bx + amp * Math.sin(f) * on; c.moveTo(px + R, by); c.arc(px, by, R, 0, 7); } c.fill(); } }); }
 /** bows that spread from a mouth, a bell, a mast. dir in degrees, open: how wide */
 function bows(g, x, y, o = {}) { const n = o.n ?? 4, R = o.r ?? 420, d = (o.dir ?? 0) * Math.PI / 180, w = (o.open ?? 60) * Math.PI / 360; for (let i = 0; i < n; i++) { const k = ((g.t * (o.speed ?? 1.1) + i / n) % 1), q = []; if (g.t - k / (o.speed ?? 1.1) < (o.since ?? -9)) continue; for (let j = 0; j <= 12; j++) { const a = d + mix(-w, w, j / 12); q.push([x + Math.cos(a) * (R * k + 30), y + Math.sin(a) * (R * k + 30)]); } g.at({ a: Math.min(1, (1 - k) * 2.2) }, () => g.line(q, { w: (o.w ?? 16) * (1 - k * .5), color: o.color || "#ff8a4c" })); } }
 

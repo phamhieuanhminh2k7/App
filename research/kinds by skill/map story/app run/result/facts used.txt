@@ -1,0 +1,28 @@
+## Facts
+- "A thin line through the desert saves ships a trip around Africa": the short way from Shanghai to Rotterdam goes through the Suez Canal; without it the ship goes round Africa (the idea; https://porteconomicsmanagement.org/routing-options-shanghai-rotterdam/)
+- "A ship leaves Shanghai, bound for Rotterdam": the route compared is Shanghai to Rotterdam (https://porteconomicsmanagement.org/routing-options-shanghai-rotterdam/)
+- "runs south, past Singapore, into the Indian Ocean" and "climbs the Red Sea": the way through Suez, point by point (given list, from memory)
+- "the Suez Canal, about 190 kilometres long": 193.3 km (https://en.wikipedia.org/wiki/Suez_Canal)
+- "into the Mediterranean Sea", "Gibraltar leads out toward Rotterdam": the way through Suez (given list, from memory; the name Mediterranean Sea is own knowledge)
+- "close the canal, and the Red Sea becomes a dead end": follows from the geography of the route, as the canal is the Red Sea link to the Mediterranean on this way (own knowledge)
+- "southwest, across the Indian Ocean", "south of Madagascar", "off Cape Agulhas", "the whole west side, past Dakar": the way round the Cape (given list, from memory)
+- "Only near Portugal does it meet the old way again": both given lists run off Portugal and then share the points from Finisterre on (given lists, from memory)
+- "adds about 6,000 kilometres": 25,558 km minus 19,631 km = 5,926 km (worked out; https://porteconomicsmanagement.org/routing-options-shanghai-rotterdam/)
+- "At the same speed, it means over a week more at sea": about 35 days against about 27 days at 16 knots, no port calls, so 8 days more (worked out; same source)
+- "if your new shoes are aboard, that line decides your wait": an illustration of the extra time, not a separate fact
+## Places
+- Suez Canal (the thin line in the desert): [32.3, 30.6], Ismailia on the canal; draw it from [32.56, 29.9] to [32.31, 31.28] (given Suez list)
+- Africa: [20.0, 5.0], the continent to be coloured (own knowledge)
+- Shanghai: [121.5, 31.35], start, Yangtze mouth (given list)
+- Rotterdam: [4.05, 51.98], end, Maasvlakte (given list)
+- Singapore: [103.8, 1.35], city beside the strait the ship passes (own knowledge)
+- Indian Ocean: [80.0, -6.0], open water (given Cape list)
+- Red Sea: [37.0, 23.0], the sea leading to the canal (given Suez list)
+- Mediterranean Sea: [18.0, 35.0], the sea beyond the canal (own knowledge)
+- Gibraltar: [-5.55, 35.95], the strait (given Suez list)
+- Madagascar: [47.0, -19.0], island; the route passes at [45.0, -31.0] (own knowledge)
+- Cape Agulhas: [20.0, -34.8], southern tip of Africa (own knowledge); the ship passes at [20.0, -35.6] (given Cape list)
+- Dakar: [-17.45, 14.7], city on the west coast (own knowledge)
+- Portugal: [-8.0, 39.6], country; the two ways come together off its coast (own knowledge)
+- The way through Suez: the given list "The way through Suez, point by point"
+- The way round the Cape: the given list "The way round the Cape, point by point" (check on the drawn map that no segment crosses land)

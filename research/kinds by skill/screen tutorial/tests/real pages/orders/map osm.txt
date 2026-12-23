@@ -1,5 +1,5 @@
 
-(map: 10 s)
+(map: 22 s)
 page: OpenStreetMap | picture: C:\Users\Quan\kinds-work\screen tutorial\real pages map osm\map\p00000.jpg
 CLICK text=OpenStreetMap   [a] at 10,10 163x35 letters 18
 CLICK text=Select Language   [button] at 613,10 37x35

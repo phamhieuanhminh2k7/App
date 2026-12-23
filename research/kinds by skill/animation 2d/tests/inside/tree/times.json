@@ -1,7 +1,7 @@
 {
  "estimated": true,
  "fps": 30,
- "length": 16.16,
+ "length": 16.68,
  "lines": [
   {
    "text": "Cut a tree open, and you find thousands of tiny pipes.",
@@ -19,9 +19,9 @@
    "e": 11.407
   },
   {
-   "text": "In the leaves, needles of ice stab the living cells.",
+   "text": "And up in the leaves, needles of ice stab the living cells.",
    "s": 11.787,
-   "e": 15.282
+   "e": 15.801
   }
  ],
  "words": [
@@ -200,63 +200,75 @@
    "line": 3
   },
   {
-   "w": "In",
+   "w": "And",
    "s": 11.787,
-   "e": 12.011,
+   "e": 12.058,
    "line": 4
   },
   {
-   "w": "the",
-   "s": 12.023,
+   "w": "up",
+   "s": 12.07,
    "e": 12.294,
    "line": 4
   },
   {
-   "w": "leaves,",
+   "w": "in",
    "s": 12.306,
-   "e": 12.718,
-   "line": 4
-  },
-  {
-   "w": "needles",
-   "s": 12.878,
-   "e": 13.337,
-   "line": 4
-  },
-  {
-   "w": "of",
-   "s": 13.349,
-   "e": 13.573,
-   "line": 4
-  },
-  {
-   "w": "ice",
-   "s": 13.585,
-   "e": 13.856,
-   "line": 4
-  },
-  {
-   "w": "stab",
-   "s": 13.868,
-   "e": 14.186,
+   "e": 12.53,
    "line": 4
   },
   {
    "w": "the",
-   "s": 14.198,
-   "e": 14.469,
+   "s": 12.542,
+   "e": 12.813,
+   "line": 4
+  },
+  {
+   "w": "leaves,",
+   "s": 12.825,
+   "e": 13.237,
+   "line": 4
+  },
+  {
+   "w": "needles",
+   "s": 13.397,
+   "e": 13.856,
+   "line": 4
+  },
+  {
+   "w": "of",
+   "s": 13.868,
+   "e": 14.092,
+   "line": 4
+  },
+  {
+   "w": "ice",
+   "s": 14.104,
+   "e": 14.375,
+   "line": 4
+  },
+  {
+   "w": "stab",
+   "s": 14.387,
+   "e": 14.705,
+   "line": 4
+  },
+  {
+   "w": "the",
+   "s": 14.717,
+   "e": 14.988,
    "line": 4
   },
   {
    "w": "living",
-   "s": 14.481,
-   "e": 14.893,
+   "s": 15,
+   "e": 15.412,
    "line": 4
   },
   {
    "w": "cells.",
-   "s": 14.905,
-   "e": 15.27,
+   "s": 15.424,
+   "e": 15.789,
    "line": 4
   }
  ]

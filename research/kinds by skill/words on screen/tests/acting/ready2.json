@@ -1,0 +1,164 @@
+{
+ "title": "ready2",
+ "times": "ready2 times.json",
+ "code": "moves.py",
+ "look": {
+  "colours": {
+   "night": "#12131A",
+   "soft": "#9A968C"
+  }
+ },
+ "screens": [
+  {
+   "ground": "night",
+   "text": "paper",
+   "place": "top",
+   "lines": [
+    "*Twenty-three.*",
+    {
+     "say": "Taller than",
+     "size": "m"
+    },
+    {
+     "say": "the tallest building",
+     "size": "s"
+    },
+    {
+     "say": "on Earth.",
+     "size": "s"
+    }
+   ],
+   "shapes": [
+    {
+     "kind": "rect",
+     "x": 320,
+     "y": 1400,
+     "w": 300,
+     "h": 1000,
+     "colour": "soft",
+     "at": "building",
+     "moves": [
+      {
+       "at": "building",
+       "sy": 0.5,
+       "anchor": "bottom",
+       "over": 1
+      }
+     ]
+    },
+    {
+     "kind": "rect",
+     "x": 740,
+     "y": 1400,
+     "w": 300,
+     "h": 1000,
+     "colour": "accent",
+     "at": "start",
+     "moves": [
+      {
+       "at": "start",
+       "sy": 0.05,
+       "anchor": "bottom",
+       "over": 1
+      },
+      {
+       "at": "earth-4",
+       "sy": 1,
+       "anchor": "bottom",
+       "over": 16,
+       "ease": "soft"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "It looks like",
+     "size": "s"
+    },
+    {
+     "say": "nothing,",
+     "size": 80
+    },
+    {
+     "say": "nothing,",
+     "size": 80
+    },
+    {
+     "say": "nothing.",
+     "size": 80
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "And then it is",
+     "size": "s"
+    },
+    "*everything.*"
+   ],
+   "acts": [
+    {
+     "do": "grow",
+     "of": "everything",
+     "at": "everything+8",
+     "scale": 9,
+     "over": 14,
+     "ease": "in"
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "If your small thing still looks",
+     "xy": [
+      540,
+      700
+     ],
+     "size": 70
+    },
+    {
+     "say": "*small,*",
+     "size": 70,
+     "xy": [
+      540,
+      960
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "at": "small#2",
+     "zoom": 5,
+     "on": "small#2",
+     "over": 30
+    }
+   ],
+   "acts": [
+    {
+     "do": "dim",
+     "of": [
+      "if",
+      "your",
+      "small",
+      "thing",
+      "still",
+      "looks"
+     ],
+     "at": "small#2",
+     "over": 10
+    }
+   ]
+  },
+  {
+   "lines": [
+    "keep",
+    "*folding.*"
+   ]
+  }
+ ]
+}

@@ -555,3 +555,7 @@ def seen_words(files):
 import flow_tools_talk                                                        # the tools of a cut from one long talk: they add themselves to TOOLS and CHECKS
 import flow_tools_mc                                                          # the tools of a video filmed in Minecraft (research/minecraft film/app run)
 import flow_tools_map                                                         # the tools of a story told on a map (research/kinds by skill/map story/app run)
+import flow_tools_words                                                       # the tools of a "words on screen" short (research/kinds by skill/words on screen/app run)
+import flow_tools_data                                                        # the tools of a data story: charts drawn by code, a narrator (research/kinds by skill/data story/app run)
+import flow_tools_explainer                                                   # the tools of a 2D explainer animation: pictures drawn by code, a narrator (research/kinds by skill/animation 2d/app run)
+import flow_tools_part                                                        # two parts for any finished film: the words that take a few places, and the sound (request, then the owner's own files) (research/kinds by skill/words as a part/app run)

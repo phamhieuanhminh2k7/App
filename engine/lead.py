@@ -8,7 +8,7 @@
 #   other code calls: state() and say(text, file, video)
 import os, re, json, time, base64, threading
 from datetime import datetime, timezone
-import check, diary, flow, flow_skill as FS, flow_tools, skills_ui as SU
+import check, diary, flow, flow_skill as FS, flow_tools
 from chat import Chat, picture, size
 from phone_app import iso, kind_of
 Refused = check.Refused; KEEP = 80
@@ -192,7 +192,7 @@ class Lead:
         B = self.look(); L = [l for x in B for l in self.news(x)] + self.talk() + [{"who": "you", "text": f"Sent {u.d['name']} for \"{next(x['title'] for x in B if x['id'] == u.d['video'])}\"", "file": u.d["name"], "video": u.d["video"], "at": u.d["at"]} for u in list(self.app.phone.ups.values()) if u.d.get("done") and any(u.d["video"] == x["id"] for x in B)]
         L.sort(key=lambda l: l["at"]); busy = self.at_work()
         for l in L[:-1]: l.pop("choices", None)                               # a question is answered with the newest line, or not any more
-        return SU.nomoney_deep({"name": self.name, "state": "working" if busy or any(x["state"] == "working" for x in B) else "idle", "now": self.now(B), "lines": [{**l, "at": datetime.fromtimestamp(l["at"], timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.") + f"{int(l['at'] % 1 * 1000):03d}Z"} for l in L[-KEEP:]]})
+        return {"name": self.name, "state": "working" if busy or any(x["state"] == "working" for x in B) else "idle", "now": self.now(B), "lines": [{**l, "at": datetime.fromtimestamp(l["at"], timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.") + f"{int(l['at'] % 1 * 1000):03d}Z"} for l in L[-KEEP:]]}
     def page(self): return {**self.state(), "busy": self.at_work()}           # for the PC's own page: it shows Stop while it answers
     def say(self, text, file=None, video=None):
         """his message. file: the place of a file on this PC (or several), or only the name of one that lies in the video already. video: the one he was looking at"""

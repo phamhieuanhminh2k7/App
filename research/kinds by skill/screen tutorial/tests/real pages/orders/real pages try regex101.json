@@ -1,0 +1,24 @@
+{
+ "title": "regex101",
+ "start": "https://regex101.com/",
+ "stage": [
+  700,
+  770
+ ],
+ "ready": {
+  "js": "document.querySelector('.cm-content') && !document.querySelector('#app-loading')"
+ },
+ "steps": [
+  {
+   "say": "Type the *pattern* here.",
+   "do": "type",
+   "at": ".cm-content",
+   "see": {
+    "js": "document.querySelector('.cm-content').innerText.includes('d+')"
+   },
+   "words": "\\d+",
+   "clear": false,
+   "look": "all"
+  }
+ ]
+}

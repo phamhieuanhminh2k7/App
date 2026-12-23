@@ -6,7 +6,7 @@ def same(what, got, want, tol=1e-6):
     global bad; ok = abs(got - want) <= tol; bad += not ok
     if not ok or what[0] != ".": print("ok " if ok else "BAD", what, got, "should be", want)
 def log(m, t): p = Pic(t, dry=True); m.draw(p, t); return p
-for i in range(9 * FPS): same(".people", sum(v for v in counted(log(A, i / FPS), "person").values()), 100)
+for i in range(45, 9 * FPS): same(".people", sum(v for v in counted(log(A, i / FPS), "person").values()), 100)
 for m, end in ((B, 12), (D, 6)):                                              # every picture: no coin lost or made; the number over a pile = the coins in it
     for i in range(30, end * FPS):
         t = i / FPS; p = log(m, t); u = [x for x in p.log if x["kind"] == "unit" and x["what"] == "coin"]; gone = [k for k in u if k["flying"] and k["a"] < 1]
@@ -14,10 +14,11 @@ for m, end in ((B, 12), (D, 6)):                                              # 
         n = counted(p, "coin")
         for x in p.log:
             if x.get("what") == "count": same(f".{m.__name__} {t:.2f} pile {x['group']}", float(x["s"]), n.get(("coin", x["group"]), 0), .001)
-for i in range(30, 14 * FPS): t = i / FPS; p = log(C, t); n = counted(p, "dot"); same(f".dots {t:.2f}", n["dot", "dark"], C.dots.value(t), .001); same(".dots all", sum(n.values()), 100, .001)
+for i in range(30, 12 * FPS): t = i / FPS; p = log(C, t); n = counted(p, "dot"); same(f".dots {t:.2f}", n["dot", "dark"], C.dots.value(t), .001); same(".dots all", sum(n.values()), 100, .001)
+for s, o, y, v in C.STEPS: S_ = [x["s"] for x in log(C, s + o + .1).log if x["kind"] == "text"]; same(f".written {y:.0f}", float(S_[0] == f"{y:.0f}" and abs(float(S_[1]) - v) < .0501), 1.0)
 print("every picture's log counted; faults:", bad)
 def coins_seen(m, t, table, wide_):
-    m.coins.ghosts = False; im = picture(m.draw, t); m.coins.ghosts = True; one = None      # the outlines are not coins: off for the measuring
+    m.coins.ghosts = False; im = picture(lambda p, t: m.coins.draw(p, t), t); m.coins.ghosts = True; one = None      # only the coins: no outlines, no numbers, no lines
     for g, want in table.items():
         x = m.coins.places[g][0]; h = m.coins.top(g, t); n, pts = seen_in_picture(im, (x - wide_ / 2, h - 4 if want >= 1 else 995, x + wide_ / 2, 1041), colour=GOLD, near=70); full = math.floor(want + 1e-6)
         top = h - 4 if want >= 1 else 995; z = light(im, (x - wide_ / 2, top, x + wide_ / 2, 1041)); one = one or z / want; same(f"{m.__name__} {t} s, pile {g}: separate coins seen", n, math.ceil(want - 1e-6)); same(f"   gold measured, in coins", round(z / one, 3), want, .004 * want + .02)

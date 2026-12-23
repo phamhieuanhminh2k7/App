@@ -7,14 +7,16 @@
     counted(p) -> {("coin", "1"): 84, ...} from the log ; seen_in_picture(im, box) -> how many separate bright things the finished picture has"""
 from kit import *
 GOLD, GOLD_RIM, FRESH, DARK = (255, 200, 62), (196, 138, 24), (255, 243, 196), (43, 49, 62)
-def say(v):
-    """84.0 -> '84', 0.3 -> '0.3': as the table has it, at most one decimal"""
-    return f"{v:.0f}" if abs(v - round(v)) < 1e-6 else f"{v:.1f}"
+def say(v, d=None):
+    """84.0 -> '84', 0.3 -> '0.3', 9.35 -> '9.4' (Python's own f"{9.35:.1f}" gives 9.3). d = that many decimals always"""
+    from decimal import Decimal, ROUND_HALF_UP
+    if d is None: d = 0 if abs(v - round(v)) < 1e-6 else 1
+    return str(Decimal(repr(round(v, 6))).quantize(Decimal(1).scaleb(-d), ROUND_HALF_UP))
 def note(p, what, group, value, box, a=1, **n): p.log.append({"kind": "unit", "what": what, "group": group, "value": value, "box": box, "a": a, **n})
 
 # ---------- people ----------
 def person(p, x, y, h, c, a=1, swing=0.0, group=None, id=None):
-    """a little person, h tall, the feet at (x, y). swing -1..1: the legs and arms in a step. Good from 40 to 200 high"""
+    """a little person, h tall, the feet at (x, y). swing 0..1: how far the legs are apart in a step. Good from 40 to 200 high"""
     if a > .02: note(p, "person", group, 1, (x - .2 * h, y - h, x + .2 * h, y), a, id=id)
     if p.dry or a < .004 or x < -h or x > W + h: return
     q, k = p.d, S; f = p.c(c, a) if a < .99 else tuple(round(v) for v in c)
@@ -24,8 +26,8 @@ def person(p, x, y, h, c, a=1, swing=0.0, group=None, id=None):
         q.polygon([(X0 + nx, Y0 + ny), (X1 + nx, Y1 + ny), (X1 - nx, Y1 - ny), (X0 - nx, Y0 - ny)], fill=f)
         for X, Y in ((X0, Y0), (X1, Y1)): q.ellipse([X - r, Y - r, X + r, Y + r], fill=f)
     r = .125 * h; q.ellipse([(x - r) * k, (y - h) * k, (x + r) * k, (y - h + 2 * r) * k], fill=f)
-    s = swing * .13; limb(-.06, .36, -.065 - s, .055, .11); limb(.06, .36, .065 + s, .055, .11)                                   # legs
-    limb(-.15, .645, -.165 + s * .8, .42, .075); limb(.15, .645, .165 - s * .8, .42, .075)                                          # arms
+    s = abs(swing) * .13; limb(-.06, .36, -.065 - s, .055, .11); limb(.06, .36, .065 + s, .055, .11)                                   # legs
+    limb(-.15, .645, -.165 - s * .45, .42, .075); limb(.15, .645, .165 + s * .45, .42, .075)                                          # arms
     q.rounded_rectangle([(x - .15 * h) * k, (y - .715 * h) * k, (x + .15 * h) * k, (y - .32 * h) * k], .075 * h * k, fill=f)         # body
 def block(n, cols, x, y, dx, dy, g=None, c=SOFT, h=54):
     """n people in rows of cols; (x, y) = the feet of the first one"""
@@ -64,13 +66,13 @@ class People:
         if self.come:                                                          # rows walk in, by turns from the left and from the right
             s, o = self.come; rows = sorted({q["y"] for q in self.L[0]})
             for q, z in zip(P, self.L[0]):
-                r = rows.index(z["y"]); d = .35 * o * r / max(1, len(rows) - 1); q["x"] += (1 - out(t, s + d, s + d + .65 * o)) * (W + 40) * (1 if r % 2 else -1)
+                r = rows.index(z["y"]); d = .35 * o * r / max(1, len(rows) - 1); k = lin(t, s + d, s + d + .65 * o); q["x"] += (1 - k) ** 2 * 260 * (1 if r % 2 else -1); q["a"] = clamp(k * 2.5)      # a short way: at 1100 points a whole gap goes by per picture and the eye loses them
         return P
     def draw(self, p, t, a=1):
         now, was = self.at(t), self.at(t - 1 / FPS)
         for i in sorted(range(len(now)), key=lambda i: now[i]["y"]):
             q, v = now[i], math.dist((now[i]["x"], now[i]["y"]), (was[i]["x"], was[i]["y"])); go = clamp(v / 4); f = math.sin(t * 17 + i * 2.4)
-            person(p, q["x"], q["y"] - abs(f) * go * .03 * q["h"], q["h"], q["c"], a, f * go, q["g"], i)
+            person(p, q["x"], q["y"] - abs(f) * go * .03 * q["h"], q["h"], q["c"], a * q.get("a", 1), f * go, q["g"], i)
     def closest(self, every=1 / 30):
         """per step: the smallest distance between two people on the way, and the smallest one while they stand (before, after)"""
         import numpy as np; from scipy.spatial.distance import pdist
@@ -145,6 +147,10 @@ class Coins:
                 if q > 0 and m[0] is not None and m[0] not in self.heaps:         # an outline where a coin lay, but none behind the number
                     x, y = self.spot(m[0], m[1]); g = m[0]; low = self.top(g, t) - 16; lab = self.amount(g, t) > 0 and abs(x - self.places[g][0]) < wide(say(self.amount(g, t)), self.size, "black") / 2 + r + 4 and low - self.size * .75 - r < y < low + r + 4
                     if not lab: hollow(p, x, y, r - 1, a=.85 * a * min(1, q * 3), w=2.5)
+        if self.ghosts and not self.moving(t):
+            for g in self.places:                                              # a coin that is not whole shows its outline: so it reads as a part of one
+                n = self.amount(g, t)
+                if n - int(n + 1e-6) > 1e-6: hollow(p, *self.spot(g, n), r - 1, SOFT, a * .9, 2.5)
         old = 1 - ease(t, s + o + .5, s + o + 1.1); air = []
         for m, q in M:
             g, u, h, v, d = m; u0, v0 = u - int(u + 1e-6), v - int(v + 1e-6)

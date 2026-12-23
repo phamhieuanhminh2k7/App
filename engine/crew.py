@@ -4,7 +4,7 @@
 import os, io, re, sys, glob, json, math, time, uuid, shutil, base64, difflib, threading, subprocess
 from PIL import Image, ImageDraw, ImageFont
 from claude_info import environment
-import diary, places
+import diary, places, credits as C
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); HOME = os.path.join(APP, "crew"); OWN = os.path.join(places.STATE, "crew_own.json")
 AT_ONCE, ROOM = 4, 8.0                                                      # agents at the same time (each takes about 300 MB), and the most one run may be worth in dollars
 KEYS = ("title", "about", "model", "effort", "tools", "prompt")
@@ -567,7 +567,7 @@ class Run:
             moved = False
             for s in self.steps:                                             # parts are known after the setup
                 if s["each"] and self.parts and not any(j["step"] == s["id"] for j in self.jobs): self.jobs = sorted(self.jobs + [self.job(f"{s['id']}/{p['n']}", s, p) for p in self.parts], key=lambda j: [x["id"] for x in self.steps].index(j["step"])); moved = True
-            if sum(j["worth"] for j in self.jobs) > ROOM: raise RuntimeError(f"it has cost more than ${ROOM:.0f} worth of tokens, so it was stopped")
+            if sum(j["worth"] for j in self.jobs) > ROOM: raise RuntimeError(f"it has cost more than {C.show(C.credits(ROOM))}, so it was stopped")
             for j in self.jobs:
                 if j["id"] in started or j["state"] != "wait" or not self.ready(j): continue
                 s = next(x for x in self.steps if x["id"] == j["step"])
@@ -1333,7 +1333,7 @@ class PlanRun(Run):
     def _go(self):
         started = set()
         while self.state == "run":
-            if sum(j["worth"] for j in self.jobs) > ROOM: raise RuntimeError(f"it has cost more than ${ROOM:.0f} worth of tokens, so it was stopped")
+            if sum(j["worth"] for j in self.jobs) > ROOM: raise RuntimeError(f"it has cost more than {C.show(C.credits(ROOM))}, so it was stopped")
             if any(j["state"] == "failed" and j["kind"] == "layout" for j in self.jobs): raise RuntimeError(next(j["report"] for j in self.jobs if j["kind"] == "layout"))
             moved = False
             for j in self.jobs:

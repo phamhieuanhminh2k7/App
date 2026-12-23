@@ -1,0 +1,124 @@
+{
+ "title": "carry crossing",
+ "times": "carry crossing times.json",
+ "look": {
+  "font": "black",
+  "colours": {
+   "paper": "#F2EEE6",
+   "ink": "#16161A",
+   "accent": "#E5391C",
+   "night": "#12131A",
+   "sun": "#FFC53D"
+  }
+ },
+ "screens": [
+  {
+   "lines": [
+    "Now",
+    {
+     "say": "*fold*",
+     "in": "slam"
+    },
+    "it."
+   ]
+  },
+  {
+   "enter": "clear",
+   "lines": [
+    {
+     "show": "[fold]",
+     "size": "m"
+    },
+    {
+     "say": "*Two*"
+    },
+    "layers."
+   ]
+  },
+  {
+   "enter": "clear",
+   "lines": [
+    {
+     "show": "[Two]",
+     "size": "s"
+    },
+    {
+     "say": "Fold again.",
+     "size": "m"
+    },
+    {
+     "say": "*Four.*"
+    }
+   ]
+  },
+  {
+   "enter": "clear",
+   "lines": [
+    {
+     "say": "Every",
+     "xy": [
+      520,
+      520
+     ],
+     "size": 150
+    },
+    {
+     "show": "[Fold]",
+     "xy": [
+      520,
+      740
+     ],
+     "size": 300,
+     "colour": "accent"
+    },
+    {
+     "say": "fold",
+     "xy": [
+      520,
+      740
+     ],
+     "size": 300,
+     "colour": "accent",
+     "in": "cut"
+    },
+    {
+     "say": "doubles",
+     "xy": [
+      520,
+      960
+     ],
+     "size": 170
+    },
+    {
+     "say": "everything",
+     "xy": [
+      520,
+      1130
+     ],
+     "size": 130
+    },
+    {
+     "say": "before it.",
+     "xy": [
+      520,
+      1280
+     ],
+     "size": 130
+    }
+   ],
+   "acts": [
+    {
+     "do": "fade",
+     "of": "fold",
+     "at": "fold#2-3",
+     "over": 1
+    },
+    {
+     "do": "repeat",
+     "of": "doubles",
+     "n": 0
+    }
+   ]
+  }
+ ]
+}

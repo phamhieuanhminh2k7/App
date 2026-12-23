@@ -1,0 +1,3 @@
+25.4 s, 761 pictures, 10 scenes of 1.0 to 3.0 s; movement 0.37 (mean change of a picture)
+1 thing to look at:
+STILL  16.37-18.00 s  scene 6: nothing moves for 1.6 s

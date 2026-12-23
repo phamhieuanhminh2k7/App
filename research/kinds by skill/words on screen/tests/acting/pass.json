@@ -1,0 +1,372 @@
+{
+ "title": "pass",
+ "times": "pass times.json",
+ "code": "moves.py",
+ "look": {
+  "colours": {
+   "night": "#12131A",
+   "soft": "#9A968C"
+  }
+ },
+ "screens": [
+  {
+   "ground": "night",
+   "text": "paper",
+   "paint": "climb",
+   "enter": "cut",
+   "lines": [
+    {
+     "say": "Ten:",
+     "size": 230,
+     "xy": [
+      300,
+      640
+     ]
+    },
+    {
+     "say": "as wide as",
+     "size": 66,
+     "xy": [
+      720,
+      822
+     ]
+    },
+    {
+     "say": "your hand.",
+     "size": 66,
+     "xy": [
+      720,
+      896
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "do": "fade",
+     "of": [
+      "ten"
+     ],
+     "at": "start-1",
+     "over": 1
+    }
+   ],
+   "note": {
+    "at": [
+     [
+      10,
+      "start"
+     ]
+    ],
+    "marks": [
+     [
+      10,
+      "",
+      "line"
+     ],
+     [
+      22.98,
+      "",
+      "line"
+     ],
+     [
+      29.9,
+      "",
+      "line"
+     ],
+     [
+      41.8,
+      "MOON",
+      "disc"
+     ]
+    ]
+   }
+  },
+  {
+   "ground": "night",
+   "text": "paper",
+   "paint": "climb",
+   "enter": "cut",
+   "lines": [
+    {
+     "say": "Twenty-three:",
+     "size": 90,
+     "xy": [
+      400,
+      640
+     ]
+    },
+    {
+     "say": "taller than",
+     "size": 66,
+     "xy": [
+      720,
+      822
+     ]
+    },
+    {
+     "say": "the tallest",
+     "size": 66,
+     "xy": [
+      720,
+      896
+     ]
+    },
+    {
+     "say": "building",
+     "size": 66,
+     "xy": [
+      720,
+      970
+     ]
+    },
+    {
+     "say": "on Earth.",
+     "size": 66,
+     "xy": [
+      720,
+      1044
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "do": "fade",
+     "of": [
+      "twentythree"
+     ],
+     "at": "start-1",
+     "over": 1
+    }
+   ],
+   "note": {
+    "at": [
+     [
+      10,
+      "start"
+     ],
+     [
+      23,
+      "start"
+     ]
+    ],
+    "marks": [
+     [
+      10,
+      "AS WIDE AS|YOUR HAND",
+      "line"
+     ],
+     [
+      22.98,
+      "",
+      "line"
+     ],
+     [
+      29.9,
+      "",
+      "line"
+     ],
+     [
+      41.8,
+      "MOON",
+      "disc"
+     ]
+    ],
+    "over": 18
+   }
+  },
+  {
+   "ground": "night",
+   "text": "paper",
+   "paint": "climb",
+   "enter": "cut",
+   "lines": [
+    {
+     "say": "Thirty:",
+     "size": 90,
+     "xy": [
+      400,
+      640
+     ]
+    },
+    {
+     "say": "you are",
+     "size": 66,
+     "xy": [
+      720,
+      822
+     ]
+    },
+    {
+     "say": "in space.",
+     "size": 66,
+     "xy": [
+      720,
+      896
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "do": "fade",
+     "of": [
+      "thirty"
+     ],
+     "at": "start-1",
+     "over": 1
+    }
+   ],
+   "note": {
+    "at": [
+     [
+      23,
+      "start"
+     ],
+     [
+      30,
+      "start"
+     ]
+    ],
+    "marks": [
+     [
+      10,
+      "AS WIDE AS|YOUR HAND",
+      "line"
+     ],
+     [
+      22.98,
+      "TALLER THAN|THE TALLEST|BUILDING|ON EARTH",
+      "line"
+     ],
+     [
+      29.9,
+      "",
+      "line"
+     ],
+     [
+      41.8,
+      "MOON",
+      "disc"
+     ]
+    ],
+    "over": 16
+   }
+  },
+  {
+   "ground": "night",
+   "text": "paper",
+   "paint": "climb",
+   "enter": "cut",
+   "lines": [
+    {
+     "say": "Forty-two",
+     "size": 90,
+     "xy": [
+      400,
+      640
+     ]
+    },
+    {
+     "say": "folds, and",
+     "size": 70,
+     "xy": [
+      300,
+      390
+     ]
+    },
+    {
+     "say": "you have",
+     "size": 70,
+     "xy": [
+      300,
+      390
+     ]
+    },
+    {
+     "say": "*passed*",
+     "size": 100,
+     "xy": [
+      320,
+      390
+     ]
+    },
+    {
+     "say": "the Moon.",
+     "size": 90,
+     "xy": [
+      540,
+      640
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "do": "fade",
+     "of": [
+      "fortytwo",
+      "the",
+      "moon"
+     ],
+     "at": "start-1",
+     "over": 1
+    },
+    {
+     "do": "fade",
+     "of": [
+      "folds",
+      "and"
+     ],
+     "at": "you",
+     "over": 1
+    },
+    {
+     "do": "fade",
+     "of": [
+      "you",
+      "have"
+     ],
+     "at": "passed-2",
+     "over": 1
+    }
+   ],
+   "note": {
+    "at": [
+     [
+      30,
+      "start"
+     ],
+     [
+      42,
+      "start"
+     ]
+    ],
+    "marks": [
+     [
+      10,
+      "AS WIDE AS|YOUR HAND",
+      "line"
+     ],
+     [
+      22.98,
+      "TALLER THAN|THE TALLEST|BUILDING|ON EARTH",
+      "line"
+     ],
+     [
+      29.9,
+      "YOU ARE|IN SPACE",
+      "line"
+     ],
+     [
+      41.8,
+      "MOON",
+      "disc"
+     ]
+    ],
+    "over": 26,
+    "near": [
+     1500,
+     "passed-4"
+    ]
+   }
+  }
+ ]
+}

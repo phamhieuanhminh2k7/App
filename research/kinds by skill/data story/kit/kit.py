@@ -14,11 +14,14 @@ BG, INK, SOFT, GRID, GREY = (19, 22, 30), (242, 240, 234), (165, 170, 182), (52,
 ORANGE, BLUE, GREEN, YELLOW, RED = (255, 122, 48), (74, 158, 255), (62, 196, 138), (255, 205, 70), (240, 78, 88)
 SAFE = (60, 200, 960, 1500)                                       # must-read things stay inside (x0, y0, x1, y1): the phone's own buttons lie outside
 SUB = (1330, 1490)                                                # the lines of the subtitles: nothing else lies there
-FONTS = {"regular": "segoeui.ttf", "semi": "seguisb.ttf", "bold": "segoeuib.ttf", "black": "seguibl.ttf"}
+FONTS = {"regular": "segoeui.ttf", "semi": "seguisb.ttf", "bold": "segoeuib.ttf", "black": "seguibl.ttf",
+         "din": ("bahnschrift.ttf", (700, 87)), "dincond": ("bahnschrift.ttf", (700, 75)), "dinsemi": ("bahnschrift.ttf", (600, 87))}      # one file with many cuts: (file, (weight, width))
 
 # ---------- movement ----------
 def clamp(v, a=0.0, b=1.0): return max(a, min(b, v))
-def lin(t, a, b): return clamp((t - a) / (b - a)) if b > a else float(t >= a)
+def lin(t, a, b):
+    if b < a: raise ValueError(f"lin / ease / out / pop from {a} to {b}: the first second must be the smaller one; for something that goes away use 1 - ease(t, a, b)")
+    return clamp((t - a) / (b - a)) if b > a else float(t >= a)
 def ease(t, a, b): p = lin(t, a, b); return p * p * p * (p * (6 * p - 15) + 10)          # slow, fast, slow: every move of a chart
 def out(t, a, b): return 1 - (1 - lin(t, a, b)) ** 3                                      # fast, then slow: things that come in
 def pop(t, a, b, over=1.4): p = lin(t, a, b) - 1; return 0.0 if t < a else 1 + (over + 1) * p ** 3 + over * p * p     # a little too large, then right
@@ -42,14 +45,13 @@ class Clock:
     def __init__(self, file):
         d = json.load(open(file, encoding="utf-8")) if isinstance(file, (str, os.PathLike)) else file
         self.source, self.end, self.lines = d["from"], d["end"], d["lines"]
-    def at(self, phrase, line=None, nth=1, end=False):
+    def at(self, phrase, line=None, nth=None, end=False):
         """the second the phrase begins (end=True: ends). line = the number of the sentence line, from 1"""
-        want = [norm(w) for w in phrase.split()]; W_ = [w for i, l in enumerate(self.lines, 1) if line in (None, i) for w in l["words"]]; n = 0
-        for i in range(len(W_) - len(want) + 1):
-            if [norm(w["w"]) for w in W_[i:i + len(want)]] == want:
-                n += 1
-                if n == nth: return W_[i + len(want) - 1]["e"] if end else W_[i]["s"]
-        raise KeyError(f"the words '{phrase}' are not said" + (f" in line {line}" if line else ""))
+        want = [norm(w) for w in phrase.split()]; W_ = [w for i, l in enumerate(self.lines, 1) if line in (None, i) for w in l["words"]]
+        F = [i for i in range(len(W_) - len(want) + 1) if [norm(w["w"]) for w in W_[i:i + len(want)]] == want]; where = f" in line {line}" if line else ""
+        if len(F) < (nth or 1): raise KeyError(f"the words '{phrase}' are not said{where}" + (f" {nth} times" if (nth or 1) > 1 else ""))
+        if nth is None and len(F) > 1: raise KeyError(f"the words '{phrase}' are said {len(F)} times{where} (at {', '.join(str(W_[i]['s']) for i in F)} s): say line= or nth=")
+        i = F[(nth or 1) - 1]; return W_[i + len(want) - 1]["e"] if end else W_[i]["s"]
     def line(self, i): return self.lines[i - 1]["s"], self.lines[i - 1]["e"]
 def syllables(w):
     w = norm(w)
@@ -64,16 +66,14 @@ def estimate(lines, wpm=160, start=.3, gap=.35):
         for w in l.split(): c = cost(w) * k; rest = (.16 if w[-1] in ",:;" else .28 if w[-1] in ".?!" else 0) * k; ws.append({"w": w, "s": round(t, 3), "e": round(t + c - rest, 3)}); t += c
         L.append({"text": l, "s": ws[0]["s"], "e": ws[-1]["e"], "words": ws}); t += gap
     return {"from": "estimated", "end": round(t - gap, 3), "lines": L}
-def from_voice(lines, takes, out_file, gap=.3, start=.3):
-    """real voice takes (what engine/voice.py gave: one a line, with "file" and "words") -> the same shape, and one sound file"""
+def from_voice(lines, take, out_file, start=.3):
+    """ONE real take of the whole script (what engine/voice.py gave: "file", "words"; one call = one of the day's few) -> the same shape, and the sound file"""
     import numpy as np; from scipy.io import wavfile
-    t, L, xs, sr = start, [], [], None
-    for l, k in zip(lines, takes):
-        r, x = wavfile.read(k["file"]); sr = sr or r; assert r == sr
-        if not xs: xs.append(np.zeros(int(start * sr), x.dtype))
-        ws = [{"w": w["w"], "s": round(w["s"] + t, 3), "e": round(w["e"] + t, 3)} for w in k["words"]]
-        L.append({"text": l, "s": ws[0]["s"], "e": ws[-1]["e"], "words": ws}); xs += [x, np.zeros(int(gap * sr), x.dtype)]; t += len(x) / sr + gap
-    wavfile.write(out_file, sr, np.concatenate(xs)); return {"from": "voice", "end": round(t - gap, 3), "lines": L}
+    sr, x = wavfile.read(take["file"]); ws = take["words"]; n = [len(l.split()) for l in lines]
+    if sum(n) != len(ws): raise ValueError(f"the script has {sum(n)} words, the take {len(ws)}")
+    L, i = [], 0
+    for l, k in zip(lines, n): q = [{"w": w, "s": round(m["s"] + start, 3), "e": round(m["e"] + start, 3)} for w, m in zip(l.split(), ws[i:i + k])]; i += k; L.append({"text": l, "s": q[0]["s"], "e": q[-1]["e"], "words": q})
+    wavfile.write(out_file, sr, np.concatenate([np.zeros((int(start * sr),) + x.shape[1:], x.dtype), x])); return {"from": "voice", "end": L[-1]["e"], "lines": L}
 
 # ---------- the numbers ----------
 class Table:
@@ -93,27 +93,33 @@ class Table:
     def all(self): return [v for s in self.d.get("series", {}).values() for v in s["points"].values() if v is not None] + [f["value"] for f in self.d.get("facts", {}).values()]
 
 # ---------- the picture ----------
-@lru_cache(300)
-def font(size, weight="semi"): return ImageFont.truetype("C:/Windows/Fonts/" + FONTS[weight], max(1, round(size * S)))
+@lru_cache(600)
+def font(size, weight="semi"):
+    f = FONTS[weight]; name, axes = (f, None) if isinstance(f, str) else f; F = ImageFont.truetype("C:/Windows/Fonts/" + name, max(1, round(size * S)))
+    if axes: F.set_variation_by_axes(list(axes))
+    return F
 def wide(s, size, weight="semi"): return font(size, weight).getlength(s) / S
 class Pic:
     """draws in points of the finished picture and keeps a log of it"""
-    def __init__(self, t=0, bg=BG, dry=False): self.t, self.bg, self.dry, self.log = t, bg, dry, []; self.im = Image.new("RGB", (8, 8) if dry else (W * S, H * S), bg); self.d = ImageDraw.Draw(self.im, "RGBA")
+    def __init__(self, t=0, bg=BG, dry=False): self.t, self.bg, self.dry, self.log, self.rows = t, bg, dry, [], []; self.im = Image.new("RGB", (8, 8) if dry else (W * S, H * S), bg); self.d = ImageDraw.Draw(self.im, "RGBA")
     def c(self, c, a): return tuple(round(v) for v in c) + (round(255 * clamp(a)),)
     def box(self, x0, y0, x1, y1, c, a=1, r=0, line=None, w=3, **note):
         """a rectangle; r = round corners. note, for the check: value=, id=, what="bar" """
         x0, x1 = min(x0, x1), max(x0, x1); y0, y1 = min(y0, y1), max(y0, y1)
         if note: self.log.append({"kind": "box", "box": (x0, y0, x1, y1), "a": a, **note})
+        if a > .2 and x1 - x0 < W * .98: self.rows.append((y0, y1))
         if self.dry or a < .004 or x1 - x0 < .3 or y1 - y0 < .3: return
         q = [round(v * S) for v in (x0, y0, x1 - .5, y1 - .5)]
         if q[2] < q[0] or q[3] < q[1]: return
         self.d.rounded_rectangle(q, min(r, (x1 - x0) / 2, (y1 - y0) / 2) * S, fill=self.c(c, a) if c else None, outline=self.c(line, a) if line else None, width=round(w * S))
     def dot(self, x, y, r, c, a=1, ring=0, ringc=None, **note):
         if note: self.log.append({"kind": "dot", "box": (x - r, y - r, x + r, y + r), "a": a, **note})
+        if a > .2: self.rows.append((y - r, y + r))
         if self.dry or a < .004 or r < .2: return
         if ring: self.d.ellipse([(x - r - ring) * S, (y - r - ring) * S, (x + r + ring) * S, (y + r + ring) * S], fill=self.c(ringc or self.bg, a))
         self.d.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=self.c(c, a))
     def line(self, pts, c, w=6, a=1):
+        if a > .2 and len(pts) > 1: self.rows.append((min(q[1] for q in pts), max(q[1] for q in pts)))
         if self.dry or a < .004 or len(pts) < 2: return
         q = [(x * S, y * S) for x, y in pts]; self.d.line(q, fill=self.c(c, a), width=round(w * S), joint="curve")
         if a > .99:
@@ -128,6 +134,7 @@ class Pic:
         s = str(s); f = font(size * scale, weight); an = anchor.replace("t", "a") if anchor[1] == "t" else anchor
         b = [v / S for v in f.getbbox(s or " ", anchor=an)]; box = (x + b[0], y + b[1], x + b[2], y + b[3])
         if a > .02 and s.strip(): self.log.append({"kind": "text", "s": s, "box": box, "size": size * scale, "a": a, "c": tuple(c), **note})
+        if a > .2 and s.strip() and note.get("role") != "sub": self.rows.append((box[1], box[3]))
         if self.dry or a < .004 or not s.strip(): return box
         pad = round((halo + 2) * S); w, h = math.ceil((b[2] - b[0]) * S) + 2 * pad, math.ceil((b[3] - b[1]) * S) + 2 * pad; at = (round(box[0] * S) - pad, round(box[1] * S) - pad)
         for col, st in ([(self.bg, round(halo * S))] if halo else []) + [(c, 0)]:

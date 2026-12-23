@@ -1,0 +1,22 @@
+{
+ "title": "fonts",
+ "start": "https://fonts.google.com/",
+ "stage": [
+  700,
+  770
+ ],
+ "ready": "has=families",
+ "steps": [
+  {
+   "say": "Click *Search* and type a name of a font.",
+   "do": "type",
+   "at": "text=Search",
+   "see": {
+    "js": "!document.body.innerText.includes('1,961 of 1,961')"
+   },
+   "words": "Lora",
+   "enter": true,
+   "look": "all"
+  }
+ ]
+}

@@ -180,6 +180,11 @@ class Lines:
                 p.text(lx + 3, y + mix(16, 58, lin(na, 0, .5)) if in_gap else y + 58, nm, z, ink, a, "ls", "bold", halo=6, role="name", id=i)
             else:
                 z = self.sizes[1]; p.text(lx, y + z * .35, nm, z, ink, a, "ls", "semi", halo=6, role="name", id=i); p.text(lx + wide(nm + " ", z), y + z * .35, num, z, ink, a * na, "ls", "bold", halo=6, moving=moving, role="value", id=i)
+        if self.main in ids:                                                                    # a pen under the bright pen would be hidden just where the lines meet: it comes on top, smaller
+            mx, my = self.X(pens[self.main]), Yv(val[self.main])
+            for i in ids[1:]:
+                hx, hy = self.X(pens[i]), Yv(val[i]); k = 1 - lin(math.dist((hx, hy), (mx, my)), 22, 34)
+                if k > 0: p.dot(hx, hy, 11 * k, col[i], 1, 4 * k)
         # one point ringed
         for a, b, i, x, s, dx, dy in self.rings:
             if a <= t < b: k = show(t, a, b); X, Y_ = self.X(x), Yv(dict(self.P[i])[x]); r = mix(110, 40, out(t, a, a + .45)); p.box(X - r, Y_ - r, X + r, Y_ + r, None, k, r, INK, 7); p.text(X + dx, Y_ + dy, s, 52, INK, k, "ms", "bold", halo=8, role="ring")

@@ -3,13 +3,13 @@ It finds: letters over letters, letters outside the safe place, over the subtitl
 a number shown too short to be read, two bars whose lengths do not stand to each other as their numbers do, a picture that never changes."""
 from kit import *
 NUM = re.compile(r"-?\d[\d,]*\.?\d*")
-def over(a, b, by=3): return min(a[2], b[2]) - max(a[0], b[0]) > by and min(a[3], b[3]) - max(a[1], b[1]) > by
+def over(a, b, by=1): return min(a[2], b[2]) - max(a[0], b[0]) > by and min(a[3], b[3]) - max(a[1], b[1]) > by
 def near(v, all_, s):
     """is the number written as s one of the table's, rounded as it is written?"""
     d = len(s.split(".")[1]) if "." in s else 0
-    return any(abs(round(x / k, d) - v) < 1e-9 for x in all_ for k in (1, 1e3, 1e6, 1e9))
+    return any(abs(x / k - v) <= .5 * 10 ** -d + 1e-9 for x in all_ for k in (1, 1e3, 1e6, 1e9))
 def check(draw, seconds, table=None, allow=(), every=3, smallest=34):
-    F, first = {}, {}; allow = {str(a) for a in allow}; allv = [abs(v) for v in table.all()] if table else []; seen = {}
+    F = {}; allow = {str(a) for a in allow}; allv = [abs(v) for v in table.all()] if table else []; seen = {}
     years = {int(float(k)) for s in (table.d.get("series", {}).values() if table else ()) for k in s["points"] if re.fullmatch(r"\d{4}(\.0)?", str(k))}
     def fault(key, t, words): F.setdefault(key, [t, t, words]); F[key][1] = t
     for i in range(0, round(seconds * FPS), every):
@@ -18,10 +18,10 @@ def check(draw, seconds, table=None, allow=(), every=3, smallest=34):
             s, b = x["s"], x["box"]
             if x["size"] < smallest: fault(("small", s), t, f"'{s}' is only {x['size']:.0f} high (at least {smallest})")
             if b[0] < 20 or b[2] > W - 20 or b[1] < 20 or b[3] > H - 20: fault(("cut", s), t, f"'{s}' is cut by the edge of the picture {tuple(round(v) for v in b)}")
-            elif not x.get("free") and (b[0] < SAFE[0] - 12 or b[2] > SAFE[2] + 60 or b[1] < SAFE[1] - 40 or b[3] > SAFE[3] + 140): fault(("safe", s), t, f"'{s}' lies where the phone puts its own buttons {tuple(round(v) for v in b)}")
+            elif not x.get("free") and x.get("role") != "foot" and (b[0] < SAFE[0] - 12 or b[2] > SAFE[2] + 60 or b[1] < SAFE[1] - 40 or b[3] > SAFE[3] + 140): fault(("safe", s), t, f"'{s}' lies where the phone puts its own buttons {tuple(round(v) for v in b)}")
             if any(q["kind"] == "sub" and over(q["box"], b) for q in p.log): fault(("sub", s), t, f"'{s}' lies over the subtitles")
-            seen.setdefault(s, []).append(t)
-            if table and not x.get("moving") and x["a"] > .9:
+            if not x.get("moving"): seen.setdefault(s, []).append(t)
+            if table and not x.get("moving") and x["a"] > .9 and x.get("role") not in ("axis", "scale", "foot", "times"):
                 for n in NUM.findall(s):
                     v = abs(float(n.replace(",", "") or 0))
                     if n not in allow and s not in allow and not (v in years or 1700 <= v <= 2100 and "." not in n and "," not in n) and not near(v, allv, n.replace(",", "")): fault(("number", s), t, f"'{s}': {n} is not in the table (say allow=['{s}'] if it is a sum you worked out, and write the sum down)")
@@ -35,10 +35,14 @@ def check(draw, seconds, table=None, allow=(), every=3, smallest=34):
                 top = max(B, key=lambda x: x["value"]); k = size(top) / top["value"]
                 for x in B:
                     if abs(size(x) - k * x["value"]) > 3: fault(("bar", g, x.get("id")), t, f"the bar {x.get('id')} is {size(x):.0f} long; for {x['value']} beside {top['value']} it should be {k * x['value']:.0f}")
+        rows = [0] * 100
+        for a, b in p.rows:
+            for k in range(max(0, int((a - 300) / 10)), min(100, int((b - 300) / 10) + 1)): rows[k] = 1
+        if sum(rows) < (25 if t < .1 else 15): fault(("empty", ""), t, f"the picture is nearly empty ({sum(rows)} of 100 rows between y 300 and 1300 hold something)")
         for x in p.log:
             if x["kind"] == "dot" and "at_y" in x and abs((x["box"][1] + x["box"][3]) / 2 - x["at_y"]) > 3: fault(("dot", x.get("id")), t, f"the dot {x.get('id')} does not lie on its value")
     for s, ts in seen.items():
-        if NUM.search(s) and len(s) > 1 and len(ts) * every / FPS < .6 and not re.fullmatch(r"\d{4}", s) and not any(k[0] == "short" for k in F) and max(ts) < seconds - .7 and not any(abs(min(ts) - max(o)) < .15 or abs(max(ts) - min(o)) < .15 for q, o in seen.items() if q != s): fault(("short", s), min(ts), f"'{s}' stands for only {len(ts) * every / FPS:.1f} s")
+        if NUM.search(s) and len(s) > 1 and len(ts) * every / FPS < .6 and not re.fullmatch(r"\d{4}", s) and max(ts) < seconds - .7 and not any(abs(min(ts) - max(o)) < .15 or abs(max(ts) - min(o)) < .15 for q, o in seen.items() if q != s): fault(("short", s), min(ts), f"'{s}' stands for only {len(ts) * every / FPS:.1f} s")
     return [f"{a:.1f}-{b:.1f} s: {w}" for a, b, w in sorted(F.values())]
 def still_time(video, thresh=.02):
     """how the film moves, by numbers: (share of pictures equal to the one before, the longest stand-still in s, the largest jumps [(s, size)])"""

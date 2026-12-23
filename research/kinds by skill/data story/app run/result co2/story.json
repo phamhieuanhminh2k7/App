@@ -1,0 +1,56 @@
+{"source": "Our World in Data, Global Carbon Budget 2026", "hero": "chn", "divide": 1000000000, "allow": ["CO2"],
+ "beats": [
+  {"line": 1, "paper": "night", "title": "*Who* tops all four?\nbillion tonnes of CO2", "picture": {"kind": "columns", "unit": "bn", "bars": [
+    {"name": "?", "value": "chn.2024", "hero": true},
+    {"name": "America", "value": "usa.2024", "rival": true},
+    {"name": "India", "value": "ind.2024", "on": "India"},
+    {"name": "Russia", "value": "rus.2024", "on": "Russia"},
+    {"name": "Japan", "value": "jpn.2024", "on": "Japan"}]}},
+  {"line": 2, "paper": "night", "title": "It's *China*, in 2024\nbillion tonnes of CO2", "picture": {"kind": "columns", "unit": "bn", "bars": [
+    {"name": "China", "value": "chn.2024", "hero": true},
+    {"name": "America", "value": "usa.2024", "rival": true},
+    {"name": "India", "value": "ind.2024"},
+    {"name": "Russia", "value": "rus.2024"},
+    {"name": "Japan", "value": "jpn.2024"}]}},
+  {"line": 2, "from": "In nineteen ninety", "paper": "slate", "title": "Back in 1990\nbillion tonnes of CO2", "picture": {"kind": "columns", "unit": "bn", "digits": 2, "bars": [
+    {"name": "America", "value": "usa.1990", "rival": true},
+    {"name": "Russia", "value": "rus.1990"},
+    {"name": "China", "value": "chn.1990", "hero": true, "on": "second"},
+    {"name": "Japan", "value": "jpn.1990"},
+    {"name": "India", "value": "ind.1990"}]}},
+  {"line": 3, "paper": "slate", "title": "America led by far\nbillion tonnes of CO2", "picture": "same"},
+  {"line": 3, "from": "Russia and China", "paper": "slate", "title": "Russia and China, 1990\nbillion tonnes of CO2", "picture": {"kind": "columns", "unit": "bn", "digits": 2, "was_word": "America", "bars": [
+    {"name": "Russia", "value": "rus.1990", "was": "usa.1990", "on": "half"},
+    {"name": "China", "value": "chn.1990", "was": "usa.1990", "on": "half", "hero": true}]}},
+  {"line": 4, "paper": "cream", "title": "*China* and America\nbillion tonnes of CO2", "picture": {"kind": "line", "hero": "chn", "others": ["usa"], "unit": "bn", "top": 10, "ticks": [5, 10],
+    "stops": [
+      {"year": 1990},
+      {"year": 2005, "on": "close"},
+      {"year": 2006, "on": "passed"},
+      {"year": 2015, "on": "ten", "keep": true}],
+    "marks": [
+      {"kind": "ring", "year": 2006, "series": "chn", "text": "2006", "on": "passed", "until": "fifteen"}]}},
+  {"line": 5, "paper": "cream", "title": "*China* kept going\nbillion tonnes of CO2", "picture": "same"},
+  {"line": 6, "paper": "ice", "title": "India in 1990\nbillion tonnes of CO2", "picture": {"kind": "columns", "unit": "bn", "digits": 2, "bars": [
+    {"name": "Russia", "value": "rus.1990"},
+    {"name": "Japan", "value": "jpn.1990"},
+    {"name": "Germany", "value": "deu.1990"},
+    {"name": "India", "value": "ind.1990", "rival": true}]}},
+  {"line": 6, "from": "Take a guess", "paper": "ice", "title": "Where did India\nend up?", "picture": {"kind": "words", "text": "?", "note": "India in 2024"}},
+  {"line": 7, "paper": "ice", "title": "India moves up by 2024\nbillion tonnes of CO2", "picture": {"kind": "columns", "unit": "bn", "was_word": "1990", "bars": [
+    {"name": "Russia", "value": "rus.2024", "was": "rus.1990", "on": "Russia"},
+    {"name": "Japan", "value": "jpn.2024", "was": "jpn.1990", "on": "twenty twenty-four"},
+    {"name": "Germany", "value": "deu.2024", "was": "deu.1990", "on": "twenty twenty-four"},
+    {"name": "India", "value": "ind.2024", "was": "ind.1990", "rival": true, "on": "both"}]}},
+  {"line": 8, "paper": "slate", "title": "America, then and now\nbillion tonnes of CO2", "picture": {"kind": "columns", "unit": "bn", "was_word": "1990", "bars": [
+    {"name": "1990", "value": "usa.1990", "rival": true},
+    {"name": "2024", "value": "usa.2024", "was": "usa.1990", "rival": true, "on": "below"}]}},
+  {"line": 8, "from": "China's total", "paper": "slate", "title": "2024: *China*, America\nbillion tonnes of CO2", "picture": {"kind": "times", "big": "chn.2024", "small": "usa.2024", "names": ["China", "America"], "divide": 1000000000, "on": "two and a half"}},
+  {"line": 9, "paper": "slate", "title": "Totals, no imports\nbillion tonnes of CO2", "picture": {"kind": "columns", "unit": "bn", "bars": [
+    {"name": "China", "value": "chn.2024", "hero": true},
+    {"name": "America", "value": "usa.2024", "rival": true},
+    {"name": "India", "value": "ind.2024", "on": "person"},
+    {"name": "Russia", "value": "rus.2024", "on": "Imported"},
+    {"name": "Japan", "value": "jpn.2024", "on": "left"}]}},
+  {"line": 10, "paper": "black", "title": "*China*, 2024 vs. 1990\nbillion tonnes of CO2", "picture": {"kind": "times", "big": "chn.2024", "small": "chn.1990", "names": ["China 2024", "China 1990"], "divide": 1000000000, "on": "five"}}
+ ]}

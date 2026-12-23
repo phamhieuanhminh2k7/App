@@ -1,0 +1,19 @@
+{
+ "title": "caniuse",
+ "start": "https://caniuse.com/",
+ "stage": [
+  700,
+  770
+ ],
+ "ready": "has=Filter features",
+ "steps": [
+  {
+   "say": "Type *webp* in the search field.",
+   "do": "type",
+   "at": "#feat_search",
+   "see": "has=WebP image format",
+   "words": "webp",
+   "look": "all"
+  }
+ ]
+}

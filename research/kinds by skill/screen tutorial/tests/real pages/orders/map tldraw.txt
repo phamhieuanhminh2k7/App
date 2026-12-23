@@ -1,5 +1,5 @@
 
-(map: 11 s)
+(map: 22 s)
 page: tldraw • very good free whiteboard | picture: C:\Users\Quan\kinds-work\screen tutorial\real pages map tldraw\map\p00000.jpg
       #root   [div] at 0,0 700x770 letters 12
 CLICK text=tldraw   [div] at 0,0 700x770 letters 12

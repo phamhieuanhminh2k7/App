@@ -1,0 +1,474 @@
+{
+ "title": "Nobody saw it",
+ "times": "../times.json",
+ "code": "moves.py",
+ "look": {
+  "font": "black",
+  "ground": "butter",
+  "text": "cocoa",
+  "colours": {
+   "butter": "#FFE3A8",
+   "cocoa": "#3A1F2B",
+   "accent": "#A82E18",
+   "coral": "#E8553A",
+   "cream": "#FFF4E0",
+   "plum": "#2B1628",
+   "mustard": "#FFC23C",
+   "ink": "#1E0F17"
+  }
+ },
+ "screens": [
+  {
+   "poster": true,
+   "lines": [
+    "You walk",
+    "into a",
+    "*room,*"
+   ]
+  },
+  {
+   "enter": "cut",
+   "ground": "coral",
+   "text": "ink",
+   "paint": "eyes",
+   "lines": [
+    "and",
+    {
+     "say": "*everybody*",
+     "colour": "cream",
+     "size": "fill",
+     "in": "slam"
+    },
+    {
+     "say": "looks at you.",
+     "size": 120
+    }
+   ],
+   "camera": [
+    {
+     "do": "shake",
+     "at": "everybody"
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "That is",
+     "size": 190,
+     "font": "serif italic"
+    },
+    {
+     "say": "how it feels.",
+     "size": 190,
+     "font": "serif italic"
+    }
+   ]
+  },
+  {
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "poster": true,
+   "lines": [
+    "At",
+    "*Cornell*",
+    "University,",
+    "students"
+   ]
+  },
+  {
+   "paint": "tshirt",
+   "place": "bottom",
+   "lines": [
+    {
+     "say": "had to put on an",
+     "size": 100
+    },
+    {
+     "say": "*embarrassing*",
+     "size": 130
+    },
+    {
+     "say": "T-shirt.",
+     "size": "l"
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "ground": "plum",
+   "text": "cream",
+   "poster": true,
+   "lines": [
+    {
+     "say": "A *huge*",
+     "colour": "mustard"
+    },
+    "face of",
+    "Barry",
+    "Manilow."
+   ],
+   "acts": [
+    {
+     "do": "punch",
+     "of": "huge",
+     "at": "face"
+    }
+   ]
+  },
+  {
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "paint": "walkers",
+   "place": "bottom",
+   "lines": [
+    {
+     "say": "Then, one at a time,",
+     "size": 110
+    },
+    {
+     "say": "they walked",
+     "size": 130
+    },
+    {
+     "say": "into a room",
+     "size": 130
+    },
+    {
+     "say": "of other students.",
+     "size": 110
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "Afterwards",
+     "size": 150
+    },
+    {
+     "say": "they were asked:",
+     "size": 120
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "ground": "coral",
+   "text": "ink",
+   "paint": "peek",
+   "lines": [
+    {
+     "say": "how many",
+     "size": 180
+    },
+    {
+     "say": "*noticed?*",
+     "size": "fill",
+     "colour": "cream"
+    }
+   ]
+  },
+  {
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "place": "middle",
+   "lines": [
+    {
+     "say": "They guessed:",
+     "size": 110
+    },
+    {
+     "say": "nearly *half.*",
+     "size": 150
+    },
+    {
+     "row": "dots",
+     "n": 100,
+     "lit": 46,
+     "cols": 10,
+     "h": 620,
+     "at": "guessed",
+     "until": "nearly"
+    },
+    {
+     "show": "46%",
+     "at": "half",
+     "size": 200,
+     "colour": "accent"
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "ground": "plum",
+   "text": "cream",
+   "lines": [
+    {
+     "say": "The truth?",
+     "size": 180
+    }
+   ]
+  },
+  {
+   "ground": "plum",
+   "text": "cream",
+   "lines": [
+    {
+     "say": "Less than",
+     "size": 110
+    },
+    {
+     "say": "a *quarter.*",
+     "size": 150,
+     "colour": "mustard"
+    },
+    {
+     "row": "dots",
+     "n": 100,
+     "lit": 23,
+     "cols": 10,
+     "h": 620,
+     "at": "start",
+     "until": "quarter"
+    },
+    {
+     "show": "23%",
+     "at": "quarter",
+     "size": 200,
+     "colour": "mustard"
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "ground": "mustard",
+   "poster": true,
+   "lines": [
+    "*Half*",
+    "as many as",
+    "they thought."
+   ]
+  },
+  {
+   "enter": "cut",
+   "ground": "plum",
+   "text": "ink",
+   "paint": "spot",
+   "place": "middle",
+   "lines": [
+    {
+     "say": "It is called the",
+     "size": 110
+    },
+    {
+     "say": "*spotlight*",
+     "size": "fill",
+     "colour": "accent"
+    },
+    {
+     "say": "effect.",
+     "size": "xl"
+    }
+   ]
+  },
+  {
+   "paint": "mine",
+   "place": "bottom",
+   "lines": [
+    {
+     "say": "You stand in",
+     "size": 150
+    },
+    {
+     "say": "the middle of",
+     "size": 150
+    },
+    {
+     "say": "your own *life.*",
+     "size": 150
+    }
+   ]
+  },
+  {
+   "paint": "theirs",
+   "place": "bottom",
+   "lines": [
+    {
+     "say": "So you think",
+     "size": 140
+    },
+    {
+     "say": "you stand in the",
+     "size": 130
+    },
+    {
+     "say": "middle of *theirs.*",
+     "size": 140
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "lines": [
+    {
+     "say": "But look",
+     "size": 230,
+     "font": "serif italic"
+    },
+    {
+     "say": "around.",
+     "size": 230,
+     "font": "serif italic"
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "ground": "plum",
+   "text": "cream",
+   "paint": "hold",
+   "place": "bottom",
+   "lines": [
+    {
+     "say": "Everyone",
+     "size": 150
+    },
+    {
+     "say": "is holding",
+     "size": 150
+    },
+    {
+     "say": "a *spotlight.*",
+     "size": 160,
+     "colour": "mustard"
+    }
+   ]
+  },
+  {
+   "ground": "plum",
+   "text": "cream",
+   "paint": "self_",
+   "place": "bottom",
+   "lines": [
+    {
+     "say": "And everyone",
+     "size": 150
+    },
+    {
+     "say": "points it at",
+     "size": 150
+    },
+    {
+     "say": "*themselves.*",
+     "size": 170,
+     "colour": "mustard"
+    }
+   ]
+  },
+  {
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "paint": "stain",
+   "place": "bottom",
+   "lines": [
+    {
+     "say": "The *stain*",
+     "size": 160
+    },
+    {
+     "say": "on your shirt.",
+     "size": 130
+    }
+   ]
+  },
+  {
+   "place": "middle",
+   "lines": [
+    {
+     "say": "The *wrong*",
+     "size": 190
+    },
+    {
+     "say": "word.",
+     "size": "xl"
+    }
+   ],
+   "marks": [
+    {
+     "do": "strike",
+     "of": "wrong",
+     "at": "word"
+    }
+   ]
+  },
+  {
+   "paint": "hair",
+   "place": "bottom",
+   "lines": [
+    {
+     "say": "The bad",
+     "size": 150
+    },
+    {
+     "say": "*haircut.*",
+     "size": 220
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "ground": "coral",
+   "text": "ink",
+   "paint": "shut",
+   "lines": [
+    {
+     "say": "Almost",
+     "size": 140
+    },
+    {
+     "say": "*nobody*",
+     "size": "fill",
+     "colour": "cream",
+     "in": "drop"
+    },
+    {
+     "say": "saw it.",
+     "size": 160
+    }
+   ]
+  },
+  {
+   "lines": [
+    {
+     "say": "So go on.",
+     "size": 150,
+     "font": "serif italic"
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "door",
+   "place": "bottom",
+   "lines": [
+    {
+     "say": "Walk",
+     "size": "xl"
+    },
+    {
+     "say": "*in.*",
+     "size": "xl"
+    }
+   ]
+  }
+ ]
+}

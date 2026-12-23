@@ -1,0 +1,155 @@
+{
+ "title": "look 1: poster (impact, paper and red)",
+ "times": "poster times.json",
+ "look": {
+  "font": "impact",
+  "colours": {
+   "paper": "#F2EEE6",
+   "ink": "#16161A",
+   "accent": "#E5391C"
+  }
+ },
+ "screens": [
+  {
+   "align": "left",
+   "gap": 28,
+   "creep": 0.03,
+   "lines": [
+    {
+     "say": "Seven folds:",
+     "size": 130
+    },
+    {
+     "say": "*thick*",
+     "size": 2000,
+     "in": "slam"
+    },
+    {
+     "say": "as a finger.",
+     "size": 130
+    }
+   ]
+  },
+  {
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "camera": [
+    {
+     "at": "start",
+     "zoom": 1,
+     "over": 0
+    }
+   ],
+   "align": "left",
+   "gap": 0,
+   "lines": [
+    {
+     "say": "And here your",
+     "size": 130
+    },
+    {
+     "row": "space",
+     "h": 490
+    },
+    {
+     "say": "*hands*",
+     "size": 465,
+     "xy": [
+      540,
+      864
+     ]
+    },
+    {
+     "say": "give up.",
+     "size": 130
+    }
+   ],
+   "acts": []
+  },
+  {
+   "enter": {
+    "how": "flood", "over": 7,
+    "from": "hands"
+   },
+   "ground": "accent",
+   "text": "paper",
+   "align": "left",
+   "gap": 28,
+   "lines": [
+    {
+     "say": "The paper",
+     "size": 130
+    },
+    {
+     "say": "fights",
+     "size": 2000,
+     "in": "slam"
+    },
+    {
+     "say": "back.",
+     "size": 2000,
+     "in": "slam"
+    }
+   ],
+   "acts": [
+    {
+     "do": "shake",
+     "of": [
+      "fights",
+      "back"
+     ],
+     "at": "back+4"
+    }
+   ]
+  },
+  {
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "align": "left",
+   "gap": 30,
+   "lines": [
+    {
+     "say": "But numbers",
+     "size": 130
+    },
+    {
+     "row": "space",
+     "h": 420
+    },
+    {
+     "say": "never get",
+     "size": 130
+    },
+    {
+     "say": "*tired.*",
+     "size": 2000
+    }
+   ]
+  },
+  {
+   "enter": {
+    "how": "clear"
+   },
+   "align": "left",
+   "gap": 26,
+   "lines": [
+    {
+     "say": "So keep",
+     "size": 2000
+    },
+    {
+     "say": "*folding,*",
+     "size": 2000
+    },
+    {
+     "say": "in your head.",
+     "size": 2000
+    }
+   ]
+  }
+ ]
+}

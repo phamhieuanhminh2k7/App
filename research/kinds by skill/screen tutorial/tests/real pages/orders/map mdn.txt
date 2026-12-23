@@ -1,5 +1,5 @@
 
-(map: 10 s)
+(map: 26 s)
 page: border-radius CSS property - CSS | MDN | picture: C:\Users\Quan\kinds-work\screen tutorial\real pages map mdn\map\p00000.jpg
 CLICK text=MDN   [a] at 3,3 99x40
 CLICK text=Toggle navigation   [button] at 639,0 46x46

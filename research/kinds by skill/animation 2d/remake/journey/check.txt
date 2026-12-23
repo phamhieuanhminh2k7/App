@@ -1,0 +1,59 @@
+48.3 s, 1449 pictures, 3 scenes of 8.2 to 20.2 s; movement 9.27 (mean change of a picture)
+57 things to look at:
+LONG SCENE  0.00-20.23 s  scene 1: 20.2 s: a new picture is due after 6
+WORD SAID TWICE  0.00-0.03 s  scene 1: at("bubbles") means line 4, but the word is in lines 4, 10: write at("10:bubbles") or the line you mean
+WORD SAID TWICE  0.00-0.03 s  scene 1: at("and") means line 2, but the word is in lines 2, 6, 10, 11: write at("11:and") or the line you mean
+WORD SAID TWICE  0.00-0.03 s  scene 1: at("keeps") means line 10, but the word is in lines 10, 10: write at("10:keeps") or the line you mean
+WORDS AT THE EDGE  0.37-0.60 s  scene 1: "R.I.P." is 604 points too near the edge or outside
+OVER EACH OTHER  3.43-4.33 s  scene 1: "fox" and "hero" cover each other by 63% (of the smaller one)
+WORDS AT THE EDGE  4.77-8.00 s  scene 1: "R.I.P." is 22309 points too near the edge or outside
+HALF OUT  5.07-6.23 s  scene 1: "bear" rests with 93% of it outside the picture
+STOP AND GO  7.13-7.23 s  scene 1: "hero" stops in the middle of its way and goes on; keys() stops at every value: use glide()
+STOP AND GO  7.13-7.23 s  scene 1: "pine" stops in the middle of its way and goes on; keys() stops at every value: use glide()
+STOP AND GO  7.13-7.23 s  scene 1: "winter" stops in the middle of its way and goes on; keys() stops at every value: use glide()
+PALE WORDS  7.73-8.00 s  scene 1: "R.I.P." hardly stands out from what is behind it (1.1; at least 2.6): give it a plate or an edge
+WORDS AT THE EDGE  9.47-9.80 s  scene 1: "R.I.P." is 6009 points too near the edge or outside
+SMALL WORDS  9.87-11.07 s  scene 1: "R.I.P." is 35 high; at least 44
+HALF OUT  9.97-10.90 s  scene 1: "pine" rests with 80% of it outside the picture
+WORDS AT THE EDGE  11.13-11.67 s  scene 1: "R.I.P." is 5505 points too near the edge or outside
+PALE WORDS  11.30-11.67 s  scene 1: "R.I.P." hardly stands out from what is behind it (1.9; at least 2.6): give it a plate or an edge
+FACE UNDER THE SUBTITLES  11.43-13.27 s  scene 1: 100% of a face lies in the band y 1385 to 1515
+GONE AT ONCE  14.03-14.10 s  scene 1: "drop" is there and in the next picture it is not; let it leave (0.25 to 0.4 s)
+FACE UNDER THE SUBTITLES  15.97-18.73 s  scene 1: 100% of a face lies in the band y 1385 to 1515
+FACE UNDER THE SUBTITLES  18.93-19.90 s  scene 1: 56% of a face lies in the band y 1385 to 1515
+LONG SCENE  20.23-40.07 s  scene 2: 19.8 s: a new picture is due after 6
+WORDS AT THE EDGE  20.30-20.60 s  scene 2: "air" is 759 points too near the edge or outside
+WORDS AT THE EDGE  23.83-24.70 s  scene 2: "1." is 12577 points too near the edge or outside
+WORDS AT THE EDGE  23.83-24.70 s  scene 2: "2." is 12374 points too near the edge or outside
+WORDS AT THE EDGE  23.83-24.70 s  scene 2: "3." is 12609 points too near the edge or outside
+WORDS AT THE EDGE  23.83-26.30 s  scene 2: "R.I.P." is 11295 points too near the edge or outside
+HALF OUT  24.83-26.03 s  scene 2: "bear" rests with 73% of it outside the picture
+WORDS UNDER THE SUBTITLES  27.07-27.27 s  scene 2: "3." lies in the band y 1385 to 1515
+WORDS UNDER THE SUBTITLES  27.20-27.33 s  scene 2: "2." lies in the band y 1385 to 1515
+THERE AT ONCE  28.13-28.20 s  scene 2: "drop" stands there from one picture to the next; pop() or out() brings it
+WORDS AT THE EDGE  28.63-30.43 s  scene 2: "R.I.P." is 9002 points too near the edge or outside
+OVER EACH OTHER  28.70-29.60 s  scene 2: "drop" and "hero" cover each other by 54% (of the smaller one)
+HALF OUT  28.73-29.60 s  scene 2: "bear" rests with 60% of it outside the picture
+HALF OUT  28.77-29.57 s  scene 2: "winter" rests with 56% of it outside the picture
+THERE AT ONCE  29.23-29.30 s  scene 2: "cell" stands there from one picture to the next; pop() or out() brings it
+PALE WORDS  29.93-30.43 s  scene 2: "R.I.P." hardly stands out from what is behind it (1.9; at least 2.6): give it a plate or an edge
+WORDS AT THE EDGE  34.17-35.00 s  scene 2: "R.I.P." is 12333 points too near the edge or outside
+PALE WORDS  34.17-34.63 s  scene 2: "R.I.P." hardly stands out from what is behind it (1.9; at least 2.6): give it a plate or an edge
+STOP AND GO  34.93-35.03 s  scene 2: "bear" stops in the middle of its way and goes on; keys() stops at every value: use glide()
+STOP AND GO  34.93-35.03 s  scene 2: "pine" stops in the middle of its way and goes on; keys() stops at every value: use glide()
+STOP AND GO  34.93-35.03 s  scene 2: "winter" stops in the middle of its way and goes on; keys() stops at every value: use glide()
+JUMP  34.97-35.03 s  scene 2: "bear" is moved 787 points from one picture to the next
+JUMP  34.97-35.03 s  scene 2: "hero" is moved 560 points from one picture to the next
+JUMP  34.97-35.03 s  scene 2: "pine" is moved 978 points from one picture to the next
+JUMP  34.97-35.03 s  scene 2: "winter" is moved 694 points from one picture to the next
+WORDS AT THE EDGE  35.20-36.13 s  scene 2: "R.I.P." is 100 points too near the edge or outside
+SMALL WORDS  36.23-38.17 s  scene 2: "R.I.P." is 31 high; at least 44
+UNDER THE SUBTITLES  36.67-38.00 s  scene 2: 67% of "bear" lies in the band y 1385 to 1515
+WORDS AT THE EDGE  38.20-38.70 s  scene 2: "R.I.P." is 15964 points too near the edge or outside
+FACE UNDER THE SUBTITLES  39.30-39.73 s  scene 2: 47% of a face lies in the band y 1385 to 1515
+LONG SCENE  40.07-48.30 s  scene 3: 8.2 s: a new picture is due after 6
+WORDS AT THE EDGE  40.10-40.40 s  scene 3: "a coat!" is 432 points too near the edge or outside
+SMALL WORDS  43.23-44.77 s  scene 3: "spring" is 2 high; at least 44
+WORDS AT THE EDGE  44.07-44.50 s  scene 3: "R.I.P." is 8334 points too near the edge or outside
+JUMP  44.57-44.63 s  scene 3: "pine" is moved 655 points from one picture to the next
+JUMP  44.57-44.63 s  scene 3: "bud" is moved 414 points from one picture to the next

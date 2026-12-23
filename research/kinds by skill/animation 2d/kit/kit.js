@@ -3,7 +3,7 @@
 // everything is worked out from t. The same t always gives the same picture.   x to the right, y DOWN, in points of the picture.
 "use strict";
 const W = 1080, H = 1920, SUB_Y = 1450, SUB_TOP = 1385, SUB_BOTTOM = 1515;      // the band of the subtitles
-const LOOK = { ink: "#22304a", line: 7, font: "Segoe UI", hand: "Segoe Print", grain: .05, sub: "#ffffff", subLit: "#ffd84d", subInk: "#1b2438", subSize: 74 };
+const LOOK = { ink: "#22304a", line: 7, font: "Segoe UI", hand: "Segoe Print", grain: .05, sub: "#ffffff", subLit: "#ffd84d", subInk: "#1b2438", subSize: 92 };
 let TIMES = { words: [], lines: [], length: 10, fps: 30 };
 const SCENES = [];
 function scene(from, to, draw) { SCENES.push({ from, to, draw, n: SCENES.length + 1 }); }
@@ -11,11 +11,13 @@ function scene(from, to, draw) { SCENES.push({ from, to, draw, n: SCENES.length 
 // ---------- the clock: when a word is said ----------
 const bare = w => String(w).toLowerCase().replace(/[^a-z0-9']/g, "");
 /** the second a word begins. at("frost") the first one of the video; at("frost", 2) the second one; at("3:frost") the first one in line 3 */
-function at(word, nth = 1) {
+const TWICE = new Set();
+function at(word, nth) {
+  const asked = nth !== undefined; nth = nth ?? 1;
   let line = 0, m = /^(\d+):(.+)$/.exec(word); if (m) { line = +m[1]; word = m[2]; }
   const hit = TIMES.words.filter(w => (!line || w.line === line) && bare(w.w) === bare(word));
   if (hit.length < nth) throw Error(`at("${m ? m[0] : word}"${nth > 1 ? ", " + nth : ""}): that word is not said${line ? " in line " + line : ""}`);
-  return hit[nth - 1].s;
+  if (!asked && !line && hit.length > 1) TWICE.add(`${word}|${hit.map(h => h.line).join(", ")}`); return hit[nth - 1].s;
 }
 function till(word, nth = 1) { const s = at(word, nth); return TIMES.words.find(w => w.s === s).e; }
 /** the first and last second of a line of the script (from 1) */
@@ -46,6 +48,11 @@ const rgb = c => { if (c.startsWith("rgb")) return c.match(/[\d.]+/g).slice(0, 3
 const tint = (a, b, k) => { const u = rgb(a), v = rgb(b); return `rgb(${u.map((x, i) => Math.round(x + (v[i] - x) * clamp(k))).join(",")})`; };
 const dark = (c, k = .22) => tint(c, "#1d2550", k), light = (c, k = .25) => tint(c, "#ffffff", k);
 
+/** from a cold colour to a warm one through cream (tint would pass through grey-green) */
+const warm = (a, b, k) => k < .5 ? tint(a, "#fff3d2", k * 2) : tint("#fff3d2", b, k * 2 - 1);
+/** a cold, dull light over a place that is drawn already: outdoors in winter at noon is a bright blue day */
+function gloom(g, k = 1) { g.rect(540, 960, 2400, 3000, { fill: [`rgba(96,110,168,${.5 * k})`, `rgba(150,165,210,${.3 * k})`, `rgba(120,130,185,${.16 * k})`], line: 0 }); }
+
 // ---------- the pen ----------
 class Pen {
   constructor(c) { this.c = c; this.report = null; this.t = 0; this.subs = true; }
@@ -64,19 +71,19 @@ class Pen {
   inside(shape, draw) { const c = this.c; c.save(); c.beginPath(); shape(c); c.clip(); try { draw(this); } finally { c.restore(); } }
   _paint(p, o, box) {
     const c = this.c, fill = o.fill === undefined ? "#888888" : o.fill;
-    if (fill) { if (Array.isArray(fill)) { const g = c.createLinearGradient(0, box[1], 0, box[3]); fill.forEach((f, i) => g.addColorStop(i / (fill.length - 1), f)); c.fillStyle = g; } else c.fillStyle = fill; c.fill(p); }
+    if (fill) { if (Array.isArray(fill)) { const g = c.createLinearGradient(0, box[1], 0, box[3]); fill.forEach((f, i) => g.addColorStop(i / Math.max(1, fill.length - 1), f)); c.fillStyle = g; } else c.fillStyle = fill; c.fill(p); }
     if (fill && o.shade) { c.save(); c.clip(p); c.fillStyle = typeof o.shade === "string" ? o.shade : dark(Array.isArray(fill) ? fill[fill.length - 1] : fill, .2); const w = box[2] - box[0]; c.beginPath(); c.ellipse(box[0] + w * .28, (box[1] + box[3]) / 2 - (box[3] - box[1]) * .12, w * .62, (box[3] - box[1]) * .72, 0, 0, 7); c.rect(box[2] + 99, box[1] - 99, -(w + 198), box[3] - box[1] + 198); c.fill("evenodd"); c.restore(); }
     const lw = o.line === undefined ? LOOK.line : o.line; if (lw) { c.lineWidth = lw; c.strokeStyle = o.ink || LOOK.ink; c.lineJoin = c.lineCap = "round"; c.stroke(p); }
   }
   // Shapes. x, y is always the MIDDLE. {fill: colour, or [top, bottom], or null; line: width of the outline, 0 = none; ink: its colour; shade: true = darker on the right}
-  rect(x, y, w, h, o = {}) { const p = new Path2D(); p.roundRect(x - w / 2, y - h / 2, w, h, Math.max(0, Math.min(o.round ?? 0, Math.abs(w) / 2, Math.abs(h) / 2))); this._paint(p, o, [x - w / 2, y - h / 2, x + w / 2, y + h / 2]); }
+  rect(x, y, w, h, o = {}) { if (![x, y, w, h].every(Number.isFinite)) throw Error(`a rect got a number that is none: ${[x, y, w, h]}`); const p = new Path2D(); p.roundRect(x - w / 2, y - h / 2, w, h, Math.max(0, Math.min(o.round ?? 0, Math.abs(w) / 2, Math.abs(h) / 2))); this._paint(p, o, [x - w / 2, y - h / 2, x + w / 2, y + h / 2]); }
   circle(x, y, r, o = {}) { this.oval(x, y, r * 2, r * 2, o); }
-  oval(x, y, w, h, o = {}) { const p = new Path2D(); p.ellipse(x, y, Math.abs(w / 2), Math.abs(h / 2), 0, 0, Math.PI * 2); this._paint(p, o, [x - w / 2, y - h / 2, x + w / 2, y + h / 2]); }
+  oval(x, y, w, h, o = {}) { if (![x, y, w, h].every(Number.isFinite)) throw Error(`a round thing got a number that is none: ${[x, y, w, h]}`); const p = new Path2D(); p.ellipse(x, y, Math.abs(w / 2), Math.abs(h / 2), 0, 0, Math.PI * 2); this._paint(p, o, [x - w / 2, y - h / 2, x + w / 2, y + h / 2]); }
   /** any shape from points [[x, y], ...]; soft: true rounds it through the points */
   shape(p, o = {}) { const q = new Path2D(), X = p.map(v => v[0]), Y = p.map(v => v[1]); trace(q, p, o.soft, o.open !== true); this._paint(q, o, [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)]); }
   /** a line through points. draw: 0..1 = how much of it is drawn already; soft: a curve; dash: [on, off] */
   line(p, o = {}) {
-    const c = this.c, k = o.draw ?? 1; if (k <= 0) return; let q = o.soft ? curve(p) : p; if (k < 1) q = part(q, k);
+    const c = this.c, k = o.draw ?? 1; if (k <= 0) return; sound(p, "line"); if (Number.isNaN(k)) throw Error("a line got a draw that is not a number"); let q = o.soft ? curve(p) : p; if (k < 1) q = part(q, k);
     c.save(); c.beginPath(); q.forEach((v, i) => i ? c.lineTo(...v) : c.moveTo(...v)); c.lineWidth = o.w ?? LOOK.line; c.strokeStyle = o.color || LOOK.ink; c.lineJoin = "round"; c.lineCap = o.cap || "round"; if (o.dash) { c.setLineDash(o.dash); c.lineDashOffset = -(o.move || 0); } c.stroke(); c.restore(); return q;
   }
   /** an arrow that draws itself. bend: how far it bows to its left side */
@@ -100,21 +107,22 @@ class Pen {
     this.report.texts.push({ txt: String(txt), box: box.map(Math.round), size: size * Math.hypot(m.a, m.b), contrast: R[Math.floor(R.length * .25)] ?? 9, a: c.globalAlpha, over: !!o.over });
   }
   // ---------- grounds and light ----------
-  fill(colors) { this.rect(W / 2, H / 2, W * 3, H, { fill: colors, line: 0 }); }
+  /** the ground: the colours run from the top to the bottom of the picture, and go on above and below it (for a camera that moves) */
+  fill(colors) { const p = new Path2D(); p.rect(-2 * W, -2 * H, 5 * W, 5 * H); this._paint(p, { fill: colors, line: 0 }, [0, 0, W, H]); }
   /** land from y down, with a soft edge. hill: how high its waves are */
   ground(y, color, o = {}) { const p = [], n = o.hill ?? 0, q = o.seed ?? 1; for (let x = -W; x <= 2 * W; x += 60) p.push([x, y - n * (.5 + .5 * Math.sin(x / 230 + q * 2.1)) - n * .4 * Math.sin(x / 97 + q)]); p.push([2 * W, H * 2], [-W, H * 2]); this.shape(p, { fill: color, line: o.line ?? 0, ink: o.ink }); }
   /** the soft dark oval under a thing that stands */
   shadow(x, y, w, o = {}) { this.oval(x, y, w, w * (o.flat ?? .16), { fill: o.color || "rgba(24,30,70,.20)", line: 0 }); }
   glow(x, y, r, color = "#fff3b0", a = .7) { const c = this.c, g = c.createRadialGradient(x, y, 0, x, y, r), q = rgb(color).join(","); g.addColorStop(0, `rgba(${q},${a})`); g.addColorStop(1, `rgba(${q},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
   /** everything goes darker except a round window: "look here" */
-  spot(x, y, r, a = .5) { const c = this.c; c.save(); c.beginPath(); c.rect(-W, -H, 3 * W, 3 * H); c.arc(x, y, r, 0, 7, true); c.fillStyle = `rgba(16,22,48,${a})`; c.fill(); c.restore(); }
+  spot(x, y, r, a = .5) { const c = this.c; c.save(); c.beginPath(); c.rect(-W, -H, 3 * W, 3 * H); c.moveTo(x + r, y); c.arc(x, y, r, 0, Math.PI * 2, true); c.fillStyle = `rgba(16,22,48,${a})`; c.fill(); c.restore(); }
   /** a round window into something small: draw(g) draws round 0,0 in it. to: [x, y] of the spot it enlarges */
   lens(x, y, r, draw, o = {}) { if (o.to) { const [a, b] = o.to, d = Math.hypot(a - x, b - y) || 1, u = [(b - y) / d, -(a - x) / d], w = o.at ?? 22; this.shape([[a + u[0] * w, b + u[1] * w], [x + u[0] * r, y + u[1] * r], [x - u[0] * r, y - u[1] * r], [a - u[0] * w, b - u[1] * w]], { fill: "rgba(255,255,255,.45)", line: 0 }); this.circle(a, b, w, { fill: null, line: 8, ink: o.ink || "#ffffff" }); }
     this.inside(c => c.arc(x, y, r, 0, 7), () => this.at({ x, y }, draw)); this.circle(x, y, r, { fill: null, line: o.w ?? 16, ink: o.ink || "#ffffff" }); }
   // ---------- faces and figures ----------
   /** a face round x, y; size = about its width. mood: "happy" or ["happy", "scared", 0..1]; look: [-1..1, -1..1]; talk: 0..1 mouth open */
   face(x, y, size, o = {}) {
-    let m = o.mood || "calm", A = Array.isArray(m) ? mix(mood(m[0]), mood(m[1]), clamp(m[2])) : mood(m); const [curveM, open, wide, browA, browY, lid, eye] = A, u = size / 100, ink = o.ink || LOOK.ink, [lx, ly] = o.look || [0, 0];
+    let m = o.mood || "calm", M = !Array.isArray(m) ? [m, m, 0] : typeof m[1] === "number" ? ["calm", m[0], m[1]] : m, A = mix(mood(M[0]), mood(M[1] ?? M[0]), clamp(M[2] ?? 1)); const [curveM, open, wide, browA, browY, lid, eye] = A, u = size / 100, ink = o.ink || LOOK.ink, [lx, ly] = o.look || [0, 0];
     const bl = o.blink === false ? 0 : blink(this.t + (o.seed || 0) * 1.7), hgt = 24 * eye * (1 - lid) * (1 - bl); this.at({ x, y, s: u }, () => { for (const d of [-1, 1]) {
       if (hgt > 3) { this.oval(d * 21, -8, 21 * eye, hgt, { fill: "#ffffff", line: 3, ink }); this.inside(c => c.ellipse(d * 21, -8, 10.5 * eye, hgt / 2, 0, 0, 7), () => { this.circle(d * 21 + lx * 5, -8 + ly * 6, 6.4 * Math.min(1, eye), { fill: ink, line: 0 }); this.circle(d * 21 + lx * 5 + 2, -10.5 + ly * 6, 1.9, { fill: "#fff", line: 0 }); }); }
       else this.line([[d * 21 - 10, -8], [d * 21, -5], [d * 21 + 10, -8]], { w: 4, color: ink, soft: true });
@@ -128,7 +136,7 @@ class Pen {
   person(o) {
     const { x, y, h = 500, skin = "#f2c39b", shirt = "#e8604c", pants = "#33466e", hair = "#5a3524", turn = 0, lean = 0, walk = null, sit = 0, id } = o, ln = o.line ?? LOOK.line, u = h, ph = walk === null ? 0 : walk * Math.PI * 2, d = turn < 0 ? -1 : 1;
     this.at({ x, y, id, r: 0, s: o.s ?? 1, sx: o.sx ?? 1, sy: o.sy ?? 1, a: o.a ?? 1 }, () => {
-      const bob = walk === null ? wave(this.t + (o.seed || 0), 3.1, .004) : Math.abs(Math.cos(ph)) * .02 - .01, hip = [0, -(.36 - .2 * sit - bob) * u], limb = (a, b, w, col, bend) => { const q = bone(a, b, w[1] * u, bend); if (ln) this.line(q, { w: w[0] * u + ln * 2, color: LOOK.ink, soft: true }); this.line(q, { w: w[0] * u, color: col, soft: true }); return q[q.length - 1]; };
+      const bob = walk === null ? wave(this.t + (o.seed || 0), 3.1, .004) : Math.abs(Math.cos(ph)) * .02 - .01, hip = [0, -(.385 - .2 * sit - bob) * u], limb = (a, b, w, col, bend) => { const q = bone(a, b, w[1] * u, bend); if (ln) this.line(q, { w: w[0] * u + ln * 2, color: LOOK.ink, soft: true }); this.line(q, { w: w[0] * u, color: col, soft: true }); return q[q.length - 1]; };
       const foot = i => { if (walk === null) return [(i ? .085 : -.085) * u + (sit ? d * sit * .2 * u : 0), -.03 * u]; const p = (ph / (2 * Math.PI) + i * .5) % 1; return p < .5 ? [d * mix(.17, -.17, p * 2) * u, -.03 * u] : [d * mix(-.17, .17, ease(p, .5, 1)) * u, -(.03 + .09 * Math.sin((p - .5) * 2 * Math.PI)) * u]; };
       const top = [lean / 60 * .4 * u, hip[1] - .27 * u], sh = [top[0], top[1] + .055 * u], arm = (i, v) => { const q = v || [(i ? .19 : -.19) + (walk === null ? 0 : d * .11 * Math.sin(ph + (i ? Math.PI : 0) + Math.PI / 2)), .33 + (walk === null ? 0 : .03)]; return limb([sh[0] + (i ? .085 : -.085) * u, sh[1]], [q[0] * u, -q[1] * u], [.062, .36], tint(shirt, "#1d2550", i ? .12 : 0), walk !== null && !v ? d : i ? -1 : 1); };
       const shoe = p => { this.oval(p[0] + d * .025 * u * (turn || walk !== null ? 1 : 0), p[1] + .005 * u, .12 * u, .06 * u, { fill: o.shoes || "#2b2f45", line: ln }); };
@@ -148,7 +156,7 @@ class Pen {
   drop(x, y, r, o = {}) { const p = []; for (let i = 0; i <= 24; i++) { const a = i / 24 * Math.PI * 2; p.push([x + Math.sin(a) * r * Math.sin(a / 2) ** 1.4, y - Math.cos(a) * r * 1.25 + r * .1]); } this.shape(p, { fill: "#4aa8ea", line: LOOK.line, shade: true, ...o }); this.oval(x - r * .28, y + r * .35, r * .22, r * .42, { fill: "rgba(255,255,255,.75)", line: 0 }); }
   flake(x, y, r, o = {}) { this.at({ x, y, r: o.turn || 0, a: o.a ?? 1 }, () => { for (let i = 0; i < 6; i++) this.at({ r: i * 60 }, () => { this.line([[0, 0], [0, -r]], { w: o.w ?? r * .14, color: o.color || "#ffffff" }); for (const d of [-1, 1]) this.line([[0, -r * .6], [d * r * .26, -r * .84]], { w: o.w ?? r * .12, color: o.color || "#ffffff" }); }); }); }
   /** falling snow, rain or dust over the whole picture */
-  falling(kind = "snow", n = 60, o = {}) { const t = this.t, v = o.speed ?? (kind === "rain" ? 1500 : 170), top = o.top ?? 0, bot = o.bottom ?? H; for (let i = 0; i < n; i++) { const sp = v * (.6 + .8 * rnd(i + 5)), y = top + ((rnd(i) * (bot - top) + t * sp) % (bot - top)), x = rnd(i + 99) * W + (kind === "rain" ? 0 : wave(t, 3 + rnd(i + 7) * 3, 26, rnd(i + 3))), z = 4 + rnd(i + 31) * 8; if (kind === "rain") this.line([[x, y], [x - 6, y + 46]], { w: 4, color: o.color || "rgba(120,180,240,.75)" }); else this.circle(x, y, z, { fill: o.color || "rgba(255,255,255,.92)", line: 0 }); } }
+  falling(kind = "snow", n = 60, o = {}) { const t = this.t, v = o.speed ?? (kind === "rain" ? 1500 : 170), top = o.top ?? 0, bot = o.bottom ?? H; for (let i = 0; i < n; i++) { const sp = v * (.6 + .8 * rnd(i + 5)), y = top + ((rnd(i) * (bot - top) + t * sp) % (bot - top) + (bot - top)) % (bot - top), x = rnd(i + 99) * W + (kind === "rain" ? 0 : wave(t, 3 + rnd(i + 7) * 3, 26, rnd(i + 3))), z = 4 + rnd(i + 31) * 8; if (kind === "rain") this.line([[x, y], [x - 6, y + 46]], { w: 4, color: o.color || "rgba(120,180,240,.75)" }); else this.circle(x, y, z, { fill: o.color || "rgba(255,255,255,.92)", line: 0 }); } }
   tree(x, y, h, o = {}) {
     const leaf = o.leaf || "#3e9b57", bark = o.bark || "#7a5238", k = o.full ?? 1, sway = o.sway ?? wave(this.t + (o.seed || 0), 4, .8), ln = o.line ?? LOOK.line; this.at({ x, y, id: o.id, a: o.a ?? 1, s: o.s ?? 1, sx: o.sx ?? 1, sy: o.sy ?? 1 }, () => { if (o.shadow !== false) this.shadow(0, 0, h * .62);
       if (o.kind === "pine") { this.rect(0, -h * .1, h * .1, h * .22, { fill: bark, line: ln }); this.at({ y: -h * .16, r: sway }, () => { for (const [b, w, z] of [[0, .3, .34], [-.2, .25, .32], [-.4, .19, .32]]) { const Y = b * h; this.shape([[0, Y - z * h], [w * h, Y], [w * .45 * h, Y - .025 * h], [0, Y + .012 * h], [-w * .45 * h, Y - .025 * h], [-w * h, Y]], { fill: leaf, line: ln, shade: true }); if (o.snow) this.shape([[0, Y - z * h], [w * .55 * h, Y - z * .42 * h], [w * .25 * h, Y - z * .5 * h], [0, Y - z * .36 * h], [-w * .28 * h, Y - z * .5 * h], [-w * .55 * h, Y - z * .42 * h]], { fill: `rgba(255,255,255,${o.snow})`, line: 0 }); } }); }
@@ -164,16 +172,23 @@ function mood(m) { if (!MOODS[m]) throw Error(`there is no mood "${m}": ${Object
 function blink(t) { const n = Math.floor(t / 3.3), a = n * 3.3 + .4 + rnd(n + 50) * 2.4, d = t - a; return d < 0 || d > .24 ? 0 : d < .08 ? d / .08 : d < .12 ? 1 : 1 - (d - .12) / .12; }
 function bone(a, b, L, bend) { let dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || .01; if (d > L) { b = [a[0] + dx / d * L, a[1] + dy / d * L]; dx = b[0] - a[0]; dy = b[1] - a[1]; d = L; } const k = Math.sqrt(Math.max(0, L * L - d * d)) / 2; return [a, [(a[0] + b[0]) / 2 - dy / d * k * bend, (a[1] + b[1]) / 2 + dx / d * k * bend], b]; }
 function curve(p, n = 14, closed = false) { if (p.length < 3) return p.slice(); const q = [], N = p.length, g = i => closed ? p[(i + N) % N] : p[clamp(i, 0, N - 1)]; for (let i = 0; i < (closed ? N : N - 1); i++) { const [a, b, c, d] = [g(i - 1), g(i), g(i + 1), g(i + 2)]; for (let j = 0; j < n; j++) { const u = j / n; q.push([0, 1].map(k => .5 * (2 * b[k] + (c[k] - a[k]) * u + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * u * u + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * u ** 3))); } } if (!closed) q.push(p[N - 1]); return q; }
-function trace(c, p, soft, close = true) { (soft ? curve(p, 12, close) : p).forEach((v, i) => i ? c.lineTo(...v) : c.moveTo(...v)); if (close) c.closePath(); }
+const sound = (p, what) => { for (const v of p) if (!Array.isArray(v) || !Number.isFinite(v[0]) || !Number.isFinite(v[1])) throw Error(`a ${what} got a point that is not two numbers: ${JSON.stringify(v)}`); };
+function trace(c, p, soft, close = true) { sound(p, "shape"); (soft ? curve(p, 12, close) : p).forEach((v, i) => i ? c.lineTo(...v) : c.moveTo(...v)); if (close) c.closePath(); }
 function part(p, k) { const L = [0]; for (let i = 1; i < p.length; i++) L.push(L[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); const z = L[L.length - 1] * k, q = [p[0]]; for (let i = 1; i < p.length; i++) { if (L[i] <= z) q.push(p[i]); else { q.push(mix(p[i - 1], p[i], (z - L[i - 1]) / (L[i] - L[i - 1] || 1))); break; } } return q; }
 /** a point on a line of points, k = 0..1 of the way: for things that travel along a path */
 function along(p, k, soft = true) { const q = part(soft ? curve(p) : p, clamp(k)); return q[q.length - 1]; }
 
 // ---------- the subtitles: two to four words at a time, the word being said is lit ----------
-function chunks() { if (chunks.is === TIMES) return chunks.was; const out = []; let cur = []; const put = () => { if (cur.length) out.push(cur); cur = []; };
-  for (const w of TIMES.words) { const chars = cur.reduce((n, x) => n + x.w.length + 1, 0); if (cur.length && (cur[0].line !== w.line || cur.length >= 4 || chars + w.w.length > 19 || /[.,?!:;]$/.test(cur[cur.length - 1].w))) put(); cur.push(w); } put(); chunks.is = TIMES; return chunks.was = out; }
-function subtitles(g, t) { const C = chunks(), i = C.findIndex((c, i) => t >= c[0].s - .04 && t < Math.min(C[i + 1] ? C[i + 1][0].s - .04 : 1e9, c[c.length - 1].e + .6)); if (i < 0) return; const c = g.c, L = LOOK; let size = L.subSize; c.save(); c.font = `800 ${size}px "${L.font}"`; const text = C[i].map(w => w.w), full = c.measureText(text.join(" ")).width; if (full > 960) { size *= 960 / full; c.font = `800 ${size}px "${L.font}"`; }
-  let x = (W - c.measureText(text.join(" ")).width) / 2; c.textBaseline = "middle"; c.textAlign = "left"; c.lineJoin = "round"; C[i].forEach((w, n) => { c.lineWidth = size * .24; c.strokeStyle = L.subInk; c.strokeText(w.w, x, SUB_Y); x += c.measureText(w.w + " ").width; }); x = (W - c.measureText(text.join(" ")).width) / 2; C[i].forEach((w, n) => { const lit = t >= w.s - .04 && (n === C[i].length - 1 || t < C[i][n + 1].s - .04); c.fillStyle = lit ? L.subLit : L.sub; c.fillText(w.w, x, SUB_Y); x += c.measureText(w.w + " ").width; }); c.restore(); }
+// ---------- the subtitles, better cut (these two take the place of the kit's) ----------
+const WEAK = new Set("a an the of to in on at for by with from as and but or so if is are was were be your my our his her its their this that these those it would will can could not no about because when than into every one two three four five six".split(" "));
+function chunks() { if (chunks.is === TIMES) return chunks.was; const out = [], Wd = TIMES.words; let i = 0; while (i < Wd.length) { let j = i; while (j + 1 < Wd.length && Wd[j + 1].line === Wd[i].line && !/[.?!:;]["')]*$/.test(Wd[j].w)) j++;
+    const S = Wd.slice(i, j + 1), n = S.length, best = [0], cut = [0]; for (let b = 1; b <= n; b++) { best[b] = 1e9; for (let a = Math.max(0, b - 4); a < b; a++) { const c = S.slice(a, b), len = c.map(w => w.w).join(" ").length, last = c[c.length - 1], end = b === n || /,$/.test(last.w); if (len > 20 && c.length > 1) continue;
+        let q = 1 + .012 * (18 - Math.min(18, len)) ** 2; if (c.length === 1 && n > 1 && len < 9) q += 4; if (!end && WEAK.has(bare(last.w))) q += /^(a|an|the|my|your|our|his|her|its|their)$/.test(bare(last.w)) ? 8 : 4; if (last.e - c[0].s < .55) q += 3; for (const w of c.slice(0, -1)) if (/,$/.test(w.w)) q += 4; if (best[a] + q < best[b]) { best[b] = best[a] + q; cut[b] = a; } } }
+    const mine = []; for (let b = n; b > 0; b = cut[b]) mine.unshift(S.slice(cut[b], b)); out.push(...mine); i = j + 1; } chunks.is = TIMES; return chunks.was = out; }
+/** which piece stands at second t; the first piece of a line comes with its picture, not yet lit */
+function chunkAt(t) { const C = chunks(), start = i => { const w = C[i][0], first = !i || C[i - 1][0].line !== w.line; return first && w.line > 1 ? Math.max(from(w.line), w.s - .3) : w.s - .04; }, i = C.findIndex((c, i) => t >= start(i) && t < Math.min(C[i + 1] ? start(i + 1) : 1e9, c[c.length - 1].e + .6)); return i < 0 ? null : C[i]; }
+function subtitles(g, t) { const C = chunkAt(t); if (!C) return; const c = g.c, L = LOOK; let size = L.subSize; c.save(); const set = () => { c.font = `800 ${size}px "${L.font}"`; return c.measureText(C.map(w => w.w).join(" ")).width; }; let full = set(); if (full > 960) { size *= 960 / full; full = set(); }
+  c.textBaseline = "middle"; c.textAlign = "left"; c.lineJoin = "round"; const X = []; let x = (W - full) / 2; for (const w of C) { X.push(x); x += c.measureText(w.w + " ").width; } c.lineWidth = size * .24; c.strokeStyle = L.subInk; C.forEach((w, n) => c.strokeText(w.w, X[n], SUB_Y)); C.forEach((w, n) => { const lit = t >= w.s - .04 && (n === C.length - 1 || t < C[n + 1].s - .04); c.fillStyle = lit ? L.subLit : L.sub; c.fillText(w.w, X[n], SUB_Y); }); c.restore(); }
 
 // ---------- one picture ----------
 let GRAIN = null;
@@ -182,5 +197,5 @@ function grain(c) { if (!LOOK.grain) return; if (!GRAIN) { GRAIN = new Offscreen
 function picture(ctx, t, { subs = true, report = null } = {}) {
   const S = SCENES.filter(s => t >= s.from - 1e-6 && t < s.to - 1e-6), g = new Pen(ctx); g.t = t; g.report = report; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = "#ff00ff"; ctx.fillRect(0, 0, W, H);
   if (!S.length && SCENES.length && t >= SCENES[SCENES.length - 1].to - 1e-6) S.push(SCENES[SCENES.length - 1]); if (!S.length) throw Error(`no scene at second ${t.toFixed(2)}`);
-  for (const s of S) { ctx.save(); try { s.draw(g, t, t - s.from); } catch (e) { e.message = `scene ${s.n} at second ${t.toFixed(2)}: ${e.message}`; throw e; } finally { ctx.restore(); } if (report) report.scene = s.n; } grain(ctx); if (subs) subtitles(g, t);
+  for (const s of S) { ctx.save(); try { s.draw(g, t, t - s.from); } catch (e) { e.message = `scene ${s.n} at second ${t.toFixed(2)}: ${e.message}`; throw e; } finally { ctx.restore(); } if (report) report.scene = s.n; } if (report) { const c = chunkAt(t); report.sub = c ? c.map(w => w.w).join(" ") : ""; } grain(ctx); if (subs) subtitles(g, t);
 }

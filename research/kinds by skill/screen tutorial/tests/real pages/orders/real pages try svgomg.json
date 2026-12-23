@@ -1,0 +1,20 @@
+{
+ "title": "svgomg",
+ "start": "https://jakearchibald.github.io/svgomg/",
+ "stage": [
+  700,
+  770
+ ],
+ "ready": "text=Demo",
+ "steps": [
+  {
+   "say": "Click *Demo* to load an example.",
+   "do": "click",
+   "at": "text=Demo",
+   "see": {
+    "gone": "text=Paste markup"
+   },
+   "look": "all"
+  }
+ ]
+}

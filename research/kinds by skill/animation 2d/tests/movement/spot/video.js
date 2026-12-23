@@ -1,0 +1,1 @@
+scene(0, 99, (g, t) => { g.fill(["#8cc6ea", "#dff0f7"]); g.ground(1250, "#7cc36a"); if (t < 1) g.spot(540, 700, 220); else { const c = g.c; c.save(); c.beginPath(); c.rect(-W, -H, 3 * W, 3 * H); c.moveTo(760, 700); c.arc(540, 700, 220, 0, Math.PI * 2, true); c.fillStyle = "rgba(16,22,48,.5)"; c.fill(); c.restore(); } });

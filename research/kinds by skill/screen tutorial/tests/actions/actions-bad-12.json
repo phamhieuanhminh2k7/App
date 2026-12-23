@@ -1,0 +1,1 @@
+{"title": "Actions test", "start": "research/kinds by skill/screen tutorial/tests/actions/board.html", "stage": [660, 730], "steps": [{"say": "Do ^it now.", "do": "click", "at": "#new", "see": "#dlg"}, {"say": "Do ^it now.", "do": "choose", "at": "#col", "value": "Later", "see": {"js": "false"}}]}

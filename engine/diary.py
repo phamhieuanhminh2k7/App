@@ -1,6 +1,6 @@
 # The diary: everything that happens in the app, one line of JSON each, in logs/<day>.jsonl. So it can be seen later what was
 # said, what Claude did, what it cost and what went wrong. Stays on this PC (git leaves it out). To read it: tools/what_happened.py
-import os, re, json, time, threading, places
+import os, re, json, time, threading, places, credits as C
 HERE = os.path.dirname(os.path.abspath(__file__)); LOGS = places.LOGS; guard = threading.Lock()
 
 def tidy(x, most=20000):
@@ -48,7 +48,7 @@ def told(day, in_words, titles=None):
             v = os.path.basename(str(o.get("video") or "")); e = now.get(v)
             if w == "owner": notes = [f"{m['note']}" for m in o.get("marks") or [] if isinstance(m, dict) and m.get("note")]; now[v] = entry(o, "ask", "\n".join([x for x in [o.get("text")] if x] + notes) or "(a file or a mark)"); continue
             if w == "crew": e = entry(o, "crew", "The crew: " + (str(o.get("task"))[:200] if o.get("task") else str(o.get("flow")).replace("_", " "))); now["crew " + str(o.get("run"))] = e; continue
-            if w == "crew job" and now.get("crew " + str(o.get("run"))): now["crew " + str(o.get("run"))]["steps"].append(f"{o.get('job')} ({o.get('model')}): ${o.get('worth', 0):.2f} of tokens"); continue
+            if w == "crew job" and now.get("crew " + str(o.get("run"))): now["crew " + str(o.get("run"))]["steps"].append(f"{o.get('job')} ({o.get('model')}): {C.show(C.credits(o.get('worth')))}"); continue
             if w == "crew done" and now.get("crew " + str(o.get("run"))): now["crew " + str(o.get("run"))].update(worth=o.get("worth") or 0, seconds=o.get("seconds") or 0, answer=str(o.get("report") or ""), problems=[] if o.get("state") == "done" else [f"It {'was stopped' if o.get('state') == 'stopped' else 'did not get through'}"]); continue
             if w == "skill": e = entry(o, "format", skill_words(o)); e.update(worth=o.get("worth") or 0, answer=str(o.get("did") or "")[:2000]); e["video"] = o.get("skill") or e["video"]; continue
             if w == "format": e = entry(o, "format", format_words(o)); e.update(worth=o.get("worth") or 0, seconds=o.get("seconds") or 0, answer=str(o.get("said") or o.get("did") or "")[:2000], problems=[] if o.get("state") in (None, "done") else [f"It {'was stopped' if o.get('state') == 'stopped' else 'did not get through'}"]); e["video"] = o.get("format") or e["video"]; continue

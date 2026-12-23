@@ -12,7 +12,7 @@
  },
  "steps": [
   {
-   "say": "Open *Settings* in the top corner.",
+   "say": "To change that, open *Settings*, up here in the top right corner of the page.",
    "do": "click",
    "at": "text=Settings",
    "see": {
@@ -20,13 +20,13 @@
    }
   },
   {
-   "say": "On the left, choose *Sending*.",
+   "say": "Now look at the list on the left, and choose *Sending*, the second line.",
    "do": "click",
    "at": "text=Sending",
    "see": "text=Undo send"
   },
   {
-   "say": "Five seconds is very short. Pick *30 seconds* instead.",
+   "say": "Five seconds is very short. Pick *30 seconds* instead, the last of the four.",
    "do": "click",
    "at": "text=30 seconds",
    "see": {
@@ -36,7 +36,7 @@
    "label": "more time"
   },
   {
-   "say": "Then press *Save changes*, down in the corner.",
+   "say": "Then press *Save changes*, down in the corner, or nothing at all is kept.",
    "do": "click",
    "at": "text=Save changes",
    "see": "text=Your changes are saved",
@@ -44,6 +44,6 @@
   }
  ],
  "end": {
-  "say": "Now every message waits half a minute."
+  "say": "Now every message waits half a minute before it leaves."
  }
 }

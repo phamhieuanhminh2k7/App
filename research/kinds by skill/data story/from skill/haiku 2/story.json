@@ -1,0 +1,192 @@
+{
+ "source": "Our World in Data, from IEA",
+ "foot": {
+  "strip": "nor"
+ },
+ "allow": [
+  "6 years",
+  "5 years"
+ ],
+ "beats": [
+  {
+   "line": 1,
+   "paper": "night",
+   "title": "New cars in *Norway*",
+   "picture": {
+    "kind": "number",
+    "value": "nor.2025",
+    "unit": "%",
+    "note": "of new cars have a plug",
+    "say": "ninety-seven"
+   }
+  },
+  {
+   "line": 2,
+   "paper": "night",
+   "title": "Fourteen years *earlier*",
+   "picture": {
+    "kind": "number",
+    "value": "nor.2011",
+    "unit": "%",
+    "note": "of new cars had a plug",
+    "on": "it was one"
+   }
+  },
+  {
+   "line": 3,
+   "paper": "night",
+   "title": "How does a\n*country* change?",
+   "picture": {
+    "kind": "words",
+    "text": "?",
+    "hero": true,
+    "note": "a whole country"
+   }
+  },
+  {
+   "line": 4,
+   "paper": "cream",
+   "title": "Slowly, *at first*",
+   "picture": {
+    "kind": "line",
+    "hero": "nor",
+    "others": [],
+    "unit": "%",
+    "top": 100,
+    "ticks": [
+     50,
+     100
+    ],
+    "stops": [
+     {
+      "year": 2011
+     },
+     {
+      "year": 2015,
+      "on": "twenty-two",
+      "keep": true
+     },
+     {
+      "year": 2019,
+      "on": "Fifty-six",
+      "keep": true
+     },
+     {
+      "year": 2020,
+      "on": "seventy-five",
+      "keep": true
+     }
+    ]
+   }
+  },
+  {
+   "line": 6,
+   "paper": "cream",
+   "title": "The *whole* world",
+   "picture": {
+    "kind": "columns",
+    "bars": [
+     {
+      "name": "Norway 2020",
+      "value": "nor.2020",
+      "hero": true,
+      "on": "In the year"
+     },
+     {
+      "name": "world 2020",
+      "value": "wrl.2020",
+      "on": "four"
+     }
+    ]
+   }
+  },
+  {
+   "line": 7,
+   "paper": "black",
+   "title": "And *China*?",
+   "picture": {
+    "kind": "words",
+    "text": "?",
+    "hero": true,
+    "note": "China, 2020: a guess"
+   }
+  },
+  {
+   "line": 8,
+   "paper": "black",
+   "title": "China: *then* and *now*",
+   "picture": {
+    "kind": "columns",
+    "bars": [
+     {
+      "name": "2020",
+      "value": "chn.2020",
+      "on": "Not even six"
+     },
+     {
+      "name": "2025",
+      "value": "chn.2025",
+      "on": "fifty-three",
+      "hero": true
+     }
+    ]
+   }
+  },
+  {
+   "line": 9,
+   "paper": "slate",
+   "title": "Two *climbs*",
+   "picture": {
+    "kind": "line",
+    "hero": "nor",
+    "others": [
+     "chn"
+    ],
+    "unit": "%",
+    "top": 100,
+    "ticks": [
+     50,
+     100
+    ],
+    "stops": [
+     {
+      "year": 2013
+     },
+     {
+      "year": 2025,
+      "on": "China needed five",
+      "keep": true
+     }
+    ],
+    "marks": [
+     {
+      "kind": "band",
+      "from": 2013,
+      "to": 2019,
+      "text": "6 years",
+      "on": "six years"
+     },
+     {
+      "kind": "band",
+      "from": 2020,
+      "to": 2025,
+      "text": "5 years",
+      "on": "China needed five"
+     }
+    ]
+   }
+  },
+  {
+   "line": 10,
+   "paper": "night",
+   "title": "New cars sold, *2025*",
+   "picture": {
+    "kind": "number",
+    "value": "nor.2025",
+    "unit": "%",
+    "note": "of new cars sold had a plug",
+    "say": "every old car"
+   }
+  }
+ ]
+}

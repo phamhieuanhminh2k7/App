@@ -1,0 +1,234 @@
+{
+ "title": "The Spotlight Effect",
+ "times": "../times.json",
+ "look": {
+  "font": "impact",
+  "case": "upper",
+  "colours": {
+   "paper": "#F6E7C8",
+   "ink": "#2B1B17",
+   "accent": "#E4572E",
+   "night": "#2B2440",
+   "hot": "#FFB400"
+  },
+  "ground": "paper",
+  "text": "ink"
+ },
+ "screens": [
+  {
+   "poster": true,
+   "lines": [
+    "You walk into",
+    "a room, and",
+    "*everybody*",
+    "looks at you."
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "That is how",
+    "it *feels.*"
+   ],
+   "acts": [
+    {
+     "do": "shake",
+     "of": "feels."
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "lines": [
+    "At Cornell",
+    "University, students",
+    "had to put on an",
+    "*embarrassing*",
+    "T-shirt."
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "lines": [
+    "A *huge* face",
+    "of Barry Manilow."
+   ],
+   "acts": [
+    {
+     "do": "punch",
+     "of": "Manilow."
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "Then, one at",
+    "a time, they",
+    "walked into a",
+    "room of other",
+    "*students.*"
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "Afterwards they",
+    "were asked: how",
+    "many *noticed?*"
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "hot",
+   "text": "ink",
+   "lines": [
+    "They guessed:",
+    {
+     "say": "*nearly* half.",
+     "colour": "ink"
+    }
+   ],
+   "camera": [
+    {
+     "do": "punch",
+     "at": "nearly"
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "The *truth?*",
+     "size": 150
+    },
+    {
+     "say": "Less than a quarter.",
+     "size": 110
+    },
+    {
+     "row": "dots",
+     "n": 24,
+     "lit": 6,
+     "cols": 6,
+     "h": 200,
+     "at": "start",
+     "until": "quarter."
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "Half as many",
+    "as they *thought.*"
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "It is called the",
+    "*spotlight* effect."
+   ]
+  },
+  {
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "You stand in the",
+     "size": 110
+    },
+    {
+     "say": "middle of your",
+     "size": 110
+    },
+    {
+     "say": "own life.",
+     "size": 110
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "So you think",
+    "you stand in",
+    "the middle",
+    "of *theirs.*"
+   ]
+  },
+  {
+   "poster": true,
+   "enter": {
+    "how": "flood",
+    "from": "theirs."
+   },
+   "ground": "paper",
+   "text": "ink",
+   "lines": [
+    "But look around.",
+    "Everyone is",
+    "holding a",
+    "*spotlight.*"
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "And *everyone*",
+    "points it at",
+    "themselves."
+   ],
+   "marks": [
+    {
+     "do": "ring",
+     "of": "themselves.",
+     "colour": "accent"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "The stain on",
+    "your *shirt.*"
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "The *wrong* word.",
+    "The bad",
+    "haircut."
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "Almost",
+    "*nobody*",
+    "saw it."
+   ]
+  },
+  {
+   "poster": true,
+   "lines": [
+    "So go on.",
+    "*Walk in.*"
+   ],
+   "acts": [
+    {
+     "do": "punch",
+     "of": "Walk"
+    }
+   ]
+  }
+ ]
+}

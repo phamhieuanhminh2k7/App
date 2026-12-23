@@ -1,0 +1,24 @@
+{
+ "title": "mdn",
+ "start": "https://developer.mozilla.org/en-US/docs/Web/CSS/border-radius",
+ "stage": [
+  700,
+  770
+ ],
+ "ready": "text=MDN",
+ "steps": [
+  {
+   "say": "Click *Try it*.",
+   "do": "click",
+   "at": "text=Try it",
+   "see": {
+    "js": "scrollY>200"
+   },
+   "look": "all"
+  },
+  {
+   "say": "And look at the example.",
+   "do": "look"
+  }
+ ]
+}

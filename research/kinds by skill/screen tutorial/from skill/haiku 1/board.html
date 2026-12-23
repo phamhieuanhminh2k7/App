@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notes board</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 520px; height: 580px; overflow: hidden; background: #f4f1ea; font-family: Arial, Helvetica, sans-serif; font-size: 15px; color: #222; }
+  .board { padding: 14px; height: 580px; position: relative; }
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  h1 { font-size: 18px; margin: 0; }
+  #count { font-size: 14px; color: #555; }
+  .bar { display: flex; gap: 8px; margin-bottom: 12px; }
+  #search { flex: 1; height: 34px; padding: 0 10px; border: 1px solid #aaa; border-radius: 6px; font-size: 15px; background: #fff; }
+  button { height: 34px; padding: 0 12px; border: 1px solid #888; border-radius: 6px; background: #fff; font-size: 14px; cursor: pointer; white-space: nowrap; }
+  #filter.on { background: #1f5fbf; color: #fff; border-color: #1f5fbf; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .card { background: #fff; border: 1px solid #d6d0c2; border-radius: 8px; height: 100px; padding: 10px 10px 8px 14px; position: relative; cursor: pointer; overflow: hidden; }
+  .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: transparent; }
+  .card[data-urgent="1"]::before { background: #d9342b; }
+  .card b { display: block; font-size: 15px; line-height: 1.25; margin-bottom: 4px; }
+  .card span { font-size: 13px; color: #666; }
+  #detail { display: none; position: absolute; left: 40px; right: 40px; top: 150px; background: #fff; border: 1px solid #555; border-radius: 10px; padding: 18px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  #detail h2 { font-size: 17px; margin: 0 0 10px; }
+  #detail p { margin: 0 0 16px; line-height: 1.4; }
+  #close { float: right; }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="top">
+    <h1>Notes board</h1>
+    <span id="count">12 cards</span>
+  </div>
+  <div class="bar">
+    <input id="search" type="text" placeholder="Search cards">
+    <button id="filter">Only urgent</button>
+    <button id="all">Show all</button>
+  </div>
+  <div class="grid" id="grid">
+    <div class="card" data-urgent="1" data-text="Call the dentist. Ask for a time after 5 pm."><b>Call the dentist</b><span>Due Friday</span></div>
+    <div class="card" data-urgent="1" data-text="Invoice 2031-07 for the March work. Paid? Not yet. Due 31 March."><b>Invoice for March</b><span>Due 31 March</span></div>
+    <div class="card" data-urgent="0" data-text="Ideas for the summer trip: the coast, the lake, the old town."><b>Ideas for the summer trip</b><span>Someday</span></div>
+    <div class="card" data-urgent="0" data-text="Invoice from the printer for the flyers. Keep for the books."><b>Invoice from the printer</b><span>Filed</span></div>
+    <div class="card" data-urgent="0" data-text="Flights to Lisbon: check the dates in May, two seats."><b>Book flights to Lisbon</b><span>Next month</span></div>
+    <div class="card" data-urgent="0" data-text="Chapter four is short. Read it before the meeting."><b>Read chapter four</b><span>This week</span></div>
+    <div class="card" data-urgent="0" data-text="The ferns need water on Sunday, the cactus does not."><b>Water the plants</b><span>Sunday</span></div>
+    <div class="card" data-urgent="0" data-text="Quote for the kitchen from the carpenter, valid until June."><b>Quote for the kitchen</b><span>Waiting</span></div>
+    <div class="card" data-urgent="0" data-text="A gift for Ana: the blue scarf or the book about bread."><b>Birthday gift for Ana</b><span>May 4</span></div>
+    <div class="card" data-urgent="1" data-text="The car insurance ends on the 12th. Compare two offers."><b>Renew car insurance</b><span>Due 12 January</span></div>
+    <div class="card" data-urgent="0" data-text="Meeting notes: the team agreed on the new date for the launch."><b>Notes from the meeting</b><span>Yesterday</span></div>
+    <div class="card" data-urgent="0" data-text="Garden tools: the rake, the spade, two pairs of gloves."><b>Garden tools list</b><span>Spring</span></div>
+  </div>
+  <div id="detail">
+    <h2 id="dtitle"></h2>
+    <p id="dtext"></p>
+    <button id="close">Close</button>
+  </div>
+</div>
+<script>
+  const search = document.getElementById('search');
+  const filter = document.getElementById('filter');
+  const all = document.getElementById('all');
+  const count = document.getElementById('count');
+  const detail = document.getElementById('detail');
+  const cards = [...document.querySelectorAll('.card')];
+  let urgentOnly = false;
+
+  function apply() {
+    const q = search.value.trim().toLowerCase();
+    let n = 0;
+    cards.forEach(c => {
+      const ok = (!q || c.textContent.toLowerCase().includes(q)) && (!urgentOnly || c.dataset.urgent === '1');
+      c.style.display = ok ? '' : 'none';
+      if (ok) n++;
+    });
+    count.textContent = n + (n === 1 ? ' card' : ' cards');
+  }
+
+  search.addEventListener('input', apply);
+
+  filter.addEventListener('click', () => {
+    urgentOnly = !urgentOnly;
+    filter.classList.toggle('on', urgentOnly);
+    filter.textContent = urgentOnly ? 'Only urgent: on' : 'Only urgent';
+    apply();
+  });
+
+  all.addEventListener('click', () => {
+    search.value = '';
+    urgentOnly = false;
+    filter.classList.remove('on');
+    filter.textContent = 'Only urgent';
+    apply();
+  });
+
+  cards.forEach(c => c.addEventListener('click', () => {
+    document.getElementById('dtitle').textContent = c.querySelector('b').textContent;
+    document.getElementById('dtext').textContent = c.dataset.text;
+    detail.style.display = 'block';
+  }));
+
+  document.getElementById('close').addEventListener('click', () => { detail.style.display = 'none'; });
+</script>
+</body>
+</html>

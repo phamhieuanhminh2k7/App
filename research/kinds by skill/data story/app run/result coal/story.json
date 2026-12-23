@@ -1,0 +1,19 @@
+{"source": "Our World in Data (Ember, Energy Institute)",
+ "allow": ["1 year", "0.1%"],
+ "foot": {"strip": "coal"},
+ "beats": [
+  {"line": 1, "paper": "night", "title": "*Coal* in Britain's\nelectricity, 2012", "picture": {"kind": "hundred", "unit": "%", "thing": "dot", "steps": [{"value": "coal.2012", "note": "from coal"}, {"value": "coal.2016", "note": "from coal", "on": "nine"}]}},
+  {"line": 1, "from": "Four years", "paper": "night", "title": "Four years later:\n2016", "picture": "same"},
+  {"line": 2, "paper": "cream", "title": "Back in 1990", "picture": {"kind": "columns", "unit": "%", "bars": [{"name": "Coal", "value": "coal.1990", "on": "sixty-five", "hero": true}, {"name": "Gas", "value": "gas.1990", "on": "Gas"}]}},
+  {"line": 3, "paper": "cream", "title": "*Coal* and gas\nin 2000", "picture": {"kind": "columns", "unit": "%", "was_word": "1990", "bars": [{"name": "Coal", "value": "coal.2000", "was": "coal.1990", "on": "thousand", "hero": true}, {"name": "Gas", "value": "gas.2000", "on": "flipped"}]}},
+  {"line": 4, "paper": "cream", "title": "Then *coal*\nbounced back", "picture": {"kind": "line", "hero": "coal", "others": ["gas"], "unit": "%", "top": 70, "ticks": [25, 50], "stops": [{"year": 1990, "keep": true}, {"year": 2000}, {"year": 2012, "on": "twenty twelve", "keep": true}], "marks": [{"kind": "band", "from": 2010, "to": 2012, "text": "back up", "on": "led gas"}]}},
+  {"line": 4, "from": "it led", "paper": "cream", "title": "*Coal* leads\ngas again", "picture": "same"},
+  {"line": 5, "paper": "black", "title": "Then *coal*\ndropped", "picture": {"kind": "line", "hero": "coal", "unit": "%", "top": 70, "ticks": [25, 50], "stops": [{"year": 2012, "keep": true}, {"year": 2015, "on": "twenty-two", "keep": true}, {"year": 2016, "on": "nine", "keep": true}], "marks": [{"kind": "band", "from": 2015, "to": 2016, "text": "1 year", "on": "one year"}]}},
+  {"line": 6, "paper": "black", "title": "2015: which source\njumps next?", "picture": {"kind": "columns", "unit": "%", "bars": [{"name": "Coal", "value": "coal.2015", "hero": true}, {"name": "Wind", "value": "wind.2015"}, {"name": "Gas", "value": "gas.2015"}]}},
+  {"line": 7, "paper": "black", "title": "One year later:\n2016", "picture": {"kind": "columns", "unit": "%", "was_word": "2015", "bars": [{"name": "Coal", "value": "coal.2016", "was": "coal.2015", "hero": true}, {"name": "Wind", "value": "wind.2016", "was": "wind.2015", "on": "slipped"}, {"name": "Gas", "value": "gas.2016", "was": "gas.2015", "on": "forty-two"}]}},
+  {"line": 7, "from": "Gas leapt", "paper": "black", "title": "Gas leapt\nin 2016", "picture": "same"},
+  {"line": 8, "paper": "cream", "title": "Wind and gas\nin 2025", "picture": {"kind": "columns", "unit": "%", "was_word": "2016", "bars": [{"name": "Wind", "value": "wind.2025", "was": "wind.2016", "on": "twenty-nine", "hero": true}, {"name": "Gas", "value": "gas.2025"}]}},
+  {"line": 9, "paper": "cream", "title": "What this\ncounts", "picture": {"kind": "words", "text": "UK", "note": "electricity made here, causes not shown", "hero": false}},
+  {"line": 10, "paper": "night", "title": "And *coal*\nin 2025?", "picture": {"kind": "words", "text": "?", "note": "how much was left", "hero": true}},
+  {"line": 10, "from": "About", "paper": "night", "title": "*Coal* in 2025", "picture": {"kind": "words", "text": "0.1%", "note": "about one unit in a thousand", "on": "one unit", "hero": true}}
+ ]}

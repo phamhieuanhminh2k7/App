@@ -1,0 +1,76 @@
+{
+ "title": "ways1",
+ "times": "ways1 times.json",
+ "look": {
+  "font": "black",
+  "colours": {
+   "paper": "#F2EEE6",
+   "ink": "#16161A",
+   "accent": "#E5391C",
+   "night": "#12131A",
+   "sun": "#FFC53D"
+  }
+ },
+ "screens": [
+  {
+   "lines": [
+    "Take a",
+    "sheet of",
+    "*paper.*"
+   ]
+  },
+  {
+   "enter": "clear",
+   "lines": [
+    "It is",
+    {
+     "say": "nothing.",
+     "size": "s"
+    }
+   ]
+  },
+  {
+   "enter": {
+    "how": "turn",
+    "to": "left"
+   },
+   "lines": [
+    "Now",
+    {
+     "say": "*fold*",
+     "in": "slam"
+    },
+    "it."
+   ]
+  },
+  {
+   "enter": {
+    "how": "wipe",
+    "to": "up"
+   },
+   "ground": "accent",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "*Seven*",
+     "colour": "paper"
+    },
+    "folds:",
+    "thick as",
+    "a finger."
+   ]
+  },
+  {
+   "enter": "cut",
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    "But numbers",
+    {
+     "say": "*never*"
+    },
+    "get tired."
+   ]
+  }
+ ]
+}

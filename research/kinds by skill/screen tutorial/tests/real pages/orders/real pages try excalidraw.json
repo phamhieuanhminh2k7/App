@@ -1,0 +1,44 @@
+{
+ "title": "excalidraw",
+ "start": "https://excalidraw.com/",
+ "stage": [
+  700,
+  770
+ ],
+ "ready": "canvas",
+ "steps": [
+  {
+   "say": "Press R for the *rectangle*.",
+   "do": "keys",
+   "see": {
+    "js": "document.querySelector('[data-testid=toolbar-rectangle]').getAttribute('aria-pressed')=='true'"
+   },
+   "keys": "R",
+   "look": "all"
+  },
+  {
+   "say": "Now ^draw it with the mouse, as big as you like.",
+   "do": "drag",
+   "at": "canvas.interactive",
+   "see": {
+    "js": "JSON.parse(localStorage.getItem('excalidraw')||'[]').length==1"
+   },
+   "point": [
+    0.2,
+    0.3
+   ],
+   "by": [
+    220,
+    130
+   ],
+   "look": "all"
+  },
+  {
+   "say": "Press Enter and ^type a word.",
+   "do": "keys",
+   "see": "textarea.excalidraw-wysiwyg",
+   "keys": "Enter",
+   "look": "all"
+  }
+ ]
+}

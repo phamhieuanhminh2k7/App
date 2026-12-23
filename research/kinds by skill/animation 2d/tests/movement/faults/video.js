@@ -1,0 +1,21 @@
+// Planted faults, one in each line of the script; 17 is clean and must stay silent
+const stage = (g, t, sky = true) => { g.fill(["#bfe3f2", "#eef6ea"]); if (sky) { g.cloud(230 + t * 14 % 300, 330, 300, { line: 5 }); g.cloud(800 + t * 9 % 200, 520, 240, { line: 5 }); } g.ground(1100, "#a9d38f", { hill: 60, line: 5 }); for (let i = 0; i < 16; i++) g.at({ x: rnd(i) * W, y: 1220 + rnd(i + 20) * 660, r: wave(t, 3 + rnd(i), 6, rnd(i)) }, g => { for (const d of [-1, 0, 1]) g.line([[0, 0], [d * 16, -46], [d * 40, -74]], { w: 9, color: "#4f9a55", soft: true }); }); };
+const thing = (g, x, y, r = 100, o = {}) => g.at({ x, y, ...o }, g => { g.drop(0, 0, r); g.face(0, r * .25, r * 1.2, { mood: "happy" }); }), stone = (g, x, y, o = {}) => g.at({ x, y, ...o }, g => g.shape([[-150, 0], [-130, -90], [-20, -130], [110, -100], [160, 0]], { soft: true, fill: "#97a1b2", shade: true }));
+const S = (n, draw) => scene(from(n), to(n), (g, t, s) => draw(g, t, s)), jump = s => s < 1 ? 300 + s * 60 : 700 + s * 60;
+S(1, (g, t, s) => { stage(g, t); thing(g, jump(s), 900, 100, { id: "drop" }); });
+S(2, (g, t, s) => { stage(g, t); thing(g, jump(s), 900, 130); });
+S(3, (g, t) => { const r = g.t; g.t = 0; stage(g, 0); g.at({ x: 540, y: 900, id: "drop" }, g => g.drop(0, 0, 100)); g.t = r; });
+S(4, (g, t) => { stage(g, t); g.text("the first label", 500, 800, { size: 80, plate: "#fff" }); g.text("the second", 600, 850, { size: 80, plate: "#ffe9a0" }); });
+S(5, (g, t) => { stage(g, t); thing(g, 1060, 900 + wave(t, 2, 8), 130, { id: "drop" }); });
+S(6, (g, t) => { stage(g, t); stone(g, 540, 1510, { id: "stone" }); });
+S(7, (g, t) => { stage(g, t); thing(g, 540, 1430, 110); });
+S(8, (g, t) => { stage(g, t, false); thing(g, 540, 1180 + wave(t, 1.5, 12), 90, { id: "drop" }); });
+S(9, (g, t, s) => { stage(g, t); thing(g, keys(s, [.3, 200], [.9, 540], [1.5, 880]), 900, 100, { id: "drop" }); });
+S(10, (g, t, s) => { stage(g, t); thing(g, 200 + Math.floor(s * 8) / 8 * 260, 900, 100, { id: "drop" }); });
+S(11, (g, t, s) => { stage(g, t); if (s < 1.2) thing(g, 540, 900, 100, { id: "drop" }); });
+S(12, (g, t, s) => { stage(g, t); g.person({ id: "man", x: 200 + s * 260, y: 1300, h: 460, turn: 1, walk: s * .35 }); });
+S(13, (g, t) => { stage(g, t); g.at({ x: 540, y: 900, s: pop(t, at("flower") + .6), id: "flower" }, g => { for (let i = 0; i < 6; i++) g.at({ r: i * 60 }, g => g.oval(0, -70, 70, 110, { fill: "#f08bb0" })); g.circle(0, 0, 45, { fill: "#ffd84d" }); }); });
+S(14, (g, t) => { stage(g, t); stone(g, 540, 1250, { id: "stone 1" }); stone(g, 580, 1270, { id: "stone 2" }); });
+S(15, (g, t, s) => { stage(g, t); thing(g, 540, 900, 100, { id: "drop" }); if (Math.round(s * 30) === 36) g.fill("#ffffff"); });
+S(16, (g, t, s) => g.cam({ x: 540, y: 960 - 60 * ease(s, .5, 1.5), zoom: 1 }, g => { stage(g, t); thing(g, 540, 900, 100, { id: "drop" }); }));
+S(17, (g, t, s) => { stage(g, t); const x = mix(200, 700, ease(s, .2, 2.4)); g.person({ id: "man", x, y: 1300, h: 460, turn: 1, walk: x / (.68 * 460) }); g.at({ x: 760, y: 700, s: land(t, "17:good"), id: "good" }, g => g.text("good", 0, 0, { size: 110, plate: "#fff" })); });
