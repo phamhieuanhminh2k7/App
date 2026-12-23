@@ -125,6 +125,7 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 | `engine\flow_work.py` | what an agent is told and how its answer is read; one model, a crew; the free stand-ins |
 | `engine\flow_tools.py`, `voice.py`, `voice_pace.py` | the code tools: the analysis, the voice maker (character line, pace step), the cut, captions, music, the fit check |
 | `engine\flow_app.py`, `app.py` | the server: the routes `/flow/...`, the events, the chats |
+| `engine\phone_app.py` | the phone door: a second server, off until Settings turns it on; serves the chosen page of `phone\` and the routes `/phone/...` (`phone\BACKEND.md`) |
 | `engine\crew.py`, `crew_slots.py`, `workflow.py`, `skills.py` | the older engine, still used by the tools above; the old skill file `.skill` |
 | `preview\` | the pages (TypeScript, compiled by the server): `app.ts` the frame, `skill.ts`, `video.ts`, `graph.ts` the drawing, `list.ts`, `settings.ts`; the player, the timeline strip and the chat are `player.ts`, `strip.ts`, `chat.ts` |
 | `skills\among us short (first draft)\` | the agents' texts the skill is built from (`python tools\flow_build.py`) |
@@ -136,6 +137,7 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 ## The free checks (no model, nothing paid)
 `python tools\test_flow.py` (the engine) Â· `node tools\test_flowpages.mjs` (the pages on a stand-in) Â·
 `node tools\test_flowpages.mjs 8798 --engine` (the pages on the real engine with stand-in agents) Â·
+`python tools\test_phone.py` (the phone door, 72 checks) Â·
 `python tools\crew_check.py` Â· `python tools\test_skills.py` Â·
 `node tools\test_flowpages.mjs 8799 --count` (build 2's pages on the REAL engine with stand-in agents, its own project
 "Count shorts", no voice needed: 100 checks; the engine runs two whole videos first, so what the project learnt is its own)

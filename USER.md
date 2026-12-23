@@ -248,3 +248,10 @@ such an agent is a hole in the design.
   agents as well. I only use subscription for now to test it out." So: the product will have its OWN subscription and
   run on API keys, with models of other makers too; the Claude subscription is only today's test rig. Before passing
   on a helper's warning, check whether he has already answered it; if he has, drop it.
+- **2026-12-23. "Power user" does not carry over to the phone.** I had three dense phone designs built from his
+  "power user, like the desktop". Seeing them: "The design itself looks too dense. There are too many words in the
+  space. And okay, I take my word back ... no one wants to do a professional thing on a phone, right? Maybe give it
+  limited functions to make it feel convenient instead of professional." The phone is ONE agent he talks with (like
+  Claude Code), which brings him decisions with a few choices and approvals, plus notifications. A word of his about
+  one surface (the desktop) is not a rule for another; and he judges a design only when he sees it, so show pictures
+  early and cheap before building wide.

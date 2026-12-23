@@ -194,8 +194,9 @@ class FlowRun:
                 return
             self.sent = time.time(); self.later = None; v = self.view()
         self.out({"type": "flow", "video": self.name, "run": v})
-    def say(self, who, text, ask=None):
-        x = {"id": uuid.uuid4().hex[:8], "who": who, "text": str(text)[:6000], "ask": ask, "done": ask is None, "at": round(time.time(), 2)}; self.r["says"].append(x); del self.r["says"][:-SAYS]; return x
+    def say(self, who, text, ask=None, **more):
+        """more, for the phone (engine/phone_app.py): to = the agent a line belongs to, note = the owner's note it is, news = credits | finished | stuck | told"""
+        x = {"id": uuid.uuid4().hex[:8], "who": who, "text": str(text)[:6000], "ask": ask, "done": ask is None, "at": round(time.time(), 2), **more}; self.r["says"].append(x); del self.r["says"][:-SAYS]; return x
     def answered(self, kind, what):
         for x in self.r["says"]:
             if x["ask"] and not x["done"] and x["ask"]["kind"] == kind and what in (x["ask"].get("resource"), x["ask"].get("agent"), x["ask"].get("question")): x["done"] = True
@@ -346,11 +347,21 @@ class FlowRun:
             if k in self.r["asleep"]: self.rouse(i)
             at = round(float(at), 2) if isinstance(at, (int, float)) and not isinstance(at, bool) else None
             x = {"id": uuid.uuid4().hex[:8], "on": on, "at": at, "text": text, "open": True, "reach": reach, "when": when, **({"reason": reason} if reason else {})}; self.r["notes"].append(x); r["notes"].append({"text": text, "at": at, "v": r["v"]}); self.count_anew(lambda who, steps: k in steps, [k])
-            self.say("you", (f"{clock(at)} · " if at is not None else "") + text); self.answered("approve", on)
-            if about != on: self.say("Video", f"{self.Q[about]['name']} is made by code, which cannot read a note. It is made from {self.Q[on]['name']}, so your note went there, to {self.A[i]['name']}.")
+            self.say("you", (f"{clock(at)} · " if at is not None else "") + text, note=x["id"], to=i); self.answered("approve", on)
+            if about != on: self.say("Video", f"{self.Q[about]['name']} is made by code, which cannot read a note. It is made from {self.Q[on]['name']}, so your note went there, to {self.A[i]['name']}.", to=self.maker_of[about][0])
             self.S[k].setdefault("pend", {}).setdefault("notes", []).append({k2: x[k2] for k2 in ("id", "on", "at", "text")})
             if not self.A[i]["finds"] or own_words(self.Q[on]): self.keep_rule(i, x)      # a note on a reviewer's remarks is about somebody else: there it is written
             self.wake(); return x["id"]
+    def teach(self, aid, text, reach, when=None, reason=None):
+        """words for more than this video, to an agent that has made nothing in it yet: a rule, without a note"""
+        with self.lock:
+            self.open(); a, text = self.A.get(aid), str(text or "").strip()[:4000]
+            if not a: raise Refused("there is no such agent in this workflow")
+            if not text: raise Refused("write the note first")
+            if not REACH.get(reach): raise Refused(f"{a['name']} has made nothing in this video yet, so there is nothing to change")
+            if a["kind"] == "tool": raise Refused(f"{a['name']} is code: it learns nothing. Write to the agent whose work it uses")
+            x = {"id": uuid.uuid4().hex[:8], "text": text, "reach": reach, "when": when, "reason": " ".join(str(reason or "").split())[:500]}
+            self.say("you", text, to=aid, reach=reach, reason=x["reason"]); self.keep_rule(aid, x); self.changed()
     def keep_rule(self, aid, x):
         """his note was said for more than this video: it is a rule of the agent from the next video on (in this one it has the note)"""
         if not REACH[x.get("reach") or "video"]: return
@@ -428,7 +439,7 @@ class FlowRun:
     def dear(self, k, coming=0):
         """after each payment, and before one whose price is known: is it far above what is usual?"""
         s = self.S[k]; e = (self.usually()[0].get(k) or {}).get("credits") or 0; N = self.numbers; c = s["credits"] + coming; name = self.split(k)[0]["name"]; whole = sum(x["credits"] for x in self.S.values()) + coming; top = self.r.get("limit") or N["video"]
-        if e and s["credits"] > N["warn"] * e and not s.get("over"): s["over"] = "warn"; self.say(name, f"I have taken {round(s['credits']):,} credits; usually it is about {round(e):,}. The work goes on.")
+        if e and s["credits"] > N["warn"] * e and not s.get("over"): s["over"] = "warn"; self.say(name, f"I have taken {round(s['credits']):,} credits; usually it is about {round(e):,}. The work goes on.", news="credits", to=self.split(k)[0]["id"])
         if self.r["hold"]: return
         if e and not s.get("free") and c >= (s.get("limit") or N["stop"] * e): s["over"] = "stop"; self.r["hold"] = {"why": "step", "step": k, "limit": s.get("limit") or N["stop"] * e}; t = f"{name} has taken {round(s['credits']):,} credits; usually it is about {round(e):,}"
         elif top and c and whole >= top: self.r["hold"] = {"why": "video", "step": None, "limit": top}; t = f"This video has taken {round(whole - coming):,} credits; your sum for a video is {round(N['video'] or top):,}"
@@ -575,7 +586,7 @@ class FlowRun:
             if q:
                 if q["state"] != "open" or q["to"] != "you": raise Refused("this is not asked any more")
                 if not text: raise Refused("write your answer first")
-                self.say("you", text); self.answered("give", q["on"]); self.close(q, "no", text); return self.wake()
+                self.say("you", text, to=self.split(q["step"])[0]["id"]); self.answered("give", q["on"]); self.close(q, "no", text); return self.wake()
             q = next((x for x in self.r["questions"] if x["id"] == i), None)
             if not q or q["state"] not in ("open", "guess"): raise Refused("this is not asked any more" if q else "there is no such question")
             if isinstance(choice, int) and not isinstance(choice, bool):
@@ -583,8 +594,9 @@ class FlowRun:
                 a = q["choices"][choice]
             elif text: a = next((c for c in q["choices"] if same(c, text)), text)
             else: raise Refused("choose, or write your answer")
-            if re.match(r"not now\b", a, re.I): self.say("you", a); return self.park(q["text"] if same(a, "not now") else a)
-            was = q["state"]; q.update(state="answered", answer=a); self.answered("question", i); self.say("you", a)
+            to = self.split(q["step"])[0]["id"]
+            if re.match(r"not now\b", a, re.I): self.say("you", a, to=to); return self.park(q["text"] if same(a, "not now") else a)
+            was = q["state"]; q.update(state="answered", answer=a); self.answered("question", i); self.say("you", a, to=to)
             if was == "open": self.goes_on(q["step"], {"what": "question", "on": "", "text": q["text"], "answer": a, "ok": True})
             elif not same(a, q["guess"]):                                      # his answer is the decision: what follows from it is changed, and nothing waits for a second yes
                 self.recheck(q["step"], decided=[{"question": q["text"], "guess": q["guess"], "answer": a}])
@@ -762,7 +774,7 @@ class FlowRun:
                 else: r["state"] = "ready"
             for g, t in asks: self.answered("approve", g); self.say(job.agent["name"], t, {"kind": "approve", "resource": g})
             s["mode"] = ""
-            if out.get("tell") and not any(x["text"] == out["tell"] for x in self.r["says"]): self.say(job.agent["name"], out["tell"])
+            if out.get("tell") and not any(x["text"] == out["tell"] for x in self.r["says"]): self.say(job.agent["name"], out["tell"], news="told")
             if job.requests: self.fulfil(k, job, new, grew, " ".join(str(out.get("reply") or "").split())[:1500], said)
             for d in self.downstream([g for g in new if g not in grew]) if job.follow or job.decided else (): self.S[d]["state"] == "done" and self.recheck(d)
             for x in out.get("asks") or []: self.question(k, x)
@@ -811,7 +823,7 @@ class FlowRun:
         """-> was something sent back?"""
         a = job.agent; L = [x for x in issues if isinstance(x, dict) and str(x.get("problem") or "").strip()]; one = lambda x: (f"{x['at']} s: " if x.get("at") not in (None, "") else "") + str(x["problem"]).strip(); names = lambda P: ", ".join(dict.fromkeys(self.A[i]["name"] for i, _ in P)); lines = lambda P: "\n".join(f"- {one(x)}" for x in P[:12])
         if not L: return False
-        if a["finds"] == "tell_me": self.say(a["name"], (said + "\n" if said else "") + "\n".join(f"- {one(x)}" + (f" Proposal: {x['fix']}" if x.get("fix") else "") for x in L[:12])); return False
+        if a["finds"] == "tell_me": self.say(a["name"], (said + "\n" if said else "") + "\n".join(f"- {one(x)}" + (f" Proposal: {x['fix']}" if x.get("fix") else "") for x in L[:12]), news="told"); return False
         send, over, rest, code, his = self.routes(a, L)
         for (i, to), P in send.items():
             x = f"{a['id']}>{','.join(to)}"; self.r["sent"][x] = self.r["sent"].get(x, 0) + 1; T = [{**{y: p.get(y) for y in ("at", "item", "problem", "fix") if p.get(y) not in (None, "")}, "id": uuid.uuid4().hex[:8], **({"shared": True} if len(to) > 1 else {})} for p in P]
@@ -864,8 +876,8 @@ class FlowRun:
         Z = self.r["asleep"]; S = {k: s for k, s in self.S.items() if k not in Z}; R = {i: r for i, r in self.R.items() if i not in Z}
         left = [k for k in self.order() if k in S and S[k]["state"] == "left"]
         if S and all(s["state"] in ("done", "left") for s in S.values()) and all(r["state"] == "ready" or r["state"] == "empty" and (self.loose(i) or "{}.{}".format(*self.maker_of[i]) in left) for i, r in R.items()):
-            self.r["hold"] = None; self.answered("ceiling", None); self.record(); self.r["state"] = "finished"; self.r["ended"] = True; self.r["backs"] = []; self.r["sent"].clear(); self.r["mending"].clear(); last = self.order()[-1]; self.say("Video", "The video ends here, as you chose. Left out: " + ", ".join(dict.fromkeys(self.split(k)[0]["name"] for k in left)) + ".") if left else self.say(self.split(last)[0]["name"], "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note.")
+            self.r["hold"] = None; self.answered("ceiling", None); self.record(); self.r["state"] = "finished"; self.r["ended"] = True; self.r["backs"] = []; self.r["sent"].clear(); self.r["mending"].clear(); last = self.order()[-1]; self.say("Video", "The video ends here, as you chose. Left out: " + ", ".join(dict.fromkeys(self.split(k)[0]["name"] for k in left)) + ".", news="finished") if left else self.say(self.split(last)[0]["name"], "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note.", news="finished")
             threading.Thread(target=self.rest, daemon=True).start()
         elif S and not self.wrong and not self.r["hold"] and not any(s["state"] in ("working", "failed") or s["state"] == "waits" and s["waits"]["for"] != "request" for s in S.values()) and not any(r["state"] in ("approval", "give") for r in R.values()):      # nobody works, nobody is asked, and it is not finished: that is never left without a word
             T = [f"- {self.split(k)[0]['name']} waits for {', '.join(L)}" for k in self.order() if k in S and S[k]["state"] != "done" and (L := [self.Q[x]["name"] for x in self.needs(k) if not self.settled(x)])]
-            self.r["state"] = "stopped"; self.say("Video", "The work cannot go on: what is left waits for each other.\n" + "\n".join(T[:12]) + "\nChange the drawing of the skill, then press Run.")
+            self.r["state"] = "stopped"; self.say("Video", "The work cannot go on: what is left waits for each other.\n" + "\n".join(T[:12]) + "\nChange the drawing of the skill, then press Run.", news="stuck")

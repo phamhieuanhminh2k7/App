@@ -1,0 +1,58 @@
+# The phone door: the PC side of the phone app (`engine/phone_app.py`, 2026-12-23)
+
+A second small server inside the app. It is off until it is turned on, and the app's own server stays as it was: reachable
+from this PC only, with its key. The door listens on the home network, on the app's port + 1 or the next free one.
+
+## Turn it on
+Settings, Phone, the switch. The page shows the address to open on the phone, a pairing code (six digits, 10 minutes, one
+use), the design that is served (every folder `phone/a` to `phone/h` with a page) and the paired phones, each with Remove.
+- The phone must be on the same network. Windows may ask once whether Python may be reached from the network: it must be
+  allowed there (private networks). The app changes nothing in the firewall by itself.
+- While the door is on, the app does not close itself after its window is closed. A PC that sleeps does not answer.
+- After five wrong codes there is another code, but no more time; every wrong try is answered more slowly.
+- What is kept: `cache/phone.json` (on or off, the design, the phones with the hash of their token), `cache/phone/`
+  (uploads that are not finished, the last 300 answers given on the phone).
+
+## How a page is told where it is
+`/` is the chosen `index.html`; the door puts `/boot.js` right after `api.js` in it. That calls
+`PhoneAPI.connect(location.origin)` and, until the phone is paired, answers "not signed in, not paired" by itself, because
+the PC answers 401 to everything but the pairing. A page opened from somewhere else has no `boot.js`: there a 401 means "pair".
+`?demo...` in the address leaves the page on the made-up data.
+
+## The routes (header `X-Phone: <token>`; refusals are one plain sentence)
+- `POST /phone/do/pair {code}`: `{ok, token}`. The only one without a token.
+- `GET /phone/state`: everything, built anew from the engine's runs at each question.
+- `POST /phone/do/approve {id}`: his yes. An id belongs to one version: an old one cannot approve a newer text.
+- `POST /phone/do/answer {id, choice, text}`: a question, go on or not now, the ceiling, "Seen", words for a missing text.
+- `POST /phone/do/note {video, agent, text, reach, reason}`: `kind` becomes the engine's "videos like this" (with this
+  video's title). To an agent that has made nothing yet, `kind` and `always` become a rule at once; `video` is refused.
+- `POST /phone/do/run`, `stop {video}`: run also starts again what broke. It never goes past a ceiling by itself.
+- `POST /phone/do/new_video {project, title}`: `{video}`; what is open on the PC stays open.
+- `POST /phone/do/unpair`: this phone is out.
+- `GET /phone/resource?video=&id=`: the text of a material.
+- `POST /phone/upload/start`, `PUT /phone/upload/<id>?at=`, `GET /phone/upload/<id>`: a file in pieces. A wrong place is
+  answered 409 with the true `have`. An unfinished one is kept 7 days, also over a new start of the app.
+- `GET /phone/preview?video=&t=`: a small copy, with Range. It is made in the background when it is first asked for, or when a
+  video finishes; until then 404 says how far it is, and `preview.url` in the state is empty. While a newer one is made, the
+  last one is served.
+
+## Stand-in
+`signin` and `signout` are accepted and do nothing on the PC (the phone remembers them). There is no real account.
+
+## Empty, because the engine does not know it
+- Account: name, email, credits left, credits spent this month, renewal, bills. `plan` is the Claude plan the PC works with.
+- A project's one line (`kind`). The poster of a preview. `expected` and `ceiling` are 0 when none is known.
+- What a wrong yes costs in credits: only who works from it next, and the usual credits of the steps after it once a video
+  of the project has been finished.
+- Whether an approval closed on the PC was a yes or a note: its `answer` is empty.
+- When a guess becomes final (the engine goes on at once), and a stop that goes on by itself at a set time.
+- A video whose project is gone shows only its title, state, credits and length.
+- The talk is the notes and words of the video's run, not the long chat beside the builder on the PC.
+
+## Not built
+- The lead agent (`state.lead`, `do/say`; it came into `api.js` while this was built): the talk is empty and `say` is refused.
+  It takes one more agent on the PC that reads all runs, may use these same routes, and costs credits with every answer.
+- Reaching the PC away from home: a relay service both sides connect out to, with encryption (a server, monthly cost).
+- An encrypted connection at home: today it is plain http, so somebody on the same network can read along. The relay brings it.
+- Notifications: an app in the stores, Apple's and Google's push services, and a server of ours that sends to them.
+- Real accounts and billing: a sign-in service, a payment service, and credits counted on a server instead of on the PC.

@@ -98,9 +98,9 @@ class Flows:
         return {"variable": [{"id": m["id"], "name": m["name"], "length": m.get("length"), "given": given.get(m["id"])} for m in r.d["materials"]], "fixed": [{"name": f["name"], "agent": a["name"], "count": FS.count(f)} for a in r.skill["agents"] for f in a["fixed"]]}
     def video(self, name):
         r = self.run(name); r.refresh(); d = r.d; return {"video": {"name": r.name, "title": flow_tools.title_of(r), "skill": d["skill"], "branch": d.get("branch") or FS.MAIN}, "skill": FS.view(d["skill"], d.get("branch")), "run": r.view(), "materials": self.materials(r)}
-    def new_video(self, a):
+    def new_video(self, a, show=True):
         d = FS.read(str(a.get("skill") or "")); b = a.get("branch") or FS.MAIN; FS.on(d, b); n = sum(v["skill"] == d["name"] for v in self.videos()) + 1
-        self.app.new(str(a.get("title") or "").strip() or f"Video {n}", shape=d.get("shape") or FS.SHAPES[0]); folder = self.app.show.dir; safe.write_json(os.path.join(folder, "flow.json"), {"skill": d["name"], "branch": b, "materials": []}); diary.note("flow video", video=self.app.name(), skill=d["name"], branch=b)
+        folder = os.path.dirname(self.app.new(str(a.get("title") or "").strip() or f"Video {n}", shape=d.get("shape") or FS.SHAPES[0], show=show)); safe.write_json(os.path.join(folder, "flow.json"), {"skill": d["name"], "branch": b, "materials": []}); diary.note("flow video", video="projects/" + os.path.basename(folder), skill=d["name"], branch=b)
         self.app.tell({"type": "flow_skill", "name": d["name"]}); return {"ok": True, "video": "projects/" + os.path.basename(folder)}
     def add(self, r, files):
         with r.lock:

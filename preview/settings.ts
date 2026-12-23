@@ -1,4 +1,4 @@
-// The settings: the look, where finished videos go, Claude, the voice key. The page History opens from here.
+// The settings: the look, where finished videos go, Claude, the voice key, the phone. The page History opens from here.
 import { make } from "./menu.js";
 import { setRate } from "./credits.js";
 
@@ -30,6 +30,20 @@ function pickOne(k: string, L: [number, string][]) { const s = make("div", "leve
 function toggle(k: string, label: string, about: string) {
   const b = make("button", "switch"); b.setAttribute("role", "switch"); b.setAttribute("aria-checked", String(!!S[k])); b.setAttribute("aria-label", label); b.onclick = () => void change(k, !S[k]); return row(label, about, b);
 }
+type Door = { on: boolean; address: string; code: string; until: number; page: string; pages: string[]; problem: string; phones: { id: string; name: string; at: number; seen: number }[] };
+/** the phone: its door on this PC (engine/phone_app.py), the pairing code, the paired phones */
+function phone(s: HTMLElement) {
+  const d = (S.phone_door ?? {}) as Partial<Door>, go = async (body: object) => { const a = await post("phone", body); if (a?.phone) settings({ phone_door: a.phone }); }, when = (t: number) => new Date(t * 1000).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const b = make("button", "switch"); b.setAttribute("role", "switch"); b.setAttribute("aria-checked", String(!!d.on)); b.setAttribute("aria-label", "Phone app"); b.onclick = () => void go({ do: d.on ? "off" : "on" }); s.append(row("Phone app", "", b));
+  if (d.problem) s.append(row(d.problem, "", make("span")));
+  if (d.on) {
+    const at = make("div", "where"), a = make("code", "", d.address || "None"); a.style.userSelect = "text"; at.append(a); s.append(row("Address", "", at));
+    const cw = make("div", "where"), live = !!d.code && (d.until ?? 0) * 1000 > Date.now(), c = make("code", "", live ? `${d.code!.slice(0, 3)} ${d.code!.slice(3)}` : "None"), n = make("button", "", "New code"); if (live) { c.style.fontSize = "20px"; c.style.color = "var(--text)"; c.style.userSelect = "text"; } n.onclick = () => void go({ do: "code" });
+    cw.append(c, ...(live ? [make("span", "", `until ${new Date(d.until! * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`)] : []), n); s.append(row("Pairing code", "", cw));
+    if ((d.pages?.length ?? 0) > 1) { const p = make("div", "levels"); for (const x of d.pages!) { const o = make("button", d.page === x ? "on" : "", x.toUpperCase()); o.setAttribute("aria-label", `Design ${x.toUpperCase()}`); o.setAttribute("aria-pressed", String(d.page === x)); o.onclick = () => void go({ do: "page", page: x }); p.append(o); } s.append(row("Design", "", p)); }
+  }
+  for (const p of d.phones ?? []) { const w = make("div", "where"), x = make("button", "", "Remove"); x.setAttribute("aria-label", `Remove ${p.name}, paired ${when(p.at)}`); x.onclick = () => void go({ do: "remove", id: p.id }); w.append(make("code", "", `Last seen ${when(p.seen)}`), x); s.append(row(p.name, "", w)); }
+}
 /** the page */
 export function draw() {
   const page = make("div", "settings"), sec = (t: string) => { const s = make("section"); s.append(make("h2", "", t)); page.append(s); return s; };
@@ -54,6 +68,7 @@ export function draw() {
   const mo = sec("Voice"), key = (S.voice_key ?? {}) as { path?: string; there?: boolean; default?: boolean }, kp = make("div", "where"), kc = make("code", "", key.path || "None"), kb = make("button", "", "Choose..."), kd = make("button", "quiet", "Usual place") as HTMLButtonElement;
   kc.title = key.path || ""; kb.onclick = async () => { const a = await post("skill", { do: "voice_key" }); if (a?.key) settings({ voice_key: a.key }); }; kd.onclick = async () => { const a = await post("skill", { do: "voice_key_default" }); if (a?.key) settings({ voice_key: a.key }); }; kd.hidden = !!key.default; kp.append(kc, kb, kd);
   mo.append(row("Voice key", "", kp));
+  phone(sec("Phone"));
   const hist = sec("History"), open = make("button", "", "Show"), logs = make("button", "", "Logs"), hw = make("div", "where"); open.onclick = () => { location.hash = "history"; }; logs.onclick = () => void post("logs", {}); hw.append(open, logs);
   hist.append(row("History", "", hw));
   const had = (document.activeElement as HTMLElement | null)?.getAttribute("aria-label") ?? (document.activeElement as HTMLElement | null)?.textContent;

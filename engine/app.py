@@ -13,7 +13,7 @@ from changes import History
 from chat import Chat, FIRST, same, program, size, in_words
 from claude_info import Info
 from library import Settings
-import render, library, diary, crew, credits, skills, workflow, skills_ui as SU, flow_app
+import render, library, diary, crew, credits, skills, workflow, skills_ui as SU, flow_app, phone_app
 from skill_chat import SkillChat
 CHAT_EVENTS = ("chat", "chat_all", "busy", "live", "behind", "resume", "choice")
 from media import font
@@ -38,7 +38,7 @@ subprocess.Popen = Quiet
 class App:
     def __init__(self, port):
         self.port, self.key = port, secrets.token_urlsafe(24); self.address = f"http://127.0.0.1:{port}"; self.ears, self.guard, self.change = [], threading.Lock(), threading.RLock()
-        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.crew = None; self.news = []; self.mine = []; self.awake = False; self.picked = set(); self.skill_chats = {}; self.panel_key = None; self.flows = flow_app.Flows(self)
+        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.crew = None; self.news = []; self.mine = []; self.awake = False; self.picked = set(); self.skill_chats = {}; self.panel_key = None; self.flows = flow_app.Flows(self); self.phone = phone_app.Phone(self, os.path.dirname(NOTE))
         try: d = json.load(open(NOTE, encoding="utf-8"))
         except (OSError, ValueError): d = {}
         self.work = d.get("work") or ""; self.recent = d.get("recent") or ([self.work] if self.work else [])      # the folder Claude works in, and the ones before it
@@ -128,13 +128,17 @@ class App:
         except (OSError, ValueError, subprocess.SubprocessError, Image.DecompressionBombError):
             if kind == "picture": kind = "file"                              # a picture only by its name
         f = {"id": i, "name": os.path.basename(path), "kind": kind, "size": os.path.getsize(path), "path": path, "copied": copied, "thumb": i + ".jpg" if os.path.exists(thumb) else ""}; self.files[i] = f; return f
-    def take_in(self, name, length, read):
-        """a file that was dropped on the window or pasted: copied piece by piece, so a long recording is no problem"""
-        if not self.show: raise check.Refused("Open a video first, then give Claude the file.")
-        name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", os.path.basename(str(name).replace("\\", "/"))).strip(" .")[-120:] or "file"; folder = os.path.join(self.show.dir, "files"); os.makedirs(folder, exist_ok=True)
+    def place_for(self, d, name, length):
+        """where a file that is copied into the video's folder d goes: a clean name, never over one that is there"""
+        name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", os.path.basename(str(name).replace("\\", "/"))).strip(" .")[-120:] or "file"; folder = os.path.join(d, "files"); os.makedirs(folder, exist_ok=True)
         if length > shutil.disk_usage(folder).free - 2e9: raise check.Refused(f"There is not enough free space on the disk for {name} ({size(length)}).")
         stem, ext = os.path.splitext(name); path, n = os.path.join(folder, name), 2
         while os.path.exists(path): path = os.path.join(folder, f"{stem} {n}{ext}"); n += 1
+        return path
+    def take_in(self, name, length, read):
+        """a file that was dropped on the window or pasted: copied piece by piece, so a long recording is no problem"""
+        if not self.show: raise check.Refused("Open a video first, then give Claude the file.")
+        path = self.place_for(self.show.dir, name, length)
         try:
             with open(path, "wb") as f:
                 while length > 0:
@@ -147,13 +151,15 @@ class App:
         """not this one after all. Only a copy the app made itself is deleted"""
         f = self.files.pop(i, None)
         if f and f["copied"] and os.path.exists(f["path"]): os.remove(f["path"])
-    def new(self, title, keep_chat=False, shape="short", by_run=False):
+    def new(self, title, keep_chat=False, shape="short", by_run=False, show=True):
+        """show=False: made from the phone, so what is open on the PC stays open"""
         if not self.work: raise check.Refused("Choose the folder Claude works in first: the start page asks for it.")
         title = " ".join(str(title).split())[:80] or "New video"; base = re.sub(r"[^a-z0-9]+", "_", title.lower()).strip("_")[:40] or "video"; name, n = base, 2
         while os.path.exists(os.path.join(APP, "projects", name)): name = f"{base}_{n}"; n += 1
         path = os.path.join(APP, "projects", name, "project.json"); ok, a = Edit(path).run([{"do": "new", "title": title, **SHAPES.get(shape, SHORT)}], "you")
         if not ok: raise check.Refused(a)
-        self.open(path, keep_chat, by_run)
+        if show: self.open(path, keep_chat, by_run)
+        return path
     def remember(self):
         os.makedirs(os.path.dirname(NOTE), exist_ok=True)
         with open(NOTE, "w", encoding="utf-8") as f: json.dump({"address": self.address, "key": self.key, "pid": os.getpid(), "version": self.version, "work": self.work, "recent": self.recent}, f)
@@ -470,6 +476,7 @@ class App:
     def post(self, what, a):
         if what == "tool": return self.tool(a.get("name"), a.get("args") or {}, a.get("who") or "")
         if what.startswith("flow/"): return self.flows.post(what[5:], a)
+        if what == "phone": return self.phone.hand(a)
         if what == "skill" or what.startswith("skill/"): return self.skill_post(what, a)
         if what == "crew" and a.get("do") == "stop": self.crew and self.crew.stop(a.get("job")); return {"ok": True}
         talk = self.panel_key and what in ("say", "attach", "stop", "fresh", "choose", "go_on", "shorten", "chat_back", "answer", "stop_helper", "drop", "usage")      # a skill's chat is in the panel
@@ -542,7 +549,7 @@ class App:
             threading.Timer(0.3, self.end).start()
         else: return None
         return {"ok": True}
-    def choices(self): return {**self.settings.d, "out": self.out(), "credits_per_dollar": credits.PER_DOLLAR, "voice_key": SU.key_state()}
+    def choices(self): return {**self.settings.d, "out": self.out(), "credits_per_dollar": credits.PER_DOLLAR, "voice_key": SU.key_state(), "phone_door": self.phone.view()}
     def working(self): return bool((self.chat and (self.chat.at_work() or self.chat.waits_for_limit())) or any(c.at_work() for c in self.skill_chats.values()) or (self.crew and self.crew.running()) or self.flows.at_work() or (self.making and self.making["busy"]))
     def cover(self):
         """a small picture of the open video for the start page, a while after it changed"""
@@ -557,7 +564,7 @@ class App:
         on = self.settings.d["awake"] and self.working()
         if on != self.awake: self.awake = on; ctypes.windll.kernel32.SetThreadExecutionState(0x80000001 if on else 0x80000000)
     def end(self):
-        self.crew and self.crew.stop(); self.flows.end(); self.chat and self.chat.close()
+        self.crew and self.crew.stop(); self.phone.close(); self.flows.end(); self.chat and self.chat.close()
         for c in list(self.skill_chats.values()):
             try: c.close()
             except Exception as e: print("end:", repr(e), flush=True)
@@ -568,7 +575,7 @@ class App:
             time.sleep(5)
             try: self.stay_awake(); self.info.tick(bool(self.ears)); self.cover()
             except Exception as e: print("rest:", repr(e), flush=True)
-            if self.ears or self.working() or self.stays: self.seen = time.time()
+            if self.ears or self.working() or self.stays or self.phone.server: self.seen = time.time()
             if time.time() - self.seen > 45: self.end()
 
 def changed(what):
@@ -717,7 +724,7 @@ def main():
             continue
     else: raise SystemExit("no free port was found")
     app = Answer.app = App(port); app.stays = g.no_open; diary.note("app starts", address=app.address)
-    app.remember()
+    app.remember(); app.phone.wake()
     if g.project and os.path.exists(g.project) and app.work: app.open(g.project)
     threading.Thread(target=app.rest, daemon=True).start(); url = f"{app.address}/?key={app.key}"; print(f"the app is at {url if g.no_open else app.address}", flush=True)
     if not g.no_open: window(url)
