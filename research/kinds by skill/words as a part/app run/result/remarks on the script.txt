@@ -1,0 +1,1 @@
+Every number, year and comparison in the script is carried by the table, so nothing goes back to the Writer.

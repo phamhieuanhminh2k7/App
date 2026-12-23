@@ -105,42 +105,53 @@ def shared(a, b, weights, S):
     P = sounding(a, b, S) or [(a, max(a, b))]; long = sum(q - p for p, q in P); at = np.concatenate([[0], np.cumsum(weights)]) / max(1e-9, sum(weights)) * long; out = []
     def second(d, start):
         for p, q in P:
-            if d < q - p - 1e-6 or (not start and d <= q - p + 1e-6): return p + max(0.0, d)
+            if d < q - p - (0.03 if start and (p, q) != P[-1] else 1e-6) or (not start and d <= q - p + 1e-6): return p + max(0.0, d)
             d -= q - p
         return P[-1][1]
     return [(second(at[k], True), second(at[k + 1], False)) for k in range(len(weights))]
-def on_sound(H, S, stops=()):
+def on_sound(H, S, stops=(), opens=(), after_gap=()):
     """[[start, end, shared?]] of the heard words, in order: after each pause the first word that sounds begins where the sound begins, the word before it ends where the pause begins.
-    stops: the numbers of the words with a stop (. , ? ! : ;) after them in the script: they tell on which side of a pause a word lies that the listener put wholly into it"""
-    H = [[s, max(s, e), False] for s, e in H]; first, begun = 0, -1; W = lambda k: H[k][1] - H[k][0] + 0.01
-    for u, v in S:
+    stops, opens: the numbers of the words with a stop (. , ? ! : ;) after them, before them in the script: they tell on which side of a pause a word lies that the listener
+    put wholly into it. after_gap: the words before which the listener left some out"""
+    H = [[s, max(s, e), False] for s, e in H]; first, begun, was = 0, -1, 0.0; W = lambda k: H[k][1] - H[k][0] + 0.01
+    for n, (u, v) in enumerate(S):
         i = next((k for k in range(first, len(H)) if H[k][1] > v + 0.06 or (H[k][0] > u - 0.05 and H[k][1] > u + 0.06)), None)
         if i is None: break
-        while i + 1 < len(H) and H[i][1] - v < (0.07 if i in stops else 0.05) and (i in stops or (i - 1 not in stops and H[i][1] <= v and H[i + 1][0] >= v - 0.15)):     # it lies in the pause but was said before it
+        while i + 1 < len(H) and H[i][1] - v < (0.07 if i in stops else 0.05) and (i in stops or (i not in opens and H[i][1] <= v and H[i + 1][0] >= v - 0.15 and u - H[max(0, i - 1)][0] > 0.12)):     # it lies in the pause but was said before it
             if u - H[i][0] < 0.025 and i and u - H[i - 1][0] > 0.12:
                 for k, (p, q) in zip((i - 1, i), shared(H[i - 1][0], u, [W(i - 1), W(i)], S)): H[k] = [p, q, True]
             i += 1
+        if i and v - u >= 0.25 and i - 1 in opens and i - 1 in after_gap and i not in opens and H[i - 1][1] > u: i -= 1; H[i][:2] = v, v      # it took the time of the words left out before it
         s, e, _ = H[i]; before, after = u - s, e - v
-        stop = i - 1 in stops; begins = s - v < (0.3 if stop else 0.1) and before <= (0.15 if stop and i != begun else 0.04)
-        if (v - u < 0.2 or (i == begun and v - u < 0.5)) and not begins:                                  # so short, it is the stop of a letter (t, k, p), unless a word begins there; begun: the word already has its pause
+        if n + 1 < len(S) and s >= S[n + 1][0] - 0.02 and S[n + 1][1] - S[n + 1][0] >= v - u: continue      # the listener lets it begin in the next, longer pause: that one is its own ("grease, so": the last s sounds alone)
+        stop = i in opens; begins = s - v < (0.3 if stop else 0.1) and before <= (0.15 if stop and i != begun else 0.04)
+        if (v - u < 0.2 or (i == begun and before > 0.07 and v - u < max(0.25, 2 * was))) and not begins:                    # so short, it is the stop of a letter (t, k, p), unless a word begins there; begun: the word already has its pause, only a much longer one is the true one
             if before > 0 and after <= 0.08 and i + 1 < len(H) and H[i + 1][0] - v < 0.1: H[i][1], H[i + 1][0] = min(e, max(u, s)), v; first = i + 1
             continue
-        if before > 0.15 and i + 1 < len(H) and before >= after and H[i + 1][0] - v < 0.4: i += 1       # it sounds mostly before the pause: the next one begins after it
+        if before > 0.15 and i + 1 < len(H) and before >= after and H[i + 1][0] - v < 0.4: i += 1         # it sounds mostly before the pause: the next one begins after it
         elif before > 0.15 and (v - u < 0.25 or before > after): continue                                # a stop inside a word
         if H[i][0] - v > 0.4: continue                                                                    # something else sounds there first (a breath)
-        if i and H[i - 1][1] > u: H[i - 1][1] = max(H[i - 1][0], u)
+        if i and (H[i - 1][1] > u or i == begun): H[i - 1][1] = max(H[i - 1][0], u)
         H[i][0] = v; j = i
         while H[j][1] < v + 0.05 and j + 1 < len(H): j += 1                                               # words the listener put wholly into the pause share what sounds after it
         if j > i:
             for k, (p, q) in zip(range(i, j + 1), shared(v, max(H[j][1], v + 0.06 * (j - i + 1)), [1] * (j - i + 1), S)): H[k] = [p, q, True]
-        first = begun = i
+        first = begun = i; was = v - u
     return H
+STOP = re.compile(r"[.,?!:;]\W*$")
+def phrased(a, b, words, S):
+    """words the listener did not hear, over a..b: the longest pauses in there lie after the words with a stop (first the ends of sentences), and between two pauses the words share what sounds"""
+    n = len(words); stops = [k for k in range(n - 1) if STOP.search(words[k])]; P = [p for p in S if p[1] - p[0] >= 0.15 and p[0] > a + 0.05 and p[1] < b - 0.05]; m = min(len(stops), len(P)); out = []
+    at = sorted(sorted(stops, key=lambda k: not re.search(r"[.?!]\W*$", words[k]))[:m]); cut = sorted(sorted(P, key=lambda p: p[0] - p[1])[:m])
+    for k0, k1, f, t in zip([0] + [k + 1 for k in at], [k + 1 for k in at] + [n], [a] + [p[1] for p in cut], [p[0] for p in cut] + [b]): out += shared(f, t, [sum(len(p) for p in spoken(w)[0]) + 1 for w in words[k0:k1]], S)
+    return out
 def placed(want, heard, S, length):
     """want: the words of the script; heard: [(word, start, end)]; S: the pauses -> [{"w", "s", "e"}] for every word of the script.
     "guessed": the listener did not hear it. "estimated": its second is shared out between neighbours, not heard one to one (every guessed word, and a word inside a number written as one)"""
     heard = [h for h in heard if spoken(h[0])[0]]; full = lambda w: "".join(spoken(w)[0])
-    M = difflib.SequenceMatcher(None, [full(w) for w in want], [full(h[0]) for h in heard], autojunk=False).get_matching_blocks(); stops = {j + k for i, j, n in M for k in range(n) if re.search(r"[.,?!:;]\W*$", want[i + k])}
-    T = on_sound([h[1:3] for h in heard], S, stops); A, B = parts(want, [h[0] for h in heard]), parts([h[0] for h in heard], want); U = []
+    M = difflib.SequenceMatcher(None, [full(w) for w in want], [full(h[0]) for h in heard], autojunk=False).get_matching_blocks(); stops = {j + k for i, j, n in M for k in range(n) if STOP.search(want[i + k])}
+    opens = {j + k for i, j, n in M for k in range(n) if i + k and STOP.search(want[i + k - 1])}; gap = {j for i, j, n in M if n and i and i - 1 not in {q + k for q, _, z in M for k in range(z)}}
+    T = on_sound([h[1:3] for h in heard], S, stops, opens, gap); A, B = parts(want, [h[0] for h in heard]), parts([h[0] for h in heard], want); U = []
     for j, (s, e, est) in enumerate(T):                                        # the parts of one heard word share its time
         P = [p for p, k in B if k == j]; U += [(p, a, b, est or k > 0) for k, (p, (a, b)) in enumerate(zip(P, shared(s, e, [len(p) + 1 for p in P], S)))]
     got = [None] * len(A)
@@ -170,7 +181,7 @@ def placed(want, heard, S, length):
             else: a -= 1
             while b < len(want) and out[b] is None: b += 1
         f, t = out[a - 1][1] if a else 0.0, out[b][0] if b < len(want) else length
-        for k, z in zip(range(a, b), shared(f, t, [sum(len(p) for p in spoken(w)[0]) + 1 for w in want[a:b]], S)): out[k] = list(z); est[k] = True
+        for k, z in zip(range(a, b), phrased(f, t, want[a:b], S)): out[k] = list(z); est[k] = True
         i = b
     last = 0.0
     for k in range(len(out)):                                                  # in order, and no word without a length: two words on one spot share it
@@ -178,7 +189,8 @@ def placed(want, heard, S, length):
         if k and s - out[k - 1][0] < 0.03:
             f = out[k - 1][0]; next_ = next((o[0] for o in out[k + 1:k + 2] if o[0] > f + 0.06), length); t = min(max(out[k][1], f + 0.08), max(next_, f + 0.02), length)
             out[k - 1], out[k] = [list(z) for z in shared(f, t, [len(want[k - 1]) + 1, len(want[k]) + 1], S)]; est[k - 1] = est[k] = True; last = out[k][0]
-    out = [(s, min(e, out[k + 1][0]) if k + 1 < len(out) and out[k + 1][0] > s else e) for k, (s, e) in enumerate(out)]
+    for k in range(1, len(out)): out[k][0] = min(max(out[k][0], out[k - 1][0] + 0.01), length)
+    out = [(s, max(e, min(s + 0.05, length))) for s, e in out]; out = [(s, min(e, out[k + 1][0]) if k + 1 < len(out) and out[k + 1][0] > s else e) for k, (s, e) in enumerate(out)]
     return [{"w": w, "s": round(float(s), 3), "e": round(float(e), 3), **({"guessed": True} if g else {}), **({"estimated": True} if g or m else {})} for w, (s, e), g, m in zip(want, out, guessed, est)]
 
 _model = None

@@ -35,6 +35,7 @@ def run(job, cmd, seconds):
     finally: job.procs.remove(kill)
     job.check(); return p.returncode, (out or "").strip()
 def map_tool(job, *args, seconds=240):
+    if args[0] != "words" and not os.path.isfile(os.path.join(APP, TOOL, "world.json")): raise Broke("the map's shapes are missing: run build_world.py in " + TOOL, True)
     for k in (0, 1):
         code, out = run(job, ["node", f"{TOOL}/map.mjs", *map(str, args)], seconds)
         if code != 1 or not OURS.search(out): return code, out

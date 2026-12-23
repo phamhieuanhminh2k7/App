@@ -1,0 +1,22 @@
+The main film lasts 49.8 s.
+line 1, 0.2 to 4.8 s: "In Norway, a new car that isn't electric has become rare." | silence after it 0.9 s | the picture stands still for 3.0 s (IT WAITS) | no calm box: nothing can lie over it
+line 2, 4.8 to 6.1 s: "Back in twenty eleven," | silence after it 0.4 s | the picture stands still for 1.0 s | no calm box: nothing can lie over it
+line 2, 6.1 to 7.8 s: "electric was the rare one." | silence after it 0.5 s | the picture stands still for 1.5 s (IT WAITS) | calm box 336 x 360
+line 2, 7.7 to 10.2 s: "About one new car in every hundred." | silence after it 0.6 s | the picture stands still for 2.2 s (IT WAITS) | calm box 336 x 360
+line 3, 10.2 to 12.6 s: "Then came a fast climb." | silence after it 0.6 s | the picture stands still for 0.9 s | no calm box: nothing can lie over it
+line 3, 12.6 to 16.7 s: "By twenty nineteen, electric cars were more than half of new sales." | silence after it 0.6 s | the picture stands still for 2.2 s (IT WAITS) | calm box 540 x 456
+line 4, 16.6 to 18.0 s: "In twenty twenty-five," | silence after it 0.3 s | the picture stands still for 0.1 s | calm box 516 x 336
+line 4, 17.9 to 20.3 s: "it was ninety-seven in every hundred." | silence after it 0.5 s | the picture stands still for 2.1 s (IT WAITS) | calm box 528 x 312
+line 4, 20.2 to 22.5 s: "Hardly anything else was left." | silence after it 0.9 s | the picture stands still for 2.2 s (IT WAITS) | calm box 528 x 306
+line 5, 22.4 to 25.2 s: "So where was the whole world that same year?" | silence after it 0.6 s | the picture stands still for 2.4 s (IT WAITS) | no calm box: nothing can lie over it
+line 5, 25.2 to 26.8 s: "Take a guess." | silence after it 1.1 s | the picture stands still for 1.6 s (IT WAITS) | calm box 330 x 924
+line 6, 26.8 to 29.2 s: "Twenty-five in every hundred." | silence after it 0.9 s | the picture stands still for 2.0 s (IT WAITS) | no calm box: nothing can lie over it
+line 6, 29.1 to 32.3 s: "Norway was already past that in twenty sixteen." | silence after it 1.0 s | the picture stands still for 1.9 s (IT WAITS) | calm box 408 x 534
+line 7, 32.2 to 33.7 s: "China is much further along," | silence after it 0.2 s | the picture stands still for 0.6 s | no calm box: nothing can lie over it
+line 7, 33.7 to 34.9 s: "at fifty-three." | silence after it 0.5 s | the picture stands still for 1.0 s | calm box 630 x 426
+line 7, 34.9 to 38.5 s: "Yet even China is far behind Norway." | silence after it 1.4 s | the picture stands still for 2.3 s (IT WAITS) | calm box 624 x 426
+line 8, 38.4 to 40.6 s: "These numbers count new cars sold," | silence after it 0.2 s | the picture stands still for 1.8 s (IT WAITS) | no calm box: nothing can lie over it
+line 8, 40.6 to 41.9 s: "not the cars on the road." | silence after it 0.4 s | the picture stands still for 1.3 s (IT WAITS) | calm box 948 x 342
+line 8, 41.9 to 44.6 s: "And electric includes plug-in hybrids." | silence after it 0.7 s | the picture stands still for 2.3 s (IT WAITS) | no calm box: nothing can lie over it
+line 9, 44.6 to 46.0 s: "Norway's normal is" | silence after it 0.5 s | the picture stands still for 1.0 s | no calm box: nothing can lie over it
+line 9, 46.0 to 49.8 s: "still the world's exception." | silence after it 2.2 s | the picture stands still for 3.3 s (IT WAITS) | calm box 390 x 876

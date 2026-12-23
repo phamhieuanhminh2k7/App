@@ -29,7 +29,7 @@ Each prints the plain path of its picture (`C:\Users\...\kinds-work\screen tutor
 - After an act say what changed, not what you did.
 - Follow **one thing** through: the same number or row asked about in the trouble ("paid? open?") and answered in the proof ("paid!").
 - 6 to 11 steps. Lines of 5 to 16 words. Commas and full stops where one breathes: captions are cut there.
-- Say only what you saw the page do. No filler to reach the length: a longer film needs one more act, not more words on the same picture.
+- Say only what you saw the page do, at a size one can see: walk the way first, then decide what it teaches. Say what a number means ("59 percent is left"). No filler to reach the length: a longer film needs one more act, not more words on the same picture.
 
 ## 3. The order
 ```json
@@ -46,7 +46,7 @@ Each prints the plain path of its picture (`C:\Users\...\kinds-work\screen tutor
 **The whole**
 - `title`: a small plate at the top, under 32 letters. `start`: a file from the app's folder, or an address.
 - `stage`: the page's size in its own pixels; it fills the picture's width, so narrower = larger letters. `[520, 580]` for pages with 14 to 16 px letters; high at most 1.13 x wide. A page that falls apart when narrow: up to `[700, 780]`, then use `near`.
-- `ready`: a name that must be there first. `prepare`: JavaScript before filming (example data). `pointer`: [x, y] where it starts: an empty place. `dark`: true for a dark page.
+- `ready`: a name that must be there first, one that `map` printed (or leave it out). `prepare`: JavaScript before filming, to press or scroll; it never changes how a real page looks. `pointer`: [x, y] where it starts: an empty place. `dark`: true for a dark page.
 - `open`: the first line; its picture is step number `show`, moving, from its act on. Choose a step in which much of the page moves, best the proof. `end`: a last line over the last picture.
 - `colors`: `ground`, `good`, `ink`, `accent`, `good_accent` as [r,g,b]. Leave them unless asked.
 
@@ -76,7 +76,9 @@ Each prints the plain path of its picture (`C:\Users\...\kinds-work\screen tutor
 - Not possible: the browser's own boxes (alert, file window), names inside an embedded frame, bot walls, a page that computes for seconds outside its own clock.
 - A long line on a short act stands still; a short line on a long act is silent: the check says which. Move words from one step to the next.
 - "Nothing moves for 5 s": a line that is too long on one picture. Cut it, or put a box on a later word (a box coming counts as movement), or do something there.
-- Longer than 3 seconds darkened looks gloomy: `"spot": false`.
+- Longer than 3 seconds darkened looks gloomy: `"spot": false` on every box of that stretch. A page with a dialog that darkens itself needs no `spot` at all.
+- A box without `on` comes only when the act is done: on a short line it is gone at once. Give it a word.
+- `good` belongs on the step that PROVES or finishes the fix, not on one in its middle.
 - A box on the last word is gone at once: put it on an earlier one.
 - The pointer rests where it last pressed, over the next picture: choose `point` so that it covers nothing.
 - A real program: say only what this page does today; names change.

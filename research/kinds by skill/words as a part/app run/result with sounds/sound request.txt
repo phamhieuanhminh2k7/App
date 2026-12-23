@@ -1,0 +1,7 @@
+SOUNDS
+- s2 | at 18.30 | one deep dry thud, like a heavy book dropped flat on a wooden table, no echo | 0.5 s | strong | "ninety-seven" lands, the biggest number in the film
+- s3 | at 26.15 | one single clock tick, dry and close, no ticking after it | 0.15 s | middle | it sits alone in the silence after "guess", before the answer
+- s4 | at 41.07 | a quick dry pen stroke across paper, one scratch | 0.35 s | soft | the word "cars" is struck out
+MUSIC
+- m1 | 0.0 to 22.4 | light plucked strings or soft marimba, sparse, gentle steady pulse, no drums, about 90 beats a minute, slowly getting fuller | far under the voice | stops as the question "So where was the whole world" begins, so the guess and the tick are bare
+- m2 | 27.0 to 44.4 | the same kind of sparse plucked sound, lower and calmer, soft held bass note beneath, no drums, about 80 beats a minute | far under the voice | comes in after the guess and fades out before the last sentence, which is left without music

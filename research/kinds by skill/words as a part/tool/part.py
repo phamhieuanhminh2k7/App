@@ -175,6 +175,7 @@ def scores(D, L, T, work):
         if not isinstance(x.get("screens"), list) or not x["screens"]: bad.append(f"{p['id']}: \"screens\" is missing"); continue
         W_ = [{**w, "s": max(0, w["s"] - p["f0"] / FPS), "e": max(.05, w["e"] - p["f0"] / FPS)} for w in p["words"]]; look = json.loads(json.dumps({**D.get("look", {}), **x.get("look", {})})); S = json.loads(json.dumps(x["screens"]))
         if any(isinstance(s, dict) and s.get("paint") and s["paint"] in ("code",) for s in S): bad.append(f"{p['id']}: no code"); continue
+        if p["how"] == "insert" and len(W_) > 2 and W_[1]["s"] - W_[0]["s"] <= .45: W_[1]["s"] = W_[0]["s"] + 1 / FPS      # the first two words come together: a lone "So" in an empty picture is a hole
         if p["how"] == "over":
             said = [re.sub(r"[\[\]{}*]", "", t).partition("=")[0] for s in S for ln in s.get("lines", []) for t in (ln if isinstance(ln, str) else ln.get("say") or "").split() if not t.startswith("[")]; said = [t for t in said if plain(t)]; keep, i = [], 0
             for t in said:
@@ -197,7 +198,7 @@ def check(D, L, T, work, base=None):
     for p in L:
         if p["id"] not in F: continue
         try: film = Q.Film(F[p["id"]]); b, t = film.check()
-        except (Q.Wrong, ValueError, KeyError, TypeError, IndexError, AttributeError) as e: bad.append(f"{p['id']}: " + (str(e) if isinstance(e, (Q.Wrong, ValueError)) else f"cannot be read: {type(e).__name__} {e}")); continue
+        except (Q.Wrong, ValueError, KeyError, TypeError, IndexError, AttributeError) as e: bad.append(f"{p['id']}: " + (str(e) if isinstance(e, (Q.Wrong, ValueError)) else f"cannot be read: {type(e).__name__} {e}")); F.pop(p["id"]); continue
         edge = (lambda s: "outside the picture or at its edge" in s and p["how"] == "over" and max(p["zone"][3] - 1400, 0) == 0 and p["zone"][0] >= 30 and p["zone"][2] <= W - 30)
         bad += [f"{p['id']}, {s}" for s in b if not edge(s)]; tell += [f"{p['id']}, {s}" for s in t if not re.match(r"\d+ screens", s) and "act their meaning" not in s]
         for s in film.screens:
@@ -304,7 +305,8 @@ def log_text(log, hits):
     t = lambda s: f"{s:.2f}"; return ("Taken by the words (nobody else puts anything there):\n" + "\n".join(f"- {t(x['from'])} to {t(x['to'])} s, {'the whole picture' if x['how'] == 'insert' else 'the box ' + str(x['box'])}: \"{x['words']}\" ({x['place']})" for x in log)
         , "What strikes or moves in the words' places, by second (strength 1 to 3):\n" + "\n".join(f"- {t(h['at'])} s, at \"{h['word']}\", {h['what']} ({h['strong']})" for h in hits))
 def pairs(old, new, png, every=2, w=132, L=()):
-    n = min(frames_of(old), frames_of(new)); N = list(range(FPS // 2, n, every * FPS)); h = w * 16 // 9; A, B = some(old, N, w, h), some(new, N, w, h); cols = 14; rows = -(-len(N) // cols); im = Image.new("RGB", (cols * (w + 4), rows * (2 * h + 34)), (120, 120, 120)); d = ImageDraw.Draw(im); f = ImageFont.truetype("arialbd.ttf", 14)
+    n = min(frames_of(old), frames_of(new)); N = sorted({*range(FPS // 2, n, every * FPS), *(p["f1"] - 4 for p in L if p["f1"] - 4 < n)});      # and each place when all its words stand: by chance alone one sees only its first word (a judge called two places empty for that)
+    h = w * 16 // 9; A, B = some(old, N, w, h), some(new, N, w, h); cols = 14; rows = -(-len(N) // cols); im = Image.new("RGB", (cols * (w + 4), rows * (2 * h + 34)), (120, 120, 120)); d = ImageDraw.Draw(im); f = ImageFont.truetype("arialbd.ttf", 14)
     for i, k in enumerate(N):
         x, y = i % cols * (w + 4), i // cols * (2 * h + 34); hit = any(p["f0"] <= k < p["f1"] for p in L); im.paste(Image.fromarray(A[k]), (x, y + 18)); im.paste(Image.fromarray(B[k]), (x, y + 22 + h)); d.text((x + 4, y + 1), f"{k / FPS:.1f} s" + ("  WORDS" if hit else ""), font=f, fill=(255, 230, 0) if hit else (255, 255, 255))
     im.save(png)
@@ -345,6 +347,7 @@ def onset(x):
 def place_sounds(film, R, files, out):
     """the owner's own files on the moments of the request, levelled against the voice. A row without a file stays silent, a file without a row is named. -> report"""
     v = samples(film); V = windows(v); talk = V[V > np.percentile(V, 90) * 10 ** (-23 / 20)] if len(V) and V.max() > 1e-5 else V[:0]; voice = float(np.median(talk)) if len(talk) else 0.0; mix = np.zeros_like(v); rep = {"voice level dB": round(db(voice), 1), "placed": [], "without a file": [], "not usable": [], "files without a row": []}; used = set()
+    if not files: rep["without a file"] = [x["id"] for x in R.get("moments", []) + R.get("music", [])]; rep["note"] = "no file was given: the film is as it was"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", film, "-c", "copy", out], check=True, **QUIET); return rep, mix
     if not voice: raise Wrong("the film has no voice to level against")
     def file_of(i):
         f = next((f for f in files if re.match(rf"{i}(?!\d)", os.path.basename(f), re.I)), None); f and used.add(f); return f

@@ -14,7 +14,7 @@ from flow import Broke, content, clock
 from flow_tools import tool, made, CHECKS
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); TOOL = "research/kinds by skill/screen tutorial/tool/tutorial.py"
 WORK = os.environ.get("TUTORIAL_HOME") or os.path.join(os.path.expanduser("~"), "kinds-work", "screen tutorial")
-VOICE, STYLE, FEWEST, MOST = "Charon", "a calm, friendly teacher, clear and brisk, no selling", 105, 160
+VOICE, STYLE, FEWEST, MOST = "Charon", "a calm, friendly teacher, clear and brisk, no selling", 105, 160; MOST_TRIED = 10
 QUIET = {"creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0)}
 mark = lambda *x: hashlib.sha1("\n".join(map(str, x)).encode("utf-8")).hexdigest()[:8]
 
@@ -46,6 +46,7 @@ def order_of(job, text):
     except ValueError as e: return None, f"the order is no valid JSON: {e}"
     if not isinstance(O, dict) or not isinstance(O.get("steps"), list) or not all(isinstance(s, dict) for s in O["steps"]): return None, "the order needs \"steps\", a list of {...}"
     page, stage = page_of(job); O["start"] = page; O.setdefault("stage", stage); O.pop("voice", None); site = urllib.parse.urlsplit(page).netloc
+    if re.search(r"style|innerHTML|insertAdjacent|outerHTML|\.remove\(|textContent\s*=[^=]|innerText\s*=[^=]", str(O.get("prepare") or "")): return None, "\"prepare\" changes how the page looks. The viewer must see the page as it is: prepare may only press or scroll (a message that is in the way: press its button)"
     for i, s in enumerate(O["steps"], 1):
         if s.get("do") == "goto" and urllib.parse.urlsplit(urllib.parse.urljoin(page, str(s.get("to")))).netloc != site: return None, f"step {i}: goto leaves the given site; stay on {site}"
     return O, ""
@@ -72,8 +73,16 @@ def tut_map(job, maker):
     page, stage = idea(job); safe.write_json(os.path.join(own(job), "page.json"), {"page": page, "stage": stage}); f = os.path.join(own(job), f"{work(job)} map.json"); safe.write_json(f, {"title": "map", "start": page, "stage": stage, "steps": [{"say": "Look.", "do": "look"}]}); job.tell("Opens the page")
     code, out = run(job, "map", os.path.relpath(f, APP), seconds=150)
     if code: raise Broke("the page could not be read: " + out[-300:])
-    m = re.search(r"picture: (.+)$", out, re.M); pic = os.path.join(own(job), "page.jpg"); shutil.copyfile(m[1].strip(), pic); L = [l for l in out.splitlines() if re.match(r"(CLICK|      )", l)]
-    return {**made(job, {"*": content(f"The page {page}, shown {stage[0]} x {stage[1]} large. What stands on it now, by the names an order may use (CLICK = something that can be pressed; x,y and size in the page's pixels):\n" + "\n".join(L[:110]), [pic])}), "said": f"{len(L)} named things on the page"}
+    pic = os.path.join(own(job), "page.jpg"); shutil.copyfile(re.search(r"picture: (.+)$", out, re.M)[1].strip(), pic)      # before the next map writes over it
+    # what every button does: each is pressed once on a fresh page, so that nobody has to guess what comes after it
+    G = safe.read_json(os.path.join(re.search(r"picture: (.+)$", out, re.M)[1].strip().rsplit(os.sep, 1)[0], "map.json")) or {}; T = [t for t in G.get("things", []) if t["clickable"] and not t.get("out") and t["kind"].split(":")[0] in ("button", "label", "summary", "select", "input") and "submit" not in t["kind"]][:MOST_TRIED]; at0 = {t["find"][0] for t in G.get("things", [])}; tried = []
+    for k, t in enumerate(T):
+        if t["kind"] == "select" or t["kind"].startswith("input:") and t["kind"] not in ("input:checkbox", "input:radio", "input:button"): continue
+        job.tell(f"Tries {t['find'][0]}", (k + 1) / (len(T) + 1)); safe.write_json(f, {"title": "map", "start": page, "stage": stage, "steps": [{"say": "Look *here*.", "do": "click", "at": t["find"][0], "see": {"js": "(window.__asked = (window.__asked || 0) + 1) > 1"}, "look": "all"}]}); c2, o2 = run(job, "map", os.path.relpath(f, APP), "1", seconds=150)
+        if c2: tried.append(f"{t['find'][0]}: could not be pressed ({o2.splitlines()[0][:160] if o2 else 'no answer'})"); continue
+        N = safe.read_json(os.path.join(re.search(r"picture: (.+)$", o2, re.M)[1].strip().rsplit(os.sep, 1)[0], "map.json"))["things"]; new = [t2["find"][0] + (f" [{t2['kind']}]" if t2["clickable"] else "") + (" (below: scroll to it)" if t2.get("out") else "") for t2 in N if t2["find"][0] not in at0]; tried.append(f"after {t['find'][0]}: new: {'; '.join(new)[:3500] or 'nothing with a name'}. Gone: {len(at0 - {t2['find'][0] for t2 in N})} things")
+    L = [l for l in out.splitlines() if re.match(r"(CLICK|      )", l)]
+    return {**made(job, {"*": content(f"The page {page}, shown {stage[0]} x {stage[1]} large. What stands on it now, by the names an order may use (CLICK = something that can be pressed; x,y and size in the page's pixels):\n" + "\n".join(L[:110]) + "\n\nEVERY BUTTON WAS PRESSED ONCE, each on a fresh page. What came:\n" + "\n".join(tried), [pic])}), "said": f"{len(L)} named things on the page"}
 def tut_path(job, out):
     bad = []
     for g, t in out.items():

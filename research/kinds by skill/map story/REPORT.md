@@ -1,5 +1,5 @@
 # Map story: report (23 and 24 December 2026)
-**What it is:** one film file; a tool draws a real globe (or the flat school map), a camera, lands that change colour, rise and move, routes, labels, subtitles, and lays the voice under it. Shapes: the world map inside a program installed on this PC (Proton VPN; made from Natural Earth, simplified, 18,700 points). Country names were added here. Of nine countries whose area I compared, eight are within 3% of the published one, India is 4% under. Antarctica is drawn roughly by hand. Whether these shapes may be used in a published video was not checked.
+**What it is:** one film file; a tool draws a real globe (or the flat school map), a camera, lands that change colour, rise and move, routes, labels, subtitles, and lays the voice under it. Shapes: Natural Earth itself (public domain; `tool/data/SOURCE.md`), countries 1:50m and claimed areas 1:10m, borders thinned to about 38,000 points by `tool/build_world.py`. The earlier source (a copy inside another installed program) is no longer read: the question before publishing is settled (24 December). The finished videos in this folder were made with the earlier shapes.
 
 **Proven (by pictures I opened, and numbers)**
 - The tool makes a 50-second film in 2 to 7 minutes. Its checker names faults to a worker who cannot see: a ship on land, an empty map, words cut off.

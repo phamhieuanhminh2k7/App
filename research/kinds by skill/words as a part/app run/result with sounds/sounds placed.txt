@@ -1,0 +1,9 @@
+5 of 5 rows have a sound.
+- voice level dB: -21.5
+- placed: [{"id": "m1", "file": "m1 feel good island.ogg", "from": 0.0, "to": 22.4, "under the voice dB": -20.1}, {"id": "m2", "file": "m2 feel good island.ogg", "from": 27.0, "to": 44.4, "under the voice dB": -20.3}, {"id": "s2", "file": "s2 book put down.ogg", "asked at": 18.3, "against the voice dB": -5.0, "long": 0.32}, {"id": "s3", "file": "s3 clock tick.wav", "asked at": 26.15, "against the voice dB": -9.0, "long": 0.2}, {"id": "s4", "file": "s4 pencil.ogg", "asked at": 41.07, "against the voice dB": -14.0, "long": 0.52}]
+- without a file: []
+- not usable: []
+- files without a row: []
+- turned down as a whole dB: 0.0
+- loudest point dB: -4.2
+- voice untouched where no sound lies: true

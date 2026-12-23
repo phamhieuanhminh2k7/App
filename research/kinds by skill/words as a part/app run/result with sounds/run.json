@@ -1,0 +1,90 @@
+{
+ "credits": 774,
+ "steps": {
+  "writer.0": {
+   "credits": 81,
+   "seconds": 49,
+   "tries": null
+  },
+  "judge.0": {
+   "credits": 21,
+   "seconds": 7,
+   "tries": null
+  },
+  "narrator.0": {
+   "credits": 12,
+   "seconds": 38,
+   "tries": null
+  },
+  "designer.0": {
+   "credits": 184,
+   "seconds": 80,
+   "tries": null
+  },
+  "draft.0": {
+   "credits": 0,
+   "seconds": 15,
+   "tries": null
+  },
+  "eyes.0": {
+   "credits": 109,
+   "seconds": 14,
+   "tries": null
+  },
+  "film.0": {
+   "credits": 0,
+   "seconds": 72,
+   "tries": null
+  },
+  "measure.0": {
+   "credits": 0,
+   "seconds": 14,
+   "tries": null
+  },
+  "alloc.0": {
+   "credits": 62,
+   "seconds": 21,
+   "tries": null
+  },
+  "ground.0": {
+   "credits": 0,
+   "seconds": 20,
+   "tries": null
+  },
+  "wordsmith.0": {
+   "credits": 107,
+   "seconds": 51,
+   "tries": null
+  },
+  "lay.0": {
+   "credits": 0,
+   "seconds": 9,
+   "tries": null
+  },
+  "wordeyes.0": {
+   "credits": 77,
+   "seconds": 12,
+   "tries": null
+  },
+  "joiner.0": {
+   "credits": 0,
+   "seconds": 72,
+   "tries": null
+  },
+  "sound.0": {
+   "credits": 46,
+   "seconds": 19,
+   "tries": null
+  },
+  "mixer.0": {
+   "credits": 0,
+   "seconds": 8,
+   "tries": null
+  },
+  "last.0": {
+   "credits": 75,
+   "seconds": 44,
+   "tries": null
+  }
+ }
+}

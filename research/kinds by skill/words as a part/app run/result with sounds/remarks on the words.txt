@@ -1,0 +1,5 @@
+## word_sheets_1 = place w2 0cb5fb28.png
+Place w2 works. The words are large and easy to read with the sound off, the key words "world" and "guess" stand out by size, and the change from the chart to blue and on to the World and Norway bars reads cleanly, with nothing covered or repeated.
+
+## word_sheets_2 = place w3 1d397e64.png
+Place w3 works and stays as you approved it: the words read at once, look like the same video, and the grey strike through "cars" shows the "not" while the word stays readable.

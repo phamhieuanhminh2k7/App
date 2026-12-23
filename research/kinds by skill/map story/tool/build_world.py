@@ -1,11 +1,13 @@
-# The world of the map tool: 217 shapes that lie on this PC (the map inside the installed program Proton VPN; by its companion file it is made from
-# Natural Earth, simplified) have no names. Each gets its name here by "which shape holds this known place". Writes world.json beside this file.
+# The world of the map tool, made ONLY from the two Natural Earth files in data/ beside this file (public domain, see data/SOURCE.md):
+# the countries (1:50m) and the areas somebody claims (1:10m). This gives each country our code, name, a place inside and its capital. Writes world.json beside this file.
 # usage (from the app's folder): python "research/kinds by skill/map story/tool/build_world.py"
-import json, os, sys, glob
+import json, math, os, sys
 from collections import Counter
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.stdout.reconfigure(encoding="utf-8")
-SRC = sorted(glob.glob(r"C:\Program Files\Proton\VPN\*\ProtonVPN.Client.Common.UI\Assets\Map\Data"))[-1]
-load = lambda n: json.load(open(os.path.join(SRC, n), encoding="utf-8"))["features"]
+DATA = os.path.join(HERE, "data"); COUNTRIES, DISPUTED = "ne_50m_admin_0_countries.geojson", "ne_10m_admin_0_disputed_areas.geojson"
+for n in (COUNTRIES, DISPUTED):
+    if not os.path.isfile(os.path.join(DATA, n)): sys.exit(f"The map's shapes are missing: put Natural Earth's {n} into {DATA} (data/SOURCE.md says where it comes from).")
+load = lambda n: json.load(open(os.path.join(DATA, n), encoding="utf-8"))["features"]
 # code | name | a place well inside: lon, lat | the capital: name, lon, lat
 T = """AF|Afghanistan|66,34|Kabul,69.17,34.53
 AL|Albania|20,41|Tirana,19.82,41.33
@@ -186,39 +188,64 @@ ZM|Zambia|27,-14|Lusaka,28.32,-15.39
 ZW|Zimbabwe|29.8,-19|Harare,31.05,-17.83
 BH|Bahrain|50.55,26.05|Manama,50.59,26.23"""
 def polys(g): return [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
-def inside(x, y, r):
-    c = False
-    for (a, b), (d, e) in zip(r, r[1:]):
-        if (b > y) != (e > y) and x < (d - a) * (y - b) / (e - b) + a: c = not c
-    return c
-hit = lambda P, x, y: any(inside(x, y, p[0]) and not any(inside(x, y, h) for h in p[1:]) for p in P)
-F = [[[[[round(c[0], 3), round(c[1], 3)] for c in r] for r in p] for p in polys(f["geometry"])] for f in load("Map.geojson")]
-own, C, miss = {}, {}, []
+def rounded(g): return [[[[round(c[0], 3), round(c[1], 3)] for c in r] for r in p] for p in polys(g)]
+# France's lands over the sea are countries of their own here: code, name, west, east, south, north
+FAR = (("GF", "French Guiana", -55, -51, 2, 6), ("RE", "Reunion", 55, 56, -22, -20), ("MQ", "Martinique", -62, -60.5, 14, 15), ("GP", "Guadeloupe", -62, -60.8, 15.6, 16.7), ("YT", "Mayotte", 44.9, 45.4, -13.1, -12.5))
+NAMES = {"EH": "Western Sahara", "XS": "Somaliland", "XC": "Northern Cyprus", "XJ": "Siachen", "GS": "South Georgia", "TF": "French Southern Lands", "AQ": "Antarctica", **{k: n for k, n, *_ in FAR}}
+OURS = {"Somaliland": "XS", "Northern Cyprus": "XC", "Siachen Glacier": "XJ"}                    # they have no code of their own in the source
+S, label = {}, {}
+for f in load(COUNTRIES):
+    p = f["properties"]; k = OURS.get(p["ADMIN"]) or p["ISO_A2_EH"]
+    if k == "-99": sys.exit(f"a country without a code: {p['ADMIN']}")
+    if p["ADMIN"] in (p["SOVEREIGNT"], *OURS) or k not in label: label[k] = (p["NAME"], [round(p["LABEL_X"], 2), round(p["LABEL_Y"], 2)])
+    for P in rounded(f["geometry"]):
+        x, y = P[0][0]; far = next((c for c, _, w, e, lo, hi in FAR if k == "FR" and w < x < e and lo < y < hi), k)
+        S.setdefault(far, []).append(P)
+C, miss = {}, []
 for row in T.split("\n"):
     k, name, at, cap = row.split("|"); x, y = map(float, at.split(",")); cn, cx, cy = cap.split(",")
-    got = [i for i, P in enumerate(F) if hit(P, x, y)]
-    if len(got) != 1 or got[0] in own: miss.append((k, name, got, [own.get(g) for g in got])); continue
-    own[got[0]] = k; C[k] = {"name": name, "capital": [cn, float(cx), float(cy)], "at": [x, y], "polys": F[got[0]]}
-# islands that lie as shapes of their own in the source: they belong to a country already named
-def put(k, test):
-    for i, P in enumerate(F):
-        x, y = P[0][0][0]
-        if i not in own and test(x, y): own[i] = k; C[k]["polys"] += P
-put("US", lambda x, y: x < -128 and y > 48 or x > 170 and y > 50); put("US", lambda x, y: -75 < x < -70 and 40 < y < 42)
-put("ES", lambda x, y: -19 < x < -12 and 27 < y < 30 or 1 < x < 5 and 38 < y < 41); put("PT", lambda x, y: -18 < x < -16 and 32 < y < 34)
-put("FR", lambda x, y: 8 < x < 10 and 41 < y < 44)
-for k, name, x, y in (("EH","Western Sahara",-8.68,27.66),("XS","Somaliland",48.94,11.26),("XC","Northern Cyprus",34.0,35.06),("WS","Samoa",-172.33,-13.47),("PF","French Polynesia",-149.32,-17.69),("KM","Comoros",43.47,-11.9),("RE","Reunion",55.8,-21.34),("MQ","Martinique",-60.83,14.49),("GP","Guadeloupe",-61.59,16.01),("DM","Dominica",-61.28,15.25),("GS","South Georgia",-37.1,-54.07),("TF","French Southern Lands",69.19,-49.11),("XJ","Siachen",77.05,35.11)):
-    for i, P in enumerate(F):
-        if i not in own and abs(P[0][0][0][0] - x) < .02 and abs(P[0][0][0][1] - y) < .02: own[i] = k; r = P[0][0]; C[k] = {"name": name, "capital": None, "at": [round(sum(c[0] for c in r) / len(r), 2), round(sum(c[1] for c in r) / len(r), 2)], "polys": P}
-left = [(i, F[i][0][0][0], len(F[i][0][0])) for i in range(len(F)) if i not in own]
-for i, _, _ in left: C[f"x{i}"] = {"name": "", "capital": None, "at": F[i][0][0][0], "polys": F[i]}
-# areas somebody claims, with their own shapes
+    if k not in S: miss.append(k); continue
+    C[k] = {"name": name, "capital": [cn, float(cx), float(cy)], "at": [x, y], "polys": S[k]}
+for k in S:
+    if k not in C: C[k] = {"name": NAMES.get(k) or label[k][0], "capital": None, "at": label.get(k, (0, S[k][0][0][0]))[1] if k not in {c for c, *_ in FAR} else S[k][0][0][0], "polys": S[k]}
+# The source has five times more points than a picture needs, and every point is drawn 30 times a second. Borders are thinned (Douglas-Peucker),
+# each stretch between two meeting points once and the same way for both neighbours, so that no gap opens between them.
+THIN = 0.03                                                                    # degrees: how far a thinned border may lie from the true one (about 3 km)
+def thin(rings):
+    near, ends = {}, set()
+    for r in rings:
+        for a, b in zip(r, r[1:]): near.setdefault(tuple(a), set()).add(tuple(b)); near.setdefault(tuple(b), set()).add(tuple(a))
+    ends = {p for p, n in near.items() if len(n) > 2}; done = {}
+    def far(p, a, b):
+        k = math.cos(math.radians((a[1] + b[1]) / 2)); ax, ay, dx, dy, px, py = a[0] * k, a[1], (b[0] - a[0]) * k, b[1] - a[1], p[0] * k, p[1]
+        u = max(0, min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy))) if dx or dy else 0
+        return math.hypot(px - ax - u * dx, py - ay - u * dy)
+    def line(L):
+        keep, todo = {0, len(L) - 1}, [(0, len(L) - 1)]
+        while todo:
+            i, j = todo.pop()
+            if j - i < 2: continue
+            d, m = max((far(L[m], L[i], L[j]), m) for m in range(i + 1, j))
+            if d > THIN: keep.add(m); todo += [(i, m), (m, j)]
+        return [L[i] for i in sorted(keep)]
+    def arc(L):
+        back = L[::-1] < L; key = tuple(map(tuple, L[::-1] if back else L))
+        if key not in done: done[key] = line([list(p) for p in key])
+        return done[key][::-1] if back else done[key]
+    for r in rings:
+        o = r[:-1]; cut = [i for i, p in enumerate(o) if tuple(p) in ends]
+        if len(cut) < 2:                                                      # a ring by itself (an island, or one neighbour round it): cut at two places both sides would choose
+            i = cut[0] if cut else min(range(len(o)), key=lambda i: o[i]); j = max(range(len(o)), key=lambda j: (far(o[j], o[i], o[i]), o[j])); cut = sorted({i, j})
+        o = o[cut[0]:] + o[:cut[0]]; cut = [c - cut[0] for c in cut] + [len(o)]; o = o + o[:1]; n = []
+        for a, b in zip(cut, cut[1:]): n += arc(o[a:b + 1])[:-1]
+        if len(n) >= 3: r[:] = n + n[:1]                                      # an island too small to thin stays as it is
+thin([r for c in C.values() for p in c["polys"] for r in p])
+# areas somebody claims, with their own shapes (one name may come in several pieces)
 D = {}
-for f in load("MapDisputedAreas.geojson"):
-    p = f["properties"]; D[p.get("BRK_NAME") or p.get("NAME")] = {"note": p.get("NOTE_BRK"), "at": [p["LABEL_X"], p["LABEL_Y"]], "polys": [[[[round(c[0], 3), round(c[1], 3)] for c in r] for r in q] for q in polys(f["geometry"])]}
-# Antarctica is not in the source: a rough drawn ring from memory (good for a view of the whole globe, never for a close one)
-ANT = [[-180,-78],[-165,-78.5],[-150,-77],[-135,-74.5],[-120,-74],[-105,-73],[-95,-73],[-80,-73],[-74,-70],[-67,-67],[-60,-64],[-57,-63.3],[-60,-67],[-61,-72],[-62,-75],[-50,-78],[-36,-78.5],[-25,-75],[-12,-71.5],[0,-70],[15,-69.5],[30,-69.3],[40,-68.5],[52,-66.3],[60,-67],[70,-69.5],[78,-68.5],[88,-66.5],[100,-66],[113,-66],[127,-66.5],[140,-66.7],[152,-68.5],[165,-70.5],[170,-72],[165,-77.5],[180,-78]]
-C["AQ"] = {"name": "Antarctica", "capital": None, "at": [60, -80], "polys": [[ANT + [[180, -90], [-180, -90], [-180, -78]]]], "rough": True}
+for f in load(DISPUTED):
+    p = f["properties"]; n = (p.get("BRK_NAME") or p.get("NAME")).strip("\ufeff "); P = rounded(f["geometry"]); r = P[0][0]
+    if n in D: D[n]["polys"] += P
+    else: D[n] = {"note": p.get("NOTE_BRK"), "at": [p["LABEL_X"], p["LABEL_Y"]] if p.get("LABEL_X") is not None else [round(sum(c[0] for c in r) / len(r), 2), round(sum(c[1] for c in r) / len(r), 2)], "polys": P}
 edges = Counter(tuple(sorted((tuple(a), tuple(b)))) for c in C.values() for p in c["polys"] for r in p for a, b in zip(r, r[1:]))
-json.dump({"about": "shapes: map data of an installed program (Natural Earth, simplified); names: build_world.py", "countries": C, "disputed": D}, open(os.path.join(HERE, "world.json"), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
-print("named", len(own), "of", len(F)); print("not found:", miss); print("left:", left); print("edges once/twice:", Counter(edges.values())); print(list(D))
+json.dump({"about": "shapes: Natural Earth (public domain), countries 1:50m, claimed areas 1:10m, see data/SOURCE.md; made by build_world.py", "countries": C, "disputed": D}, open(os.path.join(HERE, "world.json"), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
+print("countries", len(C), "claimed areas", len(D), "points", sum(len(r) for c in C.values() for p in c["polys"] for r in p)); print("in the table, not in the source:", miss); print("edges once/twice:", Counter(edges.values()))

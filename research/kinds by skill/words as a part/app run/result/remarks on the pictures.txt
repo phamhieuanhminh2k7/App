@@ -1,0 +1,11 @@
+## sheets_1 = sheet 1 6715ae31.png
+This sheet (0 to 13 seconds) works. The numbers and years match the table and the words, the 2011 question mark waits for the voice, and I found no clipped or overlapping text that a phone viewer would notice.
+
+## sheets_2 = sheet 2 97049b04.png
+This sheet works. The chart, the years and the percentages match what the voice says and the table, and the world answer and Norway 2016 are held back until their turn. The pale in-between values are only the animation running, and I saw no text that stays unreadable.
+
+## sheets_3 = sheet 3 a9003d9d.png
+This sheet works. The numbers match the table: World 25% in 2025, Norway 29% in 2016, China 53% and Norway 97% in 2025. Each one appears as the voice reaches it, and everything is readable on a phone.
+
+## sheets_4 = sheet 4 cffc4d51.png
+This sheet works. The two cards show that the figures count new cars sold, not cars on the road, and that plug-in hybrids are included. The closing chart shows Norway at 97% and the world at 25% for 2025, which matches the table.

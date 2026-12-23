@@ -179,6 +179,8 @@ Every check works in a folder of its own (Windows' temp folder) and deletes noth
 - A new check: set `APP_NOTE` to a file in its own folder BEFORE anything of `engine\` is imported; the rest follows from it. The app refuses to start otherwise.
 - `run_in_app*.py` in `research\` are no checks but paid runs: they name the real `projects\` on purpose (`PROJECTS_HOME`).
 
+**The seconds of the words are repaired (24 December, `engine\measure.py`)**: numbers are heard as words and matched, a word after a pause begins where the sound begins, and a word whose second was shared out carries `estimated` (not heard at all: also `guessed`). Check: `python tools\test_measure.py` (what the listener heard is kept in `tools\test_measure_heard.json`). Takes timed before keep their old `<take>.words.json` in `cache\voices` until that file is deleted.
+
 ## Build 2 (branch `build-2`, 2026-12-23)
 An agent working at two moments, asking back (an agent, or the owner), a question with choices and a guess, not now,
 expected credits with a warning and a ceiling, what switches itself off, the learner with its proposals, a note with its

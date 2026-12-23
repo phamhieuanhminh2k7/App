@@ -1,0 +1,14 @@
+{"look": {"font": "narrow", "ground": "dark", "text": "light", "colours": {"dark": "#191E2A", "light": "#F2E6D2", "blue": "#2A375F", "grey": "#6B737C", "accent": "#F2E6D2"}},
+ "places": [
+  {"id": "w1", "screens": [
+    {"poster": true, "lines": ["electric", "was the", "*rare*", "one."], "acts": [{"do": "shrink", "of": "rare", "at": "rare+8", "over": 14, "scale": 0.5, "ease": "soft"}]}
+  ], "sounds": {}},
+  {"id": "w2", "screens": [
+    {"poster": true, "ground": "blue", "lines": ["So where was", "the whole", "*world*", "that same year?"]},
+    {"poster": true, "enter": "cut", "ground": "blue", "lines": ["Take a", "*guess.*"]}
+  ], "sounds": {"guess.": "one soft clock tick"}},
+  {"id": "w3", "screens": [
+    {"poster": true, "lines": ["These numbers", "count", "*new* cars", "sold,"]},
+    {"poster": true, "enter": "cut", "lines": ["not the", "*cars*", "on the road."], "acts": [{"do": "strike", "of": "cars", "at": "cars+5", "over": 9, "colour": "grey"}]}
+  ], "sounds": {"cars": "a quick dry pen stroke crossing something out"}}
+]}

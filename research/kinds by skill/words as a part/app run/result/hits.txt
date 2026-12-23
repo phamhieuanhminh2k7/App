@@ -1,0 +1,12 @@
+What strikes or moves in the words' places, by second (strength 1 to 3):
+- 6.10 s, at "electric", the words take the whole picture (2)
+- 7.77 s, at "", the main picture comes back (1)
+- 22.43 s, at "So", the words take the whole picture (2)
+- 25.20 s, at "Take", the picture changes at once (2)
+- 25.50 s, at "guess.", the Words agent: one soft clock tick (3)
+- 27.03 s, at "", the main picture comes back (1)
+- 38.43 s, at "These", the words take the whole picture (2)
+- 39.65 s, at "cars", the Words agent: a quick dry pen stroke crossing something out (3)
+- 40.60 s, at "not", the picture changes at once (2)
+- 41.07 s, at "cars", a word is struck out (3)
+- 41.93 s, at "", the main picture comes back (1)

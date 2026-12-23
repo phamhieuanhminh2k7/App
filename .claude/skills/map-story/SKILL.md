@@ -9,7 +9,7 @@ One JSON file is the film; `map.mjs` draws it. `MS` = `research/kinds by skill/m
 ## 1. Paths, before anything
 - Work from the app's folder, with RELATIVE paths, in the Bash tool only. The full path has accents stored in an unusual way: a file written with the Write tool or a full path lands in a wrong twin folder. Write files with a heredoc or Python inside Bash.
 - To look at a picture: `cp` it to `C:\Users\Quan\kinds-work\map\look\<your name>\` and Read it there.
-- Map shapes: today's countries, about 18,700 points. Good from the whole globe down to a picture 150 km wide when nothing depends on the coast's detail. No lakes, rivers, old borders: old borders are your own points.
+- Map shapes: today's countries from Natural Earth (public domain; `MS/tool/data/SOURCE.md`), about 38,000 points after thinning, and about 100 claimed areas by name ("Bir Tawil", "Halayib Triangle"). Good from the whole globe down to a picture 150 km wide when nothing depends on the coast's detail. No lakes, rivers, old borders: old borders are your own points.
 
 ## 2. The way of working
 1. **Facts first.** Every number, date and place has a source. Claims like "the only", "the first", "the largest" are checked for the exception.

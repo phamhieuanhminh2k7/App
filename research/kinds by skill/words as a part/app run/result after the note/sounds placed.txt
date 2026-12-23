@@ -1,0 +1,7 @@
+No sound of yours was given: the film is as it was, with the voice only.
+- voice level dB: -21.5
+- placed: []
+- without a file: ["s2", "s3", "s4", "m1", "m2"]
+- not usable: []
+- files without a row: []
+- note: "no file was given: the film is as it was"
