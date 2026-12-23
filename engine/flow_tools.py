@@ -114,6 +114,15 @@ TOOLS = {}
 def tool(i, about, notes=False):
     def f(fn): TOOLS[i] = {"fn": fn, "about": about, "notes": notes}; return fn
     return f
+RUNS_CODE = False                                                             # a file of tools that runs what an agent wrote (code, a page, a command) says True here. One that has exec or eval in it counts as such without saying so
+def runs_code(i):
+    """does this tool, check or code run what an agent wrote on this PC? Asked before a project from a file is trusted (engine/desk.py)"""
+    for T in (TOOLS, CHECKS, BEFORE):
+        f = T.get(i) if isinstance(i, str) else None; f = f["fn"] if isinstance(f, dict) else f; m = sys.modules.get(getattr(f, "__module__", None) or "")
+        if not m: continue
+        with open(m.__file__, encoding="utf-8", errors="replace") as h: t = h.read()
+        if getattr(m, "RUNS_CODE", False) or re.search(r"(?<![\w.\"'(])(exec|eval|__import__)\(|\brunpy\b|\bimportlib\b", t): return True
+    return False
 def listing(): return [{"id": k, "about": v["about"]} for k, v in TOOLS.items()]
 def made(job, by_kind, text="", files=()):
     """a tool's results by the kind of what the step gives -> {resource id: content}"""

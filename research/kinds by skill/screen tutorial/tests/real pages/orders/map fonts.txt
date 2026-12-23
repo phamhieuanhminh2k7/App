@@ -1,0 +1,24 @@
+
+(map: 8 s)
+page: Browse Fonts - Google Fonts | picture: C:\Users\Quan\kinds-work\screen tutorial\real pages map fonts\map\p00000.jpg
+CLICK text=Fonts   [a] at 25,698 80x60 letters 24
+CLICK text=Noto   [a] at 164,698 80x60 letters 24
+CLICK text=Icons   [a] at 303,698 80x60 letters 24
+CLICK text=Knowledge   [a] at 441,698 80x60 letters 12
+CLICK text=FAQ   [a] at 580,698 80x60 letters 24
+CLICK text=Google Fonts   [a] at 16,20 48x48
+CLICK text=Search   or #mat-input-3   [input:text] at 120,32 445x24 letters 16
+CLICK text=Switch to dark theme   [button] at 573,20 48x48 letters 24
+CLICK text=View selected families   [button] at 621,20 48x48 letters 24
+CLICK text=Open Filters panel   [button] at 21,96 105x48 letters 14
+      #mat-button-toggle-0   [mat-button-toggle] at 513,95 51x49 letters 18
+CLICK text=Row layout   or #mat-button-toggle-0-button   [button] at 514,96 50x48 letters 18
+      #mat-button-toggle-1   [mat-button-toggle] at 563,95 51x49 letters 18
+CLICK text=Grid layout   or #mat-button-toggle-1-button   [button] at 564,96 50x48 letters 18
+      #mat-button-toggle-2   [mat-button-toggle] at 614,95 51x49 letters 18
+CLICK text=Sample layout   or #mat-button-toggle-2-button   [button] at 614,96 50x48 letters 18
+CLICK #main-content   [main] at 16,176 653x251948 letters 40
+CLICK text=arrow_forward_ios   [button] at 629,216 32x32 letters 16
+      #catalog-results   [div] at 16,311 653x251813 letters 40
+CLICK text=About these results   [button] at 567,311 102x40 letters 14
+CLICK text=Leave feedback   or #feedback-button   [button] at 0,642 48x48 letters 24

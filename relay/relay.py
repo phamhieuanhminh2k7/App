@@ -8,18 +8,33 @@
 # The id is the first part of the address: http://<id>.localhost:8870/ . So each PC's page is an origin of its own in the phone's browser.
 # A line, after "101": the relay writes {"ping":1} now and then, and the PC {"pong":1}. A request is one line of JSON {method, path, headers, length} and
 # the body; the PC says {"got":1} at once, then one line {status, headers, length} and the body. After that the line is free again.
-import os, re, sys, json, time, uuid, base64, hashlib, asyncio, argparse
+import os, re, sys, json, time, uuid, base64, hashlib, asyncio, argparse, ipaddress
+from urllib.parse import unquote
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import push
 MOST, PIECE, LINES = 8 << 20, 1 << 16, 32                                     # the largest body of one request (the page sends pieces of 4 MB); what is passed on at a time; lines per PC
 PING, GOT, WAIT, ANSWER, STALL = float(os.environ.get("RELAY_PING") or 20), 3, 8, 90, 120      # seconds: between pings; for "got"; for a PC that is coming back; for its answer; for a side that takes or gives nothing
+CROWD, EACH, QUEUE, RINGS = 2000, 100, 200, 120                               # connections at once: in all, and from one address; requests that wait for one PC; notifications of one PC in a minute
 HOP = {"connection", "keep-alive", "proxy-connection", "transfer-encoding", "upgrade", "te", "trailer", "content-length"}
-WORDS = {100: "Continue", 200: "OK", 204: "No Content", 206: "Partial Content", 400: "Bad Request", 401: "Unauthorized", 403: "Forbidden", 404: "Not Found", 405: "Method Not Allowed", 409: "Conflict", 413: "Content Too Large", 416: "Range Not Satisfiable", 503: "Service Unavailable"}
+WORDS = {100: "Continue", 200: "OK", 204: "No Content", 206: "Partial Content", 400: "Bad Request", 401: "Unauthorized", 403: "Forbidden", 404: "Not Found", 405: "Method Not Allowed", 409: "Conflict", 413: "Content Too Large", 416: "Range Not Satisfiable", 429: "Too Many Requests", 503: "Service Unavailable"}
 
 def ident(secret): return base64.b32encode(hashlib.sha256(b"phone relay " + secret.encode()).digest()).decode().lower()[:26]
 
 class No(Exception):
     def __init__(self, code, what): super().__init__(what); self.code = code
+def address(target):
+    """the path of a request -> its parts. The same as in engine/safe.py, line for line (the relay stands alone on its host): what can be read in two ways is refused"""
+    path = str(target or "").partition("?")[0]
+    if not re.fullmatch(r"/[!-~]*", path) or "#" in path: raise No(403, "This address is not read here.")
+    try: p = unquote(path, errors="strict")
+    except UnicodeDecodeError: raise No(403, "This address is not read here.") from None
+    parts = (p[:-1] if len(p) > 1 and p.endswith("/") else p)[1:].split("/")
+    if re.search(r"[\\%:\x00-\x1f\x7f]", p) or parts != [""] and any(not x.strip(" .") or x[-1] in " ." for x in parts): raise No(403, "This address is not read here.")
+    return parts
+def near(ip):
+    """this very machine: the web server that stands before the relay"""
+    try: return ipaddress.ip_address(ip).is_loopback
+    except ValueError: return False
 
 class Line:
     def __init__(self, r, w): self.r, self.w, self.free, self.at = r, w, False, time.monotonic()
@@ -45,6 +60,7 @@ class Pc:
                 line = self.idle.pop(); line.free = False
                 if not line.dead(): return line
                 self.drop(line)
+            if len(self.waiting) >= QUEUE: raise No(503, "Too much at once. Try again in a moment.")
             f = asyncio.get_running_loop().create_future(); self.waiting.append(f)
             try: await asyncio.wait_for(f, max(0.01, until - time.monotonic()))
             except asyncio.TimeoutError: raise No(503, "The PC is not connected now. It may be off or asleep.")
@@ -57,7 +73,7 @@ async def pipe(r, w, n):
         w.write(x); n -= len(x); await asyncio.wait_for(w.drain(), STALL)
 
 class Relay:
-    def __init__(self, a): self.a, self.pcs, self.sent = a, {}, {}; self.push = push.Push(a.home, a.contact or f"https://{a.domain}"); self.allow = os.path.join(a.home, "allowed.txt")
+    def __init__(self, a): self.a, self.pcs, self.sent, self.here, self.rings = a, {}, {}, {}, {}; self.push = push.Push(a.home, a.contact or f"https://{a.domain}"); self.allow = os.path.join(a.home, "allowed.txt")
     def may(self, i):
         """if home/allowed.txt is there, only the ids in it are served"""
         if not os.path.isfile(self.allow): return True
@@ -74,14 +90,16 @@ class Relay:
         return m[1], m[2], H, int(n)
     async def meet(self, r, w):
         """one connection: a PC's line, or a phone with one request after another"""
-        s = 20
+        s = 20; ip = str((w.get_extra_info("peername") or ("?",))[0]); self.here[ip] = self.here.get(ip, 0) + 1
         try:
+            if sum(self.here.values()) > CROWD or self.here[ip] > EACH and not near(ip): return
             while True:
-                how, path, H, n = await self.head(r, s); s = 75
+                how, path, H, n = await self.head(r, s); s = 75; part = address(path)      # read once: every decision below is made with these parts
                 if n > MOST: raise No(413, "This is too much at once.")
-                if path == "/relay/line": return await self.line(r, w, H)
+                H["x-from"] = (H.get("x-forwarded-for", "").split(",")[-1].strip() if near(ip) else "")[:60] or ip      # who asks, for the PC's count of wrong codes; what a phone writes there itself is thrown away
+                if part == ["relay", "line"]: return await self.line(r, w, H)
                 if H.get("expect", "").lower() == "100-continue": w.write(b"HTTP/1.1 100 Continue\r\n\r\n")
-                if path.split("?")[0].startswith("/relay/"): await self.own(how, path, H, n, r, w)
+                if part[0] == "relay": await self.own(how, "/" + "/".join(part), H, n, r, w)
                 else: await self.carry(how, path, H, n, r, w)
                 if H.get("connection", "").lower() == "close": return
         except No as e:
@@ -89,6 +107,8 @@ class Relay:
             except Exception: pass
         except (asyncio.IncompleteReadError, asyncio.LimitOverrunError, asyncio.TimeoutError, ConnectionError, OSError, ValueError): pass
         finally:
+            self.here[ip] -= 1
+            if not self.here[ip]: del self.here[ip]
             try: w.close()
             except Exception: pass
     async def drain(self, r):
@@ -151,7 +171,9 @@ class Relay:
         if (how, path) == ("GET", "/relay/ok"): return await self.say(w, 200, {"ok": True, "pcs": sum(bool(p.lines) for p in self.pcs.values())})
         if (how, path) == ("GET", "/relay/push"): return await self.say(w, *((200, {"key": self.push.key}) if self.push.key else (503, self.push.problem)))
         if (how, path) == ("POST", "/relay/notify"):
-            i = self.pc_of(H)
+            i = self.pc_of(H); now = time.monotonic(); L = [t for t in self.rings.get(i, []) if t > now - 60]
+            if len(L) >= RINGS: raise No(429, "Too many notifications. Try again in a minute.")
+            self.rings[i] = [*L, now]; self.rings = {k: v for k, v in self.rings.items() if v[-1] > now - 60}
             try: a = json.loads(body); to = a["to"][:20]; words = {k: str(a.get(k) or "")[:300] for k in ("title", "body", "tag", "open")}
             except (ValueError, KeyError, TypeError): raise No(400, "This is not a notification.")
             if not self.push.key: return await self.say(w, 503, self.push.problem)

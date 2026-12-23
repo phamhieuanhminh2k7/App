@@ -1,0 +1,59 @@
+
+(map: 11 s)
+page: tldraw • very good free whiteboard | picture: C:\Users\Quan\kinds-work\screen tutorial\real pages map tldraw\map\p00000.jpg
+      #root   [div] at 0,0 700x770 letters 12
+CLICK text=tldraw   [div] at 0,0 700x770 letters 12
+CLICK text=Build with the tldraw SDK   [a] at 486,725 180x31 letters 12
+CLICK text=Dismiss   [button] at 666,726 28x28
+CLICK text=tldraw.dev   [a] at 2,2 88x40
+CLICK text=Page menu   or #radix-_r_1_   [button] at 86,4 40x40
+CLICK text=Share   [button] at 533,4 40x40
+CLICK text=Sign in to share   [button] at 575,6 121x36 letters 12
+CLICK text=Color   [div] at 544,48 148x112
+CLICK text=Color — Black (selected)   [button] at 544,48 40x40
+CLICK text=Color — Grey   [button] at 580,48 40x40
+CLICK text=Color — Light violet   [button] at 616,48 40x40
+CLICK text=Color — Violet   [button] at 652,48 40x40
+CLICK text=Color — Blue   [button] at 544,84 40x40
+CLICK text=Color — Light blue   [button] at 580,84 40x40
+CLICK text=Color — Yellow   [button] at 616,84 40x40
+CLICK text=Color — Orange   [button] at 652,84 40x40
+CLICK text=Color — Green   [button] at 544,120 40x40
+CLICK text=Color — Light green   [button] at 580,120 40x40
+CLICK text=Color — Light red   [button] at 616,120 40x40
+CLICK text=Color — Red   [button] at 652,120 40x40
+CLICK text=Opacity — 100%   [span] at 662,172 18x18
+CLICK text=Fill — None (selected)   [button] at 544,212 40x40
+CLICK text=Fill — Semi   [button] at 580,212 40x40
+CLICK text=Fill — Solid   [button] at 616,212 40x40
+CLICK text=Fill   [button] at 652,212 40x40
+CLICK text=Dash   [div] at 544,252 148x40
+CLICK text=Dash — Draw (selected)   [button] at 544,252 40x40
+CLICK text=Dash — Dashed   [button] at 580,252 40x40
+CLICK text=Dash — Dotted   [button] at 616,252 40x40
+CLICK text=Dash — Solid   [button] at 652,252 40x40
+CLICK text=Size   [div] at 544,292 148x40
+CLICK text=Size — Small   [button] at 544,292 40x40
+CLICK text=Size — Medium (selected)   [button] at 580,292 40x40
+CLICK text=Size — Large   [button] at 616,292 40x40
+CLICK text=Size — Extra large   [button] at 652,292 40x40
+CLICK text=Navigation   [div] at 0,730 60x40 letters 12
+CLICK text=Zoom — 100%   or #radix-_r_t_   [button] at 0,730 60x40 letters 12
+CLICK text=Undo — Ctrl + Z   [button] at 141,674 40x40
+CLICK text=Redo — Ctrl + Shift + Z   [button] at 177,674 40x40
+CLICK text=Delete — ⌫   [button] at 213,674 40x40
+CLICK text=Duplicate — Ctrl + D   [button] at 249,674 40x40
+CLICK text=Comment — C   [button] at 285,674 40x40
+CLICK text=Actions   [button] at 321,674 40x40
+CLICK text=Tools   [div] at 131,714 438x48
+      #_r_17__main   [div] at 131,714 400x48
+CLICK text=Select — V   [button] at 131,714 48x48
+CLICK text=Hand — H   [button] at 175,714 48x48
+CLICK text=Draw — D   [button] at 219,714 48x48
+CLICK text=Eraser — E   [button] at 263,714 48x48
+CLICK text=Arrow — A   [button] at 307,714 48x48
+CLICK text=Text — T   [button] at 351,714 48x48
+CLICK text=Note — N   [button] at 395,714 48x48
+CLICK text=Media — Ctrl + U   [button] at 439,714 48x48
+CLICK text=Rectangle — R   [button] at 483,714 48x48
+CLICK text=More   [button] at 529,714 40x48

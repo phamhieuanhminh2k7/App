@@ -1,0 +1,6 @@
+
+(map: 3 s)
+page: Squoosh | picture: C:\Users\Quan\kinds-work\screen tutorial\real pages map squoosh\map\p00000.jpg
+      #app   [div] at 0,0 700x770 letters 22
+CLICK text=Paste   [button] at 355,381 37x19 letters 14
+CLICK text=Install   [button] at 585,12 89x44 letters 19

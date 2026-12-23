@@ -1,0 +1,10 @@
+
+(map: 11 s)
+page: Best JSON Formatter and JSON Validator: Online JSON Formatter | picture: C:\Users\Quan\kinds-work\screen tutorial\real pages map json\map\p00000.jpg
+      #page-top   [body] at 0,0 685x16019 letters 20
+CLICK #default_file   or input[name="userfile"]   [input:file] at 0,0 341x26 letters 18
+CLICK text=Toggle navigation   [button] at 627,8 43x33
+      #flymessage   [div] at 685,710 343x50 letters 20
+      #inputdiv   [div] at 10,42 665x678 letters 14
+CLICK text=1 Ln:1Col:1   or #inputeditor   [div] at 10,42 650x678 letters 14
+CLICK text=Upload Data   [button] at 25,725 635x35 letters 20

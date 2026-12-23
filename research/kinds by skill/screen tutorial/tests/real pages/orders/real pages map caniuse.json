@@ -1,0 +1,1 @@
+{"title": "caniuse", "start": "https://caniuse.com/", "stage": [700, 770], "ready": "input", "steps": [{"say": "Look at this page.", "do": "look"}]}

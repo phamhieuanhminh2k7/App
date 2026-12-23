@@ -1,0 +1,255 @@
+{
+ "title": "every act",
+ "times": "all times.json",
+ "look": {
+  "colours": {
+   "night": "#12131A"
+  }
+ },
+ "screens": [
+  {
+   "lines": [
+    "grow this",
+    "*big*",
+    "word"
+   ],
+   "acts": [
+    {
+     "do": "grow",
+     "of": "big"
+    },
+    {
+     "do": "dim",
+     "of": [
+      "grow",
+      "this"
+     ],
+     "at": "word"
+    }
+   ],
+   "enter": "cut"
+  },
+  {
+   "lines": [
+    "*fall*",
+    "down and",
+    "*shake* here"
+   ],
+   "acts": [
+    {
+     "do": "fall",
+     "of": "fall",
+     "at": "down"
+    },
+    {
+     "do": "shake",
+     "of": "shake"
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "left"
+   }
+  },
+  {
+   "lines": [
+    "*split*",
+    "it in half",
+    "now"
+   ],
+   "acts": [
+    {
+     "do": "split",
+     "of": "split",
+     "at": "half"
+    }
+   ],
+   "enter": {
+    "how": "turn",
+    "to": "left"
+   }
+  },
+  {
+   "lines": [
+    "no",
+    {
+     "say": "strike that",
+     "size": "l"
+    },
+    "word out"
+   ],
+   "acts": [
+    {
+     "do": "strike",
+     "of": "that",
+     "at": "out"
+    }
+   ],
+   "marks": [
+    {
+     "do": "ring",
+     "of": "word"
+    }
+   ],
+   "enter": {
+    "how": "zoom",
+    "from": "split"
+   },
+   "ground": "night",
+   "text": "paper"
+  },
+  {
+   "lines": [
+    "*again*",
+    "and again",
+    "and again"
+   ],
+   "acts": [
+    {
+     "do": "repeat",
+     "of": "again#3",
+     "n": 3,
+     "at": "again#3+4"
+    }
+   ],
+   "enter": {
+    "how": "wipe",
+    "to": "right"
+   }
+  },
+  {
+   "lines": [
+    {
+     "say": "letters",
+     "in": "letters",
+     "size": "fill"
+    },
+    "*scatter*",
+    "all away"
+   ],
+   "acts": [
+    {
+     "do": "scatter",
+     "of": "scatter",
+     "at": "away"
+    }
+   ],
+   "enter": "push"
+  },
+  {
+   "lines": [
+    "*press* it",
+    "flat and",
+    {
+     "say": "stretch",
+     "size": "l",
+     "in": "stretch"
+    },
+    "wide"
+   ],
+   "acts": [
+    {
+     "do": "press",
+     "of": "press",
+     "at": "flat"
+    },
+    {
+     "do": "stretch",
+     "of": "wide",
+     "at": "wide+6"
+    }
+   ],
+   "marks": [
+    {
+     "do": "box",
+     "of": "stretch"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "count to",
+    {
+     "row": "count",
+     "from": 1,
+     "to": 1000,
+     "at": "count",
+     "until": "thousand",
+     "over": 24,
+     "h": 260,
+     "colour": "paper"
+    },
+    "a thousand",
+    {
+     "row": "dots",
+     "n": 30,
+     "lit": 7,
+     "cols": 10,
+     "h": 260,
+     "at": "to",
+     "until": "people",
+     "colour": "ink"
+    },
+    "people"
+   ],
+   "enter": {
+    "how": "flood",
+    "from": "stretch"
+   },
+   "ground": "accent",
+   "text": "paper"
+  },
+  {
+   "lines": [
+    "then the",
+    "[people]",
+    {
+     "say": "*camera*",
+     "turn": -8,
+     "xy": [
+      540,
+      1200
+     ],
+     "size": 170
+    },
+    "moves in"
+   ],
+   "camera": [
+    {
+     "at": "camera",
+     "zoom": 1.6,
+     "on": "camera",
+     "turn": 8
+    },
+    {
+     "at": "in",
+     "do": "shake"
+    }
+   ],
+   "shapes": [
+    {
+     "kind": "arrow",
+     "x": 200,
+     "y": 300,
+     "x2": 600,
+     "y2": 420,
+     "at": "then",
+     "colour": "ink"
+    },
+    {
+     "kind": "circle",
+     "x": 800,
+     "y": 400,
+     "r": 70,
+     "at": "the",
+     "moves": [
+      {
+       "at": "moves",
+       "dy": 200
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

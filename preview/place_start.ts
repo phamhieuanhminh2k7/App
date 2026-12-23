@@ -42,7 +42,7 @@ function projects() {
 async function bring() {
   busy = true;
   try {
-    const f = await g.post("desk/import_look", { pick: true }); if (!f?.ok || !await question(`Import "${f.project}"?`, `${f.agents} agent${f.agents === 1 ? "" : "s"}. Its agents' instructions will run on this PC.`, "Import")) return;
+    const f = await g.post("desk/import_look", { pick: true }); if (!f?.ok || !await question(`Import "${f.project}"?`, `${f.agents} agent${f.agents === 1 ? "" : "s"}. Nothing of it runs until you trust it.`, "Import")) return;
     let a = await g.post("desk/import", { file: f.file }); while (a && !a.ok && a.exists) { const n = await question(a.why, "", "Import", "Name", a.as); if (!n) return; a = await g.post("desk/import", { file: a.file, as: n }); }
     if (!a?.ok) return; await list.load(); list.go("skill", a.project); if (a.lacks?.length) g.note(`Missing on this PC: ${a.lacks.join(", ")}`);
   } finally { busy = false; }

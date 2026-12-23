@@ -6,11 +6,11 @@
 #   phone: the door's Phone (uses .home, .server, .port, .who(token), .d["phones"], .state(), and .told() when the connection comes or goes). Kept in its home: link.json (relay, secret, key, the phones that want
 #   notifications, what they were told).
 import os, sys, ssl, hmac, json, time, base64, socket, hashlib, secrets, threading, http.client
-from urllib.parse import urlparse, unquote
+from urllib.parse import urlparse
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import safe
 IDLE, MOST, BODY, WINDOW = 4, 16, 8 << 20, 300                                # free lines kept open; lines at most; the largest body; how old a signature may be, in seconds
-PASS = ("x-phone", "content-type", "range", "if-range", "user-agent"); HOP = {"connection", "keep-alive", "transfer-encoding", "content-length", "server", "date"}
+PASS = ("x-phone", "content-type", "range", "if-range", "user-agent", "x-from"); HOP = {"connection", "keep-alive", "transfer-encoding", "content-length", "server", "date"}
 MANY = 5000                                                                   # how many notifications are remembered as told
 QUIET, LOOK = 50, 8                                                           # a line on which no ping came for so long is dead; seconds between two looks for news
 
@@ -135,9 +135,11 @@ class Link:
                 s.sendall(x); m -= len(x)
         finally: c.close()
     def check(self, how, path, H, body):
-        """-> the part after /phone/, or None for the page's own files. The path is read exactly as the door reads it"""
-        part = unquote(urlparse(path).path).strip("/").split("/")
-        if part[0] != "phone": return None
+        """-> the part after /phone/, or None for the page's own files. The path is read exactly as the door reads it (safe.address), and what can be read in two ways goes no further"""
+        if how not in ("GET", "POST", "PUT", "OPTIONS"): raise Refused(403, "The PC does not know this.")
+        try: part = safe.address(path)
+        except safe.Crooked as e: raise Refused(403, str(e))
+        if part[0].lower() != "phone": return None
         what = "/".join(part[1:])
         if how == "OPTIONS" or how == "GET" and what in ("preview", "poster") and not H.get("x-phone"): return what      # a picture or a film with its ticket: the door looks at that
         try: at, once, mac = H.get("x-away", "").split("."); t = int(at)

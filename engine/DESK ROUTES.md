@@ -44,6 +44,8 @@ and per step state, credits, seconds, error; per thing state and version), `sett
 **POST /desk/export** `{project, folder?}` or `{project, pick: true}` (Windows asks where) -> `{ok, file, name, holds, left_out}`; `{ok: false}` = nothing chosen.
 **POST /desk/import_look** `{pick: true}` or `{file}` -> `{ok, file, project, agents}`: only a look, nothing is taken in. Ask him, then send `file` to import.
 `POST /reveal {project_file: file}` shows a file exported since the start in its folder.
+**POST /desk/trust_look** `{project}` -> `{ok, project, sign, agents, tools, code, say}`: for a project that came from a file and is not trusted yet (`outside: true` in `/flow/skills` and `/flow/skill`): what could run with his yes, in words (`say`). `code`: its tools run program code that its agents write.
+**POST /desk/trust** `{project, sign}` -> `{ok, project}`: his yes, for exactly what `sign` was given for. Until then nothing of it runs: no video, no test, no chat.
 **POST /desk/import** `{file, as?}` or `{pick: true, as?}` -> `{ok, project, lacks}` or `{ok: false, why, exists, as, file}`: the name is taken;
 send again with `file` and `as` (a free name is proposed). `lacks`: tools and files this app does not have.
 

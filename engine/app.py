@@ -5,6 +5,7 @@
 import os, re, sys, io, json, time, glob, uuid, base64, queue, shutil, socket, secrets, argparse, ctypes, threading, subprocess, urllib.request, urllib.error
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs, unquote
+BODY = 128 << 20                                                              # the largest message of a page: drawn marks go along as pictures
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import places; APP = os.path.dirname(HERE); PAGE = os.path.join(APP, "preview"); NOTE = places.NOTE      # APP_NOTE: a test copy of the app has its own state
 from PIL import Image, ImageDraw, ImageOps
 from preview import Show, script
@@ -13,7 +14,7 @@ from changes import History
 from chat import Chat, FIRST, same, program, size, in_words
 from claude_info import Info
 from library import Settings
-import render, library, diary, crew, credits, skills, workflow, skills_ui as SU, flow_app, phone_app, lead, desk
+import safe, render, library, diary, crew, credits, skills, workflow, skills_ui as SU, flow_app, phone_app, lead, desk
 from skill_chat import SkillChat
 CHAT_EVENTS = ("chat", "chat_all", "busy", "live", "behind", "resume", "choice")
 from media import font
@@ -39,7 +40,7 @@ class App:
     def __init__(self, port):
         if bool(os.environ.get("APP_NOTE")) != places.COPY: raise RuntimeError("APP_NOTE has to be set before anything of the engine is imported: this copy would work in the real folders")
         self.port, self.key = port, secrets.token_urlsafe(24); self.address = f"http://127.0.0.1:{port}"; self.ears, self.guard, self.change = [], threading.Lock(), threading.RLock()
-        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.crew = None; self.news = []; self.mine = []; self.awake = False; self.picked = set(); self.skill_chats = {}; self.panel_key = None; self.flows = flow_app.Flows(self); self.phone = phone_app.Phone(self, os.path.dirname(NOTE)); self.lead = lead.Lead(self, os.path.dirname(NOTE)); self.desk = desk.Desk(self, os.path.dirname(NOTE))
+        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.crew = None; self.news = []; self.mine = []; self.awake = False; self.picked = set(); self.folders_picked = set(); self.skill_chats = {}; self.panel_key = None; self.flows = flow_app.Flows(self); self.phone = phone_app.Phone(self, os.path.dirname(NOTE)); self.lead = lead.Lead(self, os.path.dirname(NOTE)); self.desk = desk.Desk(self, os.path.dirname(NOTE))
         try: d = json.load(open(NOTE, encoding="utf-8"))
         except (OSError, ValueError): d = {}
         self.work = d.get("work") or ""; self.recent = d.get("recent") or ([self.work] if self.work else [])      # the folder Claude works in, and the ones before it
@@ -94,6 +95,7 @@ class App:
     def folders(self): return {"type": "folder", "work": self.work, "recent": [f for f in self.recent if f == self.work or os.path.isdir(f)], "elsewhere": self.chat.elsewhere() if self.chat else []}
     def work_in(self, folder):
         """stays until the owner chooses another one, also after the app was closed"""
+        if safe.network(folder) and not self.chosen(folder) and str(folder).replace("\\", "/") not in self.recent: raise check.Refused("Choose this folder in the window.")
         folder = os.path.abspath(str(folder)).replace("\\", "/")
         if not os.path.isdir(folder): raise check.Refused(f"there is no folder {folder}")
         with self.change:
@@ -106,17 +108,26 @@ class App:
         try: r = subprocess.run([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(HERE, "pick.py"), what, begin or self.work or os.path.expanduser("~")], capture_output=True, text=True, encoding="utf-8")
         finally: self.picking.release()
         if r.returncode: print("pick:", r.stderr, flush=True); raise check.Refused("The window to choose could not be opened.")
-        got = [x for x in r.stdout.splitlines() if x.strip()]; self.picked |= {same(os.path.realpath(x)) for x in got}; return got
+        got = [x for x in r.stdout.splitlines() if x.strip()]; self.picked |= {same(y) for x in got for y in (x, os.path.realpath(x))}; self.folders_picked |= {same(y) for x in got if os.path.isdir(x) for y in (x, os.path.realpath(x))}; return got
     def may(self, path, writing=False):
         """nothing outside the app's folders, the chosen work folder, or what the owner chose in a window of Windows is read or written because a page or a tool said so
         (writing: only the app's skills folder, the work folder, or a place chosen in the window "Save a copy")"""
         p = str(path or "").strip().strip('"')
         if not p: raise check.Refused("choose a file first")
+        no = check.Refused(f"I only use files from this app, from the folder Claude works in, or ones you choose in the window: {os.path.basename(p) or p}")
+        if safe.network(p) and not self.chosen(p) and not (self.work and safe.network(self.work) and same(p).startswith(same(self.work).rstrip("\\/") + os.sep)): raise no      # told from the text: only to look would make Windows call the other machine
         q = same(os.path.realpath(os.path.abspath(p)))
         roots = [places.SKILLS, *([self.work] if self.work else [])] if writing else [APP, places.PROJECTS, places.SKILLS, *([self.work] if self.work else [])]
         inside = lambda r: q == r or q.startswith(r.rstrip("\\/") + os.sep)
+        if self.secret(q): raise no
         if any(inside(same(os.path.realpath(r))) for r in roots) or q in self.picked or any(inside(d) for d in self.picked if os.path.isdir(d)): return p.replace("\\", "/")
-        raise check.Refused(f"I only use files from this app, from the folder Claude works in, or ones you choose in the window: {os.path.basename(p) or p}")
+        raise no
+    def chosen(self, path):
+        """he chose this very file (or a folder it lies in) in a window of Windows since the app started. Told from the text alone"""
+        q = same(str(path or "").strip().strip('"') or "?"); return q in self.picked or any(q.startswith(d.rstrip("\\/") + os.sep) for d in self.folders_picked)
+    def secret(self, q):
+        """the files that hold a key: no page and no tool gets them as a file"""
+        home = os.path.dirname(NOTE); return q in {same(os.path.realpath(f)) for f in (NOTE, os.path.join(home, "phone.json"), os.path.join(home, "phone", "link.json"), skills.KEYF, SU.key_state()["path"]) if f and not safe.network(f)}
     # ---------- files for Claude ----------
     def give(self, path, copied=False):
         """a file the owner adds to the next message. A chosen file stays where it is; a dropped or pasted one was copied into the video's folder"""
@@ -126,13 +137,13 @@ class App:
         try:
             if kind == "picture":
                 with Image.open(path) as im: im = ImageOps.exif_transpose(im).convert("RGBA"); im.thumbnail((480, 480)); out = Image.new("RGB", im.size, (255, 255, 255)); out.paste(im, mask=im.getchannel("A")); out.save(thumb, quality=85)
-            elif kind == "video": subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-ss", "1", "-i", path, "-frames:v", "1", "-vf", "scale=480:-2", thumb], timeout=20, stderr=subprocess.DEVNULL)
+            elif kind == "video": subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-ss", "1", *safe.SAFE_IN, "-i", path, "-frames:v", "1", "-vf", "scale=480:-2", thumb], timeout=20, stderr=subprocess.DEVNULL)
         except (OSError, ValueError, subprocess.SubprocessError, Image.DecompressionBombError):
             if kind == "picture": kind = "file"                              # a picture only by its name
         f = {"id": i, "name": os.path.basename(path), "kind": kind, "size": os.path.getsize(path), "path": path, "copied": copied, "thumb": i + ".jpg" if os.path.exists(thumb) else ""}; self.files[i] = f; return f
     def place_for(self, d, name, length):
         """where a file that is copied into the video's folder d goes: a clean name, never over one that is there"""
-        name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", os.path.basename(str(name).replace("\\", "/"))).strip(" .")[-120:] or "file"; folder = os.path.join(d, "files"); os.makedirs(folder, exist_ok=True)
+        name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", os.path.basename(str(name).replace("\\", "/"))).strip(" .")[-120:].strip(" .") or "file"; name = f"_{name}" if safe.device(name) else name; folder = os.path.join(d, "files"); os.makedirs(folder, exist_ok=True)
         if length > shutil.disk_usage(folder).free - 2e9: raise check.Refused(f"There is not enough free space on the disk for {name} ({size(length)}).")
         stem, ext = os.path.splitext(name); path, n = os.path.join(folder, name), 2
         while os.path.exists(path): path = os.path.join(folder, f"{stem} {n}{ext}"); n += 1
@@ -195,6 +206,7 @@ class App:
         if s.problem: raise check.Refused(s.problem)
         if not s.plan: raise check.Refused("The video is still being opened. Try again in a moment.")
         if not any(t["items"] for t in s.plan["tracks"]): raise check.Refused("there is nothing in this video yet")
+        if folder and safe.network(folder) and not self.chosen(folder) and same(folder) != same(self.out()): raise check.Refused("Choose this folder in the settings first.")
         folder = os.path.abspath(folder or self.out()).replace("\\", "/"); name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "", str(name or s.plan["title"]).strip()); name = re.sub(r"\.mp4$", "", name, flags=re.I).strip(" .")[:120] or "video"
         try: os.makedirs(folder, exist_ok=True)
         except OSError: raise check.Refused(f"This folder cannot be used: {folder}")
@@ -243,10 +255,10 @@ class App:
     def small_copy(self, f, work, most=28.5):
         """a copy under 30 MB, so it can be sent to the phone. most: megabytes"""
         try:
-            long = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True, timeout=60).stdout); rate = min(6000, int(most * 8000 / long) - 128); to, log = free(f[:-4] + "_phone.mp4"), os.path.join(work, "two")
+            long = float(subprocess.run(["ffprobe", "-v", "error", *safe.SAFE_IN, "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True, timeout=60).stdout); rate = min(6000, int(most * 8000 / long) - 128); to, log = free(f[:-4] + "_phone.mp4"), os.path.join(work, "two")
             if os.path.getsize(f) < most * 1e6: shutil.copyfile(f, to); return True
             for n, out in ((1, ["-an", "-f", "null", "NUL"]), (2, ["-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", to])):
-                if subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", f, "-vf", "scale='if(gt(iw,ih),-2,720)':'if(gt(iw,ih),720,-2)'", "-c:v", "libx264", "-preset", "medium", "-b:v", f"{rate}k", "-pass", str(n), "-passlogfile", log, *out]).returncode: return False
+                if subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", *safe.SAFE_IN, "-i", f, "-vf", "scale='if(gt(iw,ih),-2,720)':'if(gt(iw,ih),720,-2)'", "-c:v", "libx264", "-preset", "medium", "-b:v", f"{rate}k", "-pass", str(n), "-passlogfile", log, *out]).returncode: return False
             return os.path.getsize(to) < 30e6
         except (OSError, ValueError, subprocess.SubprocessError) as e: print("phone copy:", repr(e), flush=True); return False
     def reveal(self, path):
@@ -618,7 +630,10 @@ class Answer(BaseHTTPRequestHandler):
         a = self.app; host = self.headers.get("Host", ""); same = lambda x: bool(x) and secrets.compare_digest(x.encode(), a.key.encode()); origin = self.headers.get("Origin")
         cookie = re.search(rf"\bkey{a.port}=([\w-]+)", self.headers.get("Cookie", "")); return host in (f"127.0.0.1:{a.port}", f"localhost:{a.port}") and origin in (None, f"http://{host}") and (same(self.headers.get("X-Key")) or same(cookie[1] if cookie else ""))
     def do_GET(self):
-        a = self.app; u = urlparse(self.path); part = unquote(u.path).strip("/").split("/"); key = parse_qs(u.query).get("key", [""])[0]
+        a = self.app; self.path = (self.requestline.split() + ["", ""])[1]; u = urlparse(self.path)      # as it was sent: Python's own server makes / of // before it shows it
+        try: part = safe.address(self.path)
+        except safe.Crooked: return self.give(b"", "text/plain", code=404 if self.mine() else 403)
+        key = parse_qs(u.query).get("key", [""])[0]
         if part == [""] and key and secrets.compare_digest(key.encode(), a.key.encode()) and self.headers.get("Host", "").split(":")[0] in ("127.0.0.1", "localhost"): return self.give(b"", "text/plain", code=303, more=(("Location", "/"), ("Set-Cookie", f"key{a.port}={a.key}; HttpOnly; SameSite=Strict; Path=/")))
         if not self.mine(): return self.give("This window has no key. Open the app with \"Open the app.cmd\".".encode(), "text/plain; charset=utf-8", code=403)
         s = a.show; q = parse_qs(u.query)
@@ -667,17 +682,29 @@ class Answer(BaseHTTPRequestHandler):
         except OSError: pass
         finally:
             with a.guard: a.ears.remove(q); a.seen = time.time()
+    def length(self, most):
+        """how long the body is, or None when it is not said or too long"""
+        try: n = int(self.headers.get("Content-Length") or 0)
+        except ValueError: return None
+        return n if 0 <= n <= most else None
     def do_POST(self):
-        if urlparse(self.path).path == "/upload":
+        self.path = (self.requestline.split() + ["", ""])[1]
+        try: part = safe.address(self.path)
+        except safe.Crooked: self.close_connection = True; return self.give(b"", "text/plain", code=404 if self.mine() else 403)
+        if part == ["upload"]:
             self.close_connection = True                                     # after a refusal the rest of the file is not read
             if not self.mine() or self.headers.get("Content-Type") != "application/octet-stream": return self.give(b"", "text/plain", code=403)
-            try: return self.give(self.app.take_in(unquote(self.headers.get("X-Name", "")), int(self.headers.get("Content-Length") or 0), self.rfile.read))
+            n = self.length(1 << 42)
+            if n is None: return self.give(b"", "text/plain", code=400)
+            try: return self.give(self.app.take_in(unquote(self.headers.get("X-Name", "")), n, self.rfile.read))
             except (BrokenPipeError, ConnectionError): return
             except Exception as e: return self.sorry(e)
-        body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
-        if not self.mine() or not self.headers.get("Content-Type", "").startswith("application/json"): return self.give(b"", "text/plain", code=403)
+        n = self.length(BODY)                                                  # who asks and how much: looked at before anything is read
+        if not self.mine() or not self.headers.get("Content-Type", "").startswith("application/json"): self.close_connection = True; return self.give(b"", "text/plain", code=403)
+        if n is None: self.close_connection = True; return self.give(b"This is too much at once.", "text/plain", code=413)
+        body = self.rfile.read(n)
         try:
-            out = self.app.post(urlparse(self.path).path.strip("/"), json.loads(body or b"{}")); self.give(out if out is not None else b"", code=200 if out is not None else 404)
+            out = self.app.post("/".join(part), json.loads(body or b"{}")); self.give(out if out is not None else b"", code=200 if out is not None else 404)
         except (BrokenPipeError, ConnectionError): pass
         except Exception as e: self.sorry(e)
     def sorry(self, e):

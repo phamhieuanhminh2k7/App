@@ -7,7 +7,7 @@ import { stateOf, waiting, type Run, type Skill } from "./graph.js";
 type Post = (what: string, body: object) => Promise<any | null>;
 type Tell = (t: string, ...does: [string, () => void][]) => void;
 export type Listed = { name: string; title: string; state: string; branch: string };
-type Row = { name: string; branches: string[]; videos: Listed[]; problem?: string; proposals?: number };
+type Row = { name: string; branches: string[]; videos: Listed[]; problem?: string; proposals?: number; outside?: boolean };
 export const SAYS: Record<string, string> = { new: "not started", working: "working", waits: "waits for you", stopped: "stopped", failed: "stopped by a problem", finished: "finished", parked: "parked" };
 let post: Post, L: Row[] = [], others: Listed[] = [], here = { skill: "", video: "" }, asked = 0, changed: () => void = () => {}, tell: Tell = () => {};
 const news = new Map<string, number>();      // how many new proposals the learner of a project has
@@ -64,7 +64,7 @@ function project(name: string, videos: Listed[], skill: Row | null) {
   const flip = () => { if (on) shown.delete(key); else shown.add(key); localStorage.setItem("shown", JSON.stringify([...shown])); paint(); [...document.querySelectorAll<HTMLElement>("#projects .proj")].find(p => p.dataset.project === key)?.querySelector<HTMLElement>(".ar")?.focus(); };
   ar.setAttribute("aria-label", `Videos of ${name}`); ar.setAttribute("aria-expanded", String(on)); r.onclick = flip; if (skill) r.oncontextmenu = e => { e.preventDefault(); doing(name, t); }; if (n) w.append(make("span", "state waits"), `${n} ${n === 1 ? "waits" : "wait"} for you`); if (n) side.append(w); if (c) { const b = make("button", "props", `${c} ${c === 1 ? "proposal" : "proposals"}`); b.onclick = e => { e.stopPropagation(); wish.learner = name; go("skill", name); }; side.append(b); }
   r.append(ar, t, make("span", "cnt", `${videos.length} ${videos.length === 1 ? "video" : "videos"}`), skill?.problem ? make("span", "wrong cut", skill.problem) : side); if (!on) return out;
-  if (skill) { const d = make("div", "pdo"), a = make("button", "", "Open the skill"), b = make("button", "", "New video"); a.onclick = () => go("skill", name); b.onclick = () => void newVideo(name); d.append(a, b); out.push(d); }
+  if (skill) { const d = make("div", "pdo"), a = make("button", "", "Open the skill"), b = make("button", "", "New video"); a.onclick = () => go("skill", name); b.onclick = () => void newVideo(name); d.append(a, b); if (skill.outside) d.append(trustButton(name)); out.push(d); }
   for (const v of videos) { const b = make("button", "pvid"), s = make("span", "word", SAYS[v.state] ?? ""); b.dataset.video = v.name; b.append(make("span", `state ${v.state || "none"}`), make("span", "cut", v.title), make("span", "cut faint", v.branch && v.branch !== "main" ? v.branch : ""), s); b.onclick = () => go("video", v.name); b.oncontextmenu = e => { e.preventDefault(); things(v, b); }; out.push(b); } return out;
 }
 /** the menu of a project (right click) */
@@ -93,11 +93,17 @@ function drawTools() {
 }
 // ---------- a project to a file and back ----------
 async function give(name: string) { const a = await post("desk/export", { project: name, pick: true }); if (a?.ok) tell(`Exported: ${a.name}${a.left_out?.length ? `\nNot in it: ${a.left_out.join(", ")}` : ""}`, ["Show", () => void post("reveal", { project_file: a.file })]); }
+/** a project out of a file runs only after this one yes. What it would run is said by the server, and the yes holds for exactly that */
+export async function trust(name: string) {
+  const a = await post("desk/trust_look", { project: name }); if (!a?.ok || !await question(`Trust "${a.project}"?`, a.say, "Trust")) return false;
+  const b = await post("desk/trust", { project: name, sign: a.sign }); await load(); return !!b?.ok;
+}
+const trustButton = (name: string) => { const b = make("button", "", "Trust...") as HTMLButtonElement; b.dataset.key = "trust"; b.onclick = e => { e.stopPropagation(); void trust(name); }; return b; };
 async function bring(from: HTMLButtonElement) {
   from.disabled = true;
   try {
     // first only a look into the file: what comes in is somebody else's instructions, so nothing is taken in without his yes
-    const f = await post("desk/import_look", { pick: true }); if (!f?.ok || !await question(`Import "${f.project}"?`, `${many(f.agents, "agent")}. Its agents' instructions will run on this PC.`, "Import")) return;
+    const f = await post("desk/import_look", { pick: true }); if (!f?.ok || !await question(`Import "${f.project}"?`, `${many(f.agents, "agent")}. Nothing of it runs until you trust it.`, "Import")) return;
     let a = await post("desk/import", { file: f.file }); while (a && !a.ok && a.exists) { const as = await question(a.why, "", "Import", "Name", a.as); a = as ? await post("desk/import", { file: a.file, as }) : null; }
     if (!a?.ok) return; await load(); if (view === "pictures") location.hash = address(a.project); else { shown.add(a.project); localStorage.setItem("shown", JSON.stringify([...shown])); if (location.hash !== "#home") location.hash = "home"; else paint(); }
     tell(`Imported: ${a.project}${a.lacks?.length ? `\nMissing on this PC: ${a.lacks.join(", ")}` : ""}`);
@@ -183,7 +189,7 @@ function small(v: Listed, project: string) {
 }
 function goBack() { const b = make("button", "quiet back", "‹"); b.setAttribute("aria-label", "Projects"); b.title = "Projects"; b.dataset.key = "back"; b.onclick = () => { location.hash = "home"; }; return b; }
 function within(name: string, V: Listed[], skill: Row | null) {
-  const h = make("div", "phead"), g = make("div", "tiles videos"); h.dataset.key = `p ${name}`; h.append(goBack(), make("h2", "cut", skill ? name : LOOSE), make("span", "cnt", many(V.length, "video"))); if (skill?.problem) h.append(make("span", "wrong cut", skill.problem));
+  const h = make("div", "phead"), g = make("div", "tiles videos"); h.dataset.key = `p ${name}`; h.append(goBack(), make("h2", "cut", skill ? name : LOOSE), make("span", "cnt", many(V.length, "video"))); if (skill?.problem) h.append(make("span", "wrong cut", skill.problem)); else if (skill?.outside) h.append(make("span", "wrong cut", "Not trusted yet"), trustButton(name));
   if (skill) { const p = props(name), a = make("button", "", "Open the skill"), b = make("button", "main", "New video"); if (p) h.append(p); a.dataset.key = "skill"; b.dataset.key = "new"; a.onclick = () => go("skill", name); b.onclick = () => void newVideo(name); h.append(make("span", "sp"), a, b, dots(h, name, from => doing(name, from))); }
   g.append(...V.map(v => small(v, name || LOOSE))); return [h, V.length ? g : make("p", "nothing", "No video yet.")];
 }

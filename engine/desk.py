@@ -114,6 +114,8 @@ class Desk:
             if what == "export": return self.export(a)
             if what == "import_look": return self.bring({**a, "look": True})
             if what == "import": return self.bring(a)
+            if what == "trust_look": return self.would_run(a.get("project"))
+            if what == "trust": n = FS.trust(str(a.get("project") or ""), a.get("sign")); diary.note("project file", do="trust", skill=n); self.app.flows.told(n); self.told("projects"); return {"ok": True, "project": n}
         except (FS.SkillError, TimeoutError) as e: raise Refused(str(e))
         return None
     # ---------- what there is ----------
@@ -260,7 +262,7 @@ class Desk:
         if p not in FS.names():
             e = self.thrown(p)
             return f"{t} cannot run: its project {p} is " + ("in the trash." if e else "not here any more."), {"do": "open", "label": "Open the trash", "open": {"place": "trash", "id": e["id"]}} if e else None, r.wrong
-        say = "was changed outside the app" if "outside the app" in r.wrong else "has a broken file"; return f"{t} cannot run: its project {p} {say}.", self.todo("project", "Open the project", project=p), r.wrong
+        say = "was changed outside the app" if "outside the app" in r.wrong else "came from a file and is not trusted yet" if "not trusted yet" in r.wrong else "has a broken file"; return f"{t} cannot run: its project {p} {say}.", self.todo("project", "Open the project", project=p), r.wrong
     def activity(self, since=None, video=None, kind=None, before=None):
         """kind: one kind, several with a comma, or stops; before: the time of the oldest one he has, for the older ones"""
         t0, t1, only = moment(since), moment(before) if before else 0, short_id(video); want = {k for x in str(kind or "").split(",") for k in (STOPS if x == "stops" else (x,)) if k}; L, out, bad = self.lines(), [], []; by = {}
@@ -552,7 +554,7 @@ class Desk:
         n = str(a.get("project") or "")
         if n not in FS.names(): raise Refused("This project is not there any more.")
         d = FS.read(n)
-        if not d["trusted"]: raise Refused(f"The project {n} was changed outside the app: it cannot be given on.")
+        if not d["trusted"]: raise Refused(f"The project {n} is not trusted yet: it cannot be given on." if d.get("outside") else f"The project {n} was changed outside the app: it cannot be given on.")
         if a.get("pick"):
             got = self.app.pick("into", self.app.out() if os.path.isdir(self.app.out()) else None)
             if not got: return {"ok": False}
@@ -601,8 +603,46 @@ class Desk:
         stem, ext = f[:-len(".project.zip")], ".project.zip"; n = 2
         while os.path.exists(f): f = f"{stem} {n}{ext}"; n += 1
         return f
+    def would_run(self, name):
+        """what his yes to a project from a file sets free, in plain words, and the sign that yes holds for"""
+        d = FS.read(str(name or ""))
+        if d["trusted"]: raise Refused(f"The project {d['name']} is trusted already.")
+        if not d.get("outside"): raise Refused(FS.not_run(d))
+        A = {}
+        for o in [FS.on(d, b) for b in FS.branches(d)]:
+            for g in o["agents"]: A.setdefault(g["id"], []).append(g)
+        G = [g for L in A.values() for g in L]; own = lambda t: quoted(one_line(str(t).replace("\"", "'"), 40)); T = list(dict.fromkeys(t for g in G for t in [g.get("tool"), *(s.get("tool") for s in g["steps"])] if t in flow_tools.TOOLS)); H = [h for g in G for s in g["steps"] for h in [*(s.get("before") or []), *self.listed(s.get("check"))]]
+        models = [own(L[0]["name"]) for L in A.values() if any(g["kind"] != "tool" for g in L)]; top = FS.numbers(d)["video"]; code = any(flow_tools.runs_code(x) for x in [*T, *H])
+        say = [f"It came from a file. With your yes this can run on this PC: {names(models, 8)}, with the instructions that stand in the file" if models else "It came from a file. With your yes it can run on this PC", *([f"these tools of the app: {', '.join(pretty(t) for t in T)}"] if T else []), f"up to {round(top):,} credits for a video" if top else "with no ceiling of credits for a video"]
+        text = "; ".join(say) + "." + (" Its agents write program code, and this PC runs it. Such code can do everything you can do here: read, change and delete your files, and send them away. Say yes only if you know who made this project." if code else "")
+        return {"ok": True, "project": d["name"], "sign": FS.seal(d), "agents": len(A), "tools": T, "code": code, "say": text}
+    @staticmethod
+    def listed(x): return [x] if isinstance(x, str) else list(x or [])
+    @staticmethod
+    def rebuilt(d):
+        """a project out of a file, made anew from the fields the app knows, for main and for every branch as it is when it is laid over main: nothing of the file's own text is kept beside them.
+        -> (resources, agents) of main, {branch: the same}"""
+        texts = lambda v: isinstance(v, list) and all(isinstance(x, str) for x in v); no = lambda x, why: (_ for _ in ()).throw(FS.SkillError(f"{one_line(x.get('name'), 60)}: {why}"))
+        def one(o, main=None):
+            M = {x["id"]: x for x in (main or {}).get("agents") or []}; out = {"resources": [], "agents": []}
+            for r in o["resources"]:
+                FS.known(r, "resource"); r = {"id": r["id"], **FS.resource(r)}; r.get("view") in (None, *flow_tools.VIEWS) or no(r, "the app does not know this way to show it"); out["resources"].append(r)
+            for g in o["agents"]:
+                FS.known(g, "agent"); x = {"id": g["id"], **FS.agent(g)}
+                if M.get(g["id"], {}).get("fresh") and "fresh" in g: x["fresh"] = bool(g["fresh"])      # taken back on a branch
+                x["effort"] in (*OLD.EFFORTS, "xhigh", "max") or no(x, "the app does not know this effort"); x["tools"] is None or texts(x["tools"]) or no(x, "its tools are broken"); x["tool"] is None or isinstance(x["tool"], str) or no(x, "its tool is broken")
+                isinstance(x["gets"], list) and all(isinstance(q, dict) and isinstance(q.get("give"), str) and re.fullmatch(r"[a-z][a-z_]*", q["give"]) for q in x["gets"]) or no(x, "what it gets is broken")
+                for s in x["steps"]: (s.get("tool") is None or isinstance(s["tool"], str)) and texts(s.get("before") or []) and texts(Desk.listed(s.get("check"))) or no(x, "a step is broken")
+                out["agents"].append(x)
+            return FS.numbered(FS.no_circle(FS.check(FS.tidy(out))))
+        main = one(FS.on(d)); B = {}
+        for b in d["branches"]:
+            if FS.clean_branch(b) != b: raise FS.SkillError("the name of a branch is broken")
+            B[b] = one(FS.on(d, b), main)
+        return main, B
     def bring(self, a):
-        """a project from a file. It is somebody's text until it is checked: only what a skill can hold comes in, and only files that lie in this very file"""
+        """a project from a file. It is somebody's text until it is checked: only what a skill can hold comes in, and only files that lie in this very file.
+        It is kept without this PC's signature: it can be looked at, and nothing of it runs until he trusts it (would_run, trust)"""
         if a.get("pick"):
             got = self.app.pick("pack")
             if not got: return {"ok": False}
@@ -615,13 +655,13 @@ class Desk:
                 if len(I) != len(z.infolist()) or len(I) > 20000 or not {"project.json", "skill.flow"} <= set(I) or any(I[x].file_size > FS.MAX for x in ("project.json", "skill.flow")): raise broken
                 m, s = json.loads(z.read("project.json")), z.read("skill.flow"); H = m["files"] if m.get("kind") == "project file" and m.get("format") == 1 else None
                 if not isinstance(H, dict) or set(I) != set(H) | {"project.json", "skill.flow"} or hashlib.sha256(s).hexdigest() != m.get("skill"): raise broken
-                ok = lambda q: q.isprintable() and re.fullmatch(rf"{PACK}/\d+/[^\\:*?\"<>|]+", q) and all(p.strip(" .") and p == p.rstrip(" .") for p in q.split("/"))
+                ok = lambda q: q.isprintable() and re.fullmatch(rf"{PACK}/\d+/[^\\:*?\"<>|]+", q) and all(p.strip(" .") and p == p.rstrip(" .") and not safe.device(p) for p in q.split("/"))
                 if not all(ok(q) for q in H) or len({q.lower() for q in H}) != len(H): raise broken
                 size = sum(I[q].file_size for q in H)
                 if size > BIG: raise Refused("This project file is too large.")
-                d = FS.validate(json.loads(s), "this file"); d = {k: d[k] for k in ("resources", "agents", "branches", "numbers", "shape") if k in d}
-                if d.get("numbers"): FS.set_numbers({}, d["numbers"])
-                for b in d["branches"]: FS.clean_branch(b); o = FS.on(d, b); [FS.agent(x) for x in o["agents"]]; [FS.resource(x) for x in o["resources"]]; FS.numbered(FS.no_circle(FS.check(o)))
+                raw = FS.validate(json.loads(s), "this file"); d, B = self.rebuilt(raw)
+                if raw.get("numbers"): FS.set_numbers(d, raw["numbers"])
+                if raw.get("shape"): FS.set_shape(d, raw["shape"])
                 name = FS.clean_name(a.get("as") or m.get("name"))
                 if a.get("look"): return {"ok": True, "file": str(f).replace("\\", "/"), "project": name, "agents": len(d["agents"])}      # only a look: nothing is taken in
                 if name.lower() in [x.lower() for x in FS.names()]:
@@ -630,17 +670,13 @@ class Desk:
                     return {"ok": False, "why": f"There is a project named {name} already.", "exists": name, "as": f"{base} {k}", "file": str(f).replace("\\", "/")}
                 if self.thrown(name): raise Refused(f"A project named {name} lies in the trash. Choose another name.")
                 home = os.path.join(FS.home(), f"{FS.slug(name)} resources", f"from a file {uuid.uuid4().hex[:6]}"); lack = []
-                for g in self.carriers(d):
-                    for x in g.get("fixed") or []:
-                        if "files" in x:
-                            had = x["files"]; x["files"] = [self.written(os.path.join(home, q[len(PACK) + 1:])) for q in had if self.inside(q, H)]
-                            if len(x["files"]) < len(had): lack.append(x["name"])
-                            if not x["files"]: del x["files"]
-                    for x in g.get("examples") or []:
-                        if "file" in x:
-                            if self.inside(x["file"], H): x["file"] = self.written(os.path.join(home, x["file"][len(PACK) + 1:]))
-                            else: del x["file"]; lack.append(x["name"])
+                for g in [g for o in (d, *B.values()) for g in o["agents"]]:
+                    for x in [*g["fixed"], *g["examples"]]:                     # either may name files in either way (flow_skill.named, flow_work.own_things): only what lies in this very file is kept
+                        had = [*(x.pop("files", None) or []), *([x["file"]] if "file" in x else [])]; one = "file" in x; x.pop("file", None); F = [self.written(os.path.join(home, q[len(PACK) + 1:])) for q in had if self.inside(q, H)]
+                        if len(F) < len(had): lack.append(x["name"])
+                        if F: x.update({"file": F[0]} if one and len(had) == 1 else {"files": F})
                     lack += [f"the tool {t}" for t in [g.get("tool"), *(s.get("tool") for s in g.get("steps") or [])] if t and t not in flow_tools.TOOLS] + [f"the code {t}" for k, there in (("before", flow_tools.BEFORE), ("check", flow_tools.CHECKS)) for s in g.get("steps") or [] for t in s.get(k) or [] if t not in there]
+                d["branches"] = {b: {"made": FS.now(), "changes": FS.diff({k: d[k] for k in ("resources", "agents")}, o)} for b, o in B.items()}
                 if size > (safe.free_bytes(APP) or 0) - 2e9: raise Refused("There is not enough free space on the disk for this project.")
                 try:
                     for q, h in H.items():
@@ -648,10 +684,13 @@ class Desk:
                         with z.open(q) as r, open(to, "xb") as w:
                             while b := r.read(1 << 20): x.update(b); w.write(b)
                         if x.hexdigest() != h: raise broken
-                    n = FS.new(name, d)
+                    n = FS.new(name, d, outside={"at": FS.now(), "file": os.path.basename(str(f))[:120]})
                 except BaseException: shutil.rmtree(home, ignore_errors=True); raise
-        except (zipfile.BadZipFile, KeyError, TypeError, AttributeError, UnicodeDecodeError, json.JSONDecodeError, NotImplementedError, RuntimeError, RecursionError, EOFError) as e: print("import:", repr(e), flush=True); raise broken
+        except (zipfile.BadZipFile, KeyError, TypeError, AttributeError, UnicodeDecodeError, json.JSONDecodeError, NotImplementedError, RuntimeError, RecursionError, EOFError, OverflowError) as e: print("import:", repr(e), flush=True); raise broken
         except FS.SkillError as e: raise Refused(f"This project cannot be taken in: {e}.".replace("..", "."))
+        except ValueError as e:
+            if isinstance(e, Refused): raise
+            print("import:", repr(e), flush=True); raise broken
         except OSError as e: print("import:", repr(e), flush=True); raise Refused("This file could not be read or written. Nothing was taken in.")
         diary.note("project file", do="import", skill=n); self.app.tell({"type": "flow_skill", "name": n}); self.told("projects"); return {"ok": True, "project": n, "lacks": list(dict.fromkeys(lack))}
     @staticmethod

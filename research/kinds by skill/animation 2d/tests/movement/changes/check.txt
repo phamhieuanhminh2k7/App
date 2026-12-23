@@ -1,0 +1,3 @@
+23.0 s, 689 pictures, 11 scenes of 1.1 to 3.3 s; movement 4.33 (mean change of a picture)
+1 thing to look at:
+WORDS TOO SHORT  11.93-12.57 s  scene 7: "salt" is there for 0.63 s; 0.7 s to read it

@@ -1,0 +1,19 @@
+
+(map: 10 s)
+page: OpenStreetMap | picture: C:\Users\Quan\kinds-work\screen tutorial\real pages map osm\map\p00000.jpg
+CLICK text=OpenStreetMap   [a] at 10,10 163x35 letters 18
+CLICK text=Select Language   [button] at 613,10 37x35
+CLICK text=Main   [button] at 660,12 30x30
+      #content   [div] at 0,55 700x715 letters 12
+CLICK #map   [div] at 0,55 700x715 letters 12
+CLICK text=Zoom In   [a] at 660,65 40x40
+CLICK text=Zoom Out   [a] at 660,105 40x40
+CLICK text=Show My Location   [a] at 660,145 40x40
+CLICK text=Layers   [a] at 660,195 40x40
+CLICK text=Legend   [a] at 660,235 40x40
+CLICK text=Share   [a] at 660,275 40x40
+CLICK text=Add a note to the map   [a] at 660,325 40x40
+CLICK text=Query features   [a] at 660,375 40x40
+CLICK text=OpenStreetMap contributors   [a] at 302,755 151x13 letters 12
+CLICK text=Make a Donation   [a] at 476,755 91x13 letters 12
+CLICK text=Website and API terms   [a] at 574,755 122x13 letters 12

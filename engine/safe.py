@@ -1,6 +1,7 @@
 # What every writer of the app's own files shares, so a file is whole or not there, two processes never interleave, a full disk says so
 # in plain words, a killed process is seen as gone, and one heavy job runs at a time (cache/heavy.lock, 20 minutes).
 import os, re, json, time, errno, uuid, ctypes, places
+from urllib.parse import unquote
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); TMP = os.path.join(places.STATE, "tmp"); HEAVY = os.environ.get("HEAVY_LOCK") or os.path.join(APP, "cache", "heavy.lock")        # a test copy in a worktree shares the PC's one lock
 class DiskFull(OSError): pass
 def _full(e): return getattr(e, "errno", None) == errno.ENOSPC or getattr(e, "winerror", None) in (112, 39)
@@ -122,6 +123,31 @@ def inside(path, root):
     try: p, r = os.path.normcase(os.path.realpath(path)), os.path.normcase(os.path.realpath(root))
     except (OSError, ValueError): return False
     return p == r or p.startswith(r.rstrip("\\/") + os.sep)
+# ---------- what comes from outside: an address, a name, a path (checks: tools/test_security.py) ----------
+DEVICES = {"con", "prn", "aux", "nul", "conin$", "conout$", *(f"{a}{n}" for a in ("com", "lpt") for n in "123456789¹²³")}      # names that Windows keeps for itself, whatever stands after the dot
+SERVED = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_. -]*")
+class Crooked(ValueError): pass
+def address(target):
+    """the path of a request -> its parts, read ONCE and by everybody in the same way: the relay (its own copy in relay.py), the link, the door, the app's server.
+    What can be read in two ways is refused, not repaired: // and . and .. and a backslash, also when they are written as %2f %2e %5c or locked twice"""
+    path = str(target or "").partition("?")[0]
+    if not re.fullmatch(r"/[!-~]*", path) or "#" in path: raise Crooked("This address is not read here.")
+    try: p = unquote(path, errors="strict")
+    except UnicodeDecodeError: raise Crooked("This address is not read here.") from None
+    parts = (p[:-1] if len(p) > 1 and p.endswith("/") else p)[1:].split("/")
+    if re.search(r"[\\%:\x00-\x1f\x7f]", p) or parts != [""] and any(not x.strip(" .") or x[-1] in " ." for x in parts): raise Crooked("This address is not read here.")
+    return parts
+def device(name): return str(name).split(".")[0].strip().lower() in DEVICES
+def network(path):
+    """does this text name another machine, or a device: \\\\host\\share, //host/share, \\\\?\\..., \\\\.\\... Told from the text alone: only to look at such a path makes Windows call there"""
+    p = str(path or "").strip().strip('"').strip().replace("\\", "/"); return p.startswith(("//", "/??/"))
+def served(root, parts):
+    """the file that lies at these parts inside root, or None. The text is judged first, then the real place, and only then the file is touched"""
+    if not parts or not all(isinstance(x, str) and SERVED.fullmatch(x) and ".." not in x and x[-1] not in " ." and not device(x) for x in parts): return None
+    f = os.path.realpath(os.path.join(root, *parts)); return f if inside(f, root) and os.path.isfile(f) else None
+# ffmpeg and ffprobe open a file from outside only as plain media: no playlist (#EXTM3U), concat list or other format that opens further files or addresses
+DEMUX = "mov,mp4,m4a,3gp,matroska,webm,ogg,flac,aac,wav,mp3,avi,aiff,asf,mpegts,mpeg,gif,image2,png_pipe,jpeg_pipe,webp_pipe,gif_pipe,bmp_pipe,tiff_pipe"
+SAFE_IN = ["-protocol_whitelist", "file", "-format_whitelist", DEMUX]
 def free_bytes(path):
     import shutil
     try: return shutil.disk_usage(path).free

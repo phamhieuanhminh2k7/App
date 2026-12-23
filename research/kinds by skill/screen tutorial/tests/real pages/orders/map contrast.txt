@@ -1,0 +1,36 @@
+
+(map: 4 s)
+page: WebAIM: Contrast Checker | picture: C:\Users\Quan\kinds-work\screen tutorial\real pages map contrast\map\p00000.jpg
+      #headcontainer   [div] at 0,0 685x333 letters 16
+CLICK text=services   [a] at 557,5 96x27 letters 19
+CLICK text=articles   [a] at 557,32 96x27 letters 19
+CLICK text=resources   [a] at 557,59 96x27 letters 19
+CLICK text=projects   [a] at 557,86 96x27 letters 19
+CLICK text=community   [a] at 557,113 96x27 letters 19
+      #search   [div] at -40,125 429x185 letters 16
+      #sitesearch   [form] at 10,145 369x39 letters 16
+CLICK text=Search:   [label] at 55,150 55x22 letters 16
+CLICK #q   or input[name="q"]   [input:text] at 114,149 193x24 letters 16
+CLICK text=Introduction to Web Accessibility   [a] at 50,207 251x29 letters 16
+CLICK text=WebAIM Training   [a] at 50,269 135x29 letters 16
+      #maincontainer   [main] at 0,363 685x2512 letters 18
+      #maincontent   [article] at 10,363 665x2287 letters 18
+      text=Contrast Checker   [h1] at 14,363 657x36 letters 36
+      text=You are here: Home > Resources > Contrast Checker   or #breadcrumbs   [p] at 14,411 657x49 letters 20
+CLICK text=Home   [a] at 14,414 55x23 letters 20
+CLICK text=Resources   [a] at 92,414 95x23 letters 20
+      #contrastForm   [form] at 14,460 657x323 letters 18
+CLICK text=Hex Value #   [label] at 94,499 178x63 letters 18
+CLICK #Hex1   [input:text] at 105,523 166x38 letters 27
+CLICK text=Color Picker   [label] at 80,574 206x58 letters 18
+CLICK #Pic1   [input:color] at 80,598 206x34 letters 18
+CLICK text=Alpha   [label] at 150,645 65x58 letters 18
+CLICK #Alpha1   [input:number] at 150,669 65x33 letters 18
+CLICK text=Lightness   [label] at 45,715 276x58 letters 18
+CLICK #Lig1   [input:range] at 61,753 245x9 letters 18
+CLICK text=Hex Value # #2   [label] at 434,569 137x63 letters 18
+CLICK #Hex0   [input:text] at 446,593 125x38 letters 27
+CLICK text=Color Picker #2   [label] at 400,644 206x58 letters 18
+CLICK #Pic0   [input:color] at 400,669 206x34 letters 18
+CLICK text=Lightness #2   [label] at 365,715 276x58 letters 18
+CLICK #Lig0   [input:range] at 381,753 245x9 letters 18

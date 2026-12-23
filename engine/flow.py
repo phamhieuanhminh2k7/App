@@ -125,7 +125,7 @@ class FlowRun:
             try:
                 f = FS.path(self.d.get("skill") or ""); st = (f, os.stat(f).st_mtime_ns, self.d.get("branch"))
                 if st == self.stamp: return
-                d = FS.read(self.d["skill"]); o = FS.on(d, self.d.get("branch")); self.numbers, self.usual = FS.numbers(d), None; self.wrong = "" if d["trusted"] else f"the file of the skill '{d['name']}' was changed outside the app: it does not run"; self.stamp = st
+                d = FS.read(self.d["skill"]); o = FS.on(d, self.d.get("branch")); self.numbers, self.usual = FS.numbers(d), None; self.wrong = "" if d["trusted"] else FS.not_run(d); self.stamp = st
             except (OSError, FS.SkillError) as e:
                 self.wrong = str(e); self.skill = self.skill or {"resources": [], "agents": []}; return
             self.skill = o; self.A = {a["id"]: a for a in o["agents"]}; self.Q = {r["id"]: r for r in o["resources"]}; self.maker_of = {g: (a["id"], n) for a in o["agents"] for n, s in enumerate(a["steps"]) for g in s["gives"]}

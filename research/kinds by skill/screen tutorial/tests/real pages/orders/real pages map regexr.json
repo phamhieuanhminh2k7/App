@@ -1,0 +1,1 @@
+{"title": "regexr", "start": "https://regexr.com/", "stage": [700, 770], "ready": ".CodeMirror, .editor", "steps": [{"say": "Look at this page.", "do": "look"}]}

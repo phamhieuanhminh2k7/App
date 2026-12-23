@@ -83,9 +83,10 @@ class Flows:
     def skills(self):
         V, out = self.videos(), []
         for n in FS.names():
-            try: b = FS.branches(FS.read(n)); bad = ""
+            out_ = False
+            try: d = FS.read(n); b = FS.branches(d); bad = ""; out_ = not d["trusted"] and bool(d.get("outside"))
             except (FS.SkillError, OSError) as e: b, bad = [FS.MAIN], str(e)
-            out.append({"name": n, "branches": b, "videos": [{k: v[k] for k in ("name", "title", "state", "branch")} for v in V if v["skill"] == n], "proposals": self.new_ones(n), **({"problem": bad} if bad else {})})
+            out.append({"name": n, "branches": b, "videos": [{k: v[k] for k in ("name", "title", "state", "branch")} for v in V if v["skill"] == n], "proposals": self.new_ones(n), **({"problem": bad} if bad else {}), **({"outside": True} if out_ else {})})
         return {"skills": out}
     def new_ones(self, name):
         """how many proposals of the learner wait for him"""
@@ -109,7 +110,7 @@ class Flows:
                 if same(f) in have or not os.path.isfile(f): continue
                 long = None
                 if f.rsplit(".", 1)[-1].lower() in ("mp4", "mov", "mkv", "webm", "avi", "m4v", "mp3", "wav", "m4a", "ogg", "flac", "aac"):
-                    try: long = round(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True, timeout=60).stdout), 1)
+                    try: long = round(float(subprocess.run(["ffprobe", "-v", "error", *safe.SAFE_IN, "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True, timeout=60).stdout), 1)
                     except (OSError, ValueError, subprocess.SubprocessError): pass
                 r.d["materials"].append({"id": "m" + uuid.uuid4().hex[:7], "name": os.path.basename(f), "path": f.replace("\\", "/"), "length": long})
             r.save()
@@ -167,7 +168,7 @@ class Flows:
     def copy_of(self, name, branch, aid, video):
         src = self.run(video); d = FS.read(name); a = next((a for a in FS.on(d, branch)["agents"] if a["id"] == aid), None)
         if not a: raise check.Refused(f"there is no agent '{aid}' in this skill")
-        if not d["trusted"]: raise check.Refused(f"the file of the skill '{name}' was changed outside the app: it does not run")
+        if not d["trusted"]: raise check.Refused(FS.not_run(d))
         if src.d.get("old") or src.d.get("skill") != d["name"] or src.r["state"] != "finished": raise check.Refused("a test needs a finished video of this skill")
         if any(t.d.get("testing") == [name, aid] for t in self.tests.values()): raise check.Refused(f"{a['name']} is being tested already")
         i = "test/" + uuid.uuid4().hex[:8]; to = safe.tmpdir("flow_test_")
@@ -343,7 +344,7 @@ class Flows:
             r = self.run(a.get("video") or a.get("name") or ""); do = what[6:]
             if do == "pick": self.add(r, self.app.pick("files")); return {"materials": self.materials(r)}
             if do == "add":                                                  # what was dropped on the page (POST /upload copied it into the video), or files named by their place on this PC (they stay where they are, as with the file window)
-                F = [self.app.files.pop(i)["path"] for i in a.get("files") or [] if i in self.app.files] + [os.path.abspath(str(p)) for p in a.get("paths") or [] if os.path.isfile(str(p))]; self.add(r, F); return {"materials": self.materials(r)}
+                F = [self.app.files.pop(i)["path"] for i in a.get("files") or [] if i in self.app.files] + [os.path.abspath(q) for q in [self.app.may(p) for p in a.get("paths") or []] if os.path.isfile(q)]; self.add(r, F); return {"materials": self.materials(r)}
             if do == "give": r.give(str(a.get("resource") or ""), a.get("material"), a.get("add"))
             elif do == "run": r.start()
             elif do == "stop": r.stop()
@@ -444,6 +445,8 @@ class FlowChat(SkillChat):
     def tell_it(self, text):
         if not text.strip(): raise check.Refused("write something first")
         if self.at_work(): raise check.Refused("it is still answering")
+        d = FS.read(self.skill)
+        if not d["trusted"]: raise check.Refused(FS.not_run(d))                # its instructions would be given to an agent that can read files here
         if os.environ.get("FLOW_STAND_IN"): self.say("you", text); self.say("claude", f"(stand-in) I read: {text[:200]}"); return      # free checks: no model
         self.ask(text, self.line())
 class LearnerChat(FlowChat):

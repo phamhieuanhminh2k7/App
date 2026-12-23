@@ -1,0 +1,35 @@
+
+(map: 8 s)
+page: Unit Converter | picture: C:\Users\Quan\kinds-work\screen tutorial\real pages map units\map\p00000.jpg
+      #headerout   [div] at 0,0 685x36
+      #header   [div] at 0,0 685x36
+      #logo   [div] at 0,0 206x31
+      #contentout   [div] at 0,37 685x2696 letters 16
+      #content   [div] at 6,43 673x2372 letters 16
+      text=Unit Converter Express Version   [h3] at 6,64 673x24 letters 21
+      #menu   [div] at 6,110 673x42 letters 16
+      #menuon   [li] at 6,124 71x21 letters 16
+CLICK text=Length   [a] at 6,118 71x35 letters 16
+CLICK text=Temperature   [a] at 81,118 113x35 letters 16
+CLICK text=Area   [a] at 199,118 53x35 letters 16
+CLICK text=Volume   [a] at 256,118 74x35 letters 16
+CLICK text=Weight   [a] at 334,118 70x35 letters 16
+CLICK text=Time   [a] at 409,118 54x35 letters 16
+      #qcvt   [div] at 6,152 673x334 letters 16
+CLICK text=From:   [label] at 61,161 45x18 letters 16
+CLICK text=To:   [label] at 349,161 24x18 letters 16
+CLICK #fromVal   or input[name="fromVal"]   [input:text] at 61,183 275x40 letters 20
+CLICK #toVal   or input[name="toVal"]   [input:text] at 349,183 275x40 letters 20
+CLICK #calFrom   or select[name="calFrom"]   [select] at 61,234 275x230 letters 16
+CLICK #calTo   or select[name="calTo"]   [select] at 349,234 275x230 letters 16
+      text=Find the Units to Convert From Unit: To Unit:   or #findutoc   [div] at 6,505 673x159 letters 21
+      text=Find the Units to Convert   [h3] at 17,528 652x24 letters 21
+CLICK text=From Unit:   [label] at 65,574 81x18 letters 16
+CLICK text=To Unit:   [label] at 345,574 59x18 letters 16
+CLICK text=e.g. kilogram   or #fromunit   [input:text] at 65,593 275x40 letters 20
+CLICK text=e.g. lbs   or #tounit   [input:text] at 345,593 275x40 letters 20
+      #futcResult   [div] at 17,633 652x30
+      text=Common Conversions   [h3] at 6,704 673x24 letters 21
+      #homelist   [table] at 6,749 673x335 letters 16
+CLICK text=cm to inches   [a] at 46,753 90x18 letters 16
+CLICK text=inches to cm   [a] at 383,753 90x18 letters 16

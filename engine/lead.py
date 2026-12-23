@@ -217,11 +217,15 @@ class Lead:
     def post(self, a):
         """POST /lead of the pages"""
         do = a.get("do")
-        if do == "say": self.say(a.get("text"), [self.app.may(p) for p in a.get("files") or []], a.get("video"))
+        if do == "say": self.say(a.get("text"), [self.mine(p) for p in a.get("files") or []], a.get("video"))
         elif do == "stop": self.chat.stop()
         elif do == "pick": return {"files": [f.replace("\\", "/") for f in self.app.pick("files")]}
         else: raise Refused("do is say, stop or pick")
         return {"ok": True}
+    def mine(self, path):
+        """a file that goes with a message of the PC's page: only one he chose in the window of Windows (the + button), whatever else the page names"""
+        if not self.app.chosen(path): raise Refused("Choose the file with the + button.")
+        return self.app.may(path)
     # ---------- his words, for the tools ----------
     def last(self): return next((e["text"] for e in reversed(self.chat.log) if e["kind"] == "you"), "")
     def chain(self):

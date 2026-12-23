@@ -1,0 +1,79 @@
+{
+ "title": "Actions test",
+ "start": "research/kinds by skill/screen tutorial/tests/actions/board.html",
+ "stage": [
+  660,
+  730
+ ],
+ "steps": [
+  {
+   "say": "Rest on ^*Share* to see what it does.",
+   "do": "hover",
+   "at": "#share",
+   "see": "#tip"
+  },
+  {
+   "say": "Click ^*Share* and wait a moment.",
+   "do": "click",
+   "at": "#share",
+   "see": "#toast",
+   "look": "#toast"
+  },
+  {
+   "say": "Move ^away and the tip goes.",
+   "do": "hover",
+   "at": "#help"
+  },
+  {
+   "say": "Now open ^*Board info*.",
+   "do": "click",
+   "at": "#details",
+   "see": "#side",
+   "look": "#side"
+  },
+  {
+   "say": "^Close the panel again.",
+   "do": "click",
+   "at": "#close",
+   "see": {
+    "js": "!document.querySelector('#side').classList.contains('open')"
+   },
+   "look": "all"
+  },
+  {
+   "say": "Scroll down the ^*Done* list.",
+   "do": "scroll",
+   "at": "#ldone",
+   "by": [
+    0,
+    400
+   ]
+  },
+  {
+   "say": "Or scroll ^straight to the first one.",
+   "do": "scroll",
+   "at": "#ldone",
+   "to": "text=Pick a date"
+  },
+  {
+   "say": "Now scroll to the ^last one.",
+   "do": "scroll",
+   "at": "#ldone",
+   "to": "text=Save the date"
+  },
+  {
+   "say": "Just ^look at it.",
+   "do": "look",
+   "look": "#done",
+   "mark": "#done",
+   "label": "all done"
+  },
+  {
+   "say": "*Help* opens the ^photo editor.",
+   "do": "goto",
+   "to": "research/kinds by skill/screen tutorial/tests/actions/tint.html",
+   "see": "#photo",
+   "look": "all"
+  }
+ ]
+}

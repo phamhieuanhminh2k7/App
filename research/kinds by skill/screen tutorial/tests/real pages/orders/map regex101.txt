@@ -1,0 +1,53 @@
+
+(map: 15 s)
+page: regex101: Online Regex Tester, Builder, Converter & Debugger | picture: C:\Users\Quan\kinds-work\screen tutorial\real pages map regex101\map\p00000.jpg
+      text=/ ^ r e g e x [ \ - _ ] ? 1 0 1 $ / i   or #app-loading   [div] at 0,0 700x770 letters 28
+      #regex-app   [div] at 0,0 700x770 letters 14
+CLICK text=Collapse navigation panel   or #base-ui-_r_1_   [button] at 8,8 31x31
+CLICK text=regular expressions 101   [a] at 47,9 192x29 letters 18
+CLICK text=Upgrade to Pro   or #base-ui-_r_2_   [button] at 398,7 140x35 letters 14
+CLICK text=Enterprise   or #base-ui-_r_5_   [button] at 546,7 108x35 letters 14
+CLICK text=Open details panel   or #base-ui-_r_8_   [button] at 661,8 31x31
+CLICK text=Regex Editor   or #base-ui-_r_c_   [a] at 8,68 32x32
+CLICK text=Text Pipeline   or #base-ui-_r_e_   [a] at 8,108 32x32
+CLICK text=Library   or #base-ui-_r_g_   [a] at 8,165 32x32
+CLICK text=My Workspaces   or #base-ui-_r_i_   [a] at 8,205 32x32
+CLICK text=Quiz   or #base-ui-_r_k_   [a] at 8,245 32x32
+CLICK text=Download desktop app   or #base-ui-_r_o_   [button] at 8,646 32x32
+CLICK text=Help   or #base-ui-_r_v_   [button] at 8,686 32x32
+CLICK text=Account   or #base-ui-_r_18_   [button] at 8,726 32x32
+CLICK text=Save & Share   or #base-ui-_r_1e_   [button] at 52,100 216x31 letters 14
+CLICK text=Publish to Library   or #base-ui-_r_1h_   [button] at 52,133 216x31 letters 14
+CLICK text=Flavor: PCRE2 (PHP)   or #base-ui-_r_1l_   [button] at 52,207 216x31 letters 14
+CLICK text=Match   [a] at 52,240 216x31 letters 14
+CLICK text=Substitution   [a] at 52,273 216x31 letters 14
+CLICK text=Extraction   [a] at 52,305 216x31 letters 14
+CLICK text=Unit Tests   [a] at 52,338 216x31 letters 14
+CLICK text=Debugger   or #base-ui-_r_1o_   [button] at 52,413 216x31 letters 14
+CLICK text=Diagram PRO   [button] at 52,446 216x31 letters 14
+CLICK text=Converter   or #base-ui-_r_1q_   [button] at 52,478 216x31 letters 14
+CLICK text=Benchmark PRO   or #base-ui-_r_1s_   [button] at 52,511 216x31 letters 14
+CLICK text=Format PRO   or #base-ui-_r_1u_   [button] at 52,544 216x31 letters 14
+CLICK text=Generate Code   or #base-ui-_r_20_   [button] at 52,618 216x31 letters 14
+CLICK text=Export Matches   or #base-ui-_r_22_   [button] at 52,651 216x31 letters 14
+CLICK text=Get Regex101 Pro   or #base-ui-_r_6i_   [button] at 60,618 215x39 letters 14
+CLICK text=Sponsor on GitHub   [a] at 60,665 215x39 letters 14
+CLICK text=Allow ads   [a] at 60,712 215x39 letters 14
+CLICK text=Resize navigation panel   [div] at 284,56 8x706
+CLICK text=Regex delimiter   or #base-ui-_r_51_   [button] at 301,101 33x39 letters 14
+CLICK text=Insert your PCRE2 (PHP) regular expression here   [div] at 342,109 253x45 letters 14
+CLICK text=Change regex flavor: PCRE2 (PHP)   or #base-ui-_r_57_   [button] at 445,109 92x23 letters 14
+CLICK text=Regex options   or #base-ui-_r_5e_   [button] at 603,101 29x39 letters 14
+CLICK text=Copy to clipboard   or #base-ui-_r_5i_   [button] at 641,101 39x39
+CLICK text=Resize Regular Expression and Test Strings   [div] at 300,165 380x8
+CLICK text=Input 1   or #base-ui-_r_5o_   [button] at 302,177 192x31 letters 14
+CLICK text=Add test string   or #base-ui-_r_62_   [button] at 498,181 23x23
+CLICK text=browse files   [button] at 336,249 101x23 letters 14
+CLICK text=Find   or #base-ui-_r_6a_   [button] at 309,726 15x15
+CLICK text=Line 1, column 1   or #base-ui-_r_6c_   [span] at 534,726 94x16 letters 12
+CLICK text=Line Separator: LF   or #base-ui-_r_6g_   [button] at 640,726 32x16 letters 12
+      text=regex101 v14.8.0 is here!   or #_r_4k_   [h2] at 373,629 256x19 letters 14
+      #_r_4l_   [div] at 373,652 256x82 letters 14
+CLICK text=Download app   or #base-ui-_r_4p_   [button] at 373,715 96x19 letters 14
+CLICK text=View Enterprise   or #base-ui-_r_4r_   [button] at 489,715 106x19 letters 14
+CLICK text=Dismiss   [button] at 641,629 23x23

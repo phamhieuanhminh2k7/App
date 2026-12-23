@@ -13,6 +13,7 @@ import ast, glob, hashlib, json, math, os, random, re, shutil, subprocess, sys, 
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); MF = os.path.join(APP, "research", "minecraft film")
 for p in (os.path.join(APP, "tools"), os.path.join(MF, "tests", "sets")): p in sys.path or sys.path.append(p)
+RUNS_CODE = True                                                              # guard() below is no wall: whoever writes the code of a shot can do on this PC what its user can
 GAME, PLOT_X, PLOT_Z, STEP, G, TAG = os.environ.get("MC_GAME") or "mod", 6000, 0, 150, -60, "app_mc"      # the game that films, the plot, blocks between two places
 HOME = os.path.join(os.path.expanduser("~"), "mc-film"); LOG = os.path.join(HOME, GAME, "run", "logs", "latest.log"); RAW = os.path.join(HOME, "out", "app run stills")
 W, H, BAND, KIT = 720, 1280, (720, 830), "3"

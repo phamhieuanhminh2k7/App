@@ -1,0 +1,1 @@
+{"title": "desmos4", "start": "https://www.desmos.com/fourfunction", "stage": [700, 770], "ready": "button, [role=button]", "steps": [{"say": "Look at this page.", "do": "look"}]}

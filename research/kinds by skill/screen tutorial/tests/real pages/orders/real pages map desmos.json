@@ -1,0 +1,1 @@
+{"title": "desmos", "start": "https://www.desmos.com/calculator", "stage": [700, 770], "ready": ".dcg-expressionitem, .dcg-container", "steps": [{"say": "Look at this page.", "do": "look"}]}

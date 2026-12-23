@@ -1,0 +1,8 @@
+{"title":"tool test","times":"first times.json",
+ "look":{"colours":{"paper":"#F2EEE6","ink":"#16161A","accent":"#E5391C","night":"#12131A"}},
+ "screens":[
+  {"lines":["Take a","sheet of",{"say":"*paper.*"}],"marks":[{"do":"underline","of":"paper"}]},
+  {"lines":["It is",{"say":"*nothing.*","in":"grow"}],"enter":"push","acts":[{"do":"shrink","of":"nothing","at":"nothing+8"}]},
+  {"lines":["A tenth of a",{"say":"*millimetre.*","in":"letters"},{"row":"bar","at":"tenth","from":0,"to":0.1,"h":30}],"enter":"clear"},
+  {"lines":["Now",{"say":"*fold*","in":"slam"},"it."],"enter":{"how":"flood","from":"tenth"},"ground":"accent","text":"paper"}
+ ]}

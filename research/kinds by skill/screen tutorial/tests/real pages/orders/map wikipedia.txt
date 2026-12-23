@@ -1,0 +1,3 @@
+FAILED: Chrome gave no answer to Runtime.evaluate in 30 s
+(map: 37 s)
+STOPPED: the page was not filmed to the end

@@ -1,0 +1,8 @@
+{"title":"Keep your headers in view","start":"research/kinds by skill/screen tutorial/pages/sheet.html","stage":[660,730],"ready":"#grid",
+"open":{"say":"This list is long, but its headers never leave. Here is how.","show":3},
+"steps":[
+{"say":"Normally, when you ^scroll down, the headers are gone, and these numbers could mean anything.","do":"scroll","at":"#grid","by":[0,900],"look":"all"},
+{"say":"To fix that, open the *View* menu at the top.","do":"click","at":"text=View","see":"text=Freeze top row"},
+{"say":"Now click *Freeze top row*.","do":"click","at":"text=Freeze top row","see":{"gone":"#menu"},"look":"all","mark":["text=Customer","text=Open"],"label":"stays here"},
+{"say":"Scroll as far as you like. Customer, city, paid: you always know what you are reading.","do":"scroll","at":"#grid","by":[0,-700],"look":"all","mark":["text=Customer","text=Open"],"mark_from":"start","spot":false},
+{"say":"To undo it, open *View* again, and the same line now says *Unfreeze top row*.","do":"click","at":"text=View","see":"text=Unfreeze top row","mark":"text=Unfreeze top row","label":"undo"}]}

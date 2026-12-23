@@ -3,7 +3,7 @@
 import os, re, json, shutil, subprocess, ctypes, places
 from ctypes import wintypes
 
-NAME = re.compile(r"^(projects|example)/[\w\- .()]+$")
+NAME = re.compile(r"^(projects|example)/[\w\- .()]+\Z")
 LEFT_OUT = {"cache", "history", "marks", "chat.json", "video.mp4"}          # what a copy does not take along
 
 
@@ -137,7 +137,7 @@ def bin(app, name):
 class Settings:
     ACCENTS = ["clay", "blue", "green", "violet", "rose"]
     RULES = {"theme": ("dark", ["system", "dark", "light"]), "accent": ("clay", ACCENTS), "text": ("normal", ["small", "normal", "large"]),
-             "out": ("", str), "small": (True, bool), "resume": (True, bool), "awake": (True, bool), "tell": (False, bool), "guard": (0, [0, 15, 30, 50]), "phone": (False, bool), "voice_key_file": ("", str), "lead_model": ("sonnet", ["sonnet", "opus"]), "agent_model": ("opus", ["opus", "sonnet"]), "user_name": ("", "name")}
+             "out": ("", str), "small": (True, bool), "resume": (True, bool), "awake": (True, bool), "tell": (False, bool), "guard": (0, [0, 15, 30, 50]), "phone": (False, bool), "voice_key_file": ("", str), "lead_model": ("sonnet", ["sonnet", "opus"]), "agent_model": ("opus", ["opus", "sonnet"]), "user_name": ("", "name"), "phone_days": (30, [7, 30, 90, 365])}
 
     def __init__(self, file):
         self.file = file; self.d = {k: v[0] for k, v in self.RULES.items()}

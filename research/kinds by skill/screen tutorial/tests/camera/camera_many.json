@@ -1,0 +1,57 @@
+{
+ "title": "Take back a sent email",
+ "start": "research/kinds by skill/screen tutorial/tests/camera/mail.html",
+ "stage": [
+  760,
+  840
+ ],
+ "ready": "#set",
+ "open": {
+  "say": "Sent it too early? You can have thirty seconds to take it back.",
+  "show": 3
+ },
+ "steps": [
+  {
+   "say": "Open *Settings* in the top corner.",
+   "do": "click",
+   "at": "text=Settings",
+   "see": {
+    "js": "!!document.querySelector('h2')&&document.querySelector('h2').textContent==='General'"
+   },
+   "near": 2.2,
+   "look": "all"
+  },
+  {
+   "say": "On the left, choose *Sending*.",
+   "do": "click",
+   "at": "text=Sending",
+   "see": "text=Undo send",
+   "near": 2.2,
+   "look": "all"
+  },
+  {
+   "say": "Five seconds is very short. Pick *30 seconds* instead.",
+   "do": "click",
+   "at": "text=30 seconds",
+   "see": {
+    "js": "document.querySelectorAll('input')[3].checked"
+   },
+   "near": 2.2,
+   "look": "all",
+   "mark": "text=30 seconds",
+   "label": "more time"
+  },
+  {
+   "say": "Then press *Save changes*, down in the corner.",
+   "do": "click",
+   "at": "text=Save changes",
+   "see": "text=Your changes are saved",
+   "near": 2.2,
+   "look": "all",
+   "mark": "text=Your changes are saved"
+  }
+ ],
+ "end": {
+  "say": "Now every message waits half a minute."
+ }
+}

@@ -28,7 +28,7 @@ async function project() { const n = name; let p: Project | null = null; try { c
 function badge() { const b = el("learner"), n = (P?.proposals ?? []).filter(x => x.state === "new").length; b.classList.toggle("sel", learner); b.classList.toggle("works", P?.learner.state === "works"); b.querySelector("small")!.textContent = n ? String(n) : ""; b.title = P?.learner.state === "works" ? "working" : ""; }
 function learn() { learner = true; stopLink(); G.sel = ""; G.wire = null; say(""); G.paint(); edit(); buttons(); badge(); void talk(); }
 function take(s: Skill, redraw: boolean) {
-  S = s; G.set(s); const h = el<HTMLInputElement>("sname"); if (document.activeElement !== h) h.value = s.name; el("branch").querySelector("span")!.textContent = s.branch; el("up").hidden = s.branch === "main"; buttons(); if (redraw) edit(); if (s.trusted === false) say("Changed outside the app: it does not run");
+  S = s; G.set(s); const h = el<HTMLInputElement>("sname"); if (document.activeElement !== h) h.value = s.name; el("branch").querySelector("span")!.textContent = s.branch; el("up").hidden = s.branch === "main"; el("trustb").onclick = async () => { if (await list.trust(name)) { say(""); await open(name); } }; buttons(); if (redraw) edit(); el("trustb").hidden = !s.outside; if (s.outside) say("Not trusted yet: it does not run"); else if (s.trusted === false) say("Changed outside the app: it does not run");
 }
 /** sends changes, one after the other. redraw: the editor is drawn again from the answer (not while something is being typed) */
 function ops(L: object[], redraw = true, then?: () => void) {

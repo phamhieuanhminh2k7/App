@@ -8,7 +8,7 @@
 #   beside them, one for the whole project: numbers {asks, warn, stop, video}, shape (of its videos, SHAPES; nothing said = short), and learn, what the finished videos left (engine/flow_learn.py).
 #   a step may also carry what only code knows: tool (this step is registered code), before [code that runs first], check (code that looks at the answer).
 # A branch holds only what differs from main, per item and field; "up to main" writes it into main. Every write is whole, under the skill's lock.
-import os, re, sys, json, glob, uuid, copy, time, threading
+import os, re, sys, json, glob, uuid, copy, time, hashlib, threading
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
 import places, skills as OLD
 from skills import SkillError, clean_name, clean_branch, slug, now, MAIN, _sig, trusted
@@ -278,10 +278,25 @@ def read(name):
             time.sleep(0.05 * (k + 1))
         except (ValueError, UnicodeDecodeError) as e: bad(f"the file of '{name}' is broken ({type(e).__name__})")
     validate(d, os.path.basename(f)); ok = trusted(d); d.pop("sig", None); d["name"] = os.path.splitext(os.path.basename(f))[0]; d["trusted"] = ok; return d
-def write(name, d, did=None, **more):
-    d = copy.deepcopy(d); d.pop("trusted", None); d["name"] = clean_name(name); d.update(kind="flow", format=2); d.setdefault("branches", {}); d.setdefault("history", [])
+def not_run(d):
+    """why a project that is not signed does not run. outside: it came from a file (engine/desk.py, bring) and nobody has said yes to it yet"""
+    return f"The project {d['name']} came from a file and is not trusted yet, so it does not run: open it and press Trust." if d.get("outside") else f"the file of the skill '{d['name']}' was changed outside the app: it cannot be changed and does not run"
+def seal(d):
+    """what stands in it, as one number: a yes holds for exactly what was shown"""
+    return hashlib.sha256(OLD._body({k: v for k, v in d.items() if k != "trusted"}).encode("utf-8")).hexdigest()
+def trust(name, sign):
+    """his yes to a project from a file: signed as it was shown to him, or not at all"""
+    with _locked(name):
+        d = read(name)
+        if d["trusted"]: return d["name"]
+        if not d.get("outside"): bad(not_run(d))
+        if not isinstance(sign, str) or seal(d) != sign: bad("It is not the same as it was shown any more. Look at it again")
+        write(name, d, "trusted by you"); return d["name"]
+def write(name, d, did=None, outside=None, **more):
+    """outside: {at, file} for a project out of a file: it is kept WITHOUT this PC's signature, so nothing of it runs"""
+    d = copy.deepcopy(d); d.pop("trusted", None); d.pop("outside", None); d.pop("sig", None); d["name"] = clean_name(name); d.update(kind="flow", format=2); d.setdefault("branches", {}); d.setdefault("history", [])
     if did: d["history"].append({"at": now(), "did": did, **more}); del d["history"][:-OLD.KEEP_HISTORY]
-    validate(d); d["version"] = int(d.get("version") or 0) + 1; d["sig"] = _sig(d); f = path(name); os.makedirs(home(), exist_ok=True); tmp = f"{f}.{uuid.uuid4().hex[:6]}.new"
+    validate(d); d["version"] = int(d.get("version") or 0) + 1; d.update({"outside": outside} if outside else {"sig": _sig(d)}); f = path(name); os.makedirs(home(), exist_ok=True); tmp = f"{f}.{uuid.uuid4().hex[:6]}.new"
     with open(tmp, "w", encoding="utf-8", newline="\n") as h: json.dump(d, h, ensure_ascii=False, indent=1)
     for k in range(20):
         try: os.replace(tmp, f); break
@@ -295,24 +310,24 @@ def line(d, did):
 def change(name, fn, did=None, **more):
     with _locked(name):
         d = read(name)
-        if not d["trusted"]: bad(f"the file of '{name}' was changed outside the app: it cannot be changed or run")
+        if not d["trusted"]: bad(not_run(d))
         r = fn(d); write(name, d, did, **more); return r
 def names(): return sorted((os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(glob.escape(home()), "*.flow"))), key=str.lower)
-def new(name, d=None):
+def new(name, d=None, outside=None):
     n = clean_name(name)
     with _locked(n):
         if os.path.exists(path(n)): bad(f"there is a skill '{n}' already")
         d = copy.deepcopy(d) if d else {"resources": [], "agents": []}
         for r in d["resources"]: known(r, "resource")
         for a in d["agents"]: known(a, "agent")
-        d["resources"] = [{"id": r["id"], **resource(r)} for r in d["resources"]]; d["agents"] = [{"id": a["id"], **agent(a)} for a in d["agents"]]; numbered(no_circle(check(tidy(d)))); write(n, {**d, "kind": "flow", "format": 2, "branches": d.get("branches") or {}, "history": []}, "made")
+        d["resources"] = [{"id": r["id"], **resource(r)} for r in d["resources"]]; d["agents"] = [{"id": a["id"], **agent(a)} for a in d["agents"]]; numbered(no_circle(check(tidy(d)))); write(n, {**d, "kind": "flow", "format": 2, "branches": d.get("branches") or {}, "history": []}, "from a file" if outside else "made", outside)
     return n
 def rename(name, to):
     to = clean_name(to); a, b = path(name), path(to)
     with _locked(name):
         d = read(name)
         if os.path.exists(b) and os.path.normcase(a) != os.path.normcase(b): bad(f"there is a skill '{to}' already")
-        if not d["trusted"]: bad(f"the file of '{name}' was changed outside the app: it cannot be changed or run")
+        if not d["trusted"]: bad(not_run(d))
         os.replace(a, b); write(to, d, f"renamed from {name}")
     return to
 def branch(name, do, b, source=None):
@@ -326,7 +341,7 @@ def branch(name, do, b, source=None):
     elif do == "up":
         with _locked(name):
             d = read(name)
-            if not d["trusted"]: bad(f"the file of '{name}' was changed outside the app: it cannot be changed or run")
+            if not d["trusted"]: bad(not_run(d))
             if b not in d["branches"]: bad(f"there is no branch '{b}'")
             own = on(d, b); c = d["branches"].pop(b).get("changes") or {}; before = diff(own, {"resources": d["resources"], "agents": d["agents"]}); d.update(own); numbered(no_circle(check(d))); write(name, d, f"branch {b} up to main: " + (", ".join(i for k in c.values() for i in k) or "no changes"), before=before)
     elif do == "delete":
@@ -414,7 +429,7 @@ def apply(name, branch_, ops, did=None):
     if rest or nums or form:
         with _locked(name):
             d = read(name)
-            if not d["trusted"]: bad(f"the file of '{name}' was changed outside the app: it cannot be changed or run")
+            if not d["trusted"]: bad(not_run(d))
             own = on(d, b); N = carried(own); said = [x for x in (do_op(own, o) for o in rest) if x]
             if rest: numbered(no_circle(check(tidy(own))))
             if b == MAIN: d.update(own)
@@ -437,7 +452,7 @@ def count(x):
     F = files_of(x)
     if len(F) == 1 and F[0].endswith("index.json"):                            # a library: what is in it
         try: return max((len(v) for v in json.load(open(F[0], encoding="utf-8")).values() if isinstance(v, list)), default=1)
-        except (OSError, ValueError, AttributeError): return 1
+        except (OSError, ValueError, AttributeError, RecursionError): return 1
     return len(F) or (1 if x.get("text") else 0)
 def quiet(d, key, n):
     """how long a thing was not needed -> (finished videos in a row, the record of the video since which it is off or None, videos passed over since it last looked)"""
@@ -460,4 +475,4 @@ def view(name, branch_=None):
           "rules": [{"text": r["text"], "date": r.get("date", ""), "video": r.get("video", ""), "reach": r.get("reach") or "always", "when": r.get("when", ""), "reason": r.get("reason", "")} for r in a["rules"]],
           "fixed": [{"name": f["name"], "count": count(f)} for f in a["fixed"]], "steps": [{**{k: s[k] for k in ("works", "gives", "after")}, "reads": s.get("reads") or []} for s in a["steps"]], "crew": a["crew"], "examples": [e["name"] for e in a["examples"]]} for a in o["agents"]]
     return {"name": d["name"], "branch": b, "format": 2, "numbers": numbers(d), "shape": d.get("shape") or SHAPES[0], "resources": [{**{k: r.get(k, R_KEYS.get(k)) for k in ("id", "name", "type", "kind", "gate", "about", "x", "y", "asked_by")}, **count_of(r["id"], r)} for r in o["resources"]], "agents": A,
-            "back": [{"from": a["id"], "to": t} for a in o["agents"] for t in a["back"]], "branches": branches(d), "trusted": d["trusted"]}
+            "back": [{"from": a["id"], "to": t} for a in o["agents"] for t in a["back"]], "branches": branches(d), "trusted": d["trusted"], **({"outside": True} if d.get("outside") and not d["trusted"] else {})}

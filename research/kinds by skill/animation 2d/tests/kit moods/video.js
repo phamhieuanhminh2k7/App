@@ -1,0 +1,1 @@
+scene(0, 99, (g, t) => { g.fill(["#ffe9c9", "#ffd9a8"]); Object.keys(MOODS).forEach((m, i) => { const x = 190 + i % 3 * 350, y = 260 + Math.floor(i / 3) * 440; g.circle(x, y, 130, { fill: "#f2c39b", shade: true }); g.face(x, y + 20, 210, { mood: m, cheeks: true, blink: false }); g.text(m, x, y + 185, { size: 56 }); }); });

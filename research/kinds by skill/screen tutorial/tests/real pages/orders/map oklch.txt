@@ -1,0 +1,21 @@
+
+(map: 7 s)
+page: OKLCH Color Picker & Converter | picture: C:\Users\Quan\kinds-work\screen tutorial\real pages map oklch\map\p00000.jpg
+      text=OKLCH Color Picker & Converter   [h1] at 146,0 394x76 letters 18
+CLICK text=Source code   [a] at 553,14 48x48
+      #main-panel   [main] at 0,357 685x413 letters 11
+CLICK text=Toggle panel   [button] at 32,357 621x32
+CLICK text=OKLCH CSS code   [input:text] at 32,497 621x40 letters 15
+CLICK text=hex/rgba CSS code   [input:text] at 32,541 573x40 letters 15
+CLICK text=OKLCH   [a] at 247,627 96x36 letters 15
+CLICK text=LCH   [a] at 343,627 96x36 letters 15
+CLICK text=Evil Martians   [a] at 106,690 110x14 letters 11
+CLICK text=Andrey Sitnik   [a] at 520,690 110x14 letters 11
+CLICK text=Roman Shamin   [a] at 292,708 101x14 letters 11
+CLICK text=Evil Martians #2   [a] at 295,722 96x48
+      text=Lightness   [h2] at 166,100 340x40 letters 18
+CLICK text=L   [input:text] at 396,100 110x40 letters 15
+      text=Chroma   [h2] at 166,422 340x40 letters 18
+CLICK text=C   [input:text] at 396,422 110x40 letters 15
+      text=Hue   [h2] at 166,744 340x40 letters 18
+CLICK text=H   [input:text] at 396,744 110x40 letters 15

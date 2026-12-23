@@ -1,0 +1,65 @@
+{
+ "title": "Actions test",
+ "start": "research/kinds by skill/screen tutorial/tests/actions/board.html",
+ "stage": [
+  660,
+  730
+ ],
+ "steps": [
+  {
+   "say": "Drag this ^card across to *Doing*.",
+   "do": "drag",
+   "at": "text=Order flowers",
+   "to": "#ldoing",
+   "see": {
+    "js": "document.querySelector('#ldoing').textContent.includes('Order flowers')"
+   },
+   "look": "all"
+  },
+  {
+   "say": "^Right-click a card for its menu.",
+   "do": "right",
+   "at": "text=Book the hall",
+   "see": "#ctx"
+  },
+  {
+   "say": "Choose ^*Pin card*.",
+   "do": "click",
+   "at": "#pin",
+   "see": ".card.pin",
+   "mark": ".card.pin",
+   "label": "pinned"
+  },
+  {
+   "say": "Double-click a ^name to change it.",
+   "do": "double",
+   "at": "text=Print menus",
+   "see": {
+    "js": "!!document.querySelector('[contenteditable=true]')"
+   }
+  },
+  {
+   "say": "Type the new words and press ^Enter.",
+   "do": "type",
+   "at": "[contenteditable=true]",
+   "words": "Print the menus",
+   "enter": true,
+   "see": "#toast"
+  },
+  {
+   "say": "Press ^Shift and N for a new card.",
+   "do": "keys",
+   "keys": "Shift+N",
+   "see": "#dlg"
+  },
+  {
+   "say": "And ^Escape closes it.",
+   "do": "keys",
+   "keys": "Escape",
+   "see": {
+    "gone": "#dlg"
+   },
+   "look": "all"
+  }
+ ]
+}

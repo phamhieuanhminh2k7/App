@@ -6,7 +6,7 @@
 # FUNCTIONS.md explains each in plain words.
 import os, sys, json, copy, time, hashlib, inspect
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(os.path.dirname(HERE), "tools")]
-import check, measure, analysis, places
+import check, measure, analysis, places, safe
 from check import Refused, Project
 from changes import Changes, History, line, close, anchor_item, edge_of, split, join
 from draw import cannot
@@ -61,6 +61,7 @@ class Edit(Changes):
         if id in self.p["resources"]: raise Refused(f"there is already a resource '{id}'")
         if type == "voice" and not more.get("text"): raise Refused("a voice take needs its text: the words it says")
         short = file.split(":", 1)[0]
+        if safe.network(file) or short in self.p["folders"] and safe.network(file.split(":", 1)[1]): raise Refused("a file on another machine is not used: copy it to this PC first")      # told from the text: only to look would make Windows call there
         if short not in self.p["folders"]:
             full = os.path.abspath(file).replace("\\", "/"); d, f = os.path.split(full); have = next((n for n, x in self.p["folders"].items() if os.path.normcase(os.path.abspath(x)) == os.path.normcase(os.path.abspath(d))), None)
             if not have: have = f"files_{len(self.p['folders']) + 1}"; self.p["folders"][have] = d

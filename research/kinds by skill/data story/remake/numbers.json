@@ -1,0 +1,20 @@
+{"question": "Who owns the wealth of the United States, and what do Americans believe?",
+ "made": "2026-12-23; every figure from 'numbers read.json' (pages read that day), sums written down in 'how'",
+ "sources": {
+  "s1": {"name": "Norton & Ariely 2011, Perspectives on Psychological Science (as told by Journalist's Resource, Scientific American, Harvard Magazine)", "address": "https://journalistsresource.org/economics/perceptions-income-inequality-u-s/"},
+  "s2": {"name": "Federal Reserve, Distributional Financial Accounts, 2026 Q3 (via FRED)", "address": "https://fred.stlouisfed.org/"}},
+ "series": {
+  "ideal": {"name": "Their ideal", "unit": "coins of 100", "source": "s1", "points": {"1": 32, "2": 43, "3": 25}},
+  "guess": {"name": "Their guess", "unit": "coins of 100", "source": "s1", "points": {"1": 59, "2": 32, "3": 9}},
+  "real": {"name": "The real count", "unit": "coins of 100", "source": "s1", "points": {"1": 84, "2": 15, "3": 0.3}}},
+ "groups": {"1": "richest 20", "2": "middle 40", "3": "poorest 40"},
+ "how": "Middle 40 of ideal and guess = 100 minus the other two (32 + 25; 59 + 9). Real: 11 + 4 = 15, 0.2 + 0.1 = 0.3. Real adds to 99.3: the rest is rounding in the paper's figures; no coin may be invented for it.",
+ "facts": {
+  "asked": {"value": 5000, "unit": "people", "what": "Americans asked (more than)", "source": "s1"},
+  "top1_now": {"value": 29.0, "unit": "coins of 100", "what": "top 1%, net worth, 2026 Q3", "source": "s2"},
+  "next9_now": {"value": 38.6, "unit": "coins of 100", "what": "90 to 99%, 2026 Q3", "source": "s2"},
+  "next40_now": {"value": 29.9, "unit": "coins of 100", "what": "50 to 90%, 2026 Q3", "source": "s2"},
+  "half_now": {"value": 2.5, "unit": "coins of 100", "what": "bottom 50%, 2026 Q3", "source": "s2"},
+  "people": {"value": 100, "unit": "people", "what": "the picture's own unit", "source": "s1"}, "coins": {"value": 100, "unit": "coins", "what": "the picture's own unit", "source": "s1"},
+  "rich": {"value": 20, "unit": "people", "what": "a fifth", "source": "s1"}, "forty": {"value": 40, "unit": "people", "what": "two fifths", "source": "s1"}, "half": {"value": 50, "unit": "people", "what": "half", "source": "s2"}, "one": {"value": 1, "unit": "person", "what": "one of a hundred", "source": "s2"}},
+ "unsure": ["The survey's wealth figures are of 2001 and the survey was asked in 2005: the year must be said.", "The newest figures group people otherwise (1, 9, 40, 50): never on the same scale line as the fifths without saying so.", "Seen on pages, the paper itself was not opened."]}
