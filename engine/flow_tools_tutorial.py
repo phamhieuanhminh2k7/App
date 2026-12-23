@@ -92,6 +92,19 @@ def tut_path(job, out):
         bad += told(walked(job, O))
     return bad
 CHECKS["tut_path"] = tut_path
+def close_ups(job, O, R):
+    """for every act that changed the picture: the part that changed, before and after, side by side and large. At the size of a sheet the witness and two judges missed a drawing that had broken"""
+    from PIL import Image, ImageChops, ImageDraw
+    q = f"{R['dir']}/quick"; L = (safe.read_json(f"{q}/film.json") or {}).get("log", []); out = []
+    for i, e in enumerate(L):
+        a = e.get("before") or (L[i - 1]["after"] if i else None)
+        if not a or O["steps"][i]["do"] in ("scroll", "look", "hover"): continue
+        x, y = (Image.open(f"{q}/{p}").convert("RGB") for p in (a, e["after"])); box = ImageChops.difference(x, y).convert("L").point(lambda v: 255 if v > 24 else 0).getbbox()
+        if not box: continue
+        box = (max(0, box[0] - 30), max(0, box[1] - 30), min(x.width, box[2] + 30), min(x.height, box[3] + 30)); k = min(690 / (box[2] - box[0]), 1200 / (box[3] - box[1]), 2); w, h = max(1, int((box[2] - box[0]) * k)), max(1, int((box[3] - box[1]) * k)); im = Image.new("RGB", (2 * w + 12, h + 30), (30, 30, 30))
+        for n, p in enumerate((x, y)): im.paste(p.crop(box).resize((w, h), Image.LANCZOS), (n * (w + 12), 30)); ImageDraw.Draw(im).text((n * (w + 12) + 6, 8), f"act {i + 1}: {'after' if n else 'before'} (only the part that changed)", fill=(255, 230, 0))
+        f = os.path.join(own(job), f"path {mark(R['dir'])} act {i + 1:02d} close.png"); im.save(f); out.append(f)
+    return out[:8]
 @tool("tut_walk", "A path of acts that was walked on the page -> what was new and what was gone after every act, with sheets")
 def tut_walk(job, maker):
     O, w = order_of(job, text_of(job, "path"))
@@ -100,7 +113,7 @@ def tut_walk(job, maker):
     for s, e in zip(O["steps"], R["log"]):
         now = {t[0] for t in e["things"]}; out.append(f"{len(out) + 1}. {s['do']} {json.dumps(s.get('at') or s.get('keys') or '')} worked. New: {'; '.join(t[0] for t in e['things'] if t[0] not in old)[:900] or 'nothing with a name'}. Gone: {'; '.join(sorted(old - now))[:300] or 'nothing'}"); old = now
     if not R["ok"]: out.append("IT DID NOT GO TO THE END: " + " ".join(R["wrong"]) + f" Only the first {len(R['done'])} steps are safe.")
-    files = [shutil.copyfile(x, os.path.join(own(job), f"path {mark(R['dir'])} {os.path.basename(x)}")) for x in sorted(glob.glob(R["dir"] + "/steps *.png"))] if R["ok"] else []
+    files = [shutil.copyfile(x, os.path.join(own(job), f"path {mark(R['dir'])} {os.path.basename(x)}")) for x in sorted(glob.glob(R["dir"] + "/steps *.png"))] + close_ups(job, O, R) if R["ok"] else []
     return {**made(job, {"*": content("The path was really walked on the page. After every act:\n" + "\n".join(out), files)}), "said": f"{len(R['done'])} of {len(O['steps'])} acts worked"}
 def words(O): return sum(len(re.sub(r"[*^]", "", str(x)).split()) for x in [(O.get("open") or {}).get("say", ""), (O.get("end") or {}).get("say", "")] + [s.get("say", "") for s in O["steps"]])
 def tut_order(job, out):

@@ -1,0 +1,126 @@
+{
+ "title": "Read a schedule code",
+ "start": "https://crontab.guru",
+ "stage": [
+  520,
+  580
+ ],
+ "ready": "body",
+ "dark": true,
+ "open": {
+  "say": "A schedule code can look like noise. Here is how to read one, and change it.",
+  "show": 5
+ },
+ "steps": [
+  {
+   "say": "This code has five parts: *minute*, *hour*, *day*, *month* and *weekday*.",
+   "do": "look",
+   "look": "all",
+   "marks": [
+    {
+     "at": [
+      "text=minute",
+      "text=hour",
+      "text=day",
+      "text=month",
+      "text=weekday"
+     ],
+     "label": "five parts",
+     "spot": false
+    }
+   ]
+  },
+  {
+   "say": "The page reads it out for you: *At 04:05*, every day.",
+   "do": "look",
+   "look": "all",
+   "marks": [
+    {
+     "at": "has=At 04:05",
+     "label": "read out",
+     "spot": false
+    }
+   ]
+  },
+  {
+   "say": "Click the box, to write in it.",
+   "do": "click",
+   "at": "#input",
+   "see": {
+    "js": "document.activeElement.id === 'input'"
+   },
+   "look": "all"
+  },
+  {
+   "say": "Press *Ctrl+A* to select the old code.",
+   "do": "keys",
+   "keys": "Ctrl+A",
+   "see": {
+    "js": "document.activeElement.selectionEnd - document.activeElement.selectionStart > 0"
+   },
+   "look": "all"
+  },
+  {
+   "say": "Type the new code: nine o'clock, Monday to Friday.",
+   "do": "type",
+   "at": "#input",
+   "words": "0 9 * * 1-5",
+   "see": "has=At 09:00",
+   "look": "all",
+   "good": true
+  },
+  {
+   "say": "The *minute* is 0: on the hour, not five past.",
+   "do": "look",
+   "look": "all",
+   "marks": [
+    {
+     "at": "#input",
+     "label": "minute 0"
+    }
+   ]
+  },
+  {
+   "say": "The *day* and *month* stay as stars: every day, every month.",
+   "do": "look",
+   "look": "all",
+   "marks": [
+    {
+     "at": "#input",
+     "label": "any day",
+     "spot": false
+    }
+   ]
+  },
+  {
+   "say": "The *hour* 9 is nine in the morning, and 1-5 is Monday to Friday.",
+   "do": "look",
+   "look": "all",
+   "marks": [
+    {
+     "at": "#input",
+     "label": "Monday to Friday",
+     "spot": false
+    }
+   ]
+  },
+  {
+   "say": "To undo it, press *Ctrl+A* again.",
+   "do": "keys",
+   "keys": "Ctrl+A",
+   "see": {
+    "js": "document.activeElement.selectionEnd - document.activeElement.selectionStart > 0"
+   },
+   "look": "all"
+  },
+  {
+   "say": "Type the old code back: the page says *At 04:05* again, every day.",
+   "do": "type",
+   "at": "#input",
+   "words": "5 4 * * *",
+   "see": "has=At 04:05",
+   "look": "all",
+   "hold": 0.8
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+## sheets_1 = draft 5e796304 steps 01.png
+Steps 1 and 3 work. In step 2 the size numbers need to be bigger, and in step 4 the pointer should come off the Copy button.
+- writer: The result the step is about (8.54k → 5.06k, 59.21%) stays tiny in the bottom corner of the full-page view and is hard to read on a phone, and its red box cuts into the blue download button. -> Zoom in on the size and percentage strip while "before and after" and "the percentage" are said, and end the red box just after 59.21%, clear of the download button.
+- writer: While the words say to look at the car for damage, the pointer and its highlight sit on the half cut-off Copy button inside the "damaged?" box, so it looks as if Copy is being pressed. -> Move the pointer to empty space away from the buttons (or hide it) in this step, and end the red box above the two round buttons so it frames only the car.
+
+## sheets_2 = draft cb7103fb steps 05.png
+Steps 5 to 7 otherwise match their words: the slider returns to the middle and the size readout shows the file is still lighter than the original. The one thing to fix is the pointer resting on the Copy button, which looks like an unexplained click.
+- writer: In steps 6 and 7 the pointer sits on the Copy button with a yellow press-like halo, so on a phone it looks as if Copy is being clicked, and the words never mention copying. -> In steps 6 and 7, park the pointer on an empty part of the preview, away from the Copy and Download buttons and the size readout, with no halo on any button.

@@ -1,0 +1,45 @@
+{
+ "credits": 709,
+ "steps": {
+  "reader.0": {
+   "credits": 0,
+   "seconds": 29,
+   "tries": null
+  },
+  "pathfinder.0": {
+   "credits": 85,
+   "seconds": 39,
+   "tries": null
+  },
+  "walker.0": {
+   "credits": 0,
+   "seconds": 11,
+   "tries": null
+  },
+  "writer.0": {
+   "credits": 318,
+   "seconds": 145,
+   "tries": null
+  },
+  "draft.0": {
+   "credits": 0,
+   "seconds": 38,
+   "tries": null
+  },
+  "picture_judge.0": {
+   "credits": 149,
+   "seconds": 35,
+   "tries": null
+  },
+  "shoot.0": {
+   "credits": 11,
+   "seconds": 97,
+   "tries": null
+  },
+  "final_judge.0": {
+   "credits": 147,
+   "seconds": 37,
+   "tries": null
+  }
+ }
+}

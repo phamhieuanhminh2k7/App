@@ -1,3 +1,24 @@
+# STATE AT 04:00 ON 24 DECEMBER (read this first; the older text below is kept for its details)
+- **All five kinds are DONE** (words on screen, data story, 2D explainer, map story, screen tutorial), each with its
+  skill in `.claude/skills/`, a `REPORT.md`, and videos sent to the owner. Words as a part and the Sound part: done.
+  The engine's word timing: repaired. Map shapes: from Natural Earth now. From the code read's ten: 4, 5, 6, 10 done.
+- **THE OWNER'S NEW DIRECTION (he is asleep; nobody asks him anything):** `research/raw to short/BRIEF.md`.
+  Individuals drop raw phone footage in and get a finished short; the edit follows that person's own priorities
+  read from their earlier videos; today a model only stresses the words, "no animatiom, no transition".
+  Running since 03:45: (1) a lead collecting and sorting real creators' videos into
+  `C:\Users\Quan\raw-work\creators\` (never in the repo) with `research/raw to short/creators/<name>/PROFILE.md`,
+  `CATEGORIES.md`, `WHY ONLY CAPTIONS.md`; (2) a lead building the shared edit kit (`research/raw to short/kit/`,
+  `engine/flow_tools_raw.py`). NEXT, when both have reported: one lead per kind in `CATEGORIES.md`, each taking its
+  first test material through: read the creator's profile, plan the edit to their priorities, edit with the kit and
+  the parts in at least three different approaches side by side, judge, write the skill, test it on a fresh cheap
+  agent, run it in a test copy of the app (footage in, short out, no gates), `FAILURES.md`, `REPORT.md`; then send
+  the owner the before/after of each kind (small copies; the originals are other people's videos: test edits only).
+- Also running since 03:45: the failure types joined into one list with a draft of the skill-building skill
+  (`research/kinds by skill/FAILURE TYPES.md`); fixes 1, 2, 3, 9 (engine runs, lock, credits, second server); fixes
+  7, 8 (one truth for state and counts, the phone's file).
+- Then: `python tools/check_all.py` on a quiet PC, merge `build-2` into `main`, push, results to the phone, and shut
+  the PC down (he asked for the shutdown when the work is done).
+
 # What to run next (written 24 December 2026, 01:00, when the 5-hour usage was at 87%)
 
 For Claude in the next session. The owner said: "when it reached 95%, log every works for agents to run the next

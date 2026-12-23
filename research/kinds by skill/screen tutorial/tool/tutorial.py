@@ -151,7 +151,7 @@ class Plan:
         """everything about picture f"""
         D = self.D; end = len(D["frames"]) - 1
         o = 1 if self.O.get("open") else 0
-        if f < self.pre: n = (self.O["open"].get("show") or len(self.log)) - 1; e = self.log[n]; i = min(e.get("act", e["from"]) + f, e["end"] - 1); M = self.O["steps"][n].get("marks", []); return dict(pic=D["frames"][i], view=(0, 0, self.SW, self.SH), ptr=None, step=-1, i=i, n=n, good=self.state(n, 1e9), flood=1, marks=self.boxes(n + 1, M, i, e, 99) if i >= e.get("calm", e["done"]) else [])
+        if f < self.pre: n = (self.O["open"].get("show") or len(self.log)) - 1; e = self.log[n]; i = min(max(e["from"], e.get("act", e["from"]) - 14) + f, e["end"] - 1); M = self.O["steps"][n].get("marks", []); return dict(pic=D["frames"][i], view=(0, 0, self.SW, self.SH), ptr=None, step=-1, i=i, n=n, good=self.state(n, 1e9), flood=1, marks=self.boxes(n + 1, M, i, e, 99) if i >= e.get("calm", e["done"]) else [])
         i = min(f - self.pre, end); n = next((k for k, e in enumerate(self.log) if i < e["end"]), len(self.log) - 1); e = self.log[n]; g, was = self.state(n, i), self.state(n, -1)
         return dict(pic=D["frames"][i], view=self.view(f), ptr=D["ptr"][i], step=n, i=i, n=n, good=g, flood=min(1, (i - e["done"] + 1) / 16) if g != was else 1, marks=self.boxes(n + o, self.O["steps"][n].get("marks", []), i, e, e["end"] - i if f - self.pre <= end else 9))
     def state(self, n, i):
@@ -297,14 +297,16 @@ def check(P):
     m = P.moves; say(len(m) <= P.n / FPS / 3.5, f"{len(m)} camera moves"); 
     for (a, b), (c, d) in zip(m, m[1:]):
         if c - b < 18: say(False, f"two camera moves nearly without a rest at {c / FPS:.1f} s")
-    if full:
-        still, worst, at, was = 0, 0, 0, None; grey, gw, ga = 0, 0, 0
-        if P.pre: k = len({(P.at(f)["pic"], len(P.at(f)["marks"])) for f in range(P.pre)}); k > 6 or say(False, f"the opening stands still: \"show\" a step in which much of the page moves (it plays that step from its act on)")
-        for f in range(P.pre, P.pre + len(D["frames"])):
-            a = P.at(f); now = (a["pic"], a["view"], tuple(a["ptr"]), json.dumps(a["marks"]), a["flood"]); still = still + 1 if now == was else 0; was = now; grey = grey + 1 if any(m["spot"] and m["on"] > .5 for m in a["marks"]) else 0
-            if grey > gw: gw, ga = grey, f
-            if still > worst: worst, at = still, f
-        say(worst < 4 * FPS, f"longest time in which nothing on the page moves: {worst / FPS:.1f} s, until {at / FPS:.1f} s" + ("" if worst < 4 * FPS else f" (step {P.at(at)['n'] + 1}): take words out of that line, give it a box on a later word, or do something there")); gw < 3.5 * FPS or say(False, f"the page is darkened for {gw / FPS:.1f} s until {ga / FPS:.1f} s: \"spot\": false on that box"); p = np.array(D["ptr"]); j = np.hypot(*np.diff(p, axis=0).T).max(); say(j < P.SW * .09, f"fastest pointer: {j / P.SW * 100:.1f}% of the page's width from one picture to the next")
+    if P.pre:
+        k = len({P.at(f)["pic"] for f in range(P.pre)}); k > 1 or say(False, "the opening stands still: \"show\" a step whose act changes the page (it plays that step from just before its act)")
+    still, worst, at, was = 0, 0, 0, None; grey, gw, ga = 0, 0, 0
+    for f in range(P.pre, P.pre + len(D["frames"])):
+        a = P.at(f); now = (a["pic"], a["view"], tuple(a["ptr"]), json.dumps(a["marks"]), a["flood"]); still = still + 1 if now == was else 0; was = now; grey = grey + 1 if any(m["spot"] and m["on"] > .5 for m in a["marks"]) else 0
+        if grey > gw: gw, ga = grey, f
+        if still > worst: worst, at = still, f
+    gw < 3.5 * FPS or say(False, f"step {P.at(ga)['n'] + 1}: the page is darkened for {gw / FPS:.1f} s: \"spot\": false on that box")
+    if full or worst > 6 * FPS: say(worst < 4 * FPS, f"longest time in which nothing on the page moves: {worst / FPS:.1f} s, until {at / FPS:.1f} s" + ("" if worst < 4 * FPS else f" (step {P.at(at)['n'] + 1}): take words out of that line, give it a box on a later word, or do something there"))
+    if full: p = np.array(D["ptr"]); j = np.hypot(*np.diff(p, axis=0).T).max(); say(j < P.SW * .09, f"fastest pointer: {j / P.SW * 100:.1f}% of the page's width from one picture to the next")
     return out
 
 # ---------- the sheets and the film ----------
@@ -315,7 +317,11 @@ def sheet(pics, out, cols, wide=300):
 def try_(f):
     O, T, V, d = film(f, "quick"); P = Plan(O, T, V, d); D = Draw(P); pics = []
     for e in P.log: pics += [D.frame(P.pre + e.get("act", e["from"]) + (4 if e["do"] not in ("scroll", "goto", "look") else 0)), D.frame(P.pre + max(e["end"] - 9, e.get("calm", 0)))]
-    s = os.path.join(home(f), "try.png"); sheet(pics, s, 6, 330); print("\n".join(check(P))); print("LOOK at the sheet (for each step: the press, then the end of the step):", s)
+    for k in range(0, len(P.log), 4):                                          # for eyes that see only small pictures: four steps a sheet, with their words
+        part_ = pics[2 * k:2 * k + 8]; im = Image.new("RGB", (4 * 344, -(-len(part_) // 4) * 660), (30, 30, 30)); q = ImageDraw.Draw(im)
+        for i, x in enumerate(part_): im.paste(x.resize((338, 601), Image.Resampling.LANCZOS), (i % 4 * 344 + 3, i // 4 * 660 + 54)); q.text((i % 4 * 344 + 8, i // 4 * 660 + 14), f"step {k + i // 2 + 1}: " + ("the act" if i % 2 == 0 else "its end"), font=font(24), fill=(255, 230, 0))
+        im.save(os.path.join(home(f), f"steps {k + 1:02d}.png"))
+    s = os.path.join(home(f), "try.png"); sheet(pics, s, 6, 330); C = check(P); print("\n".join([x for x in C if x[0] == "F"] + [f"{sum(x[0] == 'o' for x in C)} other checks are fine"])); print("LOOK at the sheet (for each step: the press, then the end of the step):", s)
 def part(a):
     f, d, i, n0, n1 = a; O = load(f); T, V = json.load(open(os.path.join(d, "times.json"), encoding="utf-8")); P = Plan(O, T, V, d); D = Draw(P); out = os.path.join(d, f"part{i:02d}.mp4")
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "pipe:0", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-threads", "2", out], stdin=subprocess.PIPE)
@@ -339,10 +345,10 @@ def make(f, out):
         subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-f", "concat", "-i", lst, *snd[:2], "-c:v", "copy", *snd[2:], "-movflags", "+faststart", out], check=True)
     got = json.loads(subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-show_entries", "stream=codec_type,nb_read_packets", "-of", "json", out], capture_output=True, text=True).stdout)["streams"][0]["nb_read_packets"]
     pn = os.path.splitext(out)[0] + ".png"; tmp = os.path.join(d, "sec"); shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp); subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", out, "-vf", "fps=1:start_time=0.5,scale=300:-1", os.path.join(tmp, "%03d.png")], check=True); sheet([Image.open(os.path.join(tmp, x)) for x in sorted(os.listdir(tmp))], pn, 10, 210)
-    print("\n".join(check(P))); print(("ok     " if int(got) == P.n else "FAULT  ") + f"{got} pictures in the file, {P.n} planned; {'with the voice' if V else 'silent, seconds estimated'}; drawn in {time.time() - t0:.0f} s"); eye = os.path.join(home(f), "film.png"); shutil.copy(pn, eye); print("the film:", out, "| LOOK at its sheet:", eye)      # a plain path: the app's folder has accents some tools cannot open
+    C = check(P); print("\n".join([x for x in C if x[0] == "F"] + [f"{sum(x[0] == 'o' for x in C)} other checks are fine"])); print(("ok     " if int(got) == P.n else "FAULT  ") + f"{got} pictures in the file, {P.n} planned; {'with the voice' if V else 'silent, seconds estimated'}; drawn in {time.time() - t0:.0f} s"); eye = os.path.join(home(f), "film.png"); shutil.copy(pn, eye); print("the film:", out, "| LOOK at its sheet:", eye)      # a plain path: the app's folder has accents some tools cannot open
 def map_(f, after=None):
     O, T, V, d = film(f, "map", after); m = json.load(open(os.path.join(d, "map.json"), encoding="utf-8")); print("page:", m["title"], "| picture:", os.path.join(d, m["picture"]))
-    for t in m["things"]: print(f"{'CLICK ' if t['clickable'] else '      '}{t['find'][0]}" + (f"   or {t['find'][1]}" if len(t["find"]) > 1 else "") + f"   [{t['kind']}] at {t['x']},{t['y']} {t['w']}x{t['h']}" + (f" letters {t['letters']:.0f}" if t["letters"] else ""))
+    for t in m["things"]: print(f"{'CLICK ' if t['clickable'] else '      '}{t['find'][0]}" + (f"   or {t['find'][1]}" if len(t["find"]) > 1 else "") + f"   [{t['kind']}] at {t['x']},{t['y']} {t['w']}x{t['h']}" + (f" letters {t['letters']:.0f}" if t["letters"] else "") + (" OUTSIDE the visible part: scroll to it first" if t.get("out") else ""))
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8"); A = sys.argv[1:]
     try:

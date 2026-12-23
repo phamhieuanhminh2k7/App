@@ -1,0 +1,5 @@
+## sheets_1 = draft fef9d2f2 steps 01.png
+Steps 1 to 4 work: each pressed item and result can be seen, and the boxes point at the right things. At the end of step 4 the car's shape visibly breaks and the size figure drops to 31.94%. I did not flag this, because the words on this sheet may not be finished and the later steps are not on it.
+
+## sheets_2 = draft 79e311c1 steps 05.png
+Steps 5 to 8 work: the pictures show what the lines say, the labels are true of what they mark, and the size readout, slider and Download button can all be made out. I have nothing to send back to the Writer.

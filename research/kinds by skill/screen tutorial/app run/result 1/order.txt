@@ -1,0 +1,17 @@
+{"title": "Make an SVG lighter", "start": "https://jakearchibald.github.io/svgomg/", "stage": [640, 720], "ready": "text=Demo",
+ "prepare": "[...document.querySelectorAll('button')].filter(b=>/dismiss/i.test(b.textContent)).forEach(b=>b.click()); document.head.insertAdjacentHTML('beforeend','<style>.results, .results * { font-size: 18px !important } .toasts, .toast { display: none !important }</style>')",
+ "open": {"say": "Make a drawing lighter before it goes on your website, and see what goes too far.", "show": 3},
+ "steps": [
+  {"say": "Do you know how much your logo or drawing really weighs? This page has one of its own. Click *Demo* to try it, and nobody has to upload anything.", "do": "click", "at": "text=Demo", "see": {"js": "/\\d%/.test(document.body.innerText)"}, "look": "all"},
+  {"say": "Already there is a result. Read the size before and after, and the percentage.", "do": "look", "at": ".results", "look": "all",
+   "marks": [{"at": ".results", "on": "size", "label": "before and after", "side": "above"}]},
+  {"say": "Can it get lighter still? Find *Number precision*, and ^drag it all the way to zero.", "do": "drag", "at": "has=Number precision", "point": [0.39, 0.7], "by": [-320, 0], "see": {"js": "document.querySelector('input[type=range]').value === '0'"}, "look": "all",
+   "marks": [{"at": "has=Number precision", "on": "Find", "spot": false}]},
+  {"say": "Now ^look closely at the car itself, and search for damage.", "do": "hover", "at": "div:has(> iframe)", "point": [0.82, 0.82], "near": 1.6, "hold": 0.8,
+   "marks": [{"at": "div:has(> iframe)", "on": "car", "label": "damaged?", "side": "above", "spot": false}]},
+  {"say": "So take the slider back to where it started. ^Click there,", "do": "click", "at": "has=Number precision", "point": [0.39, 0.7], "see": {"js": "document.querySelector('input[type=range]').value === '3'"}, "look": "all", "hold": 0.8},
+  {"say": "and the precision is three again, just like before.", "do": "hover", "at": "div:has(> iframe)", "point": [0.85, 0.85], "look": "all", "good": true, "hold": 0.5,
+   "marks": [{"at": "has=Number precision", "on": "precision", "label": "back to 3", "side": "left", "spot": false}]},
+  {"say": "It is still lighter than the original. Always check both size and picture.", "do": "look", "at": ".results", "near": 1.4,
+   "marks": [{"at": ".results", "on": "lighter", "label": "still lighter", "side": "above", "spot": false}]}
+ ]}

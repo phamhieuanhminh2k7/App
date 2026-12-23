@@ -1,0 +1,62 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Our shopping list</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:520px;height:580px;overflow:hidden;font:17px/1.35 "Segoe UI",Arial,sans-serif;color:#1f2937;background:#eef1f5;position:relative}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+header{height:66px;background:#fff;border-bottom:1px solid #d8dde5;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+h1{font-size:21px}
+#share{background:#2563eb;color:#fff;font-weight:600;border-radius:8px;padding:9px 20px}
+.cards{display:flex;gap:10px;padding:12px}
+.card{width:243px;height:490px;background:#fff;border:1px solid #d8dde5;border-radius:12px;padding:10px 12px;position:relative}
+#sam{background:#fffaf0;border-color:#ecd9a8}
+h2{font-size:18px;padding:2px 0 2px}
+.sub{font-size:16px;color:#6b7280;padding-bottom:8px;border-bottom:1px solid #e5e7eb}
+ul{list-style:none;padding:0 6px}
+li{display:flex;justify-content:space-between;align-items:center;height:50px;border-bottom:1px solid #eef0f3;font-size:18px}
+.x{width:38px;height:36px;border-radius:8px;background:#f1f3f6;font-size:22px;line-height:1}
+.ro .x{opacity:.35}
+.note{position:absolute;left:10px;right:10px;bottom:10px;border-radius:9px;padding:9px 11px;font-size:16px;background:#1f2937;color:#fff;display:none}
+.note.bad{background:#b91c1c}
+#undo{color:#93c5fd;font-weight:700;padding:2px 0}
+#veil{position:absolute;inset:0;background:rgba(15,23,42,.35);display:none}
+#panel{position:absolute;left:50px;top:90px;width:420px;background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 14px 40px rgba(0,0,0,.3);display:none}
+#panel h3{font-size:20px;padding-bottom:6px}
+.p{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #eef0f3}
+.seg{display:flex;background:#eef0f3;border-radius:9px;padding:3px}
+.seg button{padding:7px 12px;border-radius:7px;font-size:16px}
+.seg button.on{background:#2563eb;color:#fff;font-weight:600}
+@keyframes in{from{transform:translateY(520px)}to{transform:none}}
+#panel{animation:in .7s ease-out}
+@keyframes dim{from{opacity:0}to{opacity:1}}
+#veil{animation:dim .7s}
+#done{display:block;margin:16px 0 0 auto;background:#1f2937;color:#fff;border-radius:8px;padding:8px 22px}
+</style></head><body>
+<header><h1>Our shopping list</h1><button id="share">Share</button></header>
+<div class="cards">
+<section class="card" id="me"><h2>Your screen</h2><div class="sub" id="mysub">Owner</div><ul></ul><div class="note" id="mynote"></div></section>
+<section class="card" id="sam"><h2>Sam's screen</h2><div class="sub" id="samsub">Can edit</div><ul></ul><div class="note bad" id="samnote"></div></section>
+</div>
+<div id="veil"></div>
+<div id="panel"><h3>Who can use this list</h3>
+<div class="p"><b>Sam</b><div class="seg" data-who="sam"><button id="sam-edit" class="on">Can edit</button><button id="sam-view">Can view</button></div></div>
+<div class="p"><b>Priya</b><div class="seg" data-who="priya"><button id="priya-edit" class="on">Can edit</button><button id="priya-view">Can view</button></div></div>
+<button id="done">Done</button></div>
+<script>
+const items=["Milk","Eggs","Bread","Apples","Coffee","Rice"];let list=items.slice(),view=false,removed=null;
+const $=s=>document.querySelector(s);
+function draw(){
+ for(const id of ["me","sam"]){$("#"+id+" ul").innerHTML=list.map(n=>`<li data-n="${n}"><span>${n}</span><button class="x" id="${id}-${n.toLowerCase()}">&times;</button></li>`).join("")}
+ $("#sam").classList.toggle("ro",view);$("#samsub").textContent=view?"Can view only":"Can edit";
+}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.classList.contains("x")){const n=t.parentElement.dataset.n,who=t.closest(".card").id;
+  if(who==="sam"&&view){const s=$("#samnote");s.textContent="Not allowed. You can only view this list.";s.style.display="block";return}
+  removed={n,i:list.indexOf(n)};list.splice(removed.i,1);draw();
+  if(who==="sam"){const m=$("#mynote");m.innerHTML=`Sam removed ${n}.<br><button id="undo">Undo</button>`;m.style.display="block"}}
+ else if(t.id==="undo"){list.splice(removed.i,0,removed.n);$("#mynote").style.display="none";draw()}
+ else if(t.id==="share"){$("#veil").style.display=$("#panel").style.display="block"}
+ else if(t.id==="done"){$("#veil").style.display=$("#panel").style.display="none"}
+ else if(t.parentElement.classList.contains("seg")){t.parentElement.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===t));
+  if(t.parentElement.dataset.who==="sam"){view=t.id==="sam-view";$("#samnote").style.display="none";draw()}}
+});
+draw();
+</script></body></html>

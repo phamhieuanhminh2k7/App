@@ -1,0 +1,152 @@
+{
+ "title": "Stop unwanted list changes",
+ "start": "research/kinds by skill/screen tutorial/from skill/sonnet 2/list.html",
+ "stage": [
+  520,
+  580
+ ],
+ "ready": "#me li",
+ "pointer": [
+  258,
+  520
+ ],
+ "open": {
+  "say": "Did a friend wipe something off your shared list? Stop that happening.",
+  "show": 8
+ },
+ "steps": [
+  {
+   "say": "Sam is allowed to edit this list. One tap on the ^cross by Milk, and it is gone from your screen too.",
+   "do": "click",
+   "at": "#sam-milk",
+   "see": {
+    "gone": "#me-milk"
+   },
+   "look": "all",
+   "marks": [
+    {
+     "at": "#mynote",
+     "on": "gone",
+     "label": "milk is gone",
+     "side": "above",
+     "spot": false
+    }
+   ]
+  },
+  {
+   "say": "To get the milk back right now, press *Undo*.",
+   "do": "click",
+   "at": "#undo",
+   "see": "#me-milk",
+   "look": "all"
+  },
+  {
+   "say": "But Sam could do it again. So open *Share*,",
+   "do": "click",
+   "at": "#share",
+   "see": "#panel",
+   "look": "all",
+   "hold": 0.1
+  },
+  {
+   "say": "and next to Sam, choose *Can view*. Priya can still edit.",
+   "do": "click",
+   "at": "#sam-view",
+   "see": {
+    "js": "document.querySelector('#sam-view').className==='on'"
+   },
+   "look": "all",
+   "good": true,
+   "marks": [
+    {
+     "at": "#priya-edit",
+     "on": "Priya",
+     "spot": false
+    }
+   ]
+  },
+  {
+   "say": "Close the panel with *Done*, and test it.",
+   "do": "click",
+   "at": "#done",
+   "see": {
+    "js": "getComputedStyle(document.querySelector('#panel')).display==='none'"
+   },
+   "look": "all"
+  },
+  {
+   "say": "Now Sam taps the same ^cross again, and this time the answer is no.",
+   "do": "click",
+   "at": "#sam-milk",
+   "see": "#samnote",
+   "look": "all",
+   "marks": [
+    {
+     "at": "#samnote",
+     "label": "refused!",
+     "side": "above",
+     "spot": false,
+     "on": "answer"
+    }
+   ]
+  },
+  {
+   "say": "Milk stays on both screens. And Sam can still read the whole list.",
+   "do": "look",
+   "look": "all",
+   "marks": [
+    {
+     "at": "#me ul",
+     "on": "both",
+     "label": "all still there",
+     "side": "below",
+     "spot": false
+    },
+    {
+     "at": "#sam ul",
+     "on": "read",
+     "label": "can read",
+     "side": "below",
+     "spot": false,
+     "keep": true
+    }
+   ]
+  },
+  {
+   "say": "Want Sam to help again later? Open *Share*,",
+   "do": "click",
+   "at": "#share",
+   "see": "#panel",
+   "look": "all",
+   "hold": 0.1
+  },
+  {
+   "say": "and choose *Can edit* for Sam.",
+   "do": "click",
+   "at": "#sam-edit",
+   "see": {
+    "js": "document.querySelector('#sam-edit').className==='on'"
+   },
+   "look": "all",
+   "good": false
+  },
+  {
+   "say": "When you are ready, press *Done*. Sam can change it again.",
+   "do": "click",
+   "at": "#done",
+   "see": {
+    "js": "getComputedStyle(document.querySelector('#panel')).display==='none'"
+   },
+   "look": "all",
+   "marks": [
+    {
+     "at": "#sam ul",
+     "on": "change",
+     "label": "can edit",
+     "side": "below",
+     "spot": false
+    }
+   ]
+  }
+ ]
+}

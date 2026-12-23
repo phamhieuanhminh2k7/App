@@ -69,6 +69,7 @@ Each prints the plain path of its picture (`C:\Users\...\kinds-work\screen tutor
 - **A tooltip covers the next thing**: first a `hover` step on something free.
 
 ## 5. Traps
+- **"I see no difference" on a sheet is no proof.** Before a line says that something looks the same, or worse, open the two pictures at full size (`p*.jpg` in the work folder) and compare.
 - **A label can lie.** The tool does not know whether "paid!" stands on the right number. Read every mark on the sheet against the words.
 - `text=Done` with several hits takes the first; the tool prints a NOTE. Look at it.
 - `see` and `ready` count only what is inside the visible page. Scroll to it first.

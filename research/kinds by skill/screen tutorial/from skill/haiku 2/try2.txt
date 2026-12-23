@@ -1,0 +1,26 @@
+step 1 ok: look  (4.7 s)
+step 2 ok: look  (3.4 s)
+step 3 ok: click #input (4.7 s)
+step 4 ok: type #input (4.9 s)
+step 5 ok: look  (4.3 s)
+(quick: 9 s)
+FAULT  length 28.3 s
+ok     title: letters 46 px
+ok     step 1: what changed is in the picture
+ok     step 1: 4.7 s, the line 4.3 s
+ok     step 2: what changed is in the picture
+ok     step 2: 3.4 s, the line 3.1 s
+ok     step 3: the thing clicked is in the picture
+ok     step 3: letters of #input are 60 px high in the picture
+ok     step 3: 0.1% of the page changed
+ok     step 3: the act comes +0.2 s from its word "Ctrl+A."
+ok     step 3: 4.7 s, the line 3.3 s
+ok     step 4: the thing clicked is in the picture
+ok     step 4: letters of #input are 60 px high in the picture
+ok     step 4: 8.6% of the page changed
+ok     step 4: the act comes +0.0 s from its word
+ok     step 4: 4.9 s, the line 4.1 s
+ok     step 5: what changed is in the picture
+ok     step 5: 4.3 s, the line 4.0 s
+ok     0 camera moves
+LOOK at the sheet (for each step: the press, then the end of the step): C:\Users\Quan\kinds-work\screen tutorial\skill_haiku2\try.png

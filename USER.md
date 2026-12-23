@@ -270,3 +270,11 @@ such an agent is a hole in the design.
   projects must look "like how it is in the computer": a skill as a big photo, smaller photos (its videos) inside.
   "I don't like light mode. That's a personal preference." So: dark only, always. And "easy" from him never means
   "strip the substance": keep the real detail where the thing has it, and put the ease into how each block behaves.
+- **2026-12-24. A new direction for the phone, and for the whole product's first customer.** "Working from
+  computer and phone are almost the same as both will use Api ... I would want to focus on phone's workflow first,
+  and they prefer convenience. My target customers are individuals who dont do much edit ... they will just go dumb
+  these footages into claude and let it works." The edit follows each person's own priorities, read "from the
+  previous video they have only" (his example: a PC creator whose priority is rawness, which the animation must
+  show). The gap he names: Claude today only stresses what was said, "no animatiom, no transition". The kinds built
+  the night before are parts of this, not wasted. When he goes to sleep saying "You shouldnt ask any questions ...
+  Just work", end nothing with a question: decide, do, and write down what was decided and why.
