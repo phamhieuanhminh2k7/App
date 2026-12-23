@@ -5,7 +5,7 @@
 import os, re, sys, json, glob, time, uuid, stat, shutil, socket, hashlib, platform, threading, contextlib, unicodedata, zipfile
 from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE); import places; ROOT = places.PROJECTS
-import check, credits as C, diary, library, safe, flow, flow_skill as FS, flow_tools, skills as OLD, skills_ui as SU
+import check, credits as C, diary, library, safe, flow, standing, flow_skill as FS, flow_tools, skills as OLD, skills_ui as SU
 Refused = check.Refused; NO = (Refused, ValueError, OSError); ME = {"id": "desk"}
 TRASH = os.path.join(places.STATE if places.COPY else APP, "trash")      # a test copy of the app has its own
 STOPS = ("failed", "file_failed", "stuck", "stopped", "parked")                 # what "Stops and failures" shows
@@ -158,7 +158,7 @@ class Desk:
         except OSError: born = 0
         return [x for x in (self.lines() if L is None else L) if short_id(x[2].get("video")) == i and str(x[2]["video"]).startswith("projects/") and x[0] >= born]
     # ---------- 1. what waits for him ----------
-    def waiting(self, items): return sum(bool(x["open"] and x["kind"] != "told" and not x.get("aside")) for x in items)
+    def waiting(self, items): return len(standing.waiting(items))
     def items(self):
         """the phone's inbox, by the phone's own code -> (items, what the ids are called)"""
         L, V, A = [], {}, {}
@@ -211,7 +211,7 @@ class Desk:
         halt = (R.get("halted") or {}) if R["state"] == "stopped" else {}; rests = R["parked"] if R["state"] == "parked" else None
         if R.get("began"): add(R["began"], "started", f"{t} started.", key="began")
         if halt: closed = "closed" in halt["why"]; add(halt["at"], "stopped", f"The app was closed while {t} was being made." if closed else f"You stopped {t}." if halt["why"] == "You stopped it." else f"{t} stopped.", todo=self.todo("again", "Go on", i), detail="" if halt["why"] == "You stopped it." else halt["why"])
-        if rests: add(rests["at"], "parked", f"You put {t} aside.", todo=self.todo("again", "Go on", i), detail=rests["why"])
+        if rests: add(rests["at"], "parked", f"You let {t} rest.", todo=self.todo("again", "Go on", i), detail=rests["why"])
         # what the agents made: each version of a thing lies in its own file, and the file knows when
         done = {}
         for g, n, f in ends:
@@ -235,7 +235,7 @@ class Desk:
             elif k == "approve": say("asked", f"{an(a) if a else who} waits for your approval of {qn(x['ask']['resource'])}.")
             elif k == "give": say("asked", (f"{who} needs {qn(x['ask']['resource'])} from you." if who != "Video" else f"{qn(x['ask']['resource'])} is needed from you."))
             elif k == "question": say("asked", f"{who} asks: {one_line(text.strip().splitlines()[0] if text.strip() else '')}")
-            elif news == "finished": say("ready", f"{t} is ready." + (f" Left out, as you chose: {one_line(text.split('Left out: ', 1)[1])}" if "Left out: " in text else ""), agent="", name="")
+            elif news == "finished": say("ready", f"{t} is finished." + (f" Left out, as you chose: {one_line(text.split('Left out: ', 1)[1])}" if "Left out: " in text else ""), agent="", name="")
             elif news == "stuck": say("stuck", f"{t} cannot go on: what is left waits for each other.", detail=text, todo=self.todo("project", "Open the project", i, "", v["project"]) if R["state"] == "stopped" and not halt else None)
             elif news == "credits": say("credits", f"{who} took more credits than usual. The work went on.", detail=text)
             elif news == "told": say("told", f"{who} left remarks for you.", detail=text)
@@ -251,9 +251,9 @@ class Desk:
             elif do == "go_on": add(at, "started", f"You let {who or t} go on.", on if who else "", who, key=f"on {on} {at}")
             elif do == "again" and who: add(at, "started", f"You let {who} do its work once more.", on, who, key=f"again {on} {at}")
             elif do == "stop" and not close(at, halt.get("at"), near): add(at, "stopped", f"You stopped {t}.", key=f"stop {at}")
-            elif do == "park" and not close(at, (rests or {}).get("at"), near): add(at, "parked", f"You put {t} aside.", key=f"park {at}")
+            elif do == "park" and not close(at, (rests or {}).get("at"), near): add(at, "parked", f"You let {t} rest.", key=f"park {at}")
             elif do == "leave": add(at, "left", f"You left out the rest of {t}.", key=f"leave {at}")
-            elif do == "not yet" and thing: add(at, "not_yet", f"You said not yet to {thing}.", key=f"not yet {on} {at}")
+            elif do == "not yet" and thing: add(at, "not_yet", f"You said \"{standing.LATER}\" to {thing}.", key=f"not yet {on} {at}")
         return out
     def cannot(self, v, r):
         """why a video cannot run at all at this moment -> (sentence, what to do, detail) or None"""

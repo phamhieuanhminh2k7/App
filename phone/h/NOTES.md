@@ -13,7 +13,7 @@ Weak
 - The pictures are drawn stand-ins (`scenes.js`), only for the six made-up videos; any other gets plain blocks. A real
   `preview.poster` replaces them; a project shows its `cover`.
 - The made-up notifications are shortened by hand (`SHORT` in `app.js`); real ones show their own title and two lines.
-- "Not yet" without words puts the approval aside under "Not yet" (`aside`); it can be opened and approved later.
+- "Not yet, without a note" puts the approval aside under "Not yet" (`aside`); it can be opened and approved later.
 - News takes two short lines, not one. No field for the PC's address, no bills, no materials list.
 
 Not checked

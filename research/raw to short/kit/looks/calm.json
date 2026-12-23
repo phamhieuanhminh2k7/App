@@ -1,0 +1,14 @@
+{
+ "name": "calm", "for": "somebody slow and warm: few things, long fades, quiet serif letters, a camera that breathes",
+ "pace": "breaths",
+ "colours": {"text": "#FBF6EC", "edge": "#2A241C", "accent": "#E8C58A", "accent text": "#2A241C", "second": "#A9C1B0", "paper": "#EFE7D8", "ink": "#3A3127", "good": "#7E9C76", "bad": "#B5604B"},
+ "type": {"font": "serif", "loud": "serif bold", "quiet": "serif italic", "case": "as said"},
+ "line": {"wobble": 0.8, "boil": 0, "rough": 0.15, "wide": 4, "passes": 1},
+ "motion": {"steps": 30, "in": "sine", "out": "sine", "in_frames": 24, "out_frames": 20, "turned": 0},
+ "surface": {"kind": "none", "corner": 0, "shadow": 0.15, "torn": 0, "grain": 0},
+ "camera": {"punch": 1.08, "punch_in": "sine", "punch_frames": 30, "push": 1.06, "shake": 0, "drift": 0, "jump_zoom": 1.0},
+ "turns": {"jump": "soft", "take": ["light leak", "breath"], "insert": "slow fade", "leave": "slow fade", "speed": "soft", "frames": 20, "every": 4.0},
+ "captions": {"style": "line", "size": 60, "words": 7, "lines": 2, "place": "bottom", "stress": "italic", "ground": "shade", "edge": 0, "arrive": "group fade", "spoken": "full", "unspoken": "full", "max_chars": 28},
+ "limits": {"moves_a_minute": [2, 8], "still_at_most": 12.0, "inserts_share": 0.25, "things_at_once": 1},
+ "finish": {"grain": 0.02, "contrast": 0.97, "saturation": 0.88, "vignette": 0.16}
+}

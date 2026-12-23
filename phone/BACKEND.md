@@ -30,7 +30,8 @@ stops with the door. `view()["link"]` is what the settings page shows: `connecte
 
 ## The routes (header `X-Phone: <token>`; refusals are one plain sentence)
 - `POST /phone/do/pair {code}`: `{ok, token}`. The only one without a token.
-- `GET /phone/state`: everything, built anew from the engine's runs at each question.
+- `GET /phone/state`: everything, built anew from the engine's runs at each question. How a video stands is `engine/standing.py`'s one rule for every
+  place: `state` (new, working, waiting, done, stopped, failed, parked), `at_work`, `can_stop` (Stop is offered whenever this is true), and `counts` on each inbox item (it waits for him).
 - `POST /phone/do/approve {id}`: his yes. An id belongs to one version: an old one cannot approve a newer text.
 - `POST /phone/do/answer {id, choice, text}`: a question, go on or not now, the ceiling, "Seen", words for a missing text.
 - `POST /phone/do/not_yet {id}`: puts a request aside. The engine has no such thing for ONE approval: its "not now" (`park`) lets the
@@ -47,8 +48,12 @@ stops with the door. `view()["link"]` is what the settings page shows: `connecte
 - `POST /phone/do/new_video {project, title}`: `{video}`; what is open on the PC stays open.
 - `POST /phone/do/unpair`: this phone is out. A phone that is not used for 30 days (Settings, Phone) is out as well: 401, pair again.
 - `GET /phone/resource?video=&id=`: the text of a material.
-- `POST /phone/upload/start`, `PUT /phone/upload/<id>?at=`, `GET /phone/upload/<id>`: a file in pieces. A wrong place is
-  answered 409 with the true `have`. An unfinished one is kept 7 days, also over a new start of the app.
+- `POST /phone/upload/start {video, name, size, need}`, `PUT /phone/upload/<id>?at=`, `GET /phone/upload/<id>`: a file in pieces, each answered
+  `{have, done, used, problem?}`. A wrong place is answered 409 with the true `have`. `need` is the missing thing it is for, named from its start ("" when
+  nobody said): whole, it is given to exactly that. When it named nothing, or that was given meanwhile, it stays in `state.uploads`:
+  `{id, video, name, size, need, have, at, state: coming | unused | gone, why, fits: [{id, name}]}`. An unfinished one is kept 7 days, also over a new
+  start of the app; then its pieces are deleted, it is `gone` and a news item says so.
+- `POST /phone/do/give_file {upload, need}`: his one tap: this arrived file is that missing thing.
 - `GET /phone/poster?video=&ticket=`: one JPEG frame of the video as it is now, a third of the way in. Made in the background when the
   state is asked for, from the small copy or the agent's file by ffmpeg, else drawn by the app's own drawer (`engine/phone_picture.py`,
   a second or two, no render). Kept in the video's `cache/phone`. A project's `cover` is the poster of its newest video that has one.

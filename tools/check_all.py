@@ -15,7 +15,7 @@ def material():
 # (file, what follows it, why it cannot run on this PC or None). Quick ones first, then the pages; what makes a video stands last. They run strictly one after
 # the other, and a second check_all is refused, so two of them never make a video at the same time.
 LIST = [("crew_check.py", [], None), ("test_check_all.py", [], None), ("test_tools.py", [], None), ("test_measure.py", [], None), ("test_script_check.py", [], None), ("test_stickers.py", [], None), ("test_animkit.py", [], None), ("test_sound.py", [], None), ("test_check.py", [], example), ("test_changes.py", [PROJECT, "<empty>"], example), ("test_engine.py", [PROJECT, "<empty>"], example),
-        ("test_money.py", [], None), ("test_lead.py", [], None), ("test_desk.py", [], None), ("test_relay.py", [], None), ("test_security.py", [], None), ("test_skills.py", [], None), ("test_flow.py", [], None),
+        ("test_money.py", [], None), ("test_lead.py", [], None), ("test_desk.py", [], None), ("test_relay.py", [], None), ("test_security.py", [], None), ("test_skills.py", [], None), ("test_flow.py", [], None), ("test_runs.py", [], None),
         ("test_flowpages.mjs", [], None), ("test_flowpages.mjs", ["8799", "--count"], None), ("test_settings_page.mjs", [], None), ("*", [], None),
         ("test_flowpages.mjs", ["8798", "--engine"], material), ("test_phone.py", [], None), ("test_phone_page.mjs", [], None), ("test_away_page.mjs", [], None)]
 # not run, and why: they lie in tools\ with the name of a check, but cannot say "right" or "wrong"
@@ -65,7 +65,9 @@ def real():
     for d in ("projects", "skills", "logs", "trash", "cache"):
         for p, dirs, files in os.walk(os.path.join(APP, d)):
             out[os.path.relpath(p, APP)] = "folder"
+            if os.path.basename(p) == "heavy.lock.line": continue
             for f in files:
+                if f.startswith("heavy.lock"): continue                        # the PC's one lock for heavy work: every program here takes its turn at it
                 try: s = os.stat(os.path.join(p, f)); out[os.path.relpath(os.path.join(p, f), APP)] = (s.st_size, s.st_mtime_ns)
                 except OSError: pass
     return out

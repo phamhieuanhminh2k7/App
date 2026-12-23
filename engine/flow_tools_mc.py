@@ -9,7 +9,7 @@
 #   mc_shoot   the shots' code -> every picture of the video (only the shots that changed), sheets of one picture a second, and what was measured
 #   mc_finish  the pictures -> the silent video with subtitles
 # Coordinates of the kit ("stage"): x to the RIGHT of the picture, y up from the ground, z AWAY from the camera; 0,0,0 = the middle of the place.
-import ast, glob, hashlib, json, math, os, random, re, shutil, subprocess, sys, time
+import ast, glob, hashlib, json, math, os, random, re, shutil, sys, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); MF = os.path.join(APP, "research", "minecraft film")
 for p in (os.path.join(APP, "tools"), os.path.join(MF, "tests", "sets")): p in sys.path or sys.path.append(p)
@@ -299,7 +299,7 @@ def child():
 if __name__ == "__main__": child(); sys.exit()
 
 # ======================================== from here on: the tools of the engine ========================================
-import threading, safe
+import threading, safe, programs
 from flow import Broke, content
 from flow_tools import tool, made, CHECKS
 FILMING = threading.RLock()                                                   # one job at a time in our game; not the PC's one lock for heavy work: a game films beside other work
@@ -307,10 +307,10 @@ def compiled(jobs, seconds=240):
     """the agents' code in a process of its own -> one answer for each job"""
     d = safe.tmpdir("mc_"); a, b = os.path.join(d, "in.json"), os.path.join(d, "out.json"); json.dump(jobs, open(a, "w", encoding="utf-8"))
     try:
-        r = subprocess.run([sys.executable.replace("pythonw.exe", "python.exe"), os.path.abspath(__file__), "run", a, b], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=seconds, cwd=d, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        r = programs.run([programs.PY, os.path.abspath(__file__), "run", a, b], seconds, "the code of the shots", cwd=d)
         if r.returncode: raise Broke("the code of the shots could not be run: " + (r.stderr or "")[-300:])
         return json.load(open(b, encoding="utf-8"))
-    except subprocess.TimeoutExpired:
+    except programs.TooLong:
         if len(jobs) == 1: return [{"error": "it did not come to an end (a loop without an end?)"}]
         return [compiled([j], 40)[0] for j in jobs]
     finally: shutil.rmtree(d, ignore_errors=True)
@@ -511,6 +511,6 @@ def mc_finish(job, maker):
     fr = next((x["frames"] for r in job.used if isinstance(x := (job.read(r).get("data") or {}), dict) and x.get("frames")), None)
     if not fr or not os.path.isdir(fr): raise Broke("there are no filmed pictures to join", True)
     d = folder(job); v = len(glob.glob(os.path.join(glob.escape(d), "film v*.mp4"))) + 1; f = os.path.join(d, f"film v{v}.mp4"); job.tell("Joins the pictures and lays the subtitles")
-    with safe.heavy("joining the film"): r = subprocess.run([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(MF, "remake", "timing.py"), "finish", fr, f], capture_output=True, text=True, errors="replace", cwd=APP, timeout=900, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    with safe.heavy("joining the film"): r = programs.run([programs.PY, os.path.join(MF, "remake", "timing.py"), "finish", fr, f], 900, "joining the film", job)
     if r.returncode or not os.path.isfile(f): raise Broke("the video could not be joined: " + (r.stderr or r.stdout)[-300:])
     return {g: content(f"The silent video with subtitles, version {v}", [f]) for g in job.gives} | {"said": f"version {v}"}

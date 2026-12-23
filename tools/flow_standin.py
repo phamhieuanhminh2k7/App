@@ -216,12 +216,19 @@ class Video:
     def out(self):
         if not self.skill: return None
         S = {k: {**{q: s[q] for q in ("state", "mode", "now", "progress", "credits", "seconds", "error", "waits", "over")}, "expected": self.expected(k)} for k, s in self.S.items()}; E = [s["expected"] for s in S.values()]; known = [e for e in E if e]
-        return {"parked": self.parked, "word": self.words, "off": list(self.off), "expected": {"credits": sum(e["credits"] for e in known) if known else None, "seconds": round(sum(e["seconds"] for e in known) * 0.7) if known else None, "unknown": len(E) - len(known)},
+        return {"now": self.now(), "parked": self.parked, "word": self.words, "off": list(self.off), "expected": {"credits": sum(e["credits"] for e in known) if known else None, "seconds": round(sum(e["seconds"] for e in known) * 0.7) if known else None, "unknown": len(E) - len(known)},
                 "hold": copy.deepcopy(self.hold), "requests": [{q: x[q] for q in ("id", "step", "on", "to", "kind", "text", "offer", "state", "answer", "v", "at")} for x in self.asks], "questions": copy.deepcopy(self.questions), "state": self.state, "credits": sum(s["credits"] for s in S.values()), "resources": copy.deepcopy(self.R), "steps": S, "notes": copy.deepcopy(self.notes), "back": self.back, "says": copy.deepcopy(self.says)}
+    def now(self):
+        """how it stands, in the shape of engine/standing.py"""
+        A = lambda k: k.rsplit(".", 1)[0]; W = [("credits", A(self.hold["step"]) if self.hold["step"] else "hold")] if self.hold else []; end = self.state == "finished"
+        W += [("question", A(q["step"])) for q in self.questions if q["state"] == "open" or q["state"] == "guess" and not end] + [("approve", i) for i, r in self.R.items() if r["state"] == "approval"]
+        W += [("give", i) for i, r in self.R.items() if r["state"] == "give" or self.state == "new" and r["state"] == "empty" and self.res(i)["type"] == "variable" and not self.res(i).get("asked_by")] + [("permission", k) for k in dict.fromkeys(A(k) for k, s in self.S.items() if s["state"] == "failed")]
+        work = any(s["state"] == "working" for s in self.S.values()); return {"state": self.word(), "at_work": work, "can_stop": self.state == "running", "waits": [{"id": f"{k} {on}", "kind": k, "on": on} for k, on in W]}
     def word(self):
         if self.state in ("new", "parked"): return self.state
-        if self.hold or any(s["state"] == "failed" or (s["state"] == "waits" and s["waits"]["for"] == "question") for s in self.S.values()) or any(r["state"] in ("approval", "give") for r in self.R.values()): return "waits"
-        return {"running": "working"}.get(self.state, self.state)
+        if self.state != "running": return self.state
+        if self.hold or any(s["state"] == "waits" and s["waits"]["for"] == "question" for s in self.S.values()) or any(r["state"] in ("approval", "give") for r in self.R.values()): return "waits"
+        S = [s["state"] for s in self.S.values()]; return "failed" if "failed" in S and "working" not in S else "working"
     def tell(self): tell({"type": "flow", "video": self.name, "run": self.out()})
     def say(self, who, text, ask=None): self.n += 1; self.says.append({"id": f"s{self.n}", "who": who, "text": text, "ask": ask, "done": False})
     def close(self, kind, key, value):
@@ -517,7 +524,7 @@ INFO = {"type": "claude", "models": [{"value": "opus", "id": "claude-opus-5-6", 
 
 # ---------- the routes ----------
 def get(path, q):
-    if path == "flow/skills": return {"skills": [{"name": n, "branches": list(b), "videos": [{"name": v.name, "title": v.title, "state": v.word(), "branch": v.branch} for v in VIDEOS.values() if v.skill == n], "proposals": sum(x["state"] == "new" for x in project(n)["proposals"])} for n, b in list(SKILLS.items())]}
+    if path == "flow/skills": return {"skills": [{"name": n, "branches": list(b), "videos": [{"name": v.name, "title": v.title, "state": v.word(), "branch": v.branch, "waits": len(v.now()["waits"])} for v in VIDEOS.values() if v.skill == n], "proposals": sum(x["state"] == "new" for x in project(n)["proposals"])} for n, b in list(SKILLS.items())]}
     if path == "flow/skill": return {"skill": skill(q.get("name"), q.get("branch"))}
     if path == "flow/skill/chat": return {"lines": CHATS.get((q.get("name"), q.get("branch") or "main", q.get("agent") or None), [])}
     if path == "flow/project": return {"project": outside(project(q.get("name")))}

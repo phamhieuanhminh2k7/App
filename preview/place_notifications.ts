@@ -4,7 +4,7 @@ import type { Given } from "./place.js";
 import { line } from "./place.js";
 import { make } from "./menu.js";
 import * as list from "./list.js";
-type Item = { id: string; video: string; agent: string; kind: string; title: string; text: string; at: string; open: boolean; cost?: string; body?: string; choices?: string[]; guess?: string; answer?: string; aside?: boolean; file?: boolean };
+type Item = { id: string; video: string; agent: string; kind: string; title: string; text: string; at: string; open: boolean; cost?: string; body?: string; choices?: string[]; guess?: string; answer?: string; aside?: boolean; counts?: boolean; file?: boolean };
 type Data = { items: Item[]; videos: Record<string, { title: string; project: string; name: string; state: string }>; agents: Record<string, string> };
 let g: Given, D: Data | null = null, everything = false, shown = "", sending = "", changing = "", soon = 0, drawnList = "", drawnItem = "", left: HTMLElement, right: HTMLElement;
 /** answered while the app is open: they stay in sight under what waits, with what was chosen */
@@ -23,7 +23,8 @@ const CSS = `#placebody:has(> .inbox) { padding: 0; overflow: hidden; } .inbox {
 .inbox .chosen { display: flex; align-items: center; gap: 9px; color: var(--text); } .inbox .chosen svg { color: var(--good); }`;
 
 // ---------- the same readings as on the phone ----------
-const can = (i: Item) => i.open && (i.kind === "approve" || i.kind === "give" || !!i.choices?.length), waits = (i: Item) => can(i) && !i.aside;
+/** can: it can still be answered; waits: it counts as waiting, as the server says with its one rule (engine/standing.py) */
+const can = (i: Item) => i.open && i.kind !== "told", waits = (i: Item) => !!i.counts;
 const made = (i: Item) => i.title.replace(/( v\d+)? wait(s|ed) for your approval$/, ""), low = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const short = (i: Item) => i.kind === "approve" && !i.open ? made(i) : i.kind === "approve" && made(i) !== i.title ? `Approve ${low(made(i)).replace(/^the /, / v\d+ waits/.test(i.title) ? "the new " : "the ")}?` : i.title;
 const said = (i: Item) => i.open && i.aside ? "Not yet" : i.answer && i.answer !== "Seen" ? i.answer : "";
@@ -75,7 +76,7 @@ function answers(i: Item): HTMLElement[] {
   const box = make("div", "answers"), C = i.choices ?? [], button = (text: string, main: boolean, f: () => void, about = "") => { const b = make("button", main ? "main" : "") as HTMLButtonElement; b.append(make("span", "", text)); if (about) b.append(make("small", "", about)); b.disabled = !!sending; b.onclick = f; return b; };
   if (i.kind === "approve") { box.classList.add("two"); box.append(button("Approve", changing !== i.id, () => void send(i, "approve"))); if (changing !== i.id) { if (!i.aside) box.append(button("Not yet", false, () => { changing = i.id; item(); right.querySelector("textarea")?.focus(); })); return [box]; }
     const w = make("div", "words"), f = make("textarea") as HTMLTextAreaElement, later = make("div", "answers"); f.placeholder = `Write to ${who(i)}`; f.setAttribute("aria-label", "What should change?"); f.value = drafts.get(i.id) ?? ""; f.disabled = !!sending; f.oninput = () => { drafts.set(i.id, f.value); keys(); };
-    w.append(f, button("Send", false, () => { if (f.value.trim()) void send(i, "not_yet", { text: f.value.trim() }); })); later.style.marginTop = "6px"; later.append(button("Leave it for later", false, () => void send(i, "not_yet"))); return [box, w, later]; }
+    w.append(f, button("Send", false, () => { if (f.value.trim()) void send(i, "not_yet", { text: f.value.trim() }); })); later.style.marginTop = "6px"; later.append(button("Not yet, without a note", false, () => void send(i, "not_yet"))); return [box, w, later]; }
   if (i.file) { const v = D!.videos[i.video]; box.append(button("Open the video", true, () => { if (v) list.go("video", v.name); }), ...C.map(c => button(c, false, () => void send(i, "answer", { choice: c })))); return [box]; }
   if (C.length === 2 && C.join("").length < 26) box.classList.add("two");
   box.append(...C.map((c, n) => button(c, c === i.guess || !i.guess && !n && i.kind === "permission", () => void send(i, "answer", { choice: c }), c === i.guess ? "its guess" : ""))); if (i.kind !== "question" && i.kind !== "give") return [box];

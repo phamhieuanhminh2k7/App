@@ -263,3 +263,4 @@ u{color:var(--crew)}
 .p{-webkit-line-clamp:3}.duo small>span{min-width:0;overflow:hidden;text-overflow:ellipsis}.n .line .duo small{display:block;text-overflow:ellipsis}
 @media (max-width:370px){.head h1{font-size:25px}.vh h1{font-size:18px}.chips button{padding:0 10px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.works i{opacity:.7}}
+.n.sent .line svg{flex:none;width:20px;height:20px}.n.sent .p,.n.sent .pick{padding:0 16px;margin:0 0 14px}.n.sent .p{-webkit-line-clamp:6}.n.sent .line .duo small{white-space:normal}

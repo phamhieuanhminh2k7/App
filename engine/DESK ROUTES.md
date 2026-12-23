@@ -4,6 +4,9 @@ JSON, on the app's own server with its key. A refusal is code 400 with one plain
 Times are `2026-12-23T14:05:09.120Z`. Event of the server: `{type: "desk", what: "notifications" | "trash" | "projects"}` = ask again;
 the events `flow` (a run moved) and `flow_skill` (projects or videos changed) come as before.
 
+How a video stands (`state`, what waits, whether Stop is offered) is worked out only in `engine/standing.py`: `run.now` `{state, at_work, can_stop, waits: [{id, kind, on}]}` in
+`/flow/video` and in every event `flow`, `waits` (a number) beside `state` in `/flow/skills`, `counts` on every item here. A page never works it out itself.
+
 **GET /desk/notifications** `{waiting, waits, items, videos, agents}`. `waiting` = the number beside the bell (`waits` is the same number).
 `items` = the phone's inbox, same items, same order (open ones first): `{id, video, agent, kind, title, text, at, open, cost?, body?, choices?,
 guess?, waits?, needs?, resource?, answer?, aside?}`; kind: approve, question, give, permission (an agent stopped), credits, told (news).

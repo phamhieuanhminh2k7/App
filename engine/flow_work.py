@@ -3,6 +3,8 @@
 # subagent per given file, or per part). The third kind, a tool, is code: engine/flow_tools.py, where also the code around an agent lives
 # (what it is given, what runs before it, what looks at its answer).
 # An agent that gives a "change" works on the video itself with the tools edit and look; its log is written by code from what it did.
+# An agent that was stopped or broke in the middle of its edits is told what of them is in the video when it starts again. (Taking them back would throw
+# paid work away, and is not safe: several agents and the owner change the same video at the same time, and may have hung their things on these.)
 # FLOW_STAND_IN (a JSON file, free checks only): no model is called, the answers come from the file or are made up from the names.
 import os, re, sys, io, json, glob, time, difflib, threading, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
@@ -154,6 +156,7 @@ def message(job, seen, tools):
         for x in job.used:
             o = job.was(x)
             if o: d = diff(o["text"], job.read(x)["text"]); text.append(f"WHAT CHANGED IN {Q[x]['name'].upper()}\n" + (d or "Nearly all of it is new: read it as it is now."))
+    if fresh and (h := run.maker.half_told(job)): text.append(h)
     if job.missing: text.append("NEW: you are asked for this too now: " + ", ".join(Q[g]["name"] for g in job.missing if g in Q))
     if job.problems: text.append("A REVIEWER SENT YOUR WORK BACK. CORRECT EXACTLY THESE\n" + "\n".join("- " + (f"at {p['at']} s: " if p.get("at") is not None else "") + (f"{p['item']}: " if p.get("item") else "") + str(p["problem"]) + (f" What to do: {p['fix']}" if p.get("fix") else "") + (" (It may be about another step of your work, which is asked too: then change nothing here.)" if p.get("shared") else "") for p in job.problems))
     if job.left and not anew(job): text.append(unmended(job))
@@ -251,7 +254,7 @@ class StandIn:
     """answers from the file of FLOW_STAND_IN: {"<agent>.<n>[:note|:adjust|:again]" or "<agent>": answer or [answers one after the other]}; an answer is a text, or
     {"text", "edit": [calls], "fail": why, "cost": dollars it takes beside the cent every answer takes}. What the file does not name is made up from the names of the things it gives"""
     used = {}
-    def __init__(self, job, spec): self.job, self.spec, self.worth, self.use = job, spec, 0.0, {}
+    def __init__(self, job, spec, piece=""): self.job, self.spec, self.worth, self.use, self.piece = job, spec, 0.0, {}, piece
     def ask(self, text, pics=()):
         job = self.job; t0 = time.time(); self.worth += 0.01; stop = float(os.environ.get("FLOW_STAND_IN_WAIT") or 0)
         while time.time() - t0 < stop: job.check(); job.tell("Works", (time.time() - t0) / stop); time.sleep(0.05)
@@ -260,7 +263,7 @@ class StandIn:
             self.worth += float(a.get("cost") or 0)
             if a.get("fail"): raise RuntimeError(a["fail"])
             if a.get("edit"):
-                ok, s = job.run.maker.edit(job.run, job.agent["id"], a["edit"])
+                ok, s = job.run.maker.edit(job.run, job.agent["id"], a["edit"], self.piece)
                 if not ok: raise RuntimeError(f"stand-in edit: {s[:300]}")
             a = a.get("text")
         if a is not None: return a if isinstance(a, str) else json.dumps(a)
@@ -320,15 +323,18 @@ class Maker:
         if a["tools"] is not None: return [t for t in a["tools"] if t == "look"]
         return ["look"] if "video" in K or any(Q[x]["kind"] in ("video", "change") and self.has_picture(job.run) for x in job.reads) else []
     def has_picture(self, run): s = self.host.show(run); return bool(s and s.plan)
-    def edit(self, run, aid, calls):
-        """an agent changes the video (its tool edit): only while it works and only when its step gives a change. What it did goes into its log"""
+    def edit(self, run, aid, calls, piece=""):
+        """an agent changes the video (its tool edit): only while it works and only when its step gives a change. What it did goes into its log. piece: which one of a crew"""
         with run.lock:
             j = next((j for j in run.jobs.values() if j.agent["id"] == aid and not j.halt.is_set()), None)
             if not j: raise PermissionError("this agent is not at work now")
             if "edit" not in self.tools_of(j): raise PermissionError("this agent does not change the video")
             name = j.agent["name"]
+        calls, there = self.not_twice(run, j, piece, calls)
+        if there and not calls: return True, there
         ok, s, items = self.host.edit(run, calls, name)
-        if ok and items: self.keep(run, aid, items)
+        if ok and items: self.keep(run, aid, items); self.keep_half(run, j, piece, calls, items)
+        if there: s = f"{there}\n{s}"
         if not ok:                                                             # kept with the step, short: he and the learner can see where it struggled
             with run.lock:
                 st = run.S.get(j.key)
@@ -342,9 +348,39 @@ class Maker:
             for i, did in items.items():
                 if did == "removed" and t.get(i) == "added": t.pop(i)
                 elif did == "removed" or i not in t or t[i] == "removed": t[i] = did
-    def log(self, run, aid):
-        """the log of an agent's changes, by code: every thing it added, changed or took out, with its seconds"""
-        t = (run.d.get("touched") or {}).get(aid) or {}; s = self.host.show(run); rows = []
+    # ---------- the edits of a job that has not ended ----------
+    def keep_half(self, run, j, piece, calls, items):
+        """what the job at work has done to the video so far, in the file at once: when it is stopped, breaks or the app dies, the next one is told"""
+        with run.lock:
+            s = run.S.get(j.key)
+            if s is None: return
+            h = s.setdefault("half", {}).setdefault(piece, {"items": {}, "adds": []}); new = [i for i, did in items.items() if did == "added"]
+            for i, did in items.items():
+                if did == "removed" and h["items"].get(i) == "added": h["items"].pop(i)
+                elif did == "removed" or h["items"].get(i) in (None, "removed"): h["items"][i] = did
+            h["adds"] = [x for x in h["adds"] if any(i in h["items"] for i in x["ids"])] + [{"call": c, "ids": [c["id"]] if c.get("id") else new, "by": f"{j.id}.{j.attempt}"} for c in calls if isinstance(c, dict) and c.get("do") == "add" and new]
+            run.save_soon(True)
+    def half_done(self, run, key, piece=""):
+        """-> {thing: added | changed | removed} of the unfinished job, as far as it is in the video now"""
+        h = ((run.S.get(key) or {}).get("half") or {}).get(piece) or {}; s = self.host.show(run); have = s.dr.proj.items if s and s.plan else None
+        return {i: did for i, did in (h.get("items") or {}).items() if have is None or (i in have) == (did != "removed")}
+    def not_twice(self, run, j, piece, calls):
+        """the same thing laid by the job before it was broken off is not laid again, whatever the agent makes of being told -> (the calls that are left, what it is answered)"""
+        h = ((run.S.get(j.key) or {}).get("half") or {}).get(piece); by = f"{j.id}.{j.attempt}"
+        if not h or not any(x["by"] != by for x in h["adds"]): return calls, ""
+        there = self.half_done(run, j.key, piece); left, had = [], []
+        with run.lock:
+            for c in calls:
+                x = next((x for x in h["adds"] if x["by"] != by and x["call"] == c and x["ids"] and all(i in there for i in x["ids"])), None)
+                if x: x["by"] = by; had += x["ids"]
+                else: left.append(c)
+        return left, f"In the video already, from before you were broken off, so not laid again: {', '.join(dict.fromkeys(had))}." if had else ""
+    def half_told(self, job, piece=""):
+        t = self.half_done(job.run, job.key, piece)
+        return "YOU WERE BROKEN OFF IN THE MIDDLE OF THIS JOB. What you had done to the video until then is still in it, as part of your work now; nothing was taken back:\n" + self.log(job.run, job.agent["id"], t) + "\nLay none of it again. Go on with what is missing, and change or take out only what is wrong." if t else ""
+    def log(self, run, aid, t=None):
+        """the log of an agent's changes, by code: every thing it added, changed or took out, with its seconds. t: only these"""
+        t = (run.d.get("touched") or {}).get(aid) or {} if t is None else t; s = self.host.show(run); rows = []
         if s and s.plan:
             pr = s.dr.proj
             for i, did in t.items():
@@ -374,11 +410,13 @@ class Maker:
                 if job.mode and old and k != "video" and (old.get("data") or {}).get("edits") == n: out.pop(g)      # it changed nothing this time
         return out
     # ---------- one model ----------
-    def worker(self, job, tools, turns=None, prompt=None, who=None):
+    def worker(self, job, tools, turns=None, prompt=None, who=None, piece=""):
         """-> a conversation with a model; the run can end it at once"""
-        a = job.agent; job.check()
-        if self.spec is not None: return StandIn(job, self.spec)
+        a = job.agent; job.check(); at = {"job": job, "w": None}                # it may go on in the agent's next step: then that one is told, and pays
+        if self.spec is not None: return StandIn(job, self.spec, piece)
         def heard(o):
+            job = at["job"]
+            if at["w"] is not None: self.settle(job, at["w"])                  # paid message by message: what it had used is counted also when it is stopped, and is in the file when the app dies
             if o.get("type") != "assistant" or job.halt.is_set(): return
             from chat import in_words
             for c in o["message"].get("content", []):
@@ -386,9 +424,14 @@ class Maker:
                     try: job.tell(in_words(c["name"], c.get("input") or {}) or "Works")
                     except Stopped: return
         d = {"id": a["id"], "title": a["name"], "model": a["model"] or "sonnet", "effort": a.get("effort") or "high", "tools": tools, "turns": turns or (60 if "edit" in tools else 12), "prompt": prompt or system(a, job.run.d.get("skill"), notes_here(job.run))}
-        return self.host.worker(who or f"Flow {json.dumps([job.run.name, a['id']], ensure_ascii=False)}", d, heard)
+        w = at["w"] = self.host.worker(who or f"Flow {json.dumps([job.run.name, a['id'], *([piece] if piece else [])], ensure_ascii=False)}", d, heard); w.at = at; return w
+    def settle(self, job, w):
+        """what it used since it was last asked goes to the step"""
+        d = w.worth - getattr(w, "paid", 0.0); w.paid = w.worth
+        if d: job.spend(d)
     def talk(self, job, w, text, pics=()):
         """one question -> the answer; paid at once, kept beside the run"""
+        if hasattr(w, "at"): w.at["job"] = job
         kill = w.close; job.procs.append(kill); d = os.path.join(job.run.folder, "flow", "asked"); os.makedirs(d, exist_ok=True)
         with self.guard:
             k = len(glob.glob(os.path.join(glob.escape(d), job.key + " *.txt"))) + 1
@@ -405,7 +448,7 @@ class Maker:
             if lim: raise lim
             raise
         finally:
-            job.spend(w.worth - before); job.procs.remove(kill)
+            self.settle(job, w); job.procs.remove(kill)
             if self.spec is None: diary.note("flow job", video=job.run.name, skill=job.run.d.get("skill"), branch=job.run.d.get("branch"), step=job.key, mode=job.mode, model=job.agent["model"], worth=round(w.worth - before, 4), tokens=w.use)
     def shut(self, aid=None):
         with self.guard:
@@ -517,7 +560,9 @@ class Maker:
         marks = {id(u): (f"{u[2][0]}|{os.path.getmtime(u[2][0])}" if u[2] else safe_hash(re.sub(r"\APART \d+ OF \d+\n", "", u[1]))) + same for u in U}; key = lambda u, j: f"{j['name']}|{marks[id(u)]}"
         asked_here = [x for x in run.r["requests"] if x["id"] in job.requests and x["state"] == "open"]      # what another agent asks of this crew goes, like a note, to the subagents it names, else to all
         about = self.about(U, [n["text"] for n in job.notes] + [" ".join(str(p.get(x) or "") for x in ("item", "problem", "fix")) for p in job.problems] + [f"{x['text']} {x['offer']}" for x in asked_here]); every = job.again or job.missing
-        half = set((run.d.get("half") or {}).get(job.key) or []) if job.resume else set(); asked, stop, left = [], [], []      # half: the pieces that were done before it stopped to ask, or at the ceiling
+        asked, stop, left = [], [], []; what = safe_hash(json.dumps([[x.get("id") or x for x in L] for L in (job.notes, job.problems, asked_here)] + [bool(job.again), job.missing, job.left, job.decided, job.follow], sort_keys=True, ensure_ascii=False, default=str))      # what this round was asked for
+        with run.lock:                                                         # half: the pieces of this very round that are done, however it was broken off (a question, the ceiling, a break, Stop, a crash): never done and paid again
+            H = run.d.setdefault("half", {}); old = H.get(job.key) or {}; old = {"keys": old} if isinstance(old, list) else old; half = set(old.get("keys") or []) if job.resume or old.get("what") == what else set(); H[job.key] = {"what": what, "keys": sorted(half)}; round_ = H[job.key]["keys"]
         full = lambda had: had is not None and all(g in had for g in G) and bool(G or had.get("_done"))
         besides = {"asks": [], "reply": "", "used": {}}
         def do(u, j):
@@ -528,13 +573,14 @@ class Maker:
                 if full(had): out[k] = had
                 else: left.append((u, j))
                 return
-            w = None
+            w = None; piece = safe_hash(k)
             try:
-                with room:
+                with room, safe.working_for(job):
                     if asked: return                                           # one of them asks: the others that have not begun wait with it
-                    job.room(); w = self.worker(job, tools, turns=None if edits else 8); x = StepOf(job, None if anew(job) else had); pics = list(eyes) + (T.pictures(u[2], job) if u[2] and self.spec is None else []); mine = {g: t for g, t in (had or {}).items() if not g.startswith("_") and not anew(job)}
+                    job.room(); w = self.worker(job, tools, turns=None if edits else 8, piece=piece if edits else ""); x = StepOf(job, None if anew(job) else had); pics = list(eyes) + (T.pictures(u[2], job) if u[2] and self.spec is None else []); mine = {g: t for g, t in (had or {}).items() if not g.startswith("_") and not anew(job)}
                     body = "\n\n".join(own_things(a) + ([shared] if shared else []) + decided(job) + standing(job) + [u[1]] + ([T.seen_words(u[2])] if u[2] and self.spec is None else [])
                         + ([f"YOUR EARLIER WORK\n" + "\n".join(f"=== {g} ===\n{t}" for g, t in mine.items())] if mine else []) + ([f"THE OWNER'S NOTE (it may not touch your part: then nothing changes)\n" + "\n".join("- " + n["text"] for n in job.notes)] if job.notes else [])
+                        + [h for h in [self.half_told(job, piece)] if edits and h]
                         + (["A REVIEWER SENT YOUR WORK BACK (it may not be about your part: then nothing changes)\n" + "\n".join("- " + (f"at {p['at']} s: " if p.get("at") is not None else "") + str(p["problem"]) + " " + str(p.get("fix") or "") for p in job.problems)] if job.problems else []) + ([unmended(job)] if job.left and not anew(job) else []) + asked_of_it(job) + (["WHAT YOUR CREW ASKED, AND THE ANSWER\n" + answers(job)] if job.answers else [])
                         + [f"YOU ARE ONE OF A CREW. {(a['crew'] or {}).get('rule', '')}\nYOUR JOB NOW: " + (f"{j['name']}: {j['text']}".strip(": ") or "; ".join(job.step["works"])) + "." + (" You work on the video itself, with the tool edit, at the same time as the others of your crew. Touch only what belongs to your own part." if edits else "") + "\n" + form(x, whom(job))])
                     ans = self.talk(job, w, body, pics)
@@ -546,7 +592,7 @@ class Maker:
                     besides["asks"] += asks; besides["reply"] = " ".join(t for t in (besides["reply"], reply) if t); besides["used"] = {t: besides["used"].get(t) or yes for t, yes in {**besides["used"], **used}.items()}
                 if not G and not judging(job) and not said: said = bare(DOOR.split(ans)[0])[:300]      # it works on the video: these are its closing words
                 out[k] = {**(had or {}), **got, "_done": 1, "_issues": found, "_said": said}
-                with run.lock: kept[k] = out[k]; done[0] += 1
+                with run.lock: kept[k] = out[k]; done[0] += 1; round_.append(k); ((run.S.get(job.key) or {}).get("half") or {}).pop(piece, None); run.save_soon(True)
                 job.tell(f"{done[0]} of {len(todo)} done", done[0] / len(todo))
             except Paused as e: stop.append(e)
             except Exception as e: wrong.append(e)
@@ -555,7 +601,7 @@ class Maker:
         for t in TH: t.join()
         job.check()
         if asked or stop or wrong:
-            with run.lock: run.d.setdefault("half", {})[job.key] = list(out)
+            with run.lock: H[job.key] = {"what": what, "keys": list(out)}
         if wrong: raise next((e for e in wrong if isinstance(e, (Stopped, safe.LimitReached))), None) or RuntimeError(f"{len(wrong)} of {len(todo)} subagents did not get through: {wrong[0]}")
         if asked: return {"asks": together(asked), "draft": ""}
         if stop: job.tell(f"{len(out)} of {len(todo)} done"); raise stop[0]

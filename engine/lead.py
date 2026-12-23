@@ -8,9 +8,9 @@
 #   other code calls: state() and say(text, file, video)
 import os, re, json, time, base64, threading
 from datetime import datetime, timezone
-import check, diary, flow, flow_skill as FS, flow_tools
+import check, diary, flow, flow_skill as FS, flow_tools, standing
 from chat import Chat, picture, size
-from phone_app import iso, kind_of
+from phone_app import iso, kind_of, NEVER
 Refused = check.Refused; KEEP = 80
 ME = {"id": "lead"}                                                            # who acts, for the parts of the phone door that are used here
 NOW = {"overview": "Looks at the videos", "new_video": "Starts a video", "attach": "Passes your file on", "run_video": "Sets the video going", "stop_video": "Stops the video", "note": "Passes your note on", "settle": "Passes your answer on", "ask": "Asks", "open_video": "Opens the video"}
@@ -21,15 +21,15 @@ He reads you on a phone. Answer in one or two short plain sentences: no lists un
 
 What you know
 - Every message begins with a block [app: ...]: the state of all videos, read from the engine at that moment, and what waits for him, each with its id. Answer from it, never from what was said earlier. For more (what an agent does, the text of a script) use `overview`. What you did not read there you do not know: say so, never guess.
-- What happens by itself (something waits, a video is ready, a run stopped) the app writes into this talk without you. Do not repeat it.
+- What happens by itself (something waits, a video is finished, a run stopped) the app writes into this talk without you. Do not repeat it.
 
 What you do, only when he asks for it
 - `new_video`, `attach`, `run_video`, `stop_video`, `open_video`.
 - `note`: what he wants changed goes as a note to the agent that made the thing. You choose the agent. His words go on exactly as he wrote them, cut out of his message, never put better. The app writes the line "Told ..." into the talk itself: do not repeat the note.
 - How far a note reaches: this video. Wider only when his own words say so ("in every video", "from now on"), and then you give those words. He has seen agents turn one remark into a rule for everything: never do that, and do not offer it. If he said why, his reason goes along in his words.
-- `settle`: approve, answer or put aside something that waits, ONLY when his latest message says so and names the thing. You never decide, never recommend a yes, never take praise or "go on" for a yes.
+- `settle`: approve, answer or say "Not yet" to something that waits, ONLY when his latest message says so and names the thing. You never decide, never recommend a yes, never take praise or "go on" for a yes.
 
-Words you must keep apart: a thing you handed over is "passed on" or "started", never "done", "changed" or "fixed". Say "done" or "ready" only when the block or `overview` shows a new version or a finished video.
+Words you must keep apart: a thing you handed over is "passed on" or "started", never "done", "changed" or "fixed". Say "finished" only when the block or `overview` shows a new version or a finished video.
 
 When you cannot go on without knowing which video, which agent or what he means, use `ask` once: one short question, with two to four choices, each a full answer he could have typed himself (name the thing in it: "Approve the script of Count 3"). Then stop; write nothing more. When only one reading makes sense, do not ask.
 When a tool refuses, do not try another way around it: tell him in one plain sentence, or `ask`."""
@@ -107,7 +107,7 @@ class LeadChat(Chat):
 
 class Lead:
     def __init__(self, app, home):
-        self.app, self.folder = app, os.path.join(home, "lead"); self.guard, self.making = threading.RLock(), threading.Lock(); self.board, self.due, self.every = {}, set(), True; self._chat = None; self.rang = threading.Event(); self.runs = False; self.sent = None; self.asked = self.told = False; self.seen = set(); self.did = []
+        self.app, self.folder = app, os.path.join(home, "lead"); self.guard, self.making, self.looking = threading.RLock(), threading.Lock(), threading.RLock(); self.board, self.due, self.every = {}, set(), True; self._chat = None; self.rang = threading.Event(); self.runs = False; self.sent = None; self.asked = self.told = False; self.seen = set(); self.did = []
     name = property(lambda s: s.app.phone.d["lead"])                          # one name for the PC and the phone; the settings page changes it
     @property
     def chat(self):
@@ -145,10 +145,12 @@ class Lead:
         ph = self.app.phone; r = ph.run(i)
         if not hasattr(r, "Q"): raise Refused(r.wrong)
         with r.lock: w = r.view(); old = bool(r.d.get("old")); items = [] if old else ph.inbox(r, w, i, [dict(x) for x in r.r["says"]])
-        return {"id": i, "title": flow_tools.title_of(r), "project": r.d["skill"], "state": "finished" if old else r.status(), "items": items, "run": r, "agents": [] if old else [{**ph.agent(r, w, a), "gives": [g for s in a["steps"] for g in s["gives"]]} for a in sorted(r.skill["agents"], key=lambda a: (a["x"], a["y"]))]}
+        return {"id": i, "title": flow_tools.title_of(r), "project": r.d["skill"], **standing.of(r, items), "items": items, "run": r, "agents": [] if old else [{**ph.agent(r, w, a), "gives": [g for s in a["steps"] for g in s["gives"]]} for a in sorted(r.skill["agents"], key=lambda a: (a["x"], a["y"]))]}
     def look(self):
         """every video that changed since the last look, or runs, is read anew"""
-        with self.guard: every, self.every = self.every, False; due, self.due = self.due, set(); due |= {i for i, x in self.board.items() if x["run"].r["state"] == "running"}      # the engine tells what moves up to a third of a second late: what runs is always read
+        with self.looking: return self.look_()                                # one after another: a second one would get what the first has not read yet
+    def look_(self):
+        with self.guard: every, self.every = self.every, False; due, self.due = self.due, set(); due |= {i for i, x in self.board.items() if x["run"].r["state"] == "running" or x["run"].later or x["at_work"]}      # the engine tells what moves up to a third of a second late: what runs is always read
         if every: V = {os.path.basename(v["name"]) for v in self.app.flows.videos()}; due |= V
         for i in due:
             try: x = self.one(i)
@@ -161,7 +163,7 @@ class Lead:
             for i in [i for i, x in self.board.items() if not os.path.isfile(os.path.join(x["run"].folder, "project.json"))]: del self.board[i]
             return list(self.board.values())
     @staticmethod
-    def live(x): return x["open"] and x["kind"] != "told"
+    def live(x): return x["open"] and x["kind"] != "told"                      # it can still be answered; what WAITS for him is standing.waiting: without what he said "Not yet" to
     def news(self, x):
         """what happened in one video, as lines: written by nobody, read from its run"""
         L, i, t, r = [], x["id"], f"\"{x['title']}\"", x["run"].r; N = {a["id"]: a["name"] for a in x["agents"]}; line = lambda at, text, card="": L.append({"who": "lead", "text": " ".join(str(text).split())[:220], "at": at, "video": i, **({"card": card} if card else {})}); Z = {iso(z["at"]): z["at"] for z in [*r["questions"], *r["says"]]}; T = lambda s: Z.get(s) or datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()      # the moment itself: the phone rounds it to seconds
@@ -172,7 +174,8 @@ class Lead:
             k, title, who = y["kind"], y["title"].rstrip("."), N.get(y["agent"], "")
             if k == "give" and x["state"] == "new": continue                  # what a video that has not begun lacks is no news
             if k == "told":
-                if title == "The video is ready": line(T(y["at"]), f"{t} is ready.")
+                if title == "The video is finished": line(T(y["at"]), f"{t} is finished.")
+                elif title == NEVER: line(T(y["at"]), y["text"])
                 elif title == "The work cannot go on": line(T(y["at"]), f"{title}. {human(y['text'])}", y["id"])
             else: line(T(y["at"]), f"{who} asks: {title}" if k == "question" and who else f"{title}: " + human(y["text"]) if k == "permission" else f"{title}.", y["id"])
         return L
@@ -184,15 +187,15 @@ class Lead:
         return out
     def now(self, B):
         if self.at_work(): e = next((e for e in reversed(self.chat.log) if e["kind"] in ("tool", "you")), None); return NOW.get(e["text"].rsplit(" ", 1)[-1], "Thinks") if e and e.get("running") else "Thinks"
-        on, w = sum(x["state"] == "working" for x in B), sum(self.live(y) and not y.get("aside") and not (y["kind"] == "give" and x["state"] == "new") for x in B for y in x["items"])
-        return f"{on} video{'s' * (on != 1)} at work" if on else f"{w} thing{'s' * (w != 1)} wait{'s' * (w == 1)} for you" if w else "Nothing is at work"
+        on, w = sum(x["at_work"] for x in B), sum(len(x["waits"]) for x in B)
+        return ", ".join([f"{on} video{'s' * (on != 1)} at work"] * bool(on) + [f"{w} thing{'s' * (w != 1)} wait{'s' * (w == 1)} for you"] * bool(w)) or "Nothing is at work"
     # ---------- the interface: the pages and the phone ----------
     def state(self):
         """{name, state: idle | working, now, lines: [{who: you | lead, text, at, card?, video?, file?, choices?}]}. working: it is answering, or videos are being made; now says which"""
-        B = self.look(); L = [l for x in B for l in self.news(x)] + self.talk() + [{"who": "you", "text": f"Sent {u.d['name']} for \"{next(x['title'] for x in B if x['id'] == u.d['video'])}\"", "file": u.d["name"], "video": u.d["video"], "at": u.d["at"]} for u in list(self.app.phone.ups.values()) if u.d.get("done") and any(u.d["video"] == x["id"] for x in B)]
+        B = self.look(); L = [l for x in B for l in self.news(x)] + self.talk() + [{"who": "you", "text": f"Sent {u.d['name']} for \"{next(x['title'] for x in B if x['id'] == u.d['video'])}\"" + (". It has arrived and is not used yet" if u.how() == "unused" else ""), "file": u.d["name"], "video": u.d["video"], "at": u.d["at"]} for u in list(self.app.phone.ups.values()) if u.d.get("done") and any(u.d["video"] == x["id"] for x in B)]
         L.sort(key=lambda l: l["at"]); busy = self.at_work()
         for l in L[:-1]: l.pop("choices", None)                               # a question is answered with the newest line, or not any more
-        return {"name": self.name, "state": "working" if busy or any(x["state"] == "working" for x in B) else "idle", "now": self.now(B), "lines": [{**l, "at": datetime.fromtimestamp(l["at"], timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.") + f"{int(l['at'] % 1 * 1000):03d}Z"} for l in L[-KEEP:]]}
+        return {"name": self.name, "state": "working" if busy or any(x["at_work"] for x in B) else "idle", "now": self.now(B), "lines": [{**l, "at": datetime.fromtimestamp(l["at"], timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.") + f"{int(l['at'] % 1 * 1000):03d}Z"} for l in L[-KEEP:]]}
     def page(self): return {**self.state(), "busy": self.at_work()}           # for the PC's own page: it shows Stop while it answers
     def say(self, text, file=None, video=None):
         """his message. file: the place of a file on this PC (or several), or only the name of one that lies in the video already. video: the one he was looking at"""
@@ -205,15 +208,16 @@ class Lead:
         self.chat.tell_it(text, self.block(B, video), F, video); self.ring()
     def block(self, B, video):
         """the state of everything at this moment, before each of his messages"""
-        T = {x["id"]: x for x in B}; W = {"new": "not started", "working": "being made", "waits": "waits for him", "finished": "ready", "stopped": "stopped", "failed": "stopped by a problem", "parked": "put aside"}; last = sorted(B, key=lambda x: os.path.getmtime(os.path.join(x["run"].folder, "flow.json")) if os.path.isfile(os.path.join(x["run"].folder, "flow.json")) else 0, reverse=True)
+        T = {x["id"]: x for x in B}; W = {**{k: w.lower() for k, w in standing.WORDS.items()}, "waits": "waits for him"}; last = sorted(B, key=lambda x: os.path.getmtime(os.path.join(x["run"].folder, "flow.json")) if os.path.isfile(os.path.join(x["run"].folder, "flow.json")) else 0, reverse=True)
         L = [f"[app: read from the engine at {time.strftime('%H:%M:%S')}. Projects: " + (", ".join(FS.names()) or "none") + "."] + [f"- video {x['id']}: \"{x['title']}\" in {x['project']}: {W.get(x['state'], x['state'])}" + "".join(f"; {a['name']} {'works' if a['state'] == 'working' else 'stopped'}" + (f": {human(a['work']) if a['state'] == 'failed' else a['work']}" if a["work"] else "") for a in x["agents"] if a["state"] in ("working", "failed")) for x in last[:20]]
         if len(last) > 20: L.append(f"- and {len(last) - 20} older ones")
-        L += ["Waits for him:"] + ([self.item(x, y) for x in last for y in x["items"] if self.live(y)] or ["- nothing"])
+        L += ["Waits for him:"] + ([self.item(x, y) for x in last for y in standing.waiting(x["items"])] or ["- nothing"]); off = [self.item(x, y) for x in last for y in x["items"] if self.live(y) and not standing.counts(y)]
+        if off: L += [f"He said \"{standing.LATER}\" to these; he can still answer them:"] + off
         if video: L.append(f"He writes this while he looks at the video {video}, \"{T[video]['title']}\".")
         return "\n".join(L) + "]"
     @staticmethod
     def item(x, y):
-        who = next((a["name"] for a in x["agents"] if a["id"] == y["agent"]), ""); return f"- item {y['id']} ({'needed before it can start' if y['kind'] == 'give' and x['state'] == 'new' else y['kind']}): {y['title']}, \"{x['title']}\"" + (f", from {who}" if who else "") + (f". Choices: {' | '.join(y['choices'])}" if y.get("choices") else "") + (f". It went on with its guess: {y['guess']}" if y.get("guess") else "") + (" (he put it aside)" if y.get("aside") else "")
+        who = next((a["name"] for a in x["agents"] if a["id"] == y["agent"]), ""); return f"- item {y['id']} ({'needed before it can start' if y['kind'] == 'give' and x['state'] == 'new' else y['kind']}): {y['title']}, \"{x['title']}\"" + (f", from {who}" if who else "") + (f". Choices: {' | '.join(y['choices'])}" if y.get("choices") else "") + (f". It went on with its guess: {y['guess']}" if y.get("guess") else "") + (f" (he said \"{standing.LATER}\")" if y.get("aside") else "")
     def post(self, a):
         """POST /lead of the pages"""
         do = a.get("do")
@@ -270,7 +274,7 @@ class Lead:
         if a.get("read"):
             g = self.thing(r, a["read"]); o = self.app.flows.get("video/resource", {"name": r.name, "id": g})
             return f"{r.Q[g]['name']}, version {o['v']}:\n{o['text'][:8000]}" if o["v"] else f"{r.Q[g]['name']} is not made yet"
-        return "\n".join([f"\"{x['title']}\" in {x['project']}: {x['state']}, {r.view()['credits']} credits."] + [f"- agent {g['name']}: {g['state']}" + (f", {human(g['work']) if g['state'] == 'failed' else g['work']}" if g["work"] else "") + "; makes " + (", ".join(f"{r.Q[i]['name']} (version {r.R[i]['v']}{', ' + r.R[i]['state'] if r.R[i]['state'] != 'ready' else ''})" if r.R[i]["v"] else f"{r.Q[i]['name']} (not made yet)" for i in g["gives"] if i in r.R) or "nothing") for g in x["agents"]]
+        return "\n".join([f"\"{x['title']}\" in {x['project']}: {standing.WORDS[x['state']].lower()}, {r.view()['credits']} credits."] + [f"- agent {g['name']}: {g['state']}" + (f", {human(g['work']) if g['state'] == 'failed' else g['work']}" if g["work"] else "") + "; makes " + (", ".join(f"{r.Q[i]['name']} (version {r.R[i]['v']}{', ' + r.R[i]['state'] if r.R[i]['state'] != 'ready' else ''})" if r.R[i]["v"] else f"{r.Q[i]['name']} (not made yet)" for i in g["gives"] if i in r.R) or "nothing") for g in x["agents"]]
                          + ["Files he gave: " + (", ".join(m["name"] for m in r.d["materials"]) or "none"), "Waits for him:"] + ([self.item(x, y) + (f"\n  {(human(y['text']) if y['kind'] == 'permission' else y['text'])[:800]}" if y.get("text") else "") for y in x["items"] if self.live(y)] or ["- nothing"]))
     @staticmethod
     def thing(r, name):
@@ -319,7 +323,7 @@ class Lead:
     def do_run_video(self, a):
         s = self.chain(); self.hear(a, s, START, "that it should run"); x = self.video(a.get("video")); self.meant(x, [y for y in self.look() if y["state"] in ("new", "stopped", "failed", "parked")], s); self.app.phone.act("run", {"video": x["id"]}, ME); return "It is started" + ("; it asks him for: " + ", ".join(x["run"].Q[i]["name"] for i in self.app.phone.missing(x["run"])) if self.app.phone.missing(x["run"]) else "") + ". Nothing is made yet."
     def do_stop_video(self, a):
-        s = self.chain(); self.hear(a, s, STOP, "stop"); x = self.video(a.get("video")); self.meant(x, [y for y in self.look() if y["state"] in ("working", "waits")], s); self.app.phone.act("stop", {"video": x["id"]}, ME); return f"The engine says: {x['run'].status()}. What was made is kept."
+        s = self.chain(); self.hear(a, s, STOP, "stop"); x = self.video(a.get("video")); self.meant(x, [y for y in self.look() if y["can_stop"]], s); self.app.phone.act("stop", {"video": x["id"]}, ME); return f"The engine says: {standing.WORDS[standing.state(x['run'].r)].lower()}. What was made is kept."
     def do_open_video(self, a):
         x = self.video(a.get("video"))
         if not self.app.ears: raise Refused("no window of the app is open on the PC")
@@ -358,7 +362,7 @@ class Lead:
             except Refused: raise Refused("his message does not name what he means. Use ask, with choices that name it, like \"Approve the script of " + x["title"] + "\"")
             if n is not None: raise Refused(f"his message fits \"{O[n][0]['title']}\" just as well. Use ask, with choices that name each")
         if do == "approve": v = x["run"].R[y["resource"]]["v"]; self.app.phone.act("approve", {"id": y["id"]}, ME); return f"Approved: {y['title'].split(' waits')[0]}, version {v}. The agents after it go on."
-        if do == "not_now": self.app.phone.act("not_yet", {"id": y["id"]}, ME); self.due.add(x["id"]); return "Put aside; nothing of it moved. He can still answer it."
+        if do == "not_now": self.app.phone.act("not_yet", {"id": y["id"]}, ME); self.due.add(x["id"]); return "The whole video rests now. Everything made is kept; he can let it go on." if y["kind"] == "permission" else f"Noted: {standing.LATER.lower()}. Nothing of it moved. He can still answer it."
         c, C = plain(a.get("choice")), y.get("choices") or []
         if c:
             k = next((k for k in C if plain(k).lower() == c.lower()), None)

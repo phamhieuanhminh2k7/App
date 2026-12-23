@@ -8,26 +8,18 @@
 #   tut_draft  the order -> sheets of four steps each (the press and the end of every step), for a crew's eyes
 #   tut_film   the order -> the narrator's voice (once, only through engine/voice.py; without it silent), then the film with the real seconds
 # The page an order opens is always the one the owner named: another "start" is put right, another site in "goto" is refused.
-import os, re, sys, json, glob, shutil, hashlib, subprocess, urllib.parse
-import safe
+import os, re, sys, json, glob, shutil, hashlib, urllib.parse
+import safe, programs
 from flow import Broke, content, clock
 from flow_tools import tool, made, CHECKS
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); TOOL = "research/kinds by skill/screen tutorial/tool/tutorial.py"
 WORK = os.environ.get("TUTORIAL_HOME") or os.path.join(os.path.expanduser("~"), "kinds-work", "screen tutorial")
 VOICE, STYLE, FEWEST, MOST = "Charon", "a calm, friendly teacher, clear and brisk, no selling", 105, 160; MOST_TRIED = 10
-QUIET = {"creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0)}
 mark = lambda *x: hashlib.sha1("\n".join(map(str, x)).encode("utf-8")).hexdigest()[:8]
 
 def run(job, *args, seconds=420):
     """tutorial.py from the app's folder -> (its number, what it said); it ends with the job and takes its Chrome with it"""
-    p = subprocess.Popen([sys.executable.replace("pythonw.exe", "python.exe"), "-W", "ignore", TOOL, *args], cwd=APP, env={**os.environ, "PYTHONIOENCODING": "utf-8"}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace", **QUIET)
-    def kill():
-        if p.poll() is None: subprocess.run(["taskkill", "/PID", str(p.pid), "/T", "/F"], capture_output=True, **QUIET) if os.name == "nt" else p.kill()
-    job.procs.append(kill)
-    try: out, _ = p.communicate(timeout=seconds)
-    except subprocess.TimeoutExpired: kill(); p.communicate(); raise Broke(f"the page was not walked through in {seconds} seconds")
-    finally: job.procs.remove(kill)
-    job.check(); return p.returncode, (out or "").strip()
+    p = programs.run([programs.PY, "-W", "ignore", TOOL, *args], seconds, "walking through the page", job, merged=True); return p.returncode, p.stdout.strip()
 def own(job): d = os.path.join(job.run.folder, "flow", "tutorial"); os.makedirs(d, exist_ok=True); return d
 def work(job): return f"app {re.sub(r'[^A-Za-z0-9]+', '-', os.path.basename(job.run.folder)).strip('-')[:30]}"
 def idea(job):
@@ -168,6 +160,6 @@ def tut_film(job, maker):
     n = f"{work(job)} film {mark(json.dumps(O, sort_keys=True), sound[:6])}"; f = os.path.join(own(job), n + ".json"); mp4 = os.path.join(own(job), n + ".mp4"); safe.write_json(f, O); job.tell("Films the page and draws the film", 0.3)
     code, out = run(job, "make", os.path.relpath(f, APP), os.path.relpath(mp4, APP), seconds=2400)
     if code or not os.path.isfile(mp4): raise Broke("the film could not be made: " + out[-400:])
-    long = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4], capture_output=True, text=True, timeout=60, **QUIET).stdout.strip() or 0); F = [l[5:].strip() for l in out.splitlines() if l.startswith("FAULT")]; got = "with the voice" in out
+    long = float(programs.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4], 60, "reading the film", job).stdout.strip() or 0); F = [l[5:].strip() for l in out.splitlines() if l.startswith("FAULT")]; got = "with the voice" in out
     if sound.startswith("with") and not got: F.append("the voice is there but was not laid in: its words and the order's differ")
     return {**made(job, {"video": content(f"{clock(long)}, {sound}, with captions", [mp4]), "*": content(f"{clock(long)} ({long:.1f} s), 1080 x 1920, {sound}. Nobody has watched it move or listened to it.\nFAULTS BY THE NUMBERS THAT ARE STILL IN IT\n" + ("\n".join("- " + x for x in F) or "- none"), [])}), "said": f"{long:.1f} s, {sound}; {len(F)} faults by the numbers are left"}

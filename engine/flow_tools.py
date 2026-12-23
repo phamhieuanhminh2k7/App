@@ -4,9 +4,9 @@
 # run (engine/crew.py, crew_slots.py) without agents and flow, so its code steps (the voice laid, the slots placed, captions, music by
 # rule, the fit check) work on this video as they are.
 # The inputs of the Among Us code are found by their ids: script, cutouts, side_ask, assign, voice_time.
-import os, re, sys, io, json, glob, time, math, shutil, hashlib, threading, subprocess
+import os, re, sys, io, json, glob, time, math, shutil, hashlib, threading
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
-import safe, places, crew, workflow, credits as C, flow_skill as FS                   # workflow: it adds the skill's own gives (skeld, sticker_choices) to the crew's
+import safe, programs, places, crew, workflow, credits as C, flow_skill as FS                   # workflow: it adds the skill's own gives (skeld, sticker_choices) to the crew's
 from flow import Broke, Stopped, Paused, content, clock
 KEEP = ("head", "notes_of", "side", "slots", "laid", "said", "paused", "log", "fit", "double", "allocator_notes", "measured", "unread", "placed", "lay")
 SHORT_PAGE = {"width": 1080, "height": 1920, "fps": 30, "zones": {"band": [0, 388, 1080, 1137]}, "picture_zone": "band", "outside": {"fill": "blurred_copy", "of": "band", "brightness": 0.8}}
@@ -130,7 +130,7 @@ def made(job, by_kind, text="", files=()):
 class AnalysisRun(crew.Run):
     """the checked analysis flow, told to the step it belongs to"""
     def code_prepare(self, job):
-        with safe.heavy("the footage analysis: frames, sounds, room names"): return super().code_prepare(job)
+        with safe.heavy("the footage analysis: frames, sounds, room names", self.of): return super().code_prepare(job)
     def keep(self): pass
     def tell(self, now=False):
         if not hasattr(self, "of"): return
@@ -325,7 +325,7 @@ def clear(b):
     """the video from nothing again: only when the lines themselves are others than before"""
     p = b.show.dr.p; c = p["canvas"]; must(b, [{"do": "new", "title": p["title"], "width": c["width"], "height": c["height"], "fps": c["fps"], "zones": c.get("zones") or {}, "outside": c.get("outside"), "picture_zone": p["tracks"][0].get("zone", "frame"), "over": True}])
     for k in ("slots", "laid", "said", "paused", "placed", "side", "fit", "double"): b.data.pop(k, None)
-    with b.flow_run.lock: b.flow_run.d["touched"] = {}
+    with b.flow_run.lock: b.flow_run.d["touched"] = {}; [s.pop("half", None) for s in b.flow_run.S.values()]
     b.fresh_show()
 def relay(b, old, lines):
     """only the lines that changed get their new take, in the place of the old one -> False when something hangs on words that are gone"""
@@ -532,9 +532,9 @@ def pictures(files, job, most=10):
         if not f.lower().endswith(CLIPS):
             if f.lower().endswith((".png", ".jpg", ".jpeg", ".webp")): b = io.BytesIO(); im = Image.open(f).convert("RGB"); im.thumbnail((1400, 1400)); im.save(b, "JPEG", quality=85); out.append(b.getvalue())
             continue
-        long = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True, timeout=60).stdout or 0); step = max(1.0, long / (most * 9)); d = safe.tmpdir("clip_")
+        long = float(programs.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], 60, "reading a clip", job).stdout or 0); step = max(1.0, long / (most * 9)); d = safe.tmpdir("clip_")
         try:
-            with safe.heavy("frames of a clip"): subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", f, "-vf", f"fps=1/{step:.4f},scale=640:-2", "-q:v", "4", os.path.join(d, "%04d.jpg")], check=True, timeout=900)
+            with safe.heavy("frames of a clip", job): programs.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", f, "-vf", f"fps=1/{step:.4f},scale=640:-2", "-q:v", "4", os.path.join(d, "%04d.jpg")], 900, "reading a clip", job).check_returncode()
             F = sorted(glob.glob(os.path.join(d, "*.jpg")))
             for k in range(0, len(F), 9):
                 job.check(); ims = [Image.open(x).convert("RGB") for x in F[k:k + 9]]; w, h = ims[0].size; page = Image.new("RGB", (3 * w, math.ceil(len(ims) / 3) * h)); dr = ImageDraw.Draw(page); font = ImageFont.truetype("arialbd.ttf", 26)

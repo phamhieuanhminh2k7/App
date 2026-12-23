@@ -4,8 +4,8 @@
 #   talk_piece  the chosen passages (numbers of sentences) -> the words of the piece in a row, with its length: what a reader who does not know the talk gets.
 #   talk_cut    the chosen passages -> the video file (sound of the recording, captions on a dark ground) and the list of its joins by second.
 # The editor's list, one passage per line:   - 101 to 117 | why        and, only when needed, | starts at "words" | ends at "words"
-import os, re, glob, json, subprocess
-import safe
+import os, re, glob, json
+import safe, programs
 from flow import Broke, content, clock
 from flow_tools import tool, made, CHECKS
 BEFORE, AFTER, FADE, MARK, QUIET, RATE = 0.15, 0.25, 0.03, 0.5, -42, 16000     # seconds round a word, of a fade, of the time mark; dB that count as silence; of the listening copy
@@ -42,7 +42,7 @@ def talk_ears(job, maker):
     head += "\nA ~ before a line: it follows the line before it without a pause. No passage can begin cleanly at that line, and none can end cleanly at the line before it."
     T = head + "\n\n" + "\n".join(f"{'~' if n in runs else ''}[{n}] {clock(W[a]['start'])} ({W[b]['end'] - W[a]['start']:.1f} s) " + " ".join(w["word"] for w in W[a:b + 1]) for n, (a, b) in enumerate(S, 1))
     return {**made(job, {"*": content(T, [own], {"talk": own})}), "said": f"{len(W)} words in {len(S)} sentences, up to {clock(end)}; {len(runs)} of them follow without a pause"}
-def length(f): return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True, timeout=60).stdout or 0)
+def length(f): return float(programs.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], 60, "reading the recording").stdout or 0)
 def heard(job):
     for x in job.used:
         f = (job.read(x).get("data") or {}).get("talk") if isinstance(job.read(x).get("data"), dict) else None
@@ -150,7 +150,7 @@ class Loud:
     """how loud a recording is round a moment, in dB"""
     def __init__(self, f, till):
         import numpy as np
-        self.np = np; r = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", f, "-t", f"{till:.2f}", "-ac", "1", "-ar", str(RATE), "-f", "s16le", "-"], capture_output=True, timeout=900)
+        self.np = np; r = programs.run(["ffmpeg", "-v", "error", "-nostdin", "-i", f, "-t", f"{till:.2f}", "-ac", "1", "-ar", str(RATE), "-f", "s16le", "-"], 900, "reading the recording", binary=True)
         if r.returncode: raise Broke("the recording cannot be read: " + r.stderr.decode("utf-8", "replace")[:200])
         self.x = np.frombuffer(r.stdout, np.int16)
     def at(self, t):
@@ -189,7 +189,7 @@ def talk_cut(job, maker):
     C = [f"[0:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,afade=t=in:d={FADE},afade=t=out:st={e - s - FADE:.3f}:d={FADE}[a{i}]" for i, (s, e) in enumerate(parts)] + ["".join(f"[a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=0:a=1[a]", f"[1:v]subtitles='{ass}'[v]"]
     job.tell("Joins the passages and draws the captions", 0.3)
     with safe.heavy("the cut of a talk"):
-        job.check(); r = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", src, "-f", "lavfi", "-t", f"{at:.3f}", "-i", "color=c=0x14161A:s=1280x720:r=30", "-filter_complex", ";".join(C), "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", name], cwd=d, capture_output=True, timeout=1500)
+        r = programs.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", src, "-f", "lavfi", "-t", f"{at:.3f}", "-i", "color=c=0x14161A:s=1280x720:r=30", "-filter_complex", ";".join(C), "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", name], 1500, "writing the video", job, cwd=d, binary=True)
     if r.returncode: raise Broke("the video could not be written: " + r.stderr.decode("utf-8", "replace")[-300:])
     said = f"{field(t, 'title')}\n{clock(at)}, {len(parts)} passages, {sum(k == 'Cap' for k, *_ in events)} captions"; hard = lambda x: not x["start_silent"] or not x["end_silent"]
     J = "\n".join(f"- {clock(y['at'])} ({y['at']:.2f} s): from {clock(x['to'])} of the talk (\"{x['last']}\", {x['end_dB']} dB{'' if x['end_silent'] else ', NO SILENCE'}) to {clock(y['from'])} (\"{y['first']}\", {y['start_dB']} dB{'' if y['start_silent'] else ', NO SILENCE'})" for x, y in zip(rows, rows[1:])) or "- there is no join: one passage"

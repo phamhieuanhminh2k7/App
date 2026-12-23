@@ -18,7 +18,9 @@ export type Ask = { kind: "approve" | "give" | "go_on" | "question" | "ceiling";
 export type Request = { id: string; step: string; on: string; to: string; kind: "more" | "change"; text: string; offer: string; state: "open" | "done" | "no"; answer: string; v: number | null; at: string };
 export type Question = { id: string; step: string; name: string; text: string; choices: string[]; guess: string | null; state: "open" | "guess" | "answered" | "dropped"; answer: string; at: string };
 export type Hold = { why: "step" | "video"; step: string | null; credits: number; limit: number; done: string[]; missing: string[] };
-export type Run = { parked: null | { why: string; at: string }; word: string; off: string[]; expected: { credits: number | null; seconds: number | null; unknown: number }; hold: Hold | null; requests: Request[]; questions: Question[]; state: "new" | "running" | "stopped" | "finished" | "parked"; credits: number; resources: Record<string, RunRes>; steps: Record<string, RunStep>; notes: { id: string; on: string; at: number | null; text: string; open: boolean; reach?: string; when?: string }[]; back: string | null; says: { id: string; who: string; text: string; ask: Ask | null; done: boolean }[]; wrong?: string };
+/** how the video stands, worked out in ONE place (engine/standing.py): its state, what waits for the user (on: the box in the drawing, or "hold"), and whether anything of it can still spend */
+export type Now = { state: string; at_work: boolean; can_stop: boolean; waits: { id: string; kind: string; on: string }[] };
+export type Run = { now: Now; parked: null | { why: string; at: string }; word: string; off: string[]; expected: { credits: number | null; seconds: number | null; unknown: number }; hold: Hold | null; requests: Request[]; questions: Question[]; state: "new" | "running" | "stopped" | "finished" | "parked"; credits: number; resources: Record<string, RunRes>; steps: Record<string, RunStep>; notes: { id: string; on: string; at: number | null; text: string; open: boolean; reach?: string; when?: string }[]; back: string | null; says: { id: string; who: string; text: string; ask: Ask | null; done: boolean }[]; wrong?: string };
 
 export const MODELS: [string, string][] = [["opus", "Opus 5.6"], ["sonnet", "Sonnet 5.6"]];
 export const modelName = (m: string | null) => MODELS.find(x => x[0] === m)?.[1] ?? (m || "");
@@ -47,7 +49,7 @@ export const whose = (step: string) => step.replace(/\.\d+$/, "");
 export const questionsOf = (r: Run, a: Agent) => (r.questions ?? []).filter(q => whose(q.step) === a.id);
 /** switched off in this video: a stop, a request to the user, a reviewer, a kind of question */
 export const offIn = (r: Run, key: string) => !!r.off?.includes(key);
-export const AGENT_SAYS: Record<string, string> = { idle: "waiting", working: "working", ask: "waits for your approval", done: "done", check: "to adjust", failed: "broke", asked: "asks you", held: "at the ceiling", waits: "waits for an answer", left: "left out" };
+export const AGENT_SAYS: Record<string, string> = { idle: "waiting", working: "working", ask: "waits for your approval", done: "done", check: "to adjust", failed: "stopped", asked: "asks you", held: "at the ceiling", waits: "waits for an answer", left: "left out" };
 /** the state of an agent in words, with what it asks for */
 export function wordOf(s: Skill, r: Run, a: Agent) {
   const st = stateOf(r, a), S = stepsOf(r, a), w = S.find(k => k.state === "working"), q = requestOf(r, S.find(k => k.state === "waits")?.waits ?? null);
@@ -59,8 +61,8 @@ export const RES_SAYS: Record<string, string> = { empty: "not made yet", making:
 export const spentOf = (r: Run, a: Agent) => stepsOf(r, a).reduce((n, s) => n + (s.credits || 0), 0);
 export const expectedOf = (r: Run, a: Agent) => { const L = stepsOf(r, a).map(k => k.expected).filter(e => !!e); return L.length ? L.reduce((n, e) => n + e!.credits, 0) : null; };
 export const overOf = (r: Run, a: Agent) => { const L = stepsOf(r, a).map(k => k.over); return L.includes("stop") ? "stop" : L.includes("warn") ? "warn" : ""; };
-/** everything that waits for the owner: approvals, things to give, questions, the ceiling, broken agents */
-export const waiting = (s: Skill, r: Run) => [...(r.hold ? [r.hold.step ? whose(r.hold.step) : "hold"] : []), ...s.agents.filter(a => stepsOf(r, a).some(k => k.state === "waits" && k.waits?.for === "question")).map(a => a.id), ...s.resources.filter(x => ["approval", "give"].includes(resState(r, x.id).state)).map(x => x.id), ...s.agents.filter(a => stateOf(r, a) === "failed").map(a => a.id)];
+/** everything that waits for the user, by its box in the drawing */
+export const waiting = (r: Run) => [...new Set(r.now.waits.map(x => x.on))];
 
 // ---------- the lines ----------
 type Box = { x: number; y: number; w: number; h: number };      // left, middle height, width, height

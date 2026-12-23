@@ -77,10 +77,14 @@ helper's prompt: read only, six sub-helpers by area, then the joins).
 
 **Update 01:20: the read is DONE** (`research/code read/REPORT.md`, six helpers' notes beside it; no code changed).
 The ten to fix first, each to one helper with a check that proves it:
-1. The "one heavy job" lock expires after 20 minutes while a film may take 60, so several draw at once; Stop cannot
-   end four kinds' programs.
-2. An agent stopped midway restarts without knowing its half-done edits are in the video.
-3. A stopped agent's credits count as 0; a crash loses finished crew pieces.
+1. DONE (24 December): the lock is held while its owner lives and renews it, is free at once when the owner dies, and
+   those who wait come in the order of asking (`python engine/safe.py` says who; the step's line on the page too). The
+   export takes its turn as well. Every kind's tools start programs with `engine/programs.py`, and Stop ends them with
+   all they started. Check for 1, 2, 3 and 9: `python tools/test_runs.py`.
+2. DONE (24 December): its edits stay (paid; others may hang on them), the restarted agent is told exactly which are
+   in, and code does not lay the same thing twice. Proven with played agents, not yet with a real model.
+3. DONE (24 December): counted message by message, also when stopped; in the file within 3 seconds; each finished piece
+   of a crew at once. Tried on a played Claude Code, not a real one. An app killed outright can lose the last seconds.
 4. DONE (24 December): the rewriting is gone; dollars in a script, a question, an agent's words or a tool's answer stay
    as written, and the app says its own costs in credits where it makes them. Check: `python tools/test_money.py`.
 5. DONE (24 December): the first run, a new video and opening a video ask for the work folder in one step, with a
@@ -90,9 +94,12 @@ The ten to fix first, each to one helper with a check that proves it:
    "Saved" (`preview/saving.ts`, `Flows.once`). Check: `node tools/test_place_saving.mjs`. Left: when the app itself
    was closed and started again, the old window keeps "Not saved" until a new window of the app is opened in the
    same browser on the same address; closing the old window before that loses those changes (finding 26, not touched).
-7. The phone's "Choose the file" can fill the wrong thing; a fully arrived file can stay unused.
-8. Four rules for a video's state, five counts of what waits; the phone hides Stop while agents still spend.
-9. A slow start can open a second server on the same videos.
+7. DONE (24 December): a file from the phone names its video and its missing thing from the start and is given to exactly that; else it stands there as
+   "Arrived, not used yet" with one tap; one never finished is deleted after 7 days and says so. Checks: `test_phone.py`, `test_phone_page.mjs`.
+8. DONE (24 December): one rule for a video's state, for what waits and for Stop (`engine/standing.py`), asked by every place; one word for one thing.
+   Checks: `python tools/test_one_truth.py`, `python tools/test_words.py`. Left: `flow.py` and `flow_skill.py` still say "skill" in some refusals and
+   "your sum for a video" (another helper had `flow.py`).
+9. DONE (24 December): `app.lock` beside the app's note; a second start opens the first one's window or says it runs.
 10. DONE for `check_all.py` (24 December): it shows passed, failed and skipped with the reasons, fails when a check is
    missing, did not start or gave no count, takes in every `tools/test_*` by itself, and ends with ALL GREEN or NOT
    GREEN. Check: `python tools/test_check_all.py`. The whole run was NOT done yet (E1). LEFT: 18 of the 21 code tools

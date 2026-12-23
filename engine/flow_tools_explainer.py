@@ -8,9 +8,9 @@
 #   ex_cast   the drawings and places all shots share -> one sheet for each
 #   ex_draft  the shots' code -> six stills of every shot that changed, with the plan's words under them, what numbers found, or the error of its code
 #   ex_film   the shots' code -> the video with its voice, and sheets of one picture a second
-import glob, hashlib, json, math, os, re, shutil, subprocess, sys
+import glob, hashlib, json, math, os, re, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE)
-import safe
+import safe, programs
 from flow import Broke, content
 from flow_tools import tool, CHECKS
 RUNS_CODE = True                                                              # it runs what an agent wrote: in the browser's own closed room, without the net
@@ -63,7 +63,7 @@ def functions(code): return re.findall(r"^(?:async )?function (\w+)\s*\(", code,
 
 # ---------- the kit ----------
 def node(do, folder, *more, minutes=20):
-    r = subprocess.run(["node", os.path.join(KIT, "film.mjs"), do, folder, *map(str, more)], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=minutes * 60, cwd=APP, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    r = programs.run(["node", os.path.join(KIT, "film.mjs"), do, folder, *more], minutes * 60, "the drawing")
     return r.returncode, (r.stdout or "").strip(), (r.stderr or "").strip()
 CARD_JS = """
 globalThis.SHOT_ERROR = {};

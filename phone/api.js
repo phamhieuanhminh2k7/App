@@ -36,7 +36,7 @@
       { id: "v5", project: "talk", title: "The one habit that fixed my editing", state: "new", credits: 0, expected: 700, ceiling: 1500, seconds: 0, updated: min(35), preview: null,
         agents: [A("c1", "Transcript", "tool", "", "waiting", 0, 0, ""), A("c2", "Finds the moments", "model", "Opus 5.6", "waiting", 0, 0, ""), A("c3", "Cutter", "tool", "", "waiting", 0, 0, ""), A("c4", "Captions", "tool", "", "waiting", 0, 0, ""), A("c5", "Reviewer", "model", "Sonnet 5.6", "waiting", 0, 0, "")],
         materials: [], needs: [{ id: "n1", name: "The conversation", kind: "video" }] },
-      { id: "v6", project: "mc", title: "Every Minecraft Boat Is Wrong", state: "stopped", credits: 1840, expected: 7600, ceiling: 9000, seconds: 0, updated: min(1300), preview: null,
+      { id: "v6", project: "mc", title: "Every Minecraft Boat Is Wrong", state: "failed", credits: 1840, expected: 7600, ceiling: 9000, seconds: 0, updated: min(1300), preview: null,
         agents: [A("b1", "Planner", "model", "Sonnet 5.6", "done", 1, 640, ""), A("b2", "Plan judge", "model", "Sonnet 5.6", "done", 1, 200, ""), A("b3", "Set builder", "crew", "Sonnet 5.6", "failed", 0.3, 1000, "The PC went to sleep in the middle of its work"), A("b5", "Shot writer", "crew", "Sonnet 5.6", "waiting", 0, 0, "")],
         materials: [{ id: "m12", name: "script.txt", kind: "text", size: 2900, from: "you", v: 1 }] }],
     inbox: [
@@ -44,9 +44,9 @@
       { id: "i2", video: "v2", agent: "b7", kind: "question", title: "Giant button: small and far, or filling the frame?", text: "In shot 4 the button is 3 blocks wide and the camera stands 14 blocks away. The words say \"a button the size of a house\".", choices: ["Fill the frame", "Keep it far, add a figure for size", "Leave it"], guess: "Fill the frame", waits: false, cost: "I go on with my guess in 10 minutes. A different answer later re-films 3 shots (about 240 credits).", at: min(2), open: true },
       { id: "i3", video: "v4", agent: "a3", kind: "told", title: "Stopped at the daily voice limit", text: "31 of 56 lines are spoken. The rest goes on by itself at 09:00. Nothing for you to do.", at: min(26), open: true },
       { id: "i4", video: "v2", agent: "b5", kind: "credits", title: "Above the expected credits", text: "Shot writer has used 3,286 credits; 2,400 were expected for this step. The ceiling of the video is 9,000.", choices: ["Go on", "Stop this video"], guess: "Go on", cost: "Stopping keeps everything made so far.", at: min(7), open: true },
-      { id: "i5", video: "v6", agent: "b3", kind: "permission", title: "Go on after the PC slept?", text: "Set builder was cut off at 30 percent. 4 of 11 places are built and kept.", choices: ["Go on", "Not now"], cost: "Going on costs about 700 credits for the 7 places left.", at: min(1300), open: true },
+      { id: "i5", video: "v6", agent: "b3", kind: "permission", title: "Go on after the PC slept?", text: "Set builder was cut off at 30 percent. 4 of 11 places are built and kept.", choices: ["Go on", "Rest this video"], cost: "Going on costs about 700 credits for the 7 places left.", at: min(1300), open: true },
       { id: "i6", video: "v5", agent: "c1", kind: "give", title: "The conversation is missing", text: "This video cannot start without its recording.", needs: "n1", at: min(35), open: true },
-      { id: "i7", video: "v3", agent: "c5", kind: "told", title: "The video is ready", text: "58 seconds. I sent the cut back once for a caption that covered the speaker's mouth; it is repaired.", at: min(190), open: false, answer: "Seen" }],
+      { id: "i7", video: "v3", agent: "c5", kind: "told", title: "The video is finished", text: "58 seconds. I sent the cut back once for a caption that covered the speaker's mouth; it is repaired.", at: min(190), open: false, answer: "Seen" }],
     chats: {
       "v1/a2": [{ who: "you", text: "The second line is too slow. Get to the button faster.", at: min(31), reach: "video" }, { who: "Script writer", text: "Done with your note. I kept the rest and changed lines 2 and 3. The script v2 waits for your approval.", at: min(4) }],
       "v2/b7": [{ who: "Shot judge", text: "Shot 4: the giant button is small and far away, and the label \"1 BUTTON\" is cut off at the right edge. I sent it back to Shot writer.", at: min(9) }],
@@ -58,10 +58,15 @@
       { who: "you", text: "Make the boat one next. Same style as the recipes video.", at: min(1310) },
       { who: "lead", text: "Started \"Every Minecraft Boat Is Wrong\" in Minecraft Short.", video: "v6", at: min(1309) },
       { who: "lead", text: "The PC went to sleep while the sets were being built. 4 of 11 are kept.", card: "i5", at: min(1300) },
-      { who: "lead", text: "\"Why most channels stall at 10k\" is ready. 58 seconds.", video: "v3", at: min(190) },
+      { who: "lead", text: "\"Why most channels stall at 10k\" is finished. 58 seconds.", video: "v3", at: min(190) },
       { who: "you", text: "The second line of the button script is too slow.", at: min(31) },
       { who: "lead", text: "Told the Script writer. It changed two lines and kept the rest.", card: "i1", at: min(4) },
       { who: "lead", text: "One thing in the recipes video:", card: "i2", at: min(2) }] }
+  };
+  // what the PC works out with one rule for every place (engine/standing.py), made here for the made-up data
+  var stand = function (s) {
+    s.inbox.forEach(function (i) { i.counts = !!i.open && i.kind !== "told" && !i.aside; });
+    s.videos.forEach(function (v) { v.at_work = v.agents.some(function (g) { return g.state === "working"; }); v.can_stop = v.state === "working" || v.state === "waiting"; }); return s;
   };
   var sleep = function (ms) { return new Promise(function (f) { setTimeout(f, ms); }); };
   var find = function (L, id) { return L.filter(function (x) { return x.id === id; })[0]; };
@@ -69,7 +74,7 @@
     signin: function (a) { demo.signed = true; }, signout: function () { demo.signed = false; demo.paired = false; },
     pair: function (a) { if (!/^\d{6}$/.test(String(a.code || ""))) throw new Error("That code is not six digits."); demo.paired = true; }, unpair: function () { demo.paired = false; },
     approve: function (a) { var i = find(demo.inbox, a.id), v = find(demo.videos, i.video); i.open = false; demo.lead.lines.push({ who: "lead", text: "Approved. The next agents have started.", at: min(0) }); i.answer = "Approved"; v.state = "working"; find(v.agents, i.agent).state = "done"; var n = v.agents[v.agents.indexOf(find(v.agents, i.agent)) + 1]; if (n) { n.state = "working"; n.work = "Started after your yes"; } },
-    answer: function (a) { var i = find(demo.inbox, a.id); i.open = false; demo.lead.lines.push({ who: "lead", text: "Done: " + (a.choice || a.text || "seen") + ".", at: min(0) }); i.answer = a.choice || a.text || "Seen"; var v = find(demo.videos, i.video), g = find(v.agents, i.agent); if (g && g.state === "asked") { g.state = "working"; g.work = "Going on with your answer"; } if (i.kind === "permission" && a.choice === "Go on") { v.state = "working"; g.state = "working"; } if (a.choice === "Stop this video") v.state = "stopped"; },
+    answer: function (a) { var i = find(demo.inbox, a.id); i.open = false; demo.lead.lines.push({ who: "lead", text: "Done: " + (a.choice || a.text || "seen") + ".", at: min(0) }); i.answer = a.choice || a.text || "Seen"; var v = find(demo.videos, i.video), g = find(v.agents, i.agent); if (g && g.state === "asked") { g.state = "working"; g.work = "Going on with your answer"; } if (i.kind === "permission" && a.choice === "Go on") { v.state = "working"; g.state = "working"; } if (a.choice === "Stop this video") v.state = "stopped"; if (a.choice === "Rest this video") v.state = "parked"; },
     not_yet: function (a) { var i = find(demo.inbox, a.id); if (!i || !i.open) throw new Error("This is not asked any more."); i.aside = true; },      // it stays open: it can still be approved or answered
     note: function (a) { var k = a.video + "/" + a.agent, v = find(demo.videos, a.video), g = find(v.agents, a.agent); (demo.chats[k] = demo.chats[k] || []).push({ who: "you", text: a.text, at: min(0), reach: a.reach || "video", reason: a.reason || "" }); demo.chats[k].push({ who: g.name, text: a.reach && a.reach !== "video" ? "Kept as a rule (" + a.reach + ")" + (a.reason ? ", with your reason" : "") + ". I change only what it touches." : "Got it. I keep my work and change only what your note touches.", at: min(0) }); },
     say: function (a) { var L = demo.lead.lines, t = String(a.text || ""); L.push({ who: "you", text: t, file: a.file || "", video: a.video || "", at: min(0) }); L.push({ who: "lead", text: a.file ? "Got " + a.file + ". Which video is it for?" : /stop/i.test(t) ? "Which video should stop?" : "On it. I will come back when there is something to decide.", at: min(0) }); },
@@ -93,17 +98,26 @@
   window.PhoneAPI = {
     mode: function () { return link.base ? "live" : "demo"; },
     connect: function (base) { link = base ? { base: String(base).replace(/\/+$/, "") } : {}; tickets = {}; save(); },                 // "" goes back to the demo
-    state: function () { return link.base ? state() : sleep(60).then(function () { return JSON.parse(JSON.stringify(demo)); }); },
+    state: function () { return link.base ? state() : sleep(60).then(function () { return stand(JSON.parse(JSON.stringify(demo))); }); },
     do: function (what, body) {
       if (link.base) return live("do/" + what, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) }).then(function (r) { if (what === "pair" && r.token) { link.token = r.token; save(); } return r; });
       return sleep(120).then(function () { if (!D[what]) throw new Error("Unknown: " + what); var r = D[what](body || {}) || {}; demo.v++; r.ok = true; return r; });
     },
-    upload: function (video, file, need, heard) {                             // need: the id of a missing material, or "". heard({have, size, done})
+    // need: the id of the missing thing this file is for, or "" when nobody has said. heard({have, size, done}). Its end: {ok, id, done, used, problem}; used is false for
+    // a file that arrived and is not used yet: it stands in state().uploads until do("give_file", {upload, need})
+    upload: function (video, file, need, heard) {
       var size = file.size, name = file.name, PIECE = 4 * 1024 * 1024;
       if (!link.base) return (function step(have) { heard && heard({ have: have, size: size, done: have >= size }); if (have >= size) { var v = find(demo.videos, video); v.materials.push({ id: "m" + Date.now(), name: name, kind: /^video/.test(file.type) ? "video" : /^audio/.test(file.type) ? "sound" : /^image/.test(file.type) ? "picture" : "file", size: size, from: "you", v: 1 }); if (need) { v.needs = (v.needs || []).filter(function (n) { return n.id !== need; }); demo.inbox.forEach(function (i) { if (i.needs === need) { i.open = false; i.answer = "Given"; } }); } demo.v++; return Promise.resolve({ ok: true }); } return sleep(250).then(function () { return step(Math.min(size, have + Math.max(PIECE, size / 12))); }); })(0);
       return live("upload/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ video: video, name: name, size: size, need: need || "" }) }).then(function (u) {
-        return (function step(have) { heard && heard({ have: have, size: size, done: have >= size }); if (have >= size) return { ok: true, id: u.id };
-          return live("upload/" + u.id + "?at=" + have, { method: "PUT", headers: { "Content-Type": "application/octet-stream" }, body: file.slice(have, have + PIECE) }).then(function (r) { return step(r.have); }, function () { return sleep(3000).then(function () { return live("upload/" + u.id); }).then(function (r) { return step(r.have); }); }); })(u.have || 0); });
+        var bad = 0, last = u.have || 0;                                     // tries without a byte more, each a longer wait after the one before: a lift or a dark screen ends no upload
+        var again = function (e) { if (++bad > 20 || /^(400|401|403|404|413)$/.test(e.code)) throw e; return sleep(Math.min(20000, 1500 * bad)).then(function () { return live("upload/" + u.id); }).then(step, again); };
+        function step(r) {
+          var have = r.have || 0; if (have > last) { bad = 0; last = have; } heard && heard({ have: have, size: size, done: !!r.done });
+          if (r.done) return { ok: true, id: u.id, done: true, used: !!r.used, problem: r.problem || "" };
+          if (have >= size) return again(new Error("The file is on the PC, but it could not be put into the video yet."));      // all of it is there; the PC is taking it in
+          return live("upload/" + u.id + "?at=" + have, { method: "PUT", headers: { "Content-Type": "application/octet-stream" }, body: file.slice(have, have + PIECE) }).then(step, again);
+        }
+        return step(u); });
     },
     preview: function (video) { return address("preview", video); },          // an address for a <video>, good for some minutes; "" in the demo, and while there is no ticket yet
     poster: function (video) { return address("poster", video); },            // the same for an <img>

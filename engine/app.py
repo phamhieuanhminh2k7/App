@@ -221,6 +221,9 @@ class App:
         except Exception as e:
             print("make:", repr(e), flush=True); m = self.making; m.update(busy=False, share=0, file="", text=f"The video could not be made ({e.__class__.__name__}: {e})"); diary.note("export done", ok=False, why=repr(e)); self.tell({"type": "making", **m})
     def _make(self, path, folder, name, phone=False):
+        def wait(line): self.making.update(text=line or "getting ready"); self.tell({"type": "making", **self.making})
+        with safe.heavy("the finished video", say=wait): self._made(path, folder, name, phone)
+    def _made(self, path, folder, name, phone):
         m, tmp = self.making, os.path.join(os.path.dirname(path), "cache", "finished.mp4"); last = ""; t0 = time.time()
         p = subprocess.Popen([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(HERE, "render.py"), path, "--out", tmp], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         for l in p.stdout:
@@ -650,6 +653,7 @@ class Answer(BaseHTTPRequestHandler):
             elif len(part) == 1 and re.fullmatch(r"[a-z_]+\.js", part[0]) and os.path.exists(os.path.join(PAGE, part[0][:-3] + ".ts")): self.give(script(part[0][:-3] + ".ts"), "text/javascript; charset=utf-8")
             elif len(part) == 1 and re.fullmatch(r"[a-z]+\.css", part[0]) and os.path.exists(os.path.join(PAGE, part[0])): file(os.path.join(PAGE, part[0]), KIND[".css"])
             elif part == ["events"]: self.events()
+            elif part == ["here"]: self.give({"pid": os.getpid(), "version": a.version})      # is the app open? Answered at once, however many videos there are
             elif part == ["videos"]: self.give(a.videos())
             elif part == ["cover"]: b = library.cover(APP, q.get("name", [""])[0]); self.give(b or b"", "image/jpeg" if b else "text/plain", bool(b), 200 if b else 404)
             elif part == ["days"]: self.give(diary.days())
@@ -727,14 +731,16 @@ def window(url):
 def answers(port):
     """something answers there. Asked with little patience: Windows itself tries for two seconds to reach a program that is gone"""
     try:
-        with socket.create_connection(("127.0.0.1", port), 0.3) as c: c.settimeout(1.5); c.sendall(b"GET /videos HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n"); return bool(c.recv(12))
+        with socket.create_connection(("127.0.0.1", port), 0.3) as c: c.settimeout(1.5); c.sendall(b"GET /here HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n"); return bool(c.recv(12))
     except OSError: return False
 def running():
     """the app that is already open, if there is one"""
     try:
         d = json.load(open(NOTE, encoding="utf-8"))
         if not answers(int(d["address"].rsplit(":", 1)[1])): return None
-        with urllib.request.urlopen(urllib.request.Request(d["address"] + "/videos", headers={"X-Key": d["key"]}), timeout=3) as r: return d if r.status == 200 else None
+        try:
+            with urllib.request.urlopen(urllib.request.Request(d["address"] + "/here", headers={"X-Key": d["key"]}), timeout=3) as r: return d if r.status == 200 else None
+        except urllib.error.HTTPError as e: return d if e.code == 404 else None      # our key opens it, but it is from before it knew this question
     except (OSError, ValueError, KeyError): return None
 
 def leave(old):
@@ -742,30 +748,48 @@ def leave(old):
     try:
         with urllib.request.urlopen(urllib.request.Request(old["address"] + "/leave", b"{}", {"X-Key": old["key"], "Content-Type": "application/json"}), timeout=3) as r:
             if not json.load(r).get("ok"): return False
-    except urllib.error.HTTPError as e: return e.code in (403, 404)         # from before it could leave: it stays, and this one takes another address
+    except urllib.error.HTTPError: return False                            # from before it could leave: it stays the one app of these videos
     except (OSError, ValueError): return False
     time.sleep(1.5); return True
 
+def show(old, project=None):
+    """the window of the app that is open already"""
+    if project: urllib.request.urlopen(urllib.request.Request(old["address"] + "/tool", json.dumps({"name": "videos", "args": {"open": os.path.basename(os.path.dirname(os.path.abspath(project)))}}).encode(), {"X-Key": old["key"], "Content-Type": "application/json"}))
+    window(f"{old['address']}/?key={old['key']}")
+def say_plain(words):
+    """to him, when there is no window to say it in"""
+    if os.name == "nt" and sys.stdout is None: ctypes.windll.user32.MessageBoxW(0, words, places.product_name() or "The app", 0x40)
+    else: print(words, flush=True)
+def alone(no_open=False, project=None, patience=60):
+    """one app for one folder of videos: two would work on the same videos and pay twice. -> the lock, held as long as this process lives; or None: another one has them, and its window was opened, or it was said that it runs"""
+    os.makedirs(os.path.dirname(NOTE), exist_ok=True); f = os.path.join(os.path.dirname(NOTE), "app.lock"); lock = safe.Lock(f, "the app"); t0 = time.time()
+    while True:
+        with safe.door(f + ".door"): mine = lock.take()                        # behind a door: two that start together never both clear away the lock of one that died
+        d = {} if mine else lock.holder() or {}
+        if no_open:
+            if mine: return lock
+            if d.get("pid"): say_plain(f"The app runs already for this folder of videos: process {d['pid']}" + (f", http://127.0.0.1:{d['port']}" if d.get("port") else ", still starting") + f", since {d.get('since')}. It was not started a second time."); return None
+        else:
+            old = running()                                                    # also one from before there was this lock
+            if old and old.get("version") != version() and leave(old):         # an older one without a window makes room
+                if mine: return lock
+                old = None
+            if old: lock.free(); show(old, project); return None
+            if mine: return lock
+        if time.time() - t0 > patience: say_plain("The app is open already, but it does not answer at this moment: it may be busy. Wait a little and open it again. A second one was not started, because two would work on the same videos."); return None
+        time.sleep(0.5)
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("project", nargs="?"); ap.add_argument("--port", type=int, default=8770); ap.add_argument("--no-open", action="store_true"); g = ap.parse_args()
-    if sys.stdout is None: os.makedirs(os.path.dirname(NOTE), exist_ok=True); sys.stdout = sys.stderr = open(os.path.join(os.path.dirname(NOTE), "app.log"), "w", encoding="utf-8", buffering=1)      # started without a black window
-    sys.stdout.reconfigure(encoding="utf-8"); app = None
-    old = None if g.no_open else running()
-    if old and old.get("version") != version() and leave(old): old = None
-    if old:
-        if g.project: urllib.request.urlopen(urllib.request.Request(old["address"] + "/tool", json.dumps({"name": "videos", "args": {"open": os.path.basename(os.path.dirname(os.path.abspath(g.project)))}}).encode(), {"X-Key": old["key"], "Content-Type": "application/json"}))
-        window(f"{old['address']}/?key={old['key']}"); return
+    ap = argparse.ArgumentParser(); ap.add_argument("project", nargs="?"); ap.add_argument("--port", type=int, default=8770); ap.add_argument("--no-open", action="store_true"); g = ap.parse_args(); app = None
+    if sys.stdout: sys.stdout.reconfigure(encoding="utf-8")
+    lock = alone(g.no_open, g.project)
+    if not lock: sys.exit(1 if g.no_open else 0)
+    if sys.stdout is None: sys.stdout = sys.stderr = open(os.path.join(os.path.dirname(NOTE), "app.log"), "w", encoding="utf-8", buffering=1)      # started without a black window
     for port in range(g.port, g.port + 20):
         try: server = Server(("127.0.0.1", port), Answer); break
-        except OSError:
-            if port == g.port and not g.no_open:                             # double-clicked twice: the first one is just starting
-                for _ in range(8):
-                    old = running()
-                    if old and old.get("version") == version(): window(f"{old['address']}/?key={old['key']}"); return
-                    if answers(port): break                                  # an older app that was left open: not the one that is starting
-                    time.sleep(0.5)
-            continue
+        except OSError: continue
     else: raise SystemExit("no free port was found")
+    lock.tell(port=port)
     app = Answer.app = App(port); app.stays = g.no_open; diary.note("app starts", address=app.address, copy=places.COPY)
     app.remember(); app.phone.wake()
     if g.project and os.path.exists(g.project) and app.work: app.open(g.project)
@@ -773,6 +797,6 @@ def main():
     if not g.no_open: window(url)
     try: server.serve_forever()
     except KeyboardInterrupt: pass
-    finally: app and app.chat and app.chat.close()
+    finally: app and app.chat and app.chat.close(); lock.free()
 
 if __name__ == "__main__": main()

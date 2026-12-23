@@ -139,7 +139,7 @@ function edit() {
 /** every agent in one line: name, kind, input, works, output */
 function table(E: HTMLElement) {
   const box = make("div", "tablebox"), t = make("table"), h = make("tr"), th = make("thead"), tb = make("tbody"); for (const x of ["Agent", "Kind", "Input", "Works", "Output"]) h.append(make("th", "", x)); th.append(h); t.append(th, tb); const n = (id: string) => resOf(S!, id)?.name ?? id;
-  const N = S!.numbers, bar = make("div", "head nums"), num = (t: string, k: keyof Numbers, after = "", none = "") => { const l = make("label"); l.append(make("span", "", t), numeral(N[k], v => ops([{ op: "numbers", set: { [k]: v } }]), t, none, k !== "asks"), make("span", "faint", after)); bar.append(l); }; if (N) { num("Requests per step", "asks"); num("Warning above", "warn", "× expected"); num("Ceiling", "stop", "× expected"); num("Video at most", "video", "credits", "no limit"); E.append(bar); }
+  const N = S!.numbers, bar = make("div", "head nums"), num = (t: string, k: keyof Numbers, after = "", none = "") => { const l = make("label"); l.append(make("span", "", t), numeral(N[k], v => ops([{ op: "numbers", set: { [k]: v } }]), t, none, k !== "asks"), make("span", "faint", after)); bar.append(l); }; if (N) { num("Requests per step", "asks"); num("Warning above", "warn", "× expected"); num("Ceiling", "stop", "× expected"); num("Ceiling of a video", "video", "credits", "no limit"); E.append(bar); }
   for (const a of S!.agents) { const tr = make("tr"); tr.dataset.go = a.id; tr.onclick = () => choose(a.id); for (const x of [a.name, a.kind === "tool" ? "Tool" : modelName(a.model) + (a.kind === "crew" ? ", crew" : ""), [...readsOf(a).map(n), ...a.fixed.map(f => f.name)].join(", "), a.steps.flatMap(k => k.works).join(", "), givesOf(a).map(n).join(", ")]) { const d = make("td", "", x); d.title = x; tr.append(d); } tb.append(tr); } box.append(t); E.append(box);
 }
 function editAgent(E: HTMLElement, a0: Agent) {
@@ -204,7 +204,7 @@ function proposal(x: Proposal) {
 }
 /** the agent's own step on an old video, before and after; what is new in it is marked */
 function trial(t: NonNullable<Proposal["trial"]>) {
-  const d = make("div", "trial"), who = agentOf(S!, t.agent)?.name ?? "", cost = (n: number) => n ? ` · ${credits(n)}` : ""; d.append(make("div", "faint", `${t.state === "working" ? "Trying" : t.state === "failed" ? "The trial broke" : "Tried"}: ${who}, ${t.video}`)); if (t.state === "failed" && t.error) d.append(make("div", "wrong", t.error)); if (t.state !== "done") return d;
+  const d = make("div", "trial"), who = agentOf(S!, t.agent)?.name ?? "", cost = (n: number) => n ? ` · ${credits(n)}` : ""; d.append(make("div", "faint", `${t.state === "working" ? "Trying" : t.state === "failed" ? "The trial stopped" : "Tried"}: ${who}, ${t.video}`)); if (t.state === "failed" && t.error) d.append(make("div", "wrong", t.error)); if (t.state !== "done") return d;
   const two = make("div", "ba"), side = (name: string, L: Paper[], other: Paper[], n: number) => { const s = make("div"); s.append(make("div", "sub", name + cost(n))); for (const p of L) { const had = new Set((other.find(o => o.id === p.id)?.text ?? "").split("\n").map(l => l.trim())); if (L.length > 1) s.append(make("div", "faint", p.name)); s.append(...p.text.split("\n").map(l => make("div", `p${l.trim() && !had.has(l.trim()) ? " new" : ""}`, l))); } two.append(s); };
   side("Before", t.before, t.after, t.credits.before); side("After", t.after, t.before, t.credits.after); d.append(two); return d;
 }

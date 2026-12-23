@@ -3,13 +3,13 @@
 // inside it, at the address #home/<project>) and rows (they open in place). Its tools: the view, import, export, the trash (at #home//trash).
 import { make, menu, choice, question } from "./menu.js";
 import * as folder from "./folder.js";
-import { stateOf, waiting, type Run, type Skill } from "./graph.js";
+import { stateOf, type Run, type Skill } from "./graph.js";
 
 type Post = (what: string, body: object) => Promise<any | null>;
 type Tell = (t: string, ...does: [string, () => void][]) => void;
-export type Listed = { name: string; title: string; state: string; branch: string };
+export type Listed = { name: string; title: string; state: string; branch: string; waits: number };
 type Row = { name: string; branches: string[]; videos: Listed[]; problem?: string; proposals?: number; outside?: boolean };
-export const SAYS: Record<string, string> = { new: "not started", working: "working", waits: "waits for you", stopped: "stopped", failed: "stopped by a problem", finished: "finished", parked: "parked" };
+export const SAYS: Record<string, string> = { new: "not started", working: "working", waits: "waits for you", stopped: "stopped", failed: "stopped by a problem", finished: "finished", parked: "resting" };      // the words of engine/standing.py
 let post: Post, L: Row[] = [], others: Listed[] = [], here = { skill: "", video: "" }, asked = 0, changed: () => void = () => {}, tell: Tell = () => {};
 const news = new Map<string, number>();      // how many new proposals the learner of a project has
 /** the page of a skill opens on its learner when it is come to from the count of its proposals */
@@ -26,13 +26,13 @@ const get = async (u: string) => { try { const r = await fetch(u); return r.ok ?
 export async function load() {
   const n = ++asked, [a, v] = await Promise.all([get("/flow/skills"), get("/videos")]); if (n !== asked) return;
   if (a?.skills) L = a.skills; const all = new Set(L.flatMap(s => s.videos.map(x => x.name)));
-  if (Array.isArray(v)) others = v.filter((x: any) => !all.has(x.name) && !x.example).map((x: any) => ({ name: x.name, title: x.title, state: "", branch: "" })); renew(); paint(); changed();
+  if (Array.isArray(v)) others = v.filter((x: any) => !all.has(x.name) && !x.example).map((x: any) => ({ name: x.name, title: x.title, state: "", branch: "", waits: 0 })); renew(); paint(); changed();
   await Promise.all(L.map(async s => { if (typeof s.proposals === "number") { news.set(s.name, s.proposals); return; } const p = (await get(`/flow/project?name=${encodeURIComponent(s.name)}`))?.project; news.set(s.name, (p?.proposals ?? []).filter((x: any) => x.state === "new").length); })); if (n === asked) paint();
 }
 /** the dot of a video follows its run without asking the server again */
 export function run(name: string, r: Run) {
-  const v = videoOf(name); if (!v) return; const k = runs.get(name); if (k) k.run = r; const S = Object.values(r.steps), stops = S.some(s => s.state === "failed") || Object.values(r.resources).some(x => x.state === "approval" || x.state === "give") || !!r.hold || S.some(s => s.state === "waits" && s.waits?.for === "question");
-  const now = r.state === "new" || r.state === "parked" ? r.state : stops ? "waits" : r.state === "running" ? "working" : r.state; if (now !== v.state) { v.state = now; paint(); } else if (k) refresh();
+  const v = videoOf(name); if (!v) return; const k = runs.get(name); if (k) k.run = r;
+  const { state, waits } = r.now; if (state !== v.state || waits.length !== v.waits) { v.state = state; v.waits = waits.length; paint(); } else if (k) refresh();
 }
 /** where the owner is: that line is lit, its skill is open */
 export function at(skill: string, video: string) { here = { skill, video }; if (skill) open.add(skill); paint(); if (!skill && !video) { if (inside()?.trash) void look(); drawTools(); } }
@@ -62,16 +62,16 @@ function group(name: string, videos: Listed[], skill: Row | null) {
 // ---------- the home page ----------
 const LOOSE = "Without a project", shown = new Set<string>((() => { try { return JSON.parse(localStorage.getItem("shown") || "[]"); } catch { return []; } })());      // the projects that stand open there
 function project(name: string, videos: Listed[], skill: Row | null) {
-  const key = skill ? name : "", on = shown.has(key), r = make("div", "proj"), ar = make("button", `ar${on ? " open" : ""}`), t = make("button", "name cut", name), n = videos.filter(v => v.state === "waits" || v.state === "failed").length, w = make("span", "waits"), side = make("span", "pstat"), c = skill ? news.get(name) ?? 0 : 0, out: HTMLElement[] = [r]; r.dataset.project = key;
+  const key = skill ? name : "", on = shown.has(key), r = make("div", "proj"), ar = make("button", `ar${on ? " open" : ""}`), t = make("button", "name cut", name), n = videos.reduce((n, v) => n + v.waits, 0), w = make("span", "waits"), side = make("span", "pstat"), c = skill ? news.get(name) ?? 0 : 0, out: HTMLElement[] = [r]; r.dataset.project = key;
   const flip = () => { if (on) shown.delete(key); else shown.add(key); localStorage.setItem("shown", JSON.stringify([...shown])); paint(); [...document.querySelectorAll<HTMLElement>("#projects .proj")].find(p => p.dataset.project === key)?.querySelector<HTMLElement>(".ar")?.focus(); };
   ar.setAttribute("aria-label", `Videos of ${name}`); ar.setAttribute("aria-expanded", String(on)); r.onclick = flip; if (skill) r.oncontextmenu = e => { e.preventDefault(); doing(name, t); }; if (n) w.append(make("span", "state waits"), `${n} ${n === 1 ? "waits" : "wait"} for you`); if (n) side.append(w); if (c) { const b = make("button", "props", `${c} ${c === 1 ? "proposal" : "proposals"}`); b.onclick = e => { e.stopPropagation(); wish.learner = name; go("skill", name); }; side.append(b); }
   r.append(ar, t, make("span", "cnt", `${videos.length} ${videos.length === 1 ? "video" : "videos"}`), skill?.problem ? make("span", "wrong cut", skill.problem) : side); if (!on) return out;
-  if (skill) { const d = make("div", "pdo"), a = make("button", "", "Open the skill"), b = make("button", "", "New video"); a.onclick = () => go("skill", name); b.onclick = () => void newVideo(name); d.append(a, b); if (skill.outside) d.append(trustButton(name)); out.push(d); }
+  if (skill) { const d = make("div", "pdo"), a = make("button", "", "Open the project"), b = make("button", "", "New video"); a.onclick = () => go("skill", name); b.onclick = () => void newVideo(name); d.append(a, b); if (skill.outside) d.append(trustButton(name)); out.push(d); }
   for (const v of videos) { const b = make("button", "pvid"), s = make("span", "word", SAYS[v.state] ?? ""); b.dataset.video = v.name; b.append(make("span", `state ${v.state || "none"}`), make("span", "cut", v.title), make("span", "cut faint", v.branch && v.branch !== "main" ? v.branch : ""), s); b.onclick = () => go("video", v.name); b.oncontextmenu = e => { e.preventDefault(); things(v, b); }; out.push(b); } return out;
 }
 /** the menu of a project (right click) */
 function doing(name: string, from: HTMLElement) {
-  menu(from, 230, box => box.append(choice({ label: "Open the skill", run: () => go("skill", name) }), choice({ label: "New video", run: () => void newVideo(name) }), choice({ label: "Rename...", run: async () => {
+  menu(from, 230, box => box.append(choice({ label: "Open the project", run: () => go("skill", name) }), choice({ label: "New video", run: () => void newVideo(name) }), choice({ label: "Rename...", run: async () => {
     const to = await question("Rename", "", "Rename", "Name", name); if (!to || to === name) return; const was = inside()?.project === name; const a = await post("flow/skill", { name, branch: "main", ops: [{ op: "rename", to }] }); if (!a) return; if (!a.ok) { tell(a.why ?? "Not renamed"); return; }
     for (const [S, k] of [[shown, "shown"], [open, ""]] as [Set<string>, string][]) if (S.delete(name)) { S.add(to); if (k) localStorage.setItem(k, JSON.stringify([...S])); else keep(); } const row = L.find(x => x.name === name); if (row) row.name = to; if (was && (inside()?.project === name || location.hash === "#home")) location.replace(address(to));      // the news of it can be here before the answer: then the page has already stepped back to the projects
     void load(); } }),
@@ -166,9 +166,7 @@ function frame(cls: string, project: string, V: Listed[]) {
   const p = make("div", `pic ${cls}`); p.append(drawn(project, V[0]?.name ?? project)); void (async () => { for (const v of V.slice(0, 8)) { const i = await picture(v); if (i) { p.append(i.cloneNode()); return; } } })(); return p;
 }
 const share = (k: { skill: Skill; run: Run }) => { const S = Object.values(k.run.steps); return S.length ? S.reduce((n, s) => n + (s.state === "done" || s.state === "left" ? 1 : s.state === "working" ? s.progress : 0), 0) / S.length : 0; };
-/** how much waits for him in one video */
-const waitsIn = (v: Listed) => v.state !== "waits" && v.state !== "failed" ? 0 : Math.max(1, (k => k ? waiting(k.skill, k.run).length : 1)(runs.get(v.name)));
-const badge = (V: Listed[]) => moves(() => { const n = V.reduce((n, v) => n + waitsIn(v), 0), b = make("span", "badge", n ? `${n} ${n === 1 ? "waits" : "wait"}` : ""); b.hidden = !n; return b; });
+const badge = (V: Listed[]) => moves(() => { const n = V.reduce((n, v) => n + v.waits, 0), b = make("span", "badge", n ? `${n} ${n === 1 ? "waits" : "wait"}` : ""); b.hidden = !n; return b; });
 function strip(k: { skill: Skill; run: Run }) {
   const s = make("div", "agents"); for (const a of k.skill.agents) { const st = stateOf(k.run, a), i = make("i", `a-${st}`), S = a.steps.map((_, n) => k.run.steps[`${a.id}.${n}`]).filter(Boolean); i.title = a.name; if (st === "working") { const b = make("b"); b.style.width = `${Math.max(8, 100 * S.reduce((n, x) => n + (x.state === "done" ? 1 : x.state === "working" ? x.progress : 0), 0) / Math.max(1, S.length))}%`; i.append(b); } s.append(i); } return s;
 }
@@ -192,7 +190,7 @@ function small(v: Listed, project: string) {
 function goBack() { const b = make("button", "quiet back", "‹"); b.setAttribute("aria-label", "Projects"); b.title = "Projects"; b.dataset.key = "back"; b.onclick = () => { location.hash = "home"; }; return b; }
 function within(name: string, V: Listed[], skill: Row | null) {
   const h = make("div", "phead"), g = make("div", "tiles videos"); h.dataset.key = `p ${name}`; h.append(goBack(), make("h2", "cut", skill ? name : LOOSE), make("span", "cnt", many(V.length, "video"))); if (skill?.problem) h.append(make("span", "wrong cut", skill.problem)); else if (skill?.outside) h.append(make("span", "wrong cut", "Not trusted yet"), trustButton(name));
-  if (skill) { const p = props(name), a = make("button", "", "Open the skill"), b = make("button", "main", "New video"); if (p) h.append(p); a.dataset.key = "skill"; b.dataset.key = "new"; a.onclick = () => go("skill", name); b.onclick = () => void newVideo(name); h.append(make("span", "sp"), a, b, dots(h, name, from => doing(name, from))); }
+  if (skill) { const p = props(name), a = make("button", "", "Open the project"), b = make("button", "main", "New video"); if (p) h.append(p); a.dataset.key = "skill"; b.dataset.key = "new"; a.onclick = () => go("skill", name); b.onclick = () => void newVideo(name); h.append(make("span", "sp"), a, b, dots(h, name, from => doing(name, from))); }
   g.append(...V.map(v => small(v, name || LOOSE))); return [h, V.length ? g : make("p", "nothing", "No video yet.")];
 }
 let stood = "";      // what the page showed last: the same thing keeps its place, another begins at the top

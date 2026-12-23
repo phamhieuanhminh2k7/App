@@ -1,0 +1,14 @@
+{
+ "name": "raw", "for": "somebody whose point is honesty: nothing polished. Marker on tape, hard cuts, drawings that shake a little, moved by hand on twos and threes",
+ "pace": "breaths",
+ "colours": {"text": "#FFFFFF", "edge": "#0E0E0E", "accent": "#FFE100", "accent text": "#141414", "second": "#FF4B33", "paper": "#E9DFC7", "ink": "#17171A", "good": "#37B24D", "bad": "#FF3B2F"},
+ "type": {"font": "marker", "loud": "hand", "quiet": "ink", "case": "as said"},
+ "line": {"wobble": 5, "boil": 7, "rough": 0.8, "wide": 12, "passes": 2},
+ "motion": {"steps": 10, "in": "none", "out": "none", "in_frames": 3, "out_frames": 1, "turned": 4},
+ "surface": {"kind": "tape", "corner": 0, "shadow": 0, "torn": 7, "grain": 0.05},
+ "camera": {"punch": 1.32, "punch_in": "none", "punch_frames": 0, "push": 1.0, "shake": 10, "drift": 0, "jump_zoom": 1.0},
+ "turns": {"jump": "cut", "take": ["scribble", "rip"], "insert": ["tape jump", "hand"], "leave": ["tape jump", "flash frame"], "speed": "cut", "frames": 6, "every": 5.0},
+ "captions": {"style": "strip", "font": "hand", "size": 66, "words": 4, "lines": 1, "place": "bottom", "stress": "underline", "ground": "tape", "edge": 0, "arrive": "group", "spoken": "full", "unspoken": "full", "max_chars": 22},
+ "limits": {"moves_a_minute": [4, 12], "still_at_most": 9.0, "inserts_share": 0.2, "things_at_once": 1},
+ "finish": {"grain": 0, "contrast": 1.0, "saturation": 1.0, "vignette": 0}
+}

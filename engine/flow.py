@@ -7,6 +7,8 @@
 #   an agent may stop to ask: for one more thing, or for another way, of the maker of what it reads (a request), or the owner (a question; with a
 #   guess it goes on and is told later). Only the asker waits. What a step usually costs is known from the videos before (engine/flow_learn.py): above
 #   it he is warned, at the ceiling the work pauses at the next place where it can.
+#   a step that is stopped or breaks leaves its half-done edits in the video (they are paid, others may have built on them) and is told exactly which
+#   when it starts again (S[k]["half"], engine/flow_work.py). What was spent and each finished piece of a crew is kept at once, not only at the end.
 # Kept in the video's own folder: flow.json (the state) and flow/<resource>/v<n>.json (every version of every resource).
 import os, re, sys, json, time, uuid, threading
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -78,10 +80,15 @@ class Job:
         """at once, so what a step cost is right also when it breaks"""
         with self.run.lock:
             s = self.run.S.get(self.key)
-            if s is not None and dollars: s["credits"] = round(s["credits"] + C.credits(dollars, by or self.agent["model"] or "default"), 2); self.run.dear(self.key)
+            if s is not None and dollars: s["credits"] = round(s["credits"] + C.credits(dollars, by or self.agent["model"] or "default"), 2); self.run.dear(self.key); self.run.save_soon()
         self.run.tell()
     def check(self):
         if self.halt.is_set(): raise Stopped("stopped")
+    def waits(self, line):
+        """it stands in the line for heavy work (safe.heavy): whom it waits for; None = its turn has come"""
+        s = self.run.S.get(self.key) or {}
+        if line and not hasattr(self, "was_at"): self.was_at = s.get("now") or ""
+        self.tell(line if line else self.__dict__.pop("was_at", ""))
     def room(self, dollars=0, by=None):
         """asked before the next paid piece (another helper of a crew, an order of a tool): at the ceiling the work stops here. dollars: what the piece will cost, when that is known"""
         self.check(); run = self.run
@@ -93,7 +100,7 @@ class Job:
 class FlowRun:
     def __init__(self, folder, maker, tell=lambda o: None, name=None, start=None):
         """folder: the video's own. maker(job) -> {resource id: content, "issues": [...], "said": text}. tell(event)"""
-        self.folder, self.maker, self.out = os.path.abspath(folder), maker, tell; self.name = name or "projects/" + os.path.basename(self.folder); self.lock = threading.RLock(); self.jobs = {}; self.sent = 0.0; self.later = None; self.closed = []      # closed: what to call when the run rests
+        self.folder, self.maker, self.out = os.path.abspath(folder), maker, tell; self.name = name or "projects/" + os.path.basename(self.folder); self.lock = threading.RLock(); self.jobs = {}; self.sent = 0.0; self.later = None; self.closed = []; self.kept, self.keeping, self.ending = 0.0, None, set()      # ending: jobs that were stopped and whose thread has not ended yet. closed: what to call when the run rests
         # usual: what the steps usually cost (None: to be read again); finished: what to call when the video is finished
         d = start or safe.read_json(self.file(), {}) or {}; self.d = d; self.numbers, self.usual, self.finished = dict(FS.NUMBERS), None, []; self.d.setdefault("materials", []); r = d.setdefault("run", {}); self.r = r
         if "requests" not in r and (r.get("ended") or r.get("state") == "finished"): r["before"] = True      # finished before the app could learn: it is counted, and learnt from only when he asks
@@ -114,7 +121,17 @@ class FlowRun:
     def file(self): return os.path.join(self.folder, "flow.json")
     def save(self):
         with self.lock:
-            if os.path.isdir(self.folder) and not self.d.get("old"): safe.write_json(self.file(), self.d)
+            if os.path.isdir(self.folder) and not self.d.get("old"): safe.write_json(self.file(), self.d); self.kept = time.time()
+    def save_soon(self, now=False):
+        """in the middle of a step: what was spent or made is in the file within three seconds (now: at once), so a crash loses nothing that was paid. A disk that is full does not end the work"""
+        with self.lock:
+            left = 0 if now else 3 - (time.time() - self.kept)
+            if left > 0:
+                if not self.keeping: self.keeping = threading.Timer(left, self.save_soon, (True,)); self.keeping.daemon = True; self.keeping.start()
+                return
+            c, self.keeping = self.keeping, None; c and c.cancel()
+            try: self.save()
+            except OSError as e: print("flow: save", repr(e), flush=True)
     def content_file(self, rid, v): return os.path.join(self.folder, "flow", rid, f"v{v}.json")
     def load_content(self, rid, v): return safe.read_json(self.content_file(rid, v)) if v else None
     def store(self, rid, c):
@@ -256,7 +273,7 @@ class FlowRun:
     def halt_job(self, k):
         j = self.jobs.pop(k, None)
         if j:
-            j.halt.set()
+            self.ending.add(j); j.halt.set()
             for kill in list(j.procs):
                 try: kill()
                 except Exception as e: print("flow: stop", repr(e), flush=True)
@@ -702,6 +719,11 @@ class FlowRun:
                 if i not in none and q.get("asked_by") in none and self.loose(i): none.add(i); grew = True
         return went if all(g in none for k in self.S if k not in self.r["asleep"] for g in self.gives(k)) else []
     def work(self, k, job):
+        """the thread of a step: whatever it starts or waits for, also deep inside, belongs to the step, so Stop ends it"""
+        try:
+            with safe.working_for(job): self.at_it(k, job)
+        finally: self.ending.discard(job)
+    def at_it(self, k, job):
         while True:
             why = None
             try: out = self.maker(job) or {}
@@ -743,7 +765,7 @@ class FlowRun:
                 if c is not None and (old is None or any(old.get(x) != c.get(x) for x in ("text", "files", "data", "none"))):
                     self.store(g, c); new.append(g)
                     if (job.mode == "request" or job.follow and "change" not in job.follow) and pure(old, c): r.setdefault("plus", []).append(r["v"]); grew.append(g)
-            del self.jobs[k]; s.update(state="done", now="", progress=1, job=None, used=job.used, ran=True, seconds=round(s["seconds"] + time.time() - s["t0"], 1), t0=None, tries=0); s.pop("held", None); s.pop("prev", None); asks = []
+            del self.jobs[k]; s.update(state="done", now="", progress=1, job=None, used=job.used, ran=True, seconds=round(s["seconds"] + time.time() - s["t0"], 1), t0=None, tries=0); s.pop("held", None); s.pop("prev", None); s.pop("half", None); asks = []
             if said: s["said"] = said                                          # its closing words, kept with the step
             for t, yes in (out.get("used") or {}).items(): u = self.r["used"].setdefault(job.agent["id"], {}); u[t] = bool(u.get(t) or yes)
             if out.get("issues") is not None and job.agent["finds"] and not job.passes: self.r["looked"][job.agent["id"]] = bool(self.r["looked"].get(job.agent["id"]) or any(isinstance(x, dict) and str(x.get("problem") or "").strip() for x in out["issues"]))
@@ -877,6 +899,7 @@ class FlowRun:
         """is it finished?"""
         Z = self.r["asleep"]; S = {k: s for k, s in self.S.items() if k not in Z}; R = {i: r for i, r in self.R.items() if i not in Z}
         left = [k for k in self.order() if k in S and S[k]["state"] == "left"]
+        if self.r["hold"] and any((s.get("pend") or {}).get("notes") for s in S.values()): return      # his note waits at the ceiling: that is not the end
         if S and all(s["state"] in ("done", "left") for s in S.values()) and all(r["state"] == "ready" or r["state"] == "empty" and (self.loose(i) or "{}.{}".format(*self.maker_of[i]) in left) for i, r in R.items()):
             self.r["hold"] = None; self.answered("ceiling", None); self.record(); self.r["state"] = "finished"; self.r["ended"] = True; self.r["backs"] = []; self.r["sent"].clear(); self.r["mending"].clear(); last = self.order()[-1]; self.say("Video", "The video ends here, as you chose. Left out: " + ", ".join(dict.fromkeys(self.split(k)[0]["name"] for k in left)) + ".", news="finished") if left else self.say(self.split(last)[0]["name"], "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note.", news="finished")
             threading.Thread(target=self.rest, daemon=True).start()

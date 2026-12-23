@@ -200,7 +200,7 @@ def words(x):
     if k == "approve": n = t.removesuffix(" waits for your approval"); return f"Approve {'the ' + n[4:] if n.startswith('The ') else n}?"
     if k == "give": return (first or t)[:140] if x.get("choices") else ""     # what a video lacks before it starts is no news
     if k in ("permission", "credits"): return f"{t}. Go on?"
-    return t if t in ("The video is ready", "The work cannot go on") else ""
+    return t if t in ("The video is finished", "The work cannot go on") else ""
 def shut(s):
     try: s.shutdown(socket.SHUT_RDWR)
     except OSError: pass

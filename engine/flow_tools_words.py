@@ -4,8 +4,8 @@
 #   ws_look   the score -> sheets of pictures, one picture per new word, with the screen's own lines under them
 #   ws_film   the score -> the film with the voice, sheets of one picture a second, and what was measured in it
 # The score is data (JSON), never code: a score that names a file of code is refused here. The drawing itself is done by kinetic.py, in a process of its own.
-import hashlib, json, os, re, shutil, subprocess, sys
-import safe
+import hashlib, json, os, re, shutil, sys
+import safe, programs
 from flow import Broke, content
 from flow_tools import tool, CHECKS
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); WS = os.path.join(APP, "research", "kinds by skill", "words on screen"); K = os.path.join(WS, "tool", "kinetic.py")
@@ -131,7 +131,7 @@ def ws_film(job, maker):
     f = score_file(job); d = folder(job); name = os.path.join(d, "film " + os.path.basename(f)[6:-5]); mp4 = name + ".mp4"; log = name + ".txt"
     if not os.path.isfile(mp4) or not os.path.isfile(log):
         job.tell("Makes the film: some minutes")
-        with safe.heavy("the film of words"): r = subprocess.run([sys.executable.replace("pythonw.exe", "python.exe"), K, "make", f, mp4], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=2400, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+        with safe.heavy("the film of words"): r = programs.run([programs.PY, K, "make", f, mp4], 2400, "making the film", job)
         if not os.path.isfile(mp4): raise Broke("the film could not be made: " + (r.stdout + r.stderr)[-300:])
         safe.write_text(log, r.stdout)
     M = [l for l in open(log, encoding="utf-8").read().splitlines() if l.lower().startswith("measured")]; im = Image.open(name + " sheet.png"); h = im.height // 390; files = []

@@ -8,24 +8,17 @@
 #   data_film    story.json -> the mp4, with the voice when there is one, sheets of one picture a second, and how it moves by numbers
 #   data_script  (check) lines and words of the script, no digits, and every number said is one of the table's
 #   data_story   (check) story.json can be drawn, and the faults code can measure go back to the agent before anybody pays for eyes
-import glob, hashlib, json, os, re, shutil, subprocess, sys
-import safe
+import glob, hashlib, json, os, re, shutil, sys
+import safe, programs
 from flow import Broke, content
 from flow_tools import tool, made, CHECKS
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); KIT = os.path.join(APP, "research", "kinds by skill", "data story", "kit")
 WORK = os.environ.get("DATA_WORK") or os.path.join(os.path.expanduser("~"), "kinds-work", "data story", "app"); LEAST, MOST, LINES = 100, 140, (7, 12)
-QUIET = {"creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0)}; mark = lambda *x: hashlib.sha1("\n".join(map(str, x)).encode("utf-8")).hexdigest()[:8]
+mark = lambda *x: hashlib.sha1("\n".join(map(str, x)).encode("utf-8")).hexdigest()[:8]
 def folder(job):
     n = re.sub(r"[^A-Za-z0-9]+", "-", os.path.basename(job.run.folder)).strip("-")[:40] or "video"; d = os.path.join(WORK, f"{n} {mark(os.path.abspath(job.run.folder))}"); os.makedirs(d, exist_ok=True); return d
 def run(job, args, seconds):
-    p = subprocess.Popen([sys.executable.replace("pythonw.exe", "python.exe"), *args], cwd=APP, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace", env={**os.environ, "PYTHONIOENCODING": "utf-8"}, **QUIET)
-    def kill():
-        if p.poll() is None: subprocess.run(["taskkill", "/PID", str(p.pid), "/T", "/F"], capture_output=True, **QUIET) if os.name == "nt" else p.kill()
-    job.procs.append(kill)
-    try: out, _ = p.communicate(timeout=seconds)
-    except subprocess.TimeoutExpired: kill(); p.communicate(); raise Broke(f"the drawing did not finish in {seconds} seconds")
-    finally: job.procs.remove(kill)
-    job.check(); return p.returncode, (out or "").strip()
+    p = programs.run([programs.PY, *args], seconds, "the drawing", job, merged=True); return p.returncode, p.stdout.strip()
 def read(job, rid, need=True):
     for x in job.reads:
         if x == rid: return job.read(x)

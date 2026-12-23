@@ -9,8 +9,8 @@
 #   map_plan   (check) the film file can be read, nothing in it is WRONG, and the faults its numbers show go back to the agent before anybody pays for eyes
 #   map_script (check) the number of words, and that nothing but spoken words stands in the script
 # Node gets paths below the app's folder as relative ones and everything else in a folder without accents (WORK): the app's own path has odd accents.
-import os, re, sys, json, math, time, shutil, hashlib, subprocess
-import safe
+import os, re, sys, json, math, time, shutil, hashlib
+import safe, programs
 from flow import Broke, content, clock
 from flow_tools import tool, made, CHECKS
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); TOOL = "research/kinds by skill/map story/tool"
@@ -20,20 +20,12 @@ UNHEARD = 0.2                                                                 # 
 PACE, FEWEST, MOST_WORDS, FPS = 190, 130, 155, 30                             # words a minute while there is no voice; words of a script; pictures a second
 ON_SHEET, COLS, TW, TH = 15, 5, 226, 402                                      # pictures on one sheet, side by side, and the size of one: a sheet stays under the 1400 points a crew's eyes get
 OURS = re.compile(r"Chrome did not start|ffmpeg stopped|ECONN|EADDR|ENOSPC|fetch failed|WebSocket", re.I)      # these are faults of this PC, not of the film
-QUIET = {"creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0)}
 hashed = lambda *x: hashlib.sha1("\n".join(map(str, x)).encode("utf-8")).hexdigest()[:8]
 
 # ---------- calling the map tool ----------
 def run(job, cmd, seconds):
     """a program of the map tool, from the app's folder -> (its number, what it said). It ends with the job, and takes its Chrome with it"""
-    p = subprocess.Popen(cmd, cwd=APP, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace", **QUIET)
-    def kill():
-        if p.poll() is None: subprocess.run(["taskkill", "/PID", str(p.pid), "/T", "/F"], capture_output=True, **QUIET) if os.name == "nt" else p.kill()
-    job.procs.append(kill)
-    try: out, _ = p.communicate(timeout=seconds)
-    except subprocess.TimeoutExpired: kill(); p.communicate(); raise Broke(f"the map tool did not finish in {seconds} seconds ({' '.join(cmd[1:3])[-40:]})")
-    finally: job.procs.remove(kill)
-    job.check(); return p.returncode, (out or "").strip()
+    p = programs.run(cmd, seconds, f"the map tool ({' '.join(cmd[1:3])[-40:]})", job, merged=True); return p.returncode, p.stdout.strip()
 def map_tool(job, *args, seconds=240):
     if args[0] != "words" and not os.path.isfile(os.path.join(APP, TOOL, "world.json")): raise Broke("the map's shapes are missing: run build_world.py in " + TOOL, True)
     for k in (0, 1):
@@ -239,13 +231,13 @@ def map_film(job, maker):
             job.check(); job.tell("Draws every picture of the film", 0.1); took = time.time(); code, said = map_tool(job, "render", R["path"], half, *more, seconds=1500); took = time.time() - took
         if code or not os.path.isfile(half): raise Broke("the film could not be drawn: " + said[-300:])
         os.replace(half, big)
-    p = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type,width,height,duration", "-of", "json", big], capture_output=True, text=True, timeout=60, **QUIET); D = json.loads(p.stdout or "{}"); long = float((D.get("format") or {}).get("duration") or 0); S = D.get("streams") or []
+    p = programs.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type,width,height,duration", "-of", "json", big], 60, "reading the film", job); D = json.loads(p.stdout or "{}"); long = float((D.get("format") or {}).get("duration") or 0); S = D.get("streams") or []
     if abs(long - W["length"]) > 0.5 or not any((s.get("width"), s.get("height")) == (1080, 1920) for s in S): raise Broke(f"the film is not whole: {long:.1f} s instead of {W['length']:.1f}")
     heard = next((s for s in S if s.get("codec_type") == "audio"), None)
     if snd and not heard: raise Broke("the film was drawn without the voice that belongs to it")
     sound = "silent"
     if heard:
-        v = subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-i", big, "-map", "0:a", "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True, errors="replace", timeout=120, **QUIET).stderr; dB = lambda k: (re.search(rf"{k}_volume: (-?[\d.]+) dB", v) or ["", "?"])[1]
+        v = programs.run(["ffmpeg", "-hide_banner", "-nostdin", "-i", big, "-map", "0:a", "-af", "volumedetect", "-f", "null", "-"], 120, "measuring the voice", job).stderr; dB = lambda k: (re.search(rf"{k}_volume: (-?[\d.]+) dB", v) or ["", "?"])[1]
         sound = f"with the narrator's voice ({float(heard.get('duration') or 0):.1f} s of sound, {dB('mean')} dB on average, {dB('max')} dB at the loudest; nobody has listened to it)"
     if not os.path.isfile(to): shutil.copyfile(big, to)
     job.tell("Measures how it moves", 0.9); M = moves(job, big); left = "\n".join(f"- {x}" for x in R["faults"]) or "- none"

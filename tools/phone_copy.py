@@ -1,7 +1,7 @@
 # A test copy of the REAL app with its phone door open, for the check of the phone page (node tools/test_phone_page.mjs starts it): its own skills folder, ports
 # and notes, stand-in agents, this PC only (127.0.0.1). No model, nothing paid, no sound: the video that is rendered here is silent pictures.
 # usage: python tools/phone_copy.py <folder of its own> <port>      it writes <folder>/copy.json {address, code, videos} when it is ready.
-# On its standard input it takes one word per line and answers with one line of JSON: code (a new pairing code) | shut | open (the door) | new <title> | link (how the way through a relay stands) | bare (no projects any more) | end
+# On its standard input it takes one word per line and answers with one line of JSON: code (a new pairing code) | shut | open (the door) | new <title> | link (how the way through a relay stands) | old (cut uploads are a week old) | bare (no projects any more) | end
 import os, re, sys, json, time, shutil, threading
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); T, PORT = os.path.abspath(sys.argv[1]), int(sys.argv[2]); note = os.path.join(T, "state", "app.json")
 for d in ("state", "work"): os.makedirs(os.path.join(T, d), exist_ok=True)
@@ -59,6 +59,7 @@ try:
         elif w == "link": say(door.link.view())
         elif w == "forget": door.d["phones"] and door.forget(door.d["phones"][-1]["id"]); say({"ok": True})
         elif w == "tickets": [t.update(until=0) for t in door.tickets.values()]; say({"ok": True})
+        elif w == "old": [u.d.update(at=1) for u in list(door.ups.values()) if u.how() == "coming"]; say({"ok": True})      # as if the uploads that were cut off had been left for a week
         elif w == "bare": FS.names = lambda: []; app.flows.videos = lambda: []; app.lead.heard({"type": "flow_skill"}); say({"ok": True})
         elif w == "run": say({k: json.loads(json.dumps(v)) for k, v in app.flows.run("projects/" + l.split()[1]).r.items() if k in ("state", "resources", "notes", "questions")})
         else: say({"why": "no such word"})

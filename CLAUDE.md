@@ -1,7 +1,7 @@
 # The video app (`D:\Claude\App`)
 
 Read this instead of reading the app. Keep it current: when you change something it describes, change the line here in the
-same piece of work, and move the date. Last brought up to date: 2026-12-23.
+same piece of work, and move the date. Last brought up to date: 2026-12-24.
 
 The owner is not a programmer: plain words, short, results as pictures. He designs the app; discuss before big building.
 **If you are Claude talking with the owner, read `USER.md` beside this file before you answer him or design anything**:
@@ -131,7 +131,9 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 ## The desktop's left bar (2026-12-23)
 - Top to bottom: search (Ctrl+K), Lead (the assistant), Notifications (what waits for the owner, with its count), Projects (pictures or rows; import,
   export, trash), Activity (what ran, what stopped and why), Usage (credits), then recent videos, Settings and the profile.
-- Notifications are the phone's own inbox: an answer on one is an answer on both. "Not yet" asks what should change, or leaves it for later.
+- Notifications are the phone's own inbox: an answer on one is an answer on both. "Not yet" (one thing) asks what should change, or puts it off without a note; "Rest this video" (all of it).
+- How a video stands (its state, what waits for him, whether Stop is offered) is worked out ONLY in `engine\standing.py`; its words too: change them there, in `list.ts` and in `phone\h\app.js`.
+- A file from the phone names its missing thing from the start; what cannot be given stays there as "Arrived, not used yet" with one tap (`phone\BACKEND.md`).
 - A stranger sees a first run: a sign-in front without real accounts, then "New project" or "Import a project". An import asks first.
 - The product's name stands in ONE place: the `<title>` of `preview\index.html` (now "Video app"). The first run, the window, Windows' messages
   and the phone's manifest read it there. The Android project has a name of its own (`phone\android\capacitor.config.json`).
@@ -150,6 +152,7 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 | `Open the app.cmd` | starts the app (its address and key are then in `cache\app.json`) |
 | `engine\flow.py` | the rules of a run: steps, gates, notes, adjusting, sending back, breaking, going on |
 | `engine\flow_skill.py` | a skill in format 2 (`skills\<Name>.flow`, signed; branches hold only what differs; history) |
+| `engine\programs.py`, `safe.py` | the ONE way a tool starts a program (`programs.run`: Stop ends it with all it started); `safe.heavy`, the lock for one heavy job: held while its owner lives, in the order of asking (`python engine\safe.py` says who works and who waits) |
 | `engine\flow_work.py` | what an agent is told and how its answer is read; one model, a crew; the free stand-ins |
 | `engine\flow_tools.py`, `voice.py`, `voice_pace.py` | the code tools: the analysis, the voice maker (character line, pace step), the cut, captions, music, the fit check |
 | `engine\flow_app.py`, `app.py` | the server: the routes `/flow/...`, the events, the chats |
@@ -170,9 +173,9 @@ The owner's app for making videos with agents, on this PC (a Python server and p
 **`python tools\check_all.py`** runs all of them one after the other (about half an hour), one line each: passed, failed, skipped with the reason. A new `tools\test_*` is taken in by itself. The last line is ALL GREEN or NOT GREEN. It also says whether anything in the real
 `projects\`, `skills\`, `logs\`, `trash\` or `cache\` changed. With a part of a name it runs only those: `python tools\check_all.py desk lead`.
 Every check works in a folder of its own (Windows' temp folder) and deletes nothing outside it, so checks may run side by side. On 2026-12-23:
-`test_flow.py` 263 (engine), `test_lead.py` 70 (assistant), `test_phone.py` 93 (phone door), `test_desk.py` 85 (the bar's routes, trash, report),
+`test_flow.py` 263 (engine), `test_runs.py` 47 (a run broken off: Stop ends the programs, half-done edits are told and never laid twice, what was used is counted, finished crew pieces are kept; the lock for heavy work; one app for one folder of videos), `test_lead.py` 70 (assistant), `test_phone.py` 106 (phone door), `test_one_truth.py` 37 (one run through every state, all places agree), `test_words.py` 13 (one word for one thing on screen), `test_desk.py` 85 (the bar's routes, trash, report),
 `test_relay.py` 60, `test_security.py` 65 (hostile requests; what is closed and what not: `BACKEND HANDOVER.md` 4.1), `test_money.py` 20 (dollars in his material stay, the app's costs are credits), `test_tools.py` 15 (three code tools really at work; what is left: `research\code read\TOOLS WITHOUT A CHECK.md`), `test_check_all.py` 19, `test_sound.py` 124, `crew_check.py`, `test_skills.py` 66, `test_flowpages.mjs` 340 (pages on a stand-in), `test_flowpages.mjs 8799 --count` 100
-(build 2's pages on the real engine), `test_phone_page.mjs` 51, `test_away_page.mjs` 37 (through the relay), `test_settings_page.mjs` 30,
+(build 2's pages on the real engine), `test_phone_page.mjs` 61, `test_away_page.mjs` 37 (through the relay), `test_settings_page.mjs` 30,
 `test_place_activity.mjs` 32, `test_place_notifications.mjs` 37, `test_place_profile.mjs` 33, `test_place_projects.mjs` 50, `test_place_saving.mjs` 22 (the builder while the app does not answer), `test_place_first_video.mjs` 19 (a new PC, first screen to finished run).
 - A project from a file does not run until the owner presses Trust. A new file of tools that runs what an agent wrote says `RUNS_CODE = True`, so the question tells him.
 - Skipped on the second PC: `test_flowpages.mjs 8798 --engine` and parts of `test_flow` and `test_skills` (they need real voice takes and `example\i_solved_it`).
