@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f2">
+<title>Studio</title>
+<meta name="claude:search" content="A clickable phone-size mock of a companion app for steering video-making agents on a PC. Four buttons at the bottom: profile, the assistant agent, notifications with small video frames where decisions are answered, and projects shown like albums of videos. Light, calm, large type, made-up data only.">
+<style>
+:root{--back:#f6f5f2;--side:#efede8;--card:#fff;--lift:#e8e6e1;--line:#dedbd4;--line2:#c9c5bc;--line3:#8d8a83;--text:#1d1f22;--soft:#4b5057;--faint:#5d6168;--good:#2c7a52;--bad:#b3361f;--warn:#b07a00;--accent:#b5522f;--on-accent:#fff;
+--a1:#e2c9bd;--b1:#cda996;--a2:#c4d8cd;--b2:#9dbbac;--a3:#cbd4e5;--b3:#a6b5cf;--a4:#e0d6bb;--b4:#c6b88f;--a5:#d9cddc;--b5:#b9a7be;--on:#1d1f22;color-scheme:light}
+[data-theme=dark]{--back:#0e0f11;--side:#16181b;--card:#1a1d20;--lift:#282c32;--line:#2b2f35;--line2:#3d424a;--line3:#6b7079;--text:#eceef1;--soft:#a7aeb8;--faint:#868e99;--good:#57b583;--bad:#ff9b8a;--warn:#e6b34d;--accent:#d97757;--on-accent:#1a110d;
+--a1:#573a30;--b1:#3d2821;--a2:#2d4d42;--b2:#1f372f;--a3:#36455f;--b3:#263245;--a4:#514830;--b4:#393321;--a5:#4a3c4e;--b5:#342a37;--on:#eceef1;color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--back);overflow:hidden;overscroll-behavior:none}
+body{font:400 17px/25px "Segoe UI Variable Text",-apple-system,"SF Pro Text",Roboto,"Segoe UI",sans-serif;color:var(--text);-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit;background:none;border:0;outline:0;padding:0}
+button{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+textarea:focus-visible,input:focus-visible{outline:0}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+.cut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app{position:relative;width:100%;max-width:430px;height:var(--h,100dvh);margin:0 auto;overflow:hidden;overflow:clip;display:flex;flex-direction:column}
+#view{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+#view.fade{animation:fade .18s ease-out}#view.right{animation:right .22s ease-out}#view.left{animation:left .22s ease-out}
+@keyframes fade{from{opacity:0}}
+@keyframes right{from{transform:translateX(40px);opacity:0}}
+@keyframes left{from{transform:translateX(-40px);opacity:0}}
+@keyframes rise{from{transform:translateY(12px);opacity:0}}
+#file{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+
+/* the four places */
+#tabs{flex:none;display:none;border-top:1px solid var(--line);background:var(--back);padding:0 4px env(safe-area-inset-bottom)}
+#app.in #tabs{display:grid;grid-template-columns:repeat(4,1fr)}
+#app.in.typing #tabs{display:none}
+#app.in #tabs{height:calc(69px + env(safe-area-inset-bottom))}
+#tabs button{height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;line-height:17px;color:var(--faint);min-width:0}
+#tabs button.on{color:var(--text);font-weight:600}
+#tabs span{position:relative}
+#tabs em,.frame em{position:absolute;font:600 13px/20px "Segoe UI Variable Text",-apple-system,Roboto,"Segoe UI",sans-serif;min-width:20px;height:20px;padding:0 5px;text-align:center;border-radius:10px;background:var(--accent);color:var(--on-accent);font-variant-numeric:tabular-nums}
+#tabs em{left:13px;top:-6px}
+#tabs em.new{min-width:9px;width:9px;height:9px;padding:0;top:-2px;left:19px}
+
+/* heads */
+.title{flex:none;padding:22px 20px 10px;font-size:30px;line-height:38px;font-weight:600;letter-spacing:-.3px}
+.head{flex:none;min-height:64px;display:flex;align-items:center;padding:8px 20px 0 6px;gap:2px}
+.head h1{font-size:22px;line-height:28px;font-weight:600}
+.ic{flex:none;width:48px;height:48px;display:grid;place-items:center;color:var(--soft);border-radius:12px}
+.scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.dot{flex:none;display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line3)}
+.dot.on,.dot.done{background:var(--good)}.dot.working{background:var(--accent)}.dot.asked{background:var(--warn)}.dot.failed,.dot.off{background:var(--bad)}
+
+/* a frame of a video */
+.frame{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;border-radius:10px;background:var(--a);color:var(--on);flex:none}
+.t1{--a:var(--a1);--b:var(--b1)}.t2{--a:var(--a2);--b:var(--b2)}.t3{--a:var(--a3);--b:var(--b3)}.t4{--a:var(--a4);--b:var(--b4)}.t5{--a:var(--a5);--b:var(--b5)}
+.frame>i{position:absolute;left:0;right:0;bottom:0;background:var(--b)}
+.frame video,.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.frame .play svg{fill:currentColor;stroke:none;width:36px;height:36px}
+.frame em{right:8px;top:8px;font-style:normal}
+.frame time{position:absolute;right:12px;bottom:10px;font-size:15px;line-height:20px;font-variant-numeric:tabular-nums}
+.bar{display:block;height:4px;border-radius:2px;background:var(--lift);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);transition:width .25s linear}
+.frame .bar{position:absolute;left:10px;right:10px;bottom:10px;background:color-mix(in srgb,var(--on) 20%,transparent)}
+.s{width:46px;border-radius:7px}.s .play svg{width:20px;height:20px}
+
+/* notifications */
+h3{font-size:15px;line-height:20px;font-weight:600;color:var(--faint);padding:10px 20px 4px}
+#list h3:nth-of-type(2){padding-top:24px}
+.n{display:flex;gap:14px;padding:10px 20px;align-items:center;position:relative;width:100%;text-align:left}
+.n:active{background:var(--side)}
+.n .go{position:absolute;inset:0;width:100%}
+.n .w{flex:1;min-width:0}
+.n .w>*{display:block}
+.wait .n{min-height:48px}
+.n b{font-weight:600;font-size:18px;line-height:24px}
+.n u{text-decoration:none;color:var(--faint);font-size:14px;line-height:21px;margin-top:2px}
+.n .hd{display:flex;gap:12px}.n .hd b{flex:1;min-width:0}
+.n time{color:var(--faint);font-size:15px;line-height:24px;font-variant-numeric:tabular-nums}
+.n .w{pointer-events:none}
+.n .w>.ap{display:flex;align-items:center;gap:6px}.ap svg{width:18px;height:18px;stroke-width:2.2}
+.n .ap{pointer-events:auto;position:relative;margin-top:9px;height:44px;padding:0 20px;border-radius:11px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:16px;transition:transform .12s}
+.n .ap:active{transform:scale(.97)}
+.n.has{align-items:flex-start}
+.n.old .frame{opacity:.6}.n.old b{font-weight:400;color:var(--soft)}
+.n .ok{display:flex;align-items:center;gap:6px}.n .ok svg{width:17px;height:17px;color:var(--good);stroke-width:2}
+.n.in{animation:rise .24s ease-out}
+.none{color:var(--faint);padding:24px 20px}
+
+/* buttons */
+.pick{display:flex;flex-direction:column;gap:10px}
+.pick.two{flex-direction:row}.pick.two .b{flex:1;justify-content:center;text-align:center}
+.b{width:100%;min-height:58px;padding:8px 18px;border:1px solid var(--line2);border-radius:13px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;font-size:18px;line-height:23px;background:var(--card);transition:transform .12s,opacity .2s;flex:none}
+.b.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.b.mid{justify-content:center}
+.b small{font-size:15px;font-weight:400}
+.b:active{transform:scale(.98)}.b:disabled{opacity:.4}
+.chosen .b{opacity:.25}.chosen .b.its{opacity:1}
+.b.its svg{width:20px;height:20px;stroke-width:2.2}
+
+/* the sheet */
+#shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .22s;z-index:4}
+#app.over #shade{opacity:.4;pointer-events:auto}
+[data-theme=dark] #app.over #shade{opacity:.6}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:calc(100% - 48px - env(safe-area-inset-top));background:var(--back);border-top:1px solid var(--line2);border-radius:18px 18px 0 0;transform:translateY(102%);visibility:hidden;transition:transform .24s cubic-bezier(.2,.7,.2,1),visibility 0s .24s;z-index:5;display:flex;flex-direction:column;padding:0 20px calc(20px + env(safe-area-inset-bottom))}
+[data-theme=dark] .sheet{background:var(--side)}
+#app.over .sheet{transform:none;visibility:visible;transition:transform .24s cubic-bezier(.2,.7,.2,1)}
+.sheet.drag{transition:none!important}
+.grab{flex:none;height:34px;margin:0 -20px;display:grid;place-items:center;touch-action:none;cursor:pointer}
+.grab i{width:38px;height:4px;border-radius:2px;background:var(--line2)}
+.top{flex:none;display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.top .frame{width:76px}
+.top div{min-width:0}
+.top u,.sub{display:block;text-decoration:none;color:var(--faint);font-size:15px;line-height:20px}
+.sheet h2{font-size:25px;line-height:31px;font-weight:600;letter-spacing:-.2px;text-wrap:balance;margin:3px 0 5px}
+.say{color:var(--soft);margin-bottom:16px}
+.link{flex:none;display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;margin:0 0 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:left}
+.link svg{width:20px;height:20px;color:var(--faint)}
+.read{flex:0 1 auto;min-height:0;overflow-y:auto;font-size:20px;line-height:30px;margin-bottom:16px;padding-top:4px}
+.read p+p{margin-top:12px}
+.field{display:block;width:100%;height:58px;border:1px solid var(--line2);border-radius:13px;padding:0 16px;background:var(--card);margin-bottom:12px;flex:none;font-size:17px}
+textarea.field{height:112px;padding:14px 16px;resize:none}
+.field:focus{border-color:var(--line3)}
+::placeholder{color:var(--faint);opacity:1}
+.seg{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--lift);border-radius:12px;padding:3px;margin-bottom:12px}
+.seg button{height:46px;border-radius:9px;font-size:16px;color:var(--soft)}
+.seg button.on{background:var(--card);color:var(--text);font-weight:600}
+[data-theme=dark] .seg button.on{background:var(--line2)}
+.fs{overflow-y:auto;min-height:0}
+.f{display:flex;align-items:center;gap:12px;height:48px;padding-left:4px}.f span{flex:1}
+.settled{display:flex;align-items:center;gap:8px;font-size:18px;min-height:40px}.settled svg{color:var(--good);stroke-width:2}
+.which{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 12px;margin-top:14px}
+.which button{display:flex;flex-direction:column;text-align:left;font-size:15px;line-height:19px;min-width:0}.which .frame{width:100%}.which .frame{margin-bottom:8px}
+
+/* the assistant */
+.lead{flex:none;padding:20px 20px 12px}
+.lead h1{font-size:30px;line-height:38px;font-weight:600;letter-spacing:-.3px}
+.lead p{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:16px;min-height:24px}
+.beat{display:inline-flex;gap:4px;align-items:center;height:16px}
+.beat i{width:4px;height:14px;border-radius:1px;background:var(--accent);animation:beat 1.5s ease-in-out infinite}
+.beat i:nth-child(2){animation-delay:.2s}.beat i:nth-child(3){animation-delay:.4s}
+@keyframes beat{0%,60%,100%{opacity:.25;transform:scaleY(.6)}30%{opacity:1;transform:none}}
+#lines{padding:12px 20px 16px;display:flex;flex-direction:column;gap:28px}
+#lines>:first-child{margin-top:auto}
+.l.in{animation:rise .24s ease-out}
+.l.you{align-self:flex-end;max-width:84%;background:var(--lift);border-radius:16px;padding:11px 16px;overflow-wrap:anywhere}
+.l.you .bar{margin:9px 0 5px;width:190px;background:var(--line2)}
+.to{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin-top:8px;text-align:left;font-weight:600}
+.to:active{opacity:.6}
+.to .frame{width:30px;border-radius:5px}.to>span:nth-of-type(2){flex:1;min-width:0}
+.to.old{font-weight:400;color:var(--faint)}.to.old .frame{opacity:.6}
+.to svg{width:20px;height:20px;color:var(--faint)}.to.old .ok svg{color:var(--good)}
+.to .play svg{width:14px;height:14px;color:var(--on)}
+#form{flex:none;margin:4px 16px 12px;display:flex;align-items:flex-end;background:var(--card);border:1px solid var(--line2);border-radius:16px;min-height:56px;padding:3px}
+#form:focus-within{border-color:var(--line3)}
+#say{flex:1;min-width:0;resize:none;height:48px;max-height:123px;padding:11px 4px 12px;line-height:25px}
+.send{display:none;color:var(--on-accent);background:var(--accent)}
+#form.full .send{display:grid}
+
+/* projects */
+.folders{padding:4px 20px 24px;display:flex;flex-direction:column;gap:22px}
+.folder{display:block;width:100%;text-align:left}
+.folder:active,.tile:active{opacity:.75}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;height:146px;border-radius:14px;overflow:hidden;background:var(--lift)}
+.strip .frame{border-radius:0;aspect-ratio:auto;height:146px}
+.folder .nm{display:flex;justify-content:space-between;margin-top:10px;font-size:19px;line-height:25px;font-weight:600}
+.kd{display:block;color:var(--faint);font-size:15px;line-height:20px;margin-top:1px}
+.folder .nm i{font-style:normal;font-weight:400;font-size:16px;color:var(--faint)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 14px;padding:10px 20px 20px;align-content:start}
+.tile{text-align:left;min-width:0;display:block}
+.tile b{display:block;font-weight:600;font-size:17px;line-height:22px;margin-top:10px;text-wrap:balance}
+.tile u{text-decoration:none;display:flex;align-items:center;gap:8px;color:var(--soft);font-size:15px;line-height:20px;margin-top:4px}
+.foot{flex:none;padding:10px 20px 12px}
+
+/* a video */
+.hold{display:block;margin:0 auto;height:min(54vh,480px)}
+.hold .frame{height:100%;border-radius:14px}
+.hold .play{width:72px;height:72px;border-radius:50%;background:var(--back);color:var(--text);display:grid;place-items:center;transition:opacity .2s}
+.playing .play{opacity:0}
+.vt{padding:18px 20px 0;text-align:center}
+.vt h1{font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.2px;text-wrap:balance}
+.vt p{color:var(--soft);font-size:16px;margin-top:6px}
+.vt .bar{width:220px;margin:14px auto 0}
+.vt .b{margin-top:16px}
+.wait{margin-top:14px}
+.ag{margin:16px 20px 24px;border-top:1px solid var(--line)}
+.ag button{display:flex;width:100%;min-height:54px;align-items:center;gap:10px;text-align:left;border-bottom:1px solid var(--line)}
+.ag span{flex:1}.ag em{font-style:normal;color:var(--soft);font-size:16px}
+
+/* banner, sign in, pair, profile, lock */
+#banner{position:absolute;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:9;background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:12px 14px;text-align:left;display:flex;gap:14px;align-items:center;transform:translateY(-140%);visibility:hidden;transition:transform .24s ease-out,visibility 0s .24s}
+#banner.up{transform:none;visibility:visible;transition:transform .24s ease-out}
+#banner b{display:block;font-weight:600}#banner u{text-decoration:none;display:block;color:var(--faint);font-size:15px;line-height:20px}#banner .frame{width:32px;border-radius:5px}
+.plain{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 28px 18vh}
+.plain h1{font-size:30px;line-height:38px;font-weight:600;letter-spacing:-.3px;margin-bottom:26px;text-wrap:balance}
+.err{color:var(--bad);font-size:16px;min-height:25px;margin-top:14px}
+.code{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.code span{height:64px;border:1px solid var(--line2);border-radius:12px;background:var(--card);display:grid;place-items:center;font-size:27px;font-weight:600;font-variant-numeric:tabular-nums}
+.code span.here{border-color:var(--accent)}
+.code input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+.acc{padding:0 20px 24px;display:flex;flex-direction:column}
+.big{font-size:52px;line-height:58px;font-weight:600;letter-spacing:-1.2px;font-variant-numeric:tabular-nums;margin-top:28px}
+.big+p{color:var(--soft);margin-bottom:36px}
+.set{border-top:1px solid var(--line);min-height:70px;display:flex;align-items:center;gap:12px}
+.set>span{flex:1}.set em{font-style:normal;color:var(--soft)}
+.set .seg{margin:0;width:180px}.set .seg button{height:44px}
+.acc .b{margin-top:auto}
+.lock{flex:1;display:flex;flex-direction:column;padding:72px 14px 48px;background:var(--lift)}
+[data-theme=dark] .lock{background:var(--back)}
+.lock .day{text-align:center;color:var(--soft);font-size:19px}
+.lock .clock{text-align:center;font-size:88px;line-height:96px;font-weight:300;letter-spacing:-2px;font-variant-numeric:tabular-nums;margin-bottom:auto}
+.push{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border-radius:18px;padding:13px 16px;margin-top:10px;animation:rise .24s ease-out backwards}
+.push div{flex:1;min-width:0}.push .frame{width:40px;border-radius:6px}
+.push u{text-decoration:none;display:flex;justify-content:space-between;color:var(--faint);font-size:15px;line-height:20px}
+.push b{display:block;font-weight:600;margin:2px 0}.push .v{display:block;color:var(--soft);font-size:16px;line-height:21px}
+@media (max-width:374px){.n{padding-left:16px;padding-right:16px}.top .frame{width:64px}.sheet h2{font-size:23px;line-height:29px}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.beat i{opacity:.7}}
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="view"></main>
+  <nav id="tabs" aria-label="Places"></nav>
+  <div id="shade" data-act="close"></div>
+  <section id="over" class="sheet" role="dialog" aria-label="Details"></section>
+  <button id="banner" data-act="banner"></button>
+  <input id="file" type="file" multiple tabindex="-1" aria-hidden="true">
+</div>
+<script>
+// The phone app's one door to the PC. A plain script (no modules, no build): it works from a file too.
+// PhoneAPI.state() gives the whole picture; PhoneAPI.do(what, body) changes it; PhoneAPI.upload() sends a file in pieces.
+// Two modes: "demo" (made-up data kept in this page; nothing is sent anywhere) and "live" (the PC's phone door, engine/phone_app.py).
+// The shapes are the contract in SPEC.md: the demo and the PC answer in exactly the same form.
+(function () {
+  var KEY = "phone.link", link = {}; try { link = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { }
+  var min = function (n) { return new Date(Date.now() - n * 60000).toISOString(); };
+  var A = function (id, name, kind, model, state, share, credits, work) { return { id: id, name: name, kind: kind, model: model, state: state, share: share, credits: credits, work: work }; };
+  var demo = {
+    v: 1, signed: false, paired: false,
+    account: { name: "Mika Tran", email: "mika@example.com", plan: "Creator", credits: 41250, per_dollar: 1000, renews: "2027-01-14", spent_month: 18750,
+      bills: [{ at: "2026-12-14", text: "Creator plan, 60,000 credits", amount: "$60.00" }, { at: "2026-11-14", text: "Creator plan, 60,000 credits", amount: "$60.00" }] },
+    pc: { name: "Studio PC", state: "on", seen: min(0), working: 2, version: "2.0", limits: { five_hours: 56, week: 66 }, disk_free_gb: 212 },
+    projects: [
+      { id: "among", name: "Among Us Short", kind: "Gameplay short with a narrator", agents: 9, branch: "main", learnt: 3 },
+      { id: "mc", name: "Minecraft Short", kind: "Animated explainer filmed in Minecraft", agents: 7, branch: "main", learnt: 0 },
+      { id: "talk", name: "Talk Cut", kind: "Short cut from a long conversation", agents: 5, branch: "tighter-hooks", learnt: 1 }],
+    videos: [
+      { id: "v1", project: "among", title: "I Guarded a Dead Button", state: "waiting", credits: 4413, expected: 7800, ceiling: 10000, seconds: 0, updated: min(4), preview: null,
+        agents: [A("a1", "Reads the recording", "tool", "", "done", 1, 0, ""), A("a2", "Script writer", "model", "Opus 5.6", "waiting", 1, 1240, "The script waits for your approval"),
+          A("a3", "Voice", "tool", "", "waiting", 0, 0, ""), A("a4", "Allocator", "model", "Sonnet 5.6", "waiting", 0, 0, ""), A("a5", "Cutter", "crew", "Sonnet 5.6", "waiting", 0, 0, ""),
+          A("a6", "Effects", "model", "Sonnet 5.6", "waiting", 0, 0, ""), A("a7", "Side things", "model", "Sonnet 5.6", "waiting", 0, 0, ""), A("a8", "Captions", "tool", "", "waiting", 0, 0, ""), A("a9", "Final reviewer", "model", "Opus 5.6", "waiting", 0, 0, "")],
+        materials: [{ id: "m1", name: "round 14 full.mp4", kind: "video", size: 3221225472, from: "you", v: 1 }, { id: "m2", name: "The script", kind: "text", size: 2140, from: "Script writer", v: 2, state: "approval" }, { id: "m3", name: "What happened in the game", kind: "list", size: 6800, from: "Reads the recording", v: 1 }] },
+      { id: "v2", project: "mc", title: "Minecraft Recipes Are Broken", state: "working", credits: 5120, expected: 7600, ceiling: 9000, seconds: 22, updated: min(1), preview: { url: "", poster: "", seconds: 22 },
+        agents: [A("b1", "Planner", "model", "Sonnet 5.6", "done", 1, 610, ""), A("b2", "Plan judge", "model", "Sonnet 5.6", "done", 1, 190, ""), A("b3", "Set builder", "crew", "Sonnet 5.6", "done", 1, 880, ""),
+          A("b4", "Place judge", "crew", "Sonnet 5.6", "done", 1, 90, ""), A("b5", "Shot writer", "crew", "Sonnet 5.6", "working", 0.62, 3286, "Writing shot 21 of 33"), A("b6", "Films the stills", "tool", "", "working", 0.4, 0, "13 of 33 filmed"),
+          A("b7", "Shot judge", "crew", "Sonnet 5.6", "asked", 0.29, 64, "Asked you one question"), A("b8", "Films the video", "tool", "", "waiting", 0, 0, ""), A("b9", "Film judge", "crew", "Sonnet 5.6", "waiting", 0, 0, "")],
+        materials: [{ id: "m4", name: "script.txt", kind: "text", size: 3100, from: "you", v: 1 }, { id: "m5", name: "voice.mp3", kind: "sound", size: 1048576, from: "you", v: 1 }, { id: "m6", name: "The plan", kind: "list", size: 9100, from: "Planner", v: 2 }, { id: "m7", name: "Stills of the shots", kind: "pictures", size: 18874368, from: "Films the stills", v: 1 }] },
+      { id: "v3", project: "talk", title: "Why most channels stall at 10k", state: "done", credits: 612, expected: 700, ceiling: 1500, seconds: 58, updated: min(190), preview: { url: "", poster: "", seconds: 58 },
+        agents: [A("c1", "Transcript", "tool", "", "done", 1, 0, ""), A("c2", "Finds the moments", "model", "Opus 5.6", "done", 1, 310, ""), A("c3", "Cutter", "tool", "", "done", 1, 0, ""), A("c4", "Captions", "tool", "", "done", 1, 0, ""), A("c5", "Reviewer", "model", "Sonnet 5.6", "done", 1, 302, "")],
+        materials: [{ id: "m8", name: "episode 41.mp4", kind: "video", size: 5905580032, from: "you", v: 1 }, { id: "m9", name: "The final video", kind: "video", size: 24117248, from: "Cutter", v: 3 }] },
+      { id: "v4", project: "among", title: "The Vent Nobody Checked", state: "working", credits: 2980, expected: 7800, ceiling: 10000, seconds: 0, updated: min(2), preview: null,
+        agents: [A("a1", "Reads the recording", "tool", "", "done", 1, 0, ""), A("a2", "Script writer", "model", "Opus 5.6", "done", 1, 1310, ""), A("a3", "Voice", "tool", "", "stopped", 0.55, 0, "Stopped at the daily voice limit. Goes on at 09:00."),
+          A("a4", "Allocator", "model", "Sonnet 5.6", "working", 0.7, 420, "Giving each scene its footage"), A("a5", "Cutter", "crew", "Sonnet 5.6", "waiting", 0, 0, ""), A("a6", "Effects", "model", "Sonnet 5.6", "waiting", 0, 0, ""), A("a7", "Side things", "model", "Sonnet 5.6", "waiting", 0, 0, ""), A("a8", "Captions", "tool", "", "waiting", 0, 0, ""), A("a9", "Final reviewer", "model", "Opus 5.6", "waiting", 0, 0, "")],
+        materials: [{ id: "m10", name: "round 15 full.mp4", kind: "video", size: 2791728742, from: "you", v: 1 }, { id: "m11", name: "The script", kind: "text", size: 2260, from: "Script writer", v: 1 }] },
+      { id: "v5", project: "talk", title: "The one habit that fixed my editing", state: "new", credits: 0, expected: 700, ceiling: 1500, seconds: 0, updated: min(35), preview: null,
+        agents: [A("c1", "Transcript", "tool", "", "waiting", 0, 0, ""), A("c2", "Finds the moments", "model", "Opus 5.6", "waiting", 0, 0, ""), A("c3", "Cutter", "tool", "", "waiting", 0, 0, ""), A("c4", "Captions", "tool", "", "waiting", 0, 0, ""), A("c5", "Reviewer", "model", "Sonnet 5.6", "waiting", 0, 0, "")],
+        materials: [], needs: [{ id: "n1", name: "The conversation", kind: "video" }] },
+      { id: "v6", project: "mc", title: "Every Minecraft Boat Is Wrong", state: "stopped", credits: 1840, expected: 7600, ceiling: 9000, seconds: 0, updated: min(1300), preview: null,
+        agents: [A("b1", "Planner", "model", "Sonnet 5.6", "done", 1, 640, ""), A("b2", "Plan judge", "model", "Sonnet 5.6", "done", 1, 200, ""), A("b3", "Set builder", "crew", "Sonnet 5.6", "failed", 0.3, 1000, "The PC went to sleep in the middle of its work"), A("b5", "Shot writer", "crew", "Sonnet 5.6", "waiting", 0, 0, "")],
+        materials: [{ id: "m12", name: "script.txt", kind: "text", size: 2900, from: "you", v: 1 }] }],
+    inbox: [
+      { id: "i1", video: "v1", agent: "a2", kind: "approve", resource: "m2", title: "The script v2 waits for your approval", text: "Cold open on the dead button. 142 words, about 41 seconds at the narrator's pace. I kept the ending and changed only the two lines your note touched.", body: "I stood on a button that did nothing.\nFor four rounds.\nEverybody else ran tasks. I guarded a floor tile.\n...\nAnd the one time I stepped off, that was the round they needed it.", cost: "After your yes the voice is made (paid, about 900 credits) and five agents start from this text.", at: min(4), open: true },
+      { id: "i2", video: "v2", agent: "b7", kind: "question", title: "Giant button: small and far, or filling the frame?", text: "In shot 4 the button is 3 blocks wide and the camera stands 14 blocks away. The words say \"a button the size of a house\".", choices: ["Fill the frame", "Keep it far, add a figure for size", "Leave it"], guess: "Fill the frame", waits: false, cost: "I go on with my guess in 10 minutes. A different answer later re-films 3 shots (about 240 credits).", at: min(2), open: true },
+      { id: "i3", video: "v4", agent: "a3", kind: "told", title: "Stopped at the daily voice limit", text: "31 of 56 lines are spoken. The rest goes on by itself at 09:00. Nothing for you to do.", at: min(26), open: true },
+      { id: "i4", video: "v2", agent: "b5", kind: "credits", title: "Above the expected credits", text: "Shot writer has used 3,286 credits; 2,400 were expected for this step. The ceiling of the video is 9,000.", choices: ["Go on", "Stop this video"], guess: "Go on", cost: "Stopping keeps everything made so far.", at: min(7), open: true },
+      { id: "i5", video: "v6", agent: "b3", kind: "permission", title: "Go on after the PC slept?", text: "Set builder was cut off at 30 percent. 4 of 11 places are built and kept.", choices: ["Go on", "Not now"], cost: "Going on costs about 700 credits for the 7 places left.", at: min(1300), open: true },
+      { id: "i6", video: "v5", agent: "c1", kind: "give", title: "The conversation is missing", text: "This video cannot start without its recording.", needs: "n1", at: min(35), open: true },
+      { id: "i7", video: "v3", agent: "c5", kind: "told", title: "The video is ready", text: "58 seconds. I sent the cut back once for a caption that covered the speaker's mouth; it is repaired.", at: min(190), open: false, answer: "Seen" }],
+    chats: {
+      "v1/a2": [{ who: "you", text: "The second line is too slow. Get to the button faster.", at: min(31), reach: "video" }, { who: "Script writer", text: "Done with your note. I kept the rest and changed lines 2 and 3. The script v2 waits for your approval.", at: min(4) }],
+      "v2/b7": [{ who: "Shot judge", text: "Shot 4: the giant button is small and far away, and the label \"1 BUTTON\" is cut off at the right edge. I sent it back to Shot writer.", at: min(9) }],
+      "v3/c2": [{ who: "you", text: "Always open on the strongest sentence, not on the question that led to it.", at: min(400), reach: "always", reason: "People leave in the first two seconds" }, { who: "Finds the moments", text: "Kept as a rule of this project, with your reason. It held in this video: the cut opens on \"Most channels stall because they copy the wrong thing\".", at: min(398) }] },
+    uploads: [],
+    // the ONE agent the user talks with on the phone. It passes his words to the agents on the PC and brings back what they need from him.
+    // a line may carry: card (an inbox id, drawn as a decision or approval inside the talk), video (an id, drawn as a small preview or progress), file (a name he sent)
+    lead: { name: "Lead", state: "working", now: "Watching 2 videos", lines: [
+      { who: "you", text: "Make the boat one next. Same style as the recipes video.", at: min(1310) },
+      { who: "lead", text: "Started \"Every Minecraft Boat Is Wrong\" in Minecraft Short.", video: "v6", at: min(1309) },
+      { who: "lead", text: "The PC went to sleep while the sets were being built. 4 of 11 are kept.", card: "i5", at: min(1300) },
+      { who: "lead", text: "\"Why most channels stall at 10k\" is ready. 58 seconds.", video: "v3", at: min(190) },
+      { who: "you", text: "The second line of the button script is too slow.", at: min(31) },
+      { who: "lead", text: "Told the Script writer. It changed two lines and kept the rest.", card: "i1", at: min(4) },
+      { who: "lead", text: "One thing in the recipes video:", card: "i2", at: min(2) }] }
+  };
+  var sleep = function (ms) { return new Promise(function (f) { setTimeout(f, ms); }); };
+  var find = function (L, id) { return L.filter(function (x) { return x.id === id; })[0]; };
+  var D = {                                                                 // what each action does to the made-up data
+    signin: function (a) { demo.signed = true; }, signout: function () { demo.signed = false; demo.paired = false; },
+    pair: function (a) { if (!/^\d{6}$/.test(String(a.code || ""))) throw new Error("That code is not six digits."); demo.paired = true; }, unpair: function () { demo.paired = false; },
+    approve: function (a) { var i = find(demo.inbox, a.id), v = find(demo.videos, i.video); i.open = false; demo.lead.lines.push({ who: "lead", text: "Approved. The next agents have started.", at: min(0) }); i.answer = "Approved"; v.state = "working"; find(v.agents, i.agent).state = "done"; var n = v.agents[v.agents.indexOf(find(v.agents, i.agent)) + 1]; if (n) { n.state = "working"; n.work = "Started after your yes"; } },
+    answer: function (a) { var i = find(demo.inbox, a.id); i.open = false; demo.lead.lines.push({ who: "lead", text: "Done: " + (a.choice || a.text || "seen") + ".", at: min(0) }); i.answer = a.choice || a.text || "Seen"; var v = find(demo.videos, i.video), g = find(v.agents, i.agent); if (g && g.state === "asked") { g.state = "working"; g.work = "Going on with your answer"; } if (i.kind === "permission" && a.choice === "Go on") { v.state = "working"; g.state = "working"; } if (a.choice === "Stop this video") v.state = "stopped"; },
+    note: function (a) { var k = a.video + "/" + a.agent, v = find(demo.videos, a.video), g = find(v.agents, a.agent); (demo.chats[k] = demo.chats[k] || []).push({ who: "you", text: a.text, at: min(0), reach: a.reach || "video", reason: a.reason || "" }); demo.chats[k].push({ who: g.name, text: a.reach && a.reach !== "video" ? "Kept as a rule (" + a.reach + ")" + (a.reason ? ", with your reason" : "") + ". I change only what it touches." : "Got it. I keep my work and change only what your note touches.", at: min(0) }); },
+    say: function (a) { var L = demo.lead.lines, t = String(a.text || ""); L.push({ who: "you", text: t, file: a.file || "", video: a.video || "", at: min(0) }); L.push({ who: "lead", text: a.file ? "Got " + a.file + ". Which video is it for?" : /stop/i.test(t) ? "Which video should stop?" : "On it. I will come back when there is something to decide.", at: min(0) }); },
+    run: function (a) { var v = find(demo.videos, a.video); v.state = "working"; var g = v.agents.filter(function (x) { return x.state !== "done"; })[0]; if (g) { g.state = "working"; g.work = "Started"; } }, stop: function (a) { find(demo.videos, a.video).state = "stopped"; },
+    new_video: function (a) { var p = find(demo.projects, a.project), old = demo.videos.filter(function (v) { return v.project === a.project; })[0], id = "v" + (demo.videos.length + 1); demo.videos.unshift({ id: id, project: a.project, title: a.title || "New video", state: "new", credits: 0, expected: old ? old.expected : 0, ceiling: old ? old.ceiling : 0, seconds: 0, updated: min(0), preview: null, agents: (old ? old.agents : []).map(function (g) { return A(g.id, g.name, g.kind, g.model, "waiting", 0, 0, ""); }), materials: [] }); return { video: id }; }
+  };
+  var live = function (path, o) { o = o || {}; o.headers = Object.assign({ "X-Phone": link.token || "" }, o.headers || {}); return fetch(link.base + "/phone/" + path, o).then(function (r) { if (r.status === 401) { link.token = ""; save(); } if (!r.ok) return r.text().then(function (t) { throw new Error(t || "The PC did not answer (" + r.status + ")"); }); return r.json(); }, function () { throw new Error("The PC cannot be reached."); }); };
+  var save = function () { try { localStorage.setItem(KEY, JSON.stringify(link)); } catch (e) { } };
+  window.PhoneAPI = {
+    mode: function () { return link.base ? "live" : "demo"; },
+    connect: function (base) { link = base ? { base: String(base).replace(/\/+$/, "") } : {}; save(); },                 // "" goes back to the demo
+    state: function () { return link.base ? live("state") : sleep(60).then(function () { return JSON.parse(JSON.stringify(demo)); }); },
+    do: function (what, body) {
+      if (link.base) return live("do/" + what, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) }).then(function (r) { if (what === "pair" && r.token) { link.token = r.token; save(); } return r; });
+      return sleep(120).then(function () { if (!D[what]) throw new Error("Unknown: " + what); var r = D[what](body || {}) || {}; demo.v++; r.ok = true; return r; });
+    },
+    upload: function (video, file, need, heard) {                             // need: the id of a missing material, or "". heard({have, size, done})
+      var size = file.size, name = file.name, PIECE = 4 * 1024 * 1024;
+      if (!link.base) return (function step(have) { heard && heard({ have: have, size: size, done: have >= size }); if (have >= size) { var v = find(demo.videos, video); v.materials.push({ id: "m" + Date.now(), name: name, kind: /^video/.test(file.type) ? "video" : /^audio/.test(file.type) ? "sound" : /^image/.test(file.type) ? "picture" : "file", size: size, from: "you", v: 1 }); if (need) { v.needs = (v.needs || []).filter(function (n) { return n.id !== need; }); demo.inbox.forEach(function (i) { if (i.needs === need) { i.open = false; i.answer = "Given"; } }); } demo.v++; return Promise.resolve({ ok: true }); } return sleep(250).then(function () { return step(Math.min(size, have + Math.max(PIECE, size / 12))); }); })(0);
+      return live("upload/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ video: video, name: name, size: size, need: need || "" }) }).then(function (u) {
+        return (function step(have) { heard && heard({ have: have, size: size, done: have >= size }); if (have >= size) return { ok: true, id: u.id };
+          return live("upload/" + u.id + "?at=" + have, { method: "PUT", headers: { "Content-Type": "application/octet-stream" }, body: file.slice(have, have + PIECE) }).then(function (r) { return step(r.have); }, function () { return sleep(3000).then(function () { return live("upload/" + u.id); }).then(function (r) { return step(r.have); }); }); })(u.have || 0); });
+    },
+    preview: function (video) { return link.base ? link.base + "/phone/preview?video=" + encodeURIComponent(video) + "&t=" + encodeURIComponent(link.token || "") : ""; },
+    resource: function (video, id) { return link.base ? live("resource?video=" + encodeURIComponent(video) + "&id=" + encodeURIComponent(id)) : sleep(60).then(function () { var i = demo.inbox.filter(function (x) { return x.resource === id; })[0]; return { text: i ? i.body : "(made-up material: nothing to show)" }; }); }
+  };
+})();
+</script>
+<script>
+// Design G: four places (profile, the assistant, notifications, projects), led by the pictures of the videos.
+// Everything is drawn from PhoneAPI.state(); kept here is only what is open and what was just touched.
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, app = $("app"), view = $("view"), Q = new URLSearchParams(location.search);
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+  var svg = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + "</svg>"; };
+  var I = { back: svg('<path d="M15 5l-7 7 7 7"/>'), next: svg('<path d="M9 5l7 7-7 7"/>'), x: svg('<path d="M6 6l12 12M18 6L6 18"/>'), plus: svg('<path d="M12 5v14M5 12h14"/>'), send: svg('<path d="M12 19V5M6 11l6-6 6 6"/>'),
+    play: svg('<path d="M8 5.5v13l11-6.5z"/>'), ok: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), user: svg('<circle cx="12" cy="8.5" r="3.7"/><path d="M4.800 20c.8-3.700 3.600-5.600 7.200-5.600s6.400 1.900 7.200 5.600"/>'),
+    lead: svg('<path d="M5 5.500h14v10.500h-8l-4 3.500v-3.500H5z"/>'), bell: svg('<path d="M6.500 16.500V11a5.500 5.500 0 0 1 11 0v5.500l1.500 1.500H5zM10.300 20.500h3.400"/>'), folder: svg('<path d="M3.500 6h6l2 2.500h9V19h-17z"/>') };
+  var BEAT = '<span class="beat" aria-hidden="true"><i></i><i></i><i></i></span>';
+  // the made-up notifications said shorter; any other one is drawn with its own title and its own first words
+  var SHORT = {
+    "Giant button: small and far, or filling the frame?": ["How big is the button?", "It looks small and far away. In 10 minutes I go with my guess."],
+    "The script v2 waits for your approval": ["Approve the script?", "Two lines changed. Your yes makes the voice, about 900 credits."],
+    "Go on after the PC slept?": ["Go on with the boat?", "The PC slept. 4 of 11 sets are kept. The rest costs about 700 credits."],
+    "Above the expected credits": ["Over the expected credits", "3,286 used on this step, 2,400 expected."],
+    "The conversation is missing": ["Send the conversation", "The video cannot start without its recording."],
+    "Stopped at the daily voice limit": ["The voice goes on at 09:00", "Daily limit reached. 31 of 56 lines are spoken."],
+    "The video is ready": ["The video is ready", "58 seconds."] };
+  var WORD = { waiting: "Waiting", working: "Working", done: "Ready", "new": "New", stopped: "Stopped" };
+  var AWORD = { waiting: "Waiting", working: "Working", asked: "Asks you", done: "Done", stopped: "Stopped", failed: "Failed" };
+  var REACH = [["video", "This video"], ["kind", "This kind"], ["always", "Always"]];
+
+  var S = null, base = "", param = "", over = "", overId = "", told = {}, sending = [], picked = [], fileFor = null, reach = "video", noting = false, sent = null, newName = "";
+  var seenLines = null, seenInbox = null, hold = 0, holdFrom = 0, playT = 0, bannerT = 0, bannerTo = "";
+  var by = function (L, id) { return (L || []).filter(function (x) { return x.id === id; })[0]; };
+  var video = function (id) { return by(S.videos, id); }, item = function (id) { return by(S.inbox, id); };
+  var put = function (el, html) { if (el && el._h !== html) { el._h = html; el.innerHTML = html; return true; } };
+  var newest = function (k) { return function (a, b) { return a[k] < b[k] ? 1 : -1; }; };
+  var ago = function (t) { var m = Math.max(0, Math.round((Date.now() - new Date(t)) / 60000)); return m < 1 ? "now" : m < 60 ? m + "m" : m < 1440 ? Math.round(m / 60) + "h" : Math.round(m / 1440) + "d"; };
+  var clock = function (s) { return s ? Math.floor(s / 60) + ":" + ("0" + Math.round(s % 60)).slice(-2) : ""; };
+  var bar = function (n) { return '<span class="bar"><i style="width:' + Math.round(n * 100) + '%"></i></span>'; };
+  var share = function (v) { return v.agents.length ? v.agents.reduce(function (n, a) { return n + (a.share || 0); }, 0) / v.agents.length : 0; };
+  var agentName = function (i) { var v = video(i.video), a = v && by(v.agents, i.agent); return a ? a.name : S.lead.name; };
+  var words = function (i) { var n = /^(.*?)(?: v\d+)? waits for your approval$/.exec(i.title); return SHORT[i.title] || [n ? "Approve " + n[1].charAt(0).toLowerCase() + n[1].slice(1) + "?" : i.title, i.text || ""]; };
+  var thing = function (i) { var n = /^(.*?)(?: v\d+)? waits for your approval$/.exec(i.title); return n ? n[1].charAt(0).toLowerCase() + n[1].slice(1) : "it"; };
+  var needsYou = function (i) { return i.kind === "approve" || i.kind === "give" || !!i.needs || (i.choices || []).length > 0; };
+  var waits = function (i) { return i.open && !told[i.id] && needsYou(i); };
+  var waiting = function (v) { return S.inbox.filter(function (i) { return waits(i) && (!v || i.video === v); }).sort(newest("at")); };
+
+  // one frame of a video: its picture when there is one; else two flat tints of its project, cut at a height of its own
+  function frame(v, o) {
+    o = o || {}; if (!v) return '<span class="frame ' + (o.cls || "") + ' t4"></span>';
+    var p = v.preview || {}, n = S.projects.map(function (x) { return x.id; }).indexOf(v.project), h = 0, url = o.real && v.preview && (p.url || PhoneAPI.preview(v.id)); String(v.id + v.title).split("").forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) % 997; });
+    return '<span class="frame ' + (o.cls || "") + " t" + (n < 0 ? 4 : n % 5 + 1) + '"><i style="height:' + (24 + h % 40) + '%"></i>' + (p.poster ? '<img alt="" src="' + esc(p.poster) + '">' : "") + (url ? '<video playsinline preload="metadata" src="' + esc(url) + '"></video>' : "") +
+      (v.preview && !o.bare ? '<span class="play">' + I.play + "</span>" : "") + (o.more || "") + "</span>";
+  }
+
+  // ---- moving between places. A sheet always lies on its own place, so closing it (or the phone's back) lands there
+  function under(h) { var p = h.split("/"); return p[0] === "n" || p[0] === "read" ? "notifications" : p[0] === "agent" ? "video/" + p[1] : p[0] === "new" ? "folder/" + p[1] : p[0] === "which" ? "lead" : ""; }
+  function go(h, instead) {
+    var u = under(h), now = location.hash.slice(1); if (now === h) return;
+    if (u && !instead && now !== u) history.pushState({}, "", "#" + u);
+    if (instead) history.replaceState(history.state, "", "#" + h); else history.pushState(u ? { sheet: 1 } : {}, "", "#" + h);
+    draw(true);
+  }
+  function close() { if (!over) return; if (document.activeElement) document.activeElement.blur(); if (history.state && history.state.sheet) history.back(); else go(under(location.hash.slice(1)), true); }
+
+  // ---- notifications
+  function row(i) {
+    var v = video(i.video), w = words(i), a = waits(i), ap = a && i.kind === "approve", ans = told[i.id] || (!i.open && i.answer !== "Seen" && i.answer);
+    return '<div class="n' + (a ? "" : " old") + (ap ? " has" : "") + '" data-key="' + esc(i.id) + (a ? "" : "-") + '"><button class="go" data-go="n/' + esc(i.id) + '" aria-label="' + esc(w[0]) + '"></button>' + frame(v, { cls: "s", bare: i.kind !== "told" }) +
+      '<div class="w"><div class="hd"><b>' + esc(w[0]) + "</b><time>" + ago(i.at) + "</time></div>" + (ans ? '<u class="ok">' + I.ok + '<span class="cut">' + esc(ans) + "</span></u>" : '<u class="cut">' + (a ? esc(agentName(i)) + (v ? ", " : "") : "") + esc(v ? v.title : "") + "</u>") + (ap ? '<button class="ap" data-act="quick" data-id="' + esc(i.id) + '">Approve</button>' : "") + "</div></div>";
+  }
+  function listHtml() {
+    var W = waiting(), O = S.inbox.filter(function (i) { return !waits(i); }).sort(newest("at"));
+    return (W.length ? "<h3>Waiting</h3>" + W.map(row).join("") : "") + (O.length ? "<h3>Earlier</h3>" + O.map(row).join("") : "") || '<p class="none">Nothing here</p>';
+  }
+  function choices(i) {
+    if (i.kind === "approve") return '<div class="pick two"><button class="b" data-act="notyet">Not yet</button><button class="b main" data-act="yes" data-id="' + esc(i.id) + '">Approve</button></div>';
+    if (i.needs) return '<button class="b main mid" data-act="give" data-id="' + esc(i.id) + '">Choose the file</button>';
+    return '<div class="pick">' + (i.choices || []).map(function (c, n) { return '<button class="b' + (c === i.guess || (!i.guess && !n) ? " main" : "") + '" data-act="choose" data-id="' + esc(i.id) + '" data-n="' + n + '"><span>' + esc(c) + "</span>" + (c === i.guess && i.kind === "question" ? "<small>guess</small>" : "") + "</button>"; }).join("") + "</div>";
+  }
+  var GRAB = '<div class="grab" data-act="close"><i></i></div>';
+  var SHEET = {
+    n: function (id) {
+      var i = item(id), v = i && video(i.video), w, u, full = over === "read"; if (!i) return GRAB + '<p class="none">Nothing here</p>'; w = words(i);
+      u = sending.filter(function (x) { return x.need && x.need === i.needs; })[0];
+      var top = '<div class="top">' + frame(v, { bare: true }) + "<div><u>" + esc(agentName(i)) + "</u><h2>" + esc(w[0]) + "</h2><u>" + esc(v ? v.title : "") + "</u></div></div>";
+      if (!waits(i)) return GRAB + top + '<p class="say">' + esc(i.kind === "told" ? i.text : w[1]) + "</p>" + (told[i.id] || i.answer && i.answer !== "Seen" ? '<div class="settled">' + I.ok + "<span>" + esc(told[i.id] || i.answer) + "</span></div>" : "") + (v ? '<button class="b mid" data-go="video/' + esc(v.id) + '">' + (v.state === "done" ? "Watch" : "Open the video") + "</button>" : "");
+      if (noting) return GRAB + '<h2>What should change?</h2><span class="sub" style="margin-bottom:14px">' + esc(agentName(i)) + '</span><textarea class="field" id="why" aria-label="What should change?"></textarea><button class="b main mid" data-act="sendwhy" data-id="' + esc(i.id) + '" disabled>Send</button>';
+      if (u) return GRAB + top + '<p class="say">' + esc(u.name) + "</p>" + bar(u.have) + '<div style="height:20px"></div>';
+      if (full) return GRAB + '<h2 style="margin-bottom:10px">' + (i.kind === "approve" ? esc(thing(i).replace(/^./, function (c) { return c.toUpperCase(); })) : esc(w[0])) + '</h2><div class="read" id="text"></div>' + choices(i);
+      return GRAB + top + '<p class="say">' + esc(w[1]) + "</p>" + (i.kind === "approve" ? '<button class="link" data-act="read" data-id="' + esc(i.id) + '">Read ' + esc(thing(i)) + I.next + "</button>" : "") + choices(i);
+    },
+    "new": function () {
+      return GRAB + '<h2>New video</h2><span class="sub" style="margin-bottom:16px">' + esc((by(S.projects, param) || {}).name) + '</span><input class="field" id="name" placeholder="Name" aria-label="Name" autocomplete="off" value="' + esc(newName) + '"><div class="fs">' + picked.map(function (f, n) { return '<div class="f"><span class="cut">' + esc(f.name) + '</span><button class="ic" data-act="drop" data-n="' + n + '" aria-label="Remove">' + I.x + "</button></div>"; }).join("") + '</div><button class="link" data-act="pickfiles" style="border-bottom:0;margin-bottom:0">' + (picked.length ? "Add more files" : "Add files") + I.plus + '</button><button class="b main mid" data-act="make"' + (newName.trim() ? "" : " disabled") + ">Start</button>";
+    },
+    agent: function (id) {
+      var v = video(param), a = v && by(v.agents, id); if (!a) return GRAB;
+      if (sent) return GRAB + "<h2>" + esc(a.name) + '</h2><div style="display:flex;flex-direction:column;gap:18px;padding:12px 0 18px"><div class="l you">' + esc(sent.text) + '</div><div class="l in">' + esc(sent.reply) + '</div></div><button class="b mid" data-act="close">Done</button>';
+      return GRAB + "<h2>" + esc(a.name) + '</h2><span class="sub" style="margin-bottom:16px">' + esc(a.work || AWORD[a.state] || a.state) + '</span><textarea class="field" id="note" placeholder="Write a note" aria-label="Note"></textarea><div class="seg">' + REACH.map(function (r) { return '<button data-act="reach" data-r="' + r[0] + '"' + (r[0] === reach ? ' class="on"' : "") + ">" + r[1] + "</button>"; }).join("") + '</div><button class="b main mid" data-act="sendnote" data-id="' + esc(id) + '" disabled>Send</button>';
+    },
+    which: function () {
+      var V = S.videos.filter(function (v) { return v.state !== "done"; }).sort(function (a, b) { return (b.needs || []).length - (a.needs || []).length || newest("updated")(a, b); }).slice(0, 9);
+      return GRAB + '<h2>Which video is it for?</h2><div class="fs"><div class="which" style="padding-bottom:4px">' + V.map(function (v) { return '<button data-act="for" data-id="' + esc(v.id) + '">' + frame(v, { bare: true }) + esc(v.title) + "</button>"; }).join("") + "</div></div>";
+    }
+  };
+  SHEET.read = SHEET.n;
+
+  // ---- the places
+  var PLACE = {
+    notifications: function () { return '<h1 class="title">Notifications</h1><div class="scroll" id="list"></div>'; },
+    lead: function () { return '<div class="lead"><h1>' + esc(S.lead.name) + '</h1><p id="now"></p></div><div class="scroll" id="lines" aria-live="polite"></div><form id="form"><button type="button" class="ic" data-act="sendfile" aria-label="Send a file">' + I.plus + '</button><textarea id="say" rows="1" autocomplete="off" enterkeyhint="send" placeholder="Message ' + esc(S.lead.name) + '" aria-label="Message"></textarea><button class="ic send" aria-label="Send">' + I.send + "</button></form>"; },
+    projects: function () { return '<h1 class="title">Projects</h1><div class="scroll"><div class="folders" id="folders"></div></div>'; },
+    folder: function () { return '<div class="head"><button class="ic" data-go="projects" aria-label="Back">' + I.back + "</button><h1>" + esc((by(S.projects, param) || {}).name) + '</h1></div><div class="scroll"><div class="grid" id="grid"></div></div><div class="foot"><button class="b main mid" data-act="new">New video</button></div>'; },
+    video: function () { var v = video(param); return '<div class="head"><button class="ic" data-go="folder/' + esc(v.project) + '" aria-label="Back">' + I.back + '</button></div><div class="scroll"><button class="hold" id="hold" data-act="play" aria-label="Play">' + frame(v, { real: true, more: v.preview ? "<time>" + clock(v.preview.seconds || v.seconds) + '</time><span class="bar" style="opacity:0;bottom:0;left:0;right:0"><i id="played" style="width:0"></i></span>' : "" }) + '</button><div class="vt" id="vt"></div><div class="wait" id="wait"></div><div class="ag" id="ag"></div></div>'; },
+    profile: function () { return '<h1 class="title">Profile</h1><div class="scroll acc" id="acc"></div>'; },
+    signin: function () { return '<form class="plain" id="signin"><h1>Sign in</h1><input class="field" id="email" type="email" required autocomplete="email" inputmode="email" placeholder="Email" aria-label="Email"><button class="b main mid">Continue</button><p class="err" role="alert"></p></form>'; },
+    pair: function () { return '<div class="head"><button class="ic" data-act="signout" aria-label="Back">' + I.back + '</button></div><form class="plain" id="pair"><h1>Type the code your PC shows</h1><div class="code"><span class="here"></span><span></span><span></span><span></span><span></span><span></span><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Code"></div><p class="err" role="alert"></p></form>'; },
+    lock: function () {
+      var d = new Date(), L = waiting().slice(0, 1).concat(S.inbox.filter(function (i) { return i.kind === "told" && (video(i.video) || {}).state === "done"; }).sort(newest("at")).slice(0, 1));
+      return '<div class="lock"><div class="day">' + d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) + '</div><div class="clock">' + d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2) + "</div>" + L.map(function (i, n) { var v = video(i.video); return '<button class="push" style="animation-delay:' + n * .12 + 's" data-go="' + (waits(i) ? "n/" + esc(i.id) : "video/" + esc(i.video)) + '"><div><u><span>' + esc(agentName(i)) + "</span><span>" + ago(i.at) + "</span></u><b>" + esc(words(i)[0]) + '</b><span class="v cut">' + esc(v ? v.title : "") + "</span></div>" + frame(v, { bare: true }) + "</button>"; }).join("") + "</div>";
+    }
+  };
+  var FILL = {                                                              // the parts that change while a place is open
+    notifications: function () { var el = $("list"), old = {}, first = !el._h; [].forEach.call(el.querySelectorAll("[data-key]"), function (r) { old[r.dataset.key] = 1; }); if (el.querySelector(".its")) return; if (put(el, listHtml()) && !first) [].forEach.call(el.querySelectorAll("[data-key]"), function (r) { if (!old[r.dataset.key]) r.classList.add("in"); }); },
+    lead: function () { var now = S.lead.now || "", on = S.lead.state === "working" && now; put($("now"), (on ? BEAT : "") + "<span>" + esc(now) + "</span>"); lines(); },
+    projects: function () { put($("folders"), S.projects.map(function (p) { var V = S.videos.filter(function (v) { return v.project === p.id; }).sort(newest("updated")); return '<button class="folder" data-go="folder/' + esc(p.id) + '"><span class="strip">' + V.slice(0, 3).map(function (v) { var n = waiting(v.id).length; return frame(v, { bare: true, more: n ? "<em>" + n + "</em>" : "" }); }).join("") + '</span><span class="nm">' + esc(p.name) + "<i>" + V.length + '</i></span><span class="kd cut">' + esc(p.kind) + "</span></button>"; }).join("") || '<p class="none">No projects</p>'); },
+    folder: function () { put($("grid"), S.videos.filter(function (v) { return v.project === param; }).sort(newest("updated")).map(function (v) { var n = waiting(v.id).length; return '<button class="tile" data-go="video/' + esc(v.id) + '">' + frame(v, { more: (n ? "<em>" + n + "</em>" : "") + (v.state === "working" ? bar(share(v)) : "") }) + "<b>" + esc(v.title) + '</b><u><i class="dot ' + (v.state === "waiting" ? "asked" : esc(v.state)) + '"></i>' + esc(WORD[v.state] || v.state) + "</u></button>"; }).join("") || '<p class="none" style="padding:14px 0">No videos</p>'); },
+    video: function () {
+      var v = video(param), W = waiting(v.id), u = sending.filter(function (x) { return x.video === v.id; })[0], a = v.agents.filter(function (g) { return g.state === "working"; }).sort(function (x, y) { return (y.work ? 1 : 0) + y.share - (x.work ? 1 : 0) - x.share; })[0];
+      put($("vt"), "<h1>" + esc(v.title) + "</h1>" + (u ? bar(u.have) + '<p class="cut">Sending ' + esc(u.name) + "</p>" : v.state === "working" ? bar(share(v)) + "<p>" + esc(a && a.work || "Working") + "</p>" : "<p>" + esc(WORD[v.state] || v.state) + "</p>" + (!W.length && /^(new|stopped)$/.test(v.state) ? '<button class="b main mid" data-act="run">' + (v.state === "new" ? "Start" : "Go on") + "</button>" : "")));
+      put($("wait"), W.map(function (i) { return '<button class="n" data-go="n/' + esc(i.id) + '" style="padding-top:4px;padding-bottom:4px"><i class="dot asked"></i><span class="w"><b style="font-size:17px">' + esc(words(i)[0]) + "</b></span>" + I.next + "</button>"; }).join(""));
+      put($("ag"), v.agents.map(function (g) { var s = W.some(function (i) { return i.agent === g.id; }) ? "asked" : g.state; return '<button data-go="agent/' + esc(v.id) + "/" + esc(g.id) + '"><span>' + esc(g.name) + "</span><em>" + esc(AWORD[s] || s) + '</em><i class="dot ' + esc(s) + '"></i></button>'; }).join(""));
+    },
+    profile: function () { var A = S.account, t = document.documentElement.dataset.theme; put($("acc"), '<div class="big">' + (A.credits === "" || A.credits == null ? "–" : Number(A.credits).toLocaleString("en-US")) + '</div><p>credits left</p><div class="set"><span>' + esc(A.name || A.email) + "</span><em>" + esc(A.plan) + '</em></div><div class="set"><span>' + esc(S.pc.name) + "</span><em>" + esc(S.pc.state) + '</em><i class="dot ' + esc(S.pc.state) + '"></i></div><div class="set" style="border-bottom:1px solid var(--line);margin-bottom:24px"><span>Theme</span><div class="seg">' + ["light", "dark"].map(function (x) { return '<button data-act="theme" data-t="' + x + '"' + (x === t ? ' class="on"' : "") + ">" + (x === "light" ? "Light" : "Dark") + "</button>"; }).join("") + '</div></div><button class="b mid" data-act="signout">Sign out</button>'); }
+  };
+
+  // ---- the talk
+  function line(l) {
+    var i = l.card && item(l.card), v = l.video && video(l.video), h; if (l.who === "you") return esc(l.text || l.file);
+    h = "<div>" + esc(l.text) + "</div>";
+    if (i) return h + '<button class="to' + (waits(i) ? "" : " old") + '" data-go="n/' + esc(i.id) + '">' + frame(video(i.video), { bare: true }) + '<span class="cut">' + esc(waits(i) ? words(i)[0] : told[i.id] || i.answer || "Seen") + "</span>" + (waits(i) ? I.next : '<span class="ok">' + I.ok + "</span>") + "</button>";
+    if (v) return h + '<button class="to" data-go="video/' + esc(v.id) + '">' + frame(v) + "<span>" + (v.state === "done" ? "Watch" : esc(WORD[v.state] || v.state)) + "</span>" + I.next + "</button>";
+    return h;
+  }
+  function lines() {
+    var box = $("lines"), L = S.lead.lines, first = !box._rows, end = box.scrollHeight - box.scrollTop - box.clientHeight < 90, wait = Date.now() < hold, grew = first, R;
+    R = L.map(function (l, n) { return ["k" + n, l.who === "you" ? "l you" : "l", wait && n >= holdFrom && l.who !== "you" ? null : line(l)]; }).filter(function (r) { return r[2] !== null; });
+    sending.filter(function (u) { return u.talk; }).forEach(function (u) { R.push(["u" + u.id, "l you", esc(u.name) + bar(u.have)]); });
+    if (wait) { R.push(["beat", "l", BEAT]); setTimeout(draw, hold - Date.now() + 20); }
+    var old = box._rows || {}, now = {};
+    R.forEach(function (r, n) {
+      var c = old[r[0]]; delete old[r[0]]; if (!c) { c = document.createElement("div"); c.className = r[1] + (first ? "" : " in"); grew = true; } now[r[0]] = c;
+      if (c._h !== r[2]) { var w = c._h && c.querySelector(".bar i"), m = w && /width:(\d+)%/.exec(r[2]); if (m) w.style.width = m[1] + "%"; else c.innerHTML = r[2]; c._h = r[2]; }
+      if (box.children[n] !== c) box.insertBefore(c, box.children[n] || null);
+    });
+    Object.keys(old).forEach(function (k) { old[k].remove(); }); box._rows = now;
+    if (first || (grew && end)) box.scrollTop = box.scrollHeight;
+  }
+
+  // ---- drawing it all
+  function draw(turn) {
+    if (!S) return; turn = turn === true;
+    var h = location.hash.slice(1), u = under(h), hp = h.split("/").map(decodeURIComponent), bp = (u || h).split("/").map(decodeURIComponent), was = base + "/" + param, b = bp[0], p = bp[1] || "", o = u ? hp[0] : "", oid = u ? (hp[0] === "agent" ? hp[2] : hp[1]) || "" : "";
+    if (!PLACE[b]) b = "";
+    if (b !== "lock") { if (!S.signed) b = "signin"; else if (!S.paired) b = "pair"; else if (!b || b === "signin" || b === "pair") b = waiting().length ? "notifications" : "lead"; }
+    if ((b === "video" && !video(p)) || (b === "folder" && !by(S.projects, p))) { b = "projects"; o = ""; }
+    if (!FILL[b] || (o === "which" && !picked.length)) o = "";
+    var turned = was !== b + "/" + p, deep = { projects: 1, folder: 2, video: 3 }, from = base; base = b; param = p;
+    if (turned) {
+      clearInterval(playT); view._h = null; view.innerHTML = PLACE[b](); $("banner").classList.remove("up");
+      view.className = ""; if (turn && from) { void view.offsetWidth; view.className = deep[from] && deep[b] ? (deep[b] > deep[from] ? "right" : "left") : "fade"; }
+    }
+    if (o !== over || oid !== overId) { if (!(/^(n|read)$/.test(o) && /^(n|read)$/.test(over) && oid === overId)) { noting = false; sent = null; reach = "video"; } if (o) $("over")._h = null; over = o; overId = oid; }
+    app.className = (FILL[b] ? "in " : "") + (o ? "over " : "") + (app.classList.contains("typing") ? "typing" : "");
+    if (FILL[b]) FILL[b]();
+    if (o && !$("over").querySelector(".chosen")) sheet();
+    if (seenLines === null || b === "lead") seenLines = S.lead.lines.length;
+    if (FILL[b]) { var n = waiting().length, on = { profile: "profile", lead: "lead", notifications: "notifications", projects: "projects", folder: "projects", video: "projects" }[b];
+      put($("tabs"), [["profile", "Profile", I.user], ["lead", S.lead.name, I.lead], ["notifications", "Notifications", I.bell], ["projects", "Projects", I.folder]].map(function (t) { return '<button data-go="' + t[0] + '"' + (t[0] === on ? ' class="on" aria-current="page"' : "") + "><span>" + t[2] + (t[0] === "notifications" && n ? "<em>" + n + "</em>" : t[0] === "lead" && S.lead.lines.length > seenLines ? '<em class="new"></em>' : "") + '</span><span class="cut" style="max-width:100%">' + esc(t[1]) + "</span></button>"; }).join("")); }
+  }
+  function sheet() {
+    var el = $("over"), f = el.querySelector("input,textarea"), typed = f && f.value, had = f && f.id; if (!put(el, SHEET[over](overId))) return;
+    f = el.querySelector("input,textarea"); if (f && f.id === had && f.id !== "name") { f.value = typed; ready(f); }
+    if ($("text")) { var i = item(overId), t = $("text"), say = function (x) { t.innerHTML = String(x).split("\n").map(function (p) { return "<p>" + esc(p) + "</p>"; }).join(""); }; PhoneAPI.resource(i.video, i.resource).then(function (r) { say(r.text); }, function (e) { say(e.message); }); }
+  }
+  function ready(f) { var b = $("over").querySelector(".b.main"); if (b) b.disabled = !f.value.trim(); }
+  function banner(title, sub, v, to) { bannerTo = to || ""; $("banner").innerHTML = (v ? frame(v, { bare: true }) : "") + "<span><b>" + esc(title) + "</b>" + (sub ? "<u>" + esc(sub) + "</u>" : "") + "</span>"; $("banner").classList.add("up"); clearTimeout(bannerT); bannerT = setTimeout(function () { $("banner").classList.remove("up"); }, 5000); }
+  var tell = function (i) { banner(words(i)[0], (video(i.video) || {}).title, video(i.video), "n/" + i.id); };
+  var load = function (turn) {
+    return PhoneAPI.state().then(function (s) {
+      S = s; var N = seenInbox ? s.inbox.filter(function (i) { return !seenInbox[i.id]; }) : []; seenInbox = {}; s.inbox.forEach(function (i) { seenInbox[i.id] = 1; });
+      draw(turn === true); if (N.length && base !== "notifications" && FILL[base]) tell(N[N.length - 1]);
+    }, function () { if (S && S.pc.state === "on") { S.pc.state = "off"; draw(); } });
+  };
+  var act = function (what, body, mine) { return PhoneAPI.do(what, body).then(function (r) { return PhoneAPI.state().then(function (s) { if (mine && base !== "lead") seenLines = s.lead.lines.length; return load(); }).then(function () { return r; }); }, function (e) { banner(e.message); throw e; }); };
+
+  // the chosen button stays, the others fade, the sheet goes down, the row settles under Earlier
+  function answered(btn, what, body) {
+    var box = btn.parentNode; if (box.classList.contains("chosen")) return; box.classList.add("chosen"); btn.classList.add("its"); btn.innerHTML = "<span>" + esc(btn.firstChild.textContent) + "</span>" + I.ok;
+    setTimeout(function () { var fail = function () { box.classList.remove("chosen"); $("over")._h = null; draw(); }; act(what, body, true).then(function () { box.classList.remove("chosen"); btn.classList.remove("its"); if (over) close(); else draw(); }, fail); }, 300);
+  }
+  function upload(id, files, o) {
+    return files.reduce(function (before, f) { return before.then(function () {
+      var v = video(id), n = o.need ? { id: o.need } : ((v && v.needs) || []).filter(function (x) { return !x.kind || (f.type || "").indexOf(x.kind === "sound" ? "audio" : x.kind) === 0; })[0], u = { id: Date.now() + f.name, name: f.name, have: 0, video: id, need: n && n.id, talk: o.talk }; sending.push(u); draw();
+      var off = function () { sending.splice(sending.indexOf(u), 1); };
+      return PhoneAPI.upload(id, f, n ? n.id : "", function (x) { u.have = x.size ? x.have / x.size : 1; draw(); }).then(function () { off(); if (!o.talk) return load(); return say(f.name + " for \"" + v.title + "\"", id); }, function (e) { off(); banner(e.message); draw(); throw e; });
+    }); }, Promise.resolve());
+  }
+  function say(text, v) { hold = Date.now() + 1100; holdFrom = S.lead.lines.length; return act("say", { text: text, video: v || "" }); }
+  function play() {
+    var h = $("hold"), f = h.querySelector("video"), v = video(param), i = $("played"); if (!v.preview) return;
+    var on = !h.classList.contains("playing"), len = (v.preview.seconds || 1) * 1000, t0 = Date.now() - (parseFloat(i.style.width) || 0) / 100 * len; h.classList.toggle("playing", on); i.parentNode.style.opacity = 1; clearInterval(playT);
+    if (f) { if (on) f.play(); else f.pause(); } if (!on) return;
+    playT = setInterval(function () { var p = f ? f.currentTime / (f.duration || 1) : Math.min(1, (Date.now() - t0) / len); i.style.width = p * 100 + "%"; if (p >= 1 || (f && f.ended)) { clearInterval(playT); h.classList.remove("playing"); i.style.width = 0; } }, 200);
+  }
+  function size() { var s = $("say"); s.style.height = "48px"; s.style.height = Math.min(123, Math.max(48, s.scrollHeight)) + "px"; $("form").classList.toggle("full", !!s.value.trim()); }
+  function speak() { var t = $("say").value.trim(); if (!t) return; $("say").value = ""; size(); say(t).catch(function () { hold = 0; if ($("say")) { $("say").value = t; size(); } }); setTimeout(function () { var b = $("lines"); if (b) b.scrollTop = b.scrollHeight; }, 260); }
+  function choose(why) { fileFor = why; $("file").click(); }
+
+  // ---- touches
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-go],[data-act]"), a, i; if (!b) return; if (b.dataset.go) { if (base === "lock") history.replaceState({}, "", "#notifications"); return go(b.dataset.go); } a = b.dataset.act; i = b.dataset.id;
+    if (a === "close") close();
+    else if (a === "quick" || a === "yes") answered(b, "approve", { id: i });
+    else if (a === "choose") answered(b, "answer", { id: i, choice: item(i).choices[+b.dataset.n] });
+    else if (a === "read") go("read/" + i, true);
+    else if (a === "notyet") { noting = true; sheet(); $("why").focus({ preventScroll: true }); }
+    else if (a === "sendwhy") { var x = item(i); b.disabled = true; act("note", { video: x.video, agent: x.agent, text: $("why").value.trim(), reach: "video", reason: "" }).then(function () { told[i] = "Not yet, note sent"; close(); draw(); }, function () { b.disabled = false; }); }
+    else if (a === "give") choose({ give: i });
+    else if (a === "sendfile") choose({ talk: 1 });
+    else if (a === "for") { var F = picked; picked = []; close(); upload(i, F, { talk: 1 }).catch(function () { }); }
+    else if (a === "new") { picked = []; newName = ""; go("new/" + param); }
+    else if (a === "pickfiles") choose({ make: 1 });
+    else if (a === "drop") { picked.splice(+b.dataset.n, 1); sheet(); }
+    else if (a === "make") { b.disabled = true; var G = picked; PhoneAPI.do("new_video", { project: param, title: newName.trim() }).then(function (r) { picked = []; return load().then(function () { go("video/" + r.video, true); return upload(r.video, G, {}); }).then(function () { return act("run", { video: r.video }, true); }); }).catch(function (x) { b.disabled = false; banner(x.message); }); }
+    else if (a === "run") act("run", { video: param }, true).catch(function () { });
+    else if (a === "reach") { reach = b.dataset.r; [].forEach.call(b.parentNode.children, function (c) { c.className = c === b ? "on" : ""; }); }
+    else if (a === "sendnote") { var t = $("note").value.trim(), k = param + "/" + i; b.disabled = true; act("note", { video: param, agent: i, text: t, reach: reach, reason: "" }).then(function () { var c = (S.chats[k] || []).slice(-1)[0]; sent = { text: t, reply: c && c.who !== "you" ? c.text : "Sent" }; sheet(); }, function () { b.disabled = false; }); }
+    else if (a === "play") play();
+    else if (a === "banner") { $("banner").classList.remove("up"); if (bannerTo) go(bannerTo); }
+    else if (a === "signout") act("signout").then(function () { history.replaceState({}, "", "#signin"); draw(true); }).catch(function () { });
+    else if (a === "theme") { theme(b.dataset.t, true); draw(); }
+  });
+  document.addEventListener("submit", function (e) {
+    e.preventDefault(); var f = e.target; if (f.id === "form") speak();
+    if (f.id === "signin") PhoneAPI.do("signin", { email: $("email").value }).then(function () { return load(true); }).catch(function (x) { f.querySelector(".err").textContent = x.message; });
+  });
+  document.addEventListener("input", function (e) {
+    var t = e.target; if (t.id === "say") size(); if (t.id === "name") newName = t.value; if (/^(name|why|note)$/.test(t.id)) ready(t);
+    if (t.id === "code") { var n = t.value = t.value.replace(/\D/g, "").slice(0, 6), show = function (n) { [].forEach.call(t.parentNode.querySelectorAll("span"), function (s, i) { s.textContent = n[i] || ""; s.className = i === n.length ? "here" : ""; }); }; show(n);
+      if (n.length === 6) PhoneAPI.do("pair", { code: n }).then(function () { return load(true); }).catch(function (x) { view.querySelector(".err").textContent = x.message; t.value = ""; show(""); }); }
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); if (e.target.id === "say" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); speak(); } });
+  $("file").addEventListener("change", function () {
+    var F = [].slice.call(this.files), w = fileFor || { talk: 1 }; this.value = ""; if (!F.length) return;
+    if (w.give) { var i = item(w.give); upload(i.video, F.slice(0, 1), { need: i.needs }).then(function () { if (over === "n" && overId === i.id) close(); }, function () { }); }
+    else if (w.make) { picked = picked.concat(F); sheet(); }
+    else { picked = F; go("which"); }
+  });
+  var y0, drag;                                                             // a sheet follows the finger down
+  document.addEventListener("touchstart", function (e) { y0 = e.touches[0].clientY; drag = e.target.closest(".grab") && $("over"); }, { passive: true });
+  document.addEventListener("touchmove", function (e) { if (!drag) return; drag.classList.add("drag"); drag.style.transform = "translateY(" + Math.max(0, e.touches[0].clientY - y0) + "px)"; }, { passive: true });
+  document.addEventListener("touchend", function (e) { if (!drag) return; drag.classList.remove("drag"); drag.style.transform = ""; if (e.changedTouches[0].clientY - y0 > 80) close(); drag = null; });
+  window.addEventListener("popstate", function () { draw(true); });
+  var vv = window.visualViewport, fit = function () { app.style.setProperty("--h", (vv ? vv.height : innerHeight) + "px"); app.classList.toggle("typing", !!vv && vv.height < innerHeight * .8); window.scrollTo(0, 0); }; if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); } fit();
+  function theme(t, keep) { document.documentElement.dataset.theme = t; document.querySelector("meta[name=theme-color]").content = t === "light" ? "#f6f5f2" : "#0e0f11"; if (keep) try { localStorage.setItem("phone.g.theme", t); } catch (e) { } }
+  var kept = ""; try { kept = localStorage.getItem("phone.g.theme"); } catch (e) { } theme(Q.get("theme") || kept || "light");
+
+  // ?demo=signed starts signed in and paired; &news=1 brings the banner for a picture
+  var start = Promise.resolve();
+  if (Q.get("demo") === "signed" && PhoneAPI.mode() === "demo") start = PhoneAPI.do("signin", { email: "mika@example.com" }).then(function () { return PhoneAPI.do("pair", { code: "123456" }); });
+  start.then(function () { return load(); }).then(function () { if (Q.get("news")) setTimeout(function () { tell(S.inbox[0]); }, 400); setInterval(load, 2000); });
+})();
+</script>
+</body>
+</html>

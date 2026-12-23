@@ -255,3 +255,11 @@ such an agent is a hole in the design.
   Claude Code), which brings him decisions with a few choices and approvals, plus notifications. A word of his about
   one surface (the desktop) is not a rule for another; and he judges a design only when he sees it, so show pictures
   early and cheap before building wide.
+- **2026-12-23. Two more phone designs refused; he had the layout in his head.** I had drawn the phone as one agent
+  talking. "I think we should go with none ... I don't want the app to be like one simple agent talking to you. Like,
+  there will be no point of that, right?" His layout: four buttons at the bottom: profile; the assistant agent under
+  its own name (it manages all the workflows and also lives in the desktop app); notifications (agents send them;
+  decisions are answered there: approve or not, or other choices); projects (folders that are skills, with their
+  videos inside). When he says "I haven't thought of how" and then reacts to drawings, the drawings pull his own
+  picture out: two rounds of cheap pictures did that. Take his "maybe one agent that works with me" as a part, not
+  the whole.
