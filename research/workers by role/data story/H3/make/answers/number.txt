@@ -1,0 +1,1 @@
+{"lines":[1],"picture":{"kind":"number","value":"nor.2025","unit":"%","note":"Norway 2025, share of new cars electric"}}

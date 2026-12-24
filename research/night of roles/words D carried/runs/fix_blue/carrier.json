@@ -1,0 +1,298 @@
+{
+ "1": {
+  "label": "",
+  "steps": [
+   {
+    "on": "paper",
+    "knobs": {}
+   }
+  ]
+ },
+ "2": {
+  "label": "",
+  "steps": [
+   {
+    "on": "nothing",
+    "knobs": {
+     "face": 0
+    }
+   }
+  ]
+ },
+ "3": {
+  "label": "0.1 mm",
+  "steps": [
+   {
+    "on": "millimetre",
+    "knobs": {}
+   }
+  ]
+ },
+ "4": {
+  "label": "",
+  "steps": [
+   {
+    "on": "Now",
+    "knobs": {
+     "face": 0.5
+    }
+   },
+   {
+    "on": "fold",
+    "knobs": {
+     "folds": 1
+    }
+   }
+  ]
+ },
+ "5": {
+  "label": "2",
+  "steps": [
+   {
+    "on": "Two",
+    "knobs": {
+     "face": 0
+    }
+   }
+  ]
+ },
+ "6": {
+  "label": "",
+  "steps": [
+   {
+    "on": "again",
+    "knobs": {
+     "folds": 1.5
+    }
+   }
+  ]
+ },
+ "7": {
+  "label": "4",
+  "steps": [
+   {
+    "on": "Four",
+    "knobs": {
+     "folds": 2
+    }
+   },
+   {
+    "on": "Again",
+    "knobs": {
+     "folds": 2.2
+    }
+   }
+  ]
+ },
+ "8": {
+  "label": "8",
+  "steps": [
+   {
+    "on": "Eight",
+    "knobs": {
+     "folds": 3
+    }
+   },
+   {
+    "on": "doubles",
+    "knobs": {
+     "folds": 4
+    }
+   }
+  ]
+ },
+ "9": {
+  "label": "7",
+  "steps": [
+   {
+    "on": "Seven",
+    "knobs": {
+     "folds": 7
+    }
+   }
+  ]
+ },
+ "10": {
+  "label": "7",
+  "steps": [
+   {
+    "on": "here",
+    "knobs": {
+     "bend": 1
+    }
+   }
+  ]
+ },
+ "11": {
+  "label": "7",
+  "steps": [
+   {
+    "on": "fights",
+    "knobs": {
+     "bend": 0
+    },
+    "speed": "snap"
+   }
+  ]
+ },
+ "12": {
+  "label": "7",
+  "steps": [
+   {
+    "on": "numbers",
+    "knobs": {
+     "light": 1
+    }
+   }
+  ]
+ },
+ "13": {
+  "label": "7",
+  "steps": [
+   {
+    "on": "folding",
+    "knobs": {
+     "folds": 8
+    }
+   },
+   {
+    "on": "head",
+    "knobs": {
+     "bend": -1,
+     "light": 1
+    }
+   }
+  ]
+ },
+ "14": {
+  "label": "10",
+  "steps": [
+   {
+    "on": "Ten",
+    "knobs": {
+     "folds": 10,
+     "bend": 0,
+     "light": 0
+    }
+   }
+  ]
+ },
+ "15": {
+  "label": "23",
+  "steps": [
+   {
+    "on": "Twenty-three",
+    "knobs": {
+     "folds": 23
+    }
+   }
+  ]
+ },
+ "16": {
+  "label": "30",
+  "steps": [
+   {
+    "on": "Thirty",
+    "knobs": {
+     "folds": 30
+    }
+   }
+  ]
+ },
+ "17": {
+  "label": "42",
+  "steps": [
+   {
+    "on": "Forty-two",
+    "knobs": {
+     "folds": 42
+    },
+    "speed": "slow"
+   }
+  ]
+ },
+ "18": {
+  "label": "42",
+  "steps": []
+ },
+ "19": {
+  "label": "42",
+  "steps": []
+ },
+ "20": {
+  "label": "42",
+  "steps": [
+   {
+    "on": "doubling",
+    "knobs": {
+     "light": 0.5
+    }
+   },
+   {
+    "on": "does",
+    "knobs": {
+     "light": 1
+    }
+   }
+  ]
+ },
+ "21": {
+  "label": "",
+  "steps": [
+   {
+    "on": "looks",
+    "knobs": {
+     "folds": 0,
+     "face": 0,
+     "light": 0
+    },
+    "speed": "slow"
+   }
+  ]
+ },
+ "22": {
+  "label": "",
+  "steps": [
+   {
+    "on": "everything",
+    "knobs": {
+     "folds": 42,
+     "wide": 1
+    },
+    "speed": "snap"
+   }
+  ]
+ },
+ "23": {
+  "label": "",
+  "steps": [
+   {
+    "on": "small",
+    "knobs": {
+     "folds": 7,
+     "wide": 0
+    }
+   }
+  ]
+ },
+ "24": {
+  "label": "",
+  "steps": []
+ },
+ "25": {
+  "label": "7",
+  "steps": []
+ },
+ "26": {
+  "label": "7",
+  "steps": [
+   {
+    "on": "folding",
+    "knobs": {
+     "folds": 8,
+     "bend": 0
+    }
+   }
+  ]
+ }
+}

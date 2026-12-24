@@ -1,0 +1,38 @@
+{
+ "pace": "breaths",
+ "frame": "follow",
+ "keep": [
+  {
+   "at": [
+    163.6,
+    178.21
+   ],
+   "why": "the fault, whole",
+   "middle": 0.52
+  },
+  {
+   "at": [
+    603.7,
+    616.6
+   ],
+   "why": "it is found, whole",
+   "middle": 0.69
+  },
+  {
+   "at": [
+    725.5,
+    729.0
+   ],
+   "why": "why",
+   "middle": 0.56
+  },
+  {
+   "at": [
+    1106.15,
+    1127.8
+   ],
+   "why": "from the cover to the verdict, one take",
+   "middle": 0.725
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "undo", "target": "thing", "name": "office-tower", "moments": [17], "how": "back to where it was before the earlier move", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": ""}

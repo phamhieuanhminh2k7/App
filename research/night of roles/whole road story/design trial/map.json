@@ -1,0 +1,13 @@
+{"rooms": [
+ {"id": "r1", "name": "CAFE", "col": 0, "row": 0, "objects": ["breakfast table", "plant"]},
+ {"id": "r2", "name": "NAV", "col": 1, "row": 0, "objects": ["chart screen", "console"]},
+ {"id": "r3", "name": "DOCK", "col": 2, "row": 0, "objects": ["crates"]},
+ {"id": "r4", "name": "MEDBAY", "col": 0, "row": 1, "objects": ["bed with monitor", "console"]},
+ {"id": "r5", "name": "HALL", "col": 1, "row": 1, "objects": ["breakfast table", "round table with button", "chart screen"]},
+ {"id": "r6", "name": "STORE", "col": 2, "row": 1, "objects": ["crates", "plant"]},
+ {"id": "r7", "name": "REACTOR", "col": 0, "row": 2, "objects": ["glowing core", "wire panel"]},
+ {"id": "r8", "name": "LAB", "col": 1, "row": 2, "objects": ["console", "breakfast table", "chart screen"]},
+ {"id": "r9", "name": "ENGINE", "col": 2, "row": 2, "objects": ["engine with fan", "wire panel"]},
+ {"id": "r10", "name": "TANKS", "col": 1, "row": 3, "objects": ["water tank", "crates"]}],
+ "doors": [["r1","r2"],["r2","r3"],["r1","r4"],["r2","r5"],["r3","r6"],["r4","r5"],["r5","r6"],["r4","r7"],["r5","r8"],["r6","r9"],["r7","r8"],["r8","r9"],["r8","r10"]],
+ "meeting": "r5"}

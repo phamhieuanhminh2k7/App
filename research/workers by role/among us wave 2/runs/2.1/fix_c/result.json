@@ -1,0 +1,35 @@
+{
+ "run": "2.1",
+ "fix": "c",
+ "wish_met": false,
+ "faults_left": [
+  [
+   "moves",
+   "ELLA must be in LOWERENG at 43.4 s (kill2); by the moves he is in CAFETERIA"
+  ]
+ ],
+ "forced": [
+  "ELLA -> LOWERENG for kill2 at 43.4",
+  "ALEX -> LOWERENG for kill2 at 43.7"
+ ],
+ "routed": "story",
+ "looked": [
+  "story",
+  "moves",
+  "camera",
+  "words",
+  "moves",
+  "moves"
+ ],
+ "changed": [
+  "story",
+  "moves",
+  "camera",
+  "words"
+ ],
+ "silent": {},
+ "clock": 113.5,
+ "kill2_moved": 0,
+ "dollars": 0.0142897,
+ "calls": 7
+}

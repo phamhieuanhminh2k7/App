@@ -1,0 +1,32 @@
+- second 0 [show] file: does not parse: Extra data: line 2 column 1 (char 1397)
+- second 24.5 [heist] thief: cannot walk g_side->painting by second 24.5: earliest possible arrival is 24.8
+- second 42.5 [heist] thief: cannot walk g_side->h_west by second 42.5: earliest possible arrival is 42.9
+- second 0.5 [guards] guard1: line 1 (0.5-4.5): guard1 must be walking at least 1.5 s
+- second 0.5 [guards] guard2: line 1 (0.5-4.5): guard2 must be walking at least 1.5 s
+- second 0 [show] view: first view row must be at 0
+- second 6.0 [show] view: line 2: zoom must be 1.8 or 2.5 from second 6.0 to 9.0
+- second 10.5 [show] view: line 3: zoom must be 1.8 or 2.5 from second 10.5 to 14.0
+- second 15.5 [show] view: line 4: zoom must be 1.8 or 2.5 from second 15.5 to 19.0
+- second 20.5 [show] view: line 5: zoom must be 1.8 or 2.5 from second 20.5 to 23.5
+- second 25.0 [show] view: line 6: zoom must be 1.8 or 2.5 from second 25.0 to 28.0
+- second 29.5 [show] view: line 7: zoom must be 1.8 or 2.5 from second 29.5 to 32.5
+- second 34.0 [show] view: line 8: zoom must be 1.8 or 2.5 from second 34.0 to 37.0
+- second 38.5 [show] view: line 9: zoom must be 1.8 or 2.5 from second 38.5 to 42.0
+- second 43.5 [show] view: line 10: zoom must be 1.8 or 2.5 from second 43.5 to 46.5
+- second 48.0 [show] view: line 11: zoom must be 1.8 or 2.5 from second 48.0 to 51.0
+- second 52.5 [show] view: line 12: zoom must be 1.8 or 2.5 from second 52.5 to 55.5
+- second 57.0 [show] view: line 13: zoom must be 1.8 or 2.5 from second 57.0 to 59.5
+- second 0.5 [show] words: line 1 has no tag
+- second 5 [show] words: line 2 has no tag
+- second 9.5 [show] words: line 3 has no tag
+- second 14.5 [show] words: line 4 has no tag
+- second 19.5 [show] words: line 5 has no tag
+- second 24 [show] words: line 6 has no tag
+- second 28.5 [show] words: line 7 has no tag
+- second 33 [show] words: line 8 has no tag
+- second 37.5 [show] words: line 9 has no tag
+- second 42.5 [show] words: line 10 has no tag
+- second 47 [show] words: line 11 has no tag
+- second 51.5 [show] words: line 12 has no tag
+- second 56 [show] words: line 13 has no tag
+- second 30.0 [heist] dead time: nothing walks and the view does not change for more than 4 s from second 30.0

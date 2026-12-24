@@ -1,0 +1,1 @@
+{"6":{"a":"punch_in","slant":36,"in":"cut"},"8":{"a":"punch_in","obj":null,"big":null,"slant":44,"in":"cut"},"9":{"a":"counting_card","obj":null,"big":51,"slant":null,"in":"cut"},"15":{"a":"talk","slant":null,"in":"cut"},"16":{"a":"punch_in","slant":90,"in":"cut"}}

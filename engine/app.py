@@ -5,7 +5,8 @@
 import os, re, sys, io, json, time, glob, uuid, base64, queue, shutil, socket, secrets, argparse, ctypes, threading, subprocess, urllib.request, urllib.error
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs, unquote
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); APP = os.path.dirname(HERE); PAGE = os.path.join(APP, "preview"); NOTE = os.environ.get("APP_NOTE") or os.path.join(APP, "cache", "app.json")      # APP_NOTE: a test copy of the app has its own state
+BODY = 128 << 20                                                              # the largest message of a page: drawn marks go along as pictures
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import places; APP = os.path.dirname(HERE); PAGE = os.path.join(APP, "preview"); NOTE = places.NOTE      # APP_NOTE: a test copy of the app has its own state
 from PIL import Image, ImageDraw, ImageOps
 from preview import Show, script
 from edit import Edit, check
@@ -13,7 +14,7 @@ from changes import History
 from chat import Chat, FIRST, same, program, size, in_words
 from claude_info import Info
 from library import Settings
-import render, library, diary, crew, credits, skills, workflow, skills_ui as SU, flow_app
+import safe, render, library, diary, crew, credits, skills, workflow, skills_ui as SU, flow_app, phone_app, lead, desk
 from skill_chat import SkillChat
 CHAT_EVENTS = ("chat", "chat_all", "busy", "live", "behind", "resume", "choice")
 from media import font
@@ -25,6 +26,7 @@ SHAPES = {"upright": {"width": 1080, "height": 1920, **PLAIN}, "wide": {"width":
 SHORT = {"width": 1080, "height": 1920, "fps": 30, "zones": {"band": [0, 388, 1080, 1137]}, "picture_zone": "band", "outside": {"fill": "blurred_copy", "of": "band", "brightness": 0.8}}
 KIND = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8"}
 
+NO_FOLDER = "Choose the folder Claude works in: Settings, General."
 KINDS = {"picture": ("jpg", "jpeg", "png", "webp", "gif", "bmp"), "video": ("mp4", "mov", "mkv", "webm", "avi", "m4v"), "sound": ("mp3", "wav", "m4a", "ogg", "flac", "aac"), "PDF": ("pdf",)}
 def version():
     """of the program itself: an app that was left open from before a change is not the same one"""
@@ -37,17 +39,19 @@ subprocess.Popen = Quiet
 
 class App:
     def __init__(self, port):
+        if bool(os.environ.get("APP_NOTE")) != places.COPY: raise RuntimeError("APP_NOTE has to be set before anything of the engine is imported: this copy would work in the real folders")
         self.port, self.key = port, secrets.token_urlsafe(24); self.address = f"http://127.0.0.1:{port}"; self.ears, self.guard, self.change = [], threading.Lock(), threading.RLock()
-        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.crew = None; self.news = []; self.mine = []; self.awake = False; self.picked = set(); self.skill_chats = {}; self.panel_key = None; self.flows = flow_app.Flows(self)
+        self.show = self.chat = self.making = None; self.seen = time.time(); self.stays = False; self.picking = threading.Lock(); self.version = version(); self.files = {}; self.settings = Settings(os.path.join(os.path.dirname(NOTE), "settings.json")); self.covered = (None, 0); self.crew = None; self.news = []; self.mine = []; self.awake = False; self.picked = set(); self.folders_picked = set(); self.skill_chats = {}; self.panel_key = None; self.flows = flow_app.Flows(self); self.phone = phone_app.Phone(self, os.path.dirname(NOTE)); self.lead = lead.Lead(self, os.path.dirname(NOTE)); self.desk = desk.Desk(self, os.path.dirname(NOTE))
         try: d = json.load(open(NOTE, encoding="utf-8"))
         except (OSError, ValueError): d = {}
         self.work = d.get("work") or ""; self.recent = d.get("recent") or ([self.work] if self.work else [])      # the folder Claude works in, and the ones before it
         self.info = Info(os.path.join(os.path.dirname(NOTE), "claude.json"), program, lambda: self.work if self.work and os.path.isdir(self.work) else APP, self.tell); self.info.ask()
     # ---------- telling the window ----------
     def tell(self, o):
-        s = json.dumps(SU.nomoney_deep(o), ensure_ascii=False)             # nothing the owner reads says dollars, whoever wrote the text
+        s = json.dumps(o, ensure_ascii=False)             # as it was written: "$5" in a script or an agent's words is content (the app says its own costs in credits where it makes them)
         with self.guard: ears = list(self.ears)
         for q in ears: q.put(s)
+        self.lead.heard(o)
     def state(self): s = self.show; return {"type": "state", "version": s.version, "problem": s.problem, "sound": s.sound, "left": s.left, "changed": s.changed, "who": s.who, "project": self.name(), "undo": s.steps()[0], "redo": s.steps()[1], "format": None, "skill": None} if s else {"type": "state", "version": 0, "problem": "", "sound": 0, "left": 0, "changed": [], "who": "", "project": None, "undo": 0, "redo": 0, "format": None, "skill": None}
     # ---------- the videos ----------
     def videos(self):
@@ -70,13 +74,13 @@ class App:
             if self.chat: self.chat.close()
             if self.show and not self.flows.let_go(self.show): self.show.over = True
             self.show = self.chat = None; self.tell(self.state())
-    def name(self): return None if not self.show else os.path.relpath(self.show.dir, APP).replace("\\", "/") if os.path.splitdrive(self.show.dir)[0].lower() == os.path.splitdrive(APP)[0].lower() else self.show.dir
+    def name(self): return None if not self.show else places.name(self.show.dir)
     def open(self, path, keep_chat=False, by_run=False):
         """keep_chat: Claude opened it, so the conversation goes along"""
         with self.change:
             path = os.path.abspath(path)
             if not os.path.exists(path): raise check.Refused(f"there is no project here: {path}")
-            if not self.work: raise check.Refused("Choose the folder Claude works in first: the start page asks for it.")
+            if not self.work: raise check.Refused(NO_FOLDER)
             if self.show and self.show.path == path: return
             if self.crew and self.crew.running() and not by_run: self.crew.stop()      # it builds in the video that is open (a skill's run opens its own)
             if self.show and not self.flows.let_go(self.show): self.show.over = True      # a workflow that is at work in it goes on with it
@@ -90,8 +94,12 @@ class App:
             diary.note("video", opened=self.name(), by="the skill's run" if by_run else "Claude" if keep_chat else "you"); self.remember(); self.tell(self.state()); self.panel_key or self.tell({"type": "chat_all", **self.chat.state()}); self.tell(self.folders())
     # ---------- the folder Claude works in ----------
     def folders(self): return {"type": "folder", "work": self.work, "recent": [f for f in self.recent if f == self.work or os.path.isdir(f)], "elsewhere": self.chat.elsewhere() if self.chat else []}
+    def usual(self):
+        """the folder that is proposed while none was chosen. It is made only when it is taken"""
+        name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "", places.product_name()).strip(" .") or "Claude"; return os.path.join(os.path.expanduser("~"), "Videos", name).replace("\\", "/")
     def work_in(self, folder):
         """stays until the owner chooses another one, also after the app was closed"""
+        if safe.network(folder) and not self.chosen(folder) and str(folder).replace("\\", "/") not in self.recent: raise check.Refused("Choose this folder in the window.")
         folder = os.path.abspath(str(folder)).replace("\\", "/")
         if not os.path.isdir(folder): raise check.Refused(f"there is no folder {folder}")
         with self.change:
@@ -104,17 +112,26 @@ class App:
         try: r = subprocess.run([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(HERE, "pick.py"), what, begin or self.work or os.path.expanduser("~")], capture_output=True, text=True, encoding="utf-8")
         finally: self.picking.release()
         if r.returncode: print("pick:", r.stderr, flush=True); raise check.Refused("The window to choose could not be opened.")
-        got = [x for x in r.stdout.splitlines() if x.strip()]; self.picked |= {same(os.path.realpath(x)) for x in got}; return got
+        got = [x for x in r.stdout.splitlines() if x.strip()]; self.picked |= {same(y) for x in got for y in (x, os.path.realpath(x))}; self.folders_picked |= {same(y) for x in got if os.path.isdir(x) for y in (x, os.path.realpath(x))}; return got
     def may(self, path, writing=False):
         """nothing outside the app's folders, the chosen work folder, or what the owner chose in a window of Windows is read or written because a page or a tool said so
         (writing: only the app's skills folder, the work folder, or a place chosen in the window "Save a copy")"""
         p = str(path or "").strip().strip('"')
         if not p: raise check.Refused("choose a file first")
+        no = check.Refused(f"I only use files from this app, from the folder Claude works in, or ones you choose in the window: {os.path.basename(p) or p}")
+        if safe.network(p) and not self.chosen(p) and not (self.work and safe.network(self.work) and same(p).startswith(same(self.work).rstrip("\\/") + os.sep)): raise no      # told from the text: only to look would make Windows call the other machine
         q = same(os.path.realpath(os.path.abspath(p)))
-        roots = [os.path.join(APP, "skills"), *([self.work] if self.work else [])] if writing else [APP, *([self.work] if self.work else [])]
+        roots = [places.SKILLS, *([self.work] if self.work else [])] if writing else [APP, places.PROJECTS, places.SKILLS, *([self.work] if self.work else [])]
         inside = lambda r: q == r or q.startswith(r.rstrip("\\/") + os.sep)
+        if self.secret(q): raise no
         if any(inside(same(os.path.realpath(r))) for r in roots) or q in self.picked or any(inside(d) for d in self.picked if os.path.isdir(d)): return p.replace("\\", "/")
-        raise check.Refused(f"I only use files from this app, from the folder Claude works in, or ones you choose in the window: {os.path.basename(p) or p}")
+        raise no
+    def chosen(self, path):
+        """he chose this very file (or a folder it lies in) in a window of Windows since the app started. Told from the text alone"""
+        q = same(str(path or "").strip().strip('"') or "?"); return q in self.picked or any(q.startswith(d.rstrip("\\/") + os.sep) for d in self.folders_picked)
+    def secret(self, q):
+        """the files that hold a key: no page and no tool gets them as a file"""
+        home = os.path.dirname(NOTE); return q in {same(os.path.realpath(f)) for f in (NOTE, os.path.join(home, "phone.json"), os.path.join(home, "phone", "link.json"), skills.KEYF, SU.key_state()["path"]) if f and not safe.network(f)}
     # ---------- files for Claude ----------
     def give(self, path, copied=False):
         """a file the owner adds to the next message. A chosen file stays where it is; a dropped or pasted one was copied into the video's folder"""
@@ -124,17 +141,21 @@ class App:
         try:
             if kind == "picture":
                 with Image.open(path) as im: im = ImageOps.exif_transpose(im).convert("RGBA"); im.thumbnail((480, 480)); out = Image.new("RGB", im.size, (255, 255, 255)); out.paste(im, mask=im.getchannel("A")); out.save(thumb, quality=85)
-            elif kind == "video": subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-ss", "1", "-i", path, "-frames:v", "1", "-vf", "scale=480:-2", thumb], timeout=20, stderr=subprocess.DEVNULL)
+            elif kind == "video": subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-ss", "1", *safe.SAFE_IN, "-i", path, "-frames:v", "1", "-vf", "scale=480:-2", thumb], timeout=20, stderr=subprocess.DEVNULL)
         except (OSError, ValueError, subprocess.SubprocessError, Image.DecompressionBombError):
             if kind == "picture": kind = "file"                              # a picture only by its name
         f = {"id": i, "name": os.path.basename(path), "kind": kind, "size": os.path.getsize(path), "path": path, "copied": copied, "thumb": i + ".jpg" if os.path.exists(thumb) else ""}; self.files[i] = f; return f
-    def take_in(self, name, length, read):
-        """a file that was dropped on the window or pasted: copied piece by piece, so a long recording is no problem"""
-        if not self.show: raise check.Refused("Open a video first, then give Claude the file.")
-        name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", os.path.basename(str(name).replace("\\", "/"))).strip(" .")[-120:] or "file"; folder = os.path.join(self.show.dir, "files"); os.makedirs(folder, exist_ok=True)
+    def place_for(self, d, name, length):
+        """where a file that is copied into the video's folder d goes: a clean name, never over one that is there"""
+        name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", os.path.basename(str(name).replace("\\", "/"))).strip(" .")[-120:].strip(" .") or "file"; name = f"_{name}" if safe.device(name) else name; folder = os.path.join(d, "files"); os.makedirs(folder, exist_ok=True)
         if length > shutil.disk_usage(folder).free - 2e9: raise check.Refused(f"There is not enough free space on the disk for {name} ({size(length)}).")
         stem, ext = os.path.splitext(name); path, n = os.path.join(folder, name), 2
         while os.path.exists(path): path = os.path.join(folder, f"{stem} {n}{ext}"); n += 1
+        return path
+    def take_in(self, name, length, read):
+        """a file that was dropped on the window or pasted: copied piece by piece, so a long recording is no problem"""
+        if not self.show: raise check.Refused("Open a video first, then give Claude the file.")
+        path = self.place_for(self.show.dir, name, length)
         try:
             with open(path, "wb") as f:
                 while length > 0:
@@ -147,13 +168,15 @@ class App:
         """not this one after all. Only a copy the app made itself is deleted"""
         f = self.files.pop(i, None)
         if f and f["copied"] and os.path.exists(f["path"]): os.remove(f["path"])
-    def new(self, title, keep_chat=False, shape="short", by_run=False):
-        if not self.work: raise check.Refused("Choose the folder Claude works in first: the start page asks for it.")
+    def new(self, title, keep_chat=False, shape="short", by_run=False, show=True):
+        """show=False: made from the phone, so what is open on the PC stays open"""
+        if show and not self.work: raise check.Refused(NO_FOLDER)      # only a video that is opened here needs it: the pages ask for it before (preview/folder.ts)
         title = " ".join(str(title).split())[:80] or "New video"; base = re.sub(r"[^a-z0-9]+", "_", title.lower()).strip("_")[:40] or "video"; name, n = base, 2
-        while os.path.exists(os.path.join(APP, "projects", name)): name = f"{base}_{n}"; n += 1
-        path = os.path.join(APP, "projects", name, "project.json"); ok, a = Edit(path).run([{"do": "new", "title": title, **SHAPES.get(shape, SHORT)}], "you")
+        while os.path.exists(os.path.join(places.PROJECTS, name)) or desk.holds(name): name = f"{base}_{n}"; n += 1
+        path = os.path.join(places.PROJECTS, name, "project.json"); ok, a = Edit(path).run([{"do": "new", "title": title, **SHAPES.get(shape, SHORT)}], "you")
         if not ok: raise check.Refused(a)
-        self.open(path, keep_chat, by_run)
+        if show: self.open(path, keep_chat, by_run)
+        return path
     def remember(self):
         os.makedirs(os.path.dirname(NOTE), exist_ok=True)
         with open(NOTE, "w", encoding="utf-8") as f: json.dump({"address": self.address, "key": self.key, "pid": os.getpid(), "version": self.version, "work": self.work, "recent": self.recent}, f)
@@ -187,6 +210,7 @@ class App:
         if s.problem: raise check.Refused(s.problem)
         if not s.plan: raise check.Refused("The video is still being opened. Try again in a moment.")
         if not any(t["items"] for t in s.plan["tracks"]): raise check.Refused("there is nothing in this video yet")
+        if folder and safe.network(folder) and not self.chosen(folder) and same(folder) != same(self.out()): raise check.Refused("Choose this folder in the settings first.")
         folder = os.path.abspath(folder or self.out()).replace("\\", "/"); name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "", str(name or s.plan["title"]).strip()); name = re.sub(r"\.mp4$", "", name, flags=re.I).strip(" .")[:120] or "video"
         try: os.makedirs(folder, exist_ok=True)
         except OSError: raise check.Refused(f"This folder cannot be used: {folder}")
@@ -197,6 +221,9 @@ class App:
         except Exception as e:
             print("make:", repr(e), flush=True); m = self.making; m.update(busy=False, share=0, file="", text=f"The video could not be made ({e.__class__.__name__}: {e})"); diary.note("export done", ok=False, why=repr(e)); self.tell({"type": "making", **m})
     def _make(self, path, folder, name, phone=False):
+        def wait(line): self.making.update(text=line or "getting ready"); self.tell({"type": "making", **self.making})
+        with safe.heavy("the finished video", say=wait): self._made(path, folder, name, phone)
+    def _made(self, path, folder, name, phone):
         m, tmp = self.making, os.path.join(os.path.dirname(path), "cache", "finished.mp4"); last = ""; t0 = time.time()
         p = subprocess.Popen([sys.executable.replace("pythonw.exe", "python.exe"), os.path.join(HERE, "render.py"), path, "--out", tmp], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         for l in p.stdout:
@@ -235,10 +262,10 @@ class App:
     def small_copy(self, f, work, most=28.5):
         """a copy under 30 MB, so it can be sent to the phone. most: megabytes"""
         try:
-            long = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True, timeout=60).stdout); rate = min(6000, int(most * 8000 / long) - 128); to, log = free(f[:-4] + "_phone.mp4"), os.path.join(work, "two")
+            long = float(subprocess.run(["ffprobe", "-v", "error", *safe.SAFE_IN, "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True, timeout=60).stdout); rate = min(6000, int(most * 8000 / long) - 128); to, log = free(f[:-4] + "_phone.mp4"), os.path.join(work, "two")
             if os.path.getsize(f) < most * 1e6: shutil.copyfile(f, to); return True
             for n, out in ((1, ["-an", "-f", "null", "NUL"]), (2, ["-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", to])):
-                if subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", f, "-vf", "scale='if(gt(iw,ih),-2,720)':'if(gt(iw,ih),720,-2)'", "-c:v", "libx264", "-preset", "medium", "-b:v", f"{rate}k", "-pass", str(n), "-passlogfile", log, *out]).returncode: return False
+                if subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", *safe.SAFE_IN, "-i", f, "-vf", "scale='if(gt(iw,ih),-2,720)':'if(gt(iw,ih),720,-2)'", "-c:v", "libx264", "-preset", "medium", "-b:v", f"{rate}k", "-pass", str(n), "-passlogfile", log, *out]).returncode: return False
             return os.path.getsize(to) < 30e6
         except (OSError, ValueError, subprocess.SubprocessError) as e: print("phone copy:", repr(e), flush=True); return False
     def reveal(self, path):
@@ -262,8 +289,12 @@ class App:
         said = {"done": "is done", "stopped": "was stopped", "failed": "did not get through"}[r.state]; words = r.report or next((j["report"] for j in reversed(r.jobs) if j["report"] and j["state"] in ("done", "failed") and j["agent"]), ""); self.news.append(f"the crew ({r.title}) {said}: {words}"[:1500])
         if self.chat and self.show and r.video == self.name(): self.chat.say("note", f"The crew {said}" + (f", after {round(r.ended - r.started)} s" if r.ended and r.ended - r.started < 90 else f", after {round((r.ended - r.started) / 60)} min" if r.ended else "") + (f": {words.splitlines()[0][:300]}" if words and r.state != "stopped" else ". What it did so far stays in the video." if r.state == "stopped" else "."))
     def tool(self, name, a, who=""):
-        text = lambda s, bad=False: {"content": [{"type": "text", "text": SU.nomoney(s)}], **({"isError": True} if bad else {})}
+        text = lambda s, bad=False: {"content": [{"type": "text", "text": str(s or "")}], **({"isError": True} if bad else {})}
         try:
+            if who == "Lead":                                                  # the assistant of the whole app: it reads a refusal in words, and never a program's error, or it would say it to him
+                try: return text(self.lead.tool(name, a))
+                except check.Refused: raise
+                except Exception as e: import traceback; print("lead tool", name, "failed:", traceback.format_exc().encode("ascii", "backslashreplace").decode(), flush=True); return text(f"Refused: {e}" if isinstance(e, ValueError) and not isinstance(e, (json.JSONDecodeError, UnicodeError)) and not lead.RAW.search(str(e)) else "This did not work: the app made a mistake, and nothing was passed on. Tell him that in one plain sentence.", True)
             if who.startswith(("Flow ", "FlowSkill ")):                         # an agent of a skill of format 2 at work, or its chat beside the builder
                 s, more = self.flows.tool(name, a, who)
                 if isinstance(s, bytes): return {"content": [{"type": "image", "data": base64.b64encode(s).decode(), "mimeType": "image/jpeg"}, *([{"type": "text", "text": more}] if more else [])]}
@@ -434,7 +465,7 @@ class App:
                     n = skills.rename(name, a.get("to")); [c.close() for k, c in list(self.skill_chats.items()) if k[0] == name]; self.skill_chats = {k: c for k, c in self.skill_chats.items() if k[0] != name}; diary.note("skill", event="renamed", skill=name, to=n); return {"ok": True, "name": n}
                 if do == "delete":
                     if self.skill_run(name) and self.skill_run(name).running(): raise check.Refused("a run of this skill is going on")
-                    skills.delete(name); diary.note("skill", event="deleted", skill=name); return {"ok": True}
+                    i = self.desk.put("old skill", name); diary.note("skill", event="deleted", skill=name); return {"ok": True, "id": i}
                 raise check.Refused("do is new, rename or delete")
             if what == "skill/branch":
                 do, b = a.get("do"), str(a.get("branch") or "")
@@ -470,6 +501,9 @@ class App:
     def post(self, what, a):
         if what == "tool": return self.tool(a.get("name"), a.get("args") or {}, a.get("who") or "")
         if what.startswith("flow/"): return self.flows.post(what[5:], a)
+        if what == "phone": return self.phone.hand(a)
+        if what == "lead": return self.lead.post(a)
+        if what.startswith("desk/"): return self.desk.post(what[5:], a)
         if what == "skill" or what.startswith("skill/"): return self.skill_post(what, a)
         if what == "crew" and a.get("do") == "stop": self.crew and self.crew.stop(a.get("job")); return {"ok": True}
         talk = self.panel_key and what in ("say", "attach", "stop", "fresh", "choose", "go_on", "shorten", "chat_back", "answer", "stop_helper", "drop", "usage")      # a skill's chat is in the panel
@@ -500,19 +534,18 @@ class App:
             if self.show and v["name"] == self.name(): self.show.now()
         elif what == "copy": return {"ok": True, "name": library.copy(APP, self.there(a["name"])["name"])}
         elif what == "bin":
-            v = self.there(a["name"])
-            if v["name"] == self.name():
-                if self.working(): raise check.Refused("Claude is still working on this video, or its file is being made.")
-                self.shut()
-            self.flows.forget(os.path.dirname(v["path"]))
-            if not library.bin(APP, v["name"]): raise check.Refused("It could not be moved to the recycle bin.")
-            diary.note("moved to the recycle bin", video=v["name"])
+            if not str(a["name"]).startswith("projects/"): raise check.Refused("An example stays.")
+            return {"ok": True, "id": self.desk.put("video", a["name"])}      # the app's own trash (engine/desk.py)
         elif what == "settings": self.settings.change({k: v for k, v in a.items() if k != "voice_key_file"}); self.tell({"type": "settings", "settings": self.choices()})
         elif what == "pick_out":
             for f in self.pick("out", self.out() if os.path.isdir(self.out()) else None)[:1]: self.settings.change({"out": f.replace("\\", "/")}); self.tell({"type": "settings", "settings": self.choices()})
             return {"ok": True, "out": self.out()}
         elif what == "reveal":
             if a.get("out"): os.makedirs(self.out(), exist_ok=True); self.reveal(self.out())
+            elif a.get("project_file"):                                      # a project he has just exported (engine/desk.py), and no other file
+                f = str(a["project_file"]).replace("\\", "/")
+                if f not in self.desk.exported: raise check.Refused("This file was not exported here.")
+                self.reveal(f)
             elif a.get("made"): self.reveal((self.making or {}).get("file") or self.out())
             else: self.reveal(os.path.dirname(self.there(a["name"])["path"]))
         elif what == "logs": os.makedirs(diary.LOGS, exist_ok=True); self.reveal(diary.LOGS)
@@ -530,7 +563,9 @@ class App:
         elif what == "stop": self.chat.stop()
         elif what == "stop_helper": self.chat.stop_helper(a.get("id"))
         elif what == "fresh": self.chat.fresh()
-        elif what == "folder": self.work_in(a["path"])
+        elif what == "folder":
+            if a.get("usual"): os.makedirs(self.usual(), exist_ok=True)
+            self.work_in(self.usual() if a.get("usual") else a["path"])
         elif what == "pick":
             for f in self.pick("folder")[:1]: self.work_in(f)
         elif what == "attach": return {"files": [self.give(f) for f in self.pick("files")]}
@@ -542,8 +577,8 @@ class App:
             threading.Timer(0.3, self.end).start()
         else: return None
         return {"ok": True}
-    def choices(self): return {**self.settings.d, "out": self.out(), "credits_per_dollar": credits.PER_DOLLAR, "voice_key": SU.key_state()}
-    def working(self): return bool((self.chat and (self.chat.at_work() or self.chat.waits_for_limit())) or any(c.at_work() for c in self.skill_chats.values()) or (self.crew and self.crew.running()) or self.flows.at_work() or (self.making and self.making["busy"]))
+    def choices(self): return {**self.settings.d, "out": self.out(), "credits_per_dollar": credits.PER_DOLLAR, "voice_key": SU.key_state(), "phone_door": self.phone.view()}
+    def working(self): return bool((self.chat and (self.chat.at_work() or self.chat.waits_for_limit())) or any(c.at_work() for c in self.skill_chats.values()) or (self.crew and self.crew.running()) or self.flows.at_work() or self.lead.at_work() or (self.making and self.making["busy"]))
     def cover(self):
         """a small picture of the open video for the start page, a while after it changed"""
         s = self.show
@@ -557,7 +592,7 @@ class App:
         on = self.settings.d["awake"] and self.working()
         if on != self.awake: self.awake = on; ctypes.windll.kernel32.SetThreadExecutionState(0x80000001 if on else 0x80000000)
     def end(self):
-        self.crew and self.crew.stop(); self.flows.end(); self.chat and self.chat.close()
+        self.crew and self.crew.stop(); self.phone.close(); self.lead.close(); self.flows.end(); self.chat and self.chat.close()
         for c in list(self.skill_chats.values()):
             try: c.close()
             except Exception as e: print("end:", repr(e), flush=True)
@@ -568,7 +603,7 @@ class App:
             time.sleep(5)
             try: self.stay_awake(); self.info.tick(bool(self.ears)); self.cover()
             except Exception as e: print("rest:", repr(e), flush=True)
-            if self.ears or self.working() or self.stays: self.seen = time.time()
+            if self.ears or self.working() or self.stays or self.phone.server: self.seen = time.time()
             if time.time() - self.seen > 45: self.end()
 
 def changed(what):
@@ -596,7 +631,7 @@ class Answer(BaseHTTPRequestHandler):
     app = None; protocol_version = "HTTP/1.1"
     def log_message(self, *a): pass
     def give(self, body, kind="application/json", keep=False, code=200, more=()):
-        body = body if isinstance(body, bytes) else json.dumps(SU.nomoney_deep(body) if self.path.split("?")[0].strip("/") in ("skills", "skill", "skill/agent", "history", "days", "project/workflow") or self.path.startswith("/day/") else body, ensure_ascii=False).encode(); self.send_response(code)
+        body = body if isinstance(body, bytes) else json.dumps(body, ensure_ascii=False).encode(); self.send_response(code)
         for k, v in (("Content-Type", kind), ("Content-Length", str(len(body))), ("Cache-Control", "max-age=86400" if keep else "no-store"), *more): self.send_header(k, v)
         self.end_headers(); self.wfile.write(body)
     def mine(self):
@@ -604,7 +639,10 @@ class Answer(BaseHTTPRequestHandler):
         a = self.app; host = self.headers.get("Host", ""); same = lambda x: bool(x) and secrets.compare_digest(x.encode(), a.key.encode()); origin = self.headers.get("Origin")
         cookie = re.search(rf"\bkey{a.port}=([\w-]+)", self.headers.get("Cookie", "")); return host in (f"127.0.0.1:{a.port}", f"localhost:{a.port}") and origin in (None, f"http://{host}") and (same(self.headers.get("X-Key")) or same(cookie[1] if cookie else ""))
     def do_GET(self):
-        a = self.app; u = urlparse(self.path); part = unquote(u.path).strip("/").split("/"); key = parse_qs(u.query).get("key", [""])[0]
+        a = self.app; self.path = (self.requestline.split() + ["", ""])[1]; u = urlparse(self.path)      # as it was sent: Python's own server makes / of // before it shows it
+        try: part = safe.address(self.path)
+        except safe.Crooked: return self.give(b"", "text/plain", code=404 if self.mine() else 403)
+        key = parse_qs(u.query).get("key", [""])[0]
         if part == [""] and key and secrets.compare_digest(key.encode(), a.key.encode()) and self.headers.get("Host", "").split(":")[0] in ("127.0.0.1", "localhost"): return self.give(b"", "text/plain", code=303, more=(("Location", "/"), ("Set-Cookie", f"key{a.port}={a.key}; HttpOnly; SameSite=Strict; Path=/")))
         if not self.mine(): return self.give("This window has no key. Open the app with \"Open the app.cmd\".".encode(), "text/plain; charset=utf-8", code=403)
         s = a.show; q = parse_qs(u.query)
@@ -612,16 +650,20 @@ class Answer(BaseHTTPRequestHandler):
             with open(path, "rb") as f: self.give(f.read(), kind, keep)
         try:
             if part == [""]: file(os.path.join(PAGE, "index.html"), KIND[".html"])
-            elif len(part) == 1 and re.fullmatch(r"[a-z]+\.js", part[0]) and os.path.exists(os.path.join(PAGE, part[0][:-3] + ".ts")): self.give(script(part[0][:-3] + ".ts"), "text/javascript; charset=utf-8")
+            elif len(part) == 1 and re.fullmatch(r"[a-z_]+\.js", part[0]) and os.path.exists(os.path.join(PAGE, part[0][:-3] + ".ts")): self.give(script(part[0][:-3] + ".ts"), "text/javascript; charset=utf-8")
             elif len(part) == 1 and re.fullmatch(r"[a-z]+\.css", part[0]) and os.path.exists(os.path.join(PAGE, part[0])): file(os.path.join(PAGE, part[0]), KIND[".css"])
             elif part == ["events"]: self.events()
+            elif part == ["here"]: self.give({"pid": os.getpid(), "version": a.version})      # is the app open? Answered at once, however many videos there are
             elif part == ["videos"]: self.give(a.videos())
             elif part == ["cover"]: b = library.cover(APP, q.get("name", [""])[0]); self.give(b or b"", "image/jpeg" if b else "text/plain", bool(b), 200 if b else 404)
             elif part == ["days"]: self.give(diary.days())
             elif part[0] == "day" and len(part) == 2 and part[1] in diary.days(): self.give(diary.told(part[1], in_words, {os.path.basename(v["name"]): v["title"] for v in library.projects(APP)}))
             elif part == ["recordings"]: self.give(a.recordings())
+            elif part == ["folder"]: self.give({"work": a.work, "there": bool(a.work) and os.path.isdir(a.work), "usual": a.usual()})
             elif part[0] == "flow" and len(part) > 1:
                 o = a.flows.get("/".join(part[1:]), {k: v[0] for k, v in q.items()}); self.give(o if o is not None else b"", code=200 if o is not None else 404)
+            elif part == ["lead"]: self.give(a.lead.page())
+            elif part[0] == "desk" and len(part) == 2: o = a.desk.get(part[1], {k: v[0] for k, v in q.items()}); self.give(o if o is not None else b"", code=200 if o is not None else 404)
             elif part == ["skills"]: self.give(skills.listing())
             elif part == ["skill"]: self.give(a.skill_view(q.get("name", [""])[0], q.get("branch", [None])[0]))
             elif part == ["skill", "agent"]: x = skills.agent(skills.read(q.get("name", [""])[0]), q.get("branch", [None])[0] or skills.MAIN, q.get("agent", [""])[0]); self.give({k: x.get(k) for k in ("id", "title", "model", "effort", "skill", "tools")})
@@ -651,17 +693,29 @@ class Answer(BaseHTTPRequestHandler):
         except OSError: pass
         finally:
             with a.guard: a.ears.remove(q); a.seen = time.time()
+    def length(self, most):
+        """how long the body is, or None when it is not said or too long"""
+        try: n = int(self.headers.get("Content-Length") or 0)
+        except ValueError: return None
+        return n if 0 <= n <= most else None
     def do_POST(self):
-        if urlparse(self.path).path == "/upload":
+        self.path = (self.requestline.split() + ["", ""])[1]
+        try: part = safe.address(self.path)
+        except safe.Crooked: self.close_connection = True; return self.give(b"", "text/plain", code=404 if self.mine() else 403)
+        if part == ["upload"]:
             self.close_connection = True                                     # after a refusal the rest of the file is not read
             if not self.mine() or self.headers.get("Content-Type") != "application/octet-stream": return self.give(b"", "text/plain", code=403)
-            try: return self.give(self.app.take_in(unquote(self.headers.get("X-Name", "")), int(self.headers.get("Content-Length") or 0), self.rfile.read))
+            n = self.length(1 << 42)
+            if n is None: return self.give(b"", "text/plain", code=400)
+            try: return self.give(self.app.take_in(unquote(self.headers.get("X-Name", "")), n, self.rfile.read))
             except (BrokenPipeError, ConnectionError): return
             except Exception as e: return self.sorry(e)
-        body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
-        if not self.mine() or not self.headers.get("Content-Type", "").startswith("application/json"): return self.give(b"", "text/plain", code=403)
+        n = self.length(BODY)                                                  # who asks and how much: looked at before anything is read
+        if not self.mine() or not self.headers.get("Content-Type", "").startswith("application/json"): self.close_connection = True; return self.give(b"", "text/plain", code=403)
+        if n is None: self.close_connection = True; return self.give(b"This is too much at once.", "text/plain", code=413)
+        body = self.rfile.read(n)
         try:
-            out = self.app.post(urlparse(self.path).path.strip("/"), json.loads(body or b"{}")); self.give(out if out is not None else b"", code=200 if out is not None else 404)
+            out = self.app.post("/".join(part), json.loads(body or b"{}")); self.give(out if out is not None else b"", code=200 if out is not None else 404)
         except (BrokenPipeError, ConnectionError): pass
         except Exception as e: self.sorry(e)
     def sorry(self, e):
@@ -677,14 +731,16 @@ def window(url):
 def answers(port):
     """something answers there. Asked with little patience: Windows itself tries for two seconds to reach a program that is gone"""
     try:
-        with socket.create_connection(("127.0.0.1", port), 0.3) as c: c.settimeout(1.5); c.sendall(b"GET /videos HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n"); return bool(c.recv(12))
+        with socket.create_connection(("127.0.0.1", port), 0.3) as c: c.settimeout(1.5); c.sendall(b"GET /here HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n"); return bool(c.recv(12))
     except OSError: return False
 def running():
     """the app that is already open, if there is one"""
     try:
         d = json.load(open(NOTE, encoding="utf-8"))
         if not answers(int(d["address"].rsplit(":", 1)[1])): return None
-        with urllib.request.urlopen(urllib.request.Request(d["address"] + "/videos", headers={"X-Key": d["key"]}), timeout=3) as r: return d if r.status == 200 else None
+        try:
+            with urllib.request.urlopen(urllib.request.Request(d["address"] + "/here", headers={"X-Key": d["key"]}), timeout=3) as r: return d if r.status == 200 else None
+        except urllib.error.HTTPError as e: return d if e.code == 404 else None      # our key opens it, but it is from before it knew this question
     except (OSError, ValueError, KeyError): return None
 
 def leave(old):
@@ -692,37 +748,55 @@ def leave(old):
     try:
         with urllib.request.urlopen(urllib.request.Request(old["address"] + "/leave", b"{}", {"X-Key": old["key"], "Content-Type": "application/json"}), timeout=3) as r:
             if not json.load(r).get("ok"): return False
-    except urllib.error.HTTPError as e: return e.code in (403, 404)         # from before it could leave: it stays, and this one takes another address
+    except urllib.error.HTTPError: return False                            # from before it could leave: it stays the one app of these videos
     except (OSError, ValueError): return False
     time.sleep(1.5); return True
 
+def show(old, project=None):
+    """the window of the app that is open already"""
+    if project: urllib.request.urlopen(urllib.request.Request(old["address"] + "/tool", json.dumps({"name": "videos", "args": {"open": os.path.basename(os.path.dirname(os.path.abspath(project)))}}).encode(), {"X-Key": old["key"], "Content-Type": "application/json"}))
+    window(f"{old['address']}/?key={old['key']}")
+def say_plain(words):
+    """to him, when there is no window to say it in"""
+    if os.name == "nt" and sys.stdout is None: ctypes.windll.user32.MessageBoxW(0, words, places.product_name() or "The app", 0x40)
+    else: print(words, flush=True)
+def alone(no_open=False, project=None, patience=60):
+    """one app for one folder of videos: two would work on the same videos and pay twice. -> the lock, held as long as this process lives; or None: another one has them, and its window was opened, or it was said that it runs"""
+    os.makedirs(os.path.dirname(NOTE), exist_ok=True); f = os.path.join(os.path.dirname(NOTE), "app.lock"); lock = safe.Lock(f, "the app"); t0 = time.time()
+    while True:
+        with safe.door(f + ".door"): mine = lock.take()                        # behind a door: two that start together never both clear away the lock of one that died
+        d = {} if mine else lock.holder() or {}
+        if no_open:
+            if mine: return lock
+            if d.get("pid"): say_plain(f"The app runs already for this folder of videos: process {d['pid']}" + (f", http://127.0.0.1:{d['port']}" if d.get("port") else ", still starting") + f", since {d.get('since')}. It was not started a second time."); return None
+        else:
+            old = running()                                                    # also one from before there was this lock
+            if old and old.get("version") != version() and leave(old):         # an older one without a window makes room
+                if mine: return lock
+                old = None
+            if old: lock.free(); show(old, project); return None
+            if mine: return lock
+        if time.time() - t0 > patience: say_plain("The app is open already, but it does not answer at this moment: it may be busy. Wait a little and open it again. A second one was not started, because two would work on the same videos."); return None
+        time.sleep(0.5)
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("project", nargs="?"); ap.add_argument("--port", type=int, default=8770); ap.add_argument("--no-open", action="store_true"); g = ap.parse_args()
-    if sys.stdout is None: os.makedirs(os.path.dirname(NOTE), exist_ok=True); sys.stdout = sys.stderr = open(os.path.join(os.path.dirname(NOTE), "app.log"), "w", encoding="utf-8", buffering=1)      # started without a black window
-    sys.stdout.reconfigure(encoding="utf-8"); app = None
-    old = None if g.no_open else running()
-    if old and old.get("version") != version() and leave(old): old = None
-    if old:
-        if g.project: urllib.request.urlopen(urllib.request.Request(old["address"] + "/tool", json.dumps({"name": "videos", "args": {"open": os.path.basename(os.path.dirname(os.path.abspath(g.project)))}}).encode(), {"X-Key": old["key"], "Content-Type": "application/json"}))
-        window(f"{old['address']}/?key={old['key']}"); return
+    ap = argparse.ArgumentParser(); ap.add_argument("project", nargs="?"); ap.add_argument("--port", type=int, default=8770); ap.add_argument("--no-open", action="store_true"); g = ap.parse_args(); app = None
+    if sys.stdout: sys.stdout.reconfigure(encoding="utf-8")
+    lock = alone(g.no_open, g.project)
+    if not lock: sys.exit(1 if g.no_open else 0)
+    if sys.stdout is None: sys.stdout = sys.stderr = open(os.path.join(os.path.dirname(NOTE), "app.log"), "w", encoding="utf-8", buffering=1)      # started without a black window
     for port in range(g.port, g.port + 20):
         try: server = Server(("127.0.0.1", port), Answer); break
-        except OSError:
-            if port == g.port and not g.no_open:                             # double-clicked twice: the first one is just starting
-                for _ in range(8):
-                    old = running()
-                    if old and old.get("version") == version(): window(f"{old['address']}/?key={old['key']}"); return
-                    if answers(port): break                                  # an older app that was left open: not the one that is starting
-                    time.sleep(0.5)
-            continue
+        except OSError: continue
     else: raise SystemExit("no free port was found")
-    app = Answer.app = App(port); app.stays = g.no_open; diary.note("app starts", address=app.address)
-    app.remember()
+    lock.tell(port=port)
+    app = Answer.app = App(port); app.stays = g.no_open; diary.note("app starts", address=app.address, copy=places.COPY)
+    app.remember(); app.phone.wake()
     if g.project and os.path.exists(g.project) and app.work: app.open(g.project)
     threading.Thread(target=app.rest, daemon=True).start(); url = f"{app.address}/?key={app.key}"; print(f"the app is at {url if g.no_open else app.address}", flush=True)
     if not g.no_open: window(url)
     try: server.serve_forever()
     except KeyboardInterrupt: pass
-    finally: app and app.chat and app.chat.close()
+    finally: app and app.chat and app.chat.close(); lock.free()
 
 if __name__ == "__main__": main()

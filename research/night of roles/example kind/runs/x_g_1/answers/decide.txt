@@ -1,0 +1,1 @@
+{"1":{"slant":6},"8":{"a":"speaker_page","obj":null},"9":{"a":"talk","obj":null,"slant":47},"10":{"a":"punch_in","obj":null,"slant":null},"13":{"slant":65},"15":{"slant":null},"16":{"a":"talk","obj":null},"17":{"a":"counting_card","obj":null,"slant":null},"18":{"slant":null},"19":{"slant":106},"22":{"slant":null}}

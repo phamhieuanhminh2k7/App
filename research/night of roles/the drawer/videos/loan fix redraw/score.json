@@ -1,0 +1,394 @@
+{
+ "title": "loan",
+ "times": "../../plans/loan times.json",
+ "code": "stage.py",
+ "look": {
+  "font": "impact",
+  "accent": "accent",
+  "ground": "ground",
+  "text": "paper",
+  "gap": 24,
+  "colours": {
+   "ground": "#1E37D8",
+   "ink": "#12131A",
+   "paper": "#F4F1E8",
+   "accent": "#FFD23F",
+   "second": "#FF6B4A",
+   "third": "#8FB4FF"
+  }
+ },
+ "screens": [
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "You borrow"
+    },
+    {
+     "say": "*one* thousand dollars"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "at *twenty* percent"
+    },
+    {
+     "say": "a year."
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "After *one* year"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "you owe"
+    },
+    {
+     "say": "*twelve* hundred."
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "*Not* so bad."
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1000,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "But next *year,*"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1000,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "interest is charged"
+    },
+    {
+     "say": "on the *twelve* hundred,"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1000,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "*not* on the thousand."
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    290,
+    950,
+    780
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "So you owe"
+    },
+    {
+     "say": "*fourteen* forty."
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "The interest"
+    },
+    {
+     "say": "now *earns* interest."
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "*Year* after year,"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "the pile"
+    },
+    {
+     "say": "*climbs* faster."
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "After *five* years"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "it is almost"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "*two* thousand five hundred."
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "After ten,"
+    },
+    {
+     "say": "over *six* thousand."
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "You borrowed *one.*"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    1205,
+    950,
+    1440
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "You owe *six.*"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "ground",
+   "text": "paper",
+   "zone": [
+    90,
+    290,
+    950,
+    780
+   ],
+   "paint": "stage",
+   "lines": [
+    {
+     "say": "Pay early,"
+    },
+    {
+     "say": "and the snowball"
+    },
+    {
+     "say": "*never* starts."
+    }
+   ]
+  }
+ ]
+}

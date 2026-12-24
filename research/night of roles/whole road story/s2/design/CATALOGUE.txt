@@ -1,0 +1,25 @@
+# One line per ability. Person, room, thing and act are ids of the fact table. A line marked (+) may also be laid on top.
+# States: map lit, map dim, board open, votes counted, void, end card. "same" = leaves what it found.
+Cast reveal - shows the whole group standing together with their names, then closes in on one of them, or on nobody | takes over: any | leaves: map lit | settings: closes in on one, stays on all, one spot left empty
+Walk - (+) follows somebody from room to room while the rest of the world goes on; the watched one may be trailed by another | takes over: map lit, map dim | leaves: same | settings: by oneself, side by side, trailed, slips away unseen, turns back
+Task - somebody works at a thing in a room, a small bar over it and the shared bar at the top change by one share | takes over: map lit, map dim | leaves: same | settings: finished, broken off, undone by somebody, only pretended
+Power cut - the whole map loses its light, only a small circle round each living person stays | takes over: map lit | leaves: map dim | settings: at once, room after room
+Power back - (+) the light returns and shows what has changed meanwhile | takes over: map dim | leaves: map lit | settings: at once, room after room
+Attack - somebody comes up to another, the face turns, one burst, and the other lies there or gets away | takes over: map lit, map dim | leaves: same | settings: lands, misses, doer not seen
+Unmask - (+) a person's face changes in front of us, from friendly to true or from suspected to clean | takes over: map lit, map dim, board open, votes counted | leaves: same | settings: turns bad, turns clean
+Hand over - a thing changes its place, from a room or a person to another; it is then missing where it was | takes over: map lit, map dim | leaves: same | settings: taken, given back, hidden, planted on somebody, swapped
+Find - somebody walks in, stops and sees what is there or what is not | takes over: map lit, map dim | leaves: same | settings: somebody lying, a thing, a trace, an empty place, nothing at all
+Show clue - (+) goes near one small picture that proves something and holds it bare, without words over it | takes over: map lit, map dim | leaves: same | settings: seen elsewhere, piece left, thing left, thing carried, seen near, empty place
+Alarm - a striped band with two or three words across the whole frame, then all living people stand at the meeting place | takes over: map lit, map dim | leaves: map lit | settings: something found, called by hand, false
+Testimony - the list of all people is open and somebody passes on a clue that was already shown; the row it is about is marked | takes over: map lit, board open, votes counted | leaves: board open | settings: against somebody, for somebody, about oneself, nobody answers
+Look back - (+) a small window under the list, or over the dim map, plays an earlier act again | takes over: any | leaves: same | settings: seen by all, only claimed, shown to be false
+Vote - one person's token goes onto a row, the count changes by one, the voter gets a tick | takes over: map lit, board open, votes counted | leaves: votes counted | settings: against another, against oneself, for nobody, taken back
+Thrown out - the one with most votes drifts through empty space while a line types what this person was | takes over: votes counted | leaves: void | settings: was guilty, was not guilty, not said
+Nobody goes - the list closes without a loser, tokens fall off, all stand there as before | takes over: board open, votes counted | leaves: map lit | settings: a tie, all for nobody, too late
+Regroup - those who remain stand at the meeting place, the places of the lost stay empty, then they part | takes over: any | leaves: map lit | settings: all together, two groups, one stays behind
+Comes back - somebody believed lost steps into sight again | takes over: map lit, map dim, void | leaves: map lit | settings: from hiding, from another room, from outside
+Quiet place - one room is held while nothing happens in it, or one thing in it is ringed | takes over: map lit, map dim | leaves: same | settings: empty, full, a thing ringed
+End card - the ground changes for the only time, one figure or the group stands huge, a two-word verdict above, a typed truth below | takes over: any | leaves: end card | settings: culprit wins, group wins, nobody knows
+Hidden way - somebody goes down in one room and comes up in another without the corridors (not drawn) | takes over: map lit, map dim | leaves: same | settings: seen by one, seen by nobody
+
+# never call (always there, code does them): the map, the camera, captions, the work bar, name tags, people walking to where the facts need them next

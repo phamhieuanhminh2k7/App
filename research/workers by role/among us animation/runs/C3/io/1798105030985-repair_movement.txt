@@ -1,0 +1,171 @@
+### PROMPT
+YOUR ROLE: movement. You keep WHERE EVERY CREW MEMBER IS at every second of the whole video. Only walk inside rooms and corridors.
+You write: paths.json.
+
+The files of others you build on:
+--- map.json ---
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":200,"w":600,"h":500},
+  {"id":"lab","name":"LAB","x":1450,"y":200,"w":400,"h":400},
+  {"id":"power","name":"POWER","x":100,"y":900,"w":600,"h":500},
+  {"id":"engine","name":"ENGINE","x":1450,"y":1000,"w":400,"h":450},
+  {"id":"store","name":"STORE","x":700,"y":1000,"w":500,"h":400}
+ ],
+ "corridors":[
+  {"id":"c1","x":1300,"y":300,"w":150,"h":300},
+  {"id":"c2","x":450,"y":700,"w":250,"h":200},
+  {"id":"c3","x":1200,"y":600,"w":250,"h":400},
+  {"id":"c4","x":1300,"y":1100,"w":150,"h":200},
+  {"id":"c5","x":700,"y":900,"w":400,"h":120},
+  {"id":"c6","x":1200,"y":1000,"w":250,"h":120},
+  {"id":"c7","x":400,"y":1300,"w":300,"h":150},
+  {"id":"c8","x":1000,"y":1350,"w":300,"h":150},
+  {"id":"c9","x":1200,"y":1350,"w":250,"h":150},
+  {"id":"c10","x":1200,"y":300,"w":340,"h":120},
+  {"id":"c11","x":600,"y":600,"w":220,"h":400},
+  {"id":"c12","x":900,"y":600,"w":120,"h":490},
+  {"id":"c13","x":1200,"y":600,"w":340,"h":490}
+ ]
+}
+
+--- events.json ---
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":5.0,"t1":9.0,"x":1600,"y":400}],
+ "kill":{"t":10.0,"killer":"red","victim":"blue"},
+ "report":{"t":12.5,"by":"yellow"},
+ "meeting":{"t":14.0,"room":"mess"},
+ "votes":[
+  {"t":15.0,"who":"green","for":"red"},
+  {"t":15.5,"who":"yellow","for":"red"},
+  {"t":16.0,"who":"purple","for":"red"},
+  {"t":16.5,"who":"red","for":"green"}
+ ],
+ "eject":{"t":17.5,"who":"red"}}
+
+
+Your present file(s):
+--- paths.json ---
+{"crew":[
+ {"id":"red","keys":[
+  {"t":0,"x":750,"y":450},
+  {"t":1.0,"x":750,"y":450},
+  {"t":3.0,"x":300,"y":1000},
+  {"t":5.0,"x":300,"y":1100},
+  {"t":10.0,"x":300,"y":1100},
+  {"t":10.6,"x":260,"y":1150},
+  {"t":11.3,"x":420,"y":1150},
+  {"t":11.3,"x":420,"y":1150}
+ ]},
+ {"id":"blue","keys":[
+  {"t":0,"x":1000,"y":450},
+  {"t":1.0,"x":1000,"y":450},
+  {"t":3.0,"x":380,"y":1000},
+  {"t":5.0,"x":380,"y":1000},
+  {"t":10.0,"x":380,"y":1000},
+  {"t":20.0,"x":380,"y":1000}
+ ]},
+ {"id":"green","keys":[
+  {"t":0,"x":900,"y":400},
+  {"t":1.0,"x":900,"y":400},
+  {"t":3.0,"x":1600,"y":400},
+  {"t":5.0,"x":1600,"y":400},
+  {"t":9.0,"x":1600,"y":400},
+  {"t":14.0,"x":1000,"y":400},
+  {"t":14.0,"x":1000,"y":400,"jump":true},
+  {"t":20.0,"x":1000,"y":400}
+ ]},
+ {"id":"yellow","keys":[
+  {"t":0,"x":900,"y":600},
+  {"t":1.0,"x":900,"y":600},
+  {"t":3.0,"x":1350,"y":1150},
+  {"t":5.0,"x":1350,"y":1150},
+  {"t":11.3,"x":1350,"y":1150},
+  {"t":12.5,"x":200,"y":1150},
+  {"t":14.0,"x":200,"y":1150},
+  {"t":14.0,"x":1000,"y":600,"jump":true},
+  {"t":20.0,"x":1000,"y":600}
+ ]},
+ {"id":"purple","keys":[
+  {"t":0,"x":1000,"y":600},
+  {"t":1.0,"x":1000,"y":600},
+  {"t":3.0,"x":900,"y":1100},
+  {"t":5.0,"x":900,"y":1100},
+  {"t":20.0,"x":900,"y":1100}
+ ]}
+]}
+
+
+A CODE CHECK FOUND these faults in your file(s). Repair every one and keep the rest as it is:
+- [paths.json] yellow moves 958 units/s between t=11.3 and t=12.5 (max 500)
+- [paths.json] red is in or through a wall at t=1.1 at (727,478) (centre closer than 40 to a wall of mess)
+- [paths.json] blue is in or through a wall at t=2.7 at (473,917) (centre closer than 40 to a wall of power)
+- [paths.json] yellow is in or through a wall at t=1.4 at (990,710) (outside every room and corridor)
+- [paths.json] red is still in power at the report t=12.5
+- [paths.json] at the report t=12.5 yellow (200,1150) must be in power within 220 of the body (380,1000)
+- [paths.json] red is not in mess during the meeting (14..17.5), at t=14.1 he is at (420,1150)
+- [paths.json] purple is not in mess during the meeting (14..17.5), at t=14.1 he is at (900,1100)
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: paths.json. No other text.
+### ANSWER
+=== FILE paths.json
+{"crew":[
+ {"id":"red","keys":[
+  {"t":0,"x":750,"y":450},
+  {"t":1.0,"x":750,"y":450},
+  {"t":2.0,"x":760,"y":640},
+  {"t":3.5,"x":680,"y":940},
+  {"t":5.0,"x":640,"y":1250},
+  {"t":10.0,"x":640,"y":1250},
+  {"t":10.6,"x":640,"y":1250},
+  {"t":11.3,"x":780,"y":1330},
+  {"t":14.0,"x":780,"y":1330},
+  {"t":14.0,"x":800,"y":300,"jump":true},
+  {"t":20.0,"x":800,"y":300}
+ ]},
+ {"id":"blue","keys":[
+  {"t":0,"x":1000,"y":450},
+  {"t":1.0,"x":1000,"y":450},
+  {"t":2.5,"x":760,"y":640},
+  {"t":4.0,"x":680,"y":940},
+  {"t":5.0,"x":540,"y":1200},
+  {"t":10.0,"x":540,"y":1200},
+  {"t":20.0,"x":540,"y":1200}
+ ]},
+ {"id":"green","keys":[
+  {"t":0,"x":900,"y":400},
+  {"t":1.0,"x":900,"y":400},
+  {"t":3.0,"x":1600,"y":400},
+  {"t":5.0,"x":1600,"y":400},
+  {"t":9.0,"x":1600,"y":400},
+  {"t":14.0,"x":1000,"y":400},
+  {"t":14.0,"x":1000,"y":400,"jump":true},
+  {"t":20.0,"x":1000,"y":400}
+ ]},
+ {"id":"yellow","keys":[
+  {"t":0,"x":900,"y":600},
+  {"t":1.0,"x":900,"y":600},
+  {"t":1.5,"x":900,"y":600},
+  {"t":3.5,"x":1240,"y":640},
+  {"t":5.0,"x":1480,"y":1000},
+  {"t":6.0,"x":1600,"y":1200},
+  {"t":7.5,"x":1600,"y":1200},
+  {"t":8.5,"x":1500,"y":1060},
+  {"t":9.5,"x":1300,"y":1060},
+  {"t":11.3,"x":800,"y":1200},
+  {"t":12.5,"x":400,"y":1200},
+  {"t":14.0,"x":400,"y":1200},
+  {"t":14.0,"x":1000,"y":600,"jump":true},
+  {"t":20.0,"x":1000,"y":600}
+ ]},
+ {"id":"purple","keys":[
+  {"t":0,"x":1000,"y":600},
+  {"t":1.0,"x":1000,"y":600},
+  {"t":1.5,"x":960,"y":680},
+  {"t":3.0,"x":960,"y":1000},
+  {"t":4.5,"x":1100,"y":1300},
+  {"t":14.0,"x":1100,"y":1300},
+  {"t":14.0,"x":1200,"y":600,"jump":true},
+  {"t":20.0,"x":1200,"y":600}
+ ]}
+]}

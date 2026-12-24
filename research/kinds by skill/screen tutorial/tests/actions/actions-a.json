@@ -1,0 +1,55 @@
+{
+ "title": "Actions test",
+ "start": "research/kinds by skill/screen tutorial/tests/actions/board.html",
+ "stage": [
+  660,
+  730
+ ],
+ "steps": [
+  {
+   "say": "Start with ^*New card* up here.",
+   "do": "click",
+   "at": "#new",
+   "see": "#dlg"
+  },
+  {
+   "say": "Type a ^name for the card.",
+   "do": "type",
+   "at": "#title",
+   "words": "Buy candles",
+   "see": {
+    "js": "document.querySelector('#title').value==='Buy candles'"
+   },
+   "look": "#dlg"
+  },
+  {
+   "say": "Pick the ^column it belongs to.",
+   "do": "choose",
+   "at": "#col",
+   "value": "Doing",
+   "see": {
+    "js": "document.querySelector('#col').value==='ldoing'"
+   },
+   "look": "#dlg"
+  },
+  {
+   "say": "Then press ^*Add card*.",
+   "do": "click",
+   "at": "#save",
+   "see": "#fresh",
+   "mark": "#fresh",
+   "label": "new card"
+  },
+  {
+   "say": "Search, then press ^Enter.",
+   "do": "type",
+   "at": "#search",
+   "words": "cake",
+   "enter": true,
+   "see": {
+    "gone": "text=Buy candles"
+   },
+   "look": "all"
+  }
+ ]
+}

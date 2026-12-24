@@ -1,0 +1,88 @@
+### PROMPT
+YOUR ROLE: story. You keep WHAT HAPPENS and at which second: task, kill, report, meeting, votes, ejection.
+You write: events.json.
+
+The files of others you build on:
+--- map.json ---
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":900,"w":600,"h":500},
+  {"id":"lab","name":"LAB","x":150,"y":900,"w":500,"h":450},
+  {"id":"power","name":"POWER","x":1300,"y":900,"w":500,"h":450},
+  {"id":"engine","name":"ENGINE","x":1300,"y":1550,"w":500,"h":450},
+  {"id":"store","name":"STORE","x":150,"y":1550,"w":500,"h":450}
+ ],
+ "corridors":[
+  {"id":"c1","x":500,"y":1000,"w":300,"h":150},
+  {"id":"c2","x":1200,"y":1000,"w":200,"h":150},
+  {"id":"c3","x":350,"y":1250,"w":150,"h":400},
+  {"id":"c4","x":1150,"y":1300,"w":300,"h":350},
+  {"id":"c5","x":1050,"y":1400,"w":250,"h":150},
+  {"id":"c6","x":1050,"y":1250,"w":250,"h":150},
+  {"id":"c7","x":1500,"y":1250,"w":150,"h":400}
+ ]}
+
+
+A NOTE FROM THE USER (it overrides the order): The POWER room (where the kill happens) must now lie in the RIGHT half of the map, not the left. Everything else of the story stays.
+Because of it map.json changed. OLD map.json:
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":900,"w":600,"h":500},
+  {"id":"lab","name":"LAB","x":1300,"y":900,"w":500,"h":450},
+  {"id":"power","name":"POWER","x":150,"y":900,"w":450,"h":450},
+  {"id":"engine","name":"ENGINE","x":150,"y":1550,"w":500,"h":450},
+  {"id":"store","name":"STORE","x":1300,"y":1550,"w":500,"h":450}
+ ],
+ "corridors":[
+  {"id":"c1","x":500,"y":1000,"w":300,"h":150},
+  {"id":"c2","x":1200,"y":1000,"w":200,"h":150},
+  {"id":"c3","x":350,"y":1250,"w":150,"h":400},
+  {"id":"c4","x":1150,"y":1300,"w":300,"h":350},
+  {"id":"c5","x":1050,"y":1400,"w":250,"h":150},
+  {"id":"c6","x":1050,"y":1250,"w":250,"h":150}
+ ]}
+
+NEW map.json:
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":900,"w":600,"h":500},
+  {"id":"lab","name":"LAB","x":150,"y":900,"w":500,"h":450},
+  {"id":"power","name":"POWER","x":1300,"y":900,"w":500,"h":450},
+  {"id":"engine","name":"ENGINE","x":1300,"y":1550,"w":500,"h":450},
+  {"id":"store","name":"STORE","x":150,"y":1550,"w":500,"h":450}
+ ],
+ "corridors":[
+  {"id":"c1","x":500,"y":1000,"w":300,"h":150},
+  {"id":"c2","x":1200,"y":1000,"w":200,"h":150},
+  {"id":"c3","x":350,"y":1250,"w":150,"h":400},
+  {"id":"c4","x":1150,"y":1300,"w":300,"h":350},
+  {"id":"c5","x":1050,"y":1400,"w":250,"h":150},
+  {"id":"c6","x":1050,"y":1250,"w":250,"h":150},
+  {"id":"c7","x":1500,"y":1250,"w":150,"h":400}
+ ]}
+
+
+Your present file(s):
+--- events.json ---
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":4.5,"t1":8.5,"x":1550,"y":1100}],
+ "kill":{"t":9.5,"killer":"red","victim":"blue"},
+ "report":{"t":12.5,"by":"yellow"},
+ "meeting":{"t":14.0,"room":"mess"},
+ "votes":[{"t":15.0,"who":"green","for":"red"},{"t":15.6,"who":"yellow","for":"red"},{"t":16.2,"who":"purple","for":"red"},{"t":16.8,"who":"red","for":"green"}],
+ "eject":{"t":18.0,"who":"red"}}
+
+
+A CODE CHECK FOUND these faults in your file(s). Repair every one and keep the rest as it is:
+- [events.json] the task spot (1550,1100) is not inside the lab
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: events.json. No other text.
+### ANSWER
+=== FILE events.json
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":4.5,"t1":8.5,"x":400,"y":1100}],
+ "kill":{"t":9.5,"killer":"red","victim":"blue"},
+ "report":{"t":12.5,"by":"yellow"},
+ "meeting":{"t":14.0,"room":"mess"},
+ "votes":[{"t":15.0,"who":"green","for":"red"},{"t":15.6,"who":"yellow","for":"red"},{"t":16.2,"who":"purple","for":"red"},{"t":16.8,"who":"red","for":"green"}],
+ "eject":{"t":18.0,"who":"red"}}

@@ -1,0 +1,60 @@
+{
+ "lines": [
+  {
+   "t0": 0.3,
+   "t1": 3.6,
+   "text": "The bank has no money, the rumour says.",
+   "about": [
+    "pip",
+    "mara"
+   ]
+  },
+  {
+   "t0": 5.0,
+   "t1": 8.0,
+   "text": "Mara in purple hurries to the door.",
+   "about": [
+    "mara"
+   ]
+  },
+  {
+   "t0": 8.5,
+   "t1": 11.2,
+   "text": "Jonas in orange queues behind her.",
+   "about": [
+    "jonas",
+    "mara"
+   ]
+  },
+  {
+   "t0": 11.6,
+   "t1": 14.2,
+   "text": "Hale, the banker, steps out.",
+   "about": [
+    "hale"
+   ]
+  },
+  {
+   "t0": 14.6,
+   "t1": 16.8,
+   "text": "The man in black stares.",
+   "about": [
+    "hale"
+   ]
+  },
+  {
+   "t0": 17.0,
+   "t1": 19.4,
+   "text": "Then the door shuts on Hale.",
+   "about": [
+    "hale"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 18.8,
+   "cmd": "fill 2999 -60 8 3000 -59 8 minecraft:bricks"
+  }
+ ]
+}

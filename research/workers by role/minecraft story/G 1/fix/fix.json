@@ -1,0 +1,16 @@
+{
+ "looked": [
+  "walker",
+  "walker",
+  "camera"
+ ],
+ "seconds": 64.9,
+ "faults_before": 2,
+ "faults_after": 2,
+ "new_faults": [],
+ "applied": true,
+ "keys_changed": [
+  "actors",
+  "shots"
+ ]
+}

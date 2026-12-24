@@ -1,0 +1,25 @@
+p1 | person | MAX | red | - | r5 | culprit, told at the start
+p2 | person | ANA | blue | - | r5 | innocent
+p3 | person | BEN | green | - | r5 | innocent
+p4 | person | CAL | yellow | - | r5 | innocent
+p5 | person | DIO | violet | - | r5 | innocent
+a1 | walk | p1 | goes off through r2 | - | r1 | true
+a2 | work | p2 | chart screen | - | r2 | true
+a3 | work | p3 | bed with monitor | - | r4 | true
+a4 | work | p4 | crates | - | r6 | true
+a5 | light | - | goes out | - | - | true
+a6 | walk | p1 | r6 to r9 | - | r9 | true
+a7 | attack | p1 | lands | p5 | r9 | true
+a8 | light | - | comes back | - | - | true
+a9 | find | p2 | lying | p5 | r9 | true
+a10 | alarm | p2 | all to the meeting place | - | r5 | true
+c1 | claim | - | p3 was together with p5 before a5 | p3 | - | never shown in the reference
+c2 | claim | - | p3 was by himself at a5 | p3 | r4 | true
+v1 | vote | p1 | against | p3 | r5 | true
+v2 | vote | p2 | against | p3 | r5 | true
+v3 | vote | p4 | against | p3 | r5 | true
+v4 | vote | p3 | against | p4 | r5 | true
+o1 | out | p3 | most votes | - | - | was not guilty
+a11 | walk | p2 | r5 to r10, p1 behind | p1 | r10 | true
+a12 | attack | p1 | lands | p2 | r10 | true
+e1 | ending | p1 | culprit wins, p4 is left | - | - | true

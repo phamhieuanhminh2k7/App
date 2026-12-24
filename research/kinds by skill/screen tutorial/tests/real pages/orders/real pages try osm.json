@@ -1,0 +1,26 @@
+{
+ "title": "osm",
+ "start": "https://www.openstreetmap.org/#map=14/48.8566/2.3522",
+ "stage": [
+  800,
+  880
+ ],
+ "ready": "text=Layers",
+ "steps": [
+  {
+   "say": "Open *Layers* on the right.",
+   "do": "click",
+   "at": "text=Layers",
+   "see": "has=Cycl"
+  },
+  {
+   "say": "Choose the *Transport Map*.",
+   "do": "click",
+   "at": "has=Transport",
+   "see": {
+    "js": "location.hash.includes('layers=T')"
+   },
+   "look": "all"
+  }
+ ]
+}

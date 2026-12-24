@@ -1,0 +1,11 @@
+{
+ "set": "C",
+ "manager_model": "sonnet",
+ "look": "always",
+ "first": 0,
+ "before_manager": 0,
+ "manager": {
+  "ok": true
+ },
+ "final": 0
+}

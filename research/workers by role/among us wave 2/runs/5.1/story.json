@@ -1,0 +1,99 @@
+{
+ "tasks": [
+  {
+   "who": "LENA",
+   "room": "LAB",
+   "t0": 6.0,
+   "t1": 9.4
+  },
+  {
+   "who": "NORA",
+   "room": "BRIDGE",
+   "t0": 7.2,
+   "t1": 10.4
+  },
+  {
+   "who": "OSCAR",
+   "room": "REACTOR",
+   "t0": 8.4,
+   "t1": 11.4
+  },
+  {
+   "who": "KAI",
+   "room": "CANTEEN",
+   "t0": 9.6,
+   "t1": 12.4
+  },
+  {
+   "who": "DEV",
+   "room": "MEDBAY",
+   "t0": 10.8,
+   "t1": 13.4
+  }
+ ],
+ "lights": {
+  "off": 13.7,
+  "on": 17.9
+ },
+ "kill1": {
+  "t": 15.9,
+  "victim": "TOMAS",
+  "room": "OXYGEN"
+ },
+ "found": {
+  "t": 20.5,
+  "by": "DEV"
+ },
+ "meeting": {
+  "t": 22.4
+ },
+ "votes": [
+  {
+   "t": 31.8,
+   "who": "VIKTOR",
+   "for": "LENA"
+  },
+  {
+   "t": 32.6,
+   "who": "LENA",
+   "for": "VIKTOR"
+  },
+  {
+   "t": 33.4,
+   "who": "DEV",
+   "for": "LENA"
+  },
+  {
+   "t": 34.2,
+   "who": "OSCAR",
+   "for": "LENA"
+  },
+  {
+   "t": 35.0,
+   "who": "IRIS",
+   "for": "KAI"
+  },
+  {
+   "t": 35.8,
+   "who": "NORA",
+   "for": "KAI"
+  },
+  {
+   "t": 36.6,
+   "who": "KAI",
+   "for": "DEV"
+  }
+ ],
+ "eject": {
+  "t": 38.8,
+  "who": "LENA"
+ },
+ "kill2": {
+  "t": 50.3,
+  "victim": "IRIS",
+  "room": "STORAGE"
+ },
+ "end": {
+  "t": 53.3
+ }
+}

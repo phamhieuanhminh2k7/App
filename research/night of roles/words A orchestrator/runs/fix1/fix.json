@@ -1,0 +1,16 @@
+{
+ "note": "On the line about the tallest building, BUILDING should be the big word, not TALLER.",
+ "routed": {
+  "kind": "big_word",
+  "screen": 13,
+  "word": 67
+ },
+ "seat": "code only: the word gets its own line and the stress; no worker again",
+ "dollars": 0.00018,
+ "calls": 1,
+ "seconds": 9.9,
+ "screens_changed": [
+  13
+ ],
+ "faults": []
+}

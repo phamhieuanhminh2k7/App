@@ -1,0 +1,37 @@
+{
+ "faults_draft": [],
+ "repairs_making": [],
+ "faults_made": [],
+ "faults_fix_first": [
+  {
+   "file": "words.json",
+   "type": "covers crew",
+   "msg": "label \"BODY FOUND\" (y 200) covers green at t=14.7 (he is at screen y 143)"
+  }
+ ],
+ "faults_fixed": [
+  {
+   "file": "words.json",
+   "type": "covers crew",
+   "msg": "label \"BODY FOUND\" (y 200) covers green at t=14.7 (he is at screen y 143)"
+  }
+ ],
+ "fix_looked_again": [
+  "alone"
+ ],
+ "make": {
+  "calls": 1,
+  "dollars": 0.05713,
+  "seconds": 496.9,
+  "manager_share": 0.0,
+  "max_input": 3567
+ },
+ "fix": {
+  "calls": 1,
+  "dollars": 0.03923,
+  "seconds": 329.5,
+  "manager_share": 0.0,
+  "max_input": 7078
+ },
+ "set": "B"
+}

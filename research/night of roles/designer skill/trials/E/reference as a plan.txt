@@ -1,0 +1,40 @@
+# video 1: ability first last | role | way | words
+share_field 1 15 | now | wipe | In twenty twenty-five, ninety-seven of every hundred new cars sold in Norway had a plug.
+share_field 16 21 | then | wipe | Fourteen years earlier, it was one.
+line_run 22 30 | then | wipe | So how does a whole country change its mind?
+line_run 31 43 | then | stay | Slowly, at first. By twenty fifteen, twenty-two in a hundred. Then it tipped.
+line_run 44 51 | then | stay | Fifty-six in twenty nineteen. One year later, seventy-five.
+line_run 52 63 | others | wipe | Now look at the whole world. In the year Norway reached seventy-five,
+line_join 64 68 | others | stay | the world was at four.
+share_field 69 76 | others | wipe | And China? Take a guess. Not even six.
+share_field 77 91 | later | wipe | But five years later, China stood at fifty-three. More than half of all new cars.
+line_run 92 92 | later | wipe | Norway
+line_span 93 98 | later | stay | needed six years for that climb.
+line_span 99 101 | later | stay | China needed five.
+share_field 102 114 | doubt | wipe | This counts new cars sold, not the old ones still on the road.
+share_field 115 123 | now | wipe | But every old car was once a new one.
+# video 2: ability first last | role | way | words
+share_field 1 11 | now | wipe | Of a hundred children born today, fewer than four die young.
+share_field 12 25 | then | wipe | Around eighteen hundred, about forty-three of every hundred died before the age of five.
+line_run 26 41 | story | wipe | That is an average for the whole world, and for a long time it hardly moved.
+line_run 42 49 | story | stay | In nineteen hundred, it was still about forty-one.
+hold 50 52 | story | stay | Then it fell.
+line_run 53 59 | story | stay | By nineteen fifty, it was about twenty-five.
+hold 60 64 | story | stay | It did not stop there.
+line_run 65 72 | story | stay | In twenty twenty-four, it was fewer than four.
+pair_bars 73 84 | story | wipe | Set them side by side: about forty-three then, fewer than four now.
+line_run 85 90 | story | wipe | These are estimates, not exact counts,
+line_span 91 97 | story | stay | and the oldest ones are the roughest.
+share_field 98 108 | now | wipe | Nearly four in a hundred is still a great many children.
+share_field 109 121 | then | wipe | But what was once a common loss has become a much rarer one.
+# video 3: ability first last | role | way | words
+share_field 1 15 | now | wipe | In twenty twenty-five, ninety-seven of every hundred new cars sold in Norway had a plug.
+share_field 16 21 | then | wipe | Fourteen years earlier, it was one.
+question_card 22 30 | others | wipe | So how does a whole country change its mind?
+line_run 31 43 | then | wipe | Slowly, at first. By twenty fifteen, twenty-two in a hundred. Then it tipped.
+line_run 44 51 | then | stay | Fifty-six in twenty nineteen. One year later, seventy-five.
+pair_bars 52 68 | others | wipe | Now look at the whole world. In the year Norway reached seventy-five, the world was at four.
+question_card 69 73 | guess | wipe | And China? Take a guess.
+pair_bars 74 91 | then | wipe | Not even six. But five years later, China stood at fifty-three. More than half of all new cars.
+big_number 92 101 | then | wipe | Norway needed six years for that climb. China needed five.
+share_field 102 123 | doubt | wipe | This counts new cars sold, not the old ones still on the road. But every old car was once a new one.

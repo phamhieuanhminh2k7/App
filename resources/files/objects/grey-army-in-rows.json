@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "grey-army-in-rows.png",
+  "picture": [
+   1024,
+   502
+  ],
+  "stands": [
+   530.4,
+   326.8
+  ],
+  "object": [
+   40,
+   24,
+   963,
+   469
+  ],
+  "faces": "almost straight at the viewer, a little to the left"
+ },
+ "turned": {
+  "file": "grey-army-in-rows-turned.png",
+  "picture": [
+   1024,
+   600
+  ],
+  "stands": [
+   508.7,
+   350.4
+  ],
+  "object": [
+   38,
+   24,
+   983,
+   563
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

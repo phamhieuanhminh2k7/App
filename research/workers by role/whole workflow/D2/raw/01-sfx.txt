@@ -1,0 +1,1 @@
+[{"event": "ev_02", "sound": "standin-coin-clink"}, {"event": "ev_06", "sound": "standin-murmur"}, {"event": "ev_09", "sound": "standin-footsteps"}, {"event": "ev_10", "sound": "standin-paper-flip"}, {"event": "ev_15", "sound": "standin-door-shut"}, {"event": "ev_16", "sound": "standin-soft-chime"}]

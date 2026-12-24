@@ -1,0 +1,839 @@
+[
+ {
+  "id": "meadow-day",
+  "section": "places",
+  "what": "a green meadow with hills at noon",
+  "looks": "Bright green meadow with grass tufts, layered pine hills, blue sky, yellow sun upper middle, white cloud right, dark leaf branch top right.",
+  "mood": [
+   "cheerful",
+   "fresh"
+  ],
+  "words": [
+   "field",
+   "outdoors",
+   "countryside",
+   "nature",
+   "spring",
+   "sunny",
+   "grass",
+   "park"
+  ],
+  "fits": "Any happy outdoor scene where an actor stands on grass.",
+  "not_for": "Indoor, city, night or gloomy moments.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "outdoors(g, { hour: 12, season: 1, cut: false }, (g, L) => { });"
+  },
+  "size": {
+   "place": "actor stands on grass around y 1450 to 1700, open middle; sun near (490, 360)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "hour (0 to 24) and season (0 to 4) change light and colours; the room takes a wall colour",
+  "picture": "pictures/meadow-day.jpg",
+  "bytes": 13338,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "house-in-summer",
+  "section": "places",
+  "what": "a landscape with a house, summer day",
+  "looks": "Sunny meadow with a small red-roofed cream house at right; below it the soil is cut open with stones and a pink worm.",
+  "mood": [
+   "cheerful",
+   "curious"
+  ],
+  "words": [
+   "cottage",
+   "home",
+   "soil",
+   "countryside",
+   "garden",
+   "earthworm",
+   "ground",
+   "sunny"
+  ],
+  "fits": "Home in the country, or what lies under a house and garden.",
+  "not_for": "Stories needing a large house or plain solid ground below.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "outdoors(g, { hour: 12, season: 1, house: [850, 190] }, (g, L) => { });"
+  },
+  "size": {
+   "place": "house near (840, 1240); room for actor on grass left, feet near y 1380; soil below y 1500",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "hour (0 to 24) and season (0 to 4) change light and colours; the room takes a wall colour",
+  "picture": "pictures/house-in-summer.jpg",
+  "bytes": 15166,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "meadow-evening",
+  "section": "places",
+  "what": "a landscape at sunset, warm orange light",
+  "looks": "Meadow and pine hills under a purple-to-orange sky, pale pink cloud, plum leaves and grass in front; sun almost hidden behind a hill.",
+  "mood": [
+   "warm",
+   "peaceful"
+  ],
+  "words": [
+   "dusk",
+   "sundown",
+   "twilight",
+   "goodbye",
+   "ending",
+   "countryside",
+   "orange",
+   "nostalgia"
+  ],
+  "fits": "Endings, evenings, farewells and quiet thoughtful moments spent outdoors.",
+  "not_for": "Noon, morning energy, or when a visible sun is needed.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "outdoors(g, { hour: 18.8, season: 1, cut: false }, (g, L) => { });"
+  },
+  "size": {
+   "place": "actor stands on grass around y 1450 to 1700, open middle; sky free above y 900",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "hour (0 to 24) and season (0 to 4) change light and colours; the room takes a wall colour",
+  "picture": "pictures/meadow-evening.jpg",
+  "bytes": 13239,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "house-at-night",
+  "section": "places",
+  "what": "a landscape at night with stars and lit windows",
+  "looks": "Dark blue starry sky with full moon; a small house with one lit window at right, cut soil with stones and worm below.",
+  "mood": [
+   "quiet",
+   "cosy"
+  ],
+  "words": [
+   "moonlight",
+   "sleep",
+   "evening",
+   "cottage",
+   "home",
+   "stars",
+   "dark",
+   "countryside"
+  ],
+  "fits": "Night, sleep, being at home late, things happening underground.",
+  "not_for": "Daytime scenes; dark items would vanish against it.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "outdoors(g, { hour: 23, season: 1, house: [850, 190] }, (g, L) => { });"
+  },
+  "size": {
+   "place": "moon near (390, 470); house near (840, 1240); actor feet near y 1380 left",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "hour (0 to 24) and season (0 to 4) change light and colours; the room takes a wall colour",
+  "picture": "pictures/house-at-night.jpg",
+  "bytes": 11245,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "winter-snow",
+  "section": "places",
+  "what": "a snowy landscape in winter",
+  "looks": "White snowfield with grass tufts and pale pine hills, falling flakes, blue sky with bright sun, a thin bare curved branch top right.",
+  "mood": [
+   "crisp",
+   "cold"
+  ],
+  "words": [
+   "cold",
+   "december",
+   "christmas",
+   "frost",
+   "season",
+   "ice",
+   "chill",
+   "flakes"
+  ],
+  "fits": "Winter, cold weather, holidays, the turn of the year.",
+  "not_for": "Grim blizzards; sunny blue sky keeps it cheerful.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "outdoors(g, { hour: 12, season: 3, cut: false }, (g, L) => { });"
+  },
+  "size": {
+   "place": "actor stands on snow around y 1500 to 1750, open middle; sun near (490, 360)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "hour (0 to 24) and season (0 to 4) change light and colours; the room takes a wall colour",
+  "picture": "pictures/winter-snow.jpg",
+  "bytes": 13184,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "autumn-meadow",
+  "section": "places",
+  "what": "an autumn landscape in brown and orange",
+  "looks": "Tan-brown meadow with grass tufts, muted green pine hills, blue sky, yellow sun, white cloud, dark green leaf branch top right.",
+  "mood": [
+   "mild",
+   "dry"
+  ],
+  "words": [
+   "fall",
+   "harvest",
+   "field",
+   "savanna",
+   "dry",
+   "october",
+   "countryside",
+   "drought"
+  ],
+  "fits": "Autumn, harvest time, or a scene on dry open land outdoors.",
+  "not_for": "Vivid autumn mood: leaves and hills stay green.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "outdoors(g, { hour: 14, season: 2, cut: false }, (g, L) => { });"
+  },
+  "size": {
+   "place": "actor stands on field around y 1450 to 1700, open middle; sun near (610, 380)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "hour (0 to 24) and season (0 to 4) change light and colours; the room takes a wall colour",
+  "picture": "pictures/autumn-meadow.jpg",
+  "bytes": 13878,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "city-street",
+  "section": "places",
+  "what": "a city street with houses, by day",
+  "looks": "Row of orange, yellow, pink and green buildings with striped awnings, pavement, grey road with dashed line, dark street lamp left, sun.",
+  "mood": [
+   "lively",
+   "cheerful"
+  ],
+  "words": [
+   "town",
+   "shops",
+   "downtown",
+   "urban",
+   "road",
+   "buildings",
+   "neighbourhood",
+   "commute"
+  ],
+  "fits": "Town life, shopping, work, travel on an ordinary day.",
+  "not_for": "Nature, indoor scenes, or a busy crowded metropolis.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "city(g, { hour: 12 }, (g, L) => { });"
+  },
+  "size": {
+   "place": "actor on pavement near y 1280 or on road y 1700; buildings between y 450 and 1280",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "hour (0 to 24) and season (0 to 4) change light and colours; the room takes a wall colour",
+  "picture": "pictures/city-street.jpg",
+  "bytes": 22213,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "city-street-night",
+  "section": "places",
+  "what": "a city street at night with lit windows",
+  "looks": "Dark street with lit yellow windows, moon, glowing street lamp at left, a red car with headlight entering at the lower left edge.",
+  "mood": [
+   "quiet",
+   "urban"
+  ],
+  "words": [
+   "town",
+   "downtown",
+   "traffic",
+   "evening",
+   "headlights",
+   "urban",
+   "nightlife",
+   "road"
+  ],
+  "fits": "Late work, night in town, coming home, city after dark.",
+  "not_for": "Daytime; car is half outside the frame in this still.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "city(g, { hour: 23 }, (g, L) => { });"
+  },
+  "size": {
+   "place": "lamp light near (150, 400); road room y 1500 to 1900; car near (80, 1720)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "hour (0 to 24) and season (0 to 4) change light and colours; the room takes a wall colour",
+  "picture": "pictures/city-street-night.jpg",
+  "bytes": 20893,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "underground",
+  "section": "places",
+  "what": "the earth cut open below a meadow",
+  "looks": "Meadow and pine hills on the upper third; below, a large cross-section of brown soil with grey stones and one pink worm.",
+  "mood": [
+   "curious"
+  ],
+  "words": [
+   "soil",
+   "earth",
+   "roots",
+   "cutaway",
+   "geology",
+   "buried",
+   "dirt",
+   "below"
+  ],
+  "fits": "Explaining roots, pipes, burrows, fossils or anything buried.",
+  "not_for": "Scenes that stay above ground; little sky room.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "underground(g, { land: 760 }, (g, L) => { });"
+  },
+  "size": {
+   "place": "ground line y 780; free soil from y 850 to 1600 for drawings; worm near (840, 1650)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "hour (0 to 24) and season (0 to 4) change light and colours; the room takes a wall colour",
+  "picture": "pictures/underground.jpg",
+  "bytes": 11868,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "underwater",
+  "section": "places",
+  "what": "under water, with light from above, plants and fish",
+  "looks": "Turquoise water with slanting light beams, bubbles, small faint fish, sandy floor with stones, pink coral, yellow starfish and seaweed.",
+  "mood": [
+   "calm",
+   "fresh"
+  ],
+  "words": [
+   "ocean",
+   "sea",
+   "aquarium",
+   "diving",
+   "reef",
+   "swimming",
+   "marine",
+   "beach"
+  ],
+  "fits": "Sea life, swimming, diving, anything about the ocean.",
+  "not_for": "Deep danger or darkness; fish are barely visible.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "underwater(g, { deep: .25 }, (g, L) => { });"
+  },
+  "size": {
+   "place": "open water y 200 to 1400 for actors; sand floor from y 1580",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "hour (0 to 24) and season (0 to 4) change light and colours; the room takes a wall colour",
+  "picture": "pictures/underwater.jpg",
+  "bytes": 13490,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "deep-sea",
+  "section": "places",
+  "what": "the dark deep sea",
+  "looks": "Dark navy water with faint light beams, bubbles, dim fish, shadowy rocks, sandy floor with stone, coral, starfish and seaweed.",
+  "mood": [
+   "mysterious",
+   "quiet"
+  ],
+  "words": [
+   "ocean",
+   "abyss",
+   "depth",
+   "diving",
+   "trench",
+   "marine",
+   "darkness",
+   "pressure"
+  ],
+  "fits": "Ocean depths, mystery, sinking, what lies far below.",
+  "not_for": "Truly lightless abyss: beams and sand stay visible.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "underwater(g, { deep: .95 }, (g, L) => { });"
+  },
+  "size": {
+   "place": "open water y 200 to 1500; floor from y 1620",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "hour (0 to 24) and season (0 to 4) change light and colours; the room takes a wall colour",
+  "picture": "pictures/deep-sea.jpg",
+  "bytes": 11443,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "space-over-planet",
+  "section": "places",
+  "what": "space with stars above a planet",
+  "looks": "Purple-navy starry sky with a small ringed pink planet upper left and the curved blue edge of a big planet at the bottom.",
+  "mood": [
+   "vast",
+   "calm"
+  ],
+  "words": [
+   "universe",
+   "galaxy",
+   "cosmos",
+   "orbit",
+   "astronomy",
+   "stars",
+   "saturn",
+   "astronaut"
+  ],
+  "fits": "Space, big scale, orbit, ideas far above the earth.",
+  "not_for": "Ground action; bottom globe has no continents.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "space(g, { below: \"planet\" }, (g, L) => { });"
+  },
+  "size": {
+   "place": "ringed planet near (230, 470); free space y 600 to 1500; globe top y 1530",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "hour (0 to 24) and season (0 to 4) change light and colours; the room takes a wall colour",
+  "picture": "pictures/space-over-planet.jpg",
+  "bytes": 8809,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "space-over-moon",
+  "section": "places",
+  "what": "space with stars above the surface of the moon",
+  "looks": "Starry purple sky with ringed pink planet and the earth, above a grey cratered moon surface filling the lower third.",
+  "mood": [
+   "vast",
+   "quiet"
+  ],
+  "words": [
+   "lunar",
+   "astronaut",
+   "cosmos",
+   "universe",
+   "craters",
+   "earth",
+   "rocket",
+   "landing"
+  ],
+  "fits": "Moon landing, looking back at earth, space exploration.",
+  "not_for": "Stories on other planets; earth is large and prominent.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "space(g, { below: \"moon\" }, (g, L) => { });"
+  },
+  "size": {
+   "place": "earth near (800, 640); actor stands on moon around y 1550 to 1750",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "hour (0 to 24) and season (0 to 4) change light and colours; the room takes a wall colour",
+  "picture": "pictures/space-over-moon.jpg",
+  "bytes": 12135,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "living-room-day",
+  "section": "places",
+  "what": "a living room with a window, by day",
+  "looks": "Cream living room with red-curtained window, framed picture, bookshelf, floor lamp, blue oval rug, grey armchair corner and green plant.",
+  "mood": [
+   "cosy",
+   "bright"
+  ],
+  "words": [
+   "home",
+   "lounge",
+   "apartment",
+   "indoors",
+   "sofa",
+   "house",
+   "family",
+   "relaxing"
+  ],
+  "fits": "Everyday home scenes, talking, reading, a normal day indoors.",
+  "not_for": "Outdoors, offices; lower corners are taken by furniture.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "room(g, { hour: 14 }, (g, L) => { });"
+  },
+  "size": {
+   "place": "actor stands on rug around y 1400, between x 200 and 850",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "hour (0 to 24) and season (0 to 4) change light and colours; the room takes a wall colour",
+  "picture": "pictures/living-room-day.jpg",
+  "bytes": 21735,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "living-room-lamp",
+  "section": "places",
+  "what": "a living room in the evening with the lamp on",
+  "looks": "The same living room dimmed blue-grey, moon in the window, the floor lamp casting a warm cone of light at right.",
+  "mood": [
+   "cosy",
+   "quiet"
+  ],
+  "words": [
+   "evening",
+   "night",
+   "home",
+   "lounge",
+   "relaxing",
+   "bedtime",
+   "indoors",
+   "late"
+  ],
+  "fits": "Late evening at home, someone thinking alone or winding down.",
+  "not_for": "Dark-clothed actors at left would get lost.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "room(g, { hour: 21, lamp: 1 }, (g, L) => { });"
+  },
+  "size": {
+   "place": "lamp near (970, 850); actor on rug around y 1400, best right of middle",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "hour (0 to 24) and season (0 to 4) change light and colours; the room takes a wall colour",
+  "picture": "pictures/living-room-lamp.jpg",
+  "bytes": 14728,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "kitchen",
+  "section": "places",
+  "what": "a kitchen with a stove, counter and window",
+  "looks": "Kitchen with window, teal cupboards, sink, stove with red pot, open stocked fridge at right, checkered floor, fruit bowl in front.",
+  "mood": [
+   "homely",
+   "bright"
+  ],
+  "words": [
+   "cooking",
+   "food",
+   "home",
+   "meal",
+   "chef",
+   "recipe",
+   "fruit",
+   "groceries"
+  ],
+  "fits": "Cooking, eating, storing food, or an ordinary morning at home.",
+  "not_for": "Restaurant scenes; right edge and lower left are crowded.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "kitchen(g, { fridge: true }, (g, L) => { });"
+  },
+  "size": {
+   "place": "actor stands on floor around y 1600, x 300 to 750; fridge near (1000, 950)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "hour (0 to 24) and season (0 to 4) change light and colours; the room takes a wall colour",
+  "picture": "pictures/kitchen.jpg",
+  "bytes": 20436,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "kitchen-table",
+  "section": "places",
+  "what": "a kitchen table seen close, room for something on it",
+  "looks": "Kitchen behind a near wooden table with blue dotted cloth; window, teal cupboards, red hanging lamp, closed white fridge at right.",
+  "mood": [
+   "homely"
+  ],
+  "words": [
+   "cooking",
+   "counter",
+   "meal",
+   "breakfast",
+   "food",
+   "dining",
+   "recipe",
+   "tabletop"
+  ],
+  "fits": "Showing food or an object on the table, talking over a meal.",
+  "not_for": "Full-body actors: table hides the lower part.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "kitchen(g, { table: {} }, (g, L) => { });"
+  },
+  "size": {
+   "place": "table top near y 1220, free above it for an item around (540, 1100)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "hour (0 to 24) and season (0 to 4) change light and colours; the room takes a wall colour",
+  "picture": "pictures/kitchen-table.jpg",
+  "bytes": 19367,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "paper-sheet",
+  "section": "places",
+  "what": "a sheet of squared paper to draw a diagram on",
+  "looks": "Cream squared paper taped on a wooden desk, handwritten title 'how it works' underlined red, pencil, eraser and steaming red mug below.",
+  "mood": [
+   "studious",
+   "tidy"
+  ],
+  "words": [
+   "notebook",
+   "explanation",
+   "diagram",
+   "lesson",
+   "notes",
+   "study",
+   "desk",
+   "sketch"
+  ],
+  "fits": "Explaining steps or a mechanism with drawings added on top.",
+  "not_for": "Videos needing another title or a non-English one, if fixed.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "paper(g, { title: \"how it works\", kind: \"grid\" }, (g, L) => { });"
+  },
+  "size": {
+   "place": "free area x 80 to 1000, y 280 to 1300; title near (540, 160)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "hour (0 to 24) and season (0 to 4) change light and colours; the room takes a wall colour",
+  "picture": "pictures/paper-sheet.jpg",
+  "bytes": 19065,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "school-board",
+  "section": "places",
+  "what": "a green school board to draw a diagram on",
+  "looks": "Green squared chalkboard with wooden frame on a desk, white title 'how it works', pencil, eraser and steaming red mug below.",
+  "mood": [
+   "studious"
+  ],
+  "words": [
+   "chalkboard",
+   "blackboard",
+   "lesson",
+   "classroom",
+   "teaching",
+   "diagram",
+   "explanation",
+   "teacher"
+  ],
+  "fits": "Teaching moments, lessons and diagrams drawn in light colours.",
+  "not_for": "Dark drawings; the built-in title may not suit.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "paper(g, { title: \"how it works\", board: true }, (g, L) => { });"
+  },
+  "size": {
+   "place": "free area x 80 to 1000, y 280 to 1300; title near (540, 160)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "hour (0 to 24) and season (0 to 4) change light and colours; the room takes a wall colour",
+  "picture": "pictures/school-board.jpg",
+  "bytes": 17085,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "inside-blood-vessel",
+  "section": "places",
+  "what": "the inside of a blood vessel, red cells rush by",
+  "looks": "Red tunnel of darkening rings seen head on, many red blood cells scattered and shrinking towards the dark centre.",
+  "mood": [
+   "intense",
+   "scientific"
+  ],
+  "words": [
+   "artery",
+   "vein",
+   "circulation",
+   "body",
+   "medical",
+   "health",
+   "biology",
+   "cells"
+  ],
+  "fits": "Blood flow, health, medicine, a journey inside the body.",
+  "not_for": "Squeamish or gentle moments; no actor ground.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "blood(g, {}, (g, L) => { });"
+  },
+  "size": {
+   "place": "whole picture; centre of tunnel near (540, 800)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "hour (0 to 24) and season (0 to 4) change light and colours; the room takes a wall colour",
+  "picture": "pictures/inside-blood-vessel.jpg",
+  "bytes": 10597,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ }
+]

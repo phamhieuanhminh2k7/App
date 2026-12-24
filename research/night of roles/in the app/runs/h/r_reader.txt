@@ -1,0 +1,1 @@
+The reader tables now match every director line. Phrase 19's key word is back to "No", as the director asked, and its volume stays loud. Each quiet phrase (4, 6, 9, 18) is marked quiet, and the other phrases carry the key words and loud volumes the director specified.

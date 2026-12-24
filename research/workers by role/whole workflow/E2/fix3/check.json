@@ -1,0 +1,212 @@
+{
+ "n": 0,
+ "faults": [],
+ "cues": [
+  {
+   "event": "ev_01",
+   "sound": "standin-low-thud",
+   "at": 2.14
+  },
+  {
+   "event": "ev_02",
+   "sound": "standin-coin-clink",
+   "at": 5.38
+  },
+  {
+   "event": "ev_09",
+   "sound": "standin-murmur",
+   "at": 21.27
+  },
+  {
+   "event": "ev_12",
+   "sound": "standin-footsteps",
+   "at": 31.45
+  },
+  {
+   "event": "ev_14",
+   "sound": "standin-paper-flip",
+   "at": 36.15
+  },
+  {
+   "event": "ev_17",
+   "sound": "standin-door-shut",
+   "at": 45.2
+  },
+  {
+   "event": "ev_19",
+   "sound": "standin-soft-chime",
+   "at": 53.13
+  }
+ ],
+ "events": [
+  "ev_01 line 1 \"die\" 2.1s bank: The big blue bank, about 560 wide, standing bright on the left, suddenly shudders, goes dim and shows a crack, then recovers as the line ends, so the viewer fears it can die. -> drawn 2.2s x 77..644 y 436..1003",
+  "ev_02 line 2 \"100\" 5.4s money: A large bundle of notes, about 250 wide, flies from Mia at bottom left through the door into the cash store: her 100 goes into the bank. -> drawn 5.2s x 131..388 y 1131..1228",
+  "ev_03 line 2 \"keeps\" 6.9s bank: The cash store window, 320 wide, shows ten slots with only one filled by a small stack: the bank keeps a tenth. -> drawn 6.8s x 196..523 y 676..873",
+  "ev_04 line 2 \"10\" 7.9s labels: A large label at the top reads KEEPS 10. -> drawn 7.8s x 301..778 y 176..323",
+  "ev_05 line 3 \"lends\" 8.6s money: A thick stream of nine bundles leaves the store to the right column and becomes a house above and a shop below, each about 260 wide: the rest is lent out. -> drawn 8.4s x 466..1013 y 456..970",
+  "ev_06 line 3 \"90\" 10.3s labels: A large label at the top reads LENDS 90. -> drawn 10.2s x 301..778 y 176..323",
+  "ev_07 line 4 \"few\" 13.0s people: Only two calm people, about 270 tall, walk to the door on the pavement and leave content while Mia waits relaxed: only a few ask at once. -> drawn 12.8s x 707..913 y 1077..1347",
+  "ev_08 line 5 \"back\" 16.8s money: A big padlock snaps onto the house and the shop in the right column, and a coin tugging toward the bank springs back: the money is stuck there. -> drawn 16.6s x 854..1036 y 654..808",
+  "ev_09 line 6 \"bad\" 21.3s people: A dark storm-like rumour bubble, about 300 wide, with a lightning shape and no words, passes over several people in the pavement zone; they and Mia turn worried. -> drawn 21.2s x 467..857 y 1062..1327",
+  "ev_10 line 7 \"first\" 27.1s people: A queue of people forms from below the door to the right; the front one comes away happy and those at the back look anxious. -> drawn 27.2s x 376..488 y 1094..1347",
+  "ev_11 line 7 \"everything\" 27.8s money: A fat bag of cash, about 250 wide, comes out of the door to the front person and leaves with them to the right: the first get all of it. -> drawn 27.6s x 251..508 y 931..1068",
+  "ev_12 line 8 \"hurries\" 31.4s people: Mia, alarmed, dashes from the left into the queue with speed lines and others run in behind her: everybody hurries. -> drawn 31.2s x 22..174 y 1074..1337",
+  "ev_13 line 9 \"queue\" 34.6s people: Newcomers at the right edge point at the queue and join it until it fills the pavement width, packed in two rows: the queue itself draws more people. -> drawn 34.6s x 627..1013 y 1219..1276",
+  "ev_14 line 9 \"news\" 36.1s labels: A large label at the top reads BANK RUN. -> drawn 36.0s x 237..842 y 156..343",
+  "ev_15 line 10 \"cash\" 40.1s bank: The stack in the cash store drains away and the store window stands empty and dark. -> drawn 40.0s x 196..523 y 676..873",
+  "ev_16 line 10 \"sell\" 41.4s money: A house, about 300 wide, appears in the right column with a blank sale tag, shrinks sharply and drops only a few coins toward the store: sold fast at a loss. -> drawn 41.2s x 706..1043 y 616..853",
+  "ev_17 line 11 \"fail\" 45.2s bank: A big crack splits the whole bank from roof to door, it tilts and greys a little while staying recognisably blue: a healthy bank is failing. -> drawn 45.2s x 281..299 y 430..449",
+  "ev_18 line 12 \"insurance\" 49.4s money: A large shield with a tick, about 300 wide, rises in the upper right column with a small coin stack inside under a limit line: savings are promised up to a limit. -> drawn 49.2s x 706..1033 y 746..1053",
+  "ev_19 line 12 \"limit\" 53.1s labels: A label at the top reads INSURED UP TO A LIMIT. -> drawn 53.0s x 300..779 y 218..281",
+  "ev_20 line 13 \"lend\" 55.2s money: A broad stream of big cash bundles, at least 260 wide, pours from the lower right column, below the shield, into the cash store: the central bank lends cash. -> drawn 55.0s x 811..908 y 871..928",
+  "ev_21 line 13 \"cash\" 55.7s bank: The cash store fills up again, the crack closes and the bank stands upright and bright. -> drawn 55.6s x 196..523 y 676..873",
+  "ev_22 line 14 \"run\" 58.9s people: The queue breaks up and people stroll away calm, while Mia returns to her place at bottom left, about 280 tall, smiling: no reason to run. -> drawn 58.8s x 547..957 y 1051..1337"
+ ],
+ "colours": {
+  "bank": [
+   36,
+   87,
+   166
+  ],
+  "mia": [
+   55,
+   38,
+   32
+  ],
+  "people": [
+   41,
+   34,
+   52
+  ],
+  "ev_01": [
+   0,
+   0,
+   0
+  ],
+  "ev_02": [
+   46,
+   158,
+   91
+  ],
+  "ev_03": [
+   22,
+   56,
+   102
+  ],
+  "ev_04": [
+   255,
+   253,
+   247
+  ],
+  "ev_05": [
+   46,
+   158,
+   91
+  ],
+  "ev_06": [
+   255,
+   253,
+   247
+  ],
+  "ev_07": [
+   41,
+   34,
+   52
+  ],
+  "ev_08": [
+   46,
+   158,
+   91
+  ],
+  "ev_09": [
+   41,
+   34,
+   52
+  ],
+  "ev_10": [
+   41,
+   34,
+   52
+  ],
+  "ev_11": [
+   46,
+   158,
+   91
+  ],
+  "ev_12": [
+   41,
+   34,
+   52
+  ],
+  "ev_13": [
+   41,
+   34,
+   52
+  ],
+  "ev_14": [
+   255,
+   253,
+   247
+  ],
+  "ev_15": [
+   22,
+   56,
+   102
+  ],
+  "ev_16": [
+   46,
+   158,
+   91
+  ],
+  "ev_18": [
+   46,
+   158,
+   91
+  ],
+  "ev_19": [
+   255,
+   253,
+   247
+  ],
+  "ev_20": [
+   46,
+   158,
+   91
+  ],
+  "ev_21": [
+   22,
+   56,
+   102
+  ],
+  "ev_22": [
+   41,
+   34,
+   52
+  ]
+ },
+ "texts": [
+  "100",
+  "KEEPS 10",
+  "LENDS 90",
+  "CASH",
+  "BANK RUN",
+  "✓",
+  "INSURED UP TO A LIMIT"
+ ],
+ "stills": [
+  19,
+  19,
+  11,
+  21,
+  28,
+  25,
+  23,
+  16,
+  18,
+  29,
+  21,
+  25,
+  13,
+  26
+ ]
+}

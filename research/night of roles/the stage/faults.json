@@ -1,0 +1,1260 @@
+{
+ "A v1 (words only)": {
+  "EMPTY": [
+   [
+    10.5,
+    11.6,
+    "used 7%"
+   ],
+   [
+    12.3,
+    13.3,
+    "used 3%"
+   ],
+   [
+    15.3,
+    16.3,
+    "used 3%"
+   ],
+   [
+    17.3,
+    19.8,
+    "used 2%"
+   ],
+   [
+    33.7,
+    35.2,
+    "used 1%"
+   ],
+   [
+    36.2,
+    38.3,
+    "used 2%"
+   ],
+   [
+    39.4,
+    41.8,
+    "used 1%"
+   ]
+  ],
+  "LONE": [
+   [
+    36.2,
+    36.5,
+    "'AND' alone"
+   ]
+  ],
+  "STILL": [],
+  "TIMING": [
+   [
+    7.6,
+    8.7,
+    "'doubles' 1.1 s before it is heard"
+   ]
+  ],
+  "DOUBLE": [
+   [
+    8.7,
+    9.9,
+    "'doubles' 2 times (screen 6)"
+   ]
+  ],
+  "LEFTOVER": [
+   [
+    20.9,
+    21.2,
+    "'TEN: AS WIDE AS YOUR HAND.' of screen 12 still there"
+   ]
+  ],
+  "BLANK": [],
+  "STATE": [],
+  "TINY": [],
+  "OVER": [],
+  "CUT": []
+ },
+ "A v2": {
+  "EMPTY": [
+   [
+    17.4,
+    19.0,
+    "used 1%"
+   ],
+   [
+    36.2,
+    38.3,
+    "used 0%"
+   ]
+  ],
+  "LONE": [],
+  "STILL": [],
+  "TIMING": [
+   [
+    0.1,
+    0.7,
+    "'paper.' 0.6 s before it is heard"
+   ],
+   [
+    19.3,
+    20.4,
+    "'hand.' 1.1 s before it is heard"
+   ],
+   [
+    21.5,
+    23.0,
+    "'building' 1.5 s before it is heard"
+   ]
+  ],
+  "DOUBLE": [
+   [
+    0.7,
+    1.3,
+    "'paper' 2 times (screen 1)"
+   ],
+   [
+    14.3,
+    15.3,
+    "'paper' 2 times (screen 9)"
+   ],
+   [
+    7.3,
+    7.7,
+    "'8' 2 times (screen 5)"
+   ],
+   [
+    9.2,
+    10.5,
+    "'fold' 2 times (screen 6)"
+   ],
+   [
+    24.1,
+    24.5,
+    "'fold' 2 times (screen 14)"
+   ],
+   [
+    20.4,
+    21.0,
+    "'hand' 2 times (screen 12)"
+   ],
+   [
+    23.0,
+    24.5,
+    "'building' 2 times (screen 13)"
+   ],
+   [
+    24.1,
+    24.5,
+    "'23' 2 times (screen 14)"
+   ],
+   [
+    25.3,
+    26.3,
+    "'30' 2 times (screen 14)"
+   ]
+  ],
+  "LEFTOVER": [
+   [
+    24.1,
+    24.5,
+    "'FOLD 23 BUILDING TWENTY-THREE:' of screen 13 still there"
+   ]
+  ],
+  "BLANK": [],
+  "STATE": [],
+  "TINY": [
+   [
+    7.7,
+    10.5,
+    "'fold' 51 px high"
+   ],
+   [
+    41.1,
+    41.9,
+    "'still' 50 px high; 'thing' 50 px high; 'looks' 50 px high"
+   ]
+  ],
+  "OVER": [],
+  "CUT": [
+   [
+    15.6,
+    16.7,
+    "'x2' 75% outside"
+   ]
+  ]
+ },
+ "A second (Sonnet)": {
+  "EMPTY": [
+   [
+    3.0,
+    4.1,
+    "used 2%"
+   ],
+   [
+    9.1,
+    10.5,
+    "used 1%"
+   ],
+   [
+    13.2,
+    15.4,
+    "used 4%"
+   ],
+   [
+    20.3,
+    21.4,
+    "used 7%"
+   ],
+   [
+    31.5,
+    32.5,
+    "used 7%"
+   ]
+  ],
+  "LONE": [
+   [
+    3.0,
+    3.3,
+    "'IT' alone"
+   ],
+   [
+    9.1,
+    9.4,
+    "'HER' alone"
+   ],
+   [
+    10.5,
+    10.9,
+    "'ONE' alone"
+   ],
+   [
+    13.3,
+    13.6,
+    "'SHE' alone"
+   ],
+   [
+    20.4,
+    20.7,
+    "'THEN' alone"
+   ]
+  ],
+  "STILL": [],
+  "TIMING": [
+   [
+    8.7,
+    9.0,
+    "'in' is gone after 0.3 s"
+   ],
+   [
+    22.3,
+    22.6,
+    "'nectar' is gone after 0.3 s"
+   ]
+  ],
+  "DOUBLE": [],
+  "LEFTOVER": [
+   [
+    13.0,
+    13.3,
+    "'ONE JAR TAKES 2 MILLION FLOWER' of screen 6 still there"
+   ],
+   [
+    20.1,
+    20.4,
+    "'200/S HER WINGS BEAT TWO 200 T' of screen 8 still there"
+   ]
+  ],
+  "BLANK": [],
+  "STATE": [],
+  "TINY": [
+   [
+    12.1,
+    13.3,
+    "'million' 50 px high; 'flowers' 50 px high"
+   ]
+  ],
+  "OVER": [],
+  "CUT": []
+ },
+ "B v2": {
+  "EMPTY": [
+   [
+    28.6,
+    29.8,
+    "used 3%"
+   ]
+  ],
+  "LONE": [],
+  "STILL": [],
+  "TIMING": [
+   [
+    10.2,
+    11.7,
+    "'memory.' 1.5 s before it is heard"
+   ],
+   [
+    14.5,
+    15.9,
+    "'list' 1.4 s before it is heard"
+   ],
+   [
+    36.7,
+    37.6,
+    "'exam.' 0.9 s before it is heard"
+   ]
+  ],
+  "DOUBLE": [
+   [
+    7.0,
+    8.3,
+    "'memory' 2 times (screen 4)"
+   ],
+   [
+    11.7,
+    12.2,
+    "'memory' 2 times (screen 6)"
+   ],
+   [
+    15.9,
+    16.6,
+    "'list' 2 times (screen 8)"
+   ],
+   [
+    23.0,
+    23.4,
+    "'today' 2 times (screen 11)"
+   ],
+   [
+    36.2,
+    36.7,
+    "'similar' 2 times (screen 16)"
+   ],
+   [
+    37.6,
+    38.5,
+    "'exam' 2 times (screen 17)"
+   ]
+  ],
+  "LEFTOVER": [],
+  "BLANK": [],
+  "STATE": [],
+  "TINY": [
+   [
+    21.4,
+    23.4,
+    "'anotherday' 39 px high; 'today' 44 px high"
+   ],
+   [
+    28.6,
+    34.6,
+    "'oneblock' 46 px high; 'percent' 51 px high; 'left' 53 px high; 'block' 52 px high; 'one' 52 px high; 'about' 52 px high; 'remembered' 51 px high; 'spreadout' 46 px high; 'out' 52 px high; 'spread' 47 px high; 'those' 54 px high; 'are' 52 px high; 'averages' 52 px high"
+   ],
+   [
+    35.3,
+    36.7,
+    "'wordlists' 50 px high"
+   ],
+   [
+    43.9,
+    46.2,
+    "'later' 43 px high; 'now' 44 px high"
+   ]
+  ],
+  "OVER": [],
+  "CUT": []
+ },
+ "B second": {
+  "EMPTY": [
+   [
+    9.0,
+    11.6,
+    "used 3%"
+   ]
+  ],
+  "LONE": [],
+  "STILL": [],
+  "TIMING": [],
+  "DOUBLE": [],
+  "LEFTOVER": [],
+  "BLANK": [],
+  "STATE": [],
+  "TINY": [],
+  "OVER": [],
+  "CUT": []
+ },
+ "C v2": {
+  "EMPTY": [
+   [
+    36.2,
+    38.2,
+    "used 4%"
+   ],
+   [
+    39.8,
+    41.3,
+    "used 8%"
+   ]
+  ],
+  "LONE": [],
+  "STILL": [],
+  "TIMING": [
+   [
+    22.1,
+    22.7,
+    "'tallest' 0.6 s before it is heard"
+   ],
+   [
+    22.4,
+    23.0,
+    "'building' 0.6 s before it is heard"
+   ],
+   [
+    38.8,
+    40.3,
+    "'thing' 1.5 s before it is heard"
+   ]
+  ],
+  "DOUBLE": [
+   [
+    15.7,
+    16.2,
+    "'2' 2 times (screen 10)"
+   ],
+   [
+    42.3,
+    43.0,
+    "'small' 2 times (screen 20)"
+   ]
+  ],
+  "LEFTOVER": [],
+  "BLANK": [],
+  "STATE": [],
+  "TINY": [
+   [
+    18.5,
+    19.2,
+    "'fold' 51 px high"
+   ],
+   [
+    39.8,
+    43.0,
+    "'fold7' 44 px high"
+   ]
+  ],
+  "OVER": [],
+  "CUT": [
+   [
+    16.4,
+    17.3,
+    "'2' 76% outside"
+   ],
+   [
+    22.2,
+    22.9,
+    "'tallest' 143% outside; 'building' 127% outside"
+   ]
+  ]
+ },
+ "drawer bees": {
+  "EMPTY": [],
+  "LONE": [
+   [
+    0.0,
+    0.3,
+    "'ONE' alone"
+   ],
+   [
+    9.4,
+    9.7,
+    "'THEN' alone"
+   ],
+   [
+    10.8,
+    11.1,
+    "'NOW' alone"
+   ],
+   [
+    13.7,
+    14.0,
+    "'THE' alone"
+   ],
+   [
+    16.6,
+    16.9,
+    "'THAT' alone"
+   ],
+   [
+    19.0,
+    19.3,
+    "'THEY' alone"
+   ],
+   [
+    23.5,
+    23.8,
+    "'SEE' alone"
+   ]
+  ],
+  "STILL": [],
+  "TIMING": [
+   [
+    17.1,
+    17.4,
+    "'twice' is gone after 0.3 s"
+   ],
+   [
+    22.3,
+    22.6,
+    "'those' is gone after 0.3 s"
+   ],
+   [
+    23.2,
+    23.5,
+    "'ever' is gone after 0.3 s"
+   ]
+  ],
+  "DOUBLE": [],
+  "LEFTOVER": [],
+  "BLANK": [],
+  "STATE": [
+   [
+    10.3,
+    10.8,
+    "spoon state 3 ('dead') seen only 0.5 s"
+   ],
+   [
+    13.0,
+    14.0,
+    "jar turns 'empty' while the voice says 'fill'"
+   ],
+   [
+    10.8,
+    11.7,
+    "jar state 0 ('empty') seen only 0.9 s"
+   ],
+   [
+    13.3,
+    13.7,
+    "jar state 0 ('empty') seen only 0.4 s"
+   ],
+   [
+    21.3,
+    21.4,
+    "jar state 0 ('empty') seen only 0.1 s"
+   ],
+   [
+    21.6,
+    21.7,
+    "jar state 1 ('full') seen only 0.1 s"
+   ],
+   [
+    24.6,
+    25.1,
+    "jar state 1 ('full') seen only 0.5 s"
+   ],
+   [
+    13.7,
+    14.6,
+    "globe state 0 ('start') seen only 0.9 s"
+   ]
+  ],
+  "TINY": [],
+  "OVER": [],
+  "CUT": []
+ },
+ "drawer loan": {
+  "EMPTY": [
+   [
+    0.5,
+    4.9,
+    "used 18%"
+   ],
+   [
+    5.2,
+    7.5,
+    "used 17%"
+   ],
+   [
+    25.9,
+    27.1,
+    "used 15%"
+   ]
+  ],
+  "LONE": [
+   [
+    0.0,
+    0.3,
+    "'YOU' alone"
+   ],
+   [
+    7.4,
+    7.7,
+    "'BUT' alone"
+   ],
+   [
+    17.8,
+    18.1,
+    "'THE' alone"
+   ],
+   [
+    21.2,
+    21.5,
+    "'TWO' alone"
+   ],
+   [
+    25.4,
+    25.7,
+    "'YOU' alone"
+   ]
+  ],
+  "STILL": [
+   [
+    0.5,
+    5.0,
+    "the drawing"
+   ],
+   [
+    18.8,
+    24.2,
+    "the drawing"
+   ]
+  ],
+  "TIMING": [
+   [
+    4.2,
+    4.5,
+    "'year' is gone after 0.3 s"
+   ],
+   [
+    20.2,
+    20.5,
+    "'years' is gone after 0.3 s"
+   ],
+   [
+    20.9,
+    21.2,
+    "'almost' is gone after 0.3 s"
+   ]
+  ],
+  "DOUBLE": [],
+  "LEFTOVER": [],
+  "BLANK": [],
+  "STATE": [
+   [
+    24.6,
+    25.4,
+    "snowball state 2 ('giant') seen only 0.8 s"
+   ],
+   [
+    28.0,
+    28.1,
+    "snowball state 2 ('giant') seen only 0.1 s"
+   ],
+   [
+    28.3,
+    28.4,
+    "snowball state 1 ('medium') seen only 0.1 s"
+   ]
+  ],
+  "TINY": [
+   [
+    10.2,
+    10.8,
+    "'20%' 54 px high"
+   ]
+  ],
+  "OVER": [],
+  "CUT": []
+ },
+ "drawer forget": {
+  "EMPTY": [
+   [
+    5.1,
+    6.9,
+    "used 16%"
+   ],
+   [
+    11.7,
+    15.2,
+    "used 12%"
+   ],
+   [
+    27.5,
+    29.0,
+    "used 14%"
+   ]
+  ],
+  "LONE": [
+   [
+    0.0,
+    0.4,
+    "'YOU' alone"
+   ],
+   [
+    7.0,
+    7.3,
+    "'YOUR' alone"
+   ],
+   [
+    11.8,
+    12.1,
+    "'BUT' alone"
+   ],
+   [
+    12.7,
+    13.0,
+    "'YOU' alone"
+   ],
+   [
+    15.9,
+    16.2,
+    "'AND' alone"
+   ],
+   [
+    23.2,
+    23.5,
+    "'THEN' alone"
+   ],
+   [
+    24.2,
+    24.5,
+    "'AND' alone"
+   ],
+   [
+    25.7,
+    26.0,
+    "'THEN' alone"
+   ]
+  ],
+  "STILL": [],
+  "TIMING": [
+   [
+    5.0,
+    5.2,
+    "'part' is gone after 0.2 s"
+   ],
+   [
+    9.4,
+    9.7,
+    "'clears' is gone after 0.3 s"
+   ],
+   [
+    12.4,
+    12.7,
+    "'time' is gone after 0.3 s"
+   ],
+   [
+    23.9,
+    24.2,
+    "'a' is gone after 0.3 s"
+   ],
+   [
+    24.0,
+    24.2,
+    "'day' is gone after 0.2 s"
+   ]
+  ],
+  "DOUBLE": [],
+  "LEFTOVER": [],
+  "BLANK": [],
+  "STATE": [
+   [
+    15.5,
+    16.4,
+    "ice state 2 ('stronger') seen only 0.9 s"
+   ],
+   [
+    27.0,
+    27.1,
+    "ice state 3 ('slow-drip') seen only 0.1 s"
+   ],
+   [
+    27.3,
+    27.4,
+    "ice state 2 ('stronger') seen only 0.1 s"
+   ],
+   [
+    11.2,
+    11.7,
+    "brain state 2 ('clear') seen only 0.5 s"
+   ],
+   [
+    22.5,
+    23.2,
+    "book state 2 ('recalled') seen only 0.7 s"
+   ],
+   [
+    23.2,
+    24.0,
+    "days state 0 ('waiting') seen only 0.8 s"
+   ],
+   [
+    26.5,
+    27.0,
+    "days state 2 ('week') seen only 0.5 s"
+   ]
+  ],
+  "TINY": [],
+  "OVER": [],
+  "CUT": []
+ },
+ "D y1": {
+  "EMPTY": [],
+  "LONE": [],
+  "STILL": [],
+  "TIMING": [
+   [
+    10.8,
+    11.9,
+    "'finger.' 1.1 s before it is heard"
+   ],
+   [
+    19.5,
+    20.4,
+    "'hand.' 0.9 s before it is heard"
+   ],
+   [
+    27.3,
+    28.7,
+    "'Moon.' 1.4 s before it is heard"
+   ]
+  ],
+  "DOUBLE": [],
+  "LEFTOVER": [],
+  "BLANK": [],
+  "STATE": [],
+  "TINY": [
+   [
+    9.8,
+    12.3,
+    "'every' 53 px high; '7' 44 px high; 'finger' 51 px high"
+   ],
+   [
+    19.6,
+    21.1,
+    "'hand' 49 px high"
+   ],
+   [
+    21.5,
+    24.3,
+    "'burjkhalifa' 35 px high"
+   ],
+   [
+    24.7,
+    26.3,
+    "'edgeofspace' 51 px high"
+   ],
+   [
+    27.2,
+    29.2,
+    "'moon' 51 px high"
+   ]
+  ],
+  "OVER": [
+   [
+    13.7,
+    14.1,
+    "'give' on the word 'UP.'; 'give' 39% of it hidden"
+   ]
+  ],
+  "CUT": []
+ },
+ "example kind v1": {
+  "EMPTY": [
+   [
+    23.4,
+    24.5,
+    "used 12%"
+   ]
+  ],
+  "LONE": [
+   [
+    33,
+    33.3,
+    "'and' alone"
+   ],
+   [
+    41.7,
+    42.0,
+    "'with' alone"
+   ],
+   [
+    45.9,
+    46.2,
+    "'and' alone"
+   ]
+  ],
+  "STILL": [],
+  "TIMING": [
+   [
+    2.6,
+    2.8,
+    "'one' is gone after 0.2 s"
+   ],
+   [
+    27.6,
+    27.8,
+    "'The' is gone after 0.2 s"
+   ],
+   [
+    31.7,
+    32.0,
+    "'two' is never seen"
+   ],
+   [
+    32.0,
+    32.5,
+    "'hundred' is never seen"
+   ],
+   [
+    35,
+    36.1,
+    "'to' 1.1 s before it is heard"
+   ],
+   [
+    35.7,
+    37.1,
+    "'weeks.' 1.4 s before it is heard"
+   ],
+   [
+    37.7,
+    39.1,
+    "'days.' 1.4 s before it is heard"
+   ],
+   [
+    41.3,
+    41.6,
+    "'grow' is gone after 0.3 s"
+   ],
+   [
+    45.5,
+    45.8,
+    "'once,' is gone after 0.3 s"
+   ]
+  ],
+  "DOUBLE": [
+   [
+    35,
+    39.7,
+    "'days' 2 times (screen 15)"
+   ],
+   [
+    37.2,
+    39.7,
+    "'weeks' 2 times (screen 15)"
+   ]
+  ],
+  "LEFTOVER": [],
+  "BLANK": [],
+  "STATE": [],
+  "TINY": [
+   [
+    0,
+    2.8,
+    "'box' 16 px high; 'face' 16 px high; 'q' 18 px high; 'standin' 16 px high"
+   ],
+   [
+    35.1,
+    39.7,
+    "'3' 28 px high; '4' 28 px high; 'days' 28 px high; 'to' 28 px high; 'weeks' 28 px high"
+   ]
+  ],
+  "OVER": [
+   [
+    2.3,
+    2.8,
+    "'box' on the word 'only'; 'face' on the word 'only'; 'standin' on the word 'only'"
+   ],
+   [
+    16.5,
+    17.2,
+    "'box' on the word 'bottleneck'; 'face' on the word 'bottleneck'; 'standin' on the word 'bottleneck'"
+   ],
+   [
+    27.4,
+    27.8,
+    "'box' on the word 'once'; 'face' on the word 'once'; 'standin' on the word 'once'"
+   ],
+   [
+    43.3,
+    44.1,
+    "'box' on the word 'page'; 'face' on the word 'page'; 'standin' on the word 'page'"
+   ]
+  ],
+  "CUT": []
+ },
+ "among us 1.2": {
+  "EMPTY": [
+   [
+    37.5,
+    39.3,
+    "used 6%"
+   ]
+  ],
+  "LONE": [],
+  "STILL": [
+   [
+    34,
+    37.3,
+    "whole picture"
+   ]
+  ],
+  "TIMING": [],
+  "DOUBLE": [
+   [
+    3,
+    3.2,
+    "'rex' 2 times (screen 0)"
+   ],
+   [
+    17.6,
+    21.0,
+    "'rex' 2 times (screen 0)"
+   ],
+   [
+    26.3,
+    37.5,
+    "'rex' 2 times (screen 0)"
+   ],
+   [
+    48.1,
+    51.8,
+    "'rex' 2 times (screen 0)"
+   ],
+   [
+    52.8,
+    60.0,
+    "'rex' 2 times (screen 0)"
+   ],
+   [
+    6.8,
+    11.0,
+    "'tasks' 2 times (screen 0)"
+   ],
+   [
+    17.6,
+    21.0,
+    "'gus' 2 times (screen 0)"
+   ],
+   [
+    23.1,
+    24.9,
+    "'bea' 2 times (screen 0)"
+   ],
+   [
+    26.3,
+    37.5,
+    "'bea' 2 times (screen 0)"
+   ],
+   [
+    26.3,
+    37.5,
+    "'yara' 2 times (screen 0)"
+   ],
+   [
+    26.3,
+    37.5,
+    "'pip' 2 times (screen 0)"
+   ],
+   [
+    26.3,
+    29.2,
+    "'who' 2 times (screen 0)"
+   ],
+   [
+    26.4,
+    37.5,
+    "'kiki' 2 times (screen 0)"
+   ],
+   [
+    48.1,
+    51.8,
+    "'kiki' 2 times (screen 0)"
+   ],
+   [
+    29.5,
+    33.5,
+    "'otto' 2 times (screen 0)"
+   ],
+   [
+    33.8,
+    37.3,
+    "'otto' 2 times (screen 0)"
+   ],
+   [
+    37.9,
+    41.5,
+    "'otto' 2 times (screen 0)"
+   ],
+   [
+    30.5,
+    31.5,
+    "'1' 2 times (screen 0)"
+   ],
+   [
+    32.5,
+    33.5,
+    "'2' 2 times (screen 0)"
+   ],
+   [
+    38.6,
+    41.5,
+    "'not' 2 times (screen 0)"
+   ],
+   [
+    39.7,
+    41.5,
+    "'impostor' 2 times (screen 0)"
+   ],
+   [
+    52.8,
+    60.0,
+    "'impostor' 3 times (screen 0)"
+   ],
+   [
+    52.8,
+    56.8,
+    "'wins' 2 times (screen 0)"
+   ]
+  ],
+  "LEFTOVER": [],
+  "BLANK": [],
+  "STATE": [],
+  "TINY": [
+   [
+    0,
+    60.0,
+    "'bridge' 36 px high; 'canteen' 36 px high; 'cargo' 36 px high; 'comms' 36 px high; 'electric' 36 px high; 'engines' 36 px high; 'garden' 36 px high; 'medbay' 36 px high; 'reactor' 36 px high; 'storage' 36 px high; 'gus' 23 px high; 'otto' 23 px high; 'tasks' 33 px high; 'bea' 23 px high; 'cy' 23 px high; 'kiki' 23 px high; 'pip' 23 px high; 'rex' 23 px high; 'yara' 23 px high; 'impostor' 35 px high; 'is' 35 px high; 'red' 35 px high; 'the' 35 px high; 'crew' 36 px high; 'does' 36 px high; 'its' 36 px high; 'the' 36 px high; 'bridge' 53 px high; 'canteen' 52 px high; 'cargo' 52 px high; 'comms' 53 px high; 'electric' 52 px high; 'engines' 52 px high; 'garden' 52 px high; 'medbay' 52 px high; 'reactor' 53 px high; 'storage' 52 px high; 'dark' 34 px high; 'in' 34 px high; 'kills' 34 px high; 'the' 34 px high; 'bridge' 54 px high; 'canteen' 54 px high; 'cargo' 54 px high; 'comms' 54 px high; 'electric' 54 px high; 'engines' 54 px high; 'garden' 54 px high; 'medbay' 54 px high; 'reactor' 54 px high; 'storage' 54 px high; 'electric' 53 px high; 'garden' 53 px high; 'storage' 53 px high; 'is' 47 px high; 'it' 47 px high; 'who' 47 px high; '0' 52 px high; 'dead' 29 px high; 'gus' 37 px high; 'otto' 37 px high; '1' 52 px high; 'blame' 25 px high; 'him' 25 px high; 'nearby' 25 px high; 'they' 25 px high; 'was' 25 px high; 'voting' 47 px high; '2' 52 px high; '3' 52 px high; 'sneaky' 30 px high; 'too' 30 px high; 'votes' 30 px high; '4' 52 px high; 'impostor' 32 px high; 'not' 32 px high; 'otto' 32 px high; 'the' 32 px high; 'was' 32 px high; 'board' 32 px high; 'is' 32 px high; 'killer' 32 px high; 'on' 32 px high; 'still' 32 px high; 'again' 28 px high; 'dead' 28 px high; 'is' 28 px high; 'strikes' 28 px high; 'impostor' 43 px high; 'the' 43 px high; 'was' 43 px high"
+   ]
+  ],
+  "OVER": [
+   [
+    4.2,
+    4.5,
+    "'yara' on the word 'MEDBAY'"
+   ],
+   [
+    5.2,
+    5.7,
+    "'kiki' on the word 'ENGINES'; 'cy' on the word 'OTTO'"
+   ],
+   [
+    16.1,
+    16.6,
+    "'cy' on the word 'ELECTRIC'; 'engines' on the word 'lights'"
+   ],
+   [
+    21.6,
+    21.9,
+    "'otto' on the word 'CANTEEN'"
+   ],
+   [
+    25.1,
+    26.3,
+    "'rex' on the word 'REPORTED'; 'bea' on the word 'REPORTED'; 'pip' on the word 'REPORTED'; 'yara' on the word 'REPORTED'"
+   ],
+   [
+    51,
+    51.8,
+    "'cargo' on the word 'again:'"
+   ],
+   [
+    52.6,
+    52.9,
+    "'cargo' on the word 'impostor'"
+   ]
+  ],
+  "CUT": [
+   [
+    16,
+    17.0,
+    "'bridge' 90% outside; 'canteen' 82% outside"
+   ],
+   [
+    22.4,
+    23.6,
+    "'bridge' 14% outside; 'canteen' 21% outside"
+   ],
+   [
+    46.7,
+    47.4,
+    "'garden' 88% outside"
+   ]
+  ]
+ },
+ "in app a (Opus)": {
+  "EMPTY": [
+   [
+    5.1,
+    6.3,
+    "used 3%"
+   ],
+   [
+    8.3,
+    12.3,
+    "used 12%"
+   ],
+   [
+    25.9,
+    26.9,
+    "used 4%"
+   ],
+   [
+    28.5,
+    29.8,
+    "used 1%"
+   ],
+   [
+    34.6,
+    36.6,
+    "used 4%"
+   ]
+  ],
+  "LONE": [],
+  "STILL": [],
+  "TIMING": [],
+  "DOUBLE": [],
+  "LEFTOVER": [],
+  "BLANK": [],
+  "STATE": [],
+  "TINY": [],
+  "OVER": [],
+  "CUT": []
+ },
+ "in app c (Sonnet)": {
+  "EMPTY": [
+   [
+    8.3,
+    10.2,
+    "used 12%"
+   ],
+   [
+    25.9,
+    27.4,
+    "used 4%"
+   ],
+   [
+    28.5,
+    29.8,
+    "used 1%"
+   ],
+   [
+    34.6,
+    36.6,
+    "used 4%"
+   ],
+   [
+    38.5,
+    40.0,
+    "used 2%"
+   ]
+  ],
+  "LONE": [],
+  "STILL": [],
+  "TIMING": [],
+  "DOUBLE": [],
+  "LEFTOVER": [],
+  "BLANK": [],
+  "STATE": [],
+  "TINY": [],
+  "OVER": [],
+  "CUT": []
+ }
+}

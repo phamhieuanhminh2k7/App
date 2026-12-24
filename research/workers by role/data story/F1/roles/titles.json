@@ -1,0 +1,24 @@
+{
+ "beats": [
+  {
+   "line": 1,
+   "title": "New cars in *Norway*",
+   "paper": "night"
+  },
+  {
+   "line": 2,
+   "title": "*Norway*: a tiny start\nthen growth",
+   "paper": "slate"
+  },
+  {
+   "line": 3,
+   "title": "*Norway* keeps climbing",
+   "paper": "black"
+  },
+  {
+   "line": 4,
+   "title": "*Norway* is far ahead\nof China and the world",
+   "paper": "ice"
+  }
+ ]
+}

@@ -1,0 +1,912 @@
+<!doctype html><meta charset='utf-8'><style>html,body{margin:0;background:#000}canvas{width:100%}</style><canvas width='1080' height='1920'></canvas>
+<script>window.onerror=(m,s,l)=>{window.__error=(window.__error||'')+m+' line '+l+'; '}</script>
+<script>// THE FLOOR's page: one table of things with a timeline. Pieces only SCHEDULE; this draws, moves and traces.
+// DESIGN (given by the piece file): PIECES[name](call, kit), PIECES.always[...], KINDS[name] = {draw(ctx,p,kit), box(p,ctx)->[x0,y0,x1,y1], project(p,pt)->[x,y]}
+"use strict";
+var PIECES = { always: [] }, KINDS = {};
+var FLOOR = (function () {
+  const T = new Map(); let order = 0; const FAULTS = [];
+  const ease = {
+    linear: q => q, inout: q => q * q * (3 - 2 * q), out: q => 1 - Math.pow(1 - q, 3), in: q => q * q * q,
+    spring: q => 1 - Math.exp(-6 * q) * Math.cos(5 * q) * (1 - q), back: q => 1 + 2.7 * Math.pow(q - 1, 3) + 1.7 * Math.pow(q - 1, 2)
+  };
+  const hex = s => typeof s === "string" && /^#[0-9a-fA-F]{6}$/.test(s);
+  const mix = (a, b, q) => {
+    if (typeof a === "number" && typeof b === "number") return a + (b - a) * q;
+    if (hex(a) && hex(b)) { const c = i => Math.max(0, Math.min(255, Math.round(parseInt(a.substr(i, 2), 16) + (parseInt(b.substr(i, 2), 16) - parseInt(a.substr(i, 2), 16)) * q))).toString(16).padStart(2, "0"); return "#" + c(1) + c(3) + c(5); }
+    if (Array.isArray(a) && Array.isArray(b) && a.length === b.length) return a.map((x, i) => mix(x, b[i], q));
+    return q < 0.5 ? a : b;
+  };
+  function value(tr, t) {                      // tr = segments of one property, sorted by start
+    let v = tr[0].v;
+    for (let i = 1; i < tr.length; i++) {
+      const s = tr[i]; if (s.t > t) break;
+      const next = tr[i + 1], until = next && next.t <= t ? next.t : t;   // where this segment was left
+      const q = s.d <= 0 ? 1 : Math.min(1, (until - s.t) / s.d);
+      v = mix(v, s.v, q >= 1 ? 1 : ease[s.e](q));
+    }
+    return v;
+  }
+  const props = (th, t) => { const p = {}; for (const k in th.p) p[k] = value(th.p[k], t); return p; };
+  function set(th, k, v, t, d, e) {
+    if (!th.p[k]) { th.p[k] = [{ t: -1, v: (k === "a" || k === "scale") ? 1 : v, d: 0, e: "linear" }]; if (t <= th.born) { th.p[k][0].v = v; return; } }
+    const L = th.p[k]; L.push({ t, v, d: d || 0, e: e || "inout" }); L.sort((x, y) => x.t - y.t);
+  }
+  const kit = {
+    add(id, kind, p, at, o) {
+      at = Math.max(0, at || 0); o = o || {};
+      if (!KINDS[kind] && !BUILT[kind]) { FAULTS.push("unknown kind " + kind + " for " + id); return id; }
+      const old = T.get(id);
+      if (old && old.gone > at) { kit.to(id, p, at, o.dur == null ? 0.5 : o.dur); return id; }
+      const th = { id: old ? id + "~" + (order) : id, kind, born: at, gone: 1e9, p: {}, n: order++ };
+      if (old) { T.set(old.id + "~old" + order, old); th.id = id; }
+      for (const k in p) th.p[k] = [{ t: -1, v: p[k], d: 0, e: "linear" }];
+      if (!th.p.a) th.p.a = [{ t: -1, v: 1, d: 0, e: "linear" }];
+      if (!th.p.scale) th.p.scale = [{ t: -1, v: 1, d: 0, e: "linear" }];
+      if (!th.p.z) th.p.z = [{ t: -1, v: 0, d: 0, e: "linear" }];
+      T.set(id, th);
+      const how = o.how || "fade", d = o.dur == null ? 0.3 : o.dur, a = p.a == null ? 1 : p.a;
+      if (how === "fade") { th.p.a = [{ t: -1, v: 0, d: 0, e: "linear" }, { t: at, v: a, d, e: "out" }]; }
+      if (how === "pop") { th.p.scale = [{ t: -1, v: 0.3, d: 0, e: "linear" }, { t: at, v: p.scale == null ? 1 : p.scale, d: Math.max(d, .35), e: "back" }]; th.p.a = [{ t: -1, v: 0, d: 0, e: "linear" }, { t: at, v: a, d: .15, e: "out" }]; }
+      if (how === "drop") { const y = p.y == null ? 0 : p.y; th.p.y = [{ t: -1, v: y - 160, d: 0, e: "linear" }, { t: at, v: y, d: Math.max(d, .45), e: "spring" }]; th.p.a = [{ t: -1, v: 0, d: 0, e: "linear" }, { t: at, v: a, d: .12, e: "out" }]; }
+      if (how === "draw") { th.p.part = [{ t: -1, v: 0, d: 0, e: "linear" }, { t: at, v: p.part == null ? 1 : p.part, d: Math.max(d, .5), e: "inout" }]; }
+      return id;
+    },
+    to(id, p, at, dur, e) {
+      const th = T.get(id); if (!th) { FAULTS.push("to: no thing " + id); return; }
+      at = Math.max(at || 0, 0);
+      for (const k in p) set(th, k, p[k], at, dur == null ? 0.5 : dur, e || "inout");
+    },
+    remove(id, at, dur) { const th = T.get(id); if (!th) return; dur = dur == null ? 0.25 : dur; set(th, "a", 0, at, dur, "linear"); th.gone = Math.min(th.gone, at + dur); },
+    has(id, at) { const th = T.get(id); return !!th && (at == null || (th.born <= at && th.gone > at)); },
+    get(id, at) { const th = T.get(id); return th ? props(th, at == null ? 1e8 : at) : null; },
+    ids(prefix, at) { return [...T.values()].filter(th => th.id.startsWith(prefix) && !th.id.includes("~") && (at == null ? th.gone >= 1e9 : th.born <= at && th.gone > at)).map(th => th.id); },
+    fault(s) { FAULTS.push(s); },
+    measure(text, size, font) { const c = kit._ctx; c.font = size + "px " + (font || kit.font); return c.measureText(String(text)).width; },
+    t(i) { const W = kit.words; i = Math.max(0, Math.min(W.length - 1, i | 0)); return W[i].s; },
+    end(i) { const W = kit.words; i = Math.max(0, Math.min(W.length - 1, i | 0)); return W[i].e; }
+  };
+  const font = p => `${p.weight || ""} ${p.size}px ${p.font || kit.font}`;
+  const textOf = p => p.num != null ? (p.pre || "") + (p.dec ? p.num.toFixed(p.dec) : String(Math.round(p.num))) + (p.suf || "") : String(p.text == null ? "" : p.text);
+  function lines(c, p) {
+    const s = textOf(p); c.font = font(p);
+    if (!p.maxw || c.measureText(s).width <= p.maxw) return [s];
+    const out = []; let cur = "";
+    for (const w of s.split(" ")) { const x = cur ? cur + " " + w : w; if (cur && c.measureText(x).width > p.maxw) { out.push(cur); cur = w; } else cur = x; }
+    if (cur) out.push(cur); return out;
+  }
+  const paint = (c, p) => { if (p.fill) { c.fillStyle = p.fill; c.fill(); } if (p.stroke && p.lw !== 0) { c.strokeStyle = p.stroke; c.lineWidth = p.lw || 4; c.setLineDash(p.dash || []); c.stroke(); c.setLineDash([]); } };
+  const BUILT = {
+    rect: {
+      draw(c, p) { c.beginPath(); c.roundRect(p.x, p.y, Math.max(0, p.w), Math.max(0, p.h), Math.min(p.r || 0, Math.abs(p.w) / 2, Math.abs(p.h) / 2)); paint(c, p); },
+      box: p => [p.x, p.y, p.x + p.w, p.y + p.h]
+    },
+    circle: { draw(c, p) { c.beginPath(); c.arc(p.x, p.y, Math.max(0, p.r), 0, 7); paint(c, p); }, box: p => [p.x - p.r, p.y - p.r, p.x + p.r, p.y + p.r] },
+    line: {
+      draw(c, p) { const q = p.part == null ? 1 : p.part; if (q <= 0) return; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x + (p.x2 - p.x) * q, p.y + (p.y2 - p.y) * q); c.strokeStyle = p.color || p.stroke; c.lineWidth = p.lw || 6; c.lineCap = "round"; c.setLineDash(p.dash || []); c.stroke(); c.setLineDash([]); },
+      box: p => [Math.min(p.x, p.x2), Math.min(p.y, p.y2), Math.max(p.x, p.x2), Math.max(p.y, p.y2)]
+    },
+    poly: {
+      draw(c, p) {
+        const P = p.pts || []; const q = p.part == null ? 1 : p.part; if (P.length < 2 || q <= 0) return; c.beginPath(); c.moveTo(P[0][0], P[0][1]);
+        const n = (P.length - 1) * q; for (let i = 1; i <= Math.floor(n); i++) c.lineTo(P[i][0], P[i][1]);
+        const k = Math.floor(n); if (k < P.length - 1 && n > k) c.lineTo(P[k][0] + (P[k + 1][0] - P[k][0]) * (n - k), P[k][1] + (P[k + 1][1] - P[k][1]) * (n - k));
+        if (q >= 1 && !p.open) c.closePath(); c.lineJoin = "round"; paint(c, p);
+      },
+      box: p => { const P = p.pts || [[0, 0]]; return [Math.min(...P.map(q => q[0])), Math.min(...P.map(q => q[1])), Math.max(...P.map(q => q[0])), Math.max(...P.map(q => q[1]))]; }
+    },
+    text: {
+      draw(c, p) {
+        const L = lines(c, p); c.textAlign = p.align || "center"; c.textBaseline = "middle"; c.lineJoin = "round"; const lh = p.size * 1.08;
+        L.forEach((s, i) => { const y = p.y + (i - (L.length - 1) / 2) * lh; if (p.outline) { c.strokeStyle = p.outline; c.lineWidth = p.olw || p.size * 0.16; c.strokeText(s, p.x, y); } c.fillStyle = p.color || "#ffffff"; c.fillText(s, p.x, y); });
+        if (p.strike > 0) { const b = BUILT.text.box(p, c); c.beginPath(); c.moveTo(b[0] - 10, b[3] - (b[3] - b[1]) * .25); c.lineTo(b[0] - 10 + (b[2] - b[0] + 20) * p.strike, b[1] + (b[3] - b[1]) * .25); c.strokeStyle = p.strikeColor || p.color; c.lineWidth = p.size * .09; c.stroke(); }
+      },
+      box(p, c) {
+        const L = lines(c, p); c.font = font(p); const w = Math.max(...L.map(s => c.measureText(s).width)), h = p.size * (0.74 + 1.08 * (L.length - 1));
+        const al = p.align || "center", x0 = al === "center" ? p.x - w / 2 : al === "right" ? p.x - w : p.x; return [x0, p.y - h / 2, x0 + w, p.y + h / 2];
+      }
+    },
+    group: { draw() { }, box: p => [0, 0, 0, 0] }
+  };
+  function visible(t) {
+    const out = [];
+    for (const th of T.values()) { if (t < th.born || t > th.gone) continue; const p = props(th, t); if (p.a <= 0.01) continue; out.push({ th, p }); }
+    for (const v of out) {                       // a thing pinned to another: its place comes from the parent at this moment
+      if (!v.p.pin) continue; const [pid, pt] = v.p.pin, par = T.get(pid); if (!par) continue; const pp = props(par, t), K = KINDS[par.kind];
+      const xy = K && K.project ? K.project(pp, pt) : [pp.x || 0, pp.y || 0]; if (!xy) { v.p.a = 0; continue; }
+      v.p.x = xy[0] + (v.p.dx || 0); v.p.y = xy[1] + (v.p.dy || 0);
+    }
+    out.sort((a, b) => (a.p.z - b.p.z) || (a.th.n - b.th.n)); return out.filter(v => v.p.a > 0.01);
+  }
+  const boxOf = (c, th, p) => {
+    const K = KINDS[th.kind] || BUILT[th.kind]; let b = K.box ? K.box(p, c) : [0, 0, 0, 0];
+    if (p.scale !== 1) { const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2; b = [cx + (b[0] - cx) * p.scale, cy + (b[1] - cy) * p.scale, cx + (b[2] - cx) * p.scale, cy + (b[3] - cy) * p.scale]; }
+    return b;
+  };
+  function frame(c, t) {
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.scale(c.canvas.width / kit.W, c.canvas.height / kit.H);
+    c.fillStyle = kit.look.ground || "#101014"; c.fillRect(0, 0, kit.W, kit.H);
+    for (const { th, p } of visible(t)) {
+      const K = KINDS[th.kind] || BUILT[th.kind]; c.save();
+      try {
+        c.globalAlpha = Math.min(1, p.a);
+        if (p.scale !== 1 || p.rot) { const b = K.box ? K.box(p, c) : [0, 0, kit.W, kit.H], cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2; c.translate(cx, cy); if (p.rot) c.rotate(p.rot * Math.PI / 180); c.scale(p.scale, p.scale); c.translate(-cx, -cy); }
+        if (p.clip) { c.beginPath(); c.rect(p.clip[0], p.clip[1], p.clip[2], p.clip[3]); c.clip(); }
+        K.draw(c, p, kit);
+      } catch (e) { const m = th.kind + " " + th.id + ": " + e.message; if (!FAULTS.includes(m)) FAULTS.push(m); }
+      c.restore();
+    }
+    c.restore();
+  }
+  function trace(c, t) {
+    frame(c, t);
+    const words = [], things = [];
+    for (const { th, p } of visible(t)) {
+      let b; try { b = boxOf(c, th, p); } catch (e) { continue; }
+      b = b.map(Math.round);
+      if (th.kind === "text" && textOf(p).trim()) words.push({ id: th.id, txt: textOf(p), b, a: +p.a.toFixed(2), size: Math.round(p.size * p.scale), color: p.color, tag: p.tag || "" });
+      else things.push({ id: th.id, kind: th.kind, b, a: +p.a.toFixed(2), sig: th.kind + JSON.stringify(p, (k, v) => typeof v === "number" ? Math.round(v / 3) : k === "data" ? undefined : v).slice(0, 400), tag: p.tag || "" });
+    }
+    return { t, words, things };
+  }
+  function start(data, canvas) {
+    const c = canvas.getContext("2d"); kit._ctx = c;
+    Object.assign(kit, { W: data.frame[0], H: data.frame[1], look: data.look, font: data.font, words: data.words, facts: data.facts, head: data.head, assets: data.assets, rows: data.rows, calls: data.calls, length: data.length });
+    const run = (name, fn, call) => { try { fn(call, kit); } catch (e) { FAULTS.push(name + ": " + e.message + " @ " + String(e.stack).split("\n")[1]); } };
+    for (const fn of PIECES.always) run("always", (x, k) => fn(k), null);
+    for (const call of data.calls) { if (!PIECES[call.name]) { FAULTS.push("no piece for " + call.name); continue; } run(call.n + " " + call.name, PIECES[call.name], call); }
+    window.__frame = t => frame(c, t); window.__trace = t => trace(c, t); window.__faults = () => FAULTS;
+  }
+  return { start, kit };
+})();
+</script>
+<script>
+const LOOK = (function(){ var module={exports:{}};
+const TAU = Math.PI * 2;
+const INK = '#0b0d18';
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const c01 = v => clamp(+v || 0, 0, 1);
+const ease = p => 1 - Math.pow(1 - c01(p), 3);
+const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const font = (s, heavy) => (heavy ? '900 ' : 'bold ') + Math.round(s) + 'px ' + (heavy ? '"Arial Black", Arial, sans-serif' : 'Arial, sans-serif');
+
+function rr(ctx, x, y, w, h, r) {
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function paint(ctx, fill, stroke, lw) {
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 5; ctx.stroke(); }
+}
+function box(ctx, x, y, w, h, r, fill, stroke, lw) { rr(ctx, x, y, w, h, r); paint(ctx, fill, stroke, lw); }
+function oval(ctx, x, y, rx, ry, fill, stroke, lw, rot) {
+  ctx.beginPath(); ctx.ellipse(x, y, Math.max(0, rx), Math.max(0, ry), rot || 0, 0, TAU); paint(ctx, fill, stroke, lw);
+}
+function poly(ctx, pts, fill, stroke, lw) {
+  ctx.beginPath();
+  pts.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]));
+  ctx.closePath(); paint(ctx, fill, stroke, lw);
+}
+function line(ctx, pts, stroke, lw) {
+  ctx.beginPath();
+  pts.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]));
+  ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+}
+function fit(ctx, text, size, maxW, heavy) {
+  ctx.font = font(size, heavy);
+  const w = ctx.measureText(text).width;
+  if (w > maxW) size *= maxW / w;
+  ctx.font = font(size, heavy);
+  return size;
+}
+function label(ctx, text, x, y, size, fill, maxW, heavy, outline) {
+  text = String(text == null ? '' : text);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  const s = fit(ctx, text, size, maxW || 2000, heavy);
+  ctx.strokeStyle = outline || INK; ctx.lineWidth = Math.max(4, s * 0.18);
+  ctx.strokeText(text, x, y);
+  ctx.fillStyle = fill; ctx.fillText(text, x, y);
+}
+function wrap(ctx, text, size, maxW, maxLines) {
+  const words = String(text == null ? '' : text).split(/\s+/);
+  ctx.font = font(size, true);
+  const lines = [''];
+  words.forEach(w => {
+    const i = lines.length - 1, tryIt = lines[i] ? lines[i] + ' ' + w : w;
+    if (ctx.measureText(tryIt).width > maxW && lines[i] && lines.length < maxLines) lines.push(w);
+    else lines[i] = tryIt;
+  });
+  return lines;
+}
+function stars(ctx, t, n) {
+  for (let i = 0; i < n; i++) {
+    const x = hash(i) * 1080, y = (hash(i + 500) * 1920 + t * (2 + hash(i + 9) * 5)) % 1920;
+    ctx.globalAlpha = 0.25 + 0.3 * (0.5 + 0.5 * Math.sin(t * 2 + i));
+    oval(ctx, x, y, 1 + hash(i + 77) * 2.4, 1 + hash(i + 77) * 2.4, i % 7 ? '#dfe8ff' : '#ffd9a0');
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* The little space worker: feet at (0,30), faces right. */
+function figure(ctx, colour, o) {
+  o = o || {};
+  const t = o.t || 0, state = o.state || 'stand';
+  const walk = state === 'walk', kill = state === 'kill', task = state === 'task';
+  const s = walk ? Math.sin(t * 11) : 0;
+  const bob = walk ? -Math.abs(Math.cos(t * 11)) * 6 : Math.sin(t * 2.6) * 2;
+  const boot = (x, lift) => {
+    box(ctx, x - 11, 4 - lift, 20, 22, 7, colour, INK, 5);
+    box(ctx, x - 13, 18 - lift, 29, 14, 7, '#333a52', INK, 5);
+  };
+  const arm = (x1, y1, x2, y2) => {
+    line(ctx, [[x1, y1], [x2, y2]], INK, 22);
+    line(ctx, [[x1, y1], [x2, y2]], colour, 12);
+    oval(ctx, x2, y2, 9, 9, '#e9edf7', INK, 4);
+  };
+  boot(-15 + s * 11, Math.max(0, s) * 10);
+  boot(15 - s * 11, Math.max(0, -s) * 10);
+  ctx.save();
+  ctx.translate(kill ? 12 : 0, bob);
+  if (kill) ctx.rotate(0.2);
+  // back arm
+  if (task) arm(-18, -20, 27, -22 + Math.sin(t * 17) * 7);
+  else if (kill) arm(-20, -22, -42, -32);
+  else arm(-27, -22, -37 - s * 6, 0 - Math.abs(s) * 4);
+  // suit
+  box(ctx, -30, -36, 60, 50, 22, colour, null);
+  ctx.save(); rr(ctx, -30, -36, 60, 50, 22); ctx.clip();
+  ctx.fillStyle = 'rgba(0,0,20,0.28)'; ctx.fillRect(-32, -38, 20, 56); ctx.fillRect(-32, 3, 66, 14);
+  ctx.restore();
+  box(ctx, -30, -36, 60, 50, 22, null, INK, 6);
+  box(ctx, -23, -6, 48, 9, 4, '#333a52', INK, 3);
+  box(ctx, 2, -8, 13, 13, 3, '#ffd34d', INK, 3);
+  // antenna
+  line(ctx, [[-20, -80], [-30, -96]], INK, 7);
+  oval(ctx, -31, -98, 7, 7, kill ? '#ff2a2a' : '#ffe066', INK, 4);
+  // helmet
+  oval(ctx, 0, -58, 38, 34, colour);
+  ctx.save(); ctx.beginPath(); ctx.ellipse(0, -58, 38, 34, 0, 0, TAU); ctx.clip();
+  oval(ctx, -17, -44, 34, 30, 'rgba(0,0,20,0.25)');
+  oval(ctx, 8, -82, 26, 10, 'rgba(255,255,255,0.3)');
+  ctx.restore();
+  oval(ctx, 0, -58, 38, 34, null, INK, 6);
+  box(ctx, -18, -76, 52, 34, 16, kill ? '#2a0610' : '#14213d', INK, 5);
+  if (kill) {
+    poly(ctx, [[-8, -68], [8, -60], [-6, -58]], '#ff3030');
+    poly(ctx, [[28, -68], [13, -60], [27, -58]], '#ff3030');
+    line(ctx, [[-4, -50], [2, -47], [7, -51], [12, -47], [17, -51], [23, -48]], '#ff8080', 3);
+  } else {
+    box(ctx, -12, -71, 40, 24, 11, '#5fd4f5');
+    box(ctx, -10, -59, 36, 10, 5, '#3599cf');
+    line(ctx, [[-4, -64], [8, -67]], '#ffffff', 5);
+    oval(ctx, 18, -65, 3, 3, '#ffffff');
+  }
+  oval(ctx, -28, -57, 8, 11, '#c9d1e6', INK, 4);
+  // front arm
+  if (task) arm(12, -20, 46, -13 - Math.sin(t * 17) * 7);
+  else if (kill) {
+    arm(14, -24, 48, -22);
+    poly(ctx, [[50, -33], [94, -23], [50, -14]], '#e8eef8', INK, 4);
+    line(ctx, [[55, -24], [84, -23]], '#8d9ab5', 3);
+    box(ctx, 45, -36, 8, 26, 3, '#ffcf3d', INK, 3);
+  } else arm(26, -22, 37 + s * 6, 0 - Math.abs(s) * 4);
+  ctx.restore();
+}
+function head(ctx, x, y, r, colour, dead) {
+  const c = dead ? '#6b6f7d' : colour;
+  oval(ctx, x, y, r, r * 0.92, c, INK, Math.max(3, r * 0.16));
+  box(ctx, x - r * 0.45, y - r * 0.45, r * 1.35, r * 0.85, r * 0.4, dead ? '#3a3d48' : '#5fd4f5', INK, Math.max(2, r * 0.13));
+  line(ctx, [[x - r * 0.2, y - r * 0.18], [x + r * 0.2, y - r * 0.25]], '#fff', Math.max(2, r * 0.13));
+}
+
+const ACCENT = { table: '#ffd166', console: '#4de1ff', engine: '#ff8a3d', crate: '#e0a458', bed: '#8ff0c8', reactor: '#7dff6b', screen: '#6ea8ff', tank: '#44e0d0', plant: '#8fe05a', wires: '#ffe14d' };
+
+const LOOK = {
+  background(ctx, t) {
+    t = +t || 0;
+    const g = ctx.createLinearGradient(0, 0, 1080, 1920);
+    g.addColorStop(0, '#070a1c'); g.addColorStop(0.55, '#121033'); g.addColorStop(1, '#05060f');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+    [[200, 400, 520, '80,60,190'], [900, 1400, 620, '30,110,160']].forEach(n => {
+      const r = ctx.createRadialGradient(n[0], n[1], 0, n[0], n[1], n[2]);
+      r.addColorStop(0, 'rgba(' + n[3] + ',0.22)'); r.addColorStop(1, 'rgba(' + n[3] + ',0)');
+      ctx.fillStyle = r; ctx.fillRect(0, 0, 1080, 1920);
+    });
+    stars(ctx, t, 170);
+  },
+
+  corridor(ctx, r) {
+    const { x, y, w, h } = r, across = w >= h;
+    ctx.fillStyle = '#3b4563'; ctx.fillRect(x, y, w, h);
+    const len = across ? w : h;
+    for (let d = 14; d < len - 8; d += 34) {
+      if (across) line(ctx, [[x + d, y + 14], [x + d, y + h - 14]], '#2e3650', 6);
+      else line(ctx, [[x + 14, y + d], [x + w - 14, y + d]], '#2e3650', 6);
+    }
+    const edges = across ? [[[x, y], [x + w, y]], [[x, y + h], [x + w, y + h]]] : [[[x, y], [x, y + h]], [[x + w, y], [x + w, y + h]]];
+    edges.forEach(e => { line(ctx, e, INK, 18); line(ctx, e, '#8b96b8', 8); });
+    ctx.setLineDash([18, 18]);
+    line(ctx, across ? [[x + 8, y + h / 2], [x + w - 8, y + h / 2]] : [[x + w / 2, y + 8], [x + w / 2, y + h - 8]], '#d9b44a', 5);
+  },
+
+  room(ctx, r, o) {
+    const { x, y, w, h } = r;
+    o = o || {};
+    box(ctx, x + 10, y + 16, w, h, 30, 'rgba(0,0,0,0.45)');
+    const g = ctx.createLinearGradient(x, y, x, y + h);
+    g.addColorStop(0, '#56648a'); g.addColorStop(1, '#414c70');
+    box(ctx, x, y, w, h, 30, g);
+    ctx.save(); rr(ctx, x, y, w, h, 30); ctx.clip();
+    const s = 65;
+    for (let j = 0; j * s < h; j++) for (let i = 0; i * s < w; i++) {
+      if ((i + j) % 2) { ctx.fillStyle = 'rgba(255,255,255,0.045)'; ctx.fillRect(x + i * s, y + j * s, s, s); }
+      box(ctx, x + i * s + 3, y + j * s + 3, s - 6, s - 6, 8, null, 'rgba(10,14,35,0.22)', 2);
+      oval(ctx, x + i * s + 11, y + j * s + 11, 2.5, 2.5, 'rgba(220,230,255,0.25)');
+    }
+    ctx.fillStyle = '#2b3352'; ctx.fillRect(x, y, w, 52);
+    ctx.fillStyle = '#7f8db5'; ctx.fillRect(x, y + 50, w, 7);
+    for (let i = 40; i < w - 40; i += 80) box(ctx, x + i, y + 20, 40, 12, 6, '#a9e9ff', INK, 3);
+    if (o.meeting) {
+      const cx = x + w / 2, cy = y + h * 0.56;
+      oval(ctx, cx, cy, 145, 88, 'rgba(0,0,0,0.25)');
+      oval(ctx, cx, cy - 6, 135, 80, '#7a8ab5', INK, 7);
+      oval(ctx, cx, cy - 10, 108, 61, '#93a3cc', '#5b698f', 5);
+      oval(ctx, cx, cy - 14, 27, 17, '#c22b3d', INK, 5);
+      oval(ctx, cx - 6, cy - 19, 9, 5, '#ff8b95');
+    }
+    ctx.restore();
+    box(ctx, x, y, w, h, 30, null, INK, 22);
+    box(ctx, x, y, w, h, 30, null, '#97a4c9', 10);
+    const name = String(r.name || '').toUpperCase();
+    const fs = fit(ctx, name, 46, w - 70, true);
+    const tw = ctx.measureText(name).width;
+    box(ctx, x + w / 2 - tw / 2 - 20, y + h - 45 - fs * 0.68, tw + 40, fs * 1.36, 16, 'rgba(10,13,32,0.82)', '#97a4c9', 3);
+    label(ctx, name, x + w / 2, y + h - 43, 46, '#ffffff', w - 70, true);
+  },
+
+  prop(ctx, kind, x, y, t, active) {
+    t = +t || 0;
+    const acc = ACCENT[kind] || '#4de1ff';
+    const on = k => active ? Math.sin(t * 8 + k * 2.1) > 0 : k % 3 === 0;
+    ctx.translate(x, y);
+    oval(ctx, 0, 45, 62, 13, 'rgba(0,0,0,0.35)');
+    if (active) {
+      const g = ctx.createRadialGradient(0, 0, 10, 0, 0, 95);
+      g.addColorStop(0, acc); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.save(); ctx.globalAlpha = 0.42 + 0.2 * Math.sin(t * 6); oval(ctx, 0, 0, 95, 95, g); ctx.restore();
+    }
+    if (kind === 'table') {
+      [-38, 38].forEach(a => box(ctx, a - 7, 5, 14, 40, 4, '#6b4a34', INK, 4));
+      box(ctx, -55, -10, 110, 24, 9, '#c58b52', INK, 5);
+      box(ctx, -49, -7, 98, 6, 3, '#e6ad6e');
+      box(ctx, -38, -30, 22, 20, 5, '#e95a5a', INK, 4);
+      oval(ctx, -13, -20, 7, 8, null, INK, 4);
+      oval(ctx, 22, -13, 24, 8, '#e9edf7', INK, 4);
+      oval(ctx, 22, -17, 12, 7, acc, INK, 3);
+      for (let i = 0; i < 3; i++) line(ctx, [[-33 + i * 7, -36], [-30 + i * 7 + Math.sin(t * 3 + i) * 3, -48]], 'rgba(255,255,255,0.6)', 3);
+    } else if (kind === 'console') {
+      box(ctx, -48, 0, 96, 46, 8, '#69769c', INK, 5);
+      poly(ctx, [[-55, 4], [-42, -16], [42, -16], [55, 4]], '#8e9cc4', INK, 5);
+      box(ctx, -38, -50, 76, 36, 7, '#202a48', INK, 5);
+      line(ctx, [[-30, -26], [-18, -38], [-6, -30], [8, -43], [18, -30], [30, -34]], on(0) ? '#7dffb0' : acc, 4);
+      for (let i = 0; i < 6; i++) oval(ctx, -32 + i * 13, -6, 4.5, 4, on(i) ? ['#ff5470', '#ffd34d', '#5cff8a'][i % 3] : '#39415f', INK, 2);
+      for (let i = 0; i < 4; i++) box(ctx, -35 + i * 19, 14, 13, 20, 3, '#414b6e', INK, 3);
+    } else if (kind === 'engine') {
+      box(ctx, -55, -28, 92, 68, 18, '#8a93ad', INK, 5);
+      box(ctx, -50, 14, 82, 20, 8, '#656e8a');
+      box(ctx, 30, -38, 25, 86, 7, '#555d78', INK, 5);
+      [-40, -16, 8].forEach(a => box(ctx, a, -48, 16, 24, 5, '#c0663a', INK, 4));
+      oval(ctx, -12, 6, 27, 27, '#2b3048', INK, 5);
+      const a0 = active ? t * 7 : 0.4;
+      for (let i = 0; i < 4; i++) {
+        const a = a0 + i * TAU / 4;
+        line(ctx, [[-12, 6], [-12 + Math.cos(a) * 20, 6 + Math.sin(a) * 20]], '#c7cee3', 8);
+      }
+      oval(ctx, -12, 6, 7, 7, acc, INK, 3);
+      for (let i = 0; i < 3; i++) box(ctx, 37, -24 + i * 22, 11, 11, 3, on(i) ? acc : '#2b3048');
+    } else if (kind === 'crate') {
+      const crate = (a, b, s, c) => {
+        box(ctx, a, b, s, s, 6, c, INK, 5);
+        box(ctx, a + 8, b + 8, s - 16, s - 16, 3, null, '#7a4f2a', 5);
+        line(ctx, [[a + 10, b + s - 10], [a + s - 10, b + 10]], '#7a4f2a', 7);
+      };
+      crate(-55, -14, 60, '#c98f4e'); crate(6, -2, 48, '#b77d42'); crate(-30, -56, 42, '#dca560');
+      box(ctx, 17, 14, 26, 15, 3, active && on(0) ? '#fff27a' : '#f2f2f2', INK, 3);
+    } else if (kind === 'bed') {
+      box(ctx, -56, -36, 14, 80, 6, '#aab5d4', INK, 5);
+      box(ctx, 44, -6, 12, 50, 5, '#aab5d4', INK, 5);
+      box(ctx, -46, 4, 94, 26, 8, '#eef2fc', INK, 5);
+      box(ctx, -42, -12, 34, 20, 9, '#ffffff', INK, 4);
+      box(ctx, -8, -4, 56, 30, 9, '#3fbf9b', INK, 4);
+      line(ctx, [[-2, 6], [42, 6]], '#8ff0c8', 5);
+      box(ctx, 4, -56, 48, 34, 6, '#1f2b45', INK, 4);
+      const k = active ? Math.sin(t * 9) * 5 : 0;
+      line(ctx, [[9, -38], [19, -38], [24, -49 - k], [30, -29 + k], [35, -38], [47, -38]], '#5cff8a', 3);
+      box(ctx, -35, -52, 8, 24, 2, '#ff5470'); box(ctx, -43, -44, 24, 8, 2, '#ff5470');
+    } else if (kind === 'reactor') {
+      box(ctx, -52, 24, 104, 24, 8, '#5b6485', INK, 5);
+      box(ctx, -34, -44, 68, 70, 24, '#20354a', INK, 5);
+      const p = active ? 1 + 0.18 * Math.sin(t * 9) : 1;
+      oval(ctx, 0, -9, 22 * p, 26 * p, '#3fcf55');
+      oval(ctx, 0, -9, 11 * p, 14 * p, '#d8ffc9');
+      for (let i = 0; i < 3; i++) oval(ctx, 0, -9, 30, 10, null, '#a8ff9a', 3, i * TAU / 3 + (active ? t * 2 : 0));
+      box(ctx, -42, -52, 84, 16, 7, '#8b96b8', INK, 5);
+      [-46, 34].forEach(a => box(ctx, a, -38, 12, 64, 5, '#8b96b8', INK, 4));
+      for (let i = 0; i < 5; i++) poly(ctx, [[-42 + i * 19, 44], [-34 + i * 19, 30], [-25 + i * 19, 30], [-33 + i * 19, 44]], '#ffd34d');
+    } else if (kind === 'screen') {
+      box(ctx, -8, 16, 16, 26, 3, '#6b7493', INK, 4);
+      box(ctx, -30, 36, 60, 12, 5, '#8b96b8', INK, 4);
+      box(ctx, -56, -52, 112, 74, 9, '#39425f', INK, 5);
+      box(ctx, -48, -44, 96, 58, 4, active ? '#2b62c9' : '#1d3566');
+      for (let i = 0; i < 5; i++) {
+        const v = 12 + 26 * Math.abs(Math.sin(i * 1.7 + (active ? t * 3 : 0)));
+        box(ctx, -42 + i * 11, 9 - v, 8, v, 2, '#8fe3ff');
+      }
+      oval(ctx, 28, -18, 16, 16, null, '#bfe9ff', 3);
+      const a = active ? t * 3 : -0.8;
+      line(ctx, [[28, -18], [28 + Math.cos(a) * 16, -18 + Math.sin(a) * 16]], '#5cff8a', 4);
+    } else if (kind === 'tank') {
+      box(ctx, -38, -42, 76, 82, 22, 'rgba(150,230,240,0.35)', INK, 5);
+      ctx.save(); rr(ctx, -34, -38, 68, 74, 19); ctx.clip();
+      const lv = -16 + Math.sin(t * 3) * 3;
+      ctx.fillStyle = '#1fb5b0'; ctx.fillRect(-40, lv, 80, 70);
+      ctx.fillStyle = '#7df2e6'; ctx.fillRect(-40, lv, 80, 6);
+      for (let i = 0; i < 6; i++) {
+        const q = (hash(i) + t * (active ? 0.7 : 0.2)) % 1;
+        oval(ctx, -24 + i * 9.5, 34 - q * 48, 3 + i % 3, 3 + i % 3, '#d6fffa');
+      }
+      ctx.restore();
+      line(ctx, [[-25, -28], [-25, 18]], 'rgba(255,255,255,0.7)', 7);
+      box(ctx, -45, -53, 90, 17, 7, '#8b96b8', INK, 5);
+      box(ctx, -45, 32, 90, 17, 7, '#8b96b8', INK, 5);
+      line(ctx, [[38, -18], [56, -18], [56, 34]], INK, 12);
+      line(ctx, [[38, -18], [56, -18], [56, 34]], '#c7cee3', 5);
+      oval(ctx, 0, 41, 6, 5, on(0) ? '#5cff8a' : '#39415f', INK, 2);
+    } else if (kind === 'plant') {
+      for (let i = 0; i < 9; i++) {
+        const a = -Math.PI + 0.25 + i * 0.33, sw = Math.sin(t * (active ? 5 : 1.5) + i) * 0.07;
+        const L = 34 + (i % 3) * 11, cx = Math.cos(a + sw) * L * 0.65, cy = 5 + Math.sin(a + sw) * L;
+        line(ctx, [[0, 14], [cx, cy]], '#2f7a38', 5);
+        oval(ctx, cx, cy, 19, 10, i % 2 ? '#4fbf4a' : '#78d957', INK, 4, a + sw);
+      }
+      [[-18, -33], [20, -24], [2, -48]].forEach(q => { oval(ctx, q[0], q[1], 7, 7, '#ff6fa5', INK, 3); oval(ctx, q[0], q[1], 2.5, 2.5, '#ffe066'); });
+      poly(ctx, [[-36, 12], [36, 12], [26, 48], [-26, 48]], '#d46a45', INK, 5);
+      box(ctx, -41, 6, 82, 14, 5, '#ee8a5f', INK, 5);
+    } else {
+      box(ctx, -52, -50, 104, 96, 9, '#77819f', INK, 5);
+      box(ctx, -42, -40, 84, 76, 4, '#202640', INK, 4);
+      ['#ff5470', '#ffd34d', '#4de1ff', '#7dff6b'].forEach((c, i) => {
+        const a = -28 + i * 18, b = -28 + ((i + 2) % 4) * 18;
+        ctx.beginPath(); ctx.moveTo(-40, a);
+        ctx.bezierCurveTo(-5, a + 22, 5, b - 22, 40, b);
+        ctx.strokeStyle = c; ctx.lineWidth = 6; ctx.stroke();
+        box(ctx, -44, a - 6, 10, 12, 2, c, INK, 2); box(ctx, 34, b - 6, 10, 12, 2, c, INK, 2);
+      });
+      if (active) for (let i = 0; i < 6; i++) {
+        const a = i + t * 9, L = 10 + 12 * Math.abs(Math.sin(t * 13 + i));
+        line(ctx, [[Math.cos(a) * 6, Math.sin(a) * 6], [Math.cos(a) * L, Math.sin(a) * L]], '#fffbe0', 4);
+      }
+    }
+    if (active) {
+      for (let i = 0; i < 4; i++) {
+        const a = t * 2 + i * TAU / 4, px = Math.cos(a) * 66, py = Math.sin(a) * 52 - 4;
+        line(ctx, [[px - 7, py], [px + 7, py]], acc, 5);
+        line(ctx, [[px, py - 7], [px, py + 7]], acc, 5);
+      }
+    }
+  },
+
+  crew(ctx, c) {
+    const t = +c.phase || 0, z = c.zoom || 1, f = c.facing < 0 ? -1 : 1;
+    oval(ctx, 0, 31, 42, 11, 'rgba(0,0,0,0.4)');
+    ctx.save(); ctx.scale(f, 1);
+    if (c.state === 'kill') {
+      for (let i = 0; i < 3; i++) line(ctx, [[-75 - i * 6, -60 + i * 27], [-45, -60 + i * 27]], 'rgba(255,70,70,0.8)', 6);
+    }
+    figure(ctx, c.colour, { state: c.state, t });
+    if (c.state === 'task') {
+      for (let i = 0; i < 6; i++) {
+        const q = (t * 2.4 + i / 6) % 1, a = -1.3 + i * 0.5;
+        const px = 56 + Math.cos(a) * q * 28, py = -14 + Math.sin(a) * q * 28;
+        line(ctx, [[px, py], [px + Math.cos(a) * 8, py + Math.sin(a) * 8]], i % 2 ? '#ffe45c' : '#ffffff', 4);
+      }
+    }
+    ctx.restore();
+    if (c.state === 'task') {
+      const p = c01(c.progress);
+      box(ctx, -52, -132, 104, 20, 9, '#1b2036', INK, 5);
+      if (p > 0) box(ctx, -48, -128, 96 * p, 12, 6, '#52e07a');
+    }
+    const fs = Math.max(30, 22 / z);
+    label(ctx, c.name, 0, 36 + fs * 0.65, fs, c.colour, 600, true);
+  },
+
+  body(ctx, c) {
+    const z = c.zoom || 1;
+    oval(ctx, 0, 10, 82, 33, '#4a0a2a', '#21030f', 5);
+    oval(ctx, -48, 22, 28, 14, '#4a0a2a'); oval(ctx, 54, 2, 30, 17, '#4a0a2a');
+    oval(ctx, 8, 14, 55, 20, '#7a1238');
+    oval(ctx, -76, 36, 9, 5, '#7a1238'); oval(ctx, 82, 26, 7, 5, '#7a1238');
+    // legs and arms sprawled
+    [[[18, 0], [60, -14]], [[18, 8], [62, 18]], [[-8, -4], [12, -38]], [[-8, 10], [6, 36]]].forEach((l, i) => {
+      line(ctx, l, INK, 23); line(ctx, l, c.colour, 13);
+      oval(ctx, l[1][0], l[1][1], i < 2 ? 12 : 9, i < 2 ? 11 : 9, i < 2 ? '#333a52' : '#e9edf7', INK, 4);
+    });
+    box(ctx, -22, -20, 52, 40, 18, c.colour, INK, 6);
+    box(ctx, 8, -18, 10, 36, 4, '#333a52', INK, 3);
+    oval(ctx, -44, -5, 36, 33, c.colour, INK, 6);
+    box(ctx, -67, -21, 47, 34, 15, '#1a2038', INK, 5);
+    [-56, -33].forEach(a => {
+      line(ctx, [[a - 6, -11], [a + 6, 1]], '#ffffff', 5);
+      line(ctx, [[a + 6, -11], [a - 6, 1]], '#ffffff', 5);
+    });
+    line(ctx, [[-52, -37], [-44, -25], [-52, -18], [-42, -6], [-47, 8]], INK, 5);
+    line(ctx, [[-44, -25], [-29, -30]], INK, 4);
+    poly(ctx, [[-84, -30], [-74, -38], [-72, -25]], '#aee9ff', INK, 3);
+    const fs = Math.max(30, 22 / z);
+    label(ctx, c.name, 0, 46 + fs * 0.65, fs, c.colour, 600, true);
+  },
+
+  darkness(ctx, holes, strength, t) {
+    const A = 0.88 * c01(strength), cell = 10, flick = 1 + 0.015 * Math.sin((+t || 0) * 9);
+    const hs = (holes || []).filter(h => h && h.r > 0);
+    for (let y = 0; y < 1920; y += cell) {
+      let start = 0, prev = -1;
+      for (let x = 0; x <= 1080; x += cell) {
+        let q = -2;
+        if (x < 1080) {
+          let m = 1;
+          for (let i = 0; i < hs.length; i++) {
+            const h = hs[i], dx = x + 5 - h.x, dy = y + 5 - h.y, R = h.r * flick;
+            const d2 = dx * dx + dy * dy;
+            if (d2 >= R * R) continue;
+            const u = c01((Math.sqrt(d2) / R - 0.5) / 0.5);
+            m = Math.min(m, u * u * (3 - 2 * u));
+          }
+          q = Math.round(m * 48);
+        }
+        if (q !== prev) {
+          if (prev >= 0) {
+            ctx.fillStyle = 'rgba(2,3,12,' + (A * prev / 48).toFixed(4) + ')';
+            ctx.fillRect(start, y, x - start, cell);
+          }
+          start = x; prev = q;
+        }
+      }
+    }
+  },
+
+  killFlash(ctx, x, y, p, zoom) {
+    p = c01(p);
+    const a = 1 - p, k = clamp(zoom || 1, 0.5, 1.8), R = (90 + 240 * ease(p)) * (0.6 + 0.4 * k);
+    const g = ctx.createRadialGradient(540, 960, 450, 540, 960, 1100);
+    g.addColorStop(0, 'rgba(255,0,30,0)'); g.addColorStop(1, 'rgba(255,0,30,' + (0.75 * a) + ')');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+    ctx.globalAlpha = 0.15 + 0.85 * a;
+    ctx.translate(x, y);
+    const pts = [];
+    for (let i = 0; i < 28; i++) {
+      const an = i * TAU / 28, r = i % 2 ? R * 0.34 : R * (0.7 + 0.4 * hash(i));
+      pts.push([Math.cos(an) * r, Math.sin(an) * r]);
+    }
+    poly(ctx, pts, 'rgba(230,20,45,0.55)', '#ff3b52', 6);
+    [[-0.75, 0], [-0.55, 45], [-0.95, -45]].forEach((s, i) => {
+      ctx.save(); ctx.rotate(s[0]);
+      const L = R * (i ? 1 : 1.35);
+      poly(ctx, [[-L, s[1]], [0, s[1] - 15 * a - 3], [L, s[1]], [0, s[1] + 15 * a + 3]], '#ffffff', '#ff1535', 7);
+      ctx.restore();
+    });
+  },
+
+  taskBar(ctx, fraction) {
+    const f = c01(fraction);
+    box(ctx, 30, 90, 1020, 80, 24, 'rgba(14,18,40,0.94)', '#9aa8d0', 6);
+    label(ctx, 'TASKS', 145, 132, 46, '#ffffff', 190, true);
+    box(ctx, 260, 106, 766, 48, 14, '#242b48', INK, 6);
+    if (f > 0) {
+      ctx.save(); rr(ctx, 264, 110, 758, 40, 11); ctx.clip();
+      ctx.fillStyle = '#35c85a'; ctx.fillRect(264, 110, 758 * f, 40);
+      ctx.fillStyle = '#8dffa0'; ctx.fillRect(264, 113, 758 * f, 11);
+      ctx.restore();
+    }
+    for (let i = 1; i < 10; i++) line(ctx, [[264 + i * 75.8, 111], [264 + i * 75.8, 149]], 'rgba(8,10,24,0.75)', 5);
+    label(ctx, Math.round(f * 100) + '%', 955, 133, 34, '#ffffff', 120, true);
+  },
+
+  alert(ctx, text, p) {
+    p = c01(p);
+    const e = ease(p * 3), pulse = 0.5 + 0.5 * Math.sin(p * 30);
+    ctx.fillStyle = 'rgba(200,0,25,' + (0.08 + 0.14 * pulse) + ')'; ctx.fillRect(0, 0, 1080, 1920);
+    ctx.translate((1 - e) * -1080, 0);
+    ctx.fillStyle = pulse > 0.5 ? '#d91f35' : '#b31228'; ctx.fillRect(0, 780, 1080, 360);
+    [780, 1090].forEach(y => {
+      ctx.fillStyle = '#ffd23f'; ctx.fillRect(0, y, 1080, 50);
+      ctx.save(); ctx.beginPath(); ctx.rect(0, y, 1080, 50); ctx.clip();
+      for (let i = -1; i < 14; i++) {
+        const a = i * 90 + (p * 360) % 90;
+        poly(ctx, [[a, y + 50], [a + 50, y], [a + 95, y], [a + 45, y + 50]], INK);
+      }
+      ctx.restore();
+    });
+    const lines = wrap(ctx, text, 92, 940, 2);
+    lines.forEach((l, i) => label(ctx, l, 540, 962 + (i - (lines.length - 1) / 2) * 112, 92 * (1 + 0.03 * pulse), '#ffffff', 980, true));
+  },
+
+  voteTable(ctx, v) {
+    const rows = v.rows || [], t = +v.t || 0;
+    ctx.fillStyle = 'rgba(3,4,14,' + 0.65 * c01(v.p) + ')'; ctx.fillRect(0, 0, 1080, 1920);
+    ctx.translate(0, (1 - ease(v.p)) * 1700);
+    box(ctx, 30, 260, 1020, 1180, 44, '#c9d4ee', INK, 10);
+    box(ctx, 48, 278, 984, 120, 30, '#27325a', INK, 6);
+    label(ctx, v.title || 'VOTE', 540, 340, 66, '#ffffff', 930, true);
+    rows.slice(0, 8).forEach((r, i) => {
+      const y = 412 + i * 126, lead = r.leading && !r.dead;
+      box(ctx, 54, y, 972, 116, 22, r.dead ? '#8b8f9f' : lead ? '#ffe36b' : '#f6f8ff', lead ? '#ff3348' : INK, lead ? 9 + 2 * Math.sin(t * 7) : 5);
+      head(ctx, 118, y + 58, 37, r.colour, r.dead);
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      const name = String(r.name || '');
+      fit(ctx, name, 48, 280, true);
+      ctx.lineJoin = 'round'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+      ctx.strokeText(name, 175, y + 40);
+      ctx.fillStyle = r.dead ? '#4a4e5c' : '#161b33'; ctx.fillText(name, 175, y + 40);
+      box(ctx, 175, y + 73, 90, 24, 10, r.dead ? '#5b5f6d' : r.colour, INK, 4);
+      if (r.voted && !r.dead) {
+        oval(ctx, 488, y + 58, 27, 27, '#2fbf5b', INK, 5);
+        line(ctx, [[475, y + 58], [485, y + 69], [502, y + 47]], '#ffffff', 8);
+      }
+      const vs = r.voters || [], step = Math.min(55, 360 / Math.max(1, vs.length));
+      vs.forEach((c, j) => head(ctx, 550 + j * step, y + 58, 26, c, false));
+      const n = r.votes != null ? r.votes : vs.length;
+      box(ctx, 928, y + 14, 84, 88, 18, lead ? '#d91f35' : '#27325a', INK, 5);
+      label(ctx, String(n), 970, y + 60, 60, '#ffffff', 74, true);
+      if (r.dead) {
+        line(ctx, [[82, y + 22], [154, y + 94]], '#e0182f', 14);
+        line(ctx, [[154, y + 22], [82, y + 94]], '#e0182f', 14);
+      }
+    });
+  },
+
+  eject(ctx, e) {
+    const p = c01(e.p), t = +e.t || 0;
+    ctx.fillStyle = '#05071a'; ctx.fillRect(0, 0, 1080, 1920);
+    stars(ctx, t * 6, 220);
+    for (let i = 0; i < 14; i++) {
+      const x = 1180 - ((hash(i) * 1300 + t * 260) % 1300), y = hash(i + 3) * 1900;
+      line(ctx, [[x, y], [x + 70, y]], 'rgba(190,210,255,0.3)', 3);
+    }
+    ctx.save();
+    ctx.translate(-180 + p * 1440, 700 + Math.sin(p * 5) * 70);
+    ctx.rotate(t * 2.2 + p * 4);
+    ctx.scale(2.5, 2.5);
+    ctx.translate(0, 33);
+    figure(ctx, e.colour, { t, state: 'stand' });
+    ctx.restore();
+    const full = String(e.line || '');
+    const lines = wrap(ctx, full, 64, 960, 3);
+    let left = Math.floor(full.length * c01(p * 1.6));
+    lines.forEach((l, i) => {
+      const s = fit(ctx, l, 64, 980, true);
+      const x = 540 - ctx.measureText(l).width / 2, y = 1200 + i * 90;
+      const part = l.slice(0, Math.max(0, left));
+      left -= l.length + 1;
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+      ctx.strokeStyle = INK; ctx.lineWidth = s * 0.18; ctx.strokeText(part, x, y);
+      ctx.fillStyle = '#ffffff'; ctx.fillText(part, x, y);
+    });
+    label(ctx, e.name, 540, 1080, 56, e.colour, 900, true, '#dfe6ff' === e.colour ? INK : '#000000');
+  },
+
+  caption(ctx, text, p, t) {
+    p = c01(p);
+    const s = 0.6 + 0.4 * ease(p) + 0.12 * Math.sin(p * Math.PI);
+    ctx.globalAlpha = c01(p * 3);
+    ctx.translate(540, 1600 + Math.sin((+t || 0) * 3) * 3);
+    ctx.scale(s, s);
+    text = String(text == null ? '' : text);
+    const fs = fit(ctx, text, 80, 960, true);
+    const w = Math.min(1040, ctx.measureText(text).width + 70);
+    box(ctx, -w / 2, -72, w, 144, 36, 'rgba(8,10,26,0.86)', 'rgba(255,255,255,0.35)', 4);
+    label(ctx, text, 0, 3, fs, '#ffffff', 960, true, '#000000');
+  },
+
+  ending(ctx, e) {
+    const p = c01(e.p), t = +e.t || 0;
+    ctx.globalAlpha = p;
+    const g = ctx.createRadialGradient(540, 880, 60, 540, 880, 1250);
+    g.addColorStop(0, '#6a0d1f'); g.addColorStop(0.5, '#2a040d'); g.addColorStop(1, '#080103');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+    for (let i = 0; i < 16; i++) {
+      const a = i * TAU / 16 + t * 0.12;
+      poly(ctx, [[540, 880], [540 + Math.cos(a) * 1300, 880 + Math.sin(a) * 1300], [540 + Math.cos(a + 0.14) * 1300, 880 + Math.sin(a + 0.14) * 1300]], 'rgba(255,40,60,0.07)');
+    }
+    const title = wrap(ctx, e.title, 120, 1000, 2);
+    title.forEach((l, i) => label(ctx, l, 540, (title.length > 1 ? 190 : 260) + i * 140, 120, '#ffffff', 1000, true, '#000000'));
+    oval(ctx, 540, 1120, 220, 45, 'rgba(0,0,0,0.6)');
+    ctx.save();
+    ctx.translate(540, 1000);
+    const k = 3.6 * (1 + 0.015 * Math.sin(t * 3));
+    ctx.scale(k, k);
+    figure(ctx, e.colour, { t, state: e.state || 'kill' });
+    ctx.restore();
+    label(ctx, e.name, 540, 1200, 80, e.colour, 940, true, '#000000');
+    const lines = wrap(ctx, e.line, 58, 940, 3);
+    lines.forEach((l, i) => label(ctx, l, 540, 1305 + i * 76, 58, '#ffd9dd', 980, true, '#000000'));
+  }
+};
+
+module.exports = LOOK;
+;return module.exports })();
+// THE DRESSING: the wave-2 drawing (LOOK, drawn once by Sonnet) put on the floor's table of things. Everything it shows comes from
+// kit.assets.world (the replay of the story table), the plan's calls and the workers' settings. No word of one story in here.
+var CAM = { cx: 500, cy: 500, z: 1 }, AT = {}, HOLES = [];
+const SX = x => 540 + (x - CAM.cx) * CAM.z, SY = y => 860 + (y - CAM.cy) * CAM.z;
+const world = (ctx, f) => { ctx.translate(540, 860); ctx.scale(CAM.z, CAM.z); ctx.translate(-CAM.cx, -CAM.cy); f(); };
+const full = () => [0, 0, 1080, 1920];
+const sbox = (x0, y0, x1, y1) => [SX(x0), SY(y0), SX(x1), SY(y1)];
+const WEAR = { cap: "#39d6a4", scarf: "#ff6fae", bag: "#c08347", flower: "#ffffff" };
+function wear(ctx, sort, x, y, k) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.lineJoin = "round"; ctx.lineWidth = 5; ctx.strokeStyle = "#0b0d18"; ctx.fillStyle = WEAR[sort] || "#ddd";
+  if (sort === "cap") { ctx.beginPath(); ctx.arc(0, 0, 27, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.roundRect(8, -4, 34, 9, 4); ctx.fill(); ctx.stroke(); }
+  if (sort === "scarf") { ctx.beginPath(); ctx.roundRect(-30, -8, 60, 16, 8); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-18, 4); ctx.lineTo(-40, 36); ctx.lineTo(-22, 40); ctx.lineTo(-4, 8); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  if (sort === "bag") { ctx.beginPath(); ctx.moveTo(-22, -30); ctx.lineTo(16, 6); ctx.stroke(); ctx.beginPath(); ctx.roundRect(4, 0, 34, 28, 8); ctx.fill(); ctx.stroke(); }
+  if (sort === "flower") { for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.arc(Math.cos(i) * 10, Math.sin(i * 1) * 10, 9, 0, 7); ctx.fill(); ctx.stroke(); } ctx.beginPath(); ctx.arc(0, 0, 7, 0, 7); ctx.fillStyle = "#ffd23f"; ctx.fill(); }
+  ctx.restore();
+}
+const WEARAT = { cap: [0, -88, 1], scarf: [0, -26, 1], bag: [-8, -16, 1], flower: [22, -88, 1] };
+function icon(ctx, name, k) {
+  const n = String(name).toLowerCase(), P = (pts, f) => { ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath(); ctx.fillStyle = f; ctx.fill(); ctx.stroke(); };
+  const C = (x, y, r, f) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); if (f) { ctx.fillStyle = f; ctx.fill(); } ctx.stroke(); };
+  const B = (x, y, w, h, r, f) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fillStyle = f; ctx.fill(); ctx.stroke(); };
+  ctx.save(); ctx.scale(k, k); ctx.lineWidth = 5; ctx.strokeStyle = "#0b0d18"; ctx.lineJoin = "round";
+  if (/lamp|light|torch|lantern/.test(n)) { P([[-24, -8], [-14, -40], [14, -40], [24, -8]], "#ffd23f"); B(-5, -8, 10, 30, 3, "#9aa8d0"); B(-20, 20, 40, 10, 4, "#9aa8d0"); }
+  else if (/key|card/.test(n)) { C(-18, 0, 17, "#ffd23f"); B(-2, -6, 42, 12, 4, "#ffd23f"); B(24, 4, 8, 14, 2, "#ffd23f"); }
+  else if (/cup|mug|trophy/.test(n)) { P([[-22, -30], [22, -30], [15, 12], [-15, 12]], "#ffd23f"); B(-6, 12, 12, 14, 2, "#ffd23f"); B(-18, 24, 36, 9, 3, "#c98b2e"); C(28, -16, 10); C(-28, -16, 10); }
+  else if (/book|log|map|note|letter|list/.test(n)) { B(-28, -34, 56, 64, 6, "#e0484f"); B(-19, -24, 38, 14, 3, "#fff3d0"); B(20, -30, 6, 56, 2, "#fff3d0"); }
+  else if (/cake|bread|pie|food/.test(n)) { B(-32, -8, 64, 34, 8, "#f2b27a"); B(-32, -18, 64, 16, 8, "#ff86b0"); B(-3, -38, 6, 20, 2, "#ffffff"); C(0, -42, 5, "#ff9a2e"); }
+  else if (/clock|watch|timer/.test(n)) { C(0, 0, 32, "#f6f8ff"); ctx.beginPath(); ctx.moveTo(0, -22); ctx.lineTo(0, 0); ctx.lineTo(16, 8); ctx.stroke(); }
+  else if (/gem|crystal|stone|jewel|diamond/.test(n)) { P([[-30, -12], [-14, -32], [14, -32], [30, -12], [0, 32]], "#5fe0f5"); }
+  else if (/fish/.test(n)) { P([[18, 0], [40, -18], [40, 18]], "#ff9a2e"); ctx.beginPath(); ctx.ellipse(-4, 0, 28, 17, 0, 0, 7); ctx.fillStyle = "#ff9a2e"; ctx.fill(); ctx.stroke(); C(-18, -4, 3, "#000"); }
+  else if (/seed|plant|flower/.test(n)) { B(-18, 2, 36, 28, 5, "#c96a3a"); ctx.beginPath(); ctx.moveTo(0, 2); ctx.lineTo(0, -28); ctx.stroke(); C(-12, -28, 11, "#4fd06a"); C(12, -34, 11, "#4fd06a"); }
+  else if (/coin|money|gold/.test(n)) { C(-10, 6, 20, "#ffd23f"); C(12, -10, 20, "#ffd23f"); }
+  else if (/cell|battery|fuse/.test(n)) { B(-18, -30, 36, 62, 8, "#52e07a"); B(-8, -40, 16, 10, 3, "#9aa8d0"); P([[4, -18], [-10, 6], [0, 6], [-4, 22], [12, -4], [2, -4]], "#ffd23f"); }
+  else { B(-28, -28, 56, 56, 8, "#c98b2e"); B(-28, -6, 56, 12, 2, "#ffd23f"); }
+  ctx.restore();
+}
+KINDS.cam = { draw(c, p) { CAM = p; AT = {}; HOLES = []; LOOK.background(c, p.ph || 0); }, box: () => [0, 0, 0, 0] };
+KINDS.corr = { draw(c, p) { world(c, () => LOOK.corridor(c, p.r)); }, box: p => sbox(p.r.x, p.r.y, p.r.x + p.r.w, p.r.y + p.r.h) };
+KINDS.room = { draw(c, p) { const r = p.r; world(c, () => { LOOK.room(c, r, { meeting: r.meeting, zoom: CAM.z }); r.props.forEach((q, i) => { c.save(); LOOK.prop(c, q.kind, q.x, q.y, p.ph || 0, false); c.restore(); }); }); }, box: p => sbox(p.r.x, p.r.y, p.r.x + p.r.w, p.r.y + p.r.h) };
+KINDS.actor = {
+  draw(c, p) {
+    AT[p.pid] = [p.wx, p.wy, p.facing]; HOLES.push({ x: SX(p.wx), y: SY(p.wy) - 40 * CAM.z, r: 140 * CAM.z });
+    world(c, () => { c.translate(p.wx, p.wy); c.save(); LOOK.crew(c, { colour: p.col, name: p.nm, state: p.st, phase: p.ph, facing: p.facing, zoom: CAM.z, progress: p.prog || 0 }); c.restore();
+      const w = WEARAT[p.wears]; if (w) { c.scale(p.facing < 0 ? -1 : 1, 1); wear(c, p.wears, w[0], w[1], w[2]); } });
+  },
+  box: p => sbox(p.wx - 45, p.wy - 100, p.wx + 45, p.wy + 40)
+};
+KINDS.body = { draw(c, p) { AT[p.pid] = [p.wx, p.wy, 1]; HOLES.push({ x: SX(p.wx), y: SY(p.wy), r: 120 * CAM.z }); world(c, () => { c.translate(p.wx, p.wy); LOOK.body(c, { colour: p.col, name: p.nm, zoom: CAM.z }); }); }, box: p => sbox(p.wx - 90, p.wy - 50, p.wx + 90, p.wy + 50) };
+KINDS.item = {
+  draw(c, p) {
+    const h = p.holder && AT[p.holder]; const x = h ? h[0] + 52 * (h[2] < 0 ? -1 : 1) : p.wx, y = h ? h[1] - 18 : p.wy; p._x = x; p._y = y;
+    world(c, () => { c.translate(x, y); if (p.empty) { c.setLineDash([12, 10]); c.lineWidth = 6; c.strokeStyle = "#ffffff"; c.strokeRect(-40, -44, 80, 80); c.setLineDash([]); }
+      else if (p.sort) wear(c, p.sort, 0, 0, 1.3); else icon(c, p.nm, 1.15);
+      if (!h && !p.sort && !p.empty) { c.font = "900 24px Arial Black"; c.textAlign = "center"; c.lineWidth = 6; c.strokeStyle = "#0b0d18"; c.strokeText(p.nm, 0, 62); c.fillStyle = "#fff"; c.fillText(p.nm, 0, 62); } });
+  },
+  box: p => { const h = p.holder && AT[p.holder]; const x = h ? h[0] + 52 * (h[2] < 0 ? -1 : 1) : p.wx, y = h ? h[1] - 18 : p.wy; return sbox(x - 48, y - 48, x + 48, y + 48); }
+};
+KINDS.ring = { draw(c, p) { const h = p.pid && AT[p.pid]; const x = h ? h[0] : p.wx, y = h ? h[1] - 35 : p.wy; world(c, () => { c.setLineDash([20, 12]); c.lineDashOffset = -(p.ph || 0) * 40; c.lineWidth = 9; c.strokeStyle = "#ffe16d"; c.beginPath(); c.arc(x, y, p.rad, 0, 7); c.stroke(); c.setLineDash([]); }); },
+  box: p => { const h = p.pid && AT[p.pid]; const x = h ? h[0] : p.wx, y = h ? h[1] - 35 : p.wy; return sbox(x - p.rad, y - p.rad, x + p.rad, y + p.rad); } };
+KINDS.dark = { draw(c, p) { LOOK.darkness(c, HOLES, 1, p.ph || 0); }, box: full };
+KINDS.flash = { draw(c, p) { LOOK.killFlash(c, SX(p.wx), SY(p.wy) - 40 * CAM.z, p.p, CAM.z); }, box: full };
+KINDS.alert = { draw(c, p) { LOOK.alert(c, p.msg, p.p); }, box: () => [0, 780, 1080, 1140] };
+KINDS.board = {
+  draw(c, p) {
+    const d = JSON.parse(p.json); LOOK.voteTable(c, { title: d.title, rows: d.rows, p: p.p, t: p.ph });
+  }, box: () => [30, 260, 1050, 1440]
+};
+KINDS.mark = { draw(c, p) { c.strokeStyle = "#ff2d55"; c.lineWidth = 12; c.beginPath(); c.roundRect(48, 412 + p.row * 126 - 4, 984, 124, 24); c.stroke(); }, box: p => [48, 412 + p.row * 126, 1032, 528 + p.row * 126] };
+KINDS.look = {
+  draw(c, p) {
+    const d = JSON.parse(p.json), y = 1075;
+    c.fillStyle = "#1c2350"; c.strokeStyle = d.lie ? "#ff3348" : "#ffe16d"; c.lineWidth = 9; if (d.lie) c.setLineDash([26, 16]); c.beginPath(); c.roundRect(170, y, 740, 355, 28); c.fill(); c.stroke(); c.setLineDash([]);
+    c.font = "900 46px Arial Black"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#cfd8ff"; c.fillText(d.head || (d.lie ? "SAYS WHO?" : "IN " + d.room), 540, y + 45);
+    if (d.who) { c.save(); c.translate(d.thing ? 420 : 540, y + 250); c.scale(1.65, 1.65); LOOK.crew(c, { colour: d.col, name: "", state: "stand", phase: p.ph, facing: 1, zoom: 2, progress: 0 }); const w = WEARAT[d.wears]; if (w) wear(c, d.wears, w[0], w[1], 1); c.restore(); }
+    if (d.thing) { c.save(); c.translate(d.who ? 660 : 540, y + 220); if (d.empty) { c.setLineDash([14, 12]); c.lineWidth = 8; c.strokeStyle = "#fff"; c.strokeRect(-80, -80, 160, 160); c.setLineDash([]); } else icon(c, d.thing, 2.1); c.restore(); }
+    if (d.sort) { c.save(); wear(c, d.sort, 540, y + 220, 3.4); c.restore(); }
+  }, box: () => [170, 1075, 910, 1430]
+};
+KINDS.eject = { draw(c, p) { LOOK.eject(c, { name: p.nm, colour: p.col, line: p.msg, p: p.p, t: p.ph }); }, box: full };
+KINDS.ending = { draw(c, p) { LOOK.ending(c, { title: p.title, name: p.nm, colour: p.col, line: p.msg, p: p.p, t: p.ph, state: p.state }); if (WEARAT[p.wears]) { c.translate(540, 1000); c.scale(3.6, 3.6); const w = WEARAT[p.wears]; wear(c, p.wears, w[0], w[1], 1); } }, box: full };
+
+PIECES.always.push(function (kit) {
+  const W = kit.assets.world, L = W.length, person = {}; W.people.forEach(p => person[p.id] = p);
+  const callOf = ev => kit.calls.find(c => String(c.target).split(" ")[0] === ev);
+  // the moment a worker chose inside its caption, else the plain one
+  const at = (ev, keys, plain) => { const c = callOf(ev); if (c) for (const k of keys) { const w = c.settings[k]; if (Number.isInteger(w) && w >= c.first && w <= c.last) return kit.t(w); } return plain; };
+  const rowsOf = k => kit.calls.map(c => c.row && c.row[k]).filter(v => v && v.length);
+  const texts = k => { for (const v of rowsOf(k)) return v; return []; };
+  const glide = (id, key) => kit.to(id, { [key]: L }, 0, L, "linear");
+  const add = (id, kind, props, t, how, dur) => kit.add(id, kind, { ph: 0, ...props }, t, { how: how || "none", dur: dur || 0 });
+  add("cam", "cam", { cx: W.cam[0][1], cy: W.cam[0][2], z: W.cam[0][3], z_: 0 }, 0); kit.to("cam", { ph: L }, 0, L, "linear");
+  let prev = 0; const keys = W.cam.slice(1).filter((k, i, a) => !(a[i + 1] && a[i + 1][0] - k[0] < 1.0));
+  keys.forEach(([t, x, y, z]) => { const from = Math.max(prev, t - 1.2), dur = Math.max(1.0, t - from); kit.to("cam", { cx: x, cy: y, z }, from, dur, "inout"); prev = from + dur; });
+  W.corridors.forEach((r, i) => add("corr" + i, "corr", { r, z: 1 }, 0));
+  W.rooms.forEach(r => add("room_" + r.id, "room", { r, z: 2, tag: "room:" + r.id }, 0));
+  W.people.forEach((p, i) => {
+    const T = W.track[p.id], id = "p_" + p.id, gone = W.gone[p.id];
+    add(id, "actor", { pid: p.id, col: p.colour, nm: p.name, wears: p.wears, wx: T[0][1], wy: T[0][2], st: "stand", facing: 1, prog: 0, z: 20 + i * 0.1, tag: "person:" + p.id }, 0); kit.to(id, { ph: L }, 0, L, "linear");
+    for (let k = 1; k < T.length; k++) kit.to(id, { wx: T[k][1], wy: T[k][2] }, T[k - 1][0], Math.max(0.001, T[k][0] - T[k - 1][0]), "linear");
+    W.state[p.id].slice(1).forEach(([t, st, f], k) => { kit.to(id, { st, facing: f }, t, 0); if (st === "task") { const nx = W.state[p.id][k + 2]; kit.to(id, { prog: 0 }, t, 0); if (nx) kit.to(id, { prog: 1 }, t + .01, nx[0] - t, "linear"); } });
+    if (gone != null) kit.remove(id, gone, 0.05);
+  });
+  W.bodies.forEach(b => { const p = person[b.p]; add("body_" + b.p, "body", { pid: b.p, col: p.colour, nm: p.name, wx: b.x, wy: b.y, z: 12, tag: "body:" + b.p }, b.t0); kit.remove("body_" + b.p, b.t1, 0.1);
+    add("flash_" + b.p, "flash", { wx: b.x, wy: b.y, p: 0, z: 60, tag: "hit" }, b.t0); kit.to("flash_" + b.p, { p: 1 }, b.t0, 0.9, "linear"); kit.remove("flash_" + b.p, b.t0 + 0.9, 0.05); });
+  W.things.forEach(th => {
+    const id = "thing_" + th.id; add(id, "item", { nm: th.name, wx: th.home[0], wy: th.home[1], holder: "", z: 25, tag: "thing:" + th.id }, 0);
+    th.lies.slice(1).forEach(([t, xy]) => { if (xy) kit.to(id, { wx: xy[0], wy: xy[1], holder: "" }, t, 0); });
+    W.holds.filter(h => h.thing === th.id).forEach(h => kit.to(id, { holder: h.who }, h.t0, 0));
+  });
+  const dead = (pid, t) => W.gone[pid] != null && W.gone[pid] <= t;
+  W.lights.forEach(([a, b], i) => { add("dark" + i, "dark", { z: 40, tag: "dark" }, a, "fade", 0.3); kit.to("dark" + i, { ph: L }, a, L, "linear"); kit.remove("dark" + i, b, 0.3); });
+  // the clues: a picture and a ring
+  W.clues.forEach(c => {
+    const t0 = at(c.event, ["see_word", "about_word", "begin_word", "move_word"], c.t0), t = Math.min(t0, c.t1 - 1.8), th = W.things.find(x => x.id === c.what), tag = "clue:" + c.id;
+    if (c.kind === "piece left") { add("piece_" + c.id, "item", { sort: c.what, nm: c.what, wx: c.x, wy: c.y, holder: "", z: 14, tag: "clueobj:" + c.id }, c.from, "fade", 0.2); }
+    if (c.kind === "empty place" && th) add("empty_" + c.id, "item", { empty: true, nm: "", wx: th.home[0], wy: th.home[1], holder: "", z: 13, tag: "clueobj:" + c.id }, t, "fade", 0.2);
+    const onWho = c.who && c.kind !== "piece left";
+    add("ring_" + c.id, "ring", { pid: onWho ? c.who : "", wx: c.x != null ? c.x : th ? th.home[0] : 0, wy: c.y != null ? c.y : th ? th.home[1] : 0, rad: onWho ? 100 : 72, z: 35, tag }, t, "fade", 0.2);
+    kit.to("ring_" + c.id, { ph: L }, t, L, "linear"); kit.remove("ring_" + c.id, c.t1, 0.1);
+  });
+  // the list: claims and votes
+  const titles = texts("board");
+  W.boards.forEach((b, n) => {
+    const data = t => {
+      const votes = W.votes.filter(v => v.t <= t && v.t >= b.t0 - .1 && v.t < b.t1);
+      const rows = W.people.map(p => { const mine = votes.filter(v => v.for === p.id); return { name: p.name, colour: p.colour, dead: dead(p.id, b.t0), voted: votes.some(v => v.voter === p.id), voters: mine.map(v => person[v.voter].colour), votes: mine.length, leading: false }; });
+      const top = Math.max(...rows.map(r => r.votes)), tops = rows.filter(r => r.votes === top).length; rows.forEach(r => r.leading = top > 0 && tops === 1 && r.votes === top);
+      return JSON.stringify({ title: (votes.length ? titles[1] : titles[0]) || (votes.length ? "VOTE" : "WHO WAS IT?"), rows });
+    };
+    const id = "board" + n; add(id, "board", { json: data(b.t0), p: 0, z: 50, tag: "vote list" }, b.t0); kit.to(id, { ph: L }, b.t0, L, "linear"); kit.to(id, { p: 1 }, b.t0, 0.35, "out");
+    W.votes.filter(v => v.t >= b.t0 - .1 && v.t < b.t1).forEach(v => {
+      const c = kit.calls.find(c => c.name === "Vote" && String(c.target).split(" ")[1] === v.voter && kit.t(c.first) <= v.t && kit.end(c.last) + 1.6 >= v.t);
+      const w = c && c.settings.token_word, t = Number.isInteger(w) && w >= c.first && w <= c.last ? kit.t(w) : v.t;
+      const list = W.votes.filter(x => x.t <= v.t); kit.to(id, { json: data(v.t) }, t, 0);
+    });
+    kit.remove(id, b.t1, 0.2);
+  });
+  const reasons = [];
+  W.votes.forEach((v, k) => { const c = v.because.map(x => W.clues.find(q => q.id === x)).filter(Boolean).sort((a, b) => (b.who === v.for) - (a.who === v.for))[0]; const b = W.boards.find(b => v.t >= b.t0 - .1 && v.t < b.t1); if (c && b) reasons.push({ t0: v.t - .3, t1: Math.min(b.t1, v.t + 1.25), clue: c.id, lie: false, who: v.voter, vote: true }); });
+  W.claims.concat(reasons).forEach((cl, i) => {
+    const c = W.clues.find(x => x.id === cl.clue); if (!c) return;
+    const who = c.who && person[c.who], th = W.things.find(x => x.id === c.what), room = W.rooms.find(r => r.id === c.room);
+    const d = { head: cl.vote ? person[cl.who].name + " GOES BY" : "", lie: cl.lie, room: room.name, who: c.who || "", col: who ? who.colour : "", wears: who ? who.wears : "", thing: th ? th.name : "", empty: c.kind === "empty place", sort: c.kind === "piece left" ? c.what : "" };
+    add("look" + i, "look", { json: JSON.stringify(d), z: 55, tag: "look back window" }, cl.t0 + (cl.vote ? .3 : .35), "fade", 0.2); kit.to("look" + i, { ph: L }, cl.t0, L, "linear"); kit.remove("look" + i, cl.t1 - .05, 0.1);
+    if (c.who && !cl.vote) { const row = W.people.findIndex(p => p.id === c.who); add("mark" + i, "mark", { row, z: 56, tag: "marked row" }, cl.t0 + .5, "fade", 0.2); kit.remove("mark" + i, cl.t1 - .05, 0.1); }
+  });
+  const stripes = texts("stripe"); let na = 0;
+  const rowOf = (ev, k) => { const c = callOf(ev); return c && c.row && c.row[k]; };
+  W.overlays.forEach((o, i) => {
+    const id = "over" + i, p = o.p && person[o.p], d = o.t1 - o.t0;
+    if (o.kind === "alert") add(id, "alert", { msg: String(stripes[na++] || "SOMETHING IS WRONG").toUpperCase(), p: 0, z: 70, tag: "alarm stripe" }, o.t0);
+    if (o.kind === "eject") add(id, "eject", { nm: p.name, col: p.colour, msg: String((rowOf(o.event, "truths") || [])[0] || p.name + " was thrown out."), p: 0, z: 70, tag: "typed truth" }, o.t0, "fade", 0.2);
+    if (o.kind === "ending") add(id, "ending", { nm: p.name, col: p.colour, wears: p.wears, state: W.ending === "culprit gets away" || W.ending === "culprit equals others" ? (W.deed === "attack" ? "kill" : "walk") : "stand", title: String(rowOf(o.event, "verdict") || "THE END").toUpperCase(), msg: String((rowOf(o.event, "truths") || []).slice(-1)[0] || ""), p: 0, z: 80, tag: "end card" }, o.t0, "fade", 0.3);
+    kit.to(id, { ph: L }, o.t0, L, "linear"); kit.to(id, { p: 1 }, o.t0, o.kind === "ending" ? 1 : d, "linear"); if (o.kind !== "ending") kit.remove(id, o.t1, 0.2);
+  });
+  W.captions.forEach((c, i) => {
+    const lines = kit.measure(c.text, 74) > 930 ? 2 : 1, h = lines * 82 + 44, y = 1650;
+    kit.add("plate" + i, "rect", { x: 50, y: y - h / 2, w: 980, h, r: 30, fill: "#0b0e22", z: 90 }, c.t0, { how: "fade", dur: 0.12 });
+    kit.add("cap" + i, "text", { x: 540, y, text: c.text, size: 74, color: "#ffffff", weight: "900", maxw: 930, z: 91 }, c.t0, { how: "fade", dur: 0.12 });
+    const end = i + 1 < W.captions.length ? Math.min(c.t1, W.captions[i + 1].t0 - 0.02) : c.t1;
+    const ending = W.overlays.find(o => o.kind === "ending");
+    if (!(ending && i === W.captions.length - 1)) { kit.remove("plate" + i, end - 0.1, 0.1); kit.remove("cap" + i, end - 0.1, 0.1); }
+  });
+});
+["Cast reveal", "Walk", "Task", "Power cut", "Power back", "Attack", "Unmask", "Hand over", "Find", "Alarm", "Testimony", "Look back", "Vote", "Thrown out", "Nobody goes", "Regroup", "Comes back", "Quiet place", "End card"].forEach(n => PIECES[n] = function () { });
+
+</script>
+<script>window.__DATA={"frame": [1080, 1920], "fps": 30, "look": {"night": "#0F0E2D", "deep": "#05081B", "floor": "#475477", "wall": "#2A3256", "outline": "#A0AFD2", "board": "#C9D5EF", "board head": "#26325A", "row": "#F5F8FF", "out row": "#8C8FA0", "end ground": "#5C0B1A", "end deep": "#20020A", "harm": "#D91F36", "leading": "#FFE16D", "good": "#36C65A", "culprit red": "#DE4242", "blue": "#4E72C6", "green": "#2F9A58", "yellow": "#EAD266", "violet": "#8A5CC0", "orange": "#E08A3C", "white": "#E6EAF5"}, "font": "'Archivo Black', 'Arial Black', sans-serif", "words": [{"i": 0, "w": "One", "s": 0.25, "e": 0.5}, {"i": 1, "w": "key", "s": 0.52, "e": 0.77}, {"i": 2, "w": "home.", "s": 0.78, "e": 1.03}, {"i": 3, "w": "Who", "s": 1.05, "e": 1.3}, {"i": 4, "w": "wants", "s": 1.32, "e": 1.57}, {"i": 5, "w": "it", "s": 1.59, "e": 1.84}, {"i": 6, "w": "alone?", "s": 1.85, "e": 2.1}, {"i": 7, "w": "OTTO", "s": 5.05, "e": 5.3}, {"i": 8, "w": "polishes", "s": 5.35, "e": 5.6}, {"i": 9, "w": "the", "s": 5.65, "e": 5.9}, {"i": 10, "w": "key.", "s": 5.95, "e": 6.2}, {"i": 11, "w": "MIA", "s": 9.28, "e": 9.53}, {"i": 12, "w": "plans", "s": 9.58, "e": 9.83}, {"i": 13, "w": "the", "s": 9.88, "e": 10.13}, {"i": 14, "w": "way", "s": 10.17, "e": 10.42}, {"i": 15, "w": "home.", "s": 10.47, "e": 10.72}, {"i": 16, "w": "OTTO", "s": 11.99, "e": 12.24}, {"i": 17, "w": "warms", "s": 12.29, "e": 12.54}, {"i": 18, "w": "the", "s": 12.59, "e": 12.84}, {"i": 19, "w": "engine.", "s": 12.89, "e": 13.14}, {"i": 20, "w": "MIA", "s": 17.22, "e": 17.47}, {"i": 21, "w": "finds", "s": 17.5, "e": 17.75}, {"i": 22, "w": "a", "s": 17.78, "e": 18.03}, {"i": 23, "w": "bit", "s": 18.06, "e": 18.31}, {"i": 24, "w": "of", "s": 18.34, "e": 18.59}, {"i": 25, "w": "cap.", "s": 18.62, "e": 18.87}, {"i": 26, "w": "The", "s": 20.27, "e": 20.52}, {"i": 27, "w": "key", "s": 20.57, "e": 20.82}, {"i": 28, "w": "is", "s": 20.87, "e": 21.12}, {"i": 29, "w": "gone!", "s": 21.17, "e": 21.42}, {"i": 30, "w": "MIA:", "s": 22.88, "e": 23.13}, {"i": 31, "w": "the", "s": 23.16, "e": 23.41}, {"i": 32, "w": "thief", "s": 23.44, "e": 23.69}, {"i": 33, "w": "wears", "s": 23.72, "e": 23.97}, {"i": 34, "w": "a", "s": 24.0, "e": 24.25}, {"i": 35, "w": "cap.", "s": 24.28, "e": 24.53}, {"i": 36, "w": "MIA:", "s": 25.94, "e": 26.19}, {"i": 37, "w": "OTTO", "s": 26.22, "e": 26.47}, {"i": 38, "w": "was", "s": 26.5, "e": 26.75}, {"i": 39, "w": "at", "s": 26.78, "e": 27.03}, {"i": 40, "w": "the", "s": 27.06, "e": 27.31}, {"i": 41, "w": "key.", "s": 27.34, "e": 27.59}, {"i": 42, "w": "MIA:", "s": 28.99, "e": 29.24}, {"i": 43, "w": "OTTO.", "s": 29.29, "e": 29.54}, {"i": 44, "w": "OTTO:", "s": 30.7, "e": 30.95}, {"i": 45, "w": "LEA.", "s": 31.0, "e": 31.25}, {"i": 46, "w": "BEN:", "s": 32.41, "e": 32.66}, {"i": 47, "w": "OTTO.", "s": 32.71, "e": 32.96}, {"i": 48, "w": "LEA:", "s": 34.12, "e": 34.37}, {"i": 49, "w": "OTTO.", "s": 34.42, "e": 34.67}, {"i": 50, "w": "OTTO", "s": 35.83, "e": 36.08}, {"i": 51, "w": "has", "s": 36.13, "e": 36.38}, {"i": 52, "w": "to", "s": 36.43, "e": 36.68}, {"i": 53, "w": "go.", "s": 36.73, "e": 36.98}, {"i": 54, "w": "OTTO", "s": 41.86, "e": 42.11}, {"i": 55, "w": "had", "s": 42.13, "e": 42.38}, {"i": 56, "w": "no", "s": 42.39, "e": 42.64}, {"i": 57, "w": "key.", "s": 42.66, "e": 42.91}, {"i": 58, "w": "They", "s": 42.93, "e": 43.18}, {"i": 59, "w": "search", "s": 43.2, "e": 43.45}, {"i": 60, "w": "on.", "s": 43.46, "e": 43.71}, {"i": 61, "w": "LEA", "s": 45.26, "e": 45.51}, {"i": 62, "w": "hid", "s": 45.56, "e": 45.81}, {"i": 63, "w": "the", "s": 45.86, "e": 46.11}, {"i": 64, "w": "key!", "s": 46.16, "e": 46.41}, {"i": 65, "w": "MIA", "s": 51.85, "e": 52.1}, {"i": 66, "w": "brings", "s": 52.15, "e": 52.4}, {"i": 67, "w": "it", "s": 52.45, "e": 52.7}, {"i": 68, "w": "back.", "s": 52.75, "e": 53.0}, {"i": 69, "w": "The", "s": 54.22, "e": 54.47}, {"i": 70, "w": "key", "s": 54.52, "e": 54.77}, {"i": 71, "w": "is", "s": 54.82, "e": 55.07}, {"i": 72, "w": "back.", "s": 55.12, "e": 55.37}, {"i": 73, "w": "OTTO", "s": 55.42, "e": 55.67}, {"i": 74, "w": "was", "s": 55.72, "e": 55.97}, {"i": 75, "w": "right.", "s": 56.02, "e": 56.27}], "length": 60.0, "facts": [["p1", "person", "MIA", "blue, wears a scarf", "-", "r5", "MIA did not take the key"], ["p2", "person", "OTTO", "green, wears a cap", "-", "r5", "OTTO did not take the key"], ["p3", "person", "LEA", "yellow, wears a cap", "-", "r5", "LEA took the key"], ["p4", "person", "BEN", "violet, wears a scarf", "-", "r5", "BEN did not take the key"], ["t1", "thing", "-", "key", "-", "r3", "-"], ["e1", "stand", "p1 p2 p3 p4", "One key home. Who wants it alone?", "-", "r5", "seen"], ["e2", "walk", "p1 p2", "-", "-", "r3", "seen"], ["e3", "walk", "p3", "-", "-", "r6", "seen"], ["e4", "walk", "p4", "-", "-", "r4", "seen"], ["e5", "work", "p2", "OTTO polishes the key.", "t1", "r3", "seen"], ["e6", "walk", "p1", "-", "-", "r2", "seen"], ["e7", "walk", "p2", "-", "-", "r9", "seen"], ["e8", "walk", "p3", "-", "-", "r3", "hidden from the viewer"], ["e9", "work", "p1", "MIA plans the way home.", "-", "r2", "seen"], ["e10", "take", "p3", "-", "t1", "r3", "hidden from the viewer"], ["e11", "work", "p2", "OTTO warms the engine.", "-", "r9", "seen"], ["e12", "walk", "p3", "-", "-", "r8", "hidden from the viewer"], ["e13", "work", "p4", "-", "-", "r4", "seen"], ["e14", "walk", "p3", "-", "-", "r10", "hidden from the viewer"], ["e15", "walk", "p1", "-", "-", "r3", "seen"], ["e16", "put", "p3", "-", "t1", "r10", "hidden from the viewer"], ["e17", "find", "p1", "MIA finds a bit of cap.", "t1", "r3", "seen"], ["e18", "walk", "p3", "-", "-", "r8", "hidden from the viewer"], ["e19", "alarm", "p1", "The key is gone!", "-", "r3", "seen"], ["e24", "claim", "p1", "MIA: the thief wears a cap.", "-", "r5", "seen"], ["e25", "claim", "p1", "MIA: OTTO was at the key.", "-", "r5", "seen"], ["v1", "vote", "p1", "MIA: OTTO.", "p2", "r5", "seen"], ["v2", "vote", "p2", "OTTO: LEA.", "p3", "r5", "seen"], ["v3", "vote", "p4", "BEN: OTTO.", "p2", "r5", "seen"], ["v4", "vote", "p3", "LEA: OTTO.", "p2", "r5", "seen"], ["e26", "thrown out", "-", "OTTO has to go.", "p2", "-", "seen"], ["e27", "walk", "p3", "-", "-", "r10", "seen"], ["e28", "walk", "p1 p4", "OTTO had no key. They search on.", "-", "r10", "seen"], ["e29", "work", "p3", "-", "-", "r10", "seen"], ["e30", "unmask", "p1 p3", "LEA hid the key!", "p3", "r10", "seen"], ["e31", "take", "p1", "-", "t1", "r10", "seen"], ["e32", "walk", "p1 p4", "-", "-", "r5", "seen"], ["e33", "walk", "p1 p4", "-", "-", "r3", "seen"], ["e34", "put", "p1", "MIA brings it back.", "t1", "r3", "seen"], ["e35", "end", "p1 p4", "The key is back. OTTO was right.", "-", "r3", "the story ends: the group wins: the key is back"]], "head": {"secret": "told at the end", "one thing": "t1", "last picture": "p3", "missing": "nothing"}, "assets": {"world": {"rooms": [{"x": 0, "y": 0, "w": 520, "h": 400, "cx": 260.0, "cy": 200.0, "name": "CAFE", "props": [{"kind": "table", "x": 110, "y": 120}, {"kind": "plant", "x": 410, "y": 120}], "id": "r1", "meeting": false}, {"x": 670, "y": 0, "w": 520, "h": 400, "cx": 930.0, "cy": 200.0, "name": "NAV", "props": [{"kind": "screen", "x": 780, "y": 120}, {"kind": "console", "x": 1080, "y": 120}], "id": "r2", "meeting": false}, {"x": 1340, "y": 0, "w": 520, "h": 400, "cx": 1600.0, "cy": 200.0, "name": "DOCK", "props": [{"kind": "crate", "x": 1450, "y": 120}], "id": "r3", "meeting": false}, {"x": 0, "y": 550, "w": 520, "h": 400, "cx": 260.0, "cy": 750.0, "name": "MEDBAY", "props": [{"kind": "bed", "x": 110, "y": 670}, {"kind": "console", "x": 410, "y": 670}], "id": "r4", "meeting": false}, {"x": 670, "y": 550, "w": 520, "h": 400, "cx": 930.0, "cy": 750.0, "name": "HALL", "props": [{"kind": "table", "x": 780, "y": 670}, {"kind": "table", "x": 930, "y": 670}, {"kind": "screen", "x": 1080, "y": 670}], "id": "r5", "meeting": true}, {"x": 1340, "y": 550, "w": 520, "h": 400, "cx": 1600.0, "cy": 750.0, "name": "STORE", "props": [{"kind": "crate", "x": 1450, "y": 670}, {"kind": "plant", "x": 1750, "y": 670}], "id": "r6", "meeting": false}, {"x": 0, "y": 1100, "w": 520, "h": 400, "cx": 260.0, "cy": 1300.0, "name": "REACTOR", "props": [{"kind": "reactor", "x": 110, "y": 1220}, {"kind": "wires", "x": 410, "y": 1220}], "id": "r7", "meeting": false}, {"x": 670, "y": 1100, "w": 520, "h": 400, "cx": 930.0, "cy": 1300.0, "name": "LAB", "props": [{"kind": "console", "x": 780, "y": 1220}, {"kind": "table", "x": 930, "y": 1220}, {"kind": "screen", "x": 1080, "y": 1220}], "id": "r8", "meeting": false}, {"x": 1340, "y": 1100, "w": 520, "h": 400, "cx": 1600.0, "cy": 1300.0, "name": "ENGINE", "props": [{"kind": "engine", "x": 1450, "y": 1220}, {"kind": "wires", "x": 1750, "y": 1220}], "id": "r9", "meeting": false}, {"x": 670, "y": 1650, "w": 520, "h": 400, "cx": 930.0, "cy": 1850.0, "name": "TANKS", "props": [{"kind": "tank", "x": 780, "y": 1770}, {"kind": "crate", "x": 1080, "y": 1770}], "id": "r10", "meeting": false}], "corridors": [{"x": 516, "y": 200, "w": 158, "h": 140}, {"x": 1186, "y": 200, "w": 158, "h": 140}, {"x": 190, "y": 396, "w": 140, "h": 158}, {"x": 860, "y": 396, "w": 140, "h": 158}, {"x": 1530, "y": 396, "w": 140, "h": 158}, {"x": 516, "y": 750, "w": 158, "h": 140}, {"x": 1186, "y": 750, "w": 158, "h": 140}, {"x": 190, "y": 946, "w": 140, "h": 158}, {"x": 860, "y": 946, "w": 140, "h": 158}, {"x": 1530, "y": 946, "w": 140, "h": 158}, {"x": 516, "y": 1300, "w": 158, "h": 140}, {"x": 1186, "y": 1300, "w": 158, "h": 140}, {"x": 860, "y": 1496, "w": 140, "h": 158}], "people": [{"id": "p1", "name": "MIA", "colour": "#3b6fe0", "wears": "scarf"}, {"id": "p2", "name": "OTTO", "colour": "#2fae5a", "wears": "cap"}, {"id": "p3", "name": "LEA", "colour": "#f2cc2c", "wears": "cap"}, {"id": "p4", "name": "BEN", "colour": "#e8ecf2", "wears": "scarf"}], "things": [{"id": "t1", "name": "key", "home": [1560.0, 170.0], "lies": [[0, [1560.0, 170.0]], [13.2045, null], [18.5425, [890.0, 1905.0]], [48.2145, null], [52.8665, [1560.0, 170.0]]]}], "track": {"p1": [[0, 745.0, 745.0], [3.75, 745.0, 745.0], [3.967, 930, 600], [4.199, 930, 350], [4.407, 1140, 270], [4.638, 1390, 270], [4.7, 1450.0, 240.0], [7.970000000000001, 1450.0, 240.0], [8.065, 1390, 270], [8.419, 1140, 270], [8.93, 780.0, 240.0], [15.91, 780.0, 240.0], [16.421, 1140, 270], [16.775, 1390, 270], [16.87, 1450.0, 240.0], [21.009999999999998, 1450.0, 240.0], [21.02, 745.0, 745.0], [41.96, 745.0, 745.0], [42.515, 930, 900], [43.089, 930, 1150], [43.779, 930, 1450], [44.354, 930, 1700], [44.91, 780.0, 1890.0], [49.14, 780.0, 1890.0], [49.319, 930, 1700], [49.504, 930, 1450], [49.726, 930, 1150], [49.911, 930, 900], [50.09, 745.0, 745.0], [50.54, 745.0, 745.0], [50.817, 1140, 820], [50.99, 1390, 820], [51.199, 1600, 600], [51.372, 1600, 350], [51.5, 1450.0, 240.0]], "p2": [[0, 870.0, 715.0], [3.95, 870.0, 715.0], [4.041, 930, 600], [4.218, 930, 350], [4.376, 1140, 270], [4.552, 1390, 270], [4.7, 1600.0, 275.0], [7.970000000000001, 1600.0, 275.0], [8.035, 1600, 350], [8.254, 1600, 600], [8.515, 1600, 900], [8.734, 1600, 1150], [8.93, 1600.0, 1375.0], [21.009999999999998, 1600.0, 1375.0], [21.02, 870.0, 715.0]], "p3": [[0, 1000.0, 745.0], [3.75, 1000.0, 745.0], [3.946, 1140, 820], [4.254, 1390, 820], [4.7, 1750.0, 790.0], [9.38, 1750.0, 790.0], [10.187, 1600, 600], [11.02, 1600, 350], [11.64, 1750.0, 240.0], [14.9, 1750.0, 240.0], [14.961, 1600, 350], [15.043, 1600, 600], [15.143, 1390, 820], [15.225, 1140, 820], [15.299, 930, 900], [15.381, 930, 1150], [15.46, 1080.0, 1340.0], [15.91, 1080.0, 1340.0], [16.173, 930, 1450], [16.527, 930, 1700], [16.87, 1080.0, 1890.0], [20.369999999999997, 1080.0, 1890.0], [21.009999999999998, 930, 1700], [21.02, 1000.0, 745.0], [40.55, 1000.0, 745.0], [40.685, 930, 900], [40.883, 930, 1150], [41.12, 930, 1450], [41.318, 930, 1700], [41.51, 1080.0, 1890.0]], "p4": [[0, 1120.0, 715.0], [3.75, 1120.0, 715.0], [4.165, 720, 820], [4.416, 470, 820], [4.7, 190.0, 860.0], [21.009999999999998, 190.0, 860.0], [21.02, 1120.0, 715.0], [42.160000000000004, 1120.0, 715.0], [42.706, 930, 900], [43.222, 930, 1150], [43.84, 930, 1450], [44.355, 930, 1700], [44.91, 860.0, 1960.0], [49.34, 860.0, 1960.0], [49.491, 930, 1700], [49.632, 930, 1450], [49.8, 930, 1150], [49.941, 930, 900], [50.09, 1120.0, 715.0], [50.74, 1120.0, 715.0], [50.822, 1140, 820], [51.014, 1390, 820], [51.247, 1600, 600], [51.438, 1600, 350], [51.5, 1530.0, 310.0]]}, "state": {"p1": [[0, "stand", 1], [3.75, "walk", 1], [4.7, "stand", 1], [7.970000000000001, "walk", -1], [8.93, "stand", -1], [9.43, "task", 1], [11.79, "stand", 1], [15.91, "walk", 1], [16.87, "stand", 1], [21.02, "stand", 1], [41.96, "walk", 1], [44.910000000000004, "stand", 1], [49.14, "walk", -1], [50.09, "stand", -1], [50.54, "walk", 1], [51.5, "stand", 1]], "p2": [[0, "stand", 1], [3.95, "walk", 1], [4.7, "stand", 1], [5.2, "task", 1], [7.67, "stand", 1], [7.970000000000001, "walk", 1], [8.93, "stand", 1], [12.139999999999999, "task", 1], [14.6, "stand", 1], [21.02, "stand", 1]], "p3": [[0, "stand", 1], [3.75, "walk", 1], [4.7, "stand", 1], [9.38, "walk", 1], [11.639999999999999, "stand", 1], [14.9, "walk", -1], [15.459999999999999, "stand", -1], [15.91, "walk", 1], [16.87, "stand", 1], [20.369999999999997, "walk", 1], [21.02, "stand", 1], [40.55, "walk", 1], [41.510000000000005, "stand", 1], [42.010000000000005, "task", 1], [45.06, "stand", 1]], "p4": [[0, "stand", 1], [3.75, "walk", -1], [4.7, "stand", -1], [14.95, "task", 1], [15.61, "stand", 1], [21.02, "stand", 1], [42.160000000000004, "walk", -1], [44.910000000000004, "stand", -1], [49.34, "walk", 1], [50.09, "stand", 1], [50.74, "walk", 1], [51.5, "stand", 1]]}, "gone": {"p2": 35.78}, "bodies": [], "lights": [], "holds": [{"thing": "t1", "who": "p3", "t0": 13.2045, "t1": 18.5425}, {"thing": "t1", "who": "p1", "t0": 48.2145, "t1": 52.8665}], "cam": [[0.2, 930.0, 790.0, 1.6], [3.6, 930.0, 790.0, 1.45], [4.8, 1600.0, 240.0, 1.45], [5.0, 1600.0, 267.5, 1.75], [5.55, 1600.0, 267.5, 1.6], [7.82, 1600.0, 240.0, 1.45], [9.030000000000001, 930.0, 240.0, 1.45], [9.23, 855.0, 250.0, 1.75], [11.94, 1600.0, 1367.5, 1.75], [12.489999999999998, 1600.0, 1367.5, 1.6], [14.75, 225.0, 835.0, 1.75], [15.76, 930.0, 240.0, 1.45], [16.970000000000002, 1600.0, 240.0, 1.45], [17.17, 1525.0, 250.0, 1.75], [17.72, 1630.0, 280.0, 1.7], [20.22, 1525.0, 250.0, 1.75], [21.02, 930.0, 790.0, 1.55], [22.83, 837.5, 777.5, 1.75], [25.89, 837.5, 777.5, 1.75], [40.3, 930.0, 790.0, 1.55], [40.4, 930.0, 790.0, 1.45], [41.61, 930.0, 1890.0, 1.45], [41.81, 930.0, 790.0, 1.45], [42.36, 1005.0, 1900.0, 1.6], [45.01, 930.0, 1890.0, 1.45], [45.21, 855.0, 1900.0, 1.75], [47.58, 855.0, 1900.0, 1.75], [48.99, 930.0, 1890.0, 1.45], [50.19, 930.0, 790.0, 1.45], [50.39, 930.0, 790.0, 1.45], [51.599999999999994, 1600.0, 240.0, 1.45], [51.8, 1525.0, 250.0, 1.75], [54.17, 1600.0, 240.0, 1.6]], "boards": [{"t0": 22.83, "n": 0, "t1": 35.88}], "votes": [{"t": 29.39, "voter": "p1", "for": "p2", "because": ["c1", "c2"]}, {"t": 31.1, "voter": "p2", "for": "p3", "because": ["c2"]}, {"t": 32.81, "voter": "p4", "for": "p2", "because": ["c1", "c2"]}, {"t": 34.52, "voter": "p3", "for": "p2", "because": []}], "claims": [{"t0": 22.83, "t1": 25.89, "who": "p1", "clue": "c2", "lie": false, "event": "e24"}, {"t0": 25.89, "t1": 28.94, "who": "p1", "clue": "c1", "lie": false, "event": "e25"}], "overlays": [{"kind": "alert", "t0": 20.369999999999997, "t1": 22.119999999999997, "event": "e19"}, {"kind": "eject", "t0": 35.88, "t1": 40.4, "p": "p2", "event": "e26"}, {"kind": "ending", "t0": 54.370000000000005, "t1": 60.0, "p": "p3", "event": "e35"}], "deed": "take", "clues": [{"id": "c1", "kind": "seen near", "who": "p2", "what": "t1", "room": "r3", "t0": 5.6, "t1": 7.77, "event": "e5"}, {"id": "c2", "kind": "piece left", "who": null, "what": "cap", "room": "r3", "t0": 17.77, "t1": 20.17, "event": "e17", "x": 1660.0, "y": 350.0, "from": 13.344999999999999}, {"id": "c3", "kind": "seen elsewhere", "who": "p2", "what": null, "room": "r9", "t0": 12.54, "t1": 14.7, "event": "e11"}, {"id": "c4", "kind": "seen near", "who": "p3", "what": "t1", "room": "r10", "t0": 42.41, "t1": 45.16, "event": "e29"}], "captions": [{"t0": 0.2, "t1": 3.55, "text": "One key home. Who wants it alone?", "first": 0}, {"t0": 5.0, "t1": 7.77, "text": "OTTO polishes the key.", "first": 7}, {"t0": 9.23, "t1": 11.89, "text": "MIA plans the way home.", "first": 11}, {"t0": 11.94, "t1": 14.7, "text": "OTTO warms the engine.", "first": 16}, {"t0": 17.17, "t1": 20.17, "text": "MIA finds a bit of cap.", "first": 20}, {"t0": 20.22, "t1": 22.78, "text": "The key is gone!", "first": 26}, {"t0": 22.83, "t1": 25.84, "text": "MIA: the thief wears a cap.", "first": 30}, {"t0": 25.89, "t1": 28.89, "text": "MIA: OTTO was at the key.", "first": 36}, {"t0": 28.94, "t1": 30.6, "text": "MIA: OTTO.", "first": 42}, {"t0": 30.65, "t1": 32.31, "text": "OTTO: LEA.", "first": 44}, {"t0": 32.36, "t1": 34.02, "text": "BEN: OTTO.", "first": 46}, {"t0": 34.07, "t1": 35.73, "text": "LEA: OTTO.", "first": 48}, {"t0": 35.78, "t1": 40.35, "text": "OTTO has to go.", "first": 50}, {"t0": 41.81, "t1": 45.16, "text": "OTTO had no key. They search on.", "first": 54}, {"t0": 45.21, "t1": 47.53, "text": "LEA hid the key!", "first": 61}, {"t0": 51.8, "t1": 54.12, "text": "MIA brings it back.", "first": 65}, {"t0": 54.17, "t1": 59.65, "text": "The key is back. OTTO was right.", "first": 69}], "times": {"e1": [0.2, 3.6], "e2": [3.6, 5.0], "e3": [3.6, 5.0], "e4": [3.6, 5.0], "e5": [5.0, 7.82], "e6": [7.82, 9.23], "e7": [7.82, 9.23], "e8": [9.23, 11.94], "e9": [9.23, 11.94], "e10": [11.94, 14.75], "e11": [11.94, 14.75], "e12": [14.75, 15.76], "e13": [14.75, 15.76], "e14": [15.76, 17.17], "e15": [15.76, 17.17], "e16": [17.17, 20.22], "e17": [17.17, 20.22], "e18": [20.22, 22.83], "e19": [20.22, 22.83], "e24": [22.83, 25.89], "e25": [25.89, 28.94], "v1": [28.94, 30.65], "v2": [30.65, 32.36], "v3": [32.36, 34.07], "v4": [34.07, 35.78], "e26": [35.78, 40.4], "e27": [40.4, 41.81], "e28": [41.81, 45.21], "e29": [41.81, 45.21], "e30": [45.21, 47.58], "e31": [47.58, 48.99], "e32": [48.99, 50.39], "e33": [50.39, 51.8], "e34": [51.8, 54.17], "e35": [54.17, 59.7]}, "length": 60.0, "culprit": "p3", "ending": "thing back"}}, "rows": {"13": {"call": 13, "stripe": ["Key is gone"], "board": ["Who took it?", "Who goes out?"], "truths": [], "verdict": ""}, "14": {"call": 14, "stripe": [], "board": ["Who took it?", "Who goes out?"], "truths": [], "verdict": ""}, "15": {"call": 15, "stripe": [], "board": ["Who took it?", "Who goes out?"], "truths": [], "verdict": ""}, "20": {"call": 20, "stripe": [], "board": ["Who took it?", "Who goes out?"], "truths": ["OTTO did not take the key."], "verdict": ""}, "29": {"call": 29, "stripe": [], "board": ["Who took it?", "Who goes out?"], "truths": ["MIA did not take the key."], "verdict": "Group wins"}}, "calls": [{"top": false, "name": "Cast reveal", "first": 0, "last": 6, "target": "e1 p1 p2 p3 p4 r5", "settings_text": "stays on all", "idea": "", "n": 1, "settings": {"single_word": 6}, "row": {}, "t0": 0.25, "t1": 2.1}, {"top": true, "name": "Walk", "first": 0, "last": 6, "target": "e2 p1 p2 r3", "settings_text": "by oneself", "idea": "", "n": 2, "settings": {"leave_word": 0, "manner": "calm"}, "row": {}, "t0": 0.25, "t1": 2.1}, {"top": true, "name": "Walk", "first": 0, "last": 6, "target": "e3 p3 r6", "settings_text": "by oneself", "idea": "", "n": 3, "settings": {"leave_word": 0, "manner": "calm"}, "row": {}, "t0": 0.25, "t1": 2.1}, {"top": true, "name": "Walk", "first": 0, "last": 6, "target": "e4 p4 r4", "settings_text": "by oneself", "idea": "", "n": 4, "settings": {"leave_word": 0, "manner": "calm"}, "row": {}, "t0": 0.25, "t1": 2.1}, {"top": false, "name": "Task", "first": 7, "last": 10, "target": "e5 p2 t1 r3", "settings_text": "finished", "idea": "", "n": 5, "settings": {"begin_word": 8, "done_word": 10, "gesture": "wipe"}, "row": {}, "t0": 5.05, "t1": 6.2}, {"top": true, "name": "Walk", "first": 7, "last": 10, "target": "e6 p1 r2", "settings_text": "by oneself", "idea": "", "n": 6, "settings": {"leave_word": 7, "manner": "calm"}, "row": {}, "t0": 5.05, "t1": 6.2}, {"top": true, "name": "Walk", "first": 7, "last": 10, "target": "e7 p2 r9", "settings_text": "by oneself", "idea": "", "n": 7, "settings": {"leave_word": 7, "manner": "calm"}, "row": {}, "t0": 5.05, "t1": 6.2}, {"top": false, "name": "Task", "first": 11, "last": 15, "target": "e9 p1 r2", "settings_text": "finished", "idea": "", "n": 8, "settings": {"begin_word": 12, "done_word": 15, "gesture": "wave over"}, "row": {}, "t0": 9.28, "t1": 10.72}, {"top": false, "name": "Task", "first": 16, "last": 19, "target": "e11 p2 r9", "settings_text": "finished", "idea": "", "n": 9, "settings": {"begin_word": 17, "done_word": 19, "gesture": "turn"}, "row": {}, "t0": 11.99, "t1": 13.14}, {"top": true, "name": "Task", "first": 16, "last": 19, "target": "e13 p4 r4", "settings_text": "finished", "idea": "", "n": 10, "settings": {"begin_word": 17, "done_word": 19, "gesture": "wave over"}, "row": {}, "t0": 11.99, "t1": 13.14}, {"top": true, "name": "Walk", "first": 16, "last": 19, "target": "e15 p1 r3", "settings_text": "by oneself", "idea": "", "n": 11, "settings": {"leave_word": 16, "manner": "careful"}, "row": {}, "t0": 11.99, "t1": 13.14}, {"top": false, "name": "Find", "first": 20, "last": 25, "target": "e17 p1 t1 r3", "settings_text": "a trace", "idea": "", "n": 12, "settings": {"see_word": 25, "reaction": "looks round"}, "row": {}, "t0": 17.22, "t1": 18.87}, {"top": false, "name": "Alarm", "first": 26, "last": 29, "target": "e19 p1 r3", "settings_text": "something found", "idea": "", "n": 13, "settings": {"stripe_word": 26}, "row": {"call": 13, "stripe": ["Key is gone"], "board": ["Who took it?", "Who goes out?"], "truths": [], "verdict": ""}, "t0": 20.27, "t1": 21.42}, {"top": false, "name": "Testimony", "first": 30, "last": 35, "target": "e24 p1 r5", "settings_text": "against somebody", "idea": "", "n": 14, "settings": {"about_word": 32, "claim_word": 35}, "row": {"call": 14, "stripe": [], "board": ["Who took it?", "Who goes out?"], "truths": [], "verdict": ""}, "t0": 22.88, "t1": 24.53}, {"top": false, "name": "Testimony", "first": 36, "last": 41, "target": "e25 p1 r5", "settings_text": "against somebody", "idea": "", "n": 15, "settings": {"about_word": 37, "claim_word": 41}, "row": {"call": 15, "stripe": [], "board": ["Who took it?", "Who goes out?"], "truths": [], "verdict": ""}, "t0": 25.94, "t1": 27.59}, {"top": false, "name": "Vote", "first": 42, "last": 43, "target": "v1 p1 p2", "settings_text": "against another", "idea": "", "n": 16, "settings": {"token_word": 43}, "row": {}, "t0": 28.99, "t1": 29.54}, {"top": false, "name": "Vote", "first": 44, "last": 45, "target": "v2 p2 p3", "settings_text": "against another", "idea": "", "n": 17, "settings": {"token_word": 45}, "row": {}, "t0": 30.7, "t1": 31.25}, {"top": false, "name": "Vote", "first": 46, "last": 47, "target": "v3 p4 p2", "settings_text": "against another", "idea": "", "n": 18, "settings": {"token_word": 47}, "row": {}, "t0": 32.41, "t1": 32.96}, {"top": false, "name": "Vote", "first": 48, "last": 49, "target": "v4 p3 p2", "settings_text": "against another", "idea": "", "n": 19, "settings": {"token_word": 49}, "row": {}, "t0": 34.12, "t1": 34.67}, {"top": false, "name": "Thrown out", "first": 50, "last": 53, "target": "e26 p2", "settings_text": "was not guilty", "idea": "", "n": 20, "settings": {"leave_word": 53}, "row": {"call": 20, "stripe": [], "board": ["Who took it?", "Who goes out?"], "truths": ["OTTO did not take the key."], "verdict": ""}, "t0": 35.83, "t1": 36.98}, {"top": true, "name": "Walk", "first": 50, "last": 53, "target": "e27 p3 r10", "settings_text": "by oneself", "idea": "", "n": 21, "settings": {"leave_word": 53, "manner": "calm"}, "row": {}, "t0": 35.83, "t1": 36.98}, {"top": false, "name": "Walk", "first": 54, "last": 60, "target": "e28 p1 p4 r10", "settings_text": "by oneself", "idea": "", "n": 22, "settings": {"leave_word": 54, "manner": "calm"}, "row": {}, "t0": 41.86, "t1": 43.71}, {"top": true, "name": "Task", "first": 54, "last": 60, "target": "e29 p3 r10", "settings_text": "finished", "idea": "", "n": 23, "settings": {"begin_word": 59, "done_word": 60, "gesture": "wave over"}, "row": {}, "t0": 41.86, "t1": 43.71}, {"top": false, "name": "Unmask", "first": 61, "last": 64, "target": "e30 p1 p3 p3 r10", "settings_text": "turns bad", "idea": "", "n": 24, "settings": {"act_word": 62}, "row": {}, "t0": 45.26, "t1": 46.41}, {"top": true, "name": "Hand over", "first": 61, "last": 64, "target": "e31 p1 t1 r10", "settings_text": "taken", "idea": "", "n": 25, "settings": {"move_word": 62}, "row": {}, "t0": 45.26, "t1": 46.41}, {"top": true, "name": "Walk", "first": 61, "last": 64, "target": "e32 p1 p4 r5", "settings_text": "by oneself", "idea": "", "n": 26, "settings": {"leave_word": 61, "manner": "careful"}, "row": {}, "t0": 45.26, "t1": 46.41}, {"top": true, "name": "Walk", "first": 61, "last": 64, "target": "e33 p1 p4 r3", "settings_text": "by oneself", "idea": "", "n": 27, "settings": {"leave_word": 61, "manner": "careful"}, "row": {}, "t0": 45.26, "t1": 46.41}, {"top": false, "name": "Hand over", "first": 65, "last": 68, "target": "e34 p1 t1 r3", "settings_text": "hidden", "idea": "", "n": 28, "settings": {"move_word": 66}, "row": {}, "t0": 51.85, "t1": 53.0}, {"top": false, "name": "End card", "first": 69, "last": 75, "target": "e35 p1 p4 r3", "settings_text": "culprit wins", "idea": "", "n": 29, "settings": {"turn_word": 69, "pose": "true face"}, "row": {"call": 29, "stripe": [], "board": ["Who took it?", "Who goes out?"], "truths": ["MIA did not take the key."], "verdict": "Group wins"}, "t0": 54.22, "t1": 56.27}]};document.fonts.ready.then(()=>{});FLOOR.start(__DATA,document.querySelector('canvas'));</script>

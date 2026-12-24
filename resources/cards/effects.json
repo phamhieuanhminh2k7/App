@@ -1,0 +1,841 @@
+[
+ {
+  "id": "dive-into",
+  "section": "effects",
+  "what": "the camera dives through a round hole into the small world inside a thing",
+  "looks": "Big leafy potted plant filling the frame, with a white-rimmed round hole on the stem showing many small green cells.",
+  "mood": [
+   "curious",
+   "scientific"
+  ],
+  "words": [
+   "zoom",
+   "inside",
+   "microscope",
+   "magnify",
+   "journey",
+   "closer",
+   "biology",
+   "reveal"
+  ],
+  "fits": "going from a whole object into its hidden small world",
+  "not_for": "changing between unrelated places, or showing two things side by side",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "dive(g, { k: .45 * k, x: 540, y: 800, r: 60, outer: g => { g.fill([\"#cfe8f5\", \"#eef6fa\"]); thing(g, \"plant\", 540, 1290, 780, {}); }, inner: g => cells(g, { size: 250 }) });"
+  },
+  "size": {
+   "place": "whole picture; round opening near (540, 820), about 450 across",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, size, number of parts",
+  "picture": "pictures/dive-into.jpg",
+  "bytes": 19332,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for the unseen of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "cut-open-peel",
+  "section": "effects",
+  "what": "a surface is peeled up and shows what is behind it",
+  "looks": "Rectangle whose peach cover rolls up into a tube, revealing a dark red tunnel with small floating red blood cells.",
+  "mood": [
+   "curious",
+   "medical"
+  ],
+  "words": [
+   "skin",
+   "blood",
+   "vein",
+   "uncover",
+   "inside",
+   "anatomy",
+   "layer",
+   "reveal"
+  ],
+  "fits": "showing what lies under skin or another surface in body explanations",
+  "not_for": "a surface that opens sideways, or a viewer squeamish about blood",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "cutaway(g, { hole: [[200, 420], [880, 420], [880, 1200], [200, 1200]], k: .55 * k, how: \"peel\", front: g => g.fill([\"#ffd9a8\", \"#f2c39b\"]), inside: g => blood(g, {}, () => { }) });"
+  },
+  "size": {
+   "place": "x 200-880, y 420-1290, roll near y 940, middle (540, 850)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, size, number of parts",
+  "picture": "pictures/cut-open-peel.jpg",
+  "bytes": 6299,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for the unseen of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "cut-open-doors",
+  "section": "effects",
+  "what": "a wall opens like two doors and shows what is behind it",
+  "looks": "Reddish wall panels slid to the sides, showing a dark navy cavity with one orange toothed wheel in the middle.",
+  "mood": [
+   "mechanical",
+   "curious"
+  ],
+  "words": [
+   "reveal",
+   "inside",
+   "mechanism",
+   "hidden",
+   "behind",
+   "machine",
+   "unlock",
+   "secret"
+  ],
+  "fits": "revealing the machinery hidden inside a wall, device or system",
+  "not_for": "real doors or a house entrance; the panels are flat strips",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "cutaway(g, { hole: [[200, 420], [880, 420], [880, 1200], [200, 1200]], k: .6 * k, how: \"doors\", front: g => g.fill([\"#d9785a\", \"#c4644a\"]), inside: g => { g.fill(\"#3a3650\"); gear(g, { x: 540, y: 810, r: 220, teeth: 14, turn: t * 40 }); } });"
+  },
+  "size": {
+   "place": "x 200-880, y 420-1050, wheel middle near (540, 810)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, size, number of parts",
+  "picture": "pictures/cut-open-doors.jpg",
+  "bytes": 9455,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for the unseen of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "enlarged-window",
+  "section": "effects",
+  "what": "a round window that shows one spot much larger",
+  "looks": "Small potted plant at left, a tiny ring on its stem, a faint cone leading to a large white-rimmed green circle with darker centre.",
+  "mood": [
+   "scientific",
+   "clear"
+  ],
+  "words": [
+   "magnifier",
+   "zoom",
+   "detail",
+   "closeup",
+   "inset",
+   "microscope",
+   "callout",
+   "cell"
+  ],
+  "fits": "pointing at one spot and showing its detail beside the whole thing",
+  "not_for": "rich detail unless the inside is filled; here it is two plain circles",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"plant\", 330, 1290, 640, {}); g.lens(680, 620, 270, g => { g.fill(\"#8ccf66\"); g.circle(0, 0, 120, { fill: \"#4fa84a\" }); }, { to: [330, 800] });"
+  },
+  "size": {
+   "place": "plant stands on y 1320 at x 180-480; circle middle (680, 620), about 540 across",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, size, number of parts",
+  "picture": "pictures/enlarged-window.jpg",
+  "bytes": 8662,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for the unseen of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "pipe-filling",
+  "section": "effects",
+  "what": "a pipe cut along its length, a liquid flows in it",
+  "looks": "Bent S-shaped grey pipe seen cut open, bright blue liquid with pale streaks filling most of it, the lower end still empty.",
+  "mood": [
+   "flowing",
+   "technical"
+  ],
+  "words": [
+   "water",
+   "tube",
+   "plumbing",
+   "vessel",
+   "flow",
+   "drain",
+   "supply",
+   "channel"
+  ],
+  "fits": "water supply, blood vessels, digestion or anything flowing through a channel",
+  "not_for": "joining to tanks or taps; both ends stop in mid air",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "pipe(g, [[200, 420], [540, 520], [500, 900], [880, 1150]], { w: 150, full: .75 * k, moved: t * 200, color: \"#9aa7bd\" });"
+  },
+  "size": {
+   "place": "x 180-930, y 320-1180, enters upper left, leaves lower right, middle (540, 750)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, size, number of parts",
+  "picture": "pictures/pipe-filling.jpg",
+  "bytes": 8217,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for the unseen of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "stream-of-dots",
+  "section": "effects",
+  "what": "many small things that travel along a way",
+  "looks": "Coral red round dots of mixed sizes strung along a wavy path rising from lower left to upper right, fading at the ends.",
+  "mood": [
+   "moving",
+   "light"
+  ],
+  "words": [
+   "particles",
+   "flow",
+   "path",
+   "signal",
+   "data",
+   "trail",
+   "molecules",
+   "transport"
+  ],
+  "fits": "particles, data or germs travelling from one place to another",
+  "not_for": "things that must be recognised one by one; they are plain dots",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "stream(g, [[60, 1100], [350, 700], [700, 950], [1020, 480]], { n: 16, moved: t * 200, size: 30, color: \"#e8604c\" });"
+  },
+  "size": {
+   "place": "x 60-1020, y 480-1100, rising to the right, middle near (540, 800)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, size, number of parts",
+  "picture": "pictures/stream-of-dots.jpg",
+  "bytes": 4975,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for the unseen of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "chain-snaps",
+  "section": "effects",
+  "what": "a chain of linked things that tears at one place",
+  "looks": "Two vertical halves of a chain of blue balls with small white side balls, separated by a wide empty gap in the middle.",
+  "mood": [
+   "tense",
+   "scientific"
+  ],
+  "words": [
+   "break",
+   "bond",
+   "molecule",
+   "split",
+   "dna",
+   "polymer",
+   "link",
+   "tear"
+  ],
+  "fits": "a chemical bond or long molecule breaking apart",
+  "not_for": "a metal chain or a social link; it reads as water molecules",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "chain(g, [[540, 260], [540, 1290]], { n: 6, moved: 0, at: .5, snap: k, gap: 190, draw: g => molecule(g, 0, 0, 80) });"
+  },
+  "size": {
+   "place": "vertical at x 540; upper half y 0-500, lower half y 890-1400, gap middle y 690",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, size, number of parts",
+  "picture": "pictures/chain-snaps.jpg",
+  "bytes": 8004,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for the unseen of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "living-cells",
+  "section": "effects",
+  "what": "a surface of living plant cells, single ones can be hurt or have a face",
+  "looks": "Wall of packed rounded green cells with dark nuclei, several turned brown and shrivelled, a few with worried cartoon faces.",
+  "mood": [
+   "worried",
+   "organic"
+  ],
+  "words": [
+   "biology",
+   "tissue",
+   "leaf",
+   "microscope",
+   "damage",
+   "disease",
+   "organism",
+   "chloroplast"
+  ],
+  "fits": "inside a leaf or plant, healthy cells beside damaged ones",
+  "not_for": "animal tissue; busy behind text or an actor",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "cells(g, { size: 250, state: i => i % 5 === 2 ? { hurt: k } : i % 7 === 3 ? { face: { mood: \"worried\" } } : {} });"
+  },
+  "size": {
+   "place": "whole ground; no free room for an actor, it covers the picture",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, size, number of parts",
+  "picture": "pictures/living-cells.jpg",
+  "bytes": 38318,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for the unseen of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "ice-needles",
+  "section": "effects",
+  "what": "needles of ice that grow out of one point",
+  "looks": "Cluster of pointed pale blue and white crystal shards with dark outlines, fanning upward from one point on blue ground.",
+  "mood": [
+   "cold",
+   "sharp"
+  ],
+  "words": [
+   "crystal",
+   "frost",
+   "freezing",
+   "frozen",
+   "winter",
+   "mineral",
+   "quartz",
+   "gem"
+  ],
+  "fits": "water freezing, frost forming or crystals growing in a science video",
+  "not_for": "snowflakes or ice cubes; it can pass for gemstones",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.fill([\"#5b87b8\", \"#a9c8e4\"]); crystal(g, 540, 1250, { dir: -90, spread: 100, r: 800, k });"
+  },
+  "size": {
+   "place": "point at y 1380, x 220-890, 800 high, middle near (540, 1000)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, size, number of parts",
+  "picture": "pictures/ice-needles.jpg",
+  "bytes": 12012,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for the unseen of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "level-rises",
+  "section": "effects",
+  "what": "a liquid that rises in a vessel of any form",
+  "looks": "Tapered clear drinking glass with dark outline, about two thirds full of blue water with a wavy surface and small bubbles.",
+  "mood": [
+   "clean",
+   "calm"
+  ],
+  "words": [
+   "water",
+   "fill",
+   "amount",
+   "drink",
+   "measure",
+   "volume",
+   "cup",
+   "capacity"
+  ],
+  "fits": "amounts growing, water intake, filling up or capacity",
+  "not_for": "exact measurement; there are no marks or numbers",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "level(g, [[300, 400], [780, 400], [720, 1200], [360, 1200]], { k: .65 * k, color: \"#4aa8ea\", glass: \"rgba(255,255,255,.6)\" });"
+  },
+  "size": {
+   "place": "x 300-780, y 400-1200, water surface near y 670, middle (540, 800)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, size, number of parts",
+  "picture": "pictures/level-rises.jpg",
+  "bytes": 5493,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for the unseen of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "heat-waves",
+  "section": "effects",
+  "what": "heat that rises as wavy lines",
+  "looks": "Six thin short wavy coral lines, some very faint, scattered in the upper part of an orange gradient.",
+  "mood": [
+   "warm",
+   "hazy"
+  ],
+  "words": [
+   "temperature",
+   "hot",
+   "summer",
+   "radiation",
+   "warmth",
+   "rising",
+   "sunny",
+   "fever"
+  ],
+  "fits": "added over something hot to show heat rising from it",
+  "not_for": "standing alone; the lines are thin, faint and easy to miss",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.fill([\"#ffe2b8\", \"#ffb27a\"]); heat(g, 540, 850, 800, 700, { k: 1, color: \"#e8604c\" });"
+  },
+  "size": {
+   "place": "upper part, x 150-900, y 40-920, nothing below",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, size, number of parts",
+  "picture": "pictures/heat-waves.jpg",
+  "bytes": 3094,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for the unseen of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "steam-puffs",
+  "section": "effects",
+  "what": "steam or smoke that drifts along a way",
+  "looks": "Overlapping soft white circles forming a diagonal trail that grows larger and fainter toward the upper right on grey ground.",
+  "mood": [
+   "soft",
+   "drifting"
+  ],
+  "words": [
+   "smoke",
+   "vapour",
+   "cloud",
+   "exhaust",
+   "fumes",
+   "pollution",
+   "boiling",
+   "mist"
+  ],
+  "fits": "smoke from a chimney, steam from a pot, exhaust drifting off",
+  "not_for": "pale grounds; up close it reads as a string of discs",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.fill([\"#5d7088\", \"#8fa3b8\"]); puffs(g, [[300, 1250], [420, 900], [650, 700], [800, 350]], { n: 16, r: 90, moved: t * 150 });"
+  },
+  "size": {
+   "place": "from (300, 1250) to (800, 350), widening upward, middle near (540, 800)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, size, number of parts",
+  "picture": "pictures/steam-puffs.jpg",
+  "bytes": 8673,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for the unseen of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "electric-bolt",
+  "section": "effects",
+  "what": "a flash of electricity between two points",
+  "looks": "Jagged zigzag line with white core and orange-yellow edge running diagonally from upper left to lower right on navy.",
+  "mood": [
+   "energetic",
+   "sharp"
+  ],
+  "words": [
+   "lightning",
+   "electricity",
+   "spark",
+   "shock",
+   "power",
+   "thunder",
+   "voltage",
+   "zap"
+  ],
+  "fits": "electric discharge, a nerve signal or sudden power between two points",
+  "not_for": "a weather lightning strike with branches, or pale backgrounds",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.fill([\"#1b2450\", \"#2b3a7a\"]); bolt(g, [220, 450], [860, 1200], { w: 22 });"
+  },
+  "size": {
+   "place": "from (220, 450) to (860, 1200), middle near (540, 830)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, size, number of parts",
+  "picture": "pictures/electric-bolt.jpg",
+  "bytes": 5835,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for the unseen of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "wire-with-current",
+  "section": "effects",
+  "what": "a wire in which current runs",
+  "looks": "Wavy yellow cable with dark edges and a row of small white dots, soft yellow glow, rising to the right.",
+  "mood": [
+   "active",
+   "technical"
+  ],
+  "words": [
+   "electricity",
+   "cable",
+   "circuit",
+   "signal",
+   "power",
+   "conductor",
+   "charge",
+   "nerve"
+  ],
+  "fits": "electric current or a signal travelling along a line",
+  "not_for": "real circuits; both ends connect to nothing",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "wire(g, [[80, 1100], [400, 600], [700, 1000], [1000, 500]], { on: k });"
+  },
+  "size": {
+   "place": "x 80-1000, y 500-1100, middle near (540, 800)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, size, number of parts",
+  "picture": "pictures/wire-with-current.jpg",
+  "bytes": 6884,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for the unseen of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "gears",
+  "section": "effects",
+  "what": "two toothed wheels that turn each other",
+  "looks": "Large orange cogwheel and smaller blue cogwheel meshed side by side, five spokes each, dark outlines, flat colours.",
+  "mood": [
+   "mechanical",
+   "neat"
+  ],
+  "words": [
+   "cogs",
+   "machine",
+   "mechanism",
+   "system",
+   "teamwork",
+   "engineering",
+   "process",
+   "settings"
+  ],
+  "fits": "how things work together, machines, processes or systems",
+  "not_for": "a specific real machine; only two wheels with no frame",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "const G1 = { x: 380, y: 850, r: 220, teeth: 14, turn: t * 30 }, G2 = { x: 755, y: 850, r: 155, teeth: 10, fill: \"#4aa8ea\" }; G2.turn = driven(G1, G2); gear(g, G1); gear(g, G2);"
+  },
+  "size": {
+   "place": "x 140-930, y 620-1080, big wheel middle (380, 850), small (755, 850)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, size, number of parts",
+  "picture": "pictures/gears.jpg",
+  "bytes": 10282,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for the unseen of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "impact-star",
+  "section": "effects",
+  "what": "lines that burst out where something hits",
+  "looks": "Nine short thin white dashes in a ring on dark navy, pointing outward from an empty middle.",
+  "mood": [
+   "sudden",
+   "sharp"
+  ],
+  "words": [
+   "burst",
+   "hit",
+   "crash",
+   "pop",
+   "bang",
+   "shock",
+   "collision"
+  ],
+  "fits": "Laid at the exact spot and moment where one thing strikes another.",
+  "not_for": "On its own or on pale grounds; thin and weak.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.fill([\"#2b3a7a\", \"#1b2450\"]); impact(g, 540, 850, A, { r: 420, w: 26 });"
+  },
+  "size": {
+   "place": "centre (540, 850), x 130-950, y 430-1270",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, size, number of parts",
+  "picture": "pictures/impact-star.jpg",
+  "bytes": 4378,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for the unseen of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "sparks",
+  "section": "effects",
+  "what": "small sparks that fly out, for a success",
+  "looks": "Ten short thin yellow dashes set evenly in a wide ring around an empty middle.",
+  "mood": [
+   "happy",
+   "light"
+  ],
+  "words": [
+   "success",
+   "celebrate",
+   "shine",
+   "burst",
+   "win",
+   "twinkle",
+   "reward",
+   "done"
+  ],
+  "fits": "around a finished or winning thing to mark success",
+  "not_for": "empty frames or pale grounds; thin and weak on its own",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.sparks(540, 850, 330, A);"
+  },
+  "size": {
+   "place": "ring around (540, 850), about 920 across",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, size, number of parts",
+  "picture": "pictures/sparks.jpg",
+  "bytes": 3161,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for the unseen of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "glow",
+  "section": "effects",
+  "what": "a soft light round a thing",
+  "looks": "Soft round warm yellow haze, brightest at the centre and fading smoothly into the navy ground.",
+  "mood": [
+   "warm",
+   "gentle"
+  ],
+  "words": [
+   "light",
+   "halo",
+   "shine",
+   "aura",
+   "lamp",
+   "radiance",
+   "highlight",
+   "sunlight"
+  ],
+  "fits": "behind a thing on a dark ground to make it stand out",
+  "not_for": "pale grounds or showing alone as a subject",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.fill([\"#1b2450\", \"#2b3a7a\"]); g.glow(540, 850, 480, \"#ffd873\", .9);"
+  },
+  "size": {
+   "place": "centred (540, 850), about 950 across",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, size, number of parts",
+  "picture": "pictures/glow.jpg",
+  "bytes": 5177,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for the unseen of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "air-bubble",
+  "section": "effects",
+  "what": "an air bubble in water",
+  "looks": "One large round pale blue bubble with dark outline, a white oval shine at upper left, on deep blue water.",
+  "mood": [
+   "calm",
+   "light"
+  ],
+  "words": [
+   "oxygen",
+   "gas",
+   "water",
+   "diving",
+   "underwater",
+   "breath",
+   "float",
+   "fizz"
+  ],
+  "fits": "air or gas under water, something trapped inside a bubble",
+  "not_for": "soap bubbles in air, or many small fizzing bubbles",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.fill([\"#2f9fcb\", \"#14588f\"]); airBubble(g, 540, 850, 260);"
+  },
+  "size": {
+   "place": "centred (540, 850), about 520 across",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, size, number of parts",
+  "picture": "pictures/air-bubble.jpg",
+  "bytes": 6927,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for the unseen of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "sound-bows",
+  "section": "effects",
+  "what": "bows that spread from a mouth, a bell or a mast",
+  "looks": "Four orange curved arcs opening to the right, growing larger and fainter from left to right.",
+  "mood": [
+   "loud",
+   "clear"
+  ],
+  "words": [
+   "audio",
+   "waves",
+   "noise",
+   "signal",
+   "speaking",
+   "radio",
+   "echo",
+   "wifi"
+  ],
+  "fits": "beside a mouth, bell or antenna to show sound or signal going out",
+  "not_for": "standing alone without a source at the left",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "bows(g, 200, 850, { dir: 0, r: 800, open: 80 });"
+  },
+  "size": {
+   "place": "start near (250, 850), spread right to x 880, y 410-1280",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, size, number of parts",
+  "picture": "pictures/sound-bows.jpg",
+  "bytes": 4623,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for the unseen of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ }
+]

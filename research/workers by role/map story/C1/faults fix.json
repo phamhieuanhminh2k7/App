@@ -1,0 +1,68 @@
+{
+ "faults": [
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "marks",
+   "text": "ONE OVER THE OTHER: thing 3 (measure \"8,800 km\") and thing 2 (dot \"Lisbon\") at 4.0 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 8 (label \"Atlantic Ocean\") at 10.8 s runs over the edge of the picture (x 0-402, y 894-945; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 6 (dot \"Calicut\") at 10.9 s runs over the edge of the picture (x 956-1136, y 477-528; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: ZOOM TOO FAST at 11.1 s (2.9, at most 2.6)",
+   "owner": "camera",
+   "text": "ZOOM TOO FAST at 11.1 s (2.9, at most 2.6): give the move more \"take\""
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 4 (dot \"Cape of Good Hope\") at 13.8 s runs over the edge of the picture (x -20-418, y 1046-1097; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "marks",
+   "text": "ONE OVER THE OTHER: thing 5 (dot \"Malindi\") and thing 9 (label \"pilot\") at 16.2 s"
+  },
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "marks",
+   "text": "ONE OVER THE OTHER: thing 9 (label \"pilot\") and thing 10 (label \"26 days\") at 16.9 s"
+  },
+  {
+   "kind": "tool: THE GLOBE IS SMALL",
+   "owner": "camera",
+   "text": "THE GLOBE IS SMALL: camera 3 shows 14369 km: a little ball on an empty ground; about 8200 fills the picture"
+  },
+  {
+   "kind": "the moving ship is out of the picture",
+   "owner": "camera",
+   "text": "the ship is outside the picture for 1 s of its way, first at 12.75 s"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "marks",
+   "text": "thing 4 (dot \"Cape of Good Hope\") lies on the subtitles at 17.0 s (y 1151-1203)"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 1992,
+   "x": 540,
+   "y": 800
+  },
+  {
+   "t": 13.1,
+   "wide": 1970,
+   "x": 540,
+   "y": 800
+  }
+ ]
+}

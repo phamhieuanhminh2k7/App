@@ -1,0 +1,18 @@
+{"colours":{"cream":"#FFF4D6","ink":"#141414","blue":"#1D3FBB","navy":"#0E1438","white":"#FFFFFF","yellow":"#FFD23F","red":"#A80F1E"},
+"screens":"11 screens, one per sentence, numbered 1-11 in order",
+"grounds":[
+{"screens":"1-4","ground":"cream","text":"ink","accent":"blue"},
+{"screens":"5-8","ground":"navy","text":"white","accent":"yellow"},
+{"screens":"9-11","ground":"red","text":"white","accent":"yellow"}],
+"turns":"Ground changes only at screen 5 (6.86 s) and screen 9 (16.44 s)",
+"key_words":"one, two, four, doubling (screens 5 and 9), 512, million, full, explodes: accent colour, at least 150 pt tall and 1.25x any other word on that screen",
+"hero":"explodes (screen 11): biggest word of the video",
+"shapes":{
+"1":"one dot (coin)",
+"2":"row of 2 dots",
+"3":"row of 4 dots",
+"7":"long bar",
+"8":"large block filling the lower area"},
+"shape_rules":"Only these screens get shapes or rows. Use the screen's accent colour. Shapes never touch or sit behind words.",
+"safe_area":"x 90-950, y 288-1440, including all movement and scaling",
+"moves":"Neighbouring screens must use different MOVEs (acts, else marks, else in)."}

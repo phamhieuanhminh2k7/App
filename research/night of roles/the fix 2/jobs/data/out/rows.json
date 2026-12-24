@@ -1,0 +1,2234 @@
+{
+ "video": "data",
+ "frame": [
+  1080,
+  1920
+ ],
+ "length": 30.8,
+ "rows": [
+  {
+   "id": "i1",
+   "name": "the background",
+   "kind": "background",
+   "what": "",
+   "seat": "the stage",
+   "things": [
+    "ground0",
+    "ground1",
+    "ground2"
+   ],
+   "born": 0,
+   "gone": 30.8,
+   "box": [
+    0,
+    0,
+    1080,
+    1240
+   ],
+   "colours": [
+    "#f3e7d3",
+    "#09090b",
+    "#dbe6ed"
+   ],
+   "colour": "cream",
+   "place": "top, huge",
+   "texts": [],
+   "states": [],
+   "words": [
+    0,
+    74
+   ]
+  },
+  {
+   "id": "i2",
+   "name": "1 x band (box)",
+   "kind": "shapes",
+   "what": "",
+   "seat": "always (call 0)",
+   "things": [
+    "band"
+   ],
+   "born": 0,
+   "gone": 30.8,
+   "box": [
+    0,
+    1240,
+    1080,
+    1920
+   ],
+   "colours": [
+    "#191a23"
+   ],
+   "colour": "black",
+   "place": "bottom, big",
+   "texts": [],
+   "states": [],
+   "words": [
+    0,
+    74
+   ]
+  },
+  {
+   "id": "i3",
+   "name": "10 x person top (person)",
+   "kind": "shapes",
+   "what": "",
+   "seat": "always (call 0)",
+   "things": [
+    "person_top_0",
+    "person_top_1",
+    "person_top_2",
+    "person_top_3",
+    "person_top_4",
+    "person_top_5",
+    "person_top_6",
+    "person_top_7",
+    "person_top_8",
+    "person_top_9"
+   ],
+   "born": 0,
+   "gone": 30.8,
+   "box": [
+    67,
+    1547,
+    133,
+    1841
+   ],
+   "colours": [
+    "#50586b",
+    "#545b6b",
+    "#5e626c",
+    "#6a6b6c",
+    "#73716d",
+    "#74726d",
+    "#817e78",
+    "#afa99d"
+   ],
+   "colour": "slate",
+   "place": "bottom left, small",
+   "texts": [],
+   "states": [
+    {
+     "at": 7.0,
+     "word": "Take",
+     "i": 18
+    },
+    {
+     "at": 8.6,
+     "word": "one",
+     "i": 23
+    },
+    {
+     "at": 12.3,
+     "word": "richest",
+     "i": 33
+    },
+    {
+     "at": 20.8,
+     "word": "richest",
+     "i": 54
+    },
+    {
+     "at": 27.0,
+     "word": "Half",
+     "i": 68
+    },
+    {
+     "at": 27.8,
+     "word": "people,",
+     "i": 71
+    }
+   ],
+   "words": [
+    0,
+    74
+   ]
+  },
+  {
+   "id": "i4",
+   "name": "40 x person mid (person)",
+   "kind": "shapes",
+   "what": "",
+   "seat": "always (call 0)",
+   "things": [
+    "person_mid_0",
+    "person_mid_1",
+    "person_mid_2",
+    "person_mid_3",
+    "person_mid_4",
+    "person_mid_5",
+    "person_mid_6",
+    "person_mid_7",
+    "person_mid_8",
+    "person_mid_9",
+    "person_mid_10",
+    "person_mid_11",
+    "person_mid_12",
+    "person_mid_13",
+    "person_mid_14",
+    "person_mid_15",
+    "person_mid_16",
+    "person_mid_17",
+    "person_mid_18",
+    "person_mid_19",
+    "person_mid_20",
+    "person_mid_21",
+    "person_mid_22",
+    "person_mid_23",
+    "person_mid_24",
+    "person_mid_25",
+    "person_mid_26",
+    "person_mid_27",
+    "person_mid_28",
+    "person_mid_29",
+    "person_mid_30",
+    "person_mid_31",
+    "person_mid_32",
+    "person_mid_33",
+    "person_mid_34",
+    "person_mid_35",
+    "person_mid_36",
+    "person_mid_37",
+    "person_mid_38",
+    "person_mid_39"
+   ],
+   "born": 0,
+   "gone": 30.8,
+   "box": [
+    186,
+    1547,
+    527,
+    1841
+   ],
+   "colours": [
+    "#50586b",
+    "#525a6b",
+    "#5c606c",
+    "#68696c",
+    "#71706d",
+    "#74726d",
+    "#817e78",
+    "#afa99d"
+   ],
+   "colour": "slate",
+   "place": "bottom left, medium",
+   "texts": [],
+   "states": [
+    {
+     "at": 7.1,
+     "word": "Take",
+     "i": 18
+    },
+    {
+     "at": 8.6,
+     "word": "one",
+     "i": 23
+    },
+    {
+     "at": 14.4,
+     "word": "middle",
+     "i": 38
+    },
+    {
+     "at": 23.0,
+     "word": "forty",
+     "i": 60
+    }
+   ],
+   "words": [
+    0,
+    74
+   ]
+  },
+  {
+   "id": "i5",
+   "name": "50 x person bot (person)",
+   "kind": "shapes",
+   "what": "",
+   "seat": "always (call 0)",
+   "things": [
+    "person_bot_0",
+    "person_bot_1",
+    "person_bot_2",
+    "person_bot_3",
+    "person_bot_4",
+    "person_bot_5",
+    "person_bot_6",
+    "person_bot_7",
+    "person_bot_8",
+    "person_bot_9",
+    "person_bot_10",
+    "person_bot_11",
+    "person_bot_12",
+    "person_bot_13",
+    "person_bot_14",
+    "person_bot_15",
+    "person_bot_16",
+    "person_bot_17",
+    "person_bot_18",
+    "person_bot_19",
+    "person_bot_20",
+    "person_bot_21",
+    "person_bot_22",
+    "person_bot_23",
+    "person_bot_24",
+    "person_bot_25",
+    "person_bot_26",
+    "person_bot_27",
+    "person_bot_28",
+    "person_bot_29",
+    "person_bot_30",
+    "person_bot_31",
+    "person_bot_32",
+    "person_bot_33",
+    "person_bot_34",
+    "person_bot_35",
+    "person_bot_36",
+    "person_bot_37",
+    "person_bot_38",
+    "person_bot_39",
+    "person_bot_40",
+    "person_bot_41",
+    "person_bot_42",
+    "person_bot_43",
+    "person_bot_44",
+    "person_bot_45",
+    "person_bot_46",
+    "person_bot_47",
+    "person_bot_48",
+    "person_bot_49"
+   ],
+   "born": 0,
+   "gone": 30.8,
+   "box": [
+    104,
+    868,
+    1006,
+    1831
+   ],
+   "colours": [
+    "#50586b",
+    "#5c5865",
+    "#8b594e",
+    "#b95a38",
+    "#e75a22",
+    "#f75a1a",
+    "#f5591a",
+    "#eb5619"
+   ],
+   "colour": "slate",
+   "place": "bottom, huge",
+   "texts": [],
+   "states": [
+    {
+     "at": 0.4,
+     "word": "Fifty",
+     "i": 0
+    },
+    {
+     "at": 1.0,
+     "word": "coins.",
+     "i": 1
+    },
+    {
+     "at": 7.3,
+     "word": "one",
+     "i": 19
+    },
+    {
+     "at": 7.9,
+     "word": "people",
+     "i": 21
+    },
+    {
+     "at": 8.6,
+     "word": "one",
+     "i": 23
+    },
+    {
+     "at": 16.4,
+     "word": "poorest",
+     "i": 43
+    },
+    {
+     "at": 26.0,
+     "word": "fifty?",
+     "i": 66
+    },
+    {
+     "at": 27.0,
+     "word": "Half",
+     "i": 68
+    }
+   ],
+   "words": [
+    0,
+    74
+   ]
+  },
+  {
+   "id": "i6",
+   "name": "the words on screen (subtitles)",
+   "kind": "words",
+   "what": "",
+   "seat": "captions",
+   "things": [
+    "cap0",
+    "cap1",
+    "cap2",
+    "cap3",
+    "cap4",
+    "cap5",
+    "cap6",
+    "cap7",
+    "cap8",
+    "cap9",
+    "cap10",
+    "cap11",
+    "cap12",
+    "cap13",
+    "cap14",
+    "cap15",
+    "cap16",
+    "cap17",
+    "cap18",
+    "cap19",
+    "cap20",
+    "cap21",
+    "cap22",
+    "cap23",
+    "cap24",
+    "cap25",
+    "cap26",
+    "cap27",
+    "cap28",
+    "cap29",
+    "cap30",
+    "cap31",
+    "cap32",
+    "cap33",
+    "cap34",
+    "cap35",
+    "cap36",
+    "cap37",
+    "cap38",
+    "cap39",
+    "cap40",
+    "cap41",
+    "cap42",
+    "cap43",
+    "cap44",
+    "cap45",
+    "cap46",
+    "cap47",
+    "cap48",
+    "cap49",
+    "cap50",
+    "cap51",
+    "cap52",
+    "cap53",
+    "cap54",
+    "cap55",
+    "cap56",
+    "cap57",
+    "cap58",
+    "cap59",
+    "cap60",
+    "cap61",
+    "cap62",
+    "cap63",
+    "cap64",
+    "cap65",
+    "cap66",
+    "cap67",
+    "cap68",
+    "cap69",
+    "cap70",
+    "cap71",
+    "cap72",
+    "cap73",
+    "cap74"
+   ],
+   "born": 0.11,
+   "gone": 30.8,
+   "box": [
+    65,
+    1420,
+    1015,
+    1468
+   ],
+   "colours": [
+    "#a5abb9",
+    "#f6f2e5",
+    "#adb2be",
+    "#d9d9d6",
+    "#eeebe0",
+    "#c2c4c8"
+   ],
+   "colour": "grey",
+   "place": "bottom, small",
+   "texts": [
+    "Fifty",
+    "coins.",
+    "That",
+    "is",
+    "what",
+    "the"
+   ],
+   "states": [
+    {
+     "at": 1.2,
+     "word": "That",
+     "i": 2
+    },
+    {
+     "at": 2.0,
+     "word": "the",
+     "i": 5
+    },
+    {
+     "at": 2.7,
+     "word": "half",
+     "i": 7
+    },
+    {
+     "at": 3.3,
+     "word": "hold,",
+     "i": 9
+    },
+    {
+     "at": 3.9,
+     "word": "the",
+     "i": 11
+    },
+    {
+     "at": 4.5,
+     "word": "shared",
+     "i": 13
+    },
+    {
+     "at": 5.7,
+     "word": "The",
+     "i": 15
+    },
+    {
+     "at": 7.0,
+     "word": "Take",
+     "i": 18
+    }
+   ],
+   "words": [
+    0,
+    74
+   ]
+  },
+  {
+   "id": "i7",
+   "name": "text 'Coins for the poorest fifty, shared even' (heading)",
+   "kind": "text",
+   "what": "puts one value as the largest thing in the frame, with the group it belongs to lined up un",
+   "seat": "Big opener (call 1)",
+   "things": [
+    "heading"
+   ],
+   "born": 0,
+   "gone": 30.8,
+   "box": [
+    92,
+    32,
+    988,
+    141
+   ],
+   "colours": [
+    "#161314",
+    "#f6f2e5"
+   ],
+   "colour": "black",
+   "place": "top, medium",
+   "texts": [
+    "Coins for the poorest fifty, shared evenly",
+    "If shared evenly",
+    "Income by group",
+    "Wealth by group"
+   ],
+   "states": [
+    {
+     "at": 5.7,
+     "word": "The",
+     "i": 15
+    },
+    {
+     "at": 7.0,
+     "word": "Take",
+     "i": 18
+    },
+    {
+     "at": 8.6,
+     "word": "one",
+     "i": 23
+    },
+    {
+     "at": 12.1,
+     "word": "The",
+     "i": 32
+    },
+    {
+     "at": 18.2,
+     "word": "Now",
+     "i": 47
+    },
+    {
+     "at": 20.2,
+     "word": "own.",
+     "i": 52
+    }
+   ],
+   "words": [
+    0,
+    74
+   ]
+  },
+  {
+   "id": "i8",
+   "name": "text '20 / 44 / 50' (val open)",
+   "kind": "number",
+   "what": "puts one value as the largest thing in the frame, with the group it belongs to lined up un",
+   "seat": "Big opener (call 1)",
+   "things": [
+    "val_open"
+   ],
+   "born": 0,
+   "gone": 7.23,
+   "box": [
+    134,
+    276,
+    946,
+    824
+   ],
+   "colours": [
+    "#f75a1a"
+   ],
+   "colour": "orange",
+   "place": "top, big",
+   "texts": [
+    "20",
+    "44",
+    "50"
+   ],
+   "states": [
+    {
+     "at": 5.7,
+     "word": "The",
+     "i": 15
+    }
+   ],
+   "words": [
+    0,
+    18
+   ]
+  },
+  {
+   "id": "i9",
+   "name": "text 'arithmetic: an even split / World Inequa' (source)",
+   "kind": "number",
+   "what": "puts one value as the largest thing in the frame, with the group it belongs to lined up un",
+   "seat": "Big opener (call 1)",
+   "things": [
+    "source"
+   ],
+   "born": 0,
+   "gone": 30.8,
+   "box": [
+    283,
+    1493,
+    797,
+    1529
+   ],
+   "colours": [
+    "#acb2c2"
+   ],
+   "colour": "grey",
+   "place": "bottom, small",
+   "texts": [
+    "arithmetic: an even split",
+    "World Inequality Report 2022, 2021"
+   ],
+   "states": [
+    {
+     "at": 8.6,
+     "word": "one",
+     "i": 23
+    },
+    {
+     "at": 13.2,
+     "word": "take",
+     "i": 35
+    },
+    {
+     "at": 15.1,
+     "word": "take",
+     "i": 40
+    },
+    {
+     "at": 17.1,
+     "word": "take",
+     "i": 45
+    },
+    {
+     "at": 19.6,
+     "word": "own.",
+     "i": 52
+    },
+    {
+     "at": 20.8,
+     "word": "richest",
+     "i": 54
+    }
+   ],
+   "words": [
+    0,
+    74
+   ],
+   "on": "i2"
+  },
+  {
+   "id": "i10",
+   "name": "1 x empty box (box)",
+   "kind": "shapes",
+   "what": "moves the value aside and sets an empty dashed place of the same size next to it for a val",
+   "seat": "Answer holder (call 2)",
+   "things": [
+    "empty_box"
+   ],
+   "born": 5.68,
+   "gone": 7.23,
+   "box": [
+    572,
+    326,
+    1015,
+    710
+   ],
+   "colours": [
+    "#a4a9b7"
+   ],
+   "colour": "grey",
+   "place": "top right, medium",
+   "texts": [],
+   "states": [],
+   "words": [
+    15,
+    18
+   ]
+  },
+  {
+   "id": "i11",
+   "name": "text 'Even' (lab known)",
+   "kind": "text",
+   "what": "moves the value aside and sets an empty dashed place of the same size next to it for a val",
+   "seat": "Answer holder (call 2)",
+   "things": [
+    "lab_known"
+   ],
+   "born": 5.98,
+   "gone": 7.23,
+   "box": [
+    235,
+    736,
+    348,
+    775
+   ],
+   "colours": [
+    "#161314"
+   ],
+   "colour": "black",
+   "place": "middle left, small",
+   "texts": [
+    "Even"
+   ],
+   "states": [],
+   "words": [
+    16,
+    18
+   ]
+  },
+  {
+   "id": "i12",
+   "name": "text 'Wealth' (lab hidden)",
+   "kind": "text",
+   "what": "moves the value aside and sets an empty dashed place of the same size next to it for a val",
+   "seat": "Answer holder (call 2)",
+   "things": [
+    "lab_hidden"
+   ],
+   "born": 5.98,
+   "gone": 7.23,
+   "box": [
+    715,
+    736,
+    873,
+    775
+   ],
+   "colours": [
+    "#161314"
+   ],
+   "colour": "black",
+   "place": "middle right, small",
+   "texts": [
+    "Wealth"
+   ],
+   "states": [],
+   "words": [
+    16,
+    18
+   ]
+  },
+  {
+   "id": "i13",
+   "name": "text '?' (ask hold)",
+   "kind": "text",
+   "what": "moves the value aside and sets an empty dashed place of the same size next to it for a val",
+   "seat": "Answer holder (call 2)",
+   "things": [
+    "ask_hold"
+   ],
+   "born": 5.83,
+   "gone": 7.23,
+   "box": [
+    723,
+    398,
+    864,
+    639
+   ],
+   "colours": [
+    "#161314"
+   ],
+   "colour": "black",
+   "place": "top right, small",
+   "texts": [
+    "?"
+   ],
+   "states": [],
+   "words": [
+    15,
+    18
+   ],
+   "on": "i10"
+  },
+  {
+   "id": "i14",
+   "name": "100 x unit 4 (box)",
+   "kind": "shapes",
+   "what": "lets the whole fall in unit by unit as one pile while a counter runs to the full number",
+   "seat": "Pile maker (call 4)",
+   "things": [
+    "unit_4_0",
+    "unit_4_1",
+    "unit_4_2",
+    "unit_4_3",
+    "unit_4_4",
+    "unit_4_5",
+    "unit_4_6",
+    "unit_4_7",
+    "unit_4_8",
+    "unit_4_9",
+    "unit_4_10",
+    "unit_4_11",
+    "unit_4_12",
+    "unit_4_13",
+    "unit_4_14",
+    "unit_4_15",
+    "unit_4_16",
+    "unit_4_17",
+    "unit_4_18",
+    "unit_4_19",
+    "unit_4_20",
+    "unit_4_21",
+    "unit_4_22",
+    "unit_4_23",
+    "unit_4_24",
+    "unit_4_25",
+    "unit_4_26",
+    "unit_4_27",
+    "unit_4_28",
+    "unit_4_29",
+    "unit_4_30",
+    "unit_4_31",
+    "unit_4_32",
+    "unit_4_33",
+    "unit_4_34",
+    "unit_4_35",
+    "unit_4_36",
+    "unit_4_37",
+    "unit_4_38",
+    "unit_4_39",
+    "unit_4_40",
+    "unit_4_41",
+    "unit_4_42",
+    "unit_4_43",
+    "unit_4_44",
+    "unit_4_45",
+    "unit_4_46",
+    "unit_4_47",
+    "unit_4_48",
+    "unit_4_49",
+    "unit_4_50",
+    "unit_4_51",
+    "unit_4_52",
+    "unit_4_53",
+    "unit_4_54",
+    "unit_4_55",
+    "unit_4_56",
+    "unit_4_57",
+    "unit_4_58",
+    "unit_4_59",
+    "unit_4_60",
+    "unit_4_61",
+    "unit_4_62",
+    "unit_4_63",
+    "unit_4_64",
+    "unit_4_65",
+    "unit_4_66",
+    "unit_4_67",
+    "unit_4_68",
+    "unit_4_69",
+    "unit_4_70",
+    "unit_4_71",
+    "unit_4_72",
+    "unit_4_73",
+    "unit_4_74",
+    "unit_4_75",
+    "unit_4_76",
+    "unit_4_77",
+    "unit_4_78",
+    "unit_4_79",
+    "unit_4_80",
+    "unit_4_81",
+    "unit_4_82",
+    "unit_4_83",
+    "unit_4_84",
+    "unit_4_85",
+    "unit_4_86",
+    "unit_4_87",
+    "unit_4_88",
+    "unit_4_89",
+    "unit_4_90",
+    "unit_4_91",
+    "unit_4_92",
+    "unit_4_93",
+    "unit_4_94",
+    "unit_4_95",
+    "unit_4_96",
+    "unit_4_97",
+    "unit_4_98",
+    "unit_4_99"
+   ],
+   "born": 8.67,
+   "gone": 20.53,
+   "box": [
+    724,
+    280,
+    1076,
+    1238
+   ],
+   "colours": [
+    "#53586c",
+    "#f75a1a",
+    "#55586b",
+    "#58586a",
+    "#5c5868",
+    "#615865",
+    "#7a7b85",
+    "#f3e7d3"
+   ],
+   "colour": "slate",
+   "place": "middle right, big",
+   "texts": [],
+   "states": [
+    {
+     "at": 12.3,
+     "word": "richest",
+     "i": 33
+    },
+    {
+     "at": 12.9,
+     "word": "ten",
+     "i": 34
+    },
+    {
+     "at": 13.5,
+     "word": "fifty-two.",
+     "i": 36
+    },
+    {
+     "at": 14.1,
+     "word": "fifty-two.",
+     "i": 36
+    },
+    {
+     "at": 14.7,
+     "word": "middle",
+     "i": 38
+    },
+    {
+     "at": 15.4,
+     "word": "forty.",
+     "i": 41
+    },
+    {
+     "at": 17.4,
+     "word": "eight.",
+     "i": 46
+    },
+    {
+     "at": 19.6,
+     "word": "own.",
+     "i": 52
+    }
+   ],
+   "words": [
+    23,
+    53
+   ]
+  },
+  {
+   "id": "i15",
+   "name": "text '18 / 36 / 54 / 71 / 89 / 100' (counter)",
+   "kind": "number",
+   "what": "lets the whole fall in unit by unit as one pile while a counter runs to the full number",
+   "seat": "Pile maker (call 4)",
+   "things": [
+    "counter"
+   ],
+   "born": 8.67,
+   "gone": 12.3,
+   "box": [
+    136,
+    460,
+    584,
+    769
+   ],
+   "colours": [
+    "#f6f2e5"
+   ],
+   "colour": "white",
+   "place": "top left, medium",
+   "texts": [
+    "18",
+    "36",
+    "54",
+    "71",
+    "89",
+    "100"
+   ],
+   "states": [],
+   "words": [
+    23,
+    32
+   ]
+  },
+  {
+   "id": "i16",
+   "name": "text 'Richest ten' (label top)",
+   "kind": "text",
+   "what": "lets the people leave their blocks and stand in new groups, each with its size under it",
+   "seat": "People regrouper (call 10)",
+   "things": [
+    "label_top"
+   ],
+   "born": 27.18,
+   "gone": 30.8,
+   "box": [
+    679,
+    1267,
+    941,
+    1306
+   ],
+   "colours": [
+    "#7d8294",
+    "#edeadf",
+    "#f6f2e5"
+   ],
+   "colour": "grey",
+   "place": "bottom right, small",
+   "texts": [
+    "Richest ten"
+   ],
+   "states": [
+    {
+     "at": 27.8,
+     "word": "people,",
+     "i": 71
+    }
+   ],
+   "words": [
+    68,
+    74
+   ],
+   "on": "i2"
+  },
+  {
+   "id": "i17",
+   "name": "text '49 / 52' (val top)",
+   "kind": "number",
+   "what": "sends units flying from one pile, or between the groups' piles, until each group holds its",
+   "seat": "Share dealer (call 5)",
+   "things": [
+    "val_top_5"
+   ],
+   "born": 13.2,
+   "gone": 19.78,
+   "box": [
+    103,
+    777,
+    257,
+    885
+   ],
+   "colours": [
+    "#f6f2e5"
+   ],
+   "colour": "white",
+   "place": "middle left, small",
+   "texts": [
+    "49",
+    "52"
+   ],
+   "states": [
+    {
+     "at": 13.8,
+     "word": "fifty-two.",
+     "i": 36
+    }
+   ],
+   "words": [
+    35,
+    52
+   ]
+  },
+  {
+   "id": "i18",
+   "name": "text 'Middle forty' (label mid)",
+   "kind": "text",
+   "what": "sends units flying from one pile, or between the groups' piles, until each group holds its",
+   "seat": "Share dealer (call 5)",
+   "things": [
+    "label_mid"
+   ],
+   "born": 14.62,
+   "gone": 27.18,
+   "box": [
+    403,
+    1267,
+    677,
+    1306
+   ],
+   "colours": [
+    "#f6f2e5",
+    "#7d8294",
+    "#9c9fa9",
+    "#bababd"
+   ],
+   "colour": "white",
+   "place": "bottom, small",
+   "texts": [
+    "Middle forty"
+   ],
+   "states": [
+    {
+     "at": 16.4,
+     "word": "poorest",
+     "i": 43
+    },
+    {
+     "at": 19.6,
+     "word": "own.",
+     "i": 52
+    },
+    {
+     "at": 20.8,
+     "word": "richest",
+     "i": 54
+    },
+    {
+     "at": 23.0,
+     "word": "forty",
+     "i": 60
+    },
+    {
+     "at": 25.5,
+     "word": "fifty?",
+     "i": 66
+    }
+   ],
+   "words": [
+    38,
+    68
+   ],
+   "on": "i2"
+  },
+  {
+   "id": "i19",
+   "name": "text '32 / 40' (val mid)",
+   "kind": "number",
+   "what": "sends units flying from one pile, or between the groups' piles, until each group holds its",
+   "seat": "Share dealer (call 5)",
+   "things": [
+    "val_mid_5"
+   ],
+   "born": 15.1,
+   "gone": 19.78,
+   "box": [
+    444,
+    856,
+    636,
+    983
+   ],
+   "colours": [
+    "#f6f2e5",
+    "#9c9991",
+    "#242121",
+    "#161314"
+   ],
+   "colour": "white",
+   "place": "middle, small",
+   "texts": [
+    "32",
+    "40"
+   ],
+   "states": [
+    {
+     "at": 15.8,
+     "word": "forty.",
+     "i": 41
+    }
+   ],
+   "words": [
+    40,
+    52
+   ],
+   "on": "i24"
+  },
+  {
+   "id": "i20",
+   "name": "text 'Poorest fifty' (label bot)",
+   "kind": "text",
+   "what": "lets the people leave their blocks and stand in new groups, each with its size under it",
+   "seat": "People regrouper (call 10)",
+   "things": [
+    "label_bot"
+   ],
+   "born": 27.28,
+   "gone": 30.8,
+   "box": [
+    128,
+    1267,
+    412,
+    1306
+   ],
+   "colours": [
+    "#f6f2e5",
+    "#bababd",
+    "#7d8294"
+   ],
+   "colour": "white",
+   "place": "bottom left, small",
+   "texts": [
+    "Poorest fifty"
+   ],
+   "states": [
+    {
+     "at": 27.8,
+     "word": "people,",
+     "i": 71
+    }
+   ],
+   "words": [
+    69,
+    74
+   ],
+   "on": "i2"
+  },
+  {
+   "id": "i21",
+   "name": "text '6 / 8' (val bot)",
+   "kind": "number",
+   "what": "sends units flying from one pile, or between the groups' piles, until each group holds its",
+   "seat": "Share dealer (call 5)",
+   "things": [
+    "val_bot_5"
+   ],
+   "born": 17.14,
+   "gone": 19.78,
+   "box": [
+    724,
+    532,
+    1001,
+    896
+   ],
+   "colours": [
+    "#f75a1a"
+   ],
+   "colour": "orange",
+   "place": "middle right, medium",
+   "texts": [
+    "6",
+    "8"
+   ],
+   "states": [
+    {
+     "at": 18.2,
+     "word": "Now",
+     "i": 47
+    }
+   ],
+   "words": [
+    45,
+    52
+   ],
+   "on": "i14"
+  },
+  {
+   "id": "i22",
+   "name": "1 x outline top (box)",
+   "kind": "shapes",
+   "what": "sinks the piles of one set and keeps their heights as dashed outlines with the old values",
+   "seat": "Level marker (call 6)",
+   "things": [
+    "outline_top"
+   ],
+   "born": 19.58,
+   "gone": 27.18,
+   "box": [
+    8,
+    1144,
+    352,
+    1240
+   ],
+   "colours": [
+    "#a4a9b7"
+   ],
+   "colour": "grey",
+   "place": "middle left, small",
+   "texts": [],
+   "states": [],
+   "words": [
+    52,
+    68
+   ]
+  },
+  {
+   "id": "i23",
+   "name": "text '10' (outline text top)",
+   "kind": "number",
+   "what": "sinks the piles of one set and keeps their heights as dashed outlines with the old values",
+   "seat": "Level marker (call 6)",
+   "things": [
+    "outline_text_top"
+   ],
+   "born": 19.83,
+   "gone": 27.18,
+   "box": [
+    156,
+    1084,
+    204,
+    1124
+   ],
+   "colours": [
+    "#161314"
+   ],
+   "colour": "black",
+   "place": "middle left, small",
+   "texts": [
+    "10"
+   ],
+   "states": [
+    {
+     "at": 22.2,
+     "word": "seventy-six.",
+     "i": 57
+    }
+   ],
+   "words": [
+    52,
+    68
+   ],
+   "on": "i5"
+  },
+  {
+   "id": "i24",
+   "name": "1 x outline mid (box)",
+   "kind": "shapes",
+   "what": "sinks the piles of one set and keeps their heights as dashed outlines with the old values",
+   "seat": "Level marker (call 6)",
+   "things": [
+    "outline_mid"
+   ],
+   "born": 19.58,
+   "gone": 27.18,
+   "box": [
+    368,
+    856,
+    712,
+    1240
+   ],
+   "colours": [
+    "#a4a9b7"
+   ],
+   "colour": "grey",
+   "place": "middle, medium",
+   "texts": [],
+   "states": [],
+   "words": [
+    52,
+    68
+   ]
+  },
+  {
+   "id": "i25",
+   "name": "text '40' (outline text mid)",
+   "kind": "number",
+   "what": "sinks the piles of one set and keeps their heights as dashed outlines with the old values",
+   "seat": "Level marker (call 6)",
+   "things": [
+    "outline_text_mid"
+   ],
+   "born": 19.83,
+   "gone": 27.18,
+   "box": [
+    510,
+    796,
+    570,
+    836
+   ],
+   "colours": [
+    "#161314"
+   ],
+   "colour": "black",
+   "place": "middle, small",
+   "texts": [
+    "40"
+   ],
+   "states": [
+    {
+     "at": 24.4,
+     "word": "twenty-two.",
+     "i": 62
+    }
+   ],
+   "words": [
+    52,
+    68
+   ]
+  },
+  {
+   "id": "i26",
+   "name": "1 x outline bot (box)",
+   "kind": "shapes",
+   "what": "sinks the piles of one set and keeps their heights as dashed outlines with the old values",
+   "seat": "Level marker (call 6)",
+   "things": [
+    "outline_bot"
+   ],
+   "born": 19.58,
+   "gone": 27.18,
+   "box": [
+    728,
+    760,
+    1072,
+    1240
+   ],
+   "colours": [
+    "#a4a9b7"
+   ],
+   "colour": "grey",
+   "place": "middle right, medium",
+   "texts": [],
+   "states": [],
+   "words": [
+    52,
+    68
+   ]
+  },
+  {
+   "id": "i27",
+   "name": "text '50' (outline text bot)",
+   "kind": "number",
+   "what": "sinks the piles of one set and keeps their heights as dashed outlines with the old values",
+   "seat": "Level marker (call 6)",
+   "things": [
+    "outline_text_bot"
+   ],
+   "born": 19.83,
+   "gone": 27.18,
+   "box": [
+    870,
+    700,
+    930,
+    740
+   ],
+   "colours": [
+    "#161314"
+   ],
+   "colour": "black",
+   "place": "middle right, small",
+   "texts": [
+    "50"
+   ],
+   "states": [
+    {
+     "at": 27.4,
+     "word": "all",
+     "i": 70
+    }
+   ],
+   "words": [
+    52,
+    68
+   ],
+   "on": "i14"
+  },
+  {
+   "id": "i28",
+   "name": "76 x unit 7 top (box)",
+   "kind": "shapes",
+   "what": "raises new piles inside the old outlines, through them or far below them, each with its co",
+   "seat": "Pile raiser (call 7)",
+   "things": [
+    "unit_7_top_0",
+    "unit_7_top_1",
+    "unit_7_top_2",
+    "unit_7_top_3",
+    "unit_7_top_4",
+    "unit_7_top_5",
+    "unit_7_top_6",
+    "unit_7_top_7",
+    "unit_7_top_8",
+    "unit_7_top_9",
+    "unit_7_top_10",
+    "unit_7_top_11",
+    "unit_7_top_12",
+    "unit_7_top_13",
+    "unit_7_top_14",
+    "unit_7_top_15",
+    "unit_7_top_16",
+    "unit_7_top_17",
+    "unit_7_top_18",
+    "unit_7_top_19",
+    "unit_7_top_20",
+    "unit_7_top_21",
+    "unit_7_top_22",
+    "unit_7_top_23",
+    "unit_7_top_24",
+    "unit_7_top_25",
+    "unit_7_top_26",
+    "unit_7_top_27",
+    "unit_7_top_28",
+    "unit_7_top_29",
+    "unit_7_top_30",
+    "unit_7_top_31",
+    "unit_7_top_32",
+    "unit_7_top_33",
+    "unit_7_top_34",
+    "unit_7_top_35",
+    "unit_7_top_36",
+    "unit_7_top_37",
+    "unit_7_top_38",
+    "unit_7_top_39",
+    "unit_7_top_40",
+    "unit_7_top_41",
+    "unit_7_top_42",
+    "unit_7_top_43",
+    "unit_7_top_44",
+    "unit_7_top_45",
+    "unit_7_top_46",
+    "unit_7_top_47",
+    "unit_7_top_48",
+    "unit_7_top_49",
+    "unit_7_top_50",
+    "unit_7_top_51",
+    "unit_7_top_52",
+    "unit_7_top_53",
+    "unit_7_top_54",
+    "unit_7_top_55",
+    "unit_7_top_56",
+    "unit_7_top_57",
+    "unit_7_top_58",
+    "unit_7_top_59",
+    "unit_7_top_60",
+    "unit_7_top_61",
+    "unit_7_top_62",
+    "unit_7_top_63",
+    "unit_7_top_64",
+    "unit_7_top_65",
+    "unit_7_top_66",
+    "unit_7_top_67",
+    "unit_7_top_68",
+    "unit_7_top_69",
+    "unit_7_top_70",
+    "unit_7_top_71",
+    "unit_7_top_72",
+    "unit_7_top_73",
+    "unit_7_top_74",
+    "unit_7_top_75"
+   ],
+   "born": 20.79,
+   "gone": 27.18,
+   "box": [
+    4,
+    511,
+    356,
+    1238
+   ],
+   "colours": [
+    "#82919d"
+   ],
+   "colour": "grey",
+   "place": "middle left, medium",
+   "texts": [],
+   "states": [],
+   "words": [
+    54,
+    68
+   ]
+  },
+  {
+   "id": "i29",
+   "name": "text '46 / 68 / 75 / 76' (val top)",
+   "kind": "number",
+   "what": "raises new piles inside the old outlines, through them or far below them, each with its co",
+   "seat": "Pile raiser (call 7)",
+   "things": [
+    "val_top_7"
+   ],
+   "born": 20.79,
+   "gone": 27.18,
+   "box": [
+    206,
+    277,
+    485,
+    489
+   ],
+   "colours": [
+    "#161314"
+   ],
+   "colour": "black",
+   "place": "top left, small",
+   "texts": [
+    "46",
+    "68",
+    "75",
+    "76"
+   ],
+   "states": [
+    {
+     "at": 22.9,
+     "word": "middle",
+     "i": 59
+    }
+   ],
+   "words": [
+    54,
+    68
+   ]
+  },
+  {
+   "id": "i30",
+   "name": "22 x unit 7 mid (box)",
+   "kind": "shapes",
+   "what": "raises new piles inside the old outlines, through them or far below them, each with its co",
+   "seat": "Pile raiser (call 7)",
+   "things": [
+    "unit_7_mid_0",
+    "unit_7_mid_1",
+    "unit_7_mid_2",
+    "unit_7_mid_3",
+    "unit_7_mid_4",
+    "unit_7_mid_5",
+    "unit_7_mid_6",
+    "unit_7_mid_7",
+    "unit_7_mid_8",
+    "unit_7_mid_9",
+    "unit_7_mid_10",
+    "unit_7_mid_11",
+    "unit_7_mid_12",
+    "unit_7_mid_13",
+    "unit_7_mid_14",
+    "unit_7_mid_15",
+    "unit_7_mid_16",
+    "unit_7_mid_17",
+    "unit_7_mid_18",
+    "unit_7_mid_19",
+    "unit_7_mid_20",
+    "unit_7_mid_21"
+   ],
+   "born": 23.02,
+   "gone": 27.18,
+   "box": [
+    364,
+    1029,
+    716,
+    1238
+   ],
+   "colours": [
+    "#292f3f"
+   ],
+   "colour": "navy",
+   "place": "middle, small",
+   "texts": [],
+   "states": [],
+   "words": [
+    60,
+    68
+   ]
+  },
+  {
+   "id": "i31",
+   "name": "text '13 / 20 / 22' (val mid)",
+   "kind": "number",
+   "what": "raises new piles inside the old outlines, through them or far below them, each with its co",
+   "seat": "Pile raiser (call 7)",
+   "things": [
+    "val_mid_7"
+   ],
+   "born": 23.02,
+   "gone": 27.18,
+   "box": [
+    393,
+    277,
+    687,
+    489
+   ],
+   "colours": [
+    "#161314",
+    "#272423",
+    "#a29e96",
+    "#f6f2e5"
+   ],
+   "colour": "black",
+   "place": "top, small",
+   "texts": [
+    "13",
+    "20",
+    "22"
+   ],
+   "states": [
+    {
+     "at": 25.2,
+     "word": "poorest",
+     "i": 65
+    }
+   ],
+   "words": [
+    60,
+    68
+   ]
+  },
+  {
+   "id": "i32",
+   "name": "2 x unit 8 bot (box)",
+   "kind": "shapes",
+   "what": "raises new piles inside the old outlines, through them or far below them, each with its co",
+   "seat": "Pile raiser (call 8)",
+   "things": [
+    "unit_8_bot_0",
+    "unit_8_bot_1"
+   ],
+   "born": 26.04,
+   "gone": 27.18,
+   "box": [
+    726,
+    1222,
+    1074,
+    1238
+   ],
+   "colours": [
+    "#f75a1a"
+   ],
+   "colour": "orange",
+   "place": "bottom right, small",
+   "texts": [],
+   "states": [],
+   "words": [
+    66,
+    68
+   ]
+  },
+  {
+   "id": "i33",
+   "name": "text '2' (val bot)",
+   "kind": "number",
+   "what": "raises new piles inside the old outlines, through them or far below them, each with its co",
+   "seat": "Pile raiser (call 8)",
+   "things": [
+    "val_bot_8"
+   ],
+   "born": 26.04,
+   "gone": 27.18,
+   "box": [
+    739,
+    284,
+    995,
+    650
+   ],
+   "colours": [
+    "#f75a1a"
+   ],
+   "colour": "orange",
+   "place": "top right, medium",
+   "texts": [
+    "2"
+   ],
+   "states": [],
+   "words": [
+    66,
+    68
+   ]
+  },
+  {
+   "id": "i34",
+   "name": "text '?' (ask gap)",
+   "kind": "text",
+   "what": "puts a question mark where the next value belongs and lets everything stand still",
+   "seat": "Gap asker (call 9)",
+   "things": [
+    "ask_gap"
+   ],
+   "born": 25.52,
+   "gone": 26.11,
+   "box": [
+    809,
+    355,
+    991,
+    666
+   ],
+   "colours": [
+    "#f75a1a"
+   ],
+   "colour": "orange",
+   "place": "top right, small",
+   "texts": [
+    "?"
+   ],
+   "states": [],
+   "words": [
+    66,
+    66
+   ]
+  },
+  {
+   "id": "i35",
+   "name": "text '10' (size top)",
+   "kind": "number",
+   "what": "lets the people leave their blocks and stand in new groups, each with its size under it",
+   "seat": "People regrouper (call 10)",
+   "things": [
+    "size_top"
+   ],
+   "born": 27.38,
+   "gone": 28.03,
+   "box": [
+    213,
+    1114,
+    327,
+    1210
+   ],
+   "colours": [
+    "#161314"
+   ],
+   "colour": "black",
+   "place": "middle left, small",
+   "texts": [
+    "10"
+   ],
+   "states": [],
+   "words": [
+    69,
+    71
+   ],
+   "on": "i5"
+  },
+  {
+   "id": "i36",
+   "name": "text 'Richest ten' (label top)",
+   "kind": "text",
+   "what": "sends units flying from one pile, or between the groups' piles, until each group holds its",
+   "seat": "Share dealer (call 5)",
+   "things": [
+    "label_top"
+   ],
+   "born": 12.53,
+   "gone": 27.18,
+   "box": [
+    49,
+    1267,
+    311,
+    1306
+   ],
+   "colours": [
+    "#f6f2e5",
+    "#b0b2b6",
+    "#7d8294",
+    "#e9e6dd",
+    "#f5f1e4"
+   ],
+   "colour": "white",
+   "place": "bottom left, small",
+   "texts": [
+    "Richest ten"
+   ],
+   "states": [
+    {
+     "at": 14.4,
+     "word": "middle",
+     "i": 38
+    },
+    {
+     "at": 16.4,
+     "word": "poorest",
+     "i": 43
+    },
+    {
+     "at": 19.6,
+     "word": "own.",
+     "i": 52
+    },
+    {
+     "at": 20.8,
+     "word": "richest",
+     "i": 54
+    },
+    {
+     "at": 23.0,
+     "word": "forty",
+     "i": 60
+    },
+    {
+     "at": 25.5,
+     "word": "fifty?",
+     "i": 66
+    }
+   ],
+   "words": [
+    33,
+    68
+   ],
+   "on": "i2"
+  },
+  {
+   "id": "i37",
+   "name": "text '50' (size bot)",
+   "kind": "number",
+   "what": "lets the people leave their blocks and stand in new groups, each with its size under it",
+   "seat": "People regrouper (call 10)",
+   "things": [
+    "size_bot"
+   ],
+   "born": 27.38,
+   "gone": 28.03,
+   "box": [
+    739,
+    1114,
+    881,
+    1210
+   ],
+   "colours": [
+    "#f75a1a"
+   ],
+   "colour": "orange",
+   "place": "middle right, small",
+   "texts": [
+    "50"
+   ],
+   "states": [],
+   "words": [
+    69,
+    71
+   ],
+   "on": "i5"
+  },
+  {
+   "id": "i38",
+   "name": "text 'Poorest fifty' (label bot)",
+   "kind": "text",
+   "what": "sends units flying from one pile, or between the groups' piles, until each group holds its",
+   "seat": "Share dealer (call 5)",
+   "things": [
+    "label_bot"
+   ],
+   "born": 16.62,
+   "gone": 27.18,
+   "box": [
+    758,
+    1267,
+    1042,
+    1306
+   ],
+   "colours": [
+    "#f6f2e5",
+    "#cbcbc8",
+    "#7d8294",
+    "#9c9fa9"
+   ],
+   "colour": "white",
+   "place": "bottom right, small",
+   "texts": [
+    "Poorest fifty"
+   ],
+   "states": [
+    {
+     "at": 19.6,
+     "word": "own.",
+     "i": 52
+    },
+    {
+     "at": 20.8,
+     "word": "richest",
+     "i": 54
+    },
+    {
+     "at": 23.0,
+     "word": "forty",
+     "i": 60
+    },
+    {
+     "at": 25.5,
+     "word": "fifty?",
+     "i": 66
+    }
+   ],
+   "words": [
+    43,
+    68
+   ],
+   "on": "i2"
+  },
+  {
+   "id": "i39",
+   "name": "text 'Poorest fifty hold these coins' (small)",
+   "kind": "text",
+   "what": "stands two groups on what each holds, so that a growing pile lifts them; the other groups ",
+   "seat": "Pile lifter (call 11)",
+   "things": [
+    "small"
+   ],
+   "born": 27.93,
+   "gone": 30.8,
+   "box": [
+    201,
+    163,
+    879,
+    202
+   ],
+   "colours": [
+    "#161314"
+   ],
+   "colour": "black",
+   "place": "top, small",
+   "texts": [
+    "Poorest fifty hold these coins"
+   ],
+   "states": [],
+   "words": [
+    71,
+    74
+   ]
+  },
+  {
+   "id": "i40",
+   "name": "2 x lift 11 0 (box)",
+   "kind": "shapes",
+   "what": "stands two groups on what each holds, so that a growing pile lifts them; the other groups ",
+   "seat": "Pile lifter (call 11)",
+   "things": [
+    "lift_11_0_0",
+    "lift_11_0_1"
+   ],
+   "born": 27.83,
+   "gone": 30.8,
+   "box": [
+    5,
+    1225,
+    533,
+    1238
+   ],
+   "colours": [
+    "#f75a1a"
+   ],
+   "colour": "orange",
+   "place": "bottom left, small",
+   "texts": [],
+   "states": [],
+   "words": [
+    71,
+    74
+   ]
+  },
+  {
+   "id": "i41",
+   "name": "text '2' (val bot)",
+   "kind": "number",
+   "what": "stands two groups on what each holds, so that a growing pile lifts them; the other groups ",
+   "seat": "Pile lifter (call 11)",
+   "things": [
+    "val_bot_11"
+   ],
+   "born": 28.08,
+   "gone": 30.8,
+   "box": [
+    187,
+    577,
+    353,
+    814
+   ],
+   "colours": [
+    "#f75a1a"
+   ],
+   "colour": "orange",
+   "place": "middle left, small",
+   "texts": [
+    "2"
+   ],
+   "states": [],
+   "words": [
+    71,
+    74
+   ]
+  },
+  {
+   "id": "i42",
+   "name": "76 x lift 11 1 (box)",
+   "kind": "shapes",
+   "what": "stands two groups on what each holds, so that a growing pile lifts them; the other groups ",
+   "seat": "Pile lifter (call 11)",
+   "things": [
+    "lift_11_1_0",
+    "lift_11_1_1",
+    "lift_11_1_2",
+    "lift_11_1_3",
+    "lift_11_1_4",
+    "lift_11_1_5",
+    "lift_11_1_6",
+    "lift_11_1_7",
+    "lift_11_1_8",
+    "lift_11_1_9",
+    "lift_11_1_10",
+    "lift_11_1_11",
+    "lift_11_1_12",
+    "lift_11_1_13",
+    "lift_11_1_14",
+    "lift_11_1_15",
+    "lift_11_1_16",
+    "lift_11_1_17",
+    "lift_11_1_18",
+    "lift_11_1_19",
+    "lift_11_1_20",
+    "lift_11_1_21",
+    "lift_11_1_22",
+    "lift_11_1_23",
+    "lift_11_1_24",
+    "lift_11_1_25",
+    "lift_11_1_26",
+    "lift_11_1_27",
+    "lift_11_1_28",
+    "lift_11_1_29",
+    "lift_11_1_30",
+    "lift_11_1_31",
+    "lift_11_1_32",
+    "lift_11_1_33",
+    "lift_11_1_34",
+    "lift_11_1_35",
+    "lift_11_1_36",
+    "lift_11_1_37",
+    "lift_11_1_38",
+    "lift_11_1_39",
+    "lift_11_1_40",
+    "lift_11_1_41",
+    "lift_11_1_42",
+    "lift_11_1_43",
+    "lift_11_1_44",
+    "lift_11_1_45",
+    "lift_11_1_46",
+    "lift_11_1_47",
+    "lift_11_1_48",
+    "lift_11_1_49",
+    "lift_11_1_50",
+    "lift_11_1_51",
+    "lift_11_1_52",
+    "lift_11_1_53",
+    "lift_11_1_54",
+    "lift_11_1_55",
+    "lift_11_1_56",
+    "lift_11_1_57",
+    "lift_11_1_58",
+    "lift_11_1_59",
+    "lift_11_1_60",
+    "lift_11_1_61",
+    "lift_11_1_62",
+    "lift_11_1_63",
+    "lift_11_1_64",
+    "lift_11_1_65",
+    "lift_11_1_66",
+    "lift_11_1_67",
+    "lift_11_1_68",
+    "lift_11_1_69",
+    "lift_11_1_70",
+    "lift_11_1_71",
+    "lift_11_1_72",
+    "lift_11_1_73",
+    "lift_11_1_74",
+    "lift_11_1_75"
+   ],
+   "born": 27.83,
+   "gone": 30.8,
+   "box": [
+    545,
+    645,
+    1077,
+    1238
+   ],
+   "colours": [
+    "#82919d"
+   ],
+   "colour": "grey",
+   "place": "middle right, big",
+   "texts": [],
+   "states": [],
+   "words": [
+    71,
+    74
+   ]
+  },
+  {
+   "id": "i43",
+   "name": "text '67 / 76' (val top)",
+   "kind": "number",
+   "what": "stands two groups on what each holds, so that a growing pile lifts them; the other groups ",
+   "seat": "Pile lifter (call 11)",
+   "things": [
+    "val_top_11"
+   ],
+   "born": 28.43,
+   "gone": 30.8,
+   "box": [
+    654,
+    824,
+    966,
+    1061
+   ],
+   "colours": [
+    "#161314"
+   ],
+   "colour": "black",
+   "place": "middle right, small",
+   "texts": [
+    "67",
+    "76"
+   ],
+   "states": [],
+   "words": [
+    73,
+    74
+   ],
+   "on": "i42"
+  }
+ ]
+}

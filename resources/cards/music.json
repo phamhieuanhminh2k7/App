@@ -1,0 +1,1217 @@
+[
+ {
+  "id": "music-battle-theme",
+  "section": "music",
+  "what": "tense music, \"Battle Theme\": tense, epic, war, fighting",
+  "looks": "Lasts 165 s (2:45). About 83 beats a minute (slow; counted by code, may be half or double). Loud (average -12.8 dB, peak 2.6 dB), stays even. It starts a little quieter than the rest; it fades or trails off. Heard from 0.05 to 162.61 s. Genres on its page: Experimental, Noise, Rock, Soundtrack. Instruments: not listed by its page. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "tense",
+   "epic",
+   "war",
+   "fighting"
+  ],
+  "words": [
+   "battle",
+   "fight",
+   "war",
+   "action",
+   "boss",
+   "danger",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "a fight, a war, a contest at its height",
+  "not_for": "a calm explanation, a sad moment",
+  "use": {
+   "kind": "file",
+   "file": "files/music/komiku-13-battle-theme.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.05 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 165.33,
+  "bytes": 3452927,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Komiku",
+   "page": "https://commons.wikimedia.org/wiki/File:Komiku_-_13_-_Battle_Theme.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Komiku/Mothlight_OST/Komiku_-_Mothlight_OST_-_13_Battle_Theme (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-ultimate-power",
+  "section": "music",
+  "what": "epic music, \"Ultimate Power\": epic, powerful, war, triumphant",
+  "looks": "Lasts 145 s (2:25). About 161 beats a minute (fast; counted by code, may be half or double). Loud (average -12.0 dB, peak 0.7 dB), stays even. It is at full level from the start; it gets a little quieter at the end. Heard from 1.09 to 142.8 s. Genres on its page: Experimental, Noise, Rock, Soundtrack. Instruments: not listed by its page. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "epic",
+   "powerful",
+   "war",
+   "triumphant"
+  ],
+  "words": [
+   "epic",
+   "power",
+   "war",
+   "battle",
+   "huge",
+   "victory",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "something huge or unstoppable, a final showdown",
+  "not_for": "quiet talk",
+  "use": {
+   "kind": "file",
+   "file": "files/music/komiku-25-ultimate-power.ogg"
+  },
+  "size": {
+   "place": "the sound begins 1.09 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 145.03,
+  "bytes": 3412242,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Komiku",
+   "page": "https://commons.wikimedia.org/wiki/File:Komiku_-_25_-_Ultimate_Power.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Komiku/Mothlight_OST/Komiku_-_Mothlight_OST_-_25_Ultimate_Power (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-facing-it",
+  "section": "music",
+  "what": "tense music, \"Facing it\": tense, serious, determined",
+  "looks": "Lasts 115 s (1:55). About 99 beats a minute (medium; counted by code, may be half or double). Loud (average -15.1 dB, peak 0.2 dB), has quiet and loud parts. It starts a little quieter than the rest; it fades or trails off. Heard from 0.0 to 115.19 s. Genres on its page: Contemporary classical, Folk, Instrumental, Soundtrack. Instruments: not listed by its page. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "tense",
+   "serious",
+   "determined"
+  ],
+  "words": [
+   "tension",
+   "serious",
+   "confront",
+   "challenge",
+   "drama",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "facing a problem, the moment before a decision",
+  "not_for": "a light joke",
+  "use": {
+   "kind": "file",
+   "file": "files/music/komiku-14-facing-it.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.0 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 115.2,
+  "bytes": 2361870,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Komiku",
+   "page": "https://commons.wikimedia.org/wiki/File:Komiku_-_14_-_Facing_it.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Komiku/Tale_on_the_Late/Komiku_-_Tale_on_the_Late_-_14_Facing_it (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-this-one-is-tough",
+  "section": "music",
+  "what": "tense music, \"This one is tough\": tense, struggle, serious",
+  "looks": "Lasts 179 s (2:58). About 99 beats a minute (medium; counted by code, may be half or double). Loud (average -10.9 dB, peak 3.0 dB), stays even. It starts a little quieter than the rest; it fades or trails off. Heard from 1.49 to 177.75 s. Genres on its page: Experimental, Folk, Soundtrack. Instruments: not listed by its page. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "tense",
+   "struggle",
+   "serious"
+  ],
+  "words": [
+   "tension",
+   "hard",
+   "difficult",
+   "challenge",
+   "problem",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "a hard problem, things going wrong",
+  "not_for": "a celebration",
+  "use": {
+   "kind": "file",
+   "file": "files/music/komiku-09-this-one-is-tough.ogg"
+  },
+  "size": {
+   "place": "the sound begins 1.49 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 178.74,
+  "bytes": 3402946,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Komiku",
+   "page": "https://commons.wikimedia.org/wiki/File:Komiku_-_09_-_This_one_is_tough.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Komiku/Its_time_for_adventure__vol_2/Komiku_-_Its_time_for_adventure_vol_2_-_09_This_one_is_tough (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-ambiant-shock",
+  "section": "music",
+  "what": "tense music, \"Ambiant Shock\": tense, dark, mystery, uneasy",
+  "looks": "Lasts 164 s (2:44). About 78 beats a minute (slow; counted by code, may be half or double). Medium loud (average -16.9 dB, peak -5.9 dB), stays even. It starts a little quieter than the rest; it fades or trails off. Heard from 0.02 to 158.57 s. Genres on its page: Ambient, Electronic. Instruments: not listed by its page. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "tense",
+   "dark",
+   "mystery",
+   "uneasy"
+  ],
+  "words": [
+   "ambient",
+   "shock",
+   "suspense",
+   "unease",
+   "investigation",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "a strange fact, suspense, something is wrong",
+  "not_for": "a cheerful scene",
+  "use": {
+   "kind": "file",
+   "file": "files/music/komiku-05-ambiant-shock.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.02 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 164.0,
+  "bytes": 2794814,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Komiku",
+   "page": "https://commons.wikimedia.org/wiki/File:Komiku_-_05_-_Ambiant_Shock.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Komiku/The_Binge_Watchers__Score_1/Komiku_-_The_Binge_Watchers_-_Score_1_-_05_Ambiant_Shock (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-rupture",
+  "section": "music",
+  "what": "sad music, \"Rupture\": sad, dramatic, tense",
+  "looks": "Lasts 107 s (1:47). About 60 beats a minute (slow; counted by code, may be half or double). Loud (average -14.8 dB, peak -0.7 dB), has quiet and loud parts. It starts a little quieter than the rest; it fades or trails off. Heard from 1.23 to 106.02 s. Genres on its page: Contemporary classical, Folk, Instrumental, Soundtrack. Instruments: not listed by its page. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "sad",
+   "dramatic",
+   "tense"
+  ],
+  "words": [
+   "break",
+   "loss",
+   "drama",
+   "split",
+   "end",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "a break-up, a loss, a turn for the worse",
+  "not_for": "a joyful scene",
+  "use": {
+   "kind": "file",
+   "file": "files/music/komiku-08-rupture.ogg"
+  },
+  "size": {
+   "place": "the sound begins 1.23 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 107.0,
+  "bytes": 1695146,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Komiku",
+   "page": "https://commons.wikimedia.org/wiki/File:Komiku_-_08_-_Rupture.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Komiku/Tale_on_the_Late/Komiku_-_Tale_on_the_Late_-_08_Rupture (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-sad-walk-with-sad-piano",
+  "section": "music",
+  "what": "sad music, \"Sad walk with sad piano\": sad, slow, lonely",
+  "looks": "Lasts 191 s (3:11). About 144 beats a minute (fast; counted by code, may be half or double). Loud (average -12.1 dB, peak 1.5 dB), stays even. It comes in gently; it fades or trails off. Heard from 0.0 to 187.39 s. Genres on its page: Experimental, Folk, Soundtrack. Instruments: piano. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "sad",
+   "slow",
+   "lonely"
+  ],
+  "words": [
+   "sad",
+   "piano",
+   "lonely",
+   "loss",
+   "cry",
+   "walk",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "a sad story, a loss, being alone",
+  "not_for": "a win, fast action",
+  "use": {
+   "kind": "file",
+   "file": "files/music/komiku-32-sad-walk-with-sad-piano.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.0 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 191.29,
+  "bytes": 3795577,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Komiku",
+   "page": "https://commons.wikimedia.org/wiki/File:Komiku_-_32_-_Sad_walk_with_sad_piano.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Komiku/A_Monplaisir_Best-Of__Lets_hear_that_crap/Komiku_-_A_Monplaisir_Best-of__Lets_here_that_crap_-_32_Sad_walk_with_sad_piano (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-sad-walk-with-sad-melodica",
+  "section": "music",
+  "what": "sad music, \"Sad walk with sad melodica\": sad, melancholy, lonely",
+  "looks": "Lasts 191 s (3:11). About 144 beats a minute (fast; counted by code, may be half or double). Loud (average -12.1 dB, peak 1.5 dB), stays even. It comes in gently; it fades or trails off. Heard from 0.0 to 187.39 s. Genres on its page: Experimental, Folk, Soundtrack. Instruments: melodica. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "sad",
+   "melancholy",
+   "lonely"
+  ],
+  "words": [
+   "sad",
+   "melodica",
+   "lonely",
+   "loss",
+   "walk",
+   "nostalgia",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "a sad but homely story, missing something",
+  "not_for": "a win, fast action",
+  "use": {
+   "kind": "file",
+   "file": "files/music/komiku-14-sad-walk-with-sad-melodica.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.0 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 191.29,
+  "bytes": 3795541,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Komiku",
+   "page": "https://commons.wikimedia.org/wiki/File:Komiku_-_14_-_Sad_walk_with_sad_melodica.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Komiku/Its_time_for_adventure__vol_2/Komiku_-_Its_time_for_adventure_vol_2_-_14_Sad_walk_with_sad_melodica (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-resolution",
+  "section": "music",
+  "what": "hopeful music, \"Resolution\": hopeful, calm, ending",
+  "looks": "Lasts 139 s (2:19). About 99 beats a minute (medium; counted by code, may be half or double). Soft (average -30.9 dB, peak -13.5 dB), has quiet and loud parts. It comes in gently; it fades or trails off. Heard from 0.65 to 139.18 s. Genres on its page: Chiptune, Folk, Instrumental, Soundtrack. Instruments: 8-bit game-like synth sounds. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "hopeful",
+   "calm",
+   "ending"
+  ],
+  "words": [
+   "hope",
+   "resolution",
+   "solved",
+   "ending",
+   "relief",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "a problem solved, the ending",
+  "not_for": "a fight",
+  "use": {
+   "kind": "file",
+   "file": "files/music/komiku-69-resolution.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.65 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 139.2,
+  "bytes": 2588188,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Komiku",
+   "page": "https://commons.wikimedia.org/wiki/File:Komiku_-_69_-_Resolution.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Komiku/Poupis_incredible_adventures_/Komiku_-_Poupis_incredible_adventures__-_69_Resolution (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-travel-to-the-horizon",
+  "section": "music",
+  "what": "hopeful music, \"Travel to the Horizon\": hopeful, adventurous, forward",
+  "looks": "Lasts 96 s (1:36). About 81 beats a minute (slow; counted by code, may be half or double). Medium loud (average -21.5 dB, peak -3.8 dB), stays even. It starts a little quieter than the rest; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 95.99 s. Genres on its page: Chiptune, Folk, Instrumental, Soundtrack. Instruments: 8-bit game-like synth sounds. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "hopeful",
+   "adventurous",
+   "forward"
+  ],
+  "words": [
+   "hope",
+   "travel",
+   "journey",
+   "horizon",
+   "future",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "setting out, a journey, what comes next",
+  "not_for": "a dark story",
+  "use": {
+   "kind": "file",
+   "file": "files/music/komiku-43-travel-to-the-horizon.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.0 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 96.0,
+  "bytes": 2038404,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Komiku",
+   "page": "https://commons.wikimedia.org/wiki/File:Komiku_-_43_-_Travel_to_the_Horizon.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Komiku/Poupis_incredible_adventures_/Komiku_-_Poupis_incredible_adventures__-_43_Travel_to_the_Horizon (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-fresh-pastures",
+  "section": "music",
+  "what": "hopeful music, \"Fresh pastures\": hopeful, peaceful, calm",
+  "looks": "Lasts 168 s (2:47). About 117 beats a minute (medium; counted by code, may be half or double). Loud (average -11.7 dB, peak 1.9 dB), stays even. It is at full level from the start; it fades or trails off. Heard from 0.0 to 166.14 s. Genres on its page: Ambient, Instrumental, Soundtrack. Instruments: not listed by its page. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "hopeful",
+   "peaceful",
+   "calm"
+  ],
+  "words": [
+   "hope",
+   "fresh",
+   "nature",
+   "new",
+   "gentle",
+   "field",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "a new start, open land, calm good news",
+  "not_for": "a fight",
+  "use": {
+   "kind": "file",
+   "file": "files/music/trg-banks-03-fresh-pastures.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.0 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 167.64,
+  "bytes": 3898016,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "TRG Banks",
+   "page": "https://commons.wikimedia.org/wiki/File:TRG_Banks_-_03_-_Fresh_pastures.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/TRG_Banks/Kevelin_and_Chestnuts_Adventures/Fresh_pastures (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-new-world",
+  "section": "music",
+  "what": "hopeful music, \"New world\": hopeful, wide, wonder",
+  "looks": "Lasts 168 s (2:48). About 96 beats a minute (medium; counted by code, may be half or double). Loud (average -11.0 dB, peak 2.7 dB), stays even. It comes in gently; it fades or trails off. Heard from 0.02 to 165.74 s. Genres on its page: Ambient, Classical, Soundtrack. Instruments: not listed by its page. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "hopeful",
+   "wide",
+   "wonder"
+  ],
+  "words": [
+   "hope",
+   "new",
+   "world",
+   "discovery",
+   "wonder",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "a discovery, a big new idea",
+  "not_for": "a joke",
+  "use": {
+   "kind": "file",
+   "file": "files/music/trg-banks-06-new-world.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.02 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 168.21,
+  "bytes": 3667591,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "TRG Banks",
+   "page": "https://commons.wikimedia.org/wiki/File:TRG_Banks_-_06_-_New_world.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/TRG_Banks/TRG_Banks/New_world (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-sweet-sun",
+  "section": "music",
+  "what": "hopeful music, \"Sweet Sun\": hopeful, warm, happy",
+  "looks": "Lasts 119 s (1:59). About 83 beats a minute (slow; counted by code, may be half or double). Loud (average -11.4 dB, peak 2.0 dB), stays even. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 118.44 s. Genres on its page: Folk, Instrumental, Soundtrack. Instruments: not listed by its page. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "hopeful",
+   "warm",
+   "happy"
+  ],
+  "words": [
+   "sun",
+   "warm",
+   "summer",
+   "positive",
+   "morning",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "good news, a warm everyday story",
+  "not_for": "a tense moment",
+  "use": {
+   "kind": "file",
+   "file": "files/music/loyalty-freak-music-04-sweet-sun.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.0 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 119.48,
+  "bytes": 2630913,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Loyalty Freak Music",
+   "page": "https://commons.wikimedia.org/wiki/File:Loyalty_Freak_Music_-_04_-_Sweet_Sun.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Loyalty_Freak_Music/POSITIVE_ATTITUDE_/Loyalty_Freak_Music_-_POSITIVE_ATTITUDE__-_04_Sweet_Sun (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-poupis-theme",
+  "section": "music",
+  "what": "playful music, \"Poupis Theme\": playful, light, funny",
+  "looks": "Lasts 52 s (0:52). About 117 beats a minute (medium; counted by code, may be half or double). Medium loud (average -21.3 dB, peak -0.6 dB), stays even. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 51.76 s. Genres on its page: Chiptune, Folk, Instrumental, Soundtrack. Instruments: 8-bit game-like synth sounds. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "playful",
+   "light",
+   "funny"
+  ],
+  "words": [
+   "playful",
+   "funny",
+   "cute",
+   "character",
+   "game",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "a character comes in, a light funny video",
+  "not_for": "a serious subject",
+  "use": {
+   "kind": "file",
+   "file": "files/music/komiku-02-poupis-theme.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.0 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 52.0,
+  "bytes": 777438,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Komiku",
+   "page": "https://commons.wikimedia.org/wiki/File:Komiku_-_02_-_Poupis_Theme.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Komiku/Poupis_incredible_adventures_/Komiku_-_Poupis_incredible_adventures__-_02_Poupis_Theme (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-chocolate-valley",
+  "section": "music",
+  "what": "playful music, \"Chocolate Valley\": playful, cheerful, cosy",
+  "looks": "Lasts 122 s (2:02). About 112 beats a minute (medium; counted by code, may be half or double). Soft (average -24.8 dB, peak -6.2 dB), stays even. It starts a little quieter than the rest; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 122.16 s. Genres on its page: Chiptune, Folk, Instrumental, Soundtrack. Instruments: 8-bit game-like synth sounds. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "playful",
+   "cheerful",
+   "cosy"
+  ],
+  "words": [
+   "playful",
+   "sweet",
+   "food",
+   "cosy",
+   "game",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "food, a sweet or cosy story",
+  "not_for": "war, grief",
+  "use": {
+   "kind": "file",
+   "file": "files/music/komiku-51-chocolate-valley.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.0 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 122.18,
+  "bytes": 2246993,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Komiku",
+   "page": "https://commons.wikimedia.org/wiki/File:Komiku_-_51_-_Chocolate_Valley.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Komiku/Poupis_incredible_adventures_/Komiku_-_Poupis_incredible_adventures__-_51_Chocolate_Valley (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-glouglou",
+  "section": "music",
+  "what": "playful music, \"Glouglou\": playful, childish, funny",
+  "looks": "Lasts 74 s (1:13). About 129 beats a minute (fast; counted by code, may be half or double). Loud (average -14.0 dB, peak 1.6 dB), stays even. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 73.84 s. Genres on its page: Chiptune, Electronic, Kid-friendly, Soundtrack. Instruments: 8-bit game-like synth sounds. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "playful",
+   "childish",
+   "funny"
+  ],
+  "words": [
+   "playful",
+   "kids",
+   "funny",
+   "silly",
+   "game",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "a silly moment, a video for children",
+  "not_for": "a serious subject",
+  "use": {
+   "kind": "file",
+   "file": "files/music/komiku-09-glouglou.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.0 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 73.85,
+  "bytes": 1303005,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Komiku",
+   "page": "https://commons.wikimedia.org/wiki/File:Komiku_-_09_-_Glouglou.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Komiku/Captain_Glouglous_Incredible_Week_Soundtrack/Glouglou (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-yippee",
+  "section": "music",
+  "what": "playful music, \"Yippee\": playful, joyful, upbeat",
+  "looks": "Lasts 130 s (2:10). About 89 beats a minute (slow; counted by code, may be half or double). Loud (average -12.2 dB, peak 1.8 dB), stays even. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 126.94 s. Genres on its page: Folk, Instrumental, Soundtrack. Instruments: not listed by its page. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "playful",
+   "joyful",
+   "upbeat"
+  ],
+  "words": [
+   "joy",
+   "happy",
+   "yippee",
+   "fun",
+   "positive",
+   "celebrate",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "delight, a success, a happy list",
+  "not_for": "bad news",
+  "use": {
+   "kind": "file",
+   "file": "files/music/loyalty-freak-music-08-yippee.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.0 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 130.14,
+  "bytes": 3124555,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Loyalty Freak Music",
+   "page": "https://commons.wikimedia.org/wiki/File:Loyalty_Freak_Music_-_08_-_Yippee_.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Loyalty_Freak_Music/POSITIVE_ATTITUDE_/Loyalty_Freak_Music_-_POSITIVE_ATTITUDE__-_08_Yippee_ (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-home",
+  "section": "music",
+  "what": "calm music, \"Home\": calm, explaining, gentle",
+  "looks": "Lasts 66 s (1:06). About 81 beats a minute (slow; counted by code, may be half or double). Medium loud (average -17.3 dB, peak 1.0 dB), has quiet and loud parts. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 65.99 s. Genres on its page: Chiptune, Electronic, Kid-friendly, Soundtrack. Instruments: 8-bit game-like synth sounds. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "calm",
+   "explaining",
+   "gentle"
+  ],
+  "words": [
+   "calm",
+   "home",
+   "explain",
+   "background",
+   "soft",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "under a narrator who explains, everyday things",
+  "not_for": "a climax",
+  "use": {
+   "kind": "file",
+   "file": "files/music/komiku-02-home.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.0 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 66.0,
+  "bytes": 1263699,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Komiku",
+   "page": "https://commons.wikimedia.org/wiki/File:Komiku_-_02_-_Home.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Komiku/Captain_Glouglous_Incredible_Week_Soundtrack/Home_1105 (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-school",
+  "section": "music",
+  "what": "calm music, \"School\": calm, explaining, curious",
+  "looks": "Lasts 55 s (0:54). About 70 beats a minute (slow; counted by code, may be half or double). Loud (average -15.7 dB, peak -2.4 dB), has quiet and loud parts. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 54.85 s. Genres on its page: Chiptune, Electronic, Kid-friendly, Soundtrack. Instruments: 8-bit game-like synth sounds. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "calm",
+   "explaining",
+   "curious"
+  ],
+  "words": [
+   "calm",
+   "school",
+   "learn",
+   "explain",
+   "background",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "a lesson, how something works",
+  "not_for": "a sad story",
+  "use": {
+   "kind": "file",
+   "file": "files/music/komiku-06-school.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.0 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 54.86,
+  "bytes": 902252,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Komiku",
+   "page": "https://commons.wikimedia.org/wiki/File:Komiku_-_06_-_School.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Komiku/Captain_Glouglous_Incredible_Week_Soundtrack/school (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-chillin-poupi",
+  "section": "music",
+  "what": "calm music, \"Chillin Poupi\": calm, relaxed, easy",
+  "looks": "Lasts 40 s (0:40). About 81 beats a minute (slow; counted by code, may be half or double). Medium loud (average -19.4 dB, peak -2.6 dB), has quiet and loud parts. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 39.98 s. Genres on its page: Chiptune, Folk, Instrumental, Soundtrack. Instruments: 8-bit game-like synth sounds. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "calm",
+   "relaxed",
+   "easy"
+  ],
+  "words": [
+   "chill",
+   "relax",
+   "calm",
+   "explain",
+   "background",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "easy talk, a relaxed how-to",
+  "not_for": "urgency",
+  "use": {
+   "kind": "file",
+   "file": "files/music/komiku-50-chillin-poupi.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.0 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 40.0,
+  "bytes": 970449,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Komiku",
+   "page": "https://commons.wikimedia.org/wiki/File:Komiku_-_50_-_Chillin_Poupi.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Komiku/Poupis_incredible_adventures_/Komiku_-_Poupis_incredible_adventures__-_50_Chillin_Poupi (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-take-a-break",
+  "section": "music",
+  "what": "calm music, \"Take A Break\": calm, relaxed, groovy",
+  "looks": "Lasts 126 s (2:05). About 152 beats a minute (fast; counted by code, may be half or double). Loud (average -9.8 dB, peak 1.7 dB), stays even. It starts a little quieter than the rest; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 121.84 s. Genres on its page: Dance, Disco, Surf. Instruments: not listed by its page. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "calm",
+   "relaxed",
+   "groovy"
+  ],
+  "words": [
+   "relax",
+   "break",
+   "groove",
+   "disco",
+   "easy",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "a relaxed middle part, a pause",
+  "not_for": "a sad story",
+  "use": {
+   "kind": "file",
+   "file": "files/music/loyalty-freak-music-06-take-a-break.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.0 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 125.8,
+  "bytes": 2486506,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Loyalty Freak Music",
+   "page": "https://commons.wikimedia.org/wiki/File:Loyalty_Freak_Music_-_06_-_Take_A_Break.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Loyalty_Freak_Music/ROLLER_DISCO_DANCE_DANCE/Loyalty_Freak_Music_-_ROLLER_DISCO_DANCE_DANCE_-_06_Take_A_Break (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-the-swamp",
+  "section": "music",
+  "what": "dark music, \"The Swamp\": dark, mystery, spooky",
+  "looks": "Lasts 196 s (3:15). About 86 beats a minute (slow; counted by code, may be half or double). Medium loud (average -20.4 dB, peak 0.7 dB), has quiet and loud parts. It comes in gently; it fades or trails off. Heard from 0.98 to 192.56 s. Genres on its page: Ambient, Halloween, Instrumental. Instruments: not listed by its page. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "dark",
+   "mystery",
+   "spooky"
+  ],
+  "words": [
+   "swamp",
+   "dark",
+   "halloween",
+   "mystery",
+   "creepy",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "a dark mystery, a creepy place",
+  "not_for": "cheerful news",
+  "use": {
+   "kind": "file",
+   "file": "files/music/loyalty-freak-music-08-the-swamp.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.98 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 195.8,
+  "bytes": 3453808,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Loyalty Freak Music",
+   "page": "https://commons.wikimedia.org/wiki/File:Loyalty_Freak_Music_-_08_-_The_Swamp.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Loyalty_Freak_Music/WITCHY_BATTY_SPOOKY_HALLOWEEN_IN_SEPTEMBER_/The_Swamp_1569 (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-a-ghost-waltz",
+  "section": "music",
+  "what": "dark music, \"A ghost Waltz\": dark, mystery, spooky, slow",
+  "looks": "Lasts 96 s (1:36). About 117 beats a minute (medium; counted by code, may be half or double). Loud (average -10.1 dB, peak 1.6 dB), stays even. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 95.99 s. Genres on its page: Ambient, Halloween, Instrumental. Instruments: not listed by its page. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "dark",
+   "mystery",
+   "spooky",
+   "slow"
+  ],
+  "words": [
+   "ghost",
+   "waltz",
+   "halloween",
+   "mystery",
+   "haunted",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "ghosts, an old secret, a spooky story",
+  "not_for": "a bright product story",
+  "use": {
+   "kind": "file",
+   "file": "files/music/loyalty-freak-music-02-a-ghost-waltz.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.0 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 96.0,
+  "bytes": 2055556,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Loyalty Freak Music",
+   "page": "https://commons.wikimedia.org/wiki/File:Loyalty_Freak_Music_-_02_-_A_ghost_Waltz.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Loyalty_Freak_Music/WITCHY_BATTY_SPOOKY_HALLOWEEN_IN_SEPTEMBER_/A_ghost_Waltz (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-night-in-a-seashell",
+  "section": "music",
+  "what": "mystery music, \"Night in a seashell\": mystery, quiet, dreamy",
+  "looks": "Lasts 64 s (1:04). About 89 beats a minute (slow; counted by code, may be half or double). Soft (average -32.2 dB, peak -16.4 dB), stays even. It starts a little quieter than the rest; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 63.99 s. Genres on its page: Chiptune, Folk, Instrumental, Soundtrack. Instruments: 8-bit game-like synth sounds. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "mystery",
+   "quiet",
+   "dreamy"
+  ],
+  "words": [
+   "night",
+   "mystery",
+   "quiet",
+   "dream",
+   "sea",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "night, a secret, a quiet wonder",
+  "not_for": "action",
+  "use": {
+   "kind": "file",
+   "file": "files/music/komiku-42-night-in-a-seashell.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.0 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 64.0,
+  "bytes": 1257823,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Komiku",
+   "page": "https://commons.wikimedia.org/wiki/File:Komiku_-_42_-_Night_in_a_seashell.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Komiku/Poupis_incredible_adventures_/Komiku_-_Poupis_incredible_adventures__-_42_Night_in_a_seashell (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-the-zone",
+  "section": "music",
+  "what": "mystery music, \"The Zone\": mystery, dark, curious",
+  "looks": "Lasts 48 s (0:48). About 117 beats a minute (medium; counted by code, may be half or double). Soft (average -24.4 dB, peak -10.2 dB), stays even. It starts a little quieter than the rest; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 48.0 s. Genres on its page: Chiptune, Folk, Instrumental, Soundtrack. Instruments: 8-bit game-like synth sounds. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "mystery",
+   "dark",
+   "curious"
+  ],
+  "words": [
+   "zone",
+   "strange",
+   "unknown",
+   "explore",
+   "mystery",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "entering an unknown place, a riddle",
+  "not_for": "a celebration",
+  "use": {
+   "kind": "file",
+   "file": "files/music/komiku-63-the-zone.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.0 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 48.0,
+  "bytes": 829888,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Komiku",
+   "page": "https://commons.wikimedia.org/wiki/File:Komiku_-_63_-_The_Zone.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Komiku/Poupis_incredible_adventures_/Komiku_-_Poupis_incredible_adventures__-_63_The_Zone (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-roller-fever",
+  "section": "music",
+  "what": "upbeat music, \"Roller Fever\": upbeat, energetic, dance",
+  "looks": "Lasts 146 s (2:25). About 129 beats a minute (fast; counted by code, may be half or double). Loud (average -12.4 dB, peak 2.1 dB), stays even. It starts a little quieter than the rest; it fades or trails off. Heard from 0.0 to 143.99 s. Genres on its page: Dance, Disco, Surf. Instruments: not listed by its page. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "upbeat",
+   "energetic",
+   "dance"
+  ],
+  "words": [
+   "upbeat",
+   "disco",
+   "dance",
+   "fast",
+   "party",
+   "surf",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "a fast list, sport, a party",
+  "not_for": "a sad moment",
+  "use": {
+   "kind": "file",
+   "file": "files/music/loyalty-freak-music-01-roller-fever.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.0 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 145.65,
+  "bytes": 2970030,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Loyalty Freak Music",
+   "page": "https://commons.wikimedia.org/wiki/File:Loyalty_Freak_Music_-_01_-_Roller_Fever.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Loyalty_Freak_Music/ROLLER_DISCO_DANCE_DANCE/Loyalty_Freak_Music_-_ROLLER_DISCO_DANCE_DANCE_-_01_Roller_Fever (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-surfing",
+  "section": "music",
+  "what": "upbeat music, \"Surfing\": upbeat, bright, fun",
+  "looks": "Lasts 99 s (1:38). About 83 beats a minute (slow; counted by code, may be half or double). Loud (average -14.5 dB, peak 1.2 dB), stays even. It is at full level from the start; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 98.89 s. Genres on its page: Chiptune, Folk, Instrumental, Soundtrack. Instruments: 8-bit game-like synth sounds. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "upbeat",
+   "bright",
+   "fun"
+  ],
+  "words": [
+   "upbeat",
+   "surf",
+   "sport",
+   "summer",
+   "fun",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "a lively montage, sport, summer",
+  "not_for": "grief",
+  "use": {
+   "kind": "file",
+   "file": "files/music/komiku-05-surfing.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.0 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 98.91,
+  "bytes": 2421909,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Komiku",
+   "page": "https://commons.wikimedia.org/wiki/File:Komiku_-_05_-_Surfing.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Komiku/Poupis_incredible_adventures_/Komiku_-_Poupis_incredible_adventures__-_05_Surfing (Commons' own licence review may still be pending)"
+  }
+ },
+ {
+  "id": "music-the-adventure",
+  "section": "music",
+  "what": "upbeat music, \"The adventure\": upbeat, adventurous, cheerful",
+  "looks": "Lasts 58 s (0:57). About 99 beats a minute (medium; counted by code, may be half or double). Soft (average -23.6 dB, peak -6.2 dB), stays even. It starts a little quieter than the rest; it is still playing strongly at the end (cut or fade it yourself). Heard from 0.0 to 57.59 s. Genres on its page: Chiptune, Folk, Instrumental, Soundtrack. Instruments: 8-bit game-like synth sounds. Mood taken from its title, album and genres; measured, not listened to.",
+  "mood": [
+   "upbeat",
+   "adventurous",
+   "cheerful"
+  ],
+  "words": [
+   "adventure",
+   "upbeat",
+   "go",
+   "quest",
+   "game",
+   "music",
+   "song",
+   "background"
+  ],
+  "fits": "a quest begins, a lively story",
+  "not_for": "a sad story",
+  "use": {
+   "kind": "file",
+   "file": "files/music/komiku-22-the-adventure.ogg"
+  },
+  "size": {
+   "place": "the sound begins 0.0 s into the file; keep it under the voice, turned down"
+  },
+  "restyle": "quieter or louder, cut to length, faded in and out",
+  "seconds": 57.6,
+  "bytes": 992355,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Komiku",
+   "page": "https://commons.wikimedia.org/wiki/File:Komiku_-_22_-_The_adventure.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the maker's own page states CC0 too: https://freemusicarchive.org/music/Komiku/Poupis_incredible_adventures_/Komiku_-_Poupis_incredible_adventures__-_22_The_adventure (Commons' own licence review may still be pending)"
+  }
+ }
+]

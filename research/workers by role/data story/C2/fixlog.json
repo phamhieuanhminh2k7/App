@@ -1,0 +1,15 @@
+{
+ "first": "narrator",
+ "code_said_look_again": [
+  "charts",
+  "titles"
+ ],
+ "after_look": 1,
+ "changed_files": [
+  "narrator",
+  "charts",
+  "titles"
+ ],
+ "fixed": 0,
+ "note_left": []
+}

@@ -1,0 +1,37 @@
+```js
+// STAGE: ground and product placement. Only bg and product are drawn here.
+function draw(t, g) {
+  const C = S.col;
+  const P = S.place;
+
+  // Local smooth 0..1 ramp between a and b (does not depend on other shared helpers).
+  const ramp = (v, a, b) => {
+    const k = Math.min(1, Math.max(0, (v - a) / (b - a)));
+    return k * k * (3 - 2 * k);
+  };
+
+  g.group("bg", () => {
+    g.rect(0, 0, 1080, 1920, { fill: C.CREAM });
+  });
+
+  // Default placement from p1 onward (exact values from S.place).
+  let x = P.x;
+  let y = P.y;
+  let s = P.s;
+
+  // Hook: product starts large at the bottom, then shrinks into place during the last 0.4 s of hook.
+  const m = S.moment(t);
+  if (m && m.name === "hook") {
+    const k = ramp(t, 2.6, 3.0);              // 0 until 2.6 s, 1 at 3.0 s
+    s = P.hookS - (P.hookS - P.s) * k;
+    y = 1800 - (1800 - P.y) * k;              // hook base 1800 (top at 968), settles at 1620
+    x = P.x;
+  }
+
+  g.group("product", () => {
+    g.at(x, y, s, () => {
+      S.pot(g, S.levelAt(t));
+    });
+  });
+}
+```

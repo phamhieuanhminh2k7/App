@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "remove", "target": "words", "name": "flowers", "moments": [15], "how": "remove all words from the flowers screen", "amount": "much", "word": null, "text": null, "old": null, "state": null} ], "assumed": "The note means removing all words from the flowers screen at moment 15."}

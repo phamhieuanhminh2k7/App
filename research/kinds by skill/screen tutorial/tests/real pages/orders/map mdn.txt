@@ -1,0 +1,27 @@
+
+(map: 26 s)
+page: border-radius CSS property - CSS | MDN | picture: C:\Users\Quan\kinds-work\screen tutorial\real pages map mdn\map\p00000.jpg
+CLICK text=MDN   [a] at 3,3 99x40
+CLICK text=Toggle navigation   [button] at 639,0 46x46
+CLICK text=Properties   [a] at 44,50 77x24 letters 16
+CLICK text=border-radius   [a] at 149,50 102x24 letters 16
+      text=border-radius CSS property   [h1] at 16,94 653x50 letters 40
+CLICK text=Baseline WIDELY AVAILABLE   [summary] at 17,161 652x68 letters 12
+CLICK text=See full compatibility   [a] at 33,303 129x16 letters 13
+CLICK text=Learn more   [a] at 583,303 70x16 letters 13
+CLICK text=CSS   [a] at 180,250 32x19 letters 16
+CLICK text=shorthand   [a] at 217,250 76x19 letters 16
+      text=In this article   [h2] at 16,346 185x96 letters 32
+CLICK text=Try it   [a] at 18,442 54x32 letters 16
+CLICK text=Constituent properties   [a] at 18,474 183x32 letters 16
+CLICK text=Syntax   [a] at 18,506 67x32 letters 16
+CLICK text=Description   [a] at 18,538 102x32 letters 16
+CLICK text=Formal definition   [a] at 18,570 142x32 letters 16
+CLICK text=Formal syntax   [a] at 18,602 122x32 letters 16
+CLICK text=Examples   [a] at 18,634 88x32 letters 16
+CLICK text=Specifications   [a] at 18,666 122x32 letters 16
+CLICK text=Browser compatibility   [a] at 18,698 179x32 letters 16
+CLICK text=See also   [a] at 18,730 80x32 letters 16
+CLICK text=Switch color theme   [button] at 509,47 36x31
+CLICK text=English (US)   [button] at 553,47 132x31 letters 16
+      #current-locale   [span] at 585,50 92x24 letters 16

@@ -1,0 +1,1 @@
+{"changes": [{"kind": "energy", "target": "thing", "name": "giant word", "moments": [6], "how": "calmer", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The 'bottleneck line' is taken to be moment 6, where the giant word 'bottleneck' appears, and 'jumpy' is taken to mean the animation is too lively there."}

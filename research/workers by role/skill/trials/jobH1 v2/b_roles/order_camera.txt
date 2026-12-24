@@ -1,0 +1,40 @@
+You own only the camera.
+NARRATOR (number, start, end, words, things spoken of)
+1  0.5-4.5  "Six in the morning. The oven is full of bread."  [oven]
+2  5-9  "The apprentice carries twelve loaves to the counter."  [apprentice]
+3  9.5-13.5  "The baker takes her place behind the counter."  [baker]
+4  14-18  "The red coat is first. Two loaves: ten left."  [red]
+5  18.5-22.5  "The green hat steps up to the counter."  [green]
+6  23-27  "He buys one. Nine on the tray."  [green]
+7  27.5-31.5  "Now the old man, and his dog."  [oldman, dog]
+8  32-36  "Three loaves for him. Six left."  [oldman]
+9  36.5-39.5  "The dog waits by the door."  [dog]
+10  40-44  "Forty seconds in, the delivery bike arrives."  [bike]
+11  44.5-49.5  "It takes four loaves. Only two left."  [bike]
+12  50-54  "The apprentice goes back to the oven."  [apprentice]
+13  54.5-59.5  "Two loaves, and the day has just begun."  [tray]
+PLACES (name x y)
+oven_front 330 600
+staff_left 350 780
+baker_back 800 640
+baker_spot 540 780
+spot1 540 1100
+spot2 370 1100
+spot3 200 1100
+outside_left -100 1300
+outside_right 1180 1100
+dog_spot 540 1240
+dog_door 960 1250
+bike_stop 780 1420
+bike_outside 1250 1420
+Fixed things: oven 180 560, tray 540 915, count 820 520, counter 540 915
+At second 0: baker at baker_back, apprentice at oven_front, red at outside_left, green at outside_left, oldman at outside_left, dog at outside_left, bike at bike_outside. outside_left, outside_right, bike_outside are off the screen.
+
+CAMERA: {"t0":NN,"t1":NN,"show":["XXX"]}: from t0 to t1 the camera frames the listed things (ids, or tray, oven, count; 1 to 3 of them). Code moves and zooms.
+Rows cover 0 to 60 with no overlap and no gap longer than 0.2 s.
+For every narrator line, the row running at the MIDDLE second of the line lists every thing that line speaks of, and that row starts no later than 1 s after the line starts.
+At that middle second the listed things are on screen and lie within 600 px of each other across and 1100 px up and down (so they are large enough).
+
+ANSWER with only one JSON object: {"camera":[...]}
+
+WHO WALKS WHEN (read it, you cannot change it)

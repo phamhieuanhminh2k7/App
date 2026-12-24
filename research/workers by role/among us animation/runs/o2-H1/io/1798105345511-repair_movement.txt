@@ -1,0 +1,67 @@
+### PROMPT
+YOUR ROLE: movement. You keep WHERE EVERY CREW MEMBER IS at every second of the whole video. Only walk inside rooms and corridors.
+You write: paths.json.
+
+The files of others you build on:
+--- map.json ---
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":800,"y":200,"w":500,"h":400},
+  {"id":"lab","name":"LAB","x":900,"y":1000,"w":500,"h":500},
+  {"id":"power","name":"POWER","x":100,"y":1000,"w":600,"h":500},
+  {"id":"engine","name":"ENGINE","x":1000,"y":1900,"w":500,"h":400},
+  {"id":"store","name":"STORE","x":1500,"y":200,"w":450,"h":400}
+ ],
+ "corridors":[
+  {"id":"c1","x":1100,"y":500,"w":120,"h":600},
+  {"id":"c2","x":1200,"y":300,"w":400,"h":120},
+  {"id":"c3","x":1200,"y":1400,"w":120,"h":600},
+  {"id":"door","x":600,"y":1100,"w":400,"h":120}
+ ],
+ "vents":[
+  {"room":"power","x":300,"y":1250},
+  {"room":"engine","x":1250,"y":2100}
+ ]}
+
+--- events.json ---
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":4.0,"t1":8.0,"x":1150,"y":1250}],
+ "kill":{"t":11.0,"killer":"red","victim":"blue"},
+ "report":{"t":16.0,"by":"yellow"},
+ "meeting":{"t":16.5,"room":"mess"},
+ "votes":[
+  {"t":17.0,"who":"green","for":"red"},
+  {"t":17.3,"who":"yellow","for":"red"},
+  {"t":17.6,"who":"purple","for":"red"},
+  {"t":17.9,"who":"red","for":"green"}
+ ],
+ "eject":{"t":18.5,"who":"red"},
+ "door":{"from":11.0,"to":15.5}}
+
+
+Your present file(s):
+--- paths.json ---
+{"crew":[
+{"id":"red","keys":[{"t":0,"x":1000,"y":480},{"t":0.5,"x":1000,"y":480},{"t":0.83,"x":1160,"y":480},{"t":2.04,"x":1160,"y":1060},{"t":2.43,"x":1000,"y":1160},{"t":3.06,"x":700,"y":1160},{"t":3.77,"x":360,"y":1180},{"t":11.0,"x":360,"y":1180},{"t":11.3,"x":300,"y":1250},{"t":12.9,"x":300,"y":1250},{"t":13.0,"x":1250,"y":2100,"jump":true},{"t":16.4,"x":1250,"y":2100},{"t":16.5,"x":1000,"y":450,"jump":true}]},
+{"id":"blue","keys":[{"t":0,"x":1000,"y":300},{"t":0.5,"x":1000,"y":300},{"t":0.83,"x":1160,"y":300},{"t":2.42,"x":1160,"y":1060},{"t":2.81,"x":1000,"y":1160},{"t":3.43,"x":700,"y":1160},{"t":3.99,"x":450,"y":1250},{"t":11.0,"x":450,"y":1250}]},
+{"id":"green","keys":[{"t":0,"x":900,"y":300},{"t":0.5,"x":900,"y":300},{"t":1.25,"x":1160,"y":300},{"t":3.85,"x":1160,"y":1200},{"t":4.0,"x":1150,"y":1250},{"t":16.4,"x":1150,"y":1250},{"t":16.5,"x":900,"y":300,"jump":true}]},
+{"id":"yellow","keys":[{"t":0,"x":900,"y":450},{"t":1.5,"x":900,"y":450},{"t":2.23,"x":1240,"y":360},{"t":3.19,"x":1700,"y":360},{"t":12.0,"x":1700,"y":360},{"t":13.125,"x":1160,"y":360},{"t":14.79,"x":1160,"y":1160},{"t":15.03,"x":1045,"y":1160},{"t":15.5,"x":1045,"y":1160},{"t":16.49,"x":560,"y":1160},{"t":16.5,"x":1000,"y":300,"jump":true}]},
+{"id":"purple","keys":[{"t":0,"x":1240,"y":300},{"t":0.5,"x":1240,"y":300},{"t":0.63,"x":1240,"y":360},{"t":1.9,"x":1850,"y":360},{"t":12.0,"x":1850,"y":360},{"t":13.44,"x":1160,"y":360},{"t":15.07,"x":1160,"y":1145},{"t":15.5,"x":1160,"y":1145},{"t":16.49,"x":685,"y":1160},{"t":16.5,"x":1100,"y":300,"jump":true}]}
+]}
+
+
+A CODE CHECK FOUND these faults in your file(s). Repair every one and keep the rest as it is:
+- [paths.json] at the report t=16 yellow (800,1160) must be in power within 220 of the body (450,1250)
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: paths.json. No other text.
+### ANSWER
+=== FILE paths.json
+{"crew":[
+{"id":"red","keys":[{"t":0,"x":1000,"y":480},{"t":0.5,"x":1000,"y":480},{"t":0.83,"x":1160,"y":480},{"t":2.04,"x":1160,"y":1060},{"t":2.43,"x":1000,"y":1160},{"t":3.06,"x":700,"y":1160},{"t":3.77,"x":360,"y":1180},{"t":11.0,"x":360,"y":1180},{"t":11.3,"x":300,"y":1250},{"t":12.9,"x":300,"y":1250},{"t":13.0,"x":1250,"y":2100,"jump":true},{"t":16.4,"x":1250,"y":2100},{"t":16.5,"x":1000,"y":450,"jump":true}]},
+{"id":"blue","keys":[{"t":0,"x":1000,"y":300},{"t":0.5,"x":1000,"y":300},{"t":0.83,"x":1160,"y":300},{"t":2.42,"x":1160,"y":1060},{"t":2.81,"x":1000,"y":1160},{"t":3.43,"x":700,"y":1160},{"t":3.99,"x":450,"y":1250},{"t":11.0,"x":450,"y":1250}]},
+{"id":"green","keys":[{"t":0,"x":900,"y":300},{"t":0.5,"x":900,"y":300},{"t":1.25,"x":1160,"y":300},{"t":3.85,"x":1160,"y":1200},{"t":4.0,"x":1150,"y":1250},{"t":16.4,"x":1150,"y":1250},{"t":16.5,"x":900,"y":300,"jump":true}]},
+{"id":"yellow","keys":[{"t":0,"x":900,"y":450},{"t":1.5,"x":900,"y":450},{"t":2.23,"x":1240,"y":360},{"t":3.19,"x":1700,"y":360},{"t":12.0,"x":1700,"y":360},{"t":13.125,"x":1160,"y":360},{"t":14.79,"x":1160,"y":1160},{"t":15.03,"x":1045,"y":1160},{"t":15.5,"x":1045,"y":1160},{"t":16.31,"x":640,"y":1160},{"t":16.49,"x":640,"y":1160},{"t":16.5,"x":1000,"y":300,"jump":true}]},
+{"id":"purple","keys":[{"t":0,"x":1240,"y":300},{"t":0.5,"x":1240,"y":300},{"t":0.63,"x":1240,"y":360},{"t":1.9,"x":1850,"y":360},{"t":12.0,"x":1850,"y":360},{"t":13.44,"x":1160,"y":360},{"t":15.07,"x":1160,"y":1145},{"t":15.5,"x":1160,"y":1145},{"t":16.3,"x":760,"y":1160},{"t":16.49,"x":760,"y":1160},{"t":16.5,"x":1100,"y":300,"jump":true}]}
+]}
+
+Note: this file cannot fully meet the report rule. The door is shut until 15.5, and yellow cannot get from the door's east edge (x=1040) to within 220 of the body (450,1250) inside POWER in 0.5 s at 500 units/s. The earliest he can reach that spot is about 16.27, so at t=16.0 he is still outside POWER. Yellow now enters POWER and stands at (640,1160), 210 from the body, by 16.31. Fixing this needs the door to open earlier (events.json) or the report to move to about t=16.3.

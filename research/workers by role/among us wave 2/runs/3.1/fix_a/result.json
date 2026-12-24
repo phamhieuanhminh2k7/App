@@ -1,0 +1,27 @@
+{
+ "run": "3.1",
+ "fix": "a",
+ "wish_met": true,
+ "faults_left": [],
+ "forced": [
+  "DEV sent away from ADMIN before kill1"
+ ],
+ "routed": "story",
+ "looked": [
+  "story",
+  "moves",
+  "words",
+  "moves",
+  "moves"
+ ],
+ "changed": [
+  "story",
+  "moves",
+  "words"
+ ],
+ "silent": {},
+ "clock": 141.89000010490417,
+ "kill2_moved": 0,
+ "dollars": 0.0188097,
+ "calls": 6
+}

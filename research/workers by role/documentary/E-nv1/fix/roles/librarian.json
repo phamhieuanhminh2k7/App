@@ -1,0 +1,128 @@
+{
+ "shots": [
+  {
+   "shot": "S1",
+   "background": "school-map-flat",
+   "again": false,
+   "things": [
+    {
+     "res": "town-dot",
+     "x": 430,
+     "y": 760,
+     "w": 300,
+     "h": 120
+    }
+   ]
+  },
+  {
+   "shot": "S2",
+   "background": "house-at-night",
+   "again": false,
+   "things": [
+    {
+     "res": "flame",
+     "x": 540,
+     "y": 910,
+     "w": 430,
+     "h": 580
+    }
+   ]
+  },
+  {
+   "shot": "S3",
+   "background": "city-street-night",
+   "again": true,
+   "things": [
+    {
+     "res": "flame",
+     "x": 540,
+     "y": 910,
+     "w": 430,
+     "h": 580,
+     "again": true
+    },
+    {
+     "res": "steam-puffs",
+     "x": 540,
+     "y": 900,
+     "w": 500,
+     "h": 540
+    }
+   ]
+  },
+  {
+   "shot": "S4",
+   "background": "city-street-night",
+   "again": true,
+   "things": [
+    {
+     "res": "flame",
+     "x": 540,
+     "y": 910,
+     "w": 430,
+     "h": 580,
+     "again": true
+    },
+    {
+     "res": "glow",
+     "x": 540,
+     "y": 1020,
+     "w": 800,
+     "h": 800
+    }
+   ]
+  },
+  {
+   "shot": "S5",
+   "background": "living-room-lamp",
+   "again": false,
+   "things": [
+    {
+     "res": "person-older-bun-glasses",
+     "x": 540,
+     "y": 980,
+     "w": 500,
+     "h": 700
+    },
+    {
+     "res": "pencil",
+     "x": 800,
+     "y": 1050,
+     "w": 200,
+     "h": 500
+    }
+   ]
+  },
+  {
+   "shot": "S6",
+   "background": "city-street",
+   "again": false,
+   "things": [
+    {
+     "res": "house",
+     "x": 540,
+     "y": 1000,
+     "w": 750,
+     "h": 750
+    },
+    {
+     "res": "steam-puffs",
+     "x": 540,
+     "y": 900,
+     "w": 500,
+     "h": 540,
+     "again": true
+    }
+   ]
+  }
+ ],
+ "missing": [
+  "No allowed-rights painting or photo of the Great Fire or old Pudding Lane: the painting is CC BY-NC 4.0 and the lane photo is all rights reserved, so neither can be used.",
+  "No database card for old St Paul's Cathedral; S4 uses a glow and a flame instead.",
+  "No database card for Samuel Pepys or a historic diarist; S5 uses a generic older person with a pencil.",
+  "No card showing London by name: town-dot's name is not stated in the database, so the name of London must be confirmed.",
+  "No database card for a burning city skyline or a burning cathedral in one kit with the rest; the things used are fire, smoke and glow only.",
+  "Flame is used in S2 to S4 with again: true, because the database has no other fire thing.",
+  "Steam-puffs is used in S3 and S6 with again: true for the smoky aftermath."
+ ]
+}

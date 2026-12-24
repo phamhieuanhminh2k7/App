@@ -1,0 +1,16 @@
+SHARED SHEET
+
+5 lines. Seconds, word budget (hyphenated number = one word):
+1) 0.3–3.8, 8–10. HUGE "97%", nor.2025. Story: nearly every new car sold in Norway has a plug.
+2) 4.1–8.0, 10–12. LINE. Story: it started tiny. Says nor.2011, nor.2015.
+3) 8.3–12.1, 9–12. LINE continues. Story: then it soared. Says nor.2020, nor.2025.
+4) 12.4–15.9, 8–10. COLUMNS. Story: China is far behind. Norway and China bars rise; says chn.2025 (nor.2025 optional).
+5) 16.2–19.3, 7–9. COLUMNS. Story: the world is further behind. World bar rises; says wrl.2025.
+
+LINE: Norway only, points 2011, 2015, 2019, 2020, 2025. Pen stops at spoken years; 2019 passes unspoken.
+COLUMNS: all 2025, order Norway, China, World.
+
+Numbers: exact table values, said as "percent", no rounding ("one point four", never "one in a hundred"). Screen labels use %. Say "new cars sold" and "plug-in" or "with a plug", never "fully electric".
+
+Colours: Norway red; China dark grey; World light grey; off-white paper, near-black text.
+Names: "Norway", "China", "World" (spoken "the world").

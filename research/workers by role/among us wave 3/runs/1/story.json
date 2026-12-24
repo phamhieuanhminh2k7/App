@@ -1,0 +1,82 @@
+{
+ "tasks": [
+  {
+   "who": "DARA",
+   "room": "DOCK",
+   "t0": 6.0,
+   "t1": 9.4
+  },
+  {
+   "who": "KIT",
+   "room": "STORE",
+   "t0": 7.2,
+   "t1": 10.4
+  },
+  {
+   "who": "PIP",
+   "room": "LAB",
+   "t0": 8.4,
+   "t1": 11.4
+  },
+  {
+   "who": "OLLIE",
+   "room": "BRIDGE",
+   "t0": 9.6,
+   "t1": 12.4
+  }
+ ],
+ "lights": {
+  "off": 12.7,
+  "on": 16.9
+ },
+ "kill1": {
+  "t": 14.9,
+  "victim": "KIT",
+  "room": "OXYGEN"
+ },
+ "found": {
+  "t": 19.5,
+  "by": "PIP"
+ },
+ "meeting": {
+  "t": 21.4
+ },
+ "votes": [
+  {
+   "t": 30.8,
+   "who": "DARA",
+   "for": "OLLIE",
+   "fact": "F9"
+  },
+  {
+   "t": 31.6,
+   "who": "PIP",
+   "for": "OLLIE",
+   "fact": "F10"
+  },
+  {
+   "t": 32.4,
+   "who": "NOVA",
+   "for": "OLLIE",
+   "fact": "F10"
+  },
+  {
+   "t": 33.2,
+   "who": "OLLIE",
+   "for": "DARA",
+   "fact": "F3"
+  }
+ ],
+ "eject": {
+  "t": 35.4,
+  "who": "OLLIE"
+ },
+ "kill2": {
+  "t": 46.9,
+  "victim": "DARA",
+  "room": "ENGINE"
+ },
+ "end": {
+  "t": 49.9
+ }
+}

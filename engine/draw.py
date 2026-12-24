@@ -357,7 +357,7 @@ class Drawer:
         if d: sp, up = turned(sp, d)
         def at(t):
             x, y = self.where(i, t)
-            if half:                            # a label never leaves the zone (but it may slide in from outside)
+            if half and not self.it[i].get("over_edge"):      # a label never leaves the zone (but it may slide in from outside), unless its maker asks for it: then it stands where it was put
                 ox, oy = self.slid(i, t); x, y = x - ox, y - oy
                 x = min(max(x, half[0] * k + 8), band.width - half[0] * k - 8) + ox; y = min(max(y, half[1] * k + 8), band.height - half[1] * k - 8) + oy
             return round(x - ax * k), round(y - ay * k - up)

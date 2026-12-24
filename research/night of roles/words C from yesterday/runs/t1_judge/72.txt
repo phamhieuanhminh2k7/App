@@ -1,0 +1,3 @@
+The arrow is meant to mark the Moon, the word that names the target. Moving it to 'passed' (0.5 s earlier) shows it before the Moon is named, so for that half-second it points at nothing the narration has identified. It is a small offset, but it weakens the link between the arrow and the word it illustrates.
+
+WORSE

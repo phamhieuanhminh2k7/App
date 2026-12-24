@@ -1,0 +1,13 @@
+{"title":"Freeze rows and columns","start":"research/kinds by skill/screen tutorial/pages/sheet.html","stage":[520,578],"ready":"#grid",
+"open":{"say":"In a long list, you can keep the headers and the names in view. Here's how.","show":8},
+"steps":[
+{"say":"Normally, when you ^scroll down, the headers are gone. Is this number paid, or open?","do":"scroll","at":"#grid","by":[0,900],"look":"all"},
+{"say":"And when you ^scroll right, you can't see whose number it is.","do":"scroll","at":"#grid","by":[340,0],"look":"all"},
+{"say":"So go ^back to the start,","do":"scroll","at":"#grid","by":[-900,-2000],"look":"all"},
+{"say":"and ^click the first cell below the headers, and right of the names.","do":"click","at":"tbody tr:first-child td:nth-child(3)","see":".sel","look":"all","mark":".sel","label":"this cell"},
+{"say":"Open the *View* menu,","do":"click","at":"text=View","see":"text=Freeze panes","look":"all"},
+{"say":"and choose *Freeze panes*. Everything above that cell, and everything left of it, now stays.","do":"click","at":"text=Freeze panes","see":{"gone":"#menu"},"look":"all"},
+{"say":"^Scroll down: the headers are still there.","do":"scroll","at":"#grid","by":[0,900],"look":"all","mark":["text=Customer","text=Paid"],"mark_from":"start","spot":false},
+{"say":"^Scroll right: so are the names.","do":"scroll","at":"#grid","by":[340,0],"look":"all","mark":["text=Harbor Fish II","text=Iris Flowers II"],"spot":false},
+{"say":"To undo it, open *View* again,","do":"click","at":"text=View","see":"text=Unfreeze panes","look":"all"},
+{"say":"and choose *Unfreeze panes*. Your list itself has not changed at all.","do":"click","at":"text=Unfreeze panes","see":{"gone":"#menu"},"look":"all"}]}

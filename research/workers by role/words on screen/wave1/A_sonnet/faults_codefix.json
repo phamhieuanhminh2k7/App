@@ -1,0 +1,12 @@
+[
+ {
+  "type": "outside the frame",
+  "screen": 1,
+  "text": "screen 1: 'one' leaves the safe zone (x 21..1019, y 373..1360; words stay in x 90-950, y 288-1440)"
+ },
+ {
+  "type": "words on each other",
+  "screen": 1,
+  "text": "screen 1: 'Save' and 'one' lie on each other"
+ }
+]

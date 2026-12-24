@@ -1,0 +1,11 @@
+48.3 s, 1449 pictures, 21 scenes of 1.1 to 4.7 s; movement 3.73 (mean change of a picture)
+9 things to look at:
+GONE AT ONCE  10.87-10.93 s  scene 6: "drop" is there and in the next picture it is not; let it leave (0.25 to 0.4 s)
+HALF OUT  24.03-26.10 s  scene 10: "tree" rests with 17% of it outside the picture
+PICTURE JUMPS  24.17-24.23 s  scene 10: a large part of the picture changes at once inside the scene (10.1, before and after 0.1): a thing without a name jumps, or the camera
+HALF OUT  29.87-30.80 s  scene 13: "cell6" rests with 97% of it outside the picture
+HALF OUT  29.87-31.47 s  scene 13: "cell3" rests with 85% of it outside the picture
+HALF OUT  29.87-31.73 s  scene 13: "cell5" rests with 53% of it outside the picture
+HALF OUT  30.47-30.97 s  scene 13: "cell0" rests with 56% of it outside the picture
+HALF OUT  30.60-31.13 s  scene 13: "cell1" rests with 39% of it outside the picture
+HALF OUT  31.23-31.73 s  scene 13: "cell1" rests with 40% of it outside the picture

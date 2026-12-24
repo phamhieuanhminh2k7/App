@@ -1,0 +1,27 @@
+//== TABLE
+const TABLE = {"rows": [
+{"part": "bg"},
+{"part": "fridge"},
+{"part": "evaporator"},
+{"part": "lines"},
+{"part": "condenser"},
+{"part": "valve"},
+{"part": "coolant", "state": {"run": 1, "big": 1}, "changes": [{"at": "3", "state": {"big": 1.5}, "over": 0.5}, {"at": "3.end", "state": {"big": 1}, "over": 0.5}, {"at": "13:stops", "state": {"run": 0}, "over": 0.2}, {"at": "14:starts", "state": {"run": 1}, "over": 0.2}]},
+{"part": "compressor", "place": "comp", "size": 1.3, "color": "hot", "state": {"run": 1}, "changes": [{"at": "6:humming", "state": {"run": 1.8}, "over": 0.3}, {"at": "6.end", "state": {"run": 1}, "over": 0.3}, {"at": "13:stops", "state": {"run": 0}, "over": 0.2}, {"at": "14:starts", "state": {"run": 1.5}, "over": 0.2}, {"at": "15", "state": {"run": 1}, "over": 0.4}]},
+{"part": "thermostat", "place": "thermo", "state": {"warm": 0.5, "on": 1}, "changes": [{"at": "13", "state": {"warm": 0.1}, "over": 1.5}, {"at": "13:stops", "state": {"on": 0}, "over": 0.2}, {"at": "14", "state": {"warm": 0.9}, "over": 1.2}, {"at": "14:starts", "state": {"on": 1}, "over": 0.2}]},
+{"part": "food", "place": "food", "changes": [{"at": "2", "size": 1.55, "over": 0.6}, {"at": "2.end", "size": 1, "over": 0.5}]},
+{"part": "heat", "state": {"out": 0, "soup": 0, "inside": 0}, "changes": [{"at": "1:moves", "state": {"out": 1}, "over": 0.4}, {"at": "2", "state": {"out": 0}, "over": 0.4}, {"at": "2:gives", "state": {"soup": 1}, "over": 0.4}, {"at": "3:carries", "state": {"soup": 0.5, "out": 0.7}, "over": 0.5}, {"at": "4", "state": {"soup": 0, "out": 0}, "over": 0.4}, {"at": "5", "state": {"inside": 1}, "over": 0.5}, {"at": "6", "state": {"inside": 0}, "over": 0.4}, {"at": "8:heat", "state": {"out": 1}, "over": 0.5}, {"at": "12", "state": {"inside": 1, "soup": 1}, "over": 0.6}, {"at": "13:stops", "state": {"inside": 0, "soup": 0, "out": 0.2}, "over": 0.5}, {"at": "14", "state": {"soup": 0.8}, "over": 0.8}, {"at": "14:starts", "state": {"out": 0.8, "inside": 0.8}, "over": 0.4}, {"at": "15", "state": {"soup": 0, "inside": 0, "out": 1}, "over": 0.5}]},
+{"part": "sign", "place": "sign", "from": "1", "to": "1:moves+0.3", "state": {"x": 0}, "changes": [{"at": "1:not", "state": {"x": 1}, "over": 0.35}]},
+{"part": "sprayLens", "as": "evaporator", "from": "4:coil", "to": "5.end", "place": "lensLow", "state": {"boil": 0}, "changes": [{"at": "5:drinks", "state": {"boil": 1}, "over": 2.2}], "lens": {"target": "evapT", "r": 310}},
+{"part": "compLens", "as": "compressor", "from": "6:box+0.5", "to": "7.end", "place": "lensTop", "state": {"squeeze": 0, "hot": 0}, "changes": [{"at": "6:squeezes", "state": {"squeeze": 1}, "over": 1.2}, {"at": "6:squeezes+0.6", "state": {"hot": 0.4}, "over": 0.8}, {"at": "7:hot", "state": {"hot": 1}, "over": 1.4}], "lens": {"target": "comp", "r": 310}},
+{"part": "condLens", "as": "condenser", "from": "8", "to": "9.end", "place": "lensMid", "state": {"leak": 0, "liq": 0}, "changes": [{"at": "8:heat", "state": {"leak": 1}, "over": 0.5}, {"at": "9:gas", "state": {"liq": 1}, "over": 1.8}], "lens": {"target": "condT", "r": 310}},
+{"part": "valveLens", "as": "valve", "from": "10", "to": "11.end", "place": "lensValve", "state": {"drop": 0}, "changes": [{"at": "11:drops", "state": {"drop": 1}, "over": 1.3}], "lens": {"target": "valveT", "r": 310}},
+{"part": "thermoLens", "as": "thermostat", "from": "13", "to": "14.end", "place": "lensTh", "state": {"warm": 0.6, "on": 1}, "changes": [{"at": "13", "state": {"warm": 0.1}, "over": 1.8}, {"at": "13:stops", "state": {"on": 0}, "over": 0.3}, {"at": "14", "state": {"warm": 0.9}, "over": 1.3}, {"at": "14:starts", "state": {"on": 1}, "over": 0.3}], "lens": {"target": "thermo", "r": 300}},
+{"part": "condLens", "as": "condenser", "from": "15", "to": "end", "place": "lensMid", "state": {"leak": 0.3, "liq": 0}, "changes": [{"at": "15:back", "state": {"leak": 1}, "over": 0.6}, {"at": "15:feels", "state": {"liq": 0.6}, "over": 1.2}], "lens": {"target": "condT", "r": 310}},
+{"label": "evaporator", "from": "4:cold", "to": "5.end", "place": "lEvap", "point": "pEvap"},
+{"label": "condenser", "from": "8:coil", "to": "9.end", "place": "lCond", "point": "pCond"},
+{"label": "valve", "from": "10:narrow", "to": "11.end", "place": "lValve", "point": "pValve"},
+{"label": "coolant", "from": "12", "to": "12.end", "place": "lCool", "point": "pCool"},
+{"word": "OFF", "from": "13:stops", "to": "13.end+0.2", "place": "onoff"},
+{"word": "ON", "from": "14:starts", "to": "14.end+0.2", "place": "onoff"}
+]};

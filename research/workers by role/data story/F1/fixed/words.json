@@ -1,0 +1,289 @@
+{
+ "from": "estimated",
+ "end": 19.0,
+ "lines": [
+  {
+   "text": "Twenty twenty-five: ninety-seven percent of Norway's new cars sold had plugs.",
+   "s": 0.3,
+   "e": 4.3,
+   "words": [
+    {
+     "w": "Twenty",
+     "s": 0.3,
+     "e": 0.617
+    },
+    {
+     "w": "twenty-five:",
+     "s": 0.652,
+     "e": 1.221
+    },
+    {
+     "w": "ninety-seven",
+     "s": 1.284,
+     "e": 1.967
+    },
+    {
+     "w": "percent",
+     "s": 2.043,
+     "e": 2.36
+    },
+    {
+     "w": "of",
+     "s": 2.395,
+     "e": 2.59
+    },
+    {
+     "w": "Norway's",
+     "s": 2.612,
+     "e": 2.928
+    },
+    {
+     "w": "new",
+     "s": 2.964,
+     "e": 3.159
+    },
+    {
+     "w": "cars",
+     "s": 3.18,
+     "e": 3.375
+    },
+    {
+     "w": "sold",
+     "s": 3.397,
+     "e": 3.592
+    },
+    {
+     "w": "had",
+     "s": 3.614,
+     "e": 3.809
+    },
+    {
+     "w": "plugs.",
+     "s": 3.83,
+     "e": 4.253
+    }
+   ]
+  },
+  {
+   "text": "In twenty fifteen it was twenty-two percent, and it grew from there.",
+   "s": 4.5,
+   "e": 8.8,
+   "words": [
+    {
+     "w": "In",
+     "s": 4.5,
+     "e": 4.728
+    },
+    {
+     "w": "twenty",
+     "s": 4.754,
+     "e": 5.124
+    },
+    {
+     "w": "fifteen",
+     "s": 5.166,
+     "e": 5.536
+    },
+    {
+     "w": "it",
+     "s": 5.578,
+     "e": 5.806
+    },
+    {
+     "w": "was",
+     "s": 5.831,
+     "e": 6.059
+    },
+    {
+     "w": "twenty-two",
+     "s": 6.085,
+     "e": 6.598
+    },
+    {
+     "w": "percent,",
+     "s": 6.655,
+     "e": 7.178
+    },
+    {
+     "w": "and",
+     "s": 7.236,
+     "e": 7.465
+    },
+    {
+     "w": "it",
+     "s": 7.49,
+     "e": 7.718
+    },
+    {
+     "w": "grew",
+     "s": 7.743,
+     "e": 7.972
+    },
+    {
+     "w": "from",
+     "s": 7.997,
+     "e": 8.225
+    },
+    {
+     "w": "there.",
+     "s": 8.251,
+     "e": 8.745
+    }
+   ]
+  },
+  {
+   "text": "The climb kept going: fifty-six in twenty nineteen, seventy-five in twenty twenty, ninety-seven in twenty twenty-five.",
+   "s": 9.0,
+   "e": 13.8,
+   "words": [
+    {
+     "w": "The",
+     "s": 9.0,
+     "e": 9.145
+    },
+    {
+     "w": "climb",
+     "s": 9.161,
+     "e": 9.306
+    },
+    {
+     "w": "kept",
+     "s": 9.322,
+     "e": 9.467
+    },
+    {
+     "w": "going:",
+     "s": 9.483,
+     "e": 9.725
+    },
+    {
+     "w": "fifty-six",
+     "s": 9.752,
+     "e": 10.078
+    },
+    {
+     "w": "in",
+     "s": 10.114,
+     "e": 10.259
+    },
+    {
+     "w": "twenty",
+     "s": 10.276,
+     "e": 10.511
+    },
+    {
+     "w": "nineteen,",
+     "s": 10.537,
+     "e": 10.96
+    },
+    {
+     "w": "seventy-five",
+     "s": 11.007,
+     "e": 11.424
+    },
+    {
+     "w": "in",
+     "s": 11.47,
+     "e": 11.615
+    },
+    {
+     "w": "twenty",
+     "s": 11.632,
+     "e": 11.867
+    },
+    {
+     "w": "twenty,",
+     "s": 11.893,
+     "e": 12.226
+    },
+    {
+     "w": "ninety-seven",
+     "s": 12.263,
+     "e": 12.77
+    },
+    {
+     "w": "in",
+     "s": 12.827,
+     "e": 12.972
+    },
+    {
+     "w": "twenty",
+     "s": 12.988,
+     "e": 13.223
+    },
+    {
+     "w": "twenty-five.",
+     "s": 13.25,
+     "e": 13.745
+    }
+   ]
+  },
+  {
+   "text": "In twenty twenty-five, Norway far ahead: ninety-seven, China fifty-three, the world twenty-five.",
+   "s": 14.1,
+   "e": 19.0,
+   "words": [
+    {
+     "w": "In",
+     "s": 14.1,
+     "e": 14.284
+    },
+    {
+     "w": "twenty",
+     "s": 14.305,
+     "e": 14.604
+    },
+    {
+     "w": "twenty-five,",
+     "s": 14.637,
+     "e": 15.174
+    },
+    {
+     "w": "Norway",
+     "s": 15.233,
+     "e": 15.533
+    },
+    {
+     "w": "far",
+     "s": 15.566,
+     "e": 15.75
+    },
+    {
+     "w": "ahead:",
+     "s": 15.77,
+     "e": 16.192
+    },
+    {
+     "w": "ninety-seven,",
+     "s": 16.239,
+     "e": 17.006
+    },
+    {
+     "w": "China",
+     "s": 17.091,
+     "e": 17.39
+    },
+    {
+     "w": "fifty-three,",
+     "s": 17.423,
+     "e": 17.845
+    },
+    {
+     "w": "the",
+     "s": 17.892,
+     "e": 18.076
+    },
+    {
+     "w": "world",
+     "s": 18.097,
+     "e": 18.281
+    },
+    {
+     "w": "twenty-five.",
+     "s": 18.301,
+     "e": 18.93
+    }
+   ]
+  }
+ ]
+}

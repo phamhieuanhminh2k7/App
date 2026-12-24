@@ -1,0 +1,3 @@
+```json
+{"changes": [{"kind": "nothing", "target": "thing", "name": null, "moments": [], "how": null, "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The note asks about a car, but no car appears anywhere in this video."}
+```

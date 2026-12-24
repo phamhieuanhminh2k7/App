@@ -1,0 +1,100 @@
+{
+ "name": "C2",
+ "jm": "haiku",
+ "first": {
+  "script": 1,
+  "direction": 2,
+  "beats": 0,
+  "picture": 17,
+  "subs": 0,
+  "sound": 0
+ },
+ "first_faults": {
+  "script": [
+   "SCRIPT"
+  ],
+  "direction": [
+   "MARK",
+   "LENGTH"
+  ],
+  "beats": [],
+  "picture": [
+   "RUN",
+   "MISSING",
+   "MISSING",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "EVENT",
+   "WORDS",
+   "FACT",
+   "STILL",
+   "STILL"
+  ],
+  "subs": [],
+  "sound": []
+ },
+ "after": {
+  "script": 0,
+  "direction": 0,
+  "beats": 0,
+  "picture": 2,
+  "subs": 0,
+  "sound": 0
+ },
+ "tries": {
+  "lines": 2,
+  "stress": 2,
+  "pauses": 2,
+  "people": 3,
+  "money": 3
+ },
+ "looks": {
+  "script": {
+   "ok": true,
+   "role": "",
+   "change": ""
+  },
+  "direction": {
+   "ok": true,
+   "role": "",
+   "change": ""
+  },
+  "beats": {
+   "ok": false,
+   "role": "beats",
+   "change": "Complete the truncated ev_18 description so it reads that Mia keeps her money in her hands while calm people stay near the bank, then close the JSON array so the file is valid."
+  },
+  "picture": {
+   "ok": false,
+   "role": "people",
+   "change": "Draw the people group so Mia and the crowd actually appear on screen at their logged positions, since the group is currently never drawn.",
+   "undone": true
+  },
+  "subs": {
+   "ok": true,
+   "role": "",
+   "change": ""
+  },
+  "sound": {
+   "ok": false,
+   "role": "sfx",
+   "change": "Replace one of the two standin-murmur cues with a distinct hurried-footsteps or queue sound at the moment the queue forms, so the rush reads as action rather than chatter."
+  }
+ },
+ "boss": {
+  "ok": false,
+  "score": 6,
+  "role": "people",
+  "change": "Draw the crowd as a clearly visible group that grows from two at the counter (line 3) to a long queue of several figures filling the street in front of the bank (lines 7 to 9), then disperses in line 13, instead of small slivers at the right edge.",
+  "worst": "The run itself is barely shown: the \"people\" group is never drawn and the queue sits in a narrow strip at x 973 to 1049, so the lines about others joining the queue have almost nothing to see."
+ },
+ "final": 3,
+ "seconds": 415
+}

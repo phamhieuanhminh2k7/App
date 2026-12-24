@@ -1,0 +1,16 @@
+//== NEWPART
+// PART bigRedCompressor: the compressor drawn 1.3 times its usual size with a red body, its feet where they were; same settings as compressor
+const usualCompressor = compressor;
+compressor = function (g, t, on, squeezing, since, mood) {
+  const foot = [P.compressor[0], P.compressor[1] + 104];
+  const body = C.compressor, top = C.compressorTop;
+  C.compressor = "#d62f2f";
+  C.compressorTop = "#ec5a4c";
+  g.at({ x: foot[0], y: foot[1], s: 1.3 }, g => {
+    g.at({ x: -foot[0], y: -foot[1] }, g => usualCompressor(g, t, on, squeezing, since, mood));
+  });
+  C.compressor = body;
+  C.compressorTop = top;
+};
+//== ROWS
+[]

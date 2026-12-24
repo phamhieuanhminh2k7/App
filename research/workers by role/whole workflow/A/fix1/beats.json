@@ -1,0 +1,156 @@
+[
+ {
+  "id": "ev_01",
+  "line": 1,
+  "word": "money",
+  "owner": "money",
+  "what": "Mia's coins fly into the bank door and she keeps a passbook."
+ },
+ {
+  "id": "ev_02",
+  "line": 1,
+  "word": "not",
+  "owner": "bank",
+  "what": "The cash store opens and most of its coin places are empty."
+ },
+ {
+  "id": "ev_03",
+  "line": 2,
+  "word": "100",
+  "owner": "labels",
+  "what": "A big 100 appears, later split into 10 and 90."
+ },
+ {
+  "id": "ev_04",
+  "line": 2,
+  "word": "keeps",
+  "owner": "bank",
+  "what": "A gold frame holds the few coins that stay."
+ },
+ {
+  "id": "ev_05",
+  "line": 2,
+  "word": "lends",
+  "owner": "money",
+  "what": "Coins fly out of the bank to a house and a shop."
+ },
+ {
+  "id": "ev_06",
+  "line": 3,
+  "word": "house",
+  "owner": "money",
+  "what": "The lent coins show inside the house, with a ring around them."
+ },
+ {
+  "id": "ev_07",
+  "line": 3,
+  "word": "nobody",
+  "owner": "money",
+  "what": "An arrow tries to pull the money back to the bank and is crossed out."
+ },
+ {
+  "id": "ev_08",
+  "line": 4,
+  "word": "houses",
+  "owner": "money",
+  "what": "The lent coins show locked inside the shop too."
+ },
+ {
+  "id": "ev_09",
+  "line": 4,
+  "word": "slow",
+  "owner": "money",
+  "what": "A slow clock appears over the loans."
+ },
+ {
+  "id": "ev_10",
+  "line": 5,
+  "word": "rumour",
+  "owner": "people",
+  "what": "A dark rumour cloud appears and whispers hop to the people."
+ },
+ {
+  "id": "ev_11",
+  "line": 6,
+  "word": "Early",
+  "owner": "money",
+  "what": "The first in line gets a full money bag."
+ },
+ {
+  "id": "ev_12",
+  "line": 6,
+  "word": "nothing",
+  "owner": "money",
+  "what": "The later one is left with an empty purse."
+ },
+ {
+  "id": "ev_13",
+  "line": 7,
+  "word": "hurries",
+  "owner": "people",
+  "what": "Mia runs to the queue, with a doubting thought."
+ },
+ {
+  "id": "ev_14",
+  "line": 8,
+  "word": "news",
+  "owner": "labels",
+  "what": "A newspaper shows the queue."
+ },
+ {
+  "id": "ev_15",
+  "line": 8,
+  "word": "rush",
+  "owner": "people",
+  "what": "More people run in and join."
+ },
+ {
+  "id": "ev_16",
+  "line": 9,
+  "word": "cash",
+  "owner": "bank",
+  "what": "The cash store drains and is crossed out."
+ },
+ {
+  "id": "ev_17",
+  "line": 9,
+  "word": "sells",
+  "owner": "money",
+  "what": "Price tags pointing down hang on the house and shop, and little cash comes back."
+ },
+ {
+  "id": "ev_18",
+  "line": 10,
+  "word": "fail",
+  "owner": "bank",
+  "what": "The bank cracks and a shutter drops over its door."
+ },
+ {
+  "id": "ev_19",
+  "line": 11,
+  "word": "insurance",
+  "owner": "money",
+  "what": "A protecting shield with a tick appears."
+ },
+ {
+  "id": "ev_20",
+  "line": 11,
+  "word": "repay",
+  "owner": "labels",
+  "what": "The word GUARANTEED appears under the shield."
+ },
+ {
+  "id": "ev_21",
+  "line": 12,
+  "word": "cash",
+  "owner": "money",
+  "what": "A central bank pours cash into the cash store."
+ },
+ {
+  "id": "ev_22",
+  "line": 13,
+  "word": "Mia",
+  "owner": "people",
+  "what": "Mia leaves the queue calmly with a tick over her head."
+ }
+]

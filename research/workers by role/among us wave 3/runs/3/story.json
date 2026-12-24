@@ -1,0 +1,82 @@
+{
+ "tasks": [
+  {
+   "who": "ANA",
+   "room": "NAV",
+   "t0": 6.0,
+   "t1": 9.4
+  },
+  {
+   "who": "BEN",
+   "room": "MEDBAY",
+   "t0": 7.2,
+   "t1": 10.4
+  },
+  {
+   "who": "CAL",
+   "room": "STORE",
+   "t0": 8.4,
+   "t1": 11.4
+  },
+  {
+   "who": "DIO",
+   "room": "LAB",
+   "t0": 9.6,
+   "t1": 12.4
+  }
+ ],
+ "lights": {
+  "off": 12.7,
+  "on": 16.9
+ },
+ "kill1": {
+  "t": 14.9,
+  "victim": "DIO",
+  "room": "ENGINE"
+ },
+ "found": {
+  "t": 19.5,
+  "by": "ANA"
+ },
+ "meeting": {
+  "t": 21.4
+ },
+ "votes": [
+  {
+   "t": 30.8,
+   "who": "MAX",
+   "for": "BEN",
+   "fact": "F8"
+  },
+  {
+   "t": 31.6,
+   "who": "ANA",
+   "for": "BEN",
+   "fact": "F8"
+  },
+  {
+   "t": 32.4,
+   "who": "CAL",
+   "for": "BEN",
+   "fact": "F9"
+  },
+  {
+   "t": 33.2,
+   "who": "BEN",
+   "for": "CAL",
+   "fact": "F12"
+  }
+ ],
+ "eject": {
+  "t": 35.4,
+  "who": "BEN"
+ },
+ "kill2": {
+  "t": 46.9,
+  "victim": "ANA",
+  "room": "TANKS"
+ },
+ "end": {
+  "t": 49.9
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "things": [
+  {
+   "do": "label",
+   "text": "Africa",
+   "place": [
+    20,
+    0
+   ],
+   "kind": "country",
+   "at": "Africa",
+   "until": "Atlantic"
+  },
+  {
+   "do": "label",
+   "text": "Atlantic",
+   "place": [
+    -38,
+    5
+   ],
+   "kind": "sea",
+   "at": "Atlantic",
+   "until": "Cape"
+  },
+  {
+   "do": "paint",
+   "who": [
+    "IN"
+   ],
+   "color": "orange",
+   "at": "India#3"
+  },
+  {
+   "do": "label",
+   "text": "India",
+   "place": [
+    78,
+    22
+   ],
+   "kind": "country",
+   "at": "India#3"
+  }
+ ]
+}

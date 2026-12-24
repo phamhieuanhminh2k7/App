@@ -1,0 +1,284 @@
+=== bars
+KINDS["bars"] = (function(){
+  const names = ["axis", "grown", "biggest", "alone"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const seg = (s, i) => { const k = clamp(s - i, 0, 1); return k * k * (3 - 2 * k); };
+  const est = (t, size) => { let n = 0; for (const ch of String(t)) n += ch.charCodeAt(0) > 0x2E80 ? 1 : /[ilIjft.,:;'!| ()\-]/.test(ch) ? 0.37 : /[mwMW%@…]/.test(ch) ? 0.95 : /[A-Z]/.test(ch) ? 0.74 : 0.61; return n * size; };
+  const rgb = h => { h = String(h).replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); };
+  const mix = (a, b, k) => { const A = rgb(a), B = rgb(b); return "rgb(" + A.map((v, i) => Math.round(lerp(v, B[i], k))).join(",") + ")"; };
+  const lum = h => { const v = rgb(h); return 0.3 * v[0] + 0.59 * v[1] + 0.11 * v[2]; };
+  const textCol = col => Math.abs(lum(col.paper) - lum(col.ground)) >= Math.abs(lum(col.ink) - lum(col.ground)) ? col.paper : col.ink;
+  const decs = v => Math.min(2, (String(v).split(".")[1] || "").length);
+  const commas = (v, d) => { const a = Math.abs(v).toFixed(d).split("."); a[0] = a[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); return (v < 0 ? "-" : "") + a.join("."); };
+  const fmt = (v, final, unit, mode) => {
+    if (mode) {
+      const m = Math.abs(final), u = m >= 1e12 ? [1e12, "T"] : m >= 1e9 ? [1e9, "B"] : m >= 1e6 ? [1e6, "M"] : m >= 1e3 ? [1e3, "K"] : null;
+      if (u) return unit + commas(v / u[0], mode === 1 && final % u[0] !== 0 ? 1 : 0) + u[1];
+    }
+    return unit + commas(v, decs(final));
+  };
+  const cut = (t, size, room) => { if (est(t, size) <= room) return t; let a = Array.from(t); while (a.length > 1 && est(a.join("") + "…", size) > room) a.pop(); return a.join("") + "…"; };
+  const nameLines = (t, room) => {
+    for (let s = 48; s >= 40; s -= 2) if (est(t, s) <= room) return { size: s, lines: [t] };
+    const words = t.split(/\s+/);
+    if (words.length > 1) {
+      let a = words[0], i = 1;
+      while (i < words.length && est(a + " " + words[i], 40) <= room) a += " " + words[i++];
+      const rest = words.slice(i).join(" ");
+      return { size: 40, lines: [cut(a, 40, room), cut(rest, 40, room)].filter(x => x) };
+    }
+    const ch = Array.from(t); let n = ch.length;
+    while (n > 1 && est(ch.slice(0, n).join(""), 40) > room) n--;
+    return { size: 40, lines: [ch.slice(0, n).join(""), cut(ch.slice(n).join(""), 40, room)].filter(x => x) };
+  };
+  const geo = p => {
+    const items = p.items || [], n = Math.max(1, items.length), unit = String(p.unit || "");
+    const left = p.x - p.w / 2 + 20, right = p.x + p.w / 2 - 20, colW = (right - left) / n;
+    const top = p.y - p.h / 2, floor = p.y + p.h / 2 - 130, maxH = Math.max(40, floor - (top + 270));
+    const max = Math.max(1e-9, ...items.map(d => +d[1] || 0));
+    let big = 0; items.forEach((d, i) => { if (+d[1] > +items[big][1]) big = i; });
+    const k1 = seg(p.s, 0), k2 = seg(p.s, 1), k3 = seg(p.s, 2);
+    const bars = items.map((d, i) => {
+      const v = +d[1] || 0, cx = left + colW * (i + 0.5), h = maxH * Math.max(0, v) / max * k1;
+      let mode = 0, size = 0;
+      for (mode = 0; mode < 3; mode++) { size = Math.min(52, (colW - 8) / est(fmt(v, v, unit, mode), 1)); if (size >= 40) break; }
+      mode = Math.min(mode, 2); size = Math.max(40, size);
+      return { v, cx, h, mode, size, bw: Math.min(170, colW * 0.68), name: nameLines(String(d[0]), colW - 10) };
+    });
+    let big_ = null;
+    if (bars.length) {
+      const b = bars[big], full = fmt(b.v, b.v, unit, 0);
+      const endSize = Math.max(40, Math.min(150, (p.w - 40) / est(full, 1)));
+      const size = lerp(b.size, endSize, k3);
+      const text = k3 > 0.5 ? full : fmt(b.v * k1, b.v, unit, b.mode);
+      const room = k3 > 0.5 ? p.w - 40 : lerp(colW - 4, p.w - 40, k3);
+      const tw = Math.min(room, est(text, size));
+      const x = clamp(lerp(b.cx, p.x, k3), p.x - p.w / 2 + tw / 2, p.x + p.w / 2 - tw / 2);
+      big_ = { x, y: lerp(floor - b.h - 14, top + 185, k3), size, text, room, tw };
+    }
+    return { items, unit, left, right, colW, top, floor, bars, big, label: big_, k1, k2, k3 };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, ink = textCol(col);
+      c.save();
+      c.textAlign = "center"; c.textBaseline = "alphabetic";
+      g.bars.forEach((b, i) => {
+        const big = i === g.big, fade = big ? 1 : 1 - 0.72 * g.k3;
+        c.globalAlpha = fade;
+        if (b.h > 0.5) {
+          c.fillStyle = big ? mix(col.second, col.accent, g.k2) : col.second;
+          c.beginPath(); c.roundRect(b.cx - b.bw / 2, g.floor - b.h, b.bw, b.h, [Math.min(14, b.h), Math.min(14, b.h), 0, 0]); c.fill();
+        }
+        c.fillStyle = ink;
+        c.font = "bold " + b.name.size + "px Arial";
+        b.name.lines.forEach((t, j) => c.fillText(t, b.cx, g.floor + 56 + j * 48, g.colW - 8));
+        if (!big && g.k1 > 0) {
+          c.globalAlpha = fade * clamp(g.k1 * 3, 0, 1);
+          c.font = "bold " + b.size + "px Arial";
+          c.fillText(fmt(b.v * g.k1, b.v, g.unit, b.mode), b.cx, g.floor - b.h - 14, g.colW - 4);
+        }
+      });
+      c.globalAlpha = 1;
+      c.fillStyle = ink; c.fillRect(g.left, g.floor, g.right - g.left, 6);
+      if (g.label && g.k1 > 0) {
+        const l = g.label;
+        c.globalAlpha = clamp(g.k1 * 3, 0, 1);
+        c.font = "bold " + l.size + "px Arial";
+        c.fillText(l.text, l.x, l.y, l.room);
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let y0 = g.floor, y1 = g.floor + 6, x0 = g.left, x1 = g.right;
+      g.bars.forEach(b => {
+        y1 = Math.max(y1, g.floor + 66 + (b.name.lines.length - 1) * 48);
+        if (g.k1 > 0) y0 = Math.min(y0, g.floor - b.h - 14 - b.size * 0.75);
+      });
+      if (g.label && g.k1 > 0) {
+        const l = g.label;
+        y0 = Math.min(y0, l.y - l.size * 0.75); x0 = Math.min(x0, l.x - l.tw / 2); x1 = Math.max(x1, l.x + l.tw / 2);
+      }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p), b = g.bars[g.big];
+      return { state: names[Math.round(clamp(p.s, 0, 3))], anchors: b ? { biggest: [b.cx, g.floor - b.h], value: [g.label.x, g.label.y - g.label.size * 0.4], floor: [p.x, g.floor] } : { floor: [p.x, g.floor] } };
+    }
+  };
+})();
+=== ring
+KINDS["ring"] = (function(){
+  const names = ["empty", "filled", "apart", "beside"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const seg = (s, i) => { const k = clamp(s - i, 0, 1); return k * k * (3 - 2 * k); };
+  const est = (t, size) => { let n = 0; for (const ch of String(t)) n += ch.charCodeAt(0) > 0x2E80 ? 1 : /[ilIjft.,:;'!| ()\-]/.test(ch) ? 0.37 : /[mwMW%@…]/.test(ch) ? 0.95 : /[A-Z]/.test(ch) ? 0.74 : 0.61; return n * size; };
+  const rgb = h => { h = String(h).replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); };
+  const lum = h => { const v = rgb(h); return 0.3 * v[0] + 0.59 * v[1] + 0.11 * v[2]; };
+  const textCol = col => Math.abs(lum(col.paper) - lum(col.ground)) >= Math.abs(lum(col.ink) - lum(col.ground)) ? col.paper : col.ink;
+  const wrap = (text, size, room) => {
+    const out = []; let line = "";
+    for (let w of String(text).split(/\s+/).filter(x => x)) {
+      if (line && est(line + " " + w, size) <= room) { line += " " + w; continue; }
+      if (line) out.push(line);
+      while (est(w, size) > room && w.length > 1) {
+        let n = w.length - 1; while (n > 1 && est(w.slice(0, n), size) > room) n--;
+        out.push(w.slice(0, n)); w = w.slice(n);
+      }
+      line = w;
+    }
+    if (line) out.push(line);
+    return out;
+  };
+  const geo = p => {
+    const pct = clamp(+p.percent || 0, 0, 100), frac = pct / 100;
+    const d = Math.min(1, (String(p.percent).split(".")[1] || "").length);
+    const k1 = seg(p.s, 0), k2 = seg(p.s, 1), k3 = seg(p.s, 2);
+    const R0 = Math.max(60, Math.min(p.w * 0.36, (p.h / 2 - 150) / 1.14)), cy0 = p.y - 65;
+    const R1 = Math.min(p.w * 0.17, p.h * 0.25), cx1 = p.x - p.w / 2 + R1 * 1.14 + 10;
+    const R = lerp(R0, R1, k3), cx = lerp(p.x, cx1, k3), cy = lerp(cy0, p.y, k3), T = R * 0.3;
+    const mid = -Math.PI / 2 + Math.PI * frac, off = pct < 99.9 && pct > 0 ? R * 0.14 * k2 : 0;
+    const rl = cx1 + R1 * 1.14 + 30, rr = p.x + p.w / 2 - 10, rw = rr - rl, rx = (rl + rr) / 2;
+    const final = pct.toFixed(d) + "%";
+    const s0 = Math.min(180, 2 * R0 * 0.7 * 0.84 / est(final, 1)), s1 = Math.min(280, rw / est(final, 1));
+    const size = Math.max(40, lerp(s0, s1, k3));
+    let ls = 58, lines = wrap(p.label || "", ls, rw);
+    while (lines.length > 2 && ls > 40) { ls -= 2; lines = wrap(p.label || "", ls, rw); }
+    if (lines.length > 3) { lines = lines.slice(0, 3); let t = lines[2]; while (t.length > 1 && est(t + "…", ls) > rw) t = t.slice(0, -1); lines[2] = t + "…"; }
+    const nx = lerp(p.x, rx, k3), ny = lerp(cy0, p.y - 60, k3);
+    const lx = nx, ly = lerp(cy0 + R0 * 1.14 + 24, p.y - 60 + s1 * 0.45 + 30, k3);
+    const text = (pct * k1).toFixed(d) + "%";
+    const lw = Math.min(rw, Math.max(0, ...lines.map(t => est(t, ls))));
+    return { pct, frac, k1, k2, k3, R, T, cx, cy, ox: Math.cos(mid) * off, oy: Math.sin(mid) * off, size, nx, ny, lx, ly, ls, lines, lw, rw, text };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, ink = textCol(col);
+      c.save();
+      c.strokeStyle = ink; c.globalAlpha = 0.2; c.lineWidth = g.T; c.lineCap = "butt";
+      c.beginPath(); c.arc(g.cx, g.cy, g.R - g.T / 2, 0, Math.PI * 2); c.stroke();
+      c.globalAlpha = 1;
+      const sweep = Math.PI * 2 * g.frac * g.k1;
+      if (sweep > 0.001) {
+        const a = -Math.PI / 2, x = g.cx + g.ox, y = g.cy + g.oy;
+        c.fillStyle = col.accent; c.beginPath();
+        c.arc(x, y, g.R, a, a + sweep);
+        c.arc(x, y, g.R - g.T, a + sweep, a, true);
+        c.closePath(); c.fill();
+      }
+      c.fillStyle = ink; c.textAlign = "center";
+      if (g.k1 > 0) {
+        c.globalAlpha = clamp(g.k1 * 3, 0, 1);
+        c.textBaseline = "middle"; c.font = "bold " + g.size + "px Arial";
+        c.fillText(g.text, g.nx, g.ny);
+        c.globalAlpha = 1;
+      }
+      c.textBaseline = "top"; c.font = "bold " + g.ls + "px Arial";
+      g.lines.forEach((t, i) => c.fillText(t, g.lx, g.ly + i * g.ls * 1.1, g.rw));
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), moved = g.k1 > 0 && g.k2 > 0;
+      let x0 = g.cx - g.R + Math.min(0, moved ? g.ox : 0), x1 = g.cx + g.R + Math.max(0, moved ? g.ox : 0);
+      let y0 = g.cy - g.R + Math.min(0, moved ? g.oy : 0), y1 = g.cy + g.R + Math.max(0, moved ? g.oy : 0);
+      if (g.lines.length) { x0 = Math.min(x0, g.lx - g.lw / 2); x1 = Math.max(x1, g.lx + g.lw / 2); y1 = Math.max(y1, g.ly + g.lines.length * g.ls * 1.1); }
+      if (g.k1 > 0) { const w = est(g.text, g.size) / 2; x0 = Math.min(x0, g.nx - w); x1 = Math.max(x1, g.nx + w); y0 = Math.min(y0, g.ny - g.size / 2); y1 = Math.max(y1, g.ny + g.size / 2); }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return { state: names[Math.round(clamp(p.s, 0, 3))], anchors: { ring: [g.cx, g.cy], number: [g.nx, g.ny], label: [g.lx, g.ly] } };
+    }
+  };
+})();
+=== line
+KINDS["line"] = (function(){
+  const names = ["axes", "half", "full", "marked"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const seg = (s, i) => { const k = clamp(s - i, 0, 1); return k * k * (3 - 2 * k); };
+  const est = (t, size) => { let n = 0; for (const ch of String(t)) n += ch.charCodeAt(0) > 0x2E80 ? 1 : /[ilIjft.,:;'!| ()\-]/.test(ch) ? 0.37 : /[mwMW%@…]/.test(ch) ? 0.95 : /[A-Z]/.test(ch) ? 0.74 : 0.61; return n * size; };
+  const rgb = h => { h = String(h).replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); };
+  const lum = h => { const v = rgb(h); return 0.3 * v[0] + 0.59 * v[1] + 0.11 * v[2]; };
+  const textCol = col => Math.abs(lum(col.paper) - lum(col.ground)) >= Math.abs(lum(col.ink) - lum(col.ground)) ? col.paper : col.ink;
+  const commas = (v, d) => { const a = Math.abs(v).toFixed(d).split("."); a[0] = a[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); return (v < 0 ? "-" : "") + a.join("."); };
+  const fmt = (v, unit) => {
+    const full = unit + commas(v, Math.min(2, (String(v).split(".")[1] || "").length));
+    if (full.length <= 9) return full;
+    const m = Math.abs(v), u = m >= 1e12 ? [1e12, "T"] : m >= 1e9 ? [1e9, "B"] : m >= 1e6 ? [1e6, "M"] : m >= 1e3 ? [1e3, "K"] : null;
+    return u ? unit + commas(v / u[0], v % u[0] === 0 ? 0 : 1) + u[1] : full;
+  };
+  const geo = p => {
+    const pts = (p.points || []).map(d => [+d[0], +d[1]]).sort((a, b) => a[0] - b[0]);
+    const n = pts.length, first = n ? pts[0] : [0, 0], last = n ? pts[n - 1] : [0, 0];
+    const text = fmt(last[1], String(p.unit || ""));
+    const size = Math.max(40, Math.min(70, p.w * 0.25 / est(text, 1)));
+    const tw = Math.min(p.w * 0.32, est(text, size));
+    const x0 = p.x - p.w / 2 + 80, x1 = p.x + p.w / 2 - tw - 60;
+    const yt = p.y - p.h / 2 + 60, yb = p.y + p.h / 2 - 110;
+    const vals = pts.map(d => d[1]), lo = Math.min(0, ...vals);
+    let hi = Math.max(0, ...vals); if (hi <= lo) hi = lo + 1;
+    const span = last[0] - first[0] || 1;
+    const xy = pts.map(d => [x0 + (x1 - x0) * (d[0] - first[0]) / span, yb - (yb - yt - 60) * (d[1] - lo) / (hi - lo)]);
+    const k1 = seg(p.s, 0), k2 = seg(p.s, 1), k3 = seg(p.s, 2);
+    const end = lerp(lerp(x0, (x0 + x1) / 2, k1), x1, k2);
+    const path = [];
+    if (n && end > x0 + 0.5) {
+      path.push(xy[0]);
+      for (let i = 1; i < n; i++) {
+        const a = xy[i - 1], b = xy[i];
+        if (b[0] <= end) { path.push(b); continue; }
+        const f = (end - a[0]) / (b[0] - a[0] || 1);
+        path.push([end, lerp(a[1], b[1], f)]); break;
+      }
+    }
+    const dot = n ? xy[n - 1] : [x1, yb];
+    return { n, first, last, text, size, tw, x0, x1, yt, yb, path, dot, k3 };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, ink = textCol(col);
+      c.save();
+      c.strokeStyle = ink; c.lineWidth = 6; c.lineCap = "round"; c.lineJoin = "round";
+      c.beginPath(); c.moveTo(g.x0, g.yt); c.lineTo(g.x0, g.yb); c.lineTo(g.x1, g.yb); c.stroke();
+      c.fillStyle = ink; c.textAlign = "center"; c.textBaseline = "alphabetic"; c.font = "bold 48px Arial";
+      if (g.n) {
+        c.beginPath(); c.moveTo(g.x1, g.yb); c.lineTo(g.x1, g.yb + 16); c.moveTo(g.x0, g.yb); c.lineTo(g.x0, g.yb + 16); c.stroke();
+        c.fillText(String(g.first[0]), g.x0, g.yb + 70, 140);
+        c.fillText(String(g.last[0]), g.x1, g.yb + 70, 140);
+      }
+      if (g.path.length > 1) {
+        c.strokeStyle = col.accent; c.lineWidth = 14;
+        c.beginPath(); g.path.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke();
+      }
+      if (g.n && g.k3 > 0) {
+        const fall = (1 - g.k3) * Math.min(120, g.dot[1] - g.yt - 30);
+        c.globalAlpha = clamp(g.k3 * 3, 0, 1);
+        c.fillStyle = col.accent; c.beginPath(); c.arc(g.dot[0], g.dot[1] - fall, 28, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = ink; c.lineWidth = 6; c.stroke();
+        c.globalAlpha = clamp(g.k3 * 2 - 1, 0, 1);
+        c.fillStyle = ink; c.textAlign = "left"; c.textBaseline = "middle"; c.font = "bold " + g.size + "px Arial";
+        c.fillText(g.text, g.dot[0] + 46, g.dot[1], g.tw);
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = g.x0 - 3, x1 = g.x1 + 3, y0 = g.yt - 3, y1 = g.yb + 3;
+      if (g.n) {
+        x0 = Math.min(x0, g.x0 - Math.min(140, est(g.first[0], 48)) / 2);
+        x1 = Math.max(x1, g.x1 + Math.min(140, est(g.last[0], 48)) / 2);
+        y1 = g.yb + 82;
+        if (g.k3 > 0) x1 = Math.max(x1, g.k3 > 0.5 ? g.dot[0] + 46 + g.tw : g.dot[0] + 31);
+      }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p), tip = g.path.length ? g.path[g.path.length - 1] : [g.x0, g.yb];
+      return { state: names[Math.round(clamp(p.s, 0, 3))], anchors: { origin: [g.x0, g.yb], tip: [tip[0], tip[1]], last: [g.dot[0], g.dot[1]] } };
+    }
+  };
+})();

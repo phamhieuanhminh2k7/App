@@ -1,0 +1,5 @@
+[
+ "line 22: 'Walk' takes over map lit, map dim, but the line before leaves 'void'",
+ "line 24: 'Unmask' takes over map lit, map dim, board open, votes counted, but the line before leaves 'void'",
+ "line 28: 'Hand over' takes over map lit, map dim, but the line before leaves 'void'"
+]

@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "clay-alarm-clock.png",
+  "picture": [
+   974,
+   1024
+  ],
+  "stands": [
+   412.5,
+   900.5
+  ],
+  "object": [
+   63,
+   63,
+   740,
+   961
+  ],
+  "faces": "almost straight at the viewer"
+ },
+ "turned": {
+  "file": "clay-alarm-clock-turned.png",
+  "picture": [
+   962,
+   1024
+  ],
+  "stands": [
+   406.9,
+   865.9
+  ],
+  "object": [
+   63,
+   63,
+   743,
+   961
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

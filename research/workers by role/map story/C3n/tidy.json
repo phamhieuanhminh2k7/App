@@ -1,0 +1,14 @@
+{
+ "run": "C3n",
+ "before": 10,
+ "after": 6,
+ "seconds": 373,
+ "left": [
+  "tool: CUT OFF",
+  "tool: CUT OFF",
+  "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+  "tool: TOO SHORT TO READ",
+  "route misses a stop or has the wrong order",
+  "the moving ship is out of the picture"
+ ]
+}

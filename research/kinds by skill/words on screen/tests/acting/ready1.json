@@ -1,0 +1,161 @@
+{
+ "title": "ready1",
+ "times": "ready1 times.json",
+ "code": "moves.py",
+ "look": {
+  "colours": {
+   "night": "#12131A",
+   "soft": "#9A968C"
+  }
+ },
+ "screens": [
+  {
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    "Now",
+    "*fold*",
+    "it."
+   ],
+   "acts": [
+    {
+     "do": "press",
+     "of": "fold",
+     "at": "fold+8",
+     "sy": 0.5,
+     "sx": 1.0,
+     "over": 7,
+     "ease": "in",
+     "anchor": "top"
+    },
+    {
+     "do": "stretch",
+     "of": "fold",
+     "at": "it",
+     "sx": 1.0,
+     "sy": 1.0,
+     "over": 6,
+     "ease": "back",
+     "anchor": "top"
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Every",
+    "fold",
+    "*doubles.*"
+   ],
+   "place": "top",
+   "acts": [
+    {
+     "do": "repeat",
+     "of": "doubles",
+     "at": "doubles+8",
+     "n": 1,
+     "colour": "same"
+    },
+    {
+     "do": "repeat",
+     "of": "doubles",
+     "at": "doubles+18",
+     "n": 3,
+     "colour": "same",
+     "every": 2
+    }
+   ]
+  },
+  {
+   "lines": [
+    "Here your",
+    "hands",
+    "*give up.*"
+   ],
+   "acts": [
+    {
+     "do": "lean",
+     "of": "hands",
+     "at": "up+4",
+     "turn": 14,
+     "anchor": "left",
+     "over": 8,
+     "ease": "bounce"
+    },
+    {
+     "do": "fall",
+     "of": "up",
+     "at": "up+12"
+    },
+    {
+     "do": "lean",
+     "of": "give",
+     "at": "up+8",
+     "turn": 78,
+     "anchor": "left",
+     "over": 14,
+     "ease": "bounce"
+    }
+   ]
+  },
+  {
+   "ground": "accent",
+   "text": "paper",
+   "lines": [
+    "The",
+    {
+     "say": "paper",
+     "size": "fill"
+    },
+    {
+     "say": "fights back.",
+     "size": "fill"
+    }
+   ],
+   "acts": [
+    {
+     "do": "press",
+     "of": "paper",
+     "at": "paper+6",
+     "sy": 0.45,
+     "sx": 1.0,
+     "over": 10,
+     "anchor": "bottom",
+     "ease": "out"
+    },
+    {
+     "do": "shake",
+     "of": "paper",
+     "at": "paper+12",
+     "by": 10,
+     "over": 14
+    },
+    {
+     "do": "stretch",
+     "of": "paper",
+     "at": "back",
+     "sy": 1.25,
+     "sx": 1.0,
+     "anchor": "bottom",
+     "ease": "back",
+     "over": 6
+    },
+    {
+     "do": "lift",
+     "of": "the",
+     "at": "back+1",
+     "dy": -900,
+     "dx": 200,
+     "turn": 50,
+     "over": 10,
+     "ease": "out"
+    }
+   ],
+   "camera": [
+    {
+     "at": "back+1",
+     "do": "shake"
+    }
+   ]
+  }
+ ]
+}

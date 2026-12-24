@@ -1,0 +1,7 @@
+Finding: UK coal's share fell from 39 in 2012 to 9 in 2016. In the step from 2015 to 2016 gas jumped while wind slipped.
+Line 1: thirty-nine = coal 2012, 39.24; nine = coal 2016, 9.04; four years = 2016 - 2012.
+Line 2: sixty-five = coal 1990, 64.56; gas barely showed = gas 1990, 1.56.
+Line 3: two thousand = year 2000; gas 2000, 39.27, above coal 2000, 31.81.
+Line 4: no number: a riddle.
+Line 5: wind slipped = wind 2015, 11.88 to wind 2016, 10.96; forty-two = gas 2016, 42.20 (gas 2015, 29.47).
+Line 6: one unit in a thousand = coal 2025, 0.113.

@@ -1,0 +1,1 @@
+{"ok":false,"role":"actor","what":"Screen 3: replace 'strike:four.' with a doubling act such as 'repeat:four.'; striking it out says four is wrong or cancelled, when the count is growing."}

@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "size", "target": "label", "name": "paper", "moments": [17], "how": "bigger", "amount": "normal", "word": "Forty-two", "text": null, "old": null, "state": null}, {"kind": "colour", "target": "label", "name": "paper", "moments": [17], "how": "blue", "amount": "normal", "word": "Forty-two", "text": null, "old": null, "state": null} ], "assumed": ""}

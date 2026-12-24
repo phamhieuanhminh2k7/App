@@ -1,0 +1,1 @@
+{"4":{"slant":null},"5":{"a":"punch_in","obj":null,"slant":null},"6":{"slant":28},"7":{"slant":32},"10":{"slant":46},"11":{"a":"punch_in","obj":null},"12":{"a":"one_object","obj":"crowd"},"13":{"slant":null},"14":{"a":"punch_in","obj":null,"slant":70},"15":{"slant":76},"16":{"slant":null},"17":{"slant":84},"19":{"slant":null}}

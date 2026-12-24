@@ -1,0 +1,22 @@
+{
+ "camera": [
+  "cameraman",
+  "cameraman",
+  "cameraman",
+  "cameraman",
+  "cameraman",
+  "cameraman",
+  "cameraman"
+ ],
+ "things": [
+  "drawer",
+  "drawer",
+  "drawer",
+  "drawer",
+  "drawer",
+  "drawer"
+ ],
+ "route": "drawer",
+ "marks": "drawer",
+ "distance": "drawer"
+}

@@ -1,0 +1,3 @@
+17.5 s, 525 pictures, 5 scenes of 1.5 to 5.6 s; movement 1.04 (mean change of a picture)
+1 thing to look at:
+WORD SAID MORE THAN ONCE: at() takes the first one. Write at("4:word") or at("word", 2) if you mean another: and (line 2, line 4, line 5); three (line 4, line 5)

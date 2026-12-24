@@ -1,0 +1,61 @@
+{
+ "screens": {
+  "2": {
+   "shapes": [],
+   "rows": [
+    {
+     "row": "dots",
+     "n": 4,
+     "lit": 2,
+     "cols": 4,
+     "h": 120,
+     "at": "Tomorrow,",
+     "until": "two.",
+     "colour": "accent_gold",
+     "after": "two."
+    }
+   ]
+  },
+  "6": {
+   "shapes": [],
+   "rows": [
+    {
+     "row": "bar",
+     "from": 0,
+     "to": 1,
+     "h": 50,
+     "at": "ten",
+     "colour": "accent_red",
+     "after": "coins."
+    }
+   ]
+  },
+  "8": {
+   "shapes": [
+    {
+     "kind": "rect",
+     "x": 540,
+     "y": 1600,
+     "w": 800,
+     "h": 200,
+     "colour": "accent_gold",
+     "at": "room"
+    }
+   ],
+   "rows": []
+  },
+  "11": {
+   "shapes": [
+    {
+     "kind": "circle",
+     "x": 540,
+     "y": 960,
+     "r": 260,
+     "colour": "ground_navy",
+     "at": "explodes"
+    }
+   ],
+   "rows": []
+  }
+ }
+}

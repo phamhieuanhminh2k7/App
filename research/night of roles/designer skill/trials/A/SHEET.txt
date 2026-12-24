@@ -1,0 +1,61 @@
+PLANNING SHEET (one drawn object acts out a spoken text; the words are part of the picture)
+CUTTING
+1. A moment is one sentence, or one half of it when the second half names a new thing or a new value. 1 to 6 words is normal, 11 the most.
+2. A sentence of one or two words is a moment of its own.
+3. The picture changes on the word that carries the change, never at the start of the sentence by habit.
+4. Twenty to thirty moments for 45 seconds. No moment without at least its words.
+THE ONE OBJECT
+5. Before any moment, name ONE object the whole text can be told with. It must be able to do the text's main verb to itself.
+6. Write its card: name, start value with unit, what one step does to the value, the steps the text visits. Code computes every value; you never do.
+7. If the text has no such object, take the thing that is counted or that grows. If there is none, answer missing: object.
+8. The object is there in at least three of four moments: whole, as a line, as a trace, or as the ground itself.
+9. When the text says "again", the object does the same act again, along the other side, faster.
+10. Give each repeated act less time than the one before. A run of three or more steps goes into one moment of Object changer with times.
+SORT OF SENTENCE -> AGENT
+11. names the thing for the first time -> Object starter
+12. an order or verb that can be done to the thing -> Object changer
+13. says it is thin, thick, flat, deep -> Edge turner
+14. "as big / wide / heavy as X", "more than X" -> Neighbour stager, after a Scale rider if the step is far away
+15. jumps to a far step or value -> Scale rider, starting on the first word of that sentence
+16. you are now in a place, a realm, a level -> Ground opener
+17. somebody or something fails, tires, gives up on it -> Word actor
+18. it resists, wobbles, does not mind -> Object answerer
+19. never stops, always, forever -> Runner
+20. the result said again, alone -> Flooder, then Number giant
+21. "not X, not Y" -> Striker
+22. says what the principle does, no thing named -> Ground divider
+23. the same word said again and again -> Slow grower
+24. "and then", a turn just before the largest word -> Holder, then Flooder on that word
+25. speaks to the viewer about his own life -> Returner, tiny
+26. a doubt or a comfort about the thing -> Object answerer or Returner growing back
+27. the last order or wish -> Object changer: ONE more step than the place he was told he is at
+28. none of these -> Word setter alone. Two such moments in a row at the most.
+WHAT GETS NOTHING
+29. Joining words ("and here", "so", "but") get words only; the object stands still under them.
+30. After a big change, one moment in which only words change.
+STRESS
+31. One stressed word a moment at the most; about one moment in three has none.
+32. Stress the word the sentence would lose its sense without: the verb that acts, the value, the thing. Never a joining word.
+33. The word that carries a moment is the one the picture answers. If picture and stress sit on different words, change one.
+34. In a line that turns on one word ("not", "only", "still"), stress THAT word, and let the picture move on it.
+WORDS ON THINGS
+35. When a spoken word names the thing in the picture, write it ON the thing and leave it out of the line. The line keeps its place empty or closes up.
+36. The object's label follows the steps; it may show steps nobody says while a run passes through them.
+RETURN AND LARGEST CHANGE
+37. Choose the largest change once, in the last third, on one word. Nothing earlier may fill the frame with a word as big, except the giant number.
+38. Something from the first ten seconds must come back in the last ten, changed in size or with one step more.
+39. The end answers the start with the same verb.
+JOINS
+40. States: what one moment leaves the next must take over. Write only pairs the catalogue allows.
+41. Two joins carry most videos: the object itself goes further; or the object fills the frame and becomes the next ground.
+MISTAKES OF A WEAK PLANNER
+42. A new thing for every sentence -> rule 5.
+43. The neighbour drawn at a pleasing size -> give the real size with its unit; code sets both to one scale.
+44. The same agent twice running with nothing further -> only if the object is one step on.
+45. A picture on every moment -> rules 29, 30.
+46. The hold left out because it looks empty -> rule 24 is not free: one hold a video.
+47. A plan that shows the end early -> no later value, place or giant word before its sentence.
+48. A claim about size you are not sure of -> write unsure beside it; never bend it.
+NOT COVERED - report as `missing`
+49. a face or a real person needed; footage; two equal objects compared all the way; a list with no order of size; a text with no number and no verb that can be done to a thing.
+50. a movement, a shape or an act outside the closed lists.

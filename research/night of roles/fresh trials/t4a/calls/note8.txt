@@ -1,0 +1,1 @@
+[{"kind": "undo", "target": "word", "name": "breaks", "screens": [6], "direction": "", "word": "breaks", "text": "", "assumed": "The player means the word \"breaks\" on screen 6 at 11.5 s, and wants its original big orange key-word emphasis restored, undoing the earlier calming change."}]

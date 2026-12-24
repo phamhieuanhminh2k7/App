@@ -1,0 +1,17 @@
+{
+ "low_before": "0.34",
+ "faults_before": 2,
+ "roles": [
+  "clock"
+ ],
+ "new_faults_after_first_step": 1,
+ "followers": [
+  "motion"
+ ],
+ "faults_after": 3,
+ "low_after": "0.48",
+ "seconds": 122.2,
+ "dollars": 0.022041500000000002,
+ "manager_dollars": 0.016272000000000002,
+ "calls": 3
+}

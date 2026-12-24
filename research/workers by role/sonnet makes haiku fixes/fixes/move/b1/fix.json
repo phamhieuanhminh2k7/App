@@ -1,0 +1,25 @@
+{
+ "name": "b1",
+ "note": "move",
+ "who": "haiku look",
+ "answers": [
+  "ask",
+  "files"
+ ],
+ "retries": 0,
+ "question": "Moving the compressor left would bring it closer to the bottom-left label text at [300, 1335], which the compressor box already overlaps (its left edge is at x 616). Which words are covered, and shoul",
+ "dollars": 0.00409,
+ "seconds": 21.0,
+ "calls": 2,
+ "sonnet_dollars": 0,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 62,
+ "did": {
+  "moved_x_at_23": -145,
+  "mean_x": -145
+ }
+}

@@ -1,0 +1,482 @@
+{
+ "resources": [
+  {
+   "id": "raw",
+   "name": "Your raw film",
+   "type": "variable",
+   "kind": "video",
+   "gate": false,
+   "about": "one film, hardly any words",
+   "x": 0,
+   "y": 60
+  },
+  {
+   "id": "about",
+   "name": "Who or what it is about",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "one line: the subject, how it looks",
+   "x": 0,
+   "y": 240
+  },
+  {
+   "id": "person",
+   "name": "The person",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "rules, written voice, limits, skin; from their earlier videos",
+   "x": 1560,
+   "y": 420
+  },
+  {
+   "id": "stills",
+   "name": "Stills where something changes",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "numbered sheets",
+   "x": 520,
+   "y": 60
+  },
+  {
+   "id": "lines_seen",
+   "name": "What the stills show",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "a line for each still",
+   "x": 1040,
+   "y": 60
+  },
+  {
+   "id": "stretches",
+   "name": "The film as stretches",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "seconds, what happens, how large, sound",
+   "x": 1560,
+   "y": 60
+  },
+  {
+   "id": "chosen",
+   "name": "The chosen pieces",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "few, long, in an order",
+   "x": 2080,
+   "y": 60
+  },
+  {
+   "id": "fine",
+   "name": "Finer stills of each piece",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "half a second apart",
+   "x": 2600,
+   "y": 60
+  },
+  {
+   "id": "edges",
+   "name": "Seconds in and out",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "and the moments in it",
+   "x": 3120,
+   "y": 60
+  },
+  {
+   "id": "edit",
+   "name": "The edit",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "pieces, joins, what stands on them",
+   "x": 3640,
+   "y": 60
+  },
+  {
+   "id": "looked",
+   "name": "Stills of the edit",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "before the film is made",
+   "x": 4160,
+   "y": 60
+  },
+  {
+   "id": "remarks",
+   "name": "Remarks on the stills",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "faults seen before the film",
+   "x": 4680,
+   "y": 60
+  },
+  {
+   "id": "video",
+   "name": "The short",
+   "type": "made",
+   "kind": "video",
+   "gate": false,
+   "about": "finished",
+   "x": 5200,
+   "y": 60
+  },
+  {
+   "id": "places",
+   "name": "What lies where",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "with the words nobody said",
+   "x": 5200,
+   "y": 220
+  },
+  {
+   "id": "verdict",
+   "name": "Is it still this person?",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "the last judge",
+   "x": 5720,
+   "y": 60
+  }
+ ],
+ "agents": [
+  {
+   "id": "see",
+   "name": "Looks at the film",
+   "kind": "tool",
+   "tool": "watch_see",
+   "model": null,
+   "reads": [
+    "raw"
+   ],
+   "steps": [
+    {
+     "works": [
+      "measures movement, stillness and sound, picks the stills"
+     ],
+     "gives": [
+      "stills"
+     ],
+     "after": null
+    }
+   ],
+   "x": 260,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "eyes",
+   "name": "Eyes",
+   "kind": "crew",
+   "model": "haiku",
+   "reads": [
+    "stills",
+    "about"
+   ],
+   "steps": [
+    {
+     "works": [
+      "name what each still on your sheet shows"
+     ],
+     "gives": [
+      "lines_seen"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "Each still has a red number, then its second. The small figures along its edges are tenths: 0 to 10 from left to right, 0 to 10 from top to bottom.\nThere is ONE subject: the one named in \"Who or what it is about\". Write one line for each still, nothing else:\n\nnumber | x y h | word | what is seen\nfor example:  7 | 5.5 4 2.5 | WORD | a dog from behind on a path        and with nothing there:  8 | - | nothing | an empty path\n\nx y = the middle of the subject in tenths (5 5 = the middle of the still), h = how tall it is in tenths of the still's height. No subject to be seen: - in place of the three numbers.\nword = exactly one of these:\nnothing (no subject in it) | going (you see its back, tail or behind: it moves away) | coming (you see its face AND chest, it moves toward the camera) | looking (it stands, sits or lies still and its face is turned to the camera) | touching (a hand touches it, or it gets something) | doing (busy with something: eats, digs, sniffs, plays, works) | resting (sits, lies or stands still, the face not turned to the camera) | unclear (blurred)\nSmall and far off is still the subject: say going, coming or looking, not nothing. When you cannot tell front from back, it is going.\nwhat is seen: at most 14 words, only what is in THIS still. Words written on the picture: in \"quotes\".\nLook at each still by itself; do not make a story of it.\nOnly the stills on YOUR sheet, with the numbers that stand on it.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 780,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "effort": "low"
+  },
+  {
+   "id": "said",
+   "name": "Names the stretches",
+   "kind": "tool",
+   "tool": "watch_said",
+   "model": null,
+   "reads": [
+    "stills",
+    "lines_seen"
+   ],
+   "steps": [
+    {
+     "works": [
+      "turns named stills into stretches with seconds"
+     ],
+     "gives": [
+      "stretches"
+     ],
+     "after": null
+    }
+   ],
+   "x": 1300,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "chooser",
+   "name": "Chooser",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "stretches",
+    "person",
+    "about"
+   ],
+   "steps": [
+    {
+     "works": [
+      "choose the few pieces that stay"
+     ],
+     "gives": [
+      "chosen"
+     ],
+     "after": null,
+     "check": "watch_plan"
+    }
+   ],
+   "instructions": "You choose what stays of a film in which hardly anybody speaks. You read it as a list of stretches: seconds, what the subject does, how large it is, the camera, the sound. You choose by what is SEEN.\n1. FEW and LONG: 3 to 5 pieces, together 32 to 42 seconds. A piece is one thing that happens, from its beginning to its end, 5 to 15 seconds.\n2. An ORDER a stranger understands without words: going, there, resting. In the order of the film, unless there is a strong reason.\n3. Take stretches in which the subject is large, or does something that changes: turns round, sits down, finds something, comes to the camera, lies down. Leave out \"nothing\", \"unclear\" and a camera that is \"wild\" with no subject.\n4. Words already burnt into the picture belong to the person: a piece may hold one, but it must not be cut in half.\n5. If the person has a game with a count, take the pieces in which it really goes up.\nAnswer with one JSON object and nothing else: {\"cuts\": [{\"at\": [from, to], \"why\": \"going: ...\"}]}\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 1820,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [],
+   "effort": "medium"
+  },
+  {
+   "id": "closer",
+   "name": "Looks closer",
+   "kind": "tool",
+   "tool": "watch_close",
+   "model": null,
+   "reads": [
+    "stills",
+    "chosen"
+   ],
+   "steps": [
+    {
+     "works": [
+      "draws finer stills of each piece"
+     ],
+     "gives": [
+      "fine"
+     ],
+     "after": null
+    }
+   ],
+   "x": 2340,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "edge_eyes",
+   "name": "Eyes on the edges",
+   "kind": "crew",
+   "model": "sonnet",
+   "reads": [
+    "fine",
+    "about"
+   ],
+   "steps": [
+    {
+     "works": [
+      "find the exact second in and out"
+     ],
+     "gives": [
+      "edges"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You see ONE sheet of stills, half a second to a second apart, of one planned piece of a short. The planned seconds stand in the text (your sheet is the piece with the same number as its place in the order). The sheet begins two seconds before the plan and ends two seconds after it.\nSay, from what you see and with the seconds written above the stills:\nIN: the second at which the piece should begin (something is just beginning; the subject is there; not blurred), and why\nOUT: the second at which it should end (the thing is over; before the camera swings away or a burnt-in word is cut in half), and why\nMOMENTS: up to 4 lines, second | what happens in that very moment | is its face turned to the camera, yes or no or cannot tell\nWORDS: words burnt into the picture and from which to which second; or none\nPLACE: where the subject is at IN and at OUT (upper, middle, lower part; how large)\nNothing else. What you cannot see, you do not say.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 2860,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "effort": "low"
+  },
+  {
+   "id": "editor",
+   "name": "Editor",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "chosen",
+    "edges",
+    "stretches",
+    "person"
+   ],
+   "steps": [
+    {
+     "works": [
+      "decide the pieces, the joins and the little that stands on them"
+     ],
+     "gives": [
+      "edit"
+     ],
+     "after": null,
+     "check": "watch_edit"
+    }
+   ],
+   "instructions": "You make the edit of a short of 30 to 45 seconds from footage in which hardly anybody speaks. You read the chosen pieces, what the eyes saw on finer stills of each (use THEIR seconds for in and out), the list of the whole film, and the person: rules, written voice, limits, skin.\nOrder of thinking:\n1. The pieces, long and unbroken. The place's own sound stays. The joins are the person's (hard cuts, or melting).\n2. Then ask: how much does THIS person add? Their numbers say it. Often: a name at the start and two or three lines, or one stamp and nothing else.\n3. A written line is spoken by nobody: you put words into a person's mouth. Copy the FORM of their own lines (length, capitals, whose thought it is), never one of their sentences. It says what the picture means to them, never what everybody sees. No line on a moment that is good by itself. A line that is only nice goes.\n4. A count only for something the eyes really saw, at those seconds, by the person's own definition. If the eyes could not tell, it is not counted. No time, date, place or number that is not in the material.\n5. Words stand where the subject is not (\"place\": \"auto\" finds it; if the check says there is no room, take another second).\n6. A piece ends while the subject is still in the picture. If the short gets too short by that, make another piece longer or take a new one from the list; never let a piece run on into nothing.\nThe check tells you what cannot be done; change that and keep the rest.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 3380,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [
+    {
+     "name": "The card of the edit",
+     "text": "All seconds are seconds of the RAW film, as they stand above the stills. You answer with ONE JSON object and nothing else:\n{\"long\": [30, 45], \"cuts\": [{\"at\": [58.6, 67.4], \"why\": \"going\", \"join\": \"cut\"}], \"lines\": [{\"at\": NN, \"to\": NN, \"say\": \"...\", \"place\": \"auto\"}]}\n- \"join\": how this piece comes in: \"cut\", \"soft\" (0.4 s) or \"slow\" (0.9 s melting). \"closer\": 1.0 to 1.35 for a small far subject (upright films only; the picture follows it).\n- \"title\": {\"at\": NN, \"to\": NN, \"say\": [\"Name\", \"small second row\"]}\n- \"stamp\": [{\"at\": NN, \"to\": NN, \"say\": [\"time\", \"date\"]}]   \"tag\": [{\"at\": NN, \"to\": NN, \"say\": \"...\", \"small\": \"...\", \"sign\": \"pin\" or \"dot\"}]\n- \"count\": {\"name\": \"...\", \"at\": [NN, NN], \"final\": \"Final count\"}: goes up at each of these seconds; the final card takes the last 2.6 s, so nothing may be counted there.\n- \"sound\": {\"lift\": 12} makes a quiet place louder (it stops before it would crack). \"captions\": true shows small words of what IS spoken.\nEverything laid on the picture stands inside ONE cut, at least 1.6 s, longer for longer words. Leave out every key you do not need."
+    }
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "drawer",
+   "name": "Draws the stills",
+   "kind": "tool",
+   "tool": "watch_look",
+   "model": null,
+   "reads": [
+    "stills",
+    "person",
+    "edit"
+   ],
+   "steps": [
+    {
+     "works": [
+      "draws stills of the edit"
+     ],
+     "gives": [
+      "looked"
+     ],
+     "after": null
+    }
+   ],
+   "x": 3900,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "judge",
+   "name": "Eyes on the edit",
+   "kind": "crew",
+   "model": "sonnet",
+   "reads": [
+    "looked",
+    "edit",
+    "person"
+   ],
+   "steps": [
+    {
+     "works": [
+      "look for what a viewer or this person would mind"
+     ],
+     "gives": [
+      "remarks"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You look at ONE sheet of stills from a person's short BEFORE it is filmed. You did not make it. Above each still: the second in the short, and what it is (\"in\" and \"out\" are the first and last picture of a piece). You read the edit and the person's rules.\nLook as a stranger with the sound off: can I follow it; can I read it; does a word lie on a face? Then as this person: would they write this line? Is a count true? Is one rule broken (name it)?\nSend back only what a viewer would mind, at most three faults, each with the second and the change to make. The small stills are blurred: that is no fault. If it works, give an empty list.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 4420,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "finds": "send_back",
+   "back": [
+    "editor"
+   ],
+   "effort": "low"
+  },
+  {
+   "id": "film",
+   "name": "Makes the film",
+   "kind": "tool",
+   "tool": "watch_film",
+   "model": null,
+   "reads": [
+    "stills",
+    "person",
+    "edit",
+    "remarks"
+   ],
+   "steps": [
+    {
+     "works": [
+      "makes the short"
+     ],
+     "gives": [
+      "video",
+      "places"
+     ],
+     "after": null
+    }
+   ],
+   "x": 4940,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "last",
+   "name": "Last judge",
+   "kind": "crew",
+   "model": "sonnet",
+   "reads": [
+    "places",
+    "person"
+   ],
+   "steps": [
+    {
+     "works": [
+      "hold the short against the person"
+     ],
+     "gives": [
+      "verdict"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You are the last pair of eyes on a short. The sheet shows one still a second. You read what lies where, the numbers, and the person's rules. You cannot hear it and never see it move. Nothing is changed any more.\n1. Each rule of the person: kept, broken (which second), cannot be seen. One line each.\n2. The words nobody said: list them; which would this person really write, which not?\n3. Is the order clear without words? The weakest second.\n4. A mark from 1 to 10 for the short, and one for how much of the person is left. Do not be kind.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 5460,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "finds": "tell_me",
+   "effort": "low"
+  }
+ ]
+}

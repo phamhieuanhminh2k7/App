@@ -1,0 +1,42 @@
+HEAD
+FINDING F3
+FOLLOWS S1
+OPEN covered
+UNIT square
+GROUNDS ask=black, years=cream, bag=night, others=blue, doubt=pale
+STRIP S1
+
+CALL LINE
+question_card 1 7 | ask | - | waiting | mark: last | your own last letter
+line_run 8 21 | years | S1 to F1 | start, wipe | mark: carried | the post at its height
+line_run 22 27 | years | S1 to 2006 | run, stay | mark: nothing | five nearly flat years
+hold 28 31 | years | - | stay | mark: smartphone | name what arrived
+line_run 32 36 | years | S1 to 2010 | run, stay | mark: 2010 | the fall shows
+line_run 37 39 | years | S1 to F2 | run, stay | mark: last year | down to today's level
+hold 40 46 | years | - | stay | mark: not empty | the turn to the bags
+share_field 47 55 | bag | F3 | fill, wipe, covered, large | mark: advertising | adverts colour over half
+rank_rows 56 58 | bag | bag ranking: adverts 58, bills 21 | arrive, wipe | mark: bills | adverts marked, bills follow
+rank_rows 59 66 | bag | bag ranking: parcel slips 12, personal letters 3 | arrive, stay | mark: personal | personal letters land last
+pair_bars 67 80 | others | F4, F5 | wipe, open both, times yes | mark: parcels | small 2001, tall 2024
+big_number 81 92 | others | F6 | up, wipe, shown | mark: still | yearly cost of one mailbox
+question_card 93 98 | doubt | - | waiting, wipe | mark: closed | how many offices shut
+question_card 99 102 | doubt | F7 | no answer, stay | mark: nobody | the bar never fills
+share_field 103 109 | bag | F3 | still, wipe, shown, large | mark: estimates | finding returns, marked as estimate
+hold 110 121 | bag | F3 | stay | mark: last letter | end on the adverts
+
+MISSING:
+- **Smartphone year:** it isn't in the table, so there is no line_event, only a hold.
+- **"Last year":** the data is for 2024, but today is in 2026, so "last year" means 2025. Change the script, or confirm the release framing.
+- **"Seven times":** 7.3 against 1.1 is about 6.6. It works as spoken rounding, but the picture should show the exact figure.
+- **"Nobody has kept count":** the table only says it holds no figure (F7). That does not show nobody counted. Source the claim or reword it.
+- **Bag ranking:** it has no F id. Its four shares add to 94, and the other 6 are not named.
+
+STUCK:
+- **Finding:** the sheet doesn't say how to choose between the fall in letters and the advert share. I chose F3, which arrives late, so the opening is a question.
+- **Finding's ground:** "used only for the finding" is unclear for the ranking of the same bag. I kept it on night.
+- **Estimates line:** the honest moment should use "doubt" or a standing chart, but the finding also has to return. I merged both on the finding's ground.
+- **Orange:** it belongs to letters (followed), adverts (finding) and the 2024 parcels bar (carries the point). The rules overlap here.
+- **Pair order:** the orange side should open last, but "seven times" is said before "2001". I used "open both".
+- **Parcel slips:** the row is never spoken, but leaving it out would make "last" look like third of three.
+- **Opening chart:** words 8–18 have little to show before the value lands on "billion", which may exceed the 3.5 s hold limit.
+- **Word timing:** there are no timestamps, so wipe spacing and hold lengths are judged from word counts.

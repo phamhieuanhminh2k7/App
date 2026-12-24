@@ -1,0 +1,776 @@
+{
+ "length": 49.68,
+ "estimated": true,
+ "words": [
+  {
+   "word": "Your",
+   "start": 0.15,
+   "end": 0.41
+  },
+  {
+   "word": "map",
+   "start": 0.41,
+   "end": 0.63
+  },
+  {
+   "word": "lied",
+   "start": 0.63,
+   "end": 0.89
+  },
+  {
+   "word": "to",
+   "start": 0.89,
+   "end": 1.06
+  },
+  {
+   "word": "you",
+   "start": 1.06,
+   "end": 1.28
+  },
+  {
+   "word": "about",
+   "start": 1.28,
+   "end": 1.58
+  },
+  {
+   "word": "Greenland.",
+   "start": 1.58,
+   "end": 2.05
+  },
+  {
+   "word": "On",
+   "start": 2.26,
+   "end": 2.44
+  },
+  {
+   "word": "a",
+   "start": 2.44,
+   "end": 2.57
+  },
+  {
+   "word": "school",
+   "start": 2.57,
+   "end": 2.92
+  },
+  {
+   "word": "map",
+   "start": 2.92,
+   "end": 3.14
+  },
+  {
+   "word": "it",
+   "start": 3.14,
+   "end": 3.31
+  },
+  {
+   "word": "looks",
+   "start": 3.31,
+   "end": 3.61
+  },
+  {
+   "word": "as",
+   "start": 3.61,
+   "end": 3.79
+  },
+  {
+   "word": "big",
+   "start": 3.79,
+   "end": 4.01
+  },
+  {
+   "word": "as",
+   "start": 4.01,
+   "end": 4.18
+  },
+  {
+   "word": "Africa.",
+   "start": 4.18,
+   "end": 4.53
+  },
+  {
+   "word": "It",
+   "start": 4.74,
+   "end": 4.91
+  },
+  {
+   "word": "is",
+   "start": 4.91,
+   "end": 5.09
+  },
+  {
+   "word": "not",
+   "start": 5.09,
+   "end": 5.31
+  },
+  {
+   "word": "even",
+   "start": 5.31,
+   "end": 5.57
+  },
+  {
+   "word": "close.",
+   "start": 5.57,
+   "end": 5.87
+  },
+  {
+   "word": "Africa",
+   "start": 6.08,
+   "end": 6.42
+  },
+  {
+   "word": "covers",
+   "start": 6.42,
+   "end": 6.77
+  },
+  {
+   "word": "about",
+   "start": 6.77,
+   "end": 7.07
+  },
+  {
+   "word": "thirty",
+   "start": 7.07,
+   "end": 7.41
+  },
+  {
+   "word": "million",
+   "start": 7.41,
+   "end": 7.8
+  },
+  {
+   "word": "square",
+   "start": 7.8,
+   "end": 8.14
+  },
+  {
+   "word": "kilometres.",
+   "start": 8.14,
+   "end": 8.65
+  },
+  {
+   "word": "Greenland",
+   "start": 8.86,
+   "end": 9.33
+  },
+  {
+   "word": "has",
+   "start": 9.33,
+   "end": 9.55
+  },
+  {
+   "word": "just",
+   "start": 9.55,
+   "end": 9.81
+  },
+  {
+   "word": "two.",
+   "start": 9.81,
+   "end": 10.03
+  },
+  {
+   "word": "So",
+   "start": 10.24,
+   "end": 10.41
+  },
+  {
+   "word": "why",
+   "start": 10.41,
+   "end": 10.63
+  },
+  {
+   "word": "the",
+   "start": 10.63,
+   "end": 10.85
+  },
+  {
+   "word": "trick?",
+   "start": 10.85,
+   "end": 11.15
+  },
+  {
+   "word": "A",
+   "start": 11.36,
+   "end": 11.5
+  },
+  {
+   "word": "flat",
+   "start": 11.5,
+   "end": 11.76
+  },
+  {
+   "word": "map",
+   "start": 11.76,
+   "end": 11.97
+  },
+  {
+   "word": "must",
+   "start": 11.97,
+   "end": 12.23
+  },
+  {
+   "word": "stretch",
+   "start": 12.23,
+   "end": 12.62
+  },
+  {
+   "word": "the",
+   "start": 12.62,
+   "end": 12.84
+  },
+  {
+   "word": "round",
+   "start": 12.84,
+   "end": 13.14
+  },
+  {
+   "word": "Earth.",
+   "start": 13.14,
+   "end": 13.44
+  },
+  {
+   "word": "The",
+   "start": 13.65,
+   "end": 13.87
+  },
+  {
+   "word": "nearer",
+   "start": 13.87,
+   "end": 14.21
+  },
+  {
+   "word": "the",
+   "start": 14.21,
+   "end": 14.43
+  },
+  {
+   "word": "pole,",
+   "start": 14.43,
+   "end": 14.69
+  },
+  {
+   "word": "the",
+   "start": 14.78,
+   "end": 14.99
+  },
+  {
+   "word": "harder",
+   "start": 14.99,
+   "end": 15.34
+  },
+  {
+   "word": "it",
+   "start": 15.34,
+   "end": 15.51
+  },
+  {
+   "word": "pulls.",
+   "start": 15.51,
+   "end": 15.82
+  },
+  {
+   "word": "Up",
+   "start": 16.03,
+   "end": 16.2
+  },
+  {
+   "word": "north,",
+   "start": 16.2,
+   "end": 16.5
+  },
+  {
+   "word": "small",
+   "start": 16.59,
+   "end": 16.89
+  },
+  {
+   "word": "places",
+   "start": 16.89,
+   "end": 17.23
+  },
+  {
+   "word": "swell.",
+   "start": 17.23,
+   "end": 17.53
+  },
+  {
+   "word": "Africa",
+   "start": 17.74,
+   "end": 18.09
+  },
+  {
+   "word": "sits",
+   "start": 18.09,
+   "end": 18.35
+  },
+  {
+   "word": "on",
+   "start": 18.35,
+   "end": 18.52
+  },
+  {
+   "word": "the",
+   "start": 18.52,
+   "end": 18.74
+  },
+  {
+   "word": "equator",
+   "start": 18.74,
+   "end": 19.13
+  },
+  {
+   "word": "and",
+   "start": 19.13,
+   "end": 19.35
+  },
+  {
+   "word": "barely",
+   "start": 19.35,
+   "end": 19.69
+  },
+  {
+   "word": "grows.",
+   "start": 19.69,
+   "end": 19.99
+  },
+  {
+   "word": "Now",
+   "start": 20.2,
+   "end": 20.42
+  },
+  {
+   "word": "lift",
+   "start": 20.42,
+   "end": 20.68
+  },
+  {
+   "word": "Greenland",
+   "start": 20.68,
+   "end": 21.15
+  },
+  {
+   "word": "and",
+   "start": 21.15,
+   "end": 21.37
+  },
+  {
+   "word": "carry",
+   "start": 21.37,
+   "end": 21.67
+  },
+  {
+   "word": "it",
+   "start": 21.67,
+   "end": 21.85
+  },
+  {
+   "word": "south.",
+   "start": 21.85,
+   "end": 22.15
+  },
+  {
+   "word": "Watch",
+   "start": 22.36,
+   "end": 22.66
+  },
+  {
+   "word": "it",
+   "start": 22.66,
+   "end": 22.83
+  },
+  {
+   "word": "shrink.",
+   "start": 22.83,
+   "end": 23.18
+  },
+  {
+   "word": "This",
+   "start": 23.39,
+   "end": 23.65
+  },
+  {
+   "word": "is",
+   "start": 23.65,
+   "end": 23.82
+  },
+  {
+   "word": "its",
+   "start": 23.82,
+   "end": 24.04
+  },
+  {
+   "word": "real",
+   "start": 24.04,
+   "end": 24.3
+  },
+  {
+   "word": "size.",
+   "start": 24.3,
+   "end": 24.56
+  },
+  {
+   "word": "Put",
+   "start": 24.77,
+   "end": 24.99
+  },
+  {
+   "word": "one",
+   "start": 24.99,
+   "end": 25.21
+  },
+  {
+   "word": "into",
+   "start": 25.21,
+   "end": 25.47
+  },
+  {
+   "word": "Africa.",
+   "start": 25.47,
+   "end": 25.81
+  },
+  {
+   "word": "Then",
+   "start": 26.02,
+   "end": 26.28
+  },
+  {
+   "word": "another.",
+   "start": 26.28,
+   "end": 26.67
+  },
+  {
+   "word": "And",
+   "start": 26.88,
+   "end": 27.09
+  },
+  {
+   "word": "another.",
+   "start": 27.09,
+   "end": 27.48
+  },
+  {
+   "word": "Keep",
+   "start": 27.69,
+   "end": 27.95
+  },
+  {
+   "word": "going.",
+   "start": 27.95,
+   "end": 28.25
+  },
+  {
+   "word": "Eight.",
+   "start": 28.46,
+   "end": 28.76
+  },
+  {
+   "word": "Ten.",
+   "start": 28.97,
+   "end": 29.19
+  },
+  {
+   "word": "Twelve.",
+   "start": 29.4,
+   "end": 29.74
+  },
+  {
+   "word": "Fourteen",
+   "start": 29.95,
+   "end": 30.38
+  },
+  {
+   "word": "Greenlands",
+   "start": 30.38,
+   "end": 30.89
+  },
+  {
+   "word": "fit",
+   "start": 30.89,
+   "end": 31.11
+  },
+  {
+   "word": "inside",
+   "start": 31.11,
+   "end": 31.46
+  },
+  {
+   "word": "Africa.",
+   "start": 31.46,
+   "end": 31.8
+  },
+  {
+   "word": "Even",
+   "start": 32.01,
+   "end": 32.27
+  },
+  {
+   "word": "Algeria",
+   "start": 32.27,
+   "end": 32.65
+  },
+  {
+   "word": "alone",
+   "start": 32.65,
+   "end": 32.96
+  },
+  {
+   "word": "beats",
+   "start": 32.96,
+   "end": 33.26
+  },
+  {
+   "word": "Greenland.",
+   "start": 33.26,
+   "end": 33.73
+  },
+  {
+   "word": "So",
+   "start": 33.94,
+   "end": 34.11
+  },
+  {
+   "word": "does",
+   "start": 34.11,
+   "end": 34.37
+  },
+  {
+   "word": "the",
+   "start": 34.37,
+   "end": 34.59
+  },
+  {
+   "word": "Congo.",
+   "start": 34.59,
+   "end": 34.89
+  },
+  {
+   "word": "And",
+   "start": 35.1,
+   "end": 35.32
+  },
+  {
+   "word": "Africa",
+   "start": 35.32,
+   "end": 35.67
+  },
+  {
+   "word": "is",
+   "start": 35.67,
+   "end": 35.84
+  },
+  {
+   "word": "bigger",
+   "start": 35.84,
+   "end": 36.19
+  },
+  {
+   "word": "than",
+   "start": 36.19,
+   "end": 36.45
+  },
+  {
+   "word": "America,",
+   "start": 36.45,
+   "end": 36.83
+  },
+  {
+   "word": "China",
+   "start": 36.92,
+   "end": 37.22
+  },
+  {
+   "word": "and",
+   "start": 37.22,
+   "end": 37.44
+  },
+  {
+   "word": "India",
+   "start": 37.44,
+   "end": 37.74
+  },
+  {
+   "word": "put",
+   "start": 37.74,
+   "end": 37.95
+  },
+  {
+   "word": "together.",
+   "start": 37.95,
+   "end": 38.38
+  },
+  {
+   "word": "Even",
+   "start": 38.59,
+   "end": 38.85
+  },
+  {
+   "word": "mighty",
+   "start": 38.85,
+   "end": 39.2
+  },
+  {
+   "word": "Russia",
+   "start": 39.2,
+   "end": 39.54
+  },
+  {
+   "word": "swells",
+   "start": 39.54,
+   "end": 39.88
+  },
+  {
+   "word": "up",
+   "start": 39.88,
+   "end": 40.06
+  },
+  {
+   "word": "there.",
+   "start": 40.06,
+   "end": 40.36
+  },
+  {
+   "word": "Bring",
+   "start": 40.57,
+   "end": 40.87
+  },
+  {
+   "word": "it",
+   "start": 40.87,
+   "end": 41.05
+  },
+  {
+   "word": "down.",
+   "start": 41.05,
+   "end": 41.31
+  },
+  {
+   "word": "Africa",
+   "start": 41.52,
+   "end": 41.86
+  },
+  {
+   "word": "is",
+   "start": 41.86,
+   "end": 42.04
+  },
+  {
+   "word": "still",
+   "start": 42.04,
+   "end": 42.34
+  },
+  {
+   "word": "almost",
+   "start": 42.34,
+   "end": 42.68
+  },
+  {
+   "word": "twice",
+   "start": 42.68,
+   "end": 42.99
+  },
+  {
+   "word": "its",
+   "start": 42.99,
+   "end": 43.2
+  },
+  {
+   "word": "size.",
+   "start": 43.2,
+   "end": 43.46
+  },
+  {
+   "word": "So",
+   "start": 43.67,
+   "end": 43.85
+  },
+  {
+   "word": "next",
+   "start": 43.85,
+   "end": 44.11
+  },
+  {
+   "word": "time",
+   "start": 44.11,
+   "end": 44.37
+  },
+  {
+   "word": "you",
+   "start": 44.37,
+   "end": 44.59
+  },
+  {
+   "word": "see",
+   "start": 44.59,
+   "end": 44.81
+  },
+  {
+   "word": "a",
+   "start": 44.81,
+   "end": 44.94
+  },
+  {
+   "word": "school",
+   "start": 44.94,
+   "end": 45.28
+  },
+  {
+   "word": "map,",
+   "start": 45.28,
+   "end": 45.5
+  },
+  {
+   "word": "look",
+   "start": 45.59,
+   "end": 45.85
+  },
+  {
+   "word": "at",
+   "start": 45.85,
+   "end": 46.02
+  },
+  {
+   "word": "the",
+   "start": 46.02,
+   "end": 46.24
+  },
+  {
+   "word": "top.",
+   "start": 46.24,
+   "end": 46.46
+  },
+  {
+   "word": "Your",
+   "start": 46.67,
+   "end": 46.93
+  },
+  {
+   "word": "map",
+   "start": 46.93,
+   "end": 47.15
+  },
+  {
+   "word": "lied",
+   "start": 47.15,
+   "end": 47.41
+  },
+  {
+   "word": "to",
+   "start": 47.41,
+   "end": 47.58
+  },
+  {
+   "word": "you",
+   "start": 47.58,
+   "end": 47.8
+  },
+  {
+   "word": "about",
+   "start": 47.8,
+   "end": 48.1
+  },
+  {
+   "word": "Greenland.",
+   "start": 48.1,
+   "end": 48.57
+  }
+ ]
+}

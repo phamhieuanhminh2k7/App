@@ -1,0 +1,3 @@
+```json
+[{"line": 1, "word": "HEAT PUMP"}, {"line": 2, "word": "HEAT FLOWS"}, {"line": 3, "word": "PIPE LOOP"}, {"line": 4, "word": "ICE SPRAY"}, {"line": 5, "word": "ABSORBS"}, {"line": 6, "word": "SQUEEZE"}, {"line": 7, "word": ""}, {"line": 8, "word": "HEAT ESCAPES"}, {"line": 9, "word": "TURNS LIQUID"}, {"line": 10, "word": "TINY TUBE"}, {"line": 11, "word": ""}, {"line": 12, "word": "ROUND TRIP"}, {"line": 13, "word": ""}, {"line": 14, "word": ""}, {"line": 15, "word": ""}]
+```

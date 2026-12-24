@@ -1,0 +1,12 @@
+{"title":"Is your grey text readable?","start":"https://webaim.org/resources/contrastchecker/","stage":[640,720],"ready":"#Hex1",
+"prepare":"document.querySelector('#contrastForm').scrollIntoView(); window.scrollBy(0,-8)","pointer":[600,470],
+"end":{"say":"So check your grey before you publish it."},"open":{"say":"Pale grey letters look smart. But can people actually read them?","show":5},
+"steps":[
+{"say":"Type your text colour in *Foreground*, as a ^code. This pale grey is AAAAAA.","do":"type","at":"#Hex1","words":"AAAAAA","enter":true,"see":{"js":"document.querySelector('#ratio').textContent.trim().startsWith('2.32')"},"look":"all"},
+{"say":"*Background* is the colour behind the letters. White is already set.","do":"look","look":"all","marks":[{"at":"#Hex0","on":"colour","label":"white page","spot":false}]},
+{"say":"The *Contrast Ratio* shows how far apart your two colours are.","do":"look","look":"all","marks":[{"at":"#ratio","on":"shows","label":"very low","spot":false}]},
+{"say":"Small text needs a ratio of at least 4.5. So this grey fails.","do":"hover","at":"#normalAA","point":[0.95,0.9],"near":1.5,"marks":[{"at":"#normalAA","on":"ratio","label":"too pale","side":"right"}]},
+{"say":"To mend it, drag the text's ^*Lightness* slider slowly to the left, until it passes.","do":"drag","at":"#Lig1","point":[0.667,0.5],"by":[-126,0],"see":{"js":"parseFloat(document.querySelector('#ratio').textContent)>=4.5"},"look":"all","good":true},
+{"say":"It's the same grey, only darker. Now small text passes.","do":"hover","at":"#normalAA","point":[0.95,0.9],"near":1.5,"marks":[{"at":"#normalAA","on":"darker","label":"readable","side":"right"}]},
+{"say":"*WCAG AAA* is stricter. It wants ^seven, so this still fails there.","do":"hover","at":"#normalAAA","point":[0.95,0.9],"near":1.5,"marks":[{"at":"#normalAAA","on":"stricter","label":"needs 7","side":"right","spot":false}]},
+{"say":"Now copy the new code from *Foreground*, and paste it into your slides or site.","do":"look","look":"all","marks":[{"at":"#Hex1","on":"code","label":"new code","spot":false}]}]}

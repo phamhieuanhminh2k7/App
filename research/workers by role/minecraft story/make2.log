@@ -1,0 +1,33 @@
+  C 2 manager-sheet sonnet ok=True $0.0199 10.86s 
+  E 2 manager-sheet sonnet ok=True $0.0212 11.78s 
+  D 2 manager-sheet sonnet ok=True $0.0217 12.52s 
+  E 2 timing haiku ok=True $0.0008 2.88s 
+  E 2 map haiku ok=True $0.0004 2.81s 
+  C 2 world haiku ok=True $0.0012 6.64s 
+  E 2 wardrobe haiku ok=True $0.0006 5.7s 
+  D 2 narrator haiku ok=True $0.0015 8.34s 
+  E 2 movement haiku ok=True $0.0005 2.61s 
+  E 2 cinema haiku ok=True $0.0006 2.5s 
+  D 2 builder haiku ok=True $0.0007 6.07s 
+  D 2 costumes haiku ok=True $0.0006 6.17s 
+  E 2 timing haiku ok=True $0.0007 2.3s 
+  D 2 camera haiku ok=True $0.0008 7.1s 
+  C 2 story haiku ok=True $0.0015 10.66s 
+  C 2 direction haiku ok=True $0.0008 3.94s 
+  E 2 movement haiku ok=True $0.0017 12.41s 
+  D 2 walker haiku ok=True $0.0023 19.04s 
+  D 2 narrator haiku ok=True $0.0010 4.97s 
+  D 2 walker haiku ok=True $0.0018 12.98s 
+  C 2 direction haiku ok=True $0.0037 28.59s 
+  E 2 cinema haiku ok=True $0.0029 24.43s 
+  E 2 manager-look sonnet ok=True $0.0127 7.46s 
+  E 2 map haiku ok=True $0.0008 2.31s 
+E research/workers by role/minecraft story/E 2 first 14 final 13 {'kind': 'E', 'repaired_by': ['timing', 'movement', 'cinema'], 'verdict': "no: map: Clear the raised grass blocks at y=-60 along everyone's paths (near z=1, 2 and 7) so all four walk on flat ground instead of starting or passing inside blocks.", 'look_change_faults': [11, 13], 'minutes': 1.23, 'job': 'ok'}
+  C 2 direction haiku ok=True $0.0026 19.0s 
+  C 2 manager-look sonnet ok=True $0.0126 7.81s 
+  D 2 camera haiku ok=True $0.0055 48.47s 
+  C 2 world haiku ok=True $0.0024 15.92s 
+C research/workers by role/minecraft story/C 2 first 10 final 3 {'kind': 'C', 'repaired_by': ['direction', 'direction'], 'verdict': "no: world: Lower the street and bank floor by one block so their top surface is at the characters' feet; Pip, Mara, Jonas and Hale are currently buried inside grass and smooth stone.", 'look_change_faults': [7, 3], 'minutes': 1.73, 'job': 'ok'}
+  D 2 manager-look sonnet ok=True $0.0103 5.74s 
+  D 2 camera haiku ok=True $0.0026 19.78s 
+D research/workers by role/minecraft story/D 2 first 9 final 3 {'kind': 'D', 'repaired_by': ['narrator', 'walker', 'camera'], 'verdict': 'no: camera: Move the camera closer in shots 3 (6.8-9.6) and 4 (9.8-12.6) so Mara is large enough to recognise, keeping the door and Jonas in frame.', 'look_change_faults': [2, 3], 'minutes': 2.12, 'job': 'ok'}

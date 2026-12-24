@@ -1,0 +1,784 @@
+[
+ {
+  "at": "2026-12-24 20:42:46",
+  "t": 1798119766.852,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "verifier.0",
+  "mode": "",
+  "model": "opus",
+  "worth": 0.1007,
+  "tokens": {
+   "new": 10185,
+   "read": 0,
+   "out": 961
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:15",
+  "t": 1798119795.804,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "orchestrator.0",
+  "mode": "",
+  "model": "sonnet",
+  "worth": 0.085,
+  "tokens": {
+   "new": 10225,
+   "read": 0,
+   "out": 4408
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:20",
+  "t": 1798119800.371,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "shapes.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0005,
+  "tokens": {
+   "new": 1627,
+   "read": 0,
+   "out": 397
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:22",
+  "t": 1798119802.145,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "layout.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0007,
+  "tokens": {
+   "new": 1522,
+   "read": 0,
+   "out": 821
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:22",
+  "t": 1798119802.293,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "colour.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0007,
+  "tokens": {
+   "new": 1637,
+   "read": 0,
+   "out": 813
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:23",
+  "t": 1798119803.985,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "check_shapes.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1687,
+   "read": 0,
+   "out": 206
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:25",
+  "t": 1798119805.413,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0008,
+  "tokens": {
+   "new": 2212,
+   "read": 0,
+   "out": 679
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:28",
+  "t": 1798119808.712,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0016,
+  "tokens": {
+   "new": 2697,
+   "read": 0,
+   "out": 2138
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:29",
+  "t": 1798119809.223,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0016,
+  "tokens": {
+   "new": 2808,
+   "read": 0,
+   "out": 2015
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:30",
+  "t": 1798119810.423,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "check_layout.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0005,
+  "tokens": {
+   "new": 1683,
+   "read": 0,
+   "out": 233
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:32",
+  "t": 1798119812.171,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "check_colour.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0006,
+  "tokens": {
+   "new": 1734,
+   "read": 0,
+   "out": 518
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:32",
+  "t": 1798119812.327,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0013,
+  "tokens": {
+   "new": 2353,
+   "read": 0,
+   "out": 1717
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:34",
+  "t": 1798119814.256,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0006,
+  "tokens": {
+   "new": 2202,
+   "read": 0,
+   "out": 383
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:34",
+  "t": 1798119814.633,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0007,
+  "tokens": {
+   "new": 1675,
+   "read": 0,
+   "out": 763
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:34",
+  "t": 1798119814.921,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "colour.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0005,
+  "tokens": {
+   "new": 1961,
+   "read": 0,
+   "out": 181
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:35",
+  "t": 1798119815.893,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0014,
+  "tokens": {
+   "new": 1733,
+   "read": 0,
+   "out": 2060
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:37",
+  "t": 1798119817.488,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "check_colour.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0005,
+  "tokens": {
+   "new": 1988,
+   "read": 0,
+   "out": 196
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:38",
+  "t": 1798119818.959,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "check_reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0009,
+  "tokens": {
+   "new": 2657,
+   "read": 0,
+   "out": 750
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:40",
+  "t": 1798119820.78,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0007,
+  "tokens": {
+   "new": 2615,
+   "read": 0,
+   "out": 256
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:40",
+  "t": 1798119820.904,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0008,
+  "tokens": {
+   "new": 2785,
+   "read": 0,
+   "out": 554
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:41",
+  "t": 1798119821.427,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "check_picture.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0016,
+  "tokens": {
+   "new": 4135,
+   "read": 0,
+   "out": 1563
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:43",
+  "t": 1798119823.043,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0007,
+  "tokens": {
+   "new": 2592,
+   "read": 0,
+   "out": 373
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:43",
+  "t": 1798119823.12,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 3869,
+   "read": 2783,
+   "out": 839
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:43",
+  "t": 1798119823.995,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0006,
+  "tokens": {
+   "new": 2804,
+   "read": 724,
+   "out": 79
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:45",
+  "t": 1798119825.549,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "check_motion.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0013,
+  "tokens": {
+   "new": 1958,
+   "read": 0,
+   "out": 1776
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:46",
+  "t": 1798119826.752,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "check_reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0009,
+  "tokens": {
+   "new": 3192,
+   "read": 0,
+   "out": 489
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:49",
+  "t": 1798119829.918,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0007,
+  "tokens": {
+   "new": 2600,
+   "read": 0,
+   "out": 373
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:50",
+  "t": 1798119830.944,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0006,
+  "tokens": {
+   "new": 2624,
+   "read": 0,
+   "out": 71
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:52",
+  "t": 1798119832.006,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0009,
+  "tokens": {
+   "new": 2267,
+   "read": 0,
+   "out": 990
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:54",
+  "t": 1798119834.139,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "check_picture.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0015,
+  "tokens": {
+   "new": 3682,
+   "read": 797,
+   "out": 1609
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:54",
+  "t": 1798119834.196,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "check_reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0008,
+  "tokens": {
+   "new": 3194,
+   "read": 0,
+   "out": 376
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:55",
+  "t": 1798119835.637,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0014,
+  "tokens": {
+   "new": 2417,
+   "read": 0,
+   "out": 1818
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:59",
+  "t": 1798119839.046,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 2,
+   "read": 2613,
+   "out": 393
+  }
+ },
+ {
+  "at": "2026-12-24 20:43:59",
+  "t": 1798119839.817,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 2,
+   "read": 2590,
+   "out": 533
+  }
+ },
+ {
+  "at": "2026-12-24 20:44:02",
+  "t": 1798119842.407,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "check_motion.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0011,
+  "tokens": {
+   "new": 2536,
+   "read": 0,
+   "out": 1199
+  }
+ },
+ {
+  "at": "2026-12-24 20:44:05",
+  "t": 1798119845.685,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "check_reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0011,
+  "tokens": {
+   "new": 3125,
+   "read": 0,
+   "out": 923
+  }
+ },
+ {
+  "at": "2026-12-24 20:44:07",
+  "t": 1798119847.395,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0005,
+  "tokens": {
+   "new": 2644,
+   "read": 0,
+   "out": 39
+  }
+ },
+ {
+  "at": "2026-12-24 20:44:08",
+  "t": 1798119848.251,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0009,
+  "tokens": {
+   "new": 2043,
+   "read": 0,
+   "out": 954
+  }
+ },
+ {
+  "at": "2026-12-24 20:44:08",
+  "t": 1798119848.897,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 3217,
+   "read": 2641,
+   "out": 223
+  }
+ },
+ {
+  "at": "2026-12-24 20:44:09",
+  "t": 1798119849.123,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.001,
+  "tokens": {
+   "new": 2193,
+   "read": 0,
+   "out": 1045
+  }
+ },
+ {
+  "at": "2026-12-24 20:44:09",
+  "t": 1798119849.193,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0007,
+  "tokens": {
+   "new": 2620,
+   "read": 0,
+   "out": 414
+  }
+ },
+ {
+  "at": "2026-12-24 20:44:13",
+  "t": 1798119853.086,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0006,
+  "tokens": {
+   "new": 2162,
+   "read": 0,
+   "out": 432
+  }
+ },
+ {
+  "at": "2026-12-24 20:44:13",
+  "t": 1798119853.425,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "check_reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0009,
+  "tokens": {
+   "new": 3228,
+   "read": 0,
+   "out": 543
+  }
+ },
+ {
+  "at": "2026-12-24 20:44:13",
+  "t": 1798119853.902,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0007,
+  "tokens": {
+   "new": 2012,
+   "read": 0,
+   "out": 627
+  }
+ },
+ {
+  "at": "2026-12-24 20:44:16",
+  "t": 1798119856.132,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "check_motion.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0011,
+  "tokens": {
+   "new": 2314,
+   "read": 0,
+   "out": 1198
+  }
+ },
+ {
+  "at": "2026-12-24 20:44:21",
+  "t": 1798119861.534,
+  "what": "flow job",
+  "video": "projects/cramming_opus_first_by_the_abilities_she",
+  "skill": "Words Night f",
+  "branch": "main",
+  "step": "check_motion.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.001,
+  "tokens": {
+   "new": 2542,
+   "read": 0,
+   "out": 889
+  }
+ }
+]

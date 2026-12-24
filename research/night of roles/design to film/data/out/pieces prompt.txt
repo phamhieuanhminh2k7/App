@@ -1,0 +1,744 @@
+You write ONE JavaScript file, the drawing PIECES of one kind of video. It is written once and then used by every video of the kind, so it takes everything from `call`, `kit.facts`, `kit.head` and `kit.assets`: no subject, name, number or word of this example video may be typed into the file.
+THE FORM OF A PIECE FILE (plain browser JavaScript, no imports, no modules, no network, no timers, no Math.random):
+The page has one table of THINGS with a timeline. A piece never draws by itself and never loops over time: it SCHEDULES things and their changes, once, at load. The floor moves, draws, checks and films them.
+  PIECES.always.push(function(kit){ ... });            // runs once, first: ground, captions, rows that are always there
+  PIECES["Name of the ability"] = function(call, kit){ ... };   // runs once per call of that ability, in the order of the calls
+call = {n, name, first, last (word numbers), t0, t1 (seconds), target (text from the leader), idea, settings (the worker's JSON), row (the small letters written for this call), top (true if it lies on another call)}
+kit.W, kit.H (frame), kit.length (seconds), kit.words [{i,w,s,e}], kit.head {key: value}, kit.facts [[id, ...columns]], kit.calls (all), kit.assets, kit.font, kit.look
+kit.t(i) = second word i begins; kit.end(i) = second it ends. A change that belongs to a word starts at kit.t(i).
+kit.add(id, kind, props, atSecond, {how: "fade"|"pop"|"drop"|"draw"|"none", dur})   a new thing. Adding an id that is still on screen changes that thing instead.
+kit.to(id, props, atSecond, dur, ease)      ease: "inout" (default) | "out" | "in" | "linear" | "spring" | "back". Numbers, "#rrggbb" colours and arrays of numbers glide; other values switch at half.
+kit.remove(id, atSecond, dur)               fades out and ends it
+kit.has(id[, at]), kit.get(id[, at]) -> props (without `at`: after everything scheduled so far), kit.ids(prefix[, at]) -> ids alive
+kit.fault("sentence")                        say what you cannot do for a call (never fail silently)
+kit.measure(text, size) -> width in px
+Kinds and their props (all take a = opacity 0..1, z = layer, scale, rot in degrees, clip [x,y,w,h]):
+  rect {x,y,w,h,r,fill,stroke,lw,dash:[..]}      circle {x,y,r,fill,stroke,lw}
+  line {x,y,x2,y2,color,lw,part 0..1,dash}       poly {pts:[[x,y],..],fill,stroke,lw,part,open}
+  text {x,y,text,size(px),color("#rrggbb"),align:"center"|"left"|"right",weight("bold"/"900"),font,outline("#rrggbb"),olw,maxw(wraps),strike 0..1,strikeColor,
+        num (a number that glides, so it counts; dec decimals, pre, suf) instead of text}      y is the middle of the line.
+  Any thing may carry pin: [parentId, point], dx, dy: its x,y then follow the parent's `project(props, point)` at every moment.
+Your own kind, when these are not enough (a map, a figure):  KINDS.name = { draw(ctx, p, kit){ canvas 2d, frame pixels }, box(p){ return [x0,y0,x1,y1] }, project(p, point){ return [x,y] } };  everything that changes must be a prop (so it can glide); `draw` must give the same picture for the same props.
+Continuity: what stays on screen from one call to the next is the SAME thing id, moved with kit.to; never remove and add it again. Before a call changes something, read where it is with kit.get.
+Ids: stable and telling ("value", "unit12", "person40", "pile_a").
+Rules checked on every frame afterwards: no text over text; nothing of text outside the frame; no text under 1.6% of the height; no empty screen; nothing still longer than 3 s unless meant; no jump (something far from where it was 0.1 s ago); no word of the script missing from the screen if the kind shows captions. Old things must be moved or removed when a new call needs their room.
+
+THE LOOK OF THIS KIND:
+# The look (measured from stills of 216 x 384; shares are of the frame's height unless said)
+Frame 1080 x 1920, 45 to 60 seconds. Everything is drawn flat by code: no photo, no texture, no shadow, no gradient, no camera.
+
+## The frame
+| band | from - to | holds |
+|---|---|---|
+| stage | 0 - 64.6% | the heading, the piles, the huge value, people when they act |
+| label row | 66 - 68% | one name under each pile, the spoken one bright, the others dim |
+| caption | 74 - 77% | one line of the spoken words |
+| source | 77.5 - 79% | where the value on stage comes from, and its year |
+| people row | 80 - 96% | every person of the count, in the groups' blocks, five rows deep |
+The stage may be empty of piles; the lower part (`band`) never changes its ground and never leaves.
+Left margin 6% of the width. Piles stand on the line at 64.6%, side by side, touching both edges of the frame.
+
+## Grounds (stage only): each belongs to a ROLE of a set of values, never to taste
+| role | name | hex | text | second and third pile |
+|---|---|---|---|---|
+| neutral, or what people wish | cream | #f3e7d3 | #161314 | #8f836f, #292f3f |
+| what people believe | blue | #2e3b60 | #f6f2e5 | #647498, #f3e7d3 |
+| what is recorded | black | #09090b | #f6f2e5 | #53586c, #f3e7d3 |
+| a later record | pale | #dbe6ed | #161314 | #82919d, #292f3f |
+Band #191a23. Sleeping people #50586b. Woken people #f3e7d3. Spoken caption words #f6f2e5, words to come #a5abb9. Source #acb2c2.
+**Carrier colour: #f75a1a** with thin lines #da5017. It belongs to ONE group for the whole video, on every ground: its pile, its value, its people. Nothing else ever wears it.
+A struck value: #6e7ea5 under a thick #f6f2e5 stroke. Outlines: dashed, #a4a9b7 (dark dashes where they cross the carrier's pile).
+
+## Letters
+One narrow, upright, engineered bold sans in the DIN manner: D-DIN Condensed Bold (free); if missing, Barlow Condensed SemiBold (free). Chosen by eye, not identified.
+Sentence case. No box, outline or shadow behind letters.
+| what | height of a capital or digit |
+|---|---|
+| the first value, alone | 30% |
+| the last value | 26% |
+| a value landing beside its pile | 21% (18% when a pair or a year) |
+| a value of a pair on lifted piles | 12 - 14% |
+| a value resting inside its pile | 5 - 6% |
+| a heading at a turn / at rest | 8.6% / 3.9% |
+| caption | 2.3% |
+| label, outline's label, source | 1.2 - 1.8% (too small on a phone in the reference: use 1.6% at least) |
+
+## Objects
+- A UNIT is a thin flat slab, seen from the side, as wide as its pile, with slightly uneven ends, so that a pile shows its lines.
+- A PERSON is one flat standing figure without a face. All have the same shape; only size and colour tell them apart.
+- A pile's height is computed: 0.55% of the frame per unit (100 units = 55%). All piles seen together share one scale; a scene of its own may have another scale, the same for everything in it.
+
+## Ways in, ways out, movements (closed list)
+`wipe` (new ground from the top edge down) | `fly` (units travel one after another in an arc from pile to pile) | `fall` (units drop from above) | `count` (digits run up while the thing grows) | `shrink home` (the huge value becomes the small one inside its pile) | `sink` | `rise` | `walk` (people go from the row to the stage or back) | `wake` (a group in the row lights up) | `fade` (small letters only) | `strike` | `fill` (a part of one unit) | `break` (a pile goes through its frame, a few short strokes at the corners).
+
+## Rhythm
+A change of the stage or the people row every 1.6 to 1.9 s (counted by hand). Longest stretch with neither: about 2.5 s, only when a value has just landed, and at the end. The ending holds 2 s after the last word.
+A ground stays 4 to 14 s; five to six wipes in all. A value that has landed stays huge 1 to 2.5 s, then shrinks home when the next is spoken.
+A huge value, year or question mark is on stage about 70% of the time.
+A value begins to count 0.4 to 1 s before its word and is complete between 0.2 s before and 0.5 s after the word begins.
+
+## Never
+A second letter style; a pile without its scale; the carrier colour on another group; a legend; an axis with ticks; an icon for decoration; letters over a face or across the edge of a pile (a value sits wholly inside or wholly outside); two huge values in motion at once.
+Keep free: nothing that must be read in the lowest 4%, and nothing closer than 5% to the left or right edge except piles.
+Captions never leave their line, and nothing covers it.
+
+## Not seen
+Easing, movement between two stills, the exact width of a unit's uneven ends, sound of any kind.
+
+THE PIECES TO WRITE (write every one of these names into PIECES, plus what PIECES.always needs): Big opener, Answer holder, Crowd opener, Pile maker, Share dealer, Level marker, Pile raiser, Gap asker, People regrouper, Pile lifter
+THEIR CATALOGUE LINES:
+Big opener - puts one value as the largest thing in the frame, with the group it belongs to lined up under it | takes over: empty | leaves: one value | settings: under = people, nothing
+Answer holder - moves the value aside and sets an empty dashed place of the same size next to it for a value not yet given, with a question mark after a wait | takes over: one value | leaves: value and empty place | settings: mark = after the pause, at once
+Crowd opener - brings every person of the count from the people row onto the stage, in rows from small to large | takes over: any | leaves: crowd | settings: way = walk, stand
+Pile maker - lets the whole fall in unit by unit as one pile while a counter runs to the full number | takes over: crowd, empty | leaves: full pile | settings: people = return to the row, stay away
+Share dealer - sends units flying from one pile, or between the groups' piles, until each group holds its share; each value lands huge and shrinks into its pile | takes over: full pile, group piles | leaves: group piles | settings: last = remainder, dealt
+Level marker - sinks the piles of one set and keeps their heights as dashed outlines with the old values | takes over: group piles | leaves: outlines | settings: turn = big heading, plain
+Pile raiser - raises new piles inside the old outlines, through them or far below them, each with its counter | takes over: outlines, piles with outlines | leaves: piles with outlines | settings: over = pass the line, stay under
+Gap asker - puts a question mark where the next value belongs and lets everything stand still | takes over: group piles, piles with outlines | leaves: open question | settings: none
+People regrouper - lets the people leave their blocks and stand in new groups, each with its size under it | takes over: any | leaves: people groups | settings: none
+Pile lifter - stands two groups on what each holds, so that a growing pile lifts them; the other groups go back to the row | takes over: people groups, group piles | leaves: lifted pair | settings: first = the smaller pile, the larger pile
+WHAT THE DESIGNER SAID ABOUT THE PIECES:
+# Pieces to draw once (Sonnet writes them; no video needs a new one unless `missing` says so)
+Form for all: `draw(t, box, settings, anchors)`. `anchors` = word numbers and `after word` moments, turned into seconds by code. `box` = the stage. Every piece states what it takes over and leaves (the states of `CATALOGUE.txt`), and gives the exact place, size and colour of every unit, person, value and outline at its last frame: the next piece starts from that list.
+
+## The base (all in the first video)
+| piece | what it shows | settings | moves |
+|---|---|---|---|
+| unit store | the N units, each with a number of its own; which pile it lies on | whole, ground | fly, fall, sink, rise |
+| people store | the N people, each with a number; in the row or on the stage, never both, never neither (or `leaving`) | groups, awake group | walk, wake |
+| big value | digits that count, land and shrink home; also a year or a question mark | value id, colour, size word: first, landing, pair, rest | count, shrink home |
+| ground | the stage's colour with its wipe from the top | role | wipe |
+| band | label row, caption with spoken words bright, source line | from tables | fade |
+
+## The stage pieces
+| piece | what it shows | settings | takes -> leaves | KEY | first video |
+|---|---|---|---|---|---|
+| big opener | value with its people in one line under it | value, under | empty -> one value | K4 | yes |
+| answer holder | value and a dashed empty place, two small labels, question mark | value, hidden value, mark | one value -> value and empty place | K4, K5 | yes |
+| value striker | grey value, one thick stroke | value | same -> value and empty place | - | yes |
+| crowd opener | all people in rows, near ones large and dark, far ones small and pale | way | any -> crowd | K3 | yes |
+| pile maker | units fall on one pile, counter | whole, people | crowd -> full pile | K1 | yes |
+| share dealer | units fly to the groups, or from group to group; remainder stays | set, order, last | full pile or group piles -> group piles | K2 | yes |
+| level marker | piles sink, dashed outlines with labels stay, heading large then small | old set, turn | group piles -> outlines | K6 | yes |
+| pile raiser | piles grow through or under the outline | set, groups, over | outlines -> piles with outlines | K6 | yes |
+| gap asker | question mark over the empty label | group | piles -> open question | K5 | yes |
+| unit close-up | one unit as a large disc, a part filled by the value, its people under it | value, group, shape | open question -> one unit | K7 | yes |
+| set recall | the set's piles at once, the year | set | one unit -> group piles | - | no (plain: piles without the year) |
+| year mover | year counts, dots join up, how long after | from set, to set | any -> year | - | if the script has two years |
+| people regrouper | people walk into new blocks with their sizes | old set, new set | any -> people groups | K3 | if the people are divided twice |
+| pile lifter | two groups on their piles, true to scale, many small people against few large ones | two values, first | people groups -> lifted pair | K9 | if two groups are set against each other |
+| frame breaker | frame, pile fills it, value hidden, pile goes through, corners bend, outline of the lower value, closing line in the pile | lower, higher, hidden | any -> framed pile | K8, K10 | yes |
+
+For OTHER subjects of this kind, not in the reference, drawn only when `missing` names it: `row of piles` for five to eight groups; `one pile of people` when people are the thing shared; `unit split` when a unit is divided among three or more.
+
+## Objects to ask the shelf for
+1. One flat standing figure from the front, no face, one colour, readable at 1.5% of the frame's height. 2. The same figure in two walking poses. 3. A thin slab seen from the side with uneven ends (code can draw it). 4. The same unit seen from the front as a disc (code).
+Figures: code can draw them from a circle and rounded boxes. Fetched ones need a licence. None is taken from the reference.
+
+## Missing
+| what | without it |
+|---|---|
+| tool `facts_check` (table, sums, every spoken number found in the table) | wrong numbers may be drawn: the kind falls. Build first |
+| tool `number_words` (spoken number -> value and word numbers) | landings must be set by a worker: more faults |
+| tools `plan_split`, `stage_check`, `stage_build`, `stage_film` for this kind | nothing runs |
+| the pieces above | plain: heading, big value and caption alone; loses eight of ten KEY pictures |
+| font D-DIN Condensed | Barlow Condensed: near, digits a little rounder |
+| a voice with word seconds | assumed to exist in the app (not looked at); if not, the user gives a recording |
+| a way to hear | nobody checks how a value's word is spoken, or any sound |
+
+
+THE PAGE'S DATA IN THE FIRST VIDEO (an example of the form only; other videos differ in every value):
+kit.length = 30.8
+kit.words = [{"i": 0, "w": "Fifty", "s": 0.15, "e": 0.48}, {"i": 1, "w": "coins.", "s": 0.48, "e": 0.8}, {"i": 2, "w": "That", "s": 1.25, "e": 1.54}, {"i": 3, "w": "is", "s": 1.54, "e": 1.73}, {"i": 4, "w": "what", "s": 1.73, "e": 2.01}, {"i": 5, "w": "the", "s": 2.01, "e": 2.24}] ... (75 words)
+kit.head = {"whole": "all coins | unit: coin", "people": "the world's people", "set": "even | role: neutral ;; income | role: record ;; wealth | role: later", "carrier": "bot", "opens": "e_bot | hidden: w_bot", "ends": "w_bot | w_top", "missing": "pauses after 17 (0.5 s) and 66 (0.4 s) are shorter than the 0.8 s a question needs; pause after \"Two\" (0.4 s) is shorter than the 1 to 1.5 s of nothing; no agent answers an open question with a pile, so Gap asker lies on top of Pile raiser; Pile lifter cannot take over piles with outlines, so People regrouper comes first; the carrier falls from 50 to 2, so no Frame breaker ending with a value going past the old one, and its old outline is not on the last picture; no believe set in the facts"}
+kit.facts = ["e_top | set even | role neutral | group top (richest ten) | 10 people | 10 coins | - | arithmetic: an even split", "e_mid | set even | role neutral | group mid (middle forty) | 40 people | 40 coins | - | arithmetic: an even split", "e_bot | set even | role neutral | group bot (poorest fifty) | 50 people | 50 coins | - | arithmetic: an even split", "i_top | set income | role record | group top (richest ten) | 10 people | 52 coins | 2021 | World Inequality Report 2022", "i_mid | set income | role record | group mid (middle forty) | 40 people | 40 coins | 2021 | World Inequality Report 2022", "i_bot | set income | role record | group bot (poorest fifty) | 50 people | 8 coins | 2021 | World Inequality Report 2022", "w_top | set wealth | role later | group top (richest ten) | 10 people | 76 coins | 2021 | World Inequality Report 2022", "w_mid | set wealth | role later | group mid (middle forty) | 40 people | 22 coins | 2021 | World Inequality Report 2022", "w_bot | set wealth | role later | group bot (poorest fifty) | 50 people | 2 coins | 2021 | World Inequality Report 2022"]
+kit.assets = {}
+kit.calls = [{"n": 1, "name": "Big opener", "first": 0, "last": 14, "target": "e_bot", "idea": "fifty huge, poorest half beneath", "settings": {"value": "e_bot", "under": "people", "note": ""}, "row": {"call": 1, "heading": "Coins for the poorest fifty, shared evenly", "small": ""}}, {"n": 2, "name": "Answer holder", "first": 15, "last": 17, "target": "w_bot", "idea": "\"real\" opens the empty place", "settings": {"value": "w_bot", "hidden": "w_bot", "move_word": 16, "mark": "at once", "note": ""}, "row": {"call": 2, "heading": "Wealth by group", "small": ""}}, {"n": 3, "name": "Crowd opener", "first": 18, "last": 22, "target": "income", "idea": "one hundred people walk in", "settings": {"start_word": 18, "way": "walk", "note": "Call is 5 words, under six, so way is stand. The leader's walk setting is overridden by the rule."}, "row": {"call": 3, "heading": "Income by group", "small": ""}}, {"n": 4, "name": "Pile maker", "first": 23, "last": 31, "target": "income", "idea": "hundred coins fall, then \"earn\"", "settings": {"start_word": 23, "full_word": 24, "people": "return to the row", "note": ""}, "row": {"call": 4, "heading": "Income by group", "small": ""}}, {"n": 5, "name": "Share dealer", "first": 32, "last": 46, "target": "i_top i_mid i_bot", "idea": "eight coins are left over", "settings": {"ids": ["i_top", "i_mid", "i_bot"], "wake": {"i_top": 33, "i_mid": 38, "i_bot": 43}, "value_word": {"i_top": 36, "i_mid": 41, "i_bot": 46}, "last": "remainder", "note": "Leader set last = remainder, but the facts do not show that the state taken over is one full pile, so the plain setting 'dealt' is used."}, "row": {"call": 5, "heading": "Income by group", "small": ""}}, {"n": 6, "name": "Level marker", "first": 47, "last": 52, "target": "income", "idea": "\"own\" turns everything at once", "settings": {"old_ids": ["e_top", "e_mid", "e_bot"], "sink_word": 52, "turn": "big heading", "note": ""}, "row": {"call": 6, "heading": "Income by group", "small": ""}}, {"n": 7, "name": "Pile raiser", "first": 53, "last": 62, "target": "w_top w_mid", "idea": "top breaks its old outline", "settings": {"ids": ["w_top", "w_mid"], "value_word": {"w_top": 57, "w_mid": 62}, "note": "The idea 'top breaks its old outline' conflicts with Pile raiser, which keeps new piles inside old outlines. Plain setting used; leader's 'over = pass the line' not applied."}, "row": {"call": 7, "heading": "Wealth by group", "small": ""}}, {"n": 8, "name": "Pile raiser", "first": 63, "last": 67, "target": "w_bot", "idea": "\"Two\" lands far below eight", "settings": {"ids": ["w_bot"], "value_word": {"w_bot": 67}, "note": "Pause after \"Two\" (0.4 s) is shorter than the 1 to 1.5 s of nothing this call needs."}, "row": {"call": 8, "heading": "Wealth by group", "small": ""}}, {"n": 9, "name": "Gap asker", "first": 63, "last": 66, "target": "w_bot", "idea": "question mark, everything stands still", "settings": {"group": "w_bot", "ask_word": 66, "note": "-"}, "row": {"call": 9, "heading": "Wealth by group", "small": ""}}, {"n": 10, "name": "People regrouper", "first": 68, "last": 74, "target": "w_bot w_top", "idea": "\"Half\" steps out as one group", "settings": {"ids": ["w_bot", "w_top"], "start_word": 68, "note": ""}, "row": {"call": 10, "heading": "Wealth by group", "small": ""}}, {"n": 11, "name": "Pile lifter", "first": 72, "last": 74, "target": "w_bot w_top", "idea": "fifty people stand on two coins", "settings": {"first": "w_bot", "second": "w_top", "wake": {"on": 72, "two": 73, "coins": 74}, "note": ""}, "row": {"call": 11, "heading": "Wealth by group", "small": "Poorest fifty hold these coins"}}]
+Answer with only the JavaScript file, no fences, no remarks.
+
+THE FILE YOU WROTE BEFORE:
+(function(){
+function num(s){ var m = String(s).replace(/,/g,"").match(/-?\d+(\.\d+)?/); return m ? parseFloat(m[0]) : 0; }
+function cap(s){ s = String(s||""); return s.charAt(0).toUpperCase() + s.slice(1); }
+function mix(a,b,k){
+  var o = "#";
+  for (var i=1;i<7;i+=2) o += ("0"+Math.round(parseInt(a.substr(i,2),16)*(1-k)+parseInt(b.substr(i,2),16)*k).toString(16)).slice(-2);
+  return o;
+}
+function lum(c){ return 0.3*parseInt(c.substr(1,2),16)+0.6*parseInt(c.substr(3,2),16)+0.1*parseInt(c.substr(5,2),16); }
+
+KINDS.kv_box = {
+  draw: function(ctx,p){
+    if (p.w<=0 || p.h<=0) return;
+    if (p.fill){ ctx.fillStyle = p.fill; ctx.fillRect(p.x,p.y,p.w,p.h); }
+    if (p.stroke){ ctx.strokeStyle = p.stroke; ctx.lineWidth = p.lw||4; ctx.setLineDash(p.dash||[]); ctx.strokeRect(p.x,p.y,p.w,p.h); ctx.setLineDash([]); }
+  },
+  box: function(p){ return [p.x,p.y,p.x+p.w,p.y+p.h]; },
+  project: function(p){ return [p.x+p.w/2,p.y]; }
+};
+KINDS.kv_person = {
+  draw: function(ctx,p){
+    var h = p.h, x = p.x, y = p.y;
+    ctx.fillStyle = p.fill;
+    ctx.beginPath(); ctx.arc(x, y-h*0.86, h*0.13, 0, Math.PI*2); ctx.fill();
+    ctx.fillRect(x-h*0.17, y-h*0.70, h*0.34, h*0.36);
+    ctx.fillRect(x-h*0.13, y-h*0.36, h*0.11, h*0.36);
+    ctx.fillRect(x+h*0.02, y-h*0.36, h*0.11, h*0.36);
+  },
+  box: function(p){ return [p.x-p.h*0.18,p.y-p.h,p.x+p.h*0.18,p.y]; },
+  project: function(p){ return [p.x,p.y-p.h]; }
+};
+
+var ROLES = {
+  neutral:{bg:"#f3e7d3",ink:"#161314",p:["#8f836f","#292f3f"]},
+  believe:{bg:"#2e3b60",ink:"#f6f2e5",p:["#647498","#f3e7d3"]},
+  record:{bg:"#09090b",ink:"#f6f2e5",p:["#53586c","#f3e7d3"]},
+  later:{bg:"#dbe6ed",ink:"#161314",p:["#82919d","#292f3f"]}
+};
+var CARRIER = "#f75a1a";
+
+function setup(kit){
+  var S = kit.KV = {};
+  var W = S.W = kit.W, H = S.H = kit.H;
+  S.base = 0.646*H;
+  S.facts = {}; S.list = [];
+  kit.facts.forEach(function(f){
+    var c = typeof f === "string" ? f.split("|").map(function(x){ return x.trim(); }) : f.map(String);
+    var g = String(c[3]).replace(/^group\s+/i,"").match(/^([^\s(]+)\s*(?:\((.*)\))?/) || [null,c[3],c[3]];
+    var o = {id:c[0], set:String(c[1]).replace(/^set\s+/i,""), role:String(c[2]).replace(/^role\s+/i,""), g:g[1], label:cap(g[2]||g[1]),
+      people:num(c[4]), v:num(c[5]), year:c[6], src:c[7]};
+    o.dec = Math.min(2, (String(o.v).split(".")[1]||"").length);
+    S.facts[o.id] = o; S.list.push(o);
+  });
+  S.groups = []; S.info = {};
+  S.list.forEach(function(f){ if (!S.info[f.g]){ S.info[f.g] = {label:f.label, people:f.people}; S.groups.push(f.g); } });
+  S.k = Math.max(1,S.groups.length);
+  S.colW = W/S.k;
+  var first = S.list[0] ? S.list[0].set : "";
+  S.whole = S.list.filter(function(f){ return f.set===first; }).reduce(function(a,f){ return a+f.v; },0) || 100;
+  S.nUnits = (S.whole>=20 && S.whole<=200) ? Math.round(S.whole) : 100;
+  S.uh = 0.55*H/S.nUnits;
+  S.carrier = String((kit.head && kit.head.carrier) || "").trim();
+  S.stage = {}; S.piles = {}; S.outline = {}; S.vals = {}; S.labels = {}; S.huge = null;
+  S.role = "neutral"; S.z = 0;
+
+  S.units = function(v){ return Math.max(v>0?1:0, Math.round(v*S.nUnits/S.whole)); };
+  S.col = function(g){ return Math.max(0,S.groups.indexOf(g)); };
+  S.cx = function(g){ return (S.col(g)+0.5)*S.colW; };
+  S.pal = function(){ return ROLES[S.role] || ROLES.neutral; };
+  S.gcol = function(g){
+    if (g===S.carrier) return CARRIER;
+    var others = S.groups.filter(function(x){ return x!==S.carrier; });
+    return S.pal().p[Math.max(0,others.indexOf(g))%2];
+  };
+  S.vcol = function(g){ return g===S.carrier ? CARRIER : S.pal().ink; };
+  S.on = function(fill){ return lum(fill)>110 ? "#161314" : "#f6f2e5"; };
+  S.fit = function(text,size,maxw){ var w = kit.measure(String(text),size); return w>maxw ? size*maxw/w : size; };
+  S.text = function(id,p,t,how,dur){
+    var q = {align:"center", weight:"bold", z:8};
+    if (typeof kit.font === "string") q.font = kit.font;
+    for (var k in p) q[k] = p[k];
+    kit.add(id,"text",q,t,{how:how||"fade",dur:dur===undefined?0.25:dur});
+  };
+  S.own = function(id){ S.stage[id] = 1; return id; };
+  S.drop = function(id,t,dur){ if (kit.has(id)) kit.remove(id,t,dur===undefined?0.2:dur); delete S.stage[id]; };
+  S.clear = function(t){
+    Object.keys(S.stage).forEach(function(id){ S.drop(id,t); });
+    S.piles = {}; S.outline = {}; S.vals = {}; S.labels = {}; S.huge = null;
+  };
+  S.wipe = function(role,t){
+    if (!ROLES[role] || role===S.role) return;
+    S.role = role; S.z += 0.01;
+    var id = "ground"+Math.round(S.z*100);
+    kit.add(id,"kv_box",{x:0,y:0,w:W,h:0,fill:ROLES[role].bg,z:S.z},t,{how:"none"});
+    kit.to(id,{h:S.base},t,0.45,"inout");
+    if (kit.has(S.ground)) kit.remove(S.ground,t+0.5,0.05);
+    S.ground = id;
+    if (kit.has("heading")) kit.to("heading",{color:S.pal().ink},t+0.15,0.2);
+    if (kit.has("small")) kit.to("small",{color:S.pal().ink},t+0.15,0.2);
+    Object.keys(S.piles).forEach(function(g){ S.piles[g].forEach(function(u){ kit.to(u,{fill:S.gcol(g)},t+0.2,0.2); }); });
+    Object.keys(S.outline).forEach(function(g){ var o=S.outline[g]; kit.to(o.text,{color:S.pal().ink},t+0.2,0.2); });
+  };
+
+  /* people */
+  S.persons = []; var x = 0;
+  var rows = 5, cols = 0, gap = 0.6;
+  S.groups.forEach(function(g){ cols += Math.ceil(S.info[g].people/rows); });
+  var cell = (W*0.9)/Math.max(1,cols+gap*(S.k-1));
+  var rowH = 0.156*H/rows;
+  S.groups.forEach(function(g){
+    var n = Math.round(S.info[g].people);
+    for (var i=0;i<n;i++){
+      var p = {id:"person_"+g+"_"+i, g:g, i:i,
+        home:{x:W*0.05+(x+Math.floor(i/rows)+0.5)*cell, y:0.803*H+(i%rows+1)*rowH, h:Math.min(rowH*0.92,cell*2.2)}, away:false};
+      S.persons.push(p);
+    }
+    x += Math.ceil(n/rows)+gap;
+  });
+  S.of = function(g){ return S.persons.filter(function(p){ return p.g===g; }); };
+  S.awake = {};
+  S.rowFill = function(g){ return S.awake[g] ? (g===S.carrier?CARRIER:"#f3e7d3") : "#50586b"; };
+  S.wake = function(g,t){
+    S.awake[g] = true;
+    S.of(g).forEach(function(p){ if (!p.away) kit.to(p.id,{fill:S.rowFill(g)},t,0.3); });
+  };
+  S.walk = function(p,x,y,h,fill,t,dur){
+    p.away = true;
+    kit.to(p.id,{x:x,y:y,h:h,fill:fill,a:1},t,dur||0.9,"inout");
+  };
+  S.home = function(p,t){
+    if (!p.away) return;
+    p.away = false;
+    kit.to(p.id,{x:p.home.x,y:p.home.y,h:p.home.h,fill:S.rowFill(p.g),a:1},t,0.9,"inout");
+  };
+  S.allHome = function(t){ S.persons.forEach(function(p){ S.home(p,t); }); };
+
+  /* heading, labels, source */
+  S.heading = function(call,t){
+    var row = call.row || {};
+    if (row.heading){
+      var size = Math.max(48,S.fit(row.heading,96,W*0.88));
+      var p = {x:W/2,y:0.045*H,text:row.heading,size:size,color:S.pal().ink,maxw:W*0.88};
+      if (!kit.has("heading")) S.text("heading",p,t);
+      else kit.to("heading",p,t,0.02);
+    }
+    if (row.small){
+      var q = {x:W/2,y:0.09*H,text:row.small,size:S.fit(row.small,46,W*0.88),color:S.pal().ink};
+      if (!kit.has("small")) S.text("small",q,t+0.1); else kit.to("small",q,t,0.02);
+    } else if (kit.has("small")) kit.remove("small",t,0.2);
+  };
+  S.label = function(g,t,x,w){
+    var id = "label_"+g, text = S.info[g].label;
+    var p = {x:x===undefined?S.cx(g):x, y:0.67*H, text:text, size:Math.max(32,S.fit(text,42,(w||S.colW)-24)), color:"#f6f2e5", maxw:(w||S.colW)-16};
+    Object.keys(S.labels).forEach(function(o){ if (o!==g && kit.has("label_"+o)) kit.to("label_"+o,{color:"#7d8294"},t,0.2); });
+    if (S.labels[g] && kit.has(id)) kit.to(id,{x:p.x,color:p.color},t,0.3);
+    else { S.text(S.own(id),p,t+0.2); S.labels[g] = 1; }
+  };
+  S.source = function(f,t){
+    if (!f || !f.src) return;
+    var s = f.src + (f.year && f.year!=="-" ? ", "+f.year : "");
+    var p = {x:W/2,y:0.7825*H,text:s,size:Math.max(32,S.fit(s,36,W*0.88)),color:"#acb2c2",maxw:W*0.88,z:20};
+    if (!kit.has("source")) S.text("source",p,t); else kit.to("source",p,t,0.02);
+  };
+
+  /* piles */
+  S.unit = function(g,j,uh){
+    var i = S.col(g), h = uh||S.uh;
+    var a = (j*7+i*3)%5, b = (j*11+i)%4;
+    return {x:i*S.colW+4+a*2, y:S.base-(j+1)*h, w:S.colW-8-a*2-b*2, h:Math.max(1.5,h-Math.min(2.5,h*0.25))};
+  };
+  S.top = function(g){ return S.base-((S.piles[g]||[]).length)*S.uh; };
+
+  /* values */
+  S.shrink = function(t){
+    var h = S.huge;
+    if (!h || h.t>t-0.2) return;
+    if (kit.has(h.id)) kit.to(h.id,h.rest,t,0.6,"inout");
+    S.huge = null;
+  };
+  S.rest = function(g){
+    var n = (S.piles[g]||[]).length, ph = n*S.uh, top = S.base-ph, inside = ph>=200;
+    var r = {x:S.cx(g), y:inside?top+90:top-80, size:145, color:inside?S.on(S.gcol(g)):S.vcol(g)};
+    var o = S.outline[g];
+    if (o){
+      var ly = ph>o.h+70 ? o.top-35 : Math.min(o.top-40, r.y-130);
+      if (inside && Math.abs(r.y-ly)<120) r.y = S.base-90;
+      kit.to(o.text,{y:ly, color: ph>o.h+70 ? S.on(S.gcol(g)) : S.pal().ink},S.now,0.5);
+    }
+    return r;
+  };
+  S.clearTop = function(x,w){
+    var y = S.base;
+    S.groups.forEach(function(g){
+      var i = S.col(g);
+      if (x+w/2<i*S.colW || x-w/2>(i+1)*S.colW) return;
+      var t = S.top(g);
+      if (S.vals[g] && S.base-t<200) t -= 150;
+      if (S.outline[g]) t = Math.min(t,S.outline[g].top-90);
+      y = Math.min(y,t);
+    });
+    return y;
+  };
+  S.spot = function(g,text,size){
+    size = S.fit(text,size,W*0.62);
+    var w = kit.measure(text,size), x = Math.min(W*0.94-w/2, Math.max(W*0.06+w/2, S.cx(g)));
+    var bottom = S.clearTop(x,w)-25, room = bottom-0.11*H;
+    if (size*0.72>room) size = Math.max(150,room/0.72);
+    return {x:x, y:Math.max(0.11*H+size*0.36, bottom-size*0.36), size:size};
+  };
+  S.land = function(f,n,t,tw){
+    var g = f.g, id = "val_"+g+"_"+n;
+    if (S.vals[g] && S.vals[g]!==id) S.drop(S.vals[g],t);
+    delete S.vals[g];
+    var at = S.spot(g,String(f.v),575);
+    S.text(S.own(id),{x:at.x,y:at.y,size:at.size,color:S.vcol(g),num:0,dec:f.dec},t,"fade",0.15);
+    kit.to(id,{num:f.v},t,Math.max(0.4,tw+0.3-t),"out");
+    S.vals[g] = id; S.now = t+1.4;
+    S.huge = {id:id, t:t, rest:S.rest(g)};
+    S.source(f,t);
+  };
+}
+
+function idsOf(call,kit){
+  var S = kit.KV, s = call.settings||{};
+  var raw = s.ids || (s.value ? [s.value] : String(call.target||"").split(/[\s,]+/));
+  var ids = [].concat(raw).filter(function(i){ return S.facts[i]; });
+  if (!ids.length) ids = S.list.filter(function(f){ return String(call.target||"").split(/[\s,]+/).indexOf(f.set)>=0; }).map(function(f){ return f.id; });
+  return ids;
+}
+function wordT(kit,w,fallback){ return (typeof w==="number" && kit.words[w]) ? kit.t(w) : fallback; }
+function askTime(kit,g){
+  var S = kit.KV, r = null;
+  kit.calls.forEach(function(c){
+    if (c.name!=="Gap asker") return;
+    var s = c.settings||{}, key = String(s.group||c.target||"");
+    var gg = S.facts[key] ? S.facts[key].g : key;
+    if (gg===g) r = {t:wordT(kit,s.ask_word,c.t0), set:S.facts[key]&&S.facts[key].set};
+  });
+  return r;
+}
+
+PIECES.always.push(function(kit){
+  setup(kit);
+  var S = kit.KV, W = S.W, H = S.H;
+  var c0 = kit.calls[0], ids = c0 ? idsOf(c0,kit) : [];
+  S.role = ids.length ? S.facts[ids[0]].role : "neutral";
+  if (!ROLES[S.role]) S.role = "neutral";
+  S.ground = "ground0";
+  kit.add(S.ground,"kv_box",{x:0,y:0,w:W,h:S.base,fill:S.pal().bg,z:0},0,{how:"none"});
+  kit.add("band","kv_box",{x:0,y:S.base,w:W,h:H-S.base,fill:"#191a23",z:5},0,{how:"none"});
+  S.persons.forEach(function(p){
+    kit.add(p.id,"kv_person",{x:p.home.x,y:p.home.y,h:p.home.h,fill:"#50586b",z:10},0,{how:"none"});
+  });
+  var size = 64, sp = size*0.24, lines = [], line = [], w = 0;
+  kit.words.forEach(function(o){
+    var ww = kit.measure(o.w,size);
+    if (line.length && w+sp+ww>W*0.88){ lines.push(line); line = []; w = 0; }
+    w += (line.length?sp:0)+ww;
+    line.push({o:o,w:ww});
+    if (/[.?!]$/.test(o.w)){ lines.push(line); line = []; w = 0; }
+  });
+  if (line.length) lines.push(line);
+  lines.forEach(function(l,n){
+    var start = Math.max(0,kit.t(l[0].o.i)-0.04);
+    var next = lines[n+1] ? Math.max(0,kit.t(lines[n+1][0].o.i)-0.04) : null;
+    var total = l.reduce(function(a,q){ return a+q.w; },0)+sp*(l.length-1);
+    var k = Math.min(1,W*0.88/total), x = W/2-total*k/2;
+    l.forEach(function(q){
+      var id = "cap"+q.o.i;
+      S.text(id,{x:x,y:0.755*H,text:q.o.w,size:size*k,color:"#a5abb9",align:"left",z:20},start,"none",0);
+      kit.to(id,{color:"#f6f2e5"},kit.t(q.o.i),0.05);
+      if (next!==null) kit.remove(id,Math.max(start+0.05,next-0.06),0.04);
+      x += (q.w+sp)*k;
+    });
+  });
+});
+
+PIECES["Big opener"] = function(call,kit){
+  var S = kit.KV, W = S.W, H = S.H, s = call.settings||{};
+  var f = S.facts[s.value] || S.facts[idsOf(call,kit)[0]];
+  if (!f) return kit.fault("Big opener has no value from the facts.");
+  var t = call.t0<0.6 ? 0 : call.t0;
+  S.clear(t); S.allHome(t); S.wipe(f.role,t); S.heading(call,t);
+  var size = S.fit(String(f.v),820,W*0.84), id = "val_open";
+  S.text(S.own(id),{x:W/2,y:0.26*H,size:size,color:S.vcol(f.g),num:Math.round(f.v*0.4),dec:f.dec},t,"none",0);
+  kit.to(id,{num:f.v},t,0.6,"out");
+  S.open = {id:id, f:f};
+  S.source(f,t);
+  S.wake(f.g,t+0.2);
+  if (String(s.under||"people")!=="nothing"){
+    var ps = S.of(f.g), cols = Math.min(ps.length,Math.max(1,Math.ceil(Math.sqrt(ps.length*3.5))));
+    var rows = Math.ceil(ps.length/cols), cw = W*0.84/cols, rh = Math.min(0.19*H/rows,150);
+    ps.forEach(function(p,i){
+      S.walk(p,W*0.08+(i%cols+0.5)*cw,0.43*H+(Math.floor(i/cols)+1)*rh,Math.min(rh*0.95,cw*2.2),S.vcol(f.g),t+0.3+i*0.9/ps.length,0.9);
+    });
+  }
+};
+
+PIECES["Answer holder"] = function(call,kit){
+  var S = kit.KV, W = S.W, H = S.H, s = call.settings||{};
+  var f = S.open ? S.open.f : S.facts[s.value];
+  var hid = S.facts[s.hidden] || S.facts[s.value];
+  if (!f) return kit.fault("Answer holder has no value on stage to move aside.");
+  var t = wordT(kit,s.move_word,call.t0);
+  S.heading(call,call.t0);
+  var id = S.open ? S.open.id : "val_open";
+  var size = S.fit(String(f.v),520,W*0.38);
+  if (kit.has(id)) kit.to(id,{x:W*0.27,y:0.26*H,size:size},t,0.6);
+  else S.text(S.own(id),{x:W*0.27,y:0.26*H,size:size,color:S.vcol(f.g),num:f.v,dec:f.dec},t);
+  var bh = Math.max(size*0.85,0.2*H);
+  kit.add(S.own("empty_box"),"kv_box",{x:W*0.53,y:0.26*H-bh/2,w:W*0.41,h:bh,stroke:"#a4a9b7",lw:6,dash:[22,16],z:3},t+0.2,{how:"fade",dur:0.3});
+  var a = cap(f.set), b = hid ? cap(hid.set) : "";
+  S.text(S.own("lab_known"),{x:W*0.27,y:0.26*H+bh/2+45,text:a,size:S.fit(a,48,W*0.4),color:S.pal().ink},t+0.5);
+  if (b) S.text(S.own("lab_hidden"),{x:W*0.735,y:0.26*H+bh/2+45,text:b,size:S.fit(b,48,W*0.4),color:S.pal().ink},t+0.5);
+  var tq = /after/i.test(String(s.mark)) ? Math.min(kit.length-0.5,call.t1+0.5) : t+0.5;
+  S.text(S.own("ask_hold"),{x:W*0.735,y:0.26*H,text:"?",size:bh*0.85,color:S.pal().ink},tq,"pop");
+};
+
+PIECES["Crowd opener"] = function(call,kit){
+  var S = kit.KV, W = S.W, H = S.H, s = call.settings||{};
+  var t = wordT(kit,s.start_word,call.t0), ids = idsOf(call,kit);
+  S.clear(t); S.open = null;
+  if (ids.length) S.wipe(S.facts[ids[0]].role,t);
+  S.heading(call,t);
+  var ps = S.persons, N = ps.length;
+  var rows = Math.max(1,Math.round(Math.sqrt(N/1.6)));
+  var per = Math.ceil(N/rows), still = /stand/i.test(String(s.way));
+  S.groups.forEach(function(g){ S.awake[g] = true; });
+  ps.forEach(function(p,i){
+    var r = Math.floor(i/per), k = rows>1 ? r/(rows-1) : 1, n = Math.min(per,N-r*per);
+    var cw = W*(0.66+0.24*k)/per, h = Math.min(H*(0.045+0.055*k),cw*2.8);
+    var x = W/2+(i%per-(n-1)/2)*cw, y = 0.17*H+(0.46*H-10)*Math.pow((r+1)/rows,1.1);
+    var fill = p.g===S.carrier ? mix(CARRIER,S.pal().bg,0.3*(1-k)) : mix(S.pal().ink,S.pal().bg,0.55*(1-k));
+    S.walk(p,x,y,h,fill,t+(i%per)*0.03+r*0.08,still?0.6:1.1);
+  });
+};
+
+PIECES["Pile maker"] = function(call,kit){
+  var S = kit.KV, W = S.W, H = S.H, s = call.settings||{};
+  var ids = idsOf(call,kit), f = ids.length ? S.facts[ids[0]] : S.list[0];
+  if (!f) return kit.fault("Pile maker has no facts to make a pile from.");
+  var t = wordT(kit,s.start_word,call.t0);
+  S.clear(t); S.open = null; S.wipe(f.role,t); S.heading(call,t);
+  if (/away/i.test(String(s.people))) S.persons.forEach(function(p){ p.away = true; kit.to(p.id,{a:0},t,0.4); });
+  else S.allHome(t);
+  var g = S.groups[S.k-1], n = S.nUnits;
+  var full = Math.max(t+1.4,wordT(kit,s.full_word,t+1.4)+0.4);
+  S.piles[g] = [];
+  var fill = S.pal().p[0];
+  for (var j=0;j<n;j++){
+    var id = S.own("unit_"+call.n+"_"+j), p = S.unit(g,j);
+    var at = t+0.1+j*(full-t-0.6)/n;
+    kit.add(id,"kv_box",{x:p.x,y:p.y-420,w:p.w,h:p.h,fill:fill,z:2},at,{how:"fade",dur:0.15});
+    kit.to(id,{y:p.y},at,0.5,"in");
+    S.piles[g].push(id);
+  }
+  S.fullPile = g;
+  var text = String(Math.round(S.whole)), left = S.k>1 ? W-S.colW : W;
+  S.text(S.own("counter"),{x:left/2,y:0.32*H,size:S.fit(text,575,left*0.82),color:S.pal().ink,num:0},t+0.1);
+  kit.to("counter",{num:S.whole},t+0.1,full-t-0.1,"linear");
+  S.source(f,t);
+};
+
+PIECES["Share dealer"] = function(call,kit){
+  var S = kit.KV, s = call.settings||{}, ids = idsOf(call,kit);
+  if (!ids.length) return kit.fault("Share dealer has no values from the facts.");
+  var t0 = call.t0;
+  S.wipe(S.facts[ids[0]].role,t0); S.heading(call,t0);
+  S.drop("counter",t0);
+  if (!Object.keys(S.piles).length) return kit.fault("Share dealer has no pile to deal from.");
+  S.shrink(t0);
+  Object.keys(S.vals).forEach(function(g){ S.drop(S.vals[g],t0); });
+  S.vals = {}; S.huge = null;
+  var target = {};
+  S.groups.forEach(function(g){ target[g] = (S.piles[g]||[]).length; });
+  ids.forEach(function(i){ target[S.facts[i].g] = S.units(S.facts[i].v); });
+  var busy = t0+0.2;
+  ids.forEach(function(i,k){
+    var f = S.facts[i], g = f.g;
+    var tw = wordT(kit,s.value_word&&s.value_word[i], t0+(k+1)*(call.t1-t0)/(ids.length+0.3));
+    var tk = wordT(kit,s.wake&&s.wake[i], tw-1);
+    S.wake(g,tk);
+    S.piles[g] = S.piles[g]||[];
+    var start = Math.max(busy,tw-1.1), moves = [];
+    function move(a,b){
+      var id = S.piles[a].pop();
+      S.piles[b] = S.piles[b]||[];
+      moves.push({id:id,b:b,j:S.piles[b].length});
+      S.piles[b].push(id);
+    }
+    S.groups.forEach(function(o){
+      if (o===g) return;
+      while ((S.piles[g].length<target[g]) && S.piles[o] && S.piles[o].length>target[o]) move(o,g);
+      while (S.piles[g].length>target[g] && (S.piles[o]||[]).length<target[o]) move(g,o);
+    });
+    S.shrink(start);
+    var spread = Math.max(0.2,Math.min(0.8,tw-start-0.5));
+    moves.forEach(function(m,n){
+      var p = S.unit(m.b,m.j), at = start+n*spread/moves.length;
+      var y0 = kit.get(m.id,at).y;
+      var peak = Math.max(0.12*S.H,Math.min(y0,p.y)-170);
+      kit.to(m.id,{x:p.x,w:p.w},at,0.6,"inout");
+      kit.to(m.id,{y:peak},at,0.3,"out");
+      kit.to(m.id,{y:p.y,fill:S.gcol(m.b)},at+0.3,0.3,"in");
+    });
+    S.piles[g].forEach(function(u){ kit.to(u,{fill:S.gcol(g)},start+spread+0.6,0.3); });
+    S.label(g,tk);
+    var count = Math.max(start+spread+0.35,tw-0.5);
+    S.land(f,call.n,count,tw);
+    busy = count+0.6;
+  });
+};
+
+PIECES["Level marker"] = function(call,kit){
+  var S = kit.KV, W = S.W, H = S.H, s = call.settings||{};
+  var t = call.t0, sink = Math.max(t+0.3,wordT(kit,s.sink_word,t+0.5));
+  var old = [].concat(s.old_ids||[]).map(function(i){ return S.facts[i]; }).filter(Boolean);
+  if (!old.length){
+    var set = idsOf(call,kit)[0];
+    if (set) old = S.list.filter(function(f){ return f.set===S.facts[set].set; });
+  }
+  if (!old.length) return kit.fault("Level marker has no old values to keep as outlines.");
+  var next = null;
+  kit.calls.forEach(function(c){ if (!next && c.n>call.n && c.name==="Pile raiser") next = idsOf(c,kit)[0]; });
+  S.shrink(t); S.huge = null;
+  Object.keys(S.piles).forEach(function(g){
+    var drop = S.piles[g].length*S.uh+20;
+    S.piles[g].forEach(function(u){
+      var y = kit.get(u,sink).y;
+      kit.to(u,{y:y+drop},sink,0.8,"inout");
+      kit.remove(u,sink+0.85,0.1);
+      delete S.stage[u];
+    });
+  });
+  S.piles = {};
+  Object.keys(S.vals).forEach(function(g){ S.drop(S.vals[g],sink); });
+  S.vals = {}; S.drop("counter",t);
+  if (next) S.wipe(S.facts[next].role,t);
+  S.heading(call,t);
+  old.forEach(function(f){
+    var g = f.g, h = S.units(f.v)*S.uh, top = S.base-h, i = S.col(g);
+    var box = S.own("outline_"+g), text = S.own("outline_text_"+g);
+    kit.add(box,"kv_box",{x:i*S.colW+8,y:top,w:S.colW-16,h:h,stroke:"#a4a9b7",lw:5,dash:[18,14],z:3},sink,{how:"fade",dur:0.4});
+    S.text(text,{x:S.cx(g),y:top-40,num:f.v,dec:f.dec,size:54,color:S.pal().ink,z:9},sink+0.25);
+    S.outline[g] = {box:box,text:text,h:h,top:top};
+    S.label(g,sink);
+  });
+  S.source(old[0],sink);
+  if (/big/i.test(String(s.turn)) && call.row && call.row.heading && kit.has("heading")){
+    var head = call.row.heading, big = Math.max(100,S.fit(head,230,W*0.86));
+    var tops = Math.min.apply(null,Object.keys(S.outline).map(function(g){ return S.outline[g].top; }).concat([S.base]));
+    if (tops<0.32*H) big = 130;
+    var rest = Math.max(48,S.fit(head,96,W*0.88));
+    kit.to("heading",{y:0.15*H,size:big},t+0.1,0.5,"out");
+    kit.to("heading",{y:0.045*H,size:rest},Math.max(sink+0.6,t+1.4),0.5,"inout");
+  }
+};
+
+PIECES["Pile raiser"] = function(call,kit){
+  var S = kit.KV, s = call.settings||{}, ids = idsOf(call,kit);
+  if (!ids.length) return kit.fault("Pile raiser has no values from the facts.");
+  var t0 = call.t0;
+  S.wipe(S.facts[ids[0]].role,t0); S.heading(call,t0);
+  ids.forEach(function(i,k){
+    var f = S.facts[i], g = f.g;
+    var tw = wordT(kit,s.value_word&&s.value_word[i], t0+(k+1)*(call.t1-t0)/(ids.length+0.3));
+    var ask = askTime(kit,g);
+    var asked = ask && ask.t<tw && (!ask.set || ask.set===f.set);
+    var start = asked ? Math.max(ask.t+0.5,tw-0.25) : Math.max(t0+0.1,tw-0.65);
+    S.shrink(asked ? ask.t-0.35 : start-0.15);
+    S.wake(g,start);
+    if (S.vals[g]){ S.drop(S.vals[g],start); delete S.vals[g]; }
+    (S.piles[g]||[]).forEach(function(u){ S.drop(u,start); });
+    var n = S.units(f.v), drop = n*S.uh+20;
+    S.piles[g] = [];
+    for (var j=0;j<n;j++){
+      var id = S.own("unit_"+call.n+"_"+g+"_"+j), p = S.unit(g,j);
+      kit.add(id,"kv_box",{x:p.x,y:p.y+drop,w:p.w,h:p.h,fill:S.gcol(g),z:2},start,{how:"none"});
+      kit.to(id,{y:p.y},start,0.8,"inout");
+      S.piles[g].push(id);
+    }
+    S.label(g,start);
+    S.land(f,call.n,start,tw);
+  });
+};
+
+PIECES["Gap asker"] = function(call,kit){
+  var S = kit.KV, s = call.settings||{}, key = String(s.group||call.target||"");
+  var g = S.facts[key] ? S.facts[key].g : (S.info[key] ? key : S.groups[S.k-1]);
+  var t = wordT(kit,s.ask_word,call.t0), end = null;
+  kit.calls.forEach(function(c){
+    if (c.name!=="Pile raiser") return;
+    idsOf(c,kit).forEach(function(i){
+      var w = c.settings&&c.settings.value_word&&c.settings.value_word[i];
+      var tw = wordT(kit,w,c.t1);
+      if (S.facts[i].g===g && tw>t && end===null) end = Math.max(t+0.45,tw-0.3);
+    });
+  });
+  if (end===null) kit.calls.forEach(function(c){ if (end===null && c.t0>t+0.5) end = c.t0; });
+  S.shrink(t-0.35);
+  var x = S.cx(g), o = S.outline[g];
+  var top = o ? o.top-90 : S.top(g)-160;
+  var size = Math.max(180,Math.min(420,(top-0.12*S.H)/0.75));
+  S.text(S.own("ask_gap"),{x:x,y:Math.max(0.12*S.H+size*0.36,top-size*0.38),text:"?",size:size,color:S.vcol(g)},t,"pop",0.25);
+  if (end!==null) kit.remove("ask_gap",end,0.12);
+  delete S.stage.ask_gap;
+  S.label(g,t);
+};
+
+PIECES["People regrouper"] = function(call,kit){
+  var S = kit.KV, W = S.W, H = S.H, s = call.settings||{}, ids = idsOf(call,kit);
+  var t = wordT(kit,s.start_word,call.t0);
+  var gs = ids.length ? ids.map(function(i){ return S.facts[i].g; }) : S.groups.slice();
+  gs = gs.filter(function(g,i){ return gs.indexOf(g)===i; }).sort(function(a,b){ return S.col(a)-S.col(b); });
+  S.clear(t); S.open = null;
+  if (ids.length) S.wipe(S.facts[ids[0]].role,t);
+  S.heading(call,t);
+  S.persons.forEach(function(p){ if (gs.indexOf(p.g)<0) S.home(p,t); });
+  var bw = W/gs.length;
+  gs.forEach(function(g,k){
+    var ps = S.of(g), cols = Math.max(1,Math.ceil(Math.sqrt(ps.length*1.8))), rows = Math.ceil(ps.length/cols);
+    var cw = bw*0.82/cols, rh = Math.min(0.42*H/Math.max(1,rows),cw*2.3), x = (k+0.5)*bw;
+    S.awake[g] = true;
+    ps.forEach(function(p,i){
+      S.walk(p,x+(i%cols-(cols-1)/2)*cw,0.555*H-(rows-1-Math.floor(i/cols))*rh,rh*0.94,S.vcol(g),t+(i%cols)*0.02,0.9);
+    });
+    var text = String(S.info[g].people);
+    S.text(S.own("size_"+g),{x:x,y:0.605*H,text:text,size:S.fit(text,130,bw*0.8),color:S.vcol(g)},t+0.6,"pop");
+    S.label(g,t+0.1*k,x,bw);
+  });
+};
+
+PIECES["Pile lifter"] = function(call,kit){
+  var S = kit.KV, W = S.W, H = S.H, s = call.settings||{};
+  var fs = idsOf(call,kit);
+  if (s.first && s.second) fs = [s.first,s.second].filter(function(i){ return S.facts[i]; });
+  fs = fs.slice(0,2).map(function(i){ return S.facts[i]; });
+  if (fs.length<2) return kit.fault("Pile lifter needs two values from the facts.");
+  if (!S.facts[s.first]){
+    fs.sort(function(a,b){ return a.v-b.v; });
+    if (/larger/i.test(String(s.first))) fs.reverse();
+  } else if (fs[1].id===s.first) fs.reverse();
+  var t = call.t0;
+  S.clear(t); S.open = null; S.wipe(fs[0].role,t); S.heading(call,t);
+  var gs = fs.map(function(f){ return f.g; });
+  S.persons.forEach(function(p){ if (gs.indexOf(p.g)<0) S.home(p,t); });
+  var most = Math.max(fs[0].v,fs[1].v,1);
+  var per = Math.min(0.55*H/S.whole,0.31*H/most);
+  var rise = t+0.7;
+  fs.forEach(function(f,k){
+    var bw = W/2, x = (k+0.5)*bw, ps = S.of(f.g);
+    var cols = Math.max(1,Math.ceil(Math.sqrt(ps.length*2))), rows = Math.ceil(ps.length/cols);
+    var cw = bw*0.86/cols, rh = Math.min(0.2*H/Math.max(1,rows),cw*2.3);
+    var ph = f.v*per, n = Math.max(1,S.units(f.v)), uh = ph/n;
+    S.awake[f.g] = true;
+    ps.forEach(function(p,i){
+      var px = x+(i%cols-(cols-1)/2)*cw, py = S.base-(rows-1-Math.floor(i/cols))*rh;
+      S.walk(p,px,py,rh*0.94,S.vcol(f.g),t,0.65);
+      kit.to(p.id,{y:py-ph},rise,0.9,"inout");
+    });
+    for (var j=0;j<n;j++){
+      var id = S.own("lift_"+call.n+"_"+k+"_"+j), y = S.base-(j+1)*uh;
+      kit.add(id,"kv_box",{x:k*bw+5+(j*7%5),y:y+ph+10,w:bw-12-(j*11%7),h:Math.max(1.5,uh-Math.min(2.5,uh*0.25)),fill:S.gcol(f.g),z:2},rise,{how:"none"});
+      kit.to(id,{y:y},rise,0.9,"inout");
+    }
+    var inside = ph>=330, text = String(f.v), size = S.fit(text,320,bw*0.75);
+    var vy = inside ? S.base-ph/2 : Math.max(0.13*H+size*0.36,S.base-ph-rows*rh-size*0.36-30);
+    var vid = S.own("val_"+f.g+"_"+call.n);
+    S.text(vid,{x:x,y:vy,size:size,color:inside?S.on(S.gcol(f.g)):S.vcol(f.g),num:0,dec:f.dec},rise+(inside?0.7:0.2));
+    kit.to(vid,{num:f.v},rise+(inside?0.7:0.2),0.6,"out");
+    S.label(f.g,t+0.1*k,x,bw);
+  });
+  S.source(fs[0],rise);
+};
+})();
+
+WHAT IS WRONG WITH IT, measured on every frame or seen in stills. Mend these and keep the rest as it is. Give the whole file again.
+Measured by code (times in seconds):
+- JUMP at 12.9 s: many units move too far within 0.1 s (they must fly or fall visibly, over at least 0.4 s).
+- TINY: the heading of the first call and the source line are under 1.6% of the height in places; keep every text at least 34 px high.
+Seen in stills:
+- At 9.6 s a falling pile runs out of the top of the frame and under the heading: a pile's final and passing height must stay under the heading band.
+- At 5.8 s the empty dashed place beside the first value is not there: the value must move aside and the dashed place with a question mark must be seen.
+- At 28.9 s the two groups stand on NO piles: each group's share must be drawn as a pile under its people, with its value, whatever the settings lack (take the ids from call.target when call.settings does not give them).
+- A very large value may never cover the heading.

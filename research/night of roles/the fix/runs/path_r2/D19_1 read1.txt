@@ -1,0 +1,1 @@
+{"changes": [{"kind": "colour", "target": "background", "name": null, "moments": [26], "how": "night", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "Dark background was taken to mean the night colour, applied only to the last line, moment 26."}

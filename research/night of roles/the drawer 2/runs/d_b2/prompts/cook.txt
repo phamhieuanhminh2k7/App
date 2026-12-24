@@ -1,0 +1,136 @@
+You draw 1 pieces for a short vertical video. Each is written once and then used by many videos with other inputs.
+
+THE FIXED FORM OF A PIECE. Plain browser JavaScript; no imports, no network, no timers, no Math.random, no Date.
+KINDS["<id>"] = (function(){ ...helpers... return { draw(c, p, kit){...}, box(p){...}, report(p){...} }; })();
+- c is a canvas 2d context on a frame 1080 x 1920 px. Leave it as you found it (save / restore).
+- p are the props. p.x, p.y = the MIDDLE of your slot, p.w, p.h = its size (usually 960 x 1100, may differ: compute everything from them).
+  p.s = where the piece is in its states: 0 = first, 1 = second ... any number between = on the way. p.t = seconds, only for small idle movement.
+  p.col = {ground, ink, paper, accent, second, third}, hex colours. The piece's inputs are props too.
+- Code glides p.s from one state to the next, so every number between must give a sensible in-between picture (things move, grow, slide, fade; nothing pops in).
+  It is the same object in every state.
+- draw paints inside the slot only. The ground colour is already painted behind it.
+- box(p) returns [x0, y0, x1, y1] in frame px: the outline of what draw paints for these props.
+- report(p) returns {state: "<name of the state nearest to p.s>", anchors: {...}}.
+- All text goes through c.fillText, at least 40 px high, wholly inside the slot, never over other text.
+- Nothing from the example inputs is typed into the code: every name and number comes from p.
+
+A FILLED EXAMPLE of one piece in this form (another kind of thing; take the FORM from it, not its shapes or its looks):
+=== thermometer
+KINDS["thermometer"] = (function(){
+  const names = ["cold", "warm", "hot"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp3 = (s, v) => { s = clamp(s, 0, v.length - 1); const i = Math.floor(s), j = Math.min(i + 1, v.length - 1); return v[i] + (v[j] - v[i]) * (s - i); };
+  const geo = p => { const H = p.h * 0.82, W = Math.min(p.w * 0.16, 150), top = p.y - p.h * 0.45, bot = top + H; return { H, W, top, bot, bulb: W * 0.9 }; };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, level = lerp3(p.s, [0.18, 0.55, 0.95]);
+      c.save();
+      c.fillStyle = "rgba(0,0,0,0.25)"; c.beginPath(); c.ellipse(p.x, g.bot + g.bulb, g.bulb * 1.2, 18, 0, 0, 7); c.fill();   // contact shadow
+      c.fillStyle = col.paper; c.beginPath(); c.roundRect(p.x - g.W / 2, g.top, g.W, g.H, g.W / 2); c.fill();                    // glass
+      c.beginPath(); c.arc(p.x, g.bot, g.bulb, 0, 7); c.fill();
+      const inner = g.W * 0.5, h = (g.H - g.W) * level;
+      c.fillStyle = col.second; c.beginPath(); c.roundRect(p.x - inner / 2, g.bot - h, inner, h, inner / 2); c.fill();
+      c.beginPath(); c.arc(p.x, g.bot, g.bulb * 0.72, 0, 7); c.fill();
+      c.fillStyle = "rgba(255,255,255,0.5)"; c.fillRect(p.x - g.W * 0.36, g.top + g.W * 0.5, g.W * 0.1, g.H * 0.6);          // shine on one side
+      c.strokeStyle = col.ink; c.lineWidth = 6;
+      for (let i = 1; i <= 8; i++) { const y = g.bot - (g.H - g.W) * i / 9 - g.bulb; c.beginPath(); c.moveTo(p.x + g.W / 2, y); c.lineTo(p.x + g.W / 2 + 40, y); c.stroke(); }
+      c.fillStyle = col.paper; c.font = "bold 80px Arial"; c.textAlign = "left"; c.textBaseline = "middle";
+      const text = String(p.label || ""), room = p.x + p.w / 2 - (p.x + g.W / 2 + 70), w = c.measureText(text).width;
+      if (w > room) c.font = "bold " + Math.max(40, Math.floor(80 * room / w)) + "px Arial";
+      c.fillText(text, p.x + g.W / 2 + 70, g.bot - h);
+      c.restore();
+    },
+    box(p) { const g = geo(p); return [p.x - g.bulb * 1.2, g.top, p.x + p.w / 2, g.bot + g.bulb + 18]; },
+    report(p) { const g = geo(p); return { state: names[Math.round(clamp(p.s, 0, 2))], anchors: { top: [p.x, g.top] } }; }
+  };
+})();
+
+NOW THE PIECES TO WRITE:
+
+PIECE "cook": one cook (tall hat, apron) who fetches an ingredient from a shelf and adds it to a pot on a stove
+states in order (s = 0, 1, 2 ...), each line must be true in the picture:
+  s=0 stirring: stands at the pot at the left, stirring with a spoon
+  s=1 going: walks right toward a shelf with jars
+  s=2 taking: reaches up and takes the jar with the label off the shelf
+  s=3 back: walks back to the pot holding the jar
+  s=4 adding: tips the jar over the pot, grains fall, steam rises
+what moves: legs step, arm stirs, arm reaches, jar tips, steam rises
+inputs: p.name = the person's name, written on a small tag over the head; report().anchors.feet = [x, y] of the point between the feet; p.label = what is in the jar, written on the jar
+example inputs of one video: {"name": "Ana", "label": "salt"}
+
+Answer with the code only. Before each piece write a line `=== <id>` and nothing else between pieces.
+
+YOUR CODE BEFORE:
+KINDS["cook"] = (function(){
+  const names=["stirring","going","taking","back","adding"], FL=430, SKIN="#e8b48c";
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const kf=(s,v)=>{s=clamp(s,0,v.length-1);const i=Math.floor(s),j=Math.min(i+1,v.length-1);return v[i]+(v[j]-v[i])*(s-i);};
+  const L=(pts,w,col,a=1)=>({t:"L",pts,w,col,a});
+  const C=(x,y,r,col,a=1)=>({t:"E",x,y,rx:r,ry:r,col,a});
+  const E=(x,y,rx,ry,col,a=1)=>({t:"E",x,y,rx,ry,col,a});
+  const P=(pts,col,a=1)=>({t:"P",pts,col,a});
+  const R=(x,y,w,h,col,a=1)=>P([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],col,a);
+  const ik=(a,b,l,px,py)=>{const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,h=Math.sqrt(Math.max(0,l*l-d*d/4)),nx=-dy/d,ny=dx/d,g=clamp((nx*px+ny*py)*3,-1,1);return [(a[0]+b[0])/2+nx*h*g,(a[1]+b[1])/2+ny*h*g];};
+  function scene(p){
+    const s=clamp(p.s,0,4),col=p.col,t=p.t||0,k=Math.min(p.w/960,p.h/1100),o=[],fs=Math.max(44,40/k);
+    const X=[-120,0,120,-60,-50], x=kf(s,X), f=kf(s,[-1,1,1,-1,-1]), lean=kf(s,[0.12,0.08,0,0.05,0.05]);
+    const i=Math.min(Math.floor(s),3),u=s-i;
+    const w=clamp(kf(s,[0,1,0,1,0])+(Math.abs(X[i+1]-X[i])>60?4*u*(1-u):0),0,1);
+    const ph=(x-0)/60+1.2;
+    const foot=(q,side)=>[x+side*35*(1-w)+80*w*Math.sin(q),FL-20-45*w*Math.max(0,Math.cos(q))];
+    const f1=foot(ph,1),f2=foot(ph+Math.PI,-1);
+    const hip=[x,150], sh=[x+f*230*Math.sin(lean),150-230*Math.cos(lean)];
+    const head=[sh[0]+f*8,sh[1]-105];
+    const stir=clamp(1-s,0,1), sx=Math.cos(t*4), sy=Math.sin(t*4);
+    const sw=45*w*Math.sin(ph);
+    const h1=[kf(s,[-245,75,250,-200,-170])+stir*22*sx, kf(s,[-25,100,-205,80,-75])+stir*9*sy];
+    const h2=[kf(s,[-170,-65,215,-175,-185])+(s<1.5?-sw*(1-stir):0), kf(s,[70,105,-215,85,-40])];
+    const jx=kf(s,[300,300,300,-230,-240]);
+    const jy=kf(s,[-235,-235,-285,10,-90])+(s>2&&s<3?4*(s-2)*(3-s)*150:0);
+    const ja=kf(s,[0,0,0,0,-1.4]);
+    const add=clamp((s-3.5)*2,0,1);
+    o.push(E(x,FL,110,16,"#000",0.22));
+    o.push(R(-440,170,270,260,col.third),R(-440,170,270,28,col.ink),R(-410,235,210,155,"#000",0.25),C(-390,215,10,col.paper),C(-220,215,10,col.paper));
+    o.push(R(195,-150,275,28,col.ink),P([[420,-122],[455,-122],[455,-70]],col.ink),R(398,-245,66,95,col.paper,0.75),R(402,-262,58,18,col.third),R(404,-215,54,61,col.accent,0.7));
+    const tip=[-300+stir*35*sx,120],top=[-250+(h1[0]+250)*stir,-5+(h1[1]+5)*stir];
+    o.push(L([tip,top],18,"#b98552"));
+    o.push(R(-385,62,170,108,col.second),R(-393,55,186,20,col.second),R(-393,68,186,7,"#000",0.25),L([[-390,100],[-418,100]],18,col.ink),L([[-210,100],[-186,100]],18,col.ink),R(-368,85,18,65,"#fff",0.3));
+    for(let n=0;n<3;n++){const pts=[],m=(t*0.5+n/3)%1;for(let q=0;q<=8;q++)pts.push([-355+n*55+18*Math.sin(q*0.9+t*3+n),45-q*18-m*50]);o.push(L(pts,13,col.paper,add*0.7*(1-m*0.6)));}
+    const leg=(ft,dim)=>{const kn=ik(hip,ft,140,f,-0.3),pts=[hip,kn,ft];o.push(L(pts,56,col.third),L([ft,[ft[0]+f*38,ft[1]]],40,col.ink));if(dim)o.push(L(pts,56,"#000",0.22));};
+    const arm=(hd,dim)=>{const el=ik(sh,hd,115,-f,0.7),pts=[sh,el,hd];o.push(L(pts,44,col.accent));if(dim)o.push(L(pts,44,"#000",0.22));o.push(C(hd[0],hd[1],26,SKIN));};
+    leg(f2,true); arm(h2,true);
+    o.push(L([hip,sh],112,col.accent));
+    leg(f1,false);
+    o.push(P([[sh[0]-30+f*18,sh[1]+40],[sh[0]+30+f*18,sh[1]+40],[x+52+f*14,235],[x-52+f*14,235]],col.paper),L([[x-50,115],[x+50,115]],10,col.ink));
+    o.push(C(head[0],head[1],78,SKIN),C(head[0]+f*76,head[1]+10,15,SKIN),C(head[0]+f*36,head[1]-8,9,"#222"),L([[head[0]+f*22,head[1]+36],[head[0]+f*52,head[1]+32]],7,"#7a3b30"));
+    const hx=head[0],hyy=head[1];
+    o.push(R(hx-55,hyy-155,110,100,col.paper),C(hx-45,hyy-150,45,col.paper),C(hx+45,hyy-150,45,col.paper),C(hx,hyy-165,55,col.paper),R(hx-60,hyy-70,120,24,col.paper),L([[hx-55,hyy-72],[hx+55,hyy-72]],5,col.third));
+    const ca=Math.cos(ja),sa=Math.sin(ja),J=(a,b)=>[jx+a*ca-b*sa,jy+a*sa+b*ca];
+    const Q=(a,b,w2,h,cc,al)=>P([J(a,b),J(a+w2,b),J(a+w2,b+h),J(a,b+h)],cc,al);
+    o.push(Q(-90,-65,180,150,col.paper),Q(-70,-85,140,24,col.third),Q(-84,-38,168,84,"#fff"));
+    o.push({t:"T",s:String(p.label||""),x:J(0,4)[0],y:J(0,4)[1],rot:ja,fs,w:160,col:"#222",a:1});
+    if(add>0){const m=J(0,-88);for(let n=0;n<14;n++){const q=(n/14+t*1.4)%1;o.push(C(m[0]+(-310-m[0])*q+((n*7)%5-2)*5,m[1]+(60-m[1])*q*q,7,col.paper,add));}}
+    arm(h1,false);
+    const name=String(p.name||""),tw=Math.min(460,name.length*fs*0.66+44),th=fs+20;
+    const tx=clamp(head[0],-478+tw/2,478-tw/2),ty=head[1]-265;
+    if(name){o.push(R(tx-tw/2,ty-th/2,tw,th,col.paper),P([[tx-14,ty+th/2],[tx+14,ty+th/2],[tx,ty+th/2+18]],col.paper));o.push({t:"T",s:name,x:tx,y:ty,rot:0,fs,w:tw-24,col:col.ink,a:1});}
+    return {o,k,feet:[(f1[0]+f2[0])/2,FL]};
+  }
+  return {
+    draw(c,p){const g=scene(p);c.save();c.translate(p.x,p.y);c.scale(g.k,g.k);c.lineCap="round";c.lineJoin="round";
+      for(const q of g.o){if(q.a<0.02)continue;c.globalAlpha=q.a;c.fillStyle=q.col;c.strokeStyle=q.col;c.beginPath();
+        if(q.t==="E"){c.ellipse(q.x,q.y,q.rx,q.ry,0,0,Math.PI*2);c.fill();}
+        else if(q.t==="T"){c.save();c.translate(q.x,q.y);c.rotate(q.rot);c.font="bold "+q.fs+"px Arial";c.textAlign="center";c.textBaseline="middle";c.fillText(q.s,0,0,q.w);c.restore();}
+        else{q.pts.forEach((v,n)=>n?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));if(q.t==="L"){c.lineWidth=q.w;c.stroke();}else{c.closePath();c.fill();}}}
+      c.restore();},
+    box(p){const g=scene(p);let a=1e9,b=1e9,d=-1e9,e=-1e9;const add=(x,y,rx,ry)=>{a=Math.min(a,x-rx);b=Math.min(b,y-ry);d=Math.max(d,x+rx);e=Math.max(e,y+ry);};
+      for(const q of g.o){if(q.a<0.02||q.t==="T")continue;if(q.t==="E")add(q.x,q.y,q.rx,q.ry);else{const r=q.t==="L"?q.w/2:0;q.pts.forEach(v=>add(v[0],v[1],r,r));}}
+      return [p.x+a*g.k,p.y+b*g.k,p.x+d*g.k,p.y+e*g.k];},
+    report(p){const g=scene(p);return {state:names[Math.round(clamp(p.s,0,4))],anchors:{feet:[p.x+g.feet[0]*g.k,p.y+g.feet[1]*g.k]}};}
+  };
+})();
+
+
+Code ran it on every frame, with the example inputs (A, slot 960 x 1100, ground #1E37D8) and with inputs you had not seen (B: {"name": "Bartholomew", "label": "cardamom"}; slot 900 x 900, ground #17171B). It found:
+- [inputs B] SQUEEZED s=0.00: 'cardamom' is squeezed to 65% of its width by the maxWidth argument: make it smaller or wrap it, never squeeze
+Mend these, keep the rest. Answer with the whole corrected piece in the same form.

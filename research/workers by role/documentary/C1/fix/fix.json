@@ -1,0 +1,14 @@
+{
+ "changed_shots": [
+  "S4",
+  "S5",
+  "S6"
+ ],
+ "looked": [
+  "writer",
+  "picture",
+  "sound"
+ ],
+ "faults": [],
+ "shots_changed": 3
+}

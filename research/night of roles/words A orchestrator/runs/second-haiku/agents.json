@@ -1,0 +1,972 @@
+[
+ {
+  "i": 0,
+  "agent": "build_poster",
+  "code_faults": [],
+  "review_faults": [],
+  "tries": 1,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "stress": [
+    3
+   ],
+   "picture": {
+    "thing": "spoon",
+    "move": "pop"
+   }
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Look at one"
+    },
+    {
+     "say": "*spoon*",
+     "colour": "red"
+    },
+    {
+     "say": "of honey."
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "icon",
+    "set": {
+     "thing": "spoon",
+     "move": "pop"
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "look",
+     "at",
+     "one",
+     "spoon",
+     "of",
+     "honey"
+    ],
+    "live": false,
+    "land": "honey"
+   }
+  },
+  "desc": "Ground colour: paper (that is cream / off-white); colour names: paper = cream / off-white, ink = near black or very dark navy, red = red, night = near black or very dark navy, sun = bright yellow, wine = dark red, accent = bright red, hot = bright red, blue = blue, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'LOOK AT ONE' letters 120 points tall, colour ink; 'SPOON' letters 275 points tall, colour red; 'OF HONEY.' letters 120 points tall, colour ink. What happens: below the words a drawing: one big drawing of a named thing pops in (flower, bee, jar, spoon, sun, clock, book, heart, person, tree, house...); its settings {\"thing\": \"spoon\", \"move\": \"pop\"}.",
+  "seconds": 4.7
+ },
+ {
+  "i": 1,
+  "agent": "sink_small",
+  "code_faults": [],
+  "review_faults": [],
+  "tries": 1,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   "stress": [
+    3
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "It looks like"
+    },
+    {
+     "say": "*nothing*.",
+     "colour": "red"
+    }
+   ],
+   "acts": [
+    {
+     "do": "shrink",
+     "of": "nothing",
+     "at": "nothing+8",
+     "over": 12,
+     "scale": 0.4
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  "desc": "Ground colour: paper (that is cream / off-white); colour names: paper = cream / off-white, ink = near black or very dark navy, red = red, night = near black or very dark navy, sun = bright yellow, wine = dark red, accent = bright red, hot = bright red, blue = blue, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'IT LOOKS LIKE' letters 386 points tall, colour ink; 'NOTHING.' letters 550 points tall, colour red. What happens: shrink on 'NOTHING.'.",
+  "seconds": 6.0
+ },
+ {
+  "i": 2,
+  "agent": "circle_point",
+  "code_faults": [],
+  "review_faults": [],
+  "tries": 1,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "stress": [
+    6
+   ],
+   "mark": "ring",
+   "picture": {
+    "label": "0.1 MM"
+   }
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "But one bee"
+    },
+    {
+     "say": "makes only a"
+    },
+    {
+     "say": "*twelfth* of",
+     "colour": "red"
+    }
+   ],
+   "marks": [
+    {
+     "do": "underline",
+     "of": "twelfth",
+     "at": "twelfth+4",
+     "colour": "ink"
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "hairline",
+    "set": {
+     "label": "0.1 MM"
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "but",
+     "one",
+     "bee",
+     "makes",
+     "only",
+     "a",
+     "twelfth",
+     "of"
+    ],
+    "live": false,
+    "land": "of"
+   }
+  },
+  "desc": "Ground colour: paper (that is cream / off-white); colour names: paper = cream / off-white, ink = near black or very dark navy, red = red, night = near black or very dark navy, sun = bright yellow, wine = dark red, accent = bright red, hot = bright red, blue = blue, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'BUT ONE BEE' letters 120 points tall, colour ink; 'MAKES ONLY A' letters 120 points tall, colour ink; 'TWELFTH OF' letters 275 points tall, colour red. What happens: underline on 'TWELFTH', below the words a drawing: two arrows pinch a hair-thin line: something very thin or very small, a tiny measure; its settings {\"label\": \"0.1 MM\"}.",
+  "seconds": 7.5
+ },
+ {
+  "i": 3,
+  "agent": "build_poster",
+  "code_faults": [],
+  "review_faults": [
+   "order line 1: TEASPOON is 427 pt, smaller than 'IN HER' (494) and 'WHOLE LIFE.' (444); enlarge it past 494 pt.",
+   "order line 1: make TEASPOON taller than 494 pt; IN HER is currently the largest",
+   "order line 1: make TEASPOON largest; IN HER (494pt) is bigger than TEASPOON (427pt)"
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "stress": [
+    1
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "a *teaspoon*",
+     "colour": "red"
+    },
+    {
+     "say": "in her"
+    },
+    {
+     "say": "whole life."
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  "desc": "Ground colour: paper (that is cream / off-white); colour names: paper = cream / off-white, ink = near black or very dark navy, red = red, night = near black or very dark navy, sun = bright yellow, wine = dark red, accent = bright red, hot = bright red, blue = blue, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'A TEASPOON' letters 427 points tall, colour red; 'IN HER' letters 494 points tall, colour ink; 'WHOLE LIFE.' letters 444 points tall, colour ink. What happens: the lines appear as they are spoken.",
+  "seconds": 20.8
+ },
+ {
+  "i": 4,
+  "agent": "number_hero",
+  "code_faults": [
+   "the hero word 'MILLION' is much smaller than another word; give it its own line and stress it",
+   "the hero word 'MILLION' is much smaller than another word; give it its own line and stress it",
+   "the hero word 'MILLION' is much smaller than another word; give it its own line and stress it"
+  ],
+  "review_faults": [],
+  "tries": 3,
+  "fallback": true,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ]
+   ],
+   "stress": [
+    4
+   ],
+   "picture": {
+    "from": 0,
+    "to": 1,
+    "label": "two million"
+   }
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "One jar takes two",
+     "colour": "ink"
+    },
+    {
+     "say": "*million*",
+     "colour": "red"
+    },
+    {
+     "say": "flowers."
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "container",
+    "set": {
+     "from": 0,
+     "to": 1,
+     "label": "two million"
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "one",
+     "jar",
+     "takes",
+     "two",
+     "million",
+     "flowers"
+    ],
+    "live": false,
+    "land": "flowers"
+   }
+  },
+  "desc": "fallback",
+  "seconds": 23.2
+ },
+ {
+  "i": 5,
+  "agent": "build_poster",
+  "code_faults": [],
+  "review_faults": [],
+  "tries": 1,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   "stress": [
+    7
+   ],
+   "picture": {
+    "thing": "bee"
+   }
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "She flies, she dances,",
+     "colour": "ink"
+    },
+    {
+     "say": "she points the"
+    },
+    {
+     "say": "*way*.",
+     "colour": "red"
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "travel",
+    "set": {
+     "thing": "bee"
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "she",
+     "flies",
+     "she#2",
+     "dances",
+     "she#3",
+     "points",
+     "the",
+     "way"
+    ],
+    "live": false,
+    "land": "way"
+   }
+  },
+  "desc": "Ground colour: paper (that is cream / off-white); colour names: paper = cream / off-white, ink = near black or very dark navy, red = red, night = near black or very dark navy, sun = bright yellow, wine = dark red, accent = bright red, hot = bright red, blue = blue, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'SHE FLIES, SHE DANCES,' letters 108 points tall, colour ink; 'SHE POINTS THE' letters 120 points tall, colour ink; 'WAY.' letters 286 points tall, colour red. What happens: below the words a drawing: a thing flies or walks along a dotted winding path: a journey, going somewhere, showing the way; its settings {\"thing\": \"bee\"}.",
+  "seconds": 5.4
+ },
+ {
+  "i": 6,
+  "agent": "shake_word",
+  "code_faults": [],
+  "review_faults": [],
+  "tries": 1,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5,
+     6,
+     7
+    ]
+   ],
+   "stress": [
+    4
+   ],
+   "picture": {
+    "thing": "bee",
+    "rate_text": "200/S"
+   }
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Her wings beat two",
+     "colour": "ink"
+    },
+    {
+     "say": "*hundred*",
+     "in": "slam",
+     "colour": "red"
+    },
+    {
+     "say": "times a second."
+    }
+   ],
+   "acts": [
+    {
+     "do": "shake",
+     "of": "hundred",
+     "at": "hundred+5",
+     "over": 16,
+     "by": 24
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "beat",
+    "set": {
+     "thing": "bee",
+     "rate_text": "200/S"
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "her",
+     "wings",
+     "beat",
+     "two",
+     "hundred",
+     "times",
+     "a",
+     "second"
+    ],
+    "live": false,
+    "land": "second"
+   }
+  },
+  "desc": "Ground colour: paper (that is cream / off-white); colour names: paper = cream / off-white, ink = near black or very dark navy, red = red, night = near black or very dark navy, sun = bright yellow, wine = dark red, accent = bright red, hot = bright red, blue = blue, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'HER WINGS BEAT TWO' letters 120 points tall, colour ink; 'HUNDRED' letters 280 points tall, colour red; 'TIMES A SECOND.' letters 120 points tall, colour ink. What happens: shake on 'HUNDRED', below the words a drawing: a thing in the middle beats very fast, ripples run out from it: speed, buzzing, so many times a second; its settings {\"thing\": \"bee\", \"rate_text\": \"200/S\"}, words enter by slam.",
+  "seconds": 5.6
+ },
+ {
+  "i": 7,
+  "agent": "build_poster",
+  "code_faults": [],
+  "review_faults": [],
+  "tries": 1,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "stress": [
+    3
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Then the bees"
+    },
+    {
+     "say": "*fan*",
+     "colour": "red"
+    },
+    {
+     "say": "the nectar"
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  "desc": "Ground colour: paper (that is cream / off-white); colour names: paper = cream / off-white, ink = near black or very dark navy, red = red, night = near black or very dark navy, sun = bright yellow, wine = dark red, accent = bright red, hot = bright red, blue = blue, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'THEN THE BEES' letters 313 points tall, colour ink; 'FAN' letters 747 points tall, colour red; 'THE NECTAR' letters 313 points tall, colour ink. What happens: the lines appear as they are spoken.",
+  "seconds": 4.0
+ },
+ {
+  "i": 8,
+  "agent": "sink_small",
+  "code_faults": [],
+  "review_faults": [],
+  "tries": 1,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4
+    ]
+   ],
+   "stress": [
+    4
+   ],
+   "picture": {
+    "from": 1,
+    "to": 0,
+    "label": "drains empty"
+   }
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "until the"
+    },
+    {
+     "say": "water is"
+    },
+    {
+     "say": "*gone*.",
+     "colour": "red"
+    }
+   ],
+   "acts": [
+    {
+     "do": "shrink",
+     "of": "gone",
+     "at": "gone+8",
+     "over": 12,
+     "scale": 0.4
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "container",
+    "set": {
+     "from": 1,
+     "to": 0,
+     "label": "drains empty"
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "until",
+     "the",
+     "water",
+     "is",
+     "gone"
+    ],
+    "live": false,
+    "land": "gone"
+   }
+  },
+  "desc": "Ground colour: paper (that is cream / off-white); colour names: paper = cream / off-white, ink = near black or very dark navy, red = red, night = near black or very dark navy, sun = bright yellow, wine = dark red, accent = bright red, hot = bright red, blue = blue, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'UNTIL THE' letters 122 points tall, colour ink; 'WATER IS' letters 120 points tall, colour ink; 'GONE.' letters 275 points tall, colour red. What happens: shrink on 'GONE.', below the words a drawing: a big jar fills up or drains: an amount, so much of it, gone; its settings {\"from\": 1, \"to\": 0, \"label\": \"drains empty\"}.",
+  "seconds": 4.5
+ },
+ {
+  "i": 9,
+  "agent": "build_poster",
+  "code_faults": [
+   "word 0 is a little word alone on a line"
+  ],
+  "review_faults": [],
+  "tries": 2,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   "stress": [
+    3
+   ],
+   "picture": {
+    "thing": "jar",
+    "move": "pop"
+   }
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "They seal it"
+    },
+    {
+     "say": "*shut*.",
+     "colour": "red"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "icon",
+    "set": {
+     "thing": "jar",
+     "move": "pop"
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "they",
+     "seal",
+     "it",
+     "shut"
+    ],
+    "live": false,
+    "land": "shut"
+   }
+  },
+  "desc": "Ground colour: paper (that is cream / off-white); colour names: paper = cream / off-white, ink = near black or very dark navy, red = red, night = near black or very dark navy, sun = bright yellow, wine = dark red, accent = bright red, hot = bright red, blue = blue, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'THEY SEAL IT' letters 165 points tall, colour ink; 'SHUT.' letters 379 points tall, colour red. What happens: below the words a drawing: one big drawing of a named thing pops in (flower, bee, jar, spoon, sun, clock, book, heart, person, tree, house...); its settings {\"thing\": \"jar\", \"move\": \"pop\"}.",
+  "seconds": 9.0
+ },
+ {
+  "i": 10,
+  "agent": "circle_point",
+  "code_faults": [],
+  "review_faults": [],
+  "tries": 1,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5
+    ]
+   ],
+   "stress": [
+    5
+   ],
+   "mark": "ring"
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Sealed, it can"
+    },
+    {
+     "say": "last for"
+    },
+    {
+     "say": "*years*.",
+     "colour": "red"
+    }
+   ],
+   "marks": [
+    {
+     "do": "underline",
+     "of": "years",
+     "at": "years+4",
+     "colour": "ink"
+    }
+   ],
+   "gap": 80,
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  "desc": "Ground colour: paper (that is cream / off-white); colour names: paper = cream / off-white, ink = near black or very dark navy, red = red, night = near black or very dark navy, sun = bright yellow, wine = dark red, accent = bright red, hot = bright red, blue = blue, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'SEALED, IT CAN' letters 255 points tall, colour ink; 'LAST FOR' letters 281 points tall, colour ink; 'YEARS.' letters 647 points tall, colour red. What happens: underline on 'YEARS.'.",
+  "seconds": 5.6
+ },
+ {
+  "i": 11,
+  "agent": "quiet_line",
+  "code_faults": [],
+  "review_faults": [],
+  "tries": 1,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   "stress": [
+    3
+   ]
+  },
+  "screen": {
+   "lines": [
+    {
+     "say": "So eat it",
+     "size": 115
+    },
+    {
+     "say": "*slowly*.",
+     "size": 170,
+     "colour": "red"
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  "desc": "Ground colour: paper (that is cream / off-white); colour names: paper = cream / off-white, ink = near black or very dark navy, red = red, night = near black or very dark navy, sun = bright yellow, wine = dark red, accent = bright red, hot = bright red, blue = blue, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'SO EAT IT' letters 115 points tall, colour ink; 'SLOWLY.' letters 170 points tall, colour red. What happens: the lines appear as they are spoken.",
+  "seconds": 4.4
+ },
+ {
+  "i": 12,
+  "agent": "flood_hit",
+  "code_faults": [],
+  "review_faults": [],
+  "tries": 1,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   "stress": [
+    3
+   ],
+   "picture": {
+    "at_words": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Somebody gave a"
+    },
+    {
+     "say": "*life*",
+     "in": "slam",
+     "colour": "wine"
+    }
+   ],
+   "camera": [
+    {
+     "do": "punch",
+     "at": "life",
+     "power": 0.1
+    }
+   ],
+   "enter": {
+    "how": "flood"
+   },
+   "ground": "sun",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "line_burst",
+    "set": {
+     "at_words": [
+      1,
+      2,
+      3
+     ]
+    },
+    "ink": "ink",
+    "key": "wine",
+    "refs": [
+     "somebody",
+     "gave",
+     "a",
+     "life"
+    ],
+    "live": false,
+    "land": "life"
+   }
+  },
+  "desc": "Ground colour: sun (that is bright yellow); colour names: paper = cream / off-white, ink = near black or very dark navy, red = red, night = near black or very dark navy, sun = bright yellow, wine = dark red, accent = bright red, hot = bright red, blue = blue, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'SOMEBODY GAVE A' letters 165 points tall, colour ink; 'LIFE' letters 393 points tall, colour wine. What happens: camera punch, below the words a drawing: one hair-thin line lies still, doubles and doubles and floods the whole lower screen: from nothing to everything; its settings {\"at_words\": [1, 2, 3]}, words enter by slam.",
+  "seconds": 5.2
+ },
+ {
+  "i": 13,
+  "agent": "final_hold",
+  "code_faults": [],
+  "review_faults": [],
+  "tries": 1,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2
+    ]
+   ],
+   "stress": [
+    2
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "for that"
+    },
+    {
+     "say": "*spoon*.",
+     "colour": "red"
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  "desc": "Ground colour: paper (that is cream / off-white); colour names: paper = cream / off-white, ink = near black or very dark navy, red = red, night = near black or very dark navy, sun = bright yellow, wine = dark red, accent = bright red, hot = bright red, blue = blue, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'FOR THAT' letters 553 points tall, colour ink; 'SPOON.' letters 712 points tall, colour red. What happens: the lines appear as they are spoken.",
+  "seconds": 4.7
+ }
+]

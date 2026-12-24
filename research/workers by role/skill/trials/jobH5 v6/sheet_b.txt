@@ -1,0 +1,15 @@
+THE ONE THING of this video, keep it in mind: of 900,000 litres a day that come into the town, 500,000 go to houses, 300,000 to a factory and 100,000 are lost.
+You do not draw. Ready drawings exist. You only PLACE the eleven places in a flat world, and say for each narrator line what the camera shows and which pipes flow. Code draws, routes the pipes, fills the gauges, writes the numbers and moves the camera.
+
+WORLD: x grows to the right, y grows down. The screen is upright, so make the town tall: about 1500 wide and 2300 tall.
+THE PLACES (name: width x height). You give the CENTRE of each:
+ rain 420x160, hills 420x220, reservoir 340x220, works 320x220, tower 220x380, house1 190x190, house2 190x190, house3 190x190, factory 320x240, sewage 320x200, river 520x140.
+RULES for placing:
+ - the boxes of two places never overlap, and between any two there is a gap of at least 120 (pipes and written numbers need the room). Only rain may touch hills; rain is directly above hills.
+ - water goes downwards through the picture in this order: hills, reservoir, works, tower, (houses and factory), sewage, river.
+ - a pipe joins: hills-reservoir, reservoir-works, works-tower, tower-a house, tower-factory, a house-sewage, factory-sewage, sewage-river. Joined places should be near each other, with nothing standing between them.
+ - the three houses stand close together (but 120 apart).
+PIPES (only these names exist): p_stream, p_intake, p_lift, p_houses, p_factory, p_leak, p_drain, p_waste, p_out.
+LINES, what flows ("flows"): 2 p_stream; 3 and 4 p_intake; 5 p_lift; 6 and 7 p_houses; 8 p_factory; 9 p_leak and p_factory; 10 p_drain and p_waste; 11 p_out; 12 p_lift. No other pipe flows in those lines, and in lines 1 and 13 none.
+LINES, what the camera shows ("show"): the names the line speaks of, and only those, so they are large: place names, or "houses" for all three, or "p_leak" for the leaking pipe. Line 13: an empty list (whole town).
+ X is always with its companion: a line about the rain shows hills; a line about filling shows the place that fills.

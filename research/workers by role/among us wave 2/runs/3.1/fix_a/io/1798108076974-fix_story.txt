@@ -1,0 +1,32 @@
+### PROMPT
+You hold one thing for the whole video: WHAT HAPPENS and when.
+=== FILE map.json (given, do not repeat)
+{"rooms":[{"name":"REACTOR","col":0,"row":0,"props":["reactor","wires","tank"]},{"name":"MEDBAY","col":1,"row":0,"props":["bed","console"]},{"name":"NAVIGATION","col":2,"row":0,"props":["console","screen"]},{"name":"LOWERENG","col":0,"row":1,"props":["engine","wires"]},{"name":"CAFETERIA","col":1,"row":1,"props":["table","plant"]},{"name":"STORAGE","col":2,"row":1,"props":["crate","crate"]},{"name":"OXYGEN","col":0,"row":2,"props":["plant","tank"]},{"name":"ADMIN","col":1,"row":2,"props":["table","screen"]},{"name":"WEAPONS","col":2,"row":2,"props":["console","crate"]}],"links":[["REACTOR","MEDBAY"],["MEDBAY","NAVIGATION"],["REACTOR","LOWERENG"],["MEDBAY","CAFETERIA"],["NAVIGATION","STORAGE"],["LOWERENG","CAFETERIA"],["CAFETERIA","STORAGE"],["LOWERENG","OXYGEN"],["CAFETERIA","ADMIN"],["STORAGE","WEAPONS"],["OXYGEN","ADMIN"],["ADMIN","WEAPONS"]],"meeting":"CAFETERIA"}
+=== FILE cast.json (given, do not repeat)
+{"crew":[{"name":"ALEX","colour":"red"},{"name":"BEN","colour":"blue"},{"name":"CARA","colour":"green"},{"name":"DEV","colour":"yellow"},{"name":"ELLA","colour":"purple"},{"name":"FINN","colour":"orange"},{"name":"GIA","colour":"pink"},{"name":"HUGO","colour":"cyan"}],"impostor":"ALEX"}
+
+Write this file:
+FILE story.json: WHAT HAPPENS and at which second of a 60 s video. {
+"tasks":[{"who":"<name>","room":"<ROOM>","t0":<s>,"t1":<s>}, ...4 to 6, each a different person, never the impostor],
+"lights":{"off":<s>,"on":<s>},
+"kill1":{"t":<s>,"victim":"<name>","room":"<ROOM>"},
+"found":{"t":<s>,"by":"<name>"},
+"meeting":{"t":<s>},
+"votes":[{"t":<s>,"who":"<name>","for":"<name>"}, ...one for EVERY living person (7), the impostor too],
+"eject":{"t":<s>,"who":"<name>"},
+"kill2":{"t":<s>,"victim":"<name>","room":"<ROOM>"},
+"end":{"t":<s>} }
+Rules in order of time: tasks start at 3 s or later and last 2 to 8 s; all 4+ tasks end before the first kill (people need about 4 s to walk to a room,
+so a task starts around 5 to 8 s). lights off 10 to 18. kill1 1.5 to 5 s after the lights go off. lights on 1 to 4 s after kill1.
+found 0.5 to 7 s after the lights are on. meeting 1 to 3 s after found. first vote at least 4 s after the meeting; votes one by one; the last vote
+1.2 s or more before eject. eject.who is NOT the impostor, alive, and gets STRICTLY more votes than anyone else (nobody votes for himself,
+nobody for the dead). kill2 6 to 12 s after eject, victim another living crew member (not the thrown-out one), in a room that is not the meeting room.
+end at least 2.5 s after kill2 and at most 56. Kill rooms are never the meeting room.
+
+Your file now:
+{"tasks": [{"who": "BEN", "room": "STORAGE", "t0": 6, "t1": 11}, {"who": "CARA", "room": "MEDBAY", "t0": 6, "t1": 12}, {"who": "DEV", "room": "OXYGEN", "t0": 7, "t1": 13}, {"who": "FINN", "room": "REACTOR", "t0": 8, "t1": 13}], "lights": {"off": 12, "on": 18}, "kill1": {"t": 15, "victim": "GIA", "room": "WEAPONS"}, "found": {"t": 22, "by": "HUGO"}, "meeting": {"t": 24}, "votes": [{"t": 28, "who": "ALEX", "for": "CARA"}, {"t": 29, "who": "BEN", "for": "CARA"}, {"t": 30, "who": "CARA", "for": "ALEX"}, {"t": 31, "who": "DEV", "for": "BEN"}, {"t": 32, "who": "ELLA", "for": "BEN"}, {"t": 33, "who": "FINN", "for": "DEV"}, {"t": 34, "who": "HUGO", "for": "BEN"}], "eject": {"t": 36, "who": "BEN"}, "kill2": {"t": 44, "victim": "ELLA", "room": "LOWERENG"}, "end": {"t": 50}}
+
+The owner watched the video and says: "the kill should happen in another room".
+Everything the note does not touch stays letter for letter. Answer with the whole file.
+### ANSWER
+{"tasks": [{"who": "BEN", "room": "STORAGE", "t0": 6, "t1": 11}, {"who": "CARA", "room": "MEDBAY", "t0": 6, "t1": 12}, {"who": "DEV", "room": "OXYGEN", "t0": 7, "t1": 13}, {"who": "FINN", "room": "REACTOR", "t0": 8, "t1": 13}], "lights": {"off": 12, "on": 18}, "kill1": {"t": 15, "victim": "GIA", "room": "ADMIN"}, "found": {"t": 22, "by": "HUGO"}, "meeting": {"t": 24}, "votes": [{"t": 28, "who": "ALEX", "for": "CARA"}, {"t": 29, "who": "BEN", "for": "CARA"}, {"t": 30, "who": "CARA", "for": "ALEX"}, {"t": 31, "who": "DEV", "for": "BEN"}, {"t": 32, "who": "ELLA", "for": "BEN"}, {"t": 33, "who": "FINN", "for": "DEV"}, {"t": 34, "who": "HUGO", "for": "BEN"}], "eject": {"t": 36, "who": "BEN"}, "kill2": {"t": 44, "victim": "ELLA", "room": "LOWERENG"}, "end": {"t": 50}}

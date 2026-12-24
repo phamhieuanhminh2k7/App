@@ -1,0 +1,15 @@
+{
+ "set": "C",
+ "manager_model": "haiku",
+ "look": "onfault",
+ "first": 1,
+ "after1": 1,
+ "after2": 1,
+ "before_manager": 1,
+ "manager": {
+  "ok": false,
+  "role": "charts",
+  "change": "Hold the Norway 2019 pen stop (56%) on screen for the full time the narrator says \"twenty nineteen\" instead of the current 0.2 s at 10.7 s. Re-check that the line chart's stops match the narration timing."
+ },
+ "final": 1
+}

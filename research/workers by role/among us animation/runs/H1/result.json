@@ -1,0 +1,62 @@
+{
+ "faults_draft": [
+  {
+   "file": "events.json",
+   "type": "task place",
+   "msg": "the task spot (350,1100) is not inside the lab"
+  }
+ ],
+ "repairs_making": [
+  "story",
+  "movement"
+ ],
+ "faults_after_code": [],
+ "verdict": "OK",
+ "faults_made": [],
+ "faults_fix_first": [
+  {
+   "file": "paths.json",
+   "type": "through wall",
+   "msg": "red is in or through a wall at t=2.4 at (493,1166) (outside every room and corridor)"
+  },
+  {
+   "file": "paths.json",
+   "type": "through wall",
+   "msg": "blue is in or through a wall at t=2.8 at (320,992) (outside every room and corridor)"
+  },
+  {
+   "file": "paths.json",
+   "type": "kill room",
+   "msg": "at the kill t=10 red and blue must both be in power (red (300,1200), blue (350,1100))"
+  },
+  {
+   "file": "paths.json",
+   "type": "report far",
+   "msg": "at the report t=13 yellow (480,1050) must be in power within 220 of the body (350,1100)"
+  }
+ ],
+ "code_says_look_again": [
+  "movement"
+ ],
+ "fix_looked_again": [
+  "map",
+  "movement",
+  "show"
+ ],
+ "faults_fixed": [],
+ "make": {
+  "calls": 8,
+  "dollars": 0.04407,
+  "seconds": 413.8,
+  "manager_share": 0.13,
+  "max_input": 5723
+ },
+ "fix": {
+  "calls": 3,
+  "dollars": 0.02396,
+  "seconds": 218.1,
+  "manager_share": 0.0,
+  "max_input": 8416
+ },
+ "set": "H"
+}

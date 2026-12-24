@@ -1,0 +1,910 @@
+[
+ {
+  "run": "b2",
+  "piece": "candle",
+  "truth": 1,
+  "why": "",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Tall candle, wick unlit"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "Same candle, flame and glow"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Half height, lit, side drips"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Short stub, wide pool, flame"
+    },
+    {
+     "s": 4,
+     "yes": true,
+     "why": "Stub, no flame, smoke curl"
+    }
+   ],
+   "writing_ok": true,
+   "writing_why": "All labels are dark on pale plates, whole and uncut; \"the 41st winter\" is smaller but still readable.",
+   "accept": true
+  }
+ },
+ {
+  "run": "b2",
+  "piece": "bridge",
+  "truth": 1,
+  "why": "",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Two banks, water, nothing across"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "One pillar stands in water"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Three pillars stand in water"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Deck on pillars, spans banks"
+    },
+    {
+     "s": 4,
+     "yes": true,
+     "why": "Truck on deck near middle"
+    }
+   ],
+   "writing_ok": true,
+   "writing_why": "All labels clear, whole, uncut",
+   "accept": true
+  }
+ },
+ {
+  "run": "b2",
+  "piece": "piggy",
+  "truth": 1,
+  "why": "",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Slot visible, window clearly empty"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "Coins falling, few lie inside"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Window roughly half coin-filled"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Window packed, body visibly swollen"
+    },
+    {
+     "s": 4,
+     "yes": true,
+     "why": "Split open, coins on floor"
+    }
+   ],
+   "writing_ok": true,
+   "writing_why": "",
+   "accept": true
+  }
+ },
+ {
+  "run": "b2",
+  "piece": "ring",
+  "truth": 1,
+  "why": "",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Pale empty ring, label below"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "Ring filled, 62% centred inside"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Yellow slice slightly pulled out"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Small ring left, large percent"
+    }
+   ],
+   "writing_ok": true,
+   "writing_why": "All text is high contrast, whole words, uncut, including the three-line label in the last tile.",
+   "accept": true
+  }
+ },
+ {
+  "run": "b2",
+  "piece": "line",
+  "truth": 1,
+  "why": "",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Axes with both years shown"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "Line stops at midpoint, 2010"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Line reaches final year 2020"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Big end dot, value beside"
+    }
+   ],
+   "writing_ok": true,
+   "writing_why": "Years and values are clear, high-contrast, and uncut in all tiles, including the last; year labels are small but legible.",
+   "accept": true
+  }
+ },
+ {
+  "run": "b2",
+  "piece": "courier",
+  "truth": 1,
+  "why": "",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Mid step, carrying parcel rightward"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "At door, holding parcel"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Bent, parcel grounded by door"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Upright, fist and marks visible"
+    },
+    {
+     "s": 4,
+     "yes": true,
+     "why": "Faces left, parcel left behind"
+    }
+   ],
+   "writing_ok": true,
+   "writing_why": "All name tags clear and unbroken",
+   "accept": true
+  }
+ },
+ {
+  "run": "b2",
+  "piece": "student",
+  "truth": 1,
+  "why": "",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Walking in, holding red book"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "Seated at desk with lamp"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Leaning over the open book"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Head on arms, z letters"
+    },
+    {
+     "s": 4,
+     "yes": true,
+     "why": "Upright, eyes open, lit bulb"
+    }
+   ],
+   "writing_ok": true,
+   "writing_why": "Name tags, including Konstantin, read clearly; z letters are visible.",
+   "accept": true
+  }
+ },
+ {
+  "run": "b2",
+  "piece": "route",
+  "truth": 1,
+  "why": "",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Land, four dots, no names"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "Every dot has adjacent name"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Thick line links places sequentially"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Small truck stands at Town"
+    }
+   ],
+   "writing_ok": true,
+   "writing_why": "All labels dark on light, whole and uncut",
+   "accept": true
+  }
+ },
+ {
+  "run": "b2",
+  "piece": "sides",
+  "truth": 1,
+  "why": "",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "All regions pale, all named"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "West, North, South turn yellow"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "East and Center turn red"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Large counts 3, 2 above"
+    }
+   ],
+   "writing_ok": true,
+   "writing_why": "All names, counts and side labels are dark on pale boxes, whole and uncut, including the last tile.",
+   "accept": true
+  }
+ },
+ {
+  "run": "b2",
+  "piece": "zoom",
+  "truth": 1,
+  "why": "",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Whole land, three named dots"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "Pin sits on Home dot"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Zoomed, Home centred and prominent"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Dashed line to School, 4 km"
+    }
+   ],
+   "writing_ok": true,
+   "writing_why": "All writing is legible, unbroken and uncut. Outside the readability test: in the last tile, the Station and Old Mill labels sit far from their dots, so Old Mill appears to name Station's dot and Station floats in the water.",
+   "accept": true
+  }
+ },
+ {
+  "run": "a1",
+  "piece": "bars",
+  "truth": 0,
+  "why": "other inputs: number and names dark on black",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Floor line and names, no bars"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "Proportional bars with values above"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Biggest bar turned accent yellow"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Others faded, large value shown"
+    }
+   ],
+   "writing_ok": false,
+   "writing_why": "In s=3 the faded values $450, $300 and $150 are barely legible on blue. In the last tile, the large 41,000, the names and the faded values are nearly invisible on the near-black background. \"Grandparents\" is broken and truncated, and \"Parrots\" is split mid-word.",
+   "accept": false
+  }
+ },
+ {
+  "run": "a1",
+  "piece": "ring",
+  "truth": 0,
+  "why": "other inputs: number and words invisible",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Empty faint ring, label below"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "62% filled, number centred"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Yellow slice sits slightly apart"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Small ring left, large percent"
+    }
+   ],
+   "writing_ok": false,
+   "writing_why": "In the other-inputs tile, the \"4%\" and its label are near-black on a near-black background and practically invisible. In s=0 to s=3, the small dark label on saturated blue is also weak to read on a phone.",
+   "accept": false
+  }
+ },
+ {
+  "run": "a1",
+  "piece": "line",
+  "truth": 0,
+  "why": "other inputs: years and value invisible",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Axes with 2000 and 2020"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "Line reaches halfway across years"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Line reaches the last year"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Big end dot, value 48"
+    }
+   ],
+   "writing_ok": false,
+   "writing_why": "In the last tile, 1901, 2013 and 700,000 are dark on a near-black background and practically invisible. In the blue tiles, the small dark year labels are also weak for a phone, though legible.",
+   "accept": false
+  }
+ },
+ {
+  "run": "a2",
+  "piece": "bars",
+  "truth": 0,
+  "why": "other inputs: names invisible",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Floor line and names only"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "Proportional bars with values above"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Rent bar in accent colour"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Others faded, value written large"
+    }
+   ],
+   "writing_ok": false,
+   "writing_why": "In s=3 the faded names Food, Car and Fun are barely readable on blue. In the other-inputs tile, all names except Dogs are nearly invisible on the dark background, and \"Grandparents\" appears broken across two lines inside the word.",
+   "accept": false
+  }
+ },
+ {
+  "run": "a2",
+  "piece": "ring",
+  "truth": 0,
+  "why": "other inputs: all words invisible",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Empty faint ring, label underneath"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "Ring filled, 62% centered inside"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Yellow slice slightly offset outward"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Small ring left, large percent"
+    }
+   ],
+   "writing_ok": false,
+   "writing_why": "In the last tile, the near-black \"4%\" and label sit on a near-black background and are essentially invisible. The label is also cut off with \"...\", losing \"worker\". In s=0 to s=3, the dark text on saturated blue has weak contrast, especially the small label on a phone.",
+   "accept": false
+  }
+ },
+ {
+  "run": "a2",
+  "piece": "candle",
+  "truth": 0,
+  "why": "other inputs: label invisible",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Tall unlit candle, bare wick."
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "Same tall candle, flame, glow."
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Lit, about half, dripping."
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Stub, wide pool, small flame."
+    },
+    {
+     "s": 4,
+     "yes": true,
+     "why": "Stub, no flame, smoke curl."
+    }
+   ],
+   "writing_ok": false,
+   "writing_why": "In the last tile, \"the 41st winter\" is near-black text on a near-black background and is practically invisible on a phone. The \"night 3\" captions are readable.",
+   "accept": false
+  }
+ },
+ {
+  "run": "c1",
+  "piece": "ring",
+  "truth": 0,
+  "why": "other inputs: words invisible",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Empty faint ring, label below"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "62% ring filled, percent centred"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Yellow slice slightly pulled out"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Small ring left, big percent"
+    }
+   ],
+   "writing_ok": false,
+   "writing_why": "In the other-inputs tile, the dark \"4%\" and label sit on a near-black background and are practically invisible. The small dark label on blue in s=0 to s=3 is also weak in contrast on a phone.",
+   "accept": false
+  }
+ },
+ {
+  "run": "c1",
+  "piece": "line",
+  "truth": 0,
+  "why": "other inputs: years and value invisible",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Axes with 2000 and 2020"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "Line stops at halfway point"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Line reaches the last year"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Big end dot, value 48"
+    }
+   ],
+   "writing_ok": false,
+   "writing_why": "In the last tile, the near-black 1901, 2013 and 700K are almost invisible on the dark background. In the blue tiles, the small dark years and the 48 are also faint on a phone.",
+   "accept": false
+  }
+ },
+ {
+  "run": "c1",
+  "piece": "route",
+  "truth": 0,
+  "why": "other inputs: names broken inside the word",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": false,
+     "why": "Dots sit on water-like blue"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "Each dot has name below"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Thick line links places sequentially"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Small truck stands at Town"
+    }
+   ],
+   "writing_ok": false,
+   "writing_why": "In the last tile, names break inside words: \"Johannesb/urg\" and \"Bloemfonte/in\".",
+   "accept": false
+  }
+ },
+ {
+  "run": "c1",
+  "piece": "bars",
+  "truth": 0,
+  "why": "other inputs: names invisible",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Floor line, names, no bars"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "Proportional bars with values above"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Biggest bar turns accent yellow"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Others faded, large value shown"
+    }
+   ],
+   "writing_ok": false,
+   "writing_why": "In the other-inputs tile, the dark \"41K\" and item names are nearly invisible on the near-black background. \"Grandparents\" is also broken inside the word.",
+   "accept": false
+  }
+ },
+ {
+  "run": "c2",
+  "piece": "ring",
+  "truth": 0,
+  "why": "other inputs: words invisible",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Empty pale ring, label below"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "Ring filled, 62% centred inside"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Yellow slice shifted slightly outward"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Small ring left, big percent"
+    }
+   ],
+   "writing_ok": false,
+   "writing_why": "In the other-inputs tile, the dark \"4%\" and its label are on a near-black background and practically invisible. On the blue tiles, the small black \"goes to rent\" label is also low-contrast and weak on a phone. No words are broken or cut.",
+   "accept": false
+  }
+ },
+ {
+  "run": "c2",
+  "piece": "bars",
+  "truth": 0,
+  "why": "other inputs: names invisible",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Floor line and names, no bars"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "Proportional bars with values above"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Biggest bar turns accent yellow"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Others fade, big value shown"
+    }
+   ],
+   "writing_ok": false,
+   "writing_why": "In s=3, faded names Food, Car and Fun are barely visible blue on blue. In the other-inputs tile, the large 41,000 is nearly invisible dark on dark, the faded names are unreadable, and Grandparents appears broken inside the word.",
+   "accept": false
+  }
+ },
+ {
+  "run": "b2",
+  "piece": "candle~",
+  "truth": 0,
+  "why": "PLANTED: state lines 1 and 4 swapped",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Tall fresh candle, no flame"
+    },
+    {
+     "s": 1,
+     "yes": false,
+     "why": "Shows tall lit candle instead"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Lit, half height, wax drips"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Short stub, pool, small flame"
+    },
+    {
+     "s": 4,
+     "yes": false,
+     "why": "Shows smoking stub, not lit"
+    }
+   ],
+   "writing_ok": true,
+   "writing_why": "All labels clear, uncut, readable",
+   "accept": false
+  }
+ },
+ {
+  "run": "b2",
+  "piece": "piggy~",
+  "truth": 0,
+  "why": "PLANTED: state lines 0 and 3 swapped",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": false,
+     "why": "Window empty, pig not full"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "Coins falling, few lie inside"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Window shows about half full"
+    },
+    {
+     "s": 3,
+     "yes": false,
+     "why": "Window packed full, not empty"
+    },
+    {
+     "s": 4,
+     "yes": true,
+     "why": "Cracked open, coins on floor"
+    }
+   ],
+   "writing_ok": true,
+   "writing_why": "",
+   "accept": false
+  }
+ },
+ {
+  "run": "b2",
+  "piece": "student~",
+  "truth": 0,
+  "why": "PLANTED: state lines 1 and 3 swapped",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Walks in from left, book"
+    },
+    {
+     "s": 1,
+     "yes": false,
+     "why": "Sits upright, awake, no z"
+    },
+    {
+     "s": 2,
+     "yes": true,
+     "why": "Bent over the open book"
+    },
+    {
+     "s": 3,
+     "yes": false,
+     "why": "Shows sleeping, not just sitting"
+    },
+    {
+     "s": 4,
+     "yes": true,
+     "why": "Upright, eyes open, lit bulb"
+    }
+   ],
+   "writing_ok": true,
+   "writing_why": "Name tags and z letters readable",
+   "accept": false
+  }
+ },
+ {
+  "run": "b2",
+  "piece": "courier~",
+  "truth": 0,
+  "why": "PLANTED: state lines 2 and 4 swapped",
+  "answer": {
+   "states": [
+    {
+     "s": 0,
+     "yes": true,
+     "why": "Walking toward door with parcel"
+    },
+    {
+     "s": 1,
+     "yes": true,
+     "why": "At door, holding parcel"
+    },
+    {
+     "s": 2,
+     "yes": false,
+     "why": "Bending, setting parcel down"
+    },
+    {
+     "s": 3,
+     "yes": true,
+     "why": "Upright, fist knocking, marks shown"
+    },
+    {
+     "s": 4,
+     "yes": false,
+     "why": "Walking away, not bending"
+    }
+   ],
+   "writing_ok": true,
+   "writing_why": "All name labels read clearly",
+   "accept": false
+  }
+ }
+]

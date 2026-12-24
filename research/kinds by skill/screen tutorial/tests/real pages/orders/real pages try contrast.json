@@ -1,0 +1,31 @@
+{
+ "title": "contrast",
+ "start": "https://webaim.org/resources/contrastchecker/",
+ "stage": [
+  700,
+  770
+ ],
+ "ready": "#Hex1",
+ "steps": [
+  {
+   "say": "Go down to the *colours* you want to compare here.",
+   "do": "scroll",
+   "at": "body",
+   "by": [
+    0,
+    420
+   ]
+  },
+  {
+   "say": "Type your *text colour* here, a light grey.",
+   "do": "type",
+   "at": "#Hex1",
+   "see": {
+    "js": "document.querySelector('#Hex1').value=='AAAAAA' && /2\\.3\\d/.test(document.body.innerText)"
+   },
+   "words": "AAAAAA",
+   "enter": true,
+   "look": "all"
+  }
+ ]
+}

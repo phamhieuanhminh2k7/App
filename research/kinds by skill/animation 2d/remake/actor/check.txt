@@ -1,0 +1,13 @@
+48.3 s, 1449 pictures, 15 scenes of 1.6 to 4.7 s; movement 3.16 (mean change of a picture)
+11 things to look at:
+JUMP  4.47-4.53 s  scene 2: "dog" changes its size at once, 0.72 to 0.28
+JUMP  4.53-4.60 s  scene 2: "dog" changes its size at once, 0.25 to 0.64
+HALF OUT  8.00-9.53 s  scene 3: "tree" rests with 17% of it outside the picture
+WORDS AT THE EDGE  24.03-24.17 s  scene 7: "2." is 221 points too near the edge or outside
+WORDS AT THE EDGE  24.03-24.20 s  scene 7: "1." is 431 points too near the edge or outside
+WORDS AT THE EDGE  24.03-24.23 s  scene 7: "Not dying" is 618 points too near the edge or outside
+HALF OUT  38.43-39.80 s  scene 13: "tree" rests with 24% of it outside the picture
+THERE AT ONCE  41.93-42.00 s  scene 14: "bud" stands there from one picture to the next; pop() or out() brings it
+EARLY  41.97-42.17 s  scene 14: "bud" has landed at 42.13, its word begins at 43.82
+STOP AND GO  42.37-42.47 s  scene 14: "bud" stops in the middle of its way and goes on; keys() stops at every value: use glide()
+OVER EACH OTHER  43.40-44.50 s  scene 14: "bud" and "tree" cover each other by 55% (of the smaller one)

@@ -1,0 +1,1 @@
+{"ok": false, "role": "marks", "change": "Move the Lisbon, Cape of Good Hope and Malindi dots and their names inside x 40-1040 and y 180-1150, so none is cut off at the picture edge. Keep every label clear of the subtitle band y 1180-1320, and keep labels off each other."}

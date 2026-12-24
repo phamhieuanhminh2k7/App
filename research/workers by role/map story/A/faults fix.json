@@ -1,0 +1,48 @@
+{
+ "faults": [
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "all",
+   "text": "ONE OVER THE OTHER: thing 6 (measure \"8,800 km\") and thing 2 (dot \"Lisbon\") at 4.3 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "all",
+   "text": "CUT OFF: thing 8 (label \"Atlantic\") at 10.8 s runs over the edge of the picture (x 15-245, y 611-662; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "all",
+   "text": "CUT OFF: thing 11 (label \"April 1498\") at 14.0 s runs over the edge of the picture (x 740-1050, y -25-58; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "all",
+   "text": "CUT OFF: thing 5 (dot \"Calicut\") at 14.3 s runs over the edge of the picture (x 1096-1276, y 441-493; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "all",
+   "text": "ONE OVER THE OTHER: thing 13 (icon) and thing 11 (label \"April 1498\") at 16.0 s"
+  },
+  {
+   "kind": "the moving ship is out of the picture",
+   "owner": "all",
+   "text": "the ship is outside the picture for 2 s of its way, first at 11 s"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 1987,
+   "x": 540,
+   "y": 800
+  },
+  {
+   "t": 13.1,
+   "wide": 1966,
+   "x": 540,
+   "y": 800
+  }
+ ]
+}

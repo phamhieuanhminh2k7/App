@@ -1,0 +1,11 @@
+## grid_1 = cut 180759a1 grid 1.jpg
+1 | nothing small
+
+## grid_2 = cut 180759a1 grid 2.jpg
+1 | nothing small
+
+## grid_3 = cut 180759a1 grid 3.jpg
+1 | nothing small
+
+## grid_4 = cut 180759a1 grid 4.jpg
+1 | nothing small

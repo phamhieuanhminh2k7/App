@@ -1,0 +1,14 @@
+{"title": "Make an SVG lighter", "start": "https://jakearchibald.github.io/svgomg/", "stage": [520, 580], "ready": "text=Demo",
+ "open": {"say": "Make a drawing lighter without spoiling it.", "show": 6},
+ "steps": [
+  {"say": "Bring in the *Demo* drawing.", "do": "click", "at": "text=Demo", "see": {"js": "document.body.innerText.includes('%')"}, "look": "all"},
+  {"say": "Close the notice with *DISMISS*.", "do": "click", "at": "text=DISMISS", "see": {"gone": "text=DISMISS"}, "look": "all", "hold": 0.3},
+  {"say": "Read how much lighter it is.", "do": "look", "see": {"js": "document.body.innerText.includes('%')"}, "look": "all",
+   "marks": [{"at": "text=Download", "label": "sizes and percent", "side": "above"}]},
+  {"say": "Scroll to *Number precision*.", "do": "scroll", "at": "text=Number precision 3", "to": "text=Number precision 3", "see": {"js": "(() => { const r = document.querySelector('input[type=range]').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })()"}, "look": "all"},
+  {"say": "Slide *Number precision* down to zero.", "do": "drag", "at": "has=Number precision", "point": [0.385, 0.7], "by": [-190, 0], "see": {"js": "document.querySelector('input[type=range]').value === '0'"}, "look": "all", "good": false},
+  {"say": "Scroll back: the drawing is damaged.", "do": "scroll", "at": "has=Number precision", "by": [0, -900], "see": {"js": "document.querySelector('input[type=range]').getBoundingClientRect().top >= innerHeight"}, "look": "all"},
+  {"say": "Return to *Number precision*.", "do": "scroll", "at": "has=Number precision", "to": "has=Number precision", "see": {"js": "(() => { const r = document.querySelector('input[type=range]').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })()"}, "look": "all"},
+  {"say": "Set *Number precision* back to 3.", "do": "drag", "at": "has=Number precision", "point": [0.04, 0.7], "by": [174, 0], "see": {"js": "document.querySelector('input[type=range]').value === '3'"}, "look": "all", "good": true},
+  {"say": "The drawing is clean again.", "do": "scroll", "at": "has=Number precision", "by": [0, -900], "see": {"js": "document.querySelector('input[type=range]').getBoundingClientRect().top >= innerHeight"}, "look": "all"}
+ ]}

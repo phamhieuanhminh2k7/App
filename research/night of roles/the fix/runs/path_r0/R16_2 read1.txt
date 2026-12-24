@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "nothing", "target": "thing", "name": null, "moments": [], "how": "make the beekeeper stand on the other side", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": "This video has no beekeeper, so there is nothing to move."}

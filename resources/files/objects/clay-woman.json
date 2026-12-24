@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "clay-woman.png",
+  "picture": [
+   504,
+   1024
+  ],
+  "stands": [
+   210.1,
+   930.6
+  ],
+  "object": [
+   63,
+   63,
+   352,
+   961
+  ],
+  "faces": "almost straight at the viewer"
+ },
+ "turned": {
+  "file": "clay-woman-turned.png",
+  "picture": [
+   524,
+   1024
+  ],
+  "stands": [
+   218.6,
+   915.3
+  ],
+  "object": [
+   63,
+   63,
+   373,
+   961
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

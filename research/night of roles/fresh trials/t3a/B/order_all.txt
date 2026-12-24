@@ -1,0 +1,20 @@
+Write one complete self-contained HTML page that is a 20 second silent animated weather map, upright 1080x1920. Answer with only the HTML, starting <!DOCTYPE html>.
+
+THE ORDER: "20 seconds: a made-up island with four towns (Aro north, Bex east, Cole south, Dun west). A rain front moves west to east over the video. Temperatures: Aro 12, Bex 15, Cole 18, Dun 11. Icons change from sun to rain as the front passes each town."
+THE ONE THING: a rain front crosses the island from west to east, so Dun gets rain first and Bex last.
+It must be: rain reaches Dun first and Bex last; a town's icon changes when the front is over that town; temperatures by their towns; all inside the island. No sound. Make it look good: a real-looking made-up coast, drawn sun and rain icons, a rain front one can see moving with falling rain.
+
+HOW THE PAGE IS DRIVEN (a program films it):
+- one <canvas width="1080" height="1920">, shown at any CSS size. Everything is drawn on it. No external files, fonts or libraries. Font: Arial.
+- window.seek(t): draws the whole frame for second t (0 to 20). The same t always gives the same picture (no Math.random without a fixed seed, no dependence on earlier calls, no timers needed).
+- window.state(t): returns {front_x: x px of the front's leading edge at t, towns: {"Aro":{"x":..,"y":..,"icon":"sun"|"rain"}, "Bex":..,"Cole":..,"Dun":..}, island: [[x,y],...the coast polygon in canvas px]}.
+- every word and number is drawn with ctx.fillText.
+
+LIMITS (a program checks each, at every 0.1 s):
+- the four names and the four temperatures (written like 12°) are on screen the whole time; no other number appears anywhere.
+- names at least 55 px font, temperatures at least 70 px. No word overlaps another word or a town's weather icon. All words whole inside the frame and inside the island.
+- each temperature is nearer to its own town point than to any other town. All town points inside the island.
+- the island is at least 900 px wide and 1100 px tall. Aro has the smallest y, Cole the largest y, Bex the largest x, Dun the smallest x.
+- front_x only grows. At t=0 every icon is sun, at t=20 every icon is rain. A town shows rain exactly when front_x >= its x (30 px tolerance). The first change (Dun) is after 1.5 s, the last (Bex) before 18 s.
+- the picture is never unchanged for 3 s.
+Check your answer against every rule before you give it.

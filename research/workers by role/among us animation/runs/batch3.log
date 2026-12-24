@@ -1,0 +1,8 @@
+o2-E1: draft 0 made 0 fixed 1 | make $0.14018 302.2s 8 calls mgr 0.84 | fix $0.02314 251.0s ['map', 'story', 'movement', 'camera']
+o2-D1: draft 0 made 0 fixed 0 | make $0.10374 497.7s 8 calls mgr 0.63 | fix $0.03445 319.7s ['map', 'movement', 'camera']
+o2-N1: draft 0 made 0 fixed 0 | make $0.07651 386.3s 5 calls mgr 0.5 | fix $0.05062 465.3s ['map', 'movement', 'show']
+o2-F1: draft 0 made 0 fixed 0 | make $0.09273 459.1s 6 calls mgr 0.53 | fix $0.04574 438.2s ['space', 'motion']
+o2-G2: draft 8 made 0 fixed 1 | make $0.09444 645.8s 12 calls mgr 0.67 | fix $0.02783 290.9s ['map', 'route', 'words', 'route', 'camera', 'words']
+o2-C2: draft 0 made 0 fixed 0 | make $0.091 650.8s 6 calls mgr 0.52 | fix $0.04199 367.3s ['map', 'movement', 'show']
+o2-CL1: draft 7 made 0 fixed 0 | make $0.13692 882.2s 11 calls mgr 0.44 | fix $0.03431 290.9s ['map', 'movement', 'show']
+o2-H1: draft 1 made 1 fixed 1 | make $0.08563 870.1s 10 calls mgr 0.11 | fix $0.05723 489.5s ['map', 'movement', 'show', 'movement', 'show']

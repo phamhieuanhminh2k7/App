@@ -1,0 +1,7 @@
+The path was really walked on the page. After every act:
+1. click "text=Demo" worked. New: nothing with a name. Gone: text=DISMISS
+2. look ".results" worked. New: nothing with a name. Gone: nothing
+3. drag "has=Number precision" worked. New: text=Number precision 0. Gone: text=Number precision 3
+4. look ".results" worked. New: nothing with a name. Gone: nothing
+5. click "has=Number precision" worked. New: text=Number precision 3. Gone: text=Number precision 0
+6. look ".results" worked. New: nothing with a name. Gone: nothing

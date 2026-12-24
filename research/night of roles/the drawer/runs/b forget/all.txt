@@ -1,0 +1,184 @@
+=== ice
+def draw(k, s, t, c):
+    w = state(s, [420, 230, 600, 600])
+    h = state(s, [420, 130, 580, 580])
+    th = state(s, [22, 22, 48, 48])
+    radii = [
+        state(s, [0, 100, 0, 0]),
+        state(s, [0, 100, 0, 170]),
+        state(s, [0, 40, 0, 0]),
+        state(s, [0, 40, 0, 0]),
+    ]
+    floor = 300
+
+    def shape(x0, y0, x1, y1, rs):
+        limit = min(x1 - x0, y1 - y0) / 2
+        corners = [(x0, y0, 1, 1, 180), (x1, y0, -1, 1, 270),
+                   (x1, y1, -1, -1, 0), (x0, y1, 1, -1, 90)]
+        pts = []
+        for (x, y, dx, dy, a), r in zip(corners, rs):
+            r = max(0, min(r, limit))
+            for i in range(9):
+                q = math.radians(a + i * 90 / 8)
+                pts.append((x + dx * r + r * math.cos(q), y + dy * r + r * math.sin(q)))
+        return pts
+
+    k.line(-460, floor, 460, floor, 22, "ink")
+    pw = state(s, [0, 410, 0, 0])
+    ph = state(s, [0, 60, 0, 0])
+    if pw > 1:
+        for grow, col in ((16, "ink"), (0, "second")):
+            k.poly([((pw + grow) * math.cos(i * math.pi / 30),
+                     floor + 15 + (ph + grow) * math.sin(i * math.pi / 30)) for i in range(60)], col)
+
+    bottom = floor + state(s, [0, 20, 0, 0])
+    x0, x1, y0 = -w / 2, w / 2, bottom - h
+    k.poly(shape(x0, y0, x1, bottom, radii), "ink")
+    k.poly(shape(x0 + th, y0 + th, x1 - th, bottom - th, [r - th for r in radii]), "paper")
+    shine = 0.9 + 0.1 * math.sin(t * 2)
+    k.line(x0 + w * 0.2, y0 + h * 0.3, x0 + w * 0.2, y0 + h * 0.62, w * 0.06, "second", alpha=shine)
+    k.line(x0 + w * 0.2, y0 + h * 0.76, x0 + w * 0.2, y0 + h * 0.78, w * 0.06, "second", alpha=shine)
+
+    d = clamp(s - 2)
+    if d > 0:
+        x, y, r = 400, 80 + 6 * math.sin(t * 2), 48 * d
+        k.poly([(x, y - r * 2.3), (x + r * 0.95, y - r * 0.35), (x - r * 0.95, y - r * 0.35)], "second", alpha=d)
+        k.circle(x, y, r, "second", alpha=d)
+
+=== brain
+def draw(k, s, t, c):
+    blobs = [(-220, -100, 150), (-90, -200, 170), (110, -200, 170), (240, -90, 145),
+             (120, 0, 140), (-110, -10, 150), (0, -100, 220), (220, 50, 95)]
+    k.line(80, 60, 120, 210, 100, "ink")
+    for x, y, r in blobs:
+        k.circle(x, y, r + 22, "ink")
+    k.line(80, 60, 120, 210, 60, "paper")
+    for x, y, r in blobs:
+        k.circle(x, y, r, "paper")
+
+    for x, y, r, a in [(-250, -130, 85, 160), (-100, -255, 90, 200), (120, -255, 90, 230),
+                       (260, -110, 80, 280), (-150, 40, 75, 40)]:
+        k.ring(x, y, r, r * 0.8, 20, "third", part=0.4, start=a)
+    k.ring(215, 70, 65, 40, 20, "third", part=0.55, start=0)
+
+    stay = [(-260, -110), (-160, -230), (10, -290), (180, -240), (280, -110)]
+    fall = [(-230, 20), (-120, 40), (-10, 40), (110, 20), (210, -30)]
+    ends = [(-310, 300), (-180, 390), (-50, 300), (220, 390), (320, 270)]
+
+    def grey(x, y, i, a):
+        if a <= 0:
+            return
+        a *= 0.5
+        if i % 3 == 0:
+            k.circle(x, y, 34, "ink", alpha=a)
+        elif i % 3 == 1:
+            k.rect(x, y, 60, 60, "ink", turn=20 + 30 * i, alpha=a, round=8)
+        else:
+            k.poly([(x, y - 40), (x + 38, y + 28), (x - 38, y + 28)], "ink", alpha=a)
+
+    for i, (x, y) in enumerate(stay):
+        grey(x, state(s, [y, y, 440]) + 3 * math.sin(t * 2 + i), i, state(s, [1, 1, 0]))
+    for i, (x, y) in enumerate(fall):
+        ex, ey = ends[i]
+        grey(state(s, [x, ex, ex]), state(s, [y, ey, 455]), i + 1, state(s, [1, 1, 0]))
+
+    r = state(s, [80, 90, 170]) * (1 + 0.04 * math.sin(t * 3))
+    cy = -110
+
+    def star(rad, col):
+        pts = []
+        for i in range(10):
+            q = math.radians(-90 + i * 36)
+            d = rad if i % 2 == 0 else rad * 0.48
+            pts.append((d * math.cos(q), cy + d * math.sin(q)))
+        k.poly(pts, col)
+
+    star(r + 18, "ink")
+    star(r, "accent")
+
+=== book
+def draw(k, s, t, c):
+    p = soft(clamp(s))
+    q = clamp(s - 1)
+    sx = lerp(0, 220, p)
+    cy = state(s, [0, 0, 200])
+    h = 240
+    W = 440
+
+    k.rect(sx - W / 2 - 8, cy + 14, W + 36, 2 * h + 44, "ink", round=24)
+    k.rect(sx - W / 2 - 4, cy, W + 14, 2 * h + 20, "accent", round=16)
+    k.rect(sx - W / 2 + 6, cy - 6, W - 30, 2 * h - 26, "paper", round=10)
+    for i in range(5):
+        y = cy - 150 + i * 72
+        k.line(sx - W + 70, y, sx - 60, y, 20, "ink", alpha=0.35)
+
+    co = math.cos(math.pi * p)
+    edge = sx + W * co
+    lift = -70 * math.sin(math.pi * p)
+
+    def leaf(a, b, pad, col, alpha=1):
+        xa = sx + (edge - sx) * a
+        xb = sx + (edge - sx) * b
+        k.poly([(xa, cy - h - pad + lift * a), (xb, cy - h - pad + lift * b),
+                (xb, cy + h + pad + lift * b), (xa, cy + h + pad + lift * a)], col, alpha=alpha)
+
+    leaf(0, 1.035, 24, "ink")
+    leaf(0, 1.015, 10, "accent")
+    if co >= 0:
+        leaf(0.015, 0.95, -16, "paper")
+        for i in range(5):
+            y = -150 + i * 72
+            k.line(sx + (edge - sx) * 0.13, cy + y + lift * 0.13,
+                   sx + (edge - sx) * 0.84, cy + y + lift * 0.84, 20, "ink", alpha=0.35 * co)
+    else:
+        leaf(0.87, 0.9, 10, "ink", 0.5)
+    k.line(sx, cy - h - 10, sx, cy + h + 10, 22, "ink")
+
+    if q > 0:
+        e = ease_out(q)
+        x = 0
+        y = lerp(cy, -250, e) + 8 * math.sin(t * 2) * q
+        m = lerp(0.2, 1, e)
+        lit = clamp(q * 2 - 1)
+        k.circle(x, y, 185 * m, "second", alpha=0.25 * lit)
+        for a in (-180, -135, -90, -45, 0):
+            u, v = math.cos(math.radians(a)), math.sin(math.radians(a))
+            k.line(x + u * 155 * m, y + v * 155 * m, x + u * 205 * m, y + v * 205 * m,
+                   24 * m, "second", alpha=lit)
+        k.circle(x, y, 128 * m, "ink", alpha=q)
+        k.rect(x, y + 130 * m, 120 * m, 110 * m, "ink", alpha=q, round=20 * m)
+        k.circle(x, y, 106 * m, "paper", alpha=q)
+        k.circle(x, y, 106 * m, "second", alpha=lit)
+        k.rect(x, y + 112 * m, 76 * m, 40 * m, "paper", alpha=q)
+        k.line(x - 75 * m, y - 20 * m, x - 35 * m, y - 70 * m, 22 * m, "paper", alpha=q)
+        k.line(x - 40 * m, y + 148 * m, x + 40 * m, y + 148 * m, 20 * m, "paper", alpha=q)
+
+=== days
+def draw(k, s, t, c):
+    q = soft(clamp(s))
+    p = soft(clamp(s - 1))
+    side = lerp(640, 240, p)
+    th = lerp(32, 22, p)
+    spots = [(-280, -280), (0, -280), (280, -280),
+             (-280, 0), (0, 0), (280, 0),
+             (-280, 280)]
+
+    def sun(x, y, m, a):
+        pulse = 1 + 0.04 * math.sin(t * 2)
+        for i in range(8):
+            g = math.radians(i * 45)
+            u, v = math.cos(g), math.sin(g)
+            k.line(x + u * 165 * m * pulse, y + v * 165 * m * pulse,
+                   x + u * 225 * m * pulse, y + v * 225 * m * pulse, 44 * m, "accent", alpha=a)
+        k.circle(x, y, 120 * m, "accent", alpha=a)
+
+    for i in range(6, -1, -1):
+        if i > 0 and p <= 0:
+            continue
+        x = lerp(0, spots[i][0], p)
+        y = lerp(0, spots[i][1], p)
+        k.rect(x, y, side, side, "ink", round=side * 0.08)
+        k.rect(x, y, side - 2 * th, side - 2 * th, "ground", round=side * 0.05)
+        k.rect(x, y, side - 2 * th, side - 2 * th, "paper", alpha=q, round=side * 0.05)
+        if q > 0:
+            sun(x, y + lerp(380, 0, q) * (1 - p), side / 640 * lerp(0.6, 1, q), q)

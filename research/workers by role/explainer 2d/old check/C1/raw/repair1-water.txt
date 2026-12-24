@@ -1,0 +1,59 @@
+```js
+function draw(g, t) {
+  const W = S.col.water;
+
+  // local smoothstep (the state helper is not visible in this file)
+  const wsm = (x, a, b) => {
+    if (x <= a) return 0;
+    if (x >= b) return 1;
+    const u = (x - a) / (b - a);
+    return u * u * (3 - 2 * u);
+  };
+
+  // same state numbers as the sheet, computed locally
+  const tankFull = S.geo.tankFull, tankLow = S.geo.tankLow;
+  const tankK = x => {
+    const span = tankFull - tankLow;
+    return tankFull - span * wsm(x, 6.0, 8.4) + span * wsm(x, 17.2, 19.6);
+  };
+  const bowlK = x => {
+    const rest = S.geo.bowlRest, high = S.geo.bowlHigh, low = S.geo.bowlLow;
+    return rest + (high - rest) * wsm(x, 6.0, 8.4) - (high - low) * wsm(x, 11.8, 13.9);
+  };
+  const pipeK = x => S.geo.pipeRest + 0.45 * wsm(x, 8.8, 11.4) - 0.6 * wsm(x, 11.8, 13.9);
+  const tapOpen = x => wsm(x, 14.0, 14.3) - wsm(x, 19.2, 19.6);
+
+  // tank water: goes down at 6-8.4 s, up at 17.2-19.6 s
+  g.at({ id: "tankwater" }, g => {
+    level(g, S.geo.tankPts, { k: tankK(t), color: W });
+  });
+
+  // bowl water: rises at 6-8.4 s, drains at 11.8-13.9 s, falling water while the flush runs
+  g.at({ id: "bowlwater" }, g => {
+    level(g, S.geo.bowl, { k: bowlK(t), color: W });
+    const falling = wsm(t, 5.9, 6.1) - wsm(t, 8.4, 8.6);
+    if (falling > 0.001) {
+      g.line(S.geo.down.pts, { w: S.geo.down.w - 10, color: W, line: 0, draw: falling });
+    }
+  });
+
+  // pipe water: climbs into the bent pipe at 8.8-11.4 s, pulled away at 11.8-13.9 s
+  const pk = pipeK(t);
+  g.at({ id: "pipewater" }, g => {
+    if (pk > 0.001) {
+      g.line(S.geo.pipe.pts, { w: S.geo.pipe.w - 14, color: W, line: 0, draw: pk });
+    }
+  });
+
+  // tap stream: only while the tap is open (14.0 to 19.9 s)
+  if (t >= 14.0 && t < 19.9) {
+    const open = tapOpen(t);
+    if (open > 0.001) {
+      const yEnd = 854 - tankK(t) * 368;
+      g.at({ id: "tapflow" }, g => {
+        g.line([[225, 520], [225, yEnd]], { w: 14, color: W, line: 0, draw: open });
+      });
+    }
+  }
+}
+```

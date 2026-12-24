@@ -1,0 +1,13 @@
+[[1,0,4,"Nine at night. The station is quiet: two trucks, five firefighters.",["station"]],
+[2,4,9,"Two red helmets, two yellow, and the chief in white.",["R1","R2","Y1","Y2","C"]],
+[3,9,13.5,"Then the alarm lamp starts to flash.",["lamp"]],
+[4,13.5,18,"One by one they slide down the pole.",["pole"]],
+[5,18,22.5,"The map shows the way: the bakery on Mill Street is burning.",["map"]],
+[6,22.5,27.5,"Both trucks roll out and race across town.",["truck1","truck2"]],
+[7,27.5,32,"At the bakery, flames climb out of the windows.",["bakery","fire"]],
+[8,32,37,"A yellow helmet joins the hose to the hydrant.",["hydrant","Y1"]],
+[9,37,42,"Water on! The red helmets hit the fire, and it shrinks.",["fire","R1","R2"]],
+[10,42,46.5,"But look: a cat is stuck on the roof.",["cat"]],
+[11,46.5,52,"The chief climbs up and carries it down.",["C","cat"]],
+[12,52,56,"The last flame is out.",["bakery"]],
+[13,56,60,"Before midnight they are home again.",["station"]]]

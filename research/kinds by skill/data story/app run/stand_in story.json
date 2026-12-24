@@ -1,0 +1,13 @@
+{"source": "Our World in Data, from IEA Global EV Outlook", "foot": {"strip": "nor"},
+ "beats": [
+ {"line": 1, "paper": "night", "title": "New cars in *Norway*\nwith a plug", "picture": {"kind": "number", "value": "nor.2025", "unit": "%", "note": "of those sold in 2025", "say": "ninety-seven"}},
+ {"line": 2, "paper": "cream", "title": "Fourteen years earlier", "picture": {"kind": "hundred", "thing": "dot", "unit": "%", "steps": [{"value": "nor.2011", "note": "of new cars in 2011", "on": "one"}]}},
+ {"line": 3, "paper": "night", "title": "How does a country\nchange its mind?", "picture": {"kind": "line", "hero": "nor", "others": ["wrl", "chn"], "unit": "%", "top": 100, "ticks": [50, 100], "stops": [{"year": 2011}, {"year": 2015, "on": "twenty-two", "line": 4, "keep": true}, {"year": 2019, "on": "Fifty-six", "keep": true}, {"year": 2020, "on": "seventy-five", "line": 5}], "marks": [{"kind": "band", "from": 2015, "to": 2019, "text": "it tips", "on": "tipped", "until": "One year later"}]}},
+ {"line": 4, "paper": "night", "title": "Slowly, at first", "picture": "same"},
+ {"line": 5, "paper": "night", "title": "Then it *tipped*", "picture": "same"},
+ {"line": 6, "paper": "slate", "title": "In that same year", "picture": {"kind": "columns", "unit": "%", "bars": [{"name": "Norway 2020", "value": "nor.2020", "hero": true}, {"name": "World 2020", "value": "wrl.2020", "on": "four"}, {"name": "China 2020", "value": "chn.2020", "on": "Not even six"}]}},
+ {"line": 7, "paper": "slate", "title": "And China?", "picture": "same"},
+ {"line": 8, "from": "But five", "paper": "black", "title": "China, five years later", "picture": {"kind": "number", "value": "chn.2025", "unit": "%", "note": "of new cars in China, 2025", "on": "fifty-three", "thing": "dot"}},
+ {"line": 9, "paper": "black", "title": "From 6 to over 50 of 100", "picture": {"kind": "line", "hero": "nor", "others": ["chn"], "unit": "%", "top": 100, "ticks": [50, 100], "stops": [{"year": 2013}, {"year": 2019, "on": "six years", "keep": true}, {"year": 2025, "on": "five"}]}},
+ {"line": 10, "paper": "ice", "title": "New cars sold,\nnot all on the road", "picture": {"kind": "columns", "unit": "%", "bars": [{"name": "World", "value": "wrl.2025"}, {"name": "China", "value": "chn.2025"}, {"name": "Norway", "value": "nor.2025", "hero": true}]}}],
+ "allow": ["100", "6", "50"]}

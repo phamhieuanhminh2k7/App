@@ -1,0 +1,7 @@
+[
+ {
+  "type": "does not build",
+  "screen": 2,
+  "text": "Wrong: screen 2: there is no 'appear_at'; there is: lines, enter, ground, text, align, zone, gap, acts, marks, shapes, camera, creep, paint, over, note, place, poster"
+ }
+]

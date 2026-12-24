@@ -1,0 +1,34 @@
+{"source": "Our World in Data, from IEA", "hero": "nor",
+ "foot": {"strip": "nor"},
+ "beats": [
+  {"line": 1, "paper": "night", "title": "New cars in *Norway*",
+   "picture": {"kind": "number", "value": "nor.2025", "unit": "%", "note": "electric, in 2025", "thing": "dot", "say": "rare"}},
+  {"line": 2, "paper": "cream", "title": "*Norway*, 2011",
+   "picture": {"kind": "number", "value": "nor.2011", "unit": "%", "digits": 0, "note": "of new cars were electric", "thing": "dot", "on": "one", "nth": 2}},
+  {"line": 3, "paper": "cream", "title": "Then, in *Norway*",
+   "picture": {"kind": "line", "hero": "nor", "unit": "%", "top": 100, "ticks": [50, 100],
+    "stops": [{"year": 2011}, {"year": 2019, "on": "twenty nineteen", "keep": true}, {"year": 2025, "on": "ninety-seven", "keep": true}],
+    "marks": [{"kind": "ring", "year": 2019, "series": "nor", "text": "over half", "on": "half", "until": "twenty twenty-five"}]}},
+  {"line": 4, "paper": "cream", "title": "*Norway*, 2025", "picture": "same"},
+  {"line": 4, "from": "Hardly", "paper": "cream", "title": "Hardly anything else", "picture": "same"},
+  {"line": 5, "paper": "slate", "title": "The whole world,\nsame year?",
+   "picture": {"kind": "words", "text": "?", "note": "electric new cars, worldwide"}},
+  {"line": 6, "paper": "black", "title": "World and *Norway*",
+   "picture": {"kind": "columns", "unit": "%", "bars": [
+    {"name": "World 2025", "value": "wrl.2025", "on": "Twenty-five"},
+    {"name": "Norway 2016", "value": "nor.2016", "on": "twenty sixteen", "hero": true}]}},
+  {"line": 7, "paper": "black", "title": "China, 2025",
+   "picture": {"kind": "columns", "unit": "%", "bars": [
+    {"name": "World", "value": "wrl.2025"},
+    {"name": "China", "value": "chn.2025", "on": "fifty-three", "rival": true},
+    {"name": "Norway", "value": "nor.2025", "on": "far behind", "hero": true}]}},
+  {"line": 7, "from": "Yet", "paper": "black", "title": "China and *Norway*,\n2025", "picture": "same"},
+  {"line": 8, "paper": "ice", "title": "What is counted",
+   "picture": {"kind": "words", "text": "new cars\nsold", "note": "not the cars on the road"}},
+  {"line": 8, "from": "And electric", "paper": "ice", "title": "What “electric” means",
+   "picture": {"kind": "words", "text": "plug-in hybrids", "note": "are counted too"}},
+  {"line": 9, "paper": "night", "title": "*Norway* and\nthe world, 2025",
+   "picture": {"kind": "columns", "unit": "%", "bars": [
+    {"name": "Norway", "value": "nor.2025", "hero": true},
+    {"name": "World", "value": "wrl.2025", "on": "world's"}]}}
+ ]}

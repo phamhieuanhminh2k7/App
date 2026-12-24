@@ -1,0 +1,506 @@
+[
+ {
+  "id": "poster-words",
+  "section": "words",
+  "what": "huge words that fill the whole picture, one stressed",
+  "looks": "Off-white ground filled with huge condensed capitals: TAKE A SHEET OF in black, PAPER in red.",
+  "mood": [
+   "bold",
+   "loud"
+  ],
+  "words": [
+   "typography",
+   "headline",
+   "kinetic",
+   "title",
+   "hook",
+   "statement",
+   "capitals",
+   "emphasis"
+  ],
+  "fits": "An opening hook or a sentence that must hit hard.",
+  "not_for": "Long sentences, or over footage that must be seen.",
+  "use": {
+   "kind": "row",
+   "kit": "words",
+   "call": "{\"poster\": true, \"lines\": [\"Take\", \"a sheet of\", \"*paper*\"]}"
+  },
+  "size": {
+   "place": "words from y 300 to 1590, middle near (540, 960)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "font, five named colours, capital or small letters, size",
+  "picture": "pictures/poster-words.jpg",
+  "bytes": 14906,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the words on screen kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "quiet-line",
+  "section": "words",
+  "what": "one small line in an empty picture, after something loud",
+  "looks": "One small black condensed line, IT IS NOTHING., centred in a wide empty off-white picture.",
+  "mood": [
+   "quiet",
+   "dry"
+  ],
+  "words": [
+   "whisper",
+   "understatement",
+   "pause",
+   "minimal",
+   "subtle",
+   "silence",
+   "aside",
+   "small"
+  ],
+  "fits": "A deadpan or hushed line right after something loud.",
+  "not_for": "Openings; alone it looks nearly blank.",
+  "use": {
+   "kind": "row",
+   "kit": "words",
+   "call": "{\"lines\": [{\"say\": \"It is nothing.\", \"size\": 110}]}"
+  },
+  "size": {
+   "place": "line middle near (520, 870), about 600 wide",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "font, five named colours, capital or small letters, size",
+  "picture": "pictures/quiet-line.jpg",
+  "bytes": 3267,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the words on screen kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "word-struck-out",
+  "section": "words",
+  "what": "a word is struck out: not true",
+  "looks": "On dark navy, huge cream THAT IS above red WRONG with a thick red line through it.",
+  "mood": [
+   "firm",
+   "sharp"
+  ],
+  "words": [
+   "crossed",
+   "false",
+   "myth",
+   "incorrect",
+   "deny",
+   "correction",
+   "debunk",
+   "cancel"
+  ],
+  "fits": "Rejecting a myth or common mistake.",
+  "not_for": "Words viewers still need to read clearly.",
+  "use": {
+   "kind": "row",
+   "kit": "words",
+   "call": "{\"poster\": true, \"ground\": \"night\", \"text\": \"paper\", \"lines\": [\"That is\", \"*wrong*\"], \"marks\": [{\"do\": \"strike\", \"of\": \"wrong\", \"at\": \"wrong+8\"}]}"
+  },
+  "size": {
+   "place": "words y 390 to 1520, struck word middle near (520, 1240)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "font, five named colours, capital or small letters, size",
+  "picture": "pictures/word-struck-out.jpg",
+  "bytes": 13608,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the words on screen kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "word-slams-in",
+  "section": "words",
+  "what": "a word hits the picture and the camera shakes",
+  "looks": "Full red ground with one enormous tall cream word STOP.",
+  "mood": [
+   "urgent",
+   "loud"
+  ],
+  "words": [
+   "impact",
+   "shout",
+   "hit",
+   "shake",
+   "punch",
+   "warning",
+   "halt",
+   "alarm"
+  ],
+  "fits": "A command or turning point that needs a jolt.",
+  "not_for": "Gentle moments; long words would shrink.",
+  "use": {
+   "kind": "row",
+   "kit": "words",
+   "call": "{\"poster\": true, \"ground\": \"accent\", \"text\": \"paper\", \"lines\": [{\"say\": \"Stop\", \"in\": \"slam\"}], \"camera\": [{\"do\": \"shake\", \"at\": \"Stop\"}]}"
+  },
+  "size": {
+   "place": "word middle near (520, 870), y 450 to 1270",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "font, five named colours, capital or small letters, size",
+  "picture": "pictures/word-slams-in.jpg",
+  "bytes": 8416,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the words on screen kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "word-tips-over",
+  "section": "words",
+  "what": "a word leans and is about to fall: it gives up",
+  "looks": "Black AND IT upright above a huge red FAILS leaning and dropping to one side.",
+  "mood": [
+   "defeated",
+   "comic"
+  ],
+  "words": [
+   "lean",
+   "fall",
+   "collapse",
+   "tilt",
+   "topple",
+   "giveup",
+   "flop",
+   "slump"
+  ],
+  "fits": "Something collapses or gives up.",
+  "not_for": "Positive results.",
+  "use": {
+   "kind": "row",
+   "kit": "words",
+   "call": "{\"poster\": true, \"lines\": [\"and it\", \"*fails*\"], \"acts\": [{\"do\": \"lean\", \"of\": \"fails\", \"at\": \"fails+6\", \"turn\": 9}]}"
+  },
+  "size": {
+   "place": "words y 290 to 1480, leaning word middle near (500, 1060)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "font, five named colours, capital or small letters, size",
+  "picture": "pictures/word-tips-over.jpg",
+  "bytes": 14301,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the words on screen kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "word-repeated",
+  "section": "words",
+  "what": "a word is repeated again and again behind itself",
+  "looks": "AGAIN stacked four times, black then fading greys, the lowest running off the bottom edge.",
+  "mood": [
+   "insistent",
+   "weary"
+  ],
+  "words": [
+   "echo",
+   "loop",
+   "repeat",
+   "endless",
+   "routine",
+   "trail",
+   "stack",
+   "over"
+  ],
+  "fits": "Something that keeps happening over and over.",
+  "not_for": "Single events.",
+  "use": {
+   "kind": "row",
+   "kit": "words",
+   "call": "{\"lines\": [{\"say\": \"again\", \"size\": \"fill\"}], \"acts\": [{\"do\": \"repeat\", \"of\": \"again\", \"n\": 4, \"at\": \"again+4\"}]}"
+  },
+  "size": {
+   "place": "stack from y 800 to 1920, first word middle near (520, 960)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "font, five named colours, capital or small letters, size",
+  "picture": "pictures/word-repeated.jpg",
+  "bytes": 12734,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the words on screen kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "dots-share",
+  "section": "words",
+  "what": "a field of dots, some of them light up: a share",
+  "looks": "A QUARTER in black above a grid of 24 dots, the top row of six red, the rest grey.",
+  "mood": [
+   "clear",
+   "simple"
+  ],
+  "words": [
+   "proportion",
+   "fraction",
+   "percentage",
+   "ratio",
+   "portion",
+   "pictogram",
+   "part",
+   "statistic"
+  ],
+  "fits": "Making a fraction visible at a glance.",
+  "not_for": "Fine percentages the few dots cannot show.",
+  "use": {
+   "kind": "row",
+   "kit": "words",
+   "call": "{\"lines\": [\"a quarter\", {\"row\": \"dots\", \"n\": 24, \"lit\": 6, \"cols\": 6, \"h\": 620, \"at\": \"start\", \"until\": \"quarter\"}]}"
+  },
+  "size": {
+   "place": "title at y 630; dots y 780 to 1300",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "font, five named colours, capital or small letters, size",
+  "picture": "pictures/dots-share.jpg",
+  "bytes": 9602,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the words on screen kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "bar-fills",
+  "section": "words",
+  "what": "a bar that fills: how far something is",
+  "looks": "ALMOST THERE in black above a wide red bar filled to about 85 percent, grey remainder.",
+  "mood": [
+   "hopeful",
+   "clear"
+  ],
+  "words": [
+   "progress",
+   "loading",
+   "gauge",
+   "meter",
+   "nearly",
+   "completion",
+   "percentage",
+   "charge"
+  ],
+  "fits": "How close something is to being done.",
+  "not_for": "Comparing several things.",
+  "use": {
+   "kind": "row",
+   "kit": "words",
+   "call": "{\"lines\": [\"almost there\", {\"row\": \"bar\", \"from\": 0, \"to\": 0.85, \"h\": 130, \"at\": \"start\"}]}"
+  },
+  "size": {
+   "place": "title at y 780; bar y 880 to 1010, x 90 to 950",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "font, five named colours, capital or small letters, size",
+  "picture": "pictures/bar-fills.jpg",
+  "bytes": 5608,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the words on screen kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "number-runs",
+  "section": "words",
+  "what": "a number that runs up and stops on its word",
+  "looks": "A big red 8,848 m above smaller black SO HIGH on off-white.",
+  "mood": [
+   "impressive",
+   "clear"
+  ],
+  "words": [
+   "counter",
+   "countup",
+   "height",
+   "statistic",
+   "metres",
+   "figure",
+   "ticker",
+   "altitude"
+  ],
+  "fits": "Heights, totals or prices that should build to a word.",
+  "not_for": "Comparisons needing a chart.",
+  "use": {
+   "kind": "row",
+   "kit": "words",
+   "call": "{\"lines\": [{\"row\": \"count\", \"from\": 0, \"to\": 8848, \"format\": \"{:,.0f} m\", \"h\": 300, \"at\": \"start\", \"until\": \"high\"}, \"so high\"]}"
+  },
+  "size": {
+   "place": "number middle near (520, 780); words at y 1030",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "font, five named colours, capital or small letters, size",
+  "picture": "pictures/number-runs.jpg",
+  "bytes": 7548,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the words on screen kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "word-underlined",
+  "section": "words",
+  "what": "one word gets a line under it",
+  "looks": "Black ONLY above an enormous red YOU with a thick red line beneath it.",
+  "mood": [
+   "direct",
+   "bold"
+  ],
+  "words": [
+   "emphasis",
+   "stress",
+   "highlight",
+   "personal",
+   "important",
+   "accent",
+   "focus",
+   "yourself"
+  ],
+  "fits": "Stressing the one word that matters, often to the viewer.",
+  "not_for": "Quiet or uncertain statements.",
+  "use": {
+   "kind": "row",
+   "kit": "words",
+   "call": "{\"poster\": true, \"lines\": [\"only\", \"*you*\"], \"marks\": [{\"do\": \"underline\", \"of\": \"you\"}]}"
+  },
+  "size": {
+   "place": "words y 290 to 1420, underline at y 1580",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "font, five named colours, capital or small letters, size",
+  "picture": "pictures/word-underlined.jpg",
+  "bytes": 12209,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the words on screen kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "word-doubles",
+  "section": "words",
+  "what": "one word becomes two, four, eight ... and fills the picture",
+  "looks": "A column of red DOUBLES repeated nine times filling the picture from top to bottom.",
+  "mood": [
+   "overwhelming",
+   "energetic"
+  ],
+  "words": [
+   "multiply",
+   "twice",
+   "exponential",
+   "growth",
+   "copies",
+   "spread",
+   "fill",
+   "repeat"
+  ],
+  "fits": "Fast multiplying or runaway growth.",
+  "not_for": "Calm facts; the still shows one column, not two, four, eight.",
+  "use": {
+   "kind": "row",
+   "kit": "words",
+   "call": "{\"paint\": \"double_words\", \"note\": {\"word\": \"doubles\", \"at\": [\"start+8\", \"start+16\", \"start+24\"]}, \"lines\": [{\"say\": \"it doubles\", \"painted\": true}]}"
+  },
+  "size": {
+   "place": "whole picture",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "font, five named colours, capital or small letters, size",
+  "picture": "pictures/word-doubles.jpg",
+  "bytes": 31053,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the words on screen kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "word-bursts",
+  "section": "words",
+  "what": "copies of one word fill the whole picture",
+  "looks": "EVERYBODY repeated down the right side in dark and pale red, one black FOR EVERYBODY in the middle.",
+  "mood": [
+   "loud",
+   "inclusive"
+  ],
+  "words": [
+   "explosion",
+   "flood",
+   "crowd",
+   "everywhere",
+   "multiply",
+   "copies",
+   "chorus",
+   "wallpaper"
+  ],
+  "fits": "Something applies to all or is everywhere.",
+  "not_for": "Reading much text; very busy.",
+  "use": {
+   "kind": "row",
+   "kit": "words",
+   "call": "{\"paint\": \"burst\", \"note\": {\"word\": \"everybody\"}, \"lines\": [\"for everybody\"]}"
+  },
+  "size": {
+   "place": "whole picture, main line middle near (540, 870)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "font, five named colours, capital or small letters, size",
+  "picture": "pictures/word-bursts.jpg",
+  "bytes": 28222,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the words on screen kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ }
+]

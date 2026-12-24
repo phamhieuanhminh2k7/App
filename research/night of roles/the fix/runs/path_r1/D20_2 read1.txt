@@ -1,0 +1,1 @@
+{"changes": [{"kind": "time", "target": "label", "name": "paper", "moments": [9], "how": "later", "amount": "normal", "word": "hands", "text": null, "old": null, "state": null}], "assumed": "The note's \"128\" is read as a typo for the \"7\" label, which should appear only when the narrator says \"hands\" (moment 10), not at moment 9."}

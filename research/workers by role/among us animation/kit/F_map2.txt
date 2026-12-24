@@ -1,0 +1,7 @@
+FILE map.json (JSON, no comments)
+{"world":{"w":2000,"h":2600},
+ "rooms":[{"id":"mess","name":"MESS","x":<left>,"y":<top>,"w":<width>,"h":<height>}, ... the five rooms],
+ "corridors":[{"id":"c1","x":..,"y":..,"w":..,"h":..}, ...]}
+Every rectangle is given by its top-left corner, width and height. A crew member can walk only on the union of all these
+rectangles. A corridor must overlap the two rooms (or corridors) it joins by at least 90 units, so a circle of radius 40 fits through.
+Also: one corridor has "id":"door" (it leads into power), and "vents":[{"room":"power","x":..,"y":..},{"room":"engine","x":..,"y":..}] at top level, each inside its room.

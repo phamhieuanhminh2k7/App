@@ -1,0 +1,1 @@
+no: walker: Jonas's path clips through pip at 8.4 s, since pip stands at (3003.5,14.5) while Jonas walks past. Reroute Jonas so he queues behind Mara without touching pip.

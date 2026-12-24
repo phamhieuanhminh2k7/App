@@ -1,0 +1,35 @@
+```js
+function draw(g, t) {
+  // ground and sky first
+  g.fill(S.col.bg);
+  g.ground(S.geo.groundY, S.col.ground);
+
+  // bent pipe (trap), behind the bowl
+  g.at({ id: "pipe" }, g => {
+    const p = S.geo.pipe.pts;
+    g.line(p, { w: 76, color: S.col.china, soft: true });
+    g.line(p, { w: 52, color: S.col.inside, soft: true });
+  });
+
+  // tank shell: empty inner space, walls, floor with the hole, and the duct into the bowl
+  g.at({ id: "tank" }, g => {
+    // empty inner space of the tank
+    g.rect(650, 660, 460, 320, { fill: S.col.inside, line: 0 });
+    // side walls, 16 thick, outside the inner space
+    g.rect(412, 668, 16, 336, { fill: S.col.china });
+    g.rect(888, 668, 16, 336, { fill: S.col.china });
+    // floor on each side of the hole (hole x 560 to 620 at y 820)
+    g.rect(482, 828, 156, 16, { fill: S.col.china });
+    g.rect(758, 828, 276, 16, { fill: S.col.china });
+    // duct from the tank hole down into the bowl
+    g.line(S.geo.duct.pts, { w: 52, color: S.col.china, soft: true });
+  });
+
+  // bowl shell: inner bowl space with a china wall around it
+  g.at({ id: "bowl" }, g => {
+    const b = S.geo.bowl;
+    g.shape(b, { fill: S.col.inside, line: 0 });
+    g.line([...b, b[0]], { w: 26, color: S.col.china, soft: true });
+  });
+}
+```

@@ -1,0 +1,13 @@
+{
+ "looked": [
+  "movement"
+ ],
+ "seconds": 16.7,
+ "faults_before": 13,
+ "faults_after": 13,
+ "new_faults": [],
+ "applied": true,
+ "keys_changed": [
+  "actors"
+ ]
+}

@@ -1,0 +1,47 @@
+```js
+function draw(g, t) {
+  const V = S.geo.valve;
+  const flowing = S.on(t);
+  const spray = S.boil(t);
+  const k = S.flow(t) / 120;
+  // the narrow tube reads cold where the spray squirts out, hot-free and blue
+  const cool = mix(0.2, 1, ramp(t, line(10).s, line(11).e));
+  const pulse = wave(t, 1.2, 6) * flowing;
+
+  g.at({ id: "valve" }, g => {
+    // narrow tube body
+    g.rect(V.x, V.y, V.w, V.h, { fill: ["#b9c2cb", "#7a8590"], round: 12, line: 4 });
+    // tight constriction rings
+    g.rect(V.x, V.y - 40, V.w + 16, 14, { fill: "#5d6872", round: 6 });
+    g.rect(V.x, V.y + 40, V.w + 16, 14, { fill: "#5d6872", round: 6 });
+    // the very narrow outlet, pinched
+    g.shape([[V.x - 8, V.y - 4], [V.x + 8, V.y - 4], [V.x + 8, V.y + 4], [V.x - 8, V.y + 4]], { fill: "#4a545d", line: 0 });
+
+    // cold spray squirting out of the narrow tube
+    if (spray > 0) {
+      g.line([[V.x, V.y - 60], [V.x + 4, V.y - 140], [V.x + 30, V.y - 200]], {
+        w: 14, color: tint("#9fd6ff", S.col.cold, cool), soft: true, draw: spray
+      });
+      g.circle(V.x + 30, V.y - 200, 14 + pulse, { fill: S.col.cold });
+    }
+
+    // flow dots sliding through the pipe
+    if (flowing > 0) {
+      for (let i = 0; i < 4; i++) {
+        const yy = V.y + 90 - ((S.flow(t) * 0.8 + i * 45) % 180);
+        g.circle(V.x, yy, 7, { fill: S.col.cold, line: 0 });
+      }
+    }
+
+    // pressure drop mark: small blue plate, narrow tube note
+    g.text("narrow", V.x - 90, V.y - 110, { size: 44, color: S.col.text, plate: "#fff" });
+  });
+}
+
+function drawTop(g, t) {
+  const V = S.geo.valve;
+  if (t >= line(10).s && t <= line(11).e) {
+    g.label("valve", [V.x, V.y], [-220, -40], { at: at("narrow") });
+  }
+}
+```

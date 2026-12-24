@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "remove", "target": "thing", "name": "globe", "moments": [11, 12, 13, 14], "how": "take the globe out completely", "amount": "much", "word": null, "text": null, "old": null, "state": null} ], "assumed": ""}

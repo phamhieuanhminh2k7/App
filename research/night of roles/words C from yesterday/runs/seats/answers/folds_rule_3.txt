@@ -1,0 +1,9 @@
+Folds 1-3 are fixed by the narration: fold 1 on "Two" (16), fold 2 on "Four" (20), fold 3 on "Eight" (22).
+
+Folds 4-7 must fall between "Eight" and "Seven" (29), with fold 7 landing on "Seven." I spread them across the "Every fold doubles everything before it" passage:
+- Fold 4: "fold" (24)
+- Fold 5: "everything" (26)
+- Fold 6: "it" (28)
+- Fold 7: "Seven" (29)
+
+{"ons": [16, 20, 22, 24, 26, 28, 29]}

@@ -1,0 +1,54 @@
+{
+ "looked": [
+  "fix:stress",
+  "fix:beats",
+  "fix:labels",
+  "fix:people",
+  "fix:money",
+  "fix-repair:pauses",
+  "fix-repair:people"
+ ],
+ "changed": [
+  "labels",
+  "money",
+  "people"
+ ],
+ "named_by_code": [
+  "stress",
+  "beats (events of line 3)",
+  "drawer labels",
+  "drawer money",
+  "drawer people"
+ ],
+ "new_before_repair": [
+  "pauses:LENGTH",
+  "people:RUN",
+  "people:MISSING",
+  "people:MISSING",
+  "people:EVENT",
+  "people:EVENT",
+  "people:EVENT",
+  "people:EVENT",
+  "people:EVENT",
+  "people:STILL",
+  "people:STILL"
+ ],
+ "calls": 7,
+ "dollars": 0.0162,
+ "seconds": 147.3,
+ "length": 59.95,
+ "words_that_moved": 135,
+ "events_moved": 0,
+ "new_faults": [
+  "pauses:MARK:line 1: pause 0.02 must be 0.15 to 1.6 seconds",
+  "people:SUBTITLE:\"people\" lies on the subtitles (y 1385..1515; around second 19.8 its y is 1031..1447)",
+  "people:SUBTITLE:\"ev_09\" lies on the subtitles (y 1385..1515; around second 19.8 its y is 1031..1447)",
+  "people:WORDS:the text \"?\" lies on the subtitles",
+  "people:WORDS:the text \"?\" is too small (10, at least 44)",
+  "people:FRAME:\"people\" leaves the picture (around second 20.0: x 433..1303, y 1031..2336)",
+  "people:FRAME:\"ev_09\" leaves the picture (around second 20.0: x 433..1303, y 1031..2336)",
+  "people:WORDS:the text \"?\" is cut or at the edge (x 1272..1303)"
+ ],
+ "faults_before": 2,
+ "faults_after": 12
+}

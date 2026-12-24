@@ -1,0 +1,11 @@
+A worker "counting_card" has submitted SETTINGS for the pieces below. You check them against the director's lines. Under each piece stands what it submitted.
+The settings it can give (code does all drawing, placing and timing):
+{"label": a short text; "from": a whole number; "to": a whole number; "unit": a short text; "on": an integer: the number written before the word (17, not seventeen) (on which the thing is seen to happen)}
+piece 17: words 89:A 90:new 91:hire 92:used 93:to 94:need 95:three 96:weeks. 97:Now 98:she 99:needs 100:four 101:days.
+   the director wants: A card beside him shows 3 weeks, then falls to 4 days
+   MUST: The card shows '3 weeks' on word 95 or later, not '4 days' yet.
+   MUST: On word 100 it falls to '4 days' and the bar turns red.
+   SUBMITTED SETTINGS: {"label": "3 weeks", "from": 3, "to": 4, "unit": "weeks", "on": 100}
+
+Refuse only a clear break: a thing on a wrong word number (more than 2 words off), a listed thing left out, a made-up fact, a wrong value. A line about looks, places or what else is on screen is not the worker's concern.
+Answer with only JSON: {"ok": true or false, "why": "one short line if false"}

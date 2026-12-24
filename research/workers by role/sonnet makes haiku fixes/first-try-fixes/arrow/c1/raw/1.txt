@@ -1,0 +1,1 @@
+NEEDS DRAWING: an arrow from the compressor (the "pump") to the coils. No catalogue part is a plain arrow between two points. `bigArrow` only shows heat going from inside to outside, and rows can only be placed at a named place, not drawn between two places.

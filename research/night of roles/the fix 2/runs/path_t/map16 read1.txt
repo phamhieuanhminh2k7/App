@@ -1,0 +1,1 @@
+{"changes": [{"kind": "simpler", "items": ["i1"], "how": "", "amount": "normal", "when": "whole", "word": null, "old": null, "text": null}], "assumed": "The note does not name the problem, so I guessed the huge map in the middle is too busy and should be simplified."}

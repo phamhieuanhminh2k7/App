@@ -1,0 +1,13 @@
+YOUR ROLE: lines. Write the script: one sentence a line, nothing else, no numbering. The facts in the given order. Count the words: 130 to 148 together.
+YOUR JOB MANAGER SAYS: Open line 1 on a threat aimed at the viewer through Mia, for example that her money can vanish because others are scared. Mia's arc: she deposits 100, hears a rumour, joins the queue (which others see and copy). The payoff answers line 1: the danger is fear itself, and with insurance and a central bank she can walk home. Use 11 to 14 lines, 130 to 148 words, 5 to 16 per line, facts in order, and no numbers except 100, 10 and 90.
+
+THE IDEA:
+{
+ "hook": "Your savings can vanish tomorrow, and the people who take them are your neighbours.",
+ "mia": [
+  "Mia deposits 100 at the bank, keeping 10 as cash and lending 90 out.",
+  "She hears a rumour that the bank may not have enough money, and joins a long queue.",
+  "Others see her queue, copy her, and she walks home with the state's insurance and central bank cash as proof that fear was the only danger."
+ ],
+ "payoff": "The real danger was fear itself, and insurance plus a central bank means Mia can walk home safe."
+}

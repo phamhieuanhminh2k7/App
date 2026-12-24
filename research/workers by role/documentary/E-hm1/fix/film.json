@@ -1,0 +1,288 @@
+{
+ "lines": [
+  {
+   "id": "L1",
+   "from": 0.0,
+   "to": 3.5,
+   "text": "In 1666, the Great Fire of London began in Pudding Lane."
+  },
+  {
+   "id": "L2",
+   "from": 3.5,
+   "to": 7.0,
+   "text": "On 2 September, fire broke out in Thomas Farriner's bakery."
+  },
+  {
+   "id": "L3",
+   "from": 7.0,
+   "to": 10.5,
+   "text": "It burned for four days across the city."
+  },
+  {
+   "id": "L4",
+   "from": 10.5,
+   "to": 13.5,
+   "text": "Old St Paul's Cathedral burned down too."
+  },
+  {
+   "id": "L5",
+   "from": 13.5,
+   "to": 16.0,
+   "text": "Samuel Pepys wrote in his diary:"
+  },
+  {
+   "id": "L6",
+   "from": 16.0,
+   "to": 20.0,
+   "text": "It made me weep to see it. About 13,200 houses burned."
+  }
+ ],
+ "shots": {
+  "S1": {
+   "things": [],
+   "background": "country-shapes",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.1,
+     "x": 540,
+     "y": 960
+    }
+   }
+  },
+  "S2": {
+   "things": [
+    {
+     "res": "pot",
+     "x": 540,
+     "y": 1010,
+     "w": 440,
+     "h": 780
+    }
+   ],
+   "background": "city-street",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.15,
+     "x": 540,
+     "y": 900
+    }
+   }
+  },
+  "S3": {
+   "things": [
+    {
+     "res": "house",
+     "x": 540,
+     "y": 1000,
+     "w": 500,
+     "h": 750
+    },
+    {
+     "res": "flame",
+     "x": 540,
+     "y": 900,
+     "w": 430,
+     "h": 600
+    }
+   ],
+   "background": "city-street-night",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.2,
+     "x": 520,
+     "y": 980
+    }
+   }
+  },
+  "S4": {
+   "things": [
+    {
+     "res": "sound-bows",
+     "x": 540,
+     "y": 845,
+     "w": 630,
+     "h": 870
+    }
+   ],
+   "background": "house-at-night",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.1,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.25,
+     "x": 540,
+     "y": 940
+    }
+   }
+  },
+  "S5": {
+   "things": [
+    {
+     "res": "book",
+     "x": 540,
+     "y": 1040,
+     "w": 840,
+     "h": 500
+    }
+   ],
+   "background": "living-room-day",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.1,
+     "x": 560,
+     "y": 960
+    }
+   }
+  },
+  "S6": {
+   "things": [
+    {
+     "res": "stone",
+     "x": 540,
+     "y": 1090,
+     "w": 540,
+     "h": 370
+    }
+   ],
+   "background": "meadow-evening",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.2,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    }
+   }
+  }
+ },
+ "cards": [
+  {
+   "id": "T1",
+   "shot": "S2",
+   "kind": "date",
+   "text": "2 September 1666",
+   "from": 3.6,
+   "to": 6.8,
+   "x": 540,
+   "y": 260,
+   "w": 800,
+   "h": 160,
+   "size": 80,
+   "font": "font-anton"
+  },
+  {
+   "id": "T2",
+   "shot": "S2",
+   "kind": "name",
+   "text": "Thomas Farriner",
+   "from": 4.2,
+   "to": 6.8,
+   "x": 540,
+   "y": 420,
+   "w": 700,
+   "h": 120,
+   "size": 70,
+   "font": "font-patrick-hand"
+  },
+  {
+   "id": "T3",
+   "shot": "S6",
+   "kind": "number",
+   "text": "13,200 houses",
+   "from": 18.6,
+   "to": 20.0,
+   "x": 540,
+   "y": 500,
+   "w": 800,
+   "h": 200,
+   "size": 100,
+   "font": "font-anton"
+  },
+  {
+   "id": "T4",
+   "shot": "S4",
+   "kind": "place",
+   "text": "Old St Paul's",
+   "from": 10.8,
+   "to": 13.3,
+   "x": 540,
+   "y": 300,
+   "w": 700,
+   "h": 130,
+   "size": 80,
+   "font": "font-patrick-hand"
+  },
+  {
+   "id": "T5",
+   "shot": "S6",
+   "kind": "quote",
+   "text": "It made me weep to see it.",
+   "by": "Samuel Pepys",
+   "from": 16.2,
+   "to": 18.4,
+   "x": 540,
+   "y": 500,
+   "w": 900,
+   "h": 260,
+   "size": 60,
+   "font": "font-patrick-hand"
+  }
+ ],
+ "sounds": [
+  {
+   "res": "sound-pencil-writing",
+   "at": 3.5,
+   "for": "S2"
+  },
+  {
+   "res": "sound-camera-shutter",
+   "at": 10.19,
+   "for": "S4"
+  }
+ ],
+ "music": null,
+ "missing": [
+  "S1: no London section map; country-shapes is the only map and can show the UK but not London itself.",
+  "S2: no Pudding Lane or bakery place; photo-old-london-lane has rights all rights reserved, so it cannot be used. No oven in things; pot is a stand-in.",
+  "S3: no burning-city background; painting-fire-of-london has rights CC BY-NC 4.0, so it cannot be used. city-street-night is a stand-in.",
+  "S4: no St Paul's or cathedral background or thing; house-at-night is a stand-in and sound-bows stands in for the bell.",
+  "S5: no Samuel Pepys portrait; the characters cards are figures, not backgrounds, so person-short-hair cannot be used here. living-room-day is a stand-in background. The book is 880 px wide in the database, so it is boxed at 840 px to fit x 120-960.",
+  "S6: no ruined-city background; meadow-evening is a dusk stand-in and stone is the only ruin-like thing.",
+  "fire crackle at 3.5 s: no crackle sound card in the database; sound-pencil-writing is used at 3.5 s as the nearest fit (a word drawn in, for the S2 date card)",
+  "bell at 10.5 s: no bell sound card in the database; sound-camera-shutter is used at 10.19 s (0.31 s before the cathedral appears at 10.5 s) as the nearest fit, not a bell",
+  "music: missing (the only music card, music-baroque-strings, has RIGHTS 'licence not stated', which is not an allowed rights value)"
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "run": "C2",
+ "faults_before": 5,
+ "fix_done_before": false,
+ "manager_named": "camera",
+ "looked": [
+  "camera",
+  "marks",
+  "marks",
+  "camera"
+ ],
+ "new_faults_after_one_role": 2,
+ "code_named": [
+  "marks",
+  "camera"
+ ],
+ "faults_after": 6,
+ "fix_done": true,
+ "fix_measures": [
+  {
+   "t": 12.1,
+   "wide": 1993,
+   "x": 464,
+   "y": 702
+  },
+  {
+   "t": 13.1,
+   "wide": 2053,
+   "x": 460,
+   "y": 711
+  }
+ ],
+ "seconds_fix": 95.1,
+ "fix_dollars": 0.00866,
+ "fix_manager_dollars": 0.00262
+}

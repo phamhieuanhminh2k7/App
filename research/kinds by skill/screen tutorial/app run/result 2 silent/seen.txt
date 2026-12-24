@@ -1,0 +1,59 @@
+## walk_1 = path 300d3d7c steps 01.png
+**Act 1 (Demo)**
+- **Change:** The side menu, with the pointer and a red ring on "Demo", gives way to a large red car with white stripes, above a blue size bar and settings. A stranger would notice this at once.
+- **Readable at the press:** "SVGOMG", "Powered by SVGO v4.0.0", "Open SVG", "Paste markup", "Demo", "Contribute".
+- **Readable at the end:** "IMAGE", "MARKUP", "8.54k → 5.06k 59.21%", "Global settings", "Show original" (off), "Compare gzipped" (on). The page writes nothing beside the three numbers to say what they mean.
+- **In the way:** A dark bar, "Ready to work offline" with "DISMISS", is along the bottom in both pictures. At the end, the pointer sits on the front left of the car.
+
+**Act 2 (DISMISS)**
+- **Notice closing:** NOT VISIBLE. Neither picture shows the "Ready to work offline" bar or a "DISMISS" button, although the headline says "Close the notice with DISMISS." The ring and pointer are at the bottom right corner of the settings, by the small scroll arrow, not on any DISMISS.
+- **What does change:** The "Prettify markup" switch goes from off to on, and the bar goes from "8.54k → 5.06k 59.21%" to "8.54k → 5.09k 59.63%". The page writes nothing beside these numbers to say what they mean. The car looks the same.
+- **Would a stranger notice:** The switch is a small but visible change. The change in the numbers is very easy to miss.
+
+**Act 3 (Read how much lighter it is)**
+- **Change:** The whole app window dims, a red label "sizes and percent" appears, and a red box frames the round blue download button. The dimming and label are obvious.
+- **Where the highlight points:** The box is around the download button, **not** around the numbers. The numbers "8.54k → 5.09k 59.63%" are dimmed along with the rest and are harder to read at the end than at the press.
+- **Meaning of the numbers:** The page writes nothing beside them. The words "sizes and percent" are in the red overlay label. Neither says which percentage it is, or that 59.63% is how much lighter the file is.
+- **In the way:** The pointer is at the bottom right corner of the settings.
+
+**Act 4 (Number precision)**
+- **Change:** The settings list scrolls. "Global settings", "Show original" and "Compare gzipped" leave, and "Multipass" (off), a "Number precision" slider and a "Transform precision" slider appear. A stranger would see the lower panel move.
+- **Readable:** The bar stays at "8.54k → 5.09k 59.63%", with nothing beside it to say what the numbers mean. Neither slider shows a numeric value. A cut-off line, the "Prettify markup" row, peeks out under the blue bar.
+- **The drawing:** The car looks the same in both pictures.
+- **In the way:** The pointer is at the bottom right, near the right end of the "Transform precision" slider. It does not cover either slider's label.
+
+## walk_2 = path 300d3d7c steps 05.png
+The orange or blue background, the "Make an SVG lighter" pill, the large instruction lines, the progress dashes, the pale circle and the red ring are overlays around or on the page, not the page's own text. The page writes no label beside the size figures and no value beside either slider, so "zero" and "3" appear only in the instruction lines.
+
+**Act 5 (slide Number precision down)**
+- **Change:** The Number precision handle jumps from a bit over a third of the way along to the far left, and the bar under the car goes from "8.54k → 5.09k   59.63%" to "8.54k → 2.76k   32.28%". The page does not say what any of these three numbers means.
+- **Drawing:** Damage is NOT VISIBLE; the red car with white stripes looks the same at phone size.
+- **In the way:** There is no message or dialog. The pointer and red ring sit on the handle at the press, and at the end the pointer is at the far left, just below the "Number precision" label.
+- **Would a stranger notice:** They would likely see the handle move. The numbers are small and easy to miss, and the car gives no sign of change.
+
+**Act 6 (scroll back to see the drawing)**
+- **Change:** Only the settings panel under the car scrolls, from "Multipass", "Number precision" and "Transform precision" to "Global settings", "Show original", "Compare gzipped" and "Prettify markup". The car and "8.54k → 2.76k   32.28%" stay the same, with no words beside the numbers saying what they are.
+- **Drawing:** "The drawing is damaged" is NOT VISIBLE: I can see no broken, shifted or missing part of the car at phone size.
+- **In the way:** There is no message or dialog. At the end the pointer is at the left edge by the "Compare gzipped" switch, which is on, and partly covers it.
+- **Would a stranger notice:** They would notice the list scrolling, but no change in the drawing.
+
+**Act 7 (return to Number precision)**
+- **Change:** The panel scrolls back from the "Global settings" list to "Multipass", "Number precision" (handle at the far left) and "Transform precision". The car and "8.54k → 2.76k   32.28%" are unchanged, and the page does not say what those numbers mean.
+- **In the way:** There is no message or dialog. The pointer is at the far left, at the switches at the press and just below the slider handle at the end.
+- **Would a stranger notice:** Yes for the scrolling panel; nothing else changes.
+
+**Act 8 (set Number precision back)**
+- **Change:** The handle moves from the far left back to a bit over a third of the way along, and the bar returns from "8.54k → 2.76k   32.28%" to "8.54k → 5.09k   59.63%", with no words saying what the numbers are. The video's background also turns from orange to light blue.
+- **Drawing:** A repair or other change in the car is NOT VISIBLE.
+- **In the way:** There is no message or dialog. The pointer and pale circle are on the handle at the end, and the red ring at the press partly covers the "Number precision" label.
+- **Would a stranger notice:** They would see the background colour change and probably the handle moving, but no difference in the car.
+
+## walk_3 = path 300d3d7c steps 09.png
+**Act 9 (step 9)**
+
+- **Drawing:** a change in the drawing is NOT VISIBLE. The red car with white stripes looks the same and clean in both the press and the end, so no return from a worse state can be seen within this act.
+- **What does differ:** the settings panel under the car has moved. At the press it shows the end of a cut-off "Prettify markup", then "Multipass" (off), a "Number precision" slider with its handle a little over a third of the way along, and "Transform precision". At the end it shows "Global settings", "Show original" (off), "Compare gzipped" (on) and "Prettify markup" (on).
+- **Caption:** in the video's headline "The drawing is clean again.", the words "clean again." are faded at the press and dark at the end.
+- **Numbers:** both pictures read "8.54k → 5.09k" and "59.63%". The page writes no word beside them saying what they mean, and neither picture shows a number for the slider.
+- **In the way:** there is no message or dialog. The pointer, with a pale yellow circle, sits on the "Number precision" slider handle at the press. At the end it covers the last letter of "Compare gzipped".
+- **Would a stranger notice?** On a phone, they would notice the lower panel change and the headline darken, but no change to the car or the numbers.

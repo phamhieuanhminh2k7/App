@@ -1,0 +1,9 @@
+{"moves":[
+{"who":"guard1","at":1.6,"spot":"h_west"},{"who":"guard1","at":3,"spot":"h_mid"},{"who":"guard1","at":4.4,"spot":"h_west"},{"who":"guard1","at":17,"spot":"o_desk"},
+{"who":"guard2","at":5,"spot":"l_mid"},{"who":"guard2","at":20,"spot":"l_desk"},{"who":"guard2","at":40,"spot":"s_mid"},{"who":"guard2","at":54,"spot":"painting"},
+{"who":"lookout","at":7,"spot":"a_door"},
+{"who":"thief","at":12,"spot":"st_mid"},{"who":"thief","at":22,"spot":"painting"},{"who":"thief","at":45,"spot":"h_mid"},{"who":"thief","at":48.5,"spot":"st_door"},
+{"who":"cat","at":31,"spot":"g_side"},{"who":"cat","at":48,"spot":"g_east"},{"who":"cat","at":58,"spot":"g_side"}],
+"grab":[{"who":"thief","at":26,"act":"take"},{"who":"thief","at":49.5,"act":"give","to":"lookout"}],
+"view":[{"at":0,"follow":"all","zoom":1},{"at":5,"follow":"lookout","zoom":1.8},{"at":9.5,"follow":"thief","zoom":1.8},{"at":14.5,"follow":"guard1","zoom":1.8},{"at":19.5,"follow":"thief","zoom":1.8},{"at":24,"follow":"thief","zoom":2.5},{"at":28.5,"follow":"cat","zoom":1.8},{"at":33,"follow":"gallery","zoom":1.8},{"at":37.5,"follow":"guard2","zoom":1.8},{"at":42.5,"follow":"thief","zoom":1.8},{"at":51.5,"follow":"guard2","zoom":1.8},{"at":56,"follow":"cat","zoom":2.5}],
+"words":[{"line":1,"text":"two guards"},{"line":2,"text":"a lookout"},{"line":3,"text":"The thief"},{"line":4,"text":"Guard one"},{"line":5,"text":"the gallery"},{"line":6,"text":"the painting"},{"line":7,"text":"A cat"},{"line":8,"text":"freezes"},{"line":9,"text":"Guard two"},{"line":10,"text":"runs back"},{"line":11,"text":"changes hands"},{"line":12,"text":"empty wall"},{"line":13,"text":"the cat"}]}

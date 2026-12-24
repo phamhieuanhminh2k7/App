@@ -1,0 +1,176 @@
+{
+ "phrases": [
+  {
+   "units": [
+    1
+   ],
+   "key": "seed",
+   "ground": "paper",
+   "place": "low",
+   "line": "a plain teardrop seed, 0.8 cm, falls on \"drop\" and lands half sunk in a thin line of dirt on \"dirt\"",
+   "beside": [],
+   "act": "punch seed"
+  },
+  {
+   "units": [
+    2
+   ],
+   "key": "smaller",
+   "ground": "paper",
+   "place": "low",
+   "line": "the same bare seed, 0.8 cm, seen close, lying still; the fingernail stands beside it on \"fingernail\" and is clearly bigger",
+   "beside": [
+    "fingernail"
+   ],
+   "act": "-"
+  },
+  {
+   "units": [
+    3
+   ],
+   "key": "Nothing",
+   "ground": "paper",
+   "place": "small",
+   "line": "the seed in its dirt line, exactly the same, no crack, no movement",
+   "beside": [],
+   "act": "punch Nothing"
+  },
+  {
+   "units": [
+    4,
+    5
+   ],
+   "key": "nothing",
+   "ground": "paper",
+   "place": "low",
+   "line": "the seed in the dirt, unchanged; \"nothing\" falls on it on \"nothing\" and pushes it slightly deeper, still closed",
+   "beside": [],
+   "act": "press nothing"
+  },
+  {
+   "units": [
+    6,
+    7
+   ],
+   "key": "root",
+   "ground": "black",
+   "place": "high",
+   "line": "the seed under the ground, dirt line above it; its shell cracks on \"root\" and one thin root grows straight down on \"down\", no shoot yet",
+   "beside": [],
+   "act": "-"
+  },
+  {
+   "units": [
+    8,
+    9
+   ],
+   "key": "breaks",
+   "ground": "green",
+   "place": "low",
+   "line": "the seed with its root below the dirt line; one shoot pushes up through the line on \"breaks\", and two small leaves open on \"leaves\"",
+   "beside": [],
+   "act": "split breaks"
+  },
+  {
+   "units": [
+    10
+   ],
+   "key": "knee",
+   "ground": "orange",
+   "place": "left",
+   "line": "the shoot stretches into a thin sapling, 50 cm, a few leaves, growing on \"year\" and stopping level with the person's knee on \"knee\"",
+   "beside": [
+    "person"
+   ],
+   "act": "-"
+  },
+  {
+   "units": [
+    11,
+    12
+   ],
+   "key": "taller",
+   "ground": "orange",
+   "place": "left",
+   "line": "the sapling thickens into a young tree with a small round crown, 300 cm, rising past the person's head on \"taller\"",
+   "beside": [
+    "person"
+   ],
+   "act": "lift taller"
+  },
+  {
+   "units": [
+    13,
+    14
+   ],
+   "key": "house",
+   "ground": "orange",
+   "place": "left",
+   "line": "the young tree becomes a huge tree with a thick trunk and wide crown, 1200 cm, its top passing the roof on \"taller\"; \"20\" printed on the trunk on \"Twenty\"",
+   "beside": [
+    "person",
+    "house"
+   ],
+   "act": "-",
+   "beside_on": {
+    "house": "taller"
+   }
+  },
+  {
+   "units": [
+    15
+   ],
+   "key": "shade",
+   "ground": "orange",
+   "place": "full",
+   "line": "the same huge tree, 1200 cm, crown spread across the whole picture; its wide shadow falls on the ground on \"shade\", covering the people beneath",
+   "beside": [
+    "person"
+   ],
+   "act": "-"
+  },
+  {
+   "units": [
+    16
+   ],
+   "key": "inside",
+   "ground": "night",
+   "place": "low",
+   "line": "the huge tree shrinks and folds down on \"All\", closing into the first teardrop seed on \"inside\"; the tiny whole tree is visible inside the shell on \"seed\"",
+   "beside": [],
+   "act": "punch inside"
+  },
+  {
+   "units": [
+    17
+   ],
+   "key": "small",
+   "ground": "paper",
+   "place": "low",
+   "line": "the plain closed teardrop seed, 0.8 cm, exactly as in the first phrase, falls on \"plant\" and lands half sunk in the same line of dirt on \"small\"",
+   "beside": [],
+   "act": "-"
+  },
+  {
+   "units": [
+    18
+   ],
+   "key": "time",
+   "ground": "paper",
+   "place": "small",
+   "line": "the seed rests half sunk in the dirt line, closed and completely still, as at the start",
+   "beside": [],
+   "act": "-"
+  }
+ ],
+ "beside": {
+  "fingernail": "1.3",
+  "person": "170",
+  "house": "750"
+ },
+ "thing": "seed",
+ "what": "one single seed that becomes its own tree: a plain teardrop seed, the seed lying in a line of dirt, the seed with one root down, the seed with a shoot and two leaves, a knee-high sapling, a young tree taller than a person, a huge wide-crowned tree taller than a house, then the same seed again with the tiny whole tree visible inside it",
+ "colour": "gold",
+ "unit": "cm",
+ "seed_scale": 0.625
+}

@@ -1,0 +1,29 @@
+# the reference written as plan lines (words 1 to 84 of "caption words.txt"); for the check only, never shown to a planner
+secret: told at the start
+one thing: p1
+last picture: p1
+Cast reveal 1 5 | p1 r5 | closes in on one | group, then only the culprit
++ Walk 1 5 | p1 r1 a1 | by oneself | wanders off through two rooms
+Task 6 9 | p2 r2 a2 | finished | bar begins to fill
+Task 10 13 | p3 r4 a3 | finished | bar goes on
+Task 14 17 | p4 r6 a4 | finished | culprit already comes in above
+Power cut 18 21 | a5 | at once | circles round each person
++ Walk 18 21 | p1 r9 a6 | slips away unseen | one circle leaves the other
+Attack 22 27 | p1 p5 r9 a7 | lands | face turns, then the burst
++ Power back 22 27 | a8 | at once | he stands innocent again
+Find 28 30 | p2 p5 r9 a9 | somebody lying | stops beside the lying one
+Alarm 31 33 | p2 r5 a10 | something found | band across the frame
+Testimony 34 40 | p3 c1 | against somebody | row of the accused marked
++ Look back 34 40 | c1 | only claimed | broken edge
+Testimony 41 47 | p3 c2 | against somebody | same row again
++ Look back 41 47 | a3 | seen by all | he works by himself
+Vote 48 52 | p1 p3 v1 | against another | culprit votes first
+Vote 53 57 | p2 p3 v2 | against another | two tokens
+Vote 58 61 | p4 p3 v3 | against another | it is decided
+Vote 62 65 | p3 p4 v4 | against another | one lonely token elsewhere
+Thrown out 66 69 | p3 o1 | was not guilty | turns slowly, truth types
+Regroup 70 74 | p1 p2 p4 r5 | one stays behind | three where five stood
++ Walk 70 74 | p2 p1 r10 a11 | trailed | same path, one room behind
+Attack 75 78 | p1 p2 r10 a12 | lands | now in full light
+End card 79 84 | p1 e1 | culprit wins | huge, true face
+missing:

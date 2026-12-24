@@ -1,0 +1,105 @@
+--- "research/kinds by skill/screen tutorial/tool/tutorial.py"	2026-12-23 21:46:27.550177100 +0700
++++ "/c/Users/Quan/kinds-work/screen tutorial/camera tool/tutorial.py"	2026-12-23 22:54:34.898541900 +0700
+@@ -8,7 +8,7 @@
+ from multiprocessing import Pool
+ import numpy as np
+ from PIL import Image, ImageChops, ImageDraw, ImageFont
+-HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.abspath(os.path.join(HERE, "..", "..", "..", "..")); HOME = os.environ.get("TUTORIAL_HOME") or os.path.join(os.path.expanduser("~"), "kinds-work", "screen tutorial")
++HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.getcwd(); HOME = os.environ.get("TUTORIAL_HOME") or os.path.join(os.path.expanduser("~"), "kinds-work", "screen tutorial")
+ W, H, FPS, WIN, TOP, TALL = 1080, 1920, 30, 1016, 330, 1130; X0 = (W - WIN) // 2                     # the page's window in the picture: how wide, its top, its greatest height
+ DO = "click double right hover type keys scroll drag choose goto look".split(); GAP, REST = .22, .3      # silence between two lines; the pointer rests this long before it presses
+ STEP = {"say", "do", "at", "see", "look", "mark", "label", "words", "enter", "clear", "keys", "by", "to", "value", "near", "hold", "point", "drop", "spot", "mark_from"}
+@@ -38,7 +38,7 @@
+     if bad: raise Wrong(f"the order has unknown fields: {', '.join(bad)}. Known: {', '.join(sorted(ORDER))}")
+     for k in ("title", "start", "steps"):
+         if not O.get(k): raise Wrong(f"the order has no \"{k}\"")
+-    O.setdefault("stage", [800, 860]); O["colors"] = {**COLORS, **O.get("colors", {})}
++    O.setdefault("stage", [520, 578]); O["colors"] = {**COLORS, **O.get("colors", {})}
+     if O["stage"][1] / O["stage"][0] > TALL / WIN + .002: raise Wrong(f"the stage {O['stage']} is too tall: at most {int(O['stage'][0] * TALL / WIN)} high when it is {O['stage'][0]} wide")
+     for i, s in enumerate(O["steps"], 1):
+         w = f"step {i}"; bad = [k for k in s if k not in STEP]
+@@ -107,18 +107,18 @@
+         def go(a, b, to):
+             nonlocal v
+             if max(abs(p - q) for p, q in zip(v, to)) < 4: return
+-            a = max(a, self.keys[-1][0]); b = max(b, a + 15); self.keys += [(a, v), (b, to)]; self.moves.append((a, b)); v = to
++            far = max(math.hypot(to[0] + i * to[2] - v[0] - i * v[2], to[1] + j * to[3] - v[1] - j * v[3]) for i in (0, 1) for j in (0, 1)) / min(to[2], v[2]); a = max(a, self.keys[-1][0]); b = max(a + min(36, max(18, math.ceil(far * 1.875 / .06))), b if b - a < 22 else 0); self.keys += [(a, v), (b, to)]; self.moves.append((a, b)); v = to
+         for e, s in zip(self.log, self.O["steps"]):
+             r, near = e.get("target"), s.get("near"); a = self.pre + e["from"] + 2; act = self.pre + e.get("act", e["done"])
+             if near == "all": go(a, a + 21, all_)
+-            elif near: go(a, min(a + 22, max(a + 15, act - 5)), self.fit(r or e["scroll"]["box"], min(2.2, near)))
++            elif near: q = r or e["scroll"]["box"]; go(a, min(a + 22, max(a + 15, act - 5)), self.fit(q, max(1, min(1.8, near, self.SW * .9 / max(1, q["w"])))))
+             elif e["do"] == "scroll": b = e["scroll"]["box"]; self.holds(v, b, 0) or go(a, a + 21, self.fit(b, max(1, min(self.SW / b["w"], self.SH / b["h"]))))
+             elif r and not (self.holds(v, r) and self.size(r, v) >= 27):
+-                z = max(1, min(2.2, 34 / ((r.get("font") or 16) * self.base), self.SW * .9 / max(1, r["w"]), self.SH * .8 / max(1, r["h"]))); u = self.fit(r, z)
++                z = max(1, min(1.8, 34 / ((r.get("font") or 16) * self.base), self.SW * .9 / max(1, r["w"]), self.SH * .8 / max(1, r["h"]))); u = self.fit(r, z)
+                 if e.get("dragged"): g = e["dragged"]; x, y = min(r["x"], g["x"]), min(r["y"], g["y"]); q = {"x": x, "y": y, "w": max(r["x"] + r["w"], g["x"] + g["w"]) - x, "h": max(r["y"] + r["h"], g["y"] + g["h"]) - y}; u = self.fit(q, max(1, min(z, self.SW * .9 / q["w"], self.SH * .9 / q["h"])))
+                 go(a, min(a + 22, max(a + 15, act - 5)), u)
+             c = self.pre + e["calm"] + 2; g = e.get("look")
+-            if e.get("lookall"): go(c, c + 22, all_)
++            if e.get("lookall") or not g and e["do"] in ("click", "double", "choose", "goto") and near != "all": go(c, c + 22, all_)
+             elif g and not (self.holds(v, g) and self.size(g, v) >= 25): z = max(1, min(2.0, 32 / ((g.get("font") or 16) * self.base), self.SW * .86 / g["w"], self.SH * .86 / g["h"])); go(c, c + 22, self.fit(g, z))
+         self.kt = [k[0] for k in self.keys]; self.last = v
+     def view(self, f):
+@@ -128,7 +128,7 @@
+     def at(self, f):
+         """everything about picture f"""
+         D = self.D; end = len(D["frames"]) - 1
+-        if f < self.pre: n = (self.O["open"].get("show") or len(self.log)) - 1; e = self.log[n]; k = 1 + .07 * f / max(1, self.pre); g = e.get("mark") or e.get("look") or {"x": 0, "y": 0, "w": self.SW, "h": self.SH}; return dict(pic=e["after"], view=self.fit(g, k), ptr=None, step=-1, i=e["end"] - 1, mark=(self.O["steps"][n].get("mark") and D["marks"][e["end"] - 1]), on=1, n=n)
++        if f < self.pre: n = (self.O["open"].get("show") or len(self.log)) - 1; e = self.log[n]; k = 1 + .03 * f / max(1, self.pre); g = {"x": 0, "y": 0, "w": self.SW, "h": self.SH}; return dict(pic=e["after"], view=self.fit(g, k), ptr=None, step=-1, i=e["end"] - 1, mark=(self.O["steps"][n].get("mark") and D["marks"][e["end"] - 1]), on=1, n=n)
+         i = min(f - self.pre, end); n = next((k for k, e in enumerate(self.log) if i < e["end"]), len(self.log) - 1); e = self.log[n]; m = D["marks"][i] if i >= e.get("marked", 1e9) else None
+         return dict(pic=D["frames"][i], view=self.view(f), ptr=D["ptr"][i], step=n, i=i, mark=m, on=min(1, (i - e.get("marked", 0) + 1) / 9), n=n)
+ def chunks(W_, t0):
+@@ -165,6 +165,14 @@
+     def pic(self, f): return Image.open(os.path.join(self.P.d, f)).convert("RGB")
+     @functools.lru_cache(3)
+     def screen(self, f, v): im = self.pic(f); k = im.width / self.P.SW; return im.resize((WIN, self.hh), Image.Resampling.BICUBIC, box=tuple(max(0, min(m, q)) for q, m in zip((v[0] * k, v[1] * k, (v[0] + v[2]) * k, (v[1] + v[3]) * k), (im.width, im.height) * 2)))
++    def free(self, a, box, w):
++        """where the label hides least: right of the box, below, above or left of it, judged on the page's own picture without marks"""
++        m = min(max(14, (box[0] + box[2]) / 2 - w / 2), WIN - w - 14); y = min(max(8, (box[1] + box[3]) / 2 - 39), self.hh - 86); g = np.asarray(self.screen(a["pic"], tuple(round(x, 3) for x in a["view"])).convert("L"), np.float32); best = None
++        for n, (x, y) in enumerate([(box[2] + 18, y), (m, box[3] + 16), (m, box[1] - 94), (box[0] - w - 18, y)]):
++            if x < 8 or y < 8 or x + w > WIN - 8 or y + 78 > self.hh - 8: continue
++            p = g[int(y):int(y + 78), int(x):int(x + w)]; c = float((np.abs(np.diff(p, axis=1)) > 24).mean()) + n * .002
++            if best is None or c < best[0]: best = (c, x, y)
++        return best[1:] if best else (m, box[3] - 96)
+     def window(self, a):
+         """the page as it is seen, with pointer, ring, box and label"""
+         P, v = self.P, a["view"]; im = self.screen(a["pic"], tuple(round(x, 3) for x in v)).copy(); z = WIN / v[2]; s = P.O["steps"][a["n"]]; e = P.log[a["n"]]; q = lambda x, y: ((x - v[0]) * z, (y - v[1]) * z); acc = self.c["accent"]
+@@ -174,7 +182,7 @@
+                 if s.get("spot", True): dark = Image.new("L", im.size, int(72 * on)); ImageDraw.Draw(dark).rounded_rectangle(box, 14, fill=0); im.paste((12, 14, 20), (0, 0), dark)
+                 g = (1 - on) * 26; d = ImageDraw.Draw(im); d.rounded_rectangle([box[0] - g, box[1] - g, box[2] + g, box[3] + g], 14, outline=acc, width=8)
+                 if s.get("label"):
+-                    f = font(50); tw = f.getlength(s["label"]); bx = min(max(14, (box[0] + box[2]) / 2 - tw / 2 - 22), WIN - tw - 58); by = box[3] + 16 if box[3] + 100 < self.hh else box[1] - 94 if box[1] > 100 else box[3] - 96; d.rounded_rectangle((bx, by, bx + tw + 44, by + 78), 16, fill=acc); d.text((bx + tw / 2 + 22, by + 38), s["label"], font=f, fill=(255, 255, 255), anchor="mm")
++                    f = font(50); tw = f.getlength(s["label"]); bx, by = self.free(a, box, tw + 44); d.rounded_rectangle((bx, by, bx + tw + 44, by + 78), 16, fill=acc); d.text((bx + tw / 2 + 22, by + 38), s["label"], font=f, fill=(255, 255, 255), anchor="mm")
+         if a["ptr"]:
+             x, y = q(*a["ptr"]); i = a["i"]; act = e.get("act", -99) if e["do"] in ("click", "double", "right", "drag", "type", "choose") else -99; down = act <= i < act + 6 or e["do"] == "drag" and act <= i < e.get("up", 0)
+             lay = Image.new("L", (260, 260)); d = ImageDraw.Draw(lay); d.ellipse((65, 65, 195, 195), fill=78); im.paste(self.c["name"], (int(x) - 130, int(y) - 130), lay)
+@@ -211,7 +219,7 @@
+         if r and act is not None:
+             v = P.view(P.pre + act); say(P.holds(v, r, 0), w + ("the thing clicked is in the picture" if P.holds(v, r, 0) else "the thing clicked is partly outside the picture")); z = P.size(r, v); say(z >= 26, w + f"letters of {s['at']} are {z:.0f} px high in the picture" + ("" if z >= 26 else " (at least 26: a narrower stage, or \"near\")"))
+         g = e.get("look") or e.get("mark"); v = P.view(P.pre + e["end"] - 1)
+-        if g: z = P.size(g, v); say(P.holds(v, g, 0) or g["w"] > P.SW * .95 or g["h"] > P.SH * .95, w + "what changed is " + ("in the picture" if P.holds(v, g, 0) else "partly outside the picture at the end of the step")); z >= 22 or say(False, w + f"letters of what is looked at are {z:.0f} px high")
++        if g: z = P.size(g, v); say(P.holds(v, g, 0) or g["w"] > P.SW * .95 or g["h"] > P.SH * .95, w + "what changed is " + ("in the picture" if P.holds(v, g, 0) else "partly outside the picture at the end of the step")); z >= 26 or say(False, w + f"letters of what is looked at are {z:.0f} px high")
+         if e["do"] not in ("look", "hover"):
+             b = e.get("before") or (P.log[i - 1]["after"] if i else D["frames"][e["from"]]); x = np.asarray(ImageChops.difference(dr.pic(b), dr.pic(e["after"])).convert("L")) > 24; k = x.mean() * 100; say(k > .05, w + f"{k:.1f}% of the page changed" + ("" if k > .05 else ": nobody will see that anything happened"))
+         if act is not None: late = act / FPS - e["from"] / FPS; hit = next((x for x in T_["words"] if x["hit"]), None) or next((x for x in T_["words"] if x["name"]), None); d = late - (hit["s"] if hit else late); say(-.3 <= d <= .9, w + f"the act comes {d:+.1f} s from its word" + (f" \"{hit['w']}\"" if hit else ""))
+--- "research/kinds by skill/screen tutorial/tool/film.mjs"	2026-12-23 21:46:27.551177400 +0700
++++ "/c/Users/Quan/kinds-work/screen tutorial/camera tool/film.mjs"	2026-12-23 23:01:36.703966700 +0700
+@@ -42,6 +42,7 @@
+       L = all("*").filter(e => !["SCRIPT", "STYLE", "HTML", "BODY", "HEAD"].includes(e.tagName) && visible(e) && hit(e)); const able = L.filter(e => e.matches(DOES)); const pool = able.length ? able : L; L = pool.filter(e => !pool.some(o => o !== e && e.contains(o))); }
+     else L = all(spec).filter(visible); return nth === null ? L[0] : L[nth]; };
+   const type = e => { const sizes = []; const go = n => { for (const k of n.childNodes) if (k.nodeType === 3) { if (k.data.trim() && n.nodeType === 1 && visible(n)) sizes.push([parseFloat(getComputedStyle(n).fontSize), k.data.trim().length]); } else if (k.nodeType === 1 && !["SCRIPT", "STYLE"].includes(k.tagName)) go(k); if (n.shadowRoot) go(n.shadowRoot); }; go(e); if (!sizes.length && e.matches?.("input,textarea,select")) sizes.push([parseFloat(getComputedStyle(e).fontSize), 1]); if (!sizes.length) return null; sizes.sort((a, b) => a[0] - b[0]); let n = sizes.reduce((s, x) => s + x[1], 0) / 2; for (const x of sizes) { n -= x[1]; if (n <= 0) return x[0]; } };
++  T.words = spec => { const e = T.find(spec); if (!e) return null; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), b = []; for (let k; k = w.nextNode();) { if (!k.data.trim()) continue; const g = document.createRange(); g.selectNodeContents(k); b.push(...[...g.getClientRects()].filter(r => r.width > 1 && r.height > 1)); } if (!b.length) return null; const l = b.filter(r => Math.abs(r.top - b[0].top) < b[0].height / 2), x = Math.min(...l.map(r => r.left)); return { x, y: b[0].top, w: Math.max(...l.map(r => r.right)) - x, h: b[0].height }; };
+   T.at = spec => { if (Array.isArray(spec)) { const L = spec.map(T.at); if (L.some(x => !x)) return null; const x = Math.min(...L.map(b => b.x)), y = Math.min(...L.map(b => b.y)); return { ...L[0], x, y, w: Math.max(...L.map(b => b.x + b.w)) - x, h: Math.max(...L.map(b => b.y + b.h)) - y }; } const e = T.find(spec); if (!e) return null; const r = box(e), px = r.x + r.w * .5, py = r.y + r.h * .5, h = deep(px, py); let free = false; for (let o = h; o; o = up(o)) if (o === e) { free = true; break; } if (h && e.contains(h)) free = true; return { ...r, font: type(e), free, over: free || !h ? null : (h.tagName.toLowerCase() + (h.id ? "#" + h.id : "") + " \"" + text(h).slice(0, 40) + "\""), tag: e.tagName, inside: px >= 0 && py >= 0 && px <= innerWidth && py <= innerHeight }; };
+   T.is = c => { if (typeof c === "string") return !!T.find(c) && (() => { const r = T.at(c); return r.x < innerWidth && r.y < innerHeight && r.x + r.w > 0 && r.y + r.h > 0; })(); if (c.gone) return !T.is(c.gone); if (c.js) return !!(0, eval)(c.js); return false; };
+   T.map = () => { const out = [], seen = new Set(); for (const e of all(DOES + ",h1,h2,h3,h4,th,[id]")) { if (!visible(e)) continue; const r = box(e); if (r.x >= innerWidth || r.x + r.w <= 0 || r.y >= innerHeight || r.y + r.h <= 0) continue; const t = text(e), able = e.matches(DOES); if (!t && !e.id) continue; const names = []; if (t && t.length <= 50) names.push("text=" + t); if (e.id) names.push("#" + CSS.escape(e.id)); if (e.getAttribute("name")) names.push(e.tagName.toLowerCase() + "[name=\"" + e.getAttribute("name") + "\"]"); const good = names.map(n => { for (let i = 0; i < 12; i++) { const s = i ? n + " #" + (i + 1) : n; if (T.find(s) === e) return s; } }).filter(Boolean); if (!good.length || seen.has(good[0])) continue; seen.add(good[0]); out.push({ find: good, kind: e.tagName.toLowerCase() + (e.type && e.tagName === "INPUT" ? ":" + e.type : ""), clickable: able, words: t.slice(0, 60), x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.w), h: Math.round(r.h), letters: type(e) }); } return out.slice(0, 160); };
+@@ -92,7 +93,8 @@
+     const s = steps[i], what = `step ${i + 1} (${s.do} ${J(s.at ?? s.keys ?? "")})`, e = { n: i + 1, do: s.do, from: n }; log.push(e); mark = s.mark && s.mark_from === "start" ? s.mark : null; box = null; errors.length = 0;
+     if (s.see && s.do !== "look" && await run(`__T.is(${J(s.see)})`)) throw new Bad(`${what}: "see" (${J(s.see)}) is true before anything was done, so it proves nothing. Choose something that is only there afterwards`);
+     let r = null; if (["click", "double", "right", "type", "hover", "drag"].includes(s.do) && s.at) { r = await where(s.at, what); if (r.tag === "SELECT") throw new Bad(`${what}: this is a drop-down list of the browser itself; its open list cannot be filmed. Use {"do":"choose","at":...,"value":"the words of the line"} and say in "say" what is chosen`); }
+-    const aim = r && (s.point ? [r.x + r.w * s.point[0], r.y + r.h * s.point[1]] : [r.x + Math.min(r.w * .72, r.w - 4), r.y + Math.min(r.h * .68, r.h - 3)]);      // beside the word, not on it
++    const tx = r && s.at && !Array.isArray(s.at) ? await run(`__T.words(${J(s.at)})`) : null;
++    const aim = r && tx && !s.point ? [Math.min(tx.x + tx.w + 3, r.x + r.w - 3), Math.min(tx.y + tx.h * .8, r.y + r.h - 3)] : r && (s.point ? [r.x + r.w * s.point[0], r.y + r.h * s.point[1]] : [r.x + Math.min(r.w * .72, r.w - 4), r.y + Math.min(r.h * .68, r.h - 3)]);      // beside the word, not on it
+     const inside = b => at[0] >= b.x && at[0] <= b.x + b.w && at[1] >= b.y && at[1] <= b.y + b.h, first = async (to, rest = s.rest) => { const k = Math.max(S(.12), Math.round(s.act * FPS) - (to ? far(to) : 0) - S(rest)); for (let j = 0; j < k; j++) await frame(j === k - 1); };
+     if (r) { e.target = r; e.aim = aim; await first(aim); } else if (["keys", "goto"].includes(s.do)) await first(null, 0);
+     if (s.do === "choose") { r = await where(s.at, what); e.target = r; const p = [r.x + r.w * .8, r.y + r.h * .6]; await first(p); e.move = n; await travel(p); }

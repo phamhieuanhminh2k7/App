@@ -1,0 +1,56 @@
+[
+ [
+  "set",
+  "block-unknown",
+  "setblock 3000 -56 8 minecraft:oak_sign",
+  "unknown block id minecraft:oak_sign"
+ ],
+ [
+  "words",
+  "colour-untrue",
+  "3",
+  "line 3 \"A dockworker in yellow queues behind her.\" says yellow, but ['jonas', 'mara'] wear ['black', 'blue', 'brown', 'gray', 'grey', 'navy', 'orange', 'tan']"
+ ],
+ [
+  "words",
+  "too-many-words",
+  "6",
+  "line 6: 8 words in 2.8 s"
+ ],
+ [
+  "move",
+  "in-block",
+  "pip",
+  "pip is inside a block (grass_block at 3010,-60,14) at second 0.0, standing at (3010.5,14.5)"
+ ],
+ [
+  "move",
+  "in-block",
+  "mara",
+  "mara is inside a block (grass_block at 3002,-60,14) at second 0.0, standing at (3002.5,14.5)"
+ ],
+ [
+  "move",
+  "in-block",
+  "jonas",
+  "jonas is inside a block (grass_block at 3008,-60,18) at second 0.0, standing at (3008.5,18.5)"
+ ],
+ [
+  "move",
+  "in-block",
+  "hale",
+  "hale is inside a block (bricks at 2998,-60,4) at second 0.0, standing at (2998.5,4.5)"
+ ],
+ [
+  "move",
+  "beat1",
+  "pip",
+  "beat 1: Pip does not come up to Mara (within 1.8 blocks) in the first 6.5 seconds"
+ ],
+ [
+  "move",
+  "beat4-face",
+  "hale",
+  "beat 4: Hale outside does not face Mara and Jonas"
+ ]
+]

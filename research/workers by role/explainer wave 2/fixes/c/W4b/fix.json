@@ -1,0 +1,18 @@
+{
+ "name": "W4b",
+ "fix": "c",
+ "looked_again": [],
+ "named_by_code": [],
+ "dollars": 0,
+ "model_seconds": 0,
+ "calls": 0,
+ "faults_before": 0,
+ "faults_after": 1,
+ "types": [
+  "ACT:compressor"
+ ],
+ "acts_lost": [
+  "13:compressor",
+  "13:coolant"
+ ]
+}

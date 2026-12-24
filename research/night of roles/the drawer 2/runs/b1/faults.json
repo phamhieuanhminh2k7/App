@@ -1,0 +1,41 @@
+{
+ "candle": [],
+ "bridge": [],
+ "piggy": [],
+ "bars": [
+  {
+   "kind": "BROKENWORD",
+   "where": "",
+   "what": "'Grandparents' from the inputs is never written whole: do not cut a word, shorten it or end it with dots; make the letters smaller or wrap between words",
+   "inputs": "B"
+  },
+  {
+   "kind": "DATA",
+   "where": "",
+   "what": "'Grandparents' from the inputs is never written",
+   "inputs": "B"
+  }
+ ],
+ "ring": [],
+ "line": [],
+ "courier": [],
+ "cook": [
+  {
+   "kind": "SQUEEZED",
+   "where": "s=0.00",
+   "what": "'cardamom' is squeezed to 53% of its width by the maxWidth argument: make it smaller or wrap it, never squeeze",
+   "inputs": "B"
+  }
+ ],
+ "student": [],
+ "route": [],
+ "sides": [],
+ "zoom": [
+  {
+   "kind": "DATA",
+   "where": "state 1",
+   "what": "place name 'Observatory' is not written",
+   "inputs": "B"
+  }
+ ]
+}

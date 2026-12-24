@@ -1,0 +1,13 @@
+{
+ "note": "On the second screen the heading says Wealth by group, but it shows the coins shared evenly. It should say: If shared evenly",
+ "answer": {
+  "changes": [
+   {
+    "call": 2,
+    "table": "letters",
+    "field": "heading",
+    "value": "If shared evenly"
+   }
+  ]
+ }
+}

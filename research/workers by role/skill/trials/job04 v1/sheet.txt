@@ -1,0 +1,4 @@
+A 20 second upright video, frame 1080x1920, no sound: Marie Curie in five dates. A camera travels right along one time line and stops at each year; a small drawn figure stands on the line and ages.
+Years, in this order: 1867 born in Warsaw; 1891 Paris; 1903 first Nobel; 1911 second Nobel; 1934 dies. These are the only facts: add no other.
+Colours, by name only: paper=#f3ead8 ink=#2b2a27 skin=#e8b894 dress=#35506b hair_young=#6b4226 hair_mid=#80685a hair_old=#c9c6c0 gold=#d9a520.
+Who owns what: role "travel" owns when the camera arrives and leaves; role "words" owns the label text; role "figure" owns the drawing of the person. Code draws the line, places the label, moves the camera and the figure.

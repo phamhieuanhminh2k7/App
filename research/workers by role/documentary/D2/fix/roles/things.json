@@ -1,0 +1,41 @@
+{
+ "things": [
+  {
+   "shot": "S1",
+   "res": "sign-star",
+   "again": false,
+   "note": "Star on the map marks London as the capital."
+  },
+  {
+   "shot": "S2",
+   "res": "flame",
+   "again": false,
+   "note": "Fire starting in the bakery at night."
+  },
+  {
+   "shot": "S3",
+   "res": "flame",
+   "again": true,
+   "note": "Fire spreading through the city; reused on purpose for the spread of the blaze."
+  },
+  {
+   "shot": "S5",
+   "res": "book",
+   "again": false,
+   "note": "Open book beside the lamp, standing for Pepys writing his diary."
+  },
+  {
+   "shot": "S6",
+   "res": "house",
+   "again": false,
+   "note": "One house, shown intact, as the houses that burned; the count is the code card."
+  }
+ ],
+ "missing": [
+  "S3: no 2d card for smoke spreading across a city; steam-puffs would rise above the thing zone (y 540-1440), so it is not used.",
+  "S3: flame is reused with again:true, which is intentional but repeats the S2 thing.",
+  "S4: no 2d card of old St Paul's Cathedral or of a cathedral burning; no thing chosen.",
+  "S5: no 2d card of Samuel Pepys or of his diary; book is a stand-in for writing, and the quote card is drawn by code.",
+  "S6: no 2d card of burnt or burning houses; the house shown is intact, and the house count is for the code card."
+ ]
+}

@@ -1,0 +1,40 @@
+WORD TREATMENTS (how the words stand):
+- build_poster: a phrase builds line by line into a full-screen poster, the key word biggest (the everyday treatment)
+- slam_huge: one word slams in huge and the picture jolts: the hit of a sentence
+- quiet_line: small calm words in a mostly empty screen, for talk that needs nothing or right after something loud
+- number_hero: a spoken number stands giant as digits, what it means stands under it
+- strike_out: a word is struck through right after it is heard: no, not that, wrong
+- circle_point: a hand-drawn ring or underline goes around the word that matters
+- shake_word: the key word trembles hard: fight, fear, strain, resistance
+- stretch_word: the key word grows or stretches with its meaning: wide, long, tall, bigger
+- split_word: the key word is cut in two halves: split, break, cut, divide
+- final_hold: the closing: a few words stand large and still, nothing else moves
+- flood_hit: the biggest moment: the screen takes a new colour on the word and one or two giant words fill it
+- sink_small: the key word shrinks to a speck in the empty screen: nothing, tiny, small, gone
+- versus: two things stand against each other, top against bottom, a bar between them (no picture)
+- list_stack: items of a list land one under the other, each with its own block: first, second, third (no picture)
+- tip_over: the key word tips over, nearly falls and catches itself: doubt, risk, near failure (no picture)
+- fall_away: words lean and drop out of the picture: giving up, losing, failing (no picture)
+PICTURES (drawn under the words, they act out what is said):
+- sheet: a sheet of paper stands with a word on it; it can tip over flat until only a hairline is left
+- hairline: two arrows pinch a hair-thin line: something very thin or very small, a tiny measure
+- folding: a sheet with a word on it really folds in half, again and again, and gets thicker
+- block: a thick stack of paper as a block with its name on it; it can grow thicker or get squeezed
+- push: two hands press down on the paper block, shake, then give up and fly off: effort that fails
+- column: a tall ruled column with a big counter on it shoots up: a number of steps climbing higher and higher
+- beside: the column stands next to a real thing drawn at its side with its name (hand, house, building, tree, person...): as big as, taller than
+- space: the column rises out of the blue planet into black space with stars
+- moon: from the small planet the column reaches up past the Moon: unimaginably far
+- figure: one giant number or sign fills the lower screen and beats once
+- crowd: a crowd of little people appears, part of them lights up: how many, everybody, out of so many
+- container: a big jar fills up or drains: an amount, so much of it, gone
+- icon: one big drawing of a named thing pops in (flower, bee, jar, spoon, sun, clock, book, heart, person, tree, house...)
+- many: many small drawings of one thing appear one after another until there are lots: millions, many, again and again
+- travel: a thing flies or walks along a dotted winding path: a journey, going somewhere, showing the way
+- beat: a thing in the middle beats very fast, ripples run out from it: speed, buzzing, so many times a second
+- fall: things drop from above and pile at the bottom: losing, letting go, giving up
+- parade: a row of the same sign marches across again and again: it goes on and on, never tires
+- line_burst: one hair-thin line lies still, doubles and doubles and floods the whole lower screen: from nothing to everything
+- grid: crease lines cut the lower screen in halves, quarters, more: doubling, dividing, how a thing multiplies
+- tiny: a tiny paper block far off in a big empty space, it can come nearer and grow: small, still looks small, only the start
+The things a picture can name: paper block building house person hand tree flower bee jar spoon drop sun moon planet clock book heart coin star

@@ -1,0 +1,32 @@
+{
+ "run": "3",
+ "accepted": true,
+ "tries": 3,
+ "step_dollars": 0.0027776,
+ "step_seconds": 20.8,
+ "all_dollars": 0.0120253,
+ "make_seconds": 90.6,
+ "world_faults": [
+  [
+   "camera",
+   "the camera does the same from 48.699999999999996 to 60 s; change the shot at least every 9 s"
+  ]
+ ],
+ "checks": {
+  "late": [
+   "\"In the dark, MAX strikes DIO.\" still shown after the lights are on (16.9 s)"
+  ],
+  "still": [
+   "nothing moves from 0 to 2.6 s",
+   "nothing changes from 55.7 to 60 s"
+  ],
+  "tiny": [
+   "figures under 90 px from 3.1 to 6.6 s",
+   "figures under 90 px from 40.2 to 44.4 s"
+  ],
+  "_dark_brightness": 19.0,
+  "dark": [
+   "the dark part is 19 of 255 bright: rooms vanish"
+  ]
+ }
+}

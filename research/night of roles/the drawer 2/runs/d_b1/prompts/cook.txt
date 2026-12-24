@@ -1,0 +1,196 @@
+You draw 1 pieces for a short vertical video. Each is written once and then used by many videos with other inputs.
+
+THE FIXED FORM OF A PIECE. Plain browser JavaScript; no imports, no network, no timers, no Math.random, no Date.
+KINDS["<id>"] = (function(){ ...helpers... return { draw(c, p, kit){...}, box(p){...}, report(p){...} }; })();
+- c is a canvas 2d context on a frame 1080 x 1920 px. Leave it as you found it (save / restore).
+- p are the props. p.x, p.y = the MIDDLE of your slot, p.w, p.h = its size (usually 960 x 1100, may differ: compute everything from them).
+  p.s = where the piece is in its states: 0 = first, 1 = second ... any number between = on the way. p.t = seconds, only for small idle movement.
+  p.col = {ground, ink, paper, accent, second, third}, hex colours. The piece's inputs are props too.
+- Code glides p.s from one state to the next, so every number between must give a sensible in-between picture (things move, grow, slide, fade; nothing pops in).
+  It is the same object in every state.
+- draw paints inside the slot only. The ground colour is already painted behind it.
+- box(p) returns [x0, y0, x1, y1] in frame px: the outline of what draw paints for these props.
+- report(p) returns {state: "<name of the state nearest to p.s>", anchors: {...}}.
+- All text goes through c.fillText, at least 40 px high, wholly inside the slot, never over other text.
+- Nothing from the example inputs is typed into the code: every name and number comes from p.
+
+A FILLED EXAMPLE of one piece in this form (another kind of thing; take the FORM from it, not its shapes or its looks):
+=== thermometer
+KINDS["thermometer"] = (function(){
+  const names = ["cold", "warm", "hot"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp3 = (s, v) => { s = clamp(s, 0, v.length - 1); const i = Math.floor(s), j = Math.min(i + 1, v.length - 1); return v[i] + (v[j] - v[i]) * (s - i); };
+  const geo = p => { const H = p.h * 0.82, W = Math.min(p.w * 0.16, 150), top = p.y - p.h * 0.45, bot = top + H; return { H, W, top, bot, bulb: W * 0.9 }; };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, level = lerp3(p.s, [0.18, 0.55, 0.95]);
+      c.save();
+      c.fillStyle = "rgba(0,0,0,0.25)"; c.beginPath(); c.ellipse(p.x, g.bot + g.bulb, g.bulb * 1.2, 18, 0, 0, 7); c.fill();   // contact shadow
+      c.fillStyle = col.paper; c.beginPath(); c.roundRect(p.x - g.W / 2, g.top, g.W, g.H, g.W / 2); c.fill();                    // glass
+      c.beginPath(); c.arc(p.x, g.bot, g.bulb, 0, 7); c.fill();
+      const inner = g.W * 0.5, h = (g.H - g.W) * level;
+      c.fillStyle = col.second; c.beginPath(); c.roundRect(p.x - inner / 2, g.bot - h, inner, h, inner / 2); c.fill();
+      c.beginPath(); c.arc(p.x, g.bot, g.bulb * 0.72, 0, 7); c.fill();
+      c.fillStyle = "rgba(255,255,255,0.5)"; c.fillRect(p.x - g.W * 0.36, g.top + g.W * 0.5, g.W * 0.1, g.H * 0.6);          // shine on one side
+      c.strokeStyle = col.ink; c.lineWidth = 6;
+      for (let i = 1; i <= 8; i++) { const y = g.bot - (g.H - g.W) * i / 9 - g.bulb; c.beginPath(); c.moveTo(p.x + g.W / 2, y); c.lineTo(p.x + g.W / 2 + 40, y); c.stroke(); }
+      c.fillStyle = col.paper; c.font = "bold 80px Arial"; c.textAlign = "left"; c.textBaseline = "middle";
+      const text = String(p.label || ""), room = p.x + p.w / 2 - (p.x + g.W / 2 + 70), w = c.measureText(text).width;
+      if (w > room) c.font = "bold " + Math.max(40, Math.floor(80 * room / w)) + "px Arial";
+      c.fillText(text, p.x + g.W / 2 + 70, g.bot - h);
+      c.restore();
+    },
+    box(p) { const g = geo(p); return [p.x - g.bulb * 1.2, g.top, p.x + p.w / 2, g.bot + g.bulb + 18]; },
+    report(p) { const g = geo(p); return { state: names[Math.round(clamp(p.s, 0, 2))], anchors: { top: [p.x, g.top] } }; }
+  };
+})();
+
+NOW THE PIECES TO WRITE:
+
+PIECE "cook": one cook (tall hat, apron) who fetches an ingredient from a shelf and adds it to a pot on a stove
+states in order (s = 0, 1, 2 ...), each line must be true in the picture:
+  s=0 stirring: stands at the pot at the left, stirring with a spoon
+  s=1 going: walks right toward a shelf with jars
+  s=2 taking: reaches up and takes the jar with the label off the shelf
+  s=3 back: walks back to the pot holding the jar
+  s=4 adding: tips the jar over the pot, grains fall, steam rises
+what moves: legs step, arm stirs, arm reaches, jar tips, steam rises
+inputs: p.name = the person's name, written on a small tag over the head; report().anchors.feet = [x, y] of the point between the feet; p.label = what is in the jar, written on the jar
+example inputs of one video: {"name": "Ana", "label": "salt"}
+
+Answer with the code only. Before each piece write a line `=== <id>` and nothing else between pieces.
+
+YOUR CODE BEFORE:
+KINDS["cook"] = (function(){
+  const names = ["stirring", "going", "taking", "back", "adding"], G = 420, SKIN = "#e8b48c";
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const mix = (a, b, t) => a + (b - a) * t;
+  const key = (s, v) => { const i = Math.floor(s), j = Math.min(i + 1, v.length - 1), f = s - i, e = f * f * (3 - 2 * f); return mix(v[i], v[j], e); };
+  function ik(a, b, l1, l2, k) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], r = Math.hypot(dx, dy) || 1, d = clamp(r, Math.abs(l1 - l2) + 1, l1 + l2 - 0.01), ux = dx / r, uy = dy / r;
+    const q = (l1 * l1 - l2 * l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - q * q));
+    return [[a[0] + ux * q - uy * h * k, a[1] + uy * q + ux * h * k], [a[0] + ux * d, a[1] + uy * d]];
+  }
+  function limb(c, pts, w, colour) {
+    c.strokeStyle = colour; c.lineWidth = w; c.lineCap = "round"; c.lineJoin = "round";
+    c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]); c.stroke();
+  }
+  const dot = (c, x, y, r, f) => { c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+  const rr = (c, x, y, w, h, r, f) => { c.fillStyle = f; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
+  function geo(p) {
+    const s = clamp(p.s || 0, 0, 4), t = p.t || 0, u = Math.min(p.w / 960, p.h / 1100);
+    const x = key(s, [-120, 30, 170, -30, -70]), dir = key(s, [-1, 1, 1, -1, -1]), walk = key(s, [0, 1, 0, 1, 0]);
+    const hipY = G - 305 - walk * 4 * Math.sin(t * 6), ph = x / 48 + 0.6;
+    const feet = [-1, 1].map(n => {
+      const a = ph + (n > 0 ? 0 : Math.PI);
+      return [x + mix(n * 34, dir * 85 * Math.sin(a), walk), G - 14 - walk * Math.max(0, Math.cos(a)) * 50];
+    });
+    const hip = [x, hipY], sh = [x, hipY - 240], head = [x + dir * 6, hipY - 332];
+    const jx = key(s, [345, 345, 345, -180, -215]), jy = key(s, [G - 695, G - 695, G - 695, G - 465, G - 485]);
+    const ja = key(s, [0, 0, 0, 0, -1.9]);
+    const stir = [-290 + 26 * Math.cos(t * 5), G - 420 + 9 * Math.sin(t * 5)];
+    const rest = [x - 30 - dir * 40 * walk, hipY - 20], restN = [x + 30 + dir * 45 * walk, hipY - 20];
+    const hk = [
+      [[x - 20, hipY - 30], stir],
+      [rest, restN],
+      [rest, [jx - 80, jy + 20]],
+      [[jx + 45, jy + 55], [jx + 75, jy + 20]],
+      [[x - 20, hipY - 30], [jx + 75, jy + 25]]
+    ];
+    const hands = [0, 1].map(i => [0, 1].map(j => key(s, hk.map(h => h[i][j]))));
+    const fs = Math.max(46, 40 / u), name = String(p.name || ""), half = p.w / 2 / u;
+    const tw = Math.min(name.length * fs * 0.62 + 36, half * 1.2);
+    const tag = [clamp(head[0], -half + tw / 2 + 4, half - tw / 2 - 4), head[1] - 235, tw, fs + 20];
+    return { s, t, u, x, dir, hip, sh, head, feet, hands, jx, jy, ja, stir, fs, name, tag };
+  }
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, d = g.dir, t = g.t;
+      const stirring = clamp(1 - g.s, 0, 1), add = clamp((g.s - 3.4) / 0.6, 0, 1);
+      c.save();
+      c.beginPath(); c.rect(p.x - p.w / 2, p.y - p.h / 2, p.w, p.h); c.clip();
+      c.translate(p.x, p.y); c.scale(g.u, g.u);
+      rr(c, -450, G, 900, 14, 7, "rgba(0,0,0,0.22)");
+      rr(c, 225, G - 610, 230, 24, 6, col.third);
+      rr(c, 225, G - 350, 230, 24, 6, col.third);
+      [[245, col.accent], [350, col.second]].forEach(j => {
+        rr(c, j[0], G - 460, 86, 110, 18, col.paper);
+        rr(c, j[0] + 12, G - 420, 62, 58, 10, j[1]);
+        rr(c, j[0] + 10, G - 480, 66, 24, 6, col.ink);
+      });
+      rr(c, -430, G - 230, 250, 230, 12, col.paper);
+      rr(c, -405, G - 170, 200, 130, 10, col.third);
+      [-380, -320, -260].forEach(x => dot(c, x, G - 200, 13, col.ink));
+      const sx = g.stir[0], rest = 1 - stirring;
+      limb(c, [[mix(sx, -370, rest), mix(g.stir[1], G - 390, rest)], [mix(sx - 15, -320, rest), G - 270]], 18, col.paper);
+      rr(c, -400, G - 335, 200, 105, 16, col.ink);
+      rr(c, -415, G - 345, 230, 24, 12, col.third);
+      c.lineCap = "round";
+      for (let i = 0; i < 3; i++) {
+        const f = (t * 0.45 + i / 3) % 1, x = -365 + i * 65, y = G - 370 - f * (90 + 120 * add);
+        c.globalAlpha = (0.25 + 0.65 * add) * Math.sin(f * Math.PI);
+        c.strokeStyle = col.paper; c.lineWidth = 12 + 8 * add;
+        c.beginPath(); c.moveTo(x, y); c.bezierCurveTo(x + 30, y - 20, x - 30, y - 45, x, y - 70); c.stroke();
+      }
+      c.globalAlpha = 1;
+      c.fillStyle = "rgba(0,0,0,0.22)"; c.beginPath(); c.ellipse(g.x, G + 6, 105, 16, 0, 0, 7); c.fill();
+      const arm = i => {
+        const a = ik(g.sh, g.hands[i], 116, 114, d);
+        limb(c, [g.sh, a[0], a[1]], 44, col.accent); dot(c, a[1][0], a[1][1], 27, SKIN);
+      };
+      const leg = i => {
+        const a = ik(g.hip, g.feet[i], 160, 155, -d);
+        limb(c, [g.hip, a[0], a[1]], 56, col.third);
+        rr(c, a[1][0] - 34 + d * 16, a[1][1] - 16, 68, 32, 15, col.ink);
+      };
+      arm(0); leg(0); leg(1);
+      limb(c, [g.hip, g.sh], 122, col.accent);
+      rr(c, g.x - 50 + d * 14, g.sh[1] + 50, 100, 250, 22, col.paper);
+      const h = g.head;
+      dot(c, h[0], h[1], 80, SKIN);
+      dot(c, h[0] + d * 38, h[1] - 6, 9, col.ink);
+      c.strokeStyle = col.ink; c.lineWidth = 6; c.beginPath(); c.arc(h[0] + d * 36, h[1] + 24, 18, 0.3, 2.6); c.stroke();
+      rr(c, h[0] - 58, h[1] - 135, 116, 80, 10, col.paper);
+      [-48, 0, 48].forEach(o => dot(c, h[0] + o, h[1] - 135, 44, col.paper));
+      rr(c, h[0] - 62, h[1] - 72, 124, 22, 8, col.second);
+      c.save();
+      c.translate(g.jx, g.jy); c.rotate(g.ja);
+      rr(c, -85, -72, 170, 157, 26, col.paper);
+      c.strokeStyle = col.ink; c.lineWidth = 6; c.beginPath(); c.roundRect(-85, -72, 170, 157, 26); c.stroke();
+      rr(c, -58, -96, 116, 28, 8, col.third);
+      c.restore();
+      const lf = Math.max(44, 40 / g.u);
+      rr(c, g.jx - 76, g.jy - lf / 2 - 10, 152, lf + 20, 10, col.second);
+      rr(c, g.jx - 70, g.jy - lf / 2 - 4, 140, lf + 8, 6, col.paper);
+      c.fillStyle = col.ink; c.font = "bold " + lf + "px Arial"; c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText(String(p.label || ""), g.jx, g.jy + 2, 132);
+      arm(1);
+      if (add > 0) {
+        const mx = g.jx + Math.sin(g.ja) * 96, my = g.jy - Math.cos(g.ja) * 96;
+        c.globalAlpha = add;
+        for (let i = 0; i < 12; i++) {
+          const f = (t * 1.3 + i / 12) % 1;
+          dot(c, mx - f * 26 + ((i * 7) % 5 - 2) * 7, mix(my, G - 340, f * f), 8, col.paper);
+        }
+        c.globalAlpha = 1;
+      }
+      const q = g.tag;
+      rr(c, q[0] - q[2] / 2, q[1] - q[3] / 2, q[2], q[3], 16, col.paper);
+      c.fillStyle = col.ink; c.font = "bold " + g.fs + "px Arial";
+      c.fillText(g.name, q[0], q[1] + 2, q[2] - 24);
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), q = g.tag;
+      const x0 = Math.min(-450, q[0] - q[2] / 2), x1 = Math.max(456, q[0] + q[2] / 2);
+      const y0 = Math.min(G - 805, q[1] - q[3] / 2), y1 = G + 24;
+      return [Math.max(p.x - p.w / 2, p.x + x0 * g.u), Math.max(p.y - p.h / 2, p.y + y0 * g.u), Math.min(p.x + p.w / 2, p.x + x1 * g.u), Math.min(p.y + p.h / 2, p.y + y1 * g.u)];
+    },
+    report(p) { const g = geo(p); return { state: names[Math.round(g.s)], anchors: { feet: [p.x + g.u * (g.feet[0][0] + g.feet[1][0]) / 2, p.y + g.u * G] } }; }
+  };
+})();
+
+
+Code ran it on every frame, with the example inputs (A, slot 960 x 1100, ground #1E37D8) and with inputs you had not seen (B: {"name": "Bartholomew", "label": "cardamom"}; slot 900 x 900, ground #17171B). It found:
+- [inputs B] SQUEEZED s=0.00: 'cardamom' is squeezed to 53% of its width by the maxWidth argument: make it smaller or wrap it, never squeeze
+Mend these, keep the rest. Answer with the whole corrected piece in the same form.

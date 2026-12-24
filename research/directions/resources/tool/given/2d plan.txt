@@ -1,0 +1,47 @@
+## Cast
+- mia: the main actor, a grown woman with short brown hair, a red shirt and blue trousers; quick, but sleepy after lunch
+
+## Colours
+red: Mia. yellow: sugar, energy. dark blue: tiredness. green: awake.
+
+## Shot 1 | 1:After
+Seen: Mia sits at the kitchen table in the early afternoon, an empty plate and a cup before her; she is large, 800 points high
+Happens: on the word "close" her eyes shut and her head sinks
+Mood: calm, then sleepy
+View: whole; a hard cut
+Label: none
+
+## Shot 2 | 2:food
+Seen: a cut-open view of a stomach, large, 800 points wide; bites of food fall into it from above
+Happens: on "drops" the bites fall in; on "work" the stomach begins to knead, two toothed wheels beside it begin to turn
+Mood: none
+View: inside
+Label: "stomach" on the word "stomach"
+
+## Shot 3 | 3:Sugar
+Seen: we are inside a blood vessel; five yellow sugar cubes with happy faces ride along between red cells
+Happens: on "rides" they get faster and one waves
+Mood: happy
+View: inside
+Label: "sugar" on the word "Sugar"
+
+## Shot 4 | 4:clock
+Seen: a large brain, 700 points high, with a small alarm clock with a face inside it
+Happens: on "rest" the clock's hands reach three o'clock and it yawns; a dark blue cloud comes over the brain
+Mood: the clock calm, then sleepy
+View: close
+Label: "3 o'clock" on the word "rest"
+
+## Shot 5 | 5:people
+Seen: an office with three people at desks with computers, no plates; a clock on the wall
+Happens: on "tired" all three heads sink one after the other
+Mood: calm, then sleepy
+View: whole
+Label: none
+
+## Shot 6 | 6:walk
+Seen: Mia walks across a green meadow under the sun, a dog runs beside her
+Happens: on "walk" she sets off; on "over" she stops, throws her arms up, a green tick appears over her
+Mood: sleepy, then joy
+View: whole
+Label: none

@@ -1,0 +1,4 @@
+probe call 1: landing_word must be a word number from 0 to 4 | answered {"landing_word": "several", "in": "pop", "out": "stays", "pace": "normal", "view": "globe"}
+probe call 2: landing_word must be a word number from 5 to 9 | answered {"landing_word": "one", "in": "none", "out": "stays", "pace": "normal", "view": "globe"}
+probe call 3: landing_word must be a word number from 5 to 9 | answered {"landing_word": "one", "in": "pop", "out": "fade", "pace": "normal", "view": "region"}
+probe call 4: landing_word must be a word number from 10 to 12 | answered {"landing_word": "here", "in": "travel", "out": "stays", "pace": "normal", "view": "region"}

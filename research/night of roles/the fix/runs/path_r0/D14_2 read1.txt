@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "idea", "target": "everything", "name": null, "moments": "all", "how": "the user dislikes the video, with no specific change named", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": "The note names no specific change, so it is assumed the user dislikes the whole video."}

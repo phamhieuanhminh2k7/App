@@ -1,0 +1,1 @@
+{"ok": false, "role": "code", "change": "Fix the draw crash \"__d is not a function\" so the frames render across all 20.0 s, with the product (at least 350 high), the SIPPO and $24 words, pic1 to pic3 (each on screen at least 2 s) and the button all appearing."}

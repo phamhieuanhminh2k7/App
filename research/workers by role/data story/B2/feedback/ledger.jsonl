@@ -1,0 +1,1 @@
+{"role": "repair1", "model": "haiku", "model_ids": ["claude-haiku-5-5"], "in": 4959, "out": 4584, "cache_written": 0, "cache_read": 0, "dollars": 0.0027879000000000003, "seconds": 21.32, "start": 1798103544.41, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}

@@ -1,0 +1,16 @@
+SHARED FACTS (read by all workers)
+
+Format: vertical video, about 20 seconds, 5 lines. Numbers in voice are spelled as words. Country names: Norway, China, the world.
+
+LINES (start to end, seconds; word budget)
+L1 0.3-4.0s; 8-12 words. Picture: HUGE NUMBER "97%" with "Norway, 2025". Story: almost all new cars in Norway now have a plug.
+L2 4.4-8.4s; 8-12 words. Picture: LINE CHART of Norway, 2011-2025. Pen stops at nor.2011. Story: it started with almost none.
+L3 8.8-12.4s; 8-11 words. Picture: LINE CHART, same. Pen stops at nor.2015, nor.2019, nor.2020. Story: then a steady climb.
+L4 12.8-16.4s; 8-11 words. Picture: COLUMNS CHART, 2025: Norway, China, the world. Each bar rises when its number is said. Story: how the three compare in 2025.
+L5 16.8-19.4s; 6-9 words. Picture: COLUMNS CHART, unchanged, Norway bar highlighted. No new number. Story: Norway is far ahead.
+
+RULES
+Only numbers from the code table may appear. Each number shows on screen when spoken, for the right country and year.
+Norway is the only strong colour (#E4572E). Other countries and years use grey (#9AA3AD).
+Titles never show a number before the voice says it.
+Do not say "fully electric" or anything about cars on the road. Describe sales only.

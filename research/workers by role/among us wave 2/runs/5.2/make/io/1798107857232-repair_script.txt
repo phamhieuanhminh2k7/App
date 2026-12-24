@@ -1,0 +1,35 @@
+### PROMPT
+FILE script.json: a script of BEATS in order. You give NO seconds: code works out all time, walking and camera. {
+"map": <as map.json below>, "cast": <as cast.json below>,
+"beats":[
+ {"do":"intro","say":"<line>"},
+ {"do":"task","who":"<name>","room":"<ROOM>","say":"<line or empty>"},   4 to 6 of these, each another person, never the impostor
+ {"do":"lights","say":"<line>"},
+ {"do":"kill","victim":"<name>","room":"<ROOM>","say":"<line>"},
+ {"do":"find","by":"<name>","say":"<line>"},
+ {"do":"meeting","say":"<line>"},
+ {"do":"votes","votes":[["<voter>","<voted for>"], ... one for EVERY living person, the impostor too],"say":"<line>"},
+ {"do":"eject","who":"<name, not the impostor, strictly the most votes>","say":"<line: NAME was not the impostor>"},
+ {"do":"calm","say":"<line>"},
+ {"do":"kill","victim":"<another living name>","room":"<ROOM>","say":"<line>"},
+ {"do":"end","say":"<line>"} ] }
+Every "say" is at most 34 letters; the lines alone must tell the story to a viewer with no sound, and say early who the impostor is.
+Kill rooms are not the meeting room. Nobody votes for himself or for the dead.
+An optional "extra":<seconds> on any beat makes it last that much longer.
+
+FILE map.json: {"rooms":[{"name":"<ROOM, capitals, at most 11 letters>","col":0|1|2,"row":0|1|2|3,"props":["<kind>","<kind>"]}],"links":[["<ROOM>","<ROOM>"],...],"meeting":"<ROOM>"}
+8 to 11 rooms on a grid 3 wide, 4 high (one room per cell). A link is a corridor between two rooms whose cells are side by side (same row,
+col differs by 1) or one above the other (same col, row differs by 1). Every room must be reachable. Give 2 or 3 props per room from:
+table console engine crate bed reactor screen tank plant wires (pick what suits the room). The meeting room is near the middle.
+
+FILE cast.json: {"crew":[{"name":"<short first name, capitals, at most 8 letters>","colour":"<colour>"}, ... exactly 8],"impostor":"<one of the names>"}
+colours, each used once: red blue green yellow purple orange pink cyan white lime brown. The impostor's colour is red.
+
+Your script now:
+{"map": {"rooms": [{"name": "ENGINE", "col": 0, "row": 0, "props": ["engine", "wires"]}, {"name": "NAV", "col": 1, "row": 0, "props": ["console", "screen"]}, {"name": "REACTOR", "col": 2, "row": 0, "props": ["reactor", "wires"]}, {"name": "MEDBAY", "col": 0, "row": 1, "props": ["bed", "console"]}, {"name": "MEETING", "col": 1, "row": 1, "props": ["table", "plant"]}, {"name": "OXYGEN", "col": 2, "row": 1, "props": ["plant", "tank"]}, {"name": "STORAGE", "col": 0, "row": 2, "props": ["crate", "tank"]}, {"name": "GALLEY", "col": 1, "row": 2, "props": ["table", "tank"]}, {"name": "LAB", "col": 2, "row": 2, "props": ["screen", "console"]}], "links": [["ENGINE", "NAV"], ["NAV", "REACTOR"], ["ENGINE", "MEDBAY"], ["NAV", "MEETING"], ["REACTOR", "OXYGEN"], ["MEDBAY", "MEETING"], ["MEETING", "OXYGEN"], ["MEETING", "GALLEY"], ["MEDBAY", "STORAGE"], ["GALLEY", "STORAGE"], ["GALLEY", "LAB"], ["OXYGEN", "LAB"]], "meeting": "MEETING"}, "cast": {"crew": [{"name": "ALEX", "colour": "blue"}, {"name": "BEN", "colour": "green"}, {"name": "CORA", "colour": "yellow"}, {"name": "DAN", "colour": "red"}, {"name": "EVA", "colour": "purple"}, {"name": "FINN", "colour": "orange"}, {"name": "GIA", "colour": "pink"}, {"name": "HAL", "colour": "cyan"}], "impostor": "DAN"}, "beats": [{"do": "intro", "say": "Crew of 8. Red is the impostor."}, {"do": "task", "who": "ALEX", "room": "ENGINE", "say": "Alex fixes the engine."}, {"do": "task", "who": "BEN", "room": "NAV", "say": "Ben scans the console."}, {"do": "task", "who": "CORA", "room": "LAB", "say": "Cora checks the screen."}, {"do": "task", "who": "GIA", "room": "GALLEY", "say": "Gia fills the tank."}, {"do": "task", "who": "HAL", "room": "OXYGEN", "say": "Hal waters the plant."}, {"do": "lights", "say": "Lights out!"}, {"do": "kill", "victim": "FINN", "room": "STORAGE", "say": "Finn is attacked in the dark!"}, {"do": "find", "by": "GIA", "say": "Gia finds the body!"}, {"do": "meeting", "say": "Emergency meeting! Who did it?"}, {"do": "votes", "votes": [["ALEX", "BEN"], ["BEN", "DAN"], ["CORA", "BEN"], ["DAN", "BEN"], ["EVA", "BEN"], ["GIA", "DAN"], ["HAL", "DAN"]], "say": "Everyone votes."}, {"do": "eject", "who": "BEN", "say": "BEN was not the impostor."}, {"do": "calm", "say": "Red is still hiding..."}, {"do": "kill", "victim": "CORA", "room": "LAB", "say": "Cora is attacked in Lab!"}, {"do": "end", "say": "Red wins. The impostor escapes."}]}
+
+Code worked out the times from it and found:
+- task of HAL must start at 3 s or later and last 2 to 8 s
+Change only what these need. Answer with the whole script.json.
+### ANSWER
+{"map": {"rooms": [{"name": "ENGINE", "col": 0, "row": 0, "props": ["engine", "wires"]}, {"name": "NAV", "col": 1, "row": 0, "props": ["console", "screen"]}, {"name": "REACTOR", "col": 2, "row": 0, "props": ["reactor", "wires"]}, {"name": "MEDBAY", "col": 0, "row": 1, "props": ["bed", "console"]}, {"name": "MEETING", "col": 1, "row": 1, "props": ["table", "plant"]}, {"name": "OXYGEN", "col": 2, "row": 1, "props": ["plant", "tank"]}, {"name": "STORAGE", "col": 0, "row": 2, "props": ["crate", "tank"]}, {"name": "GALLEY", "col": 1, "row": 2, "props": ["table", "tank"]}, {"name": "LAB", "col": 2, "row": 2, "props": ["screen", "console"]}], "links": [["ENGINE", "NAV"], ["NAV", "REACTOR"], ["ENGINE", "MEDBAY"], ["NAV", "MEETING"], ["REACTOR", "OXYGEN"], ["MEDBAY", "MEETING"], ["MEETING", "OXYGEN"], ["MEETING", "GALLEY"], ["MEDBAY", "STORAGE"], ["GALLEY", "STORAGE"], ["GALLEY", "LAB"], ["OXYGEN", "LAB"]], "meeting": "MEETING"}, "cast": {"crew": [{"name": "ALEX", "colour": "blue"}, {"name": "BEN", "colour": "green"}, {"name": "CORA", "colour": "yellow"}, {"name": "DAN", "colour": "red"}, {"name": "EVA", "colour": "purple"}, {"name": "FINN", "colour": "orange"}, {"name": "GIA", "colour": "pink"}, {"name": "HAL", "colour": "cyan"}], "impostor": "DAN"}, "beats": [{"do": "intro", "say": "Crew of 8. Red is the impostor.", "extra": 3}, {"do": "task", "who": "ALEX", "room": "ENGINE", "say": "Alex fixes the engine."}, {"do": "task", "who": "BEN", "room": "NAV", "say": "Ben scans the console."}, {"do": "task", "who": "CORA", "room": "LAB", "say": "Cora checks the screen."}, {"do": "task", "who": "GIA", "room": "GALLEY", "say": "Gia fills the tank."}, {"do": "task", "who": "HAL", "room": "OXYGEN", "say": "Hal waters the plant."}, {"do": "lights", "say": "Lights out!"}, {"do": "kill", "victim": "FINN", "room": "STORAGE", "say": "Finn is attacked in the dark!"}, {"do": "find", "by": "GIA", "say": "Gia finds the body!"}, {"do": "meeting", "say": "Emergency meeting! Who did it?"}, {"do": "votes", "votes": [["ALEX", "BEN"], ["BEN", "DAN"], ["CORA", "BEN"], ["DAN", "BEN"], ["EVA", "BEN"], ["GIA", "DAN"], ["HAL", "DAN"]], "say": "Everyone votes."}, {"do": "eject", "who": "BEN", "say": "BEN was not the impostor."}, {"do": "calm", "say": "Red is still hiding..."}, {"do": "kill", "victim": "CORA", "room": "LAB", "say": "Cora is attacked in Lab!"}, {"do": "end", "say": "Red wins. The impostor escapes."}]}

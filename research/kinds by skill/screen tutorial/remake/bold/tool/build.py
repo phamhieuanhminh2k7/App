@@ -1,0 +1,23 @@
+"""makes tutorial.py and film.mjs of this folder from the shared tool plus draw.py (the shared tool is only read)"""
+import os, re
+H = os.path.dirname(os.path.abspath(__file__)); S = os.path.join(H, "..", "..", "..", "tool")
+def rep(t, a, b, n=1): assert t.count(a) >= 1, a; return t.replace(a, b)
+j = open(os.path.join(S, "film.mjs"), encoding="utf-8").read()
+j = rep(j, 'marks = [];', 'marks = [], probes = [];')
+j = rep(j, '"null"}]`); } catch (e) { await wake(); r = [true, 0, null]; }', '"null"}, window.__probe?.()]`); } catch (e) { await wake(); r = [true, 0, null, null]; } probes.push(r[3] ?? null);')
+j = rep(j, 'p = inside(b) ? null : [b.x + b.w * .6, b.y + b.h * .6]', 'p = s.point ? [b.x + b.w * s.point[0], b.y + b.h * s.point[1]] : inside(b) ? null : [b.x + b.w * .6, b.y + b.h * .6]')
+j = rep(j, 'frames, ptr, marks,', 'frames, ptr, marks, probes,')
+j = rep(j, 'k = S(Math.max(.9, Math.min(2.2, .6 + d / 700)))', 'k = S(Math.max(.9, Math.min(2.2, .6 + d / 700)) * (g.aim[1] < g.from[1] ? .65 : 1))')
+open(os.path.join(H, "film.mjs"), "w", encoding="utf-8").write(j)
+t = open(os.path.join(S, "tutorial.py"), encoding="utf-8").read()
+t = rep(t, 'os.path.join(HERE, "..", "..", "..", "..")', 'os.path.join(HERE, *[".."] * 6)')
+t = rep(t, 'WIN, TOP, TALL = 1080, 1920, 30, 1016, 330, 1130', 'WIN, TOP, TALL = 1080, 1920, 30, 1040, 440, 1210')
+t = rep(t, 'round(WIN / O["stage"][0] * 2, 4)', 'WIN / O["stage"][0]')
+t = rep(t, 'len(cur) >= 7 or long > 38', 'len(cur) >= 7 or long > 34')
+t = rep(t, 'dr = Draw(P); say(dr.title[0] >= 56, f"title: letters {dr.title[0]} px, {dr.title[1]} line(s)")', 'dr = Draw(P)')
+t = rep(t, '    if len(out) > 1 and len(out[-1]) == 1', '    for p, q in zip(out, out[1:]):\n        while len(p) > 2 and p[-1]["w"].lower() in ("the", "and", "a", "to", "when"): q.insert(0, p.pop())\n    if len(out) > 1 and len(out[-1]) == 1')
+a, b = t.index("class Draw:"), t.index("# ---------- the checks, all by numbers")
+t = t[:a] + open(os.path.join(H, "draw.py"), encoding="utf-8").read() + "\n" + t[b:]
+t = rep(t, 'O, T, V, d = film(f, "quick"); P = Plan(O, T, V, d); D = Draw(P); pics = []', 'O, T, V, d = film(f, "quick"); P = Plan(O, T, V, d); D = Draw(P); pics = [D.frame(int(P.pre * k)) for k in (0, .1, .3, .6, .8, .99)]')
+t = rep(t, 'for e in P.log: pics += [', 'pics[6:6] = []\n    for e in P.log: pics += [')
+open(os.path.join(H, "tutorial.py"), "w", encoding="utf-8").write(t)

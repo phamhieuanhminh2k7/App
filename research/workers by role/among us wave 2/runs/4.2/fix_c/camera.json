@@ -1,0 +1,86 @@
+{
+ "shots": [
+  {
+   "t": 0,
+   "look": "MEETING",
+   "zoom": "mid"
+  },
+  {
+   "t": 3,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 7,
+   "look": [
+    "LENA",
+    "ODA"
+   ],
+   "zoom": "close"
+  },
+  {
+   "t": 11,
+   "look": [
+    "PIP",
+    "SAM"
+   ],
+   "zoom": "close"
+  },
+  {
+   "t": 15,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 18,
+   "look": [
+    "REX",
+    "TOBI"
+   ],
+   "zoom": "close"
+  },
+  {
+   "t": 22,
+   "look": "STORE",
+   "zoom": "mid"
+  },
+  {
+   "t": 24,
+   "look": "KAI",
+   "zoom": "close"
+  },
+  {
+   "t": 27,
+   "look": "MEETING",
+   "zoom": "mid"
+  },
+  {
+   "t": 40.5,
+   "look": "SAM",
+   "zoom": "close"
+  },
+  {
+   "t": 43,
+   "look": "MEETING",
+   "zoom": "wide"
+  },
+  {
+   "t": 46,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 48,
+   "look": [
+    "REX",
+    "NINA"
+   ],
+   "zoom": "close"
+  },
+  {
+   "t": 52,
+   "look": "ENGINE",
+   "zoom": "mid"
+  }
+ ]
+}

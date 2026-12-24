@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "grey-group-of-three.png",
+  "picture": [
+   1024,
+   724
+  ],
+  "stands": [
+   487.6,
+   627.1
+  ],
+  "object": [
+   145,
+   24,
+   857,
+   667
+  ],
+  "faces": "almost straight at the viewer, a little to the left"
+ },
+ "turned": {
+  "file": "grey-group-of-three-turned.png",
+  "picture": [
+   1024,
+   846
+  ],
+  "stands": [
+   518.4,
+   661.0
+  ],
+  "object": [
+   130,
+   24,
+   849,
+   756
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "rows": [
+  {
+   "name": "ice",
+   "path": "runs\\b forget\\ice.py",
+   "faults": [],
+   "first_faults": []
+  },
+  {
+   "name": "brain",
+   "path": "runs\\b forget\\brain.py",
+   "faults": [],
+   "first_faults": []
+  },
+  {
+   "name": "book",
+   "path": "runs\\b forget\\book.py",
+   "faults": [],
+   "first_faults": []
+  },
+  {
+   "name": "days",
+   "path": "runs\\b forget\\days.py",
+   "faults": [],
+   "first_faults": []
+  }
+ ],
+ "cost": {
+  "dollars": 0.072406,
+  "model_seconds": 46.01,
+  "calls": 1,
+  "out_tokens": 6779
+ },
+ "per": {
+  "ice": 0,
+  "brain": 0,
+  "book": 0,
+  "days": 0
+ }
+}

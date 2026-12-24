@@ -1,0 +1,278 @@
+const W = "#2b2f3a", HOT = "#f0502e", COLD = "#2f8fe8", HEAT = "#ff8a1e";
+
+function serp(x0, x1, y0, gap, rows, startLeft) {
+  const p = [];
+  let left = startLeft;
+  for (let r = 0; r < rows; r++) {
+    const y = y0 + r * gap, a = left ? x0 : x1, b = left ? x1 : x0;
+    p.push([a, y], [b, y]);
+    if (r < rows - 1) {
+      const side = b === x1 ? 1 : -1;
+      for (let i = 1; i < 8; i++) {
+        const an = -Math.PI / 2 + Math.PI * i / 8;
+        p.push([b + side * Math.cos(an) * gap * 0.45, y + gap / 2 + Math.sin(an) * gap / 2]);
+      }
+    }
+    left = !left;
+  }
+  return p;
+}
+
+const EVAP = serp(170, 600, 290, 100, 3, true);
+const COND = serp(790, 970, 260, 100, 7, false);
+const COIL = [];
+for (let i = 0; i <= 120; i++) {
+  const k = i / 120, a = k * Math.PI * 10;
+  COIL.push([500 - 300 * k + 30 * Math.sin(a), 1190 + 52 * (Math.cos(a) - 1)]);
+}
+const SUCTION = [[600, 490], [650, 500], [650, 1090], [690, 1165]];
+const DISCH = [[950, 1200], [1030, 1180], [1030, 260], [970, 260]];
+const LIQ = [[790, 860], [745, 900], [745, 1075], [560, 1095], [500, 1190]];
+const BACK = [[200, 1190], [125, 1190], [125, 290], [170, 290]];
+
+const PTS = [], MARK = {};
+function addSeg(name, pts) {
+  MARK[name] = PTS.length;
+  pts.forEach(p => PTS.push(p));
+}
+addSeg("evap", EVAP);
+addSeg("suction", SUCTION);
+addSeg("comp", [[690, 1200], [950, 1200]]);
+addSeg("disch", DISCH);
+addSeg("cond", COND);
+addSeg("liq", LIQ);
+addSeg("valve", COIL);
+addSeg("back", BACK);
+const CUM = [0];
+for (let i = 1; i < PTS.length; i++) CUM.push(CUM[i - 1] + Math.hypot(PTS[i][0] - PTS[i - 1][0], PTS[i][1] - PTS[i - 1][1]));
+const TOTAL = CUM[CUM.length - 1];
+const NAMES = ["evap", "suction", "comp", "disch", "cond", "liq", "valve", "back"];
+
+function place(d) {
+  let i = 1;
+  while (i < PTS.length - 1 && CUM[i] < d) i++;
+  const len = CUM[i] - CUM[i - 1];
+  const k = len > 0 ? clamp((d - CUM[i - 1]) / len, 0, 1) : 0;
+  let name = "evap";
+  for (const n of NAMES) if (i - 1 >= MARK[n]) name = n;
+  const n2 = NAMES[NAMES.indexOf(name) + 1];
+  const a = CUM[MARK[name]], b = n2 ? CUM[MARK[n2]] : TOTAL;
+  return { x: mix(PTS[i - 1][0], PTS[i][0], k), y: mix(PTS[i - 1][1], PTS[i][1], k), name, f: clamp((d - a) / (b - a || 1), 0, 1) };
+}
+
+function tube(g, pts, w, out, inn) {
+  g.line(pts, { w: w, color: out });
+  g.line(pts, { w: w * 0.66, color: inn });
+}
+
+function camera(t) {
+  const full = [550, 920, 1];
+  const list = [
+    [line(2).s, [390, 870, 1.5]],
+    [line(3).s, full],
+    [line(4).s, [350, 460, 1.55]],
+    [line(5).s, [385, 480, 1.6]],
+    [line(6).s, [805, 1180, 2.35]],
+    [line(8).s, [890, 600, 1.6]],
+    [line(9).s, [870, 690, 1.9]],
+    [line(10).s, [345, 1110, 2.3]],
+    [line(11).s, [300, 400, 2.1]],
+    [line(12).s, full],
+    [line(13).s, [600, 990, 1.2]],
+    [line(15).s, full]
+  ];
+  let c = full.slice();
+  for (const [s, v] of list) {
+    const k = ease(t, s - 0.3, s + 0.6);
+    c = [mix(c[0], v[0], k), mix(c[1], v[1], k), mix(c[2], v[2], k)];
+  }
+  return c;
+}
+
+function heatMove(g, t, x, y, dx, dy, i, a) {
+  if (a <= 0.01) return;
+  const k = (t * 0.7 + i * 0.37) % 1;
+  g.at({ x: x + dx * k, y: y + dy * k, a: a * (0.35 + 0.65 * Math.sin(Math.PI * k)) }, g => {
+    g.arrow([0, 0], [dx * 0.55, dy * 0.55], { bend: 22, color: HEAT, w: 18 });
+  });
+}
+
+function draw(g, t) {
+  const cam = camera(t);
+  const stopT = at("stops"), startT = at("starts");
+  const running = t < stopT || t >= startT;
+  const flow = gone(t, [0, 140], [stopT, 0], [startT, 140]);
+  const shake = running ? Math.sin(t * 38) * 2.5 : 0;
+
+  g.fill(["#f6e7cf", "#f1dcbc"]);
+  g.cam({ x: cam[0], y: cam[1], zoom: cam[2] }, g => {
+    g.rect(540, 1930, 3400, 1200, { fill: "#b98a62", line: 0 });
+
+    g.at({ id: "fridge" }, g => {
+      g.rect(88, 1185, 34, 290, { fill: "#8b95a5" });
+      g.rect(395, 600, 650, 900, { fill: "#dfe6ee", round: 40 });
+      g.rect(395, 600, 590, 840, { fill: ["#cfeaff", "#eef8ff"], round: 24 });
+      g.rect(390, 1005, 520, 18, { fill: "#9fb6c9", round: 8 });
+    });
+
+    g.at({ id: "food" }, g => {
+      g.shape([[215, 900], [445, 900], [415, 975], [370, 996], [290, 996], [245, 975]], { fill: "#e8604c" });
+      g.oval(330, 900, 230, 56, { fill: "#f2a23c" });
+      g.circle(295, 898, 12, { fill: "#6cab4a", line: 0 });
+      g.circle(365, 905, 15, { fill: "#f6d36b", line: 0 });
+      for (let i = 0; i < 3; i++) {
+        const p = [];
+        for (let j = 0; j < 9; j++) p.push([270 + i * 60 + Math.sin(j * 0.9 - t * 4 + i) * 12, 862 - j * 15]);
+        g.line(p, { w: 9, color: "#f08a5a", soft: true });
+      }
+    });
+
+    tube(g, SUCTION, 34, W, "#d5e6f5");
+    tube(g, DISCH, 34, W, "#f6d3c4");
+    tube(g, LIQ, 28, W, "#f7ddc4");
+    tube(g, BACK, 24, W, "#cfe4fa");
+
+    g.at({ id: "evaporator" }, g => {
+      tube(g, EVAP, 50, "#1f62ab", "#bfe0ff");
+    });
+    g.at({ id: "condenser" }, g => {
+      for (const x of [820, 940]) g.line([[x, 235], [x, 885]], { w: 10, color: "#555b66" });
+      tube(g, COND, 48, "#15161a", "#4a4648");
+    });
+    g.at({ id: "valve" }, g => {
+      tube(g, COIL, 17, "#7a4a22", "#f1c99a");
+    });
+
+    g.at({ id: "coolant" }, g => {
+      const gap = 56;
+      for (let d = flow % gap; d < TOTAL; d += gap) {
+        const p = place(d);
+        if (p.name === "comp") continue;
+        let r = 12, c = COLD;
+        if (p.name === "evap") {
+          r = mix(10, 15, p.f);
+          c = tint(COLD, "#c8ecff", p.f);
+        } else if (p.name === "suction") {
+          r = 13; c = "#a9dcff";
+        } else if (p.name === "disch") {
+          r = 12; c = HOT;
+        } else if (p.name === "cond") {
+          r = mix(15, 12, p.f); c = tint(HOT, "#ff9a55", p.f);
+        } else if (p.name === "liq") {
+          r = 10; c = "#ff8a45";
+        } else if (p.name === "valve") {
+          r = 6; c = tint("#ff8a45", COLD, p.f);
+        } else r = 9;
+        const liquid = p.name === "liq" || (p.name === "cond" && p.f > 0.65);
+        if (liquid) g.drop(p.x, p.y, r, { fill: c });
+        else g.circle(p.x, p.y, r, { fill: c });
+      }
+    });
+
+    const sp = during(t, line(4).s, line(6).s) || during(t, line(11).s, line(12).s);
+    if (sp) {
+      const on = t < line(6).s ? pop(t, at("4:spray")) : pop(t, at("11:freezing"));
+      g.at({ a: clamp(on, 0, 1) }, g => {
+        for (let i = 0; i < 28; i++) {
+          const k = (t * 1.1 + rnd(i)) % 1;
+          const x = 180 + k * 190, y = 290 + (rnd(i + 40) - 0.5) * 150 * k;
+          if (i % 7 === 0) g.flake(x, y, 17);
+          else g.circle(x, y, 5 + 6 * (1 - k), { fill: COLD, line: 0 });
+        }
+      });
+    }
+
+    g.at({ id: "thermostat" }, g => {
+      g.line([[545, 790], [545, 1035], [700, 1150]], { w: 8, color: running ? "#f2b92c" : "#8b95a5", dash: [20, 14] });
+      g.rect(545, 710, 130, 170, { fill: "#ffffff", round: 24 });
+      const temp = keys(t, [0, 0.7], [line(12).s, 0.7], [at("13:cold"), 0.2], [line(14).s, 0.2], [startT, 0.8]);
+      g.rect(515, 710, 24, 130, { fill: "#e3e8ee", round: 10 });
+      g.rect(515, 775 - 65 * temp, 24, 130 * temp, { fill: temp > 0.45 ? HOT : COLD, round: 8, line: 0 });
+      g.circle(575, 680, 24, { fill: "#8b95a5" });
+      g.line([[575, 680], [575 + 20 * Math.cos(temp * 4 + 2), 680 + 20 * Math.sin(temp * 4 + 2)]], { w: 6, color: W });
+      g.circle(575, 750, 15, { fill: running ? "#4ac26b" : "#d9534a" });
+    });
+
+    g.at({ id: "compressor", x: shake }, g => {
+      g.rect(720, 1315, 60, 30, { fill: W, round: 8 });
+      g.rect(890, 1315, 60, 30, { fill: W, round: 8 });
+      g.rect(805, 1215, 350, 200, { fill: "#4b566b", round: 85 });
+      g.oval(760, 1145, 150, 30, { fill: "#8591a8", line: 0 });
+      const open = ease(t, line(6).s + 0.3, line(6).s + 1) * (1 - ease(t, line(8).s - 0.2, line(8).s + 0.3));
+      if (open > 0.01) {
+        g.at({ a: open }, g => {
+          const hotK = ease(t, at("7:hot") - 0.3, at("7:hot") + 0.7);
+          const sq = ease(t, at("squeezes"), at("squeezes") + 1.1);
+          const face = mix(690, 830, sq);
+          g.rect(805, 1215, 290, 140, { fill: tint("#eaf5ff", "#ffd8c8", hotK), round: 18 });
+          for (let i = 0; i < 16; i++) {
+            const x = mix(face + 30, 928, rnd(i)) + Math.sin(t * (6 + hotK * 16) + i) * (3 + hotK * 4);
+            const y = 1165 + rnd(i + 20) * 100 + Math.cos(t * (7 + hotK * 16) + i * 2) * (3 + hotK * 4);
+            g.circle(x, y, 11, { fill: tint("#8fd0ff", HOT, Math.max(hotK, sq * 0.3)) });
+          }
+          g.rect((665 + face) / 2, 1215, face - 665, 30, { fill: "#8b95a5" });
+          g.rect(face, 1215, 30, 134, { fill: "#c3cad6", round: 6 });
+        });
+      }
+      if (!running) for (let i = 0; i < 2; i++) g.rect(785 + i * 50, 1215, 26, 90, { fill: "#ffffff", round: 8 });
+    });
+
+    g.at({ id: "heat" }, g => {
+      const on = (a, b) => ease(t, a, a + 0.4) * (1 - ease(t, b - 0.3, b));
+      const a1 = on(at("1:heat"), line(2).s);
+      for (let i = 0; i < 3; i++) heatMove(g, t, 520, 420 + i * 200, 420, -30, i, a1);
+      const a2 = on(at("2:heat") - 0.5, line(4).s);
+      for (let i = 0; i < 3; i++) heatMove(g, t, 250 + i * 90, 830, (i - 1) * 100, -220, i, a2);
+      const a5 = on(at("drinks"), line(6).s);
+      for (let i = 0; i < 4; i++) heatMove(g, t, 220 + i * 115, 700, 0, -170, i, a5);
+      const a8 = on(at("leaks"), line(10).s);
+      const a12 = on(line(12).s + 0.4, stopT);
+      const a14 = on(startT, line(15).s);
+      const a15 = ease(t, line(15).s, line(15).s + 0.5);
+      const back = Math.max(a8, a12, a14, a15);
+      for (let i = 0; i < 5; i++) heatMove(g, t, 1000, 300 + i * 130, t > line(8).s && t < line(10).s ? 210 : 90, -50, i, back);
+      const inner = Math.max(a12, a14);
+      for (let i = 0; i < 3; i++) heatMove(g, t, 230 + i * 120, 760, 0, -190, i, inner);
+    });
+
+    if (t < line(2).s) {
+      const k = pop(t, at("make")) * (1 - ease(t, at("moves"), at("moves") + 0.3));
+      if (k > 0.01) {
+        g.at({ x: 390, y: 700, s: k }, g => {
+          g.flake(0, 0, 110);
+          g.cross(0, 0, 130, ease(t, at("1:cold"), at("1:cold") + 0.4));
+        });
+      }
+    }
+  });
+
+  const S = p => [540 + (p[0] - cam[0]) * cam[2], 960 + (p[1] - cam[1]) * cam[2]];
+  const tag = (word, p, x, y, a, b) => {
+    if (t < a || t >= b) return;
+    const q = S(p);
+    g.line([[x, y], q], { w: 7, color: W });
+    g.circle(q[0], q[1], 11, { fill: W });
+    g.text(word, x, y, { size: 52, color: W, plate: "#fff" });
+  };
+  tag("compressor", [720, 1150], 290, 1340, at("carries"), line(4).s - 0.2);
+  tag("cold coil", [500, 490], 700, 1150, line(5).s + 0.6, line(6).s - 0.3);
+  tag("hot coil", [800, 660], 220, 500, line(9).s + 0.6, line(10).s - 0.3);
+  tag("capillary", [320, 1120], 540, 500, at("squirts"), line(11).s - 0.3);
+  tag("coolant", [745, 990], 300, 1345, line(12).s + 0.5, at("carrying"));
+  tag("thermostat", [545, 660], 350, 110, at("carrying"), line(13).s - 0.3);
+  tag("resting", [760, 1140], 780, 270, stopT + 0.2, line(14).s);
+  tag("running", [760, 1140], 780, 270, startT, line(15).s - 0.2);
+
+  const card = pop(t, at("7:hot")) * (1 - ease(t, line(8).s - 0.4, line(8).s - 0.1));
+  if (card > 0.01) {
+    g.at({ x: 540, y: 430, s: card }, g => {
+      g.rect(0, 0, 700, 530, { fill: "#ffffff", round: 40 });
+      molecule(g, -150, -190, 48);
+      thing(g, "house", 150, -140, 110);
+      g.thermo(-150, 170, 290, mix(0.35, 0.95, ease(t, at("7:hot"), at("hotter") + 0.6)));
+      g.thermo(150, 170, 290, 0.38 * ease(t, at("kitchen") - 0.6, at("kitchen")));
+    });
+  }
+}
+
+scene(from(1), to(15), (g, t) => draw(g, t));

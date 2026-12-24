@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "add", "target": "beside", "name": "clock", "moments": [12], "how": null, "amount": "little", "word": "numbers", "text": null, "old": null, "state": null} ], "assumed": "The note did not say where the clock goes, so I placed it beside the paper at moment 12."}

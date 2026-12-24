@@ -1,12 +1,13 @@
 # The app's tools for an agent (MCP, over its own input and output): edit, look, videos, export, crew (the analysis), find, fetch, voice; and those of a skill's chats: workflow, my_skill, run_my_step. Any agent that speaks MCP can
 # use them. The work is done by the running app, so every change is seen in the preview at once.
 # Started by the app itself (engine/chat.py), which passes its address and key.
-import os, sys, json, urllib.request, urllib.error
+import os, re, sys, json, urllib.request, urllib.error
+FORMAT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "format"); CARDS = os.path.join(FORMAT, "FUNCTIONS.md")
 
 TOOLS = [
     {"name": "edit", "description": "Look at or change the open video: a list of function calls. All of them happen, or none does. Each call is an object: {\"do\": \"show\", \"what\": \"line_04\"}. "
      "To look: show(what | when), find(words, in, when). To change: add(to, kind, id, ...), remove(items, then), cut(item, at), trim(item, from, to | speed | hold), pause(at, length), move(item, to | by | after | above | below), set(items, property: value...), replace(items, with), style(name, ...), mark(name, at), end(at). Media: take_over(from, names), bring_in(id, file, type, text | analysis). Back: undo(steps), redo(steps), sent alone. "
-     "The skill video-editor and D:/Claude/App/format/FUNCTIONS.md explain them. The answer says what changed, what moved with it, and what to watch out for.",
+     "{EXPLAINED} The answer says what changed, what moved with it, and what to watch out for.",
      "inputSchema": {"type": "object", "required": ["calls"], "properties": {"calls": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["do"], "properties": {"do": {"type": "string"}}}}}}},
     {"name": "look", "description": "See the open video at these seconds, side by side in one picture (at most 12). Use it after a change of the picture, with several moments at once. in: a recording's id, to see the recording itself at its own seconds (for exact cut points and crop areas; one second alone = larger).",
      "inputSchema": {"type": "object", "required": ["at"], "properties": {"at": {"type": "array", "minItems": 1, "maxItems": 12, "items": {"type": "number"}}, "in": {"type": "string"}}}},
@@ -39,17 +40,34 @@ TOOLS += [
 TOOLS += [
     {"name": "workflow", "description": "The skill's workflow: in a skill's chat, that skill's; in a video's chat, the workflow the open video is made with (its project's skill, branch and recording: run needs nothing more). do: status (where the run stands, per box) | run (in a skill's chat: recording: the raw recording file, folder: the video's work folder; what is in the folder is reused, nothing is paid twice) | answer (answer: the owner's answer at a stop of the run: Approved, Done, Go without, Make the voice, Stop, or his own words for the script writer) | stop.",
      "inputSchema": {"type": "object", "required": ["do"], "properties": {"do": {"enum": ["status", "run", "answer", "stop"]}, "recording": {"type": "string"}, "folder": {"type": "string"}, "answer": {"type": "string"}}}},
-    {"name": "my_skill", "description": "Your OWN skill text (your instructions when the workflow runs you), on the branch the owner is on. do: read | rule (text: one short rule the owner taught you, where the skill keeps learnt rules) | replace (old: a piece of the text that is there exactly once, new: what it becomes) | write (text: the whole new skill text). Change only what the owner asked; keep the answer forms the app reads.",
-     "inputSchema": {"type": "object", "required": ["do"], "properties": {"do": {"enum": ["read", "rule", "replace", "write"]}, "old": {"type": "string"}, "new": {"type": "string"}, "text": {"type": "string"}}}},
+    {"name": "my_skill", "description": "Your OWN skill text (your instructions when the workflow runs you), on the branch the owner is on. do: read | rule (text: one short rule the owner taught you, where the skill keeps learnt rules; reach: option = you may do it where it fits, the usual one | when = only in the case you name in when | always = in every video, only when he said so; reason: why he wanted it) | replace (old: a piece of the text that is there exactly once, new: what it becomes) | write (text: the whole new skill text). Change only what the owner asked; keep the answer forms the app reads.",
+     "inputSchema": {"type": "object", "required": ["do"], "properties": {"do": {"enum": ["read", "rule", "replace", "write"]}, "old": {"type": "string"}, "new": {"type": "string"}, "text": {"type": "string"}, "reach": {"enum": ["option", "when", "always"]}, "when": {"type": "string"}, "reason": {"type": "string"}}}},
     {"name": "run_my_step", "description": "Runs YOUR step alone, on a video's work folder, with what the earlier steps left there (the script, the voice, the video). It waits until your step is done and answers what you did. folder: the work folder; recording: the raw recording (needed by the steps before the video exists).",
      "inputSchema": {"type": "object", "properties": {"folder": {"type": "string"}, "recording": {"type": "string"}}}},
 ]
 TOOLS += [
-    {"name": "skill_ops", "description": "The skill the owner builds beside this chat, as data. do: read (the whole skill: resources, agents, what each reads and gives) | change (ops: a list, all of them or none: {op: agent.add, agent} {op: agent.set, id, set} {op: agent.delete, id} {op: resource.add, resource} {op: resource.set, id, set} {op: resource.delete, id} {op: move, id, x, y} {op: rule.add, id, text} {op: rule.delete, id, index}). An agent: id, name, kind one|crew|tool, model opus|sonnet, reads [resource ids], steps [{works [text], gives [resource ids], after: a gated resource id or null}], instructions. A resource: id, name, type variable|made, kind text|list|video|sound|change|log, gate true|false.",
+    {"name": "skill_ops", "description": "The skill the owner builds beside this chat, as data. do: read (the whole skill: resources, agents, what each reads and gives) | change (ops: a list, all of them or none: {op: agent.add, agent} {op: agent.set, id, set} {op: agent.delete, id} {op: resource.add, resource} {op: resource.set, id, set} {op: resource.delete, id} {op: move, id, x, y} {op: rule.add, id, text, reach: option|when|always, when: the case, reason} {op: rule.delete, id, index} {op: shape, to: short|upright|wide}: the shape of the project's new videos). An agent: id, name, kind one|crew|tool, model opus|sonnet, fresh true (a reviewer that reads everything as if for the first time, every time), reads [resource ids], steps [{works [text], gives [resource ids], after: a gated resource id or null}], instructions. A resource: id, name, type variable|made, kind text|list|video|sound|change|log, gate true|false.",
      "inputSchema": {"type": "object", "required": ["do"], "properties": {"do": {"enum": ["read", "change"]}, "ops": {"type": "array", "items": {"type": "object"}}}}},
+    {"name": "propose", "description": "Puts small changes of the project before the owner; he says yes or no on the page, nothing is changed by this. proposals: [{about: id of the agent or resource, kind: a few words, text: what and why in one or two plain sentences, videos: [titles it comes from], ops: [op, ...] or empty when the app cannot do it itself}].",
+     "inputSchema": {"type": "object", "required": ["proposals"], "properties": {"proposals": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["text"]}}}}},
 ]
+HIS = {"type": "string", "description": "his own words that ask for this, copied exactly from his latest message (a whole sentence is best)"}
+if os.environ.get("EDITOR_WHO") == "Lead":                                     # the assistant of the whole app (engine/lead.py): its own tools and no others
+    s_, obj = {"type": "string"}, lambda must, **p: {"type": "object", "required": must, "properties": p}; files = {"type": "array", "items": s_, "description": "names of files he sent in this talk"}
+    TOOLS = [
+        {"name": "overview", "description": "The engine's state now. Nothing given: every video and what waits for him. video: that one with its agents, what each has made, and what waits. read (with video): the text of one thing in it, like the script.", "inputSchema": obj([], video=s_, read=s_)},
+        {"name": "new_video", "description": "Makes a new video in a project. title: his name for it, cut out of his message (left out: it gets a number). words: his own words for what the video is about, if he gave any. run: true only if he wants the work to begin now.", "inputSchema": obj(["project", "his_words"], project=s_, title=s_, words=s_, files=files, run={"type": "boolean"}, his_words=HIS)},
+        {"name": "attach", "description": "Gives a video files he sent, or his words for something it needs from him. to: the name of the thing it is for, only if he said it.", "inputSchema": obj(["video"], video=s_, files=files, words=s_, to=s_)},
+        {"name": "run_video", "description": "Starts a video, or lets a stopped one go on.", "inputSchema": obj(["video", "his_words"], video=s_, his_words=HIS)},
+        {"name": "stop_video", "description": "Stops the work on a video. Everything made is kept.", "inputSchema": obj(["video", "his_words"], video=s_, his_words=HIS)},
+        {"name": "open_video", "description": "Shows a video in the app's window on the PC.", "inputSchema": obj(["video"], video=s_)},
+        {"name": "note", "description": "Passes his words as a note to the agent that made the thing. text: his words, copied exactly out of his message, without the part that only says whom to tell. thing: the name of what it is about, only when the agent makes several. pieces: when his words name pieces of a crew's work (Shot 3, part 2), those names; left out otherwise. reach: video (the usual one) | kind | always; the last two only with reach_words: his own words that say so. when: for kind, his words for which videos. reason: his words for why, if he gave a reason.", "inputSchema": obj(["video", "agent", "text"], video=s_, agent=s_, text=s_, thing=s_, pieces={"type": "array", "items": s_}, reach={"enum": ["video", "kind", "always"]}, reach_words=s_, when=s_, reason=s_)},
+        {"name": "settle", "description": "One thing that waits for him, by its item id, when his latest message settles it and names it. do: approve (his yes to something that waits for his approval) | answer (choice: one of its choices, or text: his own words) | not_now (he wants to leave it for later).", "inputSchema": obj(["item", "do", "his_words"], item=s_, do={"enum": ["approve", "answer", "not_now"]}, choice=s_, text=s_, his_words=HIS)},
+        {"name": "ask", "description": "One short question to him when you cannot go on, with two to four choices he can tap; each is sent as his message, so it must be a full sentence that names the thing. Then end your turn.", "inputSchema": obj(["question"], question=s_, choices={"type": "array", "maxItems": 4, "items": s_})}]
 ONLY = [x for x in os.environ.get("EDITOR_TOOLS", "").split(",") if x]          # an agent of the crew gets only what its job needs
 if ONLY: TOOLS = [t for t in TOOLS if t["name"] in ONLY]
+HOW = 'How they are written: send {"do": "how"} alone for the rules of every call and the list, {"do": "how", "what": "add"} for one call, or "what": a kind of thing or a property (text, image, cutout, style, place, enter, changes, effect, reveal...) for all it can have. Read that before your first change.'
+for t in TOOLS: t["description"] = t["description"].replace("{EXPLAINED}", HOW if ONLY else f"The skill video-editor and {CARDS} explain them; {{\"do\": \"how\", \"what\": \"add\"}} reads one card of it.".replace("\\", "/"))      # an agent of a run can open no file: the tool reads it for it
 
 def app(name, args):
     r = urllib.request.Request(os.environ["EDITOR_APP"] + "/tool", json.dumps({"name": name, "args": args, "who": os.environ.get("EDITOR_WHO", "")}).encode(), {"Content-Type": "application/json", "X-Key": os.environ["EDITOR_KEY"]})
@@ -58,6 +76,28 @@ def app(name, args):
     except urllib.error.HTTPError as e: return {"content": [{"type": "text", "text": f"Refused: {e.read().decode('utf-8', 'replace')}"}], "isError": True}
     except OSError as e: return {"content": [{"type": "text", "text": f"The video app does not answer ({e}). Is its window still open?"}], "isError": True}
 
+def how(calls):
+    """the rule cards of the calls (format/FUNCTIONS.md) and what a thing can have (the project's schema), read here for who can open no file"""
+    plain = lambda t: re.sub(r"[^a-z0-9]", "", str(t).lower()); out = []
+    with open(CARDS, encoding="utf-8") as h: text = h.read()
+    with open(os.path.join(FORMAT, "project.schema.json"), encoding="utf-8") as h: D = json.load(h)["$defs"]
+    P = re.split(r"\n(?=##+ )", text); C = [(p.splitlines()[0].lstrip("# "), p.split("\n---")[0].strip()) for p in P if p.startswith("### ")]; rules = next((p.split("\n---")[0].strip() for p in P if p.startswith("## Rules for every call")), "")
+    names = "The calls and their cards:\n" + "\n".join(f"- {n}" for n, _ in C) + "\nThings and properties: " + ", ".join(D)
+    for c in calls:
+        w = plain(c.get("what") or "")
+        if not w: out.append(rules + "\n\n" + names); continue
+        hit = [t for n, t in C if plain(re.split(r"[(:]", n)[0]) == w] or [t for n, t in C if w in {plain(x) for x in re.split(r"[^A-Za-z_]+", n)}]
+        hit += [f"{n}, all it can have (JSON schema): {json.dumps(d, ensure_ascii=False)}" for n, d in D.items() if w in (plain(n), plain(n) + "s")]
+        out.append("\n\n".join(hit) or f"there is no '{c['what']}' here. {names}")
+    return {"content": [{"type": "text", "text": "\n\n".join(out)}]}
+def edited(a):
+    """the tool edit: the app does it; only how the calls are written is answered here"""
+    C = a.get("calls")
+    try: C = json.loads(C) if isinstance(C, str) else C
+    except ValueError: pass
+    C = [C] if isinstance(C, dict) else C; H = [c for c in C if isinstance(c, dict) and c.get("do") == "how"] if isinstance(C, list) else []
+    if H and len(H) == len(C): return how(H)
+    return {"content": [{"type": "text", "text": "Refused: send how alone, without other calls. Nothing was changed."}], "isError": True} if H else app("edit", a)
 def found(a):
     """the tool find, done here (code on this PC; the app is only asked where a recording's file is)"""
     import re, base64; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import find as F
@@ -119,7 +159,7 @@ def main():
         m, p = q.get("method"), q.get("params") or {}; out = {"jsonrpc": "2.0", "id": q["id"]}
         if m == "initialize": out["result"] = {"protocolVersion": p.get("protocolVersion", "2025-06-18"), "capabilities": {"tools": {}}, "serverInfo": {"name": "editor", "version": "1"}}
         elif m == "tools/list": out["result"] = {"tools": TOOLS}
-        elif m == "tools/call": out["result"] = {"find": found, "fetch": fetched, "voice": voiced}.get(p.get("name"), lambda x, n=p.get("name"): app(n, x))(p.get("arguments") or {})
+        elif m == "tools/call": out["result"] = {"edit": edited, "find": found, "fetch": fetched, "voice": voiced}.get(p.get("name"), lambda x, n=p.get("name"): app(n, x))(p.get("arguments") or {})
         elif m == "ping": out["result"] = {}
         else: out["error"] = {"code": -32601, "message": f"unknown: {m}"}
         print(json.dumps(out, ensure_ascii=False), flush=True)

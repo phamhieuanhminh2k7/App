@@ -1,0 +1,47 @@
+FILE look.js: the whole LOOK of the video, drawn with the canvas 2D API. It must begin with `module.exports = {` or define
+`const LOOK = {...}; module.exports = LOOK;`. Plain JavaScript, no imports, no images, no web fonts (use sans-serif / Arial Black),
+no randomness (use sines of numbers you are given), no document or window. Other code moves the camera and calls these
+functions; every call is wrapped in ctx.save()/restore(). Screen is 1080x1920 (upright).
+WORLD functions (the camera already transforms; units are world units; a room is 520 wide x 400 high; a crew figure is
+about 120 tall and 90 wide, its FEET at (0,30) and its middle near (0,-20); zoom is between 0.5 (whole map, a figure is
+60 px on the phone) and 1.8 (close)):
+  background(ctx, t)                 full screen 1080x1920 (screen units, not world): space outside the station, faint stars.
+  corridor(ctx, {x,y,w,h})           a passage floor between two rooms (it overlaps each room by 4).
+  room(ctx, {x,y,w,h,name}, {meeting, zoom})   floor with a pattern, thick walls, the room NAME big enough to read at zoom 0.5
+                                     (about 46 world units), placed near the BOTTOM inside edge so it is clear of the furniture
+                                     (which stands in the upper part, y+60..y+180). meeting=true: a big round table hint in the floor.
+  prop(ctx, kind, x, y, t, active)   one piece of furniture about 110 wide x 100 high, centred at (x,y). kind is one of
+                                     table console engine crate bed reactor screen tank plant wires. Each kind clearly different
+                                     and detailed (several shapes, shading). active=true: it is being worked on: it glows / blinks.
+  crew(ctx, {colour, name, state, phase, facing, zoom, progress})  the figure at origin. OUR OWN design of a little space
+                                     worker (not the game's bean shape with backpack): e.g. rounded body, big helmet with visor,
+                                     little arms and boots, dark outline at least 5 wide, shadow on the floor. state:
+                                     'stand' (small breathing), 'walk' (legs step, body bobs; phase = seconds),
+                                     'task' (arms forward working, small sparks, a progress bar above the head filled to progress 0..1),
+                                     'kill' (the figure lunges toward facing, a pointed blade or stinger out, menacing eyes).
+                                     facing 1 = right, -1 = left. Under the feet: the name in the crew colour with a dark outline,
+                                     font size Math.max(30, 22/zoom) world units.
+  body(ctx, {colour, name, zoom})    a knocked-down worker lying at origin, clearly dead and clearly visible: a dark red-purple
+                                     pool under it, the helmet cracked, X eyes, the name.
+SCREEN functions (screen units 1080x1920):
+  darkness(ctx, holes[{x,y,r}], strength, t)  lights out: cover the whole screen with near black at alpha 0.88*strength except
+                                     soft round holes around each figure (use one radial gradient per hole on your own layer, or
+                                     ONE path with rect + arcs filled with 'evenodd'; never paint a hole with an opaque colour).
+  killFlash(ctx, x, y, p, zoom)      p 0..1: a sharp red burst and slash marks at screen (x,y), fading; a short red edge flash.
+  taskBar(ctx, fraction)             a big bar across the top, y 90..170, label "TASKS" and the fill in green with segments.
+  alert(ctx, text, p)                p 0..1: a full-width red warning banner in the middle with the text, sliding/pulsing in.
+  voteTable(ctx, {title, rows, p, t})   rows: 8 x {name, colour, dead, voted, voters:[colour,...], votes, leading}. A large
+                                     opaque meeting card covering y 260..1440, title on top, a table of 8 rows (2 columns of 4
+                                     or one column), each row: a small drawn head in the crew colour, the name (big), a tick if
+                                     voted, one small head per voter in the voter's colour, and the vote count big. A dead one is
+                                     greyed with a red X. The leading row(s) get a bright highlight. p 0..1 = slide in.
+  eject({name, colour, line, p, t})  called as eject(ctx, {...}): full screen dark space with stars, the thrown-out figure drawn
+                                     LARGE (about 300 px) spinning and drifting across, the line typed out letter by letter in the
+                                     middle-lower part (y about 1200), readable (56 px or more; shrink to fit 980 wide).
+  caption(ctx, text, p, t)           the few words that tell the story: centred at y 1600, very big (80 px; shrink to fit 1000 wide),
+                                     white with a thick dark outline on a dark rounded strip; p 0..1 = pops in.
+  ending(ctx, {title, name, colour, line, p, t})  full screen end card: deep red-black, title huge (120 px, two lines if needed),
+                                     the impostor figure drawn large (about 450 px) with menacing eyes, the line below it.
+                                     It is drawn above the map; fade in by p. Keep y 1500..1700 free for the caption.
+QUALITY: this is what a viewer sees; nothing bare, nothing tiny. Rich but clean flat style with outlines and a little shading.
+Every function must paint something and must not throw for any argument in these ranges.

@@ -1,0 +1,50 @@
+{
+ "rows": [
+  {
+   "name": "ice",
+   "path": "runs\\d forget\\ice again.json",
+   "faults": [
+    "state 1 is almost empty (4% of the box painted; draw it much bigger, the box is 1000 wide)",
+    "states 2 and 3 look the same"
+   ],
+   "first_faults": [
+    "state 1 is almost empty (3% of the box painted; draw it much bigger, the box is 1000 wide)",
+    "states 2 and 3 look the same"
+   ]
+  },
+  {
+   "name": "brain",
+   "path": "runs\\d forget\\brain.json",
+   "faults": [],
+   "first_faults": []
+  },
+  {
+   "name": "book",
+   "path": "runs\\d forget\\book again.json",
+   "faults": [],
+   "first_faults": [
+    "state 1 is tiny in the box; use most of -500..500"
+   ]
+  },
+  {
+   "name": "days",
+   "path": "runs\\d forget\\days again.json",
+   "faults": [],
+   "first_faults": [
+    "state 0 is almost empty (4% of the box painted; draw it much bigger, the box is 1000 wide)"
+   ]
+  }
+ ],
+ "cost": {
+  "dollars": 0.0157424,
+  "model_seconds": 133.14,
+  "calls": 7,
+  "out_tokens": 28603
+ },
+ "per": {
+  "ice": 0.00493,
+  "brain": 0.00213,
+  "book": 0.00465,
+  "days": 0.00404
+ }
+}

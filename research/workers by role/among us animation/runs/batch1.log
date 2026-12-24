@@ -1,0 +1,6 @@
+G1: draft 6 made 0 fixed 1 | make $0.0525 152.2s 10 calls mgr 0.86 | fix $0.00944 120.9s ['map', 'route', 'camera', 'route']
+E1: draft 0 made 0 fixed 1 | make $0.09416 286.0s 8 calls mgr 0.68 | fix $0.0085 89.1s ['map', 'story', 'movement', 'camera']
+L1: draft 0 made 0 fixed 0 | make $0.03348 293.8s 1 calls mgr 0.0 | fix $0.01008 80.6s ['alone']
+F1: draft 4 made 0 fixed 0 | make $0.08198 442.4s 10 calls mgr 0.56 | fix $0.01683 146.0s ['space', 'time', 'motion']
+C2: draft 0 made 0 fixed 0 | make $0.07613 363.1s 6 calls mgr 0.55 | fix $0.02878 263.2s ['map', 'story', 'movement', 'show']
+D1: draft 1 made 0 fixed 0 | make $0.07546 406.3s 11 calls mgr 0.56 | fix $0.02415 211.2s ['map', 'story', 'movement', 'camera']

@@ -1,0 +1,1 @@
+{"ok":false,"role":"figure","change":"In the 1867 stage, b_body is coloured paper, the same as the background, so the baby's body is invisible and the head floats above two small legs. Colour b_body dress, and raise its top to y -82 (height 77) so it meets the head."}

@@ -1,0 +1,74 @@
+{
+ "characters": {
+  "what": "people, animals and living things that act",
+  "who": "animators"
+ },
+ "poses": {
+  "what": "what a drawn person does with the body, and faces with their moods",
+  "who": "animators"
+ },
+ "clothes": {
+  "what": "what a drawn person wears or holds",
+  "who": "animators"
+ },
+ "places": {
+  "what": "whole grounds for a picture, outdoors and indoors",
+  "who": "animators"
+ },
+ "things": {
+  "what": "single drawn objects and nature",
+  "who": "animators"
+ },
+ "effects": {
+  "what": "what the eye cannot see made visible: cut open, flowing, growing, hitting",
+  "who": "animators"
+ },
+ "marks": {
+  "what": "arrows, rings, crosses, labels, bubbles, counters drawn by hand",
+  "who": "animators, effects agents"
+ },
+ "stickers": {
+  "what": "things laid on filmed footage: price tags, lists, cut-outs",
+  "who": "effects agents"
+ },
+ "transitions": {
+  "what": "from one picture to the next",
+  "who": "animators, effects agents"
+ },
+ "looks": {
+  "what": "a whole look: colours, letters, lines, movement",
+  "who": "effects agents, map agents"
+ },
+ "maps": {
+  "what": "the ground of a map and what happens on it",
+  "who": "map agents"
+ },
+ "signs": {
+  "what": "small flat drawings for a map",
+  "who": "map agents"
+ },
+ "charts": {
+  "what": "numbers shown as pictures that move on a word",
+  "who": "chart agents"
+ },
+ "words": {
+  "what": "words that are themselves the picture",
+  "who": "word agents"
+ },
+ "fonts": {
+  "what": "letters as files",
+  "who": "every agent that writes in the picture"
+ },
+ "sounds": {
+  "what": "short sounds, measured, not listened to",
+  "who": "sound agents"
+ },
+ "music": {
+  "what": "music under a video",
+  "who": "sound agents"
+ },
+ "objects": {
+  "what": "grey clay-like 3D objects on a see-through ground, for a light page",
+  "who": "animators, effects agents"
+ }
+}

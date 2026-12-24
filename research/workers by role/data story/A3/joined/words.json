@@ -1,0 +1,226 @@
+{
+ "from": "estimated",
+ "end": 17.9,
+ "lines": [
+  {
+   "text": "Ninety-seven percent of Norway's new car sales have plugs.",
+   "s": 0.3,
+   "e": 3.9,
+   "words": [
+    {
+     "w": "Ninety-seven",
+     "s": 0.3,
+     "e": 1.08
+    },
+    {
+     "w": "percent",
+     "s": 1.166,
+     "e": 1.529
+    },
+    {
+     "w": "of",
+     "s": 1.569,
+     "e": 1.792
+    },
+    {
+     "w": "Norway's",
+     "s": 1.816,
+     "e": 2.178
+    },
+    {
+     "w": "new",
+     "s": 2.219,
+     "e": 2.441
+    },
+    {
+     "w": "car",
+     "s": 2.466,
+     "e": 2.689
+    },
+    {
+     "w": "sales",
+     "s": 2.714,
+     "e": 3.076
+    },
+    {
+     "w": "have",
+     "s": 3.116,
+     "e": 3.339
+    },
+    {
+     "w": "plugs.",
+     "s": 3.364,
+     "e": 3.846
+    }
+   ]
+  },
+  {
+   "text": "In twenty eleven, about one percent.",
+   "s": 4.3,
+   "e": 6.7,
+   "words": [
+    {
+     "w": "In",
+     "s": 4.3,
+     "e": 4.497
+    },
+    {
+     "w": "twenty",
+     "s": 4.519,
+     "e": 4.839
+    },
+    {
+     "w": "eleven,",
+     "s": 4.875,
+     "e": 5.45
+    },
+    {
+     "w": "about",
+     "s": 5.514,
+     "e": 5.834
+    },
+    {
+     "w": "one",
+     "s": 5.87,
+     "e": 6.067
+    },
+    {
+     "w": "percent.",
+     "s": 6.089,
+     "e": 6.639
+    }
+   ]
+  },
+  {
+   "text": "Then twenty-two by twenty fifteen, seventy-five by twenty twenty.",
+   "s": 7.1,
+   "e": 10.9,
+   "words": [
+    {
+     "w": "Then",
+     "s": 7.1,
+     "e": 7.308
+    },
+    {
+     "w": "twenty-two",
+     "s": 7.331,
+     "e": 7.798
+    },
+    {
+     "w": "by",
+     "s": 7.85,
+     "e": 8.058
+    },
+    {
+     "w": "twenty",
+     "s": 8.081,
+     "e": 8.419
+    },
+    {
+     "w": "fifteen,",
+     "s": 8.456,
+     "e": 8.933
+    },
+    {
+     "w": "seventy-five",
+     "s": 8.986,
+     "e": 9.583
+    },
+    {
+     "w": "by",
+     "s": 9.649,
+     "e": 9.857
+    },
+    {
+     "w": "twenty",
+     "s": 9.88,
+     "e": 10.218
+    },
+    {
+     "w": "twenty.",
+     "s": 10.255,
+     "e": 10.836
+    }
+   ]
+  },
+  {
+   "text": "By twenty twenty-five, it was ninety-seven.",
+   "s": 11.3,
+   "e": 13.9,
+   "words": [
+    {
+     "w": "By",
+     "s": 11.3,
+     "e": 11.492
+    },
+    {
+     "w": "twenty",
+     "s": 11.513,
+     "e": 11.824
+    },
+    {
+     "w": "twenty-five,",
+     "s": 11.859,
+     "e": 12.418
+    },
+    {
+     "w": "it",
+     "s": 12.48,
+     "e": 12.672
+    },
+    {
+     "w": "was",
+     "s": 12.693,
+     "e": 12.885
+    },
+    {
+     "w": "ninety-seven.",
+     "s": 12.906,
+     "e": 13.801
+    }
+   ]
+  },
+  {
+   "text": "Norway ninety-seven, China fifty-three, the world twenty-five.",
+   "s": 14.5,
+   "e": 17.9,
+   "words": [
+    {
+     "w": "Norway",
+     "s": 14.5,
+     "e": 14.829
+    },
+    {
+     "w": "ninety-seven,",
+     "s": 14.865,
+     "e": 15.708
+    },
+    {
+     "w": "China",
+     "s": 15.802,
+     "e": 16.131
+    },
+    {
+     "w": "fifty-three,",
+     "s": 16.167,
+     "e": 16.631
+    },
+    {
+     "w": "the",
+     "s": 16.682,
+     "e": 16.885
+    },
+    {
+     "w": "world",
+     "s": 16.907,
+     "e": 17.109
+    },
+    {
+     "w": "twenty-five.",
+     "s": 17.132,
+     "e": 17.823
+    }
+   ]
+  }
+ ]
+}

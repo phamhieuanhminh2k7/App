@@ -1,0 +1,67 @@
+{
+ "faults_draft": [],
+ "repairs_making": [],
+ "faults_after_code": [],
+ "verdict": "OK",
+ "faults_made": [],
+ "faults_fix_first": [
+  {
+   "file": "paths.json",
+   "type": "through wall",
+   "msg": "red is in or through a wall at t=1.2 at (560,514) (centre closer than 40 to a wall of mess)"
+  },
+  {
+   "file": "paths.json",
+   "type": "through wall",
+   "msg": "blue is in or through a wall at t=0.9 at (569,522) (centre closer than 40 to a wall of mess)"
+  },
+  {
+   "file": "paths.json",
+   "type": "through wall",
+   "msg": "yellow is in or through a wall at t=12.9 at (506,1484) (centre closer than 40 to a wall of store)"
+  },
+  {
+   "file": "paths.json",
+   "type": "through wall",
+   "msg": "purple is in or through a wall at t=13.4 at (560,1491) (centre closer than 40 to a wall of store)"
+  },
+  {
+   "file": "paths.json",
+   "type": "kill room",
+   "msg": "at the kill t=10 red and blue must both be in power (red (330,900), blue (400,980))"
+  },
+  {
+   "file": "paths.json",
+   "type": "report far",
+   "msg": "at the report t=13.8 yellow (470,1100) must be in power within 220 of the body (400,980)"
+  },
+  {
+   "file": "paths.json",
+   "type": "vent",
+   "msg": "red must walk to the power vent (1250,1000) and after the kill, before the report, have a key with jump:true at the engine vent (250,300)"
+  }
+ ],
+ "code_says_look_again": [
+  "motion"
+ ],
+ "fix_looked_again": [
+  "space",
+  "motion"
+ ],
+ "faults_fixed": [],
+ "make": {
+  "calls": 6,
+  "dollars": 0.09273,
+  "seconds": 459.1,
+  "manager_share": 0.53,
+  "max_input": 5546
+ },
+ "fix": {
+  "calls": 2,
+  "dollars": 0.04574,
+  "seconds": 438.2,
+  "manager_share": 0.0,
+  "max_input": 7903
+ },
+ "set": "F"
+}

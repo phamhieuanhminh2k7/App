@@ -1,0 +1,12 @@
+A worker "shape_of_many" has submitted SETTINGS for the pieces below. You check them against the director's lines. Under each piece stands what it submitted.
+The settings it can give (code does all drawing, placing and timing):
+{"shape": one of infinity|arrow|question|circle; "on": an integer: the number written before the word (17, not seventeen) (on which the thing is seen to happen)}
+piece 12: words 57:Every 58:time 59:somebody 60:asked 61:me 62:a 63:question,
+   the director wants: many tiny grey figures gather into one question mark
+   object: standing-man
+   MUST: tiny figures start gathering on word 59
+   MUST: the question mark is complete on word 63
+   SUBMITTED SETTINGS: {"shape": "question", "on": 63}
+
+Refuse only a clear break: a thing on a wrong word number (more than 2 words off), a listed thing left out, a made-up fact, a wrong value. A line about looks, places or what else is on screen is not the worker's concern.
+Answer with only JSON: {"ok": true or false, "why": "one short line if false"}

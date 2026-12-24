@@ -1,0 +1,1 @@
+{"title": {"text": "Fool's mate", "from": 0, "to": 20}, "captions": [{"move": 1, "text": "1. f3", "from": 2, "to": 5}, {"move": 2, "text": "1... e5", "from": 5, "to": 8}, {"move": 3, "text": "2. g4", "from": 8, "to": 11}, {"move": 4, "text": "2... Qh4 mate", "from": 11, "to": 20}], "light": {"from": "h4", "to": "e1", "at": 13, "until": 20}}

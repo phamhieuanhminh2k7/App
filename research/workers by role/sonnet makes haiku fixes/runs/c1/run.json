@@ -1,0 +1,20 @@
+{
+ "name": "c1",
+ "way": "c",
+ "subject": "fridge",
+ "faults": [
+  1,
+  0
+ ],
+ "left": [],
+ "dollars": 0.266542,
+ "calls": 2,
+ "minutes": 1.884333332379659,
+ "seconds_of_video": 62.28,
+ "hex_typed_in_drawing": 98,
+ "size": {
+  "LOOK": 799,
+  "TABLE": 2529,
+  "PARTS": 11962
+ }
+}

@@ -1,0 +1,1 @@
+{"changes": [{"kind": "remove", "items": ["i6"], "how": "delete the small subtitle line under the top heading", "amount": "normal", "when": "whole", "word": null, "old": null, "text": null}], "assumed": "The small subtitle means the spoken-words line i6, not the source line i9."}

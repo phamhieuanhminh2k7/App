@@ -1,0 +1,5 @@
+1. The red ball rests on the white floor in the final second.
+2. The blue box stays in place beside it.
+3. The white floor fills most of the vertical frame.
+4. Both objects hold their positions as the clip closes.
+5. The red ball and blue box remain visible at the end.

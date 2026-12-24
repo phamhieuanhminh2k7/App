@@ -1,0 +1,13 @@
+SHARED SHEET: 4 lines
+
+Line | seconds | words | picture | story
+1 | 0.3–4.3 | 11 | huge number "97%" (nor.2025), labelled Norway, 2025, new cars sold | Norway's new cars almost all have plugs.
+2 | 4.5–8.8 | 13 | line chart: nor.2011, nor.2015 | It started tiny, then grew.
+3 | 9.0–13.8 | 12 | same line chart continues: nor.2019, nor.2020, nor.2025 | The climb kept going.
+4 | 14.1–19.0 | 12 | columns, all 2025: nor.2025, chn.2025, wrl.2025, said in that order | Norway is far ahead of China and the world.
+
+Say each value with its year (line 4: "twenty twenty-five" once, then country with value). Say values exactly, with no rounding: nor.2011 is "one point four percent". "Percent" means share of new cars sold. "With a plug" means electric or plug-in hybrid. Never say "fully electric".
+
+Names: "Norway", "China", "the world".
+
+Colours: off-white paper for all lines, near-black text. Norway strong red (only Norway, including the huge number and line). China dark grey. World light grey.

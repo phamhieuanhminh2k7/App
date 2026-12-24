@@ -1,0 +1,1 @@
+{"changes": [{"kind": "size", "target": "words", "name": null, "moments": [12, 13], "how": "smaller", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The words around 16 seconds in the middle of the Earth part (moments 12 and 13) should be made smaller."}

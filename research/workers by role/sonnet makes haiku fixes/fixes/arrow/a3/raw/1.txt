@@ -1,0 +1,132 @@
+//== LOOK
+const LOOK_SHEET = {
+  "colors": {
+    "wallTop": "#f6ead2", "wallBottom": "#ead7b4", "floor": "#b98a5e",
+    "cabinet": "#e9eef2", "insideWarm": "#ffe6c4", "insideCold": "#cfeaff", "machineRoom": "#8b96a3", "shelf": "#9fb3c2",
+    "cold": "#2f86e0", "coldLight": "#9fd4ff", "hot": "#ee5a2a", "hotLight": "#ffb08a", "heat": "#ff9416",
+    "coilInside": "#b9cbd8", "coilBlack": "#252a31", "pipe": "#5d6772", "tubeDark": "#eef6fc",
+    "compBody": "#343b46", "compWindow": "#dfe8ee", "piston": "#8d99a6", "bowl": "#d9534a", "soup": "#f0a030", "steam": "#ffffff",
+    "box": "#ffffff", "ink": "#1d2733", "on": "#35b764", "off": "#9aa3ad", "plate": "#ffffff", "white": "#ffffff"
+  },
+  "sizes": {
+    "labelText": 60, "signText": 60, "pipeOuter": 30, "pipeInner": 18, "coilOuter": 46, "coilInner": 24, "tubeOuter": 18, "tubeInner": 9,
+    "dot": 9, "heatWidth": 16, "heatHead": 34, "compW": 340, "compH": 220, "foodW": 280, "statW": 110, "statH": 150,
+    "cameraMove": 0.6, "tempMove": 1.6, "flowSpeed": 150, "pulse": 10
+  },
+  "places": {
+    "screenMiddle": [540, 800],
+    "food": [370, 930], "thermostat": [190, 720], "compressor": [500, 1235],
+    "labelRefrigerant": [380, 660], "pinRefrigerant": [595, 780],
+    "labelEvaporator": [480, 560], "pinEvaporator": [370, 520],
+    "labelPump": [300, 560], "pinPump": [370, 1145],
+    "labelPressure": [400, 800], "pinPressure": [800, 1240],
+    "labelCondenser": [360, 620], "pinCondenser": [760, 450],
+    "labelCapillary": [400, 640], "pinCapillary": [240, 1062],
+    "labelExpansion": [420, 560], "pinExpansion": [150, 320],
+    "labelSwitch": [430, 660], "pinSwitch": [245, 720],
+    "compare": [280, 390]
+  },
+  "cameras": {
+    "full": [540, 800, 1.0], "soup": [550, 895, 1.18], "coldCoil": [548, 895, 1.18], "pump": [550, 890, 1.18],
+    "hotPipe": [560, 890, 1.18], "backCoil": [570, 892, 1.18], "backLow": [565, 895, 1.18], "thinTube": [545, 895, 1.18], "inlet": [545, 895, 1.18]
+  },
+  "rings": {
+    "soup": [370, 925, 190, 125], "coldCoil": [372, 420, 250, 165], "pump": [500, 1235, 220, 130],
+    "hotPipe": [850, 1225, 140, 70], "backCoil": [785, 670, 150, 390], "backLow": [785, 870, 150, 200],
+    "thinTube": [245, 1070, 160, 70], "inlet": [140, 320, 80, 80]
+  },
+  "shapes": {
+    "evaporator": { "left": 180, "right": 565, "start": 150, "rows": [320, 420, 520], "bend": 36 },
+    "condenser": { "left": 700, "right": 870, "start": 880, "rows": [340, 450, 560, 670, 780, 890, 1000], "bend": 36 },
+    "suction": [[565, 520], [598, 530], [598, 1070], [580, 1100], [580, 1160]],
+    "discharge": [[640, 1240], [950, 1240], [950, 340], [880, 340]],
+    "valveIn": [[700, 1000], [668, 1000], [668, 1085], [340, 1085]],
+    "valveCoil": { "from": 340, "to": 150, "y": 1085, "loops": 5, "r": 30 },
+    "valveOut": [[150, 1085], [105, 1085], [105, 320], [150, 320]],
+    "wire": [[190, 790], [190, 1040], [300, 1070], [380, 1150]]
+  },
+  "heatSets": {
+    "soup": [[300, 850, 250, 680], [380, 840, 390, 660], [460, 850, 530, 690]],
+    "intoCoil": [[230, 690, 250, 545], [370, 700, 370, 545], [510, 690, 490, 545]],
+    "outBack": [[885, 395, 1045, 345], [885, 615, 1045, 565], [885, 835, 1045, 785]],
+    "pumpWarm": [[380, 1130, 330, 1030], [500, 1120, 500, 1010], [620, 1130, 670, 1030]],
+    "pumpToCoil": [[470, 1110, 470, 560]]
+  }
+};
+
+//== TABLE
+const TABLE = [
+  { "when": "1", "part": "camera", "do": "look", "place": "full" },
+  { "when": "1", "part": "compressor", "do": "run" },
+  { "when": "1", "part": "inside", "do": "temp", "state": 0.5 },
+  { "when": "1", "part": "food", "do": "warm", "state": 0.8, "size": 1, "color": "soup" },
+  { "when": "1", "part": "heat", "do": "on", "place": "outBack", "color": "heat", "size": 1 },
+
+  { "when": "2", "part": "camera", "do": "look", "place": "soup" },
+  { "when": "2", "part": "food", "do": "warm", "state": 1, "size": 1.05, "color": "soup" },
+  { "when": "2", "part": "inside", "do": "temp", "state": 0.1 },
+  { "when": "2:heat", "part": "heat", "do": "on", "place": "soup", "color": "heat", "size": 1.1 },
+
+  { "when": "3", "part": "camera", "do": "look", "place": "full" },
+  { "when": "3:coolant", "part": "label", "do": "show", "text": "refrigerant", "place": "labelRefrigerant", "pin": "pinRefrigerant" },
+
+  { "when": "4", "part": "camera", "do": "look", "place": "coldCoil" },
+  { "when": "4", "part": "heat", "do": "off", "place": "soup" },
+  { "when": "4:coil", "part": "label", "do": "show", "text": "evaporator", "place": "labelEvaporator", "pin": "pinEvaporator" },
+
+  { "when": "5", "part": "camera", "do": "look", "place": "coldCoil" },
+  { "when": "5:heat", "part": "heat", "do": "on", "place": "intoCoil", "color": "heat", "size": 1.1 },
+  { "when": "5", "part": "food", "do": "warm", "state": 0.5, "size": 1, "color": "soup" },
+  { "when": "5:boils", "part": "inside", "do": "temp", "state": 0.6 },
+
+  { "when": "6", "part": "camera", "do": "look", "place": "pump" },
+  { "when": "6", "part": "heat", "do": "off", "place": "intoCoil" },
+  { "when": "6:squeezes", "part": "compressor", "do": "squeeze", "state": 1 },
+  { "when": "6:humming", "part": "label", "do": "show", "text": "motor pump", "place": "labelPump", "pin": "pinPump" },
+  { "when": "6:humming", "part": "heat", "do": "on", "place": "pumpToCoil", "color": "cold", "size": 1 },
+
+  { "when": "7", "part": "camera", "do": "look", "place": "hotPipe" },
+  { "when": "7:hot", "part": "heat", "do": "on", "place": "pumpWarm", "color": "hot", "size": 1 },
+  { "when": "7:hot", "part": "compare", "do": "on", "state": 0.35, "place": "compare" },
+  { "when": "7:Squeezed", "part": "label", "do": "show", "text": "high pressure", "place": "labelPressure", "pin": "pinPressure" },
+
+  { "when": "8", "part": "camera", "do": "look", "place": "backCoil" },
+  { "when": "8", "part": "compare", "do": "off" },
+  { "when": "8", "part": "compressor", "do": "squeeze", "state": 0 },
+  { "when": "8", "part": "heat", "do": "off", "place": "pumpWarm" },
+  { "when": "8", "part": "heat", "do": "off", "place": "outBack" },
+  { "when": "8:black", "part": "label", "do": "show", "text": "condenser", "place": "labelCondenser", "pin": "pinCondenser" },
+  { "when": "8:leaks", "part": "heat", "do": "on", "place": "outBack", "color": "heat", "size": 1.2 },
+
+  { "when": "9", "part": "camera", "do": "look", "place": "backLow" },
+
+  { "when": "10", "part": "camera", "do": "look", "place": "thinTube" },
+  { "when": "10:narrow", "part": "label", "do": "show", "text": "capillary", "place": "labelCapillary", "pin": "pinCapillary" },
+
+  { "when": "11", "part": "camera", "do": "look", "place": "inlet" },
+  { "when": "11", "part": "valve", "do": "spray", "state": 0.45 },
+  { "when": "11:drops", "part": "label", "do": "show", "text": "expansion", "place": "labelExpansion", "pin": "pinExpansion" },
+  { "when": "11:drops", "part": "valve", "do": "spray", "state": 1 },
+
+  { "when": "12", "part": "camera", "do": "look", "place": "full" },
+  { "when": "12", "part": "valve", "do": "spray", "state": 0 },
+  { "when": "12", "part": "heat", "do": "on", "place": "intoCoil", "color": "heat", "size": 1 },
+
+  { "when": "13", "part": "camera", "do": "look", "place": "full" },
+  { "when": "13", "part": "inside", "do": "temp", "state": 1 },
+  { "when": "13", "part": "food", "do": "warm", "state": 0, "size": 1, "color": "soup" },
+  { "when": "13:stops", "part": "compressor", "do": "stop" },
+  { "when": "13:stops", "part": "heat", "do": "off", "place": "intoCoil" },
+  { "when": "13:stops", "part": "heat", "do": "off", "place": "outBack" },
+  { "when": "13:stops", "part": "label", "do": "show", "text": "OFF", "place": "labelSwitch", "pin": "pinSwitch" },
+
+  { "when": "14", "part": "inside", "do": "temp", "state": 0.2 },
+  { "when": "14:starts", "part": "compressor", "do": "run" },
+  { "when": "14:starts", "part": "heat", "do": "on", "place": "outBack", "color": "heat", "size": 1 },
+  { "when": "14:starts", "part": "label", "do": "show", "text": "ON", "place": "labelSwitch", "pin": "pinSwitch" },
+
+  { "when": "15", "part": "camera", "do": "look", "place": "full" },
+  { "when": "15", "part": "inside", "do": "temp", "state": 0.5 },
+  { "when": "15", "part": "food", "do": "warm", "state": 0.8, "size": 1, "color": "soup" },
+  { "when": "15:warm", "part": "heat", "do": "on", "place": "outBack", "color": "heat", "size": 1.25 }
+];

@@ -1,0 +1,1180 @@
+{
+ "code": "C:\\Users\\Quan\\OneDrive\\Tài liệu\\Claude\\App\\research\\night of roles\\words A orchestrator\\pics.py",
+ "title": "words A",
+ "times": "times.json",
+ "look": {
+  "font": "impact",
+  "ground": "paper",
+  "text": "ink",
+  "accent": "accent",
+  "colours": {
+   "paper": "#F6F0E2",
+   "ink": "#14151F",
+   "red": "#C0201A",
+   "night": "#0E1636",
+   "sun": "#FFC91F",
+   "wine": "#A3001F",
+   "accent": "#E5391C",
+   "hot": "#FF5A36",
+   "blue": "#1E37D8",
+   "white": "#FFFFFF"
+  }
+ },
+ "screens": [
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Take a",
+     "in": "rise"
+    },
+    {
+     "say": "*sheet*",
+     "colour": "red",
+     "in": "rise"
+    },
+    {
+     "say": "of paper.",
+     "in": "rise"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "sheet",
+    "set": {
+     "label": "PAPER",
+     "flat": "no"
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "take",
+     "a",
+     "sheet",
+     "of",
+     "paper"
+    ],
+    "live": false,
+    "land": "paper"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "It is",
+     "in": "left"
+    },
+    {
+     "say": "*nothing*.",
+     "colour": "red",
+     "in": "right"
+    }
+   ],
+   "acts": [
+    {
+     "do": "shrink",
+     "of": "nothing",
+     "at": "nothing+8",
+     "over": 12,
+     "scale": 0.4
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "A tenth of a",
+     "in": "pop"
+    },
+    {
+     "say": "*millimetre*.",
+     "colour": "red",
+     "in": "pop"
+    }
+   ],
+   "marks": [
+    {
+     "do": "underline",
+     "of": "millimetre",
+     "at": "millimetre+4",
+     "colour": "ink"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "hairline",
+    "set": {
+     "label": "0.1 MM"
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "a",
+     "tenth",
+     "of",
+     "a#2",
+     "millimetre"
+    ],
+    "live": false,
+    "land": "millimetre"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Now fold it.",
+     "in": "letters"
+    },
+    {
+     "say": "*Two* layers.",
+     "colour": "red",
+     "in": "letters"
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "folding",
+    "set": {
+     "faces": [
+      [
+       "ONE",
+       0
+      ],
+      [
+       "TWO",
+       1
+      ]
+     ]
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "now",
+     "fold",
+     "it",
+     "two",
+     "layers"
+    ],
+    "live": false,
+    "land": "layers"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Fold again.",
+     "in": "right"
+    },
+    {
+     "say": "Four. Again.",
+     "in": "left"
+    },
+    {
+     "say": "*Eight:=8*.",
+     "colour": "red",
+     "in": "right"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "grid",
+    "set": {
+     "at_words": [
+      0,
+      2,
+      4
+     ]
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "fold",
+     "again",
+     "four",
+     "again#2",
+     "eight"
+    ],
+    "live": false,
+    "land": "eight"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Every fold",
+     "in": "stretch"
+    },
+    {
+     "say": "*doubles*",
+     "colour": "red",
+     "in": "stretch"
+    },
+    {
+     "say": "everything before it.",
+     "in": "stretch"
+    }
+   ],
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "doubles",
+     "at": "doubles+4",
+     "over": 12,
+     "sx": 1.0,
+     "sy": 1.25
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "paint": "picture",
+   "note": {
+    "piece": "column",
+    "set": {
+     "from": 8,
+     "to": 16,
+     "counter_word": "FOLD"
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "every",
+     "fold",
+     "doubles",
+     "everything",
+     "before",
+     "it"
+    ],
+    "live": false,
+    "land": "it"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "*Seven:=7*",
+     "colour": "red",
+     "in": "grow"
+    },
+    {
+     "say": "folds: thick",
+     "in": "grow"
+    },
+    {
+     "say": "as a finger.",
+     "in": "grow"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "block",
+    "set": {
+     "label": "Seven",
+     "from": 16,
+     "to": 10
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "seven",
+     "folds",
+     "thick",
+     "as",
+     "a",
+     "finger"
+    ],
+    "live": false,
+    "land": "finger"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "And here",
+     "in": "rise"
+    },
+    {
+     "say": "your hands",
+     "in": "rise"
+    },
+    {
+     "say": "*give* *up*.",
+     "colour": "red",
+     "in": "rise"
+    }
+   ],
+   "acts": [
+    {
+     "do": "lean",
+     "of": "hands",
+     "at": "hands+6",
+     "turn": 9
+    },
+    {
+     "do": "press",
+     "of": "hands",
+     "at": "hands+12"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "The paper"
+    },
+    {
+     "say": "*fights*",
+     "in": "slam",
+     "colour": "red"
+    },
+    {
+     "say": "back."
+    }
+   ],
+   "acts": [
+    {
+     "do": "shake",
+     "of": "fights",
+     "at": "fights+5",
+     "over": 16,
+     "by": 24
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "push",
+    "set": {
+     "label": "PAPER",
+     "give_word": 3
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "the",
+     "paper",
+     "fights",
+     "back"
+    ],
+    "live": false,
+    "land": "back"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "But numbers",
+     "in": "pop"
+    },
+    {
+     "say": "*never*",
+     "colour": "red",
+     "in": "pop"
+    },
+    {
+     "say": "get tired.",
+     "in": "pop"
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "parade",
+    "set": {
+     "sign": "x2"
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "but",
+     "numbers",
+     "never",
+     "get",
+     "tired"
+    ],
+    "live": false,
+    "land": "tired"
+   }
+  },
+  {
+   "lines": [
+    {
+     "say": "So keep",
+     "size": 115,
+     "in": "letters"
+    },
+    {
+     "say": "folding, in your",
+     "size": 115,
+     "in": "letters"
+    },
+    {
+     "say": "*head*.",
+     "size": 170,
+     "colour": "red",
+     "in": "letters"
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "creep": 0.035
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "*Ten:=10*:",
+     "colour": "red"
+    },
+    {
+     "say": "as wide as"
+    },
+    {
+     "say": "your hand."
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "beside",
+    "set": {
+     "thing": "hand",
+     "name": "hand",
+     "from": 7,
+     "to": 10,
+     "counter_word": "FOLD",
+     "win": "column"
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "ten",
+     "as",
+     "wide",
+     "as#2",
+     "your",
+     "hand"
+    ],
+    "live": false,
+    "land": "hand"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Twenty-three:",
+     "in": "stretch"
+    },
+    {
+     "say": "*taller*",
+     "colour": "red",
+     "in": "stretch"
+    },
+    {
+     "say": "than the tallest",
+     "in": "stretch"
+    },
+    {
+     "say": "building on Earth.",
+     "in": "stretch"
+    }
+   ],
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "taller",
+     "at": "taller+4",
+     "over": 12,
+     "sx": 1.0,
+     "sy": 1.25
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "paint": "picture",
+   "note": {
+    "piece": "beside",
+    "set": {
+     "thing": "building",
+     "name": "building",
+     "from": 10,
+     "to": 23,
+     "counter_word": "FOLD",
+     "win": "column"
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "twentythree",
+     "taller",
+     "than",
+     "the",
+     "tallest",
+     "building",
+     "on",
+     "earth"
+    ],
+    "live": true,
+    "land": "earth"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "*Thirty:=30*:",
+     "colour": "sun",
+     "in": "grow"
+    },
+    {
+     "say": "you are",
+     "in": "grow"
+    },
+    {
+     "say": "in space.",
+     "in": "grow"
+    }
+   ],
+   "enter": {
+    "how": "wipe",
+    "to": "up"
+   },
+   "ground": "night",
+   "text": "paper",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "space",
+    "set": {
+     "from": 23,
+     "to": 30,
+     "counter_word": "FOLD"
+    },
+    "ink": "paper",
+    "key": "sun",
+    "refs": [
+     "thirty",
+     "you",
+     "are",
+     "in",
+     "space"
+    ],
+    "live": false,
+    "land": "space"
+   },
+   "creep": 0.035
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Forty-two folds, and",
+     "in": "rise"
+    },
+    {
+     "say": "you have passed",
+     "in": "rise"
+    },
+    {
+     "say": "*the* *Moon*.",
+     "colour": "sun",
+     "in": "rise"
+    }
+   ],
+   "enter": {
+    "how": "zoom"
+   },
+   "ground": "night",
+   "text": "paper",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "moon",
+    "set": {
+     "from": 30,
+     "to": 42,
+     "counter_word": "fold",
+     "pass_word": 5
+    },
+    "ink": "paper",
+    "key": "sun",
+    "refs": [
+     "fortytwo",
+     "folds",
+     "and",
+     "you",
+     "have",
+     "passed",
+     "the",
+     "moon"
+    ],
+    "live": false,
+    "land": "moon"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "*Forty-two*.",
+     "in": "slam",
+     "colour": "sun"
+    }
+   ],
+   "camera": [
+    {
+     "do": "punch",
+     "at": "fortytwo"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "night",
+   "text": "paper",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "figure",
+    "set": {
+     "text": "42"
+    },
+    "ink": "paper",
+    "key": "sun",
+    "refs": [
+     "fortytwo"
+    ],
+    "live": false,
+    "land": "fortytwo"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Not a",
+     "in": "pop"
+    },
+    {
+     "say": "*million*.",
+     "colour": "sun",
+     "in": "pop"
+    },
+    {
+     "say": "Not a thousand.",
+     "in": "pop"
+    }
+   ],
+   "marks": [
+    {
+     "do": "strike",
+     "of": "million",
+     "at": "million+6",
+     "colour": "paper"
+    },
+    {
+     "do": "strike",
+     "of": "thousand",
+     "at": "thousand+6",
+     "colour": "paper"
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "ground": "night",
+   "text": "paper",
+   "creep": 0.035
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "That is",
+     "in": "letters"
+    },
+    {
+     "say": "what",
+     "in": "letters"
+    },
+    {
+     "say": "*doubling*",
+     "colour": "sun",
+     "in": "letters"
+    },
+    {
+     "say": "does.",
+     "in": "letters"
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "ground": "night",
+   "text": "paper",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "grid",
+    "set": {
+     "at_words": [
+      2,
+      3,
+      4
+     ]
+    },
+    "ink": "paper",
+    "key": "sun",
+    "refs": [
+     "that",
+     "is",
+     "what",
+     "doubling",
+     "does"
+    ],
+    "live": false,
+    "land": "does"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "It looks like"
+    },
+    {
+     "say": "nothing, nothing,"
+    },
+    {
+     "say": "*nothing*.",
+     "colour": "sun"
+    }
+   ],
+   "acts": [
+    {
+     "do": "shrink",
+     "of": "nothing#3",
+     "at": "nothing#3+8",
+     "over": 12,
+     "scale": 0.4
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "night",
+   "text": "paper",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "hairline",
+    "set": {
+     "label": "0.1 MM"
+    },
+    "ink": "paper",
+    "key": "sun",
+    "refs": [
+     "it",
+     "looks",
+     "like",
+     "nothing",
+     "nothing#2",
+     "nothing#3"
+    ],
+    "live": false,
+    "land": "nothing#3"
+   }
+  },
+  {
+   "lines": [
+    {
+     "say": "And then",
+     "size": 115,
+     "in": "stretch"
+    },
+    {
+     "say": "*it* *is*",
+     "size": 170,
+     "colour": "sun",
+     "in": "stretch"
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "night",
+   "text": "paper",
+   "creep": 0.035
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "*everything*.",
+     "in": "slam",
+     "colour": "wine"
+    }
+   ],
+   "camera": [
+    {
+     "do": "punch",
+     "at": "everything",
+     "power": 0.1
+    }
+   ],
+   "enter": {
+    "how": "flood"
+   },
+   "ground": "sun",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "line_burst",
+    "set": {
+     "at_words": [
+      0
+     ]
+    },
+    "ink": "ink",
+    "key": "wine",
+    "refs": [
+     "everything"
+    ],
+    "live": false,
+    "land": "everything"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "So if your",
+     "in": "rise"
+    },
+    {
+     "say": "*small*",
+     "colour": "red",
+     "in": "rise"
+    },
+    {
+     "say": "thing still looks",
+     "in": "rise"
+    },
+    {
+     "say": "small,",
+     "in": "rise"
+    }
+   ],
+   "marks": [
+    {
+     "do": "underline",
+     "of": "small",
+     "at": "small+4",
+     "colour": "ink"
+    }
+   ],
+   "enter": {
+    "how": "wipe",
+    "to": "up"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "tiny",
+    "set": {
+     "label": "Small",
+     "near": "no"
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "so",
+     "if",
+     "your",
+     "small",
+     "thing",
+     "still",
+     "looks",
+     "small#2"
+    ],
+    "live": false,
+    "land": "small#2"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "maybe it"
+    },
+    {
+     "say": "is not"
+    },
+    {
+     "say": "*failing*.",
+     "colour": "red"
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Maybe you are",
+     "in": "pop"
+    },
+    {
+     "say": "only on fold",
+     "in": "pop"
+    },
+    {
+     "say": "*seven:=7*.",
+     "colour": "red",
+     "in": "pop"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "zone": [
+    90,
+    250,
+    950,
+    720
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "folding",
+    "set": {
+     "faces": [
+      [
+       "1",
+       0
+      ],
+      [
+       "2",
+       4
+      ],
+      [
+       "4",
+       5
+      ],
+      [
+       "FOLD 7",
+       6
+      ]
+     ]
+    },
+    "ink": "ink",
+    "key": "red",
+    "refs": [
+     "maybe",
+     "you",
+     "are",
+     "only",
+     "on",
+     "fold",
+     "seven"
+    ],
+    "live": false,
+    "land": "seven"
+   }
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "*Keep*",
+     "colour": "red",
+     "in": "letters"
+    },
+    {
+     "say": "folding.",
+     "in": "letters"
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink"
+  }
+ ]
+}

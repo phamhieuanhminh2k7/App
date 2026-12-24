@@ -1,0 +1,1 @@
+{"beats": [{"line": 1, "title": "New cars in *Norway*", "paper": "night"}, {"line": 2, "title": "*Norway* starts small", "paper": "slate"}, {"line": 3, "title": "Climbing: *Norway*", "paper": "night"}, {"line": 4, "title": "*Norway* reaches the top", "paper": "ice"}, {"line": 5, "title": "2025: *Norway* leads\nothers far behind", "paper": "black"}]}

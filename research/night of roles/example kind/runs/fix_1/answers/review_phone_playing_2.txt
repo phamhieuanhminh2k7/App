@@ -1,0 +1,1 @@
+{"ok": false, "why": "left_word 'couldn't' shows on word 47, but it must appear on word 44 (3 words off)."}

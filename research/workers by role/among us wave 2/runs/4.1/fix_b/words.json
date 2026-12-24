@@ -1,0 +1,79 @@
+{
+ "words": [
+  {
+   "t0": 0,
+   "t1": 3,
+   "text": "Space station. 8 crew members."
+  },
+  {
+   "t0": 3.2,
+   "t1": 6,
+   "text": "RIO is the GREEN impostor."
+  },
+  {
+   "t0": 6.5,
+   "t1": 9.5,
+   "text": "Tasks: fix things before dark."
+  },
+  {
+   "t0": 12.5,
+   "t1": 15,
+   "text": "Watch who walks where."
+  },
+  {
+   "t0": 16.5,
+   "t1": 18.7,
+   "text": "LIGHTS OUT! It's dark."
+  },
+  {
+   "t0": 19.2,
+   "t1": 21.8,
+   "text": "RIO kills KIM in the dark!"
+  },
+  {
+   "t0": 23,
+   "t1": 25.5,
+   "text": "Lights back. KIM is dead."
+  },
+  {
+   "t0": 26.2,
+   "t1": 28.7,
+   "text": "HAL finds the body! Report it."
+  },
+  {
+   "t0": 29,
+   "t1": 31.5,
+   "text": "Emergency meeting! Vote."
+  },
+  {
+   "t0": 32,
+   "t1": 34.5,
+   "text": "Everyone votes. Who is it?"
+  },
+  {
+   "t0": 36,
+   "t1": 38.5,
+   "text": "Votes: TOM has the most."
+  },
+  {
+   "t0": 40.2,
+   "t1": 43.2,
+   "text": "TOM was not the impostor"
+  },
+  {
+   "t0": 44.5,
+   "t1": 47,
+   "text": "The impostor is still free."
+  },
+  {
+   "t0": 48.2,
+   "t1": 51,
+   "text": "RIO strikes again: HAL dies!"
+  },
+  {
+   "t0": 54.2,
+   "t1": 58,
+   "text": "RIO wins. The impostor escapes."
+  }
+ ]
+}

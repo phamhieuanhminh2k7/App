@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "time", "target": "beside", "name": "finger", "moments": [9], "how": "earlier", "amount": "normal", "word": "Eight", "text": null, "old": null, "state": null} ], "assumed": "I took 'a sentence before' to mean the finger should appear from the 'Eight' line in moment 8, just before the seven-folds line."}

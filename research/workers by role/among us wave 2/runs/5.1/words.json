@@ -1,0 +1,69 @@
+{
+ "words": [
+  {
+   "t0": 0.4,
+   "t1": 5.9,
+   "text": "Red is the impostor. Do your tasks."
+  },
+  {
+   "t0": 6.0,
+   "t1": 8.1,
+   "text": "LENA fixes the lab screen."
+  },
+  {
+   "t0": 8.2,
+   "t1": 10.3,
+   "text": "NORA scans the bridge console."
+  },
+  {
+   "t0": 10.4,
+   "t1": 13.7,
+   "text": "OSCAR drains the reactor tank."
+  },
+  {
+   "t0": 13.8,
+   "t1": 16.1,
+   "text": "Lights out. Red is in the dark."
+  },
+  {
+   "t0": 16.2,
+   "t1": 20.6,
+   "text": "Red kills TOMAS in the dark."
+  },
+  {
+   "t0": 20.7,
+   "t1": 23.7,
+   "text": "DEV finds TOMAS dead. Reports it!"
+  },
+  {
+   "t0": 23.8,
+   "t1": 29.3,
+   "text": "Emergency meeting! Who is red?"
+  },
+  {
+   "t0": 32.0,
+   "t1": 37.5,
+   "text": "Everyone votes. The votes are in."
+  },
+  {
+   "t0": 39.4,
+   "t1": 43.3,
+   "text": "LENA was not the impostor"
+  },
+  {
+   "t0": 43.4,
+   "t1": 48.9,
+   "text": "Lights back. Red is still free."
+  },
+  {
+   "t0": 50.6,
+   "t1": 53.5,
+   "text": "Red strikes again: IRIS is gone."
+  },
+  {
+   "t0": 53.6,
+   "t1": 59.1,
+   "text": "Red wins. The impostor escaped."
+  }
+ ]
+}

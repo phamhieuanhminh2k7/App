@@ -1,0 +1,44 @@
+P blue
+D stack | one thick banknote bundle that grows upward from the ground
+S single | one thick flat banknote bundle alone on a ground line, lots of empty space above
+S topped | same bundle with one thin bright slab, a fifth as thick, lying on top
+S doubletopped | same bundle with two bright slabs on top, the upper slightly thicker, slightly overhanging
+S tower | six thick bundles stacked in a tall leaning tower that fills the full picture height
+M new slabs drop from above and land on the stack, then whole bundles pile up fast into the tower
+L -
+A 0 16 big
+A 34 38 low
+A 66 71 big
+G 1 15
+G 2 37
+G 0 66
+G 3 71
+D bracket | tall side bracket measuring a banknote bundle with a thin slab on top
+S short | bracket at the left spans only the thick bottom bundle; the bright slab above is outside it
+S full | bracket is taller and thicker, spanning bundle and slab together, both now lit in the bright color
+M the top arm of the bracket slides up from the bundle's top edge to the slab's top edge
+L 20%
+A 20 33 top
+G 1 28
+D plant | potted plant that grows round gold coins instead of flowers
+S onecoin | pot with one straight stem and one large coin at its tip, no branches
+S branch | a side stem grows out of the large coin and carries a second, medium coin
+S crowded | the medium coin has sprouted stems too, with five small coins fanned around the plant
+M stems grow out of the coins themselves and new coins pop open at their tips
+L -
+A 39 43 big
+G 1 42
+G 2 43
+D snowball | snowball rolling down one steep snowy hill, high left to low right
+S small | tiny snowball at the very top left of the hill, long empty slope below it
+S medium | snowball as tall as a third of the picture, halfway down, wide track behind it
+S giant | huge snowball at the bottom right fills over half the picture, hill mostly hidden behind it
+S gone | no snowball; bare green hill, sun above, one small puddle at the top left
+M the ball rolls down the slope and swells as it goes; at the end the snow melts away
+L -
+A 44 65 big
+A 72 78 low
+G 1 49
+G 2 64
+G 0 72
+G 3 77

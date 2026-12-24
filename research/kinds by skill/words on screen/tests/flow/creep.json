@@ -1,0 +1,23 @@
+{
+ "title": "creep",
+ "times": "creep times.json",
+ "look": {
+  "font": "black",
+  "colours": {
+   "paper": "#F2EEE6",
+   "ink": "#16161A",
+   "accent": "#E5391C",
+   "night": "#12131A",
+   "sun": "#FFC53D"
+  }
+ },
+ "screens": [
+  {
+   "creep": 0.04,
+   "lines": [
+    "Two",
+    "layers."
+   ]
+  }
+ ]
+}

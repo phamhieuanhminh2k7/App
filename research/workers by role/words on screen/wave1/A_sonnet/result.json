@@ -1,0 +1,44 @@
+{
+ "name": "A_sonnet",
+ "cfg": {
+  "solo": "sonnet"
+ },
+ "first_faults": 1,
+ "first_seconds": 29.9,
+ "made_faults": 0,
+ "made_types": {},
+ "first_types": {
+  "does not build": 1
+ },
+ "making_seconds": 57.1,
+ "making": {
+  "calls": 3,
+  "dollars": 0.09340000000000001,
+  "manager": 0,
+  "seconds_work": 55.4,
+  "max_in": 4871,
+  "cache_read": 0
+ },
+ "review": "",
+ "fix_seconds": 11.5,
+ "fix": {
+  "calls": 1,
+  "dollars": 0.023298,
+  "manager": 0,
+  "seconds_work": 10.47,
+  "max_in": 4724,
+  "cache_read": 0
+ },
+ "fix_faults": 0,
+ "fix_applied": true,
+ "fix_roles": [
+  "solo"
+ ],
+ "changed_elsewhere": 0,
+ "log": [
+  "first: 1 faults",
+  "make_repair1: 2 faults",
+  "make_repair2: 0 faults",
+  "fix: 0 faults"
+ ]
+}

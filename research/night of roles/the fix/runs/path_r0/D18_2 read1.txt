@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "size", "target": "thing", "name": "paper", "moments": [13], "how": "bigger", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": "Took the note's 'tiny' paper to mean the small paper in moment 13, the 'keep folding, in your head' part."}

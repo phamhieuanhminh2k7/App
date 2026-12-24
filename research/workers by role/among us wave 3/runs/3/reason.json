@@ -1,0 +1,118 @@
+[
+ {
+  "try": 1,
+  "dollars": 0.0011499000000000001,
+  "seconds": 9.36,
+  "faults": [
+   "each of ['MAX', 'ANA', 'BEN', 'CAL'] votes exactly once",
+   "why_line: a line of at most 34 letters",
+   "vote_line: a line of at most 34 letters"
+  ],
+  "answer": {
+   "votes": [
+    {
+     "who": "MAX",
+     "for": "BEN",
+     "fact": "F8"
+    },
+    {
+     "who": "ANA",
+     "for": "BEN",
+     "fact": "F8"
+    },
+    {
+     "who": "CAL",
+     "for": "BEN",
+     "fact": "F9"
+    }
+   ],
+   "why_line": {
+    "text": "BEN was with DIO shortly before the dark.",
+    "fact": "F8"
+   },
+   "vote_line": {
+    "text": "BEN was alone when the lights went out.",
+    "fact": "F9"
+   }
+  }
+ },
+ {
+  "try": 2,
+  "dollars": 0.0007584,
+  "seconds": 5.32,
+  "faults": [
+   "why_line: a line of at most 34 letters",
+   "vote_line: a line of at most 34 letters"
+  ],
+  "answer": {
+   "votes": [
+    {
+     "who": "MAX",
+     "for": "BEN",
+     "fact": "F8"
+    },
+    {
+     "who": "ANA",
+     "for": "BEN",
+     "fact": "F8"
+    },
+    {
+     "who": "CAL",
+     "for": "BEN",
+     "fact": "F9"
+    },
+    {
+     "who": "BEN",
+     "for": "CAL",
+     "fact": "F12"
+    }
+   ],
+   "why_line": {
+    "text": "BEN was with DIO shortly before the dark.",
+    "fact": "F8"
+   },
+   "vote_line": {
+    "text": "BEN was alone when the lights went out.",
+    "fact": "F9"
+   }
+  }
+ },
+ {
+  "try": 3,
+  "dollars": 0.0008692999999999999,
+  "seconds": 6.13,
+  "faults": [],
+  "answer": {
+   "votes": [
+    {
+     "who": "MAX",
+     "for": "BEN",
+     "fact": "F8"
+    },
+    {
+     "who": "ANA",
+     "for": "BEN",
+     "fact": "F8"
+    },
+    {
+     "who": "CAL",
+     "for": "BEN",
+     "fact": "F9"
+    },
+    {
+     "who": "BEN",
+     "for": "CAL",
+     "fact": "F12"
+    }
+   ],
+   "why_line": {
+    "text": "BEN was with DIO before the dark.",
+    "fact": "F8"
+   },
+   "vote_line": {
+    "text": "BEN was alone when the dark fell.",
+    "fact": "F9"
+   }
+  }
+ }
+]

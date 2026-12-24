@@ -1,0 +1,68 @@
+{
+ "faults": [
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "marks",
+   "text": "ONE OVER THE OTHER: thing 4 (measure) and thing 2 (dot \"Lisbon\") at 4.0 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 2 (dot \"Lisbon\") at 10.8 s runs over the edge of the picture (x 334-489, y 105-156; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 6 (label \"Atlantic\") at 11.0 s runs over the edge of the picture (x -1-229, y 497-549; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 5 (label \"Africa\") at 11.3 s runs over the edge of the picture (x 605-830, y 28-93; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 8 (dot \"Malindi\") at 16.0 s runs over the edge of the picture (x 7-187, y 890-942; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 9 (icon) at 16.4 s runs over the edge of the picture (x -2-78, y 817-907; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+   "owner": "camera",
+   "text": "THE MAP IS EMPTY from 0.0 to 1.5 s: nothing you put on it (line, paint, dot, label) is in the picture; the camera looks at the wrong place"
+  },
+  {
+   "kind": "tool: TOO SHORT TO READ",
+   "owner": "marks",
+   "text": "TOO SHORT TO READ: thing 7 (dot \"Cape of Good Hope\") is there for 1.2 s (1.4 s at least)"
+  },
+  {
+   "kind": "route misses a stop or has the wrong order",
+   "owner": "route",
+   "text": "the route does not reach Cape [18.47,-34.36] after the stop before it"
+  },
+  {
+   "kind": "the moving ship is out of the picture",
+   "owner": "camera",
+   "text": "the ship is outside the picture for 3.5 s of its way, first at 8.5 s"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 1993,
+   "x": 540,
+   "y": 800
+  },
+  {
+   "t": 13.1,
+   "wide": 2018,
+   "x": 532,
+   "y": 802
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+NEEDS DRAWING: a plain directional arrow from the compressor (the pump) to the coils (evaporator and condenser). No catalogue part is a plain arrow: bigArrow shows orange heat moving from inside to outside, and coolant shows flowing drops. No row kind draws an arrow.

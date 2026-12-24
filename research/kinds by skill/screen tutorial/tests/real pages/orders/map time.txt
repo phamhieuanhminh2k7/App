@@ -1,0 +1,28 @@
+
+(map: 4 s)
+page: Time Zone Converter – Time Difference Calculator | picture: C:\Users\Quan\kinds-work\screen tutorial\real pages map time\map\p00000.jpg
+      #header__wrapper   [div] at 0,0 685x150
+      #header__inner   [div] at 0,0 685x40
+      #nav   [nav] at 0,0 685x40
+CLICK text=Menu   or #site-nav-menu   [button] at 16,0 40x40
+CLICK text=Home page timeanddate.com   [a] at 273,11 140x19
+CLICK text=Search   or #site-nav-search-btn   [button] at 629,0 40x40
+      #bc   [div] at 0,150 685x18 letters 11
+      #bct   [div] at 16,150 653x18 letters 11
+CLICK text=Home   [a] at 16,153 35x12 letters 11
+CLICK text=Time Zones   [a] at 60,153 64x12 letters 11
+      text=Time Zone Converter – Time Difference Calculator   [h1] at 16,192 653x24 letters 24
+      #navbar   [div] at 6,292 685x37 letters 18
+CLICK text=Time Zone Converter   [a] at 22,292 169x37 letters 18
+CLICK text=Meeting Planner   or #nav-tab-meetingplanner   [a] at 239,292 131x37 letters 18
+      text=Settings Add locations   or #f   [form] at 16,353 653x114 letters 14
+CLICK text=Settings   [button] at 586,353 83x19 letters 16
+CLICK text=Add locations   [label] at 29,397 628x21 letters 14
+      #p   or form[name="p"]   [form] at 29,418 628x40
+CLICK text=Search for city or time zone...   or #addtxt   [input:search] at 29,418 628x40 letters 20
+CLICK text=Need some help?   [a] at 16,490 165x19 letters 17
+CLICK text=classic Time Zone Converter   or #nav-card-classic   [a] at 276,522 177x16 letters 14
+      #rel-posts   [section] at 16,567 653x691 letters 14
+      text=Elsewhere on timeanddate.com   [h2] at 16,594 653x30 letters 20
+CLICK text=Event Time Announcer   [a] at 23,629 300x293 letters 14
+CLICK text=Meeting Planner #2   [a] at 350,629 300x293 letters 14

@@ -1,0 +1,4 @@
+2.4-7.0 s: nothing changes for 4.6 s 
+9 beats, 52.4 s, seconds voice
+out/film.mp4 {'still_share': 0.654, 'longest_still_s': 1.67, 'it_begins_at': 50.7, 'largest_changes': [(13.73, 23.1), (31.3, 22.81), (31.27, 22.47), (13.7, 21.66), (13.77, 21.35), (31.23, 18.4), (13.67, 17.45), (31.2, 15.99)]}
+out/sheet.png

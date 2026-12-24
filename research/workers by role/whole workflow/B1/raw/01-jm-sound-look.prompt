@@ -1,0 +1,46 @@
+You manage the sound job (roles: music, sfx). You judge the result from this; you see no pictures.
+Code faults left in this job: none
+--- music.json
+{
+ "id": "standin-pulse",
+ "from": 0,
+ "why": "A slow restrained pulse suits the calm setup, tightens through the rumour and queue, and can settle for the reassuring ending without vocals or drops."
+}
+--- sfx.json
+[
+ {
+  "event": "ev_03",
+  "sound": "standin-coin-clink"
+ },
+ {
+  "event": "ev_09",
+  "sound": "standin-paper-flip"
+ },
+ {
+  "event": "ev_11",
+  "sound": "standin-murmur"
+ },
+ {
+  "event": "ev_17",
+  "sound": "standin-low-thud"
+ },
+ {
+  "event": "ev_18",
+  "sound": "standin-soft-chime"
+ }
+]
+THE SCRIPT (line number, then the sentence):
+1. Mia's savings can vanish by tomorrow, taken by scared neighbours.
+2. Mia puts 100 in the bank, which keeps only 10 as cash.
+3. It lends the other 90 out to families and businesses.
+4. This works because normally few people ask for their money at once.
+5. A loan cannot be called back quickly; it sits in houses and shops.
+6. One day Mia hears a rumour that the bank may not have enough money.
+7. Fear spreads, and she joins a long queue outside.
+8. The first in line gets all; later ones may get nothing, so everyone hurries.
+9. Others see the queue, and they join it too.
+10. The bank runs out of cash, sells at a loss, and can fail though healthy.
+11. Deposit insurance repays savings up to a limit, and a central bank lends cash.
+12. Mia and her neighbours have no reason to run, so her savings stay.
+
+Is it good enough? Answer ONLY JSON {"ok": true|false, "role": "the ONE role that must change, or empty", "change": "one sentence, concrete"}

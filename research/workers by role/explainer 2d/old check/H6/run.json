@@ -1,0 +1,26 @@
+{
+ "name": "H6",
+ "set": "parts",
+ "manager": "haiku",
+ "first": 7,
+ "first_types": [
+  "ACT:bowlwater",
+  "ACT:pipewater",
+  "ACT:tankwater",
+  "LOOK:tapflow",
+  "TOUCH:pipewater"
+ ],
+ "after1": 7,
+ "repaired1": [
+  "water",
+  "state"
+ ],
+ "after2": 6,
+ "repaired2": [
+  "water",
+  "state"
+ ],
+ "final": 6,
+ "minutes": 2.4612733165423077,
+ "roles": 5
+}

@@ -1,0 +1,31 @@
+{
+ "run": "C2",
+ "manager_model": "sonnet",
+ "end_look": true,
+ "faults_first": 16,
+ "sent_back": {
+  "marks": 11,
+  "camera": 4,
+  "route": 1
+ },
+ "faults_repaired": 8,
+ "manager": {
+  "ok": false,
+  "role": "camera",
+  "change": "Slow the swing into route-following (longer take, starting earlier, wider view) so it stays under 1.35 widths a second. Frame it so the Calicut, Africa and Atlantic words stay inside x 40-1040, y 180-1150 while visible, and the Cape dot and name stay above the subtitles or leave the picture quickly during the final move."
+ },
+ "faults_final": 5,
+ "seconds_making": 272.1,
+ "kinds_final": [
+  "tool: ONE OVER THE OTHER",
+  "tool: CUT OFF",
+  "tool: UNDER THE SUBTITLES",
+  "tool: CUT OFF",
+  "words on the subtitles"
+ ],
+ "calls": 9,
+ "dollars": 0.04799,
+ "manager_dollars": 0.02429,
+ "max_tokens_in": 5252,
+ "cache_read": 14856
+}

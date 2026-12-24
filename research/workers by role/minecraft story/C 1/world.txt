@@ -1,0 +1,78 @@
+{
+  "characters": [
+    {
+      "id": "pip",
+      "name": "Pip",
+      "skin": {
+        "skin_colour": "#e0b08a",
+        "hair_colour": "#5a3b1e",
+        "hair_style": "short tousled brown hair, sticking up at the front, no hat",
+        "eye_colour": "#3b6e8f",
+        "top_colour": "#2e8b3a",
+        "top_detail": "a white newspaper title stripe across the chest, centred, white",
+        "legs_colour": "#4a3a2a",
+        "shoes_colour": "#2b1a10",
+        "mark": "a thick bundle of newspapers held under his left arm, visible from far"
+      }
+    },
+    {
+      "id": "mara",
+      "name": "Mara",
+      "skin": {
+        "skin_colour": "#e8b89a",
+        "hair_colour": "#2b1d14",
+        "hair_style": "dark hair pulled back into a low bun, covered at the back by a black veil",
+        "eye_colour": "#5c4033",
+        "top_colour": "#b22222",
+        "top_detail": "a white lace collar at the neck, and a row of small white buttons down the centre of the chest",
+        "legs_colour": "#2a2a2a",
+        "shoes_colour": "#111111",
+        "mark": "a black veil falling from the back of her head to the shoulders"
+      }
+    },
+    {
+      "id": "jonas",
+      "name": "Jonas",
+      "skin": {
+        "skin_colour": "#c68a5e",
+        "hair_colour": "#1a1a1a",
+        "hair_style": "short curly black hair, close to the head",
+        "eye_colour": "#4a3520",
+        "top_colour": "#1f4fa3",
+        "top_detail": "a white anchor drawn in the centre of the chest, white",
+        "legs_colour": "#6b4f2a",
+        "shoes_colour": "#2e1d0f",
+        "mark": "a coil of brown rope slung over his right shoulder"
+      }
+    },
+    {
+      "id": "hale",
+      "name": "Hale",
+      "skin": {
+        "skin_colour": "#d9b08c",
+        "hair_colour": "#d8d8d8",
+        "hair_style": "neat grey hair, combed back, no hat on his head",
+        "eye_colour": "#2f4f4f",
+        "top_colour": "#111111",
+        "top_detail": "a gold watch chain (#ffe14d) across the waistcoat, from the left pocket to the right, and a gold button at the centre",
+        "legs_colour": "#1c1c1c",
+        "shoes_colour": "#2b1a10",
+        "mark": "a tall black top hat, the only hat in the film"
+      }
+    }
+  ],
+  "door": {
+    "x": [2999, 3000],
+    "z": 8
+  },
+  "sets": [
+    "fill 2993 -60 8 3007 -55 8 minecraft:bricks",
+    "fill 2999 -60 8 3000 -59 8 minecraft:air",
+    "fill 2993 -60 9 2993 -55 14 minecraft:bricks",
+    "fill 3007 -60 9 3007 -55 14 minecraft:bricks",
+    "fill 2993 -60 14 3007 -55 14 minecraft:bricks",
+    "setblock 2996 -57 8 minecraft:lantern",
+    "setblock 3004 -57 8 minecraft:lantern",
+    "summon text_display 3000.000 -57.000 7.900 {text:{text:\"HALE BANK\",color:\"#ffe14d\"},billboard:\"center\"}"
+  ]
+}

@@ -1,0 +1,17 @@
+//== NEWPART
+// PART pumparrow: a curved arrow from the pump up to the heating coil; draws itself in
+PARTS.pumparrow = (g, s) => {
+  const C = s.colors;
+  const pts = [[460, 1018], [464, 940], [472, 860], [502, 788], [566, 733]];
+  const k = ease(s.k, 0, 0.7);
+  if (k > 0.02) {
+    g.line(pts, { w: 30, color: "#ffffff", soft: true, draw: k });
+    g.line(pts, { w: 18, color: s.color || C.dark, soft: true, draw: k });
+  }
+  const head = pop(s.k, 0.65);
+  if (head > 0.02) g.at({ x: 566, y: 733, s: head }, g => g.shape([[30, -24], [12, 24], [-22, -20]], { fill: s.color || C.dark }));
+};
+//== ROWS
+[
+  { "part": "pumparrow", "from": "4", "to": "5.end" }
+]

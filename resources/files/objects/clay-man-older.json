@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "clay-man-older.png",
+  "picture": [
+   522,
+   1024
+  ],
+  "stands": [
+   222.1,
+   930.7
+  ],
+  "object": [
+   63,
+   63,
+   376,
+   961
+  ],
+  "faces": "almost straight at the viewer"
+ },
+ "turned": {
+  "file": "clay-man-older-turned.png",
+  "picture": [
+   534,
+   1024
+  ],
+  "stands": [
+   227.7,
+   913.7
+  ],
+  "object": [
+   63,
+   63,
+   391,
+   961
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

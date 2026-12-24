@@ -1,0 +1,14 @@
+{
+ "tries": [
+  {
+   "call": 0,
+   "ok": true,
+   "dollars": 0.061155999999999995,
+   "seconds": 37.78,
+   "faults": 0,
+   "chars": 3763
+  }
+ ],
+ "best_faults": 0,
+ "wall": 37.81591582298279
+}

@@ -1,0 +1,62 @@
+{
+ "look": "C:/Users/Quan/raw-work/day in pieces/looks/jason.json",
+ "moves": [
+  {
+   "do": "push",
+   "from": "it is about seven",
+   "to": "sleeping tonight"
+  }
+ ],
+ "lasting": {
+  "show": "strip",
+  "title": "Where do I sleep tonight?",
+  "title at": 0.4,
+  "steps": [
+   {
+    "on": "Welcome to Sisters",
+    "shot": {
+     "word": "stolen"
+    },
+    "stamp": "5:18 PM",
+    "say": "Switch 2: stolen",
+    "mark": "cross"
+   },
+   {
+    "on": "hear that",
+    "shot": {
+     "word": "Sisters Rock"
+    },
+    "say": "Sisters Rock"
+   },
+   {
+    "on": "My mood is",
+    "shot": {
+     "at": 26
+    },
+    "say": "The cave that booms"
+   },
+   {
+    "on": "it's gonna be a close",
+    "shot": {
+     "word": "Humbug"
+    },
+    "stamp": "about 8 PM",
+    "say": "Humbug: day use only",
+    "mark": "cross"
+   },
+   {
+    "at": 50.6,
+    "shot": {
+     "word": "figured"
+    },
+    "say": "Back at Sisters Rock",
+    "mark": "tick",
+    "mark at": 52
+   }
+  ]
+ },
+ "turns": "auto",
+ "captions": {
+  "place": 0.456
+ }
+}

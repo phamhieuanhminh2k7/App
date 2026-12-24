@@ -1,0 +1,11 @@
+{"base": "raw", "change": {"for": "one person: machines up close in a full workshop. Names pressed into green tape, typed slips for the words, the bench mat under the picture. Nothing jumps, nothing trembles. Reasons in PERSON keri.md",
+ "pace": "breaths",
+ "colours": {"text": "#F4F2EA", "edge": "#0E1414", "accent": "#FF9A2E", "accent text": "#141414", "second": "#C8322B", "paper": "#1F5A40", "ink": "#1B1B1B", "good": "#3E9A5F", "bad": "#D8372C", "card": "#E8E5DA", "slip": "#ECE9DF", "mat": "#0B3E48", "lens": "#F1EDE2"},
+ "type": {"font": "narrow", "loud": "narrow", "quiet": "narrow"},
+ "line": {"wobble": 2, "boil": 0, "rough": 0.5, "wide": 9, "passes": 1},
+ "motion": {"steps": 30, "in": "soft", "out": "soft", "in_frames": 8, "out_frames": 6, "turned": 2},
+ "surface": {"kind": "tape", "strip": "embossed", "window": "mat", "torn": 0, "grain": 0.02},
+ "camera": {"punch": 1.12, "punch_in": "soft", "punch_frames": 40, "push": 1.12, "shake": 0, "jump_zoom": 1.0},
+ "turns": {"jump": "cut", "take": "cut", "insert": "cut", "leave": "cut", "speed": "cut", "frames": 1, "every": 99},
+ "captions": {"style": "line", "font": "courbd.ttf", "size": 50, "words": 6, "lines": 1, "place": "bottom", "stress": "none", "ground": "typed", "edge": 0, "arrive": "word", "spoken": "full", "unspoken": "none", "max_chars": 27},
+ "limits": {"moves_a_minute": [0, 5], "still_at_most": 20.0, "inserts_share": 0.1, "things_at_once": 1}}}

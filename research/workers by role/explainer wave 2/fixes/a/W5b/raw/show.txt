@@ -1,0 +1,1 @@
+{"line": 12, "focus": "all", "on": {"compressor": 1}, "hot": {"condenser": 1}, "heat": "both", "flow": 1, "word": ""}

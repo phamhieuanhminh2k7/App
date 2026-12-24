@@ -1,0 +1,20 @@
+{
+ "name": "W3b",
+ "fix": "c",
+ "looked_again": [],
+ "named_by_code": [],
+ "dollars": 0,
+ "model_seconds": 0,
+ "calls": 0,
+ "faults_before": 9,
+ "faults_after": 9,
+ "types": [
+  "ACT:compressor",
+  "MISSING:compressor",
+  "RUN:compressor",
+  "RUN:coolant",
+  "RUN:labels",
+  "WORDS:hot coil"
+ ],
+ "acts_lost": []
+}

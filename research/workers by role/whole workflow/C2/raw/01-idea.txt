@@ -1,0 +1,3 @@
+```json
+{"hook": "Your savings are in a bank, and the bank does not have them all.", "mia": ["Mia puts 100 in, and the bank keeps 10 and lends 90.", "Mia hears a rumour and fears she will lose her savings.", "Mia keeps her money because the central bank can lend cash."], "payoff": "Deposit insurance and the central bank remove any reason to run."}
+```

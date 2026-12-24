@@ -6,5 +6,3 @@ export function credits(c: number, none = "free"): string { return !(c > 0) ? no
 /** a cost the app measured in dollars, said in credits */
 export const cr = (dollars: number, none = "free") => credits((dollars || 0) * perDollar, none);
 export const perDollarNow = () => perDollar;
-/** the same for a text that may still carry a dollar amount (a note from a tool): "$0.30" becomes "300 credits" */
-export const words = (t: string) => t.replace(/\$(\d[\d,]*(?:\.\d+)?)/g, (_, n: string) => cr(parseFloat(n.replaceAll(",", ""))));

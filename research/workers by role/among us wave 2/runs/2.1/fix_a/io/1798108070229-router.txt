@@ -1,0 +1,5 @@
+### PROMPT
+The owner watched the video and says: "the kill should happen in another room".
+The video is made by these roles, each holding one file: map (the rooms), cast (names, colours, who is the impostor), story (what happens at which second, in which room, the votes), moves (who walks where), camera (what is looked at), words (the lines on screen). Which ONE role must change its file first? Answer only JSON {"role":"..."}
+### ANSWER
+{"role":"story"}

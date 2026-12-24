@@ -1,0 +1,1 @@
+NEEDS DRAWING: an arrow from the compressor (the "pump") to the evaporator and condenser coils. The catalogue's wavy arrow has no TABLE row kind that can place it between two parts, and the heat states cannot show a compressor-to-coil path.

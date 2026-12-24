@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "simpler", "items": "all", "how": "remove the extra lines on the chart so it shows less at once", "amount": "normal", "when": "whole", "word": null, "old": null, "text": null} ], "assumed": "The note most likely means the chart is too busy overall, including its outline and box lines, so the whole video should be simplified."}

@@ -1,0 +1,7 @@
+step 1 ok: look  (4.7 s)
+step 2 ok: look  (3.4 s)
+step 3 ok: click #input (4.7 s)
+step 4 ok: type #input (4.9 s)
+ORDER WRONG: step 5 (look ""): the mark ["text=hour","text=weekday"] is outside the visible page (x 153, y 608); for something that stays while the page scrolls, name the cells themselves, as a list
+(quick: 6 s)
+STOPPED: the page was not filmed to the end

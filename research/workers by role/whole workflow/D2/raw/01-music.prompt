@@ -1,0 +1,18 @@
+YOUR ROLE: music. You choose the music by card: one card for the whole video. JSON {"id": "card id", "from": 0, "why": "one sentence"}
+
+THE SCRIPT (line number, then the sentence):
+1. Your bank holds your money now, but how much is there?
+2. Mia puts 100 in the bank; it keeps 10 and lends 90 out.
+3. This works because few people ask for their money at once.
+4. A loan cannot be called back quickly; it sits in houses and businesses.
+5. Then a rumour spreads the bank may lack cash.
+6. Those first in line get everything; later ones may get nothing.
+7. So Mia hurries to the queue to get her money first.
+8. The queue becomes news, and others see it and join.
+9. The bank runs out of cash and sells fast at a loss.
+10. Even a healthy bank can fail this way.
+11. Deposit insurance means the state repays savers up to a limit.
+12. A central bank can also lend cash to banks in trouble.
+13. A bank run is panic and insurance plus a central bank removes the reason.
+The video is 60.01 s long. THE MUSIC CARDS:
+[{"id": "standin-pulse", "what": "a slow pulse that tightens", "mood": ["tense", "serious"], "seconds": 90, "real": false}, {"id": "standin-strings-short", "what": "nervous strings", "mood": ["tense"], "seconds": 30, "real": false}, {"id": "standin-marimba", "what": "light curious marimba", "mood": ["curious", "playful"], "seconds": 75, "real": false}, {"id": "standin-sunny", "what": "happy ukulele", "mood": ["happy"], "seconds": 120, "real": false}, {"id": "standin-pad", "what": "calm soft pad", "mood": ["calm", "serious"], "seconds": 62, "real": false}, {"id": "standin-drums", "what": "loud action drums", "mood": ["epic"], "seconds": 100, "real": false}]

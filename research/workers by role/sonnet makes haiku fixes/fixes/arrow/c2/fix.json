@@ -1,0 +1,24 @@
+{
+ "name": "c2",
+ "note": "arrow",
+ "who": "Sonnet, one new part",
+ "answers": [
+  "drawing"
+ ],
+ "retries": 0,
+ "needs": "A free-standing arrow from the compressor (the \"pump\") to the coils (evaporator and condenser) can't be drawn. No catalogue part draws a directional arrow between two places. The `heat` part only shows orange arrows for heat movement, tied to its soup, inside, and out states, and the three row kinds",
+ "dollars": 0.05299,
+ "seconds": 19.4,
+ "calls": 2,
+ "sonnet_dollars": 0.0522,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 62,
+ "did": {
+  "shapes_x": 1.001,
+  "seconds_with_more": 4
+ }
+}

@@ -1,0 +1,233 @@
+{
+ "shots": [
+  {
+   "shot": "S1",
+   "background": "house-at-night",
+   "again": false,
+   "things": [],
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.1,
+     "x": 540,
+     "y": 960
+    }
+   }
+  },
+  {
+   "shot": "S2",
+   "background": "school-map-flat",
+   "again": false,
+   "things": [],
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.1,
+     "x": 540,
+     "y": 960
+    }
+   }
+  },
+  {
+   "shot": "S3",
+   "background": "city-street-night",
+   "again": false,
+   "things": [
+    {
+     "res": "flame",
+     "x": 540,
+     "y": 950,
+     "w": 430,
+     "h": 650
+    }
+   ],
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.1,
+     "x": 540,
+     "y": 960
+    }
+   }
+  },
+  {
+   "shot": "S4",
+   "background": "living-room-lamp",
+   "again": false,
+   "things": [
+    {
+     "res": "person-older-bun-glasses",
+     "x": 540,
+     "y": 945,
+     "w": 400,
+     "h": 750
+    }
+   ],
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.1,
+     "x": 540,
+     "y": 960
+    }
+   }
+  },
+  {
+   "shot": "S5",
+   "background": "meadow-evening",
+   "again": true,
+   "things": [
+    {
+     "res": "flame",
+     "x": 540,
+     "y": 950,
+     "w": 430,
+     "h": 650
+    }
+   ],
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.1,
+     "x": 540,
+     "y": 960
+    }
+   }
+  },
+  {
+   "shot": "S6",
+   "background": "city-street",
+   "again": false,
+   "things": [
+    {
+     "res": "house",
+     "x": 540,
+     "y": 915,
+     "w": 520,
+     "h": 750
+    },
+    {
+     "res": "steam-puffs",
+     "x": 550,
+     "y": 800,
+     "w": 520,
+     "h": 920
+    }
+   ],
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.1,
+     "x": 540,
+     "y": 960
+    }
+   }
+  }
+ ],
+ "cards": [
+  {
+   "id": "T1",
+   "shot": "S1",
+   "kind": "date",
+   "text": "2 September 1666",
+   "from": 0.0,
+   "to": 3.5,
+   "x": 540,
+   "y": 300,
+   "w": 900,
+   "h": 130,
+   "size": 100,
+   "font": "font-anton"
+  },
+  {
+   "id": "T2",
+   "shot": "S3",
+   "kind": "name",
+   "text": "Thomas Farriner",
+   "from": 6.5,
+   "to": 10.0,
+   "x": 540,
+   "y": 300,
+   "w": 700,
+   "h": 120,
+   "size": 80,
+   "font": "font-anton"
+  },
+  {
+   "id": "T3",
+   "shot": "S6",
+   "kind": "number",
+   "text": "13,200 houses",
+   "from": 16.5,
+   "to": 20.0,
+   "x": 540,
+   "y": 250,
+   "w": 900,
+   "h": 170,
+   "size": 110,
+   "font": "font-anton"
+  },
+  {
+   "id": "T4",
+   "shot": "S5",
+   "kind": "place",
+   "text": "Old St Paul's",
+   "from": 13.5,
+   "to": 16.5,
+   "x": 540,
+   "y": 300,
+   "w": 700,
+   "h": 130,
+   "size": 90,
+   "font": "font-patrick-hand"
+  },
+  {
+   "id": "T5",
+   "shot": "S4",
+   "kind": "quote",
+   "text": "It made me weep to see it.",
+   "by": "Samuel Pepys",
+   "from": 10.0,
+   "to": 13.5,
+   "x": 540,
+   "y": 300,
+   "w": 940,
+   "h": 180,
+   "size": 60,
+   "font": "font-patrick-hand"
+  }
+ ],
+ "missing": [
+  "No database background fits the bakery in Pudding Lane: photo-old-london-lane is all rights reserved, so it cannot be used.",
+  "No database background or thing fits the Great Fire as a painting: painting-fire-of-london is CC BY-NC 4.0, so it cannot be used.",
+  "No database card shows Old St Paul's Cathedral; the S5 shot uses flame and a program label instead.",
+  "S2 shows the flat world map only: no usable database item marks London, so the town dot was removed.",
+  "No sound cards are in the database, so no sounds can be placed at the shot starts (S3, S4, S5, S6); no music either.",
+  "No database card shows Samuel Pepys; the S4 shot uses person-older-bun-glasses as a stand-in for him.",
+  "S5 reuses flame, marked again: true on purpose, because no other fire-like thing fits."
+ ]
+}

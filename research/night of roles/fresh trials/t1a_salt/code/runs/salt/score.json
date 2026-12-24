@@ -1,0 +1,486 @@
+{
+ "title": "carried",
+ "times": "../../../times.json",
+ "code": "../../stage.py",
+ "look": {
+  "font": "impact",
+  "colours": {
+   "accent": "#FFD84A",
+   "ink": "#16161A",
+   "paper": "#F3EEE2"
+  },
+  "ground": "#F3EEE2",
+  "text": "ink"
+ },
+ "screens": [
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "Taste the",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "sea",
+     "painted": true,
+     "xy": [
+      540,
+      700
+     ],
+     "size": 100
+    },
+    {
+     "say": "and it is",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "*salty.*",
+     "colour": "#D9301A",
+     "in": "rise"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/salt/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "But",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "*rivers*",
+     "colour": "#FFD84A",
+     "in": "stretch"
+    },
+    {
+     "say": "feed the sea,",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/salt/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "gap": 34,
+   "zone": [
+    90,
+    340,
+    580,
+    1400
+   ],
+   "lines": [
+    {
+     "say": "and river water",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "*tastes*",
+     "colour": "#FFD84A",
+     "in": "pop"
+    },
+    {
+     "say": "fresh.",
+     "painted": true,
+     "xy": [
+      540,
+      700
+     ],
+     "size": 100
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/salt/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    1070
+   ],
+   "lines": [
+    {
+     "say": "So where does the",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "*salt*",
+     "colour": "#FF6A45",
+     "in": "rise"
+    },
+    {
+     "say": "come from?",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/salt/track.json"
+   },
+   "acts": [
+    {
+     "do": "lift",
+     "of": "salt",
+     "at": "salt+6",
+     "dy": -40
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F9E7C8",
+   "text": "#3A1D10",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    560
+   ],
+   "lines": [
+    {
+     "say": "Rain",
+     "painted": true,
+     "xy": [
+      540,
+      700
+     ],
+     "size": 100
+    },
+    {
+     "say": "falls on *rock*",
+     "colour": "#C8431A",
+     "in": "stretch"
+    },
+    {
+     "say": "and wears it down,",
+     "colour": "#3A1D10",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/salt/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F9E7C8",
+   "text": "#3A1D10",
+   "gap": 34,
+   "zone": [
+    90,
+    1050,
+    950,
+    1440
+   ],
+   "lines": [
+    {
+     "say": "a",
+     "colour": "#3A1D10",
+     "in": "pop"
+    },
+    {
+     "say": "*little*",
+     "colour": "#C8431A",
+     "in": "pop"
+    },
+    {
+     "say": "at a time.",
+     "colour": "#3A1D10",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/salt/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F9E7C8",
+   "text": "#3A1D10",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "Every river carries a",
+     "colour": "#3A1D10",
+     "in": "pop"
+    },
+    {
+     "say": "*pinch*",
+     "colour": "#C8431A",
+     "in": "pop"
+    },
+    {
+     "say": "of that rock to",
+     "colour": "#3A1D10",
+     "in": "pop"
+    },
+    {
+     "say": "the ocean.",
+     "colour": "#3A1D10",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/salt/track.json"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "pinch",
+     "at": "pinch+6"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "Then the",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "*sun*",
+     "colour": "#FF6A45",
+     "in": "rise"
+    },
+    {
+     "say": "lifts the water",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "back into the sky.",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/salt/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "gap": 34,
+   "zone": [
+    90,
+    340,
+    580,
+    1400
+   ],
+   "lines": [
+    {
+     "say": "The water",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "*leaves.*",
+     "colour": "#FF6A45",
+     "in": "stretch"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/salt/track.json"
+   },
+   "acts": [
+    {
+     "do": "lift",
+     "of": "leaves.",
+     "at": "leaves.+6",
+     "dy": -40
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "The",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "salt",
+     "painted": true,
+     "xy": [
+      540,
+      700
+     ],
+     "size": 100
+    },
+    {
+     "say": "*stays.*",
+     "colour": "#FF6A45",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/salt/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#B93A0B",
+   "text": "#FFF6E8",
+   "gap": 34,
+   "zone": [
+    500,
+    340,
+    955,
+    1400
+   ],
+   "lines": [
+    {
+     "say": "Do that for",
+     "colour": "#FFF6E8",
+     "in": "pop"
+    },
+    {
+     "say": "*millions*",
+     "colour": "#FFE08A",
+     "in": "rise"
+    },
+    {
+     "say": "of years,",
+     "colour": "#FFF6E8",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/salt/track.json"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "millions",
+     "at": "millions+6"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "and a pinch",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "becomes an",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "*ocean*",
+     "colour": "#D9301A",
+     "in": "stretch"
+    },
+    {
+     "say": "of salt.",
+     "colour": "#16161A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/salt/track.json"
+   }
+  }
+ ]
+}

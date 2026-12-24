@@ -1,0 +1,64 @@
+{
+  "characters": [
+    {
+      "id": "pip",
+      "name": "Pip",
+      "skin": {
+        "skin_colour": "#e0ac7e",
+        "hair_colour": "#f2c14e",
+        "hair_style": "short messy blond hair, flat on top, a tuft sticking up at the back",
+        "eye_colour": "#3b5ba9",
+        "top_colour": "#c0392b",
+        "top_detail": "a white newsboy cap-style band is not used; instead a white stripe of pixels runs diagonally across the front of the red top, from the left shoulder to the right hip, and a small white 'P' is drawn on the left chest in white",
+        "legs_colour": "#3d3d5c",
+        "shoes_colour": "#4a2c17",
+        "mark": "a newspaper rolled under his right arm, the paper's edge drawn in white and grey, and a flat grey cap pixels-high on his head"
+      }
+    },
+    {
+      "id": "mara",
+      "name": "Mara",
+      "skin": {
+        "skin_colour": "#f1c7a5",
+        "hair_colour": "#3a2a1f",
+        "hair_style": "long dark brown hair tied back in a low bun, with a few strands down the sides of the face",
+        "eye_colour": "#6b4f2a",
+        "top_colour": "#222222",
+        "top_detail": "a long black dress-coat with a thin grey stripe down the front and a small white lace collar at the neck",
+        "legs_colour": "#1a1a1a",
+        "shoes_colour": "#111111",
+        "mark": "a black veil hanging from the back of a black hat, and a small silver brooch on the left breast"
+      }
+    },
+    {
+      "id": "jonas",
+      "name": "Jonas",
+      "skin": {
+        "skin_colour": "#8d5a3b",
+        "hair_colour": "#1b1b1b",
+        "hair_style": "very short buzz-cut black hair",
+        "eye_colour": "#3a2716",
+        "top_colour": "#2e5fa8",
+        "top_detail": "a blue work shirt with rolled sleeves, with two white stripes across the shoulders and a dark anchor drawn in dark grey on the left arm",
+        "legs_colour": "#5a4a3a",
+        "shoes_colour": "#2a1d12",
+        "mark": "a thick brown leather dock belt with a large brass buckle, and a dark stubble beard"
+      }
+    },
+    {
+      "id": "hale",
+      "name": "Hale",
+      "skin": {
+        "skin_colour": "#e8b994",
+        "hair_colour": "#c9c9c9",
+        "hair_style": "neatly combed silver-grey hair, parted on the left, with thin side curls",
+        "eye_colour": "#4a6b8a",
+        "top_colour": "#2e7d46",
+        "top_detail": "a green three-piece suit with a darker green waistcoat, a gold chain across the waistcoat and a small gold 'H' pin on the left lapel",
+        "legs_colour": "#2e7d46",
+        "shoes_colour": "#101010",
+        "mark": "a tall black top hat with a gold band, and a short silver-grey moustache"
+      }
+    }
+  ]
+}

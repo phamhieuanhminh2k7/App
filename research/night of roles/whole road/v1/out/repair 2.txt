@@ -1,0 +1,7 @@
+Faults of the pieces that will show in every video of the kind (mend them in general, never for this subject):
+1. A `place: <id>` in a call's settings must be drawn for that call and carried on by the calls after it until a `place:` or a World turn changes it. Meet, Route, World turn and the rest drew the outside place although the line said the inner one.
+2. A `form: <name>` must be shown as that drawing form, and a being keeps its last form (from the ledger) until a line changes it; no step may fall back to the first form. Grow shows the change of size plainly: at least 1.6 times, from before to after, in view.
+3. A being is never drawn inside itself: Step inside of a being shows its `place` inside or its hollow outline with the small things, not the being again.
+4. Nothing is drawn that means nothing: no dotted line across the picture; arms stay joined to their body; being that stands, stands on the ground (no floating).
+5. A being is greyed only if a line says it is harmed (World turn to harm, or a mood of pain on it); a being that is pushed or held is not greyed.
+6. The underground with stones and worm belongs to an outdoor ground only: it is drawn only when the call's settings say ground: open (default closed = a plain floor or table of the place's own colours).

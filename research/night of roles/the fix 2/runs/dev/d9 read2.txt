@@ -1,0 +1,1 @@
+{"changes": [{"kind": "bounce", "items": ["i28", "i29"], "how": "less", "amount": "normal", "when": "moment", "word": "richest", "old": null, "text": null}], "assumed": "The 68 is the count shown while the top group's piles rise near 'richest', so the bounce meant is that rise, not the falling pile at 9 s."}

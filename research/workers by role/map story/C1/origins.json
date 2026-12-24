@@ -1,0 +1,26 @@
+{
+ "camera": [
+  "camera",
+  "camera",
+  "camera",
+  "camera",
+  "camera",
+  "camera"
+ ],
+ "things": [
+  "route",
+  "marks",
+  "marks",
+  "marks",
+  "marks",
+  "marks",
+  "marks",
+  "marks",
+  "marks",
+  "marks",
+  "marks"
+ ],
+ "route": "route",
+ "marks": "marks",
+ "distance": "marks"
+}

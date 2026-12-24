@@ -1,0 +1,34 @@
+p1 | person | GUS | yellow, wears a flower | - | r5 | GUS did not cut the light
+p2 | person | IDA | violet, wears a cap | - | r5 | IDA did not cut the light
+p3 | person | PIP | green, wears a cap | - | r5 | PIP did not cut the light
+p4 | person | VAL | blue, wears a flower | - | r5 | VAL cut the light
+t1 | thing | - | torch | - | r5 | -
+e1 | stand | p1 p2 p3 p4 | Who wants to stop this ship? | - | r5 | seen
+e2 | take | p1 | GUS takes a torch. | t1 | r5 | seen
+e3 | walk | p3 | - | - | r8 | seen
+e4 | walk | p2 | - | - | r10 | seen
+e5 | walk | p1 | A torch, while all is bright? | t1 | r8 | seen
+e6 | walk | p1 | - | - | r10 | seen
+e7 | walk | p4 | - | - | r7 | hidden from the viewer
+e8 | switch | p4 | - | - | r7 | hidden from the viewer
+e9 | work | p1 p2 | GUS and IDA look for a leak. | t1 | r10 | seen
+e10 | light out | - | The ship goes dark and stops! | - | - | seen
+e11 | work | p1 p2 | Only GUS has a light. | t1 | r10 | seen
+e12 | walk | p4 | - | - | r5 | hidden from the viewer
+e13 | walk | p3 | - | - | r7 | seen
+e14 | switch | p3 | PIP: somebody pulled the switch! | - | r7 | seen
+e15 | light back | - | - | - | - | seen
+e16 | walk | p3 | All meet in the HALL. | - | r5 | seen
+e17 | walk | p1 p2 | - | - | r5 | seen
+e18 | claim | p3 | PIP: GUS took a torch before dark. | - | r5 | seen
+e19 | walk | p2 p3 | - | - | r7 | seen
+e20 | claim | p2 | IDA, aside: GUS was with me. | - | r7 | seen
+e21 | find | p2 | A petal lies by the switch! | - | r7 | seen
+e22 | walk | p2 p3 | - | - | r5 | seen
+e23 | claim | p2 | IDA: a flower wearer was there. | - | r5 | seen
+v1 | vote | p4 | VAL: GUS. | p1 | r5 | seen
+v2 | vote | p1 | GUS: VAL. | p4 | r5 | seen
+v3 | vote | p3 | PIP: VAL. | p4 | r5 | seen
+v4 | vote | p2 | IDA: VAL. | p4 | r5 | seen
+e24 | thrown out | - | VAL: I only wanted to go home. | p4 | - | seen
+e25 | end | p1 p2 p3 | VAL flies home. GUS is trusted again. | - | r5 | the story ends: the group wins

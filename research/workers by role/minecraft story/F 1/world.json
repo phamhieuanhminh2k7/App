@@ -1,0 +1,81 @@
+{
+ "characters": [
+  {
+   "id": "pip",
+   "name": "Pip",
+   "skin": {
+    "skin_colour": "#e0b08c",
+    "hair_colour": "#5a3a1a",
+    "hair_style": "short, messy brown hair sticking out under the cap",
+    "eye_colour": "#3b5a7a",
+    "top_colour": "#2e8b3a",
+    "top_detail": "a white newspaper masthead stripe across the chest, with a small black 'P' on the left breast",
+    "legs_colour": "#3a3a5a",
+    "shoes_colour": "#2b1b0e",
+    "mark": "brown flat cap and a grey canvas newspaper satchel on his right hip"
+   }
+  },
+  {
+   "id": "mara",
+   "name": "Mara",
+   "skin": {
+    "skin_colour": "#e8c2a0",
+    "hair_colour": "#3a2a22",
+    "hair_style": "dark hair pulled back tightly into a low bun",
+    "eye_colour": "#4a3a2a",
+    "top_colour": "#1c1c1c",
+    "top_detail": "a white lace collar around the neck and a small black jet button down the front",
+    "legs_colour": "#1c1c1c",
+    "shoes_colour": "#111111",
+    "mark": "long black dress with a white collar, a black mourning veil pinned at the back of her bun"
+   }
+  },
+  {
+   "id": "jonas",
+   "name": "Jonas",
+   "skin": {
+    "skin_colour": "#b07850",
+    "hair_colour": "#1a1410",
+    "hair_style": "short, cropped dark hair",
+    "eye_colour": "#2a2a2a",
+    "top_colour": "#2a5caa",
+    "top_detail": "a white anchor stitched on the left breast, sleeves rolled up to the elbows",
+    "legs_colour": "#4a3a2a",
+    "shoes_colour": "#2a1a10",
+    "mark": "blue work shirt with a white anchor on the chest, and a canvas sack over one shoulder"
+   }
+  },
+  {
+   "id": "hale",
+   "name": "Hale",
+   "skin": {
+    "skin_colour": "#f0c8a8",
+    "hair_colour": "#c8c8c8",
+    "hair_style": "neat grey hair, side-parted, short at the back",
+    "eye_colour": "#3a4a5a",
+    "top_colour": "#b02a2a",
+    "top_detail": "a red waistcoat with gold buttons down the front and a gold watch chain across the chest",
+    "legs_colour": "#1a1a1a",
+    "shoes_colour": "#0d0d0d",
+    "mark": "tall black top hat and a red waistcoat, a gold watch chain across the front"
+   }
+  }
+ ],
+ "door": {
+  "x": [
+   2999,
+   3000
+  ],
+  "z": 8
+ },
+ "sets": [
+  "fill 2985 -60 8 3015 -55 8 minecraft:bricks",
+  "fill 2999 -60 8 3000 -59 8 minecraft:air",
+  "setblock 2999 -57 7 minecraft:lantern",
+  "setblock 3000 -57 7 minecraft:lantern",
+  "summon text_display 3000.000 -57.000 7.900 {text:{text:\"HALE BANK\",color:\"#ffe14d\"},billboard:\"center\"}",
+  "fill 2986 -60 -9 2991 -56 -4 minecraft:oak_planks",
+  "fill 2987 -59 -8 2990 -57 -5 minecraft:air",
+  "setblock 2988 -59 -9 minecraft:oak_door"
+ ]
+}

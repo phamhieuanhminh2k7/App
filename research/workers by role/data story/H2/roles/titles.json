@@ -1,0 +1,29 @@
+{
+ "beats": [
+  {
+   "line": 1,
+   "title": "New cars sold in\n*Norway*",
+   "paper": "night"
+  },
+  {
+   "line": 2,
+   "title": "*Norway*, 2011\nAlmost none",
+   "paper": "black"
+  },
+  {
+   "line": 3,
+   "title": "*Norway*: a steady climb\n2015 → 2019 → 2020",
+   "paper": "slate"
+  },
+  {
+   "line": 4,
+   "title": "Last year, 2025\n*Norway*, China, the world",
+   "paper": "ice"
+  },
+  {
+   "line": 5,
+   "title": "*Norway* is far ahead",
+   "paper": "night"
+  }
+ ]
+}

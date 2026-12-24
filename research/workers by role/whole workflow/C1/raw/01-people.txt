@@ -1,0 +1,65 @@
+```js
+function draw(g, t) {
+  const SK = "#e8c39e", HR = "#3a2e26";
+  const P = (id, x, y, h, o) => man(g, Object.assign({ id, x, y, h, shirt: S.col.people, hair: HR, skin: SK, style: "short", face: { mood: "calm" } }, o || {}));
+  const ev = (id, fn) => {
+    const a = S.ev(id) - .25;
+    if (t < a) return;
+    g.at({ id }, g => fn(g));
+  };
+
+  // Mia, visible from second 0 and walking through the whole video
+  const a10 = S.ev("ev_10"), a15 = S.ev("ev_15"), a2 = S.ev("ev_02");
+  const mx = mix(mix(S.mia.x, 600, ease(t, a10, a10 + 1)), 500, ease(t, a15, a15 + 1.2));
+  const my = mix(S.mia.y, 1300, ease(t, a15, a15 + 1.2));
+  const mood = t < line(7).s ? "calm" : t < line(9).s ? "worried" : t < line(14).s ? "scared" : "calm";
+  const pointK = ease(t, a2 - .4, a2 + .2);
+  const shaking = during(t, line(7).s, line(9).s);
+  g.at({ id: "mia" }, g => {
+    man(g, {
+      id: "mia", x: mx, y: my, h: S.mia.h, shirt: S.col.mia, hair: HR, skin: SK, style: "long",
+      face: { mood },
+      do: [point(pointK, [S.door.x, S.door.y]), shiver(shaking, t)]
+    });
+  });
+
+  // ev_02: Mia deposits 100 coins at the door
+  ev("ev_02", g => {});
+
+  // ev_05: builder and shop owner take the loan
+  ev("ev_05", g => {
+    P("builder", 880, 1320, 260, { shirt: "#8a6d3b", face: { mood: "happy" } });
+    P("shop", 980, 1320, 255, { shirt: "#5b7fa6", face: { mood: "happy" } });
+  });
+
+  // ev_06: only two people at the counter
+  ev("ev_06", g => {
+    P("c1", 880, 1180, 245, { face: { mood: "calm" } });
+    P("c2", 970, 1180, 245, { face: { mood: "calm" } });
+  });
+
+  // Queue from line 8, dissolving at line 14
+  const dissolve = ease(t, S.ev("ev_14"), S.ev("ev_14") + 1.5);
+  const walk = mix(740, 420, ease(t, S.ev("ev_12"), S.ev("ev_12") + 1.6));
+  ev("ev_12", g => {
+    g.at({ a: 1 - dissolve }, g => {
+      P("q1", walk, 1100, 250, { face: { mood: "happy" } });
+      P("q2", 690, 1160, 250, { face: { mood: "worried" } });
+      P("q3", 610, 1220, 250, { face: { mood: "worried" } });
+      P("q4", 530, 1280, 250, { face: { mood: "scared" } });
+    });
+  });
+
+  // ev_15: queue stretches further out, Mia joins at its end
+  ev("ev_15", g => {
+    g.at({ a: 1 - dissolve }, g => {
+      P("q5", 450, 1340, 250, { face: { mood: "worried" } });
+    });
+  });
+
+  // ev_14: Mia stands calm at the door
+  ev("ev_14", g => {
+    P("calmer", 820, 1330, 255, { face: { mood: "calm" }, shirt: S.col.people });
+  });
+}
+```

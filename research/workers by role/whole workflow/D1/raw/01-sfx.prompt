@@ -1,0 +1,167 @@
+YOUR ROLE: sfx. You choose the sound effects: 3 to 8 of them, each on an EVENT of the list (code takes its second from the event), a card that fits it, at least 0.6 s apart. JSON list: [{"event": "ev_03", "sound": "card id"}]
+
+THE SCRIPT (line number, then the sentence):
+1. Your bank keeps only ten of your hundred and lends the rest out.
+2. Mia deposits 100 at her bank, which keeps 10 and lends 90.
+3. This works because only a few people ask for their money at once.
+4. A loan cannot be called back quickly; the money sits in a business.
+5. A rumour says the bank may not have enough cash.
+6. Those who come first get everything, and later ones may get nothing.
+7. So everybody hurries, and Mia joins the growing line.
+8. The queue itself becomes news, and others see it and join.
+9. The bank runs out of cash and sells assets at a loss.
+10. Even a healthy bank can fail, and Mia may get nothing.
+11. The state repays deposits up to a limit, and a central bank lends cash.
+12. So there is no reason to run, and Mia keeps her money.
+THE EVENT LIST:
+[
+{
+"id": "ev_01",
+"line": 1,
+"word": "ten",
+"owner": "money",
+"what": "Ten coins stay in the bank's cash store while ninety coins drift out."
+},
+{
+"id": "ev_02",
+"line": 2,
+"word": "Mia",
+"owner": "people",
+"what": "Mia walks in and deposits a stack of coins."
+},
+{
+"id": "ev_03",
+"line": 2,
+"word": "lends",
+"owner": "money",
+"what": "Ninety coins leave the bank as a loan to a business."
+},
+{
+"id": "ev_04",
+"line": 2,
+"word": "100",
+"owner": "labels",
+"what": "A label reads 100 above Mia's stack."
+},
+{
+"id": "ev_05",
+"line": 3,
+"word": "few",
+"owner": "people",
+"what": "Only a few people step up to the counter."
+},
+{
+"id": "ev_06",
+"line": 3,
+"word": "once",
+"owner": "people",
+"what": "The rest of the crowd stays seated, calm."
+},
+{
+"id": "ev_07",
+"line": 4,
+"word": "sits",
+"owner": "money",
+"what": "The ninety coins sit locked inside a business building."
+},
+{
+"id": "ev_08",
+"line": 5,
+"word": "rumour",
+"owner": "labels",
+"what": "A speech bubble reads: the bank may fail."
+},
+{
+"id": "ev_09",
+"line": 5,
+"word": "enough",
+"owner": "bank",
+"what": "The cash store shows only a few coins, not enough."
+},
+{
+"id": "ev_10",
+"line": 6,
+"word": "first",
+"owner": "people",
+"what": "The first people at the counter receive full stacks."
+},
+{
+"id": "ev_11",
+"line": 6,
+"word": "later",
+"owner": "people",
+"what": "Later people get empty hands."
+},
+{
+"id": "ev_12",
+"line": 7,
+"word": "hurries",
+"owner": "people",
+"what": "Everyone runs to the door, Mia among them."
+},
+{
+"id": "ev_13",
+"line": 7,
+"word": "growing",
+"owner": "people",
+"what": "The line at the door grows longer and longer."
+},
+{
+"id": "ev_14",
+"line": 8,
+"word": "news",
+"owner": "labels",
+"what": "A headline BANK RUN flashes on a screen."
+},
+{
+"id": "ev_15",
+"line": 8,
+"word": "join",
+"owner": "people",
+"what": "Passers-by see the line and walk over to join."
+},
+{
+"id": "ev_16",
+"line": 9,
+"word": "assets",
+"owner": "money",
+"what": "The bank sells its houses cheaply, at a loss."
+},
+{
+"id": "ev_17",
+"line": 10,
+"word": "healthy",
+"owner": "bank",
+"what": "The building looks solid, then its door slams shut."
+},
+{
+"id": "ev_18",
+"line": 10,
+"word": "nothing",
+"owner": "people",
+"what": "Mia leaves the counter with empty hands."
+},
+{
+"id": "ev_19",
+"line": 11,
+"word": "limit",
+"owner": "labels",
+"what": "A label marks a ceiling on the repayment amount."
+},
+{
+"id": "ev_20",
+"line": 11,
+"word": "central",
+"owner": "money",
+"what": "A central bank's cash pours in to refill the store."
+},
+{
+"id": "ev_21",
+"line": 12,
+"word": "reason",
+"owner": "people",
+"what": "Mia calmly keeps her money, with no reason to run."
+}
+]
+THE SOUND CARDS:
+[{"id": "sound-pencil-writing", "what": "a pencil that writes on paper", "fits": "a line, a word or a tick that draws itself", "not_for": "a felt pen, a keyboard, a hit", "real": true}, {"id": "sound-camera-shutter", "what": "the shutter of a simple old camera", "fits": "the moment a picture freezes, a photo that lands", "not_for": "a phone's camera, a switch, a clock", "real": true}, {"id": "standin-coin-clink", "what": "one coin falls into a jar", "fits": "money put in, one coin", "not_for": "many coins", "real": false}, {"id": "standin-coins-pour", "what": "a stream of coins", "fits": "money going out in a rush", "not_for": "a single deposit", "real": false}, {"id": "standin-murmur", "what": "low voices of a crowd", "fits": "a queue that forms, a rumour", "not_for": "one person", "real": false}, {"id": "standin-door-shut", "what": "a heavy door shuts", "fits": "a bank closing, a failure", "not_for": "a light click", "real": false}, {"id": "standin-paper-flip", "what": "a sheet of paper flips", "fits": "news, a paper, a contract", "not_for": "a hit", "real": false}, {"id": "standin-soft-chime", "what": "one soft bell tone", "fits": "a protection, a relief", "not_for": "danger", "real": false}, {"id": "standin-low-thud", "what": "a dull hit", "fits": "a sudden loss, a collapse", "not_for": "happy moments", "real": false}, {"id": "standin-footsteps", "what": "quick steps", "fits": "people hurrying", "not_for": "standing still", "real": false}]

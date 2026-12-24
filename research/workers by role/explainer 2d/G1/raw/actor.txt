@@ -1,0 +1,28 @@
+```js
+function draw(g, t) {
+  const P = S.geo.person;
+  const k = S.handleTurn(t);
+
+  let mood = "calm";
+  if (t >= 11.8 && t < 13.9) mood = "shocked";
+  else if (t >= 18.6) mood = "happy";
+
+  const pose = (t >= 11.8 && t < 13.9)
+    ? startle(t, 11.8)
+    : (t >= 18.6 ? cheer(ease(t, 18.6, 19.4), t) : push(k, t));
+
+  man(g, {
+    id: "person",
+    x: P.x,
+    y: P.y,
+    h: P.h,
+    turn: P.turn,
+    shirt: S.col.shirt,
+    hair: S.col.hair,
+    skin: S.col.skin,
+    style: "long",
+    face: { mood: mood },
+    do: [pose]
+  });
+}
+```

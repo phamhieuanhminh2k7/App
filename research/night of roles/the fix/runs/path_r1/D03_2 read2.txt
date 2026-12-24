@@ -1,0 +1,1 @@
+{"changes": [{"kind": "colour", "target": "thing", "name": "paper", "moments": "all", "how": "white", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The note means the paper picture should be white instead of red in the whole video."}

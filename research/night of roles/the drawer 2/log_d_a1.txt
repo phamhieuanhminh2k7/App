@@ -1,0 +1,9 @@
+  retry ring: ok  $0.0346  15.78 s
+  retry courier: ok  $0.0478  24.0 s
+  retry line: ok  $0.0528  30.06 s
+  retry bars: ok  $0.0722  40.36 s
+  retry cook: ok  $0.0768  42.94 s
+  retry zoom: ok  $0.0618  29.13 s
+  retry student: ok  $0.0767  43.73 s
+{"courier": ["BOXLIE(B)"]}
+passed code: 11 of 12

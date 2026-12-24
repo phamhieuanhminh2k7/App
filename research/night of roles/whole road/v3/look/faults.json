@@ -1,0 +1,61 @@
+{
+ "LEFTOVER": [
+  [
+   0,
+   2.5,
+   "'The' of screen cap0_0 still there"
+  ],
+  [
+   2.6,
+   7.3,
+   "'make' of screen cap2_0 still there"
+  ],
+  [
+   7.4,
+   8.7,
+   "'A' of screen cap6_0 still there"
+  ],
+  [
+   8.8,
+   12.4,
+   "'outside' of screen cap7_0 still there"
+  ],
+  [
+   12.5,
+   18.0,
+   "'but' of screen cap11_0 still there"
+  ],
+  [
+   18.1,
+   18.8,
+   "'at' of screen cap16_0 still there"
+  ],
+  [
+   18.9,
+   19.9,
+   "'and' of screen cap17_0 still there"
+  ],
+  [
+   20,
+   21.6,
+   "'It' of screen cap18_0 still there"
+  ],
+  [
+   21.7,
+   26.3,
+   "'steady' of screen cap20_0 still there"
+  ],
+  [
+   26.4,
+   29.7,
+   "'has' of screen cap24_0 still there"
+  ]
+ ],
+ "TINY": [
+  [
+   25.5,
+   27.2,
+   "'stopped' 42 px high"
+  ]
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "pace": "breaths",
+ "frame": "window",
+ "window": 810,
+ "keep": [
+  {
+   "from": "What do we have here",
+   "to": "pesky little bugger",
+   "near": 53.4,
+   "why": "who has a question"
+  },
+  {
+   "at": [
+    69.12,
+    74.75
+   ],
+   "why": "there is a fault"
+  },
+  {
+   "at": [
+    125.6,
+    131.7
+   ],
+   "why": "first look: the display"
+  },
+  {
+   "from": "to be working right",
+   "to": "working right",
+   "near": 160.5,
+   "why": "that is not it"
+  },
+  {
+   "at": [
+    163.6,
+    171.56
+   ],
+   "why": "second look: the button, pressed for six seconds"
+  },
+  {
+   "from": "there's something wrong with this button",
+   "to": "this button",
+   "near": 194,
+   "why": "the question"
+  },
+  {
+   "at": [
+    345.24,
+    349.0
+   ],
+   "why": "it is open"
+  },
+  {
+   "from": "there's something wrong with this",
+   "to": "broken apart",
+   "near": 604,
+   "why": "found",
+   "middle": 0.6
+  },
+  {
+   "from": "So this is how",
+   "to": "looks like",
+   "near": 718,
+   "why": "the broken part",
+   "middle": 0.6
+  },
+  {
+   "from": "The whole top section",
+   "to": "is gone",
+   "near": 726,
+   "why": "why",
+   "middle": 0.6
+  },
+  {
+   "at": [
+    1109.45,
+    1119.1
+   ],
+   "why": "the wait and the answer",
+   "middle": 0.6
+  }
+ ]
+}

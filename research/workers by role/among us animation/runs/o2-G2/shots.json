@@ -1,0 +1,15 @@
+{"shots":[
+{"t":0,"look":"all","zoom":0.5},
+{"t":2.5,"look":"all","zoom":0.5},
+{"t":4.9,"look":["green"],"zoom":1.2},
+{"t":6.5,"look":["green"],"zoom":1.2},
+{"t":8.5,"look":["red"],"zoom":0.9},
+{"t":10.5,"look":["red","blue"],"zoom":0.95},
+{"t":11.0,"look":["red"],"zoom":0.95},
+{"t":11.8,"look":["red"],"zoom":0.9},
+{"t":11.9,"look":["red"],"zoom":0.9},
+{"t":13.3,"look":["red"],"zoom":0.9},
+{"t":14.8,"look":["yellow","blue"],"zoom":0.95},
+{"t":16.0,"look":"all","zoom":0.5},
+{"t":20.0,"look":"all","zoom":0.5}
+]}

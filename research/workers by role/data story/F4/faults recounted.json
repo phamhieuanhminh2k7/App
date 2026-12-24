@@ -1,0 +1,40 @@
+{
+ "first": [
+  {
+   "k": "order",
+   "t": "2 line charts (one, held with \"same\")"
+  },
+  {
+   "k": "sync",
+   "t": "the line chart's pen stops on fewer than 2 words"
+  },
+  {
+   "k": "kit",
+   "t": "13.9 s: the voice says 'twenty twenty five' (line 4) and 2025 is not on the screen within a second"
+  },
+  {
+   "k": "kit",
+   "t": "0.8-5.2 s: nothing changes for 4.4 s"
+  }
+ ],
+ "final": [
+  {
+   "k": "sync",
+   "t": "the pen reaches 2011 on the words 'four', which say neither the year nor Norway's value 1.4"
+  },
+  {
+   "k": "kit",
+   "t": "13.9 s: the voice says 'twenty twenty five' (line 4) and 2025 is not on the screen within a second"
+  },
+  {
+   "k": "kit",
+   "t": "0.8-5.2 s: nothing changes for 4.4 s"
+  }
+ ],
+ "fixed": [
+  {
+   "k": "kit",
+   "t": "0.8-5.2 s: nothing changes for 4.4 s"
+  }
+ ]
+}

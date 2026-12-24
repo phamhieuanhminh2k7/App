@@ -1,0 +1,1 @@
+{"changes": [{"kind": "simpler", "target": "beside", "name": "finger", "moments": [9, 25], "how": "", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The finger part is the finger picture beside the paper in moments 9 and 25, so it should be simplified there."}

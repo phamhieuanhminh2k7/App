@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "idea", "items": ["i14", "i28", "i30", "i32", "i42"], "how": "draw the coin piles as a bag icon instead of stacked coins", "amount": "normal", "when": "whole", "word": null, "old": null, "text": "bag icon"} ], "assumed": "The note means the coin stacks in the piles, not the person shapes shown at 7.0 s."}

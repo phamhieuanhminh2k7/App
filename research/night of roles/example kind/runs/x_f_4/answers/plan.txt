@@ -1,0 +1,18 @@
+{"thing":"Being the only one who knew how things worked made him a bottleneck, until he wrote every answer down.","rows":[
+{"m":1,"a":"talk","slant":8},
+{"m":2,"a":"talk","slant":10},
+{"m":3,"a":"punch_in","slant":null},
+{"m":4,"a":"head_labels","idea":"Question labels curve into his head one by one, all landing on him","obj":null,"big":null,"slant":null,"at":"bottom","in":"cut","must":["Label 'WHERE IS THE INVOICE?' joins his head on word 21, label 'WHAT DO WE CHARGE?' on word 22","Label 'WHO CALLS THE ANGRY CUSTOMER?' joins on word 27 and all three stay through word 32"]},
+{"m":5,"a":"same"},
+{"m":6,"a":"talk","slant":36},
+{"m":7,"a":"speaker_page","idea":"Him cut out in black and white, the giant blue word BOTTLENECK behind his head","obj":null,"big":42,"slant":39,"at":"bottom","in":"flash","must":["The giant blue word 'BOTTLENECK' appears behind his head on word 42, not earlier"]},
+{"m":8,"a":"talk","slant":null},
+{"m":9,"a":"punch_in","slant":51},
+{"m":10,"a":"words_beside","idea":"The words 'So I did' stacked calmly beside his head, holding back what comes","obj":null,"big":null,"slant":null,"at":"right","in":"cut","must":["'I' appears on word 53 and 'did' on word 54 beside his head; nothing about writing is shown"]},
+{"m":11,"a":"punch_in","slant":58},
+{"m":12,"a":"one_object","idea":"A small pile of paper gains a sheet as the answer is written down, huge word ONCE","obj":"pile-of-paper","big":null,"slant":null,"at":"top","in":"blur","must":["A low pile of paper stands on the page and one sheet lands on it on word 66-68","The huge word 'ONCE' appears on word 69, not earlier"]},
+{"m":13,"a":"same"},
+{"m":14,"a":"talk","slant":78},
+{"m":15,"a":"one_object","idea":"The same pile of paper, now very tall, shoots up under a huge 200","obj":"pile-of-paper","big":82,"slant":null,"at":"top","in":"flash","must":["The same paper pile, now towering, grows up and the huge number '200' appears on word 82","The word 'pages' appears with the number on word 83"]},
+{"m":16,"a":"talk","slant":null}
+]}

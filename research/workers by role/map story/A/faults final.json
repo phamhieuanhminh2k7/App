@@ -1,0 +1,33 @@
+{
+ "faults": [
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "all",
+   "text": "ONE OVER THE OTHER: thing 6 (measure \"8,800 km\") and thing 2 (dot \"Lisbon\") at 4.3 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "all",
+   "text": "CUT OFF: thing 5 (dot \"Calicut\") at 14.2 s runs over the edge of the picture (x 989-1169, y 545-596; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "all",
+   "text": "ONE OVER THE OTHER: thing 13 (icon) and thing 11 (label \"April 1498\") at 16.0 s"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 5167,
+   "x": 703,
+   "y": 907
+  },
+  {
+   "t": 13.1,
+   "wide": 5110,
+   "x": 705,
+   "y": 910
+  }
+ ]
+}

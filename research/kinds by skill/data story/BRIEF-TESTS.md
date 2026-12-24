@@ -1,0 +1,16 @@
+# For every helper of the kind "data story": read this first
+
+We make short upright videos (1080 x 1920, 30 pictures a second, 45 to 60 s) that tell ONE finding from numbers, with charts drawn by code, a narrator's voice (not there yet: the seconds of the words are estimated) and subtitles. You prove ONE part. Later others make whole videos from what you leave, and at the end a cheap agent has to manage with it.
+
+**The kit**: `research/kinds by skill/data story/kit/kit.py` (read all of it, it is short), `subtitles.py`, `check.py`, and `demo.py` (how they go together). Do not change these files: tell me in your findings what they lack or do wrong. Your own code goes into your test folder as ONE file others can import (named in your task), beside its little demo scripts. Start scripts with `sys.path[:0] = [<kit folder>]`.
+**Read also**: `tests/online craft.md` (rules with their proof), `tests/online sources.md`, the numbers in `tests/numbers/*.json` (real, use them; never invent a number), and `research/three kinds/data story/work/what it took.md` (what went wrong before: a picture can lie while its numbers are right).
+
+**How a part is built**: a class that takes numbers and a list of steps, and draws itself for any second: `Chart(...).draw(p, t)`. Steps are `(second, over, {what changes})`, as `Track` in the kit. Nothing may depend on the picture before. Give marks their notes for the check (`what="bar"`, `group`, `id`, `value`, `lying=True` for lying bars; `moving=True` on a number that is still counting).
+
+**What good means here**: it is seen on a phone, for one second, by somebody who can swipe away. Large, few things, one strong colour for the story and greys for the rest, names directly at the things, no legend, no table of small numbers, something changes every 1 to 3 seconds and everything that moves means something; when a number is said it stands still and can be read. It should look like the work of a good designer, not like a chart out of a spreadsheet. Dare something, then look and throw away what does not work.
+
+**Rules**: paths relative to the app's folder (you start in it; its full path has accents that break tools; never use the full path). Large files into `C:\Users\Quan\kinds-work\data story\<your test>\`, results into `research/kinds by skill/data story/tests/<your test>/`. No downloads, no packages, no git. Nothing that is heard is made: no sound of any kind. Do not touch anything outside your folder. Stop only programs you started. At most 4 drawing processes at once (`film(..., procs=4)`).
+**Proven = you opened the picture and looked.** Look large (one still at full size) and as a sheet, also in the MIDDLE of movements. Nobody can watch it move: use `still_time` and say so.
+
+**You leave**: the module, 2 to 4 short clips (4 to 12 s, mp4) each with a sheet of pictures, and `FINDINGS.md` (at most 500 words): what works (with the few lines of code to call it), what does not work, what was not tried, what the kit lacks, and **your own wrong turns**: what happened, how you noticed (or that it was luck), what it cost, the type said without naming charts, what would have prevented it. Be honest there, it is a result too.
+Your last message to me: at most eight lines.

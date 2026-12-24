@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "text", "target": "words", "name": null, "moments": [2], "how": "Replace \"looks like nothing\" with \"seems like nothing\".", "amount": "little", "word": "looks", "text": "seems like nothing", "old": "looks like nothing", "state": null} ], "assumed": ""}

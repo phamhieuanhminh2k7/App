@@ -1,0 +1,29 @@
+I wrote the article below for my site. Please make a short upright video from it, 45 to 60 seconds, that explains its one main point so well that somebody who never thought about it understands it and tells a friend. I have no pictures, so please draw what is needed. It must stay true to the article.
+
+THE ARTICLE
+
+The clocks that are wrong on purpose
+
+Every time a phone draws a blue dot on a map, it leans on a set of clocks that were built to be wrong.
+
+The clocks fly on the satellites of the Global Positioning System. There are at least 24 of them, about 20,000 kilometres up, and each goes round the Earth twice a day. A satellite does not know where you are, and it does not look for you. It does something much simpler: it keeps sending out a radio message that says which satellite it is, where it is, and what time it is.
+
+Your phone catches that message a moment later. Radio travels at the speed of light, so the delay, which is less than a tenth of a second, tells the phone how far away the satellite is. One distance is not enough. With four satellites the phone can work out its place on the ground, its height, and the error of its own cheap clock.
+
+So the whole system measures distance with time, and that makes it very sensitive. Light travels about 300 metres in one millionth of a second. A clock that is wrong by a single millionth puts you in the next street.
+
+Here is the trouble. A clock on a satellite does not run at the same speed as the same clock on the ground. This is not a fault of the clock. It is how time works, and Albert Einstein described it long before there were satellites.
+
+Two things happen at once. First, the satellites are fast: they move at about 14,000 kilometres an hour. A moving clock runs slow, seen from the ground. For the satellites this makes a loss of about 7 millionths of a second a day. Second, the satellites are far away from the Earth, where its gravity is weaker. A clock in weaker gravity runs fast. This makes a gain of about 45 millionths of a second a day, more than six times the loss.
+
+Take one from the other, and a satellite's clock gains about 38 millionths of a second every day.
+
+It sounds like nothing. It is far shorter than the blink of an eye. But light covers about 11 kilometres in that time. If nobody did anything about it, the positions would be useful for only a couple of minutes, and after that the error would keep growing, by roughly 10 kilometres a day. By the end of the week, a taxi called to your door could be sent to another city.
+
+The engineers knew this before the system was built, and their answer is wonderfully plain. They did not try to stop time from running faster up there. They built the clocks to tick a tiny bit too slowly on the ground. The clocks are meant to beat 10.23 million times a second. Before launch they are set about five thousandths of one beat per second lower. On the workbench, every one of them is wrong.
+
+Then the rocket goes up. The satellite reaches its height and its speed, time begins to run a little faster for it, and the two errors cancel each other. In orbit, the clock that was wrong on the ground is right.
+
+Smaller corrections remain. The orbits are not perfect circles, so each satellite is sometimes a little nearer and a little faster, and the receivers work that out for themselves. The clocks are also watched from the ground, and corrected when they wander.
+
+But the big one was solved before the first satellite left. Relativity is often called a theory for black holes and distant stars. It is also in your pocket, every time you ask for the way home.

@@ -1,0 +1,174 @@
+YOUR ROLE: people. You draw ONLY people: Mia (group id "mia", visible from second 0, she goes through the whole video, her face changes) and the others (group id "people"), the queue. Answer with ONLY the JavaScript of your file. It defines `function draw(g, t) {...}` (and may define `function drawTop(g, t)` for things over everybody). Do not call scene(). Each of YOUR events (owner = your role) is drawn inside its own group g.at({ id: "ev_05" }, g => {...}), with nothing in that group before S.ev("ev_05") - 0.25 and something shown from then on. Never write a second as a number: every moment is S.ev(id), line(n).s or line(n).e plus or minus a little. Never call at() yourself. Use the colours of S.col, never a colour code of your own for the bank. Stay in your zone S.zone; nothing on y 1385 to 1515.
+YOUR JOB MANAGER SAYS: Layout (1080x1920): labels own y 90–420. Bank sits centre, y 480–1150, door at bottom centre (540,1150), cash store a visible window on its front (about 360–720 x, 760–1000 y). Street/ground y 1450. Mia (~260 tall, one consistent colour outfit, big readable face) starts left at x 200; the queue runs rightward from the door along the ground. Money: bakery lower right (x 850, y 1300), coins travel between door and there; central bank and insurance shield appear upper sides. Same cues per script line; flat style, shared S.col palette, nothing overlapping.
+
+THE SCRIPT (line number, then the sentence):
+1. Your money is in the bank, but most of it isn't.
+2. Mia deposits 100, and the bank keeps only 10 of it.
+3. It lends the other 90 to a bakery that repays slowly.
+4. This works because few people ask for cash at once.
+5. A loan cannot be called back quickly; it sits in that bakery.
+6. One day, a rumour says the bank lacks enough cash.
+7. Mia sees the queue grow and joins, afraid to be last.
+8. First in line get all their money; late ones may get nothing.
+9. Everybody hurries, and the queue becomes news that draws more people.
+10. Cash runs out, assets sell at a loss, and a healthy bank can fail.
+11. Deposit insurance: the state repays you up to a limit.
+12. A central bank can lend cash when the bank needs it.
+13. So Mia can stay home, because her money is safe either way.
+THE EVENT LIST:
+[
+{
+"id": "ev_01",
+"line": 1,
+"word": "bank",
+"owner": "bank",
+"what": "The bank building stands in the centre, with its cash store visible inside."
+},
+{
+"id": "ev_02",
+"line": 1,
+"word": "isn't",
+"owner": "money",
+"what": "Most of the coins inside the bank fade out, leaving only a few."
+},
+{
+"id": "ev_03",
+"line": 2,
+"word": "Mia",
+"owner": "people",
+"what": "Mia walks up to the bank door and hands over her coins."
+},
+{
+"id": "ev_04",
+"line": 2,
+"word": "100",
+"owner": "labels",
+"what": "A label reading 100 appears over Mia's coins as they go in."
+},
+{
+"id": "ev_05",
+"line": 2,
+"word": "keeps",
+"owner": "money",
+"what": "Only 10 coins stay in the cash store; the rest are set aside."
+},
+{
+"id": "ev_06",
+"line": 3,
+"word": "lends",
+"owner": "money",
+"what": "The other 90 coins travel across the street to the bakery."
+},
+{
+"id": "ev_07",
+"line": 3,
+"word": "90",
+"owner": "labels",
+"what": "A label reading 90 rides on the coins moving toward the bakery."
+},
+{
+"id": "ev_08",
+"line": 4,
+"word": "few",
+"owner": "people",
+"what": "Only a few people stand at the counter asking for cash."
+},
+{
+"id": "ev_09",
+"line": 5,
+"word": "cannot",
+"owner": "money",
+"what": "The loaned coins sit locked inside the bakery and do not come back."
+},
+{
+"id": "ev_10",
+"line": 6,
+"word": "rumour",
+"owner": "labels",
+"what": "A speech bubble spreads a rumour from one person to the next."
+},
+{
+"id": "ev_11",
+"line": 6,
+"word": "lacks",
+"owner": "bank",
+"what": "The bank's cash store looks half empty."
+},
+{
+"id": "ev_12",
+"line": 7,
+"word": "queue",
+"owner": "people",
+"what": "A queue grows on the left side of the bank as more people arrive, and Mia joins its back."
+},
+{
+"id": "ev_13",
+"line": 8,
+"word": "nothing",
+"owner": "people",
+"what": "People at the front receive coins while those at the back get empty hands."
+},
+{
+"id": "ev_14",
+"line": 9,
+"word": "hurries",
+"owner": "people",
+"what": "The whole crowd rushes forward, pushing to reach the counter first."
+},
+{
+"id": "ev_15",
+"line": 9,
+"word": "news",
+"owner": "labels",
+"what": "A headline reading NEWS pops up and more people run toward the bank."
+},
+{
+"id": "ev_16",
+"line": 10,
+"word": "runs",
+"owner": "bank",
+"what": "The cash store empties completely as the crowd takes every last coin."
+},
+{
+"id": "ev_17",
+"line": 10,
+"word": "loss",
+"owner": "money",
+"what": "The bank's houses and bonds are sold off cheaply, with coins falling short."
+},
+{
+"id": "ev_18",
+"line": 10,
+"word": "fail",
+"owner": "bank",
+"what": "The bank building cracks and its doors close, though it was healthy before."
+},
+{
+"id": "ev_19",
+"line": 11,
+"word": "repays",
+"owner": "money",
+"what": "A state shield pays coins back to Mia, up to a marked limit."
+},
+{
+"id": "ev_20",
+"line": 12,
+"word": "lend",
+"owner": "money",
+"what": "Coins from the central bank flow into the bank's cash store."
+},
+{
+"id": "ev_21",
+"line": 13,
+"word": "home",
+"owner": "people",
+"what": "Mia sits calmly at home while the queue has disappeared."
+},
+{
+"id": "ev_22",
+"line": 13,
+"word": "safe",
+"owner": "bank",
+"what": "A protective shield hovers over the bank building, and the queue is gone."
+}
+]

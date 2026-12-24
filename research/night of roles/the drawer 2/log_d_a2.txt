@@ -1,0 +1,11 @@
+  retry bridge: ok  $0.0330  16.35 s
+  retry candle: ok  $0.0457  24.96 s
+  retry ring: ok  $0.0505  28.66 s
+  retry piggy: ok  $0.0568  33.5 s
+  retry bars: ok  $0.0703  41.09 s
+  retry line: ok  $0.0559  30.46 s
+  retry courier: ok  $0.0522  23.73 s
+  retry student: ok  $0.0841  44.21 s
+  retry cook: ok  $0.1047  60.23 s
+{}
+passed code: 12 of 12

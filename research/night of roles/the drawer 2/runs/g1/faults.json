@@ -1,0 +1,85 @@
+{
+ "candle": [],
+ "bridge": [],
+ "piggy": [],
+ "bars": [
+  {
+   "kind": "BROKENWORD",
+   "where": "",
+   "what": "'Grandparents' from the inputs is never written whole: do not cut a word, shorten it or end it with dots; make the letters smaller or wrap between words",
+   "inputs": "B"
+  },
+  {
+   "kind": "DATA",
+   "where": "",
+   "what": "'Grandparents' from the inputs is never written",
+   "inputs": "B"
+  }
+ ],
+ "ring": [],
+ "line": [],
+ "courier": [
+  {
+   "kind": "BOXLIE",
+   "where": "state 1 'door'",
+   "what": "box(p) says [117, 769, 963, 1364] but the painted outline is [496, 736, 960, 1344]",
+   "inputs": "B"
+  },
+  {
+   "kind": "BOXLIE",
+   "where": "state 2 'down'",
+   "what": "box(p) says [117, 769, 963, 1364] but the painted outline is [600, 800, 960, 1344]",
+   "inputs": "B"
+  },
+  {
+   "kind": "BOXLIE",
+   "where": "state 3 'knock'",
+   "what": "box(p) says [117, 769, 963, 1364] but the painted outline is [504, 736, 960, 1344]",
+   "inputs": "B"
+  }
+ ],
+ "cook": [
+  {
+   "kind": "BROKENWORD",
+   "where": "",
+   "what": "'cardamom' from the inputs is never written whole: do not cut a word, shorten it or end it with dots; make the letters smaller or wrap between words",
+   "inputs": "B"
+  },
+  {
+   "kind": "DATA",
+   "where": "",
+   "what": "'cardamom' from the inputs is never written",
+   "inputs": "B"
+  }
+ ],
+ "student": [
+  {
+   "kind": "BOXLIE",
+   "where": "state 4 'idea'",
+   "what": "box(p) says [98, 582, 982, 1318] but the painted outline is [104, 432, 976, 1320]",
+   "inputs": "A"
+  },
+  {
+   "kind": "BOXLIE",
+   "where": "state 4 'idea'",
+   "what": "box(p) says [126, 730, 954, 1346] but the painted outline is [296, 600, 792, 1328]",
+   "inputs": "B"
+  }
+ ],
+ "route": [],
+ "sides": [],
+ "zoom": [
+  {
+   "kind": "POPS",
+   "where": "between state 2 and 3",
+   "what": "the picture changes in one jump instead of gliding with p.s",
+   "inputs": "A"
+  },
+  {
+   "kind": "TEXTOVER",
+   "where": "s=1.84",
+   "what": "'Lighthouse' and 'Old Mill' lie on each other",
+   "inputs": "B"
+  }
+ ]
+}

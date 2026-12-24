@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "grey-crowd.png",
+  "picture": [
+   1024,
+   530
+  ],
+  "stands": [
+   523.6,
+   372.0
+  ],
+  "object": [
+   88,
+   24,
+   948,
+   468
+  ],
+  "faces": "almost straight at the viewer, a little to the left"
+ },
+ "turned": {
+  "file": "grey-crowd-turned.png",
+  "picture": [
+   1024,
+   590
+  ],
+  "stands": [
+   511.7,
+   348.9
+  ],
+  "object": [
+   143,
+   24,
+   878,
+   494
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

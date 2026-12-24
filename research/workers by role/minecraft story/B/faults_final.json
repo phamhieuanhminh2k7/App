@@ -1,0 +1,20 @@
+[
+ [
+  "camera",
+  "too-small",
+  "line1 pip",
+  "line 1: pip is too small in the picture (camera too far)"
+ ],
+ [
+  "camera",
+  "too-small",
+  "line1 mara",
+  "line 1: mara is too small in the picture (camera too far)"
+ ],
+ [
+  "camera",
+  "too-small",
+  "line4 jonas",
+  "line 4: jonas is too small in the picture (camera too far)"
+ ]
+]

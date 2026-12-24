@@ -1,0 +1,14 @@
+{
+ "set": "G",
+ "manager_model": "sonnet",
+ "look": "never",
+ "first": 1,
+ "after1": 3,
+ "after2": 0,
+ "before_manager": 0,
+ "manager": {
+  "ok": true,
+  "skipped": true
+ },
+ "final": 0
+}

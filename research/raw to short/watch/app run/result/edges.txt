@@ -1,0 +1,51 @@
+## fine_1 = piece 1.jpg
+IN: 63.4, because Moxxi is large, clear and whole in the middle of the frame, trotting away, just before the tail swings up and the run up the path begins.
+OUT: 70.4, because the run has carried Moxxi far up the path, and this is the last still before the burnt-in word appears at 70.8.
+MOMENTS:
+64.4 | tail swings up high and large, close to the camera | no
+65.4 | Moxxi pulls away up the wood-chip path | no
+66.8 | Moxxi is far ahead, tail straight up, still going | no
+70.0 | small at the far end by the pale chips, seemingly side-on | cannot tell
+WORDS: "SQUIRREL", seen from 70.8 to 72.0; not there at 70.4 or 72.4
+PLACE: IN: middle, slightly above centre, large (about a third of the frame height). OUT: upper part, a little left of centre, very small.
+
+## fine_2 = piece 2.jpg
+IN: 74.4, because the corgi is sharp and whole as it walks and begins to turn its head to the right, ahead of the long look to that side.
+OUT: 81.2, because the close look at its head is complete there. The head is still large at 81.4, with soft edges, and by 82.0 the picture has left the dog for the trees.
+MOMENTS:
+74.4 | walking away along the wood-chip trail, it turns its head to the right | no
+76.8 | seen from above, ears up, it looks off to the right | no
+77.4 | its head is in clear side profile, muzzle pointing right | no
+80.8 | the view is close on its head and ears as it looks up and to the right | no
+WORDS: none from 74.4 to 81.2. "SIKE" is visible at 83.4, the last still of the sheet.
+PLACE: at IN, middle to lower part, slightly left of centre to centre, about half the picture's height. At OUT, middle to lower part, left of centre, very large (head and harness fill about two thirds of the height and most of the width).
+
+## fine_3 = piece 3.jpg
+IN: 89.4 | Moxxi is walking away up the path, sharp and large enough to read, with the blue harness showing. At 87.0–88.6 she is still small and far off.
+
+OUT: 104.8 | This is just after she turns her head to the side at 104.6, and before the shoe comes into the bottom of the picture (seen at 105.4).
+
+MOMENTS:
+95.0 | Moxxi is suddenly close under the camera, head turned to the side | no
+96.6 | a hand reaches in and takes hold of a thin stick beside her | no
+97.4 | her head fills the upper left in profile, next to the hand holding the stick | no
+104.6 | lying or crouched on the path, she turns her head to the right | no
+
+WORDS: none
+
+PLACE: IN (89.4): upper part, a little right of the middle, small (about a quarter of the picture's height). OUT (104.8): middle to lower part, right of centre, large (about two thirds of the height).
+
+## fine_4 = piece 4.jpg
+IN: 108.4, because the corgi is first fully in the picture here, coming down the slope with its nose to the ground. At 107.8 only a small bit of it seems to show at the top right edge, in a blurred picture.
+
+OUT: 112.4, because the dog's head and harness are still in view at the lower left. By 112.8 it has nearly left the frame and a boot has come in, and at 113.2 the camera swings into blur.
+
+MOMENTS:
+108.4 | comes down the slope, tail up, nose to the ground | no
+109.2 | sniffs low, with harness and curled tail clearly seen | no
+111.2 | stands with its back to us, looking ahead up the slope (it was nearly out of frame at 109.8–110.4) | no
+112.4 | turns its head to the right, seen in profile at the left edge | no
+
+WORDS: none
+
+PLACE: At IN, upper middle toward the right, whole body, about a third of the frame's height. At OUT, lower left, partly cut off by the edge, with head and chest filling about a quarter to a third of the height.

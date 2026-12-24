@@ -1,0 +1,1 @@
+{"beats":[{"line":1,"title":"New cars in *Norway*","paper":"night"},{"line":2,"title":"Cars with a plug\nin *Norway*","paper":"black"},{"line":3,"title":"*Norway* keeps climbing","paper":"slate"},{"line":4,"title":"New cars sold this year\n*Norway* beside China","paper":"cream"},{"line":5,"title":"The whole world\nacross every market","paper":"ice"}]}

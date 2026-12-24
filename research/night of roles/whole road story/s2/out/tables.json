@@ -1,0 +1,157 @@
+{
+ "settings": {
+  "1": {
+   "single_word": 5
+  },
+  "2": {
+   "move_word": 7
+  },
+  "3": {
+   "leave_word": 6,
+   "manner": "calm"
+  },
+  "4": {
+   "leave_word": 6,
+   "manner": "calm"
+  },
+  "5": {
+   "leave_word": 10,
+   "manner": "careful"
+  },
+  "6": {
+   "leave_word": 10,
+   "manner": "calm"
+  },
+  "7": {
+   "begin_word": 19,
+   "done_word": 22,
+   "gesture": "wave over"
+  },
+  "8": {
+   "act_word": 25
+  },
+  "9": {
+   "begin_word": 31,
+   "done_word": 33,
+   "gesture": "lift"
+  },
+  "10": {
+   "leave_word": 29,
+   "manner": "calm"
+  },
+  "11": {
+   "begin_word": 36,
+   "done_word": 38,
+   "gesture": "press"
+  },
+  "12": {
+   "act_word": 36
+  },
+  "13": {
+   "leave_word": 39,
+   "manner": "calm"
+  },
+  "14": {
+   "leave_word": 39,
+   "manner": "calm"
+  },
+  "15": {
+   "about_word": 45,
+   "claim_word": 46
+  },
+  "16": {
+   "leave_word": 44,
+   "manner": "careful"
+  },
+  "17": {
+   "about_word": 53,
+   "claim_word": 55
+  },
+  "18": {
+   "see_word": 58,
+   "reaction": "bends down"
+  },
+  "19": {
+   "leave_word": 57,
+   "manner": "careful"
+  },
+  "20": {
+   "about_word": 66,
+   "claim_word": 68
+  },
+  "21": {
+   "token_word": 70
+  },
+  "22": {
+   "token_word": 72
+  },
+  "23": {
+   "token_word": 74
+  },
+  "24": {
+   "token_word": 76
+  },
+  "25": {
+   "leave_word": 82
+  },
+  "26": {
+   "turn_word": 84,
+   "pose": "arms up"
+  }
+ },
+ "rows": {
+  "15": {
+   "call": 15,
+   "stripe": [],
+   "board": [
+    "PIP accuses GUS",
+    "Who cut light?"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "17": {
+   "call": 17,
+   "stripe": [],
+   "board": [
+    "IDA defends GUS",
+    "Who cut light?"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "20": {
+   "call": 20,
+   "stripe": [],
+   "board": [
+    "Flower clue found",
+    "Who wore flowers?"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "25": {
+   "call": 25,
+   "stripe": [],
+   "board": [
+    "VAL pleads home",
+    "Vote is final"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "26": {
+   "call": 26,
+   "stripe": [],
+   "board": [
+    "Ship sails home",
+    "Ship is safe"
+   ],
+   "truths": [
+    "GUS did not cut the light."
+   ],
+   "verdict": "Group wins."
+  }
+ },
+ "mended": []
+}

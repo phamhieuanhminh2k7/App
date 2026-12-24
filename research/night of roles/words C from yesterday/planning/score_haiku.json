@@ -1,0 +1,351 @@
+{
+ "title": "bees",
+ "times": "times.json",
+ "look": {
+  "font": "impact",
+  "lead": 1,
+  "accent": "accent",
+  "ground": "blue",
+  "text": "paper",
+  "colours": {
+   "paper": "#FBF0DC",
+   "ink": "#2A140C",
+   "accent": "#FFD04A",
+   "blue": "#C4471B",
+   "night": "#1F0E09"
+  }
+ },
+ "screens": [
+  {
+   "ground": "blue",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "One spoonful of honey."
+    },
+    {
+     "row": "dots",
+     "n": 12,
+     "lit": 1,
+     "h": 320,
+     "until": "spoonful#1"
+    }
+   ],
+   "enter": "cut",
+   "poster": false
+  },
+  {
+   "ground": "blue",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "It looks like"
+    },
+    {
+     "say": "nothing."
+    },
+    {
+     "row": "dots",
+     "n": 12,
+     "lit": 0,
+     "h": 320,
+     "until": "nothing#1"
+    }
+   ],
+   "enter": "cut",
+   "poster": false
+  },
+  {
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "But that spoonful"
+    },
+    {
+     "say": "is twelve"
+    },
+    {
+     "row": "count",
+     "from": 0,
+     "to": 12.0,
+     "at": "but#1",
+     "until": "twelve#1",
+     "h": 260,
+     "format": "{:,.0f}"
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "poster": false
+  },
+  {
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "bees.",
+     "size": 130
+    },
+    {
+     "say": "Their whole lives.",
+     "size": 130
+    }
+   ],
+   "enter": "cut",
+   "poster": false
+  },
+  {
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "One bee makes"
+    },
+    {
+     "say": "one twelfth of a"
+    },
+    {
+     "row": "bar",
+     "from": 0,
+     "to": 0.0833,
+     "at": "twelfth#1",
+     "h": 60
+    }
+   ],
+   "enter": "cut",
+   "poster": false
+  },
+  {
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "teaspoon,"
+    },
+    {
+     "say": "then it dies."
+    }
+   ],
+   "enter": "cut",
+   "poster": true,
+   "acts": [
+    {
+     "do": "fall",
+     "of": "dies#1",
+     "at": "dies#1+5"
+    }
+   ]
+  },
+  {
+   "ground": "paper",
+   "text": "ink",
+   "lines": [
+    {
+     "say": "Now fill one"
+    },
+    {
+     "say": "jar."
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "poster": true,
+   "marks": [
+    {
+     "do": "ring",
+     "of": "jar#1",
+     "colour": "accent"
+    }
+   ]
+  },
+  {
+   "ground": "paper",
+   "text": "ink",
+   "lines": [
+    {
+     "say": "The bees fly"
+    },
+    {
+     "say": "fifty-five thousand miles."
+    },
+    {
+     "row": "count",
+     "from": 0,
+     "to": 55000.0,
+     "at": "the#1",
+     "until": "thousand#1",
+     "h": 260,
+     "format": "{:,.0f}"
+    }
+   ],
+   "enter": "cut",
+   "poster": false
+  },
+  {
+   "ground": "paper",
+   "text": "ink",
+   "lines": [
+    {
+     "say": "That is twice"
+    },
+    {
+     "say": "around the Earth."
+    },
+    {
+     "show": "Earth",
+     "xy": [
+      540,
+      560
+     ],
+     "size": 90,
+     "colour": "ink",
+     "at": "earth#1"
+    }
+   ],
+   "enter": "cut",
+   "zone": [
+    90,
+    900,
+    950,
+    1440
+   ],
+   "poster": false,
+   "shapes": [
+    {
+     "kind": "circle",
+     "x": 540,
+     "y": 560,
+     "r": 250,
+     "colour": "accent",
+     "at": "earth#1"
+    }
+   ]
+  },
+  {
+   "ground": "paper",
+   "text": "ink",
+   "lines": [
+    {
+     "say": "They visit two"
+    },
+    {
+     "say": "million flowers."
+    },
+    {
+     "row": "dots",
+     "n": 12,
+     "lit": 6,
+     "h": 320,
+     "until": "visit#1"
+    }
+   ],
+   "enter": "cut",
+   "poster": false
+  },
+  {
+   "ground": "paper",
+   "text": "ink",
+   "lines": [
+    {
+     "say": "Not one bee",
+     "size": 130
+    },
+    {
+     "say": "ever sees the jar",
+     "size": 130
+    },
+    {
+     "say": "full.",
+     "size": 130
+    }
+   ],
+   "enter": "cut",
+   "poster": false
+  },
+  {
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "Not"
+    },
+    {
+     "say": "*one.*"
+    }
+   ],
+   "enter": "cut",
+   "poster": true
+  },
+  {
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "So if your work"
+    },
+    {
+     "say": "feels tiny today,"
+    },
+    {
+     "say": "maybe"
+    }
+   ],
+   "enter": "cut",
+   "poster": true,
+   "acts": [
+    {
+     "do": "shrink",
+     "of": "tiny#1",
+     "at": "tiny#1"
+    }
+   ]
+  },
+  {
+   "ground": "paper",
+   "text": "ink",
+   "lines": [
+    {
+     "say": "you are one"
+    },
+    {
+     "say": "bee."
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "poster": true,
+   "marks": [
+    {
+     "do": "ring",
+     "of": "one#1",
+     "colour": "accent"
+    }
+   ]
+  },
+  {
+   "ground": "blue",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "Keep flying."
+    },
+    {
+     "row": "dots",
+     "n": 12,
+     "lit": 2,
+     "h": 320,
+     "until": "keep#1"
+    }
+   ],
+   "enter": "cut",
+   "poster": false
+  }
+ ]
+}

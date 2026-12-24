@@ -1,0 +1,43 @@
+**Finding:** China was behind both the United States and Russia in 1990. In 2024 it put out more than the United States, India, Russia and Japan combined.
+
+**Rules for the pictures:**
+- Never label the chart "top ten", because the ten countries were picked by hand.
+- The years are unevenly spaced, so show only the table's years, with no in-between values.
+- All values below are in billion tonnes, rounded from the table's tonnes.
+
+**Line 1** (China against the other four stacked, 2024)
+- China 2024 = 12.40.
+- United States 4.91 + India 3.18 + Russia 1.79 + Japan 0.97 = 10.85, which is less than 12.40.
+- No number is spoken. The riddle's answer comes in line 2.
+
+**Line 2** (name China, then go back to 1990)
+- "twenty twenty-four" and "nineteen ninety" are table years.
+- "wasn't even second" = in 1990, the United States (5.13) and Russia (2.55) were both above China (2.49).
+
+**Line 3** (1990: United States, Russia, China)
+- "five billion" = usa 1990, 5.13.
+- "about half that" = rus 1990, 2.55, and chn 1990, 2.49. 2.55 / 5.13 = 0.50 and 2.49 / 5.13 = 0.49.
+
+**Line 4** (the crossing)
+- "two thousand five": chn 5.91, usa 6.13, so China was close but behind.
+- "two thousand six": chn 6.52, usa 6.05, so China was ahead. The two years are next to each other in the table.
+
+**Line 5** (China in 2015)
+- "twenty fifteen, ten billion" = chn 2015, 9.94.
+
+**Line 6** (India, Japan, Germany in 1990; hold back 2024)
+- ind 1990 = 0.58, jpn 1990 = 1.15, deu 1990 = 1.05.
+
+**Line 7** (India in 2024)
+- "three billion" = ind 2024, 3.18.
+- It is above rus 2024 (1.79), jpn 2024 (0.97) and deu 2024 (0.57).
+
+**Line 8** (United States, then China against it)
+- "below its nineteen ninety level" = usa 2024, 4.91, against usa 1990, 5.13. This compares the two ends only and does not mean a steady fall.
+- "two and a half times" = chn 2024 / usa 2024 = 12.40 / 4.91 = 2.52.
+
+**Line 9** (the limits, over the 2024 chart)
+- No numbers. This comes from "unsure": totals, not per person, and no imported goods.
+
+**Line 10** (five 1990 China bars stacked beside the 2024 bar)
+- "about five" = chn 2024 / chn 1990 = 12.40 / 2.49 = 4.98.

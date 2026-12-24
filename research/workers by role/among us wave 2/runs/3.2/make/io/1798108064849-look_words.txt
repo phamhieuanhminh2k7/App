@@ -1,0 +1,23 @@
+### PROMPT
+You hold one thing for the whole video: the WORDS on screen.
+=== FILE cast.json (given, do not repeat)
+{"crew":[{"name":"MARA","colour":"blue"},{"name":"KOJI","colour":"green"},{"name":"IVAN","colour":"yellow"},{"name":"NADIA","colour":"purple"},{"name":"LENO","colour":"orange"},{"name":"SORA","colour":"pink"},{"name":"TOBI","colour":"red"},{"name":"EMMA","colour":"cyan"}],"impostor":"TOBI"}
+=== FILE story.json (given, do not repeat)
+{"tasks":[{"who":"MARA","room":"ENGINE","t0":5,"t1":9},{"who":"IVAN","room":"STORAGE","t0":6,"t1":11},{"who":"NADIA","room":"REACTOR","t0":6,"t1":10},{"who":"LENO","room":"OXYGEN","t0":7,"t1":12}],"lights":{"off":14,"on":19},"kill1":{"t":17,"victim":"KOJI","room":"WEAPONS"},"found":{"t":22,"by":"EMMA"},"meeting":{"t":24},"votes":[{"t":29,"who":"MARA","for":"IVAN"},{"t":30,"who":"IVAN","for":"TOBI"},{"t":31,"who":"NADIA","for":"IVAN"},{"t":32,"who":"LENO","for":"SORA"},{"t":33,"who":"SORA","for":"IVAN"},{"t":34,"who":"TOBI","for":"EMMA"},{"t":35,"who":"EMMA","for":"TOBI"}],"eject":{"t":37,"who":"IVAN"},"kill2":{"t":45,"victim":"LENO","room":"LIFT"},"end":{"t":50}}
+
+Write this file:
+FILE words.json: {"words":[{"t0":<s>,"t1":<s>,"text":"<line>"}, ...10 to 16 lines]}
+The lines tell the story to a viewer with NO sound: who is who, what happens, what to notice. Each at most 34 letters, shown 1.5 to 5 s, never two at
+once, never more than 7 s without one. A line must start within 2 s after: the lights go out, the first kill, the body is found, the ejection
+(that line: "<NAME> was not the impostor" or your own words naming him), the second kill, the ending. Say near the start who the impostor is (by name).
+
+Your file now:
+{"words": [{"t0": 0.5, "t1": 3.5, "text": "Meeting: 8 crew members"}, {"t0": 4.0, "t1": 7.0, "text": "TOBI (red) is the impostor"}, {"t0": 8.0, "t1": 11.0, "text": "Crew does tasks. Fill the bar!"}, {"t0": 14.0, "t1": 16.5, "text": "Lights out!"}, {"t0": 17.0, "t1": 18.5, "text": "In the dark: TOBI kills KOJI"}, {"t0": 19.0, "t1": 21.0, "text": "Lights back on..."}, {"t0": 22.0, "t1": 25.0, "text": "EMMA finds KOJI's body!"}, {"t0": 25.5, "t1": 28.0, "text": "Emergency meeting called!"}, {"t0": 28.5, "t1": 30.5, "text": "Everyone talks. Then votes."}, {"t0": 31.0, "t1": 34.0, "text": "IVAN has the most votes (3)"}, {"t0": 34.5, "t1": 36.5, "text": "Vote: IVAN is thrown out"}, {"t0": 37.0, "t1": 40.5, "text": "IVAN was not the impostor"}, {"t0": 41.5, "t1": 43.5, "text": "TOBI is still among you!"}, {"t0": 45.0, "t1": 47.5, "text": "TOBI kills LENO in the LIFT"}, {"t0": 50.0, "t1": 54.5, "text": "TOBI wins. The impostor escapes."}]}
+
+The manager asks:
+- Replace 'Everyone talks. Then votes.' (28.5) with a line that shows why the crew suspects the wrong one, such as 'Some suspect IVAN. They vote.' This way the 3 votes against IVAN don't come out of nowhere.
+- Keep the final line on screen from 50.0 to 60.0, not ending at 54.5, so the last seconds are not left without an explanation.
+- Change the final line 'TOBI wins. The impostor escapes.' to 'The crew never caught TOBI. Impostor wins!' Nothing shown is an escape, so 'escapes' is confusing.
+Change only what this needs. Answer with the whole file.
+### ANSWER
+{"words": [{"t0": 0.5, "t1": 3.5, "text": "Meeting: 8 crew members"}, {"t0": 4.0, "t1": 7.0, "text": "TOBI (red) is the impostor"}, {"t0": 8.0, "t1": 11.0, "text": "Crew does tasks. Fill the bar!"}, {"t0": 14.0, "t1": 16.5, "text": "Lights out!"}, {"t0": 17.0, "t1": 18.5, "text": "In the dark: TOBI kills KOJI"}, {"t0": 19.0, "t1": 21.0, "text": "Lights back on..."}, {"t0": 22.0, "t1": 25.0, "text": "EMMA finds KOJI's body!"}, {"t0": 25.5, "t1": 28.0, "text": "Emergency meeting called!"}, {"t0": 28.5, "t1": 30.5, "text": "Some suspect IVAN. They vote."}, {"t0": 31.0, "t1": 34.0, "text": "IVAN has the most votes (3)"}, {"t0": 34.5, "t1": 36.5, "text": "Vote: IVAN is thrown out"}, {"t0": 37.0, "t1": 40.5, "text": "IVAN was not the impostor"}, {"t0": 41.5, "t1": 43.5, "text": "TOBI is still among you!"}, {"t0": 45.0, "t1": 47.5, "text": "TOBI kills LENO in the LIFT"}, {"t0": 50.0, "t1": 55.0, "text": "TOBI never caught. Impostor wins!"}]}

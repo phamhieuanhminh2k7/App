@@ -1,0 +1,1 @@
+{"changes": [{"kind": "energy", "target": "thing", "name": "giant word", "moments": [6], "how": "calmer", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "Guessed that 'jumpy' means the bottleneck giant word moves too lively, so its energy is calmed."}

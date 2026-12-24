@@ -1,0 +1,9 @@
+
+(map: 3 s)
+page: SVGOMG - SVGO's Missing GUI for minifying SVGs | picture: C:\Users\Quan\kinds-work\screen tutorial\real pages map svgomg\map\p00000.jpg
+      text=SVGOMG   [h1] at 72,7 192x21 letters 16
+CLICK text=SVGO v4.0.0   [a] at 150,30 77x19 letters 14
+CLICK text=Open SVG   [button] at 0,56 280x48 letters 16
+CLICK text=Paste markup   [label] at 0,104 280x48 letters 16
+CLICK text=Demo   [button] at 0,152 280x48 letters 16
+CLICK text=Contribute   [a] at 0,200 280x48 letters 16

@@ -1,0 +1,29 @@
+{
+ "beats": [
+  {
+   "line": 1,
+   "title": "New cars in *Norway*",
+   "paper": "night"
+  },
+  {
+   "line": 2,
+   "title": "A small start, then\na steep climb in *Norway*",
+   "paper": "slate"
+  },
+  {
+   "line": 3,
+   "title": "*Norway* races\nto the top",
+   "paper": "night"
+  },
+  {
+   "line": 4,
+   "title": "*Norway* leads;\nChina is well behind",
+   "paper": "cream"
+  },
+  {
+   "line": 5,
+   "title": "The world trails far\nbehind *Norway*",
+   "paper": "ice"
+  }
+ ]
+}

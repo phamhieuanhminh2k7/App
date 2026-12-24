@@ -1,0 +1,15 @@
+{
+ "kind": "C",
+ "repaired_by": [
+  "direction",
+  "direction"
+ ],
+ "verdict": "no: world: Lower the street and bank floor by one block so their top surface is at the characters' feet; Pip, Mara, Jonas and Hale are currently buried inside grass and smooth stone.",
+ "look_change_faults": [
+  7,
+  3
+ ],
+ "minutes": 1.73,
+ "job": "ok",
+ "fix_new_faults": 1
+}

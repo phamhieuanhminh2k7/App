@@ -1,0 +1,12 @@
+5.1 faults first 1 after models 1 after code 1 forced 10
+    left: story task of DEV must start at 3 s or later and last 2 to 8 s
+2.1 faults first 0 after models 0 after code 0 forced 0
+4.1 faults first 2 after models 0 after code 0 forced 0
+1.1 faults first 1 after models 0 after code 1 forced 0
+    left: moves VEX must be in CARGO at 17.7 s (kill1); by the moves he is in a corridor
+2.2 faults first 0 after models 0 after code 0 forced 0
+5.2 faults first 1 after models 1 after code 1 forced 10
+    left: story task of HAL must start at 3 s or later and last 2 to 8 s
+4.2 faults first 0 after models 0 after code 0 forced 0
+1.2 faults first 1 after models 0 after code 1 forced 0
+    left: moves REX must be in REACTOR at 17.2 s (kill1); by the moves he is in ENGINES

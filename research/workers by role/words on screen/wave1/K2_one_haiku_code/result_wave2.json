@@ -1,0 +1,19 @@
+{
+ "name": "K2_one_haiku_code",
+ "first": {
+  "word not on its second": 2,
+  "big word not big": 4,
+  "words on each other": 3
+ },
+ "after_code": {},
+ "built": true,
+ "making": {
+  "calls": 1,
+  "dollars": 0.008508,
+  "manager": 0,
+  "seconds_work": 71.23,
+  "max_in": 3485,
+  "cache_read": 0
+ },
+ "model_seconds": 72.1
+}

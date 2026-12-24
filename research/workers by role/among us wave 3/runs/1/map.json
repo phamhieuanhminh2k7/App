@@ -1,0 +1,136 @@
+{
+ "rooms": [
+  {
+   "name": "LAB",
+   "col": 0,
+   "row": 0,
+   "props": [
+    "console",
+    "screen"
+   ]
+  },
+  {
+   "name": "STORE",
+   "col": 1,
+   "row": 0,
+   "props": [
+    "crate",
+    "wires"
+   ]
+  },
+  {
+   "name": "ENGINE",
+   "col": 2,
+   "row": 0,
+   "props": [
+    "engine",
+    "tank"
+   ]
+  },
+  {
+   "name": "DOCK",
+   "col": 0,
+   "row": 1,
+   "props": [
+    "crate",
+    "table"
+   ]
+  },
+  {
+   "name": "BRIEFING",
+   "col": 1,
+   "row": 1,
+   "props": [
+    "table",
+    "screen"
+   ]
+  },
+  {
+   "name": "BRIDGE",
+   "col": 2,
+   "row": 1,
+   "props": [
+    "console",
+    "wires"
+   ]
+  },
+  {
+   "name": "OXYGEN",
+   "col": 0,
+   "row": 2,
+   "props": [
+    "plant",
+    "tank"
+   ]
+  },
+  {
+   "name": "GARDEN",
+   "col": 1,
+   "row": 2,
+   "props": [
+    "plant",
+    "bed"
+   ]
+  },
+  {
+   "name": "REACTOR",
+   "col": 2,
+   "row": 2,
+   "props": [
+    "reactor",
+    "engine"
+   ]
+  }
+ ],
+ "links": [
+  [
+   "LAB",
+   "STORE"
+  ],
+  [
+   "STORE",
+   "ENGINE"
+  ],
+  [
+   "DOCK",
+   "BRIEFING"
+  ],
+  [
+   "BRIEFING",
+   "BRIDGE"
+  ],
+  [
+   "OXYGEN",
+   "GARDEN"
+  ],
+  [
+   "GARDEN",
+   "REACTOR"
+  ],
+  [
+   "LAB",
+   "DOCK"
+  ],
+  [
+   "DOCK",
+   "OXYGEN"
+  ],
+  [
+   "STORE",
+   "BRIEFING"
+  ],
+  [
+   "BRIEFING",
+   "GARDEN"
+  ],
+  [
+   "ENGINE",
+   "BRIDGE"
+  ],
+  [
+   "BRIDGE",
+   "REACTOR"
+  ]
+ ],
+ "meeting": "BRIEFING"
+}

@@ -1,0 +1,213 @@
+{
+ "title": "giveup",
+ "times": "giveup times.json",
+ "code": "moves.py",
+ "look": {
+  "colours": {
+   "night": "#12131A",
+   "soft": "#9A968C"
+  }
+ },
+ "screens": [
+  {
+   "zone": [
+    90,
+    420,
+    950,
+    1440
+   ],
+   "paint": "give_up",
+   "lines": [
+    {
+     "say": "And here your",
+     "size": 110
+    },
+    {
+     "say": "*hands*",
+     "size": "fill"
+    },
+    {
+     "say": "give up.",
+     "size": "fill"
+    }
+   ],
+   "acts": [
+    {
+     "do": "fade",
+     "of": [
+      "hands"
+     ],
+     "at": "up+6",
+     "over": 1
+    }
+   ],
+   "note": {
+    "words": [
+     "hands"
+    ],
+    "at": "up+6",
+    "floor": 1560,
+    "every": 2,
+    "tilt": 95
+   }
+  },
+  {
+   "ground": "accent",
+   "text": "paper",
+   "enter": "push",
+   "zone": [
+    90,
+    288,
+    950,
+    1500
+   ],
+   "lines": [
+    {
+     "say": "The",
+     "size": 110,
+     "xy": [
+      190,
+      700
+     ]
+    },
+    {
+     "say": "paper",
+     "size": 270,
+     "xy": [
+      540,
+      900
+     ]
+    },
+    {
+     "show": "hands",
+     "at": "paper+1",
+     "size": 240,
+     "xy": [
+      540,
+      -200
+     ],
+     "colour": "ink",
+     "in": "cut"
+    },
+    {
+     "say": "fights back.",
+     "size": 135,
+     "xy": [
+      540,
+      1180
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "do": "fade",
+     "of": "the",
+     "at": "paper+3",
+     "over": 5
+    },
+    {
+     "do": "move",
+     "of": "hands",
+     "at": "paper+1",
+     "dy": 1010,
+     "over": 9,
+     "ease": "in"
+    },
+    {
+     "do": "press",
+     "of": "paper",
+     "at": "paper+8",
+     "sy": 0.3,
+     "sx": 1.0,
+     "over": 4,
+     "anchor": "bottom",
+     "ease": "out"
+    },
+    {
+     "do": "move",
+     "of": "hands",
+     "at": "paper+10",
+     "dy": 60,
+     "over": 3,
+     "ease": "out"
+    },
+    {
+     "do": "shake",
+     "of": [
+      "paper",
+      "hands"
+     ],
+     "at": "fights",
+     "by": 12,
+     "over": 22
+    },
+    {
+     "do": "stretch",
+     "of": "paper",
+     "at": "back",
+     "sy": 1.35,
+     "sx": 1.0,
+     "anchor": "bottom",
+     "ease": "back",
+     "over": 6
+    },
+    {
+     "do": "lift",
+     "of": "hands",
+     "at": "back",
+     "dy": -1500,
+     "dx": 260,
+     "turn": 70,
+     "over": 13,
+     "ease": "out"
+    }
+   ],
+   "camera": [
+    {
+     "at": "paper+10",
+     "do": "shake",
+     "power": 14
+    },
+    {
+     "at": "back+1",
+     "do": "shake"
+    }
+   ]
+  },
+  {
+   "paint": "tip",
+   "lines": [
+    {
+     "say": "Maybe it is not",
+     "size": 100
+    },
+    {
+     "say": "*failing.*",
+     "size": "fill",
+     "gap": 430
+    },
+    {
+     "say": "Maybe not.",
+     "size": 130,
+     "gap": 90
+    }
+   ],
+   "acts": [
+    {
+     "do": "fade",
+     "of": [
+      "failing"
+     ],
+     "at": "start-1",
+     "over": 1
+    }
+   ],
+   "note": {
+    "word": "failing",
+    "at": "failing+5",
+    "up": "not#2",
+    "far": 27
+   }
+  }
+ ]
+}

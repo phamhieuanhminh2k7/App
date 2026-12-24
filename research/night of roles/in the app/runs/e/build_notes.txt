@@ -1,0 +1,29 @@
+{
+ "score checks left": [],
+ "twice or left over, as first built": [
+  "screen 2: 'ceiling' is twice on screen at 7 sampled frames, from 2.60 s (drawn by screens [2])",
+  "screen 3: 'blur' is twice on screen at 11 sampled frames, from 4.27 s (drawn by screens [3])",
+  "screen 4: 'blur' is twice on screen at 2 sampled frames, from 5.00 s (drawn by screens [3])",
+  "screen 13: 'hundreds' is twice on screen at 16 sampled frames, from 24.87 s (drawn by screens [13])",
+  "screen 15: '37%' is twice on screen at 19 sampled frames, from 30.20 s (drawn by screens [15])",
+  "screen 16: '37%' is twice on screen at 40 sampled frames, from 31.47 s (drawn by screens [15, 16])",
+  "screen 16: 'one' is twice on screen at 1 sampled frames, from 31.47 s (drawn by screens [15, 16])",
+  "screen 16: 'block' is twice on screen at 1 sampled frames, from 31.47 s (drawn by screens [15, 16])",
+  "screen 17: '37%' is twice on screen at 1 sampled frames, from 34.53 s (drawn by screens [16])",
+  "screen 20: 'open' is twice on screen at 27 sampled frames, from 40.00 s (drawn by screens [20])",
+  "screen 21: 'back' is twice on screen at 11 sampled frames, from 41.93 s (drawn by screens [21])"
+ ],
+ "twice or left over, after code's repairs": [],
+ "placed": [
+  "phrase 5: the placer chose 'leaks'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 12: the placer chose 'day'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 13: the placer chose 'hundreds'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 14: the placer chose 'block'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 16: the placer chose 'forty-seven'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 20: the placer chose 'book'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 21: the placer chose 'back'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 22: the placer chose 'one'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)",
+  "phrase 23: the placer chose 'days'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)"
+ ],
+ "seconds": 4.0
+}

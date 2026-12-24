@@ -1,0 +1,20 @@
+{
+ "name": "L2_roles_code",
+ "first": {
+  "word not on its second": 3,
+  "words on each other": 1,
+  "big word not big": 3,
+  "outside the frame": 1
+ },
+ "after_code": {},
+ "built": true,
+ "making": {
+  "calls": 4,
+  "dollars": 0.00528993,
+  "manager": 0,
+  "seconds_work": 55.08,
+  "max_in": 2840,
+  "cache_read": 8863
+ },
+ "model_seconds": 28.0
+}

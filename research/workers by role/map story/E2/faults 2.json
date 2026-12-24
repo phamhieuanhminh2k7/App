@@ -1,0 +1,108 @@
+{
+ "faults": [
+  {
+   "kind": "tool: wrong field",
+   "owner": "cameraman",
+   "text": "camera 4 starts at 5.29 s, but camera 3 is still moving until 8.70 s"
+  },
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "drawer",
+   "text": "ONE OVER THE OTHER: thing 3 (measure \"8,800 km\") and thing 1 (dot \"Lisbon\") at 4.0 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "drawer",
+   "text": "CUT OFF: thing 2 (dot \"Calicut\") at 4.2 s runs over the edge of the picture (x 1028-1209, y 830-881; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CAMERA TOO FAST at 7.2 s",
+   "owner": "cameraman",
+   "text": "CAMERA TOO FAST at 7.2 s: it crosses 25.8 picture widths a second (at most 1.35): give the move more \"take\""
+  },
+  {
+   "kind": "tool: ZOOM TOO FAST at 7.2 s (11.3, at most 2.6)",
+   "owner": "cameraman",
+   "text": "ZOOM TOO FAST at 7.2 s (11.3, at most 2.6): give the move more \"take\""
+  },
+  {
+   "kind": "tool: UNDER THE SUBTITLES",
+   "owner": "drawer",
+   "text": "UNDER THE SUBTITLES: thing 4 (dot \"Cape Good Hope\") at 12.2 s (x 80-440, y 1188-1239; the subtitles take y 1180-1320)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "drawer",
+   "text": "CUT OFF: thing 4 (dot \"Cape Good Hope\") at 17.3 s runs over the edge of the picture (x -7-354, y 1240-1292; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "drawer",
+   "text": "CUT OFF: thing 5 (dot \"Malindi\") at 17.8 s runs over the edge of the picture (x -32-148, y 892-944; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+   "owner": "cameraman",
+   "text": "THE MAP IS EMPTY from 0.0 to 1.5 s: nothing you put on it (line, paint, dot, label) is in the picture; the camera looks at the wrong place"
+  },
+  {
+   "kind": "tool: THE MAP IS EMPTY from 7.3 to 10.5 s",
+   "owner": "cameraman",
+   "text": "THE MAP IS EMPTY from 7.3 to 10.5 s: nothing you put on it (line, paint, dot, label) is in the picture; the camera looks at the wrong place"
+  },
+  {
+   "kind": "tool: NOT IN THE PICTURE",
+   "owner": "drawer",
+   "text": "NOT IN THE PICTURE: thing 2 (dot \"Calicut\") at 3.7 s lies behind the globe"
+  },
+  {
+   "kind": "tool: BEHIND THE SUBTITLES",
+   "owner": "drawer",
+   "text": "BEHIND THE SUBTITLES: thing 4 (dot \"Cape Good Hope\") at 12.3 s lies at y 1267"
+  },
+  {
+   "kind": "tool: THE TIP OF THE LINE IS OUTSIDE",
+   "owner": "drawer",
+   "text": "THE TIP OF THE LINE IS OUTSIDE: thing 6 (line) at 9.9 s (x -77, y 1314)"
+  },
+  {
+   "kind": "camera does not show what is spoken",
+   "owner": "cameraman",
+   "text": "at 7.3 s the narrator speaks of Africa at [20,2], but it is at x 593, y -316, outside the picture's free area (x 60-1020, y 120-1150); the camera there is wide 2987 km"
+  },
+  {
+   "kind": "camera does not show what is spoken",
+   "owner": "cameraman",
+   "text": "at 9.6 s the narrator speaks of the Atlantic at [-22,-8], but it is at x -485, y 719, outside the picture's free area (x 60-1020, y 120-1150); the camera there is wide 3956 km"
+  },
+  {
+   "kind": "camera does not show what is spoken",
+   "owner": "cameraman",
+   "text": "at 12.1 s the narrator speaks of the Cape at [18.47,-34.36], but it is at x 260, y 1266, outside the picture's free area (x 60-1020, y 120-1150); the camera there is wide 3849 km"
+  },
+  {
+   "kind": "ship runs over land",
+   "owner": "drawer",
+   "text": "the sea route crosses land: Mozambique at [40.6,-15.3]; Tanzania at [39.6,-10.7]; thing 6 (line) runs 75 km over South Africa, from [19.4,-34.6] to [20.0,-34.7]; thing 6 (line) runs 500 km over Mozambique, from [40.6,-15.3] to [39.7,-11.2]; thing 6 (line) runs 475 km over Tanzania, from [39.6,-10.9] to [39.3,-6.9]; thing 6 (line) runs 75 km over Tanzania, from [39.3,-6.2] to [39.3,-5.8]; put points at sea around it"
+  },
+  {
+   "kind": "the moving ship is out of the picture",
+   "owner": "cameraman",
+   "text": "the ship is outside the picture for 8.75 s of its way, first at 3.25 s"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 3849,
+   "x": 260,
+   "y": 1266
+  },
+  {
+   "t": 13.1,
+   "wide": 3806,
+   "x": 260,
+   "y": 1272
+  }
+ ]
+}

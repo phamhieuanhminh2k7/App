@@ -1,0 +1,220 @@
+{
+ "1": {
+  "piece": "night_sky",
+  "labels": [
+   "moon",
+   "stars"
+  ],
+  "on": [
+   "night"
+  ],
+  "where": "top"
+ },
+ "2": {
+  "piece": "pages",
+  "labels": [
+   "Stacked",
+   "ceiling"
+  ],
+  "on": [
+   "Stacked",
+   "ceiling"
+  ],
+  "where": "bottom"
+ },
+ "3": {
+  "piece": "book",
+  "labels": [
+   "read"
+  ],
+  "on": [
+   "read",
+   "blur"
+  ],
+  "where": "top",
+  "blur": true
+ },
+ "4": {
+  "piece": "paper",
+  "labels": [
+   "chapter"
+  ],
+  "on": [
+   "finished"
+  ],
+  "where": "bottom",
+  "mark": "check"
+ },
+ "5": {
+  "piece": "leak",
+  "labels": [
+   "memory",
+   "leaks"
+  ],
+  "on": [
+   "memory",
+   "leaks"
+  ],
+  "where": "top"
+ },
+ "8": {
+  "piece": "cards",
+  "labels": [
+   "DAX",
+   "BUP",
+   "ZOL"
+  ],
+  "on": [
+   "lists",
+   "nonsense",
+   "syllables"
+  ],
+  "where": "bottom"
+ },
+ "9": {
+  "piece": "again",
+  "labels": [
+   "again"
+  ],
+  "on": [
+   "again"
+  ],
+  "where": "top"
+ },
+ "11": {
+  "piece": "pages",
+  "labels": [],
+  "on": [
+   "split"
+  ],
+  "where": "bottom",
+  "piles": 3
+ },
+ "12": {
+  "piece": "days",
+  "labels": [
+   "today",
+   "another day"
+  ],
+  "on": [
+   "today",
+   "another"
+  ],
+  "where": "top",
+  "n": 3,
+  "fill": 2
+ },
+ "13": {
+  "piece": "many",
+  "labels": [
+   "hundreds"
+  ],
+  "on": [
+   "hundreds"
+  ],
+  "where": "bottom"
+ },
+ "14": {
+  "piece": "split_up",
+  "labels": [
+   "block",
+   "spread out"
+  ],
+  "on": [
+   "block",
+   "spread"
+  ],
+  "where": "top"
+ },
+ "15": {
+  "piece": "blocks",
+  "labels": [
+   "one block"
+  ],
+  "on": [
+   "thirty-seven"
+  ],
+  "where": "bottom",
+  "values": [
+   37
+  ],
+  "percent": true
+ },
+ "16": {
+  "piece": "blocks",
+  "labels": [
+   "one block",
+   "spread out"
+  ],
+  "on": [
+   "forty-seven"
+  ],
+  "where": "top",
+  "values": [
+   37,
+   47
+  ],
+  "percent": true
+ },
+ "17": {
+  "piece": "cards",
+  "labels": [
+   "word lists",
+   "similar"
+  ],
+  "on": [
+   "word",
+   "similar"
+  ],
+  "where": "bottom"
+ },
+ "18": {
+  "piece": "paper",
+  "labels": [
+   "your exam"
+  ],
+  "on": [
+   "exam"
+  ],
+  "where": "top",
+  "mark": "?"
+ },
+ "19": {
+  "piece": "sunrise",
+  "labels": [
+   "coming"
+  ],
+  "on": [
+   "coming"
+  ],
+  "where": "bottom"
+ },
+ "20": {
+  "piece": "book",
+  "labels": [
+   "Open",
+   "Close",
+   "tomorrow"
+  ],
+  "on": [
+   "Open",
+   "Close",
+   "tomorrow"
+  ],
+  "where": "top",
+  "close": true,
+  "reopen": true
+ },
+ "21": {
+  "piece": "night_sky",
+  "labels": [
+   "moon",
+   "stars"
+  ],
+  "on": [
+   "one",
+   "night"
+  ],
+  "where": "bottom"
+ }
+}

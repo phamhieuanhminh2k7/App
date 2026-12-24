@@ -1,0 +1,25 @@
+{
+ "crew": [
+  {
+   "name": "DARA",
+   "colour": "blue"
+  },
+  {
+   "name": "KIT",
+   "colour": "green"
+  },
+  {
+   "name": "PIP",
+   "colour": "yellow"
+  },
+  {
+   "name": "OLLIE",
+   "colour": "purple"
+  },
+  {
+   "name": "NOVA",
+   "colour": "red"
+  }
+ ],
+ "impostor": "NOVA"
+}

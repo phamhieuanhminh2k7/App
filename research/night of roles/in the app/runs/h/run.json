@@ -1,0 +1,324 @@
+{
+ "video": "projects/cramming_sonnet_passes_up_with_sheet",
+ "state": "finished",
+ "credits": 224,
+ "seconds": 94.3,
+ "when": {
+  "cutter.0": {
+   "working": 0.0,
+   "done": 1.5
+  },
+  "orchestrator.0": {
+   "todo": 0.0,
+   "working": 1.5,
+   "done": 30.3
+  },
+  "ups.0": {
+   "todo": 0.0,
+   "done": 30.3
+  },
+  "verifier.0": {
+   "todo": 0.0,
+   "working": 30.3,
+   "done": 40.9
+  },
+  "merge.0": {
+   "todo": 0.0,
+   "done": 40.9
+  },
+  "sorter.0": {
+   "todo": 0.0,
+   "done": 40.9
+  },
+  "reader.0": {
+   "todo": 0.0,
+   "working": 40.9,
+   "done": 53.0
+  },
+  "motion.0": {
+   "todo": 0.0,
+   "working": 40.9,
+   "done": 56.0
+  },
+  "layout.0": {
+   "todo": 0.0,
+   "done": 40.9
+  },
+  "colour.0": {
+   "todo": 0.0,
+   "working": 40.9,
+   "done": 45.4
+  },
+  "shapes.0": {
+   "todo": 0.0,
+   "working": 40.9,
+   "done": 43.9
+  },
+  "timer.0": {
+   "todo": 0.0,
+   "working": 40.9,
+   "done": 57.6
+  },
+  "dresser.0": {
+   "todo": 0.0,
+   "working": 40.9,
+   "done": 53.0
+  },
+  "placer.0": {
+   "todo": 0.0,
+   "working": 40.9,
+   "done": 54.5
+  },
+  "check_reader.0": {
+   "todo": 0.0,
+   "working": 53.0,
+   "done": 56.0,
+   "check": 57.6
+  },
+  "check_layout.0": {
+   "todo": 0.0,
+   "done": 40.9
+  },
+  "check_colour.0": {
+   "todo": 0.0,
+   "working": 45.4,
+   "done": 48.4
+  },
+  "check_motion.0": {
+   "todo": 0.0,
+   "working": 56.0,
+   "done": 57.6
+  },
+  "check_shapes.0": {
+   "todo": 0.0,
+   "working": 43.9,
+   "done": 49.9
+  },
+  "check_picture.0": {
+   "todo": 0.0,
+   "working": 57.6,
+   "check": 68.4,
+   "done": 77.5
+  },
+  "code_check.0": {
+   "todo": 0.0,
+   "check": 57.6,
+   "done": 77.5
+  },
+  "builder.0": {
+   "todo": 0.0,
+   "working": 89.7,
+   "done": 94.3
+  }
+ },
+ "steps": {
+  "cutter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "29 units, 128 words, 46.11 s",
+   "error": ""
+  },
+  "orchestrator.0": {
+   "state": "done",
+   "credits": 90,
+   "seconds": 29,
+   "said": null,
+   "error": ""
+  },
+  "ups.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "4 passed up",
+   "error": ""
+  },
+  "verifier.0": {
+   "state": "done",
+   "credits": 110,
+   "seconds": 11,
+   "said": null,
+   "error": ""
+  },
+  "merge.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "4 decisions from the stronger planner",
+   "error": ""
+  },
+  "sorter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "called: reader (24), colour (4), motion (1), shapes (1), picture (21)",
+   "error": ""
+  },
+  "reader.0": {
+   "state": "done",
+   "credits": 7,
+   "seconds": 32,
+   "said": null,
+   "error": ""
+  },
+  "motion.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 14,
+   "said": null,
+   "error": ""
+  },
+  "layout.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": null,
+   "error": ""
+  },
+  "colour.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 4,
+   "said": null,
+   "error": ""
+  },
+  "shapes.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 3,
+   "said": null,
+   "error": ""
+  },
+  "timer.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 20,
+   "said": null,
+   "error": ""
+  },
+  "dresser.0": {
+   "state": "done",
+   "credits": 3,
+   "seconds": 23,
+   "said": null,
+   "error": ""
+  },
+  "placer.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 14,
+   "said": null,
+   "error": ""
+  },
+  "check_reader.0": {
+   "state": "done",
+   "credits": 4,
+   "seconds": 17,
+   "said": "The reader tables now match every director line. Phrase 19's key word is back to \"No\", as the director asked, and its volume stays loud. Each quiet phrase (4, 6, 9, 18) is marked quiet, and the other phrases carry the key words and loud volumes the director specified.",
+   "error": ""
+  },
+  "check_layout.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": null,
+   "error": ""
+  },
+  "check_colour.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 4,
+   "said": "All four colour entries match the director's lines. Phrase 1 and phrase 23 use the night set as the opening and return look, phrase 5 uses black for the turn to a warning look, and phrase 12 uses blue for the fresh, brighter set. Black is a defensible choice for a colder warning, so I did not flag it.",
+   "error": ""
+  },
+  "check_motion.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 2,
+   "said": "Phrase 12 matches the director's line. The phrase enters by a cut, and the key word 'split' comes in with a drop and then performs the split act, so the motion shows the word splitting in two. No change is needed.",
+   "error": ""
+  },
+  "check_shapes.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 6,
+   "said": "The shapes table for phrase 11 meets the director's line. It is a filling bar from 0 to 0.33, tied to 'third', so it fills to about one third and leaves the rest empty. No changes are needed.",
+   "error": ""
+  },
+  "check_picture.0": {
+   "state": "done",
+   "credits": 3,
+   "seconds": 16,
+   "said": "All 22 phrases in the picture tables match the director's lines. Phrase 24 now ticks the first square on 'more' and the next two from 'days' on, as the director asked. Phrases 6, 11 and 18 are not in the order, so they have no entries.",
+   "error": ""
+  },
+  "code_check.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "3 faults in the tables",
+   "error": ""
+  },
+  "builder.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 5,
+   "said": "18 words twice or left over at first, 0 after repair; 0 other faults",
+   "error": ""
+  }
+ },
+ "says": [
+  [
+   "Code checks the tables",
+   "phrase 16 \"One block left about thirty-seven percent remembered.\": blocks needs \"values\" as numbers\nphrase 17 \"Spread out, about forty-seven percent. Those are averages.\": blocks needs \"values\" as numbers\nI sent it back to Picture dresser. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 19 \"No promise for your exam.\": the key 'No' is not a word of the phrase that can carry it\nI sent it back to Reader. Nothing for you to do."
+  ],
+  [
+   "Picture dresser",
+   "I was sent this back and left my work as it is:\n- phrase 16 \"One block left about thirty-seven percent remembered.\": blocks needs \"values\" as numbers\n- phrase 17 \"Spread out, about forty-seven percent. Those are averages.\": blocks needs \"values\" as numbers\nCode checks the tables looks at it once more."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 16 \"One block left about thirty-seven percent remembered.\": blocks needs \"values\" as numbers\nphrase 17 \"Spread out, about forty-seven percent. Those are averages.\": blocks needs \"values\" as numbers\nI sent it back to Picture dresser. Nothing for you to do."
+  ],
+  [
+   "Reviewer of reader",
+   "The key word for phrase 19 was changed from \"No\" to \"promise\", but the director's line names \"No\" as the key word for this clear denial.\nI sent it back to Reader. Nothing for you to do."
+  ],
+  [
+   "Reviewer of picture",
+   "The director wants the first square ticked on 'more' and the other two ticked one by one from 'days' on, but the timer gives only two trigger points, so the second square has no separate tick.\nI sent it back to Picture timer. Nothing for you to do."
+  ],
+  [
+   "Picture dresser",
+   "I was sent this back and left my work as it is:\n- phrase 16 \"One block left about thirty-seven percent remembered.\": blocks needs \"values\" as numbers\n- phrase 17 \"Spread out, about forty-seven percent. Those are averages.\": blocks needs \"values\" as numbers\nCode checks the tables looks at it once more."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 19 \"No promise for your exam.\": the key 'No' is not a word of the phrase that can carry it\nI sent it back to Reader. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "Still there after two corrections, so I do not send it back again:\n- phrase 16 \"One block left about thirty-seven percent remembered.\": blocks needs \"values\" as numbers\n- phrase 17 \"Spread out, about forty-seven percent. Those are averages.\": blocks needs \"values\" as numbers\nIt stays like this unless you write a note on the work of Picture dresser."
+  ],
+  [
+   "Code checks the tables",
+   "Still there after two corrections, so I do not send it back again:\n- phrase 16 \"One block left about thirty-seven percent remembered.\": blocks needs \"values\" as numbers\n- phrase 17 \"Spread out, about forty-seven percent. Those are averages.\": blocks needs \"values\" as numbers\nIt stays like this unless you write a note on the work of Picture dresser."
+  ],
+  [
+   "Reviewer of reader",
+   "The key word is set to \"promise\", but the director's line names \"No\" as the key word, the clear denial, and the earlier review had restored it to \"No\".\nI sent it back to Reader. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "Still there after two corrections, so I do not send it back again:\n- phrase 16 \"One block left about thirty-seven percent remembered.\": blocks needs \"values\" as numbers\n- phrase 17 \"Spread out, about forty-seven percent. Those are averages.\": blocks needs \"values\" as numbers\n- phrase 19 \"No promise for your exam.\": the key 'No' is not a word of the phrase that can carry it\nIt stays like this unless you write a note on the work of Picture dresser, Reader."
+  ],
+  [
+   "Builds the screens",
+   "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note."
+  ]
+ ]
+}

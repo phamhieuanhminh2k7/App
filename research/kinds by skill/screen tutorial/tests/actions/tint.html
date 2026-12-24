@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Tint photo editor</title><style>
+*{box-sizing:border-box;margin:0}body{font:17px "Segoe UI",sans-serif;color:#e9ecf4;background:#171a22;width:100vw;height:100vh;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:12px;user-select:none}
+header{display:flex;align-items:center;gap:8px}header b{font-size:21px;margin-right:auto}button,select{font:inherit;color:inherit;background:#272c39;border:1px solid #3a4153;border-radius:8px;padding:7px 12px;cursor:pointer}button:hover{background:#353c4f}.main{background:#e8794a;border-color:#e8794a;color:#fff}
+#photo{height:250px;border-radius:12px;position:relative;overflow:hidden;background:linear-gradient(#5fa8e8,#cfe6f5 60%,#f6d9a6);flex:none}#photo i{position:absolute;display:block}
+#sun{width:70px;height:70px;border-radius:50%;background:#ffe27a;right:90px;top:40px;box-shadow:0 0 40px #ffe27a}#m1{left:-40px;bottom:40px;width:420px;height:150px;background:#5d7390;clip-path:polygon(0 100%,45% 0,100% 100%)}#m2{right:-40px;bottom:40px;width:420px;height:115px;background:#46607a;clip-path:polygon(0 100%,55% 0,100% 100%)}#lake{left:0;right:0;bottom:0;height:45px;background:#2f6c86}
+.row{display:grid;grid-template-columns:120px 1fr 56px;align-items:center;gap:10px}.row output{text-align:right}input[type=range]{width:100%;accent-color:#e8794a;height:26px}
+.line{display:flex;gap:10px;align-items:center}
+#layers{display:flex;gap:8px}#layers div{flex:1;background:#272c39;border:1px solid #3a4153;border-radius:8px;padding:10px;text-align:center;cursor:grab}
+#bar{height:10px;background:#272c39;border-radius:5px;overflow:hidden;visibility:hidden}#bar i{display:block;height:100%;width:0;background:#e8794a}
+#note{font-size:18px;color:#8fe0a8;min-height:24px}
+#pal{position:fixed;left:90px;right:90px;top:90px;background:#222736;border:1px solid #454d63;border-radius:12px;box-shadow:0 20px 50px #0008;padding:12px;display:none;flex-direction:column;gap:6px}#pal.open{display:flex}#pal input{font:inherit;padding:9px;border-radius:8px;border:1px solid #454d63;background:#171a22;color:inherit}
+</style></head><body>
+<header><b>Tint</b><button id="back">Board</button><button id="reset">Reset</button><button class="main" id="export">Export</button></header>
+<div id="photo"><i id="sun"></i><i id="m1"></i><i id="m2"></i><i id="lake"></i></div>
+<div class="row"><span>Brightness</span><input type="range" id="bright" min="50" max="150" value="100"><output id="obright">100</output></div>
+<div class="row"><span>Warmth</span><input type="range" id="warm" min="0" max="100" value="0"><output id="owarm">0</output></div>
+<div class="line"><span>Look</span><select id="look"><option>Natural</option><option>Black and white</option><option>Faded film</option></select></div>
+<div id="layers"><div draggable="true" id="lsky">Sky</div><div draggable="true" id="lhill">Hills</div><div draggable="true" id="lwater">Water</div></div>
+<div id="bar"><i></i></div><div id="note"></div>
+<div id="pal"><input id="cmd" placeholder="Type a command"><button>Flip photo</button><button>Crop square</button></div>
+<script>
+const $=id=>document.getElementById(id),p=$("photo"),hist=[];
+function paint(){const l=$("look").value;p.style.filter=`brightness(${$("bright").value}%) sepia(${$("warm").value}%) ${l==="Black and white"?"grayscale(1)":l==="Faded film"?"contrast(.7) saturate(.6)":""}`;$("obright").textContent=$("bright").value;$("owarm").textContent=$("warm").value}
+for(const id of ["bright","warm","look"]){const e=$(id);let was=e.value;e.addEventListener("input",paint);e.addEventListener("change",()=>{hist.push([id,was]);was=e.value;paint()})}
+$("reset").onclick=()=>{$("bright").value=100;$("warm").value=0;$("look").value="Natural";paint();$("note").textContent=""};
+addEventListener("keydown",e=>{if(e.ctrlKey&&e.key==="z"){e.preventDefault();const h=hist.pop();if(h){$(h[0]).value=h[1];paint();$("note").textContent="Undone"}}
+ if(e.ctrlKey&&e.key==="k"){e.preventDefault();$("pal").classList.add("open");$("cmd").focus()}if(e.key==="Escape")$("pal").classList.remove("open")});
+$("cmd").onkeydown=e=>{if(e.key==="Enter"){const q=e.target.value.toLowerCase();if(q.startsWith("flip"))p.style.transform="scaleX(-1)";$("pal").classList.remove("open");$("note").textContent="Done: "+q}};
+$("export").onclick=()=>{$("bar").style.visibility="visible";const i=$("bar").firstChild;let n=0;const t=setInterval(()=>{n+=2;i.style.width=n+"%";if(n>=100){clearInterval(t);$("note").textContent="Saved to your pictures"}},50)};
+let from=null;for(const d of $("layers").children){d.addEventListener("dragstart",e=>{from=d;e.dataTransfer.setData("text",d.id)});d.addEventListener("dragover",e=>e.preventDefault());d.addEventListener("drop",e=>{e.preventDefault();if(from&&from!==d)d.parentNode.insertBefore(from,d);$("note").textContent="Order changed"})}
+$("back").onclick=()=>{location.href="board.html"};
+</script></body></html>

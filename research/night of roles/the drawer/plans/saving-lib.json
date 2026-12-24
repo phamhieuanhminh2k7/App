@@ -1,0 +1,165 @@
+{
+ "palette": "green",
+ "drawings": [
+  {
+   "name": "moneyjar",
+   "what": "one huge clear glass jar with an open top, front view",
+   "reuse": false,
+   "states": [
+    {
+     "name": "empty",
+     "seen": "jar fills the picture, completely empty, one banknote hovering above its open mouth"
+    },
+    {
+     "name": "one",
+     "seen": "the single banknote lies flat on the jar's bottom, all the space above it empty"
+    },
+    {
+     "name": "twelve",
+     "seen": "twelve banknotes in a neat flat pile on the bottom, reaching one eighth of jar height"
+    }
+   ],
+   "moves": "the banknote drops in and settles, then eleven more drop quickly onto it",
+   "label": "",
+   "at": [
+    [
+     0,
+     18,
+     "big"
+    ]
+   ],
+   "goes": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     17
+    ]
+   ]
+  },
+  {
+   "name": "plant",
+   "what": "potted plant that grows round gold coins instead of flowers",
+   "reuse": true,
+   "states": [
+    {
+     "name": "onecoin",
+     "seen": "pot with one straight stem and one large coin at its tip, no branches"
+    },
+    {
+     "name": "branch",
+     "seen": "a side stem grows out of the large coin and carries a second, medium coin"
+    },
+    {
+     "name": "crowded",
+     "seen": "the medium coin has sprouted stems too, with five small coins fanned around the plant"
+    }
+   ],
+   "moves": "stems push out of the coins and new coins swell open at their tips",
+   "label": "",
+   "at": [
+    [
+     19,
+     30,
+     "big"
+    ]
+   ],
+   "goes": [
+    [
+     1,
+     27
+    ],
+    [
+     2,
+     30
+    ]
+   ]
+  },
+  {
+   "name": "column",
+   "what": "one straight column of thick coins beside a small standing person",
+   "reuse": false,
+   "states": [
+    {
+     "name": "short",
+     "seen": "column of three coins, only knee-high to the person, wide empty space above"
+    },
+    {
+     "name": "tall",
+     "seen": "column of eighteen coins fills the full picture height, all one pale color, person tiny beside it"
+    },
+    {
+     "name": "yours",
+     "seen": "same tall column, bottom five coins solid dark green, the thirteen above only thin empty outlines"
+    },
+    {
+     "name": "grown",
+     "seen": "bottom five coins still dark green, the thirteen above now solid shining gold with short rays"
+    }
+   ],
+   "moves": "coins pile up from the top, then the lower part colors in, then gold fills upward",
+   "label": "",
+   "at": [
+    [
+     31,
+     56,
+     "big"
+    ]
+   ],
+   "goes": [
+    [
+     1,
+     40
+    ],
+    [
+     2,
+     46
+    ],
+    [
+     3,
+     54
+    ]
+   ]
+  },
+  {
+   "name": "snowball",
+   "what": "snowball rolling down one steep snowy hill, high left to low right",
+   "reuse": true,
+   "states": [
+    {
+     "name": "small",
+     "seen": "tiny snowball at the very top left of the hill, long empty slope below it"
+    },
+    {
+     "name": "medium",
+     "seen": "snowball as tall as a third of the picture, halfway down, wide track behind it"
+    },
+    {
+     "name": "giant",
+     "seen": "huge snowball at the bottom right fills over half the picture, hill mostly hidden behind it"
+    }
+   ],
+   "moves": "the ball rolls down the slope from left to right, growing as it goes",
+   "label": "",
+   "at": [
+    [
+     57,
+     61,
+     "big"
+    ]
+   ],
+   "goes": [
+    [
+     1,
+     59
+    ],
+    [
+     2,
+     61
+    ]
+   ]
+  }
+ ]
+}

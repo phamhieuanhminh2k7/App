@@ -1,0 +1,21 @@
+{
+ "run": "1.1",
+ "fix": "b",
+ "wish_met": true,
+ "faults_left": [],
+ "forced": [],
+ "routed": null,
+ "looked": [
+  "cast",
+  "words"
+ ],
+ "changed": [
+  "cast",
+  "words"
+ ],
+ "silent": {},
+ "clock": 6.869999885559082,
+ "kill2_moved": 0.0,
+ "dollars": 0.02203,
+ "calls": 1
+}

@@ -1,0 +1,10 @@
+{
+ "changes_a_minute": 24,
+ "pictures": 9,
+ "longest_s": 7.2,
+ "faults": [
+  "32.7 s one_object: 'pages,' over the pile-of-paper",
+  "43.9 s one_object: words on words 'page' / 'does.'",
+  "43.9 s one_object: 'does.' over the pile-of-paper"
+ ]
+}

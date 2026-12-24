@@ -1,0 +1,1 @@
+{"1":{"slant":9},"2":{"slant":null},"3":{"a":"talk","obj":null},"7":{"slant":43},"9":{"slant":48},"11":{"slant":62},"12":{"a":"one_object","obj":"phone-blank-screen"},"14":{"a":"still_place","obj":"desk-with-computer","slant":null},"16":{"a":"punch_in","obj":null}}

@@ -1,0 +1,7 @@
+[
+ {
+  "type": "does not build",
+  "screen": 6,
+  "text": "Wrong: screen 6: '512' stands where the voice says 'add' (word 20). Every spoken word has to stand on a screen once, in order; words nobody speaks go into a line with \"show\""
+ }
+]

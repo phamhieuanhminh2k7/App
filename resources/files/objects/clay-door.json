@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "clay-door.png",
+  "picture": [
+   850,
+   1024
+  ],
+  "stands": [
+   356.8,
+   897.6
+  ],
+  "object": [
+   86,
+   63,
+   631,
+   918
+  ],
+  "faces": "almost straight at the viewer"
+ },
+ "turned": {
+  "file": "clay-door-turned.png",
+  "picture": [
+   880,
+   1024
+  ],
+  "stands": [
+   365.5,
+   868.6
+  ],
+  "object": [
+   63,
+   63,
+   590,
+   924
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

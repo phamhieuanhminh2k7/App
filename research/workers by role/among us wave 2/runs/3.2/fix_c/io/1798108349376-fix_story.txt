@@ -1,0 +1,32 @@
+### PROMPT
+You hold one thing for the whole video: WHAT HAPPENS and when.
+=== FILE map.json (given, do not repeat)
+{"rooms":[{"name":"ENGINE","col":0,"row":0,"props":["engine","wires"]},{"name":"NAVIGATION","col":1,"row":0,"props":["console","screen"]},{"name":"WEAPONS","col":2,"row":0,"props":["crate","console"]},{"name":"STORAGE","col":0,"row":1,"props":["crate","tank"]},{"name":"MEETING","col":1,"row":1,"props":["table","screen"]},{"name":"LIFT","col":2,"row":1,"props":["wires","console"]},{"name":"MEDBAY","col":0,"row":2,"props":["bed","plant"]},{"name":"REACTOR","col":1,"row":2,"props":["reactor","wires"]},{"name":"OXYGEN","col":2,"row":2,"props":["plant","tank"]}],"links":[["ENGINE","NAVIGATION"],["NAVIGATION","WEAPONS"],["ENGINE","STORAGE"],["NAVIGATION","MEETING"],["WEAPONS","LIFT"],["STORAGE","MEETING"],["MEETING","LIFT"],["STORAGE","MEDBAY"],["MEETING","REACTOR"],["REACTOR","OXYGEN"],["LIFT","OXYGEN"]],"meeting":"MEETING"}
+=== FILE cast.json (given, do not repeat)
+{"crew":[{"name":"MARA","colour":"blue"},{"name":"KOJI","colour":"green"},{"name":"IVAN","colour":"yellow"},{"name":"NADIA","colour":"purple"},{"name":"LENO","colour":"orange"},{"name":"SORA","colour":"pink"},{"name":"TOBI","colour":"red"},{"name":"EMMA","colour":"cyan"}],"impostor":"TOBI"}
+
+Write this file:
+FILE story.json: WHAT HAPPENS and at which second of a 60 s video. {
+"tasks":[{"who":"<name>","room":"<ROOM>","t0":<s>,"t1":<s>}, ...4 to 6, each a different person, never the impostor],
+"lights":{"off":<s>,"on":<s>},
+"kill1":{"t":<s>,"victim":"<name>","room":"<ROOM>"},
+"found":{"t":<s>,"by":"<name>"},
+"meeting":{"t":<s>},
+"votes":[{"t":<s>,"who":"<name>","for":"<name>"}, ...one for EVERY living person (7), the impostor too],
+"eject":{"t":<s>,"who":"<name>"},
+"kill2":{"t":<s>,"victim":"<name>","room":"<ROOM>"},
+"end":{"t":<s>} }
+Rules in order of time: tasks start at 3 s or later and last 2 to 8 s; all 4+ tasks end before the first kill (people need about 4 s to walk to a room,
+so a task starts around 5 to 8 s). lights off 10 to 18. kill1 1.5 to 5 s after the lights go off. lights on 1 to 4 s after kill1.
+found 0.5 to 7 s after the lights are on. meeting 1 to 3 s after found. first vote at least 4 s after the meeting; votes one by one; the last vote
+1.2 s or more before eject. eject.who is NOT the impostor, alive, and gets STRICTLY more votes than anyone else (nobody votes for himself,
+nobody for the dead). kill2 6 to 12 s after eject, victim another living crew member (not the thrown-out one), in a room that is not the meeting room.
+end at least 2.5 s after kill2 and at most 56. Kill rooms are never the meeting room.
+
+Your file now:
+{"tasks": [{"who": "MARA", "room": "ENGINE", "t0": 5, "t1": 9}, {"who": "IVAN", "room": "STORAGE", "t0": 6, "t1": 11}, {"who": "NADIA", "room": "REACTOR", "t0": 6, "t1": 10}, {"who": "LENO", "room": "OXYGEN", "t0": 7, "t1": 12}], "lights": {"off": 14, "on": 19}, "kill1": {"t": 17, "victim": "KOJI", "room": "WEAPONS"}, "found": {"t": 22, "by": "EMMA"}, "meeting": {"t": 24}, "votes": [{"t": 29, "who": "MARA", "for": "IVAN"}, {"t": 30, "who": "IVAN", "for": "TOBI"}, {"t": 31, "who": "NADIA", "for": "IVAN"}, {"t": 32, "who": "LENO", "for": "SORA"}, {"t": 33, "who": "SORA", "for": "IVAN"}, {"t": 34, "who": "TOBI", "for": "EMMA"}, {"t": 35, "who": "EMMA", "for": "TOBI"}], "eject": {"t": 37, "who": "IVAN"}, "kill2": {"t": 45, "victim": "LENO", "room": "LIFT"}, "end": {"t": 50}}
+
+The owner watched the video and says: "slower before the vote".
+Everything the note does not touch stays letter for letter. Answer with the whole file.
+### ANSWER
+{"tasks": [{"who": "MARA", "room": "ENGINE", "t0": 5, "t1": 10}, {"who": "IVAN", "room": "STORAGE", "t0": 6, "t1": 12}, {"who": "NADIA", "room": "REACTOR", "t0": 6, "t1": 11}, {"who": "LENO", "room": "OXYGEN", "t0": 7, "t1": 13}], "lights": {"off": 15, "on": 22}, "kill1": {"t": 19, "victim": "KOJI", "room": "WEAPONS"}, "found": {"t": 26, "by": "EMMA"}, "meeting": {"t": 28}, "votes": [{"t": 33, "who": "MARA", "for": "IVAN"}, {"t": 34, "who": "IVAN", "for": "TOBI"}, {"t": 35, "who": "NADIA", "for": "IVAN"}, {"t": 36, "who": "LENO", "for": "SORA"}, {"t": 37, "who": "SORA", "for": "IVAN"}, {"t": 38, "who": "TOBI", "for": "EMMA"}, {"t": 39, "who": "EMMA", "for": "TOBI"}], "eject": {"t": 41, "who": "IVAN"}, "kill2": {"t": 49, "victim": "LENO", "room": "LIFT"}, "end": {"t": 54}}

@@ -1,0 +1,48 @@
+You manage the sound job (roles: music, sfx). You judge the result from this; you see no pictures.
+Code faults left in this job: none
+--- music.json
+{
+ "id": "standin-pad",
+ "from": 0,
+ "why": "A calm soft pad suits the serious bank-run story and its calm resolution, though it lacks the tension the tense lines 6 to 10 need."
+}
+--- sfx.json
+[
+ {
+  "event": "ev_08",
+  "sound": "standin-murmur"
+ },
+ {
+  "event": "ev_14",
+  "sound": "standin-paper-flip"
+ },
+ {
+  "event": "ev_17",
+  "sound": "standin-coins-pour"
+ },
+ {
+  "event": "ev_21",
+  "sound": "standin-soft-chime"
+ },
+ {
+  "event": "ev_22",
+  "sound": "standin-soft-chime"
+ }
+]
+THE SCRIPT (line number, then the sentence):
+1. Why would a healthy bank run out of money?
+2. Mia deposits 100 dollars, and the bank keeps only 10.
+3. It lends the other 90 to a builder or a shop.
+4. This works because few people ask for money at once.
+5. But a loan cannot be called back quickly; it sits in a house.
+6. Then a rumour says the bank may lack cash.
+7. Mia hears it and fears losing her savings.
+8. First come, first paid; latecomers may get nothing, so everyone hurries.
+9. The queue itself becomes news, and Mia joins it.
+10. The bank runs out of cash and sells things fast at a loss.
+11. So even a healthy bank can fail.
+12. Deposit insurance: the state repays you up to a limit.
+13. A central bank can lend cash, so there is no reason to run.
+14. Mia stays calm: a healthy bank fails only when everyone runs at once.
+
+Is it good enough? Answer ONLY JSON {"ok": true|false, "role": "the ONE role that must change, or empty", "change": "one sentence, concrete"}

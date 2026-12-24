@@ -1,0 +1,15 @@
+You are the agent "shape_of_many": many tiny grey figures form one shape (infinity, arrow up, question mark, circle); for endless, everyone, again and again.
+You only fill in settings; code draws, places and times everything. For EACH piece below give an object with exactly these keys:
+{"shape": one of infinity|arrow|question|circle; "on": an integer: the number written before the word (17, not seventeen) (on which the thing is seen to happen)}
+Objects that exist: standing-man, standing-woman, group-of-three, crowd, army-in-rows, infinity-of-people, office-tower, pile-of-paper, name-badge, phone-blank-screen, desk-with-computer, coin-stacks, light-bulb
+Words shown must come from what is said (or from a MUST line); invent no fact. "on" is the word on which the thing should be SEEN.
+
+piece 12: words 57:Every 58:time 59:somebody 60:asked 61:me 62:a 63:question,
+   the director wants: many tiny grey figures gather into one question mark
+   object: standing-man
+   MUST: tiny figures start gathering on word 59
+   MUST: the question mark is complete on word 63
+
+Answer with only JSON: {"<piece number>": {...}, ...} for the pieces 12.
+
+Your last answer was refused: the reviewer: The question mark's completion on word 63 is not set; the submitted settings only give the gathering start on word 59.. Answer again.

@@ -1,0 +1,1719 @@
+{
+ "detour": {
+  "facts": [
+   {
+    "fact": "Shanghai-Rotterdam via Suez",
+    "value": "10,600 nmi = 19,631 km, about 27 days at 16 knots, no port calls (about 35 with calls)",
+    "mark": "PAGE SAYS",
+    "source": "https://porteconomicsmanagement.org/routing-options-shanghai-rotterdam/"
+   },
+   {
+    "fact": "Shanghai-Rotterdam via Cape",
+    "value": "13,800 nmi = 25,558 km, about 35 days at 16 knots",
+    "mark": "PAGE SAYS",
+    "source": "https://porteconomicsmanagement.org/routing-options-shanghai-rotterdam/"
+   },
+   {
+    "fact": "extra by the Cape",
+    "value": "5,926 km, 8 days",
+    "mark": "WORKED OUT",
+    "source": "25,558-19,631; 35-27"
+   },
+   {
+    "fact": "Suez Canal length",
+    "value": "193.3 km",
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/Suez_Canal"
+   },
+   {
+    "fact": "Suez Canal opened",
+    "value": "17 November 1869",
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/Suez_Canal"
+   },
+   {
+    "fact": "share of world trade through Suez",
+    "value": "12-15% in 2023 (search summary of UNCTAD, Feb 2024)",
+    "mark": "PAGE SAYS",
+    "source": "https://unctad.org/news/red-sea-black-sea-and-panama-canal-unctad-raises-alarm-global-trade-disruptions"
+   }
+  ],
+  "route_suez": [
+   {
+    "lon": 121.5,
+    "lat": 31.35,
+    "place": "Shanghai Yangtze mouth"
+   },
+   {
+    "lon": 122.45,
+    "lat": 31.1,
+    "place": "East China Sea off Yangtze"
+   },
+   {
+    "lon": 123.0,
+    "lat": 29.5,
+    "place": "off Zhoushan"
+   },
+   {
+    "lon": 121.5,
+    "lat": 26.5,
+    "place": "off Fujian"
+   },
+   {
+    "lon": 119.8,
+    "lat": 24.8,
+    "place": "Taiwan Strait"
+   },
+   {
+    "lon": 118.5,
+    "lat": 22.8,
+    "place": "Taiwan Strait south exit"
+   },
+   {
+    "lon": 114.5,
+    "lat": 19.0,
+    "place": "South China Sea"
+   },
+   {
+    "lon": 111.5,
+    "lat": 13.0,
+    "place": "off Vietnam"
+   },
+   {
+    "lon": 107.0,
+    "lat": 6.0,
+    "place": "South China Sea southwest"
+   },
+   {
+    "lon": 104.8,
+    "lat": 1.45,
+    "place": "east entrance Singapore Strait"
+   },
+   {
+    "lon": 104.1,
+    "lat": 1.25,
+    "place": "Singapore Strait"
+   },
+   {
+    "lon": 103.6,
+    "lat": 1.13,
+    "place": "Singapore Strait west"
+   },
+   {
+    "lon": 102.0,
+    "lat": 2.0,
+    "place": "Malacca Strait"
+   },
+   {
+    "lon": 100.3,
+    "lat": 3.3,
+    "place": "Malacca Strait"
+   },
+   {
+    "lon": 98.0,
+    "lat": 5.2,
+    "place": "Malacca northwest"
+   },
+   {
+    "lon": 95.0,
+    "lat": 6.1,
+    "place": "north of Sumatra"
+   },
+   {
+    "lon": 88.0,
+    "lat": 5.7,
+    "place": "Indian Ocean"
+   },
+   {
+    "lon": 80.5,
+    "lat": 5.6,
+    "place": "south of Sri Lanka"
+   },
+   {
+    "lon": 73.0,
+    "lat": 8.0,
+    "place": "between Maldives and Lakshadweep"
+   },
+   {
+    "lon": 60.0,
+    "lat": 12.5,
+    "place": "Arabian Sea"
+   },
+   {
+    "lon": 53.0,
+    "lat": 13.0,
+    "place": "north of Socotra"
+   },
+   {
+    "lon": 48.0,
+    "lat": 12.2,
+    "place": "Gulf of Aden"
+   },
+   {
+    "lon": 44.0,
+    "lat": 12.0,
+    "place": "Gulf of Aden west"
+   },
+   {
+    "lon": 43.35,
+    "lat": 12.6,
+    "place": "Bab el Mandeb"
+   },
+   {
+    "lon": 42.6,
+    "lat": 14.0,
+    "place": "Red Sea"
+   },
+   {
+    "lon": 39.8,
+    "lat": 18.5,
+    "place": "Red Sea"
+   },
+   {
+    "lon": 37.0,
+    "lat": 23.0,
+    "place": "Red Sea"
+   },
+   {
+    "lon": 34.6,
+    "lat": 27.0,
+    "place": "Red Sea north"
+   },
+   {
+    "lon": 33.8,
+    "lat": 27.9,
+    "place": "Strait of Gubal"
+   },
+   {
+    "lon": 33.1,
+    "lat": 28.7,
+    "place": "Gulf of Suez"
+   },
+   {
+    "lon": 32.56,
+    "lat": 29.9,
+    "place": "Suez south entrance"
+   },
+   {
+    "lon": 32.57,
+    "lat": 30.25,
+    "place": "Bitter Lakes"
+   },
+   {
+    "lon": 32.3,
+    "lat": 30.6,
+    "place": "Ismailia"
+   },
+   {
+    "lon": 32.31,
+    "lat": 31.28,
+    "place": "Port Said"
+   },
+   {
+    "lon": 30.0,
+    "lat": 32.6,
+    "place": "off Nile delta"
+   },
+   {
+    "lon": 24.0,
+    "lat": 34.2,
+    "place": "south of Crete"
+   },
+   {
+    "lon": 16.0,
+    "lat": 35.5,
+    "place": "east of Malta"
+   },
+   {
+    "lon": 11.5,
+    "lat": 37.3,
+    "place": "Strait of Sicily"
+   },
+   {
+    "lon": 8.0,
+    "lat": 37.8,
+    "place": "off Tunisia"
+   },
+   {
+    "lon": 2.0,
+    "lat": 36.9,
+    "place": "off Algeria"
+   },
+   {
+    "lon": -2.0,
+    "lat": 36.2,
+    "place": "Alboran Sea"
+   },
+   {
+    "lon": -5.55,
+    "lat": 35.95,
+    "place": "Strait of Gibraltar"
+   },
+   {
+    "lon": -7.5,
+    "lat": 36.0,
+    "place": "Gulf of Cadiz"
+   },
+   {
+    "lon": -9.6,
+    "lat": 36.8,
+    "place": "off Cape St Vincent"
+   },
+   {
+    "lon": -10.0,
+    "lat": 39.5,
+    "place": "off Portugal"
+   },
+   {
+    "lon": -9.9,
+    "lat": 43.4,
+    "place": "off Finisterre"
+   },
+   {
+    "lon": -6.0,
+    "lat": 48.3,
+    "place": "off Ushant"
+   },
+   {
+    "lon": -3.0,
+    "lat": 49.6,
+    "place": "English Channel"
+   },
+   {
+    "lon": 1.45,
+    "lat": 51.0,
+    "place": "Dover Strait"
+   },
+   {
+    "lon": 2.8,
+    "lat": 51.7,
+    "place": "southern North Sea"
+   },
+   {
+    "lon": 4.05,
+    "lat": 51.98,
+    "place": "Rotterdam Maasvlakte"
+   }
+  ],
+  "route_cape": [
+   {
+    "lon": 121.5,
+    "lat": 31.35,
+    "place": "Shanghai Yangtze mouth"
+   },
+   {
+    "lon": 122.45,
+    "lat": 31.1,
+    "place": "East China Sea off Yangtze"
+   },
+   {
+    "lon": 123.0,
+    "lat": 29.5,
+    "place": "off Zhoushan"
+   },
+   {
+    "lon": 121.5,
+    "lat": 26.5,
+    "place": "off Fujian"
+   },
+   {
+    "lon": 119.8,
+    "lat": 24.8,
+    "place": "Taiwan Strait"
+   },
+   {
+    "lon": 118.5,
+    "lat": 22.8,
+    "place": "Taiwan Strait south exit"
+   },
+   {
+    "lon": 114.5,
+    "lat": 19.0,
+    "place": "South China Sea"
+   },
+   {
+    "lon": 111.5,
+    "lat": 13.0,
+    "place": "off Vietnam"
+   },
+   {
+    "lon": 107.0,
+    "lat": 6.0,
+    "place": "South China Sea southwest"
+   },
+   {
+    "lon": 104.8,
+    "lat": 1.45,
+    "place": "east entrance Singapore Strait"
+   },
+   {
+    "lon": 104.1,
+    "lat": 1.25,
+    "place": "Singapore Strait"
+   },
+   {
+    "lon": 103.6,
+    "lat": 1.13,
+    "place": "Singapore Strait west"
+   },
+   {
+    "lon": 102.0,
+    "lat": 2.0,
+    "place": "Malacca Strait"
+   },
+   {
+    "lon": 100.3,
+    "lat": 3.3,
+    "place": "Malacca Strait"
+   },
+   {
+    "lon": 98.0,
+    "lat": 5.2,
+    "place": "Malacca northwest"
+   },
+   {
+    "lon": 95.0,
+    "lat": 6.1,
+    "place": "north of Sumatra"
+   },
+   {
+    "lon": 80.0,
+    "lat": -6.0,
+    "place": "central Indian Ocean"
+   },
+   {
+    "lon": 60.0,
+    "lat": -24.0,
+    "place": "east of Mauritius side"
+   },
+   {
+    "lon": 45.0,
+    "lat": -31.0,
+    "place": "south of Madagascar"
+   },
+   {
+    "lon": 30.0,
+    "lat": -34.0,
+    "place": "off South African east coast"
+   },
+   {
+    "lon": 20.0,
+    "lat": -35.6,
+    "place": "off Cape Agulhas"
+   },
+   {
+    "lon": 17.5,
+    "lat": -34.5,
+    "place": "off Cape of Good Hope"
+   },
+   {
+    "lon": 10.0,
+    "lat": -22.0,
+    "place": "off Namibia"
+   },
+   {
+    "lon": 4.0,
+    "lat": -5.0,
+    "place": "Gulf of Guinea outer"
+   },
+   {
+    "lon": -8.0,
+    "lat": 3.0,
+    "place": "south of West Africa"
+   },
+   {
+    "lon": -17.0,
+    "lat": 10.0,
+    "place": "off Guinea"
+   },
+   {
+    "lon": -18.5,
+    "lat": 15.0,
+    "place": "off Dakar"
+   },
+   {
+    "lon": -18.0,
+    "lat": 22.0,
+    "place": "off Western Sahara"
+   },
+   {
+    "lon": -14.0,
+    "lat": 32.0,
+    "place": "off Morocco west of Canaries"
+   },
+   {
+    "lon": -10.8,
+    "lat": 38.5,
+    "place": "off Portugal"
+   },
+   {
+    "lon": -9.9,
+    "lat": 43.4,
+    "place": "off Finisterre"
+   },
+   {
+    "lon": -6.0,
+    "lat": 48.3,
+    "place": "off Ushant"
+   },
+   {
+    "lon": -3.0,
+    "lat": 49.6,
+    "place": "English Channel"
+   },
+   {
+    "lon": 1.45,
+    "lat": 51.0,
+    "place": "Dover Strait"
+   },
+   {
+    "lon": 2.8,
+    "lat": 51.7,
+    "place": "southern North Sea"
+   },
+   {
+    "lon": 4.05,
+    "lat": 51.98,
+    "place": "Rotterdam Maasvlakte"
+   }
+  ],
+  "route_mark": "FROM MEMORY (not checked against a coastline)"
+ },
+ "poland": {
+  "facts": [
+   {
+    "fact": "area 1919-39",
+    "value": "386,418 km2",
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/Territorial_changes_of_Poland_immediately_after_World_War_II"
+   },
+   {
+    "fact": "area after 1947",
+    "value": "312,679 km2",
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/Territorial_changes_of_Poland_immediately_after_World_War_II"
+   },
+   {
+    "fact": "net loss",
+    "value": "73,739 km2",
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/Territorial_changes_of_Poland_immediately_after_World_War_II"
+   },
+   {
+    "fact": "lost in the east",
+    "value": "about 179,000 km2",
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/Territorial_changes_of_Poland_immediately_after_World_War_II"
+   },
+   {
+    "fact": "gained in the west",
+    "value": "about 101,000 km2 (another: 103,788, Institute for Western Affairs; both seen in search summary only)",
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/Former_eastern_territories_of_Germany"
+   },
+   {
+    "fact": "western border moved",
+    "value": "more than 200 km; another says 200-300 km (search summary)",
+    "mark": "PAGE SAYS",
+    "source": "https://iz.poznan.pl/azzip/en/?p=16"
+   },
+   {
+    "fact": "middle of the country moved (from the outlines below)",
+    "value": "230 km west-northwest",
+    "mark": "WORKED OUT",
+    "source": "distance between area centroids of poland_1937 and the 1945 outline"
+   },
+   {
+    "fact": "Germans who fled or were expelled from lands now in Poland, by 1950",
+    "value": "about 8.1 million, about 7 million from former German lands (West German figures)",
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/Flight_and_expulsion_of_Germans_from_Poland_during_and_after_World_War_II"
+   },
+   {
+    "fact": "Poles moved from the Soviet republics 1945-46",
+    "value": "about 1.167 million (official)",
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/Polish_population_transfers_in_1944%E2%80%931946"
+   },
+   {
+    "fact": "Curzon line",
+    "value": "the 1945 eastern border roughly follows it, with departures of 5 to 8 km; Lwow stayed Soviet",
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/Curzon_Line"
+   },
+   {
+    "fact": "Oder-Neisse border",
+    "value": "follows the Oder and Lusatian Neisse, 472 km, Szczecin and Swinoujscie on the Polish side",
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/Oder%E2%80%93Neisse_line"
+   }
+  ],
+  "outline_1937_clockwise": [
+   {
+    "lon": 18.06,
+    "lat": 54.83,
+    "place": "Baltic coast at Piasnica mouth"
+   },
+   {
+    "lon": 18.4,
+    "lat": 54.8,
+    "place": "Puck coast"
+   },
+   {
+    "lon": 18.8,
+    "lat": 54.6,
+    "place": "Hel peninsula tip"
+   },
+   {
+    "lon": 18.55,
+    "lat": 54.52,
+    "place": "Gdynia"
+   },
+   {
+    "lon": 18.55,
+    "lat": 54.45,
+    "place": "Free City of Danzig border near Sopot"
+   },
+   {
+    "lon": 18.35,
+    "lat": 54.3,
+    "place": "Danzig border southwest"
+   },
+   {
+    "lon": 18.8,
+    "lat": 54.08,
+    "place": "near Tczew"
+   },
+   {
+    "lon": 18.83,
+    "lat": 53.85,
+    "place": "Vistula near Gniew"
+   },
+   {
+    "lon": 18.95,
+    "lat": 53.68,
+    "place": "north of Grudziadz"
+   },
+   {
+    "lon": 19.45,
+    "lat": 53.45,
+    "place": "near Ilawa (German side)"
+   },
+   {
+    "lon": 20.18,
+    "lat": 53.23,
+    "place": "Dzialdowo"
+   },
+   {
+    "lon": 20.9,
+    "lat": 53.28,
+    "place": "Chorzele"
+   },
+   {
+    "lon": 21.55,
+    "lat": 53.45,
+    "place": "Myszyniec area"
+   },
+   {
+    "lon": 22.45,
+    "lat": 53.55,
+    "place": "near Grajewo"
+   },
+   {
+    "lon": 22.75,
+    "lat": 53.9,
+    "place": "near Raczki"
+   },
+   {
+    "lon": 22.8,
+    "lat": 54.36,
+    "place": "Wizajny"
+   },
+   {
+    "lon": 23.2,
+    "lat": 54.25,
+    "place": "Punsk"
+   },
+   {
+    "lon": 23.55,
+    "lat": 53.98,
+    "place": "Kapciamiestis area"
+   },
+   {
+    "lon": 24.0,
+    "lat": 53.98,
+    "place": "near Druskininkai"
+   },
+   {
+    "lon": 24.6,
+    "lat": 54.18,
+    "place": "near Varena"
+   },
+   {
+    "lon": 24.85,
+    "lat": 54.65,
+    "place": "near Trakai"
+   },
+   {
+    "lon": 24.95,
+    "lat": 55.05,
+    "place": "near Sirvintos"
+   },
+   {
+    "lon": 25.6,
+    "lat": 55.2,
+    "place": "near Moletai-Svencionys"
+   },
+   {
+    "lon": 26.45,
+    "lat": 55.67,
+    "place": "Turmantas"
+   },
+   {
+    "lon": 26.65,
+    "lat": 55.7,
+    "place": "near Daugavpils"
+   },
+   {
+    "lon": 27.6,
+    "lat": 55.78,
+    "place": "Druja on the Daugava"
+   },
+   {
+    "lon": 28.15,
+    "lat": 55.58,
+    "place": "Dzisna"
+   },
+   {
+    "lon": 28.0,
+    "lat": 55.1,
+    "place": "east of Glebokie"
+   },
+   {
+    "lon": 27.25,
+    "lat": 54.15,
+    "place": "Radoszkowice"
+   },
+   {
+    "lon": 26.95,
+    "lat": 53.55,
+    "place": "east of Stolpce"
+   },
+   {
+    "lon": 26.95,
+    "lat": 52.95,
+    "place": "east of Nieswiez"
+   },
+   {
+    "lon": 27.6,
+    "lat": 52.2,
+    "place": "east of Lachwa"
+   },
+   {
+    "lon": 27.75,
+    "lat": 51.6,
+    "place": "Polesie border"
+   },
+   {
+    "lon": 27.7,
+    "lat": 51.3,
+    "place": "east of Rokitno"
+   },
+   {
+    "lon": 27.15,
+    "lat": 50.6,
+    "place": "Korzec"
+   },
+   {
+    "lon": 26.45,
+    "lat": 50.3,
+    "place": "Ostrog"
+   },
+   {
+    "lon": 26.15,
+    "lat": 49.65,
+    "place": "Zbrucz near Woloczyska"
+   },
+   {
+    "lon": 26.2,
+    "lat": 49.05,
+    "place": "Husiatyn on Zbrucz"
+   },
+   {
+    "lon": 26.4,
+    "lat": 48.53,
+    "place": "Zbrucz-Dniester junction"
+   },
+   {
+    "lon": 25.75,
+    "lat": 48.65,
+    "place": "Zaleszczyki"
+   },
+   {
+    "lon": 25.6,
+    "lat": 48.4,
+    "place": "Sniatyn"
+   },
+   {
+    "lon": 25.1,
+    "lat": 48.1,
+    "place": "Kuty-Hryniawa mountains"
+   },
+   {
+    "lon": 24.55,
+    "lat": 47.95,
+    "place": "Stog peak tripoint"
+   },
+   {
+    "lon": 24.5,
+    "lat": 48.16,
+    "place": "Hoverla"
+   },
+   {
+    "lon": 23.55,
+    "lat": 48.7,
+    "place": "Torun pass"
+   },
+   {
+    "lon": 22.85,
+    "lat": 48.98,
+    "place": "Uzhok pass"
+   },
+   {
+    "lon": 21.7,
+    "lat": 49.42,
+    "place": "Dukla pass"
+   },
+   {
+    "lon": 20.95,
+    "lat": 49.35,
+    "place": "Krynica"
+   },
+   {
+    "lon": 20.09,
+    "lat": 49.18,
+    "place": "Rysy (Tatras)"
+   },
+   {
+    "lon": 19.53,
+    "lat": 49.57,
+    "place": "Babia Gora"
+   },
+   {
+    "lon": 18.65,
+    "lat": 49.75,
+    "place": "Cieszyn"
+   },
+   {
+    "lon": 18.35,
+    "lat": 49.95,
+    "place": "near Rybnik-Raciborz border"
+   },
+   {
+    "lon": 18.9,
+    "lat": 50.35,
+    "place": "by Bytom"
+   },
+   {
+    "lon": 18.65,
+    "lat": 50.75,
+    "place": "near Lubliniec"
+   },
+   {
+    "lon": 18.4,
+    "lat": 51.05,
+    "place": "near Praszka"
+   },
+   {
+    "lon": 17.95,
+    "lat": 51.2,
+    "place": "near Kepno"
+   },
+   {
+    "lon": 16.9,
+    "lat": 51.6,
+    "place": "Rawicz"
+   },
+   {
+    "lon": 16.2,
+    "lat": 52.0,
+    "place": "near Leszno-Wolsztyn"
+   },
+   {
+    "lon": 15.9,
+    "lat": 52.3,
+    "place": "Zbaszyn"
+   },
+   {
+    "lon": 15.9,
+    "lat": 52.6,
+    "place": "Miedzychod"
+   },
+   {
+    "lon": 16.0,
+    "lat": 52.85,
+    "place": "near Krzyz"
+   },
+   {
+    "lon": 16.75,
+    "lat": 53.05,
+    "place": "south of Pila"
+   },
+   {
+    "lon": 17.4,
+    "lat": 53.7,
+    "place": "near Chojnice"
+   },
+   {
+    "lon": 17.45,
+    "lat": 54.15,
+    "place": "near Bytow"
+   },
+   {
+    "lon": 17.9,
+    "lat": 54.4,
+    "place": "near Kartuzy-Lebork border"
+   }
+  ],
+  "oder_neisse_line": [
+   {
+    "lon": 14.22,
+    "lat": 53.93,
+    "place": "Swinoujscie on Baltic"
+   },
+   {
+    "lon": 14.28,
+    "lat": 53.73,
+    "place": "Nowe Warpno"
+   },
+   {
+    "lon": 14.44,
+    "lat": 53.33,
+    "place": "west of Szczecin"
+   },
+   {
+    "lon": 14.42,
+    "lat": 53.2,
+    "place": "Oder below Gryfino"
+   },
+   {
+    "lon": 14.14,
+    "lat": 52.86,
+    "place": "Cedynia-Oderberg bend"
+   },
+   {
+    "lon": 14.64,
+    "lat": 52.58,
+    "place": "Kostrzyn"
+   },
+   {
+    "lon": 14.55,
+    "lat": 52.35,
+    "place": "Frankfurt-Slubice"
+   },
+   {
+    "lon": 14.76,
+    "lat": 52.07,
+    "place": "Neisse meets Oder"
+   },
+   {
+    "lon": 14.72,
+    "lat": 51.95,
+    "place": "Gubin-Guben"
+   },
+   {
+    "lon": 14.73,
+    "lat": 51.55,
+    "place": "Leknica-Bad Muskau"
+   },
+   {
+    "lon": 15.0,
+    "lat": 51.15,
+    "place": "Zgorzelec-Goerlitz"
+   },
+   {
+    "lon": 14.82,
+    "lat": 50.87,
+    "place": "tripoint near Zittau"
+   }
+  ],
+  "eastern_border_1945": [
+   {
+    "lon": 19.64,
+    "lat": 54.45,
+    "place": "Vistula Spit"
+   },
+   {
+    "lon": 21.4,
+    "lat": 54.33,
+    "place": "north of Ketrzyn"
+   },
+   {
+    "lon": 22.79,
+    "lat": 54.36,
+    "place": "Wizajny tripoint"
+   },
+   {
+    "lon": 23.5,
+    "lat": 53.95,
+    "place": "east of Augustow"
+   },
+   {
+    "lon": 23.65,
+    "lat": 53.5,
+    "place": "Kuznica"
+   },
+   {
+    "lon": 23.9,
+    "lat": 53.05,
+    "place": "Jalowka area"
+   },
+   {
+    "lon": 23.9,
+    "lat": 52.7,
+    "place": "Bialowieza"
+   },
+   {
+    "lon": 23.18,
+    "lat": 52.28,
+    "place": "Niemirow on Bug"
+   },
+   {
+    "lon": 23.62,
+    "lat": 52.08,
+    "place": "Terespol-Brest"
+   },
+   {
+    "lon": 23.55,
+    "lat": 51.55,
+    "place": "Wlodawa"
+   },
+   {
+    "lon": 23.85,
+    "lat": 51.17,
+    "place": "Dorohusk"
+   },
+   {
+    "lon": 24.1,
+    "lat": 50.85,
+    "place": "Horodlo-Hrubieszow"
+   },
+   {
+    "lon": 24.15,
+    "lat": 50.45,
+    "place": "near Sokal (ceded 1951)"
+   },
+   {
+    "lon": 23.65,
+    "lat": 50.28,
+    "place": "Hrebenne area"
+   },
+   {
+    "lon": 23.1,
+    "lat": 49.95,
+    "place": "east of Lubaczow"
+   },
+   {
+    "lon": 22.95,
+    "lat": 49.8,
+    "place": "Medyka"
+   },
+   {
+    "lon": 22.65,
+    "lat": 49.55,
+    "place": "west of Ustrzyki Dolne (Soviet till 1951)"
+   },
+   {
+    "lon": 22.85,
+    "lat": 49.02,
+    "place": "Uzhok-Sianki"
+   }
+  ],
+  "southern_border_1945": [
+   {
+    "lon": 22.55,
+    "lat": 49.09,
+    "place": "Kremenaros area"
+   },
+   {
+    "lon": 21.7,
+    "lat": 49.42,
+    "place": "Dukla pass"
+   },
+   {
+    "lon": 20.09,
+    "lat": 49.18,
+    "place": "Rysy"
+   },
+   {
+    "lon": 19.53,
+    "lat": 49.57,
+    "place": "Babia Gora"
+   },
+   {
+    "lon": 18.6,
+    "lat": 49.75,
+    "place": "Cieszyn"
+   },
+   {
+    "lon": 17.9,
+    "lat": 49.98,
+    "place": "near Ostrava"
+   },
+   {
+    "lon": 17.7,
+    "lat": 50.32,
+    "place": "near Glucholazy"
+   },
+   {
+    "lon": 16.85,
+    "lat": 50.2,
+    "place": "Kladzko south east"
+   },
+   {
+    "lon": 16.2,
+    "lat": 50.63,
+    "place": "near Kudowa-Walbrzych"
+   },
+   {
+    "lon": 15.7,
+    "lat": 50.73,
+    "place": "Sniezka"
+   },
+   {
+    "lon": 14.82,
+    "lat": 50.87,
+    "place": "tripoint"
+   }
+  ],
+  "outline_1945_closed": [
+   [
+    14.22,
+    53.93
+   ],
+   [
+    15.6,
+    54.18
+   ],
+   [
+    16.9,
+    54.58
+   ],
+   [
+    18.06,
+    54.83
+   ],
+   [
+    18.8,
+    54.6
+   ],
+   [
+    18.55,
+    54.45
+   ],
+   [
+    18.95,
+    54.35
+   ],
+   [
+    19.64,
+    54.45
+   ],
+   [
+    21.4,
+    54.33
+   ],
+   [
+    22.79,
+    54.36
+   ],
+   [
+    23.5,
+    53.95
+   ],
+   [
+    23.65,
+    53.5
+   ],
+   [
+    23.9,
+    53.05
+   ],
+   [
+    23.9,
+    52.7
+   ],
+   [
+    23.18,
+    52.28
+   ],
+   [
+    23.62,
+    52.08
+   ],
+   [
+    23.55,
+    51.55
+   ],
+   [
+    23.85,
+    51.17
+   ],
+   [
+    24.1,
+    50.85
+   ],
+   [
+    24.15,
+    50.45
+   ],
+   [
+    23.65,
+    50.28
+   ],
+   [
+    23.1,
+    49.95
+   ],
+   [
+    22.95,
+    49.8
+   ],
+   [
+    22.65,
+    49.55
+   ],
+   [
+    22.85,
+    49.02
+   ],
+   [
+    22.55,
+    49.09
+   ],
+   [
+    21.7,
+    49.42
+   ],
+   [
+    20.09,
+    49.18
+   ],
+   [
+    19.53,
+    49.57
+   ],
+   [
+    18.6,
+    49.75
+   ],
+   [
+    17.9,
+    49.98
+   ],
+   [
+    17.7,
+    50.32
+   ],
+   [
+    16.85,
+    50.2
+   ],
+   [
+    16.2,
+    50.63
+   ],
+   [
+    15.7,
+    50.73
+   ],
+   [
+    14.82,
+    50.87
+   ],
+   [
+    15.0,
+    51.15
+   ],
+   [
+    14.73,
+    51.55
+   ],
+   [
+    14.72,
+    51.95
+   ],
+   [
+    14.76,
+    52.07
+   ],
+   [
+    14.55,
+    52.35
+   ],
+   [
+    14.64,
+    52.58
+   ],
+   [
+    14.14,
+    52.86
+   ],
+   [
+    14.42,
+    53.2
+   ],
+   [
+    14.44,
+    53.33
+   ],
+   [
+    14.28,
+    53.73
+   ],
+   [
+    14.22,
+    53.93
+   ]
+  ],
+  "points_mark": "FROM MEMORY (approximate, tens of km possible)"
+ },
+ "sizes": {
+  "area_km2": {
+   "Greenland": {
+    "km2": 2166086,
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   },
+   "DR Congo": {
+    "km2": 2344858,
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   },
+   "Algeria": {
+    "km2": 2381741,
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   },
+   "Russia": {
+    "km2": 17098246,
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   },
+   "Antarctica": {
+    "km2": 14200000,
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   },
+   "Brazil": {
+    "km2": 8510346,
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   },
+   "United States": {
+    "km2": 9525067,
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   },
+   "Australia": {
+    "km2": 7741220,
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   },
+   "India": {
+    "km2": 3287263,
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   },
+   "China": {
+    "km2": 9596960,
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area"
+   },
+   "Africa": {
+    "km2": 30300000,
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/Africa"
+   }
+  },
+  "facts": [
+   {
+    "fact": "Mercator area factor",
+    "value": "1/cos^2(latitude); 11.7 at 73 N",
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/Mercator_projection"
+   },
+   {
+    "fact": "factor at latitudes",
+    "value": {
+     "60": 4.0,
+     "70": 8.55,
+     "72": 10.47,
+     "73": 11.7,
+     "75": 14.93,
+     "83": 67.33
+    },
+    "mark": "WORKED OUT",
+    "source": "1/cos(lat)^2"
+   },
+   {
+    "fact": "Greenland drawn at factor of 72 N",
+    "value": "about 22.7 million km2 of equator-scale map",
+    "mark": "WORKED OUT",
+    "source": "2.166 x 10.47; one-latitude estimate"
+   },
+   {
+    "fact": "Africa / Greenland",
+    "value": "14.0",
+    "mark": "WORKED OUT",
+    "source": "30.3/2.166"
+   },
+   {
+    "fact": "true: Algeria, DR Congo each bigger than Greenland",
+    "value": "1.10x, 1.08x",
+    "mark": "WORKED OUT",
+    "source": "ratios of areas"
+   },
+   {
+    "fact": "true: Africa bigger than USA+China+India",
+    "value": "30.3 > 22.4 million",
+    "mark": "WORKED OUT",
+    "source": "9.525+9.597+3.287"
+   },
+   {
+    "fact": "true: Brazil, Australia vs Greenland",
+    "value": "3.9x, 3.6x",
+    "mark": "WORKED OUT",
+    "source": "ratios of areas"
+   },
+   {
+    "fact": "true: Africa vs Russia",
+    "value": "1.77x",
+    "mark": "WORKED OUT",
+    "source": "30.3/17.1"
+   }
+  ]
+ },
+ "flight": {
+  "facts": [
+   {
+    "fact": "airports [lon,lat]",
+    "value": {
+     "SIN": [
+      103.989,
+      1.359
+     ],
+     "JFK": [
+      -73.779,
+      40.64
+     ]
+    },
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/Changi_Airport ; https://en.wikipedia.org/wiki/John_F._Kennedy_International_Airport (search summary)"
+   },
+   {
+    "fact": "great circle distance",
+    "value": "15,349 km",
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/Singapore_Airlines_Flights_23_and_24"
+   },
+   {
+    "fact": "aircraft",
+    "value": "Airbus A350-900ULR since 16 Jan 2021 (launch 9 Nov 2020), 161 seats",
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/Singapore_Airlines_Flights_23_and_24"
+   },
+   {
+    "fact": "SQ24 Singapore to New York",
+    "value": "usually over the Pacific, about 17,250 km flown",
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/Singapore_Airlines_Flights_23_and_24"
+   },
+   {
+    "fact": "SQ23 New York to Singapore",
+    "value": "usually polar, sometimes Atlantic, 16,500 km when Atlantic",
+    "mark": "PAGE SAYS",
+    "source": "https://en.wikipedia.org/wiki/Singapore_Airlines_Flights_23_and_24"
+   },
+   {
+    "fact": "hours",
+    "value": "SQ24 listed 17h58 to 18h40; SQ23 about 18h55 (third-party listings, search summary)",
+    "mark": "PAGE SAYS",
+    "source": "https://www.flight.info/SQ24 ; https://www.flightsfrom.com/JFK-SIN"
+   },
+   {
+    "fact": "relaunch polar flight reached about 87 N",
+    "value": "search summary of a Flightradar24 article; page itself refused (403)",
+    "mark": "PAGE SAYS",
+    "source": "https://www.flightradar24.com/blog/aviation-explainer-series/winter-winds-how-singapore-airlines-new-worlds-longest-flight-is-saving-time-and-fuel-by-flying-farther/"
+   },
+   {
+    "fact": "great circle top",
+    "value": {
+     "point": [
+      18.08,
+      87.47
+     ],
+     "km_from_pole": 281
+    },
+    "mark": "WORKED OUT",
+    "source": "slerp between airports on a sphere, 4000 steps"
+   }
+  ],
+  "great_circle": {
+   "mark": "WORKED OUT",
+   "points": [
+    [
+     103.99,
+     1.36
+    ],
+    [
+     103.84,
+     4.8
+    ],
+    [
+     103.68,
+     8.25
+    ],
+    [
+     103.53,
+     11.7
+    ],
+    [
+     103.36,
+     15.14
+    ],
+    [
+     103.2,
+     18.59
+    ],
+    [
+     103.03,
+     22.03
+    ],
+    [
+     102.84,
+     25.48
+    ],
+    [
+     102.65,
+     28.92
+    ],
+    [
+     102.45,
+     32.36
+    ],
+    [
+     102.22,
+     35.81
+    ],
+    [
+     101.98,
+     39.25
+    ],
+    [
+     101.71,
+     42.69
+    ],
+    [
+     101.42,
+     46.14
+    ],
+    [
+     101.08,
+     49.58
+    ],
+    [
+     100.69,
+     53.02
+    ],
+    [
+     100.23,
+     56.46
+    ],
+    [
+     99.68,
+     59.89
+    ],
+    [
+     99.01,
+     63.33
+    ],
+    [
+     98.15,
+     66.76
+    ],
+    [
+     97.01,
+     70.18
+    ],
+    [
+     95.42,
+     73.59
+    ],
+    [
+     93.03,
+     76.99
+    ],
+    [
+     89.0,
+     80.35
+    ],
+    [
+     80.82,
+     83.61
+    ],
+    [
+     57.82,
+     86.5
+    ],
+    [
+     -8.1,
+     87.27
+    ],
+    [
+     -46.56,
+     84.86
+    ],
+    [
+     -58.37,
+     81.68
+    ],
+    [
+     -63.58,
+     78.35
+    ],
+    [
+     -66.49,
+     74.97
+    ],
+    [
+     -68.34,
+     71.56
+    ],
+    [
+     -69.63,
+     68.14
+    ],
+    [
+     -70.59,
+     64.71
+    ],
+    [
+     -71.33,
+     61.28
+    ],
+    [
+     -71.92,
+     57.84
+    ],
+    [
+     -72.41,
+     54.41
+    ],
+    [
+     -72.83,
+     50.97
+    ],
+    [
+     -73.19,
+     47.52
+    ],
+    [
+     -73.5,
+     44.08
+    ],
+    [
+     -73.78,
+     40.64
+    ]
+   ]
+  },
+  "pacific_illustration": {
+   "mark": "FROM MEMORY - a sketch, not a real tracked flight",
+   "points": [
+    [
+     103.989,
+     1.359
+    ],
+    [
+     108,
+     6
+    ],
+    [
+     116,
+     15
+    ],
+    [
+     122,
+     23
+    ],
+    [
+     135,
+     32
+    ],
+    [
+     150,
+     40
+    ],
+    [
+     170,
+     47
+    ],
+    [
+     -170,
+     50
+    ],
+    [
+     -150,
+     50
+    ],
+    [
+     -130,
+     47
+    ],
+    [
+     -110,
+     45
+    ],
+    [
+     -90,
+     43
+    ],
+    [
+     -73.779,
+     40.64
+    ]
+   ]
+  }
+ },
+ "worked_checks": {
+  "suez_km_of_points": 19595,
+  "cape_km_of_points": 26353,
+  "poland_1937_area_of_points_km2": 387620,
+  "poland_1945_area_of_points_km2": 311902,
+  "centroid_1937": [
+   22.75,
+   51.79
+  ],
+  "centroid_1945": [
+   19.42,
+   52.07
+  ],
+  "centroid_shift_km": 230,
+  "sin_jfk_great_circle_km": 15340,
+  "great_circle_top": [
+   18.08,
+   87.47
+  ],
+  "top_km_from_pole": 281,
+  "mercator_factor": {
+   "60": 4.0,
+   "70": 8.55,
+   "72": 10.47,
+   "73": 11.7,
+   "75": 14.93,
+   "83": 67.33
+  }
+ }
+}

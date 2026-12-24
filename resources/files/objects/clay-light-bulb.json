@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "clay-light-bulb.png",
+  "picture": [
+   1024,
+   902
+  ],
+  "stands": [
+   423.9,
+   777.1
+  ],
+  "object": [
+   84,
+   63,
+   767,
+   825
+  ],
+  "faces": "almost straight at the viewer"
+ },
+ "turned": {
+  "file": "clay-light-bulb-turned.png",
+  "picture": [
+   1024,
+   920
+  ],
+  "stands": [
+   424.0,
+   754.0
+  ],
+  "object": [
+   129,
+   63,
+   693,
+   816
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

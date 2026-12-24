@@ -1,0 +1,78 @@
+{
+ "front": {
+  "file": "grey-desk-with-computer.png",
+  "picture": [
+   1024,
+   934
+  ],
+  "stands": [
+   517.1,
+   741.1
+  ],
+  "object": [
+   52,
+   24,
+   928,
+   889
+  ],
+  "faces": "almost straight at the viewer, a little to the left",
+  "corners": {
+   "screen": [
+    [
+     352.3,
+     67.8
+    ],
+    [
+     719.3,
+     78.2
+    ],
+    [
+     716.2,
+     290.7
+    ],
+    [
+     354.8,
+     278.4
+    ]
+   ]
+  }
+ },
+ "turned": {
+  "file": "grey-desk-with-computer-turned.png",
+  "picture": [
+   1024,
+   956
+  ],
+  "stands": [
+   503.5,
+   698.2
+  ],
+  "object": [
+   46,
+   24,
+   971,
+   904
+  ],
+  "faces": "three quarters, turned to the right",
+  "corners": {
+   "screen": [
+    [
+     253.2,
+     143.1
+    ],
+    [
+     534.7,
+     87.3
+    ],
+    [
+     534.1,
+     270.4
+    ],
+    [
+     258.0,
+     333.4
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,1 @@
+{"changes": [{"kind": "add", "target": "thing", "name": "calendar", "moments": [13], "how": "a small calendar", "amount": "little", "word": "six", "text": null, "old": null, "state": null}], "assumed": "The note asks for a new small calendar picture, not one already in the video, shown at moment 13 when he says 'month six'."}

@@ -1,0 +1,300 @@
+{
+ "lines": [
+  {
+   "id": "L1",
+   "from": 0.0,
+   "to": 3.5,
+   "text": "Fire broke out in Thomas Farriner's bakery in Pudding Lane."
+  },
+  {
+   "id": "L2",
+   "from": 3.5,
+   "to": 6.8,
+   "text": "Here, in London, the fire found a crowded city."
+  },
+  {
+   "id": "L3",
+   "from": 6.8,
+   "to": 10.2,
+   "text": "The fire spread through the city, burning for four days."
+  },
+  {
+   "id": "L4",
+   "from": 10.2,
+   "to": 13.5,
+   "text": "About 13,200 houses burned to the ground."
+  },
+  {
+   "id": "L5",
+   "from": 13.5,
+   "to": 16.5,
+   "text": "The old St Paul's Cathedral burned down in the flames."
+  },
+  {
+   "id": "L6",
+   "from": 16.5,
+   "to": 20.0,
+   "text": "Samuel Pepys wrote: 'It made me weep to see it.'"
+  }
+ ],
+ "shots": {
+  "S1": {
+   "things": [
+    {
+     "res": "flame",
+     "x": 540,
+     "y": 950,
+     "w": 430,
+     "h": 650
+    }
+   ],
+   "background": "house-at-night",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.12,
+     "x": 520,
+     "y": 940
+    }
+   }
+  },
+  "S2": {
+   "things": [
+    {
+     "res": "sign-star",
+     "x": 540,
+     "y": 810,
+     "w": 360,
+     "h": 360
+    }
+   ],
+   "background": "country-shapes",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.05,
+     "x": 530,
+     "y": 950
+    }
+   }
+  },
+  "S3": {
+   "things": [
+    {
+     "res": "steam-puffs",
+     "x": 540,
+     "y": 980,
+     "w": 500,
+     "h": 840
+    }
+   ],
+   "background": "city-street-night",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.12,
+     "x": 500,
+     "y": 1000
+    }
+   }
+  },
+  "S4": {
+   "things": [
+    {
+     "res": "house",
+     "x": 540,
+     "y": 1015,
+     "w": 520,
+     "h": 750
+    }
+   ],
+   "background": "city-street",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.1,
+     "x": 560,
+     "y": 1000
+    }
+   }
+  },
+  "S5": {
+   "things": [
+    {
+     "res": "impact-star",
+     "x": 540,
+     "y": 915,
+     "w": 800,
+     "h": 710
+    }
+   ],
+   "background": "meadow-evening",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.1,
+     "x": 580,
+     "y": 900
+    },
+    "to": {
+     "s": 1.15,
+     "x": 520,
+     "y": 920
+    }
+   }
+  },
+  "S6": {
+   "things": [
+    {
+     "res": "pencil",
+     "x": 540,
+     "y": 1000,
+     "w": 200,
+     "h": 620
+    }
+   ],
+   "background": "living-room-lamp",
+   "again": false,
+   "move": {
+    "from": {
+     "s": 1.15,
+     "x": 540,
+     "y": 1000
+    },
+    "to": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    }
+   }
+  }
+ },
+ "cards": [
+  {
+   "id": "T1",
+   "shot": "S1",
+   "kind": "date",
+   "text": "2 September 1666",
+   "from": 0.4,
+   "to": 3.5,
+   "x": 540,
+   "y": 210,
+   "w": 900,
+   "h": 130,
+   "size": 90,
+   "font": "font-anton"
+  },
+  {
+   "id": "T2",
+   "shot": "S1",
+   "kind": "name",
+   "text": "Thomas Farriner, baker",
+   "from": 1.6,
+   "to": 3.5,
+   "x": 540,
+   "y": 380,
+   "w": 900,
+   "h": 130,
+   "size": 60,
+   "font": "font-patrick-hand"
+  },
+  {
+   "id": "T3",
+   "shot": "S4",
+   "kind": "number",
+   "text": "13,200 houses",
+   "from": 10.7,
+   "to": 13.5,
+   "x": 540,
+   "y": 300,
+   "w": 900,
+   "h": 200,
+   "size": 110,
+   "font": "font-anton"
+  },
+  {
+   "id": "T4",
+   "shot": "S5",
+   "kind": "place",
+   "text": "Old St Paul's Cathedral",
+   "from": 14.0,
+   "to": 16.5,
+   "x": 540,
+   "y": 300,
+   "w": 900,
+   "h": 130,
+   "size": 70,
+   "font": "font-patrick-hand"
+  },
+  {
+   "id": "T5",
+   "shot": "S6",
+   "kind": "quote",
+   "text": "It made me weep to see it.",
+   "by": "Samuel Pepys, diary",
+   "from": 16.9,
+   "to": 20.0,
+   "x": 540,
+   "y": 300,
+   "w": 900,
+   "h": 260,
+   "size": 60,
+   "font": "font-patrick-hand"
+  }
+ ],
+ "sounds": [
+  {
+   "res": "sound-pencil-writing",
+   "at": 0.4,
+   "for": "date card"
+  },
+  {
+   "res": "sound-camera-shutter",
+   "at": 3.19,
+   "for": "map shot (freezes at 3.5)"
+  },
+  {
+   "res": "sound-pencil-writing",
+   "at": 1.6,
+   "for": "baker name line"
+  },
+  {
+   "res": "sound-pencil-writing",
+   "at": 10.7,
+   "for": "house number card"
+  },
+  {
+   "res": "sound-pencil-writing",
+   "at": 14.0,
+   "for": "St Paul's label"
+  }
+ ],
+ "music": null,
+ "missing": [
+  "No card shows St Paul's Cathedral or any church, so S5 has no cathedral thing; impact-star stands in for the collapse.",
+  "No card marks London by name. sign-star (a capital mark, map kit) is used on London's spot, and the map must be checked to confirm it sits on London.",
+  "The only fire-in-London pictures (painting-fire-of-london, CC BY-NC 4.0; photo-old-london-lane, all rights reserved) are not allowed by RIGHTS, so no London fire background is used.",
+  "No card shows a burnt-out or ruined house; the house card is used for S4 as a generic house.",
+  "music-baroque-strings has RIGHTS 'licence not stated', so it cannot be used; no music chosen"
+ ]
+}

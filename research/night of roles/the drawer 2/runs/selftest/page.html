@@ -1,0 +1,79 @@
+<!doctype html><meta charset='utf-8'><meta http-equiv='Content-Security-Policy' content="default-src 'unsafe-inline' data:">
+<script>// the test page: records every text, draws one piece for one set of props
+var KINDS = {}, __errors = {};
+(function () {
+  const C = CanvasRenderingContext2D.prototype; let rec = null;
+  for (const name of ["fillText", "strokeText"]) {
+    const real = C[name];
+    C[name] = function (txt, x, y, mw) {
+      if (rec && String(txt).trim()) {
+        const m = this.measureText(String(txt)), T = this.getTransform();
+        let w = m.width; if (mw != null && mw < w) w = mw;
+        const l = x - (this.textAlign === "center" ? w / 2 : this.textAlign === "right" || this.textAlign === "end" ? w : 0);
+        const up = m.actualBoundingBoxAscent, down = m.actualBoundingBoxDescent;
+        const P = [[l, y - up], [l + w, y - up], [l, y + down], [l + w, y + down]].map(([a, b]) => [T.a * a + T.c * b + T.e, T.b * a + T.d * b + T.f]);
+        const xs = P.map(q => q[0]), ys = P.map(q => q[1]);
+        const size = parseFloat((/([\d.]+)px/.exec(this.font) || [0, 0])[1]) * Math.hypot(T.a, T.b);
+        rec.push({ txt: String(txt), b: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)].map(Math.round), size: Math.round(size), a: +this.globalAlpha.toFixed(2), stroke: name === "strokeText" });
+      }
+      return mw == null ? real.call(this, txt, x, y) : real.call(this, txt, x, y, mw);
+    };
+  }
+  let cv, c, small, sc;
+  function setup() { if (cv) return; cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1920; c = cv.getContext("2d"); small = document.createElement("canvas"); small.width = 135; small.height = 240; sc = small.getContext("2d", { willReadFrequently: true }); }
+  const paint = (K, p) => { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.fillStyle = p.col.ground; c.fillRect(0, 0, 1080, 1920); c.save(); K.draw(c, p, { W: 1080, H: 1920 }); c.restore(); };
+  const grab = () => { sc.drawImage(cv, 0, 0, 135, 240); const d = sc.getImageData(0, 0, 135, 240).data; let s = ""; for (let i = 0; i < d.length; i += 4) s += String.fromCharCode(d[i], d[i + 1], d[i + 2]); return btoa(s); };
+  window.__loaded = id => { const K = KINDS[id]; if (!K) return "did not load" + (__errors[id] ? ": " + __errors[id] : ""); for (const f of ["draw", "box", "report"]) if (typeof K[f] !== "function") return "has no function " + f; return ""; };
+  window.__one = (id, p, again) => {
+    setup(); const K = KINDS[id]; const r = { texts: [], error: "" };
+    try {
+      rec = r.texts; paint(K, p); rec = null; r.img = grab();
+      if (again) { paint(K, p); r.unsteady = grab() !== r.img; }
+      const b = K.box(p); r.box = Array.isArray(b) && b.every(Number.isFinite) ? b.map(Math.round) : null;
+      const rep = K.report(p) || {}; r.state = String(rep.state); r.anchors = JSON.parse(JSON.stringify(rep.anchors || {}));
+    } catch (e) { rec = null; r.error = e.message; }
+    return r;
+  };
+  window.__shot = () => cv.toDataURL("image/png");
+})();
+</script>
+<script>window.onerror=(m,s,l)=>{__errors[window.__cur]=m+' (line '+l+')'}</script>
+<script>window.__cur="candle";</script>
+<script>
+KINDS["candle"] = (function(){
+  const names = ["cold", "warm", "hot"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp3 = (s, v) => { s = clamp(s, 0, v.length - 1); const i = Math.floor(s), j = Math.min(i + 1, v.length - 1); return v[i] + (v[j] - v[i]) * (s - i); };
+  const geo = p => { const H = p.h * 0.82, W = Math.min(p.w * 0.16, 150), top = p.y - p.h * 0.45, bot = top + H; return { H, W, top, bot, bulb: W * 0.9 }; };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, level = lerp3(p.s, [0.18, 0.55, 0.95]);
+      c.save();
+      c.fillStyle = "rgba(0,0,0,0.25)"; c.beginPath(); c.ellipse(p.x, g.bot + g.bulb, g.bulb * 1.2, 18, 0, 0, 7); c.fill();   // contact shadow
+      c.fillStyle = col.paper; c.beginPath(); c.roundRect(p.x - g.W / 2, g.top, g.W, g.H, g.W / 2); c.fill();                    // glass
+      c.beginPath(); c.arc(p.x, g.bot, g.bulb, 0, 7); c.fill();
+      const inner = g.W * 0.5, h = (g.H - g.W) * level;
+      c.fillStyle = col.second; c.beginPath(); c.roundRect(p.x - inner / 2, g.bot - h, inner, h, inner / 2); c.fill();
+      c.beginPath(); c.arc(p.x, g.bot, g.bulb * 0.72, 0, 7); c.fill();
+      c.fillStyle = "rgba(255,255,255,0.5)"; c.fillRect(p.x - g.W * 0.36, g.top + g.W * 0.5, g.W * 0.1, g.H * 0.6);          // shine on one side
+      c.strokeStyle = col.ink; c.lineWidth = 6;
+      for (let i = 1; i <= 8; i++) { const y = g.bot - (g.H - g.W) * i / 9 - g.bulb; c.beginPath(); c.moveTo(p.x + g.W / 2, y); c.lineTo(p.x + g.W / 2 + 40, y); c.stroke(); }
+      c.fillStyle = col.paper; c.font = "bold 80px Arial"; c.textAlign = "left"; c.textBaseline = "middle";
+      const text = String(p.label || ""), room = p.x + p.w / 2 - (p.x + g.W / 2 + 70), w = c.measureText(text).width;
+      if (w > room) c.font = "bold " + Math.max(40, Math.floor(80 * room / w)) + "px Arial";
+      c.fillText(text, p.x + g.W / 2 + 70, g.bot - h);
+      c.restore();
+    },
+    box(p) { const g = geo(p); return [p.x - g.bulb * 1.2, g.top, p.x + p.w / 2, g.bot + g.bulb + 18]; },
+    report(p) { const g = geo(p); return { state: names[Math.round(clamp(p.s, 0, 2))], anchors: { top: [p.x, g.top] } }; }
+  };
+})();
+</script>
+<script>window.__cur="bridge";</script>
+<script>
+KINDS["bridge"] = { draw(c,p){ c.fillStyle=p.col.paper; c.fillRect(0,0,100,100); c.font="20px Arial"; c.fillText("x",p.x,p.y)}, box(p){return [0,0,1,1]}, report(p){return {state:"q"}} };
+</script>
+<script>window.__cur="piggy";</script>
+<script>
+KINDS["piggy"] = {{{
+</script>

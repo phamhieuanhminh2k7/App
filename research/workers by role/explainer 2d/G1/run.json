@@ -1,0 +1,25 @@
+{
+ "name": "G1",
+ "set": "parts",
+ "manager": "sonnet",
+ "first": 9,
+ "first_types": [
+  "ACT:bowlwater",
+  "ACT:pipewater",
+  "ACT:tapflow",
+  "FRAME:person",
+  "MISSING:bowlwater",
+  "MISSING:pipewater",
+  "MISSING:tapflow",
+  "RUN:role:water"
+ ],
+ "after1": 0,
+ "repaired1": [
+  "water",
+  "actor",
+  "state"
+ ],
+ "final": 0,
+ "minutes": 1.7117658813794454,
+ "roles": 5
+}

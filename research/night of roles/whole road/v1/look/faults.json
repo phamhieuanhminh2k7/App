@@ -1,0 +1,71 @@
+{
+ "TIMING": [
+  [
+   23.9,
+   24.0,
+   "'the' is gone after 0.1 s"
+  ]
+ ],
+ "LEFTOVER": [
+  [
+   0,
+   1.0,
+   "'This' of screen cap0_0 still there"
+  ],
+  [
+   1.1,
+   2.1,
+   "'dough' of screen cap1_0 still there"
+  ],
+  [
+   2.2,
+   3.3,
+   "'while' of screen cap2_0 still there"
+  ],
+  [
+   3.4,
+   4.6,
+   "'Flour' of screen cap3_0 still there"
+  ],
+  [
+   4.7,
+   7.3,
+   "'cannot' of screen cap4_0 still there"
+  ],
+  [
+   7.4,
+   8.2,
+   "'of' of screen cap6_0 still there"
+  ],
+  [
+   8.3,
+   12.8,
+   "'cells' of screen cap7_0 still there"
+  ],
+  [
+   12.9,
+   14.8,
+   "'wants' of screen cap11_0 still there"
+  ],
+  [
+   14.9,
+   24.0,
+   "'threads' of screen cap13_0 still there"
+  ],
+  [
+   24.1,
+   25.2,
+   "'the' of screen cap21_0 still there"
+  ],
+  [
+   25.3,
+   27.2,
+   "'and' of screen cap22_0 still there"
+  ],
+  [
+   27.3,
+   30.1,
+   "'of' of screen cap24_0 still there"
+  ]
+ ]
+}

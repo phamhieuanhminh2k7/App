@@ -1,0 +1,24 @@
+{
+ "title": "Actions test",
+ "start": "research/kinds by skill/screen tutorial/tests/actions/tint.html",
+ "stage": [
+  660,
+  730
+ ],
+ "steps": [
+  {
+   "say": "Press ^*Export* and wait.",
+   "do": "click",
+   "at": "#export",
+   "see": "text=Saved to your pictures",
+   "look": "all"
+  },
+  {
+   "say": "Go back to the ^*Board*.",
+   "do": "click",
+   "at": "#back",
+   "see": "#cols",
+   "look": "all"
+  }
+ ]
+}

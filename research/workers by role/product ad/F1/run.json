@@ -1,0 +1,27 @@
+{
+ "name": "F1",
+ "set": "many",
+ "manager": "haiku",
+ "look_mode": "always",
+ "first": 4,
+ "first_faults": [
+  "SMALL headline: \"Forget to water?\" is only 13 high",
+  "OVERLAP pic2+product: product (x 378..702 y 454..778) lies on pic2 (x 366..392 y 510..538)",
+  "OVERLAP price+product: product (x 116..405 y 503..792) lies on price (x 341..619 y 620..780)",
+  "OVERLAP pic2+price: pic2 (x 250..350 y 240..680) lies on price (x 341..619 y 620..780)"
+ ],
+ "after1": 0,
+ "repaired1": [
+  "headline",
+  "pic2",
+  "price"
+ ],
+ "look": {
+  "ok": true,
+  "role": "",
+  "change": ""
+ },
+ "final": 0,
+ "minutes": 2.9044016281763714,
+ "faults": []
+}

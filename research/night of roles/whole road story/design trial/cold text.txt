@@ -1,0 +1,36 @@
+A cold text for section 10 step 1 (not used yet). A theft, the secret told at the end, no attack, nobody sent off, the thing comes back.
+
+CAPTIONS (one line = one caption)
+Four friends guard one golden cup.
+IVO waters the plant.
+LEA counts the boxes.
+The cup is gone!
+NIK calls everyone.
+LEA saw IVO near the cup.
+IVO: I never touched it.
+IVO votes for LEA. LEA votes for IVO.
+NIK and SUE vote for nobody.
+Nobody has to go.
+SUE looks behind the plant.
+The cup was never stolen.
+NIK had hidden it for a party.
+
+FACTS
+p1 | person | IVO | blue | - | r5 | innocent
+p2 | person | LEA | green | - | r5 | innocent
+p3 | person | NIK | yellow | - | r5 | hid the cup, told at the end
+p4 | person | SUE | violet | - | r5 | innocent
+t1 | thing | - | golden cup | - | r5 | true
+a1 | work | p1 | plant | - | r1 | true
+a2 | work | p2 | crates | - | r6 | true
+a3 | move | p3 | t1 from r5 to r1 | - | r1 | true, not shown before the last line
+a4 | find | p4 | t1 is not there | - | r5 | true
+a5 | alarm | p3 | all to the meeting place | - | r5 | true
+c1 | claim | p2 | p1 stood beside t1 | p1 | r5 | true, at the start
+c2 | claim | p1 | did not touch t1 | - | - | true
+v1 | vote | p1 | against | p2 | r5 | true
+v2 | vote | p2 | against | p1 | r5 | true
+v3 | vote | p3 | for nobody | - | r5 | true
+v4 | vote | p4 | for nobody | - | r5 | true
+a6 | find | p4 | t1 | - | r1 | true
+e1 | ending | p3 | group wins | - | r5 | a surprise, no theft

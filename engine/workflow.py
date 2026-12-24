@@ -6,11 +6,11 @@
 # A run can also be ONE box alone (`only`): the agent's step on the folder, with what the earlier steps left there.
 import os, re, sys, json, time, glob, shutil, threading
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
-import crew, skills, diary
+import crew, skills, diary, places
 from crew import Run, Gives, game
 
 STAND_IN = os.environ.get("SKILL_STAND_IN")                                    # free checks only: a JSON file {agent id: answer}; no model is called
-RUNS = os.environ.get("SKILL_RUNS") or os.path.join(APP, "cache", "skill runs")
+RUNS = os.environ.get("SKILL_RUNS") or os.path.join(places.STATE, "skill runs")
 DATA = "workflow data.json"                                                   # in <folder>/records: what the steps left, for a box run alone later
 BOXES = "boxes.json"                                                          # in <folder>/records: each box's state, credits, seconds and report (the editing page's panel)
 KEEP = ("script", "script_file", "example", "head", "side", "slots", "slots_text", "laid", "said", "paused", "log", "cut_list", "fit", "double", "allocator_notes", "unread", "measured", "stickers")
@@ -95,7 +95,7 @@ class SkillRun(Run):
         made = os.path.join(folder, "analysis", os.path.splitext(os.path.basename(g.get("recording") or "-"))[0] + " - state.md")      # analysed in this folder before: not analysed again
         if not g.get("state") and os.path.isfile(made): g["state"] = made
         if not g.get("state") and g.get("recording"):                          # the same recording analysed for another video: its notes are used, it is not analysed (and paid) again
-            old = [f for p in ("work/*/analysis", "projects/*/work/analysis") for f in glob.glob(os.path.join(glob.escape(APP), p, glob.escape(os.path.basename(made))))]
+            old = [f for top, p in ((APP, "work/*/analysis"), (places.PROJECTS, "*/work/analysis")) for f in glob.glob(os.path.join(glob.escape(top), p, glob.escape(os.path.basename(made))))]
             if old: g["state"] = max(old, key=os.path.getmtime)
         self.waiting = None; self.answered = threading.Event(); self.answer_text = None; self.note = ""
         super().__init__(app, {"id": "skill", "name": self.skill, "steps": steps, "video": True}, g, program, f"{self.skill}" + (f": {self.defs[only]['title']} alone" if only else ""))

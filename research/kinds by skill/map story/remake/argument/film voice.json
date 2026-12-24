@@ -1,0 +1,2292 @@
+{
+"style": "atlas",
+"words": "../voice/words.json",
+"places": {
+"home": [
+33.62,
+21.88
+]
+},
+"shapes": {
+"piece": [
+[
+33.1667,
+22.0
+],
+[
+34.0799,
+22.0
+],
+[
+34.0,
+21.7667
+],
+[
+33.5529,
+21.725
+],
+[
+33.3598,
+21.8625
+]
+],
+"triangle": [
+[
+34.0799,
+22.0
+],
+[
+34.1494,
+22.2039
+],
+[
+34.4956,
+22.2647
+],
+[
+34.6053,
+22.2841
+],
+[
+34.6881,
+22.2988
+],
+[
+34.7778,
+22.4958
+],
+[
+34.8707,
+22.6974
+],
+[
+34.9479,
+22.8578
+],
+[
+35.2092,
+22.7844
+],
+[
+35.5328,
+23.0705
+],
+[
+35.5558,
+23.0906
+],
+[
+35.628,
+23.146
+],
+[
+35.698,
+22.946
+],
+[
+35.913,
+22.74
+],
+[
+36.23,
+22.629
+],
+[
+36.415,
+22.394
+],
+[
+36.83,
+22.098
+],
+[
+36.871,
+21.997
+]
+]
+},
+"lines": {
+"dip": [
+[
+33.1667,
+22.0
+],
+[
+33.3598,
+21.8625
+],
+[
+33.5529,
+21.725
+],
+[
+34.0,
+21.7667
+],
+[
+34.0799,
+22.0
+]
+],
+"bend": [
+[
+34.0799,
+22.0
+],
+[
+34.1494,
+22.2039
+],
+[
+34.4956,
+22.2647
+],
+[
+34.6053,
+22.2841
+],
+[
+34.6881,
+22.2988
+],
+[
+34.7778,
+22.4958
+],
+[
+34.8707,
+22.6974
+],
+[
+34.9479,
+22.8578
+],
+[
+35.2092,
+22.7844
+],
+[
+35.5328,
+23.0705
+],
+[
+35.5558,
+23.0906
+],
+[
+35.628,
+23.146
+]
+],
+"shore": [
+[
+35.628,
+23.146
+],
+[
+35.698,
+22.946
+],
+[
+35.913,
+22.74
+],
+[
+36.23,
+22.629
+],
+[
+36.415,
+22.394
+],
+[
+36.83,
+22.098
+],
+[
+36.871,
+21.997
+]
+],
+"bent": [
+[
+31.5,
+22.0
+],
+[
+33.1667,
+22.0
+],
+[
+33.3598,
+21.8625
+],
+[
+33.5529,
+21.725
+],
+[
+34.0,
+21.7667
+],
+[
+34.0799,
+22.0
+],
+[
+34.1494,
+22.2039
+],
+[
+34.4956,
+22.2647
+],
+[
+34.6053,
+22.2841
+],
+[
+34.6881,
+22.2988
+],
+[
+34.7778,
+22.4958
+],
+[
+34.8707,
+22.6974
+],
+[
+34.9479,
+22.8578
+],
+[
+35.2092,
+22.7844
+],
+[
+35.5328,
+23.0705
+],
+[
+35.5558,
+23.0906
+],
+[
+35.628,
+23.146
+]
+]
+},
+"camera": [
+{
+"at": 0,
+"look": "home",
+"wide": 9000,
+"drift": 2
+},
+{
+"at": "somebody-0.75",
+"look": "home",
+"wide": 215,
+"tilt": 22,
+"take": 2.85
+},
+{
+"at": "In-0.1",
+"look": [
+31.2,
+22.1
+],
+"wide": 1400,
+"tilt": 0,
+"take": 1.5
+},
+{
+"at": "because-0.3",
+"look": [
+34.88,
+21.97
+],
+"wide": 428,
+"take": 1.5
+},
+{
+"at": "Why",
+"look": [
+35.35,
+22.4
+],
+"wide": 380,
+"tilt": 34,
+"take": 1.2
+},
+{
+"at": "and#3",
+"look": [
+35.85,
+22.55
+],
+"wide": 370,
+"tilt": 34,
+"take": 1.1
+},
+{
+"at": "But",
+"look": [
+34.95,
+22.2
+],
+"wide": 460,
+"tilt": 18,
+"take": 1.3
+},
+{
+"at": "piece#2-0.15",
+"look": [
+33.6,
+21.98
+],
+"wide": 255,
+"tilt": 30,
+"take": 1.0
+},
+{
+"at": "2014-0.1",
+"look": [
+33.72,
+21.98
+],
+"wide": 135,
+"tilt": 36,
+"take": 1.2
+},
+{
+"at": "Two#2-0.35",
+"look": [
+33.6,
+21.98
+],
+"wide": 255,
+"tilt": 25,
+"take": 1.1
+},
+{
+"at": "kilometres+0.25",
+"look": "home",
+"wide": 9000,
+"tilt": 0,
+"take": 2.6
+}
+],
+"things": [
+{
+"do": "paint",
+"at": 0.05,
+"until": "somebody+0.2",
+"who": [
+"AF",
+"BY",
+"BO",
+"BG",
+"CA",
+"CN",
+"CI",
+"ER",
+"FJ",
+"GM",
+"GL",
+"HT",
+"ID",
+"KP",
+"LA",
+"LY",
+"MY",
+"MX",
+"MZ",
+"NO",
+"PG",
+"PT",
+"RW",
+"SG",
+"ZA",
+"TH",
+"TR",
+"GB",
+"VE",
+"BH",
+"PF"
+],
+"color": "#2fa866",
+"how": "spread",
+"take": 0.6,
+"fade": 0.9,
+"alpha": 0.9
+},
+{
+"do": "paint",
+"at": 0.23,
+"until": "somebody+0.2",
+"who": [
+"AL",
+"AU",
+"BA",
+"BF",
+"CV",
+"CO",
+"HR",
+"DJ",
+"FI",
+"GE",
+"GT",
+"HN",
+"IR",
+"JM",
+"LV",
+"LT",
+"ML",
+"MD",
+"MM",
+"NZ",
+"PY",
+"PR",
+"SA",
+"SK",
+"SS",
+"CH",
+"TM",
+"US",
+"VN",
+"EH",
+"KM",
+"GS"
+],
+"color": "#f07f23",
+"how": "spread",
+"take": 0.6,
+"fade": 0.9,
+"alpha": 0.9
+},
+{
+"do": "paint",
+"at": 0.74,
+"until": "somebody+0.2",
+"who": [
+"DZ",
+"AT",
+"BE",
+"BI",
+"CF",
+"CG",
+"CU",
+"DO",
+"EE",
+"DE",
+"GN",
+"HU",
+"IQ",
+"JP",
+"KR",
+"LU",
+"MT",
+"MN",
+"NA",
+"NI",
+"OM",
+"QA",
+"SN",
+"SI",
+"ES",
+"SY",
+"TL",
+"UY",
+"YE",
+"XS",
+"RE",
+"TF"
+],
+"color": "#e58fb8",
+"how": "spread",
+"take": 0.6,
+"fade": 0.9,
+"alpha": 0.9
+},
+{
+"do": "paint",
+"at": 0.99,
+"until": "somebody+0.2",
+"who": [
+"AO",
+"AZ",
+"BZ",
+"BW",
+"TD",
+"CD",
+"CY",
+"EC",
+"SZ",
+"FR",
+"GW",
+"IS",
+"IE",
+"JO",
+"XK",
+"LB",
+"MR",
+"ME",
+"NP",
+"NE",
+"PK",
+"PE",
+"RS",
+"SB",
+"LK",
+"TW",
+"TG",
+"UG",
+"ZM",
+"XC",
+"MQ",
+"XJ"
+],
+"color": "#35b5a8",
+"how": "spread",
+"take": 0.6,
+"fade": 0.9,
+"alpha": 0.9
+},
+{
+"do": "paint",
+"at": 1.28,
+"until": "somebody+0.2",
+"who": [
+"AR",
+"BS",
+"BJ",
+"BR",
+"KH",
+"CR",
+"CZ",
+"SV",
+"ET",
+"GF",
+"GH",
+"IN",
+"IL",
+"KZ",
+"KW",
+"LS",
+"MG",
+"MA",
+"NL",
+"NG",
+"PS",
+"PH",
+"RO",
+"SO",
+"SR",
+"TJ",
+"TT",
+"UA",
+"UZ",
+"WS",
+"GP",
+"AQ"
+],
+"color": "#a8c93a",
+"how": "spread",
+"take": 0.6,
+"fade": 0.9,
+"alpha": 0.9
+},
+{
+"do": "paint",
+"at": 1.56,
+"until": "somebody+0.2",
+"who": [
+"AM",
+"BD",
+"BT",
+"BN",
+"CM",
+"CL",
+"DK",
+"GQ",
+"FK",
+"GA",
+"GR",
+"GY",
+"IT",
+"KE",
+"KG",
+"LR",
+"MW",
+"MU",
+"NC",
+"MK",
+"PA",
+"PL",
+"RU",
+"SL",
+"SE",
+"TZ",
+"TN",
+"AE",
+"VU",
+"ZW",
+"DM"
+],
+"color": "#b9774a",
+"how": "spread",
+"take": 0.6,
+"fade": 0.9,
+"alpha": 0.9
+},
+{
+"do": "paint",
+"at": 0,
+"who": "EG",
+"color": "#ec3f2b",
+"alpha": 0.95,
+"take": 0.01
+},
+{
+"do": "paint",
+"at": 0,
+"who": "SD",
+"color": "#4a2fa3",
+"alpha": 0.95,
+"take": 0.01
+},
+{
+"do": "paint",
+"at": 44.03,
+"who": [
+"AF",
+"BY",
+"BO",
+"BG",
+"CA",
+"CN",
+"CI",
+"ER",
+"FJ",
+"GM",
+"GL",
+"HT",
+"ID",
+"KP",
+"LA",
+"LY",
+"MY",
+"MX",
+"MZ",
+"NO",
+"PG",
+"PT",
+"RW",
+"SG",
+"ZA",
+"TH",
+"TR",
+"GB",
+"VE",
+"BH",
+"PF"
+],
+"color": "#2fa866",
+"how": "spread",
+"take": 0.6,
+"alpha": 0.9,
+"why": "the first picture again"
+},
+{
+"do": "paint",
+"at": 44.34,
+"who": [
+"AL",
+"AU",
+"BA",
+"BF",
+"CV",
+"CO",
+"HR",
+"DJ",
+"FI",
+"GE",
+"GT",
+"HN",
+"IR",
+"JM",
+"LV",
+"LT",
+"ML",
+"MD",
+"MM",
+"NZ",
+"PY",
+"PR",
+"SA",
+"SK",
+"SS",
+"CH",
+"TM",
+"US",
+"VN",
+"EH",
+"KM",
+"GS"
+],
+"color": "#f07f23",
+"how": "spread",
+"take": 0.6,
+"alpha": 0.9,
+"why": "the first picture again"
+},
+{
+"do": "paint",
+"at": 44.53,
+"who": [
+"DZ",
+"AT",
+"BE",
+"BI",
+"CF",
+"CG",
+"CU",
+"DO",
+"EE",
+"DE",
+"GN",
+"HU",
+"IQ",
+"JP",
+"KR",
+"LU",
+"MT",
+"MN",
+"NA",
+"NI",
+"OM",
+"QA",
+"SN",
+"SI",
+"ES",
+"SY",
+"TL",
+"UY",
+"YE",
+"XS",
+"RE",
+"TF"
+],
+"color": "#e58fb8",
+"how": "spread",
+"take": 0.6,
+"alpha": 0.9,
+"why": "the first picture again"
+},
+{
+"do": "paint",
+"at": 44.72,
+"who": [
+"AO",
+"AZ",
+"BZ",
+"BW",
+"TD",
+"CD",
+"CY",
+"EC",
+"SZ",
+"FR",
+"GW",
+"IS",
+"IE",
+"JO",
+"XK",
+"LB",
+"MR",
+"ME",
+"NP",
+"NE",
+"PK",
+"PE",
+"RS",
+"SB",
+"LK",
+"TW",
+"TG",
+"UG",
+"ZM",
+"XC",
+"MQ",
+"XJ"
+],
+"color": "#35b5a8",
+"how": "spread",
+"take": 0.6,
+"alpha": 0.9,
+"why": "the first picture again"
+},
+{
+"do": "paint",
+"at": 45.05,
+"who": [
+"AR",
+"BS",
+"BJ",
+"BR",
+"KH",
+"CR",
+"CZ",
+"SV",
+"ET",
+"GF",
+"GH",
+"IN",
+"IL",
+"KZ",
+"KW",
+"LS",
+"MG",
+"MA",
+"NL",
+"NG",
+"PS",
+"PH",
+"RO",
+"SO",
+"SR",
+"TJ",
+"TT",
+"UA",
+"UZ",
+"WS",
+"GP",
+"AQ"
+],
+"color": "#a8c93a",
+"how": "spread",
+"take": 0.6,
+"alpha": 0.9,
+"why": "the first picture again"
+},
+{
+"do": "paint",
+"at": 45.37,
+"who": [
+"AM",
+"BD",
+"BT",
+"BN",
+"CM",
+"CL",
+"DK",
+"GQ",
+"FK",
+"GA",
+"GR",
+"GY",
+"IT",
+"KE",
+"KG",
+"LR",
+"MW",
+"MU",
+"NC",
+"MK",
+"PA",
+"PL",
+"RU",
+"SL",
+"SE",
+"TZ",
+"TN",
+"AE",
+"VU",
+"ZW",
+"DM"
+],
+"color": "#b9774a",
+"how": "spread",
+"take": 0.6,
+"alpha": 0.9,
+"why": "the first picture again"
+},
+{
+"do": "paint",
+"at": 0,
+"until": "1899-0.2",
+"area": "piece",
+"color": "#ffd21c",
+"alpha": 1,
+"take": 0.01,
+"why": "nobody"
+},
+{
+"do": "paint",
+"at": "two",
+"until": "Egypt#2",
+"area": "piece",
+"color": "#4a2fa3",
+"alpha": 1,
+"take": 0.01
+},
+{
+"do": "paint",
+"at": "here#2+0.35",
+"until": "two",
+"area": "piece",
+"color": "#ec3f2b",
+"alpha": 1,
+"take": 0.3,
+"fade": 0.1,
+"from": [
+33.6,
+22.0
+]
+},
+{
+"do": "paint",
+"at": "here#3+0.2",
+"until": "two",
+"area": "triangle",
+"color": "#4a2fa3",
+"alpha": 1,
+"take": 0.3,
+"fade": 0.1,
+"from": [
+35.4,
+22.0
+]
+},
+{
+"do": "paint",
+"at": "maps",
+"until": "Egypt#2",
+"area": "piece",
+"color": "#ec3f2b",
+"alpha": 1,
+"take": 0.15,
+"fade": 0.1
+},
+{
+"do": "paint",
+"at": "maps",
+"until": "Egypt#2",
+"area": "triangle",
+"color": "#4a2fa3",
+"alpha": 1,
+"take": 0.15,
+"fade": 0.1
+},
+{
+"do": "paint",
+"at": "Sudan#2",
+"until": "this#3",
+"area": "piece",
+"color": "#ec3f2b",
+"alpha": 1,
+"take": 0.3,
+"fade": 0.1,
+"from": [
+33.6,
+22.0
+]
+},
+{
+"do": "paint",
+"at": "Sudan#2",
+"until": "claims",
+"area": "triangle",
+"color": "#4a2fa3",
+"alpha": 1,
+"take": 0.3,
+"fade": 0.1,
+"from": [
+35.4,
+22.0
+]
+},
+{
+"do": "outline",
+"at": "dips",
+"until": "still-0.2",
+"area": "piece",
+"color": "#ffd21c",
+"width": 7,
+"take": 1
+},
+{
+"do": "dot",
+"at": 0,
+"until": "somebody+0.2",
+"place": "home",
+"color": "#ffd21c",
+"pulse": true,
+"size": 16
+},
+{
+"do": "icon",
+"at": 0.15,
+"until": "somebody+0.2",
+"name": "question",
+"place": "home",
+"color": "#15262f",
+"size": 150,
+"dy": -26
+},
+{
+"do": "outline",
+"at": "sits",
+"until": "1899-0.2",
+"area": "piece",
+"color": "white",
+"width": 9,
+"take": 0.7
+},
+{
+"do": "label",
+"at": "Egypt",
+"until": "1899-0.2",
+"text": "Egypt",
+"place": [
+33.62,
+22.4
+],
+"size": 100
+},
+{
+"do": "icon",
+"at": "Egypt",
+"until": "1899-0.2",
+"name": "person",
+"place": [
+33.0,
+22.12
+],
+"color": "#ec3f2b",
+"size": 250,
+"take": 0.3
+},
+{
+"do": "label",
+"at": "Sudan",
+"until": "1899",
+"text": "Sudan",
+"place": [
+33.62,
+21.42
+],
+"size": 100
+},
+{
+"do": "icon",
+"at": "Sudan",
+"until": "1899-0.2",
+"name": "person",
+"place": [
+34.25,
+21.25
+],
+"color": "#4a2fa3",
+"size": 250,
+"take": 0.3
+},
+{
+"do": "line",
+"at": "one#2",
+"until": "because+0.2",
+"points": [
+[
+25.05,
+22.0
+],
+[
+36.87,
+22.0
+]
+],
+"curve": "parallel",
+"color": "white",
+"width": 13,
+"by": {
+"1": "after desert"
+},
+"head": "dot"
+},
+{
+"do": "title",
+"at": "1899",
+"until": "Then",
+"text": "1899",
+"size": 130
+},
+{
+"do": "label",
+"at": "border",
+"until": "drawn+0.3",
+"text": "Egypt",
+"place": [
+29.3,
+24.6
+],
+"size": 84
+},
+{
+"do": "label",
+"at": "border",
+"until": "drawn+0.3",
+"text": "Sudan",
+"place": [
+29.6,
+19.3
+],
+"size": 84
+},
+{
+"do": "icon",
+"at": "Simple",
+"until": "Then+0.2",
+"name": "check",
+"place": [
+31.4,
+22.0
+],
+"color": "#2fa866",
+"size": 190,
+"dy": 95,
+"take": 0.3
+},
+{
+"do": "title",
+"at": "1902",
+"until": "because+0.2",
+"text": "1902",
+"size": 130
+},
+{
+"do": "line",
+"at": "1902",
+"until": "two",
+"points": [
+[
+25.05,
+22.0
+],
+[
+33.1667,
+22.0
+]
+],
+"curve": "parallel",
+"color": "#15262f",
+"width": 20,
+"by": {
+"1": "after drawn"
+},
+"head": "dot"
+},
+{
+"do": "line",
+"at": "because+0.2",
+"until": "says",
+"points": [
+[
+25.05,
+22.0
+],
+[
+36.87,
+22.0
+]
+],
+"curve": "parallel",
+"color": "white",
+"width": 13,
+"take": 0.05,
+"fade": 0.1,
+"why": "the same line, now without the head"
+},
+{
+"do": "icon",
+"at": "tribes",
+"until": "dips",
+"name": "tent",
+"place": [
+33.45,
+21.9
+],
+"color": "#ec3f2b",
+"size": 125,
+"take": 0.3,
+"dy": 20
+},
+{
+"do": "icon",
+"at": "living",
+"until": "dips",
+"name": "tent",
+"place": [
+33.79,
+21.9
+],
+"color": "#ec3f2b",
+"size": 125,
+"take": 0.3,
+"dy": 20
+},
+{
+"do": "icon",
+"at": "tribes+0.2",
+"until": "bends+0.2",
+"name": "tent",
+"place": [
+35.1,
+22.3
+],
+"color": "#4a2fa3",
+"size": 150,
+"take": 0.3,
+"dy": 20
+},
+{
+"do": "icon",
+"at": "living+0.2",
+"until": "bends+0.2",
+"name": "tent",
+"place": [
+35.75,
+22.3
+],
+"color": "#4a2fa3",
+"size": 150,
+"take": 0.3,
+"dy": 20
+},
+{
+"do": "icon",
+"at": "there+0.1",
+"until": "bends+0.2",
+"name": "tent",
+"place": [
+35.42,
+22.62
+],
+"color": "#4a2fa3",
+"size": 150,
+"take": 0.3,
+"dy": 20
+},
+{
+"do": "label",
+"at": "living",
+"until": "dips",
+"text": "Ababda",
+"place": [
+33.62,
+21.6
+],
+"kind": "small",
+"size": 62
+},
+{
+"do": "label",
+"at": "there",
+"until": "bends+0.2",
+"text": "Bisharin",
+"place": [
+35.3,
+23.12
+],
+"kind": "small",
+"size": 62
+},
+{
+"do": "line",
+"at": "dips",
+"until": "Egypt#2",
+"points": "dip",
+"curve": "parallel",
+"color": "#15262f",
+"width": 12,
+"take": 0.95
+},
+{
+"do": "line",
+"at": "and#2",
+"until": "Egypt#2",
+"points": "bend",
+"curve": "parallel",
+"color": "#15262f",
+"width": 12,
+"take": 1.15
+},
+{
+"do": "icon",
+"at": "now",
+"until": "Why",
+"name": "person",
+"place": [
+33.75,
+22.55
+],
+"color": "#ec3f2b",
+"size": 210,
+"take": 0.3
+},
+{
+"do": "icon",
+"at": "now",
+"until": "Why",
+"name": "person",
+"place": [
+35.3,
+20.86
+],
+"color": "#4a2fa3",
+"size": 180,
+"take": 0.3
+},
+{
+"do": "label",
+"at": "now",
+"until": "Why",
+"text": "Egypt",
+"place": [
+34.95,
+23.5
+],
+"size": 76
+},
+{
+"do": "label",
+"at": "now",
+"until": "Why",
+"text": "Sudan",
+"place": [
+34.05,
+21.1
+],
+"size": 76
+},
+{
+"do": "line",
+"at": "Egypt#2",
+"until": "Sudan#2",
+"points": [
+[
+31.5,
+22.0
+],
+[
+36.87,
+22.0
+]
+],
+"curve": "parallel",
+"color": "white",
+"width": 14,
+"take": 1.3,
+"fade": 0.1
+},
+{
+"do": "label",
+"at": "Egypt#2+0.1",
+"until": "Sudan#2",
+"text": "My map!",
+"place": [
+33.75,
+23.297
+],
+"kind": "tag",
+"color": "#ec3f2b",
+"size": 70
+},
+{
+"do": "icon",
+"at": "right#2",
+"until": "Sudan#2",
+"name": "check",
+"place": [
+35.35,
+22.0
+],
+"color": "#2fa866",
+"size": 140,
+"take": 0.25,
+"dy": 50
+},
+{
+"do": "line",
+"at": "Sudan#2",
+"until": "because#2",
+"points": "bent",
+"curve": "parallel",
+"color": "#15262f",
+"width": 12,
+"take": 1.3
+},
+{
+"do": "label",
+"at": "Sudan#2+0.1",
+"until": "Why",
+"text": "No, my map!",
+"place": [
+35.3,
+21.5
+],
+"kind": "tag",
+"color": "#4a2fa3",
+"size": 66
+},
+{
+"do": "icon",
+"at": "is#3",
+"until": "Why",
+"name": "check",
+"place": [
+34.85,
+22.72
+],
+"color": "#2fa866",
+"size": 140,
+"take": 0.25,
+"dy": 50
+},
+{
+"do": "dim",
+"at": "of#2",
+"until": "and#3+0.3",
+"but": "triangle",
+"amount": 0.5
+},
+{
+"do": "paint",
+"at": "this#2",
+"until": "give",
+"area": "triangle",
+"color": "#4a2fa3",
+"take": 0.6,
+"fade": 0.05,
+"raise": 14
+},
+{
+"do": "carry",
+"at": 25.09,
+"until": "and#3+0.1",
+"who": "piece",
+"to": [
+34.62,
+22.12
+],
+"color": "#ffd21c",
+"take": 0.42,
+"alpha": 0.95,
+"fade": 0.2,
+"raise": 16.0
+},
+{
+"do": "carry",
+"at": 25.2,
+"until": "and#3+0.1",
+"who": "piece",
+"to": [
+35.4,
+22.12
+],
+"color": "#ffd21c",
+"take": 0.42,
+"alpha": 0.95,
+"fade": 0.2,
+"raise": 16.15
+},
+{
+"do": "carry",
+"at": 25.33,
+"until": "and#3+0.1",
+"who": "piece",
+"to": [
+36.2,
+22.12
+],
+"color": "#ffd21c",
+"take": 0.42,
+"alpha": 0.95,
+"fade": 0.2,
+"raise": 16.3
+},
+{
+"do": "carry",
+"at": 25.5,
+"until": "and#3+0.1",
+"who": "piece",
+"to": [
+34.95,
+22.34
+],
+"color": "#ffd21c",
+"take": 0.42,
+"alpha": 0.95,
+"fade": 0.2,
+"raise": 16.45
+},
+{
+"do": "carry",
+"at": 25.64,
+"until": "and#3+0.1",
+"who": "piece",
+"to": [
+35.75,
+22.34
+],
+"color": "#ffd21c",
+"take": 0.42,
+"alpha": 0.95,
+"fade": 0.2,
+"raise": 16.6
+},
+{
+"do": "carry",
+"at": 25.7,
+"until": "and#3+0.1",
+"who": "piece",
+"to": [
+35.15,
+22.56
+],
+"color": "#ffd21c",
+"take": 0.42,
+"alpha": 0.95,
+"fade": 0.2,
+"raise": 16.75
+},
+{
+"do": "carry",
+"at": 25.77,
+"until": "and#3+0.1",
+"who": "piece",
+"to": [
+35.9,
+22.56
+],
+"color": "#ffd21c",
+"take": 0.42,
+"alpha": 0.95,
+"fade": 0.2,
+"raise": 16.9
+},
+{
+"do": "carry",
+"at": 25.89,
+"until": "and#3+0.1",
+"who": "piece",
+"to": [
+35.3,
+22.77
+],
+"color": "#ffd21c",
+"take": 0.42,
+"alpha": 0.95,
+"fade": 0.2,
+"raise": 17.05
+},
+{
+"do": "carry",
+"at": 26.0,
+"until": "and#3+0.1",
+"who": "piece",
+"to": [
+35.42,
+22.93
+],
+"color": "#ffd21c",
+"take": 0.42,
+"alpha": 0.95,
+"fade": 0.2,
+"raise": 17.2
+},
+{
+"do": "carry",
+"at": 26.13,
+"until": "and#3+0.1",
+"who": "piece",
+"to": [
+36.35,
+22.3
+],
+"color": "#ffd21c",
+"take": 0.42,
+"alpha": 0.95,
+"fade": 0.2,
+"raise": 17.35
+},
+{
+"do": "title",
+"at": "ten",
+"until": "and#3+0.1",
+"text": "×10",
+"size": 190,
+"color": "#ffd21c"
+},
+{
+"do": "line",
+"at": "coast",
+"until": "Both",
+"points": "shore",
+"curve": "parallel",
+"color": "#6ff0ff",
+"width": 18,
+"by": {
+"6": "Sea"
+}
+},
+{
+"do": "icon",
+"at": "coast",
+"until": "Both",
+"name": "ship",
+"place": [
+36.75,
+22.75
+],
+"color": "#f07f23",
+"size": 120,
+"take": 0.3
+},
+{
+"do": "label",
+"at": "coast",
+"until": "Both",
+"text": "Red Sea",
+"place": [
+36.95,
+23.35
+],
+"kind": "sea",
+"size": 64
+},
+{
+"do": "paint",
+"at": "Both",
+"until": "want",
+"area": "triangle",
+"color": "#ec3f2b",
+"take": 0.2,
+"fade": 0.05,
+"raise": 14
+},
+{
+"do": "paint",
+"at": "want",
+"until": "claims",
+"area": "triangle",
+"color": "#4a2fa3",
+"take": 0.2,
+"fade": 0.05,
+"raise": 14
+},
+{
+"do": "icon",
+"at": "Both",
+"until": "claims",
+"name": "person",
+"place": [
+34.6,
+22.95
+],
+"color": "#ec3f2b",
+"size": 250,
+"take": 0.2
+},
+{
+"do": "icon",
+"at": "countries",
+"until": "claims",
+"name": "person",
+"place": [
+35.6,
+21.4
+],
+"color": "#4a2fa3",
+"size": 190,
+"take": 0.2
+},
+{
+"do": "label",
+"at": "want",
+"until": "But+0.3",
+"text": "Mine!",
+"place": [
+34.6,
+23.918
+],
+"kind": "tag",
+"color": "#ec3f2b",
+"size": 74
+},
+{
+"do": "label",
+"at": "it#4-0.1",
+"until": "But+0.3",
+"text": "Mine!",
+"place": [
+35.6,
+22.136
+],
+"kind": "tag",
+"color": "#4a2fa3",
+"size": 70
+},
+{
+"do": "paint",
+"at": "claims",
+"until": "give",
+"area": "triangle",
+"color": "#ec3f2b",
+"take": 0.2,
+"fade": 0.05,
+"raise": 14
+},
+{
+"do": "icon",
+"at": "claims",
+"until": "So#2",
+"name": "person",
+"place": [
+33.7,
+22.5
+],
+"color": "#ec3f2b",
+"size": 230,
+"take": 0.25
+},
+{
+"do": "line",
+"at": "triangle#2",
+"until": "So#2",
+"points": [
+[
+36.87,
+22.0
+],
+[
+31.5,
+22.0
+]
+],
+"curve": "parallel",
+"color": "white",
+"width": 14,
+"by": {
+"1": "this#3"
+},
+"head": "dot"
+},
+{
+"do": "paint",
+"at": "this#3",
+"until": "says#4",
+"area": "piece",
+"color": "#4a2fa3",
+"alpha": 1,
+"take": 0.25,
+"fade": 0.1
+},
+{
+"do": "paint",
+"at": "this#3+0.1",
+"until": "So#2+0.05",
+"area": "piece",
+"color": "#ffd21c",
+"take": 0.35,
+"fade": 0.01,
+"raise": 8
+},
+{
+"do": "icon",
+"at": "little",
+"until": "So#2",
+"name": "cross",
+"place": "home",
+"color": "#ec3f2b",
+"size": 150,
+"take": 0.25,
+"dy": 30
+},
+{
+"do": "icon",
+"at": "So#2",
+"until": "2014",
+"name": "person",
+"place": [
+32.95,
+22.3
+],
+"color": "#ec3f2b",
+"size": 250,
+"take": 0.25
+},
+{
+"do": "icon",
+"at": "So#2",
+"until": "2014",
+"name": "person",
+"place": [
+34.3,
+21.2
+],
+"color": "#4a2fa3",
+"size": 250,
+"take": 0.25
+},
+{
+"do": "line",
+"at": "So#2",
+"until": "Two#2",
+"points": [
+[
+31.5,
+22.0
+],
+[
+36.87,
+22.0
+]
+],
+"curve": "parallel",
+"color": "white",
+"width": 14,
+"take": 0.05,
+"fade": 0.1
+},
+{
+"do": "carry",
+"at": "So#2",
+"until": "says#3",
+"who": "piece",
+"to": [
+33.62,
+22.5
+],
+"color": "#ffd21c",
+"take": 0.4,
+"alpha": 1,
+"fade": 0.01,
+"from": "home",
+"raise": 13
+},
+{
+"do": "carry",
+"at": "says#3",
+"until": "And#4",
+"who": "piece",
+"to": [
+33.62,
+21.44
+],
+"color": "#ffd21c",
+"take": 0.5,
+"alpha": 1,
+"fade": 0.01,
+"from": [
+33.62,
+22.5
+],
+"raise": 13
+},
+{
+"do": "label",
+"at": "says#3",
+"until": "And#4",
+"text": "Yours!",
+"place": [
+32.95,
+23.006
+],
+"kind": "tag",
+"color": "#ec3f2b",
+"size": 74
+},
+{
+"do": "paint",
+"at": "Sudan's",
+"until": "says#4",
+"area": "piece",
+"color": "#4a2fa3",
+"alpha": 1,
+"take": 0.2,
+"fade": 0.1
+},
+{
+"do": "carry",
+"at": "And#4",
+"until": "Sudan#3",
+"who": "piece",
+"to": [
+33.62,
+21.37
+],
+"color": "#ffd21c",
+"take": 0.25,
+"alpha": 1,
+"fade": 0.01,
+"from": [
+33.62,
+21.44
+],
+"raise": 13
+},
+{
+"do": "carry",
+"at": "Sudan#3",
+"until": "In#3",
+"who": "piece",
+"to": [
+33.62,
+22.5
+],
+"color": "#ffd21c",
+"take": 0.55,
+"alpha": 1,
+"fade": 0.01,
+"from": [
+33.62,
+21.37
+],
+"raise": 13
+},
+{
+"do": "label",
+"at": "Sudan#3",
+"until": "2014",
+"text": "No, yours!",
+"place": [
+34.3,
+21.875
+],
+"kind": "tag",
+"color": "#4a2fa3",
+"size": 74
+},
+{
+"do": "paint",
+"at": "Egypt's",
+"until": "In#3+0.6",
+"area": "piece",
+"color": "#ec3f2b",
+"alpha": 1,
+"take": 0.2,
+"fade": 0.1
+},
+{
+"do": "carry",
+"at": "In#3",
+"until": "an",
+"who": "piece",
+"to": "home",
+"color": "#ffd21c",
+"take": 0.6,
+"alpha": 1,
+"fade": 0.4,
+"from": [
+33.62,
+22.5
+],
+"raise": 13
+},
+{
+"do": "paint",
+"at": "In#3+0.6",
+"until": "Two#2",
+"area": "piece",
+"color": "#ffd21c",
+"alpha": 1,
+"take": 0.3,
+"fade": 0.1
+},
+{
+"do": "line",
+"at": "2014",
+"until": "planted",
+"points": [
+[
+33.15,
+22.4
+],
+[
+33.45,
+21.92
+]
+],
+"curve": "great",
+"dash": true,
+"color": "white",
+"width": 9,
+"head": "plane",
+"size": 150,
+"by": {
+"1": "even"
+}
+},
+{
+"do": "icon",
+"at": "even",
+"until": "Nobody",
+"name": "person",
+"place": [
+33.45,
+21.86
+],
+"color": "#2fa866",
+"size": 270,
+"take": 0.3
+},
+{
+"do": "icon",
+"at": "flag",
+"until": "recognised",
+"name": "flag",
+"place": [
+33.66,
+21.84
+],
+"color": "#2fa866",
+"size": 300,
+"how": "drop",
+"take": 0.3
+},
+{
+"do": "icon",
+"at": "daughter",
+"until": "Nobody",
+"name": "person",
+"place": [
+33.97,
+21.86
+],
+"color": "#e58fb8",
+"size": 190,
+"take": 0.3
+},
+{
+"do": "icon",
+"at": "princess",
+"until": "recognised",
+"name": "crown",
+"place": [
+33.97,
+21.86
+],
+"color": "#f6b31c",
+"size": 115,
+"how": "drop",
+"take": 0.3,
+"dy": -165
+},
+{
+"do": "label",
+"at": "princess",
+"until": "recognised+0.3",
+"text": "“North Sudan”",
+"place": [
+33.66,
+22.299
+],
+"kind": "tag",
+"color": "#2fa866",
+"size": 60
+},
+{
+"do": "icon",
+"at": "recognised",
+"until": "Two#2",
+"name": "cross",
+"place": [
+33.45,
+21.84
+],
+"color": "#ec3f2b",
+"size": 260,
+"take": 0.25
+},
+{
+"do": "icon",
+"at": "it#5",
+"until": "Two#2",
+"name": "cross",
+"place": [
+33.9,
+21.84
+],
+"color": "#4a2fa3",
+"size": 260,
+"take": 0.25
+},
+{
+"do": "number",
+"at": "Two#2",
+"until": "still+0.6",
+"to": 2060,
+"from": 0,
+"after": " km²",
+"lands": "kilometres",
+"color": "#ffd21c",
+"size": 130
+},
+{
+"do": "icon",
+"at": "thousand-0.05",
+"until": "still",
+"name": "person",
+"place": [
+32.95,
+22.3
+],
+"color": "#ec3f2b",
+"size": 250,
+"take": 0.25
+},
+{
+"do": "icon",
+"at": "thousand+0.3",
+"until": "still",
+"name": "person",
+"place": [
+34.3,
+21.2
+],
+"color": "#4a2fa3",
+"size": 250,
+"take": 0.25
+},
+{
+"do": "paint",
+"at": "Two#2",
+"until": "still+0.4",
+"area": "piece",
+"color": "#15262f",
+"alpha": 1,
+"take": 0.2,
+"fade": 0.1
+},
+{
+"do": "carry",
+"at": "Two#2",
+"until": "thousand+0.2",
+"who": "piece",
+"to": [
+33.62,
+22.5
+],
+"color": "#ffd21c",
+"take": 0.4,
+"alpha": 1,
+"fade": 0.01,
+"from": "home",
+"raise": 13
+},
+{
+"do": "carry",
+"at": "thousand+0.2",
+"until": "square+0.2",
+"who": "piece",
+"to": [
+33.62,
+21.44
+],
+"color": "#ffd21c",
+"take": 0.45,
+"alpha": 1,
+"fade": 0.01,
+"from": [
+33.62,
+22.5
+],
+"raise": 13
+},
+{
+"do": "carry",
+"at": "square+0.2",
+"until": "kilometres+0.2",
+"who": "piece",
+"to": [
+33.62,
+22.5
+],
+"color": "#ffd21c",
+"take": 0.4,
+"alpha": 1,
+"fade": 0.01,
+"from": [
+33.62,
+21.44
+],
+"raise": 13
+},
+{
+"do": "carry",
+"at": "kilometres+0.2",
+"until": "and#5",
+"who": "piece",
+"to": [
+33.62,
+21.44
+],
+"color": "#ffd21c",
+"take": 0.45,
+"alpha": 1,
+"fade": 0.01,
+"from": [
+33.62,
+22.5
+],
+"raise": 13
+},
+{
+"do": "carry",
+"at": "and#5",
+"until": "still+0.4",
+"who": "piece",
+"to": "home",
+"color": "#ffd21c",
+"take": 0.4,
+"alpha": 1,
+"fade": 0.01,
+"from": [
+33.62,
+21.44
+],
+"raise": 13
+},
+{
+"do": "paint",
+"at": "still+0.4",
+"area": "piece",
+"color": "#ffd21c",
+"alpha": 1,
+"take": 0.01,
+"fade": 0.1
+},
+{
+"do": "dot",
+"at": "nobody#2",
+"place": "home",
+"color": "#ffd21c",
+"pulse": true,
+"size": 16
+},
+{
+"do": "icon",
+"at": "wants",
+"name": "question",
+"place": "home",
+"color": "#15262f",
+"size": 150,
+"dy": -26,
+"take": 0.3
+}
+]
+}

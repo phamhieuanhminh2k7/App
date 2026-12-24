@@ -1,0 +1,10 @@
+{
+ "run": "C1",
+ "before": 5,
+ "after": 2,
+ "seconds": 430,
+ "left": [
+  "tool: THE GLOBE IS SMALL",
+  "tool: TOO SHORT TO READ"
+ ]
+}

@@ -1,0 +1,1 @@
+{"changes": [{"kind": "speed", "target": "thing", "name": "globe", "moments": [11, 12, 13, 14], "how": "slower", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The earth bit is the globe picture, shown in moments 11 to 14, and it should move more slowly."}

@@ -1,0 +1,24 @@
+```js
+function draw(g, t) {
+  g.at({ id: "person" }, g => {
+    const think = ease(t, 0.3, 1.0) - ease(t, 2.4, 2.8);
+    const reach = ease(t, 2.7, 3.3) - ease(t, 5.6, 6.2);
+    const mood = ["calm", "happy", ease(t, 11.8, 13.9)];
+    man(g, {
+      x: 210,
+      y: 1320,
+      h: 760,
+      turn: 1,
+      shirt: S.col.shirt,
+      skin: S.col.skin,
+      hair: S.col.hair,
+      style: "long",
+      face: { mood: mood },
+      do: [
+        think(think, t),
+        point(reach, S.knob(t))
+      ]
+    });
+  });
+}
+```

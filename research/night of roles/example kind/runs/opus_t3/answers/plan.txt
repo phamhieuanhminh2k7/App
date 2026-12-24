@@ -1,0 +1,21 @@
+{"thing": "A friendship and a shop are saved by one sheet of paper that says whose job is whose.", "rows": [
+ {"m": 1, "a": "name_badges", "idea": "Two badges flip in side by side: the first hire is also the friend", "obj": "name-badge", "big": null, "slant": 5, "at": "top", "in": "cut", "must": ["a badge reading 'first hire' flips in on word 2", "a second badge reading 'friend' flips in on word 5, the first stays"]},
+ {"m": 2, "a": "pop_tags", "idea": "Small white tags with the opening and closing hour pop up by his head", "obj": null, "big": null, "slant": 9, "at": "bottom", "in": "cut", "must": ["a tag reading 'open 7' pops up on word 9", "a second tag reading 'closed 9' pops up on word 13, the first stays"]},
+ {"m": 3, "a": "same"},
+ {"m": 4, "a": "punch_in", "slant": 16},
+ {"m": 5, "a": "big_word", "idea": "The huge word 'who' alone on the page, 'did what' small beside it", "obj": null, "big": 19, "slant": 21, "at": "bottom", "in": "flash", "must": ["the huge word 'who' appears on word 19", "no answer, name or figure appears"]},
+ {"m": 6, "a": "talk", "slant": 27},
+ {"m": 7, "a": "one_object", "idea": "A high pile of paper lands under the huge word 'taxes', nobody near it", "obj": "pile-of-paper", "big": 32, "slant": 29, "at": "top", "in": "whip", "must": ["the pile of paper is on screen by word 32 and then stays untouched", "no person is on the page"]},
+ {"m": 8, "a": "words_beside", "idea": "The sentence stacks beside his head, 'Nobody' slanted again", "obj": null, "big": null, "slant": 33, "at": "right", "in": "cut", "must": ["'Nobody' is slanted and appears on word 33", "'supplier' appears on word 36"]},
+ {"m": 9, "a": "counting_card", "idea": "A card for the shelves falls from full to half, its bar turning red", "obj": null, "big": null, "slant": 42, "at": "left", "in": "cut", "must": ["a card labelled 'shelves' shows 100% on word 40", "the number falls and stops at 50% on word 42, bar red and half full, never lower"]},
+ {"m": 10, "a": "talk", "slant": 47},
+ {"m": 11, "a": "punch_in", "slant": 51},
+ {"m": 12, "a": "one_object", "idea": "One clay man slides toward the page edge and stops just before leaving", "obj": "standing-man", "big": 56, "slant": null, "at": "top", "in": "blur", "must": ["one standing man slides toward the edge on word 56", "he stops fully inside the picture and never leaves it"]},
+ {"m": 13, "a": "big_word", "idea": "The light page itself is the sheet: huge 'sheet', the small words round it", "obj": null, "big": 62, "slant": 61, "at": "top", "in": "flash", "must": ["the huge word 'sheet' appears on word 62", "the rest of the page stays empty, no pile of paper"]},
+ {"m": 14, "a": "talk", "slant": 66},
+ {"m": 15, "a": "name_badges", "idea": "The two badges return, now side by side like two column heads", "obj": "name-badge", "big": null, "slant": 70, "at": "top", "in": "whip", "must": ["the left badge reading 'his name' flips in on word 69", "the right badge reading 'my name' flips in on word 71, same size and height"]},
+ {"m": 16, "a": "tick_list", "idea": "Six job lines tick quickly one after another", "obj": null, "big": null, "slant": 72, "at": "top", "in": "cut", "must": ["exactly six lines, reading 'job 1' to 'job 6', are on screen on word 72", "all six boxes are ticked by the end of word 74"]},
+ {"m": 17, "a": "punch_in", "slant": 77},
+ {"m": 18, "a": "word_behind", "idea": "The giant word 'angry' stands behind him", "obj": null, "big": 83, "slant": null, "at": "bottom", "in": "cut", "must": ["the giant word 'angry' appears behind him on word 83", "his face is never covered by the word"]},
+ {"m": 19, "a": "talk", "slant": 92}
+]}

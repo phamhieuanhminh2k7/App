@@ -1,0 +1,15 @@
+{
+ "name": "jason", "for": "one person: quiet days alone in the wild. Pictures framed white on black, small white tags, a typewriter time stamp, soft melting joins, nothing zooms or trembles. Made from calm; reasons in PERSON.md",
+ "pace": "breaths",
+ "colours": {"text": "#FFFFFF", "edge": "#0B0C0C", "accent": "#D9C88A", "accent text": "#16181A", "second": "#485D84", "paper": "#FFFFFF", "ink": "#16181A", "good": "#4C653D", "bad": "#A8433F",
+  "season 1": "#485D84", "season 2": "#4C653D", "season 3": "#8E7C36", "season 4": "#6A3233"},
+ "type": {"font": "clean", "loud": "clean", "quiet": "clean thin", "case": "as said", "stamp": "courbd.ttf"},
+ "line": {"wobble": 0, "boil": 0, "rough": 0, "wide": 5, "passes": 1},
+ "motion": {"steps": 30, "in": "soft", "out": "soft", "in_frames": 14, "out_frames": 12, "turned": 0},
+ "surface": {"kind": "none", "window": "line", "corner": 14, "shadow": 0.2, "torn": 0, "grain": 0},
+ "camera": {"punch": 1.05, "punch_in": "sine", "punch_frames": 36, "push": 1.05, "shake": 0, "drift": 0, "jump_zoom": 1.0},
+ "turns": {"jump": "soft", "take": "slow fade", "insert": "slow fade", "leave": "slow fade", "speed": "soft", "frames": 18, "every": 5.0},
+ "captions": {"style": "line", "font": "clean thin", "size": 50, "words": 7, "lines": 2, "place": "bottom", "stress": "none", "ground": "none", "edge": 0, "arrive": "group fade", "spoken": "full", "unspoken": "full", "max_chars": 34},
+ "limits": {"moves_a_minute": [2, 8], "still_at_most": 12.0, "inserts_share": 0.15, "things_at_once": 1},
+ "finish": {"grain": 0, "contrast": 1.0, "saturation": 1.0, "vignette": 0}
+}

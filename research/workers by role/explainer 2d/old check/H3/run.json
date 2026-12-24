@@ -1,0 +1,35 @@
+{
+ "name": "H3",
+ "set": "many",
+ "manager": "haiku",
+ "first": 11,
+ "first_types": [
+  "ACT:bowlwater",
+  "ACT:person",
+  "ACT:pipewater",
+  "ACT:tankwater",
+  "FRAME:person",
+  "RUN:role:labels",
+  "TOUCH:float",
+  "TOUCH:pipewater",
+  "WORDS:float"
+ ],
+ "after1": 5,
+ "repaired1": [
+  "labels",
+  "person",
+  "pipewater",
+  "float",
+  "tankwater",
+  "bowlwater"
+ ],
+ "after2": 3,
+ "repaired2": [
+  "bowlwater",
+  "person",
+  "float"
+ ],
+ "final": 3,
+ "minutes": 3.8335488478342694,
+ "roles": 9
+}

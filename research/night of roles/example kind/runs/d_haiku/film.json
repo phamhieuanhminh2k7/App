@@ -1,0 +1,452 @@
+[
+ {
+  "s": 0,
+  "e": 1.3,
+  "from": 0,
+  "to": 2,
+  "slant": null,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   1
+  ],
+  "agent": "talk",
+  "set": {},
+  "view": 0
+ },
+ {
+  "s": 1.3,
+  "e": 2.75,
+  "from": 3,
+  "to": 7,
+  "slant": 6,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   1
+  ],
+  "agent": "punch_in",
+  "set": {},
+  "view": 0
+ },
+ {
+  "s": 2.75,
+  "e": 4.95,
+  "from": 8,
+  "to": 12,
+  "slant": 9,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   2
+  ],
+  "agent": "talk",
+  "set": {},
+  "view": 0
+ },
+ {
+  "s": 4.95,
+  "e": 6.99,
+  "from": 13,
+  "to": 17,
+  "slant": 17,
+  "big": null,
+  "at": "bottom",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   3
+  ],
+  "agent": "face_brackets",
+  "set": {
+   "label": "me",
+   "on": 17
+  },
+  "view": 0
+ },
+ {
+  "s": 6.99,
+  "e": 12.15,
+  "from": 18,
+  "to": 30,
+  "slant": null,
+  "big": null,
+  "at": "left",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   4,
+   5,
+   6
+  ],
+  "agent": "tick_list",
+  "set": {
+   "items": [
+    {
+     "text": "invoice",
+     "on": 21
+    },
+    {
+     "text": "charge",
+     "on": 25
+    },
+    {
+     "text": "angry customer",
+     "on": 30
+    }
+   ]
+  },
+  "view": 0
+ },
+ {
+  "s": 12.15,
+  "e": 14.65,
+  "from": 31,
+  "to": 36,
+  "slant": 36,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   7
+  ],
+  "agent": "talk",
+  "set": {},
+  "view": 1
+ },
+ {
+  "s": 14.65,
+  "e": 17.16,
+  "from": 37,
+  "to": 42,
+  "slant": null,
+  "big": 42,
+  "at": "bottom",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   8
+  ],
+  "agent": "word_behind",
+  "set": {
+   "word": "bottleneck"
+  },
+  "view": 1
+ },
+ {
+  "s": 17.16,
+  "e": 19.06,
+  "from": 43,
+  "to": 47,
+  "slant": 47,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   9
+  ],
+  "agent": "talk",
+  "set": {},
+  "view": 1
+ },
+ {
+  "s": 19.06,
+  "e": 20.55,
+  "from": 48,
+  "to": 51,
+  "slant": 51,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   10
+  ],
+  "agent": "punch_in",
+  "set": {},
+  "view": 1
+ },
+ {
+  "s": 20.55,
+  "e": 22.6,
+  "from": 52,
+  "to": 56,
+  "slant": 56,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   11
+  ],
+  "agent": "talk",
+  "set": {},
+  "view": 1
+ },
+ {
+  "s": 22.6,
+  "e": 25.42,
+  "from": 57,
+  "to": 63,
+  "slant": 63,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   12
+  ],
+  "agent": "shape_of_many",
+  "set": {
+   "shape": "question",
+   "on": 63
+  },
+  "view": 1
+ },
+ {
+  "s": 25.42,
+  "e": 27.8,
+  "from": 64,
+  "to": 69,
+  "slant": 69,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   13
+  ],
+  "agent": "talk",
+  "set": {},
+  "view": 2
+ },
+ {
+  "s": 27.8,
+  "e": 30.1,
+  "from": 70,
+  "to": 75,
+  "slant": 75,
+  "big": null,
+  "at": "right",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   14
+  ],
+  "agent": "words_beside",
+  "set": {},
+  "view": 2
+ },
+ {
+  "s": 30.1,
+  "e": 32.93,
+  "from": 76,
+  "to": 83,
+  "slant": 83,
+  "big": 82,
+  "at": "top",
+  "in": "flash",
+  "obj": "pile-of-paper",
+  "ms": [
+   15
+  ],
+  "agent": "giant_tiny",
+  "set": {
+   "big_obj": "pile-of-paper",
+   "small_obj": "standing-man",
+   "number": "hundred",
+   "on": 82
+  },
+  "view": 2
+ },
+ {
+  "s": 32.93,
+  "e": 34.87,
+  "from": 84,
+  "to": 88,
+  "slant": null,
+  "big": 88,
+  "at": "top",
+  "in": "whip",
+  "obj": "phone-blank-screen",
+  "ms": [
+   16
+  ],
+  "agent": "one_object",
+  "set": {
+   "obj": "phone-blank-screen",
+   "act": "none",
+   "on": 88
+  },
+  "view": 2
+ },
+ {
+  "s": 34.87,
+  "e": 36.36,
+  "from": 89,
+  "to": 93,
+  "slant": null,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   17
+  ],
+  "agent": "talk",
+  "set": {},
+  "view": 0
+ },
+ {
+  "s": 36.36,
+  "e": 37.73,
+  "from": 94,
+  "to": 96,
+  "slant": 96,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   17
+  ],
+  "agent": "punch_in",
+  "set": {},
+  "view": 0
+ },
+ {
+  "s": 37.73,
+  "e": 39.68,
+  "from": 97,
+  "to": 101,
+  "slant": 101,
+  "big": 100,
+  "at": "top",
+  "in": "cut",
+  "obj": "standing-woman",
+  "ms": [
+   18
+  ],
+  "agent": "one_object",
+  "set": {
+   "obj": "standing-woman",
+   "act": "none",
+   "on": 100
+  },
+  "view": 0
+ },
+ {
+  "s": 39.68,
+  "e": 41.51,
+  "from": 102,
+  "to": 106,
+  "slant": 106,
+  "big": 103,
+  "at": "top",
+  "in": "blur",
+  "obj": null,
+  "ms": [
+   19
+  ],
+  "agent": "big_word",
+  "set": {},
+  "view": 0
+ },
+ {
+  "s": 41.51,
+  "e": 42.94,
+  "from": 107,
+  "to": 109,
+  "slant": 109,
+  "big": null,
+  "at": "right",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   20
+  ],
+  "agent": "words_beside",
+  "set": {},
+  "view": 1
+ },
+ {
+  "s": 42.94,
+  "e": 44.08,
+  "from": 110,
+  "to": 112,
+  "slant": 112,
+  "big": 111,
+  "at": "top",
+  "in": "flash",
+  "obj": null,
+  "ms": [
+   21
+  ],
+  "agent": "big_word",
+  "set": {},
+  "view": 1
+ },
+ {
+  "s": 44.08,
+  "e": 45.78,
+  "from": 113,
+  "to": 117,
+  "slant": null,
+  "big": 117,
+  "at": "top",
+  "in": "whip",
+  "obj": "pile-of-paper",
+  "ms": [
+   22
+  ],
+  "agent": "one_object",
+  "set": {
+   "obj": "pile-of-paper",
+   "act": "none",
+   "on": 117
+  },
+  "view": 1
+ },
+ {
+  "s": 45.78,
+  "e": 47.43,
+  "from": 118,
+  "to": 122,
+  "slant": 121,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   23
+  ],
+  "agent": "talk",
+  "set": {},
+  "view": 2
+ },
+ {
+  "s": 47.43,
+  "e": 49.06,
+  "from": 123,
+  "to": 124,
+  "slant": null,
+  "big": null,
+  "at": "top",
+  "in": "cut",
+  "obj": null,
+  "ms": [
+   23
+  ],
+  "agent": "punch_in",
+  "set": {},
+  "view": 2
+ }
+]

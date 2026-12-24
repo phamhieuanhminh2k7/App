@@ -1,0 +1,24 @@
+{
+ "name": "c3",
+ "note": "arrow",
+ "who": "Sonnet, one new part",
+ "answers": [
+  "drawing"
+ ],
+ "retries": 0,
+ "needs": "an arrow from the pump to the coil. No catalogue part draws a connecting arrow between two parts, and no row kind draws one. A label's pointer only links a word to one point, so it can't join the pump to the coil.",
+ "dollars": 0.05024,
+ "seconds": 17.8,
+ "calls": 2,
+ "sonnet_dollars": 0.04946,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 59,
+ "did": {
+  "shapes_x": 1.004,
+  "seconds_with_more": 8
+ }
+}

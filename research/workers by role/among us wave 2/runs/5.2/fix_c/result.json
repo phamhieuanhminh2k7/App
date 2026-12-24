@@ -1,0 +1,33 @@
+{
+ "run": "5.2",
+ "fix": "c",
+ "wish_met": true,
+ "faults_left": [],
+ "forced": [
+  "ALEX -> ENGINE for task at 6.0",
+  "BEN -> NAV for task at 7.2",
+  "CORA -> LAB for task at 8.4",
+  "GIA -> GALLEY for task at 9.6",
+  "HAL -> OXYGEN for task at 10.8",
+  "FINN -> STORAGE for kill1 at 15.3",
+  "DAN -> STORAGE for kill1 at 15.6",
+  "GIA -> STORAGE for found at 20.5",
+  "CORA -> LAB for kill2 at 52.4",
+  "DAN -> LAB for kill2 at 52.7"
+ ],
+ "routed": null,
+ "looked": [
+  "script"
+ ],
+ "changed": [
+  "story",
+  "moves",
+  "camera",
+  "words"
+ ],
+ "silent": {},
+ "clock": 20.399999856948853,
+ "kill2_moved": 2.7,
+ "dollars": 0.003294,
+ "calls": 2
+}

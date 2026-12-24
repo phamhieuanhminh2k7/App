@@ -1,0 +1,24 @@
+{
+ "name": "E2",
+ "set": "many",
+ "manager": "sonnet",
+ "look_mode": "always",
+ "first": 2,
+ "first_faults": [
+  "SMALL headline: \"SIPPO\" is only 16 high",
+  "PICTURE pic2: pic2 does not move in p2"
+ ],
+ "after1": 0,
+ "repaired1": [
+  "headline",
+  "pic2"
+ ],
+ "look": {
+  "ok": true,
+  "role": "",
+  "change": ""
+ },
+ "final": 0,
+ "minutes": 2.390075620015462,
+ "faults": []
+}

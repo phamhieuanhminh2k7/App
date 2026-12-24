@@ -1,0 +1,19 @@
+46.9 s, 1408 pictures, 20 scenes of 1.1 to 4.2 s; movement 1.79 (mean change of a picture)
+17 things to look at:
+SMALL  2.40-5.23 s  scene 2: the largest named thing is only 554 points high: bring the main thing to 600 to 950, or go closer with g.cam
+SMALL  7.80-9.83 s  scene 4: the largest named thing is only 344 points high: bring the main thing to 600 to 950, or go closer with g.cam
+SMALL  9.83-12.33 s  scene 5: the largest named thing is only 320 points high: bring the main thing to 600 to 950, or go closer with g.cam
+SMALL  14.80-17.10 s  scene 7: the largest named thing is only 558 points high: bring the main thing to 600 to 950, or go closer with g.cam
+STOP AND GO  14.83-14.93 s  scene 7: "milk" stops in the middle of its way and goes on; keys() stops at every value: use glide()
+STOP AND GO  16.13-16.23 s  scene 7: "milk" stops in the middle of its way and goes on; keys() stops at every value: use glide()
+BARE  17.10-18.30 s  scene 8: 89% of the picture is smooth, empty ground: use a place of the card, go closer, or put something behind and below
+OVER EACH OTHER  18.30-18.97 s  scene 9: "heat" and "milk" cover each other by 100% (of the smaller one)
+THERE AT ONCE  21.73-21.80 s  scene 10: "h0" stands there from one picture to the next; pop() or out() brings it (and in the same scene: h1, h2)
+SMALL  23.43-24.97 s  scene 11: the largest named thing is only 546 points high: bring the main thing to 600 to 950, or go closer with g.cam
+SMALL  29.20-30.90 s  scene 13: the largest named thing is only 435 points high: bring the main thing to 600 to 950, or go closer with g.cam
+THERE AT ONCE  32.53-32.60 s  scene 14: "leak0" stands there from one picture to the next; pop() or out() brings it (and in the same scene: leak1, leak2, leak3, leak4, leak5, leak6, leak7, leak8, leak9)
+STOP AND GO  36.90-37.00 s  scene 15: "dot" stops in the middle of its way and goes on; keys() stops at every value: use glide()
+SMALL  37.00-38.13 s  scene 16: the largest named thing is only 517 points high: bring the main thing to 600 to 950, or go closer with g.cam
+THERE AT ONCE  37.30-37.37 s  scene 16: "newheat" stands there from one picture to the next; pop() or out() brings it
+SMALL  38.13-41.37 s  scene 17: the largest named thing is only 456 points high: bring the main thing to 600 to 950, or go closer with g.cam
+THERE AT ONCE  44.17-44.23 s  scene 19: "milkin" stands there from one picture to the next; pop() or out() brings it

@@ -1,0 +1,1 @@
+The video is SILENT, 60 s, upright 1080x1920. The captions on screen carry it: caption words.txt (number, start, end, word; start and end are the caption LINE's seconds). It is the user's OWN video (he wants more videos like it, each a different mystery). Stills: sheets/sheet 1..4.png, 2 a second, each with its second.

@@ -1,0 +1,51 @@
+{
+ "look": "C:/Users/Quan/raw-work/steps/looks/funk.json",
+ "moves": [],
+ "turns": "auto",
+ "captions": {
+  "place": 0.6,
+  "fix": {
+   "doe": "dough",
+   "bowls": "balls"
+  }
+ },
+ "things": [
+  {
+   "thing": "number",
+   "from": "about seven minutes",
+   "to": "There you go",
+   "value": "7 min",
+   "note": "in the mixer",
+   "on": "seven",
+   "where": "bottom"
+  },
+  {
+   "thing": "number",
+   "from": "hundred grams",
+   "to": "we're gonna set",
+   "value": "100 g",
+   "start": "91",
+   "on": "100",
+   "where": "bottom"
+  },
+  {
+   "thing": "number",
+   "from": "five to six",
+   "to": "minutes",
+   "value": "5-6 min",
+   "note": "each side",
+   "on": "five",
+   "hold": 1.5,
+   "where": "bottom"
+  },
+  {
+   "thing": "number",
+   "from": "we got it",
+   "to": "190",
+   "value": "190 °F",
+   "on": "190",
+   "hold": 0.6,
+   "where": "bottom"
+  }
+ ]
+}

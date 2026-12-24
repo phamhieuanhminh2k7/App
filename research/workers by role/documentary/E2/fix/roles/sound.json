@@ -1,0 +1,35 @@
+{
+ "sounds": [
+  {
+   "res": "sound-pencil-writing",
+   "at": 0.4,
+   "for": "date card"
+  },
+  {
+   "res": "sound-camera-shutter",
+   "at": 3.19,
+   "for": "map shot (freezes at 3.5)"
+  },
+  {
+   "res": "sound-pencil-writing",
+   "at": 1.6,
+   "for": "baker name line"
+  },
+  {
+   "res": "sound-pencil-writing",
+   "at": 13.5,
+   "for": "St Paul's label (moved from 14.0 to 13.5, the S5 start where something appears)"
+  },
+  {
+   "res": "sound-pencil-writing",
+   "at": 16.9,
+   "for": "Pepys quote card"
+  }
+ ],
+ "music": null,
+ "missing": [
+  "music-baroque-strings has RIGHTS 'licence not stated', so it cannot be used; no music chosen",
+  "house number card at the end (after the Pepys quote) has no appearance time in the app's start list (the nearest, 16.8, is the Pepys quote); its sound was removed rather than placed at 18.4; the manager must give a start time for that card, then a sound can be added at that second",
+  "St Paul's label: the sheet gives 14.0 but nothing appears at 14.0 in the app's start list, so its sound is at 13.5; the manager should confirm the label's time"
+ ]
+}

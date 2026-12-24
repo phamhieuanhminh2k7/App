@@ -1,0 +1,5 @@
+1. At 0:00, the vertical 1080x1920 frame opens on a white floor.
+2. A red ball sits on the floor in the frame.
+3. A blue box sits on the same white floor as the ball.
+4. Both objects are visible from the start of the clip.
+5. The clip begins with the red ball and blue box as the only subjects.

@@ -1,0 +1,33 @@
+ease         0.25 s | biggest step  0.24 | first step  0.02 last  0.00 | biggest change of step  0.10 | highest  1.00 | 90% after 0.189 s (0.76 of it) 99% 0.224
+out          0.25 s | biggest step  0.35 | first step  0.35 last  0.00 | biggest change of step  0.35 | highest  1.00 | 90% after 0.134 s (0.54 of it) 99% 0.197
+into         0.25 s | biggest step  0.30 | first step  0.00 last  0.19 | biggest change of step  0.19 | highest  1.00 | 90% after 0.242 s (0.97 of it) 99% 0.250
+lin          0.25 s | biggest step  0.13 | first step  0.13 last  0.07 | biggest change of step  0.13 | highest  1.00 | 90% after 0.225 s (0.90 of it) 99% 0.248
+pop          0.25 s | biggest step  0.54 | first step  0.54 last -0.01 | biggest change of step  0.54 | highest  1.12 | 90% after 0.070 s (0.28 of it) 99% 0.085
+ease         0.40 s | biggest step  0.15 | first step  0.01 last  0.01 | biggest change of step  0.04 | highest  1.00 | 90% after 0.302 s (0.76 of it) 99% 0.358
+out          0.40 s | biggest step  0.23 | first step  0.23 last  0.00 | biggest change of step  0.23 | highest  1.00 | 90% after 0.215 s (0.54 of it) 99% 0.314
+into         0.40 s | biggest step  0.23 | first step  0.00 last  0.23 | biggest change of step  0.23 | highest  1.00 | 90% after 0.387 s (0.97 of it) 99% 0.399
+lin          0.40 s | biggest step  0.08 | first step  0.08 last  0.08 | biggest change of step  0.08 | highest  1.00 | 90% after 0.360 s (0.90 of it) 99% 0.396
+pop          0.40 s | biggest step  0.36 | first step  0.36 last -0.01 | biggest change of step  0.36 | highest  1.12 | 90% after 0.112 s (0.28 of it) 99% 0.135
+ease         0.60 s | biggest step  0.10 | first step  0.00 last  0.00 | biggest change of step  0.02 | highest  1.00 | 90% after 0.453 s (0.76 of it) 99% 0.537
+out          0.60 s | biggest step  0.16 | first step  0.16 last  0.00 | biggest change of step  0.16 | highest  1.00 | 90% after 0.322 s (0.54 of it) 99% 0.471
+into         0.60 s | biggest step  0.16 | first step  0.00 last  0.16 | biggest change of step  0.16 | highest  1.00 | 90% after 0.580 s (0.97 of it) 99% 0.598
+lin          0.60 s | biggest step  0.06 | first step  0.06 last  0.06 | biggest change of step  0.06 | highest  1.00 | 90% after 0.540 s (0.90 of it) 99% 0.594
+pop          0.60 s | biggest step  0.25 | first step  0.25 last -0.01 | biggest change of step  0.25 | highest  1.12 | 90% after 0.168 s (0.28 of it) 99% 0.203
+spring       0.60 s | biggest step  0.40 | first step  0.40 last -0.00 | biggest change of step  0.40 | highest  1.14 | 90% after 0.084 s (0.14 of it) 99% 0.099
+spring       0.90 s | biggest step  0.27 | first step  0.26 last -0.00 | biggest change of step  0.26 | highest  1.14 | 90% after 0.126 s (0.14 of it) 99% 0.148
+
+spring .9 by picture: 0.00 0.26 0.53 0.76 0.93 1.05 1.11 1.14 1.13 1.11 1.08 1.05 1.02 1.01 1.00 0.99 0.99 0.99 0.99 0.99 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+keys 0>100>200, speed each picture: 0 2 4 6 9 11 12 12 12 11 9 6 4 2 0 0 2 4 6 9 11 12 12 12 11 9 6 4 2 0
+arc with lin: steps 61 57 52 48 43 39 36 33 31 29 29 29 31 33 36 39 43 48 52 57 61
+arc with ease: steps 1 9 21 35 48 58 64 64 60 56 53 56 60 64 64 58 48 35 21 9 1
+along steady: steps 68 68 68 67 67 68 68 68 68 68 68 68 68 68 67 68 68 68 68 68
+blinks at 0.6 4.8 7.1 11.1 15.9 17.4 20.4 24.6 27.8 32.2 34.7 38.4 | closed pictures of the first: 0.34 0.76 1.00 0.94 0.66 0.38 0.11 0.00
+walk 1 for 0.55 h: the standing foot slides 1.4 points a picture (h 500, a stride in 1.5 s)
+walk 1 for 0.68 h: the standing foot slides 0.0 points a picture (h 500, a stride in 1.5 s)
+
+shortest time for a way, so that no step is over 90 points (30 pictures a second):
+200 points: ease 0.14 s, out 0.22 s
+400 points: ease 0.28 s, out 0.44 s
+700 points: ease 0.49 s, out 0.78 s
+1080 points: ease 0.75 s, out 1.20 s
+1500 points: ease 1.04 s, out 1.67 s

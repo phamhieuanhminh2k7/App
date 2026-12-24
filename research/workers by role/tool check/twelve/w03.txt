@@ -1,0 +1,5 @@
+At second 3, the frame shows a red ball and a blue box on a white floor.
+The frame is vertical, 1080x1920.
+The shared sheet gives no detail on motion or action at this moment.
+Any movement of the ball or box would need to be checked against the clip itself.
+Only the setting and the two objects can be confirmed from the sheet.

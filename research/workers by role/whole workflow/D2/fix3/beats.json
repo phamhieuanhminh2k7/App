@@ -1,0 +1,142 @@
+[
+ {
+  "id": "ev_01",
+  "line": 1,
+  "word": "bank",
+  "owner": "bank",
+  "what": "The bank building fills the frame while Mia stands at its door."
+ },
+ {
+  "id": "ev_02",
+  "line": 2,
+  "word": "puts",
+  "owner": "money",
+  "what": "Mia drops a stack of coins into the bank, and the coins slide into its cash store."
+ },
+ {
+  "id": "ev_03",
+  "line": 2,
+  "word": "100",
+  "owner": "labels",
+  "what": "The label 100 appears over the coins, then 10 and 90 split off beside them."
+ },
+ {
+  "id": "ev_04",
+  "line": 3,
+  "word": "few",
+  "owner": "people",
+  "what": "Only a few people stand at the door while most people walk past."
+ },
+ {
+  "id": "ev_05",
+  "line": 4,
+  "word": "cannot",
+  "owner": "money",
+  "what": "Loan coins go into a house and a shop, and a chain stops them from coming back out."
+ },
+ {
+  "id": "ev_06",
+  "line": 5,
+  "word": "rumour",
+  "owner": "labels",
+  "what": "A speech bubble with the word rumour drifts toward the bank."
+ },
+ {
+  "id": "ev_07",
+  "line": 6,
+  "word": "first",
+  "owner": "people",
+  "what": "A few people at the front of the queue reach the door and get their coins."
+ },
+ {
+  "id": "ev_08",
+  "line": 6,
+  "word": "nothing",
+  "owner": "money",
+  "what": "The coin slots at the back of the queue stay empty."
+ },
+ {
+  "id": "ev_09",
+  "line": 7,
+  "word": "hurries",
+  "owner": "people",
+  "what": "Mia runs to the front of a growing queue toward the door."
+ },
+ {
+  "id": "ev_10",
+  "line": 8,
+  "word": "news",
+  "owner": "labels",
+  "what": "A headline banner about the queue flashes above the bank."
+ },
+ {
+  "id": "ev_11",
+  "line": 8,
+  "word": "join",
+  "owner": "people",
+  "what": "More people see the banner and step into the queue."
+ },
+ {
+  "id": "ev_12",
+  "line": 9,
+  "word": "runs",
+  "owner": "bank",
+  "what": "The cash store empties onto the floor until it is bare."
+ },
+ {
+  "id": "ev_13",
+  "line": 9,
+  "word": "sells",
+  "owner": "money",
+  "what": "House and shop icons are pushed into a sale pile and pulled away at a lower price."
+ },
+ {
+  "id": "ev_14",
+  "line": 10,
+  "word": "healthy",
+  "owner": "bank",
+  "what": "The bank building, once solid, starts to crack and sag."
+ },
+ {
+  "id": "ev_15",
+  "line": 10,
+  "word": "fail",
+  "owner": "bank",
+  "what": "The bank's doors shut and a closed sign hangs in the window."
+ },
+ {
+  "id": "ev_16",
+  "line": 11,
+  "word": "insurance",
+  "owner": "money",
+  "what": "A protective shield forms over Mia's coins."
+ },
+ {
+  "id": "ev_17",
+  "line": 11,
+  "word": "limit",
+  "owner": "labels",
+  "what": "A limit line marks the top of the shield on a label."
+ },
+ {
+  "id": "ev_18",
+  "line": 12,
+  "word": "central",
+  "owner": "money",
+  "what": "A large central vault appears and coins flow from it into the bank."
+ },
+ {
+  "id": "ev_19",
+  "line": 13,
+  "word": "panic",
+  "owner": "people",
+  "what": "The crowd calms and Mia walks calmly away from the door."
+ },
+ {
+  "id": "ev_20",
+  "line": 13,
+  "word": "removes",
+  "owner": "bank",
+  "what": "The bank building stands whole again with its doors open."
+ }
+]

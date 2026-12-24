@@ -1,0 +1,1 @@
+{"ok":false,"role":"picture","change":"Replace S5's background (meadow-evening, a sunset meadow) with a shot that shows fire or destruction in the city, since a calm meadow does not show St Paul's burning during L5. Also make S4 show houses burning, because a night landscape with stars does not show 13,200 houses burned during L4."}

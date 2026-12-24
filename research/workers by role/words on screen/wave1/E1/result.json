@@ -1,0 +1,50 @@
+{
+ "name": "E1",
+ "cfg": {
+  "set": "E"
+ },
+ "first_faults": 12,
+ "first_seconds": 44.4,
+ "made_faults": 1,
+ "made_types": {
+  "does not build": 1
+ },
+ "first_types": {
+  "word not on its second": 3,
+  "big word not big": 4,
+  "words on each other": 5
+ },
+ "making_seconds": 125.7,
+ "making": {
+  "calls": 11,
+  "dollars": 0.04159118,
+  "manager": 0.024732,
+  "seconds_work": 170.96,
+  "max_in": 4181,
+  "cache_read": 14888
+ },
+ "review": "{\"ok\": false, \"role\": \"shapes\", \"what\": \"Screen 8: make the room visibly fill. Replace the box mark on 'full.' with a block or dot field that rises from the bottom and packs the frame as 'full.' lands, keeping the words readable.\"}",
+ "fix_seconds": 16.2,
+ "fix": {
+  "calls": 2,
+  "dollars": 0.0027075099999999998,
+  "manager": 0.001828,
+  "seconds_work": 16.15,
+  "max_in": 3694,
+  "cache_read": 1861
+ },
+ "fix_faults": 1,
+ "fix_applied": true,
+ "fix_roles": [
+  "colour"
+ ],
+ "changed_elsewhere": 0,
+ "log": [
+  "first: 12 faults",
+  "make_repair1: 7 faults",
+  "make_repair2: 1 faults",
+  "after_look: 1 faults",
+  "after_look_repair1: 1 faults",
+  "fix: 1 faults"
+ ]
+}

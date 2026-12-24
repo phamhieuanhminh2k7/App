@@ -1,0 +1,42 @@
+
+(map: 22 s)
+page: Desmos | 4-Function Calculator | picture: C:\Users\Quan\kinds-work\screen tutorial\real pages map desmos4\map\p00000.jpg
+      #main-container   [div] at 0,0 700x50 letters 14
+      #navigation   [div] at 0,0 700x50 letters 14
+CLICK text=Desmos Logo   [a] at 16,21 121x18
+      #svg-desmos   [svg] at 16,11 121x25
+CLICK text=Math Tools   or #dcg-popover-anchor--5ad3fc2a-0f1f-460d-8778-b755d48f947b   [div] at 161,12 105x25 letters 16
+CLICK text=Log In   [button] at 451,6 70x38 letters 16
+CLICK text=Sign Up   [button] at 526,6 82x38 letters 16
+CLICK text=Language   or #dcg-popover-anchor--11097936-3c93-4c58-b091-9de314ddf4f4   [div] at 615,14 40x22
+CLICK text=Print   [i] at 665,14 19x19
+CLICK text=Terms of Service   [a] at 213,744 107x16 letters 14
+CLICK text=Privacy Policy   [a] at 344,744 90x16 letters 14
+CLICK text=Help   [a] at 458,744 30x16 letters 14
+      #main   [div] at 150,110 400x550 letters 17
+CLICK text=Undo   [div] at 156,418 63x32
+CLICK text=Redo   [div] at 229,418 63x32
+CLICK text=clear all   [div] at 302,418 92x32 letters 14
+CLICK text=backspace   [div] at 404,418 63x32
+CLICK text=settings   or #dcg-popover-anchor--31eb3141-3dc2-4ee9-b8db-ef87383967d8   [div] at 477,418 67x32
+      text=keypad   or #\37 918c6ab-c6f0-4e2b-925b-3741880a2b1a   [div] at 151,451 399x208 letters 17
+CLICK text=Left Parenthesis   [span] at 156,457 94x36 letters 17
+CLICK text=Right Parenthesis   [span] at 254,457 94x36 letters 17
+CLICK text=Square Root   [span] at 352,457 94x36
+CLICK text=Divide   [span] at 450,457 94x36 letters 17
+CLICK text=7   [span] at 156,497 94x36 letters 17
+CLICK text=8   [span] at 254,497 94x36 letters 17
+CLICK text=9   [span] at 352,497 94x36 letters 17
+CLICK text=Times   [span] at 450,497 94x36 letters 17
+CLICK text=4   [span] at 156,537 94x36 letters 17
+CLICK text=5   [span] at 254,537 94x36 letters 17
+CLICK text=6   [span] at 352,537 94x36 letters 17
+CLICK text=Minus   [span] at 450,537 94x36 letters 17
+CLICK text=1   [span] at 156,577 94x36 letters 17
+CLICK text=2   [span] at 254,577 94x36 letters 17
+CLICK text=3   [span] at 352,577 94x36 letters 17
+CLICK text=Plus   [span] at 450,577 94x36 letters 17
+CLICK text=0   [span] at 156,617 94x36 letters 17
+CLICK text=Decimal   [span] at 254,617 94x36 letters 17
+CLICK text=Answer   [span] at 352,617 94x36 letters 14
+CLICK text=Enter   [span] at 450,617 94x36

@@ -1,0 +1,47 @@
+[
+ {
+  "id": "country-shapes",
+  "section": "maps",
+  "what": "the true shapes of all countries of today, and about a hundred claimed areas",
+  "looks": "Pale land with thin borders on a blue-green sea, seen as a globe; every country is a shape of its own that can be coloured, lifted or carried.",
+  "mood": [
+   "neutral"
+  ],
+  "words": [
+   "world",
+   "land",
+   "border",
+   "continent",
+   "nation",
+   "state",
+   "geography",
+   "outline",
+   "territory"
+  ],
+  "fits": "every map: any country by its name or code, a continent, a claimed area",
+  "not_for": "borders of the past, lakes, rivers, roads, a picture less than about 150 km wide",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"paint\", \"who\": [\"FR\", \"Egypt\", \"Africa\"], \"color\": \"green\", \"at\": 0}"
+  },
+  "size": {
+   "place": "wherever the camera looks",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "three styles, any colour; the shapes stay true",
+  "picture": "pictures/country-shapes.jpg",
+  "bytes": 912103,
+  "rights": {
+   "kind": "public domain",
+   "by": "Natural Earth",
+   "page": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "words": "No permission is needed to use Natural Earth.",
+   "got": "2026-12-24, release v5.1.2",
+   "checked": "2026-12-24, the page read again by a second agent (the first fetched it for the map story)"
+  }
+ }
+]

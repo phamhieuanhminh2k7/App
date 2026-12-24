@@ -1,0 +1,44 @@
+step 1 ok: look  (4.7 s)
+step 2 ok: look  (4.0 s)
+step 3 ok: click #input (2.5 s)
+step 4 ok: keys Ctrl+A (2.6 s)
+step 5 ok: type #input (4.5 s)
+step 6 ok: look  (3.6 s)
+step 7 ok: look  (8.7 s)
+step 8 ok: keys Ctrl+A (2.9 s)
+step 9 ok: type #input (5.5 s)
+(quick: 11 s)
+ok     length 45.4 s
+ok     title: letters 46 px
+ok     step 1: what changed is in the picture
+ok     step 1: 4.7 s, the line 4.3 s
+ok     step 2: what changed is in the picture
+ok     step 2: 4.0 s, the line 3.6 s
+ok     step 3: the thing clicked is in the picture
+ok     step 3: letters of #input are 60 px high in the picture
+ok     step 3: 0.1% of the page changed
+ok     step 3: the act comes +0.0 s from its word
+ok     step 3: 2.5 s, the line 2.1 s
+ok     step 4: 0.1% of the page changed
+ok     step 4: the act comes +0.2 s from its word "Ctrl+A"
+ok     step 4: 2.6 s, the line 2.2 s
+ok     step 5: the thing clicked is in the picture
+ok     step 5: letters of #input are 60 px high in the picture
+ok     step 5: 8.7% of the page changed
+ok     step 5: the act comes +0.0 s from its word
+ok     step 5: 4.5 s, the line 3.3 s
+ok     step 6: what changed is in the picture
+ok     step 6: 3.6 s, the line 3.3 s
+ok     step 7: what changed is in the picture
+FAULT  step 7: the box "Monday to Friday" stands only 0.4 s: put it on an earlier word, or give a longer "hold"
+ok     step 7: 8.7 s, the line 8.4 s
+ok     step 8: 0.1% of the page changed
+ok     step 8: the act comes +0.2 s from its word "Ctrl+A"
+ok     step 8: 2.9 s, the line 2.0 s
+ok     step 9: the thing clicked is in the picture
+ok     step 9: letters of #input are 60 px high in the picture
+ok     step 9: 8.5% of the page changed
+ok     step 9: the act comes +0.2 s from its word "At"
+ok     step 9: 5.5 s, the line 4.4 s
+ok     0 camera moves
+LOOK at the sheet (for each step: the press, then the end of the step): C:\Users\Quan\kinds-work\screen tutorial\skill_haiku2\try.png

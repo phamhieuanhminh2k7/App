@@ -1,0 +1,57 @@
+You draw 3 pieces for a short vertical video. Each is written once and then used by many videos with other inputs.
+
+THE FIXED FORM OF A PIECE. Plain browser JavaScript; no imports, no network, no timers, no Math.random, no Date.
+KINDS["<id>"] = (function(){ ...helpers... return { draw(c, p, kit){...}, box(p){...}, report(p){...} }; })();
+- c is a canvas 2d context on a frame 1080 x 1920 px. Leave it as you found it (save / restore).
+- p are the props. p.x, p.y = the MIDDLE of your slot, p.w, p.h = its size (usually 960 x 1100, may differ: compute everything from them).
+  p.s = where the piece is in its states: 0 = first, 1 = second ... any number between = on the way. p.t = seconds, only for small idle movement.
+  p.col = {ground, ink, paper, accent, second, third}, hex colours. The piece's inputs are props too.
+- Code glides p.s from one state to the next, so every number between must give a sensible in-between picture (things move, grow, slide, fade; nothing pops in).
+  It is the same object in every state.
+- draw paints inside the slot only. The ground colour is already painted behind it.
+- box(p) returns [x0, y0, x1, y1] in frame px: the outline of what draw paints for these props.
+- report(p) returns {state: "<name of the state nearest to p.s>", anchors: {...}}.
+- All text goes through c.fillText, at least 40 px high, wholly inside the slot, never over other text.
+- Nothing from the example inputs is typed into the code: every name and number comes from p.
+
+BEFORE the code of each piece, answer this checklist for it, one short line each, as // comments at the top of its code (after the === line). Then write code that keeps every answer.
+// 1 STATES: for each state, the thing a viewer sees that the state before did not have.
+// 2 MOVES: which values glide with p.s, and what is seen half way between each two states (never a pop).
+// 3 BOX: how wide and tall the drawing is in each state as shares of the slot (a settled state uses at least 60% of the slot's width or height) and the box(p) formula that gives exactly that.
+// 4 ANCHORS: what report() gives and how it is computed.
+// 5 INPUTS: what changes with twice as many items, names three times as long, numbers in the millions, a tiny number: how the drawing still fits and no text touches text.
+// 6 LEAST SIZES: the smallest text in px (>= 40), the smallest part that matters in px (>= 24).
+// 7 DEPTH: for each solid thing its two tones, its contact shadow and one edge or surface detail.
+// 8 EDGES: what could leave the slot in which state, and what stops it.
+
+PIECE "bars": an upright bar chart of the given items
+states in order (s = 0, 1, 2 ...), each line must be true in the picture:
+  s=0 axis: the floor line and the names of the items, no bars yet
+  s=1 grown: one bar per item, heights in true proportion, its value above it
+  s=2 biggest: the biggest bar in the accent colour
+  s=3 alone: the other bars fade back and the biggest one's value is written large
+what moves: bars grow up, values count up, the others dim
+inputs: p.items = [[name, value], ...] (2 to 7 of them, any sizes), p.unit = a prefix for values
+example inputs of one video: {"items": [["Rent", 1200], ["Food", 450], ["Car", 300], ["Fun", 150]], "unit": "$"}
+
+PIECE "ring": a thick ring that shows one share of a whole
+states in order (s = 0, 1, 2 ...), each line must be true in the picture:
+  s=0 empty: an empty pale ring, the label under it
+  s=1 filled: the ring filled to the share, the percent counting up in its middle
+  s=2 apart: the filled slice pulls a little out of the ring
+  s=3 beside: the ring small at the left, the percent very large at the right, the label under the percent
+what moves: the arc sweeps, the number counts, the slice pulls out, the ring shrinks aside
+inputs: p.percent = 0..100, p.label = what the share is of
+example inputs of one video: {"percent": 62, "label": "goes to rent"}
+
+PIECE "line": a line chart over years
+states in order (s = 0, 1, 2 ...), each line must be true in the picture:
+  s=0 axes: two axes with the first and last year written
+  s=1 half: the line drawn over the first half of the years
+  s=2 full: the line drawn to the last year
+  s=3 marked: a big dot on the last point with its value written beside it
+what moves: the line draws itself left to right, the dot lands
+inputs: p.points = [[year, value], ...] (3 to 12), p.unit = a prefix for values
+example inputs of one video: {"points": [[2000, 12], [2004, 15], [2008, 22], [2012, 21], [2016, 34], [2020, 48]], "unit": ""}
+
+Answer with the code only. Before each piece write a line `=== <id>` and nothing else between pieces.

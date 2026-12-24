@@ -1,0 +1,12 @@
+**Headings/tags in context:**
+- Agent role instructions (no heading)
+- `<system-reminder>` block
+- `# userEmail`
+- `# Environment`
+- `<total_tokens>`
+- Model and date info (inside the Environment section)
+- The user's message
+
+**Tools:** none. No tools are available to me.
+
+**CLAUDE.md / project instructions:** None present.

@@ -1,0 +1,18 @@
+{
+ "name": "W4b",
+ "faults": [
+  6,
+  2,
+  2
+ ],
+ "final": 2,
+ "dollars": 0.23624866000000003,
+ "own_dollars": 0.00681466,
+ "kit_dollars": 0.22943400000000003,
+ "calls": 6,
+ "minutes": 2.068333335717519,
+ "types": [
+  "WORDS:LOOP",
+  "WORDS:PUMP"
+ ]
+}

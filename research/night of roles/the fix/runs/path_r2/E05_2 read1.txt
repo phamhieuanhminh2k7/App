@@ -1,0 +1,1 @@
+{"changes": [{"kind": "time", "target": "thing", "name": "crowd shape", "moments": [10], "how": "earlier", "amount": "little", "word": "Every", "text": null, "old": null, "state": "appears"}], "assumed": "The crowd shape should appear on the word 'Every' instead of 'somebody'."}

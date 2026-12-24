@@ -1,0 +1,26 @@
+[
+ {
+  "k": "sync",
+  "t": "the line chart's pen stops on fewer than 2 words"
+ },
+ {
+  "k": "sync",
+  "t": "the bar nor.2025 rises on 'Norway', which does not say 97"
+ },
+ {
+  "k": "sync",
+  "t": "the bar chn.2025 rises on 'China', which does not say 53"
+ },
+ {
+  "k": "sync",
+  "t": "the bar wrl.2025 rises on 'the whole world', which does not say 25"
+ },
+ {
+  "k": "sync",
+  "t": "beat 1: the number lights up on 'Nearly all', which does not say it"
+ },
+ {
+  "k": "kit",
+  "t": "beat 1: \"on\": 'Nearly all' (say) is not said while this picture stands (0.0 to 4.5 s); it is not said at all: copy the words exactly from the script"
+ }
+]

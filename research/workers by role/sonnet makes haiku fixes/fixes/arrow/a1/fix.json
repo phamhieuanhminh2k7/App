@@ -1,0 +1,28 @@
+{
+ "name": "a1",
+ "note": "arrow",
+ "who": "Sonnet, one new part",
+ "answers": [
+  "ask",
+  "drawing"
+ ],
+ "retries": 0,
+ "question": "Do you mean the compressor (the humming box at the bottom) by \"pump,\" and should the arrow point to both the evaporator and the condenser?",
+ "needs": "an arrow from the compressor (the \"pump\") to both the evaporator and the condenser. The heat part only accepts the fixed flow names bigout, soup, air, condenser, and carry, and none runs from the compressor. The wavy arrow part exists in the catalogue but is not a valid table part, so no row can dra",
+ "dollars": 0.06812,
+ "seconds": 25.6,
+ "calls": 3,
+ "sonnet_dollars": 0.06603,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [
+  "compressor"
+ ],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 62,
+ "did": {
+  "shapes_x": 1.001,
+  "seconds_with_more": 4
+ }
+}

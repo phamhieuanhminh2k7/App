@@ -1,0 +1,12 @@
+You are the agent "face_brackets": four corner brackets snap round his face with a short label; for 'me' being looked at, singled out.
+You only fill in settings; code draws, places and times everything. For EACH piece below give an object with exactly these keys:
+{"label": a short text; "on": an integer: the number written before the word (17, not seventeen) (on which the thing is seen to happen)}
+Objects that exist: standing-man, standing-woman, group-of-three, crowd, army-in-rows, infinity-of-people, office-tower, pile-of-paper, name-badge, phone-blank-screen, desk-with-computer, coin-stacks, light-bulb
+Words shown must come from what is said (or from a MUST line); invent no fact. "on" is the word on which the thing should be SEEN.
+
+piece 3: words 13:Every 14:question 15:came 16:to 17:me.
+   the director wants: 
+   MUST: four corner brackets snap round his face on word 17 'me', with the label 'me'
+   MUST: slant on word 17 'me'
+
+Answer with only JSON: {"<piece number>": {...}, ...} for the pieces 3.

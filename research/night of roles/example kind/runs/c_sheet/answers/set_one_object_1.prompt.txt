@@ -1,0 +1,23 @@
+You are the agent "one_object": one grey clay object stands on the page under or beside one huge word, and does one act; for ONE named thing.
+You only fill in settings; code draws, places and times everything. For EACH piece below give an object with exactly these keys:
+{"obj": one object name; "act": one of none|fall|rise|grow|shake|shrink; "on": an integer: the number written before the word (17, not seventeen) (on which the thing is seen to happen)}
+Objects that exist: standing-man, standing-woman, group-of-three, crowd, army-in-rows, infinity-of-people, office-tower, pile-of-paper, name-badge, phone-blank-screen, desk-with-computer, coin-stacks, light-bulb
+Words shown must come from what is said (or from a MUST line); invent no fact. "on" is the word on which the thing should be SEEN.
+
+piece 13: words 64:I 65:wrote 66:the 67:answer 68:down, 69:once.
+   the director wants: A single first sheet lands on the bare page under a huge 'once'
+   object: pile-of-paper
+   MUST: One thin sheet, not a high pile, lands on word 68.
+   MUST: The huge word 'once' appears on word 69.
+piece 15: words 76:By 77:month 78:six 79:we 80:had 81:two 82:hundred 83:pages,
+   the director wants: The same paper, now grown into a high pile under a giant 200
+   object: pile-of-paper
+   MUST: The pile rises high from word 79.
+   MUST: The giant number '200' appears on word 82, with 'pages' on word 83.
+piece 21: words 110:A 111:page 112:does.
+   the director wants: The paper pile grows taller under one huge word, page
+   object: pile-of-paper
+   MUST: The huge word 'page' appears on word 111.
+   MUST: The pile grows taller on word 112.
+
+Answer with only JSON: {"<piece number>": {...}, ...} for the pieces 13, 15, 21.

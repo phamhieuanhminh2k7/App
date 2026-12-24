@@ -1,0 +1,30 @@
+YOUR ROLE: music. You choose the music by card: one card for the whole video. JSON {"id": "card id", "from": 0, "why": "one sentence"}
+
+THE SCRIPT (line number, then the sentence):
+1. Why would a healthy bank run out of money?
+2. Mia deposits 100 dollars, and the bank keeps only 10.
+3. It lends the other 90 to a builder or a shop.
+4. This works because few people ask for money at once.
+5. But a loan cannot be called back quickly; it sits in a house.
+6. Then a rumour says the bank may lack cash.
+7. Mia hears it and fears losing her savings.
+8. First come, first paid; latecomers may get nothing, so everyone hurries.
+9. The queue itself becomes news, and Mia joins it.
+10. The bank runs out of cash and sells things fast at a loss.
+11. So even a healthy bank can fail.
+12. Deposit insurance: the state repays you up to a limit.
+13. A central bank can lend cash, so there is no reason to run.
+14. Mia stays calm: a healthy bank fails only when everyone runs at once.
+The video is 60.02 s long. THE MUSIC CARDS:
+[{"id": "standin-pulse", "what": "a slow pulse that tightens", "mood": ["tense", "serious"], "seconds": 90, "real": false}, {"id": "standin-strings-short", "what": "nervous strings", "mood": ["tense"], "seconds": 30, "real": false}, {"id": "standin-marimba", "what": "light curious marimba", "mood": ["curious", "playful"], "seconds": 75, "real": false}, {"id": "standin-sunny", "what": "happy ukulele", "mood": ["happy"], "seconds": 120, "real": false}, {"id": "standin-pad", "what": "calm soft pad", "mood": ["calm", "serious"], "seconds": 62, "real": false}, {"id": "standin-drums", "what": "loud action drums", "mood": ["epic"], "seconds": 100, "real": false}]
+
+===== your file as it is now =====
+{
+ "id": "standin-pad",
+ "from": 0,
+ "why": "A calm soft pad suits the serious bank-run story and its calm resolution, though it lacks the tension the tense lines 6 to 10 need."
+}
+===== end =====
+The joined video was checked and these faults are in YOUR file:
+- YOUR JOB MANAGER: Replace the calm standin-pad with a tense, low-pitched underscore that builds through lines 6 to 10 and settles into a calm resolution for lines 12 to 14.
+Answer with your WHOLE corrected file, same form as asked.

@@ -1,0 +1,1 @@
+{"changes": [{"kind": "add", "items": ["i1"], "how": "high mountains drawn on the map of Lesotho", "amount": "normal", "when": "moment", "word": "mountains", "old": null, "text": "high mountains"}], "assumed": "They want a picture of the mountains shown on screen when the narrator says 'mountains'."}

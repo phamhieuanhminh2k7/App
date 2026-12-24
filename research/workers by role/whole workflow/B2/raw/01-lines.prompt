@@ -1,0 +1,13 @@
+YOUR ROLE: lines. Write the script: one sentence a line, nothing else, no numbering. The facts in the given order. Count the words: 130 to 148 together.
+YOUR JOB MANAGER SAYS: Make Mia's arc carry the logic. Line 1 is a concrete riddle or threat, such as "Your money is in the bank, but most of it isn't." Mia deposits 100, the bank keeps 10 and lends 90 into a house or bakery. She hears a rumour, sees the queue, hurries, and reaches the counter as cash runs low. End on the protection, answering line 1: with insurance, Mia can stay home. Aim for 12 or 13 lines, about 140 words, in short plain sentences with fact order intact.
+
+THE IDEA:
+{
+ "hook": "Your money is in the bank, but most of it isn't.",
+ "mia": [
+  "Mia deposits 100; the bank keeps 10 and lends 90 to a bakery that cannot pay it back quickly.",
+  "A rumour spreads that the bank lacks cash; Mia sees the queue grow and joins it, afraid to be last.",
+  "Mia reaches the counter as cash runs low and the bank sells assets at a loss; she gets her money only because she was early, or she goes home with nothing if she was late."
+ ],
+ "payoff": "With deposit insurance and a central bank that lends cash, Mia can stay home, because the money is safe either way."
+}

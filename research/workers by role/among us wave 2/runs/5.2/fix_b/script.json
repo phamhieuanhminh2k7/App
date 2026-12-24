@@ -1,0 +1,284 @@
+{
+ "map": {
+  "rooms": [
+   {
+    "name": "ENGINE",
+    "col": 0,
+    "row": 0,
+    "props": [
+     "engine",
+     "wires"
+    ]
+   },
+   {
+    "name": "NAV",
+    "col": 1,
+    "row": 0,
+    "props": [
+     "console",
+     "screen"
+    ]
+   },
+   {
+    "name": "REACTOR",
+    "col": 2,
+    "row": 0,
+    "props": [
+     "reactor",
+     "wires"
+    ]
+   },
+   {
+    "name": "MEDBAY",
+    "col": 0,
+    "row": 1,
+    "props": [
+     "bed",
+     "console"
+    ]
+   },
+   {
+    "name": "MEETING",
+    "col": 1,
+    "row": 1,
+    "props": [
+     "table",
+     "plant"
+    ]
+   },
+   {
+    "name": "OXYGEN",
+    "col": 2,
+    "row": 1,
+    "props": [
+     "plant",
+     "tank"
+    ]
+   },
+   {
+    "name": "STORAGE",
+    "col": 0,
+    "row": 2,
+    "props": [
+     "crate",
+     "tank"
+    ]
+   },
+   {
+    "name": "GALLEY",
+    "col": 1,
+    "row": 2,
+    "props": [
+     "table",
+     "tank"
+    ]
+   },
+   {
+    "name": "LAB",
+    "col": 2,
+    "row": 2,
+    "props": [
+     "screen",
+     "console"
+    ]
+   }
+  ],
+  "links": [
+   [
+    "ENGINE",
+    "NAV"
+   ],
+   [
+    "NAV",
+    "REACTOR"
+   ],
+   [
+    "ENGINE",
+    "MEDBAY"
+   ],
+   [
+    "NAV",
+    "MEETING"
+   ],
+   [
+    "REACTOR",
+    "OXYGEN"
+   ],
+   [
+    "MEDBAY",
+    "MEETING"
+   ],
+   [
+    "MEETING",
+    "OXYGEN"
+   ],
+   [
+    "MEETING",
+    "GALLEY"
+   ],
+   [
+    "MEDBAY",
+    "STORAGE"
+   ],
+   [
+    "GALLEY",
+    "STORAGE"
+   ],
+   [
+    "GALLEY",
+    "LAB"
+   ],
+   [
+    "OXYGEN",
+    "LAB"
+   ]
+  ],
+  "meeting": "MEETING"
+ },
+ "cast": {
+  "crew": [
+   {
+    "name": "ALEX",
+    "colour": "blue"
+   },
+   {
+    "name": "BEN",
+    "colour": "brown"
+   },
+   {
+    "name": "CORA",
+    "colour": "yellow"
+   },
+   {
+    "name": "DAN",
+    "colour": "green"
+   },
+   {
+    "name": "EVA",
+    "colour": "purple"
+   },
+   {
+    "name": "FINN",
+    "colour": "orange"
+   },
+   {
+    "name": "GIA",
+    "colour": "pink"
+   },
+   {
+    "name": "HAL",
+    "colour": "cyan"
+   }
+  ],
+  "impostor": "DAN",
+  "_wanted": "green"
+ },
+ "beats": [
+  {
+   "do": "intro",
+   "say": "Crew of 8. Green is the impostor."
+  },
+  {
+   "do": "task",
+   "who": "ALEX",
+   "room": "ENGINE",
+   "say": "Alex fixes the engine."
+  },
+  {
+   "do": "task",
+   "who": "BEN",
+   "room": "NAV",
+   "say": "Ben scans the console."
+  },
+  {
+   "do": "task",
+   "who": "CORA",
+   "room": "LAB",
+   "say": "Cora checks the screen."
+  },
+  {
+   "do": "task",
+   "who": "GIA",
+   "room": "GALLEY",
+   "say": "Gia fills the tank."
+  },
+  {
+   "do": "task",
+   "who": "HAL",
+   "room": "OXYGEN",
+   "say": "Hal waters the plant."
+  },
+  {
+   "do": "lights",
+   "say": "Lights out!"
+  },
+  {
+   "do": "kill",
+   "victim": "FINN",
+   "room": "STORAGE",
+   "say": "Finn is attacked in the dark!"
+  },
+  {
+   "do": "find",
+   "by": "GIA",
+   "say": "Gia finds the body!"
+  },
+  {
+   "do": "meeting",
+   "say": "Emergency meeting! Who did it?"
+  },
+  {
+   "do": "votes",
+   "votes": [
+    [
+     "ALEX",
+     "BEN"
+    ],
+    [
+     "BEN",
+     "DAN"
+    ],
+    [
+     "CORA",
+     "BEN"
+    ],
+    [
+     "DAN",
+     "BEN"
+    ],
+    [
+     "EVA",
+     "BEN"
+    ],
+    [
+     "GIA",
+     "DAN"
+    ],
+    [
+     "HAL",
+     "DAN"
+    ]
+   ],
+   "say": "Everyone votes."
+  },
+  {
+   "do": "eject",
+   "who": "BEN",
+   "say": "BEN was not the impostor."
+  },
+  {
+   "do": "calm",
+   "say": "Green is still hiding..."
+  },
+  {
+   "do": "kill",
+   "victim": "CORA",
+   "room": "LAB",
+   "say": "Cora is attacked in Lab!"
+  },
+  {
+   "do": "end",
+   "say": "Green wins. The impostor escapes."
+  }
+ ]
+}

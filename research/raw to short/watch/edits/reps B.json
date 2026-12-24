@@ -1,0 +1,190 @@
+{
+ "raw": "C:/Users/Quan/raw-work/creators/reps/821174b4-63d4-4e81-8d59-763b2e8d615c.mp4",
+ "seen": "C:/Users/Quan/raw-work/watch/seen/reps",
+ "skin": "research/raw to short/watch/skins/reps.json",
+ "long": [
+  30,
+  45
+ ],
+ "frame": "two",
+ "words": "C:/Users/Quan/raw-work/watch/seen/reps/words.json",
+ "fix": {
+  "untag": "untuck",
+  "punch": "planche",
+  "lunge": "planche",
+  "bungee": "planche",
+  "pack": "tuck"
+ },
+ "cuts": [
+  {
+   "at": [
+    323.4,
+    337.6
+   ],
+   "why": "the lean, from the floor; under it the same on blocks",
+   "say": "from the floor",
+   "below": {
+    "at": [
+     359.9,
+     374.1
+    ],
+    "say": "on blocks"
+   }
+  },
+  {
+   "at": [
+    337.6,
+    346.2
+   ],
+   "why": "the toes leave the floor (above nothing is cut: only the picture below jumps)",
+   "say": "from the floor",
+   "below": {
+    "at": [
+     377.4,
+     386.0
+    ],
+    "say": "on blocks"
+   }
+  },
+  {
+   "at": [
+    402.0,
+    413.4
+   ],
+   "why": "she cannot do the next step yet, and says so",
+   "frame": "whole"
+  }
+ ],
+ "title": {
+  "at": 323.6,
+  "to": 326.6,
+  "say": [
+   "Lolasana",
+   "tuck planche"
+  ]
+ },
+ "trace": [
+  {
+   "at": [
+    323.6,
+    336.6
+   ],
+   "points": {
+    "wrist": [
+     [
+      323.4,
+      0.522,
+      0.843
+     ],
+     [
+      327,
+      0.514,
+      0.843
+     ],
+     [
+      330,
+      0.508,
+      0.848
+     ],
+     [
+      333,
+      0.506,
+      0.845
+     ],
+     [
+      336,
+      0.504,
+      0.847
+     ]
+    ],
+    "shoulder": [
+     [
+      323.4,
+      0.516,
+      0.46
+     ],
+     [
+      325,
+      0.491,
+      0.468
+     ],
+     [
+      327,
+      0.434,
+      0.443
+     ],
+     [
+      328.6,
+      0.517,
+      0.45
+     ],
+     [
+      330,
+      0.455,
+      0.457
+     ],
+     [
+      333,
+      0.416,
+      0.468
+     ],
+     [
+      336,
+      0.434,
+      0.465
+     ]
+    ]
+   }
+  },
+  {
+   "at": [
+    341.6,
+    345.2
+   ],
+   "points": {
+    "wrist": [
+     [
+      342,
+      0.508,
+      0.845
+     ],
+     [
+      343.6,
+      0.506,
+      0.846
+     ],
+     [
+      345,
+      0.509,
+      0.845
+     ]
+    ],
+    "shoulder": [
+     [
+      342,
+      0.436,
+      0.467
+     ],
+     [
+      343.6,
+      0.418,
+      0.473
+     ],
+     [
+      345,
+      0.5,
+      0.47
+     ]
+    ]
+   }
+  }
+ ],
+ "timer": [
+  {
+   "at": [
+    330.0,
+    336.4
+   ]
+  }
+ ]
+}

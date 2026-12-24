@@ -1,0 +1,213 @@
+{
+ "n": 7,
+ "faults": [
+  {
+   "job": "picture",
+   "role": "labels",
+   "type": "EVENT",
+   "msg": "event ev_09 (\"The written word RUMOUR appears in the top band.\") is never drawn: draw it inside g.at({ id: \"ev_09\" }, ...) from S.ev(\"ev_09\")"
+  },
+  {
+   "job": "picture",
+   "role": "labels",
+   "type": "EVENT",
+   "msg": "event ev_18 (\"The label INSURED UP TO A LIMIT appears in the top band.\") is never drawn: draw it inside g.at({ id: \"ev_18\" }, ...) from S.ev(\"ev_18\")"
+  },
+  {
+   "job": "picture",
+   "role": "labels",
+   "type": "ARGS",
+   "msg": "g.text got its arguments in the wrong order (it wrote \"0\" at no place): it is g.text(\"THE WORDS\", x, y, {size, color, plate}), the words FIRST. The same for g.label(word, [x, y], [dx, dy])"
+  },
+  {
+   "job": "picture",
+   "role": "money",
+   "type": "SMALL",
+   "msg": "event ev_01 (\"Mia's coin pile shakes and starts to fade at its edges.\") is tiny, 96 points at its largest; draw it at least 200 across so a phone shows it"
+  },
+  {
+   "job": "picture",
+   "role": "money",
+   "type": "SMALL",
+   "msg": "event ev_03 (\"One coin stack of 100 slides through the bank's door.\") is tiny, 96 points at its largest; draw it at least 200 across so a phone shows it"
+  },
+  {
+   "job": "picture",
+   "role": "money",
+   "type": "SMALL",
+   "msg": "event ev_12 (\"The first person in line receives a full coin stack.\") is tiny, 96 points at its largest; draw it at least 200 across so a phone shows it"
+  },
+  {
+   "job": "picture",
+   "role": "people",
+   "type": "SMALL",
+   "msg": "event ev_14 (\"The whole queue speeds up and pushes forward.\") is tiny, 48 points at its largest; draw it at least 200 across so a phone shows it"
+  }
+ ],
+ "cues": [
+  {
+   "event": "ev_03",
+   "sound": "standin-coin-clink",
+   "at": 5.78
+  },
+  {
+   "event": "ev_09",
+   "sound": "standin-paper-flip",
+   "at": 26.3
+  },
+  {
+   "event": "ev_11",
+   "sound": "standin-murmur",
+   "at": 33.15
+  },
+  {
+   "event": "ev_17",
+   "sound": "standin-low-thud",
+   "at": 46.17
+  },
+  {
+   "event": "ev_18",
+   "sound": "standin-soft-chime",
+   "at": 51.25
+  }
+ ],
+ "events": [
+  "ev_01 line 1 \"vanish\" 1.4s money: Mia's coin pile shakes and starts to fade at its edges. -> drawn 1.2s x 778..822 y 551..647",
+  "ev_02 line 1 \"scared\" 3.3s people: Neighbours turn toward Mia, looking worried and whispering. -> drawn 3.2s x 829..1035 y 1118..1347",
+  "ev_03 line 2 \"100\" 5.8s money: One coin stack of 100 slides through the bank's door. -> drawn 5.6s x 778..822 y 571..667",
+  "ev_04 line 2 \"10\" 8.7s bank: The stack splits: 10 stays inside the visible cash store. -> drawn 8.8s x 120..360 y 1169..1180",
+  "ev_05 line 3 \"90\" 11.4s money: The other 90 coins leave the bank, travelling right toward houses. -> drawn 11.4s x 215..255 y 982..997",
+  "ev_06 line 3 \"businesses\" 13.1s money: Houses and shops appear on the right and receive the 90 coins. -> drawn 13.2s x 764..895 y 570..713",
+  "ev_07 line 4 \"few\" 16.0s people: Only two or three people walk up to the bank door. -> drawn 15.8s x 949..1052 y 1018..1347",
+  "ev_08 line 5 \"quickly\" 21.3s money: Loan coins stay locked in houses and shops, with a blocked return arrow. -> drawn 21.2s x 808..997 y 665..707",
+  "ev_09 line 6 \"rumour\" 26.3s labels: The written word RUMOUR appears in the top band. -> NOT DRAWN",
+  "ev_10 line 6 \"enough\" 29.2s bank: The visible cash store shrinks, looking low. -> drawn 29.2s x 120..360 y 1002..1126",
+  "ev_11 line 7 \"queue\" 33.1s people: A long queue of people forms from the door downward-left. -> drawn 33.0s x 589..835 y 1018..1347",
+  "ev_12 line 8 \"first\" 34.5s money: The first person in line receives a full coin stack. -> drawn 34.4s x 492..536 y 1112..1208",
+  "ev_13 line 8 \"nothing\" 37.3s people: Later people in line reach the door with empty hands. -> drawn 37.2s x 739..1015 y 1018..1347",
+  "ev_14 line 8 \"hurries\" 38.5s people: The whole queue speeds up and pushes forward. -> drawn 38.6s x 616..635 y 1306..1334",
+  "ev_15 line 9 \"join\" 41.4s people: More people from the side step into the queue. -> drawn 41.2s x 1006..1097 y 1118..1347",
+  "ev_16 line 10 \"loss\" 45.2s money: A house or shop is hurriedly sold and returns a visibly smaller coin stack than its loan. -> drawn 45.0s x 808..852 y 587..707",
+  "ev_17 line 10 \"fail\" 46.2s bank: The cash store empties and the bank's door shuts. -> drawn 46.4s x 445..555 y 1040..1099",
+  "ev_18 line 11 \"limit\" 51.3s labels: The label INSURED UP TO A LIMIT appears in the top band. -> NOT DRAWN",
+  "ev_19 line 11 \"central\" 52.2s money: A central bank block appears and sends cash back into the bank. -> drawn 52.2s x 151..188 y 588..611",
+  "ev_20 line 12 \"stay\" 59.3s money: Mia's coin pile turns solid again and sits safely back in the bank. -> drawn 59.4s x 757..842 y 625..654"
+ ],
+ "colours": {
+  "bank": [
+   47,
+   95,
+   179
+  ],
+  "mia": [
+   241,
+   201,
+   165
+  ],
+  "people": [
+   122,
+   111,
+   134
+  ],
+  "ev_01": [
+   46,
+   158,
+   91
+  ],
+  "ev_02": [
+   122,
+   111,
+   134
+  ],
+  "ev_03": [
+   46,
+   158,
+   91
+  ],
+  "ev_04": [
+   46,
+   158,
+   91
+  ],
+  "ev_05": [
+   46,
+   158,
+   91
+  ],
+  "ev_06": [
+   255,
+   250,
+   240
+  ],
+  "ev_07": [
+   122,
+   111,
+   134
+  ],
+  "ev_08": [
+   46,
+   158,
+   91
+  ],
+  "ev_10": [
+   46,
+   158,
+   91
+  ],
+  "ev_11": [
+   122,
+   111,
+   134
+  ],
+  "ev_12": [
+   46,
+   158,
+   91
+  ],
+  "ev_13": [
+   122,
+   111,
+   134
+  ],
+  "ev_15": [
+   198,
+   138,
+   95
+  ],
+  "ev_16": [
+   171,
+   213,
+   180
+  ],
+  "ev_17": [
+   47,
+   95,
+   179
+  ],
+  "ev_19": [
+   29,
+   61,
+   120
+  ],
+  "ev_20": [
+   46,
+   158,
+   91
+  ]
+ },
+ "texts": [],
+ "stills": [
+  21,
+  24,
+  20,
+  23,
+  25,
+  28,
+  15,
+  24,
+  16,
+  24,
+  27,
+  27
+ ]
+}

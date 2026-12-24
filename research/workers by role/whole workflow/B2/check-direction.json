@@ -1,0 +1,16 @@
+{
+ "n": 1,
+ "faults": [
+  {
+   "job": "direction",
+   "role": "pauses",
+   "type": "MARK",
+   "msg": "line 2: pause 0 must be 0.15 to 1.6 seconds"
+  }
+ ],
+ "cues": [],
+ "events": [],
+ "colours": {},
+ "texts": [],
+ "stills": []
+}

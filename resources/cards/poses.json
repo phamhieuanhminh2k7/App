@@ -1,0 +1,1314 @@
+[
+ {
+  "id": "wave",
+  "section": "poses",
+  "what": "a person waves with one hand",
+  "looks": "Man in red top raising one open hand high, smiling, facing slightly right.",
+  "mood": [
+   "happy",
+   "friendly"
+  ],
+  "words": [
+   "hello",
+   "greeting",
+   "goodbye",
+   "hi",
+   "welcome",
+   "bye",
+   "gesture"
+  ],
+  "fits": "openings or endings, greeting someone who arrives or leaves",
+  "not_for": "serious, angry or very sad moments",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: .5, face: { mood: \"happy\" }, do: [wavePose(k, t)] });"
+  },
+  "size": {
+   "place": "stands on y 1320, 730 high, face near (540, 750), hand at (750, 670)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/wave.jpg",
+  "bytes": 7332,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "point-at",
+  "section": "poses",
+  "what": "a person points at a place of the picture",
+  "looks": "Man in red top stretching one arm up to the right with finger extended, mild smile.",
+  "mood": [
+   "calm",
+   "attentive"
+  ],
+  "words": [
+   "indicate",
+   "show",
+   "direct",
+   "there",
+   "gesture",
+   "presenter",
+   "highlight"
+  ],
+  "fits": "drawing attention to a label, object or number at the upper right",
+  "not_for": "targets on the left; he looks at the viewer, not the target",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: .5, face: { mood: \"calm\" }, do: [point(k, [930, 700])] });"
+  },
+  "size": {
+   "place": "stands on y 1320, 730 high, face near (540, 750), fingertip at (860, 720)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/point-at.jpg",
+  "bytes": 7208,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "shrug",
+  "section": "poses",
+  "what": "a person shrugs: does not know",
+  "looks": "Man with both open hands spread out at the sides, worried brows and small frown.",
+  "mood": [
+   "unsure",
+   "puzzled"
+  ],
+  "words": [
+   "unknown",
+   "dunno",
+   "confused",
+   "whatever",
+   "doubt",
+   "question",
+   "uncertain"
+  ],
+  "fits": "asking an open question, or saying nobody knows the answer",
+  "not_for": "giving a firm or confident answer",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: .5, face: { mood: \"worried\" }, do: [shrug(k)] });"
+  },
+  "size": {
+   "place": "stands on y 1320, 720 high, face near (540, 750), hands 250 to 850 wide",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/shrug.jpg",
+  "bytes": 7862,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "shiver",
+  "section": "poses",
+  "what": "a person shivers with cold, arms round the body",
+  "looks": "Man hugging both arms across his chest, knees slightly bent, worried brows, mouth open.",
+  "mood": [
+   "cold",
+   "uneasy"
+  ],
+  "words": [
+   "freezing",
+   "chilly",
+   "winter",
+   "trembling",
+   "afraid",
+   "hug",
+   "frost"
+  ],
+  "fits": "cold weather or unease, ideally with movement and snow",
+  "not_for": "as a still without cold surroundings it reads as fright",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: .5, face: { mood: \"cold\" }, do: [shiver(k, t)] });"
+  },
+  "size": {
+   "place": "stands on y 1320, 720 high, face near (560, 760)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/shiver.jpg",
+  "bytes": 6447,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "think",
+  "section": "poses",
+  "what": "a person thinks, hand at the chin",
+  "looks": "Man with a finger to his chin, other arm across the body, one brow raised.",
+  "mood": [
+   "thoughtful",
+   "doubtful"
+  ],
+  "words": [
+   "wonder",
+   "ponder",
+   "consider",
+   "question",
+   "decide",
+   "idea",
+   "hmm"
+  ],
+  "fits": "a question being weighed carefully before an answer is given",
+  "not_for": "moments of quick action or joy",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: .5, face: { mood: \"think\" }, do: [think(k, t)] });"
+  },
+  "size": {
+   "place": "stands on y 1320, 730 high, face near (540, 750)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/think.jpg",
+  "bytes": 6553,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "hands-on-hips",
+  "section": "poses",
+  "what": "a person stands with hands on the hips",
+  "looks": "Man with both hands on hips, elbows out, narrowed eyes and smug smile.",
+  "mood": [
+   "proud",
+   "confident"
+  ],
+  "words": [
+   "pride",
+   "boast",
+   "satisfied",
+   "ready",
+   "akimbo",
+   "winner",
+   "sassy"
+  ],
+  "fits": "showing success, a finished job or a very confident claim",
+  "not_for": "humble, shy or sad moments",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: .5, face: { mood: \"proud\" }, do: [hips(k)] });"
+  },
+  "size": {
+   "place": "stands on y 1320, 730 high, face near (540, 750)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/hands-on-hips.jpg",
+  "bytes": 7022,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "cheer",
+  "section": "poses",
+  "what": "a person cheers, both arms up",
+  "looks": "Man with both open hands raised beside his head, mouth wide open in joy.",
+  "mood": [
+   "joyful",
+   "excited"
+  ],
+  "words": [
+   "hooray",
+   "celebrate",
+   "victory",
+   "win",
+   "yay",
+   "success",
+   "party"
+  ],
+  "fits": "celebrating a win, good news or a finally finished goal",
+  "not_for": "calm explanations or bad news",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: .5, face: { mood: \"joy\" }, do: [cheer(k, t)] });"
+  },
+  "size": {
+   "place": "stands on y 1320, 720 high, face near (540, 750)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/cheer.jpg",
+  "bytes": 7288,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "carry-crate",
+  "section": "poses",
+  "what": "a person carries a wooden box in front of the body",
+  "looks": "Man holding a tan taped box in front of him at chest height, mild smile, facing right.",
+  "mood": [
+   "calm",
+   "busy"
+  ],
+  "words": [
+   "parcel",
+   "package",
+   "delivery",
+   "moving",
+   "cargo",
+   "haul",
+   "shipping"
+  ],
+  "fits": "deliveries, moving house, warehouse work or bringing in stock",
+  "not_for": "heavy strain; he shows no effort",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: .5, box: g => crate(g, 260), face: { mood: \"calm\" }, do: [carry(k)] });"
+  },
+  "size": {
+   "place": "stands on y 1320, 720 high, box centre (700, 980), face near (510, 750)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/carry-crate.jpg",
+  "bytes": 7267,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "crouch",
+  "section": "poses",
+  "what": "a person crouches down",
+  "looks": "Man squatting low and bent forward, one hand reaching to the ground, worried face.",
+  "mood": [
+   "worried",
+   "careful"
+  ],
+  "words": [
+   "squat",
+   "kneel",
+   "bend",
+   "search",
+   "pick",
+   "hide",
+   "inspect"
+  ],
+  "fits": "looking at or picking up something on the ground",
+  "not_for": "standing talk; the legs bunch up and hide",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: .5, face: { mood: \"worried\" }, do: [crouch(k)] });"
+  },
+  "size": {
+   "place": "stands on y 1320, 520 high, face near (720, 940)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/crouch.jpg",
+  "bytes": 6647,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "push",
+  "section": "poses",
+  "what": "a person pushes against something with both hands",
+  "looks": "Man leaning forward in a wide step, both arms stretched right, angry face.",
+  "mood": [
+   "determined",
+   "angry"
+  ],
+  "words": [
+   "shove",
+   "effort",
+   "force",
+   "resist",
+   "struggle",
+   "move",
+   "press"
+  ],
+  "fits": "shoving a large object placed just right of the hands",
+  "not_for": "alone with nothing to push",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: 1, face: { mood: \"angry\" }, do: [push(k, t)] });"
+  },
+  "size": {
+   "place": "stands on y 1320, 690 high, hands at (840, 950), face near (620, 790)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/push.jpg",
+  "bytes": 7167,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "sit-on-crate",
+  "section": "poses",
+  "what": "a person sits (here on a wooden box)",
+  "looks": "Man seated on a small wooden box, hands together on his lap, mild smile, looking right.",
+  "mood": [
+   "calm",
+   "relaxed"
+  ],
+  "words": [
+   "seated",
+   "rest",
+   "waiting",
+   "stool",
+   "pause",
+   "break",
+   "listening"
+  ],
+  "fits": "waiting, taking a rest or having a quiet talk",
+  "not_for": "the box is mostly hidden behind the body",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.at({ x: 500, y: 1230 }, g => crate(g, 170)); man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: 1, face: { mood: \"calm\" }, do: [sitPose(k)] });"
+  },
+  "size": {
+   "place": "seated, feet on y 1320, 610 high, face near (510, 860)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/sit-on-crate.jpg",
+  "bytes": 6644,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "tired",
+  "section": "poses",
+  "what": "a person is tired: hanging head, shoulders and arms",
+  "looks": "Man standing slumped, head tipped, eyes half shut, one arm hanging loose.",
+  "mood": [
+   "tired",
+   "weary"
+  ],
+  "words": [
+   "exhausted",
+   "fatigue",
+   "drained",
+   "sleepy",
+   "burnout",
+   "slump",
+   "worn"
+  ],
+  "fits": "end of a long day or running out of energy",
+  "not_for": "the faint smile weakens it; not for grief",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: .5, face: { mood: \"sleepy\" }, do: [tired(k, t)] });"
+  },
+  "size": {
+   "place": "stands on y 1320, 670 high, face near (660, 780)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/tired.jpg",
+  "bytes": 6633,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "tired-sitting",
+  "section": "poses",
+  "what": "a tired person who sits, head hanging",
+  "looks": "Man sitting on a box, bent forward, eyes half closed, hands low.",
+  "mood": [
+   "tired",
+   "weary"
+  ],
+  "words": [
+   "exhausted",
+   "rest",
+   "fatigue",
+   "drained",
+   "slump",
+   "burnout",
+   "waiting"
+  ],
+  "fits": "collapsing to rest after a long stretch of hard work",
+  "not_for": "energetic scenes; head hangs only a little",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.at({ x: 500, y: 1230 }, g => crate(g, 170)); man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: 1, face: { mood: \"sleepy\" }, do: [sitPose(k), tired(.6 * k, t)] });"
+  },
+  "size": {
+   "place": "seated, feet on y 1320, 620 high, face near (560, 850)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/tired-sitting.jpg",
+  "bytes": 6968,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "laugh",
+  "section": "poses",
+  "what": "a person laughs, bent with laughter",
+  "looks": "Man in red top leaning back, mouth wide open, hands held on his belly.",
+  "mood": [
+   "joyful",
+   "amused"
+  ],
+  "words": [
+   "giggle",
+   "funny",
+   "chuckle",
+   "joke",
+   "humour",
+   "lol",
+   "delight"
+  ],
+  "fits": "reacting to something funny, silly or completely absurd",
+  "not_for": "serious, sad or tense subjects",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: .5, face: { mood: \"joy\" }, do: [laugh(k, t)] });"
+  },
+  "size": {
+   "place": "stands on y 1320, 730 high, face near (520, 750)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/laugh.jpg",
+  "bytes": 6924,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "tell",
+  "section": "poses",
+  "what": "a person explains something with moving hands",
+  "looks": "Man smiling, one hand on hip, the other held out to the right with thumb up.",
+  "mood": [
+   "friendly",
+   "engaged"
+  ],
+  "words": [
+   "explain",
+   "talk",
+   "present",
+   "describe",
+   "teach",
+   "narrate",
+   "speak"
+  ],
+  "fits": "a presenter explaining something that sits right beside him",
+  "not_for": "as a still it may read as a thumbs gesture",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: .5, face: { mood: \"happy\" }, do: [tell(k, t)] });"
+  },
+  "size": {
+   "place": "stands on y 1320, 720 high, face near (540, 750), free hand at (780, 940)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/tell.jpg",
+  "bytes": 7196,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "lean",
+  "section": "poses",
+  "what": "a person leans far forward, as if against strong wind",
+  "looks": "Brown-haired man in red bent forward at the waist, head low facing right, worried frown, arms hanging.",
+  "mood": [
+   "weary",
+   "worried"
+  ],
+  "words": [
+   "bend",
+   "hunched",
+   "tired",
+   "struggle",
+   "stoop",
+   "exhausted",
+   "burdened"
+  ],
+  "fits": "Someone struggling, worn out or pushing against something hard.",
+  "not_for": "Clear wind; nothing shows it, he looks tired or sick.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: 1, face: { mood: \"worried\" }, do: [leanBy(k, 28)] });"
+  },
+  "size": {
+   "place": "stands on y 1330, x 465-830, 700 high, face near (700, 820)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/lean.jpg",
+  "bytes": 6706,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "jump",
+  "section": "poses",
+  "what": "a person jumps up",
+  "looks": "Man in mid-air, legs bent, both open hands up, mouth wide open in joy.",
+  "mood": [
+   "joyful",
+   "energetic"
+  ],
+  "words": [
+   "leap",
+   "hop",
+   "celebrate",
+   "excited",
+   "victory",
+   "hooray",
+   "bounce"
+  ],
+  "fits": "showing sudden delight, great news or a big success",
+  "not_for": "calm, quiet or serious scenes",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: .5, face: { mood: \"joy\" }, do: [jump(t, A)] });"
+  },
+  "size": {
+   "place": "in the air, feet near y 1100, 720 high, face near (540, 510)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/jump.jpg",
+  "bytes": 7581,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "startle",
+  "section": "poses",
+  "what": "a person is startled and jumps back",
+  "looks": "Man leaning back with both hands flung up, eyes wide, mouth open.",
+  "mood": [
+   "shocked",
+   "afraid"
+  ],
+  "words": [
+   "surprise",
+   "fright",
+   "jump",
+   "alarm",
+   "recoil",
+   "scare",
+   "gasp"
+  ],
+  "fits": "a sudden surprise, a loud noise or very bad news",
+  "not_for": "one raised hand is partly hidden behind the head",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: .5, face: { mood: \"shocked\" }, do: [startle(t, A)] });"
+  },
+  "size": {
+   "place": "stands on y 1280, 720 high, face near (380, 730)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/startle.jpg",
+  "bytes": 7587,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "fall",
+  "section": "poses",
+  "what": "a person falls down",
+  "looks": "Man tipping backwards in the air, legs kicked out right, hands spread, frightened face.",
+  "mood": [
+   "scared",
+   "clumsy"
+  ],
+  "words": [
+   "slip",
+   "trip",
+   "tumble",
+   "accident",
+   "crash",
+   "collapse",
+   "stumble"
+  ],
+  "fits": "showing a slip, a failure or a sudden drop",
+  "not_for": "gentle moments; he reaches close to the left edge",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: .5, face: { mood: \"scared\" }, do: [fall(t, A)] });"
+  },
+  "size": {
+   "place": "in the air, spans x 30 to 650, y 660 to 1280, face near (170, 800)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/fall.jpg",
+  "bytes": 8107,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "nod",
+  "section": "poses",
+  "what": "a person nods yes",
+  "looks": "Man standing with arms at his sides, smiling, head tipped slightly down.",
+  "mood": [
+   "happy",
+   "agreeable"
+  ],
+  "words": [
+   "affirm",
+   "agree",
+   "approve",
+   "confirm",
+   "accept",
+   "correct",
+   "okay"
+  ],
+  "fits": "showing agreement, only when the head is seen moving",
+  "not_for": "a still looks like plain standing",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: .5, face: { mood: \"happy\" }, do: [nod(t, A)] });"
+  },
+  "size": {
+   "place": "stands on y 1320, 720 high, face near (540, 770)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/nod.jpg",
+  "bytes": 6792,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "shake-head",
+  "section": "poses",
+  "what": "a person shakes the head: no",
+  "looks": "Man in red top standing with arms at his sides, angry brows and frown.",
+  "mood": [
+   "angry",
+   "refusing"
+  ],
+  "words": [
+   "veto",
+   "disagree",
+   "refuse",
+   "deny",
+   "reject",
+   "wrong",
+   "disapprove"
+  ],
+  "fits": "refusal or disapproval, when the head is seen moving",
+  "not_for": "a still is just an angry standing man",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: .5, face: { mood: \"angry\" }, do: [no(t, A)] });"
+  },
+  "size": {
+   "place": "stands on y 1320, 720 high, face near (540, 760)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/shake-head.jpg",
+  "bytes": 6834,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "walk",
+  "section": "poses",
+  "what": "a person walks across the picture and stops",
+  "looks": "Man in red top side-on in mid-step facing right, one foot lifted, smiling.",
+  "mood": [
+   "happy",
+   "easy"
+  ],
+  "words": [
+   "stroll",
+   "go",
+   "travel",
+   "arrive",
+   "step",
+   "commute",
+   "move"
+  ],
+  "fits": "someone entering a scene or setting off to go somewhere",
+  "not_for": "running, rushing or any great hurry",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", go: path(t, 760, [A - 1, 100], [A + 1.5, 940]), y: 1320, h: 760, face: { mood: \"happy\" } });"
+  },
+  "size": {
+   "place": "feet on y 1320, 700 high, travels left to right, face near (570, 760)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/walk.jpg",
+  "bytes": 6431,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "face-calm",
+  "section": "poses",
+  "what": "a calm face",
+  "looks": "Large peach round face with level dark brows, open eyes, small gentle smile.",
+  "mood": [
+   "calm",
+   "content"
+  ],
+  "words": [
+   "neutral",
+   "relaxed",
+   "peaceful",
+   "emoji",
+   "expression",
+   "serene",
+   "okay"
+  ],
+  "fits": "a neutral reaction or a quiet resting state between events",
+  "not_for": "moments that need strong emotion",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.circle(540, 850, 330, { fill: \"#ffd9a8\", shade: true }); g.face(540, 870, 470, { mood: \"calm\", look: [.2, 0] });"
+  },
+  "size": {
+   "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/face-calm.jpg",
+  "bytes": 7485,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "face-happy",
+  "section": "poses",
+  "what": "a happy face",
+  "looks": "Large peach round face with level dark brows, open eyes, broad curved smile.",
+  "mood": [
+   "happy",
+   "cheerful"
+  ],
+  "words": [
+   "smile",
+   "pleased",
+   "glad",
+   "emoji",
+   "expression",
+   "satisfied",
+   "good"
+  ],
+  "fits": "reacting to a good result or giving simple approval",
+  "not_for": "big excitement; the smile is moderate",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.circle(540, 850, 330, { fill: \"#ffd9a8\", shade: true }); g.face(540, 870, 470, { mood: \"happy\", look: [.2, 0] });"
+  },
+  "size": {
+   "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/face-happy.jpg",
+  "bytes": 7477,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "face-joy",
+  "section": "poses",
+  "what": "a joy face",
+  "looks": "Large peach round face, raised level brows, open eyes, big open red laughing mouth.",
+  "mood": [
+   "joyful",
+   "excited"
+  ],
+  "words": [
+   "laughing",
+   "delighted",
+   "thrilled",
+   "emoji",
+   "expression",
+   "hooray",
+   "elated"
+  ],
+  "fits": "reacting to great news, a celebration or pure delight",
+  "not_for": "quiet, modest satisfaction or serious news",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.circle(540, 850, 330, { fill: \"#ffd9a8\", shade: true }); g.face(540, 870, 470, { mood: \"joy\", look: [.2, 0] });"
+  },
+  "size": {
+   "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/face-joy.jpg",
+  "bytes": 7977,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "face-sad",
+  "section": "poses",
+  "what": "a sad face",
+  "looks": "Large peach round face with brows raised inward, open eyes, downturned mouth.",
+  "mood": [
+   "sad",
+   "upset"
+  ],
+  "words": [
+   "unhappy",
+   "frown",
+   "sorrow",
+   "disappointed",
+   "emoji",
+   "expression",
+   "sorry"
+  ],
+  "fits": "reacting to a loss, bad news or a disappointment",
+  "not_for": "nearly identical to the worried face",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.circle(540, 850, 330, { fill: \"#ffd9a8\", shade: true }); g.face(540, 870, 470, { mood: \"sad\", look: [.2, 0] });"
+  },
+  "size": {
+   "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/face-sad.jpg",
+  "bytes": 7761,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "face-worried",
+  "section": "poses",
+  "what": "a worried face",
+  "looks": "Large peach round face, brows slanted up inward, open eyes, small downturned mouth.",
+  "mood": [
+   "worried",
+   "uneasy"
+  ],
+  "words": [
+   "anxious",
+   "concern",
+   "nervous",
+   "emoji",
+   "expression",
+   "trouble",
+   "stress"
+  ],
+  "fits": "showing doubt about a risk or a growing problem",
+  "not_for": "hard to tell apart from the sad face",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.circle(540, 850, 330, { fill: \"#ffd9a8\", shade: true }); g.face(540, 870, 470, { mood: \"worried\", look: [.2, 0] });"
+  },
+  "size": {
+   "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/face-worried.jpg",
+  "bytes": 7963,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "face-scared",
+  "section": "poses",
+  "what": "a scared face",
+  "looks": "Large peach round face, raised slanted brows, wide eyes, small open red mouth.",
+  "mood": [
+   "scared",
+   "alarmed"
+  ],
+  "words": [
+   "fear",
+   "afraid",
+   "frightened",
+   "panic",
+   "emoji",
+   "expression",
+   "terror"
+  ],
+  "fits": "reacting to danger, a sudden fright or scary fact",
+  "not_for": "mild surprise or gentle concern",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.circle(540, 850, 330, { fill: \"#ffd9a8\", shade: true }); g.face(540, 870, 470, { mood: \"scared\", look: [.2, 0] });"
+  },
+  "size": {
+   "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/face-scared.jpg",
+  "bytes": 8479,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "face-shocked",
+  "section": "poses",
+  "what": "a shocked face",
+  "looks": "Large peach round face, flat brows, eyes open, tall oval red open mouth.",
+  "mood": [
+   "shocked",
+   "amazed"
+  ],
+  "words": [
+   "surprise",
+   "astonished",
+   "wow",
+   "gasp",
+   "stunned",
+   "emoji",
+   "expression"
+  ],
+  "fits": "reacting to a surprising number or an unexpected twist",
+  "not_for": "the eyes stay relaxed, so it is milder than scared",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.circle(540, 850, 330, { fill: \"#ffd9a8\", shade: true }); g.face(540, 870, 470, { mood: \"shocked\", look: [.2, 0] });"
+  },
+  "size": {
+   "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/face-shocked.jpg",
+  "bytes": 8035,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "face-angry",
+  "section": "poses",
+  "what": "a angry face",
+  "looks": "Large peach round face, steep V brows over the eyes, downturned mouth.",
+  "mood": [
+   "angry",
+   "cross"
+  ],
+  "words": [
+   "mad",
+   "furious",
+   "annoyed",
+   "rage",
+   "emoji",
+   "expression",
+   "grumpy"
+  ],
+  "fits": "a complaint, a conflict or a villain reacting badly",
+  "not_for": "mild irritation or polite disagreement",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.circle(540, 850, 330, { fill: \"#ffd9a8\", shade: true }); g.face(540, 870, 470, { mood: \"angry\", look: [.2, 0] });"
+  },
+  "size": {
+   "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/face-angry.jpg",
+  "bytes": 7552,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "face-sleepy",
+  "section": "poses",
+  "what": "a sleepy face",
+  "looks": "Large peach round face, flat brows, eyes nearly shut, small slight smile.",
+  "mood": [
+   "sleepy",
+   "relaxed"
+  ],
+  "words": [
+   "tired",
+   "drowsy",
+   "bored",
+   "dozing",
+   "emoji",
+   "expression",
+   "night"
+  ],
+  "fits": "bedtime, boredom or a moment of very low energy",
+  "not_for": "may read as smug or content; no Zs or yawn",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.circle(540, 850, 330, { fill: \"#ffd9a8\", shade: true }); g.face(540, 870, 470, { mood: \"sleepy\", look: [.2, 0] });"
+  },
+  "size": {
+   "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/face-sleepy.jpg",
+  "bytes": 6927,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "face-proud",
+  "section": "poses",
+  "what": "a proud face",
+  "looks": "Large peach round face with slanted brows, half-lidded eyes, curved confident smile.",
+  "mood": [
+   "proud",
+   "smug"
+  ],
+  "words": [
+   "confident",
+   "sly",
+   "cocky",
+   "emoji",
+   "expression",
+   "winner",
+   "mischievous"
+  ],
+  "fits": "bragging, a clever plan or an easily won success",
+  "not_for": "sincere modest pride; it looks sly",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.circle(540, 850, 330, { fill: \"#ffd9a8\", shade: true }); g.face(540, 870, 470, { mood: \"proud\", look: [.2, 0] });"
+  },
+  "size": {
+   "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/face-proud.jpg",
+  "bytes": 7419,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ }
+]

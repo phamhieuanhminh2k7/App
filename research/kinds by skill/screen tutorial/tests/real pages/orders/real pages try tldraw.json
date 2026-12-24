@@ -1,0 +1,35 @@
+{
+ "title": "tldraw",
+ "start": "https://www.tldraw.com/",
+ "stage": [
+  700,
+  770
+ ],
+ "ready": "text=tldraw",
+ "steps": [
+  {
+   "say": "Press R for a *rectangle*.",
+   "do": "keys",
+   "see": {
+    "js": "document.querySelector('[data-testid=\"tools.rectangle\"]')?.getAttribute('aria-pressed')=='true'||document.querySelector('[data-testid=\"tools.rectangle\"]')?.getAttribute('aria-checked')=='true'"
+   },
+   "keys": "R",
+   "look": "all"
+  },
+  {
+   "say": "Now ^draw it with the mouse.",
+   "do": "drag",
+   "at": ".tl-canvas",
+   "see": ".tl-shape",
+   "point": [
+    0.2,
+    0.3
+   ],
+   "by": [
+    220,
+    130
+   ],
+   "look": "all"
+  }
+ ]
+}

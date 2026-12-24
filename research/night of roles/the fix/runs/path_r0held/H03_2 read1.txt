@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "remove", "target": "beside", "name": "moon", "moments": [17, 18, 19], "how": "take the moon away", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": "The moon is removed only from the moments where it sits beside the paper, moments 17 to 19."}

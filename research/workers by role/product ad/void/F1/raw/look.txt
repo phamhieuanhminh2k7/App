@@ -1,0 +1,1 @@
+{"ok": false, "role": "code", "change": "Fix the runtime error 'draw throws: __d is not a function' so the ad renders, since no other moment can be judged until the drawing code runs without throwing."}

@@ -1,0 +1,39 @@
+```js
+function draw(g, t) {
+  const W = S.col.water;
+
+  // Tank water: stays inside the tank, rises and falls with the state.
+  g.at({ id: "tankwater" }, g => {
+    level(g, S.geo.tankPts, { k: S.tankK(t), color: W });
+  });
+
+  // Bowl water, plus the stream entering the bowl while the flap is up.
+  // The stream starts at the bowl's top edge (y 950), so no water stands above the bowl.
+  g.at({ id: "bowlwater" }, g => {
+    level(g, S.geo.bowl, { k: S.bowlK(t), color: W });
+    const pour = ease(t, 6.0, 8.4) * (1 - ease(t, 11.8, 13.9)) * S.flapUp(t);
+    if (pour > 0.01) {
+      const h = 100 * pour;
+      g.rect(425, 950 + h / 2, 70, h, { fill: W, line: 0 });
+    }
+  });
+
+  // Pipe water: fills to full over the bend, empties, returns to still water.
+  g.at({ id: "pipewater" }, g => {
+    pipe(g, S.geo.pipe, {
+      w: S.geo.pipeW,
+      full: S.pipeK(t),
+      moved: t * 200,
+      color: W
+    });
+  });
+
+  // Stream from the tap into the tank, only while the tap is open.
+  if (t >= 14.0 && t <= 19.9 && S.tapOpen(t) > 0.01) {
+    g.at({ id: "tapflow", a: S.tapOpen(t) }, g => {
+      const surf = 864 - S.tankK(t) * 358;
+      stream(g, [[180, 560], [180, surf]], { n: 9, moved: t * 300, color: W });
+    });
+  }
+}
+```

@@ -1,0 +1,132 @@
+{
+ "rooms": [
+  {
+   "name": "ENGINE",
+   "col": 0,
+   "row": 0,
+   "props": [
+    "engine",
+    "wires"
+   ]
+  },
+  {
+   "name": "NAVIGATION",
+   "col": 1,
+   "row": 0,
+   "props": [
+    "console",
+    "screen"
+   ]
+  },
+  {
+   "name": "WEAPONS",
+   "col": 2,
+   "row": 0,
+   "props": [
+    "crate",
+    "console"
+   ]
+  },
+  {
+   "name": "STORAGE",
+   "col": 0,
+   "row": 1,
+   "props": [
+    "crate",
+    "tank"
+   ]
+  },
+  {
+   "name": "MEETING",
+   "col": 1,
+   "row": 1,
+   "props": [
+    "table",
+    "screen"
+   ]
+  },
+  {
+   "name": "LIFT",
+   "col": 2,
+   "row": 1,
+   "props": [
+    "wires",
+    "console"
+   ]
+  },
+  {
+   "name": "MEDBAY",
+   "col": 0,
+   "row": 2,
+   "props": [
+    "bed",
+    "plant"
+   ]
+  },
+  {
+   "name": "REACTOR",
+   "col": 1,
+   "row": 2,
+   "props": [
+    "reactor",
+    "wires"
+   ]
+  },
+  {
+   "name": "OXYGEN",
+   "col": 2,
+   "row": 2,
+   "props": [
+    "plant",
+    "tank"
+   ]
+  }
+ ],
+ "links": [
+  [
+   "ENGINE",
+   "NAVIGATION"
+  ],
+  [
+   "NAVIGATION",
+   "WEAPONS"
+  ],
+  [
+   "ENGINE",
+   "STORAGE"
+  ],
+  [
+   "NAVIGATION",
+   "MEETING"
+  ],
+  [
+   "WEAPONS",
+   "LIFT"
+  ],
+  [
+   "STORAGE",
+   "MEETING"
+  ],
+  [
+   "MEETING",
+   "LIFT"
+  ],
+  [
+   "STORAGE",
+   "MEDBAY"
+  ],
+  [
+   "MEETING",
+   "REACTOR"
+  ],
+  [
+   "REACTOR",
+   "OXYGEN"
+  ],
+  [
+   "LIFT",
+   "OXYGEN"
+  ]
+ ],
+ "meeting": "MEETING"
+}

@@ -1,0 +1,3 @@
+The second choice shows all three "nothing"s at once, at word 95, but the narrator doesn't say them until words 98 to 100. The first choice reveals each "nothing" as it is spoken, so the on-screen text builds in step with the narration. The second choice puts the words on screen early, and the staggered build-up that gives the line its rhythm is lost.
+
+WORSE

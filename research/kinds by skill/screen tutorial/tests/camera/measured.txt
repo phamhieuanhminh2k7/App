@@ -1,0 +1,68 @@
+
+first.mp4: 29.0 s, 4 camera moves, camera moving 23% of the time
+  move at   0.03 s  134 pictures  zoom x1.07  fastest 0.09%  greatest change of speed 0.09%
+  move at  10.70 s   21 pictures  zoom x1.30  fastest 3.29%  greatest change of speed 0.50%
+  move at  15.77 s   22 pictures  zoom x0.77  fastest 3.37%  greatest change of speed 0.52%
+  move at  23.47 s   22 pictures  zoom x1.30  fastest 3.29%  greatest change of speed 0.52%
+  pointer: 3 ways, fastest 5.36% as seen, found in 82% of the pictures; whole page changed at [4.5, 20.5, 21.03]; scrolls [[6.07, 7.8], [20.2, 21.13], [21.37, 21.63]]; short shifts of something on the page at []
+  note  pointer and camera move together in 26 pictures (0.9 s)
+
+few.mp4: 29.3 s, 5 camera moves, camera moving 18% of the time
+  move at   0.03 s  100 pictures  zoom x1.04  fastest 0.13%  greatest change of speed 0.09%
+  move at   3.43 s   11 pictures  zoom x1.00  fastest 0.10%  greatest change of speed 0.10%
+  move at   4.40 s    5 pictures  zoom x1.00  fastest 0.12%  greatest change of speed 0.12%
+  move at  15.07 s   22 pictures  zoom x1.70  fastest 5.71%  greatest change of speed 0.94%
+  move at  20.23 s   21 pictures  zoom x0.59  fastest 6.27%  greatest change of speed 1.13%
+  pointer: 4 ways, fastest 4.5% as seen, found in 35% of the pictures; whole page changed at []; scrolls []; short shifts of something on the page at [4.63, 6.5]
+  note  pointer and camera move together in 18 pictures (0.6 s)
+
+auto.mp4: 29.3 s, 9 camera moves, camera moving 28% of the time
+  move at   0.03 s  100 pictures  zoom x1.04  fastest 0.13%  greatest change of speed 0.09%
+  move at   3.43 s   11 pictures  zoom x1.00  fastest 0.10%  greatest change of speed 0.10%
+  move at   4.40 s    5 pictures  zoom x1.00  fastest 0.12%  greatest change of speed 0.12%
+  move at   4.83 s   22 pictures  zoom x1.70  fastest 6.60%  greatest change of speed 1.11%
+  move at  10.00 s   22 pictures  zoom x1.07  fastest 6.70%  greatest change of speed 0.98%
+  move at  13.57 s   22 pictures  zoom x0.64  fastest 7.10%  greatest change of speed 1.15%
+  move at  15.07 s   22 pictures  zoom x1.46  fastest 5.02%  greatest change of speed 0.80%
+  move at  20.23 s   22 pictures  zoom x1.12  fastest 7.76%  greatest change of speed 3.84%
+  move at  22.13 s   22 pictures  zoom x0.94  fastest 4.42%  greatest change of speed 0.63%
+  pointer: 4 ways, fastest 7.34% as seen, found in 47% of the pictures; whole page changed at []; scrolls []; short shifts of something on the page at [4.63, 6.5]
+  FAULT zoom in and out again within 0.77 s at 15.07 s
+  note  pointer and camera move together in 37 pictures (1.2 s)
+
+many.mp4: 29.3 s, 11 camera moves, camera moving 33% of the time
+  move at   0.03 s  100 pictures  zoom x1.04  fastest 0.13%  greatest change of speed 0.09%
+  move at   3.43 s   11 pictures  zoom x1.00  fastest 0.10%  greatest change of speed 0.10%
+  move at   4.40 s    5 pictures  zoom x1.00  fastest 0.12%  greatest change of speed 0.12%
+  move at   4.83 s   22 pictures  zoom x2.20  fastest 9.82%  greatest change of speed 1.74%
+  move at   6.73 s   22 pictures  zoom x0.62  fastest 10.41%  greatest change of speed 7.47%
+  move at  10.00 s   22 pictures  zoom x2.19  fastest 9.81%  greatest change of speed 1.74%
+  move at  13.57 s   22 pictures  zoom x0.46  fastest 10.48%  greatest change of speed 1.89%
+  move at  15.07 s   22 pictures  zoom x2.20  fastest 7.55%  greatest change of speed 1.35%
+  move at  17.83 s   22 pictures  zoom x0.46  fastest 8.06%  greatest change of speed 1.41%
+  move at  20.23 s   22 pictures  zoom x2.17  fastest 9.78%  greatest change of speed 1.76%
+  move at  22.13 s   22 pictures  zoom x0.45  fastest 10.48%  greatest change of speed 1.84%
+  pointer: 4 ways, fastest 9.4% as seen, found in 40% of the pictures; whole page changed at []; scrolls []; short shifts of something on the page at [4.63, 6.5]
+  FAULT camera too fast at 5.27 s: 9.8% of the width in one picture
+  FAULT camera too fast at 7.03 s: 10.4% of the width in one picture
+  FAULT camera too fast at 10.43 s: 9.8% of the width in one picture
+  FAULT camera too fast at 13.83 s: 10.5% of the width in one picture
+  FAULT camera too fast at 20.67 s: 9.8% of the width in one picture
+  FAULT camera too fast at 22.40 s: 10.5% of the width in one picture
+  FAULT zoom in and out again within 1.17 s at 6.73 s
+  FAULT zoom in and out again within 0.77 s at 15.07 s
+  FAULT zoom in and out again within 1.17 s at 22.13 s
+  FAULT pointer too fast at 20.93 s: 9.4% of the width in one picture
+  note  pointer and camera move together in 39 pictures (1.3 s)
+
+calm.mp4: 29.3 s, 3 camera moves, camera moving 13% of the time
+  move at   0.03 s  100 pictures  zoom x1.04  fastest 0.13%  greatest change of speed 0.09%
+  move at   3.43 s   11 pictures  zoom x1.00  fastest 0.10%  greatest change of speed 0.10%
+  move at   4.40 s    5 pictures  zoom x1.00  fastest 0.12%  greatest change of speed 0.12%
+  pointer: 4 ways, fastest 4.61% as seen, found in 35% of the pictures; whole page changed at []; scrolls []; short shifts of something on the page at [4.63, 6.5]
+  no fault
+
+narrow.mp4: 29.3 s, 1 camera moves, camera moving 16% of the time
+  move at   0.03 s  138 pictures  zoom x1.07  fastest 0.09%  greatest change of speed 0.08%
+  pointer: 4 ways, fastest 4.18% as seen, found in 54% of the pictures; whole page changed at [4.63]; scrolls []; short shifts of something on the page at [6.5]
+  no fault

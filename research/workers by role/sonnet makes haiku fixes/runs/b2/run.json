@@ -1,0 +1,19 @@
+{
+ "name": "b2",
+ "way": "b",
+ "subject": "fridge",
+ "faults": [
+  0
+ ],
+ "left": [],
+ "dollars": 0.30869800000000003,
+ "calls": 1,
+ "minutes": 2.181166664759318,
+ "seconds_of_video": 62.28,
+ "hex_typed_in_drawing": 0,
+ "size": {
+  "LOOK": 5276,
+  "TABLE": 8168,
+  "DRAWING": 19138
+ }
+}

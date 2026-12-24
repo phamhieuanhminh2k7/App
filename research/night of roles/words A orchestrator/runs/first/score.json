@@ -1,0 +1,730 @@
+{
+ "title": "words A",
+ "times": "times.json",
+ "look": {
+  "font": "impact",
+  "ground": "paper",
+  "text": "ink",
+  "accent": "accent",
+  "colours": {
+   "paper": "#F6F0E2",
+   "ink": "#14151F",
+   "red": "#C0201A",
+   "night": "#0E1636",
+   "sun": "#FFC91F",
+   "wine": "#A3001F",
+   "accent": "#E5391C",
+   "hot": "#FF5A36",
+   "blue": "#1E37D8",
+   "white": "#FFFFFF"
+  }
+ },
+ "screens": [
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Take a"
+    },
+    {
+     "say": "sheet of"
+    },
+    {
+     "say": "*paper*.",
+     "colour": "red"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "It is"
+    },
+    {
+     "say": "*nothing*.",
+     "colour": "red"
+    }
+   ],
+   "acts": [
+    {
+     "do": "shrink",
+     "of": "nothing",
+     "at": "nothing+8",
+     "over": 12,
+     "scale": 0.4
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "A"
+    },
+    {
+     "say": "*tenth:=1/10*",
+     "colour": "red"
+    },
+    {
+     "say": "of a"
+    },
+    {
+     "say": "millimetre."
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "creep": 0.03
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Now"
+    },
+    {
+     "say": "*fold*",
+     "colour": "red"
+    },
+    {
+     "say": "it. Two layers."
+    }
+   ],
+   "zone": [
+    90,
+    288,
+    950,
+    640
+   ],
+   "paint": "fold_sheet",
+   "note": {
+    "faces": [
+     [
+      "Now",
+      "start"
+     ],
+     [
+      "fold",
+      "fold"
+     ]
+    ],
+    "x": 540,
+    "y": 1100,
+    "box": [
+     860,
+     700
+    ]
+   },
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Fold again. Four."
+    },
+    {
+     "say": "Again."
+    },
+    {
+     "say": "*Eight*.",
+     "colour": "red"
+    }
+   ],
+   "zone": [
+    90,
+    288,
+    950,
+    700
+   ],
+   "paint": "double_pile",
+   "note": {
+    "at": [
+     "fold",
+     "again",
+     "again#2"
+    ],
+    "top": 420,
+    "base": 1440,
+    "ink": "ink",
+    "line": "ink",
+    "paper": "red",
+    "t": 60
+   },
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Every fold"
+    },
+    {
+     "say": "*doubles*",
+     "colour": "red"
+    },
+    {
+     "say": "everything before it."
+    }
+   ],
+   "zone": [
+    90,
+    288,
+    950,
+    720
+   ],
+   "paint": "double_words",
+   "note": {
+    "word": "doubles",
+    "at": [
+     "everything",
+     "before"
+    ],
+    "first": [
+     540,
+     1090,
+     860,
+     300
+    ],
+    "all": [
+     540,
+     1150,
+     1000,
+     640
+    ],
+    "colour": "red"
+   },
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Seven folds:"
+    },
+    {
+     "say": "*thick*",
+     "colour": "red"
+    },
+    {
+     "say": "as a finger."
+    }
+   ],
+   "paint": "thick_word",
+   "note": {
+    "word": "thick",
+    "at": [
+     "thick+4"
+    ],
+    "first": 8,
+    "colour": "ink"
+   },
+   "gap": 80,
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "And here your"
+    },
+    {
+     "say": "*hands*",
+     "colour": "red"
+    },
+    {
+     "say": "give up."
+    }
+   ],
+   "acts": [
+    {
+     "do": "lean",
+     "of": "give",
+     "at": "give+6",
+     "turn": 9
+    },
+    {
+     "do": "press",
+     "of": "give",
+     "at": "give+12"
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "The paper"
+    },
+    {
+     "say": "*fights*",
+     "in": "slam",
+     "colour": "red"
+    },
+    {
+     "say": "back."
+    }
+   ],
+   "acts": [
+    {
+     "do": "shake",
+     "of": "fights",
+     "at": "fights+5",
+     "over": 16,
+     "by": 24
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "But numbers"
+    },
+    {
+     "say": "*never*",
+     "colour": "red"
+    },
+    {
+     "say": "get tired."
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "creep": 0.03
+  },
+  {
+   "lines": [
+    {
+     "say": "So keep",
+     "size": 115
+    },
+    {
+     "say": "folding, in your",
+     "size": 115
+    },
+    {
+     "say": "*head*.",
+     "size": 170,
+     "colour": "sun"
+    }
+   ],
+   "enter": {
+    "how": "flood"
+   },
+   "ground": "night",
+   "text": "paper"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Ten: as"
+    },
+    {
+     "say": "*wide*",
+     "colour": "sun"
+    },
+    {
+     "say": "as"
+    },
+    {
+     "say": "your hand."
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "wide",
+     "at": "wide+4",
+     "over": 12,
+     "sx": 1.18,
+     "sy": 1.0
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "night",
+   "text": "paper"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Twenty-three:"
+    },
+    {
+     "say": "*taller*",
+     "colour": "sun"
+    },
+    {
+     "say": "than the tallest"
+    },
+    {
+     "say": "building on Earth."
+    }
+   ],
+   "zone": [
+    90,
+    288,
+    720,
+    1440
+   ],
+   "shapes": [
+    {
+     "kind": "arrow",
+     "x": 860,
+     "y": 1420,
+     "x2": 860,
+     "y2": 330,
+     "thick": 40,
+     "colour": "sun",
+     "at": "taller",
+     "over": 16
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "ground": "night",
+   "text": "paper",
+   "creep": 0.05
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "*Thirty:=30*:",
+     "colour": "sun"
+    },
+    {
+     "say": "you are in"
+    },
+    {
+     "say": "space."
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "ground": "night",
+   "text": "paper"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "*Forty-two*",
+     "weight": 1,
+     "colour": "sun"
+    },
+    {
+     "say": "folds, and you",
+     "weight": 0.8
+    },
+    {
+     "say": "have passed",
+     "weight": 0.8
+    },
+    {
+     "say": "the Moon.",
+     "weight": 0.8
+    },
+    {
+     "row": "count",
+     "from": 0.0,
+     "to": 42.0,
+     "format": "{:,.0f}",
+     "h": 560,
+     "at": "start",
+     "until": "passed",
+     "over": 30,
+     "colour": "sun"
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "night",
+   "text": "paper"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "{*Forty-two*}*.",
+     "colour": "sun"
+    },
+    {
+     "say": "Not a"
+    },
+    {
+     "say": "million. Not"
+    },
+    {
+     "say": "a thousand."
+    }
+   ],
+   "marks": [
+    {
+     "do": "strike",
+     "of": "million",
+     "at": "million+6",
+     "colour": "paper"
+    },
+    {
+     "do": "strike",
+     "of": "thousand",
+     "at": "thousand+6",
+     "colour": "paper"
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "night",
+   "text": "paper"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "That is what"
+    },
+    {
+     "say": "*doubling*",
+     "colour": "sun"
+    },
+    {
+     "say": "does."
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "night",
+   "text": "paper"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "It looks like nothing,"
+    },
+    {
+     "say": "nothing,"
+    },
+    {
+     "say": "*nothing*.",
+     "colour": "sun"
+    }
+   ],
+   "acts": [
+    {
+     "do": "shrink",
+     "of": "nothing#3",
+     "at": "nothing#3+8",
+     "over": 12,
+     "scale": 0.4
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "night",
+   "text": "paper"
+  },
+  {
+   "lines": [
+    {
+     "say": "*And* *then*",
+     "size": 170,
+     "colour": "sun"
+    },
+    {
+     "say": "it is",
+     "size": 115
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "night",
+   "text": "paper",
+   "creep": 0.04
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "*everything*.",
+     "in": "slam",
+     "colour": "wine"
+    }
+   ],
+   "camera": [
+    {
+     "do": "punch",
+     "at": "everything",
+     "power": 0.1
+    }
+   ],
+   "enter": {
+    "how": "flood"
+   },
+   "ground": "sun",
+   "text": "ink"
+  },
+  {
+   "lines": [
+    {
+     "say": "So if your",
+     "size": 115
+    },
+    {
+     "say": "small thing still looks",
+     "size": 115
+    },
+    {
+     "say": "*small*,",
+     "size": 170,
+     "colour": "red"
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  {
+   "lines": [
+    {
+     "say": "maybe it is",
+     "size": 130
+    },
+    {
+     "say": "not",
+     "size": 130
+    },
+    {
+     "say": "*failing*.",
+     "size": 260,
+     "painted": true,
+     "colour": "red"
+    }
+   ],
+   "paint": "tip",
+   "note": {
+    "word": "failing",
+    "at": "failing+6",
+    "up": "failing",
+    "far": 22
+   },
+   "gap": 90,
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "creep": 0.02
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Maybe you"
+    },
+    {
+     "say": "are only"
+    },
+    {
+     "say": "on fold"
+    },
+    {
+     "say": "*seven*.",
+     "colour": "red"
+    }
+   ],
+   "marks": [
+    {
+     "do": "underline",
+     "of": "seven",
+     "at": "seven+4",
+     "colour": "ink"
+    }
+   ],
+   "gap": 80,
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Keep"
+    },
+    {
+     "say": "*folding*.",
+     "colour": "red"
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink"
+  }
+ ]
+}

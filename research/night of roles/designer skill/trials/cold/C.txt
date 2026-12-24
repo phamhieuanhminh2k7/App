@@ -1,0 +1,26 @@
+1. Big opener, 1, 8, blue; 50 friends; under=people
+2. Answer holder, 9, 21, "fifty"; mark=after the pause
+3. Crowd opener, 22, 25, 50 sinks; way=walk
+4. Pile maker, 26, 27, black wipe, "truth"; people=return
+5. Share dealer, 28, 34, "twelve", "forty-one"; last=remainder
+6. Share dealer, 35, 40, cream wipe; "wanted" 60
+7. Unit close-up, 41, 50, black; "Under"; shape=square
+
+MISSING:
+- Source and year for the source line: none are given, and the facts are marked as invented for a test.
+- Length: 50 spoken words make about 20 s (my estimate), well short of the 45 to 60 s in the look.
+- "Calling family" (0.6) is a further part outside the three groups. The table does not say which group holds it.
+- "Take one hundred hours" counts hours, but the only agent for this step brings people onto the stage. The facts give no count of people asked.
+- The guess is never dealt into piles, so it leaves no outlines. The true 12 cannot be seen against the guessed 50 (rules 28 and 29).
+- The text ends on calling family, not on friends passing the believed value (rules 7 and 44).
+
+STUCK:
+- No word timings or pauses were given, so call lengths, the 1.5 s minimum and the holds are unchecked.
+- Call 4 splits a sentence (rule 8) and may run under 1.5 s. Pile maker cannot follow "value and empty place", so Crowd opener has to come first.
+- The text gives belief, record, wish, while rule 6 wants wish, belief, record. I kept the text's order.
+- Rule 4 wants 50 on screen in the first frame, but the look has a value count up near its word, "fifty" (word 16). I put it on screen from the start.
+- Level marker and Pile raiser (rule 17) need guessed piles. Only the friends' guess is spoken, and there are no words to deal the set.
+- Rule 16 gives Share dealer the first or second set. I also used it for the wish, the third set, so that Unit close-up can follow.
+- Call 7 goes back from the wish to the record. Unit close-up does not take "any", and the sheet does not say whether it may wipe or what happens to the wish piles.
+- Videos (20 guessed, 5 wished) and the rest are in the table but partly unspoken. The sheet does not say whether to show unspoken values; in call 6, I would move all the piles and give only 60 the huge value.
+- "In the sheet's form" has no example in the sheet. I read it as agent, first word number, last word number, and a note of at most 6 words.

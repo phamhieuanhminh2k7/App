@@ -1,0 +1,7 @@
+Measured by code (times in seconds):
+- The name label "South Africa" and the name "Lesotho" stand on the map while the caption says the same word (6 to 11.5 s). A label stays off while the caption says that name, except the first time the name appears.
+Seen in stills:
+- When the view lands on a region, the countries the plan gives to a side must wear that side's colour (spread on the word), clearly, not the asleep colour.
+- A vehicle whose call has no course must still be seen as vehicles (small flat trucks) riding from the thing outward across the neighbour, one after another.
+- At "Water" and at the end, water (blue drops) flowing along the course must be large enough to see (at least 1% of the frame width each).
+- Near views: keep the thing about half the frame wide and centred between 30 and 50% of the height; use the space below the caption less emptily (a region view may sit a little lower).

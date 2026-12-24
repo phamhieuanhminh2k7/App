@@ -1,0 +1,577 @@
+{
+ "title": "words, layers",
+ "times": "../../second times.json",
+ "code": "../../pictures.py",
+ "look": {
+  "font": "impact",
+  "colours": {
+   "paper": "#F3EEE2",
+   "ink": "#16161A",
+   "accent": "#D9301A"
+  },
+  "ground": "#F3EEE2",
+  "text": "ink"
+ },
+ "screens": [
+  {
+   "poster": true,
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "lines": [
+    {
+     "row": "space",
+     "h": 540,
+     "at": "Your",
+     "id": "pic"
+    },
+    {
+     "say": "Your *bread*",
+     "colour": "#D9301A"
+    },
+    {
+     "say": "is not",
+     "colour": "#16161A"
+    },
+    {
+     "say": "just drying out.",
+     "colour": "#16161A"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "paper",
+    "labels": [
+     "Your bread"
+    ],
+    "on": [
+     "bread"
+    ],
+    "where": "top",
+    "accent": "#D9301A"
+   },
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "lines": [
+    {
+     "say": "Even in a",
+     "colour": "#16161A"
+    },
+    {
+     "say": "*sealed*",
+     "colour": "#D9301A",
+     "in": "stretch"
+    },
+    {
+     "say": "bag,",
+     "colour": "#16161A"
+    },
+    {
+     "row": "space",
+     "h": 540,
+     "at": "Even",
+     "id": "pic"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "cards",
+    "labels": [
+     "sealed",
+     "bag"
+    ],
+    "on": [
+     "sealed",
+     "bag,"
+    ],
+    "where": "bottom",
+    "accent": "#D9301A"
+   },
+   "enter": "clear"
+  },
+  {
+   "poster": true,
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "lines": [
+    {
+     "row": "space",
+     "h": 540,
+     "at": "it",
+     "id": "pic"
+    },
+    {
+     "say": "it turns",
+     "colour": "#16161A"
+    },
+    {
+     "say": "*hard.*",
+     "colour": "#D9301A",
+     "in": "pop"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "paper",
+    "labels": [
+     "hard"
+    ],
+    "on": [
+     "hard."
+    ],
+    "where": "top",
+    "accent": "#D9301A"
+   },
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#0A0A0A",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "say": "The reason is",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "*starch.*",
+     "colour": "#FFC400",
+     "in": "stretch"
+    },
+    {
+     "row": "space",
+     "h": 540,
+     "at": "The",
+     "id": "pic"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "cards",
+    "labels": [
+     "reason",
+     "starch"
+    ],
+    "on": [
+     "reason",
+     "starch."
+    ],
+    "where": "bottom",
+    "accent": "#FFC400"
+   },
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#0A0A0A",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "say": "Baking",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "makes",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "starch",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "*soft.*",
+     "colour": "#FFC400",
+     "in": "drop"
+    }
+   ],
+   "gap": 40,
+   "enter": "clear",
+   "acts": [
+    {
+     "do": "lean",
+     "of": "soft.",
+     "at": "soft.+1",
+     "turn": -6
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "ground": "#0A0A0A",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "say": "As the loaf",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "cools and",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "*waits,*",
+     "colour": "#FFC400"
+    }
+   ],
+   "gap": 40,
+   "zone": [
+    190,
+    520,
+    890,
+    1240
+   ],
+   "marks": [
+    {
+     "do": "underline",
+     "of": "waits,",
+     "colour": "#FFC400",
+     "thick": 20,
+     "pad": 8,
+     "at": "waits,+4"
+    }
+   ],
+   "enter": "clear"
+  },
+  {
+   "poster": true,
+   "ground": "#0A0A0A",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "row": "space",
+     "h": 540,
+     "at": "the",
+     "id": "pic"
+    },
+    {
+     "say": "the starch slowly",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "*locks*",
+     "colour": "#FFC400",
+     "in": "pop"
+    },
+    {
+     "say": "back into tight crystals.",
+     "colour": "#FFFFFF"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "cards",
+    "labels": [
+     "locks",
+     "crystals"
+    ],
+    "on": [
+     "locks",
+     "crystals."
+    ],
+    "where": "top",
+    "accent": "#FFC400"
+   },
+   "enter": "cut",
+   "acts": [
+    {
+     "do": "shake",
+     "of": "locks",
+     "at": "locks+8"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "ground": "#0A0A0A",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "say": "And the fridge",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "makes it",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "*worse.*",
+     "colour": "#FFC400",
+     "in": "rise"
+    },
+    {
+     "row": "space",
+     "h": 540,
+     "at": "And",
+     "id": "pic"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "leak",
+    "labels": [
+     "softness"
+    ],
+    "on": [
+     "worse."
+    ],
+    "where": "bottom",
+    "accent": "#FFC400"
+   },
+   "enter": "clear"
+  },
+  {
+   "poster": true,
+   "ground": "#0A0A0A",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "say": "Cold",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "*speeds*",
+     "colour": "#FFC400"
+    },
+    {
+     "say": "it up.",
+     "colour": "#FFFFFF"
+    }
+   ],
+   "gap": 40,
+   "enter": {
+    "how": "push",
+    "to": "right"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "speeds",
+     "at": "speeds+8"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "row": "space",
+     "h": 540,
+     "at": "The",
+     "id": "pic"
+    },
+    {
+     "say": "The freezer is",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "*different.*",
+     "colour": "#FFD84A",
+     "in": "rise"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "paper",
+    "labels": [
+     "freezer"
+    ],
+    "on": [
+     "freezer"
+    ],
+    "where": "top",
+    "accent": "#FFD84A"
+   },
+   "enter": {
+    "how": "wipe",
+    "to": "up"
+   }
+  },
+  {
+   "poster": true,
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "say": "It",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "*almost*",
+     "colour": "#FFD84A",
+     "in": "slam"
+    },
+    {
+     "say": "stops",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "the clock.",
+     "colour": "#FFFFFF"
+    },
+    {
+     "row": "bar",
+     "from": 0.0,
+     "to": 0.9,
+     "h": 100,
+     "at": "almost",
+     "over": 16,
+     "colour": "#FFD84A"
+    }
+   ],
+   "gap": 40,
+   "enter": "clear"
+  },
+  {
+   "poster": true,
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "say": "So keep tomorrow's",
+     "colour": "#FFFFFF"
+    },
+    {
+     "say": "*bread*",
+     "colour": "#FFD84A"
+    },
+    {
+     "say": "on the counter.",
+     "colour": "#FFFFFF"
+    },
+    {
+     "row": "space",
+     "h": 540,
+     "at": "So",
+     "id": "pic"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "sunrise",
+    "labels": [
+     "tomorrow"
+    ],
+    "on": [
+     "tomorrow's"
+    ],
+    "where": "bottom",
+    "accent": "#FFD84A"
+   },
+   "enter": {
+    "how": "push",
+    "to": "up"
+   }
+  },
+  {
+   "poster": true,
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "lines": [
+    {
+     "say": "*Freeze*",
+     "colour": "#FFD84A",
+     "in": "slam"
+    },
+    {
+     "say": "the rest.",
+     "colour": "#FFFFFF"
+    }
+   ],
+   "gap": 40,
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "lines": [
+    {
+     "row": "space",
+     "h": 540,
+     "at": "And",
+     "id": "pic"
+    },
+    {
+     "say": "And if a slice went stiff,",
+     "colour": "#16161A"
+    },
+    {
+     "say": "*warm*",
+     "colour": "#D9301A",
+     "in": "pop"
+    },
+    {
+     "say": "it.",
+     "colour": "#16161A"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "paper",
+    "labels": [
+     "bread"
+    ],
+    "on": [
+     "slice"
+    ],
+    "where": "top",
+    "accent": "#D9301A"
+   },
+   "enter": "cut"
+  },
+  {
+   "poster": true,
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "lines": [
+    {
+     "say": "Soft",
+     "colour": "#16161A"
+    },
+    {
+     "say": "*again,*",
+     "colour": "#D9301A",
+     "in": "rise"
+    },
+    {
+     "say": "for a while.",
+     "colour": "#16161A"
+    },
+    {
+     "row": "space",
+     "h": 540,
+     "at": "Soft",
+     "id": "pic"
+    }
+   ],
+   "gap": 40,
+   "paint": "picture",
+   "note": {
+    "piece": "again",
+    "labels": [
+     "again"
+    ],
+    "on": [
+     "again,"
+    ],
+    "where": "bottom",
+    "accent": "#D9301A"
+   },
+   "enter": "clear"
+  }
+ ]
+}

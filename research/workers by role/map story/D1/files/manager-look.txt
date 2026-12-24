@@ -1,0 +1,1 @@
+{"ok": false, "role": "camera", "change": "Reframe so every dot and label stays inside x 40-1040, y 180-1150 while visible (Lisbon 10.9 s, Atlantic 11.0 s, Cape 13.2-13.8 s, Malindi 17.5-19.0 s, India paint 19.8 s). Keep the Lisbon dot clear of the km label at 4.0 s. Make something mapped visible from 0.0 s."}

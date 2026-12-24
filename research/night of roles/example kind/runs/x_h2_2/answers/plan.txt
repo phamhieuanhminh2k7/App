@@ -1,0 +1,22 @@
+{"thing": "Being the only one who knew everything made him a bottleneck, until he wrote each answer down once.", "rows": [
+{"m": 1, "a": "talk", "slant": null},
+{"m": 2, "a": "punch_in", "slant": 6},
+{"m": 3, "a": "talk", "slant": null},
+{"m": 4, "a": "head_labels", "idea": "Question labels hook one by one onto his head by curved lines, piling up on him", "obj": null, "big": null, "slant": 17, "at": "bottom", "in": "cut", "must": ["Label 'Invoice?' joins his head on word 21", "Label 'What do we charge?' joins on word 25 and 'Who calls?' on word 27"]},
+{"m": 5, "a": "same"},
+{"m": 6, "a": "same"},
+{"m": 7, "a": "punch_in", "slant": 36},
+{"m": 8, "a": "talk", "slant": null},
+{"m": 9, "a": "big_word", "idea": "Huge serif BOTTLENECK fills the light page, small words around it", "obj": null, "big": 42, "slant": null, "at": "top", "in": "flash", "must": ["Huge word 'bottleneck' appears on word 42, not before", "'bottleneck' is not repeated in the small words"]},
+{"m": 10, "a": "words_beside", "idea": "Words stack beside his head, holiday slanted, 'not even one' clearly readable", "obj": null, "big": null, "slant": 47, "at": "right", "in": "cut", "must": ["'holiday' is set slanted on word 47", "'not even one' stays readable from word 48"]},
+{"m": 11, "a": "talk", "slant": null},
+{"m": 12, "a": "punch_in", "slant": 56},
+{"m": 13, "a": "one_object", "idea": "A very thin pile of paper on the page; a single written sheet lands on it", "obj": "pile-of-paper", "big": 69, "slant": null, "at": "top", "in": "blur", "must": ["One sheet lands on a thin pile on word 68", "Huge word 'once' appears on word 69"]},
+{"m": 14, "a": "talk", "slant": null},
+{"m": 15, "a": "punch_in", "slant": 75},
+{"m": 16, "a": "talk", "slant": null},
+{"m": 17, "a": "one_object", "idea": "The same paper pile, now towering, shoots up beside a huge 200", "obj": "pile-of-paper", "big": 81, "slant": null, "at": "top", "in": "flash", "must": ["Huge number '200' appears on word 81, not before", "The pile is far taller than in moment 13 and reaches full height by word 83"]},
+{"m": 18, "a": "words_beside", "idea": "Back on him, calm, no labels around his head; 'quiet' slanted beside him", "obj": null, "big": null, "slant": 88, "at": "right", "in": "cut", "must": ["'quiet' is set slanted on word 88", "No labels or pop-ups around his head"]},
+{"m": 19, "a": "talk", "slant": null},
+{"m": 20, "a": "punch_in", "slant": 96}
+]}

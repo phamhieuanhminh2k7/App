@@ -1,0 +1,1 @@
+{"ok":false,"role":"stress","change":"In \"or buy a plant.\", move the stress from \"buy\" to \"plant\", since the plant is the callback that carries the joke."}

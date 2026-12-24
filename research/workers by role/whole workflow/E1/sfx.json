@@ -1,0 +1,22 @@
+[
+ {
+  "event": "ev_03",
+  "sound": "standin-coin-clink"
+ },
+ {
+  "event": "ev_09",
+  "sound": "standin-murmur"
+ },
+ {
+  "event": "ev_11",
+  "sound": "standin-footsteps"
+ },
+ {
+  "event": "ev_15",
+  "sound": "standin-door-shut"
+ },
+ {
+  "event": "ev_16",
+  "sound": "standin-soft-chime"
+ }
+]

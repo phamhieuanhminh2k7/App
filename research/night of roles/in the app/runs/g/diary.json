@@ -1,0 +1,631 @@
+[
+ {
+  "at": "2026-12-24 20:44:30",
+  "t": 1798119870.283,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "router.0",
+  "mode": "",
+  "model": "sonnet",
+  "worth": 0.0201,
+  "tokens": {
+   "new": 3713,
+   "read": 0,
+   "out": 529
+  }
+ },
+ {
+  "at": "2026-12-24 20:44:36",
+  "t": 1798119876.723,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "verifier.0",
+  "mode": "",
+  "model": "opus",
+  "worth": 0.0842,
+  "tokens": {
+   "new": 9079,
+   "read": 0,
+   "out": 578
+  }
+ },
+ {
+  "at": "2026-12-24 20:44:54",
+  "t": 1798119894.89,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "orchestrator.0",
+  "mode": "",
+  "model": "sonnet",
+  "worth": 0.0774,
+  "tokens": {
+   "new": 9946,
+   "read": 0,
+   "out": 3758
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:00",
+  "t": 1798119900.057,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "colour.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0005,
+  "tokens": {
+   "new": 1661,
+   "read": 0,
+   "out": 386
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:00",
+  "t": 1798119900.798,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "shapes.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0005,
+  "tokens": {
+   "new": 1615,
+   "read": 0,
+   "out": 438
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:01",
+  "t": 1798119901.45,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0005,
+  "tokens": {
+   "new": 2293,
+   "read": 0,
+   "out": 172
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:03",
+  "t": 1798119903.869,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "layout.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0008,
+  "tokens": {
+   "new": 1486,
+   "read": 0,
+   "out": 1073
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:04",
+  "t": 1798119904.216,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "check_colour.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0006,
+  "tokens": {
+   "new": 1775,
+   "read": 0,
+   "out": 400
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:07",
+  "t": 1798119907.209,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0006,
+  "tokens": {
+   "new": 1588,
+   "read": 0,
+   "out": 560
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:08",
+  "t": 1798119908.687,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.002,
+  "tokens": {
+   "new": 2806,
+   "read": 0,
+   "out": 2787
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:09",
+  "t": 1798119909.024,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0016,
+  "tokens": {
+   "new": 2917,
+   "read": 0,
+   "out": 1984
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:12",
+  "t": 1798119912.111,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "check_layout.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0006,
+  "tokens": {
+   "new": 1625,
+   "read": 0,
+   "out": 606
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:12",
+  "t": 1798119912.478,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0008,
+  "tokens": {
+   "new": 2283,
+   "read": 0,
+   "out": 668
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:12",
+  "t": 1798119912.795,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0008,
+  "tokens": {
+   "new": 1646,
+   "read": 0,
+   "out": 1005
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:13",
+  "t": 1798119913.527,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "check_shapes.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1675,
+   "read": 0,
+   "out": 137
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:14",
+  "t": 1798119914.067,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0016,
+  "tokens": {
+   "new": 2462,
+   "read": 0,
+   "out": 2129
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:14",
+  "t": 1798119914.249,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "layout.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1825,
+   "read": 0,
+   "out": 66
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:18",
+  "t": 1798119918.049,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "check_reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.001,
+  "tokens": {
+   "new": 2737,
+   "read": 0,
+   "out": 916
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:18",
+  "t": 1798119918.414,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "check_motion.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0008,
+  "tokens": {
+   "new": 1792,
+   "read": 0,
+   "out": 848
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:19",
+  "t": 1798119919.494,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "check_layout.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0007,
+  "tokens": {
+   "new": 1874,
+   "read": 0,
+   "out": 663
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:22",
+  "t": 1798119922.194,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0009,
+  "tokens": {
+   "new": 2694,
+   "read": 0,
+   "out": 766
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:26",
+  "t": 1798119926.061,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "check_picture.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0021,
+  "tokens": {
+   "new": 4360,
+   "read": 0,
+   "out": 2395
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:26",
+  "t": 1798119926.582,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0011,
+  "tokens": {
+   "new": 2057,
+   "read": 0,
+   "out": 1368
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:27",
+  "t": 1798119927.602,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0008,
+  "tokens": {
+   "new": 1944,
+   "read": 0,
+   "out": 913
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:28",
+  "t": 1798119928.073,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0007,
+  "tokens": {
+   "new": 3088,
+   "read": 833,
+   "out": 88
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:28",
+  "t": 1798119928.073,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0015,
+  "tokens": {
+   "new": 2674,
+   "read": 0,
+   "out": 1963
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:31",
+  "t": 1798119931.797,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0008,
+  "tokens": {
+   "new": 2744,
+   "read": 0,
+   "out": 529
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:32",
+  "t": 1798119932.461,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "check_motion.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0008,
+  "tokens": {
+   "new": 2228,
+   "read": 0,
+   "out": 712
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:33",
+  "t": 1798119933.803,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "check_picture.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0013,
+  "tokens": {
+   "new": 3968,
+   "read": 797,
+   "out": 956
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:35",
+  "t": 1798119935.313,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0012,
+  "tokens": {
+   "new": 2724,
+   "read": 0,
+   "out": 1272
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:39",
+  "t": 1798119939.915,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 2,
+   "read": 2692,
+   "out": 667
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:41",
+  "t": 1798119941.358,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "check_reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0012,
+  "tokens": {
+   "new": 3580,
+   "read": 0,
+   "out": 981
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:45",
+  "t": 1798119945.078,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0015,
+  "tokens": {
+   "new": 2676,
+   "read": 0,
+   "out": 1886
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:53",
+  "t": 1798119953.008,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "check_reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0014,
+  "tokens": {
+   "new": 3488,
+   "read": 0,
+   "out": 1378
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:56",
+  "t": 1798119956.142,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0007,
+  "tokens": {
+   "new": 2802,
+   "read": 0,
+   "out": 370
+  }
+ },
+ {
+  "at": "2026-12-24 20:45:57",
+  "t": 1798119957.115,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0008,
+  "tokens": {
+   "new": 2822,
+   "read": 0,
+   "out": 570
+  }
+ },
+ {
+  "at": "2026-12-24 20:46:02",
+  "t": 1798119962.209,
+  "what": "flow job",
+  "video": "projects/cramming_router_with_the_sheet",
+  "skill": "Words Night g",
+  "branch": "main",
+  "step": "check_reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0011,
+  "tokens": {
+   "new": 3701,
+   "read": 0,
+   "out": 719
+  }
+ }
+]

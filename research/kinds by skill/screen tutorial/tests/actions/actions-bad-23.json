@@ -1,0 +1,1 @@
+{"title": "Actions test", "start": "research/kinds by skill/screen tutorial/tests/actions/board.html", "stage": [660, 730], "steps": [{"say": "Do ^it now.", "do": "press", "at": "#new"}]}

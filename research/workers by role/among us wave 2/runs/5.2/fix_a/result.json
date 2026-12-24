@@ -1,0 +1,31 @@
+{
+ "run": "5.2",
+ "fix": "a",
+ "wish_met": true,
+ "faults_left": [],
+ "forced": [
+  "ALEX -> ENGINE for task at 6.0",
+  "BEN -> NAV for task at 7.2",
+  "CORA -> LAB for task at 8.4",
+  "GIA -> GALLEY for task at 9.6",
+  "HAL -> OXYGEN for task at 10.8",
+  "FINN -> MEDBAY for kill1 at 15.3",
+  "DAN -> MEDBAY for kill1 at 15.6",
+  "GIA -> MEDBAY for found at 20.5",
+  "CORA -> LAB for kill2 at 49.7",
+  "DAN -> LAB for kill2 at 50.0"
+ ],
+ "routed": null,
+ "looked": [
+  "script"
+ ],
+ "changed": [
+  "story",
+  "moves"
+ ],
+ "silent": {},
+ "clock": 8.900000095367432,
+ "kill2_moved": 0.0,
+ "dollars": 0.001495,
+ "calls": 1
+}

@@ -1,0 +1,6 @@
+39.7 s, 1191 pictures, 22 scenes of 0.9 to 3.2 s; movement 2.66 (mean change of a picture)
+4 things to look at:
+STOP AND GO  6.47-6.57 s  scene 4: "water" stops in the middle of its way and goes on; keys() stops at every value: use glide()
+STOP AND GO  22.10-22.20 s  scene 13: "hero" stops in the middle of its way and goes on; keys() stops at every value: use glide()
+PICTURE JUMPS  23.43-23.50 s  scene 14: a large part of the picture changes at once inside the scene (6.3, before and after 1.5): a thing without a name jumps, or the camera
+PICTURE JUMPS  23.73-23.80 s  scene 14: a large part of the picture changes at once inside the scene (6.1, before and after 1.2): a thing without a name jumps, or the camera

@@ -1,0 +1,38 @@
+{
+ "name": "D2",
+ "set": "knowledge",
+ "manager": "sonnet",
+ "look_mode": "always",
+ "first": 12,
+ "first_faults": [
+  "CODE role:look: does not parse: Unexpected token ':'",
+  "CODE role:motion: Cannot read properties of undefined (reading 'pot')",
+  "PRODUCT product: no product (no shape in product/body) in hook",
+  "WORDS headline: the name SIPPO is not in the hook",
+  "MOVE headline: hook: no headline words in the first 0.5 s",
+  "PICTURE pic1: pic1 is not on screen for 2 s in p1",
+  "PICTURE pic2: pic2 is not on screen for 2 s in p2",
+  "PICTURE pic3: pic3 is not on screen for 2 s in p3",
+  "WORDS price: $24 is not in the price moment",
+  "MOVE price: price: no price words in the first 0.5 s",
+  "WORDS button: no button with words in the end",
+  "MOVE button: end: no button words in the first 0.5 s"
+ ],
+ "after1": 1,
+ "repaired1": [
+  "look",
+  "motion"
+ ],
+ "after2": 0,
+ "repaired2": [
+  "motion"
+ ],
+ "look": {
+  "ok": true,
+  "role": "",
+  "change": ""
+ },
+ "final": 0,
+ "minutes": 3.662242062886556,
+ "faults": []
+}

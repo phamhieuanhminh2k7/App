@@ -1,0 +1,22 @@
+{
+ "name": "b1",
+ "note": "line",
+ "who": "haiku table",
+ "answers": [
+  "files"
+ ],
+ "retries": 0,
+ "dollars": 0.00241,
+ "seconds": 10.9,
+ "calls": 1,
+ "sonnet_dollars": 0,
+ "new_faults": [],
+ "old_table_broke": true,
+ "unasked_parts": [
+  "coolant"
+ ],
+ "unasked_seconds": 45,
+ "seconds_words_differ": 0,
+ "looks": 62,
+ "did": {}
+}

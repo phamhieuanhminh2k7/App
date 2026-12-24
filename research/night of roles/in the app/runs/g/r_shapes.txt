@@ -1,0 +1,1 @@
+The shapes table for phrase 11 meets the director's line: the bar fills from 0 to 0.33 and is anchored on the word 'third', which is about one third as asked. No changes are needed.

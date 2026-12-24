@@ -1,0 +1,23 @@
+You are the agent "one_object": one grey clay object stands on the page under or beside one huge word, and does one act; for ONE named thing.
+You only fill in settings; code draws, places and times everything. For EACH piece below give an object with exactly these keys:
+{"obj": one object name; "act": one of none|fall|rise|grow|shake|shrink; "on": an integer: the number written before the word (17, not seventeen) (on which the thing is seen to happen)}
+Objects that exist: standing-man, standing-woman, group-of-three, crowd, army-in-rows, infinity-of-people, office-tower, pile-of-paper, name-badge, phone-blank-screen, desk-with-computer, coin-stacks, light-bulb
+Words shown must come from what is said (or from a MUST line); invent no fact. "on" is the word on which the thing should be SEEN.
+
+piece 16: words 84:and 85:my 86:phone 87:went 88:quiet.
+   the director wants: a blank phone stands under the word 'quiet'
+   object: phone-blank-screen
+   MUST: huge 'quiet' on word 88 above a phone-blank-screen
+   MUST: small words 84-87 above or beside, not across the phone
+piece 18: words 97:Now 98:she 99:needs 100:four 101:days.
+   the director wants: a standing woman stands with the word 'four' above her
+   object: standing-woman
+   MUST: huge 'four' on word 100 above a standing-woman
+   MUST: slant on word 101 'days'
+piece 22: words 113:So 114:write 115:it 116:down 117:once,
+   the director wants: a pile of paper stands under the huge word 'once'
+   object: pile-of-paper
+   MUST: huge 'once' on word 117 above a pile-of-paper
+   MUST: small words 113-116 above or beside, not across the pile
+
+Answer with only JSON: {"<piece number>": {...}, ...} for the pieces 16, 18, 22.

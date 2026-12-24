@@ -1,0 +1,53 @@
+  K-nm 2 manager-sheet sonnet ok=True $0.0110 5.82s 
+  K-nm 2 narrator haiku ok=True $0.0016 10.01s 
+  K-nm 2 costumes haiku ok=True $0.0007 9.57s 
+  K-nm 2 builder haiku ok=True $0.0009 10.89s 
+  K-hm 3 manager-sheet haiku ok=True $0.0031 27.77s 
+  K-nm 2 walker haiku ok=True $0.0015 14.91s 
+K-nm research/workers by role/minecraft story/K-nm 2 first 0 final 0 {'kind': 'K-nm', 'repaired_by': [], 'minutes': 0.56, 'job': 'ok'}
+  K-hm 3 narrator haiku ok=True $0.0018 12.07s 
+  K-hm 3 costumes haiku ok=True $0.0007 7.62s 
+  K-hm 3 builder haiku ok=True $0.0012 11.06s 
+  K-hm 3 walker haiku ok=True $0.0036 32.01s 
+  K-hm 3 walker haiku ok=True $0.0021 16.89s 
+  K-hm 3 walker haiku ok=True $0.0011 9.22s 
+  K-hm 3 manager-look haiku ok=True $0.0011 12.48s 
+  K-hm 3 walker haiku ok=True $0.0025 19.15s 
+K-hm research/workers by role/minecraft story/K-hm 3 first 4 final 2 K-hm 3 Traceback (most recent call last):
+  File "C:\Users\Quan\OneDrive\Ta\u0300i liê\u0323u\Claude\App\research\workers by role\minecraft story\run.py", line 275, in go
+    if what == "make": make(HERE + n, n.split(" ")[0])
+                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Quan\OneDrive\Ta\u0300i liê\u0323u\Claude\App\research\workers by role\minecraft story\run.py", line 218, in make
+    print(kind, run, "first", len(first), "final", len(final), notes, flush=True)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Quan\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2248' in position 179: character maps to <undefined>
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Quan\OneDrive\Ta\u0300i liê\u0323u\Claude\App\research\workers by role\minecraft story\run.py", line 279, in <module>
+    with ThreadPoolExecutor(len(names)) as p: list(p.map(go, names))
+                                              ~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Quan\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Quan\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Quan\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Quan\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 402, in __get_result
+    raise self._exception
+  File "C:\Users\Quan\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\Quan\OneDrive\Ta\u0300i liê\u0323u\Claude\App\research\workers by role\minecraft story\run.py", line 278, in go
+    import traceback; print(n, traceback.format_exc(), flush=True)
+                      ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Quan\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u0300' in position 69: character maps to <undefined>

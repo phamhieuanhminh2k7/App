@@ -1,0 +1,514 @@
+{
+ "title": "carried",
+ "times": "../../../times.json",
+ "code": "../../stage.py",
+ "look": {
+  "font": "impact",
+  "colours": {
+   "accent": "#FFD84A",
+   "ink": "#16161A",
+   "paper": "#F3EEE2"
+  },
+  "ground": "#F3EEE2",
+  "text": "ink"
+ },
+ "screens": [
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "You drop",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "one",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "*seed*",
+     "colour": "#D9301A",
+     "in": "rise"
+    },
+    {
+     "say": "in the dirt.",
+     "colour": "#16161A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/v0/track.json"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "seed",
+     "at": "seed+6"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "It is",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "*smaller*",
+     "colour": "#D9301A",
+     "in": "stretch"
+    },
+    {
+     "say": "than a",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "fingernail.",
+     "colour": "#16161A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/v0/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    1070
+   ],
+   "lines": [
+    {
+     "say": "*Nothing*",
+     "colour": "#D9301A",
+     "in": "pop"
+    },
+    {
+     "say": "happens.",
+     "colour": "#16161A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/v0/track.json"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "Nothing",
+     "at": "Nothing+6"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    560
+   ],
+   "lines": [
+    {
+     "say": "A week later,",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "*still*",
+     "colour": "#D9301A",
+     "in": "rise"
+    },
+    {
+     "say": "nothing.",
+     "painted": true,
+     "xy": [
+      540,
+      700
+     ],
+     "size": 100
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/v0/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#0A0A0A",
+   "text": "#FFFFFF",
+   "gap": 34,
+   "zone": [
+    90,
+    1050,
+    950,
+    1440
+   ],
+   "lines": [
+    {
+     "say": "Under",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "the ground, one",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "*root*",
+     "colour": "#FFC400",
+     "in": "stretch"
+    },
+    {
+     "say": "goes down.",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/v0/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#0E3B2E",
+   "text": "#F4EFD9",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "Then a shoot",
+     "colour": "#F4EFD9",
+     "in": "pop"
+    },
+    {
+     "say": "*breaks*",
+     "colour": "#FFB52E",
+     "in": "pop"
+    },
+    {
+     "say": "through,",
+     "colour": "#F4EFD9",
+     "in": "pop"
+    },
+    {
+     "say": "with two leaves.",
+     "colour": "#F4EFD9",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/v0/track.json"
+   },
+   "acts": [
+    {
+     "do": "split",
+     "of": "breaks",
+     "at": "breaks+6"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#8FC7FF",
+   "text": "#12131A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "After a year",
+     "colour": "#12131A",
+     "in": "pop"
+    },
+    {
+     "say": "it reaches your",
+     "colour": "#12131A",
+     "in": "pop"
+    },
+    {
+     "say": "*knee.*",
+     "colour": "#B3261E",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/v0/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#8FC7FF",
+   "text": "#12131A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "After",
+     "colour": "#12131A",
+     "in": "pop"
+    },
+    {
+     "say": "five years, it is",
+     "colour": "#12131A",
+     "in": "pop"
+    },
+    {
+     "say": "*taller*",
+     "colour": "#B3261E",
+     "in": "rise"
+    },
+    {
+     "say": "than you.",
+     "colour": "#12131A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/v0/track.json"
+   },
+   "acts": [
+    {
+     "do": "lift",
+     "of": "taller",
+     "at": "taller+6",
+     "dy": -40
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#8FC7FF",
+   "text": "#12131A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "Twenty years:",
+     "colour": "#12131A",
+     "in": "pop"
+    },
+    {
+     "say": "taller than your",
+     "colour": "#12131A",
+     "in": "pop"
+    },
+    {
+     "say": "*house.*",
+     "colour": "#B3261E",
+     "in": "stretch"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/v0/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#B93A0B",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    170,
+    560,
+    910,
+    1260
+   ],
+   "lines": [
+    {
+     "say": "People sit",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "in its",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "*shade.*",
+     "colour": "#C8271A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/v0/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "All of that was",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "*inside*",
+     "colour": "#FF6A45",
+     "in": "rise"
+    },
+    {
+     "say": "one seed.",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/v0/track.json"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "inside",
+     "at": "inside+6"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "So plant the",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "*small*",
+     "colour": "#D9301A",
+     "in": "stretch"
+    },
+    {
+     "say": "thing.",
+     "colour": "#16161A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/v0/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#F3EEE2",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    1070
+   ],
+   "lines": [
+    {
+     "say": "And give it",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "*time.*",
+     "colour": "#D9301A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/v0/track.json"
+   }
+  }
+ ]
+}

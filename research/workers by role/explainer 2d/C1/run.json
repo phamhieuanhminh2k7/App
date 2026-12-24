@@ -1,0 +1,31 @@
+{
+ "name": "C1",
+ "set": "parts",
+ "manager": "sonnet",
+ "first": 3,
+ "first_types": [
+  "ACT:pipewater",
+  "TOUCH:bowlwater",
+  "WORDS:tap"
+ ],
+ "after1": 2,
+ "repaired1": [
+  "water",
+  "state",
+  "mechanism"
+ ],
+ "after2": 3,
+ "repaired2": [
+  "state",
+  "mechanism"
+ ],
+ "look": {
+  "ok": false,
+  "role": "water",
+  "change": "Make pipewater visibly climb from the bowl's level up and over the pipe's top bend between 8.8 and 11.4 s (its box now stays fixed at y 994-1346 all video) and drain by 13.9 s, and start tapflow at the tap's outlet (tap spans x 65-119, y 517-556, but the flow begins at x 165, y 563-570) from 14.1 s until it stops before 19.9 s."
+ },
+ "after_look": 2,
+ "final": 2,
+ "minutes": 3.867875389258067,
+ "roles": 5
+}

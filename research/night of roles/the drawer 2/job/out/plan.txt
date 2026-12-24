@@ -1,0 +1,6 @@
+shopping 0 13 | | | shopping
+bowl 14 32 | | | bowl
+oven 33 48 | | | oven
+loaf 49 65 | | | loaf
+steps 66 73 | | | steps
+card 74 86 | | | card

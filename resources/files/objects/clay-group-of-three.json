@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "clay-group-of-three.png",
+  "picture": [
+   1024,
+   796
+  ],
+  "stands": [
+   425.4,
+   689.1
+  ],
+  "object": [
+   72,
+   63,
+   786,
+   724
+  ],
+  "faces": "almost straight at the viewer"
+ },
+ "turned": {
+  "file": "clay-group-of-three-turned.png",
+  "picture": [
+   1024,
+   878
+  ],
+  "stands": [
+   431.2,
+   721.9
+  ],
+  "object": [
+   72,
+   63,
+   723,
+   785
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "bounce", "items": ["i28", "i29"], "how": "less", "amount": "normal", "when": "moment", "word": "middle", "old": null, "text": null} ], "assumed": "The user means the richest-ten pile and its counter reaching 68 around the word 'middle', so the bouncing applies to those items."}

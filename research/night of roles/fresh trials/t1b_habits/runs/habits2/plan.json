@@ -1,0 +1,149 @@
+{
+ "phrases": [
+  {
+   "units": [
+    1
+   ],
+   "key": "percent",
+   "ground": "night",
+   "place": "small",
+   "line": "Bare ball (A) sits still; on \"better\" it gains a hair-thin skin (B) that can barely be seen; \"+1%\" printed tiny on it",
+   "beside": [],
+   "act": "punch percent"
+  },
+  {
+   "units": [
+    2,
+    3
+   ],
+   "key": "Not",
+   "ground": "night",
+   "place": "small",
+   "line": "Ball (B) stays exactly as it is, unchanged and unremarked, through \"friends\"",
+   "beside": [],
+   "act": "strike friends"
+  },
+  {
+   "units": [
+    4
+   ],
+   "key": "nothing",
+   "ground": "night",
+   "place": "small",
+   "line": "Ball (B) rests; the new skin fades on \"nothing\" so it looks like (A)",
+   "beside": [],
+   "act": "lean nothing"
+  },
+  {
+   "units": [
+    5,
+    6
+   ],
+   "key": "top",
+   "ground": "night",
+   "place": "low",
+   "line": "On \"again\" the ball rolls once, leaving one oval link; on \"top\" a second ring wraps over the first (C)",
+   "beside": [],
+   "act": "-"
+  },
+  {
+   "units": [
+    7
+   ],
+   "key": "again",
+   "ground": "night",
+   "place": "low",
+   "line": "On \"again\" it rolls once more: third ring, the links now joined behind it (D)",
+   "beside": [],
+   "act": "punch again"
+  },
+  {
+   "units": [
+    8
+   ],
+   "key": "third",
+   "ground": "blue",
+   "place": "low",
+   "line": "Ball rolls steadily and on \"third\" is visibly larger, 1.35 units, finely ringed (E); \"+⅓\" printed on it",
+   "beside": [],
+   "act": "-"
+  },
+  {
+   "units": [
+    9
+   ],
+   "key": "three",
+   "ground": "blue",
+   "place": "left",
+   "line": "Ball holds at (E); on \"three\" a dashed circle 3 units across appears round it (F) marked \"3×\", and the circle is crossed out",
+   "beside": [],
+   "act": "strike three"
+  },
+  {
+   "units": [
+    10
+   ],
+   "key": "thirty-seven",
+   "ground": "orange",
+   "place": "low",
+   "line": "Ball holds still at (E), then on \"thirty-seven\" swells to fill the picture, 37 units (G), with a person tiny beside it; \"37×\" printed huge on it",
+   "beside": [
+    "person"
+   ],
+   "act": "-"
+  },
+  {
+   "units": [
+    11
+   ],
+   "key": "grows",
+   "ground": "blue",
+   "place": "left",
+   "line": "The giant opens as a cutaway (H); on \"grows\" the rings light from the centre outward, each wrapped on the last",
+   "beside": [
+    "person"
+   ],
+   "act": "punch grows"
+  },
+  {
+   "units": [
+    12
+   ],
+   "key": "big",
+   "ground": "night",
+   "place": "small",
+   "line": "The giant is gone back to the small ball (A), alone, on \"day\"",
+   "beside": [],
+   "act": "strike big"
+  },
+  {
+   "units": [
+    13
+   ],
+   "key": "small",
+   "ground": "night",
+   "place": "low",
+   "line": "Small ball (A) rests; on \"small\" a soft hollow of snow cups it",
+   "beside": [],
+   "act": "-"
+  },
+  {
+   "units": [
+    14
+   ],
+   "key": "chain",
+   "ground": "night",
+   "place": "low",
+   "line": "On \"chain\" the track of linked ovals shows unbroken behind the small ball (I), then everything rests",
+   "beside": [],
+   "act": "-"
+  }
+ ],
+ "beside": {
+  "person": "17"
+ },
+ "thing": "snowball",
+ "what": "A fist-sized round snowball with one thin ring per day. Its forms: (A) bare ball 1 unit across; (B) the same ball with a hair-thin new skin, looking unchanged; (C) rolled once, a second ring and a short track of one oval link behind it; (D) three rings and a track of linked ovals; (E) 1.35 units with about thirty fine rings; (F) 1.35 units inside a dashed circle 3 units across; (G) a giant 37 units across with dense rings; (H) a cutaway showing each ring wrapped on the one inside; (I) the small ball A again, resting at the end of an unbroken chain of linked ovals in the snow.",
+ "colour": "snow",
+ "unit": "day-one snowball (10 cm)"
+}

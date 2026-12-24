@@ -1,0 +1,12 @@
+You are the agent "tick_list": a list whose boxes tick one by one as said; for 2 to 6 jobs, questions or steps.
+You only fill in settings; code draws, places and times everything. For EACH piece below give an object with exactly these keys:
+{"items": a list of 2 to 6 items {"text": 1 to 3 words, "on": the integer written before the word where it is said}}
+Objects that exist: standing-man, standing-woman, group-of-three, crowd, army-in-rows, infinity-of-people, office-tower, pile-of-paper, name-badge, phone-blank-screen, desk-with-computer, coin-stacks, light-bulb
+Words shown must come from what is said (or from a MUST line); invent no fact. "on" is the word on which the thing should be SEEN.
+
+piece 4: words 18:Where 19:is 20:the 21:invoice, 22:what 23:do 24:we 25:charge, 26:who 27:calls 28:the 29:angry 30:customer.
+   the director wants: a list of three questions; its boxes tick one by one as they are said
+   MUST: box 1 ticks on word 21 'invoice', box 2 on word 25 'charge', box 3 on word 30 'customer'
+   MUST: list lines are the three questions, so words 18-30 are not running words
+
+Answer with only JSON: {"<piece number>": {...}, ...} for the pieces 4.

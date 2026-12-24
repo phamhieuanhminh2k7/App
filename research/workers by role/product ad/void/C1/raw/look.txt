@@ -1,0 +1,1 @@
+{"ok": false, "role": "stage", "change": "Fix the \"__d is not a function\" error so draw runs without throwing across all 20.0 s, with product/body drawn at least 350 high in all 6 moments, then recheck the word and picture faults."}

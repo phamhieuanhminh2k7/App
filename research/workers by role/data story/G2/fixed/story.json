@@ -1,0 +1,87 @@
+{
+ "source": "Our World in Data, from IEA",
+ "hero": "nor",
+ "beats": [
+  {
+   "line": 1,
+   "paper": "night",
+   "title": "New cars in\n*Norway*",
+   "picture": {
+    "kind": "number",
+    "value": "nor.2025",
+    "unit": "%",
+    "note": "of new cars sold were electric",
+    "say": "ninety-seven"
+   }
+  },
+  {
+   "line": 2,
+   "paper": "slate",
+   "title": "Electric share\nin *Norway*",
+   "picture": {
+    "kind": "line",
+    "hero": "nor",
+    "unit": "%",
+    "top": 100,
+    "ticks": [
+     50,
+     100
+    ],
+    "stops": [
+     {
+      "year": 2015
+     },
+     {
+      "year": 2019,
+      "on": "Fifty-six"
+     },
+     {
+      "year": 2020,
+      "on": "seventy-five",
+      "keep": true
+     }
+    ]
+   }
+  },
+  {
+   "line": 3,
+   "paper": "slate",
+   "title": "*Norway* keeps\nclimbing",
+   "picture": "same"
+  },
+  {
+   "line": 4,
+   "paper": "ice",
+   "title": "*Norway* against China\n2025",
+   "picture": {
+    "kind": "columns",
+    "unit": "%",
+    "bars": [
+     {
+      "name": "Norway",
+      "value": "nor.2025",
+      "on": "ninety-seven",
+      "hero": true
+     },
+     {
+      "name": "China",
+      "value": "chn.2025",
+      "on": "fifty-three"
+     },
+     {
+      "name": "World",
+      "value": "wrl.2025",
+      "on": "twenty-five",
+      "nth": 2
+     }
+    ]
+   }
+  },
+  {
+   "line": 5,
+   "paper": "ice",
+   "title": "The whole\nworld",
+   "picture": "same"
+  }
+ ]
+}

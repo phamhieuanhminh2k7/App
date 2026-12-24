@@ -1,0 +1,15 @@
+{
+ "name": "W1a",
+ "faults": [
+  9,
+  7,
+  0
+ ],
+ "final": 0,
+ "dollars": 0.45037800000000006,
+ "own_dollars": 0.45037800000000006,
+ "kit_dollars": 0,
+ "calls": 3,
+ "minutes": 3.4556666652361554,
+ "types": []
+}

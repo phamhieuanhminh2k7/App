@@ -1,0 +1,1 @@
+{"changes": [{"kind": "size", "target": "thing", "name": "brackets", "moments": [3], "how": "bigger", "amount": "normal", "word": null, "text": null, "old": null, "state": null}, {"kind": "remove", "target": "label", "name": "brackets", "moments": [3], "how": null, "amount": "normal", "word": "me", "text": null, "old": "me", "state": null}], "assumed": ""}

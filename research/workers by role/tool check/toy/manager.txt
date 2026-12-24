@@ -1,0 +1,1 @@
+captions: it says the blue box only "joins" at second 5, but the sheet puts both the red ball and the blue box on the white floor for seconds 0 to 10 (places and movement report no data, so they assert nothing that conflicts).

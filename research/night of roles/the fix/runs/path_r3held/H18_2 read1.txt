@@ -1,0 +1,1 @@
+{"changes": [{"kind": "remove", "target": "thing", "name": "brackets", "moments": [3], "how": null, "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The note means the brackets picture should be removed from moment 3."}

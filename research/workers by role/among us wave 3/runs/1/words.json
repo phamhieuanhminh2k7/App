@@ -1,0 +1,59 @@
+{
+ "words": [
+  {
+   "t0": 0.4,
+   "t1": 5.9,
+   "text": "Red NOVA is the impostor!"
+  },
+  {
+   "t0": 6.0,
+   "t1": 11.5,
+   "text": "Crew spreads out to work"
+  },
+  {
+   "t0": 12.8,
+   "t1": 15.1,
+   "text": "The lights go out!"
+  },
+  {
+   "t0": 15.2,
+   "t1": 19.6,
+   "text": "In the dark, red NOVA strikes"
+  },
+  {
+   "t0": 19.7,
+   "t1": 22.7,
+   "text": "Lights on. PIP finds KIT's body"
+  },
+  {
+   "t0": 22.8,
+   "t1": 28.3,
+   "text": "OLLIE was alone at lights-out."
+  },
+  {
+   "t0": 31.0,
+   "t1": 35.9,
+   "text": "OLLIE was with KIT before dark."
+  },
+  {
+   "t0": 36.0,
+   "t1": 39.9,
+   "text": "OLLIE is thrown out."
+  },
+  {
+   "t0": 40.0,
+   "t1": 45.5,
+   "text": "Still one red killer aboard"
+  },
+  {
+   "t0": 47.2,
+   "t1": 50.1,
+   "text": "NOVA strikes again: DARA!"
+  },
+  {
+   "t0": 50.2,
+   "t1": 55.7,
+   "text": "One against one. NOVA is left."
+  }
+ ]
+}

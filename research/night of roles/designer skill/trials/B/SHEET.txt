@@ -1,0 +1,48 @@
+RULES FOR PLANNING THIS KIND (a story acted by small figures on a map of rooms; silent, one caption a moment)
+CUTTING
+1. One line = one moment = one thing done by one figure. Two verbs = two lines.
+2. 14 to 21 lines for 45 to 60 seconds. Code counts the seconds; you never write one.
+3. 4 to 6 figures, 6 to 12 rooms, one middle room where all meet. Names of 3 or 4 letters, no two with the same first letter.
+4. Order: secret, ordinary life, the disturbance, the deed, the finding, the talk, the decision, its result, the last turn, the end.
+5. At most 6 lines on the board; statement and vote of one figure may be one line.
+THE SECRET
+6. Line 1 tells the viewer what the figures do not know. Every later scene is watched with it.
+7. Never let a figure act on the secret unless a line showed it learning it.
+8. Between the secret and the deed the marked figure comes past at least twice, doing nothing wrong.
+THE WORLD IS ONE
+9. Everybody is somewhere at every moment, also when not in the picture. Nobody jumps: rooms are walked.
+10. Name the room of everyone who acts. The Crowd mover places the rest.
+11. What lies, stays lying in its room until found, and is out of the count afterwards.
+12. A deed that nobody saw: only the two are in that room and no neighbour room holds a watcher.
+13. Mark every statement on the board `true` or `false`. A true one must have been seen on the map in an earlier line. A false one must be said by someone with a reason.
+14. Count who is in play after every removal. The end must follow from the count or from the vote.
+WHICH AGENT
+15. all together, who is who -> Opening mark
+16. does a job -> Work scene | goes somewhere -> Walk scene | goes after someone -> Chase scene
+17. everything changes for all -> State change | harms -> Attack scene | comes upon -> Find scene
+18. the news is out -> Sign band | says, accuses, denies, votes -> Vote board
+19. is sent away -> Removal scene | life goes on afterwards -> Return scene | is over -> End card
+20. A line about a feeling or a thought gets no agent: give it to the caption of the moment that shows it.
+21. A size, a share, a list of numbers: not covered by this kind; report `missing`.
+THE STRONG MOMENTS
+22. The disturbance comes before the deed and makes it possible.
+23. The deed is one line, never explained before it happens.
+24. At the vote the one with the secret votes first; the others follow; the count grows one by one.
+25. The result of the vote is told at the end of its sentence, never in the caption.
+26. After the result give a calm line, then the last turn: calm makes the turn.
+27. The last turn repeats the deed in another way: other room, other light, or a chase before it.
+28. A gauge that stops stays stopped in sight: let the deed stop it.
+29. The full-size figure appears once, at the end.
+JOINS
+30. The room a line ends in is the room the next begins in, or the camera travels there past someone.
+31. After Vote board comes Vote board or Removal scene, or Return scene when nobody is sent away.
+MISTAKES OF A WEAK PLANNER
+32. Three Work scenes that look alike -> three different rooms and things, and the marked figure passes in one.
+33. A statement about something never shown -> show it, or mark it `false`.
+34. The caption tells the deed before the picture does -> captions of Attack and Find come with the deed, not before.
+35. All statements first, then all votes (the board stands still) -> statement and vote by turns.
+36. A figure forgotten after the first third -> each figure gets at least one line or one passing.
+37. The word that carries the moment: the verb of the deed, "not" in a verdict, the last name in a surprise. Put it last if the sentence allows.
+38. A line that turns on one word ("still", "again", "alone"): the picture must show that word. "alone" needs an empty room, "again" the same movement as before.
+39. An end that the count does not give -> count again.
+NOT COVERED, report as `missing`: spoken voice, more than 8 figures, places outside the map, close talk between two faces, the marked figure staying secret from the viewer too.

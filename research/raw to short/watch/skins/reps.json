@@ -1,0 +1,3 @@
+{"name": "reps", "colours": {"text": "#FFFFFF", "edge": "#1A231D", "box": "#6E866D", "ink": "#16201A", "accent": "#F4F1DE", "trace": "#F4F1DE", "trace soft": "#C9E3D2", "ground": "#17201B"}, "font": "narrow bold", "case": "upper", "line": "sage", "line_size": 62, "box_alpha": 0.82, "title": {"size": 92}, "caption_font": "clean thin", "caption_size": 50,
+ "limits": {"lines_a_minute": 6, "closest": 1.0, "shortest_piece": 5.0, "events_a_minute": 12}, "begin": "cut", "end": "cut",
+ "never": ["burn", "perfect", "easy", "follow"], "why": "the sage box and its narrow white capitals measured from 3b1c03de (#6E866D); the ground is her dark mat; her own hand-cut letters are not on this PC, narrow bold stands in"}

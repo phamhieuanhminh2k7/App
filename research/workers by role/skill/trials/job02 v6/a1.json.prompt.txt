@@ -1,0 +1,32 @@
+Make this comic as one JSON file that code will draw on a 1080x1920 screen (code moves the camera from panel to panel).
+
+ORDER: A 20 second comic in four panels: a cat waits for the fridge to open, tries to open it, fails, gets the milk by looking sad. One panel at a time, speech bubbles, the camera moves panel to panel.
+
+THE FILE:
+{"parts": {"cat_body":[SHAPE...], "face_wait":[...], "face_try":[...], "face_fail":[...], "face_sad":[...], "fridge_closed":[...], "fridge_open":[...], "milk":[...]}
+Coordinates of a part are its own: the point 0,0 is where the part stands on the floor (bottom middle), so the part is drawn at negative y. The cat_body and the four faces share the same 0,0 (a face is painted on top of cat_body).,
+"panels": [ four of: {"seconds":5, "background":"#rrggbb",
+  "cat": {"x":300, "y":1250, "scale":1.0, "face":[[0,"wait"]], "move":[[2.0,300,1200],[2.5,300,1250]]},
+  "fridge": {"x":740, "y":1250, "scale":1.0, "door":[[0,"closed"]]},
+  "milk": null or {"x":500,"y":1250,"scale":1.0,"appears":3.0},
+  "bubbles": [{"text":"...", "start":0.5, "end":3.0, "x":300, "y":400}] } ]
+A panel is 1000 wide and 1400 high, its floor is y=1250. Times are seconds counted from the start of that panel. "face" is a list of [second, "wait"|"try"|"fail"|"sad"]; "door" a list of [second, "closed"|"open"]; "move" a list of [second, x, y] the cat slides to (empty if it stays).,
+"note": ""}
+A SHAPE is one of: {"type":"circle","cx":0,"cy":0,"r":10} | {"type":"ellipse","cx":0,"cy":0,"rx":10,"ry":5} | {"type":"rect","x":0,"y":0,"w":10,"h":10,"r":0} | {"type":"polygon","points":[[0,0],[10,0],[5,8]]} | {"type":"line","points":[[0,0],[10,10]]}, each with "fill" and/or "stroke" ("#rrggbb") and "width" for a stroke. y grows downwards. Shapes are painted in list order.
+
+RULES:
+- cat_body: at least 7 shapes, at least 2 of them polygon ears. At scale 1 it is 180 or wider and 350 to 800 high.
+- each face_*: at least 4 shapes, two of them circles or ellipses (the eyes), wholly inside the box of cat_body, not painted only in the cat's body colour. The four faces look clearly different (waiting, straining, defeated, sad).
+- fridge_closed: at least 4 shapes, 250 or wider, 650 to 1150 high at scale 1. fridge_open: at least 5 shapes, the same fridge with the door open.
+- milk: at least 2 shapes, 100 to 350 high at scale 1.
+- Exactly four panels; their seconds add to 20; each 3 to 8.
+- Panel 1 has the face "wait", panel 2 "try", panel 3 "fail", panel 4 "sad".
+- The cat's scale is the same in all panels (within 10%), so is the fridge's. The fridge stands at y=1250. The cat's feet are at y=1250 at the start and end of each panel.
+- Cat and fridge stay wholly inside the panel. The cat overlaps the fridge by at most 35% of the cat's own box.
+- Panel 2: the cat moves, and reaches the fridge (their boxes come within 30).
+- Panels 1 to 3: the fridge door stays closed and there is no milk. Panel 4: the door opens and the milk appears, each 1 s or more after the sad face starts; the milk appears at least 1.5 s before the end, wholly inside the panel, and within 150 sideways of the cat.
+- In a panel nothing stays unchanged for more than 3 s.
+- Each panel has 1 or 2 speech bubbles, at least 4 in all, never two at the same time. A bubble has 1 to 6 words, at most 32 letters, inside its panel's seconds, shown for at least 1.5 s and at least 0.4 s per word plus 0.6 s.
+- A bubble is a white box centred at x,y. Its text wraps in lines of up to 16 letters; width = longest line x 28 + 70, height = number of lines x 55 + 50. It lies wholly inside the panel and never covers the cat's face.
+
+Answer with only the JSON.

@@ -1,0 +1,275 @@
+{
+ "candle": [
+  {
+   "kind": "CONTRAST",
+   "where": "state 0",
+   "what": "'night 3' cannot be read on what lies under it (contrast 2.29): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills",
+   "inputs": "A"
+  },
+  {
+   "kind": "BOXLIE",
+   "where": "state 4 'out'",
+   "what": "box(p) says [267, 789, 813, 1414] but the painted outline is [272, 1160, 808, 1304]",
+   "inputs": "B"
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "state 0",
+   "what": "'the 41st winter' cannot be read on what lies under it (contrast 1.08): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills",
+   "inputs": "B"
+  }
+ ],
+ "bridge": [
+  {
+   "kind": "CONTRAST",
+   "where": "state 0",
+   "what": "'1932' cannot be read on what lies under it (contrast 2.29): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills",
+   "inputs": "A"
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "state 0",
+   "what": "'two years late' cannot be read on what lies under it (contrast 1.08): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills",
+   "inputs": "B"
+  }
+ ],
+ "piggy": [
+  {
+   "kind": "CONTRAST",
+   "where": "state 0",
+   "what": "'$10' cannot be read on what lies under it (contrast 2.29): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills",
+   "inputs": "A"
+  },
+  {
+   "kind": "SMALL",
+   "where": "state 0 'empty'",
+   "what": "the drawing is only 52% of the slot's width or height: draw it bigger",
+   "inputs": "B"
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "state 0",
+   "what": "'$4,500,000' cannot be read on what lies under it (contrast 1.08): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills",
+   "inputs": "B"
+  }
+ ],
+ "bars": [
+  {
+   "kind": "CONTRAST",
+   "where": "state 0",
+   "what": "'Rent' cannot be read on what lies under it (contrast 2.29): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills",
+   "inputs": "A"
+  },
+  {
+   "kind": "SMALL",
+   "where": "state 0 'axis'",
+   "what": "only 0.0% of the slot is painted: draw it much bigger",
+   "inputs": "B"
+  },
+  {
+   "kind": "SMALL",
+   "where": "state 1 'grown'",
+   "what": "only 0.0% of the slot is painted: draw it much bigger",
+   "inputs": "B"
+  },
+  {
+   "kind": "BOXLIE",
+   "where": "state 2 'biggest'",
+   "what": "box(p) says [90, 708, 990, 1438] but the painted outline is [272, 712, 368, 1288]",
+   "inputs": "B"
+  },
+  {
+   "kind": "BOXLIE",
+   "where": "state 3 'alone'",
+   "what": "box(p) says [90, 622, 990, 1438] but the painted outline is [120, 632, 568, 1288]",
+   "inputs": "B"
+  },
+  {
+   "kind": "SAME",
+   "where": "between state 0 and 1",
+   "what": "'axis' and 'grown' look almost the same",
+   "inputs": "B"
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "state 0",
+   "what": "'Grand' cannot be read on what lies under it (contrast 1.08): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills",
+   "inputs": "B"
+  },
+  {
+   "kind": "BROKENWORD",
+   "where": "",
+   "what": "'Grandparents' from the inputs is never written whole: do not cut a word, shorten it or end it with dots; make the letters smaller or wrap between words",
+   "inputs": "B"
+  },
+  {
+   "kind": "STAGE BLANK",
+   "where": "0.3-2.3 s",
+   "what": "nothing on screen",
+   "inputs": "B"
+  }
+ ],
+ "ring": [
+  {
+   "kind": "SMALL",
+   "where": "state 0 'empty'",
+   "what": "only 0.5% of the slot is painted: draw it much bigger",
+   "inputs": "A"
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "state 0",
+   "what": "'goes to rent' cannot be read on what lies under it (contrast 2.29): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills",
+   "inputs": "A"
+  },
+  {
+   "kind": "SMALL",
+   "where": "state 0 'empty'",
+   "what": "only 0.0% of the slot is painted: draw it much bigger",
+   "inputs": "B"
+  },
+  {
+   "kind": "SMALL",
+   "where": "state 1 'filled'",
+   "what": "only 0.6% of the slot is painted: draw it much bigger",
+   "inputs": "B"
+  },
+  {
+   "kind": "SMALL",
+   "where": "state 2 'apart'",
+   "what": "only 0.6% of the slot is painted: draw it much bigger",
+   "inputs": "B"
+  },
+  {
+   "kind": "SMALL",
+   "where": "state 3 'beside'",
+   "what": "only 0.2% of the slot is painted: draw it much bigger",
+   "inputs": "B"
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "state 0",
+   "what": "'of the day spent' cannot be read on what lies under it (contrast 1.08): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills",
+   "inputs": "B"
+  },
+  {
+   "kind": "BROKENWORD",
+   "where": "",
+   "what": "'of the day spent outdoors by a city office worker' from the inputs is never written whole: do not cut a word, shorten it or end it with dots; make the letters smaller or wrap between words",
+   "inputs": "B"
+  },
+  {
+   "kind": "DATA",
+   "where": "",
+   "what": "'of the day spent outdoors by a city office worker' from the inputs is never written",
+   "inputs": "B"
+  },
+  {
+   "kind": "STAGE BLANK",
+   "where": "0.3-2.3 s",
+   "what": "nothing on screen",
+   "inputs": "B"
+  }
+ ],
+ "line": [
+  {
+   "kind": "CONTRAST",
+   "where": "state 0",
+   "what": "'2000' cannot be read on what lies under it (contrast 2.29): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills",
+   "inputs": "A"
+  },
+  {
+   "kind": "SMALL",
+   "where": "state 0 'axes'",
+   "what": "only 0.0% of the slot is painted: draw it much bigger",
+   "inputs": "B"
+  },
+  {
+   "kind": "SMALL",
+   "where": "state 1 'half'",
+   "what": "the drawing is only 39% of the slot's width or height: draw it bigger",
+   "inputs": "B"
+  },
+  {
+   "kind": "BOXLIE",
+   "where": "state 1 'half'",
+   "what": "box(p) says [117, 600, 741, 1432] but the painted outline is [160, 624, 432, 976]",
+   "inputs": "B"
+  },
+  {
+   "kind": "SAME",
+   "where": "between state 2 and 3",
+   "what": "'full' and 'marked' look almost the same",
+   "inputs": "B"
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "state 0",
+   "what": "'1901' cannot be read on what lies under it (contrast 1.08): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills",
+   "inputs": "B"
+  },
+  {
+   "kind": "STAGE BLANK",
+   "where": "0.3-1.0 s",
+   "what": "nothing on screen",
+   "inputs": "B"
+  }
+ ],
+ "courier": [
+  {
+   "kind": "BOXLIE",
+   "where": "state 1 'door'",
+   "what": "box(p) says [155, 839, 925, 1383] but the painted outline is [528, 840, 912, 1376]",
+   "inputs": "B"
+  },
+  {
+   "kind": "BOXLIE",
+   "where": "state 2 'down'",
+   "what": "box(p) says [155, 858, 943, 1383] but the painted outline is [608, 864, 928, 1376]",
+   "inputs": "B"
+  },
+  {
+   "kind": "BOXLIE",
+   "where": "state 3 'knock'",
+   "what": "box(p) says [155, 839, 925, 1383] but the painted outline is [528, 840, 912, 1376]",
+   "inputs": "B"
+  }
+ ],
+ "cook": [
+  {
+   "kind": "SQUEEZED",
+   "where": "s=0.00",
+   "what": "'cardamom' is squeezed to 53% of its width by the maxWidth argument: make it smaller or wrap it, never squeeze",
+   "inputs": "B"
+  }
+ ],
+ "student": [
+  {
+   "kind": "CONTRAST",
+   "where": "state 3",
+   "what": "'z' cannot be read on what lies under it (contrast 2.29): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills",
+   "inputs": "A"
+  },
+  {
+   "kind": "SMALL",
+   "where": "state 2 'reading'",
+   "what": "the drawing is only 54% of the slot's width or height: draw it bigger",
+   "inputs": "B"
+  },
+  {
+   "kind": "SMALL",
+   "where": "state 3 'asleep'",
+   "what": "the drawing is only 54% of the slot's width or height: draw it bigger",
+   "inputs": "B"
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "state 3",
+   "what": "'z' cannot be read on what lies under it (contrast 2.29): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills",
+   "inputs": "B"
+  }
+ ],
+ "route": [],
+ "sides": [],
+ "zoom": []
+}

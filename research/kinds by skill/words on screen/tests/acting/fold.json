@@ -1,0 +1,196 @@
+{
+ "title": "fold",
+ "times": "fold times.json",
+ "code": "moves.py",
+ "look": {
+  "colours": {
+   "night": "#12131A",
+   "soft": "#9A968C"
+  }
+ },
+ "screens": [
+  {
+   "ground": "night",
+   "text": "paper",
+   "paint": "fold_sheet",
+   "lines": [
+    {
+     "say": "Paper.",
+     "size": 90,
+     "xy": [
+      540,
+      860
+     ]
+    },
+    {
+     "say": "Now fold it.",
+     "size": 120,
+     "xy": [
+      540,
+      1500
+     ]
+    },
+    {
+     "say": "Two.",
+     "size": 90,
+     "xy": [
+      540,
+      860
+     ]
+    },
+    {
+     "say": "Again.",
+     "size": 90,
+     "xy": [
+      540,
+      860
+     ]
+    },
+    {
+     "say": "Four.",
+     "size": 90,
+     "xy": [
+      540,
+      860
+     ]
+    },
+    {
+     "say": "Again.",
+     "size": 90,
+     "xy": [
+      540,
+      860
+     ]
+    },
+    {
+     "say": "Eight.",
+     "size": 90,
+     "xy": [
+      540,
+      860
+     ]
+    },
+    {
+     "say": "Sixteen.",
+     "size": 90,
+     "xy": [
+      540,
+      860
+     ]
+    },
+    {
+     "say": "Thirty-two.",
+     "size": 90,
+     "xy": [
+      540,
+      860
+     ]
+    },
+    {
+     "say": "Sixty-four.",
+     "size": 90,
+     "xy": [
+      540,
+      860
+     ]
+    },
+    {
+     "say": "Seven folds:",
+     "size": 120,
+     "xy": [
+      540,
+      1500
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "do": "fade",
+     "of": [
+      "paper",
+      "two",
+      "again",
+      "four",
+      "again#2",
+      "eight",
+      "sixteen",
+      "thirtytwo",
+      "sixtyfour"
+     ],
+     "at": "start-1",
+     "over": 1
+    },
+    {
+     "do": "fade",
+     "of": [
+      "now",
+      "fold",
+      "it"
+     ],
+     "at": "eight",
+     "over": 8
+    }
+   ],
+   "note": {
+    "faces": [
+     [
+      "paper",
+      "start"
+     ],
+     [
+      "2",
+      "two-7"
+     ],
+     [
+      "4",
+      "four-7"
+     ],
+     [
+      "8",
+      "eight-7"
+     ],
+     [
+      "16",
+      "sixteen-7"
+     ],
+     [
+      "32",
+      "thirtytwo-7"
+     ],
+     [
+      "64",
+      "sixtyfour-7"
+     ],
+     [
+      "128",
+      "seven-3"
+     ]
+    ]
+   }
+  },
+  {
+   "enter": "cut",
+   "paint": "thick_word",
+   "lines": [
+    {
+     "say": "*thick*",
+     "size": "fill"
+    },
+    {
+     "say": "as a finger.",
+     "gap": 280
+    }
+   ],
+   "note": {
+    "word": "thick",
+    "at": [
+     "as",
+     "a",
+     "finger",
+     "finger+7"
+    ],
+    "first": 12
+   }
+  }
+ ]
+}

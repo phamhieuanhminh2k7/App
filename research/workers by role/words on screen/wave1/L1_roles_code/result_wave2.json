@@ -1,0 +1,20 @@
+{
+ "name": "L1_roles_code",
+ "first": {
+  "word not on its second": 5,
+  "outside the frame": 2,
+  "big word not big": 2,
+  "words on each other": 3
+ },
+ "after_code": {},
+ "built": true,
+ "making": {
+  "calls": 4,
+  "dollars": 0.00554143,
+  "manager": 0,
+  "seconds_work": 56.66,
+  "max_in": 2840,
+  "cache_read": 8863
+ },
+ "model_seconds": 28.6
+}

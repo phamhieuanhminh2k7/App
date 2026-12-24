@@ -24,7 +24,7 @@ def main():
     W, H = A.MAP_W, A.MAP_H; pts = list(A.PLACES["nodes"].values()) + [s for g in ("rooms", "halls") for r in A.PLACES[g].values() for s in r["spots"]] + [v["at"] for v in A.PLACES["vents"].values()]
     ok(all(0 < x < W and 0 < y < H for x, y in pts), "every point lies on the map")
     # every piece in a fresh video: valid, fills its time, something moves, the colours asked for
-    if not A.files(): print("skip the pieces: the kit's pictures are not in the skill's resources (python tools/animkit_resources.py)"); return
+    if not A.files(): print("skip the pieces: the kit's pictures are not in the skill's resources (python tools/animkit_resources.py)"); print("ALL GOOD" if not fails else f"{len(fails)} FAILED"); sys.exit(1 if fails else 0)
     d = tempfile.mkdtemp(prefix="animkit_test_")
     try:
         sys.argv = ["x"]; import animkit_reel as R

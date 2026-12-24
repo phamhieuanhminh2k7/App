@@ -1,0 +1,1 @@
+{"ok": false, "role": "breaks", "change": "Stop chunks from straddling clauses or splitting a phrase: line 1 \"taken by / scared neighbours.\", line 5 \"A loan cannot / be called back / quickly; / it sits in / houses and shops.\", and line 12 \"Mia and her neighbours / have no reason / to run, / so her savings stay.\""}

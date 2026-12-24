@@ -1,0 +1,174 @@
+{
+ "settings": {
+  "1": {
+   "single_word": 6
+  },
+  "2": {
+   "leave_word": 0,
+   "manner": "calm"
+  },
+  "3": {
+   "leave_word": 0,
+   "manner": "calm"
+  },
+  "4": {
+   "leave_word": 0,
+   "manner": "calm"
+  },
+  "5": {
+   "begin_word": 8,
+   "done_word": 10,
+   "gesture": "wipe"
+  },
+  "6": {
+   "leave_word": 7,
+   "manner": "calm"
+  },
+  "7": {
+   "leave_word": 7,
+   "manner": "calm"
+  },
+  "8": {
+   "begin_word": 12,
+   "done_word": 15,
+   "gesture": "wave over"
+  },
+  "9": {
+   "begin_word": 17,
+   "done_word": 19,
+   "gesture": "turn"
+  },
+  "10": {
+   "begin_word": 17,
+   "done_word": 19,
+   "gesture": "wave over"
+  },
+  "11": {
+   "leave_word": 16,
+   "manner": "careful"
+  },
+  "12": {
+   "see_word": 25,
+   "reaction": "looks round"
+  },
+  "13": {
+   "stripe_word": 26
+  },
+  "14": {
+   "about_word": 32,
+   "claim_word": 35
+  },
+  "15": {
+   "about_word": 37,
+   "claim_word": 41
+  },
+  "16": {
+   "token_word": 43
+  },
+  "17": {
+   "token_word": 45
+  },
+  "18": {
+   "token_word": 47
+  },
+  "19": {
+   "token_word": 49
+  },
+  "20": {
+   "leave_word": 53
+  },
+  "21": {
+   "leave_word": 53,
+   "manner": "calm"
+  },
+  "22": {
+   "leave_word": 54,
+   "manner": "calm"
+  },
+  "23": {
+   "begin_word": 59,
+   "done_word": 60,
+   "gesture": "wave over"
+  },
+  "24": {
+   "act_word": 62
+  },
+  "25": {
+   "move_word": 62
+  },
+  "26": {
+   "leave_word": 61,
+   "manner": "careful"
+  },
+  "27": {
+   "leave_word": 61,
+   "manner": "careful"
+  },
+  "28": {
+   "move_word": 66
+  },
+  "29": {
+   "turn_word": 69,
+   "pose": "true face"
+  }
+ },
+ "rows": {
+  "13": {
+   "call": 13,
+   "stripe": [
+    "Key is gone"
+   ],
+   "board": [
+    "Who took it?",
+    "Who goes out?"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "14": {
+   "call": 14,
+   "stripe": [],
+   "board": [
+    "Who took it?",
+    "Who goes out?"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "15": {
+   "call": 15,
+   "stripe": [],
+   "board": [
+    "Who took it?",
+    "Who goes out?"
+   ],
+   "truths": [],
+   "verdict": ""
+  },
+  "20": {
+   "call": 20,
+   "stripe": [],
+   "board": [
+    "Who took it?",
+    "Who goes out?"
+   ],
+   "truths": [
+    "OTTO did not take the key."
+   ],
+   "verdict": ""
+  },
+  "29": {
+   "call": 29,
+   "stripe": [],
+   "board": [
+    "Who took it?",
+    "Who goes out?"
+   ],
+   "truths": [
+    "MIA did not take the key."
+   ],
+   "verdict": "Group wins"
+  }
+ },
+ "mended": []
+}

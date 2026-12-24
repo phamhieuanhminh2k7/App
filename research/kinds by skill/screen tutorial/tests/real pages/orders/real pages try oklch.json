@@ -1,0 +1,22 @@
+{
+ "title": "oklch",
+ "start": "https://oklch.com/#0.7,0.1,130,100",
+ "stage": [
+  700,
+  770
+ ],
+ "ready": "has=OKLCH",
+ "steps": [
+  {
+   "say": "Paste any old *hex colour* here.",
+   "do": "type",
+   "at": "[aria-label='hex/rgba CSS code']",
+   "see": {
+    "js": "!location.hash.includes('0.7,0.1,130')"
+   },
+   "words": "#ff5533",
+   "enter": true,
+   "look": "all"
+  }
+ ]
+}

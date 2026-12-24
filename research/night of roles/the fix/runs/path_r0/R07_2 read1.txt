@@ -1,0 +1,1 @@
+{"changes": [{"kind": "energy", "target": "thing", "name": "flowers", "moments": [15], "how": "livelier", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "Took 'liven it up' to mean a livelier flowers picture at normal strength, in moment 15 only."}

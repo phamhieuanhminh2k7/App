@@ -1,0 +1,1 @@
+[{"id": "ev_04", "line": 3, "word": "house", "owner": "money", "what": "A loan sits inside a house, out of reach of the savers."}]

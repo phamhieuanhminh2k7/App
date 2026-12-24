@@ -1,0 +1,90 @@
+[system]
+You are one worker in a team. You have no tools. Do exactly what the message asks and answer with only what it asks for, no preamble and no closing remarks.
+
+# The order: "The long way to India" (about 20 seconds, a vertical map story, silent, with subtitles)
+
+## The narrator (written text; seconds are fixed, do not change them)
+| # | from | to | sentence |
+|---|---|---|---|
+| S1 | 0.2 | 3.0 | In 1497, four ships leave Lisbon to look for India. |
+| S2 | 3.3 | 6.6 | India is 8,800 kilometres away in a straight line. |
+| S3 | 6.9 | 9.9 | But Africa is in the way, so they swing out into the Atlantic. |
+| S4 | 10.2 | 13.2 | In November, they round the Cape of Good Hope. |
+| S5 | 13.5 | 16.3 | In April, they reach Malindi and find a pilot. |
+| S6 | 16.6 | 19.5 | Twenty-six days later, they see Calicut, in India. |
+The film is 20.0 seconds long. The subtitles are made by the drawing program from the words; you do not make them.
+
+## The facts (given; nothing has to be looked up, and nothing may be added)
+| stop | place | [longitude, latitude] | date |
+|---|---|---|---|
+| 1 | Lisbon | [-9.14, 38.72] | leaves July 1497 |
+| 2 | Cape of Good Hope | [18.47, -34.36] | rounds it November 1497 |
+| 3 | Malindi | [40.12, -3.22] | arrives April 1498, finds a pilot |
+| 4 | Calicut | [75.78, 11.25] | arrives May 1498, 26 days after leaving Malindi |
+Lisbon to Calicut in a straight line over the globe: 8,800 km.
+
+## What the picture must do
+- One ship's route, drawn as a moving line with a ship at its tip, through the four stops in order. It is a SEA route: it never
+  runs over land (only near the four stops may it touch the coast). Between Lisbon and the Cape it swings far out west into the
+  Atlantic. It must go round the south of Africa.
+- The route's tip arrives at a stop on the narrator's word for it: Cape ("Cape", S4), Malindi ("Malindi", S5), Calicut ("Calicut", S6).
+- The globe with a moving camera (no flat map). The camera shows the place that is being spoken about at that second.
+- Each of the four stops has a mark (dot) and its name, at its true coordinates.
+- S2 has its own picture: the straight line from Lisbon to Calicut with its length in km.
+- Every sentence has its own picture: something new appears or the camera moves.
+- Labels never lie on each other or on the subtitles (the subtitles fill y 1180 to 1320).
+
+
+Words@seconds: In@0.2 | 1497,@0.39 | four@0.67 | ships@0.95 | leave@1.27 | Lisbon@1.6 | to@1.97 | look@2.16 | for@2.44 | India.@2.67 | India@3.3 | is@3.7 | 8,800@3.93 | kilometres@4.27 | away@4.95 | in@5.29 | a@5.52 | straight@5.69 | line.@6.26 | But@6.9 | Africa@7.1 | is@7.43 | in@7.59 | the@7.75 | way,@7.95 | so@8.16 | they@8.32 | swing@8.56 | out@8.85 | into@9.05 | the@9.29 | Atlantic.@9.49 | In@10.2 | November,@10.42 | they@10.98 | round@11.31 | the@11.7 | Cape@11.98 | of@12.31 | Good@12.53 | Hope.@12.87 | In@13.5 | April,@13.71 | they@14.07 | reach@14.38 | Malindi@14.74 | and@15.21 | find@15.47 | a@15.78 | pilot.@15.94 | Twenty-six@16.6 | days@17.18 | later,@17.5 | they@17.87 | see@18.18 | Calicut,@18.45 | in@18.92 | India.@19.13
+
+THE MANAGER'S SHEET (all roles read it):
+**SHARED SHEET: "The long way to India"** (20.0 s, vertical globe, silent, subtitled)
+
+**Colours:** ocean dark navy; land sand; sea route and ship bright orange; stop dots and names white with dark outline; straight line and "8,800 km" pale cyan, dashed.
+
+**Stops:** 1 Lisbon [-9.14, 38.72]; 2 Cape of Good Hope [18.47, -34.36]; 3 Malindi [40.12, -3.22]; 4 Calicut [75.78, 11.25].
+
+**Cues**
+- S1: Lisbon dot and name on "Lisbon" 1.6; ship starts on "leave" 1.27.
+- S2: Calicut dot and name on "India" 3.3; straight line draws from "8,800" 3.93, label on "kilometres" 4.27; line and label gone by "But" 6.9.
+- S3: route swings west on "swing" 8.56, far out by "Atlantic" 9.49.
+- S4: tip reaches Cape on "Cape" 11.98.
+- S5: tip reaches Malindi on "Malindi" 14.74; pilot is spoken at 15.94.
+- S6: tip reaches Calicut on "Calicut" 18.45.
+- Cape and Malindi dots and names appear no later than arrival. Stop marks then stay.
+
+**Ownership**
+- Geographer: route points (round southern Africa, sea only, coast touched only near stops), name placement, area visible per sentence. No times.
+- Timekeeper: appear, disappear, camera-move and tip-arrival times. No places.
+- Cameraman: camera only; draws nothing.
+- Drawer: route, ship, dots, names, straight line, km label; copies points and times. No subtitles, no camera, nothing extra.
+
+**Agreement rules**
+- The spoken place and the ship tip are in view when spoken or moving.
+- Every sentence shows something new or moves the camera.
+- No label overlaps another label or y 1180–1320; keep dots and tip out of that band too.
+- The straight line may cross land; the route may not.
+
+THE FILM FILE (JSON). A drawing program draws a real globe, one camera, and things on the map, 1080 x 1920 picture, subtitles by itself (they take y 1180 to 1320; keep names and marks above y 1150; the camera's middle is at x 540, y 800).
+Points are always [longitude, latitude] (east and north plus).
+SECONDS: never write bare numbers (except "at": 0). Hang everything on words of the narration: "Lisbon" (when the word begins), "after Atlantic" (when it ends), "Cape-1.2" (1.2 s before it), "India#2" (the second time "India" is said; India is said at 2.67 = #1, 3.3 = #2, 19.13 = #3). Words with numbers: "1497", "8,800", "Twenty-six".
+Colours: red blue yellow green orange purple white black grey sand, or #rrggbb. Any field not listed here is an error.
+
+[message]
+YOUR ROLE: cameraman. You keep ONE thing for the whole film: you turn the two files into the camera.
+CAMERA: "camera": [ {"at": 0, "look": [lon,lat], "wide": 3000}, {"at": "Africa-1", "look": [20,0], "wide": 9000, "take": 1.4}, ... ] in order of time; the first has "at": 0.
+- "look": a point [lon,lat] or a LIST of points (all are fitted into the picture; then you may leave "wide" out).
+- "wide": kilometres across the picture: 8200 = the globe fills the picture, 10500 = whole globe with air (never more), 4000 a continent, 2000 a region, 1200 a big country.
+- "take": seconds the move lasts, it BEGINS at "at". A move must end before the next begins, and should end about 0.2 s before the word it is for. Too fast is a fault: a long jump needs take 1.4 to 2.0. Rest at least a second between two moves.
+- "tilt": 0 to 45, only when near. "cut": true jumps at once. "follow": "route" instead of "look": the camera rides with the tip of the line whose "name" is "route" (give "wide", 4000 to 6000 for an ocean).
+- A place is seen only if it is on the near half of the globe and inside the picture's free area (x 60-1020, y 120-1150). Seen from the side, places far from "look" fall off; look from above the middle of what must be seen.
+- Something new should happen every 2 to 3 seconds; far, near, far.
+
+
+THE FILE OF THE ROLE 'geographer':
+{"route_points":[[-9.14,38.72],[-18.0,33.0],[-28.0,22.0],[-30.0,5.0],[-22.0,-15.0],[12.0,-38.0],[18.47,-34.36],[27.0,-37.0],[36.0,-30.0],[41.0,-22.0],[42.5,-16.0],[43.0,-10.0],[43.0,-6.0],[40.12,-3.22],[55.0,5.0],[57.0,9.0],[63.0,10.0],[71.0,13.0],[72.5,10.0],[75.78,11.25]],"point_number_of":{"Cape":6,"Malindi":13,"Calicut":19},"names":[{"text":"Lisbon","place":[-9.14,38.72]},{"text":"Cape of Good Hope","place":[18.47,-34.36]},{"text":"Malindi","place":[40.12,-3.22]},{"text":"Calicut","place":[75.78,11.25]}],"see":[{"sentence":"S1","points":[[-9.14,38.72],[-18.0,33.0]],"km_across":1100},{"sentence":"S2","points":[[-9.14,38.72],[75.78,11.25]],"km_across":9000},{"sentence":"S3","points":[[-9.14,38.72],[-28.0,22.0],[-30.0,5.0]],"km_across":2500},{"sentence":"S4","points":[[12.0,-38.0],[18.47,-34.36],[27.0,-37.0]],"km_across":1400},{"sentence":"S5","points":[[41.0,-22.0],[40.12,-3.22]],"km_across":2200},{"sentence":"S6","points":[[40.12,-3.22],[75.78,11.25]],"km_across":4200}]}
+
+THE FILE OF THE ROLE 'timekeeper':
+{"beats":[{"sentence":"S1","camera_moves_on":"In","appears":[{"what":"ship","at":"leave","until":null},{"what":"route","at":"leave","until":null},{"what":"dot Lisbon","at":"Lisbon","until":null},{"what":"name Lisbon","at":"Lisbon","until":null}]},{"sentence":"S2","camera_moves_on":"India#2","appears":[{"what":"dot Calicut","at":"India#2","until":null},{"what":"name Calicut","at":"India#2","until":null},{"what":"straight line","at":"8,800","until":"after line"},{"what":"label 8,800 km","at":"kilometres","until":"after line"}]},{"sentence":"S3","camera_moves_on":"Africa","appears":[{"what":"route swings west","at":"swing","until":"after Atlantic"}]},{"sentence":"S4","camera_moves_on":"Cape-1.2","appears":[{"what":"dot Cape of Good Hope","at":"Cape","until":null},{"what":"name Cape of Good Hope","at":"Cape","until":null},{"what":"tip arrives Cape","at":"Cape","until":null}]},{"sentence":"S5","camera_moves_on":"Malindi-1.2","appears":[{"what":"dot Malindi","at":"Malindi","until":null},{"what":"name Malindi","at":"Malindi","until":null},{"what":"tip arrives Malindi","at":"Malindi","until":null}]},{"sentence":"S6","camera_moves_on":"Calicut-1.2","appears":[{"what":"tip arrives Calicut","at":"Calicut","until":null}]}]}
+
+Answer with ONLY JSON: {"camera":[...]}

@@ -1,0 +1,1 @@
+{"1": "night", "2": "", "3": "", "5": "memory", "7": "Ebbinghaus", "8": "", "9": "later", "10": "time", "11": "stack", "12": "today", "14": "block", "15": "block", "16": "spread", "18": "exam", "20": "book", "21": "", "22": "night"}

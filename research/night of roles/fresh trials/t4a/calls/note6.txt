@@ -1,0 +1,3 @@
+```json
+[{"kind": "nothing", "target": "screen", "name": "dog", "screens": [8], "direction": "", "word": "", "text": "", "assumed": "There is no dog in the video; at 16.5 s the screen shows the tree and the person, so nothing was changed."}]
+```

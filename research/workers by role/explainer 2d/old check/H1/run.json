@@ -1,0 +1,23 @@
+{
+ "name": "H1",
+ "set": "parts",
+ "manager": "haiku",
+ "sheet_bad": "Unexpected end of input",
+ "first": 3,
+ "first_types": [
+  "COPIED:role:water",
+  "RUN:code"
+ ],
+ "after1": 2,
+ "repaired1": [
+  "room",
+  "water"
+ ],
+ "after2": 2,
+ "repaired2": [
+  "room"
+ ],
+ "final": 2,
+ "minutes": 2.535969611008962,
+ "roles": 5
+}

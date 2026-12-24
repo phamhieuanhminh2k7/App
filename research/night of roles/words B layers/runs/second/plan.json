@@ -1,0 +1,316 @@
+{
+ "hero": "starch",
+ "phrases": [
+  {
+   "units": [
+    1
+   ],
+   "why": "opens with a doubt",
+   "call": {
+    "reader": [
+     "The key word is \"drying\".",
+     "The phrase is a moment (loud), not talk."
+    ],
+    "colour": [
+     "Warm bread-crust ground set: a warm ground with dark, readable words.",
+     "This is the home look that returns on the \"warm it\" screen."
+    ],
+    "motion": [
+     "The phrase arrives with a cut and is readable at once.",
+     "\"drying\" comes in last and leans once, as if unsure; it is not struck out."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "calm"
+   }
+  },
+  {
+   "units": [
+    2,
+    3
+   ],
+   "why": "sealed, yet still hard",
+   "call": {
+    "reader": [
+     "The key word is \"hard\".",
+     "The words of \"Even in a sealed bag\" are smaller than \"hard\"."
+    ],
+    "layout": [
+     "\"Even in a sealed bag,\" and \"it turns hard.\" are separate line groups, in that order.",
+     "\"sealed bag\" stays together on one line."
+    ],
+    "motion": [
+     "\"hard\" lands in one hit and then stays completely still.",
+     "\"hard\" does not appear before the voice says it."
+    ],
+    "shapes": [
+     "One closed box is drawn around \"sealed bag\", with no gap in its outline."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a next step"
+   }
+  },
+  {
+   "units": [
+    4
+   ],
+   "why": "names the hidden cause",
+   "call": {
+    "reader": [
+     "The key word is \"starch\".",
+     "The phrase is a moment (loud): \"starch\" is the giant word."
+    ],
+    "motion": [
+     "The phrase arrives by zooming into the screen.",
+     "\"starch\" appears after \"The reason is\", not with it."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a dive into it"
+   }
+  },
+  {
+   "units": [
+    5
+   ],
+   "why": "heat loosens the starch",
+   "call": {
+    "reader": [
+     "The key word is \"soft\"."
+    ],
+    "motion": [
+     "\"soft\" comes in slowly and settles gently, with no hit and no shake."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "calm"
+   }
+  },
+  {
+   "units": [
+    6
+   ],
+   "why": "time quietly passes",
+   "call": {
+    "reader": [
+     "The key word is \"cools\".",
+     "The phrase is talk (quiet, smaller)."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "calm"
+   }
+  },
+  {
+   "units": [
+    7
+   ],
+   "why": "starch locks into crystals",
+   "call": {
+    "reader": [
+     "The key word is \"crystals\"."
+    ],
+    "layout": [
+     "\"locks back\" stays together on one line.",
+     "\"tight crystals\" is the last group."
+    ],
+    "motion": [
+     "The words arrive one after another at a slow pace, and \"crystals\" is last.",
+     "Once \"crystals\" is in place it does not move."
+    ],
+    "shapes": [
+     "A field of dots starts loose and ends as a tight, even grid, tied to \"crystals\".",
+     "The dots do not cover any word."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a dive into it"
+   }
+  },
+  {
+   "units": [
+    8
+   ],
+   "why": "the fridge backfires",
+   "call": {
+    "reader": [
+     "The key word is \"worse\".",
+     "The phrase is a moment (loud)."
+    ],
+    "colour": [
+     "The ground turns from warm to a cold blue set.",
+     "The words stay clearly readable on the cold ground."
+    ],
+    "motion": [
+     "The cold ground floods in over the warm one.",
+     "\"worse\" comes in with one hit and shakes once."
+    ]
+   },
+   "handover": {
+    "ground": "changes",
+    "move": "a hit"
+   }
+  },
+  {
+   "units": [
+    9
+   ],
+   "why": "cold means faster hardening",
+   "call": {
+    "reader": [
+     "The key word is \"speeds\"."
+    ],
+    "motion": [
+     "The phrase arrives with a fast push, quicker than the screen before it."
+    ],
+    "shapes": [
+     "One bar tied to \"speeds\" fills from empty to full, and it fills faster as it goes."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a next step"
+   }
+  },
+  {
+   "units": [
+    10
+   ],
+   "why": "the freezer breaks pattern",
+   "call": {
+    "reader": [
+     "The key word is \"different\"."
+    ],
+    "colour": [
+     "The ground turns to a much darker, icy set, clearly unlike the fridge screens."
+    ],
+    "motion": [
+     "The phrase arrives with a wipe, and all movement ends before the screen does."
+    ]
+   },
+   "handover": {
+    "ground": "changes",
+    "move": "a hit"
+   }
+  },
+  {
+   "units": [
+    11
+   ],
+   "why": "hardening nearly halts",
+   "call": {
+    "reader": [
+     "The key word is \"stops\"."
+    ],
+    "motion": [
+     "\"stops\" comes in moving, slows down and comes to rest."
+    ],
+    "shapes": [
+     "One bar tied to \"stops\" starts filling, then slows to a crawl.",
+     "The bar never becomes full, because the script says \"almost\"."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "calm"
+   }
+  },
+  {
+   "units": [
+    12
+   ],
+   "why": "first clear advice",
+   "call": {
+    "reader": [
+     "The key word is \"counter\"."
+    ],
+    "layout": [
+     "\"tomorrow's bread\" stays together on one line.",
+     "\"on the counter\" is the last group."
+    ],
+    "colour": [
+     "The ground turns to a light, plain, neutral set, neither the icy look nor the opening warm look."
+    ]
+   },
+   "handover": {
+    "ground": "changes",
+    "move": "calm"
+   }
+  },
+  {
+   "units": [
+    13
+   ],
+   "why": "second short command",
+   "call": {
+    "reader": [
+     "The key word is \"Freeze\".",
+     "The phrase is a moment (loud)."
+    ],
+    "motion": [
+     "The phrase arrives with a cut.",
+     "\"Freeze\" lands in one hit and then holds completely still."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a next step"
+   }
+  },
+  {
+   "units": [
+    14,
+    15
+   ],
+   "why": "stiff slice gets rescued",
+   "call": {
+    "reader": [
+     "The key word is \"warm\", not \"stiff\"."
+    ],
+    "layout": [
+     "\"And if a slice went stiff,\" and \"warm it.\" are separate line groups, in that order."
+    ],
+    "colour": [
+     "The ground returns to the same warm set used on the first screen."
+    ],
+    "motion": [
+     "\"warm\" appears only when the voice says it, and it grows gently into place."
+    ]
+   },
+   "handover": {
+    "ground": "changes",
+    "move": "calm"
+   }
+  },
+  {
+   "units": [
+    16,
+    17
+   ],
+   "why": "softness returns, briefly",
+   "call": {
+    "reader": [
+     "The key word is \"Soft\".",
+     "\"for a while\" is quieter and smaller than \"Soft\"."
+    ],
+    "motion": [
+     "\"Soft\" comes in slowly and gently, the same way as \"soft\" on the \"Baking makes starch soft\" screen."
+    ],
+    "shapes": [
+     "One full bar tied to \"for a while\" slowly drains and is not yet empty when the screen ends."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "calm"
+   }
+  }
+ ]
+}

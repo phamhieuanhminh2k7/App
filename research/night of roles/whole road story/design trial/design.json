@@ -1,0 +1,277 @@
+{
+ "name": "Secret on the map",
+ "frame": [
+  1080,
+  1920
+ ],
+ "font": "'Archivo Black', 'Arial Black', sans-serif",
+ "colours": {
+  "night": "#0F0E2D",
+  "deep": "#05081B",
+  "floor": "#475477",
+  "wall": "#2A3256",
+  "outline": "#A0AFD2",
+  "board": "#C9D5EF",
+  "board head": "#26325A",
+  "row": "#F5F8FF",
+  "out row": "#8C8FA0",
+  "end ground": "#5C0B1A",
+  "end deep": "#20020A",
+  "harm": "#D91F36",
+  "leading": "#FFE16D",
+  "good": "#36C65A",
+  "culprit red": "#DE4242",
+  "blue": "#4E72C6",
+  "green": "#2F9A58",
+  "yellow": "#EAD266",
+  "violet": "#8A5CC0",
+  "orange": "#E08A3C",
+  "white": "#E6EAF5"
+ },
+ "least_letter": 0.029,
+ "captions": "whole line",
+ "leader": "opus",
+ "plan_head": [
+  "secret: <told at the start | told in the middle | told at the end>",
+  "one thing: <fact id of a person or thing>",
+  "last picture: <fact id of a person, or the word group>"
+ ],
+ "lead_rules": "target holds ids of the facts only: the doer first, then to whom or what, then the room, then the event, clue or vote. Every clue id stands in exactly one Show clue line, before any Testimony or Vote that rests on it. The setting is copied from the ability's closed list. Every caption line is one scene line; a walk or a returning light between two captions is a + line over the caption before it. Never name a doer in target when the setting is 'doer not seen': give the one harmed and the room.",
+ "states": [
+  "map lit",
+  "map dim",
+  "board open",
+  "votes counted",
+  "void",
+  "end card"
+ ],
+ "facts": [
+  "id",
+  "sort",
+  "who",
+  "what",
+  "to whom",
+  "room",
+  "truth"
+ ],
+ "assets": [
+  "map.json"
+ ],
+ "assets_note": "map.json, one fixed file for the kind: {rooms: [{id, name, col, row, objects: [name, ...]}], doors: [[room id, room id], ...], meeting: room id}. col and row are places in the grid, counted from 0 at the top left. Code computes every place in pixels.",
+ "crew": [
+  {
+   "name": "act setter",
+   "model": "haiku",
+   "each": "line",
+   "common": "You set ONE call of a silent drawn story. You get the call, its caption words with their numbers, and the fact rows it names. You choose only on which word a thing happens and one way of doing it from a closed list. Code does all places, sizes, seconds, paths and counts. A word number must lie inside this call's words. Check your answer against every rule before you give it.",
+   "jobs": {
+    "Cast reveal": {
+     "text": "single_word is the word that names the one the view closes in on; with 'stays on all' or 'one spot left empty' it is the last word of the call.",
+     "give": {
+      "single_word": "word"
+     }
+    },
+    "Walk": {
+     "text": "leave_word is the first word of the call unless the caption has a verb of going, then that verb. manner fits the setting: 'slips away unseen' and 'trailed' are never 'hurried'.",
+     "give": {
+      "leave_word": "word",
+      "manner": [
+       "calm",
+       "hurried",
+       "careful"
+      ]
+     }
+    },
+    "Task": {
+     "text": "begin_word is the verb of the work. done_word is the last word of the call, or begin_word when the setting is 'broken off'. gesture is the one a hand would make at this thing.",
+     "give": {
+      "begin_word": "word",
+      "done_word": "word",
+      "gesture": [
+       "press",
+       "turn",
+       "wave over",
+       "lift",
+       "wipe"
+      ]
+     }
+    },
+    "Attack": {
+     "text": "hit_word is the name of the one who is attacked; if the name is not in the words, the verb of the attack. Never an article.",
+     "give": {
+      "hit_word": "word"
+     }
+    },
+    "Hand over": {
+     "text": "move_word is the verb of taking, giving or hiding, also when the thing is named later.",
+     "give": {
+      "move_word": "word"
+     }
+    },
+    "Find": {
+     "text": "see_word is the word that names what is seen or missing. reaction fits the setting: 'nothing at all' is always 'looks round'.",
+     "give": {
+      "see_word": "word",
+      "reaction": [
+       "steps back",
+       "freezes",
+       "looks round",
+       "bends down"
+      ]
+     }
+    },
+    "Alarm": {
+     "text": "stripe_word is the verb of telling or calling; without one, the first word of the call.",
+     "give": {
+      "stripe_word": "word"
+     }
+    },
+    "Testimony": {
+     "text": "about_word is the name of the person the claim is about, not of the one who speaks. claim_word is the word that carries the claim (a place, a company, a not).",
+     "give": {
+      "about_word": "word",
+      "claim_word": "word"
+     }
+    },
+    "Look back": {
+     "text": "play_word is the word on which the small window opens: the first word after the name of the person the claim is about. If there is none, the first word of the call.",
+     "give": {
+      "play_word": "word"
+     }
+    },
+    "Vote": {
+     "text": "token_word is the name of the person voted against. With 'for nobody' it is the last word of the call.",
+     "give": {
+      "token_word": "word"
+     }
+    },
+    "Thrown out": {
+     "text": "leave_word is the verb of being sent off. The typed line comes after it by code.",
+     "give": {
+      "leave_word": "word"
+     }
+    },
+    "Regroup": {
+     "text": "part_word is the word on which they begin to walk apart: the last word of the call when the setting is 'all together', else the verb.",
+     "give": {
+      "part_word": "word"
+     }
+    },
+    "End card": {
+     "text": "turn_word is the first word of the call. pose fits the setting: 'culprit wins' is 'true face', 'group wins' is 'arms up', 'nobody knows' is 'back turned'.",
+     "give": {
+      "turn_word": "word",
+      "pose": [
+       "true face",
+       "arms up",
+       "back turned"
+      ]
+     }
+    },
+    "Show clue": {
+     "text": "ring_word is the word on which the ring closes round the clue: the word that names the person, thing or piece; if none does, the last word of the call.",
+     "give": {
+      "ring_word": "word"
+     }
+    },
+    "*": {
+     "text": "act_word is the verb of the caption that names this act, never an article or a name.",
+     "give": {
+      "act_word": "word"
+     }
+    }
+   }
+  },
+  {
+   "name": "letterer",
+   "model": "haiku",
+   "each": "video",
+   "text": "You write the few words that stand IN the picture, not the captions. stripe: for each Alarm in order, two or three words that say what is found or called. board: two titles, one while people talk, one while they vote, at most 3 words each. truths: for each Thrown out and End card in order, one full sentence of at most 6 words that says what the person was, copied from the truth column of the facts; with the setting 'not said' or 'nobody knows' the sentence says only that it is not known. verdict: two words for the End card, who wins, or that nobody knows. Never a name that is not in the facts. Never give away the culprit before the call where the plan's secret is told. Check your answer against every rule before you give it.",
+   "give": {
+    "stripe": "list",
+    "board": "list",
+    "truths": "list",
+    "verdict": "text"
+   }
+  }
+ ],
+ "reviewer": {
+  "model": "haiku",
+  "text": "You get the calls, the workers' answers and the facts. Say for each answer yes or no: is each word number the word its rule asks for? Does each written sentence agree with the truth column? Does a stripe, title or truth name the culprit before the call where the secret is told? Does each caption say the same as its event in the facts? Judge no taste, no place and no time."
+ },
+ "checks": [
+  {
+   "present": "name tag",
+   "when": "always",
+   "why": "people are told apart by name and colour in every state"
+  },
+  {
+   "present": "work bar",
+   "when": "call:Task"
+  },
+  {
+   "absent": "work bar",
+   "when": "call:Testimony"
+  },
+  {
+   "absent": "work bar",
+   "when": "call:End card"
+  },
+  {
+   "present": "light circle",
+   "when": "call:Power cut"
+  },
+  {
+   "present": "clue",
+   "when": "call:Show clue",
+   "why": "which clue, where and whether truly seen: F1 to F8 in STORY CHECKS.md"
+  },
+  {
+   "present": "look back window",
+   "when": "call:Look back"
+  },
+  {
+   "present": "vote token",
+   "when": "call:Vote"
+  },
+  {
+   "present": "typed truth",
+   "when": "call:Thrown out"
+  },
+  {
+   "colour_of": "hit",
+   "is": "harm",
+   "why": "this red means harm and nothing else"
+  },
+  {
+   "colour_of": "alarm stripe",
+   "is": "harm"
+  },
+  {
+   "colour_of": "leading row",
+   "is": "leading",
+   "why": "yellow row = most votes; no such row at a tie"
+  },
+  {
+   "no_text_over": "acting person"
+  },
+  {
+   "change_every": 3,
+   "except": [
+    "End card"
+   ],
+   "why": "the last picture is a held beat"
+  },
+  {
+   "at_least": "room of the act",
+   "of_frame": 0.11,
+   "except": [
+    "Testimony",
+    "Vote",
+    "Thrown out",
+    "Nobody goes",
+    "End card"
+   ]
+  }
+ ]
+}

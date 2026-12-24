@@ -1,0 +1,53 @@
+{
+ "faults": [
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "all",
+   "text": "ONE OVER THE OTHER: thing 6 (measure \"8,800 km\") and thing 2 (dot \"Lisbon\") at 3.7 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "all",
+   "text": "CUT OFF: thing 5 (dot \"Calicut\") at 7.5 s runs over the edge of the picture (x 896-1076, y 892-944; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "all",
+   "text": "CUT OFF: thing 8 (label \"Atlantic\") at 13.8 s runs over the edge of the picture (x 14-244, y 601-652; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: UNDER THE SUBTITLES",
+   "owner": "all",
+   "text": "UNDER THE SUBTITLES: thing 10 (dot \"Cape of Good Hope\") at 14.2 s (x 163-601, y 1123-1174; the subtitles take y 1180-1320)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "all",
+   "text": "CUT OFF: thing 10 (dot \"Cape of Good Hope\") at 14.4 s runs over the edge of the picture (x 6-444, y 1285-1336; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "all",
+   "text": "CUT OFF: thing 12 (dot \"Malindi\") at 17.9 s runs over the edge of the picture (x 9-189, y 899-950; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "all",
+   "text": "thing 10 (dot \"Cape of Good Hope\") lies on the subtitles at 14.3 s (y 1202-1254)"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 5167,
+   "x": 703,
+   "y": 907
+  },
+  {
+   "t": 13.1,
+   "wide": 5110,
+   "x": 705,
+   "y": 910
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "name": "C2",
+ "cfg": {
+  "set": "C"
+ },
+ "first_faults": 12,
+ "first_seconds": 69.0,
+ "made_faults": 5,
+ "made_types": {
+  "word not on its second": 3,
+  "big word not big": 2
+ },
+ "first_types": {
+  "contrast": 1,
+  "word not on its second": 3,
+  "big word not big": 4,
+  "outside the frame": 1,
+  "words on each other": 3
+ },
+ "making_seconds": 187.9,
+ "making": {
+  "calls": 12,
+  "dollars": 0.048825850000000004,
+  "manager": 0.025752,
+  "seconds_work": 236.46,
+  "max_in": 4427,
+  "cache_read": 14895
+ },
+ "review": "{\"ok\": false, \"role\": \"motion\", \"what\": \"Put each act on a word on its own screen: screen 3 shrink 'nothing' (replacing repeat), screen 4 repeat 'doubling', screen 5 punch 'million', screen 7 press 'slow', screen 8 punch 'explodes'.\"}",
+ "fix_seconds": 24.5,
+ "fix": {
+  "calls": 2,
+  "dollars": 0.0037405499999999996,
+  "manager": 0.002026,
+  "seconds_work": 22.57,
+  "max_in": 4601,
+  "cache_read": 1655
+ },
+ "fix_faults": 5,
+ "fix_applied": true,
+ "fix_roles": [
+  "stage"
+ ],
+ "changed_elsewhere": 0,
+ "log": [
+  "first: 12 faults",
+  "make_repair1: 6 faults",
+  "make_repair2: 1 faults",
+  "after_look: 1 faults",
+  "after_look_repair1: 5 faults",
+  "fix: 5 faults"
+ ]
+}

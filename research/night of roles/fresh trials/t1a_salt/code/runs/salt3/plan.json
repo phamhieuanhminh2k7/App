@@ -1,0 +1,152 @@
+{
+ "phrases": [
+  {
+   "units": [
+    1
+   ],
+   "key": "salty",
+   "ground": "paper",
+   "place": "low",
+   "line": "Glass of clear water, a teaspoon dipping in; on \"salty\" the spoon lifts out and the glass shudders, \"SEA\" printed on the glass",
+   "beside": [
+    "teaspoon"
+   ],
+   "act": "shake salty"
+  },
+  {
+   "units": [
+    2
+   ],
+   "key": "rivers",
+   "ground": "blue",
+   "place": "low",
+   "line": "Spoon gone; on \"rivers\" a stream starts pouring into the glass from above and the water level climbs",
+   "beside": [],
+   "act": "-"
+  },
+  {
+   "units": [
+    3
+   ],
+   "key": "fresh",
+   "ground": "blue",
+   "place": "right",
+   "line": "The stream keeps pouring, clear and clean, and on \"fresh\" a label \"FRESH\" appears on the stream",
+   "beside": [],
+   "act": "punch fresh"
+  },
+  {
+   "units": [
+    4
+   ],
+   "key": "salt",
+   "ground": "night",
+   "place": "small",
+   "line": "The glass sits still with clear water, a \"?\" appearing on it on \"from\"",
+   "beside": [],
+   "act": "lift salt"
+  },
+  {
+   "units": [
+    5
+   ],
+   "key": "rock",
+   "ground": "cream",
+   "place": "low",
+   "line": "A small rock rests on the glass rim, rain streaks falling; on \"wears\" a chip breaks off the rock",
+   "beside": [],
+   "act": "press rain"
+  },
+  {
+   "units": [
+    6
+   ],
+   "key": "little",
+   "ground": "cream",
+   "place": "low",
+   "line": "The rock is visibly smaller; on \"little\" one tiny grain drops into the water",
+   "beside": [
+    "pinch_of_salt"
+   ],
+   "act": "-"
+  },
+  {
+   "units": [
+    7
+   ],
+   "key": "pinch",
+   "ground": "cream",
+   "place": "low",
+   "line": "The stream runs over the rock into the glass, carrying a few grains; on \"pinch\" they enter the water and on \"ocean\" sink to the bottom",
+   "beside": [
+    "pinch_of_salt"
+   ],
+   "act": "punch pinch"
+  },
+  {
+   "units": [
+    8
+   ],
+   "key": "sun",
+   "ground": "sky",
+   "place": "low",
+   "line": "On \"sun\" the stream and rock are gone and wavy vapour starts rising from the glass; on \"lifts\" the level begins to drop",
+   "beside": [],
+   "act": "lift sky"
+  },
+  {
+   "units": [
+    9
+   ],
+   "key": "leaves",
+   "ground": "sky",
+   "place": "right",
+   "line": "Vapour streams up and on \"leaves\" the glass is empty of water, a few grains left at the bottom",
+   "beside": [],
+   "act": "lift leaves"
+  },
+  {
+   "units": [
+    10
+   ],
+   "key": "stays",
+   "ground": "night",
+   "place": "low",
+   "line": "Still, dry glass; on \"stays\" the grains show bright as a thin white crust, \"SALT\" printed on the glass",
+   "beside": [],
+   "act": "-"
+  },
+  {
+   "units": [
+    11
+   ],
+   "key": "millions",
+   "ground": "orange",
+   "place": "left",
+   "line": "The glass fills and dries again and again in quick repeats from \"millions\", each time adding a salt layer, until on \"years\" the bed is deep",
+   "beside": [],
+   "act": "punch millions"
+  },
+  {
+   "units": [
+    12
+   ],
+   "key": "ocean",
+   "ground": "paper",
+   "place": "low",
+   "line": "The salt bed holds still; on \"ocean\" clear blue water fills the glass above the deep salt, \"SEA\" printed on it again, then rests",
+   "beside": [
+    "pinch_of_salt"
+   ],
+   "act": "-"
+  }
+ ],
+ "beside": {
+  "teaspoon": "14",
+  "pinch_of_salt": "0.5"
+ },
+ "thing": "sea glass",
+ "what": "One clear drinking glass standing for the sea: plain clear water; a thin river stream pouring into its top; a small rock resting on its rim, rained on, chipping and shrinking as grains slide in; water with a few faint grains; water rising off as vapour while the level drops; dry with a thin white salt crust at the bottom; repeated fill-and-dry leaving thicker salt layers; finally full of clear blue water over a deep salt bed, looking like the first glass with its salt revealed.",
+ "colour": "lightblue",
+ "unit": "cm"
+}

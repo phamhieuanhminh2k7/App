@@ -1,0 +1,17 @@
+{
+ "looked": [
+  "direction",
+  "direction"
+ ],
+ "seconds": 48.2,
+ "faults_before": 3,
+ "faults_after": 3,
+ "new_faults": [
+  "line 3 speaks of mara, who is seen only 23% of that line: out of the picture (shot 4)"
+ ],
+ "applied": true,
+ "keys_changed": [
+  "actors",
+  "shots"
+ ]
+}

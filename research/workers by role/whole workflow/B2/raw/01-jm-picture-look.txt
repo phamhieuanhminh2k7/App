@@ -1,0 +1,1 @@
+{"ok": false, "role": "bank", "change": "Draw ev_01 (the bank building with its visible cash store) inside g.at({ id: \"ev_01\" }, ...) timed from S.ev so it stands in the centre from line 1, and place \"FAILS\" clear of the RUMOUR, NEWS, LIMIT and CENTRAL BANK areas, removing it when line 10 ends."}

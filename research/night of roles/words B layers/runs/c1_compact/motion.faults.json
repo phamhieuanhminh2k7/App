@@ -1,0 +1,7 @@
+[
+ {
+  "phrase": 20,
+  "task": "act",
+  "what": "Carry the 3 even steps on Open, Close and Come. The current act only sets 'in: left' on Open and leaves 'do' empty, so the steps are missing."
+ }
+]

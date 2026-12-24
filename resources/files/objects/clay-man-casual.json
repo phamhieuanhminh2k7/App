@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "clay-man-casual.png",
+  "picture": [
+   536,
+   1024
+  ],
+  "stands": [
+   229.3,
+   930.1
+  ],
+  "object": [
+   63,
+   63,
+   390,
+   961
+  ],
+  "faces": "almost straight at the viewer"
+ },
+ "turned": {
+  "file": "clay-man-casual-turned.png",
+  "picture": [
+   548,
+   1024
+  ],
+  "stands": [
+   233.8,
+   912.2
+  ],
+  "object": [
+   63,
+   63,
+   403,
+   961
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

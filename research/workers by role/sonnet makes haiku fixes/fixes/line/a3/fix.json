@@ -1,0 +1,20 @@
+{
+ "name": "a3",
+ "note": "line",
+ "who": "haiku (said: nothing to change)",
+ "answers": [
+  "unchanged"
+ ],
+ "retries": 0,
+ "dollars": 0.00083,
+ "seconds": 2.6,
+ "calls": 1,
+ "sonnet_dollars": 0,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 63,
+ "did": {}
+}

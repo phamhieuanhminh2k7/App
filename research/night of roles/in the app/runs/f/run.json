@@ -1,0 +1,326 @@
+{
+ "video": "projects/cramming_opus_first_by_the_abilities_she",
+ "state": "finished",
+ "credits": 222,
+ "seconds": 107.5,
+ "when": {
+  "cutter.0": {
+   "working": 0.0,
+   "done": 1.5
+  },
+  "verifier.0": {
+   "todo": 0.0,
+   "working": 1.5,
+   "done": 10.6
+  },
+  "orchestrator.0": {
+   "todo": 0.0,
+   "working": 10.6,
+   "done": 39.3
+  },
+  "merge.0": {
+   "todo": 0.0,
+   "done": 39.3
+  },
+  "sorter.0": {
+   "todo": 0.0,
+   "done": 39.3
+  },
+  "reader.0": {
+   "todo": 0.0,
+   "working": 39.3,
+   "done": 57.5
+  },
+  "motion.0": {
+   "todo": 0.0,
+   "working": 39.3,
+   "done": 59.0
+  },
+  "layout.0": {
+   "todo": 0.0,
+   "working": 39.3,
+   "done": 45.4
+  },
+  "colour.0": {
+   "todo": 0.0,
+   "working": 39.3,
+   "done": 45.4
+  },
+  "shapes.0": {
+   "todo": 0.0,
+   "working": 39.3,
+   "done": 43.8
+  },
+  "timer.0": {
+   "todo": 0.0,
+   "working": 39.3,
+   "done": 52.9
+  },
+  "dresser.0": {
+   "todo": 0.0,
+   "working": 39.3,
+   "done": 52.9
+  },
+  "placer.0": {
+   "todo": 0.0,
+   "working": 39.3,
+   "done": 56.0
+  },
+  "check_reader.0": {
+   "todo": 0.0,
+   "working": 57.5,
+   "check": 62.0,
+   "done": 77.2
+  },
+  "check_layout.0": {
+   "todo": 0.0,
+   "working": 45.4,
+   "done": 54.5
+  },
+  "check_colour.0": {
+   "todo": 0.0,
+   "working": 45.4,
+   "check": 56.0,
+   "done": 60.5
+  },
+  "check_motion.0": {
+   "todo": 0.0,
+   "working": 59.0,
+   "check": 69.6,
+   "done": 104.5
+  },
+  "check_shapes.0": {
+   "todo": 0.0,
+   "working": 43.8,
+   "done": 48.4
+  },
+  "check_picture.0": {
+   "todo": 0.0,
+   "working": 56.0,
+   "check": 65.0,
+   "done": 77.2
+  },
+  "code_check.0": {
+   "todo": 0.0,
+   "check": 59.0,
+   "done": 68.1,
+   "working": 96.9
+  },
+  "builder.0": {
+   "todo": 0.0,
+   "working": 104.5,
+   "done": 107.5
+  }
+ },
+ "steps": {
+  "cutter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "29 units, 128 words, 46.11 s",
+   "error": ""
+  },
+  "verifier.0": {
+   "state": "done",
+   "credits": 101,
+   "seconds": 10,
+   "said": null,
+   "error": ""
+  },
+  "orchestrator.0": {
+   "state": "done",
+   "credits": 85,
+   "seconds": 29,
+   "said": null,
+   "error": ""
+  },
+  "merge.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "15 decisions from the stronger planner",
+   "error": ""
+  },
+  "sorter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "called: reader (24), layout (2), colour (4), motion (6), shapes (1), picture (19)",
+   "error": ""
+  },
+  "reader.0": {
+   "state": "done",
+   "credits": 6,
+   "seconds": 37,
+   "said": null,
+   "error": ""
+  },
+  "motion.0": {
+   "state": "done",
+   "credits": 8,
+   "seconds": 42,
+   "said": null,
+   "error": ""
+  },
+  "layout.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 6,
+   "said": null,
+   "error": ""
+  },
+  "colour.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 9,
+   "said": null,
+   "error": ""
+  },
+  "shapes.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 4,
+   "said": null,
+   "error": ""
+  },
+  "timer.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 15,
+   "said": null,
+   "error": ""
+  },
+  "dresser.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 13,
+   "said": null,
+   "error": ""
+  },
+  "placer.0": {
+   "state": "done",
+   "credits": 3,
+   "seconds": 24,
+   "said": null,
+   "error": ""
+  },
+  "check_reader.0": {
+   "state": "done",
+   "credits": 5,
+   "seconds": 22,
+   "said": "The reader tables now match the director's lines for all 24 phrases. Phrase 19 is fixed: its key word is \"No\", so \"promise\" is never shown alone. Key words and loud/quiet settings agree with every line, so no further changes are needed.",
+   "error": ""
+  },
+  "check_layout.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 8,
+   "said": "Both tables match the director's lines. Phrase 6 puts \"Around\" on its own line with \"eighteen eighty-five,\" together below it. Phrase 11 keeps \"only about a third\" together as one line. No changes are needed.",
+   "error": ""
+  },
+  "check_colour.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 12,
+   "said": "Phrase 20 now reads orange, the warm amber ground the director asked for, so the colour table holds against all four director lines. Phrases 1, 5 and 12 are unchanged and still match. No change is needed.",
+   "error": ""
+  },
+  "check_motion.0": {
+   "state": "done",
+   "credits": 4,
+   "seconds": 29,
+   "said": "Phrase 23's act now matches the director's calm entry, but its enter entry still says \"clear\" instead of a cut-in on \"Not\". Phrase 20's act still uses \"punch\" where the director asks for growth toward us. Both are small changes for the motion agent. The other phrases meet their lines.",
+   "error": ""
+  },
+  "check_shapes.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 4,
+   "said": "The shapes table for phrase 11 matches the director's line: the filling bar runs from 0 to 0.33 and is anchored on the word \"third\", so it fills to about one third there and does not start early. The label and its timing are handled by other steps, so nothing needs changing here.",
+   "error": ""
+  },
+  "check_picture.0": {
+   "state": "done",
+   "credits": 3,
+   "seconds": 19,
+   "said": "The picture tables match the director's lines for every phrase in the order. The leak now starts on \"leaks\" and the big ? mark appears on \"exam\", as the earlier remarks asked. The timer also fires the ? on \"tested\" in phrase 7, which fits the director's line.",
+   "error": ""
+  },
+  "code_check.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "1 faults in the tables",
+   "error": ""
+  },
+  "builder.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 3,
+   "said": "31 words twice or left over at first, 0 after repair; 0 other faults",
+   "error": ""
+  }
+ },
+ "says": [
+  [
+   "Reviewer of colour",
+   "The director asks for a warm amber ground, but the table gives cream, which is the type colour in the other phrases and not a warm ground.\nI sent it back to Colour. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 2 \"Every page. Stacked to the ceiling.\": 'pages' is not a word of the phrase\nphrase 17 \"Spread out, about forty-seven percent. Those are averages.\": 'block' is not a word of the phrase\nI sent it back to Picture placer. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 19 \"No promise for your exam.\": the key 'No' is not a word of the phrase that can carry it\nI sent it back to Reader. Nothing for you to do."
+  ],
+  [
+   "Reviewer of picture",
+   "The timer starts the leak sinking on \"memory\" as well as \"leaks\", so it sinks before the word it should start on.\nThe timer fires the big ? mark on \"your\" as well as \"exam\", so the mark appears one word too early.\nI sent it back to Picture timer. Nothing for you to do."
+  ],
+  [
+   "Reviewer of motion",
+   "The director asks for a calm cut in, but the enter is \"clear\" rather than \"cut\", and the act \"pop\" is not calm.\nThe director asks for \"coming\" to grow toward us as it is said, but the act has an empty \"do\" and only a \"rise\" entry, so no growing movement is shown.\nThe cut-in is correct, but the act \"in\" is \"pop\" and the \"strike\" on \"night.\" is abrupt, which conflicts with the director's request for calm.\nThe director asks for the phrase to arrive calmly, but the act \"in\" is \"drop\", which is abrupt.\nI sent it back to Motion. Nothing for you to do."
+  ],
+  [
+   "Reviewer of reader",
+   "The director's key words for phrase 19 are \"No promise\", but the table now picks \"exam\", which is neither of them.\nI sent it back to Reader. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 19 \"No promise for your exam.\": the key 'No' is not a word of the phrase that can carry it\nI sent it back to Reader. Nothing for you to do."
+  ],
+  [
+   "Reviewer of motion",
+   "The director asks for \"coming\" to grow toward us as it is said, but the act's do is \"lift\", which does not show growth.\nThe director asks for a calm cut-in, but the act's in is \"pop\", which is abrupt.\nI sent it back to Motion. Nothing for you to do."
+  ],
+  [
+   "Reviewer of reader",
+   "The key word is \"exam\", but the director requires the key pair \"No promise\" together and never \"promise\" alone, so \"exam\" breaks the line.\nI sent it back to Reader. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 23 \"Not one night.\": the act entry {\"in\": \"fade\", \"do\": \"\", \"of\": \"night.\"} is not on the lists\nI sent it back to Motion. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "Still there after two corrections, so I do not send it back again:\n- phrase 19 \"No promise for your exam.\": the key 'No' is not a word of the phrase that can carry it\nIt stays like this unless you write a note on the work of Reader."
+  ],
+  [
+   "Code checks the tables",
+   "Still there after two corrections, so I do not send it back again:\n- phrase 19 \"No promise for your exam.\": the key 'No' is not a word of the phrase that can carry it\nIt stays like this unless you write a note on the work of Reader."
+  ],
+  [
+   "Reviewer of motion",
+   "Still there after two corrections, so I do not send it back again:\n- The director asks for \"coming\" to grow toward us, but the act's do is \"punch\", which does not show growth.\n- The director asks for a cut-in on \"Not\", but the enter is \"clear\" rather than a cut.\nIt stays like this unless you write a note on the work of Motion."
+  ],
+  [
+   "Reviewer of motion",
+   "Still there after two corrections, so I do not send it back again:\n- The director asks for \"coming\" to grow toward us, but the act's do is still \"punch\", which does not show growth.\n- The director asks for a cut-in on \"Not\", but the part 1 enter entry for \"23\" is still \"clear\" rather than \"cut\".\nIt stays like this unless you write a note on the work of Motion."
+  ],
+  [
+   "Builds the screens",
+   "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note."
+  ]
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "name": "E2",
+ "set": "many",
+ "manager": "sonnet",
+ "look_mode": "always",
+ "first": 11,
+ "first_faults": [
+  "CODE code: draw throws: __d is not a function",
+  "PRODUCT product: no product (no shape in product/body) in hook",
+  "WORDS headline: the name SIPPO is not in the hook",
+  "MOVE headline: hook: no headline words in the first 0.5 s",
+  "PICTURE pic1: pic1 is not on screen for 2 s in p1",
+  "PICTURE pic2: pic2 is not on screen for 2 s in p2",
+  "PICTURE pic3: pic3 is not on screen for 2 s in p3",
+  "WORDS price: $24 is not in the price moment",
+  "MOVE price: price: no price words in the first 0.5 s",
+  "WORDS button: no button with words in the end",
+  "MOVE button: end: no button words in the first 0.5 s"
+ ],
+ "after1": 11,
+ "repaired1": [
+  "pot",
+  "headline",
+  "pic1",
+  "pic2",
+  "pic3",
+  "price",
+  "button"
+ ],
+ "after2": 11,
+ "repaired2": [
+  "pot",
+  "headline",
+  "pic1",
+  "pic2",
+  "pic3",
+  "price",
+  "button"
+ ],
+ "look": {
+  "ok": false,
+  "role": "pot",
+  "change": "Fix the crash \"__d is not a function\" by removing or defining every __d call (0 throws across all 20.0 s), so that the background and product (at least 350 high) draw from 0.0 s and the other layers can render."
+ },
+ "after_look": 11,
+ "final": 11,
+ "minutes": 3.0181700944900514,
+ "faults": [
+  "CODE code: draw throws: __d is not a function",
+  "PRODUCT product: no product (no shape in product/body) in hook",
+  "WORDS headline: the name SIPPO is not in the hook",
+  "MOVE headline: hook: no headline words in the first 0.5 s",
+  "PICTURE pic1: pic1 is not on screen for 2 s in p1",
+  "PICTURE pic2: pic2 is not on screen for 2 s in p2",
+  "PICTURE pic3: pic3 is not on screen for 2 s in p3",
+  "WORDS price: $24 is not in the price moment",
+  "MOVE price: price: no price words in the first 0.5 s",
+  "WORDS button: no button with words in the end",
+  "MOVE button: end: no button words in the first 0.5 s"
+ ]
+}

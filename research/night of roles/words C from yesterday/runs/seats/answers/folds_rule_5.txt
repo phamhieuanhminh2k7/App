@@ -1,0 +1,6 @@
+1. Fold 1 is on "Two" (16).
+2. Fold 2 is on "Four" (20).
+3. Fold 3 is on "Eight" (22).
+4. Folds 4 to 7 fall on the doubling words after "Eight," ending on "Seven" (29): "everything" (26), "before" (27), "it" (28), and "Seven" (29).
+
+{"ons": [16, 20, 22, 26, 27, 28, 29]}

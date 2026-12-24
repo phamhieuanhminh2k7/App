@@ -1,0 +1,1 @@
+{"up":[{"units":[8,23,24,29],"agent":"reader","why":"name, denial, turn, ending words"},{"units":[28],"agent":"picture","why":"ending strike needs exact word"}]}

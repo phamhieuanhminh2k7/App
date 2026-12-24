@@ -1,0 +1,624 @@
+{
+ "name": "Paper talk cut",
+ "resources": [
+  {
+   "id": "talk",
+   "name": "The recording",
+   "type": "variable",
+   "kind": "sound",
+   "about": "one long talk, as a sound file",
+   "x": 16,
+   "y": 200
+  },
+  {
+   "id": "words",
+   "name": "Timed words",
+   "type": "made",
+   "kind": "list",
+   "about": "every sentence of the talk with its number and time",
+   "x": 418,
+   "y": 200
+  },
+  {
+   "id": "plan",
+   "name": "The passages",
+   "type": "made",
+   "kind": "text",
+   "about": "the title and the chosen passages in the form your skill shows",
+   "x": 820,
+   "y": 200
+  },
+  {
+   "id": "piece",
+   "name": "The piece as words",
+   "type": "made",
+   "kind": "text",
+   "about": "what is heard in the short video, in a row",
+   "x": 1222,
+   "y": 60
+  },
+  {
+   "id": "review",
+   "name": "Stranger's review",
+   "type": "made",
+   "kind": "list",
+   "about": "where a listener would be lost",
+   "x": 1624,
+   "y": 60
+  },
+  {
+   "id": "video",
+   "name": "The short video",
+   "type": "made",
+   "kind": "video",
+   "about": "about five minutes, with captions",
+   "x": 2026,
+   "y": 200
+  },
+  {
+   "id": "joins",
+   "name": "The joins",
+   "type": "made",
+   "kind": "list",
+   "about": "the seconds to listen to",
+   "x": 2026,
+   "y": 330
+  },
+  {
+   "id": "waits",
+   "name": "Where the main picture waits",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "for every breath of the voice: still, calm, silent",
+   "x": 2560,
+   "y": 60
+  },
+  {
+   "id": "places",
+   "name": "Places of the words",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "which words, insert or over, and why",
+   "x": 3080,
+   "y": 60
+  },
+  {
+   "id": "place_notes",
+   "name": "What each place is like",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "its seconds, words and colours",
+   "x": 3600,
+   "y": 60
+  },
+  {
+   "id": "w_words",
+   "name": "The words' scenes",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the screens of every place",
+   "x": 4120,
+   "y": 60
+  },
+  {
+   "id": "word_sheets",
+   "name": "The words in their places",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "a sheet for each place",
+   "x": 4640,
+   "y": 60
+  },
+  {
+   "id": "word_check",
+   "name": "Remarks on the words",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "faults seen in the places",
+   "x": 5160,
+   "y": 60
+  },
+  {
+   "id": "joined",
+   "name": "The film with the words",
+   "type": "made",
+   "kind": "video",
+   "gate": false,
+   "about": "main film and words together",
+   "x": 5680,
+   "y": 60
+  },
+  {
+   "id": "taken",
+   "name": "Log of places",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "what the words took: nobody else puts anything there",
+   "x": 5680,
+   "y": 200
+  },
+  {
+   "id": "hits",
+   "name": "Hits",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "what strikes or moves in the words' places, by second",
+   "x": 5680,
+   "y": 340
+  },
+  {
+   "id": "compare",
+   "name": "Old above new",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "the film without and with the words",
+   "x": 5680,
+   "y": 480
+  },
+  {
+   "id": "sound_ask",
+   "name": "Sound request",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "the sounds and the music wanted, in plain words",
+   "x": 6200,
+   "y": 200
+  },
+  {
+   "id": "sounds",
+   "name": "Your sounds",
+   "type": "variable",
+   "kind": "sound",
+   "gate": false,
+   "about": "your own files, each named by its row (s1 ..., m1 ...)",
+   "x": 6200,
+   "y": 340,
+   "asked_by": "sound_ask"
+  },
+  {
+   "id": "final",
+   "name": "Final video",
+   "type": "made",
+   "kind": "video",
+   "gate": false,
+   "about": "with the sounds you gave",
+   "x": 6720,
+   "y": 200
+  },
+  {
+   "id": "last_words",
+   "name": "Final remarks",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "did the words make it better",
+   "x": 6720,
+   "y": 480
+  }
+ ],
+ "agents": [
+  {
+   "id": "ears",
+   "name": "Ears",
+   "kind": "tool",
+   "tool": "talk_ears",
+   "reads": [
+    "talk"
+   ],
+   "steps": [
+    {
+     "works": [
+      "give the words of the recording with their times"
+     ],
+     "gives": [
+      "words"
+     ],
+     "after": null
+    }
+   ],
+   "x": 206,
+   "y": 200
+  },
+  {
+   "id": "editor",
+   "name": "Talk editor",
+   "kind": "one",
+   "model": "opus",
+   "reads": [
+    "words"
+   ],
+   "steps": [
+    {
+     "works": [
+      "read the whole talk, choose one piece of about five minutes and list its passages"
+     ],
+     "gives": [
+      "plan"
+     ],
+     "after": null,
+     "check": "talk_plan"
+    }
+   ],
+   "instructions": "(the text of the talk editor)",
+   "checks": [
+    "The length is between 4:30 and 5:30.",
+    "The passages are in the order of the talk and no line is in twice.",
+    "The first line can be understood from nowhere, and the last one closes the thought.",
+    "No answer stands behind a question it did not answer.",
+    "No passage begins at a line with ~ or ends before one, or its row says why."
+   ],
+   "x": 608,
+   "y": 200
+  },
+  {
+   "id": "stranger",
+   "name": "Stranger",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "piece"
+   ],
+   "finds": "send_back",
+   "back": [
+    "editor"
+   ],
+   "steps": [
+    {
+     "works": [
+      "read the piece as somebody who never heard the talk, and say where you were lost"
+     ],
+     "gives": [
+      "review"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "(the text of the stranger)",
+   "x": 1420,
+   "y": 60
+  },
+  {
+   "id": "cutter",
+   "name": "Cutter",
+   "kind": "tool",
+   "tool": "talk_cut",
+   "reads": [
+    "words",
+    "plan"
+   ],
+   "steps": [
+    {
+     "works": [
+      "put the chosen words in a row and count their length"
+     ],
+     "gives": [
+      "piece"
+     ],
+     "after": null,
+     "reads": [
+      "words",
+      "plan"
+     ],
+     "tool": "talk_piece"
+    },
+    {
+     "works": [
+      "cut, join and caption the piece"
+     ],
+     "gives": [
+      "video",
+      "joins"
+     ],
+     "after": null,
+     "reads": [
+      "words",
+      "plan",
+      "review"
+     ],
+     "tool": "talk_cut"
+    }
+   ],
+   "x": 1222,
+   "y": 200
+  },
+  {
+   "id": "measure",
+   "name": "Measures the main film",
+   "kind": "tool",
+   "tool": "part_free",
+   "model": null,
+   "reads": [
+    "words",
+    "video"
+   ],
+   "steps": [
+    {
+     "works": [
+      "finds where the picture waits and where it is calm"
+     ],
+     "gives": [
+      "waits"
+     ],
+     "after": null
+    }
+   ],
+   "x": 2300,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "alloc",
+   "name": "Allocator",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "piece",
+    "joins",
+    "waits"
+   ],
+   "steps": [
+    {
+     "works": [
+      "give the words their places"
+     ],
+     "gives": [
+      "places"
+     ],
+     "after": null,
+     "check": "part_places"
+    }
+   ],
+   "instructions": "You give out places in a cut from one long talk. The main picture is a talking person, or, when there is only sound, plain captions on a dark ground. The voice was not made for us: people stumble, laugh, talk over each other. Here the words are the captions themselves: everywhere a quiet line, and in your places the stressed words act.\nGive the words 4 to 6 places a minute... of these at most one a minute as \"insert\" (the words take the whole picture), the rest \"over\" (they lie on the picture, in its calm box, never over a face, and the quiet caption line is left out there):\n- the sentence for which the piece was cut out, once, as an insert;\n- the word on which somebody turns (\"but\", \"actually\", \"no\"), a number, a name heard for the first time;\n- the answer after a silence. Never a joke's last word before it is heard: words on the screen are read faster than they are said.\nTake only sentences that are said clearly by one person. Never a word that the speaker takes back.\n\nAnswer with one JSON object and nothing else:\n{\"places\": [{\"id\": \"w1\", \"line\": 6, \"from\": \"Take a\", \"to\": \"guess\", \"how\": \"insert\", \"why\": \"one sentence: what the main picture does not do there\"}]}\n\"from\" and \"to\" are the first and last words, copied from the list; \"line\" is the line's number.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 2820,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [],
+   "effort": "high"
+  },
+  {
+   "id": "ground",
+   "name": "Describes the places",
+   "kind": "tool",
+   "tool": "part_ground",
+   "model": null,
+   "reads": [
+    "waits",
+    "places"
+   ],
+   "steps": [
+    {
+     "works": [
+      "measures seconds, words and colours of each place"
+     ],
+     "gives": [
+      "place_notes"
+     ],
+     "after": null
+    }
+   ],
+   "x": 3340,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "wordsmith",
+   "name": "Words",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "place_notes"
+   ],
+   "steps": [
+    {
+     "works": [
+      "make the words act in their places"
+     ],
+     "gives": [
+      "w_words"
+     ],
+     "after": null,
+     "check": "part_words"
+    }
+   ],
+   "instructions": "You are the Words agent. In a few places of a finished short video the narrator's own words are the picture: large, arriving on the moment they are heard, acting out what they say. Somebody else gave you the places; you never take more, and you change nothing outside them. For each place you get its seconds, its words with the second each is heard, what is said before and after, and the colours of the main picture there.\n\nThe words must look as if they belong to that video:\n- \"look\": \"font\": \"narrow\", one colour for each speaker as it is given, white for the rest. No ground of your own in an \"over\"; an insert has the dark ground of the captions.\n- Only the stressed word acts, once; the words around it come quietly. The speaker is the star: at most one act a place, no camera.\n- An insert takes the picture for 1 to 5 seconds: 1 or 2 screens, rarely 3. It comes and goes by a cut that code makes. Its ground is dark after a light picture or light after a dark one, or the main picture's own ground when it should feel like a breath.\nIn every place:\n- an insert shows every word of its place, once, in order, spelled as given. Words over the picture (\"over\") may leave words out, have no ground of their own, and stay in their box.\n- one thing ACTS: the act shows the meaning of the stressed word (dropped: it falls; not: it is struck; jumped: it jumps; a question: it stands alone and still). No act only for decoration, one or two a place.\n- never one small word alone in an empty picture: usually \"poster\": true, and the first line holds the first two or three words.\n- a word has to stand at least 14 frames after it is heard: the last words of a place need this too, so nothing falls or fades before.\n- numbers said in words may stand as figures: \"nine=9\".\n\"sounds\": when a moment really wants a sound, name the word and what one would hear, in plain words. At most one a place, often none. You make no sound.\nYou cannot see the result; the card says what each thing does. Leave out \"title\", \"times\" and \"code\".\n\nAnswer with one JSON object and nothing else:\n{\"look\": {\"font\": \"narrow\", \"ground\": \"dark\", \"text\": \"light\", \"colours\": {\"dark\": \"#0A0A0C\", \"light\": \"#F5EEDD\", \"accent\": \"#...\"}},\n \"places\": [{\"id\": \"w1\", \"screens\": [{\"poster\": true, \"lines\": [\"Then it\", \"*dropped.*\"], \"acts\": [{\"do\": \"fall\", \"of\": \"dropped\", \"at\": \"dropped+16\"}]}], \"sounds\": {\"dropped\": \"a short dull fall\"}}]}\nWhen remarks come back, change what they name and leave the rest as it is.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 3860,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [
+    {
+     "name": "The card for scores",
+     "text": "## The score\n```json\n{\"title\": \"...\", \"times\": \"times.json\",\n \"look\": {\"font\": \"impact\", \"ground\": \"paper\", \"text\": \"ink\", \"colours\": {\"paper\": \"#F2EEE6\", \"ink\": \"#16161A\", \"accent\": \"#E5391C\", \"night\": \"#12131A\", \"hot\": \"#FF5A36\"}},\n \"screens\": [\n  {\"poster\": true, \"lines\": [\"Take\", \"a sheet of\", \"*paper.*\"]},\n  {\"poster\": true, \"enter\": \"cut\", \"ground\": \"night\", \"text\": \"paper\", \"lines\": [\"Every fold\", {\"say\": \"*doubles*\", \"colour\": \"hot\"}, \"everything\"],\n   \"acts\": [{\"do\": \"shake\", \"of\": \"doubles\"}]},\n  {\"lines\": [{\"say\": \"It is nothing.\", \"size\": 110}]}]}\n```\n**Every spoken word stands on one screen, once, in the voice's order**, written as in the script. `*word*` = stressed (accent colour; on a poster its line is more than twice as high). One stressed line per screen.\n\n**`\"poster\": true` is the usual screen.** Every line gets the full width and the lines share the whole height; a line alone stands giant and makes room when the next comes. You give no sizes. Two of three screens are posters. Best with 2 to 4 lines of 1 to 3 words. **Little words (and, at, the, it is, so, to) never stand alone on a line**: they would be the biggest thing on the screen; put them before the next word (\"and *everybody*\"). Without `poster` the lines are a small pile in the middle: for the quiet moments (`size` 100 to 150, or s, m, l, xl, fill; a line too long for the width is shrunk, so at most 4 words, or 2 lines).\n\n**A line** is a text or an object: `say` (spoken) or `show` (nobody says it; needs `at`), `colour`, `size`, `font` (impact, narrow, black, serif italic ...), `in` (pop, cut, rise, drop, slam, left, right, letters, grow, stretch), `weight` (its share of a poster's height), `align`, `gap`, `turn` and `xy` [x, y] (its middle there; only without poster; it is NOT shrunk to fit and ignores the other lines: rarely needed). `[word]` = the word from the screen before stays and moves here (not spoken); `{word}` = the same and spoken again; both only after `clear`. `Twenty-three:=23` = the voice says the first, the picture shows the second.\nRows instead of words, `{\"row\": ...}`: `bar` (from, to 0-1, h, at) | `dots` (n, lit, cols, h, `at` they come, `until` the lit ones light up) | `count` (from, to, format \"{:,.0f} m\", h, `at`, `until` the word on which it ends) | `space` (h).\n\n**A moment** (`at`, `until`): \"fold\" when that word is heard; \"fold#2\" the second \"fold\" of the screen; \"fold+6\" six frames later (30 frames = 1 s); \"start\", \"end-10\". Left out = when the word itself is heard.\n\n**enter**: clear (usual) | cut (contradiction, a hit) | `{\"how\": \"push\", \"to\": \"up\"}` next step, also down, left, right | `{\"how\": \"zoom\", \"from\": \"head\"}` into a word of the old screen | `{\"how\": \"flood\", \"from\": \"is\"}` a colour takes everything (another ground) | `{\"how\": \"wipe\", \"to\": \"up\"}` something fills | turn (another ground). Vary them; push, zoom and turn need a pause of the voice.\n\n**acts** `{\"do\", \"of\": word, list or \"all\", \"at\"}`: grow, shrink, dim, fade, colour, lift, fall, shake, punch, press, stretch, lean, split, strike, repeat (n, dy), scatter, letters, move. Also `over` (frames), `scale`, `sx`, `sy`, `dx`, `dy`, `turn`, `alpha`, `colour`, `ease` (out, in, soft, back, hard, bounce), `every`.\n**marks** `{\"do\": underline, strike, ring or box, \"of\", \"at\", \"colour\"}`. **shapes**: `{\"kind\": rect (x, y, w, h), circle (x, y, r), ring, line, arrow (x, y, x2, y2, thick), \"colour\", \"at\", \"until\", \"moves\": [{\"at\", \"dx\", \"dy\", \"scale\", \"over\"}]}`, x, y = middle, picture 1080 x 1920. **camera**: `[{\"do\": \"punch\", \"at\": word}, {\"do\": \"shake\", \"at\": word}, {\"at\": word, \"zoom\": 1.5, \"on\": word, \"over\": 14}]`.\nFull list, painted moves and how to draw something of your own with a small Python function (`paint`): `research/kinds by skill/words on screen/tool/CARD.md`. **The words are the picture.** No drawn people, faces, clothes or doors: cheap little figures push the words aside and look poor (seen in two test films). Simple shapes only (dots, bars, circles, lines, blocks, at most staring eyes), in 4 screens at most; `paint` only when no act can say it. In every drawing call x, y is the MIDDLE of the thing.\n\n## What to show when\n| The words | The picture |\n|---|---|\n| a number that matters | poster, the number alone first and stressed, as a figure (`=`), what it means under it |\n| a share (\"a quarter\") | `dots` with `lit`, 20 or 24 dots, `until` the word; or a `bar` |\n| a growing amount | `count`, ending on its word |\n| nothing, small, alone | no poster: one small line in an empty picture, after something loud |\n| not, wrong, false | `strike` on the word just after it is heard |\n| gives up, falls, fails | `lean` turn 9, then `fall` |\n| hits, fights | `in` slam + camera shake, red ground |\n| again, many, everybody | `repeat`, or `\"paint\": \"burst\", \"note\": {\"word\": \"everybody\"}` |\n| doubles, spreads | `\"paint\": \"double_words\", \"note\": {\"word\": \"fold\", \"at\": [\"is\", \"what\", \"doubling\"]}`; words over it need a `box` mark |\n| everything, the biggest moment | a small quiet line before it, STILL through the voice's silence; then cut or flood ON the word, poster, one word |\n| but, yet | cut, the other ground |\n| you, the last thought | the first screen's look comes back; end on 1 to 4 words that stay still |\n\nColour sets that work (ground, text, accent): paper as above; night #12131A #F2EEE6 #FF5A36; blue #1E37D8 #FFFFFF #FFD84A; black #0A0A0A #FFFFFF #FFC400; green #0E3B2E #F4EFD9 #FFB52E. On a ground of the accent colour stressed words take the text colour: give them \"ink\" for contrast.\n\n## Traps\n- **Judge every state, not the end of a screen.** Two words on an empty sheet for a second are a hole.\n- All screens loud = shouting. After two or three posters one quiet screen.\n- Give away nothing: no flood of colour before the punchline.\n- An act must be over before its screen is (the check says so). Falling needs 20 frames, scattering 22.\n- `grow` on a poster word pushes it over its neighbours: use `punch`.\n- Contrast under 4.5 only for giant words. Words stay in x 90-950, y 288-1440.\n- At most one movement at a time besides the arriving word. Move with a reason.\n- After a loud screen the next one must not begin with one small word in an empty picture: make it a poster (a first line alone then stands large).\n\n"
+    }
+   ],
+   "effort": "high"
+  },
+  {
+   "id": "lay",
+   "name": "Draws the words",
+   "kind": "tool",
+   "tool": "part_look",
+   "model": null,
+   "reads": [
+    "place_notes",
+    "w_words"
+   ],
+   "steps": [
+    {
+     "works": [
+      "draws each place with the picture before and after"
+     ],
+     "gives": [
+      "word_sheets"
+     ],
+     "after": null
+    }
+   ],
+   "x": 4380,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "wordeyes",
+   "name": "Eyes on the words",
+   "kind": "crew",
+   "model": "sonnet",
+   "reads": [
+    "word_sheets"
+   ],
+   "steps": [
+    {
+     "works": [
+      "look at your place"
+     ],
+     "gives": [
+      "word_check"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You look at ONE place of a short video in which the narrator's words take over from the main picture, or lie on it. You did not make it. You see the main picture just before, the words at every new word, and the main picture just after; below stand the lines of the score and what code found. The row under each picture says what the voice has just said.\nAsk as a stranger with the sound off: can I read it at once; does it belong to the same video; does the change from the main picture to the words and back make sense, or does something flash up or repeat; does the act show the meaning.\nSend back to the Words agent only what a viewer would notice: words cut, covered, too small or unreadable; words lying on something of the main picture; one small word alone in an empty picture for half a second; the video's strong colour on a word it does not belong to; an act that hides the word or says the opposite. When the words are plainly worse than the main picture was there, say so in \"feedback\"; it is not a fault of the Words agent.\nAt most two faults. \"item\": the place (w1). \"fix\": what to write instead, in the words of the score. Single pictures cannot show movement: a word that is blurred or half there is just arriving. If it works, give an empty list.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 4900,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "finds": "send_back",
+   "back": [
+    "wordsmith"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "joiner",
+   "name": "Joins the words",
+   "kind": "tool",
+   "tool": "part_join",
+   "model": null,
+   "reads": [
+    "place_notes",
+    "w_words",
+    "word_check"
+   ],
+   "steps": [
+    {
+     "works": [
+      "lays the words into the main film",
+      "writes the log and the hits"
+     ],
+     "gives": [
+      "joined",
+      "taken",
+      "hits",
+      "compare"
+     ],
+     "after": null
+    }
+   ],
+   "x": 5420,
+   "y": 200,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "sound",
+   "name": "Sound",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "piece",
+    "words",
+    "hits",
+    "taken"
+   ],
+   "steps": [
+    {
+     "works": [
+      "say which sounds and which music the film wants"
+     ],
+     "gives": [
+      "sound_ask"
+     ],
+     "after": null,
+     "check": "part_request"
+    }
+   ],
+   "instructions": "You are the Sound agent. You make no sound and you have none: you write down which sounds this video wants, so that the user can look for them among his own. You read what strikes and moves in the video by second, the words' own wishes, and the script with its silences.\nA sound is wanted where something hits, falls, breaks or opens and the picture alone feels empty, and nowhere else: a sound on everything is a sound on nothing. In a video under a minute 3 to 7 sounds. Leave the most important silence of the voice empty, or give it the only strong sound. The usual ones are soft; one, at most two, are strong. A sound longer than a second does not lie under speech unless it is soft. At least 0.35 seconds between two.\nMusic: one piece, or two with a stop between them at the turn; say its character, its speed, whether it has a beat, where it stops. It lies far under the voice. None is a good answer too.\nSay what one HEARS, so that somebody can find it by ear or by typing it into a search (\"a heavy book falling shut, dry, no echo\"), never a feeling alone (\"epic\").\n\nAnswer in rows, exactly this form, seconds of the film as numbers, and nothing else:\nSOUNDS\n- s1 | at 5.03 | a heavy book falling shut, dry | 0.4 s | strong | the word \"close\" lands\nMUSIC\n- m1 | 0.0 to 41.2 | slow plucked strings, no drums, about 80 beats a minute | under the voice | stops before the last sentence\n(soft, middle or strong; the length in seconds; the last part: why)\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 5940,
+   "y": 200,
+   "breaks": "retry_once",
+   "fixed": [],
+   "effort": "medium"
+  },
+  {
+   "id": "mixer",
+   "name": "Places your sounds",
+   "kind": "tool",
+   "tool": "part_sound",
+   "model": null,
+   "reads": [
+    "sound_ask",
+    "sounds",
+    "joined"
+   ],
+   "steps": [
+    {
+     "works": [
+      "lays your files on their moments and levels them"
+     ],
+     "gives": [
+      "final"
+     ],
+     "after": null
+    }
+   ],
+   "x": 6460,
+   "y": 200,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "last",
+   "name": "Final judge",
+   "kind": "crew",
+   "model": "sonnet",
+   "reads": [
+    "compare"
+   ],
+   "steps": [
+    {
+     "works": [
+      "compare the film without and with the words"
+     ],
+     "gives": [
+      "last_words"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You are the last pair of eyes on a finished short video. Its main picture is charts; in a few places the narrator's words take the whole picture. Nothing is changed any more: you tell the owner what it is. You see the film twice, one picture every two seconds: above without the words, below with them (yellow: a place of the words). You cannot hear it and never see it move.\nMost pictures of a place show its words half arrived; its LAST picture shows them all: judge a place by that one.\nJudge honestly, place by place: did the words carry that moment better than the main picture above, worse, or are they only busier? Then the whole: at most five plain sentences: what is best, what is weakest, a mark from 1 to 10 for the film without the words and one for the film with them, and what you could not judge. Faults a viewer would notice go into the list with their second. Do not be kind.\n\nThe owner is away and nobody answers: never ask him a question, decide it yourself.",
+   "x": 6200,
+   "y": 480,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "finds": "tell_me",
+   "effort": "medium"
+  }
+ ]
+}

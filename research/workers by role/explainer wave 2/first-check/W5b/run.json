@@ -1,0 +1,19 @@
+{
+ "name": "W5b",
+ "faults": [
+  4,
+  3,
+  3
+ ],
+ "final": 3,
+ "dollars": 0.24844892,
+ "own_dollars": 0.0054309200000000005,
+ "kit_dollars": 0.24301799999999998,
+ "calls": 9,
+ "minutes": 2.1146666646003722,
+ "types": [
+  "WORDS:CIRCUIT",
+  "WORDS:PEAK HEAT",
+  "WORDS:PUMP"
+ ]
+}

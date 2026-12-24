@@ -1,0 +1,14 @@
+{
+ "name": "B",
+ "set": "haiku",
+ "manager": null,
+ "look_mode": null,
+ "first": 3,
+ "final": 3,
+ "minutes": 0.9859665234883627,
+ "faults": [
+  "SMALL headline: \"SIPPO\" is only 33 high",
+  "OVERLAP headline+sub: headline (x 105..975 y 1050..1110) lies on sub (x 122..958 y 1086..1134)",
+  "PICTURE pic3: pic3 does not move in p3"
+ ]
+}

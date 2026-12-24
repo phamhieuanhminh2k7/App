@@ -1,0 +1,11 @@
+dough | round pale lump with a face | hero | lump, doubled, bread | script
+stick | stick marked at double dough height | sign | upright, toppled | script says it will double
+flour | small flour sack with a face | other | plain | script
+water | small water jug with a face | other | plain | script
+yeast | tiny round cells with faces | crowd | asleep, awake, dead | script
+sugar | white sugar cube with a face | other | whole, eaten | script
+gas | round see-through gas bubble with a face | part | small, big, firm, hole | script; yeast gives off carbon dioxide
+gluten | stretchy threads with faces and hands | part | loose, linked | script; gluten forms an elastic net
+oven | big oven, its door a mouth | other | glowing | script
+kitchen | kitchen table, window behind, oven at right | place | day, night | guess, usual place for dough
+inner | inside the dough, among small things | place | cool, hot | script

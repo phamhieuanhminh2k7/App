@@ -1,0 +1,19 @@
+**SHARED FACTS**
+
+Five lines. Seconds and word budgets (hyphenated number counts as one word):
+
+| Line | Time | Words | Picture | Story |
+|---|---|---|---|---|
+| 1 | 0.3–3.8 | 8–10 | Huge number: nor.2025 (97%) | Nearly every new car sold in Norway has a plug |
+| 2 | 4.1–8.1 | 9–11 | Line chart: nor.2011, nor.2015 | It started tiny, then climbed |
+| 3 | 8.4–12.2 | 9–11 | Same line chart: nor.2019, nor.2020, nor.2025 | It soared |
+| 4 | 12.5–16.0 | 8–10 | Columns: nor.2025, chn.2025 | China is far behind Norway |
+| 5 | 16.3–19.0 | 6–8 | Same columns: add wrl.2025 | The world is further behind |
+
+Line chart shows Norway only; the pen stops at each year as its value is said. Columns all mean 2025; each rises when its number is said.
+
+Say values as "percent", never "one in a hundred" or "half". Every spoken number, including years, appears on screen then.
+
+Names: "Norway", "China", "World" (spoken "the world"). Cars: "new cars sold with a plug"; never "electric only" or "fully electric".
+
+Colours: off-white paper (#F6F3EC) on every line, near-black text (#1A1A1A), Norway red (#D7263D) for Norway only, China dark grey (#6B6B6B), World light grey (#B5B5B5).

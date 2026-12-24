@@ -1,0 +1,56 @@
+{
+ "LEFTOVER": [
+  [
+   0,
+   3.5,
+   "'Hot' of screen cap0_0 still there"
+  ],
+  [
+   3.6,
+   4.9,
+   "'from' of screen cap3_0 still there"
+  ],
+  [
+   5,
+   6.2,
+   "'A' of screen cap4_0 still there"
+  ],
+  [
+   6.3,
+   7.6,
+   "'not' of screen cap5_0 still there"
+  ],
+  [
+   7.7,
+   8.9,
+   "'It' of screen cap6_0 still there"
+  ],
+  [
+   9,
+   15.2,
+   "'the' of screen cap7_0 still there"
+  ],
+  [
+   15.3,
+   18.7,
+   "'to' of screen cap12_0 still there"
+  ],
+  [
+   18.8,
+   22.9,
+   "'walls' of screen cap15_0 still there"
+  ],
+  [
+   23,
+   29.7,
+   "'So' of screen cap19_0 still there"
+  ]
+ ],
+ "TINY": [
+  [
+   18.3,
+   21.0,
+   "'mirror' 42 px high"
+  ]
+ ]
+}

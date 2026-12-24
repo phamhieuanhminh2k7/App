@@ -1,0 +1,246 @@
+{
+ "who": "opus",
+ "thing": "One fixed price for everyone is a promise, and it is kinder and stronger than a discount for whoever asks.",
+ "rows": [
+  {
+   "m": 1,
+   "a": "talk",
+   "slant": 5,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 2,
+   "a": "one_object",
+   "idea": "a grey clay crowd stands under the huge word 'anyone'",
+   "obj": "crowd",
+   "big": 7,
+   "slant": null,
+   "at": "top",
+   "in": "cut",
+   "must": [
+    "the crowd is on screen with the huge word 'anyone' on word 7",
+    "the crowd stays whole and in frame through word 9"
+   ]
+  },
+  {
+   "m": 3,
+   "a": "words_beside",
+   "idea": "his words stacked beside his head, 'kind' slanted",
+   "obj": null,
+   "big": null,
+   "slant": 12,
+   "at": "right",
+   "in": "cut",
+   "must": [
+    "'kind' appears slanted on word 12, not before"
+   ]
+  },
+  {
+   "m": 4,
+   "a": "talk",
+   "slant": 18,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 5,
+   "a": "punch_in",
+   "slant": 23,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 6,
+   "a": "one_object",
+   "idea": "stacks of coins sink away under the huge word 'rent'",
+   "obj": "coin-stacks",
+   "big": 28,
+   "slant": 25,
+   "at": "top",
+   "in": "flash",
+   "must": [
+    "the coin stacks are on screen from word 24 and get lower by word 28",
+    "the huge word 'rent' appears on word 28; no sum of money is shown"
+   ]
+  },
+  {
+   "m": 7,
+   "a": "word_behind",
+   "idea": "the giant word 'price' stands on the wall behind him",
+   "obj": null,
+   "big": 33,
+   "slant": 32,
+   "at": "left",
+   "in": "cut",
+   "must": [
+    "the giant word 'price' appears behind the speaker on word 33 and stays still through word 36",
+    "his face is never covered by the word"
+   ]
+  },
+  {
+   "m": 8,
+   "a": "name_badges",
+   "idea": "two equal badges flip in, one for the cousin, one for the stranger",
+   "obj": "name-badge",
+   "big": null,
+   "slant": 40,
+   "at": "top",
+   "in": "whip",
+   "must": [
+    "a badge reading 'cousin' flips in on word 40",
+    "a second badge of the same size reading 'stranger' flips in on word 44, not before"
+   ]
+  },
+  {
+   "m": 9,
+   "a": "same",
+   "slant": null,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 10,
+   "a": "tangle_arrow",
+   "idea": "the arguing is a growing tangle, which pulls straight when they stop",
+   "obj": null,
+   "big": null,
+   "slant": 46,
+   "at": "top",
+   "in": "blur",
+   "must": [
+    "the tangle starts on word 46 and stays tangled through word 50",
+    "on word 53 it pulls out into one straight blue arrow to the word 'stopped'"
+   ]
+  },
+  {
+   "m": 11,
+   "a": "same",
+   "slant": null,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 12,
+   "a": "talk",
+   "slant": 60,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 13,
+   "a": "object_row",
+   "idea": "three equal clay figures in a row beside a huge 3",
+   "obj": "standing-man",
+   "big": 62,
+   "slant": 65,
+   "at": "top",
+   "in": "cut",
+   "must": [
+    "the huge number '3' appears on word 62",
+    "exactly three standing figures are on screen by word 66, and they stay still"
+   ]
+  },
+  {
+   "m": 14,
+   "a": "punch_in",
+   "slant": 70,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 15,
+   "a": "counting_card",
+   "idea": "a card beside his face counts up to 1 minute and stops",
+   "obj": null,
+   "big": null,
+   "slant": 76,
+   "at": "right",
+   "in": "cut",
+   "must": [
+    "the card counts from 0 and stops at '1 minute' on word 76",
+    "no number of hours or minutes is shown for the afternoon"
+   ]
+  },
+  {
+   "m": 16,
+   "a": "talk",
+   "slant": 80,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 17,
+   "a": "words_beside",
+   "idea": "the sentence stacked beside his head, 'not' slanted",
+   "obj": null,
+   "big": null,
+   "slant": 84,
+   "at": "left",
+   "in": "cut",
+   "must": [
+    "'not' appears slanted on word 84",
+    "'negotiation' appears on word 86, with 'not' still on screen"
+   ]
+  },
+  {
+   "m": 18,
+   "a": "big_word",
+   "idea": "the light page with only the huge word 'promise'",
+   "obj": null,
+   "big": 90,
+   "slant": null,
+   "at": "top",
+   "in": "flash",
+   "must": [
+    "the huge word 'promise' appears on word 90, not before",
+    "no object is on the page"
+   ]
+  },
+  {
+   "m": 19,
+   "a": "talk",
+   "slant": 93,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 20,
+   "a": "punch_in",
+   "slant": 99,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  }
+ ],
+ "mended": []
+}

@@ -1,0 +1,4 @@
+{"style":"atlas","length":14,"subtitles":false,"lines":{"way":[[104,1.4],[-73.8,40.6]]},
+"camera":[{"at":0,"look":[10,25],"wide":40000,"flat":true},{"at":3,"look":[10,20],"wide":13000,"flat":true,"take":1.5},{"at":6,"cut":true,"follow":"way","wide":5000},{"at":12,"look":[60,88],"wide":9000,"take":1.4}],
+"things":[{"do":"paint","who":"Africa","color":"orange","at":0,"until":6},{"do":"paint","who":"GL","color":"blue","at":0,"until":3.2},{"do":"carry","who":"GL","to":[20,3],"color":"blue","at":3.2,"take":2,"until":6},
+{"do":"line","points":"way","curve":"great","head":"plane","at":6,"take":5.5,"color":"red"},{"do":"dot","place":[104,1.4],"text":"Singapore","at":6},{"do":"dot","place":[-73.8,40.6],"text":"New York","at":10}]}

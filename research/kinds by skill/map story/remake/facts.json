@@ -1,0 +1,29 @@
+{
+ "coordinate_order": "[longitude, latitude]",
+ "bir_tawil_corners_clockwise": [
+  [33.1667, 22.0], [33.4131, 22.0], [34.0799, 22.0], [34.0, 21.7667], [33.5529, 21.725], [33.3598, 21.8625]
+ ],
+ "bir_tawil_corner_names": ["north-west corner", "OSM border node on 22 N", "north-east corner", "Bir Hesmet (south-east)", "Jebel Bartazuga (south)", "midpoint of west side, added by us"],
+ "line_1902_west_to_coast": [
+  [31.5, 22.0], [33.1667, 22.0], [33.5529, 21.725], [34.0, 21.7667], [34.0799, 22.0],
+  [34.1494, 22.2039], [34.4956, 22.2647], [34.6053, 22.2841], [34.6881, 22.2988], [34.7778, 22.4958],
+  [34.8707, 22.6974], [34.9479, 22.8578], [35.2092, 22.7844], [35.5328, 23.0705], [35.5558, 23.0906], [35.6193, 23.1462]
+ ],
+ "line_1902_note": "Wadi Halfa salient near 31.3 E left out; first point [31.5,22] is just east of it, on the parallel.",
+ "hala_ib_coast_north_to_south_rough": [[35.6193, 23.1462], [35.75, 22.95], [36.15, 22.72], [36.4, 22.36], [36.65, 22.22], [36.8766, 21.9936]],
+ "parallel_22_at_red_sea": [36.877, 21.994],
+ "places": {
+  "shalatin": [35.5639, 23.1062],
+  "halaib_town": [36.633, 22.217],
+  "abu_simbel": [31.6256, 22.3369],
+  "wadi_halfa": [31.3713, 21.7929],
+  "aswan": [32.8997, 24.0889],
+  "jebel_bartazuga": [33.5529, 21.725],
+  "bir_hesmet": [34.0, 21.7667],
+  "jabal_shendib_unsure": [36.2833, 22.0167]
+ },
+ "areas_km2": {"bir_tawil_published": 2060, "hala_ib_published": 20580},
+ "bir_tawil_sides_km_published": {"north": 95, "south": 46, "east": 26, "west": 49},
+ "bir_tawil_depth_km_worked_out": 30,
+ "nearest_sea_km": "about 200"
+}

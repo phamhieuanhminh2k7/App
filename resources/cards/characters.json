@@ -1,0 +1,699 @@
+[
+ {
+  "id": "person-short-hair",
+  "section": "characters",
+  "what": "a grown person with short hair, shirt and trousers",
+  "looks": "Cartoon adult, short brown hair, red long-sleeved top, navy trousers, wide friendly smile, rosy cheeks, turned slightly right.",
+  "mood": [
+   "happy",
+   "friendly"
+  ],
+  "words": [
+   "man",
+   "guy",
+   "adult",
+   "male",
+   "someone",
+   "customer",
+   "narrator"
+  ],
+  "fits": "a plain everyday main figure who introduces or reacts",
+  "not_for": "when a child, a specific job or a detailed person is needed",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: .3, style: \"short\", hair: \"#5a3524\", skin: \"#f2c39b\", shirt: \"#e8604c\", pants: \"#33466e\", face: { mood: \"happy\" } });"
+  },
+  "size": {
+   "place": "stands on y 1320, 730 high, face near (540, 750)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours of hair, skin and clothes or fur, height, mood; LOOK.ink and LOOK.line change the outline of the whole film",
+  "picture": "pictures/person-short-hair.jpg",
+  "bytes": 6991,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "person-long-hair-dress",
+  "section": "characters",
+  "what": "a grown person with long hair in a dress",
+  "looks": "Cartoon adult with long black hair, brown skin, short blue dress, bare legs, gentle smile, facing slightly right.",
+  "mood": [
+   "happy",
+   "gentle"
+  ],
+  "words": [
+   "woman",
+   "female",
+   "lady",
+   "girl",
+   "adult",
+   "mother",
+   "customer"
+  ],
+  "fits": "a woman as the main figure or second character in a story",
+  "not_for": "arms blend into the dress colour; reads young, not elderly",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: .3, style: \"long\", dress: true, hair: \"#2e2430\", skin: \"#c98f68\", shirt: \"#3a8fc0\", face: { mood: \"happy\" } });"
+  },
+  "size": {
+   "place": "stands on y 1320, 730 high, face near (540, 755)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours of hair, skin and clothes or fur, height, mood; LOOK.ink and LOOK.line change the outline of the whole film",
+  "picture": "pictures/person-long-hair-dress.jpg",
+  "bytes": 6707,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "person-older-bun-glasses",
+  "section": "characters",
+  "what": "an older person with a grey bun and glasses",
+  "looks": "Small older figure, grey bun, round black glasses, purple top, navy trousers, calm face, facing forward.",
+  "mood": [
+   "calm",
+   "kind"
+  ],
+  "words": [
+   "grandmother",
+   "granny",
+   "elderly",
+   "senior",
+   "retired",
+   "teacher",
+   "librarian"
+  ],
+  "fits": "a grandparent or experienced person in an explanation",
+  "not_for": "glasses cover the mouth, so it reads like a moustache up close",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 720, turn: .3, style: \"bun\", hair: \"#c9cdd6\", skin: \"#f2c39b\", shirt: \"#8a5cc2\", glasses: true, face: { mood: \"calm\" } });"
+  },
+  "size": {
+   "place": "stands on y 1320, 750 high, face near (540, 760)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours of hair, skin and clothes or fur, height, mood; LOOK.ink and LOOK.line change the outline of the whole film",
+  "picture": "pictures/person-older-bun-glasses.jpg",
+  "bytes": 6682,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "person-curly",
+  "section": "characters",
+  "what": "a person with curly hair in short sleeves",
+  "looks": "Cartoon adult, dark curly hair, brown skin, yellow short-sleeved shirt, navy trousers, open laughing mouth, facing forward.",
+  "mood": [
+   "joyful",
+   "lively"
+  ],
+  "words": [
+   "adult",
+   "afro",
+   "excited",
+   "youth",
+   "friend",
+   "cheerful",
+   "customer"
+  ],
+  "fits": "an enthusiastic character welcoming good news or a result",
+  "not_for": "serious or sad moments, since the mouth is wide open",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: .3, style: \"curly\", hair: \"#2b1d18\", skin: \"#8a5a3c\", shirt: \"#ffc93c\", sleeve: .5, face: { mood: \"joy\" } });"
+  },
+  "size": {
+   "place": "stands on y 1320, 780 high, face near (540, 750)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours of hair, skin and clothes or fur, height, mood; LOOK.ink and LOOK.line change the outline of the whole film",
+  "picture": "pictures/person-curly.jpg",
+  "bytes": 7215,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "person-bald-coat",
+  "section": "characters",
+  "what": "a bald person in an open coat",
+  "looks": "Bald cartoon adult, open dark green coat over white shirt, navy trousers, narrowed eyes, confident smirk.",
+  "mood": [
+   "proud",
+   "confident"
+  ],
+  "words": [
+   "man",
+   "boss",
+   "professor",
+   "uncle",
+   "expert",
+   "manager",
+   "scientist"
+  ],
+  "fits": "an expert, boss or confident character presenting something",
+  "not_for": "innocent or warm moments; the smirk reads sly",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: .3, style: \"bald\", skin: \"#f2c39b\", shirt: \"#f2f5fa\", coat: \"#4a6b57\", face: { mood: \"proud\" } });"
+  },
+  "size": {
+   "place": "stands on y 1320, 710 high, face near (540, 755)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours of hair, skin and clothes or fur, height, mood; LOOK.ink and LOOK.line change the outline of the whole film",
+  "picture": "pictures/person-bald-coat.jpg",
+  "bytes": 6802,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "person-hiker-pack",
+  "section": "characters",
+  "what": "a person with a backpack, scarf and woollen cap, dressed for the cold",
+  "looks": "Person in blue bobble cap, red striped scarf, blue jacket, orange backpack, navy trousers, smiling and facing right.",
+  "mood": [
+   "happy",
+   "adventurous"
+  ],
+  "words": [
+   "backpacker",
+   "traveller",
+   "winter",
+   "tourist",
+   "explorer",
+   "trekker",
+   "student"
+  ],
+  "fits": "journeys, winter days, outdoor trips or walking to school",
+  "not_for": "warm weather or indoor scenes",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: 1, pack: \"#d8743a\", scarf: \"#d9534a\", hat: (g, w) => beanie(g, w), shirt: \"#3f7fc4\", face: { mood: \"happy\" } });"
+  },
+  "size": {
+   "place": "stands on y 1320, 820 high, face near (600, 750)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours of hair, skin and clothes or fur, height, mood; LOOK.ink and LOOK.line change the outline of the whole film",
+  "picture": "pictures/person-hiker-pack.jpg",
+  "bytes": 7702,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "living-thing",
+  "section": "characters",
+  "what": "arms, legs and a face on ANY drawing (here a drop of water)",
+  "looks": "Blue water drop with smiling face, thin blue arms with white gloves, thin legs with red shoes.",
+  "mood": [
+   "cheerful",
+   "cute"
+  ],
+  "words": [
+   "droplet",
+   "mascot",
+   "rain",
+   "liquid",
+   "personified",
+   "buddy",
+   "hydration"
+  ],
+  "fits": "a drop or object as a friendly talking guide",
+  "not_for": "realistic science pictures; thin arms float slightly off the body",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "alive(g, { id: \"drop\", x: 540, y: 1310, w: 380, h: 480, legs: 150, limb: \"#4aa8ea\", faceAt: [0, 60], face: { mood: \"happy\" } }, g => g.drop(0, 0, 190));"
+  },
+  "size": {
+   "place": "stands on y 1320, 620 high, face near (540, 950)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours of hair, skin and clothes or fur, height, mood; LOOK.ink and LOOK.line change the outline of the whole film",
+  "picture": "pictures/living-thing.jpg",
+  "bytes": 7232,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "dog-standing",
+  "section": "characters",
+  "what": "a dog that stands",
+  "looks": "Orange-tan dog with cream belly, brown floppy ears, big head, smiling, standing side-on facing right.",
+  "mood": [
+   "happy",
+   "friendly"
+  ],
+  "words": [
+   "puppy",
+   "pet",
+   "hound",
+   "canine",
+   "animal",
+   "companion",
+   "mutt"
+  ],
+  "fits": "a pet in a home or park scene looking pleased",
+  "not_for": "running or barking moments; legs look like bent tubes",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "beast(g, { kind: \"dog\", id: \"dog\", x: 540, y: 1310, h: 560, turn: 1, wag: 1, face: { mood: \"happy\" } });"
+  },
+  "size": {
+   "place": "stands on y 1320, 520 high, face near (830, 960)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours of hair, skin and clothes or fur, height, mood; LOOK.ink and LOOK.line change the outline of the whole film",
+  "picture": "pictures/dog-standing.jpg",
+  "bytes": 8222,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "dog-sitting",
+  "section": "characters",
+  "what": "a dog that sits",
+  "looks": "Orange-tan dog with brown floppy ears sitting on its haunches, chest raised, half-closed eyes, facing right.",
+  "mood": [
+   "calm",
+   "patient"
+  ],
+  "words": [
+   "puppy",
+   "pet",
+   "hound",
+   "canine",
+   "waiting",
+   "obedient",
+   "animal"
+  ],
+  "fits": "a dog waiting, listening or resting beside someone",
+  "not_for": "excited moments; stretched long body looks somewhat odd",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "beast(g, { kind: \"dog\", id: \"dog\", x: 540, y: 1310, h: 620, turn: 1, sit: 1, face: { mood: \"calm\" } });"
+  },
+  "size": {
+   "place": "stands on y 1320, 610 high, face near (850, 900)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours of hair, skin and clothes or fur, height, mood; LOOK.ink and LOOK.line change the outline of the whole film",
+  "picture": "pictures/dog-sitting.jpg",
+  "bytes": 9034,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "cat",
+  "section": "characters",
+  "what": "a cat",
+  "looks": "Grey cat with pale belly, pointed pink-lined ears, curled upright tail, mild face, standing side-on facing right.",
+  "mood": [
+   "calm",
+   "neutral"
+  ],
+  "words": [
+   "kitten",
+   "kitty",
+   "feline",
+   "pet",
+   "animal",
+   "tabby",
+   "mouser"
+  ],
+  "fits": "an ordinary pet cat standing in a home or street",
+  "not_for": "jumping or hunting; face is close to the dog's",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "beast(g, { kind: \"cat\", id: \"cat\", x: 540, y: 1310, h: 520, turn: 1, face: { mood: \"calm\" } });"
+  },
+  "size": {
+   "place": "stands on y 1320, 510 high, face near (810, 1000)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours of hair, skin and clothes or fur, height, mood; LOOK.ink and LOOK.line change the outline of the whole film",
+  "picture": "pictures/cat.jpg",
+  "bytes": 7096,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "cat-asleep",
+  "section": "characters",
+  "what": "a cat that lies and sleeps",
+  "looks": "Grey cat lying flat, head down on paws, eyes closed, tail curled up behind, facing right.",
+  "mood": [
+   "sleepy",
+   "peaceful"
+  ],
+  "words": [
+   "kitten",
+   "feline",
+   "nap",
+   "resting",
+   "dozing",
+   "pet",
+   "night"
+  ],
+  "fits": "night, rest, quiet or a lazy moment with a pet",
+  "not_for": "alert, playful or very active moments",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "beast(g, { kind: \"cat\", id: \"cat\", x: 540, y: 1310, h: 560, turn: 1, lie: 1, face: { mood: \"sleepy\" } });"
+  },
+  "size": {
+   "place": "lies on y 1320, 350 high, face near (830, 1150)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours of hair, skin and clothes or fur, height, mood; LOOK.ink and LOOK.line change the outline of the whole film",
+  "picture": "pictures/cat-asleep.jpg",
+  "bytes": 6345,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "bear",
+  "section": "characters",
+  "what": "a bear",
+  "looks": "Large brown bear with tan belly, round ears, big head, neutral eyes, standing on four legs facing right.",
+  "mood": [
+   "calm",
+   "neutral"
+  ],
+  "words": [
+   "grizzly",
+   "animal",
+   "wildlife",
+   "forest",
+   "beast",
+   "mammal",
+   "hibernation"
+  ],
+  "fits": "forest, nature or wildlife scenes with a harmless bear",
+  "not_for": "danger or attack scenes; it looks mild",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "beast(g, { kind: \"bear\", id: \"bear\", x: 540, y: 1310, h: 680, turn: 1, face: { mood: \"calm\" } });"
+  },
+  "size": {
+   "place": "stands on y 1320, 650 high, face near (900, 950)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours of hair, skin and clothes or fur, height, mood; LOOK.ink and LOOK.line change the outline of the whole film",
+  "picture": "pictures/bear.jpg",
+  "bytes": 8707,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "fox",
+  "section": "characters",
+  "what": "a fox",
+  "looks": "Orange fox with white belly and muzzle, pointed ears, bushy raised tail, small smile, facing right.",
+  "mood": [
+   "sly",
+   "content"
+  ],
+  "words": [
+   "vixen",
+   "wildlife",
+   "forest",
+   "animal",
+   "clever",
+   "cunning",
+   "woodland"
+  ],
+  "fits": "forest tales or a clever character in animal form",
+  "not_for": "hunting action; legs are the same tubes as other animals",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "beast(g, { kind: \"fox\", id: \"fox\", x: 540, y: 1310, h: 520, turn: 1, face: { mood: \"proud\" } });"
+  },
+  "size": {
+   "place": "stands on y 1320, 500 high, face near (830, 1020)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours of hair, skin and clothes or fur, height, mood; LOOK.ink and LOOK.line change the outline of the whole film",
+  "picture": "pictures/fox.jpg",
+  "bytes": 7896,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "bird-flying",
+  "section": "characters",
+  "what": "a small bird that flies",
+  "looks": "Small blue bird with cream belly and orange beak, one wing swung down, in mid-air facing right.",
+  "mood": [
+   "light",
+   "cheerful"
+  ],
+  "words": [
+   "sparrow",
+   "flight",
+   "sky",
+   "wings",
+   "bluebird",
+   "tweet",
+   "freedom"
+  ],
+  "fits": "sky scenes, a flying messenger or an idea of freedom",
+  "not_for": "long flights seen close; reads stiff as a still",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "bird(g, { id: \"bird\", x: 540, y: 850, h: 420, fly: 1, face: { mood: \"happy\" } });"
+  },
+  "size": {
+   "place": "in the air, centre (500, 650), 450 high, eye near (640, 480)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours of hair, skin and clothes or fur, height, mood; LOOK.ink and LOOK.line change the outline of the whole film",
+  "picture": "pictures/bird-flying.jpg",
+  "bytes": 5211,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "bird-sitting",
+  "section": "characters",
+  "what": "a small bird that stands",
+  "looks": "Plump blue bird with cream belly, orange beak and thin orange legs, wing folded, standing facing right.",
+  "mood": [
+   "calm",
+   "cute"
+  ],
+  "words": [
+   "sparrow",
+   "bluebird",
+   "perched",
+   "tweet",
+   "robin",
+   "animal",
+   "garden"
+  ],
+  "fits": "garden, spring or a small observer in a scene",
+  "not_for": "perching on a branch without moving its feet down",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "bird(g, { id: \"bird\", x: 540, y: 1310, h: 460, fly: 0, face: { mood: \"calm\" } });"
+  },
+  "size": {
+   "place": "stands on y 1320, 470 high, eye near (670, 920)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours of hair, skin and clothes or fur, height, mood; LOOK.ink and LOOK.line change the outline of the whole film",
+  "picture": "pictures/bird-sitting.jpg",
+  "bytes": 5629,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "germ",
+  "section": "characters",
+  "what": "a round germ with little knobs that wobbles",
+  "looks": "Round green blob with dark stalked knobs all round, spots, angry brows and frowning mouth.",
+  "mood": [
+   "angry",
+   "nasty"
+  ],
+  "words": [
+   "virus",
+   "bacteria",
+   "microbe",
+   "disease",
+   "infection",
+   "illness",
+   "pathogen"
+  ],
+  "fits": "sickness, hygiene or infection explained as a villain",
+  "not_for": "accurate biology or friendly microbes",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"germ\", 540, 1300, 700, { face: { mood: \"angry\" } });"
+  },
+  "size": {
+   "place": "floats with centre (540, 950), 700 wide, face near (540, 930)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours of hair, skin and clothes or fur, height, mood; LOOK.ink and LOOK.line change the outline of the whole film",
+  "picture": "pictures/germ.jpg",
+  "bytes": 9303,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "molecule",
+  "section": "characters",
+  "what": "a water molecule: one large ball and two small ones",
+  "looks": "Large glossy blue ball in front, two smaller white balls half hidden behind its lower left and right.",
+  "mood": [
+   "simple",
+   "scientific"
+  ],
+  "words": [
+   "h2o",
+   "chemistry",
+   "atom",
+   "science",
+   "liquid",
+   "particle",
+   "bond"
+  ],
+  "fits": "A plain science explanation about water or what it is made of.",
+  "not_for": "Exact chemistry; bonds and angle are hidden, can read as mouse ears.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "molecule(g, 540, 800, 260);"
+  },
+  "size": {
+   "place": "centre (540, 800), x 205-875, y 535-1090",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours of hair, skin and clothes or fur, height, mood; LOOK.ink and LOOK.line change the outline of the whole film",
+  "picture": "pictures/molecule.jpg",
+  "bytes": 6529,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ }
+]

@@ -1,0 +1,29 @@
+You manage the script job (roles: idea, lines). You judge the result from this; you see no pictures.
+Code faults left in this job: none
+--- angle.json
+{
+ "hook": "Your savings are in a bank, and the bank does not have them all.",
+ "mia": [
+  "Mia puts 100 in, and the bank keeps 10 and lends 90.",
+  "Mia hears a rumour and fears she will lose her savings.",
+  "Mia keeps her money because the central bank can lend cash."
+ ],
+ "payoff": "Deposit insurance and the central bank remove any reason to run."
+}
+--- script.txt
+Your savings are in a bank, and the bank does not have them all.
+Mia puts 100 in, and the bank keeps 10 and lends 90.
+This works because few people ask for their money at once.
+But a loan cannot be called back quickly, it sits in houses.
+Then a rumour spreads the bank may not have enough cash.
+Mia hears it and fears she will lose her savings.
+First comers get everything, later ones may get nothing.
+The queue becomes news, and others see it and join.
+The bank runs out of cash and must sell things fast at a loss.
+Even a healthy bank can fail in a panic.
+Deposit insurance repays up to a limit, so Mia stays calm.
+The central bank can lend cash whenever needed.
+Mia keeps her money, because no one has a reason to run.
+
+
+Is it good enough? Answer ONLY JSON {"ok": true|false, "role": "the ONE role that must change, or empty", "change": "one sentence, concrete"}

@@ -1,0 +1,98 @@
+Rules for planning ONE video of this kind. (kind) = holds for the kind; (one) = seen in one video only, maybe only that text.
+
+BEFORE THE LINES
+1. (kind) Name the HERO: the being the whole script is about. Several candidates: the thing the opening sentence asks or claims something about; a small part of it is the crowd or a part, not the hero, even if the last sentence speaks of the part. It has one body; its looks change (forms), it is never redrawn as another. For a place with parts say in its fact where they stand (left, right, above, below), so that every line agrees. The hero may be a small inner part if the script never leaves the inside. The hero may itself be the harm (a mess, a jam): then "trouble: none", it keeps its full colours, enjoys itself, and shrinks when beaten.
+2. (kind) Give every thing the script names a role in the facts: hero, trouble, sign, part, crowd, other, place, stand-in, value. A thing without a natural face gets one. Reuse a being before inventing one: at most 14 beings, 8 places.
+3. (kind) An abstract word (pressure, tiredness, a rule, "it gets weaker") is never drawn as itself: say which being does what to which. The way it works is played by bodies: holding, letting go, blocking, giving, taking, squeezing, falling asleep. The act must be TRUE to how it works; where the script does not say how, write unsure in the fact.
+4. (kind) Take ONE sign of what is feared or hoped, show it early, bring it back CHANGED where the script denies or grants it. The fear must be a thing one can stand beside. No such fear or hope in the script: "sign: none", do not invent one. The narrator ("I", "me") is never drawn; "you" is the hero's user: + Hand, unless the script says you ARE one of the things: then that being.
+5. (kind) Choose the ending: "ends: like the start" when the script ends well or in a circle (the last picture is the first one, and the trouble's face looks in again, so the video can run round), else "ends: changed" (the last line shows what the last words say; what is different now is visible in it, wherever it plays).
+
+CUTTING THE LINES
+6. (kind) One line = one thought of 2 to 8 words, 0.8 to 3 s. Break at the pause. A line over 3 s needs two changes: say the second in the idea or lay something on top. A 40 word script part holds about 8 to 10 lines.
+7. (kind) Every word stands in exactly one line, in order. A turning word ("but", "so", "then") opens the new line, it never ends the old one.
+8. (kind) Never two lines running with the same ability, unless the same being goes further in it or the others in it change.
+9. (kind) Change the DISTANCE: after two wide lines go close, inside, or to a sheet. COUNT the lines whose ability leaves inside or many: after three running, the next one shows the hero from outside (Route, Cut open, Step out, Beside others).
+10. (kind) The hero is seen again at least every third thought of the script; after a stay inside come back to it.
+
+SORT OF SENTENCE -> ABILITY
+| the sentence | call |
+|---|---|
+| opens with a danger or a change of the world | World turn, + Sign or + Watcher |
+| opens with a question or a plain statement | Stand, + Thought |
+| it has not / it cannot | Beside others (they have, they do); never an empty picture |
+| it is full of, it runs low | Cut open |
+| how it is within | Step inside, then Chain, Surround or Meet |
+| very many, very small | Pull back (after a line that leaves inside) |
+| from here to there; a way that is cut off | Route |
+| one thing does something to one other thing | Meet |
+| many do something to one | Surround |
+| something grows, swells or gets smaller by itself | Grow |
+| go there and back, travel | Route (to and fro) |
+| stop at, no more than | Cut open (stops at the mark), + Number tag if a number is said |
+| "never do that" / "do this instead" | the wrong act done to the hero, + Mark cross; the right act on the next line, + Mark tick |
+| a row that holds, stops or breaks | Chain |
+| it loses, drops or gets back its parts | Shed; for one part only: Stand with act go, or Meet |
+| more or less of the same than before | Split view (same being); Trial (two sorts under one force) |
+| one way works, the other fails | Sheet |
+| a step list is announced | Board; then + Step badge on the first line of each step |
+| something protects, or the protection goes | Cover |
+| a question | the asker with + Thought; the answer comes on the NEXT line by a cut |
+| the answer in one word, or "it is like a ..." | Stand in; the next line shows the real thing doing it (Open up, Route, Chain) |
+| "not", "never", against what was feared | Stand, + Sign that sinks or falls over |
+| waiting, sleeping, a long time | World turn to rest, or Time run |
+| a measure of size / a number | Size beside / + Number tag on the thing counted |
+| somebody says or advises something | that somebody as an "other": Meet or Beside others |
+
+WHAT MAKES IT GOOD
+11. (kind) The verb decides the picture, not the noun: "spins" shows spinning. Write in the idea WHO does WHAT, at most 6 words.
+12. (kind) The hero's mood follows the story: well, worried, in pain, clever, relieved. The trouble enjoys it. In every line at least one face reacts to what happens.
+13. (kind) The colours say how the hero is: harmed is greyed and cold, well is full and warm. Turn the world only when the script turns.
+14. (kind) Three to five lines carry a small joke of an everyday sort (a prop, a side creature, a job done by the wrong one). It never explains and never covers the act. Not in the line of the worst harm.
+15. (one) A list is planted as small pictures on the Board, and each picture comes back large in its own step. The same being or object must be recognisable both times.
+16. (kind) Without a list there is no Board and no badge. Two parts are two parts, do not make three.
+17. (kind) The stressed thing of a line is what it says new: the target is that being, not always the hero.
+18. (kind) Yellow belongs to the spoken word. Tick and cross appear only where something is judged, at most three times a video.
+
+JOINS
+19. (kind) A hard cut in the pause is the usual join. Only Step inside, Step out and Pull back travel; use them at most twice each.
+20. (kind) A thing keeps the form of its last line until a line changes it (what was shed stays shed). Write "form: <name>" in the settings when time jumps or goes back. A look back to before is allowed only with such a form.
+
+MISTAKES OF A WEAK PLAN
+21. Naming a picture ("shows the battery") without an act: every idea has a verb.
+22. The hero only stands and speaks: at most a quarter of the lines are Stand or Face close.
+23. A named thing left without a picture: go through the script's nouns at the end.
+24. The sign or trouble shown once and forgotten: it needs a second line.
+25. The answer shown in the question's line.
+26. A cause skipped: "A, so B" needs a line in which A does B.
+27. Numbers neither said nor in the facts: leave them out. A Number tag shows figures; that the caption says the same number is right.
+28. An ability bent to what it cannot do: write the need under missing: and call the nearest one.
+
+NOT COVERED: talk between several people, a real person's likeness, steps on a real screen, maps, exact charts. Report under missing:.
+
+FORM (an example about another subject; copy the form, never a value)
+hero: kettle
+trouble: scale
+sign: none
+ends: changed
+fact: kettle | a steel kettle | hero | bright, dull | script
+fact: scale | pale crust with a grin | trouble | thin, thick | script
+fact: kitchen | a shelf by a window | place | day | script
+Stand 1 4 | kettle | place: kitchen; act: wave; ground: closed | kettle greets the morning
+Surround 5 11 | kettle, scale | they: take; one: shrinks; form: dull | crust hugs it, steals its heat
++ Label 5 11 | scale | act: pops up | tag names the crust
+missing: none
+(line = Ability first last | target ids | settings | idea of at most 6 words. "place: <id>" once, then again only when the place changes. Numbers are word numbers. Leave a part empty but keep the bars. missing: is the last line.)
+
+LEARNED (video 1: dough that rises; each seen once, so (one) until a second video shows it again)
+(RULE: video 1 and video 2) The ABILITY decides the place, not "place:". What happens INSIDE the hero: call only abilities that leave inside or many (Surround, Chain, Pull back); what happens OUTSIDE: never those (video 2: a Surround set outside was drawn inside). Meet, Route and World turn were drawn in the outside place even with an inner place set.
+(one) World turn opens in the OLD look and turns during the line: never put it on the words that name the good result. Turn one line earlier; the result gets Stand or Beside others.
+(one) The last line shows the hero from OUTSIDE in its end state, never Step inside: that drew the hero whole within itself, looking as it did at the start.
+(one) A promised amount (double, half, twice) needs before and after in ONE picture where it comes true: Split view. Grow with a form name did not show the amount.
+(one) What happens to a crowd is shown on many (Surround, Chain), never on one large member: World turn on a crowd being drew a single giant.
+(one) Write "form:" again on EVERY line where a being is not in its first form (awake, dead, grown); left out, it fell back to the first. Asleep and dead must differ by more than closed eyes: say how in the fact.
+
+LEARNED (video 2: a thermos that keeps soup warm; each seen once, so (one))
+(one) Two beings a line, the two that act: Route and World turn left the third or second one out, and Route made its small travellers out of one of the two ends. Whoever the sentence needs must be one of the two; a traveller that is a being of its own gets a line of its own.
+(one) Cut open is only for HOW FULL a being is. "Blocks", "stops", "keeps in" is Meet (blocks), the blocker and the blocked: in Cut open both hung small on the edge of a jar.
+(one) "Almost none", "nothing there": never a line whose target is the missing thing; it stood there large and many. Show who needs it, waiting alone (Stand).
+(one) A Hand acts on a being that is already in the line under it. On one that was not, that being filled the frame and the line's own act was not seen.

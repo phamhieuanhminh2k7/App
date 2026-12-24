@@ -1,0 +1,240 @@
+{
+ "frames": 951,
+ "drawing": "../../drawings/sea_glass.py",
+ "colour": "lightblue",
+ "states": [
+  {
+   "at": 0,
+   "place": "low",
+   "ground": "paper",
+   "beside": [
+    "teaspoon"
+   ],
+   "speed": "normal"
+  },
+  {
+   "at": 46,
+   "knobs": {},
+   "speed": "snap"
+  },
+  {
+   "at": 79,
+   "place": "low",
+   "ground": "blue",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 85,
+   "knobs": {
+    "stream": 7,
+    "water": 8
+   }
+  },
+  {
+   "at": 134,
+   "place": "right",
+   "ground": "blue",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 151,
+   "knobs": {
+    "water": 8.5
+   }
+  },
+  {
+   "at": 176,
+   "knobs": {
+    "stream": 10
+   }
+  },
+  {
+   "at": 208,
+   "place": "small",
+   "ground": "night",
+   "beside": [],
+   "speed": "normal",
+   "label": "?"
+  },
+  {
+   "at": 208,
+   "knobs": {
+    "stream": 0,
+    "water": 7
+   }
+  },
+  {
+   "at": 292,
+   "place": "low",
+   "ground": "cream",
+   "beside": [],
+   "speed": "normal",
+   "label": ""
+  },
+  {
+   "at": 317,
+   "knobs": {
+    "rock": 10
+   }
+  },
+  {
+   "at": 334,
+   "knobs": {
+    "rock": 8.5
+   },
+   "speed": "snap"
+  },
+  {
+   "at": 372,
+   "place": "high",
+   "ground": "cream",
+   "beside": [
+    "pinch_of_salt"
+   ],
+   "speed": "normal"
+  },
+  {
+   "at": 375,
+   "knobs": {
+    "rock": 6.5,
+    "salt": 0.3
+   }
+  },
+  {
+   "at": 429,
+   "place": "low",
+   "ground": "cream",
+   "beside": [
+    "pinch_of_salt"
+   ],
+   "speed": "normal"
+  },
+  {
+   "at": 438,
+   "knobs": {
+    "stream": 6,
+    "water": 8.5
+   }
+  },
+  {
+   "at": 469,
+   "knobs": {
+    "salt": 1
+   }
+  },
+  {
+   "at": 553,
+   "place": "low",
+   "ground": "night",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 568,
+   "knobs": {
+    "stream": 0,
+    "rock": 0,
+    "vapour": 5
+   }
+  },
+  {
+   "at": 576,
+   "knobs": {
+    "water": 6.5
+   }
+  },
+  {
+   "at": 663,
+   "place": "right",
+   "ground": "night",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 669,
+   "knobs": {
+    "vapour": 10
+   }
+  },
+  {
+   "at": 680,
+   "knobs": {
+    "water": 0,
+    "salt": 1.3
+   }
+  },
+  {
+   "at": 715,
+   "place": "low",
+   "ground": "night",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 715,
+   "knobs": {
+    "vapour": 0
+   }
+  },
+  {
+   "at": 730,
+   "knobs": {
+    "salt": 2
+   }
+  },
+  {
+   "at": 763,
+   "place": "left",
+   "ground": "orange",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 784,
+   "knobs": {
+    "water": 7,
+    "vapour": 4,
+    "salt": 4
+   }
+  },
+  {
+   "at": 801,
+   "knobs": {
+    "water": 0,
+    "salt": 6
+   }
+  },
+  {
+   "at": 807,
+   "knobs": {
+    "salt": 10
+   }
+  },
+  {
+   "at": 829,
+   "place": "low",
+   "ground": "paper",
+   "beside": [
+    "pinch_of_salt"
+   ],
+   "speed": "normal",
+   "label": "SEA"
+  },
+  {
+   "at": 872,
+   "knobs": {
+    "water": 8.5,
+    "vapour": 0
+   }
+  }
+ ],
+ "acts": [
+  {
+   "do": "shake",
+   "at": 51,
+   "until": 80
+  }
+ ]
+}

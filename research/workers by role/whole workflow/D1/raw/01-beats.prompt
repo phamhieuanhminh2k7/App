@@ -1,0 +1,16 @@
+YOUR ROLE: beats. You write the EVENT LIST of the picture: what is SEEN to happen, on which word. 16 to 22 events, in order, every line 1 to 3 of them. JSON list: {"id": "ev_01", "line": 1, "word": "one word of that line", "owner": "bank"|"people"|"money"|"labels", "what": "one short sentence: what appears or changes"}. Owners: bank = the building, its door, its cash store; people = Mia and every other person, the queue; money = coins and notes that move, loans, houses, the central bank's cash, the protection; labels = written words and numbers (at most 8 events).
+
+THE SCRIPT (line number, then the sentence):
+1. Your bank keeps only ten of your hundred and lends the rest out.
+2. Mia deposits 100 at her bank, which keeps 10 and lends 90.
+3. This works because only a few people ask for their money at once.
+4. A loan cannot be called back quickly; the money sits in a business.
+5. A rumour says the bank may not have enough cash.
+6. Those who come first get everything, and later ones may get nothing.
+7. So everybody hurries, and Mia joins the growing line.
+8. The queue itself becomes news, and others see it and join.
+9. The bank runs out of cash and sells assets at a loss.
+10. Even a healthy bank can fail, and Mia may get nothing.
+11. The state repays deposits up to a limit, and a central bank lends cash.
+12. So there is no reason to run, and Mia keeps her money.
+Stressed words: {"1": "ten", "2": "10", "3": "once", "4": "sits", "5": "enough", "6": "everything", "7": "growing", "8": "news", "9": "assets", "10": "healthy", "11": "limit", "12": "reason"}

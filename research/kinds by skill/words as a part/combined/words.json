@@ -1,0 +1,150 @@
+{
+ "look": {
+  "font": "narrow",
+  "text": "cream",
+  "ground": "slate",
+  "gap": 26,
+  "colours": {
+   "cream": "#F7EEDC",
+   "slate": "#2F3B60",
+   "night": "#09090B",
+   "accent": "#FF5A1E",
+   "dim": "#7C87A6",
+   "ink": "#1A1B24"
+  }
+ },
+ "places": [
+  {
+   "id": "w1",
+   "screens": [
+    {
+     "poster": true,
+     "ground": "night",
+     "text": "cream",
+     "lines": [
+      {
+       "say": "They were",
+       "weight": 0.6
+      },
+      "not even",
+      {
+       "say": "*close.*",
+       "colour": "cream",
+       "in": "slam",
+       "weight": 2.2
+      }
+     ],
+     "camera": [
+      {
+       "do": "shake",
+       "at": "close"
+      }
+     ],
+     "acts": [
+      {
+       "do": "split",
+       "of": "close",
+       "at": "close+14",
+       "by": 70
+      }
+     ]
+    }
+   ],
+   "sounds": {
+    "close": "a dull heavy hit"
+   }
+  },
+  {
+   "id": "w2",
+   "screens": [
+    {
+     "ground": "night",
+     "poster": true,
+     "lines": [
+      "Those numbers",
+      "are from",
+      {
+       "row": "count",
+       "from": 2026,
+       "to": 2001,
+       "format": "{:.0f}",
+       "h": 430,
+       "at": "two",
+       "until": "one",
+       "over": 14,
+       "colour": "cream"
+      },
+      {
+       "say": "two thousand one.",
+       "colour": "dim"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w4",
+   "screens": [
+    {
+     "ground": "night",
+     "lines": [
+      {
+       "say": "The truth",
+       "size": 190
+      },
+      {
+       "say": "was",
+       "size": 190,
+       "in": "rise"
+      }
+     ],
+     "acts": [
+      {
+       "do": "dim",
+       "of": [
+        "The",
+        "truth"
+       ],
+       "at": "was"
+      }
+     ],
+     "shapes": [
+      {
+       "kind": "line",
+       "x": 58,
+       "y": 1236,
+       "x2": 58,
+       "y2": 445,
+       "thick": 10,
+       "colour": "dim",
+       "at": "start",
+       "in": "cut"
+      },
+      {
+       "kind": "line",
+       "x": 58,
+       "y": 445,
+       "x2": 968,
+       "y2": 445,
+       "thick": 10,
+       "colour": "dim",
+       "at": "start",
+       "in": "cut"
+      },
+      {
+       "kind": "line",
+       "x": 968,
+       "y": 445,
+       "x2": 968,
+       "y2": 1236,
+       "thick": 10,
+       "colour": "dim",
+       "at": "start",
+       "in": "cut"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "run": "3.2",
+ "fix": "c",
+ "wish_met": false,
+ "faults_left": [],
+ "forced": [],
+ "routed": "story",
+ "looked": [
+  "story",
+  "moves",
+  "camera",
+  "words"
+ ],
+ "changed": [
+  "story",
+  "moves",
+  "camera",
+  "words"
+ ],
+ "silent": {},
+ "clock": 88.73000001907349,
+ "kill2_moved": 4,
+ "dollars": 0.0107959,
+ "calls": 5
+}

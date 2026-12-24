@@ -1,0 +1,1 @@
+{"role": "planner", "model": "opus", "model_ids": ["claude-opus-5-6"], "in": 9510, "out": 3926, "cache_written": 0, "cache_read": 0, "dollars": 0.11656, "seconds": 36.38, "start": 1798119197.3, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}

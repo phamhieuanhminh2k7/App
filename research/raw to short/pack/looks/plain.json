@@ -1,0 +1,14 @@
+{
+ "name": "plain", "for": "the pack: cuts and subtitles, nothing else. Plain white letters with a dark rim; the person's settings change font, size, colour, place",
+ "pace": "natural",
+ "colours": {"text": "#FFFFFF", "edge": "#101010", "accent": "#FFD84A", "accent text": "#111111", "paper": "#EFE6D0", "ink": "#1B1B1F", "bad": "#E2402F"},
+ "type": {"font": "clean", "loud": "hand", "quiet": "hand", "case": "as said"},
+ "line": {"wobble": 5, "boil": 0, "rough": 0.7, "wide": 10, "passes": 1},
+ "motion": {"steps": 12, "in": "none", "out": "none", "in_frames": 3, "out_frames": 1, "turned": 3},
+ "surface": {"kind": "tape", "corner": 0, "shadow": 0, "torn": 6, "grain": 0.04},
+ "camera": {"punch": 1.1, "punch_in": "soft", "punch_frames": 10, "push": 1.05, "shake": 0, "drift": 0, "jump_zoom": 1.0},
+ "turns": {"jump": "cut", "take": "cut", "insert": "cut", "leave": "cut", "speed": "cut", "frames": 6, "every": 999},
+ "captions": {"style": "line", "font": "clean", "size": 70, "words": 6, "lines": 2, "place": "bottom", "stress": "none", "ground": "none", "edge": 0.1, "arrive": "group", "spoken": "full", "unspoken": "full", "max_chars": 24},
+ "limits": {"moves_a_minute": [0, 99], "still_at_most": 999, "inserts_share": 0, "things_at_once": 1},
+ "finish": {"grain": 0, "contrast": 1.0, "saturation": 1.0, "vignette": 0}
+}

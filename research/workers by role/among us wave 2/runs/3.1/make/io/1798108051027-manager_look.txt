@@ -1,0 +1,50 @@
+### PROMPT
+Six cheap workers each wrote one file; code joined them. This is the joined video as text (seconds, events, camera, words). You see no picture. Ask for up to three changes a viewer would notice as wrong or unclear, or none. None may break a rule of the order.
+Roles: map, cast, story, moves, camera, words.
+
+rooms: REACTOR, MEDBAY, NAVIGATION, LOWERENG, CAFETERIA, STORAGE, OXYGEN, ADMIN, WEAPONS; meeting room CAFETERIA
+crew: ALEX(red), BEN(blue), CARA(green), DEV(yellow), ELLA(purple), FINN(orange), GIA(pink), HUGO(cyan); impostor ALEX
+  0.0  camera: CAFETERIA mid
+  0.5  words until 4.5: "Impostor: ALEX (red)"
+  3.0  camera: map wide
+  5.0  words until 9.0: "Crew does tasks. Fill the bar!"
+  6.0  BEN does a task in STORAGE until 11
+  6.0  CARA does a task in MEDBAY until 12
+  6.0  camera: ['BEN', 'CARA'] mid
+  7.0  DEV does a task in OXYGEN until 13
+  8.0  FINN does a task in REACTOR until 13
+ 10.0  camera: ['DEV', 'FINN'] close
+ 12.0  lights off
+ 12.0  camera: map wide
+ 12.2  words until 14.8: "Lights out!"
+ 14.0  camera: ['ALEX', 'GIA'] close
+ 15.0  GIA killed in WEAPONS
+ 15.5  words until 18.5: "ALEX kills GIA in WEAPONS"
+ 18.0  lights on
+ 19.0  camera: HUGO mid
+ 19.0  words until 21.5: "Lights back on."
+ 22.0  HUGO finds the body
+ 22.0  camera: HUGO close
+ 22.5  words until 25.0: "HUGO finds GIA's body!"
+ 24.0  meeting; vote table
+ 24.0  camera: CAFETERIA mid
+ 25.5  words until 27.5: "Emergency meeting!"
+ 28.0  words until 31.0: "Everyone votes. Count them!"
+ 31.5  words until 33.5: "Who will be ejected?"
+ 36.0  BEN thrown out
+ 36.0  camera: BEN close
+ 36.5  words until 39.5: "BEN was not the impostor"
+ 41.0  camera: map wide
+ 43.0  camera: ['ALEX', 'ELLA'] close
+ 44.0  ELLA killed in LOWERENG
+ 44.5  words until 47.0: "ALEX kills ELLA in LOWERENG"
+ 50.0  ending card
+ 50.0  camera: map wide
+ 50.5  words until 54.5: "ALEX wins! The impostor survives."
+ 55.0  camera: ALEX mid
+
+Faults code still sees: none
+
+Answer only JSON: {"changes":[{"role":"words","change":"..."}]}
+### ANSWER
+{"changes":[{"role":"words","change":"Replace 'Who will be ejected?' (31.5-33.5) with a line that shows why BEN gets blamed, lasting until just before 36.0: \"ALEX lies: 'BEN did it!'\""},{"role":"words","change":"Add a line from 40.0 to 43.0, after BEN is thrown out, to show the game goes on and the real impostor is still free: \"ALEX is still free...\""},{"role":"words","change":"Change the ending line (50.5-54.5) so the win has a clear reason: \"Nobody suspects ALEX. The impostor wins!\""}]}

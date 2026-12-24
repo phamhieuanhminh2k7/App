@@ -1,0 +1,45 @@
+{
+ "faults_draft": [
+  {
+   "file": "route.json",
+   "type": "through wall",
+   "msg": "red is in or through a wall at t=2.9 at (635,895) (outside every room and corridor)"
+  }
+ ],
+ "repairs_making": [
+  "route"
+ ],
+ "faults_after_code": [],
+ "verdict": "OK",
+ "faults_made": [],
+ "faults_fix_first": [
+  {
+   "file": "shots.json",
+   "type": "camera fast",
+   "msg": "the view centre moves faster than 1500 units/s between t=13.3 and 14"
+  }
+ ],
+ "code_says_look_again": [
+  "camera"
+ ],
+ "fix_looked_again": [
+  "map",
+  "camera"
+ ],
+ "faults_fixed": [],
+ "make": {
+  "calls": 9,
+  "dollars": 0.06436,
+  "seconds": 243.9,
+  "manager_share": 0.69,
+  "max_input": 5312
+ },
+ "fix": {
+  "calls": 2,
+  "dollars": 0.00537,
+  "seconds": 65.2,
+  "manager_share": 0.0,
+  "max_input": 6099
+ },
+ "set": "G"
+}

@@ -1,0 +1,51 @@
+{
+ "faults_draft": [
+  {
+   "file": "map.json",
+   "type": "not joined",
+   "msg": "room lab is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)"
+  },
+  {
+   "file": "map.json",
+   "type": "not joined",
+   "msg": "room power is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)"
+  },
+  {
+   "file": "map.json",
+   "type": "not joined",
+   "msg": "room engine is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)"
+  },
+  {
+   "file": "map.json",
+   "type": "not joined",
+   "msg": "room store is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)"
+  }
+ ],
+ "repairs_making": [
+  "map"
+ ],
+ "faults_after_code": [],
+ "verdict": "OK",
+ "faults_made": [],
+ "faults_fix_first": [],
+ "code_says_look_again": [],
+ "fix_looked_again": [
+  "map"
+ ],
+ "faults_fixed": [],
+ "make": {
+  "calls": 9,
+  "dollars": 0.05726,
+  "seconds": 99.5,
+  "manager_share": 0.86,
+  "max_input": 4886
+ },
+ "fix": {
+  "calls": 1,
+  "dollars": 0.00349,
+  "seconds": 31.7,
+  "manager_share": 0.0,
+  "max_input": 4685
+ },
+ "set": "G"
+}

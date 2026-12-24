@@ -1,0 +1,1 @@
+{"changes": [{"kind": "text", "target": "label", "name": "paper", "moments": [17, 18, 19], "how": "the paper's number label reads 42x instead of 42", "amount": "normal", "word": null, "text": "42x", "old": "42", "state": null}], "assumed": ""}

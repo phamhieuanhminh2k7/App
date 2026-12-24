@@ -1,0 +1,14 @@
+{
+ "name": "W5a",
+ "faults": [
+  1,
+  0
+ ],
+ "final": 0,
+ "dollars": 0.26235758,
+ "own_dollars": 0.0037475800000000004,
+ "kit_dollars": 0.25861,
+ "calls": 7,
+ "minutes": 2.1176666617393494,
+ "types": []
+}

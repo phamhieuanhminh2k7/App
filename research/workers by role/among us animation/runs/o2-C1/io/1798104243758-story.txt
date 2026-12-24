@@ -1,0 +1,34 @@
+### PROMPT
+YOUR ROLE: story. You keep WHAT HAPPENS and at which second: task, kill, report, meeting, votes, ejection.
+You write: events.json.
+
+The files of others you build on:
+--- map.json ---
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":100,"w":600,"h":450},
+  {"id":"lab","name":"LAB","x":1400,"y":100,"w":500,"h":450},
+  {"id":"power","name":"POWER","x":100,"y":1100,"w":600,"h":500},
+  {"id":"engine","name":"ENGINE","x":1400,"y":1100,"w":500,"h":500},
+  {"id":"store","name":"STORE","x":100,"y":100,"w":500,"h":500}
+ ],
+ "corridors":[
+  {"id":"c_ms","x":510,"y":250,"w":280,"h":110},
+  {"id":"c_ml","x":1210,"y":250,"w":280,"h":110},
+  {"id":"door","x":300,"y":500,"w":110,"h":700},
+  {"id":"c_le","x":1600,"y":450,"w":110,"h":750}
+ ],
+ "vents":[{"room":"power","x":250,"y":1450},{"room":"engine","x":1650,"y":1350}]}
+
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: events.json. No other text.
+### ANSWER
+=== FILE events.json
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":3.0,"t1":6.1,"x":1600,"y":300}],
+ "kill":{"t":9.4,"killer":"red","victim":"blue"},
+ "report":{"t":13.2,"by":"yellow"},
+ "meeting":{"t":14.8,"room":"mess"},
+ "votes":[{"t":15.6,"who":"green","for":"red"},{"t":16.1,"who":"yellow","for":"red"},{"t":16.6,"who":"purple","for":"red"},{"t":17.1,"who":"red","for":"green"}],
+ "eject":{"t":17.8,"who":"red"},
+ "door":{"from":8.8,"to":12.2}}

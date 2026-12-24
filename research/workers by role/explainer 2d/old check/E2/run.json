@@ -1,0 +1,41 @@
+{
+ "name": "E2",
+ "set": "many",
+ "manager": "sonnet",
+ "first": 10,
+ "first_types": [
+  "ACT:bowlwater",
+  "ACT:person",
+  "ACT:pipewater",
+  "ACT:tankwater",
+  "FRAME:person",
+  "SUBTITLE:pipe",
+  "SUBTITLE:pipewater",
+  "TOUCH:bowlwater",
+  "WORDS:Bent pipe"
+ ],
+ "after1": 5,
+ "repaired1": [
+  "shell",
+  "pipewater",
+  "person",
+  "bowlwater",
+  "tankwater",
+  "labels"
+ ],
+ "after2": 2,
+ "repaired2": [
+  "bowlwater",
+  "person",
+  "labels"
+ ],
+ "look": {
+  "ok": false,
+  "role": "person",
+  "change": "In seconds 3.0\u20135.6 move the person's hand to touch the handle's outer end at about x 280\u2013300, y 400\u2013470 (the handle spans x 277\u2013504 at second 4, the person currently reaches only x 336), keeping it on the handle as it turns."
+ },
+ "after_look": 2,
+ "final": 2,
+ "minutes": 5.2667869329452515,
+ "roles": 9
+}

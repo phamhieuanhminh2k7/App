@@ -1,0 +1,10 @@
+# The stand-in answers of a free rehearsal: the data story's own, and for the parts answers with the mistakes real agents make (a place that is not there, a word left out, a row without its length)
+import json, os, sys, importlib.util
+HERE = os.path.dirname(os.path.abspath(__file__)); sp = importlib.util.spec_from_file_location("ds_stand_in", os.path.join(HERE, "..", "..", "data story", "app run", "stand_in.py")); M = importlib.util.module_from_spec(sp); sp.loader.exec_module(M)
+def answers():
+    A = M.answers(); A.pop("last.0", None); script = open(os.path.join(HERE, "..", "..", "data story", "from skill", "order norway", "script.txt"), encoding="utf-8").read().split("\n"); L = [l.split() for l in script if l.strip()]; put = lambda r, x: f"=== {r} ===\n" + (x if isinstance(x, str) else json.dumps(x)); ok = json.dumps({"issues": [], "feedback": "stand-in"})
+    pick = [k for k in (2, 4, 7) if k < len(L)]; P = [{"id": f"w{i}", "line": k + 1, "from": " ".join(L[k][:2]), "to": " ".join(L[k][:7][-2:]), "how": "insert", "why": "stand-in"} for i, k in enumerate(pick, 1)]
+    S = [{"id": f"w{i}", "screens": [{"poster": True, "lines": [" ".join(L[k][:3]), " ".join(L[k][3:7])], "acts": [{"do": "punch", "of": L[k][2]}]}]} for i, k in enumerate(pick, 1)]; look = {"font": "narrow", "ground": "dark", "text": "light", "colours": {"dark": "#0A0A0C", "light": "#F5EEDD", "accent": "#FF5A1E"}}
+    bad = json.loads(json.dumps(S)); bad[0]["screens"][0]["lines"][0] = "Wrong words"
+    return {**A, "real": [*A["real"], "part_free", "part_ground", "part_look", "part_join", "part_sound"], "alloc.0": [put("places", {"places": [{**P[0], "from": "Not there"}, *P[1:]]}), put("places", {"places": P})], "wordsmith.0": [put("words", {"look": look, "places": bad}), put("words", {"look": look, "places": S}), put("words", {"look": look, "places": S})], "wordeyes.0": ok,
+            "sound.0": [put("sound_ask", "SOUNDS\n- s1 | at 5 | thud"), put("sound_ask", "SOUNDS\n- s1 | at 5.0 | a heavy book falling shut | 0.4 s | strong | test\nMUSIC\n- m1 | 0 to 20 | slow strings, no drums | under the voice | test")], "last.0": ok}

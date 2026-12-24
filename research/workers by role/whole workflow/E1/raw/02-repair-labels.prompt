@@ -1,0 +1,220 @@
+YOUR ROLE: labels. You draw ONLY written labels and numbers, at most 8 short ones, in drawTop(g, t), where nobody else draws (top of the picture, y 90 to 420). One at a time: take a label away before the next. Answer with ONLY the JavaScript of your file. It defines `function draw(g, t) {...}` (and may define `function drawTop(g, t)` for things over everybody). Do not call scene(). Each of YOUR events (owner = your role) is drawn inside its own group g.at({ id: "ev_05" }, g => {...}), with nothing in that group before S.ev("ev_05") - 0.25 and something shown from then on. Never write a second as a number: every moment is S.ev(id), line(n).s or line(n).e plus or minus a little. Never call at() yourself. Use the colours of S.col, never a colour code of your own for the bank. Stay in your zone S.zone; nothing on y 1385 to 1515.
+
+THE SCRIPT (line number, then the sentence):
+1. Your bank can fail just because people think it will.
+2. Mia puts in 100, and her bank keeps 10 and lends 90.
+3. That works because usually only a few people want money back together.
+4. Loans sit in houses and businesses, so they cannot return quickly.
+5. Then a rumour makes some people fear the cash will run short.
+6. First in line get everything, later ones may get nothing.
+7. So Mia hurries, and so does everybody else.
+8. The queue itself becomes news, and people who see it join.
+9. The cash runs out, so the bank sells things fast at a loss.
+10. Now it can fail, even if it was healthy before.
+11. Deposit insurance means the state promises to repay you, up to a limit.
+12. A central bank can also lend your bank cash in a panic.
+13. Then Mia has no reason to run, and thinking cannot break her bank.
+THE EVENT LIST:
+[
+{
+"id": "ev_01",
+"line": 1,
+"word": "bank",
+"owner": "bank",
+"until": 13,
+"what": "The blue bank, about 600 wide and 600 high, stands from second 0 with its cash store window showing ten equal stacks of cash, and it shudders once to show it is under threat."
+},
+{
+"id": "ev_02",
+"line": 1,
+"word": "fail",
+"owner": "labels",
+"until": 1,
+"what": "A large label 'CAN IT FAIL?' at the top poses the threat."
+},
+{
+"id": "ev_03",
+"line": 2,
+"word": "puts",
+"owner": "money",
+"until": 2,
+"what": "A note marked 100, about 250 wide, flies from Mia at the lower left into the cash store, showing her money goes into the bank."
+},
+{
+"id": "ev_04",
+"line": 2,
+"word": "keeps",
+"owner": "bank",
+"until": 5,
+"what": "In the store window only one of ten stack places stays filled and nine are empty outlines, showing how little is kept."
+},
+{
+"id": "ev_05",
+"line": 2,
+"word": "lends",
+"owner": "money",
+"until": 3,
+"what": "Nine stacks of notes stream from the store to the right side, showing that 90 is lent out."
+},
+{
+"id": "ev_06",
+"line": 3,
+"word": "works",
+"owner": "labels",
+"until": 4,
+"what": "A label 'KEEPS 10 \u00b7 LENDS 90' appears at the top."
+},
+{
+"id": "ev_07",
+"line": 3,
+"word": "few",
+"owner": "people",
+"until": 3,
+"what": "On the street, one or two people about 260 high calmly receive a note at the door while Mia waits relaxed at the left, showing that few ask at once."
+},
+{
+"id": "ev_08",
+"line": 4,
+"word": "houses",
+"owner": "money",
+"until": 8,
+"what": "In the right zone a house and a shop, together about 340 wide and 500 high, take the lent cash inside and a lock closes on them, showing it cannot come back quickly."
+},
+{
+"id": "ev_09",
+"line": 5,
+"word": "rumour",
+"owner": "people",
+"until": 10,
+"what": "A whisper bubble passes between people on the street, and their faces and Mia's turn worried."
+},
+{
+"id": "ev_10",
+"line": 6,
+"word": "First",
+"owner": "people",
+"until": 6,
+"what": "At the door the first person walks off with a full money bag while the last one, at the right, holds an empty bag about 250 high with its mouth open, showing late comers may get nothing."
+},
+{
+"id": "ev_11",
+"line": 7,
+"word": "hurries",
+"owner": "people",
+"until": 10,
+"what": "Mia, anxious, runs toward the door and several others rush after her, forming a queue along the street to the right."
+},
+{
+"id": "ev_12",
+"line": 8,
+"word": "queue",
+"owner": "people",
+"until": 12,
+"what": "More people with phones see the queue and join until it fills the whole street width, showing the queue itself spreads the panic."
+},
+{
+"id": "ev_13",
+"line": 9,
+"word": "cash",
+"owner": "bank",
+"until": 11,
+"what": "The last stack in the store window vanishes and the store flashes empty."
+},
+{
+"id": "ev_14",
+"line": 9,
+"word": "sells",
+"owner": "money",
+"until": 10,
+"what": "The house and shop get a slashed price tag and shrink away, giving back only a small pile of cash about 250 wide, showing a sale at a loss."
+},
+{
+"id": "ev_15",
+"line": 10,
+"word": "fail",
+"owner": "bank",
+"until": 11,
+"what": "A big crack splits the bank front and a shutter drops over its door, showing even a healthy bank can fail."
+},
+{
+"id": "ev_16",
+"line": 11,
+"word": "insurance",
+"owner": "money",
+"until": 11,
+"what": "A large protective shield with a tick, about 320 wide and 400 high, appears in the right zone holding coins up to a marked limit line, showing the state's promise to repay."
+},
+{
+"id": "ev_17",
+"line": 11,
+"word": "insurance",
+"owner": "labels",
+"until": 11,
+"what": "A label 'DEPOSIT INSURANCE' appears at the top."
+},
+{
+"id": "ev_18",
+"line": 12,
+"word": "central",
+"owner": "money",
+"until": 13,
+"what": "The shield gives way to a central bank cash case, about 320 wide, in the right zone, which sends a thick stream of notes into the bank's store."
+},
+{
+"id": "ev_19",
+"line": 12,
+"word": "lend",
+"owner": "bank",
+"until": 13,
+"what": "The store window fills with stacks, the crack closes and the shutter lifts, showing the loan of cash rescues the bank."
+},
+{
+"id": "ev_20",
+"line": 12,
+"word": "central",
+"owner": "labels",
+"until": 12,
+"what": "A label 'CENTRAL BANK' appears at the top."
+},
+{
+"id": "ev_21",
+"line": 13,
+"word": "Mia",
+"owner": "people",
+"until": 13,
+"what": "Mia, smiling and about 270 high, steps out of the queue to her starting spot while the others calmly walk away, showing nobody needs to run."
+},
+{
+"id": "ev_22",
+"line": 13,
+"word": "reason",
+"owner": "labels",
+"until": 13,
+"what": "A label 'NO REASON TO RUN' appears at the top, answering the opening threat."
+}
+]
+
+===== your file as it is now =====
+function draw(g, t) {}
+
+function drawTop(g, t) {
+  const C = S.col;
+  const show = (id, str, size) => {
+    const a = S.ev(id);
+    const k = 0.9 + 0.1 * ease(t, a, a + 0.6);
+    g.at({ id, x: 540, y: 260 }, g => {
+      g.text(str, 0, 0, { size, color: C.ink, plate: C.paper, s: k });
+    });
+  };
+  show("ev_02", "CAN IT FAIL?", 110);
+  show("ev_06", "KEEPS 10 · LENDS 90", 80);
+  show("ev_17", "DEPOSIT INSURANCE", 90);
+  show("ev_20", "CENTRAL BANK", 120);
+  show("ev_22", "NO REASON TO RUN", 96);
+}
+
+===== end =====
+The joined video was checked and these faults are in YOUR file:
+- OVERLAP: the text "CENTRAL BANK" lies over the text "DEPOSIT INSURANCE" (second 50.4)
+-  CODE OWNS THE TIME: each group g.at({ id: "ev_05" }, ...) is shown and hidden by code from its word to the end of its last line, so draw your thing inside it with NO condition on t. Use ease(t, S.ev("ev_05"), S.ev("ev_05") + 0.6) only to move or grow it.
+Answer with your WHOLE corrected file, same form as asked.

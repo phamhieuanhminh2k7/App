@@ -1,0 +1,251 @@
+{
+ "video": "projects/cramming_opus_with_the_skill",
+ "state": "finished",
+ "credits": 149,
+ "seconds": 74.4,
+ "when": {
+  "cutter.0": {
+   "done": 0.0
+  },
+  "orchestrator.0": {
+   "done": 0.0
+  },
+  "sorter.0": {
+   "done": 0.0
+  },
+  "reader.0": {
+   "done": 0.0
+  },
+  "motion.0": {
+   "done": 0.0
+  },
+  "layout.0": {
+   "done": 0.0
+  },
+  "colour.0": {
+   "done": 0.0
+  },
+  "shapes.0": {
+   "done": 0.0
+  },
+  "timer.0": {
+   "done": 0.0
+  },
+  "dresser.0": {
+   "done": 0.0
+  },
+  "placer.0": {
+   "done": 0.0
+  },
+  "check_reader.0": {
+   "done": 0.0
+  },
+  "check_layout.0": {
+   "done": 0.0
+  },
+  "check_colour.0": {
+   "done": 0.0
+  },
+  "check_motion.0": {
+   "done": 0.0
+  },
+  "check_shapes.0": {
+   "done": 0.0
+  },
+  "check_picture.0": {
+   "done": 0.0
+  },
+  "code_check.0": {
+   "done": 0.0
+  },
+  "builder.0": {
+   "working": 0.0,
+   "done": 3.0
+  },
+  "film.0": {
+   "check": 0.0,
+   "working": 3.0,
+   "done": 74.4
+  }
+ },
+ "steps": {
+  "cutter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "29 units, 128 words, 46.11 s",
+   "error": ""
+  },
+  "orchestrator.0": {
+   "state": "done",
+   "credits": 130,
+   "seconds": 28,
+   "said": null,
+   "error": ""
+  },
+  "sorter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "called: reader (22), colour (4), motion (3), shapes (1), picture (16)",
+   "error": ""
+  },
+  "reader.0": {
+   "state": "done",
+   "credits": 3,
+   "seconds": 19,
+   "said": null,
+   "error": ""
+  },
+  "motion.0": {
+   "state": "done",
+   "credits": 3,
+   "seconds": 21,
+   "said": null,
+   "error": ""
+  },
+  "layout.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": null,
+   "error": ""
+  },
+  "colour.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 8,
+   "said": null,
+   "error": ""
+  },
+  "shapes.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 3,
+   "said": null,
+   "error": ""
+  },
+  "timer.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 8,
+   "said": null,
+   "error": ""
+  },
+  "dresser.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 11,
+   "said": null,
+   "error": ""
+  },
+  "placer.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 13,
+   "said": null,
+   "error": ""
+  },
+  "check_reader.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 7,
+   "said": "All 22 phrases match the director's key words and loud/quiet settings. The one change, phrase 17 now using \"promise\" instead of \"No\", still falls within the director's \"No promise\" key, so it is not a failure. Phrases 4, 6 and 16 stay quiet and the rest stay loud, as asked. The keep-visible notes belong to other agents and were not checked here.",
+   "error": ""
+  },
+  "check_layout.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": null,
+   "error": ""
+  },
+  "check_colour.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 10,
+   "said": "The colour table matches the director's lines for all four phrases: night for the dark night set at phrase 1, paper for the old paper of 1885 at phrase 6, blue for the bright, fresh answer at phrase 10, and cream for the warm morning at phrase 19. No clear failure was found, so no correction is needed.",
+   "error": ""
+  },
+  "check_motion.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 11,
+   "said": "Phrase 10 matches the director's line: it floods in, and the act splits on 'split'. Phrase 12 matches: the act repeats on 'hundreds' and the key word stays on screen. Phrase 18 has 'zoom' on enter and 'coming' as the key word with an empty act, so it holds. The act's 'in' is 'stretch' rather than 'zoom', because 'zoom' is not in the allowed list. That open guess is still with the owner: if he adds",
+   "error": ""
+  },
+  "check_shapes.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 2,
+   "said": "The shape for phrase 9 matches the director's line: the filling bar goes to 0.33 at 'third' and the rest stays empty. No changes needed.",
+   "error": ""
+  },
+  "check_picture.0": {
+   "state": "done",
+   "credits": 3,
+   "seconds": 16,
+   "said": "The picture tables hold against every director line in the order. Timing, piece choice, labels, marks and values match each phrase, including the 37% and 47% blocks, the '?' on the exam paper, and the book closing on 'Close' with no blur. The only open point is the unnamed row of squares in phrase 22, which has no count; the director's line does not give one, so the owner may add a number if he wa",
+   "error": ""
+  },
+  "code_check.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "0 faults in the tables",
+   "error": ""
+  },
+  "builder.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 14,
+   "said": "25 words twice or left over at first, 0 after repair; 0 other faults",
+   "error": ""
+  },
+  "film.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 267,
+   "said": "the film is made; waited 1 s for the lock, 69 s to make",
+   "error": ""
+  }
+ },
+ "says": [
+  [
+   "Reviewer of colour",
+   "The director asks for a dark night set, and the table gives \"night\", which matches; no failure here, but the entry is noted for completeness.\nI sent it back to Colour. Nothing for you to do."
+  ],
+  [
+   "Colour",
+   "I was sent this back and left my work as it is:\n- The director asks for a dark night set, and the table gives \"night\", which matches; no failure here, but the entry is noted for completeness.\nReviewer of colour looks at it once more."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 7 \"He learned lists of nonsense syllables.\": 'list' is not a word of the phrase\nI sent it back to Picture placer. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 17 \"No promise for your exam.\": the key 'No' is not a word of the phrase that can carry it\nI sent it back to Reader. Nothing for you to do."
+  ],
+  [
+   "Reviewer of motion",
+   "The director asks for the key word to come closer on 'coming' and then hold, but the act entry uses 'rise', which moves the word upward rather than toward the viewer.\nI sent it back to Motion. Nothing for you to do."
+  ],
+  [
+   "Motion",
+   "The reviewer asked for \"zoom\" on phrase 18 so the key word comes closer, but \"zoom\" is not in the allowed \"in\" list (pop, rise, drop, slam, left, right, stretch, letters). I used \"stretch\" as the nearest allowed value so the work can go on.\nI go on with my guess: Add \"zoom\" to the allowed \"in\" values"
+  ],
+  [
+   "Makes the film",
+   "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note."
+  ],
+  [
+   "Makes the film",
+   "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note."
+  ],
+  [
+   "Makes the film",
+   "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note."
+  ]
+ ]
+}

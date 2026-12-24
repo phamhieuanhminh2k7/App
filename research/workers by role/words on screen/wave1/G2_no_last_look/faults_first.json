@@ -1,0 +1,37 @@
+[
+ {
+  "type": "word not on its second",
+  "screen": 2,
+  "text": "screen 2: 'Tomorrow,' appears at frame 53, is spoken at 62"
+ },
+ {
+  "type": "big word not big",
+  "screen": 5,
+  "text": "screen 5: 'doubling.' is 399 points tall, the tallest other word on the screen 452; it must be at least 1.25 times that and at least 150 (put it alone on its line, stressed)"
+ },
+ {
+  "type": "word not on its second",
+  "screen": 6,
+  "text": "screen 6: 'On' appears at frame 247, is spoken at 256"
+ },
+ {
+  "type": "big word not big",
+  "screen": 7,
+  "text": "screen 7: 'million.' is 413 points tall, the tallest other word on the screen 402; it must be at least 1.25 times that and at least 150 (put it alone on its line, stressed)"
+ },
+ {
+  "type": "big word not big",
+  "screen": 8,
+  "text": "screen 8: 'full.' is 569 points tall, the tallest other word on the screen 579; it must be at least 1.25 times that and at least 150 (put it alone on its line, stressed)"
+ },
+ {
+  "type": "word not on its second",
+  "screen": 10,
+  "text": "screen 10: 'It' appears at frame 542, is spoken at 551"
+ },
+ {
+  "type": "big word not big",
+  "screen": 11,
+  "text": "screen 11: 'explodes.' is 415 points tall, the tallest other word on the screen 519; it must be at least 1.25 times that and at least 150 (put it alone on its line, stressed)"
+ }
+]

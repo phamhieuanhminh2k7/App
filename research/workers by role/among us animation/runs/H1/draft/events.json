@@ -1,0 +1,12 @@
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":4.0,"t1":8.0,"x":350,"y":1100}],
+ "kill":{"t":10.0,"killer":"red","victim":"blue"},
+ "report":{"t":13.0,"by":"yellow"},
+ "meeting":{"t":15.0,"room":"mess"},
+ "votes":[
+  {"t":16.0,"who":"yellow","for":"red"},
+  {"t":16.5,"who":"purple","for":"red"},
+  {"t":17.0,"who":"green","for":"red"},
+  {"t":17.5,"who":"red","for":"green"}
+ ],
+ "eject":{"t":18.5,"who":"red"}}

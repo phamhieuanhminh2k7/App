@@ -1,0 +1,8 @@
+39.7 s, 1191 pictures, 13 scenes of 1.5 to 4.7 s; movement 4.67 (mean change of a picture)
+6 things to look at:
+STOP AND GO  13.60-13.70 s  scene 5: "hero" stops in the middle of its way and goes on; keys() stops at every value: use glide()
+FLASH  13.63-13.70 s  scene 5: the whole picture is another one for a moment
+FLASH  14.33-14.40 s  scene 5: the whole picture is another one for a moment
+FLASH  15.03-15.10 s  scene 5: the whole picture is another one for a moment
+FLASH  15.73-15.80 s  scene 6: the whole picture is another one for a moment
+STOP AND GO  16.40-16.50 s  scene 6: "hero" stops in the middle of its way and goes on; keys() stops at every value: use glide()

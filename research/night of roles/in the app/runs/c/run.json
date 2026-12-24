@@ -1,0 +1,231 @@
+{
+ "video": "projects/cramming_sonnet_with_the_skill",
+ "state": "finished",
+ "credits": 90,
+ "seconds": 90.8,
+ "when": {
+  "cutter.0": {
+   "done": 0.0
+  },
+  "orchestrator.0": {
+   "done": 0.0
+  },
+  "sorter.0": {
+   "done": 0.0
+  },
+  "reader.0": {
+   "done": 0.0
+  },
+  "motion.0": {
+   "done": 0.0
+  },
+  "layout.0": {
+   "done": 0.0
+  },
+  "colour.0": {
+   "done": 0.0
+  },
+  "shapes.0": {
+   "done": 0.0
+  },
+  "timer.0": {
+   "done": 0.0
+  },
+  "dresser.0": {
+   "done": 0.0
+  },
+  "placer.0": {
+   "done": 0.0
+  },
+  "check_reader.0": {
+   "done": 0.0
+  },
+  "check_layout.0": {
+   "done": 0.0
+  },
+  "check_colour.0": {
+   "done": 0.0
+  },
+  "check_motion.0": {
+   "done": 0.0
+  },
+  "check_shapes.0": {
+   "done": 0.0
+  },
+  "check_picture.0": {
+   "done": 0.0
+  },
+  "code_check.0": {
+   "done": 0.0
+  },
+  "builder.0": {
+   "working": 0.0,
+   "done": 3.0
+  },
+  "film.0": {
+   "check": 0.0,
+   "working": 3.0,
+   "done": 90.8
+  }
+ },
+ "steps": {
+  "cutter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "29 units, 128 words, 46.11 s",
+   "error": ""
+  },
+  "orchestrator.0": {
+   "state": "done",
+   "credits": 74,
+   "seconds": 26,
+   "said": null,
+   "error": ""
+  },
+  "sorter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "called: reader (22), colour (4), motion (4), shapes (1), picture (18)",
+   "error": ""
+  },
+  "reader.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 13,
+   "said": null,
+   "error": ""
+  },
+  "motion.0": {
+   "state": "done",
+   "credits": 3,
+   "seconds": 24,
+   "said": null,
+   "error": ""
+  },
+  "layout.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": null,
+   "error": ""
+  },
+  "colour.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 4,
+   "said": null,
+   "error": ""
+  },
+  "shapes.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 4,
+   "said": null,
+   "error": ""
+  },
+  "timer.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 12,
+   "said": null,
+   "error": ""
+  },
+  "dresser.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 13,
+   "said": null,
+   "error": ""
+  },
+  "placer.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 9,
+   "said": null,
+   "error": ""
+  },
+  "check_reader.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 3,
+   "said": "Every phrase's key word matches the director's line, and each volume that the director states (loud or quiet) matches the table. Where the director gives no volume, the table's choice is not a conflict, so nothing needs changing.",
+   "error": ""
+  },
+  "check_layout.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": null,
+   "error": ""
+  },
+  "check_colour.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 5,
+   "said": "All four colour calls match the director's lines. Phrase 1 and phrase 21 use the deep night set, phrase 5 uses the cream old-paper set, and phrase 10 uses blue for the fresh bright set. Blue is a reasonable reading of 'fresh bright', so no change is needed.",
+   "error": ""
+  },
+  "check_motion.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 11,
+   "said": "All four phrases now match their director lines. Phrase 22 arrives with a sideways entrance on 'days.' and an empty act, so it ends still. Phrases 2, 5 and 10 were already correct and are unchanged.",
+   "error": ""
+  },
+  "check_shapes.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 6,
+   "said": "The shape for phrase 9 meets the director's line: the bar named 'work saved' fills to one third (0.33) and stops there, timed on the word 'third'. No change needed.",
+   "error": ""
+  },
+  "check_picture.0": {
+   "state": "done",
+   "credits": 3,
+   "seconds": 18,
+   "said": "The picture tables match the director's lines for all phrases. Each piece lands on its spoken word, and the names, question marks, values and fill counts fit. The earlier fix to the ring arrow label in phrase 8 is in place.",
+   "error": ""
+  },
+  "code_check.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "0 faults in the tables",
+   "error": ""
+  },
+  "builder.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 8,
+   "said": "33 words twice or left over at first, 0 after repair; 0 other faults",
+   "error": ""
+  },
+  "film.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 162,
+   "said": "the film is made; waited 25 s for the lock, 62 s to make",
+   "error": ""
+  }
+ },
+ "says": [
+  [
+   "Reviewer of picture",
+   "The dresser label is 'day later', but the director names the arrow 'one day later', so the word 'one' is missing.\nI sent it back to Picture dresser. Nothing for you to do."
+  ],
+  [
+   "Reviewer of motion",
+   "The director asks for a calm arrival, but the act gives the key word \"days.\" an entrance of \"rise\", which is a lifting movement, not a calm one.\nI sent it back to Motion. Nothing for you to do."
+  ],
+  [
+   "Makes the film",
+   "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note."
+  ],
+  [
+   "Makes the film",
+   "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note."
+  ]
+ ]
+}

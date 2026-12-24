@@ -1,0 +1,13 @@
+{"source": "Our World in Data, from Gapminder and UN IGME", "allow": ["100", "5", "1800", "1900", "1950", "2024"],
+ "beats": [
+ {"line": 1, "paper": "night", "title": "Children who\n*die before 5*", "picture": {"kind": "number", "value": "wrl.2024", "unit": "of 100", "note": "of 100 children, at 2024 death rates", "thing": "person", "say": "four"}},
+ {"line": 2, "paper": "cream", "title": "Around 1800", "picture": {"kind": "number", "value": "wrl.1800", "unit": "of 100", "note": "of 100 died before age 5", "thing": "person", "on": "forty-three"}},
+ {"line": 3, "paper": "slate", "title": "Of 100 children,\nhow many *died*", "picture": {"kind": "line", "hero": "wrl", "top": 50, "ticks": [20, 40], "stops": [{"year": 1800, "keep": true}, {"year": 1850, "on": "hardly"}, {"year": 1900, "on": "forty-one", "keep": true}, {"year": 1950, "on": "twenty-five", "keep": true}, {"year": 2024, "on": "four", "line": 6, "keep": true}]}},
+ {"line": 4, "paper": "slate", "title": "Of 100 children,\nhow many *died*", "picture": "same"},
+ {"line": 5, "paper": "slate", "title": "Then it *fell*", "picture": "same"},
+ {"line": 6, "paper": "slate", "title": "It did not\n*stop there*", "picture": "same"},
+ {"line": 7, "paper": "slate", "title": "Died before 5,\nof 100 born", "picture": {"kind": "columns", "bars": [{"name": "around 1800", "value": "wrl.1800", "on": "forty-three"}, {"name": "2024", "value": "wrl.2024", "on": "four", "hero": true}]}},
+ {"line": 8, "paper": "slate", "title": "Estimates,\nnot exact counts", "picture": {"kind": "line", "hero": "wrl", "top": 50, "ticks": [20, 40], "stops": [{"year": 1800, "keep": true}, {"year": 2024, "on": "estimates", "keep": true}], "marks": [{"kind": "band", "from": 1800, "to": 1900, "text": "roughest", "on": "oldest"}]}},
+ {"line": 9, "paper": "night", "title": "Still not zero", "picture": {"kind": "number", "value": "wrl.2024", "unit": "of 100", "note": "of 100 children, at 2024 death rates", "thing": "person", "say": "four"}},
+ {"line": 10, "paper": "cream", "title": "Then, and *now*", "picture": {"kind": "hundred", "thing": "person", "steps": [{"value": "wrl.1800", "note": "of 100 died, around 1800"}, {"value": "wrl.2024", "note": "of 100 died, in 2024", "on": "rarer"}]}}
+ ]}

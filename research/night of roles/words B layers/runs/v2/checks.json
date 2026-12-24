@@ -1,0 +1,14 @@
+{
+ "wrong": [],
+ "cross": [],
+ "notes": [
+  "screen 17: the line 'NO' is only a little word and stands giant: put it on the line of the next word",
+  "screen 19: 'TOMORROW.' is gone 13 frames after it is heard; 14 or more are good (put it on the next screen, or the next word with it)",
+  "screens 3 to 6 all come the same way (cut)",
+  "screens 4 to 7 all come the same way (cut)",
+  "screens 5 to 8 all come the same way (cut)",
+  "screens 10 to 13 all come the same way (cut)",
+  "screens 11 to 14 all come the same way (cut)",
+  "21 screens, 46.1 s, 128 words (voice Achird, gemini-3.8-flash-tts times), acts: lean, lift, punch, shake, split"
+ ]
+}

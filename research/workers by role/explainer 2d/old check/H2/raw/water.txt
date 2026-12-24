@@ -1,0 +1,60 @@
+```js
+function draw(g, t) {
+  const tankK = S.tankK(t);
+  const bowlK = S.bowlK(t);
+  const pipeK = S.pipeK(t);
+  const { x0, y0, x1, y1 } = S.geo.tank;
+  const topY = y0;
+  const botY = y1;
+  const surf = S.geo.surfaceY(tankK);
+
+  // Tank water: fills the tank box up to the surface, stays inside the tank.
+  g.at({ id: "tankwater" }, g => {
+    if (tankK > 0.001) {
+      g.shape([
+        [x0 + 6, surf],
+        [x1 - 6, surf],
+        [x1 - 6, botY - 6],
+        [x0 + 6, botY - 6]
+      ], { fill: S.col.water, line: 0 });
+    }
+  });
+
+  // Bowl water: fills the bowl from its bottom up to its level, inside the outline.
+  g.at({ id: "bowlwater" }, g => {
+    const pts = S.geo.bowl.points;
+    const bTop = S.geo.bowl.rimY;
+    const bBot = 1180;
+    const bowlSurf = bBot + 14 - bowlK * (bBot - bTop + 28);
+    if (bowlK > 0.001) {
+      g.level(g, pts, { k: bowlK, color: S.col.water });
+    }
+  });
+
+  // Pipe water: fills the trap pipe, starts inside the bowl bottom.
+  g.at({ id: "pipewater" }, g => {
+    const P = S.geo.pipe.points;
+    const T = track(P);
+    if (pipeK > 0.001) {
+      const steps = 40;
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const [x, y] = T.place(i / steps * pipeK);
+        pts.push([x, y]);
+      }
+      g.line(pts, { w: S.geo.pipe.w - 14, color: S.col.water, line: 0 });
+    }
+  });
+
+  // Tap stream: only while the tap is open.
+  g.at({ id: "tapflow" }, g => {
+    const k = S.tapOpen(t);
+    if (k > 0.001 && t >= 14.0 && t < 19.9) {
+      const tx = S.geo.tap.x;
+      const ty = S.geo.tap.y + 14;
+      const drop = surf;
+      g.line([[tx, ty], [tx, drop]], { w: 14, color: S.col.water, line: 0, draw: k });
+    }
+  });
+}
+```

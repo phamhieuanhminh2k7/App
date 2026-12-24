@@ -1,0 +1,36 @@
+function draw(g, t) {
+  const on = S.on(t);
+  const hot = S.hotK(t);
+  const shake = Math.sin(t * 90) * 2.5 * on;
+  const piston = Math.sin(t * 90) * 30 * on;
+
+  g.at({ x: 540, y: 1200, id: "compressor" }, g => {
+    // shadow on the ground
+    g.shape([[-200, 120], [200, 120], [215, 142], [-215, 142]], { fill: "rgba(0,0,0,.22)", line: 0 });
+
+    // housing: cold grey, warming to orange-red while the gas is hot
+    const body = tint("#5d6670", S.col.hot, hot * 0.35);
+    g.rect(shake, 0, 380, 220, { fill: [light(body), dark(body)], round: 30 });
+
+    // cooling fins
+    for (let i = 0; i < 6; i++) {
+      const x = -150 + i * 60 + shake;
+      g.line([[x, -90], [x, 90]], { w: 6, color: dark(body) });
+    }
+
+    // the crank gear that turns while running
+    gear(g, { x: -80 + shake, y: 0, r: 70, turn: t * on * 240 });
+
+    // piston rod moving up and down while running
+    g.rect(80 + shake, piston, 90, 40, { fill: "#b8c0c8", round: 8 });
+    g.rect(80 + shake, 0, 110, 170, { fill: null, line: 4, color: dark(body), round: 10 });
+
+    // ports where the pipes meet the box
+    g.circle(160, -110, 16, { fill: S.col.pipe });
+    g.circle(190, -20, 16, { fill: tint(S.col.pipe, S.col.hot, hot) });
+  });
+}
+
+function drawTop(g, t) {
+  g.label("motor", [540, 1200], [-170, -170], { at: at("6:compressor") });
+}

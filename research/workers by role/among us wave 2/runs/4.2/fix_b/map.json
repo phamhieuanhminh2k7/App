@@ -1,0 +1,137 @@
+{
+ "rooms": [
+  {
+   "name": "BRIDGE",
+   "col": 0,
+   "row": 0,
+   "props": [
+    "console",
+    "screen"
+   ]
+  },
+  {
+   "name": "NAV",
+   "col": 1,
+   "row": 0,
+   "props": [
+    "screen",
+    "wires"
+   ]
+  },
+  {
+   "name": "LAB",
+   "col": 2,
+   "row": 0,
+   "props": [
+    "tank",
+    "plant"
+   ]
+  },
+  {
+   "name": "ENGINE",
+   "col": 0,
+   "row": 1,
+   "props": [
+    "engine",
+    "wires"
+   ]
+  },
+  {
+   "name": "MEETING",
+   "col": 1,
+   "row": 1,
+   "props": [
+    "table",
+    "plant",
+    "screen"
+   ]
+  },
+  {
+   "name": "STORE",
+   "col": 2,
+   "row": 1,
+   "props": [
+    "crate",
+    "tank"
+   ]
+  },
+  {
+   "name": "REACTOR",
+   "col": 0,
+   "row": 2,
+   "props": [
+    "reactor",
+    "wires"
+   ]
+  },
+  {
+   "name": "MEDBAY",
+   "col": 1,
+   "row": 2,
+   "props": [
+    "bed",
+    "console"
+   ]
+  },
+  {
+   "name": "GARDEN",
+   "col": 2,
+   "row": 2,
+   "props": [
+    "plant",
+    "crate"
+   ]
+  }
+ ],
+ "links": [
+  [
+   "BRIDGE",
+   "NAV"
+  ],
+  [
+   "NAV",
+   "LAB"
+  ],
+  [
+   "BRIDGE",
+   "ENGINE"
+  ],
+  [
+   "NAV",
+   "MEETING"
+  ],
+  [
+   "LAB",
+   "STORE"
+  ],
+  [
+   "ENGINE",
+   "MEETING"
+  ],
+  [
+   "MEETING",
+   "STORE"
+  ],
+  [
+   "ENGINE",
+   "REACTOR"
+  ],
+  [
+   "MEETING",
+   "MEDBAY"
+  ],
+  [
+   "STORE",
+   "GARDEN"
+  ],
+  [
+   "REACTOR",
+   "MEDBAY"
+  ],
+  [
+   "MEDBAY",
+   "GARDEN"
+  ]
+ ],
+ "meeting": "MEETING"
+}

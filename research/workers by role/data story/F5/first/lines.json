@@ -1,0 +1,29 @@
+{
+ "lines": [
+  {
+   "text": "In twenty twenty-five, ninety-seven percent of Norway's new car sales were electric.",
+   "s": 0.3,
+   "e": 4.0
+  },
+  {
+   "text": "In twenty eleven, Norway's share of new car sales was one point four percent.",
+   "s": 4.3,
+   "e": 9.0
+  },
+  {
+   "text": "Norway went from twenty-two in twenty fifteen to seventy-five by twenty twenty.",
+   "s": 9.3,
+   "e": 13.0
+  },
+  {
+   "text": "Norway holds ninety-seven; China rises to fifty-three.",
+   "s": 13.3,
+   "e": 16.0
+  },
+  {
+   "text": "Worldwide, twenty-five percent of new cars sold were electric.",
+   "s": 16.3,
+   "e": 19.5
+  }
+ ]
+}

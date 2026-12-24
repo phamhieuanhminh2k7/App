@@ -1,0 +1,79 @@
+{
+ "anchors": {
+  "printed": 4,
+  "beat": 4,
+  "flat": 2,
+  "flat_until": 8,
+  "measure": 9,
+  "open": 13,
+  "folds": [
+   16,
+   18,
+   20,
+   21,
+   22,
+   24
+  ],
+  "side": 25,
+  "swing1": 26,
+  "swing2": 28,
+  "swing3": 29,
+  "finger_in": 32,
+  "beside_word": 34,
+  "finger_out": 38,
+  "press": 38,
+  "limp": 39,
+  "crouch": 42,
+  "throw": 43,
+  "tower_show": 61,
+  "grow1": 62,
+  "grow2": 67,
+  "space": 70,
+  "climb": 75,
+  "arrive": 82,
+  "moon_line": 80,
+  "dive": 83,
+  "number_off": 86,
+  "crease1": 92,
+  "crease2": 93,
+  "crease3": 94,
+  "fall_flat": 97,
+  "double1": 98,
+  "double2": 99,
+  "double3": 100,
+  "explode": 105,
+  "shrink": 113,
+  "near": 121,
+  "near_end": 125,
+  "last": 127
+ },
+ "labels": {
+  "print": "PAPER",
+  "side": "DOUBLES",
+  "beside": "FINGER",
+  "block": "FOLD 0",
+  "presser": "HANDS",
+  "towers": [
+   "HAND",
+   "YOU",
+   "HOUSE",
+   "TALLEST BUILDING"
+  ],
+  "big_number": "42",
+  "big": [
+   "EVERY",
+   "THING"
+  ],
+  "column": "FOLD"
+ },
+ "palette": {
+  "blue": "#1E37D8",
+  "deep": "#14259A",
+  "night": "#0D0F1C",
+  "paper": "#F2EEE6",
+  "ink": "#12131A",
+  "sun": "#FFD23F",
+  "edge": "#DDD5C3",
+  "line": "#A39B88"
+ }
+}

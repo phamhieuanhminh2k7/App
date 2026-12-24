@@ -1,0 +1,13 @@
+{
+ "note": "Take the name SOUTH AFRICA off the map, the voice already says it",
+ "answer": {
+  "changes": [
+   {
+    "call": 5,
+    "table": "letters",
+    "field": "letters",
+    "value": ""
+   }
+  ]
+ }
+}

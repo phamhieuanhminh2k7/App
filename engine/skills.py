@@ -4,8 +4,8 @@
 # changed outside the app opens but does not run. Every write is whole (a new file, then replaced) under the skill's lock.
 import os, re, sys, json, time, glob, uuid, copy, hmac, hashlib, ctypes
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
-import safe
-SKILLS = os.environ.get("SKILLS_HOME") or os.path.join(APP, "skills")
+import safe, places
+SKILLS = places.SKILLS
 LOCKS = os.path.join(SKILLS, ".locks"); KEYF = os.path.join(SKILLS, ".machine")
 MODELS = ("fable", "opus", "sonnet", "haiku"); EFFORTS = ("low", "medium", "high"); KEEP_HISTORY = 60; MAX_FILE = 4 << 20; MAIN = "main"
 class SkillError(ValueError): pass

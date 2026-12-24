@@ -1,0 +1,18 @@
+JOB (animation, upright 1080x1920, no sound):
+"60 seconds: rain, hills, reservoir, treatment works, water tower, 3 houses, a factory, a sewage plant, river. Level gauges at reservoir and tower, litres per day written: 900,000 in, 500,000 houses, 300,000 factory, 100,000 lost."
+It must also hold: water flows only along drawn pipes; a gauge rises when more comes in than goes out; the numbers add up; no number is on screen before the voice says it; every narrator line is shown inside its seconds; the camera shows what the line speaks of, large enough.
+
+NARRATOR (start-end seconds):
+1  0.0-4.5   "Every drop this town drinks starts as rain on the hills."
+2  4.5-9.0   "The rain runs down into the reservoir, and the level climbs."
+3  9.0-13.5  "Nine hundred thousand litres a day leave for the town."
+4  13.5-18.5 "At the treatment works the water is cleaned."
+5  18.5-23.0 "Pumps push it up into the water tower, and the tower fills."
+6  23.0-27.5 "Then the town wakes up, and three houses open their taps."
+7  27.5-32.0 "The houses drink five hundred thousand litres a day."
+8  32.0-37.0 "The factory takes three hundred thousand."
+9  37.0-42.0 "And one hundred thousand litres are lost from leaking pipes."
+10 42.0-47.0 "Dirty water from the houses and the factory runs to the sewage plant."
+11 47.0-52.0 "There it is cleaned again and goes back into the river."
+12 52.0-56.0 "Meanwhile the pumps refill the tower for tomorrow."
+13 56.0-60.0 "Nine hundred thousand in: five hundred, three hundred, and one hundred lost."

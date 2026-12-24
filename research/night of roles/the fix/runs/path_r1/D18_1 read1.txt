@@ -1,0 +1,1 @@
+{"changes": [{"kind": "size", "target": "thing", "name": "paper", "moments": [13], "how": "bigger", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The note means the paper in moment 13, where it is shown at small size, should be bigger."}

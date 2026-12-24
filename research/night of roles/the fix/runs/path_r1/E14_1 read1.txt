@@ -1,0 +1,1 @@
+{"changes": [{"kind": "remove", "target": "thing", "name": "black-and-white speaker", "moments": [5], "how": null, "amount": null, "word": null, "text": null, "old": null, "state": null}], "assumed": "The note at 13.0 s refers to the black-and-white speaker picture in moment 5, so it is removed from that moment."}

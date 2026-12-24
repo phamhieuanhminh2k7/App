@@ -1,0 +1,20 @@
+{
+ "name": "W2b",
+ "fix": "a",
+ "looked_again": [
+  "show",
+  "words"
+ ],
+ "named_by_code": [
+  "show",
+  "words"
+ ],
+ "dollars": 0.00034,
+ "model_seconds": 3.0,
+ "calls": 2,
+ "faults_before": 0,
+ "faults_after": 0,
+ "types": [],
+ "acts_lost": [],
+ "seconds_before_line12_changed": 0
+}

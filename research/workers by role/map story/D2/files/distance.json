@@ -1,0 +1,19 @@
+{
+ "things": [
+  {
+   "do": "measure",
+   "a": [
+    -9.14,
+    38.72
+   ],
+   "b": [
+    75.78,
+    11.25
+   ],
+   "text": "8,800 km",
+   "color": "#FFD84A",
+   "at": "India#2",
+   "until": "after line"
+  }
+ ]
+}

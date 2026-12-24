@@ -1,0 +1,10 @@
+Voice: Achird
+Style: Friendly and close, at a natural talking speed, like a friend who has been through exam night. Quiet and a little tired at the start, rising clearly on the two percentages, then warm and firm to the end.
+## Words
+One night. Every page. Stacked to the ceiling. You read until the words blur. It feels finished. But memory leaks. Around eighteen eighty-five, Hermann Ebbinghaus tested his own memory. He learned lists of nonsense syllables. One day later, he learned a list again. This time, he saved only about a third of the work. So split the stack. A little today. A little another day. Researchers combined hundreds of comparisons: learning in one block, or spread out in time. One block left about thirty-seven percent remembered. Spread out, about forty-seven percent. Those are averages. They come from word lists and similar. No promise for your exam. But your next one is coming. Open the book early. Close it. Come back tomorrow. Not one night. Give it more days.
+## Silences
+- after "But memory leaks.": 0.6
+- after "So split the stack.": 0.5
+- after "One block left about thirty-seven percent remembered.": 0.5
+- after "No promise for your exam.": 0.5
+- after "Give it more": 1.1

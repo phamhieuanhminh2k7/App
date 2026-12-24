@@ -1,0 +1,93 @@
+{
+ "tasks": [
+  {
+   "who": "BEN",
+   "room": "STORAGE",
+   "t0": 6,
+   "t1": 11
+  },
+  {
+   "who": "CARA",
+   "room": "MEDBAY",
+   "t0": 6,
+   "t1": 12
+  },
+  {
+   "who": "DEV",
+   "room": "OXYGEN",
+   "t0": 7,
+   "t1": 13
+  },
+  {
+   "who": "FINN",
+   "room": "REACTOR",
+   "t0": 8,
+   "t1": 13
+  }
+ ],
+ "lights": {
+  "off": 12,
+  "on": 18
+ },
+ "kill1": {
+  "t": 15,
+  "victim": "GIA",
+  "room": "WEAPONS"
+ },
+ "found": {
+  "t": 22,
+  "by": "HUGO"
+ },
+ "meeting": {
+  "t": 24
+ },
+ "votes": [
+  {
+   "t": 30,
+   "who": "ALEX",
+   "for": "CARA"
+  },
+  {
+   "t": 31.5,
+   "who": "BEN",
+   "for": "CARA"
+  },
+  {
+   "t": 33,
+   "who": "CARA",
+   "for": "ALEX"
+  },
+  {
+   "t": 34.5,
+   "who": "DEV",
+   "for": "BEN"
+  },
+  {
+   "t": 36,
+   "who": "ELLA",
+   "for": "BEN"
+  },
+  {
+   "t": 37.5,
+   "who": "FINN",
+   "for": "DEV"
+  },
+  {
+   "t": 39,
+   "who": "HUGO",
+   "for": "BEN"
+  }
+ ],
+ "eject": {
+  "t": 41,
+  "who": "BEN"
+ },
+ "kill2": {
+  "t": 49,
+  "victim": "ELLA",
+  "room": "LOWERENG"
+ },
+ "end": {
+  "t": 52
+ }
+}

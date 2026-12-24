@@ -1,0 +1,51 @@
+{
+ "rows": [
+  {
+   "name": "spoon",
+   "path": "runs\\d bees\\spoon.json",
+   "faults": [],
+   "first_faults": []
+  },
+  {
+   "name": "jar",
+   "path": "runs\\d bees\\jar again.json",
+   "faults": [],
+   "first_faults": [
+    "nothing moves between states 0 and 1: it jumps (use s as a continuous number, e.g. state(s,[v0,v1,v2]))"
+   ]
+  },
+  {
+   "name": "globe",
+   "path": "runs\\d bees\\globe.json",
+   "faults": [],
+   "first_faults": []
+  },
+  {
+   "name": "flowers",
+   "path": "runs\\d bees\\flowers.json",
+   "faults": [],
+   "first_faults": []
+  },
+  {
+   "name": "comb",
+   "path": "runs\\d bees\\comb again.json",
+   "faults": [],
+   "first_faults": [
+    "nothing moves between states 0 and 1: it jumps (use s as a continuous number, e.g. state(s,[v0,v1,v2]))"
+   ]
+  }
+ ],
+ "cost": {
+  "dollars": 0.0216103,
+  "model_seconds": 176.65,
+  "calls": 7,
+  "out_tokens": 40080
+ },
+ "per": {
+  "spoon": 0.00266,
+  "jar": 0.00327,
+  "globe": 0.00156,
+  "flowers": 0.005,
+  "comb": 0.00912
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "clay-rocket.png",
+  "picture": [
+   754,
+   1024
+  ],
+  "stands": [
+   319.9,
+   894.9
+  ],
+  "object": [
+   95,
+   63,
+   557,
+   928
+  ],
+  "faces": "almost straight at the viewer"
+ },
+ "turned": {
+  "file": "clay-rocket-turned.png",
+  "picture": [
+   822,
+   1024
+  ],
+  "stands": [
+   342.5,
+   871.4
+  ],
+  "object": [
+   115,
+   63,
+   503,
+   914
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

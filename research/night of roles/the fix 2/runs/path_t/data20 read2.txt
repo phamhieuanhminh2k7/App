@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "words", "items": ["i6"], "how": "replace the word poorest with lower income", "amount": "little", "when": "whole", "word": "poorest", "old": "poorest", "text": "lower income"} ], "assumed": "The note means the spoken word 'poorest' and its subtitle everywhere it appears, so the subtitle should read 'lower income' instead."}

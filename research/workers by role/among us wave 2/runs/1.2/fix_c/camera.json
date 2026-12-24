@@ -1,0 +1,90 @@
+{
+ "shots": [
+  {
+   "t": 0,
+   "look": "CANTEEN",
+   "zoom": "mid"
+  },
+  {
+   "t": 2.8,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 7.0,
+   "look": "OTTO",
+   "zoom": "close"
+  },
+  {
+   "t": 9.3,
+   "look": "YARA",
+   "zoom": "close"
+  },
+  {
+   "t": 11.8,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 14.8,
+   "look": "REX",
+   "zoom": "mid"
+  },
+  {
+   "t": 16.5,
+   "look": [
+    "REX",
+    "GUS"
+   ],
+   "zoom": "close"
+  },
+  {
+   "t": 19.2,
+   "look": "REX",
+   "zoom": "mid"
+  },
+  {
+   "t": 21.2,
+   "look": "BEA",
+   "zoom": "mid"
+  },
+  {
+   "t": 23.0,
+   "look": "BEA",
+   "zoom": "close"
+  },
+  {
+   "t": 25.0,
+   "look": "CANTEEN",
+   "zoom": "mid"
+  },
+  {
+   "t": 45.0,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 47.7,
+   "look": "REX",
+   "zoom": "mid"
+  },
+  {
+   "t": 50.5,
+   "look": [
+    "REX",
+    "KIKI"
+   ],
+   "zoom": "close"
+  },
+  {
+   "t": 53.3,
+   "look": "REX",
+   "zoom": "mid"
+  },
+  {
+   "t": 56.0,
+   "look": "map",
+   "zoom": "wide"
+  }
+ ]
+}

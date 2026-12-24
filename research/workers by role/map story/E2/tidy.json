@@ -1,0 +1,15 @@
+{
+ "run": "E2",
+ "before": 11,
+ "after": 7,
+ "seconds": 268,
+ "left": [
+  "tool: CUT OFF",
+  "tool: CAMERA TOO FAST at 14.0 s",
+  "tool: CAMERA TOO FAST at 14.1 s",
+  "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+  "tool: NOT IN THE PICTURE",
+  "ship runs over land",
+  "the moving ship is out of the picture"
+ ]
+}

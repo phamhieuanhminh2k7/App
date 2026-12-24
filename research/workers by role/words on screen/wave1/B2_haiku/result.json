@@ -1,0 +1,46 @@
+{
+ "name": "B2_haiku",
+ "cfg": {
+  "solo": "haiku"
+ },
+ "first_faults": 1,
+ "first_seconds": 64.5,
+ "made_faults": 2,
+ "made_types": {
+  "big word not big": 2
+ },
+ "first_types": {
+  "does not build": 1
+ },
+ "making_seconds": 127.6,
+ "making": {
+  "calls": 3,
+  "dollars": 0.0148666,
+  "manager": 0,
+  "seconds_work": 126.52,
+  "max_in": 5181,
+  "cache_read": 0
+ },
+ "review": "",
+ "fix_seconds": 22.4,
+ "fix": {
+  "calls": 1,
+  "dollars": 0.0026108999999999998,
+  "manager": 0,
+  "seconds_work": 21.15,
+  "max_in": 4854,
+  "cache_read": 0
+ },
+ "fix_faults": 2,
+ "fix_applied": true,
+ "fix_roles": [
+  "solo"
+ ],
+ "changed_elsewhere": 0,
+ "log": [
+  "first: 1 faults",
+  "make_repair1: 9 faults",
+  "make_repair2: 2 faults",
+  "fix: 2 faults"
+ ]
+}

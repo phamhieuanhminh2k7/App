@@ -1,0 +1,26 @@
+### PROMPT
+You hold one thing for the whole video: the CAMERA.
+=== FILE map.json (given, do not repeat)
+{"rooms":[{"name":"ENGINE","col":0,"row":0,"props":["engine","wires"]},{"name":"NAVIGATION","col":1,"row":0,"props":["console","screen"]},{"name":"WEAPONS","col":2,"row":0,"props":["crate","console"]},{"name":"STORAGE","col":0,"row":1,"props":["crate","tank"]},{"name":"MEETING","col":1,"row":1,"props":["table","screen"]},{"name":"LIFT","col":2,"row":1,"props":["wires","console"]},{"name":"MEDBAY","col":0,"row":2,"props":["bed","plant"]},{"name":"REACTOR","col":1,"row":2,"props":["reactor","wires"]},{"name":"OXYGEN","col":2,"row":2,"props":["plant","tank"]}],"links":[["ENGINE","NAVIGATION"],["NAVIGATION","WEAPONS"],["ENGINE","STORAGE"],["NAVIGATION","MEETING"],["WEAPONS","LIFT"],["STORAGE","MEETING"],["MEETING","LIFT"],["STORAGE","MEDBAY"],["MEETING","REACTOR"],["REACTOR","OXYGEN"],["LIFT","OXYGEN"]],"meeting":"MEETING"}
+=== FILE cast.json (given, do not repeat)
+{"crew":[{"name":"MARA","colour":"blue"},{"name":"KOJI","colour":"green"},{"name":"IVAN","colour":"yellow"},{"name":"NADIA","colour":"purple"},{"name":"LENO","colour":"orange"},{"name":"SORA","colour":"pink"},{"name":"TOBI","colour":"red"},{"name":"EMMA","colour":"cyan"}],"impostor":"TOBI"}
+=== FILE story.json (given, do not repeat)
+{"tasks":[{"who":"MARA","room":"ENGINE","t0":5,"t1":9},{"who":"IVAN","room":"STORAGE","t0":6,"t1":11},{"who":"NADIA","room":"REACTOR","t0":6,"t1":10},{"who":"LENO","room":"OXYGEN","t0":7,"t1":12}],"lights":{"off":14,"on":19},"kill1":{"t":17,"victim":"KOJI","room":"NAVIGATION"},"found":{"t":22,"by":"EMMA"},"meeting":{"t":24},"votes":[{"t":29,"who":"MARA","for":"IVAN"},{"t":30,"who":"IVAN","for":"TOBI"},{"t":31,"who":"NADIA","for":"IVAN"},{"t":32,"who":"LENO","for":"SORA"},{"t":33,"who":"SORA","for":"IVAN"},{"t":34,"who":"TOBI","for":"EMMA"},{"t":35,"who":"EMMA","for":"TOBI"}],"eject":{"t":37,"who":"IVAN"},"kill2":{"t":45,"victim":"LENO","room":"LIFT"},"end":{"t":50}}
+=== FILE moves.json (given, do not repeat)
+{"moves":[{"who":"EMMA","t":1.0,"room":"REACTOR"},{"who":"MARA","t":1.5,"room":"ENGINE"},{"who":"SORA","t":2.0,"room":"NAVIGATION"},{"who":"KOJI","t":3.0,"room":"NAVIGATION"},{"who":"LENO","t":3.5,"room":"OXYGEN"},{"who":"IVAN","t":4.0,"room":"STORAGE"},{"who":"NADIA","t":4.0,"room":"REACTOR"},{"who":"SORA","t":9.0,"room":"REACTOR"},{"who":"MARA","t":10.0,"room":"STORAGE"},{"who":"NADIA","t":11.0,"room":"OXYGEN"},{"who":"KOJI","t":11.0,"room":"ENGINE"},{"who":"IVAN","t":11.5,"room":"MEDBAY"},{"who":"TOBI","t":12.0,"room":"NAVIGATION"},{"who":"KOJI","t":13.5,"room":"NAVIGATION"},{"who":"TOBI","t":17.5,"room":"LIFT"},{"who":"EMMA","t":18.8,"room":"NAVIGATION"},{"who":"MARA","t":42.0,"room":"STORAGE"},{"who":"NADIA","t":42.0,"room":"STORAGE"},{"who":"SORA","t":42.0,"room":"NAVIGATION"},{"who":"EMMA","t":42.0,"room":"REACTOR"},{"who":"LENO","t":42.0,"room":"LIFT"},{"who":"TOBI","t":42.0,"room":"LIFT"}]}
+
+Write this file:
+FILE camera.json: {"shots":[{"t":<s>,"look":"map" | "<ROOM>" | "<name>" | ["<name>","<name>"],"zoom":"wide"|"mid"|"close"}, ...14 to 22 shots]}
+A shot lasts until the next one; the camera glides between them and follows a named person while he walks. Show: the meeting room then the whole
+map at the start; two or more tasks close while they are being done; close on impostor and victim at BOTH kills (start the shot 1 s before);
+close on the finder when he finds the body; the whole map while people spread out; change at least every 9 s (not needed during the meeting).
+
+Your file now:
+{"shots": [{"t": 0, "look": "MEETING", "zoom": "mid"}, {"t": 3, "look": "map", "zoom": "wide"}, {"t": 6, "look": ["MARA", "IVAN"], "zoom": "close"}, {"t": 8, "look": ["IVAN", "NADIA"], "zoom": "close"}, {"t": 11, "look": ["LENO", "NADIA"], "zoom": "mid"}, {"t": 14, "look": "WEAPONS", "zoom": "mid"}, {"t": 16, "look": ["TOBI", "KOJI"], "zoom": "close"}, {"t": 20, "look": "EMMA", "zoom": "close"}, {"t": 24, "look": "MEETING", "zoom": "mid"}, {"t": 30, "look": "MEETING", "zoom": "wide"}, {"t": 37, "look": "IVAN", "zoom": "mid"}, {"t": 42, "look": "map", "zoom": "wide"}, {"t": 44, "look": ["TOBI", "LENO"], "zoom": "close"}, {"t": 50, "look": "TOBI", "zoom": "mid"}]}
+
+The owner watched the video and says: "the kill should happen in another room".
+Another file was changed for this. Code now finds in yours:
+- at least 2 tasks must be seen close while they are done (at the middle of the task)
+Change only what these need. Answer with the whole file.
+### ANSWER
+{"shots": [{"t": 0, "look": "MEETING", "zoom": "mid"}, {"t": 3, "look": "map", "zoom": "wide"}, {"t": 5, "look": "ENGINE", "zoom": "close"}, {"t": 8, "look": "STORAGE", "zoom": "close"}, {"t": 10, "look": "map", "zoom": "wide"}, {"t": 13, "look": "WEAPONS", "zoom": "mid"}, {"t": 16, "look": ["TOBI", "KOJI"], "zoom": "close"}, {"t": 20, "look": "EMMA", "zoom": "close"}, {"t": 24, "look": "MEETING", "zoom": "mid"}, {"t": 30, "look": "MEETING", "zoom": "wide"}, {"t": 37, "look": "IVAN", "zoom": "mid"}, {"t": 42, "look": "map", "zoom": "wide"}, {"t": 44, "look": ["TOBI", "LENO"], "zoom": "close"}, {"t": 50, "look": "TOBI", "zoom": "mid"}]}

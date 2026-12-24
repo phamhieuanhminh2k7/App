@@ -6,7 +6,7 @@ import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, readdirSync, existsSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-const APP = resolve(new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), K = JSON.parse(readFileSync(join(APP, "cache", "breakdown", "app.json"), "utf8"));
+const APP = resolve(decodeURIComponent(new URL("..", import.meta.url).pathname).replace(/^\/([A-Za-z]:)/, "$1")), K = JSON.parse(readFileSync(join(APP, "cache", "breakdown", "app.json"), "utf8"));
 const HOME = join(APP, "research", "breakdown"), dir = mkdtempSync(join(tmpdir(), "boxes-shot-")), sleep = ms => new Promise(f => setTimeout(f, ms));
 const chrome = spawn("C:/Program Files/Google/Chrome/Application/chrome.exe", ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--mute-audio", "--no-first-run", "--hide-scrollbars", "--window-size=1600,900", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
 const kill = () => { try { spawn("taskkill", ["/T", "/F", "/PID", String(chrome.pid)], { stdio: "ignore", windowsHide: true }); } catch { } };

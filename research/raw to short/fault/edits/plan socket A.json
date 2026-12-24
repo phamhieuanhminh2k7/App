@@ -1,0 +1,90 @@
+{
+ "pace": "breaths",
+ "frame": "auto",
+ "fillers": true,
+ "repeats": true,
+ "keep": [
+  {
+   "from": "But watch this",
+   "to": "power off",
+   "near": 13.8,
+   "why": "the question: will it come back"
+  },
+  {
+   "from": "turn it back on",
+   "to": "boot-up process",
+   "near": 21.5,
+   "why": "attempt 1"
+  },
+  {
+   "at": [
+    32.1,
+    38.8
+   ],
+   "why": "the wait, the light, proved wrong"
+  },
+  {
+   "from": "this time I have",
+   "to": "different port",
+   "near": 45.4,
+   "why": "attempt 2: another port"
+  },
+  {
+   "at": [
+    58.2,
+    62.9
+   ],
+   "why": "the last seconds of the wait, green light"
+  },
+  {
+   "from": "Prove me wrong again",
+   "to": "cable is dodgy",
+   "near": 72.6,
+   "why": "the new suspicion"
+  },
+  {
+   "from": "Okay, we're trying",
+   "to": "short guy",
+   "near": 78.9,
+   "why": "attempt 3: another cable"
+  },
+  {
+   "at": [
+    87.25,
+    94.23
+   ],
+   "why": "the wait, no light"
+  },
+  {
+   "from": "no green lights",
+   "to": "no dice",
+   "near": 99.5,
+   "why": "it fails"
+  },
+  {
+   "from": "you won't believe",
+   "to": "180 degrees",
+   "near": 108.2,
+   "why": "attempt 4: the plug turned round"
+  },
+  {
+   "from": "this time it all",
+   "to": "came up",
+   "near": 118,
+   "why": "it works"
+  },
+  {
+   "from": "It's the cable direction",
+   "to": "cable direction",
+   "near": 120.8,
+   "why": "the answer"
+  },
+  {
+   "at": [
+    126.6,
+    131.55
+   ],
+   "why": "the rule to take home"
+  }
+ ]
+}

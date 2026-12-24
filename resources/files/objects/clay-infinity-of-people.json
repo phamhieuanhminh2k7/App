@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "clay-infinity-of-people.png",
+  "picture": [
+   1024,
+   550
+  ],
+  "stands": [
+   513.3,
+   302.9
+  ],
+  "object": [
+   87,
+   63,
+   935,
+   477
+  ],
+  "faces": "almost straight at the viewer"
+ },
+ "turned": {
+  "file": "clay-infinity-of-people-turned.png",
+  "picture": [
+   1024,
+   676
+  ],
+  "stands": [
+   500.8,
+   334.3
+  ],
+  "object": [
+   116,
+   63,
+   869,
+   567
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

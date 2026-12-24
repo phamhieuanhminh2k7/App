@@ -1,11 +1,11 @@
 # The crew: several cheap agents that build a video together. Who needs whose work is fixed in a flow (crew/flows/*.json), what each
 # agent is told in crew/agents/*.md. The app itself runs the flow: no model is paid for handing work around. Each agent is a small
 # Claude Code of its own that gets only what its job needs, so it stays cheap. What needs no thinking is done by code here.
-import os, io, re, sys, glob, json, math, time, uuid, shutil, base64, difflib, threading, subprocess
+import os, io, re, sys, glob, json, math, time, uuid, shutil, base64, difflib, threading, subprocess, hashlib
 from PIL import Image, ImageDraw, ImageFont
 from claude_info import environment
-import diary
-HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); HOME = os.path.join(APP, "crew"); OWN = os.path.join(APP, "cache", "crew_own.json")
+import diary, places, credits as C
+HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); HOME = os.path.join(APP, "crew"); OWN = os.path.join(places.STATE, "crew_own.json")
 AT_ONCE, ROOM = 4, 8.0                                                      # agents at the same time (each takes about 300 MB), and the most one run may be worth in dollars
 KEYS = ("title", "about", "model", "effort", "tools", "prompt")
 MODELS = ("haiku", "sonnet", "opus", "fable")
@@ -104,17 +104,32 @@ def _change(a):
     keep_own(d)
 
 # ---------- one agent at work ----------
+ALONE = "\n\nYou work alone and without the owner: never ask, decide. Nobody reads what you write while you work, so write nothing between the steps."
+LEAN = "\n\nYou have no tools. Answer with only what the message asks for, no preamble and no closing remarks."
 class Worker:
     """a small Claude Code that stays open, so it can be asked again without learning everything anew"""
     def __init__(self, who, a, server, program, heard):
-        self.heard, self.worth, self.use, self.last = heard, 0.0, {"new": 0, "read": 0, "out": 0}, ""; tools = ["mcp__editor__" + t for t in a["tools"]]
+        self.heard, self.worth, self.use, self.last = heard, 0.0, {"new": 0, "read": 0, "out": 0}, ""; self.settled, self.parts, self.part = (0.0, dict(self.use)), {}, None; tools = ["mcp__editor__" + t for t in a["tools"]]
+        lean, cache = bool(a.get("lean")), bool(a.get("cache"))              # lean: one question, one text back, no tools (engine/flow_work.py)
         mcp = {"mcpServers": {"editor": {"command": sys.executable.replace("pythonw.exe", "python.exe"), "args": [os.path.join(HERE, "tools.py")], "env": {"EDITOR_APP": server[0], "EDITOR_KEY": server[1], "EDITOR_WHO": who, "EDITOR_TOOLS": ",".join(a["tools"])}}} if tools else {}}
-        cmd = [program, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--model", a["model"], "--effort", a["effort"], "--system-prompt", a["prompt"] + "\n\nYou work alone and without the owner: never ask, decide. Nobody reads what you write while you work, so write nothing between the steps.",
+        cmd = [program, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--model", a["model"], "--effort", a["effort"], *self.told_as(who, a["prompt"] + (LEAN if lean else ALONE)),
                "--tools", "", "--mcp-config", json.dumps(mcp), "--strict-mcp-config", "--setting-sources", "", "--disable-slash-commands", "--no-session-persistence", "--max-turns", str(a.get("turns") or 24)]
         if tools: cmd += ["--allowedTools", ",".join(tools)]
-        env = environment(); env.update(MCP_TOOL_TIMEOUT="7200000", ENABLE_TOOL_SEARCH="0", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1"); place = os.path.join(APP, "cache", "crew"); os.makedirs(place, exist_ok=True)
+        env = environment(); env.update(MCP_TOOL_TIMEOUT="7200000", ENABLE_TOOL_SEARCH="0", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1")
+        if lean:                                                               # nothing it does not use: no project files, no side traffic, no thinking on Haiku, nothing written to be read again
+            env.update(CLAUDE_CODE_DISABLE_CLAUDE_MDS="1", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1")
+            if "haiku" in a["model"]: env["MAX_THINKING_TOKENS"] = "0"
+            if not cache: env["DISABLE_PROMPT_CACHING"] = "1"
+        place = os.path.join(places.STATE, "crew"); os.makedirs(place, exist_ok=True)
         self.p = subprocess.Popen(cmd, cwd=place, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", bufsize=1, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         self.asked = 0; threading.Thread(target=self._errors, daemon=True).start(); threading.Thread(target=self._watch, daemon=True).start()
+    def told_as(self, who, text):
+        """the system part, as the command takes it: a long one goes by a file (Windows: a command line has an end)"""
+        if len(text) < 20000: return ["--system-prompt", text]
+        place = os.path.join(places.STATE, "crew"); os.makedirs(place, exist_ok=True); f = os.path.join(place, f"system {hashlib.sha1(text.encode('utf-8')).hexdigest()[:12]}.txt")
+        if not os.path.isfile(f):
+            with open(f, "w", encoding="utf-8", newline="\n") as h: h.write(text)
+        return ["--system-prompt-file", f]
     def _watch(self):
         """an agent that says nothing for ten minutes is stuck: ended, so its job can be tried again"""
         while self.p.poll() is None:
@@ -136,11 +151,32 @@ class Worker:
             if o.get("type") == "result":
                 self.asked = 0
                 self.worth = o.get("total_cost_usd") or self.worth; m = list((o.get("modelUsage") or {}).values())
-                self.use = {"new": sum(x.get("cacheCreationInputTokens", 0) + x.get("inputTokens", 0) for x in m), "read": sum(x.get("cacheReadInputTokens", 0) for x in m), "out": sum(x.get("outputTokens", 0) for x in m)}
+                if m: self.use = {"new": sum(x.get("cacheCreationInputTokens", 0) + x.get("inputTokens", 0) for x in m), "read": sum(x.get("cacheReadInputTokens", 0) for x in m), "out": sum(x.get("outputTokens", 0) for x in m)}
+                self.settled, self.parts, self.part = (self.worth, dict(self.use)), {}, None
                 if o.get("is_error"): raise RuntimeError(str(o.get("result") or o.get("subtype"))[:300])
                 return o.get("result") or ""
-            self.heard(o)
-        raise RuntimeError(self.last or "it stopped")
+            self.count(o)
+            if o.get("type") != "stream_event": self.heard(o)
+        self.reckon(); raise RuntimeError(self.last or "it stopped")
+    def count(self, o):
+        """what the answer has used so far, message by message: the sum of Claude Code comes only with its end, and an agent that is stopped never gets there. The end puts the exact sum in its place"""
+        e = o.get("event") or {}; m = e.get("message") if e.get("type") == "message_start" else o.get("message") if o.get("type") == "assistant" else None
+        if m and m.get("id"): self.part = self.parts.setdefault(m["id"], {"model": m.get("model") or "", "use": {}, "letters": 0, "whole": False})
+        p = self.part
+        if not p: return
+        if e.get("type") == "content_block_delta": p["letters"] += sum(len((e.get("delta") or {}).get(k) or "") for k in ("text", "partial_json", "thinking")); return      # priced with the next message
+        for k, v in ((m or e).get("usage") or {}).items():
+            if isinstance(v, (int, float)): p["use"][k] = max(p["use"].get(k, 0), v)
+        if e.get("type") == "message_delta": p["whole"] = True
+        if m and not e and not p["whole"]: p["letters"] = max(p["letters"], len(json.dumps(m.get("content") or "", ensure_ascii=False)))
+        self.reckon()
+    def reckon(self):
+        dollars, use = self.settled[0], dict(self.settled[1])
+        for p in self.parts.values():
+            u = p["use"]; out = u.get("output_tokens", 0) if p["whole"] else max(u.get("output_tokens", 0), p["letters"] // 4)      # while it writes only its letters are known
+            dollars += diary.worth({p["model"]: {"inputTokens": u.get("input_tokens", 0), "cacheCreationInputTokens": u.get("cache_creation_input_tokens", 0), "cacheReadInputTokens": u.get("cache_read_input_tokens", 0), "outputTokens": out}}, one=True)
+            use["new"] += u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0); use["read"] += u.get("cache_read_input_tokens", 0); use["out"] += out
+        self.worth, self.use = dollars, use
     def close(self):
         if self.p.poll() is None: self.p.kill()
 
@@ -229,7 +265,7 @@ def game(state):
 # ---------- a run ----------
 class Run:
     def __init__(self, app, flow, given, program, title=""):
-        self.app, self.flow, self.given, self.program = app, flow, given, program; self.show = app.show; self.threads = []; self.id = time.strftime("%Y%m%d_%H%M%S"); self.dir = os.path.join(app.show.dir, "crew") if app.show else os.path.join(APP, "cache", "crew", "runs"); self.path = app.show.path if app.show else None; self.game = Game(self); self.video = app.name(); self.title = title or flow["name"]
+        self.app, self.flow, self.given, self.program = app, flow, given, program; self.show = app.show; self.threads = []; self.id = time.strftime("%Y%m%d_%H%M%S"); self.dir = os.path.join(app.show.dir, "crew") if app.show else os.path.join(places.STATE, "crew", "runs"); self.path = app.show.path if app.show else None; self.game = Game(self); self.video = app.name(); self.title = title or flow["name"]
         self.state, self.started, self.ended, self.report = "run", time.time(), None, ""; self.data, self.parts, self.answers, self.workers = {}, [], {}, {}; self.guard = threading.RLock(); self.room = threading.Semaphore(AT_ONCE); self.heavy = threading.Lock(); self.sent = 0; self.procs = set(); self.busy = True; self.gives = Gives(self); self.before = app.info.now(); self.percent = None
         self.steps = [s for s in flow["steps"]]; self.jobs = [self.job(s["id"], s, None) for s in self.steps if not s["each"]]; self.keep()
     def job(self, i, s, part):
@@ -567,7 +603,7 @@ class Run:
             moved = False
             for s in self.steps:                                             # parts are known after the setup
                 if s["each"] and self.parts and not any(j["step"] == s["id"] for j in self.jobs): self.jobs = sorted(self.jobs + [self.job(f"{s['id']}/{p['n']}", s, p) for p in self.parts], key=lambda j: [x["id"] for x in self.steps].index(j["step"])); moved = True
-            if sum(j["worth"] for j in self.jobs) > ROOM: raise RuntimeError(f"it has cost more than ${ROOM:.0f} worth of tokens, so it was stopped")
+            if sum(j["worth"] for j in self.jobs) > ROOM: raise RuntimeError(f"it has cost more than {C.show(C.credits(ROOM))}, so it was stopped")
             for j in self.jobs:
                 if j["id"] in started or j["state"] != "wait" or not self.ready(j): continue
                 s = next(x for x in self.steps if x["id"] == j["step"])
@@ -1333,7 +1369,7 @@ class PlanRun(Run):
     def _go(self):
         started = set()
         while self.state == "run":
-            if sum(j["worth"] for j in self.jobs) > ROOM: raise RuntimeError(f"it has cost more than ${ROOM:.0f} worth of tokens, so it was stopped")
+            if sum(j["worth"] for j in self.jobs) > ROOM: raise RuntimeError(f"it has cost more than {C.show(C.credits(ROOM))}, so it was stopped")
             if any(j["state"] == "failed" and j["kind"] == "layout" for j in self.jobs): raise RuntimeError(next(j["report"] for j in self.jobs if j["kind"] == "layout"))
             moved = False
             for j in self.jobs:

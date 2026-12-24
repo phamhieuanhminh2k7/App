@@ -1,0 +1,124 @@
+{
+ "faults_draft": [
+  {
+   "file": "map.json",
+   "type": "narrow",
+   "msg": "corridor door is narrower than 110 (100x120)"
+  },
+  {
+   "file": "map.json",
+   "type": "not joined",
+   "msg": "room lab is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)"
+  },
+  {
+   "file": "map.json",
+   "type": "not joined",
+   "msg": "room power is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)"
+  },
+  {
+   "file": "map.json",
+   "type": "not joined",
+   "msg": "room engine is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)"
+  },
+  {
+   "file": "map.json",
+   "type": "not joined",
+   "msg": "room store is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)"
+  },
+  {
+   "file": "shots.json",
+   "type": "camera fast",
+   "msg": "the view centre moves faster than 1500 units/s between t=12 and 12.5"
+  },
+  {
+   "file": "shots.json",
+   "type": "follow",
+   "msg": "at t=11.3 red at (463,1223) is not followed (view (1089,1717) zoom 0.92; from 8.5 to 12 red on screen, zoom 0.8 or more)"
+  },
+  {
+   "file": "words.json",
+   "type": "covers crew",
+   "msg": "label \"BLUE IS DOWN\" (y 150) covers green at t=11.9 (he is at screen y 196)"
+  }
+ ],
+ "repairs_making": [
+  "map",
+  "camera",
+  "words",
+  "camera"
+ ],
+ "faults_after_code": [],
+ "verdict": "OK",
+ "faults_made": [],
+ "faults_fix_first": [
+  {
+   "file": "route.json",
+   "type": "too fast",
+   "msg": "red moves 775 units/s between t=1 and t=1.294 (max 500)"
+  },
+  {
+   "file": "route.json",
+   "type": "too fast",
+   "msg": "blue moves 627 units/s between t=1 and t=1.768 (max 500)"
+  },
+  {
+   "file": "route.json",
+   "type": "shut door",
+   "msg": "red touches the shut door at t=11.5 at (1359,1877) (shut 9..12.5; door x 1100..1340, y 1850..1990)"
+  },
+  {
+   "file": "route.json",
+   "type": "shut door",
+   "msg": "yellow touches the shut door at t=12.2 at (1071,1921) (shut 9..12.5; door x 1100..1340, y 1850..1990)"
+  },
+  {
+   "file": "route.json",
+   "type": "shut door",
+   "msg": "purple touches the shut door at t=9.0 at (1070,1900) (shut 9..12.5; door x 1100..1340, y 1850..1990)"
+  },
+  {
+   "file": "words.json",
+   "type": "covers crew",
+   "msg": "label \"BLUE IS DOWN\" (y 300) covers green at t=10.6 (he is at screen y 222)"
+  },
+  {
+   "file": "words.json",
+   "type": "covers crew",
+   "msg": "label \"BODY FOUND\" (y 150) covers green at t=14.9 (he is at screen y 207)"
+  }
+ ],
+ "code_says_look_again": [
+  "route",
+  "words"
+ ],
+ "fix_looked_again": [
+  "map",
+  "route",
+  "words",
+  "route",
+  "camera",
+  "words"
+ ],
+ "faults_fixed": [
+  {
+   "file": "words.json",
+   "type": "covers crew",
+   "msg": "label \"BODY FOUND\" (y 150) covers green at t=14.9 (he is at screen y 207)"
+  }
+ ],
+ "make": {
+  "calls": 12,
+  "dollars": 0.09444,
+  "seconds": 645.8,
+  "manager_share": 0.67,
+  "max_input": 6066
+ },
+ "fix": {
+  "calls": 6,
+  "dollars": 0.02783,
+  "seconds": 290.9,
+  "manager_share": 0.0,
+  "max_input": 7242
+ },
+ "set": "G"
+}

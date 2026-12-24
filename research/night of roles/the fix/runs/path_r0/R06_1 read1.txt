@@ -1,0 +1,1 @@
+{"changes": [{"kind": "speed", "target": "thing", "name": "globe", "moments": [11, 12, 13, 14], "how": "slower", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The globe picture's movement during its four moments should be slowed down."}

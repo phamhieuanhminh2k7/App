@@ -1,0 +1,31 @@
+{
+ "wrong": [],
+ "found": {
+  "blank": [],
+  "lone_open": [],
+  "twice": [],
+  "word_on_word": [],
+  "thing_jump": [
+   314,
+   631,
+   632,
+   640,
+   729,
+   1146,
+   1288,
+   1289
+  ],
+  "word_on_thing": [
+   "118:FOLD",
+   "119:FOLD",
+   "261:DOUBLES",
+   "262:DOUBLES",
+   "1368:FOLDING.",
+   "1369:FOLDING.",
+   "1370:FOLDING."
+  ],
+  "no_word": []
+ },
+ "max_change": 49.280433654785156,
+ "frames": 1423
+}

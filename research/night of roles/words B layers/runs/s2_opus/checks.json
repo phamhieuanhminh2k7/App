@@ -1,0 +1,9 @@
+{
+ "wrong": [],
+ "cross": [],
+ "notes": [
+  "screen 8: 'UP.' is gone 11 frames after it is heard; 14 or more are good (put it on the next screen, or the next word with it)",
+  "screen 13: the line 'IT.' is only a little word and stands giant: put it on the line of the next word",
+  "14 screens, 31.9 s, 79 words (estimated, 2.6 words a second times), acts: lean, shake"
+ ]
+}

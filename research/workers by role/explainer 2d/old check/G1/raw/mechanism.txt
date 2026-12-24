@@ -1,0 +1,44 @@
+function rot(p, c, deg) {
+  const a = deg * Math.PI / 180;
+  const dx = p[0] - c[0], dy = p[1] - c[1];
+  return [c[0] + dx * Math.cos(a) - dy * Math.sin(a), c[1] + dx * Math.sin(a) + dy * Math.cos(a)];
+}
+
+function draw(g, t) {
+  const P = S.geo.handlePivot;
+  const hd = -25 * S.handleTurn(t);
+  const outer = rot(S.geo.handleEnd, P, hd);
+  const armTop = rot(S.geo.armEnd, P, hd);
+
+  const H = S.geo.flap.hinge;
+  const fd = 70 * S.flapUp(t);
+  const free = rot([H[0] - S.geo.flap.len, H[1]], H, fd);
+  const fb = rot([H[0] - S.geo.chainAtFlap, H[1]], H, fd);
+
+  const fx = S.geo.float.x;
+  const fy = S.floatY(t) - 12;
+  const TP = S.geo.tap.pivot;
+
+  g.at({ id: "handle" }, g => {
+    g.line([outer, armTop], { w: 14, color: S.col.metal });
+    g.circle(P[0], P[1], 14, { fill: S.col.metal });
+  });
+
+  g.at({ id: "chain" }, g => {
+    g.line([armTop, fb], { w: 10, color: S.col.chain });
+  });
+
+  g.at({ id: "flap" }, g => {
+    g.line([H, free], { w: S.geo.flap.thick, color: S.col.flap });
+    g.circle(H[0], H[1], 9, { fill: S.col.metal });
+  });
+
+  g.at({ id: "float" }, g => {
+    g.line([TP, [fx, fy]], { w: 8, color: S.col.metal });
+    g.circle(fx, fy, S.geo.float.r, { fill: S.col.float });
+  });
+
+  g.at({ id: "tap" }, g => {
+    g.line([[1000, 590], [930, 590], [S.geo.tap.spout[0], S.geo.tap.spout[1]]], { w: 22, color: S.col.metal });
+  });
+}

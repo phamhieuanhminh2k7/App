@@ -1,0 +1,1 @@
+{"ok": false, "role": "beats", "change": "Complete the truncated ev_18 description so it reads that Mia keeps her money in her hands while calm people stay near the bank, then close the JSON array so the file is valid."}

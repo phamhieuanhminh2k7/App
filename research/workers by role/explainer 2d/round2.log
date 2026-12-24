@@ -1,0 +1,24 @@
+E1 faults first 12 final 0 3.4 min
+C2 faults first 3 final 0 3.4 min
+C1 faults first 3 final 2 3.9 min
+D1 faults first 28 final 27 4.5 min
+G1 faults first 9 final 0 1.7 min
+E2 faults first 2 final 0 2.4 min
+D2 faults first 28 final 0 6.0 min
+G2 faults first 7 final 3 2.2 min
+F1 faults first 3 final 2 2.4 min
+F2 faults first 27 final 1 2.4 min
+F3 faults first 1 final 0 2.7 min
+C1 {'low_before': '0.16', 'faults_before': 2, 'roles': ['state'], 'new_faults_after_first_step': 0, 'faults_after': 2, 'low_after': '0.42', 'seconds': 24.7, 'dollars': 0.01651167, 'manager_dollars': 0.015283999999999999, 'calls': 2}
+B {'low_before': '0.12', 'faults_before': 9, 'roles': ['all'], 'faults_after': 5, 'low_after': '0.42', 'seconds': 24.8, 'dollars': 0.00168044, 'manager_dollars': 0, 'calls': 1}
+A {'low_before': '0.30', 'faults_before': 4, 'roles': ['all'], 'faults_after': 3, 'low_after': '0.53', 'seconds': 39.1, 'dollars': 0.049199, 'manager_dollars': 0, 'calls': 1}
+C2 {'low_before': '0.21', 'faults_before': 0, 'roles': ['sheet'], 'new_faults_after_first_step': 1, 'followers': ['state'], 'faults_after': 2, 'low_after': '0.44', 'seconds': 41.1, 'dollars': 0.0454802, 'manager_dollars': 0.042968, 'calls': 3}
+D1 {'low_before': 'none', 'faults_before': 27, 'roles': ['clock'], 'new_faults_after_first_step': 3, 'followers': ['motion'], 'faults_after': 28, 'low_after': 'none', 'seconds': 47.0, 'dollars': 0.02288132, 'manager_dollars': 0.015698, 'calls': 3}
+E1 {'low_before': '0.11', 'faults_before': 0, 'roles': ['sheet'], 'new_faults_after_first_step': 0, 'faults_after': 0, 'low_after': '0.43', 'seconds': 34.0, 'dollars': 0.051316, 'manager_dollars': 0.051316, 'calls': 2}
+G1 {'low_before': '0.12', 'faults_before': 0, 'roles': ['state'], 'new_faults_after_first_step': 0, 'faults_after': 0, 'low_after': '0.12', 'seconds': 26.9, 'dollars': 0.01481888, 'manager_dollars': 0.013738, 'calls': 2}
+D2 {'low_before': '0.21', 'faults_before': 0, 'roles': ['clock'], 'new_faults_after_first_step': 3, 'followers': ['clock'], 'faults_after': 0, 'low_after': '0.21', 'seconds': 43.3, 'dollars': 0.02168188, 'manager_dollars': 0.01615, 'calls': 3}
+G2 {'low_before': '0.19', 'faults_before': 3, 'roles': ['state'], 'new_faults_after_first_step': 0, 'faults_after': 3, 'low_after': '0.43', 'seconds': 25.5, 'dollars': 0.01494795, 'manager_dollars': 0.013906, 'calls': 2}
+F1 {'low_before': '0.02', 'faults_before': 2, 'roles': ['state'], 'new_faults_after_first_step': 0, 'faults_after': 2, 'low_after': '0.02', 'seconds': 32.3, 'dollars': 0.00216811, 'manager_dollars': 0.0006347, 'calls': 2}
+F2 {'low_before': '0.02', 'faults_before': 1, 'roles': ['state'], 'new_faults_after_first_step': 0, 'faults_after': 1, 'low_after': '0.44', 'seconds': 25.1, 'dollars': 0.00224297, 'manager_dollars': 0.0009099, 'calls': 2}
+E2 {'low_before': '0.17', 'faults_before': 0, 'roles': ['sheet'], 'new_faults_after_first_step': 1, 'followers': ['float'], 'faults_after': 1, 'low_after': '0.42', 'seconds': 54.4, 'dollars': 0.0482192, 'manager_dollars': 0.04460599999999999, 'calls': 3}
+F3 {'low_before': '0.01', 'faults_before': 0, 'roles': ['sheet'], 'new_faults_after_first_step': 0, 'faults_after': 0, 'low_after': '0.41', 'seconds': 26.3, 'dollars': 0.0029822, 'manager_dollars': 0.0029822, 'calls': 2}

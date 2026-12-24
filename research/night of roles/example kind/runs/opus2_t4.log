@@ -1,0 +1,216 @@
+{
+ "who": "opus",
+ "thing": "A two-hour Monday meeting for twelve secretly cost twenty-four hours of work a week, and fifteen minutes standing up replaced it.",
+ "rows": [
+  {
+   "m": 1,
+   "a": "words_beside",
+   "idea": "the sentence stacks beside his head, 'two' slanted",
+   "obj": null,
+   "big": null,
+   "slant": 8,
+   "at": "right",
+   "in": "cut",
+   "must": [
+    "'two' (8) is the only slanted word and appears on word 8",
+    "no number card and no object appears"
+   ]
+  },
+  {
+   "m": 2,
+   "a": "speaker_army",
+   "idea": "twelve grey figures stand in rows behind him under a giant 12",
+   "obj": "standing-man",
+   "big": 10,
+   "slant": null,
+   "at": "top",
+   "in": "flash",
+   "must": [
+    "the giant number reads '12' and appears on word 10",
+    "exactly 12 grey figures stand behind him on word 11"
+   ]
+  },
+  {
+   "m": 3,
+   "a": "punch_in",
+   "slant": 17,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 4,
+   "a": "word_behind",
+   "idea": "giant 'leadership' stands behind him",
+   "obj": null,
+   "big": 25,
+   "slant": null,
+   "at": "left",
+   "in": "cut",
+   "must": [
+    "'leadership' stands behind his head on word 25 or later, never earlier",
+    "the word stays readable on both sides of his head"
+   ]
+  },
+  {
+   "m": 5,
+   "a": "one_object",
+   "idea": "stacks of coins land under the huge word 'cost'",
+   "obj": "coin-stacks",
+   "big": 32,
+   "slant": null,
+   "at": "top",
+   "in": "whip",
+   "must": [
+    "the coin stacks land on word 32",
+    "no amount of money is shown"
+   ]
+  },
+  {
+   "m": 6,
+   "a": "talk",
+   "slant": 36,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 7,
+   "a": "counting_card",
+   "idea": "a card beside his face counts hours up from 2 to 24",
+   "obj": null,
+   "big": null,
+   "slant": 43,
+   "at": "left",
+   "in": "cut",
+   "must": [
+    "the card counts from 2 up to 24 and stands at '24 hours' on word 41",
+    "no red bar appears"
+   ]
+  },
+  {
+   "m": 8,
+   "a": "shape_of_many",
+   "idea": "many tiny grey figures form an infinity sign: it never stops",
+   "obj": "infinity-of-people",
+   "big": null,
+   "slant": 45,
+   "at": "top",
+   "in": "flash",
+   "must": [
+    "the infinity sign of figures is complete on word 46",
+    "no number is shown"
+   ]
+  },
+  {
+   "m": 9,
+   "a": "counting_card",
+   "idea": "the card returns and falls from 120 minutes to 15",
+   "obj": null,
+   "big": null,
+   "slant": 48,
+   "at": "left",
+   "in": "cut",
+   "must": [
+    "the card starts at '120 min' and starts falling on word 48",
+    "the card stands at '15 min' with a red bar on word 52"
+   ]
+  },
+  {
+   "m": 10,
+   "a": "one_object",
+   "idea": "one grey man rises upright beside the huge word 'standing'",
+   "obj": "standing-man",
+   "big": 53,
+   "slant": null,
+   "at": "left",
+   "in": "whip",
+   "must": [
+    "one grey man rises on word 53 and is fully upright on word 54",
+    "no chair or desk is on screen"
+   ]
+  },
+  {
+   "m": 11,
+   "a": "pop_tags",
+   "idea": "two small white tags pop up by his head",
+   "obj": null,
+   "big": null,
+   "slant": 58,
+   "at": "bottom",
+   "in": "cut",
+   "must": [
+    "a tag reading 'one thing' pops up on word 59",
+    "a tag reading 'stuck' pops up on word 62"
+   ]
+  },
+  {
+   "m": 12,
+   "a": "one_object",
+   "idea": "one grey phone stands under the huge word 'message'",
+   "obj": "phone-blank-screen",
+   "big": 68,
+   "slant": null,
+   "at": "top",
+   "in": "blur",
+   "must": [
+    "one grey phone stands on the page on word 68",
+    "the phone screen stays blank"
+   ]
+  },
+  {
+   "m": 13,
+   "a": "punch_in",
+   "slant": 73,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 14,
+   "a": "still_place",
+   "idea": "a dim office of desks with empty chairs, nobody there",
+   "obj": "desk-with-computer",
+   "big": null,
+   "slant": 78,
+   "at": "top",
+   "in": "blur",
+   "must": [
+    "the desks and empty chairs are on screen and no person is visible on word 78",
+    "'9:15' appears on word 81"
+   ]
+  },
+  {
+   "m": 15,
+   "a": "talk",
+   "slant": 86,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 16,
+   "a": "words_beside",
+   "idea": "the last words settle beside his head and hold still",
+   "obj": null,
+   "big": null,
+   "slant": 90,
+   "at": "right",
+   "in": "cut",
+   "must": [
+    "'cold' (90) is the only slanted word and appears on word 90",
+    "nothing moves in the words after word 90"
+   ]
+  }
+ ],
+ "mended": []
+}
+mended: []

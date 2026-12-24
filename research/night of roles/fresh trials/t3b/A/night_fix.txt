@@ -1,0 +1,38 @@
+THE ONE THING: in one night the crew of 5 puts out the fire at the bakery on Mill Street and saves the cat from its roof, and are home before midnight.
+You fill the night table: for each of the 13 narrator lines, how the story stands AT THE END of that line.
+The firefighters: R1 and R2 (red helmets), Y1 and Y2 (yellow), C (the white chief).
+THE LINES (number, start s, end s, text):
+1 0 4 Nine at night. The station is quiet: two trucks, five firefighters.
+2 4 9 Two red helmets, two yellow, and the chief in white.
+3 9 13.5 Then the alarm lamp starts to flash.
+4 13.5 18 One by one they slide down the pole.
+5 18 22.5 The map shows the way: the bakery on Mill Street is burning.
+6 22.5 27.5 Both trucks roll out and race across town.
+7 27.5 32 At the bakery, flames climb out of the windows.
+8 32 37 A yellow helmet joins the hose to the hydrant.
+9 37 42 Water on! The red helmets hit the fire, and it shrinks.
+10 42 46.5 But look: a cat is stuck on the roof.
+11 46.5 52 The chief climbs up and carries it down.
+12 52 56 The last flame is out.
+13 56 60 Before midnight they are home again.
+
+Fields of each row, only these names and values:
+ "line": 1..13
+ "R1","R2","Y1","Y2","C": "upstairs" | "truck" | "front" | "hydrant" | "roof"   (upstairs = at the station before the alarm; truck = sitting on their truck; front = on foot in front of the bakery; hydrant = on foot at the hydrant; roof = climbing to the bakery roof)
+ "trucks": "station" | "driving" | "bakery" | "home"   (driving = during this line they roll from the station to the bakery; home = back at the station)
+ "lamp": "off" | "flashing"
+ "hose": "none" | "joined"
+ "water": "off" | "on"
+ "fire": 0 | 1 | 2 | 3   (3 = biggest)
+Rules:
+- They stay upstairs until they slide down the pole; after it they are on their truck (also while driving).
+- The lamp flashes only from the line that says so, and stops when the trucks have left.
+- The hose is joined in the line that says so and before any water. Water only while the hose is joined.
+- The fire is 3 from line 1 (it is already burning; it is only shown later) and becomes smaller only from the line where water hits it, step by step, and is 0 in the line that says the last flame is out.
+- Only C ever goes to the roof, only in the line where the chief climbs.
+- Line 13: everybody is on a truck, trucks "home", hose none, water off.
+Check your answer against every rule before you give it. Answer with only JSON: {"rows":[13 rows],"note":""}
+
+YOUR FILE:
+{"rows":[{"line":1,"R1":"upstairs","R2":"upstairs","Y1":"upstairs","Y2":"upstairs","C":"upstairs","trucks":"station","lamp":"off","hose":"none","water":"off","fire":3},{"line":2,"R1":"upstairs","R2":"upstairs","Y1":"upstairs","Y2":"upstairs","C":"upstairs","trucks":"station","lamp":"off","hose":"none","water":"off","fire":3},{"line":3,"R1":"upstairs","R2":"upstairs","Y1":"upstairs","Y2":"upstairs","C":"upstairs","trucks":"station","lamp":"flashing","hose":"none","water":"off","fire":3},{"line":4,"R1":"truck","R2":"truck","Y1":"truck","Y2":"truck","C":"truck","trucks":"station","lamp":"flashing","hose":"none","water":"off","fire":3},{"line":5,"R1":"truck","R2":"truck","Y1":"truck","Y2":"truck","C":"truck","trucks":"station","lamp":"flashing","hose":"none","water":"off","fire":3},{"line":6,"R1":"truck","R2":"truck","Y1":"truck","Y2":"truck","C":"truck","trucks":"driving","lamp":"off","hose":"none","water":"off","fire":3},{"line":7,"R1":"front","R2":"front","Y1":"front","Y2":"front","C":"front","trucks":"bakery","lamp":"off","hose":"none","water":"off","fire":3},{"line":8,"R1":"front","R2":"front","Y1":"hydrant","Y2":"front","C":"front","trucks":"bakery","lamp":"off","hose":"joined","water":"off","fire":3},{"line":9,"R1":"front","R2":"front","Y1":"hydrant","Y2":"front","C":"front","trucks":"bakery","lamp":"off","hose":"joined","water":"on","fire":2},{"line":10,"R1":"front","R2":"front","Y1":"hydrant","Y2":"front","C":"front","trucks":"bakery","lamp":"off","hose":"joined","water":"on","fire":1},{"line":11,"R1":"front","R2":"front","Y1":"hydrant","Y2":"front","C":"front","trucks":"bakery","lamp":"off","hose":"joined","water":"on","fire":1},{"line":12,"R1":"front","R2":"front","Y1":"hydrant","Y2":"front","C":"front","trucks":"bakery","lamp":"off","hose":"joined","water":"off","fire":0},{"line":13,"R1":"truck","R2":"truck","Y1":"truck","Y2":"truck","C":"truck","trucks":"home","lamp":"off","hose":"none","water":"off","fire":0}],"note":""}
+ONE FAULT: line 11 (46.5-52 s, 'The chief climbs up and carries it down'): C is "front", so the chief never climbs. C in row 11 must be "roof". Change only what this needs, every other row stays letter for letter. Answer with the whole JSON.

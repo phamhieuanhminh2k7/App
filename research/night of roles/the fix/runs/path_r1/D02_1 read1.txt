@@ -1,0 +1,1 @@
+{"changes": [{"kind": "size", "target": "words", "name": null, "moments": [2], "how": "bigger", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The user corrected themselves, so they mean the words 'It is nothing.' in moment 2 should be bigger, not the paper."}

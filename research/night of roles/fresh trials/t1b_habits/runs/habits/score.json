@@ -1,0 +1,543 @@
+{
+ "title": "carried",
+ "times": "../../times.json",
+ "code": "../../stage.py",
+ "look": {
+  "font": "impact",
+  "colours": {
+   "accent": "#FFD84A",
+   "ink": "#16161A",
+   "paper": "#F3EEE2"
+  },
+  "ground": "#F3EEE2",
+  "text": "ink"
+ },
+ "screens": [
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    1070
+   ],
+   "lines": [
+    {
+     "say": "Get one",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "*percent*",
+     "colour": "#FF6A45",
+     "in": "rise"
+    },
+    {
+     "say": "better today",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "and nobody",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "will notice.",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/habits/track.json"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "percent",
+     "at": "percent+6"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    1070
+   ],
+   "lines": [
+    {
+     "say": "*Not*",
+     "colour": "#FF6A45",
+     "in": "stretch"
+    },
+    {
+     "say": "you, not",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "your friends.",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/habits/track.json"
+   },
+   "acts": [
+    {
+     "do": "strike",
+     "of": "friends.",
+     "at": "friends.+6",
+     "colour": "#FF6A45"
+    },
+    {
+     "do": "fade",
+     "of": "Not#1",
+     "at": "not#2-5",
+     "over": 4
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    1070
+   ],
+   "lines": [
+    {
+     "say": "It feels",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "like",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "*nothing.*",
+     "colour": "#FF6A45",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/habits/track.json"
+   },
+   "acts": [
+    {
+     "do": "lean",
+     "of": "nothing.",
+     "at": "nothing.+6",
+     "turn": -6
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "Do it again",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "tomorrow, on",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "*top*",
+     "colour": "#FF6A45",
+     "in": "rise"
+    },
+    {
+     "say": "of yesterday.",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/habits/track.json"
+   },
+   "acts": [
+    {
+     "do": "lift",
+     "of": "top",
+     "at": "top+6",
+     "dy": -40
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "And",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "*again.*",
+     "colour": "#FF6A45",
+     "in": "stretch"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/habits/track.json"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "again.",
+     "at": "again.+6"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "gap": 34,
+   "zone": [
+    90,
+    1050,
+    950,
+    1440
+   ],
+   "lines": [
+    {
+     "say": "After a month",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "you are a",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "*third*",
+     "colour": "#FFD84A",
+     "in": "pop"
+    },
+    {
+     "say": "better.",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/habits/track.json"
+   },
+   "acts": [
+    {
+     "do": "lift",
+     "of": "third",
+     "at": "third+6",
+     "dy": -40
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "gap": 34,
+   "zone": [
+    500,
+    340,
+    955,
+    1400
+   ],
+   "lines": [
+    {
+     "say": "After a year",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "you are not",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "*three*",
+     "colour": "#FFD84A",
+     "in": "pop"
+    },
+    {
+     "say": "times better.",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/habits/track.json"
+   },
+   "acts": [
+    {
+     "do": "strike",
+     "of": "three",
+     "at": "three+6",
+     "colour": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#B93A0B",
+   "text": "#16161A",
+   "gap": 34,
+   "zone": [
+    170,
+    560,
+    910,
+    1260
+   ],
+   "lines": [
+    {
+     "say": "You are",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "*thirty-seven*",
+     "colour": "#C8271A",
+     "in": "rise"
+    },
+    {
+     "say": "times",
+     "colour": "#16161A",
+     "in": "pop"
+    },
+    {
+     "say": "better.",
+     "colour": "#16161A",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/habits/track.json"
+   }
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#1E37D8",
+   "text": "#FFFFFF",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "The trick is",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "that each day",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    },
+    {
+     "say": "*grows*",
+     "colour": "#FFD84A",
+     "in": "stretch"
+    },
+    {
+     "say": "from the last one.",
+     "colour": "#FFFFFF",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/habits/track.json"
+   },
+   "acts": [
+    {
+     "do": "punch",
+     "of": "grows",
+     "at": "grows+6"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    1070
+   ],
+   "lines": [
+    {
+     "say": "So do not",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "look for a",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "*big*",
+     "colour": "#FF6A45",
+     "in": "pop"
+    },
+    {
+     "say": "day.",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/habits/track.json"
+   },
+   "acts": [
+    {
+     "do": "strike",
+     "of": "big",
+     "at": "big+6",
+     "colour": "#F2EEE6"
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "Protect the",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "*small*",
+     "colour": "#FF6A45",
+     "in": "rise"
+    },
+    {
+     "say": "one,",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/habits/track.json"
+   },
+   "acts": [
+    {
+     "do": "lift",
+     "of": "small",
+     "at": "small+6",
+     "dy": -40
+    }
+   ]
+  },
+  {
+   "poster": true,
+   "enter": "cut",
+   "ground": "#12131A",
+   "text": "#F2EEE6",
+   "gap": 34,
+   "zone": [
+    90,
+    300,
+    950,
+    750
+   ],
+   "lines": [
+    {
+     "say": "and do not",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "break the",
+     "colour": "#F2EEE6",
+     "in": "pop"
+    },
+    {
+     "say": "*chain.*",
+     "colour": "#FF6A45",
+     "in": "stretch"
+    }
+   ],
+   "paint": "carried",
+   "note": {
+    "track": "runs/habits/track.json"
+   }
+  }
+ ]
+}

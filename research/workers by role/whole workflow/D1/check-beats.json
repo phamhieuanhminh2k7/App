@@ -1,0 +1,31 @@
+{
+ "n": 0,
+ "faults": [],
+ "cues": [],
+ "events": [
+  "ev_01 line 1 \"ten\" 1.9s money: Ten coins stay in the bank's cash store while ninety coins drift out.",
+  "ev_02 line 2 \"Mia\" 5.6s people: Mia walks in and deposits a stack of coins.",
+  "ev_03 line 2 \"lends\" 9.7s money: Ninety coins leave the bank as a loan to a business.",
+  "ev_04 line 2 \"100\" 6.7s labels: A label reads 100 above Mia's stack.",
+  "ev_05 line 3 \"few\" 12.7s people: Only a few people step up to the counter.",
+  "ev_06 line 3 \"once\" 15.3s people: The rest of the crowd stays seated, calm.",
+  "ev_07 line 4 \"sits\" 19.7s money: The ninety coins sit locked inside a business building.",
+  "ev_08 line 5 \"rumour\" 21.7s labels: A speech bubble reads: the bank may fail.",
+  "ev_09 line 5 \"enough\" 24.3s bank: The cash store shows only a few coins, not enough.",
+  "ev_10 line 6 \"first\" 26.5s people: The first people at the counter receive full stacks.",
+  "ev_11 line 6 \"later\" 28.3s people: Later people get empty hands.",
+  "ev_12 line 7 \"hurries\" 31.4s people: Everyone runs to the door, Mia among them.",
+  "ev_13 line 7 \"growing\" 33.0s people: The line at the door grows longer and longer.",
+  "ev_14 line 8 \"news\" 35.8s labels: A headline BANK RUN flashes on a screen.",
+  "ev_15 line 8 \"join\" 37.8s people: Passers-by see the line and walk over to join.",
+  "ev_16 line 9 \"assets\" 41.9s money: The bank sells its houses cheaply, at a loss.",
+  "ev_17 line 10 \"healthy\" 44.6s bank: The building looks solid, then its door slams shut.",
+  "ev_18 line 10 \"nothing\" 47.9s people: Mia leaves the counter with empty hands.",
+  "ev_19 line 11 \"limit\" 51.7s labels: A label marks a ceiling on the repayment amount.",
+  "ev_20 line 11 \"central\" 52.7s money: A central bank's cash pours in to refill the store.",
+  "ev_21 line 12 \"reason\" 56.3s people: Mia calmly keeps her money, with no reason to run."
+ ],
+ "colours": {},
+ "texts": [],
+ "stills": []
+}

@@ -1,0 +1,7 @@
+THINGS: "things": [ {"do": ..., "at": word, "until": word (left out: stays to the end)}, ... ]
+- {"do":"dot","place":[lon,lat],"text":"Lisbon","side":"left","at":0}  a town mark with its name; "side" of the name: right left up down; "pulse": true makes it throb.
+- {"do":"label","text":"Africa","place":[lon,lat],"kind":"country"}  words on the map; kind: country (big capitals on land), sea (slanted, in water), tag (coloured sign), small.
+- {"do":"measure","a":[lon,lat],"b":[lon,lat],"text":"8,800 km","color":"black","at":"8,800","until":"after line"}  a ruler between two places; without "text" the real km is written.
+- {"do":"paint","who":["IN","PT"],"color":"orange","at":"India#3"}  colours whole countries (two-letter codes).
+- {"do":"icon","name":"flag","place":[lon,lat],"size":90,"color":"red"}  names: flag person question cross check ship anchor crown star.
+Rules: 1 to 3 words a label, at most 4 names at once, remove what is no longer spoken about ("until") so that names never lie on each other or on the subtitles. A sign never has the colour of the land under it.

@@ -1,0 +1,3 @@
+```json
+{"changes": [{"kind": "time", "target": "beside", "name": "finger", "moments": [9], "how": "earlier", "amount": "normal", "word": "Eight", "text": null, "old": null, "state": null}], "assumed": "The finger should appear a sentence before the seven folds line, starting on the word Eight in moment 8."}
+```

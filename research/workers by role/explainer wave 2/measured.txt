@@ -1,0 +1,10 @@
+W1a {'empty_mean': 0.19, 'empty_max': 0.23, 'stills_half_empty': 0, 'smallest': (262, 'food'), 'stills_piled': 0, 'stills_part_cut': 0, 'stills_part_under_subtitles': 0, 'pairs': []}
+W1b {'empty_mean': 0.16, 'empty_max': 0.18, 'stills_half_empty': 0, 'smallest': (192, 'thermostat'), 'stills_piled': 0, 'stills_part_cut': 0, 'stills_part_under_subtitles': 0, 'pairs': []}
+W2a {'empty_mean': 0.52, 'empty_max': 0.63, 'stills_half_empty': 2, 'smallest': (204, 'valve'), 'stills_piled': 0, 'stills_part_cut': 0, 'stills_part_under_subtitles': 0, 'pairs': []}
+W2b {'empty_mean': 0.53, 'empty_max': 0.65, 'stills_half_empty': 3, 'smallest': (206, 'thermostat'), 'stills_piled': 0, 'stills_part_cut': 0, 'stills_part_under_subtitles': 0, 'pairs': []}
+W3a {'empty_mean': 0.37, 'empty_max': 0.39, 'stills_half_empty': 0, 'smallest': (250, 'thermostat'), 'stills_piled': 10, 'stills_part_cut': 4, 'stills_part_under_subtitles': 0, 'pairs': ['thermostat+condenser', 'thermostat+evaporator']}
+W3b {'empty_mean': 0.27, 'empty_max': 0.3, 'stills_half_empty': 0, 'smallest': (127, 'thermostat'), 'stills_piled': 0, 'stills_part_cut': 0, 'stills_part_under_subtitles': 0, 'pairs': []}
+W4a {'empty_mean': 0.5, 'empty_max': 0.62, 'stills_half_empty': 2, 'smallest': (204, 'valve'), 'stills_piled': 0, 'stills_part_cut': 0, 'stills_part_under_subtitles': 0, 'pairs': []}
+W4b {'empty_mean': 0.56, 'empty_max': 0.64, 'stills_half_empty': 4, 'smallest': (206, 'thermostat'), 'stills_piled': 0, 'stills_part_cut': 0, 'stills_part_under_subtitles': 0, 'pairs': []}
+W5a {'empty_mean': 0.16, 'empty_max': 0.25, 'stills_half_empty': 0, 'smallest': (228, 'valve'), 'stills_piled': 0, 'stills_part_cut': 6, 'stills_part_under_subtitles': 5, 'pairs': []}
+W5b {'empty_mean': 0.22, 'empty_max': 0.3, 'stills_half_empty': 0, 'smallest': (241, 'thermostat'), 'stills_piled': 0, 'stills_part_cut': 8, 'stills_part_under_subtitles': 6, 'pairs': []}

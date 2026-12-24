@@ -1,0 +1,47 @@
+{
+ "rows": [
+  {
+   "name": "spoon",
+   "path": "runs\\a bees\\spoon.py",
+   "faults": [],
+   "first_faults": []
+  },
+  {
+   "name": "jar",
+   "path": "runs\\a bees\\jar.py",
+   "faults": [],
+   "first_faults": []
+  },
+  {
+   "name": "globe",
+   "path": "runs\\a bees\\globe.py",
+   "faults": [],
+   "first_faults": []
+  },
+  {
+   "name": "flowers",
+   "path": "runs\\a bees\\flowers.py",
+   "faults": [],
+   "first_faults": []
+  },
+  {
+   "name": "comb",
+   "path": "runs\\a bees\\comb.py",
+   "faults": [],
+   "first_faults": []
+  }
+ ],
+ "cost": {
+  "dollars": 0.15842,
+  "model_seconds": 106.06,
+  "calls": 5,
+  "out_tokens": 14134
+ },
+ "per": {
+  "spoon": 0.04712,
+  "jar": 0.02624,
+  "globe": 0.03886,
+  "flowers": 0.02751,
+  "comb": 0.0187
+ }
+}

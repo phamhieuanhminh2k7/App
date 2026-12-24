@@ -1,0 +1,24 @@
+A worker "word_behind" has submitted SETTINGS for the pieces below. You check them against the director's lines. Under each piece stands what it submitted.
+The settings it can give (code does all drawing, placing and timing):
+{"word": a short text}
+piece 1: words 0:For 1:two 2:years 3:I 4:was 5:the 6:only 7:one
+   the director wants: giant word 'only' stands behind the speaker, alone
+   MUST: 'only' appears behind his head on word 6, not before
+   MUST: his face stays uncovered
+   SUBMITTED SETTINGS: {"word": "only"}
+piece 8: words 37:It 38:actually 39:made 40:me 41:a 42:bottleneck.
+   the director wants: back in the dark room, giant 'bottleneck' behind him
+   MUST: 'bottleneck' appears behind him on word 42, not before
+   MUST: the whole word can be read
+   SUBMITTED SETTINGS: {"word": "bottleneck"}
+piece 13: words 64:I 65:wrote 66:the 67:answer 68:down, 69:once.
+   the director wants: giant 'once' lands behind the speaker
+   MUST: 'once' appears behind him on word 69, not before
+   SUBMITTED SETTINGS: {"word": "once"}
+piece 21: words 110:A 111:page 112:does.
+   the director wants: giant 'page' stands behind the speaker
+   MUST: 'page' appears behind him on word 111, not before
+   SUBMITTED SETTINGS: {"word": "page"}
+
+Refuse only a clear break: a thing on a wrong word number (more than 2 words off), a listed thing left out, a made-up fact, a wrong value. A line about looks, places or what else is on screen is not the worker's concern.
+Answer with only JSON: {"ok": true or false, "why": "one short line if false"}

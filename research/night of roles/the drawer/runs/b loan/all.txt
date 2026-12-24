@@ -1,0 +1,157 @@
+=== stack
+def draw(k, s, t, c):
+    W, H, base, x0 = 460, 140, 440, -40
+
+    def bundle(x, y, w, h, alpha=1):
+        k.rect(x, y, w, h, "ink", alpha=alpha, round=16)
+        k.rect(x, y, w - 24, h - 24, "second", alpha=alpha, round=8)
+        k.rect(x, y, w * 0.24, h - 24, "paper", alpha=alpha)
+        k.circle(x, y, h * 0.2, "ink", alpha=alpha)
+
+    def slab(x, y, w, h, alpha):
+        k.rect(x, y, w, h, "ink", alpha=alpha, round=10)
+        k.rect(x, y, w - 14, h - 12, "accent", alpha=alpha, round=6)
+
+    k.line(-440, base + 14, 440, base + 14, 24, "ink")
+    p = clamp(s - 2)
+    grow = soft(clamp(p / 0.35))
+    bundle(x0, base - H / 2, W, H)
+    top = base - H
+    for i, (start, h0, w0) in enumerate([(0, 28, W), (1, 38, W + 36)]):
+        q = clamp(s - start)
+        if q <= 0:
+            continue
+        h = lerp(h0, H, grow)
+        w = lerp(w0, W, grow)
+        x = x0 + lerp(i * 18, 5 * (i + 1) ** 2, grow)
+        land = top - h / 2
+        y = lerp(-420, land, q * q)
+        a = clamp(q * 4)
+        slab(x, y, w, h, a)
+        if grow > 0:
+            bundle(x, y, w, h, grow)
+        top -= h
+    for j in range(3):
+        q = clamp((p - 0.3 - 0.18 * j) / 0.34)
+        if q > 0:
+            i = j + 3
+            land = base - H * (i + 0.5)
+            bundle(x0 + 5 * i * i + math.sin(t * 1.5) * j * q, lerp(-425, land, q * q), W, H, clamp(q * 4))
+
+=== bracket
+def draw(k, s, t, c):
+    p = soft(clamp(s))
+    cx, w = 140, 560
+
+    k.rect(cx, 150, w, 500, "ink", round=20)
+    k.rect(cx, 150, w - 28, 472, "third", round=12)
+    k.rect(cx, 150, w - 28, 472, "accent", alpha=p, round=12)
+    k.rect(cx, 150, 130, 472, "paper")
+    k.circle(cx, 150, 48, "ink")
+
+    k.rect(cx, -150, w, 100, "ink", round=16)
+    k.rect(cx, -150, w - 28, 74, "accent", round=10)
+
+    x = -240
+    top = lerp(-100, -200, p)
+    thick = lerp(26, 46, p)
+    k.line(x, top, x, 400, thick, "paper")
+    k.line(x, 400, x + 70, 400, thick, "paper")
+    k.line(x, top, x + 70, top, thick, "paper")
+    if c["label"]:
+        k.text(c["label"], -385, (top + 400) / 2 + math.sin(t * 2) * 4, 100, "paper", alpha=p)
+
+=== plant
+def draw(k, s, t, c):
+    bob = math.sin(t * 1.6) * 4
+    p = clamp(s)
+    q = clamp(s - 1)
+    big = (0, -60 + bob)
+    mid = (220, -225 + bob)
+
+    def stem(a, b, part):
+        if part > 0:
+            k.line(a[0], a[1], b[0], b[1], 30, "second", part=part)
+
+    def coin(pos, r):
+        if r > 2:
+            k.circle(pos[0], pos[1], r, "ink")
+            k.circle(pos[0], pos[1], r * 0.88, "accent")
+            k.ring(pos[0], pos[1], r * 0.6, r * 0.6, r * 0.11, "paper")
+            k.rect(pos[0], pos[1], r * 0.18, r * 0.6, "paper", round=r * 0.08)
+
+    stem((0, 280), big, 1)
+    stem(big, mid, clamp(p / 0.6))
+    small = [
+        (big, (-300, -270)),
+        (big, (-320, 40)),
+        (mid, (30, -400)),
+        (mid, (390, -385)),
+        (mid, (380, -20)),
+    ]
+    for i, (a, b) in enumerate(small):
+        stem(a, (b[0], b[1] + bob), clamp((q - i * 0.07) / 0.45))
+
+    k.poly([(-160, 270), (160, 270), (115, 450), (-115, 450)], "third")
+    k.rect(0, 275, 370, 60, "third", round=14)
+    k.rect(0, 305, 320, 14, "ink", alpha=0.3)
+
+    coin(big, 130)
+    coin(mid, 90 * back(clamp((p - 0.5) / 0.5)))
+    for i, (a, b) in enumerate(small):
+        coin((b[0], b[1] + bob), 65 * back(clamp((q - i * 0.07 - 0.4) / 0.32)))
+
+=== snowball
+def draw(k, s, t, c):
+    melt = soft(clamp(s - 2))
+
+    def surf(x):
+        return 100 + 0.6 * x
+
+    hill = [(-500, surf(-500)), (500, surf(500)), (500, 500), (-500, 500)]
+    k.poly(hill, "second")
+    k.poly(hill, "paper", alpha=1 - melt)
+
+    sun = melt
+    if sun > 0:
+        y = lerp(-240, -310, sun) + math.sin(t) * 4
+        k.circle(230, y, 105 * sun, "accent", alpha=sun)
+        for i in range(8):
+            a = i * math.pi / 4
+            k.line(230 + 135 * sun * math.cos(a), y + 135 * sun * math.sin(a),
+                   230 + 170 * sun * math.cos(a), y + 170 * sun * math.sin(a),
+                   22, "accent", alpha=sun)
+
+    m = min(s, 2)
+    x = state(m, [-418, -10, 160])
+    y = state(m, [-196, -80, 150])
+    r = state(m, [48, 167, 335])
+
+    end = state(m, [-430, -90, 250])
+    wide = state(m, [22, 90, 120])
+    off = wide * 0.58
+    if end > -429:
+        k.line(-430, surf(-430) + off, end, surf(end) + off, wide, "third",
+               alpha=clamp(s * 3) * (1 - melt))
+
+    if melt > 0:
+        px = -350
+        pts = []
+        for i in range(24):
+            a = i * math.pi / 12
+            u = 105 * melt * math.cos(a)
+            v = 32 * melt * math.sin(a)
+            pts.append((px + u * 0.857 - v * 0.514, surf(px) + 30 + u * 0.514 + v * 0.857))
+        k.poly(pts, "third", alpha=melt)
+        k.line(px - 35, surf(px) + 12, px + 5, surf(px) + 36, 20, "paper", alpha=melt)
+
+    if melt < 1:
+        rr = r * (1 - melt)
+        cy = y + (r - rr) * 0.8
+        a = 1 - clamp((melt - 0.6) / 0.4)
+        k.circle(x, cy, rr, "ink", alpha=a)
+        k.circle(x, cy, rr * 0.91, "paper", alpha=a)
+        roll = state(m, [0, 4.2, 6.8])
+        for da, d, size in [(0, 0.55, 0.13), (2.2, 0.45, 0.09), (4.1, 0.6, 0.11)]:
+            k.circle(x + rr * d * math.cos(roll + da), cy + rr * d * math.sin(roll + da),
+                     rr * size, "third", alpha=a)

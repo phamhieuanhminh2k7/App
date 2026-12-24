@@ -1,0 +1,5 @@
+## part 1: enter
+{"1": "cut", "5": "cut", "12": "wipe", "20": "zoom", "23": "clear", "24": "clear"}
+
+## part 1: act
+{"1":{"in":"rise","do":"","of":"night."},"5":{"in":"slam","do":"fall","of":"leaks."},"12":{"in":"stretch","do":"split","of":"stack."},"20":{"in":"rise","do":"punch","of":"coming."},"23":{"in":"drop","do":"","of":"night."},"24":{"in":"rise","do":"","of":"days."}}

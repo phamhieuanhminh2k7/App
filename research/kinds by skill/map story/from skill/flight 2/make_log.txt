@@ -1,0 +1,8 @@
+research/kinds by skill/map story/from skill/flight 2/video.mp4: 1377 pictures, 45.9 s, made in 183 s
+research/kinds by skill/map story/from skill/flight 2/video.mp4
+   pictures 1377
+   steps [(5.3, 22.1), (10.1, 8.8), (36.83, 14.3), (44.0, 24.5)]
+   stutters [(26.17, 0.26), (32.97, 0.31), (33.37, 0.3)]
+   standing []
+   change a second [0.15, 0.14, 0.18, 0.54, 0.61, 0.91, 0.15, 0.16, 0.35, 3.09, 1.34, 0.11, 0.22, 0.11, 0.23, 2.57, 1.69, 1.38, 1.74, 3.27, 1.58, 0.27, 0.28, 1.31, 1.58, 1.73, 0.77, 3.98, 0.26, 0.12, 0.12, 0.12, 1.1, 0.88, 1.63, 3.21, 0.65, 0.26, 0.11, 0.12, 0.37, 0.14, 0.27, 0.91, 0.79, 0.19]
+DONE: research/kinds by skill/map story/from skill/flight 2/video.mp4, 1377 pictures; 0 faults left; look at "research/kinds by skill/map story/from skill/flight 2/video sheet.jpg" (taken from the video itself)

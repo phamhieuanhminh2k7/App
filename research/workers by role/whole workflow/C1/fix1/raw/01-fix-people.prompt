@@ -1,0 +1,263 @@
+YOUR ROLE: people. You draw ONLY people: Mia (group id "mia", visible from second 0, she goes through the whole video, her face changes) and the others (group id "people"), the queue. Answer with ONLY the JavaScript of your file. It defines `function draw(g, t) {...}` (and may define `function drawTop(g, t)` for things over everybody). Do not call scene(). Each of YOUR events (owner = your role) is drawn inside its own group g.at({ id: "ev_05" }, g => {...}), with nothing in that group before S.ev("ev_05") - 0.25 and something shown from then on. Never write a second as a number: every moment is S.ev(id), line(n).s or line(n).e plus or minus a little. Never call at() yourself. Use the colours of S.col, never a colour code of your own for the bank. Stay in your zone S.zone; nothing on y 1385 to 1515.
+
+THE SCRIPT (line number, then the sentence):
+1. Why would a healthy bank run out of money?
+2. Mia deposits 100 dollars, and the bank keeps only 10.
+3. But that money sits in somebody's house, and nobody can pull it back today.
+4. This works because few people ask for money at once.
+5. But a loan cannot be called back quickly; it sits in a house.
+6. Then a rumour says the bank may lack cash.
+7. Mia hears it and fears losing her savings.
+8. First come, first paid; latecomers may get nothing, so everyone hurries.
+9. The queue itself becomes news, and Mia joins it.
+10. The bank runs out of cash and sells things fast at a loss.
+11. So even a healthy bank can fail.
+12. Deposit insurance: the state repays you up to a limit.
+13. A central bank can lend cash, so there is no reason to run.
+14. Mia stays calm: a healthy bank fails only when everyone runs at once.
+THE EVENT LIST:
+[
+{
+"id": "ev_01",
+"line": 1,
+"word": "healthy",
+"owner": "bank",
+"what": "The bank building stands solid, glowing in the morning light."
+},
+{
+"id": "ev_02",
+"line": 2,
+"word": "Mia",
+"owner": "people",
+"what": "Mia walks up to the bank and deposits a stack of 100 coins."
+},
+{
+"id": "ev_03",
+"line": 2,
+"word": "keeps",
+"owner": "money",
+"what": "Of the 100 coins, 10 slide into the bank's cash store."
+},
+{
+"id": "ev_04",
+"line": 3,
+"word": "sits",
+"owner": "money",
+"what": "The other 90 coins leave the cash store and settle inside a house as a loan."
+},
+{
+"id": "ev_05",
+"line": 3,
+"word": "somebody's",
+"owner": "people",
+"what": "A house owner appears, holding the loaned money."
+},
+{
+"id": "ev_06",
+"line": 4,
+"word": "few",
+"owner": "people",
+"what": "Only two people stand at the counter asking for money."
+},
+{
+"id": "ev_07",
+"line": 5,
+"word": "cannot",
+"owner": "money",
+"what": "The loan coins turn into a house and stay locked there."
+},
+{
+"id": "ev_08",
+"line": 6,
+"word": "rumour",
+"owner": "labels",
+"what": "A speech bubble appears reading: the bank has no cash."
+},
+{
+"id": "ev_09",
+"line": 6,
+"word": "bank",
+"owner": "bank",
+"what": "The bank building gets a thin crack down its front."
+},
+{
+"id": "ev_10",
+"line": 7,
+"word": "Mia",
+"owner": "people",
+"what": "Mia turns, looks worried, and walks toward the door."
+},
+{
+"id": "ev_11",
+"line": 7,
+"word": "fears",
+"owner": "money",
+"what": "Mia's coins flicker and shake as she clutches them."
+},
+{
+"id": "ev_12",
+"line": 8,
+"word": "First",
+"owner": "people",
+"what": "The first person in line gets paid and walks away smiling."
+},
+{
+"id": "ev_13",
+"line": 8,
+"word": "nothing",
+"owner": "labels",
+"what": "A sign appears reading: NOTHING LEFT for late ones."
+},
+{
+"id": "ev_14",
+"line": 9,
+"word": "news",
+"owner": "labels",
+"what": "A headline flashes: BANK IN TROUBLE."
+},
+{
+"id": "ev_15",
+"line": 9,
+"word": "joins",
+"owner": "people",
+"what": "Mia joins a long queue stretching out the bank door."
+},
+{
+"id": "ev_16",
+"line": 10,
+"word": "runs",
+"owner": "bank",
+"what": "The cash store empties and the bank door slams shut."
+},
+{
+"id": "ev_17",
+"line": 10,
+"word": "loss",
+"owner": "money",
+"what": "Houses and coins are sold cheap, and the pile shrinks."
+},
+{
+"id": "ev_18",
+"line": 11,
+"word": "fail",
+"owner": "bank",
+"what": "The bank building cracks and sinks down into the ground."
+},
+{
+"id": "ev_19",
+"line": 12,
+"word": "repays",
+"owner": "money",
+"what": "A state shield appears and coins flow back to Mia."
+},
+{
+"id": "ev_20",
+"line": 12,
+"word": "limit",
+"owner": "labels",
+"what": "A line is drawn reading: SAFE UP TO THE LIMIT."
+},
+{
+"id": "ev_21",
+"line": 13,
+"word": "reason",
+"owner": "money",
+"what": "A central bank cash pile arrives and fills the bank's store."
+},
+{
+"id": "ev_22",
+"line": 14,
+"word": "calm",
+"owner": "people",
+"what": "Mia stands calm at the bank door as the queue quietly dissolves away."
+}
+]
+
+===== your file as it is now =====
+function draw(g, t) {
+  const SK = "#e8c39e", HR = "#3a2e26";
+  const P = (gg, id, x, y, h, o) => man(gg, Object.assign({ id, x, y, h, shirt: S.col.people, hair: HR, skin: SK, style: "short", face: { mood: "calm" } }, o || {}));
+  const ev = (gg, id, fn) => {
+    const a = S.ev(id) - .25;
+    if (t < a) return;
+    gg.at({ id }, g2 => fn(g2));
+  };
+
+  const a2 = S.ev("ev_02"), a10 = S.ev("ev_10"), a15 = S.ev("ev_15"), a22 = S.ev("ev_22");
+  const mx = mix(mix(S.mia.x, 600, ease(t, a10, a10 + 1)), 500, ease(t, a15, a15 + 1.2));
+  const my = mix(S.mia.y, 1325, ease(t, a15, a15 + 1.2));
+  const mood = t < line(7).s ? "calm" : t < line(9).s ? "worried" : t < line(14).s ? "scared" : "calm";
+  const pointK = ease(t, a2 - .4, a2 + .2);
+  const shaking = during(t, line(7).s, line(9).s);
+  const dis = ease(t, a22, a22 + 1.5);
+  const walk = mix(740, 420, ease(t, S.ev("ev_12"), S.ev("ev_12") + 1.6));
+
+  // Mia, visible from second 0 and walking through the whole video
+  g.at({ id: "mia" }, g2 => {
+    man(g2, {
+      id: "mia", x: mx, y: my, h: S.mia.h, shirt: S.col.mia, hair: HR, skin: SK, style: "long",
+      face: { mood },
+      do: [point(pointK, [S.door.x, S.door.y]), shiver(shaking, t)]
+    });
+  });
+
+  // All other people, the queue and Mia's events
+  g.at({ id: "people" }, gp => {
+    // ev_02: Mia holds a purse of 100 coins until she walks off to the queue
+    ev(gp, "ev_02", g2 => {
+      g2.at({ x: mx + 60, y: my - 120, a: 1 - ease(t, a10 - .4, a10 + .2) }, g3 => {
+        g3.oval(0, 0, 90, 50, { fill: S.col.mia });
+        g3.oval(0, -18, 70, 20, { fill: "#f4d35e" });
+      });
+    });
+
+    // ev_05: builder and shop owner take the loan
+    ev(gp, "ev_05", g2 => {
+      P(g2, "builder", 880, 1320, 260, { shirt: "#8a6d3b", face: { mood: "happy" } });
+      P(g2, "shop", 980, 1320, 255, { shirt: "#5b7fa6", face: { mood: "happy" } });
+    });
+
+    // ev_06: only two people at the counter
+    ev(gp, "ev_06", g2 => {
+      P(g2, "c1", 880, 1180, 245, { face: { mood: "calm" } });
+      P(g2, "c2", 970, 1180, 245, { face: { mood: "calm" } });
+    });
+
+    // ev_10: Mia turns worried, a sweat drop appears, fades once she is calm
+    ev(gp, "ev_10", g2 => {
+      g2.at({ x: mx + 70, y: my - S.mia.h + 40, s: pop(t, a10), a: 1 - ease(t, a22 - .6, a22) }, g3 => {
+        g3.circle(0, 0, 14, { fill: "#7fb8e6" });
+      });
+    });
+
+    // ev_12: the first person in line is paid and walks away; the rest wait
+    ev(gp, "ev_12", g2 => {
+      g2.at({ a: 1 - dis }, g3 => {
+        P(g3, "q1", walk, 1100, 250, { face: { mood: "happy" } });
+        P(g3, "q2", 690, 1160, 250, { face: { mood: "worried" } });
+        P(g3, "q3", 610, 1220, 250, { face: { mood: "worried" } });
+        P(g3, "q4", 530, 1280, 250, { face: { mood: "scared" } });
+      });
+    });
+
+    // ev_15: queue stretches further out; Mia joins at its end
+    ev(gp, "ev_15", g2 => {
+      g2.at({ a: 1 - dis }, g3 => {
+        P(g3, "q5", 450, 1340, 250, { face: { mood: "worried" } });
+      });
+    });
+
+    // ev_22: Mia stands calm at the door; a soft calm glow rises behind her
+    ev(gp, "ev_22", g2 => {
+      g2.at({ x: mx, y: my - S.mia.h / 2, a: ease(t, a22 - .5, a22 + .5) * .5 }, g3 => {
+        g3.circle(0, 0, 130, { fill: "#FFFFFF", line: 0 });
+      });
+    });
+  });
+}
+
+===== end =====
+Line 3 of the script was "It lends the other 90 to a builder or a shop." and is now "But that money sits in somebody's house, and nobody can pull it back today.".
+The events of line 3 were: [{"id": "ev_04", "line": 3, "word": "lends", "owner": "money", "what": "The other 90 coins leave the cash store as a loan."}, {"id": "ev_05", "line": 3, "word": "builder", "owner": "people", "what": "A builder and a shop owner appear and take the loan."}]
+They are now: [{"id": "ev_04", "line": 3, "word": "sits", "owner": "money", "what": "The other 90 coins leave the cash store and settle inside a house as a loan."}, {"id": "ev_05", "line": 3, "word": "somebody's", "owner": "people", "what": "A house owner appears, holding the loaned money."}]
+Change only what this touches. If your file needs no change answer with the one word UNCHANGED, otherwise with your WHOLE corrected file.

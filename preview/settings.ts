@@ -1,5 +1,5 @@
-// The settings: the look, where finished videos go, Claude, the voice key. The page History opens from here.
-import { make } from "./menu.js";
+// The settings: a list of parts at the left, the rows of the open part at the right. Every part has its address (#settings/phone); #settings alone is General. The page History opens from General.
+import { make, question } from "./menu.js";
 import { setRate } from "./credits.js";
 
 type Look = { theme: string; accent: string; text: string };
@@ -20,43 +20,88 @@ const kept = (): Partial<Look> => { try { return JSON.parse(localStorage.getItem
 apply(kept()); light.addEventListener("change", () => apply(S.theme ? S as Look : kept()));
 /** the settings from the server: at the start and after every change */
 export function settings(s: Record<string, any>) {
-  S = { ...S, ...s }; setRate(S.credits_per_dollar); apply(S as Look); localStorage.setItem("look", JSON.stringify({ theme: S.theme, accent: S.accent, text: S.text })); if (document.querySelector("#prefs .settings")) draw();
+  S = { ...S, ...s }; setRate(S.credits_per_dollar); apply(S as Look); localStorage.setItem("look", JSON.stringify({ theme: S.theme, accent: S.accent, text: S.text })); again();
+}
+/** draws the page anew, but not under his fingers: while he writes in a field it waits until he leaves it */
+let later = false;
+function again() {
+  if (later || !document.querySelector("#prefs .settings")) return; const a = document.activeElement;
+  if (a instanceof HTMLInputElement && a.closest("#prefs")) { later = true; a.addEventListener("blur", () => setTimeout(() => { later = false; again(); }), { once: true }); } else draw();
 }
 async function change(k: string, v: any) { const was = S[k]; settings({ [k]: v }); if (await post("settings", { [k]: v }) === null) settings({ [k]: was }); }
 
-// ---------- the page ----------
-function row(label: string, _about: string, control: HTMLElement) { const r = make("div", "set"), w = make("div", "words"); w.append(make("b", "", label)); r.append(w, control); return r; }
-function pickOne(k: string, L: [number, string][]) { const s = make("div", "levels"); for (const [v, t] of L) { const b = make("button", S[k] === v ? "on" : "", t); b.setAttribute("aria-pressed", String(S[k] === v)); b.onclick = () => void change(k, v); s.append(b); } return s; }
-function toggle(k: string, label: string, about: string) {
-  const b = make("button", "switch"); b.setAttribute("role", "switch"); b.setAttribute("aria-checked", String(!!S[k])); b.setAttribute("aria-label", label); b.onclick = () => void change(k, !S[k]); return row(label, about, b);
+// ---------- the rows ----------
+function row(label: string, control: HTMLElement) { const r = make("div", "set"), w = make("div", "words"); w.append(make("b", "", label)); r.append(w, control); return r; }
+function group(to: HTMLElement, title: string, ...rows: HTMLElement[]) { const s = make("section"); s.append(...(title ? [make("h2", "", title)] : []), ...rows); to.append(s); }
+/** a few choices side by side, one of them on */
+function choose<T>(L: [T, string][], now: T, pick: (v: T) => void, name = (t: string) => t) { const s = make("div", "levels"); for (const [v, t] of L) { const b = make("button", v === now ? "on" : "", t); b.setAttribute("aria-label", name(t)); b.setAttribute("aria-pressed", String(v === now)); b.onclick = () => pick(v); s.append(b); } return s; }
+function flip(label: string, on: boolean, f: () => void) { const b = make("button", "switch"); b.setAttribute("role", "switch"); b.setAttribute("aria-checked", String(on)); b.setAttribute("aria-label", label); b.onclick = f; return row(label, b); }
+const toggle = (k: string, label: string) => flip(label, !!S[k], () => void change(k, !S[k]));
+function button(text: string, f: (b: HTMLButtonElement) => void, name = text, cls = "") { const b = make("button", cls, text) as HTMLButtonElement; b.setAttribute("aria-label", name); b.onclick = () => f(b); return b; }
+/** a value one can read, and what can be done with it */
+function value(text: string, ...more: HTMLElement[]) { const w = make("div", "where"), c = make("code", text ? "" : "said", text || "None"); c.title = text; w.append(c, ...more); return w; }
+/** the same for words, not a path or an address */
+function said(w: HTMLElement) { w.querySelector("code")!.className = "said"; return w; }
+function field(id: string, name: string, was: string, save: (v: string) => Promise<boolean>) {
+  const n = make("input") as HTMLInputElement; n.value = was; n.id = id; n.spellcheck = false; n.setAttribute("aria-label", name); n.onkeydown = e => { if (e.key === "Enter") n.blur(); }; n.onchange = async () => { if (!await save(n.value.trim())) n.value = was; }; return n;
 }
-/** the page */
-export function draw() {
-  const page = make("div", "settings"), sec = (t: string) => { const s = make("section"); s.append(make("h2", "", t)); page.append(s); return s; };
-  page.append(make("h1", "", "Settings"));
-  const look = sec("Look"), tiles = make("div", "tiles"); tiles.setAttribute("role", "radiogroup"); tiles.setAttribute("aria-label", "Theme");
-  for (const [k, t] of [["system", "Like Windows"], ["dark", "Dark"], ["light", "Light"]]) {
-    const b = make("button", `tile ${k}`); b.setAttribute("role", "radio"); b.setAttribute("aria-checked", String((S.theme || "dark") === k)); b.append(make("span", "mini"), make("span", "", t)); b.onclick = () => void change("theme", k); tiles.append(b);
+const dot = (good: boolean) => make("span", `dot ${good ? "made" : "bad"}`), when = (t: number) => new Date(t * 1000).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+type Door = { on: boolean; address: string; code: string; until: number; page: string; pages: string[]; lead: string; problem: string; link?: { relay: string; connected: boolean; since: number; problem: string; open: string; key: string }; phones: { id: string; name: string; at: number; seen: number }[] };
+const door = () => (S.phone_door ?? {}) as Partial<Door>, hand = async (body: object) => { const a = await post("phone", body); if (a?.phone) settings({ phone_door: a.phone }); return !!a?.phone; };
+
+// ---------- the parts ----------
+function general(to: HTMLElement) {
+  const see = button("Open", () => void post("reveal", { out: true }), "Open the folder of finished videos"); see.disabled = !S.out;
+  group(to, "Folders", row("Finished videos", value(S.out ?? "", button("Choose...", async () => { const a = await post("pick_out", {}); if (a?.ok && a.out) settings({ out: a.out }); }, "Choose the folder of finished videos"), see)),
+    row("Claude works in", value(folder, button("Choose...", () => void post("pick", {}), "Choose the folder Claude works in"))));
+  group(to, "Work", row("Stop a job at", choose([[0, "Never"], [15, "15%"], [30, "30%"], [50, "50%"]], S.guard ?? 0, v => void change("guard", v), t => `Stop a job at: ${t}`)),
+    toggle("resume", "Go on after the limit resets"), toggle("small", "Light memory"), toggle("awake", "Keep the PC awake"), toggle("tell", "Windows messages"));
+  group(to, "Records", row("History", button("Show", () => { location.hash = "history"; }, "Show the history")), row("Logs", button("Open", () => void post("logs", {}), "Open the logs")));
+}
+function models(to: HTMLElement) {
+  const n = field("leadset", "Name of the assistant", String(door().lead ?? "Lead"), name => hand({ do: "lead", name })); n.maxLength = 24;
+  group(to, "Assistant", row("Name", n), row("Model", choose([["sonnet", "Sonnet 5.6"], ["opus", "Opus 5.6"]], S.lead_model || "sonnet", v => void change("lead_model", v))));
+  group(to, "Agents", row("Model of a new agent", choose([["haiku", "Haiku 5.5"], ["sonnet", "Sonnet 5.6"], ["opus", "Opus 5.6"]], S.agent_model || "opus", v => void change("agent_model", v), t => `Model of a new agent: ${t}`)));
+}
+/** where the key file lies and whether it is there: its content never comes to a page */
+function voice(to: HTMLElement) {
+  const k = (S.voice_key ?? {}) as { path?: string; there?: boolean; default?: boolean }, go = async (what: string) => { const a = await post("skill", { do: what }); if (a?.key) settings({ voice_key: a.key }); };
+  const w = value(k.path ?? "", button("Choose...", () => void go("voice_key"), "Choose the voice key"), ...(k.default ? [] : [button("Usual place", () => void go("voice_key_default"), "Usual place", "quiet")])), st = make("span", "is"); st.id = "keyis"; st.append(dot(!!k.there), k.there ? "Found" : "Missing"); w.prepend(st);
+  group(to, "Voice service", row("Voice key", w));
+}
+/** the door on this PC (engine/phone_app.py), the pairing code, the paired phones, the way from outside */
+function phone(to: HTMLElement) {
+  const d = door(), R = [flip("Phone app", !!d.on, () => void hand({ do: d.on ? "off" : "on" }))];
+  if (d.problem) { const p = make("p", "wrong", d.problem); p.setAttribute("role", "alert"); R.push(p); }
+  if (d.on) {
+    R.push(row("Address", value(d.address ?? "")));
+    const live = !!d.code && (d.until ?? 0) * 1000 > Date.now(), c = value(live ? `${d.code!.slice(0, 3)} ${d.code!.slice(3)}` : "", button("New code", () => void hand({ do: "code" })));
+    if (live) { c.firstElementChild!.className = "code"; c.firstElementChild!.after(make("span", "is", `until ${new Date(d.until! * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`)); } R.push(row("Pairing code", c));
+    if ((d.pages?.length ?? 0) > 1) R.push(row("Design", choose(d.pages!.map(x => [x, x.toUpperCase()] as [string, string]), d.page ?? "", x => void hand({ do: "page", page: x }), t => `Design ${t}`)));
   }
-  look.append(row("Theme", "", tiles));
-  const dots = make("div", "dots"); dots.setAttribute("role", "radiogroup"); dots.setAttribute("aria-label", "Colour");
-  for (const [k, t] of ACCENTS) { const b = make("button", `dot-${k}`); b.setAttribute("role", "radio"); b.setAttribute("aria-checked", String((S.accent || "clay") === k)); b.setAttribute("aria-label", t); b.title = t; b.onclick = () => void change("accent", k); dots.append(b); }
-  look.append(row("Colour", "", dots));
-  const size = make("div", "levels"); for (const [k, t] of [["small", "Small"], ["normal", "Normal"], ["large", "Large"]]) { const b = make("button", (S.text || "normal") === k ? "on" : "", t); b.setAttribute("aria-pressed", String((S.text || "normal") === k)); b.onclick = () => void change("text", k); size.append(b); }
-  look.append(row("Text size", "", size));
-  const out = sec("Finished videos"), where = make("div", "where"), pick = make("button", "", "Choose..."), see = make("button", "", "Open") as HTMLButtonElement;
-  pick.onclick = async () => { const a = await post("pick_out", {}); if (a?.ok) settings({ out: a.out }); }; see.onclick = () => void post("reveal", { out: true }); see.disabled = !S.out;
-  const path = make("code", "", S.out || "None"); path.title = S.out || ""; where.append(path, pick, see);
-  out.append(row("Folder", "", where));
-  const cl = sec("Claude and usage"), at = make("div", "where"), ac = make("code", "", folder || "None"), ab = make("button", "", "Choose..."); ac.title = folder; ab.onclick = () => void post("pick", {}); at.append(ac, ab); cl.append(row("Works in", "", at));
-  cl.append(toggle("small", "Light memory", ""), toggle("resume", "Go on after the limit resets", ""), toggle("awake", "Keep the PC awake", ""),
-    row("Stop a job at", "", pickOne("guard", [[0, "Never"], [15, "15%"], [30, "30%"], [50, "50%"]])), toggle("tell", "Windows messages", ""));
-  const mo = sec("Voice"), key = (S.voice_key ?? {}) as { path?: string; there?: boolean; default?: boolean }, kp = make("div", "where"), kc = make("code", "", key.path || "None"), kb = make("button", "", "Choose..."), kd = make("button", "quiet", "Usual place") as HTMLButtonElement;
-  kc.title = key.path || ""; kb.onclick = async () => { const a = await post("skill", { do: "voice_key" }); if (a?.key) settings({ voice_key: a.key }); }; kd.onclick = async () => { const a = await post("skill", { do: "voice_key_default" }); if (a?.key) settings({ voice_key: a.key }); }; kd.hidden = !!key.default; kp.append(kc, kb, kd);
-  mo.append(row("Voice key", "", kp));
-  const hist = sec("History"), open = make("button", "", "Show"), logs = make("button", "", "Logs"), hw = make("div", "where"); open.onclick = () => { location.hash = "history"; }; logs.onclick = () => void post("logs", {}); hw.append(open, logs);
-  hist.append(row("History", "", hw));
-  const had = (document.activeElement as HTMLElement | null)?.getAttribute("aria-label") ?? (document.activeElement as HTMLElement | null)?.textContent;
-  $("#prefs").replaceChildren(page);
-  if (had) [...page.querySelectorAll<HTMLElement>("button")].find(b => (b.getAttribute("aria-label") ?? b.textContent) === had)?.focus();
+  group(to, "This PC", ...R);
+  group(to, "Paired phones", ...(d.phones?.length ? d.phones.map(p => row(p.name, said(value(`Last seen ${when(p.seen)}`, button("Remove", () => void hand({ do: "remove", id: p.id }), `Remove ${p.name}, paired ${when(p.at)}`))))) : [make("p", "none", "None")]),
+    ...(d.phones?.length ? [row("Remove when not used for", choose([[7, "7 days"], [30, "30 days"], [90, "90 days"], [365, "A year"]], S.phone_days ?? 30, v => void change("phone_days", v), t => `Remove when not used for: ${t}`))] : []));
+  if (!d.on) return;
+  const l = d.link, r = field("relayset", "Relay", l?.relay ?? "", relay => hand({ do: "relay", relay })), A = [row("Relay", r)]; r.className = "long";
+  if (l?.relay) {
+    const text = (id: string, t: string, ...more: HTMLElement[]) => { const w = value(t, ...more); w.querySelector("code")!.id = id; return w; }, is = said(text("relayis", l.connected ? `Connected since ${when(l.since)}` : l.problem || (l.since ? `Not connected since ${when(l.since)}` : "Not connected"))); is.prepend(dot(l.connected));
+    A.push(row("Relay connection", is), row("Address away from home", text("relayopen", l.open, button("Copy", b => void navigator.clipboard.writeText(l.open).then(() => { b.textContent = "Copied"; }), "Copy the address"))), row("Key", text("relaykey", l.key, button("New key", async () => { if (await question("Make a new key?", "Every phone needs the new address then.", "Make a new key")) await hand({ do: "renew" }); }))));
+  }
+  group(to, "Away from home", ...A);
+}
+function look(to: HTMLElement) {
+  /** a row of pictures or colours, one of them chosen */
+  const radio = (cls: string, name: string, k: string, now: string, L: [string, string][], dress: (b: HTMLElement, v: string, t: string) => void) => { const g = make("div", cls); g.setAttribute("role", "radiogroup"); g.setAttribute("aria-label", name); for (const [v, t] of L) { const b = make("button"); b.setAttribute("role", "radio"); b.setAttribute("aria-label", t); b.setAttribute("aria-checked", String(v === now)); dress(b, v, t); b.onclick = () => void change(k, v); g.append(b); } return row(name, g); };
+  group(to, "", radio("tiles", "Theme", "theme", S.theme || "dark", [["dark", "Dark"], ["light", "Light"], ["system", "Like Windows"]], (b, v, t) => { b.className = `tile ${v}`; b.append(make("span", "mini"), make("span", "", t)); }),
+    radio("dots", "Accent colour", "accent", S.accent || "clay", ACCENTS, (b, v, t) => { b.className = `dot-${v}`; b.title = t; }), row("Text size", choose([["small", "Small"], ["normal", "Normal"], ["large", "Large"]], S.text || "normal", v => void change("text", v))));
+}
+const PARTS: [string, string, (to: HTMLElement) => void][] = [["general", "General", general], ["models", "Models", models], ["voice", "Voice", voice], ["phone", "Phone", phone], ["look", "Look", look]];
+let shown = "";
+/** the page: the part of the address, General when it names none */
+export function draw() {
+  const [k, , fill] = PARTS.find(p => location.hash === `#settings/${p[0]}`) ?? PARTS[0], page = make("div", "settings"), nav = make("nav", "parts-of"), body = make("div", "part"), box = $("#prefs"), name = (e: Element | null) => e?.getAttribute("aria-label") ?? e?.textContent; later = false; body.dataset.part = k; nav.setAttribute("aria-label", "Settings");
+  for (const [p, t] of PARTS) { const a = make("a", p === k ? "on" : "", t) as HTMLAnchorElement; a.href = `#settings/${p}`; if (p === k) a.setAttribute("aria-current", "page"); nav.append(a); }
+  fill(body); page.append(nav, body); const had = document.activeElement?.closest("#prefs") ? name(document.activeElement) : null; box.replaceChildren(page); if (shown !== k) { shown = k; box.scrollTop = 0; }
+  if (had) [...page.querySelectorAll<HTMLElement>("button, a")].find(b => name(b) === had)?.focus();
 }

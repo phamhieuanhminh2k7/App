@@ -1,0 +1,53 @@
+{
+ "faults": [
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 2 (dot \"Lisbon\") at 11.4 s runs over the edge of the picture (x 313-467, y 101-153; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: UNDER THE SUBTITLES",
+   "owner": "marks",
+   "text": "UNDER THE SUBTITLES: thing 3 (dot \"Cape of Good Hope\") at 13.9 s (x 138-576, y 1181-1232; the subtitles take y 1180-1320)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 3 (dot \"Cape of Good Hope\") at 14.1 s runs over the edge of the picture (x -9-429, y 1342-1393; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 4 (dot \"Malindi\") at 17.7 s runs over the edge of the picture (x 11-192, y 921-972; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+   "owner": "camera",
+   "text": "THE MAP IS EMPTY from 0.0 to 1.5 s: nothing you put on it (line, paint, dot, label) is in the picture; the camera looks at the wrong place"
+  },
+  {
+   "kind": "the moving ship is out of the picture",
+   "owner": "camera",
+   "text": "the ship is outside the picture for 3.25 s of its way, first at 9.25 s"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "marks",
+   "text": "thing 3 (dot \"Cape of Good Hope\") lies on the subtitles at 13.9 s (y 1181-1232)"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 5979,
+   "x": 757,
+   "y": 995
+  },
+  {
+   "t": 13.1,
+   "wide": 5914,
+   "x": 758,
+   "y": 998
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+YOUR ROLE: stress. You mark only the one STRESSED word of each line, written exactly as in the line. JSON {"1": "word", ...} for every line.
+
+THE SCRIPT (line number, then the sentence):
+1. Your bank can fail just because people think it will.
+2. Mia puts in 100, and her bank keeps 10 and lends 90.
+3. But that money sits in somebody's house, and nobody can pull it back today.
+4. Loans sit in houses and businesses, so they cannot return quickly.
+5. Then a rumour makes some people fear the cash will run short.
+6. First in line get everything, later ones may get nothing.
+7. So Mia hurries, and so does everybody else.
+8. The queue itself becomes news, and people who see it join.
+9. The cash runs out, so the bank sells things fast at a loss.
+10. Now it can fail, even if it was healthy before.
+11. Deposit insurance means the state promises to repay you, up to a limit.
+12. A central bank can also lend your bank cash in a panic.
+13. Then Mia has no reason to run, and thinking cannot break her bank.
+
+ONE LINE CHANGED. Line 3 of the script was "That works because usually only a few people want money back together." and is now "But that money sits in somebody's house, and nobody can pull it back today.".
+Your entry for line 3 was "few". Answer with ONLY JSON holding the new entry for line 3: {"3": ...}

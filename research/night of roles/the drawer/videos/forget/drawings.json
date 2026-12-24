@@ -1,0 +1,6 @@
+{
+ "ice": "runs/b forget/ice.py",
+ "brain": "runs/b forget/brain.py",
+ "book": "runs/b forget/book.py",
+ "days": "runs/b forget/days.py"
+}

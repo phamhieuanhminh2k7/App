@@ -1,0 +1,40 @@
+```js
+// Food: the warm bowl of soup inside the fridge, and the thermostat on the inside right wall.
+
+function draw(g, t) {
+  // The bowl of soup, bottom left inside the cabinet
+  g.at({ id: "food", x: S.geo.food.x, y: S.geo.food.y }, g => {
+    // bowl body
+    g.oval(0, 30, 300, 120, { fill: S.col.food });
+    // soup surface
+    g.oval(0, 0, 260, 50, { fill: light(S.col.food) });
+    // steam rises more while heat leaves the food (lines 2-5)
+    const a = 0.4 + 0.6 * S.heatIn(t);
+    for (let i = -1; i <= 1; i++) {
+      const x = i * 60;
+      const wob = Math.sin(t * 4 + i) * 10;
+      g.line(
+        [[x, -30], [x + wob, -70], [x - wob, -110]],
+        { w: 8, color: tint("#ffffff", S.col.heat, 0.3), soft: true, a }
+      );
+    }
+  });
+
+  // The thermostat on the inside right wall
+  g.at({ id: "thermostat", x: S.geo.thermostat.x, y: S.geo.thermostat.y }, g => {
+    // body
+    g.rect(0, 0, 90, 120, { fill: "#eef2f5", round: 14 });
+    // dial
+    g.circle(0, -20, 26, { fill: "#ffffff" });
+    // needle turns with the compressor state: up when running, down when stopped
+    const deg = mix(-120, 120, S.on(t));
+    const rad = (deg * Math.PI) / 180 - Math.PI / 2;
+    g.line(
+      [[0, -20], [Math.cos(rad) * 20, -20 + Math.sin(rad) * 20]],
+      { w: 6, color: S.col.label }
+    );
+    // indicator lamp: hot while the compressor runs, cold while it rests
+    g.circle(0, 42, 11, { fill: S.on(t) ? S.col.hot : S.col.cold });
+  });
+}
+```

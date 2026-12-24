@@ -1,0 +1,80 @@
+{
+ "name": "B1",
+ "jm": "sonnet",
+ "first": {
+  "script": 0,
+  "direction": 1,
+  "beats": 0,
+  "picture": 3,
+  "subs": 0,
+  "sound": 0
+ },
+ "first_faults": {
+  "script": [],
+  "direction": [
+   "LENGTH"
+  ],
+  "beats": [],
+  "picture": [
+   "MISSING",
+   "EVENT",
+   "EVENT"
+  ],
+  "subs": [],
+  "sound": []
+ },
+ "after": {
+  "script": 0,
+  "direction": 0,
+  "beats": 0,
+  "picture": 2,
+  "subs": 0,
+  "sound": 0
+ },
+ "tries": {
+  "pauses": 2,
+  "people": 2,
+  "labels": 3
+ },
+ "looks": {
+  "script": {
+   "ok": false,
+   "role": "lines",
+   "change": "Rewrite line 12 to drop the unsupported claim that fear was the only danger and pay off the neighbour threat from line 1 using fact 8, for example \"Now Mia and her neighbours have no reason to run, so her savings stay.\", keeping the total within 130 to 148 words."
+  },
+  "direction": {
+   "ok": true,
+   "role": "",
+   "change": ""
+  },
+  "beats": {
+   "ok": false,
+   "role": "beats",
+   "change": "Add a beat on line 10 at the word \"loss\", before the door shuts at \"fail\", showing the bank hurriedly selling a house or shop for a visibly smaller coin stack than the loan on it, since fact 7's forced sale at a loss is currently not pictured."
+  },
+  "picture": {
+   "ok": false,
+   "role": "labels",
+   "change": "Draw the two missing events, RUMOUR (ev_09, about 26.3s) and INSURED UP TO A LIMIT (ev_18, about 51.3s), in the top band, each inside g.at with its event id and timing from S.ev."
+  },
+  "subs": {
+   "ok": false,
+   "role": "breaks",
+   "change": "Stop chunks from straddling clauses or splitting a phrase: line 1 \"taken by / scared neighbours.\", line 5 \"A loan cannot / be called back / quickly; / it sits in / houses and shops.\", and line 12 \"Mia and her neighbours / have no reason / to run, / so her savings stay.\""
+  },
+  "sound": {
+   "ok": true,
+   "role": "",
+   "change": ""
+  }
+ },
+ "boss": {
+  "ok": false,
+  "score": 6,
+  "role": "labels",
+  "change": "Draw ev_09 and ev_18 in the top band with g.at, so the word RUMOUR appears at 26.3 s as the paper-flip plays and INSURED UP TO A LIMIT appears at 51.3 s with the chime.",
+  "worst": "The two labels are never drawn, so the rumour that starts the run and the insurance that ends it are not shown, and their sounds play over nothing."
+ },
+ "final": 2,
+ "seconds": 314
+}

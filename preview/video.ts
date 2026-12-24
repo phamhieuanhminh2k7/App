@@ -6,8 +6,9 @@ import * as player from "./player.js";
 import { clock } from "./composer.js";
 import type { Mention } from "./composer.js";
 import { credits } from "./credits.js";
-import { Graph, modelName, resOf, agentOf, makerOf, givesOf, stateOf, resState, stepsOf, spentOf, waiting, legend, AGENT_SAYS, RES_SAYS } from "./graph.js";
-import type { Skill, Agent, Res, Run, Ask } from "./graph.js";
+import { SAYS } from "./list.js";
+import { Graph, modelName, resOf, agentOf, makerOf, givesOf, stateOf, resState, stepsOf, spentOf, waiting, legend, wordOf, whose, questionsOf, readsOf, offIn, AGENT_SAYS, RES_SAYS } from "./graph.js";
+import type { Skill, Agent, Res, Run, Ask, Question, Request } from "./graph.js";
 
 
 type Post = (what: string, body: object) => Promise<any | null>;
@@ -18,27 +19,29 @@ let post: Post, note: (t: string) => void, V: Video | null = null, G: Graph, nam
 const said = new Map<string, HTMLElement>(), papers = new Map<string, string>();
 export const shown = () => name;
 /** how many things wait for the owner */
-export const waits = () => V ? waiting(V.skill, V.run).length : 0;
+export const waits = () => V ? V.run.now.waits.length : 0;
 
 // ---------- opening, and the news of the run ----------
 export async function open(n: string) {
-  const mine = ++round; if (n !== name) { V = null; sel = ""; at = null; G.sel = ""; G.run = null; G.set(null); wipe(); papers.clear(); tab("mat"); } name = n; const seen = runs;
+  const mine = ++round; if (n !== name) { V = null; sel = ""; at = null; reach = ""; G.sel = ""; G.run = null; G.set(null); wipe(); papers.clear(); tab("mat"); } name = n; const seen = runs;
   let v: Video | null = null; try { const r = await fetch(`/flow/video?name=${encodeURIComponent(n)}`); if (r.ok) v = await r.json(); } catch { note("The app does not answer"); } if (mine !== round) return;
-  if (v && V && runs !== seen) v.run = V.run; const first = !V; V = v; document.body.classList.toggle("noflow", !v); if (!v) { all(); return; } G.run = v.run; G.set(v.skill); if (first) G.home(); materials(); all(); if (first) { const w = waiting(v.skill, v.run)[0], a = v.skill.agents.find(x => stateOf(v!.run, x) === "working"); if (w) select(w); else if (a) G.show(a.id, true); }
+  if (v && V && runs !== seen) v.run = V.run; const first = !V; V = v; document.body.classList.toggle("noflow", !v); if (!v) { all(); return; } G.run = v.run; G.set(v.skill); if (first) G.home(); materials(); all(); if (first) { const w = v.run.now.state === "new" ? "" : waiting(v.run).find(x => x !== "hold"), a = v.skill.agents.find(x => stateOf(v!.run, x) === "working"); if (w) select(w); else if (a) G.show(a.id, true); }
 }
 /** the run as it is now */
 export function news(video: string, r: Run) {
-  if (video !== name || !V) return; const was = V.run, s = V.skill; V.run = r; runs++; G.paint(r); status(); says();
+  if (video !== name || !V) return; const was = V.run, s = V.skill; V.run = r; runs++; G.paint(r); status(); says(); reaches();
   const typing = writes(), gone = (x: string, st: string) => resState(r, x).state === st && resState(was, x).state !== st;
-  const stop = s.resources.find(x => gone(x.id, "approval")), give = s.resources.find(x => gone(x.id, "give")), broke = s.agents.find(a => stateOf(r, a) === "failed" && stateOf(was, a) !== "failed");
+  const stop = s.resources.find(x => gone(x.id, "approval")), give = s.resources.find(x => gone(x.id, "give")), broke = s.agents.find(a => ["failed", "asked", "held"].includes(stateOf(r, a)) && stateOf(was, a) !== stateOf(r, a) && !stepsOf(r, a).some(k => k.waits?.for === "request"));
   const starts = s.agents.find(a => stepsOf(r, a).some((k, i) => k.state === "working" && stepsOf(was, a)[i].state !== "working")), end = r.state === "finished" && was.state !== "finished" ? [...s.resources].reverse().find(x => x.type === "made" && !s.agents.some(a => a.reads.includes(x.id))) : undefined, go = stop ?? broke ?? end;
   if (go && !typing) { select(go.id); if (follow) G.show(go.id, true); } else if (give && !typing) { tab("mat"); if (follow) G.show(give.id, true); } else if (starts && follow && !typing && !stop) G.show(starts.id, true);
   if (sel) { const q = JSON.stringify(pick(r)); if (q !== JSON.stringify(pick(was))) details(); void paper(); }
 }
 /** what of a run the details of the chosen thing show */
-const pick = (r: Run) => { const a = V && agentOf(V.skill, sel); return a ? [stateOf(r, a), spentOf(r, a), stepsOf(r, a).map(s => s.error), givesOf(a).map(g => resState(r, g).state)] : resState(r, sel); };
+const pick = (r: Run) => { const a = V && agentOf(V.skill, sel); return a ? [stateOf(r, a), wordOf(V!.skill, r, a), spentOf(r, a), stepsOf(r, a).map(s => [s.error, s.expected, s.over, s.waits]), questionsOf(r, a), asksOf(r, a), r.hold, r.state === "parked", offIn(r, a.id), givesOf(a).map(g => resState(r, g).state)] : [resState(r, sel), r.requests, r.state === "parked", offIn(r, sel)]; };
+/** the requests an agent made, and those it was asked */
+const asksOf = (r: Run, a: Agent) => (r.requests ?? []).filter(q => whose(q.step) === a.id || whose(q.to) === a.id);
 /** the owner is in the middle of writing: nothing pulls the page away from under his hands */
-const writes = () => { const s = el("say"); return document.activeElement === s && !!s.textContent!.replace(/\u200b/g, "").trim() || !!document.activeElement?.closest("#det textarea"); };
+const writes = () => { const s = el("say"); return document.activeElement === s && !!s.textContent!.replace(/\u200b/g, "").trim() || !!document.activeElement?.closest("#det textarea, #det input, #reach input, #lines .said input"); };
 /** the skill was changed: the video shows it as it is now */
 export function changed(skill: string) { if (V?.video.skill === skill) void open(name); }
 function all() { status(); details(); says(); target(); void paper(); }
@@ -46,19 +49,27 @@ function all() { status(); details(); says(); target(); void paper(); }
 // ---------- run, stop, what waits ----------
 const needed = () => V ? V.skill.resources.filter(r => r.type === "variable" && !r.asked_by && resState(V!.run, r.id).state === "empty") : [];
 function status() {
-  if (!V) return; const { skill: s, run: r } = V, w = s.agents.filter(a => stateOf(r, a) === "working").map(a => a.name), n = waiting(s, r).length, need = needed(), b = el<HTMLButtonElement>("run"), f = el<HTMLButtonElement>("fstatus"), on = r.state === "running";
-  b.textContent = on ? "■ Stop" : "▶ Run"; b.disabled = !on && (need.length > 0 || !!r.wrong || r.state === "finished" || !s.agents.length); f.classList.toggle("call", n > 0); f.disabled = !n;
-  f.title = r.wrong ?? ""; f.textContent = r.wrong ? r.wrong : !s.agents.length ? "No agents" : r.state === "finished" && !n && !w.length ? "Finished" : need.length ? `Needs ${need.map(x => x.name).join(", ")}` : n ? `Waits for you: ${n}${w.length ? ` · working: ${w.join(", ")}` : ""}` : r.state === "stopped" ? "Stopped" : w.length ? `Working: ${w.join(", ")}` : r.state === "finished" ? "Finished" : on ? "Running" : "Ready to run";
-  el("fcredits").textContent = r.credits ? credits(r.credits) : ""; el("notes").textContent = `Notes ${r.notes.filter(x => x.open).length}`;
+  if (!V) return; const { skill: s, run: r } = V, w = s.agents.filter(a => stateOf(r, a) === "working").map(a => a.name), n = r.now.waits.length, st = r.now.state, also = n ? ` · waits for you: ${n}` : "", need = needed(), b = el<HTMLButtonElement>("run"), f = el<HTMLButtonElement>("fstatus"), on = r.now.can_stop;
+  b.textContent = on ? "■ Stop" : r.state === "parked" || r.state === "stopped" ? "▶ Go on" : "▶ Start"; b.disabled = !on && r.state !== "parked" && (need.length > 0 || !!r.wrong || r.state === "finished" || !s.agents.length); f.classList.toggle("call", n > 0); f.disabled = !n;
+  f.title = r.wrong ?? r.parked?.why ?? ""; f.textContent = r.wrong ? r.wrong : st === "parked" ? `Resting${r.parked?.why ? `: ${r.parked.why}` : ""}${also}` : !s.agents.length ? "No agents" : need.length && st !== "finished" ? `Needs ${need.map(x => x.name).join(", ")}` : st === "waits" ? `Waits for you${n ? `: ${n}` : ""}${w.length ? ` · working: ${w.join(", ")}` : ""}` : st === "working" ? `Working${w.length ? `: ${w.join(", ")}` : ""}${also}` : `${SAYS[st].charAt(0).toUpperCase()}${SAYS[st].slice(1)}${also}`;
+  el("fcredits").textContent = r.credits ? credits(r.credits) : ""; const e = r.expected; el("fexpect").textContent = !s.agents.length || !e ? "" : e.credits === null ? r.state === "new" ? "expected: unknown" : "" : `expected ${credits(e.credits)}${e.seconds ? ` · ${clock(e.seconds)}` : ""}${e.unknown ? ` · ${e.unknown} ${e.unknown === 1 ? "step" : "steps"} unknown` : ""}`;
+  const Q = r.questions ?? [], g = Q.filter(q => ["guess", "open"].includes(q.state)).length; el("decided").textContent = `Decisions ${Q.filter(q => q.state === "answered").length}${g ? ` · ${g} open` : ""}`; const word = el<HTMLInputElement>("word"); word.hidden = r.state !== "finished"; if (document.activeElement !== word) word.value = r.word ?? "";
+  el("notes").textContent = `Notes ${r.notes.filter(x => x.open).length}`;
 }
 const act = (what: string, body: object = {}) => post(`flow/video/${what}`, { video: name, ...body });
 
 // ---------- choosing ----------
-export function select(id: string, keep = false) { if (!V) return; sel = id; G.sel = id; if (!keep) at = null; if (id) tab("det"); G.paint(); details(); target(); void paper(); }
+export function select(id: string, keep = false) { if (!V) return; if (id !== sel) reach = "video"; sel = id; G.sel = id; if (!keep) at = null; if (id) tab("det"); G.paint(); details(); target(); void paper(); }
 /** the resource a note goes to, when something is chosen */
 function on(): Res | null { if (!V || !sel) return null; const r = resOf(V.skill, sel); if (r) return r; const a = agentOf(V.skill, sel); return a ? givesOf(a).map(g => resOf(V!.skill, g)!).find(g => ["ready", "approval"].includes(resState(V!.run, g.id).state)) ?? resOf(V.skill, givesOf(a)[0]) ?? null : null; }
 const SEEN = ["video", "change", "sound"], moving = (r: Res | null) => !!r && SEEN.includes(r.kind) && !!V && !!makerOf(V.skill, r.id);
-function target() { const r = on(), a = V && sel ? agentOf(V.skill, sel) ?? makerOf(V.skill, sel) : undefined; el("who").textContent = a?.name ?? (r ? r.name : "Video"); el("say").dataset.placeholder = !sel ? "Write to the video" : r && V && makerOf(V.skill, r.id) ? `Your note on ${r.name}${at !== null && moving(r) ? ` at ${clock(at)}` : ""}` : `Write to ${a?.name ?? "the video"}`; }
+function target() { const r = on(), a = V && sel ? agentOf(V.skill, sel) ?? makerOf(V.skill, sel) : undefined; el("who").textContent = a?.name ?? (r ? r.name : "Video"); el("say").dataset.placeholder = !sel ? "Write to the video" : r && V && makerOf(V.skill, r.id) ? `Your note on ${r.name}${at !== null && moving(r) ? ` at ${clock(at)}` : ""}` : `Write to ${a?.name ?? "the video"}`; reaches(); }
+// how far a note goes: this video, unless he says otherwise at that moment
+const REACH: [string, string][] = [["video", "This video"], ["when", "Videos like this"], ["fits", "Where it fits"], ["always", "Always"]]; let reach = "";
+function reaches() {
+  const r = on(), box = el("reach"), show = !!V && !!r && !!makerOf(V.skill, r.id) && ["ready", "approval"].includes(resState(V.run, r.id).state); box.hidden = !show; if (!show) return; reach ||= "video";
+  for (const b of box.querySelectorAll<HTMLElement>("button")) { b.classList.toggle("on", b.dataset.reach === reach); b.setAttribute("aria-pressed", String(b.dataset.reach === reach)); } el("rwhen").hidden = reach !== "when"; el("rwhy").hidden = reach === "video"; if (reach === "video") for (const i of ["rwhen", "rwhy"]) el<HTMLInputElement>(i).value = "";
+}
 /** a click on the timeline is a moment for the note; with nothing chosen it chooses the newest change */
 export function pointed() {
   if (!V || !player.plan) return; at = Math.round(player.now().at * 10) / 10; if (!moving(resOf(V.skill, sel) ?? null)) { const L = V.skill.resources.filter(r => moving(r) && resState(V!.run, r.id).v > 0).sort((a, b) => a.x - b.x), last = L[L.length - 1]; if (last) { select(last.id, true); return; } } target(); void paper();
@@ -68,7 +79,7 @@ export async function noted(text: string, mentions: Mention[]): Promise<{ mine: 
   const r = on(); if (!V || !r) return { mine: false, ok: false }; if (!makerOf(V.skill, r.id)) return { mine: false, ok: false };
   if (!["ready", "approval"].includes(resState(V.run, r.id).state)) { note(`${r.name}: ${RES_SAYS[resState(V.run, r.id).state]}`); return { mine: true, ok: false }; }
   const words = text.replace(/\[(\d+)\]/g, (_, n) => { const m = mentions[Number(n) - 1]; return !m ? "" : m.id && m.id !== m.label ? `${m.label} (${m.id})` : m.label; }).trim(), when = mentions.find(m => m.at !== undefined)?.at ?? (moving(r) ? at : null);
-  return { mine: true, ok: !!await act("note", { on: r.id, at: when, text: words }) };
+  const far = reach || "video", ok = !!await act("note", { on: r.id, at: when, text: words, reach: far, ...(far === "when" ? { when: el<HTMLInputElement>("rwhen").value.trim() } : {}), ...(far !== "video" ? { reason: el<HTMLInputElement>("rwhy").value.trim() } : {}) }); if (ok) { reach = "video"; reaches(); } return { mine: true, ok };
 }
 function tab(t: string) { for (const b of document.querySelectorAll<HTMLElement>("#left .tabs button")) b.classList.toggle("on", b.dataset.tab === t); el("mat").hidden = t !== "mat"; el("det").hidden = t !== "det"; }
 
@@ -102,24 +113,27 @@ const tag = (id: string) => { const r = resOf(V!.skill, id), t = make("span", `t
 const button = (t: string, f: (b: HTMLElement) => void, cls = "", off = false) => { const b = make("button", cls, t) as HTMLButtonElement; b.disabled = off; b.onclick = () => f(b); return b; };
 const writeNote = () => el("say").focus();
 function details() {
-  const d = el("det"); if (d.contains(document.activeElement) && document.activeElement!.tagName === "TEXTAREA") return; d.replaceChildren(); const a = V && agentOf(V.skill, sel), r = V && resOf(V.skill, sel); if (a) ofAgent(d, a); else if (r) ofRes(d, r); else d.append(make("div", "faint", "Nothing chosen"));
+  const d = el("det"); if (d.contains(document.activeElement) && ["TEXTAREA", "INPUT"].includes(document.activeElement!.tagName)) return; d.replaceChildren(); const a = V && agentOf(V.skill, sel), r = V && resOf(V.skill, sel); if (a) ofAgent(d, a); else if (r) ofRes(d, r); else d.append(make("div", "faint", "Nothing chosen"));
 }
 const h3 = (t: string, more = "") => { const h = make("h3", "", t); if (more) h.append(make("span", "", more)); return h; };
 function ofAgent(d: HTMLElement, a: Agent) {
-  const { skill: s, run: r, video: v } = V!, st = stateOf(r, a), works = make("ol", "works"), acts = make("div", "acts"), wrong = stepsOf(r, a).map(k => k.error).find(Boolean), sent = s.back.filter(b => b.from === a.id), spent = spentOf(r, a), secs = stepsOf(r, a).reduce((n, k) => n + (k.seconds || 0), 0); let n = 0;
+  const { skill: s, run: r, video: v } = V!, st = stateOf(r, a), works = make("ol", "works"), acts = make("div", "acts"), wrong = stepsOf(r, a).map(k => k.error).find(Boolean), sent = s.back.filter(b => b.from === a.id), S = stepsOf(r, a), took = make("div"), asks = make("div"), Q = questionsOf(r, a), hold = r.hold && r.hold.step && whose(r.hold.step) === a.id; let n = 0;
+  S.forEach((k, i) => { const e = k.expected; if (!k.credits && !k.seconds && !e) return; const x = make("div", `spent${k.over ? ` over-${k.over}` : ""}`), much = (c: number, s: number) => [c ? credits(c) : "", s ? clock(s) : ""].filter(Boolean).join(" · "); x.append(make("span", "", `${S.length > 1 ? `${i + 1}. ` : ""}${much(k.credits, k.seconds) || "not yet"}`)); if (e && (e.credits || e.seconds)) x.append(make("small", "", `expected ${much(e.credits, e.seconds)}`)); if (k.over) x.append(make("b", "", "!")); took.append(x); });
+  for (const q of asksOf(r, a)) { const mine = whose(q.step) === a.id, x = make("div", "asks"), to = resOf(s, q.on)?.name ?? "", who = agentOf(s, whose(q.step))?.name ?? ""; x.append(make("small", "", `${mine ? `asks ${q.to === "you" ? "you " : ""}for ${to}` : `${who} asks for ${to}`} · ${q.kind === "more" ? "one more thing" : "cannot do it as given"} · ${q.state === "open" ? "open" : q.state === "no" ? "no" : `done${q.v ? `, v${q.v}` : ""}`}`), make("div", "", q.text)); if (q.offer) x.append(make("div", "", `Offers: ${q.offer}`)); if (q.answer) x.append(make("div", "back", q.answer)); asks.append(x); }
   for (const k of a.steps) { if (k.after) works.append(make("li", "after", `after your approval of ${resOf(s, k.after)?.name ?? ""}`)); for (const w of k.works) { const li = make("li", "", w) as HTMLLIElement; li.value = ++n; works.append(li); } }
-  const skill = make("a", "", "Open the skill") as HTMLAnchorElement; skill.href = `#skill/${encodeURIComponent(v.skill)}`; if (st === "failed") acts.append(button("Go on", () => void act("go_on", { agent: a.id }), "main")); acts.append(button("Run again from here", () => void act("again", { agent: a.id }), "", st !== "done"), skill);
-  d.append(h3(a.name), kv(["Now", make("span", `now-${st}`, AGENT_SAYS[st])], wrong ? ["Problem", wrong] : null, spent || secs ? ["Took", [spent ? credits(spent) : "", secs ? clock(secs) : ""].filter(Boolean).join(" · ")] : null,
-    ["Kind", a.kind === "crew" ? `Crew of subagents · ${modelName(a.model)}${a.crew?.size ? ` · ${a.crew.size}` : ""}` : a.kind === "tool" ? "Tool: code, no model" : `One model · ${modelName(a.model)}`], a.kind === "crew" && a.crew?.rule ? ["Rules of assigning", a.crew.rule] : null, ["Reads", ...a.reads.map(tag), ...a.fixed.map(fixed)], a.always.length ? ["Always gets", ...a.always.map(tag)] : null, ["Works", works], ["Gives", ...givesOf(a).map(tag)],
+  const skill = make("a", "", "Open the project") as HTMLAnchorElement; skill.href = `#skill/${encodeURIComponent(v.skill)}`; if (st === "failed") acts.append(button("Go on", () => void act("go_on", { agent: a.id }), "main")); acts.append(button("Run again from here", () => void act("again", { agent: a.id }), "", !["done", "left"].includes(st)), skill);
+  d.append(h3(a.name)); if (hold) d.append(ceiling()); for (const q of Q) if (["open", "guess"].includes(q.state)) { const b = make("div", "qdet"); b.append(make("div", "qt", q.text), choices(q)); d.append(b); }
+  d.append(kv(["Now", make("span", `now-${st}`, wordOf(s, r, a))], wrong ? ["Problem", wrong] : null, took.childElementCount ? ["Took", took] : null, r.off?.some(k => k.startsWith(`${a.id}?`)) ? ["Switched off", make("span", "faint", `question: ${r.off.filter(k => k.startsWith(`${a.id}?`)).map(k => k.slice(a.id.length + 1)).join(", ")}`)] : null, asks.childElementCount ? ["Requests", asks] : null, ...Q.filter(q => q.state === "answered").map(q => ["Decided", `${q.text} ${q.answer}`] as [string, string]),
+    ["Kind", a.kind === "crew" ? `Crew of subagents · ${modelName(a.model)}${a.crew?.size ? ` · ${a.crew.size}` : ""}` : a.kind === "tool" ? "Tool: code, no model" : `One model · ${modelName(a.model)}`], a.kind === "crew" && a.crew?.rule ? ["Rules of assigning", a.crew.rule] : null, ["Reads", ...readsOf(a).map(tag), ...a.fixed.map(fixed)], a.always.length ? ["Always gets", ...a.always.map(tag)] : null, ["Works", works], ["Gives", ...givesOf(a).map(tag)],
     a.finds ? ["When it finds a problem", a.finds === "send_back" ? `Sends it back${sent.length ? `: ${sent.map(b => agentOf(s, b.to)?.name).join(", ")}` : ""}` : "Tells you"] : null, ["When it breaks", a.breaks === "stop" ? "Stops at once" : "Tries once more, then stops"]), acts);
 }
 function ofRes(d: HTMLElement, x: Res) {
-  const { skill: s, run: r } = V!, q = resState(r, x.id), m = makerOf(s, x.id), readers = s.agents.filter(a => a.reads.includes(x.id) || a.steps.some(k => k.after === x.id)), notes = make("div"), acts = make("div", "acts"), agent = (a: Agent) => { const t = make("span", "tag", a.name); t.onclick = () => { select(a.id); G.show(a.id); }; return t; };
+  const { skill: s, run: r } = V!, q = resState(r, x.id), m = makerOf(s, x.id), asked = r.requests?.find(k => k.state === "open" && k.on === x.id && k.to === "you"), readers = s.agents.filter(a => readsOf(a).includes(x.id) || a.steps.some(k => k.after === x.id)), notes = make("div"), acts = make("div", "acts"), agent = (a: Agent) => { const t = make("span", "tag", a.name); t.onclick = () => { select(a.id); G.show(a.id); }; return t; };
   for (const n of q.notes) notes.append(make("div", "", `v${n.v}${n.at !== null && n.at !== undefined ? ` · ${clock(n.at)}` : ""}: ${n.text}`)); if (!q.notes.length) notes.append(make("span", "faint", "none"));
   if (q.state === "approval") acts.append(button("Approve", () => void act("approve", { resource: x.id }), "main")); if (m) acts.append(button("Give feedback", writeNote, "", !["ready", "approval"].includes(q.state)));
   const mine = x.type === "variable" && ["empty", "give"].includes(q.state), words = mine && x.kind === "text" ? make("textarea", "words") as HTMLTextAreaElement : null;
   if (words) { words.rows = 6; words.setAttribute("aria-label", x.name); acts.append(button("Give", () => { if (words.value.trim()) { const t = words.value.trim(); words.blur(); void give(x.id, { text: t }); } }, "main")); } else if (mine && (q.state === "give" || !x.asked_by)) acts.append(button("Choose...", b => giveMenu(b, x.id), "main")); if (mine && q.state === "give") acts.append(button("Go without", () => void give(x.id, null)));
-  d.append(h3(x.name, q.v > 1 ? `v${q.v}` : ""), kv(["Now", make("span", `now-${q.state}`, q.state === "empty" && !m ? "not given yet" : RES_SAYS[q.state])], ["Type", `${x.type === "variable" ? "Variable: you give it" : "Made in the workflow"} · ${x.kind}`], x.about ? ["What it is", x.about] : null, ["Made by", m ? agent(m) : "you"], ["Read by", ...(readers.length ? readers.map(agent) : ["nobody: a result"])], x.gate ? ["Gate", "Stops for your approval"] : null, m ? ["Your notes", notes] : null)); if (words) d.append(words); d.append(acts);
+  d.append(h3(x.name, q.v > 1 ? `v${q.v}` : ""), kv(["Now", make("span", `now-${q.state}`, q.state === "empty" && !m ? "not given yet" : RES_SAYS[q.state])], asked ? ["Asked for", `${agentOf(s, whose(asked.step))?.name ?? ""}: ${asked.text}`] : null, ["Type", `${x.type === "variable" ? "Variable: you give it" : "Made in the workflow"} · ${x.kind}`], x.about ? ["What it is", x.about] : null, ["Made by", m ? agent(m) : "you"], ["Read by", ...(readers.length ? readers.map(agent) : ["nobody: a result"])], x.gate ? ["Gate", offIn(r, x.id) ? "Switched off" : "Stops for your approval"] : x.asked_by && offIn(r, x.id) ? ["Request", "Switched off"] : null, m ? ["Your notes", notes] : null)); if (words) d.append(words); if (["approval", "give"].includes(q.state)) acts.append(later()); d.append(acts);
 }
 
 // ---------- the preview: the video, or the words of what is chosen ----------
@@ -138,15 +152,33 @@ export function wipe() { for (const e of said.values()) e.remove(); said.clear()
 export function says() {
   if (!V) return; const L = V.run.says, box = el("lines"), log = el("log"), low = log.scrollHeight - log.scrollTop - log.clientHeight < 80; let fresh = false; if (L.length) el("hello").hidden = true; for (const [id, e] of said) if (!L.some(l => l.id === id)) { e.remove(); said.delete(id); }
   for (const l of L) {
-    let e = said.get(l.id); if (!e || !e.isConnected) { const you = l.who === "you", t = make("div", "t"); e = make("div", `line said${you ? " you" : ""}`); e.dataset.say = l.id; if (!you) e.append(make("div", "w", l.who)); write(t, l.text); e.append(t); if (l.ask) e.append(answers(l.ask)); box.append(e); said.set(l.id, e); fresh = true; }
-    for (const b of e.querySelectorAll<HTMLButtonElement>(".bs button")) b.disabled = l.done;
+    let e = said.get(l.id); if (!e || !e.isConnected) { const you = l.who === "you", t = make("div", "t"); e = make("div", `line said${you ? " you" : ""}`); e.dataset.say = l.id; if (!you) e.append(make("div", "w", l.who)); write(t, l.text); e.append(t); box.append(e); said.set(l.id, e); fresh = true; }
+    if (!l.ask) continue; const q = l.ask.kind === "question" ? V.run.questions?.find(x => x.id === l.ask!.question) : undefined, k = JSON.stringify([l.done, q, l.ask.kind === "ceiling" && !l.done ? V.run.hold : 0]), old = e.querySelector<HTMLElement>(".ans"); if (old && (old.dataset.k === k || (old.contains(document.activeElement) && document.activeElement!.tagName === "INPUT" && !l.done && (!q || ["open", "guess"].includes(q.state))))) continue;
+    const now = answers(l.ask, l.text, l.done, q); now.dataset.k = k; if (old) old.replaceWith(now); else e.append(now);
   } if (fresh && low) toEnd();
 }
-function answers(k: Ask) {
-  const b = make("div", "bs"), res = k.resource ?? "", x = V && resOf(V.skill, res);
+/** the whole video rests, with his reason; everything stays */
+function later() { const b = make("button", "later", "Rest this video"); b.onclick = () => menu(b, 260, box => { const i = make("input") as HTMLInputElement, ok = make("button", "main", "Rest this video"), row = make("div", "row"), go = () => { b.click(); void act("park", { text: i.value.trim() }); }; i.placeholder = "Because..."; i.maxLength = 200; i.setAttribute("aria-label", "Reason"); i.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); go(); } }; ok.onclick = go; row.append(ok); box.append(i, row); setTimeout(() => i.focus()); }); return b; }
+/** room for his own words */
+function own(label: string, go: (text: string) => void) { const f = make("div", "own"), i = make("input") as HTMLInputElement, b = make("button", "", "Answer") as HTMLButtonElement, send = () => { const t = i.value.trim(); if (t) { i.blur(); go(t); } }; i.placeholder = label; i.setAttribute("aria-label", label); b.disabled = true; i.oninput = () => { b.disabled = !i.value.trim(); }; i.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); send(); } }; b.onclick = send; f.append(i, b); return f; }
+/** the choices of a question, the agent's guess marked, his own words, and the rest of the whole video */
+function choices(q: Question) {
+  const box = make("div", "qbox"), open = ["open", "guess"].includes(q.state); q.choices.forEach((c, i) => { const b = make("button", `opt${q.state === "answered" && q.answer === c ? " on" : ""}`, c) as HTMLButtonElement; if (c === q.guess) b.append(make("small", "", "its guess")); b.disabled = !open; b.onclick = () => void act("answer", { id: q.id, choice: i, text: "" }); box.append(b); });
+  if (open) { box.append(own("In your own words", t => void act("answer", { id: q.id, choice: null, text: t }))); if (!q.choices.some(c => /^not now/i.test(c))) box.append(later()); } else if (q.state === "answered" && !q.choices.includes(q.answer)) box.append(make("div", "mine", q.answer)); return box;
+}
+/** at the ceiling: what it cost, what is done and what is missing */
+function ceiling() {
+  const h = V?.run.hold, box = make("div", "hold"), b = make("div", "bs"); if (h) box.append(kv(["Ceiling", `${credits(h.credits)} of ${Math.round(h.limit).toLocaleString("en-US")}${h.why === "video" ? ", the whole video" : ""}`], h.done.length ? ["Done", h.done.join(", ")] : null, h.missing.length ? ["Missing", h.missing.join(", ")] : null));
+  b.append(button("Go on", () => void act("go_on"), "main"), button("Leave the rest", () => void act("leave")), later()); box.append(b); return box;
+}
+function answers(k: Ask, text: string, done: boolean, q?: Question) {
+  const b = make("div", "bs"), res = k.resource ?? "", x = V && resOf(V.skill, res), out = make("div", "ans"), quiet = () => { if (done) for (const y of out.querySelectorAll<HTMLButtonElement | HTMLInputElement>("button, input")) y.disabled = true; return out; };
+  if (k.kind === "question") { if (q) { if (!text.includes(q.text)) out.append(make("div", "qt", q.text)); out.append(choices(q)); } return out; }
+  if (k.kind === "ceiling") { if (done) { b.append(button("Go on", () => {}, "main"), button("Leave the rest", () => {})); out.append(b); } else out.append(ceiling()); return quiet(); }
   if (k.kind === "approve") b.append(button("Approve", () => void act("approve", { resource: res }), "main"), button("Give feedback", () => { select(res); writeNote(); }));
   else if (k.kind === "give") b.append(x?.kind === "text" ? button("Write it", () => { select(res); el("det").querySelector("textarea")?.focus(); }, "main") : button("Choose...", e => giveMenu(e, res), "main"), button("Go without", () => void give(res, null)));
-  else b.append(button("Go on", () => void act("go_on", { agent: k.agent }), "main")); return b;
+  else b.append(button("Go on", () => void act("go_on", { agent: k.agent }), "main"));
+  out.append(b); if (k.request) { const r = V?.run.requests?.find(y => y.id === k.request); if (r && !text.includes(r.text)) out.prepend(make("div", "qt", r.text)); if (!done) out.append(own("In your own words", t => void act("answer", { id: k.request, choice: null, text: t }))); } if (!done) out.append(later()); return quiet();
 }
 
 export function start(p: Post, n: (t: string) => void) {
@@ -154,10 +186,16 @@ export function start(p: Post, n: (t: string) => void) {
   view.addEventListener("dragover", e => { if (e.dataTransfer?.types.includes("text/material")) { e.preventDefault(); view.classList.add("over"); } }); view.addEventListener("dragleave", () => view.classList.remove("over"));
   view.addEventListener("drop", e => { const m = e.dataTransfer?.getData("text/material"); view.classList.remove("over"); if (!m || !V) return; e.preventDefault(); const x = resOf(V.skill, G.at(e.clientX, e.clientY)), r = x?.type === "variable" ? x : wants(); if (r) void give(r.id, m); });
   for (const [box, on] of [[el("left"), false], [view, true]] as [HTMLElement, boolean][]) box.addEventListener("drop", e => { const L = [...(e.dataTransfer?.files ?? [])]; if (!L.length || !V) return; e.preventDefault(); void dropped(L, on ? G.at(e.clientX, e.clientY) || (wants()?.id ?? "") : ""); });
-  el("run").onclick = () => void act(V?.run.state === "running" ? "stop" : "run"); el("fstatus").onclick = () => { if (!V) return; const L = waiting(V.skill, V.run); if (!L.length) return; const id = L[turn++ % L.length]; select(id); G.show(id, true); };
+  el("run").onclick = () => void act(V?.run.now.can_stop ? "stop" : "run"); el("fstatus").onclick = () => { if (!V) return; const L = waiting(V.run); if (!L.length) return; const id = L[turn++ % L.length]; if (id === "hold") { [...document.querySelectorAll("#lines .hold")].pop()?.scrollIntoView({ block: "nearest" }); return; } select(id); G.show(id, true); };
   el("follow").onclick = () => { follow = !follow; el("follow").classList.toggle("on", follow); if (follow && V) { const a = V.skill.agents.find(x => stateOf(V!.run, x) === "working"); if (a) G.show(a.id, true); } };
   el("flegend").onclick = () => { if (legendBox) { legendBox.remove(); legendBox = null; } else { legendBox = legend(); el("flow").append(legendBox); } el("flegend").classList.toggle("on", !!legendBox); };
-  el("notes").onclick = () => { if (V) menu(el("notes"), 340, box => { const N = [...V!.run.notes].reverse(); box.append(make("div", "caption", "Notes"), ...(N.length ? N.map(x => choice({ label: x.text, about: `${resOf(V!.skill, x.on)?.name ?? ""}${x.at !== null && x.at !== undefined ? ` · ${clock(x.at)}` : ""}`, hint: "", tag: x.open ? "open" : "", run: () => { select(x.on); G.show(x.on, true); } })) : [make("p", "", "None")])); }); };
+  for (const [k, t] of REACH) { const b = make("button", "", t); b.dataset.reach = k; b.onclick = () => { reach = k; reaches(); }; el("reach").querySelector(".segs")!.append(b); } for (const i of ["rwhen", "rwhy"]) el(i).onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); writeNote(); } };
+  { const w = el<HTMLInputElement>("word"); w.onkeydown = e => { if (e.key === "Enter") w.blur(); }; w.onchange = () => void act("word", { text: w.value.trim() }); }
+  el("decided").onclick = () => { if (V) menu(el("decided"), 380, box => {
+    const { skill: s, run: r } = V!, Q = r.questions ?? [], who = (x: string) => agentOf(s, whose(x))?.name ?? "", goto = (step: string) => { const a = whose(step); select(a); G.show(a, true); }, part = (t: string, L: HTMLElement[]) => { if (L.length) box.append(make("div", "caption", t), ...L); };
+    part("Decisions", Q.filter(q => q.state === "answered").map(q => choice({ label: q.answer, about: `${who(q.step)}: ${q.text}`, run: () => goto(q.step) }))); part("Open guesses", Q.filter(q => q.state === "guess").map(q => choice({ label: q.guess ?? "", about: `${who(q.step)}: ${q.text}`, tag: "guess", run: () => goto(q.step) }))); part("Open questions", Q.filter(q => q.state === "open").map(q => choice({ label: q.text, about: who(q.step), tag: "waits", run: () => goto(q.step) })));
+    part("Requests", (r.requests ?? []).map((q: Request) => choice({ label: q.text, about: `${who(q.step)} > ${resOf(s, q.on)?.name ?? ""}${q.answer ? `: ${q.answer}` : ""}`, tag: q.state === "done" ? "" : q.state, run: () => goto(q.step) }))); if (!box.childElementCount) box.append(make("p", "", "None")); }); };
+  el("notes").onclick = () => { if (V) menu(el("notes"), 340, box => { const N = [...V!.run.notes].reverse(); box.append(make("div", "caption", "Notes"), ...(N.length ? N.map(x => choice({ label: x.text, about: `${resOf(V!.skill, x.on)?.name ?? ""}${x.at !== null && x.at !== undefined ? ` · ${clock(x.at)}` : ""}`, hint: x.reach && x.reach !== "video" ? REACH.find(y => y[0] === x.reach)?.[1] ?? "" : "", tag: x.open ? "open" : "", run: () => { select(x.on); G.show(x.on, true); } })) : [make("p", "", "None")])); }); };
   el("chatfull").onclick = () => { const on = document.body.classList.toggle("chatfull"); el("chatfull").classList.toggle("on", on); }; for (const b of document.querySelectorAll<HTMLElement>("#left .tabs button")) b.onclick = () => tab(b.dataset.tab!);
   el("strip").addEventListener("pointerup", () => setTimeout(pointed));
 }

@@ -1,0 +1,1777 @@
+[
+ {
+  "id": "grey-man-standing",
+  "section": "objects",
+  "what": "a grey clay man who stands, full figure",
+  "looks": "Smooth grey clay doll of a man, short hair, shirt with collar and buttons, trousers, shoes, arms at the sides, no eyes or mouth.",
+  "mood": [
+   "calm",
+   "serious"
+  ],
+  "words": [
+   "individual",
+   "one person",
+   "founder",
+   "owner",
+   "employee",
+   "figure",
+   "3d"
+  ],
+  "fits": "one person said on a light page: an individual, a founder, a customer",
+  "not_for": "a known person, a face, acting or walking",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/grey-man-standing.png",
+   "with": [
+    "files/objects/grey-man-standing-turned.png",
+    "files/objects/grey-man-standing.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 770 x 1024, it stands at point [337.7, 930.3] of it; grey-man-standing.png faces almost straight at the viewer, a little to the left, grey-man-standing-turned.png three quarters, turned to the right.",
+   "picture": [
+    770,
+    1024
+   ]
+  },
+  "restyle": "size, mirrored left to right, drawn again from another angle or with other numbers (floors, rows, people) by the app's object program",
+  "picture": "pictures/grey-man-standing.jpg",
+  "bytes": 585468,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "grey-woman-standing",
+  "section": "objects",
+  "what": "a grey clay woman who stands, full figure",
+  "looks": "Smooth grey clay doll of a woman, hair to the shoulders, dress with a flared skirt, arms at the sides, no eyes or mouth.",
+  "mood": [
+   "calm",
+   "serious"
+  ],
+  "words": [
+   "individual",
+   "one person",
+   "founder",
+   "owner",
+   "employee",
+   "figure",
+   "3d"
+  ],
+  "fits": "one person said on a light page",
+  "not_for": "a known person, a face, acting or walking",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/grey-woman-standing.png",
+   "with": [
+    "files/objects/grey-woman-standing-turned.png",
+    "files/objects/grey-woman-standing.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 722 x 1024, it stands at point [317.2, 917.9] of it; grey-woman-standing.png faces almost straight at the viewer, a little to the left, grey-woman-standing-turned.png three quarters, turned to the right.",
+   "picture": [
+    722,
+    1024
+   ]
+  },
+  "restyle": "size, mirrored left to right, drawn again from another angle or with other numbers (floors, rows, people) by the app's object program",
+  "picture": "pictures/grey-woman-standing.jpg",
+  "bytes": 526937,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "grey-group-of-three",
+  "section": "objects",
+  "what": "three grey clay people who stand together",
+  "looks": "One woman and two men as smooth grey clay dolls, side by side, one a little in front.",
+  "mood": [
+   "calm"
+  ],
+  "words": [
+   "team",
+   "partners",
+   "three",
+   "cofounders",
+   "staff",
+   "people",
+   "3d"
+  ],
+  "fits": "a small team, partners, a family business",
+  "not_for": "a large number of people",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/grey-group-of-three.png",
+   "with": [
+    "files/objects/grey-group-of-three-turned.png",
+    "files/objects/grey-group-of-three.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 1024 x 724, it stands at point [487.6, 627.1] of it; grey-group-of-three.png faces almost straight at the viewer, a little to the left, grey-group-of-three-turned.png three quarters, turned to the right.",
+   "picture": [
+    1024,
+    724
+   ]
+  },
+  "restyle": "size, mirrored left to right, drawn again from another angle or with other numbers (floors, rows, people) by the app's object program",
+  "picture": "pictures/grey-group-of-three.jpg",
+  "bytes": 849340,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "grey-crowd",
+  "section": "objects",
+  "what": "a grey clay crowd of many people",
+  "looks": "About twenty-six small grey clay men and women standing loosely in an oval, seen a little from above.",
+  "mood": [
+   "busy"
+  ],
+  "words": [
+   "audience",
+   "public",
+   "customers",
+   "followers",
+   "market",
+   "people",
+   "many",
+   "3d"
+  ],
+  "fits": "an audience, customers, followers, everybody",
+  "not_for": "an orderly army; counting exact people",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/grey-crowd.png",
+   "with": [
+    "files/objects/grey-crowd-turned.png",
+    "files/objects/grey-crowd.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 1024 x 530, it stands at point [523.6, 372.0] of it; grey-crowd.png faces almost straight at the viewer, a little to the left, grey-crowd-turned.png three quarters, turned to the right.",
+   "picture": [
+    1024,
+    530
+   ]
+  },
+  "restyle": "size, mirrored left to right, drawn again from another angle or with other numbers (floors, rows, people) by the app's object program",
+  "picture": "pictures/grey-crowd.jpg",
+  "bytes": 817218,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "grey-army-in-rows",
+  "section": "objects",
+  "what": "an army of grey clay people in straight rows",
+  "looks": "Forty-eight equal small grey figures in six rows of eight, seen from above and in front.",
+  "mood": [
+   "strict",
+   "big"
+  ],
+  "words": [
+   "workforce",
+   "troops",
+   "staff",
+   "scale",
+   "hundreds",
+   "agents",
+   "many",
+   "3d"
+  ],
+  "fits": "a large workforce, scale, many equal helpers",
+  "not_for": "a mixed audience",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/grey-army-in-rows.png",
+   "with": [
+    "files/objects/grey-army-in-rows-turned.png",
+    "files/objects/grey-army-in-rows.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 1024 x 502, it stands at point [530.4, 326.8] of it; grey-army-in-rows.png faces almost straight at the viewer, a little to the left, grey-army-in-rows-turned.png three quarters, turned to the right.",
+   "picture": [
+    1024,
+    502
+   ]
+  },
+  "restyle": "size, mirrored left to right, drawn again from another angle or with other numbers (floors, rows, people) by the app's object program",
+  "picture": "pictures/grey-army-in-rows.jpg",
+  "bytes": 939188,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "grey-infinity-of-people",
+  "section": "objects",
+  "what": "an infinity sign made of grey clay people",
+  "looks": "Small grey figures standing on the line of a lying figure eight, seen from above.",
+  "mood": [
+   "big"
+  ],
+  "words": [
+   "forever",
+   "endless",
+   "unlimited",
+   "loop",
+   "symbol",
+   "3d"
+  ],
+  "fits": "without end, unlimited, again and again",
+  "not_for": "a small size on screen: the figures become dots",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/grey-infinity-of-people.png",
+   "with": [
+    "files/objects/grey-infinity-of-people-turned.png",
+    "files/objects/grey-infinity-of-people.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 1024 x 464, it stands at point [525.8, 254.7] of it; grey-infinity-of-people.png faces almost straight at the viewer, a little to the left, grey-infinity-of-people-turned.png three quarters, turned to the right.",
+   "picture": [
+    1024,
+    464
+   ]
+  },
+  "restyle": "size, mirrored left to right, drawn again from another angle or with other numbers (floors, rows, people) by the app's object program",
+  "picture": "pictures/grey-infinity-of-people.jpg",
+  "bytes": 638357,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "grey-office-tower",
+  "section": "objects",
+  "what": "a grey clay office tower",
+  "looks": "Tall grey tower of many floors with dark window bands and white frames, a mast on the roof, on a plinth.",
+  "mood": [
+   "serious",
+   "big"
+  ],
+  "words": [
+   "company",
+   "corporation",
+   "empire",
+   "business",
+   "headquarters",
+   "skyscraper",
+   "3d"
+  ],
+  "fits": "a large company, an empire, headquarters",
+  "not_for": "a home; a real known building",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/grey-office-tower.png",
+   "with": [
+    "files/objects/grey-office-tower-turned.png",
+    "files/objects/grey-office-tower.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 524 x 1024, it stands at point [245.0, 941.8] of it; grey-office-tower.png faces almost straight at the viewer, a little to the left, grey-office-tower-turned.png three quarters, turned to the right.",
+   "picture": [
+    524,
+    1024
+   ]
+  },
+  "restyle": "size, mirrored left to right, drawn again from another angle or with other numbers (floors, rows, people) by the app's object program",
+  "picture": "pictures/grey-office-tower.jpg",
+  "bytes": 754152,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "grey-pile-of-paper",
+  "section": "objects",
+  "what": "a tall pile of paper, grey and white",
+  "looks": "A high uneven stack of white and grey sheets, the top one with grey lines of writing.",
+  "mood": [
+   "heavy"
+  ],
+  "words": [
+   "paperwork",
+   "documents",
+   "bureaucracy",
+   "workload",
+   "files",
+   "stack",
+   "3d"
+  ],
+  "fits": "too much paperwork, much work, documents",
+  "not_for": "a single page; readable text",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/grey-pile-of-paper.png",
+   "with": [
+    "files/objects/grey-pile-of-paper-turned.png",
+    "files/objects/grey-pile-of-paper.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 970 x 1024, it stands at point [489.3, 722.8] of it; grey-pile-of-paper.png faces almost straight at the viewer, a little to the left, grey-pile-of-paper-turned.png three quarters, turned to the right.",
+   "picture": [
+    970,
+    1024
+   ]
+  },
+  "restyle": "size, mirrored left to right, drawn again from another angle or with other numbers (floors, rows, people) by the app's object program",
+  "picture": "pictures/grey-pile-of-paper.jpg",
+  "bytes": 1684469,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "grey-name-badge",
+  "section": "objects",
+  "what": "a name badge on a lanyard with an empty field for a name",
+  "looks": "White card with a grey head-and-shoulders sign, a blue line under it and an empty white field, hanging from a grey strap.",
+  "mood": [
+   "neutral"
+  ],
+  "words": [
+   "role",
+   "title",
+   "identity",
+   "id card",
+   "pass",
+   "position",
+   "3d"
+  ],
+  "fits": "a role or title: put the word into the empty field",
+  "not_for": "a real person's pass",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/grey-name-badge.png",
+   "with": [
+    "files/objects/grey-name-badge-turned.png",
+    "files/objects/grey-name-badge.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 696 x 1024, it stands at point [320.9, 954.2] of it; grey-name-badge.png faces almost straight at the viewer, a little to the left, grey-name-badge-turned.png three quarters, turned to the right. It has an empty words: its four corners stand in grey-name-badge.json, lay the video or the words there.",
+   "picture": [
+    696,
+    1024
+   ]
+  },
+  "restyle": "size, mirrored left to right, drawn again from another angle or with other numbers (floors, rows, people) by the app's object program",
+  "picture": "pictures/grey-name-badge.jpg",
+  "bytes": 411637,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "grey-phone-blank-screen",
+  "section": "objects",
+  "what": "a grey clay phone with an empty screen for a video",
+  "looks": "Upright grey smartphone with a plain light screen and a small dark slot on top, no logo.",
+  "mood": [
+   "neutral"
+  ],
+  "words": [
+   "smartphone",
+   "mobile",
+   "content",
+   "app",
+   "video",
+   "mockup",
+   "3d"
+  ],
+  "fits": "content, an app, a video inside a phone",
+  "not_for": "a brand's phone",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/grey-phone-blank-screen.png",
+   "with": [
+    "files/objects/grey-phone-blank-screen-turned.png",
+    "files/objects/grey-phone-blank-screen.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 700 x 1024, it stands at point [316.9, 964.1] of it; grey-phone-blank-screen.png faces almost straight at the viewer, a little to the left, grey-phone-blank-screen-turned.png three quarters, turned to the right. It has an empty screen: its four corners stand in grey-phone-blank-screen.json, lay the video or the words there.",
+   "picture": [
+    700,
+    1024
+   ]
+  },
+  "restyle": "size, mirrored left to right, drawn again from another angle or with other numbers (floors, rows, people) by the app's object program",
+  "picture": "pictures/grey-phone-blank-screen.jpg",
+  "bytes": 244937,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "grey-desk-with-computer",
+  "section": "objects",
+  "what": "a grey clay desk with a computer and a chair",
+  "looks": "White desk with a monitor with an empty screen, keyboard, mouse, mug and a drawer box; a grey office chair pulled out at the right.",
+  "mood": [
+   "calm"
+  ],
+  "words": [
+   "work",
+   "workplace",
+   "office",
+   "job",
+   "monitor",
+   "workstation",
+   "3d"
+  ],
+  "fits": "work, an office job, a solo workplace",
+  "not_for": "a person at the desk (nobody sits there)",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/grey-desk-with-computer.png",
+   "with": [
+    "files/objects/grey-desk-with-computer-turned.png",
+    "files/objects/grey-desk-with-computer.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 1024 x 934, it stands at point [517.1, 741.1] of it; grey-desk-with-computer.png faces almost straight at the viewer, a little to the left, grey-desk-with-computer-turned.png three quarters, turned to the right. It has an empty screen: its four corners stand in grey-desk-with-computer.json, lay the video or the words there.",
+   "picture": [
+    1024,
+    934
+   ]
+  },
+  "restyle": "size, mirrored left to right, drawn again from another angle or with other numbers (floors, rows, people) by the app's object program",
+  "picture": "pictures/grey-desk-with-computer.jpg",
+  "bytes": 780279,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "grey-coin-stacks",
+  "section": "objects",
+  "what": "stacks of grey coins",
+  "looks": "Three stacks of plain grey coins of different height and one coin lying in front.",
+  "mood": [
+   "neutral"
+  ],
+  "words": [
+   "money",
+   "revenue",
+   "profit",
+   "savings",
+   "cost",
+   "capital",
+   "3d"
+  ],
+  "fits": "money, revenue, savings, growth",
+  "not_for": "a real currency; a counted amount",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/grey-coin-stacks.png",
+   "with": [
+    "files/objects/grey-coin-stacks-turned.png",
+    "files/objects/grey-coin-stacks.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 1024 x 560, it stands at point [524.3, 394.5] of it; grey-coin-stacks.png faces almost straight at the viewer, a little to the left, grey-coin-stacks-turned.png three quarters, turned to the right.",
+   "picture": [
+    1024,
+    560
+   ]
+  },
+  "restyle": "size, mirrored left to right, drawn again from another angle or with other numbers (floors, rows, people) by the app's object program",
+  "picture": "pictures/grey-coin-stacks.jpg",
+  "bytes": 807173,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "grey-light-bulb",
+  "section": "objects",
+  "what": "a white clay light bulb with rays",
+  "looks": "A large white bulb with a grooved grey screw base and five short grey rays around it, floating over its shadow.",
+  "mood": [
+   "bright"
+  ],
+  "words": [
+   "idea",
+   "insight",
+   "solution",
+   "lamp",
+   "inspiration",
+   "3d"
+  ],
+  "fits": "an idea, an insight",
+  "not_for": "a lamp that lights a room",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/grey-light-bulb.png",
+   "with": [
+    "files/objects/grey-light-bulb-turned.png",
+    "files/objects/grey-light-bulb.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 922 x 1024, it stands at point [454.5, 909.5] of it; grey-light-bulb.png faces almost straight at the viewer, a little to the left, grey-light-bulb-turned.png three quarters, turned to the right.",
+   "picture": [
+    922,
+    1024
+   ]
+  },
+  "restyle": "size, mirrored left to right, drawn again from another angle or with other numbers (floors, rows, people) by the app's object program",
+  "picture": "pictures/grey-light-bulb.jpg",
+  "bytes": 545802,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "clay-man",
+  "section": "objects",
+  "what": "a grey clay man in a suit and tie, with a face",
+  "looks": "Sculpted man, short hair, eyes and mouth, jacket, shirt, striped tie, trousers, shoes; stands with arms down.",
+  "mood": [
+   "serious"
+  ],
+  "words": [
+   "individual",
+   "one person",
+   "businessman",
+   "founder",
+   "boss",
+   "figure",
+   "3d"
+  ],
+  "fits": "one person said on a light page: a founder, a boss, a customer",
+  "not_for": "a known person; small on screen the face is lost",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-man.png",
+   "with": [
+    "files/objects/clay-man-turned.png",
+    "files/objects/clay-man.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 552 x 1024, it stands at point [236.1, 930.5] of it; clay-man.png faces almost straight at the viewer, clay-man-turned.png three quarters, turned to the right.",
+   "picture": [
+    552,
+    1024
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-man.jpg",
+  "bytes": 406613,
+  "rights": {
+   "kind": "CC0",
+   "by": "MakeHuman system assets (author named there: makehuman_system); posed, turned grey and drawn by this app",
+   "page": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+   "words": "CC0; 'All core assets are shared under Creative Commons, CC0.' (static.makehumancommunity.org/about/license.html)",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (Haiku, not the finder)"
+  }
+ },
+ {
+  "id": "clay-woman",
+  "section": "objects",
+  "what": "a grey clay woman in a blouse and skirt, with a face",
+  "looks": "Sculpted woman, short hair, face, striped blouse, knee skirt, shoes; stands with arms down.",
+  "mood": [
+   "serious"
+  ],
+  "words": [
+   "individual",
+   "one person",
+   "businesswoman",
+   "founder",
+   "manager",
+   "figure",
+   "3d"
+  ],
+  "fits": "one woman said on a light page",
+  "not_for": "a known person",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-woman.png",
+   "with": [
+    "files/objects/clay-woman-turned.png",
+    "files/objects/clay-woman.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 504 x 1024, it stands at point [210.1, 930.6] of it; clay-woman.png faces almost straight at the viewer, clay-woman-turned.png three quarters, turned to the right.",
+   "picture": [
+    504,
+    1024
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-woman.jpg",
+  "bytes": 397759,
+  "rights": {
+   "kind": "CC0",
+   "by": "MakeHuman system assets (author named there: makehuman_system); posed, turned grey and drawn by this app",
+   "page": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+   "words": "CC0; 'All core assets are shared under Creative Commons, CC0.' (static.makehumancommunity.org/about/license.html)",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (Haiku, not the finder)"
+  }
+ },
+ {
+  "id": "clay-man-casual",
+  "section": "objects",
+  "what": "a grey clay man in casual clothes, with a face",
+  "looks": "Sculpted young man, short hair, striped shirt, jeans, shoes.",
+  "mood": [
+   "calm"
+  ],
+  "words": [
+   "person",
+   "guy",
+   "customer",
+   "creator",
+   "user",
+   "figure",
+   "3d"
+  ],
+  "fits": "an ordinary man, a user, a customer",
+  "not_for": "a formal business person",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-man-casual.png",
+   "with": [
+    "files/objects/clay-man-casual-turned.png",
+    "files/objects/clay-man-casual.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 536 x 1024, it stands at point [229.3, 930.1] of it; clay-man-casual.png faces almost straight at the viewer, clay-man-casual-turned.png three quarters, turned to the right.",
+   "picture": [
+    536,
+    1024
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-man-casual.jpg",
+  "bytes": 429816,
+  "rights": {
+   "kind": "CC0",
+   "by": "MakeHuman system assets (author named there: makehuman_system); posed, turned grey and drawn by this app",
+   "page": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+   "words": "CC0; 'All core assets are shared under Creative Commons, CC0.' (static.makehumancommunity.org/about/license.html)",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (Haiku, not the finder)"
+  }
+ },
+ {
+  "id": "clay-woman-casual",
+  "section": "objects",
+  "what": "a grey clay young woman in sportswear, with a face",
+  "looks": "Sculpted young woman, ponytail, short sport top, leggings, shoes.",
+  "mood": [
+   "calm"
+  ],
+  "words": [
+   "person",
+   "girl",
+   "customer",
+   "creator",
+   "user",
+   "figure",
+   "3d"
+  ],
+  "fits": "a young woman, a user, a creator",
+  "not_for": "a formal business person",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-woman-casual.png",
+   "with": [
+    "files/objects/clay-woman-casual-turned.png",
+    "files/objects/clay-woman-casual.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 506 x 1024, it stands at point [208.1, 928.9] of it; clay-woman-casual.png faces almost straight at the viewer, clay-woman-casual-turned.png three quarters, turned to the right.",
+   "picture": [
+    506,
+    1024
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-woman-casual.jpg",
+  "bytes": 363707,
+  "rights": {
+   "kind": "CC0",
+   "by": "MakeHuman system assets (author named there: makehuman_system); posed, turned grey and drawn by this app",
+   "page": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+   "words": "CC0; 'All core assets are shared under Creative Commons, CC0.' (static.makehumancommunity.org/about/license.html)",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (Haiku, not the finder)"
+  }
+ },
+ {
+  "id": "clay-man-older",
+  "section": "objects",
+  "what": "a grey clay older man in work clothes",
+  "looks": "Sculpted older man, very short hair, work overall, boots.",
+  "mood": [
+   "serious"
+  ],
+  "words": [
+   "worker",
+   "expert",
+   "craftsman",
+   "mechanic",
+   "father",
+   "figure",
+   "3d"
+  ],
+  "fits": "a worker, a craftsman, an older expert",
+  "not_for": "a child or a young person",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-man-older.png",
+   "with": [
+    "files/objects/clay-man-older-turned.png",
+    "files/objects/clay-man-older.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 522 x 1024, it stands at point [222.1, 930.7] of it; clay-man-older.png faces almost straight at the viewer, clay-man-older-turned.png three quarters, turned to the right.",
+   "picture": [
+    522,
+    1024
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-man-older.jpg",
+  "bytes": 442503,
+  "rights": {
+   "kind": "CC0",
+   "by": "MakeHuman system assets (author named there: makehuman_system); posed, turned grey and drawn by this app",
+   "page": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+   "words": "CC0; 'All core assets are shared under Creative Commons, CC0.' (static.makehumancommunity.org/about/license.html)",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (Haiku, not the finder)"
+  }
+ },
+ {
+  "id": "clay-group-of-three",
+  "section": "objects",
+  "what": "three grey clay people with faces and clothes who stand together",
+  "looks": "A woman and two men side by side, each dressed differently.",
+  "mood": [
+   "calm"
+  ],
+  "words": [
+   "team",
+   "partners",
+   "three",
+   "cofounders",
+   "staff",
+   "people",
+   "3d"
+  ],
+  "fits": "a small team, partners",
+  "not_for": "a large number of people",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-group-of-three.png",
+   "with": [
+    "files/objects/clay-group-of-three-turned.png",
+    "files/objects/clay-group-of-three.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 1024 x 796, it stands at point [425.4, 689.1] of it; clay-group-of-three.png faces almost straight at the viewer, clay-group-of-three-turned.png three quarters, turned to the right.",
+   "picture": [
+    1024,
+    796
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-group-of-three.jpg",
+  "bytes": 712411,
+  "rights": {
+   "kind": "CC0",
+   "by": "MakeHuman system assets (author named there: makehuman_system); posed, turned grey and drawn by this app",
+   "page": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+   "words": "CC0; 'All core assets are shared under Creative Commons, CC0.' (static.makehumancommunity.org/about/license.html)",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (Haiku, not the finder)"
+  }
+ },
+ {
+  "id": "clay-crowd",
+  "section": "objects",
+  "what": "a loose crowd of grey clay people",
+  "looks": "About thirty-four dressed men and women standing loosely in an oval, seen a little from above.",
+  "mood": [
+   "busy"
+  ],
+  "words": [
+   "audience",
+   "public",
+   "customers",
+   "followers",
+   "market",
+   "people",
+   "many",
+   "3d"
+  ],
+  "fits": "an audience, customers, everybody",
+  "not_for": "counting exact people",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-crowd.png",
+   "with": [
+    "files/objects/clay-crowd-turned.png",
+    "files/objects/clay-crowd.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 1024 x 544, it stands at point [493.1, 362.2] of it; clay-crowd.png faces almost straight at the viewer, clay-crowd-turned.png three quarters, turned to the right.",
+   "picture": [
+    1024,
+    544
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-crowd.jpg",
+  "bytes": 718233,
+  "rights": {
+   "kind": "CC0",
+   "by": "MakeHuman system assets (author named there: makehuman_system); posed, turned grey and drawn by this app",
+   "page": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+   "words": "CC0; 'All core assets are shared under Creative Commons, CC0.' (static.makehumancommunity.org/about/license.html)",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (Haiku, not the finder)"
+  }
+ },
+ {
+  "id": "clay-army-in-rows",
+  "section": "objects",
+  "what": "an army of grey clay people in straight rows",
+  "looks": "Forty-eight equal men in suits in six rows of eight, seen from above.",
+  "mood": [
+   "strict",
+   "big"
+  ],
+  "words": [
+   "workforce",
+   "troops",
+   "staff",
+   "scale",
+   "hundreds",
+   "agents",
+   "many",
+   "3d"
+  ],
+  "fits": "a large workforce, many equal helpers",
+  "not_for": "a mixed audience",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-army-in-rows.png",
+   "with": [
+    "files/objects/clay-army-in-rows-turned.png",
+    "files/objects/clay-army-in-rows.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 1024 x 570, it stands at point [513.4, 355.7] of it; clay-army-in-rows.png faces almost straight at the viewer, clay-army-in-rows-turned.png three quarters, turned to the right.",
+   "picture": [
+    1024,
+    570
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-army-in-rows.jpg",
+  "bytes": 838151,
+  "rights": {
+   "kind": "CC0",
+   "by": "MakeHuman system assets (author named there: makehuman_system); posed, turned grey and drawn by this app",
+   "page": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+   "words": "CC0; 'All core assets are shared under Creative Commons, CC0.' (static.makehumancommunity.org/about/license.html)",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (Haiku, not the finder)"
+  }
+ },
+ {
+  "id": "clay-infinity-of-people",
+  "section": "objects",
+  "what": "an infinity sign made of grey clay people",
+  "looks": "Small dressed figures standing on the line of a lying figure eight, seen from above.",
+  "mood": [
+   "big"
+  ],
+  "words": [
+   "forever",
+   "endless",
+   "unlimited",
+   "loop",
+   "symbol",
+   "3d"
+  ],
+  "fits": "without end, unlimited",
+  "not_for": "a small size on screen: the figures become dots",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-infinity-of-people.png",
+   "with": [
+    "files/objects/clay-infinity-of-people-turned.png",
+    "files/objects/clay-infinity-of-people.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 1024 x 550, it stands at point [513.3, 302.9] of it; clay-infinity-of-people.png faces almost straight at the viewer, clay-infinity-of-people-turned.png three quarters, turned to the right.",
+   "picture": [
+    1024,
+    550
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-infinity-of-people.jpg",
+  "bytes": 558667,
+  "rights": {
+   "kind": "CC0",
+   "by": "MakeHuman system assets (author named there: makehuman_system); posed, turned grey and drawn by this app",
+   "page": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+   "words": "CC0; 'All core assets are shared under Creative Commons, CC0.' (static.makehumancommunity.org/about/license.html)",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (Haiku, not the finder)"
+  }
+ },
+ {
+  "id": "clay-office-tower",
+  "section": "objects",
+  "what": "a tall grey clay office tower",
+  "looks": "Slim tower of many floors with a white window grid, plant and mast on the roof, a small blue light on the mast.",
+  "mood": [
+   "big"
+  ],
+  "words": [
+   "company",
+   "corporation",
+   "empire",
+   "business",
+   "headquarters",
+   "skyscraper",
+   "building",
+   "3d"
+  ],
+  "fits": "a large company, an empire",
+  "not_for": "a home; a real known building",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-office-tower.png",
+   "with": [
+    "files/objects/clay-office-tower-turned.png",
+    "files/objects/clay-office-tower.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 460 x 1024, it stands at point [196.0, 925.4] of it; clay-office-tower.png faces almost straight at the viewer, clay-office-tower-turned.png three quarters, turned to the right.",
+   "picture": [
+    460,
+    1024
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-office-tower.jpg",
+  "bytes": 519826,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC with Blender; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "clay-house",
+  "section": "objects",
+  "what": "a small grey clay house",
+  "looks": "House with a tiled pitched roof, chimney, door and windows.",
+  "mood": [
+   "warm"
+  ],
+  "words": [
+   "home",
+   "family",
+   "property",
+   "real estate",
+   "building",
+   "3d"
+  ],
+  "fits": "a home, a property",
+  "not_for": "a company building",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-house.png",
+   "with": [
+    "files/objects/clay-house-turned.png",
+    "files/objects/clay-house.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 1024 x 862, it stands at point [443.8, 696.0] of it; clay-house.png faces almost straight at the viewer, clay-house-turned.png three quarters, turned to the right.",
+   "picture": [
+    1024,
+    862
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-house.jpg",
+  "bytes": 716996,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC with Blender; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "clay-door",
+  "section": "objects",
+  "what": "a grey clay door that stands open",
+  "looks": "A panelled door in a frame on a step, standing partly open, dark behind.",
+  "mood": [
+   "neutral"
+  ],
+  "words": [
+   "opportunity",
+   "chance",
+   "entrance",
+   "start",
+   "access",
+   "exit",
+   "3d"
+  ],
+  "fits": "an opportunity, a way in",
+  "not_for": "a whole room",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-door.png",
+   "with": [
+    "files/objects/clay-door-turned.png",
+    "files/objects/clay-door.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 850 x 1024, it stands at point [356.8, 897.6] of it; clay-door.png faces almost straight at the viewer, clay-door-turned.png three quarters, turned to the right.",
+   "picture": [
+    850,
+    1024
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-door.jpg",
+  "bytes": 671674,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC with Blender; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "clay-pile-of-paper",
+  "section": "objects",
+  "what": "a pile of grey and white paper",
+  "looks": "A leaning stack of sheets, the top one with lines of writing, three loose sheets beside it.",
+  "mood": [
+   "heavy"
+  ],
+  "words": [
+   "paperwork",
+   "documents",
+   "bureaucracy",
+   "workload",
+   "files",
+   "stack",
+   "3d"
+  ],
+  "fits": "too much paperwork",
+  "not_for": "readable text",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-pile-of-paper.png",
+   "with": [
+    "files/objects/clay-pile-of-paper-turned.png",
+    "files/objects/clay-pile-of-paper.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 1024 x 684, it stands at point [490.3, 455.2] of it; clay-pile-of-paper.png faces almost straight at the viewer, clay-pile-of-paper-turned.png three quarters, turned to the right.",
+   "picture": [
+    1024,
+    684
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-pile-of-paper.jpg",
+  "bytes": 601026,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC with Blender; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "clay-desk-with-computer",
+  "section": "objects",
+  "what": "a grey clay office desk with a computer",
+  "looks": "Metal desk with drawers, monitor with an empty screen, keyboard, mouse, mug and papers.",
+  "mood": [
+   "calm"
+  ],
+  "words": [
+   "work",
+   "workplace",
+   "office",
+   "job",
+   "monitor",
+   "workstation",
+   "3d"
+  ],
+  "fits": "work, an office job; a picture can be put on the screen",
+  "not_for": "a person at the desk (nobody sits there)",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-desk-with-computer.png",
+   "with": [
+    "files/objects/clay-desk-with-computer-turned.png",
+    "files/objects/clay-desk-with-computer.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 1024 x 738, it stands at point [449.1, 590.7] of it; clay-desk-with-computer.png faces almost straight at the viewer, clay-desk-with-computer-turned.png three quarters, turned to the right. It has an empty screen: its four corners stand in clay-desk-with-computer.json.",
+   "picture": [
+    1024,
+    738
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-desk-with-computer.jpg",
+  "bytes": 599743,
+  "rights": {
+   "kind": "CC0",
+   "by": "desk model by Ulan Cabanilla (Poly Haven); turned grey and drawn by this app",
+   "page": "https://polyhaven.com/a/metal_office_desk",
+   "words": "CC0; 'Our assets are all licensed as CC0' (polyhaven.com/license)",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (Haiku, not the finder)"
+  }
+ },
+ {
+  "id": "clay-phone",
+  "section": "objects",
+  "what": "a grey clay phone with an empty screen",
+  "looks": "Upright smartphone with rounded corners, a light empty screen and a dark slot on top, no logo.",
+  "mood": [
+   "neutral"
+  ],
+  "words": [
+   "smartphone",
+   "mobile",
+   "content",
+   "app",
+   "video",
+   "mockup",
+   "3d"
+  ],
+  "fits": "content, an app; a picture can be put on the screen",
+  "not_for": "a brand's phone",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-phone.png",
+   "with": [
+    "files/objects/clay-phone-turned.png",
+    "files/objects/clay-phone.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 700 x 1024, it stands at point [286.8, 945.1] of it; clay-phone.png faces almost straight at the viewer, clay-phone-turned.png three quarters, turned to the right. It has an empty screen: its four corners stand in clay-phone.json.",
+   "picture": [
+    700,
+    1024
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-phone.jpg",
+  "bytes": 566243,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC with Blender; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "clay-name-badge",
+  "section": "objects",
+  "what": "a grey clay name badge on a strap",
+  "looks": "White card with a head-and-shoulders sign, a blue line and two bars, on a clip and strap.",
+  "mood": [
+   "neutral"
+  ],
+  "words": [
+   "role",
+   "title",
+   "identity",
+   "id card",
+   "pass",
+   "3d"
+  ],
+  "fits": "a role or a title: ask for it with a name and role",
+  "not_for": "a real person's pass",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-name-badge.png",
+   "with": [
+    "files/objects/clay-name-badge-turned.png",
+    "files/objects/clay-name-badge.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 698 x 1024, it stands at point [286.6, 945.6] of it; clay-name-badge.png faces almost straight at the viewer, clay-name-badge-turned.png three quarters, turned to the right. It has an empty words: its four corners stand in clay-name-badge.json.",
+   "picture": [
+    698,
+    1024
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-name-badge.jpg",
+  "bytes": 467209,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes by Claude; letters: Anton, OFL 1.1)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "clay-coins",
+  "section": "objects",
+  "what": "stacks of grey clay coins",
+  "looks": "Three stacks of coins of different height and one in front.",
+  "mood": [
+   "neutral"
+  ],
+  "words": [
+   "money",
+   "revenue",
+   "profit",
+   "savings",
+   "cost",
+   "capital",
+   "3d"
+  ],
+  "fits": "money, revenue, growth",
+  "not_for": "a real currency",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-coins.png",
+   "with": [
+    "files/objects/clay-coins-turned.png",
+    "files/objects/clay-coins.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 1024 x 578, it stands at point [492.9, 393.7] of it; clay-coins.png faces almost straight at the viewer, clay-coins-turned.png three quarters, turned to the right.",
+   "picture": [
+    1024,
+    578
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-coins.jpg",
+  "bytes": 411819,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC with Blender; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "clay-light-bulb",
+  "section": "objects",
+  "what": "a grey clay light bulb with rays",
+  "looks": "A round bulb with its screw base standing upright, short rays around it.",
+  "mood": [
+   "bright"
+  ],
+  "words": [
+   "idea",
+   "insight",
+   "solution",
+   "lamp",
+   "inspiration",
+   "3d"
+  ],
+  "fits": "an idea",
+  "not_for": "a lamp that lights a room",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-light-bulb.png",
+   "with": [
+    "files/objects/clay-light-bulb-turned.png",
+    "files/objects/clay-light-bulb.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 1024 x 902, it stands at point [423.9, 777.1] of it; clay-light-bulb.png faces almost straight at the viewer, clay-light-bulb-turned.png three quarters, turned to the right.",
+   "picture": [
+    1024,
+    902
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-light-bulb.jpg",
+  "bytes": 347888,
+  "rights": {
+   "kind": "CC0",
+   "by": "bulb model by Josh Dean (Poly Haven); turned grey and drawn by this app",
+   "page": "https://polyhaven.com/a/lightbulb_01",
+   "words": "CC0; 'Our assets are all licensed as CC0' (polyhaven.com/license)",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (Haiku, not the finder)"
+  }
+ },
+ {
+  "id": "clay-rocket",
+  "section": "objects",
+  "what": "a grey clay rocket taking off, with a blue band",
+  "looks": "Rounded rocket with three fins, a round window, a blue band under the nose, standing on round puffs of smoke.",
+  "mood": [
+   "bright"
+  ],
+  "words": [
+   "launch",
+   "startup",
+   "growth",
+   "space",
+   "start",
+   "fast",
+   "3d"
+  ],
+  "fits": "a launch, a start, fast growth",
+  "not_for": "a real spacecraft",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-rocket.png",
+   "with": [
+    "files/objects/clay-rocket-turned.png",
+    "files/objects/clay-rocket.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 754 x 1024, it stands at point [319.9, 894.9] of it; clay-rocket.png faces almost straight at the viewer, clay-rocket-turned.png three quarters, turned to the right.",
+   "picture": [
+    754,
+    1024
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-rocket.jpg",
+  "bytes": 468458,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC with Blender; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "clay-trophy",
+  "section": "objects",
+  "what": "a grey clay trophy cup with a blue star",
+  "looks": "Two-handled cup on a two-step base with a blank plate and a blue star.",
+  "mood": [
+   "bright"
+  ],
+  "words": [
+   "win",
+   "winner",
+   "award",
+   "best",
+   "prize",
+   "success",
+   "champion",
+   "3d"
+  ],
+  "fits": "winning, the best",
+  "not_for": "a real award",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-trophy.png",
+   "with": [
+    "files/objects/clay-trophy-turned.png",
+    "files/objects/clay-trophy.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 1024 x 936, it stands at point [428.0, 798.5] of it; clay-trophy.png faces almost straight at the viewer, clay-trophy-turned.png three quarters, turned to the right.",
+   "picture": [
+    1024,
+    936
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-trophy.jpg",
+  "bytes": 544080,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC with Blender; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "clay-brain",
+  "section": "objects",
+  "what": "a grey clay brain",
+  "looks": "Two folded halves with deep grooves, small back part and stem.",
+  "mood": [
+   "neutral"
+  ],
+  "words": [
+   "mind",
+   "think",
+   "intelligence",
+   "smart",
+   "ai",
+   "knowledge",
+   "3d"
+  ],
+  "fits": "thinking, intelligence",
+  "not_for": "a medical diagram: the anatomy is not exact",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-brain.png",
+   "with": [
+    "files/objects/clay-brain-turned.png",
+    "files/objects/clay-brain.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 924 x 1024, it stands at point [399.8, 804.9] of it; clay-brain.png faces almost straight at the viewer, clay-brain-turned.png three quarters, turned to the right.",
+   "picture": [
+    924,
+    1024
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-brain.jpg",
+  "bytes": 654481,
+  "rights": {
+   "kind": "made here",
+   "by": "the object program of this app (shapes written by Claude, drawn on this PC with Blender; no other people's file in it)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "clay-globe",
+  "section": "objects",
+  "what": "a grey clay globe on a stand",
+  "looks": "Desk globe with light land on a darker sea, a half ring and a round foot.",
+  "mood": [
+   "big"
+  ],
+  "words": [
+   "world",
+   "earth",
+   "global",
+   "international",
+   "country",
+   "travel",
+   "3d"
+  ],
+  "fits": "the whole world, global",
+  "not_for": "showing borders or one country exactly",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-globe.png",
+   "with": [
+    "files/objects/clay-globe-turned.png",
+    "files/objects/clay-globe.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 1024 x 944, it stands at point [436.7, 774.0] of it; clay-globe.png faces almost straight at the viewer, clay-globe-turned.png three quarters, turned to the right.",
+   "picture": [
+    1024,
+    944
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-globe.jpg",
+  "bytes": 501428,
+  "rights": {
+   "kind": "public domain",
+   "by": "land shapes: Natural Earth; the globe itself made by this app",
+   "page": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "words": "All versions of Natural Earth raster + vector map data found on this website are in the public domain.",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (Haiku, not the finder)"
+  }
+ },
+ {
+  "id": "clay-magnifying-glass",
+  "section": "objects",
+  "what": "a grey clay magnifying glass",
+  "looks": "A hand lens with a handle, lying, seen from above.",
+  "mood": [
+   "curious"
+  ],
+  "words": [
+   "search",
+   "find",
+   "inspect",
+   "research",
+   "detective",
+   "look closer",
+   "3d"
+  ],
+  "fits": "searching, looking closely",
+  "not_for": "reading through the glass",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-magnifying-glass.png",
+   "with": [
+    "files/objects/clay-magnifying-glass-turned.png",
+    "files/objects/clay-magnifying-glass.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 694 x 1024, it stands at point [287.6, 944.0] of it; clay-magnifying-glass.png faces almost straight at the viewer, clay-magnifying-glass-turned.png three quarters, turned to the right.",
+   "picture": [
+    694,
+    1024
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-magnifying-glass.jpg",
+  "bytes": 707586,
+  "rights": {
+   "kind": "CC0",
+   "by": "model by Nazar Borodavka (Poly Haven); turned grey and drawn by this app",
+   "page": "https://polyhaven.com/a/magnifying_glass_01",
+   "words": "CC0; 'Our assets are all licensed as CC0' (polyhaven.com/license)",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (Haiku, not the finder)"
+  }
+ },
+ {
+  "id": "clay-megaphone",
+  "section": "objects",
+  "what": "a grey clay megaphone",
+  "looks": "Hand megaphone with a grip, seen from the side.",
+  "mood": [
+   "loud"
+  ],
+  "words": [
+   "announce",
+   "marketing",
+   "shout",
+   "news",
+   "promotion",
+   "message",
+   "3d"
+  ],
+  "fits": "an announcement, marketing",
+  "not_for": "a sound",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-megaphone.png",
+   "with": [
+    "files/objects/clay-megaphone-turned.png",
+    "files/objects/clay-megaphone.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 1024 x 890, it stands at point [459.2, 693.7] of it; clay-megaphone.png faces almost straight at the viewer, clay-megaphone-turned.png three quarters, turned to the right.",
+   "picture": [
+    1024,
+    890
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-megaphone.jpg",
+  "bytes": 483651,
+  "rights": {
+   "kind": "CC0",
+   "by": "model by Ethan Simon-Law (Poly Haven); turned grey and drawn by this app",
+   "page": "https://polyhaven.com/a/Megaphone_01",
+   "words": "CC0; 'Our assets are all licensed as CC0' (polyhaven.com/license)",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (Haiku, not the finder)"
+  }
+ },
+ {
+  "id": "clay-alarm-clock",
+  "section": "objects",
+  "what": "a grey clay alarm clock with two bells",
+  "looks": "Round clock with numbers, hands and two bells on top.",
+  "mood": [
+   "urgent"
+  ],
+  "words": [
+   "time",
+   "deadline",
+   "morning",
+   "clock",
+   "hours",
+   "late",
+   "3d"
+  ],
+  "fits": "time, a deadline",
+  "not_for": "showing an exact hour",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-alarm-clock.png",
+   "with": [
+    "files/objects/clay-alarm-clock-turned.png",
+    "files/objects/clay-alarm-clock.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 974 x 1024, it stands at point [412.5, 900.5] of it; clay-alarm-clock.png faces almost straight at the viewer, clay-alarm-clock-turned.png three quarters, turned to the right.",
+   "picture": [
+    974,
+    1024
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-alarm-clock.jpg",
+  "bytes": 969194,
+  "rights": {
+   "kind": "CC0",
+   "by": "model by James Ray Cock, rig by Yann Kervran (Poly Haven); turned grey and drawn by this app",
+   "page": "https://polyhaven.com/a/alarm_clock_01",
+   "words": "CC0; 'Our assets are all licensed as CC0' (polyhaven.com/license)",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (Haiku, not the finder)"
+  }
+ },
+ {
+  "id": "clay-ladder",
+  "section": "objects",
+  "what": "a grey clay step ladder",
+  "looks": "Wooden step ladder standing open.",
+  "mood": [
+   "neutral"
+  ],
+  "words": [
+   "steps",
+   "climb",
+   "career",
+   "growth",
+   "level",
+   "3d"
+  ],
+  "fits": "climbing, steps, a career",
+  "not_for": "a person on the ladder",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-ladder.png",
+   "with": [
+    "files/objects/clay-ladder-turned.png",
+    "files/objects/clay-ladder.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 982 x 1024, it stands at point [421.0, 858.0] of it; clay-ladder.png faces almost straight at the viewer, clay-ladder-turned.png three quarters, turned to the right.",
+   "picture": [
+    982,
+    1024
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-ladder.jpg",
+  "bytes": 486197,
+  "rights": {
+   "kind": "CC0",
+   "by": "model by Miroslav Turura (Poly Haven); turned grey and drawn by this app",
+   "page": "https://polyhaven.com/a/wooden_ladder",
+   "words": "CC0; 'Our assets are all licensed as CC0' (polyhaven.com/license)",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (Haiku, not the finder)"
+  }
+ },
+ {
+  "id": "clay-books",
+  "section": "objects",
+  "what": "a row of grey clay books",
+  "looks": "A set of thick bound books standing side by side.",
+  "mood": [
+   "calm"
+  ],
+  "words": [
+   "knowledge",
+   "learn",
+   "study",
+   "education",
+   "library",
+   "course",
+   "3d"
+  ],
+  "fits": "knowledge, learning",
+  "not_for": "one open book; readable titles",
+  "use": {
+   "kind": "file",
+   "file": "files/objects/clay-books.png",
+   "with": [
+    "files/objects/clay-books-turned.png",
+    "files/objects/clay-books.json"
+   ]
+  },
+  "size": {
+   "place": "see-through picture 1024 x 532, it stands at point [475.4, 417.4] of it; clay-books.png faces almost straight at the viewer, clay-books-turned.png three quarters, turned to the right.",
+   "picture": [
+    1024,
+    532
+   ]
+  },
+  "restyle": "size, mirrored; another angle or other numbers (rows, floors, pose, a picture on the screen) by asking research/night of roles/objects 2/ask.py",
+  "picture": "pictures/clay-books.jpg",
+  "bytes": 827620,
+  "rights": {
+   "kind": "CC0",
+   "by": "model by John Malcolm (Poly Haven); turned grey and drawn by this app",
+   "page": "https://polyhaven.com/a/book_encyclopedia_set_01",
+   "words": "CC0; 'Our assets are all licensed as CC0' (polyhaven.com/license)",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (Haiku, not the finder)"
+  }
+ }
+]

@@ -4,6 +4,7 @@ cache/
 __pycache__/
 projects/
 logs/
+trash/
 
 # Resources of skills (downloaded media, made voices) and their ledgers: never committed
 skills/* resources/
@@ -20,3 +21,21 @@ formats/
 # The work folders of videos made through the app from the owner's recordings (analysis, scripts, voice): private
 work/
 design/shots/
+
+# other people's videos and what is written about them stay on this PC
+research/raw to short/creators/
+research/raw to short/**/*.jpg
+research/raw to short/**/*.png
+research/raw to short/**/*.mp4
+*-DESKTOP-G46SANR.*
+
+# big films of tests (the small copies are kept)
+research/workers by role/minecraft video/picture.mp4
+research/workers by role/minecraft video/run/
+# single stills of the tests (the sheets in pictures/ are kept)
+research/workers by role/explainer wave 2/**/*.png
+research/workers by role/sonnet makes haiku fixes/**/*.png
+research/workers by role/among us wave 2/**/*.png
+research/workers by role/among us wave 2/**/*.jpg
+research/workers by role/pictures/*/
+research/workers by role/skill/trials/**/*.png

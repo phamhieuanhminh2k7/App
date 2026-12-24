@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "longer", "items": ["i6"], "how": "keep the last line on screen longer before it goes", "amount": "normal", "when": "whole", "word": "Half", "old": null, "text": null} ], "assumed": "The last line is the spoken line 'Half of all people, on two coins.' starting at 27.0 s, shown as subtitles."}

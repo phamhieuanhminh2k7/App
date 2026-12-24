@@ -1,0 +1,14 @@
+{
+ "run": "1.1",
+ "faults_first": [
+  [
+   "camera",
+   "at least 2 tasks must be seen close while they are done (at the middle of the task)"
+  ]
+ ],
+ "faults_after_models": [],
+ "faults_left": [],
+ "forced": [],
+ "look_fault": "",
+ "look_left": ""
+}

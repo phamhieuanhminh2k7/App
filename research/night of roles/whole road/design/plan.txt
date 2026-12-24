@@ -1,0 +1,62 @@
+# The reference written as plan lines. A test of the form only: never given to a leader.
+hero: tree
+trouble: winter
+sign: stone
+ends: like the start
+fact: tree | a broad tree with a face on its trunk | hero | green, snowy, straw, orange, bare | script
+fact: winter | a cross grey cloud | trouble | one | script
+fact: stone | a gravestone | sign | one | unsure
+fact: hill | meadow with the soil cut open | place | day, snow, autumn, night | script
+fact: bird | a blue bird with hat and case | other | one | unsure
+fact: walkers | a boy and a dog in warm clothes | other | one | unsure
+fact: duck | a rubber duck | other | one | unsure
+fact: drops | water drops holding hands | crowd | blue, pale | script
+fact: pipe | the inside of one pipe | place | open, frozen | script
+fact: ice | an ice block | trouble | block, crystals | script
+fact: bubble | a white air bubble | trouble | small, big | script
+fact: cell | a soft cell with a green wall | part | blue, dried, golden | script
+fact: sugar | sugar cubes from a box | other | one | script
+fact: leaves | orange leaves | part | one | script
+fact: suitcase | a packed suitcase | stand-in | one | script
+fact: glasses | a glass of plain and one of sweet water | other | one | script
+fact: pine | a pine with a face | other | whole, needle | script
+fact: bud | a bud with a sleeping leaf | part | closed, open | script
+World turn 1 2 | tree, winter | place: hill; to: harm; how: sweep | white edge sweeps the meadow
++ Watcher 1 2 | winter | act: blows | cloud blows, grinning
++ Sign 1 2 | stone | act: falls over | stone drops in behind the cloud
+Face close 3 5 | tree | act: stare | looks at the stone, gulps
+Beside others 6 9 | tree, bird | they: leave | bird flies off with its case
+Beside others 10 13 | tree, walkers | they: have | both show off coats, tree shivers
+Cut open 14 19 | tree, duck | level: runs over | fills to the brim, duck rises
+Step inside 20 22 | drops | place: pipe; act: busy | window grows, drops climb
+Pull back 23 27 | pipe | way: one to many | one pipe becomes thousands
+Route 28 33 | tree | place: hill; form: green; way: up; end: arrives | lines climb, arms go up
+Meet 34 38 | ice, bubble | act: loses hold | ice loses the bubble's hand
+Chain 39 45 | drops, ice, bubble | place: pipe; act: stiffens | drops go pale, bubbles crowd in
++ Label 44 45 | bubble | act: pops up | tag names the bubbles
+World turn 46 49 | tree | place: hill; to: well; how: fade | sun comes, icicles drip
+Chain 50 58 | drops, bubble | place: pipe; act: breaks | bubble swells, hands let go
+Surround 59 69 | cell, ice | they: take; one: shrinks | crystals drink it dry
+Board 70 75 | tree, leaves, sugar, suitcase | place: hill; come: all at once | tree teaches with a stick
+Shed 76 82 | tree, leaves | form: orange; act: loses all | opens its arms, all fall
++ Step badge 76 82 | tree | number: 1 | 
+Split view 83 88 | tree | better: lower | big straw glass, tiny straw glass
+Surround 89 95 | cell, sugar | they: give; one: swells | hand pours cubes, cell delighted
++ Step badge 89 95 | cell | number: 2 | 
+Trial 96 102 | glasses, winter | changes: left; gauge: falls | plain one freezes, sweet one laughs
++ Mark 96 102 | glasses | sort: tick | 
+Beside others 103 107 | pine, tree | place: hill; they: lack | pine hugs its needles
+Sheet 108 112 | tree, pine | works: right | wide pipe blocked, thin ones run
+Cover 113 118 | drops, pine | layer: closes; result: keeps in | drop bumps against the wax
+Stand 119 122 | tree | place: hill; act: think | tree scratches its chin
++ Step badge 119 122 | tree | number: 3 | 
++ Thought 119 122 | leaves | ask: yes | small green leaf
+Stand in 123 124 | suitcase | act: lands | case lands, shut
+Open up 125 127 | bud | act: opens; inner: asleep | scales open, leaf snores
+Face close 128 130 | tree | act: smile | glances at the stone
+Stand 131 133 | tree, stone | act: point | tree pushes the stone away
++ Sign 131 133 | stone | act: sinks | sinks into the ground
+World turn 134 137 | tree, bird | to: rest; how: fade | tree naps, moon passes
+World turn 138 139 | tree | form: green; to: well; how: sweep | sun rises, green again
++ Watcher 138 139 | winter | act: arrives | cloud looks in again
+missing: none

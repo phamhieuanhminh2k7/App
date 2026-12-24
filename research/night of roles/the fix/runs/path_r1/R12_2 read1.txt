@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "look", "target": "everything", "name": null, "moments": "all", "how": "serious", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": "The note wants the whole video to feel more serious because it is about bees dying."}

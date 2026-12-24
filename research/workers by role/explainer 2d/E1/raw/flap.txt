@@ -1,0 +1,10 @@
+```js
+function draw(g, t) {
+  const f = S.geo.flap;
+  const tip = S.flapTip(t);
+  g.at({ id: "flap" }, g => {
+    g.line([f.hinge, tip], { w: f.h, color: S.col.flap, soft: true });
+    g.circle(f.hinge[0], f.hinge[1], f.h / 2 + 2, { fill: S.col.flap, line: 0 });
+  });
+}
+```

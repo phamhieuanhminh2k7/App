@@ -1,0 +1,396 @@
+{
+ "look": {
+  "colours": {
+   "paper": "#F6F0E2",
+   "ink": "#14151F",
+   "red": "#C0201A",
+   "night": "#0E1636",
+   "sun": "#FFC91F",
+   "wine": "#A3001F",
+   "accent": "#E5391C",
+   "hot": "#FF5A36",
+   "blue": "#1E37D8",
+   "white": "#FFFFFF"
+  },
+  "grounds": {
+   "paper": {
+    "text": "ink",
+    "key": "red"
+   },
+   "night": {
+    "text": "paper",
+    "key": "sun"
+   },
+   "sun": {
+    "text": "ink",
+    "key": "wine"
+   }
+  }
+ },
+ "moments": [
+  {
+   "first": 0,
+   "last": 4,
+   "agent": "build_poster",
+   "hero": 4,
+   "ground": "paper",
+   "enter": "clear",
+   "drift": 0,
+   "carry": null,
+   "show": [
+    "'paper' is the biggest word, in red",
+    "the phrase builds line by line, at most 3 lines",
+    "cream ground, dark text"
+   ]
+  },
+  {
+   "first": 5,
+   "last": 7,
+   "agent": "sink_small",
+   "hero": 7,
+   "ground": "paper",
+   "enter": "clear",
+   "drift": 0,
+   "carry": null,
+   "show": [
+    "'nothing' shrinks to a speck",
+    "the rest of the screen is empty",
+    "cream ground"
+   ]
+  },
+  {
+   "first": 8,
+   "last": 12,
+   "agent": "number_hero",
+   "hero": 9,
+   "ground": "paper",
+   "enter": "clear",
+   "drift": 0.03,
+   "carry": null,
+   "show": [
+    "the tenth stands giant as digits (0.1 or 1/10) in red",
+    "'millimetre' stands smaller under it",
+    "cream ground"
+   ]
+  },
+  {
+   "first": 13,
+   "last": 17,
+   "agent": "sheet_fold",
+   "hero": 14,
+   "ground": "paper",
+   "enter": "push_left",
+   "drift": 0,
+   "carry": null,
+   "show": [
+    "a drawn sheet with a word on it folds in half",
+    "the folded sheet is visibly thicker",
+    "cream ground"
+   ]
+  },
+  {
+   "first": 18,
+   "last": 22,
+   "agent": "pile_up",
+   "hero": 22,
+   "ground": "paper",
+   "enter": "clear",
+   "drift": 0,
+   "carry": null,
+   "show": [
+    "a pile of slabs doubles from four to eight",
+    "a counter on top ends on 8, the biggest text",
+    "cream ground"
+   ]
+  },
+  {
+   "first": 23,
+   "last": 28,
+   "agent": "double_fill",
+   "hero": 25,
+   "ground": "paper",
+   "enter": "clear",
+   "drift": 0.04,
+   "carry": null,
+   "show": [
+    "'doubles' becomes 2, 4, 8 copies",
+    "the copies fill the screen by the end",
+    "cream ground, key word in red"
+   ]
+  },
+  {
+   "first": 29,
+   "last": 34,
+   "agent": "thick_word",
+   "hero": 31,
+   "ground": "paper",
+   "enter": "push_up",
+   "drift": 0,
+   "carry": null,
+   "show": [
+    "'thick' is the biggest word",
+    "'thick' has deep 3D sides that grow",
+    "cream ground, at most 4 lines"
+   ]
+  },
+  {
+   "first": 35,
+   "last": 40,
+   "agent": "fall_away",
+   "hero": 38,
+   "ground": "paper",
+   "enter": "clear",
+   "drift": 0,
+   "carry": null,
+   "show": [
+    "'hands' is the biggest word, in red",
+    "words lean and drop out of the picture",
+    "cream ground"
+   ]
+  },
+  {
+   "first": 41,
+   "last": 44,
+   "agent": "shake_word",
+   "hero": 43,
+   "ground": "paper",
+   "enter": "clear",
+   "drift": 0,
+   "carry": null,
+   "show": [
+    "'fights' is the biggest word, in red",
+    "'fights' trembles hard while the other words stay calm",
+    "cream ground, at most 3 lines"
+   ]
+  },
+  {
+   "first": 45,
+   "last": 49,
+   "agent": "build_poster",
+   "hero": 47,
+   "ground": "paper",
+   "enter": "cut",
+   "drift": 0.03,
+   "carry": null,
+   "show": [
+    "'never' is the biggest word, in red",
+    "the phrase fills the screen, at most 4 lines",
+    "cream ground"
+   ]
+  },
+  {
+   "first": 50,
+   "last": 55,
+   "agent": "quiet_line",
+   "hero": 55,
+   "ground": "night",
+   "enter": "flood",
+   "from_word": 49,
+   "drift": 0,
+   "carry": null,
+   "show": [
+    "small calm words, at most 2 lines",
+    "most of the screen is empty",
+    "dark navy ground, 'head' in yellow"
+   ]
+  },
+  {
+   "first": 56,
+   "last": 61,
+   "agent": "stretch_word",
+   "hero": 58,
+   "ground": "night",
+   "enter": "clear",
+   "drift": 0.03,
+   "carry": null,
+   "show": [
+    "'wide' is the biggest word, in yellow",
+    "'wide' stretches sideways across the screen",
+    "dark navy ground"
+   ]
+  },
+  {
+   "first": 62,
+   "last": 69,
+   "agent": "lift_rise",
+   "hero": 63,
+   "ground": "night",
+   "enter": "push_left",
+   "drift": 0.05,
+   "carry": null,
+   "show": [
+    "an arrow shoots upward beside the rising words",
+    "'taller' is the biggest word, in yellow",
+    "dark navy ground"
+   ]
+  },
+  {
+   "first": 70,
+   "last": 74,
+   "agent": "number_hero",
+   "hero": 70,
+   "ground": "night",
+   "enter": "push_up",
+   "drift": 0,
+   "carry": null,
+   "show": [
+    "the digits 30 stand giant in yellow",
+    "'you are in space' stands smaller under them",
+    "dark navy ground"
+   ]
+  },
+  {
+   "first": 75,
+   "last": 82,
+   "agent": "count_up",
+   "hero": 75,
+   "ground": "night",
+   "enter": "clear",
+   "drift": 0,
+   "carry": null,
+   "show": [
+    "a counter runs up and lands on 42",
+    "42 is the biggest thing on screen, in yellow",
+    "dark navy ground, the other words smaller, 'Moon' readable"
+   ]
+  },
+  {
+   "first": 83,
+   "last": 89,
+   "agent": "strike_out",
+   "hero": 83,
+   "ground": "night",
+   "enter": "clear",
+   "drift": 0,
+   "carry": 75,
+   "show": [
+    "forty-two stays the biggest, in yellow, not struck",
+    "'million' and 'thousand' are each struck through after they are heard",
+    "dark navy ground"
+   ]
+  },
+  {
+   "first": 90,
+   "last": 94,
+   "agent": "build_poster",
+   "hero": 93,
+   "ground": "night",
+   "enter": "cut",
+   "drift": 0,
+   "carry": null,
+   "show": [
+    "'doubling' is the biggest word, in yellow",
+    "the phrase builds line by line, at most 4 lines",
+    "dark navy ground"
+   ]
+  },
+  {
+   "first": 95,
+   "last": 100,
+   "agent": "sink_small",
+   "hero": 100,
+   "ground": "night",
+   "enter": "clear",
+   "drift": 0.03,
+   "carry": null,
+   "show": [
+    "'nothing' shrinks to a speck by the last time it is said",
+    "the screen around it is empty",
+    "dark navy ground"
+   ]
+  },
+  {
+   "first": 101,
+   "last": 104,
+   "agent": "quiet_line",
+   "hero": 102,
+   "ground": "night",
+   "enter": "zoom",
+   "from_word": 100,
+   "drift": 0.04,
+   "carry": null,
+   "show": [
+    "'And then it is' in small calm words, 1 or 2 lines",
+    "mostly empty screen, nothing loud",
+    "dark navy ground"
+   ]
+  },
+  {
+   "first": 105,
+   "last": 105,
+   "agent": "flood_hit",
+   "hero": 105,
+   "ground": "sun",
+   "enter": "flood",
+   "from_word": 104,
+   "drift": 0,
+   "carry": null,
+   "show": [
+    "the screen turns bright yellow on the word",
+    "'everything' alone fills the width, giant, in dark red",
+    "no other words on screen"
+   ]
+  },
+  {
+   "first": 106,
+   "last": 113,
+   "agent": "quiet_line",
+   "hero": 113,
+   "ground": "paper",
+   "enter": "clear",
+   "drift": 0,
+   "carry": null,
+   "show": [
+    "small calm words, at most 3 lines",
+    "most of the screen is empty",
+    "cream ground, the last 'small' in red"
+   ]
+  },
+  {
+   "first": 114,
+   "last": 118,
+   "agent": "tip_over",
+   "hero": 118,
+   "ground": "paper",
+   "enter": "clear",
+   "drift": 0.02,
+   "carry": null,
+   "show": [
+    "'failing' is the biggest word, in red",
+    "'failing' tips over, nearly falls and catches itself",
+    "cream ground, at most 3 lines"
+   ]
+  },
+  {
+   "first": 119,
+   "last": 125,
+   "agent": "circle_point",
+   "hero": 125,
+   "ground": "paper",
+   "enter": "push_left",
+   "drift": 0,
+   "carry": null,
+   "show": [
+    "'seven' is the biggest word, in red",
+    "a hand-drawn ring or underline goes around 'seven'",
+    "cream ground, at most 4 lines"
+   ]
+  },
+  {
+   "first": 126,
+   "last": 127,
+   "agent": "final_hold",
+   "hero": 127,
+   "ground": "paper",
+   "enter": "clear",
+   "drift": 0,
+   "carry": null,
+   "show": [
+    "only 'Keep folding' on screen, large and still",
+    "'folding' is the bigger word, in red",
+    "cream ground, nothing else moves"
+   ]
+  }
+ ],
+ "code_mended": []
+}

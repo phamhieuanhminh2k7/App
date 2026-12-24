@@ -1,0 +1,31 @@
+{
+ "name": "H2",
+ "set": "parts",
+ "manager": "haiku",
+ "first": 12,
+ "first_types": [
+  "ACT:bowlwater",
+  "ACT:person",
+  "ACT:pipewater",
+  "ACT:tapflow",
+  "MISSING:bowlwater",
+  "MISSING:person",
+  "MISSING:pipewater",
+  "MISSING:tapflow",
+  "RUN:role:actor",
+  "RUN:role:water"
+ ],
+ "after1": 6,
+ "repaired1": [
+  "water",
+  "actor"
+ ],
+ "after2": 2,
+ "repaired2": [
+  "actor",
+  "water"
+ ],
+ "final": 2,
+ "minutes": 4.56035672823588,
+ "roles": 5
+}

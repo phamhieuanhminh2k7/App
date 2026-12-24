@@ -1,0 +1,14 @@
+{
+ "set": "D",
+ "manager_model": "sonnet",
+ "look": "always",
+ "first": 2,
+ "after1": 0,
+ "before_manager": 0,
+ "manager": {
+  "ok": false,
+  "role": "titles",
+  "change": "Line 3's title, \"The surge: *Norway* / nearly all new cars\", has no verb and reads as broken. Replace it with a clear phrase with no numbers, such as \"Then *Norway*'s\\nshare surges\"."
+ },
+ "final": 0
+}

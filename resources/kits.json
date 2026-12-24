@@ -1,0 +1,109 @@
+{
+ "2d": {
+  "folder": "research/kinds by skill/animation 2d/kit",
+  "files": [
+   "kit.js",
+   "figures.js",
+   "inside.js",
+   "movement.js",
+   "words.js",
+   "worlds.js",
+   "boxes.js",
+   "film.mjs",
+   "check.mjs"
+  ],
+  "how": "drawn in a browser without a window",
+  "letters of Windows it draws with": [
+   "Segoe UI",
+   "Segoe Print"
+  ],
+  "bytes": 224165
+ },
+ "map": {
+  "folder": "research/kinds by skill/map story/tool",
+  "files": [
+   "film.js",
+   "map.mjs",
+   "make.py",
+   "world.json"
+  ],
+  "how": "drawn in a browser without a window",
+  "letters of Windows it draws with": [
+   "Segoe UI",
+   "Georgia"
+  ],
+  "bytes": 986099
+ },
+ "data": {
+  "folder": "research/kinds by skill/data story/kit",
+  "files": [
+   "kit.py",
+   "bars.py",
+   "lines.py",
+   "units.py",
+   "look.py",
+   "story.py",
+   "said.py",
+   "subtitles.py",
+   "check.py",
+   "CARD.md"
+  ],
+  "how": "drawn by Python",
+  "letters of Windows it draws with": [
+   "Segoe UI",
+   "Bahnschrift",
+   "Sitka",
+   "Cambria"
+  ],
+  "bytes": 124620
+ },
+ "words": {
+  "folder": "research/kinds by skill/words on screen/tool",
+  "files": [
+   "kinetic.py",
+   "paints.py",
+   "CARD.md"
+  ],
+  "how": "drawn by Python",
+  "letters of Windows it draws with": [
+   "Impact",
+   "Bahnschrift",
+   "Georgia",
+   "Segoe Print",
+   "Courier New"
+  ],
+  "bytes": 82591
+ },
+ "raw": {
+  "folder": "research/raw to short/kit",
+  "files": [
+   "core.py",
+   "thing.py",
+   "things.py",
+   "things_ground.py",
+   "things_more.py",
+   "things_track.py",
+   "lasting.py",
+   "steps.py",
+   "moves.py",
+   "turns.py",
+   "captions.py",
+   "make.py",
+   "looks/_base.json",
+   "looks/raw.json",
+   "looks/clean.json",
+   "looks/playful.json",
+   "looks/calm.json"
+  ],
+  "how": "drawn by Python; it also needs OpenCV and, to cut a person out, MediaPipe (43 MB, outside the app)",
+  "letters of Windows it draws with": [
+   "Segoe Print",
+   "Comic Sans",
+   "Segoe UI",
+   "Arial Black",
+   "Georgia",
+   "Impact"
+  ],
+  "bytes": 263791
+ }
+}

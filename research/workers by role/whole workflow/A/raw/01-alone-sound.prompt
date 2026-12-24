@@ -1,0 +1,178 @@
+Choose the sound. Answer with each file as a block that starts with ```file:NAME and ends with ```. Files: music.json (You choose the music by card: one card for the whole video. JSON {"id": "card id", "from": 0, "why": "one sentence"}) sfx.json (You choose the sound effects: 3 to 8 of them, each on an EVENT of the list (code takes its second from the event), a card that fits it, at least 0.6 s apart. JSON list: [{"event": "ev_03", "sound": "card id"}])
+
+THE SCRIPT (line number, then the sentence):
+1. Mia's money is in the bank, yet most is not there.
+2. Of every 100 put in, it keeps 10 and lends 90.
+3. Normally, only a few people want their money back at once.
+4. Loans sit in houses and businesses, so calling them back is slow.
+5. Then a rumour says the bank may not have enough.
+6. Early arrivals get everything, but late ones may get nothing.
+7. So Mia hurries, even if she doubts the story.
+8. Her queue becomes news, and others rush to join it.
+9. The cash runs out, so the bank sells things fast, at a loss.
+10. Even a bank that was healthy before can now fail.
+11. Deposit insurance means the state promises to repay savers, up to a limit.
+12. A central bank can also lend the bank cash in a panic.
+13. Now Mia need not run, and the missing money can safely stay missing.
+The video is 60.28 s long. THE MUSIC CARDS:
+[{"id": "standin-pulse", "what": "a slow pulse that tightens", "mood": ["tense", "serious"], "seconds": 90, "real": false}, {"id": "standin-strings-short", "what": "nervous strings", "mood": ["tense"], "seconds": 30, "real": false}, {"id": "standin-marimba", "what": "light curious marimba", "mood": ["curious", "playful"], "seconds": 75, "real": false}, {"id": "standin-sunny", "what": "happy ukulele", "mood": ["happy"], "seconds": 120, "real": false}, {"id": "standin-pad", "what": "calm soft pad", "mood": ["calm", "serious"], "seconds": 62, "real": false}, {"id": "standin-drums", "what": "loud action drums", "mood": ["epic"], "seconds": 100, "real": false}]
+
+THE EVENT LIST:
+[
+{
+"id": "ev_01",
+"line": 1,
+"word": "money",
+"owner": "money",
+"what": "Mia's coins fly into the bank door and she keeps a passbook."
+},
+{
+"id": "ev_02",
+"line": 1,
+"word": "not",
+"owner": "bank",
+"what": "The cash store opens and most of its coin places are empty."
+},
+{
+"id": "ev_03",
+"line": 2,
+"word": "100",
+"owner": "labels",
+"what": "A big 100 appears, later split into 10 and 90."
+},
+{
+"id": "ev_04",
+"line": 2,
+"word": "keeps",
+"owner": "bank",
+"what": "A gold frame holds the few coins that stay."
+},
+{
+"id": "ev_05",
+"line": 2,
+"word": "lends",
+"owner": "money",
+"what": "Coins fly out of the bank to a house and a shop."
+},
+{
+"id": "ev_06",
+"line": 3,
+"word": "few",
+"owner": "people",
+"what": "Two people walk up to the door."
+},
+{
+"id": "ev_07",
+"line": 3,
+"word": "want",
+"owner": "money",
+"what": "Each of the two gets a coin from the bank."
+},
+{
+"id": "ev_08",
+"line": 4,
+"word": "houses",
+"owner": "money",
+"what": "The lent coins show locked inside the house and the shop."
+},
+{
+"id": "ev_09",
+"line": 4,
+"word": "slow",
+"owner": "money",
+"what": "A slow clock appears over the loans."
+},
+{
+"id": "ev_10",
+"line": 5,
+"word": "rumour",
+"owner": "people",
+"what": "A dark rumour cloud appears and whispers hop to the people."
+},
+{
+"id": "ev_11",
+"line": 6,
+"word": "Early",
+"owner": "money",
+"what": "The first in line gets a full money bag."
+},
+{
+"id": "ev_12",
+"line": 6,
+"word": "nothing",
+"owner": "money",
+"what": "The later one is left with an empty purse."
+},
+{
+"id": "ev_13",
+"line": 7,
+"word": "hurries",
+"owner": "people",
+"what": "Mia runs to the queue, with a doubting thought."
+},
+{
+"id": "ev_14",
+"line": 8,
+"word": "news",
+"owner": "labels",
+"what": "A newspaper shows the queue."
+},
+{
+"id": "ev_15",
+"line": 8,
+"word": "rush",
+"owner": "people",
+"what": "More people run in and join."
+},
+{
+"id": "ev_16",
+"line": 9,
+"word": "cash",
+"owner": "bank",
+"what": "The cash store drains and is crossed out."
+},
+{
+"id": "ev_17",
+"line": 9,
+"word": "sells",
+"owner": "money",
+"what": "Price tags pointing down hang on the house and shop, and little cash comes back."
+},
+{
+"id": "ev_18",
+"line": 10,
+"word": "fail",
+"owner": "bank",
+"what": "The bank cracks and a shutter drops over its door."
+},
+{
+"id": "ev_19",
+"line": 11,
+"word": "insurance",
+"owner": "money",
+"what": "A protecting shield with a tick appears."
+},
+{
+"id": "ev_20",
+"line": 11,
+"word": "repay",
+"owner": "labels",
+"what": "The word GUARANTEED appears under the shield."
+},
+{
+"id": "ev_21",
+"line": 12,
+"word": "cash",
+"owner": "money",
+"what": "A central bank pours cash into the cash store."
+},
+{
+"id": "ev_22",
+"line": 13,
+"word": "Mia",
+"owner": "people",
+"what": "Mia leaves the queue calmly with a tick over her head."
+}
+]
+SOUND CARDS:
+[{"id": "sound-pencil-writing", "what": "a pencil that writes on paper", "fits": "a line, a word or a tick that draws itself", "not_for": "a felt pen, a keyboard, a hit", "real": true}, {"id": "sound-camera-shutter", "what": "the shutter of a simple old camera", "fits": "the moment a picture freezes, a photo that lands", "not_for": "a phone's camera, a switch, a clock", "real": true}, {"id": "standin-coin-clink", "what": "one coin falls into a jar", "fits": "money put in, one coin", "not_for": "many coins", "real": false}, {"id": "standin-coins-pour", "what": "a stream of coins", "fits": "money going out in a rush", "not_for": "a single deposit", "real": false}, {"id": "standin-murmur", "what": "low voices of a crowd", "fits": "a queue that forms, a rumour", "not_for": "one person", "real": false}, {"id": "standin-door-shut", "what": "a heavy door shuts", "fits": "a bank closing, a failure", "not_for": "a light click", "real": false}, {"id": "standin-paper-flip", "what": "a sheet of paper flips", "fits": "news, a paper, a contract", "not_for": "a hit", "real": false}, {"id": "standin-soft-chime", "what": "one soft bell tone", "fits": "a protection, a relief", "not_for": "danger", "real": false}, {"id": "standin-low-thud", "what": "a dull hit", "fits": "a sudden loss, a collapse", "not_for": "happy moments", "real": false}, {"id": "standin-footsteps", "what": "quick steps", "fits": "people hurrying", "not_for": "standing still", "real": false}]

@@ -1,0 +1,7 @@
+5 lines. Start and end seconds, and what stands on screen:
+L1 0.3-4.0  huge number nor.2025. Say: Norway, and ninety-seven.
+L2 4.3-8.0  line chart of Norway. Say: in twenty eleven about one; by twenty fifteen twenty-two.
+L3 8.3-11.8 the same line chart. Say: fifty-six by twenty nineteen, then seventy-five a year later.
+L4 12.1-15.8 columns, 2025. Say: Norway ninety-seven, China fifty-three.
+L5 16.1-19.3 the same columns. Say: the whole world twenty-five.
+Each line 7 to 11 words. Names: Norway, China, World. Norway alone has the strong colour. "new cars sold", "a plug".

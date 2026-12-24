@@ -1,0 +1,24 @@
+A worker "one_object" has submitted SETTINGS for the pieces below. You check them against the director's lines. Under each piece stands what it submitted.
+The settings it can give (code does all drawing, placing and timing):
+{"obj": one object name; "act": one of none|fall|rise|grow|shake|shrink; "on": an integer: the number written before the word (17, not seventeen) (on which the thing is seen to happen)}
+piece 16: words 84:and 85:my 86:phone 87:went 88:quiet.
+   the director wants: a blank phone stands under the word 'quiet'
+   object: phone-blank-screen
+   MUST: huge 'quiet' on word 88 above a phone-blank-screen
+   MUST: small words 84-87 above or beside, not across the phone
+   SUBMITTED SETTINGS: {"obj": "phone-blank-screen", "act": "none", "on": 88}
+piece 18: words 97:Now 98:she 99:needs 100:four 101:days.
+   the director wants: a standing woman stands with the word 'four' above her
+   object: standing-woman
+   MUST: huge 'four' on word 100 above a standing-woman
+   MUST: slant on word 101 'days'
+   SUBMITTED SETTINGS: {"obj": "standing-woman", "act": "none", "on": 100}
+piece 22: words 113:So 114:write 115:it 116:down 117:once,
+   the director wants: a pile of paper stands under the huge word 'once'
+   object: pile-of-paper
+   MUST: huge 'once' on word 117 above a pile-of-paper
+   MUST: small words 113-116 above or beside, not across the pile
+   SUBMITTED SETTINGS: {"obj": "pile-of-paper", "act": "none", "on": 117}
+
+Refuse only a clear break: a thing on a wrong word number (more than 2 words off), a listed thing left out, a made-up fact, a wrong value. A line about looks, places or what else is on screen is not the worker's concern.
+Answer with only JSON: {"ok": true or false, "why": "one short line if false"}

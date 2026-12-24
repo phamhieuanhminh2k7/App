@@ -1,0 +1,5 @@
+C:\Users\Quan\OneDrive\Ta\u0300i liê\u0323u\Claude\App\engine\voice.py:113: WavFileWarning: Chunk (non-data) not understood, skipping it.
+  if raw[:4] == b"RIFF": sr, x = wavfile.read(io.BytesIO(raw))
+product 23.91 s 75 words, paid 6.85 credits; not heard: [] ; estimated: []
+recipe 41.28 s 121 words, paid 0.0 credits; not heard: [] ; estimated: ['smell', 'it.']
+article 53.98 s 141 words, paid 0.0 credits; not heard: [] ; estimated: []

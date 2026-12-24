@@ -1,0 +1,55 @@
+You own who walks where and when, and when each loaf is sold.
+THE ORDER: 60 seconds, top and side drawn bakery: baker, apprentice, three customers (red coat, green hat, old man with a dog), dog, delivery bike, oven, a tray of 12 loaves. Loaves are baked, carried, sold one by one; a count on the wall says how many are left; the queue moves up; the bike arrives at 40 s and takes 4.
+NARRATOR (number, start, end, words, things spoken of)
+1  0.5-4.5  "Six in the morning. The oven is full of bread."  [oven]
+2  5-9  "The apprentice carries twelve loaves to the counter."  [apprentice]
+3  9.5-13.5  "The baker takes her place behind the counter."  [baker]
+4  14-18  "The red coat is first. Two loaves: ten left."  [red]
+5  18.5-22.5  "The green hat steps up to the counter."  [green]
+6  23-27  "He buys one. Nine on the tray."  [green]
+7  27.5-31.5  "Now the old man, and his dog."  [oldman, dog]
+8  32-36  "Three loaves for him. Six left."  [oldman]
+9  36.5-39.5  "The dog waits by the door."  [dog]
+10  40-44  "Forty seconds in, the delivery bike arrives."  [bike]
+11  44.5-49.5  "It takes four loaves. Only two left."  [bike]
+12  50-54  "The apprentice goes back to the oven."  [apprentice]
+13  54.5-59.5  "Two loaves, and the day has just begun."  [tray]
+PLACES (name x y)
+oven_front 330 600
+staff_left 350 780
+baker_back 800 640
+baker_spot 540 780
+spot1 540 1100
+spot2 370 1100
+spot3 200 1100
+outside_left -100 1300
+outside_right 1180 1100
+dog_spot 540 1240
+dog_door 960 1250
+bike_stop 780 1420
+bike_outside 1250 1420
+Fixed things: oven 180 560, tray 540 915, count 820 520, counter 540 915
+At second 0: baker at baker_back, apprentice at oven_front, red at outside_left, green at outside_left, oldman at outside_left, dog at outside_left, bike at bike_outside. outside_left, outside_right, bike_outside are off the screen.
+
+WALKS: {"who":id,"t0":NN,"t1":NN,"to":"XXX"}: who walks in a straight line from where he stands to the place XXX, leaving at second t0, arriving at t1. who is one of baker, apprentice, red, green, oldman, dog, bike.
+One walk of a person starts at or after the previous one of that person ends. People at most 450 px per second, the bike at most 700.
+SALES: {"t":NN,"to":"XXX"}: at second t ONE loaf leaves the tray for XXX (red, green, oldman or bike). Sales are at least 0.7 s apart.
+While a sale happens the baker stands at baker_spot and the customer stands still at spot1 (the bike: at bike_stop).
+THE ACTS, each inside its narrator line:
+line 2: apprentice walk with "carry":"tray" to staff_left, starts >= 5 and ends <= 9 (that puts the tray on the counter)
+line 3: baker walk to baker_spot, starts >= 9.5 and ends <= 13.5
+line 4: 2 sale row(s) to "red", all between 14 and 18, the last one at 16.5 or later
+line 5: green walk to spot1, starts >= 18.5 and ends <= 22.5
+line 6: 1 sale row(s) to "green", all between 23 and 27, the last one at 24.5 or later
+line 7: oldman walk to spot1 and dog walk to dog_spot, each starts >= 27.5 and ends <= 31.5
+line 8: 3 sale row(s) to "oldman", all between 32 and 36, the last one at 34.0 or later
+line 9: dog walk to dog_door, starts >= 36.5 and ends <= 39.5
+line 10: bike walk to bike_stop, t0 between 40 and 41, t1 <= 43
+line 11: 4 sale row(s) to "bike", all between 44.5 and 49.5, the last one at 47.5 or later
+line 12: apprentice walk to oven_front, starts >= 50 and ends <= 54
+THE QUEUE: red is served first, then green, then oldman. red walks from outside to spot1. green first waits at spot2, oldman first waits at spot3.
+Whoever is ahead always has the lower spot number. When the spot ahead of a waiting customer falls empty he walks into it within 4 s.
+A served customer leaves (to outside_right) before the next one walks into spot1.
+Two walkers on screen never come nearer than 100 px (the dog: 70 px). No stretch longer than 5 s without a walk, a sale or a new camera row.
+
+ANSWER with only one JSON object: {"walks":[...],"sales":[...]}

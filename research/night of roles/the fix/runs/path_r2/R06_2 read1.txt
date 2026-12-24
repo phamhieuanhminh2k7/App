@@ -1,0 +1,1 @@
+{"changes": [{"kind": "speed", "target": "thing", "name": "globe", "moments": [13, 14], "how": "slower", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The earth bit is the globe picture in the 'twice around the Earth' moments, and 'zips by' means its movement speed."}

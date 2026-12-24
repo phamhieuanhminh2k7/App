@@ -1,0 +1,1 @@
+{"faults":[{"phrase":5,"task":"act.do","what":"Change 'do' from 'lean' to a one-shot movement that returns 'soft' to still, so the word ends still and readable."},{"phrase":10,"task":"act.do","what":"'do' is empty; add a single turn on 'different' so the word turns once, then ends still."}]}

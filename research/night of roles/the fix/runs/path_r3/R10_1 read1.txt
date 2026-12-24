@@ -1,0 +1,1 @@
+{"changes": [{"kind": "add", "target": "beside", "name": "gravestone", "moments": [8], "how": "a small gravestone beside the spoon", "amount": "little", "word": "dies", "text": null, "old": null, "state": null}], "assumed": "The gravestone should appear beside the spoon as it dies, on the word 'dies'."}

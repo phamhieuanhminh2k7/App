@@ -1,0 +1,16 @@
+{
+ "kind": "K-hm",
+ "repaired_by": [
+  "builder",
+  "narrator",
+  "walker"
+ ],
+ "verdict": "no: walker: Jonas's path clips through pip at 8.4 s, since pip stands at (3003.5,14.5) while Jonas walks past. Reroute Jonas so he queues behind Mara without touching pip.",
+ "look_change_faults": [
+  6,
+  6
+ ],
+ "minutes": 2.63,
+ "job": "ok",
+ "fix_new_faults": 0
+}

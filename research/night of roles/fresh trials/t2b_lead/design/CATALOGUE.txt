@@ -1,0 +1,22 @@
+talk - the speaker, the words one by one under or beside him; nothing else (code does it, costs nothing) | takes over: any | leaves: same
+punch_in - the same camera closer: the speaker bigger, words small; for a turn or a hard truth (code, costs nothing) | takes over: any | leaves: same
+word_behind - one giant word stands BEHIND the speaker; for the one word the sentence shouts | takes over: any | leaves: same
+big_word - the light page with one huge serif word and the small words round it; for a named idea that has no thing | takes over: any | leaves: same
+words_beside - the words stacked beside his head, the carrying word slanted; for a thought worth reading | takes over: any | leaves: same
+face_brackets - four corner brackets snap round his face with a short label; for 'me' being looked at, singled out | takes over: any | leaves: same
+pop_tags - 1 to 3 small white tags pop up round his head; for short answers, choices, questions | takes over: any | leaves: same
+counting_card - a card beside his face with one number that counts from A to B, red bar when it falls; for money, days, pages, a thing that grows or runs out | takes over: any | leaves: same
+tick_list - a list whose boxes tick one by one as said; for 2 to 6 jobs, questions or steps | takes over: any | leaves: same
+name_badges - 1 or 2 hanging name badges flip in with a role on each; for who somebody is | takes over: any | leaves: same
+flow_drawing - three round nodes joined by one blue line build A then B then C; for how something passes on | takes over: any | leaves: same
+head_labels - 3 to 8 labels joined to his head by drawn curves; for everything that runs through one person | takes over: any | leaves: same
+speaker_page - the speaker cut out, black and white, on the light page, a giant blue word behind his head; for what he IS | takes over: any | leaves: same
+speaker_crowd - blue copies of the speaker crowd in behind him; for many of himself, unlimited people | takes over: any | leaves: same
+speaker_army - rows of grey figures (or things) stand behind him with a giant number; for a large team or amount behind him | takes over: any | leaves: same
+one_object - one grey clay object stands on the page under or beside one huge word, and does one act; for ONE named thing | takes over: any | leaves: same
+object_row - 2 to 5 of one grey object in a row with a huge number; for a counted group | takes over: any | leaves: same
+giant_tiny - one huge object beside tiny ones, with a giant number; for too much against too little | takes over: any | leaves: same
+shape_of_many - many tiny grey figures form one shape (infinity, arrow up, question mark, circle); for endless, everyone, again and again | takes over: any | leaves: same
+tangle_arrow - a tangled scribble draws itself, then pulls out into one straight blue arrow to a word; for confusion becoming clear | takes over: any | leaves: same
+phone_playing - a phone with the speaker playing in it, a word on each side; for the viewer, a call, a screen | takes over: any | leaves: same
+still_place - a dim place full of one object fills the screen, words on top; for where the work happens, or an empty place | takes over: any | leaves: same

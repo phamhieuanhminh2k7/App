@@ -1,0 +1,1 @@
+{"role": "router", "model": "haiku", "model_ids": ["claude-haiku-5-5"], "in": 2603, "out": 206, "cache_written": 0, "cache_read": 0, "dollars": 0.0003633, "seconds": 2.25, "start": 1798121435.99, "try": 1, "ok": true, "error": "", "think": false, "effort": "low", "plain": false}

@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Pinboard</title><style>
+*{box-sizing:border-box;margin:0}body{font:17px "Segoe UI",sans-serif;color:#222a38;background:#eef0f6;width:100vw;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:8px;padding:12px;background:#fff;border-bottom:1px solid #d7dbe5}header b{font-size:21px;margin-right:auto}
+button,input,select{font:inherit;border:1px solid #c9cfdc;border-radius:8px;background:#fff;padding:7px 12px;color:inherit}button{cursor:pointer}button:hover{background:#eef0ff}.main{background:#4b53d6;color:#fff;border-color:#4b53d6}.main:hover{background:#3b42bd}
+.bar{display:flex;gap:8px;padding:10px 12px 0;position:relative}.bar input{flex:1;min-width:0}
+#cols{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px 12px;min-height:0}
+.col{background:#e1e4ee;border-radius:12px;padding:8px;display:flex;flex-direction:column;min-height:0}.col h3{font-size:18px;padding:2px 4px 8px}.list{flex:1;overflow:auto;min-height:0}
+.card{background:#fff;border-radius:10px;padding:10px;margin-bottom:8px;box-shadow:0 1px 3px #0002;user-select:none;touch-action:none;position:relative}.card p{font-weight:600}.card small{color:#687086;font-size:16px}.card.pin{border-left:6px solid #f2a93b}.card.lift{position:fixed;z-index:20;box-shadow:0 14px 30px #0004;transform:rotate(3deg);pointer-events:none}
+.menu{position:fixed;background:#fff;border:1px solid #c9cfdc;border-radius:10px;box-shadow:0 12px 30px #0003;padding:6px;z-index:15;display:none;min-width:190px}.menu.open{display:block}.menu button{display:block;width:100%;text-align:left;border:0}
+#shade{position:fixed;inset:0;background:#1a1d2a80;z-index:30;display:none;align-items:center;justify-content:center}#shade.open{display:flex}#dlg{background:#fff;border-radius:14px;padding:20px;width:380px;display:flex;flex-direction:column;gap:12px}#dlg h2{font-size:21px}
+#side{position:fixed;top:0;right:0;bottom:0;width:290px;background:#fff;border-left:1px solid #cdd2df;box-shadow:-10px 0 30px #0002;padding:18px;z-index:25;transform:translateX(105%);transition:transform .5s ease;display:flex;flex-direction:column;gap:12px}#side.open{transform:none}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#222a38;color:#fff;border-radius:10px;padding:12px 18px;display:none;z-index:40;white-space:nowrap}#toast.open{display:block}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid #fff5;border-top-color:#fff;border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px;margin-right:8px}@keyframes s{to{transform:rotate(360deg)}}
+#tip{position:fixed;background:#222a38;color:#fff;border-radius:8px;padding:8px 12px;display:none;z-index:22}
+#banner{position:fixed;left:12px;right:12px;bottom:12px;background:#fff6dd;border:1px solid #e8c468;border-radius:10px;padding:14px;display:flex;justify-content:space-between;align-items:center;z-index:10}
+</style></head><body>
+<header><b>Pinboard</b><button id="help">Help</button><button id="share">Share</button><button class="main" id="new">New card</button></header>
+<div class="bar"><input id="search" placeholder="Search cards"><button id="filter">Filter</button><button id="details">Board info</button><div class="menu" id="fmenu" style="right:12px;top:auto"><button>All cards</button><button id="fpin">Pinned only</button></div></div>
+<div id="cols">
+<div class="col" id="todo"><h3>To do</h3><div class="list" id="ltodo"></div></div>
+<div class="col" id="doing"><h3>Doing</h3><div class="list" id="ldoing"></div></div>
+<div class="col" id="done"><h3>Done</h3><div class="list" id="ldone"></div></div></div>
+<div class="menu" id="ctx"><button id="pin">Pin card</button><button id="del">Delete card</button></div>
+<div id="tip">Copies a link to this board</div>
+<div id="toast"></div>
+<div id="side"><h3>Board info</h3><p>Owner: you</p><p id="count"></p><button id="rename">Rename board</button><button id="erase">Delete board</button><button id="close">Close</button></div>
+<div id="shade"><div id="dlg"><h2>New card</h2><input id="title" placeholder="Card title"><select id="col"><option value="ltodo">To do</option><option value="ldoing">Doing</option><option value="ldone">Done</option></select><div style="display:flex;gap:8px;justify-content:flex-end"><button id="cancel">Cancel</button><button class="main" id="save">Add card</button></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+function card(t,who,list){const c=document.createElement("div");c.className="card";c.innerHTML="<p></p><small></small>";c.querySelector("p").textContent=t;c.querySelector("small").textContent=who;$(list).append(c);return c}
+card("Book the hall","Edit","ltodo");card("Order flowers","Fri","ltodo");card("Print menus","Mon","ltodo");card("Send invites","today","ldoing");card("Taste the cake","Sat","ldoing");
+["Pick a date","Set a budget","Call the band","Choose colours","Guest list","Find a driver","Rent chairs","Test the lights","Save the date"].forEach(t=>card(t,"done","ldone"));
+let drag=null,ctxCard=null;
+document.addEventListener("pointerdown",e=>{const c=e.target.closest(".card");if(!c||e.button!==0||e.target.isContentEditable)return;const r=c.getBoundingClientRect();drag={c,dx:e.clientX-r.left,dy:e.clientY-r.top,x:e.clientX,y:e.clientY,w:r.width,on:false}});
+document.addEventListener("pointermove",e=>{if(!drag)return;if(!drag.on){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;drag.on=true;drag.c.style.width=drag.w+"px";drag.c.classList.add("lift")}drag.c.style.left=e.clientX-drag.dx+"px";drag.c.style.top=e.clientY-drag.dy+"px"});
+document.addEventListener("pointerup",e=>{if(!drag)return;if(drag.on){const col=document.elementFromPoint(e.clientX,e.clientY)?.closest(".col");drag.c.classList.remove("lift");drag.c.removeAttribute("style");if(col)col.querySelector(".list").append(drag.c)}drag=null});
+document.addEventListener("dblclick",e=>{const p=e.target.closest(".card")?.querySelector("p");if(!p)return;p.contentEditable="true";p.style.outline="3px solid #4b53d6";p.focus();getSelection().selectAllChildren(p)});
+document.addEventListener("keydown",e=>{if(e.target.isContentEditable&&e.key==="Enter"){e.preventDefault();e.target.contentEditable="false";e.target.style.outline="";toast("Saved")}
+ if(e.key==="Escape"){$("shade").classList.remove("open");$("side").classList.remove("open")}
+ if(e.key.toLowerCase()==="n"&&e.shiftKey&&!/INPUT/.test(e.target.tagName)){e.preventDefault();openNew()}});
+document.addEventListener("contextmenu",e=>{const c=e.target.closest(".card");if(!c)return;e.preventDefault();ctxCard=c;const m=$("ctx");m.style.left=Math.min(e.clientX,innerWidth-200)+"px";m.style.top=e.clientY+"px";m.classList.add("open")});
+document.addEventListener("click",e=>{if(!e.target.closest("#ctx"))$("ctx").classList.remove("open")});
+$("pin").onclick=()=>{ctxCard.classList.add("pin");$("ctx").classList.remove("open")};$("del").onclick=()=>{ctxCard.remove();$("ctx").classList.remove("open")};
+let tt;function toast(t){const x=$("toast");x.textContent=t;x.classList.add("open");clearTimeout(tt);tt=setTimeout(()=>x.classList.remove("open"),2500)}
+function openNew(){$("shade").classList.add("open");$("title").value="";$("title").focus()}
+$("new").onclick=openNew;$("cancel").onclick=()=>$("shade").classList.remove("open");
+$("save").onclick=()=>{card($("title").value||"Untitled","new",$("col").value).id="fresh";$("shade").classList.remove("open")};
+$("search").onkeydown=e=>{if(e.key!=="Enter")return;const q=e.target.value.toLowerCase();document.querySelectorAll(".card").forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?"":"none")};
+$("filter").onclick=e=>{const m=$("fmenu"),r=$("filter").getBoundingClientRect();m.style.top=r.bottom+6+"px";m.style.right=(innerWidth-r.right)+"px";m.classList.toggle("open")};
+$("fpin").onclick=()=>{document.querySelectorAll(".card:not(.pin)").forEach(c=>c.style.display="none");$("fmenu").classList.remove("open")};
+$("share").onclick=()=>{const b=$("share");b.innerHTML='<span class="spin"></span>Making link';b.className="main";setTimeout(()=>{b.textContent="Share";b.className="";toast("Link ready and copied")},2000)};
+let ht;$("share").onmouseenter=()=>{ht=setTimeout(()=>{const r=$("share").getBoundingClientRect(),t=$("tip");t.style.display="block";t.style.left=r.left-90+"px";t.style.top=r.bottom+8+"px"},400)};$("share").onmouseleave=()=>{clearTimeout(ht);$("tip").style.display="none"};
+$("details").onclick=()=>{$("count").textContent=document.querySelectorAll(".card").length+" cards";$("side").classList.add("open")};$("close").onclick=()=>$("side").classList.remove("open");
+$("erase").onclick=()=>alert("This board cannot be deleted.");$("rename").onclick=()=>{const n=prompt("New name?");if(n)document.querySelector("header b").textContent=n};
+$("help").onclick=()=>{location.href="tint.html"};
+</script></body></html>

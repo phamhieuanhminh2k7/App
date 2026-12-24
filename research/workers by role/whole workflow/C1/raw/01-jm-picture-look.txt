@@ -1,0 +1,1 @@
+{"ok": false, "role": "bank", "change": "Enlarge the crack in ev_09 from a 6-pixel mark to a visible zigzag across the facade, and redraw ev_18 so the whole building drops visibly into the ground instead of appearing as a 13-pixel strip."}

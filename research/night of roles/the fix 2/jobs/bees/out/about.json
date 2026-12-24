@@ -1,0 +1,44 @@
+{
+ "about": "a words-on-screen short about bees and honey: the narrator's words big on an orange ground, with one small drawing at a time",
+ "items": {
+  "spoon": {
+   "what": "one large spoon seen from the side, its bowl holding honey",
+   "states": [
+    "spoon bowl heaped with shiny gold honey, one thick drip hanging, no bees",
+    "honey gone, exactly twelve small striped bees sit in two rows along the spoon",
+    "spoon bare except one large bee above the bowl and one tiny gold drop in it",
+    "the same bee lies on its back in the bowl, legs up, beside the tiny gold drop"
+   ]
+  },
+  "jar": {
+   "what": "one big round glass honey jar, lid off, front view",
+   "states": [
+    "clear glass outline with nothing inside",
+    "jar filled to the brim with solid gold honey, no bees anywhere",
+    "gold only in the bottom third, three small bees lying legs up beside the jar's base"
+   ]
+  },
+  "globe": {
+   "what": "large round Earth with simple land shapes and one small bee",
+   "states": [
+    "plain globe, bee resting at its left edge, no trail",
+    "one thick dashed gold loop circles the globe's middle, bee at its end",
+    "two thick dashed gold loops cross in an X around the globe, bee at the end"
+   ]
+  },
+  "flowers": {
+   "what": "simple round-petalled flowers with one small bee visiting",
+   "states": [
+    "one big flower in the centre with the bee on it, empty space all around",
+    "dozens of small flowers fill the whole picture edge to edge, bee tiny among them"
+   ]
+  },
+  "comb": {
+   "what": "big honeycomb of about nineteen six-sided cells, one bee at its centre",
+   "states": [
+    "all cells are empty outlines except one gold centre cell with the small bee on it",
+    "every cell is filled solid gold, the same bee still on the centre cell"
+   ]
+  }
+ }
+}

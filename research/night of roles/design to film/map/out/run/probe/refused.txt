@@ -1,0 +1,6 @@
+probe call 1: landing_word must be a word number from 0 to 4
+probe call 2: landing_word must be a word number from 5 to 9
+probe call 3: landing_word must be a word number from 5 to 9
+probe call 4: landing_word must be a word number from 10 to 12
+probe call 5: landing_word must be a word number from 13 to 21
+probe call 6: landing_word must be a word number from 19 to 21

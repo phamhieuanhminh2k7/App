@@ -1,0 +1,1 @@
+{"1":"cut","4":"zoom","6":"wipe","7":"cut","8":"push right","9":"flood","10":"clear","12":"push left","13":"cut"}

@@ -1,0 +1,222 @@
+{
+ "idea": "",
+ "palette": "warm",
+ "calls": [
+  {
+   "agent": "sheet",
+   "from": 0,
+   "to": 4,
+   "must": [
+    "it happens on the words of this moment that say it"
+   ],
+   "leaves": "sheet"
+  },
+  {
+   "agent": "flat",
+   "from": 5,
+   "to": 7,
+   "must": [
+    "it happens on the words of this moment that say it"
+   ],
+   "leaves": "line"
+  },
+  {
+   "agent": "measure",
+   "from": 8,
+   "to": 12,
+   "must": [
+    "it happens on the words of this moment that say it"
+   ],
+   "leaves": "line"
+  },
+  {
+   "agent": "open",
+   "from": 13,
+   "to": 15,
+   "must": [
+    "it happens on the words of this moment that say it"
+   ],
+   "leaves": "sheet"
+  },
+  {
+   "agent": "folds",
+   "from": 16,
+   "to": 28,
+   "must": [
+    "folds on Two, Four, Eight"
+   ],
+   "leaves": "packet"
+  },
+  {
+   "agent": "side",
+   "from": 29,
+   "to": 31,
+   "must": [
+    "label: SEVEN FOLDS"
+   ],
+   "leaves": "block"
+  },
+  {
+   "agent": "beside",
+   "from": 32,
+   "to": 34,
+   "must": [
+    "finger"
+   ],
+   "leaves": "block"
+  },
+  {
+   "agent": "press",
+   "from": 35,
+   "to": 40,
+   "must": [
+    "HANDS presses, goes limp"
+   ],
+   "leaves": "block"
+  },
+  {
+   "agent": "fightback",
+   "from": 41,
+   "to": 44,
+   "must": [
+    "throws HANDS out"
+   ],
+   "leaves": "block"
+  },
+  {
+   "agent": "row",
+   "from": 45,
+   "to": 49,
+   "must": [
+    "endless row of numbers"
+   ],
+   "leaves": "block"
+  },
+  {
+   "agent": "swing",
+   "from": 50,
+   "to": 55,
+   "must": [
+    "it happens on the words of this moment that say it"
+   ],
+   "leaves": "column"
+  },
+  {
+   "agent": "compare",
+   "from": 56,
+   "to": 61,
+   "must": [
+    "HAND beside column at fold 10"
+   ],
+   "leaves": "column"
+  },
+  {
+   "agent": "grow",
+   "from": 62,
+   "to": 76,
+   "must": [
+    "it happens on the words of this moment that say it"
+   ],
+   "leaves": "column"
+  },
+  {
+   "agent": "moon",
+   "from": 77,
+   "to": 82,
+   "must": [
+    "it happens on the words of this moment that say it"
+   ],
+   "leaves": "column"
+  },
+  {
+   "agent": "dive",
+   "from": 83,
+   "to": 83,
+   "must": [
+    "into the number 42"
+   ],
+   "leaves": "paper"
+  },
+  {
+   "agent": "strike",
+   "from": 84,
+   "to": 89,
+   "must": [
+    "strike MILLION, then THOUSAND"
+   ],
+   "leaves": ""
+  },
+  {
+   "agent": "creases",
+   "from": 90,
+   "to": 94,
+   "must": [
+    "it happens on the words of this moment that say it"
+   ],
+   "leaves": "paper"
+  },
+  {
+   "agent": "collapse",
+   "from": 95,
+   "to": 97,
+   "must": [
+    "it happens on the words of this moment that say it"
+   ],
+   "leaves": "line"
+  },
+  {
+   "agent": "double",
+   "from": 98,
+   "to": 100,
+   "must": [
+    "once per \"nothing\""
+   ],
+   "leaves": "line"
+  },
+  {
+   "agent": "explode",
+   "from": 101,
+   "to": 105,
+   "must": [
+    "EVERYTHING"
+   ],
+   "leaves": "full"
+  },
+  {
+   "agent": "shrink",
+   "from": 106,
+   "to": 113,
+   "must": [
+    "it happens on the words of this moment that say it"
+   ],
+   "leaves": "small block"
+  },
+  {
+   "agent": "tip",
+   "from": 114,
+   "to": 118,
+   "must": [
+    "it happens on the words of this moment that say it"
+   ],
+   "leaves": "small block"
+  },
+  {
+   "agent": "near",
+   "from": 119,
+   "to": 125,
+   "must": [
+    "block carries 7"
+   ],
+   "leaves": "near block"
+  },
+  {
+   "agent": "lastfold",
+   "from": 126,
+   "to": 127,
+   "must": [
+    "it happens on the words of this moment that say it"
+   ],
+   "leaves": "end"
+  }
+ ]
+}

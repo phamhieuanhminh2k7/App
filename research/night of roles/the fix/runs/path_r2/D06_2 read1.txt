@@ -1,0 +1,1 @@
+{"changes": [{"kind": "speed", "target": "everything", "name": null, "moments": [7, 8], "how": "slower", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "Took 'around four and eight' to mean moments 7 and 8, where the words 'Four. Again.' and 'Eight.' appear."}

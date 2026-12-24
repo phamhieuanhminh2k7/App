@@ -1,0 +1,301 @@
+{
+ "video": "projects/cramming_sonnet_passes_up_own_judgement",
+ "state": "finished",
+ "credits": 107,
+ "seconds": 81.7,
+ "when": {
+  "cutter.0": {
+   "working": 0.0,
+   "done": 1.5
+  },
+  "orchestrator.0": {
+   "todo": 0.0,
+   "working": 1.5,
+   "done": 28.8
+  },
+  "ups.0": {
+   "todo": 0.0,
+   "done": 28.8
+  },
+  "verifier.0": {
+   "todo": 0.0,
+   "done": 28.8
+  },
+  "merge.0": {
+   "todo": 0.0,
+   "done": 28.8
+  },
+  "sorter.0": {
+   "todo": 0.0,
+   "done": 28.8
+  },
+  "reader.0": {
+   "todo": 0.0,
+   "working": 28.8,
+   "done": 45.4
+  },
+  "motion.0": {
+   "todo": 0.0,
+   "working": 28.8,
+   "done": 42.4
+  },
+  "layout.0": {
+   "todo": 0.0,
+   "working": 28.8,
+   "done": 36.3
+  },
+  "colour.0": {
+   "todo": 0.0,
+   "working": 28.8,
+   "done": 34.8
+  },
+  "shapes.0": {
+   "todo": 0.0,
+   "working": 28.8,
+   "done": 31.8
+  },
+  "timer.0": {
+   "todo": 0.0,
+   "working": 28.8,
+   "done": 39.4
+  },
+  "dresser.0": {
+   "todo": 0.0,
+   "working": 28.8,
+   "done": 43.9
+  },
+  "placer.0": {
+   "todo": 0.0,
+   "working": 28.8,
+   "done": 46.9
+  },
+  "check_reader.0": {
+   "todo": 0.0,
+   "working": 45.4,
+   "check": 49.9,
+   "done": 78.6
+  },
+  "check_layout.0": {
+   "todo": 0.0,
+   "working": 36.3,
+   "done": 40.9
+  },
+  "check_colour.0": {
+   "todo": 0.0,
+   "working": 34.8,
+   "done": 40.9
+  },
+  "check_motion.0": {
+   "todo": 0.0,
+   "working": 42.4,
+   "done": 48.4
+  },
+  "check_shapes.0": {
+   "todo": 0.0,
+   "working": 31.8,
+   "done": 36.3
+  },
+  "check_picture.0": {
+   "todo": 0.0,
+   "working": 46.9,
+   "check": 56.0,
+   "done": 63.5
+  },
+  "code_check.0": {
+   "todo": 0.0,
+   "check": 46.9,
+   "done": 51.4
+  },
+  "builder.0": {
+   "todo": 0.0,
+   "working": 78.6,
+   "done": 81.7
+  }
+ },
+ "steps": {
+  "cutter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "29 units, 128 words, 46.11 s",
+   "error": ""
+  },
+  "orchestrator.0": {
+   "state": "done",
+   "credits": 82,
+   "seconds": 28,
+   "said": null,
+   "error": ""
+  },
+  "ups.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "0 passed up",
+   "error": ""
+  },
+  "verifier.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": null,
+   "error": ""
+  },
+  "merge.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "0 decisions from the stronger planner",
+   "error": ""
+  },
+  "sorter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "called: reader (23), layout (1), colour (4), motion (2), shapes (1), picture (18)",
+   "error": ""
+  },
+  "reader.0": {
+   "state": "done",
+   "credits": 7,
+   "seconds": 37,
+   "said": null,
+   "error": ""
+  },
+  "motion.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 13,
+   "said": null,
+   "error": ""
+  },
+  "layout.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 7,
+   "said": null,
+   "error": ""
+  },
+  "colour.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 5,
+   "said": null,
+   "error": ""
+  },
+  "shapes.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 3,
+   "said": null,
+   "error": ""
+  },
+  "timer.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 10,
+   "said": null,
+   "error": ""
+  },
+  "dresser.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 17,
+   "said": null,
+   "error": ""
+  },
+  "placer.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 18,
+   "said": null,
+   "error": ""
+  },
+  "check_reader.0": {
+   "state": "done",
+   "credits": 4,
+   "seconds": 18,
+   "said": "Every phrase's key word in the table now matches the director's line, including phrase 18, which is now 'No'. The quiet settings for phrases 4 and 17 and the loud settings for the rest also match. The reader tables hold against the order, so no change is needed.",
+   "error": ""
+  },
+  "check_layout.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 6,
+   "said": "Phrase 6 meets the director's line. The year \"eighteen eighty-five,\" sits on its own line, the name \"Hermann Ebbinghaus\" follows on its own line, and \"tested his / own memory.\" completes the phrase. No change is needed.",
+   "error": ""
+  },
+  "check_colour.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 6,
+   "said": "Each phrase's colour set fits its director's line: night for the dark night set, cream for the warm old-paper history turn, blue for the fresh bright fix, and paper for the morning set on what comes next. None of the choices is a clear mismatch, so the colour table holds as written.",
+   "error": ""
+  },
+  "check_motion.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 6,
+   "said": "Both phrases match the director's lines. Phrase 11 enters with a cut, and its key word 'split' gets a pop in and a split act, so the word splits apart as it is said. Phrase 19 enters with a zoom, so 'coming' zooms toward the viewer. The key word's entry is 'stretch' and its act is empty, which leaves the zoom to the phrase entry; that is a judgment call, not a clear failure.",
+   "error": ""
+  },
+  "check_shapes.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 4,
+   "said": "The shapes table for phrase 10 matches the director's line: the filling bar runs from 0 to 0.33 and is anchored on 'third', so the rest of the bar stays empty. No change is needed.",
+   "error": ""
+  },
+  "check_picture.0": {
+   "state": "done",
+   "credits": 3,
+   "seconds": 13,
+   "said": "The picture tables now match the director's lines for all phrases. The sunrise in phrase 8 carries the full name 'one day later' as the director asks, and the timer, dresser and placer entries agree on the pieces, names and values. No change is needed.",
+   "error": ""
+  },
+  "code_check.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "1 faults in the tables",
+   "error": ""
+  },
+  "builder.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 3,
+   "said": "30 words twice or left over at first, 0 after repair; 0 other faults",
+   "error": ""
+  }
+ },
+ "says": [
+  [
+   "Code checks the tables",
+   "phrase 18 \"No promise for your exam.\": the key 'No' is not a word of the phrase that can carry it\nI sent it back to Reader. Nothing for you to do."
+  ],
+  [
+   "Reviewer of reader",
+   "The director names 'No' as the key word, but the table now gives 'promise', so the wrong word would be made the giant coloured word.\nI sent it back to Reader. Nothing for you to do."
+  ],
+  [
+   "Reviewer of picture",
+   "The director names the sunrise 'one day later', but the dresser's label list holds only 'later', so the name is cut short.\nI sent it back to Picture dresser. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 18 \"No promise for your exam.\": the key 'No' is not a word of the phrase that can carry it\nI sent it back to Reader. Nothing for you to do."
+  ],
+  [
+   "Reviewer of reader",
+   "The director's line says 'No' is the key word, but the table now sets 'promise' as the key word, so the wrong word would be shown large.\nI sent it back to Reader. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "Still there after two corrections, so I do not send it back again:\n- phrase 18 \"No promise for your exam.\": the key 'No' is not a word of the phrase that can carry it\nIt stays like this unless you write a note on the work of Reader."
+  ],
+  [
+   "Builds the screens",
+   "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note."
+  ]
+ ]
+}

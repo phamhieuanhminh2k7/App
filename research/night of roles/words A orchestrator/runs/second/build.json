@@ -1,0 +1,172 @@
+{
+ "agents_seconds": 73.0,
+ "called": [
+  "bar_grow",
+  "build_poster",
+  "circle_point",
+  "count_up",
+  "dot_share",
+  "final_hold",
+  "list_stack",
+  "number_hero",
+  "quiet_line",
+  "sink_small",
+  "slam_huge",
+  "stretch_word"
+ ],
+ "unused": [
+  "burst_wall",
+  "double_fill",
+  "echo_repeat",
+  "fall_away",
+  "flood_hit",
+  "level_rise",
+  "lift_rise",
+  "pile_up",
+  "shake_word",
+  "sheet_fold",
+  "split_word",
+  "strike_out",
+  "thick_word",
+  "tip_over",
+  "versus"
+ ],
+ "faults_whole_film": [],
+ "join_faults": [],
+ "shapes_on_words": [],
+ "code_mended_at_join": [
+  "screen 4: comes by a cut, so the last word before it is seen long enough",
+  "screen 5: comes by a cut, so the last word before it is seen long enough",
+  "screen 10: comes by a cut, so the last word before it is seen long enough"
+ ],
+ "tries": 37,
+ "fallbacks": [],
+ "code_caught": [
+  [
+   2,
+   "circle_point",
+   [
+    "\"mark\" must be one of ['ring', 'underline', 'box']"
+   ]
+  ],
+  [
+   10,
+   "slam_huge",
+   [
+    "word 2 is a little word alone on a line"
+   ]
+  ]
+ ],
+ "reviewer_caught": [
+  [
+   1,
+   "sink_small",
+   [
+    "order line 2: 'IT LOOKS LIKE' stays large on screen; remove or shrink it so the area around the speck is empty."
+   ]
+  ],
+  [
+   2,
+   "circle_point",
+   [
+    "order line 1: BEE is honey, which is bright orange, not yellow; use sun (bright yellow)",
+    "order line 1: make BEE bright yellow (sun), not honey orange"
+   ]
+  ],
+  [
+   3,
+   "dot_share",
+   [
+    "order line 2: TWELFTH is honey (bright orange), not bright yellow; recolour to sun",
+    "order line 2: honey is bright orange, not yellow; use sun (bright yellow) or fix the order",
+    "order line 2: TWELFTH is honey, which is bright orange, not yellow; recolour to yellow"
+   ]
+  ],
+  [
+   4,
+   "quiet_line",
+   [
+    "order line 1: letters are 115-170 pt, not small; shrink the words",
+    "order line 2: 'LIFE.' is honey (bright orange), not yellow; use sun",
+    "order line 1: words are huge (115 and 170 pt), not small",
+    "order line 2: 'LIFE.' is honey (bright orange), not yellow; use sun",
+    "order line 1: Letters are 115-170 pt, not small; shrink the words",
+    "order line 2: LIFE is honey (bright orange), not yellow; use sun (bright yellow)"
+   ]
+  ],
+  [
+   5,
+   "count_up",
+   [
+    "order line 3: ground is bright orange (honey), not yellow; use sun/bright yellow or fix the order wording",
+    "order line 3: ground is bright orange (honey), not yellow; use sun (bright yellow) or reword the order to orange",
+    "order line 3: ground is bright orange (honey), not yellow; use sun or fix the order"
+   ]
+  ],
+  [
+   6,
+   "list_stack",
+   [
+    "order line 3: ground is honey (bright orange), not yellow; change ground to bright yellow",
+    "order line 3: ground is bright orange (honey), not yellow; use sun or fix the order",
+    "order line 2: 'flies' is the biggest word (449 pt), not 'dances' (348 pt); enlarge DANCES above FLIES."
+   ]
+  ],
+  [
+   7,
+   "number_hero",
+   [
+    "order line 3: ground is bright orange (honey); change to bright yellow",
+    "order line 3: ground is bright orange (honey); change to bright yellow",
+    "order line 3: ground is bright orange (honey), not yellow; change to bright yellow"
+   ]
+  ],
+  [
+   8,
+   "build_poster",
+   [
+    "order line 1: NECTAR is honey (bright orange), not yellow; use sun/bright yellow",
+    "order line 1: NECTAR is honey (bright orange), not yellow; recolour to yellow",
+    "order line 1: NECTAR is honey, which is bright orange; change it to sun (bright yellow)"
+   ]
+  ],
+  [
+   9,
+   "bar_grow",
+   [
+    "order line 2: honey is bright orange, not yellow; use sun (bright yellow)",
+    "order line 3: four rows including the bar; cut to three",
+    "order line 2: make 'WATER' the largest word (above 529 pt) and use bright yellow (sun), not honey",
+    "order line 1: add a drain action so the bar empties by 'gone'",
+    "order line 2: WATER is honey (bright orange), not yellow; use sun",
+    "order line 3: four rows including the bar; cut to 3 lines"
+   ]
+  ],
+  [
+   10,
+   "slam_huge",
+   [
+    "order line 2: 'shut' is honey (bright orange), not yellow; it is only about 20% taller than 'THEY SEAL', not by far",
+    "order line 2: SHUT is honey (bright orange), not yellow; use sun (bright yellow)"
+   ]
+  ],
+  [
+   11,
+   "stretch_word",
+   [
+    "order line 2: 'YEARS.' is honey, which is bright orange, not yellow. Use sun (bright yellow) or fix the order to say orange.",
+    "order line 2: 'YEARS.' is honey, which is bright orange, not yellow; recolour to sun (bright yellow)",
+    "order line 2: 'YEARS.' is honey (bright orange), not yellow; use sun (bright yellow)."
+   ]
+  ],
+  [
+   12,
+   "quiet_line",
+   [
+    "order line 1: text is large (115 and 170 pt), not small and calm; reduce size and leave more empty cream",
+    "order line 1: words are huge (115 and 170 pt), not small; shrink them",
+    "order line 1: letters are huge, not small; shrink words and leave more empty space"
+   ]
+  ]
+ ]
+}

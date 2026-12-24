@@ -1,0 +1,5 @@
+At second 5, the red ball is still on the white floor.
+The blue box remains in the frame beside it.
+The white floor fills the lower part of the vertical 1080x1920 frame.
+Both objects are visible against the plain white background.
+Nothing else enters the scene at this moment.

@@ -1,0 +1,22 @@
+[
+ {
+  "type": "word not on its second",
+  "screen": 3,
+  "text": "screen 3: 'Then' appears at frame 101, is spoken at 110"
+ },
+ {
+  "type": "big word not big",
+  "screen": 5,
+  "text": "screen 5: 'doubling.' is 399 points tall, the tallest other word on the screen 452; it must be at least 1.25 times that and at least 150 (put it alone on its line, stressed)"
+ },
+ {
+  "type": "outside the frame",
+  "screen": 9,
+  "text": "screen 9: 'full.' leaves the safe zone (x -117..1157, y 607..1440; words stay in x 90-950, y 288-1440)"
+ },
+ {
+  "type": "big word not big",
+  "screen": 12,
+  "text": "screen 12: 'explodes.' is 415 points tall, the tallest other word on the screen 519; it must be at least 1.25 times that and at least 150 (put it alone on its line, stressed)"
+ }
+]

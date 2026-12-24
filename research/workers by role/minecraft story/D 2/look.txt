@@ -1,0 +1,1 @@
+no: camera: Move the camera closer in shots 3 (6.8-9.6) and 4 (9.8-12.6) so Mara is large enough to recognise, keeping the door and Jonas in frame.

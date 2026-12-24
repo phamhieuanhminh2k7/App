@@ -1,0 +1,254 @@
+{
+ "shots": [
+  {
+   "shot": "S1",
+   "background": "house-at-night",
+   "again": false,
+   "things": [
+    {
+     "res": "flame",
+     "x": 540,
+     "y": 875,
+     "w": 430,
+     "h": 650
+    }
+   ],
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.1,
+     "x": 540,
+     "y": 960
+    }
+   }
+  },
+  {
+   "shot": "S2",
+   "background": "school-map-flat",
+   "again": false,
+   "things": [
+    {
+     "res": "map-tag",
+     "x": 370,
+     "y": 640,
+     "w": 160,
+     "h": 240
+    }
+   ],
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.2,
+     "x": 540,
+     "y": 900
+    }
+   }
+  },
+  {
+   "shot": "S3",
+   "background": "city-street-night",
+   "again": false,
+   "things": [
+    {
+     "res": "heat-waves",
+     "x": 525,
+     "y": 480,
+     "w": 750,
+     "h": 880
+    }
+   ],
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.1,
+     "x": 540,
+     "y": 873
+    }
+   }
+  },
+  {
+   "shot": "S4",
+   "background": "city-street",
+   "again": false,
+   "things": [
+    {
+     "res": "glow",
+     "x": 540,
+     "y": 850,
+     "w": 950,
+     "h": 950
+    }
+   ],
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.1,
+     "x": 540,
+     "y": 960
+    }
+   }
+  },
+  {
+   "shot": "S5",
+   "background": "living-room-lamp",
+   "again": false,
+   "things": [
+    {
+     "res": "person-older-bun-glasses",
+     "x": 640,
+     "y": 945,
+     "w": 360,
+     "h": 750
+    },
+    {
+     "res": "notepad",
+     "x": 250,
+     "y": 700,
+     "w": 380,
+     "h": 720
+    }
+   ],
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.1,
+     "x": 540,
+     "y": 960
+    }
+   }
+  },
+  {
+   "shot": "S6",
+   "background": "meadow-evening",
+   "again": false,
+   "things": [
+    {
+     "res": "house",
+     "x": 540,
+     "y": 960,
+     "w": 600,
+     "h": 750
+    },
+    {
+     "res": "steam-puffs",
+     "x": 550,
+     "y": 800,
+     "w": 500,
+     "h": 900
+    }
+   ],
+   "move": {
+    "from": {
+     "s": 1.0,
+     "x": 540,
+     "y": 960
+    },
+    "to": {
+     "s": 1.1,
+     "x": 540,
+     "y": 960
+    }
+   }
+  }
+ ],
+ "cards": [
+  {
+   "id": "T1",
+   "shot": "S1",
+   "kind": "date",
+   "text": "2 September 1666",
+   "from": 0.4,
+   "to": 3.0,
+   "x": 540,
+   "y": 300,
+   "w": 800,
+   "h": 120,
+   "size": 90,
+   "font": "font-anton"
+  },
+  {
+   "id": "T2",
+   "shot": "S1",
+   "kind": "name",
+   "text": "Thomas Farriner",
+   "from": 1.2,
+   "to": 3.4,
+   "x": 540,
+   "y": 1380,
+   "w": 520,
+   "h": 90,
+   "size": 60,
+   "font": "font-patrick-hand"
+  },
+  {
+   "id": "T4",
+   "shot": "S4",
+   "kind": "place",
+   "text": "Old St Paul's Cathedral",
+   "from": 10.2,
+   "to": 13.0,
+   "x": 540,
+   "y": 330,
+   "w": 760,
+   "h": 90,
+   "size": 60,
+   "font": "font-patrick-hand"
+  },
+  {
+   "id": "T5",
+   "shot": "S5",
+   "kind": "quote",
+   "text": "It made me weep to see it.",
+   "by": "Samuel Pepys",
+   "from": 13.6,
+   "to": 16.0,
+   "x": 540,
+   "y": 240,
+   "w": 600,
+   "h": 200,
+   "size": 56,
+   "font": "font-patrick-hand"
+  },
+  {
+   "id": "T3",
+   "shot": "S6",
+   "kind": "number",
+   "text": "About 13,200 houses",
+   "from": 17.0,
+   "to": 19.8,
+   "x": 540,
+   "y": 1400,
+   "w": 780,
+   "h": 100,
+   "size": 70,
+   "font": "font-anton"
+  }
+ ],
+ "missing": [
+  "No database picture of the fire itself is usable: painting-fire-of-london is CC BY-NC 4.0, which is not an allowed right; S3 uses heat-waves over a night street instead, and S1 uses a flame.",
+  "No database picture of Pudding Lane is usable: photo-old-london-lane is all rights reserved; S1 uses the night house background instead.",
+  "No database card shows the bakery, Thomas Farriner, Samuel Pepys or Old St Paul's Cathedral; S4 shows a city street with a glow, S5 shows an older person with a notepad as a stand-in for Pepys, and the label card names the cathedral.",
+  "No database card names London: map-tag marks a spot on the flat map with no name, so London is not labelled.",
+  "The glow in S4 is a daytime street with a soft light, which is weaker than on a dark ground; no reuse is needed."
+ ]
+}

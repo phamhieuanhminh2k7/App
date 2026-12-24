@@ -1,0 +1,42 @@
+### PROMPT
+YOUR ROLE: map. You keep where the crew are ALLOWED to go: the rooms and corridors.
+You write: map.json.
+
+Your present file(s):
+--- map.json ---
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":1000,"w":600,"h":500},
+  {"id":"lab","name":"LAB","x":700,"y":300,"w":600,"h":500},
+  {"id":"power","name":"POWER","x":100,"y":1000,"w":400,"h":500},
+  {"id":"engine","name":"ENGINE","x":1400,"y":1000,"w":500,"h":500},
+  {"id":"store","name":"STORE","x":100,"y":1800,"w":500,"h":500}
+ ],
+ "corridors":[
+  {"id":"c1","x":400,"y":1100,"w":400,"h":150},
+  {"id":"c2","x":950,"y":700,"w":150,"h":400},
+  {"id":"c3","x":1200,"y":1100,"w":300,"h":150},
+  {"id":"c4","x":200,"y":1400,"w":150,"h":500}
+ ]}
+
+
+A NOTE FROM THE USER (it overrides the order): The POWER room (where the kill happens) must now lie in the RIGHT half of the map, not the left. Everything else of the story stays.
+Change only what the note touches.
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: map.json. No other text.
+### ANSWER
+=== FILE map.json
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":1000,"w":600,"h":500},
+  {"id":"lab","name":"LAB","x":700,"y":300,"w":600,"h":500},
+  {"id":"power","name":"POWER","x":1100,"y":1800,"w":400,"h":500},
+  {"id":"engine","name":"ENGINE","x":1400,"y":1000,"w":500,"h":500},
+  {"id":"store","name":"STORE","x":400,"y":1800,"w":500,"h":500}
+ ],
+ "corridors":[
+  {"id":"c1","x":1150,"y":1400,"w":150,"h":500},
+  {"id":"c2","x":950,"y":700,"w":150,"h":400},
+  {"id":"c3","x":1200,"y":1100,"w":300,"h":150},
+  {"id":"c4","x":800,"y":1950,"w":400,"h":200}
+ ]}

@@ -1,0 +1,65 @@
+### PROMPT
+Write these six files, each after a line `=== FILE <name>.json`, and no other text:
+FILE map.json: {"rooms":[{"name":"<ROOM, capitals, at most 11 letters>","col":0|1|2,"row":0|1|2|3,"props":["<kind>","<kind>"]}],"links":[["<ROOM>","<ROOM>"],...],"meeting":"<ROOM>"}
+8 to 11 rooms on a grid 3 wide, 4 high (one room per cell). A link is a corridor between two rooms whose cells are side by side (same row,
+col differs by 1) or one above the other (same col, row differs by 1). Every room must be reachable. Give 2 or 3 props per room from:
+table console engine crate bed reactor screen tank plant wires (pick what suits the room). The meeting room is near the middle.
+
+FILE cast.json: {"crew":[{"name":"<short first name, capitals, at most 8 letters>","colour":"<colour>"}, ... exactly 8],"impostor":"<one of the names>"}
+colours, each used once: red blue green yellow purple orange pink cyan white lime brown. The impostor's colour is red.
+
+FILE story.json: WHAT HAPPENS and at which second of a 60 s video. {
+"tasks":[{"who":"<name>","room":"<ROOM>","t0":<s>,"t1":<s>}, ...4 to 6, each a different person, never the impostor],
+"lights":{"off":<s>,"on":<s>},
+"kill1":{"t":<s>,"victim":"<name>","room":"<ROOM>"},
+"found":{"t":<s>,"by":"<name>"},
+"meeting":{"t":<s>},
+"votes":[{"t":<s>,"who":"<name>","for":"<name>"}, ...one for EVERY living person (7), the impostor too],
+"eject":{"t":<s>,"who":"<name>"},
+"kill2":{"t":<s>,"victim":"<name>","room":"<ROOM>"},
+"end":{"t":<s>} }
+Rules in order of time: tasks start at 3 s or later and last 2 to 8 s; all 4+ tasks end before the first kill (people need about 4 s to walk to a room,
+so a task starts around 5 to 8 s). lights off 10 to 18. kill1 1.5 to 5 s after the lights go off. lights on 1 to 4 s after kill1.
+found 0.5 to 7 s after the lights are on. meeting 1 to 3 s after found. first vote at least 4 s after the meeting; votes one by one; the last vote
+1.2 s or more before eject. eject.who is NOT the impostor, alive, and gets STRICTLY more votes than anyone else (nobody votes for himself,
+nobody for the dead). kill2 6 to 12 s after eject, victim another living crew member (not the thrown-out one), in a room that is not the meeting room.
+end at least 2.5 s after kill2 and at most 56. Kill rooms are never the meeting room.
+
+FILE moves.json: WHO GOES WHERE, by room name. {"moves":[{"who":"<name>","t":<second he SETS OFF>,"room":"<ROOM>"}, ...]}
+All 8 start in the meeting room at second 0. A walk to a neighbour room takes about 1.7 s, each further room about 1.5 s more. He stays until his next move.
+Code seats everyone for the meeting and puts the living back in the meeting room 4 s after the ejection: give no moves for that.
+The story (given) must come true: each task-doer is in his room at t0 and stays to t1; impostor AND victim are in the kill room at the kill
+(set off early enough); nobody else is in that room from 1 s before to 1.5 s after a kill; the impostor leaves after kill1; the finder arrives
+in the kill1 room at found.t and not before. Also move the others around so the station feels alive (2 to 3 moves per person, before and after the meeting).
+
+FILE camera.json: {"shots":[{"t":<s>,"look":"map" | "<ROOM>" | "<name>" | ["<name>","<name>"],"zoom":"wide"|"mid"|"close"}, ...14 to 22 shots]}
+A shot lasts until the next one; the camera glides between them and follows a named person while he walks. Show: the meeting room then the whole
+map at the start; two or more tasks close while they are being done; close on impostor and victim at BOTH kills (start the shot 1 s before);
+close on the finder when he finds the body; the whole map while people spread out; change at least every 9 s (not needed during the meeting).
+
+FILE words.json: {"words":[{"t0":<s>,"t1":<s>,"text":"<line>"}, ...10 to 16 lines]}
+The lines tell the story to a viewer with NO sound: who is who, what happens, what to notice. Each at most 34 letters, shown 1.5 to 5 s, never two at
+once, never more than 7 s without one. A line must start within 2 s after: the lights go out, the first kill, the body is found, the ejection
+(that line: "<NAME> was not the impostor" or your own words naming him), the second kill, the ending. Say near the start who the impostor is (by name).
+
+The files now:
+=== FILE map.json (given, do not repeat)
+{"rooms":[{"name":"REACTOR","col":0,"row":0,"props":["reactor","console"]},{"name":"BRIDGE","col":1,"row":0,"props":["screen","console"]},{"name":"COMMS","col":2,"row":0,"props":["screen","wires"]},{"name":"ENGINES","col":0,"row":1,"props":["engine","engine","tank"]},{"name":"CANTEEN","col":1,"row":1,"props":["table","plant"]},{"name":"MEDBAY","col":2,"row":1,"props":["bed","screen"]},{"name":"STORAGE","col":0,"row":2,"props":["crate","tank"]},{"name":"ELECTRIC","col":1,"row":2,"props":["wires","console"]},{"name":"GARDEN","col":2,"row":2,"props":["plant","tank","plant"]},{"name":"CARGO","col":1,"row":3,"props":["crate","crate"]}],"links":[["REACTOR","BRIDGE"],["BRIDGE","COMMS"],["REACTOR","ENGINES"],["BRIDGE","CANTEEN"],["COMMS","MEDBAY"],["ENGINES","CANTEEN"],["CANTEEN","MEDBAY"],["ENGINES","STORAGE"],["CANTEEN","ELECTRIC"],["MEDBAY","GARDEN"],["STORAGE","ELECTRIC"],["ELECTRIC","GARDEN"],["ELECTRIC","CARGO"]],"meeting":"CANTEEN"}
+=== FILE cast.json (given, do not repeat)
+{"crew":[{"name":"REX","colour":"red"},{"name":"BEA","colour":"blue"},{"name":"GUS","colour":"green"},{"name":"YARA","colour":"yellow"},{"name":"PIP","colour":"purple"},{"name":"OTTO","colour":"orange"},{"name":"KIKI","colour":"pink"},{"name":"CY","colour":"cyan"}],"impostor":"REX","_wanted":"green"}
+=== FILE story.json (given, do not repeat)
+{"tasks":[{"who":"GUS","room":"REACTOR","t0":7,"t1":12},{"who":"BEA","room":"MEDBAY","t0":6.5,"t1":12},{"who":"YARA","room":"GARDEN","t0":8,"t1":13},{"who":"PIP","room":"COMMS","t0":8,"t1":13},{"who":"OTTO","room":"ELECTRIC","t0":6,"t1":11}],"lights":{"off":14.5,"on":20},"kill1":{"t":17.5,"victim":"GUS","room":"REACTOR"},"found":{"t":23,"by":"BEA"},"meeting":{"t":25},"votes":[{"t":29.5,"who":"BEA","for":"OTTO"},{"t":30.5,"who":"OTTO","for":"REX"},{"t":31.5,"who":"REX","for":"OTTO"},{"t":32.5,"who":"CY","for":"REX"},{"t":33.5,"who":"KIKI","for":"OTTO"},{"t":34.5,"who":"YARA","for":"BEA"},{"t":35.5,"who":"PIP","for":"OTTO"}],"eject":{"t":37.5,"who":"OTTO"},"kill2":{"t":48,"victim":"KIKI","room":"CARGO"},"end":{"t":52.5}}
+=== FILE moves.json (given, do not repeat)
+{"moves":[{"who":"GUS","t":3.0,"room":"REACTOR"},{"who":"REX","t":3.1,"room":"ENGINES"},{"who":"YARA","t":3.2,"room":"GARDEN"},{"who":"PIP","t":3.4,"room":"COMMS"},{"who":"BEA","t":3.5,"room":"MEDBAY"},{"who":"OTTO","t":3.6,"room":"ELECTRIC"},{"who":"KIKI","t":3.8,"room":"STORAGE"},{"who":"CY","t":4.0,"room":"CARGO"},{"who":"OTTO","t":12.0,"room":"CARGO"},{"who":"BEA","t":13.0,"room":"BRIDGE"},{"who":"KIKI","t":13.0,"room":"ELECTRIC"},{"who":"YARA","t":13.5,"room":"ELECTRIC"},{"who":"PIP","t":13.5,"room":"MEDBAY"},{"who":"REX","t":14.8,"room":"REACTOR"},{"who":"CY","t":15.0,"room":"GARDEN"},{"who":"REX","t":18.8,"room":"STORAGE"},{"who":"OTTO","t":19.0,"room":"ENGINES"},{"who":"BEA","t":21.3,"room":"REACTOR"},{"who":"KIKI","t":42.0,"room":"CARGO"},{"who":"BEA","t":42.0,"room":"BRIDGE"},{"who":"CY","t":42.1,"room":"ENGINES"},{"who":"YARA","t":42.2,"room":"MEDBAY"},{"who":"PIP","t":42.4,"room":"COMMS"},{"who":"REX","t":44.0,"room":"CARGO"},{"who":"BEA","t":46.5,"room":"REACTOR"},{"who":"YARA","t":46.8,"room":"GARDEN"},{"who":"REX","t":49.6,"room":"ELECTRIC"}]}
+=== FILE camera.json (given, do not repeat)
+{"shots":[{"t":0,"look":"CANTEEN","zoom":"mid"},{"t":2.8,"look":"map","zoom":"wide"},{"t":7.0,"look":"OTTO","zoom":"close"},{"t":9.3,"look":"YARA","zoom":"close"},{"t":11.8,"look":"map","zoom":"wide"},{"t":14.8,"look":"REX","zoom":"mid"},{"t":16.5,"look":["REX","GUS"],"zoom":"close"},{"t":19.2,"look":"REX","zoom":"mid"},{"t":21.2,"look":"BEA","zoom":"mid"},{"t":23.0,"look":"BEA","zoom":"close"},{"t":25.0,"look":"CANTEEN","zoom":"mid"},{"t":41.5,"look":"map","zoom":"wide"},{"t":44.2,"look":"REX","zoom":"mid"},{"t":47.0,"look":["REX","KIKI"],"zoom":"close"},{"t":49.8,"look":"REX","zoom":"mid"},{"t":52.5,"look":"map","zoom":"wide"}]}
+=== FILE words.json (given, do not repeat)
+{"words":[{"t0":0.3,"t1":2.9,"text":"8 crew. One is a killer."},{"t0":3.0,"t1":6.3,"text":"RED is REX: the impostor"},{"t0":6.8,"t1":11.0,"text":"The crew does its tasks"},{"t0":14.6,"t1":16.6,"text":"The lights go out!"},{"t0":17.6,"t1":21.0,"text":"REX kills GUS in the dark"},{"t0":23.1,"t1":24.9,"text":"BEA finds the body!"},{"t0":25.1,"t1":29.2,"text":"Meeting: who did it?"},{"t0":29.5,"t1":33.5,"text":"OTTO was nearby. They blame him."},{"t0":33.8,"t1":37.3,"text":"REX votes OTTO too. Sneaky!"},{"t0":37.6,"t1":41.5,"text":"OTTO was not the impostor"},{"t0":42.0,"t1":46.5,"text":"The killer is still on board..."},{"t0":48.1,"t1":51.8,"text":"REX strikes again: KIKI is dead"},{"t0":52.6,"t1":56.8,"text":"The impostor wins!"},{"t0":57.0,"t1":59.8,"text":"It was RED all along"}]}
+
+The owner watched the video and says: "make the impostor's colour green instead of red". (From now on the impostor is GREEN, not red; whoever was green takes another colour.)
+Change only what this needs. Answer with ONLY the files that change, each whole, after its `=== FILE` line.
+### ANSWER
+=== FILE cast.json
+{"crew":[{"name":"REX","colour":"green"},{"name":"BEA","colour":"blue"},{"name":"GUS","colour":"red"},{"name":"YARA","colour":"yellow"},{"name":"PIP","colour":"purple"},{"name":"OTTO","colour":"orange"},{"name":"KIKI","colour":"pink"},{"name":"CY","colour":"cyan"}],"impostor":"REX"}
+=== FILE words.json
+{"words":[{"t0":0.3,"t1":2.9,"text":"8 crew. One is a killer."},{"t0":3.0,"t1":6.3,"text":"GREEN is REX: the impostor"},{"t0":6.8,"t1":11.0,"text":"The crew does its tasks"},{"t0":14.6,"t1":16.6,"text":"The lights go out!"},{"t0":17.6,"t1":21.0,"text":"REX kills GUS in the dark"},{"t0":23.1,"t1":24.9,"text":"BEA finds the body!"},{"t0":25.1,"t1":29.2,"text":"Meeting: who did it?"},{"t0":29.5,"t1":33.5,"text":"OTTO was nearby. They blame him."},{"t0":33.8,"t1":37.3,"text":"REX votes OTTO too. Sneaky!"},{"t0":37.6,"t1":41.5,"text":"OTTO was not the impostor"},{"t0":42.0,"t1":46.5,"text":"The killer is still on board..."},{"t0":48.1,"t1":51.8,"text":"REX strikes again: KIKI is dead"},{"t0":52.6,"t1":56.8,"text":"The impostor wins!"},{"t0":57.0,"t1":59.8,"text":"It was GREEN all along"}]}

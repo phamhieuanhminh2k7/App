@@ -1,0 +1,1 @@
+{"changes": [{"kind": "energy", "target": "everything", "name": null, "moments": [11], "how": "calmer", "amount": "much", "word": null, "text": null, "old": null, "state": null}], "assumed": "Took 'the part where the paper fights back' to mean moment 11, and 'chill it out' to mean calmer energy there."}

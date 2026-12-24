@@ -1,0 +1,3 @@
+Both breaks keep "fold seven" together, which carries the point of the line. The first break groups "only on" as a unit. The second splits "only" from "on" at the line end, so the viewer reads "Maybe you are only" and then "on fold seven." That is a little less tidy, but the sentence still reads naturally, the timing is unchanged, and nothing becomes confusing or weaker.
+
+SENSIBLE

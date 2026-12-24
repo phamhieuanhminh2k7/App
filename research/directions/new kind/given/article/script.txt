@@ -1,0 +1,10 @@
+Your phone can find you because of clocks that were built to be wrong.
+GPS works by time. Each satellite sends out the exact moment its signal left, and your phone turns the delay into a distance.
+But time does not run at the same speed up there.
+The satellites are fast, and that makes their clocks lose seven millionths of a second a day.
+They are also far from the Earth, where gravity is weaker, and that makes them gain forty-five.
+Together, thirty-eight millionths too fast, every day.
+It sounds like nothing. But light travels eleven kilometres in that time.
+So your map would drift by about ten kilometres, every single day.
+That is why the clocks are set to tick a little too slow, before they leave the ground.
+Down here, they are wrong. Up there, they are right.

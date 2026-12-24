@@ -1,0 +1,1 @@
+{"changes": [{"kind": "idea", "target": "thing", "name": "paper", "moments": [20], "how": "something else, not the folding paper", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The note refers to moment 20, where the words say 'That is what doubling does', and asks for another picture there."}

@@ -1,0 +1,261 @@
+{
+ "from": "estimated",
+ "end": 19.0,
+ "lines": [
+  {
+   "text": "Ninety-seven of each hundred new cars sold have a plug.",
+   "s": 0.3,
+   "e": 4.0,
+   "words": [
+    {
+     "w": "Ninety-seven",
+     "s": 0.3,
+     "e": 1.116
+    },
+    {
+     "w": "of",
+     "s": 1.206,
+     "e": 1.439
+    },
+    {
+     "w": "each",
+     "s": 1.465,
+     "e": 1.698
+    },
+    {
+     "w": "hundred",
+     "s": 1.724,
+     "e": 2.103
+    },
+    {
+     "w": "new",
+     "s": 2.145,
+     "e": 2.378
+    },
+    {
+     "w": "cars",
+     "s": 2.403,
+     "e": 2.637
+    },
+    {
+     "w": "sold",
+     "s": 2.662,
+     "e": 2.895
+    },
+    {
+     "w": "have",
+     "s": 2.921,
+     "e": 3.154
+    },
+    {
+     "w": "a",
+     "s": 3.18,
+     "e": 3.413
+    },
+    {
+     "w": "plug.",
+     "s": 3.439,
+     "e": 3.944
+    }
+   ]
+  },
+  {
+   "text": "By twenty fifteen, twenty-two of each hundred had plugs.",
+   "s": 4.4,
+   "e": 7.9,
+   "words": [
+    {
+     "w": "By",
+     "s": 4.4,
+     "e": 4.626
+    },
+    {
+     "w": "twenty",
+     "s": 4.651,
+     "e": 5.017
+    },
+    {
+     "w": "fifteen,",
+     "s": 5.058,
+     "e": 5.575
+    },
+    {
+     "w": "twenty-two",
+     "s": 5.633,
+     "e": 6.141
+    },
+    {
+     "w": "of",
+     "s": 6.197,
+     "e": 6.423
+    },
+    {
+     "w": "each",
+     "s": 6.448,
+     "e": 6.673
+    },
+    {
+     "w": "hundred",
+     "s": 6.699,
+     "e": 7.065
+    },
+    {
+     "w": "had",
+     "s": 7.106,
+     "e": 7.332
+    },
+    {
+     "w": "plugs.",
+     "s": 7.357,
+     "e": 7.846
+    }
+   ]
+  },
+  {
+   "text": "By twenty nineteen, fifty-six. Then, by twenty twenty-five, ninety-seven.",
+   "s": 8.3,
+   "e": 11.9,
+   "words": [
+    {
+     "w": "By",
+     "s": 8.3,
+     "e": 8.456
+    },
+    {
+     "w": "twenty",
+     "s": 8.473,
+     "e": 8.726
+    },
+    {
+     "w": "nineteen,",
+     "s": 8.754,
+     "e": 9.207
+    },
+    {
+     "w": "fifty-six.",
+     "s": 9.258,
+     "e": 9.789
+    },
+    {
+     "w": "Then,",
+     "s": 9.848,
+     "e": 10.107
+    },
+    {
+     "w": "by",
+     "s": 10.136,
+     "e": 10.292
+    },
+    {
+     "w": "twenty",
+     "s": 10.309,
+     "e": 10.562
+    },
+    {
+     "w": "twenty-five,",
+     "s": 10.59,
+     "e": 11.043
+    },
+    {
+     "w": "ninety-seven.",
+     "s": 11.094,
+     "e": 11.819
+    }
+   ]
+  },
+  {
+   "text": "In twenty twenty-five, Norway's ninety-seven percent beat China's fifty-three.",
+   "s": 12.3,
+   "e": 15.9,
+   "words": [
+    {
+     "w": "In",
+     "s": 12.3,
+     "e": 12.483
+    },
+    {
+     "w": "twenty",
+     "s": 12.503,
+     "e": 12.801
+    },
+    {
+     "w": "twenty-five,",
+     "s": 12.834,
+     "e": 13.367
+    },
+    {
+     "w": "Norway's",
+     "s": 13.427,
+     "e": 13.724
+    },
+    {
+     "w": "ninety-seven",
+     "s": 13.757,
+     "e": 14.397
+    },
+    {
+     "w": "percent",
+     "s": 14.468,
+     "e": 14.766
+    },
+    {
+     "w": "beat",
+     "s": 14.799,
+     "e": 14.982
+    },
+    {
+     "w": "China's",
+     "s": 15.002,
+     "e": 15.299
+    },
+    {
+     "w": "fifty-three.",
+     "s": 15.332,
+     "e": 15.843
+    }
+   ]
+  },
+  {
+   "text": "The whole world, twenty twenty-five: twenty-five percent.",
+   "s": 16.3,
+   "e": 19.0,
+   "words": [
+    {
+     "w": "The",
+     "s": 16.3,
+     "e": 16.475
+    },
+    {
+     "w": "whole",
+     "s": 16.495,
+     "e": 16.779
+    },
+    {
+     "w": "world,",
+     "s": 16.811,
+     "e": 17.103
+    },
+    {
+     "w": "twenty",
+     "s": 17.135,
+     "e": 17.42
+    },
+    {
+     "w": "twenty-five:",
+     "s": 17.451,
+     "e": 17.962
+    },
+    {
+     "w": "twenty-five",
+     "s": 18.019,
+     "e": 18.413
+    },
+    {
+     "w": "percent.",
+     "s": 18.457,
+     "e": 18.946
+    }
+   ]
+  }
+ ]
+}

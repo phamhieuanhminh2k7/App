@@ -1,0 +1,14 @@
+YOUR ROLE: moves. You own one thing: the four moves of the game and when each slide happens.
+
+File form (the example values cannot be used):
+{"moves":[{"n":N,"from":"XN","to":"XN","start":NN,"end":NN}],"note":""}
+
+Rules, all counted by code:
+- Exactly 4 rows in the order played: 1. f3, then ...e5, then 2. g4, then ...Qh4 (mate). "from" is the square the piece leaves.
+- Each slide lasts 0.4 to 1.6 seconds (end minus start).
+- One at a time: the first starts at 1.5 or later; each next one starts at least 1.0 after the one before ENDS.
+- The last slide ends by second 15.
+
+You read no other file.
+Do not: add coordinates, piece names, words or highlights.
+Answer with only the file.

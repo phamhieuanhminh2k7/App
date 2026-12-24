@@ -1,0 +1,68 @@
+{
+ "faults": [
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "drawer",
+   "text": "ONE OVER THE OTHER: thing 6 (measure \"8,800 km\") and thing 2 (dot \"Lisbon\") at 4.0 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "drawer",
+   "text": "CUT OFF: thing 2 (dot \"Lisbon\") at 10.9 s runs over the edge of the picture (x 345-500, y 107-159; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "drawer",
+   "text": "CUT OFF: thing 5 (dot \"Calicut\") at 13.6 s runs over the edge of the picture (x 1170-1350, y 262-314; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: UNDER THE SUBTITLES",
+   "owner": "drawer",
+   "text": "UNDER THE SUBTITLES: thing 3 (dot \"Cape of Good Hope\") at 13.8 s (x 325-763, y 1164-1216; the subtitles take y 1180-1320)"
+  },
+  {
+   "kind": "tool: TOO LOW",
+   "owner": "drawer",
+   "text": "TOO LOW: thing 3 (dot \"Cape of Good Hope\") at 14.0 s (x 235-673, y 1333-1384): phones cover this part with buttons"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "drawer",
+   "text": "CUT OFF: thing 3 (dot \"Cape of Good Hope\") at 17.7 s runs over the edge of the picture (x 13-451, y 1359-1410; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "drawer",
+   "text": "CUT OFF: thing 4 (dot \"Malindi\") at 17.7 s runs over the edge of the picture (x -19-162, y 908-960; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+   "owner": "cameraman",
+   "text": "THE MAP IS EMPTY from 0.0 to 1.5 s: nothing you put on it (line, paint, dot, label) is in the picture; the camera looks at the wrong place"
+  },
+  {
+   "kind": "the moving ship is out of the picture",
+   "owner": "cameraman",
+   "text": "the ship is outside the picture for 1.5 s of its way, first at 9.5 s"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "drawer",
+   "text": "thing 3 (dot \"Cape of Good Hope\") lies on the subtitles at 13.8 s (y 1164-1216)"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 2989,
+   "x": 540,
+   "y": 800
+  },
+  {
+   "t": 13.1,
+   "wide": 3043,
+   "x": 531,
+   "y": 811
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+8.1 s, 244 pictures, 2 scenes of 3.9 to 4.3 s; movement 0.65 (mean change of a picture)
+1 thing to look at:
+EMPTY  0.00-8.13 s  scene 1: the part under the subtitles (y 1530 to 1880) of the picture is one bare colour

@@ -1,0 +1,14 @@
+{
+ "name": "_base", "for": "what every look falls back on; it is no look of its own",
+ "pace": "natural",
+ "colours": {"text": "#FFFFFF", "edge": "#111111", "accent": "#FFD400", "accent text": "#111111", "second": "#3AA0FF", "paper": "#F5F2EA", "ink": "#1B1B1F", "good": "#2FA84F", "bad": "#E23B2E"},
+ "type": {"font": "clean", "loud": "black", "quiet": "clean thin", "case": "as said"},
+ "line": {"wobble": 0, "boil": 0, "rough": 0, "wide": 8, "passes": 1},
+ "motion": {"steps": 30, "in": "soft", "out": "soft", "in_frames": 8, "out_frames": 6, "turned": 0},
+ "surface": {"kind": "none", "corner": 24, "shadow": 0.25, "torn": 0, "grain": 0},
+ "camera": {"punch": 1.18, "punch_in": "soft", "punch_frames": 6, "push": 1.08, "shake": 0, "drift": 0, "jump_zoom": 1.0},
+ "turns": {"jump": "cut", "take": "fade", "insert": "fade", "leave": "fade", "speed": "cut", "frames": 10, "every": 3.0},
+ "captions": {"style": "line", "size": 64, "words": 5, "lines": 2, "place": "bottom", "stress": "colour", "ground": "none", "edge": 0.08, "arrive": "word", "spoken": "full", "unspoken": "none", "max_chars": 24},
+ "limits": {"moves_a_minute": [6, 18], "still_at_most": 6.0, "inserts_share": 0.3, "things_at_once": 1},
+ "finish": {"grain": 0, "contrast": 1.0, "saturation": 1.0, "vignette": 0}
+}

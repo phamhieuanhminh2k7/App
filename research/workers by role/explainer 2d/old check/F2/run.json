@@ -1,0 +1,37 @@
+{
+ "name": "F2",
+ "set": "pipeline",
+ "manager": "haiku",
+ "first": 23,
+ "first_types": [
+  "ACT:bowlwater",
+  "ACT:chain",
+  "ACT:flap",
+  "ACT:float",
+  "ACT:handle",
+  "ACT:person",
+  "ACT:pipewater",
+  "ACT:tankwater",
+  "ACT:tapflow",
+  "MISSING:chain",
+  "MISSING:flap",
+  "MISSING:float",
+  "MISSING:handle",
+  "MISSING:person",
+  "MISSING:tap",
+  "MISSING:tapflow",
+  "RUN:role:motion",
+  "WORDS:labels"
+ ],
+ "after1": 22,
+ "repaired1": [
+  "motion"
+ ],
+ "after2": 16,
+ "repaired2": [
+  "motion"
+ ],
+ "final": 16,
+ "minutes": 9.027111335595448,
+ "roles": 4
+}

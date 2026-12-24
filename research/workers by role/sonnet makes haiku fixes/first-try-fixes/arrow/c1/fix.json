@@ -1,0 +1,23 @@
+{
+ "name": "c1",
+ "note": "arrow",
+ "who": "Sonnet, one new part",
+ "answers": [
+  "drawing"
+ ],
+ "retries": 0,
+ "needs": "an arrow from the compressor (the \"pump\") to the coils. No catalogue part is a plain arrow between two points. `bigArrow` only shows heat going from inside to outside, and rows can only be placed at a named place, not drawn between two places.",
+ "dollars": 0.09003,
+ "seconds": 20.6,
+ "calls": 2,
+ "sonnet_dollars": 0.08891,
+ "new_faults": [],
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 62,
+ "did": {
+  "shapes_x": 1.002,
+  "seconds_with_more": 14
+ }
+}

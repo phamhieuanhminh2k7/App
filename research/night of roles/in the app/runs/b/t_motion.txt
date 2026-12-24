@@ -1,0 +1,5 @@
+## part 1: enter
+{"2": "push up", "5": "cut", "10": "wipe", "18": "zoom", "21": "cut"}
+
+## part 1: act
+{"2":{"in":"slam","do":"punch","of":"ceiling."},"5":{"in":"pop","do":"fall","of":"leaks."},"10":{"in":"left","do":"split","of":"split"},"18":{"in":"stretch","do":"","of":"coming."},"21":{"in":"pop","do":"shake","of":"night."}}

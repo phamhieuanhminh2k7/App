@@ -1,0 +1,56 @@
+### PROMPT
+YOUR ROLE: map. You keep where the crew are ALLOWED to go: the rooms and corridors.
+You write: map.json.
+
+Your present file(s):
+--- map.json ---
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":800,"y":1000,"w":400,"h":400},
+  {"id":"lab","name":"LAB","x":1400,"y":1000,"w":400,"h":400},
+  {"id":"power","name":"POWER","x":200,"y":1000,"w":500,"h":560},
+  {"id":"engine","name":"ENGINE","x":1400,"y":1900,"w":400,"h":400},
+  {"id":"store","name":"STORE","x":800,"y":1700,"w":400,"h":400}
+ ],
+ "corridors":[
+  {"id":"door","x":700,"y":1180,"w":100,"h":120},
+  {"id":"c2","x":1200,"y":1100,"w":200,"h":140},
+  {"id":"c3","x":1100,"y":1400,"w":140,"h":300},
+  {"id":"c4","x":1500,"y":1400,"w":140,"h":500},
+  {"id":"c5","x":1000,"y":1700,"w":140,"h":200}
+ ],
+ "vents":[
+  {"room":"power","x":390,"y":1180},
+  {"room":"engine","x":1600,"y":2100}
+ ]}
+
+
+A CODE CHECK FOUND these faults in your file(s). Repair every one and keep the rest as it is:
+- [map.json] corridor door is narrower than 110 (100x120)
+- [map.json] room lab is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)
+- [map.json] room power is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)
+- [map.json] room engine is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)
+- [map.json] room store is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: map.json. No other text.
+### ANSWER
+=== FILE map.json
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":800,"y":1000,"w":400,"h":400},
+  {"id":"lab","name":"LAB","x":1400,"y":1000,"w":400,"h":400},
+  {"id":"power","name":"POWER","x":150,"y":1000,"w":550,"h":560},
+  {"id":"engine","name":"ENGINE","x":1400,"y":1900,"w":400,"h":400},
+  {"id":"store","name":"STORE","x":800,"y":1700,"w":400,"h":400}
+ ],
+ "corridors":[
+  {"id":"door","x":620,"y":1180,"w":220,"h":120},
+  {"id":"c2","x":1150,"y":1100,"w":300,"h":140},
+  {"id":"c3","x":1000,"y":1300,"w":140,"h":500},
+  {"id":"c4","x":1500,"y":1300,"w":140,"h":650},
+  {"id":"c5","x":1000,"y":1700,"w":140,"h":200}
+ ],
+ "vents":[
+  {"room":"power","x":275,"y":1130},
+  {"room":"engine","x":1600,"y":2100}
+ ]}

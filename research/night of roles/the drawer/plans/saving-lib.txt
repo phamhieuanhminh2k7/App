@@ -1,0 +1,39 @@
+P green
+D moneyjar | one huge clear glass jar with an open top, front view
+S empty | jar fills the picture, completely empty, one banknote hovering above its open mouth
+S one | the single banknote lies flat on the jar's bottom, all the space above it empty
+S twelve | twelve banknotes in a neat flat pile on the bottom, reaching one eighth of jar height
+M the banknote drops in and settles, then eleven more drop quickly onto it
+L -
+A 0 18 big
+G 1 1
+G 2 17
+D plant | potted plant that grows round gold coins instead of flowers | reuse
+S onecoin | pot with one straight stem and one large coin at its tip, no branches
+S branch | a side stem grows out of the large coin and carries a second, medium coin
+S crowded | the medium coin has sprouted stems too, with five small coins fanned around the plant
+M stems push out of the coins and new coins swell open at their tips
+L -
+A 19 30 big
+G 1 27
+G 2 30
+D column | one straight column of thick coins beside a small standing person
+S short | column of three coins, only knee-high to the person, wide empty space above
+S tall | column of eighteen coins fills the full picture height, all one pale color, person tiny beside it
+S yours | same tall column, bottom five coins solid dark green, the thirteen above only thin empty outlines
+S grown | bottom five coins still dark green, the thirteen above now solid shining gold with short rays
+M coins pile up from the top, then the lower part colors in, then gold fills upward
+L -
+A 31 56 big
+G 1 40
+G 2 46
+G 3 54
+D snowball | snowball rolling down one steep snowy hill, high left to low right | reuse
+S small | tiny snowball at the very top left of the hill, long empty slope below it
+S medium | snowball as tall as a third of the picture, halfway down, wide track behind it
+S giant | huge snowball at the bottom right fills over half the picture, hill mostly hidden behind it
+M the ball rolls down the slope from left to right, growing as it goes
+L -
+A 57 61 big
+G 1 59
+G 2 61

@@ -1,0 +1,31 @@
+--- the kit's check
+56.6 s, 1697 pictures, 17 scenes of 2.7 to 4.4 s; movement 0.34 (mean change of a picture)
+5 things to look at:
+JUMP  0.97-1.03 s  scene 1: "drop" is moved 402 points from one picture to the next
+STILL  6.37-9.80 s  scene 3: nothing moves for 3.4 s
+WORDS OVER WORDS  9.80-12.50 s  scene 4: "the first label" and "the second"
+EMPTY  22.63-25.93 s  scene 8: the upper third of the picture is one bare colour
+HOLE  49.63-49.67 s  scene 16: bright pink shows: a part of the picture is not painted (no ground)
+--- the longer check: 21 more
+PICTURE JUMPS  0.97-1.03 s  scene 1: a large part of the picture changes at once inside the scene (2.6, before and after 0.3): a thing without a name jumps, or the camera
+QUIET LONG  3.13-6.37 s  scene 2: nothing new for 3.2 s, only small life; rests are 0.5 to 1.5 s
+PICTURE JUMPS  4.10-4.17 s  scene 2: a large part of the picture changes at once inside the scene (4.0, before and after 0.4): a thing without a name jumps, or the camera
+QUIET LONG  6.37-9.80 s  scene 3: nothing new for 3.4 s, only small life; rests are 0.5 to 1.5 s
+HALF OUT  12.50-15.50 s  scene 5: "drop" rests with 40% of it outside the picture
+UNDER THE SUBTITLES  15.50-19.03 s  scene 6: 94% of "stone" lies in the band y 1385 to 1515
+QUIET LONG  15.50-19.03 s  scene 6: nothing new for 3.5 s, only small life; rests are 0.5 to 1.5 s
+FACE UNDER THE SUBTITLES  19.03-22.63 s  scene 7: 100% of a face lies in the band y 1385 to 1515
+QUIET LONG  19.03-22.63 s  scene 7: nothing new for 3.6 s, only small life; rests are 0.5 to 1.5 s
+QUIET LONG  22.63-25.93 s  scene 8: nothing new for 3.3 s, only small life; rests are 0.5 to 1.5 s
+STOP AND GO  26.80-26.90 s  scene 9: "drop" stops in the middle of its way and goes on; keys() stops at every value: use glide()
+QUIET LONG  29.10-32.70 s  scene 10: nothing new for 3.6 s, only small life; rests are 0.5 to 1.5 s
+STUTTER  29.27-31.30 s  scene 10: "drop" moves only in some of the pictures
+STUTTER  31.80-32.70 s  scene 10: "drop" moves only in some of the pictures
+GONE AT ONCE  33.87-33.93 s  scene 11: "drop" is there and in the next picture it is not; let it leave (0.25 to 0.4 s)
+FEET SLIDE  35.70-36.13 s  scene 12: "man" goes 8.7 points a picture, its legs make 3.6; walk must grow by way / (.68 * h) (right only if the ground runs past behind)
+LATE  40.50-40.63 s  scene 13: "flower" has landed at 40.60, its word begins at 39.89
+OVER EACH OTHER  42.60-46.00 s  scene 14: "stone 2" and "stone 1" cover each other by 75% (of the smaller one)
+QUIET LONG  42.60-46.00 s  scene 14: nothing new for 3.4 s, only small life; rests are 0.5 to 1.5 s
+FLASH  47.13-47.20 s  scene 15: the whole picture is another one for a moment
+HOLE AT THE RIM  49.43-52.17 s  scene 16: bright pink at the rim: the camera looks past the end of the painted ground
+

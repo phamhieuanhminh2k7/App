@@ -1,0 +1,48 @@
+{
+ "faults_draft": [],
+ "repairs_making": [],
+ "faults_after_code": [],
+ "verdict": "OK",
+ "faults_made": [],
+ "faults_fix_first": [
+  {
+   "file": "paths.json",
+   "type": "kill room",
+   "msg": "at the kill t=9 red and blue must both be in power (red (400,1200), blue (300,1200))"
+  },
+  {
+   "file": "paths.json",
+   "type": "witness",
+   "msg": "purple is in power at the kill t=9"
+  },
+  {
+   "file": "paths.json",
+   "type": "report far",
+   "msg": "at the report t=12 yellow (420,1260) must be in power within 220 of the body (300,1200)"
+  }
+ ],
+ "code_says_look_again": [
+  "movement"
+ ],
+ "fix_looked_again": [
+  "map",
+  "movement",
+  "show"
+ ],
+ "faults_fixed": [],
+ "make": {
+  "calls": 6,
+  "dollars": 0.05759,
+  "seconds": 180.1,
+  "manager_share": 0.65,
+  "max_input": 5804
+ },
+ "fix": {
+  "calls": 3,
+  "dollars": 0.03405,
+  "seconds": 285.7,
+  "manager_share": 0.0,
+  "max_input": 8564
+ },
+ "set": "C"
+}

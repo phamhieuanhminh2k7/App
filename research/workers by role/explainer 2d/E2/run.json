@@ -1,0 +1,27 @@
+{
+ "name": "E2",
+ "set": "many",
+ "manager": "sonnet",
+ "first": 2,
+ "first_types": [
+  "COPIED:role:chain",
+  "FRAME:person"
+ ],
+ "after1": 1,
+ "repaired1": [
+  "person",
+  "chain"
+ ],
+ "after2": 0,
+ "repaired2": [
+  "person"
+ ],
+ "look": {
+  "ok": true,
+  "role": "",
+  "change": ""
+ },
+ "final": 0,
+ "minutes": 2.443528334299723,
+ "roles": 9
+}

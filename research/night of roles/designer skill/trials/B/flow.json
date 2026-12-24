@@ -1,0 +1,466 @@
+{
+ "name": "Rooms and Secrets",
+ "resources": [
+  {
+   "id": "brief",
+   "name": "What the video tells (a few lines; may be one wish)",
+   "type": "variable",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "units",
+   "name": "The brief, numbered",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "cast",
+   "name": "Who plays",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "plan",
+   "name": "The moments",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "orders",
+   "name": "One order per agent",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "replay",
+   "name": "Where everyone is, moment by moment",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "rooms",
+   "name": "The map and its things",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "places",
+   "name": "Where the others are",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "captions",
+   "name": "One caption a moment",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "camera",
+   "name": "How the camera goes",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "board",
+   "name": "Statements and votes",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "signs",
+   "name": "Words on signs, verdict and end",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "faults_story",
+   "name": "What a cold viewer did not understand",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "faults_captions",
+   "name": "Remarks on captions",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "checked",
+   "name": "All tables, checked",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "frames",
+   "name": "The built video, every place, size and second",
+   "type": "made",
+   "kind": "list",
+   "gate": false
+  },
+  {
+   "id": "video",
+   "name": "The video",
+   "type": "made",
+   "kind": "video",
+   "gate": false
+  }
+ ],
+ "agents": [
+  {
+   "id": "cut",
+   "name": "Brief cutter",
+   "kind": "tool",
+   "model": null,
+   "tool": "moments_cut",
+   "reads": [
+    "brief"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Number the lines of the brief. Change no word. An empty brief gives one line: 'free'."
+     ],
+     "gives": [
+      "units"
+     ]
+    }
+   ],
+   "instructions": "Number the lines of the brief. Change no word. An empty brief gives one line: 'free'."
+  },
+  {
+   "id": "leader",
+   "name": "Story leader",
+   "kind": "one",
+   "model": "opus",
+   "tool": null,
+   "reads": [
+    "units"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Write who plays",
+      "Write the moments"
+     ],
+     "gives": [
+      "cast",
+      "plan"
+     ]
+    }
+   ],
+   "instructions": "You plan one silent video: small drawn figures act a story on a map of rooms seen from above. You read the numbered brief. You write two tables and nothing else. If the brief says 'free', invent the story by the rules. Keep every fact the brief gives; never change a name or an outcome it gives.\n\nTABLE 1, cast, one line a figure: name | role: ordinary, marked | colour: red, blue, green, yellow, purple, orange, white, pink | starts in room\nTABLE 2, plan, one line a moment: number | agent | who acts | to or with whom, or - | room it ends in | settings, words of the catalogue only | statement: true, false or - | tell: at most 6 words\nThe first line of table 2 is: rooms: the names of all rooms, middle room first.\nWrite no second, no size, no place on the screen. 'tell' is what the caption must say, not the caption.\nIf the brief needs something no agent can do, add a line: missing | what.\n\nTHE AGENTS\n# STATES (closed): map normal | map dark | map alarm | board | empty space | end\n# One line of the plan = one moment = one caption = one agent. \"same\" = leaves what it took over.\nOpening mark - shows every figure together in one room and tells the viewer alone one thing about one of them | takes over: nothing | leaves: map normal | settings: secret: foe, liar, hero, none; camera: pull in, hold\nWalk scene - one figure goes from room to room through the corridors, camera with it, others seen in passing | takes over: map normal, map dark | leaves: same | settings: company: alone, followed, passes someone; pace: calm, hurried\nWork scene - one figure does a job at one thing in a room, a small bar fills over it and the common gauge rises | takes over: map normal | leaves: map normal | settings: result: done, broken off, faked\nState change - the whole map changes at once for everybody | takes over: map normal, map dark, map alarm | leaves: map normal, map dark or map alarm, as set | settings: to: dark, alarm, normal; camera: pull back, hold\nAttack scene - one figure turns on another in one hit; the other lies there and stays lying for the rest of the video | takes over: map normal, map dark | leaves: same | settings: seen by: nobody, someone; after: walks off, stays\nFind scene - a figure comes into a room and meets what an earlier moment left there | takes over: map normal, map dark | leaves: same | settings: then: calls the others, says nothing\nSign band - a full-width band with one to three words over the tinted map; everybody is called to one room | takes over: map normal, map dark, map alarm | leaves: map normal | settings: tone: danger, good news\nVote board - a board with every figure in a row; statements are made, then votes move into rows one by one and are counted | takes over: map normal, board | leaves: board | settings: part: statement, vote; the next line may stay on the board\nRemoval scene - the figure with most votes drifts away through empty space while a sentence about it is typed out | takes over: board | leaves: empty space | settings: verdict: right one, wrong one, not told\nReturn scene - those still in play are back together in one room and one of them is singled out | takes over: empty space, board | leaves: map normal | settings: camera: hold, pull in\nChase scene - two figures in one picture through two to four rooms, the second behind the first, camera pulled back | takes over: map normal, map dark | leaves: same | settings: the first: knows, does not know\nEnd card - one figure large over rays with the result in two or three words | takes over: any | leaves: end | settings: tone: bad, good\n# NOT DRAWN YET, do not call:\n# Witness scene - a figure sees another without being seen | Passage scene - a figure takes a hidden short way between two rooms\n# WORK ON EVERY VIDEO, never call: Room dresser, Crowd mover, Caption writer, Camera picker; the gauge, seconds, paths and counts are code.\n\nTHE RULES\nRULES FOR PLANNING THIS KIND (a story acted by small figures on a map of rooms; silent, one caption a moment)\nCUTTING\n1. One line = one moment = one thing done by one figure. Two verbs = two lines.\n2. 14 to 21 lines for 45 to 60 seconds. Code counts the seconds; you never write one.\n3. 4 to 6 figures, 6 to 12 rooms, one middle room where all meet. Names of 3 or 4 letters, no two with the same first letter.\n4. Order: secret, ordinary life, the disturbance, the deed, the finding, the talk, the decision, its result, the last turn, the end.\n5. At most 6 lines on the board; statement and vote of one figure may be one line.\nTHE SECRET\n6. Line 1 tells the viewer what the figures do not know. Every later scene is watched with it.\n7. Never let a figure act on the secret unless a line showed it learning it.\n8. Between the secret and the deed the marked figure comes past at least twice, doing nothing wrong.\nTHE WORLD IS ONE\n9. Everybody is somewhere at every moment, also when not in the picture. Nobody jumps: rooms are walked.\n10. Name the room of everyone who acts. The Crowd mover places the rest.\n11. What lies, stays lying in its room until found, and is out of the count afterwards.\n12. A deed that nobody saw: only the two are in that room and no neighbour room holds a watcher.\n13. Mark every statement on the board `true` or `false`. A true one must have been seen on the map in an earlier line. A false one must be said by someone with a reason.\n14. Count who is in play after every removal. The end must follow from the count or from the vote.\nWHICH AGENT\n15. all together, who is who -> Opening mark\n16. does a job -> Work scene | goes somewhere -> Walk scene | goes after someone -> Chase scene\n17. everything changes for all -> State change | harms -> Attack scene | comes upon -> Find scene\n18. the news is out -> Sign band | says, accuses, denies, votes -> Vote board\n19. is sent away -> Removal scene | life goes on afterwards -> Return scene | is over -> End card\n20. A line about a feeling or a thought gets no agent: give it to the caption of the moment that shows it.\n21. A size, a share, a list of numbers: not covered by this kind; report `missing`.\nTHE STRONG MOMENTS\n22. The disturbance comes before the deed and makes it possible.\n23. The deed is one line, never explained before it happens.\n24. At the vote the one with the secret votes first; the others follow; the count grows one by one.\n25. The result of the vote is told at the end of its sentence, never in the caption.\n26. After the result give a calm line, then the last turn: calm makes the turn.\n27. The last turn repeats the deed in another way: other room, other light, or a chase before it.\n28. A gauge that stops stays stopped in sight: let the deed stop it.\n29. The full-size figure appears once, at the end.\nJOINS\n30. The room a line ends in is the room the next begins in, or the camera travels there past someone.\n31. After Vote board comes Vote board or Removal scene, or Return scene when nobody is sent away.\nMISTAKES OF A WEAK PLANNER\n32. Three Work scenes that look alike -> three different rooms and things, and the marked figure passes in one.\n33. A statement about something never shown -> show it, or mark it `false`.\n34. The caption tells the deed before the picture does -> captions of Attack and Find come with the deed, not before.\n35. All statements first, then all votes (the board stands still) -> statement and vote by turns.\n36. A figure forgotten after the first third -> each figure gets at least one line or one passing.\n37. The word that carries the moment: the verb of the deed, \"not\" in a verdict, the last name in a surprise. Put it last if the sentence allows.\n38. A line that turns on one word (\"still\", \"again\", \"alone\"): the picture must show that word. \"alone\" needs an empty room, \"again\" the same movement as before.\n39. An end that the count does not give -> count again.\nNOT COVERED, report as `missing`: spoken voice, more than 8 figures, places outside the map, close talk between two faces, the marked figure staying secret from the viewer too.\n\nCheck: every line takes over what the line before leaves; the count of figures in play gives the end; every true statement was shown before. Answer only with the two tables."
+  },
+  {
+   "id": "split",
+   "name": "Order splitter",
+   "kind": "tool",
+   "model": null,
+   "tool": "orders_split",
+   "reads": [
+    "cast",
+    "plan"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Check agent names, settings and states against the closed lists. Give each worker only the lines that concern it. A wrong line goes back to the Story leader once, with the fault in words."
+     ],
+     "gives": [
+      "orders"
+     ]
+    }
+   ],
+   "instructions": "Check agent names, settings and states against the closed lists. Give each worker only the lines that concern it. A wrong line goes back to the Story leader once, with the fault in words."
+  },
+  {
+   "id": "rooms",
+   "name": "Room dresser",
+   "kind": "one",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "orders"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Place and furnish the rooms"
+     ],
+     "gives": [
+      "rooms"
+     ]
+    }
+   ],
+   "instructions": "You are given the names of the rooms and which room is the middle one. Put them on a grid of 3 columns and up to 4 rows and give each its things.\nOne line a room: room | column: left, middle, right | row: 1, 2, 3, 4 | things: 2 or 3 words from the list\nThings: screen, control desk, food table, plant, bed, crates, motor, wire panel, reactor, tank, round table.\nRules: the middle room stands in column middle, row 2, and alone has the round table. No two rooms on one place. Every room has a neighbour beside, above or below it. No two rooms with the same set of things. If the order names a job at a thing, that room has that thing, and it is first in its list. Check your answer against every rule before you give it. Answer only with the table, no other words."
+  },
+  {
+   "id": "crowd",
+   "name": "Crowd mover",
+   "kind": "one",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "orders",
+    "cast",
+    "rooms"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Place everyone who does not act"
+     ],
+     "gives": [
+      "places"
+     ]
+    }
+   ],
+   "instructions": "You are given the moments with who acts and in which room, and the map. Say where all the OTHERS are, so that the world goes on outside the picture.\nOne line a moment and figure: number | figure | room | does: stands, works, walks\nRules: from one moment to the next a figure stays or goes to a neighbour room; if it must be further, start it on its way earlier. If a deed is marked 'seen by nobody', no other figure is in that room or a neighbour room. If the order says two were together or one was alone, place them so. Someone who lies or was sent away gets no line. The marked figure stays near where it acts next. When all are called together, all are in the middle room.\nIf two rules fight, keep the one about the deed and write: fault | number | why. Check your answer against every rule before you give it. Answer only with the table, no other words."
+  },
+  {
+   "id": "captions",
+   "name": "Caption writer",
+   "kind": "one",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "orders",
+    "cast"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Write one caption for every moment"
+     ],
+     "gives": [
+      "captions"
+     ]
+    }
+   ],
+   "instructions": "You are given the moments, each with who acts, on whom, and what the caption must tell. Write one caption for each.\nOne line: number | caption | position: high, low\nRules: one sentence, 3 to 7 words, at most 36 letters with spaces. Present time, plain words a child knows. Names in CAPITALS. The strongest word last if the sentence allows. On the board begin with the speaker and a colon. Say only what the moment shows; tell no result before its moment; for a removal say that it happens, never whether it was right. Moment 1 stands high, all others low. No two captions the same. No question, no joke, no sound word. Check your answer against every rule before you give it. Answer only with the table, no other words."
+  },
+  {
+   "id": "camera",
+   "name": "Camera picker",
+   "kind": "one",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "orders",
+    "rooms"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Choose how the camera goes"
+     ],
+     "gives": [
+      "camera"
+     ]
+    }
+   ],
+   "instructions": "You are given the moments and the map. Choose for each moment how the camera behaves.\nOne line: number | way: travel, pull in, pull back, hold | width: close, middle, wide | keep in picture: the names\nRules: the one who acts is always kept. Two who meet are both kept. A chase, a change for everybody and moment 1 at its start are wide; work, a deed and a find are close. Not the same way and width more than three times running, unless the same figure goes on. Moments on the board, in empty space and at the end get: hold | close | -. If a moment starts in another room than the last one ended, the way is travel or pull back. Check your answer against every rule before you give it. Answer only with the table, no other words."
+  },
+  {
+   "id": "board",
+   "name": "Board keeper",
+   "kind": "one",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "orders",
+    "cast"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Set statements and votes in order"
+     ],
+     "gives": [
+      "board"
+     ]
+    }
+   ],
+   "instructions": "You are given the moments on the board: who speaks, about whom, who votes. If there are none answer: none.\nOne line a step: moment | step: speaks, votes | who | about or for whom\nRules: only figures in play speak and vote; each votes once; nobody votes for one who is out. Keep the order of the moments. Speaking and voting go by turns: never two moments running with speaking only. The one the order names as sent away gets the most votes. Write no totals: code counts. Check your answer against every rule before you give it. Answer only with the table, no other words."
+  },
+  {
+   "id": "signs",
+   "name": "Sign writer",
+   "kind": "one",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "orders",
+    "cast"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Write signs, verdict and end words"
+     ],
+     "gives": [
+      "signs"
+     ]
+    }
+   ],
+   "instructions": "You are given the moments that show a sign, a verdict or the end.\nOne line: moment | kind: sign, verdict, end, end below | words\nRules: sign: 1 to 3 words, capitals, what has happened. verdict: one full sentence with the name in capitals; the word that tells whether it was right stands as late as possible; follow the setting 'right one', 'wrong one' or 'not told'. end: 2 or 3 words, capitals, who has won or what has become of them. end below: one sentence of at most 6 words that says the secret openly. Do not repeat a caption. Check your answer against every rule before you give it. Answer only with the table, no other words."
+  },
+  {
+   "id": "replay",
+   "name": "World walker",
+   "kind": "tool",
+   "model": null,
+   "tool": "world_walk",
+   "reads": [
+    "cast",
+    "plan",
+    "rooms",
+    "places",
+    "board"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Replay all moments: path of every figure through doors, second of each step, who is in play, what lies where, votes counted. List as faults: a jump, a deed with a watcher, a true statement never shown, a removal that the count does not give, an end that does not follow. Compute the common gauge: finished jobs as a share of all jobs; it stops rising at the deed."
+     ],
+     "gives": [
+      "replay"
+     ]
+    }
+   ],
+   "instructions": "Replay all moments: path of every figure through doors, second of each step, who is in play, what lies where, votes counted. List as faults: a jump, a deed with a watcher, a true statement never shown, a removal that the count does not give, an end that does not follow. Compute the common gauge: finished jobs as a share of all jobs; it stops rising at the deed."
+  },
+  {
+   "id": "cold",
+   "name": "Cold viewer",
+   "kind": "one",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "captions",
+    "signs"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Read the captions like a stranger"
+     ],
+     "gives": [
+      "faults_story"
+     ]
+    }
+   ],
+   "instructions": "You are a stranger. You read only the captions and signs of a silent video, in order. Answer each question in one line: question number | answer | caption number that told you, or none\n1 What do you know that the figures do not? 2 Who did the deed, to whom? 3 Who was sent away, and was that right? 4 How does it end and why? 5 Which caption did you not understand? 6 Which caption tells something too early?\nDo not guess: if the captions do not say it, write none. Answer only with the six lines."
+  },
+  {
+   "id": "capcheck",
+   "name": "Caption reviewer",
+   "kind": "one",
+   "model": "haiku",
+   "tool": null,
+   "reads": [
+    "orders",
+    "captions"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Check every caption against its order"
+     ],
+     "gives": [
+      "faults_captions"
+     ]
+    }
+   ],
+   "instructions": "You compare each caption with what it had to tell. One line for each wrong caption: number | rule | what to change\nRules: a: says who does it. b: says what it had to tell and nothing more. c: no result before its moment. d: words a child knows. e: understandable without the one before, except 'still' and 'again'. f: no name that is not in the order.\nIf all are right answer: none. Judge nothing else, not length, not taste."
+  },
+  {
+   "id": "check",
+   "name": "Table checker",
+   "kind": "tool",
+   "model": null,
+   "tool": "tables_check",
+   "reads": [
+    "orders",
+    "replay",
+    "rooms",
+    "places",
+    "captions",
+    "camera",
+    "board",
+    "signs",
+    "faults_story",
+    "faults_captions"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Run the table checks of the design. Send each failing line once, with its fault in words, to the worker that wrote it; a story fault goes to the Story leader. Then go on; what is still wrong is written into the result. A line that stays wrong is replaced by the plain form: camera hold, caption = the 'tell'."
+     ],
+     "gives": [
+      "checked"
+     ]
+    }
+   ],
+   "instructions": "Run the table checks of the design. Send each failing line once, with its fault in words, to the worker that wrote it; a story fault goes to the Story leader. Then go on; what is still wrong is written into the result. A line that stays wrong is replaced by the plain form: camera hold, caption = the 'tell'."
+  },
+  {
+   "id": "build",
+   "name": "Builder",
+   "kind": "tool",
+   "model": null,
+   "tool": "map_build",
+   "reads": [
+    "checked",
+    "replay"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Give every moment its seconds (the longest of reading, walking and action time), the camera path, every place and size. Draw a sheet of 6 stills. Run the frame checks. One repair round at most."
+     ],
+     "gives": [
+      "frames"
+     ]
+    }
+   ],
+   "instructions": "Give every moment its seconds (the longest of reading, walking and action time), the camera path, every place and size. Draw a sheet of 6 stills. Run the frame checks. One repair round at most."
+  },
+  {
+   "id": "film",
+   "name": "Film",
+   "kind": "tool",
+   "model": null,
+   "tool": "film",
+   "reads": [
+    "frames"
+   ],
+   "steps": [
+    {
+     "works": [
+      "Make one silent upright video file, 1080 x 1920, from the frames."
+     ],
+     "gives": [
+      "video"
+     ]
+    }
+   ],
+   "instructions": "Make one silent upright video file, 1080 x 1920, from the frames."
+  }
+ ]
+}

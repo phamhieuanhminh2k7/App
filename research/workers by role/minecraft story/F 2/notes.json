@@ -1,0 +1,15 @@
+{
+ "kind": "F",
+ "repaired_by": [
+  "direction",
+  "direction"
+ ],
+ "verdict": "no: direction: Reframe shot 3 (8.3-11.8 s) so Mara stays fully in frame with Jonas for the whole line \"Jonas, in orange, queues behind her\"; she is visible only 32% of it.",
+ "look_change_faults": [
+  1,
+  1
+ ],
+ "minutes": 3.29,
+ "job": "ok",
+ "fix_new_faults": 1
+}

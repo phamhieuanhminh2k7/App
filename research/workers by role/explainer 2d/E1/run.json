@@ -1,0 +1,41 @@
+{
+ "name": "E1",
+ "set": "many",
+ "manager": "sonnet",
+ "first": 12,
+ "first_types": [
+  "ACT:flap",
+  "ACT:person",
+  "COPIED:role:chain",
+  "COPIED:role:flap",
+  "MISSING:person",
+  "RUN:role:person",
+  "TOUCH:bowlwater",
+  "TOUCH:flap",
+  "WORDS:Float",
+  "WORDS:Tap closes",
+  "WORDS:labels"
+ ],
+ "after1": 3,
+ "repaired1": [
+  "person",
+  "flap",
+  "bowlwater",
+  "labels",
+  "chain"
+ ],
+ "after2": 2,
+ "repaired2": [
+  "flap",
+  "labels"
+ ],
+ "look": {
+  "ok": false,
+  "role": "shell",
+  "change": "Make the `tank` group end at its floor, y 821, instead of y 971 (draw the connector between y 821 and the bowl at y 899 inside the `bowl` group, not `tank`), so the closed flap (bottom y 821) sits on the tank floor at 0.0 s and counts as closed again from 14.3 to 16.8 s."
+ },
+ "after_look": 0,
+ "final": 0,
+ "minutes": 3.3924009760220843,
+ "roles": 9
+}

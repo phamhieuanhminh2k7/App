@@ -1,0 +1,37 @@
+hero: dough
+trouble: none
+sign: stick
+ends: changed
+fact: dough | round pale lump with a face | hero | lump, doubled, bread | script
+fact: stick | stick marked at double dough height | sign | upright, toppled | script says it will double
+fact: flour | small flour sack with a face | other | plain | script
+fact: water | small water jug with a face | other | plain | script
+fact: yeast | tiny round cells with faces | crowd | asleep, awake, dead | script
+fact: sugar | white sugar cube with a face | other | whole, eaten | script
+fact: gas | round see-through gas bubble with a face | part | small, big, firm, hole | script; yeast gives off carbon dioxide
+fact: gluten | stretchy threads with faces and hands | part | loose, linked | script; gluten forms an elastic net
+fact: oven | big oven, its door a mouth | other | glowing | script
+fact: kitchen | kitchen table, window behind, oven at right | place | day, night | guess, usual place for dough
+fact: inner | inside the dough, among small things | place | cool, hot | script
+Stand 0 5 | dough | place: kitchen; act: cheer; ground: closed; form: lump | dough stretches up toward the mark
++ Sign 4 5 | stick | act: stands | stick marks double the height
+World turn 6 8 | dough | to: rest; how: fade | night falls, dough stays put
++ Hand 7 8 | dough | act: presses | hand pats dough good night
+Beside others 9 14 | flour, water | they: lack | flour and water strain, stay small
+Step inside 15 20 | dough, yeast | place: inner; act: calm; form: asleep | countless yeast cells snore in rows
+Pull back 21 22 | yeast | way: one to many; form: awake | one wakes, then all wake
+Surround 23 25 | yeast, sugar | they: take; one: shrinks | yeast nibble the sugar cube away
+Route 26 29 | yeast, gas | way: out; end: arrives; form: small | yeast puff out small gas bubbles
+Meet 30 34 | gas, dough | place: kitchen; act: pushes | gas shoves dough's skin from inside
+Chain 35 39 | gluten, gas | place: inner; act: joins up; form: linked | threads link hands around the gas
+Meet 40 42 | gluten, gas | act: holds | threads stretch, gas stays caught
+Surround 43 46 | yeast, gas | they: give; one: swells; form: big | yeast blow, the bubble swells
+Grow 47 50 | dough, stick | place: kitchen; act: swells; form: doubled | dough rises past the mark
++ Sign 49 50 | stick | act: falls over | dough's belly topples the stick
+Meet 51 54 | oven, dough | act: swallows | oven opens wide, gulps dough down
+World turn 55 60 | yeast | place: inner; to: harm; harm is: hot; how: sweep; form: dead | heat sweeps in, yeast go limp
+Chain 61 63 | gas | act: stiffens; form: firm | bubbles stiffen and keep their shape
+World turn 64 68 | dough | place: kitchen; to: well; how: fade; form: bread | morning returns, bread beams, golden
++ Hand 65 68 | dough | act: takes | hand tears off a soft piece
+Step inside 69 72 | dough, gas | place: inner; act: calm; form: hole | window opens onto little round holes
+missing: no ability shows a cut or torn loaf with its holes, Step inside is nearest; no ability shows bubble walls setting firm, Chain stiffens is nearest

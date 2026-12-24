@@ -1,0 +1,19 @@
+{
+ "name": "G1",
+ "set": "many",
+ "manager": "sonnet",
+ "look_mode": "iffault",
+ "first": 2,
+ "first_faults": [
+  "OUT pic3: line reaches x 998..1048 y 1200..1240",
+  "PICTURE pic2: pic2 does not move in p2"
+ ],
+ "after1": 0,
+ "repaired1": [
+  "pic3",
+  "pic2"
+ ],
+ "final": 0,
+ "minutes": 2.2943262100219726,
+ "faults": []
+}

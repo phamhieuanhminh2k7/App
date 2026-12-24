@@ -1,0 +1,20 @@
+{
+ "title": "desmos4",
+ "start": "https://www.desmos.com/fourfunction",
+ "stage": [
+  700,
+  770
+ ],
+ "ready": "text=7",
+ "steps": [
+  {
+   "say": "Press *seven*.",
+   "do": "click",
+   "at": "text=7",
+   "see": {
+    "js": "document.querySelector('.dcg-mq-root-block')?.innerText.includes('7')"
+   },
+   "look": "all"
+  }
+ ]
+}

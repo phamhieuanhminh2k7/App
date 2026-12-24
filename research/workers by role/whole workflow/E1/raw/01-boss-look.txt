@@ -1,0 +1,1 @@
+{"ok": false, "score": 6, "role": "labels", "change": "Remove the 'DEPOSIT INSURANCE' label before 'CENTRAL BANK' appears at second 50.4, so the two titles never overlap.", "worst": "At line 12 the 'CENTRAL BANK' title is drawn over 'DEPOSIT INSURANCE', making the protection payoff unreadable."}

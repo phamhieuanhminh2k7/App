@@ -4,10 +4,10 @@
 # run (engine/crew.py, crew_slots.py) without agents and flow, so its code steps (the voice laid, the slots placed, captions, music by
 # rule, the fit check) work on this video as they are.
 # The inputs of the Among Us code are found by their ids: script, cutouts, side_ask, assign, voice_time.
-import os, re, sys, io, json, glob, time, math, shutil, hashlib, threading, subprocess
+import os, re, sys, io, json, glob, time, math, shutil, hashlib, threading
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
-import safe, crew, workflow, credits as C, flow_skill as FS                   # workflow: it adds the skill's own gives (skeld, sticker_choices) to the crew's
-from flow import Broke, Stopped, content, clock
+import safe, programs, places, crew, workflow, credits as C, flow_skill as FS                   # workflow: it adds the skill's own gives (skeld, sticker_choices) to the crew's
+from flow import Broke, Stopped, Paused, content, clock
 KEEP = ("head", "notes_of", "side", "slots", "laid", "said", "paused", "log", "fit", "double", "allocator_notes", "measured", "unread", "placed", "lay")
 SHORT_PAGE = {"width": 1080, "height": 1920, "fps": 30, "zones": {"band": [0, 388, 1080, 1137]}, "picture_zone": "band", "outside": {"fill": "blurred_copy", "of": "band", "brightness": 0.8}}
 CLIPS = (".mp4", ".mkv", ".mov", ".webm", ".avi", ".m4v")
@@ -114,6 +114,15 @@ TOOLS = {}
 def tool(i, about, notes=False):
     def f(fn): TOOLS[i] = {"fn": fn, "about": about, "notes": notes}; return fn
     return f
+RUNS_CODE = False                                                             # a file of tools that runs what an agent wrote (code, a page, a command) says True here. One that has exec or eval in it counts as such without saying so
+def runs_code(i):
+    """does this tool, check or code run what an agent wrote on this PC? Asked before a project from a file is trusted (engine/desk.py)"""
+    for T in (TOOLS, CHECKS, BEFORE):
+        f = T.get(i) if isinstance(i, str) else None; f = f["fn"] if isinstance(f, dict) else f; m = sys.modules.get(getattr(f, "__module__", None) or "")
+        if not m: continue
+        with open(m.__file__, encoding="utf-8", errors="replace") as h: t = h.read()
+        if getattr(m, "RUNS_CODE", False) or re.search(r"(?<![\w.\"'(])(exec|eval|__import__)\(|\brunpy\b|\bimportlib\b", t): return True
+    return False
 def listing(): return [{"id": k, "about": v["about"]} for k, v in TOOLS.items()]
 def made(job, by_kind, text="", files=()):
     """a tool's results by the kind of what the step gives -> {resource id: content}"""
@@ -121,27 +130,52 @@ def made(job, by_kind, text="", files=()):
 class AnalysisRun(crew.Run):
     """the checked analysis flow, told to the step it belongs to"""
     def code_prepare(self, job):
-        with safe.heavy("the footage analysis: frames, sounds, room names"): return super().code_prepare(job)
+        with safe.heavy("the footage analysis: frames, sounds, room names", self.of): return super().code_prepare(job)
     def keep(self): pass
     def tell(self, now=False):
         if not hasattr(self, "of"): return
         w = round(sum(x["worth"] for x in self.jobs), 4); self.of.spend(w - self.paid, "sonnet"); self.paid = w; busy = [x for x in self.jobs if x["state"] == "run"]; done = sum(x["state"] in ("done", "skipped") for x in self.jobs)
+        try: self.of.room()
+        except Paused: self.full = True                                        # who is at work finishes; nobody new begins
+        except Stopped: pass
         try: self.of.tell(", ".join(x["title"] for x in busy[:3]) + (f" and {len(busy) - 3} more" if len(busy) > 3 else "") or "Works", done / max(1, len(self.jobs)))
         except Stopped: pass
+    # at the ceiling it stops between two helpers. What the helpers have written is kept, so nobody is asked and paid twice
+    full, kept = False, {}
+    def ready(self, job): return not self.full and super().ready(job)
+    def one(self, j, s):
+        k = self.kept.get(j["id"])
+        if not k: return super().one(j, s)
+        self.data.update(k["data"]); self.answers[j["id"]] = k["answer"]; self.report = k["report"] or self.report; j.update(state="done", report=k["answer"], started=time.time(), ended=time.time()); self.tell(True)
+    def ask(self, job, text, pics=()):
+        k = self.kept.get(job["id"])                                          # its conversation ended when the work stopped: it is shown what it had written
+        if k and job["id"] not in self.workers: text = f"WHAT YOU WROTE EARLIER\n{next(iter(k['data'].values()), k['answer'])}\n\n{text}"
+        return super().ask(job, text, pics)
+    def so_far(self):
+        """{job: what it wrote}: of the helpers that are done, for the next time"""
+        out = {}
+        for j in self.jobs:
+            s = next((x for x in self.steps if x["id"] == j["step"]), None)
+            if j["state"] != "done" or not s or s["code"]: continue
+            what = s.get("makes") or {"plan": "plan", "write": "draft"}.get(s["id"]); d = [k for k in (f"{what}/{j['part']}", what) if what and isinstance(self.data.get(k), str)][:1]; out[j["id"]] = {"answer": self.answers.get(j["id"]) or j["report"], "report": self.report if s["back_to"] else "", "data": {k: self.data[k] for k in d}}
+        return out
 
 @tool("among_us_analysis", "an Among Us recording -> the game second by second (per part an events watcher and a place follower, checked, joined by code)")
 def analysis(job, maker):
-    run = job.run; rec = next((f for x in job.agent["reads"] for f in job.read(x).get("files") or []), "")
+    run = job.run; rec = next((f for x in job.reads for f in job.read(x).get("files") or []), "")
     if not os.path.isfile(rec): raise Broke(f"the recording is not there: {rec or 'none was given'}", True)
     name = os.path.splitext(os.path.basename(rec))[0] + " - state.md"; work = os.path.join(run.folder, "flow", "analysis"); st = None
     if not job.again:                                                         # analysed before, for this video or another one: not paid twice
-        L = [f for f in (os.path.join(os.path.dirname(rec), name), os.path.join(work, name)) if os.path.isfile(f)] or [f for p in ("projects/*/flow/analysis", "projects/*/work/analysis", "work/*/analysis") for f in glob.glob(os.path.join(glob.escape(APP), p, glob.escape(name)))]
+        L = [f for f in (os.path.join(os.path.dirname(rec), name), os.path.join(work, name)) if os.path.isfile(f)] or [f for top, p in ((places.PROJECTS, "*/flow/analysis"), (places.PROJECTS, "*/work/analysis"), (APP, "work/*/analysis")) for f in glob.glob(os.path.join(glob.escape(top), p, glob.escape(name)))]
         st = max(L, key=os.path.getmtime) if L else None
     if not st:
         f = next((f for f in crew.flows() if f["id"] == "analyze"), None)
         if not f: raise Broke("the analysis flow is missing (crew/flows/analyze.json)", True)
-        r = AnalysisRun(Desk(maker, run, False), f, {"recording": rec, "work": work}, maker.host.program, "Footage analysis"); r.paid = 0.0; r.of = job; job.procs.append(r.stop)
-        r.go(); job.check(); r.tell(True)
+        r = AnalysisRun(Desk(maker, run, False), f, {"recording": rec, "work": work}, maker.host.program, "Footage analysis"); r.paid = 0.0; r.of = job; job.procs.append(r.stop); half = os.path.join(work, "half done.json"); r.kept = safe.read_json(half, {}) or {} if job.resume or job.leave else {}
+        if job.leave: return {**made(job, {}, "\n\n".join(f"## {k}\n{x['answer']}" for k, x in r.kept.items()) + "\n\n(Left out: the rest of the analysis)"), "said": ""}
+        r.go(); job.check()
+        if r.full and r.state != "failed" and any(j["state"] == "skipped" for j in r.jobs) and not glob.glob(os.path.join(glob.escape(work), glob.escape(name[:-3]) + "*.md")): safe.write_json(half, r.so_far()); raise Paused("the ceiling is reached")
+        r.tell(True)
         if r.state != "done": raise RuntimeError(f"the footage analysis did not get through: {r.report[:300]}")
         L = glob.glob(os.path.join(glob.escape(work), glob.escape(name[:-3]) + "*.md"))
         if not L: raise RuntimeError("the footage analysis made no notes")
@@ -183,8 +217,10 @@ def say_line(job, b, voice, style, slug):
     import voice as V
     for k in range(5):
         job.check(); real = not os.environ.get("VOICE_STANDIN"); cached = os.path.isfile(os.path.join(V.CACHE, V._hash(V.service(), " ".join(b["say"].split()), voice, style) + ".wav"))
-        while real and not cached and time.time() - LAST_CALL[0] < 6.5: job.check(); time.sleep(0.2)      # the service allows ten a minute
-        if not cached: LAST_CALL[0] = time.time()
+        while real and not cached and not job.leave and time.time() - LAST_CALL[0] < 6.5: job.check(); time.sleep(0.2)      # the service allows ten a minute
+        if not cached:
+            if job.leave: return None                                          # he left the rest at the ceiling: only what is there already
+            job.room(V.service().price(len(" ".join(b["say"].split()))), "google_voice"); LAST_CALL[0] = time.time()
         try: r = V.make(b["say"], voice, style, 1.0, "google", slug, job.run.name, words=False); job.spend(r["dollars"], "google_voice"); return r
         except V.VoiceStopped as e:
             if e.state != "busy" or k == 4: raise
@@ -210,7 +246,7 @@ def voice_note(job, maker, text, lines):
 @tool("voice_maker", "a voice instruction -> the voice, line by line, brought to its pace, every word timed, laid into the video", notes=True)
 def voice_maker(job, maker):
     import voice as V, voice_pace as P
-    run = job.run; src = next((x for x in job.agent["reads"] if run.Q[x]["kind"] in ("text", "list")), None); text = job.read(src)["text"] if src else ""; mem = run.d.setdefault("voice", {}); over = mem.setdefault("over", {})
+    run = job.run; src = next((x for x in job.reads if run.Q[x]["kind"] in ("text", "list")), None); text = job.read(src)["text"] if src else ""; mem = run.d.setdefault("voice", {}); over = mem.setdefault("over", {})
     blocks = V.parse(text); norm = lambda t: " ".join(t.lower().split())
     if not blocks: raise Broke("the voice instruction has no lines (a line starts with ## 01 <part>)")
     def mine(B): return [{**b, **over.get(norm(b["say"]), {})} for b in B]      # what his notes changed stays, also when the instruction is written anew
@@ -234,6 +270,7 @@ def voice_maker(job, maker):
             except V.VoiceStopped as e:
                 why = {"daily_limit": "the voice service's daily limit was reached", "over": "the skill's allowance for the voice is used up"}.get(e.state) or e.plain()["words"]
                 raise Broke(f"{why} at line {k} of {len(blocks)}. The {k - 1} line{'s' if k != 2 else ''} before it are kept", e.state not in ("no_network", "refused", "busy"))
+            if not r: left.append(f"line {b['n']} (\"{b['say'][:60]}\") is not made: you left the rest"); continue
             n = len(V.spoken_words(b["say"]).split()); i = key_of(os.path.basename(r["file"]), b["pace"], b["loud"], b.get("keep") or keep, pitch, pace_k); dest = os.path.join(takes, i + ".wav")
             if not os.path.isfile(dest): m = P.bring(r["file"], dest, n, b["pace"], b["loud"], b.get("keep") or keep, pitch, pace_k); safe.write_json(dest[:-4] + ".pace.json", m)
         lines.append({"n": b["n"], "part": b["part"], "say": " ".join(V.spoken_words(b["say"]).split()), "gap": b.get("gap", 0.1), "file": dest.replace("\\", "/"), "key": i, "how": b["how"]})
@@ -247,7 +284,7 @@ def voice_maker(job, maker):
         safe.write_json(wf, W)
     job.tell("Lays the voice into the video"); b = bench(job, maker); lay_voice(job, b, lines); T = timeline(b)
     changed = [l["n"] for l in lines if l["key"] not in (mem.get("keys") or [])]; mem["keys"] = [l["key"] for l in lines]; b.save()
-    return {**made(job, {"sound": content("\n".join(f"{l['n']:02d} {l['part']}: {l['say']}" for l in lines), [l["file"] for l in lines]), "*": content(T)}), "said": "; ".join(left) or f"made or changed: lines {', '.join(map(str, changed))}" if changed or left else "no line changed"}
+    return {**made(job, {"sound": content("\n".join([f"{l['n']:02d} {l['part']}: {l['say']}" for l in lines] + [f"(Left out: {x})" for x in left if job.leave]), [l["file"] for l in lines]), "*": content(T)}), "said": "; ".join(left) or f"made or changed: lines {', '.join(map(str, changed))}" if changed or left else "no line changed"}
 def as_file(text, blocks):
     """the voice file with the blocks as they count now"""
     head = re.split(r"^##\s+\d+", text, maxsplit=1, flags=re.M)[0].strip(); num = lambda x: f"{x:g}"
@@ -288,7 +325,7 @@ def clear(b):
     """the video from nothing again: only when the lines themselves are others than before"""
     p = b.show.dr.p; c = p["canvas"]; must(b, [{"do": "new", "title": p["title"], "width": c["width"], "height": c["height"], "fps": c["fps"], "zones": c.get("zones") or {}, "outside": c.get("outside"), "picture_zone": p["tracks"][0].get("zone", "frame"), "over": True}])
     for k in ("slots", "laid", "said", "paused", "placed", "side", "fit", "double"): b.data.pop(k, None)
-    with b.flow_run.lock: b.flow_run.d["touched"] = {}
+    with b.flow_run.lock: b.flow_run.d["touched"] = {}; [s.pop("half", None) for s in b.flow_run.S.values()]
     b.fresh_show()
 def relay(b, old, lines):
     """only the lines that changed get their new take, in the place of the old one -> False when something hangs on words that are gone"""
@@ -413,7 +450,7 @@ def side_clips(job):
 def nothing(job):
     """is there nothing to do for this agent? -> why, or ''"""
     m = job.run.maker
-    if m.spec is not None and not m.spec.get("hooks") or job.notes or job.problems: return ""
+    if m.spec is not None and not m.spec.get("hooks") or job.notes or job.problems or job.requests or job.answers or job.decided: return ""
     if "animation_slots" in (job.step.get("before") or []):
         b = bench(job)
         if b.data.get("slots") is not None and not any(s["kind"] == "animation" for s in b.data["slots"]) and not any(x["todo"] for x in crew.Run.shots(b)): return "There is nothing to animate."
@@ -472,7 +509,7 @@ def finishing(job, out):
     """the last hand of code on an answer: a voice file always carries the narrator's character line, word for word as the skill holds it"""
     run = job.run
     for g in list(out):
-        if not any(a["tool"] == "voice_maker" and g in a["reads"] for a in run.skill["agents"]): continue
+        if not any(a["tool"] == "voice_maker" and g in FS.all_reads(a) for a in run.skill["agents"]): continue
         who = fixed_character(run); t = out[g]; head = re.split(r"^##\s+\d+", t, maxsplit=1, flags=re.M)[0]
         if not who or not re.search(r"^##\s+\d+", t, re.M): continue
         if CHARACTER.search(head): out[g] = t if job.mode else CHARACTER.sub(lambda m: "Character: " + who, t, count=1)
@@ -495,9 +532,9 @@ def pictures(files, job, most=10):
         if not f.lower().endswith(CLIPS):
             if f.lower().endswith((".png", ".jpg", ".jpeg", ".webp")): b = io.BytesIO(); im = Image.open(f).convert("RGB"); im.thumbnail((1400, 1400)); im.save(b, "JPEG", quality=85); out.append(b.getvalue())
             continue
-        long = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True, timeout=60).stdout or 0); step = max(1.0, long / (most * 9)); d = safe.tmpdir("clip_")
+        long = float(programs.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], 60, "reading a clip", job).stdout or 0); step = max(1.0, long / (most * 9)); d = safe.tmpdir("clip_")
         try:
-            with safe.heavy("frames of a clip"): subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", f, "-vf", f"fps=1/{step:.4f},scale=640:-2", "-q:v", "4", os.path.join(d, "%04d.jpg")], check=True, timeout=900)
+            with safe.heavy("frames of a clip", job): programs.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", f, "-vf", f"fps=1/{step:.4f},scale=640:-2", "-q:v", "4", os.path.join(d, "%04d.jpg")], 900, "reading a clip", job).check_returncode()
             F = sorted(glob.glob(os.path.join(d, "*.jpg")))
             for k in range(0, len(F), 9):
                 job.check(); ims = [Image.open(x).convert("RGB") for x in F[k:k + 9]]; w, h = ims[0].size; page = Image.new("RGB", (3 * w, math.ceil(len(ims) / 3) * h)); dr = ImageDraw.Draw(page); font = ImageFont.truetype("arialbd.ttf", 26)
@@ -515,3 +552,20 @@ def seen_words(files):
             out.append(f"WORDS ON SCREEN IN {os.path.basename(f)} (read by code)\n" + ("\n".join(f"{x.get('first', x.get('at'))}-{x.get('last', '')} s: {str(x.get('text') or x.get('words'))[:120]}" for x in T[:60]) or "none"))
         except Exception as e: print("flow: words of a clip", repr(e), flush=True)
     return "\n\n".join(out)
+import flow_tools_talk                                                        # the tools of a cut from one long talk: they add themselves to TOOLS and CHECKS
+import flow_tools_mc                                                          # the tools of a video filmed in Minecraft (research/minecraft film/app run)
+import flow_tools_map                                                         # the tools of a story told on a map (research/kinds by skill/map story/app run)
+import flow_tools_words                                                       # the tools of a "words on screen" short (research/kinds by skill/words on screen/app run)
+import flow_tools_data                                                        # the tools of a data story: charts drawn by code, a narrator (research/kinds by skill/data story/app run)
+import flow_tools_explainer                                                   # the tools of a 2D explainer animation: pictures drawn by code, a narrator (research/kinds by skill/animation 2d/app run)
+import flow_tools_part                                                        # two parts for any finished film: the words that take a few places, and the sound (request, then the owner's own files) (research/kinds by skill/words as a part/app run)
+import flow_tools_tutorial                                                    # the tools of a screen tutorial: a real page filmed by code (research/kinds by skill/screen tutorial/app run)
+import flow_tools_raw                                                         # the tools of "raw footage in, a finished short out": seeing, cutting, moves, things laid in, looks, the check (research/raw to short/kit)
+import flow_tools_day                                                          # a day in pieces: one edit in the person's own look, the lower part that grows, the short beside the original (research/raw to short/day in pieces)
+import flow_tools_pack                                                         # the pack: cuts and subtitles only, and the reading of the script every workflow of this line may use (research/raw to short/pack)
+import flow_tools_fault                                                       # finding a fault: silences measured, the magnifier, numbered attempts, the persons' own letters (research/raw to short/fault)
+import flow_tools_steps                                                       # steps to a result: where the hands finish a step, the plan of its cut (research/raw to short/steps)
+import flow_tools_watch                                                       # just watch, and do as my body does: footage in which hardly anybody speaks (research/raw to short/watch)
+import flow_tools_explains                                                    # one person explains: what the picture lacks is drawn, where the person's own videos put it (research/raw to short/explains)
+import flow_tools_resources                                                   # the app's own resource database: an agent asks in plain words, gets cards; what it chooses is laid into the video with its rights (resources/README.md)
+import flow_tools_night                                                       # words on screen with Haiku workers, run inside the app (research/night of roles/in the app)

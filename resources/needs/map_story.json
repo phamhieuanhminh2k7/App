@@ -1,0 +1,17 @@
+{
+ "skill": "Map Story",
+ "sections": [
+  "maps",
+  "signs",
+  "looks"
+ ],
+ "kits": [
+  "map"
+ ],
+ "items": [],
+ "not there yet": [
+  {
+   "what": "letters of our own instead of Windows' (Georgia, Bahnschrift)"
+  }
+ ]
+}

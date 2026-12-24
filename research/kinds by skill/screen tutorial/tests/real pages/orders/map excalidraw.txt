@@ -1,0 +1,30 @@
+
+(map: 22 s)
+page: Excalidraw Whiteboard | picture: C:\Users\Quan\kinds-work\screen tutorial\real pages map excalidraw\map\p00000.jpg
+      #root   [div] at 0,0 700x770 letters 18
+CLICK text=Open Ctrl+O   [button] at 200,382 300x42 letters 12
+CLICK text=Help ?   [button] at 200,426 300x42 letters 14
+CLICK text=Live collaboration...   [button] at 200,469 300x42 letters 14
+CLICK text=Sign up   [a] at 200,513 300x44 letters 14
+CLICK #radix-\:r4\:   [button] at 16,16 36x36
+CLICK text=Keep selected tool active after drawing   [button] at 78,20 36x36
+CLICK text=Hand (panning tool)   [button] at 123,20 36x36
+CLICK text=Selection   [button] at 161,20 36x36
+CLICK text=Rectangle   [button] at 199,20 36x36
+CLICK text=Diamond   [button] at 237,20 36x36
+CLICK text=Ellipse   [button] at 275,20 36x36
+CLICK text=Arrow   [button] at 313,20 36x36
+CLICK text=Line   [button] at 351,20 36x36
+CLICK text=Draw   [button] at 389,20 36x36
+CLICK text=Text   [button] at 427,20 36x36
+CLICK text=Sticky note   [button] at 465,20 36x36
+CLICK text=Eraser   [button] at 503,20 36x36
+CLICK text=More tools   or #radix-\:r0\:   [button] at 548,20 36x36
+CLICK text=Live collaboration... #2   [button] at 604,16 36x36
+CLICK text=Library   [button] at 648,16 36x36
+CLICK text=Zoom: 100%   or #radix-\:r2\:   [button] at 16,718 60x36 letters 14
+CLICK text=Minimap   [button] at 76,718 36x36
+CLICK text=Undo   [button] at 122,718 36x36
+CLICK text=Redo   [button] at 158,718 36x36
+CLICK text=Blog post on end-to-end encryption in Excalidraw   [a] at 620,727 19x19
+CLICK text=Help   [button] at 648,718 36x36

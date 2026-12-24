@@ -1,0 +1,18 @@
+### PROMPT
+You are the manager. You see only this summary of the joined result, no picture.
+rooms: mess[700,900 600x500] lab[1300,900 500x450] power[150,900 450x450] engine[150,1550 500x450] store[1300,1550 500x450]; corridors 6
+task green 4.5-8.5; kill 9.5; report 12.5; meeting 14; eject 18
+red: 0s mess; 7s corridor; 7.5s power; 11s corridor; 11.5s mess;
+blue: 0s mess; 4s power;
+green: 0s mess; 1.5s lab; 14s mess;
+yellow: 0s mess; 5s corridor; 5.5s power; 6.5s corridor; 7.5s engine; 9.5s corridor; 11s power; 14s mess;
+purple: 0s mess;
+camera: 0s(975,1450) z0.5 4.5s(975,1450) z0.5 5.5s(1550,1100) z1.2 7.5s(1550,1100) z1.2 9s(350,1150) z1 10.3s(350,1150) z1 12s(315,1075) z1 12.8s(315,1075) z1 14s(1000,1150) z1.5 20s(1000,1150) z1.5
+labels: 9.6-11.2 "BLUE WAS KILLED" y280 | 12.6-13.9 "BODY FOUND" y280 | 18.2-20 "RED WAS THE IMPOSTOR" y280
+
+Faults code still finds:
+(none)
+
+Answer with one line: `OK`, or `ROLE <name>: <the one change it must make>` (roles: map, look, story, movement, camera, words).
+### ANSWER
+ROLE movement: make purple leave mess after second 0 for another room that isn't power (for example store), staying wholly inside rooms and corridors at 500 units/s or less, and be standing back in mess by the meeting at second 14.

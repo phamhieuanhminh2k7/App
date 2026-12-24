@@ -1,0 +1,64 @@
+{
+ "characters": [
+  {
+   "id": "pip",
+   "name": "Pip",
+   "skin": {
+    "skin_colour": "#e8b48a",
+    "hair_colour": "#5a3a1e",
+    "hair_style": "short messy hair, tufts sticking up on top",
+    "eye_colour": "#3b2f2f",
+    "top_colour": "#d9a521",
+    "top_detail": "a small white newspaper logo on the chest, a rolled newspaper printed in black on the right side of the top, back of the top has a black stripe across the shoulders",
+    "legs_colour": "#3a3a3a",
+    "shoes_colour": "#1a1a1a",
+    "mark": "a rolled newspaper held under his left arm, bright mustard yellow top visible from far away"
+   }
+  },
+  {
+   "id": "mara",
+   "name": "Mara",
+   "skin": {
+    "skin_colour": "#e8b48a",
+    "hair_colour": "#2b2b2b",
+    "hair_style": "long hair tied in a low bun at the back of the head, with a black widow's veil hanging down from the bun to the shoulders",
+    "eye_colour": "#3b2f2f",
+    "top_colour": "#6b3fa0",
+    "top_detail": "a white lace collar at the neck and a small black ribbon brooch on the left chest, a black band around the lower sleeves",
+    "legs_colour": "#2a1f3d",
+    "shoes_colour": "#111111",
+    "mark": "a black veil hanging from her bun down past her shoulders, purple dress"
+   }
+  },
+  {
+   "id": "jonas",
+   "name": "Jonas",
+   "skin": {
+    "skin_colour": "#c68a5b",
+    "hair_colour": "#1c1c1c",
+    "hair_style": "short cropped hair, flat on top",
+    "eye_colour": "#4a3a2a",
+    "top_colour": "#2f5f9e",
+    "top_detail": "a dark leather apron over the chest and belly, with a white anchor symbol on the apron center, rolled-up sleeves showing forearms",
+    "legs_colour": "#4a3b2a",
+    "shoes_colour": "#2a1a0e",
+    "mark": "a thick dark leather apron over blue top, and a canvas sack slung over the right shoulder"
+   }
+  },
+  {
+   "id": "hale",
+   "name": "Hale",
+   "skin": {
+    "skin_colour": "#e8b48a",
+    "hair_colour": "#b0a89a",
+    "hair_style": "neat grey hair combed back, short at the sides",
+    "eye_colour": "#3b2f2f",
+    "top_colour": "#1f6b45",
+    "top_detail": "a gold waistcoat buttons down the front of the green top, a gold watch chain across the chest, a small gold H emblem on the left chest",
+    "legs_colour": "#1b1b1b",
+    "shoes_colour": "#0d0d0d",
+    "mark": "a long dark green coat with gold buttons and a gold watch chain, carrying a black bowler hat in his right hand"
+   }
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "called": [
+  "counting_card",
+  "face_brackets",
+  "head_labels",
+  "object_row",
+  "one_object",
+  "shape_of_many",
+  "speaker_page",
+  "still_place",
+  "word_behind"
+ ],
+ "not_called": [
+  "big_word",
+  "flow_drawing",
+  "giant_tiny",
+  "name_badges",
+  "phone_playing",
+  "pop_tags",
+  "speaker_army",
+  "speaker_crowd",
+  "tangle_arrow",
+  "tick_list"
+ ],
+ "code_agents_used": [
+  "punch_in",
+  "talk",
+  "words_beside"
+ ],
+ "faults_and_retries": {
+  "word_behind": [],
+  "face_brackets": [],
+  "head_labels": [],
+  "speaker_page": [],
+  "still_place": [],
+  "shape_of_many": [
+   [
+    "review",
+    "the reviewer: The question mark's completion on word 63 is not set; the submitted settings only give the gathering start on word 59."
+   ],
+   [
+    "review",
+    "the reviewer: The MUST for tiny figures starting to gather on word 59 has no matching setting; only the word-63 completion is submitted."
+   ]
+  ],
+  "object_row": [],
+  "one_object": [
+   [
+    "review",
+    "the reviewer: Piece 16 should stand still, but 'shrink' makes the phone move; the act should be 'none'."
+   ]
+  ],
+  "counting_card": [
+   [
+    "review",
+    "the reviewer: \"from\" is 21, but the card should start at 3 weeks, so the starting value is wrong."
+   ],
+   [
+    "review",
+    "the reviewer: unit is 'weeks' but the 'to' value 4 is shown as '4 days', so the card would read '4 weeks'"
+   ]
+  ]
+ },
+ "failed": [],
+ "join": [],
+ "seconds_agents": 36.4
+}

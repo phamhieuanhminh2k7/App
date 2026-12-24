@@ -1,0 +1,21 @@
+{
+ "look": "C:/Users/Quan/raw-work/fault/looks/keri.json",
+ "turns": "auto",
+ "moves": [
+  {
+   "do": "push",
+   "from": "Look at that",
+   "to": "Thing of beauty",
+   "on": [
+    0.5,
+    0.42
+   ],
+   "by": 1.12
+  }
+ ],
+ "captions": {
+  "place": 0.76,
+  "fix": {}
+ },
+ "things": []
+}

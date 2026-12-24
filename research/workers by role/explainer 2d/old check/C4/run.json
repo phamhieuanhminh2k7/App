@@ -1,0 +1,26 @@
+{
+ "name": "C4",
+ "set": "parts",
+ "manager": "sonnet",
+ "first": 7,
+ "first_types": [
+  "ACT:bowlwater",
+  "ACT:pipewater",
+  "ACT:tankwater",
+  "COPIED:role:water",
+  "LOOK:tapflow"
+ ],
+ "after1": 6,
+ "repaired1": [
+  "water",
+  "state"
+ ],
+ "after2": 5,
+ "repaired2": [
+  "water",
+  "state"
+ ],
+ "final": 5,
+ "minutes": 2.278135387102763,
+ "roles": 5
+}

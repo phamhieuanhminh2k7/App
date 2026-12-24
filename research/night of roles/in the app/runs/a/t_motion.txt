@@ -1,0 +1,5 @@
+## part 1: enter
+{"10": "flood", "12": "clear", "18": "zoom"}
+
+## part 1: act
+{"10":{"in":"left","do":"split","of":"split"},"12":{"in":"pop","do":"repeat","of":"hundreds"},"18":{"in":"stretch","do":"","of":"coming"}}

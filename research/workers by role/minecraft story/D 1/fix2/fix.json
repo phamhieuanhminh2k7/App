@@ -1,0 +1,19 @@
+{
+ "looked": [
+  "walker",
+  "walker",
+  "camera"
+ ],
+ "seconds": 38.9,
+ "faults_before": 3,
+ "faults_after": 5,
+ "new_faults": [
+  "pip and jonas stand in each other at second 1.1",
+  "beat 1: Pip does not come up to Mara (within 1.8 blocks) in the first 6.5 seconds"
+ ],
+ "applied": true,
+ "keys_changed": [
+  "actors",
+  "shots"
+ ]
+}

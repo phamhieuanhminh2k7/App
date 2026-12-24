@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "size", "items": ["i8"], "how": "bigger", "amount": "much", "when": "whole", "word": null, "old": "20 / 44 / 50", "text": null} ], "assumed": "The big 50 at the start was taken to be the orange number at the top of the frame, shown from the opening seconds."}

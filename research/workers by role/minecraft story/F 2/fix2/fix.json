@@ -1,0 +1,17 @@
+{
+ "looked": [
+  "direction",
+  "direction"
+ ],
+ "seconds": 27.3,
+ "faults_before": 1,
+ "faults_after": 2,
+ "new_faults": [
+  "line 4 speaks of jonas, who is seen only 49% of that line: out of the picture (shot 3)"
+ ],
+ "applied": true,
+ "keys_changed": [
+  "actors",
+  "shots"
+ ]
+}

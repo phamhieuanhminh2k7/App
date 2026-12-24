@@ -1,0 +1,50 @@
+You draw 3 pieces for a short vertical video. Each is written once and then used by many videos with other inputs.
+
+THE FIXED FORM OF A PIECE. Plain browser JavaScript; no imports, no network, no timers, no Math.random, no Date.
+KINDS["<id>"] = (function(){ ...helpers... return { draw(c, p, kit){...}, box(p){...}, report(p){...} }; })();
+- c is a canvas 2d context on a frame 1080 x 1920 px. Leave it as you found it (save / restore).
+- p are the props. p.x, p.y = the MIDDLE of your slot, p.w, p.h = its size (usually 960 x 1100, may differ: compute everything from them).
+  p.s = where the piece is in its states: 0 = first, 1 = second ... any number between = on the way. p.t = seconds, only for small idle movement.
+  p.col = {ground, ink, paper, accent, second, third}, hex colours. The piece's inputs are props too.
+- Code glides p.s from one state to the next, so every number between must give a sensible in-between picture (things move, grow, slide, fade; nothing pops in).
+  It is the same object in every state.
+- draw paints inside the slot only. The ground colour is already painted behind it.
+- box(p) returns [x0, y0, x1, y1] in frame px: the outline of what draw paints for these props.
+- report(p) returns {state: "<name of the state nearest to p.s>", anchors: {...}}.
+- All text goes through c.fillText, at least 40 px high, wholly inside the slot, never over other text.
+- Nothing from the example inputs is typed into the code: every name and number comes from p.
+
+PIECE "candle": one candle on a small dish, the story's carried thing
+states in order (s = 0, 1, 2 ...), each line must be true in the picture:
+  s=0 new: a tall new candle, not lit
+  s=1 lit: the same candle, tall, with a flame and a glow
+  s=2 half: lit, half as tall, wax drips down its sides
+  s=3 stub: a short stub in a wide pool of wax, a small flame
+  s=4 out: the stub, flame gone, a curl of smoke rising
+what moves: height shrinks, wax pools, flame flickers, smoke rises
+inputs: p.label = a short label shown with the thing
+example inputs of one video: {"label": "night 3"}
+
+PIECE "bridge": one bridge over a river gap between two banks, the story's carried thing
+states in order (s = 0, 1, 2 ...), each line must be true in the picture:
+  s=0 gap: two banks, water between them, nothing across
+  s=1 pillar: one stone pillar stands in the water
+  s=2 pillars: three pillars stand in the water
+  s=3 deck: a road deck lies on the pillars from bank to bank
+  s=4 truck: a truck drives on the finished deck and stands near the middle
+what moves: pillars rise from the water, the deck slides out, the truck rolls in
+inputs: p.label = a short label shown with the thing
+example inputs of one video: {"label": "1932"}
+
+PIECE "piggy": one piggy bank, the story's carried thing
+states in order (s = 0, 1, 2 ...), each line must be true in the picture:
+  s=0 empty: a piggy bank with a coin slot, a window in its side shows it is empty
+  s=1 coins: coins drop into the slot, a few lie inside
+  s=2 half: the window shows it half full of coins
+  s=3 full: stuffed full to the top, the pig bulges
+  s=4 broken: cracked open, coins spilled around it on the floor
+what moves: coins fall, the level rises, it swells, it cracks and coins roll out
+inputs: p.label = a short label shown with the thing
+example inputs of one video: {"label": "$10"}
+
+Answer with the code only. Before each piece write a line `=== <id>` and nothing else between pieces.

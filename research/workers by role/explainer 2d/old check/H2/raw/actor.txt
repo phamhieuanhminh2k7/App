@@ -1,0 +1,30 @@
+```js
+function draw(g, t) {
+  // Arm reach: raised for the push (3.0-5.6), lowered after.
+  const reach = Math.min(1, Math.max(0,
+    sm(t, 2.9, 3.2) - sm(t, 5.4, 6.0)));
+
+  // Face: calm while the toilet is full and quiet, happy when the flush is done and the tank refills.
+  const mood = t < 11.8 ? "calm" : t < 17.2 ? "happy" : "proud";
+
+  // Gesture: push on the handle (3.0-5.6), cheer once the water is back (17.2 on).
+  let doList = [];
+  if (t < 5.7) doList = [push(reach, t)];
+  else if (t >= 17.2) doList = [cheer(sm(t, 17.2, 17.8), t)];
+
+  g.at({ id: "person" }, g => {
+    man(g, {
+      x: 880,
+      y: 1340,
+      h: 720,
+      turn: -1,
+      shirt: S.col.shirt,
+      skin: S.col.skin,
+      hair: S.col.hair,
+      style: "long",
+      face: { mood: mood },
+      do: doList
+    });
+  });
+}
+```

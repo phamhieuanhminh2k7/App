@@ -1,0 +1,27 @@
+{
+ "name": "W3a",
+ "fix": "a",
+ "looked_again": [
+  "coolant",
+  "heat",
+  "labels"
+ ],
+ "named_by_code": [
+  "coolant",
+  "heat",
+  "labels"
+ ],
+ "changed": [],
+ "dollars": 0.00135,
+ "model_seconds": 2.8,
+ "calls": 3,
+ "faults_before": 3,
+ "faults_after": 3,
+ "types": [
+  "WORDS:Evaporator",
+  "WORDS:Thermostat",
+  "WORDS:Valve"
+ ],
+ "acts_lost": [],
+ "seconds_before_line12_changed": 0
+}

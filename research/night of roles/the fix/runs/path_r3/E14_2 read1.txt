@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "idea", "target": "thing", "name": "black-and-white speaker", "moments": [5], "how": null, "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": "The note only says the user dislikes the black-and-white speaker picture at 13.0 s, so a different picture is wanted for that moment."}

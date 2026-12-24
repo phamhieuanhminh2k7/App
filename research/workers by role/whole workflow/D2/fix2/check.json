@@ -1,0 +1,193 @@
+{
+ "n": 0,
+ "faults": [],
+ "cues": [
+  {
+   "event": "ev_02",
+   "sound": "standin-coin-clink",
+   "at": 5.53
+  },
+  {
+   "event": "ev_06",
+   "sound": "standin-murmur",
+   "at": 20.7
+  },
+  {
+   "event": "ev_09",
+   "sound": "standin-footsteps",
+   "at": 29.06
+  },
+  {
+   "event": "ev_10",
+   "sound": "standin-paper-flip",
+   "at": 33.83
+  },
+  {
+   "event": "ev_15",
+   "sound": "standin-door-shut",
+   "at": 43.33
+  },
+  {
+   "event": "ev_16",
+   "sound": "standin-soft-chime",
+   "at": 45.44
+  }
+ ],
+ "events": [
+  "ev_01 line 1 \"bank\" 0.7s bank: The bank building fills the frame while Mia stands at its door. -> drawn 0.8s x 376..484 y 1049..1157",
+  "ev_02 line 2 \"puts\" 5.5s money: Mia drops a stack of coins into the bank, and the coins slide into its cash store. -> drawn 5.4s x 856..904 y 932..1084",
+  "ev_03 line 2 \"100\" 6.0s labels: The label 100 appears over the coins, then 10 and 90 split off beside them. -> drawn 5.8s x 156..504 y 118..368",
+  "ev_04 line 3 \"few\" 11.7s people: Only a few people stand at the door while most people walk past. -> drawn 11.6s x 514..1045 y 976..1187",
+  "ev_05 line 4 \"cannot\" 15.3s money: Loan coins go into a house and a shop, and a chain stops them from coming back out. -> drawn 15.2s x 338..382 y 978..1022",
+  "ev_06 line 5 \"rumour\" 20.7s labels: A speech bubble with the word rumour drifts toward the bank. -> drawn 20.6s x 551..968 y 250..349",
+  "ev_07 line 6 \"first\" 24.3s people: A few people at the front of the queue reach the door and get their coins. -> drawn 24.2s x 508..849 y 976..1187",
+  "ev_08 line 6 \"nothing\" 27.7s money: The coin slots at the back of the queue stay empty. -> drawn 27.8s x 623..816 y 863..896",
+  "ev_09 line 7 \"hurries\" 29.1s people: Mia runs to the front of a growing queue toward the door. -> drawn 29.0s x 694..909 y 977..1187",
+  "ev_10 line 8 \"news\" 33.8s labels: A headline banner about the queue flashes above the bank. -> drawn 33.8s x 218..862 y 174..305",
+  "ev_11 line 8 \"join\" 35.8s people: More people see the banner and step into the queue. -> drawn 35.6s x 1014..1109 y 977..1187",
+  "ev_12 line 9 \"runs\" 37.2s bank: The cash store empties onto the floor until it is bare. -> drawn 37.0s x 172..207 y 1042..1077",
+  "ev_13 line 9 \"sells\" 39.1s money: House and shop icons are pushed into a sale pile and pulled away at a lower price. -> drawn 39.0s x 204..998 y 824..1316",
+  "ev_14 line 10 \"healthy\" 41.8s bank: The bank building, once solid, starts to crack and sag. -> drawn 42.0s x 274..434 y 665..716",
+  "ev_15 line 10 \"fail\" 43.3s bank: The bank's doors shut and a closed sign hangs in the window. -> drawn 43.4s x 209..509 y 870..1004",
+  "ev_16 line 11 \"insurance\" 45.4s money: A protective shield forms over Mia's coins. -> drawn 45.2s x 946..953 y 696..703",
+  "ev_17 line 11 \"limit\" 48.9s labels: A limit line marks the top of the shield on a label. -> drawn 48.8s x 515..1064 y 270..404",
+  "ev_18 line 12 \"central\" 49.7s money: A large central vault appears and coins flow from it into the bank. -> drawn 49.8s x 646..813 y 569..790",
+  "ev_19 line 13 \"panic\" 55.1s people: The crowd calms and Mia walks calmly away from the door. -> drawn 55.0s x 513..1030 y 977..1187",
+  "ev_20 line 13 \"removes\" 58.3s bank: The bank building stands whole again with its doors open. -> drawn 58.2s x 391..518 y 983..1178"
+ ],
+ "colours": {
+  "bank": [
+   200,
+   69,
+   60
+  ],
+  "mia": [
+   55,
+   36,
+   29
+  ],
+  "people": [
+   224,
+   176,
+   138
+  ],
+  "ev_01": [
+   255,
+   255,
+   255
+  ],
+  "ev_02": [
+   47,
+   163,
+   107
+  ],
+  "ev_03": [
+   255,
+   255,
+   255
+  ],
+  "ev_04": [
+   224,
+   176,
+   138
+  ],
+  "ev_05": [
+   47,
+   163,
+   107
+  ],
+  "ev_06": [
+   255,
+   255,
+   255
+  ],
+  "ev_07": [
+   224,
+   176,
+   138
+  ],
+  "ev_08": [
+   39,
+   99,
+   79
+  ],
+  "ev_09": [
+   224,
+   176,
+   138
+  ],
+  "ev_10": [
+   255,
+   255,
+   255
+  ],
+  "ev_11": [
+   224,
+   176,
+   138
+  ],
+  "ev_12": [
+   47,
+   163,
+   107
+  ],
+  "ev_13": [
+   31,
+   34,
+   51
+  ],
+  "ev_15": [
+   255,
+   255,
+   255
+  ],
+  "ev_16": [
+   99,
+   186,
+   144
+  ],
+  "ev_17": [
+   255,
+   255,
+   255
+  ],
+  "ev_18": [
+   138,
+   42,
+   37
+  ],
+  "ev_19": [
+   224,
+   176,
+   138
+  ],
+  "ev_20": [
+   255,
+   255,
+   255
+  ]
+ },
+ "texts": [
+  "100",
+  "10",
+  "90",
+  "Still safe?",
+  "QUEUE OUTSIDE",
+  "Up to this line"
+ ],
+ "stills": [
+  22,
+  25,
+  21,
+  26,
+  17,
+  22,
+  19,
+  19,
+  23,
+  17,
+  22,
+  21,
+  30
+ ]
+}

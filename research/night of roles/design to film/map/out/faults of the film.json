@@ -1,0 +1,110 @@
+{
+ "TIMING": [
+  [
+   2.8,
+   3.3,
+   "'has' 0.5 s before it is heard"
+  ],
+  [
+   5.7,
+   6.0,
+   "'inside' is gone after 0.3 s"
+  ],
+  [
+   8,
+   8.5,
+   "'side.' 0.5 s before it is heard"
+  ],
+  [
+   10.6,
+   10.8,
+   "'South' is gone after 0.2 s"
+  ],
+  [
+   11.6,
+   12.1,
+   "'times' 0.5 s before it is heard"
+  ],
+  [
+   14.5,
+   14.8,
+   "'and' is gone after 0.3 s"
+  ],
+  [
+   15.7,
+   16.3,
+   "'out' 0.6 s before it is heard"
+  ],
+  [
+   16.6,
+   16.9,
+   "'leads' is gone after 0.3 s"
+  ],
+  [
+   18.3,
+   19.8,
+   "'South' 1.5 s before it is heard"
+  ],
+  [
+   18.3,
+   18.5,
+   "'South' is gone after 0.2 s"
+  ],
+  [
+   22.1,
+   22.7,
+   "'on' 0.6 s before it is heard"
+  ],
+  [
+   24.2,
+   24.7,
+   "'tunnels' 0.5 s before it is heard"
+  ],
+  [
+   25.2,
+   25.7,
+   "'north' 0.5 s before it is heard"
+  ],
+  [
+   27.6,
+   27.8,
+   "'So' is gone after 0.2 s"
+  ],
+  [
+   27.8,
+   28.3,
+   "'country,' 0.5 s before it is heard"
+  ],
+  [
+   29.7,
+   30.4,
+   "'to' 0.7 s before it is heard"
+  ],
+  [
+   30.6,
+   31.1,
+   "'one.' 0.5 s before it is heard"
+  ]
+ ],
+ "DOUBLE": [
+  [
+   10,
+   10.9,
+   "'lesotho' 2 times (screen name_8)"
+  ]
+ ],
+ "LEFTOVER": [
+  [
+   7.6,
+   18.5,
+   "'with South Africa' of screen caption still there"
+  ]
+ ],
+ "PAGE": [
+  [
+   0,
+   0,
+   "Vehicle call 13 has no real course; it rides a straight dashed line outward."
+  ]
+ ]
+}

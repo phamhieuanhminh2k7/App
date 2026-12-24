@@ -1,0 +1,82 @@
+{
+ "tasks": [
+  {
+   "who": "TOBY",
+   "room": "BRIDGE",
+   "t0": 6.0,
+   "t1": 9.4
+  },
+  {
+   "who": "NOLA",
+   "room": "LAB",
+   "t0": 7.2,
+   "t1": 10.4
+  },
+  {
+   "who": "REX",
+   "room": "STORAGE",
+   "t0": 8.4,
+   "t1": 11.4
+  },
+  {
+   "who": "SAGE",
+   "room": "CAFE",
+   "t0": 9.6,
+   "t1": 12.4
+  }
+ ],
+ "lights": {
+  "off": 12.7,
+  "on": 16.9
+ },
+ "kill1": {
+  "t": 14.9,
+  "victim": "TOBY",
+  "room": "ENGINE"
+ },
+ "found": {
+  "t": 19.5,
+  "by": "NOLA"
+ },
+ "meeting": {
+  "t": 21.4
+ },
+ "votes": [
+  {
+   "t": 30.8,
+   "who": "MIRA",
+   "for": "NOLA",
+   "fact": "F4"
+  },
+  {
+   "t": 31.6,
+   "who": "REX",
+   "for": "NOLA",
+   "fact": "F1"
+  },
+  {
+   "t": 32.4,
+   "who": "SAGE",
+   "for": "NOLA",
+   "fact": "F1"
+  },
+  {
+   "t": 33.2,
+   "who": "NOLA",
+   "for": "REX",
+   "fact": "F5"
+  }
+ ],
+ "eject": {
+  "t": 35.4,
+  "who": "NOLA"
+ },
+ "kill2": {
+  "t": 46.9,
+  "victim": "REX",
+  "room": "NAV"
+ },
+ "end": {
+  "t": 49.9
+ }
+}

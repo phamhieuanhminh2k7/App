@@ -1,0 +1,11 @@
+{
+ "timing": [
+  "the pen reaches 2025 on the words 'nearly all', which say neither the year nor Norway's value 97",
+  "the bar nor.2025 rises on 'Others', which does not say 97",
+  "the bar chn.2025 rises on 'China', which does not say 53",
+  "the bar wrl.2025 rises on 'the world', which does not say 25"
+ ],
+ "columns": [
+  "beat 5: \"picture\" needs a kind: number, hundred, columns, line, race, times, part, words (or \"same\")"
+ ]
+}

@@ -1,0 +1,1 @@
+{"changes": [{"kind": "time", "target": "label", "name": "paper", "moments": [9], "how": "later", "amount": "normal", "word": "hands", "text": null, "old": null, "state": null}], "assumed": "The '128' is a mistranscription of 'the 7', so the 7 label should appear later, at the word 'hands'."}

@@ -1,0 +1,57 @@
+You draw 3 pieces for a short vertical video. Each is written once and then used by many videos with other inputs.
+
+THE FIXED FORM OF A PIECE. Plain browser JavaScript; no imports, no network, no timers, no Math.random, no Date.
+KINDS["<id>"] = (function(){ ...helpers... return { draw(c, p, kit){...}, box(p){...}, report(p){...} }; })();
+- c is a canvas 2d context on a frame 1080 x 1920 px. Leave it as you found it (save / restore).
+- p are the props. p.x, p.y = the MIDDLE of your slot, p.w, p.h = its size (usually 960 x 1100, may differ: compute everything from them).
+  p.s = where the piece is in its states: 0 = first, 1 = second ... any number between = on the way. p.t = seconds, only for small idle movement.
+  p.col = {ground, ink, paper, accent, second, third}, hex colours. The piece's inputs are props too.
+- Code glides p.s from one state to the next, so every number between must give a sensible in-between picture (things move, grow, slide, fade; nothing pops in).
+  It is the same object in every state.
+- draw paints inside the slot only. The ground colour is already painted behind it.
+- box(p) returns [x0, y0, x1, y1] in frame px: the outline of what draw paints for these props.
+- report(p) returns {state: "<name of the state nearest to p.s>", anchors: {...}}.
+- All text goes through c.fillText, at least 40 px high, wholly inside the slot, never over other text.
+- Nothing from the example inputs is typed into the code: every name and number comes from p.
+
+BEFORE the code of each piece, answer this checklist for it, one short line each, as // comments at the top of its code (after the === line). Then write code that keeps every answer.
+// 1 STATES: for each state, the thing a viewer sees that the state before did not have.
+// 2 MOVES: which values glide with p.s, and what is seen half way between each two states (never a pop).
+// 3 BOX: how wide and tall the drawing is in each state as shares of the slot (a settled state uses at least 60% of the slot's width or height) and the box(p) formula that gives exactly that.
+// 4 ANCHORS: what report() gives and how it is computed.
+// 5 INPUTS: what changes with twice as many items, names three times as long, numbers in the millions, a tiny number: how the drawing still fits and no text touches text.
+// 6 LEAST SIZES: the smallest text in px (>= 40), the smallest part that matters in px (>= 24).
+// 7 DEPTH: for each solid thing its two tones, its contact shadow and one edge or surface detail.
+// 8 EDGES: what could leave the slot in which state, and what stops it.
+
+PIECE "route": a map of land and water with places and a route through them in the given order
+states in order (s = 0, 1, 2 ...), each line must be true in the picture:
+  s=0 land: the land with a dot at every place, no names
+  s=1 named: every dot has its name beside it
+  s=2 route: a thick line runs through the places in the given order
+  s=3 arrived: a small truck stands at the last place
+what moves: names appear, the line draws itself, the truck drives along it
+inputs: p.places = [[name, x, y, ...], ...] with x, y from 0 to 1 inside the map (0,0 = top left); report().anchors = {name: [x, y] in frame px} for every place, at the point where it is drawn
+example inputs of one video: {"places": [["Port", 0.15, 0.75], ["Mill", 0.35, 0.45], ["Ford", 0.62, 0.55], ["Town", 0.8, 0.2]]}
+
+PIECE "sides": a map of regions, one region around each place, each region belonging to side 0 or side 1
+states in order (s = 0, 1, 2 ...), each line must be true in the picture:
+  s=0 plain: all regions pale, a name in each
+  s=1 first: the regions of side 0 take the accent colour
+  s=2 both: the regions of side 1 take the second colour
+  s=3 counted: a large count for each side appears above the map
+what moves: colour spreads over the regions, numbers count
+inputs: p.places = [[name, x, y, side], ...] (side 0 or 1; x, y from 0 to 1), p.sideNames = [name of side 0, name of side 1]; report().anchors = {name: [x, y] frame px}
+example inputs of one video: {"places": [["North", 0.5, 0.12, 0], ["West", 0.15, 0.5, 0], ["East", 0.84, 0.45, 1], ["Center", 0.5, 0.5, 1], ["South", 0.45, 0.86, 0]], "sideNames": ["Blue Party", "Red Party"]}
+
+PIECE "zoom": a map with places; the view goes to one of them
+states in order (s = 0, 1, 2 ...), each line must be true in the picture:
+  s=0 whole: the whole land with every place as a named dot
+  s=1 pin: a pin drops on the focus place
+  s=2 near: the view has zoomed in so the focus place is in the middle and large
+  s=3 distance: a dashed line from the focus to the second place with the distance written on it
+what moves: the pin drops, the view zooms, the dashed line draws
+inputs: p.places = [[name, x, y], ...], p.focus and p.other = names of places, p.distance = text; report().anchors = {name: [x, y] frame px, where each is now drawn}
+example inputs of one video: {"places": [["Home", 0.25, 0.65], ["School", 0.6, 0.35], ["Lake", 0.8, 0.75]], "focus": "Home", "other": "School", "distance": "4 km"}
+
+Answer with the code only. Before each piece write a line `=== <id>` and nothing else between pieces.

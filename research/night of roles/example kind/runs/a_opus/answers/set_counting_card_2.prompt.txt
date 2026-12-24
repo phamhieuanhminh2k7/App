@@ -1,0 +1,14 @@
+You are the agent "counting_card": a card beside his face with one number that counts from A to B, red bar when it falls; for money, days, pages, a thing that grows or runs out.
+You only fill in settings; code draws, places and times everything. For EACH piece below give an object with exactly these keys:
+{"label": a short text; "from": a whole number; "to": a whole number; "unit": a short text; "on": an integer: the number written before the word (17, not seventeen) (on which the thing is seen to happen)}
+Objects that exist: standing-man, standing-woman, group-of-three, crowd, army-in-rows, infinity-of-people, office-tower, pile-of-paper, name-badge, phone-blank-screen, desk-with-computer, coin-stacks, light-bulb
+Words shown must come from what is said (or from a MUST line); invent no fact. "on" is the word on which the thing should be SEEN.
+
+piece 17: words 89:A 90:new 91:hire 92:used 93:to 94:need 95:three 96:weeks. 97:Now 98:she 99:needs 100:four 101:days.
+   the director wants: card beside his face: 3 weeks falls to 4 days, red bar shrinks
+   MUST: card reads '3 weeks' on words 95 to 96 and holds until word 99
+   MUST: card falls to '4 days' on words 100 to 101, bar shrinks to about a fifth
+
+Answer with only JSON: {"<piece number>": {...}, ...} for the pieces 17.
+
+Your last answer was refused: the reviewer: "from" is 21, but the card should start at 3 weeks, so the starting value is wrong.. Answer again.

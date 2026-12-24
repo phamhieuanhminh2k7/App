@@ -1,0 +1,1 @@
+[{"kind": "energy", "target": "word", "name": "breaks", "screens": [6], "direction": "calmer", "word": "breaks", "text": "", "assumed": "\"This\" at 11.5 s is the word \"breaks\" on screen 6, which is the big orange key word that splits."}]

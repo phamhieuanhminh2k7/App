@@ -1,0 +1,559 @@
+{
+ "settings": {
+  "1": {
+   "landing_word": 1,
+   "in": "pop",
+   "out": "stays",
+   "pace": "normal",
+   "view": "globe"
+  },
+  "2": {
+   "landing_word": 6,
+   "in": "count",
+   "out": "stays",
+   "pace": "normal",
+   "view": "globe"
+  },
+  "3": {
+   "landing_word": 9,
+   "in": "pop",
+   "out": "stays",
+   "pace": "normal",
+   "view": "region"
+  },
+  "4": {
+   "landing_word": 10,
+   "in": "travel",
+   "out": "stays",
+   "pace": "normal",
+   "view": "region"
+  },
+  "5": {
+   "landing_word": 14,
+   "in": "spread",
+   "out": "stays",
+   "pace": "normal",
+   "view": "region"
+  },
+  "6": {
+   "landing_word": 21,
+   "in": "pop",
+   "out": "stays",
+   "pace": "normal",
+   "view": "region"
+  },
+  "7": {
+   "landing_word": 25,
+   "in": "none",
+   "out": "stays",
+   "pace": "normal",
+   "view": "close"
+  },
+  "8": {
+   "landing_word": 25,
+   "in": "drop",
+   "out": "stays",
+   "pace": "normal",
+   "view": "region"
+  },
+  "9": {
+   "landing_word": 29,
+   "in": "count",
+   "out": "stays",
+   "pace": "normal",
+   "view": "region"
+  },
+  "10": {
+   "landing_word": 32,
+   "in": "none",
+   "out": "stays",
+   "pace": "normal",
+   "view": "same"
+  },
+  "11": {
+   "landing_word": 35,
+   "in": "draw",
+   "out": "stays",
+   "pace": "normal",
+   "view": "region"
+  },
+  "12": {
+   "landing_word": 39,
+   "in": "draw",
+   "out": "stays",
+   "pace": "whole sentence",
+   "view": "region"
+  },
+  "13": {
+   "landing_word": 42,
+   "in": "ride",
+   "out": "fade",
+   "pace": "whole sentence",
+   "view": "region"
+  },
+  "14": {
+   "landing_word": 46,
+   "in": "travel",
+   "out": "stays",
+   "pace": "normal",
+   "view": "close"
+  },
+  "15": {
+   "landing_word": 49,
+   "in": "pop",
+   "out": "fade",
+   "pace": "normal",
+   "view": "region"
+  },
+  "16": {
+   "landing_word": 53,
+   "in": "none",
+   "out": "stays",
+   "pace": "normal",
+   "view": "close"
+  },
+  "17": {
+   "landing_word": 55,
+   "in": "drop",
+   "out": "stays",
+   "pace": "normal",
+   "view": "close"
+  },
+  "18": {
+   "landing_word": 55,
+   "in": "pop",
+   "out": "fade",
+   "pace": "normal",
+   "view": "region"
+  },
+  "19": {
+   "landing_word": 62,
+   "in": "travel",
+   "out": "fade",
+   "pace": "whole sentence",
+   "view": "region"
+  },
+  "20": {
+   "landing_word": 63,
+   "in": "draw",
+   "out": "stays",
+   "pace": "whole sentence",
+   "view": "region"
+  },
+  "21": {
+   "landing_word": 69,
+   "in": "pop",
+   "out": "stays",
+   "pace": "normal",
+   "view": "close"
+  },
+  "22": {
+   "landing_word": 74,
+   "in": "pop",
+   "out": "stays",
+   "pace": "normal",
+   "view": "region"
+  },
+  "23": {
+   "landing_word": 74,
+   "in": "draw",
+   "out": "stays",
+   "pace": "normal",
+   "view": "region"
+  },
+  "24": {
+   "landing_word": 75,
+   "in": "slide",
+   "out": "drain",
+   "pace": "whole sentence",
+   "view": "region"
+  }
+ },
+ "rows": {
+  "1": {
+   "call": 1,
+   "captions": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "letters": ""
+  },
+  "2": {
+   "call": 2,
+   "captions": [
+    [
+     5,
+     7
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   "letters": ""
+  },
+  "3": {
+   "call": 3,
+   "captions": [
+    [
+     5,
+     7
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   "letters": ""
+  },
+  "4": {
+   "call": 4,
+   "captions": [
+    [
+     10,
+     12
+    ]
+   ],
+   "letters": ""
+  },
+  "5": {
+   "call": 5,
+   "captions": [
+    [
+     13,
+     13
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     19,
+     21
+    ]
+   ],
+   "letters": "South Africa"
+  },
+  "6": {
+   "call": 6,
+   "captions": [
+    [
+     19,
+     21
+    ]
+   ],
+   "letters": ""
+  },
+  "7": {
+   "call": 7,
+   "captions": [
+    [
+     22,
+     24
+    ],
+    [
+     25,
+     25
+    ],
+    [
+     26,
+     27
+    ]
+   ],
+   "letters": ""
+  },
+  "8": {
+   "call": 8,
+   "captions": [
+    [
+     25,
+     25
+    ],
+    [
+     26,
+     27
+    ]
+   ],
+   "letters": "Lesotho"
+  },
+  "9": {
+   "call": 9,
+   "captions": [
+    [
+     28,
+     30
+    ],
+    [
+     31,
+     31
+    ]
+   ],
+   "letters": "40x"
+  },
+  "10": {
+   "call": 10,
+   "captions": [
+    [
+     32,
+     33
+    ],
+    [
+     34,
+     35
+    ],
+    [
+     36,
+     36
+    ],
+    [
+     37,
+     38
+    ]
+   ],
+   "letters": ""
+  },
+  "11": {
+   "call": 11,
+   "captions": [
+    [
+     35,
+     36
+    ],
+    [
+     37,
+     38
+    ]
+   ],
+   "letters": ""
+  },
+  "12": {
+   "call": 12,
+   "captions": [
+    [
+     39,
+     41
+    ],
+    [
+     42,
+     44
+    ],
+    [
+     45,
+     45
+    ]
+   ],
+   "letters": ""
+  },
+  "13": {
+   "call": 13,
+   "captions": [
+    [
+     40,
+     42
+    ],
+    [
+     43,
+     44
+    ],
+    [
+     45,
+     45
+    ]
+   ],
+   "letters": ""
+  },
+  "14": {
+   "call": 14,
+   "captions": [
+    [
+     46,
+     48
+    ],
+    [
+     49,
+     49
+    ],
+    [
+     50,
+     51
+    ],
+    [
+     52,
+     52
+    ]
+   ],
+   "letters": ""
+  },
+  "15": {
+   "call": 15,
+   "captions": [
+    [
+     49,
+     49
+    ],
+    [
+     50,
+     51
+    ],
+    [
+     52,
+     52
+    ]
+   ],
+   "letters": ""
+  },
+  "16": {
+   "call": 16,
+   "captions": [
+    [
+     53,
+     53
+    ]
+   ],
+   "letters": ""
+  },
+  "17": {
+   "call": 17,
+   "captions": [
+    [
+     54,
+     56
+    ],
+    [
+     57,
+     58
+    ],
+    [
+     59,
+     59
+    ]
+   ],
+   "letters": ""
+  },
+  "18": {
+   "call": 18,
+   "captions": [
+    [
+     54,
+     56
+    ],
+    [
+     57,
+     58
+    ],
+    [
+     59,
+     59
+    ]
+   ],
+   "letters": ""
+  },
+  "19": {
+   "call": 19,
+   "captions": [
+    [
+     60,
+     62
+    ]
+   ],
+   "letters": ""
+  },
+  "20": {
+   "call": 20,
+   "captions": [
+    [
+     63,
+     65
+    ],
+    [
+     66,
+     68
+    ],
+    [
+     69,
+     69
+    ],
+    [
+     70,
+     70
+    ]
+   ],
+   "letters": ""
+  },
+  "21": {
+   "call": 21,
+   "captions": [
+    [
+     69,
+     69
+    ],
+    [
+     70,
+     70
+    ]
+   ],
+   "letters": ""
+  },
+  "22": {
+   "call": 22,
+   "captions": [
+    [
+     71,
+     73
+    ],
+    [
+     74,
+     74
+    ]
+   ],
+   "letters": ""
+  },
+  "23": {
+   "call": 23,
+   "captions": [
+    [
+     72,
+     73
+    ],
+    [
+     74,
+     74
+    ]
+   ],
+   "letters": ""
+  },
+  "24": {
+   "call": 24,
+   "captions": [
+    [
+     75,
+     77
+    ],
+    [
+     78,
+     80
+    ]
+   ],
+   "letters": ""
+  }
+ },
+ "mended": [
+  "call 4: 1 fields set plain by code",
+  "call 12: 1 fields set plain by code",
+  "call 14: 1 fields set plain by code"
+ ]
+}

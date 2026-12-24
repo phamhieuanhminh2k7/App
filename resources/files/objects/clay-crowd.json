@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "clay-crowd.png",
+  "picture": [
+   1024,
+   544
+  ],
+  "stands": [
+   493.1,
+   362.2
+  ],
+  "object": [
+   110,
+   63,
+   892,
+   456
+  ],
+  "faces": "almost straight at the viewer"
+ },
+ "turned": {
+  "file": "clay-crowd-turned.png",
+  "picture": [
+   1024,
+   604
+  ],
+  "stands": [
+   481.4,
+   369.5
+  ],
+  "object": [
+   121,
+   63,
+   798,
+   494
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

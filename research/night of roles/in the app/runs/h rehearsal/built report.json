@@ -1,0 +1,30 @@
+{
+ "score checks left": [],
+ "twice or left over, as first built": [
+  "screen 4: 'memory' is twice on screen at 24 sampled frames, from 6.73 s (drawn by screens [4])",
+  "screen 6: 'memory' is twice on screen at 8 sampled frames, from 11.67 s (drawn by screens [6])",
+  "screen 8: 'list' is twice on screen at 10 sampled frames, from 15.87 s (drawn by screens [8])",
+  "screen 9: 'list' is twice on screen at 1 sampled frames, from 16.53 s (drawn by screens [8])",
+  "screen 11: 'today' is twice on screen at 26 sampled frames, from 21.67 s (drawn by screens [11])",
+  "screen 11: 'another' is twice on screen at 11 sampled frames, from 22.67 s (drawn by screens [11])",
+  "screen 11: 'day' is twice on screen at 7 sampled frames, from 22.93 s (drawn by screens [11])",
+  "screen 13: 'one' is twice on screen at 9 sampled frames, from 26.47 s (drawn by screens [13])",
+  "screen 13: 'block' is twice on screen at 5 sampled frames, from 26.73 s (drawn by screens [13])",
+  "screen 13: 'spread' is twice on screen at 17 sampled frames, from 27.40 s (drawn by screens [13])",
+  "screen 13: 'out' is twice on screen at 11 sampled frames, from 27.80 s (drawn by screens [13])",
+  "screen 14: 'one' is twice on screen at 41 sampled frames, from 28.60 s (drawn by screens [14])",
+  "screen 14: 'block' is twice on screen at 38 sampled frames, from 28.80 s (drawn by screens [14])",
+  "screen 15: 'one' is twice on screen at 3 sampled frames, from 31.33 s (drawn by screens [14, 15])",
+  "screen 15: 'block' is twice on screen at 3 sampled frames, from 31.33 s (drawn by screens [14, 15])",
+  "screen 15: 'spread' is twice on screen at 47 sampled frames, from 31.47 s (drawn by screens [15])",
+  "screen 15: 'out' is twice on screen at 42 sampled frames, from 31.80 s (drawn by screens [15])",
+  "screen 16: 'word' is twice on screen at 20 sampled frames, from 35.33 s (drawn by screens [16])",
+  "screen 16: 'lists' is twice on screen at 18 sampled frames, from 35.47 s (drawn by screens [16])",
+  "screen 16: 'similar' is twice on screen at 8 sampled frames, from 36.13 s (drawn by screens [16])",
+  "screen 17: 'exam' is twice on screen at 12 sampled frames, from 37.60 s (drawn by screens [17])",
+  "screen 18: 'exam' is twice on screen at 1 sampled frames, from 38.40 s (drawn by screens [17])"
+ ],
+ "twice or left over, after code's repairs": [],
+ "placed": [],
+ "seconds": 5.5
+}

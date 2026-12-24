@@ -1,0 +1,29 @@
+{
+ "lines": [
+  {
+   "text": "Twenty twenty-five: ninety-seven percent of Norway's new cars plug in.",
+   "s": 0.3,
+   "e": 3.8
+  },
+  {
+   "text": "It started in twenty fifteen at twenty-two percent, then climbed.",
+   "s": 4.1,
+   "e": 8.1
+  },
+  {
+   "text": "It soared: twenty nineteen, fifty-six; twenty twenty, seventy-five; twenty twenty-five, ninety-seven percent.",
+   "s": 8.4,
+   "e": 12.2
+  },
+  {
+   "text": "In twenty twenty-five, Norway hit ninety-seven percent; China, fifty-three.",
+   "s": 12.5,
+   "e": 16.0
+  },
+  {
+   "text": "Twenty twenty-five: the world trails, at twenty-five percent.",
+   "s": 16.3,
+   "e": 19.0
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{"crew":[
+ {"id":"red","moves":[
+   {"leave":0.8,"arrive":2.0,"room":"mess","dx":220,"dy":160},
+   {"leave":2.6,"arrive":4.2,"room":"power","dx":-95,"dy":50},
+   {"leave":9.3,"arrive":10.1,"room":"power","at":"vent"},
+   {"leave":10.6,"vent":true}
+ ]},
+ {"id":"blue","moves":[
+   {"leave":0.8,"arrive":1.6,"room":"mess","dx":230,"dy":170},
+   {"leave":1.6,"arrive":3.2,"room":"power","dx":-195,"dy":-10}
+ ]},
+ {"id":"green","moves":[
+   {"leave":0.8,"arrive":3.4,"room":"lab","dx":0,"dy":0}
+ ]},
+ {"id":"yellow","moves":[
+   {"leave":0.8,"arrive":1.6,"room":"mess","dx":60,"dy":170},
+   {"leave":1.6,"arrive":2.9,"room":"lab","dx":200,"dy":100},
+   {"leave":3.0,"arrive":4.4,"room":"store","dx":-65,"dy":0},
+   {"leave":11.0,"arrive":12.9,"room":"power","dx":-75,"dy":-10}
+ ]},
+ {"id":"purple","moves":[
+   {"leave":0.8,"arrive":1.5,"room":"mess","dx":40,"dy":170},
+   {"leave":1.5,"arrive":3.9,"room":"store","dx":65,"dy":0},
+   {"leave":11.3,"arrive":13.0,"room":"power","dx":90,"dy":150}
+ ]}
+]}

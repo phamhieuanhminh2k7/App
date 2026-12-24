@@ -1,0 +1,1 @@
+{"ok":false,"role":"picture","change":"In S6, remove person-older-bun-glasses: a modern-looking older woman in a lamp-lit living room reads as the speaker of Samuel Pepys's words and misrepresents him. Show the diary instead, using the notepad or another database writing object with no person, on a plain or period-neutral background, with the quote card carrying his name."}

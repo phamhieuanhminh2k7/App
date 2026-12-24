@@ -1,0 +1,17 @@
+YOUR ROLE: breaks. You cut each line into subtitle pieces of 2 to 5 words, the words exactly as written, in order, none left out. JSON {"1": ["piece", "piece"], ...} for every line.
+YOUR JOB MANAGER SAYS: Both files must use keys "1" to "13", one per script line, with no gaps. In breaks, each line's pieces must rejoin exactly to the script line, with the same words, punctuation and order, and every piece must be 2 to 5 words. In emph, the chosen word must match the script spelling and capitalisation exactly, and it must sit inside a single breaks piece so the highlight lands on one subtitle chunk. Choose one content word per line, ideally the key idea such as "bank" or "rumour". Use valid JSON with straight quotes and no trailing commas.
+
+THE SCRIPT (line number, then the sentence):
+1. Your savings are in a bank, and the bank does not have them all.
+2. Mia puts 100 in, and the bank keeps 10 and lends 90.
+3. This works because few people ask for their money at once.
+4. But a loan cannot be called back quickly, it sits in houses.
+5. Then a rumour spreads the bank may not have enough cash.
+6. Mia hears it and fears she will lose her savings.
+7. First comers get everything, later ones may get nothing.
+8. The queue becomes news, and others see it and join.
+9. The bank runs out of cash and must sell things fast at a loss.
+10. Even a healthy bank can fail in a panic.
+11. Deposit insurance repays up to a limit, so Mia stays calm.
+12. The central bank can lend cash whenever needed.
+13. Mia keeps her money, because no one has a reason to run.

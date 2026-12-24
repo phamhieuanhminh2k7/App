@@ -1,0 +1,19 @@
+{
+ "name": "L6_roles_code",
+ "first": {
+  "word not on its second": 4,
+  "outside the frame": 2,
+  "words on each other": 3,
+  "big word not big": 4
+ },
+ "after_code": {},
+ "built": true,
+ "making": {
+  "calls": 4,
+  "dollars": 0.00563093,
+  "manager": 0,
+  "seconds_work": 56.339999999999996,
+  "max_in": 2840,
+  "cache_read": 8863
+ }
+}

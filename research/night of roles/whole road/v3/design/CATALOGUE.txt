@@ -1,0 +1,33 @@
+# One line per ability. A hard cut is the usual join (takes over: any). never call: captions, small life of the background, drifting camera, grain.
+Stand - one being whole in its place, with a mood and one gesture; or its place empty after it has gone | takes over: any | leaves: wide | settings: act (still, point, wave, shrug, fold arms, reach, think, cheer, arrive, go); ground (closed, open)
+Face close - near on one being so that only its face and hands act | takes over: any | leaves: close | settings: act (stare, sigh, smile, refuse, wake, sleep) | not drawn
+World turn - the whole place changes its sort (well to harm, light to dark, and back; harm is cold or hot, as the script has it) while the being stays where it is | takes over: any | leaves: wide | settings: to (well, harm, rest); harm is (cold, hot); how (sweep, fade)
+Beside others - the being stands with one to three others that have what it lacks, lack what it has, or can do what it cannot; one may arrive or leave | takes over: any | leaves: wide | settings: they (have, lack, do, arrive, leave)
+Cut open - the being as a hollow outline with a level inside that rises, falls, holds, stops at a marked line or runs over | takes over: any | leaves: cut open | settings: level (rises, falls, holds, stops at the mark, runs over)
+Step inside - a round window opens on the being and grows until we are in there | takes over: wide, close, cut open | leaves: inside | settings: act (calm, busy, in trouble)
+Step out - the inside shrinks back into a round window on the being | takes over: inside, many | leaves: close | settings: act (calm, relieved, in trouble)
+Pull back - one small thing becomes uncountably many as the view draws away; or the reverse, one is found among many | takes over: inside | leaves: many | settings: way (one to many, many to one)
+Chain - a row of small beings holding hands does together what the sentence says | takes over: any | leaves: inside | settings: act (runs, stops, stiffens, loosens, breaks, joins up, thins out)
+Route - lines, or small beings along them, run through one being or between two things, from one part to another | takes over: any | leaves: wide | settings: way (up, down, out, in, across, against the others, to and fro); end (arrives, stops halfway, some stay behind)
+Meet - two beings alone, one acts on the other | takes over: any | leaves: wide | settings: act (holds, loses hold, pushes, blocks, lets pass, gives, takes, follows, watches, swallows)
+Surround - small ones around one being give to it, take from it, guard it or go away; it changes | takes over: any | leaves: inside | settings: they (give, take, guard, go away); one (swells, shrinks, hardens, softens, recovers, holds)
+Grow - one being swells or shrinks by itself, slowly or at once, and crowds or frees what is beside it | takes over: any | leaves: wide | settings: act (swells, shrinks, bursts, goes back to size)
+Shed - a being loses many of its parts, or they come back | takes over: any | leaves: wide | settings: act (loses all, loses some, regains) | not drawn
+Split view - the frame in two halves: the same being in two conditions doing the same act, so that only the amount differs | takes over: any | leaves: side by side | settings: better (upper, lower, neither)
+Trial - two holders side by side under one force with a gauge; one changes, the other does not, or both do | takes over: any | leaves: side by side | settings: changes (left, right, both); gauge (rises, falls) | not drawn
+Sheet - two ways drawn small on paper next to each other, a cross on the one that fails and a tick on the one that works | takes over: any | leaves: sheet | settings: works (left, right, both, neither)
+Board - the being as a teacher beside a list of two to four small pictures of what is to come | takes over: any | leaves: board | settings: come (all at once, one by one) | not drawn
+Cover - a layer closes around a being, or comes off it, and something bumps against it | takes over: any | leaves: inside | settings: layer (closes, comes off); result (keeps in, keeps out, leaks) | not drawn
+Stand in - one everyday object, large and alone, that means the answer | takes over: any | leaves: card | settings: act (lands, closes, opens, runs out)
+Open up - a closed thing opens and shows who is in it, or closes over it | takes over: any | leaves: close | settings: act (opens, closes); inner (asleep, awake, gone) | not drawn
+Size beside - a being next to a familiar thing at the true ratio of their sizes | takes over: any | leaves: wide | settings: being is (bigger, smaller, equal) | not drawn
+Time run - light and dark run over the being many times while it changes a little or not at all | takes over: any | leaves: wide | settings: being (changes, stays); way (forward, back) | not drawn
+# laid on top: begin the line with "+ ". Write it directly AFTER the line it lies on, with the same or fewer word numbers. It owns no word and goes with that line unless the idea says "stays"
+Sign - a marker of what is feared or hoped stands by the being | settings: act (stands, rises, sinks, falls over)
+Watcher - the troubling force itself, small, at the upper edge, with a face | settings: act (arrives, stares, blows, turns away, goes)
+Hand - the user's own hand reaches in from an edge and does one thing to the being | settings: act (gives, takes, presses, pulls out, points)
+Thought - a cloud above the being with one or two small pictures in it, and a question mark or not | settings: ask (yes, no)
+Step badge - the number of the step, upper left | settings: number (1, 2, 3, 4) | not drawn
+Label - a small paper tag tied to one thing; its text is written later from the idea | settings: act (pops up, goes)
+Mark - one stroke tick or cross on a thing | settings: sort (tick, cross)
+Number tag - a number from the facts, large on paper beside the thing it counts | settings: act (appears, counts up, counts down)

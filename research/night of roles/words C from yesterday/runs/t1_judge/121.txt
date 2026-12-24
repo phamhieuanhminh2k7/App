@@ -1,0 +1,3 @@
+Both breaks are readable, and the second splits at a natural phrase boundary. "A tenth" is a complete noun phrase, and "of a millimetre" follows as a clear continuation. The first keeps "A tenth of a" together, which reads well but leaves "millimetre" alone on the second line, a slightly awkward orphan. The second choice gives the narrator's "tenth" its own line, which suits the emphasis on how small the thing is. Timing is nearly identical, since word 8 still opens the caption and the second line arrives one word later. Neither is too early, late, or confusing.
+
+SENSIBLE

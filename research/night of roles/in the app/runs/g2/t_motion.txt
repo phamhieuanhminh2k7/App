@@ -1,0 +1,5 @@
+## part 1: enter
+{"19": "zoom", "23": "clear"}
+
+## part 1: act
+{"19":{"in":"stretch","do":"","of":"coming."},"23":{"in":"rise","do":"","of":"days."}}

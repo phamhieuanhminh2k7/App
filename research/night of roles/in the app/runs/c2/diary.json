@@ -1,0 +1,2586 @@
+[
+ {
+  "at": "2026-12-24 22:06:52",
+  "t": 1798124812.387,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "orchestrator.0",
+  "mode": "",
+  "model": "sonnet",
+  "worth": 0.086,
+  "tokens": {
+   "new": 9077,
+   "read": 0,
+   "out": 4973
+  }
+ },
+ {
+  "at": "2026-12-24 22:06:55",
+  "t": 1798124815.996,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1461,
+   "read": 0,
+   "out": 20
+  }
+ },
+ {
+  "at": "2026-12-24 22:06:56",
+  "t": 1798124816.851,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1451,
+   "read": 0,
+   "out": 195
+  }
+ },
+ {
+  "at": "2026-12-24 22:06:57",
+  "t": 1798124817.203,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1479,
+   "read": 0,
+   "out": 22
+  }
+ },
+ {
+  "at": "2026-12-24 22:06:57",
+  "t": 1798124817.864,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1934,
+   "read": 0,
+   "out": 43
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:01",
+  "t": 1798124821.517,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1480,
+   "read": 0,
+   "out": 483
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:01",
+  "t": 1798124821.607,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1493,
+   "read": 0,
+   "out": 579
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:01",
+  "t": 1798124821.976,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1495,
+   "read": 0,
+   "out": 531
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:02",
+  "t": 1798124822.291,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "layout.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0006,
+  "tokens": {
+   "new": 1512,
+   "read": 0,
+   "out": 873
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:03",
+  "t": 1798124823.625,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1469,
+   "read": 0,
+   "out": 211
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:03",
+  "t": 1798124823.698,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1529,
+   "read": 0,
+   "out": 65
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:04",
+  "t": 1798124824.099,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1476,
+   "read": 0,
+   "out": 159
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:04",
+  "t": 1798124824.25,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1486,
+   "read": 0,
+   "out": 379
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:05",
+  "t": 1798124825.562,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1454,
+   "read": 0,
+   "out": 20
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:06",
+  "t": 1798124826.806,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1585,
+   "read": 0,
+   "out": 286
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:06",
+  "t": 1798124826.83,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1116,
+   "read": 824,
+   "out": 327
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:07",
+  "t": 1798124827.005,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1100,
+   "read": 824,
+   "out": 47
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:08",
+  "t": 1798124828.639,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1476,
+   "read": 0,
+   "out": 26
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:08",
+  "t": 1798124828.639,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1462,
+   "read": 0,
+   "out": 21
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:09",
+  "t": 1798124829.141,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1485,
+   "read": 0,
+   "out": 589
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:10",
+  "t": 1798124830.927,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "check_layout.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1616,
+   "read": 0,
+   "out": 478
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:10",
+  "t": 1798124830.93,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1464,
+   "read": 0,
+   "out": 93
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:10",
+  "t": 1798124830.932,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1522,
+   "read": 0,
+   "out": 27
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:10",
+  "t": 1798124830.936,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "shapes.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1623,
+   "read": 0,
+   "out": 228
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:12",
+  "t": 1798124832.535,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1111,
+   "read": 824,
+   "out": 51
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:12",
+  "t": 1798124832.863,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1527,
+   "read": 0,
+   "out": 147
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:13",
+  "t": 1798124833.738,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1528,
+   "read": 0,
+   "out": 20
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:13",
+  "t": 1798124833.811,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1580,
+   "read": 0,
+   "out": 337
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:14",
+  "t": 1798124834.103,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1473,
+   "read": 0,
+   "out": 469
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:15",
+  "t": 1798124835.023,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1121,
+   "read": 824,
+   "out": 53
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:15",
+  "t": 1798124835.463,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1461,
+   "read": 0,
+   "out": 108
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:15",
+  "t": 1798124835.94,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1490,
+   "read": 0,
+   "out": 449
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:16",
+  "t": 1798124836.125,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1524,
+   "read": 0,
+   "out": 302
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:16",
+  "t": 1798124836.53,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1526,
+   "read": 0,
+   "out": 20
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:17",
+  "t": 1798124837.63,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1114,
+   "read": 824,
+   "out": 358
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:17",
+  "t": 1798124837.809,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1466,
+   "read": 0,
+   "out": 149
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:18",
+  "t": 1798124838.677,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1582,
+   "read": 0,
+   "out": 365
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:19",
+  "t": 1798124839.056,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "colour.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1571,
+   "read": 0,
+   "out": 308
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:19",
+  "t": 1798124839.504,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1485,
+   "read": 0,
+   "out": 252
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:19",
+  "t": 1798124839.868,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1126,
+   "read": 824,
+   "out": 50
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:20",
+  "t": 1798124840.581,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1467,
+   "read": 0,
+   "out": 22
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:20",
+  "t": 1798124840.92,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1480,
+   "read": 0,
+   "out": 204
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:21",
+  "t": 1798124841.288,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "colour.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1556,
+   "read": 0,
+   "out": 484
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:21",
+  "t": 1798124841.348,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1457,
+   "read": 0,
+   "out": 100
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:21",
+  "t": 1798124841.644,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1473,
+   "read": 0,
+   "out": 19
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:22",
+  "t": 1798124842.019,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1105,
+   "read": 824,
+   "out": 41
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:22",
+  "t": 1798124842.398,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1128,
+   "read": 824,
+   "out": 54
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:23",
+  "t": 1798124843.004,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1465,
+   "read": 0,
+   "out": 89
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:23",
+  "t": 1798124843.135,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1483,
+   "read": 0,
+   "out": 21
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:23",
+  "t": 1798124843.754,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "colour.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1566,
+   "read": 0,
+   "out": 297
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:24",
+  "t": 1798124844.146,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1449,
+   "read": 0,
+   "out": 138
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:24",
+  "t": 1798124844.238,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1459,
+   "read": 0,
+   "out": 19
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:24",
+  "t": 1798124844.922,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1116,
+   "read": 824,
+   "out": 50
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:25",
+  "t": 1798124845.236,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1459,
+   "read": 0,
+   "out": 19
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:25",
+  "t": 1798124845.536,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1452,
+   "read": 0,
+   "out": 90
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:25",
+  "t": 1798124845.918,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1455,
+   "read": 0,
+   "out": 20
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:26",
+  "t": 1798124846.097,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1584,
+   "read": 0,
+   "out": 444
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:26",
+  "t": 1798124846.393,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1159,
+   "read": 824,
+   "out": 63
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:27",
+  "t": 1798124847.864,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1497,
+   "read": 0,
+   "out": 298
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:28",
+  "t": 1798124848.002,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1449,
+   "read": 0,
+   "out": 192
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:28",
+  "t": 1798124848.159,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "layout.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1834,
+   "read": 0,
+   "out": 262
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:29",
+  "t": 1798124849.322,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1107,
+   "read": 824,
+   "out": 46
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:29",
+  "t": 1798124849.53,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0005,
+  "tokens": {
+   "new": 1104,
+   "read": 824,
+   "out": 449
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:30",
+  "t": 1798124850.072,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1451,
+   "read": 0,
+   "out": 271
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:30",
+  "t": 1798124850.564,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1464,
+   "read": 0,
+   "out": 102
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:30",
+  "t": 1798124850.693,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1114,
+   "read": 824,
+   "out": 418
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:31",
+  "t": 1798124851.301,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1478,
+   "read": 0,
+   "out": 196
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:32",
+  "t": 1798124852.442,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1488,
+   "read": 0,
+   "out": 358
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:32",
+  "t": 1798124852.476,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "check_layout.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1858,
+   "read": 0,
+   "out": 205
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:33",
+  "t": 1798124853.048,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1483,
+   "read": 0,
+   "out": 337
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:33",
+  "t": 1798124853.994,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "check_shapes.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1639,
+   "read": 0,
+   "out": 132
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:34",
+  "t": 1798124854.458,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1587,
+   "read": 0,
+   "out": 473
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:34",
+  "t": 1798124854.962,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1463,
+   "read": 0,
+   "out": 197
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:35",
+  "t": 1798124855.023,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1458,
+   "read": 0,
+   "out": 20
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:35",
+  "t": 1798124855.562,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1124,
+   "read": 824,
+   "out": 53
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:35",
+  "t": 1798124855.801,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1476,
+   "read": 0,
+   "out": 552
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:36",
+  "t": 1798124856.063,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1121,
+   "read": 824,
+   "out": 46
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:37",
+  "t": 1798124857.301,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1470,
+   "read": 0,
+   "out": 114
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:37",
+  "t": 1798124857.582,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1448,
+   "read": 0,
+   "out": 235
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:38",
+  "t": 1798124858.342,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1474,
+   "read": 0,
+   "out": 20
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:38",
+  "t": 1798124858.76,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "colour.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1564,
+   "read": 0,
+   "out": 374
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:39",
+  "t": 1798124859.344,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1458,
+   "read": 0,
+   "out": 19
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:40",
+  "t": 1798124860.404,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1468,
+   "read": 0,
+   "out": 20
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:40",
+  "t": 1798124860.505,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1487,
+   "read": 0,
+   "out": 173
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:41",
+  "t": 1798124861.121,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0005,
+  "tokens": {
+   "new": 1111,
+   "read": 824,
+   "out": 581
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:41",
+  "t": 1798124861.431,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1460,
+   "read": 0,
+   "out": 20
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:41",
+  "t": 1798124861.536,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1458,
+   "read": 0,
+   "out": 19
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:42",
+  "t": 1798124862.513,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1448,
+   "read": 0,
+   "out": 84
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:42",
+  "t": 1798124862.638,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1459,
+   "read": 0,
+   "out": 20
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:43",
+  "t": 1798124863.167,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "check_motion.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.001,
+  "tokens": {
+   "new": 2137,
+   "read": 0,
+   "out": 1579
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:43",
+  "t": 1798124863.263,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1459,
+   "read": 0,
+   "out": 198
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:43",
+  "t": 1798124863.605,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1497,
+   "read": 0,
+   "out": 20
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:44",
+  "t": 1798124864.061,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1456,
+   "read": 0,
+   "out": 160
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:44",
+  "t": 1798124864.711,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1454,
+   "read": 0,
+   "out": 116
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:46",
+  "t": 1798124866.072,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1446,
+   "read": 0,
+   "out": 190
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:46",
+  "t": 1798124866.377,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1823,
+   "read": 0,
+   "out": 34
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:46",
+  "t": 1798124866.556,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1490,
+   "read": 0,
+   "out": 438
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:47",
+  "t": 1798124867.409,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1469,
+   "read": 0,
+   "out": 112
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:48",
+  "t": 1798124868.054,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1449,
+   "read": 0,
+   "out": 155
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:48",
+  "t": 1798124868.908,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "check_colour.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0007,
+  "tokens": {
+   "new": 1987,
+   "read": 0,
+   "out": 1097
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:50",
+  "t": 1798124870.942,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1114,
+   "read": 715,
+   "out": 40
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:50",
+  "t": 1798124870.994,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1098,
+   "read": 715,
+   "out": 51
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:52",
+  "t": 1798124872.244,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1109,
+   "read": 715,
+   "out": 413
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:52",
+  "t": 1798124872.739,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1119,
+   "read": 715,
+   "out": 303
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:54",
+  "t": 1798124874.176,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1103,
+   "read": 715,
+   "out": 37
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:55",
+  "t": 1798124875.065,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1102,
+   "read": 715,
+   "out": 333
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:55",
+  "t": 1798124875.976,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1126,
+   "read": 715,
+   "out": 35
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:56",
+  "t": 1798124876.126,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1157,
+   "read": 715,
+   "out": 44
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:56",
+  "t": 1798124876.174,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "check_reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0007,
+  "tokens": {
+   "new": 3274,
+   "read": 0,
+   "out": 722
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:57",
+  "t": 1798124877.124,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1112,
+   "read": 715,
+   "out": 34
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:58",
+  "t": 1798124878.435,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0005,
+  "tokens": {
+   "new": 1119,
+   "read": 715,
+   "out": 537
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:59",
+  "t": 1798124879.502,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1709,
+   "read": 0,
+   "out": 45
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:59",
+  "t": 1798124879.653,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1109,
+   "read": 715,
+   "out": 33
+  }
+ },
+ {
+  "at": "2026-12-24 22:07:59",
+  "t": 1798124879.821,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1124,
+   "read": 715,
+   "out": 283
+  }
+ },
+ {
+  "at": "2026-12-24 22:08:01",
+  "t": 1798124881.565,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1105,
+   "read": 715,
+   "out": 34
+  }
+ },
+ {
+  "at": "2026-12-24 22:08:01",
+  "t": 1798124881.692,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1114,
+   "read": 715,
+   "out": 33
+  }
+ },
+ {
+  "at": "2026-12-24 22:08:01",
+  "t": 1798124881.734,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1112,
+   "read": 715,
+   "out": 37
+  }
+ },
+ {
+  "at": "2026-12-24 22:08:02",
+  "t": 1798124882.224,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0006,
+  "tokens": {
+   "new": 1122,
+   "read": 715,
+   "out": 702
+  }
+ },
+ {
+  "at": "2026-12-24 22:08:03",
+  "t": 1798124883.601,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1719,
+   "read": 0,
+   "out": 255
+  }
+ },
+ {
+  "at": "2026-12-24 22:08:08",
+  "t": 1798124888.426,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0006,
+  "tokens": {
+   "new": 4217,
+   "read": 0,
+   "out": 1031
+  }
+ },
+ {
+  "at": "2026-12-24 22:08:12",
+  "t": 1798124892.761,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "check_picture.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0016,
+  "tokens": {
+   "new": 5008,
+   "read": 0,
+   "out": 2277
+  }
+ },
+ {
+  "at": "2026-12-24 22:08:13",
+  "t": 1798124893.506,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "orchestrator.0",
+  "mode": "request",
+  "model": "sonnet",
+  "worth": 0.0266,
+  "tokens": {
+   "new": 5111,
+   "read": 6582,
+   "out": 550
+  }
+ },
+ {
+  "at": "2026-12-24 22:08:15",
+  "t": 1798124895.123,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1396,
+   "read": 824,
+   "out": 84
+  }
+ },
+ {
+  "at": "2026-12-24 22:08:16",
+  "t": 1798124896.339,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1932,
+   "read": 0,
+   "out": 308
+  }
+ },
+ {
+  "at": "2026-12-24 22:08:18",
+  "t": 1798124898.985,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "check_reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0005,
+  "tokens": {
+   "new": 3529,
+   "read": 0,
+   "out": 313
+  }
+ },
+ {
+  "at": "2026-12-24 22:08:21",
+  "t": 1798124901.801,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "check_picture.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0012,
+  "tokens": {
+   "new": 5292,
+   "read": 0,
+   "out": 1348
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:20",
+  "t": 1798124960.899,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0002,
+  "tokens": {
+   "new": 1835,
+   "read": 0,
+   "out": 105
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:22",
+  "t": 1798124962.538,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1781,
+   "read": 0,
+   "out": 413
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:23",
+  "t": 1798124963.415,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1719,
+   "read": 0,
+   "out": 310
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:23",
+  "t": 1798124963.44,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "colour.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1850,
+   "read": 0,
+   "out": 417
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:25",
+  "t": 1798124965.042,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0006,
+  "tokens": {
+   "new": 1758,
+   "read": 0,
+   "out": 863
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:26",
+  "t": 1798124966.561,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0005,
+  "tokens": {
+   "new": 1369,
+   "read": 715,
+   "out": 370
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:26",
+  "t": 1798124966.576,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0005,
+  "tokens": {
+   "new": 1356,
+   "read": 715,
+   "out": 484
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:27",
+  "t": 1798124967.7,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0005,
+  "tokens": {
+   "new": 1747,
+   "read": 0,
+   "out": 621
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:28",
+  "t": 1798124968.353,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "colour.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1923,
+   "read": 0,
+   "out": 428
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:29",
+  "t": 1798124969.374,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1848,
+   "read": 0,
+   "out": 379
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:31",
+  "t": 1798124971.842,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0006,
+  "tokens": {
+   "new": 1730,
+   "read": 0,
+   "out": 913
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:31",
+  "t": 1798124971.99,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1757,
+   "read": 0,
+   "out": 467
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:32",
+  "t": 1798124972.067,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0006,
+  "tokens": {
+   "new": 1378,
+   "read": 715,
+   "out": 595
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:32",
+  "t": 1798124972.912,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "check_colour.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0005,
+  "tokens": {
+   "new": 2210,
+   "read": 0,
+   "out": 477
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:35",
+  "t": 1798124975.332,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1705,
+   "read": 0,
+   "out": 542
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:35",
+  "t": 1798124975.497,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0005,
+  "tokens": {
+   "new": 4896,
+   "read": 0,
+   "out": 1235
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:36",
+  "t": 1798124976.358,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "check_motion.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0007,
+  "tokens": {
+   "new": 2662,
+   "read": 0,
+   "out": 797
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:36",
+  "t": 1798124976.453,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0005,
+  "tokens": {
+   "new": 1696,
+   "read": 0,
+   "out": 695
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:39",
+  "t": 1798124979.549,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0005,
+  "tokens": {
+   "new": 1730,
+   "read": 0,
+   "out": 612
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:40",
+  "t": 1798124980.432,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "check_reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0006,
+  "tokens": {
+   "new": 3511,
+   "read": 0,
+   "out": 582
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:42",
+  "t": 1798124982.305,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "colour.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1923,
+   "read": 0,
+   "out": 210
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:45",
+  "t": 1798124985.56,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "check_colour.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 2207,
+   "read": 0,
+   "out": 415
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:54",
+  "t": 1798124994.292,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "check_picture.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0021,
+  "tokens": {
+   "new": 5567,
+   "read": 0,
+   "out": 3124
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:56",
+  "t": 1798124996.045,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1469,
+   "read": 715,
+   "out": 37
+  }
+ },
+ {
+  "at": "2026-12-24 22:09:56",
+  "t": 1798124996.522,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0003,
+  "tokens": {
+   "new": 1459,
+   "read": 715,
+   "out": 102
+  }
+ },
+ {
+  "at": "2026-12-24 22:10:03",
+  "t": 1798125003.112,
+  "what": "flow job",
+  "video": "projects/cramming_sonnet_with_the_skill",
+  "skill": "Words Night c named",
+  "branch": "main",
+  "step": "check_picture.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0012,
+  "tokens": {
+   "new": 5590,
+   "read": 0,
+   "out": 1284
+  }
+ }
+]

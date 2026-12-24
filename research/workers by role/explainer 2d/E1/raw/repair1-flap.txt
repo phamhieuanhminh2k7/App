@@ -1,0 +1,14 @@
+```js
+function draw(g, t) {
+  const f = S.geo.flap;
+  const u = S.flapUp(t);
+  const a = f.maxDeg * u * Math.PI / 180;
+  const dy = -1;
+  const hinge = [f.hinge[0], f.hinge[1] + dy];
+  const tip = [f.hinge[0] + f.len * Math.cos(a), f.hinge[1] - f.len * Math.sin(a) + dy];
+  g.at({ id: "flap" }, g => {
+    g.line([hinge, tip], { w: f.h, color: S.col.flap, soft: true });
+    g.circle(hinge[0], hinge[1], f.h / 2, { fill: S.col.flap, line: 0 });
+  });
+}
+```

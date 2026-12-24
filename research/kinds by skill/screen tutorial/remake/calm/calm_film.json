@@ -1,0 +1,223 @@
+{
+ "title": "Freeze rows and columns",
+ "start": "research/kinds by skill/screen tutorial/remake/calm/sheet.html",
+ "stage": [
+  440,
+  489
+ ],
+ "ready": "#grid",
+ "pointer": [
+  338,
+  424
+ ],
+ "prepare": "const g0=document.getElementById(\"grid\");g0.classList.add(\"top\",\"col\");g0.scrollTop=378",
+ "steps": [
+  {
+   "say": "^In a long list,",
+   "do": "scroll",
+   "at": "#grid",
+   "by": [
+    0,
+    210
+   ],
+   "look": "all",
+   "mark": [
+    "text=Customer",
+    "text=Open"
+   ],
+   "mark_from": "start",
+   "spot": false,
+   "hold": 0
+  },
+  {
+   "say": "you can ^keep the headers and the names in view.",
+   "do": "scroll",
+   "at": "#grid",
+   "by": [
+    160,
+    0
+   ],
+   "look": "all",
+   "mark": [
+    "text=Olive Kitchen",
+    "text=Willow Farm"
+   ],
+   "mark_from": "start",
+   "spot": false,
+   "hold": 1.2
+  },
+  {
+   "say": "^Here's how.",
+   "do": "goto",
+   "to": "research/kinds by skill/screen tutorial/remake/calm/sheet.html",
+   "see": {
+    "js": "!document.querySelector('.top')&&!document.getElementById('grid').scrollTop"
+   },
+   "look": "all",
+   "hold": 0.2
+  },
+  {
+   "say": "Normally, when you ^scroll down, the headers are gone.",
+   "do": "scroll",
+   "at": "#grid",
+   "by": [
+    0,
+    588
+   ],
+   "look": "all",
+   "hold": 0.6
+  },
+  {
+   "say": "Is this number paid, or open?",
+   "do": "look",
+   "look": "all",
+   "mark": "td.ask",
+   "label": "Paid or open?",
+   "hold": 2.37
+  },
+  {
+   "say": "And when you ^scroll right, you can't see whose number it is.",
+   "do": "scroll",
+   "at": "#grid",
+   "by": [
+    160,
+    0
+   ],
+   "look": "all",
+   "mark": "td.ask",
+   "label": "Whose?",
+   "hold": 1.57
+  },
+  {
+   "say": "So go ^back to the start,",
+   "do": "scroll",
+   "at": "#grid",
+   "by": [
+    -900,
+    -2000
+   ],
+   "look": "all",
+   "hold": 0
+  },
+  {
+   "say": "and click the first ^cell below the headers, and right of the names.",
+   "do": "click",
+   "at": "tbody tr:first-child td:nth-child(2)",
+   "see": ".sel",
+   "look": "all",
+   "mark": ".sel",
+   "label": "This cell",
+   "spot": false,
+   "hold": 1.67
+  },
+  {
+   "say": "Open the *View* menu,",
+   "do": "click",
+   "at": "text=View",
+   "see": "text=Freeze panes",
+   "look": "all",
+   "hold": 0.1
+  },
+  {
+   "say": "and choose *Freeze panes*.",
+   "do": "click",
+   "at": "text=Freeze panes",
+   "see": {
+    "gone": "#menu"
+   },
+   "look": "all",
+   "hold": 0.6,
+   "point": [
+    0.81,
+    0.6
+   ]
+  },
+  {
+   "say": "Everything above that cell,",
+   "do": "look",
+   "look": "all",
+   "mark": [
+    "text=Customer",
+    "text=Open"
+   ],
+   "hold": 0.2
+  },
+  {
+   "say": "and everything left of it, now stays.",
+   "do": "look",
+   "look": "all",
+   "mark": [
+    "text=Alder Bakery",
+    "text=Iris Flowers"
+   ],
+   "hold": 2.37
+  },
+  {
+   "say": "^Scroll down: the headers are still there.",
+   "do": "scroll",
+   "at": "#grid",
+   "by": [
+    0,
+    588
+   ],
+   "look": "all",
+   "mark": [
+    "text=Customer",
+    "text=Open"
+   ],
+   "mark_from": "start",
+   "spot": false,
+   "hold": 1.1
+  },
+  {
+   "say": "^Scroll right: so are the names.",
+   "do": "scroll",
+   "at": "#grid",
+   "by": [
+    160,
+    0
+   ],
+   "look": "all",
+   "mark": [
+    "text=River Hotel",
+    "td.ask"
+   ],
+   "mark_from": "start",
+   "spot": false,
+   "hold": 1.5
+  },
+  {
+   "say": "To undo it, ^open *View* again,",
+   "do": "click",
+   "at": "text=View",
+   "see": "text=Unfreeze panes",
+   "look": "all",
+   "hold": 0.5
+  },
+  {
+   "say": "and choose *Unfreeze panes*.",
+   "do": "click",
+   "at": "text=Unfreeze panes",
+   "see": {
+    "gone": "#menu"
+   },
+   "look": "all",
+   "hold": 0.6,
+   "point": [
+    0.81,
+    0.6
+   ]
+  },
+  {
+   "say": "^Your list itself has not changed at all.",
+   "do": "scroll",
+   "at": "#grid",
+   "by": [
+    -900,
+    -2000
+   ],
+   "look": "all",
+   "hold": 0.8
+  }
+ ]
+}

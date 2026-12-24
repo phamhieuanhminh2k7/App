@@ -1,0 +1,1 @@
+Every phrase's key word in the reader table matches the director's line, and the volumes match where the director set them: quiet for phrases 1, 4, 6 and 17, and loud for 5, 10, 11, 16 and 22. The reader tables hold against the order, so no changes are needed.

@@ -1,0 +1,27 @@
+{
+ "question": "Which of these countries puts out the most CO2 each year?",
+ "finding": "China passed the United States in 2006. In 2024 it put out about two and a half times as much.",
+ "sources": {
+  "s1": {"name": "Our World in Data, from the Global Carbon Budget (2026)", "address": "https://ourworldindata.org/grapher/annual-co2-emissions-per-country.csv?tab=line&csvType=filtered&useColumnShortNames=true&country=CHN~USA~IND~RUS~JPN~IDN~IRN~SAU~KOR~DEU&time=1990..2024", "read": "2026-12-23", "says": "Annual CO2 emissions, tonnes, fossil fuels and industry, excluding land-use change"}
+ },
+ "series": {
+  "chn": {"name": "China", "unit": "tonnes", "source": "s1", "points": {"1990": 2488301600, "2000": 3658905000, "2005": 5914040000, "2006": 6522649000, "2015": 9941316000, "2024": 12401107000}},
+  "usa": {"name": "United States", "unit": "tonnes", "source": "s1", "points": {"1990": 5129971700, "2000": 6019104300, "2005": 6125210000, "2006": 6045406700, "2015": 5366323000, "2024": 4911720400}},
+  "ind": {"name": "India", "unit": "tonnes", "source": "s1", "points": {"1990": 584082300, "2000": 959811600, "2005": 1181595500, "2006": 1293976400, "2015": 2230039000, "2024": 3175552500}},
+  "rus": {"name": "Russia", "unit": "tonnes", "source": "s1", "points": {"1990": 2548709000, "2000": 1484857200, "2005": 1566382000, "2006": 1625405000, "2015": 1637843500, "2024": 1788469600}},
+  "jpn": {"name": "Japan", "unit": "tonnes", "source": "s1", "points": {"1990": 1154236700, "2000": 1258732500, "2005": 1284670500, "2006": 1261727500, "2015": 1218024000, "2024": 969621440}},
+  "idn": {"name": "Indonesia", "unit": "tonnes", "source": "s1", "points": {"1990": 157379620, "2000": 282750850, "2005": 352688740, "2006": 352444320, "2015": 548793600, "2024": 791918400}},
+  "irn": {"name": "Iran", "unit": "tonnes", "source": "s1", "points": {"1990": 208073780, "2000": 362252300, "2005": 470723100, "2006": 505514080, "2015": 637872830, "2024": 842601800}},
+  "sau": {"name": "Saudi Arabia", "unit": "tonnes", "source": "s1", "points": {"1990": 181707300, "2000": 296533000, "2005": 393262240, "2006": 353626560, "2015": 605166200, "2024": 630764600}},
+  "kor": {"name": "South Korea", "unit": "tonnes", "source": "s1", "points": {"1990": 250508690, "2000": 439978340, "2005": 498685950, "2006": 503475780, "2015": 634174600, "2024": 584773300}},
+  "deu": {"name": "Germany", "unit": "tonnes", "source": "s1", "points": {"1990": 1054795900, "2000": 898974460, "2005": 866909900, "2006": 884925250, "2015": 798770560, "2024": 573924900}}
+ },
+ "facts": {},
+ "read_twice": true,
+ "unsure": [
+  "These ten were picked by hand. Do not call the chart 'the top ten': other countries were not checked.",
+  "Territorial CO2 only: no land use, no imported goods, no international flights or ships, no other gases.",
+  "Totals, not per person.",
+  "The years are unevenly spaced. Do not draw motion as if each step were equal time, and do not show in-between values as data."
+ ]
+}

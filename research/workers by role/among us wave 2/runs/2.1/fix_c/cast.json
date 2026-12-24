@@ -1,0 +1,37 @@
+{
+ "crew": [
+  {
+   "name": "ALEX",
+   "colour": "red"
+  },
+  {
+   "name": "BEN",
+   "colour": "blue"
+  },
+  {
+   "name": "CARA",
+   "colour": "green"
+  },
+  {
+   "name": "DEV",
+   "colour": "yellow"
+  },
+  {
+   "name": "ELLA",
+   "colour": "purple"
+  },
+  {
+   "name": "FINN",
+   "colour": "orange"
+  },
+  {
+   "name": "GIA",
+   "colour": "pink"
+  },
+  {
+   "name": "HUGO",
+   "colour": "cyan"
+  }
+ ],
+ "impostor": "ALEX"
+}

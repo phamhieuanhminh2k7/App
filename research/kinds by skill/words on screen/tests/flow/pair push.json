@@ -1,0 +1,37 @@
+{
+ "title": "pair push",
+ "times": "pair push times.json",
+ "look": {
+  "font": "black",
+  "colours": {
+   "paper": "#F2EEE6",
+   "ink": "#16161A",
+   "accent": "#E5391C",
+   "night": "#12131A",
+   "sun": "#FFC53D"
+  }
+ },
+ "screens": [
+  {
+   "lines": [
+    {
+     "say": "*Two*"
+    },
+    "layers."
+   ]
+  },
+  {
+   "enter": {
+    "how": "push"
+   },
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "*Fold*"
+    },
+    "again."
+   ]
+  }
+ ]
+}

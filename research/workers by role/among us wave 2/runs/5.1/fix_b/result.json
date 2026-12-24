@@ -1,0 +1,31 @@
+{
+ "run": "5.1",
+ "fix": "b",
+ "wish_met": true,
+ "faults_left": [],
+ "forced": [
+  "LENA -> LAB for task at 6.0",
+  "NORA -> BRIDGE for task at 7.2",
+  "OSCAR -> REACTOR for task at 8.4",
+  "KAI -> CANTEEN for task at 9.6",
+  "DEV -> MEDBAY for task at 10.8",
+  "TOMAS -> OXYGEN for kill1 at 15.3",
+  "VIKTOR -> OXYGEN for kill1 at 15.6",
+  "DEV -> OXYGEN for found at 20.5",
+  "IRIS -> STORAGE for kill2 at 49.7",
+  "VIKTOR -> STORAGE for kill2 at 50.0"
+ ],
+ "routed": null,
+ "looked": [
+  "script"
+ ],
+ "changed": [
+  "cast",
+  "words"
+ ],
+ "silent": {},
+ "clock": 20.94000005722046,
+ "kill2_moved": 0.0,
+ "dollars": 0.003388,
+ "calls": 2
+}

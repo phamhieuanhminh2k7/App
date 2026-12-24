@@ -1,0 +1,398 @@
+{
+ "name": "Number Story",
+ "resources": [
+  {
+   "id": "script",
+   "name": "Script",
+   "type": "variable",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "numbers",
+   "name": "Table of numbers",
+   "type": "variable",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "voice",
+   "name": "Voice and word seconds",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "units",
+   "name": "Numbered words and facts",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "links",
+   "name": "Which word says which fact",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "facts",
+   "name": "Checked facts",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "plan",
+   "name": "Plan",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "orders",
+   "name": "Orders",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "headings",
+   "name": "Headings",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "small_lines",
+   "name": "Small lines",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "settings",
+   "name": "Picture settings",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "words_review",
+   "name": "Review of the words",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "report",
+   "name": "Check report",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "scenes",
+   "name": "Scenes",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  },
+  {
+   "id": "video",
+   "name": "Video",
+   "type": "made",
+   "kind": "text",
+   "gate": false
+  }
+ ],
+ "agents": [
+  {
+   "id": "voice_maker",
+   "name": "Voice maker",
+   "kind": "tool",
+   "tool": "make_voice",
+   "model": null,
+   "reads": [
+    "script"
+   ],
+   "steps": [
+    {
+     "works": [
+      "make the voice in the app's voice service, or take the user's recording; give every word its start and end second"
+     ],
+     "gives": [
+      "voice"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "word_counter",
+   "name": "Word counter",
+   "kind": "tool",
+   "tool": "cut_script",
+   "model": null,
+   "reads": [
+    "script",
+    "numbers"
+   ],
+   "steps": [
+    {
+     "works": [
+      "number every word; mark sentence ends; read the table into rows F1, F2 ... (one value) and S1, S2 ... (a series over time), R1, R2 ... (a list by size) with who, when, value, unit, count or estimate, source"
+     ],
+     "gives": [
+      "units"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "linker",
+   "name": "Number linker",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "units"
+   ],
+   "steps": [
+    {
+     "works": [
+      "join each spoken number to its fact"
+     ],
+     "gives": [
+      "links"
+     ]
+    }
+   ],
+   "instructions": "You get a script with numbered words and a table of facts F1, F2 ... (one value), S1 ... (a series; write S1 and the year) and R1 ... (a list; write R1 and the name). For every number the script SAYS about the subject, write one line: <word number of its first word> | <the words> | <fact id>. Years that only name a time get the fact id YEAR. A span of time gets SPAN <year> to <year>. If the words are vague (about, fewer than, nearly, not even), copy the vague word too. If no fact fits, write NONE. Never change or work out a value. Check your answer against every rule before you give it. Answer only with these lines."
+  },
+  {
+   "id": "fact_checker",
+   "name": "Fact checker",
+   "kind": "tool",
+   "tool": "check_facts",
+   "model": null,
+   "reads": [
+    "units",
+    "links"
+   ],
+   "steps": [
+    {
+     "works": [
+      "compare each spoken number with its fact: exact, rounded to the whole, or true to its vague word (fewer than: the fact is smaller); compute spans and times; mark NONE and disagreements unsure; an unsure value is never shown; report it to the user"
+     ],
+     "gives": [
+      "facts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leader",
+   "name": "Leader",
+   "kind": "one",
+   "model": "opus",
+   "reads": [
+    "units",
+    "links",
+    "facts",
+    "voice"
+   ],
+   "fixed": [
+    "CATALOGUE.txt",
+    "SHEET.txt",
+    "LOOK.md"
+   ],
+   "steps": [
+    {
+     "works": [
+      "plan the whole video"
+     ],
+     "gives": [
+      "plan"
+     ]
+    }
+   ],
+   "instructions": "You plan one video in which charts move on the narrator's words. Read the sheet, then the catalogue, then the script with its facts. Find the one finding, decide how it opens and how it returns, give each role its ground, then choose the ability for every stretch of words. Give only facts of the table. Do not write headings, sizes, colours or seconds. When the state left by one line is not the state the next line takes over with stay, mend it. Check your answer against every rule before you give it. Answer only with the head lines, the call lines and MISSING, in the sheet's form."
+  },
+  {
+   "id": "splitter",
+   "name": "Order splitter",
+   "kind": "tool",
+   "tool": "split_plan",
+   "model": null,
+   "reads": [
+    "plan",
+    "units",
+    "facts"
+   ],
+   "steps": [
+    {
+     "works": [
+      "refuse a plan with a word in no call or in two, an unknown fact, a stay on another state, a role with two grounds; then write one order per worker: for each call its words, fact, role, marked word, idea; a series becomes its stops"
+     ],
+     "gives": [
+      "orders"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heading_writer",
+   "name": "Heading writer",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "orders"
+   ],
+   "steps": [
+    {
+     "works": [
+      "one heading for every call"
+     ],
+     "gives": [
+      "headings"
+     ]
+    }
+   ],
+   "instructions": "For each call write the heading that stands above the picture. Rules: 1. at most two lines of 22 letters each, shorter is better. 2. Either WHAT is counted and when (first time a thing is shown), or the turn of the sentence in the narrator's own few words (when the picture goes further). 3. It holds the marked word given in the order; put stars around that word. 4. No value that stands large in the picture. 5. Nothing the words or the facts do not say; no judgement. 6. No full stop. 7. Two headings running are never the same. 8. If the call is about doubt, say what is counted and what is not. Also when the order names a value said LATER, do not give it away. Check your answer against every rule before you give it. Answer only with lines: <call number> | <heading>, with / between two lines."
+  },
+  {
+   "id": "line_writer",
+   "name": "Small line writer",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "orders"
+   ],
+   "steps": [
+    {
+     "works": [
+      "the small lines under and beside the values"
+     ],
+     "gives": [
+      "small_lines"
+     ]
+    }
+   ],
+   "instructions": "For each value on screen write the small line that says what it is a value OF. Rules: 1. at most 34 letters. 2. For a share: of what whole, and the time or place if the heading may not say it. 3. For a bar: only its name or its year, at most 14 letters. 4. For a line: only the name, at most 10 letters. 5. For a question card: the question in at most 5 words. 6. The same measure keeps the same words all through the video. 7. An estimate is called so once. 8. The source line, once for the video: who gives the numbers, at most 60 letters, from the table. Check your answer against every rule before you give it. Answer only with lines: <call number> | <fact id or bar or source> | <text>."
+  },
+  {
+   "id": "picture_setter",
+   "name": "Picture setter",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "orders"
+   ],
+   "steps": [
+    {
+     "works": [
+      "the remaining choices of every picture, one table for the whole video"
+     ],
+     "gives": [
+      "settings"
+     ]
+    }
+   ],
+   "instructions": "Fill one row for every call. Columns and the only words allowed: old_numbers: keep / fade (keep a number the narrator compares with later, also later than your call; fade the rest) ; move: roll / appear (roll when the value changes, appear when it was seen before) ; tick_years: ends / stops (stops while a line is running, ends when it stands whole) ; field: small / large (large only for from-to) ; loud: left / right / one / none (which side or thing is orange: the one the sentence is about). Never write a size, a second or a colour. Check your answer against every rule before you give it. Answer only with the table: call | old_numbers | move | tick_years | field | loud. Write - where a column does not apply."
+  },
+  {
+   "id": "words_reviewer",
+   "name": "Words reviewer",
+   "kind": "one",
+   "model": "haiku",
+   "reads": [
+    "orders",
+    "headings",
+    "small_lines"
+   ],
+   "steps": [
+    {
+     "works": [
+      "read each screen's words as a stranger"
+     ],
+     "gives": [
+      "words_review"
+     ]
+    }
+   ],
+   "instructions": "For each call read heading and small line together. Say NO with one reason if: a stranger could not tell what the value counts; the heading says more than the narrator or the facts; it gives away a value that comes later; heading and small line say the same words; the same measure has another name than before. Else YES. Do not judge taste. Check your answer against every rule before you give it. Answer only with lines: <call number> | YES or NO | <reason>."
+  },
+  {
+   "id": "checker",
+   "name": "Checker",
+   "kind": "tool",
+   "tool": "check_tables",
+   "model": null,
+   "reads": [
+    "orders",
+    "facts",
+    "headings",
+    "small_lines",
+    "settings",
+    "words_review"
+   ],
+   "steps": [
+    {
+     "works": [
+      "lengths, marked word present, every number said or in the facts, all calls filled, states and roles join; send a NO back to its writer once, else use the plain words of the script"
+     ],
+     "gives": [
+      "report"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "builder",
+   "name": "Builder",
+   "kind": "tool",
+   "tool": "build_scenes",
+   "model": null,
+   "reads": [
+    "voice",
+    "orders",
+    "facts",
+    "headings",
+    "small_lines",
+    "settings",
+    "report"
+   ],
+   "steps": [
+    {
+     "works": [
+      "place, size, colour and second of everything from the look's table; every movement ends on its value's word; run the frame checks; at most one repair round; a missing piece becomes plain words"
+     ],
+     "gives": [
+      "scenes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "filmer",
+   "name": "Filmer",
+   "kind": "tool",
+   "tool": "film",
+   "model": null,
+   "reads": [
+    "scenes",
+    "voice"
+   ],
+   "steps": [
+    {
+     "works": [
+      "film the scenes with the voice, hold 2 seconds after the last word, give a sheet of 6 stills"
+     ],
+     "gives": [
+      "video"
+     ]
+    }
+   ]
+  }
+ ]
+}

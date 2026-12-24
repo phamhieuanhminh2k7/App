@@ -1,0 +1,234 @@
+=== courier
+// 1 STATES: 0 walks in mid step with parcel; 1 at the door, parcel in both arms; 2 bent, parcel on the ground; 3 upright, fist on door, knock marks; 4 walking left, parcel left behind.
+// 2 MOVES: x, lean, crouch, facing, step, hands and parcel glide; half way: mid stride, half lowered, half risen with fist going to the door, turning through front view; knock marks grow.
+// 3 BOX: about 80-85% of slot width, 75-80% of height; box(p) is the union of the bounds of the same shapes draw paints.
+// 4 ANCHORS: feet = slot centre + scale * (hip x, floor y).
+// 5 INPUTS: only the name; tag width is capped, text is squeezed to fit it, and the tag is clamped inside the slot.
+// 6 LEAST SIZES: text >= 42 px; smallest key part (knock mark stroke and eye) >= 24 px at the usual slot.
+// 7 DEPTH: person, parcel and door each have light and dark tones, floor shadows, and tape, panels, knob, pocket or brim details.
+// 8 EDGES: the bent head by the door and the tag at the left could leave; fixed positions keep the head inside and the tag x is clamped.
+KINDS["courier"] = (function(){
+  const cl=v=>Math.max(0,Math.min(1,v)), L=(a,b,f)=>a+(b-a)*f, names=["walking","door","down","knock","leaving"], GY=460;
+  const mix=(a,b,f)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));const A=h(a),B=h(b);return "rgb("+A.map((v,i)=>Math.round(L(v,B[i],f))).join(",")+")";};
+  function ik(a,b,l1,l2,bend){let dx=b[0]-a[0],dy=b[1]-a[1];const g=Math.atan2(dy,dx),d=Math.max(Math.abs(l1-l2)+1,Math.min(l1+l2-.1,Math.hypot(dx,dy)));const A=Math.acos((l1*l1+d*d-l2*l2)/(2*l1*d))*bend;return [a,[a[0]+l1*Math.cos(g+A),a[1]+l1*Math.sin(g+A)],[a[0]+d*Math.cos(g),a[1]+d*Math.sin(g)]];}
+  function build(p){
+    const k=Math.min(p.w/960,p.h/1100), col=p.col, out=[];
+    const P=(pts,f,a)=>out.push({t:"p",pts,f,a}), S=(pts,w,f,a)=>out.push({t:"s",pts,w,f,a}), E=(x,y,rx,ry,f,a)=>out.push({t:"e",x,y,rx,ry,f,a});
+    const R=(x,y,w,h,f,a)=>P([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],f,a);
+    const s=cl(p.s/4)*4, i=Math.min(3,Math.floor(s)), r=s-i, f=r*r*(3-2*r), at=v=>L(v[i],v[i+1],f);
+    const x=at([-190,140,90,100,-210]), dir=at([1,1,1,1,-1]), lean=at([.08,0,.9,0,.08])*dir, drop=at([10,0,120,0,10]);
+    const step=Math.min(1,at([1,0,0,0,1])+[1,0,0,1][i]*Math.sin(Math.PI*r));
+    const ph=Math.PI/2+(s<2?(x+190)/55:(x+210)/55);
+    const hx=x, hy=GY-290+drop+step*12;
+    const sx=hx+230*Math.sin(lean), sy=hy-230*Math.cos(lean);
+    const hdx=sx+100*Math.sin(lean), hdy=sy-100*Math.cos(lean);
+    const skin=mix(col.paper,col.accent,.35), shirt=col.accent, shirtD=mix(col.accent,col.ink,.3), pant=col.second, pantD=mix(col.second,col.ink,.3);
+    E(375,GY+8,105,18,col.ink,.22); E(hx,GY+8,115,20,col.ink,.22);
+    R(285,-330,180,790,mix(col.third,col.ink,.45)); R(300,-315,150,775,col.third);
+    R(325,-270,100,260,mix(col.third,col.ink,.18)); R(325,60,100,300,mix(col.third,col.ink,.18)); E(320,40,16,16,col.paper);
+    const q=cl(s-1), qe=q*q*(3-2*q);
+    const bx=L(hx+105*dir,225,qe), by=L(hy-95,GY-62,qe);
+    const hand=(state,side)=>{
+      if(state<=2) return [bx-dir*30+side*42,by+(side>0?35:5)];
+      if(state===3) return side>0?[292-Math.abs(Math.sin((p.t||0)*8))*16,sy-5]:[sx+25,sy+215];
+      return [sx+side*75*Math.sin(ph),sy+220];};
+    const arm=(side,c1)=>{const a=hand(i,side),b=hand(i+1,side);const j=ik([sx,sy+15],[L(a[0],b[0],f),L(a[1],b[1],f)],130,120,dir);S(j,48,c1);E(j[2][0],j[2][1],28,28,skin);};
+    const leg=(side,c1)=>{const o=Math.sin(ph)*side;const foot=[hx+side*30*(1-step)+o*100*step,GY-22-Math.max(0,Math.cos(ph)*side)*45*step];const j=ik([hx,hy],foot,150,150,-dir);S(j,62,c1);S([[j[2][0]-12*dir,j[2][1]],[j[2][0]+38*dir,j[2][1]]],40,col.ink);};
+    arm(-1,shirtD); leg(-1,pantD); leg(1,pant);
+    S([[hx,hy-10],[sx,sy]],112,shirt); S([[hx-35*dir,hy-20],[sx-35*dir,sy+5]],30,shirtD); S([[hx-48,hy],[hx+48,hy]],26,col.ink);
+    E(hdx,hdy,72,72,skin); E(hdx+34*dir,hdy-5,12,13,col.ink); E(hdx+68*dir,hdy+14,16,14,skin);
+    S([[hdx+15*dir,hdy+36],[hdx+42*dir,hdy+34]],9,col.ink);
+    P([[hdx-76,hdy-28],[hdx-62,hdy-78],[hdx,hdy-102],[hdx+62,hdy-78],[hdx+76,hdy-28]],shirt);
+    S([[hdx-68,hdy-32],[hdx+68,hdy-32]],20,shirtD); S([[hdx+30*dir,hdy-32],[hdx+105*dir,hdy-28]],22,shirtD);
+    E(bx,GY+8,95,14,col.ink,.22*qe);
+    const card=mix(col.third,col.paper,.55);
+    R(bx-75,by-60,150,122,mix(card,col.ink,.2)); R(bx-75,by-60,150,26,card); R(bx-68,by-34,136,89,mix(card,col.ink,.08)); R(bx-14,by-60,28,122,col.paper);
+    arm(1,shirt);
+    const m=cl(1-Math.abs(s-3)*2);
+    if(m>0){[[-60,-48],[0,-70],[60,-48]].forEach((v,n)=>{const y0=sy-5+v[0]*.7,x0=270;S([[x0,y0],[x0-(n===1?52:42)*m,y0+v[0]*.45*m]],Math.max(14,25*m),col.ink,m);});}
+    const fs=Math.max(48,42/k), name=String(p.name), tw=Math.min(460,name.length*fs*.6+44);
+    const tx=Math.max(-475+tw/2,Math.min(475-tw/2,hdx)), ty=hdy-175;
+    R(tx-tw/2,ty-fs*.75+7,tw,fs*1.5,mix(col.paper,col.ink,.4)); R(tx-tw/2,ty-fs*.75,tw,fs*1.5,col.paper);
+    out.push({t:"t",x:tx,y:ty,str:name,fs,mw:tw-28,f:col.ink});
+    return {out,k,s,hx};
+  }
+  return {
+    draw(c,p,kit){const {out,k}=build(p);c.save();c.translate(p.x,p.y);c.scale(k,k);c.lineCap="round";c.lineJoin="round";
+      for(const o of out){c.globalAlpha=o.a===undefined?1:o.a;c.fillStyle=o.f;c.strokeStyle=o.f;c.beginPath();
+        if(o.t==="p"){o.pts.forEach((q,n)=>n?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill();}
+        else if(o.t==="s"){c.lineWidth=o.w;o.pts.forEach((q,n)=>n?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke();}
+        else if(o.t==="e"){c.ellipse(o.x,o.y,o.rx,o.ry,0,0,Math.PI*2);c.fill();}
+        else{c.font="bold "+o.fs+"px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(o.str,o.x,o.y,o.mw);}}
+      c.restore();},
+    box(p){const {out,k}=build(p);let a=1e9,b=1e9,d=-1e9,e=-1e9;const add=(x,y,rx,ry)=>{a=Math.min(a,x-rx);b=Math.min(b,y-ry);d=Math.max(d,x+rx);e=Math.max(e,y+ry);};
+      for(const o of out){if(o.a!==undefined&&o.a<=.001)continue;if(o.pts)o.pts.forEach(q=>add(q[0],q[1],(o.w||0)/2,(o.w||0)/2));else if(o.t==="e")add(o.x,o.y,o.rx,o.ry);}
+      return [p.x+a*k,p.y+b*k,p.x+d*k,p.y+e*k];},
+    report(p){const b=build(p);return {state:names[Math.round(b.s)],anchors:{feet:[p.x+b.hx*b.k,p.y+GY*b.k]}};}
+  };
+})();
+=== cook
+// 1 STATES: 0 stirring pot with spoon; 1 walking right to the jar shelf; 2 arm up taking the labelled jar; 3 walking back holding it; 4 jar tipped, grains fall, steam rises.
+// 2 MOVES: x, facing, step, hands, jar position and tilt, grains and steam glide; half way: mid stride, turning, jar half off the shelf, jar half tipped with thin steam.
+// 3 BOX: about 90-95% of slot width, 75-85% of height; box(p) is the union of the bounds of the same shapes draw paints.
+// 4 ANCHORS: feet = slot centre + scale * (hip x, floor y).
+// 5 INPUTS: long name is squeezed into a capped tag; a long label wraps to two lines and is squeezed to the jar width.
+// 6 LEAST SIZES: text >= 42 px; grains 24 px across, spoon 24 px thick.
+// 7 DEPTH: cook, stove, pot, shelf and jars have two tones, floor shadows, and rims, knobs, lids and apron pocket.
+// 8 EDGES: the tag, the shelf jar and steam could leave; the tag is clamped, shelf and pot positions are fixed inside the slot.
+KINDS["cook"] = (function(){
+  const cl=v=>Math.max(0,Math.min(1,v)), L=(a,b,f)=>a+(b-a)*f, names=["stirring","going","taking","back","adding"], GY=460;
+  const mix=(a,b,f)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));const A=h(a),B=h(b);return "rgb("+A.map((v,i)=>Math.round(L(v,B[i],f))).join(",")+")";};
+  function ik(a,b,l1,l2,bend){let dx=b[0]-a[0],dy=b[1]-a[1];const g=Math.atan2(dy,dx),d=Math.max(Math.abs(l1-l2)+1,Math.min(l1+l2-.1,Math.hypot(dx,dy)));const A=Math.acos((l1*l1+d*d-l2*l2)/(2*l1*d))*bend;return [a,[a[0]+l1*Math.cos(g+A),a[1]+l1*Math.sin(g+A)],[a[0]+d*Math.cos(g),a[1]+d*Math.sin(g)]];}
+  function build(p){
+    const k=Math.min(p.w/960,p.h/1100), col=p.col, out=[], t=p.t||0;
+    const P=(pts,f,a)=>out.push({t:"p",pts,f,a}), S=(pts,w,f,a)=>out.push({t:"s",pts,w,f,a}), E=(x,y,rx,ry,f,a)=>out.push({t:"e",x,y,rx,ry,f,a});
+    const R=(x,y,w,h,f,a)=>P([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],f,a);
+    const s=cl(p.s/4)*4, i=Math.min(3,Math.floor(s)), r=s-i, f=r*r*(3-2*r), at=v=>L(v[i],v[i+1],f);
+    const x=at([-120,40,130,-70,-50]), dir=at([-1,1,1,-1,-1]);
+    const step=Math.min(1,at([0,1,0,1,0])+[0,0,0,0][i]*Math.sin(Math.PI*r));
+    const ph=Math.PI/2+(s<2?(x-40)/50:(x+70)/50);
+    const hy=GY-290+step*12, sx=x+dir*8, sy=hy-230, hdx=sx+dir*8, hdy=sy-100;
+    const skin=mix(col.paper,col.accent,.35), shirt=col.second, shirtD=mix(col.second,col.ink,.3), white=col.paper, whiteD=mix(col.paper,col.ink,.2), metal=mix(col.ink,col.paper,.45), wood=mix(col.third,col.ink,.25);
+    E(-330,GY+8,125,18,col.ink,.22); E(355,GY+8,120,16,col.ink,.22); E(x,GY+8,115,20,col.ink,.22);
+    R(245,-170,24,630,mix(wood,col.ink,.25)); R(445,-170,24,630,mix(wood,col.ink,.25));
+    [-170,70,330].forEach(y=>{R(230,y,245,26,wood);R(230,y,245,8,col.third);});
+    [[300,70,col.accent],[400,70,col.second],[350,330,col.third]].forEach(v=>{R(v[0]-36,v[1]-92,72,92,mix(v[2],col.paper,.4));R(v[0]+14,v[1]-92,22,92,v[2]);R(v[0]-40,v[1]-116,80,26,col.ink);});
+    R(-440,240,220,220,metal); R(-260,240,40,220,mix(metal,col.ink,.3)); R(-452,228,244,24,col.ink); E(-400,290,15,15,col.paper); E(-345,290,15,15,col.paper); R(-415,330,150,90,mix(metal,col.ink,.45));
+    const st=cl((s-3.3)/.7);
+    R(-415,130,170,98,mix(col.accent,col.ink,.15)); R(-285,130,40,98,mix(col.accent,col.ink,.4)); E(-330,130,95,22,col.ink); E(-330,132,78,13,mix(col.third,col.ink,.2));
+    const stir=cl(1-s), wob=Math.sin(t*4)*30;
+    const stirH=[-258+wob,45+Math.cos(t*4)*12];
+    const a1=cl(s-2), jq=a1*a1*(3-2*a1), a4=cl(s-3), tip=a4*a4*(3-2*a4);
+    const q2=cl(s-2), jx=L(L(340,x+dir*155,jq),-245,tip), jy=L(L(-260,-20,jq),10,tip), ang=-1.2*tip;
+    const rot=(u,v)=>[jx+u*Math.cos(ang)-v*Math.sin(ang),jy+u*Math.sin(ang)+v*Math.cos(ang)];
+    const grip=()=>{const g=rot(L(-dir*96,100,tip),15);return g;};
+    const hand=(state,side)=>{
+      if(state===0) return side>0?stirH:[sx-20,sy+210];
+      if(state===1) return [sx+side*75*Math.sin(ph),sy+220];
+      if(side>0) return grip();
+      return [sx+dir*15,sy+215];};
+    const arm=(side,c1)=>{const a=hand(i,side),b=hand(i+1,side);const j=ik([sx,sy+15],[L(a[0],b[0],f),L(a[1],b[1],f)],130,120,dir);S(j,48,c1);return j[2];};
+    const leg=(side,c1)=>{const o=Math.sin(ph)*side;const foot=[x+side*30*(1-step)+o*95*step,GY-22-Math.max(0,Math.cos(ph)*side)*45*step];const j=ik([x,hy],foot,150,150,-dir);S(j,60,c1);S([[j[2][0]-12*dir,j[2][1]],[j[2][0]+38*dir,j[2][1]]],40,col.ink);};
+    const h2=arm(-1,shirtD); E(h2[0],h2[1],27,27,skin); leg(-1,mix(col.ink,col.paper,.15)); leg(1,mix(col.ink,col.paper,.3));
+    S([[x,hy-10],[sx,sy]],112,shirt);
+    P([[sx-42+dir*14,sy+20],[sx+42+dir*14,sy+20],[x+60+dir*8,hy+75],[x-60+dir*8,hy+75]],white); R(x-30+dir*14,hy-15,60,45,whiteD); S([[x-55,hy-55],[x+55,hy-55]],16,whiteD);
+    E(hdx,hdy,72,72,skin); E(hdx+32*dir,hdy-5,12,13,col.ink); E(hdx+68*dir,hdy+14,16,14,skin); S([[hdx+15*dir,hdy+36],[hdx+42*dir,hdy+32]],9,col.ink);
+    R(hdx-55,hdy-140,110,88,white); E(hdx-40,hdy-145,44,42,white); E(hdx+40,hdy-145,44,42,white); E(hdx,hdy-160,50,48,white); R(hdx-58,hdy-78,116,24,whiteD);
+    if(st>0) for(let n=0;n<6;n++){const u=(n/6+t*.25)%1;E(-330+Math.sin(u*7+n)*40,105-u*260*st,(18+u*26)*st,(18+u*26)*st,white,.75*(1-u*.7)*st);}
+    const tipH=[L(-300,stirH[0],stir),L(40,stirH[1],stir)];
+    S([[-345+wob*stir,125],tipH],24,wood);
+    const glass=mix(col.paper,col.second,.15), quad=(u,v,w,h,c1)=>P([rot(u,v),rot(u+w,v),rot(u+w,v+h),rot(u,v+h)],c1);
+    E(340,-170,95,10,col.ink,.25*(1-jq));
+    quad(-100,-70,200,160,glass); quad(72,-70,28,160,mix(glass,col.ink,.18)); quad(-80,-92,160,26,col.accent); quad(-80,-74,160,8,mix(col.accent,col.ink,.35));
+    quad(-92,-52,184,126,col.paper);
+    const fs=Math.max(46,42/k), label=String(p.label);
+    let lines=[label];
+    if(label.length>7){let cut=-1;for(let n=1;n<label.length-1;n++)if(label[n]===" "&&(cut<0||Math.abs(n-label.length/2)<Math.abs(cut-label.length/2)))cut=n;
+      if(cut<0&&label.length>10)cut=Math.ceil(label.length/2);
+      if(cut>0)lines=[label.slice(0,cut).trim(),label.slice(cut).trim()];}
+    lines.forEach((l,n)=>{const q=rot(0,11+(n-(lines.length-1)/2)*fs*1.1);out.push({t:"t",x:q[0],y:q[1],str:l,fs,mw:172,f:col.ink,ang});});
+    const h1=arm(1,shirt); E(h1[0],h1[1],28,28,skin);
+    const g=cl((s-3.5)*2);
+    if(g>0){const m=rot(0,-96);for(let n=0;n<9;n++){const u=(n/9+t*.9)%1;E(L(m[0],-330,u)+((n%3)-1)*10,L(m[1],128,u*u),12*g,12*g,white);}}
+    const name=String(p.name), tfs=Math.max(48,42/k), tw=Math.min(420,name.length*tfs*.6+44);
+    const tx=Math.max(-475+tw/2,Math.min(475-tw/2,hdx)), ty=hdy-240;
+    R(tx-tw/2,ty-tfs*.75+7,tw,tfs*1.5,mix(col.paper,col.ink,.4)); R(tx-tw/2,ty-tfs*.75,tw,tfs*1.5,col.paper);
+    out.push({t:"t",x:tx,y:ty,str:name,fs:tfs,mw:tw-28,f:col.ink});
+    return {out,k,s,hx:x};
+  }
+  return {
+    draw(c,p,kit){const {out,k}=build(p);c.save();c.translate(p.x,p.y);c.scale(k,k);c.lineCap="round";c.lineJoin="round";
+      for(const o of out){c.globalAlpha=o.a===undefined?1:o.a;c.fillStyle=o.f;c.strokeStyle=o.f;c.beginPath();
+        if(o.t==="p"){o.pts.forEach((q,n)=>n?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill();}
+        else if(o.t==="s"){c.lineWidth=o.w;o.pts.forEach((q,n)=>n?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke();}
+        else if(o.t==="e"){c.ellipse(o.x,o.y,o.rx,o.ry,0,0,Math.PI*2);c.fill();}
+        else{c.save();c.translate(o.x,o.y);c.rotate(o.ang||0);c.font="bold "+o.fs+"px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(o.str,0,0,o.mw);c.restore();}}
+      c.restore();},
+    box(p){const {out,k}=build(p);let a=1e9,b=1e9,d=-1e9,e=-1e9;const add=(x,y,rx,ry)=>{a=Math.min(a,x-rx);b=Math.min(b,y-ry);d=Math.max(d,x+rx);e=Math.max(e,y+ry);};
+      for(const o of out){if(o.a!==undefined&&o.a<=.001)continue;if(o.pts)o.pts.forEach(q=>add(q[0],q[1],(o.w||0)/2,(o.w||0)/2));else if(o.t==="e")add(o.x,o.y,o.rx,o.ry);}
+      return [p.x+a*k,p.y+b*k,p.x+d*k,p.y+e*k];},
+    report(p){const b=build(p);return {state:names[Math.round(b.s)],anchors:{feet:[p.x+b.hx*b.k,p.y+GY*b.k]}};}
+  };
+})();
+=== student
+// 1 STATES: 0 walks in with a book; 1 sitting on a chair at a desk with a lamp; 2 bent over the open book; 3 head on folded arms with z letters; 4 upright, eyes open, lit bulb.
+// 2 MOVES: x, hips, lean, head, hands, book place and opening, eyelids, folded arms, z fade and bulb size glide; half way: mid stride, half seated, book half open, head half down, head half up with bulb growing.
+// 3 BOX: about 85-95% of slot width, 65-85% of height; box(p) is the union of the bounds of the same shapes draw paints.
+// 4 ANCHORS: feet = slot centre + scale * (point between the two shoes, floor y).
+// 5 INPUTS: only the name; tag width is capped, text is squeezed to fit, tag clamped inside the slot.
+// 6 LEAST SIZES: text and z >= 42 px; eyes and lamp parts >= 24 px.
+// 7 DEPTH: student, chair, desk, lamp, book and bulb have two tones, floor shadows, and edges, pages or filament.
+// 8 EDGES: tag, z letters and bulb could leave; x positions are clamped and their heights stay below the slot top.
+KINDS["student"] = (function(){
+  const cl=v=>Math.max(0,Math.min(1,v)), L=(a,b,f)=>a+(b-a)*f, names=["coming","sitting","reading","asleep","idea"], GY=460;
+  const mix=(a,b,f)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));const A=h(a),B=h(b);return "rgb("+A.map((v,i)=>Math.round(L(v,B[i],f))).join(",")+")";};
+  function ik(a,b,l1,l2,bend){let dx=b[0]-a[0],dy=b[1]-a[1];const g=Math.atan2(dy,dx),d=Math.max(Math.abs(l1-l2)+1,Math.min(l1+l2-.1,Math.hypot(dx,dy)));const A=Math.acos((l1*l1+d*d-l2*l2)/(2*l1*d))*bend;return [a,[a[0]+l1*Math.cos(g+A),a[1]+l1*Math.sin(g+A)],[a[0]+d*Math.cos(g),a[1]+d*Math.sin(g)]];}
+  function build(p){
+    const k=Math.min(p.w/960,p.h/1100), col=p.col, out=[], t=p.t||0;
+    const P=(pts,f,a)=>out.push({t:"p",pts,f,a}), S=(pts,w,f,a)=>out.push({t:"s",pts,w,f,a}), E=(x,y,rx,ry,f,a)=>out.push({t:"e",x,y,rx,ry,f,a});
+    const R=(x,y,w,h,f,a)=>P([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],f,a);
+    const s=cl(p.s/4)*4, i=Math.min(3,Math.floor(s)), r=s-i, f=r*r*(3-2*r), at=v=>L(v[i],v[i+1],f);
+    const x=at([-290,-80,-80,-80,-80]), step=at([1,0,0,0,0])+(i===0?Math.sin(Math.PI*r)*.4:0), sit=at([0,1,1,1,1]);
+    const lean=at([.06,.05,.45,.95,0]), ph=Math.PI/2+(x+290)/45;
+    const hy=L(GY-290+12,GY-175,sit), sx=x+230*Math.sin(lean), sy=hy-230*Math.cos(lean);
+    const hdx=sx+at([8,8,62,112,0]), hdy=sy+at([-100,-100,-78,-22,-100]);
+    const sleep=cl(1-Math.abs(s-3)*1.25), open=cl(Math.abs(s-3)*2-.4);
+    const skin=mix(col.paper,col.accent,.35), shirt=col.second, shirtD=mix(col.second,col.ink,.3), wood=mix(col.third,col.ink,.2), woodD=mix(col.third,col.ink,.45), hair=mix(col.ink,col.accent,.25);
+    E(-90,GY+8,115,16,col.ink,.22); E(240,GY+8,230,20,col.ink,.22);
+    R(-185,110,30,350,woodD); R(-185,290,190,30,wood); R(-30,320,24,140,woodD); R(-195,110,50,100,wood);
+    R(70,235,30,225,woodD); R(410,235,30,225,woodD); R(40,210,430,36,wood); R(40,210,430,10,col.third);
+    const lit=cl(s);
+    E(410,100,90,110,col.paper,.14*lit);
+    R(385,190,70,20,col.ink); S([[420,192],[448,110],[412,62]],24,mix(col.ink,col.paper,.25)); P([[375,35],[425,35],[462,100],[338,100]],col.accent); P([[415,35],[425,35],[462,100],[430,100]],mix(col.accent,col.ink,.3)); E(400,102,30,14,col.paper);
+    const swing=side=>[sx+side*70*Math.sin(ph),sy+220];
+    const hands=[
+      [swing(-1),[x+105,hy-75]],
+      [[x+100,hy-15],[110,195]],
+      [[120,200],[190,198]],
+      [[270,190],[130,192]],
+      [[x+95,hy-10],[110,195]]];
+    const arm=(n,c1)=>{const a=hands[i][n],b=hands[i+1][n];const j=ik([sx,sy+15],[L(a[0],b[0],f),L(a[1],b[1],f)],130,120,1);S(j,46,c1);E(j[2][0],j[2][1],26,26,skin);};
+    const feet=[];
+    const leg=(side,c1)=>{const o=Math.sin(ph)*side;const walk=[x+o*95*step+side*25*(1-step),GY-22-Math.max(0,Math.cos(ph)*side)*45*step];
+      const foot=[L(walk[0],x+150+side*30,sit),L(walk[1],GY-22,sit)];const j=ik([x,hy],foot,150,150,-1);feet.push(j[2][0]);S(j,58,c1);S([[j[2][0]-10,j[2][1]],[j[2][0]+38,j[2][1]]],40,col.ink);};
+    arm(0,shirtD); leg(-1,mix(col.ink,col.paper,.15)); leg(1,mix(col.ink,col.paper,.3));
+    S([[x,hy-10],[sx,sy]],108,shirt); S([[x-32,hy-20],[sx-32,sy+10]],28,shirtD);
+    const q=cl(s), qe=q*q*(3-2*q), bx=L(x+105,at([150,150,185,365,190]),qe), by=L(hy-90,196,qe), op=cl(s-1);
+    const tilt=1-qe;
+    if(op<1){R(bx-50,by-18-45*tilt,100,30+90*tilt,col.accent,1-op);R(bx-42,by-2+35*tilt,88,10,col.paper,1-op);}
+    if(op>0){const w=L(50,95,op);S([[bx-w,by+8],[bx,by+14],[bx+w,by+8]],18,col.accent,op);P([[bx-w,by-10*op],[bx,by+8],[bx,by-6],[bx-w+8,by-26*op]],col.paper,op);P([[bx,by+8],[bx+w,by-10*op],[bx+w-8,by-26*op],[bx,by-6]],mix(col.paper,col.ink,.12),op);}
+    if(sleep>0){S([[180-60*sleep,193],[180+110*sleep,193]],40*sleep,shirt);S([[190,205],[190+90*sleep,205]],22*sleep,shirtD);E(180+120*sleep,194,24*sleep,20*sleep,skin);}
+    E(hdx,hdy,72,72,skin);
+    E(hdx-12,hdy-35,76,48,hair); E(hdx-48,hdy-2,34,52,hair); E(hdx-8,hdy-58,38,15,mix(hair,col.paper,.2));
+    if(open>.05)E(hdx+36,hdy-2,12,13*open,col.ink);
+    if(open<1)S([[hdx+22,hdy+1],[hdx+36,hdy+9],[hdx+50,hdy+1]],8,col.ink,1-open);
+    E(hdx+68,hdy+16,16,14,skin); S([[hdx+20,hdy+38],[hdx+44,hdy+35]],9,col.ink);
+    arm(1,shirt);
+    const fs=Math.max(48,42/k), name=String(p.name), tw=Math.min(420,name.length*fs*.6+44);
+    const tx=Math.max(-475+tw/2,Math.min(475-tw/2,hdx)), ty=hdy-175;
+    R(tx-tw/2,ty-fs*.75+7,tw,fs*1.5,mix(col.paper,col.ink,.4)); R(tx-tw/2,ty-fs*.75,tw,fs*1.5,col.paper);
+    out.push({t:"t",x:tx,y:ty,str:name,fs,mw:tw-28,f:col.ink});
+    const z=cl(1-Math.abs(s-3)*2.5);
+    if(z>0)for(let n=0;n<3;n++)out.push({t:"t",x:Math.min(440,hdx+60+n*55),y:ty-fs*1.5-n*fs*1.15+Math.sin(t*2+n)*5,str:"z",fs:fs*(1+n*.15),mw:fs*1.2,f:col.paper,a:z});
+    const b=cl((s-3.4)/.6);
+    if(b>0){const g=b*(1+.25*Math.sin(Math.PI*b)), cx=hdx, cy=ty-165, yel=mix(col.third,col.paper,.45);
+      E(cx,cy,92*g,92*g,yel,.25*b);
+      for(let n=0;n<7;n++){const a=Math.PI*(.85+n*.217);S([[cx+Math.cos(a)*76*g,cy+Math.sin(a)*76*g],[cx+Math.cos(a)*108*g,cy+Math.sin(a)*108*g]],24*g,yel);}
+      E(cx,cy,56*g,56*g,yel); E(cx-18*g,cy-18*g,15*g,18*g,col.paper); S([[cx-16*g,cy+30*g],[cx-10*g,cy],[cx,cy+14*g],[cx+10*g,cy],[cx+16*g,cy+30*g]],8*g,col.accent);
+      R(cx-27*g,cy+48*g,54*g,40*g,mix(col.ink,col.paper,.45)); S([[cx-27*g,cy+68*g],[cx+27*g,cy+68*g]],8*g,col.ink);}
+    return {out,k,s,fx:(feet[0]+feet[1])/2};
+  }
+  return {
+    draw(c,p,kit){const {out,k}=build(p);c.save();c.translate(p.x,p.y);c.scale(k,k);c.lineCap="round";c.lineJoin="round";
+      for(const o of out){c.globalAlpha=o.a===undefined?1:o.a;c.fillStyle=o.f;c.strokeStyle=o.f;c.beginPath();
+        if(o.t==="p"){o.pts.forEach((q,n)=>n?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill();}
+        else if(o.t==="s"){c.lineWidth=o.w;o.pts.forEach((q,n)=>n?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke();}
+        else if(o.t==="e"){c.ellipse(o.x,o.y,o.rx,o.ry,0,0,Math.PI*2);c.fill();}
+        else{c.font="bold "+o.fs+"px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(o.str,o.x,o.y,o.mw);}}
+      c.restore();},
+    box(p){const {out,k}=build(p);let a=1e9,b=1e9,d=-1e9,e=-1e9;const add=(x,y,rx,ry)=>{a=Math.min(a,x-rx);b=Math.min(b,y-ry);d=Math.max(d,x+rx);e=Math.max(e,y+ry);};
+      for(const o of out){if(o.a!==undefined&&o.a<=.001)continue;if(o.pts)o.pts.forEach(q=>add(q[0],q[1],(o.w||0)/2,(o.w||0)/2));else if(o.t==="e")add(o.x,o.y,o.rx,o.ry);else add(o.x,o.y,Math.min(o.mw,o.str.length*o.fs*.6)/2,o.fs/2);}
+      return [p.x+a*k,p.y+b*k,p.x+d*k,p.y+e*k];},
+    report(p){const b=build(p);return {state:names[Math.round(b.s)],anchors:{feet:[p.x+b.fx*b.k,p.y+GY*b.k]}};}
+  };
+})();

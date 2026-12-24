@@ -1,0 +1,64 @@
+{
+ "base": "calm",
+ "change": {
+  "colours": {
+   "text": "#FFFFFF",
+   "edge": "#A81C42",
+   "accent": "#FFB637",
+   "accent text": "#3A0A18",
+   "second": "#B07BE0",
+   "paper": "#FFF6EC",
+   "ink": "#3A0A18",
+   "good": "#5E9B45",
+   "bad": "#C9252C"
+  },
+  "type": {
+   "font": "georgiaz.ttf",
+   "loud": "palab.ttf",
+   "quiet": "georgiaz.ttf",
+   "swell": 0.03,
+   "rim": "#C9252C"
+  },
+  "motion": {
+   "in": "soft",
+   "out": "soft",
+   "in_frames": 10,
+   "out_frames": 8
+  },
+  "surface": {
+   "window": "line"
+  },
+  "turns": {
+   "jump": "cut",
+   "take": "cut",
+   "insert": "cut",
+   "leave": "cut",
+   "speed": "cut",
+   "every": 6
+  },
+  "captions": {
+   "font": "georgiaz.ttf",
+   "size": 56,
+   "words": 6,
+   "lines": 2,
+   "stress": "none",
+   "ground": "none",
+   "edge": 0.06,
+   "arrive": "group fade",
+   "max_chars": 28
+  },
+  "limits": {
+   "moves_a_minute": [
+    0,
+    10
+   ],
+   "still_at_most": 12
+  },
+  "finish": {
+   "grain": 0,
+   "contrast": 1.0,
+   "saturation": 1.0,
+   "vignette": 0
+  }
+ }
+}

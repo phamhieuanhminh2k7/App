@@ -1,0 +1,4 @@
+FILE camera.json (JSON, no comments)
+{"keys":[{"t":0,"x":<world x in the middle of the screen>,"y":..,"zoom":<screen pixels per world unit>}, ...]}
+Between keys the camera glides evenly. The screen shows 1080/zoom by 1920/zoom world units around x,y.
+zoom 0.5 shows 2160 x 3840 units; zoom 1.0 shows 1080 x 1920.

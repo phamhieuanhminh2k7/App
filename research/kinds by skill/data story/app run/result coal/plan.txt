@@ -1,0 +1,24 @@
+**Finding:** UK coal's share fell from 39 in 2012 to 9 in 2016, after having bounced back above gas. In the single step from 2015 to 2016, gas jumped while wind slipped.
+
+**How (sums and checks):**
+- Four years = 2016 - 2012.
+- One year = 2016 - 2015.
+- Coal 2015 to 2016: 22.39 to 9.04 (down).
+- Gas 2015 to 2016: 29.47 to 42.20 (up).
+- Wind 2015 to 2016: 11.88 to 10.96 (down slightly).
+- "One unit in a thousand": 0.113% = 1.13 per 1,000.
+- Distinct values spoken, besides years and time spans: 39, 9, 65, 22, 42, 29 and one in a thousand (7).
+
+**Line by line:**
+- **Line 1:** thirty-nine = coal 2012, 39.24; nine = coal 2016, 9.04; "four years" = 2016 - 2012. Picture: coal dropping from 2012 to 2016.
+- **Line 2:** nineteen ninety = year 1990; sixty-five = coal 1990, 64.56. "Gas barely showed" = gas 1990, 1.56. Picture: coal and gas in 1990.
+- **Line 3:** two thousand = year 2000. "Flipped" = gas 2000, 39.27, above coal 2000, 31.81 (in 1990 and 1995 coal was above gas). Picture: the coal and gas lines crossing.
+- **Line 4:** twenty twelve = year 2012. "Bounced back, led gas again" = coal 2012, 39.24, above gas 2012, 27.53 (gas was ahead in 2000, 2005 and 2010). Picture: coal back above gas.
+- **Line 5:** twenty-two = coal 2015, 22.39; twenty fifteen = year 2015; nine = coal 2016, 9.04; "one year later" = 2016. Picture: coal falling.
+- **Line 6:** no number. The riddle is about the step from 2015 to 2016. Picture: coal's drop, with the other lines held back so the answer isn't shown.
+- **Line 7:** "wind slipped" = wind 2015, 11.88, to wind 2016, 10.96; forty-two = gas 2016, 42.20 (from 29.47 in 2015). Picture: wind and gas, 2015 to 2016.
+- **Line 8:** twenty twenty-five = year 2025; twenty-nine = wind 2025, 29.37; "nearly matching gas" = gas 2025, 31.10. Picture: wind rising from 2016 to 2025, next to gas.
+- **Line 9:** no number. It comes from "unsure": the figures are the share of electricity made in the UK, not of all energy and not counting imports. No cause is given.
+- **Line 10:** twenty twenty-five = year 2025; "one unit in a thousand" = coal 2025, 0.113. Picture: the end of the coal line, just above zero.
+
+**For the charts:** coal, wind and gas do not add to 100, so don't draw them as a full pie. The table has gaps between years, so plot only the listed points. The 2025 values may be revised.

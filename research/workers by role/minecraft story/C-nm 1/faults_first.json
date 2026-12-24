@@ -1,0 +1,50 @@
+[
+ [
+  "words",
+  "too-many-words",
+  "1",
+  "line 1: 15 words in 3.1 s"
+ ],
+ [
+  "words",
+  "too-many-words",
+  "2",
+  "line 2: 9 words in 1.8 s"
+ ],
+ [
+  "words",
+  "too-many-words",
+  "3",
+  "line 3: 10 words in 2.6 s"
+ ],
+ [
+  "words",
+  "too-many-words",
+  "4",
+  "line 4: 10 words in 3.4 s"
+ ],
+ [
+  "words",
+  "too-many-words",
+  "5",
+  "line 5: 12 words in 2.4 s"
+ ],
+ [
+  "words",
+  "too-many-words",
+  "6",
+  "line 6: 11 words in 3.4 s"
+ ],
+ [
+  "move",
+  "beat1",
+  "pip",
+  "beat 1: Pip does not come up to Mara (within 1.8 blocks) in the first 6.5 seconds"
+ ],
+ [
+  "camera",
+  "too-small",
+  "line6 hale",
+  "line 6: hale is too small in the picture (camera too far)"
+ ]
+]

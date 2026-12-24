@@ -1,0 +1,48 @@
+{
+ "name": "E1",
+ "cfg": {
+  "set": "E"
+ },
+ "first_faults": 1,
+ "first_seconds": 36.0,
+ "made_faults": 1,
+ "made_types": {
+  "does not build": 1
+ },
+ "first_types": {
+  "does not build": 1
+ },
+ "making_seconds": 58.7,
+ "making": {
+  "calls": 10,
+  "dollars": 0.03301788,
+  "manager": 0.023084,
+  "seconds_work": 86.72,
+  "max_in": 3621,
+  "cache_read": 16958
+ },
+ "review": "{\"ok\": false, \"role\": \"colour\", \"what\": \"Replace the non-existent colour 'coral' with 'accent', keeping strong contrast against its ground.\"}",
+ "fix_seconds": 8.2,
+ "fix": {
+  "calls": 2,
+  "dollars": 0.00289594,
+  "manager": 0.001828,
+  "seconds_work": 8.18,
+  "max_in": 3790,
+  "cache_read": 1944
+ },
+ "fix_faults": 1,
+ "fix_applied": true,
+ "fix_roles": [
+  "colour"
+ ],
+ "changed_elsewhere": 0,
+ "log": [
+  "first: 1 faults",
+  "make_repair1: 1 faults",
+  "make_repair2: 1 faults",
+  "after_look: 1 faults",
+  "after_look_repair1: 1 faults",
+  "fix: 1 faults"
+ ]
+}

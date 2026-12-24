@@ -1,0 +1,78 @@
+{
+ "front": {
+  "file": "grey-phone-blank-screen.png",
+  "picture": [
+   700,
+   1024
+  ],
+  "stands": [
+   316.9,
+   964.1
+  ],
+  "object": [
+   74,
+   24,
+   561,
+   964
+  ],
+  "faces": "almost straight at the viewer, a little to the left",
+  "corners": {
+   "screen": [
+    [
+     109.6,
+     54.9
+    ],
+    [
+     521.8,
+     58.7
+    ],
+    [
+     512.7,
+     936.4
+    ],
+    [
+     118.7,
+     921.8
+    ]
+   ]
+  }
+ },
+ "turned": {
+  "file": "grey-phone-blank-screen-turned.png",
+  "picture": [
+   580,
+   1024
+  ],
+  "stands": [
+   290.7,
+   917.0
+  ],
+  "object": [
+   79,
+   24,
+   491,
+   956
+  ],
+  "faces": "three quarters, turned to the right",
+  "corners": {
+   "screen": [
+    [
+     133.1,
+     89.4
+    ],
+    [
+     461.1,
+     56.8
+    ],
+    [
+     451.3,
+     847.9
+    ],
+    [
+     142.6,
+     924.4
+    ]
+   ]
+  }
+ }
+}

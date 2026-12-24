@@ -1,0 +1,1 @@
+All three phrases match the director's line breaks. Phrase 12 splits into 'A little today.' and 'A little another day.', phrase 14 into 'learning in one block,' and 'or spread out in time.', and phrase 20 into 'Open the book early.' and 'Close it.'. The tight and wide spacing the director asks for in phrase 14 is handled by code, so it is not checked here.

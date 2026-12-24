@@ -1,0 +1,27 @@
+{
+ "first": [
+  {
+   "k": "sync",
+   "t": "the bar nor.2025 does not rise on a word"
+  },
+  {
+   "k": "kit",
+   "t": "2.4-6.8 s: nothing changes for 4.4 s"
+  }
+ ],
+ "final": [],
+ "fixed": [
+  {
+   "k": "note",
+   "t": "2011 is still there"
+  },
+  {
+   "k": "note",
+   "t": "the narrator does not say twenty-two"
+  },
+  {
+   "k": "note",
+   "t": "the line chart does not start at 2015"
+  }
+ ]
+}

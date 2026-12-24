@@ -1,0 +1,1052 @@
+[
+ {
+  "id": 1,
+  "script": "1",
+  "m": 1,
+  "words": "For two years I was the only one",
+  "kind": "picture or nothing",
+  "A": "stays on the speaker",
+  "B": "word_behind: giant word 'only' stands behind the speaker, alone",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 2,
+  "script": "1",
+  "m": 1,
+  "words": "For two years I was the only one",
+  "kind": "slanted word",
+  "A": "-",
+  "B": "only",
+  "A_is": "opus"
+ },
+ {
+  "id": 3,
+  "script": "1",
+  "m": 1,
+  "words": "For two years I was the only one",
+  "kind": "huge word",
+  "A": "only",
+  "B": "-",
+  "A_is": "opus"
+ },
+ {
+  "id": 4,
+  "script": "1",
+  "m": 2,
+  "words": "who knew how anything worked.",
+  "kind": "slanted word",
+  "A": "worked",
+  "B": "anything",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 5,
+  "script": "1",
+  "m": 3,
+  "words": "Every question came to me.",
+  "kind": "idea",
+  "A": "face_brackets: four brackets snap round his face, label 'me'",
+  "B": "head_labels: Labels join to his head one by one until everything hangs on him",
+  "A_is": "opus"
+ },
+ {
+  "id": 6,
+  "script": "1",
+  "m": 3,
+  "words": "Every question came to me.",
+  "kind": "slanted word",
+  "A": "question",
+  "B": "me",
+  "A_is": "opus"
+ },
+ {
+  "id": 7,
+  "script": "1",
+  "m": 7,
+  "words": "I thought that made me important.",
+  "kind": "picture or nothing",
+  "A": "stays on the speaker",
+  "B": "speaker_page: speaker cut out on the light page, giant blue 'important' behind his head",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 8,
+  "script": "1",
+  "m": 7,
+  "words": "I thought that made me important.",
+  "kind": "slanted word",
+  "A": "thought",
+  "B": "important",
+  "A_is": "opus"
+ },
+ {
+  "id": 9,
+  "script": "1",
+  "m": 7,
+  "words": "I thought that made me important.",
+  "kind": "huge word",
+  "A": "important",
+  "B": "-",
+  "A_is": "opus"
+ },
+ {
+  "id": 10,
+  "script": "1",
+  "m": 7,
+  "words": "I thought that made me important.",
+  "kind": "way in",
+  "A": "whip (speaker_page)",
+  "B": "cut (talk)",
+  "A_is": "opus"
+ },
+ {
+  "id": 11,
+  "script": "1",
+  "m": 8,
+  "words": "It actually made me a bottleneck.",
+  "kind": "idea",
+  "A": "speaker_page: He is cut out on the page with BOTTLENECK huge behind his head",
+  "B": "word_behind: back in the dark room, giant 'bottleneck' behind him",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 12,
+  "script": "1",
+  "m": 8,
+  "words": "It actually made me a bottleneck.",
+  "kind": "slanted word",
+  "A": "-",
+  "B": "actually",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 13,
+  "script": "1",
+  "m": 9,
+  "words": "I couldn't take a holiday,",
+  "kind": "picture or nothing",
+  "A": "stays on the speaker",
+  "B": "still_place: a dim office full of desks he cannot leave [desk-with-computer]",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 14,
+  "script": "1",
+  "m": 12,
+  "words": "Every time somebody asked me a question,",
+  "kind": "picture or nothing",
+  "A": "shape_of_many: many tiny grey figures gather into one question mark [standing-man]",
+  "B": "stays on the speaker",
+  "A_is": "opus"
+ },
+ {
+  "id": 15,
+  "script": "1",
+  "m": 12,
+  "words": "Every time somebody asked me a question,",
+  "kind": "slanted word",
+  "A": "Every",
+  "B": "question",
+  "A_is": "opus"
+ },
+ {
+  "id": 16,
+  "script": "1",
+  "m": 12,
+  "words": "Every time somebody asked me a question,",
+  "kind": "way in",
+  "A": "cut (talk)",
+  "B": "whip (shape_of_many)",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 17,
+  "script": "1",
+  "m": 13,
+  "words": "I wrote the answer down, once.",
+  "kind": "idea",
+  "A": "word_behind: giant 'once' lands behind the speaker",
+  "B": "one_object: A single first sheet lands on the bare page under a huge 'once' [pile-of-paper]",
+  "A_is": "opus"
+ },
+ {
+  "id": 18,
+  "script": "1",
+  "m": 13,
+  "words": "I wrote the answer down, once.",
+  "kind": "slanted word",
+  "A": "answer",
+  "B": "wrote",
+  "A_is": "opus"
+ },
+ {
+  "id": 19,
+  "script": "1",
+  "m": 13,
+  "words": "I wrote the answer down, once.",
+  "kind": "way in",
+  "A": "cut (word_behind)",
+  "B": "flash (one_object)",
+  "A_is": "opus"
+ },
+ {
+  "id": 20,
+  "script": "1",
+  "m": 15,
+  "words": "By month six we had two hundred pages,",
+  "kind": "idea",
+  "A": "object_row: piles of paper arrive in a row under a huge 200 [pile-of-paper]",
+  "B": "one_object: The same paper, now grown into a high pile under a giant 200 [pile-of-paper]",
+  "A_is": "opus"
+ },
+ {
+  "id": 21,
+  "script": "1",
+  "m": 15,
+  "words": "By month six we had two hundred pages,",
+  "kind": "slanted word",
+  "A": "-",
+  "B": "pages",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 22,
+  "script": "1",
+  "m": 15,
+  "words": "By month six we had two hundred pages,",
+  "kind": "huge word",
+  "A": "hundred",
+  "B": "-",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 23,
+  "script": "1",
+  "m": 15,
+  "words": "By month six we had two hundred pages,",
+  "kind": "way in",
+  "A": "whip (object_row)",
+  "B": "cut (one_object)",
+  "A_is": "opus"
+ },
+ {
+  "id": 24,
+  "script": "1",
+  "m": 16,
+  "words": "and my phone went quiet.",
+  "kind": "picture or nothing",
+  "A": "stays on the speaker",
+  "B": "one_object: one phone stands still, its screen goes dark [phone-blank-screen]",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 25,
+  "script": "1",
+  "m": 16,
+  "words": "and my phone went quiet.",
+  "kind": "slanted word",
+  "A": "quiet",
+  "B": "-",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 26,
+  "script": "1",
+  "m": 16,
+  "words": "and my phone went quiet.",
+  "kind": "huge word",
+  "A": "-",
+  "B": "quiet",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 27,
+  "script": "1",
+  "m": 17,
+  "words": "A new hire used to need three weeks.",
+  "kind": "way in",
+  "A": "cut (counting_card)",
+  "B": "blur (counting_card)",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 28,
+  "script": "1",
+  "m": 19,
+  "words": "Your memory does not grow",
+  "kind": "picture or nothing",
+  "A": "words_beside: The hard truth stacks beside his head, the denial plainly readable",
+  "B": "stays on the speaker",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 29,
+  "script": "1",
+  "m": 19,
+  "words": "Your memory does not grow",
+  "kind": "slanted word",
+  "A": "grow",
+  "B": "not",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 30,
+  "script": "1",
+  "m": 20,
+  "words": "with your company.",
+  "kind": "idea",
+  "A": "one_object: one office tower rises beside the huge word 'company' [office-tower]",
+  "B": "words_beside (goes on): The hard truth stacks beside his head, the denial plainly readable",
+  "A_is": "opus"
+ },
+ {
+  "id": 31,
+  "script": "1",
+  "m": 21,
+  "words": "A page does.",
+  "kind": "idea",
+  "A": "word_behind: giant 'page' stands behind the speaker",
+  "B": "one_object: The paper pile grows taller under one huge word, page [pile-of-paper]",
+  "A_is": "opus"
+ },
+ {
+  "id": 32,
+  "script": "1",
+  "m": 23,
+  "words": "and let it work while you sleep.",
+  "kind": "idea",
+  "A": "still_place: the dim office from the holiday line returns, desks empty, nobody there [desk-with-computer]",
+  "B": "still_place: A dim, empty room of paper piles, nobody there, holding still [pile-of-paper]",
+  "A_is": "opus"
+ },
+ {
+  "id": 33,
+  "script": "1",
+  "m": 23,
+  "words": "and let it work while you sleep.",
+  "kind": "huge word",
+  "A": "-",
+  "B": "sleep",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 34,
+  "script": "2",
+  "m": 2,
+  "words": "to anyone who asked.",
+  "kind": "idea",
+  "A": "one_object: a grey clay crowd stands under the huge word 'anyone' [crowd]",
+  "B": "shape_of_many: Many tiny grey figures gather into one question mark: anyone could ask.",
+  "A_is": "opus"
+ },
+ {
+  "id": 35,
+  "script": "2",
+  "m": 3,
+  "words": "It felt kind.",
+  "kind": "picture or nothing",
+  "A": "stays on the speaker",
+  "B": "words_beside: his words stacked beside his head, 'kind' slanted",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 36,
+  "script": "2",
+  "m": 4,
+  "words": "One Friday I added it up,",
+  "kind": "slanted word",
+  "A": "added",
+  "B": "up",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 37,
+  "script": "2",
+  "m": 5,
+  "words": "and we had given away",
+  "kind": "slanted word",
+  "A": "away",
+  "B": "-",
+  "A_is": "opus"
+ },
+ {
+  "id": 38,
+  "script": "2",
+  "m": 6,
+  "words": "a whole month of rent.",
+  "kind": "slanted word",
+  "A": "whole",
+  "B": "rent",
+  "A_is": "opus"
+ },
+ {
+  "id": 39,
+  "script": "2",
+  "m": 6,
+  "words": "a whole month of rent.",
+  "kind": "huge word",
+  "A": "rent",
+  "B": "month",
+  "A_is": "opus"
+ },
+ {
+  "id": 40,
+  "script": "2",
+  "m": 7,
+  "words": "So I put one price on the wall.",
+  "kind": "idea",
+  "A": "word_behind: the giant word 'price' stands on the wall behind him",
+  "B": "big_word: One huge serif 'price' stands alone and firm on the light page.",
+  "A_is": "opus"
+ },
+ {
+  "id": 41,
+  "script": "2",
+  "m": 7,
+  "words": "So I put one price on the wall.",
+  "kind": "way in",
+  "A": "whip (big_word)",
+  "B": "cut (word_behind)",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 42,
+  "script": "2",
+  "m": 8,
+  "words": "Same for my cousin,",
+  "kind": "idea",
+  "A": "pop_tags: Two matching tags by his head, cousin and stranger, treated the same.",
+  "B": "name_badges: two equal badges flip in, one for the cousin, one for the stranger [name-badge]",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 43,
+  "script": "2",
+  "m": 8,
+  "words": "Same for my cousin,",
+  "kind": "slanted word",
+  "A": "Same",
+  "B": "cousin",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 44,
+  "script": "2",
+  "m": 8,
+  "words": "Same for my cousin,",
+  "kind": "way in",
+  "A": "cut (pop_tags)",
+  "B": "whip (name_badges)",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 45,
+  "script": "2",
+  "m": 10,
+  "words": "People argued for about two weeks.",
+  "kind": "slanted word",
+  "A": "argued",
+  "B": "-",
+  "A_is": "opus"
+ },
+ {
+  "id": 46,
+  "script": "2",
+  "m": 10,
+  "words": "People argued for about two weeks.",
+  "kind": "way in",
+  "A": "flash (tangle_arrow)",
+  "B": "blur (tangle_arrow)",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 47,
+  "script": "2",
+  "m": 12,
+  "words": "The ones who only wanted it cheap left.",
+  "kind": "picture or nothing",
+  "A": "stays on the speaker",
+  "B": "one_object: A grey crowd walks off the page under the huge word 'cheap'. [crowd]",
+  "A_is": "opus"
+ },
+ {
+  "id": 48,
+  "script": "2",
+  "m": 12,
+  "words": "The ones who only wanted it cheap left.",
+  "kind": "slanted word",
+  "A": "-",
+  "B": "cheap",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 49,
+  "script": "2",
+  "m": 12,
+  "words": "The ones who only wanted it cheap left.",
+  "kind": "huge word",
+  "A": "-",
+  "B": "cheap",
+  "A_is": "opus"
+ },
+ {
+  "id": 50,
+  "script": "2",
+  "m": 12,
+  "words": "The ones who only wanted it cheap left.",
+  "kind": "way in",
+  "A": "cut (talk)",
+  "B": "whip (one_object)",
+  "A_is": "opus"
+ },
+ {
+  "id": 51,
+  "script": "2",
+  "m": 13,
+  "words": "Three of my best clients told me they",
+  "kind": "slanted word",
+  "A": "-",
+  "B": "best",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 52,
+  "script": "2",
+  "m": 15,
+  "words": "Now quoting takes one minute instead",
+  "kind": "idea",
+  "A": "giant_tiny: A tiny single figure marked one minute beside a towering paper pile marked afternoon. [pile-of-paper]",
+  "B": "counting_card: a card beside his face counts up to 1 minute and stops",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 53,
+  "script": "2",
+  "m": 15,
+  "words": "Now quoting takes one minute instead",
+  "kind": "slanted word",
+  "A": "minute",
+  "B": "-",
+  "A_is": "opus"
+ },
+ {
+  "id": 54,
+  "script": "2",
+  "m": 15,
+  "words": "Now quoting takes one minute instead",
+  "kind": "huge word",
+  "A": "one",
+  "B": "-",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 55,
+  "script": "2",
+  "m": 15,
+  "words": "Now quoting takes one minute instead",
+  "kind": "way in",
+  "A": "cut (counting_card)",
+  "B": "flash (giant_tiny)",
+  "A_is": "opus"
+ },
+ {
+  "id": 56,
+  "script": "2",
+  "m": 16,
+  "words": "of an afternoon.",
+  "kind": "picture or nothing",
+  "A": "giant_tiny (goes on): A tiny single figure marked one minute beside a towering paper pile marked afternoon. [pile-of-paper]",
+  "B": "stays on the speaker",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 57,
+  "script": "2",
+  "m": 16,
+  "words": "of an afternoon.",
+  "kind": "slanted word",
+  "A": "-",
+  "B": "afternoon",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 58,
+  "script": "3",
+  "m": 1,
+  "words": "My first hire was my friend.",
+  "kind": "picture or nothing",
+  "A": "name_badges: Two badges flip in side by side: the first hire is also the friend [name-badge]",
+  "B": "stays on the speaker",
+  "A_is": "opus"
+ },
+ {
+  "id": 59,
+  "script": "3",
+  "m": 2,
+  "words": "We opened at seven,",
+  "kind": "slanted word",
+  "A": "seven",
+  "B": "-",
+  "A_is": "opus"
+ },
+ {
+  "id": 60,
+  "script": "3",
+  "m": 4,
+  "words": "and we never wrote down",
+  "kind": "picture or nothing",
+  "A": "words_beside: The words stack beside his head, the unwritten part slanted",
+  "B": "stays on the speaker",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 61,
+  "script": "3",
+  "m": 4,
+  "words": "and we never wrote down",
+  "kind": "slanted word",
+  "A": "wrote",
+  "B": "never",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 62,
+  "script": "3",
+  "m": 5,
+  "words": "who did what.",
+  "kind": "idea",
+  "A": "words_beside (goes on): The words stack beside his head, the unwritten part slanted",
+  "B": "big_word: The huge word 'who' alone on the page, 'did what' small beside it",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 63,
+  "script": "3",
+  "m": 5,
+  "words": "who did what.",
+  "kind": "slanted word",
+  "A": "what",
+  "B": "-",
+  "A_is": "opus"
+ },
+ {
+  "id": 64,
+  "script": "3",
+  "m": 7,
+  "words": "Nobody did the taxes.",
+  "kind": "slanted word",
+  "A": "Nobody",
+  "B": "-",
+  "A_is": "opus"
+ },
+ {
+  "id": 65,
+  "script": "3",
+  "m": 7,
+  "words": "Nobody did the taxes.",
+  "kind": "way in",
+  "A": "flash (one_object)",
+  "B": "whip (one_object)",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 66,
+  "script": "3",
+  "m": 8,
+  "words": "Nobody called the supplier.",
+  "kind": "idea",
+  "A": "still_place: A dim empty place with a desk; nobody sits there to call [desk-with-computer]",
+  "B": "words_beside: The sentence stacks beside his head, 'Nobody' slanted again",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 67,
+  "script": "3",
+  "m": 8,
+  "words": "Nobody called the supplier.",
+  "kind": "slanted word",
+  "A": "called",
+  "B": "Nobody",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 68,
+  "script": "3",
+  "m": 9,
+  "words": "By spring the shelves were half empty",
+  "kind": "slanted word",
+  "A": "-",
+  "B": "half",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 69,
+  "script": "3",
+  "m": 9,
+  "words": "By spring the shelves were half empty",
+  "kind": "huge word",
+  "A": "-",
+  "B": "half",
+  "A_is": "opus"
+ },
+ {
+  "id": 70,
+  "script": "3",
+  "m": 12,
+  "words": "and the friend.",
+  "kind": "idea",
+  "A": "word_behind: The giant word friend stands behind him",
+  "B": "one_object: One clay man slides toward the page edge and stops just before leaving [standing-man]",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 71,
+  "script": "3",
+  "m": 12,
+  "words": "and the friend.",
+  "kind": "way in",
+  "A": "blur (one_object)",
+  "B": "cut (word_behind)",
+  "A_is": "opus"
+ },
+ {
+  "id": 72,
+  "script": "3",
+  "m": 13,
+  "words": "What saved us was one sheet of paper",
+  "kind": "slanted word",
+  "A": "sheet",
+  "B": "one",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 73,
+  "script": "3",
+  "m": 13,
+  "words": "What saved us was one sheet of paper",
+  "kind": "huge word",
+  "A": "paper",
+  "B": "sheet",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 74,
+  "script": "3",
+  "m": 14,
+  "words": "with two columns.",
+  "kind": "picture or nothing",
+  "A": "stays on the speaker",
+  "B": "big_word (goes on): The light page: one huge serif word paper, the rest small around it",
+  "A_is": "opus"
+ },
+ {
+  "id": 75,
+  "script": "3",
+  "m": 14,
+  "words": "with two columns.",
+  "kind": "slanted word",
+  "A": "-",
+  "B": "two",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 76,
+  "script": "3",
+  "m": 15,
+  "words": "His name, my name,",
+  "kind": "idea",
+  "A": "name_badges: The two badges return, now side by side like two column heads [name-badge]",
+  "B": "name_badges: Two badges flip in side by side like the two columns, each with six jobs",
+  "A_is": "opus"
+ },
+ {
+  "id": 77,
+  "script": "3",
+  "m": 15,
+  "words": "His name, my name,",
+  "kind": "slanted word",
+  "A": "-",
+  "B": "my",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 78,
+  "script": "3",
+  "m": 16,
+  "words": "six jobs each.",
+  "kind": "idea",
+  "A": "name_badges (goes on): Two badges flip in side by side like the two columns, each with six jobs",
+  "B": "tick_list: Six job lines tick quickly one after another",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 79,
+  "script": "3",
+  "m": 16,
+  "words": "six jobs each.",
+  "kind": "slanted word",
+  "A": "-",
+  "B": "six",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 80,
+  "script": "3",
+  "m": 17,
+  "words": "It is not romantic.",
+  "kind": "slanted word",
+  "A": "romantic",
+  "B": "not",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 81,
+  "script": "3",
+  "m": 18,
+  "words": "But you cannot be angry at someone",
+  "kind": "picture or nothing",
+  "A": "word_behind: The giant word 'angry' stands behind him",
+  "B": "stays on the speaker",
+  "A_is": "opus"
+ },
+ {
+  "id": 82,
+  "script": "3",
+  "m": 18,
+  "words": "But you cannot be angry at someone",
+  "kind": "slanted word",
+  "A": "-",
+  "B": "angry",
+  "A_is": "opus"
+ },
+ {
+  "id": 83,
+  "script": "3",
+  "m": 18,
+  "words": "But you cannot be angry at someone",
+  "kind": "huge word",
+  "A": "-",
+  "B": "angry",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 84,
+  "script": "3",
+  "m": 19,
+  "words": "for a job that was never theirs.",
+  "kind": "picture or nothing",
+  "A": "stays on the speaker",
+  "B": "words_beside: His face stays; the closing thought stacks beside him and holds still",
+  "A_is": "opus"
+ },
+ {
+  "id": 85,
+  "script": "3",
+  "m": 19,
+  "words": "for a job that was never theirs.",
+  "kind": "slanted word",
+  "A": "never",
+  "B": "theirs",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 86,
+  "script": "4",
+  "m": 1,
+  "words": "Every Monday we had a meeting that lasted two hours.",
+  "kind": "picture or nothing",
+  "A": "stays on the speaker",
+  "B": "words_beside: The sentence stacks beside his head, 'two' slanted",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 87,
+  "script": "4",
+  "m": 1,
+  "words": "Every Monday we had a meeting that lasted two hours.",
+  "kind": "slanted word",
+  "A": "two",
+  "B": "hours",
+  "A_is": "opus"
+ },
+ {
+  "id": 88,
+  "script": "4",
+  "m": 2,
+  "words": "Twelve people in one room.",
+  "kind": "idea",
+  "A": "speaker_army: Twelve grey figures stand in rows behind him with a giant 12 [standing-man]",
+  "B": "still_place: The dim meeting room packed with seated-height grey people, huge 12 over it [crowd]",
+  "A_is": "opus"
+ },
+ {
+  "id": 89,
+  "script": "4",
+  "m": 2,
+  "words": "Twelve people in one room.",
+  "kind": "way in",
+  "A": "blur (still_place)",
+  "B": "flash (speaker_army)",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 90,
+  "script": "4",
+  "m": 4,
+  "words": "I thought that was leadership.",
+  "kind": "idea",
+  "A": "speaker_page: He stands cut out on the page, giant blue 'leadership' behind his head",
+  "B": "big_word: One huge serif LEADERSHIP, small words 'I thought that was' round it",
+  "A_is": "opus"
+ },
+ {
+  "id": 91,
+  "script": "4",
+  "m": 4,
+  "words": "I thought that was leadership.",
+  "kind": "way in",
+  "A": "flash (big_word)",
+  "B": "whip (speaker_page)",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 92,
+  "script": "4",
+  "m": 5,
+  "words": "Then my designer asked what it cost.",
+  "kind": "picture or nothing",
+  "A": "stays on the speaker",
+  "B": "name_badges: One hanging badge flips in, reading 'designer' [name-badge]",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 93,
+  "script": "4",
+  "m": 7,
+  "words": "That is twenty four hours of work,",
+  "kind": "slanted word",
+  "A": "work",
+  "B": "-",
+  "A_is": "opus"
+ },
+ {
+  "id": 94,
+  "script": "4",
+  "m": 7,
+  "words": "That is twenty four hours of work,",
+  "kind": "way in",
+  "A": "cut (counting_card)",
+  "B": "blur (counting_card)",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 95,
+  "script": "4",
+  "m": 8,
+  "words": "every single week.",
+  "kind": "idea",
+  "A": "counting_card (goes on): Card beside his face climbs from 2 hours to 24 hours of work",
+  "B": "shape_of_many: Many tiny grey figures form one closed circle, week after week [standing-man]",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 96,
+  "script": "4",
+  "m": 8,
+  "words": "every single week.",
+  "kind": "slanted word",
+  "A": "-",
+  "B": "single",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 97,
+  "script": "4",
+  "m": 9,
+  "words": "We cut it to fifteen minutes,",
+  "kind": "idea",
+  "A": "word_behind: A giant 15 stands behind him",
+  "B": "counting_card: The card returns and drops from 120 to 15 minutes, red bar shrinking",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 98,
+  "script": "4",
+  "m": 9,
+  "words": "We cut it to fifteen minutes,",
+  "kind": "slanted word",
+  "A": "cut",
+  "B": "-",
+  "A_is": "opus"
+ },
+ {
+  "id": 99,
+  "script": "4",
+  "m": 9,
+  "words": "We cut it to fifteen minutes,",
+  "kind": "huge word",
+  "A": "fifteen",
+  "B": "-",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 100,
+  "script": "4",
+  "m": 10,
+  "words": "standing up.",
+  "kind": "way in",
+  "A": "whip (one_object)",
+  "B": "blur (one_object)",
+  "A_is": "opus"
+ },
+ {
+  "id": 101,
+  "script": "4",
+  "m": 11,
+  "words": "Each person says one thing that is stuck.",
+  "kind": "idea",
+  "A": "words_beside: The sentence stacked beside his head, 'stuck' slanted",
+  "B": "pop_tags: One single white tag, 'stuck', pops up by his head",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 102,
+  "script": "4",
+  "m": 11,
+  "words": "Each person says one thing that is stuck.",
+  "kind": "slanted word",
+  "A": "stuck",
+  "B": "one",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 103,
+  "script": "4",
+  "m": 12,
+  "words": "Everything else goes in a message.",
+  "kind": "way in",
+  "A": "blur (one_object)",
+  "B": "flash (one_object)",
+  "A_is": "opus"
+ },
+ {
+  "id": 104,
+  "script": "4",
+  "m": 15,
+  "words": "and the work starts before",
+  "kind": "slanted word",
+  "A": "work",
+  "B": "starts",
+  "A_is": "sonnet"
+ },
+ {
+  "id": 105,
+  "script": "4",
+  "m": 16,
+  "words": "the coffee is cold.",
+  "kind": "picture or nothing",
+  "A": "words_beside: The last words rest beside his head, 'cold' slanted, then all holds still",
+  "B": "stays on the speaker",
+  "A_is": "opus"
+ }
+]

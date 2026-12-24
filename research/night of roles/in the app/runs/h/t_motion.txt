@@ -1,0 +1,5 @@
+## part 1: enter
+{"12": "cut"}
+
+## part 1: act
+{"12": {"in": "drop", "do": "split", "of": "split"}}

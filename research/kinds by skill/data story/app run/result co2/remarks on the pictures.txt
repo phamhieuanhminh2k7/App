@@ -1,0 +1,14 @@
+## sheets_1 = sheet 1 1e7df85b.png
+Sheet 1 works. The hook shows one unnamed country towering over America, India, Russia and Japan, China is named only when the voice says it, and the jump back to 1990 is clearly marked. The numbers match the table, and nothing is cut off or overlapping.
+
+## sheets_2 = sheet 2 f02cf4fe.png
+This sheet works. The 1990 bars, the Russia and China comparison with America's level marked, and the China and America lines up to 2006 match what the voice says, and the numbers shown agree with the table. I saw only still pictures from about 10.7 to 21.5 seconds, so I have not judged the movement or the rest of the video.
+
+## sheets_3 = sheet 3 a4566465.png
+This sheet works: the numbers match the table, the India question does not give its answer away, and everything the voice mentions can be seen on a phone.
+
+## sheets_4 = sheet 4 6926ea68.png
+This sheet works. The numbers match the table, and each picture shows what the voice is saying as it says it: India passing Japan, Germany and Russia, America ending just below its 1990 level, and China at two and a half times America.
+
+## sheets_5 = sheet 5 effa7251.png
+This sheet works. The 2024 totals and China's 2024 against 1990 comparison match the table, the pictures follow the voice, and nothing is cut off or overlapping. One small point, not sent back: the totals chart from 45 to 49 seconds does not show that its figures are for 2024.

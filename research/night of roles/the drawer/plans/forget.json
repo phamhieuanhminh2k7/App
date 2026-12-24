@@ -1,0 +1,183 @@
+{
+ "palette": "blue",
+ "drawings": [
+  {
+   "name": "ice",
+   "what": "one big ice cube standing on a flat floor line",
+   "reuse": false,
+   "states": [
+    {
+     "name": "whole",
+     "seen": "a large sharp-cornered cube fills the middle, floor completely dry"
+    },
+    {
+     "name": "melted",
+     "seen": "only a small rounded lump is left, sitting in a wide flat puddle"
+    },
+    {
+     "name": "stronger",
+     "seen": "a cube clearly bigger than the first, with a very thick outline, no puddle"
+    },
+    {
+     "name": "slow-drip",
+     "seen": "the same bigger cube, one top corner rounded, a single drop beside it"
+    }
+   ],
+   "moves": "the cube sinks into a puddle, the puddle pulls up into a bigger cube, then one corner softens",
+   "label": "",
+   "at": [
+    [
+     0,
+     17,
+     "big"
+    ],
+    [
+     30,
+     45,
+     "big"
+    ],
+    [
+     70,
+     77,
+     "big"
+    ]
+   ],
+   "goes": [
+    [
+     1,
+     12
+    ],
+    [
+     2,
+     40
+    ],
+    [
+     3,
+     43
+    ],
+    [
+     1,
+     70
+    ],
+    [
+     2,
+     75
+    ]
+   ]
+  },
+  {
+   "name": "brain",
+   "what": "one large side-view brain with small simple shapes inside it",
+   "reuse": false,
+   "states": [
+    {
+     "name": "full",
+     "seen": "whole, uncracked brain packed with about ten small grey shapes and one bright star"
+    },
+    {
+     "name": "clearing",
+     "seen": "brain half empty, five grey shapes falling below it, star still inside"
+    },
+    {
+     "name": "clear",
+     "seen": "brain holds only the bright star, now larger, with no grey shapes anywhere"
+    }
+   ],
+   "moves": "grey shapes drop out of the bottom and vanish while the star stays and grows",
+   "label": "",
+   "at": [
+    [
+     18,
+     29,
+     "big"
+    ]
+   ],
+   "goes": [
+    [
+     1,
+     24
+    ],
+    [
+     2,
+     29
+    ]
+   ]
+  },
+  {
+   "name": "book",
+   "what": "one thick book seen from the front, with a plain cover",
+   "reuse": false,
+   "states": [
+    {
+     "name": "open",
+     "seen": "book lies wide open, two pale pages with plain grey lines"
+    },
+    {
+     "name": "closed",
+     "seen": "book is shut, one solid coloured cover, no pages facing us"
+    },
+    {
+     "name": "recalled",
+     "seen": "book still shut, a large glowing light bulb floating above it"
+    }
+   ],
+   "moves": "the right half swings over and shuts, then a bulb rises from the cover and lights",
+   "label": "",
+   "at": [
+    [
+     46,
+     59,
+     "low"
+    ]
+   ],
+   "goes": [
+    [
+     1,
+     53
+    ],
+    [
+     2,
+     59
+    ]
+   ]
+  },
+  {
+   "name": "days",
+   "what": "square calendar tiles, each filled tile showing one plain sun",
+   "reuse": false,
+   "states": [
+    {
+     "name": "waiting",
+     "seen": "one large empty square outline alone in the middle, no sun"
+    },
+    {
+     "name": "one-day",
+     "seen": "the same single large square, now filled, with a big sun inside"
+    },
+    {
+     "name": "week",
+     "seen": "seven smaller filled squares, each with a sun, stacked in rows of three, three, one"
+    }
+   ],
+   "moves": "a sun rises into the empty square, then the square shrinks and multiplies into seven",
+   "label": "",
+   "at": [
+    [
+     60,
+     69,
+     "big"
+    ]
+   ],
+   "goes": [
+    [
+     1,
+     63
+    ],
+    [
+     2,
+     69
+    ]
+   ]
+  }
+ ]
+}

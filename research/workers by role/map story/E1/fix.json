@@ -1,0 +1,30 @@
+{
+ "run": "E1",
+ "faults_before": 10,
+ "fix_done_before": false,
+ "manager_named": "geographer",
+ "looked": [
+  "geographer"
+ ],
+ "new_faults_after_one_role": 0,
+ "code_named": [],
+ "faults_after": 10,
+ "fix_done": false,
+ "fix_measures": [
+  {
+   "t": 12.1,
+   "wide": 2989,
+   "x": 540,
+   "y": 800
+  },
+  {
+   "t": 13.1,
+   "wide": 3043,
+   "x": 531,
+   "y": 811
+  }
+ ],
+ "seconds_fix": 21.8,
+ "fix_dollars": 0.00514,
+ "fix_manager_dollars": 0.00389
+}

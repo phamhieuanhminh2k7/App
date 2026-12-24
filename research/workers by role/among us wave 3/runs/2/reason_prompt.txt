@@ -1,0 +1,43 @@
+You give the meeting its reasons. Below is a sheet worked out by code: what really happened and who saw what. Invent nothing.
+KILL: TOBY in ENGINE at 14.9 s; lights off 12.7 to 16.9; body found 19.5.
+COULD REACH the kill room in time: MIRA, NOLA
+FACTS:
+F1 [found] NOLA found the body of TOBY in ENGINE.
+F2 [with_victim] MIRA was in one room with TOBY shortly before the dark.
+F3 [alone] Nobody was with MIRA when the lights went out.
+F4 [alone] Nobody was with NOLA when the lights went out.
+F5 [with_victim] REX was in one room with TOBY shortly before the dark.
+F6 [alone] Nobody was with REX when the lights went out.
+F7 [alone] Nobody was with SAGE when the lights went out.
+SECOND BY SECOND (room: who):
+  0  MEETROOM: MIRA,TOBY,NOLA,REX,SAGE
+  1  MEETROOM: MIRA,TOBY,NOLA,REX,SAGE
+  2  MEETROOM: MIRA,TOBY,NOLA,REX,SAGE
+  3  MEETROOM: MIRA,TOBY,NOLA,REX,SAGE
+  4  BRIDGE: MIRA; MEETROOM: TOBY,NOLA,REX,SAGE
+  5  BRIDGE: MIRA; corridor: TOBY; MEETROOM: NOLA,REX,SAGE
+  6  BRIDGE: MIRA,TOBY; corridor: NOLA; MEETROOM: REX,SAGE
+  7  BRIDGE: MIRA,TOBY,REX; LAB: NOLA; MEETROOM: SAGE
+  8  BRIDGE: MIRA,TOBY; LAB: NOLA; STORAGE: REX; MEETROOM: SAGE
+  9  BRIDGE: MIRA,TOBY; LAB: NOLA; STORAGE: REX; CAFE: SAGE
+ 10  BRIDGE: MIRA,TOBY; LAB: NOLA; STORAGE: REX; CAFE: SAGE
+ 11  BRIDGE: MIRA,TOBY; LAB: NOLA; STORAGE: REX; CAFE: SAGE
+ 12  BRIDGE: MIRA,TOBY; LAB: NOLA; STORAGE: REX; CAFE: SAGE
+ 13 dark  BRIDGE: MIRA; ENGINE: TOBY; LAB: NOLA; STORAGE: REX; CAFE: SAGE
+ 14 dark  ENGINE: MIRA,TOBY; LAB: NOLA; STORAGE: REX; CAFE: SAGE
+ 15 dark  ENGINE: MIRA; LAB: NOLA; STORAGE: REX; CAFE: SAGE
+ 16 dark  ENGINE: MIRA; LAB: NOLA; STORAGE: REX; CAFE: SAGE
+ 17  BRIDGE: MIRA; LAB: NOLA; STORAGE: REX; CAFE: SAGE
+ 18  BRIDGE: MIRA; LAB: NOLA; STORAGE: REX; CAFE: SAGE
+ 19  BRIDGE: MIRA; ENGINE: NOLA; STORAGE: REX; CAFE: SAGE
+ 20  BRIDGE: MIRA; ENGINE: NOLA; STORAGE: REX; CAFE: SAGE
+ 21  BRIDGE: MIRA; ENGINE: NOLA; STORAGE: REX; CAFE: SAGE
+
+The living: MIRA, NOLA, REX, SAGE. The impostor is MIRA (he lies, but may use only these facts).
+Each living one votes once, for another living one, and names ONE fact id from the sheet as the reason. The fact must be about the person voted for
+and of kind found, near, with_victim or alone. Nobody (except the impostor) votes against a [clears] fact that carries his own name.
+Exactly one person who is NOT the impostor must get strictly the most votes.
+Then two caption lines about that thrown-out person, each at most 34 letters, each resting on one fact about that person, naming him,
+naming nobody who is not in that fact, claiming nothing the fact does not hold (no "near" unless the fact is kind near; never "killed").
+why_line is shown before the vote (the one reason), vote_line while they vote (a different sentence).
+Answer only JSON: {"votes":[{"who":"..","for":"..","fact":"F.."}],"why_line":{"text":"..","fact":"F.."},"vote_line":{"text":"..","fact":"F.."}}

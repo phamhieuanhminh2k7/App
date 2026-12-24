@@ -1,0 +1,82 @@
+[
+ {
+  "id": "sound-pencil-writing",
+  "section": "sounds",
+  "what": "a pencil that writes on paper",
+  "looks": "It lasts 1.42 s; heard part from 0.0 to 1.18 s; 3 separate strokes at 0.01, 0.7, 0.91 s; peak -7.8 dB, on average -29.5 dB. Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "pencil",
+   "write",
+   "writing",
+   "scribble",
+   "paper",
+   "school",
+   "note",
+   "drawing",
+   "scratch"
+  ],
+  "fits": "a line, a word or a tick that draws itself",
+  "not_for": "a felt pen, a keyboard, a hit",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/pencil-writing.ogg"
+  },
+  "size": {
+   "place": "put 0.0 s of it before the moment it belongs to, so that the sound begins on it"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "bytes": 21553,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "recorded by NachtmahrTV, cut by AntumDeluge",
+   "page": "https://freesound.org/people/NachtmahrTV/sounds/571800/",
+   "words": "Creative Commons 0",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "the cut version came through opengameart.org/content/pencil-sounds, whose own page refuses programs"
+  }
+ },
+ {
+  "id": "sound-camera-shutter",
+  "section": "sounds",
+  "what": "the shutter of a simple old camera",
+  "looks": "It lasts 2.05 s; heard part from 0.31 to 0.84 s; 2 separate strokes at 0.38, 0.81 s; peak -0.1 dB, on average -32.8 dB. Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "camera",
+   "shutter",
+   "photo",
+   "click",
+   "snapshot",
+   "freeze",
+   "picture",
+   "still"
+  ],
+  "fits": "the moment a picture freezes, a photo that lands",
+  "not_for": "a phone's camera, a switch, a clock",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/camera-shutter.ogg"
+  },
+  "size": {
+   "place": "put 0.31 s of it before the moment it belongs to, so that the sound begins on it"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "bytes": 24660,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "Doitashimashite (Dutch Wikipedia)",
+   "page": "https://commons.wikimedia.org/wiki/File:Holga_shuttersound.ogg",
+   "words": "Public domain, given by the one who recorded it",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ }
+]

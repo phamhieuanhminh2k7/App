@@ -1,0 +1,20 @@
+{
+ "title": "units",
+ "start": "https://www.unitconverters.net/",
+ "stage": [
+  700,
+  770
+ ],
+ "ready": "text=Temperature",
+ "steps": [
+  {
+   "say": "Click *Temperature*.",
+   "do": "click",
+   "at": "text=Temperature",
+   "see": {
+    "js": "document.body.innerText.includes('Kelvin')||[...document.querySelectorAll('option')].some(o=>o.text=='Kelvin')"
+   },
+   "look": "all"
+  }
+ ]
+}

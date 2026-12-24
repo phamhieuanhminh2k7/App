@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "nothing", "items": [], "how": "The note mentions pale blue, which this video does not use.", "amount": "little", "when": "whole", "word": null, "old": null, "text": null} ], "assumed": "The video has no pale blue; the closest colour is the navy bars in the middle group."}

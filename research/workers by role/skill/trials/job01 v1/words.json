@@ -1,0 +1,61 @@
+{
+ "lines": [
+  {
+   "id": "L1",
+   "start": 0.0,
+   "end": 3.0,
+   "text": "Right triangle, sides three, four, five.",
+   "shows": [
+    "tri",
+    "right_angle",
+    "label_a",
+    "label_b",
+    "label_c"
+   ]
+  },
+  {
+   "id": "L2",
+   "start": 3.0,
+   "end": 6.0,
+   "text": "Side a's square: nine little squares.",
+   "shows": [
+    "sq_a",
+    "cells_a",
+    "num_9"
+   ]
+  },
+  {
+   "id": "L3",
+   "start": 6.0,
+   "end": 9.0,
+   "text": "Side b's square: sixteen little squares.",
+   "shows": [
+    "sq_b",
+    "cells_b",
+    "num_16"
+   ]
+  },
+  {
+   "id": "L4",
+   "start": 9.0,
+   "end": 12.0,
+   "text": "Five by five makes twenty-five little squares.",
+   "shows": [
+    "sq_c",
+    "cells_c",
+    "num_25"
+   ]
+  },
+  {
+   "id": "L5",
+   "start": 13.0,
+   "end": 19.5,
+   "text": "Nine plus sixteen little squares make twenty-five: a squared plus b squared equals c squared.",
+   "shows": [
+    "eq_numbers",
+    "eq_letters"
+   ]
+  }
+ ],
+ "note": ""
+}

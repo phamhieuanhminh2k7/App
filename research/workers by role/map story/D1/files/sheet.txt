@@ -1,0 +1,23 @@
+SHARED SHEET: "The long way to India"
+
+LOOK
+Ocean deep blue; land warm sand; route and ship bright red; straight distance line white dashed; stop dots yellow; labels white with dark outline; Africa and Atlantic labels soft pale; India paint soft orange.
+
+TIMING (narration words)
+S1: Lisbon mark on "Lisbon" (1.6). Ship starts at Lisbon on "leave" (1.27).
+S2: straight line appears on "India" (3.3); km shows on "8,800" (3.93); gone by 6.9.
+S3: "Africa" (7.1) Africa label; "Atlantic" (9.49) Atlantic label; route swings far west.
+S4: route tip reaches Cape on "Cape" (11.98); Cape mark appears then.
+S5: tip reaches Malindi on "Malindi" (14.74); mark then.
+S6: tip reaches Calicut on "Calicut" (18.45); mark then; India label/paint by "India" (19.13).
+Marks stay once shown. Hold to 20.0.
+
+OWNERS
+route: sea path points only. Order Lisbon, Cape, Malindi, Calicut. Never over land except near stops; far out west into Atlantic; round south of Africa. No labels or dots.
+stops: only the four dots and names: Lisbon [-9.14,38.72], Cape of Good Hope [18.47,-34.36], Malindi [40.12,-3.22], Calicut [75.78,11.25].
+names: only Africa, Atlantic, India. No stops, lines.
+distance: only S2's line Lisbon to Calicut, "8,800 km". No stop dots or names.
+camera: globe only, always showing what is spoken about, whole line in S2, something new or moving each sentence.
+
+AGREEMENT
+Labels never overlap each other, dots, the km figure, or subtitles (y 1180-1320). Keep important things above that band. Names stay clear of the route and stops. Add no other facts.

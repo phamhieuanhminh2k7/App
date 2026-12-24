@@ -1,0 +1,95 @@
+{
+ "shots": [
+  {
+   "shot": "S1",
+   "background": "country-shapes",
+   "again": false,
+   "things": []
+  },
+  {
+   "shot": "S2",
+   "background": "city-street",
+   "again": false,
+   "things": [
+    {
+     "res": "pot",
+     "x": 540,
+     "y": 1010,
+     "w": 440,
+     "h": 780
+    }
+   ]
+  },
+  {
+   "shot": "S3",
+   "background": "city-street-night",
+   "again": false,
+   "things": [
+    {
+     "res": "house",
+     "x": 540,
+     "y": 1000,
+     "w": 500,
+     "h": 750
+    },
+    {
+     "res": "flame",
+     "x": 540,
+     "y": 900,
+     "w": 430,
+     "h": 650
+    }
+   ]
+  },
+  {
+   "shot": "S4",
+   "background": "house-at-night",
+   "again": false,
+   "things": [
+    {
+     "res": "sound-bows",
+     "x": 540,
+     "y": 845,
+     "w": 630,
+     "h": 870
+    }
+   ]
+  },
+  {
+   "shot": "S5",
+   "background": "person-short-hair",
+   "again": false,
+   "things": [
+    {
+     "res": "book",
+     "x": 540,
+     "y": 1040,
+     "w": 840,
+     "h": 500
+    }
+   ]
+  },
+  {
+   "shot": "S6",
+   "background": "meadow-evening",
+   "again": false,
+   "things": [
+    {
+     "res": "stone",
+     "x": 540,
+     "y": 1090,
+     "w": 540,
+     "h": 370
+    }
+   ]
+  }
+ ],
+ "missing": [
+  "S1: no London section map; country-shapes is the only map and can show the UK but not London itself.",
+  "S2: no Pudding Lane or bakery place; photo-old-london-lane has rights all rights reserved, so it cannot be used. No oven in things; pot is a stand-in.",
+  "S3: no burning-city background; painting-fire-of-london has rights CC BY-NC 4.0, so it cannot be used. city-street-night is a stand-in.",
+  "S4: no St Paul's or cathedral background or thing; house-at-night is a stand-in and sound-bows stands in for the bell.",
+  "S5: no Samuel Pepys portrait; person-short-hair is a stand-in, and the book is 880 px wide in the database, so it is boxed at 840 px to fit x 120-960.",
+  "S6: no ruined-city background; meadow-evening is a dusk stand-in and stone is the only ruin-like thing."
+ ]
+}

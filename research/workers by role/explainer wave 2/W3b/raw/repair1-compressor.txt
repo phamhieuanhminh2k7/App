@@ -1,0 +1,56 @@
+```javascript
+// Compressor: the humming box at the bottom. Spins when on, glows hot when the gas is squeezed.
+// It slows to a stop when the thermostat stops it (line 13) and starts again on line 14.
+function draw(g, t) {
+  const c = S.geo.compressor;
+  const on = S.on(t);
+  const hot = S.hotK(t);
+  const shake = on ? wave(t, 0.08, 3) : 0;
+  const stopAt = line(13).s;
+  const spin = t < stopAt ? t * 720 : stopAt * 720 + (on ? (t - line(14).s) * 720 : 0);
+
+  g.at({ x: c.x, y: c.y, id: "compressor" }, g => {
+    // feet on the floor of the machine
+    g.rect(-150, 118, 40, 30, { fill: "#333", round: 6 });
+    g.rect(150, 118, 40, 30, { fill: "#333", round: 6 });
+
+    // pipe ports where the coolant enters and leaves
+    g.circle(-200, 0, 26, { fill: "#4d5560" });
+    g.circle(200, 0, 26, { fill: "#4d5560" });
+
+    // hot glow while the gas is squeezed
+    if (hot > 0.05) {
+      g.glow(60, 0, 90 + 110 * hot, S.col.hot);
+    }
+
+    // main body, dimmed when off, shakes while running
+    const body = on ? S.col.compressor : dark(S.col.compressor);
+    g.rect(shake, 0, 400, 200, {
+      fill: [light(body), body],
+      round: 30,
+      shade: true,
+    });
+
+    // cylinder that holds the gas, tinted hot as the gas is squeezed
+    const cyl = tint(S.col.compressor, S.col.hot, hot);
+    g.circle(60 + shake, 0, 62, { fill: cyl, shade: true });
+
+    // motor fan on the left, turning while on, slowing to a stop at line 13
+    g.circle(-90 + shake, 0, 62, { fill: "#4d5560" });
+    for (let i = 0; i < 3; i++) {
+      const a = ((spin + i * 120) * Math.PI) / 180;
+      g.line(
+        [
+          [-90 + shake, 0],
+          [-90 + shake + Math.cos(a) * 50, Math.sin(a) * 50],
+        ],
+        { w: 12, color: "#c9d1db" }
+      );
+    }
+    g.circle(-90 + shake, 0, 10, { fill: "#c9d1db" });
+  });
+
+  // label, shown while the compressor works (line 6), kept inside the picture
+  g.label("pump", [c.x, c.y], [0, -150], { at: line(6).s });
+}
+```

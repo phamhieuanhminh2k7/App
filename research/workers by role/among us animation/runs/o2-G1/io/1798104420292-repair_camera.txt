@@ -1,0 +1,56 @@
+### PROMPT
+YOUR ROLE: camera. You keep the CAMERA for the whole video.
+You write: shots.json.
+
+The files of others you build on:
+--- events.json ---
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":3.6,"t1":6.8}],
+ "kill":{"t":9.0,"killer":"red","victim":"blue"},
+ "report":{"t":13.0,"by":"yellow"},
+ "meeting":{"t":14.5,"room":"mess"},
+ "votes":[
+  {"t":15.2,"who":"green","for":"red"},
+  {"t":15.6,"who":"yellow","for":"red"},
+  {"t":16.0,"who":"purple","for":"red"},
+  {"t":16.4,"who":"red","for":"green"}
+ ],
+ "eject":{"t":17.4,"who":"red"},
+ "door":{"from":7.8,"to":11.0}}
+
+--- route.json ---
+{"crew":[
+ {"id":"red","moves":[
+   {"leave":0.8,"arrive":5.0,"room":"power","dx":30,"dy":0},
+   {"leave":9.3,"arrive":10.1,"room":"power","at":"vent"},
+   {"leave":10.6,"vent":true}
+ ]},
+ {"id":"blue","moves":[
+   {"leave":0.8,"arrive":5.0,"room":"power","dx":-80,"dy":0}
+ ]},
+ {"id":"green","moves":[
+   {"leave":0.8,"arrive":3.4,"room":"lab","dx":0,"dy":0}
+ ]},
+ {"id":"yellow","moves":[
+   {"leave":0.8,"arrive":3.9,"room":"store","dx":-65,"dy":0},
+   {"leave":11.0,"arrive":12.9,"room":"power","dx":90,"dy":0}
+ ]},
+ {"id":"purple","moves":[
+   {"leave":0.8,"arrive":3.9,"room":"store","dx":65,"dy":0},
+   {"leave":11.3,"arrive":13.0,"room":"power","dx":90,"dy":150}
+ ]}
+]}
+
+
+Your present file(s):
+--- shots.json ---
+{"shots":[{"t":0,"look":"all","zoom":0.5},{"t":2.5,"look":"all","zoom":0.5},{"t":4.0,"look":["green"],"zoom":1.2},{"t":6.0,"look":["green"],"zoom":1.2},{"t":7.0,"look":["red","blue"],"zoom":1.1},{"t":9.0,"look":["red","blue"],"zoom":1.1},{"t":9.3,"look":["red"],"zoom":1.1},{"t":10.1,"look":["red"],"zoom":1.1},{"t":10.6,"look":["red","blue"],"zoom":1.1},{"t":12.2,"look":["yellow","blue"],"zoom":1.1},{"t":13.2,"look":["yellow","blue"],"zoom":1.1},{"t":14.5,"look":["red","green","yellow","purple"],"zoom":1.1},{"t":17.4,"look":["red","green","yellow","purple"],"zoom":1.1},{"t":20,"look":["red","green","yellow","purple"],"zoom":1.1}]}
+
+
+A CODE CHECK FOUND these faults in your file(s). Repair every one and keep the rest as it is:
+- [shots.json] at t=10.5 red at (360,140) is not followed (view (876,288) zoom 1.10; from 7 to 10.6 red on screen, zoom 0.8 or more)
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: shots.json. No other text.
+### ANSWER
+=== FILE shots.json
+{"shots":[{"t":0,"look":"all","zoom":0.5},{"t":2.5,"look":"all","zoom":0.5},{"t":4.0,"look":["green"],"zoom":1.2},{"t":6.0,"look":["green"],"zoom":1.2},{"t":7.0,"look":["red","blue"],"zoom":1.1},{"t":9.0,"look":["red","blue"],"zoom":1.1},{"t":9.3,"look":["red"],"zoom":1.1},{"t":10.1,"look":["red"],"zoom":1.1},{"t":10.6,"look":["red"],"zoom":1.1},{"t":12.2,"look":["yellow","blue"],"zoom":1.1},{"t":13.2,"look":["yellow","blue"],"zoom":1.1},{"t":14.5,"look":["red","green","yellow","purple"],"zoom":1.1},{"t":17.4,"look":["red","green","yellow","purple"],"zoom":1.1},{"t":20,"look":["red","green","yellow","purple"],"zoom":1.1}]}

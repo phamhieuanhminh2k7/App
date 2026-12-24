@@ -1,0 +1,43 @@
+P blue
+D ice | one big ice cube standing on a flat floor line
+S whole | a large sharp-cornered cube fills the middle, floor completely dry
+S melted | only a small rounded lump is left, sitting in a wide flat puddle
+S stronger | a cube clearly bigger than the first, with a very thick outline, no puddle
+S slow-drip | the same bigger cube, one top corner rounded, a single drop beside it
+M the cube sinks into a puddle, the puddle pulls up into a bigger cube, then one corner softens
+L -
+A 0 17 big
+G 1 12
+A 30 45 big
+G 2 40
+G 3 43
+A 70 77 big
+G 1 70
+G 2 75
+D brain | one large side-view brain with small simple shapes inside it
+S full | whole, uncracked brain packed with about ten small grey shapes and one bright star
+S clearing | brain half empty, five grey shapes falling below it, star still inside
+S clear | brain holds only the bright star, now larger, with no grey shapes anywhere
+M grey shapes drop out of the bottom and vanish while the star stays and grows
+L -
+A 18 29 big
+G 1 24
+G 2 29
+D book | one thick book seen from the front, with a plain cover
+S open | book lies wide open, two pale pages with plain grey lines
+S closed | book is shut, one solid coloured cover, no pages facing us
+S recalled | book still shut, a large glowing light bulb floating above it
+M the right half swings over and shuts, then a bulb rises from the cover and lights
+L -
+A 46 59 low
+G 1 53
+G 2 59
+D days | square calendar tiles, each filled tile showing one plain sun
+S waiting | one large empty square outline alone in the middle, no sun
+S one-day | the same single large square, now filled, with a big sun inside
+S week | seven smaller filled squares, each with a sun, stacked in rows of three, three, one
+M a sun rises into the empty square, then the square shrinks and multiplies into seven
+L -
+A 60 69 big
+G 1 63
+G 2 69

@@ -1,0 +1,29 @@
+{
+ "lines": [
+  {
+   "text": "In twenty twenty-five, ninety-seven percent of Norway's new cars had a plug.",
+   "s": 0.3,
+   "e": 4.6
+  },
+  {
+   "text": "Back in twenty eleven, it was just one point four.",
+   "s": 5.0,
+   "e": 8.4
+  },
+  {
+   "text": "By twenty nineteen, fifty-six. By twenty twenty, seventy-five.",
+   "s": 8.8,
+   "e": 12.4
+  },
+  {
+   "text": "In twenty twenty-five, China reached fifty-three, the world twenty-five.",
+   "s": 12.8,
+   "e": 16.6
+  },
+  {
+   "text": "And Norway stood at ninety-seven.",
+   "s": 16.9,
+   "e": 19.0
+  }
+ ]
+}

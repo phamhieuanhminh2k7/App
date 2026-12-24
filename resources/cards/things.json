@@ -1,0 +1,1753 @@
+[
+ {
+  "id": "house",
+  "section": "things",
+  "what": "a small house",
+  "looks": "Cream house with red triangular roof, round attic window, blue door, square window, brick chimney with faint smoke, front view.",
+  "mood": [
+   "homely",
+   "friendly"
+  ],
+  "words": [
+   "home",
+   "building",
+   "cottage",
+   "property",
+   "mortgage",
+   "family",
+   "rent",
+   "estate"
+  ],
+  "fits": "Home, housing, property, family, or the place where someone lives.",
+  "not_for": "Apartments, modern buildings; smoke is hardly visible.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"house\", 540, 1290, 780, { lit: .6, smoke: true });"
+  },
+  "size": {
+   "place": "stands on y 1290, 750 high, centre near (540, 1000)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/house.jpg",
+  "bytes": 8421,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "car",
+  "section": "things",
+  "what": "a small car from the side",
+  "looks": "Red sedan in side view with light blue windows, dark wheels with grey spokes, yellow headlight, front pointing right.",
+  "mood": [
+   "friendly"
+  ],
+  "words": [
+   "automobile",
+   "vehicle",
+   "driving",
+   "sedan",
+   "traffic",
+   "transport",
+   "travel",
+   "commute"
+  ],
+  "fits": "Driving, travel, transport, buying or owning a vehicle.",
+  "not_for": "Leftward travel without mirroring; trucks or sports cars.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"car\", 540, 1290, 430, { lit: 1 });"
+  },
+  "size": {
+   "place": "stands on y 1290, 430 high, centre near (540, 1070)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/car.jpg",
+  "bytes": 7970,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "phone",
+  "section": "things",
+  "what": "a smartphone",
+  "looks": "Upright dark navy smartphone with blue screen showing 9:41 and six small coloured app squares.",
+  "mood": [
+   "modern",
+   "neutral"
+  ],
+  "words": [
+   "mobile",
+   "smartphone",
+   "app",
+   "screen",
+   "cellphone",
+   "device",
+   "call",
+   "technology"
+  ],
+  "fits": "Apps, messages, social media, anything done on a phone.",
+  "not_for": "Showing real screen content; the icons are blank squares.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"phone\", 540, 1290, 780, {  });"
+  },
+  "size": {
+   "place": "stands on y 1290, 780 high, centre near (540, 900)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/phone.jpg",
+  "bytes": 6482,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "cup",
+  "section": "things",
+  "what": "a cup with steam",
+  "looks": "Big blue mug of brown drink with handle on the right and three white wavy steam lines above.",
+  "mood": [
+   "cosy",
+   "warm"
+  ],
+  "words": [
+   "coffee",
+   "tea",
+   "mug",
+   "drink",
+   "morning",
+   "break",
+   "hot",
+   "caffeine"
+  ],
+  "fits": "Morning routine, a break, coffee or tea, something hot.",
+  "not_for": "Cold drinks; white steam is faint on pale sky.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"cup\", 540, 1290, 780, { hot: 1 });"
+  },
+  "size": {
+   "place": "stands on y 1290, mug 650 high plus steam, centre near (540, 1050)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/cup.jpg",
+  "bytes": 9188,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "book",
+  "section": "things",
+  "what": "an open book",
+  "looks": "Flat open book seen from the front, red cover, two cream pages with grey bars for text, dark outline.",
+  "mood": [
+   "calm",
+   "studious"
+  ],
+  "words": [
+   "reading",
+   "study",
+   "story",
+   "knowledge",
+   "manual",
+   "school",
+   "pages"
+  ],
+  "fits": "When the narrator speaks of reading, learning, rules or a written story.",
+  "not_for": "When real text on the page must be read.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"book\", 540, 1290, 520, { open: 1 });"
+  },
+  "size": {
+   "place": "stands on y 1280, x 100-980, 500 high, middle (540, 1040)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/book.jpg",
+  "bytes": 8970,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "lamp",
+  "section": "things",
+  "what": "a table lamp that shines",
+  "looks": "Table lamp with peach shade, gold stem and oval base, soft yellow glow and light cone around it.",
+  "mood": [
+   "cosy",
+   "warm"
+  ],
+  "words": [
+   "light",
+   "desk",
+   "bedside",
+   "evening",
+   "study",
+   "glow",
+   "shade",
+   "furniture"
+  ],
+  "fits": "Evening, studying, a warm indoor detail, light switched on.",
+  "not_for": "Bright outdoor scenes where its glow looks washed out.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"lamp\", 540, 1290, 780, { on: 1 });"
+  },
+  "size": {
+   "place": "stands on y 1290, 770 high, centre near (540, 950)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/lamp.jpg",
+  "bytes": 6848,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "window",
+  "section": "things",
+  "what": "a window with sky behind it",
+  "looks": "Cream-framed window with thick dark-edged cross bars, showing blue sky, sun, cloud and green hills.",
+  "mood": [
+   "bright",
+   "calm"
+  ],
+  "words": [
+   "view",
+   "outside",
+   "daylight",
+   "pane",
+   "glass",
+   "indoors",
+   "frame",
+   "weather"
+  ],
+  "fits": "Looking outside, time of day, fresh air, a new view.",
+  "not_for": "Standing alone outdoors; it needs a wall behind.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"window\", 540, 1290, 780, { hour: 12 });"
+  },
+  "size": {
+   "place": "stands on y 1290, 770 high, centre near (540, 950)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/window.jpg",
+  "bytes": 8380,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "bulb",
+  "section": "things",
+  "what": "a light bulb that shines",
+  "looks": "Glowing yellow light bulb with orange filament, grey screw base and short yellow rays around the top.",
+  "mood": [
+   "bright",
+   "inspired"
+  ],
+  "words": [
+   "idea",
+   "light",
+   "invention",
+   "electricity",
+   "insight",
+   "genius",
+   "energy",
+   "solution"
+  ],
+  "fits": "A new idea, a solution, electricity or light.",
+  "not_for": "Modern LED topics or a switched-off state here.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"bulb\", 540, 1290, 780, { on: 1 });"
+  },
+  "size": {
+   "place": "stands on y 1290, 960 high with rays, centre near (540, 900)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/bulb.jpg",
+  "bytes": 9006,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "clock",
+  "section": "things",
+  "what": "an alarm clock with two bells",
+  "looks": "Red alarm clock with two yellow bells, dark legs and cream face; hands show seven o'clock, one red.",
+  "mood": [
+   "urgent",
+   "friendly"
+  ],
+  "words": [
+   "time",
+   "wake",
+   "morning",
+   "deadline",
+   "schedule",
+   "hour",
+   "timer",
+   "early"
+  ],
+  "fits": "Waking up, deadlines, time passing, or keeping to a daily schedule.",
+  "not_for": "Precise digital times or silent stopwatch counting.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"clock\", 540, 1290, 780, { time: 7 });"
+  },
+  "size": {
+   "place": "stands on y 1290, 800 high, face near (540, 920)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/clock.jpg",
+  "bytes": 11582,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "battery",
+  "section": "things",
+  "what": "a battery with a level that can fall",
+  "looks": "White upright battery with grey cap, lightning bolt and yellow charge filling its bottom third.",
+  "mood": [
+   "low",
+   "neutral"
+  ],
+  "words": [
+   "charge",
+   "energy",
+   "power",
+   "tired",
+   "drain",
+   "level",
+   "electricity",
+   "recharge"
+  ],
+  "fits": "Low energy, tiredness, charging, or power that is running down.",
+  "not_for": "Showing a full or dead battery with this yellow level.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"battery\", 540, 1290, 780, { level: .3 });"
+  },
+  "size": {
+   "place": "stands on y 1290, 780 high, centre near (540, 970)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/battery.jpg",
+  "bytes": 6481,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "magnifier",
+  "section": "things",
+  "what": "a magnifying glass",
+  "looks": "Magnifying glass with yellow rim, pale blue lens and brown handle pointing down to the right.",
+  "mood": [
+   "curious"
+  ],
+  "words": [
+   "search",
+   "zoom",
+   "inspect",
+   "detective",
+   "investigate",
+   "find",
+   "research",
+   "examine"
+  ],
+  "fits": "Searching, checking closely, investigating, or finding one small detail.",
+  "not_for": "Showing anything enlarged: the lens is empty.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"magnifier\", 540, 1290, 780, {  });"
+  },
+  "size": {
+   "place": "rests on y 1290, 840 high, lens centre near (430, 780)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/magnifier.jpg",
+  "bytes": 9743,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "heart",
+  "section": "things",
+  "what": "a human heart with its vessels",
+  "looks": "Red anatomical-style heart with highlight, dark vein line, blue vessels and a red arch on top.",
+  "mood": [
+   "scientific",
+   "alive"
+  ],
+  "words": [
+   "organ",
+   "cardiac",
+   "pulse",
+   "health",
+   "medical",
+   "anatomy",
+   "circulation",
+   "body"
+  ],
+  "fits": "Health, heartbeat, medicine, or explaining how the body works.",
+  "not_for": "Romance, or exact medical teaching of chambers.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"heart\", 540, 1290, 780, { beat: .5 });"
+  },
+  "size": {
+   "place": "rests on y 1290, 880 high, centre near (540, 950)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/heart.jpg",
+  "bytes": 8459,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "brain",
+  "section": "things",
+  "what": "a brain",
+  "looks": "Pink brain in side view with darker wrinkle lines, small striped lower lobe and a stem pointing down.",
+  "mood": [
+   "thoughtful",
+   "scientific"
+  ],
+  "words": [
+   "mind",
+   "thinking",
+   "memory",
+   "intelligence",
+   "neuron",
+   "psychology",
+   "head",
+   "learning"
+  ],
+  "fits": "Thinking, memory, learning, psychology, or anything about the mind.",
+  "not_for": "Naming brain regions; stem pokes onto the ground.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"brain\", 540, 1290, 780, {  });"
+  },
+  "size": {
+   "place": "rests on y 1340, 840 high, centre near (540, 900)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/brain.jpg",
+  "bytes": 10083,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "lungs",
+  "section": "things",
+  "what": "a pair of lungs that breathe",
+  "looks": "Two pink lungs with darker shaded sides, joined by a white windpipe branching into each.",
+  "mood": [
+   "scientific",
+   "calm"
+  ],
+  "words": [
+   "breathing",
+   "breath",
+   "air",
+   "respiration",
+   "organ",
+   "health",
+   "smoking",
+   "oxygen"
+  ],
+  "fits": "Breathing, air quality, smoking, exercise and health of the body.",
+  "not_for": "Detailed medical anatomy of the airways.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"lungs\", 540, 1290, 780, {  });"
+  },
+  "size": {
+   "place": "rests on y 1280, 800 high, centre near (540, 970)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/lungs.jpg",
+  "bytes": 10022,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "fridge",
+  "section": "things",
+  "what": "a fridge with its door open",
+  "looks": "Small white fridge with magnets; lower part lit yellow showing food on shelves, no door leaf visible there.",
+  "mood": [
+   "homely"
+  ],
+  "words": [
+   "refrigerator",
+   "freezer",
+   "food",
+   "storage",
+   "cold",
+   "groceries",
+   "appliance",
+   "snack"
+  ],
+  "fits": "Food storage, leftovers, snacks, or keeping something cold at home.",
+  "not_for": "Showing a door swinging; open door is not drawn.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"fridge\", 540, 1290, 780, { open: 1 });"
+  },
+  "size": {
+   "place": "stands on y 1290, 780 high, centre near (540, 940)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/fridge.jpg",
+  "bytes": 6901,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "plant",
+  "section": "things",
+  "what": "a plant in a pot",
+  "looks": "Green leafy stem with five leaves in an orange terracotta pot, front view.",
+  "mood": [
+   "fresh",
+   "hopeful"
+  ],
+  "words": [
+   "growth",
+   "sprout",
+   "flowerpot",
+   "gardening",
+   "nature",
+   "houseplant",
+   "progress",
+   "seedling"
+  ],
+  "fits": "Growth, progress, gardening, or patiently caring for something small.",
+  "not_for": "Flowers, crops or large trees.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"plant\", 540, 1290, 780, { grow: 1 });"
+  },
+  "size": {
+   "place": "stands on y 1290, 910 high, centre near (540, 950)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/plant.jpg",
+  "bytes": 7620,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "thermometer",
+  "section": "things",
+  "what": "a thermometer",
+  "looks": "White thermometer with dark tick marks and dusky red liquid filled about two thirds up.",
+  "mood": [
+   "neutral"
+  ],
+  "words": [
+   "temperature",
+   "heat",
+   "fever",
+   "weather",
+   "degrees",
+   "warm",
+   "sick",
+   "measure"
+  ],
+  "fits": "Temperature rising, heat, fever, or a talk about climate.",
+  "not_for": "Reading exact degrees: no numbers on it.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"thermometer\", 540, 1290, 780, { level: .7 });"
+  },
+  "size": {
+   "place": "stands on y 1290, 780 high, centre near (540, 960)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/thermometer.jpg",
+  "bytes": 5863,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "bottle",
+  "section": "things",
+  "what": "a bottle of water",
+  "looks": "Clear bottle with red cap, filled about two thirds with blue water, one white shine line.",
+  "mood": [
+   "fresh",
+   "clean"
+  ],
+  "words": [
+   "drink",
+   "hydration",
+   "liquid",
+   "plastic",
+   "beverage",
+   "thirst",
+   "container",
+   "refill"
+  ],
+  "fits": "Drinking water, hydration, liquid amounts, or talk of plastic waste.",
+  "not_for": "Wine, soda or branded drinks.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"bottle\", 540, 1290, 780, { level: .7 });"
+  },
+  "size": {
+   "place": "stands on y 1290, 780 high, centre near (540, 950)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/bottle.jpg",
+  "bytes": 4553,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "earth-ball",
+  "section": "things",
+  "what": "the earth as a ball",
+  "looks": "Round blue globe with green land patches, white polar cap, dark diagonal shadow band and two pale cloud streaks.",
+  "mood": [
+   "global",
+   "calm"
+  ],
+  "words": [
+   "world",
+   "planet",
+   "globe",
+   "global",
+   "climate",
+   "map",
+   "international",
+   "environment"
+  ],
+  "fits": "Worldwide topics, the planet, climate, or travel between far places.",
+  "not_for": "Geography: continents are only vague blobs.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"globe\", 540, 1290, 780, { turn: 40 });"
+  },
+  "size": {
+   "place": "rests on y 1290, 780 high, centre near (540, 900)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/earth-ball.jpg",
+  "bytes": 8533,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "pot",
+  "section": "things",
+  "what": "a cooking pot with steam",
+  "looks": "Red two-handled pot with a grey lid and dark knob, faint white round puffs of steam above.",
+  "mood": [
+   "homely",
+   "warm"
+  ],
+  "words": [
+   "kitchen",
+   "boil",
+   "soup",
+   "stew",
+   "dinner",
+   "saucepan",
+   "recipe"
+  ],
+  "fits": "A cooking step, something boiling or a meal being made.",
+  "not_for": "Showing the contents; lid is on and steam barely visible.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"pot\", 540, 1290, 620, { hot: 1 });"
+  },
+  "size": {
+   "place": "stands on y 1290, x 95-985, knob at y 740, body middle (540, 1110)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/pot.jpg",
+  "bytes": 5635,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "cloud",
+  "section": "things",
+  "what": "a cloud",
+  "looks": "Plain white puffy cloud with thin dark outline and flat bottom, sitting on the ground strip.",
+  "mood": [
+   "light",
+   "gentle"
+  ],
+  "words": [
+   "sky",
+   "weather",
+   "fluffy",
+   "overcast",
+   "storage",
+   "dream",
+   "air",
+   "softness"
+  ],
+  "fits": "Weather, open sky, daydreams, or storing things online somewhere.",
+  "not_for": "Storms or rain; it has no drops or grey.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"cloud\", 540, 1290, 380, {  });"
+  },
+  "size": {
+   "place": "rests on y 1290, 440 high, centre near (540, 1070)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/cloud.jpg",
+  "bytes": 4410,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "bed",
+  "section": "things",
+  "what": "a bed",
+  "looks": "Side view of a brown wooden bed with white pillow at left and blue blanket, empty.",
+  "mood": [
+   "restful"
+  ],
+  "words": [
+   "sleep",
+   "bedroom",
+   "rest",
+   "nap",
+   "night",
+   "tired",
+   "mattress",
+   "dream"
+  ],
+  "fits": "Sleep, rest, illness, bedtime, or waking up in the morning.",
+  "not_for": "Showing a sleeper without adding one.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"bed\", 540, 1290, 430, {  });"
+  },
+  "size": {
+   "place": "stands on y 1290, 400 high, centre near (540, 1110)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/bed.jpg",
+  "bytes": 5798,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "heart-plain",
+  "section": "things",
+  "what": "a simple red heart, the sign of love",
+  "looks": "Big glossy red heart shape with darker right edge and one pale highlight.",
+  "mood": [
+   "loving",
+   "warm"
+  ],
+  "words": [
+   "romance",
+   "like",
+   "affection",
+   "valentine",
+   "favourite",
+   "care",
+   "passion",
+   "relationship"
+  ],
+  "fits": "Love, liking, caring, naming favourites, or asking for a like.",
+  "not_for": "Medical talk about the real organ.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"heart\", 540, 1290, 760, { plain: true, beat: .5 });"
+  },
+  "size": {
+   "place": "rests on y 1290, 610 high, centre near (540, 990)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/heart-plain.jpg",
+  "bytes": 5784,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "crate",
+  "section": "things",
+  "what": "a wooden box",
+  "looks": "Tan box with a pale vertical tape strip and one lid line, looking like a cardboard parcel.",
+  "mood": [
+   "plain"
+  ],
+  "words": [
+   "package",
+   "parcel",
+   "cardboard",
+   "delivery",
+   "shipping",
+   "storage",
+   "container",
+   "carton"
+  ],
+  "fits": "Deliveries, packages, moving house, or putting things into storage.",
+  "not_for": "A real wooden crate: no planks or grain.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.at({ x: 540, y: 1000 }, g => crate(g, 560));"
+  },
+  "size": {
+   "place": "stands on y 1290, 560 high, centre near (540, 1000)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/crate.jpg",
+  "bytes": 4830,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "notepad",
+  "section": "things",
+  "what": "a notepad with lines of writing",
+  "looks": "Tilted cream notepad with red top binding and four blue lines of writing.",
+  "mood": [
+   "tidy"
+  ],
+  "words": [
+   "notes",
+   "list",
+   "memo",
+   "checklist",
+   "writing",
+   "todo",
+   "plan",
+   "paper"
+  ],
+  "fits": "Lists, notes, plans, or anything that gets written down to remember.",
+  "not_for": "Showing readable text or ticked boxes.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.at({ x: 540, y: 850 }, g => notepad(g, 640));"
+  },
+  "size": {
+   "place": "floats, centre near (540, 850), 720 high",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/notepad.jpg",
+  "bytes": 7773,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "pencil",
+  "section": "things",
+  "what": "a yellow pencil",
+  "looks": "Slanted yellow pencil with pink eraser at upper left and sharpened tip pointing down right.",
+  "mood": [
+   "neutral"
+  ],
+  "words": [
+   "writing",
+   "drawing",
+   "school",
+   "edit",
+   "sketch",
+   "stationery",
+   "homework",
+   "draft"
+  ],
+  "fits": "Writing, drawing, editing, homework, or anything to do with school.",
+  "not_for": "Standing on ground: it floats at a slant.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.at({ x: 540, y: 1100 }, g => pencil(g, 640));"
+  },
+  "size": {
+   "place": "floats, centre near (540, 1000), 620 high",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/pencil.jpg",
+  "bytes": 5053,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "umbrella",
+  "section": "things",
+  "what": "an open umbrella",
+  "looks": "Large open purple umbrella with scalloped edge, straight dark pole without a curved handle.",
+  "mood": [
+   "protective"
+  ],
+  "words": [
+   "rain",
+   "shelter",
+   "cover",
+   "protection",
+   "weather",
+   "shield",
+   "insurance",
+   "parasol"
+  ],
+  "fits": "Rain, shelter, protection, or one thing that covers many others.",
+  "not_for": "Holding it needs care: no hook handle.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.at({ x: 540, y: 1250 }, g => umbrella(g, 800));"
+  },
+  "size": {
+   "place": "pole foot on y 1390, 1030 high, canopy centre near (540, 570)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/umbrella.jpg",
+  "bytes": 6956,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "sun",
+  "section": "things",
+  "what": "a sun with rays",
+  "looks": "Yellow sun with orange shaded side, dark outline and short uneven rays on a blue gradient sky.",
+  "mood": [
+   "cheerful",
+   "warm"
+  ],
+  "words": [
+   "sunny",
+   "summer",
+   "weather",
+   "daylight",
+   "morning",
+   "heat",
+   "solar",
+   "bright"
+  ],
+  "fits": "Good weather, a new morning, summer days, or solar energy.",
+  "not_for": "Night, or laying over footage: it brings its sky.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.fill([\"#4fa9e6\", \"#e9f7f3\"]); g.sun(540, 800, 200);"
+  },
+  "size": {
+   "place": "centre near (540, 800), 700 across with rays; blue sky fills picture",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/sun.jpg",
+  "bytes": 7195,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "raindrop",
+  "section": "things",
+  "what": "a drop of water",
+  "looks": "Single blue teardrop with darker right side and a small white highlight.",
+  "mood": [
+   "clean",
+   "fresh"
+  ],
+  "words": [
+   "water",
+   "liquid",
+   "tear",
+   "rain",
+   "droplet",
+   "hydration",
+   "moisture",
+   "leak"
+  ],
+  "fits": "Water, one drop, a leak, a tear, humidity.",
+  "not_for": "Falling rain; one large still drop only.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.drop(540, 850, 280);"
+  },
+  "size": {
+   "place": "centre near (540, 960), 700 high",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/raindrop.jpg",
+  "bytes": 5228,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "snowflake",
+  "section": "things",
+  "what": "a snowflake",
+  "looks": "Large white six-armed snowflake with forked tips, centred on a plain blue gradient.",
+  "mood": [
+   "crisp",
+   "cold"
+  ],
+  "words": [
+   "winter",
+   "frost",
+   "ice",
+   "cold",
+   "christmas",
+   "freezing",
+   "frozen",
+   "december"
+  ],
+  "fits": "Cold, winter, freezing things, or titles for the holiday season.",
+  "not_for": "Over footage unaided: it brings a blue ground.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.fill([\"#5b87b8\", \"#a9c8e4\"]); g.flake(540, 850, 300);"
+  },
+  "size": {
+   "place": "centre near (540, 940), 620 across",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/snowflake.jpg",
+  "bytes": 9105,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "snowfall",
+  "section": "things",
+  "what": "snow that falls over the whole picture",
+  "looks": "Many small white dots of different sizes scattered over a blue gradient sky.",
+  "mood": [
+   "quiet",
+   "cold"
+  ],
+  "words": [
+   "winter",
+   "flakes",
+   "blizzard",
+   "christmas",
+   "weather",
+   "cold",
+   "december",
+   "flurry"
+  ],
+  "fits": "A winter layer or a calm snowy interlude.",
+  "not_for": "A heavy storm; still frame reads as plain dots.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.fill([\"#5b87b8\", \"#a9c8e4\"]); g.falling(\"snow\", 60);"
+  },
+  "size": {
+   "place": "whole picture",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/snowfall.jpg",
+  "bytes": 7347,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "rainfall",
+  "section": "things",
+  "what": "rain that falls over the whole picture",
+  "looks": "Very thin faint pale blue slanted streaks scattered over a grey-blue gradient background.",
+  "mood": [
+   "gloomy"
+  ],
+  "words": [
+   "downpour",
+   "drizzle",
+   "storm",
+   "weather",
+   "wet",
+   "shower",
+   "pour",
+   "sad"
+  ],
+  "fits": "A sad or rainy interlude, or setting a bad weather mood.",
+  "not_for": "Small screens: streaks are barely visible.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.fill([\"#5d7088\", \"#8fa3b8\"]); g.falling(\"rain\", 60);"
+  },
+  "size": {
+   "place": "whole picture",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/rainfall.jpg",
+  "bytes": 7206,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "tree-round",
+  "section": "things",
+  "what": "a leafy tree",
+  "looks": "Tree with lumpy round dark green crown, pale leaf spots, brown trunk and a flat shadow.",
+  "mood": [
+   "calm",
+   "fresh"
+  ],
+  "words": [
+   "oak",
+   "forest",
+   "nature",
+   "park",
+   "summer",
+   "garden",
+   "environment",
+   "growth"
+  ],
+  "fits": "Outdoor scenery, nature, growth, or a walk in the park.",
+  "not_for": "Winter or a specific species.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.tree(540, 1310, 950, { kind: \"round\" });"
+  },
+  "size": {
+   "place": "stands on y 1310, 950 high, crown centre near (540, 790)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/tree-round.jpg",
+  "bytes": 7402,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "tree-pine-snow",
+  "section": "things",
+  "what": "a pine tree with snow on it",
+  "looks": "Three-tier green pine with white snow caps, short brown trunk and a flat shadow.",
+  "mood": [
+   "wintry",
+   "calm"
+  ],
+  "words": [
+   "fir",
+   "evergreen",
+   "christmas",
+   "winter",
+   "forest",
+   "conifer",
+   "holiday",
+   "cold"
+  ],
+  "fits": "Winter scenes, the holiday season, mountains, or cold forests.",
+  "not_for": "Summer scenes; it is very simple and flat.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.tree(540, 1310, 950, { kind: \"pine\", snow: 1 });"
+  },
+  "size": {
+   "place": "stands on y 1310, 850 high, centre near (540, 940)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/tree-pine-snow.jpg",
+  "bytes": 8002,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "tree-with-face",
+  "section": "things",
+  "what": "a tree with a face that changes with the season",
+  "looks": "Broad green-crowned tree with a small smiling face with two eyes on its brown trunk.",
+  "mood": [
+   "friendly",
+   "happy"
+  ],
+  "words": [
+   "character",
+   "nature",
+   "oak",
+   "talking",
+   "mascot",
+   "spring",
+   "summer",
+   "alive"
+  ],
+  "fits": "A tree as a character that reacts or explains.",
+  "not_for": "Small screens: the face is tiny.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "yearTree(g, 540, 1310, 980, { season: 1, face: { mood: \"happy\" } });"
+  },
+  "size": {
+   "place": "stands on y 1310, 1050 high, face near (540, 1030)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/tree-with-face.jpg",
+  "bytes": 9670,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "tree-in-autumn",
+  "section": "things",
+  "what": "a tree with orange leaves",
+  "looks": "Broad tree with full orange crown, pale leaf spots and dark brown trunk, no face.",
+  "mood": [
+   "warm",
+   "mellow"
+  ],
+  "words": [
+   "fall",
+   "october",
+   "harvest",
+   "foliage",
+   "season",
+   "oak",
+   "leaves",
+   "nature"
+  ],
+  "fits": "Autumn, the change of season, or showing that time passes.",
+  "not_for": "Falling leaves: none are loose.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "yearTree(g, 540, 1310, 980, { season: 2 });"
+  },
+  "size": {
+   "place": "stands on y 1310, 1050 high, crown centre near (540, 750)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/tree-in-autumn.jpg",
+  "bytes": 9477,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "tree-bare-winter",
+  "section": "things",
+  "what": "a bare tree in winter",
+  "looks": "Leafless brown tree with forked branches that carry thin white strips of snow.",
+  "mood": [
+   "bleak",
+   "cold"
+  ],
+  "words": [
+   "lifeless",
+   "leafless",
+   "dormant",
+   "dead",
+   "branches",
+   "frost",
+   "december",
+   "season"
+  ],
+  "fits": "Winter, loss, dormancy, before and after with leafy tree.",
+  "not_for": "Cheerful moments; snow strips sit a bit loosely.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "yearTree(g, 540, 1310, 980, { season: 3 });"
+  },
+  "size": {
+   "place": "stands on y 1310, 900 high, centre near (540, 880)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/tree-bare-winter.jpg",
+  "bytes": 8877,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "root",
+  "section": "things",
+  "what": "a root that grows down into the earth",
+  "looks": "Tan root with a thin dark line on brown earth: one thick strand from the upper left that branches into thin tips, all inside the picture.",
+  "mood": [
+   "earthy",
+   "quiet"
+  ],
+  "words": [
+   "underground",
+   "soil",
+   "branch",
+   "origin",
+   "nature",
+   "plant",
+   "growth"
+  ],
+  "fits": "An underground view explaining how a plant takes hold or spreads.",
+  "not_for": "Showing a whole root system; it reads like a bare branch.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.fill([\"#8a5a3c\", \"#5a3a2c\"]); root(g, 330, 200, 950, { angle: 0, w: 56, seed: 3 });"
+  },
+  "size": {
+   "place": "starts near (330, 180), reaches x 40-1000 and y 1320",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/root.jpg",
+  "bytes": 9758,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "stone",
+  "section": "things",
+  "what": "a grey stone",
+  "looks": "Smooth flat grey oval pebble, thin dark outline, darker right edge, one pale oval shine at upper left; no face.",
+  "mood": [
+   "calm",
+   "plain"
+  ],
+  "words": [
+   "rock",
+   "pebble",
+   "boulder",
+   "mineral",
+   "heavy",
+   "obstacle",
+   "riverbed",
+   "weight"
+  ],
+  "fits": "a rock in a landscape or riverbed, or standing for something heavy",
+  "not_for": "scenes needing rough texture or size; it floats without a shadow",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "stone(g, 540, 1000, 520);"
+  },
+  "size": {
+   "place": "floats around y 1090, x 290-830, 370 high, middle near (540, 1090)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/stone.jpg",
+  "bytes": 4353,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "fish",
+  "section": "things",
+  "what": "a fish",
+  "looks": "Orange oval fish in side view looking right, two white stripes, small fins, forked tail, one round eye, on deep blue water.",
+  "mood": [
+   "friendly",
+   "cheerful"
+  ],
+  "words": [
+   "sea",
+   "ocean",
+   "swimming",
+   "aquarium",
+   "animal",
+   "pet",
+   "marine",
+   "clownfish"
+  ],
+  "fits": "explanations about water animals, the sea, aquariums or food chains",
+  "not_for": "a particular species or a fish that must show feelings; no mouth",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.fill([\"#2f9fcb\", \"#14588f\"]); fish(g, 540, 850, 560);"
+  },
+  "size": {
+   "place": "x 180-800, about 340 high, middle near (540, 850), eye at (690, 815), faces right",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/fish.jpg",
+  "bytes": 7938,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "seaweed",
+  "section": "things",
+  "what": "a water plant that sways",
+  "looks": "One single thin flat green blade, gently wavy, pointed top, no outline or leaves, standing alone in blue water.",
+  "mood": [
+   "quiet",
+   "plain"
+  ],
+  "words": [
+   "algae",
+   "kelp",
+   "underwater",
+   "ocean",
+   "aquatic",
+   "grass",
+   "reef",
+   "pond"
+  ],
+  "fits": "background growth under water, best several of them beside fish",
+  "not_for": "a main subject; alone it looks like a flat green stripe",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.fill([\"#2f9fcb\", \"#14588f\"]); weed(g, 540, 1310, 800, \"#2f9e5b\", 2);"
+  },
+  "size": {
+   "place": "rises from y 1320 to y 500, about 100 wide, middle near (540, 900)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/seaweed.jpg",
+  "bytes": 5075,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "flame",
+  "section": "things",
+  "what": "a flame",
+  "looks": "Teardrop flame in three layers, red outside, orange inside, pale yellow core, thin dark outline, pointed tip leaning slightly left.",
+  "mood": [
+   "hot",
+   "lively"
+  ],
+  "words": [
+   "fire",
+   "burning",
+   "heat",
+   "energy",
+   "candle",
+   "campfire",
+   "ignite",
+   "combustion"
+  ],
+  "fits": "fire, burning, heat, energy or calories in an explanation",
+  "not_for": "a realistic or dangerous blaze; it hovers with nothing burning",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "flame(g, 540, 1200, 620);"
+  },
+  "size": {
+   "place": "base at y 1200, x 320-750, 650 high, middle near (540, 950)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/flame.jpg",
+  "bytes": 5743,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ }
+]

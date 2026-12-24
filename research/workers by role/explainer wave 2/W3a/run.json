@@ -1,0 +1,19 @@
+{
+ "name": "W3a",
+ "faults": [
+  24,
+  12,
+  3
+ ],
+ "final": 3,
+ "dollars": 0.03448039,
+ "own_dollars": 0.03448039,
+ "kit_dollars": 0,
+ "calls": 21,
+ "minutes": 2.7639999985694885,
+ "types": [
+  "WORDS:Evaporator",
+  "WORDS:Thermostat",
+  "WORDS:Valve"
+ ]
+}

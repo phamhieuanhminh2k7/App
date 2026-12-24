@@ -1,0 +1,30 @@
+{
+ "name": "b1",
+ "note": "simple",
+ "who": "haiku table",
+ "answers": [
+  "ask",
+  "files",
+  "files",
+  "files"
+ ],
+ "retries": 2,
+ "question": "Do you mean the second picture, the warm soup bowl (narrator lines 2 to 4), or the second close-up, the squeezing piston (lines 6 to 7)? And should I remove parts of it or just make them smaller?",
+ "faults_named": [
+  "FORM: TABLE is not pure JSON (double quotes, no comments, no trailing commas, no expressions) near: 'evel\" [from, to] and \"houseLevel\" (0..1).\\nconst TABLE = [\\n  // Each row is one thing that happens",
+  "ACT: line 2 (3.883-7.709 s, \"Inside, a warm bowl of soup gives its heat to the air.\"): \"heat\" does not move or change"
+ ],
+ "dollars": 0.00885,
+ "seconds": 33.9,
+ "calls": 4,
+ "sonnet_dollars": 0,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 62,
+ "did": {
+  "shapes_line2_x": 1.0
+ }
+}

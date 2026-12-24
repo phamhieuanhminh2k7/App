@@ -1,0 +1,36 @@
+KILL: KIT in OXYGEN at 14.9 s; lights off 12.7 to 16.9; body found 19.5.
+COULD REACH the kill room in time: DARA, NOVA
+FACTS:
+F1 [found] PIP found the body of KIT in OXYGEN.
+F2 [near] PIP saw DARA in DOCK, next to the body's room, just after the dark.
+F3 [with_victim] DARA was in one room with KIT shortly before the dark.
+F4 [alone] Nobody was with DARA when the lights went out.
+F5 [near] DARA saw PIP in DOCK, next to the body's room, just after the dark.
+F6 [with_victim] PIP was in one room with KIT shortly before the dark.
+F7 [clears] DARA saw PIP far from the body around the kill: PIP could not have done it.
+F8 [clears] NOVA saw PIP far from the body around the kill: PIP could not have done it.
+F9 [with_victim] OLLIE was in one room with KIT shortly before the dark.
+F10 [alone] Nobody was with OLLIE when the lights went out.
+SECOND BY SECOND (room: who):
+  0  BRIEFING: DARA,KIT,PIP,OLLIE,NOVA
+  1  BRIEFING: DARA,KIT,PIP,OLLIE,NOVA
+  2  BRIEFING: DARA,KIT,PIP,OLLIE,NOVA
+  3  BRIEFING: DARA,KIT,PIP,OLLIE; corridor: NOVA
+  4  BRIEFING: DARA,KIT,PIP,OLLIE; corridor: NOVA
+  5  DOCK: DARA; BRIEFING: KIT,PIP,OLLIE; LAB: NOVA
+  6  DOCK: DARA; BRIEFING: KIT,PIP,OLLIE; LAB: NOVA
+  7  DOCK: DARA,PIP; STORE: KIT; BRIEFING: OLLIE; LAB: NOVA
+  8  DOCK: DARA; STORE: KIT; LAB: PIP,NOVA; BRIEFING: OLLIE
+  9  DOCK: DARA; STORE: KIT; LAB: PIP,NOVA; corridor: OLLIE
+ 10  DOCK: DARA; corridor: KIT; LAB: PIP,NOVA; BRIDGE: OLLIE
+ 11  DOCK: DARA; corridor: KIT; LAB: PIP,NOVA; BRIDGE: OLLIE
+ 12  DOCK: DARA,KIT; LAB: PIP,NOVA; BRIDGE: OLLIE
+ 13 dark  DOCK: DARA,NOVA; OXYGEN: KIT; LAB: PIP; BRIDGE: OLLIE
+ 14 dark  DOCK: DARA; OXYGEN: KIT,NOVA; LAB: PIP; BRIDGE: OLLIE
+ 15 dark  DOCK: DARA; LAB: PIP; BRIDGE: OLLIE; OXYGEN: NOVA
+ 16 dark  DOCK: DARA; LAB: PIP; BRIDGE: OLLIE; OXYGEN: NOVA
+ 17  DOCK: DARA; corridor: PIP; BRIDGE: OLLIE; GARDEN: NOVA
+ 18  DOCK: DARA,PIP; BRIDGE: OLLIE; GARDEN: NOVA
+ 19  DOCK: DARA; OXYGEN: PIP; BRIDGE: OLLIE; GARDEN: NOVA
+ 20  DOCK: DARA; OXYGEN: PIP; BRIDGE: OLLIE; GARDEN: NOVA
+ 21  DOCK: DARA; OXYGEN: PIP; BRIDGE: OLLIE; GARDEN: NOVA

@@ -1,0 +1,8 @@
+PLACE w2, insert, 22.4 to 27.0 s, 4.6 s long. Why: The chart cannot ask the viewer a question better than the words can, and this breath before the world against Norway columns makes them hit harder.
+  its words (second inside the place): So(0.1) where(0.4) was(0.7) the(0.8) whole(0.9) world(1.2) that(1.5) same(1.8) year?(2.0) <silence 0.6> Take(2.8) a(2.9) guess.(3.1) <silence 1.1>
+  before it the voice says: hundred. Hardly anything else was left.; after it: Twenty-five in every hundred. Norway was
+  the main picture there: colours, the largest first: #2A375F, #191E2A, #553A30, #969BAA
+PLACE w3, insert, 38.4 to 41.9 s, 3.5 s long. Why: This is the limit of what was counted, which no chart shows, and the picture waits through it.
+  its words (second inside the place): These(0.1) numbers(0.3) count(0.5) new(0.9) cars(1.2) sold,(1.5) not(2.2) the(2.3) cars(2.5) on(2.6) the(2.8) road.(2.9) <silence 0.4>
+  before it the voice says: even China is far behind Norway.; after it: And electric includes plug-in hybrids. Norway's
+  the main picture there: colours, the largest first: #DAE5EC, #191E2A, #4E3C38, #6B737C

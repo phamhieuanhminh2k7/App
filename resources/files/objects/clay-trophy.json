@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "clay-trophy.png",
+  "picture": [
+   1024,
+   936
+  ],
+  "stands": [
+   428.0,
+   798.5
+  ],
+  "object": [
+   86,
+   63,
+   773,
+   856
+  ],
+  "faces": "almost straight at the viewer"
+ },
+ "turned": {
+  "file": "clay-trophy-turned.png",
+  "picture": [
+   1024,
+   922
+  ],
+  "stands": [
+   424.7,
+   753.0
+  ],
+  "object": [
+   137,
+   63,
+   701,
+   822
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

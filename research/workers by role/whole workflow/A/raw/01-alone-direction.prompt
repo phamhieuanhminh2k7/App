@@ -1,0 +1,17 @@
+Mark the narrator's direction. Answer with each file as a block that starts with ```file:NAME and ends with ```. Files: pace.json (You mark only the PACE of each line (0.85 slow and weighty to 1.15 quick; most near 1.0). JSON {"1": 1.0, "2": 0.95, ...} for every line.) pauses.json (You mark only the PAUSE after each line, in seconds (0.15 to 1.6; longer after a turn). JSON {"1": 0.5, ...} for every line. Make them add up to what code says.) stress.json (You mark only the one STRESSED word of each line, written exactly as in the line. JSON {"1": "word", ...} for every line.)
+
+Code counted: 13 lines, 145 words; at pace 1.0 they take 55.8 s and the video starts with 0.3 s of silence, so the pauses after the 13 lines must add up to about 3.9 s.
+THE SCRIPT (line number, then the sentence):
+1. Mia's money is in the bank, yet most is not there.
+2. Of every 100 put in, it keeps 10 and lends 90.
+3. Normally, only a few people want their money back at once.
+4. Loans sit in houses and businesses, so calling them back is slow.
+5. Then a rumour says the bank may not have enough.
+6. Early arrivals get everything, but late ones may get nothing.
+7. So Mia hurries, even if she doubts the story.
+8. Her queue becomes news, and others rush to join it.
+9. The cash runs out, so the bank sells things fast, at a loss.
+10. Even a bank that was healthy before can now fail.
+11. Deposit insurance means the state promises to repay savers, up to a limit.
+12. A central bank can also lend the bank cash in a panic.
+13. Now Mia need not run, and the missing money can safely stay missing.

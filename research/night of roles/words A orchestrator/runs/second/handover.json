@@ -1,0 +1,876 @@
+[
+ {
+  "boundary": 1,
+  "frame": 84,
+  "second": 2.8,
+  "how": "clear",
+  "to": "up",
+  "over_frames": 6,
+  "ground": [
+   "cream",
+   "cream"
+  ],
+  "camera_before": 1.0,
+  "camera_after": 1.0,
+  "leaving": {
+   "LOOK": {
+    "x": 271,
+    "y": 416,
+    "size": 313,
+    "colour": "ink",
+    "vx": 0,
+    "vy": 0
+   },
+   "AT": {
+    "x": 564,
+    "y": 416,
+    "size": 313,
+    "colour": "ink",
+    "vx": 0,
+    "vy": 0
+   },
+   "ONE": {
+    "x": 815,
+    "y": 416,
+    "size": 313,
+    "colour": "ink",
+    "vx": 0,
+    "vy": 0
+   },
+   "SPOON": {
+    "x": 393,
+    "y": 697,
+    "size": 313,
+    "colour": "ink",
+    "vx": 0,
+    "vy": 0
+   },
+   "OF": {
+    "x": 841,
+    "y": 697,
+    "size": 313,
+    "colour": "ink",
+    "vx": 0,
+    "vy": 0
+   },
+   "HONEY.": {
+    "x": 520,
+    "y": 1145,
+    "size": 720,
+    "colour": "amber",
+    "vx": 0,
+    "vy": 0
+   }
+  },
+  "arriving": {
+   "IT": {
+    "x": 184,
+    "y": 864,
+    "size": 401,
+    "colour": "ink",
+    "vx": 0,
+    "vy": 0
+   }
+  }
+ },
+ {
+  "boundary": 2,
+  "frame": 144,
+  "second": 4.8,
+  "how": "cut",
+  "to": "up",
+  "over_frames": 0,
+  "ground": [
+   "cream",
+   "night"
+  ],
+  "camera_before": 1.0,
+  "camera_after": 1.0,
+  "leaving": {
+   "IT": {
+    "x": 184,
+    "y": 451,
+    "size": 398,
+    "colour": "ink",
+    "vx": 0,
+    "vy": 0
+   },
+   "LOOKS": {
+    "x": 634,
+    "y": 451,
+    "size": 398,
+    "colour": "ink",
+    "vx": 0,
+    "vy": 0
+   },
+   "LIKE": {
+    "x": 520,
+    "y": 802,
+    "size": 413,
+    "colour": "ink",
+    "vx": 0,
+    "vy": 0
+   },
+   "NOTHING.": {
+    "x": 520,
+    "y": 1214,
+    "size": 220,
+    "colour": "amber",
+    "vx": 0,
+    "vy": 0
+   }
+  },
+  "arriving": {
+   "BUT": {
+    "x": 298,
+    "y": 869,
+    "size": 285,
+    "colour": "cream",
+    "vx": 0,
+    "vy": 0
+   }
+  }
+ },
+ {
+  "boundary": 3,
+  "frame": 189,
+  "second": 6.3,
+  "how": "cut",
+  "to": "up",
+  "over_frames": 0,
+  "ground": [
+   "night",
+   "night"
+  ],
+  "camera_before": 1.0,
+  "camera_after": 1.0,
+  "leaving": {
+   "BUT": {
+    "x": 298,
+    "y": 405,
+    "size": 281,
+    "colour": "cream",
+    "vx": 0,
+    "vy": 0
+   },
+   "ONE": {
+    "x": 749,
+    "y": 403,
+    "size": 281,
+    "colour": "cream",
+    "vx": 0,
+    "vy": 0
+   },
+   "BEE": {
+    "x": 520,
+    "y": 864,
+    "size": 672,
+    "colour": "honey",
+    "vx": 0,
+    "vy": 0
+   },
+   "MAKES": {
+    "x": 520,
+    "y": 1325,
+    "size": 281,
+    "colour": "cream",
+    "vx": 0,
+    "vy": 0
+   }
+  },
+  "arriving": {
+   "ONLY": {
+    "x": 409,
+    "y": 642,
+    "size": 190,
+    "colour": "cream",
+    "vx": 0,
+    "vy": 0
+   }
+  }
+ },
+ {
+  "boundary": 4,
+  "frame": 259,
+  "second": 8.63,
+  "how": "cut",
+  "to": "up",
+  "over_frames": 0,
+  "ground": [
+   "night",
+   "night"
+  ],
+  "camera_before": 1.0,
+  "camera_after": 1.0,
+  "leaving": {
+   "ONLY": {
+    "x": 409,
+    "y": 365,
+    "size": 187,
+    "colour": "cream",
+    "vx": 0,
+    "vy": 0
+   },
+   "A": {
+    "x": 292,
+    "y": 919,
+    "size": 187,
+    "colour": "cream",
+    "vx": 0,
+    "vy": 0
+   },
+   "TWELFTH": {
+    "x": 520,
+    "y": 642,
+    "size": 447,
+    "colour": "honey",
+    "vx": 0,
+    "vy": 0
+   },
+   "OF": {
+    "x": 160,
+    "y": 919,
+    "size": 187,
+    "colour": "cream",
+    "vx": 0,
+    "vy": 0
+   },
+   "TEASPOON": {
+    "x": 652,
+    "y": 919,
+    "size": 187,
+    "colour": "cream",
+    "vx": 0,
+    "vy": 0
+   }
+  },
+  "arriving": {
+   "IN": {
+    "x": 262,
+    "y": 780,
+    "size": 117,
+    "colour": "cream",
+    "vx": -5,
+    "vy": -3
+   }
+  }
+ },
+ {
+  "boundary": 5,
+  "frame": 308,
+  "second": 10.27,
+  "how": "flood",
+  "to": "up",
+  "over_frames": 11,
+  "ground": [
+   "night",
+   "honey"
+  ],
+  "camera_before": 1.029,
+  "camera_after": 1.0,
+  "leaving": {
+   "IN": {
+    "x": 255,
+    "y": 775,
+    "size": 118,
+    "colour": "cream",
+    "vx": -5,
+    "vy": -3
+   },
+   "HER": {
+    "x": 410,
+    "y": 775,
+    "size": 118,
+    "colour": "cream",
+    "vx": -2,
+    "vy": -3
+   },
+   "WHOLE": {
+    "x": 674,
+    "y": 775,
+    "size": 118,
+    "colour": "cream",
+    "vx": 2,
+    "vy": -3
+   },
+   "LIFE.": {
+    "x": 519,
+    "y": 927,
+    "size": 175,
+    "colour": "honey",
+    "vx": 0,
+    "vy": -1
+   }
+  },
+  "arriving": {
+   "ONE": {
+    "x": 301,
+    "y": 570,
+    "size": 144,
+    "colour": "ink",
+    "vx": -3,
+    "vy": -4
+   }
+  }
+ },
+ {
+  "boundary": 6,
+  "frame": 388,
+  "second": 12.93,
+  "how": "push",
+  "to": "left",
+  "over_frames": 11,
+  "ground": [
+   "honey",
+   "honey"
+  ],
+  "camera_before": 1.03,
+  "camera_after": 1.0,
+  "leaving": {
+   "ONE": {
+    "x": 295,
+    "y": 329,
+    "size": 148,
+    "colour": "ink",
+    "vx": -3,
+    "vy": -7
+   },
+   "JAR": {
+    "x": 761,
+    "y": 329,
+    "size": 148,
+    "colour": "ink",
+    "vx": 2,
+    "vy": -7
+   },
+   "TAKES": {
+    "x": 320,
+    "y": 474,
+    "size": 146,
+    "colour": "ink",
+    "vx": -2,
+    "vy": -5
+   },
+   "TWO": {
+    "x": 779,
+    "y": 474,
+    "size": 146,
+    "colour": "ink",
+    "vx": 3,
+    "vy": -5
+   },
+   "MILLION": {
+    "x": 519,
+    "y": 633,
+    "size": 183,
+    "colour": "wine",
+    "vx": 0,
+    "vy": -4
+   },
+   "FLOWERS.": {
+    "x": 519,
+    "y": 793,
+    "size": 146,
+    "colour": "ink",
+    "vx": 0,
+    "vy": -2
+   }
+  },
+  "arriving": {
+   "SHE": {
+    "x": 363,
+    "y": 845,
+    "size": 450,
+    "colour": "ink",
+    "vx": -1,
+    "vy": -1
+   }
+  }
+ },
+ {
+  "boundary": 7,
+  "frame": 498,
+  "second": 16.6,
+  "how": "push",
+  "to": "up",
+  "over_frames": 11,
+  "ground": [
+   "honey",
+   "honey"
+  ],
+  "camera_before": 1.02,
+  "camera_after": 1.0,
+  "leaving": {
+   "SHE": {
+    "x": 281,
+    "y": 1254,
+    "size": 212,
+    "colour": "ink",
+    "vx": -1,
+    "vy": 2
+   },
+   "FLIES,": {
+    "x": 747,
+    "y": 590,
+    "size": 458,
+    "colour": "ink",
+    "vx": 1,
+    "vy": -2
+   },
+   "DANCES,": {
+    "x": 711,
+    "y": 983,
+    "size": 355,
+    "colour": "wine",
+    "vx": 1,
+    "vy": 0
+   },
+   "POINTS": {
+    "x": 491,
+    "y": 1254,
+    "size": 212,
+    "colour": "ink",
+    "vx": 0,
+    "vy": 2
+   },
+   "THE": {
+    "x": 699,
+    "y": 1254,
+    "size": 212,
+    "colour": "ink",
+    "vx": 1,
+    "vy": 2
+   },
+   "WAY.": {
+    "x": 868,
+    "y": 1254,
+    "size": 212,
+    "colour": "ink",
+    "vx": 2,
+    "vy": 2
+   }
+  },
+  "arriving": {
+   "HER": {
+    "x": 237,
+    "y": 864,
+    "size": 250,
+    "colour": "ink",
+    "vx": -3,
+    "vy": -1
+   }
+  }
+ },
+ {
+  "boundary": 8,
+  "frame": 601,
+  "second": 20.03,
+  "how": "push",
+  "to": "left",
+  "over_frames": 11,
+  "ground": [
+   "honey",
+   "night"
+  ],
+  "camera_before": 1.03,
+  "camera_after": 1.0,
+  "leaving": {
+   "HER": {
+    "x": 230,
+    "y": 373,
+    "size": 256,
+    "colour": "ink",
+    "vx": -3,
+    "vy": -5
+   },
+   "WINGS": {
+    "x": 688,
+    "y": 373,
+    "size": 256,
+    "colour": "ink",
+    "vx": 1,
+    "vy": -5
+   },
+   "BEAT": {
+    "x": 295,
+    "y": 607,
+    "size": 256,
+    "colour": "ink",
+    "vx": -2,
+    "vy": -3
+   },
+   "TWO": {
+    "x": 756,
+    "y": 607,
+    "size": 256,
+    "colour": "ink",
+    "vx": 2,
+    "vy": -3
+   },
+   "200": {
+    "x": 519,
+    "y": 978,
+    "size": 589,
+    "colour": "wine",
+    "vx": 0,
+    "vy": 0
+   },
+   "TIMES": {
+    "x": 239,
+    "y": 1349,
+    "size": 256,
+    "colour": "ink",
+    "vx": -3,
+    "vy": 3
+   },
+   "A": {
+    "x": 457,
+    "y": 1349,
+    "size": 256,
+    "colour": "ink",
+    "vx": -1,
+    "vy": 3
+   },
+   "SECOND.": {
+    "x": 738,
+    "y": 1349,
+    "size": 256,
+    "colour": "ink",
+    "vx": 2,
+    "vy": 3
+   }
+  },
+  "arriving": {
+   "THEN": {
+    "x": 241,
+    "y": 864,
+    "size": 340,
+    "colour": "cream",
+    "vx": 0,
+    "vy": 0
+   }
+  }
+ },
+ {
+  "boundary": 9,
+  "frame": 677,
+  "second": 22.57,
+  "how": "cut",
+  "to": "up",
+  "over_frames": 0,
+  "ground": [
+   "night",
+   "night"
+  ],
+  "camera_before": 1.0,
+  "camera_after": 1.0,
+  "leaving": {
+   "THEN": {
+    "x": 241,
+    "y": 427,
+    "size": 340,
+    "colour": "cream",
+    "vx": 0,
+    "vy": 0
+   },
+   "THE": {
+    "x": 748,
+    "y": 730,
+    "size": 353,
+    "colour": "cream",
+    "vx": 0,
+    "vy": 0
+   },
+   "BEES": {
+    "x": 805,
+    "y": 427,
+    "size": 340,
+    "colour": "cream",
+    "vx": 0,
+    "vy": 0
+   },
+   "FAN": {
+    "x": 295,
+    "y": 730,
+    "size": 353,
+    "colour": "cream",
+    "vx": 0,
+    "vy": 0
+   },
+   "NECTAR": {
+    "x": 520,
+    "y": 1167,
+    "size": 666,
+    "colour": "honey",
+    "vx": 0,
+    "vy": 0
+   }
+  },
+  "arriving": {
+   "UNTIL": {
+    "x": 340,
+    "y": 787,
+    "size": 278,
+    "colour": "cream",
+    "vx": 0,
+    "vy": 0
+   }
+  }
+ },
+ {
+  "boundary": 10,
+  "frame": 745,
+  "second": 24.83,
+  "how": "cut",
+  "to": "up",
+  "over_frames": 0,
+  "ground": [
+   "night",
+   "night"
+  ],
+  "camera_before": 1.0,
+  "camera_after": 1.0,
+  "leaving": {
+   "UNTIL": {
+    "x": 340,
+    "y": 398,
+    "size": 274,
+    "colour": "cream",
+    "vx": 0,
+    "vy": 0
+   },
+   "THE": {
+    "x": 788,
+    "y": 396,
+    "size": 274,
+    "colour": "cream",
+    "vx": 0,
+    "vy": 0
+   },
+   "WATER": {
+    "x": 520,
+    "y": 787,
+    "size": 643,
+    "colour": "honey",
+    "vx": 0,
+    "vy": 0
+   },
+   "IS": {
+    "x": 199,
+    "y": 1176,
+    "size": 269,
+    "colour": "cream",
+    "vx": 0,
+    "vy": 0
+   },
+   "GONE.": {
+    "x": 650,
+    "y": 1176,
+    "size": 269,
+    "colour": "cream",
+    "vx": 0,
+    "vy": 0
+   }
+  },
+  "arriving": {
+   "THEY": {
+    "x": 261,
+    "y": 864,
+    "size": 427,
+    "colour": "cream",
+    "vx": -7,
+    "vy": -2
+   }
+  }
+ },
+ {
+  "boundary": 11,
+  "frame": 795,
+  "second": 26.5,
+  "how": "zoom",
+  "to": "up",
+  "over_frames": 11,
+  "ground": [
+   "night",
+   "night"
+  ],
+  "camera_before": 1.039,
+  "camera_after": 1.0,
+  "leaving": {
+   "THEY": {
+    "x": 251,
+    "y": 468,
+    "size": 436,
+    "colour": "cream",
+    "vx": -2,
+    "vy": -4
+   },
+   "SEAL": {
+    "x": 627,
+    "y": 468,
+    "size": 436,
+    "colour": "cream",
+    "vx": 1,
+    "vy": -4
+   },
+   "IT": {
+    "x": 896,
+    "y": 468,
+    "size": 436,
+    "colour": "cream",
+    "vx": 3,
+    "vy": -4
+   },
+   "SHUT.": {
+    "x": 519,
+    "y": 1051,
+    "size": 926,
+    "colour": "honey",
+    "vx": 0,
+    "vy": 1
+   }
+  },
+  "arriving": {
+   "SEALED,": {
+    "x": 363,
+    "y": 863,
+    "size": 310,
+    "colour": "cream",
+    "vx": -3,
+    "vy": -1
+   }
+  }
+ },
+ {
+  "boundary": 12,
+  "frame": 878,
+  "second": 29.27,
+  "how": "flood",
+  "to": "up",
+  "over_frames": 11,
+  "ground": [
+   "night",
+   "cream"
+  ],
+  "camera_before": 1.04,
+  "camera_after": 1.0,
+  "leaving": {
+   "SEALED,": {
+    "x": 357,
+    "y": 406,
+    "size": 320,
+    "colour": "cream",
+    "vx": -3,
+    "vy": -8
+   },
+   "IT": {
+    "x": 631,
+    "y": 393,
+    "size": 320,
+    "colour": "cream",
+    "vx": 1,
+    "vy": -8
+   },
+   "CAN": {
+    "x": 814,
+    "y": 393,
+    "size": 320,
+    "colour": "cream",
+    "vx": 4,
+    "vy": -8
+   },
+   "LAST": {
+    "x": 360,
+    "y": 726,
+    "size": 366,
+    "colour": "cream",
+    "vx": -3,
+    "vy": -3
+   },
+   "FOR": {
+    "x": 762,
+    "y": 726,
+    "size": 366,
+    "colour": "cream",
+    "vx": 3,
+    "vy": -3
+   },
+   "YEARS.": {
+    "x": 540,
+    "y": 1180,
+    "size": 680,
+    "colour": "honey",
+    "vx": 0,
+    "vy": 3
+   }
+  },
+  "arriving": {
+   "SO": {
+    "x": 433,
+    "y": 777,
+    "size": 115,
+    "colour": "ink",
+    "vx": 0,
+    "vy": 0
+   }
+  }
+ },
+ {
+  "boundary": 13,
+  "frame": 939,
+  "second": 31.3,
+  "how": "clear",
+  "to": "up",
+  "over_frames": 6,
+  "ground": [
+   "cream",
+   "cream"
+  ],
+  "camera_before": 1.0,
+  "camera_after": 1.0,
+  "leaving": {
+   "SO": {
+    "x": 433,
+    "y": 777,
+    "size": 115,
+    "colour": "ink",
+    "vx": 0,
+    "vy": 0
+   },
+   "EAT": {
+    "x": 589,
+    "y": 777,
+    "size": 115,
+    "colour": "ink",
+    "vx": 0,
+    "vy": 0
+   },
+   "IT": {
+    "x": 232,
+    "y": 928,
+    "size": 170,
+    "colour": "amber",
+    "vx": 0,
+    "vy": 0
+   },
+   "SLOWLY.": {
+    "x": 596,
+    "y": 928,
+    "size": 170,
+    "colour": "amber",
+    "vx": 0,
+    "vy": 0
+   }
+  },
+  "arriving": {
+   "SOMEBODY": {
+    "x": 350,
+    "y": 864,
+    "size": 283,
+    "colour": "ink",
+    "vx": 0,
+    "vy": 0
+   }
+  }
+ }
+]

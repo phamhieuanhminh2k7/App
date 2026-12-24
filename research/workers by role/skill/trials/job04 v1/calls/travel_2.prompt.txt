@@ -1,0 +1,15 @@
+YOUR ROLE: "travel". You own ONE thing: when the camera arrives at each year and when it leaves, over the whole 20 seconds.
+File form (NN are numbers you choose, in seconds):
+{"stops":[{"year":1867,"arrive":0,"leave":NN},{"year":1891,"arrive":NN,"leave":NN}, ...]}
+Rules, each is checked by code:
+- exactly 5 stops, years 1867,1891,1903,1911,1934 in that order.
+- first arrive is 0. last leave is 20.
+- each stay (leave - arrive) is 2.0 or more.
+- the camera does one thing at a time: the travel between two stops (next arrive - this leave) is 0.6 to 2.5 seconds. Longer distance in years, longer travel.
+Do not add other keys. Answer with only the file.
+
+YOUR FILE as it is now:
+{"stops":[{"year":1867,"arrive":0,"leave":2.9},{"year":1891,"arrive":4.9,"leave":7.7},{"year":1903,"arrive":8.9,"leave":11.7},{"year":1911,"arrive":12.5,"leave":15.3},{"year":1934,"arrive":17.2,"leave":20}]}
+
+The user asks: Stay longer on the second Nobel: it is the high point. The camera must stay at 1911 for at least 4.5 seconds.
+Change only what this needs, keep all the rules, answer with the whole file.

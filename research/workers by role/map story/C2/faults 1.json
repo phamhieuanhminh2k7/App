@@ -1,0 +1,98 @@
+{
+ "faults": [
+  {
+   "kind": "tool: THE START is empty",
+   "owner": "all",
+   "text": "THE START is empty: something has to appear or move in the first second"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 2 (dot \"Lisbon\") at 2.8 s runs over the edge of the picture (x 18-173, y 648-699; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "marks",
+   "text": "ONE OVER THE OTHER: thing 3 (measure \"8,800 km\") and thing 2 (dot \"Lisbon\") at 4.0 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 4 (dot \"Calicut\") at 6.1 s runs over the edge of the picture (x 900-1080, y 742-794; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 5 (label \"Africa\") at 8.9 s runs over the edge of the picture (x 857-1082, y 434-499; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 6 (label \"Atlantic\") at 9.8 s runs over the edge of the picture (x -35-195, y 156-207; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CAMERA TOO FAST at 13.7 s",
+   "owner": "camera",
+   "text": "CAMERA TOO FAST at 13.7 s: it crosses 1.5 picture widths a second (at most 1.35): give the move more \"take\""
+  },
+  {
+   "kind": "tool: UNDER THE SUBTITLES",
+   "owner": "marks",
+   "text": "UNDER THE SUBTITLES: thing 7 (dot \"Cape\") at 13.7 s (x 340-443, y 1125-1176; the subtitles take y 1180-1320)"
+  },
+  {
+   "kind": "tool: TOO LOW",
+   "owner": "marks",
+   "text": "TOO LOW: thing 7 (dot \"Cape\") at 13.9 s (x 196-299, y 1392-1443): phones cover this part with buttons"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 7 (dot \"Cape\") at 14.2 s runs over the edge of the picture (x -15-88, y 1768-1819; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+   "owner": "camera",
+   "text": "THE MAP IS EMPTY from 0.0 to 1.5 s: nothing you put on it (line, paint, dot, label) is in the picture; the camera looks at the wrong place"
+  },
+  {
+   "kind": "tool: TOO SHORT TO READ",
+   "owner": "marks",
+   "text": "TOO SHORT TO READ: thing 6 (label \"Atlantic\") is there for 0.4 s (0.7 s at least)"
+  },
+  {
+   "kind": "camera does not show what is spoken",
+   "owner": "camera",
+   "text": "at 6.4 s the narrator speaks of Calicut (S2, both ends of the straight line) at [75.78,11.25], but it is at x 1059, y 720, outside the picture's free area (x 60-1020, y 120-1150); the camera there is wide 9829 km"
+  },
+  {
+   "kind": "ship runs over land",
+   "owner": "route",
+   "text": "the sea route crosses land: thing 1 (line) runs 75 km over South Africa, from [19.4,-34.5] to [19.9,-34.7]; put points at sea around it"
+  },
+  {
+   "kind": "the moving ship is out of the picture",
+   "owner": "camera",
+   "text": "the ship is outside the picture for 2.5 s of its way, first at 12.75 s"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "marks",
+   "text": "thing 7 (dot \"Cape\") lies on the subtitles at 13.8 s (y 1252-1304)"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 1993,
+   "x": 540,
+   "y": 800
+  },
+  {
+   "t": 13.1,
+   "wide": 2009,
+   "x": 536,
+   "y": 806
+  }
+ ]
+}

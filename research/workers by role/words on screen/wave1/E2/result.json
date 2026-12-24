@@ -1,0 +1,47 @@
+{
+ "name": "E2",
+ "cfg": {
+  "set": "E"
+ },
+ "first_faults": 8,
+ "first_seconds": 45.4,
+ "made_faults": 0,
+ "made_types": {},
+ "first_types": {
+  "word not on its second": 3,
+  "big word not big": 3,
+  "outside the frame": 2
+ },
+ "making_seconds": 118.6,
+ "making": {
+  "calls": 10,
+  "dollars": 0.03262576,
+  "manager": 0.018562,
+  "seconds_work": 161.2,
+  "max_in": 4026,
+  "cache_read": 12306
+ },
+ "review": "{\"ok\": false, \"role\": \"motion\", \"what\": \"On screens 2, 6 and 8, replace the push entrance with \\\"cut\\\" so 'Tomorrow,', 'On' and 'Your' appear when spoken (frames 62, 256, 440), not 9 frames early.\"}",
+ "fix_seconds": 15.8,
+ "fix": {
+  "calls": 2,
+  "dollars": 0.0027457799999999997,
+  "manager": 0.001828,
+  "seconds_work": 14.27,
+  "max_in": 3630,
+  "cache_read": 1758
+ },
+ "fix_faults": 0,
+ "fix_applied": true,
+ "fix_roles": [
+  "colour"
+ ],
+ "changed_elsewhere": 0,
+ "log": [
+  "first: 8 faults",
+  "make_repair1: 3 faults",
+  "make_repair2: 3 faults",
+  "after_look: 0 faults",
+  "fix: 0 faults"
+ ]
+}

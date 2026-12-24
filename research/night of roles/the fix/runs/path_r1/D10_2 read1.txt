@@ -1,0 +1,1 @@
+{"changes": [{"kind": "add", "target": "everything", "name": "clock", "moments": [12], "how": "a little clock somewhere on screen", "amount": "little", "word": "numbers", "text": null, "old": null, "state": null}], "assumed": "The clock appears on the word 'numbers' in moment 12, placed anywhere on screen."}

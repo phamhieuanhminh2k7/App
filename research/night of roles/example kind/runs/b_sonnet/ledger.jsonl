@@ -1,0 +1,1 @@
+{"role": "planner", "model": "sonnet", "model_ids": ["claude-sonnet-5-6"], "in": 8265, "out": 3760, "cache_written": 0, "cache_read": 0, "dollars": 0.05413, "seconds": 26.26, "start": 1798118403.48, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}

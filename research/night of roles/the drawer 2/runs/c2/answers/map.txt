@@ -1,0 +1,301 @@
+=== route
+// 1 STATES: s0 land in water with a dot per place; s1 names beside the dots; s2 thick route through them in order; s3 truck standing at the last place.
+// 2 MOVES: 0-1 names slide out from their dots and fade in (half: half faded); 1-2 line grows along the path (half: half drawn); 2-3 truck grows at the first place, then drives (half: on the road).
+// 3 BOX: 96% of slot width and height in every state; box = [x-.48w, y-.48h, x+.48w, y+.48h], which is the map card plus its 12px shadow.
+// 4 ANCHORS: each name -> the dot centre, mapped from 0..1 into the inner part of the card.
+// 5 INPUTS: more places use 40px text and search for free spots; long names end in an ellipsis; no numbers are shown; a tiny x or y stays inside the margin.
+// 6 LEAST SIZES: text 40px; dots 36px across, route 24px thick, truck 100px wide.
+// 7 DEPTH: land has a side tone and water shadow plus an inner shore line; dots have a shadow and highlight; truck has a shadow, two tones, window and wheel hubs.
+// 8 EDGES: everything is clipped to the card; places sit 14% inside it; labels are searched only within it.
+KINDS["route"] = (function(){
+  const cl=v=>Math.max(0,Math.min(1,v)), ez=v=>{v=cl(v);return v*v*(3-2*v);};
+  function mix(a,b,t){const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const A=h(a),B=h(b);return "rgb("+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(",")+")";}
+  function geo(p){
+    const x0=p.x-p.w*0.48,y0=p.y-p.h*0.48,W=p.w*0.96,H=p.h*0.96-12;
+    const pts=(p.places||[]).map(a=>({n:String(a[0]),x:x0+W*(0.14+0.72*cl(a[1])),y:y0+H*(0.14+0.72*cl(a[2]))}));
+    return {x0,y0,W,H,pts};
+  }
+  function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+  function land(G,k){
+    const out=[];
+    for(let i=0;i<120;i++){const a=i/120*Math.PI*2,u=Math.cos(a),v=Math.sin(a),w=k*(1+0.018*Math.sin(a*7)+0.012*Math.sin(a*13+2));
+      out.push([G.x0+G.W/2+Math.sign(u)*Math.pow(Math.abs(u),0.3)*G.W*0.46*w,G.y0+G.H/2+Math.sign(v)*Math.pow(Math.abs(v),0.3)*G.H*0.46*w]);}
+    return out;
+  }
+  function path(c,a,dy){c.beginPath();a.forEach((q,i)=>i?c.lineTo(q[0],q[1]+dy):c.moveTo(q[0],q[1]+dy));c.closePath();}
+  const over=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+  function place(q,tw,th,obs,B){
+    const D=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+    let best=null,bs=1e18;
+    const test=(cx,cy)=>{cx=Math.max(B[0]+tw/2,Math.min(B[2]-tw/2,cx));cy=Math.max(B[1]+th/2,Math.min(B[3]-th/2,cy));
+      const r=[cx-tw/2-4,cy-th/2-4,cx+tw/2+4,cy+th/2+4];let s=0;obs.forEach(o=>s+=over(r,o));return {cx,cy,s};};
+    for(const g of [8,30,64,110]) for(const d of D){
+      const t=test(q.x+d[0]*(18+g+tw/2)*(d[1]?0.7:1),q.y+d[1]*(18+g+th/2));
+      if(t.s<bs){bs=t.s;best=t;} if(!t.s)return t;}
+    let near=1e18,found=null;
+    for(let y=B[1]+th/2;y<=B[3]-th/2;y+=20) for(let x=B[0]+tw/2;x<=B[2]-tw/2;x+=30){
+      const d=Math.hypot(x-q.x,y-q.y); if(d<near&&!test(x,y).s){near=d;found={cx:x,cy:y};}}
+    return found||best;
+  }
+  function fit(c,s,max){if(c.measureText(s).width<=max)return s;let a=Array.from(s);while(a.length>1&&c.measureText(a.join("")+"…").width>max)a.pop();return a.join("")+"…";}
+  function along(pts,f){
+    let tot=0;const L=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);L.push(l);tot+=l;}
+    let d=cl(f)*tot;const line=[pts[0]];
+    for(let i=0;i<L.length;i++){const a=pts[i],b=pts[i+1];
+      if(d>=L[i]){d-=L[i];line.push(b);continue;}
+      const t=L[i]?d/L[i]:0;line.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});break;}
+    return {line,end:line[line.length-1],tot};
+  }
+  return {
+    draw(c,p,kit){
+      const G=geo(p),col=p.col,s=p.s,P=G.pts;
+      c.save();
+      rr(c,G.x0,G.y0+12,G.W,G.H,40);c.fillStyle=mix(col.second,col.ink,0.4);c.fill();
+      rr(c,G.x0,G.y0,G.W,G.H,40);c.fillStyle=mix(col.second,col.paper,0.55);c.fill();c.clip();
+      const L=land(G,1);
+      path(c,L,18);c.fillStyle=mix(col.second,col.ink,0.25);c.fill();
+      path(c,L,9);c.fillStyle=mix(col.third,col.ink,0.3);c.fill();
+      path(c,L,0);c.fillStyle=mix(col.third,col.paper,0.55);c.fill();
+      path(c,land(G,0.965),0);c.strokeStyle=mix(col.third,col.paper,0.3);c.lineWidth=6;c.stroke();
+      const f=cl(s-1);
+      if(P.length>1&&f>0){const r=along(P,f);c.lineJoin=c.lineCap="round";
+        [[36,col.paper],[24,col.accent]].forEach(a=>{c.beginPath();r.line.forEach((q,i)=>i?c.lineTo(q.x,q.y):c.moveTo(q.x,q.y));c.lineWidth=a[0]*Math.min(1,f*10);c.strokeStyle=a[1];c.stroke();});}
+      P.forEach(q=>{
+        c.fillStyle="rgba(0,0,0,0.22)";c.beginPath();c.ellipse(q.x+3,q.y+9,20,13,0,0,7);c.fill();
+        c.fillStyle=col.ink;c.beginPath();c.arc(q.x,q.y,18,0,7);c.fill();
+        c.fillStyle=col.paper;c.beginPath();c.arc(q.x-5,q.y-5,6,0,7);c.fill();});
+      if(P.length&&s>2){
+        const u=cl(s-2),g=ez(u/0.2),f2=ez((u-0.2)/0.8),r=along(P,f2);
+        const ax=along(P,f2-60/(r.tot||1)).end,bx=along(P,f2+60/(r.tot||1)).end;
+        let face=(bx.x-ax.x)/30;face=Math.max(-1,Math.min(1,face));
+        if(Math.abs(face)<0.35)face=face<0?-0.35:0.35;
+        face=face+(Math.sign(face)-face)*ez((u-0.9)/0.1);
+        c.save();c.translate(r.end.x,r.end.y);c.scale(g*face,g);
+        const b=Math.sin((p.t||0)*5)*1.5;
+        c.fillStyle="rgba(0,0,0,0.25)";c.beginPath();c.ellipse(0,2,56,10,0,0,7);c.fill();
+        c.fillStyle=col.paper;rr(c,-52,-72+b,64,56,8);c.fill();
+        c.fillStyle=col.accent;c.fillRect(-52,-38+b,64,12);
+        c.fillStyle=mix(col.accent,col.ink,0.3);rr(c,14,-56+b,38,40,9);c.fill();
+        c.fillStyle=col.paper;c.fillRect(26,-49+b,20,15);
+        c.strokeStyle=col.ink;c.lineWidth=3;rr(c,-52,-72+b,64,56,8);c.stroke();
+        [-32,30].forEach(x=>{c.fillStyle=col.ink;c.beginPath();c.arc(x,-13,14,0,7);c.fill();c.fillStyle=col.paper;c.beginPath();c.arc(x,-13,5,0,7);c.fill();});
+        c.restore();}
+      const size=P.length>7?40:50;
+      c.font="bold "+size+"px sans-serif";c.textAlign="center";c.textBaseline="middle";
+      const obs=P.map(q=>[q.x-20,q.y-20,q.x+20,q.y+20]);
+      if(P.length){const e=P[P.length-1];obs.push([e.x-56,e.y-78,e.x+56,e.y+10]);}
+      const B=[G.x0+14,G.y0+14,G.x0+G.W-14,G.y0+G.H-14],k=ez(s);
+      P.forEach(q=>{
+        const t=fit(c,q.n,G.W*0.4),tw=c.measureText(t).width+24,th=size+16,at=place(q,tw,th,obs,B);
+        obs.push([at.cx-tw/2,at.cy-th/2,at.cx+tw/2,at.cy+th/2]);
+        if(k<=0)return;
+        const x=q.x+(at.cx-q.x)*(0.7+0.3*k),y=q.y+(at.cy-q.y)*(0.7+0.3*k);
+        c.globalAlpha=k;
+        if(Math.hypot(at.cx-q.x,at.cy-q.y)>tw/2+70){c.beginPath();c.moveTo(q.x,q.y);c.lineTo(x,y);c.strokeStyle=col.ink;c.lineWidth=4;c.stroke();}
+        rr(c,x-tw/2,y-th/2,tw,th,16);c.fillStyle=col.paper;c.fill();
+        c.fillStyle=col.ink;c.fillText(t,x,y+2);c.globalAlpha=1;});
+      c.restore();
+    },
+    box(p){return [p.x-p.w*0.48,p.y-p.h*0.48,p.x+p.w*0.48,p.y+p.h*0.48];},
+    report(p){const a={};geo(p).pts.forEach(q=>a[q.n]=[q.x,q.y]);return {state:["land","named","route","arrived"][Math.round(cl(p.s/3)*3)],anchors:a};}
+  };
+})();
+=== sides
+// 1 STATES: s0 pale regions with names; s1 side 0 regions in accent; s2 side 1 regions in the second colour; s3 two large counts with side names above the map.
+// 2 MOVES: 0-1 and 1-2 colour circles spread from each place (half: discs inside regions); 2-3 count cards rise from behind the map while numbers count up (half: half out).
+// 3 BOX: width 96% always; height from the map top to the slot's 96% bottom, plus k*(card 200 + gap 24) for the cards, k = ease(s-2).
+// 4 ANCHORS: each name -> its place point, mapped from 0..1 into the inner part of the map.
+// 5 INPUTS: more places make smaller cells and 40px names with free-spot search; long names end in an ellipsis; counts are shrunk to fit their card.
+// 6 LEAST SIZES: text 40px; borders are 6px lines, the smallest region or card that matters is well over 24px.
+// 7 DEPTH: land has a side tone and shadow plus border lines; cards have a shadow, two tones and a colour stripe.
+// 8 EDGES: room for the cards is reserved above the map; regions and names stay within the map card.
+KINDS["sides"] = (function(){
+  const cl=v=>Math.max(0,Math.min(1,v)), ez=v=>{v=cl(v);return v*v*(3-2*v);};
+  function mix(a,b,t){const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const A=h(a),B=h(b);return "rgb("+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(",")+")";}
+  function geo(p){
+    const x0=p.x-p.w*0.48,y0=p.y-p.h*0.48+224,W=p.w*0.96,H=p.y+p.h*0.48-12-y0;
+    const pts=(p.places||[]).map(a=>({n:String(a[0]),side:Number(a[3])===1?1:0,x:x0+W*(0.14+0.72*cl(a[1])),y:y0+H*(0.12+0.76*cl(a[2]))}));
+    return {x0,y0,W,H,pts};
+  }
+  function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+  function path(c,a,dy){c.beginPath();a.forEach((q,i)=>i?c.lineTo(q[0],q[1]+dy):c.moveTo(q[0],q[1]+dy));c.closePath();}
+  function land(G){
+    const out=[];
+    for(let i=0;i<120;i++){const a=i/120*Math.PI*2,u=Math.cos(a),v=Math.sin(a),w=1+0.018*Math.sin(a*7)+0.012*Math.sin(a*13+2);
+      out.push([G.x0+G.W/2+Math.sign(u)*Math.pow(Math.abs(u),0.35)*G.W*0.455*w,G.y0+G.H/2+Math.sign(v)*Math.pow(Math.abs(v),0.35)*G.H*0.455*w]);}
+    return out;
+  }
+  function clip(poly,a,b){
+    const nx=b.x-a.x,ny=b.y-a.y,mx=(a.x+b.x)/2,my=(a.y+b.y)/2,f=q=>(q[0]-mx)*nx+(q[1]-my)*ny,out=[];
+    poly.forEach((q,i)=>{const r=poly[(i+1)%poly.length],u=f(q),v=f(r);
+      if(u<=0)out.push(q);
+      if((u<0&&v>0)||(u>0&&v<0)){const t=u/(u-v);out.push([q[0]+(r[0]-q[0])*t,q[1]+(r[1]-q[1])*t]);}});
+    return out;
+  }
+  const over=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+  function place(q,tw,th,obs,B){
+    let best=null,bs=1e18,near=1e18,found=null;
+    const test=(cx,cy)=>{cx=Math.max(B[0]+tw/2,Math.min(B[2]-tw/2,cx));cy=Math.max(B[1]+th/2,Math.min(B[3]-th/2,cy));
+      const r=[cx-tw/2-4,cy-th/2-4,cx+tw/2+4,cy+th/2+4];let s=0;obs.forEach(o=>s+=over(r,o));return {cx,cy,s};};
+    const t=test(q.x,q.y);if(!t.s)return t;
+    for(let y=B[1]+th/2;y<=B[3]-th/2;y+=16) for(let x=B[0]+tw/2;x<=B[2]-tw/2;x+=24){
+      const u=test(x,y),d=Math.hypot(x-q.x,y-q.y);
+      if(u.s<bs){bs=u.s;best=u;} if(!u.s&&d<near){near=d;found=u;}}
+    return found||best||t;
+  }
+  function fit(c,s,max){if(c.measureText(s).width<=max)return s;let a=Array.from(s);while(a.length>1&&c.measureText(a.join("")+"…").width>max)a.pop();return a.join("")+"…";}
+  return {
+    draw(c,p,kit){
+      const G=geo(p),col=p.col,s=p.s,P=G.pts,k=ez(s-2);
+      c.save();c.textAlign="center";c.textBaseline="middle";
+      if(k>0){
+        const cw=(G.W-104)/2,top=G.y0-224*k;
+        [0,1].forEach(i=>{
+          const x=G.x0+40+i*(cw+24),tone=i?col.second:col.accent,n=Math.round(P.filter(q=>q.side===i).length*cl((s-2)/0.95));
+          rr(c,x,top+8,cw,200,28);c.fillStyle=mix(tone,col.ink,0.45);c.fill();
+          rr(c,x,top,cw,200,28);c.fillStyle=col.paper;c.fill();
+          rr(c,x+20,top+14,cw-40,16,8);c.fillStyle=tone;c.fill();
+          c.fillStyle=col.ink;c.font="bold 100px sans-serif";c.fillText(String(n),x+cw/2,top+88,cw-30);
+          c.font="bold 44px sans-serif";c.fillText(fit(c,String((p.sideNames||[])[i]||""),cw-30),x+cw/2,top+164);});
+      }
+      rr(c,G.x0,G.y0+12,G.W,G.H,40);c.fillStyle=mix(col.third,col.ink,0.4);c.fill();
+      rr(c,G.x0,G.y0,G.W,G.H,40);c.fillStyle=mix(col.third,col.paper,0.6);c.fill();c.clip();
+      const L=land(G);
+      path(c,L,16);c.fillStyle=mix(col.third,col.ink,0.3);c.fill();
+      path(c,L,8);c.fillStyle=mix(col.paper,col.ink,0.45);c.fill();
+      const pale=mix(col.paper,col.ink,0.1);
+      path(c,L,0);c.fillStyle=pale;c.fill();
+      const cells=P.map((a,i)=>{let poly=L;P.forEach((b,j)=>{if(i!==j&&Math.hypot(a.x-b.x,a.y-b.y)>1)poly=clip(poly,a,b);});return poly;});
+      P.forEach((q,i)=>{
+        const f=ez(s-q.side),poly=cells[i];
+        if(poly.length<3)return;
+        if(f>0){c.save();path(c,poly,0);c.clip();
+          const R=Math.max(...poly.map(v=>Math.hypot(v[0]-q.x,v[1]-q.y)))+2;
+          c.beginPath();c.arc(q.x,q.y,R*f,0,7);c.fillStyle=q.side?col.second:col.accent;c.fill();c.restore();}});
+      cells.forEach(poly=>{if(poly.length<3)return;path(c,poly,0);c.strokeStyle=col.ink;c.lineWidth=6;c.lineJoin="round";c.stroke();});
+      const size=P.length>7?40:50;
+      c.font="bold "+size+"px sans-serif";
+      const obs=[],B=[G.x0+14,G.y0+14,G.x0+G.W-14,G.y0+G.H-14];
+      P.forEach(q=>{
+        const t=fit(c,q.n,G.W*(P.length>7?0.32:0.4)),tw=c.measureText(t).width+24,th=size+16,at=place(q,tw,th,obs,B);
+        obs.push([at.cx-tw/2,at.cy-th/2,at.cx+tw/2,at.cy+th/2]);
+        rr(c,at.cx-tw/2,at.cy-th/2,tw,th,16);c.fillStyle=col.paper;c.fill();
+        c.fillStyle=col.ink;c.fillText(t,at.cx,at.cy+2);});
+      c.restore();
+    },
+    box(p){const y0=p.y-p.h*0.48+224;return [p.x-p.w*0.48,y0-224*ez(p.s-2),p.x+p.w*0.48,p.y+p.h*0.48];},
+    report(p){const a={};geo(p).pts.forEach(q=>a[q.n]=[q.x,q.y]);return {state:["plain","first","both","counted"][Math.round(cl(p.s/3)*3)],anchors:a};}
+  };
+})();
+=== zoom
+// 1 STATES: s0 whole land with named dots; s1 a pin on the focus; s2 the view zoomed, focus in the middle and large; s3 dashed line to the other place with the distance.
+// 2 MOVES: 0-1 pin falls (half: in the air); 1-2 camera pans and zooms, dot and pin grow (half: partly zoomed); 2-3 line grows, distance fades in, view eases out only if needed to show both.
+// 3 BOX: 96% of slot width and height in every state; box = [x-.48w, y-.48h, x+.48w, y+.48h], the map card plus its 12px shadow.
+// 4 ANCHORS: each name -> its point after the current pan and zoom.
+// 5 INPUTS: more places use 40px names with free-spot search, crowded names fade; long names and distance end in an ellipsis; a tiny distance is just a short text.
+// 6 LEAST SIZES: text 40px; dots 36px across, dashed line 24px thick, pin 68px wide.
+// 7 DEPTH: land has a side tone and shadow plus a shore line; dots and pin have a contact shadow, two tones and a highlight.
+// 8 EDGES: the zoomed land is clipped to the card; a name near the edge fades out before it could be cut.
+KINDS["zoom"] = (function(){
+  const cl=v=>Math.max(0,Math.min(1,v)), ez=v=>{v=cl(v);return v*v*(3-2*v);}, lp=(a,b,t)=>a+(b-a)*t;
+  function mix(a,b,t){const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const A=h(a),B=h(b);return "rgb("+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(",")+")";}
+  function geo(p){
+    const x0=p.x-p.w*0.48,y0=p.y-p.h*0.48,W=p.w*0.96,H=p.h*0.96-12,cx=x0+W/2,cy=y0+H/2;
+    const pts=(p.places||[]).map(a=>({n:String(a[0]),x:x0+W*(0.15+0.7*cl(a[1])),y:y0+H*(0.15+0.7*cl(a[2]))}));
+    const F=pts.find(q=>q.n===String(p.focus))||pts[0]||{n:"",x:cx,y:cy};
+    const O=pts.find(q=>q.n===String(p.other))||pts.find(q=>q!==F)||F;
+    const fit=Math.min((W/2-110)/Math.max(1,Math.abs(O.x-F.x)),(H/2-150)/Math.max(1,Math.abs(O.y-F.y)));
+    const Z2=Math.max(1.6,Math.min(3,fit)),Z3=Math.min(Z2,fit);
+    return {x0,y0,W,H,cx,cy,pts,F,O,Z2,Z3};
+  }
+  function view(G,s){
+    const e=ez(s-1),Z=lp(lp(1,G.Z2,e),G.Z3,ez(s-2)),mx=lp(G.cx,G.F.x,e),my=lp(G.cy,G.F.y,e);
+    return {e,Z,f:(x,y)=>[G.cx+(x-mx)*Z,G.cy+(y-my)*Z]};
+  }
+  function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+  const over=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+  function place(x,y,r,tw,th,obs,B,first){
+    const D=first.concat([[0,1],[1,0],[-1,0],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]);
+    let best=[0,r+8+th/2],bs=1e18;
+    for(const g of [8,34,70,120,180]) for(const d of D){
+      const px=x+d[0]*(r+g+tw/2)*(d[1]?0.7:1),py=y+d[1]*(r+g+th/2);
+      const b=[px-tw/2-6,py-th/2-6,px+tw/2+6,py+th/2+6];
+      let s=0;obs.forEach(o=>s+=over(b,o));
+      s+=(tw+12)*(th+12)-over(b,B);
+      if(s<1)return [px-x,py-y];
+      if(s<bs){bs=s;best=[px-x,py-y];}}
+    return best;
+  }
+  function fit(c,s,max){if(c.measureText(s).width<=max)return s;let a=Array.from(s);while(a.length>1&&c.measureText(a.join("")+"…").width>max)a.pop();return a.join("")+"…";}
+  const rect=(x,y,w,h)=>[x-w/2,y-h/2,x+w/2,y+h/2];
+  return {
+    draw(c,p,kit){
+      const G=geo(p),col=p.col,s=p.s,P=G.pts,F=G.F,O=G.O,V=view(G,s);
+      c.save();
+      rr(c,G.x0,G.y0+12,G.W,G.H,40);c.fillStyle=mix(col.second,col.ink,0.4);c.fill();
+      rr(c,G.x0,G.y0,G.W,G.H,40);c.fillStyle=mix(col.second,col.paper,0.55);c.fill();c.clip();
+      const land=(k,dy)=>{c.beginPath();for(let i=0;i<120;i++){const a=i/120*Math.PI*2,u=Math.cos(a),v=Math.sin(a),w=k*(1+0.018*Math.sin(a*7)+0.012*Math.sin(a*13+2));
+        const q=V.f(G.cx+Math.sign(u)*Math.pow(Math.abs(u),0.3)*G.W*0.46*w,G.cy+Math.sign(v)*Math.pow(Math.abs(v),0.3)*G.H*0.46*w);
+        i?c.lineTo(q[0],q[1]+dy):c.moveTo(q[0],q[1]+dy);}c.closePath();};
+      land(1,18);c.fillStyle=mix(col.second,col.ink,0.25);c.fill();
+      land(1,9);c.fillStyle=mix(col.third,col.ink,0.3);c.fill();
+      land(1,0);c.fillStyle=mix(col.third,col.paper,0.55);c.fill();
+      land(0.96,0);c.strokeStyle=mix(col.third,col.paper,0.3);c.lineWidth=8;c.stroke();
+      const size=P.length>7?40:48,th=size+16;
+      c.font="bold "+size+"px sans-serif";c.textAlign="center";c.textBaseline="middle";
+      const order=[F].concat(O!==F?[O]:[],P.filter(q=>q!==F&&q!==O));
+      const txt=order.map(q=>fit(c,q.n,G.W*0.38)),tws=txt.map(t=>c.measureText(t).width+24);
+      const dist=fit(c,String(p.distance==null?"":p.distance),G.W*0.38),dw=c.measureText(dist).width+32,dh=th+6;
+      const B=[G.x0+12,G.y0+12,G.x0+G.W-12,G.y0+G.H-12];
+      const radius=(q,e)=>q===F?lp(18,44,e):lp(18,26,e);
+      let mid=[0,0];
+      function layout(state){
+        const v=view(G,state),obs=[];
+        P.forEach(q=>{const a=v.f(q.x,q.y),r=radius(q,v.e);obs.push(rect(a[0],a[1],2*r,2*r));});
+        const f=v.f(F.x,F.y),ps=lp(1,1.4,v.e);
+        obs.push([f[0]-36*ps,f[1]-112*ps,f[0]+36*ps,f[1]]);
+        if(state===3){
+          const o=v.f(O.x,O.y),mx=(f[0]+o[0])/2,my=(f[1]+o[1])/2;
+          const len=Math.hypot(o[0]-f[0],o[1]-f[1])||1,nx=-(o[1]-f[1])/len,ny=(o[0]-f[0])/len;
+          let m=null;
+          for(const d of [0,70,-70,130,-130,200,-200,280,-280]){
+            const x=Math.max(B[0]+dw/2,Math.min(B[2]-dw/2,mx+nx*d)),y=Math.max(B[1]+dh/2,Math.min(B[3]-dh/2,my+ny*d));
+            const b=rect(x,y,dw+12,dh+12);if(!obs.some(z=>over(b,z))){m=[x,y];break;}}
+          m=m||[mx,my];mid=[m[0]-mx,m[1]-my];obs.push(rect(m[0],m[1],dw,dh));}
+        return order.map((q,i)=>{const a=v.f(q.x,q.y),o=place(a[0],a[1],radius(q,v.e),tws[i],th,obs,B,q===F?[[0,1]]:[]);
+          obs.push(rect(a[0]+o[0],a[1]+o[1],tws[i],th));return o;});
+      }
+      const A=layout(0),Bz=layout(3);
+      const f=V.f(F.x,F.y),o=V.f(O.x,O.y),d=cl(s-2);
+      if(d>0&&O!==F){c.beginPath();c.moveTo(f[0],f[1]);c.lineTo(lp(f[0],o[0],d),lp(f[1],o[1],d));
+        c.setLineDash([34,22]);c.lineWidth=24;c.strokeStyle=col.ink;c.stroke();c.setLineDash([]);}
+      P.forEach(q=>{const a=V.f(q.x,q.y),r=radius(q,V.e);
+        c.fillStyle="rgba(0,0,0,0.22)";c.beginPath();c.ellipse(a[0]+3,a[1]+r*0.45,r*1.1,r*0.75,0,0,7);c.fill();
+        c.fillStyle=col.ink;c.beginPath();c.arc(a[0],a[1],r,0,7);c.fill();
+        c.fillStyle=col.paper;c.beginPath();c.arc(a[0]-r*0.3,a[1]-r*0.3,r*0.3,0,7);c.fill();});
+      const k=cl(s);
+      if(k>0){
+        const ps=lp(1,1.4,V.e),drop=(1-k*k)*260;
+        c.fillStyle="rgba(0,0,0,"+0.3*k+")";c.beginPath();c.ellipse(f[0],f[1]+4,30*ps*k,11*ps*k,0,0,7);c.fill();
+        c.save();c.globalAlpha=cl(k*4);c.translate(f[0],f[1]-drop);c.scale(ps,ps);
+        c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-8,-30,-34,-48,-34,-76);c.arc(0,-76,34,Math.PI,0);c.bezierCurveTo(34,-48,8,-30,0,0);
+        c.fillStyle=col.accent;c.fill();c.lineWidth=5;c.strokeStyle=mix(col.accent,col.ink,0.5);c.stroke();
+        c.fillStyle=col.paper;c.beginPath();c.arc(0,-76,13,0,7);c.fill();c.restore();}
+      const drawn=[];
+      const label=(t,x,y,w,h,a)=>{if(a<=0)return;c.globalAlpha=a;rr(c,x-w/2,y-h/2,w,h,16);c.fillStyle=col.paper;c.fill();c.fillStyle=col.ink;c.fillText(t,x,y+2);c.globalAlpha=1;};
+      const dm=ez((d-0.4)/0.6);
+      const dx=(f[0]+o[0])/2+mid[0],dy=(f[1]+o[1])/2+mid[1];
+      if(dm>0&&O!==F)drawn.push(rect(dx,dy,dw,dh));
+      order.forEach((q,i)=>{
+        const a=V.f(q.x,q.y),x=a[0]+lp(A[i][0],Bz[i][0],V.e),y=a[1]+lp(A[i][1],Bz[i][1],V.e),b=rect(x,y,tws[i],th);
+        let al=cl(Math.min(b[0]-G.x0,b[1]-G.y0,G.x0+G.W-b[2],G.y0+G.H-b[3])/12);
+        drawn.forEach(z=>{const gap=Math.max(z[0]-b[2],b[0]-z[2],z[1]-b[3],b[1]-z[3]);al*=cl(gap/6);});
+        if(al>0)drawn.push(b);
+        label(txt[i],x,y,tws[i],th,al);});
+      if(O!==F&&dist)label(dist,dx,dy,dw,dh,dm);
+      c.restore();
+    },
+    box(p){return [p.x-p.w*0.48,p.y-p.h*0.48,p.x+p.w*0.48,p.y+p.h*0.48];},
+    report(p){const G=geo(p),V=view(G,p.s),a={};G.pts.forEach(q=>a[q.n]=V.f(q.x,q.y));return {state:["whole","pin","near","distance"][Math.round(cl(p.s/3)*3)],anchors:a};}
+  };
+})();

@@ -1,0 +1,101 @@
+{
+ "source": "Our World in Data, from IEA",
+ "hero": "nor",
+ "beats": [
+  {
+   "line": 1,
+   "paper": "night",
+   "title": "New cars in *Norway*",
+   "picture": {
+    "kind": "number",
+    "value": "nor.2025",
+    "unit": "%",
+    "note": "of every 100 new cars sold",
+    "say": "Nearly all"
+   }
+  },
+  {
+   "line": 2,
+   "paper": "cream",
+   "title": "Twenty eleven\n*Norway*",
+   "picture": {
+    "kind": "line",
+    "hero": "nor",
+    "unit": "%",
+    "top": 100,
+    "ticks": [
+     50,
+     100
+    ],
+    "stops": [
+     {
+      "year": 2011,
+      "keep": true
+     }
+    ]
+   }
+  },
+  {
+   "line": 3,
+   "paper": "slate",
+   "title": "The climb in *Norway*",
+   "picture": {
+    "kind": "line",
+    "hero": "nor",
+    "unit": "%",
+    "top": 100,
+    "ticks": [
+     50,
+     100
+    ],
+    "stops": [
+     {
+      "year": 2011,
+      "keep": true
+     },
+     {
+      "year": 2020,
+      "on": "By twenty-twenty"
+     },
+     {
+      "year": 2025,
+      "on": "almost all"
+     }
+    ]
+   }
+  },
+  {
+   "line": 4,
+   "paper": "ice",
+   "title": "Twenty twenty-five\nChina and world trail",
+   "picture": {
+    "kind": "columns",
+    "unit": "%",
+    "bars": [
+     {
+      "name": "Norway",
+      "value": "nor.2025",
+      "on": "Norway",
+      "hero": true
+     },
+     {
+      "name": "China",
+      "value": "chn.2025",
+      "on": "China"
+     },
+     {
+      "name": "World",
+      "value": "wrl.2025",
+      "on": "the whole world"
+     }
+    ]
+   }
+  },
+  {
+   "line": 5,
+   "paper": "night",
+   "title": "*Norway* is way\nout in front",
+   "picture": "same"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+YOUR ROLE: beats. You write the EVENT LIST of the picture: what is SEEN to happen, on which word. 16 to 22 events, in order, every line 1 to 3 of them. JSON list: {"id": "ev_01", "line": 1, "word": "one word of that line", "owner": "bank"|"people"|"money"|"labels", "what": "one short sentence: what appears or changes"}. Owners: bank = the building, its door, its cash store; people = Mia and every other person, the queue; money = coins and notes that move, loans, houses, the central bank's cash, the protection; labels = written words and numbers (at most 8 events).
+YOUR JOB MANAGER SAYS: Use an exact word from each event's script line so the picture syncs with the narration. Cover all 14 lines, with 1 to 3 events per line and 16 to 22 events in total. Keep events in line order. Show Mia at every stage, from the deposit to the calm ending on line 14. Assign owners consistently: bank for the building, people for Mia and the queue, money for coins, loans and the central bank, and labels for written words and numbers, at most 8. Use only the numbers 100, 10 and 90. Make each "what" one short, visible change.
+
+THE SCRIPT (line number, then the sentence):
+1. Why would a healthy bank run out of money?
+2. Mia deposits 100 dollars, and the bank keeps only 10.
+3. It lends the other 90 to a builder or a shop.
+4. This works because few people ask for money at once.
+5. But a loan cannot be called back quickly; it sits in a house.
+6. Then a rumour says the bank may lack cash.
+7. Mia hears it and fears losing her savings.
+8. First come, first paid; latecomers may get nothing, so everyone hurries.
+9. The queue itself becomes news, and Mia joins it.
+10. The bank runs out of cash and sells things fast at a loss.
+11. So even a healthy bank can fail.
+12. Deposit insurance: the state repays you up to a limit.
+13. A central bank can lend cash, so there is no reason to run.
+14. Mia stays calm: a healthy bank fails only when everyone runs at once.
+Stressed words: {"1": "healthy", "2": "keeps", "3": "lends", "4": "few", "5": "cannot", "6": "rumour", "7": "fears", "8": "nothing", "9": "news", "10": "loss", "11": "fail", "12": "repays", "13": "reason", "14": "healthy"}

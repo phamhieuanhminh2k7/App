@@ -1,0 +1,1 @@
+Moving the compressor left would bring it closer to the bottom-left label text at [300, 1335], which the compressor box already overlaps (its left edge is at x 616). Which words are covered, and should I move the compressor or the label text?

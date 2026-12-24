@@ -1,0 +1,1 @@
+[{"kind": "add", "target": "new", "name": "little bird", "screens": [10], "direction": "", "word": "", "text": "a little bird sitting in the branches of the huge tree", "assumed": "At 20.5 s the player is on screen 10, where the huge tree is shown, so the bird is added there, sitting in the tree."}]

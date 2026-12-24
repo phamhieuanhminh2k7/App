@@ -1,0 +1,41 @@
+YOUR ROLE: accent. You own one thing: short highlights that make the viewer look at what the narrator says, above all the "why" (nine and sixteen little squares make twenty-five).
+FILE FORM (the example values are placeholders):
+{"rows":[{"line":"LN","word":"XXX","item":"XXX","effect":"glow","dur":NN}],"note":""}
+RULES
+- 3 to 10 rows. "effect" is only glow, fill or pulse. dur is 0.3 to 2.0.
+- "item" is one of: tri, right_angle, label_a, label_b, label_c, sq_a, cells_a, num_9, sq_b, cells_b, num_16, sq_c, cells_c, num_25, eq_numbers, eq_letters
+- "word" is copied letter for letter from that line. The highlight starts at that word's second.
+- An item may be highlighted only after it is finished drawing (see "finished" below). Nothing is highlighted before.
+- Every row ends by 20.0. You cannot draw, move or remove anything.
+If something you need is not here, write "MISSING: name" in "note". Answer with only the file: one JSON object, no prose, no comments.
+FILE words.json:
+{"lines": [{"id": "L1", "start": 0.0, "end": 3.0, "text": "Right triangle, sides three, four, five.", "shows": ["tri", "right_angle", "label_a", "label_b", "label_c"]}, {"id": "L2", "start": 3.0, "end": 6.0, "text": "Side a's square: nine little squares.", "shows": ["sq_a", "cells_a", "num_9"]}, {"id": "L3", "start": 6.0, "end": 9.0, "text": "Side b's square: sixteen little squares.", "shows": ["sq_b", "cells_b", "num_16"]}, {"id": "L4", "start": 9.0, "end": 12.0, "text": "Five by five makes twenty-five little squares.", "shows": ["sq_c", "cells_c", "num_25"]}, {"id": "L5", "start": 13.0, "end": 19.5, "text": "Nine plus sixteen little squares make twenty-five: a squared plus b squared equals c squared.", "shows": ["eq_numbers", "eq_letters"]}], "note": ""}
+SECOND OF EVERY WORD (word@second):
+L1 0.0 to 3.0 shows ['tri', 'right_angle', 'label_a', 'label_b', 'label_c']: right@0.0 triangle@0.44 sides@1.17 three@1.61 four@2.12 five@2.56
+L2 3.0 to 6.0 shows ['sq_a', 'cells_a', 'num_9']: side@3.0 as@3.39 square@3.71 nine@4.34 little@4.74 squares@5.29
+L3 6.0 to 9.0 shows ['sq_b', 'cells_b', 'num_16']: side@6.0 bs@6.37 square@6.66 sixteen@7.24 little@7.83 squares@8.34
+L4 9.0 to 12.0 shows ['sq_c', 'cells_c', 'num_25']: five@9.0 by@9.32 five@9.51 makes@9.83 twenty-five@10.21 little@10.98 squares@11.43
+L5 13.0 to 19.5 shows ['eq_numbers', 'eq_letters']: nine@13.0 plus@13.35 sixteen@13.69 little@14.24 squares@14.73 make@15.28 twenty-five@15.63 a@16.53 squared@16.66 plus@17.22 b@17.56 squared@17.7 equals@18.26 c@18.74 squared@18.88
+WHEN EACH ITEM IS FINISHED:
+tri finished 0.40
+right_angle finished 1.14
+label_a finished 2.01
+label_b finished 2.52
+label_c finished 2.96
+sq_a finished 3.35
+cells_a finished 4.19
+num_9 finished 4.84
+sq_b finished 6.35
+cells_b finished 7.17
+num_16 finished 7.74
+sq_c finished 9.30
+cells_c finished 9.82
+num_25 finished 10.71
+eq_numbers finished 16.50
+eq_letters finished 18.03
+YOUR FILE as it is:
+{"rows": [{"line": "L1", "word": "triangle", "item": "tri", "effect": "glow", "dur": 1.0}, {"line": "L2", "word": "squares", "item": "cells_a", "effect": "glow", "dur": 1.0}, {"line": "L3", "word": "squares", "item": "cells_b", "effect": "glow", "dur": 1.0}, {"line": "L4", "word": "squares", "item": "cells_c", "effect": "glow", "dur": 1.0}, {"line": "L5", "word": "nine", "item": "num_9", "effect": "pulse", "dur": 0.8}, {"line": "L5", "word": "sixteen", "item": "num_16", "effect": "pulse", "dur": 0.8}, {"line": "L5", "word": "twenty-five", "item": "num_25", "effect": "pulse", "dur": 0.8}, {"line": "L5", "word": "a", "item": "eq_numbers", "effect": "glow", "dur": 1.0}, {"line": "L5", "word": "equals", "item": "eq_letters", "effect": "glow", "dur": 1.0}], "note": ""}
+The narrator file changed (words.json above is the new one):
+L4 text: was "Side c's square: twenty-five little squares.", now 'Five by five makes twenty-five little squares.'
+L5 start: was 12.0, now 13.0
+Change only what this needs, answer with the whole file.

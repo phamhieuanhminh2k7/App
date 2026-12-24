@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "grey-infinity-of-people.png",
+  "picture": [
+   1024,
+   464
+  ],
+  "stands": [
+   525.8,
+   254.7
+  ],
+  "object": [
+   78,
+   24,
+   976,
+   417
+  ],
+  "faces": "almost straight at the viewer, a little to the left"
+ },
+ "turned": {
+  "file": "grey-infinity-of-people-turned.png",
+  "picture": [
+   1024,
+   632
+  ],
+  "stands": [
+   516.3,
+   306.0
+  ],
+  "object": [
+   104,
+   24,
+   917,
+   545
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

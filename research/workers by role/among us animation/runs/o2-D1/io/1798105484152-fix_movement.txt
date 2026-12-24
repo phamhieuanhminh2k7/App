@@ -1,0 +1,215 @@
+### PROMPT
+YOUR ROLE: movement. You keep WHERE EVERY CREW MEMBER IS at every second of the whole video. Only walk inside rooms and corridors.
+You write: paths.json.
+
+The files of others you build on:
+--- map.json ---
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":740,"y":1050,"w":520,"h":500},
+  {"id":"lab","name":"LAB","x":740,"y":200,"w":520,"h":500},
+  {"id":"power","name":"POWER","x":1360,"y":1000,"w":520,"h":500},
+  {"id":"engine","name":"ENGINE","x":100,"y":1000,"w":520,"h":500},
+  {"id":"store","name":"STORE","x":740,"y":1900,"w":520,"h":500}
+ ],
+ "corridors":[
+  {"id":"door","x":1160,"y":1250,"w":300,"h":140},
+  {"id":"c_engine","x":530,"y":1250,"w":300,"h":140},
+  {"id":"c_lab","x":920,"y":580,"w":140,"h":570},
+  {"id":"c_store","x":920,"y":1460,"w":140,"h":580}
+ ],
+ "vents":[
+  {"room":"power","x":1800,"y":1100},
+  {"room":"engine","x":200,"y":1100}
+ ]}
+
+--- events.json ---
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":4.0,"t1":7.2,"x":1000,"y":450}],
+ "kill":{"t":9.5,"killer":"red","victim":"blue"},
+ "report":{"t":13.0,"by":"yellow"},
+ "meeting":{"t":14.5,"room":"mess"},
+ "votes":[{"t":15.2,"who":"green","for":"red"},{"t":15.8,"who":"yellow","for":"red"},{"t":16.4,"who":"purple","for":"red"},{"t":17.0,"who":"red","for":"green"}],
+ "eject":{"t":18.0,"who":"red"},
+ "door":{"from":8.5,"to":12.0}}
+
+
+A NOTE FROM THE USER (it overrides the order): The POWER room (where the kill happens) must now lie in the RIGHT half of the map, not the left. Everything else of the story stays.
+Because of it map.json changed. OLD map.json:
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":740,"y":1050,"w":520,"h":500},
+  {"id":"lab","name":"LAB","x":740,"y":200,"w":520,"h":500},
+  {"id":"power","name":"POWER","x":100,"y":1000,"w":520,"h":500},
+  {"id":"engine","name":"ENGINE","x":1360,"y":1000,"w":520,"h":500},
+  {"id":"store","name":"STORE","x":740,"y":1900,"w":520,"h":500}
+ ],
+ "corridors":[
+  {"id":"door","x":530,"y":1250,"w":300,"h":140},
+  {"id":"c_engine","x":1170,"y":1250,"w":280,"h":140},
+  {"id":"c_lab","x":920,"y":580,"w":140,"h":570},
+  {"id":"c_store","x":920,"y":1460,"w":140,"h":580}
+ ],
+ "vents":[
+  {"room":"power","x":200,"y":1100},
+  {"room":"engine","x":1700,"y":1100}
+ ]}
+
+NEW map.json:
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":740,"y":1050,"w":520,"h":500},
+  {"id":"lab","name":"LAB","x":740,"y":200,"w":520,"h":500},
+  {"id":"power","name":"POWER","x":1360,"y":1000,"w":520,"h":500},
+  {"id":"engine","name":"ENGINE","x":100,"y":1000,"w":520,"h":500},
+  {"id":"store","name":"STORE","x":740,"y":1900,"w":520,"h":500}
+ ],
+ "corridors":[
+  {"id":"door","x":1160,"y":1250,"w":300,"h":140},
+  {"id":"c_engine","x":530,"y":1250,"w":300,"h":140},
+  {"id":"c_lab","x":920,"y":580,"w":140,"h":570},
+  {"id":"c_store","x":920,"y":1460,"w":140,"h":580}
+ ],
+ "vents":[
+  {"room":"power","x":1800,"y":1100},
+  {"room":"engine","x":200,"y":1100}
+ ]}
+
+
+Your present file(s):
+--- paths.json ---
+{"crew":[
+{"id":"red","keys":[
+{"t":0,"x":800,"y":1150},
+{"t":1.0,"x":800,"y":1150},
+{"t":1.5,"x":800,"y":1320},
+{"t":2.6,"x":370,"y":1320},
+{"t":3.2,"x":250,"y":1420},
+{"t":8.6,"x":250,"y":1420},
+{"t":9.4,"x":330,"y":1180},
+{"t":9.6,"x":330,"y":1180},
+{"t":10.2,"x":200,"y":1100},
+{"t":10.9,"x":200,"y":1100},
+{"t":11.0,"x":1700,"y":1100,"jump":true},
+{"t":14.4,"x":1700,"y":1100},
+{"t":14.5,"x":900,"y":1420,"jump":true}
+]},
+{"id":"blue","keys":[
+{"t":0,"x":1000,"y":1150},
+{"t":1.0,"x":1000,"y":1150},
+{"t":1.5,"x":1000,"y":1320},
+{"t":2.6,"x":600,"y":1320},
+{"t":3.4,"x":430,"y":1180},
+{"t":9.5,"x":430,"y":1180}
+]},
+{"id":"green","keys":[
+{"t":0,"x":1200,"y":1150},
+{"t":1.0,"x":1200,"y":1150},
+{"t":1.5,"x":990,"y":1150},
+{"t":2.9,"x":990,"y":600},
+{"t":3.3,"x":1000,"y":450},
+{"t":14.4,"x":1000,"y":450},
+{"t":14.5,"x":1080,"y":1420,"jump":true}
+]},
+{"id":"yellow","keys":[
+{"t":0,"x":800,"y":1450},
+{"t":1.0,"x":800,"y":1450},
+{"t":1.5,"x":990,"y":1450},
+{"t":2.75,"x":990,"y":1950},
+{"t":3.2,"x":900,"y":2050},
+{"t":5.0,"x":900,"y":2050},
+{"t":5.6,"x":990,"y":1940},
+{"t":6.2,"x":990,"y":1940},
+{"t":7.6,"x":990,"y":1450},
+{"t":8.1,"x":890,"y":1320},
+{"t":12.0,"x":890,"y":1320},
+{"t":13.0,"x":540,"y":1300},
+{"t":14.4,"x":540,"y":1300},
+{"t":14.5,"x":900,"y":1200,"jump":true}
+]},
+{"id":"purple","keys":[
+{"t":0,"x":1000,"y":1450},
+{"t":1.0,"x":1000,"y":1450},
+{"t":2.2,"x":1000,"y":1950},
+{"t":2.8,"x":1050,"y":2050},
+{"t":5.6,"x":1050,"y":2050},
+{"t":6.2,"x":990,"y":2120},
+{"t":7.6,"x":990,"y":1630},
+{"t":8.1,"x":990,"y":1500},
+{"t":8.6,"x":1040,"y":1320},
+{"t":12.0,"x":1040,"y":1320},
+{"t":13.0,"x":690,"y":1300},
+{"t":14.4,"x":690,"y":1300},
+{"t":14.5,"x":1080,"y":1200,"jump":true}
+]}
+]}
+
+
+A CODE CHECK FOUND these faults in your file(s). Repair every one and keep the rest as it is:
+- [paths.json] at the kill t=9.5 red and blue must both be in power (red (330,1180), blue (430,1180))
+- [paths.json] red is still in power at the report t=13
+- [paths.json] at the report t=13 yellow (540,1300) must be in power within 220 of the body (430,1180)
+- [paths.json] red must walk to the power vent (1800,1100) and after the kill, before the report, have a key with jump:true at the engine vent (200,1100)
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: paths.json. No other text.
+### ANSWER
+=== FILE paths.json
+{"crew":[
+{"id":"red","keys":[
+{"t":0,"x":800,"y":1150},
+{"t":1.0,"x":800,"y":1150},
+{"t":1.5,"x":800,"y":1320},
+{"t":3.0,"x":1450,"y":1320},
+{"t":3.6,"x":1560,"y":1180},
+{"t":9.5,"x":1560,"y":1180},
+{"t":10.2,"x":1800,"y":1100},
+{"t":10.9,"x":1800,"y":1100},
+{"t":11.0,"x":200,"y":1100,"jump":true},
+{"t":14.4,"x":200,"y":1100},
+{"t":14.5,"x":900,"y":1420,"jump":true}
+]},
+{"id":"blue","keys":[
+{"t":0,"x":1000,"y":1150},
+{"t":1.0,"x":1000,"y":1150},
+{"t":1.5,"x":1000,"y":1320},
+{"t":2.5,"x":1450,"y":1320},
+{"t":3.0,"x":1650,"y":1260},
+{"t":9.5,"x":1650,"y":1260}
+]},
+{"id":"green","keys":[
+{"t":0,"x":1200,"y":1150},
+{"t":1.0,"x":1200,"y":1150},
+{"t":1.5,"x":990,"y":1150},
+{"t":2.9,"x":990,"y":600},
+{"t":3.3,"x":1000,"y":450},
+{"t":14.4,"x":1000,"y":450},
+{"t":14.5,"x":1080,"y":1420,"jump":true}
+]},
+{"id":"yellow","keys":[
+{"t":0,"x":800,"y":1450},
+{"t":1.0,"x":800,"y":1450},
+{"t":1.5,"x":990,"y":1450},
+{"t":2.7,"x":990,"y":1950},
+{"t":5.0,"x":990,"y":1950},
+{"t":6.2,"x":990,"y":1450},
+{"t":7.4,"x":1040,"y":1320},
+{"t":8.0,"x":1100,"y":1320},
+{"t":12.0,"x":1100,"y":1320},
+{"t":13.0,"x":1500,"y":1300},
+{"t":14.4,"x":1500,"y":1300},
+{"t":14.5,"x":900,"y":1200,"jump":true}
+]},
+{"id":"purple","keys":[
+{"t":0,"x":1000,"y":1450},
+{"t":1.0,"x":1000,"y":1450},
+{"t":2.5,"x":1000,"y":2100},
+{"t":5.0,"x":1000,"y":2100},
+{"t":6.2,"x":1000,"y":1650},
+{"t":7.4,"x":920,"y":1440},
+{"t":8.0,"x":940,"y":1320},
+{"t":12.0,"x":940,"y":1320},
+{"t":13.0,"x":1320,"y":1320},
+{"t":14.4,"x":1320,"y":1320},
+{"t":14.5,"x":1080,"y":1200,"jump":true}
+]}
+]}

@@ -1,0 +1,89 @@
+{
+ "ids": [
+  "machine",
+  "tank",
+  "pump",
+  "boiler",
+  "thermostat",
+  "basket",
+  "cup",
+  "water",
+  "heat"
+ ],
+ "six": [
+  "tank",
+  "pump",
+  "boiler",
+  "thermostat",
+  "basket",
+  "cup"
+ ],
+ "big": [
+  "machine",
+  "water",
+  "heat"
+ ],
+ "main": "pump",
+ "needs": [
+  [
+   "pump"
+  ],
+  [
+   "tank"
+  ],
+  [
+   "pump",
+   "water"
+  ],
+  [
+   "boiler",
+   "water"
+  ],
+  [
+   "boiler"
+  ],
+  [
+   "thermostat"
+  ],
+  [
+   "boiler"
+  ],
+  [
+   "water"
+  ],
+  [
+   "basket",
+   "water"
+  ],
+  [
+   "basket"
+  ],
+  [
+   "basket"
+  ],
+  [
+   "cup"
+  ],
+  [
+   "cup"
+  ],
+  [
+   "pump"
+  ],
+  [
+   "pump"
+  ]
+ ],
+ "new12": "Thick brown coffee drips down and slowly fills your little cup.",
+ "notes": {
+  "big": "Make the main part bigger and red.",
+  "slow": "Slower in the middle.",
+  "move": "Move the boiler to the left, it covers the words.",
+  "early": "Show the coffee coming out earlier.",
+  "simple": "I don't like the second scene, make it simpler.",
+  "arrow": "Add an arrow from the pump to the coils.",
+  "warm": "Make the whole thing feel warmer."
+ },
+ "move_part": "boiler",
+ "move_at": 23
+}

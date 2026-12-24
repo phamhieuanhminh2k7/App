@@ -1,0 +1,5 @@
+{
+ "ok": false,
+ "role": "picture",
+ "change": "Replace S2's flat world map with a background from the maps section that actually shows where London is, preferably a UK or Europe map with London marked. L2 says \"This is London\", and the current world map with no marker does not show it. If the database has no such map, keep this one, add a drawn marker on London's position using only a permitted map-kit item, and report the gap in \"missing\"."
+}

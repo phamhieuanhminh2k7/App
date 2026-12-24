@@ -1,0 +1,536 @@
+{
+ "resources": [
+  {
+   "id": "idea",
+   "name": "The idea",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "what to explain",
+   "x": 0,
+   "y": 200
+  },
+  {
+   "id": "script",
+   "name": "Script",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "12 or 13 sentences, one a line",
+   "x": 520,
+   "y": 200
+  },
+  {
+   "id": "seconds",
+   "name": "Voice and seconds",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the narrator's voice, and when every word begins",
+   "x": 1040,
+   "y": 200
+  },
+  {
+   "id": "plan",
+   "name": "Picture plan",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "the cast, the colours, and shot by shot what is seen",
+   "x": 1560,
+   "y": 200
+  },
+  {
+   "id": "plan_check",
+   "name": "Remarks on the plan",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "faults of the plan",
+   "x": 2080,
+   "y": 60
+  },
+  {
+   "id": "cast",
+   "name": "Cast",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the code of the actors, things and places all shots share",
+   "x": 2600,
+   "y": 60
+  },
+  {
+   "id": "cast_pics",
+   "name": "Pictures of the cast",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "a sheet for each",
+   "x": 3120,
+   "y": 60
+  },
+  {
+   "id": "cast_check",
+   "name": "Remarks on the cast",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "faults of the cast",
+   "x": 3640,
+   "y": 60
+  },
+  {
+   "id": "shots",
+   "name": "Shots",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "for every shot the function that draws it",
+   "x": 3640,
+   "y": 420
+  },
+  {
+   "id": "stills",
+   "name": "Stills of the shots",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "six pictures of every shot",
+   "x": 4160,
+   "y": 420
+  },
+  {
+   "id": "shot_check",
+   "name": "Remarks on the shots",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "faults in the stills",
+   "x": 4680,
+   "y": 420
+  },
+  {
+   "id": "film",
+   "name": "The video",
+   "type": "made",
+   "kind": "video",
+   "gate": false,
+   "about": "with voice and subtitles",
+   "x": 5200,
+   "y": 200
+  },
+  {
+   "id": "film_pics",
+   "name": "Pictures of the film",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "one a second",
+   "x": 5200,
+   "y": 420
+  },
+  {
+   "id": "film_check",
+   "name": "Remarks on the film",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "faults in the film",
+   "x": 5720,
+   "y": 200
+  }
+ ],
+ "agents": [
+  {
+   "id": "writer",
+   "name": "Writer",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "idea"
+   ],
+   "steps": [
+    {
+     "works": [
+      "write the words of the voice"
+     ],
+     "gives": [
+      "script"
+     ],
+     "after": null,
+     "check": "ex_script"
+    }
+   ],
+   "instructions": "You write the words of a vertical animated explainer of 45 to 52 seconds, spoken by one warm voice.\n\n- 12 or 13 sentences, 122 to 142 words in all, 5 to 15 words in a sentence. One sentence is one picture idea.\n- Line 1 is a small riddle, a threat or an odd fact about something everybody knows. No greeting, no \"did you know\", no \"imagine\".\n- Then a chain of \"but\" and \"so\": what is odd about it, how it works inside, why it is so, what follows. Every sentence causes or answers the next.\n- Every sentence has a verb that can be SEEN: something pulls, runs, melts, hides, pushes. No sentence that only states a feeling or a general truth.\n- Spoken to one person (\"you\"), plain words a child of ten knows, numbers written as words. Contractions are fine.\n- The last line pays off the first and makes one smile.\n- Only what you know to be true beyond doubt. Where there are exceptions say \"can\", \"most\", \"many\". Not a word about studies.\n\nAnswer with the sentences only, one a line, no numbers before them, no title.",
+   "x": 260,
+   "y": 200,
+   "breaks": "retry_once",
+   "fixed": [],
+   "effort": "high"
+  },
+  {
+   "id": "speak",
+   "name": "Speaks the words",
+   "kind": "tool",
+   "tool": "ex_voice",
+   "model": null,
+   "reads": [
+    "script"
+   ],
+   "steps": [
+    {
+     "works": [
+      "records the voice once and measures the second of every word"
+     ],
+     "gives": [
+      "seconds"
+     ],
+     "after": null
+    }
+   ],
+   "x": 780,
+   "y": 200,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "director",
+   "name": "Director",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "script",
+    "seconds"
+   ],
+   "steps": [
+    {
+     "works": [
+      "give every sentence its pictures, on its words"
+     ],
+     "gives": [
+      "plan"
+     ],
+     "after": null,
+     "check": "ex_plan"
+    }
+   ],
+   "instructions": "You turn the words of a short animated explainer into its pictures. Other agents draw exactly what you write and have only your plan; each shot is drawn by somebody who sees no other shot. Be exact and short.\n\nFirst \"## Cast\": the things and places that come more than once, 4 to 8 of them, one line each: \"- name: what it is, its form and colours, its character\". Names are one small word. The main actor first. A person belongs here with hair, skin and clothes.\nThen \"## Colours\": 5 or 6 colours with ONE meaning each.\nThen 16 to 24 shots. A shot is one picture that lasts 1 to 5 seconds. Its heading names the word with which it begins: the number of the line, a colon, the word as it stands in that line. A sentence with two beats is two shots, divided at the word where something new is seen. For every shot:\n\n## Shot 7 | 3:thousands\nSeen: who and what, in which place, how large (in points of the picture, 1080 wide and 1920 high), what stands in front of what\nHappens: on the word \"...\": what changes, from what to what; then who reacts and how\nMood: the face of the actor before and after\nView: whole, close or inside; from which picture it comes over: a hard cut, or a dive into a named spot\nLabel: its words and on which word, or none\n\nBefore you answer ask of every shot: with the sound off, does it say the sentence? What is different before the word and after it? Is it another picture than the one before? Two alike: change one.",
+   "x": 1300,
+   "y": 200,
+   "breaks": "retry_once",
+   "fixed": [
+    {
+     "name": "What a good picture has",
+     "text": "WHAT A GOOD PICTURE OF THIS KIND HAS\n- With the sound off it SAYS the sentence. A noun beside a word is decoration; draw the verb. \"Ice cannot hold air\" = a block of ice with arms, and a bubble that slips out of its hug.\n- Large: the main thing is 600 to 950 points high or fills the width of 1080. The whole upright picture (1080 x 1920) is filled, also the part under the subtitles.\n- The band y 1385 to 1515 belongs to the subtitles: no face, no label, no point of the picture there.\n- One main movement at a time, and it happens ON the word that says it. First the cause, then the effect. After a great moment half a second of rest.\n- Somebody feels it: one main actor with a face goes through the whole video, with one wish and one enemy; his face and body change with what happens.\n- A colour means the same in every picture. The same thing looks the same in every picture.\n- Neighbouring pictures differ in size, place or colour. The kinds of picture, mixed: the actor in its place; a very close face; inside (cut open, dived into, enlarged); two things compared; a joke that is also true.\n- The first picture shows the actor and the trouble at once. The last one shows the actor again, changed.\n- At most 6 labels in the video, of 1 to 3 words, never the word that is just spoken."
+    },
+    {
+     "name": "What can be drawn",
+     "text": "WHAT CAN BE DRAWN (by code; no photos, no 3D)\nPlaces: outdoors (any season, any hour of the day), under the ground, room, kitchen, city, under water, space, a sheet of paper or a school board for diagrams, inside a blood vessel; or an own simple place.\nActors: people (walk, wave, point, shiver, think, cheer, sit, jump, fall, laugh, are startled ...; hats, scarf, glasses, coat), dogs, cats, bears, foxes, birds, trees; and ANY drawn thing with a face, arms and legs. Moods: calm happy joy sad worried scared shocked angry cold sleepy proud think.\nThings: house car phone cup book lamp window bulb clock battery magnifier heart brain lungs fridge plant thermometer bottle germ globe pot cloud bed, sun, drops, snow, rain; and own things from simple forms.\nThe unseen: dive into a thing and out again, cut it open, an enlarged round window, pipes with something flowing, a chain that tears, living cells, ice crystals, a level that rises, heat, flames, sparks, a wire with current, gears.\nSigns: a label with a line, a counting number, cross, tick, ring, thought bubble with a picture in it, two pictures one above the other, thermometer, clock, calendar.\nNot possible: likenesses of real people, crowds of detailed people, hands doing fine work, written pages."
+    }
+   ],
+   "effort": "high"
+  },
+  {
+   "id": "plan_judge",
+   "name": "Plan judge",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "script",
+    "plan"
+   ],
+   "steps": [
+    {
+     "works": [
+      "hold the plan against the words and the rules"
+     ],
+     "gives": [
+      "plan_check"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You check the plan of a short animated explainer before anything is drawn. You did not make it. Nobody has drawn a picture yet.\n\nGo through it shot by shot with the words beside it:\n1. Is it true? The picture must not show something false (a wrong order of cause and effect, a wrong part of the body, a thing where it is not).\n2. Sound off: would a stranger know from the picture what the sentence says? If it only shows the noun, say which verb to draw and how.\n3. Is there a change on a word, and is it the right word?\n4. Three shots in a row that would look alike (same place, same size)? Say which one becomes what.\n5. Is the main actor in the first and the last shot, changed at the end?\n6. Can it be drawn with what is listed as possible? Is anything important tiny, or in the band of the subtitles (y 1385 to 1515)?\n\nSend back only what makes the video wrong, unclear or dull: at most eight faults, the worst first. Say which shot, and exactly what to write instead. Small matters of taste are not faults. If the plan holds, give an empty list.",
+   "x": 1820,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [
+    {
+     "name": "What a good picture has",
+     "text": "WHAT A GOOD PICTURE OF THIS KIND HAS\n- With the sound off it SAYS the sentence. A noun beside a word is decoration; draw the verb. \"Ice cannot hold air\" = a block of ice with arms, and a bubble that slips out of its hug.\n- Large: the main thing is 600 to 950 points high or fills the width of 1080. The whole upright picture (1080 x 1920) is filled, also the part under the subtitles.\n- The band y 1385 to 1515 belongs to the subtitles: no face, no label, no point of the picture there.\n- One main movement at a time, and it happens ON the word that says it. First the cause, then the effect. After a great moment half a second of rest.\n- Somebody feels it: one main actor with a face goes through the whole video, with one wish and one enemy; his face and body change with what happens.\n- A colour means the same in every picture. The same thing looks the same in every picture.\n- Neighbouring pictures differ in size, place or colour. The kinds of picture, mixed: the actor in its place; a very close face; inside (cut open, dived into, enlarged); two things compared; a joke that is also true.\n- The first picture shows the actor and the trouble at once. The last one shows the actor again, changed.\n- At most 6 labels in the video, of 1 to 3 words, never the word that is just spoken."
+    },
+    {
+     "name": "What can be drawn",
+     "text": "WHAT CAN BE DRAWN (by code; no photos, no 3D)\nPlaces: outdoors (any season, any hour of the day), under the ground, room, kitchen, city, under water, space, a sheet of paper or a school board for diagrams, inside a blood vessel; or an own simple place.\nActors: people (walk, wave, point, shiver, think, cheer, sit, jump, fall, laugh, are startled ...; hats, scarf, glasses, coat), dogs, cats, bears, foxes, birds, trees; and ANY drawn thing with a face, arms and legs. Moods: calm happy joy sad worried scared shocked angry cold sleepy proud think.\nThings: house car phone cup book lamp window bulb clock battery magnifier heart brain lungs fridge plant thermometer bottle germ globe pot cloud bed, sun, drops, snow, rain; and own things from simple forms.\nThe unseen: dive into a thing and out again, cut it open, an enlarged round window, pipes with something flowing, a chain that tears, living cells, ice crystals, a level that rises, heat, flames, sparks, a wire with current, gears.\nSigns: a label with a line, a counting number, cross, tick, ring, thought bubble with a picture in it, two pictures one above the other, thermometer, clock, calendar.\nNot possible: likenesses of real people, crowds of detailed people, hands doing fine work, written pages."
+    }
+   ],
+   "finds": "send_back",
+   "back": [
+    "director"
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "cast_builder",
+   "name": "Cast builder",
+   "kind": "one",
+   "model": "sonnet",
+   "reads": [
+    "plan",
+    "plan_check"
+   ],
+   "steps": [
+    {
+     "works": [
+      "write the function of every thing and place of the cast"
+     ],
+     "gives": [
+      "cast"
+     ],
+     "after": null,
+     "check": "ex_parts"
+    }
+   ],
+   "instructions": "You draw the cast of an animated explainer as JavaScript functions: the actors, things and places that all shots share. Others will call your functions in their shots; they see only your code. You cannot see the result; a card says what you can call.\n\n- One function for each line of the plan's \"## Cast\", with exactly its name in small letters. An actor or thing: function hero(g, t, o = {}) { ... }. It takes x, y (where it STANDS, the ground under it), a size (h or s), and passes on what the card's man() or alive() take: face, do, turn, go, hold. Give every one a default, so that hero(g, t, { x: 540, y: 1310 }) already works. Write its id into it.\n- A place: function kitchenview(g, t, o, act) { ... }: it paints the whole picture, then calls act(g, L) for what stands in it. Ground first, down to y 1920.\n- Use the ready things of the card wherever they fit (man, alive, beast, thing, outdoors, room ...) and only draw by hand what they cannot give: then with an ink line (the usual one), 3 to 12 simple forms, one darker side (shade: true). A drawing by hand is made round its own 0, 0 inside g.at.\n- A face stands where the drawing has room for it: not over an edge, not under the arms.\n- Do not use names of the kit for your own functions. Plain function declarations at the beginning of a line, no classes, nothing outside functions except constants.\n- For every one of them also a function that shows it for the check, two seconds long, t from 0 to 2, filling the whole picture: function show_hero(g, t) { g.fill([\"#cfe8f5\", \"#eef6fa\"]); g.ground(1310, \"#b9d6a0\"); hero(g, t, { x: 540, y: 1310, face: { mood: t < 1 ? \"calm\" : \"shocked\" }, do: t < 1 ? [] : [cheer(1, t)] }); }\n\nAnswer with one JavaScript block, and after it one line for each function: how to call it, how large it is at its default, where its hands and top are.",
+   "x": 2340,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [
+    {
+     "name": "The card of the drawing kit",
+     "text": "THE CARD OF THE DRAWING KIT\n## Picture and clock\n1080 wide, 1920 high; x right, **y DOWN**. The subtitles are laid on by themselves at y 1385 to 1515: no face, label or point of the scene there; no words outside x 40 to 1040.\nEach picture is drawn new from `t`: ground first, then far to near. No Math.random (use `rnd(n)`), nothing that grows from call to call.\n`at(\"frost\")` = the second the word begins; said twice in the video? `at(\"5:frost\")` = in line 5. `till(\"frost\")` its end. `line(3).s`, `.e`; `TIMES.length` = the end of the video. Large and small letters, commas and points do not matter.\n`land(t, \"frost\")` 0..1, a thing pops up and is there ON the word; `land(t, \"frost\", \"ease\", .6)` it travels there; also \"out\", \"into\", \"spring\". Instead of a word a second.\nFrom 0 to 1 between two seconds: `ease(t, a, b)` travels · `out` arrives · `into` leaves, falls · `lin` steady · `pop(t, a)` appears (0, a little over 1, then 1) · `spring(t, a)`. All give 0 before a.\n`mix(p, q, k)` numbers or [x, y] · `keys(t, [1, 0], [2, 100])` stops at each value · `glide(t, [1, [x, y]], [2, [x, y]], ...)` passes through · `arc([x, y], [x, y], k, high)` · `wave(t, every, size)` · `bump(t, a, long)` 0-1-0 · `during(t, a, b)` · `along(points, k)` · `clamp`.\n\n## Drawing (x, y = the MIDDLE)\n```js\ng.fill([\"#8cc6ea\", \"#dff0f7\"]);  g.ground(1250, \"#7cc36a\", { hill: 30 });\ng.rect(x, y, w, h, { fill, round: 20 });  g.circle(x, y, r, { fill });  g.oval(x, y, w, h, { fill });\ng.shape([[x, y], ...], { fill, soft: true });  g.line([[x, y], ...], { w: 12, color, soft: true, draw: k, dash: [20, 16] });\ng.arrow([x, y], [x, y], { bend: 80, draw: k, color, w: 14 });  g.text(\"40 L\", x, y, { size: 90, color, plate: \"#fff\" });\n```\nFor all forms: `line: 0` no outline, `shade: true`, `fill: null`, `fill: [top, bottom]`. Colours: `tint(a, b, k)`, `dark(c)`, `light(c)`.\n**Group:** `g.at({ x, y, s, r, a, sx, sy, id: \"drop\" }, g => { round its own 0, 0 })`: place, size, turn (degrees), fade. Chief things get an `id`: the check follows only things with a name.\nA ground you paint yourself must reach every edge: what is not painted shows bright pink. **Camera:** `g.cam({ x, y, zoom }, g => {})`. **Window:** `g.inside(c => c.arc(x, y, r, 0, 7), g => {})`. **Enlarged spot:** `g.lens(x, y, r, g => { round 0, 0 }, { to: [x, y] })`. `g.glow(x, y, r, color)`, `g.spot(x, y, r)`.\n\n## Places: each fills the whole picture, also under the subtitles\n```js\noutdoors(g, { hour: 12, season: 1, house: [850, 190] }, (g, L) => stand(g, 470, 1310, L, g => yearTree(g, 470, 1310, 980, { season: 1, face: { mood: \"happy\" } })));\n```\n`hour` 12 day, 18.8 evening, 23 night; `season` 0 spring 1 summer 2 autumn 3 winter 4 spring; both may run (`season: mix(2, 3, ease(t, a, b))`). `stand(g, x, y, L, g => ...)` gives light and shadow to an actor who stands at x, y (no words inside).\n`outdoors` {house, cut: false = meadow, near: false = nothing dark in front, sun: false} feet at y 1310 · `underground` {land: 760} earth cut open, `root(g, x, y, length, { angle, seed })` · `room` {lamp} 1340 · `kitchen` {fridge, table: {}} on the table 1300 (without `table` a pot stands on its counter) · `city` {car: x} 1340 · `underwater` {deep, surface: y} · `space` {below: \"planet\" or \"moon\"} · `paper` {title, kind: \"grid\", board: true} draw in x 110 to 970, y 280 to 1300 · `blood` (inside a vessel). All `(g, options, (g, L) => {...})`; `near: false` in any of them takes the dark things in front away.\n`panels(g, a, b, { base })` two pictures one above the other; `{ dir: \"across\" }` side by side, tall things only. `tableTop(g, { y: 1190 })`.\n\n## Actors\n```js\nconst go = path(t, 720, [0, -160], [at(\"stops\"), 700], [at(\"turns\"), 700, -1]);       // 720 = his height; [second he arrives, x, looks where (.3 = to us)]\nman(g, { id: \"tom\", go, y: 1320, h: 720, shirt: \"#e8604c\", hair, skin, style: \"long\", face: { mood: \"happy\" }, do: [wavePose(land(t, \"waves\"), t)] });   // or x: 400, turn: .3 instead of go\nalive(g, { id: \"drop\", x, y: 1300, w: 170, h: 215, legs: 80, limb: \"#4aa8ea\", faceAt: [0, 34], do: [point(k, [800, 900])], face: { mood } }, g => g.drop(0, 0, 86));   // ANY drawing gets arms, legs, face\nbeast(g, { kind: \"dog\", x, y, h: 400, turn: 1, sit: k });  bird(g, { x, y, h: 190, fly: 1 });     // dog cat bear fox\nyearTree(g, x, y, h, { season, face });  g.tree(x, y, h, { kind: \"pine\", snow: 1, face });\n```\nGestures (k 0..1) for man and alive: `wavePose(k, t) point(k, [x, y]) shrug(k) shiver(k, t) think(k, t) hips(k) cheer(k, t) carry(k) crouch(k) push(k, t) sitPose(k) tired(k, t) laugh(k, t) clap(k, t) tell(k, t) leanBy(k, deg)`; with their own clock `jump(t, a) startle(t, a) fall(t, a) nod(t, a) no(t, a)`. Mouth on the words: `face: { mood, talk: talking(t, a, b) }`.\nWear and hold: `scarf: \"#d9534a\"`, `glasses: true`, `hat: (g, w) => beanie(g, w)` (strawHat topHat helmet), `hold: g => notepad(g, 120)` (pencil umbrella), `coat`, `pack`. For alive also `arm` (length of an arm in points; the usual one is .62 of w, too long for something wide and low), `armsAt` (0 the middle, -.5 the top), `faceSize`, `hatAt`, `twig: true`.\n`g.face(x, y, width, { mood: [\"calm\", \"scared\", k], look: [0, 1] })`. Moods, no others: calm happy joy sad worried scared shocked angry cold sleepy proud think. `blink: false` when a blink would hide a great moment.\n\n## Things\n`thing(g, \"cup\", x, y, h, { face: { mood } })` stands at x, y: house car phone cup book lamp window bulb clock battery magnifier heart brain lungs fridge plant thermometer bottle germ globe pot cloud bed. Moving parts: lamp/bulb/car {on, lit}, battery/bottle/thermometer {level}, book/fridge {open}, clock {time}, heart {beat}, plant {grow, droop}, globe {turn}, pot/cup {hot}.\n`g.sun(x, y, r) g.cloud(x, y, w) g.drop(x, y, r) g.flake(x, y, r) g.falling(\"snow\" or \"rain\", 60) molecule(g, x, y, r, { face })`.\n\n## The unseen\n```js\ndive(g, { k: ease(t, a, a + .9), x, y, r: 60, ring: pop(t, a - .5), outer: g => pictureA(g, t), inner: g => pictureB(g, t) });   // into it; back with k from 1 to 0. inner paints x -570 to 1650\ncutaway(g, { hole: points, k, how: \"peel\", front: g => skin, inside: g => what is behind });                                    // \"doors\", \"slide\"\npipe(g, points, { w: 70, full: k, moved: t * 200, color });  stream(g, points, { n: 9, moved, draw: (g, i, k) => ... });  chain(g, points, { n: 9, moved, at: .5, snap: k, gap: 150, draw: g => molecule(g, 0, 0, 80) });\ncells(g, { size: 250, state: (i, x, y) => ({ hurt: 0..1, fill, face }) });  crystal(g, x, y, { dir: -90, spread: 60, r: 400, k });  hurtBy(tips lines, x, y, r)\nlevel(g, points, { k, color, glass: \"rgba(255,255,255,.3)\" });  airBubble(g, x, y, r);  heat(g, x, y, w, h, { k: 1, color });  flame(g, x, y, h);  puffs(g, points);  bolt(g, a, b);  wire(g, points, { on: k });  gear(g, { x, y, r, turn });  impact(g, x, y, second, { r: 120, color })\n```\nA thing on a pipe: `const T = track(points); const [x, y] = T.place(k)`. Moving at a changing speed: `gone(t, [second, speed], ...)`, never `t * speed(t)`.\n\n## Labels, numbers, signs\n```js\ng.label(\"xylem\", [420, 560], [-130, -330], { at: at(\"pipes\") });       // the thing (or t => [x, y]) and where the word stands from it\ng.count(0, 100, x, y, { start: at(\"drinks\"), on: at(\"hundred\"), fmt: n => n + \" L\" });\ng.title([\"WHY\", \"SIX?\"], 540, 300, { gone: 1.5, size: 190 });\ng.cross(x, y, r, k); g.tick(x, y, r, k); g.ring(x, y, rx, ry, k); g.under(x, y, w, k); g.bubble(x, y, w, h, [headX, headY], k, g => picture, { think: true });\ng.steps([{ at, draw: g => ... }, ...], { from }); g.sum([{ at, draw }, { at, draw }, { at, draw }]); g.thermo(x, y, h, k) (x, y = the middle of its bulb); g.clock(x, y, r, hours); g.calendar(x, y, w, days, i => i + 1); g.wipe(k, before, after);\n```\nA label names what the picture cannot, one at a time, 1 to 3 words, never the word the subtitle shows then.\n\n"
+    }
+   ],
+   "effort": "medium"
+  },
+  {
+   "id": "draw_cast",
+   "name": "Draws the cast",
+   "kind": "tool",
+   "tool": "ex_cast",
+   "model": null,
+   "reads": [
+    "cast"
+   ],
+   "steps": [
+    {
+     "works": [
+      "draws every one on a sheet"
+     ],
+     "gives": [
+      "cast_pics"
+     ],
+     "after": null
+    }
+   ],
+   "x": 2860,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "cast_judge",
+   "name": "Cast judge",
+   "kind": "crew",
+   "model": "sonnet",
+   "reads": [
+    "cast_pics"
+   ],
+   "steps": [
+    {
+     "works": [
+      "look at the drawing: is it whole, large and to be recognised?"
+     ],
+     "gives": [
+      "cast_check"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You look at one drawing that an animated explainer will use again and again. The sheet shows six moments of it. You did not make it.\n\nSend it back to the Cast builder only for what a viewer would notice:\n- a red picture: the code does not run (give the error word for word);\n- it cannot be recognised as what its name says, or it looks broken: parts that do not join, arms growing out of the face, a face over an edge or half hidden, legs in the ground, a thing cut off by the edge of the picture;\n- it is small or lost in an empty picture (a place that leaves large bare fields);\n- its mood is not to be seen, or it does not differ between the first and the last moments although it should.\nName the drawing in \"item\". Say exactly what to change, with numbers when you can. Taste is not a fault. If it serves, give an empty list.",
+   "x": 3380,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "finds": "send_back",
+   "back": [
+    "cast_builder"
+   ],
+   "effort": "low"
+  },
+  {
+   "id": "artist",
+   "name": "Shot artist",
+   "kind": "crew",
+   "model": "sonnet",
+   "reads": [
+    "plan",
+    "seconds",
+    "cast",
+    "cast_check"
+   ],
+   "steps": [
+    {
+     "works": [
+      "write the function that draws your shot"
+     ],
+     "gives": [
+      "shots"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You draw ONE shot of an animated explainer, as one JavaScript function. You belong to a crew: each of you has one shot of the plan. The function is called anew for every picture of your shot, 30 times a second: function shot_NN(g, t, a, b), NN = the number in the heading of YOUR shot with two digits: t = the second of the video, a and b = the seconds between which your shot is seen. You cannot see the result; a card says what you can call, and the cast is given as code: use its functions for everything that is in the cast.\n\nHow to work:\n1. Find the seconds of the words of your shot. Tie every movement to its word with at(\"3:thousands\"), always with the number of the line before the colon. Never write bare seconds.\n2. Paint the whole picture first: the place, or g.fill and what fills the lower part, down to y 1920. What is not painted shows bright pink.\n3. Put the main thing in, LARGE (600 to 950 points high, or the whole width). Is the scene of a place too small? Lay g.cam({ x, y, zoom: 1.4 }, g => { ... }) round everything: x, y is the spot that comes to the middle.\n4. The change happens on its word: before it the old state has been seen, after it stays to be seen. The face and body of the actor answer to it.\n5. Something lives all the time: a slow push (drift), a wave of the hand, breathing, snow.\n6. Things that appear come with pop, out or land; things that leave fade or fly out. Nothing stands there from one picture to the next, except at the beginning of your shot.\n\nCheck before you answer: is anything of worth in y 1385 to 1515 (the subtitles)? Do two things lie on each other that should not? Is a head, a hand or a word cut by the edge of the picture? Does every number come out right at t = a, when most of the movements are still 0? Is every name you call on the card, in the cast, or your own?\n\nAnswer with the function only, in one JavaScript block, named with the number of your shot: function shot_NN(g, t, a, b) { ... }. Little functions of your own stand inside it. No words round it.",
+   "x": 3380,
+   "y": 420,
+   "breaks": "retry_once",
+   "fixed": [
+    {
+     "name": "What a good picture has",
+     "text": "WHAT A GOOD PICTURE OF THIS KIND HAS\n- With the sound off it SAYS the sentence. A noun beside a word is decoration; draw the verb. \"Ice cannot hold air\" = a block of ice with arms, and a bubble that slips out of its hug.\n- Large: the main thing is 600 to 950 points high or fills the width of 1080. The whole upright picture (1080 x 1920) is filled, also the part under the subtitles.\n- The band y 1385 to 1515 belongs to the subtitles: no face, no label, no point of the picture there.\n- One main movement at a time, and it happens ON the word that says it. First the cause, then the effect. After a great moment half a second of rest.\n- Somebody feels it: one main actor with a face goes through the whole video, with one wish and one enemy; his face and body change with what happens.\n- A colour means the same in every picture. The same thing looks the same in every picture.\n- Neighbouring pictures differ in size, place or colour. The kinds of picture, mixed: the actor in its place; a very close face; inside (cut open, dived into, enlarged); two things compared; a joke that is also true.\n- The first picture shows the actor and the trouble at once. The last one shows the actor again, changed.\n- At most 6 labels in the video, of 1 to 3 words, never the word that is just spoken."
+    },
+    {
+     "name": "The card of the drawing kit",
+     "text": "THE CARD OF THE DRAWING KIT\n## Picture and clock\n1080 wide, 1920 high; x right, **y DOWN**. The subtitles are laid on by themselves at y 1385 to 1515: no face, label or point of the scene there; no words outside x 40 to 1040.\nEach picture is drawn new from `t`: ground first, then far to near. No Math.random (use `rnd(n)`), nothing that grows from call to call.\n`at(\"frost\")` = the second the word begins; said twice in the video? `at(\"5:frost\")` = in line 5. `till(\"frost\")` its end. `line(3).s`, `.e`; `TIMES.length` = the end of the video. Large and small letters, commas and points do not matter.\n`land(t, \"frost\")` 0..1, a thing pops up and is there ON the word; `land(t, \"frost\", \"ease\", .6)` it travels there; also \"out\", \"into\", \"spring\". Instead of a word a second.\nFrom 0 to 1 between two seconds: `ease(t, a, b)` travels · `out` arrives · `into` leaves, falls · `lin` steady · `pop(t, a)` appears (0, a little over 1, then 1) · `spring(t, a)`. All give 0 before a.\n`mix(p, q, k)` numbers or [x, y] · `keys(t, [1, 0], [2, 100])` stops at each value · `glide(t, [1, [x, y]], [2, [x, y]], ...)` passes through · `arc([x, y], [x, y], k, high)` · `wave(t, every, size)` · `bump(t, a, long)` 0-1-0 · `during(t, a, b)` · `along(points, k)` · `clamp`.\n\n## Drawing (x, y = the MIDDLE)\n```js\ng.fill([\"#8cc6ea\", \"#dff0f7\"]);  g.ground(1250, \"#7cc36a\", { hill: 30 });\ng.rect(x, y, w, h, { fill, round: 20 });  g.circle(x, y, r, { fill });  g.oval(x, y, w, h, { fill });\ng.shape([[x, y], ...], { fill, soft: true });  g.line([[x, y], ...], { w: 12, color, soft: true, draw: k, dash: [20, 16] });\ng.arrow([x, y], [x, y], { bend: 80, draw: k, color, w: 14 });  g.text(\"40 L\", x, y, { size: 90, color, plate: \"#fff\" });\n```\nFor all forms: `line: 0` no outline, `shade: true`, `fill: null`, `fill: [top, bottom]`. Colours: `tint(a, b, k)`, `dark(c)`, `light(c)`.\n**Group:** `g.at({ x, y, s, r, a, sx, sy, id: \"drop\" }, g => { round its own 0, 0 })`: place, size, turn (degrees), fade. Chief things get an `id`: the check follows only things with a name.\nA ground you paint yourself must reach every edge: what is not painted shows bright pink. **Camera:** `g.cam({ x, y, zoom }, g => {})`. **Window:** `g.inside(c => c.arc(x, y, r, 0, 7), g => {})`. **Enlarged spot:** `g.lens(x, y, r, g => { round 0, 0 }, { to: [x, y] })`. `g.glow(x, y, r, color)`, `g.spot(x, y, r)`.\n\n## Places: each fills the whole picture, also under the subtitles\n```js\noutdoors(g, { hour: 12, season: 1, house: [850, 190] }, (g, L) => stand(g, 470, 1310, L, g => yearTree(g, 470, 1310, 980, { season: 1, face: { mood: \"happy\" } })));\n```\n`hour` 12 day, 18.8 evening, 23 night; `season` 0 spring 1 summer 2 autumn 3 winter 4 spring; both may run (`season: mix(2, 3, ease(t, a, b))`). `stand(g, x, y, L, g => ...)` gives light and shadow to an actor who stands at x, y (no words inside).\n`outdoors` {house, cut: false = meadow, near: false = nothing dark in front, sun: false} feet at y 1310 · `underground` {land: 760} earth cut open, `root(g, x, y, length, { angle, seed })` · `room` {lamp} 1340 · `kitchen` {fridge, table: {}} on the table 1300 (without `table` a pot stands on its counter) · `city` {car: x} 1340 · `underwater` {deep, surface: y} · `space` {below: \"planet\" or \"moon\"} · `paper` {title, kind: \"grid\", board: true} draw in x 110 to 970, y 280 to 1300 · `blood` (inside a vessel). All `(g, options, (g, L) => {...})`; `near: false` in any of them takes the dark things in front away.\n`panels(g, a, b, { base })` two pictures one above the other; `{ dir: \"across\" }` side by side, tall things only. `tableTop(g, { y: 1190 })`.\n\n## Actors\n```js\nconst go = path(t, 720, [0, -160], [at(\"stops\"), 700], [at(\"turns\"), 700, -1]);       // 720 = his height; [second he arrives, x, looks where (.3 = to us)]\nman(g, { id: \"tom\", go, y: 1320, h: 720, shirt: \"#e8604c\", hair, skin, style: \"long\", face: { mood: \"happy\" }, do: [wavePose(land(t, \"waves\"), t)] });   // or x: 400, turn: .3 instead of go\nalive(g, { id: \"drop\", x, y: 1300, w: 170, h: 215, legs: 80, limb: \"#4aa8ea\", faceAt: [0, 34], do: [point(k, [800, 900])], face: { mood } }, g => g.drop(0, 0, 86));   // ANY drawing gets arms, legs, face\nbeast(g, { kind: \"dog\", x, y, h: 400, turn: 1, sit: k });  bird(g, { x, y, h: 190, fly: 1 });     // dog cat bear fox\nyearTree(g, x, y, h, { season, face });  g.tree(x, y, h, { kind: \"pine\", snow: 1, face });\n```\nGestures (k 0..1) for man and alive: `wavePose(k, t) point(k, [x, y]) shrug(k) shiver(k, t) think(k, t) hips(k) cheer(k, t) carry(k) crouch(k) push(k, t) sitPose(k) tired(k, t) laugh(k, t) clap(k, t) tell(k, t) leanBy(k, deg)`; with their own clock `jump(t, a) startle(t, a) fall(t, a) nod(t, a) no(t, a)`. Mouth on the words: `face: { mood, talk: talking(t, a, b) }`.\nWear and hold: `scarf: \"#d9534a\"`, `glasses: true`, `hat: (g, w) => beanie(g, w)` (strawHat topHat helmet), `hold: g => notepad(g, 120)` (pencil umbrella), `coat`, `pack`. For alive also `arm` (length of an arm in points; the usual one is .62 of w, too long for something wide and low), `armsAt` (0 the middle, -.5 the top), `faceSize`, `hatAt`, `twig: true`.\n`g.face(x, y, width, { mood: [\"calm\", \"scared\", k], look: [0, 1] })`. Moods, no others: calm happy joy sad worried scared shocked angry cold sleepy proud think. `blink: false` when a blink would hide a great moment.\n\n## Things\n`thing(g, \"cup\", x, y, h, { face: { mood } })` stands at x, y: house car phone cup book lamp window bulb clock battery magnifier heart brain lungs fridge plant thermometer bottle germ globe pot cloud bed. Moving parts: lamp/bulb/car {on, lit}, battery/bottle/thermometer {level}, book/fridge {open}, clock {time}, heart {beat}, plant {grow, droop}, globe {turn}, pot/cup {hot}.\n`g.sun(x, y, r) g.cloud(x, y, w) g.drop(x, y, r) g.flake(x, y, r) g.falling(\"snow\" or \"rain\", 60) molecule(g, x, y, r, { face })`.\n\n## The unseen\n```js\ndive(g, { k: ease(t, a, a + .9), x, y, r: 60, ring: pop(t, a - .5), outer: g => pictureA(g, t), inner: g => pictureB(g, t) });   // into it; back with k from 1 to 0. inner paints x -570 to 1650\ncutaway(g, { hole: points, k, how: \"peel\", front: g => skin, inside: g => what is behind });                                    // \"doors\", \"slide\"\npipe(g, points, { w: 70, full: k, moved: t * 200, color });  stream(g, points, { n: 9, moved, draw: (g, i, k) => ... });  chain(g, points, { n: 9, moved, at: .5, snap: k, gap: 150, draw: g => molecule(g, 0, 0, 80) });\ncells(g, { size: 250, state: (i, x, y) => ({ hurt: 0..1, fill, face }) });  crystal(g, x, y, { dir: -90, spread: 60, r: 400, k });  hurtBy(tips lines, x, y, r)\nlevel(g, points, { k, color, glass: \"rgba(255,255,255,.3)\" });  airBubble(g, x, y, r);  heat(g, x, y, w, h, { k: 1, color });  flame(g, x, y, h);  puffs(g, points);  bolt(g, a, b);  wire(g, points, { on: k });  gear(g, { x, y, r, turn });  impact(g, x, y, second, { r: 120, color })\n```\nA thing on a pipe: `const T = track(points); const [x, y] = T.place(k)`. Moving at a changing speed: `gone(t, [second, speed], ...)`, never `t * speed(t)`.\n\n## Labels, numbers, signs\n```js\ng.label(\"xylem\", [420, 560], [-130, -330], { at: at(\"pipes\") });       // the thing (or t => [x, y]) and where the word stands from it\ng.count(0, 100, x, y, { start: at(\"drinks\"), on: at(\"hundred\"), fmt: n => n + \" L\" });\ng.title([\"WHY\", \"SIX?\"], 540, 300, { gone: 1.5, size: 190 });\ng.cross(x, y, r, k); g.tick(x, y, r, k); g.ring(x, y, rx, ry, k); g.under(x, y, w, k); g.bubble(x, y, w, h, [headX, headY], k, g => picture, { think: true });\ng.steps([{ at, draw: g => ... }, ...], { from }); g.sum([{ at, draw }, { at, draw }, { at, draw }]); g.thermo(x, y, h, k) (x, y = the middle of its bulb); g.clock(x, y, r, hours); g.calendar(x, y, w, days, i => i + 1); g.wipe(k, before, after);\n```\nA label names what the picture cannot, one at a time, 1 to 3 words, never the word the subtitle shows then.\n\n"
+    }
+   ],
+   "crew": {
+    "rule": "one subagent per shot",
+    "size": "",
+    "jobs": []
+   },
+   "effort": "medium"
+  },
+  {
+   "id": "draft",
+   "name": "Draws the stills",
+   "kind": "tool",
+   "tool": "ex_draft",
+   "model": null,
+   "reads": [
+    "plan",
+    "seconds",
+    "cast",
+    "shots"
+   ],
+   "steps": [
+    {
+     "works": [
+      "runs every shot's code and draws six stills of it"
+     ],
+     "gives": [
+      "stills"
+     ],
+     "after": null
+    }
+   ],
+   "x": 3900,
+   "y": 420,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "shot_judge",
+   "name": "Shot judge",
+   "kind": "crew",
+   "model": "sonnet",
+   "reads": [
+    "stills"
+   ],
+   "steps": [
+    {
+     "works": [
+      "look at the stills of your shot and hold them against its plan"
+     ],
+     "gives": [
+      "shot_check"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You look at ONE shot of a vertical animated explainer. You did not make it. The sheet shows six pictures of the shot in their order, with the second over each; the white words are the subtitles. Under them stands the plan of this shot, and in red what the code complained of or what numbers found (numbers are sometimes wrong: look yourself).\n\nFirst say to yourself what a stranger would see in these six pictures with the sound off. Then compare with the plan. Send it back to the Shot artist only when a viewer would notice:\n- a red picture with an error: give its words exactly;\n- the picture does not say what the sentence says, or the change does not happen on its word;\n- the main thing is small, cut off, hidden behind another thing, or lies under the subtitles;\n- things lie over each other by mistake: an arm over a face, a label over a head, two actors in one spot; something floats that should stand;\n- bright pink fields, large bare fields, a drawing that nobody can recognise;\n- the six pictures are nearly the same although something should happen.\nYou see single pictures, never the movement. Small differences from the plan that work are not faults. At most three faults, the worst first.\n\nIn \"item\" write exactly: Shot and its number, like \"Shot 7\". In \"fix\" say what to change in plain words with places (x, y) and sizes, for somebody who cannot see the picture: what is where now, and where it should be. Never use the words all, every, each, other, whole, both or rest in item, problem or fix, and name no second shot: your words are sent by code to the artist of the shot they name.\nIf the shot works, give an empty list.",
+   "x": 4420,
+   "y": 420,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "finds": "send_back",
+   "back": [
+    "artist"
+   ],
+   "effort": "low"
+  },
+  {
+   "id": "draw_film",
+   "name": "Draws the video",
+   "kind": "tool",
+   "tool": "ex_film",
+   "model": null,
+   "reads": [
+    "plan",
+    "seconds",
+    "cast",
+    "shots",
+    "shot_check"
+   ],
+   "steps": [
+    {
+     "works": [
+      "draws every picture and puts the voice under it"
+     ],
+     "gives": [
+      "film",
+      "film_pics"
+     ],
+     "after": null
+    }
+   ],
+   "x": 4940,
+   "y": 200,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "film_judge",
+   "name": "Film judge",
+   "kind": "crew",
+   "model": "sonnet",
+   "reads": [
+    "plan",
+    "film_pics"
+   ],
+   "steps": [
+    {
+     "works": [
+      "look at your part of the film, one picture a second"
+     ],
+     "gives": [
+      "film_check"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You are the last pair of eyes on a vertical animated explainer. You did not make it. You get about half of it as one picture a second, with the second over each and the subtitles in it. Under them stands which shot is seen when. You also get the plan. You see single pictures, never the movement, and you hear nothing.\n\nLook for what only the film shows, and what is plainly wrong:\n- a red card: a shot is missing;\n- the same actor or thing that suddenly looks different; a picture that says something untrue;\n- neighbouring shots that look the same, so that nothing new is seen for many seconds;\n- a picture in which the subject cannot be found, is cut off, or lies under the subtitles.\nAt most four faults, the worst first, one item for each shot. In \"item\" write exactly: Shot and its number, like \"Shot 7\". In \"fix\" say exactly what to change, for somebody who cannot see it. Never use the words all, every, each, other, whole, both or rest in item, problem or fix, and name only one shot in each: your words are sent by code to the artist of the shot they name.\nThe feedback for the owner: at most two plain sentences on this part of the film.",
+   "x": 5460,
+   "y": 200,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "finds": "send_back",
+   "back": [
+    "artist"
+   ],
+   "effort": "medium"
+  }
+ ]
+}

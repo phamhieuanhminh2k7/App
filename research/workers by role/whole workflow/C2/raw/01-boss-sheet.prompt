@@ -1,0 +1,16 @@
+You are the manager of the whole video. Write the SHARED SHEET the picture roles read so that their four files fit together (roles: bank: You draw ONLY the bank: the building (group id "bank", its biggest filled form in S.col.bank, visible from second 0), its door and its cash store, how the store empties or fills.; people: You draw ONLY people: Mia (group id "mia", visible from second 0, she goes through the whole video, her face changes) and the others (group id "people"), the queue.; money: You draw ONLY money and what money becomes: coins and notes that move, loans going out, houses, cash sold off, the central bank's cash, the protection.; labels: You draw ONLY written labels and numbers, at most 8 short ones, in drawTop(g, t), where nobody else draws (top of the picture, y 90 to 420). One at a time: take a label away before the next.). The sheet is plain JavaScript that only assigns to the object S (already there): S.col = {bg, ground, bank, bankDark, mia, people, money, paper, ink} (six-digit colours; bank is the bank building's own colour, a blue); S.zone = {bank: {x0,y0,x1,y1}, people: {...}, money: {...}, labels: {...}} (x 40..1040, y 90..1360, the zones must not fight: labels on top); S.mia = {x, y, h} (y = her feet); S.door = {x, y}; S.vault = {x, y, w, h}; S.ground = y of the ground. Say nothing about time. Short comments where a role could misread. At most 40 lines. Answer with ONLY the JavaScript.
+
+THE SCRIPT (line number, then the sentence):
+1. Your savings are in a bank, and the bank does not have them all.
+2. Mia puts 100 in, and the bank keeps 10 and lends 90.
+3. This works because few people ask for their money at once.
+4. But a loan cannot be called back quickly, it sits in houses.
+5. Then a rumour spreads the bank may not have enough cash.
+6. Mia hears it and fears she will lose her savings.
+7. First comers get everything, later ones may get nothing.
+8. The queue becomes news, and others see it and join.
+9. The bank runs out of cash and must sell things fast at a loss.
+10. Even a healthy bank can fail in a panic.
+11. Deposit insurance repays up to a limit, so Mia stays calm.
+12. The central bank can lend cash whenever needed.
+13. Mia keeps her money, because no one has a reason to run.

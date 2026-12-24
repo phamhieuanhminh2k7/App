@@ -1,0 +1,53 @@
+{
+ "name": "F1_haiku_manager",
+ "cfg": {
+  "set": "E",
+  "mgr": "haiku"
+ },
+ "first_faults": 9,
+ "first_seconds": 61.1,
+ "made_faults": 7,
+ "made_types": {
+  "contrast": 2,
+  "word not on its second": 3,
+  "big word not big": 2
+ },
+ "first_types": {
+  "word not on its second": 3,
+  "big word not big": 3,
+  "words on each other": 3
+ },
+ "making_seconds": 169.4,
+ "making": {
+  "calls": 12,
+  "dollars": 0.01937948,
+  "manager": 0.0014946,
+  "seconds_work": 217.77,
+  "max_in": 4047,
+  "cache_read": 17028
+ },
+ "review": "{\"ok\": false, \"role\": \"colour\", \"what\": \"Screen 11: change the ground or the colour of 'It' so its contrast reaches 4.5 (it is 1.1 now). Ground change to night would also fix it, but a dark text colour on paper is simpler.\"}",
+ "fix_seconds": 23.0,
+ "fix": {
+  "calls": 2,
+  "dollars": 0.00117512,
+  "manager": 0.0001587,
+  "seconds_work": 20.47,
+  "max_in": 3733,
+  "cache_read": 1892
+ },
+ "fix_faults": 7,
+ "fix_applied": true,
+ "fix_roles": [
+  "colour"
+ ],
+ "changed_elsewhere": 0,
+ "log": [
+  "first: 9 faults",
+  "make_repair1: 6 faults",
+  "make_repair2: 6 faults",
+  "after_look: 7 faults",
+  "after_look_repair1: 7 faults",
+  "fix: 7 faults"
+ ]
+}

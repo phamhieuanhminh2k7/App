@@ -1,0 +1,93 @@
+{
+ "faults": [
+  {
+   "kind": "tool: wrong field",
+   "owner": "all",
+   "text": "camera 5 starts at 0.20 s, but camera 4 is still moving until 12.81 s"
+  },
+  {
+   "kind": "tool: wrong field",
+   "owner": "all",
+   "text": "camera 7 starts at 2.67 s, but camera 6 is still moving until 18.80 s"
+  },
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "all",
+   "text": "ONE OVER THE OTHER: thing 4 (measure) and thing 2 (dot \"Lisbon\") at 4.0 s"
+  },
+  {
+   "kind": "tool: CAMERA TOO FAST at 11.4 s",
+   "owner": "all",
+   "text": "CAMERA TOO FAST at 11.4 s: it crosses 5.3 picture widths a second (at most 1.35): give the move more \"take\""
+  },
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "all",
+   "text": "ONE OVER THE OTHER: thing 10 (dot \"Malindi\") and thing 9 (title \"April 1498\") at 15.0 s"
+  },
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "all",
+   "text": "ONE OVER THE OTHER: thing 11 (icon) and thing 9 (title \"April 1498\") at 15.5 s"
+  },
+  {
+   "kind": "tool: UNDER THE SUBTITLES",
+   "owner": "all",
+   "text": "UNDER THE SUBTITLES: thing 8 (dot \"Cape of Good Hope\") at 15.7 s (x 40-478, y 1121-1172; the subtitles take y 1180-1320)"
+  },
+  {
+   "kind": "tool: CAMERA TOO FAST at 16.7 s",
+   "owner": "all",
+   "text": "CAMERA TOO FAST at 16.7 s: it crosses 24.1 picture widths a second (at most 1.35): give the move more \"take\""
+  },
+  {
+   "kind": "tool: ZOOM TOO FAST at 16.7 s (3.8, at most 2.6)",
+   "owner": "all",
+   "text": "ZOOM TOO FAST at 16.7 s (3.8, at most 2.6): give the move more \"take\""
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "all",
+   "text": "CUT OFF: thing 10 (dot \"Malindi\") at 16.7 s runs over the edge of the picture (x -940--760, y 1542-1594; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "all",
+   "text": "CUT OFF: thing 11 (icon) at 16.7 s runs over the edge of the picture (x -830--750, y 1441-1541; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "camera does not show what is spoken",
+   "owner": "all",
+   "text": "at 9.6 s the narrator speaks of the Atlantic at [-22,-8], but it is at x -93, y 569, outside the picture's free area (x 60-1020, y 120-1150); the camera there is wide 3991 km"
+  },
+  {
+   "kind": "camera does not show what is spoken",
+   "owner": "all",
+   "text": "at 12.1 s the narrator speaks of the Cape at [18.47,-34.36], but it is at x 262, y 1177, outside the picture's free area (x 60-1020, y 120-1150); the camera there is wide 3992 km"
+  },
+  {
+   "kind": "the moving ship is out of the picture",
+   "owner": "all",
+   "text": "the ship is outside the picture for 2.25 s of its way, first at 7.5 s"
+  },
+  {
+   "kind": "S2 does not show the right km",
+   "owner": "all",
+   "text": "the straight line's length 8,800 km is not written on the picture"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 3992,
+   "x": 262,
+   "y": 1177
+  },
+  {
+   "t": 13.1,
+   "wide": 3948,
+   "x": 261,
+   "y": 1183
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"changes": [{"kind": "from", "items": ["i3", "i4", "i5"], "how": "left", "amount": "normal", "when": "whole", "word": null, "old": null, "text": null}], "assumed": "The person figures should slide in from the left side instead of appearing suddenly."}

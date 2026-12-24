@@ -1,0 +1,1 @@
+[{"id": "ev_06", "line": 3, "word": "house", "owner": "money", "what": "The other 90 coins travel across the street and settle into a house."}, {"id": "ev_07", "line": 3, "word": "pull", "owner": "labels", "what": "A label reading LOCKED rides on the coins inside the house."}]

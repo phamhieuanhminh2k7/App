@@ -1,0 +1,41 @@
+const LOOK_SHEET = {
+  "colors": {
+    "background": "#f8e0bf",
+    "word": "#4a2a1a",
+    "plate": "#fff8ee",
+    "cold": "#2f8fe0",
+    "hot": "#ee4b2b",
+    "coffee": "#6b3a1f",
+    "heat": "#ff9233",
+    "metal": "#c4b8ac",
+    "case": "#c8463d",
+    "inside": "#fff3e0",
+    "dark": "#4a3f38",
+    "counter": "#a86f3d"
+  },
+  "sizes": { "word": 110, "label": 52 },
+  "places": {
+    "zero": [0, 0],
+    "title": [540, 130],
+    "lens": [295, 625],
+    "thermoAt": [890, 320],
+    "basketAt": [730, 1000],
+    "cupAt": [730, 1230],
+    "lReservoir": [245, 285],
+    "tankPoint": [245, 430],
+    "lPump": [590, 870],
+    "pumpPoint": [480, 1070],
+    "lBoiler": [600, 325],
+    "boilerPoint": [650, 440],
+    "lThermo": [610, 300],
+    "thermoPoint": [830, 320],
+    "lPorta": [875, 870],
+    "portaPoint": [900, 1000],
+    "lBar": [570, 870],
+    "barPoint": [670, 965],
+    "lCrema": [930, 1130],
+    "cremaPoint": [790, 1180],
+    "lTime": [580, 870],
+    "timePoint": [420, 750]
+  }
+}

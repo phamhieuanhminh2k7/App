@@ -1,0 +1,71 @@
+{
+ "title": "Actions test",
+ "start": "research/kinds by skill/screen tutorial/tests/actions/tint.html",
+ "stage": [
+  660,
+  730
+ ],
+ "steps": [
+  {
+   "say": "Drag ^*Brightness* to the right.",
+   "do": "drag",
+   "at": "#bright",
+   "point": [
+    0.5,
+    0.5
+   ],
+   "by": [
+    90,
+    0
+   ],
+   "see": {
+    "js": "+document.querySelector('#bright').value>100"
+   },
+   "look": "all"
+  },
+  {
+   "say": "Pick a ^look from the list.",
+   "do": "choose",
+   "at": "#look",
+   "value": "Faded film",
+   "see": {
+    "js": "document.querySelector('#look').value==='Faded film'"
+   },
+   "look": "all"
+  },
+  {
+   "say": "Undo with ^Control and Z.",
+   "do": "keys",
+   "keys": "Ctrl+Z",
+   "see": "text=Undone",
+   "look": "all"
+  },
+  {
+   "say": "Press ^Control and K for commands.",
+   "do": "keys",
+   "keys": "Ctrl+K",
+   "see": "#pal"
+  },
+  {
+   "say": "Type ^flip and press Enter.",
+   "do": "type",
+   "at": "#cmd",
+   "words": "flip",
+   "enter": true,
+   "see": {
+    "gone": "#pal"
+   },
+   "look": "all"
+  },
+  {
+   "say": "Drag ^*Water* in front of *Sky*.",
+   "do": "drag",
+   "at": "#lwater",
+   "to": "#lsky",
+   "see": {
+    "js": "document.querySelector('#layers').firstElementChild.id==='lwater'"
+   },
+   "look": "all"
+  }
+ ]
+}

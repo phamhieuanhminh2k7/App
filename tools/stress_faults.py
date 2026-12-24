@@ -2,7 +2,7 @@
 # files (flow.py, flow_work.py, flow_tools.py) run here with a made-up model that answers at once and writes down what it was given.
 #   python tools/stress_faults.py        prints for each case: what happened, and whether the fault is there (FAULT) or not (fine)
 import os, sys, json, time, shutil, tempfile, threading
-HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); T = tempfile.mkdtemp(prefix="stress_f_", dir=os.path.join(APP, "cache"))
+HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); T = tempfile.mkdtemp(prefix="stress_f_")
 os.environ.update(SKILLS_HOME=os.path.join(T, "skills"), VOICE_CACHE=os.path.join(T, "voices"), VOICE_STANDIN="limit", APP_NOTE=os.path.join(T, "state", "app.json"), RESOURCES_HOME=os.path.join(T, "res")); os.environ.pop("FLOW_STAND_IN", None)
 sys.path[:0] = [os.path.join(APP, "engine"), HERE]; sys.stdout.reconfigure(encoding="utf-8")
 import diary; diary.LOGS = os.path.join(T, "logs")
@@ -12,7 +12,7 @@ class Model:
     worth, use = 0.0, {}
     def __init__(self, host, who, a): self.host, self.a = host, a
     def ask(self, text, pics=()):
-        aid = self.a["id"]; self.host.asked.append((aid, self.a["tools"], text)); f = self.host.say.get(aid)
+        aid = self.a["id"]; common = self.a["prompt"].partition("## What every one of this crew gets\n")[2]; self.host.asked.append((aid, self.a["tools"], (common + "\n\n" if common else "") + text)); f = self.host.say.get(aid)
         if callable(f): f = f(text, sum(x[0] == aid for x in self.host.asked))
         if isinstance(f, Exception): raise f
         if f is not None: return f

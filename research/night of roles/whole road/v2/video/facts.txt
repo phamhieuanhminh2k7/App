@@ -1,0 +1,16 @@
+soup | plump round drop of orange soup, carrot slice as hat | hero | hot (full orange, rosy), cooled (greyed, shivering, hat drooping) | script: the opening claim is about it
+cold | pale blue puff of cool air, greedy grin, open arms | trouble | grinning | heat leaves warm things for cooler air
+snowsign | wooden signpost with a painted snowflake | sign | standing | invented marker for soup gone cold
+heat | small round red runners with tiny legs | crowd | lively | heat flows from warm to cool
+thermos | tall green steel flask, calm face, strong arms | other | upright | script: blocks heat, makes none
+burner | small camping stove with a flame for hair | other | burning | a burner does make heat
+innerwall | thin mirror-bright steel wall, stands left, next to the soup | part | shiny | a vacuum flask has an inner wall
+outerwall | thin mirror-bright steel wall, stands right, next to the outside | part | shiny | a vacuum flask has an outer wall
+air | tiny pale beads with hands, the carriers of heat | crowd | crowded, few | air carries heat; the gap is almost empty
+glow | wavy pink ray with a face | other | bright | warm things radiate; shiny metal reflects it
+lid | round grey cap with a stubborn face, belongs on top of the thermos | part | firm | a closed lid keeps steam in
+steam | white curly wisp with a sly face, rises from the soup | other | rising | escaping steam carries heat away
+kitchen | a worktop by a window | place | day | invented setting
+gap | narrow space between innerwall on the left and outerwall on the right | place | dim | script: between the two walls
+chamber | the hollow inside the thermos, shiny walls around the soup | place | dim | the soup sits inside the inner wall
+bench | a park bench with a lunch box | place | noon | script: at lunch

@@ -1,0 +1,1 @@
+{"changes": [{"kind": "undo", "target": "background", "name": null, "moments": [9, 10], "how": "white", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The white background means the lighter background that was there before the earlier darker-background change on moments 9 and 10."}

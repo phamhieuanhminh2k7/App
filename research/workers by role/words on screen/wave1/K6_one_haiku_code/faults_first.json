@@ -1,0 +1,22 @@
+[
+ {
+  "type": "word not on its second",
+  "screen": 2,
+  "text": "screen 2: 'Tomorrow,' appears at frame 53, is spoken at 62"
+ },
+ {
+  "type": "words on each other",
+  "screen": 4,
+  "text": "screen 4: 'feels' and 'nothing.' lie on each other"
+ },
+ {
+  "type": "word not on its second",
+  "screen": 7,
+  "text": "screen 7: 'On' appears at frame 339, is spoken at 348"
+ },
+ {
+  "type": "outside the frame",
+  "screen": 7,
+  "text": "screen 7: 'million.' leaves the safe zone (x -60..1100, y 847..1139; words stay in x 90-950, y 288-1440)"
+ }
+]

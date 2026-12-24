@@ -1,0 +1,160 @@
+### PROMPT
+YOUR ROLE: show. You keep what the viewer SEES: camera, words and the drawing code.
+You write: camera.json, words.json, look.js.
+
+The files of others you build on:
+--- map.json ---
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":100,"w":600,"h":450},
+  {"id":"lab","name":"LAB","x":1400,"y":100,"w":500,"h":450},
+  {"id":"power","name":"POWER","x":100,"y":1100,"w":600,"h":500},
+  {"id":"engine","name":"ENGINE","x":1400,"y":1100,"w":500,"h":500},
+  {"id":"store","name":"STORE","x":100,"y":100,"w":500,"h":500}
+ ],
+ "corridors":[
+  {"id":"c_ms","x":510,"y":250,"w":280,"h":110},
+  {"id":"c_ml","x":1210,"y":250,"w":280,"h":110},
+  {"id":"door","x":300,"y":500,"w":110,"h":700},
+  {"id":"c_le","x":1600,"y":450,"w":110,"h":750}
+ ],
+ "vents":[{"room":"power","x":250,"y":1450},{"room":"engine","x":1650,"y":1350}]}
+
+--- events.json ---
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":3.0,"t1":6.1,"x":1600,"y":300}],
+ "kill":{"t":9.4,"killer":"red","victim":"blue"},
+ "report":{"t":13.2,"by":"yellow"},
+ "meeting":{"t":14.8,"room":"mess"},
+ "votes":[{"t":15.6,"who":"green","for":"red"},{"t":16.1,"who":"yellow","for":"red"},{"t":16.6,"who":"purple","for":"red"},{"t":17.1,"who":"red","for":"green"}],
+ "eject":{"t":17.8,"who":"red"},
+ "door":{"from":8.8,"to":12.2}}
+
+--- paths.json ---
+{"crew":[
+{"id":"red","keys":[{"t":0,"x":900,"y":305},{"t":0.8,"x":900,"y":305},{"t":1.27,"x":760,"y":305},{"t":2.3,"x":450,"y":305},{"t":2.8,"x":355,"y":420},{"t":3.13,"x":355,"y":520},{"t":5.6,"x":355,"y":1260},{"t":5.97,"x":260,"y":1320},{"t":9.4,"x":260,"y":1320},{"t":10.5,"x":250,"y":1450},{"t":10.6,"x":1650,"y":1350,"jump":true},{"t":14.8,"x":960,"y":440,"jump":true}]},
+{"id":"blue","keys":[{"t":0,"x":1000,"y":305},{"t":0.8,"x":1000,"y":305},{"t":1.6,"x":760,"y":305},{"t":2.63,"x":450,"y":305},{"t":3.13,"x":355,"y":420},{"t":3.47,"x":355,"y":520},{"t":5.93,"x":355,"y":1260},{"t":6.15,"x":380,"y":1320}]},
+{"id":"green","keys":[{"t":0,"x":1150,"y":250},{"t":0.8,"x":1150,"y":250},{"t":1.34,"x":1250,"y":305},{"t":2.29,"x":1450,"y":305},{"t":3.0,"x":1600,"y":300},{"t":6.1,"x":1600,"y":300},{"t":6.475,"x":1450,"y":305},{"t":6.975,"x":1250,"y":305},{"t":8.1,"x":820,"y":440}]},
+{"id":"yellow","keys":[{"t":0,"x":1000,"y":400},{"t":0.8,"x":1000,"y":400},{"t":2.52,"x":760,"y":305},{"t":4.59,"x":450,"y":305},{"t":6.77,"x":240,"y":555},{"t":12.2,"x":240,"y":555},{"t":12.35,"x":340,"y":555},{"t":13.2,"x":340,"y":1145},{"t":14.8,"x":1100,"y":440,"jump":true}]},
+{"id":"purple","keys":[{"t":0,"x":1150,"y":400},{"t":0.8,"x":1150,"y":400},{"t":3.48,"x":760,"y":305},{"t":5.54,"x":450,"y":305},{"t":7.3,"x":240,"y":465},{"t":12.2,"x":240,"y":465},{"t":12.4,"x":340,"y":465},{"t":13.55,"x":340,"y":1040},{"t":14.8,"x":1240,"y":440,"jump":true}]}
+]}
+
+Note: the shared timeline cannot be met within the 500 units/s cap. Yellow must cover about 690 units between 12.2 and 13.2 to be inside power at the report, so his walk from 12.2 to 13.2 runs at about 690 units/s.
+
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: camera.json, words.json, look.js. No other text.
+### ANSWER
+=== FILE camera.json
+{"keys":[
+{"t":0,"x":1000,"y":850,"zoom":0.5},
+{"t":2.5,"x":1000,"y":850,"zoom":0.5},
+{"t":3.5,"x":1600,"y":300,"zoom":1.0},
+{"t":5.5,"x":1600,"y":300,"zoom":1.0},
+{"t":7.4,"x":330,"y":1300,"zoom":1.0},
+{"t":9.4,"x":330,"y":1320,"zoom":1.0},
+{"t":10.6,"x":330,"y":1320,"zoom":1.0},
+{"t":12.0,"x":360,"y":1250,"zoom":1.0},
+{"t":13.2,"x":360,"y":1250,"zoom":1.0},
+{"t":14.8,"x":1030,"y":440,"zoom":1.0},
+{"t":20,"x":1030,"y":440,"zoom":1.0}
+]}
+=== FILE words.json
+{"labels":[
+{"t0":9.6,"t1":11.0,"text":"RED KILLED BLUE","y":1600,"size":56},
+{"t0":13.4,"t1":14.7,"text":"BODY FOUND","y":1650,"size":60},
+{"t0":18.0,"t1":20.0,"text":"RED WAS THE IMPOSTOR","y":1500,"size":60}
+]}
+=== FILE look.js
+module.exports = {
+  drawRoom(ctx, room) {
+    ctx.save();
+    ctx.fillStyle = "#2a3550";
+    ctx.fillRect(room.x, room.y, room.w, room.h);
+    ctx.strokeStyle = "#8fa3c7";
+    ctx.lineWidth = 8;
+    ctx.strokeRect(room.x, room.y, room.w, room.h);
+    ctx.fillStyle = "#c9d6ef";
+    ctx.font = "bold 48px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    ctx.fillText(room.name, room.x + room.w / 2, room.y + 16);
+    ctx.restore();
+  },
+
+  drawCorridor(ctx, c) {
+    ctx.save();
+    ctx.fillStyle = "#1d2538";
+    ctx.fillRect(c.x, c.y, c.w, c.h);
+    ctx.restore();
+  },
+
+  drawCrew(ctx, color, phase, facing) {
+    const walking = phase > 0;
+    const bob = walking ? Math.sin(phase * 12) * 3 : 0;
+    const f = facing >= 0 ? 1 : -1;
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(0, 0, 40, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#e8f1ff";
+    ctx.beginPath();
+    ctx.ellipse(f * 12, -6 + bob, 14, 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  },
+
+  drawBody(ctx, color) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 40, 20, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#1a1a1a";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(-12, -8);
+    ctx.lineTo(0, 0);
+    ctx.lineTo(-12, 8);
+    ctx.stroke();
+    ctx.restore();
+  },
+
+  drawTaskBar(ctx, progress) {
+    const p = Math.max(0, Math.min(1, progress));
+    ctx.save();
+    ctx.fillStyle = "#222";
+    ctx.fillRect(-50, -62, 100, 12);
+    ctx.fillStyle = "#6be675";
+    ctx.fillRect(-50, -62, 100 * p, 12);
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(-50, -62, 100, 12);
+    ctx.restore();
+  },
+
+  drawVotes(ctx, count) {
+    ctx.save();
+    ctx.fillStyle = "#ff4d4d";
+    for (let i = 0; i < count; i++) {
+      const x = (i - (count - 1) / 2) * 22;
+      ctx.beginPath();
+      ctx.arc(x, -66, 7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  },
+
+  drawLabel(ctx, text, x, y, size) {
+    ctx.save();
+    ctx.font = "bold " + size + "px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    const w = ctx.measureText(text).width + 40;
+    ctx.fillStyle = "rgba(0,0,0,0.7)";
+    ctx.fillRect(x - w / 2, y - size * 0.7, w, size * 1.4);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+};

@@ -1,0 +1,18 @@
+### PROMPT
+You are the manager. You see only this summary of the joined result, no picture.
+rooms: mess[700,100 600x400] lab[1400,900 500x450] power[100,900 700x550] engine[1400,1900 500x450] store[700,1900 500x450]; corridors 7
+task green 4-7.5; kill 10; report 14.5; meeting 16; eject 18.3
+red: 0s mess; 3s corridor; 6s power; 12s engine; 16s mess;
+blue: 0s mess; 2s corridor; 5s power;
+green: 0s mess; 1.5s corridor; 3.5s lab; 16s mess;
+yellow: 0s mess; 2s corridor; 6.5s store; 10s corridor; 14s power; 16s mess;
+purple: 0s mess; 2s corridor; 14s power; 16s mess;
+camera: 0s(1000,1300) z0.3 3s(1000,1300) z0.3 4.5s(1400,1100) z0.9 5.75s(1650,1100) z1 7s(1400,1100) z0.9 7.8s(900,1050) z0.9 8s(620,1000) z0.9 9s(400,1000) z1 10s(340,1050) z1 12s(400,1100) z1 12.5s(1000,1300) z0.8 13.5s(700,1200) z0.9 14.5s(430,1040) z1 15s(430,1040) z1 16s(1000,300) z0.5 18s(1000,300) z0.5 20s(1000,300) z0.5
+labels: 10.2-11.8 "BLUE WAS KILLED" y1500 | 14.6-15.9 "BODY FOUND" y1500 | 18.5-20 "RED WAS THE IMPOSTOR" y400
+
+Faults code still finds:
+(none)
+
+Answer with one line: `OK`, or `ROLE <name>: <the one change it must make>` (roles: map, story, movement, show).
+### ANSWER
+ROLE show: zoom the meeting shot in from 0.5 to about 1.2, centred on mess at (1000,300), from 16s to 20s, so the crew and votes are large enough to read, and check that no label then covers a crew member.

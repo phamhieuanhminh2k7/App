@@ -1,0 +1,7 @@
+0:43 (43.5 s), 1080 x 1920, with the narrator's voice (174 words a minute; not heard back clearly: 0). Nobody has watched it move or listened to it.
+FAULTS BY THE NUMBERS THAT ARE STILL IN IT
+- step 3: 7.1 s, the line 5.0 s: too long without words; say more, or do less in this step
+- step 4: the thing clicked is partly outside the picture
+- step 4: what changed is partly outside the picture at the end of the step
+- step 4: the act comes +1.0 s from its word "look"
+- step 5: 5.2 s, the line 3.4 s: too long without words; say more, or do less in this step

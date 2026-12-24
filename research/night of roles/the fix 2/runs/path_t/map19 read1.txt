@@ -1,0 +1,1 @@
+{"changes": [{"kind": "move", "items": ["i9"], "how": "up", "amount": "normal", "when": "whole", "word": null, "old": null, "text": null}], "assumed": "The red country is Lesotho (LS), and it is moved up toward the map's centre, since the exact direction to the centre was not given."}

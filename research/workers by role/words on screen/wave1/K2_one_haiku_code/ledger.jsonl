@@ -1,0 +1,1 @@
+{"role": "solo", "model": "haiku", "model_ids": ["claude-haiku-5-5"], "in": 3485, "out": 16319, "cache_written": 0, "cache_read": 0, "dollars": 0.008508, "seconds": 71.23, "start": 1798104752.74, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}

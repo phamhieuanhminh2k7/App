@@ -1,0 +1,1114 @@
+<!doctype html><meta charset='utf-8'><style>html,body{margin:0;background:#000}canvas{width:100%}</style><canvas width='1080' height='1920'></canvas>
+<script>window.onerror=(m,s,l)=>{window.__error=(window.__error||'')+m+' line '+l+'; '}</script>
+<script>// THE FLOOR's page: one table of things with a timeline. Pieces only SCHEDULE; this draws, moves and traces.
+// DESIGN (given by the piece file): PIECES[name](call, kit), PIECES.always[...], KINDS[name] = {draw(ctx,p,kit), box(p,ctx)->[x0,y0,x1,y1], project(p,pt)->[x,y]}
+"use strict";
+var PIECES = { always: [] }, KINDS = {};
+var FLOOR = (function () {
+  const T = new Map(); let order = 0; const FAULTS = [];
+  const ease = {
+    linear: q => q, inout: q => q * q * (3 - 2 * q), out: q => 1 - Math.pow(1 - q, 3), in: q => q * q * q,
+    spring: q => 1 - Math.exp(-6 * q) * Math.cos(5 * q) * (1 - q), back: q => 1 + 2.7 * Math.pow(q - 1, 3) + 1.7 * Math.pow(q - 1, 2)
+  };
+  const hex = s => typeof s === "string" && /^#[0-9a-fA-F]{6}$/.test(s);
+  const mix = (a, b, q) => {
+    if (typeof a === "number" && typeof b === "number") return a + (b - a) * q;
+    if (hex(a) && hex(b)) { const c = i => Math.max(0, Math.min(255, Math.round(parseInt(a.substr(i, 2), 16) + (parseInt(b.substr(i, 2), 16) - parseInt(a.substr(i, 2), 16)) * q))).toString(16).padStart(2, "0"); return "#" + c(1) + c(3) + c(5); }
+    if (Array.isArray(a) && Array.isArray(b) && a.length === b.length) return a.map((x, i) => mix(x, b[i], q));
+    return q < 0.5 ? a : b;
+  };
+  function value(tr, t) {                      // tr = segments of one property, sorted by start
+    let v = tr[0].v;
+    for (let i = 1; i < tr.length; i++) {
+      const s = tr[i]; if (s.t > t) break;
+      const next = tr[i + 1], until = next && next.t <= t ? next.t : t;   // where this segment was left
+      const q = s.d <= 0 ? 1 : Math.min(1, (until - s.t) / s.d);
+      v = mix(v, s.v, q >= 1 ? 1 : ease[s.e](q));
+    }
+    return v;
+  }
+  const props = (th, t) => { const p = {}; for (const k in th.p) p[k] = value(th.p[k], t); return p; };
+  function set(th, k, v, t, d, e) {
+    if (!th.p[k]) { th.p[k] = [{ t: -1, v: (k === "a" || k === "scale") ? 1 : v, d: 0, e: "linear" }]; if (t <= th.born) { th.p[k][0].v = v; return; } }
+    const L = th.p[k]; L.push({ t, v, d: d || 0, e: e || "inout" }); L.sort((x, y) => x.t - y.t);
+  }
+  const kit = {
+    add(id, kind, p, at, o) {
+      at = Math.max(0, at || 0); o = o || {};
+      if (!KINDS[kind] && !BUILT[kind]) { FAULTS.push("unknown kind " + kind + " for " + id); return id; }
+      const old = T.get(id);
+      if (old && old.gone > at) { kit.to(id, p, at, o.dur == null ? 0.5 : o.dur); return id; }
+      const th = { id: old ? id + "~" + (order) : id, kind, born: at, gone: 1e9, p: {}, n: order++ };
+      if (old) { T.set(old.id + "~old" + order, old); th.id = id; }
+      for (const k in p) th.p[k] = [{ t: -1, v: p[k], d: 0, e: "linear" }];
+      if (!th.p.a) th.p.a = [{ t: -1, v: 1, d: 0, e: "linear" }];
+      if (!th.p.scale) th.p.scale = [{ t: -1, v: 1, d: 0, e: "linear" }];
+      if (!th.p.z) th.p.z = [{ t: -1, v: 0, d: 0, e: "linear" }];
+      T.set(id, th);
+      const how = o.how || "fade", d = o.dur == null ? 0.3 : o.dur, a = p.a == null ? 1 : p.a;
+      if (how === "fade") { th.p.a = [{ t: -1, v: 0, d: 0, e: "linear" }, { t: at, v: a, d, e: "out" }]; }
+      if (how === "pop") { th.p.scale = [{ t: -1, v: 0.3, d: 0, e: "linear" }, { t: at, v: p.scale == null ? 1 : p.scale, d: Math.max(d, .35), e: "back" }]; th.p.a = [{ t: -1, v: 0, d: 0, e: "linear" }, { t: at, v: a, d: .15, e: "out" }]; }
+      if (how === "drop") { const y = p.y == null ? 0 : p.y; th.p.y = [{ t: -1, v: y - 160, d: 0, e: "linear" }, { t: at, v: y, d: Math.max(d, .45), e: "spring" }]; th.p.a = [{ t: -1, v: 0, d: 0, e: "linear" }, { t: at, v: a, d: .12, e: "out" }]; }
+      if (how === "draw") { th.p.part = [{ t: -1, v: 0, d: 0, e: "linear" }, { t: at, v: p.part == null ? 1 : p.part, d: Math.max(d, .5), e: "inout" }]; }
+      return id;
+    },
+    to(id, p, at, dur, e) {
+      const th = T.get(id); if (!th) { FAULTS.push("to: no thing " + id); return; }
+      at = Math.max(at || 0, 0);
+      for (const k in p) set(th, k, p[k], at, dur == null ? 0.5 : dur, e || "inout");
+    },
+    remove(id, at, dur) { const th = T.get(id); if (!th) return; dur = dur == null ? 0.25 : dur; set(th, "a", 0, at, dur, "linear"); th.gone = Math.min(th.gone, at + dur); },
+    has(id, at) { const th = T.get(id); return !!th && (at == null || (th.born <= at && th.gone > at)); },
+    get(id, at) { const th = T.get(id); return th ? props(th, at == null ? 1e8 : at) : null; },
+    ids(prefix, at) { return [...T.values()].filter(th => th.id.startsWith(prefix) && !th.id.includes("~") && (at == null ? th.gone >= 1e9 : th.born <= at && th.gone > at)).map(th => th.id); },
+    fault(s) { FAULTS.push(s); },
+    measure(text, size, font) { const c = kit._ctx; c.font = size + "px " + (font || kit.font); return c.measureText(String(text)).width; },
+    t(i) { const W = kit.words; i = Math.max(0, Math.min(W.length - 1, i | 0)); return W[i].s; },
+    end(i) { const W = kit.words; i = Math.max(0, Math.min(W.length - 1, i | 0)); return W[i].e; }
+  };
+  const font = p => `${p.weight || ""} ${p.size}px ${p.font || kit.font}`;
+  const textOf = p => p.num != null ? (p.pre || "") + (p.dec ? p.num.toFixed(p.dec) : String(Math.round(p.num))) + (p.suf || "") : String(p.text == null ? "" : p.text);
+  function lines(c, p) {
+    const s = textOf(p); c.font = font(p);
+    if (!p.maxw || c.measureText(s).width <= p.maxw) return [s];
+    const out = []; let cur = "";
+    for (const w of s.split(" ")) { const x = cur ? cur + " " + w : w; if (cur && c.measureText(x).width > p.maxw) { out.push(cur); cur = w; } else cur = x; }
+    if (cur) out.push(cur); return out;
+  }
+  const paint = (c, p) => { if (p.fill) { c.fillStyle = p.fill; c.fill(); } if (p.stroke && p.lw !== 0) { c.strokeStyle = p.stroke; c.lineWidth = p.lw || 4; c.setLineDash(p.dash || []); c.stroke(); c.setLineDash([]); } };
+  const BUILT = {
+    rect: {
+      draw(c, p) { c.beginPath(); c.roundRect(p.x, p.y, Math.max(0, p.w), Math.max(0, p.h), Math.min(p.r || 0, Math.abs(p.w) / 2, Math.abs(p.h) / 2)); paint(c, p); },
+      box: p => [p.x, p.y, p.x + p.w, p.y + p.h]
+    },
+    circle: { draw(c, p) { c.beginPath(); c.arc(p.x, p.y, Math.max(0, p.r), 0, 7); paint(c, p); }, box: p => [p.x - p.r, p.y - p.r, p.x + p.r, p.y + p.r] },
+    line: {
+      draw(c, p) { const q = p.part == null ? 1 : p.part; if (q <= 0) return; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x + (p.x2 - p.x) * q, p.y + (p.y2 - p.y) * q); c.strokeStyle = p.color || p.stroke; c.lineWidth = p.lw || 6; c.lineCap = "round"; c.setLineDash(p.dash || []); c.stroke(); c.setLineDash([]); },
+      box: p => [Math.min(p.x, p.x2), Math.min(p.y, p.y2), Math.max(p.x, p.x2), Math.max(p.y, p.y2)]
+    },
+    poly: {
+      draw(c, p) {
+        const P = p.pts || []; const q = p.part == null ? 1 : p.part; if (P.length < 2 || q <= 0) return; c.beginPath(); c.moveTo(P[0][0], P[0][1]);
+        const n = (P.length - 1) * q; for (let i = 1; i <= Math.floor(n); i++) c.lineTo(P[i][0], P[i][1]);
+        const k = Math.floor(n); if (k < P.length - 1 && n > k) c.lineTo(P[k][0] + (P[k + 1][0] - P[k][0]) * (n - k), P[k][1] + (P[k + 1][1] - P[k][1]) * (n - k));
+        if (q >= 1 && !p.open) c.closePath(); c.lineJoin = "round"; paint(c, p);
+      },
+      box: p => { const P = p.pts || [[0, 0]]; return [Math.min(...P.map(q => q[0])), Math.min(...P.map(q => q[1])), Math.max(...P.map(q => q[0])), Math.max(...P.map(q => q[1]))]; }
+    },
+    text: {
+      draw(c, p) {
+        const L = lines(c, p); c.textAlign = p.align || "center"; c.textBaseline = "middle"; c.lineJoin = "round"; const lh = p.size * 1.08;
+        L.forEach((s, i) => { const y = p.y + (i - (L.length - 1) / 2) * lh; if (p.outline) { c.strokeStyle = p.outline; c.lineWidth = p.olw || p.size * 0.16; c.strokeText(s, p.x, y); } c.fillStyle = p.color || "#ffffff"; c.fillText(s, p.x, y); });
+        if (p.strike > 0) { const b = BUILT.text.box(p, c); c.beginPath(); c.moveTo(b[0] - 10, b[3] - (b[3] - b[1]) * .25); c.lineTo(b[0] - 10 + (b[2] - b[0] + 20) * p.strike, b[1] + (b[3] - b[1]) * .25); c.strokeStyle = p.strikeColor || p.color; c.lineWidth = p.size * .09; c.stroke(); }
+      },
+      box(p, c) {
+        const L = lines(c, p); c.font = font(p); const w = Math.max(...L.map(s => c.measureText(s).width)), h = p.size * (0.74 + 1.08 * (L.length - 1));
+        const al = p.align || "center", x0 = al === "center" ? p.x - w / 2 : al === "right" ? p.x - w : p.x; return [x0, p.y - h / 2, x0 + w, p.y + h / 2];
+      }
+    },
+    group: { draw() { }, box: p => [0, 0, 0, 0] }
+  };
+  function visible(t) {
+    const out = [];
+    for (const th of T.values()) { if (t < th.born || t > th.gone) continue; const p = props(th, t); if (p.a <= 0.01) continue; out.push({ th, p }); }
+    for (const v of out) {                       // a thing pinned to another: its place comes from the parent at this moment
+      if (!v.p.pin) continue; const [pid, pt] = v.p.pin, par = T.get(pid); if (!par) continue; const pp = props(par, t), K = KINDS[par.kind];
+      const xy = K && K.project ? K.project(pp, pt) : [pp.x || 0, pp.y || 0]; if (!xy) { v.p.a = 0; continue; }
+      v.p.x = xy[0] + (v.p.dx || 0); v.p.y = xy[1] + (v.p.dy || 0);
+    }
+    out.sort((a, b) => (a.p.z - b.p.z) || (a.th.n - b.th.n)); return out.filter(v => v.p.a > 0.01);
+  }
+  const boxOf = (c, th, p) => {
+    const K = KINDS[th.kind] || BUILT[th.kind]; let b = K.box ? K.box(p, c) : [0, 0, 0, 0];
+    if (p.scale !== 1) { const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2; b = [cx + (b[0] - cx) * p.scale, cy + (b[1] - cy) * p.scale, cx + (b[2] - cx) * p.scale, cy + (b[3] - cy) * p.scale]; }
+    return b;
+  };
+  function frame(c, t) {
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.scale(c.canvas.width / kit.W, c.canvas.height / kit.H);
+    c.fillStyle = kit.look.ground || "#101014"; c.fillRect(0, 0, kit.W, kit.H);
+    for (const { th, p } of visible(t)) {
+      const K = KINDS[th.kind] || BUILT[th.kind]; c.save();
+      try {
+        c.globalAlpha = Math.min(1, p.a);
+        if (p.scale !== 1 || p.rot) { const b = K.box ? K.box(p, c) : [0, 0, kit.W, kit.H], cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2; c.translate(cx, cy); if (p.rot) c.rotate(p.rot * Math.PI / 180); c.scale(p.scale, p.scale); c.translate(-cx, -cy); }
+        if (p.clip) { c.beginPath(); c.rect(p.clip[0], p.clip[1], p.clip[2], p.clip[3]); c.clip(); }
+        K.draw(c, p, kit);
+      } catch (e) { const m = th.kind + " " + th.id + ": " + e.message; if (!FAULTS.includes(m)) FAULTS.push(m); }
+      c.restore();
+    }
+    c.restore();
+  }
+  function trace(c, t) {
+    frame(c, t);
+    const words = [], things = [];
+    for (const { th, p } of visible(t)) {
+      let b; try { b = boxOf(c, th, p); } catch (e) { continue; }
+      b = b.map(Math.round);
+      if (th.kind === "text" && textOf(p).trim()) words.push({ id: th.id, txt: textOf(p), b, a: +p.a.toFixed(2), size: Math.round(p.size * p.scale), color: p.color, tag: p.tag || "" });
+      else things.push({ id: th.id, kind: th.kind, b, a: +p.a.toFixed(2), sig: th.kind + JSON.stringify(p, (k, v) => typeof v === "number" ? Math.round(v / 3) : k === "data" ? undefined : v).slice(0, 400), tag: p.tag || "" });
+    }
+    return { t, words, things };
+  }
+  function start(data, canvas) {
+    const c = canvas.getContext("2d"); kit._ctx = c;
+    Object.assign(kit, { W: data.frame[0], H: data.frame[1], look: data.look, font: data.font, words: data.words, facts: data.facts, head: data.head, assets: data.assets, rows: data.rows, calls: data.calls, length: data.length });
+    const run = (name, fn, call) => { try { fn(call, kit); } catch (e) { FAULTS.push(name + ": " + e.message + " @ " + String(e.stack).split("\n")[1]); } };
+    for (const fn of PIECES.always) run("always", (x, k) => fn(k), null);
+    for (const call of data.calls) { if (!PIECES[call.name]) { FAULTS.push("no piece for " + call.name); continue; } run(call.n + " " + call.name, PIECES[call.name], call); }
+    window.__frame = t => frame(c, t); window.__trace = t => trace(c, t); window.__faults = () => FAULTS;
+  }
+  return { start, kit };
+})();
+</script>
+<script>
+var KINDS_X = (typeof KINDS !== "undefined") ? KINDS : (window.KINDS = window.KINDS || {});
+(function () {
+  var INK = "#1e2c45", PAPER = "#fbf6e9", VOICE = "#ffd83d";
+  var cache = {}, floorCache = {};
+  function P(d) { return cache[d] || (cache[d] = new Path2D(d)); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function mix(a, b, t) {
+    if (!a || a.charAt(0) !== "#" || a.length !== 7) return a;
+    var x = rgb(a), y = rgb(b);
+    return "#" + x.map(function (v, i) { return ("0" + Math.round(v + (y[i] - v) * t).toString(16)).slice(-2); }).join("");
+  }
+  function greyed(c, g) {
+    if (!g || !c || c.length !== 7) return c;
+    var v = rgb(c), l = Math.round(v[0] * 0.3 + v[1] * 0.6 + v[2] * 0.1), h = ("0" + l.toString(16)).slice(-2);
+    return mix(c, mix("#" + h + h + h, "#8a96a8", 0.4), g);
+  }
+  function rnd(i) { var x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }
+  function drawingOf(kit, id) { return kit.assets && kit.assets.drawings && kit.assets.drawings[id]; }
+  function partsOf(d, form) {
+    if (!d || !d.forms) return null;
+    return d.forms[form] || d.forms[Object.keys(d.forms)[0]];
+  }
+  function mainColor(kit, art, fallback) {
+    var parts = partsOf(drawingOf(kit, art));
+    if (parts) for (var i = 0; i < parts.length; i++) if (parts[i].fill) return parts[i].fill;
+    return fallback;
+  }
+  function dot(ctx, x, y, r, fill, lw) {
+    ctx.beginPath(); ctx.arc(x, y, Math.max(0, r), 0, Math.PI * 2);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (lw) { ctx.lineWidth = lw; ctx.strokeStyle = INK; ctx.stroke(); }
+  }
+  function stroke(ctx, pts, color, lw) {
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.stroke();
+  }
+  function tiny(ctx, kit, art, form, cx, cy, h, lw) {
+    var d = drawingOf(kit, art), parts = partsOf(d, form), size = d && d.size ? d.size : [400, 400];
+    if (!parts) { dot(ctx, cx, cy, h * 0.45, PAPER, lw); return; }
+    var k = Math.min(h / size[1], h * 1.3 / size[0]);
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k); ctx.translate(-size[0] / 2, -size[1] / 2);
+    parts.forEach(function (part) {
+      var path = P(part.d);
+      if (part.fill) { ctx.fillStyle = part.fill; ctx.fill(path); }
+      if (part.line) { ctx.strokeStyle = INK; ctx.lineWidth = lw / k; ctx.stroke(path); }
+    });
+    ctx.restore();
+  }
+
+  var FACES = {
+    calm: [1, 0, "smile"], happy: [1, -0.15, "grin"], proud: [0.55, -0.2, "grin"], worried: [1, 0.35, "wavy"],
+    tired: [0.45, 0.2, "flat"], asleep: [0, 0, "flat"], surprised: [1.2, -0.3, "o"], afraid: [1.2, 0.4, "o"],
+    "in pain": [0, 0.45, "wavy"], sad: [0.8, 0.4, "frown"], sly: [0.55, -0.35, "smile"], angry: [0.8, -0.45, "frown"]
+  };
+  function face(ctx, x, y, w, p) {
+    var f = FACES[p.mood] || FACES.calm, open = f[0];
+    if (((p.clock + p.phase) % 3.1) < 0.13) open = 0;
+    var lw = Math.max(3, w * 0.035), er = w * 0.14;
+    [-1, 1].forEach(function (s) {
+      var ex = x + s * w * 0.23;
+      if (open < 0.1) stroke(ctx, [[ex - er, y], [ex, y + er * 0.45], [ex + er, y]], INK, lw);
+      else {
+        ctx.save(); ctx.translate(ex, y); ctx.scale(1, Math.min(1.15, open));
+        dot(ctx, 0, 0, er, "#ffffff", lw * 0.8);
+        dot(ctx, p.gx * er * 0.4, p.gy * er * 0.4, er * 0.52, INK);
+        ctx.restore();
+      }
+      stroke(ctx, [[ex - s * er, y - er * 1.55 - f[1] * er], [ex + s * er, y - er * 1.55 + f[1] * er * 0.5]], INK, lw);
+      ctx.save(); ctx.globalAlpha *= 0.35; dot(ctx, x + s * w * 0.38, y + w * 0.2, w * 0.08, "#e8707a"); ctx.restore();
+    });
+    var my = y + w * 0.27, m = w * 0.13;
+    ctx.beginPath(); ctx.lineWidth = lw; ctx.strokeStyle = INK; ctx.lineCap = "round";
+    if (f[2] === "smile") { ctx.moveTo(x - m, my); ctx.quadraticCurveTo(x, my + m, x + m, my); ctx.stroke(); }
+    else if (f[2] === "grin") { ctx.moveTo(x - m * 1.2, my); ctx.quadraticCurveTo(x, my + m * 2.2, x + m * 1.2, my); ctx.closePath(); ctx.fillStyle = "#7a2f3d"; ctx.fill(); ctx.stroke(); }
+    else if (f[2] === "o") { dot(ctx, x, my + m * 0.3, m * 0.65, "#7a2f3d", lw); }
+    else if (f[2] === "frown") { ctx.moveTo(x - m, my + m * 0.6); ctx.quadraticCurveTo(x, my - m * 0.5, x + m, my + m * 0.6); ctx.stroke(); }
+    else if (f[2] === "wavy") stroke(ctx, [[x - m, my + 4], [x - m * 0.4, my - 3], [x + m * 0.3, my + 5], [x + m, my - 2]], INK, lw);
+    else stroke(ctx, [[x - m * 0.7, my], [x + m * 0.7, my]], INK, lw);
+  }
+
+  function dims(kit, art) { var d = drawingOf(kit, art); return d && d.size ? d.size : [400, 400]; }
+
+  KINDS_X.xbeing = {
+    draw: function (ctx, p, kit) {
+      var d = drawingOf(kit, p.art), size = dims(kit, p.art), k = p.h / size[1];
+      var parts = partsOf(d, p.form);
+      var foot = (d && d.foot) || [size[0] / 2, size[1]];
+      var live = 1 - p.stiff, c = p.clock * 2.6 + p.phase * 2;
+      var main = mainColor(kit, p.art, "#d9b98a");
+      var x = p.x + Math.sin(p.clock * 38) * p.wig * 10, y = p.y;
+      var fc = d && d.face ? d.face : [size[0] / 2, size[1] * 0.45, size[0] * 0.5];
+      function at(q) { return [(q[0] - foot[0]) * k, (q[1] - foot[1]) * k]; }
+      var hands = (d && d.hands) || [[size[0] * 0.12, size[1] * 0.6], [size[0] * 0.88, size[1] * 0.6]];
+      var aw = clamp(p.h * 0.035, 8, 24);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate((p.tilt + Math.sin(c) * 1.6 * live) * Math.PI / 180);
+      ctx.scale(p.sx * (p.wide || 1) * (1 - 0.014 * Math.sin(c * 1.4) * live), p.sy * (1 + 0.022 * Math.sin(c * 1.4) * live));
+      ctx.lineJoin = "round"; ctx.lineCap = "round";
+      if (p.arms > 0.05) hands.forEach(function (q) {
+        var from = at([size[0] / 2, Math.max(fc[1], size[1] * 0.55)]), a = at(q);
+        stroke(ctx, [from, a], INK, aw + 10); stroke(ctx, [from, a], greyed(main, p.grey), aw);
+      });
+      ctx.save(); ctx.scale(k, k); ctx.translate(-foot[0], -foot[1]);
+      if (parts) parts.forEach(function (q) {
+        var path = P(q.d);
+        if (q.fill) { ctx.fillStyle = greyed(q.fill, p.grey); ctx.fill(path); }
+        if (q.line) { ctx.strokeStyle = INK; ctx.lineWidth = clamp((q.lw || 0) * k || 6, 3, 10) / k; ctx.stroke(path); }
+      });
+      ctx.restore();
+      if (!parts) {
+        ctx.beginPath(); ctx.ellipse(0, -p.h / 2, p.h * 0.45, p.h / 2, 0, 0, Math.PI * 2);
+        ctx.fillStyle = greyed(main, p.grey); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.stroke();
+      }
+      if (p.arms > 0.05) hands.forEach(function (q, i) {
+        var a = at(q), v = i ? p.armR : p.armL;
+        var b = [a[0] + v[0] * p.h * p.arms, a[1] + v[1] * p.h * p.arms + Math.sin(c * 1.7) * 6 * live];
+        stroke(ctx, [a, b], INK, aw + 10); stroke(ctx, [a, b], greyed(main, p.grey), aw);
+        dot(ctx, b[0], b[1], aw * 0.95, greyed(main, p.grey), 5);
+      });
+      var fp = at(fc);
+      face(ctx, fp[0], fp[1], fc[2] * k, p);
+      if (p.mood === "asleep") {
+        var z = (p.clock * 0.7 + p.phase) % 1, zx = fp[0] + fc[2] * k * 0.5 + z * 20, zy = fp[1] - fc[2] * k * 0.4 - z * 50, s = 8 + z * 12;
+        stroke(ctx, [[zx, zy], [zx + s, zy], [zx, zy + s], [zx + s, zy + s]], PAPER, 6);
+      }
+      ctx.restore();
+    },
+    box: function (p) { var w = p.h * (p.ratio || 1) * p.sx * (p.wide || 1); return [p.x - w / 2, p.y - p.h * p.sy, p.x + w / 2, p.y]; }
+  };
+
+  var SORTS = { well: ["#bbdae2", "#41a058"], cold: ["#689fd2", "#e9f3fc"], hot: ["#e9a06a", "#d9b98a"], rest: ["#333e6f", "#27305a"] };
+  function floorColor(ctx, art, parts) {
+    if (art in floorCache) return floorCache[art];
+    var found = null;
+    if (parts && ctx.isPointInPath) {
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+      for (var i = parts.length - 1; i >= 0 && !found; i--)
+        if (parts[i].fill && ctx.isPointInPath(P(parts[i].d), 14, 1440)) found = parts[i].fill;
+      ctx.restore();
+    }
+    floorCache[art] = found;
+    return found;
+  }
+  function paintPlace(ctx, p, kit, sort) {
+    var s = SORTS[sort] || SORTS.well, parts = partsOf(drawingOf(kit, p.art));
+    var tint = sort === "well" ? 0 : sort === "rest" ? 0.7 : 0.6, open = p.open > 0.5, i;
+    ctx.fillStyle = s[0]; ctx.fillRect(0, 0, kit.W, kit.H);
+    if (parts) {
+      ctx.save(); ctx.translate(0, -190);
+      parts.forEach(function (q, n) {
+        if (!q.fill) return;
+        ctx.fillStyle = mix(q.fill, n === 0 ? s[0] : mix(s[0], s[1], n / parts.length), tint);
+        ctx.fill(P(q.d));
+      });
+      ctx.restore();
+      if (open) { ctx.fillStyle = mix("#8a6244", s[0], sort === "well" ? 0 : 0.45); ctx.fillRect(0, 1725, kit.W, 195); }
+    } else {
+      ctx.fillStyle = mix(s[0], "#ffffff", 0.25);
+      for (i = 0; i < 4; i++) dot(ctx, 120 + i * 300, 1260, 190 + 60 * rnd(i), ctx.fillStyle);
+      if (open) {
+        ctx.fillStyle = s[1]; ctx.fillRect(0, 1230, kit.W, 100);
+        ctx.fillStyle = mix("#8a6244", s[0], sort === "well" ? 0 : 0.45); ctx.fillRect(0, 1320, kit.W, 600);
+      }
+    }
+    if (!open) {
+      var fl = floorColor(ctx, p.art, parts) || (sort === "well" ? "#c99a6b" : s[1]);
+      fl = mix(fl, s[1], tint);
+      ctx.fillStyle = fl; ctx.fillRect(0, 1230, kit.W, kit.H - 1230);
+      ctx.fillStyle = mix(fl, "#ffffff", 0.22); ctx.fillRect(0, 1230, kit.W, 18);
+      ctx.fillStyle = mix(fl, "#1e2c45", 0.12); ctx.fillRect(0, 1340, kit.W, kit.H - 1340);
+    }
+    var t = p.clock, j;
+    if (sort === "well") {
+      ctx.save(); ctx.globalAlpha *= 0.6;
+      for (j = 0; j < 3; j++) {
+        var cx = ((rnd(j) * 1300 + t * (14 + j * 5)) % 1400) - 160, cy = 190 + j * 150;
+        dot(ctx, cx, cy, 46, "#ffffff"); dot(ctx, cx + 55, cy + 8, 36, "#ffffff"); dot(ctx, cx - 52, cy + 12, 30, "#ffffff");
+      }
+      ctx.restore();
+    } else {
+      for (j = 0; j < 26; j++) {
+        var px = rnd(j) * 1080, speed = sort === "rest" ? 8 : 130;
+        var py = (rnd(j + 40) * 1200 + t * speed * (sort === "hot" ? -1 : 1)) % 1200;
+        if (py < 0) py += 1200;
+        dot(ctx, px, py, sort === "rest" ? 3 + 2 * Math.abs(Math.sin(t * 2 + j)) : 7, sort === "hot" ? "#fbe3b0" : "#ffffff");
+      }
+    }
+  }
+  function ground(ctx, p) {
+    for (var i = 0; i < 16; i++) dot(ctx, rnd(i + 3) * 1080, 1560 + rnd(i + 70) * 320, 10 + rnd(i) * 20, "#b39a7e", 4);
+    var x = 540 + Math.sin(p.clock * 0.35) * 320, pts = [];
+    for (var j = 0; j < 7; j++) pts.push([x + j * 18, 1700 + Math.sin(p.clock * 5 + j) * 8]);
+    stroke(ctx, pts, INK, 34); stroke(ctx, pts, "#e79a93", 24);
+    dot(ctx, pts[6][0], pts[6][1] - 6, 6, "#ffffff", 3); dot(ctx, pts[6][0] + 1, pts[6][1] - 6, 2.5, INK);
+  }
+  KINDS_X.xplace = {
+    draw: function (ctx, p, kit) {
+      if (p.mix < 1) paintPlace(ctx, p, kit, p.from);
+      ctx.save();
+      if (p.mix < 1) {
+        if (p.sweep) {
+          var edge = p.mix * 1300 - 100;
+          ctx.beginPath(); ctx.moveTo(-10, -10);
+          for (var y = -10; y <= 1930; y += 97) ctx.lineTo(edge + 70 * Math.sin(y / 110), y);
+          ctx.lineTo(-10, 1930); ctx.closePath(); ctx.clip();
+        } else ctx.globalAlpha *= p.mix;
+      }
+      paintPlace(ctx, p, kit, p.to);
+      ctx.restore();
+      if (p.open > 0.5) ground(ctx, p);
+    },
+    box: function () { return [0, 0, 1080, 1920]; }
+  };
+  KINDS_X.xwin = {
+    draw: function (ctx, p, kit) {
+      ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(1, p.r), 0, Math.PI * 2); ctx.clip();
+      var base = p.body ? "#2e4483" : "#236469";
+      if (p.sort === "hot") base = mix(base, "#e9a06a", 0.55);
+      else if (p.sort === "cold") base = mix(base, "#689fd2", 0.6);
+      else if (p.sort === "rest") base = mix(base, "#333e6f", 0.65);
+      ctx.fillStyle = base; ctx.fillRect(0, 0, 1080, 1920);
+      var parts = p.art ? partsOf(drawingOf(kit, p.art)) : null, i;
+      if (parts) parts.forEach(function (q) { if (q.fill) { ctx.fillStyle = p.sort === "well" ? q.fill : mix(q.fill, base, 0.45); ctx.fill(P(q.d)); } });
+      if (!parts && p.body) {
+        var d = drawingOf(kit, p.body), size = dims(kit, p.body), k = Math.min(980 / size[0], 1040 / size[1]);
+        ctx.save(); ctx.translate(540, 760); ctx.scale(k, k); ctx.translate(-size[0] / 2, -size[1] / 2);
+        var path;
+        if (d && d.hollow) path = P(d.hollow);
+        else { path = new Path2D(); path.ellipse(size[0] / 2, size[1] / 2, size[0] * 0.48, size[1] * 0.48, 0, 0, Math.PI * 2); }
+        ctx.fillStyle = mix(base, mainColor(kit, p.body, PAPER), 0.3); ctx.fill(path);
+        ctx.strokeStyle = PAPER; ctx.lineWidth = 12 / k; ctx.stroke(path);
+        ctx.restore();
+      }
+      ctx.globalAlpha *= 0.22;
+      for (i = 0; i < 34; i++) dot(ctx, rnd(i) * 1080 + Math.sin(p.clock + i) * 18, (rnd(i + 9) * 1920 + p.clock * 22) % 1920, 8 + rnd(i + 5) * 26, PAPER);
+      ctx.restore();
+      ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(1, p.r), 0, Math.PI * 2);
+      ctx.lineWidth = 22; ctx.strokeStyle = "#ffffff"; ctx.stroke();
+    },
+    box: function (p) { return [p.x - p.r, p.y - p.r, p.x + p.r, p.y + p.r]; }
+  };
+  KINDS_X.xgrain = {
+    draw: function (ctx) {
+      ctx.save(); ctx.globalAlpha *= 0.07;
+      for (var i = 0; i < 900; i++) { ctx.fillStyle = i % 2 ? "#ffffff" : INK; ctx.fillRect(rnd(i) * 1080, rnd(i + 999) * 1920, 3, 3); }
+      ctx.restore();
+    },
+    box: function () { return [0, 0, 1080, 1920]; }
+  };
+  KINDS_X.xfield = {
+    draw: function (ctx, p, kit) {
+      var n = Math.round(108 * clamp(p.part, 0, 1));
+      for (var i = 0; i < n; i++) {
+        var j = (i * 41) % 108, r = Math.floor(j / 9), c = j % 9;
+        tiny(ctx, kit, p.art, p.form, 80 + c * 112 + (r % 2 ? 24 : -24), 250 + r * 96 + Math.sin(p.clock * 3 + j) * 6, 70, 3);
+      }
+    },
+    box: function () { return [20, 200, 1060, 1360]; }
+  };
+  function curve(p) {
+    var a = [p.x, p.y], b = [p.x2, p.y2], mx = (a[0] + b[0]) / 2 - (b[1] - a[1]) * 0.18, my = (a[1] + b[1]) / 2 + (b[0] - a[0]) * 0.18;
+    return function (u) { var v = 1 - u; return [v * v * a[0] + 2 * v * u * mx + u * u * b[0], v * v * a[1] + 2 * v * u * my + u * u * b[1]]; };
+  }
+  function flowBox(p) { return [Math.min(p.x, p.x2), Math.min(p.y, p.y2), Math.max(p.x, p.x2), Math.max(p.y, p.y2)]; }
+  KINDS_X.xflow = {
+    draw: function (ctx, p) {
+      var at = curve(p);
+      for (var j = 0; j < p.n; j++) {
+        var u = (j / p.n + p.clock * 0.55) % 1;
+        if (u <= p.part) {
+          var q = at(u), r = p.br;
+          ctx.save(); ctx.translate(q[0], q[1]); ctx.rotate(p.clock * 3 + j);
+          ctx.beginPath(); ctx.moveTo(-r, -r * 0.6); ctx.lineTo(r * 0.7, -r); ctx.lineTo(r, r * 0.6); ctx.lineTo(-r * 0.5, r); ctx.closePath();
+          ctx.fillStyle = p.color; ctx.fill(); ctx.lineJoin = "round"; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.stroke();
+          ctx.restore();
+        }
+      }
+    },
+    box: flowBox
+  };
+  KINDS_X.xstream = {
+    draw: function (ctx, p, kit) {
+      var at = curve(p);
+      for (var j = 0; j < p.n; j++) {
+        var u = (j / p.n + p.clock * 0.45) % 1;
+        if (u > p.part) continue;
+        var q = at(u);
+        tiny(ctx, kit, p.art, p.form, q[0], q[1], p.hh * (0.65 + 0.35 * u), 6);
+      }
+    },
+    box: flowBox
+  };
+  KINDS_X.xlinks = {
+    draw: function (ctx, p) {
+      var n = p.pts.length, count = p.closed ? n : n - 1;
+      for (var i = 0; i < count; i++) {
+        var a = p.pts[i], b = p.pts[(i + 1) % n], w = Math.sin(p.clock * 4 + i) * 22 * (1 - p.stiff);
+        var m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + w];
+        if (p.gap > 0.02 && i === Math.floor(count / 2)) {
+          var u = 0.5 - p.gap * 0.35;
+          [[a, b], [b, a]].forEach(function (e) {
+            var q = [e[0][0] + (e[1][0] - e[0][0]) * u, e[0][1] + (e[1][1] - e[0][1]) * u + 40 * p.gap];
+            stroke(ctx, [e[0], q], INK, 24); stroke(ctx, [e[0], q], p.color, 13);
+          });
+        } else { stroke(ctx, [a, m, b], INK, 24); stroke(ctx, [a, m, b], p.color, 13); dot(ctx, m[0], m[1], 17, p.color, 5); }
+      }
+    },
+    box: function () { return [0, 300, 1080, 1200]; }
+  };
+  KINDS_X.xhand = {
+    draw: function (ctx, p) {
+      var x = p.x, y = p.y + Math.sin(p.clock * 6) * 4, skin = "#f2bd95";
+      stroke(ctx, [[x + 60, y], [x + 900, y + 120]], INK, 130); stroke(ctx, [[x + 60, y], [x + 900, y + 120]], skin, 116);
+      stroke(ctx, [[x + 170, y + 15], [x + 900, y + 120]], "#4b78b5", 122);
+      dot(ctx, x + 70, y, 76, skin, 7);
+      [[-35, -35], [-55, 5], [-35, 45]].forEach(function (f) {
+        stroke(ctx, [[x + 55, y + f[1]], [x + f[0], y + f[1]]], INK, 46); stroke(ctx, [[x + 55, y + f[1]], [x + f[0], y + f[1]]], skin, 33);
+      });
+      if (p.piece > 0.05) dot(ctx, x - 40, y + 5, 58 * p.piece, p.color, 6);
+    },
+    box: function (p) { return [p.x - 60, p.y - 90, p.x + 900, p.y + 180]; }
+  };
+
+  /* ---------- own record of what is on screen, and the ledger of each being ---------- */
+  var CUR = {}, GEN = {}, DEAD = {}, ALIVE = {}, ART = {}, BORN = {};
+  var FORM = {}, HARM = {};
+  var FIXED = "", NOGREY = false, NOWIN = false, WINART = "", INSIDE = "", SELF = "";
+  function nid(name) {
+    var c = CUR[name];
+    if (c && !DEAD[c]) return c;
+    GEN[name] = (GEN[name] || 0) + 1;
+    CUR[name] = GEN[name] > 1 ? name + "~" + GEN[name] : name;
+    return CUR[name];
+  }
+  function add(kit, id, kind, props, at, how) { ALIVE[id] = 1; BORN[id] = at; kit.add(id, kind, props, at, how); }
+  function drop(kit, id, at, d) { delete ALIVE[id]; DEAD[id] = 1; kit.remove(id, at, d); }
+  function clear(kit, t, keep) {
+    Object.keys(ALIVE).forEach(function (id) {
+      if (id.indexOf("win") !== 0 && (!keep || keep.indexOf(id) < 0)) drop(kit, id, t, 0.25);
+    });
+  }
+
+  /* ---------- reading the call ---------- */
+  function facts(kit) { return kit.facts || []; }
+  function fact(kit, id) { return facts(kit).filter(function (f) { return f[0] === id; })[0]; }
+  function role(kit, id) { var f = fact(kit, id); return f ? f[2] : ""; }
+  function isBeing(kit, id) { return (!!fact(kit, id) || !!drawingOf(kit, id)) && role(kit, id) !== "place"; }
+  function isPlace(kit, id) { return !!id && (role(kit, id) === "place" || (!fact(kit, id) && !!drawingOf(kit, id) && !drawingOf(kit, id).face)); }
+  function hero(kit) {
+    var h = kit.head && kit.head.hero;
+    if (h && isBeing(kit, h)) return h;
+    var f = facts(kit).filter(function (r) { return r[2] !== "place"; })[0];
+    return f ? f[0] : "hero";
+  }
+  function targets(kit, call) {
+    var list = String(call.target || "").split(/[,;+]/).map(function (s) { return s.trim(); }).filter(function (s) { return isBeing(kit, s); });
+    if (!list.length) { kit.fault("call " + call.n + ": no known being in the target, the hero is shown instead"); list = [hero(kit)]; }
+    return list;
+  }
+  function places(kit) {
+    var all = facts(kit).filter(function (f) { return f[2] === "place"; });
+    var inner = all.filter(function (f) { return /inner|inside/i.test(f[0] + " " + f[1]); })[0];
+    var main = all.filter(function (f) { return f !== inner; })[0];
+    return { main: main ? main[0] : "", inner: inner ? inner[0] : "" };
+  }
+  function S(call) { return call.settings || {}; }
+  function says(call, re) { return re.test(String(S(call).act || "") + " " + String(call.idea || "")); }
+  function overlay(c) { return c.name === "Sign" || c.name === "Hand"; }
+  function carriedPlace(kit, call) {
+    var list = (kit.calls || []).filter(function (c) { return c.n <= call.n; }).sort(function (a, b) { return a.n - b.n; });
+    var out = "";
+    list.forEach(function (c) { if (isPlace(kit, S(c).place)) out = S(c).place; });
+    return out;
+  }
+  function holds(kit, place) {
+    var f = fact(kit, place);
+    if (!f || !/inside|within/i.test(String(f[1]))) return "";
+    var r = facts(kit).filter(function (x) { return x[2] !== "place" && (" " + String(f[1]).toLowerCase() + " ").split(/[^a-z0-9_]+/i).indexOf(String(x[0]).toLowerCase()) >= 0; })[0];
+    return r ? r[0] : "";
+  }
+  function timing(kit, call) {
+    var t = call.first === 0 ? 0 : Math.max(0, call.t0 - (overlay(call) ? 0 : 0.15));
+    var end = kit.length;
+    (kit.calls || []).forEach(function (c) {
+      if (c.n !== call.n && !overlay(c) && c.t0 - 0.15 > t + 0.2) end = Math.min(end, c.t0 - 0.15);
+    });
+    var w = S(call).act_word; if (w === undefined || w === null) w = call.last;
+    var act = clamp(kit.t(w), t + 0.5, Math.max(t + 0.3, end - 0.4));
+    return { t: t, act: act, end: end, d: clamp(end - act - 0.03, 0.2, 0.5) };
+  }
+
+  /* ---------- the stage ---------- */
+  function live(kit, id, at) { kit.to(id, { clock: kit.length }, at + 0.01, Math.max(0.1, kit.length - at - 0.01), "linear"); }
+  function size(kit, art, maxW, maxH) { var s = dims(kit, art); return Math.min(maxH, maxW * s[1] / s[0]); }
+  function greyFor(art, mood) {
+    var pain = !NOGREY && /\b(pain|sick|dead|ill|hurt)\b/.test(mood || "") ? 0.55 : 0;
+    return Math.max(HARM[art] || 0, pain);
+  }
+  function formFor(kit, art, mood) {
+    var d = drawingOf(kit, art);
+    if (!d || !d.forms) return "";
+    if (mood && d.forms[mood] && art !== FIXED) FORM[art] = mood;
+    if (!FORM[art]) FORM[art] = Object.keys(d.forms)[0];
+    return FORM[art];
+  }
+  function widthOf(g) { return g.h * g.ratio * (g.wide || 1); }
+  function put(kit, name, art, o, t) {
+    var s = dims(kit, art), ratio = s[0] / s[1], key = nid(name);
+    var p = { art: art, ratio: ratio, x: o.x, y: o.y, h: o.h, mood: o.mood || "calm", z: o.z || (o.main ? 22 : 20), gx: o.gx || 0, gy: 0, grey: greyFor(art, o.mood), sx: 1, sy: 1, tilt: 0, arms: 0, wig: 0, stiff: 0, form: formFor(kit, art, o.mood), wide: o.main ? clamp(380 / (o.h * ratio), 1, 3) : 1 };
+    ART[key] = art;
+    if (ALIVE[key]) {
+      var was = kit.get(key), dist = Math.abs(was.x - p.x) + Math.abs(was.y - p.y) + Math.abs(was.h - p.h);
+      delete p.z;
+      kit.to(key, p, t, clamp(dist / 900, 0.4, 0.7));
+    } else {
+      p.armL = [-0.18, -0.1]; p.armR = [0.18, -0.1];
+      p.clock = t; p.phase = rnd(key.length * 7 + key.charCodeAt(key.length - 1)) * 3;
+      add(kit, key, "xbeing", p, t, { how: o.how || "pop", dur: 0.3 });
+      live(kit, key, t);
+    }
+    return key;
+  }
+  function closeInner(kit, t) { var w = nid("win"); INSIDE = ""; if (ALIVE[w]) drop(kit, w, t, 0.35); }
+  function openInner(kit, t, x, y, body, z) {
+    if (NOWIN) return t;
+    var w = nid("win");
+    if (ALIVE[w]) { kit.to(w, { art: WINART, body: body || "" }, t, 0.02); return t; }
+    var sort = kit.has("place") ? kit.get("place").to : "well";
+    add(kit, w, "xwin", { x: x || 540, y: y || 760, r: 30, z: z || 10, art: WINART, body: body || "", sort: sort, clock: t }, t, { how: "none" });
+    live(kit, w, t);
+    kit.to(w, { x: 540, y: 800, r: 1500 }, t + 0.03, 0.65, "in");
+    return t + 0.7;
+  }
+  function turn(kit, sort, at, sweep, dur) {
+    var cur = kit.get("place").to;
+    if (cur === sort) return;
+    kit.to("place", { from: cur, to: sort, mix: 0, sweep: sweep }, at, 0.01);
+    kit.to("place", { mix: 1 }, at + 0.02, dur, "linear");
+    var w = nid("win");
+    if (ALIVE[w]) kit.to(w, { sort: sort }, at, dur);
+  }
+  function mood(kit, key, m, at) {
+    if (!ALIVE[key] || !m) return;
+    var art = ART[key], next = { mood: m, grey: greyFor(art, m) }, d = drawingOf(kit, art);
+    if (d && d.forms && d.forms[m] && art !== FIXED) next.form = FORM[art] = m;
+    kit.to(key, next, at, 0.2);
+  }
+  function arms(kit, key, L, R, at, d) { if (ALIVE[key]) kit.to(key, { arms: 1, armL: L, armR: R }, at, d || 0.3, "back"); }
+  function hop(kit, key, at, d) {
+    kit.to(key, { sy: 0.9, sx: 1.08 }, at, d * 0.4, "out");
+    kit.to(key, { sy: 1, sx: 1 }, at + d * 0.4, d * 0.6, "back");
+  }
+  function labels(call, kit, T) {
+    var list = (call.row && call.row.labels) || [], used = [];
+    list.forEach(function (l, k) {
+      var text = l[2]; if (!text) return;
+      var at = clamp(kit.t(l[0]), T.t + 0.1, Math.max(T.t + 0.1, T.end - 0.5));
+      var px = 58, w = kit.measure(text, px) * 1.12 + 44;
+      if (w > 940) { px = Math.max(56, px * 940 / w); w = 960; }
+      var x = 540, y = 250, key = nid("b_" + l[1]);
+      if (ALIVE[key]) { var g = kit.get(key); x = g.x; y = g.y - g.h - 65; }
+      x = clamp(x, 60 + w / 2, 1020 - w / 2); y = clamp(y, 200, 1250);
+      while (used.some(function (u) { return Math.abs(u - y) < 100; })) y += 105;
+      used.push(y);
+      var end = Math.max(at + 0.6, T.end);
+      var r = "lab_r" + call.n + "_" + k, tx = "lab_t" + call.n + "_" + k;
+      kit.add(r, "rect", { x: x - w / 2, y: y - 44, w: w, h: 88, r: 22, fill: PAPER, stroke: INK, lw: 6, z: 60 }, at, { how: "fade", dur: 0.2 });
+      kit.add(tx, "text", { x: x, y: y, text: text, size: px, color: INK, font: "Patrick Hand", align: "center", z: 61 }, at, { how: "fade", dur: 0.2 });
+      if (end < kit.length - 0.05) { kit.remove(r, end - 0.14, 0.12); kit.remove(tx, end - 0.14, 0.12); }
+    });
+  }
+  var INNER = { "Step inside": 1, "Pull back": 1, "Surround": 1, "Chain": 1 };
+  function piece(name, fn) {
+    PIECES[name] = function (call, kit) {
+      var T = timing(kit, call), s = S(call), tg = targets(kit, call), pl = places(kit), inside = !!INNER[name];
+      var carried = carriedPlace(kit, call);
+      if (s.place && !isPlace(kit, s.place)) kit.fault("call " + call.n + ": the place " + s.place + " is not a known place");
+      var art = inside ? (isPlace(kit, s.place) ? s.place : carried && carried !== pl.main ? carried : pl.inner) : (carried || pl.main);
+      var winOpen = !!ALIVE[nid("win")];
+      NOWIN = false; NOGREY = false; FIXED = "";
+      SELF = "";
+      if (name !== "Step inside") {
+        SELF = holds(kit, art) || (winOpen && (inside || overlay(call)) ? INSIDE : "");
+        if (SELF && tg.indexOf(SELF) >= 0) {
+          var others = tg.filter(function (x) { return x !== SELF; });
+          if (others.length) tg = others;
+          else {
+            if (holds(kit, art)) art = pl.main;
+            SELF = ""; NOWIN = inside; closeInner(kit, T.t);
+            if (overlay(call)) clear(kit, T.t);
+          }
+        }
+      }
+      var back = inside && !NOWIN ? (carried || pl.main) : art;
+      if (!overlay(call) || s.place) kit.to("place", { art: back }, T.t, 0.02);
+      if (!overlay(call) || s.ground) kit.to("place", { open: s.ground === "open" && back !== pl.inner ? 1 : 0 }, T.t, 0.02);
+      WINART = art;
+
+      var fa = "", fname = s.form, wasOn = false;
+      if (fname) {
+        fa = tg.concat([hero(kit)]).filter(function (a) { var d = drawingOf(kit, a); return d && d.forms && d.forms[fname]; })[0] || "";
+        if (!fa) kit.fault("call " + call.n + ": no drawing of the target has the form " + fname);
+        else {
+          FIXED = fa;
+          wasOn = Object.keys(ALIVE).some(function (id) { return ART[id] === fa; });
+          if (!wasOn) FORM[fa] = fname;
+        }
+      }
+      if (!overlay(call) && name !== "World turn" && kit.get("place").to === "rest" && !/night|dark/i.test(call.idea || "")) turn(kit, "well", T.t, 0, 0.4);
+      fn(call, kit, T, tg, s);
+      if (fa) {
+        FORM[fa] = fname;
+        Object.keys(ALIVE).forEach(function (id) {
+          if (ART[id] === fa) kit.to(id, { form: fname }, Math.max(T.act, BORN[id] + 0.01), 0.02);
+        });
+      }
+      labels(call, kit, T);
+      FIXED = ""; NOGREY = false;
+    };
+  }
+
+  /* ---------- always ---------- */
+  PIECES.always = PIECES.always || [];
+  PIECES.always.push(function (kit) {
+    var pl = places(kit);
+    var firstCall = (kit.calls || []).slice().sort(function (a, b) { return a.n - b.n; })[0];
+    var art = (firstCall && carriedPlace(kit, firstCall)) || pl.main;
+    var open = firstCall && S(firstCall).ground === "open" && art !== pl.inner ? 1 : 0;
+    kit.add("place", "xplace", { art: art, open: open, from: "well", to: "well", mix: 1, sweep: 0, clock: 0, z: 0 }, 0, { how: "none" });
+    live(kit, "place", 0);
+    kit.add("grain", "xgrain", { z: 90 }, 0, { how: "none" });
+    var words = kit.words || [], N = words.length, PX = 80;
+    function width(list, px) { return list.reduce(function (a, w) { return a + kit.measure(w.w, px) * 1.1; }, 0) + (list.length - 1) * px * 0.32; }
+    var best = [], take = [];
+    best[N] = 0;
+    for (var i = N - 1; i >= 0; i--) {
+      best[i] = Infinity;
+      for (var len = 1; len <= 4 && i + len <= N; len++) {
+        if (len > 1 && width(words.slice(i, i + len), PX) > 960) continue;
+        var cost = [100, 2, 1, 2][len - 1];
+        for (var j = i; j < i + len - 1; j++) {
+          if (/[.!?]$/.test(words[j].w)) cost += 40;
+          else if (/[,;:]$/.test(words[j].w)) cost += 4;
+          if (words[j + 1].s - words[j].e > 0.2) cost += 4;
+        }
+        if (cost + best[i + len] < best[i]) { best[i] = cost + best[i + len]; take[i] = len; }
+      }
+    }
+    var groups = [];
+    for (var a = 0; a < N; a += take[a]) groups.push(words.slice(a, a + take[a]));
+    var starts = groups.map(function (gr, k) {
+      if (k === 0) return Math.max(0, gr[0].s - 0.3);
+      var prev = groups[k - 1][groups[k - 1].length - 1];
+      return Math.max(gr[0].s - 0.3, Math.min(prev.e, gr[0].s), prev.s + 0.15);
+    });
+    groups.forEach(function (gr, k) {
+      var px = PX, total = width(gr, px);
+      if (total > 960) { px = Math.max(58, px * 960 / total); total = width(gr, px); }
+      var x = 540 - total / 2, at = starts[k];
+      gr.forEach(function (w, j) {
+        var wd = kit.measure(w.w, px) * 1.1, id = "cap" + k + "_" + j;
+        kit.add(id, "text", { x: x + wd / 2, y: 1440, text: w.w, size: px, color: "#ffffff", weight: "900", outline: INK, olw: 10, align: "center", z: 100 }, at, { how: "none" });
+        kit.to(id, { color: VOICE }, Math.max(at, w.s), 0.01);
+        if (j < gr.length - 1) kit.to(id, { color: "#ffffff" }, gr[j + 1].s, 0.01);
+        if (k < groups.length - 1) kit.remove(id, starts[k + 1] - 0.07, 0.05);
+        x += wd + px * 0.32;
+      });
+    });
+  });
+
+  /* ---------- pieces ---------- */
+  piece("Stand", function (call, kit, T, tg, s) {
+    closeInner(kit, T.t);
+    var a = tg[0], two = tg[1] && tg[1] !== a;
+    clear(kit, T.t, two ? [nid("b_" + a), nid("b_" + tg[1])] : [nid("b_" + a)]);
+    var key = put(kit, "b_" + a, a, { x: two ? 370 : 540, y: 1285, h: size(kit, a, two ? 600 : 920, two ? 720 : 850), mood: s.mood, main: true }, T.t);
+    if (two) put(kit, "b_" + tg[1], tg[1], { x: 860, y: 1285, h: size(kit, tg[1], 320, 480), mood: s.other_mood, gx: -1 }, T.t);
+    var at = T.act, d = T.d;
+    mood(kit, key, s.mood_after, at);
+    if (says(call, /\bgo(es)?\b|leave|vanish|gone/)) {
+      var r = clamp(kit.get(key).h * 0.45, 200, 380);
+      kit.to(key, { x: 1600 }, at, 0.7, "in");
+      add(kit, nid("x_empty"), "circle", { x: 540, y: 1285 - r, r: r, stroke: PAPER, lw: 8, dash: [24, 20], z: 15 }, at + 0.3, { how: "fade" });
+      return;
+    }
+    if (says(call, /arrive|comes/)) { kit.to(key, { sy: 1.1 }, at, d / 2); kit.to(key, { sy: 1 }, at + d / 2, d / 2); }
+    else if (says(call, /point/)) arms(kit, key, [-0.12, 0.08], [0.32, -0.18], at, d);
+    else if (says(call, /wave/)) { arms(kit, key, [-0.12, 0.08], [0.2, -0.38], at, d * 0.6); arms(kit, key, [-0.12, 0.08], [0.32, -0.24], at + d * 0.6, d * 0.4); }
+    else if (says(call, /shrug/)) arms(kit, key, [-0.24, -0.16], [0.24, -0.16], at, d);
+    else if (says(call, /fold/)) arms(kit, key, [0.2, 0.04], [-0.2, 0.08], at, d);
+    else if (says(call, /think|wonder/)) { arms(kit, key, [-0.1, 0.08], [-0.1, -0.12], at, d); kit.to(key, { tilt: -5 }, at, d); }
+    else if (says(call, /reach|stretch/)) { arms(kit, key, [-0.14, -0.4], [0.14, -0.4], at, d); kit.to(key, { sy: 1.14, sx: 0.93 }, at, d, "back"); }
+    else if (says(call, /cheer|joy|beam/)) { arms(kit, key, [-0.24, -0.32], [0.24, -0.32], at, d); hop(kit, key, at, d); }
+    else hop(kit, key, at, d);
+  });
+
+  function bigOne(kit, a, moodName, t) {
+    var key = nid("b_" + a);
+    if (ALIVE[key]) {
+      var g = kit.get(key);
+      if (widthOf(g) >= 360 && g.x > 200 && g.x < 880 && g.h >= 420 && g.y > 1200) { mood(kit, key, moodName, t); return key; }
+    }
+    return put(kit, "b_" + a, a, { x: 540, y: 1285, h: size(kit, a, 880, 800), mood: moodName, main: true }, t);
+  }
+
+  piece("World turn", function (call, kit, T, tg, s) {
+    var sort = s.to, harm = s.harm || (kit.head && kit.head.harm);
+    if (harm !== "cold" && harm !== "hot") harm = (kit.calls || []).some(function (c) { return /heat|hot\b|fire|burn|oven|rush|haste/i.test(c.idea || ""); }) ? "hot" : "cold";
+    if (!sort) sort = says(call, /morning|return|dawn|day\b|recover|back|well again/i) ? "well" : says(call, /night|dark|sleep|evening|dusk|wait/i) ? "rest" : says(call, /heat|hot|fire|burn|cold|freez|ice|storm|harm|trouble|sick|rush/i) ? "harm" : "";
+    if (sort === "harm") sort = harm;
+    closeInner(kit, T.t);
+    clear(kit, T.t, [nid("b_" + tg[0])]);
+    var key = bigOne(kit, tg[0], s.mood, T.t);
+    var at = clamp(T.act - 0.35, T.t + 0.05, T.act);
+    if (sort) {
+      var cur = kit.get("place").to;
+      var sweep = s.how ? (s.how === "sweep" ? 1 : 0) : (sort === "rest" || cur === "rest" ? 0 : 1);
+      turn(kit, sort, at, sweep, 0.6);
+    }
+    var harmed = sort === "cold" || sort === "hot";
+    if (harmed) HARM[tg[0]] = 0.45;
+    if (sort === "well") HARM = {};
+    mood(kit, key, s.mood_after, T.act);
+    hop(kit, key, T.act, T.d);
+    if (harmed) kit.to(key, { grey: greyFor(tg[0], s.mood_after) }, T.act + 0.21, 0.3);
+    else if (sort === "well") kit.to(key, { grey: greyFor(tg[0], s.mood_after) }, T.act + 0.21, 0.3);
+  });
+
+  piece("Sign", function (call, kit, T, tg, s) {
+    var a = tg[0], h0 = hero(kit), hk = nid("b_" + h0);
+    if (h0 !== a && ALIVE[hk]) {
+      var g = kit.get(hk), h = Math.min(g.h, size(kit, h0, 540, 800));
+      kit.to(hk, { x: 340, h: h, gx: 1 }, T.t, 0.5);
+    }
+    var sh = size(kit, a, 380, 900), was = !!ALIVE[nid("b_" + a)];
+    var key = put(kit, "b_" + a, a, { x: h0 === a ? 540 : 830, y: 1285, h: sh, z: 23, main: true }, T.t);
+    var at = was ? T.act : Math.max(T.t + 0.35, T.act), d = T.d;
+    if (says(call, /toppl|falls? over|fall|knock/)) {
+      kit.to(key, { tilt: -78, x: 970, mood: "surprised" }, at, Math.max(0.35, d), "in");
+    } else if (says(call, /sink|lower|drop/)) kit.to(key, { sy: 0.65 }, at, 0.6);
+    else if (says(call, /rise|grows|higher/)) kit.to(key, { sy: 1.15 }, at, d, "back");
+    else hop(kit, key, at, d);
+  });
+
+  piece("Hand", function (call, kit, T, tg, s) {
+    var key = nid("b_" + tg[0]);
+    if (!ALIVE[key]) { closeInner(kit, T.t); clear(kit, T.t); }
+    key = bigOne(kit, tg[0], s.mood, T.t);
+    var g = kit.get(key), w = widthOf(g), x = clamp(g.x + w * 0.3, 200, 880), y = clamp(g.y - g.h * 0.55, 350, 1150);
+    var color = mainColor(kit, tg[0], PAPER);
+    var come = Math.max(T.t, T.act - 0.6), id = nid("x_hand" + call.n);
+    add(kit, id, "xhand", { x: 1250, y: y, piece: 0, color: color, clock: come, z: 40 }, come, { how: "none" });
+    live(kit, id, come);
+    var at = come + 0.6;
+    kit.to(id, { x: x }, come + 0.02, 0.56, "out");
+    mood(kit, key, s.mood_after, at);
+    if (says(call, /tear|pull|take|pluck|pick/)) {
+      kit.to(id, { piece: 1 }, at, 0.1);
+      kit.to(key, { sx: 1.1 }, at, 0.15); kit.to(key, { sx: 1 }, at + 0.15, 0.25, "back");
+      kit.to(id, { x: x + 230, y: y - 100 }, at + 0.05, 0.45, "out");
+    } else {
+      var gives = says(call, /give|feed|offer/);
+      if (gives) kit.to(id, { piece: 1 }, come + 0.03, 0.05);
+      kit.to(key, { sy: 0.9, sx: 1.07 }, at, 0.15); kit.to(key, { sy: 1, sx: 1 }, at + 0.15, 0.25, "back");
+      if (gives) kit.to(id, { piece: 0 }, at, 0.2);
+      kit.to(id, { x: x + 90 }, at + 0.15, 0.15); kit.to(id, { x: x }, at + 0.3, 0.15);
+      if (T.end - at > 1.2) kit.to(id, { x: 1250 }, at + 0.7, 0.45, "in");
+    }
+  });
+
+  piece("Beside others", function (call, kit, T, tg, s) {
+    closeInner(kit, T.t);
+    var list = tg.slice(0, 4), h0 = hero(kit);
+    if (list.length < 2) {
+      var other = facts(kit).filter(function (f) { return f[0] !== list[0] && f[0] !== SELF && f[2] !== "place" && (f[2] === "other" || f[0] === h0); })[0];
+      if (other) list.push(other[0]);
+    }
+    var n = list.length;
+    var spots = n === 1 ? [[540, 1285, 880, 800]] : n === 2 ? [[310, 1285, 500, 620], [810, 1285, 400, 500]] : n === 3 ? [[540, 1285, 420, 520], [180, 1285, 260, 340], [900, 1285, 260, 340]] : [[160, 1285, 240, 420], [420, 1285, 240, 340], [670, 1285, 240, 340], [920, 1285, 230, 340]];
+    clear(kit, T.t, list.map(function (a) { return nid("b_" + a); }));
+    var join = s.joiner_word !== undefined ? clamp(kit.t(s.joiner_word), T.t, T.act) : T.t;
+    list.forEach(function (a, i) {
+      var q = spots[i];
+      var key = put(kit, "b_" + a, a, { x: q[0], y: q[1], h: size(kit, a, q[2], q[3]), mood: i ? s.other_mood : s.mood, gx: i ? -1 : 1, main: i === 0 && n < 3 }, i === 1 ? join : T.t);
+      var at = T.act + Math.min(i, 2) * 0.08;
+      mood(kit, key, i ? (s.other_mood || s.mood_after) : s.mood_after, at);
+      if (says(call, /strain|try|push|work|struggl/)) {
+        arms(kit, key, [-0.12, -0.25], [0.12, -0.25], at, T.d);
+        kit.to(key, { wig: 0.8 }, at, 0.2);
+      } else hop(kit, key, at, T.d);
+      if (says(call, /small|flat|shrink|weak/)) kit.to(key, { h: kit.get(key).h * 0.9 }, at, T.d);
+      if (s.they === "leave" && i) kit.to(key, { x: q[0] < 540 ? -300 : 1380 }, at, 0.7, "in");
+    });
+  });
+
+  piece("Step inside", function (call, kit, T, tg, s) {
+    var a = tg[0], ins = tg.filter(function (x) { return x !== a; })[0];
+    if (!ins) {
+      var part = facts(kit).filter(function (f) { return f[0] !== a && (f[2] === "part" || f[2] === "crowd"); })[0];
+      ins = part ? part[0] : "";
+    }
+    var main = nid("b_" + a), x = 540, y = 760, had = !!ALIVE[main], open = !!ALIVE[nid("win")];
+    if (had) { var g = kit.get(main); x = g.x; y = g.y - g.h / 2; }
+    else if (!open) { clear(kit, T.t); put(kit, "b_" + a, a, { x: 540, y: 1180, h: size(kit, a, 640, 700), mood: s.mood, main: true }, T.t); y = 850; }
+    var t0 = open ? T.t : T.t + (had ? 0.15 : 0.35);
+    var cover = openInner(kit, t0, x, y, WINART ? "" : a, 30);
+    clear(kit, cover, []);
+    kit.to(nid("win"), { z: 10 }, cover + 0.28, 0.01);
+    INSIDE = a;
+    if (!ins) return;
+    var at = cover + 0.3;
+    var many = role(kit, ins) === "crowd", n = many ? 12 : 4, cols = many ? 4 : 2, keys = [];
+    for (var i = 0; i < n; i++) {
+      var row = Math.floor(i / cols);
+      var px = (i % cols + 0.5) * 1080 / cols + (row % 2 ? 25 : -25), py = many ? 580 + row * 250 : 680 + row * 450;
+      var h = many ? Math.max(130, size(kit, ins, 200, 190)) : Math.max(200, size(kit, ins, 360, 340));
+      keys.push(put(kit, "c_" + ins + "_" + i, ins, { x: px, y: py, h: h, mood: s.other_mood || s.mood }, at + (i % 5) * 0.05));
+    }
+    var act = Math.max(T.act, at + 0.45);
+    keys.forEach(function (k, j) {
+      hop(kit, k, act + (j % 4) * 0.07, 0.35);
+      if (says(call, /trouble|shak|panic/)) kit.to(k, { wig: 1 }, act, 0.2);
+    });
+  });
+
+  piece("Pull back", function (call, kit, T, tg, s) {
+    var a = tg[0], reverse = /many to one/.test(s.way || "");
+    openInner(kit, T.t);
+    var spots = [], r, c;
+    for (r = 0; r < 5; r++) for (c = 0; c < 5; c++) {
+      var x = 118 + c * 211 + (r % 2 ? 25 : -25), y = 420 + r * 175;
+      if (Math.abs(x - 540) < 300 && y > 760) continue;
+      spots.push([x, y]);
+    }
+    var names = spots.map(function (q, i) { return "c_" + a + "_p" + i; });
+    clear(kit, T.t, names.map(nid).concat([nid("b_" + a)]));
+    var cell = Math.max(130, size(kit, a, 170, 155)), big = size(kit, a, 480, 500), m0 = s.mood || s.other_mood;
+    var one = put(kit, "b_" + a, a, { x: 540, y: 1270, h: big, mood: m0, main: true }, T.t);
+    var keys = spots.map(function (q, i) {
+      return put(kit, names[i], a, { x: q[0], y: q[1], h: cell, mood: m0 }, reverse ? T.t : T.t + 0.5 + (i % 7) * 0.07);
+    });
+    var field = nid("x_field" + call.n);
+    ART[field] = a;
+    add(kit, field, "xfield", { art: a, form: formFor(kit, a), part: reverse ? 1 : 0, clock: T.t, z: 15, a: 0.55 }, T.t + 0.4, { how: "fade", dur: 0.5 });
+    live(kit, field, T.t + 0.4);
+    var at = Math.max(T.act, T.t + 1.0);
+    if (reverse) {
+      keys.forEach(function (k) { drop(kit, k, at, 0.4); });
+      kit.to(field, { part: 0 }, at, 0.6);
+      kit.to(one, { y: 1150, mood: s.mood_after || "surprised" }, at, 0.7);
+    } else {
+      kit.to(field, { part: 1 }, T.t + 0.6, Math.max(0.6, at - T.t), "out");
+      mood(kit, one, s.mood_after || "happy", at); hop(kit, one, at, 0.35);
+      keys.forEach(function (k, n) { mood(kit, k, s.mood_after || "happy", at + 0.2 + (n % 6) * 0.06); });
+    }
+  });
+
+  piece("Surround", function (call, kit, T, tg, s) {
+    var a = tg[0], isLead = role(kit, a) === "crowd" && tg.length > 1;
+    var one = isLead ? tg[1] : a;
+    var small = isLead ? a : tg[1];
+    if (!small) { var f = facts(kit).filter(function (r) { return r[2] === "crowd" && r[0] !== one && r[0] !== SELF; })[0]; small = f ? f[0] : one; }
+    openInner(kit, T.t);
+    var spots = isLead ? [[170, 480], [910, 480], [150, 900], [930, 900]] : [[180, 480], [900, 480], [140, 860], [940, 860], [270, 1260], [810, 1260]];
+    var names = spots.map(function (q, i) { return "c_" + small + "_s" + i; });
+    var keep = names.map(nid).concat([nid("b_" + one), nid("b_" + a)]);
+    clear(kit, T.t, keep);
+    var cy = isLead ? 610 : 760;
+    var oh = isLead ? size(kit, one, 380, 370) : size(kit, one, 540, 540);
+    var ok = put(kit, "b_" + one, one, { x: 540, y: cy + oh / 2, h: oh, mood: s.other_mood, main: !isLead }, T.t);
+    var lead = isLead ? put(kit, "b_" + a, a, { x: 540, y: 1290, h: size(kit, a, 430, 440), mood: s.mood, main: true }, T.t) : null;
+    var sh = Math.max(150, size(kit, small, 220, 230));
+    var keys = spots.map(function (q, k) {
+      return put(kit, names[k], small, { x: q[0], y: q[1], h: sh, mood: s.mood, gx: q[0] < 540 ? 1 : -1 }, T.t + 0.05 * k);
+    });
+    var take = s.they ? s.they === "take" : says(call, /nibbl|eat|take|steal|drain|feed on|munch/);
+    var gives = s.they ? s.they === "give" : take || says(call, /give|feed|bring|send|blow|puff|fill/);
+    var start = s.start_word !== undefined ? clamp(kit.t(s.start_word), T.t + 0.3, T.act) : T.t + 0.4;
+    var ends = spots.map(function (q) { return [q[0], q[1] - sh / 2]; });
+    if (lead) ends.push([540, 1290 - kit.get(lead).h * 0.75]);
+    var color = mainColor(kit, take ? one : small, PAPER);
+    if (take || gives) ends.forEach(function (q, k) {
+      var id = nid("x_flow" + call.n + "_" + k), mid = [540, cy];
+      var from = take ? mid : q, to = take ? q : mid;
+      add(kit, id, "xflow", { x: from[0], y: from[1], x2: to[0], y2: to[1], part: 0, n: 2, br: 22, color: color, clock: start, z: 25 }, start, { how: "none" });
+      live(kit, id, start);
+      kit.to(id, { part: 1 }, start + 0.02, 0.5);
+    });
+    var at = T.act, d = Math.max(0.35, T.d), c = s.one;
+    if (!c) c = says(call, /swell|blow|puff|grow|bigger|inflat/) ? "swells" : says(call, /shrink|away|nibbl|eat|smaller|drain/) ? "shrinks" : says(call, /harden|stiff|set\b|firm/) ? "hardens" : says(call, /soft|melt|limp/) ? "softens" : says(call, /recover|heal/) ? "recovers" : "holds";
+    if (c === "swells") { var bh = Math.min(oh * 1.45, isLead ? 500 : 780); kit.to(ok, { h: bh, y: cy + bh / 2 }, at, d, "back"); }
+    else if (c === "shrinks") { var low = oh * (isLead ? 0.45 : 0.62); kit.to(ok, { h: low, y: cy + low / 2 }, at, d); }
+    else if (c === "hardens") kit.to(ok, { stiff: 1, sx: 1.06 }, at, d);
+    else if (c === "softens") kit.to(ok, { sy: 0.8, sx: 1.18 }, at, d);
+    else if (c === "recovers") { delete HARM[one]; kit.to(ok, { grey: 0 }, at, d); }
+    else hop(kit, ok, at, d);
+    if (lead) { mood(kit, lead, s.mood_after, at); hop(kit, lead, at, 0.35); }
+    keys.forEach(function (k, j) {
+      mood(kit, k, s.mood_after, at + j * 0.03); hop(kit, k, at + j * 0.05, 0.35);
+      if (s.they === "go away") kit.to(k, { x: spots[j][0] < 540 ? -200 : 1280 }, at, 0.7, "in");
+    });
+  });
+
+  piece("Chain", function (call, kit, T, tg, s) {
+    var a = tg[0], mid = tg.filter(function (x) { return x !== a; })[0];
+    openInner(kit, T.t);
+    var spots = [[-10, 800], [160, 1030], [540, 1250], [920, 1030], [1090, 800]];
+    var names = spots.map(function (q, i) { return i === 2 ? "b_" + a : "c_" + a + "_c" + i; });
+    var keep = names.map(nid);
+    if (mid) keep.push(nid("b_" + mid));
+    clear(kit, T.t, keep);
+    var bigH = size(kit, a, 440, 520), smallH = Math.max(150, size(kit, a, 230, 250));
+    if (mid) put(kit, "b_" + mid, mid, { x: 540, y: 680, h: size(kit, mid, 360, 360), mood: s.other_mood }, T.t);
+    var keys = spots.map(function (q, i) {
+      return put(kit, names[i], a, { x: q[0], y: q[1], h: i === 2 ? bigH : smallH, mood: s.mood, main: i === 2 }, T.t + 0.05 * i);
+    });
+    var breaks = says(call, /break|snap|let go|loses/), joins = says(call, /join|link|hold hands|connect/);
+    var id = nid("x_links" + call.n);
+    var pts = spots.map(function (q, i) { return [q[0], q[1] - (i === 2 ? bigH : smallH) * 0.4]; });
+    var color = mainColor(kit, a, PAPER);
+    var at = T.act, d = Math.max(0.3, T.d), born = joins ? Math.max(T.t + 0.4, at - 0.1) : T.t + 0.3;
+    add(kit, id, "xlinks", { pts: pts, closed: 0, gap: 0, stiff: 0, color: color, clock: T.t, z: 18 }, born, { how: "fade", dur: 0.3 });
+    live(kit, id, born);
+    keys.forEach(function (k, i) {
+      mood(kit, k, s.mood_after, at + i * 0.03);
+      if (says(call, /stiff|set\b|firm|keep|hard|stop/)) kit.to(k, { stiff: 1, sy: 1.05 }, at, d, "back");
+      else if (says(call, /run|march|move|flow/)) kit.to(k, { x: spots[i][0] + 70 }, at, Math.max(0.6, T.end - at - 0.05), "linear");
+      else hop(kit, k, at + i * 0.05, 0.35);
+      if (says(call, /thin|pale|fade/)) kit.to(k, { sx: 0.8 }, at, d);
+    });
+    if (says(call, /stiff|set\b|firm|keep|hard/)) kit.to(id, { stiff: 1 }, at, d);
+    if (breaks) kit.to(id, { gap: 1 }, at, d);
+    if (says(call, /loose|relax/)) kit.to(id, { gap: 0.4 }, at, d);
+    if (mid) mood(kit, nid("b_" + mid), s.other_mood, at);
+  });
+
+  piece("Route", function (call, kit, T, tg, s) {
+    closeInner(kit, T.t);
+    var a = isBeing(kit, s.from_part) && s.from_part !== SELF ? s.from_part : tg[0];
+    var b = isBeing(kit, s.to_part) && s.to_part !== SELF ? s.to_part : tg[1];
+    if (b === a) b = null;
+    var first = tg[0];
+    if (first !== a && first !== b) b = first;
+    var keep = [nid("b_" + a)];
+    if (b) keep.push(nid("b_" + b));
+    clear(kit, T.t, keep);
+    var ah = size(kit, a, b ? 440 : 560, 560), ax = b ? 290 : 540;
+    var ak = put(kit, "b_" + a, a, { x: ax, y: 1285, h: ah, mood: s.mood, gx: b ? 1 : 0, main: a === first }, T.t);
+    var bh = b ? size(kit, b, 400, 480) : 0;
+    var bk = b ? put(kit, "b_" + b, b, { x: 810, y: 1285, h: bh, mood: s.other_mood, gx: -1, main: b === first }, T.t + 0.1) : null;
+    var at = Math.max(T.t + 0.35, T.act - 0.45), way = String(s.way || "");
+    var top = 1285 - ah, middle = 1285 - ah * 0.5;
+    var paths = b ? [[ax, top + 30, 810, 1285 - bh * 0.8], [ax + 100, middle, 710, 1285 - bh * 0.45]]
+      : /down/.test(way) ? [[420, 260, 460, middle - 60], [660, 260, 620, middle - 60]]
+      : /\bin\b/.test(way) ? [[100, 420, 420, middle], [980, 420, 660, middle]]
+      : /out/.test(way) ? [[440, middle, 110, 420], [640, middle, 970, 420]]
+      : [[440, top + 40, 380, 260], [640, top + 40, 700, 260]];
+    var art = b || a;
+    paths.forEach(function (q, i) {
+      var id = nid("x_route" + call.n + "_" + i);
+      ART[id] = art;
+      add(kit, id, "xstream", { x: q[0], y: q[1], x2: q[2], y2: q[3], part: 0, n: 4, hh: 140, art: art, form: formFor(kit, art), clock: at, z: 30 }, at + i * 0.06, { how: "none" });
+      live(kit, id, at + i * 0.06);
+      kit.to(id, { part: /halfway/.test(s.end || "") ? 0.5 : 1 }, at + i * 0.06 + 0.02, 0.55, "inout");
+    });
+    mood(kit, ak, s.mood_after || s.mood, T.act); hop(kit, ak, T.act, T.d);
+    if (bk) { mood(kit, bk, s.other_mood, at + 0.5); hop(kit, bk, at + 0.55, 0.3); }
+  });
+
+  piece("Meet", function (call, kit, T, tg, s) {
+    closeInner(kit, T.t);
+    var a = tg[0], b = tg[1];
+    if (!b) {
+      var cand = [hero(kit)].concat(facts(kit).filter(function (f) { return f[2] === "other"; }).map(function (f) { return f[0]; }));
+      b = cand.filter(function (x) { return x !== a && x !== SELF; })[0] || a;
+    }
+    var an = "b_" + a, bn = b === a ? "c_" + a + "_m" : "b_" + b;
+    clear(kit, T.t, [nid(an), nid(bn)]);
+    var right = s.side === "right", ax = right ? 750 : 320, bx = right ? 290 : 790, dir = bx > ax ? 1 : -1;
+    var ah = size(kit, a, 460, 580), bh = size(kit, b, 400, 500);
+    var swallow = says(call, /swallow|gulp|engulf|devour/);
+    var push = !swallow && says(call, /push|shov|press|poke|hit/);
+    NOGREY = push || says(call, /hold|grip|hug|catch|caught/);
+    var ak = put(kit, an, a, { x: ax, y: 1285, h: ah, mood: s.mood, gx: dir, main: true }, T.t);
+    var bk = put(kit, bn, b, { x: bx, y: 1285, h: bh, mood: s.other_mood, gx: -dir }, T.t);
+    var at = T.act, d = Math.max(0.35, T.d);
+    mood(kit, ak, s.mood_after, at);
+    var L = [dir < 0 ? -0.34 : -0.08, -0.08], R = [dir > 0 ? 0.34 : 0.08, -0.08];
+    if (swallow) {
+      kit.to(ak, { sy: 1.15, sx: 1.1 }, at - 0.15, 0.15);
+      kit.to(bk, { x: ax, y: 1285 - ah * 0.2, h: bh * 0.15, mood: "afraid" }, at, d, "in");
+      drop(kit, bk, at + d, 0.15);
+      kit.to(ak, { sy: 1, sx: 1 }, at + d, 0.3, "back");
+      return;
+    }
+    if (push) {
+      arms(kit, ak, L, R, at - 0.2, 0.2);
+      kit.to(ak, { x: ax + dir * 90 }, at, d, "back");
+      kit.to(bk, { x: bx + dir * 60, tilt: dir * 10, sx: 0.9 }, at + 0.1, d, "back");
+    } else if (says(call, /loses|lets go|slip|release/)) {
+      arms(kit, ak, L, R, T.t + 0.3, 0.2);
+      kit.to(ak, { x: ax - dir * 40, arms: 0.4 }, at, d); kit.to(bk, { x: bx + dir * 60 }, at, d);
+    } else if (says(call, /block|stop|refus/)) {
+      arms(kit, ak, L, R, at, d); kit.to(bk, { x: bx - dir * 80 }, at, d * 0.5); kit.to(bk, { x: bx }, at + d * 0.5, d * 0.5, "back");
+    } else if (says(call, /lets? .*(pass|through)/)) kit.to(bk, { x: ax - dir * 60 }, at, 0.8);
+    else if (says(call, /give|take|hand|grab/)) {
+      var takes = says(call, /take|grab/), id = nid("x_gift" + call.n);
+      arms(kit, ak, L, R, at - 0.15, 0.2);
+      add(kit, id, "circle", { x: takes ? bx : ax, y: 1285 - ah * 0.45, r: 40, fill: PAPER, stroke: INK, lw: 6, z: 30 }, at, { how: "pop" });
+      kit.to(id, { x: takes ? ax : bx }, at + 0.1, 0.5); hop(kit, bk, at + 0.5, 0.3);
+    } else if (says(call, /follow|chase/)) { kit.to(bk, { x: bx + dir * 80 }, at, d); kit.to(ak, { x: ax + dir * 140 }, at + 0.15, d); }
+    else if (says(call, /watch|look|stare/)) { kit.to(ak, { tilt: dir * 7 }, at, d); hop(kit, bk, at, d); }
+    else {
+      arms(kit, ak, L, R, at - 0.1, d);
+      kit.to(ak, { x: ax + dir * 80 }, at, d); kit.to(bk, { x: bx - dir * 40 }, at, d);
+      if (says(call, /stretch/)) kit.to(ak, { sx: 1.18, sy: 0.92 }, at, d, "back");
+      hop(kit, bk, at + d, 0.3);
+    }
+  });
+
+  piece("Grow", function (call, kit, T, tg, s) {
+    closeInner(kit, T.t);
+    var a = tg[0], b = tg[1] || (kit.head && isBeing(kit, kit.head.sign) && kit.head.sign !== a ? kit.head.sign : null);
+    if (b === a || b === SELF) b = null;
+    var on = !!ALIVE[nid("b_" + a)], cur = on ? kit.get(nid("b_" + a)).h : 0;
+    clear(kit, T.t, b ? [nid("b_" + a), nid("b_" + b)] : [nid("b_" + a)]);
+    var maxBig = size(kit, a, b ? 720 : 940, 940), normal = size(kit, a, b ? 460 : 540, 540);
+    var shrink = says(call, /shrink|smaller|deflat|wither/), burst = !shrink && says(call, /burst|pop|explod/), backTo = !shrink && !burst && says(call, /back to|normal/);
+    var start, end;
+    if (shrink) { start = cur >= maxBig * 0.7 ? Math.min(cur, maxBig) : maxBig * 0.9; end = start / 1.75; }
+    else if (backTo) { start = cur >= normal * 1.6 ? Math.min(cur, maxBig) : Math.min(maxBig, normal * 1.75); end = Math.min(normal, start / 1.65); }
+    else { start = Math.min(cur || normal, maxBig / 1.75); end = start * 1.75; }
+    var x = b ? 410 : 540;
+    var ak = put(kit, "b_" + a, a, { x: x, y: 1285, h: start, mood: s.mood, gx: 1, main: true }, T.t);
+    var bk = b ? put(kit, "b_" + b, b, { x: 900, y: 1285, h: size(kit, b, 260, 760), mood: s.other_mood, gx: -1, z: 19 }, T.t) : null;
+    var at = Math.max(T.act - 0.25, T.t + 0.72), d = clamp(T.end - at - 0.1, 0.35, 0.6);
+    mood(kit, ak, s.mood_after, at + 0.2);
+    if (shrink || backTo) kit.to(ak, { h: end, sx: 1, sy: 1 }, at, d);
+    else if (burst) {
+      kit.to(ak, { h: end, wig: 1 }, at, d * 0.6); kit.to(ak, { h: start * 0.75, wig: 0 }, at + d * 0.6, d * 0.5, "out");
+    } else {
+      kit.to(ak, { h: end }, at, d, "back");
+      if (bk) kit.to(bk, { x: 960, tilt: 9, mood: s.other_mood || "surprised" }, at + 0.15, d);
+    }
+  });
+})();
+</script>
+<script>window.__DATA={"frame": [1080, 1920], "fps": 30, "look": {"ink": "#1e2c45", "paper": "#fbf6e9", "voice": "#ffd83d", "wrong": "#e54336", "right": "#3f9f57", "well_sky": "#bbdae2", "well_ground": "#41a058", "harm_sky": "#689fd2", "harm_ground": "#e9f3fc", "rest_sky": "#333e6f", "outline_top": "#2e4483", "outline_low": "#19275d", "inner_ground": "#236469", "card_ground": "#fbecc9", "desk": "#9e6646"}, "font": "'Open Sans', 'Segoe UI Black', sans-serif", "words": [{"i": 0, "w": "This", "s": 0.15, "e": 0.47}, {"i": 1, "w": "lump", "s": 0.47, "e": 0.79}, {"i": 2, "w": "of", "s": 0.79, "e": 1.01}, {"i": 3, "w": "dough", "s": 1.01, "e": 1.38}, {"i": 4, "w": "will", "s": 1.38, "e": 1.7}, {"i": 5, "w": "double", "s": 1.7, "e": 2.13}, {"i": 6, "w": "while", "s": 2.13, "e": 2.5}, {"i": 7, "w": "you", "s": 2.5, "e": 2.77}, {"i": 8, "w": "sleep.", "s": 2.77, "e": 3.15}, {"i": 9, "w": "Flour", "s": 3.6, "e": 3.97}, {"i": 10, "w": "and", "s": 3.97, "e": 4.24}, {"i": 11, "w": "water", "s": 4.24, "e": 4.61}, {"i": 12, "w": "cannot", "s": 4.61, "e": 5.04}, {"i": 13, "w": "grow", "s": 5.04, "e": 5.36}, {"i": 14, "w": "alone.", "s": 5.36, "e": 5.73}, {"i": 15, "w": "Inside,", "s": 6.18, "e": 6.61}, {"i": 16, "w": "millions", "s": 6.79, "e": 7.32}, {"i": 17, "w": "of", "s": 7.32, "e": 7.53}, {"i": 18, "w": "tiny", "s": 7.53, "e": 7.85}, {"i": 19, "w": "yeast", "s": 7.85, "e": 8.23}, {"i": 20, "w": "cells", "s": 8.23, "e": 8.6}, {"i": 21, "w": "wake", "s": 8.6, "e": 8.92}, {"i": 22, "w": "up.", "s": 8.92, "e": 9.14}, {"i": 23, "w": "They", "s": 9.59, "e": 9.91}, {"i": 24, "w": "eat", "s": 9.91, "e": 10.18}, {"i": 25, "w": "sugar", "s": 10.18, "e": 10.55}, {"i": 26, "w": "and", "s": 10.55, "e": 10.82}, {"i": 27, "w": "breathe", "s": 10.82, "e": 11.3}, {"i": 28, "w": "out", "s": 11.3, "e": 11.57}, {"i": 29, "w": "gas.", "s": 11.57, "e": 11.84}, {"i": 30, "w": "The", "s": 12.29, "e": 12.56}, {"i": 31, "w": "gas", "s": 12.56, "e": 12.83}, {"i": 32, "w": "wants", "s": 12.83, "e": 13.2}, {"i": 33, "w": "to", "s": 13.2, "e": 13.42}, {"i": 34, "w": "escape,", "s": 13.42, "e": 13.84}, {"i": 35, "w": "but", "s": 14.02, "e": 14.29}, {"i": 36, "w": "stretchy", "s": 14.29, "e": 14.82}, {"i": 37, "w": "threads", "s": 14.82, "e": 15.3}, {"i": 38, "w": "of", "s": 15.3, "e": 15.52}, {"i": 39, "w": "gluten", "s": 15.52, "e": 15.94}, {"i": 40, "w": "hold", "s": 15.94, "e": 16.26}, {"i": 41, "w": "it", "s": 16.26, "e": 16.48}, {"i": 42, "w": "in.", "s": 16.48, "e": 16.7}, {"i": 43, "w": "So", "s": 17.15, "e": 17.37}, {"i": 44, "w": "every", "s": 17.37, "e": 17.74}, {"i": 45, "w": "bubble", "s": 17.74, "e": 18.16}, {"i": 46, "w": "swells,", "s": 18.16, "e": 18.59}, {"i": 47, "w": "and", "s": 18.77, "e": 19.04}, {"i": 48, "w": "the", "s": 19.04, "e": 19.31}, {"i": 49, "w": "dough", "s": 19.31, "e": 19.68}, {"i": 50, "w": "rises.", "s": 19.68, "e": 20.05}, {"i": 51, "w": "Then", "s": 20.5, "e": 20.83}, {"i": 52, "w": "comes", "s": 20.83, "e": 21.2}, {"i": 53, "w": "the", "s": 21.2, "e": 21.47}, {"i": 54, "w": "oven.", "s": 21.47, "e": 21.79}, {"i": 55, "w": "The", "s": 22.24, "e": 22.51}, {"i": 56, "w": "yeast", "s": 22.51, "e": 22.88}, {"i": 57, "w": "dies", "s": 22.88, "e": 23.2}, {"i": 58, "w": "in", "s": 23.2, "e": 23.42}, {"i": 59, "w": "the", "s": 23.42, "e": 23.69}, {"i": 60, "w": "heat,", "s": 23.69, "e": 24.01}, {"i": 61, "w": "the", "s": 24.19, "e": 24.46}, {"i": 62, "w": "bubbles", "s": 24.46, "e": 24.94}, {"i": 63, "w": "set,", "s": 24.94, "e": 25.21}, {"i": 64, "w": "and", "s": 25.39, "e": 25.66}, {"i": 65, "w": "you", "s": 25.66, "e": 25.93}, {"i": 66, "w": "get", "s": 25.93, "e": 26.2}, {"i": 67, "w": "soft", "s": 26.2, "e": 26.52}, {"i": 68, "w": "bread", "s": 26.52, "e": 26.89}, {"i": 69, "w": "full", "s": 26.89, "e": 27.21}, {"i": 70, "w": "of", "s": 27.21, "e": 27.43}, {"i": 71, "w": "little", "s": 27.43, "e": 27.85}, {"i": 72, "w": "holes.", "s": 27.85, "e": 28.23}], "length": 30.03, "facts": [["dough", "round pale lump with a face", "hero", "lump, doubled, bread", "script"], ["stick", "stick marked at double dough height", "sign", "upright, toppled", "script says it will double"], ["flour", "small flour sack with a face", "other", "plain", "script"], ["water", "small water jug with a face", "other", "plain", "script"], ["yeast", "tiny round cells with faces", "crowd", "asleep, awake, dead", "script"], ["sugar", "white sugar cube with a face", "other", "whole, eaten", "script"], ["gas", "round see-through gas bubble with a face", "part", "small, big, firm, hole", "script; yeast gives off carbon dioxide"], ["gluten", "stretchy threads with faces and hands", "part", "loose, linked", "script; gluten forms an elastic net"], ["oven", "big oven, its door a mouth", "other", "glowing", "script"], ["kitchen", "kitchen table, window behind, oven at right", "place", "day, night", "guess, usual place for dough"], ["inner", "inside the dough, among small things", "place", "cool, hot", "script"]], "head": {"hero": "dough", "trouble": "none", "sign": "stick", "ends": "changed", "missing": "no ability shows a cut or torn loaf with its holes, Step inside is nearest; no ability shows bubble walls setting firm, Chain stiffens is nearest"}, "assets": {"drawings": {"dough": {"size": [600, 600], "forms": {"lump": [{"d": "M70 500C60 390 140 300 240 290C270 250 360 260 385 300C480 310 545 400 530 500C525 560 450 580 300 580C150 580 75 560 70 500Z", "fill": "#f6e2b8", "line": true, "lw": 9}, {"d": "M90 505C150 545 250 555 340 548C440 540 500 510 520 450C540 540 500 576 300 576C160 576 95 560 90 505Z", "fill": "#e3c48c", "line": false}, {"d": "M135 390C160 345 205 320 250 318C235 340 190 355 160 405C145 420 128 408 135 390Z", "fill": "#fff4da", "line": false}, {"d": "M285 285C310 265 345 270 360 292C335 285 310 286 285 285Z", "fill": "#fff4da", "line": false}, {"d": "M430 370a9 7 0 1 0 18 0a9 7 0 1 0 -18 0Z", "fill": "#e3c48c", "line": false}, {"d": "M150 500a8 6 0 1 0 16 0a8 6 0 1 0 -16 0Z", "fill": "#e3c48c", "line": false}], "doubled": [{"d": "M45 500C10 370 40 230 130 180C140 80 260 30 340 70C430 50 520 130 500 220C590 270 600 420 555 500C540 565 450 580 300 580C150 580 60 565 45 500Z", "fill": "#f6e2b8", "line": true, "lw": 9}, {"d": "M65 505C170 550 300 560 420 535C510 510 560 440 545 340C595 420 580 520 520 555C450 580 150 580 100 555C80 540 70 525 65 505Z", "fill": "#e3c48c", "line": false}, {"d": "M90 300C90 240 120 200 165 185C170 130 220 90 270 85C230 120 200 150 195 205C150 220 120 255 110 310C105 330 90 325 90 300Z", "fill": "#fff4da", "line": false}, {"d": "M340 95C390 80 450 105 470 160C430 120 390 105 340 95Z", "fill": "#fff4da", "line": false}, {"d": "M440 250a12 10 0 1 0 24 0a12 10 0 1 0 -24 0Z", "fill": "#e3c48c", "line": false}, {"d": "M140 490a10 8 0 1 0 20 0a10 8 0 1 0 -20 0Z", "fill": "#e3c48c", "line": false}], "bread": [{"d": "M55 520C30 420 20 260 110 180C200 90 420 90 500 185C585 270 570 420 545 520C540 570 500 580 300 580C110 580 60 570 55 520Z", "fill": "#e5a449", "line": true, "lw": 9}, {"d": "M62 500C160 540 440 540 540 500L545 520C540 570 500 580 300 580C110 580 60 570 55 520Z", "fill": "#b97530", "line": true, "lw": 6}, {"d": "M490 190C570 270 565 400 540 500C500 515 470 520 440 522C510 420 540 290 490 190Z", "fill": "#c98535", "line": false}, {"d": "M185 170C215 185 235 220 240 260C205 245 185 215 185 170Z", "fill": "#f8dc9a", "line": true, "lw": 5}, {"d": "M290 140C325 160 345 200 345 250C310 230 290 190 290 140Z", "fill": "#f8dc9a", "line": true, "lw": 5}, {"d": "M395 165C425 185 445 215 448 260C415 245 395 210 395 165Z", "fill": "#f8dc9a", "line": true, "lw": 5}, {"d": "M85 330C90 260 120 210 165 185C140 230 125 275 120 340C110 365 85 355 85 330Z", "fill": "#f6c873", "line": false}]}, "face": [300, 430, 240], "hands": [[95, 460], [505, 460]], "foot": [300, 580], "top": [300, 270], "hollow": null}, "stick": {"size": [240, 600], "forms": {"upright": [{"d": "M70 580Q120 560 170 580Q165 596 120 596Q75 596 70 580Z", "fill": "#7a4a33", "line": true, "lw": 7}, {"d": "M104 40Q120 20 136 40L136 578Q120 590 104 578Z", "fill": "#d9a15f", "line": true, "lw": 8}, {"d": "M123 40L134 46L134 575L123 580Z", "fill": "#b57c42", "line": false}, {"d": "M110 60L115 60L115 300L110 300Z", "fill": "#f0c88e", "line": false}, {"d": "M136 50L215 72L136 100Z", "fill": "#fbf6e9", "line": true, "lw": 6}, {"d": "M96 46L144 46L144 66L96 66Z", "fill": "#e54336", "line": true, "lw": 6}, {"d": "M104 318L136 318L136 328L104 328Z", "fill": "#1e2c45", "line": false}], "toppled": [{"d": "M70 580Q120 560 170 580Q165 596 120 596Q75 596 70 580Z", "fill": "#7a4a33", "line": true, "lw": 7}, {"d": "M18 492Q4 512 24 524L220 588Q238 590 236 572Q234 562 224 558L34 494Q24 488 18 492Z", "fill": "#d9a15f", "line": true, "lw": 8}, {"d": "M26 515L222 580L228 570L30 505Z", "fill": "#b57c42", "line": false}, {"d": "M45 503L130 531L128 537L43 509Z", "fill": "#f0c88e", "line": false}, {"d": "M30 494L62 430L82 511Z", "fill": "#fbf6e9", "line": true, "lw": 6}, {"d": "M32 488L50 494L36 535L18 529Z", "fill": "#e54336", "line": true, "lw": 6}]}, "face": null, "hands": null, "foot": [120, 590], "top": [120, 30], "hollow": null}, "flour": {"size": [500, 600], "forms": {"plain": [{"d": "M110 150C80 260 55 420 70 530C80 580 140 585 250 585C360 585 420 580 430 530C445 420 420 260 390 150Z", "fill": "#efe3c8", "line": true, "lw": 9}, {"d": "M375 165C400 300 410 450 390 578C420 570 430 555 432 525C445 420 420 260 390 150Z", "fill": "#d3c09a", "line": false}, {"d": "M110 150L85 60Q130 85 165 50Q205 85 250 45Q295 85 340 50Q370 85 415 60L390 150Z", "fill": "#efe3c8", "line": true, "lw": 9}, {"d": "M105 140Q250 165 395 140L398 175Q250 200 102 175Z", "fill": "#b57c42", "line": true, "lw": 7}, {"d": "M135 220C115 300 105 380 110 450C100 455 90 445 92 420C92 340 105 270 120 225Z", "fill": "#fbf6e9", "line": false}, {"d": "M190 470Q250 440 310 470L310 535Q250 555 190 535Z", "fill": "#fbf6e9", "line": true, "lw": 6}, {"d": "M250 530L250 480M250 495Q228 492 225 475Q247 475 250 495M250 495Q272 492 275 475Q253 475 250 495", "fill": null, "line": true, "lw": 6}, {"d": "M140 70a10 8 0 1 0 20 0a10 8 0 1 0 -20 0Z", "fill": "#fbf6e9", "line": false}]}, "face": [250, 320, 220], "hands": [[82, 380], [418, 380]], "foot": [250, 585], "top": [250, 50], "hollow": null}, "water": {"size": [500, 600], "forms": {"plain": [{"d": "M365 190C480 180 490 380 380 420L370 380C440 350 430 230 368 235Z", "fill": "#a9d8ee", "line": true, "lw": 9}, {"d": "M110 80L60 55Q75 110 115 130C100 250 70 380 90 500C100 575 150 585 245 585C340 585 390 575 400 500C420 370 380 230 370 80Z", "fill": "#d5eff8", "line": true, "lw": 9}, {"d": "M100 215Q170 195 240 215T388 215C400 310 415 410 400 500C390 570 340 578 245 578C150 578 108 570 98 500C85 420 90 310 100 215Z", "fill": "#62b4e0", "line": false}, {"d": "M355 225C380 330 390 450 360 570C390 555 397 530 400 500C415 410 400 310 388 215Z", "fill": "#3f8fc4", "line": false}, {"d": "M110 80Q240 110 370 80Q240 55 110 80Z", "fill": "#eefaff", "line": true, "lw": 7}, {"d": "M135 140C130 250 110 350 120 470C105 470 100 440 100 400C100 330 118 230 120 140Z", "fill": "#eefaff", "line": false}, {"d": "M320 520a14 14 0 1 0 28 0a14 14 0 1 0 -28 0Z", "fill": "#d5eff8", "line": false}]}, "face": [245, 350, 220], "hands": [[100, 390], [390, 460]], "foot": [245, 585], "top": [240, 70], "hollow": null}, "yeast": {"size": [400, 400], "forms": {"asleep": [{"d": "M300 110C330 50 385 60 380 110C378 145 345 160 320 150Z", "fill": "#e8c46a", "line": true, "lw": 8}, {"d": "M50 220a150 150 0 1 0 300 0a150 150 0 1 0 -300 0Z", "fill": "#f0d27e", "line": true, "lw": 9}, {"d": "M320 140C370 240 310 360 200 365C140 368 95 340 75 300C160 360 330 320 320 140Z", "fill": "#d5ab55", "line": false}, {"d": "M90 180C105 125 150 95 200 90C165 115 130 140 115 195C100 215 85 205 90 180Z", "fill": "#fceab0", "line": false}, {"d": "M110 300a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z", "fill": "#d5ab55", "line": false}, {"d": "M340 100a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z", "fill": "#fceab0", "line": false}], "awake": [{"d": "M300 110C320 30 395 40 385 105C380 150 345 165 320 150Z", "fill": "#f5cc62", "line": true, "lw": 8}, {"d": "M50 220a150 150 0 1 0 300 0a150 150 0 1 0 -300 0Z", "fill": "#fbdb78", "line": true, "lw": 9}, {"d": "M320 140C370 240 310 360 200 365C140 368 95 340 75 300C160 360 330 320 320 140Z", "fill": "#e2b449", "line": false}, {"d": "M90 180C105 125 150 95 200 90C165 115 130 140 115 195C100 215 85 205 90 180Z", "fill": "#fff3bd", "line": false}, {"d": "M110 300a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z", "fill": "#e2b449", "line": false}, {"d": "M340 90a14 14 0 1 0 28 0a14 14 0 1 0 -28 0Z", "fill": "#fff3bd", "line": false}], "dead": [{"d": "M310 190C360 170 395 200 380 240C368 270 340 265 325 250Z", "fill": "#a7a596", "line": true, "lw": 8}, {"d": "M40 290C40 210 110 140 200 150C290 140 360 200 355 280C390 340 320 370 200 368C90 372 20 350 40 290Z", "fill": "#bdbaaa", "line": true, "lw": 9}, {"d": "M340 250C380 340 320 365 200 362C130 364 70 355 55 325C150 350 300 350 340 250Z", "fill": "#96948a", "line": false}, {"d": "M80 260C95 205 140 180 185 178C150 198 115 220 105 270C95 285 78 278 80 260Z", "fill": "#d8d6ca", "line": false}, {"d": "M120 325Q140 315 160 328", "fill": null, "line": true, "lw": 6}, {"d": "M290 190Q310 205 300 225", "fill": null, "line": true, "lw": 6}]}, "face": [200, 250, 190], "hands": [[60, 250], [340, 250]], "foot": [200, 370], "top": [200, 70], "hollow": null}, "sugar": {"size": [400, 400], "forms": {"whole": [{"d": "M50 120L120 50L360 50L360 290L290 365L50 365Z", "fill": "#ffffff", "line": true, "lw": 9}, {"d": "M50 120L120 50L360 50L290 120Z", "fill": "#f0f6fc", "line": true, "lw": 7}, {"d": "M290 120L360 50L360 290L290 365Z", "fill": "#c9d8ea", "line": true, "lw": 7}, {"d": "M70 140L130 140L120 155L85 160L80 210L68 220Z", "fill": "#e8f2fb", "line": false}, {"d": "M90 330a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z", "fill": "#c9d8ea", "line": false}, {"d": "M240 320L250 307L260 320L250 333Z", "fill": "#c9d8ea", "line": false}, {"d": "M200 80L210 70L220 80L210 90Z", "fill": "#c9d8ea", "line": false}], "eaten": [{"d": "M50 150Q95 165 100 125Q145 140 160 110Q195 130 215 105Q225 155 270 135Q260 180 310 180Q290 215 325 235Q295 260 320 300L290 365L50 365Z", "fill": "#ffffff", "line": true, "lw": 9}, {"d": "M290 250Q305 240 325 235Q295 260 320 300L290 365Z", "fill": "#c9d8ea", "line": true, "lw": 6}, {"d": "M65 180L80 175L76 260L65 270Z", "fill": "#e8f2fb", "line": false}, {"d": "M340 340L360 332L368 352L348 362Z", "fill": "#ffffff", "line": true, "lw": 6}, {"d": "M300 80L318 72L325 92L308 100Z", "fill": "#ffffff", "line": true, "lw": 6}, {"d": "M90 340a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z", "fill": "#c9d8ea", "line": false}]}, "face": [180, 250, 180], "hands": [[55, 270], [300, 270]], "foot": [190, 365], "top": [200, 60], "hollow": null}, "gas": {"size": [400, 400], "forms": {"small": [{"d": "M90 220a110 110 0 1 0 220 0a110 110 0 1 0 -220 0Z", "fill": "#d6f1f2", "line": true, "lw": 8}, {"d": "M290 180C320 260 270 325 200 325C160 325 130 310 115 285C200 320 300 280 290 180Z", "fill": "#a8dbe0", "line": false}, {"d": "M120 200C128 160 155 135 195 128C170 148 148 165 140 205C132 220 118 218 120 200Z", "fill": "#ffffff", "line": false}, {"d": "M265 260a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z", "fill": "#ffffff", "line": false}], "big": [{"d": "M20 200a180 180 0 1 0 360 0a180 180 0 1 0 -360 0Z", "fill": "#d6f1f2", "line": true, "lw": 9}, {"d": "M350 140C390 270 310 372 200 372C130 372 80 345 55 300C190 370 370 300 350 140Z", "fill": "#a8dbe0", "line": false}, {"d": "M65 170C78 100 130 55 195 45C155 75 110 105 95 175C85 200 62 195 65 170Z", "fill": "#ffffff", "line": false}, {"d": "M310 285a20 20 0 1 0 40 0a20 20 0 1 0 -40 0Z", "fill": "#ffffff", "line": false}], "firm": [{"d": "M20 200a180 180 0 1 0 360 0a180 180 0 1 0 -360 0Z", "fill": "#f2dca6", "line": true, "lw": 10}, {"d": "M48 200a152 152 0 1 0 304 0a152 152 0 1 0 -304 0Z", "fill": "#d6f1f2", "line": true, "lw": 7}, {"d": "M340 160C360 270 290 350 200 350C150 350 105 330 80 295C200 350 340 290 340 160Z", "fill": "#a8dbe0", "line": false}, {"d": "M85 170C98 115 140 80 195 72C160 98 125 120 112 180C102 200 82 192 85 170Z", "fill": "#ffffff", "line": false}], "hole": [{"d": "M10 200a190 190 0 1 0 380 0a190 190 0 1 0 -380 0Z", "fill": "#f7e3ad", "line": true, "lw": 9}, {"d": "M45 200a155 155 0 1 0 310 0a155 155 0 1 0 -310 0Z", "fill": "#e9c57c", "line": true, "lw": 8}, {"d": "M62 150C90 75 160 55 230 62C300 75 345 140 345 190C300 110 240 90 180 95C130 100 90 120 62 150Z", "fill": "#c99c55", "line": false}, {"d": "M70 270C130 345 270 345 330 270C300 325 250 352 200 352C145 352 100 325 70 270Z", "fill": "#fbeec4", "line": false}, {"d": "M20 180C28 110 70 55 130 30C90 70 55 110 40 185Z", "fill": "#fff6d8", "line": false}]}, "face": [200, 220, 170], "hands": [[55, 240], [345, 240]], "foot": [200, 380], "top": [200, 20], "hollow": null}, "gluten": {"size": [600, 400], "forms": {"loose": [{"d": "M30 90C130 20 190 190 300 110S480 40 560 110L550 140C470 90 400 90 320 150S130 90 50 125Z", "fill": "#f4cf8a", "line": true, "lw": 8}, {"d": "M40 300C140 230 210 370 320 310S500 260 575 320L555 348C480 300 420 310 340 350S150 290 55 335Z", "fill": "#f4cf8a", "line": true, "lw": 8}, {"d": "M80 200C160 160 220 150 300 180C390 150 450 170 525 195C545 230 500 260 440 240C380 215 340 270 290 265C220 270 190 225 130 245C75 260 50 225 80 200Z", "fill": "#f8d998", "line": true, "lw": 9}, {"d": "M90 232C140 220 200 230 290 250C350 250 390 200 450 222C490 235 515 225 530 205C545 230 500 260 440 240C380 215 340 270 290 265C220 270 190 225 130 245C110 250 95 245 90 232Z", "fill": "#dcae64", "line": false}, {"d": "M105 200C140 182 180 172 215 173C180 185 145 192 118 210Z", "fill": "#fff0c6", "line": false}, {"d": "M60 100C100 75 130 80 150 95C120 92 90 96 65 112Z", "fill": "#fff0c6", "line": false}], "linked": [{"d": "M20 60Q300 190 580 60L590 90Q450 170 420 200Q460 240 590 310L575 345Q300 220 25 345L10 310Q140 240 180 200Q140 160 10 90Z", "fill": "#f4cf8a", "line": true, "lw": 8}, {"d": "M90 20Q130 110 140 200Q130 290 90 380L125 385Q175 290 175 200Q170 110 125 15Z", "fill": "#f4cf8a", "line": true, "lw": 8}, {"d": "M510 20Q470 110 460 200Q470 290 510 380L475 385Q425 290 425 200Q430 110 475 15Z", "fill": "#f4cf8a", "line": true, "lw": 8}, {"d": "M140 200C160 130 240 130 300 135C360 130 440 130 460 200C440 270 360 265 300 265C240 270 160 270 140 200Z", "fill": "#f8d998", "line": true, "lw": 9}, {"d": "M148 215C200 260 400 260 452 215C440 270 360 265 300 265C240 270 165 270 148 215Z", "fill": "#dcae64", "line": false}, {"d": "M165 180C185 150 220 147 255 148C225 158 195 165 175 195Z", "fill": "#fff0c6", "line": false}]}, "face": [300, 200, 180], "hands": [[150, 210], [450, 210]], "foot": [300, 370], "top": [300, 30], "hollow": null}, "oven": {"size": [600, 640], "forms": {"glowing": [{"d": "M90 590L130 590L125 630L95 630Z", "fill": "#1e2c45", "line": true, "lw": 6}, {"d": "M470 590L510 590L505 630L475 630Z", "fill": "#1e2c45", "line": true, "lw": 6}, {"d": "M40 60Q40 25 80 25L520 25Q560 25 560 60L560 570Q560 600 525 600L75 600Q40 600 40 570Z", "fill": "#8fb4c4", "line": true, "lw": 10}, {"d": "M505 30Q560 25 560 60L560 570Q560 600 525 600L505 600Z", "fill": "#668fa3", "line": false}, {"d": "M60 60Q60 45 80 45L300 45L280 60L80 65L75 220L60 240Z", "fill": "#c3dde6", "line": false}, {"d": "M110 95a25 25 0 1 0 50 0a25 25 0 1 0 -50 0Z", "fill": "#fbf6e9", "line": true, "lw": 6}, {"d": "M440 95a25 25 0 1 0 50 0a25 25 0 1 0 -50 0Z", "fill": "#fbf6e9", "line": true, "lw": 6}, {"d": "M80 300Q80 270 115 270L485 270Q520 270 520 300L520 520Q520 555 485 555L115 555Q80 555 80 520Z", "fill": "#1e2c45", "line": true, "lw": 9}, {"d": "M110 320Q110 300 135 300L465 300Q490 300 490 320L490 500Q490 525 465 525L135 525Q110 525 110 500Z", "fill": "#e8742f", "line": true, "lw": 6}, {"d": "M140 520Q150 430 200 470Q220 390 270 465Q310 380 350 465Q390 410 410 475Q450 440 465 520Z", "fill": "#f8a93c", "line": false}, {"d": "M200 520Q220 465 255 495Q290 435 325 495Q370 460 400 520Z", "fill": "#fbd36a", "line": false}, {"d": "M130 248L470 248L470 265L130 265Z", "fill": "#fbf6e9", "line": true, "lw": 6}]}, "face": [300, 165, 260], "hands": [[50, 330], [550, 330]], "foot": [300, 630], "top": [300, 25], "hollow": null}, "kitchen": {"size": [1080, 1920], "forms": {"day": [{"d": "M0 0H1080V1420H0Z", "fill": "#bbdae2", "line": false}, {"d": "M90 250H520V760H90Z", "fill": "#fbf6e9", "line": false}, {"d": "M115 275H495V735H115Z", "fill": "#d9f0fb", "line": false}, {"d": "M115 640Q220 560 320 630Q400 580 495 620V735H115Z", "fill": "#8fcf8a", "line": false}, {"d": "M370 370a55 55 0 1 0 110 0a55 55 0 1 0 -110 0Z", "fill": "#fff1b0", "line": false}, {"d": "M295 275H315V735H295ZM115 495H495V515H115Z", "fill": "#fbf6e9", "line": false}, {"d": "M760 880H1080V1420H760Z", "fill": "#9fc3cf", "line": false}, {"d": "M820 1040H1040V1270H820Z", "fill": "#7fa6b6", "line": false}, {"d": "M0 1420H1080V1490H0Z", "fill": "#9e6646", "line": false}, {"d": "M0 1490H1080V1920H0Z", "fill": "#7a4a33", "line": false}, {"d": "M0 1560Q300 1540 540 1580T1080 1560V1600Q800 1630 540 1610T0 1600ZM0 1760Q350 1730 650 1775T1080 1750V1785Q800 1810 600 1800T0 1795Z", "fill": "#69402d", "line": false}, {"d": "M130 1680a40 25 0 1 0 80 0a40 25 0 1 0 -80 0ZM600 1850a50 28 0 1 0 100 0a50 28 0 1 0 -100 0ZM880 1660a30 20 0 1 0 60 0a30 20 0 1 0 -60 0Z", "fill": "#b98a6a", "line": false}, {"d": "M330 1850Q340 1805 385 1810Q420 1815 425 1850ZM420 1835a18 18 0 1 0 36 0a18 18 0 1 0 -36 0Z", "fill": "#e9a06a", "line": false}], "night": [{"d": "M0 0H1080V1420H0Z", "fill": "#333e6f", "line": false}, {"d": "M90 250H520V760H90Z", "fill": "#8b8fb0", "line": false}, {"d": "M115 275H495V735H115Z", "fill": "#19275d", "line": false}, {"d": "M115 640Q220 560 320 630Q400 580 495 620V735H115Z", "fill": "#24486a", "line": false}, {"d": "M430 320Q370 335 375 395Q385 450 450 440Q400 420 402 380Q402 340 430 320ZM170 350a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM250 430a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM200 560a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z", "fill": "#fbf6e9", "line": false}, {"d": "M295 275H315V735H295ZM115 495H495V515H115Z", "fill": "#8b8fb0", "line": false}, {"d": "M760 880H1080V1420H760Z", "fill": "#465683", "line": false}, {"d": "M820 1040H1040V1270H820Z", "fill": "#2a3765", "line": false}, {"d": "M0 1420H1080V1490H0Z", "fill": "#6b4a4d", "line": false}, {"d": "M0 1490H1080V1920H0Z", "fill": "#4c3441", "line": false}, {"d": "M0 1560Q300 1540 540 1580T1080 1560V1600Q800 1630 540 1610T0 1600ZM0 1760Q350 1730 650 1775T1080 1750V1785Q800 1810 600 1800T0 1795Z", "fill": "#3f2b39", "line": false}, {"d": "M130 1680a40 25 0 1 0 80 0a40 25 0 1 0 -80 0ZM600 1850a50 28 0 1 0 100 0a50 28 0 1 0 -100 0ZM880 1660a30 20 0 1 0 60 0a30 20 0 1 0 -60 0Z", "fill": "#7b6272", "line": false}, {"d": "M330 1850Q340 1805 385 1810Q420 1815 425 1850ZM420 1835a18 18 0 1 0 36 0a18 18 0 1 0 -36 0Z", "fill": "#a9786a", "line": false}]}, "face": null, "hands": null, "foot": [540, 1420], "top": [540, 0], "hollow": null}, "inner": {"size": [1080, 1920], "forms": {"cool": [{"d": "M0 0H1080V1920H0Z", "fill": "#236469", "line": false}, {"d": "M60 300a150 130 0 1 0 300 0a150 130 0 1 0 -300 0ZM720 210a120 110 0 1 0 240 0a120 110 0 1 0 -240 0ZM820 800a180 160 0 1 0 360 0a180 160 0 1 0 -360 0ZM-90 960a170 150 0 1 0 340 0a170 150 0 1 0 -340 0ZM420 620a90 80 0 1 0 180 0a90 80 0 1 0 -180 0Z", "fill": "#2c747a", "line": false}, {"d": "M0 1160Q200 1060 380 1170T740 1150T1080 1120V1420H0Z", "fill": "#358489", "line": false}, {"d": "M0 1420Q270 1400 540 1420T1080 1420V1920H0Z", "fill": "#d9bd83", "line": false}, {"d": "M0 1600Q300 1560 540 1610T1080 1590V1650Q800 1680 540 1660T0 1660Z", "fill": "#c4a46b", "line": false}, {"d": "M120 1730a50 35 0 1 0 100 0a50 35 0 1 0 -100 0ZM720 1800a65 40 0 1 0 130 0a65 40 0 1 0 -130 0ZM860 1520a30 22 0 1 0 60 0a30 22 0 1 0 -60 0Z", "fill": "#f0dcae", "line": false}, {"d": "M360 1800a40 30 0 1 0 80 0a40 30 0 1 0 -80 0ZM430 1785a18 18 0 1 0 36 0a18 18 0 1 0 -36 0Z", "fill": "#8fcfc4", "line": false}], "hot": [{"d": "M0 0H1080V1920H0Z", "fill": "#e9a06a", "line": false}, {"d": "M60 300a150 130 0 1 0 300 0a150 130 0 1 0 -300 0ZM720 210a120 110 0 1 0 240 0a120 110 0 1 0 -240 0ZM820 800a180 160 0 1 0 360 0a180 160 0 1 0 -360 0ZM-90 960a170 150 0 1 0 340 0a170 150 0 1 0 -340 0ZM420 620a90 80 0 1 0 180 0a90 80 0 1 0 -180 0Z", "fill": "#f0b382", "line": false}, {"d": "M0 1160Q100 1000 180 1150Q290 1040 380 1170Q500 990 600 1160Q680 1060 760 1150Q900 980 960 1140Q1030 1080 1080 1100V1420H0Z", "fill": "#d97f4f", "line": false}, {"d": "M0 1420Q270 1400 540 1420T1080 1420V1920H0Z", "fill": "#d9b98a", "line": false}, {"d": "M0 1600Q300 1560 540 1610T1080 1590V1650Q800 1680 540 1660T0 1660Z", "fill": "#bf9a6c", "line": false}, {"d": "M120 1730a50 35 0 1 0 100 0a50 35 0 1 0 -100 0ZM720 1800a65 40 0 1 0 130 0a65 40 0 1 0 -130 0ZM860 1520a30 22 0 1 0 60 0a30 22 0 1 0 -60 0Z", "fill": "#ead3ac", "line": false}, {"d": "M360 1800a40 30 0 1 0 80 0a40 30 0 1 0 -80 0ZM430 1785a18 18 0 1 0 36 0a18 18 0 1 0 -36 0Z", "fill": "#a86b4c", "line": false}]}, "face": null, "hands": null, "foot": [540, 1420], "top": [540, 0], "hollow": null}}}, "rows": {"1": {"call": 1, "labels": []}, "2": {"call": 2, "labels": [[4, "stick", "Dough height"]]}, "3": {"call": 3, "labels": []}, "4": {"call": 4, "labels": []}, "5": {"call": 5, "labels": []}, "6": {"call": 6, "labels": []}, "7": {"call": 7, "labels": []}, "8": {"call": 8, "labels": []}, "9": {"call": 9, "labels": []}, "10": {"call": 10, "labels": []}, "11": {"call": 11, "labels": []}, "12": {"call": 12, "labels": []}, "13": {"call": 13, "labels": []}, "14": {"call": 14, "labels": []}, "15": {"call": 15, "labels": []}, "16": {"call": 16, "labels": []}, "17": {"call": 17, "labels": []}, "18": {"call": 18, "labels": []}, "19": {"call": 19, "labels": []}, "20": {"call": 20, "labels": []}, "21": {"call": 21, "labels": []}}, "calls": [{"top": false, "name": "Stand", "first": 0, "last": 5, "target": "dough", "settings_text": "place: kitchen; act: cheer; ground: closed; form: lump", "idea": "dough stretches up toward the mark", "n": 1, "settings": {"act_word": 5, "mood": "calm", "mood_after": "happy", "other_mood": "calm", "side": "middle"}, "row": {"call": 1, "labels": []}, "t0": 0.15, "t1": 2.13}, {"top": true, "name": "Sign", "first": 4, "last": 5, "target": "stick", "settings_text": "act: stands", "idea": "stick marks double the height", "n": 2, "settings": {"act_word": 5, "mood": "calm", "mood_after": "calm", "other_mood": "calm", "side": "middle"}, "row": {"call": 2, "labels": [[4, "stick", "Dough height"]]}, "t0": 1.38, "t1": 2.13}, {"top": false, "name": "World turn", "first": 6, "last": 8, "target": "dough", "settings_text": "to: rest; how: fade", "idea": "night falls, dough stays put", "n": 3, "settings": {"act_word": 8, "mood": "calm", "mood_after": "asleep", "other_mood": "calm", "side": "middle"}, "row": {"call": 3, "labels": []}, "t0": 2.13, "t1": 3.15}, {"top": true, "name": "Hand", "first": 7, "last": 8, "target": "dough", "settings_text": "act: presses", "idea": "hand pats dough good night", "n": 4, "settings": {"act_word": 8, "mood": "calm", "mood_after": "asleep", "other_mood": "calm", "side": "middle"}, "row": {"call": 4, "labels": []}, "t0": 2.5, "t1": 3.15}, {"top": false, "name": "Beside others", "first": 9, "last": 14, "target": "flour, water", "settings_text": "they: lack", "idea": "flour and water strain, stay small", "n": 5, "settings": {"act_word": 13, "mood": "worried", "mood_after": "tired", "other_mood": "worried", "side": "left", "joiner_word": 11}, "row": {"call": 5, "labels": []}, "t0": 3.6, "t1": 5.73}, {"top": false, "name": "Step inside", "first": 15, "last": 20, "target": "dough, yeast", "settings_text": "place: inner; act: calm; form: asleep", "idea": "countless yeast cells snore in rows", "n": 6, "settings": {"act_word": 20, "mood": "calm", "mood_after": "calm", "other_mood": "asleep", "side": "middle"}, "row": {"call": 6, "labels": []}, "t0": 6.18, "t1": 8.6}, {"top": false, "name": "Pull back", "first": 21, "last": 22, "target": "yeast", "settings_text": "way: one to many; form: awake", "idea": "one wakes, then all wake", "n": 7, "settings": {"act_word": 21, "mood": "asleep", "mood_after": "calm", "other_mood": "asleep", "side": "middle"}, "row": {"call": 7, "labels": []}, "t0": 8.6, "t1": 9.14}, {"top": false, "name": "Surround", "first": 23, "last": 25, "target": "yeast, sugar", "settings_text": "they: take; one: shrinks", "idea": "yeast nibble the sugar cube away", "n": 8, "settings": {"act_word": 24, "mood": "calm", "mood_after": "happy", "other_mood": "worried", "side": "middle", "start_word": 23}, "row": {"call": 8, "labels": []}, "t0": 9.59, "t1": 10.55}, {"top": false, "name": "Route", "first": 26, "last": 29, "target": "yeast, gas", "settings_text": "way: out; end: arrives; form: small", "idea": "yeast puff out small gas bubbles", "n": 9, "settings": {"act_word": 27, "mood": "happy", "mood_after": "calm", "other_mood": "surprised", "side": "middle", "from_part": "yeast", "to_part": "gas"}, "row": {"call": 9, "labels": []}, "t0": 10.55, "t1": 11.84}, {"top": false, "name": "Meet", "first": 30, "last": 34, "target": "gas, dough", "settings_text": "place: kitchen; act: pushes", "idea": "gas shoves dough's skin from inside", "n": 10, "settings": {"act_word": 34, "mood": "sly", "mood_after": "happy", "other_mood": "in pain", "side": "middle"}, "row": {"call": 10, "labels": []}, "t0": 12.29, "t1": 13.84}, {"top": false, "name": "Chain", "first": 35, "last": 39, "target": "gluten, gas", "settings_text": "place: inner; act: joins up; form: linked", "idea": "threads link hands around the gas", "n": 11, "settings": {"act_word": 37, "mood": "calm", "mood_after": "happy", "other_mood": "worried", "side": "middle", "cause": "gluten"}, "row": {"call": 11, "labels": []}, "t0": 14.02, "t1": 15.94}, {"top": false, "name": "Meet", "first": 40, "last": 42, "target": "gluten, gas", "settings_text": "act: holds", "idea": "threads stretch, gas stays caught", "n": 12, "settings": {"act_word": 40, "mood": "calm", "mood_after": "calm", "other_mood": "worried", "side": "middle"}, "row": {"call": 12, "labels": []}, "t0": 15.94, "t1": 16.7}, {"top": false, "name": "Surround", "first": 43, "last": 46, "target": "yeast, gas", "settings_text": "they: give; one: swells; form: big", "idea": "yeast blow, the bubble swells", "n": 13, "settings": {"act_word": 46, "mood": "happy", "mood_after": "proud", "other_mood": "surprised", "side": "middle", "start_word": 44}, "row": {"call": 13, "labels": []}, "t0": 17.15, "t1": 18.59}, {"top": false, "name": "Grow", "first": 47, "last": 50, "target": "dough, stick", "settings_text": "place: kitchen; act: swells; form: doubled", "idea": "dough rises past the mark", "n": 14, "settings": {"act_word": 50, "mood": "happy", "mood_after": "proud", "other_mood": "surprised", "side": "left"}, "row": {"call": 14, "labels": []}, "t0": 18.77, "t1": 20.05}, {"top": true, "name": "Sign", "first": 49, "last": 50, "target": "stick", "settings_text": "act: falls over", "idea": "dough's belly topples the stick", "n": 15, "settings": {"act_word": 50, "mood": "calm", "mood_after": "surprised", "other_mood": "calm", "side": "middle"}, "row": {"call": 15, "labels": []}, "t0": 19.31, "t1": 20.05}, {"top": false, "name": "Meet", "first": 51, "last": 54, "target": "oven, dough", "settings_text": "act: swallows", "idea": "oven opens wide, gulps dough down", "n": 16, "settings": {"act_word": 54, "mood": "calm", "mood_after": "sly", "other_mood": "afraid", "side": "right"}, "row": {"call": 16, "labels": []}, "t0": 20.5, "t1": 21.79}, {"top": false, "name": "World turn", "first": 55, "last": 60, "target": "yeast", "settings_text": "place: inner; to: harm; harm is: hot; how: sweep; form: dead", "idea": "heat sweeps in, yeast go limp", "n": 17, "settings": {"act_word": 57, "mood": "worried", "mood_after": "asleep", "other_mood": "worried", "side": "right"}, "row": {"call": 17, "labels": []}, "t0": 22.24, "t1": 24.01}, {"top": false, "name": "Chain", "first": 61, "last": 63, "target": "gas", "settings_text": "act: stiffens; form: firm", "idea": "bubbles stiffen and keep their shape", "n": 18, "settings": {"act_word": 63, "mood": "calm", "mood_after": "proud", "other_mood": "calm", "side": "middle", "cause": "gas"}, "row": {"call": 18, "labels": []}, "t0": 24.19, "t1": 25.21}, {"top": false, "name": "World turn", "first": 64, "last": 68, "target": "dough", "settings_text": "place: kitchen; to: well; how: fade; form: bread", "idea": "morning returns, bread beams, golden", "n": 19, "settings": {"act_word": 68, "mood": "calm", "mood_after": "happy", "other_mood": "calm", "side": "right"}, "row": {"call": 19, "labels": []}, "t0": 25.39, "t1": 26.89}, {"top": true, "name": "Hand", "first": 65, "last": 68, "target": "dough", "settings_text": "act: takes", "idea": "hand tears off a soft piece", "n": 20, "settings": {"act_word": 68, "mood": "calm", "mood_after": "in pain", "other_mood": "calm", "side": "middle"}, "row": {"call": 20, "labels": []}, "t0": 25.66, "t1": 26.89}, {"top": false, "name": "Step inside", "first": 69, "last": 72, "target": "dough, gas", "settings_text": "place: inner; act: calm; form: hole", "idea": "window opens onto little round holes", "n": 21, "settings": {"act_word": 72, "mood": "calm", "mood_after": "calm", "other_mood": "calm", "side": "middle"}, "row": {"call": 21, "labels": []}, "t0": 26.89, "t1": 28.23}]};document.fonts.ready.then(()=>{});FLOOR.start(__DATA,document.querySelector('canvas'));</script>

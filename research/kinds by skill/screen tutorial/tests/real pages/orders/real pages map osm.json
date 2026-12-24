@@ -1,0 +1,1 @@
+{"title": "osm", "start": "https://www.openstreetmap.org/#map=14/48.8566/2.3522", "stage": [700, 770], "steps": [{"say": "Look at this page.", "do": "look"}]}

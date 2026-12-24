@@ -1,0 +1,3 @@
+The second choice keeps "nothing, nothing, nothing" on one line, so the phrase reads as one unit and stays intact. The first choice stacks each "nothing" on its own line, which adds a beat-by-beat build, but the words still appear at the same moment in the narration. Neither breaks the timing, confuses the viewer, or weakens the line, and the second is slightly tidier. It works about as well.
+
+SENSIBLE

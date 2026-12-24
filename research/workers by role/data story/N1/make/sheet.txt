@@ -1,0 +1,17 @@
+SHARED SHEET
+
+5 lines. Hyphenated number = one word.
+
+L1 0.3–4.5, 10–11 words. Picture: huge number nor.2025, labelled "of every 100 new cars sold". Story: Norway's new cars almost all have a plug.
+L2 4.7–8.4, 8–10 words. Line chart. Pen stops nor.2011 (say "about one", show "about 1"). Story: in twenty eleven, barely any.
+L3 8.6–12.8, 10–12 words. Line chart continues. Stops nor.2020, then nor.2025. Story: the climb.
+L4 13.0–17.4, 11–13 words. Columns, all 2025: nor.2025, chn.2025, wrl.2025, rising in that order. Story: China and world far behind.
+L5 17.6–19.8, 5–7 words. Columns stay. No numbers. Story: Norway is way ahead.
+
+Line chart: Norway only, years 2011–2025; points nor.2011, 2015, 2019, 2020, 2025; value labels only when spoken.
+
+Colours: Norway strong red; China and World grey; off-white paper, dark text.
+
+Names: "Norway", "China", "World" (spoken "the whole world").
+
+Wording: "new cars sold", "have a plug". Never "fully electric".

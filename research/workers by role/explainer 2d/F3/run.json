@@ -1,0 +1,26 @@
+{
+ "name": "F3",
+ "set": "many",
+ "manager": "haiku",
+ "first": 1,
+ "first_types": [
+  "FRAME:person"
+ ],
+ "after1": 1,
+ "repaired1": [
+  "person"
+ ],
+ "after2": 0,
+ "repaired2": [
+  "person"
+ ],
+ "look": {
+  "ok": false,
+  "role": "pipewater",
+  "change": "Shrink pipewater at 11s and 13.5s from 550 830 920 1100 to fit inside the pipe box 560 840 910 1090 so the water stays within the pipe."
+ },
+ "after_look": 0,
+ "final": 0,
+ "minutes": 2.675724931557973,
+ "roles": 9
+}

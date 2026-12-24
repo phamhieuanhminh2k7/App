@@ -1,0 +1,52 @@
+```js
+// ===== MOTION: put the parts together for second t =====
+
+// pour: the stream from the tank into the bowl runs during line 3 (6.0-8.6)
+const pourK = t => sm(t, 6.0, 6.4) * (1 - sm(t, 8.0, 8.6));
+
+// Person: the drawing file calls `push` as a number, which fails. Here the
+// parameter is named k and the gesture push(k, t) is called instead.
+S.art.person = (g, t, k) => {
+  g.at({ id: "person" }, g => {
+    const Q = S.pts.person;
+    man(g, {
+      x: Q.x, y: Q.y, h: Q.h,
+      shirt: S.col.shirt, hair: S.col.hair, skin: S.col.skin,
+      style: "long", turn: .3,
+      do: [push(k, t)],
+    });
+  });
+};
+
+function draw(g, t) {
+  const tk = S.tankK(t);
+  const bk = S.bowlK(t);
+  const pk = S.pipeK(t);
+  const up = S.flapUp(t);
+  const turn = S.handleTurn(t);
+  const open = S.tapOpen(t);
+  const surf = S.tankSurf(tk);
+
+  S.art.room(g);
+  S.art.pipe(g);
+  S.art.pipewater(g, pk, t);
+  S.art.bowl(g);
+  S.art.bowlwater(g, bk, pourK(t), t);
+  S.art.tank(g);
+  S.art.tankwater(g, tk);
+  S.art.tap(g, open);
+  S.art.tapflow(g, open, surf, t);
+  S.art.float(g, S.floatY(t));
+  S.art.flap(g, up);
+  S.art.chain(g, turn, up);
+  S.art.handle(g, turn);
+  S.art.person(g, t, turn);
+}
+
+function drawTop(g, t) {
+  g.label("Cistern", [560, 760], [-120, -330], { at: 0.5 });
+  g.label("Lever", [290, 650], [-150, -170], { at: 3.0 });
+  g.label("Trap", t2 => S.pts.pipe.at(0.62), [110, -120], { at: 8.8 });
+  g.label("Ball", t2 => [S.geo.floatX, S.floatY(t2)], [130, -200], { at: 14.3 });
+}
+```

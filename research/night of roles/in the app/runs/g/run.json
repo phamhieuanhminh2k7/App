@@ -1,0 +1,340 @@
+{
+ "video": "projects/cramming_router_with_the_sheet",
+ "state": "finished",
+ "credits": 214,
+ "seconds": 101.5,
+ "when": {
+  "cutter.0": {
+   "working": 0.0,
+   "done": 1.5
+  },
+  "router.0": {
+   "todo": 0.0,
+   "working": 1.5,
+   "done": 6.0
+  },
+  "ups.0": {
+   "todo": 0.0,
+   "done": 6.0
+  },
+  "verifier.0": {
+   "todo": 0.0,
+   "working": 6.0,
+   "done": 12.1
+  },
+  "orchestrator.0": {
+   "todo": 0.0,
+   "working": 6.0,
+   "done": 30.3
+  },
+  "merge.0": {
+   "todo": 0.0,
+   "done": 30.3
+  },
+  "sorter.0": {
+   "todo": 0.0,
+   "done": 30.3
+  },
+  "reader.0": {
+   "todo": 0.0,
+   "working": 30.3,
+   "done": 48.5
+  },
+  "motion.0": {
+   "todo": 0.0,
+   "working": 30.3,
+   "done": 48.5
+  },
+  "layout.0": {
+   "todo": 0.0,
+   "working": 30.3,
+   "done": 39.4
+  },
+  "colour.0": {
+   "todo": 0.0,
+   "working": 30.3,
+   "done": 36.4
+  },
+  "shapes.0": {
+   "todo": 0.0,
+   "working": 30.3,
+   "done": 36.4
+  },
+  "timer.0": {
+   "todo": 0.0,
+   "working": 30.3,
+   "done": 44.0
+  },
+  "dresser.0": {
+   "todo": 0.0,
+   "working": 30.3,
+   "done": 45.5
+  },
+  "placer.0": {
+   "todo": 0.0,
+   "working": 30.3,
+   "done": 50.1
+  },
+  "check_reader.0": {
+   "todo": 0.0,
+   "working": 48.5,
+   "check": 53.1,
+   "done": 98.5
+  },
+  "check_layout.0": {
+   "todo": 0.0,
+   "working": 39.4,
+   "check": 48.5,
+   "done": 54.6
+  },
+  "check_colour.0": {
+   "todo": 0.0,
+   "working": 36.4,
+   "done": 39.4
+  },
+  "check_motion.0": {
+   "todo": 0.0,
+   "working": 48.5,
+   "check": 54.6,
+   "done": 68.2
+  },
+  "check_shapes.0": {
+   "todo": 0.0,
+   "working": 36.4,
+   "done": 50.1
+  },
+  "check_picture.0": {
+   "todo": 0.0,
+   "working": 50.1,
+   "check": 62.2,
+   "done": 69.7
+  },
+  "code_check.0": {
+   "todo": 0.0,
+   "check": 50.1,
+   "done": 80.4
+  },
+  "builder.0": {
+   "todo": 0.0,
+   "working": 98.5,
+   "done": 101.5
+  }
+ },
+ "steps": {
+  "cutter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "29 units, 128 words, 46.11 s",
+   "error": ""
+  },
+  "router.0": {
+   "state": "done",
+   "credits": 20,
+   "seconds": 5,
+   "said": null,
+   "error": ""
+  },
+  "ups.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "2 passed up",
+   "error": ""
+  },
+  "verifier.0": {
+   "state": "done",
+   "credits": 84,
+   "seconds": 6,
+   "said": null,
+   "error": ""
+  },
+  "orchestrator.0": {
+   "state": "done",
+   "credits": 77,
+   "seconds": 25,
+   "said": null,
+   "error": ""
+  },
+  "merge.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "5 decisions from the stronger planner",
+   "error": ""
+  },
+  "sorter.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "called: reader (24), layout (1), colour (5), motion (3), shapes (1), picture (21)",
+   "error": ""
+  },
+  "reader.0": {
+   "state": "done",
+   "credits": 9,
+   "seconds": 52,
+   "said": null,
+   "error": ""
+  },
+  "motion.0": {
+   "state": "done",
+   "credits": 3,
+   "seconds": 27,
+   "said": null,
+   "error": ""
+  },
+  "layout.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 11,
+   "said": null,
+   "error": ""
+  },
+  "colour.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 5,
+   "said": null,
+   "error": ""
+  },
+  "shapes.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 6,
+   "said": null,
+   "error": ""
+  },
+  "timer.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 14,
+   "said": null,
+   "error": ""
+  },
+  "dresser.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 16,
+   "said": null,
+   "error": ""
+  },
+  "placer.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 19,
+   "said": null,
+   "error": ""
+  },
+  "check_reader.0": {
+   "state": "done",
+   "credits": 5,
+   "seconds": 25,
+   "said": "The reader tables match the director's key words for all 24 phrases, and the giant words for phrases 7, 19, 20 and 24 are correct. The quiet/loud volumes follow the open reader guess: phrases 4, 6, 18 and 19 are quiet and phrases 9 and 10 stay loud, even though the director marks 9 and 10 as Talk. The owner should confirm which four phrases are quiet, since the director's lines mark six as Talk. T",
+   "error": ""
+  },
+  "check_layout.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 13,
+   "said": "Phrase 15 now matches the director's lines. 'One block,' sits on its own line, and 'spread out in time.' is on the last line with 'or' in front of it. 'Or' is one word off the director's line, which is within tolerance, so no change is needed.",
+   "error": ""
+  },
+  "check_colour.0": {
+   "state": "done",
+   "credits": 1,
+   "seconds": 4,
+   "said": "All five phrases match the director's lines. Phrase 1 and phrase 23 use the dark night set, phrase 5 uses a cold blue set, phrase 20 uses a fresh green set, and phrase 12 uses cream, which is light and reads as warm enough for a bright set. Orange would fit phrase 12 more clearly, but cream is not a clear failure, so I have left it.",
+   "error": ""
+  },
+  "check_motion.0": {
+   "state": "done",
+   "credits": 2,
+   "seconds": 10,
+   "said": "The motion tables now match the director's lines for phrases 5, 12 and 20. Phrase 5 cuts in and 'leaks' falls. Phrase 12's split act sits on the word 'split'. Phrase 20's stretch on 'coming.' carries the growing move. The open guess still stands: the director asked for a push in toward the viewer, but the table uses 'push up', because the rules allow only up, left or right. Please confirm the dire",
+   "error": ""
+  },
+  "check_shapes.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 13,
+   "said": "The shapes table for phrase 11 meets the director's line: the bar fills from 0 to 0.33 and is anchored on the word 'third', which is about one third as asked. No changes are needed.",
+   "error": ""
+  },
+  "check_picture.0": {
+   "state": "done",
+   "credits": 3,
+   "seconds": 18,
+   "said": "The picture tables now match the director's lines for every phrase. Phrase 23 carries no names, as the owner asked. Phrase 9 still triggers the sun slightly early on 'One' and 'day', which is within tolerance. Phase 20's motion direction is still an open guess: the director asked for a push in, but only push up, left, or right are allowed, so the owner should confirm which one to use.",
+   "error": ""
+  },
+  "code_check.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 0,
+   "said": "1 faults in the tables",
+   "error": ""
+  },
+  "builder.0": {
+   "state": "done",
+   "credits": 0,
+   "seconds": 4,
+   "said": "27 words twice or left over at first, 0 after repair; 0 other faults",
+   "error": ""
+  }
+ },
+ "says": [
+  [
+   "Reviewer of layout",
+   "The director wants 'spread out in time' on its own line, but the table splits it across two lines ('or spread out' and 'in time.').\nI sent it back to Layout. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 19 \"No promise for your exam.\": the key 'No' is not a word of the phrase that can carry it\nI sent it back to Reader. Nothing for you to do."
+  ],
+  [
+   "Reviewer of reader",
+   "The director marks this phrase as talk, but the table gives its volume as loud.\nThe director marks this phrase as talk, but the table gives its volume as loud.\nI sent it back to Reader. Nothing for you to do."
+  ],
+  [
+   "Reviewer of motion",
+   "The director wants 'split' to break apart as it is said, but the split act is anchored to \"stack.\" instead of \"split\".\nThe director asked for a push in, but the enter entry is \"zoom\", which is a different move from the push the director specified.\nI sent it back to Motion. Nothing for you to do."
+  ],
+  [
+   "Reviewer of picture",
+   "The director gives phrase 23 no names, but the dresser table puts the labels 'not one' and 'night' on the moon.\nI sent it back to Picture dresser. Nothing for you to do."
+  ],
+  [
+   "Motion",
+   "The director asked for a push in, which means toward the viewer, but the rules allow only push up, push left, or push right. Which direction should phrase 20 use?\nI go on with my guess: push up"
+  ],
+  [
+   "Reader",
+   "The director marks phrases 4, 6, 9, 10, 18 and 19 as \"Talk\", which is quiet, but the video allows at most 4 quiet phrases. Which 4 should be quiet?\nI go on with my guess: keep 4, 6, 18 and 19 quiet, so phrases 9 and 10 stay loud, as in the current table."
+  ],
+  [
+   "Reader",
+   "I was sent this back and left my work as it is:\n- phrase 19 \"No promise for your exam.\": the key 'No' is not a word of the phrase that can carry it\nCode checks the tables looks at it once more."
+  ],
+  [
+   "Code checks the tables",
+   "phrase 19 \"No promise for your exam.\": the key 'No' is not a word of the phrase that can carry it\nI sent it back to Reader. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "Still there after two corrections, so I do not send it back again:\n- phrase 19 \"No promise for your exam.\": the key 'No' is not a word of the phrase that can carry it\nIt stays like this unless you write a note on the work of Reader."
+  ],
+  [
+   "Reviewer of reader",
+   "The director marks phrase 6 as Talk (quiet), but the table has it as loud.\nThe table marks phrase 9 quiet, but the open reader guess says phrases 9 and 10 stay loud so that only four phrases are quiet (4, 6, 18, 19), and the table disagrees with that guess.\nI sent it back to Reader. Nothing for you to do."
+  ],
+  [
+   "Code checks the tables",
+   "Still there after two corrections, so I do not send it back again:\n- phrase 19 \"No promise for your exam.\": the key 'No' is not a word of the phrase that can carry it\nIt stays like this unless you write a note on the work of Reader."
+  ],
+  [
+   "Builds the screens",
+   "The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note."
+  ]
+ ]
+}

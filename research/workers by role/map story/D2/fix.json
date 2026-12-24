@@ -1,0 +1,35 @@
+{
+ "run": "D2",
+ "faults_before": 15,
+ "fix_done_before": false,
+ "manager_named": "camera",
+ "looked": [
+  "camera",
+  "camera",
+  "stops"
+ ],
+ "new_faults_after_one_role": 5,
+ "code_named": [
+  "camera",
+  "stops"
+ ],
+ "faults_after": 20,
+ "fix_done": false,
+ "fix_measures": [
+  {
+   "t": 12.1,
+   "wide": 1565,
+   "x": 163,
+   "y": 1265
+  },
+  {
+   "t": 13.1,
+   "wide": 1576,
+   "x": 165,
+   "y": 1268
+  }
+ ],
+ "seconds_fix": 109.6,
+ "fix_dollars": 0.0094,
+ "fix_manager_dollars": 0.00275
+}

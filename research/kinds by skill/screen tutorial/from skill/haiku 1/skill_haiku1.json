@@ -1,0 +1,99 @@
+{
+ "title": "Find the board card you lost",
+ "start": "research/kinds by skill/screen tutorial/from skill/haiku 1/board.html",
+ "stage": [
+  520,
+  580
+ ],
+ "ready": "#grid",
+ "open": {
+  "say": "Twelve cards, and one is lost. Here is how to find it fast, in four moves.",
+  "show": 1
+ },
+ "steps": [
+  {
+   "say": "Type *invoice* in the ^*Search cards* box, and only the matching cards stay on the board.",
+   "do": "type",
+   "at": "#search",
+   "words": "invoice",
+   "look": "all",
+   "see": {
+    "gone": "text=Book flights to Lisbon"
+   }
+  },
+  {
+   "say": "Only the two invoices stay, and the count at the top says *2 cards* not twelve. The other cards are only hidden, not deleted, so nothing is lost.",
+   "do": "look",
+   "look": "all",
+   "hold": 0.8,
+   "marks": [
+    {
+     "at": "#count",
+     "on": "count",
+     "label": "2 cards"
+    }
+   ]
+  },
+  {
+   "say": "Now click *Only urgent*, to keep just the cards marked in red,",
+   "do": "click",
+   "at": "text=Only urgent",
+   "see": {
+    "gone": "text=Invoice from the printer"
+   },
+   "look": "all",
+   "good": true
+  },
+  {
+   "say": "and open *Invoice for March* to read what is in it, with the date due.",
+   "do": "click",
+   "at": "text=Invoice for March",
+   "see": {
+    "js": "document.getElementById('detail').style.display === 'block'"
+   },
+   "look": "all",
+   "marks": [
+    {
+     "at": "#detail",
+     "on": "read",
+     "label": "the card",
+     "side": "below"
+    }
+   ],
+   "hold": 0.6
+  },
+  {
+   "say": "Close it with *Close*.",
+   "do": "click",
+   "at": "text=Close",
+   "see": {
+    "gone": "#detail"
+   },
+   "look": "all",
+   "hold": 0.1
+  },
+  {
+   "say": "To get every card back, click *Show all* and see the count say twelve.",
+   "do": "click",
+   "at": "text=Show all",
+   "see": {
+    "js": "document.getElementById('count').textContent === '12 cards'"
+   },
+   "look": "all",
+   "good": false
+  },
+  {
+   "say": "All twelve cards are back, and the lost one is easy to find again, because you searched for its words.",
+   "do": "look",
+   "look": "all",
+   "hold": 1.2,
+   "marks": [
+    {
+     "at": "#grid",
+     "on": "back",
+     "label": "all twelve"
+    }
+   ]
+  }
+ ]
+}

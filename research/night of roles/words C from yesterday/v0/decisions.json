@@ -1,0 +1,538 @@
+{
+ "screens": [
+  {
+   "start": 0,
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "stress": [],
+   "ground": "blue"
+  },
+  {
+   "start": 5,
+   "lines": [
+    [
+     5,
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   "stress": [
+    7
+   ],
+   "ground": "blue"
+  },
+  {
+   "start": 8,
+   "lines": [
+    [
+     8,
+     9,
+     10,
+     11
+    ],
+    [
+     12
+    ]
+   ],
+   "stress": [
+    12
+   ],
+   "ground": "blue"
+  },
+  {
+   "start": 13,
+   "lines": [
+    [
+     13,
+     14,
+     15
+    ]
+   ],
+   "stress": [
+    14
+   ],
+   "ground": "blue"
+  },
+  {
+   "start": 17,
+   "lines": [
+    [
+     17
+    ]
+   ],
+   "stress": [],
+   "ground": "blue"
+  },
+  {
+   "start": 18,
+   "lines": [
+    [
+     18,
+     19
+    ]
+   ],
+   "stress": [],
+   "ground": "blue"
+  },
+  {
+   "start": 21,
+   "lines": [
+    [
+     21
+    ]
+   ],
+   "stress": [],
+   "ground": "blue"
+  },
+  {
+   "start": 23,
+   "lines": [
+    [
+     23,
+     24,
+     25
+    ],
+    [
+     26,
+     27,
+     28
+    ]
+   ],
+   "stress": [
+    25
+   ],
+   "ground": "blue"
+  },
+  {
+   "start": 29,
+   "lines": [
+    [
+     29,
+     30
+    ]
+   ],
+   "stress": [],
+   "ground": "blue"
+  },
+  {
+   "start": 31,
+   "lines": [
+    [
+     32,
+     33
+    ]
+   ],
+   "stress": [],
+   "ground": "blue"
+  },
+  {
+   "start": 35,
+   "lines": [
+    [
+     35,
+     36,
+     37
+    ],
+    [
+     39,
+     40
+    ]
+   ],
+   "stress": [],
+   "ground": "blue"
+  },
+  {
+   "start": 41,
+   "lines": [
+    [
+     41,
+     42
+    ],
+    [
+     43,
+     44
+    ]
+   ],
+   "stress": [
+    43
+   ],
+   "ground": "blue"
+  },
+  {
+   "start": 45,
+   "lines": [
+    [
+     45,
+     46
+    ],
+    [
+     47,
+     48
+    ],
+    [
+     49
+    ]
+   ],
+   "stress": [
+    49
+   ],
+   "ground": "blue"
+  },
+  {
+   "start": 50,
+   "lines": [
+    [
+     50,
+     51
+    ],
+    [
+     52
+    ],
+    [
+     53,
+     54,
+     55
+    ]
+   ],
+   "stress": [
+    52
+   ],
+   "ground": "blue"
+  },
+  {
+   "start": 56,
+   "lines": [
+    [
+     56
+    ],
+    [
+     57,
+     58,
+     59,
+     60
+    ]
+   ],
+   "stress": [
+    56
+   ],
+   "ground": "blue"
+  },
+  {
+   "start": 62,
+   "lines": [
+    [
+     62
+    ],
+    [
+     63,
+     64,
+     65
+    ],
+    [
+     68,
+     69
+    ]
+   ],
+   "stress": [
+    62
+   ],
+   "ground": "blue"
+  },
+  {
+   "start": 70,
+   "lines": [
+    [
+     70
+    ],
+    [
+     71,
+     72,
+     73
+    ],
+    [
+     74
+    ]
+   ],
+   "stress": [
+    70,
+    74
+   ],
+   "ground": "night"
+  },
+  {
+   "start": 75,
+   "lines": [
+    [
+     75,
+     76
+    ],
+    [
+     77,
+     78,
+     79
+    ],
+    [
+     80,
+     81
+    ],
+    [
+     82
+    ]
+   ],
+   "stress": [
+    75,
+    76,
+    82
+   ],
+   "ground": "night"
+  },
+  {
+   "start": 83,
+   "lines": [
+    [
+     83
+    ],
+    [
+     84,
+     85,
+     86
+    ],
+    [
+     87,
+     88,
+     89
+    ]
+   ],
+   "stress": [],
+   "ground": "paper"
+  },
+  {
+   "start": 90,
+   "lines": [
+    [
+     90,
+     91,
+     92
+    ],
+    [
+     93
+    ],
+    [
+     94
+    ]
+   ],
+   "stress": [],
+   "ground": "paper"
+  },
+  {
+   "start": 95,
+   "lines": [
+    [
+     95,
+     96,
+     97
+    ],
+    [
+     98
+    ],
+    [
+     99
+    ],
+    [
+     100
+    ]
+   ],
+   "stress": [],
+   "ground": "blue"
+  },
+  {
+   "start": 101,
+   "lines": [
+    [
+     101,
+     102,
+     103,
+     104
+    ]
+   ],
+   "stress": [],
+   "ground": "blue"
+  },
+  {
+   "start": 106,
+   "lines": [
+    [
+     106,
+     107,
+     108
+    ],
+    [
+     109,
+     110
+    ],
+    [
+     111,
+     112,
+     113
+    ],
+    [
+     114,
+     115,
+     116
+    ],
+    [
+     117,
+     118
+    ]
+   ],
+   "stress": [
+    109,
+    117
+   ],
+   "ground": "blue"
+  },
+  {
+   "start": 119,
+   "lines": [
+    [
+     119,
+     120,
+     121
+    ],
+    [
+     122,
+     123
+    ],
+    [
+     124,
+     125
+    ]
+   ],
+   "stress": [
+    125
+   ],
+   "ground": "blue"
+  },
+  {
+   "start": 126,
+   "lines": [
+    [
+     126
+    ],
+    [
+     127
+    ]
+   ],
+   "stress": [
+    127
+   ],
+   "ground": "blue"
+  }
+ ],
+ "stage": {
+  "anchors": {
+   "beat": 4,
+   "flat": 5,
+   "flat_until": 6,
+   "measure": 9,
+   "open": 13,
+   "folds": [
+    16,
+    20,
+    22,
+    25,
+    26,
+    27,
+    29
+   ],
+   "side": 31,
+   "finger_in": 33,
+   "finger_out": 35,
+   "press": 38,
+   "limp": 40,
+   "crouch": 43,
+   "throw": 44,
+   "row": 46,
+   "swing1": 51,
+   "swing2": 53,
+   "swing3": 56,
+   "tower_show": 61,
+   "grow1": 62,
+   "grow2": 63,
+   "space": 70,
+   "climb": 75,
+   "arrive": 80,
+   "moon_line": 82,
+   "dive": 83,
+   "number_off": 90,
+   "crease1": 92,
+   "crease2": 93,
+   "crease3": 94,
+   "fall_flat": 95,
+   "double1": 98,
+   "double2": 99,
+   "double3": 100,
+   "explode": 105,
+   "shrink": 106,
+   "tip": 114,
+   "stand": 117,
+   "near": 119,
+   "near_end": 124,
+   "last": 127,
+   "printed": 4,
+   "beside_word": 34
+  },
+  "labels": {
+   "towers": [
+    "TALLEST BUILDING",
+    "HOUSE",
+    "YOU",
+    "HAND"
+   ],
+   "block": "FOLD 7",
+   "side": "THICK",
+   "beside": "FINGER",
+   "presser": "HANDS",
+   "print": "PAPER",
+   "symbol": "\u00d72",
+   "big_number": "42",
+   "big": [
+    "EVERY",
+    "THING"
+   ],
+   "column": "FOLD"
+  },
+  "strikes": [
+   86,
+   89
+  ],
+  "tower_words": [
+   66,
+   67
+  ],
+  "palette": "blue"
+ },
+ "painted": [
+  4,
+  16,
+  20,
+  22,
+  31,
+  34,
+  38,
+  61,
+  66,
+  67,
+  105
+ ]
+}

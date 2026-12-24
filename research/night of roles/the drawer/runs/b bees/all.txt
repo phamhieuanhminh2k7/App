@@ -1,0 +1,244 @@
+=== spoon
+def draw(k, s, t, c):
+    def ell(x, y, rx, ry, col, a=0, ox=0, oy=0, al=1):
+        ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+        pts = []
+        for i in range(24):
+            q = i * math.pi / 12
+            px, py = ox + rx * math.cos(q), oy + ry * math.sin(q)
+            pts.append((x + px * ca - py * sa, y + px * sa + py * ca))
+        k.poly(pts, col, alpha=al)
+    def bee(x, y, u, a, al):
+        if u < 2 or al <= 0:
+            return
+        ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+        def P(px, py):
+            return (x + (px * ca - py * sa) * u, y + (px * sa + py * ca) * u)
+        for lx in (-0.5, 0, 0.5):
+            p, q = P(lx, 0.4), P(lx + 0.15, 1.1)
+            k.line(p[0], p[1], q[0], q[1], u * 0.14, "paper", alpha=al)
+        flap = math.sin(t * 6) * 0.05
+        ell(x, y, 0.38 * u, 0.6 * u, "paper", a, -0.3 * u, -(0.8 + flap) * u, al)
+        ell(x, y, 1.08 * u, 0.73 * u, "ink", a, al=al)
+        ell(x, y, u, 0.65 * u, "accent", a, al=al)
+        for sx in (-0.45, 0.1):
+            k.poly([P(sx, -0.57), P(sx + 0.25, -0.62), P(sx + 0.25, 0.62), P(sx, 0.57)], "ink", alpha=al)
+        h = P(1.0, -0.05)
+        k.circle(h[0], h[1], 0.42 * u, "ink", alpha=al)
+        e = P(1.12, -0.15)
+        k.circle(e[0], e[1], 0.11 * u, "paper", alpha=al)
+
+    g = soft(clamp(s))
+    f = soft(clamp(s - 1))
+    d = soft(clamp(s - 2))
+
+    k.line(-80, 90, 450, 30, 48, "third")
+    k.circle(440, 31, 36, "third")
+    ell(-240, 60, 200, 38, "paper")
+
+    h = 1 - g
+    if h > 0.01:
+        pts = [(-240 + 185 * math.cos(math.pi + i * math.pi / 20) * (0.4 + 0.6 * h),
+                65 + 190 * h * math.sin(math.pi + i * math.pi / 20)) for i in range(21)]
+        k.poly(pts, "accent")
+        ell(-300, 65 - 120 * h, 45 * h, 18 * h, "paper", -25)
+
+    big_x = lerp(-280, -230, f)
+    big_y = lerp(lerp(-70, -180, f), 5, d)
+    if d > 0:
+        bee(lerp(-230, -260, d), big_y, 95, 180 * d, 1)
+
+    k.poly([(-440, 60)] + [(-240 - 200 * math.cos(i * math.pi / 20), 60 + 150 * math.sin(i * math.pi / 20)) for i in range(21)] + [(-40, 60)], "third")
+    k.line(-435, 62, -45, 62, 20, "paper")
+
+    if h > 0.01:
+        k.line(-410, 65, -410, 65 + 110 * h, 34 * h, "accent")
+        k.circle(-410, 75 + 110 * h + 4 * math.sin(t * 2), 34 * h, "accent")
+
+    if f > 0:
+        dy = lerp(big_y if s < 2 else -180, 45, soft(clamp(f * 1.5 - 0.5)))
+        ell(-95, dy, 28 * f, 30 * f, "accent")
+        k.poly([(-95 - 22 * f, dy - 14 * f), (-95, dy - 58 * f), (-95 + 22 * f, dy - 14 * f)], "accent")
+        k.circle(-103, dy - 6, 7 * f, "paper")
+
+    if s < 2:
+        for i in range(12):
+            col, row = i % 6, i // 6
+            tx, ty = -350 + 140 * col, -180 + 110 * row
+            x, y = lerp(-240, tx, g), lerp(0, ty, g) + math.sin(t * 2 + i) * 5 * g
+            u = 42 * g
+            al = clamp(g * 3)
+            if i == 6:
+                x, y, u = lerp(x, -230, f), lerp(y, -180, f), lerp(u, 95, f)
+            else:
+                x, y = lerp(x, tx * 1.2, f), lerp(y, -420, f)
+                al *= 1 - f
+            bee(x, y, u, 0, al)
+    elif d <= 0:
+        bee(-230, -180 + math.sin(t * 2) * 6, 95, 0, 1)
+=== jar
+def draw(k, s, t, c):
+    def half(y):
+        w = math.sqrt(max(0, 360 ** 2 - (y - 60) ** 2))
+        return max(w, 200) if y < 60 else w
+
+    level = state(s, [390, -310, 153])
+    if level < 388:
+        ys = [level + (390 - level) * i / 30 for i in range(31)]
+        pts = [(-half(y), y) for y in ys] + [(half(y), y) for y in reversed(ys)]
+        k.poly(pts, "accent")
+        w = half(level)
+        k.line(-w + 20, level + 6 + math.sin(t * 2) * 3, w - 20, level + 6 - math.sin(t * 2) * 3, 16, "paper", alpha=0.6)
+
+    ys = [-320 + 710 * i / 40 for i in range(41)]
+    for side in (-1, 1):
+        for i in range(40):
+            k.line(side * half(ys[i]), ys[i], side * half(ys[i + 1]), ys[i + 1], 26, "paper")
+    k.line(-half(390), 390, half(390), 390, 26, "paper")
+    k.rect(0, -345, 460, 56, "paper", round=28)
+    k.rect(0, -345, 390, 16, "third", round=8)
+    k.line(-290, -10, -300, 110, 28, "paper", alpha=0.55)
+    k.line(-285, 165, -270, 200, 28, "paper", alpha=0.55)
+
+    al = clamp(state(s, [0, 0, 1]) * 1.5 - 0.5)
+    if al > 0:
+        for x, y, side in ((-350, 410, 1), (270, 415, -1), (410, 395, 1)):
+            for lx in (-22, 2, 26):
+                k.line(x + lx, y - 10, x + lx + 8 * side, y - 58 + math.sin(t * 3 + lx) * 3, 10, "paper", alpha=al)
+            k.circle(x - 25 * side, y + 20, 24, "paper", alpha=al)
+            k.rect(x, y, 100, 66, "accent", alpha=al, round=33)
+            k.rect(x - 16 * side, y, 16, 62, "ink", alpha=al)
+            k.rect(x + 14 * side, y, 16, 62, "ink", alpha=al)
+            k.circle(x + 52 * side, y + 3, 25, "third", alpha=al)
+=== globe
+def draw(k, s, t, c):
+    p1 = clamp(s)
+    p2 = clamp(s - 1)
+    tilt1 = 35 * soft(clamp(p2 * 2))
+
+    def pt(a, tilt, rx=420):
+        q, r = math.radians(a), math.radians(tilt)
+        x, y = rx * math.cos(q), 115 * math.sin(q)
+        return (x * math.cos(r) - y * math.sin(r), x * math.sin(r) + y * math.cos(r))
+
+    def loop(p, tilt, front):
+        n = 22
+        for i in range(n):
+            a0 = i / n
+            a1 = min((i + 0.62) / n, p)
+            if a1 <= a0:
+                continue
+            mid = 180 - 360 * (i + 0.31) / n
+            if (math.sin(math.radians(mid)) >= 0) != front:
+                continue
+            prev = pt(180 - 360 * a0, tilt)
+            for j in range(1, 4):
+                cur = pt(180 - 360 * lerp(a0, a1, j / 3), tilt)
+                k.line(prev[0], prev[1], cur[0], cur[1], 28, "accent")
+                prev = cur
+
+    loop(p1, tilt1, False)
+    loop(p2, -35, False)
+
+    k.circle(0, 0, 320, "second")
+    lands = [
+        [(-230, -170), (-130, -250), (-30, -220), (-60, -140), (-10, -90), (-100, -40), (-150, -80), (-240, -90)],
+        [(-90, 30), (10, 50), (50, 110), (0, 170), (-30, 260), (-80, 180), (-120, 90)],
+        [(80, -240), (180, -200), (260, -100), (200, -50), (230, 40), (140, 90), (90, 0), (110, -80), (50, -150)],
+        [(180, 160), (250, 130), (230, 200), (160, 230)]]
+    for land in lands:
+        k.poly(land, "third")
+
+    loop(p1, tilt1, True)
+    loop(p2, -35, True)
+
+    x, y = pt(180 - 360 * p1, tilt1, lerp(340, 420, clamp(p1 * 4)))
+    if p2 > 0:
+        nx, ny = pt(180 - 360 * p2, -35)
+        m = soft(clamp(p2 * 5))
+        x, y = lerp(x, nx, m), lerp(y, ny, m)
+    y += math.sin(t * 3) * 5
+
+    k.circle(x - 18, y - 48, 32, "paper")
+    k.circle(x + 18, y - 46, 26, "paper")
+    k.rect(x, y, 124, 86, "ink", round=43)
+    k.rect(x, y, 106, 68, "accent", round=34)
+    k.rect(x - 18, y, 16, 68, "ink")
+    k.rect(x + 12, y, 16, 68, "ink")
+    k.circle(x + 58, y - 3, 30, "ink")
+    k.circle(x + 66, y - 10, 8, "paper")
+=== flowers
+def draw(k, s, t, c):
+    p = clamp(s)
+
+    def flower(x, y, r, col, turn):
+        if r < 2:
+            return
+        for i in range(6):
+            a = math.radians(i * 60 + turn)
+            k.circle(x + 0.6 * r * math.cos(a), y + 0.6 * r * math.sin(a), 0.4 * r, col)
+        k.circle(x, y, 0.52 * r, col)
+        k.circle(x, y, 0.34 * r, "accent")
+
+    cols = ["paper", "second", "third"]
+    for row in range(7):
+        for col in range(7):
+            if row == 3 and col == 3:
+                continue
+            x = (col - 3) * 140 + (10 if row % 2 else -10)
+            y = (row - 3) * 140
+            far = math.hypot(col - 3, row - 3)
+            q = clamp(p * 2.2 - far * 0.25)
+            if q > 0:
+                flower(x, y, 60 * back(q), cols[(col + 2 * row) % 3], row * 17 + col * 29)
+
+    z = ease_out(p)
+    flower(lerp(0, -10, z), 0, lerp(370, 66, z), "paper", math.sin(t) * 3)
+
+    u = lerp(95, 28, z)
+    x = lerp(0, -10, z)
+    y = math.sin(t * 3) * u * 0.08
+    k.circle(x - 0.35 * u, y - 0.75 * u, 0.5 * u, "paper")
+    k.circle(x + 0.2 * u, y - 0.72 * u, 0.4 * u, "paper")
+    k.rect(x, y, 2.3 * u, 1.55 * u, "ink", round=0.77 * u)
+    k.rect(x, y, 1.95 * u, 1.2 * u, "accent", round=0.6 * u)
+    k.rect(x - 0.35 * u, y, 0.28 * u, 1.2 * u, "ink")
+    k.rect(x + 0.2 * u, y, 0.28 * u, 1.2 * u, "ink")
+    k.circle(x + 1.05 * u, y - 0.05 * u, 0.5 * u, "ink")
+    k.circle(x + 1.2 * u, y - 0.2 * u, 0.12 * u, "paper")
+=== comb
+def draw(k, s, t, c):
+    R = 105
+    p = clamp(s)
+
+    def hexpts(x, y, r):
+        return [(x + r * math.cos(math.radians(60 * i - 90)), y + r * math.sin(math.radians(60 * i - 90))) for i in range(6)]
+
+    cells = []
+    for q in range(-2, 3):
+        for r in range(-2, 3):
+            if abs(q + r) <= 2:
+                ring = max(abs(q), abs(r), abs(q + r))
+                cells.append((math.sqrt(3) * R * (q + r / 2), 1.5 * R * r, ring))
+
+    for x, y, ring in cells:
+        pts = hexpts(x, y, R - 4)
+        for i in range(6):
+            a, b = pts[i], pts[(i + 1) % 6]
+            k.line(a[0], a[1], b[0], b[1], 20, "third")
+
+    for x, y, ring in cells:
+        q = 1 if ring == 0 else soft(clamp(p * 2.4 - (ring - 1) * 1.1 - 0.1))
+        if q > 0:
+            k.poly(hexpts(x, y, (R - 13) * q), "accent")
+            k.line(x - 45 * q, y - 30 * q, x - 45 * q, y + 5 * q, 16 * q, "paper", alpha=0.6 * q)
+
+    y = math.sin(t * 2.5) * 4
+    k.circle(-20, y - 40, 27, "paper")
+    k.circle(12, y - 38, 22, "paper")
+    k.rect(-5, y, 112, 80, "ink", round=40)
+    k.rect(-5, y, 92, 60, "accent", round=30)
+    k.rect(-22, y, 15, 60, "ink")
+    k.rect(6, y, 15, 60, "ink")
+    k.circle(48, y - 3, 27, "ink")
+    k.circle(56, y - 10, 7, "paper")

@@ -1,0 +1,19 @@
+//== NEWPART
+// PART arrow: one arrow from the pump to the boiler's heating coil; settings from, to, bend, colour, until
+const pictureWithoutArrow = picture;
+picture = (g, t) => {
+  pictureWithoutArrow(g, t);
+  const cam = stateOf("camera", t).place, z = cam[2];
+  const shake = Math.sin(t * 45) * 4 * stateOf("machine", t).hum;
+  TABLE.filter(r => r.part === "arrow").forEach(r => {
+    const a = timeOf(r.when), b = timeOf(r.until);
+    if (t < a || t >= b) return;
+    g.at({ x: 540 - cam[0] * z + shake, y: 960 - cam[1] * z, s: z }, g => {
+      g.at({ id: "arrow" }, g => g.arrow(r.from, r.to, { bend: r.bend, draw: ease(t, a, a + (r.secs || 0.6)), color: C[r.colour], w: 22 }));
+    });
+  });
+};
+//== ROWS
+[
+  {"when":"4:shoves","part":"arrow","from":[615,950],"to":[685,690],"bend":60,"colour":"red","secs":0.6,"until":"5"}
+]

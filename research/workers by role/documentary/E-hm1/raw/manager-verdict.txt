@@ -1,0 +1,1 @@
+{"ok":false,"role":"librarian","change":"S1 must show where London is, not world countries: the background country-shapes cannot place London or Pudding Lane for L1, so pick a map background that marks London, or else drop the map shot."}

@@ -1,0 +1,72 @@
+{
+ "title": "hold none",
+ "times": "hold none times.json",
+ "look": {
+  "font": "black",
+  "colours": {
+   "paper": "#F2EEE6",
+   "ink": "#16161A",
+   "accent": "#E5391C",
+   "night": "#12131A",
+   "sun": "#FFC53D"
+  }
+ },
+ "screens": [
+  {
+   "lines": [
+    "It looks like",
+    {
+     "say": "nothing,",
+     "size": "m"
+    },
+    {
+     "say": "nothing,",
+     "size": 110
+    },
+    {
+     "say": "nothing.",
+     "size": 75
+    }
+   ]
+  },
+  {
+   "enter": "clear",
+   "lines": [
+    {
+     "say": "And then",
+     "size": 90
+    },
+    {
+     "say": "it is",
+     "size": 90
+    }
+   ]
+  },
+  {
+   "enter": {
+    "how": "flood",
+    "from": "is",
+    "over": 6
+   },
+   "ground": "accent",
+   "text": "paper",
+   "paint": "burst",
+   "lines": [
+    {
+     "say": "*everything.*",
+     "colour": "paper",
+     "in": "slam"
+    }
+   ],
+   "camera": [
+    {
+     "at": "everything+2",
+     "do": "punch",
+     "power": 0.1,
+     "over": 10
+    }
+   ]
+  }
+ ],
+ "code": "moves.py"
+}

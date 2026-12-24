@@ -1,0 +1,18 @@
+{"source": "Our World in Data, from IEA",
+ "allow": ["6", "5", "50%", "100%"],
+ "beats": [
+ {"line": 1, "paper": "night", "title": "New cars sold in\n*Norway*, 2025", "picture": {"kind": "number", "value": "nor.2025", "unit": "%", "note": "had a plug", "thing": "dot"}},
+ {"line": 1, "from": "new cars", "paper": "night", "title": "2025: almost every\nnew car in *Norway*", "picture": "same"},
+ {"line": 2, "paper": "cream", "title": "*Norway*, 2011", "picture": {"kind": "number", "value": "nor.2011", "unit": "%", "note": "of new cars had a plug", "thing": "dot", "on": "one"}},
+ {"line": 3, "paper": "cream", "title": "*Norway*: new cars\nwith a plug", "picture": {"kind": "line", "hero": "nor", "unit": "%", "top": 100, "ticks": [50, 100], "stops": [{"year": 2011}, {"year": 2013, "on": "first"}, {"year": 2015, "on": "twenty-two", "keep": true}, {"year": 2019, "on": "Fifty-six", "keep": true}, {"year": 2020, "on": "seventy-five", "keep": true}]}},
+ {"line": 4, "paper": "cream", "title": "Slowly, at first", "picture": "same"},
+ {"line": 5, "paper": "cream", "title": "Then it *tipped*", "picture": "same"},
+ {"line": 6, "paper": "black", "title": "*Norway*,\n2020", "picture": {"kind": "line", "hero": "nor", "unit": "%", "top": 100, "ticks": [50, 100], "stops": [{"year": 2020}]}},
+ {"line": 6, "from": "the world was", "paper": "black", "title": "The same year:\nthe world", "picture": {"kind": "line", "hero": "nor", "unit": "%", "top": 100, "ticks": [50, 100], "stops": [{"year": 2020}], "others": ["wrl"]}},
+ {"line": 7, "paper": "black", "title": "And China,\nin 2020?", "picture": {"kind": "number", "value": "chn.2020", "unit": "%", "note": "of new cars in China, 2020", "thing": "dot", "hero": false, "on": "six"}},
+ {"line": 8, "from": "But five", "paper": "slate", "title": "China,\nfive years later", "picture": {"kind": "number", "value": "chn.2025", "unit": "%", "note": "of new cars in China, 2025", "thing": "dot", "hero": false, "on": "fifty-three"}},
+ {"line": 9, "paper": "slate", "title": "*Norway*'s climb", "picture": {"kind": "line", "hero": "nor", "others": ["chn"], "unit": "%", "top": 100, "ticks": [50, 100], "stops": [{"year": 2025}], "marks": [{"kind": "band", "from": 2013, "to": 2019, "text": "6 years", "on": "six", "until": "China needed"}, {"kind": "band", "from": 2020, "to": 2025, "text": "5 years", "on": "five"}]}},
+ {"line": 9, "from": "China needed", "paper": "slate", "title": "China's climb", "picture": "same"},
+ {"line": 10, "paper": "ice", "title": "New cars *sold*,\nnot cars on the road", "picture": {"kind": "number", "value": "nor.2025", "unit": "%", "note": "of new cars sold in Norway", "thing": "dot"}},
+ {"line": 10, "from": "But every", "paper": "night", "title": "*Norway*, 2025:\nnew cars with a plug", "picture": "same"}
+ ]}

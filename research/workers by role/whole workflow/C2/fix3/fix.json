@@ -1,0 +1,22 @@
+{
+ "looked": [
+  "fix:pace"
+ ],
+ "changed": [
+  "pace"
+ ],
+ "named_by_code": [
+  "pace"
+ ],
+ "calls": 1,
+ "dollars": 0.0004,
+ "seconds": 29.0,
+ "length": 61.5,
+ "words_that_moved": 91,
+ "events_moved": 0,
+ "new_faults": [
+  "labels:WORDS:the text \"rumour\" is too small (36, at least 44)"
+ ],
+ "faults_before": 3,
+ "faults_after": 4
+}

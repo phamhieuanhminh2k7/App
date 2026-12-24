@@ -1,0 +1,75 @@
+SUBTITLE CARDS for a 19.5 second video. A transcript of 39 words; each word has an id (w01..w39) and the second it starts. Code writes the card text and the seconds; you only point at ids.
+A card is a run of neighbouring words from ONE sentence, 1 to 2 words. Every word is in exactly one card, in order.
+A card's id is "c" plus the number of its first word (card starting at w07 is c07).
+One stressed word at most per sentence: the word that carries the point.
+Roles: cards owns where each card begins and ends. stress owns the stressed words. holds owns whether a card stays up until the next one.
+Use only ids that are given to you. If something you need is not here, write MISSING: name.
+-----
+YOUR ROLE: cards. You own one thing: how the words are grouped into cards, through the whole video.
+File form (example, the NN values cannot be used):
+{"cards":[{"id":"cNN","from":"wNN","to":"wNN"}]}
+A one-word card has the same id in from and to.
+Break where a speaker would breathe or where the meaning turns; do not leave a lonely small word at the end of a card. A card never joins two sentences. 1 to 2 words.
+Do not write the words, the seconds or any note about your reasons.
+WORDS (id second word), one sentence per block:
+s01:
+w01 0.2 So
+w02 0.5 here's
+w03 0.8 the
+w04 1.0 thing.
+
+s02:
+w05 1.8 Nobody
+w06 2.3 reads
+w07 2.7 the
+w08 2.9 manual.
+
+s03:
+w09 3.9 Not
+w10 4.2 once.
+
+s04:
+w11 5.0 I
+w12 5.2 checked
+w13 5.7 forty
+w14 6.1 houses
+w15 6.7 and
+w16 6.9 found
+w17 7.3 thirty-nine
+w18 8.1 manuals
+w19 8.8 still
+w20 9.2 sealed.
+
+s05:
+w21 10.3 One
+w22 10.6 was
+w23 10.8 under
+w24 11.2 a
+w25 11.4 plant.
+
+s06:
+w26 12.6 The
+w27 12.8 plant
+w28 13.3 was
+w29 13.5 doing
+w30 13.9 great.
+
+s07:
+w31 15.2 Read
+w32 15.6 the
+w33 15.8 manual,
+w34 16.6 or
+w35 16.9 buy
+w36 17.2 a
+w37 17.4 plant.
+
+s08:
+w38 18.4 Your
+w39 18.7 call.
+Answer with only the file.
+
+YOUR FILE AS IT IS:
+{"cards": [{"id": "c01", "from": "w01", "to": "w04"}, {"id": "c05", "from": "w05", "to": "w08"}, {"id": "c09", "from": "w09", "to": "w10"}, {"id": "c11", "from": "w11", "to": "w14"}, {"id": "c15", "from": "w15", "to": "w17"}, {"id": "c18", "from": "w18", "to": "w20"}, {"id": "c21", "from": "w21", "to": "w23"}, {"id": "c24", "from": "w24", "to": "w25"}, {"id": "c26", "from": "w26", "to": "w28"}, {"id": "c29", "from": "w29", "to": "w30"}, {"id": "c31", "from": "w31", "to": "w33"}, {"id": "c34", "from": "w34", "to": "w37"}, {"id": "c38", "from": "w38", "to": "w39"}]}
+
+THE USER'S NOTE: The cards are too long to read on a phone: at most 2 words on a card.
+Change only what this needs, answer with the whole file.

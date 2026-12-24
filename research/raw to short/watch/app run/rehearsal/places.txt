@@ -1,0 +1,30 @@
+32.4 s, 4 pictures, 18.5 events a minute, frame full, skin moxxi, the walk
+PICTURES: in the short | raw seconds | how it comes in | why
+  0.0 -   8.8 | 58.6 - 67.4 | begins | going
+  8.8 -  17.2 | 73.2 - 81.6 | cut | there: the stick
+ 17.2 -  24.4 | 145.4 - 152.6 | cut | she turns round and comes: the first check in
+ 24.4 -  32.4 | 171.6 - 179.6 | cut | resting: she lies down and looks back: the second | closer 1.35
+LAID ON IT
+  0.1 -   3.0 | title | Forest walk / how many check ins?
+  2.0 -  19.1 | count | Check ins 0
+ 11.8 -  15.0 | line | this one needs a review
+ 19.1 -  24.9 | count | Check ins 1
+ 20.7 -  23.4 | line | ok still there
+ 24.9 -  29.8 | count | Check ins 2
+ 26.0 -  29.2 | line | waiting for the slow one
+ 29.8 -  32.4 | final | Final count
+ 30.0 -  32.4 | final | Check ins 2
+THE EDITOR'S WORDS, put into this person's mouth; nobody said or wrote them. To be approved:
+- this one needs a review
+- ok still there
+- waiting for the slow one
+- Forest walk / how many check ins?
+
+CHECK BY NUMBERS
+ok    length 32.4 s, planned 32.4
+ok    no black stretch
+ok    loudest -9 dB, middle -49 dB
+LOOK  the place's sound changes by at most 28 dB at a join
+LOOK  title "how many check ins?" lies partly on the subject at 0.1 s
+LOOK  final "Final count" lies partly on the subject at 29.8 s
+Not looked at by code: whether a written line is true or funny, whether the move is whole, how the sound is.

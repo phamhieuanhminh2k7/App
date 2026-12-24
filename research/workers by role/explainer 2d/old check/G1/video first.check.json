@@ -1,0 +1,61 @@
+{
+ "n": 11,
+ "faults": [
+  {
+   "type": "RUN",
+   "id": "role:room",
+   "msg": "the file of \"room\" throws: does not parse: Unexpected end of input"
+  },
+  {
+   "type": "MISSING",
+   "id": "tank",
+   "msg": "the part \"tank\" is never drawn"
+  },
+  {
+   "type": "MISSING",
+   "id": "bowl",
+   "msg": "the part \"bowl\" is never drawn"
+  },
+  {
+   "type": "MISSING",
+   "id": "pipe",
+   "msg": "the part \"pipe\" is never drawn"
+  },
+  {
+   "type": "FRAME",
+   "id": "person",
+   "msg": "\"person\" leaves the picture at second 0.7 (box x -52..512, y 508..1332)"
+  },
+  {
+   "type": "LOOK",
+   "id": "tapflow",
+   "msg": "\"tapflow\" is another blue, rgb(74,168,234), than the tank water rgb(146,203,242)"
+  },
+  {
+   "type": "ACT",
+   "id": "tankwater",
+   "msg": "line 3 (6-8.4 s, \"Water from the tank pours down into the bowl.\"): the tank water does not go down (by 60 or more)"
+  },
+  {
+   "type": "ACT",
+   "id": "pipewater",
+   "msg": "line 4 (8.8-11.4 s, \"The pipe behind the bowl fills and starts to suck.\"): no water climbs in the pipe"
+  },
+  {
+   "type": "ACT",
+   "id": "flap",
+   "msg": "line 6 (14.3-16.8 s, \"The float drops and opens the tap.\"): the flap is not closed again"
+  },
+  {
+   "type": "ACT",
+   "id": "tankwater",
+   "msg": "line 7 (17.2-19.6 s, \"Water rises, lifts the float, and the tap closes.\"): the tank water does not go up (by 60 or more)"
+  },
+  {
+   "type": "ACT",
+   "id": "float",
+   "msg": "line 7 (17.2-19.6 s, \"Water rises, lifts the float, and the tap closes.\"): the float does not ride up"
+  }
+ ],
+ "summary": "Boxes of the named parts (x0 y0 x1 y1), per second:\ntank: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s - | 17s - | 19.8s -\ntankwater: 1s 465 555 965 865 | 4s 465 555 965 865 | 5.4s 465 555 965 865 | 8s 465 555 965 865 | 11s 465 555 965 865 | 13.5s 465 555 965 865 | 15s 465 555 965 865 | 17s 465 555 965 865 | 19.8s 465 555 965 865\nbowl: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s - | 17s - | 19.8s -\nbowlwater: 1s 475 935 765 1125 | 4s 475 935 765 1125 | 5.4s 475 935 765 1125 | 8s 475 860 765 1125 | 11s 475 860 765 1125 | 13.5s 475 860 765 1125 | 15s 475 935 765 1125 | 17s 475 935 765 1125 | 19.8s 475 935 765 1125\npipe: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s - | 17s - | 19.8s -\npipewater: 1s 660 935 981 1360 | 4s 660 935 981 1360 | 5.4s 660 935 981 1360 | 8s 660 935 981 1360 | 11s 660 935 981 1360 | 13.5s 660 935 981 1360 | 15s 660 935 981 1360 | 17s 660 935 981 1360 | 19.8s 660 935 981 1360\nhandle: 1s 383 623 617 658 | 4s 390 574 604 681 | 5.4s 390 574 604 681 | 8s 383 623 617 658 | 11s 383 623 617 658 | 13.5s 383 623 617 658 | 15s 383 623 617 658 | 17s 383 623 617 658 | 19.8s 383 623 617 658\nchain: 1s 600 635 615 859 | 4s 592 576 628 801 | 5.4s 592 576 676 765 | 8s 605 635 676 765 | 11s 605 635 676 765 | 13.5s 605 635 676 765 | 15s 603 635 615 834 | 17s 600 635 615 859 | 19.8s 600 635 615 859\nflap: 1s 587 842 718 867 | 4s 607 783 718 867 | 5.4s 659 743 718 867 | 8s 659 743 718 867 | 11s 659 743 718 867 | 13.5s 659 743 718 867 | 15s 591 818 718 867 | 17s 587 842 718 867 | 19.8s 587 842 718 867\nfloat: 1s 749 575 919 658 | 4s 749 575 919 658 | 5.4s 749 575 919 658 | 8s 749 586 919 680 | 11s 749 586 919 803 | 13.5s 749 586 919 844 | 15s 749 586 919 838 | 17s 749 586 919 708 | 19.8s 749 575 919 658\ntap: 1s 904 579 1011 623 | 4s 904 579 1011 623 | 5.4s 904 579 1011 623 | 8s 904 579 1011 623 | 11s 904 579 1011 623 | 13.5s 904 579 1011 623 | 15s 904 579 1011 623 | 17s 904 579 1011 623 | 19.8s 904 579 1011 623\ntapflow: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s 904 612 926 809 | 17s 904 612 926 678 | 19.8s -\nperson: 1s -101 511 561 1332 | 4s 8 539 612 1332 | 5.4s 8 537 607 1332 | 8s 75 501 403 1332 | 11s 75 501 403 1332 | 13.5s 75 502 403 1332 | 15s 75 501 403 1332 | 17s 75 501 403 1332 | 19.8s 75 502 403 1332\nlabels: "
+}

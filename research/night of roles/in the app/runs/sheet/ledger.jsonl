@@ -1,0 +1,1 @@
+{"role": "opus_sheet", "model": "opus", "model_ids": ["claude-opus-5-6"], "in": 4288, "out": 2035, "cache_written": 0, "cache_read": 0, "dollars": 0.057852, "seconds": 20.57, "start": 1798119446.82, "try": 1, "ok": true, "error": "", "think": false, "effort": "medium", "plain": false}

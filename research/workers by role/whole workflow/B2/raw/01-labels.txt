@@ -1,0 +1,56 @@
+// labels: written labels and numbers only, top zone (y 90 to 420)
+
+function drawTop(g, t) {
+  // ev_04: "100" over Mia's coins as they go in
+  g.at({ id: "ev_04" }, g => {
+    if (t < S.ev("ev_04") - 0.25) return;
+    const k = land(t, "100");
+    g.text("100", 540, 260, { size: 110, color: S.col.ink, plate: "#fffaf0" });
+  });
+
+  // ev_07: "90" rides on the coins moving toward the bakery
+  g.at({ id: "ev_07" }, g => {
+    if (t < S.ev("ev_07") - 0.25) return;
+    const k = ease(t, S.ev("ev_07"), S.ev("ev_07") + 1.2);
+    g.text("90", mix(540, 860, k), mix(260, 330, k), { size: 110, color: S.col.money, plate: "#fffaf0" });
+  });
+
+  // ev_10: a speech bubble spreads a rumour (one word label)
+  g.at({ id: "ev_10" }, g => {
+    if (t < S.ev("ev_10") - 0.25) return;
+    g.text("RUMOUR", 540, 200, { size: 90, color: S.col.ink, plate: "#fffaf0" });
+  });
+
+  // ev_15: headline NEWS pops up
+  g.at({ id: "ev_15" }, g => {
+    if (t < S.ev("ev_15") - 0.25) return;
+    const k = pop(t, S.ev("ev_15"));
+    g.text("NEWS", 540, 200, { size: 150, color: S.col.bank, plate: "#fffaf0" });
+  });
+
+  // ev_18: a label for the failure
+  g.at({ id: "ev_18" }, g => {
+    if (t < S.ev("ev_18") - 0.25) return;
+    g.text("FAILS", 540, 200, { size: 130, color: S.col.mia, plate: "#fffaf0" });
+  });
+
+  // ev_19: label for the state repayment
+  g.at({ id: "ev_19" }, g => {
+    if (t < S.ev("ev_19") - 0.25) return;
+    g.text("LIMIT", 540, 200, { size: 110, color: S.col.money, plate: "#fffaf0" });
+  });
+
+  // ev_20: label for the central bank loan
+  g.at({ id: "ev_20" }, g => {
+    if (t < S.ev("ev_20") - 0.25) return;
+    g.text("CENTRAL BANK", 540, 200, { size: 90, color: S.col.bankDark, plate: "#fffaf0" });
+  });
+
+  // ev_22: label for safety
+  g.at({ id: "ev_22" }, g => {
+    if (t < S.ev("ev_22") - 0.25) return;
+    g.text("SAFE", 540, 200, { size: 130, color: S.col.money, plate: "#fffaf0" });
+  });
+}
+
+function draw(g, t) {}

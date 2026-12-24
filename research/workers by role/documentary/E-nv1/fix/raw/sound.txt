@@ -1,0 +1,1 @@
+{"sounds":[{"res":"sound-pencil-writing","at":4.0,"for":"T1"},{"res":"sound-camera-shutter","at":16.69,"for":"T2"},{"res":"sound-pencil-writing","at":14.0,"for":"T3"}],"music":null,"missing":["fire crackle sound for 3.5 s (no fire sound in the database)","music: music-baroque-strings has RIGHTS 'licence not stated', so it is not allowed"]}

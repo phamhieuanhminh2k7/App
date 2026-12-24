@@ -1,0 +1,20 @@
+```js
+function draw(g, t) {
+  const P = S.geo.person;
+  const hand = S.pushPoint(S.handleTurn(t));
+  const arrive = 60 * (1 - sm(t, 0.3, 2.6));
+  man(g, {
+    id: "person",
+    x: P.x + arrive,
+    y: P.y,
+    h: P.h,
+    turn: P.turn,
+    shirt: S.col.shirt,
+    hair: "#3b2a20",
+    skin: "#f1c9a5",
+    style: "short",
+    face: { mood: ["calm", "happy", sm(t, 11.8, 12.6)] },
+    do: [point(sm(t, 2.8, 3.2) - sm(t, 5.6, 5.9), hand)]
+  });
+}
+```

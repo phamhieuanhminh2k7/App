@@ -1,0 +1,1 @@
+{"ok": false, "role": "pot", "change": "Fix the crash \"__d is not a function\" by removing or defining every __d call (0 throws across all 20.0 s), so that the background and product (at least 350 high) draw from 0.0 s and the other layers can render."}

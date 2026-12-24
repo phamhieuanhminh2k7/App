@@ -1,0 +1,1 @@
+show: line 5: show must hold 'gate'

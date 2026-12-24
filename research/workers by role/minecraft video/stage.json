@@ -1,0 +1,338 @@
+{
+ "lines": [
+  {
+   "n": 1,
+   "on": [
+    "tom",
+    "karl"
+   ],
+   "size": "wide",
+   "event": [],
+   "do": [
+    {
+     "who": "tom",
+     "act": "stand"
+    },
+    {
+     "who": "karl",
+     "act": "stand"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "on": [
+    "tom",
+    "karl"
+   ],
+   "size": "close",
+   "event": [],
+   "do": [
+    {
+     "who": "tom",
+     "act": "face",
+     "to": "karl"
+    },
+    {
+     "who": "karl",
+     "act": "face",
+     "to": "tom"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "on": [
+    "middle"
+   ],
+   "size": "wide",
+   "event": [],
+   "do": [
+    {
+     "who": "sarge",
+     "act": "stand"
+    },
+    {
+     "who": "otto",
+     "act": "stand"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "on": [
+    "middle"
+   ],
+   "size": "medium",
+   "event": [
+    "snow"
+   ],
+   "do": []
+  },
+  {
+   "n": 5,
+   "on": [
+    "karl",
+    "otto"
+   ],
+   "size": "close",
+   "event": [
+    "trees_light"
+   ],
+   "do": [
+    {
+     "who": "karl",
+     "act": "hold",
+     "item": "spruce_sapling"
+    },
+    {
+     "who": "otto",
+     "act": "hold",
+     "item": "torch"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "on": [
+    "karl",
+    "tom"
+   ],
+   "size": "medium",
+   "event": [],
+   "do": [
+    {
+     "who": "karl",
+     "act": "wave"
+    },
+    {
+     "who": "tom",
+     "act": "wave"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "on": [
+    "middle"
+   ],
+   "size": "wide",
+   "event": [],
+   "do": [
+    {
+     "who": "tom",
+     "act": "walk",
+     "to": "mid_w1"
+    },
+    {
+     "who": "karl",
+     "act": "walk",
+     "to": "mid_e1"
+    },
+    {
+     "who": "sarge",
+     "act": "walk",
+     "to": "mid_w2"
+    },
+    {
+     "who": "otto",
+     "act": "walk",
+     "to": "mid_e2"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "on": [
+    "tom",
+    "karl"
+   ],
+   "size": "close",
+   "event": [],
+   "do": [
+    {
+     "who": "tom",
+     "act": "shake",
+     "to": "karl"
+    },
+    {
+     "who": "karl",
+     "act": "shake",
+     "to": "tom"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "on": [
+    "tom",
+    "karl",
+    "sarge",
+    "otto"
+   ],
+   "size": "medium",
+   "event": [],
+   "do": [
+    {
+     "who": "tom",
+     "act": "give",
+     "item": "paper",
+     "to": "karl"
+    },
+    {
+     "who": "karl",
+     "act": "give",
+     "item": "cocoa_beans",
+     "to": "tom"
+    },
+    {
+     "who": "sarge",
+     "act": "give",
+     "item": "gold_nugget",
+     "to": "otto"
+    },
+    {
+     "who": "otto",
+     "act": "give",
+     "item": "bread",
+     "to": "sarge"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "on": [
+    "tom",
+    "karl"
+   ],
+   "size": "close",
+   "event": [
+    "crosses"
+   ],
+   "do": [
+    {
+     "who": "tom",
+     "act": "walk",
+     "to": "grave_w"
+    },
+    {
+     "who": "karl",
+     "act": "walk",
+     "to": "grave_e"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "on": [
+    "sarge",
+    "otto"
+   ],
+   "size": "wide",
+   "event": [
+    "ball"
+   ],
+   "do": [
+    {
+     "who": "sarge",
+     "act": "kick",
+     "to": "otto"
+    },
+    {
+     "who": "otto",
+     "act": "kick",
+     "to": "sarge"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "on": [
+    "sarge",
+    "otto"
+   ],
+   "size": "medium",
+   "event": [],
+   "do": [
+    {
+     "who": "sarge",
+     "act": "stand"
+    },
+    {
+     "who": "otto",
+     "act": "stand"
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "on": [
+    "tom",
+    "karl"
+   ],
+   "size": "close",
+   "event": [],
+   "do": [
+    {
+     "who": "tom",
+     "act": "crouch"
+    },
+    {
+     "who": "karl",
+     "act": "crouch"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "on": [
+    "middle"
+   ],
+   "size": "wide",
+   "event": [],
+   "do": [
+    {
+     "who": "tom",
+     "act": "walk",
+     "to": "brit_a"
+    },
+    {
+     "who": "karl",
+     "act": "walk",
+     "to": "ger_a"
+    },
+    {
+     "who": "sarge",
+     "act": "walk",
+     "to": "brit_b"
+    },
+    {
+     "who": "otto",
+     "act": "walk",
+     "to": "ger_b"
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "on": [
+    "tom",
+    "karl"
+   ],
+   "size": "close",
+   "event": [],
+   "do": [
+    {
+     "who": "tom",
+     "act": "face",
+     "to": "karl"
+    },
+    {
+     "who": "karl",
+     "act": "face",
+     "to": "tom"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"changes": [{"kind": "speed", "target": "thing", "name": "giant word", "moments": [6], "how": "slower", "amount": "little", "word": null, "text": null, "old": null, "state": null}], "assumed": "The jumpiness is the motion of the giant 'bottleneck' word in moment 6, so its speed should be reduced slightly."}

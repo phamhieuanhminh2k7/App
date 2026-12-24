@@ -1,0 +1,142 @@
+[
+ {
+  "id": "ev_01",
+  "line": 1,
+  "word": "vanish",
+  "owner": "money",
+  "what": "Mia's coin pile shakes and starts to fade at its edges."
+ },
+ {
+  "id": "ev_02",
+  "line": 1,
+  "word": "scared",
+  "owner": "people",
+  "what": "Neighbours turn toward Mia, looking worried and whispering."
+ },
+ {
+  "id": "ev_03",
+  "line": 2,
+  "word": "100",
+  "owner": "money",
+  "what": "One coin stack of 100 slides through the bank's door."
+ },
+ {
+  "id": "ev_04",
+  "line": 2,
+  "word": "10",
+  "owner": "bank",
+  "what": "The stack splits: 10 stays inside the visible cash store."
+ },
+ {
+  "id": "ev_05",
+  "line": 3,
+  "word": "money",
+  "owner": "money",
+  "what": "The coins leave the bank's cash store and travel right toward a house."
+ },
+ {
+  "id": "ev_06",
+  "line": 3,
+  "word": "house",
+  "owner": "money",
+  "what": "A house appears on the right and the coins settle inside it, stuck there."
+ },
+ {
+  "id": "ev_07",
+  "line": 4,
+  "word": "few",
+  "owner": "people",
+  "what": "Only two or three people walk up to the bank door."
+ },
+ {
+  "id": "ev_08",
+  "line": 5,
+  "word": "quickly",
+  "owner": "money",
+  "what": "Loan coins stay locked in houses and shops, with a blocked return arrow."
+ },
+ {
+  "id": "ev_09",
+  "line": 6,
+  "word": "rumour",
+  "owner": "labels",
+  "what": "The written word RUMOUR appears in the top band."
+ },
+ {
+  "id": "ev_10",
+  "line": 6,
+  "word": "enough",
+  "owner": "bank",
+  "what": "The visible cash store shrinks, looking low."
+ },
+ {
+  "id": "ev_11",
+  "line": 7,
+  "word": "queue",
+  "owner": "people",
+  "what": "A long queue of people forms from the door downward-left."
+ },
+ {
+  "id": "ev_12",
+  "line": 8,
+  "word": "first",
+  "owner": "money",
+  "what": "The first person in line receives a full coin stack."
+ },
+ {
+  "id": "ev_13",
+  "line": 8,
+  "word": "nothing",
+  "owner": "people",
+  "what": "Later people in line reach the door with empty hands."
+ },
+ {
+  "id": "ev_14",
+  "line": 8,
+  "word": "hurries",
+  "owner": "people",
+  "what": "The whole queue speeds up and pushes forward."
+ },
+ {
+  "id": "ev_15",
+  "line": 9,
+  "word": "join",
+  "owner": "people",
+  "what": "More people from the side step into the queue."
+ },
+ {
+  "id": "ev_16",
+  "line": 10,
+  "word": "loss",
+  "owner": "money",
+  "what": "A house or shop is hurriedly sold and returns a visibly smaller coin stack than its loan."
+ },
+ {
+  "id": "ev_17",
+  "line": 10,
+  "word": "fail",
+  "owner": "bank",
+  "what": "The cash store empties and the bank's door shuts."
+ },
+ {
+  "id": "ev_18",
+  "line": 11,
+  "word": "limit",
+  "owner": "labels",
+  "what": "The label INSURED UP TO A LIMIT appears in the top band."
+ },
+ {
+  "id": "ev_19",
+  "line": 11,
+  "word": "central",
+  "owner": "money",
+  "what": "A central bank block appears and sends cash back into the bank."
+ },
+ {
+  "id": "ev_20",
+  "line": 12,
+  "word": "stay",
+  "owner": "money",
+  "what": "Mia's coin pile turns solid again and sits safely back in the bank."
+ }
+]

@@ -1,0 +1,11 @@
+FILE look.js (plain JavaScript, no imports, canvas 2D context calls only). It must define module.exports with exactly:
+module.exports = {
+  drawRoom(ctx, room) {},        // room = {id,name,x,y,w,h} in world units; floor, walls, and write room.name with fillText
+  drawCorridor(ctx, c) {},       // c = {x,y,w,h}
+  drawCrew(ctx, color, phase, facing) {},  // origin is the centre of the crew member; fits radius 40; fill with color; phase = walking seconds (0 = standing); facing = 1 right, -1 left
+  drawBody(ctx, color) {},       // the dead body, at origin, fill with color
+  drawTaskBar(ctx, progress) {}, // origin is the crew member; progress 0..1
+  drawVotes(ctx, count) {},      // origin is the voted crew member; count vote marks above him
+  drawLabel(ctx, text, x, y, size) {}  // screen pixels; write text centred with fillText
+};
+Draw only with your own simple shapes. Do not copy any game's art.

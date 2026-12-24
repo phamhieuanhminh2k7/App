@@ -1,0 +1,3 @@
+```json
+{"changes": [{"kind": "idea", "target": "thing", "name": "desk-with-computer", "moments": [20], "how": "another picture for this place", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The user wants a different picture to replace the desk-with-computer picture shown at the top during moment 20."}
+```

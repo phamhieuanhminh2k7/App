@@ -1,0 +1,1 @@
+{"7":{"in":"cut"},"9":{"a":"punch_in","obj":null,"big":null,"slant":null,"in":"cut"},"11":{"a":"punch_in","obj":null,"big":null,"slant":53,"in":"cut"},"12":{"big":61,"slant":60,"in":"blur"},"15":{"a":"big_word","obj":null,"big":76,"slant":null,"in":"flash"},"16":{"big":80,"slant":null,"in":"whip"}}

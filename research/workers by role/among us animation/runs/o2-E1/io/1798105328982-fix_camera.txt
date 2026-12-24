@@ -1,0 +1,61 @@
+### PROMPT
+YOUR ROLE: camera. You keep the CAMERA for the whole video.
+You write: camera.json.
+
+A NOTE FROM THE USER (it overrides the order): The POWER room (where the kill happens) must now lie in the RIGHT half of the map, not the left. Everything else of the story stays.
+Because of it map.json changed. OLD map.json:
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":150,"w":600,"h":500},
+  {"id":"power","name":"POWER","x":150,"y":1000,"w":600,"h":500},
+  {"id":"lab","name":"LAB","x":1250,"y":1000,"w":600,"h":500},
+  {"id":"engine","name":"ENGINE","x":150,"y":1950,"w":600,"h":500},
+  {"id":"store","name":"STORE","x":1250,"y":1950,"w":600,"h":500}
+ ],
+ "corridors":[
+  {"id":"door","x":660,"y":1170,"w":200,"h":160},
+  {"id":"c_mid","x":770,"y":1170,"w":570,"h":160},
+  {"id":"c_spine","x":920,"y":560,"w":160,"h":1720},
+  {"id":"c_low","x":660,"y":2120,"w":680,"h":160}
+ ],
+ "vents":[
+  {"room":"power","x":250,"y":1400},
+  {"room":"engine","x":300,"y":2300}
+ ]}
+
+NEW map.json:
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":150,"w":600,"h":500},
+  {"id":"power","name":"POWER","x":1250,"y":1000,"w":600,"h":500},
+  {"id":"lab","name":"LAB","x":150,"y":1000,"w":600,"h":500},
+  {"id":"engine","name":"ENGINE","x":150,"y":1950,"w":600,"h":500},
+  {"id":"store","name":"STORE","x":1250,"y":1950,"w":600,"h":500}
+ ],
+ "corridors":[
+  {"id":"door","x":1140,"y":1170,"w":200,"h":160},
+  {"id":"c_mid","x":660,"y":1170,"w":570,"h":160},
+  {"id":"c_spine","x":920,"y":560,"w":160,"h":1720},
+  {"id":"c_low","x":660,"y":2120,"w":680,"h":160}
+ ],
+ "vents":[
+  {"room":"power","x":1750,"y":1400},
+  {"room":"engine","x":300,"y":2300}
+ ]}
+
+
+Your present file(s):
+--- camera.json ---
+{"keys":[{"t":0,"x":1000,"y":1300,"zoom":0.5},{"t":1.5,"x":1000,"y":1300,"zoom":0.5},{"t":4.5,"x":1600,"y":1250,"zoom":1.2},{"t":6.6,"x":1600,"y":1250,"zoom":1.2},{"t":8.0,"x":450,"y":1250,"zoom":1.1},{"t":14.2,"x":450,"y":1250,"zoom":1.1},{"t":15.0,"x":1000,"y":400,"zoom":1.2},{"t":20,"x":1000,"y":400,"zoom":1.2}]}
+
+
+A CODE CHECK FOUND these faults in your file(s). Repair every one and keep the rest as it is:
+- [camera.json] at the kill t=10.0 someone at (1470,1250) is off screen; the camera looks at (450,1250) zoom 1.10
+- [camera.json] at the report t=14.0 someone at (1500,1250) is off screen; the camera looks at (450,1250) zoom 1.10
+- [camera.json] at the task t=6.2 someone at (450,1250) is off screen; the camera looks at (1600,1250) zoom 1.20
+- [camera.json] at t=8.0 red at (1470,1250) is not followed (view (450,1250) zoom 1.10; from 8 to 11.4 red on screen, zoom 0.8 or more)
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: camera.json. No other text.
+### ANSWER
+=== FILE camera.json
+{"keys":[{"t":0,"x":1000,"y":1300,"zoom":0.5},{"t":1.5,"x":1000,"y":1300,"zoom":0.5},{"t":4.5,"x":1025,"y":1250,"zoom":0.9},{"t":6.6,"x":1025,"y":1250,"zoom":0.9},{"t":8.0,"x":1550,"y":1300,"zoom":1.0},{"t":14.2,"x":1550,"y":1300,"zoom":1.0},{"t":15.0,"x":1000,"y":400,"zoom":1.2},{"t":20,"x":1000,"y":400,"zoom":1.2}]}

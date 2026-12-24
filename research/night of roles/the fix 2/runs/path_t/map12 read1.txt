@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "add", "items": ["i1"], "how": "a little truck carrying water going up the tunnel", "amount": "little", "when": "moment", "word": "tunnels", "old": null, "text": "a little truck carrying water going up the tunnel"} ], "assumed": "The truck should appear on the map at the moment the tunnel is mentioned."}

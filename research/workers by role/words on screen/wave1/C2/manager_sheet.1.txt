@@ -1,0 +1,7 @@
+{"colours":{"paper":"#FFF4DC","ink":"#14213D","rust":"#9C2A00","navy":"#0F1B33","white":"#FFFFFF","gold":"#FFC933","crimson":"#8E1B10","lemon":"#FFE45C"},
+"sets":{"A":{"ground":"paper","text":"ink","accent":"rust"},"B":{"ground":"navy","text":"white","accent":"gold"},"C":{"ground":"crimson","text":"white","accent":"lemon"}},
+"screens":["1 Save one coin today.","2 Tomorrow, two.","3 Then four.","4 It feels like nothing.","5 But keep doubling.","6 On day ten you add 512 coins.","7 On day twenty, over half a million.","8 Your room is full.","9 Doubling is not slow.","10 It only looks slow.","11 Until it explodes."],
+"grounds":{"A":[1,2,3,4],"B":[5,6,7,8],"C":[9,10,11]},
+"hero":"explodes",
+"shapes":{"1":"one circle (coin), accent","2":"row of 2 dots, accent","3":"row of 4 dots, accent","6":"bar, accent","8":"large block, accent"},
+"rules":"One screen per sentence. Big words use accent; others use text. Shapes never overlap words. Screens 5, 11 need an act or mark. Neighbouring screens never share a MOVE."}

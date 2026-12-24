@@ -1,0 +1,27 @@
+{
+ "name": "a4",
+ "note": "move",
+ "who": "haiku look",
+ "answers": [
+  "ask",
+  "files"
+ ],
+ "retries": 0,
+ "question": "Which words does the boiler cover, and how far left should it move? At second 23 the only word on screen is \"tiny sensor\", and the boiler doesn't overlap it.",
+ "dollars": 0.00312,
+ "seconds": 16.1,
+ "calls": 2,
+ "sonnet_dollars": 0,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [
+  "heat"
+ ],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 59,
+ "did": {
+  "moved_x_at_23": -182,
+  "mean_x": -152
+ }
+}

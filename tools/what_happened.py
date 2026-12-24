@@ -15,7 +15,8 @@ def main():
     for l in open(path, encoding="utf-8"):
         try: o = json.loads(l)
         except ValueError: continue
-        w, at, v = o["what"], o["at"][11:16], o.get("video") or ""
+        w, at, v = o["what"], o.get("at"), o.get("video") or ""
+        at = at[11:16] if isinstance(at, str) and len(at) >= 16 else " " * 5      # older lines of a run have no time
         if g.video.lower() not in v.lower(): continue
         if w == "claude":
             for c in o.get("says") or []:

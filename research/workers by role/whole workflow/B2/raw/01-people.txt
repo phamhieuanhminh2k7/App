@@ -1,0 +1,107 @@
+```js
+function draw(g, t) {
+  const mia = path(t, 720,
+    [0, 200],
+    [at("ev_03") || line(2).s, 520],
+    [line(7).s, 1120],
+    [line(8).s, 1120, -1]);
+
+  // Mia: consistent outfit, face changes by line
+  const miaMood = t < line(2).s ? "calm"
+    : t < line(6).s ? "happy"
+    : t < line(7).s ? "worried"
+    : t < line(9).s ? "scared"
+    : t < line(13).s ? "worried"
+    : "calm";
+
+  man(g, {
+    id: "mia",
+    go: mia,
+    y: 1330,
+    h: 330,
+    shirt: "#e2553d",
+    hair: "#3a2a20",
+    skin: "#f1c9a5",
+    style: "long",
+    face: { mood: miaMood }
+  });
+
+  // Queue: starts at the door, runs rightward, joins from line 7
+  const queueFrom = line(7).s;
+  const queueCount = 5;
+  g.at({ id: "ev_12" }, g => {
+    for (let i = 0; i < queueCount; i++) {
+      const k = ease(t, queueFrom + i * 0.25, queueFrom + i * 0.25 + 0.6);
+      const x = S.door.x + 110 + i * 130;
+      const h = 260 + (i % 3) * 20;
+      if (k <= 0 && t < queueFrom) continue;
+      man(g, {
+        id: "person" + i,
+        x: x,
+        y: 1300,
+        h: h,
+        shirt: S.col.people,
+        hair: "#2a2a2a",
+        skin: "#e8b990",
+        style: "short",
+        face: { mood: i === 0 ? "happy" : "calm" }
+      });
+    }
+  });
+
+  // Line 8: front of queue receives coins, back gets empty hands
+  g.at({ id: "ev_13" }, g => {
+    const k = ease(t, line(8).s, line(8).e);
+    if (k <= 0) return;
+    man(g, {
+      id: "front",
+      x: S.door.x + 110,
+      y: 1300,
+      h: 280,
+      shirt: S.col.people,
+      hair: "#2a2a2a",
+      skin: "#e8b990",
+      style: "short",
+      do: [cheer(k, t)],
+      face: { mood: "happy" }
+    });
+  });
+
+  // Line 9: crowd rushes forward
+  g.at({ id: "ev_14" }, g => {
+    const k = ease(t, line(9).s, line(9).e);
+    for (let i = 0; i < 4; i++) {
+      const x = S.door.x + 100 + i * 120 - k * 80;
+      man(g, {
+        id: "rush" + i,
+        x: x,
+        y: 1300,
+        h: 290,
+        shirt: S.col.people,
+        hair: "#2a2a2a",
+        skin: "#e8b990",
+        style: "short",
+        do: [push(k, t)],
+        face: { mood: "scared" }
+      });
+    }
+  });
+
+  // Line 13: Mia home, calm; queue gone
+  g.at({ id: "ev_21" }, g => {
+    const k = ease(t, line(13).s - 0.5, line(13).s);
+    if (k <= 0) return;
+    man(g, {
+      id: "home",
+      x: 760,
+      y: 1330,
+      h: 330,
+      shirt: "#e2553d",
+      hair: "#3a2a20",
+      skin: "#f1c9a5",
+      style: "long",
+      face: { mood: "calm" }
+    });
+  });
+}
+```

@@ -1,0 +1,35 @@
+SHEET (only these names exist).
+The video: 60 s. THE ONE THING: the thief takes the painting from the archive and hands it to the lookout at the front door before the guards see.
+Rooms: archive, gallery, library, sculpture, office, entrance. Doors (you never write them; the program walks through them): entrance-office, office-library, library-archive, library-sculpture, sculpture-entrance, sculpture-gallery, archive-gallery, entrance-outside.
+Places you may say in "to": a room name; "painting" (in front of the painting); "front_door" (outside, where the lookout waits); "handover" (inside the front door, beside the lookout); "street" (outside, far end).
+People: guard_blue (starts in office), guard_green (starts in sculpture), thief (starts at street), lookout (starts at street), cat (starts in archive). The painting hangs in the archive.
+The program does by itself: the paths, the doors, keeping the thief out of the cameras (he waits), the clock, the camera movement, the subtitles.
+NARRATOR:
+1. 0-4.5 s: "Eleven o'clock. The museum is shut, and two guards are on their rounds."
+2. 4.5-9 s: "The blue guard sets off from the office, toward the library."
+3. 9-13.5 s: "The green guard watches the sculpture room."
+4. 13.5-18 s: "Outside the front door, the lookout takes up her post."
+5. 18-23 s: "At half past eleven, the thief slips into the entrance hall."
+6. 23-28 s: "He waits for the camera to turn, then moves on to the sculpture room."
+7. 28-33 s: "A cat wanders out of the archive. Nobody asked the cat."
+8. 33-38 s: "Midnight. The thief reaches the archive, where the painting hangs."
+9. 38-43 s: "He lifts it off the wall."
+10. 43-48 s: "The blue guard hears something and turns back."
+11. 48-53 s: "The thief carries the painting down, room by room."
+12. 53-57 s: "He hands it to the lookout at the front door."
+13. 57-60 s: "The guards find an empty frame. The cat knows nothing."
+
+YOU MAKE: who walks where and when, what the camera shows, and who holds the painting.
+What each line means, row by row:
+1: both guards walk (a move each inside 0-4.5, to a room). 2: guard_blue office -> library inside 4.5-9. 3: guard_green is in sculpture during 9-13.5 (a move inside sculpture is fine: "to":"sculpture"). 4: lookout walks street -> front_door inside 13.5-18. 5: thief street -> entrance inside 18-23. 6: thief entrance -> sculpture inside 23-28. 7: cat archive -> another room inside 28-33. 8: thief -> painting inside 33-38. 9: the thief takes the painting between 38 and 43 (painting row). 10: guard_blue walks a long way (to another room) inside 43-48. 11: thief (with the painting) walks to the entrance inside 48-53, from another room. 12: thief -> handover inside 53-55; the lookout takes the painting between 55 and 57. 13: a guard -> archive, arriving by 60 (start it early enough: a walk of one room takes 2 s or more, two rooms 4 s or more).
+Also keep every gap short: somebody walks at all times (no pause of everybody over 4 s). A walk takes 2 s or more. A person cannot have two moves at the same time.
+"show": for each line 1..13, the names the line speaks of (from guard_blue, guard_green, thief, lookout, cat, painting).
+ANSWER WITH ONE JSON OBJECT ONLY:
+{"moves":[{"who":"guard_blue","start":0.0,"end":4.5,"to":"office"},...],"painting":[{"t":39.0,"holder":"thief"},{"t":55.5,"holder":"lookout"}],"show":{"1":["guard_blue","guard_green"],...,"13":[...]},"note":""}
+Check your answer against every rule before you give it.
+
+YOUR EARLIER ANSWER:
+{"moves":[{"who":"guard_blue","start":0.0,"end":4.5,"to":"office"},{"who":"guard_green","start":0.0,"end":4.5,"to":"sculpture"},{"who":"guard_blue","start":4.5,"end":9.0,"to":"library"},{"who":"guard_green","start":9.0,"end":13.5,"to":"sculpture"},{"who":"lookout","start":13.5,"end":18.0,"to":"front_door"},{"who":"guard_green","start":13.5,"end":18.0,"to":"library"},{"who":"thief","start":18.0,"end":23.0,"to":"entrance"},{"who":"thief","start":23.0,"end":28.0,"to":"sculpture"},{"who":"cat","start":28.0,"end":33.0,"to":"library"},{"who":"thief","start":33.0,"end":38.0,"to":"painting"},{"who":"guard_green","start":38.0,"end":43.0,"to":"library"},{"who":"thief","start":43.0,"end":48.0,"to":"sculpture"},{"who":"guard_blue","start":43.0,"end":48.0,"to":"office"},{"who":"thief","start":48.0,"end":53.0,"to":"entrance"},{"who":"thief","start":53.0,"end":55.0,"to":"handover"},{"who":"guard_blue","start":49.0,"end":57.0,"to":"gallery"},{"who":"guard_green","start":52.0,"end":57.0,"to":"gallery"}],"painting":[{"t":39.0,"holder":"thief"},{"t":55.5,"holder":"lookout"}],"show":{"1":["guard_blue","guard_green"],"2":["guard_blue"],"3":["guard_green"],"4":["lookout"],"5":["thief"],"6":["thief"],"7":["cat"],"8":["thief","painting"],"9":["thief","painting"],"10":["guard_blue"],"11":["thief","painting"],"12":["thief","lookout","painting"],"13":["guard_blue","guard_green","cat","painting"]},"note":""}
+
+THE USER ASKS FOR A CHANGE: The painting hangs in the Archive now, not the Gallery (at x 250, y 345). Narrator line 8 now says "Midnight. The thief reaches the archive, where the painting hangs." The thief takes it from there, and it is there that a guard finds the empty frame.
+Change only what this needs; every other row stays letter for letter. Answer with the whole JSON object.

@@ -1,0 +1,29 @@
+{
+ "lines": [
+  {
+   "text": "Norway's new cars in twenty twenty-five: ninety-seven in every hundred had a plug.",
+   "s": 0.3,
+   "e": 5.0
+  },
+  {
+   "text": "Ten years ago it was twenty-two in every hundred.",
+   "s": 5.5,
+   "e": 9.0
+  },
+  {
+   "text": "By twenty twenty it was seventy-five.",
+   "s": 9.3,
+   "e": 12.0
+  },
+  {
+   "text": "China was at fifty-three; the world at twenty-five.",
+   "s": 12.5,
+   "e": 15.5
+  },
+  {
+   "text": "Norway leads: ninety-seven, against twenty-five worldwide.",
+   "s": 16.0,
+   "e": 18.4
+  }
+ ]
+}

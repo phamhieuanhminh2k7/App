@@ -1,0 +1,46 @@
+JOB: a 60 second upright animation, a heist in a museum seen as a floor plan. You write only DATA. Code walks the figures through the doors, times the walks, sweeps the cameras, runs the clock and draws.
+
+ROOMS AND THEIR SPOTS (only these spot names exist)
+gallery: painting, g_mid, g_side, g_east
+sculpture: s_mid, s_plinth
+hall: h_mid, h_west
+office: o_mid, o_desk
+storage: st_door, st_mid, st_crates
+lobby: l_mid, l_desk
+alley (outside): a_top, a_door, a_van
+DOORS: gallery-sculpture, gallery-hall, sculpture-office, hall-office, hall-storage, office-lobby, storage-lobby, storage-alley (st_door and a_door are the two sides of the loading door).
+
+FIGURES AND START SPOTS: guard1 h_mid, guard2 o_mid, thief a_van, lookout a_top, cat s_plinth.
+A walk from one room into the next takes 2 to 4 seconds; two rooms away takes 5 to 7.
+
+NARRATOR (seconds) -> what must be seen inside those seconds
+1  0.5-4.5   "At eleven, the museum is quiet, and two guards walk their rounds." -> guard1 and guard2 are both walking for at least 1.5 s
+2  5.0-9.0   "Outside, by the loading door, a lookout waits in the alley." -> lookout arrives at an alley spot
+3  9.5-14.0  "The thief slips in through the storage room." -> thief arrives at a storage spot
+4  14.5-19.0 "Guard one leaves the hall for the office." -> guard1 is in the hall, then arrives at an office spot
+5  19.5-23.5 "The thief crosses the hall to the gallery." -> thief arrives at a gallery spot
+6  24.0-28.0 "At eleven twenty, the painting comes off the wall." -> thief takes the painting (standing at spot painting)
+7  28.5-32.5 "A cat wakes in the sculpture room and wanders in." -> cat arrives at a gallery spot
+8  33.0-37.0 "The thief freezes. The cat stares." -> thief does not move at all; cat is in the gallery
+9  37.5-42.0 "Guard two is coming through the sculpture room." -> guard2 arrives at a sculpture spot
+10 42.5-46.5 "The thief runs back through the hall." -> thief arrives at a hall spot
+11 47.0-51.0 "At the loading door, the painting changes hands." -> thief gives the painting to lookout
+12 51.5-55.5 "At eleven forty, guard two finds the empty wall." -> guard2 arrives at spot painting
+13 56.0-59.5 "Only the cat saw who did it." -> cat walks for at least 1 s
+
+RULES
+- A guard is never in the same room as the thief, not even walking through.
+- Two figures never stand on the same spot or closer than one step apart (st_door and a_door facing each other is fine).
+- A walk must be possible: a figure cannot leave for the next spot before it has arrived at the last one.
+- Something walks or the view changes at least every 4 seconds.
+- To give the painting, giver and taker stand at most across one door from each other (st_door and a_door).
+
+FILE FORM (answer with only this JSON; NN and XXX are not usable values)
+{"moves":[{"who":"XXX","at":NN,"spot":"XXX"}],
+ "grab":[{"who":"XXX","at":NN,"act":"take"},{"who":"XXX","at":NN,"act":"give","to":"XXX"}],
+ "view":[{"at":NN,"follow":"XXX","zoom":NN}],
+ "words":[{"line":NN,"text":"XXX"}]}
+moves: "at" is the second the figure ARRIVES at the spot (not when it leaves). Code makes it set off in time and stand until then. who: guard1, guard2, thief, lookout, cat.
+grab: "at" is the second it happens.
+view: from second "at" the screen looks at "follow" (a figure, a room name, or "all") with zoom 1 (whole plan), 1.8 or 2.5. First row at 0. In each line, every figure the line speaks of must be on screen from 1 s after the line starts to its end. Lines 2 to 13 need zoom 1.8 or 2.5.
+words: one short tag for every line 1 to 13: 1 to 3 words that stand next to each other in that line, copied letter for letter.

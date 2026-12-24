@@ -1,0 +1,24 @@
+{
+ "run": "3.1",
+ "faults_first": [],
+ "faults_after_models": [],
+ "faults_left": [],
+ "forced": [],
+ "look_changes": [
+  {
+   "role": "words",
+   "change": "Replace 'Who will be ejected?' (31.5-33.5) with a line that shows why BEN gets blamed, lasting until just before 36.0: \"ALEX lies: 'BEN did it!'\""
+  },
+  {
+   "role": "words",
+   "change": "Add a line from 40.0 to 43.0, after BEN is thrown out, to show the game goes on and the real impostor is still free: \"ALEX is still free...\""
+  },
+  {
+   "role": "words",
+   "change": "Change the ending line (50.5-54.5) so the win has a clear reason: \"Nobody suspects ALEX. The impostor wins!\""
+  }
+ ],
+ "look_kept": [
+  "words"
+ ]
+}

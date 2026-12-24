@@ -1,0 +1,14 @@
+{
+ "name": "playful", "for": "somebody who jokes: stickers with a white rim, things that bounce, squash and turn, big round letters",
+ "pace": "tight",
+ "colours": {"text": "#FFFFFF", "edge": "#2B1055", "accent": "#FF4FA3", "accent text": "#FFFFFF", "second": "#FFD23F", "paper": "#FFF3D6", "ink": "#2B1055", "good": "#2ED573", "bad": "#FF4757"},
+ "type": {"font": "round", "loud": "black", "quiet": "round", "case": "upper"},
+ "line": {"wobble": 1.5, "boil": 0, "rough": 0, "wide": 14, "passes": 1},
+ "motion": {"steps": 30, "in": "bounce", "out": "in", "in_frames": 16, "out_frames": 6, "turned": 7},
+ "surface": {"kind": "sticker", "corner": 60, "shadow": 0.3, "torn": 0, "grain": 0},
+ "camera": {"punch": 1.28, "punch_in": "back", "punch_frames": 8, "push": 1.1, "shake": 6, "drift": 0, "jump_zoom": 1.14},
+ "turns": {"jump": "zoom cut", "take": ["spin", "slices"], "insert": ["pop", "blob"], "leave": "drop", "speed": "cut", "frames": 12, "every": 2.5},
+ "captions": {"style": "pop", "size": 108, "words": 2, "lines": 1, "place": "bottom", "stress": "bigger", "ground": "none", "edge": 0.16, "arrive": "word", "spoken": "full", "unspoken": "none", "max_chars": 14},
+ "limits": {"moves_a_minute": [14, 32], "still_at_most": 4.0, "inserts_share": 0.35, "things_at_once": 2},
+ "finish": {"grain": 0, "contrast": 1.05, "saturation": 1.12, "vignette": 0}
+}

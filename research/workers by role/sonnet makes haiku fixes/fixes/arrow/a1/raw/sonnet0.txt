@@ -1,0 +1,20 @@
+//== NEWPART
+// PART pumparrow: two arrows from the compressor (the pump) to the two coils, drawn from the "pumparrow" table rows.
+const baseCompressor = drawCompressor;
+drawCompressor = function (g, place, size, color, mode, since, t) {
+  baseCompressor(g, place, size, color, mode, since, t);
+  const list = TABLE.filter(r => r.part === "pumparrow" && whenOf(r.when) <= t);
+  const r = list[list.length - 1];
+  if (!r || r.do !== "show") return;
+  const k = ease(t, whenOf(r.when) + 0.3, whenOf(r.when) + 1.1);
+  if (k <= 0.02) return;
+  g.at({ id: "pumparrow" }, g => {
+    g.arrow([662, 1100], [674, 484], { color: C.ink, w: 14, draw: k });
+    g.arrow([722, 1105], [852, 988], { bend: 30, color: C.ink, w: 14, draw: k });
+  });
+};
+//== ROWS
+[
+  {"when": "12", "part": "pumparrow", "do": "show"},
+  {"when": "13", "part": "pumparrow", "do": "hide"}
+]

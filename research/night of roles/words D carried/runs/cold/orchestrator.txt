@@ -1,0 +1,15 @@
+THING: seed | one single seed that becomes its own tree: a plain teardrop seed, the seed lying in a line of dirt, the seed with one root down, the seed with a shoot and two leaves, a knee-high sapling, a young tree taller than a person, a huge wide-crowned tree taller than a house, then the same seed again with the tiny whole tree visible inside it | gold | cm
+BESIDE: fingernail=1.3 ; person=170 ; house=750
+1|seed|paper|low|a plain teardrop seed, 0.8 cm, falls on "drop" and lands half sunk in a thin line of dirt on "dirt"|-|punch seed
+2|smaller|paper|low|the same bare seed, 0.8 cm, seen close, lying still; the fingernail stands beside it on "fingernail" and is clearly bigger|fingernail|-
+3|Nothing|paper|small|the seed in its dirt line, exactly the same, no crack, no movement|-|punch Nothing
+4+5|nothing|paper|low|the seed in the dirt, unchanged; "nothing" falls on it on "nothing" and pushes it slightly deeper, still closed|-|press nothing
+6+7|root|black|high|the seed under the ground, dirt line above it; its shell cracks on "root" and one thin root grows straight down on "down", no shoot yet|-|-
+8+9|breaks|green|low|the seed with its root below the dirt line; one shoot pushes up through the line on "breaks", and two small leaves open on "leaves"|-|split breaks
+10|knee|sky|left|the shoot stretches into a thin sapling, 50 cm, a few leaves, growing on "year" and stopping level with the person's knee on "knee"|person|-
+11+12|taller|sky|left|the sapling thickens into a young tree with a small round crown, 300 cm, rising past the person's head on "taller"|person|lift taller
+13+14|house|sky|left|the young tree becomes a huge tree with a thick trunk and wide crown, 1200 cm, its top passing the roof on "taller"; "20" printed on the trunk on "Twenty"|person, house|-
+15|shade|orange|full|the same huge tree, 1200 cm, crown spread across the whole picture; its wide shadow falls on the ground on "shade", covering the people beneath|person|-
+16|inside|night|low|the huge tree shrinks and folds down on "All", closing into the first teardrop seed on "inside"; the tiny whole tree is visible inside the shell on "seed"|-|punch inside
+17|small|paper|low|the plain closed teardrop seed, 0.8 cm, exactly as in the first phrase, falls on "plant" and lands half sunk in the same line of dirt on "small"|-|-
+18|time|paper|small|the seed rests half sunk in the dirt line, closed and completely still, as at the start|-|-

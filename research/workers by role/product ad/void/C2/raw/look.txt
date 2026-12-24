@@ -1,0 +1,1 @@
+{"ok": false, "role": "stage", "change": "Fix the drawing code that throws \"__d is not a function\" (remove or define __d) so that all 6 moments from 0.0 to 20.0 s draw without errors, with the product at least 350 high in every moment, then rerun the checks on the words and on pic1 to pic3 (each on screen at least 2 s)."}

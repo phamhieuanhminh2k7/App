@@ -1,0 +1,151 @@
+{
+ "rooms": [
+  {
+   "name": "REACTOR",
+   "col": 0,
+   "row": 0,
+   "props": [
+    "reactor",
+    "console"
+   ]
+  },
+  {
+   "name": "BRIDGE",
+   "col": 1,
+   "row": 0,
+   "props": [
+    "screen",
+    "console"
+   ]
+  },
+  {
+   "name": "COMMS",
+   "col": 2,
+   "row": 0,
+   "props": [
+    "screen",
+    "wires"
+   ]
+  },
+  {
+   "name": "ENGINES",
+   "col": 0,
+   "row": 1,
+   "props": [
+    "engine",
+    "engine",
+    "tank"
+   ]
+  },
+  {
+   "name": "CANTEEN",
+   "col": 1,
+   "row": 1,
+   "props": [
+    "table",
+    "plant"
+   ]
+  },
+  {
+   "name": "MEDBAY",
+   "col": 2,
+   "row": 1,
+   "props": [
+    "bed",
+    "screen"
+   ]
+  },
+  {
+   "name": "STORAGE",
+   "col": 0,
+   "row": 2,
+   "props": [
+    "crate",
+    "tank"
+   ]
+  },
+  {
+   "name": "ELECTRIC",
+   "col": 1,
+   "row": 2,
+   "props": [
+    "wires",
+    "console"
+   ]
+  },
+  {
+   "name": "GARDEN",
+   "col": 2,
+   "row": 2,
+   "props": [
+    "plant",
+    "tank",
+    "plant"
+   ]
+  },
+  {
+   "name": "CARGO",
+   "col": 1,
+   "row": 3,
+   "props": [
+    "crate",
+    "crate"
+   ]
+  }
+ ],
+ "links": [
+  [
+   "REACTOR",
+   "BRIDGE"
+  ],
+  [
+   "BRIDGE",
+   "COMMS"
+  ],
+  [
+   "REACTOR",
+   "ENGINES"
+  ],
+  [
+   "BRIDGE",
+   "CANTEEN"
+  ],
+  [
+   "COMMS",
+   "MEDBAY"
+  ],
+  [
+   "ENGINES",
+   "CANTEEN"
+  ],
+  [
+   "CANTEEN",
+   "MEDBAY"
+  ],
+  [
+   "ENGINES",
+   "STORAGE"
+  ],
+  [
+   "CANTEEN",
+   "ELECTRIC"
+  ],
+  [
+   "MEDBAY",
+   "GARDEN"
+  ],
+  [
+   "STORAGE",
+   "ELECTRIC"
+  ],
+  [
+   "ELECTRIC",
+   "GARDEN"
+  ],
+  [
+   "ELECTRIC",
+   "CARGO"
+  ]
+ ],
+ "meeting": "CANTEEN"
+}

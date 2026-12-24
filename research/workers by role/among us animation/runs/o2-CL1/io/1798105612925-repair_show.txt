@@ -1,0 +1,209 @@
+### PROMPT
+YOUR ROLE: show. You keep what the viewer SEES: camera, words and the drawing code.
+You write: camera.json, words.json, look.js.
+
+The files of others you build on:
+--- map.json ---
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":100,"w":600,"h":400},
+  {"id":"lab","name":"LAB","x":1400,"y":900,"w":500,"h":450},
+  {"id":"power","name":"POWER","x":100,"y":900,"w":700,"h":550},
+  {"id":"engine","name":"ENGINE","x":1400,"y":1900,"w":500,"h":450},
+  {"id":"store","name":"STORE","x":700,"y":1900,"w":500,"h":450}
+ ],
+ "corridors":[
+  {"id":"c1","x":1000,"y":400,"w":150,"h":650},
+  {"id":"c2","x":900,"y":1000,"w":600,"h":150},
+  {"id":"c3","x":1150,"y":1150,"w":250,"h":850},
+  {"id":"door","x":700,"y":1075,"w":360,"h":110},
+  {"id":"c5","x":1100,"y":1950,"w":400,"h":110},
+  {"id":"c6","x":1150,"y":1100,"w":250,"h":110},
+  {"id":"c7","x":1800,"y":1000,"w":150,"h":1000}
+ ],
+ "vents":[{"room":"power","x":300,"y":1200},{"room":"engine","x":1650,"y":2100}]
+}
+
+--- events.json ---
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":4.0,"t1":7.5,"x":1650,"y":1100}],
+ "kill":{"t":10.0,"killer":"red","victim":"blue"},
+ "report":{"t":14.5,"by":"yellow"},
+ "meeting":{"t":16.0,"room":"mess"},
+ "votes":[
+  {"t":16.6,"who":"green","for":"red"},
+  {"t":17.0,"who":"yellow","for":"red"},
+  {"t":17.4,"who":"purple","for":"red"},
+  {"t":17.8,"who":"red","for":"green"}
+ ],
+ "eject":{"t":18.3,"who":"red"},
+ "door":{"from":9.2,"to":12.8}}
+
+--- paths.json ---
+{"crew":[
+{"id":"red","keys":[{"t":0,"x":900,"y":250},{"t":1.0,"x":900,"y":250},{"t":2.6,"x":1075,"y":480},{"t":4.6,"x":1075,"y":1110},{"t":4.8,"x":1035,"y":1110},{"t":5.0,"x":1020,"y":1125},{"t":5.9,"x":700,"y":1125},{"t":6.8,"x":340,"y":1000},{"t":10.0,"x":340,"y":1000},{"t":11.0,"x":300,"y":1200},{"t":11.9,"x":300,"y":1200},{"t":12.0,"x":1650,"y":2100,"jump":true},{"t":16.0,"x":1000,"y":200,"jump":true}]},
+{"id":"blue","keys":[{"t":0,"x":1100,"y":250},{"t":1.0,"x":1100,"y":250},{"t":1.66,"x":1075,"y":480},{"t":3.46,"x":1075,"y":1000},{"t":3.8,"x":1035,"y":1110},{"t":4.0,"x":1020,"y":1125},{"t":4.9,"x":700,"y":1125},{"t":5.9,"x":250,"y":1125},{"t":6.2,"x":250,"y":1000}]},
+{"id":"green","keys":[{"t":0,"x":1075,"y":430},{"t":1.0,"x":1075,"y":430},{"t":2.6,"x":1075,"y":1075},{"t":4.0,"x":1650,"y":1100},{"t":7.5,"x":1650,"y":1100},{"t":15.9,"x":1650,"y":1100},{"t":16.0,"x":800,"y":300,"jump":true}]},
+{"id":"yellow","keys":[{"t":0,"x":1000,"y":330},{"t":1.0,"x":1000,"y":330},{"t":1.48,"x":1075,"y":480},{"t":3.18,"x":1075,"y":1075},{"t":3.68,"x":1250,"y":1075},{"t":6.32,"x":1250,"y":2000},{"t":6.6,"x":1150,"y":2000},{"t":7.3,"x":1050,"y":2100},{"t":9.0,"x":1050,"y":2100},{"t":9.6,"x":1150,"y":2000},{"t":9.9,"x":1190,"y":1900},{"t":12.26,"x":1190,"y":1075},{"t":12.8,"x":1120,"y":1070},{"t":13.2,"x":1020,"y":1125},{"t":14.5,"x":420,"y":1120},{"t":15.9,"x":420,"y":1120},{"t":16.0,"x":1000,"y":380,"jump":true}]},
+{"id":"purple","keys":[{"t":0,"x":1000,"y":180},{"t":1.0,"x":1000,"y":180},{"t":1.88,"x":1075,"y":480},{"t":3.58,"x":1075,"y":1075},{"t":4.2,"x":1300,"y":1075},{"t":6.84,"x":1300,"y":2000},{"t":9.0,"x":1300,"y":2000},{"t":11.64,"x":1300,"y":1075},{"t":12.6,"x":1300,"y":1075},{"t":13.2,"x":1120,"y":1070},{"t":13.46,"x":1020,"y":1125},{"t":14.5,"x":560,"y":1130},{"t":16.0,"x":1200,"y":300,"jump":true}]}
+]}
+
+
+Your present file(s):
+--- camera.json ---
+{"keys":[{"t":0,"x":1000,"y":1300,"zoom":0.3},{"t":3.0,"x":1000,"y":1300,"zoom":0.3},{"t":4.5,"x":1400,"y":1100,"zoom":0.9},{"t":5.75,"x":1650,"y":1100,"zoom":1.0},{"t":7.0,"x":1400,"y":1100,"zoom":0.9},{"t":7.8,"x":900,"y":1050,"zoom":0.9},{"t":8.0,"x":620,"y":1000,"zoom":0.9},{"t":9.0,"x":400,"y":1000,"zoom":1.0},{"t":10.0,"x":340,"y":1050,"zoom":1.0},{"t":12.0,"x":400,"y":1100,"zoom":1.0},{"t":12.5,"x":1000,"y":1300,"zoom":0.8},{"t":13.5,"x":700,"y":1200,"zoom":0.9},{"t":14.5,"x":430,"y":1040,"zoom":1.0},{"t":15.0,"x":430,"y":1040,"zoom":1.0},{"t":16.0,"x":1000,"y":300,"zoom":1.2},{"t":18.0,"x":1000,"y":300,"zoom":1.2},{"t":20.0,"x":1000,"y":300,"zoom":1.2}]}
+
+--- words.json ---
+{"labels":[{"t0":10.2,"t1":11.8,"text":"BLUE WAS KILLED","y":1500,"size":60},{"t0":14.6,"t1":15.9,"text":"BODY FOUND","y":1500,"size":70},{"t0":18.5,"t1":20.0,"text":"RED WAS THE IMPOSTOR","y":400,"size":56}]}
+
+--- look.js ---
+module.exports = {
+  drawRoom(ctx, room) {
+    ctx.fillStyle = "#2a2f3a";
+    ctx.fillRect(room.x, room.y, room.w, room.h);
+    ctx.strokeStyle = "#8fa3bf";
+    ctx.lineWidth = 8;
+    ctx.strokeRect(room.x, room.y, room.w, room.h);
+    ctx.fillStyle = "#c9d6e8";
+    ctx.font = "bold 40px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    ctx.fillText(room.name, room.x + room.w / 2, room.y + 16);
+  },
+  drawCorridor(ctx, c) {
+    ctx.fillStyle = "#1c2029";
+    ctx.fillRect(c.x, c.y, c.w, c.h);
+    ctx.strokeStyle = "#5d6b80";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(c.x, c.y, c.w, c.h);
+  },
+  drawCrew(ctx, color, phase, facing) {
+    const bob = phase > 0 ? Math.sin(phase * 12) * 6 : 0;
+    const f = facing < 0 ? -1 : 1;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(0, 0, 40, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#e8f4ff";
+    ctx.beginPath();
+    ctx.ellipse(f * 14, -8 + bob, 14, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+  },
+  drawBody(ctx, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 40, 22, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#e8f4ff";
+    ctx.beginPath();
+    ctx.moveTo(-20, -4);
+    ctx.lineTo(-6, -4);
+    ctx.lineTo(-10, 6);
+    ctx.closePath();
+    ctx.fill();
+  },
+  drawTaskBar(ctx, progress) {
+    const w = 120, h = 14;
+    ctx.fillStyle = "#333";
+    ctx.fillRect(-w / 2, -70, w, h);
+    ctx.fillStyle = "#6f6";
+    ctx.fillRect(-w / 2, -70, w * Math.max(0, Math.min(1, progress)), h);
+  },
+  drawVotes(ctx, count) {
+    ctx.fillStyle = "#ff5a5a";
+    for (let i = 0; i < count; i++) {
+      ctx.beginPath();
+      ctx.arc(-(count - 1) * 12 + i * 24, -62, 7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  },
+  drawLabel(ctx, text, x, y, size) {
+    ctx.font = "bold " + size + "px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(text, x, y);
+  }
+};
+
+
+A CODE CHECK FOUND these faults in your file(s). Repair every one and keep the rest as it is:
+- [words.json] label "BODY FOUND" (y 1500) covers purple at t=15.5 (he is at screen y 1466)
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: camera.json, words.json, look.js. No other text.
+### ANSWER
+=== FILE camera.json
+{"keys":[{"t":0,"x":1000,"y":1300,"zoom":0.3},{"t":3.0,"x":1000,"y":1300,"zoom":0.3},{"t":4.5,"x":1400,"y":1100,"zoom":0.9},{"t":5.75,"x":1650,"y":1100,"zoom":1.0},{"t":7.0,"x":1400,"y":1100,"zoom":0.9},{"t":7.8,"x":900,"y":1050,"zoom":0.9},{"t":8.0,"x":620,"y":1000,"zoom":0.9},{"t":9.0,"x":400,"y":1000,"zoom":1.0},{"t":10.0,"x":340,"y":1050,"zoom":1.0},{"t":12.0,"x":400,"y":1100,"zoom":1.0},{"t":12.5,"x":1000,"y":1300,"zoom":0.8},{"t":13.5,"x":700,"y":1200,"zoom":0.9},{"t":14.5,"x":430,"y":1040,"zoom":1.0},{"t":15.0,"x":430,"y":1040,"zoom":1.0},{"t":16.0,"x":1000,"y":300,"zoom":1.2},{"t":18.0,"x":1000,"y":300,"zoom":1.2},{"t":20.0,"x":1000,"y":300,"zoom":1.2}]}
+
+=== FILE words.json
+{"labels":[{"t0":10.2,"t1":11.8,"text":"BLUE WAS KILLED","y":1500,"size":60},{"t0":14.6,"t1":15.9,"text":"BODY FOUND","y":300,"size":70},{"t0":18.5,"t1":20.0,"text":"RED WAS THE IMPOSTOR","y":400,"size":56}]}
+
+=== FILE look.js
+module.exports = {
+  drawRoom(ctx, room) {
+    ctx.fillStyle = "#2a2f3a";
+    ctx.fillRect(room.x, room.y, room.w, room.h);
+    ctx.strokeStyle = "#8fa3bf";
+    ctx.lineWidth = 8;
+    ctx.strokeRect(room.x, room.y, room.w, room.h);
+    ctx.fillStyle = "#c9d6e8";
+    ctx.font = "bold 40px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    ctx.fillText(room.name, room.x + room.w / 2, room.y + 16);
+  },
+  drawCorridor(ctx, c) {
+    ctx.fillStyle = "#1c2029";
+    ctx.fillRect(c.x, c.y, c.w, c.h);
+    ctx.strokeStyle = "#5d6b80";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(c.x, c.y, c.w, c.h);
+  },
+  drawCrew(ctx, color, phase, facing) {
+    const bob = phase > 0 ? Math.sin(phase * 12) * 6 : 0;
+    const f = facing < 0 ? -1 : 1;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(0, 0, 40, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#e8f4ff";
+    ctx.beginPath();
+    ctx.ellipse(f * 14, -8 + bob, 14, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+  },
+  drawBody(ctx, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 40, 22, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#e8f4ff";
+    ctx.beginPath();
+    ctx.moveTo(-20, -4);
+    ctx.lineTo(-6, -4);
+    ctx.lineTo(-10, 6);
+    ctx.closePath();
+    ctx.fill();
+  },
+  drawTaskBar(ctx, progress) {
+    const w = 120, h = 14;
+    ctx.fillStyle = "#333";
+    ctx.fillRect(-w / 2, -70, w, h);
+    ctx.fillStyle = "#6f6";
+    ctx.fillRect(-w / 2, -70, w * Math.max(0, Math.min(1, progress)), h);
+  },
+  drawVotes(ctx, count) {
+    ctx.fillStyle = "#ff5a5a";
+    for (let i = 0; i < count; i++) {
+      ctx.beginPath();
+      ctx.arc(-(count - 1) * 12 + i * 24, -62, 7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  },
+  drawLabel(ctx, text, x, y, size) {
+    ctx.font = "bold " + size + "px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(text, x, y);
+  }
+};

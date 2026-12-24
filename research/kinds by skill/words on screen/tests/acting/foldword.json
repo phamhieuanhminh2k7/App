@@ -1,0 +1,52 @@
+{
+ "title": "foldword",
+ "times": "foldword times.json",
+ "code": "moves.py",
+ "look": {
+  "colours": {
+   "night": "#12131A",
+   "soft": "#9A968C"
+  }
+ },
+ "screens": [
+  {
+   "ground": "night",
+   "text": "paper",
+   "paint": "fold_word",
+   "lines": [
+    {
+     "say": "Now",
+     "size": 150
+    },
+    {
+     "say": "*fold*",
+     "size": "fill"
+    },
+    {
+     "say": "it.",
+     "size": 150
+    }
+   ],
+   "acts": [
+    {
+     "do": "fade",
+     "of": [
+      "fold"
+     ],
+     "at": "start-1",
+     "over": 1
+    }
+   ],
+   "note": {
+    "word": "fold",
+    "at": "it+8"
+   }
+  },
+  {
+   "lines": [
+    "Keep",
+    "*folding.*"
+   ]
+  }
+ ]
+}

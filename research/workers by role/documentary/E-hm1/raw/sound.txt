@@ -1,0 +1,1 @@
+{"sounds":[],"music":null,"missing":["fire crackle at 3.5 s: no sound card fits (the pencil and shutter cards do not fit fire)","bell at 10.5 s: no bell sound card in the database","music: missing (the only music card, music-baroque-strings, has RIGHTS 'licence not stated', which is not an allowed rights value)"]}

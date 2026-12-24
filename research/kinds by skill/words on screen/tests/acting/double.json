@@ -1,0 +1,180 @@
+{
+ "title": "double",
+ "times": "double times.json",
+ "code": "moves.py",
+ "look": {
+  "colours": {
+   "night": "#12131A",
+   "soft": "#9A968C"
+  }
+ },
+ "screens": [
+  {
+   "paint": "double_pile",
+   "lines": [
+    {
+     "say": "One.",
+     "size": 90,
+     "xy": [
+      540,
+      860
+     ]
+    },
+    {
+     "say": "Two.",
+     "size": 90,
+     "xy": [
+      540,
+      860
+     ]
+    },
+    {
+     "say": "Four.",
+     "size": 90,
+     "xy": [
+      540,
+      860
+     ]
+    },
+    {
+     "say": "Eight.",
+     "size": 90,
+     "xy": [
+      540,
+      860
+     ]
+    },
+    {
+     "say": "Sixteen.",
+     "size": 90,
+     "xy": [
+      540,
+      860
+     ]
+    },
+    {
+     "say": "Every fold doubles",
+     "size": 90,
+     "xy": [
+      540,
+      1530
+     ]
+    },
+    {
+     "say": "everything before it.",
+     "size": 80,
+     "xy": [
+      540,
+      1630
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "do": "fade",
+     "of": [
+      "one",
+      "two",
+      "four",
+      "eight",
+      "sixteen"
+     ],
+     "at": "start-1",
+     "over": 1
+    }
+   ],
+   "note": {
+    "at": [
+     "two-4",
+     "four-4",
+     "eight-4",
+     "sixteen-4",
+     "every",
+     "fold",
+     "doubles",
+     "everything",
+     "before",
+     "it"
+    ],
+    "base": 1400
+   }
+  },
+  {
+   "ground": "night",
+   "text": "paper",
+   "enter": "cut",
+   "paint": "double_words",
+   "lines": [
+    {
+     "say": "That",
+     "size": 90,
+     "xy": [
+      540,
+      960
+     ]
+    },
+    {
+     "say": "is",
+     "size": 90,
+     "xy": [
+      540,
+      960
+     ]
+    },
+    {
+     "say": "what",
+     "size": 90,
+     "xy": [
+      540,
+      960
+     ]
+    },
+    {
+     "say": "doubling",
+     "size": 90,
+     "xy": [
+      540,
+      960
+     ]
+    },
+    {
+     "say": "does.",
+     "size": 90,
+     "xy": [
+      540,
+      960
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "do": "fade",
+     "of": [
+      "that",
+      "is",
+      "what",
+      "doubling",
+      "does"
+     ],
+     "at": "start-1",
+     "over": 1
+    }
+   ],
+   "note": {
+    "word": "fold",
+    "at": [
+     "is",
+     "what",
+     "doubling",
+     "doubling+8",
+     "does",
+     "does+7",
+     "does+14",
+     "does+21"
+    ],
+    "colour": "accent",
+    "other": "paper"
+   }
+  }
+ ]
+}

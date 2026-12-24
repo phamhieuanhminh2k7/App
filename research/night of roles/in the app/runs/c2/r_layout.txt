@@ -1,0 +1,1 @@
+Phrase 19 now has the three lines the director asked for: 'Open the book early.', 'Close it.', and 'Come back tomorrow.' The layout table matches the director's line, so no change is needed.

@@ -1,0 +1,163 @@
+<!doctype html><meta charset=utf-8><canvas id=c width=1080 height=1920 style=height:95vh></canvas>
+<script>var module={exports:{}};
+module.exports = {
+  drawRoom(ctx, room) {
+    const { x, y, w, h, name } = room;
+    // floor
+    ctx.fillStyle = "#2b3a4a";
+    ctx.fillRect(x, y, w, h);
+    // subtle floor grid
+    ctx.strokeStyle = "#34465a";
+    ctx.lineWidth = 4;
+    for (let gx = x + 100; gx < x + w; gx += 100) {
+      ctx.beginPath();
+      ctx.moveTo(gx, y);
+      ctx.lineTo(gx, y + h);
+      ctx.stroke();
+    }
+    for (let gy = y + 100; gy < y + h; gy += 100) {
+      ctx.beginPath();
+      ctx.moveTo(x, gy);
+      ctx.lineTo(x + w, gy);
+      ctx.stroke();
+    }
+    // walls
+    ctx.strokeStyle = "#9fb3c8";
+    ctx.lineWidth = 12;
+    ctx.strokeRect(x + 6, y + 6, w - 12, h - 12);
+    // name
+    ctx.fillStyle = "#dfe8f1";
+    ctx.font = "bold 64px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(name, x + w / 2, y + h / 2 - h * 0.36);
+  },
+
+  drawCorridor(ctx, c) {
+    const { x, y, w, h } = c;
+    ctx.fillStyle = "#222f3d";
+    ctx.fillRect(x, y, w, h);
+    ctx.strokeStyle = "#7d91a6";
+    ctx.lineWidth = 8;
+    ctx.strokeRect(x + 4, y + 4, w - 8, h - 8);
+  },
+
+  drawCrew(ctx, color, phase, facing) {
+    const walking = phase > 0;
+    const bob = walking ? Math.sin(phase * 12) * 6 : 0;
+    const legSwing = walking ? Math.sin(phase * 12) * 10 : 0;
+    // legs
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(-14 + legSwing * 0.3, 26 + bob * 0.5, 12, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(14 - legSwing * 0.3, 26 - bob * 0.5, 12, 16, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // body
+    ctx.beginPath();
+    ctx.arc(0, bob * 0.3, 40, 0, Math.PI * 2);
+    ctx.fill();
+    // visor
+    ctx.fillStyle = "#cfe9ff";
+    ctx.beginPath();
+    ctx.ellipse(facing * 14, -6 + bob * 0.3, 22, 13, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // visor shine
+    ctx.fillStyle = "rgba(255,255,255,0.7)";
+    ctx.beginPath();
+    ctx.ellipse(facing * 18 - 4, -10 + bob * 0.3, 6, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+  },
+
+  drawBody(ctx, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(0, 10, 52, 26, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // bone-like marks / x-eyes
+    ctx.strokeStyle = "#101418";
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(-22, 2);
+    ctx.lineTo(-10, 14);
+    ctx.moveTo(-10, 2);
+    ctx.lineTo(-22, 14);
+    ctx.stroke();
+  },
+
+  drawTaskBar(ctx, progress) {
+    const p = Math.max(0, Math.min(1, progress));
+    const bw = 140;
+    const bh = 20;
+    const bx = -bw / 2;
+    const by = -90;
+    ctx.fillStyle = "#101418";
+    ctx.fillRect(bx - 4, by - 4, bw + 8, bh + 8);
+    ctx.fillStyle = "#3a4a5c";
+    ctx.fillRect(bx, by, bw, bh);
+    ctx.fillStyle = "#6fe38a";
+    ctx.fillRect(bx, by, bw * p, bh);
+  },
+
+  drawVotes(ctx, count) {
+    for (let i = 0; i < count; i++) {
+      const vx = (i - (count - 1) / 2) * 34;
+      const vy = -70;
+      ctx.fillStyle = "#ffd24a";
+      ctx.strokeStyle = "#101418";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(vx, vy, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+  },
+
+  drawLabel(ctx, text, x, y, size) {
+    ctx.font = "bold " + size + "px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.lineWidth = Math.max(4, size / 8);
+    ctx.strokeStyle = "#101418";
+    ctx.strokeText(text, x, y);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(text, x, y);
+  }
+};
+
+var LOOK=module.exports; module=undefined;</script>
+<script>// The one player of every run: data files + look.js -> a frame at second t. Used by the page and by the code check.
+(function(root){
+const COLORS={red:'#d8383b',blue:'#2f5fd6',green:'#2e9e53',yellow:'#e8c533',purple:'#8a4bc2'};
+function lerp(keys,t,fields){
+  const k=keys; if(t<=k[0].t) return k[0];
+  for(let i=1;i<k.length;i++){ if(t<k[i].t){ const a=k[i-1],b=k[i]; if(b.jump) return a; const f=(t-a.t)/(b.t-a.t||1); const o={}; for(const n of fields) o[n]=a[n]+(b[n]-a[n])*f; return o; } }
+  return k[k.length-1];
+}
+const posOf=(d,id,t)=>lerp(d.paths.crew.find(c=>c.id===id).keys,t,['x','y']);
+const camOf=(d,t)=>lerp(d.camera.keys,t,['x','y','zoom']);
+function frame(ctx,d,look,t){
+  const e=d.events, cam=camOf(d,t);
+  ctx.fillStyle='#10131c'; ctx.fillRect(0,0,1080,1920);
+  ctx.save(); ctx.translate(540,960); ctx.scale(cam.zoom,cam.zoom); ctx.translate(-cam.x,-cam.y);
+  for(const c of d.map.corridors){ctx.save(); look.drawCorridor(ctx,c); ctx.restore();}
+  for(const r of d.map.rooms){ctx.save(); look.drawRoom(ctx,r); ctx.restore();}
+  if(t>=e.kill.t && t<e.meeting.t){ const p=posOf(d,e.kill.victim,e.kill.t); ctx.save(); ctx.translate(p.x,p.y); look.drawBody(ctx,COLORS[e.kill.victim]); ctx.restore(); }
+  for(const c of d.paths.crew){
+    if(c.id===e.kill.victim && t>=e.kill.t) continue;
+    if(c.id===e.eject.who && t>=e.eject.t+0.6) continue;
+    const p=posOf(d,c.id,t), q=posOf(d,c.id,t+0.1), moving=Math.hypot(q.x-p.x,q.y-p.y)>1;
+    ctx.save(); ctx.translate(p.x,p.y); look.drawCrew(ctx,COLORS[c.id],moving?t:0,q.x<p.x-0.5?-1:1); ctx.restore();
+    for(const k of e.tasks) if(k.who===c.id && t>=k.t0 && t<=k.t1){ctx.save(); ctx.translate(p.x,p.y); look.drawTaskBar(ctx,(t-k.t0)/(k.t1-k.t0)); ctx.restore();}
+    const n=e.votes.filter(v=>v.for===c.id && v.t<=t).length;
+    if(n && t<e.eject.t+0.6){ctx.save(); ctx.translate(p.x,p.y); look.drawVotes(ctx,n); ctx.restore();}
+  }
+  ctx.restore();
+  for(const l of d.words.labels) if(t>=l.t0 && t<l.t1){ctx.save(); look.drawLabel(ctx,l.text,540,l.y,l.size); ctx.restore();}
+}
+const api={COLORS,lerp,posOf,camOf,frame};
+if(typeof module!=='undefined') module.exports=api; else root.Player=api;
+})(this);
+</script>
+<script>const D={"map": {"world": {"w": 2000, "h": 2600}, "rooms": [{"id": "mess", "name": "MESS", "x": 650, "y": 100, "w": 700, "h": 500}, {"id": "power", "name": "POWER", "x": 100, "y": 900, "w": 600, "h": 500}, {"id": "lab", "name": "LAB", "x": 1300, "y": 900, "w": 600, "h": 500}, {"id": "engine", "name": "ENGINE", "x": 100, "y": 1700, "w": 600, "h": 500}, {"id": "store", "name": "STORE", "x": 1300, "y": 1700, "w": 600, "h": 500}], "corridors": [{"id": "c1", "x": 550, "y": 500, "w": 250, "h": 450}, {"id": "c2", "x": 1150, "y": 500, "w": 250, "h": 450}, {"id": "c3", "x": 300, "y": 1350, "w": 250, "h": 400}, {"id": "c4", "x": 1350, "y": 1350, "w": 250, "h": 400}, {"id": "c5", "x": 700, "y": 1200, "w": 600, "h": 500}, {"id": "c6", "x": 400, "y": 1100, "w": 900, "h": 110}]}, "events": {"impostor": "red", "tasks": [{"who": "green", "t0": 4.0, "t1": 7.6, "x": 1600, "y": 1150}], "kill": {"t": 8.6, "killer": "red", "victim": "blue"}, "report": {"t": 11.5, "by": "yellow"}, "meeting": {"t": 13.0, "room": "mess"}, "votes": [{"t": 14.2, "who": "green", "for": "red"}, {"t": 14.8, "who": "yellow", "for": "red"}, {"t": 15.4, "who": "purple", "for": "red"}, {"t": 16.0, "who": "red", "for": "green"}], "eject": {"t": 17.6, "who": "red"}}, "paths": {"crew": [{"id": "red", "keys": [{"t": 0, "x": 1130.0, "y": 350.0}, {"t": 0.8, "x": 1130.0, "y": 350.0}, {"t": 1.906, "x": 780, "y": 570}, {"t": 1.963, "x": 765, "y": 585}, {"t": 3.6, "x": 530.0, "y": 1150.0}, {"t": 7.9, "x": 530.0, "y": 1150.0}, {"t": 8.4, "x": 400.0, "y": 1150.0}, {"t": 8.9, "x": 400.0, "y": 1150.0}, {"t": 9.746, "x": 615, "y": 885}, {"t": 10.577, "x": 765, "y": 585}, {"t": 10.629, "x": 780, "y": 570}, {"t": 11.4, "x": 1000.0, "y": 350.0}, {"t": 13.0, "x": 1130.0, "y": 350.0, "jump": true}]}, {"id": "blue", "keys": [{"t": 0, "x": 1040.1722092687432, "y": 473.63734711837}, {"t": 0.8, "x": 1040.1722092687432, "y": 473.63734711837}, {"t": 1.455, "x": 810, "y": 555}, {"t": 1.545, "x": 780, "y": 570}, {"t": 1.601, "x": 765, "y": 585}, {"t": 2.609, "x": 585, "y": 915}, {"t": 2.666, "x": 570, "y": 930}, {"t": 3.6, "x": 300.0, "y": 1150.0}]}, {"id": "green", "keys": [{"t": 0, "x": 894.8277907312569, "y": 426.4120827980215}, {"t": 0.8, "x": 894.8277907312569, "y": 426.4120827980215}, {"t": 1.695, "x": 1170, "y": 570}, {"t": 1.757, "x": 1185, "y": 585}, {"t": 2.841, "x": 1365, "y": 915}, {"t": 2.902, "x": 1380, "y": 930}, {"t": 3.8, "x": 1600.0, "y": 1150.0}, {"t": 13.0, "x": 1000.0, "y": 480.0, "jump": true}]}, {"id": "yellow", "keys": [{"t": 0, "x": 894.8277907312569, "y": 273.5879172019785}, {"t": 0.8, "x": 894.8277907312569, "y": 273.5879172019785}, {"t": 1.816, "x": 750, "y": 615}, {"t": 4.051, "x": 510, "y": 1395}, {"t": 5.6, "x": 400.0, "y": 1950.0}, {"t": 9.4, "x": 400.0, "y": 1950.0}, {"t": 11.3, "x": 460.0, "y": 1150.0}, {"t": 13.0, "x": 870.0, "y": 350.0, "jump": true}]}, {"id": "purple", "keys": [{"t": 0, "x": 1040.1722092687432, "y": 226.36265288163003}, {"t": 0.8, "x": 1040.1722092687432, "y": 226.36265288163003}, {"t": 3.03, "x": 1350, "y": 975}, {"t": 5.8, "x": 1600.0, "y": 1950.0}, {"t": 13.0, "x": 1000.0, "y": 220.0, "jump": true}]}]}, "camera": {"keys": [{"t": 0, "x": 1000.0, "y": 1150.0, "zoom": 0.598}, {"t": 4.4, "x": 1600.0, "y": 1150.0, "zoom": 1.0}, {"t": 5.8, "x": 1600.0, "y": 1150.0, "zoom": 1.2}, {"t": 7.2, "x": 1600.0, "y": 1150.0, "zoom": 1.0}, {"t": 8.0, "x": 402.00000000000006, "y": 1150.0, "zoom": 1.0}, {"t": 9.4, "x": 413.5342789598109, "y": 1071.6903073286053, "zoom": 1.0}, {"t": 11.0, "x": 375.2631578947368, "y": 1213.1578947368423, "zoom": 1.0}, {"t": 12.6, "x": 380.0, "y": 1150.0, "zoom": 1.0}, {"t": 13.6, "x": 1000.0, "y": 1150.0, "zoom": 0.598}, {"t": 20.0, "x": 1000.0, "y": 1150.0, "zoom": 0.598}]}, "words": {"labels": [{"t0": 8.7, "t1": 10.3, "text": "RED KILLED BLUE", "y": 300, "size": 60}, {"t0": 11.6, "t1": 13.0, "text": "BODY FOUND", "y": 300, "size": 70}, {"t0": 17.8, "t1": 20.0, "text": "RED WAS THE IMPOSTOR", "y": 300, "size": 56}]}},x=document.getElementById('c').getContext('2d');let s=performance.now();(function f(n){Player.frame(x,D,LOOK,((n-s)/1000)%20);requestAnimationFrame(f)})(s)</script>

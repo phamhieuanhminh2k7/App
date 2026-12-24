@@ -1,0 +1,32 @@
+YOUR ROLE: lines. Write the script: one sentence a line, nothing else, no numbering. The facts in the given order. Count the words: 130 to 148 together.
+
+THE IDEA:
+{
+ "hook": "Your money is in the bank, but most of it isn't.",
+ "mia": [
+  "Mia deposits 100; the bank keeps 10 and lends 90 to a bakery that cannot pay it back quickly.",
+  "A rumour spreads that the bank lacks cash; Mia sees the queue grow and joins it, afraid to be last.",
+  "Mia reaches the counter as cash runs low and the bank sells assets at a loss; she gets her money only because she was early, or she goes home with nothing if she was late."
+ ],
+ "payoff": "With deposit insurance and a central bank that lends cash, Mia can stay home, because the money is safe either way."
+}
+
+===== your file as it is now =====
+Your money is in the bank, but most of it isn't.
+Mia deposits 100, and the bank keeps only 10 of it.
+It lends the other 90 to a bakery that repays slowly.
+This works because few people ask for cash at once.
+A loan cannot be called back quickly; it sits in a house.
+One day, a rumour says the bank lacks enough cash.
+Mia sees the queue grow and joins, afraid to be last.
+First in line get all their money; late ones may get nothing.
+Everybody hurries, and the queue becomes news that draws more people.
+Cash runs out, assets sell at a loss, and a healthy bank can fail.
+Deposit insurance: the state repays you up to a limit.
+A central bank can lend cash when the bank needs it.
+So Mia can stay home, because her money is safe either way.
+
+===== end =====
+The joined video was checked and these faults are in YOUR file:
+- YOUR JOB MANAGER: Fix the clash between line 3 (the loan went to a bakery) and line 5 (it sits in a house) by rewriting line 5 as "A loan cannot be called back quickly; it sits in that bakery."
+Answer with your WHOLE corrected file, same form as asked.

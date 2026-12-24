@@ -1,0 +1,22 @@
+YOUR ROLE: beats. You write the EVENT LIST of the picture: what is SEEN to happen, on which word. 16 to 22 events, in order, every line 1 to 3 of them. JSON list: {"id": "ev_01", "line": 1, "word": "one word of that line", "owner": "bank"|"people"|"money"|"labels", "what": "one short sentence: what appears or changes"}. Owners: bank = the building, its door, its cash store; people = Mia and every other person, the queue; money = coins and notes that move, loans, houses, the central bank's cash, the protection; labels = written words and numbers (at most 8 events).
+
+THE SCRIPT (line number, then the sentence):
+1. A healthy bank can die in a single day.
+2. Mia puts in 100, and her bank keeps only 10.
+3. But that money sits in somebody's house, and nobody can pull it back today.
+4. This works because normally only a few people want money together.
+5. Loans cannot be called back quickly; that money sits in houses and businesses.
+6. Then bad news makes some people fear the cash will run out.
+7. Whoever comes first gets everything, but later ones may get nothing.
+8. So Mia hurries, and so does everybody else.
+9. The queue itself becomes news, so others join it.
+10. The bank runs out of cash and must sell things fast, at a loss.
+11. Now it can fail, even if it was healthy before.
+12. But deposit insurance means the state promises to repay, up to a limit.
+13. A central bank can lend cash too.
+14. Then Mia has no reason to run, and the healthy bank lives.
+Stressed words: {"1": "die", "2": "keeps", "3": "today", "4": "works", "5": "sits", "6": "fear", "7": "first", "8": "hurries", "9": "news", "10": "cash", "11": "fail", "12": "insurance", "13": "lend", "14": "lives"}
+
+ONE LINE CHANGED. Line 3 of the script was "It lends out the other 90." and is now "But that money sits in somebody's house, and nobody can pull it back today.".
+The events of line 3 were: [{"id": "ev_05", "line": 3, "word": "lends", "owner": "money", "until": 5, "what": "A thick stream of nine bundles leaves the store to the right column and becomes a house above and a shop below, each about 260 wide: the rest is lent out."}, {"id": "ev_06", "line": 3, "word": "90", "owner": "labels", "until": 3, "what": "A large label at the top reads LENDS 90."}]
+Answer with ONLY a JSON list of the events of line 3 as they should be now (keep an id when the event stays; change its word to one of the new line).

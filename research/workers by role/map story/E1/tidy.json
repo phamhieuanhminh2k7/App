@@ -1,0 +1,12 @@
+{
+ "run": "E1",
+ "before": 10,
+ "after": 4,
+ "seconds": 413,
+ "left": [
+  "tool: CUT OFF",
+  "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+  "tool: TOO SHORT TO READ",
+  "the moving ship is out of the picture"
+ ]
+}

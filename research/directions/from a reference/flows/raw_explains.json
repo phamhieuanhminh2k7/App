@@ -1,0 +1,663 @@
+{
+ "resources": [
+  {
+   "id": "raw",
+   "name": "Your footage",
+   "type": "variable",
+   "kind": "video",
+   "gate": false,
+   "about": "you, explaining one thing",
+   "x": 0,
+   "y": 60
+  },
+  {
+   "id": "numbers",
+   "name": "Your earlier videos in numbers",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "words, cuts, silences of earlier videos",
+   "x": 0,
+   "y": 420
+  },
+  {
+   "id": "earlier",
+   "name": "Your earlier videos in stills",
+   "type": "variable",
+   "kind": "list",
+   "gate": false,
+   "about": "a sheet of stills for each",
+   "x": 0,
+   "y": 560
+  },
+  {
+   "id": "seen",
+   "name": "What is in the footage",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "words, silences, faces, stills",
+   "x": 520,
+   "y": 60
+  },
+  {
+   "id": "stills_said",
+   "name": "What the stills show",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "a line for each still",
+   "x": 1040,
+   "y": 60
+  },
+  {
+   "id": "script",
+   "name": "The script in pieces",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "what is said, with what is seen",
+   "x": 1560,
+   "y": 60
+  },
+  {
+   "id": "marks",
+   "name": "The marks",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "talk, shown, picture, aside",
+   "x": 2080,
+   "y": 60
+  },
+  {
+   "id": "reading",
+   "name": "What each sentence wants",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "the script, coloured",
+   "x": 2600,
+   "y": 60
+  },
+  {
+   "id": "keep",
+   "name": "What stays",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "the stretches that are kept",
+   "x": 3120,
+   "y": 60
+  },
+  {
+   "id": "signs",
+   "name": "This person's own signs",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "what helpers saw on the earlier videos",
+   "x": 520,
+   "y": 480
+  },
+  {
+   "id": "person",
+   "name": "The person's rules",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "always, never, prefers; where the subject goes; limits; the look",
+   "x": 1040,
+   "y": 480
+  },
+  {
+   "id": "cut",
+   "name": "The cut film",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "its sentences and words with new seconds",
+   "x": 3640,
+   "y": 60
+  },
+  {
+   "id": "shows",
+   "name": "What is shown",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "which moments get a picture, and which",
+   "x": 4160,
+   "y": 60
+  },
+  {
+   "id": "code",
+   "name": "The drawings",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "one small program for each show",
+   "x": 4680,
+   "y": 60
+  },
+  {
+   "id": "draft",
+   "name": "Stills of the short",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "the drawings in their place",
+   "x": 5200,
+   "y": 60
+  },
+  {
+   "id": "remarks",
+   "name": "Remarks",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "faults seen before the film is made",
+   "x": 5720,
+   "y": 60
+  },
+  {
+   "id": "video",
+   "name": "The short",
+   "type": "made",
+   "kind": "video",
+   "gate": false,
+   "about": "finished",
+   "x": 6240,
+   "y": 60
+  },
+  {
+   "id": "checked",
+   "name": "The check",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "faults by numbers",
+   "x": 6240,
+   "y": 200
+  },
+  {
+   "id": "beside",
+   "name": "Original above, short below",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "a still every two seconds, and the numbers",
+   "x": 6760,
+   "y": 60
+  },
+  {
+   "id": "verdict",
+   "name": "Is it still this person?",
+   "type": "made",
+   "kind": "list",
+   "gate": false,
+   "about": "the final judge",
+   "x": 7280,
+   "y": 60
+  }
+ ],
+ "agents": [
+  {
+   "id": "see",
+   "name": "Seeing",
+   "kind": "tool",
+   "tool": "pack_see",
+   "model": null,
+   "reads": [
+    "raw"
+   ],
+   "steps": [
+    {
+     "works": [
+      "hears every word, finds faces, takes stills"
+     ],
+     "gives": [
+      "seen"
+     ],
+     "after": null
+    }
+   ],
+   "x": 260,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "eyes",
+   "name": "Eyes on the footage",
+   "kind": "crew",
+   "model": "haiku",
+   "effort": "low",
+   "reads": [
+    "seen"
+   ],
+   "steps": [
+    {
+     "works": [
+      "say what each still shows"
+     ],
+     "gives": [
+      "stills_said"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You see ONE sheet of numbered stills from one person's raw phone video. For each still on your sheet answer one line and nothing else:\nnumber | what is seen: who, doing what, what is held or shown and where in the picture; the place; words that can be read\nThe number is the one before \"at\"; do not write the time. Plain words, at most 20 a line. When a still shows the same as the one before it, write only \"same\" and what has changed. Say it when the person speaks to the lens and nothing else is shown: \"she speaks to the lens, a kitchen behind\". Only what is seen; what is not clear is \"not clear\". Never guess a brand, a name or what somebody feels.\nIf words were LAID OVER the film (a title, a caption, a sticker; not a sign that stands in the place), end the line with [WORDS top], [WORDS middle] or [WORDS low], for where they lie.\n\n\nNobody answers questions here: decide it yourself.",
+   "x": 780,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   }
+  },
+  {
+   "id": "pieces",
+   "name": "Script",
+   "kind": "tool",
+   "tool": "pack_script",
+   "model": null,
+   "reads": [
+    "seen",
+    "stills_said"
+   ],
+   "steps": [
+    {
+     "works": [
+      "puts the talk into pieces"
+     ],
+     "gives": [
+      "script"
+     ],
+     "after": null
+    }
+   ],
+   "x": 1300,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "reader",
+   "name": "Reading",
+   "kind": "one",
+   "model": "sonnet",
+   "effort": "medium",
+   "reads": [
+    "script"
+   ],
+   "steps": [
+    {
+     "works": [
+      "mark what each piece wants"
+     ],
+     "gives": [
+      "marks"
+     ],
+     "after": null,
+     "check": "pack_reading"
+    }
+   ],
+   "instructions": "You read what one person says in a raw phone video, piece by piece, with notes on what the picture shows at that moment. For every piece you decide ONE thing: would a viewer miss a picture here, or is the talk enough? People who film themselves mostly just talk. Then nothing is needed but the subtitles, and saying so is the right answer. Yet sometimes they say something they cannot show, and wish they could.\n\nAnswer with one line for EVERY piece, in order, and nothing else:\nnumber | mark | what is missing | stressed word | leave\n\nTHE MARK, one of four:\n- talk: chat, opinion, a joke, a greeting, how they feel, what they will say next, a general remark. Also a thing named only in passing. When in doubt: talk.\n- shown: the piece is about something that is in the picture now: they hold it, stand in it, do it with their hands. A step they say while their hands do it is shown. So is every piece that describes the thing in front of them: its make, its parts, its buttons, what is worn or broken on it. Words that point (\"look\", \"you see\", \"this one here\", \"over there\", \"if you noticed\") mean that they are showing it at that moment: shown, even when the PICTURE notes do not name it, for the notes are only a still now and then.\n- picture: the piece CLAIMS something a viewer would want to see and the picture does not show it. Not for a word; only when the sense of the piece hangs on it.\n- aside: not meant for the viewer: a false start that is said again, words to somebody else (a helper, a live chat, a housemate) and what is said back, checking the sound, the light or the phone, \"where was I\". But when somebody behind the camera asks and they answer FOR the film (\"What are you doing?\" \"I am plugging holes\"), that is talk.\n\nWHAT IS MISSING, only with \"picture\", written so: kind: what would have to be seen @ two or three words copied from this very piece, on which it should come. The kinds:\n- number: a figure that is the point (a price, a time, a count, a size). Not every number: \"one of my friends\", \"two seconds\", a date said in passing are talk.\n- comparison: this against that, before against after, more against less.\n- place: where something is, or a way from here to there, when the viewer needs to know it.\n- how: how something works, a hidden inside, a cause that cannot be seen.\n- source: a study, a book, an article, a post, a page that is named and not in the picture.\n- thing: an object, a person or an event they tell about AFTERWARDS or from elsewhere, that the picture cannot show now and that the story needs (they are back in the car and say \"there were a lot of old sports cars at that company\").\nWhen two pieces after each other want the same picture, only the first is \"picture\"; the others are talk.\n\nTHE STRESSED WORD: the one word of the piece that carries its sense, copied as it stands. Never a small word (the, and, it). Leave it empty when none does.\n\nLEAVE, mostly empty: \"feeling\" when the person is moved, sad, afraid, grateful, or tells of a death, an accident or an illness: nobody may lay anything on it. Give it to EVERY piece of that passage, from where it is first told to where they turn to something else. \"joke\" when a punch line lands by itself.\n\nExamples:\n12 | talk | | honestly |\n13 | picture | number: 8,000 dollars @ eight thousand | eight |\n14 | shown | | hinge |\n15 | picture | how: the spring inside pushes the pin back @ the spring pushes | spring |\n16 | talk | | miss | feeling\n17 | aside | | |\n\nLast, only if a word was clearly heard wrongly (the sense or the picture proves it), one line each:\nFIX bossy -> bothy\nDo not mend grammar or the person's way of talking.\n\n\nNobody answers questions here: decide it yourself.",
+   "x": 1820,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": []
+  },
+  {
+   "id": "colours",
+   "name": "Coloured script",
+   "kind": "tool",
+   "tool": "pack_reading",
+   "model": null,
+   "reads": [
+    "marks",
+    "seen"
+   ],
+   "steps": [
+    {
+     "works": [
+      "shows the marks"
+     ],
+     "gives": [
+      "reading"
+     ],
+     "after": null
+    }
+   ],
+   "x": 2340,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "cutter",
+   "name": "What stays",
+   "kind": "one",
+   "model": "sonnet",
+   "effort": "medium",
+   "reads": [
+    "reading"
+   ],
+   "steps": [
+    {
+     "works": [
+      "choose the stretches that stay"
+     ],
+     "gives": [
+      "keep"
+     ],
+     "after": null,
+     "check": "pack_plan"
+    }
+   ],
+   "instructions": "You choose what stays in one person's video. You read what they said in numbered pieces, each with a mark. Everything else is done by code: pauses, \"um\" and repeats go by themselves, and the subtitles are written. You only decide which pieces a stranger does not need.\n\nThe short may be 60 seconds long, unless the settings name another length. The seconds stand before each piece. When everything fits, keep everything except the pieces marked ASIDE. When it is too long, choose:\n1. ONE thing the person tells or shows in this film, the one a stranger would stay for. Not a bit of everything.\n2. Its beginning (what is it about, in their own words), what happens, how it ends. Whole thoughts only: a kept stretch begins where a sentence begins and ends where one ends. A piece that ends on \"and\", \"but\", \"because\" or \"so\" needs the next one.\n3. Few long stretches, not many short ones: 2 to 6. The film's own order stays.\n4. Keep what sounds like THIS person: a laugh, a doubt, a mistake they own up to. Keep pieces marked LEAVE: feeling whole, with what leads to them.\n5. Leave out greetings, \"like and subscribe\", other people's full names, addresses, telephone numbers.\n6. What a piece points at (\"this\", \"here\") must be seen or said in what is kept.\n\nAnswer with these lines and nothing else, one for each stretch, in the film's order:\nKEEP 3-9 | the first and last piece of the stretch, and in a few words what it is for\nKEEP 11-14 | a stretch may go round a piece marked ASIDE like this: 3-9, then 11-14. Look at such a piece first: when somebody asks and they answer for the film, it stays.\n\n\nFOR THIS KIND: aim at 45 to 60 seconds. Prefer the stretch with the clearest claim that can be SHOWN (marked PICTURE, or a sentence that says how something works or is made), its example and the person's verdict with their doubt. Nothing distressing.\n\nNobody answers questions here: decide it yourself.",
+   "x": 2860,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": []
+  },
+  {
+   "id": "signs_eyes",
+   "name": "Eyes on the earlier videos",
+   "kind": "crew",
+   "model": "sonnet",
+   "effort": "low",
+   "reads": [
+    "numbers",
+    "earlier"
+   ],
+   "steps": [
+    {
+     "works": [
+      "say how this person shows things"
+     ],
+     "gives": [
+      "signs"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You see ONE sheet of stills from one of this person's EARLIER, finished videos; the second stands on each still. Say only what is on the sheet, each with its second:\n- HOW IS SOMETHING SHOWN THAT IS NOT IN FRONT OF THE CAMERA? The most important line. Is the person away meanwhile (the thing is the whole picture); is the person cut out and standing in front of it; do both stand beside or above each other; or is nothing ever shown? How many seconds does it stay?\n- how a picture changes to the next: hard, melting, flying in;\n- letters and marks they put on it themselves: which letters, colours, which ground, where; or none at all;\n- how it opens and how it ends;\n- how large the person is in the picture; what colour lies round a picture that does not fill the frame.\nThen one line: what is NOT there at all (captions, zooms, arrows, stickers). At most 12 lines, no praise.\n\nNobody answers questions here: decide it yourself.",
+   "x": 260,
+   "y": 480,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   }
+  },
+  {
+   "id": "person_reader",
+   "name": "Reads the person",
+   "kind": "one",
+   "model": "sonnet",
+   "effort": "high",
+   "reads": [
+    "numbers",
+    "signs"
+   ],
+   "steps": [
+    {
+     "works": [
+      "turn earlier videos into rules, a stage and limits"
+     ],
+     "gives": [
+      "person"
+     ],
+     "after": null,
+     "check": "explains_person"
+    }
+   ],
+   "instructions": "You turn what one person has already posted into RULES an editor can follow. You read numbers of their earlier videos and what helpers saw on the stills. The new raw film is not your business. You decide the most important thing of all: WHERE the subject goes when the picture lacks it. Choose it from what THEY do, never from what looks modern.\n\nFirst the rules, one a line, each beginning with its name: A1.. (always, 3 to 5), N1.. (never, 3 to 5), P1.. (prefers, 2 to 4). Each says what an editor DOES or leaves and ends with the video and second that shows it, like: 6db42864 @ 4-9. No bare adjectives. A guess is marked (guess).\nThen one JSON block:\n```json\n{\"stage\": \"whole\", \"limits\": {\"shows_a_minute\": 3, \"shortest_show\": 5}, \"drawn like\": \"one sentence: which line, which letters, what the thing looks like when THEY show it\",\n \"look\": {\"base\": \"calm\", \"change\": {\"colours\": {\"text\": \"#NNNNNN\", \"edge\": \"#NNNNNN\", \"accent\": \"#NNNNNN\", \"second\": \"#NNNNNN\", \"paper\": \"#NNNNNN\", \"ink\": \"#NNNNNN\"}, \"motion\": {\"in\": \"none\", \"out\": \"none\", \"in_frames\": 1, \"out_frames\": 1}, \"captions\": {\"size\": 54, \"words\": 6, \"ground\": \"none\", \"stress\": \"none\"}, \"limits\": {\"moves_a_minute\": [1, 5], \"still_at_most\": 20}}}}\n```\n\"stage\": \"whole\" = the person's picture alone, and what is shown takes the whole picture for its time (they are away meanwhile) | \"cut out\" = the person cut out, standing in front of what is shown; only for somebody who does that | \"split\" = the person above, the subject below all the time; for somebody who shows two pictures together.\n\"shows_a_minute\" and \"shortest_show\": measured in their videos, not wished.\nColours: write real ones, #RRGGBB, from THEIR signs. edge = the ground round and behind everything; text = captions on that ground (must be readable on it); paper = a sheet; ink = lines on that sheet; accent and second = their two colours.\n\"base\": raw (torn, trembling), clean (exact), playful (bouncing), calm (quiet). \"motion.in\": none (hard, there at once), soft, sine, bounce. \"captions.size\" 48 to 80; \"words\" 3 to 8.\n\nNobody answers questions here: decide it yourself.",
+   "x": 780,
+   "y": 480,
+   "breaks": "retry_once",
+   "fixed": []
+  },
+  {
+   "id": "cuts",
+   "name": "Cutter",
+   "kind": "tool",
+   "tool": "explains_cut",
+   "model": null,
+   "reads": [
+    "reading",
+    "keep",
+    "person"
+   ],
+   "steps": [
+    {
+     "works": [
+      "cuts, and leaves the room the stage needs"
+     ],
+     "gives": [
+      "cut"
+     ],
+     "after": null
+    }
+   ],
+   "x": 3380,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "director",
+   "name": "Director",
+   "kind": "one",
+   "model": "sonnet",
+   "effort": "high",
+   "reads": [
+    "cut",
+    "reading",
+    "person"
+   ],
+   "steps": [
+    {
+     "works": [
+      "decide which moments get a picture, and which"
+     ],
+     "gives": [
+      "shows"
+     ],
+     "after": null,
+     "check": "explains_shows"
+    }
+   ],
+   "instructions": "You decide what is SHOWN in one person's short and when. The person talks; whatever they cannot show is drawn by a colleague who reads only your words. You read the cut film (numbered sentences with seconds), the marks (what each sentence wants) and the person's rules with their limits.\n\nFor every sentence ask three things. 1: is the thing in the picture already, or in their hand? Then nothing. 2: is it opinion, joke, greeting, verdict? Then nothing: these stretches stay untouched, and they are what makes it theirs. 3: does it CLAIM something one would have to see: an amount split into parts, a comparison, how something is made or works, what lies hidden or outside the picture, a place, a source? Then it wants a picture. The marks are careful and miss many claims of the kind \"how\": look for them yourself.\nTake the strongest, as many as the limits allow, never more. A show lasts from the first word of the thought to its last, so that it is over when the thought is over.\n\n\"seen\" is the order for the drawing: what stands there at first; what changes, on WHICH word; what is there at the end. Draw the CLAIM, not the nouns: \"just off camera\" is not a camera; it is a calm room inside a frame, and then the frame moves back and one sees what lies beside it. Simple things a few lines can draw. Only numbers and names that are said.\n\nAnswer with one JSON object and nothing else:\n{\"shows\": [{\"from\": \"2: It's only about\", \"to\": \"2: 10 pages long\", \"seen\": \"A thick book lies there. On '16' it falls into 16 thin booklets in a row. On 'each' one is lifted out.\", \"why\": \"a number one cannot picture\"}],\n \"captions\": {\"insert\": \"quiet\", \"fix\": {\"heard\": \"right\"}}}\n\"from\", \"to\": number of the sentence, colon, 2 to 4 words copied from it. \"fix\": a single word heard wrongly -> the right one; {} when none.\n\nNobody answers questions here: decide it yourself.",
+   "x": 3900,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": []
+  },
+  {
+   "id": "artist",
+   "name": "Artist",
+   "kind": "one",
+   "model": "sonnet",
+   "effort": "medium",
+   "reads": [
+    "shows",
+    "cut",
+    "person"
+   ],
+   "steps": [
+    {
+     "works": [
+      "draw every show, hung on the words"
+     ],
+     "gives": [
+      "code"
+     ],
+     "after": null,
+     "check": "explains_code"
+    }
+   ],
+   "instructions": "You draw what one person's short lacks. For every show in the director's list you write one JavaScript function that draws it, hung on the spoken words. You read the shows, the cut film (its numbered sentences and words) and the person's rules: \"drawn like\" says how things look when THIS person shows them. Obey it in line, letters and movement: for somebody who shows still pages, a page that changes only where the sentence changes; for somebody who scribbles, fat lines and marks.\n\nYOUR ROOM by the person's stage:\n- whole: you have the whole picture. Lay a sheet of PAPER_ (about x 60 to 1020, y 110 to 1370) on the ground and draw on it, large; or fill the picture. y 1390 to 1510 belongs to the captions.\n- cut out: x 40 to 1040, y 340 to 960. Below stands the person.\n- split: x 40 to 1040, y 850 to 1410. Above is the person's picture, below the captions.\n\nAnswer with the code only, between ``` and ```. If somebody sends you a remark, give the WHOLE code again, changed only where the remark says.\n\nNobody answers questions here: decide it yourself.",
+   "x": 4420,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [
+    {
+     "name": "The card for drawing",
+     "text": "You write plain JavaScript functions, one for each show: `function show_1(g, t, a, b) { ... }`, at the beginning of a line; own helpers beside them. No import, no document, no Math.random (use rnd(n)), no Date. t = second of the short, a and b = first and last second of this show. Everything is worked out from t; nothing is remembered between pictures.\nThe canvas is 1080 wide and 1920 high, x right, y DOWN; x, y is always the MIDDLE of a thing. The ground is painted already (GROUND). Draw only inside YOUR ROOM (named in your order).\n\nTHE CLOCK: at(\"3:pages\") = the second the word \"pages\" of sentence 3 begins (always with the sentence's number; the words are in the cut film's list; said twice in it: at(\"3:pages\", 2)).\n0 to 1 between two seconds: ease(t, s1, s2) travels | out(t, s1, s2) arrives | into(t, s1, s2) falls, leaves | lin(t, s1, s2) steady | pop(t, s1) springs up. All give 0 before s1. Something that must be there ON a word begins about 0.15 before it.\nmix(p, q, k) between numbers or [x, y] | keys(t, [s1, v1], [s2, v2]) | wave(t, every, size) | rnd(n) 0..1 | clamp(v) | rounded lists: for (let i = 0; i < n; i++).\n\nDRAWING\ng.rect(x, y, w, h, { fill, line, ink, round }) | g.circle(x, y, r, {...}) | g.oval(x, y, w, h, {...}) | g.shape([[x, y], ...], { fill, line, ink, soft: true }) | g.line([[x, y], ...], { w: 12, color, draw: k, dash: [20, 14], soft: true }) | g.arrow([x, y], [x, y], { draw: k, color, w: 14, bend: 60 })\nfill: a colour or null. line: width of the outline, 0 = none; ink: its colour (usual: INK_).\ng.text(\"words\", x, y, { size: 80, color, font: \"hand\" }): a font of the browser: LOOK.font = \"Georgia\" at the top of your code changes it for all.\nGroup: g.at({ x, y, s, r, a }, g => { ... }) place, size, turn in degrees, fade 0..1; inside it 0, 0 is x, y. Clip: g.inside(c => c.rect(x0, y0, w, h), g => { ... }) (here x0, y0 is the CORNER).\nA person: man(g, { x, y: ground, h: 400, turn: .5 (0 to us, 1 right, -1 left), shirt, pants, hair, skin, glasses: true, face: { mood: \"calm\", look: [.4, .6] }, do: [carry(1)] }); gestures: point(k, [x, y]) wavePose(k, t) shrug(k) crouch(k) cheer(k, t); moods: calm happy sad worried scared shocked angry think.\nReady things: thing(g, \"book\", x, y ground, h) also house car phone cup lamp window clock battery magnifier heart brain bulb fridge plant bottle globe pot cloud bed.\n\nWHAT IS GOOD\n- Large: the main thing fills two thirds of your room. One idea in one show. 8 to 40 pieces, big simple forms.\n- With the sound off the drawing must SAY what the sentence claims: draw what happens, not a sign for the word. First the state before, then, on its word, the change, then stillness.\n- Few letters: only a number or name that is said, at most 3 words, never the sentence.\n- Everything inside the room, nothing cut at its edge by mistake; words 60 px from the edge.\n- Colours only: GROUND, PAPER_, INK_, TEXT_, ACCENT, SECOND, and greys between them.\n"
+    }
+   ]
+  },
+  {
+   "id": "drafts",
+   "name": "Draws the stills",
+   "kind": "tool",
+   "tool": "explains_draft",
+   "model": null,
+   "reads": [
+    "shows",
+    "code",
+    "cut",
+    "person"
+   ],
+   "steps": [
+    {
+     "works": [
+      "draws every show in its place"
+     ],
+     "gives": [
+      "draft"
+     ],
+     "after": null
+    }
+   ],
+   "x": 4940,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "judge",
+   "name": "Eyes on the drawings",
+   "kind": "crew",
+   "model": "sonnet",
+   "effort": "medium",
+   "reads": [
+    "draft",
+    "shows",
+    "person"
+   ],
+   "steps": [
+    {
+     "works": [
+      "look for what a viewer or this person would mind"
+     ],
+     "gives": [
+      "remarks"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You look at a sheet of stills from a short BEFORE it is made: a person's talk with drawings laid in. You did not make it. The text says what every show was meant to say. Look as a stranger with the sound off.\nPer show: do I understand the claim from the drawing alone? Is the main thing large, or is most of the room empty? Is something cut off, lying over other things, unreadable, or covering the person's face? Is it true? Does it look like something THIS person would show (their rules)?\nSend back only what a viewer would notice, at most three faults, the worst first: \"agent\" the one who can repair it (Artist for the drawing, Director for a wrong moment or idea), \"item\" the show (\"show 2\"), \"fix\" what to change, exact: which thing, how large, where, on which word. The stills cannot show movement. If it works, give an empty list.\n\nNobody answers questions here: decide it yourself.",
+   "x": 5460,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "finds": "send_back",
+   "back": [
+    "artist",
+    "director"
+   ]
+  },
+  {
+   "id": "film",
+   "name": "Makes the film",
+   "kind": "tool",
+   "tool": "explains_film",
+   "model": null,
+   "reads": [
+    "draft",
+    "remarks"
+   ],
+   "steps": [
+    {
+     "works": [
+      "makes the short and checks it"
+     ],
+     "gives": [
+      "video",
+      "checked"
+     ],
+     "after": null
+    }
+   ],
+   "x": 5980,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "side",
+   "name": "Beside the original",
+   "kind": "tool",
+   "tool": "explains_side",
+   "model": null,
+   "reads": [
+    "video"
+   ],
+   "steps": [
+    {
+     "works": [
+      "original above, short below"
+     ],
+     "gives": [
+      "beside"
+     ],
+     "after": null
+    }
+   ],
+   "x": 6500,
+   "y": 60,
+   "breaks": "retry_once"
+  },
+  {
+   "id": "last",
+   "name": "Final judge",
+   "kind": "crew",
+   "model": "sonnet",
+   "effort": "medium",
+   "reads": [
+    "beside",
+    "person",
+    "shows"
+   ],
+   "steps": [
+    {
+     "works": [
+      "hold the short against the person"
+     ],
+     "gives": [
+      "verdict"
+     ],
+     "after": null
+    }
+   ],
+   "instructions": "You are the last pair of eyes on a person's short. On the sheet the original is ABOVE, the short BELOW, a still every two seconds. You read their rules and the numbers. You cannot hear it nor see it move. Nothing is changed any more: you tell the owner what it is.\n1. Their rules one by one: kept, broken (second), or cannot be seen on stills.\n2. Each show: would the sentence be poorer without it?\n3. Does it still feel like THIS person, or did the edit take them over? What would they take out?\n4. The weakest moment, with its second.\n5. Two marks from 1 to 10: the short; how much of the person is left. Do not be kind.\n\nNobody answers questions here: decide it yourself.",
+   "x": 7020,
+   "y": 60,
+   "breaks": "retry_once",
+   "fixed": [],
+   "crew": {
+    "rule": "one subagent per given picture",
+    "size": "",
+    "jobs": []
+   },
+   "finds": "tell_me"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "title": "ways2",
+ "times": "ways2 times.json",
+ "look": {
+  "font": "black",
+  "colours": {
+   "paper": "#F2EEE6",
+   "ink": "#16161A",
+   "accent": "#E5391C",
+   "night": "#12131A",
+   "sun": "#FFC53D"
+  }
+ },
+ "screens": [
+  {
+   "lines": [
+    "So keep",
+    "folding,",
+    "in your",
+    "*head.*"
+   ]
+  },
+  {
+   "enter": {
+    "how": "zoom",
+    "from": "head"
+   },
+   "lines": [
+    {
+     "say": "*Ten:*"
+    },
+    "as wide as",
+    "your hand."
+   ]
+  },
+  {
+   "enter": {
+    "how": "push",
+    "to": "down"
+   },
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "*Thirty:*"
+    },
+    "you are",
+    "in space."
+   ]
+  },
+  {
+   "enter": {
+    "how": "flood",
+    "from": "space"
+   },
+   "ground": "accent",
+   "text": "paper",
+   "lines": [
+    "And then it is",
+    {
+     "say": "*everything.*",
+     "colour": "paper"
+    }
+   ]
+  }
+ ]
+}

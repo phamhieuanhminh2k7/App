@@ -1,0 +1,1 @@
+{"changes": [{"kind": "energy", "items": ["i1"], "how": "calmer", "amount": "normal", "when": "moment", "word": "seventy-six", "old": null, "text": null}], "assumed": "The jump is probably the black band or heading appearing over the cream background around second 22, so the background should change more gently."}

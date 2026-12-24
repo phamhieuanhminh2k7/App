@@ -1,0 +1,33 @@
+{
+ "name": "C3",
+ "set": "parts",
+ "manager": "sonnet",
+ "first": 10,
+ "first_types": [
+  "ACT:pipewater",
+  "ACT:tankwater",
+  "FRAME:person",
+  "LOOK:tap",
+  "LOOK:tapflow",
+  "SUBTITLE:pipe",
+  "SUBTITLE:pipewater",
+  "TOUCH:float",
+  "WORDS:float"
+ ],
+ "after1": 4,
+ "repaired1": [
+  "room",
+  "water",
+  "actor",
+  "mechanism",
+  "state"
+ ],
+ "after2": 4,
+ "repaired2": [
+  "state",
+  "mechanism"
+ ],
+ "final": 4,
+ "minutes": 2.3947336435317994,
+ "roles": 5
+}

@@ -1,0 +1,726 @@
+{
+ "length": 46.52,
+ "estimated": true,
+ "words": [
+  {
+   "word": "In",
+   "start": 0.15,
+   "end": 0.31
+  },
+  {
+   "word": "1945,",
+   "start": 0.31,
+   "end": 1.04
+  },
+  {
+   "word": "Poland",
+   "start": 1.12,
+   "end": 1.43
+  },
+  {
+   "word": "was",
+   "start": 1.43,
+   "end": 1.63
+  },
+  {
+   "word": "picked",
+   "start": 1.63,
+   "end": 1.94
+  },
+  {
+   "word": "up",
+   "start": 1.94,
+   "end": 2.1
+  },
+  {
+   "word": "and",
+   "start": 2.1,
+   "end": 2.3
+  },
+  {
+   "word": "set",
+   "start": 2.3,
+   "end": 2.5
+  },
+  {
+   "word": "down",
+   "start": 2.5,
+   "end": 2.73
+  },
+  {
+   "word": "somewhere",
+   "start": 2.73,
+   "end": 3.16
+  },
+  {
+   "word": "else.",
+   "start": 3.16,
+   "end": 3.4
+  },
+  {
+   "word": "Here",
+   "start": 3.59,
+   "end": 3.82
+  },
+  {
+   "word": "it",
+   "start": 3.82,
+   "end": 3.98
+  },
+  {
+   "word": "is",
+   "start": 3.98,
+   "end": 4.14
+  },
+  {
+   "word": "in",
+   "start": 4.14,
+   "end": 4.3
+  },
+  {
+   "word": "1937:",
+   "start": 4.3,
+   "end": 5.03
+  },
+  {
+   "word": "a",
+   "start": 5.11,
+   "end": 5.23
+  },
+  {
+   "word": "large",
+   "start": 5.23,
+   "end": 5.51
+  },
+  {
+   "word": "country,",
+   "start": 5.51,
+   "end": 5.86
+  },
+  {
+   "word": "reaching",
+   "start": 5.93,
+   "end": 6.32
+  },
+  {
+   "word": "far",
+   "start": 6.32,
+   "end": 6.52
+  },
+  {
+   "word": "to",
+   "start": 6.52,
+   "end": 6.68
+  },
+  {
+   "word": "the",
+   "start": 6.68,
+   "end": 6.88
+  },
+  {
+   "word": "east.",
+   "start": 6.88,
+   "end": 7.11
+  },
+  {
+   "word": "Then",
+   "start": 7.3,
+   "end": 7.54
+  },
+  {
+   "word": "the",
+   "start": 7.54,
+   "end": 7.74
+  },
+  {
+   "word": "war",
+   "start": 7.74,
+   "end": 7.94
+  },
+  {
+   "word": "ended,",
+   "start": 7.94,
+   "end": 8.21
+  },
+  {
+   "word": "and",
+   "start": 8.29,
+   "end": 8.48
+  },
+  {
+   "word": "the",
+   "start": 8.48,
+   "end": 8.68
+  },
+  {
+   "word": "map",
+   "start": 8.68,
+   "end": 8.88
+  },
+  {
+   "word": "was",
+   "start": 8.88,
+   "end": 9.08
+  },
+  {
+   "word": "redrawn.",
+   "start": 9.08,
+   "end": 9.43
+  },
+  {
+   "word": "In",
+   "start": 9.62,
+   "end": 9.78
+  },
+  {
+   "word": "the",
+   "start": 9.78,
+   "end": 9.98
+  },
+  {
+   "word": "east,",
+   "start": 9.98,
+   "end": 10.21
+  },
+  {
+   "word": "Poland",
+   "start": 10.29,
+   "end": 10.6
+  },
+  {
+   "word": "lost",
+   "start": 10.6,
+   "end": 10.84
+  },
+  {
+   "word": "about",
+   "start": 10.84,
+   "end": 11.11
+  },
+  {
+   "word": "179,000",
+   "start": 11.11,
+   "end": 12.26
+  },
+  {
+   "word": "square",
+   "start": 12.26,
+   "end": 12.58
+  },
+  {
+   "word": "kilometres.",
+   "start": 12.58,
+   "end": 13.04
+  },
+  {
+   "word": "The",
+   "start": 13.23,
+   "end": 13.43
+  },
+  {
+   "word": "new",
+   "start": 13.43,
+   "end": 13.63
+  },
+  {
+   "word": "eastern",
+   "start": 13.63,
+   "end": 13.98
+  },
+  {
+   "word": "edge",
+   "start": 13.98,
+   "end": 14.21
+  },
+  {
+   "word": "roughly",
+   "start": 14.21,
+   "end": 14.56
+  },
+  {
+   "word": "follows",
+   "start": 14.56,
+   "end": 14.91
+  },
+  {
+   "word": "the",
+   "start": 14.91,
+   "end": 15.11
+  },
+  {
+   "word": "Curzon",
+   "start": 15.11,
+   "end": 15.42
+  },
+  {
+   "word": "line.",
+   "start": 15.42,
+   "end": 15.66
+  },
+  {
+   "word": "Lwow,",
+   "start": 15.85,
+   "end": 16.09
+  },
+  {
+   "word": "in",
+   "start": 16.16,
+   "end": 16.32
+  },
+  {
+   "word": "the",
+   "start": 16.32,
+   "end": 16.52
+  },
+  {
+   "word": "south-east,",
+   "start": 16.52,
+   "end": 16.95
+  },
+  {
+   "word": "stayed",
+   "start": 17.02,
+   "end": 17.34
+  },
+  {
+   "word": "outside.",
+   "start": 17.34,
+   "end": 17.69
+  },
+  {
+   "word": "In",
+   "start": 17.88,
+   "end": 18.04
+  },
+  {
+   "word": "the",
+   "start": 18.04,
+   "end": 18.24
+  },
+  {
+   "word": "west,",
+   "start": 18.24,
+   "end": 18.47
+  },
+  {
+   "word": "it",
+   "start": 18.55,
+   "end": 18.71
+  },
+  {
+   "word": "gained",
+   "start": 18.71,
+   "end": 19.02
+  },
+  {
+   "word": "about",
+   "start": 19.02,
+   "end": 19.29
+  },
+  {
+   "word": "101,000",
+   "start": 19.29,
+   "end": 20.45
+  },
+  {
+   "word": "from",
+   "start": 20.45,
+   "end": 20.68
+  },
+  {
+   "word": "Germany.",
+   "start": 20.68,
+   "end": 21.03
+  },
+  {
+   "word": "Its",
+   "start": 21.22,
+   "end": 21.42
+  },
+  {
+   "word": "new",
+   "start": 21.42,
+   "end": 21.62
+  },
+  {
+   "word": "western",
+   "start": 21.62,
+   "end": 21.97
+  },
+  {
+   "word": "border",
+   "start": 21.97,
+   "end": 22.28
+  },
+  {
+   "word": "is",
+   "start": 22.28,
+   "end": 22.44
+  },
+  {
+   "word": "the",
+   "start": 22.44,
+   "end": 22.64
+  },
+  {
+   "word": "Oder",
+   "start": 22.64,
+   "end": 22.88
+  },
+  {
+   "word": "and",
+   "start": 22.88,
+   "end": 23.07
+  },
+  {
+   "word": "the",
+   "start": 23.07,
+   "end": 23.27
+  },
+  {
+   "word": "Neisse,",
+   "start": 23.27,
+   "end": 23.58
+  },
+  {
+   "word": "472",
+   "start": 23.66,
+   "end": 24.28
+  },
+  {
+   "word": "kilometres",
+   "start": 24.28,
+   "end": 24.74
+  },
+  {
+   "word": "of",
+   "start": 24.74,
+   "end": 24.9
+  },
+  {
+   "word": "river.",
+   "start": 24.9,
+   "end": 25.18
+  },
+  {
+   "word": "Millions",
+   "start": 25.37,
+   "end": 25.76
+  },
+  {
+   "word": "of",
+   "start": 25.76,
+   "end": 25.92
+  },
+  {
+   "word": "Germans",
+   "start": 25.92,
+   "end": 26.27
+  },
+  {
+   "word": "had",
+   "start": 26.27,
+   "end": 26.46
+  },
+  {
+   "word": "to",
+   "start": 26.46,
+   "end": 26.62
+  },
+  {
+   "word": "leave",
+   "start": 26.62,
+   "end": 26.9
+  },
+  {
+   "word": "those",
+   "start": 26.9,
+   "end": 27.17
+  },
+  {
+   "word": "lands.",
+   "start": 27.17,
+   "end": 27.45
+  },
+  {
+   "word": "Its",
+   "start": 27.64,
+   "end": 27.83
+  },
+  {
+   "word": "total",
+   "start": 27.83,
+   "end": 28.11
+  },
+  {
+   "word": "shrank,",
+   "start": 28.11,
+   "end": 28.42
+  },
+  {
+   "word": "from",
+   "start": 28.5,
+   "end": 28.73
+  },
+  {
+   "word": "386,418",
+   "start": 28.73,
+   "end": 29.88
+  },
+  {
+   "word": "to",
+   "start": 29.88,
+   "end": 30.04
+  },
+  {
+   "word": "312,679",
+   "start": 30.04,
+   "end": 31.19
+  },
+  {
+   "word": "square",
+   "start": 31.19,
+   "end": 31.51
+  },
+  {
+   "word": "kilometres.",
+   "start": 31.51,
+   "end": 31.97
+  },
+  {
+   "word": "Both",
+   "start": 32.16,
+   "end": 32.4
+  },
+  {
+   "word": "outlines",
+   "start": 32.4,
+   "end": 32.79
+  },
+  {
+   "word": "are",
+   "start": 32.79,
+   "end": 32.98
+  },
+  {
+   "word": "drawn",
+   "start": 32.98,
+   "end": 33.26
+  },
+  {
+   "word": "on",
+   "start": 33.26,
+   "end": 33.42
+  },
+  {
+   "word": "this",
+   "start": 33.42,
+   "end": 33.66
+  },
+  {
+   "word": "map,",
+   "start": 33.66,
+   "end": 33.85
+  },
+  {
+   "word": "one",
+   "start": 33.93,
+   "end": 34.13
+  },
+  {
+   "word": "over",
+   "start": 34.13,
+   "end": 34.36
+  },
+  {
+   "word": "the",
+   "start": 34.36,
+   "end": 34.56
+  },
+  {
+   "word": "other.",
+   "start": 34.56,
+   "end": 34.84
+  },
+  {
+   "word": "So",
+   "start": 35.03,
+   "end": 35.19
+  },
+  {
+   "word": "what",
+   "start": 35.19,
+   "end": 35.42
+  },
+  {
+   "word": "moved?",
+   "start": 35.42,
+   "end": 35.7
+  },
+  {
+   "word": "The",
+   "start": 35.89,
+   "end": 36.09
+  },
+  {
+   "word": "whole",
+   "start": 36.09,
+   "end": 36.36
+  },
+  {
+   "word": "country,",
+   "start": 36.36,
+   "end": 36.71
+  },
+  {
+   "word": "slid",
+   "start": 36.79,
+   "end": 37.02
+  },
+  {
+   "word": "west",
+   "start": 37.02,
+   "end": 37.26
+  },
+  {
+   "word": "across",
+   "start": 37.26,
+   "end": 37.57
+  },
+  {
+   "word": "the",
+   "start": 37.57,
+   "end": 37.77
+  },
+  {
+   "word": "map.",
+   "start": 37.77,
+   "end": 37.97
+  },
+  {
+   "word": "Its",
+   "start": 38.16,
+   "end": 38.36
+  },
+  {
+   "word": "middle",
+   "start": 38.36,
+   "end": 38.67
+  },
+  {
+   "word": "moved",
+   "start": 38.67,
+   "end": 38.94
+  },
+  {
+   "word": "about",
+   "start": 38.94,
+   "end": 39.22
+  },
+  {
+   "word": "230",
+   "start": 39.22,
+   "end": 39.83
+  },
+  {
+   "word": "kilometres,",
+   "start": 39.83,
+   "end": 40.3
+  },
+  {
+   "word": "west",
+   "start": 40.37,
+   "end": 40.61
+  },
+  {
+   "word": "and",
+   "start": 40.61,
+   "end": 40.81
+  },
+  {
+   "word": "a",
+   "start": 40.81,
+   "end": 40.93
+  },
+  {
+   "word": "little",
+   "start": 40.93,
+   "end": 41.24
+  },
+  {
+   "word": "north.",
+   "start": 41.24,
+   "end": 41.52
+  },
+  {
+   "word": "Poland",
+   "start": 41.71,
+   "end": 42.02
+  },
+  {
+   "word": "did",
+   "start": 42.02,
+   "end": 42.22
+  },
+  {
+   "word": "not",
+   "start": 42.22,
+   "end": 42.42
+  },
+  {
+   "word": "leave.",
+   "start": 42.42,
+   "end": 42.69
+  },
+  {
+   "word": "The",
+   "start": 42.88,
+   "end": 43.08
+  },
+  {
+   "word": "map",
+   "start": 43.08,
+   "end": 43.28
+  },
+  {
+   "word": "was",
+   "start": 43.28,
+   "end": 43.48
+  },
+  {
+   "word": "moved",
+   "start": 43.48,
+   "end": 43.75
+  },
+  {
+   "word": "under",
+   "start": 43.75,
+   "end": 44.02
+  },
+  {
+   "word": "it.",
+   "start": 44.02,
+   "end": 44.18
+  },
+  {
+   "word": "Two",
+   "start": 44.37,
+   "end": 44.57
+  },
+  {
+   "word": "maps,",
+   "start": 44.57,
+   "end": 44.81
+  },
+  {
+   "word": "one",
+   "start": 44.88,
+   "end": 45.08
+  },
+  {
+   "word": "country.",
+   "start": 45.08,
+   "end": 45.43
+  }
+ ]
+}

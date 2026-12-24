@@ -1,0 +1,32 @@
+[
+ [
+  "words",
+  "colour-untrue",
+  "3",
+  "line 3 \"The man in the green apron queues behind her.\" says green, but ['jonas', 'mara'] wear ['black', 'blue', 'brown', 'gray', 'grey', 'navy', 'white']"
+ ],
+ [
+  "move",
+  "beat1",
+  "pip",
+  "beat 1: Pip does not come up to Mara (within 1.8 blocks) in the first 6.5 seconds"
+ ],
+ [
+  "move",
+  "beat3",
+  "jonas",
+  "beat 3: Jonas must start away (5+ blocks) and come to queue behind Mara: within 3 blocks of her, farther from the door than she"
+ ],
+ [
+  "camera",
+  "not-seen",
+  "line1 pip",
+  "line 1 speaks of pip, who is seen only 56% of that line: out of the picture (shot 1)"
+ ],
+ [
+  "camera",
+  "too-small",
+  "line3 mara",
+  "line 3: mara is too small in the picture (camera too far)"
+ ]
+]

@@ -1,0 +1,11 @@
+# Brief for a testing helper
+Kind: the words-on-screen short (kinetic typography): 30 to 45 s, 1080x1920, the narrator's words themselves are the picture. A tool turns a score into film: read `tool/CARD.md` first, then `tests/online craft/FINDINGS.md` and `remake/ORDER.md`. (All paths here are under `research/kinds by skill/words on screen/`, seen from the app's folder, which is your working directory.)
+You prove ONE part with short clips (5 to 12 seconds each) that you looked at. Say plainly what looks good and what looks cheap: we want the best recipes, not a list of effects.
+Rules:
+- Use paths RELATIVE to the app's folder for writing, and write files from the shell (Bash heredoc or Python), not with the Write tool: the folder's full name has accents stored in an unusual way, a file written by full path can land in a second folder that looks the same. Afterwards check with `ls` that your file is there.
+- The Read tool cannot open pictures inside the app's folder for the same reason. Write or copy every picture you want to look at into `C:/Users/Quan/kinds-work/words/see/<your name>/` and read it there. Make sheets of several frames (ffmpeg select/tile) to see a movement: 12 to 20 pictures of the same second.
+- Do not change `tool/kinetic.py`: other helpers use it at this moment. Say in your findings what it lacks or does wrong, with the line you would change. You may write functions of your own with `paint` (see the card).
+- Nothing that is heard: no sound, no voice, no music. No downloads, no installs, no git. Stop only programs you started. Do not touch other folders.
+- Nobody can watch a clip move. Judge from pictures and numbers, and say so. "Proven" = you opened the pictures.
+Leave in your own folder `tests/<your name>/`: the scores and code (runnable again), the clips, a sheet (png) per clip, and `FINDINGS.md`, at most 700 words: Works (with the exact lines of the score or code, ready to copy) / Looks cheap or does not work / What the tool lacks / Not tried / **My own wrong turns** (each: what happened, how I noticed, what it cost, what would have prevented it; honest ones, also those you repaired).
+Your last message: eight lines at most, the three best recipes, what the tool lacks, your wrong turns in a line each.

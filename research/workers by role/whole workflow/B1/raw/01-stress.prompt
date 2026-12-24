@@ -1,0 +1,20 @@
+YOUR ROLE: stress. You mark only the one STRESSED word of each line, written exactly as in the line. JSON {"1": "word", ...} for every line.
+YOUR JOB MANAGER SAYS: Speech is 145 words, 55.8 s at pace 1.0, so aim for a word-weighted average pace of 1.03 (about 54.2 s) and pauses totalling 5.8 s.
+
+Shape: line 1 slow and threatening (0.92, pause 0.7); 2-5 clear and steady; 6 slows for the turn (long pause); 7-10 quicken to 1.12 with short pauses, except a long one after 10; 11-12 calm; final pause 0.3.
+
+Stress the idea carriers, contrasting pairs: vanish, 10, 90, few, quickly, rumour, queue, first, join, fail, limit, stay.
+
+THE SCRIPT (line number, then the sentence):
+1. Mia's savings can vanish by tomorrow, taken by scared neighbours.
+2. Mia puts 100 in the bank, which keeps only 10 as cash.
+3. It lends the other 90 out to families and businesses.
+4. This works because normally few people ask for their money at once.
+5. A loan cannot be called back quickly; it sits in houses and shops.
+6. One day Mia hears a rumour that the bank may not have enough money.
+7. Fear spreads, and she joins a long queue outside.
+8. The first in line gets all; later ones may get nothing, so everyone hurries.
+9. Others see the queue, and they join it too.
+10. The bank runs out of cash, sells at a loss, and can fail though healthy.
+11. Deposit insurance repays savings up to a limit, and a central bank lends cash.
+12. Mia and her neighbours have no reason to run, so her savings stay.

@@ -1,0 +1,3 @@
+```json
+{"1":"cut","3":"cut","5":"clear","7":"cut","9":"push right","10":"wipe","11":"clear","12":"zoom","13":"cut","14":"cut","15":"clear"}
+```

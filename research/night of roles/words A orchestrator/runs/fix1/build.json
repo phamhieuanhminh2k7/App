@@ -1,0 +1,155 @@
+{
+ "agents_seconds": 0,
+ "called": [
+  "build_poster",
+  "circle_point",
+  "fall_away",
+  "final_hold",
+  "flood_hit",
+  "number_hero",
+  "quiet_line",
+  "shake_word",
+  "sink_small",
+  "slam_huge",
+  "stretch_word",
+  "strike_out",
+  "tip_over"
+ ],
+ "unused": [
+  "bar_grow",
+  "burst_wall",
+  "count_up",
+  "dot_share",
+  "double_fill",
+  "echo_repeat",
+  "level_rise",
+  "lift_rise",
+  "list_stack",
+  "pile_up",
+  "sheet_fold",
+  "split_word",
+  "thick_word",
+  "versus"
+ ],
+ "faults_whole_film": [
+  "screen 13: 'TWENTY-THREE:' is 55 points tall; under 60 a phone does not show it",
+  "screen 13: 'TALLER' is 55 points tall; under 60 a phone does not show it",
+  "screen 13: 'THAN' is 55 points tall; under 60 a phone does not show it",
+  "screen 13: 'THE' is 55 points tall; under 60 a phone does not show it",
+  "screen 13: 'TALLEST' is 55 points tall; under 60 a phone does not show it"
+ ],
+ "join_faults": [],
+ "shapes_on_words": [],
+ "code_mended_at_join": [
+  "screen 8: no creep, the next comes without travelling",
+  "screen 3: comes by a cut, so the last word before it is seen long enough",
+  "screen 6: comes by a cut, so the last word before it is seen long enough",
+  "screen 8: comes by a cut, so the last word before it is seen long enough",
+  "screen 13: words too small, more room",
+  "screen 13: words too small, more room",
+  "screen 13: words too small, more room",
+  "screen 13: words too small, more room",
+  "screen 13: words too small, more room",
+  "screen 24: comes by a cut, so the last word before it is seen long enough",
+  "screen 2: no creep, the next comes without travelling",
+  "screen 5: no creep, the next comes without travelling",
+  "screen 23: no creep, the next comes without travelling",
+  "screen 13: words too small, more room",
+  "screen 13: words too small, more room",
+  "screen 13: words too small, more room",
+  "screen 13: words too small, more room",
+  "screen 13: words too small, more room",
+  "screen 13: words too small, more room",
+  "screen 13: words too small, more room",
+  "screen 13: words too small, more room",
+  "screen 13: words too small, more room",
+  "screen 13: words too small, more room",
+  "screen 13: words too small, more room",
+  "screen 13: words too small, more room",
+  "screen 13: words too small, more room",
+  "screen 13: words too small, more room",
+  "screen 13: words too small, more room",
+  "screen 12: words came across each other: they pop, and the screen before is cut away",
+  "screen 19: words came across each other: they pop, and the screen before is cut away",
+  "screen 23: words came across each other: they pop, and the screen before is cut away"
+ ],
+ "every_frame_faults": [],
+ "tries": 37,
+ "fallbacks": [
+  12,
+  17,
+  22
+ ],
+ "code_caught": [
+  [
+   2,
+   "circle_point",
+   [
+    "the hero word 'MILLIMETRE.' is much smaller than another word; give it its own line and stress it"
+   ]
+  ],
+  [
+   12,
+   "stretch_word",
+   [
+    "'THE' and 'BUILDING' lie on each other at its end",
+    "'TALLEST' and 'BUILDING' lie on each other at its end",
+    "'BUILDING' and 'ON' lie on each other at its end",
+    "'BUILDING' and 'EARTH.' lie on each other at its end",
+    "'THAN' and 'BUILDING' lie on each other at its end",
+    "'THE' and 'BUILDING' lie on each other at its end",
+    "'TALLEST' and 'BUILDING' lie on each other at its end",
+    "'BUILDING' and 'ON' lie on each other at its end",
+    "'BUILDING' and 'EARTH.' lie on each other at its end",
+    "'TALLEST' and 'BUILDING' lie on each other at its end",
+    "'BUILDING' and 'ON' lie on each other at its end",
+    "'BUILDING' and 'EARTH.' lie on each other at its end"
+   ]
+  ],
+  [
+   17,
+   "circle_point",
+   [
+    "the hero word 'DOUBLING' is much smaller than another word; give it its own line and stress it",
+    "the hero word 'DOUBLING' is much smaller than another word; give it its own line and stress it",
+    "the hero word 'DOUBLING' is much smaller than another word; give it its own line and stress it"
+   ]
+  ],
+  [
+   22,
+   "tip_over",
+   [
+    "\"up_word\" is missing",
+    "\"up_word\" is missing",
+    "\"up_word\" is missing"
+   ]
+  ]
+ ],
+ "reviewer_caught": [
+  [
+   1,
+   "sink_small",
+   [
+    "order line 1: 'IT IS' (825pt) is larger than 'NOTHING.' (550pt), and the shrink makes NOTHING smaller still; make NOTHING the largest or remove the shrink",
+    "order line 1: 'NOTHING.' (550pt) is smaller than 'IT IS' (825pt); drop the shrink so it becomes biggest",
+    "order line 1: 'NOTHING.' is 550pt, smaller than 'IT IS' at 825pt; remove the shrink so it is the biggest"
+   ]
+  ],
+  [
+   3,
+   "build_poster",
+   [
+    "order line 2: drawing folds repeatedly, not once; show a single fold, 1 to 2 layers"
+   ]
+  ],
+  [
+   6,
+   "number_hero",
+   [
+    "order line 2: settings go from 16 to 10 (squeeze); change to 16 to 128 so it grows",
+    "order line 2: settings say to:10 (squeezes); set to:128 so it grows",
+    "order line 2: Settings go from 16 to 10 (squeezed); change 'to' to 128 and make it grow."
+   ]
+  ]
+ ]
+}

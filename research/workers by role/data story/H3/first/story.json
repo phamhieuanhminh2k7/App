@@ -1,0 +1,81 @@
+{
+ "source": "Our World in Data, from IEA",
+ "hero": "nor",
+ "beats": [
+  {
+   "line": 1,
+   "paper": "night",
+   "title": "New cars in *Norway*",
+   "picture": {
+    "kind": "number",
+    "value": "nor.2025",
+    "unit": "%",
+    "note": "Norway 2025, share of new cars electric",
+    "say": "Ninety-seven"
+   }
+  },
+  {
+   "line": 2,
+   "paper": "night",
+   "title": "",
+   "picture": {
+    "kind": "line",
+    "hero": "nor",
+    "unit": "%",
+    "top": 100,
+    "ticks": [
+     50,
+     100
+    ],
+    "stops": [
+     {
+      "year": 2011,
+      "keep": true
+     },
+     {
+      "year": 2019,
+      "keep": true,
+      "on": "twenty nineteen"
+     },
+     {
+      "year": 2020,
+      "on": "twenty twenty"
+     }
+    ]
+   }
+  },
+  {
+   "line": 3,
+   "paper": "night",
+   "title": "",
+   "picture": "same"
+  },
+  {
+   "line": 4,
+   "paper": "night",
+   "title": "",
+   "picture": {
+    "kind": "columns",
+    "unit": "%",
+    "bars": [
+     {
+      "name": "Norway",
+      "value": "nor.2025",
+      "hero": true,
+      "on": "ninety-seven"
+     },
+     {
+      "name": "China",
+      "value": "chn.2025",
+      "on": "fifty-three"
+     },
+     {
+      "name": "World",
+      "value": "wrl.2025",
+      "on": "twenty-five"
+     }
+    ]
+   }
+  }
+ ]
+}

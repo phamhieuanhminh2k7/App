@@ -1,0 +1,280 @@
+{
+ "who": "sonnet",
+ "thing": "Writing each answer down once stops you being the bottleneck, because a page grows with the company and your memory does not.",
+ "rows": [
+  {
+   "m": 1,
+   "a": "face_brackets",
+   "idea": "Corner brackets snap round his face, singling him out as the only one",
+   "obj": null,
+   "big": null,
+   "slant": 6,
+   "at": "left",
+   "in": "cut",
+   "must": [
+    "Brackets close round his face with the label 'only one' on word 6, not before."
+   ]
+  },
+  {
+   "m": 2,
+   "a": "talk",
+   "slant": 9,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 3,
+   "a": "head_labels",
+   "idea": "Every job joins by a curve to his one head, piling up as named",
+   "obj": null,
+   "big": null,
+   "slant": 17,
+   "at": "bottom",
+   "in": "cut",
+   "must": [
+    "Labels join his head one at a time: 'question' on word 14, 'invoice' on 21.",
+    "Then 'charge' on word 25 and 'angry customer' on word 30; earlier labels stay."
+   ]
+  },
+  {
+   "m": 4,
+   "a": "same",
+   "slant": null,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 5,
+   "a": "same",
+   "slant": null,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 6,
+   "a": "same",
+   "slant": null,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 7,
+   "a": "talk",
+   "slant": 36,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 8,
+   "a": "big_word",
+   "idea": "One huge serif 'bottleneck' on the light page turns 'important' upside down",
+   "obj": null,
+   "big": 42,
+   "slant": null,
+   "at": "top",
+   "in": "flash",
+   "must": [
+    "The huge word 'bottleneck' appears on word 42, not before."
+   ]
+  },
+  {
+   "m": 9,
+   "a": "words_beside",
+   "idea": "The words stack beside his head, 'holiday' slanted",
+   "obj": null,
+   "big": null,
+   "slant": 47,
+   "at": "right",
+   "in": "cut",
+   "must": [
+    "'holiday' is set slanted and appears on word 47."
+   ]
+  },
+  {
+   "m": 10,
+   "a": "punch_in",
+   "slant": 50,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 11,
+   "a": "talk",
+   "slant": 56,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 12,
+   "a": "words_beside",
+   "idea": "The words stack beside his head, 'question' slanted",
+   "obj": null,
+   "big": null,
+   "slant": 63,
+   "at": "left",
+   "in": "cut",
+   "must": [
+    "'question' is set slanted and appears on word 63."
+   ]
+  },
+  {
+   "m": 13,
+   "a": "one_object",
+   "idea": "A desk with computer stands alone; the answer gets written there, once",
+   "obj": "desk-with-computer",
+   "big": 69,
+   "slant": null,
+   "at": "top",
+   "in": "blur",
+   "must": [
+    "The desk is on the page by word 65.",
+    "The huge word 'once' appears on word 69."
+   ]
+  },
+  {
+   "m": 14,
+   "a": "punch_in",
+   "slant": 75,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 15,
+   "a": "one_object",
+   "idea": "The paper pile rises high as the pages are counted out",
+   "obj": "pile-of-paper",
+   "big": 83,
+   "slant": null,
+   "at": "top",
+   "in": "whip",
+   "must": [
+    "The pile of paper grows upward from word 76 to word 83.",
+    "The number '200' appears on words 81 to 82, with 'pages' huge on word 83."
+   ]
+  },
+  {
+   "m": 16,
+   "a": "still_place",
+   "idea": "A dim, still place with a dark phone that does nothing",
+   "obj": "phone-blank-screen",
+   "big": null,
+   "slant": 88,
+   "at": "top",
+   "in": "blur",
+   "must": [
+    "The phone's screen stays blank and still; 'quiet' appears slanted on word 88."
+   ]
+  },
+  {
+   "m": 17,
+   "a": "name_badges",
+   "idea": "A badge for the new hire flips in",
+   "obj": null,
+   "big": null,
+   "slant": 96,
+   "at": "bottom",
+   "in": "cut",
+   "must": [
+    "One badge reading 'new hire' flips in on word 91.",
+    "'3 weeks' is shown on words 95 to 96."
+   ]
+  },
+  {
+   "m": 18,
+   "a": "counting_card",
+   "idea": "The wait drops from 3 weeks to 4 days with a red bar",
+   "obj": null,
+   "big": null,
+   "slant": 101,
+   "at": "right",
+   "in": "cut",
+   "must": [
+    "The card starts at '3 weeks' and changes to '4 days' by word 101.",
+    "The red bar falls on word 100."
+   ]
+  },
+  {
+   "m": 19,
+   "a": "talk",
+   "slant": 106,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 20,
+   "a": "punch_in",
+   "slant": 109,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  },
+  {
+   "m": 21,
+   "a": "big_word",
+   "idea": "One huge serif 'page' answers memory: a page does grow",
+   "obj": null,
+   "big": 111,
+   "slant": null,
+   "at": "top",
+   "in": "flash",
+   "must": [
+    "The huge word 'page' appears on word 111."
+   ]
+  },
+  {
+   "m": 22,
+   "a": "one_object",
+   "idea": "The same desk returns as the advice to write it down once",
+   "obj": "desk-with-computer",
+   "big": 117,
+   "slant": null,
+   "at": "top",
+   "in": "cut",
+   "must": [
+    "The same desk as before is on the page by word 114.",
+    "The huge word 'once' appears on word 117."
+   ]
+  },
+  {
+   "m": 23,
+   "a": "talk",
+   "slant": 124,
+   "big": null,
+   "obj": null,
+   "at": "top",
+   "in": "cut",
+   "must": []
+  }
+ ],
+ "mended": []
+}
+mended: []

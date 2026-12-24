@@ -1,0 +1,11 @@
+{
+ "run": "C4h",
+ "before": 9,
+ "after": 3,
+ "seconds": 312,
+ "left": [
+  "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+  "tool: TOO SHORT TO READ",
+  "the moving ship is out of the picture"
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "n": 0,
+ "faults": [],
+ "cues": [
+  {
+   "event": "ev_01",
+   "sound": "standin-coin-clink",
+   "at": 0.75
+  },
+  {
+   "event": "ev_05",
+   "sound": "standin-coins-pour",
+   "at": 8.72
+  },
+  {
+   "event": "ev_10",
+   "sound": "standin-murmur",
+   "at": 19.5
+  },
+  {
+   "event": "ev_13",
+   "sound": "standin-footsteps",
+   "at": 28.65
+  },
+  {
+   "event": "ev_14",
+   "sound": "standin-paper-flip",
+   "at": 33.23
+  },
+  {
+   "event": "ev_18",
+   "sound": "standin-door-shut",
+   "at": 45.07
+  },
+  {
+   "event": "ev_19",
+   "sound": "standin-soft-chime",
+   "at": 46.44
+  }
+ ],
+ "events": [
+  "ev_01 line 1 \"money\" 0.8s money: Mia's coins fly into the bank door and she keeps a passbook. -> drawn 0.6s x 799..1002 y 1017..1272",
+  "ev_02 line 1 \"not\" 3.8s bank: The cash store opens and most of its coin places are empty. -> drawn 3.6s x 533..546 y 755..764",
+  "ev_03 line 2 \"100\" 6.1s labels: A big 100 appears, later split into 10 and 90. -> drawn 6.0s x 348..731 y 168..414",
+  "ev_04 line 2 \"keeps\" 7.5s bank: A gold frame holds the few coins that stay. -> drawn 7.4s x 363..716 y 826..871",
+  "ev_05 line 2 \"lends\" 8.7s money: Coins fly out of the bank to a house and a shop. -> drawn 8.6s x 35..1034 y 895..1153",
+  "ev_06 line 3 \"few\" 11.0s people: Two people walk up to the door. -> drawn 10.8s x 49..220 y 1303..1316",
+  "ev_07 line 3 \"want\" 11.7s money: Each of the two gets a coin from the bank. -> drawn 11.6s x 511..566 y 974..1036",
+  "ev_08 line 4 \"houses\" 15.0s money: The lent coins show locked inside the house and the shop. -> drawn 14.8s x 174..915 y 1046..1083",
+  "ev_09 line 4 \"slow\" 18.1s money: A slow clock appears over the loans. -> drawn 18.0s x 867..992 y 787..915",
+  "ev_10 line 5 \"rumour\" 19.5s people: A dark rumour cloud appears and whispers hop to the people. -> drawn 19.4s x 749..1020 y 205..399",
+  "ev_11 line 6 \"Early\" 23.5s money: The first in line gets a full money bag. -> drawn 23.4s x 490..583 y 928..1019",
+  "ev_12 line 6 \"nothing\" 27.1s money: The later one is left with an empty purse. -> drawn 27.0s x 229..300 y 883..946",
+  "ev_13 line 7 \"hurries\" 28.6s people: Mia runs to the queue, with a doubting thought. -> drawn 28.4s x 889..897 y 984..988",
+  "ev_14 line 8 \"news\" 33.2s labels: A newspaper shows the queue. -> drawn 33.0s x 154..225 y 289..350",
+  "ev_15 line 8 \"rush\" 34.5s people: More people run in and join. -> drawn 34.4s x 888..1027 y 1084..1346",
+  "ev_16 line 9 \"cash\" 36.4s bank: The cash store drains and is crossed out. -> drawn 36.2s x 363..376 y 641..651",
+  "ev_17 line 9 \"sells\" 38.7s money: Price tags pointing down hang on the house and shop, and little cash comes back. -> drawn 38.6s x 97..982 y 1052..1157",
+  "ev_18 line 10 \"fail\" 45.1s bank: The bank cracks and a shutter drops over its door. -> drawn 45.0s x 442..666 y 584..978",
+  "ev_19 line 11 \"insurance\" 46.4s money: A protecting shield with a tick appears. -> drawn 46.2s x 906..923 y 533..555",
+  "ev_20 line 11 \"repay\" 48.9s labels: The word GUARANTEED appears under the shield. -> drawn 48.8s x 712..1007 y 658..733",
+  "ev_21 line 12 \"cash\" 53.9s money: A central bank pours cash into the cash store. -> drawn 53.8s x 38..261 y 511..714",
+  "ev_22 line 13 \"Mia\" 55.7s people: Mia leaves the queue calmly with a tick over her head. -> drawn 55.6s x 121..210 y 885..974"
+ ],
+ "colours": {
+  "bank": [
+   63,
+   111,
+   196
+  ],
+  "mia": [
+   83,
+   51,
+   41
+  ],
+  "people": [
+   242,
+   195,
+   155
+  ],
+  "ev_01": [
+   246,
+   195,
+   54
+  ],
+  "ev_02": [
+   34,
+   40,
+   58
+  ],
+  "ev_03": [
+   255,
+   250,
+   240
+  ],
+  "ev_05": [
+   255,
+   250,
+   240
+  ],
+  "ev_06": [
+   246,
+   195,
+   54
+  ],
+  "ev_07": [
+   246,
+   195,
+   54
+  ],
+  "ev_08": [
+   246,
+   195,
+   54
+  ],
+  "ev_09": [
+   24,
+   30,
+   70
+  ],
+  "ev_10": [
+   100,
+   103,
+   113
+  ],
+  "ev_11": [
+   246,
+   195,
+   54
+  ],
+  "ev_12": [
+   255,
+   250,
+   240
+  ],
+  "ev_13": [
+   34,
+   48,
+   74
+  ],
+  "ev_14": [
+   255,
+   250,
+   240
+  ],
+  "ev_15": [
+   242,
+   195,
+   155
+  ],
+  "ev_16": [
+   246,
+   195,
+   54
+  ],
+  "ev_17": [
+   246,
+   195,
+   54
+  ],
+  "ev_18": [
+   133,
+   135,
+   140
+  ],
+  "ev_19": [
+   246,
+   195,
+   54
+  ],
+  "ev_20": [
+   255,
+   250,
+   240
+  ],
+  "ev_21": [
+   255,
+   250,
+   240
+  ],
+  "ev_22": [
+   255,
+   250,
+   240
+  ]
+ },
+ "texts": [
+  "100",
+  "10",
+  "90",
+  "?!",
+  "!",
+  "?",
+  "TODAY",
+  "GUARANTEED"
+ ],
+ "stills": [
+  22,
+  21,
+  19,
+  22,
+  21,
+  21,
+  18,
+  20,
+  25,
+  21,
+  24,
+  22,
+  26
+ ]
+}

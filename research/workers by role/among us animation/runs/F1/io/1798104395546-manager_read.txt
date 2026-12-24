@@ -1,0 +1,21 @@
+### PROMPT
+You are the manager. You see only this summary of the joined result, no picture.
+rooms: mess[700,900 600x500] lab[1500,900 400x500] power[100,1000 400x400] engine[700,1800 600x400] store[100,1900 400x400]; corridors 6
+task green 4-7.5; kill 8.5; report 12; meeting 13.8; eject 17.4
+red: 0s mess; 2s corridor; 2.5s power; 10s corridor; 10.5s mess;
+blue: 0s mess; 2.5s corridor; 3s power;
+green: 0s mess; 2s corridor; 2.5s lab; 14s mess;
+yellow: 0s mess; 1.5s corridor; 10.5s power; 14s mess;
+purple: 0s mess; 1.5s corridor; 2.5s engine; 14s mess;
+camera: 0s(1000,1600) z0.5 1s(1000,1600) z0.5 4.5s(1700,1100) z1.2 6.8s(1700,1100) z1.2 7s(1700,1100) z1.2 8.2s(320,1200) z1.2 12.6s(320,1200) z1.2 13.8s(1000,1150) z1 20s(1000,1150) z1
+labels: 8.6-10.4 "BLUE IS DOWN!" y300 | 12.2-13.7 "BODY FOUND" y300 | 17.6-20 "RED WAS THE IMPOSTOR" y300
+
+Faults code still finds:
+- [map.json] room lab is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)
+- [map.json] room power is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)
+- [map.json] room engine is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)
+- [map.json] room store is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)
+
+Answer with one line: `OK`, or `ROLE <name>: <the one change it must make>` (roles: space, look, time, motion).
+### ANSWER
+ROLE space: In map.json, make every corridor overlap the rooms and corridors it joins by at least 90 units in both directions of the shared area (not just touching edges), so that lab, power, engine and store are each connected to mess, keeping the existing room rectangles and crew paths walkable.

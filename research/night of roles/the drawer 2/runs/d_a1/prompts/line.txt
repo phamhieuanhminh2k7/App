@@ -1,0 +1,131 @@
+You draw 1 pieces for a short vertical video. Each is written once and then used by many videos with other inputs.
+
+THE FIXED FORM OF A PIECE. Plain browser JavaScript; no imports, no network, no timers, no Math.random, no Date.
+KINDS["<id>"] = (function(){ ...helpers... return { draw(c, p, kit){...}, box(p){...}, report(p){...} }; })();
+- c is a canvas 2d context on a frame 1080 x 1920 px. Leave it as you found it (save / restore).
+- p are the props. p.x, p.y = the MIDDLE of your slot, p.w, p.h = its size (usually 960 x 1100, may differ: compute everything from them).
+  p.s = where the piece is in its states: 0 = first, 1 = second ... any number between = on the way. p.t = seconds, only for small idle movement.
+  p.col = {ground, ink, paper, accent, second, third}, hex colours. The piece's inputs are props too.
+- Code glides p.s from one state to the next, so every number between must give a sensible in-between picture (things move, grow, slide, fade; nothing pops in).
+  It is the same object in every state.
+- draw paints inside the slot only. The ground colour is already painted behind it.
+- box(p) returns [x0, y0, x1, y1] in frame px: the outline of what draw paints for these props.
+- report(p) returns {state: "<name of the state nearest to p.s>", anchors: {...}}.
+- All text goes through c.fillText, at least 40 px high, wholly inside the slot, never over other text.
+- Nothing from the example inputs is typed into the code: every name and number comes from p.
+
+PIECE "line": a line chart over years
+states in order (s = 0, 1, 2 ...), each line must be true in the picture:
+  s=0 axes: two axes with the first and last year written
+  s=1 half: the line drawn over the first half of the years
+  s=2 full: the line drawn to the last year
+  s=3 marked: a big dot on the last point with its value written beside it
+what moves: the line draws itself left to right, the dot lands
+inputs: p.points = [[year, value], ...] (3 to 12), p.unit = a prefix for values
+example inputs of one video: {"points": [[2000, 12], [2004, 15], [2008, 22], [2012, 21], [2016, 34], [2020, 48]], "unit": ""}
+
+Answer with the code only. Before each piece write a line `=== <id>` and nothing else between pieces.
+
+YOUR CODE BEFORE:
+KINDS["line"] = (function(){
+  function clamp(v){ return Math.max(0, Math.min(1, v || 0)); }
+  function ease(v){ v = clamp(v); return v * v * (3 - 2 * v); }
+  function font(n){ return "bold " + n + "px sans-serif"; }
+  function fmt(v, unit){
+    var t = String(Number(Math.abs(v).toFixed(2))).split(".");
+    return (v < 0 ? "-" : "") + (unit || "") + t[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (t[1] ? "." + t[1] : "");
+  }
+  function layout(p){
+    var pts = (p.points || []).map(function(q){ return [Number(q[0]), Number(q[1]) || 0, q[0]]; });
+    pts.sort(function(a, b){ return a[0] - b[0]; });
+    var left = p.x - p.w / 2, top = p.y - p.h / 2;
+    var last = pts[pts.length - 1] || [0, 0, ""];
+    var first = pts[0] || last;
+    var text = fmt(last[1], p.unit);
+    var labelW = Math.min(p.w * 0.36, Math.max(90, text.length * 38));
+    var x0 = left + 30, x1 = left + p.w - labelW - 50;
+    var y0 = top + 150, y1 = top + p.h - 100;
+    var lo = 0, hi = 0;
+    pts.forEach(function(q){ lo = Math.min(lo, q[1]); hi = Math.max(hi, q[1]); });
+    var span = hi - lo || 1, years = last[0] - first[0] || 1;
+    var xy = pts.map(function(q){
+      return [x0 + (q[0] - first[0]) / years * (x1 - x0), y1 - (q[1] - lo) / span * (y1 - y0)];
+    });
+    return { left: left, top: top, x0: x0, x1: x1, y0: y0, y1: y1, xy: xy, first: first, last: last, text: text, labelW: labelW };
+  }
+  function reveal(s){
+    return 0.5 * ease(s) + 0.5 * ease(s - 1);
+  }
+  return {
+    draw: function(c, p, kit){
+      var L = layout(p), s = p.s || 0, f = reveal(s), m = ease(s - 2);
+      c.save();
+      c.fillStyle = p.col.ink;
+      c.fillRect(L.x0 - 6, L.y0 - 40, 6, L.y1 - L.y0 + 46);
+      c.fillRect(L.x0 - 6, L.y1, L.x1 - L.x0 + 12, 6);
+      c.textBaseline = "top";
+      c.font = font(46);
+      var room = (L.x1 - L.x0) / 2 - 10;
+      c.textAlign = "left";
+      c.fillText(String(L.first[2]), L.x0, L.y1 + 28, room);
+      c.textAlign = "right";
+      c.fillText(String(L.last[2]), L.x1, L.y1 + 28, room);
+      if (f > 0 && L.xy.length > 1) {
+        var cut = L.x0 + f * (L.x1 - L.x0);
+        c.strokeStyle = p.col.accent;
+        c.lineWidth = 12;
+        c.lineJoin = "round";
+        c.lineCap = "round";
+        c.beginPath();
+        c.moveTo(L.xy[0][0], L.xy[0][1]);
+        for (var i = 1; i < L.xy.length; i++) {
+          var a = L.xy[i - 1], b = L.xy[i];
+          if (b[0] <= cut) { c.lineTo(b[0], b[1]); continue; }
+          if (a[0] < cut) {
+            var t = (cut - a[0]) / (b[0] - a[0]);
+            c.lineTo(cut, a[1] + (b[1] - a[1]) * t);
+          }
+          break;
+        }
+        c.stroke();
+      }
+      if (m > 0 && L.xy.length) {
+        var end = L.xy[L.xy.length - 1];
+        c.globalAlpha = m;
+        c.fillStyle = p.col.accent;
+        c.beginPath();
+        c.arc(end[0], end[1] - (1 - m) * 90, 24 * m, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = p.col.ink;
+        c.textAlign = "left";
+        c.textBaseline = "middle";
+        c.font = font(62);
+        c.fillText(L.text, end[0] + 38, end[1], L.labelW);
+      }
+      c.restore();
+    },
+    box: function(p){
+      var L = layout(p), m = ease((p.s || 0) - 2);
+      var x1 = L.x1 + 6;
+      if (m > 0) x1 = L.x1 + 38 + L.labelW;
+      return [L.x0 - 6, L.y0 - (m > 0 ? 114 : 40), x1, L.y1 + 80];
+    },
+    report: function(p){
+      var L = layout(p), names = ["axes", "half", "full", "marked"];
+      var anchors = { start: [L.x0, L.y1] };
+      if (L.xy.length) anchors.last = L.xy[L.xy.length - 1];
+      return { state: names[Math.max(0, Math.min(3, Math.round(p.s || 0)))], anchors: anchors };
+    }
+  };
+})();
+
+
+Code ran it on every frame, with the example inputs (A, slot 960 x 1100, ground #1E37D8) and with inputs you had not seen (B: {"points": [[1901, 9800000], [1915, 9100000], [1929, 9400000], [1943, 6000000], [1957, 5200000], [1971, 3900000], [1985, 2100000], [1999, 1900000], [2013, 700000]], "unit": ""}; slot 900 x 900, ground #17171B). It found:
+- [inputs A] SAME between state 2 and 3: 'full' and 'marked' look almost the same
+- [inputs A] CONTRAST state 0: '2000' cannot be read on what lies under it (contrast 2.29): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills
+- [inputs B] SMALL state 0 'axes': only 0.0% of the slot is painted: draw it much bigger
+- [inputs B] BOXLIE state 1 'half': box(p) says [114, 660, 680, 1430] but the painted outline is [112, 696, 400, 1008]
+- [inputs B] SAME between state 2 and 3: 'full' and 'marked' look almost the same
+- [inputs B] CONTRAST state 0: '1901' cannot be read on what lies under it (contrast 1.08): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills
+- [inputs B] STAGE BLANK 0.3-1.1 s: nothing on screen
+Mend these, keep the rest. Answer with the whole corrected piece in the same form.

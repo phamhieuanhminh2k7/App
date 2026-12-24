@@ -1,0 +1,4 @@
+THE FILM FILE (JSON). A drawing program draws a real globe, one camera, and things on the map, 1080 x 1920 picture, subtitles by itself (they take y 1180 to 1320; keep names and marks above y 1150; the camera's middle is at x 540, y 800).
+Points are always [longitude, latitude] (east and north plus).
+SECONDS: never write bare numbers (except "at": 0). Hang everything on words of the narration: "Lisbon" (when the word begins), "after Atlantic" (when it ends), "Cape-1.2" (1.2 s before it), "India#2" (the second time "India" is said; India is said at 2.67 = #1, 3.3 = #2, 19.13 = #3). Words with numbers: "1497", "8,800", "Twenty-six".
+Colours: red blue yellow green orange purple white black grey sand, or #rrggbb. Any field not listed here is an error.

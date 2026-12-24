@@ -1,0 +1,23 @@
+{
+ "name": "a2",
+ "way": "a",
+ "subject": "fridge",
+ "faults": [
+  32,
+  10,
+  1
+ ],
+ "left": [
+  "ACT:valve: line 10 (38.688-41.516 s, \"Then it squirts through a very narrow tube.\"): \"valve\" does not move or change"
+ ],
+ "dollars": 0.6393300000000001,
+ "calls": 3,
+ "minutes": 4.571166666348775,
+ "seconds_of_video": 62.28,
+ "hex_typed_in_drawing": 0,
+ "size": {
+  "LOOK": 3250,
+  "TABLE": 5343,
+  "DRAWING": 16085
+ }
+}

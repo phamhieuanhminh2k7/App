@@ -1,0 +1,24 @@
+{
+ "wrong": [],
+ "found": {
+  "blank": [],
+  "lone_open": [],
+  "twice": [],
+  "word_on_word": [
+   "18:YOU/ONE",
+   "18:DROP/ONE",
+   "621:IN/SHADE.",
+   "621:ITS/SHADE."
+  ],
+  "thing_jump": [],
+  "word_on_thing": [
+   "37:THE",
+   "38:THE",
+   "410:YOUR",
+   "411:YOUR"
+  ],
+  "no_word": []
+ },
+ "max_change": 20.097951889038086,
+ "frames": 830
+}

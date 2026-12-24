@@ -1,0 +1,93 @@
+{
+"title": "posters by themselves",
+"times": "poster times.json",
+"screens": [
+{
+"poster": true,
+"lines": [
+"Take",
+"a sheet of",
+"*paper.*"
+]
+},
+{
+"poster": true,
+"enter": "cut",
+"lines": [
+"It is",
+"*nothing.*"
+]
+},
+{
+"poster": true,
+"enter": "push",
+"lines": [
+"A tenth of a",
+"*millimetre.*"
+]
+},
+{
+"poster": true,
+"enter": "cut",
+"ground": "accent",
+"text": "paper",
+"lines": [
+"Now",
+"*fold it.*"
+]
+},
+{
+"poster": true,
+"enter": "cut",
+"lines": [
+"*Two*",
+"layers."
+]
+},
+{
+"poster": true,
+"enter": "push",
+"lines": [
+"Fold",
+"again.",
+"*Four.*"
+]
+},
+{
+"poster": true,
+"enter": "cut",
+"lines": [
+"Again.",
+"*Eight.*"
+]
+},
+{
+"poster": true,
+"enter": "cut",
+"ground": "ink",
+"text": "paper",
+"lines": [
+"Every fold",
+"*doubles*",
+"everything",
+"before it."
+]
+},
+{
+"poster": true,
+"lines": [
+"Seven folds:",
+"*thick*",
+"as a finger."
+]
+},
+{
+"poster": true,
+"lines": [
+"And here your",
+"*hands*",
+"give up."
+]
+}
+]
+}

@@ -1,0 +1,73 @@
+```js
+function draw(g, t) {
+  const G = S.geo;
+  const W = S.col.water;
+
+  // Points of the tank's inside (the water stays inside these).
+  const tankPts = [
+    [G.tank.x0 + G.tank.wall, G.tank.y0],
+    [G.tank.x1 - G.tank.wall, G.tank.y0],
+    [G.tank.x1 - G.tank.wall, G.tank.y1],
+    [G.tank.x0 + G.tank.wall, G.tank.y1]
+  ];
+
+  // Returns the first part of a polyline up to fraction k of its total length.
+  function partial(pts, k) {
+    const segs = [];
+    let L = 0;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const len = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+      segs.push(len);
+      L += len;
+    }
+    const want = Math.max(0, Math.min(1, k)) * L;
+    const out = [pts[0]];
+    let acc = 0;
+    for (let i = 0; i < segs.length; i++) {
+      if (acc + segs[i] >= want) {
+        const f = segs[i] === 0 ? 0 : (want - acc) / segs[i];
+        const a = pts[i], b = pts[i + 1];
+        out.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]);
+        return out;
+      }
+      acc += segs[i];
+      out.push(pts[i + 1]);
+    }
+    return out;
+  }
+
+  // Tank water: full, drains to low, refills.
+  g.at({ id: "tankwater" }, g => {
+    level(g, tankPts, { k: S.tankK(t), color: W });
+  });
+
+  // Bowl water, plus the falling water in the flush channel while the tank drains.
+  g.at({ id: "bowlwater" }, g => {
+    level(g, G.bowl, { k: S.bowlK(t), color: W });
+    if (t >= 6.0 && t <= 8.4) {
+      const amp = bump(t, 6.0, 2.4);
+      const h = (G.channel.y1 - G.channel.y0) * amp;
+      if (h > 0.5) {
+        g.rect(G.channel.x, G.channel.y0 + h / 2, G.channel.w, h, { fill: W, line: 0 });
+      }
+    }
+  });
+
+  // Pipe water: fills from the bowl's start up to pipeK(t) of the trap's length.
+  g.at({ id: "pipewater" }, g => {
+    const P = partial(G.pipe.pts, S.pipeK(t));
+    g.line(P, { w: G.pipe.w - 14, color: W, line: 0, soft: true });
+  });
+
+  // Tap stream: only while the tap is open, falling from the mouth to the tank water surface.
+  const open = S.tapOpen(t);
+  if (t >= 14.0 && t < 19.9 && open > 0.01) {
+    const yEnd = S.floatY(t);
+    g.at({ id: "tapflow" }, g => {
+      g.line([[G.flowX, G.tap.mouth[1]], [G.flowX, yEnd]], {
+        w: 16 * open, color: W, line: 0, soft: true
+      });
+    });
+  }
+}
+```

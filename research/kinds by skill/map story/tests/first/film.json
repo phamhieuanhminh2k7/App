@@ -1,0 +1,4 @@
+{"style":"paper","words":"words.json","camera":[{"at":0,"look":[70,22],"wide":14500},{"at":"Suez-1","look":"EG","tilt":35,"take":1.8},{"at":"ship#2","look":[25,5],"wide":13500,"take":2}],
+"things":[{"do":"line","points":[[121.9,31],[119,24.5],[111,10],[104.5,1.3],[95,6],[80,5.5],[51,12.5],[43.3,12.6],[38,20],[32.6,29.9],[32.3,31.3],[20,34.5],[-5.6,35.95],[-9.8,38],[-6,48.6],[1.5,51],[4,52]],"at":0.3,"by":{"9":"Suez"},"take":7,"head":"ship","color":"red"},
+{"do":"paint","who":"EG","color":"yellow","raise":60,"at":"Suez-0.2","until":"ship#2"},{"do":"label","text":"Suez Canal","kind":"tag","place":[32.4,30.5],"at":"Suez","until":"Close"},
+{"do":"carry","who":"GL","to":[20,5],"color":"blue","at":"around","take":1.5},{"do":"number","to":25558,"after":" km","at":"go#2","lands":"Africa"},{"do":"dot","place":"capital of China","text":"Beijing","at":0.4}]}

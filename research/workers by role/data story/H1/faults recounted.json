@@ -1,0 +1,36 @@
+{
+ "first": [
+  {
+   "k": "order",
+   "t": "2 line charts (one, held with \"same\")"
+  },
+  {
+   "k": "sync",
+   "t": "the line chart's pen stops on fewer than 2 words"
+  },
+  {
+   "k": "kit",
+   "t": "12.6 s: the voice says 'twenty twenty five' (line 4) and 2025 is not on the screen within a second"
+  },
+  {
+   "k": "kit",
+   "t": "0.8-4.8 s: nothing changes for 4.0 s"
+  }
+ ],
+ "final": [
+  {
+   "k": "kit",
+   "t": "0.8-4.8 s: nothing changes for 4.0 s"
+  }
+ ],
+ "fixed": [
+  {
+   "k": "sync",
+   "t": "the line chart's pen stops on fewer than 2 words"
+  },
+  {
+   "k": "kit",
+   "t": "0.8-4.8 s: nothing changes for 4.0 s"
+  }
+ ]
+}

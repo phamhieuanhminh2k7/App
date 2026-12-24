@@ -1,0 +1,9 @@
+You draw the six things of a 60 s upright animation: a night theft in a museum, seen as a floor plan from above; the figures are drawn standing, front view, like pieces on the plan. THE ONE THING the video is about: a thief carries the painting out of the gallery, past sweeping cameras, to a lookout at the front door before the guards notice.
+The floor is cream (#eee7d4), walls dark. Figures are shown from 80 to 160 px tall on a phone, so big clear shapes: nothing thinner than 5, no detail under 7.
+Parts and least counts: guard_blue and guard_green: a cap with a badge, a head with two eyes, a body, two arms, two legs, a torch in one hand; same build, one mostly blue and one mostly green. thief: black beanie, a mask band with two white eyes, striped top, two arms, two legs. lookout: a woman, red coat, hair, two eyes, two legs. cat: orange, head with two ears and two eyes, body, four legs, a tail. painting: gold frame, a picture inside with a hill and a sun.
+THE SIX DRAWINGS: guard_blue (mostly blue paint), guard_green (mostly green paint), thief, lookout, cat, painting (a framed picture). Each is a list of shapes around its own centre (0,0), y down, larger side 60 to 115 px, at least 4 shapes, every shape touches the others.
+A shape is one of: ["circle",cx,cy,r,"colour"], ["rect",x,y,w,h,"colour"], ["poly",[[x,y],...],"colour"], ["line",[[x,y],...],width,"colour"].
+Colours, only these names: blue, green, red, orange, yellow, black, white, brown, grey, pink, purple, gold, darkblue, skin. The floor is cream.
+Also say in "facing" which way each figure faces and in "hands" the point where a carried thing would be held for the thief and lookout.
+Parts touch: every shape's box must touch another's. Check your answer against every rule before you give it.
+ANSWER WITH ONE JSON OBJECT ONLY: {"drawings":{...six...},"facing":{...},"hands":{...}}

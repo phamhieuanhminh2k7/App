@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What we decided and started on 24 December</title>
+<style>
+body{font:16px/1.55 -apple-system,"Segoe UI",Roboto,sans-serif;color:#1d1f22;background:#f6f5f2;margin:0}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;line-height:1.25;margin:0 0 6px} h2{font-size:20px;margin:34px 0 8px;padding-top:14px;border-top:1px solid #d6d2c8}
+p{margin:8px 0} ul,ol{margin:8px 0;padding-left:22px} li{margin:5px 0}
+.lead{color:#4b5057} .q{border-left:3px solid #b5522f;padding:2px 0 2px 12px;color:#3a3d42;margin:10px 0}
+.t{overflow-x:auto} table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border:1px solid #d6d2c8;padding:7px 9px;text-align:left;vertical-align:top} th{background:#ebe8e1}
+.done{color:#2c7a52;font-weight:600}.run{color:#b07a00;font-weight:600}.no{color:#b3361f;font-weight:600}
+small{color:#5d6168}
+</style></head><body><main>
+<h1>What we decided and started on 24 December</h1>
+<p class="lead">Written for a reader who was not in the conversation. Every point says what was decided, why, and where the work stands. "We" is the owner and Claude.</p>
+
+<h2>1. Where the app stood this morning</h2>
+<ul>
+<li>A desktop app in which a group of AI agents makes a video. Each agent has one job (write the script, make the voice, cut, add effects, check the result). A set of agents for one kind of video is called a project.</li>
+<li>A phone app design was chosen (four buttons: profile, the assistant, notifications, projects). It works against the real app in a test browser. It has not run on a real phone.</li>
+<li>Five kinds of video were built in one night and each ran inside the app with cheap models: words on screen, data story, 2D explainer animation, map story, screen tutorial. The owner judged the 2D explainer and the map story good, and the screen tutorial weak.</li>
+<li>Nothing has users yet. There are no accounts and no payment. The app runs on the owner's own Claude subscription for testing.</li>
+</ul>
+
+<h2>2. The new first customer</h2>
+<p class="q">"My target customers are individuals who dont do much edit ... they will just dump these footages into Claude and let it work."</p>
+<ul>
+<li>The first customer is one person who films with a phone and hardly edits. They give the footage and get a finished short video back.</li>
+<li>The computer version comes first. The phone comes after it.</li>
+<li>The five kinds built the night before are not thrown away. They become pieces that can be placed inside such a person's video: a drawn explanation, a number, a map, words on screen.</li>
+</ul>
+
+<h2>3. The problem we want to solve: every AI-edited video looks the same</h2>
+<p class="q">"People are using Claude for the work, but every Claude video feels the same."</p>
+<p>Claude first offered four ready-made styles (raw, clean, playful, calm). The owner rejected that as the answer: four styles shared by everyone is still sameness. What was agreed instead is that an edit is decided on several levels, and a style of letters and colours is only the last and smallest one:</p>
+<ol>
+<li>What the picture is made of: the footage as filmed, or the person cut out with animation behind them, or a split picture.</li>
+<li>How much is added, and when: all the time, or only where it is needed.</li>
+<li>Which moments stay exactly as filmed.</li>
+<li>What makes an addition appear (a number, a place, a joke, a thing being held up).</li>
+<li>Animation that shows what the person is talking about: a research paper on screen, a folder opening, how a machine works.</li>
+<li>How fast it cuts.</li>
+<li>The letters, colours and roughness.</li>
+</ol>
+<p>For each person, all of these are read from the videos they have already posted. The list is not finished; more levels may turn up.</p>
+
+<h2>4. Reading the script to decide where animation belongs</h2>
+<p class="q">"You gotta, based on the script, know if they are just talking and dont need animation, or they want a visualization but they cant make it."</p>
+<p>A cheap AI model reads what the person says and marks every sentence as one of three:</p>
+<div class="t"><table><tr><th>Mark</th><th>Meaning</th><th>What the edit does</th></tr>
+<tr><td>Talk</td><td>Chatting, opinions, jokes</td><td>Subtitles only</td></tr>
+<tr><td>Already shown</td><td>The thing they talk about is in the picture</td><td>Nothing, or a small zoom on it</td></tr>
+<tr><td>Wants a picture</td><td>A number, a comparison, a place, how something works, a source they mention</td><td>The fitting piece is added</td></tr></table></div>
+
+<h2>5. The cheap pack: cutting and subtitles only</h2>
+<ul>
+<li>A ready-made project that only removes dead pauses and repeats and adds subtitles. Many people need exactly this and nothing more.</li>
+<li>It must be very cheap. Almost all of it is ordinary program code; an AI model is used only for the few judgements. It will use the cheapest Claude model (Haiku), which the app could not use until today.</li>
+<li>First real number: the AI cost of the raw-footage steps on Haiku was 10 to 25 credits a video, which is 1 to 2.5 US cents. The full pack has not been measured yet.</li>
+<li>The user can change only small things: how tight the cutting is, how the subtitles look, and how much animation (none or a little).</li>
+</ul>
+
+<h2>6. "Very little animation" for a person whose point is being unpolished</h2>
+<p>The owner's view: such a person needs subtitles and very little animation that does not spoil the raw feeling. Claude's first proposal, still to be judged by eye:</p>
+<ul>
+<li>A small zoom on one stressed word.</li>
+<li>One hand-drawn underline in the subtitle.</li>
+<li>A number shown on screen only when a number is said.</li>
+<li>At most three or four of these a minute, never over the face, none in the first seconds or at an emotional moment.</li>
+</ul>
+<p>A test clip in three versions (none, a little, more) is being made so the owner can choose.</p>
+
+<h2>7. Real creators' videos were collected and sorted</h2>
+<ul>
+<li>134 videos from 27 people were downloaded for study. They stay on the test PC and are not uploaded anywhere; they belong to their makers.</li>
+<li>YouTube, TikTok and Vimeo refused automatic downloads from this PC, so most come from a smaller open video site. No PC-building creator like the owner's example was found there.</li>
+<li>Finding: the topic does not decide the edit. A cook and an engraver need the same edit. Six kinds were found, by what the edit has to do:</li>
+</ul>
+<div class="t"><table><tr><th>Kind</th><th>What the edit must do</th></tr>
+<tr><td>Steps to a result</td><td>Shorten the waiting, show each step</td></tr>
+<tr><td>Find the fault</td><td>Keep the suspense</td></tr>
+<tr><td>A day in pieces</td><td>One story line, a map, a running count</td></tr>
+<tr><td>One person explains</td><td>Draw what the picture does not show</td></tr>
+<tr><td>Do as my body does</td><td>Keep the whole body in the frame</td></tr>
+<tr><td>Just watch</td><td>Almost no words; choose by what is seen</td></tr></table></div>
+<p>All six, and the cheap pack, are being built now. For each kind the test is: edit two different people's footage and check whether the results differ in more than colour.</p>
+
+<h2>8. From a reference video to the user's own workflow (the owner calls this compulsory)</h2>
+<p class="q">"If a user wants to make a video in their style, how would my agents take the reference video apart and build the workflow for them? ... How do you know which one to take, which skill to take?"</p>
+<ul>
+<li>A user never uses a ready-made project as it is. They give reference videos, and the agents build a project for them out of the projects and pieces that already exist: one complete project is taken as the base, pieces of others are added, and it is changed as the user says.</li>
+<li>Two cases, chosen by the user when they hand the videos over:
+ <ul><li><b>Their own videos.</b> Several are given. The agents look for what is the same in all of them and build a solid project from that.</li>
+ <li><b>A video by someone else that they admire.</b> The result is a first attempt, and the user accepts that they will have to adjust it.</li></ul></li>
+<li>The app does not stop to ask for approval in between. The user cares about the finished video.</li>
+<li>What matters most is speed: the time from handing over the reference videos to the first finished video.</li>
+<li>The page asks for footage at the same moment, if that kind of video needs footage.</li>
+</ul>
+<p>This is being tested now. First with videos we made ourselves, where the right answer is known (does the agent name the project the video really came from?), then with four real creators' videos.</p>
+
+<h2>9. The page where a workflow is made</h2>
+<p>The app will have two pages that share the drawing of the agents and the chat on the right: one for making a video from a project, one for making a project from reference videos. The owner's picture of the second page:</p>
+<ul>
+<li>A chat box.</li>
+<li>The agents drawn as boxes joined by lines, as on the video page.</li>
+<li>Clicking an agent or a material opens a box with its settings, its instructions and its materials.</li>
+<li>A materials box where reference videos are brought in from the PC, and where the user can see what the agents are learning from each one.</li>
+</ul>
+<p>Two layouts of this page are being drawn as clickable designs so the owner can choose.</p>
+
+<h2>10. Materials for the agents, and copyright</h2>
+<p class="q">"We will have our own database ... what the agent does is download from our database, not from the internet."</p>
+<p>Agents need material to work with: characters, backgrounds, stickers, fonts, map shapes, sounds. The owner's idea is that this comes from our own database, with a section for each kind of agent, instead of the agent searching the internet each time. Agreed:</p>
+<div class="t"><table><tr><th>Where material comes from</th><th>Example</th><th>Who answers for the rights</th></tr>
+<tr><td>Our database</td><td>Things we drew, free fonts, free map shapes, free sounds</td><td>We do, once, when an item is added</td></tr>
+<tr><td>The user's own</td><td>Their logo, a game's characters they bring</td><td>The user</td></tr>
+<tr><td>Fetched online for one video</td><td>Something neither has</td><td>The user, under our rules: clear licence only, source written down</td></tr></table></div>
+<ul>
+<li>Nothing with unclear rights is shipped or fetched by us. Internet memes are the hard case, because most are film stills or photos that belong to someone.</li>
+<li>Each item gets a description written by an agent that looked at it, so agents know what they are choosing.</li>
+<li>The user accepts a download of the material a video needs, within a storage limit they set.</li>
+<li>On sameness: the owner's view is that each person's project is built separately, so the shared material will only become visible when very many people use the app, and by then there is money for a much larger database. Claude agrees this is not a problem at the start.</li>
+<li>A lawyer should check the rules for what may enter the database before launch.</li>
+</ul>
+<p>A first version is being built from material we already own.</p>
+
+<h2>11. Research that was ordered</h2>
+<div class="t"><table><tr><th>Question</th><th>How it is answered</th><th>State</th></tr>
+<tr><td>What kinds of users exist, sorted by how much they already use AI; how open they are; how they would react to this app; what changes when the user is a company</td><td>Reading: reports, reviews in app stores, product pages</td><td class="run">Running</td></tr>
+<tr><td>If a completely new kind of video is asked for, how good is the first result and what does it cost? Is the app better than plain Claude?</td><td>Trying it: three new kinds, each made three ways</td><td class="run">Running</td></tr>
+<tr><td>Does the app get better at new kinds the more kinds it has built? Can an agent join two existing skills by itself?</td><td>Our own records of eleven kinds, plus a trial</td><td class="run">Running</td></tr>
+<tr><td>Can instructions written for Claude be used by other companies' models? Which model is good at which job for less money?</td><td>Reading only (no keys for other models yet)</td><td class="done">Done</td></tr>
+<tr><td>Can a phone do basic editing by itself?</td><td>Reading</td><td class="no">Not started (PC first)</td></tr></table></div>
+<p><b>Result of the model research</b> (read, not tried): yes, other models can follow the same instructions, but each needs a trial. Cheapest able models by its reading: Haiku for marking sentences; a cheap Chinese model (DeepSeek) for writing drawing code; Claude Sonnet stays for scripts and planning. A video that cost 590 to 1,630 credits last night could cost about 130 to 420 on the cheapest able models. These are sums, not measurements. One fault was found that needs no other model: half the cost of the 2D explainer was the same long text being paid for 79 times.</p>
+
+<h2>12. What the app still lacks before it can be published</h2>
+<ul>
+<li><b>The product:</b> a video the owner himself would post; finished projects for raw footage; material with clear rights; known cost and time per video.</li>
+<li><b>For other people to use it:</b> accounts and sign-in; paid AI access through keys instead of the owner's subscription; payment and a spending limit; encrypted connections; safe handling of code written by agents; storage and deletion of users' footage. A friend with an IT background takes this part. A handover document exists.</li>
+<li><b>The apps:</b> an installer for the desktop app; real phone apps (none built, none tried on a phone); store accounts; a name and an icon.</li>
+<li><b>Law:</b> terms of use, a privacy policy, the rights to everything shipped.</li>
+<li><b>Testing with people:</b> three to five real creators before launch.</li>
+<li><b>One decision that shapes much of this:</b> are videos made on the user's own computer, or on our servers? For a phone-only customer it has to be our servers, which adds cost for every video.</li>
+</ul>
+
+<h2>13. Rules agreed today</h2>
+<ul>
+<li>The test PC must not run at full load: heavy work (making videos, speech to text) goes one at a time.</li>
+<li>Other people's videos, pictures from them and notes about those people are never uploaded to the code store.</li>
+<li>A game's artwork or anything else that belongs to someone is brought by the user, never shipped by us.</li>
+<li>Usage of the AI subscription is not a limit this week.</li>
+</ul>
+
+<h2>14. What is still open</h2>
+<ul>
+<li>The owner has not yet seen: the marked script, the three-version clip, the before-and-after of the six kinds, the two page layouts. They are being made.</li>
+<li>A reference given as a link: sites often refuse automatic downloads, so the file is the main way. Not finally decided.</li>
+<li>Where videos are made: the user's PC or our servers.</li>
+<li>The product's name.</li>
+<li>Nobody except the owner has watched any video move or listened to it. Claude judges by still pictures and numbers only.</li>
+</ul>
+<p><small>24 December 2026. Written by Claude from the day's conversation with the owner.</small></p>
+</main></body></html>

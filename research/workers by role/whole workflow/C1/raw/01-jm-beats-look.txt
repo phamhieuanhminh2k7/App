@@ -1,0 +1,1 @@
+{"ok": false, "role": "beats", "change": "Finish the cut-off ev_18 entry for line 11 so the JSON is valid, then add beats for lines 12 to 14 showing a deposit insurance guarantee, a central bank lending cash, and Mia calm at the bank door."}

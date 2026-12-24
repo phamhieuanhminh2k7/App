@@ -1,0 +1,40 @@
+{
+  "colours": {
+    "ground_navy": "#0B1F3A",
+    "ground_cream": "#F4EFE6",
+    "ground_red": "#B71C1C",
+    "text_white": "#FFFFFF",
+    "text_ink": "#111111",
+    "accent_gold": "#FFC233",
+    "accent_red": "#C62828"
+  },
+  "turns": {
+    "count": 2,
+    "rule": "ground changes only at these turns"
+  },
+  "ground_by_sentence": {
+    "S1_Save_one_coin_today": "ground_navy",
+    "S2_Tomorrow_two_then_four": "ground_navy",
+    "S3_It_feels_like_nothing": "ground_navy",
+    "S4_But_keep_doubling": "ground_cream",
+    "S5_Day_ten_512_coins": "ground_cream",
+    "S6_Day_twenty_half_a_million": "ground_cream",
+    "S7_Your_room_is_full": "ground_cream",
+    "S8_Doubling_is_not_slow": "ground_red",
+    "S9_It_only_looks_slow": "ground_red",
+    "S10_Until_it_explodes": "ground_red"
+  },
+  "hero_word": "explodes",
+  "text_colour_default": {
+    "ground_navy": "text_white",
+    "ground_cream": "text_ink",
+    "ground_red": "text_white"
+  },
+  "accent": "accent_gold for list words",
+  "shapes_or_rows": {
+    "S2_Tomorrow_two_then_four": "dots row",
+    "S5_Day_ten_512_coins": "bar",
+    "S7_Your_room_is_full": "block",
+    "S10_Until_it_explodes": "circle"
+  }
+}

@@ -1,0 +1,79 @@
+{
+ "words": [
+  {
+   "t0": 0.3,
+   "t1": 2.9,
+   "text": "8 crew. One is a killer."
+  },
+  {
+   "t0": 3.0,
+   "t1": 6.3,
+   "text": "RED is REX: the impostor"
+  },
+  {
+   "t0": 6.8,
+   "t1": 11.0,
+   "text": "The crew does its tasks"
+  },
+  {
+   "t0": 14.6,
+   "t1": 16.6,
+   "text": "The lights go out!"
+  },
+  {
+   "t0": 17.6,
+   "t1": 21.0,
+   "text": "REX kills GUS in the dark"
+  },
+  {
+   "t0": 23.1,
+   "t1": 24.9,
+   "text": "BEA finds the body!"
+  },
+  {
+   "t0": 25.1,
+   "t1": 28.8,
+   "text": "Meeting: who did it?"
+  },
+  {
+   "t0": 29.0,
+   "t1": 32.8,
+   "text": "They talk. Who was close?"
+  },
+  {
+   "t0": 33.0,
+   "t1": 36.8,
+   "text": "OTTO was nearby. They blame him."
+  },
+  {
+   "t0": 37.0,
+   "t1": 40.8,
+   "text": "REX voted OTTO too. Sneaky!"
+  },
+  {
+   "t0": 41.1,
+   "t1": 45.0,
+   "text": "OTTO was not the impostor"
+  },
+  {
+   "t0": 45.5,
+   "t1": 50.0,
+   "text": "The killer is still on board..."
+  },
+  {
+   "t0": 51.6,
+   "t1": 55.6,
+   "text": "REX strikes again: KIKI is dead"
+  },
+  {
+   "t0": 56.1,
+   "t1": 58.0,
+   "text": "The impostor wins!"
+  },
+  {
+   "t0": 58.1,
+   "t1": 59.9,
+   "text": "It was RED all along"
+  }
+ ]
+}

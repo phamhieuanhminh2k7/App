@@ -1,0 +1,14 @@
+{
+ "kind": "K",
+ "repaired_by": [
+  "walker"
+ ],
+ "verdict": "no: walker: Start Mara facing away from Pip (yaw 0) and have her turn to face him (yaw -90) as he arrives, holding it until 5.2; now she starts facing him and turns away.",
+ "look_change_faults": [
+  0,
+  0
+ ],
+ "minutes": 2.59,
+ "job": "ok",
+ "fix_new_faults": 1
+}

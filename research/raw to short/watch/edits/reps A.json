@@ -1,0 +1,42 @@
+{
+ "raw": "C:/Users/Quan/raw-work/creators/reps/821174b4-63d4-4e81-8d59-763b2e8d615c.mp4",
+ "seen": "C:/Users/Quan/raw-work/watch/seen/reps",
+ "skin": "research/raw to short/watch/skins/reps.json",
+ "long": [
+  30,
+  45
+ ],
+ "frame": "whole",
+ "words": "C:/Users/Quan/raw-work/watch/seen/reps/words.json",
+ "fix": {
+  "untag": "untuck",
+  "punch": "planche",
+  "lunge": "planche",
+  "bungee": "planche",
+  "pack": "tuck"
+ },
+ "cuts": [
+  {
+   "at": [
+    317.6,
+    346.4
+   ],
+   "why": "the whole way into the position, unbroken"
+  },
+  {
+   "at": [
+    359.4,
+    370.0
+   ],
+   "why": "the easier way: on blocks"
+  }
+ ],
+ "title": {
+  "at": 317.7,
+  "to": 321.2,
+  "say": [
+   "Lolasana",
+   "tuck planche"
+  ]
+ }
+}

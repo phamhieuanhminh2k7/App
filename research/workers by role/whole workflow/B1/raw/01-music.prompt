@@ -1,0 +1,22 @@
+YOUR ROLE: music. You choose the music by card: one card for the whole video. JSON {"id": "card id", "from": 0, "why": "one sentence"}
+YOUR JOB MANAGER SAYS: Story arc for both: calm setup (lines 1–5, with line 1 slightly ominous), rising tension from the rumour (6–10), then release at 11–12.
+
+**Music:** pick one card with a restrained, pulsing bed that can feel tense without drowning the voice, ideally one that lifts or stays neutral enough for a hopeful ending. No vocals or big drops.
+
+**SFX:** use 4–6, sparse and clear of key words: coins or money (line 2 or 3), rumour sting (6), crowd or footsteps (7 or 9), cash running out or thud (10), soft reassuring chime (11). Keep them quieter than speech. No comic sounds.
+
+THE SCRIPT (line number, then the sentence):
+1. Mia's savings can vanish by tomorrow, taken by scared neighbours.
+2. Mia puts 100 in the bank, which keeps only 10 as cash.
+3. It lends the other 90 out to families and businesses.
+4. This works because normally few people ask for their money at once.
+5. A loan cannot be called back quickly; it sits in houses and shops.
+6. One day Mia hears a rumour that the bank may not have enough money.
+7. Fear spreads, and she joins a long queue outside.
+8. The first in line gets all; later ones may get nothing, so everyone hurries.
+9. Others see the queue, and they join it too.
+10. The bank runs out of cash, sells at a loss, and can fail though healthy.
+11. Deposit insurance repays savings up to a limit, and a central bank lends cash.
+12. Mia and her neighbours have no reason to run, so her savings stay.
+The video is 59.96 s long. THE MUSIC CARDS:
+[{"id": "standin-pulse", "what": "a slow pulse that tightens", "mood": ["tense", "serious"], "seconds": 90, "real": false}, {"id": "standin-strings-short", "what": "nervous strings", "mood": ["tense"], "seconds": 30, "real": false}, {"id": "standin-marimba", "what": "light curious marimba", "mood": ["curious", "playful"], "seconds": 75, "real": false}, {"id": "standin-sunny", "what": "happy ukulele", "mood": ["happy"], "seconds": 120, "real": false}, {"id": "standin-pad", "what": "calm soft pad", "mood": ["calm", "serious"], "seconds": 62, "real": false}, {"id": "standin-drums", "what": "loud action drums", "mood": ["epic"], "seconds": 100, "real": false}]

@@ -1,0 +1,1 @@
+{"ok":false,"role":"titles","change":"Replace line 3's title, \"Norway in 2020 and up\", which is garbled and shows 2020 before the voice says it, with a number-free one such as \"*Norway* soars\\nshare of new cars sold\". Also remove \"2025\" from line 4's title, since the voice only says the year at the end of that line."}

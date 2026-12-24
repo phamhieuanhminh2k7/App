@@ -1,0 +1,2 @@
+Silences marked by eye from stills one second (keri's long film: five seconds) apart, BEFORE quiet.py had run on any of them. [from, to, what]. wait = the machine is asked and has not answered, or it runs and shows the result; work = hands busy; dead = neither.
+Left out because the eye could not decide: keri 165-171 (presses the dead button), keri shorts 9916 @ 52-56 and d9d6 @ 16-19, socket 67e6 @ 47-49, dave 7716 @ 34-45 (a long LOOK at bad fuel: to be kept, but nobody waits for a machine: a kind this finder does not know).

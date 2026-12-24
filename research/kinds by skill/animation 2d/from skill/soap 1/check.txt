@@ -1,0 +1,41 @@
+43.0 s, 1289 pictures, 17 scenes of 1.0 to 4.1 s; movement 0.72 (mean change of a picture)
+39 things to look at:
+EMPTY  0.00-2.60 s  scene 1: the upper third of the picture is one bare colour
+EMPTY  0.00-16.73 s  scene 1: the lowest third of the picture is one bare colour
+EMPTY  0.00-16.73 s  scene 1: the part under the subtitles (y 1530 to 1880) of the picture is one bare colour
+BARE  0.00-2.30 s  scene 1: 93% of the picture is smooth, empty ground: use a place of the card, go closer, or put something behind and below
+EMPTY  7.87-16.73 s  scene 4: the upper third of the picture is one bare colour
+SMALL  7.87-10.70 s  scene 4: the largest named thing is only 530 points high: bring the main thing to 600 to 950, or go closer with g.cam
+BARE  7.87-10.70 s  scene 4: 95% of the picture is smooth, empty ground: use a place of the card, go closer, or put something behind and below
+HALF OUT  9.93-10.70 s  scene 4: "hero" rests with 80% of it outside the picture
+BARE  10.70-13.07 s  scene 5: 96% of the picture is smooth, empty ground: use a place of the card, go closer, or put something behind and below
+STILL  12.27-15.93 s  scene 5: nothing moves for 3.7 s
+BARE  13.07-16.73 s  scene 6: 94% of the picture is smooth, empty ground: use a place of the card, go closer, or put something behind and below
+QUIET LONG  13.07-16.73 s  scene 6: nothing new for 3.7 s, only small life; rests are 0.5 to 1.5 s
+BARE  16.73-20.60 s  scene 7: 91% of the picture is smooth, empty ground: use a place of the card, go closer, or put something behind and below
+FACE UNDER THE SUBTITLES  21.03-22.63 s  scene 8: 100% of a face lies in the band y 1385 to 1515
+EMPTY  22.37-27.10 s  scene 8: the part under the subtitles (y 1530 to 1880) of the picture is one bare colour
+EMPTY  22.77-27.10 s  scene 8: the lowest third of the picture is one bare colour
+STILL  23.43-25.77 s  scene 9: nothing moves for 2.3 s
+EMPTY  23.43-27.10 s  scene 9: the upper third of the picture is one bare colour
+BARE  23.43-27.10 s  scene 9: 96% of the picture is smooth, empty ground: use a place of the card, go closer, or put something behind and below
+QUIET LONG  23.43-27.10 s  scene 9: nothing new for 3.7 s, only small life; rests are 0.5 to 1.5 s
+BARE  27.10-29.90 s  scene 11: 88% of the picture is smooth, empty ground: use a place of the card, go closer, or put something behind and below
+STILL  28.43-29.90 s  scene 11: nothing moves for 1.5 s
+EMPTY  29.90-33.10 s  scene 12: the upper third of the picture is one bare colour
+EMPTY  29.90-42.97 s  scene 12: the lowest third of the picture is one bare colour
+EMPTY  29.90-42.97 s  scene 12: the part under the subtitles (y 1530 to 1880) of the picture is one bare colour
+SMALL  29.90-31.50 s  scene 12: the largest named thing is only 536 points high: bring the main thing to 600 to 950, or go closer with g.cam
+BARE  29.90-31.50 s  scene 12: 94% of the picture is smooth, empty ground: use a place of the card, go closer, or put something behind and below
+SMALL  31.50-33.10 s  scene 13: the largest named thing is only 536 points high: bring the main thing to 600 to 950, or go closer with g.cam
+BARE  31.50-33.10 s  scene 13: 94% of the picture is smooth, empty ground: use a place of the card, go closer, or put something behind and below
+STILL  33.10-34.67 s  scene 14: nothing moves for 1.6 s
+BARE  33.10-35.70 s  scene 14: 87% of the picture is smooth, empty ground: use a place of the card, go closer, or put something behind and below
+STILL  35.70-38.40 s  scene 15: nothing moves for 2.7 s
+BARE  35.70-38.40 s  scene 15: 92% of the picture is smooth, empty ground: use a place of the card, go closer, or put something behind and below
+BARE  38.40-39.43 s  scene 16: 92% of the picture is smooth, empty ground: use a place of the card, go closer, or put something behind and below
+EMPTY  39.43-42.97 s  scene 17: the upper third of the picture is one bare colour
+SMALL  39.43-41.27 s  scene 17: the largest named thing is only 530 points high: bring the main thing to 600 to 950, or go closer with g.cam
+BARE  39.43-41.27 s  scene 17: 93% of the picture is smooth, empty ground: use a place of the card, go closer, or put something behind and below
+SMALL  41.27-42.97 s  scene 18: the largest named thing is only 530 points high: bring the main thing to 600 to 950, or go closer with g.cam
+BARE  41.27-42.97 s  scene 18: 93% of the picture is smooth, empty ground: use a place of the card, go closer, or put something behind and below

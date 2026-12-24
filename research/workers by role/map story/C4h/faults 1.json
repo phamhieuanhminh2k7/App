@@ -1,0 +1,78 @@
+{
+ "faults": [
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 2 (dot \"Lisbon\") at 2.7 s runs over the edge of the picture (x 8-163, y 587-638; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "marks",
+   "text": "ONE OVER THE OTHER: thing 7 (measure \"8,800 km\") and thing 2 (dot \"Lisbon\") at 3.3 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 3 (dot \"Cape of Good Hope\") at 12.2 s runs over the edge of the picture (x 788-1226, y 963-1015; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: UNDER THE SUBTITLES",
+   "owner": "marks",
+   "text": "UNDER THE SUBTITLES: thing 3 (dot \"Cape of Good Hope\") at 13.8 s (x 472-910, y 1149-1201; the subtitles take y 1180-1320)"
+  },
+  {
+   "kind": "tool: TOO LOW",
+   "owner": "marks",
+   "text": "TOO LOW: thing 3 (dot \"Cape of Good Hope\") at 14.1 s (x 241-679, y 1389-1440): phones cover this part with buttons"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 4 (dot \"Malindi\") at 17.9 s runs over the edge of the picture (x -11-169, y 1025-1076; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+   "owner": "camera",
+   "text": "THE MAP IS EMPTY from 0.0 to 1.5 s: nothing you put on it (line, paint, dot, label) is in the picture; the camera looks at the wrong place"
+  },
+  {
+   "kind": "camera does not show what is spoken",
+   "owner": "camera",
+   "text": "at 6.4 s the narrator speaks of Calicut (S2, both ends of the straight line) at [75.78,11.25], but it is at x 1026, y 716, outside the picture's free area (x 60-1020, y 120-1150); the camera there is wide 9574 km"
+  },
+  {
+   "kind": "ship runs over land",
+   "owner": "route",
+   "text": "the sea route crosses land: Somalia at [41.7,-1.4]; thing 1 (line) runs 100 km over South Africa, from [19.3,-34.4] to [20.1,-34.6]; thing 1 (line) runs 275 km over Kenya, from [40.1,-3.2] to [41.5,-1.5]; put points at sea around it"
+  },
+  {
+   "kind": "the moving ship is out of the picture",
+   "owner": "camera",
+   "text": "the ship is outside the picture for 3.25 s of its way, first at 9.5 s"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "marks",
+   "text": "thing 3 (dot \"Cape of Good Hope\") lies on the subtitles at 13.8 s (y 1149-1201)"
+  },
+  {
+   "kind": "a sentence has no new picture",
+   "owner": "camera",
+   "text": "during S3 (6.9-9.9 s) nothing new appears and the camera does not start a move"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 5979,
+   "x": 757,
+   "y": 995
+  },
+  {
+   "t": 13.1,
+   "wide": 5914,
+   "x": 758,
+   "y": 998
+  }
+ ]
+}

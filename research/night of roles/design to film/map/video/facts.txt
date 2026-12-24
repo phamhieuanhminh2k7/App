@@ -1,0 +1,6 @@
+lesotho | country LS | area 30355 km2 | table
+south_africa | country ZA | area 1219090 km2 | table
+ratio | South Africa is about 40 times Lesotho | computed from the two areas
+tunnel | course | 28.49,-29.34; 28.44,-28.90; 28.42,-28.49; 28.25,-27.40; 28.05,-26.20 | the water's way north, from Katse dam to Johannesburg | unsure: rough points
+dam | point | 28.49,-29.34 | Katse dam | rough
+city | point | 28.05,-26.20 | Johannesburg | table

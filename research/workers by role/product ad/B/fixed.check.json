@@ -1,0 +1,28 @@
+{
+ "n": 3,
+ "faults": [
+  {
+   "type": "SMALL",
+   "id": "headline",
+   "msg": "\"SIPPO\" is only 33 high",
+   "at": 0,
+   "frames": 1
+  },
+  {
+   "type": "OVERLAP",
+   "id": "headline+sub",
+   "msg": "headline (x 105..975 y 1050..1110) lies on sub (x 122..958 y 1086..1134)",
+   "at": 3.5,
+   "frames": 2
+  },
+  {
+   "type": "PICTURE",
+   "id": "pic3",
+   "msg": "pic3 does not move in p3",
+   "at": 10.5,
+   "frames": 1
+  }
+ ],
+ "summary": "hook 0-3.5 s, move pop: product[x303-777 y417-890, 7 shapes] headline[x381-700 y945-1055, 1 shapes, \"SIPPO\"] sub[x234-846 y1086-1134, 1 shapes, \"Forgot to water again?\"]\np1 3.5-7 s, move rise: product[x303-777 y417-890, 7 shapes] headline[x105-975 y970-1030, 1 shapes, \"waters itself for 30 days\"] sub[x122-958 y1086-1134, 1 shapes, \"Your plant drinks on schedule.\"] pic1[x270-810 y1190-1638, 30 shapes]\np2 7-10.5 s, move slide_left: product[x303-777 y417-890, 7 shapes] headline[x122-958 y970-1030, 1 shapes, \"a window shows the water\"] sub[x164-916 y1086-1134, 1 shapes, \"Read the level at a glance.\"] pic2[x417-663 y1250-1630, 3 shapes]\np3 10.5-14 s, move drop: product[x303-777 y417-890, 7 shapes] headline[x209-871 y970-1030, 1 shapes, \"no battery, no plug\"] sub[x136-944 y1086-1134, 1 shapes, \"Nothing to charge or plug in.\"] pic3[x272-768 y1302-1498, 10 shapes]\nprice 14-16.5 s, move slide_right: product[x303-777 y417-890, 7 shapes] price[x366-714 y1020-1220, 1 shapes, \"$24\"]\nend 16.5-20 s, move fade: product[x303-777 y417-890, 7 shapes] headline[x401-679 y912-1008, 1 shapes, \"SIPPO\"] price[x366-714 y1020-1220, 1 shapes, \"$24\"] button[x340-740 y1300-1400, 2 shapes, \"Order now\"]\n",
+ "ratio": 1.625
+}

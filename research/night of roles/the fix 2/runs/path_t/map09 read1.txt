@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "simpler", "items": ["i2"], "how": "", "amount": "normal", "when": "moment", "word": null, "old": "Rain falls on its high mountains, and long tunnels carry it north to the big cities.", "text": "Rain falls on its mountains. Tunnels carry it north."} ], "assumed": "The user meant the subtitle words on screen, not the map or numbers."}

@@ -1,0 +1,297 @@
+=== courier
+KINDS["courier"] = (function(){
+  const names = ["walking", "door", "down", "knock", "leaving"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const sm = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+  const mix = (a, b, t) => a + (b - a) * t;
+  const key = (s, v) => { const i = Math.min(Math.floor(s), v.length - 2); return mix(v[i], v[i + 1], sm(s - i)); };
+  const geo = p => {
+    const s = clamp(p.s, 0, 4), H = Math.min(p.h * 0.54, p.w * 0.62), ground = p.y + p.h * 0.38;
+    const doorL = p.x + p.w * 0.47 - H * 0.46, startX = p.x - p.w * 0.29, atX = doorL - H * 0.2;
+    const x = key(s, [startX, atX, atX, atX, startX]);
+    return { s, H, ground, doorL, atX, x };
+  };
+  function tag(c, p, x, y) {
+    c.font = "bold 44px Arial"; c.textAlign = "center"; c.textBaseline = "middle";
+    let t = String(p.name || "");
+    if (c.measureText(t).width > p.w * 0.4) { while (t.length > 1 && c.measureText(t + "…").width > p.w * 0.4) t = t.slice(0, -1); t += "…"; }
+    const w = c.measureText(t).width + 36;
+    x = clamp(x, p.x - p.w / 2 + w / 2, p.x + p.w / 2 - w / 2);
+    c.fillStyle = p.col.paper; c.beginPath(); c.roundRect(x - w / 2, y - 32, w, 64, 20); c.fill();
+    c.fillStyle = p.col.ink; c.fillText(t, x, y + 2);
+  }
+  return {
+    draw(c, p) {
+      const g = geo(p), { s, H, ground, doorL, atX, x } = g, col = p.col, t = p.t || 0;
+      const skin = "#e8b48c", S = H * 0.22;
+      c.save();
+      c.fillStyle = "rgba(0,0,0,0.2)"; c.beginPath(); c.ellipse(p.x, ground + 6, p.w * 0.47, 16, 0, 0, 7); c.fill();
+      const dw = H * 0.46, dh = H * 1.08;
+      c.fillStyle = col.paper; c.fillRect(doorL - 14, ground - dh - 14, dw + 14, dh + 14);
+      c.fillStyle = col.second; c.fillRect(doorL, ground - dh, dw - 14, dh);
+      c.strokeStyle = "rgba(0,0,0,0.22)"; c.lineWidth = 7;
+      c.strokeRect(doorL + dw * 0.14, ground - dh * 0.9, dw * 0.66, dh * 0.34);
+      c.strokeRect(doorL + dw * 0.14, ground - dh * 0.44, dw * 0.66, dh * 0.34);
+      c.fillStyle = col.ink; c.beginPath(); c.arc(doorL + dw * 0.82, ground - dh * 0.49, H * 0.022, 0, 7); c.fill();
+
+      const walk = s < 1 ? 1 - sm((s - 0.8) / 0.2) : s > 3 ? sm((s - 3) / 0.2) : 0;
+      const facing = s > 3.08 ? -1 : 1;
+      const down = sm(s - 1);
+      const cx = s < 1 ? x + H * 0.19 : mix(atX + H * 0.19, atX + H * 0.25, down);
+      const cy = mix(ground - H * 0.52, ground - S * 0.45, down);
+      const hold = [cx + S * 0.38, cy + S * 0.15], hold2 = [cx - S * 0.38, cy + S * 0.3];
+      const jab = Math.abs(Math.sin(t * 9)) * H * 0.035;
+      const fist = [doorL + H * 0.035 - jab, ground - H * 0.63];
+      const low = [x - H * 0.03, ground - H * 0.42];
+      const rest = [x + facing * H * 0.1, ground - H * 0.43];
+      let hand = hold, hand2 = hold2;
+      if (s > 2) {
+        const a = sm(s - 2), b = sm(s - 3);
+        const h1 = [mix(hold[0], fist[0], a), mix(hold[1], fist[1], a)];
+        const h2 = [mix(hold2[0], low[0], a), mix(hold2[1], low[1], a)];
+        hand = s > 3 ? [mix(fist[0], rest[0], b), mix(fist[1], rest[1], b)] : h1;
+        hand2 = s > 3 ? [mix(low[0], x - facing * H * 0.08, b), low[1]] : h2;
+      }
+      const parcel = () => {
+        c.fillStyle = col.third; c.beginPath(); c.roundRect(cx - S / 2, cy - S * 0.45, S, S * 0.9, 8); c.fill();
+        c.fillStyle = col.paper; c.fillRect(cx - S * 0.07, cy - S * 0.45, S * 0.14, S * 0.9);
+        c.strokeStyle = col.ink; c.lineWidth = 5; c.beginPath(); c.roundRect(cx - S / 2, cy - S * 0.45, S, S * 0.9, 8); c.stroke();
+      };
+      if (s >= 2) parcel();
+      const r = PARTS.person(c, { x, y: ground, height: H, facing, walk, phase: (x - g.atX) / (H * 0.11) + 1.57, lean: key(s, [0.06, 0, 0.55, 0.04, 0.08]), crouch: key(s, [0, 0, 0.75, 0, 0]), sit: 0, hand, hand2, shirt: col.accent, trousers: col.ink, trousers2: col.ink, hair: "#4a3326", skin });
+      const hx = r.head[0], hy = r.head[1], R = H * 0.085;
+      c.fillStyle = col.third; c.beginPath(); c.arc(hx, hy - R * 0.35, R * 1.05, Math.PI, Math.PI * 2); c.fill();
+      c.beginPath(); c.roundRect(facing > 0 ? hx : hx - R * 1.6, hy - R * 0.5, R * 1.6, R * 0.3, R * 0.15); c.fill();
+      if (s < 2) {
+        parcel();
+        c.fillStyle = skin;
+        for (const h of [r.hand, r.hand2]) { c.beginPath(); c.arc(h[0], h[1], H * 0.028, 0, 7); c.fill(); }
+      }
+      const k = clamp(1 - Math.abs(s - 3) * 2.5, 0, 1);
+      if (k > 0) {
+        c.globalAlpha = k; c.strokeStyle = col.ink; c.lineWidth = 8; c.lineCap = "round";
+        const mx = doorL + H * 0.09, my = ground - H * 0.63, e = 1 + 0.15 * Math.sin(t * 9);
+        for (const a of [-0.7, 0, 0.7]) { c.beginPath(); c.moveTo(mx + Math.cos(a) * H * 0.04 * e, my + Math.sin(a) * H * 0.04 * e); c.lineTo(mx + Math.cos(a) * H * 0.11 * e, my + Math.sin(a) * H * 0.11 * e); c.stroke(); }
+        c.globalAlpha = 1;
+      }
+      tag(c, p, hx, hy - H * 0.22);
+      c.restore();
+    },
+    box(p) { const g = geo(p); return [Math.max(p.x - p.w / 2, Math.min(p.x - p.w * 0.47, g.x - g.H * 0.3)), g.ground - g.H * 1.18, p.x + p.w * 0.47, g.ground + 22]; },
+    report(p) { const g = geo(p); return { state: names[Math.round(g.s)], anchors: { feet: [g.x, g.ground] } }; }
+  };
+})();
+=== cook
+KINDS["cook"] = (function(){
+  const names = ["stirring", "going", "taking", "back", "adding"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const sm = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+  const mix = (a, b, t) => a + (b - a) * t;
+  const mixP = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t)];
+  const key = (s, v) => { const i = Math.min(Math.floor(s), v.length - 2); return mix(v[i], v[i + 1], sm(s - i)); };
+  const geo = p => {
+    const s = clamp(p.s, 0, 4), H = Math.min(p.h * 0.52, p.w * 0.6), ground = p.y + p.h * 0.4;
+    const potX = p.x - p.w * 0.3, stoveX = potX + H * 0.31, shelfX = p.x + p.w * 0.29, takeX = shelfX - H * 0.27;
+    const x = key(s, [stoveX, (stoveX + takeX) / 2, takeX, stoveX, stoveX]);
+    return { s, H, ground, potX, stoveX, shelfX, takeX, x };
+  };
+  function fit(c, text, max) {
+    let t = String(text || "");
+    if (c.measureText(t).width > max) { while (t.length > 1 && c.measureText(t + "…").width > max) t = t.slice(0, -1); t += "…"; }
+    return t;
+  }
+  return {
+    draw(c, p) {
+      const g = geo(p), { s, H, ground, potX, shelfX, takeX, x } = g, col = p.col, t = p.t || 0;
+      const skin = "#e8b48c", rim = ground - H * 0.53;
+      c.save();
+      c.fillStyle = "rgba(0,0,0,0.2)"; c.beginPath(); c.ellipse(p.x, ground + 6, p.w * 0.47, 16, 0, 0, 7); c.fill();
+      const sl = shelfX - H * 0.24, sw = Math.min(H * 0.55, p.x + p.w / 2 - sl - 4), plank = ground - H * 0.86;
+      c.fillStyle = col.third;
+      for (const y of [plank, ground - H * 0.52]) c.fillRect(sl, y, sw, H * 0.035);
+      c.fillRect(sl + sw - H * 0.03, ground - H * 1.05, H * 0.03, H * 1.05);
+      const small = (jx, y, colr) => { c.fillStyle = colr; c.beginPath(); c.roundRect(jx, y - H * 0.15, H * 0.12, H * 0.15, 12); c.fill(); c.fillStyle = col.ink; c.fillRect(jx + H * 0.015, y - H * 0.175, H * 0.09, H * 0.028); };
+      small(sl + sw - H * 0.17, plank, col.second);
+      small(sl + H * 0.06, ground - H * 0.52, col.accent);
+      small(sl + H * 0.25, ground - H * 0.52, col.second);
+
+      c.font = "bold 42px Arial";
+      const label = fit(c, p.label, H * 0.3);
+      const jw = Math.max(H * 0.22, c.measureText(label).width + 28), jh = H * 0.24;
+      const shelfJar = [takeX + H * 0.23, plank - jh / 2];
+      const lifted = [takeX + H * 0.21, plank - jh / 2 - H * 0.045];
+      const carried = [g.stoveX - H * 0.2, ground - H * 0.62];
+      const pour = [potX + H * 0.17, rim - H * 0.26];
+      let jar = shelfJar, tip = 0;
+      if (s > 3) { const u = sm(s - 3); jar = mixP(carried, pour, u); tip = -1.35 * sm((s - 3.3) / 0.7); }
+      else if (s > 2) { const u = sm(s - 2); jar = [x + mix(lifted[0] - takeX, carried[0] - g.stoveX, u), mix(lifted[1], carried[1], u)]; }
+      else if (s > 1.6) jar = mixP(shelfJar, lifted, sm((s - 1.6) / 0.4));
+
+      const facing = s < 0.08 || s > 2.3 ? -1 : 1;
+      const walk = Math.max(sm(s / 0.15) * (1 - sm((s - 1.3) / 0.35)), sm((s - 2.15) / 0.2) * (1 - sm((s - 2.85) / 0.15)));
+      const stir = [potX + H * 0.11 + Math.sin(t * 4) * H * 0.035, rim - H * 0.1 + Math.cos(t * 4) * H * 0.018];
+      const rest = [x + facing * H * 0.1, ground - H * 0.45];
+      const grip = [jar[0] + (s > 3 ? H * 0.07 : 0), jar[1] + H * 0.07];
+      let hand, hand2 = [x - facing * H * 0.04, ground - H * 0.44];
+      if (s < 1) hand = mixP(stir, rest, sm(s / 0.4));
+      else if (s < 1.6) hand = mixP(rest, grip, sm((s - 1) / 0.6));
+      else hand = grip;
+      const r = PARTS.person(c, { x, y: ground, height: H, facing, walk, phase: x / (H * 0.11) + 1.2, lean: 0.08 * (1 - sm(s)) + 0.05 * sm(s - 3), crouch: 0, sit: 0, hand, hand2, shirt: col.accent, trousers: col.ink, trousers2: col.ink, hair: "#4a3326", skin });
+      const hx = r.head[0], hy = r.head[1], R = H * 0.085;
+      const sx = r.shoulder[0], sy = r.shoulder[1], qx = r.hip[0], qy = r.hip[1], a = H * 0.065;
+      c.fillStyle = col.paper; c.beginPath();
+      c.moveTo(sx - a * 0.6, sy + H * 0.06); c.lineTo(sx + a * 0.8, sy + H * 0.06); c.lineTo(qx + a * 1.2, qy + H * 0.13); c.lineTo(qx - a * 0.9, qy + H * 0.13); c.closePath(); c.fill();
+      c.strokeStyle = "rgba(0,0,0,0.25)"; c.lineWidth = 4; c.stroke();
+      c.beginPath(); c.rect(hx - R * 0.75, hy - R * 1.9, R * 1.5, R * 1.3); c.fillStyle = col.paper; c.fill();
+      for (const d of [-0.65, 0, 0.65]) { c.beginPath(); c.arc(hx + d * R, hy - R * 1.95, R * 0.55, 0, 7); c.fill(); }
+      c.fillRect(hx - R * 0.85, hy - R * 0.9, R * 1.7, R * 0.35);
+
+      const u = sm(s / 0.4);
+      const top = mixP(stir, [potX + H * 0.14, rim - H * 0.07], u);
+      c.strokeStyle = col.third; c.lineWidth = H * 0.025; c.lineCap = "round";
+      c.beginPath(); c.moveTo(top[0], top[1]); c.lineTo(potX + Math.sin(t * 4) * H * 0.05 * (1 - u), rim + H * 0.05); c.stroke();
+      c.fillStyle = col.paper; c.fillRect(potX - H * 0.18, ground - H * 0.37, H * 0.36, H * 0.37);
+      c.fillStyle = col.ink; c.fillRect(potX - H * 0.19, ground - H * 0.39, H * 0.38, H * 0.04);
+      c.beginPath(); c.roundRect(potX - H * 0.12, ground - H * 0.25, H * 0.24, H * 0.17, 10); c.fill();
+      c.fillStyle = col.second; c.beginPath(); c.roundRect(potX - H * 0.14, rim, H * 0.28, H * 0.15, [4, 4, 24, 24]); c.fill();
+      c.fillStyle = col.ink; c.fillRect(potX - H * 0.16, rim - 5, H * 0.32, 12);
+
+      const pourK = sm((s - 3.6) / 0.4);
+      if (pourK > 0) {
+        const mx = jar[0] + Math.sin(tip) * jh / 2, my = jar[1] - Math.cos(tip) * jh / 2;
+        c.globalAlpha = pourK; c.fillStyle = col.paper;
+        for (let i = 0; i < 12; i++) { const f = (i / 12 + t * 1.3) % 1; c.beginPath(); c.arc(mx - H * 0.035 * f + Math.sin(i * 7) * 7, mix(my, rim, f * f), 6, 0, 7); c.fill(); }
+        c.strokeStyle = col.paper; c.lineWidth = 10; c.globalAlpha = pourK * 0.65;
+        for (let i = 0; i < 3; i++) {
+          const bx = potX - H * 0.09 + i * H * 0.07, w = Math.sin(t * 3 + i * 2) * H * 0.035;
+          c.beginPath(); c.moveTo(bx, rim - 14); c.bezierCurveTo(bx - H * 0.05 + w, rim - H * 0.09, bx + H * 0.05 - w, rim - H * 0.15, bx + w - H * 0.03, rim - H * 0.25); c.stroke();
+        }
+        c.globalAlpha = 1;
+      }
+      c.save(); c.translate(jar[0], jar[1]); c.rotate(tip);
+      c.fillStyle = col.paper; c.beginPath(); c.roundRect(-jw / 2, -jh / 2, jw, jh, 18); c.fill();
+      c.strokeStyle = col.ink; c.lineWidth = 5; c.stroke();
+      c.fillStyle = col.accent; c.fillRect(-jw * 0.38, -jh / 2 - H * 0.03, jw * 0.76, H * 0.035);
+      c.fillStyle = col.ink; c.font = "bold 42px Arial"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(label, 0, 4);
+      c.restore();
+      if (s >= 1.6) { c.fillStyle = skin; c.beginPath(); c.arc(jar[0] + (s > 3 ? H * 0.08 : 0), jar[1] + H * 0.09, H * 0.028, 0, 7); c.fill(); }
+
+      c.font = "bold 44px Arial"; c.textAlign = "center"; c.textBaseline = "middle";
+      const name = fit(c, p.name, p.w * 0.4), tw = c.measureText(name).width + 36;
+      const tx = clamp(hx, p.x - p.w / 2 + tw / 2, p.x + p.w / 2 - tw / 2), ty = hy - H * 0.32;
+      c.fillStyle = col.paper; c.beginPath(); c.roundRect(tx - tw / 2, ty - 32, tw, 64, 20); c.fill();
+      c.fillStyle = col.ink; c.fillText(name, tx, ty + 2);
+      c.restore();
+    },
+    box(p) { const g = geo(p); return [Math.max(p.x - p.w / 2, p.x - p.w * 0.47), g.ground - g.H * 1.28, Math.min(p.x + p.w / 2, p.x + p.w * 0.47), g.ground + 22]; },
+    report(p) { const g = geo(p); return { state: names[Math.round(g.s)], anchors: { feet: [g.x, g.ground] } }; }
+  };
+})();
+=== student
+KINDS["student"] = (function(){
+  const names = ["coming", "sitting", "reading", "asleep", "idea"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const sm = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+  const mix = (a, b, t) => a + (b - a) * t;
+  const mixP = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t)];
+  const key = (s, v) => { const i = Math.min(Math.floor(s), v.length - 2); return mix(v[i], v[i + 1], sm(s - i)); };
+  const geo = p => {
+    const s = clamp(p.s, 0, 4), H = Math.min(p.h * 0.55, p.w * 0.62), ground = p.y + p.h * 0.36;
+    const chairX = p.x - p.w * 0.12, startX = p.x - p.w * 0.34;
+    const x = mix(startX, chairX, sm(s / 0.75));
+    return { s, H, ground, chairX, startX, x };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), { s, H, ground, chairX, x } = g, col = p.col, t = p.t || 0;
+      const skin = "#e8b48c", desk = ground - H * 0.42;
+      c.save();
+      c.fillStyle = "rgba(0,0,0,0.2)"; c.beginPath(); c.ellipse(p.x, ground + 6, p.w * 0.46, 16, 0, 0, 7); c.fill();
+      c.fillStyle = col.third;
+      c.fillRect(chairX - H * 0.14, ground - H * 0.56, H * 0.035, H * 0.56);
+      c.fillRect(chairX - H * 0.14, ground - H * 0.27, H * 0.24, H * 0.04);
+      c.fillRect(chairX + H * 0.065, ground - H * 0.27, H * 0.035, H * 0.27);
+
+      const sit = sm((s - 0.65) / 0.35);
+      const sleep = sm(1 - Math.abs(s - 3));
+      const bx = chairX + H * 0.42;
+      const carry = [x + H * 0.15, ground - H * 0.52];
+      const onDesk = [bx, desk - H * 0.025];
+      const place = sm((s - 0.7) / 0.3);
+      const book = mixP(carry, onDesk, place);
+      const arms = [chairX + H * 0.31, desk - H * 0.025];
+      const readHand = [bx - H * 0.09, desk - H * 0.04];
+      const upHand = [chairX + H * 0.22, desk - H * 0.03];
+      let hand;
+      if (s < 1) hand = [book[0] - H * 0.02, book[1] + H * 0.04];
+      else if (s < 2) hand = mixP([bx - H * 0.02, desk + H * 0.015], readHand, sm(s - 1));
+      else if (s < 3) hand = mixP(readHand, arms, sm(s - 2));
+      else hand = mixP(arms, upHand, sm(s - 3));
+      const hand2 = s < 1 ? mixP([x - H * 0.05, ground - H * 0.43], [hand[0] - H * 0.06, hand[1]], place) : [hand[0] - H * 0.06, hand[1]];
+      const r = PARTS.person(c, { x, y: ground, height: H, facing: 1, walk: 1 - sm((s - 0.55) / 0.2), phase: (x - g.startX) / (H * 0.11) + 1.57, lean: s < 1 ? 0.04 : key(s, [0.04, 0.04, 0.45, 1.1, -0.02]), crouch: 0, sit, hand, hand2, shirt: col.accent, trousers: col.second, trousers2: col.second, hair: "#4a3326", skin });
+      const hx = r.head[0], hy = r.head[1] + sleep * H * 0.02, R = H * 0.085;
+
+      const open = sm((s - 1.2) / 0.7);
+      c.fillStyle = col.third; c.fillRect(chairX + H * 0.17, desk, H * 0.55, H * 0.045);
+      c.fillRect(chairX + H * 0.2, desk, H * 0.035, H * 0.42); c.fillRect(chairX + H * 0.66, desk, H * 0.035, H * 0.42);
+      const lx = chairX + H * 0.65;
+      c.fillStyle = "rgba(255,230,140,0.22)"; c.beginPath(); c.moveTo(lx - H * 0.14, desk - H * 0.31); c.lineTo(lx - H * 0.02, desk - H * 0.31); c.lineTo(lx + H * 0.02, desk); c.lineTo(lx - H * 0.24, desk); c.fill();
+      c.strokeStyle = col.ink; c.lineWidth = 10; c.lineCap = "round"; c.lineJoin = "round";
+      c.beginPath(); c.moveTo(lx, desk); c.lineTo(lx + H * 0.03, desk - H * 0.27); c.lineTo(lx - H * 0.07, desk - H * 0.36); c.stroke();
+      c.fillStyle = col.second; c.beginPath(); c.moveTo(lx - H * 0.15, desk - H * 0.3); c.lineTo(lx - H * 0.01, desk - H * 0.3); c.lineTo(lx - H * 0.05, desk - H * 0.39); c.lineTo(lx - H * 0.1, desk - H * 0.39); c.closePath(); c.fill();
+      c.fillStyle = col.ink; c.fillRect(lx - H * 0.05, desk - 10, H * 0.1, 10);
+
+      const bw = H * mix(0.11, 0.2, open), bh = H * mix(0.05, 0.075, open);
+      c.save(); c.translate(book[0], book[1]); c.rotate(-1.1 * (1 - place));
+      c.fillStyle = col.ink; c.beginPath(); c.roundRect(-bw / 2 - 5, -bh / 2 - 5, bw + 10, bh + 10, 6); c.fill();
+      c.fillStyle = col.paper; c.fillRect(-bw / 2, -bh / 2, bw, bh);
+      c.fillStyle = col.accent; c.globalAlpha = 1 - open; c.fillRect(-bw / 2, -bh / 2, bw, bh); c.globalAlpha = open;
+      c.fillStyle = col.ink; c.fillRect(-2, -bh / 2, 4, bh);
+      for (let i = 1; i < 4; i++) { c.fillRect(-bw * 0.43, -bh / 2 + i * bh / 4, bw * 0.34, 3); c.fillRect(bw * 0.09, -bh / 2 + i * bh / 4, bw * 0.34, 3); }
+      c.restore();
+
+      if (sleep > 0) {
+        c.globalAlpha = sleep; c.strokeStyle = col.accent; c.lineWidth = H * 0.06; c.lineCap = "round";
+        c.beginPath(); c.moveTo(chairX + H * 0.19, desk - H * 0.025); c.lineTo(chairX + H * 0.4, desk - H * 0.025); c.stroke();
+        c.fillStyle = skin; c.beginPath(); c.arc(chairX + H * 0.43, desk - H * 0.025, H * 0.028, 0, 7); c.fill();
+        c.strokeStyle = col.ink; c.lineWidth = 5; c.beginPath(); c.arc(hx + R * 0.45, hy, R * 0.22, 0.2, Math.PI - 0.2); c.stroke();
+        c.globalAlpha = 1;
+      }
+      const awake = sm((s - 3.4) / 0.5);
+      if (awake > 0) {
+        c.fillStyle = "#ffffff"; c.beginPath(); c.ellipse(hx + R * 0.45, hy - R * 0.05, R * 0.2, R * 0.24 * awake, 0, 0, 7); c.fill();
+        c.fillStyle = "#1a1a1a"; c.beginPath(); c.ellipse(hx + R * 0.5, hy - R * 0.05, R * 0.1, R * 0.13 * awake, 0, 0, 7); c.fill();
+      }
+
+      c.font = "bold 44px Arial"; c.textAlign = "center"; c.textBaseline = "middle";
+      let name = String(p.name || "");
+      if (c.measureText(name).width > p.w * 0.4) { while (name.length > 1 && c.measureText(name + "…").width > p.w * 0.4) name = name.slice(0, -1); name += "…"; }
+      const tw = c.measureText(name).width + 36;
+      const tx = clamp(hx, p.x - p.w / 2 + tw / 2, p.x + p.w / 2 - tw / 2), ty = hy - H * 0.19;
+      c.fillStyle = col.paper; c.beginPath(); c.roundRect(tx - tw / 2, ty - 32, tw, 64, 20); c.fill();
+      c.fillStyle = col.ink; c.fillText(name, tx, ty + 2);
+
+      const z = sm(1 - Math.abs(s - 3) * 1.6);
+      if (z > 0) {
+        c.globalAlpha = z; c.fillStyle = col.paper;
+        for (let i = 0; i < 3; i++) {
+          const f = Math.sin(t * 2 + i) * 6;
+          c.font = "bold " + (40 + i * 8) + "px Arial";
+          c.fillText("z", Math.min(tx + tw / 2 + 24 + i * 34, p.x + p.w / 2 - 30), ty + 30 - i * 48 + f);
+        }
+        c.globalAlpha = 1;
+      }
+      const u = clamp((s - 3.35) / 0.65, 0, 1);
+      if (u > 0) {
+        const k = u + Math.sin(u * Math.PI) * 0.25, br = H * 0.065 * k, by = ty - 32 - H * 0.13;
+        c.fillStyle = "#ffd84a"; c.beginPath(); c.arc(tx, by, br, 0, 7); c.fill();
+        c.fillStyle = col.ink; c.fillRect(tx - br * 0.45, by + br * 0.9, br * 0.9, br * 0.6);
+        c.strokeStyle = "#ffd84a"; c.lineWidth = 8 * k; c.lineCap = "round";
+        for (let i = 0; i < 7; i++) { const a = Math.PI * (0.85 + i * 0.217), e = 1 + 0.08 * Math.sin(t * 5); c.beginPath(); c.moveTo(tx + Math.cos(a) * br * 1.35, by + Math.sin(a) * br * 1.35); c.lineTo(tx + Math.cos(a) * br * 1.8 * e, by + Math.sin(a) * br * 1.8 * e); c.stroke(); }
+      }
+      c.restore();
+    },
+    box(p) { const g = geo(p); return [Math.max(p.x - p.w / 2, p.x - p.w * 0.46), g.ground - g.H * 1.2, Math.min(p.x + p.w / 2, p.x + p.w * 0.46), g.ground + 22]; },
+    report(p) { const g = geo(p); return { state: names[Math.round(g.s)], anchors: { feet: [g.x, g.ground] } }; }
+  };
+})();

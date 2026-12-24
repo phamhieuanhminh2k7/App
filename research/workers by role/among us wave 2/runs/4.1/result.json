@@ -1,0 +1,16 @@
+{
+ "run": "4.1",
+ "faults_first": [
+  [
+   "moves",
+   "HAL must be in NAV at 47.4 s (kill2); by the moves he is in MEETING"
+  ],
+  [
+   "moves",
+   "RIO must be in NAV at 47.7 s (kill2); by the moves he is in MEETING"
+  ]
+ ],
+ "faults_after_models": [],
+ "faults_left": [],
+ "forced": []
+}

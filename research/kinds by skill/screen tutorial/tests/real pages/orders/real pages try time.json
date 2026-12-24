@@ -1,0 +1,19 @@
+{
+ "title": "time",
+ "start": "https://www.timeanddate.com/worldclock/converter.html",
+ "stage": [
+  700,
+  770
+ ],
+ "ready": "has=Add locations",
+ "steps": [
+  {
+   "say": "Type a *city* here.",
+   "do": "type",
+   "at": "#addtxt",
+   "see": "has=Tokyo",
+   "words": "Tokyo",
+   "look": "all"
+  }
+ ]
+}

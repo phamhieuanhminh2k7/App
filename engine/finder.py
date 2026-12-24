@@ -277,8 +277,7 @@ def cards(paths, model="haiku"):
 # yt-dlp: isolated python (nothing imported from the working folder or the user's site), no config file, no plugins, no commands run
 YTDLP = [sys.executable, "-I", "-m", "yt_dlp", "--ignore-config", "--no-plugin-dirs", "--no-exec"]
 # ffmpeg and ffprobe open a downloaded file only as plain media: no playlist (#EXTM3U), concat list or other format that opens further files or addresses
-DEMUX = "mov,mp4,m4a,3gp,matroska,webm,ogg,flac,aac,wav,mp3,avi,aiff,asf,mpegts,mpeg,gif,image2,png_pipe,jpeg_pipe,webp_pipe,gif_pipe,bmp_pipe,tiff_pipe"
-SAFE_IN = ["-protocol_whitelist", "file", "-format_whitelist", DEMUX]
+DEMUX, SAFE_IN = safe.DEMUX, safe.SAFE_IN
 def probe(path):
     try:
         r = subprocess.run(["ffprobe", "-v", "error", *SAFE_IN, "-show_entries", "format=duration,format_name:stream=codec_type", "-of", "json", path], capture_output=True, text=True, timeout=60)

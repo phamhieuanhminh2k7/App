@@ -1,0 +1,26 @@
+You are one worker in a team that makes a data-story video by writing small data files. You have no tools. Answer with ONE JSON object in the exact form asked, nothing before or after it.
+
+THE SHARED SHEET:
+SHARED FACTS
+
+5 lines. Seconds, word budget, picture:
+L1 0.3–3.6, 8 words. HUGE 97% (nor.2025), labelled Norway, 2025, new cars sold. Story: Norway's new cars now almost all have a plug.
+L2 3.9–7.5, 9 words. LINE chart. Stop: nor.2011. Story: in 2011, barely any.
+L3 7.8–11.8, 10 words. LINE continues. Stops: nor.2019, then nor.2025. Story: more than half by 2019, then nearly all.
+L4 12.1–15.8, 10 words. COLUMNS, 2025: Norway rises (nor.2025), then China (chn.2025). Story: China is far behind Norway.
+L5 16.1–19.4, 9 words. COLUMNS stay; World rises (wrl.2025). Story: the world is further behind.
+
+Line chart: Norway only, 2011–2025, points 2011, 2015, 2019, 2020, 2025. Values appear only when spoken (2015, 2020 unlabelled).
+Say "percent", not "of every hundred". Say each year when its value is first given.
+Meaning: new cars sold, electric including plug-in hybrids ("with a plug").
+Names: Norway, China, World.
+Colours: Norway strong red (#D62828); China dark grey; World light grey; no other red. Light background.
+
+THE ONLY NUMBERS (percent of new cars sold that are electric):
+year nor chn wrl
+2011 1.4 0.034 0.072
+2015 22 1.1 0.68
+2019 56 5 2.7
+2020 75 5.7 4.4
+2025 97 53 25
+No other number may be said or shown. Never claim "fully electric"; this is cars SOLD, not cars on the road.

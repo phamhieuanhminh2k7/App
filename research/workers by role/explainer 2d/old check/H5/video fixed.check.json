@@ -1,0 +1,51 @@
+{
+ "n": 9,
+ "faults": [
+  {
+   "type": "FRAME",
+   "id": "person",
+   "msg": "\"person\" leaves the picture at second 6.1 (box x 709..1114, y 599..1297)"
+  },
+  {
+   "type": "TOUCH",
+   "id": "tankwater",
+   "msg": "water stands outside the tank: water x 262..818 y 382..939, tank x 210..870 y 371..794 at second 6.1"
+  },
+  {
+   "type": "ACT",
+   "id": "person",
+   "msg": "line 2 (3-5.6 s, \"The handle pulls a chain and lifts a rubber flap.\"): the person's hand never reaches the handle"
+  },
+  {
+   "type": "ACT",
+   "id": "tankwater",
+   "msg": "line 3 (6-8.4 s, \"Water from the tank pours down into the bowl.\"): the tank water does not go down (by 60 or more)"
+  },
+  {
+   "type": "ACT",
+   "id": "bowlwater",
+   "msg": "line 3 (6-8.4 s, \"Water from the tank pours down into the bowl.\"): the bowl water does not go up (by 20 or more)"
+  },
+  {
+   "type": "ACT",
+   "id": "pipewater",
+   "msg": "line 4 (8.8-11.4 s, \"The pipe behind the bowl fills and starts to suck.\"): no water climbs in the pipe"
+  },
+  {
+   "type": "ACT",
+   "id": "bowlwater",
+   "msg": "line 5 (11.8-13.9 s, \"Everything is pulled over the bend and away.\"): the bowl water does not go down (by 40 or more)"
+  },
+  {
+   "type": "ACT",
+   "id": "tankwater",
+   "msg": "line 7 (17.2-19.6 s, \"Water rises, lifts the float, and the tap closes.\"): the tank water does not go up (by 60 or more)"
+  },
+  {
+   "type": "ACT",
+   "id": "float",
+   "msg": "line 7 (17.2-19.6 s, \"Water rises, lifts the float, and the tap closes.\"): the float does not ride up"
+  }
+ ],
+ "summary": "Boxes of the named parts (x0 y0 x1 y1), per second:\ntank: 1s 210 371 870 794 | 4s 210 371 870 794 | 5.4s 210 371 870 794 | 8s 210 371 870 794 | 11s 210 371 870 794 | 13.5s 210 371 870 794 | 15s 210 371 870 794 | 17s 210 371 870 794 | 19.8s 210 371 870 794\ntankwater: 1s 262 382 818 738 | 4s 262 382 818 738 | 5.4s 262 382 818 738 | 8s 262 382 818 846 | 11s 262 382 818 738 | 13.5s 262 382 818 738 | 15s 262 382 818 738 | 17s 262 382 818 738 | 19.8s 262 382 818 738\nbowl: 1s 371 811 829 1139 | 4s 371 811 829 1139 | 5.4s 371 811 829 1139 | 8s 371 811 829 1139 | 11s 371 811 829 1139 | 13.5s 371 811 829 1139 | 15s 371 811 829 1139 | 17s 371 811 829 1139 | 19.8s 371 811 829 1139\nbowlwater: 1s 375 815 825 1125 | 4s 375 815 825 1125 | 5.4s 375 815 825 1125 | 8s 375 815 825 1125 | 11s 375 815 825 1125 | 13.5s 375 815 825 1125 | 15s 375 815 825 1125 | 17s 375 815 825 1125 | 19.8s 375 815 825 1125\npipe: 1s 175 948 662 1285 | 4s 175 948 662 1285 | 5.4s 175 948 662 1285 | 8s 175 948 662 1285 | 11s 175 948 662 1285 | 13.5s 175 948 662 1285 | 15s 175 948 662 1285 | 17s 175 948 662 1285 | 19.8s 175 948 662 1285\npipewater: 1s 157 930 680 1303 | 4s 157 930 680 1303 | 5.4s 157 930 680 1303 | 8s 157 930 680 1303 | 11s 157 930 680 1303 | 13.5s 157 930 680 1303 | 15s 157 930 680 1303 | 17s 157 930 680 1303 | 19.8s 157 930 680 1303\nhandle: 1s 851 533 947 580 | 4s 851 541 944 595 | 5.4s 851 541 943 597 | 8s 851 533 947 580 | 11s 851 533 947 580 | 13.5s 851 533 947 580 | 15s 851 533 947 580 | 17s 851 533 947 580 | 19.8s 851 533 947 580\nchain: 1s 531 531 950 728 | 4s 531 579 947 682 | 5.4s 531 580 946 638 | 8s 531 531 950 638 | 11s 531 531 950 638 | 13.5s 531 531 950 669 | 15s 531 531 950 728 | 17s 531 531 950 728 | 19.8s 531 531 950 728\nflap: 1s 462 715 619 744 | 4s 462 669 619 698 | 5.4s 462 625 619 654 | 8s 462 625 619 654 | 11s 462 625 619 654 | 13.5s 462 656 619 685 | 15s 462 715 619 744 | 17s 462 715 619 744 | 19.8s 462 715 619 744\nfloat: 1s 666 348 760 600 | 4s 666 348 760 600 | 5.4s 666 348 760 600 | 8s 666 348 760 614 | 11s 666 348 760 706 | 13.5s 666 348 760 754 | 15s 666 348 760 752 | 17s 666 348 760 679 | 19.8s 666 348 760 609\ntap: 1s 607 328 674 375 | 4s 607 328 674 375 | 5.4s 607 328 674 375 | 8s 607 328 674 375 | 11s 607 328 674 375 | 13.5s 607 328 674 375 | 15s 607 328 674 375 | 17s 607 328 674 375 | 19.8s 607 328 674 375\ntapflow: 1s - | 4s - | 5.4s - | 8s - | 11s - | 13.5s - | 15s 630 361 650 720 | 17s 630 346 650 606 | 19.8s -\nperson: 1s 634 632 920 1331 | 4s 709 633 983 1331 | 5.4s 712 631 986 1331 | 8s 789 631 1075 1331 | 11s 789 631 1075 1331 | 13.5s 789 631 1075 1331 | 15s 789 631 1075 1331 | 17s 789 631 1075 1331 | 19.8s 789 631 1075 1331\nlabels: tank (7s), bowl (8s), pipe (9s)"
+}

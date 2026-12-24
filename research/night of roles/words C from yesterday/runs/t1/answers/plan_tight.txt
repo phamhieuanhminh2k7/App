@@ -1,0 +1,25 @@
+P warm
+sheet 0 4
+flat 5 7
+measure 8 12
+open 13 15
+folds 16 28 | folds on Two, Four, Eight
+side 29 31 | label: SEVEN FOLDS
+beside 32 34 | finger
+press 35 40 | HANDS presses, goes limp
+fightback 41 44 | throws HANDS out
+row 45 49 | endless row of numbers
+swing 50 55
+compare 56 61 | HAND beside column at fold 10
+grow 62 76
+moon 77 82
+dive 83 83 | into the number 42
+strike 84 89 | strike MILLION, then THOUSAND
+creases 90 94
+collapse 95 97
+double 98 100 | once per "nothing"
+explode 101 105 | EVERYTHING
+shrink 106 113
+tip 114 118
+near 119 125 | block carries 7
+lastfold 126 127

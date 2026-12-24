@@ -1,0 +1,1 @@
+{"changes": [{"kind": "colour", "items": ["i9"], "how": "brown", "amount": "normal", "when": "whole", "word": null, "old": null, "text": null}], "assumed": "The red Lesotho shape on the map is the one meant, and darker was taken as the nearest dark colour, brown."}

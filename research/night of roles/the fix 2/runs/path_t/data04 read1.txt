@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "speed", "items": ["i14", "i28", "i30", "i32", "i42"], "how": "slower", "amount": "normal", "when": "whole", "word": null, "old": null, "text": null} ], "assumed": "The note means the unit-block piles that fall or rise into place, so I slowed those."}

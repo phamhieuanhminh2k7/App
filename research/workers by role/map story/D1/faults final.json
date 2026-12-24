@@ -1,0 +1,58 @@
+{
+ "faults": [
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "distance",
+   "text": "ONE OVER THE OTHER: thing 10 (measure \"8,800 km\") and thing 2 (dot \"Lisbon\") at 4.0 s"
+  },
+  {
+   "kind": "tool: UNDER THE SUBTITLES",
+   "owner": "stops",
+   "text": "UNDER THE SUBTITLES: thing 3 (dot \"Cape of Good Hope\") at 12.2 s (x 456-894, y 1143-1195; the subtitles take y 1180-1320)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "stops",
+   "text": "CUT OFF: thing 2 (dot \"Lisbon\") at 14.3 s runs over the edge of the picture (x 164-319, y 114-165; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "stops",
+   "text": "CUT OFF: thing 3 (dot \"Cape of Good Hope\") at 17.2 s runs over the edge of the picture (x -14-424, y 1154-1205; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+   "owner": "camera",
+   "text": "THE MAP IS EMPTY from 0.0 to 1.5 s: nothing you put on it (line, paint, dot, label) is in the picture; the camera looks at the wrong place"
+  },
+  {
+   "kind": "tool: BEHIND THE SUBTITLES",
+   "owner": "stops",
+   "text": "BEHIND THE SUBTITLES: thing 3 (dot \"Cape of Good Hope\") at 12.3 s lies at y 1223"
+  },
+  {
+   "kind": "camera does not show what is spoken",
+   "owner": "camera",
+   "text": "at 12.1 s the narrator speaks of the Cape at [18.47,-34.36], but it is at x 675, y 1222, outside the picture's free area (x 60-1020, y 120-1150); the camera there is wide 8972 km"
+  },
+  {
+   "kind": "the moving ship is out of the picture",
+   "owner": "camera",
+   "text": "the ship is outside the picture for 2.5 s of its way, first at 10.5 s"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 8972,
+   "x": 675,
+   "y": 1222
+  },
+  {
+   "t": 13.1,
+   "wide": 8874,
+   "x": 674,
+   "y": 1227
+  }
+ ]
+}

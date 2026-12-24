@@ -1,0 +1,73 @@
+```javascript
+// Food and thermostat parts only. Other workers draw the rest of the scene.
+function draw(g, t) {
+  const f = S.geo.food;
+  const th = S.geo.thermostat;
+
+  // The warm bowl of soup inside the fridge. Steam rises while it gives its heat away (line 2).
+  const steamK = ramp(t, line(2).s, line(2).e);
+  const steamFade = 1 - ramp(t, line(2).e, line(2).e + 2);
+  const steamAlpha = Math.max(0, steamK * steamFade);
+
+  g.at({ id: "food" }, g => {
+    // Bowl body: bottom half of a wide round bowl with a flat rim.
+    const bowl = [];
+    for (let i = 0; i <= 16; i++) {
+      const a = (i / 16) * Math.PI;
+      bowl.push([f.x - 150 * Math.cos(a), f.y + 10 + 70 * Math.sin(a)]);
+    }
+    g.shape([[f.x - 150, f.y - 40], ...bowl, [f.x + 150, f.y - 40]], {
+      fill: ["#f4f6f8", "#d9dee3"],
+      soft: true
+    });
+
+    // Soup surface, warm orange.
+    g.oval(f.x, f.y - 40, 280, 44, { fill: [light(S.col.food), S.col.food] });
+
+    // Soup chunks so the warm food reads clearly.
+    g.circle(f.x - 60, f.y - 42, 14, { fill: "#c96b2c" });
+    g.circle(f.x + 40, f.y - 38, 11, { fill: "#c96b2c" });
+    g.circle(f.x + 5, f.y - 46, 9, { fill: "#f3c27a" });
+
+    // Steam: wavy lines rising from the soup, orange-red for warmth.
+    if (steamAlpha > 0) {
+      const col = `rgba(232,80,46,${steamAlpha.toFixed(3)})`;
+      for (let i = -1; i <= 1; i++) {
+        const x0 = f.x + i * 70;
+        const wob = wave(t, 1.2, 14);
+        g.line(
+          [
+            [x0, f.y - 70],
+            [x0 + wob, f.y - 110],
+            [x0 - wob, f.y - 150]
+          ],
+          { w: 10, color: col, soft: true }
+        );
+      }
+    }
+  });
+
+  // Thermostat on the inside wall. Its dial turns cold-to-warm; the light shows the compressor state.
+  const on = S.on(t);
+  const needle = on ? 50 : -50;
+  const lightCol = on ? S.col.hot : S.col.cold;
+
+  g.at({ x: th.x, y: th.y, id: "thermostat" }, g => {
+    g.rect(0, 0, th.w, th.h, { fill: ["#ffffff", "#e6eaee"], round: 14 });
+    g.circle(0, -20, 42, { fill: "#fafafa", line: 6, color: S.col.text });
+
+    // Needle on the dial.
+    const rad = (needle - 90) * Math.PI / 180;
+    g.line(
+      [
+        [0, -20],
+        [Math.cos(rad) * 34, -20 + Math.sin(rad) * 34]
+      ],
+      { w: 8, color: S.col.black }
+    );
+
+    // Status light: blue while cooling, orange-red while the compressor runs.
+    g.circle(0, 58, 14, { fill: lightCol });
+  });
+}
+```

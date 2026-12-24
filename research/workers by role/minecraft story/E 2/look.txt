@@ -1,0 +1,1 @@
+no: map: Clear the raised grass blocks at y=-60 along everyone's paths (near z=1, 2 and 7) so all four walk on flat ground instead of starting or passing inside blocks.

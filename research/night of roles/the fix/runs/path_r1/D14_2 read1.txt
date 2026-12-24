@@ -1,0 +1,1 @@
+{"changes": [{"kind": "idea", "target": "thing", "name": "paper", "moments": [13], "how": null, "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "The user dislikes the paper picture at this moment and wants a different picture for it, since the note names no specific change."}

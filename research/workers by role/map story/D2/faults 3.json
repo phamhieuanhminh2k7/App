@@ -1,0 +1,93 @@
+{
+ "faults": [
+  {
+   "kind": "tool: THE START is empty",
+   "owner": "all",
+   "text": "THE START is empty: something has to appear or move in the first second"
+  },
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "stops",
+   "text": "ONE OVER THE OTHER: thing 5 (dot \"Calicut\") and thing 8 (label \"India\") at 3.6 s"
+  },
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "distance",
+   "text": "ONE OVER THE OTHER: thing 10 (measure \"8,800 km\") and thing 2 (dot \"Lisbon\") at 4.0 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "stops",
+   "text": "CUT OFF: thing 5 (dot \"Calicut\") at 7.4 s runs over the edge of the picture (x 895-1075, y 773-824; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "names",
+   "text": "CUT OFF: thing 8 (label \"India\") at 7.6 s runs over the edge of the picture (x 901-1089, y 630-695; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "stops",
+   "text": "CUT OFF: thing 2 (dot \"Lisbon\") at 9.5 s runs over the edge of the picture (x 372-527, y 12-64; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "names",
+   "text": "CUT OFF: thing 7 (label \"Atlantic\") at 9.8 s runs over the edge of the picture (x -76-154, y 283-335; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: UNDER THE SUBTITLES",
+   "owner": "stops",
+   "text": "UNDER THE SUBTITLES: thing 3 (dot \"Cape of Good Hope\") at 13.8 s (x 189-627, y 1124-1175; the subtitles take y 1180-1320)"
+  },
+  {
+   "kind": "tool: TOO LOW",
+   "owner": "stops",
+   "text": "TOO LOW: thing 3 (dot \"Cape of Good Hope\") at 15.0 s (x 202-640, y 1330-1382): phones cover this part with buttons"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "stops",
+   "text": "CUT OFF: thing 3 (dot \"Cape of Good Hope\") at 17.2 s runs over the edge of the picture (x 14-452, y 1405-1457; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "stops",
+   "text": "CUT OFF: thing 4 (dot \"Malindi\") at 17.2 s runs over the edge of the picture (x 18-198, y 1019-1071; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+   "owner": "camera",
+   "text": "THE MAP IS EMPTY from 0.0 to 1.5 s: nothing you put on it (line, paint, dot, label) is in the picture; the camera looks at the wrong place"
+  },
+  {
+   "kind": "camera does not show what is spoken",
+   "owner": "camera",
+   "text": "at 9.6 s the narrator speaks of the Atlantic at [-22,-8], but it is at x 15, y 560, outside the picture's free area (x 60-1020, y 120-1150); the camera there is wide 5993 km"
+  },
+  {
+   "kind": "name at a wrong place",
+   "owner": "names",
+   "text": "the label India at [68.0,22.0] is not on India"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "stops",
+   "text": "thing 3 (dot \"Cape of Good Hope\") lies on the subtitles at 13.9 s (y 1155-1207)"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 5830,
+   "x": 518,
+   "y": 791
+  },
+  {
+   "t": 13.1,
+   "wide": 5766,
+   "x": 251,
+   "y": 900
+  }
+ ]
+}

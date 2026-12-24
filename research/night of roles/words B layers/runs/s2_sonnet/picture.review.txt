@@ -1,0 +1,1 @@
+{"faults":[{"phrase":13,"task":"pick","what":"Show the '?' mark on the 'bread' paper beforehand, then change it into a check on 'warm'. The entry gives only the check, with no '?' state shown first."}]}

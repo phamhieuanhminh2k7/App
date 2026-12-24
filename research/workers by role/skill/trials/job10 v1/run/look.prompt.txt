@@ -1,0 +1,18 @@
+THE ORDER: subtitle cards for a short video. Each card 1 to 4 words with start and end, at most one stressed word per sentence, the stressed words carry the point. The video ends at 19.5.
+THE RESULT, one card per line: start end "text" [stressed word]. Code already checked word order, lengths and overlaps.
+0.2 1.8 "So here's the thing." [thing]
+1.8 3.6 "Nobody reads the manual." [manual]
+3.9 4.9 "Not once." [once]
+5.0 6.7 "I checked forty houses" []
+6.7 8.1 "and found thirty-nine" []
+8.1 9.9 "manuals still sealed." [sealed]
+10.3 11.2 "One was under" []
+11.2 12.1 "a plant." [plant]
+12.6 13.5 "The plant was" []
+13.5 14.6 "doing great." [great]
+15.2 16.6 "Read the manual," []
+16.6 18.1 "or buy a plant." [buy]
+18.4 19.4 "Your call." [call]
+Say no only for what a viewer would notice as wrong. Name the one most important change.
+Roles: cards (where cards begin and end), stress (which word is stressed), holds (whether a card stays until the next).
+Answer only {"ok":true} or {"ok":false,"role":"...","change":"..."}

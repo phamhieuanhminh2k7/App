@@ -1,0 +1,87 @@
+{
+ "source": "Our World in Data, from IEA",
+ "hero": "nor",
+ "beats": [
+  {
+   "line": 1,
+   "paper": "night",
+   "title": "New cars in *Norway*",
+   "picture": {
+    "kind": "number",
+    "value": "nor.2025",
+    "unit": "%",
+    "note": "of new cars sold in 2025 had a plug",
+    "say": "ninety-seven"
+   }
+  },
+  {
+   "line": 2,
+   "paper": "cream",
+   "title": "Rewind *Norway*",
+   "picture": {
+    "kind": "line",
+    "hero": "nor",
+    "unit": "%",
+    "top": 100,
+    "stops": [
+     {
+      "year": 2011,
+      "on": "one point four",
+      "keep": true
+     },
+     {
+      "year": 2019,
+      "on": "fifty-six",
+      "keep": true
+     },
+     {
+      "year": 2020,
+      "on": "seventy-five",
+      "keep": true
+     }
+    ]
+   }
+  },
+  {
+   "line": 3,
+   "paper": "cream",
+   "title": "Then came\nthe *climb*",
+   "picture": "same"
+  },
+  {
+   "line": 4,
+   "paper": "ice",
+   "title": "The same year,\nelsewhere",
+   "picture": {
+    "kind": "columns",
+    "unit": "%",
+    "bars": [
+     {
+      "name": "Norway",
+      "value": "nor.2025",
+      "on": "ninety-seven",
+      "hero": true
+     },
+     {
+      "name": "China",
+      "value": "chn.2025",
+      "on": "fifty-three",
+      "rival": true
+     },
+     {
+      "name": "World",
+      "value": "wrl.2025",
+      "on": "twenty-five",
+      "nth": 2
+     }
+    ]
+   }
+  },
+  {
+   "line": 5,
+   "paper": "ice",
+   "title": "*Norway* stands apart",
+   "picture": "same"
+  }
+ ]
+}

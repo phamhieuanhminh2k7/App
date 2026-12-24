@@ -1,0 +1,2 @@
+- second 3.0 [guards] guard1: cannot walk h_mid->o_desk by second 3.0: earliest possible arrival is 3.6
+- second 48.0 [show] lookout: line 11: lookout is not on screen from second 48.0 to 49.8

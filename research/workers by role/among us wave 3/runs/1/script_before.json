@@ -1,0 +1,253 @@
+{
+ "map": {
+  "rooms": [
+   {
+    "name": "LAB",
+    "col": 0,
+    "row": 0,
+    "props": [
+     "console",
+     "screen"
+    ]
+   },
+   {
+    "name": "STORE",
+    "col": 1,
+    "row": 0,
+    "props": [
+     "crate",
+     "wires"
+    ]
+   },
+   {
+    "name": "ENGINE",
+    "col": 2,
+    "row": 0,
+    "props": [
+     "engine",
+     "tank"
+    ]
+   },
+   {
+    "name": "DOCK",
+    "col": 0,
+    "row": 1,
+    "props": [
+     "crate",
+     "table"
+    ]
+   },
+   {
+    "name": "BRIEFING",
+    "col": 1,
+    "row": 1,
+    "props": [
+     "table",
+     "screen"
+    ]
+   },
+   {
+    "name": "BRIDGE",
+    "col": 2,
+    "row": 1,
+    "props": [
+     "console",
+     "wires"
+    ]
+   },
+   {
+    "name": "OXYGEN",
+    "col": 0,
+    "row": 2,
+    "props": [
+     "plant",
+     "tank"
+    ]
+   },
+   {
+    "name": "GARDEN",
+    "col": 1,
+    "row": 2,
+    "props": [
+     "plant",
+     "bed"
+    ]
+   },
+   {
+    "name": "REACTOR",
+    "col": 2,
+    "row": 2,
+    "props": [
+     "reactor",
+     "engine"
+    ]
+   }
+  ],
+  "links": [
+   [
+    "LAB",
+    "STORE"
+   ],
+   [
+    "STORE",
+    "ENGINE"
+   ],
+   [
+    "DOCK",
+    "BRIEFING"
+   ],
+   [
+    "BRIEFING",
+    "BRIDGE"
+   ],
+   [
+    "OXYGEN",
+    "GARDEN"
+   ],
+   [
+    "GARDEN",
+    "REACTOR"
+   ],
+   [
+    "LAB",
+    "DOCK"
+   ],
+   [
+    "DOCK",
+    "OXYGEN"
+   ],
+   [
+    "STORE",
+    "BRIEFING"
+   ],
+   [
+    "BRIEFING",
+    "GARDEN"
+   ],
+   [
+    "ENGINE",
+    "BRIDGE"
+   ],
+   [
+    "BRIDGE",
+    "REACTOR"
+   ]
+  ],
+  "meeting": "BRIEFING"
+ },
+ "cast": {
+  "crew": [
+   {
+    "name": "DARA",
+    "colour": "blue"
+   },
+   {
+    "name": "KIT",
+    "colour": "green"
+   },
+   {
+    "name": "PIP",
+    "colour": "yellow"
+   },
+   {
+    "name": "OLLIE",
+    "colour": "purple"
+   },
+   {
+    "name": "NOVA",
+    "colour": "red"
+   }
+  ],
+  "impostor": "NOVA"
+ },
+ "beats": [
+  {
+   "do": "intro",
+   "say": "Red NOVA is the impostor!"
+  },
+  {
+   "do": "task",
+   "who": "DARA",
+   "room": "DOCK",
+   "say": "Crew spreads out to work"
+  },
+  {
+   "do": "task",
+   "who": "KIT",
+   "room": "STORE",
+   "say": ""
+  },
+  {
+   "do": "task",
+   "who": "PIP",
+   "room": "LAB",
+   "say": ""
+  },
+  {
+   "do": "task",
+   "who": "OLLIE",
+   "room": "BRIDGE",
+   "say": "Task bar fills"
+  },
+  {
+   "do": "lights",
+   "say": "The lights go out!"
+  },
+  {
+   "do": "kill",
+   "victim": "KIT",
+   "room": "OXYGEN",
+   "say": "In the dark, red NOVA strikes"
+  },
+  {
+   "do": "find",
+   "by": "PIP",
+   "say": "Lights on. PIP finds KIT's body"
+  },
+  {
+   "do": "meeting",
+   "say": "Emergency meeting called"
+  },
+  {
+   "do": "votes",
+   "votes": [
+    [
+     "DARA",
+     "PIP"
+    ],
+    [
+     "PIP",
+     "DARA"
+    ],
+    [
+     "OLLIE",
+     "DARA"
+    ],
+    [
+     "NOVA",
+     "DARA"
+    ]
+   ],
+   "say": "Votes: DARA is suspected"
+  },
+  {
+   "do": "eject",
+   "who": "DARA",
+   "say": "DARA was not the impostor"
+  },
+  {
+   "do": "calm",
+   "say": "Still one red killer aboard"
+  },
+  {
+   "do": "kill",
+   "victim": "OLLIE",
+   "room": "ENGINE",
+   "say": "Red NOVA strikes again"
+  },
+  {
+   "do": "end",
+   "say": "The impostor NOVA wins!"
+  }
+ ]
+}

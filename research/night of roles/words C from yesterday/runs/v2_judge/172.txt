@@ -1,0 +1,3 @@
+The second choice works about as well. "Doubling does" is a short, readable phrase, and the two-line layout is no harder to follow than the three-line one. Its only cost is that "does" appears together with "doubling" at word 93, about one word early, which is a fraction of a second and barely noticeable. The first choice gives "doubling" its own line for emphasis, but that emphasis is a stylistic preference, not a clarity requirement.
+
+SENSIBLE

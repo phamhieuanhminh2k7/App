@@ -1,0 +1,17 @@
+[
+ {
+  "type": "word not on its second",
+  "screen": 2,
+  "text": "screen 2: 'Tomorrow,' appears at frame 53, is spoken at 62"
+ },
+ {
+  "type": "word not on its second",
+  "screen": 7,
+  "text": "screen 7: 'On' appears at frame 339, is spoken at 348"
+ },
+ {
+  "type": "word not on its second",
+  "screen": 10,
+  "text": "screen 10: 'It' appears at frame 542, is spoken at 551"
+ }
+]

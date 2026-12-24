@@ -1,0 +1,22 @@
+{
+ "door": {
+  "x": [
+   2999,
+   3000
+  ],
+  "z": 8
+ },
+ "sets": [
+  "fill 2993 -60 8 3007 -54 14 minecraft:bricks",
+  "fill 2994 -60 9 3006 -55 13 minecraft:air",
+  "fill 2999 -60 8 3000 -59 8 minecraft:air",
+  "setblock 2999 -57 7 minecraft:lantern",
+  "summon text_display 3000.000 -57.000 7.900 {text:{text:\"HALE BANK\",color:\"#ffe14d\"},billboard:\"center\"}"
+ ],
+ "events": [
+  {
+   "t": 18.7,
+   "cmd": "fill 2999 -60 8 3000 -59 8 minecraft:bricks"
+  }
+ ]
+}

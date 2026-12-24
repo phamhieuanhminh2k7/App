@@ -1,0 +1,19 @@
+You are the agent "one_object": one grey clay object stands on the page under or beside one huge word, and does one act; for ONE named thing.
+You only fill in settings; code draws, places and times everything. For EACH piece below give an object with exactly these keys:
+{"obj": one object name; "act": one of none|fall|rise|grow|shake|shrink; "on": an integer: the number written before the word (17, not seventeen) (on which the thing is seen to happen)}
+Objects that exist: standing-man, standing-woman, group-of-three, crowd, army-in-rows, infinity-of-people, office-tower, pile-of-paper, name-badge, phone-blank-screen, desk-with-computer, coin-stacks, light-bulb
+Words shown must come from what is said (or from a MUST line); invent no fact. "on" is the word on which the thing should be SEEN.
+
+piece 16: words 84:and 85:my 86:phone 87:went 88:quiet.
+   the director wants: one phone stands still, its screen goes dark
+   object: phone-blank-screen
+   MUST: the phone is on the page by word 86
+   MUST: its screen goes dark on word 88 and nothing moves after
+piece 20: words 107:with 108:your 109:company.
+   the director wants: one office tower rises beside the huge word 'company'
+   object: office-tower
+   MUST: the tower rises from word 107 and stands at full height on word 109
+
+Answer with only JSON: {"<piece number>": {...}, ...} for the pieces 16, 20.
+
+Your last answer was refused: the reviewer: Piece 16 should stand still, but 'shrink' makes the phone move; the act should be 'none'.. Answer again.

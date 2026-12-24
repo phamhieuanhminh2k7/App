@@ -1,0 +1,289 @@
+[
+ {
+  "id": "hat-beanie",
+  "section": "clothes",
+  "what": "a woollen cap",
+  "looks": "Blue knitted cap with ribbed lines, light blue folded band and pale bobble on top.",
+  "mood": [
+   "cosy",
+   "wintry"
+  ],
+  "words": [
+   "toque",
+   "bobble",
+   "winter",
+   "knit",
+   "warm",
+   "ski"
+  ],
+  "fits": "cold weather, falling snow or outdoor winter scenes",
+  "not_for": "summer heat or formal indoor scenes",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1700, h: 1300, turn: .3, hat: (g, w) => beanie(g, w), face: { mood: \"happy\" } });"
+  },
+  "size": {
+   "place": "man stands on y 1700, 1300 high; hat spans x 300 to 795, y 310 to 650, face near (540, 820)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "the colour is the last number given",
+  "picture": "pictures/hat-beanie.jpg",
+  "bytes": 11567,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "hat-straw",
+  "section": "clothes",
+  "what": "a straw hat",
+  "looks": "Wide flat-brimmed yellow woven-style hat with low round crown and red band.",
+  "mood": [
+   "sunny",
+   "rustic"
+  ],
+  "words": [
+   "summer",
+   "farmer",
+   "gardener",
+   "boater",
+   "beach",
+   "sun",
+   "countryside"
+  ],
+  "fits": "farming, gardening, summer holidays and bright sunny days",
+  "not_for": "winter, rain or office scenes",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1700, h: 1300, turn: .3, hat: (g, w) => strawHat(g, w), face: { mood: \"happy\" } });"
+  },
+  "size": {
+   "place": "man stands on y 1700, 1300 high; hat spans x 195 to 895, y 425 to 680, face near (540, 830)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "the colour is the last number given",
+  "picture": "pictures/hat-straw.jpg",
+  "bytes": 11684,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "hat-top",
+  "section": "clothes",
+  "what": "a black top hat",
+  "looks": "Tall dark navy cylinder hat with flat wide brim and red band.",
+  "mood": [
+   "formal",
+   "old-fashioned"
+  ],
+  "words": [
+   "magician",
+   "gentleman",
+   "tycoon",
+   "cylinder",
+   "vintage",
+   "wealthy",
+   "showman"
+  ],
+  "fits": "magic acts, old-time stories or a rich character",
+  "not_for": "modern, casual or sporty scenes",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1700, h: 1300, turn: .3, hat: (g, w) => topHat(g, w), face: { mood: \"happy\" } });"
+  },
+  "size": {
+   "place": "man stands on y 1700, 1300 high; hat spans x 270 to 820, y 305 to 655, face near (540, 830)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "the colour is the last number given",
+  "picture": "pictures/hat-top.jpg",
+  "bytes": 10916,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "hat-helmet",
+  "section": "clothes",
+  "what": "a yellow safety helmet",
+  "looks": "Yellow rounded hard hat with a raised central ridge and flat front rim.",
+  "mood": [
+   "safe",
+   "industrious"
+  ],
+  "words": [
+   "hardhat",
+   "builder",
+   "construction",
+   "worker",
+   "engineer",
+   "site",
+   "protection"
+  ],
+  "fits": "building sites, repair jobs and pieces of safety advice",
+  "not_for": "cycling, battles or sports scenes",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1700, h: 1300, turn: .3, hat: (g, w) => helmet(g, w), face: { mood: \"happy\" } });"
+  },
+  "size": {
+   "place": "man stands on y 1700, 1300 high; hat spans x 290 to 835, y 375 to 655, face near (540, 830)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "the colour is the last number given",
+  "picture": "pictures/hat-helmet.jpg",
+  "bytes": 11838,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "scarf",
+  "section": "clothes",
+  "what": "a red scarf that moves in the wind",
+  "looks": "Red neck wrap with pale stripes, one short tail hanging down the chest.",
+  "mood": [
+   "cosy",
+   "wintry"
+  ],
+  "words": [
+   "muffler",
+   "neckwear",
+   "winter",
+   "warm",
+   "wool",
+   "cold",
+   "accessory"
+  ],
+  "fits": "cold or windy outdoor scenes in autumn and winter",
+  "not_for": "the tail shows no wind as a still",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1700, h: 1300, turn: .3, scarf: \"#d9534a\", face: { mood: \"happy\" } });"
+  },
+  "size": {
+   "place": "man stands on y 1700, 1300 high; scarf spans x 375 to 690, y 865 to 1100, face near (540, 730)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "the colour is the last number given",
+  "picture": "pictures/scarf.jpg",
+  "bytes": 11262,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "hold-notepad",
+  "section": "clothes",
+  "what": "a person who holds a notepad",
+  "looks": "Man holding a white lined pad with red top at his hip, puzzled frown.",
+  "mood": [
+   "thoughtful",
+   "studious"
+  ],
+  "words": [
+   "clipboard",
+   "notes",
+   "checklist",
+   "writing",
+   "list",
+   "reporter",
+   "survey"
+  ],
+  "fits": "note taking, checklists, inspections or doing an interview",
+  "not_for": "writing action; no pen, pad held low",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1600, h: 1100, turn: .4, face: { mood: \"think\" }, hold: g => notepad(g, 260) });"
+  },
+  "size": {
+   "place": "man stands on y 1600, 1100 high; pad x 580 to 820, y 1130 to 1420, face near (540, 780)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "the colour is the last number given",
+  "picture": "pictures/hold-notepad.jpg",
+  "bytes": 10398,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "hold-umbrella",
+  "section": "clothes",
+  "what": "a person under an umbrella",
+  "looks": "Small calm cartoon man in red shirt, facing right, under a wide purple umbrella whose dark pole runs behind his shoulder down to his hip.",
+  "mood": [
+   "calm",
+   "protected"
+  ],
+  "words": [
+   "rain",
+   "shelter",
+   "cover",
+   "weather",
+   "protection",
+   "insurance",
+   "shield",
+   "rainy"
+  ],
+  "fits": "Rain, shelter, being protected or insured against something.",
+  "not_for": "Close face acting: canopy hides his forehead; grip is unclear.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 700, turn: .4, face: { mood: \"calm\" }, hold: g => umbrella(g, 520) });"
+  },
+  "size": {
+   "place": "stands on y 1320, 850 high with umbrella, face near (540, 860)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "the colour is the last number given",
+  "picture": "pictures/hold-umbrella.jpg",
+  "bytes": 8435,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ }
+]

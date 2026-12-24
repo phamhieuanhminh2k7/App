@@ -1,0 +1,5 @@
+1. At second 2, the vertical 1080x1920 frame shows a white floor.
+2. A red ball is on the floor.
+3. A blue box is on the floor.
+4. The ball and the box are the two main objects in view.
+5. The sheet gives no detail on their positions or motion at this moment.

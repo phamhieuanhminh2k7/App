@@ -1,0 +1,11 @@
+MORE RULES OF THIS KIND, learned from judged videos (each from one video unless a second is named):
+- (v1) Before anyone uses a sighting against somebody, hold it against everything that speaker saw on screen: who saw the suspect leave while all was still in order cannot accuse him with it.
+- (v1) The culprit is found through a clue on screen that points to him or to a place, and a caption or a picture shows the searchers acting on it. Never let them walk into the right room by luck.
+- (v1) If the viewer has seen the wrongly accused one's alibi, that person says it at the meeting, and the others have a shown reason not to believe it.
+- (v1) The solution must not be readable the moment the second clue is shown: keep at least two people possible until the last third.
+- (v1) No stretch of more than 2 seconds without a caption: a silent walk is one beat, and never two silent beats in a row.
+- (v1) The last caption settles everyone: what happens to the culprit, and to whoever was thrown out wrongly. The culprit's motive is said or was shown.
+- (v2) The clue or alibi that clears somebody is shown as a picture and then said aloud to everybody at the meeting. Never a private remark.
+- (v2) When the last clue fits two people, the caption names both and the reason one of them is out, before the first vote.
+- (v1, v2) The culprit's want is shown or said before second 20, and the culprit is on screen at least twice before the meeting, doing something ordinary.
+- (v2) The ending must hurt or reward: never give the thrown-out culprit what they wanted.

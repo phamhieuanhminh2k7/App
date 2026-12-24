@@ -1,0 +1,73 @@
+{
+ "faults": [
+  {
+   "kind": "tool: ONE OVER THE OTHER",
+   "owner": "marks",
+   "text": "ONE OVER THE OTHER: thing 7 (measure \"8,800 km\") and thing 2 (dot \"Lisbon\") at 3.3 s"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 2 (dot \"Lisbon\") at 10.9 s runs over the edge of the picture (x 391-546, y 101-153; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CAMERA TOO FAST at 13.9 s",
+   "owner": "camera",
+   "text": "CAMERA TOO FAST at 13.9 s: it crosses 1.5 picture widths a second (at most 1.35): give the move more \"take\""
+  },
+  {
+   "kind": "tool: UNDER THE SUBTITLES",
+   "owner": "marks",
+   "text": "UNDER THE SUBTITLES: thing 3 (dot \"Cape Good Hope\") at 14.0 s (x 286-646, y 1230-1281; the subtitles take y 1180-1320)"
+  },
+  {
+   "kind": "tool: CAMERA TOO FAST at 14.1 s",
+   "owner": "camera",
+   "text": "CAMERA TOO FAST at 14.1 s: it crosses 1.5 picture widths a second (at most 1.35): give the move more \"take\""
+  },
+  {
+   "kind": "tool: TOO LOW",
+   "owner": "marks",
+   "text": "TOO LOW: thing 3 (dot \"Cape Good Hope\") at 14.1 s (x 230-591, y 1336-1388): phones cover this part with buttons"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 3 (dot \"Cape Good Hope\") at 17.6 s runs over the edge of the picture (x 7-368, y 1480-1532; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: CUT OFF",
+   "owner": "marks",
+   "text": "CUT OFF: thing 4 (dot \"Malindi\") at 17.7 s runs over the edge of the picture (x 11-192, y 921-972; the picture is 1080 x 1920, words belong inside x 40-1040, y 180-1150)"
+  },
+  {
+   "kind": "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+   "owner": "camera",
+   "text": "THE MAP IS EMPTY from 0.0 to 1.5 s: nothing you put on it (line, paint, dot, label) is in the picture; the camera looks at the wrong place"
+  },
+  {
+   "kind": "the moving ship is out of the picture",
+   "owner": "camera",
+   "text": "the ship is outside the picture for 4 s of its way, first at 9.25 s"
+  },
+  {
+   "kind": "words on the subtitles",
+   "owner": "marks",
+   "text": "thing 3 (dot \"Cape Good Hope\") lies on the subtitles at 14.0 s (y 1230-1281)"
+  }
+ ],
+ "fix": [
+  {
+   "t": 12.1,
+   "wide": 1993,
+   "x": 540,
+   "y": 800
+  },
+  {
+   "t": 13.1,
+   "wide": 1971,
+   "x": 540,
+   "y": 800
+  }
+ ]
+}

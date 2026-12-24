@@ -1,0 +1,14 @@
+THING: snowball | A fist-sized round snowball with one thin ring per day. Its forms: (A) bare ball 1 unit across; (B) the same ball with a hair-thin new skin, looking unchanged; (C) rolled once, a second ring and a short track of one oval link behind it; (D) three rings and a track of linked ovals; (E) 1.35 units with about thirty fine rings; (F) 1.35 units inside a dashed circle 3 units across; (G) a giant 37 units across with dense rings; (H) a cutaway showing each ring wrapped on the one inside; (I) the small ball A again, resting at the end of an unbroken chain of linked ovals in the snow. | snow | day-one snowball (10 cm)
+BESIDE: person=17
+1|percent|night|small|Bare ball (A) sits still; on "better" it gains a hair-thin skin (B) that can barely be seen; "+1%" printed tiny on it|-|punch percent
+2+3|Not|night|small|Ball (B) stays exactly as it is, unchanged and unremarked, through "friends"|-|strike friends
+4|nothing|night|small|Ball (B) rests; the new skin fades on "nothing" so it looks like (A)|-|lean nothing
+5+6|top|night|low|On "again" the ball rolls once, leaving one oval link; on "top" a second ring wraps over the first (C)|-|lift top
+7|again|night|low|On "again" it rolls once more: third ring, the links now joined behind it (D)|-|punch again
+8|third|blue|high|Ball rolls steadily and on "third" is visibly larger, 1.35 units, finely ringed (E); "+⅓" printed on it|-|lift third
+9|three|blue|left|Ball holds at (E); on "three" a dashed circle 3 units across appears round it (F) marked "3×", and the circle is crossed out|-|strike three
+10|thirty-seven|orange|full|Ball holds still at (E), then on "thirty-seven" swells to fill the picture, 37 units (G), with a person tiny beside it; "37×" printed huge on it|person|-
+11|grows|blue|left|The giant opens as a cutaway (H); on "grows" the rings light from the centre outward, each wrapped on the last|person|punch grows
+12|big|night|small|The giant is gone back to the small ball (A), alone, on "day"|-|strike big
+13|small|night|low|Small ball (A) rests; on "small" a soft hollow of snow cups it|-|lift small
+14|chain|night|low|On "chain" the track of linked ovals shows unbroken behind the small ball (I), then everything rests|-|-

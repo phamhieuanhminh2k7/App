@@ -1,0 +1,1 @@
+The shapes table for phrase 11 meets the director's line. It is a filling bar from 0 to 0.33, tied to 'third', so it fills to about one third and leaves the rest empty. No changes are needed.

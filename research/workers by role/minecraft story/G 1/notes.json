@@ -1,0 +1,14 @@
+{
+ "kind": "G",
+ "repaired_by": [
+  "camera"
+ ],
+ "verdict": "no: camera: In shot 4 (9.0-12.3 s), move the camera closer so Mara is clearly visible, with her purple dress and veil readable, while keeping Jonas queuing behind her in frame.",
+ "look_change_faults": [
+  1,
+  2
+ ],
+ "minutes": 1.8,
+ "job": "ok",
+ "fix_new_faults": 2
+}

@@ -1,0 +1,29 @@
+You are one worker in a team that makes a data-story video by writing small data files. You have no tools. Answer with ONE JSON object in the exact form asked, nothing before or after it.
+
+THE SHARED SHEET:
+SHARED FACTS
+
+Vertical video, about 20 s, 5 narrator lines, written text only.
+
+L1 0.3-4.0 s, 8-12 words. Cover. Says "ninety-seven" (Norway 2025). Picture: HUGE number 97, Norway.
+L2 4.3-9.0 s, 8-12 words. Says "one point four" (Norway 2011). Picture: line chart, pen stops at 2011.
+L3 9.3-13.0 s, 8-12 words. Says "twenty-two" (Norway 2015) and "seventy-five" (Norway 2020). Picture: line chart, pen stops at 2015 and 2020.
+L4 13.3-16.0 s, 6-9 words. Says "fifty-three" (China 2025). Picture: columns chart, Norway bar already at 97, China bar rises.
+L5 16.3-19.5 s, 6-9 words. Says "twenty-five" (World 2025). Picture: columns chart, World bar rises.
+
+Rules: 2-3.5 words per second in each line. Numbers are spelled as words. Lines do not overlap. Every number spoken is on screen at that moment, for the right country and year. Titles never state a number before the voice does.
+
+Colours: Norway strong green (#0B7A3B). China and World pale grey (#B8BEC6). Text dark (#1A1A1A). Background white.
+
+Names: Norway, China, World. "Plug" means electric or plug-in hybrid. Never say "fully electric" or anything about cars on the road.
+
+ALWAYS: every number a picture shows is SAID by the narrator, as words, in a line where that picture stands (each column's number too). A line has no digits: write "In twenty fifteen it was twenty-two."
+
+THE ONLY NUMBERS (percent of new cars sold that are electric):
+year nor chn wrl
+2011 1.4 0.034 0.072
+2015 22 1.1 0.68
+2019 56 5 2.7
+2020 75 5.7 4.4
+2025 97 53 25
+No other number may be said or shown. Never claim "fully electric"; this is cars SOLD, not cars on the road.

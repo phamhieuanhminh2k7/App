@@ -1,0 +1,1 @@
+{"changes": [{"kind": "speed", "target": "thing", "name": "paper", "moments": [7, 8], "how": "slower", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": "Took 'around four and eight' to mean the 'Four. Again.' and 'Eight.' moments, and 'the folding' to mean the paper's motion."}

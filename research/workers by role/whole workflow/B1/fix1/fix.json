@@ -1,0 +1,32 @@
+{
+ "looked": [
+  "fix:emph",
+  "fix:breaks",
+  "fix:stress",
+  "fix:beats",
+  "fix:money",
+  "fix-repair:pauses"
+ ],
+ "changed": [
+  "money"
+ ],
+ "named_by_code": [
+  "stress",
+  "emph",
+  "breaks",
+  "beats (events of line 3)",
+  "drawer money"
+ ],
+ "new_before_repair": [
+  "pauses:LENGTH"
+ ],
+ "calls": 6,
+ "dollars": 0.0049,
+ "seconds": 108.6,
+ "length": 60.0,
+ "words_that_moved": 134,
+ "events_moved": 0,
+ "new_faults": [],
+ "faults_before": 2,
+ "faults_after": 4
+}

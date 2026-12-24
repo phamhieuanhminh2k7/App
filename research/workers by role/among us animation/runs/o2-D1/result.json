@@ -1,0 +1,53 @@
+{
+ "faults_draft": [],
+ "repairs_making": [],
+ "faults_after_code": [],
+ "verdict": "OK",
+ "faults_made": [],
+ "faults_fix_first": [
+  {
+   "file": "paths.json",
+   "type": "kill room",
+   "msg": "at the kill t=9.5 red and blue must both be in power (red (330,1180), blue (430,1180))"
+  },
+  {
+   "file": "paths.json",
+   "type": "killer stays",
+   "msg": "red is still in power at the report t=13"
+  },
+  {
+   "file": "paths.json",
+   "type": "report far",
+   "msg": "at the report t=13 yellow (540,1300) must be in power within 220 of the body (430,1180)"
+  },
+  {
+   "file": "paths.json",
+   "type": "vent",
+   "msg": "red must walk to the power vent (1800,1100) and after the kill, before the report, have a key with jump:true at the engine vent (200,1100)"
+  }
+ ],
+ "code_says_look_again": [
+  "movement"
+ ],
+ "fix_looked_again": [
+  "map",
+  "movement",
+  "camera"
+ ],
+ "faults_fixed": [],
+ "make": {
+  "calls": 8,
+  "dollars": 0.10374,
+  "seconds": 497.7,
+  "manager_share": 0.63,
+  "max_input": 6665
+ },
+ "fix": {
+  "calls": 3,
+  "dollars": 0.03445,
+  "seconds": 319.7,
+  "manager_share": 0.0,
+  "max_input": 8007
+ },
+ "set": "D"
+}

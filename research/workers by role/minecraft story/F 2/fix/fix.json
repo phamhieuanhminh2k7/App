@@ -1,0 +1,17 @@
+{
+ "looked": [
+  "direction",
+  "direction"
+ ],
+ "seconds": 54.0,
+ "faults_before": 1,
+ "faults_after": 2,
+ "new_faults": [
+  "line 4: jonas is too small in the picture (camera too far)"
+ ],
+ "applied": false,
+ "keys_changed": [
+  "actors",
+  "shots"
+ ]
+}

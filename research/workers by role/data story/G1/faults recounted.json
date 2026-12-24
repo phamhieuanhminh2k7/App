@@ -1,0 +1,15 @@
+{
+ "first": [
+  {
+   "k": "kit",
+   "t": "beat 4: \"on\": 'twenty-five' is said 2 times here: say \"line\" or \"nth\""
+  }
+ ],
+ "final": [],
+ "fixed": [
+  {
+   "k": "kit",
+   "t": "8.9-8.9 s: '56%' stands for only 0.3 s"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+```js
+function draw(g, t) {
+  const tank = S.geo.tank;
+  const shape = [[tank.x0, tank.y0], [tank.x1, tank.y0], [tank.x1, tank.y1], [tank.x0, tank.y1]];
+  g.at({ id: "tankwater" }, g => {
+    level(g, shape, { k: S.tankK(t), color: S.col.water });
+  });
+}
+```

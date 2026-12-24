@@ -1,0 +1,11 @@
+{"title": "Arrows that stick", "start": "https://excalidraw.com/", "stage": [700, 770], "ready": "canvas.interactive", "pointer": [560, 640],
+ "open": {"say": "Move a box, and the arrow comes along. Free, and no account. Here is how.", "show": 7},
+ "steps": [
+  {"say": "On *Excalidraw*, press ^R on your keyboard for a rectangle.", "do": "keys", "keys": "R", "see": {"js": "document.querySelector('[data-testid=toolbar-rectangle]').getAttribute('aria-pressed')=='true'"}, "look": "all"},
+  {"say": "Hold the mouse button and ^drag to draw your first box.", "do": "drag", "at": "canvas.interactive", "point": [0.143, 0.39], "by": [170, 110], "near": "all", "look": "all", "see": {"js": "JSON.parse(localStorage.getItem('excalidraw')||'[]').length==1"}},
+  {"say": "Press ^R once more.", "do": "keys", "keys": "R", "see": {"js": "document.querySelector('[data-testid=toolbar-rectangle]').getAttribute('aria-pressed')=='true'"}, "look": "all"},
+  {"say": "And ^draw a second box beside it, about the same size.", "do": "drag", "at": "canvas.interactive", "point": [0.614, 0.39], "by": [170, 110], "near": "all", "look": "all", "see": {"js": "JSON.parse(localStorage.getItem('excalidraw')||'[]').length==2"}},
+  {"say": "Now press ^A, that is the arrow.", "do": "keys", "keys": "A", "see": {"js": "document.querySelector('[data-testid=toolbar-arrow]').getAttribute('aria-pressed')=='true'"}, "look": "all"},
+  {"say": "Start at the edge of one box and ^pull to the edge of the other.", "do": "drag", "at": "canvas.interactive", "point": [0.392, 0.461], "by": [152, 0], "near": "all", "look": "all", "see": {"js": "JSON.parse(localStorage.getItem('excalidraw')||'[]').some(e=>e.type=='arrow'&&e.startBinding&&e.endBinding)"}},
+  {"say": "Take the second box by its line and ^move it. The arrow holds on to both.", "do": "drag", "at": "canvas.interactive", "point": [0.76, 0.532], "by": [-10, 190], "near": "all", "look": "all", "see": {"js": "JSON.parse(localStorage.getItem('excalidraw')||'[]').some(e=>e.type=='rectangle'&&e.y>420)"}}],
+ "end": {"say": "Change your plan as often as you like."}}

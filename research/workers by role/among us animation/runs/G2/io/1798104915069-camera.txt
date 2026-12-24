@@ -1,0 +1,46 @@
+### PROMPT
+YOUR ROLE: camera. You keep the CAMERA for the whole video.
+You write: shots.json.
+
+The files of others you build on:
+--- events.json ---
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":4.0,"t1":8.0}],
+ "kill":{"t":9.0,"killer":"red","victim":"blue"},
+ "report":{"t":12.6,"by":"yellow"},
+ "meeting":{"t":14.0,"room":"mess"},
+ "votes":[
+  {"t":15.0,"who":"green","for":"red"},
+  {"t":15.5,"who":"yellow","for":"red"},
+  {"t":16.0,"who":"purple","for":"red"},
+  {"t":16.5,"who":"red","for":"green"}
+ ],
+ "eject":{"t":17.5,"who":"red"}}
+
+--- route.json ---
+{"crew":[
+{"id":"red","moves":[{"leave":1.0,"arrive":3.8,"room":"power","dx":60,"dy":0},{"leave":9.6,"arrive":13.6,"room":"store","dx":100,"dy":60}]},
+{"id":"blue","moves":[{"leave":0.8,"arrive":3.4,"room":"power","dx":-60,"dy":0}]},
+{"id":"green","moves":[{"leave":0.8,"arrive":3.6,"room":"lab","dx":0,"dy":0}]},
+{"id":"yellow","moves":[{"leave":0.8,"arrive":4.6,"room":"engine","dx":0,"dy":0},{"leave":10.0,"arrive":12.4,"room":"power","dx":100,"dy":0}]},
+{"id":"purple","moves":[{"leave":0.8,"arrive":4.2,"room":"store","dx":-150,"dy":-100}]}
+]}
+
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: shots.json. No other text.
+### ANSWER
+=== FILE shots.json
+{"shots":[
+{"t":0,"look":"all"},
+{"t":1.0,"look":"all"},
+{"t":2.5,"look":["green"],"zoom":0.9},
+{"t":5.3,"look":["green"],"zoom":1.2},
+{"t":6.7,"look":["green"],"zoom":1.2},
+{"t":8.4,"look":["red","blue"],"zoom":1.3},
+{"t":9.8,"look":["red","blue"],"zoom":1.3},
+{"t":12.2,"look":["yellow","blue"],"zoom":1.3},
+{"t":13.3,"look":["yellow","blue"],"zoom":1.3},
+{"t":14.0,"look":["red","green","yellow","purple"],"zoom":0.9},
+{"t":17.5,"look":["green","yellow","purple"],"zoom":0.9},
+{"t":20.0,"look":["green","yellow","purple"],"zoom":0.9}
+]}

@@ -1,0 +1,52 @@
+{
+ "lines": [
+  {
+   "line": 1,
+   "claim": "2025 Norway: 97 percent of new cars sold have a plug.",
+   "refs": [
+    "nor.2025"
+   ]
+  },
+  {
+   "line": 2,
+   "claim": "In 2015, Norway: 22 percent of new cars sold had a plug.",
+   "refs": [
+    "nor.2015"
+   ]
+  },
+  {
+   "line": 3,
+   "claim": "By 2019, more than half; then nearly all by 2025.",
+   "refs": [
+    "nor.2019",
+    "nor.2025"
+   ]
+  },
+  {
+   "line": 4,
+   "claim": "China in 2025 reached 53 percent, far behind Norway.",
+   "refs": [
+    "nor.2025",
+    "chn.2025"
+   ]
+  },
+  {
+   "line": 5,
+   "claim": "The world, in 2025, lags further at 25 percent.",
+   "refs": [
+    "wrl.2025"
+   ]
+  }
+ ],
+ "never_say": [
+  "fully electric",
+  "electric cars on the road",
+  "cars in use or on the road",
+  "of every hundred",
+  "any number not in the table",
+  "any year value not listed in the table",
+  "percent figures for years other than 2015, 2019 and 2025",
+  "2011 or any value for 2011",
+  "anything about Norway before 2015"
+ ]
+}

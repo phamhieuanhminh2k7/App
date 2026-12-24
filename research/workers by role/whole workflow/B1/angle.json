@@ -1,0 +1,9 @@
+{
+ "hook": "Your savings can vanish tomorrow, and the people who take them are your neighbours.",
+ "mia": [
+  "Mia deposits 100 at the bank, keeping 10 as cash and lending 90 out.",
+  "She hears a rumour that the bank may not have enough money, and joins a long queue.",
+  "Others see her queue, copy her, and she walks home with the state's insurance and central bank cash as proof that fear was the only danger."
+ ],
+ "payoff": "The real danger was fear itself, and insurance plus a central bank means Mia can walk home safe."
+}

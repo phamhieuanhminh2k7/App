@@ -1,0 +1,771 @@
+{
+ "title": "Forty-two folds",
+ "times": "../../../../kinds by skill/words on screen/remake/times.json",
+ "code": "pieces.py",
+ "look": {
+  "font": "impact",
+  "lead": 1,
+  "accent": "accent",
+  "ground": "blue",
+  "text": "paper",
+  "colours": {
+   "paper": "#F2EEE6",
+   "ink": "#12131A",
+   "accent": "#FFD23F",
+   "blue": "#1E37D8",
+   "night": "#0D0F1C"
+  }
+ },
+ "screens": [
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "blue",
+   "text": "ink",
+   "lines": [
+    {
+     "say": "*Take*",
+     "xy": [
+      540,
+      382
+     ],
+     "size": 205
+    },
+    {
+     "say": "a sheet of",
+     "xy": [
+      540,
+      558
+     ],
+     "size": 170
+    },
+    {
+     "say": "paper.",
+     "xy": [
+      540,
+      700
+     ],
+     "size": 100,
+     "painted": true
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "blue",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "It is",
+     "xy": [
+      540,
+      415
+     ],
+     "size": 170
+    },
+    {
+     "say": "*nothing.*",
+     "xy": [
+      540,
+      1340
+     ],
+     "size": 239
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "blue",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "A tenth",
+     "xy": [
+      540,
+      415
+     ],
+     "size": 110
+    },
+    {
+     "say": "of a millimetre.",
+     "xy": [
+      540,
+      1340
+     ],
+     "size": 110
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "blue",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "Now fold it.",
+     "xy": [
+      540,
+      1227
+     ],
+     "size": 151
+    },
+    {
+     "say": "Two",
+     "xy": [
+      540,
+      700
+     ],
+     "size": 100,
+     "painted": true
+    },
+    {
+     "say": "*layers.*",
+     "xy": [
+      540,
+      1377
+     ],
+     "size": 151
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "blue",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "*Fold* again.",
+     "xy": [
+      540,
+      1227
+     ],
+     "size": 151
+    },
+    {
+     "say": "Four.",
+     "xy": [
+      540,
+      700
+     ],
+     "size": 100,
+     "painted": true
+    },
+    {
+     "say": "Again.",
+     "xy": [
+      540,
+      1377
+     ],
+     "size": 151
+    },
+    {
+     "say": "Eight.",
+     "xy": [
+      540,
+      700
+     ],
+     "size": 100,
+     "painted": true
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "blue",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "Every fold",
+     "xy": [
+      540,
+      1202
+     ],
+     "size": 90
+    },
+    {
+     "say": "*doubles* everything",
+     "xy": [
+      540,
+      1302
+     ],
+     "size": 90
+    },
+    {
+     "say": "before it.",
+     "xy": [
+      540,
+      1402
+     ],
+     "size": 90
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "blue",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "*Seven* folds:",
+     "xy": [
+      540,
+      881
+     ],
+     "size": 75
+    },
+    {
+     "say": "thick",
+     "xy": [
+      540,
+      700
+     ],
+     "size": 100,
+     "painted": true
+    },
+    {
+     "say": "as a",
+     "xy": [
+      540,
+      968
+     ],
+     "size": 75
+    },
+    {
+     "say": "finger.",
+     "xy": [
+      540,
+      700
+     ],
+     "size": 100,
+     "painted": true
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "blue",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "And here your",
+     "xy": [
+      540,
+      390
+     ],
+     "size": 146
+    },
+    {
+     "say": "hands",
+     "xy": [
+      540,
+      700
+     ],
+     "size": 100,
+     "painted": true
+    },
+    {
+     "say": "*give* up.",
+     "xy": [
+      540,
+      1350
+     ],
+     "size": 195
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "blue",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "The paper",
+     "xy": [
+      540,
+      390
+     ],
+     "size": 170
+    },
+    {
+     "say": "*fights* back.",
+     "xy": [
+      540,
+      1350
+     ],
+     "size": 166
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "blue",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "But numbers",
+     "xy": [
+      540,
+      446
+     ],
+     "size": 157
+    },
+    {
+     "say": "*never* get tired.",
+     "xy": [
+      540,
+      591
+     ],
+     "size": 132
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "blue",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "So keep *folding,*",
+     "xy": [
+      540,
+      1191
+     ],
+     "size": 131
+    },
+    {
+     "say": "in your head.",
+     "xy": [
+      540,
+      1342
+     ],
+     "size": 159
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "blue",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "*Ten:*",
+     "xy": [
+      540,
+      1206
+     ],
+     "size": 195
+    },
+    {
+     "say": "as wide as your",
+     "xy": [
+      540,
+      1362
+     ],
+     "size": 129
+    },
+    {
+     "say": "hand.",
+     "xy": [
+      540,
+      700
+     ],
+     "size": 100,
+     "painted": true
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "blue",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "*Twenty-three:*",
+     "xy": [
+      540,
+      1152
+     ],
+     "size": 119
+    },
+    {
+     "say": "taller than the",
+     "xy": [
+      540,
+      1272
+     ],
+     "size": 119
+    },
+    {
+     "say": "tallest",
+     "xy": [
+      540,
+      700
+     ],
+     "size": 100,
+     "painted": true
+    },
+    {
+     "say": "building",
+     "xy": [
+      540,
+      700
+     ],
+     "size": 100,
+     "painted": true
+    },
+    {
+     "say": "on Earth.",
+     "xy": [
+      540,
+      1392
+     ],
+     "size": 115
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "*Thirty:*",
+     "xy": [
+      540,
+      1189
+     ],
+     "size": 195
+    },
+    {
+     "say": "you are in",
+     "xy": [
+      540,
+      1362
+     ],
+     "size": 170
+    },
+    {
+     "say": "*space.*",
+     "xy": [
+      540,
+      390
+     ],
+     "size": 260
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "night",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "*Forty-two* folds,",
+     "xy": [
+      540,
+      1158
+     ],
+     "size": 104
+    },
+    {
+     "say": "and you have passed",
+     "xy": [
+      540,
+      1272
+     ],
+     "size": 100
+    },
+    {
+     "say": "the",
+     "xy": [
+      540,
+      1386
+     ],
+     "size": 119
+    },
+    {
+     "say": "*Moon.*",
+     "xy": [
+      690,
+      600
+     ],
+     "size": 210
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "paper",
+   "text": "ink",
+   "lines": [
+    {
+     "say": "Forty-two.",
+     "xy": [
+      540,
+      1078
+     ],
+     "size": 157
+    },
+    {
+     "say": "Not a million.",
+     "xy": [
+      540,
+      1231
+     ],
+     "size": 153,
+     "colour": "blue"
+    },
+    {
+     "say": "Not a thousand.",
+     "xy": [
+      540,
+      1373
+     ],
+     "size": 128
+    }
+   ],
+   "acts": [
+    {
+     "do": "strike",
+     "of": "million#1",
+     "at": "million#1+7",
+     "colour": "blue",
+     "by": 24
+    },
+    {
+     "do": "strike",
+     "of": "thousand#1",
+     "at": "thousand#1+7",
+     "colour": "blue",
+     "by": 24
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "paper",
+   "text": "ink",
+   "lines": [
+    {
+     "say": "That is what",
+     "xy": [
+      540,
+      890
+     ],
+     "size": 160
+    },
+    {
+     "say": "doubling does.",
+     "xy": [
+      540,
+      1038
+     ],
+     "size": 138,
+     "colour": "blue"
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "blue",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "It looks like",
+     "xy": [
+      540,
+      380
+     ],
+     "size": 167
+    },
+    {
+     "say": "*nothing,*",
+     "xy": [
+      540,
+      553
+     ],
+     "size": 174
+    },
+    {
+     "say": "nothing,",
+     "xy": [
+      540,
+      735
+     ],
+     "size": 170
+    },
+    {
+     "say": "nothing.",
+     "xy": [
+      540,
+      908
+     ],
+     "size": 170
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "blue",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "And then it is",
+     "xy": [
+      540,
+      385
+     ],
+     "size": 155
+    },
+    {
+     "say": "everything.",
+     "xy": [
+      540,
+      700
+     ],
+     "size": 100,
+     "painted": true
+    }
+   ],
+   "acts": [
+    {
+     "do": "colour",
+     "of": [
+      "and#1",
+      "then#1",
+      "it#1",
+      "is#1"
+     ],
+     "colour": "ink",
+     "at": "everything#1-2",
+     "over": 1
+    },
+    {
+     "do": "fade",
+     "of": [
+      "and#1",
+      "then#1",
+      "it#1",
+      "is#1"
+     ],
+     "at": "everything#1+20",
+     "over": 3
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "blue",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "So if your",
+     "xy": [
+      540,
+      367
+     ],
+     "size": 157
+    },
+    {
+     "say": "small thing",
+     "xy": [
+      540,
+      521
+     ],
+     "size": 157
+    },
+    {
+     "say": "still looks small,",
+     "xy": [
+      540,
+      664
+     ],
+     "size": 116
+    },
+    {
+     "say": "maybe it is *not*",
+     "xy": [
+      540,
+      1192
+     ],
+     "size": 139
+    },
+    {
+     "say": "failing.",
+     "xy": [
+      540,
+      1344
+     ],
+     "size": 170
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "blue",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "Maybe you are",
+     "xy": [
+      540,
+      427
+     ],
+     "size": 145
+    },
+    {
+     "say": "only on",
+     "xy": [
+      540,
+      582
+     ],
+     "size": 170
+    },
+    {
+     "say": "*fold* seven.",
+     "xy": [
+      540,
+      1342
+     ],
+     "size": 189
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "paint": "hero",
+   "ground": "blue",
+   "text": "paper",
+   "lines": [
+    {
+     "say": "Keep *folding.*",
+     "xy": [
+      540,
+      1342
+     ],
+     "size": 160
+    }
+   ]
+  }
+ ]
+}

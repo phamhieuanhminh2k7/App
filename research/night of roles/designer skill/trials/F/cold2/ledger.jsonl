@@ -1,0 +1,1 @@
+{"role": "leader", "model": "sonnet", "model_ids": ["claude-sonnet-5-6"], "in": 7581, "out": 16474, "cache_written": 0, "cache_read": 0, "dollars": 0.179902, "seconds": 117.8, "start": 1798121769.5, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}

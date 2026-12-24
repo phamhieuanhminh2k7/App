@@ -1,0 +1,49 @@
+# Wrong turns, as types (data story)
+
+(kept from 21:45 on 23 December 2026; times are local)
+
+1. **A table for the model video could not be filled as the model shows it.** The first plan was five bars (fifths) for "ideal" and "guess"; the pages read gave only the top fifth and the two poorest.
+   - Noticed: the reader of the morning wrote down what it did NOT find. Cost: nothing, because it was seen before drawing.
+   - Type: a form was chosen before it was known which facts exist for it.
+   - Prevents it: ask "which rows of the table does this picture need, and do I have each?" before choosing a picture. Here: three groups that the figures allow, and the sums written into the table.
+2. **A helper's result landed in a twin folder.** The reader wrote its page into the other "Tài liệu" (same look, accents stored differently), and said that a file it should read "was not there".
+   - Noticed: my command to print it said "no such file"; a search over the disk found it. Its own report did not see the contradiction. Cost: a few minutes; the page repeats what the first page already had.
+   - Type: two places with the same name; a missing input was taken as a fact instead of a sign of being in the wrong place.
+   - Prevents it: tell each worker WHICH tool to write with (not only "relative paths"); first step = list one file that must be there and stop if it is not.
+3. **A checker that said "no fault" was right about less than it seemed.** The first check compared letters only with letters: it passed numbers sticking out of bars, an old number under a new title, "46%" beside a dot at 43. All four test helpers found faults by looking that the check had passed.
+   - Cost: one or two films drawn again for each. Type: "no fault found" read as "no fault".
+   - Prevents it: the check says what it does NOT look at; the list of questions for the eye is written beside it.
+4. **A helper function accepted a wrong call in silence** (start later than end = a switch). Two workers lost a round to it, independently.
+   - Type: a shared tool forgives a wrong call. Prevents it: shared tools refuse and say how it should be. Done.
+5. **A name that fits two things**: a phrase said twice; the tool silently took the first, a camera started 8 s early. Type: an ambiguous reference resolved without a word. Prevents it: refuse and list the candidates. Done.
+6. **A counter showed its starting value as if it were a statement** ("32" under "Their guess", "59" under "The truth"). Three workers, independently, after the warning about old numbers was already written down.
+   - Type: a passing state of a machine is read by people as a claim. Prevents it: numbers are hidden until just before they land; built into the kit instead of written as a rule.
+7. **Two arrangements chosen without the way between them**: people walked through each other, coins crossed the headline, though the warning stood in the papers they had read. Type: only the ends of a movement were planned. Prevents it: stills from the MIDDLE of each movement come out by themselves (`story.py stills` does that).
+8. **The dear step ran before the cheap one had passed**: check and film in one command; a ten-minute film drawn with a known fault. Three workers. Type: expensive work started in parallel with its own test. Prevents it: the film command refuses or is given only after the check.
+9. **The second of every NUMBER was wrong, and nothing complained loudly.** The app's own word timing marked 34 of 131 words "not heard": the listener writes "100" where the script says "one hundred", and the words behind are spread evenly over the hole. The last sentence was squeezed into 2 seconds (it takes 4.3).
+   - Noticed: I printed the list of unheard words; they were all numbers. In a film about numbers they are the only words that matter. Cost: small, because seen before filming.
+   - Type: two honest tools with different ways of writing the same thing are compared letter by letter. Prevents it: bring both sides to one form first (here: the listener may not write digits); treat "x of y not matched" as a stop, not as a footnote.
+10. **My own repair of 9 ran for 15 minutes on the next voice and gave nothing.** It had taken under 2 minutes on the first. I called it "hanging"; a run that told its steps showed it was only starved: a large listening model, five guesses per word, a PC full of drawing programs. With the small model and one guess it took 46 seconds and heard 118 of 120 words.
+   - Noticed: by the processor time of the process, after waiting far too long; my first explanation (it repeats itself) was a guess and probably wrong. Cost: 25 minutes for everything behind it.
+   - Type: a cure proven once, on a quiet machine; and a cause believed before it was measured. Prevents it: a time limit on every step that waits; make a slow step tell where it is before explaining it; a second case before the word "solved".
+11. **The PC was full.** Several leads, each with helpers, each drawing with four to six processes: 1 GB of memory left, everything three times slower. Everybody kept to his own limit.
+   - Type: a shared thing with a limit per worker but none for the sum. Prevents it: one lock or one queue for the whole machine (the app has one: `safe.heavy`; helpers outside it do not use it).
+12. **An ornament told a lie.** My first example lit 84 little PEOPLE at the bottom because the figure was 84 COINS. Seen on the stills. Type: decoration made of data is data. Prevents it: ask of every repeated symbol what ONE of it stands for.
+13. **The names under the bars were invisible in every picture, and I looked at five sheets without seeing it.** The ground was painted over them. The check said "no fault" (the letters were drawn and written down, then covered). The first fresh cheap agent named it within minutes, also in my own example.
+   - Cost: one round of the skill test (that agent avoided bars altogether). Type: the maker sees what he meant; and a log of what was drawn is not what can be seen.
+   - Prevents it: a list of what must be visible, held against the picture by somebody who did not make it; checks that read the finished picture, not the intention.
+14. **A word after a pause was timed at the beginning of the pause** (0.7 to 0.9 s early). Found by a remaker who compared my word list with the silences in the sound; I had handed the list out as "the REAL seconds". Type: a measurement passed on as exact without a second instrument. Prevents it: check a few points with an independent measure (loudness). Built into `listen.py`.
+15. **An example was copied, its mistake too.** A cheap agent drew cars as little people, because the tool's default was "person". Type: a default is an instruction. Prevents it: the default must be the harmless choice.
+16. **Two rules that cannot both be kept** ("the cover's number has no word", "every number lands on its word"). Both cheap agents stopped at it and solved it differently. Type: rules written one by one, never read together. Prevents it: let a stranger follow all rules at once and report where they collide. Solved by a new thing in the tool (`say`), not by a third rule.
+17. **A tool line was never added because my command was refused when messages came in**, and I went on as if it had run. The next step failed at once with a clear sentence. Type: an interrupted step taken for a finished one. Prevents it: the next step checks what it needs, and says it (the app's engine does).
+18. **A story that goes back after its newest figure** (2001, 2026, 2001 again): all three remakes had a knot there. My script, not their pictures. Type: a fault of the order shows up as three faults of the work. Prevents it: when several workers fail at the same place, look at the order first.
+19. **A tool worked on for ever on an order that was wrong by a factor of a billion** (scale in billions, numbers in tonnes). It neither failed nor finished; the run said "working". Code had checked the order twice before and passed it.
+   - Noticed: a step that had taken 18 seconds the last time was still there after 90. Cost: 3 minutes, because somebody was watching; a sleeping owner would have lost the night. Type: units of two parts of an order never compared; work without a limit. Prevents it: refuse an order whose parts cannot belong together; every step gets a time limit taken from how long it usually needs.
+20. **An excuse meant for harmless things was used for the one thing it must not excuse**: the list "these digits need no source" took a typed percentage. Type: an exception without a boundary. Prevents it: write what an exception may NOT cover, and let code hold it.
+21. **A free rehearsal was called off while it waited in the queue for the machine, and the real run was started instead.** It went well, but the film step was then proven for the first time with paid work before it. Type: a skipped test excused by hurry. Prevents it: rehearse the last step alone first; it needs none of the others.
+22. **The rule "one check must pass" could not run on this PC, because real voices now lay in a folder that a test reads.** The test had only ever met an empty folder or the first PC's. Type: a test that depends on what happens to lie around. Prevents it: tests get folders of their own. (One word repaired in `tools/project_standin.py`.)
+
+23. **A dead program held the only key to the machine for 20 minutes.** The lock tells who holds it, but nobody asks whether he still lives. Four or more programs waited. Type: a lock without a sign of life. Prevents it: the one who waits looks whether the holder is still running (the lock already names its number).
+
+## The three that cost most, or would have
+9 (the numbers' seconds), 13 (invisible names nobody saw), 19 (working for ever). Common to all three: **every part said it was fine; only somebody who compared two parts, or looked at the result as a stranger, found it.**

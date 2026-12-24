@@ -1,0 +1,18 @@
+### PROMPT
+You are the manager. You see only this summary of the joined result, no picture.
+rooms: mess[700,100 600x450] lab[1400,100 500x450] power[100,1100 600x500] engine[1400,1100 500x500] store[100,100 500x500]; corridors 4
+task green 3-6.1; kill 9.4; report 13.2; meeting 14.8; eject 17.8
+red: 0s mess; 1.5s corridor; 2s store; 3.5s corridor; 5.5s power; 11s engine; 15s mess;
+blue: 0s mess; 2s corridor; 2.5s store; 4s corridor; 5.5s power;
+green: 0s mess; 2s corridor; 2.5s lab; 7s mess;
+yellow: 0s mess; 3s corridor; 4s store; 13s corridor; 14s power; 15s mess;
+purple: 0s mess; 4s corridor; 5s store; 13s corridor; 15s mess;
+camera: 0s(1000,850) z0.5 2.5s(1000,850) z0.5 3.5s(1600,300) z1 5.5s(1600,300) z1 7.4s(330,1300) z1 9.4s(330,1320) z1 10.6s(330,1320) z1 12s(360,1250) z1 13.2s(360,1250) z1 14.8s(1030,440) z1 20s(1030,440) z1
+labels: 9.6-11 "RED KILLED BLUE" y1600 | 13.4-14.7 "BODY FOUND" y1650 | 18-20 "RED WAS THE IMPOSTOR" y1500
+
+Faults code still finds:
+- [paths.json] at the report t=13.2 yellow (340,947) must be in power within 220 of the body (380,1320)
+
+Answer with one line: `OK`, or `ROLE <name>: <the one change it must make>` (roles: map, story, movement, show).
+### ANSWER
+ROLE movement: Change yellow's keys so that at t=13.2 yellow is already inside power within 220 of the body at (380,1320), for example at (380,1160). Move yellow's earlier keys sooner as needed (at most 500 units/s), and shift purple's keys to match so purple stays 80–300 from yellow from second 4 until the meeting.

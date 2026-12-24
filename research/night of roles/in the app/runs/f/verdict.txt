@@ -1,0 +1,17 @@
+{"fixed":[
+{"units":[1],"agent":"reader","lines":["Key word: \"night\"."]},
+{"units":[1],"agent":"picture","lines":["night_sky: the moon appears on \"night\"; it is NOT struck here."]},
+{"units":[4],"agent":"picture","lines":["book, open: its lines blur on \"blur\", not on an earlier word; it does not close."]},
+{"units":[6],"agent":"reader","lines":["Key word: \"leaks\"; loud."]},
+{"units":[8],"agent":"reader","lines":["Key word: \"Ebbinghaus\", not \"own\" or \"memory\"."]},
+{"units":[13],"agent":"reader","lines":["Key word: \"third\"; \"only about\" stays readable."]},
+{"units":[14],"agent":"reader","lines":["Key word: \"split\"; loud."]},
+{"units":[14],"agent":"picture","lines":["pages: the heap from units 2-3 comes back whole and splits into smaller heaps on \"split\"."]},
+{"units":[23],"agent":"reader","lines":["Key words: \"No promise\" together, never \"promise\" alone."]},
+{"units":[24],"agent":"reader","lines":["Key word: \"coming\", not \"next\"."]},
+{"units":[25,26],"agent":"picture","lines":["One same book: opens on \"Open\" (25), closes on \"Close\" (26)."]},
+{"units":[28],"agent":"reader","lines":["Key word: \"night\"; \"Not\" stays readable."]},
+{"units":[28],"agent":"picture","lines":["night_sky: the moon of unit 1 is back on \"Not\", struck out on \"night\", not on \"one\"."]},
+{"units":[29],"agent":"reader","lines":["Key word: \"days\"."]},
+{"units":[29],"agent":"picture","lines":["days: the squares are ticked one by one from \"more\", the last on \"days\"; then all holds still."]}
+]}

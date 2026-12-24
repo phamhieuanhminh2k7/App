@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0f11">
+<title>Projects</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <main id="view"></main>
+  <nav id="tabs"></nav>
+  <div id="shade" data-act="close"></div>
+  <section id="over" class="sheet" aria-label="Details"></section>
+  <p id="off" role="status"></p>
+  <button id="banner" data-act="banner"></button>
+  <input id="file" type="file" multiple tabindex="-1" aria-hidden="true">
+</div>
+<script src="away.js"></script>
+<script src="../api.js"></script>
+<script src="scenes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

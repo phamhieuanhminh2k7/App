@@ -1,0 +1,5 @@
+
+Answer with only one JSON object, no other text:
+{"things":{"<name>":[x,y], ...all eleven...},"lines":[{"n":1,"show":[...],"flows":[...]}, ...all 13...],"note":""}
+"note": anything you could not do, else "".
+Check every rule before you answer.

@@ -1,0 +1,47 @@
+P warm
+D spoon | one large spoon seen from the side, its bowl holding honey
+S full | spoon bowl heaped with shiny gold honey, one thick drip hanging, no bees
+S twelve | honey gone, exactly twelve small striped bees sit in two rows along the spoon
+S one | spoon bare except one large bee above the bowl and one tiny gold drop in it
+S dead | the same bee lies on its back in the bowl, legs up, beside the tiny gold drop
+M honey breaks into twelve bees, eleven fly off, the last drops one bead, then falls on its back
+L -
+A 0 26 big
+G 1 11
+G 2 17
+G 3 26
+D jar | one big round glass honey jar, lid off, front view
+S empty | clear glass outline with nothing inside
+S full | jar filled to the brim with solid gold honey, no bees anywhere
+S unfinished | gold only in the bottom third, three small bees lying legs up beside the jar's base
+M the gold level rises or drops inside the same fixed glass, and the bees fade away before it fills
+L -
+A 27 34 big
+A 52 63 big
+G 1 30
+G 0 33
+G 2 52
+G 1 63
+D globe | large round Earth with simple land shapes and one small bee
+S start | plain globe, bee resting at its left edge, no trail
+S once | one thick dashed gold loop circles the globe's middle, bee at its end
+S twice | two thick dashed gold loops cross in an X around the globe, bee at the end
+M the bee flies around the globe, drawing a dashed loop behind it on each lap
+L -
+A 35 46 big
+G 1 38
+G 2 43
+D flowers | simple round-petalled flowers with one small bee visiting
+S single | one big flower in the centre with the bee on it, empty space all around
+S field | dozens of small flowers fill the whole picture edge to edge, bee tiny among them
+M the view pulls back fast from one flower as countless others pop up around it
+L -
+A 47 51 big
+G 1 50
+D comb | big honeycomb of about nineteen six-sided cells, one bee at its centre
+S lonely | all cells are empty outlines except one gold centre cell with the small bee on it
+S golden | every cell is filled solid gold, the same bee still on the centre cell
+M gold spreads outward from the bee's cell, ring by ring, until the whole comb is filled
+L -
+A 64 76 low
+G 1 75

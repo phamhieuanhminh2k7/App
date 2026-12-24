@@ -1,0 +1,37 @@
+{
+ "run": "E2",
+ "faults_before": 11,
+ "fix_done_before": false,
+ "manager_named": "geographer",
+ "looked": [
+  "geographer",
+  "cameraman",
+  "drawer",
+  "cameraman",
+  "drawer"
+ ],
+ "new_faults_after_one_role": 5,
+ "code_named": [
+  "cameraman",
+  "drawer"
+ ],
+ "faults_after": 20,
+ "fix_done": false,
+ "fix_measures": [
+  {
+   "t": 12.1,
+   "wide": 2886,
+   "x": -24,
+   "y": 1813
+  },
+  {
+   "t": 13.1,
+   "wide": 2855,
+   "x": -23,
+   "y": 1826
+  }
+ ],
+ "seconds_fix": 120.6,
+ "fix_dollars": 0.01073,
+ "fix_manager_dollars": 0.00392
+}

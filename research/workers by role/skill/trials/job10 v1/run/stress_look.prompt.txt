@@ -1,0 +1,28 @@
+SUBTITLE CARDS for a 19.5 second video. A transcript of 39 words; each word has an id (w01..w39) and the second it starts. Code writes the card text and the seconds; you only point at ids.
+A card is a run of neighbouring words from ONE sentence, 1 to 4 words. Every word is in exactly one card, in order.
+A card's id is "c" plus the number of its first word (card starting at w07 is c07).
+One stressed word at most per sentence: the word that carries the point.
+Roles: cards owns where each card begins and ends. stress owns the stressed words. holds owns whether a card stays up until the next one.
+Use only ids that are given to you. If something you need is not here, write MISSING: name.
+-----
+YOUR ROLE: stress. You own one thing: which word is stressed, through the whole video. At most one per sentence; a sentence may have none. Stress the word a viewer must not miss.
+File form (example, the NN values cannot be used):
+{"stress":[{"sentence":"sNN","word":"wNN"}]}
+Usable words per sentence, and nothing else:
+s01: w04=thing.
+s02: w05=Nobody, w06=reads, w08=manual.
+s03: w09=Not, w10=once.
+s04: w12=checked, w13=forty, w14=houses, w16=found, w17=thirty-nine, w18=manuals, w19=still, w20=sealed.
+s05: w21=One, w25=plant.
+s06: w27=plant, w29=doing, w30=great.
+s07: w31=Read, w33=manual,, w35=buy, w37=plant.
+s08: w39=call.
+Do not write anything but the file.
+Answer with only the file.
+
+YOUR FILE AS IT IS:
+{"stress": [{"sentence": "s01", "word": "w04"}, {"sentence": "s02", "word": "w08"}, {"sentence": "s03", "word": "w10"}, {"sentence": "s04", "word": "w20"}, {"sentence": "s05", "word": "w25"}, {"sentence": "s06", "word": "w30"}, {"sentence": "s07", "word": "w35"}, {"sentence": "s08", "word": "w39"}]}
+
+FAULTS FOUND BY CODE:
+look: In "or buy a plant." (sentence s07), move the stress from "buy" to "plant".
+Change only what these need, answer with the whole file.

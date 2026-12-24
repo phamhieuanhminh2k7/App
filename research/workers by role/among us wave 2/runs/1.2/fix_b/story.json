@@ -1,0 +1,99 @@
+{
+ "tasks": [
+  {
+   "who": "GUS",
+   "room": "REACTOR",
+   "t0": 7,
+   "t1": 12
+  },
+  {
+   "who": "BEA",
+   "room": "MEDBAY",
+   "t0": 6.5,
+   "t1": 12
+  },
+  {
+   "who": "YARA",
+   "room": "GARDEN",
+   "t0": 8,
+   "t1": 13
+  },
+  {
+   "who": "PIP",
+   "room": "COMMS",
+   "t0": 8,
+   "t1": 13
+  },
+  {
+   "who": "OTTO",
+   "room": "ELECTRIC",
+   "t0": 6,
+   "t1": 11
+  }
+ ],
+ "lights": {
+  "off": 14.5,
+  "on": 20
+ },
+ "kill1": {
+  "t": 17.5,
+  "victim": "GUS",
+  "room": "REACTOR"
+ },
+ "found": {
+  "t": 23,
+  "by": "BEA"
+ },
+ "meeting": {
+  "t": 25
+ },
+ "votes": [
+  {
+   "t": 29.5,
+   "who": "BEA",
+   "for": "OTTO"
+  },
+  {
+   "t": 30.5,
+   "who": "OTTO",
+   "for": "REX"
+  },
+  {
+   "t": 31.5,
+   "who": "REX",
+   "for": "OTTO"
+  },
+  {
+   "t": 32.5,
+   "who": "CY",
+   "for": "REX"
+  },
+  {
+   "t": 33.5,
+   "who": "KIKI",
+   "for": "OTTO"
+  },
+  {
+   "t": 34.5,
+   "who": "YARA",
+   "for": "BEA"
+  },
+  {
+   "t": 35.5,
+   "who": "PIP",
+   "for": "OTTO"
+  }
+ ],
+ "eject": {
+  "t": 37.5,
+  "who": "OTTO"
+ },
+ "kill2": {
+  "t": 48,
+  "victim": "KIKI",
+  "room": "CARGO"
+ },
+ "end": {
+  "t": 52.5
+ }
+}

@@ -1,0 +1,1 @@
+{"ok": false, "role": "people", "change": "Draw the people group so Mia and the crowd actually appear on screen at their logged positions, since the group is currently never drawn."}

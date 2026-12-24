@@ -1,0 +1,1 @@
+{"id": "standin-pulse", "from": 0, "why": "A slow pulse that tightens fits the rising panic of the bank run and covers the full 60.3 seconds, though it doesn't resolve as calmly as the ending."}

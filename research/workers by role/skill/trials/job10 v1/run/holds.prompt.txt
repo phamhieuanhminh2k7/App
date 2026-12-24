@@ -1,0 +1,27 @@
+SUBTITLE CARDS for a 19.5 second video. A transcript of 39 words; each word has an id (w01..w39) and the second it starts. Code writes the card text and the seconds; you only point at ids.
+A card is a run of neighbouring words from ONE sentence, 1 to 4 words. Every word is in exactly one card, in order.
+A card's id is "c" plus the number of its first word (card starting at w07 is c07).
+One stressed word at most per sentence: the word that carries the point.
+Roles: cards owns where each card begins and ends. stress owns the stressed words. holds owns whether a card stays up until the next one.
+Use only ids that are given to you. If something you need is not here, write MISSING: name.
+-----
+YOUR ROLE: holds. You own one thing: for every card, whether it stays on screen until the next card ("until_next") or goes away 0.7 s after its last word starts, leaving the screen empty for a moment ("clear").
+Use "until_next" while the thought is running on. Use "clear" only where the speaker stops and a short empty screen helps the next line land.
+File form (example, cNN cannot be used):
+{"holds":[{"card":"cNN","stay":"until_next"}]}
+One row per card, in order, "stay" is exactly "until_next" or "clear".
+THE CARDS (the video ends at 19.5):
+c01 starts 0.2, last word starts 1.0: So here's the thing.
+c05 starts 1.8, last word starts 2.9: Nobody reads the manual.
+c09 starts 3.9, last word starts 4.2: Not once.
+c11 starts 5.0, last word starts 6.1: I checked forty houses
+c15 starts 6.7, last word starts 7.3: and found thirty-nine
+c18 starts 8.1, last word starts 9.2: manuals still sealed.
+c21 starts 10.3, last word starts 10.8: One was under
+c24 starts 11.2, last word starts 11.4: a plant.
+c26 starts 12.6, last word starts 13.3: The plant was
+c29 starts 13.5, last word starts 13.9: doing great.
+c31 starts 15.2, last word starts 15.8: Read the manual,
+c34 starts 16.6, last word starts 17.4: or buy a plant.
+c38 starts 18.4, last word starts 18.7: Your call.
+Answer with only the file.

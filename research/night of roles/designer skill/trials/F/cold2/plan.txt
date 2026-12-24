@@ -1,0 +1,71 @@
+thing: the caravan road (a course) = point
+sides: one = how it was before (caravan trade, five cities, gold load), two = how it became (the sea way), guest = none
+opens: globe bare   closes: close bare (the well of word 29)   biggest: 80   returns: 41 71 79 93
+held: no road line before 5; no wells before 25; no dry ground before 32; no cities before 38; no ship before 43; no sea way before 45; no camels on the last piece before 83; no salt crate before 98
+fact: road course, taken to be the Saharan salt road through Taoudenni and Timbuktu | unsure | script names no road; needs a real course
+fact: camels carried salt south, gold north, for 1000 years | said | direction along the course
+fact: two months, well to well | said | number on the road
+fact: well positions | unsure | needs points on the course
+fact: the one dry well, placed on the last piece | unsure | illustration only, needs a point
+fact: five cities lived from the road | said | count only
+fact: which five cities, and where | unsure | needs five points
+fact: ships took the gold by sea | said | no route given
+fact: sea way along the coast, and where the ships came from | unsure | needs a real course
+fact: every winter, a few hundred camels, for salt | said | caption carries the count
+fact: the last piece still walked | unsure | needs its two ends
+Travel 1 4 | the road's country | in, lands region | from space down to the road
+Marker 1 4 | middle of the road | dot, comes, goes | pulses on unclaimed empty ground
+Course 5 8 | the road | draw, point | road runs end to end
+Stay 9 19 | the road | tops work | traffic fills the road
+Number 11 14 | the road | count up, "1000 YEARS" | the road's age in use
+Vehicle 13 16 | the road, southward | walker, goes, goods, trail off, neutral | salt rides south
+Vehicle 17 19 | the road, northward | walker, goes, goods, trail off, neutral | gold rides north
+Stay 20 27 | the road | tops work | the long way, in stages
+Number 22 27 | the road | count up, "2 MONTHS" | time to cross it
+Marker 25 27 | wells on the road | dot, moves on | wells pop in turn, stay
+Travel 28 30 | one well on the last piece | in, lands close | dive to a single well
+Marker 29 30 | that well | dot, comes, stays | picks the one well
+Damage 31 36 | ground round that well | dry, bit by bit, part | ground cracks pale on "dry"
+Vehicle 33 36 | road toward that well | walker, stops short, trail on, neutral | caravan halts on "never"
+Travel 37 41 | the whole road | out, lands region | pull back to the road
+Marker 38 41 | five cities on the road | dot, moves on, colour one | five city dots light, stay
+Travel 42 44 | road and coast together | out, lands wide region | the sea comes into view
+Vehicle 43 44 | sea off the coast | ship, goes, trail off, neutral | first ship sails in, stays
+Course 45 49 | the sea way round the coast | draw, two | new way runs round coast
+Vehicle 45 49 | the sea way | ship, goes, trail off, neutral | ship leads the drawn line
+Moving away 50 57 | gold from road to coast | bit by bit, goods | gold leaves road for sea
+Travel 58 64 | the road and its cities | in, lands region | back to the emptied road
+Marker 62 64 | the five cities | goes | city dots die one by one
+Damage 65 69 | the wells | cover, bit by bit, part | sand swallows each well, stays
+Stay 70 74 | the road | tops work | road holds while all sleeps
+Marker 72 74 | the road | dot, comes, goes | dot finds the line again
+Travel 75 79 | the whole world | out, lands globe | road shrinks until barely visible
+Travel 80 82 | one end of last piece | in, lands close | plunge from space to sand
+Stay 83 88 | the last piece | tops work | life returns to the road
+Vehicle 83 88 | the last piece | walker, goes, goods, trail on, neutral | camels walk, trail brightens road
+Travel 89 93 | along the last piece, to the well | along, lands close | camera follows camels to well
+Vehicle 89 93 | the last piece | walker, arrives, goods, trail on, neutral | camels reach the well, stay
+Stay 94 98 | the well and camels | tops work, 1 s hold after 98 | the reason changes, then rest
+Sign 96 97 | beside the camels | crate, planted, colour one | gold load set down
+Verdict 97 97 | the gold crate | cross, removes the thing | not this: gold struck away
+Sign 98 98 | same spot | crate, planted, neutral, stays | salt crate stands to end
+
+MISSING:
+- A camel. Vehicle has only walker or rider, so a camel drawing is needed.
+- A herd of a few hundred. A Vehicle is one, and Figures are people only.
+- Telling salt from gold. Goods and crates have no kinds, so colour and captions must carry it.
+- "Nobody owns": there is no way to show that land or a road has no owner.
+- "Every winter": no season and no yearly repeat.
+- A city as a thing at region view. Sign works only on close or ground, and city areas would be invented.
+- A course that fades, gets sanded over or becomes hard to see while staying there. "You can't see it" relies on distance alone.
+- The road, its cities and its wells are never named in the script, and no table was given. None of the geography is safe to draw until someone confirms it.
+
+STUCK:
+- Rule 1 against Course: the one thing wears `point`, but Course allows only a side colour or neutral. I wrote `point`.
+- Rule 2 and rule 18 against Marker: the Look makes the marker `point`, but the cities belong to `one`. I coloured the city dots `one`. The well dots stay `point` as parts of the road.
+- Rule 8 against its own example: "ends with its scene" conflicts with Year 22 24 inside Course 21 29. I followed "must fit inside its words".
+- Rule 8 against rule 19: wells and cities have to stay through view changes, but a TOP may run on only if the view stays.
+- Rule 4: ending on the opening globe or the first region view would lose the camels and crates. I ended on the earlier close view of the well.
+- Rule 5 against the Look's 6 to 10 view changes, and the 6 s limit on close views: together they forced the travels at 75 and 89.
+- Rules 7 and 13: "Not for gold. For salt." is two very short sentences. I used one Stay with separate TOPS for the turn.
+- Rule 10: the salt crate can appear only on the last word, so it depends on the 1 s hold.

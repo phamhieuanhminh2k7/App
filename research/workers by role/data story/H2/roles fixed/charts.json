@@ -1,0 +1,61 @@
+{
+ "pictures": {
+  "1": {
+   "kind": "number",
+   "value": "nor.2025",
+   "unit": "%",
+   "note": "new cars sold, Norway, 2025",
+   "say": "ninety-seven"
+  },
+  "2": {
+   "kind": "line",
+   "hero": "nor",
+   "unit": "%",
+   "top": 100,
+   "ticks": [
+    50,
+    100
+   ],
+   "stops": [
+    {
+     "year": 2015
+    },
+    {
+     "year": 2019,
+     "on": "twenty nineteen",
+     "keep": true
+    },
+    {
+     "year": 2020,
+     "on": "twenty",
+     "nth": 5,
+     "keep": true
+    }
+   ]
+  },
+  "3": "same",
+  "4": {
+   "kind": "columns",
+   "unit": "%",
+   "bars": [
+    {
+     "name": "Norway",
+     "value": "nor.2025",
+     "on": "ninety-seven",
+     "hero": true
+    },
+    {
+     "name": "China",
+     "value": "chn.2025",
+     "on": "fifty-three"
+    },
+    {
+     "name": "World",
+     "value": "wrl.2025",
+     "on": "twenty-five"
+    }
+   ]
+  },
+  "5": "same"
+ }
+}

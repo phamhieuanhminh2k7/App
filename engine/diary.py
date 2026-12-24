@@ -1,7 +1,7 @@
 # The diary: everything that happens in the app, one line of JSON each, in logs/<day>.jsonl. So it can be seen later what was
 # said, what Claude did, what it cost and what went wrong. Stays on this PC (git leaves it out). To read it: tools/what_happened.py
-import os, re, json, time, threading
-HERE = os.path.dirname(os.path.abspath(__file__)); LOGS = os.path.join(os.path.dirname(HERE), "logs"); guard = threading.Lock()
+import os, re, json, time, threading, places, credits as C
+HERE = os.path.dirname(os.path.abspath(__file__)); LOGS = places.LOGS; guard = threading.Lock()
 
 def tidy(x, most=20000):
     """whole texts, but no pictures: those would make the diary huge"""
@@ -13,7 +13,7 @@ def tidy(x, most=20000):
 def note(kind, **more):
     """must never disturb the app: a diary that cannot be written is only said once in app.log"""
     try:
-        s = json.dumps({"at": time.strftime("%Y-%m-%d %H:%M:%S"), "what": kind, **tidy(more)}, ensure_ascii=False, default=str)
+        s = json.dumps({"at": time.strftime("%Y-%m-%d %H:%M:%S"), "t": round(time.time(), 3), "what": kind, **tidy(more)}, ensure_ascii=False, default=str)
         with guard:
             os.makedirs(LOGS, exist_ok=True)
             with open(os.path.join(LOGS, time.strftime("%Y-%m-%d") + ".jsonl"), "a", encoding="utf-8") as f: f.write(s + "\n")
@@ -32,10 +32,11 @@ def format_words(o):
             "judged": f"Judged a video of {f}", "updated": f"Taught {f}" + (f" ({o.get('scope')}): {o.get('note')}" if o.get("note") else ""), "answered": f"You answered a question of {f}: {o.get('choice')}" + (f" - {o.get('note')}" if o.get("note") else ""),
             "went back": f"{f} went back to workflow version {o.get('to')}", "rule removed": f"A rule of the skill {f} was removed: {o.get('text')}", "example kept": f"A video became example {o.get('example')} of the skill {f}",
             "video joined": f"A video now uses the skill {f}", "video left": "A video stopped using its skill"}.get(ev, f"{f}: {ev}")
-PRICE = {"fable": (8, 16, 0.2, 40), "opus": (4, 8, 0.2, 20), "sonnet": (2, 4, 0.1, 10), "haiku": (0.1, 0.2, 0.01, 0.5)}      # dollars for a million tokens: new, kept for an hour, read again, written (December 2026). Only to compare answers; a plan is not billed by it
-def worth(models):
-    """what the tokens would cost without a plan: the fairest way to compare two answers"""
-    return sum(p[0] * u.get("inputTokens", 0) + p[1] * u.get("cacheCreationInputTokens", 0) + p[2] * u.get("cacheReadInputTokens", 0) + p[3] * u.get("outputTokens", 0) for m, u in (models or {}).items() for k, p in PRICE.items() if k in m) / 1e6
+PRICE = {"fable": (8, 16, 0.2, 40), "opus": (4, 8, 0.2, 20), "sonnet": (2, 4, 0.1, 10), "haiku": (0.1, 0.2, 0.01, 0.5)}; LONG = {"haiku": (100000, 5)}      # LONG: one request that reads more tokens than that costs so many times as much. PRICE: dollars for a million tokens: new, kept for an hour, read again, written (December 2026). Only to compare answers; a plan is not billed by it
+def worth(models, one=False):
+    """what the tokens would cost without a plan: the fairest way to compare two answers. one: these are the tokens of ONE request (Haiku costs more for a very long one)"""
+    more = lambda k, u: LONG[k][1] if one and k in LONG and sum(u.get(x, 0) for x in ("inputTokens", "cacheCreationInputTokens", "cacheReadInputTokens")) > LONG[k][0] else 1
+    return sum(more(k, u) * (p[0] * u.get("inputTokens", 0) + p[1] * u.get("cacheCreationInputTokens", 0) + p[2] * u.get("cacheReadInputTokens", 0) + p[3] * u.get("outputTokens", 0)) for m, u in (models or {}).items() for k, p in PRICE.items() if k in m) / 1e6
 def days(): return sorted((f[:-6] for f in os.listdir(LOGS) if f.endswith(".jsonl")), reverse=True) if os.path.isdir(LOGS) else []
 def told(day, in_words, titles=None):
     """one day, request by request: what was asked, what Claude did, what it took, what went wrong"""
@@ -48,7 +49,7 @@ def told(day, in_words, titles=None):
             v = os.path.basename(str(o.get("video") or "")); e = now.get(v)
             if w == "owner": notes = [f"{m['note']}" for m in o.get("marks") or [] if isinstance(m, dict) and m.get("note")]; now[v] = entry(o, "ask", "\n".join([x for x in [o.get("text")] if x] + notes) or "(a file or a mark)"); continue
             if w == "crew": e = entry(o, "crew", "The crew: " + (str(o.get("task"))[:200] if o.get("task") else str(o.get("flow")).replace("_", " "))); now["crew " + str(o.get("run"))] = e; continue
-            if w == "crew job" and now.get("crew " + str(o.get("run"))): now["crew " + str(o.get("run"))]["steps"].append(f"{o.get('job')} ({o.get('model')}): ${o.get('worth', 0):.2f} of tokens"); continue
+            if w == "crew job" and now.get("crew " + str(o.get("run"))): now["crew " + str(o.get("run"))]["steps"].append(f"{o.get('job')} ({o.get('model')}): {C.show(C.credits(o.get('worth')))}"); continue
             if w == "crew done" and now.get("crew " + str(o.get("run"))): now["crew " + str(o.get("run"))].update(worth=o.get("worth") or 0, seconds=o.get("seconds") or 0, answer=str(o.get("report") or ""), problems=[] if o.get("state") == "done" else [f"It {'was stopped' if o.get('state') == 'stopped' else 'did not get through'}"]); continue
             if w == "skill": e = entry(o, "format", skill_words(o)); e.update(worth=o.get("worth") or 0, answer=str(o.get("did") or "")[:2000]); e["video"] = o.get("skill") or e["video"]; continue
             if w == "format": e = entry(o, "format", format_words(o)); e.update(worth=o.get("worth") or 0, seconds=o.get("seconds") or 0, answer=str(o.get("said") or o.get("did") or "")[:2000], problems=[] if o.get("state") in (None, "done") else [f"It {'was stopped' if o.get('state') == 'stopped' else 'did not get through'}"]); e["video"] = o.get("format") or e["video"]; continue

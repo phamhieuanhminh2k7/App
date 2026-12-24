@@ -1,0 +1,11 @@
+A worker "head_labels" has submitted SETTINGS for the pieces below. You check them against the director's lines. Under each piece stands what it submitted.
+The settings it can give (code does all drawing, placing and timing):
+{"labels": a list of 3 to 8 items {"text": 1 to 3 words, "on": the integer written before the word where it is said}}
+piece 4: words 18:Where 19:is 20:the 21:invoice, 22:what 23:do 24:we 25:charge, 26:who 27:calls 28:the 29:angry 30:customer.
+   the director wants: three questions join to his head by curves, one after another
+   MUST: labels join his head as heard: 'invoice' on word 21, 'charge' on 25, 'angry customer' on 29 to 30
+   MUST: earlier labels stay until word 30 ends; no other labels appear
+   SUBMITTED SETTINGS: {"labels": [{"text": "invoice", "on": 21}, {"text": "charge", "on": 25}, {"text": "angry customer", "on": 29}]}
+
+Refuse only a clear break: a thing on a wrong word number (more than 2 words off), a listed thing left out, a made-up fact, a wrong value. A line about looks, places or what else is on screen is not the worker's concern.
+Answer with only JSON: {"ok": true or false, "why": "one short line if false"}

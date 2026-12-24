@@ -1,0 +1,26 @@
+**SHARED SHEET: "The long way to India"** (20.0 s, vertical globe, silent, subtitled)
+
+**Colours:** ocean dark navy; land sand; sea route and ship bright orange; stop dots and names white with dark outline; straight line and "8,800 km" pale cyan, dashed.
+
+**Stops:** 1 Lisbon [-9.14, 38.72]; 2 Cape of Good Hope [18.47, -34.36]; 3 Malindi [40.12, -3.22]; 4 Calicut [75.78, 11.25].
+
+**Cues**
+- S1: Lisbon dot and name on "Lisbon" 1.6; ship starts on "leave" 1.27.
+- S2: Calicut dot and name on "India" 3.3; straight line draws from "8,800" 3.93, label on "kilometres" 4.27; line and label gone by "But" 6.9.
+- S3: route swings west on "swing" 8.56, far out by "Atlantic" 9.49.
+- S4: tip reaches Cape on "Cape" 11.98.
+- S5: tip reaches Malindi on "Malindi" 14.74; pilot is spoken at 15.94.
+- S6: tip reaches Calicut on "Calicut" 18.45.
+- Cape and Malindi dots and names appear no later than arrival. Stop marks then stay.
+
+**Ownership**
+- Geographer: route points (round southern Africa, sea only, coast touched only near stops), name placement, area visible per sentence. No times.
+- Timekeeper: appear, disappear, camera-move and tip-arrival times. No places.
+- Cameraman: camera only; draws nothing.
+- Drawer: route, ship, dots, names, straight line, km label; copies points and times. No subtitles, no camera, nothing extra.
+
+**Agreement rules**
+- The spoken place and the ship tip are in view when spoken or moving.
+- Every sentence shows something new or moves the camera.
+- No label overlaps another label or y 1180–1320; keep dots and tip out of that band too.
+- The straight line may cross land; the route may not.

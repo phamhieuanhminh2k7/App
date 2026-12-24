@@ -1,0 +1,36 @@
+{
+ "run": "E2",
+ "manager_model": "sonnet",
+ "end_look": true,
+ "faults_first": 19,
+ "sent_back": {
+  "cameraman": 8,
+  "drawer": 11
+ },
+ "faults_repaired": 18,
+ "manager": {
+  "ok": false,
+  "role": "cameraman",
+  "change": "Fix cues: @In#2 and @In#3 fire too early; cue S4 and S5 moves on November and April. Never overlap moves. Start on Lisbon with its dot in view. During S2 show Lisbon and Calicut, both on the visible globe, inside the edges. During S3 frame Africa and the Atlantic swing, moving slowly. Keep Cape, Malindi and line tip above y 1150."
+ },
+ "faults_final": 11,
+ "seconds_making": 208.1,
+ "kinds_final": [
+  "tool: ONE OVER THE OTHER",
+  "tool: CUT OFF",
+  "tool: CUT OFF",
+  "tool: CAMERA TOO FAST at 14.0 s",
+  "tool: CAMERA TOO FAST at 14.1 s",
+  "tool: CUT OFF",
+  "tool: CUT OFF",
+  "tool: THE MAP IS EMPTY from 0.0 to 1.5 s",
+  "tool: NOT IN THE PICTURE",
+  "ship runs over land",
+  "the moving ship is out of the picture"
+ ],
+ "calls": 9,
+ "dollars": 0.04358,
+ "manager_dollars": 0.02597,
+ "max_tokens_in": 5887,
+ "cache_read": 14958
+}

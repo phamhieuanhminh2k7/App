@@ -1,0 +1,1 @@
+{"changes": [{"kind": "speed", "items": ["i33"], "how": "slower", "amount": "normal", "when": "moment", "word": "again", "old": null, "text": null}], "assumed": "The user wants the sheet's fold animation around 6.0 s to play more slowly."}

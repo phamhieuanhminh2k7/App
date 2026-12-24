@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "undo", "target": "thing", "name": "comb", "moments": [19, 20], "how": "put back as before the earlier note", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": "The honeycomb was moved down by the earlier note, so the user wants it returned to its previous position in moments 19 and 20."}

@@ -1,0 +1,21 @@
+{"thing": "Being the only one who knew how things worked made him a bottleneck, until he wrote every answer down.", "rows": [
+{"m": 1, "a": "talk", "slant": null},
+{"m": 2, "a": "face_brackets", "idea": "Four corner brackets snap round his face with a short label: ONLY ONE", "obj": null, "big": null, "slant": 6, "at": "bottom", "in": "cut", "must": ["Brackets snap round his face on word 6", "Label reads ONLY ONE, complete on word 7"]},
+{"m": 3, "a": "talk", "slant": null},
+{"m": 4, "a": "punch_in", "slant": 17},
+{"m": 5, "a": "head_labels", "idea": "Questions join his head one by one on curves, piling onto one man", "obj": null, "big": null, "slant": null, "at": "bottom", "in": "cut", "must": ["Label 'Where is the invoice?' appears on word 21, then 'What do we charge?' on word 25", "Label 'Who calls the angry customer?' appears on word 29; all three stay joined to his head"]},
+{"m": 6, "a": "same"},
+{"m": 7, "a": "same"},
+{"m": 8, "a": "talk", "slant": 36},
+{"m": 9, "a": "big_word", "idea": "Light page, one huge serif word BOTTLENECK, small words above it", "obj": null, "big": 42, "slant": null, "at": "top", "in": "flash", "must": ["Huge word BOTTLENECK appears on word 42, not before"]},
+{"m": 10, "a": "words_beside", "idea": "Words stack beside his head, the denial kept plain to read", "obj": null, "big": null, "slant": 47, "at": "right", "in": "cut", "must": ["'couldn't take a holiday' stacks beside his head from word 44", "'not even one day' stays readable, 'not' on word 48"]},
+{"m": 11, "a": "same"},
+{"m": 12, "a": "punch_in", "slant": 56},
+{"m": 13, "a": "shape_of_many", "idea": "Many tiny grey figures gather into one question mark: asked again and again", "obj": null, "big": null, "slant": 57, "at": "top", "in": "blur", "must": ["Tiny grey figures start forming from word 57", "The question mark shape is complete on word 63"]},
+{"m": 14, "a": "one_object", "idea": "A small stack of paper starts to build on the page as he writes", "obj": "pile-of-paper", "big": null, "slant": 65, "at": "top", "in": "cut", "must": ["A low pile of paper appears on word 65, clearly small", "One sheet lands on the pile on word 69"]},
+{"m": 15, "a": "same"},
+{"m": 16, "a": "talk", "slant": 75},
+{"m": 17, "a": "punch_in", "slant": null},
+{"m": 18, "a": "one_object", "idea": "The same paper pile, now towering, beside a huge 200", "obj": "pile-of-paper", "big": 81, "slant": null, "at": "top", "in": "flash", "must": ["Huge number 200 appears on word 81, with 'pages' on word 83", "The pile of paper is now many times taller than in moment 14"]},
+{"m": 19, "a": "word_behind", "idea": "One giant word QUIET stands behind him while he sits calm", "obj": null, "big": 88, "slant": null, "at": "bottom", "in": "cut", "must": ["Giant word QUIET appears behind him on word 88, not before", "Nothing new starts after it; the picture holds still"]}
+]}

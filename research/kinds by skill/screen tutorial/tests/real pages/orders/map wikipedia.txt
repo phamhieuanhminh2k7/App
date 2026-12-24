@@ -1,0 +1,127 @@
+
+(map: 25 s)
+page: Honey bee - Wikipedia | picture: C:\Users\Quan\kinds-work\screen tutorial\real pages map wikipedia\map\p00000.jpg
+      #vector-main-menu-dropdown   [div] at 12,11 44x44
+CLICK text=Main menu   or #vector-main-menu-dropdown-label   [label] at 12,11 44x44
+      #p-search   [div] at 220,11 215x44
+CLICK text=Search   [a] at 391,11 44x44
+      #p-vector-user-menu-overflow   [div] at 435,25 226x16 letters 14
+      #pt-sitesupport-2   [li] at 439,25 53x16 letters 14
+CLICK text=Donate   [a] at 439,25 53x16 letters 14
+      #pt-createaccount-2   [li] at 500,25 103x16 letters 14
+CLICK text=Create account   [a] at 500,25 103x16 letters 14
+      #pt-login-2   [li] at 611,25 46x16 letters 14
+CLICK text=Log in   [a] at 611,25 46x16 letters 14
+      #content   [main] at 24,90 637x39253 letters 16
+      #vector-page-titlebar-toc   [div] at 12,90 44x44
+CLICK text=Toggle the table of contents   or #vector-page-titlebar-toc-label   [label] at 12,90 44x44
+      #firstHeading   [h1] at 64,92 453x40 letters 29
+      #p-lang-btn   [div] at 517,96 156x32 letters 14
+CLICK text=98 languages   or #p-lang-btn-label   [label] at 517,96 156x32 letters 14
+      #left-navigation   [div] at 16,134 96x32 letters 14
+      #p-associated-pages   [div] at 16,134 96x32 letters 14
+      #ca-nstab-main   [li] at 24,134 39x32 letters 14
+CLICK text=Article   [a] at 24,134 39x32 letters 14
+      #ca-talk   [li] at 79,134 25x32 letters 14
+CLICK text=Talk   [a] at 79,134 25x32 letters 14
+      text=Read Edit View history Save Tools   or #right-navigation   [div] at 424,134 245x32 letters 14
+      #p-views   [div] at 424,134 213x32 letters 14
+      #ca-view   [li] at 432,134 33x32 letters 14
+CLICK text=Read   [a] at 432,134 33x32 letters 14
+      #ca-edit   [li] at 482,134 24x32 letters 14
+CLICK text=Edit   [a] at 482,134 24x32 letters 14
+      #ca-history   [li] at 522,134 75x32 letters 14
+CLICK text=View history   [a] at 522,134 75x32 letters 14
+      #ca-bookmark   [li] at 605,134 32x32
+CLICK text=Save   [a] at 605,134 32x32
+      #vector-page-tools-dropdown   [div] at 637,134 32x32
+CLICK text=Tools   or #vector-page-tools-dropdown-label   [label] at 637,134 32x32
+      #bodyContent   [div] at 24,167 637x39176 letters 16
+      #mw-indicator-indicator-fr-review-status   [div] at 550,175 83x22 letters 14
+      #mw-fr-revision-toggle   [div] at 550,175 83x22 letters 14
+      #mw-indicator-pp-autoreview   [div] at 641,175 20x22
+      #mwDuI   [span] at 641,178 20x16
+CLICK #mwDuM   [a] at 641,178 20x16
+      #mwDuQ   [img] at 641,177 20x20
+      text=From Wikipedia, the free encyclopedia   or #siteSub   [div] at 24,175 637x23 letters 14
+      #mw-content-text   [div] at 24,222 637x39016 letters 16
+      #mwAQ   [section] at 24,222 637x1028 letters 16
+      text=For other uses, see Honey bee (disambiguation).   or #mwBA   [div] at 24,222 637x26 letters 16
+CLICK text=Honey bee (disambiguation)   [a] at 192,226 200x18 letters 16
+      text=PreꞒ Ꞓ O S D C P T J K Pg N   or #Timeline-row   [div] at 403,324 250x19 letters 13
+CLICK text=PreꞒ   [a] at 408,329 31x15 letters 13
+CLICK text=Ꞓ   [a] at 451,329 10x15 letters 13
+CLICK text=O   [a] at 469,329 10x15 letters 13
+CLICK text=S   [a] at 483,329 9x15 letters 13
+CLICK text=D   [a] at 499,329 10x15 letters 13
+CLICK text=C   [a] at 522,329 10x15 letters 13
+CLICK text=P   [a] at 543,329 9x15 letters 13
+CLICK text=T   [a] at 562,329 8x15 letters 13
+CLICK text=J   [a] at 583,329 7x15 letters 13
+CLICK text=K   [a] at 608,329 10x15 letters 13
+CLICK text=Pg   [a] at 628,329 17x15 letters 13
+CLICK text=N   [a] at 644,329 10x15 letters 13
+CLICK text=Western honey bee   [a] at 417,523 122x16 letters 14
+CLICK text=horizontal top-bar hive   [a] at 459,547 139x16 letters 14
+CLICK text=Scientific classification   [a] at 440,575 177x18 letters 16
+CLICK text=Edit this classification   [a] at 633,577 15x15
+CLICK text=Animalia   [a] at 509,604 61x18 letters 16
+CLICK text=Arthropoda   [a] at 509,633 79x18 letters 16
+CLICK text=Pancrustacea   [a] at 509,662 98x18 letters 16
+CLICK text=Insecta   [a] at 509,691 52x18 letters 16
+CLICK text=Hymenoptera   [a] at 509,720 96x18 letters 16
+CLICK text=Apidae   [a] at 509,749 50x18 letters 16
+      #mwEQ   [p] at 24,256 637x312 letters 16
+      #mwEg   [b] at 38,260 79x18 letters 16
+      text=honeybee   or #mwEw   [b] at 216,260 75x18 letters 16
+CLICK text=eusocial   or #mwFA   [a] at 24,286 59x18 letters 16
+CLICK text=flying insect   or #mwFQ   [a] at 87,286 84x18 letters 16
+CLICK text=genus   or #mwFg   [a] at 238,286 44x18 letters 16
+      #mwFw   [i] at 286,286 35x18 letters 16
+      #mwGA   [b] at 286,286 35x18 letters 16
+CLICK text=bee   or #mwGQ   [a] at 76,312 27x18 letters 16
+CLICK text=family   or #mwGg   [a] at 108,312 41x18 letters 16
+CLICK text=Apidae #2   or #mwGw   [a] at 156,312 50x18 letters 16
+      #cite_ref-2   [sup] at 210,309 14x14 letters 13
+CLICK text=[2]   or #mwHA   [a] at 210,309 14x14 letters 13
+      #mwHQ   [span] at 210,309 14x14 letters 13
+      text=[ #2   or #mwHg   [span] at 210,309 4x14 letters 13
+      text=] #2   or #mwHw   [span] at 221,309 4x14 letters 13
+CLICK text=perennial   or #mwIA   [a] at 213,338 66x18 letters 16
+CLICK text=nests   or #mwIQ   [a] at 283,338 38x18 letters 16
+CLICK text=beehives   or #mwIg   [a] at 113,364 64x18 letters 16
+CLICK text=hexagonal cells   or #mwIw   [a] at 264,364 110x18 letters 16
+CLICK text=secreted wax   or #mwJA   [a] at 86,390 94x18 letters 16
+      #cite_ref-3   [sup] at 185,387 14x14 letters 13
+CLICK text=[3]   or #mwJQ   [a] at 185,387 14x14 letters 13
+      #mwJg   [span] at 185,387 14x14 letters 13
+      text=[ #3   or #mwJw   [span] at 185,387 4x14 letters 13
+      text=] #3   or #mwKA   [span] at 196,387 4x14 letters 13
+CLICK text=colony   or #mwKQ   [a] at 279,390 46x18 letters 16
+CLICK text=regurgitation   or #mwKg   [a] at 144,416 89x18 letters 16
+CLICK text=carbohydrates   or #mwKw   [a] at 24,442 101x18 letters 16
+CLICK text=food storage   or #mwLA   [a] at 207,442 89x18 letters 16
+CLICK text=honey   or #mwLQ   [a] at 42,468 42x18 letters 16
+CLICK text=foraging   or #mwLg   [a] at 184,494 58x18 letters 16
+CLICK text=mellivorous   or #mwLw   [a] at 24,520 81x18 letters 16
+CLICK text=honey badgers   or #mwMA   [a] at 237,520 106x18 letters 16
+CLICK text=bears   or #mwMQ   [a] at 24,546 40x18 letters 16
+CLICK text=hunter-gatherers   or #mwMg   [a] at 153,546 118x18 letters 16
+      #mwMw   [p] at 24,584 637x312 letters 16
+CLICK text=clade   or #mwNA   [a] at 188,640 38x18 letters 16
+CLICK text=beneficial insects   or #mwNQ   [a] at 24,666 351x44 letters 16
+      #cite_ref-4   [sup] at 290,689 14x14 letters 13
+CLICK text=[4]   or #mwNg   [a] at 290,689 14x14 letters 13
+      #mwNw   [span] at 290,689 14x14 letters 13
+      text=[ #4   or #mwOA   [span] at 290,689 4x14 letters 13
+      text=] #4   or #mwOQ   [span] at 301,689 4x14 letters 13
+      #cite_ref-5   [sup] at 304,689 14x14 letters 13
+CLICK text=[5]   or #mwOg   [a] at 304,689 14x14 letters 13
+      #mwOw   [span] at 304,689 14x14 letters 13
+      text=[ #5   or #mwPA   [span] at 304,689 4x14 letters 13
+      text=] #5   or #mwPQ   [span] at 315,689 4x14 letters 13
+CLICK text=western honey bee   or #mwPg   [a] at 24,718 323x44 letters 16
+      #mwPw   [i] at 108,744 96x18 letters 16
+CLICK text=domesticated   or #mwQA   [a] at 24,770 95x18 letters 16
+CLICK text=farmed   or #mwQQ   [a] at 155,770 50x18 letters 16
+CLICK text=beekeeping   or #mwQg   [a] at 240,770 83x18 letters 16

@@ -1,0 +1,1 @@
+{"changes": [{"kind": "text", "target": "label", "name": "pile-of-paper", "moments": [13], "how": null, "amount": null, "word": null, "text": "two hundred", "old": "200", "state": null}], "assumed": "The '200' badge is the pile-of-paper label in moment 13, so I took 'at the end' to mean that badge rather than the video's final moment."}

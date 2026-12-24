@@ -1,0 +1,1 @@
+{"ok": false, "role": "beats", "change": "Complete beats.json, which breaks off mid-sentence at ev_17, with whole events for the rest of line 9 and for lines 10 to 13: cash running out, assets sold at a loss, the bank failing, deposit insurance with its limit, the central bank lending cash, and Mia staying home with her money safe."}

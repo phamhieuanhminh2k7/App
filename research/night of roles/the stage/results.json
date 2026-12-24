@@ -1,0 +1,81 @@
+[
+ {
+  "name": "A v1 (words only)",
+  "lead": "words A",
+  "score": "research/night of roles/words A orchestrator/runs/first/score.json",
+  "video": "research/night of roles/words A orchestrator/video v1.mp4"
+ },
+ {
+  "name": "A v2",
+  "lead": "words A",
+  "score": "research/night of roles/words A orchestrator/runs/v2/score.json",
+  "video": "research/night of roles/words A orchestrator/video v2.mp4"
+ },
+ {
+  "name": "A second (Sonnet)",
+  "lead": "words A",
+  "score": "research/night of roles/words A orchestrator/runs/second-sonnet/score.json",
+  "video": "research/night of roles/words A orchestrator/video second.mp4"
+ },
+ {
+  "name": "B v2",
+  "lead": "words B",
+  "score": "research/night of roles/words B layers/runs/v2/score.json",
+  "video": "research/night of roles/words B layers/video v2.mp4"
+ },
+ {
+  "name": "B second",
+  "lead": "words B",
+  "score": "research/night of roles/words B layers/runs/second/score.json",
+  "video": "research/night of roles/words B layers/video second.mp4"
+ },
+ {
+  "name": "C v2",
+  "lead": "words C",
+  "score": "research/night of roles/words C from yesterday/v2/score.json",
+  "video": "research/night of roles/words C from yesterday/video v2.mp4"
+ },
+ {
+  "name": "drawer bees",
+  "lead": "drawer",
+  "score": "research/night of roles/the drawer/videos/bees/score.json",
+  "plan": "research/night of roles/the drawer/plans/bees.json"
+ },
+ {
+  "name": "drawer loan",
+  "lead": "drawer",
+  "score": "research/night of roles/the drawer/videos/loan/score.json",
+  "plan": "research/night of roles/the drawer/plans/loan.json"
+ },
+ {
+  "name": "drawer forget",
+  "lead": "drawer",
+  "score": "research/night of roles/the drawer/videos/forget/score.json",
+  "plan": "research/night of roles/the drawer/plans/forget.json"
+ },
+ {
+  "name": "D y1",
+  "lead": "words D",
+  "score": "research/night of roles/words D carried/runs/y1/score.json"
+ },
+ {
+  "name": "example kind v1",
+  "lead": "example kind",
+  "page": true
+ },
+ {
+  "name": "among us 1.2",
+  "lead": "among us wave 2",
+  "page": true
+ },
+ {
+  "name": "in app a (Opus)",
+  "lead": "in the app",
+  "video": "research/night of roles/in the app/video a.mp4"
+ },
+ {
+  "name": "in app c (Sonnet)",
+  "lead": "in the app",
+  "video": "research/night of roles/in the app/video c.mp4"
+ }
+]

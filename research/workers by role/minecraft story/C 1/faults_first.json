@@ -1,0 +1,50 @@
+[
+ [
+  "move",
+  "beat1",
+  "pip",
+  "beat 1: Pip does not come up to Mara (within 1.8 blocks) in the first 6.5 seconds"
+ ],
+ [
+  "camera",
+  "not-seen",
+  "line1 mara",
+  "line 1 speaks of mara, who is seen only 3% of that line: out of the picture (shot 1)"
+ ],
+ [
+  "camera",
+  "too-small",
+  "line3 mara",
+  "line 3: mara is too small in the picture (camera too far)"
+ ],
+ [
+  "camera",
+  "too-small",
+  "line4 jonas",
+  "line 4: jonas is too small in the picture (camera too far)"
+ ],
+ [
+  "camera",
+  "too-small",
+  "line4 mara",
+  "line 4: mara is too small in the picture (camera too far)"
+ ],
+ [
+  "camera",
+  "too-small",
+  "line5 hale",
+  "line 5: hale is too small in the picture (camera too far)"
+ ],
+ [
+  "camera",
+  "too-small",
+  "line5 mara",
+  "line 5: mara is too small in the picture (camera too far)"
+ ],
+ [
+  "camera",
+  "too-small",
+  "line5 jonas",
+  "line 5: jonas is too small in the picture (camera too far)"
+ ]
+]

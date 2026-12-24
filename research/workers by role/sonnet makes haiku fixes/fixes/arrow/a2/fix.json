@@ -1,0 +1,34 @@
+{
+ "name": "a2",
+ "note": "arrow",
+ "who": "Sonnet, one new part",
+ "answers": [
+  "drawing"
+ ],
+ "retries": 0,
+ "needs": "a plain arrow from the compressor (pump) to the evaporator and condenser coils. No part or row type draws a plain arrow; the only arrows are orange wavy heat arrows, and the \"ride\" set is heat carried in the pipes.",
+ "dollars": 0.07321,
+ "seconds": 29.6,
+ "calls": 2,
+ "sonnet_dollars": 0.07234,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [
+  "compressor",
+  "condenser",
+  "coolant",
+  "evaporator",
+  "food",
+  "fridge",
+  "heat",
+  "thermostat",
+  "valve"
+ ],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 3,
+ "looks": 62,
+ "did": {
+  "shapes_x": 1.254,
+  "seconds_with_more": 16
+ }
+}

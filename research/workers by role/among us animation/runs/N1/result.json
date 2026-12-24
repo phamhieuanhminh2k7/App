@@ -1,0 +1,57 @@
+{
+ "faults_draft": [],
+ "repairs_making": [],
+ "faults_after_code": [],
+ "faults_made": [],
+ "faults_fix_first": [
+  {
+   "file": "paths.json",
+   "type": "through wall",
+   "msg": "red is in or through a wall at t=4.2 at (730,1170) (centre closer than 40 to a wall of mess)"
+  },
+  {
+   "file": "paths.json",
+   "type": "through wall",
+   "msg": "blue is in or through a wall at t=5.6 at (725,1167) (centre closer than 40 to a wall of mess)"
+  },
+  {
+   "file": "paths.json",
+   "type": "through wall",
+   "msg": "yellow is in or through a wall at t=1.3 at (719,1190) (centre closer than 40 to a wall of mess)"
+  },
+  {
+   "file": "paths.json",
+   "type": "kill room",
+   "msg": "at the kill t=9 red and blue must both be in power (red (300,1260), blue (300,1130))"
+  },
+  {
+   "file": "paths.json",
+   "type": "report far",
+   "msg": "at the report t=12 yellow (330,1300) must be in power within 220 of the body (300,1130)"
+  }
+ ],
+ "code_says_look_again": [
+  "movement"
+ ],
+ "fix_looked_again": [
+  "map",
+  "movement",
+  "show"
+ ],
+ "faults_fixed": [],
+ "make": {
+  "calls": 5,
+  "dollars": 0.05609,
+  "seconds": 250.5,
+  "manager_share": 0.53,
+  "max_input": 5564
+ },
+ "fix": {
+  "calls": 3,
+  "dollars": 0.02044,
+  "seconds": 189.5,
+  "manager_share": 0.0,
+  "max_input": 8383
+ },
+ "set": "N"
+}

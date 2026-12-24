@@ -1,0 +1,1 @@
+{"things":[{"do":"dot","place":[-9.14,38.72],"text":"Lisbon","side":"right","at":"Lisbon"},{"do":"dot","place":[18.47,-34.36],"text":"Cape of Good Hope","side":"right","at":"Cape"},{"do":"dot","place":[40.12,-3.22],"text":"Malindi","side":"up","at":"Malindi"},{"do":"dot","place":[75.78,11.25],"text":"Calicut","side":"up","at":"India#2"}]}

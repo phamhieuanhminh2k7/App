@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "remove", "target": "thing", "name": "brackets", "moments": [3], "how": "remove the brackets around his face", "amount": "normal", "word": null, "text": null, "old": null, "state": null} ], "assumed": ""}

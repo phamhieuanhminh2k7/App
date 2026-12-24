@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "add", "items": ["i9"], "how": "flag of Lesotho", "amount": "little", "when": "whole", "word": null, "old": null, "text": "flag of Lesotho"} ], "assumed": "The user means the red Lesotho area on the map, and the flag should mark it."}

@@ -1,0 +1,59 @@
+PLANNING SHEET - videos that tell shares by dealing out one counted whole among a fixed number of people
+THE FRAME OF THE STORY
+1. Turn every share into a count: the whole is 100 units, the people are 100. Keep both for the whole video. Percent signs never appear.
+2. A SET is one full answer to the same question (a wish, a belief, a record, a later record). Give each set one role; code gives it its ground.
+3. Choose the CARRIER: the one group whose share the video is about. Only it wears the carrier colour, in every set.
+4. Open with the most surprising value of the WRONG set, already on screen in the first frame, and an empty place for the true one.
+5. Do not give the true value away before its sentence. Hide it: an empty place, then a question mark.
+6. Show the sets in this order: wish or neutral, belief, record, later record. Leave out what the facts do not hold.
+7. End on the carrier: the believed value first, then the recorded one going past it.
+CUTTING THE CALLS
+8. A call runs from the first to the last word of one or two sentences. Every word belongs to exactly one call.
+9. Start a new call where the kind of sentence changes, not at every value: three values of one set are ONE call of the dealer.
+10. 12 to 16 calls in a minute. No call shorter than 1.5 s.
+11. A pause of more than half a second belongs to the call before it. Let something small happen there, or hold.
+SORT OF SENTENCE -> AGENT
+12. first sentence, a value to doubt -> Big opener, then Answer holder
+13. a denial of a value ("not", "wrong") -> Value striker
+14. "take so many people" -> Crowd opener
+15. "all of it", the whole is named -> Pile maker
+16. who gets how much, first or second set -> Share dealer
+17. a turn to what is true -> Level marker, then Pile raiser
+18. a question about the last group -> Gap asker
+19. a value smaller than one unit -> Unit close-up
+20. "these numbers are from ..." -> Set recall
+21. a jump in time -> Year mover
+22. the people are divided in another way -> People regrouper
+23. two groups against each other, a few against many -> Pile lifter
+24. the last judgement about the lower and the higher value -> Frame breaker
+25. a sentence with neither value nor group -> no new call: stretch the call before it by at most 2.5 s, and report it if longer
+THE ONE OBJECT
+26. The units are always the same units. A new set does not bring new piles: it moves the units of the last one.
+27. The people are always the same people. Whoever stands on the stage is missing from the row below.
+28. An old set stays as outlines while the true set rises: the viewer must see both heights at once.
+29. The carrier's pile returns at the end with the outline of the old value on it.
+THE WORD THAT CARRIES
+30. The carrying word is the value's own word. If the sentence holds no value, it is the word that denies, asks or turns.
+31. If a sentence turns on ONE word (a word of time, of degree, of denial or of number), write that word in your line, in quotes.
+32. The largest change of the video is kept for the first word that says "now the truth": ground, piles and heading change together, once.
+33. Never put a second big thing on the same second as a landing value.
+NOTHING ON PURPOSE
+34. After the true value of the carrier lands: 1 to 1.5 s with nothing.
+35. After a question: at least 0.8 s with nothing until the answer.
+JOINS
+36. What a call takes over must be what the call before it leaves, or "any". Write no call that breaks this.
+37. A call that takes "any" begins with a wipe if its set differs from the last one; otherwise the old things sink first.
+MISTAKES OF A WEAK PLAN
+38. Every value gets the same treatment -> look again at rules 18, 19, 23: at least two values need a picture of their own.
+39. The true value is in the first heading -> hide it.
+40. The smallest value is drawn as a pile nobody can see -> Unit close-up.
+41. A new division of the people is shown with the old blocks -> People regrouper first.
+42. The carrier changes in the middle -> name the part of the same group, or say it in `missing`.
+43. A value comes from the head -> only ids of the fact table; a missing one goes under `missing`.
+44. The end only repeats the heading -> the last picture must do what the last sentence says.
+45. Calls named by what they look like -> name them only by catalogue names.
+NOT COVERED: REPORT UNDER `missing`
+46. values that are no shares of one whole; more than four groups; a set whose groups do not add up; more than two divisions of the people; a value above the whole; places, faces or things that must be shown.
+TWO JOINS (forms, not examples to copy)
+47. [Agent A] leaves "one value" -> [Agent B] takes over "one value": no wipe, the same value goes on.
+48. [Agent A] leaves "group piles" -> [Agent B] takes over "any", another set: a wipe, then B begins on an empty stage.

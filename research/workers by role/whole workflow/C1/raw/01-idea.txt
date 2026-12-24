@@ -1,0 +1,1 @@
+{"hook": "Why would a healthy bank run out of money?", "mia": ["deposits 100 dollars in the bank", "hears a rumour and fears losing her savings", "joins the queue as others rush to the bank"], "payoff": "Mia stays calm: a healthy bank fails only when everyone runs at once."}

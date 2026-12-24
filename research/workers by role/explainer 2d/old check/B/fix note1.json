@@ -1,0 +1,13 @@
+{
+ "low_before": "0.03",
+ "faults_before": 9,
+ "roles": [
+  "all"
+ ],
+ "faults_after": 9,
+ "low_after": "0.03",
+ "seconds": 29.4,
+ "dollars": 0.0029293,
+ "manager_dollars": 0,
+ "calls": 1
+}

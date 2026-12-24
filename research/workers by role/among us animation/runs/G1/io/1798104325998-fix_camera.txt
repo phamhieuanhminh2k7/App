@@ -1,0 +1,117 @@
+### PROMPT
+YOUR ROLE: camera. You keep the CAMERA for the whole video.
+You write: shots.json.
+
+The files of others you build on:
+--- events.json ---
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":4.0,"t1":7.6}],
+ "kill":{"t":8.6,"killer":"red","victim":"blue"},
+ "report":{"t":11.5,"by":"yellow"},
+ "meeting":{"t":13.0,"room":"mess"},
+ "votes":[
+  {"t":14.2,"who":"green","for":"red"},
+  {"t":14.8,"who":"yellow","for":"red"},
+  {"t":15.4,"who":"purple","for":"red"},
+  {"t":16.0,"who":"red","for":"green"}
+ ],
+ "eject":{"t":17.6,"who":"red"}}
+
+--- route.json ---
+{"crew":[
+ {"id":"red","moves":[
+  {"leave":0.8,"arrive":1.4,"room":"mess","dx":250,"dy":50},
+  {"leave":1.5,"arrive":3.6,"room":"power","dx":130,"dy":0},
+  {"leave":7.9,"arrive":8.4,"room":"power","dx":0,"dy":0},
+  {"leave":8.9,"arrive":11.4,"room":"mess","dx":0,"dy":0}
+ ]},
+ {"id":"blue","moves":[
+  {"leave":0.8,"arrive":1.4,"room":"mess","dx":250,"dy":50},
+  {"leave":1.5,"arrive":3.6,"room":"power","dx":-100,"dy":0}
+ ]},
+ {"id":"green","moves":[
+  {"leave":0.8,"arrive":3.8,"room":"lab","dx":0,"dy":0}
+ ]},
+ {"id":"yellow","moves":[
+  {"leave":0.8,"arrive":1.4,"room":"mess","dx":250,"dy":50},
+  {"leave":1.5,"arrive":5.6,"room":"engine","dx":0,"dy":0},
+  {"leave":9.4,"arrive":11.3,"room":"power","dx":60,"dy":0}
+ ]},
+ {"id":"purple","moves":[
+  {"leave":0.8,"arrive":5.8,"room":"store","dx":0,"dy":0}
+ ]}
+]}
+
+
+A NOTE FROM THE USER (it overrides the order): The POWER room (where the kill happens) must now lie in the RIGHT half of the map, not the left. Everything else of the story stays.
+Because of it map.json changed. OLD map.json:
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":650,"y":100,"w":700,"h":500},
+  {"id":"power","name":"POWER","x":100,"y":900,"w":600,"h":500},
+  {"id":"lab","name":"LAB","x":1300,"y":900,"w":600,"h":500},
+  {"id":"engine","name":"ENGINE","x":100,"y":1700,"w":600,"h":500},
+  {"id":"store","name":"STORE","x":1300,"y":1700,"w":600,"h":500}
+ ],
+ "corridors":[
+  {"id":"c1","x":550,"y":500,"w":250,"h":450},
+  {"id":"c2","x":1150,"y":500,"w":250,"h":450},
+  {"id":"c3","x":300,"y":1350,"w":250,"h":400},
+  {"id":"c4","x":1350,"y":1350,"w":250,"h":400},
+  {"id":"c5","x":700,"y":1200,"w":600,"h":500},
+  {"id":"c6","x":400,"y":1100,"w":900,"h":110}
+ ]}
+
+NEW map.json:
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":650,"y":100,"w":700,"h":500},
+  {"id":"power","name":"POWER","x":1300,"y":900,"w":600,"h":500},
+  {"id":"lab","name":"LAB","x":100,"y":900,"w":600,"h":500},
+  {"id":"engine","name":"ENGINE","x":1300,"y":1700,"w":600,"h":500},
+  {"id":"store","name":"STORE","x":100,"y":1700,"w":600,"h":500}
+ ],
+ "corridors":[
+  {"id":"c1","x":1200,"y":500,"w":250,"h":450},
+  {"id":"c2","x":600,"y":500,"w":250,"h":450},
+  {"id":"c3","x":1450,"y":1350,"w":250,"h":400},
+  {"id":"c4","x":400,"y":1350,"w":250,"h":400},
+  {"id":"c5","x":700,"y":1200,"w":600,"h":500},
+  {"id":"c6","x":700,"y":1100,"w":900,"h":110}
+ ]}
+
+
+Your present file(s):
+--- shots.json ---
+{"shots":[
+{"t":0,"look":"all"},
+{"t":4.4,"look":["green"],"zoom":1.0},
+{"t":5.8,"look":["green"],"zoom":1.2},
+{"t":7.2,"look":["green"],"zoom":1.0},
+{"t":8.0,"look":["red","blue"],"zoom":1.0},
+{"t":9.4,"look":["red","blue"],"zoom":1.0},
+{"t":11.0,"look":["yellow","blue"],"zoom":1.0},
+{"t":12.6,"look":["yellow","blue"],"zoom":1.0},
+{"t":13.6,"look":"all"},
+{"t":20.0,"look":"all"}
+]}
+
+
+A CODE CHECK FOUND these faults in your file(s). Repair every one and keep the rest as it is:
+- [shots.json] the view centre moves faster than 1500 units/s between t=7.2 and 8
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: shots.json. No other text.
+### ANSWER
+=== FILE shots.json
+{"shots":[
+{"t":0,"look":"all"},
+{"t":4.4,"look":["green"],"zoom":1.0},
+{"t":5.8,"look":["green"],"zoom":1.2},
+{"t":7.2,"look":["green"],"zoom":1.0},
+{"t":8.3,"look":["red","blue"],"zoom":1.0},
+{"t":9.4,"look":["red","blue"],"zoom":1.0},
+{"t":11.0,"look":["yellow","blue"],"zoom":1.0},
+{"t":12.6,"look":["yellow","blue"],"zoom":1.0},
+{"t":13.6,"look":"all"},
+{"t":20.0,"look":"all"}
+]}

@@ -1,0 +1,1 @@
+{"faults":[{"phrase":1,"task":"lines","what":"Keep 'not just' together on one line. Currently 'not' ends 'is not' and 'just' starts 'just drying'."},{"phrase":6,"task":"lines","what":"Keep 'the starch slowly' as one line. Currently it is split into 'the starch' and 'slowly'."}]}

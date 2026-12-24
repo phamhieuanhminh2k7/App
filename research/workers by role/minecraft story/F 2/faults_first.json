@@ -1,0 +1,32 @@
+[
+ [
+  "move",
+  "beat1",
+  "pip",
+  "beat 1: Pip does not come up to Mara (within 1.8 blocks) in the first 6.5 seconds"
+ ],
+ [
+  "move",
+  "beat4-face",
+  "hale",
+  "beat 4: Hale outside does not face Mara and Jonas"
+ ],
+ [
+  "camera",
+  "not-seen",
+  "line2 pip",
+  "line 2 speaks of pip, who is seen only 23% of that line: out of the picture (shot 2)"
+ ],
+ [
+  "camera",
+  "not-seen",
+  "line4 jonas",
+  "line 4 speaks of jonas, who is seen only 40% of that line: out of the picture (shot 3)"
+ ],
+ [
+  "camera",
+  "not-seen",
+  "line6 hale",
+  "line 6 speaks of hale, who is seen only 32% of that line: hidden behind a block (shot 5)"
+ ]
+]

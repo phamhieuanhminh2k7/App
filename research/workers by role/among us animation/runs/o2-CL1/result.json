@@ -1,0 +1,109 @@
+{
+ "faults_draft": [
+  {
+   "file": "map.json",
+   "type": "narrow",
+   "msg": "corridor c7 is narrower than 110 (100x1000)"
+  },
+  {
+   "file": "map.json",
+   "type": "not joined",
+   "msg": "room lab is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)"
+  },
+  {
+   "file": "map.json",
+   "type": "not joined",
+   "msg": "room power is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)"
+  },
+  {
+   "file": "map.json",
+   "type": "not joined",
+   "msg": "room engine is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)"
+  },
+  {
+   "file": "map.json",
+   "type": "not joined",
+   "msg": "room store is not joined to mess by overlapping corridors (two rectangles must share an area at least 90 across and more than 0 deep; only touching edges is not enough)"
+  },
+  {
+   "file": "camera.json",
+   "type": "camera fast",
+   "msg": "the view centre moves faster than 1500 units/s between t=15.9 and 16"
+  },
+  {
+   "file": "paths.json",
+   "type": "company",
+   "msg": "purple is 27 from yellow at t=7.2 (80 to 300 from second 4 to the meeting at 16; yellow is at (1056,2000))"
+  }
+ ],
+ "repairs_making": [
+  "map",
+  "movement",
+  "show",
+  "show"
+ ],
+ "faults_after_code": [],
+ "verdict": "ROLE show: zoom the meeting shot in from 0.5 to about 1.2, centred on mess at (1000,300), from 16s to 20s, so the crew and votes are large enough to read, and check that no label then covers a crew member.",
+ "faults_made": [],
+ "faults_fix_first": [
+  {
+   "file": "paths.json",
+   "type": "through wall",
+   "msg": "red is in or through a wall at t=4.9 at (1028,1117) (outside every room and corridor)"
+  },
+  {
+   "file": "paths.json",
+   "type": "through wall",
+   "msg": "blue is in or through a wall at t=3.9 at (1028,1117) (outside every room and corridor)"
+  },
+  {
+   "file": "paths.json",
+   "type": "through wall",
+   "msg": "yellow is in or through a wall at t=13.2 at (1032,1118) (outside every room and corridor)"
+  },
+  {
+   "file": "paths.json",
+   "type": "through wall",
+   "msg": "purple is in or through a wall at t=13.5 at (1024,1123) (outside every room and corridor)"
+  },
+  {
+   "file": "paths.json",
+   "type": "kill room",
+   "msg": "at the kill t=10 red and blue must both be in power (red (340,1000), blue (250,1000))"
+  },
+  {
+   "file": "paths.json",
+   "type": "report far",
+   "msg": "at the report t=14.5 yellow (420,1120) must be in power within 220 of the body (250,1000)"
+  },
+  {
+   "file": "paths.json",
+   "type": "vent",
+   "msg": "red must walk to the power vent (1650,450) and after the kill, before the report, have a key with jump:true at the engine vent (1650,2100)"
+  }
+ ],
+ "code_says_look_again": [
+  "movement"
+ ],
+ "fix_looked_again": [
+  "map",
+  "movement",
+  "show"
+ ],
+ "faults_fixed": [],
+ "make": {
+  "calls": 11,
+  "dollars": 0.13692,
+  "seconds": 882.2,
+  "manager_share": 0.44,
+  "max_input": 8632
+ },
+ "fix": {
+  "calls": 3,
+  "dollars": 0.03431,
+  "seconds": 290.9,
+  "manager_share": 0.0,
+  "max_input": 9921
+ },
+ "set": "CL"
+}

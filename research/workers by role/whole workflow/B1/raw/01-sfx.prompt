@@ -1,0 +1,165 @@
+YOUR ROLE: sfx. You choose the sound effects: 3 to 8 of them, each on an EVENT of the list (code takes its second from the event), a card that fits it, at least 0.6 s apart. JSON list: [{"event": "ev_03", "sound": "card id"}]
+YOUR JOB MANAGER SAYS: Story arc for both: calm setup (lines 1–5, with line 1 slightly ominous), rising tension from the rumour (6–10), then release at 11–12.
+
+**Music:** pick one card with a restrained, pulsing bed that can feel tense without drowning the voice, ideally one that lifts or stays neutral enough for a hopeful ending. No vocals or big drops.
+
+**SFX:** use 4–6, sparse and clear of key words: coins or money (line 2 or 3), rumour sting (6), crowd or footsteps (7 or 9), cash running out or thud (10), soft reassuring chime (11). Keep them quieter than speech. No comic sounds.
+
+THE SCRIPT (line number, then the sentence):
+1. Mia's savings can vanish by tomorrow, taken by scared neighbours.
+2. Mia puts 100 in the bank, which keeps only 10 as cash.
+3. It lends the other 90 out to families and businesses.
+4. This works because normally few people ask for their money at once.
+5. A loan cannot be called back quickly; it sits in houses and shops.
+6. One day Mia hears a rumour that the bank may not have enough money.
+7. Fear spreads, and she joins a long queue outside.
+8. The first in line gets all; later ones may get nothing, so everyone hurries.
+9. Others see the queue, and they join it too.
+10. The bank runs out of cash, sells at a loss, and can fail though healthy.
+11. Deposit insurance repays savings up to a limit, and a central bank lends cash.
+12. Mia and her neighbours have no reason to run, so her savings stay.
+THE EVENT LIST:
+[
+{
+"id": "ev_01",
+"line": 1,
+"word": "vanish",
+"owner": "money",
+"what": "Mia's coin pile shakes and starts to fade at its edges."
+},
+{
+"id": "ev_02",
+"line": 1,
+"word": "scared",
+"owner": "people",
+"what": "Neighbours turn toward Mia, looking worried and whispering."
+},
+{
+"id": "ev_03",
+"line": 2,
+"word": "100",
+"owner": "money",
+"what": "One coin stack of 100 slides through the bank's door."
+},
+{
+"id": "ev_04",
+"line": 2,
+"word": "10",
+"owner": "bank",
+"what": "The stack splits: 10 stays inside the visible cash store."
+},
+{
+"id": "ev_05",
+"line": 3,
+"word": "90",
+"owner": "money",
+"what": "The other 90 coins leave the bank, travelling right toward houses."
+},
+{
+"id": "ev_06",
+"line": 3,
+"word": "businesses",
+"owner": "money",
+"what": "Houses and shops appear on the right and receive the 90 coins."
+},
+{
+"id": "ev_07",
+"line": 4,
+"word": "few",
+"owner": "people",
+"what": "Only two or three people walk up to the bank door."
+},
+{
+"id": "ev_08",
+"line": 5,
+"word": "quickly",
+"owner": "money",
+"what": "Loan coins stay locked in houses and shops, with a blocked return arrow."
+},
+{
+"id": "ev_09",
+"line": 6,
+"word": "rumour",
+"owner": "labels",
+"what": "The written word RUMOUR appears in the top band."
+},
+{
+"id": "ev_10",
+"line": 6,
+"word": "enough",
+"owner": "bank",
+"what": "The visible cash store shrinks, looking low."
+},
+{
+"id": "ev_11",
+"line": 7,
+"word": "queue",
+"owner": "people",
+"what": "A long queue of people forms from the door downward-left."
+},
+{
+"id": "ev_12",
+"line": 8,
+"word": "first",
+"owner": "money",
+"what": "The first person in line receives a full coin stack."
+},
+{
+"id": "ev_13",
+"line": 8,
+"word": "nothing",
+"owner": "people",
+"what": "Later people in line reach the door with empty hands."
+},
+{
+"id": "ev_14",
+"line": 8,
+"word": "hurries",
+"owner": "people",
+"what": "The whole queue speeds up and pushes forward."
+},
+{
+"id": "ev_15",
+"line": 9,
+"word": "join",
+"owner": "people",
+"what": "More people from the side step into the queue."
+},
+{
+"id": "ev_16",
+"line": 10,
+"word": "loss",
+"owner": "money",
+"what": "A house or shop is hurriedly sold and returns a visibly smaller coin stack than its loan."
+},
+{
+"id": "ev_17",
+"line": 10,
+"word": "fail",
+"owner": "bank",
+"what": "The cash store empties and the bank's door shuts."
+},
+{
+"id": "ev_18",
+"line": 11,
+"word": "limit",
+"owner": "labels",
+"what": "The label INSURED UP TO A LIMIT appears in the top band."
+},
+{
+"id": "ev_19",
+"line": 11,
+"word": "central",
+"owner": "money",
+"what": "A central bank block appears and sends cash back into the bank."
+},
+{
+"id": "ev_20",
+"line": 12,
+"word": "stay",
+"owner": "money",
+"what": "Mia's coin pile turns solid again and sits safely back in the bank."
+}
+]
+THE SOUND CARDS:
+[{"id": "sound-pencil-writing", "what": "a pencil that writes on paper", "fits": "a line, a word or a tick that draws itself", "not_for": "a felt pen, a keyboard, a hit", "real": true}, {"id": "sound-camera-shutter", "what": "the shutter of a simple old camera", "fits": "the moment a picture freezes, a photo that lands", "not_for": "a phone's camera, a switch, a clock", "real": true}, {"id": "standin-coin-clink", "what": "one coin falls into a jar", "fits": "money put in, one coin", "not_for": "many coins", "real": false}, {"id": "standin-coins-pour", "what": "a stream of coins", "fits": "money going out in a rush", "not_for": "a single deposit", "real": false}, {"id": "standin-murmur", "what": "low voices of a crowd", "fits": "a queue that forms, a rumour", "not_for": "one person", "real": false}, {"id": "standin-door-shut", "what": "a heavy door shuts", "fits": "a bank closing, a failure", "not_for": "a light click", "real": false}, {"id": "standin-paper-flip", "what": "a sheet of paper flips", "fits": "news, a paper, a contract", "not_for": "a hit", "real": false}, {"id": "standin-soft-chime", "what": "one soft bell tone", "fits": "a protection, a relief", "not_for": "danger", "real": false}, {"id": "standin-low-thud", "what": "a dull hit", "fits": "a sudden loss, a collapse", "not_for": "happy moments", "real": false}, {"id": "standin-footsteps", "what": "quick steps", "fits": "people hurrying", "not_for": "standing still", "real": false}]

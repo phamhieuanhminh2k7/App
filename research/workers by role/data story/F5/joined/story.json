@@ -1,0 +1,88 @@
+{
+ "source": "Our World in Data, from IEA",
+ "hero": "nor",
+ "beats": [
+  {
+   "line": 1,
+   "paper": "night",
+   "title": "twenty twenty-five\n*Norway* new car sales",
+   "picture": {
+    "kind": "number",
+    "value": "nor.2025",
+    "unit": "%",
+    "note": "Norway's share of new car sales",
+    "say": "ninety-seven"
+   }
+  },
+  {
+   "line": 2,
+   "paper": "slate",
+   "title": "Share of new sales\nin *Norway*",
+   "picture": {
+    "kind": "line",
+    "hero": "nor",
+    "unit": "%",
+    "top": 100,
+    "ticks": [
+     50,
+     100
+    ],
+    "stops": [
+     {
+      "year": 2011,
+      "on": "one point four"
+     },
+     {
+      "year": 2015,
+      "on": "twenty-two",
+      "keep": true
+     },
+     {
+      "year": 2020,
+      "on": "seventy-five",
+      "keep": true
+     }
+    ]
+   }
+  },
+  {
+   "line": 3,
+   "paper": "night",
+   "title": "*Norway*'s share climbs\nyear after year",
+   "picture": "same"
+  },
+  {
+   "line": 4,
+   "paper": "black",
+   "title": "*Norway* holds the lead\nChina rises",
+   "picture": {
+    "kind": "columns",
+    "unit": "%",
+    "bars": [
+     {
+      "name": "Norway",
+      "value": "nor.2025",
+      "on": "ninety-seven",
+      "hero": true
+     },
+     {
+      "name": "China",
+      "value": "chn.2025",
+      "on": "fifty-three"
+     },
+     {
+      "name": "World",
+      "value": "wrl.2025",
+      "on": "twenty-five"
+     }
+    ]
+   }
+  },
+  {
+   "line": 5,
+   "paper": "ice",
+   "title": "World share of\nnew cars sold",
+   "picture": "same"
+  }
+ ]
+}

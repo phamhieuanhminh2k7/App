@@ -1,0 +1,75 @@
+{
+ "n": 1,
+ "faults": [
+  {
+   "job": "direction",
+   "role": "pauses",
+   "type": "MARK",
+   "msg": "line 2: pause 0 must be 0.15 to 1.6 seconds"
+  }
+ ],
+ "cues": [
+  {
+   "event": "ev_03",
+   "sound": "standin-coin-clink",
+   "at": 5.43
+  },
+  {
+   "event": "ev_06",
+   "sound": "standin-coins-pour",
+   "at": 10.16
+  },
+  {
+   "event": "ev_10",
+   "sound": "standin-murmur",
+   "at": 24.34
+  },
+  {
+   "event": "ev_12",
+   "sound": "standin-murmur",
+   "at": 29.04
+  },
+  {
+   "event": "ev_15",
+   "sound": "standin-paper-flip",
+   "at": 39.04
+  },
+  {
+   "event": "ev_18",
+   "sound": "standin-door-shut",
+   "at": 45.74
+  },
+  {
+   "event": "ev_20",
+   "sound": "standin-soft-chime",
+   "at": 51.93
+  }
+ ],
+ "events": [
+  "ev_01 line 1 \"bank\" 2.6s bank: The bank building stands in the centre, with its cash store visible inside.",
+  "ev_02 line 1 \"isn't\" 4.8s money: Most of the coins inside the bank fade out, leaving only a few.",
+  "ev_03 line 2 \"Mia\" 5.4s people: Mia walks up to the bank door and hands over her coins.",
+  "ev_04 line 2 \"100\" 6.5s labels: A label reading 100 appears over Mia's coins as they go in.",
+  "ev_05 line 2 \"keeps\" 8.1s money: Only 10 coins stay in the cash store; the rest are set aside.",
+  "ev_06 line 3 \"lends\" 10.2s money: The other 90 coins travel across the street to the bakery.",
+  "ev_07 line 3 \"90\" 11.5s labels: A label reading 90 rides on the coins moving toward the bakery.",
+  "ev_08 line 4 \"few\" 15.8s people: Only a few people stand at the counter asking for cash.",
+  "ev_09 line 5 \"cannot\" 19.0s money: The loaned coins sit locked inside the bakery and do not come back.",
+  "ev_10 line 6 \"rumour\" 24.3s labels: A speech bubble spreads a rumour from one person to the next.",
+  "ev_11 line 6 \"lacks\" 26.3s bank: The bank's cash store looks half empty.",
+  "ev_12 line 7 \"queue\" 29.0s people: A queue grows on the left side of the bank as more people arrive, and Mia joins its back.",
+  "ev_13 line 8 \"nothing\" 36.1s people: People at the front receive coins while those at the back get empty hands.",
+  "ev_14 line 9 \"hurries\" 37.3s people: The whole crowd rushes forward, pushing to reach the counter first.",
+  "ev_15 line 9 \"news\" 39.0s labels: A headline reading NEWS pops up and more people run toward the bank.",
+  "ev_16 line 10 \"runs\" 41.2s bank: The cash store empties completely as the crowd takes every last coin.",
+  "ev_17 line 10 \"loss\" 43.4s money: The bank's houses and bonds are sold off cheaply, with coins falling short.",
+  "ev_18 line 10 \"fail\" 45.7s bank: The bank building cracks and its doors close, though it was healthy before.",
+  "ev_19 line 11 \"repays\" 48.3s money: A state shield pays coins back to Mia, up to a marked limit.",
+  "ev_20 line 12 \"lend\" 51.9s money: Coins from the central bank flow into the bank's cash store.",
+  "ev_21 line 13 \"home\" 56.3s people: Mia sits calmly at home while the queue has disappeared.",
+  "ev_22 line 13 \"safe\" 58.6s bank: A protective shield hovers over the bank building, and the queue is gone."
+ ],
+ "colours": {},
+ "texts": [],
+ "stills": []
+}

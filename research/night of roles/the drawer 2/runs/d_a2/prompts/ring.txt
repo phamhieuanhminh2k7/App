@@ -1,0 +1,160 @@
+You draw 1 pieces for a short vertical video. Each is written once and then used by many videos with other inputs.
+
+THE FIXED FORM OF A PIECE. Plain browser JavaScript; no imports, no network, no timers, no Math.random, no Date.
+KINDS["<id>"] = (function(){ ...helpers... return { draw(c, p, kit){...}, box(p){...}, report(p){...} }; })();
+- c is a canvas 2d context on a frame 1080 x 1920 px. Leave it as you found it (save / restore).
+- p are the props. p.x, p.y = the MIDDLE of your slot, p.w, p.h = its size (usually 960 x 1100, may differ: compute everything from them).
+  p.s = where the piece is in its states: 0 = first, 1 = second ... any number between = on the way. p.t = seconds, only for small idle movement.
+  p.col = {ground, ink, paper, accent, second, third}, hex colours. The piece's inputs are props too.
+- Code glides p.s from one state to the next, so every number between must give a sensible in-between picture (things move, grow, slide, fade; nothing pops in).
+  It is the same object in every state.
+- draw paints inside the slot only. The ground colour is already painted behind it.
+- box(p) returns [x0, y0, x1, y1] in frame px: the outline of what draw paints for these props.
+- report(p) returns {state: "<name of the state nearest to p.s>", anchors: {...}}.
+- All text goes through c.fillText, at least 40 px high, wholly inside the slot, never over other text.
+- Nothing from the example inputs is typed into the code: every name and number comes from p.
+
+PIECE "ring": a thick ring that shows one share of a whole
+states in order (s = 0, 1, 2 ...), each line must be true in the picture:
+  s=0 empty: an empty pale ring, the label under it
+  s=1 filled: the ring filled to the share, the percent counting up in its middle
+  s=2 apart: the filled slice pulls a little out of the ring
+  s=3 beside: the ring small at the left, the percent very large at the right, the label under the percent
+what moves: the arc sweeps, the number counts, the slice pulls out, the ring shrinks aside
+inputs: p.percent = 0..100, p.label = what the share is of
+example inputs of one video: {"percent": 62, "label": "goes to rent"}
+
+Answer with the code only. Before each piece write a line `=== <id>` and nothing else between pieces.
+
+YOUR CODE BEFORE:
+KINDS["ring"] = (function(){
+  function cl(v){ return Math.max(0, Math.min(1, v)); }
+  function ez(v){ v = cl(v); return v*v*(3-2*v); }
+  function lerp(a,b,t){ return a+(b-a)*t; }
+  function est(s,size){
+    var n = 0;
+    Array.from(s).forEach(function(ch){
+      n += ch.charCodeAt(0) > 0x2E80 ? 1 : /[il.,:;'!| ]/.test(ch) ? 0.3 : /[mwMW@%]/.test(ch) ? 0.9 : /[A-Z]/.test(ch) ? 0.7 : 0.6;
+    });
+    return n*size;
+  }
+  function wrap(str,size,max,lines){
+    var out = [], cur = '';
+    String(str).split(/\s+/).filter(Boolean).forEach(function(word){
+      var t = cur ? cur+' '+word : word;
+      if(est(t,size) <= max){ cur = t; return; }
+      if(cur) out.push(cur);
+      cur = '';
+      Array.from(word).forEach(function(ch){
+        if(cur && est(cur+ch,size) > max){ out.push(cur); cur = ''; }
+        cur += ch;
+      });
+    });
+    if(cur) out.push(cur);
+    if(out.length > lines){
+      out = out.slice(0,lines);
+      var l = out[lines-1];
+      while(l.length > 1 && est(l+'…',size) > max) l = l.slice(0,-1);
+      out[lines-1] = l+'…';
+    }
+    return out;
+  }
+  function layout(p){
+    var x0 = p.x-p.w/2, y0 = p.y-p.h/2;
+    var pc = Math.max(0,Math.min(100,+p.percent || 0));
+    var dec = String(pc).indexOf('.') >= 0 ? 1 : 0;
+    var k = cl(p.s-2), e = ez(k), kr = ez(k*2);
+    var R1 = Math.max(60, Math.min(p.w*0.38, (p.h-300)/2.24));
+    var R2 = Math.min(p.w*0.18, p.h*0.3);
+    var R = lerp(R1,R2,kr);
+    var cy1 = y0+20+R1*1.12;
+    var cx = lerp(p.x, x0+R2*1.15+4, kr), cy = lerp(cy1, p.y, kr);
+    var shown = pc*ez(p.s);
+    var a0 = -Math.PI/2, a1 = a0+Math.PI*2*shown/100;
+    var d = R*0.12*ez(p.s-1), mid = (a0+a1)/2;
+    var rw = p.w*0.54, rx = x0+p.w-rw/2-4;
+    var small = R1*0.54;
+    var large = Math.min(280, rw/est('100%',1), p.h*0.3);
+    var size = Math.max(40, lerp(small,large,e)*(1-0.6*Math.sin(Math.PI*k)));
+    var str = shown.toFixed(dec)+'%';
+    var tx = lerp(p.x,rx,k*k), ty = lerp(cy1, p.y-20, e)+size*0.35;
+    var lines = wrap(p.label || '', 54, rw, 3);
+    var ly = lerp(cy1+R1*1.12+70, p.y+large*0.35+70, k*k*k);
+    return {x0:x0, y0:y0, cx:cx, cy:cy, R:R, T:R*0.28, a0:a0, a1:a1, shown:shown,
+      ox:Math.cos(mid)*d, oy:Math.sin(mid)*d, str:str, size:size, tx:tx, ty:ty,
+      lines:lines, lx:lerp(p.x,rx,e), ly:ly, rw:rw};
+  }
+  return {
+    draw: function(c,p,kit){
+      var L = layout(p), C = p.col;
+      c.save();
+      c.fillStyle = C.ink;
+      c.globalAlpha = 0.15;
+      c.beginPath();
+      c.arc(L.cx,L.cy,L.R,0,Math.PI*2);
+      c.arc(L.cx,L.cy,L.R-L.T,Math.PI*2,0,true);
+      c.fill();
+      c.globalAlpha = 1;
+      if(L.shown > 0){
+        var x = L.cx+L.ox, y = L.cy+L.oy;
+        c.fillStyle = C.accent;
+        c.beginPath();
+        c.arc(x,y,L.R,L.a0,L.a1);
+        c.arc(x,y,L.R-L.T,L.a1,L.a0,true);
+        c.closePath();
+        c.fill();
+      }
+      c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+      var a = cl(p.s*3);
+      if(a > 0){
+        c.globalAlpha = a;
+        c.fillStyle = C.ink;
+        c.font = 'bold ' + L.size + 'px sans-serif';
+        c.fillText(L.str, L.tx, L.ty, L.rw);
+      }
+      c.globalAlpha = 1;
+      c.fillStyle = C.ink;
+      c.font = 'bold 54px sans-serif';
+      L.lines.forEach(function(line,i){ c.fillText(line, L.lx, L.ly+i*64, L.rw); });
+      c.restore();
+    },
+    box: function(p){
+      var L = layout(p);
+      var b = [L.cx-L.R, L.cy-L.R, L.cx+L.R, L.cy+L.R];
+      function add(x0,y0,x1,y1){ b = [Math.min(b[0],x0), Math.min(b[1],y0), Math.max(b[2],x1), Math.max(b[3],y1)]; }
+      if(L.shown > 0) L.lines.length;
+      if(p.s > 0){
+        var w = Math.min(L.rw, est(L.str,L.size));
+        add(L.tx-w/2, L.ty-L.size*0.8, L.tx+w/2, L.ty);
+        for(var i=0;i<=24;i++){
+          var a = L.a0+(L.a1-L.a0)*i/24;
+          var x = L.cx+L.ox+Math.cos(a)*L.R, y = L.cy+L.oy+Math.sin(a)*L.R;
+          add(x,y,x,y);
+        }
+      }
+      L.lines.forEach(function(line,i){
+        var w = Math.min(L.rw, est(line,54));
+        add(L.lx-w/2, L.ly+i*64-44, L.lx+w/2, L.ly+i*64+14);
+      });
+      return b;
+    },
+    report: function(p){
+      var L = layout(p);
+      return {
+        state: ['empty','filled','apart','beside'][Math.max(0,Math.min(3,Math.round(p.s)))],
+        anchors: {ring: [L.cx,L.cy], percent: [L.tx, L.ty-L.size*0.35], label: [L.lx,L.ly]}
+      };
+    }
+  };
+})();
+
+
+Code ran it on every frame, with the example inputs (A, slot 960 x 1100, ground #1E37D8) and with inputs you had not seen (B: {"percent": 4, "label": "of the day spent outdoors by a city office worker"}; slot 900 x 900, ground #17171B). It found:
+- [inputs A] SMALL state 0 'empty': only 0.5% of the slot is painted: draw it much bigger
+- [inputs A] CONTRAST state 0: 'goes to rent' cannot be read on what lies under it (contrast 2.29): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills
+- [inputs B] SMALL state 0 'empty': only 0.0% of the slot is painted: draw it much bigger
+- [inputs B] CONTRAST state 0: 'of the day spent' cannot be read on what lies under it (contrast 1.08): on the ground use p.col.paper or p.col.accent, keep p.col.ink for text on light fills
+- [inputs B] BROKENWORD : 'of the day spent outdoors by a city office worker' from the inputs is never written whole: do not cut a word, shorten it or end it with dots; make the letters smaller or wrap between words
+- [inputs B] DATA : 'of the day spent outdoors by a city office worker' from the inputs is never written
+- [inputs B] STAGE BLANK 0.3-2.3 s: nothing on screen
+Mend these, keep the rest. Answer with the whole corrected piece in the same form.

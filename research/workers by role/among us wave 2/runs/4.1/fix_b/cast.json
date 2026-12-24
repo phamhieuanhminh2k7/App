@@ -1,0 +1,38 @@
+{
+ "crew": [
+  {
+   "name": "MIKE",
+   "colour": "blue"
+  },
+  {
+   "name": "LUNA",
+   "colour": "brown"
+  },
+  {
+   "name": "SAM",
+   "colour": "yellow"
+  },
+  {
+   "name": "TOM",
+   "colour": "purple"
+  },
+  {
+   "name": "ERIN",
+   "colour": "orange"
+  },
+  {
+   "name": "HAL",
+   "colour": "pink"
+  },
+  {
+   "name": "RIO",
+   "colour": "green"
+  },
+  {
+   "name": "KIM",
+   "colour": "cyan"
+  }
+ ],
+ "impostor": "RIO",
+ "_wanted": "green"
+}

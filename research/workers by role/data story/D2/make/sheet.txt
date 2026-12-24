@@ -1,0 +1,19 @@
+SHARED FACTS (5 lines)
+
+Line | seconds | words | picture | story
+1 | 0.3–3.7 | 8–10 | huge "97%" (nor.2025) | Today almost every new Norwegian car sold has a plug.
+2 | 4.0–8.6 | 10–13 | line chart: stops nor.2011, nor.2015 | It started tiny, then grew.
+3 | 8.9–12.8 | 10–12 | same line chart: stops nor.2020, nor.2025 | It surged to nearly all.
+4 | 13.1–16.3 | 8–9 | columns: Norway rises (nor.2025), then China (chn.2025) | China is far behind.
+5 | 16.6–19.2 | 6–8 | same columns: World rises (wrl.2025) | The world is further behind.
+
+Line chart: Norway only, 2011–2025; 2019 is a plain point, never spoken.
+Columns: all 2025, order Norway, China, World; World's space stays empty until line 5.
+
+Say each stop's year and value in lines 2–3. nor.2011 is spoken "about one" (screen: 1.4%). Other values are exact. Say "percent", not "of every hundred".
+
+Wording: "new cars sold", "with a plug". Never "fully electric".
+
+Names: "Norway", "China", "World" (spoken "the world").
+
+Colours: off-white paper, dark ink; Norway strong red; China and World grey.

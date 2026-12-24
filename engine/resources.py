@@ -10,10 +10,10 @@
 # skill's waiting list instead (ask_owner).
 import os, sys, json, time, re, glob, hashlib, shutil, uuid
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path[:0] = [HERE]
-import safe, credits as C
+import safe, places, credits as C
 
-SKILLS = os.environ.get("SKILLS_HOME") or os.path.join(APP, "skills")
-GLOBAL_HOME = os.environ.get("RESOURCES_HOME") or os.path.join(APP, "cache")         # tests: a folder of their own
+SKILLS = places.SKILLS
+GLOBAL_HOME = os.environ.get("RESOURCES_HOME") or places.STATE         # tests: a folder of their own
 GLOBAL_LEDGER = os.path.join(GLOBAL_HOME, "ledger.jsonl")              # spending that belongs to no skill
 KINDS = ("sound", "music", "picture", "clip", "watermark", "footage", "voice")
 SOURCES = {   # the source options a skill can have, from the narrowest

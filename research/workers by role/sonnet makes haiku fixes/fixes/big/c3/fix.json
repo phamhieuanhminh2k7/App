@@ -1,0 +1,36 @@
+{
+ "name": "c3",
+ "note": "big",
+ "who": "haiku table",
+ "answers": [
+  "files",
+  "files",
+  "files"
+ ],
+ "retries": 2,
+ "faults_named": [
+  "SUBTITLE: \"pump\" lies on the subtitles (y 1385..1515) at second 0.2: its y is 1409..1825",
+  "FRAME: \"pump\" is more than a third outside the picture at second 0.2 (box x 778..1302, y 2479..2895)",
+  "SUBTITLE: \"pump\" lies on the subtitles (y 1385..1515) at second 0.2: its y is 1409..1825"
+ ],
+ "gave_up": false,
+ "dollars": 0.00795,
+ "seconds": 40.9,
+ "calls": 3,
+ "sonnet_dollars": 0,
+ "new_faults": [
+  "SUBTITLE: \"pump\" lies on the subtitles (y 1385..1515) at second 0.2: its y is 1409..1825"
+ ],
+ "old_table_broke": false,
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 59,
+ "did": {
+  "area_x": 1.96,
+  "main_colours": [
+   "200,70,61",
+   "228,240,238"
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+YOUR ROLE: beats. You write the EVENT LIST of the picture: what is SEEN to happen, on which word. 16 to 22 events, in order, every line 1 to 3 of them. JSON list: {"id": "ev_01", "line": 1, "word": "one word of that line", "owner": "bank"|"people"|"money"|"labels", "what": "one short sentence: what appears or changes"}. Owners: bank = the building, its door, its cash store; people = Mia and every other person, the queue; money = coins and notes that move, loans, houses, the central bank's cash, the protection; labels = written words and numbers (at most 8 events).
+
+THE SCRIPT (line number, then the sentence):
+1. Mia's savings can vanish by tomorrow, taken by scared neighbours.
+2. Mia puts 100 in the bank, which keeps only 10 as cash.
+3. But that money sits in somebody's house, and nobody can pull it back today.
+4. This works because normally few people ask for their money at once.
+5. A loan cannot be called back quickly; it sits in houses and shops.
+6. One day Mia hears a rumour that the bank may not have enough money.
+7. Fear spreads, and she joins a long queue outside.
+8. The first in line gets all; later ones may get nothing, so everyone hurries.
+9. Others see the queue, and they join it too.
+10. The bank runs out of cash, sells at a loss, and can fail though healthy.
+11. Deposit insurance repays savings up to a limit, and a central bank lends cash.
+12. Mia and her neighbours have no reason to run, so her savings stay.
+Stressed words: {"1": "vanish", "2": "100", "3": "today", "4": "few", "5": "quickly", "6": "rumour", "7": "queue", "8": "first", "9": "join", "10": "fail", "11": "limit", "12": "stay"}
+
+ONE LINE CHANGED. Line 3 of the script was "It lends the other 90 out to families and businesses." and is now "But that money sits in somebody's house, and nobody can pull it back today.".
+The events of line 3 were: [{"id": "ev_05", "line": 3, "word": "90", "owner": "money", "what": "The other 90 coins leave the bank, travelling right toward houses."}, {"id": "ev_06", "line": 3, "word": "businesses", "owner": "money", "what": "Houses and shops appear on the right and receive the 90 coins."}]
+Answer with ONLY a JSON list of the events of line 3 as they should be now (keep an id when the event stays; change its word to one of the new line).

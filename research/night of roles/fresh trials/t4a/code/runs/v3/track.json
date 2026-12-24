@@ -1,0 +1,225 @@
+{
+ "frames": 830,
+ "drawing": "../../drawings/seed.py",
+ "colour": "gold",
+ "states": [
+  {
+   "at": 0,
+   "place": "low",
+   "ground": "paper",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 36,
+   "knobs": {
+    "sink": 0.5
+   },
+   "speed": "snap"
+  },
+  {
+   "at": 59,
+   "place": "low",
+   "ground": "paper",
+   "beside": [
+    "fingernail"
+   ],
+   "speed": "normal"
+  },
+  {
+   "at": 120,
+   "place": "small",
+   "ground": "paper",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 156,
+   "place": "low",
+   "ground": "paper",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 189,
+   "knobs": {
+    "sink": 0.7
+   },
+   "speed": "snap"
+  },
+  {
+   "at": 216,
+   "place": "high",
+   "ground": "black",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 216,
+   "knobs": {
+    "sink": 1.8
+   },
+   "speed": "slow"
+  },
+  {
+   "at": 251,
+   "knobs": {
+    "grow": 1
+   },
+   "speed": "snap"
+  },
+  {
+   "at": 289,
+   "place": "low",
+   "ground": "green",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 306,
+   "knobs": {
+    "grow": 2
+   }
+  },
+  {
+   "at": 373,
+   "place": "low",
+   "ground": "orange",
+   "beside": [
+    "person"
+   ],
+   "speed": "normal"
+  },
+  {
+   "at": 383,
+   "knobs": {
+    "grow": 3
+   },
+   "speed": "slow"
+  },
+  {
+   "at": 413,
+   "knobs": {
+    "sink": 0
+   }
+  },
+  {
+   "at": 437,
+   "place": "low",
+   "ground": "orange",
+   "beside": [
+    "person"
+   ],
+   "speed": "normal"
+  },
+  {
+   "at": 475,
+   "knobs": {
+    "grow": 4
+   },
+   "speed": "slow"
+  },
+  {
+   "at": 514,
+   "place": "low",
+   "ground": "orange",
+   "beside": [
+    "person"
+   ],
+   "speed": "normal",
+   "label": "20"
+  },
+  {
+   "at": 545,
+   "beside": [
+    "person",
+    "house"
+   ]
+  },
+  {
+   "at": 545,
+   "knobs": {
+    "grow": 5
+   },
+   "speed": "slow"
+  },
+  {
+   "at": 594,
+   "place": "full",
+   "ground": "orange",
+   "beside": [
+    "person"
+   ],
+   "speed": "normal",
+   "label": ""
+  },
+  {
+   "at": 618,
+   "knobs": {
+    "shade": 1
+   }
+  },
+  {
+   "at": 643,
+   "place": "low",
+   "ground": "night",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 643,
+   "knobs": {
+    "grow": 0,
+    "shade": 0,
+    "dirt": 0
+   },
+   "speed": "slow"
+  },
+  {
+   "at": 681,
+   "knobs": {
+    "inside": 1
+   }
+  },
+  {
+   "at": 704,
+   "place": "low",
+   "ground": "paper",
+   "beside": [],
+   "speed": "normal"
+  },
+  {
+   "at": 707,
+   "knobs": {
+    "sink": -4,
+    "inside": 0,
+    "dirt": 1
+   },
+   "speed": "slow"
+  },
+  {
+   "at": 721,
+   "knobs": {
+    "sink": 0.5
+   },
+   "speed": "snap"
+  },
+  {
+   "at": 755,
+   "place": "small",
+   "ground": "paper",
+   "beside": [],
+   "speed": "normal"
+  }
+ ],
+ "acts": [
+  {
+   "do": "press",
+   "at": 194,
+   "until": 217,
+   "word": "NOTHING",
+   "colour": "#D9301A"
+  }
+ ],
+ "seed_scale": 0.625
+}

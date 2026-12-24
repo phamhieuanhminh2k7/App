@@ -1,0 +1,14 @@
+## sheets_1 = sheet 1 452500e9.png
+This sheet works, from 0 to about 10 seconds. The 39% for 2012, the 9.0% for 2016, and the 65% coal and 1.6% gas for 1990 match the table and their titles. What the voice talks about is large on screen, and nothing is cut off or overlapping. I checked only this one of the five sheets.
+
+## sheets_2 = sheet 2 63e1bd6b.png
+This sheet works. The 1990 and 2000 bars and the line chart up to 2012 match the table and the voice, and no title gets ahead of what is being said. The smallest text, such as the "1990 65" marker and the chart's axis labels, is faint on a phone, but the main numbers carry the point.
+
+## sheets_3 = sheet 3 8624587c.png
+This sheet works. The coal fall from 22% in 2015 to 9.0% in 2016, the guess between coal, wind and gas, and the slight dip in wind all match the words and the table, and the gas answer is not given away early.
+
+## sheets_4 = sheet 4 43326525.png
+This sheet (about 32 to 45 seconds) works. The numbers match the table, the titles fit their pictures, what the voice talks about is on screen, and the final coal figure stays hidden until it is spoken.
+
+## sheets_5 = sheet 5 3fdf8f59.png
+This sheet works. It shows coal in 2025 at 0.1%, or about one unit in a thousand, which matches the script and the table. The number is large and nothing is cut off or overlapping.

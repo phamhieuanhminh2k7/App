@@ -1,0 +1,34 @@
+23:50:45 the copy works on port 8791
+23:50:45 shape: True
+23:50:45 the video projects/cramming_loses_by_the_agents
+23:50:45 [running, 0 credits] writer.0 working 0
+23:51:03 [running, 31 credits] writer.0 done 31 | reader.0 working 0
+23:51:15 [running, 53 credits] writer.0 working (adjust) 31 | reader.0 check 22
+23:51:15   SAYS First reader: Heard once, "It" has no clear meaning and the line sounds like good news right after "memory leaks", because the fact's "only" is missing. / The listener never hears what was compared, so "One block" and "Spread out" arrive without meaning. / I sent it back to Writer. Nothing for you to do.
+23:51:23 [running, 72 credits] writer.0 done 50 | reader.0 working (adjust) 22
+23:51:27 [running, 88 credits] writer.0 done 50 | reader.0 done 38 | speaker.0 working 0
+23:56:09 [running, 88 credits] writer.0 done 50 | reader.0 done 38 | speaker.0 done 0 | composer.0 working 0
+23:58:03 [running, 287 credits] writer.0 done 50 | reader.0 done 38 | speaker.0 done 0 | composer.0 working 199
+23:58:33 [running, 406 credits] writer.0 done 50 | reader.0 done 38 | speaker.0 done 0 | composer.0 done 318 | look.0 working 0
+23:58:35 [running, 406 credits] writer.0 done 50 | reader.0 done 38 | speaker.0 done 0 | composer.0 done 318 | look.0 done 0 | judge.0 working 0
+23:58:39 [running, 441 credits] writer.0 done 50 | reader.0 done 38 | speaker.0 done 0 | composer.0 done 318 | look.0 done 0 | judge.0 working 35
+23:58:41 [running, 482 credits] writer.0 done 50 | reader.0 done 38 | speaker.0 done 0 | composer.0 done 318 | look.0 done 0 | judge.0 working 76
+23:58:43 [running, 495 credits] writer.0 done 50 | reader.0 done 38 | speaker.0 done 0 | composer.0 done 318 | look.0 done 0 | judge.0 working 89
+23:58:47 [running, 574 credits] writer.0 done 50 | reader.0 done 38 | speaker.0 done 0 | composer.0 working (adjust) 318 | look.0 check 0 | judge.0 check 168
+23:58:47   SAYS Picture judge: 8.8 s: "AROUND" is the largest word on the screen, so a filler word outweighs the year "eighteen eighty-five", which is what matters. / 12.5 s: The words are small and sit in a mostly empty picture: for about a second there is only a thin "HE LEARNED (LISTS)", and the whole screen looks like a caption next to the huge screens 7 and 9. / 11.7 s: "MEMORY.", the point of the sentence, is pushed off only 10 frames after it is heard, so it can hardly be read at full brightness. / 16.9 s: "THIS TIME," sits tiny in an otherwise empty picture for more than half a second, between two screens full of huge type, so it looks like a leftover caption. / 23.3 s: The last word "DAY." and its bar are cut away only about half a second after the word is heard, so the second "a little another day" step barely registers. / 34.0 s: "Those are averages." sits as a tiny block in a mostly empty picture for about a second, far smaller than the screens around it, so it looks like a caption and the key word "averages" has no weight. / I sent it back to Composer. Nothing for you to do.
+23:59:20 [running, 683 credits] writer.0 done 50 | reader.0 done 38 | speaker.0 done 0 | composer.0 done 427 | look.0 working (adjust) 0 | judge.0 check 168
+23:59:22 [running, 683 credits] writer.0 done 50 | reader.0 done 38 | speaker.0 done 0 | composer.0 done 427 | look.0 done 0 | judge.0 working (adjust) 168
+23:59:26 [running, 698 credits] writer.0 done 50 | reader.0 done 38 | speaker.0 done 0 | composer.0 done 427 | look.0 done 0 | judge.0 working (adjust) 184
+23:59:28 [running, 729 credits] writer.0 done 50 | reader.0 done 38 | speaker.0 done 0 | composer.0 done 427 | look.0 done 0 | judge.0 working (adjust) 215
+23:59:30 [running, 767 credits] writer.0 done 50 | reader.0 done 38 | speaker.0 done 0 | composer.0 done 427 | look.0 done 0 | judge.0 working (adjust) 252
+23:59:32 [running, 783 credits] writer.0 done 50 | reader.0 done 38 | speaker.0 done 0 | composer.0 working (adjust) 427 | look.0 check 0 | judge.0 check 269
+23:59:32   SAYS Picture judge: 37.1 s: The line through PROMISE cancels the word after NO, so with the sound off it reads as "no 'no promise'", the opposite of the warning, and it also cuts across the letters. / I sent it back to Composer. Nothing for you to do.
+23:59:36 [running, 821 credits] writer.0 done 50 | reader.0 done 38 | speaker.0 done 0 | composer.0 done 465 | look.0 done 0 | judge.0 working (adjust) 269
+23:59:38 [running, 835 credits] writer.0 done 50 | reader.0 done 38 | speaker.0 done 0 | composer.0 done 465 | look.0 done 0 | judge.0 done 283 | film.0 working 0
+00:05:10 [running, 835 credits] writer.0 done 50 | reader.0 done 38 | speaker.0 done 0 | composer.0 done 465 | look.0 done 0 | judge.0 done 283 | film.0 done 0 | eyes.0 working 0
+00:05:16 [running, 854 credits] writer.0 done 50 | reader.0 done 38 | speaker.0 done 0 | composer.0 done 465 | look.0 done 0 | judge.0 done 283 | film.0 done 0 | eyes.0 working 19
+00:05:18 [finished, 874 credits] writer.0 done 50 | reader.0 done 38 | speaker.0 done 0 | composer.0 done 465 | look.0 done 0 | judge.0 done 283 | film.0 done 0 | eyes.0 done 39
+00:05:18   SAYS Last eyes: What works: the big type is easy to read, the colour changes (cream, black, blue) mark the sections clearly, and the stack (1.5–2.5), leak bar (7.5) and dots (18.5–25.5) support the words. What is weak: at 14.5 two cards overlap and can't be read. At 23.5 "RESEARCHERS" starts under the "a little today" block, so two ideas share one screen for a moment. I saw one still a second and heard nothing, s / - 14.5 s: The large orange "ONE" sits on top of the faded previous lines ("HE LEARNED LISTS OF NONSENSE SYLLABLES. DAX BOK YAT"), so the frame is a jumble where neither can be read. Proposal: Clear the previous card completely before "ONE" appears: end its fade-out at or before the first frame of "ONE", or use a hard cut.
+00:05:18   SAYS Last eyes: The video is finished. To change something, click what it is about (a resource, an agent or a moment on the timeline) and write your note.
+00:05:18 the run ended as finished
+00:05:18 the copy is stopped

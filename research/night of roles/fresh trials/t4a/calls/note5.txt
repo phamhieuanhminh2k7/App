@@ -1,0 +1,1 @@
+[{"kind": "speed", "target": "screen", "name": "screen 6", "screens": [6], "direction": "livelier", "word": "", "text": "", "assumed": "At 12.0 s the video is in screen 6, and 'drags' is read as a request for a faster, livelier pace, though 'do something' is vague."}]

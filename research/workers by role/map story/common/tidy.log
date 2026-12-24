@@ -1,0 +1,9 @@
+{"run": "C2", "before": 5, "after": 1, "seconds": 383, "left": ["tool: CUT OFF"]}
+{"run": "A", "before": 3, "after": 2, "seconds": 403, "left": ["tool: CUT OFF", "tool: ONE OVER THE OTHER"]}
+{"run": "C1", "before": 5, "after": 2, "seconds": 430, "left": ["tool: THE GLOBE IS SMALL", "tool: TOO SHORT TO READ"]}
+{"run": "D1", "before": 8, "after": 5, "seconds": 133, "left": ["tool: UNDER THE SUBTITLES", "tool: THE MAP IS EMPTY from 0.0 to 1.5 s", "tool: BEHIND THE SUBTITLES", "camera does not show what is spoken", "the moving ship is out of the picture"]}
+{"run": "C4h", "before": 9, "after": 3, "seconds": 312, "left": ["tool: THE MAP IS EMPTY from 0.0 to 1.5 s", "tool: TOO SHORT TO READ", "the moving ship is out of the picture"]}
+{"run": "C3n", "before": 10, "after": 6, "seconds": 373, "left": ["tool: CUT OFF", "tool: CUT OFF", "tool: THE MAP IS EMPTY from 0.0 to 1.5 s", "tool: TOO SHORT TO READ", "route misses a stop or has the wrong order", "the moving ship is out of the picture"]}
+{"run": "E1", "before": 10, "after": 4, "seconds": 413, "left": ["tool: CUT OFF", "tool: THE MAP IS EMPTY from 0.0 to 1.5 s", "tool: TOO SHORT TO READ", "the moving ship is out of the picture"]}
+{"run": "E2", "before": 11, "after": 7, "seconds": 268, "left": ["tool: CUT OFF", "tool: CAMERA TOO FAST at 14.0 s", "tool: CAMERA TOO FAST at 14.1 s", "tool: THE MAP IS EMPTY from 0.0 to 1.5 s", "tool: NOT IN THE PICTURE", "ship runs over land", "the moving ship is out of the picture"]}
+{"run": "D2", "before": 15, "after": 8, "seconds": 417, "left": ["tool: THE START is empty", "tool: CUT OFF", "tool: CUT OFF", "tool: CUT OFF", "tool: THE MAP IS EMPTY from 0.0 to 1.5 s", "camera does not show what is spoken", "name at a wrong place", "words on the subtitles"]}

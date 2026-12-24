@@ -1,0 +1,9 @@
+e_top | set even | role neutral | group top (richest ten) | 10 people | 10 coins | - | arithmetic: an even split
+e_mid | set even | role neutral | group mid (middle forty) | 40 people | 40 coins | - | arithmetic: an even split
+e_bot | set even | role neutral | group bot (poorest fifty) | 50 people | 50 coins | - | arithmetic: an even split
+i_top | set income | role record | group top (richest ten) | 10 people | 52 coins | 2021 | World Inequality Report 2022
+i_mid | set income | role record | group mid (middle forty) | 40 people | 40 coins | 2021 | World Inequality Report 2022
+i_bot | set income | role record | group bot (poorest fifty) | 50 people | 8 coins | 2021 | World Inequality Report 2022
+w_top | set wealth | role later | group top (richest ten) | 10 people | 76 coins | 2021 | World Inequality Report 2022
+w_mid | set wealth | role later | group mid (middle forty) | 40 people | 22 coins | 2021 | World Inequality Report 2022
+w_bot | set wealth | role later | group bot (poorest fifty) | 50 people | 2 coins | 2021 | World Inequality Report 2022

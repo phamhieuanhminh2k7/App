@@ -1,0 +1,380 @@
+[
+ {
+  "id": "root",
+  "looks": "Tan root with a thin dark line on brown earth: one thick strand from the upper left that branches into thin tips, all inside the picture.",
+  "mood": [
+   "earthy",
+   "quiet"
+  ],
+  "words": [
+   "underground",
+   "soil",
+   "branch",
+   "origin",
+   "nature",
+   "plant",
+   "growth"
+  ],
+  "fits": "An underground view explaining how a plant takes hold or spreads.",
+  "not_for": "Showing a whole root system; it reads like a bare branch.",
+  "place": "starts near (330, 180), reaches x 40-1000 and y 1320",
+  "refuse": ""
+ },
+ {
+  "id": "big-title",
+  "looks": "Two stacked huge slightly tilted words with thick navy outline, WHY in white above SIX? in yellow.",
+  "mood": [
+   "loud",
+   "curious"
+  ],
+  "words": [
+   "hook",
+   "headline",
+   "opening",
+   "question",
+   "text",
+   "caption",
+   "intro"
+  ],
+  "fits": "The first second of a video, to put a question or hook on screen.",
+  "not_for": "Long sentences or calm moments; it shouts over everything.",
+  "place": "middle of the upper half, x 200-875, y 385-880, centre (540, 640)",
+  "refuse": ""
+ },
+ {
+  "id": "book",
+  "looks": "Flat open book seen from the front, red cover, two cream pages with grey bars for text, dark outline.",
+  "mood": [
+   "calm",
+   "studious"
+  ],
+  "words": [
+   "reading",
+   "study",
+   "story",
+   "knowledge",
+   "manual",
+   "school",
+   "pages"
+  ],
+  "fits": "When the narrator speaks of reading, learning, rules or a written story.",
+  "not_for": "When real text on the page must be read.",
+  "place": "stands on y 1280, x 100-980, 500 high, middle (540, 1040)",
+  "refuse": ""
+ },
+ {
+  "id": "pot",
+  "looks": "Red two-handled pot with a grey lid and dark knob, faint white round puffs of steam above.",
+  "mood": [
+   "homely",
+   "warm"
+  ],
+  "words": [
+   "kitchen",
+   "boil",
+   "soup",
+   "stew",
+   "dinner",
+   "saucepan",
+   "recipe"
+  ],
+  "fits": "A cooking step, something boiling or a meal being made.",
+  "not_for": "Showing the contents; lid is on and steam barely visible.",
+  "place": "stands on y 1290, x 95-985, knob at y 740, body middle (540, 1110)",
+  "refuse": ""
+ },
+ {
+  "id": "molecule",
+  "looks": "Large glossy blue ball in front, two smaller white balls half hidden behind its lower left and right.",
+  "mood": [
+   "simple",
+   "scientific"
+  ],
+  "words": [
+   "h2o",
+   "chemistry",
+   "atom",
+   "science",
+   "liquid",
+   "particle",
+   "bond"
+  ],
+  "fits": "A plain science explanation about water or what it is made of.",
+  "not_for": "Exact chemistry; bonds and angle are hidden, can read as mouse ears.",
+  "place": "centre (540, 800), x 205-875, y 535-1090",
+  "refuse": ""
+ },
+ {
+  "id": "impact-star",
+  "looks": "Nine short thin white dashes in a ring on dark navy, pointing outward from an empty middle.",
+  "mood": [
+   "sudden",
+   "sharp"
+  ],
+  "words": [
+   "burst",
+   "hit",
+   "crash",
+   "pop",
+   "bang",
+   "shock",
+   "collision"
+  ],
+  "fits": "Laid at the exact spot and moment where one thing strikes another.",
+  "not_for": "On its own or on pale grounds; thin and weak.",
+  "place": "centre (540, 850), x 130-950, y 430-1270",
+  "refuse": ""
+ },
+ {
+  "id": "lean",
+  "looks": "Brown-haired man in red bent forward at the waist, head low facing right, worried frown, arms hanging.",
+  "mood": [
+   "weary",
+   "worried"
+  ],
+  "words": [
+   "bend",
+   "hunched",
+   "tired",
+   "struggle",
+   "stoop",
+   "exhausted",
+   "burdened"
+  ],
+  "fits": "Someone struggling, worn out or pushing against something hard.",
+  "not_for": "Clear wind; nothing shows it, he looks tired or sick.",
+  "place": "stands on y 1330, x 465-830, 700 high, face near (700, 820)",
+  "refuse": ""
+ },
+ {
+  "id": "picture-sum",
+  "looks": "One blue mug of hot drink with white steam, ringed by short yellow rays; nothing else.",
+  "mood": [
+   "bright",
+   "cosy"
+  ],
+  "words": [
+   "equals",
+   "result",
+   "combine",
+   "coffee",
+   "addition",
+   "recipe",
+   "outcome"
+  ],
+  "fits": "The end of a build-up where the result appears.",
+  "not_for": "Showing a sum; no parts or signs are visible.",
+  "place": "mug at (540, 940), rays x 170-910, y 600-1340",
+  "refuse": "No sum is visible, only one mug with rays, so it cannot be recognised as what it is called."
+ },
+ {
+  "id": "clap",
+  "looks": "Smiling brown-haired man in red, one hand at his chin, the other held out to the right, hands apart.",
+  "mood": [
+   "pleased",
+   "thoughtful"
+  ],
+  "words": [
+   "applause",
+   "praise",
+   "cheer",
+   "bravo",
+   "congratulate",
+   "approve",
+   "celebrate"
+  ],
+  "fits": "A pleased reaction to good news.",
+  "not_for": "Applause; the hands never visibly meet in this still.",
+  "place": "stands on y 1330, x 405-765, 730 high, face near (550, 770)",
+  "refuse": "The hands are apart and it reads as thinking or gesturing, not clapping."
+ },
+ {
+  "id": "iris-between",
+  "looks": "Dark navy closing round an orange clock face, thin yellow and pale blue slivers showing at the circle's rim.",
+  "mood": [
+   "neat",
+   "final"
+  ],
+  "words": [
+   "circle",
+   "close",
+   "wipe",
+   "change",
+   "shrink",
+   "spotlight",
+   "ending"
+  ],
+  "fits": "One clear change of chapter, closing on the thing just talked about.",
+  "not_for": "Repeated use; here the circle merges with the clock's own rim.",
+  "place": "whole picture, round opening centred (540, 850)",
+  "refuse": ""
+ },
+ {
+  "id": "bars-old-and-new",
+  "looks": "Navy poster with one broad orange bar, 97% above it, and a dashed line inside with the earlier year and value; up to five bars stand side by side.",
+  "mood": [
+   "factual",
+   "clear"
+  ],
+  "words": [
+   "comparison",
+   "growth",
+   "statistics",
+   "percentage",
+   "change",
+   "graph",
+   "before"
+  ],
+  "fits": "Comparing two places or things now against an earlier year.",
+  "not_for": "when old and new are nearly equal, or the old value is near zero: its label then lies on the name",
+  "place": "whole picture, title y 260, bars x 60-960 standing on y 1290",
+  "refuse": ""
+ },
+ {
+  "id": "letters-drop",
+  "looks": "Only the heavy wide black word WE near the top of a plain cream ground; nothing falling.",
+  "mood": [
+   "blunt",
+   "bare"
+  ],
+  "words": [
+   "fall",
+   "scatter",
+   "collapse",
+   "typography",
+   "vanish",
+   "tumble",
+   "lose"
+  ],
+  "fits": "A word falling apart when something is given up or lost.",
+  "not_for": "As a still; the second word and its fall are absent.",
+  "place": "word across x 90-940, y 280-490",
+  "refuse": "No dropping letters are visible and the second word is gone, so the still shows only WE on an empty ground."
+ },
+ {
+  "id": "turn-scribble",
+  "looks": "Thick streaky yellow marker strokes zigzag across most of the picture, hiding the footage except near the bottom.",
+  "mood": [
+   "energetic",
+   "playful"
+  ],
+  "words": [
+   "wipe",
+   "doodle",
+   "highlighter",
+   "scrawl",
+   "cover",
+   "erase",
+   "change"
+  ],
+  "fits": "A lively change between two casual or hand-made moments.",
+  "not_for": "Serious moments; very bright and hides everything.",
+  "place": "whole picture",
+  "refuse": ""
+ },
+ {
+  "id": "turn-hand",
+  "looks": "Soft blurred dark brown shape with rounded finger-like ends covers the right part of the footage.",
+  "mood": [
+   "dim",
+   "casual"
+  ],
+  "words": [
+   "palm",
+   "block",
+   "cover",
+   "blackout",
+   "camera",
+   "change",
+   "wipe"
+  ],
+  "fits": "A home-made style cut, as if someone covered the camera.",
+  "not_for": "Clean videos; a pause on it looks like a smudge.",
+  "place": "whole picture, shape enters from the right",
+  "refuse": "The shape is a brown blur that cannot be recognised as a hand."
+ },
+ {
+  "id": "turn-spin",
+  "looks": "The whole footage smeared into a strong circular blur of red, blue, green and cream.",
+  "mood": [
+   "dizzy",
+   "fast"
+  ],
+  "words": [
+   "rotate",
+   "whirl",
+   "swirl",
+   "twist",
+   "blur",
+   "change",
+   "vortex"
+  ],
+  "fits": "A quick playful jump to a new place or time.",
+  "not_for": "Calm or serious stories; dizzying if held or repeated.",
+  "place": "whole picture",
+  "refuse": ""
+ },
+ {
+  "id": "freeze-and-circle",
+  "looks": "Footage slightly dimmed and stopped, a rough hand-drawn yellow loop over the middle from chin to waist.",
+  "mood": [
+   "pointed",
+   "curious"
+  ],
+  "words": [
+   "pause",
+   "highlight",
+   "notice",
+   "detail",
+   "emphasis",
+   "stop",
+   "marker"
+  ],
+  "fits": "Stopping on a moment to point out one detail.",
+  "not_for": "Fast action talk; aim the loop well or it crosses a face.",
+  "place": "whole picture, loop centred near (540, 810), about 540 across",
+  "refuse": ""
+ },
+ {
+  "id": "ring-on-footage",
+  "looks": "Rough yellow hand-drawn ring over the chin and chest, a tail down to a taped paper label saying look here.",
+  "mood": [
+   "helpful",
+   "pointed"
+  ],
+  "words": [
+   "highlight",
+   "attention",
+   "spot",
+   "callout",
+   "marker",
+   "point",
+   "detail"
+  ],
+  "fits": "Directing the eye to one spot while the footage keeps playing.",
+  "not_for": "Moving targets, or when the ring would cross a face.",
+  "place": "ring centred near (540, 800), about 520 across, label near (350, 1280)",
+  "refuse": ""
+ },
+ {
+  "id": "price-tag-paper",
+  "looks": "Torn cream paper scraps taped on: small 2 pounds struck in red above a big 3 pounds and a cup of tea.",
+  "mood": [
+   "handmade",
+   "plain"
+  ],
+  "words": [
+   "cost",
+   "pounds",
+   "money",
+   "inflation",
+   "increase",
+   "receipt",
+   "sale"
+  ],
+  "fits": "Naming what something costs now against what it cost before.",
+  "not_for": "Over a face or the thing being sold; it covers the chest.",
+  "place": "over the lower middle, x 250-830, y 820-1430, big price near (540, 1150)",
+  "refuse": ""
+ }
+]

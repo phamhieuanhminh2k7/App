@@ -1,0 +1,85 @@
+[system]
+You are one worker in a team. You have no tools. Do exactly what the message asks and answer with only what it asks for, no preamble and no closing remarks.
+
+# The order: "The long way to India" (about 20 seconds, a vertical map story, silent, with subtitles)
+
+## The narrator (written text; seconds are fixed, do not change them)
+| # | from | to | sentence |
+|---|---|---|---|
+| S1 | 0.2 | 3.0 | In 1497, four ships leave Lisbon to look for India. |
+| S2 | 3.3 | 6.6 | India is 8,800 kilometres away in a straight line. |
+| S3 | 6.9 | 9.9 | But Africa is in the way, so they swing out into the Atlantic. |
+| S4 | 10.2 | 13.2 | In November, they round the Cape of Good Hope. |
+| S5 | 13.5 | 16.3 | In April, they reach Malindi and find a pilot. |
+| S6 | 16.6 | 19.5 | Twenty-six days later, they see Calicut, in India. |
+The film is 20.0 seconds long. The subtitles are made by the drawing program from the words; you do not make them.
+
+## The facts (given; nothing has to be looked up, and nothing may be added)
+| stop | place | [longitude, latitude] | date |
+|---|---|---|---|
+| 1 | Lisbon | [-9.14, 38.72] | leaves July 1497 |
+| 2 | Cape of Good Hope | [18.47, -34.36] | rounds it November 1497 |
+| 3 | Malindi | [40.12, -3.22] | arrives April 1498, finds a pilot |
+| 4 | Calicut | [75.78, 11.25] | arrives May 1498, 26 days after leaving Malindi |
+Lisbon to Calicut in a straight line over the globe: 8,800 km.
+
+## What the picture must do
+- One ship's route, drawn as a moving line with a ship at its tip, through the four stops in order. It is a SEA route: it never
+  runs over land (only near the four stops may it touch the coast). Between Lisbon and the Cape it swings far out west into the
+  Atlantic. It must go round the south of Africa.
+- The route's tip arrives at a stop on the narrator's word for it: Cape ("Cape", S4), Malindi ("Malindi", S5), Calicut ("Calicut", S6).
+- The globe with a moving camera (no flat map). The camera shows the place that is being spoken about at that second.
+- Each of the four stops has a mark (dot) and its name, at its true coordinates.
+- S2 has its own picture: the straight line from Lisbon to Calicut with its length in km.
+- Every sentence has its own picture: something new appears or the camera moves.
+- Labels never lie on each other or on the subtitles (the subtitles fill y 1180 to 1320).
+
+
+Words@seconds: In@0.2 | 1497,@0.39 | four@0.67 | ships@0.95 | leave@1.27 | Lisbon@1.6 | to@1.97 | look@2.16 | for@2.44 | India.@2.67 | India@3.3 | is@3.7 | 8,800@3.93 | kilometres@4.27 | away@4.95 | in@5.29 | a@5.52 | straight@5.69 | line.@6.26 | But@6.9 | Africa@7.1 | is@7.43 | in@7.59 | the@7.75 | way,@7.95 | so@8.16 | they@8.32 | swing@8.56 | out@8.85 | into@9.05 | the@9.29 | Atlantic.@9.49 | In@10.2 | November,@10.42 | they@10.98 | round@11.31 | the@11.7 | Cape@11.98 | of@12.31 | Good@12.53 | Hope.@12.87 | In@13.5 | April,@13.71 | they@14.07 | reach@14.38 | Malindi@14.74 | and@15.21 | find@15.47 | a@15.78 | pilot.@15.94 | Twenty-six@16.6 | days@17.18 | later,@17.5 | they@17.87 | see@18.18 | Calicut,@18.45 | in@18.92 | India.@19.13
+
+THE MANAGER'S SHEET (all roles read it):
+SHARED SHEET: "The long way to India"
+
+COLOURS
+Sea: dark blue. Land: dark grey-green. Route line: gold, solid. Ship: white with gold outline. Stop dots and names: white. Straight line and its km label: pale grey, dashed.
+
+HOOK WORDS (seconds)
+leave 1.27: route starts drawing from Lisbon.
+Lisbon 1.6: Lisbon dot and name appear.
+India 3.3: straight line starts drawing from Lisbon. Calicut dot appears as its far end; Calicut name stays hidden.
+8,800 3.93: km label appears beside the straight line.
+Africa 7.1: camera holds on Africa.
+Cape 11.98: route tip arrives at Cape; Cape dot and name appear.
+Malindi 14.74: route tip arrives at Malindi; dot and name appear.
+Calicut 18.45: route tip arrives at Calicut; Calicut name appears.
+
+ROLES
+route: draws only the gold route line and the ship. The line is sea only, never crossing land except near the stops. It swings far west into the Atlantic and passes south of Africa. Does not draw dots, names, or the straight line.
+camera: owns the globe and all motion. Each sentence shows a new picture or moves. Centres on the place named in that sentence. Draws no labels or lines.
+marks: all dots, names, the straight line, its km label, and any other names or paint. Does not draw the route or ship.
+
+RULES
+Labels never overlap each other, the route, the ship, or the subtitles. The km label sits beside the straight line, not on it. Nothing is drawn in the subtitle band at the bottom of the frame. The Calicut dot is on screen from 3.3 onward. All four stops are fully labelled by 19.5.
+
+THE FILM FILE (JSON). A drawing program draws a real globe, one camera, and things on the map, 1080 x 1920 picture, subtitles by itself (they take y 1180 to 1320; keep names and marks above y 1150; the camera's middle is at x 540, y 800).
+Points are always [longitude, latitude] (east and north plus).
+SECONDS: never write bare numbers (except "at": 0). Hang everything on words of the narration: "Lisbon" (when the word begins), "after Atlantic" (when it ends), "Cape-1.2" (1.2 s before it), "India#2" (the second time "India" is said; India is said at 2.67 = #1, 3.3 = #2, 19.13 = #3). Words with numbers: "1497", "8,800", "Twenty-six".
+Colours: red blue yellow green orange purple white black grey sand, or #rrggbb. Any field not listed here is an error.
+
+[message]
+YOUR ROLE: route. You keep ONE thing for the whole film: the ship's route line and nothing else.
+THE ROUTE LINE: {"do": "line", "name": "route", "points": [[lon,lat], ...], "curve": "smooth", "color": "red", "head": "ship", "at": "leave", "by": {"5": "Cape", "7": "Malindi", "10": "Calicut"}}
+- "points": the way, in order. The line goes smoothly through every point. A SHIP NEEDS A POINT AT EVERY CAPE AND CORNER OF THE COAST and every point must lie in the sea (except the four stops), well off the coast (a few hundred km), because the smooth curve bulges.
+- "by": point number (counted from 0) -> the word on which the ship's tip reaches that point. Give one for the Cape, for Malindi and for Calicut (the last point).
+- "at": when the line starts to draw.
+
+
+Answer with ONLY JSON: {"things":[ the one line ]}
+
+YOUR FILE NOW:
+{"things":[{"do":"line","name":"route","points":[[-9.14,38.72],[-25,28],[-25,10],[-18,-8],[-8,-25],[5,-38],[18.47,-34.36],[35,-40],[58,-22],[55,-6],[40.12,-3.22],[60,8],[68,14],[75.78,11.25]],"curve":"smooth","color":"#ffd700","head":"ship","at":"leave","by":{"6":"Cape","10":"Malindi","13":"Calicut"}}]}
+
+A program checked the joined film and found these faults that are yours:
+- the sea route crosses land: Somalia at [41.7,-1.4]; thing 1 (line) runs 100 km over South Africa, from [19.3,-34.4] to [20.1,-34.6]; thing 1 (line) runs 275 km over Kenya, from [40.1,-3.2] to [41.5,-1.5]; put points at sea around it
+
+Give your whole file again, corrected. Change only what these faults need.

@@ -1,0 +1,21 @@
+{"crew":[
+ {"id":"red","moves":[
+   {"leave":0.8,"arrive":5.0,"room":"power","dx":30,"dy":0},
+   {"leave":9.3,"arrive":10.1,"room":"power","at":"vent"},
+   {"leave":10.6,"vent":true}
+ ]},
+ {"id":"blue","moves":[
+   {"leave":0.8,"arrive":5.0,"room":"power","dx":-80,"dy":0}
+ ]},
+ {"id":"green","moves":[
+   {"leave":0.8,"arrive":3.4,"room":"lab","dx":0,"dy":0}
+ ]},
+ {"id":"yellow","moves":[
+   {"leave":0.8,"arrive":3.9,"room":"store","dx":-65,"dy":0},
+   {"leave":11.0,"arrive":12.9,"room":"power","dx":90,"dy":0}
+ ]},
+ {"id":"purple","moves":[
+   {"leave":0.8,"arrive":3.9,"room":"store","dx":65,"dy":0},
+   {"leave":11.3,"arrive":13.0,"room":"power","dx":90,"dy":150}
+ ]}
+]}

@@ -1,0 +1,1 @@
+no: movement: In 2.7-5.2, have Mara visibly turn to face Pip at (3004.5,2.5), about yaw -112, and hold it before she runs at 5.4; no turn is shown.

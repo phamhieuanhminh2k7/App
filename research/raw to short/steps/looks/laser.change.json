@@ -1,0 +1,62 @@
+{
+ "base": "clean",
+ "change": {
+  "colours": {
+   "text": "#FFFFFF",
+   "edge": "#17181B",
+   "accent": "#FFF200",
+   "accent text": "#17181B",
+   "second": "#8A8F98",
+   "good": "#3FA45B"
+  },
+  "type": {
+   "font": "consolab.ttf",
+   "loud": "consolab.ttf",
+   "quiet": "consolab.ttf"
+  },
+  "motion": {
+   "in": "none",
+   "out": "none",
+   "in_frames": 1,
+   "out_frames": 1
+  },
+  "surface": {
+   "corner": 6
+  },
+  "turns": {
+   "jump": "cut",
+   "take": "cut",
+   "insert": "cut",
+   "leave": "cut",
+   "speed": "cut",
+   "every": 6
+  },
+  "captions": {
+   "font": "clean",
+   "size": 52,
+   "words": 5,
+   "lines": 1,
+   "stress": "none",
+   "ground": "card",
+   "arrive": "group",
+   "unspoken": "dim",
+   "max_chars": 26,
+   "colours": {
+    "edge": "#FFFFFF",
+    "text": "#111111",
+    "accent": "#111111"
+   },
+   "solid": true
+  },
+  "limits": {
+   "moves_a_minute": [
+    0,
+    12
+   ],
+   "still_at_most": 9
+  },
+  "finish": {
+   "contrast": 1.0
+  }
+ }
+}

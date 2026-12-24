@@ -1,0 +1,74 @@
+{
+ "screens": {
+  "2": {
+   "shapes": [],
+   "rows": [
+    {
+     "row": "dots",
+     "n": 2,
+     "lit": 2,
+     "cols": 2,
+     "h": 120,
+     "colour": "red",
+     "after": "Tomorrow,"
+    }
+   ]
+  },
+  "3": {
+   "shapes": [],
+   "rows": [
+    {
+     "row": "dots",
+     "n": 4,
+     "lit": 4,
+     "cols": 4,
+     "h": 120,
+     "colour": "red",
+     "after": "Then"
+    }
+   ]
+  },
+  "6": {
+   "shapes": [],
+   "rows": [
+    {
+     "row": "dots",
+     "n": 100,
+     "lit": 100,
+     "cols": 10,
+     "h": 400,
+     "colour": "gold",
+     "after": "512"
+    }
+   ]
+  },
+  "8": {
+   "shapes": [],
+   "rows": [
+    {
+     "row": "bar",
+     "from": 0,
+     "to": 1,
+     "h": 50,
+     "colour": "gold",
+     "after": "Your"
+    }
+   ]
+  },
+  "10": {
+   "shapes": [
+    {
+     "kind": "line",
+     "x": 160,
+     "y": 1600,
+     "x2": 920,
+     "y2": 1600,
+     "thick": 12,
+     "colour": "gold",
+     "at": "It"
+    }
+   ],
+   "rows": []
+  }
+ }
+}

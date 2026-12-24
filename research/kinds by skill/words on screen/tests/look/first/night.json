@@ -1,0 +1,145 @@
+{
+ "title": "look 2: night (narrow with light, black and gold)",
+ "times": "night times.json",
+ "look": {
+  "font": "narrow",
+  "colours": {
+   "night": "#0A0A0A",
+   "white": "#FFFFFF",
+   "gold": "#FFC400"
+  },
+  "ground": "night",
+  "text": "white",
+  "accent": "gold"
+ },
+ "screens": [
+  {
+   "align": "left",
+   "gap": 40,
+   "creep": 0.03,
+   "lines": [
+    {
+     "say": "*Ten:*",
+     "size": 2000
+    },
+    {
+     "say": "as wide as",
+     "size": 130,
+     "font": "light",
+     "case": "as is"
+    },
+    {
+     "say": "your hand.",
+     "size": 130,
+     "font": "light",
+     "case": "as is"
+    }
+   ]
+  },
+  {
+   "enter": {
+    "how": "push", "over": 7,
+    "to": "down"
+   },
+   "camera": [
+    {
+     "at": "start",
+     "zoom": 1,
+     "over": 0
+    }
+   ],
+   "zone": [
+    545,
+    288,
+    950,
+    1440
+   ],
+   "align": "left",
+   "place": "bottom",
+   "gap": 26,
+   "lines": [
+    {
+     "say": "Twenty-three:",
+     "size": 110,
+     "font": "light",
+     "case": "as is"
+    },
+    {
+     "say": "*taller*",
+     "size": 600,
+     "turn": -90,
+     "xy": [
+      262,
+      960
+     ],
+     "in": "rise"
+    },
+    {
+     "say": "than the",
+     "size": 120,
+     "font": "light",
+     "case": "as is"
+    },
+    {
+     "say": "tallest",
+     "size": 120,
+     "font": "light",
+     "case": "as is"
+    },
+    {
+     "say": "building",
+     "size": 120,
+     "font": "light",
+     "case": "as is"
+    },
+    {
+     "say": "on Earth.",
+     "size": 120,
+     "font": "light",
+     "case": "as is"
+    }
+   ]
+  },
+  {
+   "enter": "clear",
+   "lines": [
+    {
+     "say": "Thirty: you are in space.",
+     "size": 100,
+     "font": "light",
+     "case": "as is"
+    }
+   ]
+  },
+  {
+   "enter": "cut",
+   "align": "left",
+   "gap": 30,
+   "ground": "gold",
+   "text": "night",
+   "lines": [
+    {
+     "say": "Forty-two folds,",
+     "size": 130,
+     "font": "light",
+     "case": "as is"
+    },
+    {
+     "say": "and you have",
+     "size": 130,
+     "font": "light",
+     "case": "as is"
+    },
+    {
+     "say": "passed",
+     "size": 2000,
+     "in": "slam"
+    },
+    {
+     "say": "the Moon.",
+     "size": 2000
+    }
+   ]
+  }
+ ]
+}

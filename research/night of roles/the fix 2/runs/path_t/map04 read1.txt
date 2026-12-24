@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "time", "items": ["i4"], "how": "earlier", "amount": "much", "when": "whole", "word": "name", "old": null, "text": null} ], "assumed": ""}

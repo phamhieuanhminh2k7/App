@@ -1,0 +1,6 @@
+FILE paths.json (JSON, no comments)
+{"crew":[{"id":"red","keys":[{"t":0,"x":..,"y":..},{"t":2.5,"x":..,"y":..}, ...]}, ... all five: red, blue, green, yellow, purple]}
+x,y is the CENTRE of the crew member. Between two keys he walks in a STRAIGHT LINE at even speed (to turn a corner,
+give a key at the corner). Two keys with the same x,y = he stands still. After the last key he stays.
+A key with "jump":true means: he stays where he was and at that second appears at the new place (only for the meeting).
+The whole circle (radius 40) must be inside rooms/corridors all along every straight line.

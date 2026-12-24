@@ -1,0 +1,16 @@
+{
+ "kind": "E",
+ "repaired_by": [
+  "timing",
+  "movement",
+  "cinema"
+ ],
+ "verdict": "no: map: Clear the raised grass blocks at y=-60 along everyone's paths (near z=1, 2 and 7) so all four walk on flat ground instead of starting or passing inside blocks.",
+ "look_change_faults": [
+  11,
+  13
+ ],
+ "minutes": 1.23,
+ "job": "ok",
+ "fix_new_faults": 0
+}

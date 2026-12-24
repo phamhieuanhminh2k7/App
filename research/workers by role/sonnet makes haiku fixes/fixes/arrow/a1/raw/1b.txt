@@ -1,0 +1,1 @@
+NEEDS DRAWING: an arrow from the compressor (the "pump") to both the evaporator and the condenser. The heat part only accepts the fixed flow names bigout, soup, air, condenser, and carry, and none runs from the compressor. The wavy arrow part exists in the catalogue but is not a valid table part, so no row can draw it.

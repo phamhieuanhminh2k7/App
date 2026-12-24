@@ -1,0 +1,17 @@
+{
+ "question": "Of 100 children born, how many die before age five?",
+ "finding": "Worldwide it was about 43 of 100 in 1800, about 25 in 1950, and under 4 in 2024.",
+ "sources": {
+  "s1": {"name": "Our World in Data, from Gapminder (2015) and UN IGME (2025)", "address": "https://ourworldindata.org/grapher/child-mortality.csv?tab=line&csvType=filtered&useColumnShortNames=true&country=~OWID_WRL&time=1800..2024", "read": "2026-12-23", "says": "Child mortality rate; deaths per 100 live births; share of newborns who die before age 5"}
+ },
+ "series": {
+  "wrl": {"name": "World", "unit": "of 100 children", "source": "s1", "points": {"1800": 42.8, "1850": 42, "1900": 40.9, "1920": 34.4, "1950": 24.7, "1960": 20.2, "1970": 14.2, "1980": 11.9, "1990": 9.35, "2000": 7.67, "2010": 5.06, "2020": 3.92, "2024": 3.74}}
+ },
+ "facts": {},
+ "read_twice": true,
+ "unsure": [
+  "Early years are long-run estimates (Gapminder), not counts. Say 'about'.",
+  "Recent years are UN model estimates and get revised.",
+  "The years are unevenly spaced: the time axis must be to scale."
+ ]
+}

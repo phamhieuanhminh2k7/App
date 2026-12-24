@@ -1,0 +1,1 @@
+Phrase 15 now matches the director's lines. 'One block,' sits on its own line, and 'spread out in time.' is on the last line with 'or' in front of it. 'Or' is one word off the director's line, which is within tolerance, so no change is needed.

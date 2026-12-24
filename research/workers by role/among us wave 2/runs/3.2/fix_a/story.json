@@ -1,0 +1,93 @@
+{
+ "tasks": [
+  {
+   "who": "MARA",
+   "room": "ENGINE",
+   "t0": 5,
+   "t1": 9
+  },
+  {
+   "who": "IVAN",
+   "room": "STORAGE",
+   "t0": 6,
+   "t1": 11
+  },
+  {
+   "who": "NADIA",
+   "room": "REACTOR",
+   "t0": 6,
+   "t1": 10
+  },
+  {
+   "who": "LENO",
+   "room": "OXYGEN",
+   "t0": 7,
+   "t1": 12
+  }
+ ],
+ "lights": {
+  "off": 14,
+  "on": 19
+ },
+ "kill1": {
+  "t": 17,
+  "victim": "KOJI",
+  "room": "NAVIGATION"
+ },
+ "found": {
+  "t": 22,
+  "by": "EMMA"
+ },
+ "meeting": {
+  "t": 24
+ },
+ "votes": [
+  {
+   "t": 29,
+   "who": "MARA",
+   "for": "IVAN"
+  },
+  {
+   "t": 30,
+   "who": "IVAN",
+   "for": "TOBI"
+  },
+  {
+   "t": 31,
+   "who": "NADIA",
+   "for": "IVAN"
+  },
+  {
+   "t": 32,
+   "who": "LENO",
+   "for": "SORA"
+  },
+  {
+   "t": 33,
+   "who": "SORA",
+   "for": "IVAN"
+  },
+  {
+   "t": 34,
+   "who": "TOBI",
+   "for": "EMMA"
+  },
+  {
+   "t": 35,
+   "who": "EMMA",
+   "for": "TOBI"
+  }
+ ],
+ "eject": {
+  "t": 37,
+  "who": "IVAN"
+ },
+ "kill2": {
+  "t": 45,
+  "victim": "LENO",
+  "room": "LIFT"
+ },
+ "end": {
+  "t": 50
+ }
+}

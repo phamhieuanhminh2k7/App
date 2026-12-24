@@ -1,0 +1,70 @@
+You manage the direction job (roles: pace, pauses, stress). You judge the result from this; you see no pictures.
+Code faults left in this job: none
+--- pace.json
+{
+ "1": 0.9,
+ "2": 1.0,
+ "3": 1.0,
+ "4": 0.98,
+ "5": 1.0,
+ "6": 1.0,
+ "7": 0.98,
+ "8": 1.1,
+ "9": 1.1,
+ "10": 1.1,
+ "11": 0.95,
+ "12": 1.0,
+ "13": 1.0,
+ "14": 0.9
+}
+--- pauses.json
+{
+ "1": 0.6,
+ "2": 0.15,
+ "3": 0.15,
+ "4": 0.5,
+ "5": 0.15,
+ "6": 0.15,
+ "7": 0.15,
+ "8": 0.4,
+ "9": 0.15,
+ "10": 0.15,
+ "11": 0.5,
+ "12": 0.15,
+ "13": 0.15,
+ "14": 0.15
+}
+--- stress.json
+{
+ "1": "healthy",
+ "2": "keeps",
+ "3": "lends",
+ "4": "few",
+ "5": "cannot",
+ "6": "rumour",
+ "7": "fears",
+ "8": "nothing",
+ "9": "news",
+ "10": "loss",
+ "11": "fail",
+ "12": "repays",
+ "13": "reason",
+ "14": "healthy"
+}
+THE SCRIPT (line number, then the sentence):
+1. Why would a healthy bank run out of money?
+2. Mia deposits 100 dollars, and the bank keeps only 10.
+3. It lends the other 90 to a builder or a shop.
+4. This works because few people ask for money at once.
+5. But a loan cannot be called back quickly; it sits in a house.
+6. Then a rumour says the bank may lack cash.
+7. Mia hears it and fears losing her savings.
+8. First come, first paid; latecomers may get nothing, so everyone hurries.
+9. The queue itself becomes news, and Mia joins it.
+10. The bank runs out of cash and sells things fast at a loss.
+11. So even a healthy bank can fail.
+12. Deposit insurance: the state repays you up to a limit.
+13. A central bank can lend cash, so there is no reason to run.
+14. Mia stays calm: a healthy bank fails only when everyone runs at once.
+
+Is it good enough? Answer ONLY JSON {"ok": true|false, "role": "the ONE role that must change, or empty", "change": "one sentence, concrete"}

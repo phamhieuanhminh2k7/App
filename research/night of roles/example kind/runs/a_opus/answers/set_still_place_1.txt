@@ -1,0 +1,1 @@
+{"9": {"obj": "desk-with-computer"}, "23": {"obj": "desk-with-computer"}}

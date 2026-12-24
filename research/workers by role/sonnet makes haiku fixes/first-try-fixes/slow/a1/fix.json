@@ -1,0 +1,26 @@
+{
+ "name": "a1",
+ "note": "slow",
+ "who": "haiku reads, code moves seconds",
+ "answers": [
+  "timing"
+ ],
+ "retries": 0,
+ "timing": {
+  "from_line": 6,
+  "to_line": 10,
+  "factor": 1.25
+ },
+ "dollars": 0.00179,
+ "seconds": 4.8,
+ "calls": 1,
+ "sonnet_dollars": 0,
+ "new_faults": [
+  "ACT: line 9 (38.546-42.502 s, \"Losing heat, the gas turns back into a liquid.\"): \"condenser\" does not move or change"
+ ],
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 67,
+ "did": {}
+}

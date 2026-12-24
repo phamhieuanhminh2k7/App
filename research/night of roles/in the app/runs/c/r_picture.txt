@@ -1,0 +1,1 @@
+The picture tables match the director's lines for all phrases. Each piece lands on its spoken word, and the names, question marks, values and fill counts fit. The earlier fix to the ring arrow label in phrase 8 is in place.

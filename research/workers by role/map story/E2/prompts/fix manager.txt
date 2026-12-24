@@ -1,0 +1,4 @@
+A user's note on a finished map story. Which ONE role must change its file?
+Note: When they round the Cape of Good Hope (sentence S4), show it from much closer: the Cape should be near the middle of the picture and about 2000 km should fill its width while the narrator says 'Cape of Good Hope'.
+Roles: geographer: WHERE: you only know the map. The sea way of the ship, where each name lies, what area must be seen for each sentence; timekeeper: WHEN: you only know the time. For each sentence: the word on which each thing appears, when it goes, when the camera should start to move; cameraman: you turn the two files into the camera; drawer: you turn the two files into everything on the map: the route line (copy the points and numbers), the dots, names, the straight line
+Answer with ONLY JSON: {"role":"name","change":"what to change, at most 50 words"}

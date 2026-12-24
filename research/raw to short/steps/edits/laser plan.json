@@ -1,0 +1,93 @@
+{
+ "pace": "tight",
+ "frame": "window",
+ "window": 1080,
+ "keep": [
+  {
+   "from": "we are opening up",
+   "to": "X1",
+   "near": 20,
+   "why": "the job in one sentence"
+  },
+  {
+   "from": "we push the locking",
+   "to": "just like that",
+   "near": 1145,
+   "why": "lock the laser head"
+  },
+  {
+   "from": "get your air hose",
+   "to": "clicked in",
+   "near": 1206,
+   "why": "clip in hose and cable"
+  },
+  {
+   "from": "Just twist it",
+   "to": "into place",
+   "near": 1266,
+   "why": "the hose of the filter"
+  },
+  {
+   "from": "That's nice and",
+   "to": "secure",
+   "near": 1276,
+   "why": "the hose sits"
+  },
+  {
+   "from": "Right in there",
+   "to": "top of the bed",
+   "near": 1563,
+   "why": "the bed"
+  },
+  {
+   "from": "insert this key",
+   "to": "very easy",
+   "near": 1719,
+   "why": "the key"
+  },
+  {
+   "from": "this one's a little",
+   "to": "sometimes",
+   "near": 1740,
+   "why": "what went wrong"
+  },
+  {
+   "from": "just take your focal",
+   "to": "set it in",
+   "near": 2018,
+   "why": "focus"
+  },
+  {
+   "from": "I'm doing one millimeter",
+   "to": "good right there",
+   "near": 2026,
+   "why": "focus: one millimetre"
+  },
+  {
+   "at": [
+    2058.8,
+    2062.4
+   ],
+   "why": "the laser works, no word"
+  },
+  {
+   "from": "this looks like it's doing",
+   "to": "supposed to",
+   "near": 2063,
+   "why": "run it"
+  },
+  {
+   "from": "here are the",
+   "to": "results",
+   "near": 2110,
+   "why": "the result"
+  },
+  {
+   "at": [
+    2130.5,
+    2136.5
+   ],
+   "why": "the finished mark, close, no word"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+### PROMPT
+YOUR ROLE: route. You keep WHO GOES WHERE and when, by room name, for the whole video.
+You write: route.json.
+
+The files of others you build on:
+--- map.json ---
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":800,"y":1000,"w":400,"h":400},
+  {"id":"lab","name":"LAB","x":1400,"y":1000,"w":400,"h":400},
+  {"id":"power","name":"POWER","x":200,"y":1000,"w":500,"h":560},
+  {"id":"engine","name":"ENGINE","x":1400,"y":1900,"w":400,"h":400},
+  {"id":"store","name":"STORE","x":800,"y":1700,"w":400,"h":400}
+ ],
+ "corridors":[
+  {"id":"door","x":700,"y":1180,"w":100,"h":120},
+  {"id":"c2","x":1200,"y":1100,"w":200,"h":140},
+  {"id":"c3","x":1100,"y":1400,"w":140,"h":300},
+  {"id":"c4","x":1500,"y":1400,"w":140,"h":500},
+  {"id":"c5","x":1000,"y":1700,"w":140,"h":200}
+ ],
+ "vents":[
+  {"room":"power","x":390,"y":1180},
+  {"room":"engine","x":1600,"y":2100}
+ ]}
+
+--- events.json ---
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":3.3,"t1":6.5}],
+ "kill":{"t":10.5,"killer":"red","victim":"blue"},
+ "report":{"t":14.8,"by":"yellow"},
+ "meeting":{"t":16.0,"room":"mess"},
+ "votes":[
+  {"t":16.6,"who":"green","for":"red"},
+  {"t":17.0,"who":"yellow","for":"red"},
+  {"t":17.4,"who":"purple","for":"red"},
+  {"t":17.8,"who":"red","for":"green"}
+ ],
+ "eject":{"t":18.5,"who":"red"},
+ "door":{"from":9.0,"to":12.5}}
+
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: route.json. No other text.
+### ANSWER
+=== FILE route.json
+{"crew":[{"id":"red","moves":[{"leave":1.0,"arrive":2.5,"room":"power","dx":110,"dy":0},{"leave":10.9,"arrive":11.6,"room":"power","at":"vent"},{"leave":12.0,"vent":true}]},{"id":"blue","moves":[{"leave":1.0,"arrive":2.5,"room":"power","dx":0,"dy":0}]},{"id":"green","moves":[{"leave":0.8,"arrive":3.2,"room":"lab","dx":0,"dy":0}]},{"id":"yellow","moves":[{"leave":1.0,"arrive":3.6,"room":"store","dx":-70,"dy":0},{"leave":11.35,"arrive":14.7,"room":"power","dx":-60,"dy":150}]},{"id":"purple","moves":[{"leave":1.35,"arrive":4.0,"room":"store","dx":70,"dy":0},{"leave":11.0,"arrive":14.0,"room":"power","dx":90,"dy":170}]}]}

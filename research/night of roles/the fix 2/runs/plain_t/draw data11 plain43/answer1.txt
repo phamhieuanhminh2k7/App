@@ -1,0 +1,55 @@
+=== new_data11_plain43
+KINDS["new_data11_plain43"] = (function(){
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const em = t => Array.from(t).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.96 : /[A-Z]/.test(ch) ? 0.78 : /[ijlI .,:;'!|]/.test(ch) ? 0.34 : 0.64), 0);
+  const wrap = (words, size, max) => {
+    const lines = [];
+    words.forEach(w => {
+      const last = lines.length - 1;
+      if (last >= 0 && em(lines[last] + " " + w) * size <= max) lines[last] += " " + w;
+      else lines.push(w);
+    });
+    return lines;
+  };
+  const geo = p => {
+    const words = String(p.label || "earn vs own").split(/\s+/).filter(Boolean);
+    let size = Math.floor(clamp(p.w * 0.08, 40, 64)), lines, tw, W, H;
+    for (;;) {
+      lines = wrap(words, size, p.w - size * 2.2);
+      tw = Math.max(...lines.map(l => em(l) * size));
+      W = tw + size * 2.2;
+      H = lines.length * size * 1.15 + size * 1.1;
+      if ((W <= p.w && H <= p.h) || size <= 40) break;
+      size -= 2;
+    }
+    W = Math.min(W, p.w);
+    H = Math.min(H, p.h);
+    return { size, lines, tw, W, H, x: p.x - W / 2, y: p.y - H / 2 };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, s = clamp(p.s, 0, 1), e = s * s * (3 - 2 * s);
+      c.save();
+      c.fillStyle = col.paper;
+      c.beginPath(); c.roundRect(g.x, g.y, g.W, g.H, g.size * 0.45); c.fill();
+      c.fillStyle = col.ink;
+      c.font = "bold " + g.size + "px Arial";
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      const top = g.y + g.size * 0.4 + g.size * 0.575;
+      g.lines.forEach((l, i) => c.fillText(l, p.x, top + i * g.size * 1.15));
+      const barW = g.tw * (0.16 + 0.84 * e), barH = g.size * 0.18;
+      c.fillStyle = col.accent;
+      c.beginPath(); c.roundRect(p.x - g.tw / 2, g.y + g.H - g.size * 0.5, barW, barH, barH / 2); c.fill();
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      return [g.x, g.y, g.x + g.W, g.y + g.H];
+    },
+    report(p) {
+      const g = geo(p);
+      return { state: p.s < 0.5 ? "first" : "second", anchors: { top: [p.x, g.y], left: [g.x, p.y], right: [g.x + g.W, p.y], bottom: [p.x, g.y + g.H] } };
+    }
+  };
+})();

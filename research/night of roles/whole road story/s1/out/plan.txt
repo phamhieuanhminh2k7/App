@@ -1,0 +1,33 @@
+secret: told at the end
+one thing: t1
+last picture: p3
+Cast reveal 0 6 | e1 p1 p2 p3 p4 r5 | stays on all |
++ Walk 0 6 | e2 p1 p2 r3 | by oneself |
++ Walk 0 6 | e3 p3 r6 | by oneself |
++ Walk 0 6 | e4 p4 r4 | by oneself |
+Task 7 10 | e5 p2 t1 r3 | finished |
++ Walk 7 10 | e6 p1 r2 | by oneself |
++ Walk 7 10 | e7 p2 r9 | by oneself |
+Task 11 15 | e9 p1 r2 | finished |
+Task 16 19 | e11 p2 r9 | finished |
++ Task 16 19 | e13 p4 r4 | finished |
++ Walk 16 19 | e15 p1 r3 | by oneself |
+Find 20 25 | e17 p1 t1 r3 | a trace |
+Alarm 26 29 | e19 p1 r3 | something found |
+Testimony 30 35 | e24 p1 r5 | against somebody |
+Testimony 36 41 | e25 p1 r5 | against somebody |
+Vote 42 43 | v1 p1 p2 | against another |
+Vote 44 45 | v2 p2 p3 | against another |
+Vote 46 47 | v3 p4 p2 | against another |
+Vote 48 49 | v4 p3 p2 | against another |
+Thrown out 50 53 | e26 p2 | was not guilty |
++ Walk 50 53 | e27 p3 r10 | by oneself |
+Walk 54 60 | e28 p1 p4 r10 | by oneself |
++ Task 54 60 | e29 p3 r10 | finished |
+Unmask 61 64 | e30 p1 p3 p3 r10 | turns bad |
++ Hand over 61 64 | e31 p1 t1 r10 | taken |
++ Walk 61 64 | e32 p1 p4 r5 | by oneself |
++ Walk 61 64 | e33 p1 p4 r3 | by oneself |
+Hand over 65 68 | e34 p1 t1 r3 | hidden |
+End card 69 75 | e35 p1 p4 r3 | culprit wins |
+missing: nothing

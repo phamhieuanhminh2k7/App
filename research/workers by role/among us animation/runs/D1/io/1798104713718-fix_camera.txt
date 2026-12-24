@@ -1,0 +1,144 @@
+### PROMPT
+YOUR ROLE: camera. You keep the CAMERA for the whole video.
+You write: camera.json.
+
+The files of others you build on:
+--- map.json ---
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":900,"w":600,"h":500},
+  {"id":"lab","name":"LAB","x":150,"y":900,"w":500,"h":450},
+  {"id":"power","name":"POWER","x":1300,"y":900,"w":500,"h":450},
+  {"id":"engine","name":"ENGINE","x":1300,"y":1550,"w":500,"h":450},
+  {"id":"store","name":"STORE","x":150,"y":1550,"w":500,"h":450}
+ ],
+ "corridors":[
+  {"id":"c1","x":500,"y":1000,"w":300,"h":150},
+  {"id":"c2","x":1200,"y":1000,"w":200,"h":150},
+  {"id":"c3","x":350,"y":1250,"w":150,"h":400},
+  {"id":"c4","x":1150,"y":1300,"w":300,"h":350},
+  {"id":"c5","x":1050,"y":1400,"w":250,"h":150},
+  {"id":"c6","x":1050,"y":1250,"w":250,"h":150},
+  {"id":"c7","x":1500,"y":1250,"w":150,"h":400}
+ ]}
+
+--- events.json ---
+{"impostor":"red",
+ "tasks":[{"who":"green","t0":4.5,"t1":8.5,"x":400,"y":1100}],
+ "kill":{"t":9.5,"killer":"red","victim":"blue"},
+ "report":{"t":12.5,"by":"yellow"},
+ "meeting":{"t":14.0,"room":"mess"},
+ "votes":[{"t":15.0,"who":"green","for":"red"},{"t":15.6,"who":"yellow","for":"red"},{"t":16.2,"who":"purple","for":"red"},{"t":16.8,"who":"red","for":"green"}],
+ "eject":{"t":18.0,"who":"red"}}
+
+--- paths.json ---
+{"crew":[
+{"id":"red","keys":[
+{"t":0,"x":780,"y":1000},
+{"t":5.8,"x":780,"y":1000},
+{"t":6.6,"x":1000,"y":1080},
+{"t":7.4,"x":1250,"y":1075},
+{"t":8.0,"x":1400,"y":1075},
+{"t":8.5,"x":1600,"y":1040},
+{"t":10.0,"x":1600,"y":1040},
+{"t":11.2,"x":1250,"y":1075},
+{"t":13.9,"x":1250,"y":1075},
+{"t":14.0,"x":800,"y":1000,"jump":true}
+]},
+{"id":"blue","keys":[
+{"t":0,"x":1000,"y":1000},
+{"t":2.0,"x":1000,"y":1000},
+{"t":2.8,"x":1250,"y":1075},
+{"t":3.6,"x":1400,"y":1075},
+{"t":4.4,"x":1550,"y":950}
+]},
+{"id":"green","keys":[
+{"t":0,"x":1200,"y":1000},
+{"t":1.0,"x":1200,"y":1000},
+{"t":1.5,"x":1150,"y":1130},
+{"t":2.5,"x":750,"y":1100},
+{"t":3.4,"x":400,"y":1100},
+{"t":13.9,"x":400,"y":1100},
+{"t":14.0,"x":1200,"y":1000,"jump":true}
+]},
+{"id":"yellow","keys":[
+{"t":0,"x":800,"y":1300},
+{"t":4.0,"x":800,"y":1300},
+{"t":5.0,"x":1200,"y":1350},
+{"t":5.8,"x":1400,"y":1600},
+{"t":6.6,"x":1500,"y":1800},
+{"t":9.6,"x":1500,"y":1800},
+{"t":10.2,"x":1575,"y":1600},
+{"t":11.0,"x":1575,"y":1300},
+{"t":11.6,"x":1600,"y":1100},
+{"t":13.9,"x":1600,"y":1100},
+{"t":14.0,"x":800,"y":1300,"jump":true}
+]},
+{"id":"purple","keys":[
+{"t":0,"x":1100,"y":1300},
+{"t":3.0,"x":1100,"y":1300},
+{"t":3.8,"x":800,"y":1200},
+{"t":4.1,"x":800,"y":1100},
+{"t":5.0,"x":560,"y":1100},
+{"t":5.8,"x":425,"y":1300},
+{"t":6.6,"x":425,"y":1600},
+{"t":7.3,"x":400,"y":1800},
+{"t":13.9,"x":400,"y":1800},
+{"t":14.0,"x":1000,"y":1250,"jump":true}
+]}
+]}
+
+
+A NOTE FROM THE USER (it overrides the order): The POWER room (where the kill happens) must now lie in the RIGHT half of the map, not the left. Everything else of the story stays.
+Because of it map.json changed. OLD map.json:
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":900,"w":600,"h":500},
+  {"id":"lab","name":"LAB","x":1300,"y":900,"w":500,"h":450},
+  {"id":"power","name":"POWER","x":150,"y":900,"w":450,"h":450},
+  {"id":"engine","name":"ENGINE","x":150,"y":1550,"w":500,"h":450},
+  {"id":"store","name":"STORE","x":1300,"y":1550,"w":500,"h":450}
+ ],
+ "corridors":[
+  {"id":"c1","x":500,"y":1000,"w":300,"h":150},
+  {"id":"c2","x":1200,"y":1000,"w":200,"h":150},
+  {"id":"c3","x":350,"y":1250,"w":150,"h":400},
+  {"id":"c4","x":1150,"y":1300,"w":300,"h":350},
+  {"id":"c5","x":1050,"y":1400,"w":250,"h":150},
+  {"id":"c6","x":1050,"y":1250,"w":250,"h":150}
+ ]}
+
+NEW map.json:
+{"world":{"w":2000,"h":2600},
+ "rooms":[
+  {"id":"mess","name":"MESS","x":700,"y":900,"w":600,"h":500},
+  {"id":"lab","name":"LAB","x":150,"y":900,"w":500,"h":450},
+  {"id":"power","name":"POWER","x":1300,"y":900,"w":500,"h":450},
+  {"id":"engine","name":"ENGINE","x":1300,"y":1550,"w":500,"h":450},
+  {"id":"store","name":"STORE","x":150,"y":1550,"w":500,"h":450}
+ ],
+ "corridors":[
+  {"id":"c1","x":500,"y":1000,"w":300,"h":150},
+  {"id":"c2","x":1200,"y":1000,"w":200,"h":150},
+  {"id":"c3","x":350,"y":1250,"w":150,"h":400},
+  {"id":"c4","x":1150,"y":1300,"w":300,"h":350},
+  {"id":"c5","x":1050,"y":1400,"w":250,"h":150},
+  {"id":"c6","x":1050,"y":1250,"w":250,"h":150},
+  {"id":"c7","x":1500,"y":1250,"w":150,"h":400}
+ ]}
+
+
+Your present file(s):
+--- camera.json ---
+{"keys":[{"t":0,"x":975,"y":1450,"zoom":0.5},{"t":4.5,"x":975,"y":1450,"zoom":0.5},{"t":5.5,"x":1550,"y":1100,"zoom":1.2},{"t":7.5,"x":1550,"y":1100,"zoom":1.2},{"t":9.0,"x":350,"y":1150,"zoom":1.0},{"t":10.3,"x":350,"y":1150,"zoom":1.0},{"t":12.0,"x":315,"y":1075,"zoom":1.0},{"t":12.8,"x":315,"y":1075,"zoom":1.0},{"t":14.0,"x":1000,"y":1150,"zoom":1.5},{"t":20.0,"x":1000,"y":1150,"zoom":1.5}]}
+
+
+A CODE CHECK FOUND these faults in your file(s). Repair every one and keep the rest as it is:
+- [camera.json] at the kill t=9.5 someone at (1600,1040) is off screen; the camera looks at (350,1150) zoom 1.00
+- [camera.json] at the report t=12.5 someone at (1600,1100) is off screen; the camera looks at (315,1075) zoom 1.00
+- [camera.json] at the task t=6.5 someone at (400,1100) is off screen; the camera looks at (1550,1100) zoom 1.20
+
+Answer with each of your files complete, each after a line `=== FILE <name>`: camera.json. No other text.
+### ANSWER
+=== FILE camera.json
+{"keys":[{"t":0,"x":975,"y":1450,"zoom":0.5},{"t":4.5,"x":975,"y":1450,"zoom":0.5},{"t":5.5,"x":400,"y":1100,"zoom":1.2},{"t":7.5,"x":400,"y":1100,"zoom":1.2},{"t":9.0,"x":1575,"y":1000,"zoom":1.0},{"t":10.3,"x":1575,"y":1000,"zoom":1.0},{"t":12.0,"x":1575,"y":1025,"zoom":1.0},{"t":12.8,"x":1575,"y":1025,"zoom":1.0},{"t":14.0,"x":1000,"y":1150,"zoom":1.5},{"t":20.0,"x":1000,"y":1150,"zoom":1.5}]}

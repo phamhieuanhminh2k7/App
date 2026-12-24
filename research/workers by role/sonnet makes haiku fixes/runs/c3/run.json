@@ -1,0 +1,20 @@
+{
+ "name": "c3",
+ "way": "c",
+ "subject": "espresso",
+ "faults": [
+  1,
+  0
+ ],
+ "left": [],
+ "dollars": 0.265492,
+ "calls": 2,
+ "minutes": 1.7911666671435038,
+ "seconds_of_video": 59.04,
+ "hex_typed_in_drawing": 36,
+ "size": {
+  "LOOK": 992,
+  "TABLE": 5461,
+  "PARTS": 9697
+ }
+}

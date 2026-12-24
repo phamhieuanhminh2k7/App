@@ -1,0 +1,96 @@
+{
+ "name": "calm",
+ "for": "somebody slow and warm: few things, long fades, quiet serif letters, a camera that breathes",
+ "pace": "breaths",
+ "colours": {
+  "text": "#FFFFFF",
+  "edge": "#241014",
+  "accent": "#FFB637",
+  "accent text": "#3A0A18",
+  "second": "#B07BE0",
+  "paper": "#FFF6EC",
+  "ink": "#3A0A18",
+  "good": "#5E9B45",
+  "bad": "#C9252C"
+ },
+ "type": {
+  "font": "georgiaz.ttf",
+  "loud": "palab.ttf",
+  "quiet": "georgiaz.ttf",
+  "case": "as said",
+  "swell": 0.03,
+  "rim": "#C9252C"
+ },
+ "line": {
+  "wobble": 0.8,
+  "boil": 0,
+  "rough": 0.15,
+  "wide": 4,
+  "passes": 1
+ },
+ "motion": {
+  "steps": 30,
+  "in": "soft",
+  "out": "soft",
+  "in_frames": 10,
+  "out_frames": 8,
+  "turned": 0
+ },
+ "surface": {
+  "kind": "none",
+  "corner": 0,
+  "shadow": 0.15,
+  "torn": 0,
+  "grain": 0,
+  "window": "line"
+ },
+ "camera": {
+  "punch": 1.08,
+  "punch_in": "sine",
+  "punch_frames": 30,
+  "push": 1.06,
+  "shake": 0,
+  "drift": 0,
+  "jump_zoom": 1.0
+ },
+ "turns": {
+  "jump": "cut",
+  "take": "cut",
+  "insert": "cut",
+  "leave": "cut",
+  "speed": "cut",
+  "frames": 20,
+  "every": 6
+ },
+ "captions": {
+  "style": "line",
+  "size": 60,
+  "words": 6,
+  "lines": 2,
+  "place": 0.72,
+  "stress": "underline",
+  "ground": "shade",
+  "edge": 0.06,
+  "arrive": "group fade",
+  "spoken": "full",
+  "unspoken": "full",
+  "max_chars": 28,
+  "font": "georgiaz.ttf",
+  "only": []
+ },
+ "limits": {
+  "moves_a_minute": [
+   0,
+   4
+  ],
+  "still_at_most": 20,
+  "inserts_share": 0.25,
+  "things_at_once": 1
+ },
+ "finish": {
+  "grain": 0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "vignette": 0
+ }
+}

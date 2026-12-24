@@ -1,0 +1,12 @@
+YOUR ROLE: words. You own one thing: the five narrator lines, their seconds, and which items each line shows.
+FILE FORM (the example values are placeholders, do not use them):
+{"lines":[{"id":"L1","start":NN,"end":NN,"text":"XXX","shows":["XXX","XXX"]}],"note":""}
+RULES
+- Exactly five lines, ids L1 L2 L3 L4 L5, in order, not overlapping. The last one ends at 19.5 or before.
+- At most 2.5 words a second in every line. A 4 second line has at most 10 words.
+- No digits in "text": write "three", not "3".
+- Every one of these items is in exactly one "shows" list: tri, right_angle, label_a, label_b, label_c, sq_a, cells_a, num_9, sq_b, cells_b, num_16, sq_c, cells_c, num_25, eq_numbers, eq_letters
+- A thing is shown in the same line or a later line than what it stands on: tri before its labels and squares; a square before its little squares; little squares before its number; eq_numbers after all three numbers.
+- The line that shows num_9 says the word "nine". The line that shows num_16 says "sixteen". The line that shows num_25 says "twenty-five" (with the hyphen).
+- The lines must explain why: the little squares of the two short sides together are as many as the little squares of the long side.
+If something you need is not here, write "MISSING: name" in "note". Answer with only the file: one JSON object, no prose, no comments.

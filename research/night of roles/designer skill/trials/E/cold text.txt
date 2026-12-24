@@ -1,0 +1,13 @@
+FACT TABLE (values invented for this test, not real)
+F1 letters posted, 2001 | 104 | billion a year | count
+F2 letters posted, 2024 | 44 | billion a year | count
+F3 share of today's letters that are adverts | 58 | percent | estimate
+S1 letters posted, every year 2001 to 2024 | 104 ... 2006: 98 ... 2010: 78 ... 2020: 52 ... 2024: 44 | billion | count
+F4 parcels, 2001 | 1.1 | billion | count
+F5 parcels, 2024 | 7.3 | billion | count
+F6 what a mailbox costs to keep, a year | 320 | euro | estimate
+F7 post offices closed since 2001 | none in the table
+Ranking of what is in the bag 2024: adverts 58, bills 21, parcels slips 12, personal letters 3 (percent, estimate)
+
+SCRIPT
+When did you last write a letter? In two thousand one, the post carried a hundred and four billion of them. For five years almost nothing happened. Then the smartphone came. By twenty ten, seventy-eight billion. Last year, forty-four. But the bags did not get empty. More than half of what is left is advertising. Then come bills. Personal letters are last: three in a hundred. Parcels went the other way: seven times as many as in two thousand one. Every mailbox still costs about three hundred and twenty euro a year. How many post offices were closed? Nobody has kept count. The numbers for the bag are estimates. One day the last letter will be posted, and nobody will notice.

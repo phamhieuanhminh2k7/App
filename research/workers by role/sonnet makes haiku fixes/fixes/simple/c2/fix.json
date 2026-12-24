@@ -1,0 +1,26 @@
+{
+ "name": "c2",
+ "note": "simple",
+ "who": "haiku table",
+ "answers": [
+  "ask",
+  "files"
+ ],
+ "retries": 0,
+ "question": "Which part of the video is the second scene: the coolant and pipes (lines 3-4), or the spray in the cold coil (lines 4-5)?",
+ "dollars": 0.00278,
+ "seconds": 13.7,
+ "calls": 2,
+ "sonnet_dollars": 0,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [
+  "coolant"
+ ],
+ "unasked_seconds": 5,
+ "seconds_words_differ": 0,
+ "looks": 62,
+ "did": {
+  "shapes_line2_x": 1.0
+ }
+}

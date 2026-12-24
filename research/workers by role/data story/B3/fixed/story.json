@@ -1,0 +1,80 @@
+{
+ "source": "Our World in Data, from IEA",
+ "hero": "nor",
+ "beats": [
+  {
+   "line": 1,
+   "paper": "night",
+   "title": "New cars in *Norway*",
+   "picture": {
+    "kind": "number",
+    "value": "nor.2025",
+    "unit": "%",
+    "note": "of new cars have a plug",
+    "say": "ninety-seven"
+   }
+  },
+  {
+   "line": 2,
+   "paper": "cream",
+   "title": "Not long ago",
+   "picture": {
+    "kind": "line",
+    "hero": "nor",
+    "unit": "%",
+    "top": 100,
+    "ticks": [
+     25,
+     50,
+     75
+    ],
+    "digits": 0,
+    "stops": [
+     {
+      "year": 2015,
+      "on": "twenty-two"
+     },
+     {
+      "year": 2020,
+      "on": "seventy-five",
+      "keep": true
+     }
+    ]
+   }
+  },
+  {
+   "line": 3,
+   "paper": "cream",
+   "title": "Then it *moved*",
+   "picture": "same"
+  },
+  {
+   "line": 4,
+   "paper": "ice",
+   "title": "In 2025\n*Norway* far ahead",
+   "picture": {
+    "kind": "columns",
+    "unit": "%",
+    "bars": [
+     {
+      "name": "Norway",
+      "value": "nor.2025",
+      "on": "ninety-seven",
+      "hero": true
+     },
+     {
+      "name": "China",
+      "value": "chn.2025",
+      "on": "fifty-three",
+      "rival": true
+     },
+     {
+      "name": "World",
+      "value": "wrl.2025",
+      "on": "twenty-five"
+     }
+    ]
+   }
+  }
+ ]
+}

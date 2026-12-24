@@ -1,0 +1,19 @@
+{
+ "name": "W5a",
+ "faults": [
+  4,
+  3,
+  3
+ ],
+ "final": 3,
+ "dollars": 0.26480909,
+ "own_dollars": 0.00619909,
+ "kit_dollars": 0.25861,
+ "calls": 9,
+ "minutes": 2.4011666655540465,
+ "types": [
+  "WORDS:CONDENSE",
+  "WORDS:MOTOR",
+  "WORDS:PRESSURE UP"
+ ]
+}

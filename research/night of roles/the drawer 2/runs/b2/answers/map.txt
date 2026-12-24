@@ -1,0 +1,327 @@
+=== route
+KINDS["route"] = (function(){
+  const names = ["land", "named", "route", "arrived"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+  const geo = p => {
+    const x0 = p.x - p.w / 2, y0 = p.y - p.h / 2;
+    const pts = (p.places || []).map(q => ({ name: String(q[0]), x: x0 + 110 + clamp(q[1], 0, 1) * (p.w - 220), y: y0 + 140 + clamp(q[2], 0, 1) * (p.h - 250) }));
+    return { x0, y0, x1: x0 + p.w, y1: y0 + p.h, pts };
+  };
+  const hit = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function layout(items, B, obstacles) {
+    const used = obstacles.slice();
+    return items.map(it => {
+      let best = null, score = Infinity;
+      for (const e of [0, 30, 70, 120, 180, 250, 330]) {
+        const dx = it.w / 2 + 28 + e, dy = it.h / 2 + 24 + e;
+        for (const d of [[dx, 0], [-dx, 0], [0, dy], [0, -dy], [dx * 0.8, dy], [-dx * 0.8, dy], [dx * 0.8, -dy], [-dx * 0.8, -dy]]) {
+          const cx = clamp(it.x + d[0], B[0] + it.w / 2, B[2] - it.w / 2), cy = clamp(it.y + d[1], B[1] + it.h / 2, B[3] - it.h / 2);
+          const r = [cx - it.w / 2 - 4, cy - it.h / 2 - 4, cx + it.w / 2 + 4, cy + it.h / 2 + 4];
+          const s = used.reduce((t, u) => t + hit(r, u), 0);
+          if (s < score) { score = s; best = { cx, cy, r }; }
+          if (s === 0) break;
+        }
+        if (score === 0) break;
+      }
+      used.push(best.r);
+      return best;
+    });
+  }
+  function coast(c, g) {
+    const x0 = g.x0 + 34, y0 = g.y0 + 34, x1 = g.x1 - 34, y1 = g.y1 - 34, n = 12, pts = [];
+    const wob = i => 16 * Math.sin(i * 2.3) + 8 * Math.sin(i * 5.1);
+    for (let i = 0; i < n; i++) pts.push([x0 + (x1 - x0) * i / n, y0 + wob(i)]);
+    for (let i = 0; i < n; i++) pts.push([x1 + wob(i + 12), y0 + (y1 - y0) * i / n]);
+    for (let i = 0; i < n; i++) pts.push([x1 - (x1 - x0) * i / n, y1 + wob(i + 24)]);
+    for (let i = 0; i < n; i++) pts.push([x0 + wob(i + 36), y1 - (y1 - y0) * i / n]);
+    c.beginPath();
+    const L = pts.length, mid = i => [(pts[i % L][0] + pts[(i + 1) % L][0]) / 2, (pts[i % L][1] + pts[(i + 1) % L][1]) / 2];
+    c.moveTo(...mid(L - 1));
+    for (let i = 0; i < L; i++) c.quadraticCurveTo(pts[i][0], pts[i][1], ...mid(i));
+    c.closePath();
+  }
+  function along(pts, f) {
+    const len = [];
+    let total = 0;
+    for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y); len.push(l); total += l; }
+    let d = clamp(f, 0, 1) * total;
+    const path = [pts[0]];
+    for (let i = 0; i < len.length; i++) {
+      if (d <= len[i]) {
+        const k = len[i] ? d / len[i] : 0, a = pts[i], b = pts[i + 1];
+        path.push({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k });
+        return { path, end: path[path.length - 1], dx: b.x - a.x };
+      }
+      d -= len[i]; path.push(pts[i + 1]);
+    }
+    const n = pts.length;
+    return { path, end: pts[n - 1], dx: n > 1 ? pts[n - 1].x - pts[n - 2].x : 1 };
+  }
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, s = clamp(p.s, 0, 3), t = p.t || 0;
+      c.save();
+      c.beginPath(); c.roundRect(g.x0, g.y0, p.w, p.h, 36); c.clip();
+      c.fillStyle = "#4f93c4"; c.fillRect(g.x0, g.y0, p.w, p.h);
+      c.strokeStyle = "rgba(255,255,255,0.45)"; c.lineWidth = 4; c.lineCap = "round";
+      for (let i = 0; i < 16; i++) {
+        const top = i < 8, x = g.x0 + 40 + (i % 8) * (p.w - 110) / 7 + 6 * Math.sin(t * 1.5 + i), y = top ? g.y0 + 12 : g.y1 - 12;
+        c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 14, y - 7, x + 28, y); c.stroke();
+      }
+      coast(c, g); c.strokeStyle = "#e8d9a8"; c.lineWidth = 18; c.stroke(); c.fillStyle = "#a9c983"; c.fill();
+      c.save(); coast(c, g); c.clip(); c.fillStyle = "rgba(60,110,50,0.18)";
+      for (let i = 0; i < 14; i++) { c.beginPath(); c.ellipse(g.x0 + p.w * ((i * 0.618) % 1), g.y0 + p.h * ((i * 0.377 + 0.11) % 1), 62, 30, 0, 0, 7); c.fill(); }
+      c.restore();
+      const pts = g.pts, n = pts.length, draw = ease(s - 1);
+      if (n > 1 && draw > 0) {
+        const a = along(pts, draw);
+        c.lineJoin = "round";
+        const stroke = (w, colr) => { c.strokeStyle = colr; c.lineWidth = w; c.beginPath(); a.path.forEach((q, i) => i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y)); c.stroke(); };
+        stroke(26, col.paper); stroke(15, col.accent);
+      }
+      for (const q of pts) { c.fillStyle = col.ink; c.beginPath(); c.arc(q.x, q.y, 18, 0, 7); c.fill(); c.fillStyle = col.paper; c.beginPath(); c.arc(q.x, q.y, 7, 0, 7); c.fill(); }
+      const tk = clamp((s - 2) / 0.15, 0, 1);
+      if (n && tk > 0) {
+        const a = along(pts, ease(s - 2)), dir = a.dx < 0 ? -1 : 1;
+        c.save(); c.translate(a.end.x, a.end.y - 8 + Math.sin(t * 8) * 1.5); c.scale(dir * tk, tk); c.globalAlpha = tk;
+        c.fillStyle = col.second; c.strokeStyle = col.ink; c.lineWidth = 5;
+        c.beginPath(); c.roundRect(-56, -66, 70, 52, 8); c.fill(); c.stroke();
+        c.beginPath(); c.roundRect(14, -50, 42, 36, [4, 18, 6, 4]); c.fill(); c.stroke();
+        c.fillStyle = col.paper; c.fillRect(24, -43, 20, 14);
+        for (const x of [-34, 32]) { c.fillStyle = col.ink; c.beginPath(); c.arc(x, -11, 14, 0, 7); c.fill(); c.fillStyle = col.paper; c.beginPath(); c.arc(x, -11, 5, 0, 7); c.fill(); }
+        c.restore();
+      }
+      c.font = "bold 46px Arial"; c.textAlign = "center"; c.textBaseline = "middle";
+      const items = pts.map(q => ({ x: q.x, y: q.y, w: Math.min(c.measureText(q.name).width, 300) + 28, h: 62 }));
+      const obs = pts.map(q => [q.x - 22, q.y - 22, q.x + 22, q.y + 22]);
+      if (n) obs.push([pts[n - 1].x - 64, pts[n - 1].y - 80, pts[n - 1].x + 64, pts[n - 1].y + 8]);
+      const lab = layout(items, [g.x0 + 10, g.y0 + 10, g.x1 - 10, g.y1 - 10], obs);
+      lab.forEach((l, i) => {
+        const k = ease(s * 1.4 - 0.4 * i / Math.max(1, n - 1));
+        if (k <= 0) return;
+        const y = l.cy + (1 - k) * 8;
+        c.globalAlpha = k;
+        c.fillStyle = col.paper; c.beginPath(); c.roundRect(l.cx - items[i].w / 2, y - 31, items[i].w, 62, 14); c.fill();
+        c.fillStyle = col.ink; c.fillText(pts[i].name, l.cx, y + 2, 300);
+      });
+      c.restore();
+    },
+    box(p) { const g = geo(p); return [g.x0, g.y0, g.x1, g.y1]; },
+    report(p) {
+      const anchors = {};
+      for (const q of geo(p).pts) anchors[q.name] = [q.x, q.y];
+      return { state: names[Math.round(clamp(p.s, 0, 3))], anchors };
+    }
+  };
+})();
+=== sides
+KINDS["sides"] = (function(){
+  const names = ["plain", "first", "both", "counted"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+  const geo = p => {
+    const x0 = p.x - p.w / 2, y0 = p.y - p.h / 2, top = y0 + 240, W = p.w - 20, H = p.h - 250;
+    const pts = (p.places || []).map(q => ({ name: String(q[0]), side: q[3] ? 1 : 0, x: x0 + 10 + W * (0.08 + 0.84 * clamp(q[1], 0, 1)), y: top + H * (0.08 + 0.84 * clamp(q[2], 0, 1)) }));
+    const land = [];
+    for (let i = 0; i < 72; i++) {
+      const a = i / 72 * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a), w = 0.975 + 0.018 * Math.sin(a * 7) + 0.007 * Math.sin(a * 13 + 1);
+      land.push([x0 + 10 + W / 2 + Math.sign(ca) * Math.pow(Math.abs(ca), 0.35) * W / 2 * w, top + H / 2 + Math.sign(sa) * Math.pow(Math.abs(sa), 0.35) * H / 2 * w]);
+    }
+    return { x0, y0, x1: x0 + p.w, y1: y0 + p.h, top, pts, land };
+  };
+  function cell(land, pts, i) {
+    let poly = land;
+    const a = pts[i];
+    pts.forEach((b, j) => {
+      if (j === i || !poly.length) return;
+      const nx = b.x - a.x, ny = b.y - a.y, mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      const f = q => (q[0] - mx) * nx + (q[1] - my) * ny, out = [];
+      poly.forEach((q, k) => {
+        const r = poly[(k + 1) % poly.length], fq = f(q), fr = f(r);
+        if (fq <= 0) out.push(q);
+        if ((fq <= 0) !== (fr <= 0)) { const u = fq / (fq - fr); out.push([q[0] + (r[0] - q[0]) * u, q[1] + (r[1] - q[1]) * u]); }
+      });
+      poly = out;
+    });
+    return poly;
+  }
+  const path = (c, poly) => { c.beginPath(); poly.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); };
+  const hit = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, s = clamp(p.s, 0, 3), t = p.t || 0;
+      c.save();
+      c.beginPath(); c.rect(g.x0, g.y0, p.w, p.h); c.clip();
+      c.lineJoin = "round";
+      g.pts.forEach((q, i) => {
+        const poly = cell(g.land, g.pts, i);
+        if (!poly.length) return;
+        path(c, poly); c.fillStyle = col.paper; c.fill();
+        const k = ease(q.side ? s - 1 : s);
+        if (k > 0) {
+          const R = Math.max(...poly.map(v => Math.hypot(v[0] - q.x, v[1] - q.y))) + 4;
+          c.save(); path(c, poly); c.clip();
+          c.fillStyle = q.side ? col.second : col.accent; c.beginPath(); c.arc(q.x, q.y, R * k, 0, 7); c.fill();
+          c.restore();
+        }
+        path(c, poly); c.strokeStyle = col.ink; c.lineWidth = 6; c.stroke();
+      });
+      c.textAlign = "center"; c.textBaseline = "middle";
+      c.font = "bold 46px Arial";
+      const used = [];
+      for (const q of g.pts) {
+        const w = Math.min(c.measureText(q.name).width, 280) + 28;
+        let best = null, score = Infinity;
+        for (const d of [[0, 0], [0, -70], [0, 70], [-w / 2 - 20, 0], [w / 2 + 20, 0], [0, -140], [0, 140], [-w, -70], [w, 70], [w, -70], [-w, 70]]) {
+          const cx = clamp(q.x + d[0], g.x0 + w / 2 + 4, g.x1 - w / 2 - 4), cy = clamp(q.y + d[1], g.top + 34, g.y1 - 34);
+          const r = [cx - w / 2 - 4, cy - 35, cx + w / 2 + 4, cy + 35], sc = used.reduce((n, u) => n + hit(r, u), 0);
+          if (sc < score) { score = sc; best = { cx, cy, r }; }
+          if (!sc) break;
+        }
+        used.push(best.r);
+        c.fillStyle = col.paper; c.beginPath(); c.roundRect(best.cx - w / 2, best.cy - 31, w, 62, 14); c.fill();
+        c.fillStyle = col.ink; c.fillText(q.name, best.cx, best.cy + 2, 280);
+      }
+      const k = ease((s - 2) / 0.5);
+      if (k > 0) {
+        const cw = Math.min(420, p.w / 2 - 30);
+        for (let side = 0; side < 2; side++) {
+          const cx = p.x + (side ? 1 : -1) * (cw / 2 + 15), y = g.y0 + 8 + (1 - k) * 30 + Math.sin(t * 2 + side * 2) * 2;
+          const total = g.pts.filter(q => q.side === side).length;
+          c.globalAlpha = k;
+          c.fillStyle = col.paper; c.beginPath(); c.roundRect(cx - cw / 2, y, cw, 194, 28); c.fill();
+          c.fillStyle = side ? col.second : col.accent; c.beginPath(); c.roundRect(cx - cw / 2 + 20, y + 14, cw - 40, 14, 7); c.fill();
+          c.fillStyle = col.ink; c.font = "bold 110px Arial";
+          c.fillText(String(Math.round(total * clamp((s - 2) / 0.9, 0, 1))), cx, y + 88);
+          c.font = "bold 44px Arial";
+          c.fillText(String((p.sideNames || [])[side] || ""), cx, y + 163, cw - 30);
+        }
+      }
+      c.restore();
+    },
+    box(p) { const g = geo(p); return [g.x0 + 7, p.s > 2 ? g.y0 + 8 : g.top, g.x1 - 7, g.y1 - 7]; },
+    report(p) {
+      const anchors = {};
+      for (const q of geo(p).pts) anchors[q.name] = [q.x, q.y];
+      return { state: names[Math.round(clamp(p.s, 0, 3))], anchors };
+    }
+  };
+})();
+=== zoom
+KINDS["zoom"] = (function(){
+  const names = ["whole", "pin", "near", "distance"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+  const mix = (a, b, k) => a + (b - a) * k;
+  const geo = (p, s) => {
+    const x0 = p.x - p.w / 2, y0 = p.y - p.h / 2;
+    const world = (p.places || []).map(q => ({ name: String(q[0]), x: x0 + 120 + clamp(q[1], 0, 1) * (p.w - 240), y: y0 + 170 + clamp(q[2], 0, 1) * (p.h - 290) }));
+    const f = world.find(q => q.name === String(p.focus)) || world[0] || { name: "", x: p.x, y: p.y };
+    const o = world.find(q => q.name === String(p.other)) || world[1] || f;
+    const fit = Math.min((p.w / 2 - 150) / Math.max(1, Math.abs(o.x - f.x)), (p.h / 2 - 170) / Math.max(1, Math.abs(o.y - f.y)));
+    const near = 2.4, far = Math.min(near, fit);
+    const a = ease(s - 1), b = ease(s - 2);
+    const Z = mix(mix(1, near, a), far, b);
+    const camX = mix(p.x, f.x, a), camY = mix(p.y, f.y, a);
+    const at = q => ({ name: q.name, x: p.x + (q.x - camX) * Z, y: p.y + (q.y - camY) * Z });
+    return { x0, y0, x1: x0 + p.w, y1: y0 + p.h, Z, camX, camY, pts: world.map(at), f: at(f), o: at(o) };
+  };
+  const hit = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function place(x, y, w, h, B, used) {
+    let best = null, score = Infinity;
+    for (const e of [0, 30, 70, 130, 200, 280]) {
+      const dx = w / 2 + 40 + e, dy = h / 2 + 34 + e;
+      for (const d of [[0, dy], [dx, 0], [-dx, 0], [0, -dy], [dx * 0.8, dy], [-dx * 0.8, dy], [dx * 0.8, -dy], [-dx * 0.8, -dy]]) {
+        const cx = clamp(x + d[0], B[0] + w / 2, B[2] - w / 2), cy = clamp(y + d[1], B[1] + h / 2, B[3] - h / 2);
+        const r = [cx - w / 2 - 4, cy - h / 2 - 4, cx + w / 2 + 4, cy + h / 2 + 4], s = used.reduce((t, u) => t + hit(r, u), 0);
+        if (s < score) { score = s; best = { cx, cy, dx: cx - x, dy: cy - y, r }; }
+        if (!s) return best;
+      }
+    }
+    used.push(best.r);
+    return best;
+  }
+  function layout(g, widths, B, extra) {
+    const used = g.pts.map(q => [q.x - 26, q.y - 26, q.x + 26, q.y + 26]).concat(extra);
+    used.push([g.f.x - 48, g.f.y - 132, g.f.x + 48, g.f.y]);
+    return g.pts.map((q, i) => { const l = place(q.x, q.y, widths[i], 62, B, used); used.push(l.r); return l; });
+  }
+  return {
+    draw(c, p) {
+      const s = clamp(p.s, 0, 3), g = geo(p, s), col = p.col, t = p.t || 0;
+      const B = [g.x0 + 10, g.y0 + 10, g.x1 - 10, g.y1 - 10];
+      c.save();
+      c.beginPath(); c.roundRect(g.x0, g.y0, p.w, p.h, 36); c.clip();
+      c.fillStyle = "#4f93c4"; c.fillRect(g.x0, g.y0, p.w, p.h);
+      c.save();
+      c.translate(p.x, p.y); c.scale(g.Z, g.Z); c.translate(-g.camX, -g.camY);
+      c.beginPath();
+      for (let i = 0; i <= 96; i++) {
+        const a = i / 96 * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a), w = 1 + 0.015 * Math.sin(a * 7) + 0.008 * Math.sin(a * 17);
+        const x = p.x + Math.sign(ca) * Math.pow(Math.abs(ca), 0.3) * (p.w / 2 - 30) * w, y = p.y + Math.sign(sa) * Math.pow(Math.abs(sa), 0.3) * (p.h / 2 - 30) * w;
+        i ? c.lineTo(x, y) : c.moveTo(x, y);
+      }
+      c.closePath();
+      c.strokeStyle = "#e8d9a8"; c.lineWidth = 16; c.stroke(); c.fillStyle = "#a9c983"; c.fill();
+      c.clip(); c.fillStyle = "rgba(60,110,50,0.2)";
+      for (let i = 0; i < 24; i++) { c.beginPath(); c.ellipse(g.x0 + p.w * ((i * 0.618) % 1), g.y0 + p.h * ((i * 0.377 + 0.11) % 1), 44, 22, 0, 0, 7); c.fill(); }
+      c.restore();
+      const d = ease(s - 2), f = g.f, o = g.o;
+      if (d > 0) {
+        c.lineCap = "round"; c.setLineDash([26, 22]);
+        for (const [w, colr] of [[18, col.paper], [9, col.ink]]) { c.strokeStyle = colr; c.lineWidth = w; c.beginPath(); c.moveTo(f.x, f.y); c.lineTo(mix(f.x, o.x, d), mix(f.y, o.y, d)); c.stroke(); }
+        c.setLineDash([]);
+      }
+      const grow = ease(s - 1);
+      for (const q of g.pts) {
+        const r = q.name === f.name ? mix(18, 36, grow) : 18;
+        c.fillStyle = col.ink; c.beginPath(); c.arc(q.x, q.y, r, 0, 7); c.fill();
+        c.fillStyle = col.paper; c.beginPath(); c.arc(q.x, q.y, r * 0.4, 0, 7); c.fill();
+      }
+      const k = clamp(s, 0, 1);
+      if (k > 0) {
+        const drop = (1 - k * k) * 260, y = f.y - drop - (k >= 1 ? 3 + 3 * Math.sin(t * 3) : 0);
+        c.globalAlpha = clamp(k * 4, 0, 1);
+        c.fillStyle = col.accent; c.strokeStyle = col.ink; c.lineWidth = 5;
+        c.beginPath(); c.moveTo(f.x, y); c.bezierCurveTo(f.x - 12, y - 40, f.x - 46, y - 56, f.x - 46, y - 84);
+        c.arc(f.x, y - 84, 46, Math.PI, Math.PI * 2);
+        c.bezierCurveTo(f.x + 46, y - 56, f.x + 12, y - 40, f.x, y); c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = col.paper; c.beginPath(); c.arc(f.x, y - 84, 18, 0, 7); c.fill();
+        c.globalAlpha = 1;
+      }
+      c.textAlign = "center"; c.textBaseline = "middle"; c.font = "bold 46px Arial";
+      const widths = g.pts.map(q => Math.min(c.measureText(q.name).width, 300) + 28);
+      const g0 = geo(p, 0), g3 = geo(p, 3);
+      const text = String(p.distance == null ? "" : p.distance), dw = Math.min(c.measureText(text).width, 320) + 36;
+      const mx = (g3.f.x + g3.o.x) / 2, my = (g3.f.y + g3.o.y) / 2;
+      const taken = g3.pts.map(q => [q.x - 26, q.y - 26, q.x + 26, q.y + 26]);
+      taken.push([g3.f.x - 48, g3.f.y - 132, g3.f.x + 48, g3.f.y + 36]);
+      const dl = place(mx, my, dw, 70, B, taken);
+      const l0 = layout(g0, widths, B, []), l3 = layout(g3, widths, B, [dl.r]);
+      g.pts.forEach((q, i) => {
+        const inside = Math.min(q.x - g.x0, g.x1 - q.x, q.y - g.y0, g.y1 - q.y);
+        const alpha = clamp(inside / 50, 0, 1);
+        if (!alpha) return;
+        const w = widths[i];
+        const cx = clamp(q.x + mix(l0[i].dx, l3[i].dx, d), B[0] + w / 2, B[2] - w / 2), cy = clamp(q.y + mix(l0[i].dy, l3[i].dy, d), B[1] + 31, B[3] - 31);
+        c.globalAlpha = alpha;
+        c.fillStyle = col.paper; c.beginPath(); c.roundRect(cx - w / 2, cy - 31, w, 62, 14); c.fill();
+        c.fillStyle = col.ink; c.fillText(q.name, cx, cy + 2, 300);
+      });
+      const show = ease((s - 2.5) * 2);
+      if (show > 0 && text) {
+        c.globalAlpha = show;
+        c.fillStyle = col.ink; c.beginPath(); c.roundRect(dl.cx - dw / 2, dl.cy - 35, dw, 70, 35); c.fill();
+        c.fillStyle = col.paper; c.fillText(text, dl.cx, dl.cy + 2, 320);
+      }
+      c.restore();
+    },
+    box(p) { const x0 = p.x - p.w / 2, y0 = p.y - p.h / 2; return [x0, y0, x0 + p.w, y0 + p.h]; },
+    report(p) {
+      const s = clamp(p.s, 0, 3), anchors = {};
+      for (const q of geo(p, s).pts) anchors[q.name] = [q.x, q.y];
+      return { state: names[Math.round(s)], anchors };
+    }
+  };
+})();

@@ -1,0 +1,17 @@
+[
+ {
+  "phrase": 2,
+  "task": "figure",
+  "what": "Box the full phrase \"sealed bag\" (of: \"sealed bag\"), not just \"sealed\"."
+ },
+ {
+  "phrase": 6,
+  "task": "figure",
+  "what": "Tie the dot field to \"crystals\" alone and do not let it span the words from \"starch\" onward; the field must not cover any word."
+ },
+ {
+  "phrase": 14,
+  "task": "figure",
+  "what": "Tie the full bar to the phrase \"for a while\" (at: \"for a while\"), not only to \"while\"."
+ }
+]

@@ -1,0 +1,80 @@
+{
+ "shots": [
+  {
+   "t": 0,
+   "look": "MEETING",
+   "zoom": "mid"
+  },
+  {
+   "t": 3,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 5,
+   "look": "ENGINE",
+   "zoom": "close"
+  },
+  {
+   "t": 8,
+   "look": "STORAGE",
+   "zoom": "close"
+  },
+  {
+   "t": 10,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 13,
+   "look": "WEAPONS",
+   "zoom": "mid"
+  },
+  {
+   "t": 16,
+   "look": [
+    "TOBI",
+    "KOJI"
+   ],
+   "zoom": "close"
+  },
+  {
+   "t": 20,
+   "look": "EMMA",
+   "zoom": "close"
+  },
+  {
+   "t": 24,
+   "look": "MEETING",
+   "zoom": "mid"
+  },
+  {
+   "t": 30,
+   "look": "MEETING",
+   "zoom": "wide"
+  },
+  {
+   "t": 37,
+   "look": "IVAN",
+   "zoom": "mid"
+  },
+  {
+   "t": 42,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 44,
+   "look": [
+    "TOBI",
+    "LENO"
+   ],
+   "zoom": "close"
+  },
+  {
+   "t": 50,
+   "look": "TOBI",
+   "zoom": "mid"
+  }
+ ]
+}

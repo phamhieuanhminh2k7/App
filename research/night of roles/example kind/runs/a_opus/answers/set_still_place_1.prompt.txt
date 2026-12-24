@@ -1,0 +1,18 @@
+You are the agent "still_place": a dim place full of one object fills the screen, words on top; for where the work happens, or an empty place.
+You only fill in settings; code draws, places and times everything. For EACH piece below give an object with exactly these keys:
+{"obj": one object name}
+Objects that exist: standing-man, standing-woman, group-of-three, crowd, army-in-rows, infinity-of-people, office-tower, pile-of-paper, name-badge, phone-blank-screen, desk-with-computer, coin-stacks, light-bulb
+Words shown must come from what is said (or from a MUST line); invent no fact. "on" is the word on which the thing should be SEEN.
+
+piece 9: words 43:I 44:couldn't 45:take 46:a 47:holiday,
+   the director wants: a dim office full of desks he cannot leave
+   object: desk-with-computer
+   MUST: desks with computers fill the dim screen from word 43
+   MUST: no beach, suitcase or other holiday picture appears
+piece 23: words 118:and 119:let 120:it 121:work 122:while 123:you 124:sleep.
+   the director wants: the dim office from the holiday line returns, desks empty, nobody there
+   object: desk-with-computer
+   MUST: the same desks as in moment 9 fill the screen from word 118, with no person in it
+   MUST: 'sleep' appears on word 124, then everything holds still to the end
+
+Answer with only JSON: {"<piece number>": {...}, ...} for the pieces 9, 23.

@@ -1,0 +1,3 @@
+The second choice keeps "a sheet of" together as one phrase, while the first splits the article "a" from its noun at the line end. Both appear at word 0 and read in order, so the second works about as well with no loss of timing or clarity.
+
+SENSIBLE

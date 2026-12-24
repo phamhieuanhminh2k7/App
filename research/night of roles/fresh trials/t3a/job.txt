@@ -1,0 +1,3 @@
+(TEST JOBS job 8, never run.) A weather map (animation). Order: "20 seconds: a made-up island with four towns (Aro north, Bex east, Cole south, Dun west). A rain front moves west to east over the video. Temperatures: Aro 12, Bex 15, Cole 18, Dun 11. Icons change from sun to rain as the front passes each town."
+Smooth: rain reaches Dun first and Bex last; icon changes when the front is over the town; temperatures by their towns; all inside the island.
+No sound, silent. Upright 1080x1920.

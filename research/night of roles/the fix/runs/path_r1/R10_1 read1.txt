@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "add", "target": "thing", "name": "gravestone", "moments": [8], "how": "", "amount": "little", "word": "dies", "text": null, "old": null, "state": null} ], "assumed": ""}

@@ -1,0 +1,37 @@
+{
+ "crew": [
+  {
+   "name": "MARA",
+   "colour": "blue"
+  },
+  {
+   "name": "KOJI",
+   "colour": "green"
+  },
+  {
+   "name": "IVAN",
+   "colour": "yellow"
+  },
+  {
+   "name": "NADIA",
+   "colour": "purple"
+  },
+  {
+   "name": "LENO",
+   "colour": "orange"
+  },
+  {
+   "name": "SORA",
+   "colour": "pink"
+  },
+  {
+   "name": "TOBI",
+   "colour": "red"
+  },
+  {
+   "name": "EMMA",
+   "colour": "cyan"
+  }
+ ],
+ "impostor": "TOBI"
+}

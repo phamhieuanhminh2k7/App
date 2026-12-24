@@ -1,0 +1,19 @@
+{
+ "name": "c1",
+ "note": "line",
+ "who": "haiku (no usable answer)",
+ "answers": [
+  "bad"
+ ],
+ "retries": 0,
+ "dollars": 0.00105,
+ "seconds": 3.4,
+ "calls": 1,
+ "sonnet_dollars": 0,
+ "new_faults": [],
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 63,
+ "did": {}
+}

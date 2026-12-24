@@ -1,0 +1,11 @@
+You draw the things of a 20 second silent weather map, upright 1080x1920 px. You draw only; code places, moves, labels and times everything.
+THE ONE THING of the video: a rain front crosses a made-up island from west to east, so Dun (west, 11) gets rain first and Bex (east, 15) last.
+Answer with only one JSON object, no other text:
+{"island":[[x,y],...], "sun":[shapes], "rain":[shapes], "front":[shapes]}
+island: the coast as one closed polygon, 24 to 40 points, in FRAME pixels, inside x 40..1040, y 340..1600, at least 900 wide and 1100 tall, a natural coast with a few bays and capes, no line crossing another. Four towns will be put at about (290,960), (500,620), (810,940), (590,1320): each of these, and 130 px around it, must be well inside the island.
+sun: an icon in a local box x -70..70, y -70..70 (0,0 is the centre). Disc and at least 8 rays.
+rain: an icon in the same box: a cloud (at least 3 overlapping parts) and at least 3 drops under it.
+front: the leading band of the rain front, seen from above, in a local box x -360..0, y -650..650, x=0 is its front edge (it moves to the right). Clouds that overlap, 14 to 30 shapes, dense near the front edge, covering the whole height. No rain drops (code adds them).
+A shape is one of: {"part":name,"kind":"circle","colour":C,"c":[x,y],"r":n} ; {"part":name,"kind":"ellipse","colour":C,"c":[x,y],"rx":n,"ry":n} ; {"part":name,"kind":"line","colour":C,"a":[x,y],"b":[x,y],"w":n} ; {"part":name,"kind":"poly","colour":C,"pts":[[x,y],...]}
+C is one of these names only: sun_yellow, sun_orange, cloud_white, cloud_grey, cloud_dark, rain_blue. The background (the sea) and the island are painted by code; they are not colours you may use.
+Parts that must join overlap by at least 8 px. Check your answer against every rule before you give it.

@@ -1,0 +1,14 @@
+[
+ {
+  "k": "number",
+  "t": "line 2: 'twenty fifteen twenty two' (201522) is not a number of the table"
+ },
+ {
+  "k": "number",
+  "t": "line 3: 'twenty nineteen fifty six' (201956) is not a number of the table"
+ },
+ {
+  "k": "kit",
+  "t": "beat 4: \"on\": 'twenty-five' is said 2 times here: say \"line\" or \"nth\""
+ }
+]

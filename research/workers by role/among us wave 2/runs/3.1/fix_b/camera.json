@@ -1,0 +1,86 @@
+{
+ "shots": [
+  {
+   "t": 0,
+   "look": "CAFETERIA",
+   "zoom": "mid"
+  },
+  {
+   "t": 3,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 6,
+   "look": [
+    "BEN",
+    "CARA"
+   ],
+   "zoom": "mid"
+  },
+  {
+   "t": 10,
+   "look": [
+    "DEV",
+    "FINN"
+   ],
+   "zoom": "close"
+  },
+  {
+   "t": 12,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 14,
+   "look": [
+    "ALEX",
+    "GIA"
+   ],
+   "zoom": "close"
+  },
+  {
+   "t": 19,
+   "look": "HUGO",
+   "zoom": "mid"
+  },
+  {
+   "t": 22,
+   "look": "HUGO",
+   "zoom": "close"
+  },
+  {
+   "t": 24,
+   "look": "CAFETERIA",
+   "zoom": "mid"
+  },
+  {
+   "t": 36,
+   "look": "BEN",
+   "zoom": "close"
+  },
+  {
+   "t": 41,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 43,
+   "look": [
+    "ALEX",
+    "ELLA"
+   ],
+   "zoom": "close"
+  },
+  {
+   "t": 50,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 55,
+   "look": "ALEX",
+   "zoom": "mid"
+  }
+ ]
+}

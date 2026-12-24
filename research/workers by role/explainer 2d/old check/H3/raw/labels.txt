@@ -1,0 +1,14 @@
+```js
+function draw(g, t) {
+  // Labels only; no parts drawn here.
+}
+
+function drawTop(g, t) {
+  g.label("water tank", [300, 500], [0, -120], { at: at("tank") });
+  g.label("float", t => [350, S.floatY(t)], [-170, -40], { at: at("float") });
+  g.label("flap", [430, 673], [-190, 60], { at: at("flap") });
+  g.label("toilet bowl", [640, 960], [120, 0], { at: at("bowl") });
+  g.label("trap pipe", [700, 1200], [-260, 60], { at: at("pipe") });
+  g.label("tap", S.geo.tap, [-110, -60], { at: at("tap") });
+}
+```

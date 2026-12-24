@@ -1,0 +1,26 @@
+{
+ "name": "a2",
+ "note": "simple",
+ "who": "haiku table",
+ "answers": [
+  "files",
+  "files"
+ ],
+ "retries": 1,
+ "faults_named": [
+  "ACT: line 2 (3.883-7.709 s, \"Inside, a warm bowl of soup gives its heat to the air.\"): \"heat\" does not move or change"
+ ],
+ "dollars": 0.00359,
+ "seconds": 15.7,
+ "calls": 2,
+ "sonnet_dollars": 0,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [],
+ "unasked_seconds": 1,
+ "seconds_words_differ": 0,
+ "looks": 62,
+ "did": {
+  "shapes_line2_x": 1.0
+ }
+}

@@ -1,0 +1,12 @@
+```js
+function draw(g, t) {
+  const f = S.geo.flap;
+  const ang = f.deg * S.flapUp(t);
+  const P = p => S.turnPt(f.hinge, p, ang);
+  g.at({ id: "flap" }, g => {
+    g.shape([P([0, -12]), P([-80, -12]), P([-80, 4]), P([0, 4])], { fill: S.col.flap, soft: true });
+    const r = P(f.ring);
+    g.circle(r[0], r[1], 7, { fill: S.col.outline });
+  });
+}
+```

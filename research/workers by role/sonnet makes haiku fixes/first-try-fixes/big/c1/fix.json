@@ -1,0 +1,27 @@
+{
+ "name": "c1",
+ "note": "big",
+ "who": "haiku table",
+ "answers": [
+  "files"
+ ],
+ "retries": 0,
+ "dollars": 0.0017,
+ "seconds": 7.0,
+ "calls": 1,
+ "sonnet_dollars": 0,
+ "new_faults": [],
+ "unasked_parts": [
+  "fridge"
+ ],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 62,
+ "did": {
+  "area_x": 1.0,
+  "main_colours": [
+   "89,97,109",
+   "74,82,94"
+  ]
+ }
+}

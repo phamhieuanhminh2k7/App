@@ -1,0 +1,19 @@
+# STATES (closed): words_only | object_centre | object_line (seen edge-on) | object_small | object_left (column stand) | object_and_neighbour | number_alone | flooded (ground is the object's face)
+# "any" = every state. "same" = leaves what it took over. Ground: blue | night | cream.
+Word setter - sets the narrator's words on screen, breaks lines, stresses one word, lets a word live on a thing instead of in the line | takes over: any | leaves: same | settings: place above/below/both; home line/object/neighbour; stress one word or none
+Object starter - brings in the video's one object with its name on it | takes over: words_only | leaves: object_centre | settings: way in turn_up/slide_side/grow_from_foot; label name/value/none
+Object changer - makes the object do to itself what the verb says, its label takes the new value | takes over: object_centre, object_left | leaves: same | settings: act fold_over/split_stack/stretch/shrink/grow; times 1 to 4 inside one moment
+Edge turner - turns the object to show how thin or thick it is | takes over: object_centre, object_line | leaves: object_line, object_centre | settings: to line/thick side/face; arrows yes/no
+Neighbour stager - puts one known thing beside the object at true scale, name written on it | takes over: object_centre, object_left, object_and_neighbour | leaves: object_and_neighbour | settings: shape bar/disc/capsule/block; from side/below; touching yes/no
+Scale rider - pulls the camera back while the object keeps growing and its counter runs, the old neighbour shrinks away | takes over: object_left, object_and_neighbour | leaves: object_left | settings: from step, to step; grounds passed 0/1/2
+Ground opener - lets a new ground come into view behind the object, the word names it there | takes over: object_left | leaves: object_left | settings: ground deep/night; border flat/curved
+Word actor - one word becomes a body that touches the object, and is bent, thrown or stopped by it | takes over: object_centre, object_small | leaves: object_centre, object_small | settings: act press/bend/fly_off/lean/drop
+Object answerer - the object reacts to what was done to it or doubted about it | takes over: object_centre, object_small | leaves: same | settings: act squash_rebound/rock/still
+Runner - one short mark runs through the picture again and again for something that never stops | takes over: object_centre, object_line, object_small | leaves: same | settings: mark up to 3 signs; way left/right; speed slow/fast
+Flooder - the object's face fills the frame and becomes the ground, or the ground shrinks back into the object | takes over: any | leaves: number_alone, flooded, object_line, object_small | settings: way out_to_full/back_to_object
+Number giant - one number alone, as large as the frame allows | takes over: flooded, words_only | leaves: number_alone | settings: figure as digits; name below yes/no
+Striker - strikes out wrong answers one by one, each as it is refused | takes over: number_alone, words_only, flooded | leaves: same | settings: words to strike 1 to 3
+Ground divider - lines cut the ground into more and more equal parts behind the words | takes over: flooded, words_only | leaves: flooded, words_only | settings: rounds 2 to 5
+Slow grower - repeats a word in a stack while the object grows so little that one hardly sees it | takes over: object_line, object_small | leaves: same | settings: repeats 2 to 4; growth hardly/clearly
+Holder - nothing moves until the awaited word | takes over: any | leaves: same | settings: until the next word
+Returner - an earlier state of the object comes back, at another size, with its old label | takes over: any | leaves: object_small, object_centre | settings: size tiny/full; grows during the sentence yes/no

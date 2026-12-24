@@ -1,0 +1,1 @@
+{"ok": false, "role": "bowlwater", "change": "Paint bowlwater rgb(74,168,234) like the tank water, and make its surface start near y 1060, rise to about y 990 during 6.0-8.4 s (up 70), drop to about y 1140 during 11.8-13.9 s (down 150), then return to y 1060 by 19.6 s, always staying inside the bowl and with no part of the group fixed higher than the surface."}

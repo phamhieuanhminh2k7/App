@@ -1,0 +1,24 @@
+{
+ "door": {
+  "x": [
+   2999,
+   3000
+  ],
+  "z": 8
+ },
+ "sets": [
+  "fill 2993 -60 8 3007 -55 8 minecraft:bricks",
+  "fill 2999 -59 8 3000 -59 8 minecraft:air",
+  "fill 2999 -60 8 3000 -60 8 minecraft:air",
+  "fill 2993 -60 9 3007 -55 14 minecraft:air",
+  "setblock 2995 -58 10 minecraft:lantern",
+  "setblock 3005 -58 10 minecraft:lantern",
+  "summon text_display 3000.000 -57.000 7.900 {text:{text:\"HALE BANK\",color:\"#ffe14d\"},billboard:\"center\"}"
+ ],
+ "events": [
+  {
+   "t": 19.0,
+   "cmd": "fill 2999 -60 8 3000 -59 8 minecraft:dark_oak_planks"
+  }
+ ]
+}

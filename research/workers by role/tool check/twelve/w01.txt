@@ -1,0 +1,7 @@
+I can't view the clip, so these lines use only the sheet's description:
+
+1. At second 1, the red ball and blue box are on the white floor.
+2. The white floor fills the frame behind the red ball and blue box.
+3. The vertical 1080x1920 frame shows the red ball and blue box at second 1.
+4. The red ball and blue box stand out against the white floor at second 1.
+5. Second 1 is still within the clip's opening, with the red ball and blue box on the white floor.

@@ -1,0 +1,160 @@
+{
+ "screens": {
+  "1": {
+   "enter": "clear",
+   "in": {
+    "one": "slam"
+   },
+   "acts": [],
+   "marks": [],
+   "camera": []
+  },
+  "2": {
+   "enter": "clear",
+   "in": {},
+   "acts": [
+    {
+     "do": "punch",
+     "of": "two"
+    }
+   ],
+   "marks": [],
+   "camera": []
+  },
+  "3": {
+   "enter": {
+    "how": "zoom",
+    "from": "two"
+   },
+   "in": {},
+   "acts": [
+    {
+     "do": "shrink",
+     "of": "four"
+    }
+   ],
+   "marks": [],
+   "camera": []
+  },
+  "4": {
+   "enter": {
+    "how": "push",
+    "to": "down"
+   },
+   "in": {},
+   "acts": [
+    {
+     "do": "repeat",
+     "of": "nothing",
+     "n": 3
+    }
+   ],
+   "marks": [],
+   "camera": []
+  },
+  "5": {
+   "enter": {
+    "how": "flood",
+    "from": "nothing"
+   },
+   "in": {},
+   "acts": [
+    {
+     "do": "punch",
+     "of": "doubling"
+    }
+   ],
+   "marks": [],
+   "camera": []
+  },
+  "6": {
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "in": {},
+   "acts": [],
+   "marks": [
+    {
+     "do": "box",
+     "of": "512"
+    }
+   ],
+   "camera": []
+  },
+  "7": {
+   "enter": "clear",
+   "in": {},
+   "acts": [
+    {
+     "do": "press",
+     "of": "million"
+    }
+   ],
+   "marks": [],
+   "camera": []
+  },
+  "8": {
+   "enter": {
+    "how": "zoom",
+    "from": "million"
+   },
+   "in": {},
+   "acts": [
+    {
+     "do": "punch",
+     "of": "full"
+    }
+   ],
+   "marks": [],
+   "camera": []
+  },
+  "9": {
+   "enter": {
+    "how": "flood",
+    "from": "full"
+   },
+   "in": {},
+   "acts": [
+    {
+     "do": "colour",
+     "of": "Doubling"
+    }
+   ],
+   "marks": [],
+   "camera": []
+  },
+  "10": {
+   "enter": "cut",
+   "in": {},
+   "acts": [],
+   "marks": [
+    {
+     "do": "strike",
+     "of": "slow"
+    }
+   ],
+   "camera": []
+  },
+  "11": {
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "in": {},
+   "acts": [
+    {
+     "do": "split",
+     "of": "explodes"
+    }
+   ],
+   "marks": [],
+   "camera": [
+    {
+     "do": "shake",
+     "at": "explodes"
+    }
+   ]
+  }
+ }
+}

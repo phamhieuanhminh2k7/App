@@ -1,0 +1,50 @@
+{
+ "name": "D1",
+ "cfg": {
+  "set": "D"
+ },
+ "first_faults": 7,
+ "first_seconds": 50.3,
+ "made_faults": 1,
+ "made_types": {
+  "does not build": 1
+ },
+ "first_types": {
+  "word not on its second": 2,
+  "words on each other": 1,
+  "big word not big": 4
+ },
+ "making_seconds": 116.9,
+ "making": {
+  "calls": 14,
+  "dollars": 0.04050504,
+  "manager": 0.024274,
+  "seconds_work": 153.87,
+  "max_in": 4514,
+  "cache_read": 18304
+ },
+ "review": "{\"ok\": false, \"role\": \"actor\", \"what\": \"Screen 3: replace 'strike:four.' with a doubling act such as 'repeat:four.'; striking it out says four is wrong or cancelled, when the count is growing.\"}",
+ "fix_seconds": 16.7,
+ "fix": {
+  "calls": 2,
+  "dollars": 0.00303324,
+  "manager": 0.001874,
+  "seconds_work": 16.61,
+  "max_in": 3903,
+  "cache_read": 1664
+ },
+ "fix_faults": 1,
+ "fix_applied": true,
+ "fix_roles": [
+  "colour"
+ ],
+ "changed_elsewhere": 0,
+ "log": [
+  "first: 7 faults",
+  "make_repair1: 7 faults",
+  "make_repair2: 1 faults",
+  "after_look: 1 faults",
+  "after_look_repair1: 1 faults",
+  "fix: 1 faults"
+ ]
+}

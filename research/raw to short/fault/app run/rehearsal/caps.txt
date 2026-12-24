@@ -1,0 +1,1 @@
+{"captions": {"place": 0.76, "size": 58, "fix": {}}}

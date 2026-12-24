@@ -1,0 +1,14 @@
+{
+ "note": "The whole thing in warmer colours, please.",
+ "routed": {
+  "kind": "colours",
+  "screen": null,
+  "word": null
+ },
+ "seat": "Haiku rewrites the colour sheet; no screen is drawn anew (screens name their colours)",
+ "dollars": 0.00051,
+ "calls": 2,
+ "seconds": 14.5,
+ "screens_changed": [],
+ "faults": []
+}

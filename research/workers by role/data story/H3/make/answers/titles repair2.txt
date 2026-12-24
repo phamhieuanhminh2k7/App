@@ -1,0 +1,1 @@
+{"beats": [{"line": 1, "title": "New cars in *Norway*", "paper": "night"}, {"title": "Electric share in\n*Norway*, 2011", "paper": "slate"}, {"title": "The climb in\n*Norway*, 2019 to 2020", "paper": "black"}, {"title": "2025: *Norway* leads\nover China and World", "paper": "ice"}]}

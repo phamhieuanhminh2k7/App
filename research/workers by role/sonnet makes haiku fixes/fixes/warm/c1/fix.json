@@ -1,0 +1,20 @@
+{
+ "name": "c1",
+ "note": "warm",
+ "who": "haiku look",
+ "answers": [
+  "files"
+ ],
+ "retries": 0,
+ "dollars": 0.00086,
+ "seconds": 4.5,
+ "calls": 1,
+ "sonnet_dollars": 0,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 62,
+ "did": {}
+}

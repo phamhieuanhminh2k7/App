@@ -1,0 +1,17 @@
+STATES (what stands on the stage): number, field, chart, bars, rows, parts, question, words
+Every ability can take over ANY state with "wipe". With "stay" it takes over only the state named, same facts, nothing redrawn.
+
+big_number - one value that is not a share of a hundred, rolling up or down to it, with a line under it saying of what | takes over: any, or number by stay | leaves: number | settings: up / down / still ; open covered / shown
+share_field - a share as a big number over a hundred equal things coloured one by one; can colour, lose colour, be full, be empty, go from one value to another in the same hundred | takes over: any, or field by stay | leaves: field | settings: fill / empty / from-to / still ; open covered / shown ; size small / large
+line_run - a line through time that runs to a named point and stops; can rise, fall, lie flat, turn; the year runs with it; earlier stops keep a small number | takes over: any, or chart by stay | leaves: chart | settings: start / run / all-at-once
+line_join - a second, quiet line joins the one that stands, or leaves it, up to the same year | takes over: chart by stay | leaves: chart | settings: join / leave
+line_span - marks a stretch of the standing line with its length or one word, the rest goes dim; or lifts the mark | takes over: chart by stay | leaves: chart | settings: mark / lift ; label length / word
+line_event - one upright line with a short name at a year of the standing line: something began or ended there | takes over: chart by stay | leaves: chart | settings: began / ended
+pair_bars - two values side by side on one scale, each under a cover until its word; larger to smaller or smaller to larger; can show how many times | takes over: any, or bars by stay | leaves: bars | settings: open left / right / both ; times yes / no
+rank_rows - 3 to 6 names in rows by size, one marked, an unsaid row quiet; rows arrive one by one, can change places or one can drop out | takes over: any, or rows by stay | leaves: rows | settings: arrive / swap / drop
+whole_parts - one whole cut into 2 to 4 parts that add up, the unnamed rest quiet; a part can be pulled out, taken away or put back | takes over: any, or parts by stay | leaves: parts | settings: cut / pull / take / return
+question_card - a large question mark, one short line, a waiting bar; for a question put to the viewer or a value nobody has; an asked question can turn into "no answer" | takes over: any, or question by stay | leaves: question | settings: waiting / no answer
+hold - the standing picture stays, only a new heading, for words that add no value | takes over: any state, by stay | leaves: the same | settings: none
+plain_words - the stage holds only the sentence's own few words, large; for a sentence with no value and no picture to keep | takes over: any | leaves: words | settings: none
+
+NEVER CALL (always there, made by themselves): heading, caption, source line, year strip, wipe, sums, places, sizes, seconds.

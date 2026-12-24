@@ -1,0 +1,1 @@
+{"changes": [{"kind": "speed", "target": "thing", "name": "globe", "moments": [13, 14], "how": "slower", "amount": "normal", "word": "Earth", "text": null, "old": null, "state": null}], "assumed": "The earth bit is the globe shown during 'twice around the Earth.'"}

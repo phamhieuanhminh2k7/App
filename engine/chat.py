@@ -39,7 +39,7 @@ def in_words(name, a):
         calls = a.get("calls") if isinstance(a.get("calls"), list) else []; say = []
         for c in calls[:4]:
             if isinstance(c, dict): w = c.get("item") or c.get("items") or c.get("id") or c.get("what") or c.get("words") or c.get("name") or c.get("resource") or c.get("title") or ""; say.append(f"{str(c.get('do', '')).replace('_', ' ')} {', '.join(map(str, w[:3])) if isinstance(w, list) else w}".strip())
-        look = all(isinstance(c, dict) and c.get("do") in ("show", "find") for c in calls); return ("Looks at the video: " if look else "Changes the video: ") + ", ".join(say) + (f" and {len(calls) - 4} more" if len(calls) > 4 else "")
+        look = all(isinstance(c, dict) and c.get("do") in ("show", "find", "how") for c in calls); return ("Looks at the video: " if look else "Changes the video: ") + ", ".join(say) + (f" and {len(calls) - 4} more" if len(calls) > 4 else "")
     if name == "mcp__editor__look": return f"Looks at the picture at {', '.join(str(x) for x in (a.get('at') or [])[:8])} s" if isinstance(a.get("at"), list) else "Looks at the picture"
     if name == "mcp__editor__videos": return f"Starts a new video: {a['new']}" if a.get("new") else f"Opens the video {a['open']}" if a.get("open") else "Lists the videos"
     if name == "mcp__editor__export": return "Makes the video file"
@@ -85,7 +85,11 @@ class Chat:
     def _keep(self):
         os.makedirs(self.folder, exist_ok=True)
         with open(self.file() + ".new", "w", encoding="utf-8") as f: self.talks[same(self.work)] = {"work": self.work, "session": self.session, "fork": self.fork, "context": self.context, "last": self.last, "warm": self.warm, "resume": self.resume, "notes_from": self.notes_from, "log": self.log[-self.MOST:]}; json.dump({"model": self.model, "effort": self.effort, "mode": self.mode, "talks": self.talks}, f, ensure_ascii=False)
-        os.replace(self.file() + ".new", self.file())
+        for k in range(7):                                                    # Windows: another thread or a virus scanner holds the file for a moment
+            try: os.replace(self.file() + ".new", self.file()); return
+            except PermissionError:
+                if k == 6: raise
+                time.sleep(0.05 * (k + 1))
     def go_along(self, folder):
         """Claude opened another video: the conversation goes on there. If the owner comes back to this one, it goes its own way from here"""
         self.fork, f = True, self.fork; self.keep(); pics = os.path.join(self.folder, "marks")

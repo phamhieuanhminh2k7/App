@@ -1,0 +1,64 @@
+{
+ "words": [
+  {
+   "t0": 0.4,
+   "t1": 5.9,
+   "text": "RED MIRA is the IMPOSTOR!"
+  },
+  {
+   "t0": 6.0,
+   "t1": 8.1,
+   "text": "Crew does tasks."
+  },
+  {
+   "t0": 8.2,
+   "t1": 12.7,
+   "text": "Task bar fills."
+  },
+  {
+   "t0": 12.8,
+   "t1": 15.1,
+   "text": "Lights out! Something's wrong."
+  },
+  {
+   "t0": 15.2,
+   "t1": 19.6,
+   "text": "Dark: RED MIRA attacks TOBY."
+  },
+  {
+   "t0": 19.7,
+   "t1": 22.7,
+   "text": "NOLA finds TOBY's body!"
+  },
+  {
+   "t0": 22.8,
+   "t1": 28.3,
+   "text": "NOLA found TOBY's body in ENGINE."
+  },
+  {
+   "t0": 31.0,
+   "t1": 35.9,
+   "text": "NOLA was alone in the dark."
+  },
+  {
+   "t0": 36.0,
+   "t1": 39.9,
+   "text": "NOLA is thrown out."
+  },
+  {
+   "t0": 40.0,
+   "t1": 45.5,
+   "text": "The impostor is still free."
+  },
+  {
+   "t0": 47.2,
+   "t1": 50.1,
+   "text": "MIRA strikes again: REX!"
+  },
+  {
+   "t0": 50.2,
+   "t1": 55.7,
+   "text": "One against one. MIRA is left."
+  }
+ ]
+}

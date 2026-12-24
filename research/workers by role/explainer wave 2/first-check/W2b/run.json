@@ -1,0 +1,19 @@
+{
+ "name": "W2b",
+ "faults": [
+  4,
+  3,
+  3
+ ],
+ "final": 3,
+ "dollars": 0.23746429000000002,
+ "own_dollars": 0.00803029,
+ "kit_dollars": 0.22943400000000003,
+ "calls": 9,
+ "minutes": 2.128666667143504,
+ "types": [
+  "WORDS:ROUND TRIP",
+  "WORDS:SQUEEZE",
+  "WORDS:TURNS LIQUID"
+ ]
+}

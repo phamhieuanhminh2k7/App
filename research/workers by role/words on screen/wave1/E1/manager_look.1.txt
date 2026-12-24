@@ -1,0 +1,1 @@
+{"ok":false,"role":"shapes","what":"Screen 8: make the room visibly fill. Replace the box mark on 'full.' with a block or dot field that rises from the bottom and packs the frame as 'full.' lands, keeping the words readable."}

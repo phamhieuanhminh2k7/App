@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "clay-coins.png",
+  "picture": [
+   1024,
+   578
+  ],
+  "stands": [
+   492.9,
+   393.7
+  ],
+  "object": [
+   124,
+   63,
+   879,
+   491
+  ],
+  "faces": "almost straight at the viewer"
+ },
+ "turned": {
+  "file": "clay-coins-turned.png",
+  "picture": [
+   1024,
+   582
+  ],
+  "stands": [
+   476.1,
+   355.8
+  ],
+  "object": [
+   136,
+   63,
+   736,
+   468
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

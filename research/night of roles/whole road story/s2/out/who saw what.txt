@@ -1,0 +1,81 @@
+WHAT THE VIEWER SAW, second by second (from the finished frames):
+  0.0  HALL: GUS, IDA, PIP, VAL   | 
+  0.2  HALL: GUS, IDA, PIP, VAL   | Who wants to stop this ship?
+  3.0  HALL: GUS, IDA, PIP   | Who wants to stop this ship?
+  3.3  HALL: GUS, IDA, PIP   | GUS takes a torch.
+  3.9  HALL: GUS, PIP   | GUS takes a torch.
+  4.1  HALL: GUS; LAB: IDA   | GUS takes a torch.
+  4.5  HALL: GUS   | GUS takes a torch.
+  4.6  HALL: GUS; LAB: PIP   | GUS takes a torch.
+  5.5  HALL: GUS, VAL; LAB: PIP   | GUS takes a torch.
+  5.6  HALL: GUS, VAL; LAB: PIP   | 
+  5.7  HALL: GUS, VAL; LAB: PIP   | A torch, while all is bright?
+  5.8  LAB: PIP   | A torch, while all is bright?
+  6.0  LAB: PIP; TANKS: IDA   | A torch, while all is bright?
+  6.7  HALL: GUS; LAB: PIP; TANKS: IDA   | A torch, while all is bright?
+  6.9  LAB: PIP; TANKS: IDA   | A torch, while all is bright?
+  7.4  LAB: GUS, PIP; TANKS: IDA   | A torch, while all is bright?
+  8.7  LAB: GUS, PIP; TANKS: IDA   | 
+  9.3  LAB: PIP; TANKS: IDA   | 
+  9.5  LAB: PIP; TANKS: GUS, IDA   | 
+ 10.2  LAB: PIP; TANKS: GUS, IDA   | GUS and IDA look for a leak.
+ 10.4  TANKS: GUS, IDA   | GUS and IDA look for a leak.
+ 13.5  TANKS: GUS, IDA   | 
+ 13.6  TANKS: GUS, IDA   | The ship goes dark and stops!
+ 14.5  DARK TANKS: GUS, IDA   | The ship goes dark and stops!
+ 16.6  DARK TANKS: GUS, IDA   | 
+ 16.7  DARK TANKS: GUS, IDA   | Only GUS has a light.
+ 18.6  DARK LAB: PIP; TANKS: GUS, IDA   | Only GUS has a light.
+ 19.3  DARK LAB: PIP; TANKS: GUS, IDA   | 
+ 20.1  DARK TANKS: GUS, IDA   | 
+ 20.2  DARK TANKS: GUS   | 
+ 20.3  DARK REACTOR: PIP; TANKS: GUS   | 
+ 20.4  DARK REACTOR: PIP   | 
+ 20.8  DARK REACTOR: PIP   | PIP: somebody pulled the switch!
+ 23.5  DARK REACTOR: PIP   | 
+ 24.2  REACTOR: PIP   | 
+ 24.5  REACTOR: PIP   | All meet in the HALL.
+ 25.2  (nobody on screen)   | All meet in the HALL.
+ 25.5  MEDBAY: PIP   | All meet in the HALL.
+ 25.9  (nobody on screen)   | All meet in the HALL.
+ 26.3  HALL: PIP   | All meet in the HALL.
+ 26.6  HALL: GUS, PIP   | All meet in the HALL.
+ 26.7  HALL: GUS, IDA, PIP   | All meet in the HALL.
+ 26.9  HALL: GUS, IDA, PIP, VAL   | All meet in the HALL.
+ 27.2  HALL: GUS, IDA, PIP, VAL   | 
+ 27.3  [board]    | PIP: GUS took a torch before dark.
+ 30.6  [board]    | 
+ 31.5  [board] HALL: GUS   | 
+ 31.6  [board]    | 
+ 32.1  [board]    | IDA, aside: GUS was with me.
+ 35.1  [board]    | A petal lies by the switch!
+ 35.3  REACTOR: IDA, PIP   | A petal lies by the switch!
+ 38.2  REACTOR: IDA, PIP   | 
+ 38.6  REACTOR: PIP   | 
+ 38.7  MEDBAY: IDA   | 
+ 38.8  HALL: GUS; MEDBAY: IDA, PIP   | 
+ 39.0  HALL: GUS   | 
+ 39.1  HALL: GUS, IDA, PIP   | 
+ 39.4  HALL: GUS, IDA, PIP, VAL   | 
+ 39.6  [board]    | IDA: a flower wearer was there.
+ 42.6  [board]    | 
+ 42.7  [board]    | VAL: GUS.
+ 44.4  [board]    | GUS: VAL.
+ 46.1  [board]    | PIP: VAL.
+ 47.8  [board]    | IDA: VAL.
+ 49.5  [board]    | 
+ 49.6  [board]    | VAL: I only wanted to go home.
+ 49.7  [board eject]    | VAL: I only wanted to go home.
+ 49.8  [eject]    | VAL: I only wanted to go home.
+ 54.1  [eject]    | 
+ 54.2  [eject]    | VAL flies home. GUS is trusted again.
+ 54.3  HALL: GUS, IDA, PIP   | VAL flies home. GUS is trusted again.
+ 54.5  [ending]    | VAL flies home. GUS is trusted again.
+ 59.7  [ending]    | 
+
+THE CLUES AS PICTURES:
+c1 thing carried: who GUS, what torch, room LAB | on screen 1.9 s from 6.9 | people in that room then: GUS, PIP | the story says seen by: PIP
+c2 seen elsewhere: who GUS, what -, room TANKS | on screen 2.5 s from 11.1 | people in that room then: GUS, IDA | the story says seen by: IDA
+c3 piece left: who -, what flower, room REACTOR | on screen 2.7 s from 35.5 | people in that room then: IDA, PIP | the story says seen by: IDA, PIP
+
+FRAME FAULTS: none

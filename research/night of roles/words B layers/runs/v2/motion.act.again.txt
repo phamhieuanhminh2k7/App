@@ -1,0 +1,1 @@
+{"13": {"in": "left", "do": "split", "of": "spread out"}, "18": {"in": "stretch", "do": "", "of": "coming."}}

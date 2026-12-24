@@ -1,0 +1,42 @@
+```js
+function draw(g, t) {
+  const W = S.col.water;
+  const geo = S.geo;
+
+  g.at({ id: "tankwater" }, g => {
+    level(g, geo.tankPts, { k: S.tankK(t), color: W });
+  });
+
+  g.at({ id: "bowlwater" }, g => {
+    level(g, geo.bowl, { k: S.bowlK(t), color: W });
+
+    // Water falling down the neck from the tank into the bowl (flap up only).
+    const flow = ease(t, 6.0, 6.3) * (1 - ease(t, 8.2, 8.6)) * S.flapUp(t);
+    if (flow > 0.01) {
+      for (let i = 0; i < 4; i++) {
+        const y = 866 + ((t * 400 + i * 22) % 66);
+        g.circle(520, y, 9, { fill: W, line: 0 });
+      }
+    }
+  });
+
+  g.at({ id: "pipewater" }, g => {
+    pipe(g, geo.pipe.pts, { w: geo.pipe.w, full: S.pipeK(t), color: W, moved: 0 });
+  });
+
+  // Stream from the tap mouth down to the tank water surface (only while the tap is open).
+  const open = S.tapOpen(t);
+  if (open > 0.01) {
+    g.at({ id: "tapflow" }, g => {
+      const m = geo.tap.mouth;
+      const surf = S.surfaceY(geo.tankPts, S.tankK(t));
+      const len = surf - m[1];
+      g.line([[m[0], m[1]], [m[0], surf]], { w: 14, color: W, soft: true, draw: open });
+      for (let i = 0; i < 5; i++) {
+        const y = m[1] + ((t * 300 + i * 50) % len);
+        g.circle(m[0], y, 9, { fill: W, line: 0 });
+      }
+    });
+  }
+}
+```

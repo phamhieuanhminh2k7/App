@@ -1,0 +1,29 @@
+You manage the script job (roles: idea, lines). You judge the result from this; you see no pictures.
+Code faults left in this job: none
+--- angle.json
+{
+ "hook": "Your money is in the bank, but most of it isn't.",
+ "mia": [
+  "Mia deposits 100; the bank keeps 10 and lends 90 to a bakery that cannot pay it back quickly.",
+  "A rumour spreads that the bank lacks cash; Mia sees the queue grow and joins it, afraid to be last.",
+  "Mia reaches the counter as cash runs low and the bank sells assets at a loss; she gets her money only because she was early, or she goes home with nothing if she was late."
+ ],
+ "payoff": "With deposit insurance and a central bank that lends cash, Mia can stay home, because the money is safe either way."
+}
+--- script.txt
+Your money is in the bank, but most of it isn't.
+Mia deposits 100, and the bank keeps only 10 of it.
+It lends the other 90 to a bakery that repays slowly.
+This works because few people ask for cash at once.
+A loan cannot be called back quickly; it sits in a house.
+One day, a rumour says the bank lacks enough cash.
+Mia sees the queue grow and joins, afraid to be last.
+First in line get all their money; late ones may get nothing.
+Everybody hurries, and the queue becomes news that draws more people.
+Cash runs out, assets sell at a loss, and a healthy bank can fail.
+Deposit insurance: the state repays you up to a limit.
+A central bank can lend cash when the bank needs it.
+So Mia can stay home, because her money is safe either way.
+
+
+Is it good enough? Answer ONLY JSON {"ok": true|false, "role": "the ONE role that must change, or empty", "change": "one sentence, concrete"}

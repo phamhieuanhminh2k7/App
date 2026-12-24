@@ -1,0 +1,6 @@
+step 1 ok: look  (4.7 s)
+step 2 ok: look  (4.0 s)
+step 3 ok: click #input (2.5 s)
+ORDER WRONG: step 4 (keys "Ctrl+A"): "see" ({"js":"document.activeElement.id === 'input'"}) is true before anything was done, so it proves nothing. Choose something that is only there afterwards
+(quick: 5 s)
+STOPPED: the page was not filmed to the end

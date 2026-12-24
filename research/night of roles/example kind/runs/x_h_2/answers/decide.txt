@@ -1,0 +1,1 @@
+{"2":{"slant":9},"10":{"a":"talk","obj":null,"slant":46},"17":{"slant":86},"18":{"a":"big_word","obj":null},"20":{"slant":99}}

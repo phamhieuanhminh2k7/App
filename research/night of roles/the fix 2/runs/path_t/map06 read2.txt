@@ -1,0 +1,1 @@
+{"changes": [{"kind": "bounce", "items": ["i5"], "how": "more", "amount": "little", "when": "moment", "word": "forty", "old": null, "text": null}], "assumed": "The bounce is wanted only for the 40x number when it appears, and only a small amount is applied."}

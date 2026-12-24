@@ -1,0 +1,84 @@
+| moment | agent | lines |
+| 1 | colour | phrase 1: "One night. Every page." -- director: Dark night ground, light type, one warm accent. |
+| 1 | reader | phrase 1: "One night. Every page." -- director: Key word 'night'; a moment. |
+| 1 | timer | phrase 1: "One night. Every page." -- director: night_sky: crescent moon among stars, there from 'One night'; nothing is struck out in this phrase. |
+| 1 | dresser | phrase 1: "One night. Every page." -- director: night_sky: crescent moon among stars, there from 'One night'; nothing is struck out in this phrase. |
+| 1 | placer | phrase 1: "One night. Every page." -- director: night_sky: crescent moon among stars, there from 'One night'; nothing is struck out in this phrase. |
+| 2 | reader | phrase 2: "Stacked to the ceiling." -- director: Key word 'ceiling'. |
+| 2 | motion | phrase 2: "Stacked to the ceiling." -- director: Key word rises from below on 'ceiling'. |
+| 2 | timer | phrase 2: "Stacked to the ceiling." -- director: pages: one heap of pages grows from 'Stacked' and touches the ceiling line on 'ceiling'. |
+| 2 | dresser | phrase 2: "Stacked to the ceiling." -- director: pages: one heap of pages grows from 'Stacked' and touches the ceiling line on 'ceiling'. |
+| 2 | placer | phrase 2: "Stacked to the ceiling." -- director: pages: one heap of pages grows from 'Stacked' and touches the ceiling line on 'ceiling'. |
+| 3 | reader | phrase 3: "You read until the words blur. It feels finished." -- director: Key word 'blur'. |
+| 3 | timer | phrase 3: "You read until the words blur. It feels finished." -- director: book: open book; its lines blur on 'blur'; it closes on 'finished', not before. |
+| 3 | dresser | phrase 3: "You read until the words blur. It feels finished." -- director: book: open book; its lines blur on 'blur'; it closes on 'finished', not before. |
+| 3 | placer | phrase 3: "You read until the words blur. It feels finished." -- director: book: open book; its lines blur on 'blur'; it closes on 'finished', not before. |
+| 4 | reader | phrase 4: "But memory leaks." -- director: Key word 'leaks'; loud. |
+| 4 | motion | phrase 4: "But memory leaks." -- director: Hard cut in; 'leaks' sinks downward as it is said. |
+| 4 | timer | phrase 4: "But memory leaks." -- director: leak: full jar labelled 'memory'; the level starts to sink on 'leaks'. |
+| 4 | dresser | phrase 4: "But memory leaks." -- director: leak: full jar labelled 'memory'; the level starts to sink on 'leaks'. |
+| 4 | placer | phrase 4: "But memory leaks." -- director: leak: full jar labelled 'memory'; the level starts to sink on 'leaks'. |
+| 5 | colour | phrase 5: "Around eighteen eighty-five," -- director: Old paper ground, dark ink, same warm accent: the story goes back in time. |
+| 5 | reader | phrase 5: "Around eighteen eighty-five," -- director: Key word 'eighteen eighty-five', shown as 1885; 'Around' stays visible. |
+| 6 | reader | phrase 6: "Hermann Ebbinghaus tested his own memory." -- director: Key word 'Ebbinghaus'. |
+| 6 | timer | phrase 6: "Hermann Ebbinghaus tested his own memory." -- director: paper: one sheet titled 'Ebbinghaus'; a big '?' mark appears on 'memory'. |
+| 6 | dresser | phrase 6: "Hermann Ebbinghaus tested his own memory." -- director: paper: one sheet titled 'Ebbinghaus'; a big '?' mark appears on 'memory'. |
+| 6 | placer | phrase 6: "Hermann Ebbinghaus tested his own memory." -- director: paper: one sheet titled 'Ebbinghaus'; a big '?' mark appears on 'memory'. |
+| 7 | reader | phrase 7: "He learned lists of nonsense syllables." -- director: Key word 'nonsense'. |
+| 7 | timer | phrase 7: "He learned lists of nonsense syllables." -- director: cards: three cards 'DAX', 'BOK', 'YAT', arriving from 'lists', all shown by 'syllables'. |
+| 7 | dresser | phrase 7: "He learned lists of nonsense syllables." -- director: cards: three cards 'DAX', 'BOK', 'YAT', arriving from 'lists', all shown by 'syllables'. |
+| 7 | placer | phrase 7: "He learned lists of nonsense syllables." -- director: cards: three cards 'DAX', 'BOK', 'YAT', arriving from 'lists', all shown by 'syllables'. |
+| 8 | reader | phrase 8: "One day later, he learned a list again." -- director: Key word 'again'. |
+| 8 | timer | phrase 8: "One day later, he learned a list again." -- director: again: ring arrow named 'one day later'; it goes round on 'again'. |
+| 8 | dresser | phrase 8: "One day later, he learned a list again." -- director: again: ring arrow named 'one day later'; it goes round on 'again'. |
+| 8 | placer | phrase 8: "One day later, he learned a list again." -- director: again: ring arrow named 'one day later'; it goes round on 'again'. |
+| 9 | reader | phrase 9: "This time, he saved only about a third of the work." -- director: Key word 'third'; 'about' stays visible. |
+| 9 | shapes | phrase 9: "This time, he saved only about a third of the work." -- director: Filling bar labelled 'work saved': fills to one third on 'third', never further. |
+| 10 | colour | phrase 10: "So split the stack." -- director: Fresh bright ground, dark type, same warm accent: the turn to the fix. |
+| 10 | reader | phrase 10: "So split the stack." -- director: Key word 'split'; loud. |
+| 10 | motion | phrase 10: "So split the stack." -- director: The phrase splits apart on 'split' and stays readable. |
+| 10 | timer | phrase 10: "So split the stack." -- director: pages: one tall heap; on 'split' it divides into three smaller heaps. |
+| 10 | dresser | phrase 10: "So split the stack." -- director: pages: one tall heap; on 'split' it divides into three smaller heaps. |
+| 10 | placer | phrase 10: "So split the stack." -- director: pages: one tall heap; on 'split' it divides into three smaller heaps. |
+| 11 | reader | phrase 11: "A little today. A little another day." -- director: Key word 'little'. |
+| 11 | timer | phrase 11: "A little today. A little another day." -- director: days: calendar squares; the first, named 'today', ticks on 'today'; a later one, named 'another day', ticks on 'another'. |
+| 11 | dresser | phrase 11: "A little today. A little another day." -- director: days: calendar squares; the first, named 'today', ticks on 'today'; a later one, named 'another day', ticks on 'another'. |
+| 11 | placer | phrase 11: "A little today. A little another day." -- director: days: calendar squares; the first, named 'today', ticks on 'today'; a later one, named 'another day', ticks on 'another'. |
+| 12 | reader | phrase 12: "Researchers combined hundreds of comparisons:" -- director: Key word 'hundreds'. |
+| 12 | timer | phrase 12: "Researchers combined hundreds of comparisons:" -- director: many: hundreds of small sheets fly together into a field, starting on 'hundreds'. |
+| 12 | dresser | phrase 12: "Researchers combined hundreds of comparisons:" -- director: many: hundreds of small sheets fly together into a field, starting on 'hundreds'. |
+| 12 | placer | phrase 12: "Researchers combined hundreds of comparisons:" -- director: many: hundreds of small sheets fly together into a field, starting on 'hundreds'. |
+| 13 | reader | phrase 13: "learning in one block, or spread out in time." -- director: Key word 'spread'. |
+| 13 | timer | phrase 13: "learning in one block, or spread out in time." -- director: split_up: one big block named 'one block'; on 'spread' it breaks into small ones along a line, named 'spread out'. |
+| 13 | dresser | phrase 13: "learning in one block, or spread out in time." -- director: split_up: one big block named 'one block'; on 'spread' it breaks into small ones along a line, named 'spread out'. |
+| 13 | placer | phrase 13: "learning in one block, or spread out in time." -- director: split_up: one big block named 'one block'; on 'spread' it breaks into small ones along a line, named 'spread out'. |
+| 14 | reader | phrase 14: "One block left about thirty-seven percent remembered." -- director: Key word 'thirty-seven percent', shown as 37%; 'about' stays visible. |
+| 14 | timer | phrase 14: "One block left about thirty-seven percent remembered." -- director: blocks: only one block, named 'one block', true height 37 of 100, labelled 'about 37%' on 'thirty-seven'. |
+| 14 | dresser | phrase 14: "One block left about thirty-seven percent remembered." -- director: blocks: only one block, named 'one block', true height 37 of 100, labelled 'about 37%' on 'thirty-seven'. |
+| 14 | placer | phrase 14: "One block left about thirty-seven percent remembered." -- director: blocks: only one block, named 'one block', true height 37 of 100, labelled 'about 37%' on 'thirty-seven'. |
+| 15 | reader | phrase 15: "Spread out, about forty-seven percent. Those are averages." -- director: Key word 'forty-seven percent', shown as 47%; 'about' and 'averages' stay visible. |
+| 15 | timer | phrase 15: "Spread out, about forty-seven percent. Those are averages." -- director: blocks: 'one block' 37 stands from the start; beside it 'spread out' rises to true height 47 on 'forty-seven', labelled 'about 47%'; the name 'averages' appears on 'averages'. |
+| 15 | dresser | phrase 15: "Spread out, about forty-seven percent. Those are averages." -- director: blocks: 'one block' 37 stands from the start; beside it 'spread out' rises to true height 47 on 'forty-seven', labelled 'about 47%'; the name 'averages' appears on 'averages'. |
+| 15 | placer | phrase 15: "Spread out, about forty-seven percent. Those are averages." -- director: blocks: 'one block' 37 stands from the start; beside it 'spread out' rises to true height 47 on 'forty-seven', labelled 'about 47%'; the name 'averages' appears on 'averages'. |
+| 16 | reader | phrase 16: "They come from word lists and similar." -- director: Key word 'lists'; talk, quiet. |
+| 17 | reader | phrase 17: "No promise for your exam." -- director: Key word 'No'. |
+| 17 | timer | phrase 17: "No promise for your exam." -- director: paper: one sheet titled 'your exam' with a big '?' mark on 'exam'; no check, no cross, no number. |
+| 17 | dresser | phrase 17: "No promise for your exam." -- director: paper: one sheet titled 'your exam' with a big '?' mark on 'exam'; no check, no cross, no number. |
+| 17 | placer | phrase 17: "No promise for your exam." -- director: paper: one sheet titled 'your exam' with a big '?' mark on 'exam'; no check, no cross, no number. |
+| 18 | colour | phrase 18: "But your next one is coming." -- director: Deep evening ground, light type, same warm accent: now it is about you. |
+| 18 | reader | phrase 18: "But your next one is coming." -- director: Key word 'next'. |
+| 18 | motion | phrase 18: "But your next one is coming." -- director: The phrase pushes in from the side, toward 'coming'. |
+| 19 | reader | phrase 19: "Open the book early. Close it. Come back tomorrow." -- director: Key word 'early'. |
+| 19 | layout | phrase 19: "Open the book early. Close it. Come back tomorrow." -- director: Three lines: 'Open the book early.' / 'Close it.' / 'Come back tomorrow.' |
+| 19 | timer | phrase 19: "Open the book early. Close it. Come back tomorrow." -- director: book: opens on 'Open', closes on 'Close', opens again on 'back'. |
+| 19 | dresser | phrase 19: "Open the book early. Close it. Come back tomorrow." -- director: book: opens on 'Open', closes on 'Close', opens again on 'back'. |
+| 19 | placer | phrase 19: "Open the book early. Close it. Come back tomorrow." -- director: book: opens on 'Open', closes on 'Close', opens again on 'back'. |
+| 20 | reader | phrase 20: "Not one night." -- director: Key word 'Not'; loud. |
+| 20 | timer | phrase 20: "Not one night." -- director: night_sky: the same crescent moon as at the start; it is struck out on 'one', the 2nd word. |
+| 20 | dresser | phrase 20: "Not one night." -- director: night_sky: the same crescent moon as at the start; it is struck out on 'one', the 2nd word. |
+| 20 | placer | phrase 20: "Not one night." -- director: night_sky: the same crescent moon as at the start; it is struck out on 'one', the 2nd word. |
+| 21 | reader | phrase 21: "Give it more days." -- director: Key word 'days'. |
+| 21 | motion | phrase 21: "Give it more days." -- director: Calm arrival; everything holds still after the last word. |
+| 21 | timer | phrase 21: "Give it more days." -- director: days: calendar squares; several separate days tick one by one from 'more', the last tick before 'days' ends, then still. |
+| 21 | dresser | phrase 21: "Give it more days." -- director: days: calendar squares; several separate days tick one by one from 'more', the last tick before 'days' ends, then still. |
+| 21 | placer | phrase 21: "Give it more days." -- director: days: calendar squares; several separate days tick one by one from 'more', the last tick before 'days' ends, then still. |

@@ -1,0 +1,38 @@
+{
+ "front": {
+  "file": "clay-brain.png",
+  "picture": [
+   924,
+   1024
+  ],
+  "stands": [
+   399.8,
+   804.9
+  ],
+  "object": [
+   63,
+   63,
+   680,
+   784
+  ],
+  "faces": "almost straight at the viewer"
+ },
+ "turned": {
+  "file": "clay-brain-turned.png",
+  "picture": [
+   1024,
+   872
+  ],
+  "stands": [
+   418.5,
+   667.8
+  ],
+  "object": [
+   63,
+   63,
+   810,
+   663
+  ],
+  "faces": "three quarters, turned to the right"
+ }
+}

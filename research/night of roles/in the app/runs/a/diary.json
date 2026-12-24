@@ -1,0 +1,427 @@
+[
+ {
+  "at": "2026-12-24 20:19:01",
+  "t": 1798118341.317,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "orchestrator.0",
+  "mode": "",
+  "model": "opus",
+  "worth": 0.1298,
+  "tokens": {
+   "new": 7902,
+   "read": 0,
+   "out": 3332
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:04",
+  "t": 1798118344.64,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "shapes.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1617,
+   "read": 0,
+   "out": 187
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:05",
+  "t": 1798118345.591,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "colour.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0005,
+  "tokens": {
+   "new": 1643,
+   "read": 0,
+   "out": 387
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:06",
+  "t": 1798118346.746,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "check_shapes.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1677,
+   "read": 0,
+   "out": 66
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:09",
+  "t": 1798118349.929,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "timer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0014,
+  "tokens": {
+   "new": 2541,
+   "read": 0,
+   "out": 1712
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:11",
+  "t": 1798118351.696,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0011,
+  "tokens": {
+   "new": 2197,
+   "read": 0,
+   "out": 1330
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:11",
+  "t": 1798118351.852,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0008,
+  "tokens": {
+   "new": 1658,
+   "read": 0,
+   "out": 916
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:12",
+  "t": 1798118352.123,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "dresser.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0016,
+  "tokens": {
+   "new": 2652,
+   "read": 0,
+   "out": 2145
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:13",
+  "t": 1798118353.493,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "check_colour.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0004,
+  "tokens": {
+   "new": 1741,
+   "read": 0,
+   "out": 201
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:13",
+  "t": 1798118353.868,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0007,
+  "tokens": {
+   "new": 1600,
+   "read": 0,
+   "out": 695
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:14",
+  "t": 1798118354.474,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0006,
+  "tokens": {
+   "new": 2107,
+   "read": 0,
+   "out": 366
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:15",
+  "t": 1798118355.145,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0007,
+  "tokens": {
+   "new": 2117,
+   "read": 0,
+   "out": 646
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:17",
+  "t": 1798118357.183,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "colour.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0006,
+  "tokens": {
+   "new": 1947,
+   "read": 0,
+   "out": 476
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:18",
+  "t": 1798118358.575,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "check_reader.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0008,
+  "tokens": {
+   "new": 2537,
+   "read": 0,
+   "out": 511
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:19",
+  "t": 1798118359.462,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "check_motion.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0008,
+  "tokens": {
+   "new": 1795,
+   "read": 0,
+   "out": 856
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:19",
+  "t": 1798118359.505,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "check_colour.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0005,
+  "tokens": {
+   "new": 2034,
+   "read": 0,
+   "out": 118
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:20",
+  "t": 1798118360.113,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "placer.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0006,
+  "tokens": {
+   "new": 2558,
+   "read": 0,
+   "out": 185
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:21",
+  "t": 1798118361.282,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "check_picture.0",
+  "mode": "",
+  "model": "haiku",
+  "worth": 0.0016,
+  "tokens": {
+   "new": 3757,
+   "read": 0,
+   "out": 1737
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:21",
+  "t": 1798118361.544,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0006,
+  "tokens": {
+   "new": 2507,
+   "read": 0,
+   "out": 273
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:22",
+  "t": 1798118362.577,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0008,
+  "tokens": {
+   "new": 2485,
+   "read": 0,
+   "out": 536
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:24",
+  "t": 1798118364.158,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0006,
+  "tokens": {
+   "new": 1928,
+   "read": 0,
+   "out": 471
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:26",
+  "t": 1798118366.296,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "check_reader.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0008,
+  "tokens": {
+   "new": 3013,
+   "read": 0,
+   "out": 495
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:27",
+  "t": 1798118367.882,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "motion.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0011,
+  "tokens": {
+   "new": 2034,
+   "read": 0,
+   "out": 1344
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:28",
+  "t": 1798118368.341,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "check_picture.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0012,
+  "tokens": {
+   "new": 3160,
+   "read": 797,
+   "out": 1070
+  }
+ },
+ {
+  "at": "2026-12-24 20:19:33",
+  "t": 1798118373.262,
+  "what": "flow job",
+  "video": "projects/cramming_opus_with_the_skill",
+  "skill": "Words Night a",
+  "branch": "main",
+  "step": "check_motion.0",
+  "mode": "adjust",
+  "model": "haiku",
+  "worth": 0.0008,
+  "tokens": {
+   "new": 2369,
+   "read": 0,
+   "out": 694
+  }
+ }
+]

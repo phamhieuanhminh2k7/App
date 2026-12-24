@@ -1,0 +1,17 @@
+A worker "one_object" has submitted SETTINGS for the pieces below. You check them against the director's lines. Under each piece stands what it submitted.
+The settings it can give (code does all drawing, placing and timing):
+{"obj": one object name; "act": one of none|fall|rise|grow|shake|shrink; "on": an integer: the number written before the word (17, not seventeen) (on which the thing is seen to happen)}
+piece 16: words 84:and 85:my 86:phone 87:went 88:quiet.
+   the director wants: one phone stands still, its screen goes dark
+   object: phone-blank-screen
+   MUST: the phone is on the page by word 86
+   MUST: its screen goes dark on word 88 and nothing moves after
+   SUBMITTED SETTINGS: {"obj": "phone-blank-screen", "act": "none", "on": 88}
+piece 20: words 107:with 108:your 109:company.
+   the director wants: one office tower rises beside the huge word 'company'
+   object: office-tower
+   MUST: the tower rises from word 107 and stands at full height on word 109
+   SUBMITTED SETTINGS: {"obj": "office-tower", "act": "rise", "on": 107}
+
+Refuse only a clear break: a thing on a wrong word number (more than 2 words off), a listed thing left out, a made-up fact, a wrong value. A line about looks, places or what else is on screen is not the worker's concern.
+Answer with only JSON: {"ok": true or false, "why": "one short line if false"}

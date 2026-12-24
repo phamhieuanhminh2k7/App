@@ -1,0 +1,2 @@
+{"role": "fix:script", "model": "haiku", "model_ids": ["claude-haiku-5-5"], "in": 3558, "out": 3639, "cache_written": 0, "cache_read": 0, "dollars": 0.0021753, "seconds": 13.93, "start": 1798108122.63, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}
+{"role": "repair:script", "model": "haiku", "model_ids": ["claude-haiku-5-5"], "in": 3554, "out": 2760, "cache_written": 0, "cache_read": 0, "dollars": 0.0017354, "seconds": 10.83, "start": 1798108136.58, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}

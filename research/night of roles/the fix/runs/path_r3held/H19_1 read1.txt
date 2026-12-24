@@ -1,0 +1,1 @@
+{"changes": [{"kind": "colour", "target": "thing", "name": "office-tower", "moments": [17], "how": "red", "amount": "normal", "word": null, "text": null, "old": null, "state": null}], "assumed": ""}

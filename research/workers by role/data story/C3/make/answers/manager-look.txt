@@ -1,0 +1,1 @@
+{"ok":false,"role":"charts","change":"In the line chart, give the 2011 stop \"on\": \"one-point-four\" and \"keep\": true, so that 1.4% for 2011 is on screen when the narrator says it, like the other stops."}

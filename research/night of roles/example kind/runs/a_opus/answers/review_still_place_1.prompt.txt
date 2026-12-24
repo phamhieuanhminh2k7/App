@@ -1,0 +1,18 @@
+A worker "still_place" has submitted SETTINGS for the pieces below. You check them against the director's lines. Under each piece stands what it submitted.
+The settings it can give (code does all drawing, placing and timing):
+{"obj": one object name}
+piece 9: words 43:I 44:couldn't 45:take 46:a 47:holiday,
+   the director wants: a dim office full of desks he cannot leave
+   object: desk-with-computer
+   MUST: desks with computers fill the dim screen from word 43
+   MUST: no beach, suitcase or other holiday picture appears
+   SUBMITTED SETTINGS: {"obj": "desk-with-computer"}
+piece 23: words 118:and 119:let 120:it 121:work 122:while 123:you 124:sleep.
+   the director wants: the dim office from the holiday line returns, desks empty, nobody there
+   object: desk-with-computer
+   MUST: the same desks as in moment 9 fill the screen from word 118, with no person in it
+   MUST: 'sleep' appears on word 124, then everything holds still to the end
+   SUBMITTED SETTINGS: {"obj": "desk-with-computer"}
+
+Refuse only a clear break: a thing on a wrong word number (more than 2 words off), a listed thing left out, a made-up fact, a wrong value. A line about looks, places or what else is on screen is not the worker's concern.
+Answer with only JSON: {"ok": true or false, "why": "one short line if false"}

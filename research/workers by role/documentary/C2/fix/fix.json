@@ -1,0 +1,19 @@
+{
+ "changed_shots": [
+  "S4",
+  "S6"
+ ],
+ "looked": [
+  "writer",
+  "picture",
+  "sound",
+  "picture(repair)"
+ ],
+ "faults": [
+  [
+   "things",
+   "'flame' is used in S3, S5 without \"again\": true"
+  ]
+ ],
+ "shots_changed": 3
+}

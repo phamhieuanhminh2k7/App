@@ -3,8 +3,8 @@
 # its word check, duck in the language and the mix, the sound part's shape.   python tools/test_sound.py
 import os, sys, json, shutil, tempfile, io, urllib.error
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE)
-T = tempfile.mkdtemp(prefix="test_sound_", dir=os.path.join(APP, "cache") if os.path.isdir(os.path.join(APP, "cache")) else None)
-os.environ["SKILLS_HOME"] = os.path.join(T, "skills"); os.environ["VOICE_CACHE"] = os.path.join(T, "voices"); os.environ["RESOURCES_HOME"] = os.path.join(T, "app")
+T = tempfile.mkdtemp(prefix="test_sound_")
+os.environ["SKILLS_HOME"] = os.path.join(T, "skills"); os.environ["VOICE_CACHE"] = os.path.join(T, "voices"); os.environ["RESOURCES_HOME"] = os.path.join(T, "app"); os.environ["APP_NOTE"] = os.path.join(T, "own", "app.json")
 sys.path[:0] = [os.path.join(APP, "engine"), HERE]
 import numpy as np
 import credits as C, resources as R, voice as V, skill_sound as SS, sound
@@ -137,7 +137,7 @@ def real_wav():
         for f in sorted(glob.glob(os.path.join(APP, pat))):
             if "_x" not in os.path.basename(f) and os.path.getsize(f) > 20000: return f
     return None
-WAV = real_wav()
+WAV = real_wav(); WAV_MB = os.path.getsize(WAV) / 1e6 * 2 + 1 if WAV else 1
 
 # ---- a stand-in web server on 127.0.0.1 that gives the hostile answers ----
 SENT = {"big": 0, "hdr": {}}
@@ -333,6 +333,7 @@ if WAV:                                                       # a whole fetch wi
     finally: FD.search = old_search
     t("fetch: the claimed size is not trusted (cut at the room left, nothing filed)", not fr["got"] and R.used("ftest")["storage_mb"] < 0.2, (fr, R.used("ftest")))
     t("fetch: a source the allowance forbids is never downloaded", all("yt" not in x for x in fr["problems"]), fr["problems"])
+    R.set_allowance("ftest", storage_mb=WAV_MB, source="free_licence", credits_per_video=100)      # room for this PC's real sound, whatever its length
     FD.search = lambda q, kind, option, *more: ([{"site": "x", "url": BASE + "/good.wav", "page": None, "title": "a real sound", "author": "", "licence": "cc0", "licence_words": "cc0", "class": "free_licence", "length": 1, "mb": 0.05, "tags": ["hit"]}], [])
     try: fr = FD.fetch("a hit", "sound", 1, skill="ftest", model=None)
     finally: FD.search = old_search

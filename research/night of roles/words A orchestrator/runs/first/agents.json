@@ -1,0 +1,1473 @@
+[
+ {
+  "i": 0,
+  "agent": "build_poster",
+  "code_faults": [],
+  "review_faults": [],
+  "tries": 1,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4
+    ]
+   ],
+   "stress": [
+    4
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Take a"
+    },
+    {
+     "say": "sheet of"
+    },
+    {
+     "say": "*paper*.",
+     "colour": "red"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  "desc": "Ground colour: paper. Lines from top to bottom: 'TAKE A' letters 325 points tall, colour ink; 'SHEET OF' letters 313 points tall, colour ink; 'PAPER.' letters 747 points tall, colour red. What happens: the lines appear as they are spoken.",
+  "seconds": 6.8
+ },
+ {
+  "i": 1,
+  "agent": "sink_small",
+  "code_faults": [],
+  "review_faults": [
+   "order line 3: ground is paper, not cream",
+   "order line 3: ground is 'paper', not 'cream'; set ground to cream"
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2
+    ]
+   ],
+   "stress": [
+    2
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "It is"
+    },
+    {
+     "say": "*nothing*.",
+     "colour": "red"
+    }
+   ],
+   "acts": [
+    {
+     "do": "shrink",
+     "of": "nothing",
+     "at": "nothing+8",
+     "over": 12,
+     "scale": 0.4
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  "desc": "Ground colour: paper. Lines from top to bottom: 'IT IS' letters 825 points tall, colour ink; 'NOTHING.' letters 550 points tall, colour red. What happens: shrink on 'NOTHING.'.",
+  "seconds": 16.3
+ },
+ {
+  "i": 2,
+  "agent": "number_hero",
+  "code_faults": [
+   "word 0 is a little word alone on a line"
+  ],
+  "review_faults": [],
+  "tries": 2,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4
+    ]
+   ],
+   "stress": [
+    1
+   ],
+   "figure": "1/10",
+   "number_word": 1
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "A"
+    },
+    {
+     "say": "*tenth:=1/10*",
+     "colour": "red"
+    },
+    {
+     "say": "of a"
+    },
+    {
+     "say": "millimetre."
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "creep": 0.03
+  },
+  "desc": "Ground colour: paper. Lines from top to bottom: 'A 1/10' letters 720 points tall, colour red; 'OF A' letters 313 points tall, colour ink; 'MILLIMETRE.' letters 325 points tall, colour ink. What happens: the lines appear as they are spoken.",
+  "seconds": 19.9
+ },
+ {
+  "i": 3,
+  "agent": "sheet_fold",
+  "code_faults": [],
+  "review_faults": [],
+  "tries": 1,
+  "settings": {
+   "lines": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2,
+     3,
+     4
+    ]
+   ],
+   "stress": [
+    1
+   ],
+   "faces": [
+    [
+     "Now",
+     0
+    ],
+    [
+     "fold",
+     1
+    ]
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Now"
+    },
+    {
+     "say": "*fold*",
+     "colour": "red"
+    },
+    {
+     "say": "it. Two layers."
+    }
+   ],
+   "zone": [
+    90,
+    288,
+    950,
+    640
+   ],
+   "paint": "fold_sheet",
+   "note": {
+    "faces": [
+     [
+      "Now",
+      "start"
+     ],
+     [
+      "fold",
+      "fold"
+     ]
+    ],
+    "x": 540,
+    "y": 1100,
+    "box": [
+     860,
+     700
+    ]
+   },
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  "desc": "Ground colour: paper. Lines from top to bottom: 'NOW' letters 229 points tall, colour ink; 'FOLD' letters 232 points tall, colour red; 'IT. TWO LAYERS.' letters 72 points tall, colour ink. What happens: a drawn effect: a drawn sheet of paper with a word on it folds in half and gets thicker (the object of a folding or layering story).",
+  "seconds": 8.8
+ },
+ {
+  "i": 4,
+  "agent": "pile_up",
+  "code_faults": [],
+  "review_faults": [
+   "order line 3: ground is listed as paper, not cream; change ground to cream"
+  ],
+  "tries": 2,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ]
+   ],
+   "stress": [
+    4
+   ],
+   "at_words": [
+    0,
+    1,
+    3
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Fold again. Four."
+    },
+    {
+     "say": "Again."
+    },
+    {
+     "say": "*Eight*.",
+     "colour": "red"
+    }
+   ],
+   "zone": [
+    90,
+    288,
+    950,
+    700
+   ],
+   "paint": "double_pile",
+   "note": {
+    "at": [
+     "fold",
+     "again",
+     "again#2"
+    ],
+    "top": 420,
+    "base": 1440,
+    "ink": "ink",
+    "line": "ink",
+    "paper": "red",
+    "t": 60
+   },
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  "desc": "Ground colour: paper. Lines from top to bottom: 'FOLD AGAIN. FOUR.' letters 83 points tall, colour ink; 'AGAIN.' letters 169 points tall, colour ink; 'EIGHT.' letters 192 points tall, colour red. What happens: a drawn effect: a pile of slabs doubles with a counter on top: a stack growing, thickness, layers.",
+  "seconds": 13.8
+ },
+ {
+  "i": 5,
+  "agent": "double_fill",
+  "code_faults": [],
+  "review_faults": [
+   "order line 3: ground is paper, not cream; key word DOUBLES is red, so change ground to cream"
+  ],
+  "tries": 2,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ]
+   ],
+   "stress": [
+    2
+   ],
+   "word": 2,
+   "at_words": [
+    3,
+    4,
+    5
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Every fold"
+    },
+    {
+     "say": "*doubles*",
+     "colour": "red"
+    },
+    {
+     "say": "everything before it."
+    }
+   ],
+   "zone": [
+    90,
+    288,
+    950,
+    720
+   ],
+   "paint": "double_words",
+   "note": {
+    "word": "doubles",
+    "at": [
+     "everything",
+     "before"
+    ],
+    "first": [
+     540,
+     1090,
+     860,
+     300
+    ],
+    "all": [
+     540,
+     1150,
+     1000,
+     640
+    ],
+    "colour": "red"
+   },
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "creep": 0.04
+  },
+  "desc": "Ground colour: paper. Lines from top to bottom: 'EVERY FOLD' letters 109 points tall, colour ink; 'DOUBLES' letters 250 points tall, colour red; 'EVERYTHING BEFORE IT.' letters 109 points tall, colour ink. What happens: a drawn effect: one word becomes 2, 4, 8 copies until they fill the screen: doubling, spreading, multiplying.",
+  "seconds": 11.5
+ },
+ {
+  "i": 6,
+  "agent": "thick_word",
+  "code_faults": [],
+  "review_faults": [
+   "order line 3: ground is named 'paper', not cream; change the ground colour or the description"
+  ],
+  "tries": 2,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ]
+   ],
+   "stress": [
+    2
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Seven folds:"
+    },
+    {
+     "say": "*thick*",
+     "colour": "red"
+    },
+    {
+     "say": "as a finger."
+    }
+   ],
+   "paint": "thick_word",
+   "note": {
+    "word": "thick",
+    "at": [
+     "thick+4"
+    ],
+    "first": 8,
+    "colour": "ink"
+   },
+   "gap": 80,
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  "desc": "Ground colour: paper. Lines from top to bottom: 'SEVEN FOLDS:' letters 281 points tall, colour ink; 'THICK' letters 647 points tall, colour red; 'AS A FINGER.' letters 281 points tall, colour ink. What happens: a drawn effect: the key word gets deep, thick 3D sides that grow: weight, thickness, depth.",
+  "seconds": 12.2
+ },
+ {
+  "i": 7,
+  "agent": "fall_away",
+  "code_faults": [],
+  "review_faults": [
+   "order line 1: 'AND HERE' (488) is the biggest; make 'YOUR HANDS' larger than 488 and keep it red",
+   "order line 3: ground is 'paper', not cream; change ground to cream",
+   "order line 1: 'YOUR HANDS' is 406 pt, smallest of the three; 'AND HERE' (488 pt, ink) is biggest. Make 'YOUR HANDS' the largest.",
+   "order line 3: Ground is paper, not cream. Change the ground colour to cream.",
+   "order line 3: ground is paper, not cream; set ground to cream"
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "stress": [
+    3
+   ],
+   "falls": 4
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "And here your"
+    },
+    {
+     "say": "*hands*",
+     "colour": "red"
+    },
+    {
+     "say": "give up."
+    }
+   ],
+   "acts": [
+    {
+     "do": "lean",
+     "of": "give",
+     "at": "give+6",
+     "turn": 9
+    },
+    {
+     "do": "press",
+     "of": "give",
+     "at": "give+12"
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  "desc": "Ground colour: paper. Lines from top to bottom: 'AND HERE YOUR' letters 313 points tall, colour ink; 'HANDS' letters 720 points tall, colour red; 'GIVE UP.' letters 313 points tall, colour ink. What happens: lean on 'GIVE', press on 'GIVE'.",
+  "seconds": 26.9
+ },
+ {
+  "i": 8,
+  "agent": "shake_word",
+  "code_faults": [],
+  "review_faults": [
+   "order line 3: ground is paper, not cream",
+   "order line 3: ground is paper, not cream",
+   "order line 3: ground is paper, not cream; change to cream"
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   "stress": [
+    2
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "The paper"
+    },
+    {
+     "say": "*fights*",
+     "in": "slam",
+     "colour": "red"
+    },
+    {
+     "say": "back."
+    }
+   ],
+   "acts": [
+    {
+     "do": "shake",
+     "of": "fights",
+     "at": "fights+5",
+     "over": 16,
+     "by": 24
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  "desc": "Ground colour: paper. Lines from top to bottom: 'THE PAPER' letters 325 points tall, colour ink; 'FIGHTS' letters 720 points tall, colour red; 'BACK.' letters 313 points tall, colour ink. What happens: shake on 'FIGHTS', words enter by slam.",
+  "seconds": 18.2
+ },
+ {
+  "i": 9,
+  "agent": "build_poster",
+  "code_faults": [],
+  "review_faults": [
+   "order line 3: ground is paper, not cream; change ground to cream",
+   "order line 3: ground is paper, not cream; set ground to cream",
+   "order line 3: ground is paper, not cream; set ground to cream"
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "stress": [
+    2
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "But numbers"
+    },
+    {
+     "say": "*never*",
+     "colour": "red"
+    },
+    {
+     "say": "get tired."
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "creep": 0.03
+  },
+  "desc": "Ground colour: paper. Lines from top to bottom: 'BUT NUMBERS' letters 313 points tall, colour ink; 'NEVER' letters 747 points tall, colour red; 'GET TIRED.' letters 313 points tall, colour ink. What happens: the lines appear as they are spoken.",
+  "seconds": 18.3
+ },
+ {
+  "i": 10,
+  "agent": "quiet_line",
+  "code_faults": [],
+  "review_faults": [
+   "order line 2: text fills most of the screen; leave most of it empty, shrink both lines",
+   "order line 1: letters are 120-160 pt, not small; reduce size",
+   "order line 1: words are large (120pt), not small; screen has 3 lines, max 2"
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3,
+     4
+    ],
+    [
+     5
+    ]
+   ],
+   "stress": [
+    5
+   ]
+  },
+  "screen": {
+   "lines": [
+    {
+     "say": "So keep",
+     "size": 115
+    },
+    {
+     "say": "folding, in your",
+     "size": 115
+    },
+    {
+     "say": "*head*.",
+     "size": 170,
+     "colour": "sun"
+    }
+   ],
+   "enter": {
+    "how": "flood"
+   },
+   "ground": "night",
+   "text": "paper"
+  },
+  "desc": "Ground colour: night. Lines from top to bottom: 'SO KEEP' letters 120 points tall, colour paper; 'FOLDING, IN YOUR' letters 120 points tall, colour paper; 'HEAD.' letters 190 points tall, colour sun. What happens: the lines appear as they are spoken.",
+  "seconds": 27.4
+ },
+ {
+  "i": 11,
+  "agent": "stretch_word",
+  "code_faults": [
+   "'WIDE' ends outside the picture or at its edge (x 13 to 1027, y 569 to 1159; inside x 90-950, y 288-1440 is safe)"
+  ],
+  "review_faults": [],
+  "tries": 2,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "stress": [
+    2
+   ],
+   "way": "wider"
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Ten: as"
+    },
+    {
+     "say": "*wide*",
+     "colour": "sun"
+    },
+    {
+     "say": "as"
+    },
+    {
+     "say": "your hand."
+    }
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "wide",
+     "at": "wide+4",
+     "over": 12,
+     "sx": 1.18,
+     "sy": 1.0
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "night",
+   "text": "paper",
+   "creep": 0.03
+  },
+  "desc": "Ground colour: night. Lines from top to bottom: 'TEN: AS' letters 366 points tall, colour paper; 'WIDE AS' letters 615 points tall, colour sun; 'YOUR HAND.' letters 366 points tall, colour paper. What happens: stretch on 'WIDE'.",
+  "seconds": 9.7
+ },
+ {
+  "i": 12,
+  "agent": "lift_rise",
+  "code_faults": [],
+  "review_faults": [
+   "order line 2: make 'TALLER' the largest line (above 226 pt); 'THAN THE TALLEST' is biggest now"
+  ],
+  "tries": 2,
+  "settings": {
+   "lines": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2,
+     3,
+     4
+    ],
+    [
+     5,
+     6,
+     7
+    ]
+   ],
+   "stress": [
+    1
+   ],
+   "arrow_word": 1
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Twenty-three:"
+    },
+    {
+     "say": "*taller*",
+     "colour": "sun"
+    },
+    {
+     "say": "than the tallest"
+    },
+    {
+     "say": "building on Earth."
+    }
+   ],
+   "zone": [
+    90,
+    288,
+    720,
+    1440
+   ],
+   "shapes": [
+    {
+     "kind": "arrow",
+     "x": 860,
+     "y": 1420,
+     "x2": 860,
+     "y2": 330,
+     "thick": 40,
+     "colour": "sun",
+     "at": "taller",
+     "over": 16
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "ground": "night",
+   "text": "paper",
+   "creep": 0.05
+  },
+  "desc": "Ground colour: night. Lines from top to bottom: 'TWENTY-THREE:' letters 260 points tall, colour paper; 'TALLER' letters 585 points tall, colour sun; 'THAN THE TALLEST' letters 226 points tall, colour paper; 'BUILDING ON EARTH.' letters 202 points tall, colour paper. What happens: a arrow shape.",
+  "seconds": 12.2
+ },
+ {
+  "i": 13,
+  "agent": "number_hero",
+  "code_faults": [],
+  "review_faults": [],
+  "tries": 1,
+  "settings": {
+   "lines": [
+    [
+     0
+    ],
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4
+    ]
+   ],
+   "stress": [
+    0
+   ],
+   "figure": 30,
+   "number_word": 0
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "*Thirty:=30*:",
+     "colour": "sun"
+    },
+    {
+     "say": "you are in"
+    },
+    {
+     "say": "space."
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "ground": "night",
+   "text": "paper"
+  },
+  "desc": "Ground colour: night. Lines from top to bottom: '30:' letters 720 points tall, colour sun; 'YOU ARE IN' letters 313 points tall, colour paper; 'SPACE.' letters 313 points tall, colour paper. What happens: the lines appear as they are spoken.",
+  "seconds": 5.1
+ },
+ {
+  "i": 14,
+  "agent": "count_up",
+  "code_faults": [],
+  "review_faults": [],
+  "tries": 1,
+  "settings": {
+   "lines": [
+    [
+     0
+    ],
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "stress": [
+    0
+   ],
+   "from": 0,
+   "to": 42,
+   "unit": "",
+   "land_word": 5
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "*Forty-two*",
+     "weight": 1,
+     "colour": "sun"
+    },
+    {
+     "say": "folds, and you",
+     "weight": 0.8
+    },
+    {
+     "say": "have passed",
+     "weight": 0.8
+    },
+    {
+     "say": "the Moon.",
+     "weight": 0.8
+    },
+    {
+     "row": "count",
+     "from": 0.0,
+     "to": 42.0,
+     "format": "{:,.0f}",
+     "h": 560,
+     "at": "start",
+     "until": "passed",
+     "over": 30,
+     "colour": "sun"
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "night",
+   "text": "paper"
+  },
+  "desc": "Ground colour: night. Lines from top to bottom: 'FORTY-TWO' letters 421 points tall, colour sun; 'FOLDS, AND YOU' letters 166 points tall, colour paper; 'HAVE PASSED' letters 183 points tall, colour paper; 'THE MOON.' letters 183 points tall, colour paper; a count row. What happens: the lines appear as they are spoken.",
+  "seconds": 7.7
+ },
+ {
+  "i": 15,
+  "agent": "strike_out",
+  "code_faults": [],
+  "review_faults": [],
+  "tries": 1,
+  "settings": {
+   "lines": [
+    [
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "stress": [
+    0
+   ],
+   "struck": [
+    3,
+    6
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "*Forty-two*.",
+     "colour": "sun"
+    },
+    {
+     "say": "Not a"
+    },
+    {
+     "say": "million. Not"
+    },
+    {
+     "say": "a thousand."
+    }
+   ],
+   "marks": [
+    {
+     "do": "strike",
+     "of": "million",
+     "at": "million+6",
+     "colour": "paper"
+    },
+    {
+     "do": "strike",
+     "of": "thousand",
+     "at": "thousand+6",
+     "colour": "paper"
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "night",
+   "text": "paper"
+  },
+  "desc": "Ground colour: night (that is near black or very dark navy); colour names: paper = cream / off-white, ink = near black or very dark navy, red = red, night = near black or very dark navy, sun = bright yellow, wine = dark red, accent = bright red, hot = bright red, blue = blue, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'FORTY-TWO.' letters 427 points tall, colour sun; 'NOT A' letters 297 points tall, colour paper; 'MILLION. NOT' letters 297 points tall, colour paper; 'A THOUSAND.' letters 297 points tall, colour paper. What happens: strike on 'MILLION.', strike on 'THOUSAND.'.",
+  "seconds": 5.2
+ },
+ {
+  "i": 16,
+  "agent": "build_poster",
+  "code_faults": [],
+  "review_faults": [],
+  "tries": 1,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ]
+   ],
+   "stress": [
+    3
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "That is what"
+    },
+    {
+     "say": "*doubling*",
+     "colour": "sun"
+    },
+    {
+     "say": "does."
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "night",
+   "text": "paper"
+  },
+  "desc": "Ground colour: night. Lines from top to bottom: 'THAT IS WHAT' letters 368 points tall, colour paper; 'DOUBLING' letters 509 points tall, colour sun; 'DOES.' letters 469 points tall, colour paper. What happens: the lines appear as they are spoken.",
+  "seconds": 6.7
+ },
+ {
+  "i": 17,
+  "agent": "sink_small",
+  "code_faults": [],
+  "review_faults": [
+   "order line 2: clear 'IT LOOKS LIKE' and 'NOTHING, NOTHING,' so only the shrinking word remains",
+   "order line 2: Other lines ('IT LOOKS LIKE', 'NOTHING, NOTHING,') remain on screen; remove them so only the shrinking word is left.",
+   "order line 2: Remove 'IT LOOKS LIKE NOTHING,' or clear it so the screen around the shrinking word is empty."
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "stress": [
+    5,
+    4
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "It looks like nothing,"
+    },
+    {
+     "say": "nothing,"
+    },
+    {
+     "say": "*nothing*.",
+     "colour": "sun"
+    }
+   ],
+   "acts": [
+    {
+     "do": "shrink",
+     "of": "nothing#3",
+     "at": "nothing#3+8",
+     "over": 12,
+     "scale": 0.4
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "night",
+   "text": "paper",
+   "creep": 0.03
+  },
+  "desc": "Ground colour: night. Lines from top to bottom: 'IT LOOKS LIKE NOTHING,' letters 223 points tall, colour paper; 'NOTHING, NOTHING.' letters 270 points tall, colour sun. What happens: shrink on 'NOTHING.'.",
+  "seconds": 25.6
+ },
+ {
+  "i": 18,
+  "agent": "quiet_line",
+  "code_faults": [],
+  "review_faults": [
+   "order line 1: use small, calm type; current 190pt sun-coloured lines are large and loud",
+   "order line 2: screen is not mostly empty; two large lines fill it, so reduce or fade them",
+   "order line 1: use small calm words, not 190pt sun-coloured type",
+   "order line 2: leave mostly empty and quiet, not large loud sun-coloured text",
+   "order line 1: use small calm lettering, not 190-point sun-coloured capitals",
+   "order line 2: leave the screen mostly empty; reduce the large text"
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "stress": [
+    1,
+    0
+   ]
+  },
+  "screen": {
+   "lines": [
+    {
+     "say": "*And* *then*",
+     "size": 170,
+     "colour": "sun"
+    },
+    {
+     "say": "it is",
+     "size": 115
+    }
+   ],
+   "enter": {
+    "how": "zoom"
+   },
+   "ground": "night",
+   "text": "paper",
+   "creep": 0.04
+  },
+  "desc": "Ground colour: night. Lines from top to bottom: 'AND THEN' letters 190 points tall, colour sun; 'IT IS' letters 120 points tall, colour paper. What happens: the lines appear as they are spoken.",
+  "seconds": 21.4
+ },
+ {
+  "i": 19,
+  "agent": "flood_hit",
+  "code_faults": [],
+  "review_faults": [
+   "order line 1: background is sun (yellow) but should turn bright yellow on the word; add a colour change to bright yellow on 'everything'",
+   "order line 2: letters are wine, not dark red, and the word is not shown alone filling the width; make it 'everything' in dark red, sized to fill the width",
+   "order line 3: screen shows 'EVERYTHING.' only, so no other words are present; this line is met"
+  ],
+  "tries": 2,
+  "settings": {
+   "lines": [
+    [
+     0
+    ]
+   ],
+   "stress": [
+    0
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "*everything*.",
+     "in": "slam",
+     "colour": "wine"
+    }
+   ],
+   "camera": [
+    {
+     "do": "punch",
+     "at": "everything",
+     "power": 0.1
+    }
+   ],
+   "enter": {
+    "how": "flood"
+   },
+   "ground": "sun",
+   "text": "ink"
+  },
+  "desc": "Ground colour: sun. Lines from top to bottom: 'EVERYTHING.' letters 408 points tall, colour wine. What happens: camera punch, words enter by slam.",
+  "seconds": 9.5
+ },
+ {
+  "i": 20,
+  "agent": "quiet_line",
+  "code_faults": [],
+  "review_faults": [
+   "order line 3: ground is paper, not cream",
+   "order line 3: ground is paper; change to cream",
+   "order line 2: three stacked lines likely fill most of the screen; leave more empty space",
+   "order line 3: change ground from paper to cream"
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     5,
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   "stress": [
+    7
+   ]
+  },
+  "screen": {
+   "lines": [
+    {
+     "say": "So if your",
+     "size": 115
+    },
+    {
+     "say": "small thing still looks",
+     "size": 115
+    },
+    {
+     "say": "*small*,",
+     "size": 170,
+     "colour": "red"
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  "desc": "Ground colour: paper. Lines from top to bottom: 'SO IF YOUR' letters 120 points tall, colour ink; 'SMALL THING STILL LOOKS' letters 88 points tall, colour ink; 'SMALL,' letters 190 points tall, colour red. What happens: the lines appear as they are spoken.",
+  "seconds": 23.0
+ },
+ {
+  "i": 21,
+  "agent": "tip_over",
+  "code_faults": [
+   "\"up_word\" is missing"
+  ],
+  "review_faults": [
+   "order line 3: ground is named paper, not cream; 2 lines is within limit",
+   "order line 3: ground is paper, not cream; change ground to cream"
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "stress": [
+    3,
+    4
+   ],
+   "up_word": 4
+  },
+  "screen": {
+   "lines": [
+    {
+     "say": "maybe it is",
+     "size": 130
+    },
+    {
+     "say": "not",
+     "size": 130
+    },
+    {
+     "say": "*failing*.",
+     "size": 260,
+     "painted": true,
+     "colour": "red"
+    }
+   ],
+   "paint": "tip",
+   "note": {
+    "word": "failing",
+    "at": "failing+6",
+    "up": "failing",
+    "far": 22
+   },
+   "gap": 90,
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "creep": 0.02
+  },
+  "desc": "Ground colour: paper. Lines from top to bottom: 'MAYBE IT IS' letters 130 points tall, colour ink; 'NOT FAILING.' letters 181 points tall, colour red. What happens: a drawn effect: the key word tips over, nearly falls and catches itself: doubt, risk, near failure.",
+  "seconds": 23.3
+ },
+ {
+  "i": 22,
+  "agent": "circle_point",
+  "code_faults": [],
+  "review_faults": [
+   "order line 3: ground is listed as paper, not cream",
+   "order line 3: ground is paper, not cream",
+   "order line 3: ground is named paper, not cream"
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6
+    ]
+   ],
+   "stress": [
+    6
+   ],
+   "mark": "ring"
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Maybe you"
+    },
+    {
+     "say": "are only"
+    },
+    {
+     "say": "on fold"
+    },
+    {
+     "say": "*seven*.",
+     "colour": "red"
+    }
+   ],
+   "marks": [
+    {
+     "do": "underline",
+     "of": "seven",
+     "at": "seven+4",
+     "colour": "ink"
+    }
+   ],
+   "gap": 80,
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  "desc": "Ground colour: paper. Lines from top to bottom: 'MAYBE YOU' letters 210 points tall, colour ink; 'ARE ONLY' letters 210 points tall, colour ink; 'ON FOLD' letters 210 points tall, colour ink; 'SEVEN.' letters 483 points tall, colour red. What happens: underline on 'SEVEN.'.",
+  "seconds": 17.6
+ },
+ {
+  "i": 23,
+  "agent": "final_hold",
+  "code_faults": [],
+  "review_faults": [
+   "order line 1: Text reads 'KEEP FOLDING.' not 'Keep folding', and lines appear as spoken, so it is not still",
+   "order line 2: Whole line is one size; make 'folding' larger than 'KEEP'",
+   "order line 3: Ground is paper, not cream; lines animate in as spoken, so things move",
+   "order line 2: make FOLDING larger than KEEP (currently 586 vs 820 pt)",
+   "order line 3: change ground from paper to cream",
+   "order line 2: FOLDING. (586pt) must be bigger than KEEP (820pt); swap sizes so folding is the larger word",
+   "order line 3: ground is paper, not cream; change ground colour to cream"
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "stress": [
+    1
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Keep"
+    },
+    {
+     "say": "*folding*.",
+     "colour": "red"
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "paper",
+   "text": "ink"
+  },
+  "desc": "Ground colour: paper. Lines from top to bottom: 'KEEP' letters 820 points tall, colour ink; 'FOLDING.' letters 586 points tall, colour red. What happens: the lines appear as they are spoken.",
+  "seconds": 22.4
+ }
+]

@@ -1,0 +1,5 @@
+## part 1: key
+{"1": "night", "2": "ceiling", "3": "blur", "4": "leaks", "5": "eighty-five", "6": "own", "7": "nonsense", "8": "again", "9": "third", "10": "split", "11": "little", "12": "hundreds", "13": "spread", "14": "thirty-seven", "15": "forty-seven", "16": "lists", "17": "promise", "18": "next", "19": "early", "20": "tomorrow", "21": "Not", "22": "days"}
+
+## part 1: volume
+{"1":"loud","2":"loud","3":"loud","4":"loud","5":"quiet","6":"loud","7":"loud","8":"loud","9":"loud","10":"loud","11":"loud","12":"loud","13":"loud","14":"loud","15":"loud","16":"quiet","17":"loud","18":"quiet","19":"loud","20":"loud","21":"loud","22":"loud"}

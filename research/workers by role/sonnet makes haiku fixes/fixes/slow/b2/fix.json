@@ -1,0 +1,27 @@
+{
+ "name": "b2",
+ "note": "slow",
+ "who": "haiku reads, code moves seconds",
+ "answers": [
+  "ask",
+  "timing"
+ ],
+ "retries": 0,
+ "question": "Do you mean the narrator's speech should slow down in the middle (which lines, and by how much?), or the animation (which parts of the middle)?",
+ "timing": {
+  "from_line": 6,
+  "to_line": 10,
+  "factor": 1.25
+ },
+ "dollars": 0.00226,
+ "seconds": 7.5,
+ "calls": 2,
+ "sonnet_dollars": 0,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 67,
+ "did": {}
+}

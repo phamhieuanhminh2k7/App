@@ -1,0 +1,21 @@
+{
+ "name": "W1a",
+ "fix": "b",
+ "looked_again": [
+  "Sonnet, whole file"
+ ],
+ "named_by_code": [],
+ "dollars": 0.15583,
+ "model_seconds": 54.7,
+ "calls": 1,
+ "faults_before": 0,
+ "faults_after": 0,
+ "types": [],
+ "acts_lost": [],
+ "compressor_area_x": 1.56,
+ "main_colour_after": [
+  "214,47,47",
+  "240,113,106"
+ ],
+ "seconds_where_other_parts_changed": 0
+}

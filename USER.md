@@ -208,9 +208,122 @@ such an agent is a hole in the design.
   same type". So a note has a REACH (this video; this kind of video; where it fits; always) and a REASON (people stay
   longer; I track positions). Keep both with it. A note alone never becomes "always". The same holds for Claude
   working with him: what he asks for once is for that case, unless he says it is a rule.
+- **2026-12-22. Building from a found flaw needs no reconfirming.** He said "build them first" about the gaps the
+  research found and Build 2 does not cover; I said it back, gave an order and asked whether to start. "there are
+  nothing to reconfirm with me here. It is just building based the flaw. You will need to reconfirm and discuss when
+  it is something general from me." So: say it back and discuss when what he gives is GENERAL (an idea, a direction,
+  a word that holds a whole thing). When the thing to build is already exact on paper (a gap with its real case, a
+  fault with its check), a go is a go: build, prove it, show it.
+- **2026-12-22. A test keeps everything that is easy as it is, and tests only the hard part.** For a test video of
+  another channel's kind he said "use his voice, and script for our video" and I read it as "pull his words out to
+  learn how he writes". He meant: the original's own sound (voice, music, effects) and script ARE the test video's;
+  only the picture is made anew. "Sound effects, background music, and voice are kind of easy. The hard thing is just
+  the animation. I want when I review your work, I got the full experience of the viewer." So when something cannot
+  be made here (no voice key), do not hand him a video with a hole in it: take that part finished from the original,
+  so what he watches is whole and the only thing that differs is the part under test.
+- **2026-12-23. Work that does not depend on each other runs side by side, and the time I name is the longest road,
+  not the sum.** He gave three kinds of video to research, build and run; I added them up to "16 to 19 hours" as if
+  one helper did one after the other. "I was asking you to, assigning multiple subagents for multiple tasks at once
+  ... so they don't have to wait for each other." It is his own rule for workflows (what does not collide runs at the
+  same time) applied to my work. So: say what truly cannot run together (one PC for heavy jobs, one screen, two
+  writers of one file) and run everything else at once. Readers and watchers are Sonnet or Haiku; Opus where a helper
+  builds or holds a whole; my own turns stay short. Usage is to be invested, not burnt on random tasks.
 - **2026-12-22. When he says "they are my suggestions only, I am not sure how, and what they are"**, the idea is his
   to hold loosely and mine to make exact: say what each suggestion would BE in the app (what it is, what goes in,
   what comes out, when it acts), tie it to what was already found, and let him correct. Do not hand the question back.
 - **2026-12-22. A question of mine with two choices must be answerable without reading my mind.** I ended with "the
   five gaps that came back in all six, or one kind in full?" He: "I dont understand your 2 choices for you question?"
   Ask what he wants to do next in plain words, and say what would happen for each choice.
+- **2026-12-23. The app is a SaaS, and I put the recordings rule in his mouth a second time.** I asked "is the phone
+  app for you only, or for others?" and whether a preview may travel "given the rule on recordings". He: "I don't
+  know how you know about the app currently. This is a SaaS ... it is not something that I use personally. So as you
+  understand it is an SaaS, you will understand more about how to build it." And: "I didn't wrote that rules that
+  recording never leave the PC ... just remove that fucking rules." The line is removed from the app's `CLAUDE.md`.
+  So: every design question starts from a stranger who installs it, signs in and pays (accounts and billing come
+  later, but the screens are drawn as if they exist; today it runs on his Claude subscription). Never ask him whether
+  it is for him alone. And a rule he already disowned is never brought back to him as his.
+- **2026-12-23. Do not bring back to him what he already settled.** A helper flagged that a product may not sell
+  access through a Claude subscription, and I passed it on as news. He: "I told you that later on my app will use API
+  keys and there will be my own subscription and it will not be Claude subscription. There will be a lot of other
+  agents as well. I only use subscription for now to test it out." So: the product will have its OWN subscription and
+  run on API keys, with models of other makers too; the Claude subscription is only today's test rig. Before passing
+  on a helper's warning, check whether he has already answered it; if he has, drop it.
+- **2026-12-23. "Power user" does not carry over to the phone.** I had three dense phone designs built from his
+  "power user, like the desktop". Seeing them: "The design itself looks too dense. There are too many words in the
+  space. And okay, I take my word back ... no one wants to do a professional thing on a phone, right? Maybe give it
+  limited functions to make it feel convenient instead of professional." The phone is ONE agent he talks with (like
+  Claude Code), which brings him decisions with a few choices and approvals, plus notifications. A word of his about
+  one surface (the desktop) is not a rule for another; and he judges a design only when he sees it, so show pictures
+  early and cheap before building wide.
+- **2026-12-23. Two more phone designs refused; he had the layout in his head.** I had drawn the phone as one agent
+  talking. "I think we should go with none ... I don't want the app to be like one simple agent talking to you. Like,
+  there will be no point of that, right?" His layout: four buttons at the bottom: profile; the assistant agent under
+  its own name (it manages all the workflows and also lives in the desktop app); notifications (agents send them;
+  decisions are answered there: approve or not, or other choices); projects (folders that are skills, with their
+  videos inside). When he says "I haven't thought of how" and then reacts to drawings, the drawings pull his own
+  picture out: two rounds of cheap pictures did that. Take his "maybe one agent that works with me" as a part, not
+  the whole.
+- **2026-12-23. Fourth round of the phone, and what he had meant.** F and G (his four buttons, very plain) were too
+  simple. "It needs to look complicated where it is complicated ... I don't want it to look too simple but not too
+  professional as well. Bring the convenient feeling ... without making it feel too simple." The feeling he liked was
+  D and E's: "It feels more like Claude ... It's just about interaction. It's about how you design the block." The
+  projects must look "like how it is in the computer": a skill as a big photo, smaller photos (its videos) inside.
+  "I don't like light mode. That's a personal preference." So: dark only, always. And "easy" from him never means
+  "strip the substance": keep the real detail where the thing has it, and put the ease into how each block behaves.
+- **2026-12-24. A new direction for the phone, and for the whole product's first customer.** "Working from
+  computer and phone are almost the same as both will use Api ... I would want to focus on phone's workflow first,
+  and they prefer convenience. My target customers are individuals who dont do much edit ... they will just go dumb
+  these footages into claude and let it works." The edit follows each person's own priorities, read "from the
+  previous video they have only" (his example: a PC creator whose priority is rawness, which the animation must
+  show). The gap he names: Claude today only stresses what was said, "no animatiom, no transition". The kinds built
+  the night before are parts of this, not wasted. When he goes to sleep saying "You shouldnt ask any questions ...
+  Just work", end nothing with a question: decide, do, and write down what was decided and why.
+- **2026-12-24. Sameness is the enemy, and a style is not a skin.** I showed him four "looks" (raw, clean, playful,
+  calm). He: "they dont want their videos have the edit style look that much like others. People are applying using
+  Claude for the work, but every Claude videos feel like the same." What matters first is to read from a person's past
+  videos "what type of editing they want": the person cut out with animation behind, or animation "when needed only"
+  with moments kept as raw footage; plus the animation that shows the subject (research on screen, a mechanism).
+  Whether a sentence needs a picture is read from the script: "knowing if they are talking shit, and they dont need
+  animation, or they want animation or visualization, but they cant. I personally dont think it is that hard to
+  tell." And a cheap packed workflow for cutting and subtitles only, on Sonnet or Haiku, "stupidly cheap", which users
+  only customise a little. So: never offer him a fixed list of presets as the answer; presets are at most the last
+  layer. When he says "I dont know how to explain", he still holds the test in his hands: he will know it when a
+  result does not look like everybody else's.
+- **2026-12-24. Stop warning him about the weekly usage.** He had said "I dont mind weekly usage. I got another weekly
+  reset which will expire in 2 days", and I still told him three more times that the week was at 94 and 95 percent.
+  "I told you I got another weekly usage, so that is another week of usage." He has a second week of usage ready; the
+  weekly number is not news to him. Say it once if work is actually cut off, never as a caution in advance. This is
+  the third time I brought back something he had settled: before writing a warning, search what he already said.
+- **2026-12-24. I started a research he was still shaping.** He widened the question about the kinds of user and said
+  "We will go on with the option 2, and 3 of yours"; I took that as a go for all three and began launching the user
+  research. "No dont start, discuss with me on how. You can go with option 2 and 3 for now, but discuss with me the
+  first one." A go for some numbered parts is a go for exactly those. The part he is still describing ("I think
+  abstractly, so it is very hard to tell you in exact what I want") is the one to keep talking about.
+
+## Corrections, 24 December 2026 (afternoon): how he wants cheap workers organised
+- **Split by ROLE, not by shot.** His words: "it is not divided by short, it is divided by roles." One Haiku worker pays attention to one single thing through the whole video and keeps its own file for it (his example: one holds where the crew may go, another only the crew's movement). Cutting a video into 10-second parts and giving one to each Haiku is what he calls wrong, "not close". Short pieces are only a way to keep one worker's load small.
+- Why, in his words: Haiku is bad when it handles a lot at once.
+- **The manager checks the final result only**, like a manager in a business; it does not read every worker's work.
+- **Agents do not judge from a render.** They pass and judge code, or a summary of code. Only the best result is rendered at the end.
+- When he lists work, he means it as examples of a much larger field: try many domains and whole workflows, not only the ones he named.
+- He now speaks his messages (voice). Typing the long ones took him about an hour.
+
+## His rule on looking before judging (24 December 2026, evening)
+- A few stills, or a very short render, before a result counts as good: fine. His words: "a few, fine. What matters is just an overall speed. It doesnt matter that much if it is a few or a very short render only." "what important is the overall speed, and quality. If sacrificing very little time to have a much better quality, that is a very good trade off."
+- So his earlier line (agents should not get the final render before judging) was about TIME, not about never looking: no full render for every try; a small look that costs little time and buys much quality is wanted.
+- The measure for any step: how much overall time it adds against how much quality it buys.
+
+## What he liked in yesterday's words-on-screen video (24 December 2026, evening)
+- Not the words alone. His words: "It is about the animation. The today version got words only. The yesterday version also have visualizations like the outer space, a block next to the folding page named 'building', and so on ... That was what I want."
+- So for him "words on screen" means words PLUS small pictures that act out what is said (a moon, a column, a block). A version with only type, however well set, misses what he liked. When he says a video was good, ask or find WHICH part made it good before rebuilding it.
+- On price he looks at the SHARE, not only the amount: "It is not about 9 cent, it is about nearly 90% of the price" (the Opus plan). He expects the planning to get cheap once a workflow is consistent.
+- He wants a "general orchestration agent skill", written over time.
+
+## What a night of tests is for (24 December 2026, 21:10)
+- His words: "today's goal is not the best video or so, but for the general skills (for orchestrator, for the designer as you give it the reference video). And the second goal is the overall designs."
+- So when he sets tests going, the videos are evidence. What he wants at the end is the general skill and the design. Do not drift into polishing one video.
+
+## His rule on price while a workflow is being built (24 December 2026, late evening)
+- His words: "as they are building the consistent workflow, they have to accept the higher price as agents constantly tried and failed, and have to do more thinking. Only when the final result is consistent, then it is a sign to make it cheaper."
+- So: from a new reference to a consistent workflow, do NOT economise: the strong model, the retries, the repairs of drawn pieces are the price of building. Making it cheap (a cheaper leader, short orders, notes that change a setting directly) starts only after the results have become consistent. Do not report the first video of a new kind as "too dear".
+- When a question to him was too specific for him to place, he answers with the principle. Take the principle and apply it; do not ask the same detail again unless the principle leaves it open.

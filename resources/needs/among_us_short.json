@@ -1,0 +1,37 @@
+{
+ "skill": "Among Us Short",
+ "sections": [
+  "stickers",
+  "marks",
+  "transitions",
+  "fonts",
+  "sounds",
+  "music"
+ ],
+ "kits": [
+  "raw"
+ ],
+ "items": [
+  "font-anton",
+  "sound-camera-shutter"
+ ],
+ "asks the user for": [
+  "the recording of the game",
+  "the game's figures and map, if they shall be drawn (they belong to the game's maker; we never give them out)",
+  "stickers and memes, if he wants them: his own, he answers for them"
+ ],
+ "not there yet": [
+  {
+   "what": "a whoosh for a change of scene"
+  },
+  {
+   "what": "a pop for a sticker"
+  },
+  {
+   "what": "music under a whole video"
+  },
+  {
+   "what": "expression stickers of our own (shocked, thinking, suspicious ...)"
+  }
+ ]
+}

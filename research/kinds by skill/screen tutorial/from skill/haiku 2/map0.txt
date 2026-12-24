@@ -1,0 +1,13 @@
+
+(map: 6 s)
+page: Crontab.guru - The cron schedule expression generator | picture: C:\Users\Quan\kinds-work\screen tutorial\skill_haiku2\map\p00000.jpg
+CLICK text=crontab guru   [a] at 123,84 259x48 letters 36
+CLICK text=Monitor.io   [a] at 272,170 96x21 letters 16
+      #content   [div] at 0,256 505x510 letters 14
+      #hr   [div] at 16,256 473x50 letters 36
+CLICK #input   [input:text] at 16,366 473x76 letters 30
+CLICK text=Copy   or #copy-button   [button] at 420,391 53x24 letters 12
+      text=*   [th] at 53,504 182x24 letters 14
+      text=,   [th] at 53,528 182x24 letters 14
+      text=-   [th] at 53,552 182x24 letters 14
+      text=/   [th] at 53,576 182x24 letters 14

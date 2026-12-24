@@ -1,0 +1,18 @@
+### PROMPT
+You are the manager. You see only this summary of the joined result, no picture.
+rooms: mess[800,200 500x400] lab[900,1000 500x500] power[100,1000 600x500] engine[1000,1900 500x400] store[1500,200 450x400]; corridors 4
+task green 4-8; kill 11; report 16; meeting 16.5; eject 18.5
+red: 0s mess; 1.5s corridor; 2s lab; 3s corridor; 3.5s power; 13s engine; 16.5s mess;
+blue: 0s mess; 1.5s corridor; 2.5s lab; 3.5s power;
+green: 0s mess; 2.5s corridor; 3.5s lab; 16.5s mess;
+yellow: 0s mess; 2.5s corridor; 3s store; 12.5s corridor; 13s mess; 14s corridor; 14.5s lab; 16s corridor; 16.5s mess;
+purple: 0s mess; 1s corridor; 1.5s store; 13s corridor; 13.5s mess; 14s corridor; 15s lab; 16.5s mess;
+camera: 0s(1000,1300) z0.5 4s(1000,1300) z0.5 6s(1150,1250) z1 8s(1150,1250) z1 9s(560,1200) z1 11s(500,1180) z1 13s(560,1200) z1 14.5s(700,1100) z1 16s(800,1000) z1 16.5s(1000,380) z1 18.5s(1000,380) z1 20s(1000,380) z1
+labels: 11.2-13.5 "BLUE WAS KILLED" y300 | 16.3-18 "BODY FOUND" y300 | 18.6-20 "RED WAS THE IMPOSTOR" y300
+
+Faults code still finds:
+- [paths.json] at the report t=16 yellow (795,1160) must be in power within 220 of the body (450,1250)
+
+Answer with one line: `OK`, or `ROLE <name>: <the one change it must make>` (roles: map, story, movement, show).
+### ANSWER
+ROLE movement: at t=16 move yellow into power, e.g. key (600,1200) at t=16 (within 158 of the body at 450,1250), reached from (795,1160) through the corridor, so he is inside power at the report.

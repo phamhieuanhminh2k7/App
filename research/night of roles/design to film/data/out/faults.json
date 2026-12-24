@@ -1,0 +1,103 @@
+{
+ "TIMING": [
+  [
+   22.2,
+   22.4,
+   "'The' is gone after 0.2 s"
+  ]
+ ],
+ "DOUBLE": [
+  [
+   6.1,
+   7.1,
+   "'wealth' 2 times (screen heading)"
+  ],
+  [
+   6.1,
+   7.2,
+   "'even' 2 times (screen source)"
+  ],
+  [
+   12.6,
+   14.2,
+   "'richest' 2 times (screen label_top)"
+  ],
+  [
+   20.3,
+   22.4,
+   "'richest' 2 times (screen label_top)"
+  ],
+  [
+   12.6,
+   14.2,
+   "'ten' 2 times (screen label_top)"
+  ],
+  [
+   20.3,
+   22.4,
+   "'ten' 2 times (screen label_top)"
+  ],
+  [
+   14.7,
+   16.2,
+   "'middle' 2 times (screen label_mid)"
+  ],
+  [
+   22.5,
+   23.6,
+   "'middle' 2 times (screen label_mid)"
+  ],
+  [
+   14.7,
+   16.2,
+   "'forty' 3 times (screen label_mid)"
+  ],
+  [
+   22.5,
+   23.6,
+   "'forty' 2 times (screen label_mid)"
+  ],
+  [
+   16.7,
+   18.2,
+   "'poorest' 2 times (screen label_bot)"
+  ],
+  [
+   24.6,
+   26.3,
+   "'poorest' 2 times (screen label_bot)"
+  ],
+  [
+   28,
+   30.8,
+   "'poorest' 2 times (screen small)"
+  ],
+  [
+   16.7,
+   18.2,
+   "'fifty' 2 times (screen label_bot)"
+  ],
+  [
+   24.6,
+   26.3,
+   "'fifty' 2 times (screen label_bot)"
+  ],
+  [
+   28,
+   30.8,
+   "'fifty' 2 times (screen small)"
+  ],
+  [
+   28,
+   30.8,
+   "'coins' 2 times (screen small)"
+  ]
+ ],
+ "LEFTOVER": [
+  [
+   0.1,
+   30.8,
+   "'Coins for the poorest fifty, s' of screen heading still there"
+  ]
+ ]
+}

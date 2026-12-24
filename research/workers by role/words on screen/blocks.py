@@ -1,0 +1,37 @@
+# the knowledge, cut into pieces. A role gets only its pieces; the single worker gets all of them.
+INTRO = """This is a vertical video (1080 x 1920, 30 frames a second) in which the narrator's words themselves are the picture. A program draws it from a JSON file, the score. Nobody writes seconds or frames: a moment is NAMED BY A WORD of the same screen ("four" = when that word is heard, "four+6" = 6 frames later, "start", "end-10"). Answer with ONE JSON object only: no text before or after, no code fence."""
+CUT = """CUTTING INTO SCREENS. One thought = one screen, 2 to 7 words, 8 to 12 screens. A screen ends where the voice pauses (a sentence end). The last word of a screen must stay at least 14 frames after it is heard, so never end a screen in the middle of a fast phrase. Every spoken word stands on one screen, once, in the voice's order, written exactly as in the order."""
+LINES = """LINES, SIZES, STRESS. A screen has "lines", one under the other. A line is a text "Save one" or an object {"say": "*coin*", "size": 200}. *word* = stressed (accent colour). "poster": true on a screen = every line gets the full width and the lines share the whole height; give no sizes then; best with 2 to 4 lines of 1 to 3 words; a stressed line is more than twice as high. This is the usual kind of screen. Little words (and, at, the, it, is, so, to, you, a) never stand alone on a line: put them on the line of the next word. Without "poster" the lines are a small pile in the middle, each with "size" (points, 90 to 320, default 150; a line too long for the width is shrunk). For a quiet screen. Put each important word ALONE on its own line so that it can be big."""
+MOVE = """HOW WORDS MOVE.
+"enter" (how the screen comes): "clear" (usual) | "cut" (a hit, a contradiction) | {"how":"push","to":"up"} also down,left,right | {"how":"zoom","from":"word of the screen BEFORE"} | {"how":"flood","from":"word of the screen BEFORE"} (another ground) | {"how":"wipe","to":"up"}. push and zoom need a pause of the voice. Vary them.
+how a word comes, "in": pop (usual), cut, rise, drop, slam, left, right, letters, grow, stretch.
+"acts": [{"do": D, "of": "word", "at": "word"}] D = grow, shrink, dim, colour, lift, fall (needs 20 frames), shake, punch, press, stretch, lean (with "turn": -9), split, strike, repeat (with "n": 3), scatter (needs 22 frames), letters. "at" left out = when the word is heard. An act must be over before the screen ends. "grow" on a word of a poster screen pushes it over its neighbours: use punch there. fall and scatter take the word away.
+"marks": [{"do": "underline"|"strike"|"ring"|"box", "of": "word"}].
+"camera": [{"do":"punch","at":"word"}] or {"do":"shake","at":"word"}.
+MOVE SAMENESS: a screen's MOVE = its acts if it has any, else its marks, else its "in". Two neighbouring screens must NOT have the same MOVE. At most one movement at a time besides the arriving word."""
+COLOUR = """COLOURS. "look": {"font":"impact","ground":"paper","text":"ink","colours":{"paper":"#F2EEE6","ink":"#16161A","accent":"#E5391C",...more names}}. Every colour used anywhere is one of these names. Per screen: "ground" (name) and "text" (name of the colour of plain words). Stressed words take "accent"; on a ground of an accent-like colour or a dark ground give them a colour with strong contrast. The ground changes only at the story's 2 or 3 turns (quiet ground, then dark or loud, then quiet again). Working sets (ground, text, accent): paper #F2EEE6 / #16161A / #E5391C; night #12131A / #F2EEE6 / #FF5A36; blue #1E37D8 / #FFFFFF / #FFD84A; black #0A0A0A / #FFFFFF / #FFC400. Every word must be readable on its ground (contrast at least 4.5)."""
+SHAPES = """SIMPLE SHAPES. Only dots, bars, circles, lines, blocks. Never drawn people. In 2 to 5 screens only.
+A shape, in the screen's "shapes": {"kind":"rect","x":540,"y":1380,"w":600,"h":60,"colour":name,"at":"word"} (also circle with x,y,r; ring x,y,w,h,thick; line and arrow x,y,x2,y2,thick). x,y = the MIDDLE; picture 1080 x 1920; shapes lie behind the words. Keep a shape clear of the words or make sure the word on it stays readable.
+A row stands among the lines and takes its own height: {"row":"dots","n":20,"lit":10,"cols":10,"h":200,"at":"word","until":"word"} or {"row":"bar","from":0,"to":1,"h":50,"at":"word"}. A row's colour is "colour": name."""
+KNOW = {"cut": CUT, "lines": LINES, "move": MOVE, "colour": COLOUR, "shapes": SHAPES}
+WHOLE = """Your answer is the whole score:
+{"look": {...}, "screens": [ {"poster": true, "ground": name, "text": name, "enter": "clear", "lines": ["Save one", {"say": "*coin*", "in": "slam"}], "acts": [], "marks": [], "shapes": [], "camera": []}, ... ]}
+A row goes into "lines" as an object with "row". The times file is added by the program."""
+FORMAT = {
+"layout": """Your file is the LAYOUT: {"screens":[{"n":1,"poster":true,"lines":["Save","one",{"say":"*coin*"},"today."]}, ...]}. Only the keys n, poster, lines (and size on a line).""",
+"cutter": """Your file is the CUT: {"screens":[{"n":1,"words":"Save one coin today."}, {"n":2,"words":"..."}]}. The words of all screens together are exactly the text.""",
+"typo": """Your file is the TYPOGRAPHY: {"screens":[{"n":1,"poster":true,"lines":["Save","*one*","coin today."]}, ...]}, one entry for EVERY screen, the words of each screen kept exactly and in order.""",
+"motion": """Your file is the MOVEMENT: {"screens":{"1":{"enter":"clear","in":{"coin":"slam"},"acts":[],"marks":[],"camera":[]}, "2":{...}}}. "in" names how a word (and its line) comes. One entry for every screen. Name only words that are on that screen.""",
+"entrance": """Your file is the ENTRANCES: {"screens":{"1":{"enter":"clear","in":{"coin":"slam"}}, ...}}. Nothing else. One entry for every screen.""",
+"actor": """Your file is the ACTS: {"screens":{"1":{"acts":[],"marks":[],"camera":[]}, ...}}. One entry for every screen; empty lists where the screen should only stand. Name only words that are on that screen.""",
+"colour": """Your file is the COLOURS: {"look":{"font":"impact","ground":"paper","text":"ink","colours":{...}},"screens":{"1":{"ground":"paper","text":"ink","words":{"coin":"accent"}}, ...}}. One entry for every screen; "words" only for words that need another colour than the usual.""",
+"shapes": """Your file is the SHAPES: {"screens":{"3":{"shapes":[...],"rows":[{"row":"dots",...,"after":"word of that screen"}]}, ...}}. Only the screens that get a shape or a row. Use only colour names of the shared sheet.""",
+"stage": """Your file is COLOURS AND SHAPES: {"look":{"font":"impact","ground":"paper","text":"ink","colours":{...}},"screens":{"1":{"ground":"paper","text":"ink","words":{"coin":"accent"},"shapes":[],"rows":[{"row":"dots",...,"after":"word"}]}, ...}}. One entry for every screen.""",
+}
+# role -> (its pieces of knowledge, its file format)
+ROLE = {"layout": (["cut", "lines"], "layout"), "motion": (["move"], "motion"), "stage": (["colour", "shapes"], "stage"),
+        "cutter": (["cut"], "cutter"), "typo": (["lines"], "typo"), "colour": (["colour"], "colour"), "entrance": (["move"], "entrance"), "actor": (["move"], "actor"), "shapes": (["shapes"], "shapes")}
+# a set of roles: layers that run one after the other; each role names the files it reads
+SETS = {"C": [{"layout": []}, {"motion": ["layout"], "stage": ["layout"]}],
+        "D": [{"cutter": []}, {"typo": ["cutter"]}, {"colour": ["typo"], "entrance": ["typo"]}, {"actor": ["typo", "entrance"], "shapes": ["typo", "colour"]}],
+        "E": [{"typo": []}, {"colour": [], "motion": [], "shapes": []}]}

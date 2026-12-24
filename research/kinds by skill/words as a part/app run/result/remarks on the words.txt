@@ -1,0 +1,8 @@
+## word_sheets_1 = place w1 20af5377.png
+The insert works with the sound off. The words are large and readable, nothing is cut or covered, and they sit well between the question mark and the 1% reveal. "Rare" shrinking suits its meaning. It leaves a little extra space around the word, but the line still reads at once.
+
+## word_sheets_2 = place w2 0cb5fb28.png
+The words in this place work: both cards are large, readable at once and build in step with the voice, and the cuts from the Norway chart and on to the comparison are clear. One thing outside the words: the narration asks where the world was and says "Take a guess", but the next main picture already shows the world's 25% and puts the question mark on Norway 2016, which may confuse a viewer watching with the sound off.
+
+## word_sheets_3 = place w3 1d397e64.png
+The words here work. Both cards read at once, and the grey strike through CARS shows "not the cars on the road" while the word stays readable. The main picture at 42.0 s shows a line of text sliced by the orange rule, probably a transition still moving, and not something the Words agent controls.

@@ -1,0 +1,16 @@
+{
+ "name": "E1",
+ "set": "many",
+ "manager": "sonnet",
+ "look_mode": "always",
+ "first": 0,
+ "first_faults": [],
+ "look": {
+  "ok": true,
+  "role": "",
+  "change": ""
+ },
+ "final": 0,
+ "minutes": 1.72067658106486,
+ "faults": []
+}

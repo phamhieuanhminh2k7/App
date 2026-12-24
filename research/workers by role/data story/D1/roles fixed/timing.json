@@ -1,0 +1,40 @@
+{
+ "moves": [
+  {
+   "picture": "number",
+   "ref": "nor.2025",
+   "words": "ninety-seven"
+  },
+  {
+   "picture": "line",
+   "ref": "nor.2015",
+   "words": "twenty-two"
+  },
+  {
+   "picture": "line",
+   "ref": "nor.2020",
+   "words": "seventy-five"
+  },
+  {
+   "picture": "line",
+   "ref": "nor.2025",
+   "words": "ninety-seven"
+  },
+  {
+   "picture": "columns",
+   "ref": "nor.2025",
+   "words": "ninety-seven"
+  },
+  {
+   "picture": "columns",
+   "ref": "chn.2025",
+   "words": "fifty-three"
+  },
+  {
+   "picture": "columns",
+   "ref": "wrl.2025",
+   "words": "twenty-five"
+  }
+ ],
+ "note": "Updated for the user's note: the line chart now starts at 2015, so nor.2011 and its value 'one point four' are removed. Line 2 speaks 'twenty-two' for nor.2015 as the start of the chart. The old 'nearly all' (line chart nor.2025) and 'Others' (columns nor.2025) were not in the narration, so they are replaced with 'ninety-seven', which the narration says in line 3 and line 4. Please check this change, since it goes beyond the 2011 removal."
+}

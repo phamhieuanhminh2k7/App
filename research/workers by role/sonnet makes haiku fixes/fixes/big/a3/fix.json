@@ -1,0 +1,26 @@
+{
+ "name": "a3",
+ "note": "big",
+ "who": "haiku look",
+ "answers": [
+  "files"
+ ],
+ "retries": 0,
+ "dollars": 0.00212,
+ "seconds": 11.6,
+ "calls": 1,
+ "sonnet_dollars": 0,
+ "new_faults": [],
+ "old_table_broke": false,
+ "unasked_parts": [],
+ "unasked_seconds": 0,
+ "seconds_words_differ": 0,
+ "looks": 62,
+ "did": {
+  "area_x": 1.0,
+  "main_colours": [
+   "215,38,46",
+   "223,232,238"
+  ]
+ }
+}

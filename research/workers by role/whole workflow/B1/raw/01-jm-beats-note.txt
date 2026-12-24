@@ -1,0 +1,7 @@
+Shared rules so the three files fit:
+
+- **Layout:** bank centre-top with door and visible cash store; queue runs from the door downward-left; loan houses and shops to the right; labels in the top band.
+- **Money:** one coin stack stands for 100, visibly splitting into 10 (inside) and 90 (travelling out).
+- **Mia:** one fixed colour, on screen throughout, with her savings shown as her own coin pile.
+- **Words:** each event lands on a word in its line, in script order, with every change visible.
+- **Payoff:** echo line 1 by showing Mia's pile threatened, then safe.

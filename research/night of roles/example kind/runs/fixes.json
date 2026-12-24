@@ -1,0 +1,67 @@
+[
+ {
+  "note": "I don't like the picture for \"I couldn't take a holiday\", give me another idea.",
+  "route": {
+   "kind": "new_idea",
+   "line": 9,
+   "word": null
+  },
+  "called": [
+   "router (Haiku)",
+   "planner (Opus, one moment)",
+   "phone_playing (Haiku) + its reviewer"
+  ],
+  "lines_changed": [
+   9
+  ],
+  "dollars": 0.05229,
+  "seconds_models": 29.3,
+  "name": "fix_1",
+  "faults": [
+   "18.9 s phone_playing: the word 'holiday' stands twice",
+   "18.9 s phone_playing: the word 'couldn't' stands twice"
+  ]
+ },
+ {
+  "note": "Less pictures, it is too busy.",
+  "route": {
+   "kind": "less_pictures",
+   "line": null,
+   "word": null
+  },
+  "called": [
+   "router (Haiku)",
+   "editor (Haiku)"
+  ],
+  "lines_changed": [
+   11,
+   12,
+   16,
+   20,
+   21
+  ],
+  "dollars": 0.00061,
+  "seconds_models": 5.9,
+  "name": "fix_2",
+  "faults": []
+ },
+ {
+  "note": "The slanted word in line 3 should be \"me\".",
+  "route": {
+   "kind": "slanted_word",
+   "line": 3,
+   "word": 17
+  },
+  "called": [
+   "router (Haiku)",
+   "code"
+  ],
+  "lines_changed": [
+   3
+  ],
+  "dollars": 0.0002,
+  "seconds_models": 1.7,
+  "name": "fix_3",
+  "faults": []
+ }
+]

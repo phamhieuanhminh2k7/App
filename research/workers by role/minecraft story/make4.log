@@ -1,0 +1,25 @@
+  K 2 manager-sheet sonnet ok=True $0.0114 11.25s 
+  K 3 manager-sheet sonnet ok=True $0.0203 16.18s 
+  K 1 manager-sheet sonnet ok=True $0.0215 19.17s 
+  K 2 narrator haiku ok=True $0.0015 13.15s 
+  K 3 narrator haiku ok=True $0.0013 10.12s 
+  K 1 narrator haiku ok=True $0.0016 15.41s 
+  K 3 costumes haiku ok=True $0.0007 12.15s 
+  K 2 costumes haiku ok=True $0.0008 12.91s 
+  K 3 builder haiku ok=True $0.0014 15.47s 
+  K 3 walker haiku ok=True $0.0013 17.35s 
+  K 2 builder haiku ok=True $0.0016 19.67s 
+  K 1 costumes haiku ok=True $0.0007 13.38s 
+  K 1 builder haiku ok=True $0.0009 14.93s 
+  K 2 walker haiku ok=True $0.0016 23.13s 
+  K 3 manager-look sonnet ok=True $0.0128 10.33s 
+  K 1 walker haiku ok=True $0.0016 19.77s 
+  K 3 walker haiku ok=True $0.0014 12.89s 
+  K 2 walker haiku ok=True $0.0016 16.16s 
+K research/workers by role/minecraft story/K 3 first 0 final 0 {'kind': 'K', 'repaired_by': [], 'verdict': 'no: walker: Mara already faces Pip from the start; begin her facing the bank (yaw 0) and turn her to yaw -90 as Pip reaches her.', 'look_change_faults': [0, 0], 'minutes': 1.35, 'job': 'ok'}
+  K 1 manager-look sonnet ok=True $0.0150 16.58s 
+  K 2 manager-look sonnet ok=True $0.0154 13.7s 
+  K 1 walker haiku ok=True $0.0008 8.83s 
+  K 2 walker haiku ok=True $0.0015 14.25s 
+K research/workers by role/minecraft story/K 1 first 0 final 0 {'kind': 'K', 'repaired_by': [], 'verdict': "no: walker: Fix Mara's facing: start her turned away from Pip so she visibly turns to him (yaw -90), and from 12.0-18.0 face her toward Hale and the door (about yaw -30), not -120.", 'look_change_faults': [0, 0], 'minutes': 2.32, 'job': 'ok'}
+K research/workers by role/minecraft story/K 2 first 1 final 0 {'kind': 'K', 'repaired_by': ['walker'], 'verdict': 'no: walker: Start Mara facing away from Pip (yaw 0) and have her turn to face him (yaw -90) as he arrives, holding it until 5.2; now she starts facing him and turns away.', 'look_change_faults': [0, 0], 'minutes': 2.59, 'job': 'ok'}

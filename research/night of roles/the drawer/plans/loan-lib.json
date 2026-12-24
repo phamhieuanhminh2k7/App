@@ -1,0 +1,200 @@
+{
+ "palette": "blue",
+ "drawings": [
+  {
+   "name": "stack",
+   "what": "one upright stack of thick flat coins, side view, centred",
+   "reuse": false,
+   "states": [
+    {
+     "name": "five",
+     "seen": "exactly five equal gold coins stacked flat, nothing else"
+    },
+    {
+     "name": "six",
+     "seen": "same five gold coins with one red coin of equal size on top, six in all"
+    },
+    {
+     "name": "wrapped",
+     "seen": "same six coins, now enclosed together by one thick red loop from bottom gold coin to top red coin"
+    },
+    {
+     "name": "grown",
+     "seen": "loop gone; five gold coins below, one full red coin and one thinner red coin above, plus a small red sliver on top"
+    }
+   ],
+   "moves": "the red coin drops onto the gold stack, the loop draws itself round all six, then snaps into new red coins landing on top",
+   "label": "",
+   "at": [
+    [
+     0,
+     19,
+     "big"
+    ],
+    [
+     20,
+     38,
+     "low"
+    ]
+   ],
+   "goes": [
+    [
+     1,
+     15
+    ],
+    [
+     2,
+     28
+    ],
+    [
+     3,
+     37
+    ]
+   ]
+  },
+  {
+   "name": "breeder",
+   "what": "one big round red coin, front view, with a percent label",
+   "reuse": false,
+   "states": [
+    {
+     "name": "alone",
+     "seen": "one big red coin alone in the centre, empty space all around"
+    },
+    {
+     "name": "family",
+     "seen": "same big red coin, slightly smaller, with three small red coins popping out of its top on short curved lines"
+    }
+   ],
+   "moves": "the big coin squashes, then three small coins spring out of its top and hang in an arc above it",
+   "label": "20%",
+   "at": [
+    [
+     39,
+     43,
+     "big"
+    ]
+   ],
+   "goes": [
+    [
+     1,
+     42
+    ]
+   ]
+  },
+  {
+   "name": "columns",
+   "what": "row of coin columns on one ground line, each taller rightward",
+   "reuse": false,
+   "states": [
+    {
+     "name": "first",
+     "seen": "one short column of coins at far left, the rest of the ground line empty"
+    },
+    {
+     "name": "three",
+     "seen": "three columns, each a little taller than the last, all in the lower quarter of the picture"
+    },
+    {
+     "name": "five",
+     "seen": "five columns, the fifth twice as tall as the first and coloured red, right half still empty"
+    },
+    {
+     "name": "ten",
+     "seen": "ten columns curving steeply upward, the red tenth touching the picture top, five times as tall as the first"
+    }
+   ],
+   "moves": "new columns shoot up from the ground line left to right, each rising higher than the one before",
+   "label": "",
+   "at": [
+    [
+     44,
+     65,
+     "big"
+    ]
+   ],
+   "goes": [
+    [
+     1,
+     49
+    ],
+    [
+     2,
+     52
+    ],
+    [
+     3,
+     62
+    ]
+   ]
+  },
+  {
+   "name": "hand",
+   "what": "one open palm-up hand from below, holding flat banknotes",
+   "reuse": false,
+   "states": [
+    {
+     "name": "light",
+     "seen": "hand held high, one single green banknote lying on the open palm"
+    },
+    {
+     "name": "heavy",
+     "seen": "same hand pushed down near the bottom edge, fingers bent, six thick red banknotes piled on it up to the picture top"
+    }
+   ],
+   "moves": "five more notes slam down one by one, all turning red, and the hand sinks under the weight",
+   "label": "",
+   "at": [
+    [
+     66,
+     71,
+     "big"
+    ]
+   ],
+   "goes": [
+    [
+     1,
+     71
+    ]
+   ]
+  },
+  {
+   "name": "snowball",
+   "what": "small white snowball at the top of a long steep slope",
+   "reuse": false,
+   "states": [
+    {
+     "name": "perched",
+     "seen": "small white snowball at the slope's top left edge, leaning downhill, long bare slope below it"
+    },
+    {
+     "name": "blocked",
+     "seen": "same small snowball, now stopped by one big gold coin standing upright as a wedge on its downhill side"
+    },
+    {
+     "name": "melted",
+     "seen": "snowball gone, only a flat pale blue puddle behind the upright gold coin, slope below still bare"
+    }
+   ],
+   "moves": "the gold coin drops in front of the wobbling snowball, which bumps it, stops, then shrinks into a puddle",
+   "label": "",
+   "at": [
+    [
+     72,
+     78,
+     "big"
+    ]
+   ],
+   "goes": [
+    [
+     1,
+     73
+    ],
+    [
+     2,
+     77
+    ]
+   ]
+  }
+ ]
+}

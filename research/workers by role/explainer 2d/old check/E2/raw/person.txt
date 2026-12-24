@@ -1,0 +1,12 @@
+function draw(g, t) {
+  const pk = ease(t, 2.9, 3.3) * (1 - ease(t, 5.2, 5.6));
+  const go = path(t, 820, [0, -160], [line(1).e, 165]);
+  g.at({ id: "person" }, g => {
+    man(g, {
+      go, y: 1340, h: 820,
+      shirt: S.col.shirt, skin: S.col.skin, hair: S.col.hair,
+      face: { mood: ["calm", "happy", ease(t, 13.8, 14.6)] },
+      do: [point(pk, S.handEnd(t))]
+    });
+  });
+}

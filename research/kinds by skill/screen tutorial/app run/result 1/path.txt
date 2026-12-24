@@ -1,0 +1,14 @@
+{"title": "Make an SVG lighter", "start": "https://jakearchibald.github.io/svgomg/", "stage": [700, 780], "ready": "text=Demo",
+ "prepare": "[...document.querySelectorAll('button')].filter(b=>/dismiss/i.test(b.textContent)).forEach(b=>b.click())",
+ "open": {"say": "Make a drawing lighter, without spoiling it.", "show": 3},
+ "steps": [
+  {"say": "Click *Demo* to load a drawing.", "do": "click", "at": "text=Demo", "see": {"js": "/\\d%/.test(document.body.innerText)"}, "look": "all"},
+  {"say": "Here is how much lighter it is.", "do": "look", "at": ".results", "look": "all", "near": 1.5,
+   "marks": [{"at": ".results", "label": "before and after", "side": "above"}]},
+  {"say": "Now ^drag the precision to zero.", "do": "drag", "at": "has=Number precision", "point": [0.39, 0.7], "by": [-320, 0], "see": {"js": "document.querySelector('input[type=range]').value === '0'"}, "look": "all"},
+  {"say": "Lighter, but the drawing is damaged.", "do": "look", "at": ".results", "look": "all",
+   "marks": [{"at": ".results", "label": "too light", "side": "above"}]},
+  {"say": "^Click the slider back at three.", "do": "click", "at": "has=Number precision", "point": [0.39, 0.7], "see": {"js": "document.querySelector('input[type=range]').value === '3'"}, "look": "all", "good": true},
+  {"say": "The drawing is whole, and still lighter.", "do": "look", "at": ".results", "look": "all",
+   "marks": [{"at": ".results", "label": "still lighter", "side": "above"}]}
+ ]}

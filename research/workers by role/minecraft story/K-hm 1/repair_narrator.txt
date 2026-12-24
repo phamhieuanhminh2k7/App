@@ -1,0 +1,3 @@
+```json
+{"lines":[{"t0":0.3,"t1":3.2,"text":"The boy in red brings bad news.","about":["pip","mara"]},{"t0":3.5,"t1":6.0,"text":"Mara in blue hears the rumour.","about":["mara"]},{"t0":6.5,"t1":10.0,"text":"A dockworker in brown shoes queues behind her.","about":["jonas","mara"]},{"t0":10.5,"t1":13.5,"text":"Hale steps out to face them.","about":["hale"]},{"t0":13.6,"t1":16.4,"text":"The man in black says nothing.","about":["hale"]},{"t0":16.6,"t1":19.4,"text":"The man in black goes back inside.","about":["hale"]}]}
+```

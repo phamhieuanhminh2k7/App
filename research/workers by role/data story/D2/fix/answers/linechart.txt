@@ -1,0 +1,1 @@
+{"lines":[2,3],"picture":{"kind":"line","hero":"nor","unit":"%","top":100,"ticks":[50,100],"stops":[{"year":2015},{"year":2020,"on":"seventy-five percent by twenty twenty","keep":true},{"year":2025,"on":"ninety-seven by twenty twenty-five","keep":true}]}}

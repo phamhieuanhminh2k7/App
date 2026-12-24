@@ -1,0 +1,3 @@
+- dresser: phrase 16 "One block left about thirty-seven percent remembered.": blocks needs "values" as numbers
+- dresser: phrase 17 "Spread out, about forty-seven percent. Those are averages.": blocks needs "values" as numbers
+- reader: phrase 19 "No promise for your exam.": the key 'No' is not a word of the phrase that can carry it

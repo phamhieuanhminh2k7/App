@@ -1,0 +1,226 @@
+{
+ "title": "poster early",
+ "times": "poster early times.json",
+ "look": {
+  "font": "black",
+  "colours": {
+   "paper": "#F2EEE6",
+   "ink": "#16161A",
+   "accent": "#E5391C",
+   "night": "#12131A",
+   "sun": "#FFC53D"
+  }
+ },
+ "screens": [
+  {
+   "lines": [
+    {
+     "say": "*Ten:*",
+     "xy": [
+      520,
+      700
+     ],
+     "size": 330
+    },
+    {
+     "say": "as wide as",
+     "xy": [
+      520,
+      930
+     ],
+     "size": 130
+    },
+    {
+     "say": "your hand.",
+     "xy": [
+      520,
+      1070
+     ],
+     "size": 130
+    },
+    {
+     "say": "*Twenty-three:*",
+     "xy": [
+      520,
+      -1000
+     ],
+     "size": 118
+    },
+    {
+     "say": "taller than",
+     "xy": [
+      520,
+      -850
+     ],
+     "size": 130
+    },
+    {
+     "say": "the tallest",
+     "xy": [
+      520,
+      -710
+     ],
+     "size": 130
+    },
+    {
+     "say": "building",
+     "xy": [
+      520,
+      -560
+     ],
+     "size": 170
+    },
+    {
+     "say": "on Earth.",
+     "xy": [
+      520,
+      -400
+     ],
+     "size": 130
+    },
+    {
+     "say": "*Thirty:*",
+     "xy": [
+      582,
+      -2896
+     ],
+     "size": 220,
+     "colour": "sun",
+     "turn": 12
+    },
+    {
+     "say": "you are",
+     "xy": [
+      540,
+      -2700
+     ],
+     "size": 130,
+     "colour": "paper",
+     "turn": 12
+    },
+    {
+     "say": "in space.",
+     "xy": [
+      505,
+      -2534
+     ],
+     "size": 170,
+     "colour": "paper",
+     "turn": 12
+    },
+    {
+     "say": "*Forty-two*",
+     "xy": [
+      520,
+      -4900
+     ],
+     "size": 150,
+     "colour": "sun"
+    },
+    {
+     "say": "folds, and you",
+     "xy": [
+      520,
+      -4740
+     ],
+     "size": 100,
+     "colour": "paper"
+    },
+    {
+     "say": "have passed",
+     "xy": [
+      520,
+      -4610
+     ],
+     "size": 130,
+     "colour": "paper"
+    },
+    {
+     "say": "the Moon.",
+     "xy": [
+      520,
+      -4225
+     ],
+     "size": 90,
+     "colour": "ink"
+    }
+   ],
+   "shapes": [
+    {
+     "kind": "rect",
+     "x": 540,
+     "y": -4600,
+     "w": 9000,
+     "h": 5200,
+     "colour": "night",
+     "in": "cut"
+    },
+    {
+     "kind": "rect",
+     "x": 540,
+     "y": 5400,
+     "w": 9000,
+     "h": 8000,
+     "colour": "accent",
+     "in": "cut"
+    },
+    {
+     "kind": "circle",
+     "x": 520,
+     "y": -4380,
+     "r": 0.1,
+     "colour": "paper",
+     "in": "cut"
+    },
+    {
+     "kind": "rect",
+     "x": 1010,
+     "y": 300,
+     "w": 60,
+     "h": 2200,
+     "colour": "ink",
+     "in": "cut"
+    },
+    {
+     "kind": "circle",
+     "x": 520,
+     "y": -4225,
+     "r": 300,
+     "colour": "sun",
+     "in": "cut"
+    }
+   ],
+   "camera": [
+    {
+     "at": "Twenty-three-13",
+     "on": [
+      540,
+      -610
+     ],
+     "over": 14,
+     "ease": "soft"
+    },
+    {
+     "at": "Thirty-13",
+     "on": [
+      540,
+      -2620
+     ],
+     "turn": -12,
+     "over": 14,
+     "ease": "soft"
+    },
+    {
+     "at": "Forty-two-13",
+     "on": [
+      540,
+      -4580
+     ],
+     "turn": 0,
+     "over": 14,
+     "ease": "soft"
+    }
+   ]
+  }
+ ]
+}

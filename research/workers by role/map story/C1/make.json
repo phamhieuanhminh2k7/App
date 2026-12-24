@@ -1,0 +1,30 @@
+{
+ "run": "C1",
+ "manager_model": "sonnet",
+ "end_look": true,
+ "faults_first": 10,
+ "sent_back": {
+  "marks": 8,
+  "camera": 2
+ },
+ "faults_repaired": 9,
+ "manager": {
+  "ok": false,
+  "role": "camera",
+  "change": "Keep the ship in frame from 10 s. During S3–S4, frame Lisbon, the Atlantic swing and the Cape, with all names inside x 40–1040, y 180–1150. As you move to Malindi, keep the Cape label above the subtitles or fully out of view. Keep Calicut uncut at 7.4 s."
+ },
+ "faults_final": 5,
+ "seconds_making": 194.0,
+ "kinds_final": [
+  "tool: ONE OVER THE OTHER",
+  "tool: CUT OFF",
+  "tool: ONE OVER THE OTHER",
+  "tool: THE GLOBE IS SMALL",
+  "words on the subtitles"
+ ],
+ "calls": 8,
+ "dollars": 0.04918,
+ "manager_dollars": 0.03115,
+ "max_tokens_in": 5208,
+ "cache_read": 12630
+}

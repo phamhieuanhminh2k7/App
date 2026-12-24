@@ -1,0 +1,10 @@
+// The drawings run WITHOUT a browser and without a picture (one second, no lock needed): every word of the clock is there, no code breaks, at every tenth of a second.   node dry.mjs <folder with times.json and video.js>
+import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"; import { fileURLToPath } from "node:url";
+const KIT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "kinds by skill", "animation 2d", "kit"), dir = process.argv[2], T = JSON.parse(fs.readFileSync(path.join(dir, "times.json"), "utf8"));
+const any = () => { const f = function () { }; return new Proxy(f, { get: (o, k) => k === Symbol.toPrimitive ? () => 10 : k === "width" ? 100 : k === "data" ? new Uint8ClampedArray(16) : k === Symbol.iterator ? undefined : o[k] !== undefined && typeof k === "string" && k !== "name" && k !== "length" ? o[k] : any(), set: () => true, apply: () => any(), construct: () => any() }); };
+const S = vm.createContext({ console, Math, OffscreenCanvas: any(), Path2D: any(), DOMMatrix: any(), document: any() });
+for (const m of ["kit", "figures", "inside", "movement", "words", "worlds"]) vm.runInContext(fs.readFileSync(path.join(KIT, m + ".js"), "utf8"), S, { filename: m + ".js" });
+S.T_ = T; vm.runInContext("TIMES = T_", S); let bad = [];
+try { vm.runInContext(`(() => {${fs.readFileSync(path.join(dir, "video.js"), "utf8")}\n})();0`, S, { filename: "video.js" }); } catch (e) { console.log("WRONG: " + e.message + "\n" + String(e.stack).split("\n").slice(0, 3).join("\n")); process.exit(1); }
+S.ctx = any(); const seen = new Set(); for (let t = 0; t < T.length; t += .1) { try { vm.runInContext(`picture(ctx, ${t}, { subs: false })`, S); } catch (e) { const m = e.message.replace(/second [\d.]+/, ""); if (!seen.has(m)) { seen.add(m); bad.push(`${e.message} (${(String(e.stack).match(/video\.js:\d+/) || [""])[0]})`); } } }
+if (bad.length) { console.log(bad.map(b => "WRONG: " + b).join("\n")); process.exit(1); } console.log("the drawings run, " + T.length.toFixed(1) + " s");

@@ -1,0 +1,33 @@
+{
+ "title": "drift",
+ "times": "drift times.json",
+ "look": {
+  "font": "black",
+  "colours": {
+   "paper": "#F2EEE6",
+   "ink": "#16161A",
+   "accent": "#E5391C",
+   "night": "#12131A",
+   "sun": "#FFC53D"
+  }
+ },
+ "screens": [
+  {
+   "camera": [
+    {
+     "at": "start",
+     "on": [
+      600,
+      960
+     ],
+     "over": 70,
+     "ease": "line"
+    }
+   ],
+   "lines": [
+    "Two",
+    "layers."
+   ]
+  }
+ ]
+}

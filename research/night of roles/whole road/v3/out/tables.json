@@ -1,0 +1,225 @@
+{
+ "settings": {
+  "1": {
+   "act_word": 2,
+   "mood": "angry",
+   "mood_after": "angry",
+   "other_mood": "angry",
+   "side": "left"
+  },
+  "2": {
+   "act_word": 6,
+   "mood": "calm",
+   "mood_after": "calm",
+   "other_mood": "angry",
+   "side": "middle"
+  },
+  "3": {
+   "act_word": 6,
+   "mood": "calm",
+   "mood_after": "calm",
+   "other_mood": "calm",
+   "side": "middle"
+  },
+  "4": {
+   "act_word": 12,
+   "mood": "angry",
+   "mood_after": "in pain",
+   "other_mood": "worried",
+   "side": "middle"
+  },
+  "5": {
+   "act_word": 13,
+   "mood": "worried",
+   "mood_after": "afraid",
+   "other_mood": "worried",
+   "side": "middle",
+   "cause": "air"
+  },
+  "6": {
+   "act_word": 20,
+   "mood": "calm",
+   "mood_after": "surprised",
+   "other_mood": "surprised",
+   "side": "left",
+   "joiner_word": 19
+  },
+  "7": {
+   "act_word": 22,
+   "mood": "angry",
+   "mood_after": "angry",
+   "other_mood": "surprised",
+   "side": "middle",
+   "from_part": "roar",
+   "to_part": "mic"
+  },
+  "8": {
+   "act_word": 28,
+   "mood": "calm",
+   "mood_after": "surprised",
+   "other_mood": "calm",
+   "side": "middle"
+  },
+  "9": {
+   "act_word": 32,
+   "mood": "angry",
+   "mood_after": "surprised",
+   "other_mood": "tired",
+   "side": "left",
+   "joiner_word": 31
+  },
+  "10": {
+   "act_word": 37,
+   "mood": "angry",
+   "mood_after": "angry",
+   "other_mood": "afraid",
+   "side": "left"
+  },
+  "11": {
+   "act_word": 40,
+   "mood": "calm",
+   "mood_after": "proud",
+   "other_mood": "worried",
+   "side": "middle",
+   "start_word": 38
+  },
+  "12": {
+   "act_word": 43,
+   "mood": "angry",
+   "mood_after": "happy",
+   "other_mood": "worried",
+   "side": "left"
+  },
+  "13": {
+   "act_word": 48,
+   "mood": "angry",
+   "mood_after": "tired",
+   "other_mood": "sly",
+   "side": "middle",
+   "cause": "copy"
+  },
+  "14": {
+   "act_word": 51,
+   "mood": "surprised",
+   "mood_after": "calm",
+   "other_mood": "surprised",
+   "side": "middle"
+  },
+  "15": {
+   "act_word": 56,
+   "mood": "tired",
+   "mood_after": "calm",
+   "other_mood": "tired",
+   "side": "middle",
+   "cause": "hum"
+  },
+  "16": {
+   "act_word": 56,
+   "mood": "calm",
+   "mood_after": "surprised",
+   "other_mood": "calm",
+   "side": "middle"
+  },
+  "17": {
+   "act_word": 61,
+   "mood": "surprised",
+   "mood_after": "proud",
+   "other_mood": "surprised",
+   "side": "left"
+  },
+  "18": {
+   "act_word": 68,
+   "mood": "calm",
+   "mood_after": "tired",
+   "other_mood": "calm",
+   "side": "middle"
+  },
+  "19": {
+   "act_word": 70,
+   "mood": "calm",
+   "mood_after": "surprised",
+   "other_mood": "calm",
+   "side": "left",
+   "joiner_word": 69
+  }
+ },
+ "rows": {
+  "1": {
+   "call": 1,
+   "labels": []
+  },
+  "2": {
+   "call": 2,
+   "labels": []
+  },
+  "3": {
+   "call": 3,
+   "labels": []
+  },
+  "4": {
+   "call": 4,
+   "labels": []
+  },
+  "5": {
+   "call": 5,
+   "labels": []
+  },
+  "6": {
+   "call": 6,
+   "labels": []
+  },
+  "7": {
+   "call": 7,
+   "labels": []
+  },
+  "8": {
+   "call": 8,
+   "labels": []
+  },
+  "9": {
+   "call": 9,
+   "labels": []
+  },
+  "10": {
+   "call": 10,
+   "labels": []
+  },
+  "11": {
+   "call": 11,
+   "labels": []
+  },
+  "12": {
+   "call": 12,
+   "labels": []
+  },
+  "13": {
+   "call": 13,
+   "labels": []
+  },
+  "14": {
+   "call": 14,
+   "labels": []
+  },
+  "15": {
+   "call": 15,
+   "labels": []
+  },
+  "16": {
+   "call": 16,
+   "labels": []
+  },
+  "17": {
+   "call": 17,
+   "labels": []
+  },
+  "18": {
+   "call": 18,
+   "labels": []
+  },
+  "19": {
+   "call": 19,
+   "labels": []
+  }
+ },
+ "mended": []
+}
