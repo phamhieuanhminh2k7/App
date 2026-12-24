@@ -1,0 +1,122 @@
+{
+ "pace": "natural",
+ "frame": "window",
+ "window": 1080,
+ "keep": [
+  {
+   "from": "look at all",
+   "to": "that look delicious",
+   "near": 840,
+   "why": "the result first"
+  },
+  {
+   "from": "how to make the",
+   "to": "ever had in your life",
+   "near": 5,
+   "why": "the promise"
+  },
+  {
+   "from": "this has been going",
+   "to": "seven minutes",
+   "near": 243,
+   "why": "knead"
+  },
+  {
+   "from": "Look at that",
+   "to": "There you go",
+   "near": 247,
+   "why": "knead: look"
+  },
+  {
+   "from": "Okay now the most",
+   "to": "10 minutes",
+   "near": 399,
+   "why": "rest"
+  },
+  {
+   "from": "now that we've let",
+   "to": "hundred grams",
+   "near": 408,
+   "why": "weigh"
+  },
+  {
+   "at": [
+    424.4,
+    431.2
+   ],
+   "why": "weigh: the scale counts up to 100"
+  },
+  {
+   "from": "we're just gonna fold",
+   "to": "to the center",
+   "near": 504,
+   "why": "fold"
+  },
+  {
+   "from": "And then once I",
+   "to": "how easy that is",
+   "near": 515,
+   "why": "fold"
+  },
+  {
+   "from": "Now we're going to put",
+   "to": "on top",
+   "near": 621,
+   "why": "griddle"
+  },
+  {
+   "at": [
+    628.3,
+    632.4
+   ],
+   "why": "the rest, faster"
+  },
+  {
+   "from": "let these cook for",
+   "to": "six minutes",
+   "near": 634,
+   "why": "griddle: how long"
+  },
+  {
+   "at": [
+    647.6,
+    659.6
+   ],
+   "why": "turning, faster"
+  },
+  {
+   "from": "Okay there we go",
+   "to": "190",
+   "near": 756,
+   "why": "check"
+  },
+  {
+   "from": "delicious best English",
+   "to": "ever have",
+   "near": 850,
+   "why": "the result again"
+  },
+  {
+   "from": "mmm",
+   "to": "look at that",
+   "near": 858,
+   "why": "bite"
+  }
+ ],
+ "speed": [
+  {
+   "at": [
+    628.3,
+    632.4
+   ],
+   "by": 3
+  },
+  {
+   "at": [
+    647.6,
+    659.6
+   ],
+   "by": 5
+  }
+ ]
+}

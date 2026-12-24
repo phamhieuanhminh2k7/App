@@ -1,5 +1,7 @@
 # Of people who make online video as creators, how many use AI, and for what?
 
+> Corrected after the check in `25 the numbers checked.md`: Adobe's 27% (changing one part meant redoing everything) is 27% of those who gave up, about 13% of all asked; it is a frustration they named, not a proven reason. Epidemic's 30% is only second-hand.
+
 **The answer in plain words (looked up 24 December 2026)**
 
 - **Most use AI somewhere.** Surveys say 70 to 94 in 100. The lower figures are about video tools or come from a broad creator survey; the highest come from sellers.

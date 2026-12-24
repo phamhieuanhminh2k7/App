@@ -1,6 +1,6 @@
 # What exists: 15 workflows and 6 parts, one card each
 
-**The answer first.** 15 complete workflows can be opened by the app today; 9 of them have made at least part of a video with real models. 8 parts can be taken out of one and put into another; only two of these joins were ever run. Seven more kinds exist on paper only.
+**The answer first.** 15 complete workflows can be opened by the app today; 10 of them have made at least part of a video with real models. 8 parts can be taken out of one and put into another; only two of these joins were ever run. Seven more kinds exist on paper only.
 
 **How sure.** The agents, what each reads and gives, and the tools are read by code from the workflows themselves (`tool/make_catalogue.py`; run it again when one changes). The look, the cost and the limits are written by hand from each one's `real run.md` or run log. Costs are what the app counted; 1000 credits = 1 dollar. Raw workflows were still being built by others on 24 December: their cards are of that morning.
 
@@ -19,7 +19,7 @@
 | **Steps to a result** (`raw_steps`) | filmed hands or a thing | the filmed person | the raw film | not finished yet | rehearsed only |
 | **Finding the fault** (`raw_fault`) | filmed hands or a thing | the filmed person | the raw film | not finished yet | rehearsed only |
 | **A day in pieces** (`raw_day`) | filmed places, animals or a body moving, filmed person talking | the filmed person | the raw film | over 1,070 credits; the run stopped at a fault near its end | 1 run, stopped at the drawing after a send-back |
-| **Just watch** (`raw_watch`) | filmed places, animals or a body moving | nobody | the raw film; one line who or what it is about; the person's file | not finished yet | rehearsed only |
+| **Just watch** (`raw_watch`) | filmed places, animals or a body moving | nobody | the raw film; one line who or what it is about; the person's file | 826 credits | 1 run, with the changes for a shown video |
 | **Do as my body does** (`raw_body`) | filmed places, animals or a body moving | nobody | the raw film; one line what it is about; the person's file | not finished yet | not run |
 
 ## Words on screen (`words`)
@@ -44,7 +44,7 @@ The narrator's own words ARE the whole picture: huge letters on a plain ground, 
 | Last eyes | sonnet crew | seconds | film_check |
 
 ## Data story (`data`)
-Charts drawn by code on a paper-like or dark ground: lines that grow, bars, blocks, a hundred dots, huge numbers that count, each landing on the word that says it; one strong colour for the main thing; small subtitles; a source line. Letters are big only as numbers and titles.
+Charts drawn by code on a paper-like or dark ground: lines that grow, bars, blocks, a hundred dots, huge numbers that count, each landing on the word that says it; one strong colour for the main thing; small subtitles; a source line. Now and then one of its own pictures is only a title, a unit or a single huge word on the chart's own ground: that is its own work and no added part.
 
 - **Layers:** chart, number, captions
 - **The user gives:** one sentence of an idea and a table of numbers with its source
@@ -347,7 +347,7 @@ An animal, water, a road, a machine: few long pictures in an order, the place's 
 
 - **Layers:** written line nobody says, title, counter or clock
 - **The user gives:** the raw film; one line who or what it is about; the person's file (rules, written voice, limits, letters and colours)
-- **Cost, time:** not finished yet; unknown
+- **Cost, time:** 826 credits; about 5 min of work
 - **Cannot:** follow spoken words; draw colour emoji or stickers; lay a written line over a join (a line stands inside ONE piece, 1.6 s or longer). Its text asks for 3 to 5 long pieces: that is a habit, a rule can change it; the code cuts pieces of any length down to the limit in the person's file
 - **Joins with:** nothing tried
 - **Where a style can be put in:** chooser: how many pieces, how long; editor: written lines, title, joins; person (given): letters, colours, boxes, limits: read by code from the skin
@@ -393,7 +393,7 @@ Somebody shows one move with the whole body or both hands on a string: the whole
 # The parts
 
 ## Words in a few places (`words_part`)
-In 2 to 4 places of a finished film the narrator's words take the whole picture for 1 to 5 seconds, huge, on a plain ground: a question, a turn, the ending. Between them the main picture goes on.
+In 2 to 4 places of a finished film the narrator's words take the whole picture for 1 to 5 seconds, huge, on a plain ground: a question, a turn, the ending; the words of a whole spoken sentence build up one after another on a ground of another colour than the charts, and act. A single label or title set large is not this part. Between them the main picture goes on.
 
 - **Agents:** measure, alloc, ground, wordsmith, lay, wordeyes, joiner, last, taken from `words as a part`
 - **Needs:** film: the finished main film; seconds: the second of every word; script: the script; plan: a text that says what the picture shows when
@@ -429,7 +429,7 @@ While the person goes on talking, other FILMED pictures of theirs fill the scree
 
 - **Agents:** clips_look, clip_eyes, picker, taken from `new`
 - **Needs:** cut: a cut film of the raw line; clips: the user's other clips
-- **Fits:** raw_pack: wired, together with own_surface
+- **Fits:** raw_pack: wired and run once, together with own_surface
 - **Cost:** about 60 credits
 
 ## Subtitles and signs like in the shown video (`own_surface`)
@@ -437,7 +437,7 @@ The subtitles in the letters, colours, box, size and place of the shown video, o
 
 - **Agents:** surface, taken from `new`
 - **Needs:** cut: a cut film of the raw line
-- **Fits:** raw_pack: wired: takes the place of its agent subtitles
+- **Fits:** raw_pack: wired and run once: takes the place of its agent subtitles
 - **Cost:** nothing: code
 
 ## Reads the person (`person_reader`)

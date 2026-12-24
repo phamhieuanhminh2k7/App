@@ -1,0 +1,83 @@
+## stills_1 = sheet 1.jpg
+1 | 1 | 3.5 | 3 | 4 | doing | Moxxi sniffs among wood chips and logs, blue harness visible, facing left
+2 | 3.7 | 4.3 | 1.5 | going | Moxxi walks away into the cut forest, seen from behind
+3 | 2.5 | 5 | 1 | going | small white object on the path, no clear dog visible
+4 | - | - | - | nothing | cut forest path with logs and wood chips, no dog
+5 | - | - | - | nothing | cut path with "CHECK IN" text overlay, no dog
+6 | - | - | - | nothing | cut path with fallen log, no dog
+7 | - | - | - | nothing | forest path with logs and stumps, no dog
+8 | - | - | - | nothing | path through wood chips, no dog
+9 | - | - | - | nothing | path through wood chips, no dog
+10 | - | - | - | nothing | path through wood chips, no dog visible
+11 | 5.5 | 6.5 | 2.5 | going | Moxxi walks away from camera across the chips, seen from behind
+12 | 7.5 | 4.5 | 4 | coming | Moxxi stands facing the camera on wood chips
+
+## stills_2 = sheet 2.jpg
+13 | 3 4 h4 | going | Moxxi walks away up a path of wood chips, seen from behind, blue harness.
+14 | 4 3 h2 | going | Small Moxxi on the chip path in the distance, back to camera, "SQUIRREL" written on picture.
+15 | 5 7 h6 | looking | Moxxi seen from behind-side, head turned, sniffing among wood chips and sticks.
+16 | 5 4 h7 | looking | Moxxi from behind, head turned toward the right, blue harness, wood debris around.
+17 | - | - | No dog visible; forest path with birches and a small snow patch.
+18 | 8 1 h2 | going | Tiny Moxxi at top of the chip path, back to camera, far away.
+19 | 2 6 h4 | coming | Moxxi on the path with face toward camera, blue harness, chips scattered around.
+20 | 6 7 h6 | looking | Moxxi close up, face toward camera, blue harness, sitting among wood chips.
+21 | 7 6 h4 | going | Only Moxxi's fluffy tail with white tip visible, dog moving away out of frame.
+22 | 3 6 h5 | resting | Moxxi sits on the forest floor, face turned away, blue harness, tail curled.
+23 | - | - | No dog visible; blurred view of mossy ground and fallen branches.
+24 | - | - | No dog visible; blurred branches and a white birch stick on the ground.
+
+## stills_3 = sheet 3.jpg
+25 | 3 6 | 5 | going | Moxxi's back and tail, blue harness, walking among sticks and leaves in the forest.
+26 | 6 1 | 2 | going | Moxxi small at top, walking away over leaves, fallen branches around.
+27 | 5 2 | 2 | going | Moxxi small near top, moving away past a stump and branches.
+28 | 4 5 | 5 | going | Moxxi's back and tail, blue harness, walking away on dirt among twigs.
+29 | 4 3 | 3 | going | Moxxi walking away up a snowy-edged dirt trail, back toward camera.
+30 | nothing
+31 | 3 2 | 2 | going | Moxxi small on grass near melting snow, facing away on a path.
+32 | 3 3 | 3 | going | Moxxi walking away beside snow patch, tail up, on brown grass.
+33 | 5 2 | 2 | coming | Moxxi small on snow trail, face toward camera, walking toward it.
+34 | 5 3 | 1 | coming | Moxxi tiny on snowy trail, facing camera, far ahead.
+35 | 6 2 | 2 | looking | Moxxi small on snow, sitting, face turned toward camera.
+36 | 7 2 | 1 | looking | Moxxi tiny at top right on snow, sitting, face toward camera.
+
+## stills_4 = sheet 4.jpg
+37 | 2.5 2.5 2.5 | going | small orange corgi walking away up a snowy trail, seen from behind
+38 | 3.5 3.5 2 | going | small corgi walking away along a snowy path, back to camera
+39 | 3 4 5 | looking | corgi in blue harness sniffing snow, face toward camera, "PEE TIME" on picture
+40 | nothing | nothing | blurry brown leaf-litter ground, no dog visible
+41 | 7 5 6 | going | corgi in blue harness seen from behind, walking up a snowy slope
+42 | 6.5 4.5 3 | going | small corgi walking away on leafy ground, back to camera
+43 | 5 3 3.5 | coming | corgi walking toward camera on a leafy trail, face and chest visible
+44 | 3.5 1.5 1.5 | coming | tiny corgi on a snowy path near the top, moving toward camera
+45 | 5 2 1.5 | looking | tiny corgi standing on a distant snowy trail, facing camera
+46 | 8 2.5 1.5 | looking | tiny corgi far up a snowy trail, facing camera, near the right edge
+47 | 7 3.5 1 | unclear | very small orange shape on a forest trail, hard to make out
+48 | 7 2.5 1 | unclear | blurry tiny orange figure on a forest trail near the top
+
+## stills_5 = sheet 5.jpg
+49 | 3 2 1 | going | small orange corgi on forest path, walking away, "CHECK IN" caption
+50 | 5 3 1 | going | small orange dog on dirt path far ahead, back turned, walking away
+51 | 4 3 2 | going | orange corgi on muddy track, facing away toward path ahead
+52 | 5 6 4 | going | orange corgi seen from behind, blue harness, standing on dirt road
+53 | 6 2 1 | going | tiny orange dog far up the track, back to camera
+54 | 6 2 1 | going | tiny orange dog far up the trail, back to camera
+55 | 5 2 1 | going | tiny orange dog far up muddy road, back to camera
+56 | 4 2 1 | going | small orange dog near snowy patch on track, back to camera
+57 | - | nothing | muddy puddle track, no dog visible
+58 | 4 2 1 | going | tiny orange dog on snow patch far up road, back to camera
+59 | - | nothing | snowy track, no dog visible
+60 | 2 2 1 | going | tiny orange dog far left on snowy ground, back to camera
+
+## stills_6 = sheet 6.jpg
+61 | 4 3 h? | ... |
+
+Correction, writing each line properly:
+
+61 | nothing | no dog visible; snowy rocky slope with brown leaves.
+62 | 5 2 2 | going | small orange corgi on a rocky slope, seen from behind, moving up.
+63 | 6 3 6 | going | corgi in blue harness, head down, sniffing the rocky ground.
+64 | 5 4 2 | going | small corgi on a snowy path, seen from behind, walking away.
+65 | 4 2 2 | going | small corgi far up a snowy trail among trees, seen from behind.
+66 | 2 2 2 | going | tiny corgi at upper left on a forest path, seen from behind; caption "THAT'S FINE WE PASSED BY THAT SMELLY SPOT ON THE WAY UP".
+67 | 3 3 3 | going | corgi on a forest path beside an orange pole; caption "THAT'S FINE WE PASSED BY THAT SMELLY SPOT ON THE WAY UP".
+68 | 4 4 3 | doing | corgi in blue harness sniffing near a fir sapling on the forest floor.

@@ -1,5 +1,7 @@
 # Do people already work from reference videos? Who, how often, and how?
 
+> Corrected after the check in `25 the numbers checked.md`: see also `22 the nearest paid things.md`: 10 of 11 near products take one.
+
 Looked up 2026-12-24, web only.
 
 ## The answer

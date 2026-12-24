@@ -1,0 +1,4 @@
+{"name": "moxxi, the walk", "colours": {"text": "#FFFFFF", "edge": "#12211F", "teal": "#1FD9C0", "accent": "#1FD9C0"}, "font": "ariblk.ttf", "case": "upper", "line": "plain", "line_colour": "teal", "line_size": 56, "edge": 0.09,
+ "title": {"size": 96, "colour": "teal", "thick": 8},
+ "limits": {"lines_a_minute": 9, "closest": 1.35, "shortest_piece": 2.5, "events_a_minute": 24}, "begin": "cut", "end": "cut",
+ "never": ["\\bcute\\b", "\\baww+", "good girl", "follow", "wait for it", "\\.$"], "why": "letters and colour as she burnt them into this walk; lower case joke lines of the popsicle video are capitals here because this occasion has capitals (A5)"}

@@ -1,0 +1,26 @@
+{
+ "skill": "A day in pieces",
+ "sections": [
+  "stickers",
+  "marks",
+  "transitions",
+  "looks",
+  "fonts",
+  "sounds"
+ ],
+ "kits": [
+  "raw"
+ ],
+ "items": [
+  "font-patrick-hand"
+ ],
+ "asks the user for": [
+  "the raw footage",
+  "a few earlier videos of the same person, to learn the look"
+ ],
+ "not there yet": [
+  {
+   "what": "typewriter letters for the time stamp (now Windows' Courier)"
+  }
+ ]
+}

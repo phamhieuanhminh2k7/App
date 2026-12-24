@@ -1,0 +1,14 @@
+# Wrong turns, as types (steps to a result, 24 December 2026)
+Each: what happened | how noticed | cost | what holds against it now | open?
+
+1. **A clock over a picture that does not run.** Counting ten minutes down over a still at normal speed shows a wait that nobody filmed | thought of before the first film | nothing | `steps.py` refuses a clock where the cut does not speed the picture up; everything else is a sign | -
+2. **His own burnt-in words made untrue by our cut.** "shown at 4x speed" stood in a stretch we ran five times faster again | the stills every two seconds | one plan | written in the skill and in the planner's rules | open: no code reads words in the picture
+3. **A finished clock left standing.** "0:00" under "seven minutes" | first stills | one round | after the wait the plain time stands there | repaired
+4. **The machine loses a word of numbers read aloud.** "91 ... 97 ... 100" became "97 100" in one breath | the log of the cut | a counting number that jumped twice in 0.3 s | one count that ends on the last word; take seconds, not words | open
+5. **Speech inside a fast stretch.** Noise, and captions of words nobody can hear | the free check of the plan | seconds | the check `steps_plan` refuses it | repaired in the app; by hand only the skill says it
+6. **Letters chosen from a list, not from a picture.** Georgia's figures hang below the line: "0:00" looked like small letters | a dry drawing on an empty picture | minutes | figures that stand on the line (Palatino) | his own font (Cooper Black) is not on this PC
+7. **A setting nobody had ever used with another one.** A solid caption box, and a pen line under a soft caption: each broke the film after the stills were fine (no stressed word stood on the stills) | the film stopped | two places in the PC's line, about an hour each | the still is now taken ON the stressed word | -
+8. **Everybody works, one machine.** The line was up to 16 programs; one film of 40 seconds' work came after an hour | the clock | most of the day | one script for all heavy steps of a round; everything without a film first | open
+9. **Steps told apart by the picture when the camera is carried.** Movement is everywhere, so "the hands leave" means little | the score against marks made by eye | - | with a carried camera only the words are trusted; numbers in `REPORT.md` | open
+10. **Two measures of the same thing.** The kit's check called the list "too little": it does not count what grows under the picture (`compare.py` does) | the check | - | the person's lower limit is 0 when a list stands | open in `check.py`
+11. **A man who hardly pauses.** Eight joins of the first version lay in the voice, because pieces began at the word we wanted and not where he starts to speak | the check, listening again by machine | one more cut and film | begin at his own "Okay, ...", end at a written pause | partly: "an hour and 30 minutes, but" cannot be cut cleanly

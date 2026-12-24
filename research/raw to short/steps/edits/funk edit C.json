@@ -1,0 +1,33 @@
+{
+ "look": "C:/Users/Quan/raw-work/steps/looks/funk raw.json",
+ "moves": [
+  {
+   "do": "push",
+   "from": "we got it",
+   "to": "190",
+   "by": 1.12,
+   "on": "hands"
+  }
+ ],
+ "turns": "auto",
+ "things": [
+  {
+   "thing": "number",
+   "from": "100 perfect",
+   "to": "gonna set this",
+   "value": "100 g",
+   "on": "100",
+   "where": "top",
+   "size": 0.8
+  }
+ ],
+ "captions": {
+  "fix": {
+   "doe": "dough",
+   "bowls": "balls"
+  },
+  "only": [
+   "easy"
+  ]
+ }
+}

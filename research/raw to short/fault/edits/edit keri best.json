@@ -1,0 +1,41 @@
+{
+ "look": "C:/Users/Quan/raw-work/fault/looks/keri.json",
+ "turns": "auto",
+ "moves": [],
+ "captions": {
+  "place": 0.76,
+  "size": 58,
+  "fix": {}
+ },
+ "things": [
+  {
+   "thing": "lens",
+   "from": "then the button here",
+   "to": "broken apart",
+   "at": [
+    0.41,
+    0.6,
+    0.71,
+    0.72
+   ],
+   "seen": 23.0,
+   "follow": false,
+   "where": "top"
+  },
+  {
+   "thing": "lens",
+   "from": "The whole top section",
+   "to": "is gone",
+   "at": [
+    0.36,
+    0.39,
+    0.7,
+    0.53
+   ],
+   "seen": 29.0,
+   "where": "bottom",
+   "say": "top is gone",
+   "say on": "gone"
+  }
+ ]
+}

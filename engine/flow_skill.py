@@ -23,7 +23,7 @@ class _locked(OLD._locked):
         try: super().__exit__(*a)
         finally: ONE.release()
 TYPES, KINDS = ("variable", "made"), ("text", "list", "video", "sound", "change", "log")
-WHO, MODELS, BREAKS, FINDS = ("one", "crew", "tool"), ("opus", "sonnet"), ("retry_once", "stop"), ("send_back", "tell_me")
+WHO, MODELS, BREAKS, FINDS = ("one", "crew", "tool"), ("opus", "sonnet", "haiku"), ("retry_once", "stop"), ("send_back", "tell_me")
 R_KEYS = {"name": "", "type": "variable", "kind": "text", "gate": False, "about": "", "x": 0, "y": 0, "asked_by": None, "view": None, "off_after": None}
 A_KEYS = {"name": "", "kind": "one", "model": "opus", "reads": [], "fixed": [], "always": [], "steps": [], "crew": None, "tool": None, "breaks": "retry_once", "finds": None, "instructions": "",
           "examples": [], "checks": [], "rules": [], "x": 0, "y": 0, "back": [], "waits": [], "gets": [], "tools": None, "effort": "high", "off_after": None, "questions": [], "fresh": False}

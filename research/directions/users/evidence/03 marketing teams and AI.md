@@ -1,5 +1,7 @@
 # How do marketing teams, agencies and small businesses use AI in making video? (read 24 December 2026)
 
+> Corrected after the check in `25 the numbers checked.md`: HeyGen's survey (71.6% filmed and never posted) asked HeyGen's OWN users, in over 40 countries, not small firms in general. Wyzowl's 86% and 26% could not be opened at the origin.
+
 **The answer**
 - **People whose job is video marketing:** most now use AI somewhere in it. The newest figure is 86% (late 2026, small survey). Mostly they use it for small jobs: ideas, scripts, captions, voice. Only about a quarter make whole videos with it.
 - **Marketers in general:** fewer. In one July 2026 survey only 37% used AI for video, against 95% for writing.

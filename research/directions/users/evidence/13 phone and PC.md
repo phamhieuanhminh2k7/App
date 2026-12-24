@@ -1,5 +1,7 @@
 # Who makes video on a phone, on a PC, on both
 
+> Corrected after the check in `25 the numbers checked.md`: of the 45 angry CapCut reviews nearly all are about paywalls, but only about 21 name "extract audio".
+
 Looked up 2026-12-24.
 
 **The answer in plain words**

@@ -1,0 +1,100 @@
+[
+ {
+  "id": "font-anton",
+  "section": "fonts",
+  "what": "very heavy, narrow letters",
+  "looks": "Black upright block letters, narrow and close together, all strokes equally thick; capitals fill a line like a poster. Vietnamese marks are there.",
+  "mood": [
+   "loud",
+   "sure"
+  ],
+  "words": [
+   "heavy",
+   "bold",
+   "narrow",
+   "condensed",
+   "poster",
+   "headline",
+   "impact",
+   "title",
+   "big",
+   "shout",
+   "letters",
+   "font",
+   "typeface"
+  ],
+  "fits": "a few huge words that fill an upright picture, a number, a cover. It can stand where the kits now take Windows' Impact",
+  "not_for": "whole sentences, small subtitles, a quiet or tender moment",
+  "use": {
+   "kind": "file",
+   "file": "files/fonts/anton/Anton-Regular.ttf",
+   "with": [
+    "files/fonts/anton/OFL.txt"
+   ]
+  },
+  "size": {
+   "place": "from about 90 points up; one weight only"
+  },
+  "restyle": "any colour, size, outline; not another form: changed letters would need another name",
+  "picture": "pictures/font-anton.jpg",
+  "bytes": 175296,
+  "rights": {
+   "kind": "OFL 1.1",
+   "by": "Vernon Adams (The Anton Project Authors)",
+   "page": "https://github.com/google/fonts/tree/main/ofl/anton",
+   "words": "SIL Open Font License, Version 1.1",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "may lie in a paid product and be handed on with it, never sold alone; its OFL.txt travels along"
+  }
+ },
+ {
+  "id": "font-patrick-hand",
+  "section": "fonts",
+  "what": "round letters written by hand with a felt pen",
+  "looks": "Upright, round, evenly thick handwriting like a tidy person's note; easy to read. Vietnamese marks are there.",
+  "mood": [
+   "friendly",
+   "light"
+  ],
+  "words": [
+   "handwriting",
+   "handwritten",
+   "marker",
+   "felt",
+   "pen",
+   "note",
+   "label",
+   "child",
+   "school",
+   "casual",
+   "letters",
+   "font",
+   "typeface"
+  ],
+  "fits": "labels and notes in a drawing, a friendly remark, a list. It can stand where the kits now take Windows' Segoe Print",
+  "not_for": "serious numbers, a shouting headline, a cold technical look",
+  "use": {
+   "kind": "file",
+   "file": "files/fonts/patrick-hand/PatrickHand-Regular.ttf",
+   "with": [
+    "files/fonts/patrick-hand/OFL.txt"
+   ]
+  },
+  "size": {
+   "place": "from about 60 points up; one weight only"
+  },
+  "restyle": "any colour, size, outline; not another form: changed letters would need another name",
+  "picture": "pictures/font-patrick-hand.jpg",
+  "bytes": 219148,
+  "rights": {
+   "kind": "OFL 1.1",
+   "by": "Patrick Wagesreiter",
+   "page": "https://github.com/google/fonts/tree/main/ofl/patrickhand",
+   "words": "SIL Open Font License, Version 1.1",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)",
+   "note": "may lie in a paid product and be handed on with it, never sold alone; its OFL.txt travels along"
+  }
+ }
+]

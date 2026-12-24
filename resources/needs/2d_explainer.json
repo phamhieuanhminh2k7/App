@@ -1,0 +1,22 @@
+{
+ "skill": "2D Explainer",
+ "sections": [
+  "characters",
+  "poses",
+  "clothes",
+  "places",
+  "things",
+  "effects",
+  "marks",
+  "transitions"
+ ],
+ "kits": [
+  "2d"
+ ],
+ "items": [],
+ "not there yet": [
+  {
+   "what": "letters of our own instead of Windows' (Segoe UI, Segoe Print): the kit still draws with what lies on this PC"
+  }
+ ]
+}

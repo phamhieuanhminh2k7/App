@@ -1,0 +1,7 @@
+WITHOUT WORDS: b8be8bf6, 720x1280, looked at 0 to 340 s; 68 stills seen by eyes; the camera moves; the place's sound -60 dB
+seconds | what the subject does | how large, where | camera | sound | what the stills showed
+   0.0 -  340.2 (340.2 s) | going    | middling, middle | camera wild | sound as usual, a peak at 183.0 | a corgi walks on
+
+WHAT IS SPOKEN (heard by a machine)
+ 177.2 -  178.1 | Heh heh
+ 184.4 -  185.5 | heh! Ooh! Heh heh!

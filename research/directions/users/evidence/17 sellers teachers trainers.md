@@ -1,5 +1,7 @@
 # People for whom video is a tool of another job: how many use AI in it, how, and what they want or refuse
 
+> Corrected after the check in `25 the numbers checked.md`: HeyGen's survey (71.6% filmed and never posted) asked HeyGen's OWN users, in over 40 countries, not small firms in general.
+
 Looked up 2026-12-24, web only. Question to each job: how many use AI in video now, how they make a video, with what,
 what they want most, what they would never accept.
 

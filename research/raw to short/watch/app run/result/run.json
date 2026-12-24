@@ -1,0 +1,60 @@
+{
+ "credits": 460,
+ "steps": {
+  "see.0": {
+   "credits": 0,
+   "seconds": 3139,
+   "tries": null
+  },
+  "eyes.0": {
+   "credits": 4,
+   "seconds": 8,
+   "tries": null
+  },
+  "said.0": {
+   "credits": 0,
+   "seconds": 19,
+   "tries": null
+  },
+  "chooser.0": {
+   "credits": 40,
+   "seconds": 10,
+   "tries": null
+  },
+  "closer.0": {
+   "credits": 0,
+   "seconds": 3,
+   "tries": null
+  },
+  "edge_eyes.0": {
+   "credits": 86,
+   "seconds": 8,
+   "tries": null
+  },
+  "editor.0": {
+   "credits": 190,
+   "seconds": 45,
+   "tries": null
+  },
+  "drawer.0": {
+   "credits": 0,
+   "seconds": 4,
+   "tries": null
+  },
+  "judge.0": {
+   "credits": 99,
+   "seconds": 35,
+   "tries": null
+  },
+  "film.0": {
+   "credits": 0,
+   "seconds": 1780,
+   "tries": null
+  },
+  "last.0": {
+   "credits": 41,
+   "seconds": 17,
+   "tries": null
+  }
+ }
+}

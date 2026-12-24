@@ -5,6 +5,7 @@
 # plan.json: {"pace": "breaths" | "natural" | "tight",  "keep": [{"from": "words", "to": "words", "near": second, "why": "..."}, {"at": [12.0, 15.5], "why": "shows the fan"}],   in the order they shall come; left out = everything
 #             "drop": [{"from": "...", "to": "...", "near": s, "why": "..."}],  "leave": ["um#2"] (not taken out),  "hold": ["word"] (the pause BEFORE this word stays whole),
 #             "speed": [{"from": .., "to": .., "by": 3} or {"at": [a, b], "by": 4}],  "frame": "auto" (usual) | "window" (a wide picture stands on a ground of the look, with room for words below it) | "follow" | "still" | "whole" | 0.35 (the middle of the upright frame in a wide picture, 0 left to 1 right),  "fillers": true, "repeats": true}
+#             "frame": "bars" with "bars": {"top": 360, "high": 810, "colour": "#22303A"}: a wide picture stands between two plain bars of one colour (608 high = the whole width); a piece may be named by its words' numbers: "words": [12, 40]
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from core import *
 PACE = {"breaths": (.95, .55), "natural": (.45, .28), "tight": (.2, .1)}        # a pause longer than the first is cut down to the second
@@ -100,7 +101,8 @@ NEAR = .7                                                                      #
 WINDOW = 1180                                                                  # height of the picture when a wide film stands as a window on a ground: the ground below is room for words and things
 def wanted(S, P, how):
     """"auto": a wide film in which the cut-out face would be over 28 % of the height gets a window, else the full upright frame"""
-    if how not in ("auto", "window") or S.I["w"] / S.I["h"] <= W / H * 1.3: return "follow" if how in ("auto", "window") else how
+    if how not in ("auto", "window", "bars") or S.I["w"] / S.I["h"] <= W / H * 1.3: return "follow" if how in ("auto", "window", "bars") else how
+    if how == "bars": return how
     F = [b[3] - b[1] for p in P for b in S.d["track"]["face"][int(p["a"] * S.d["track"]["rate"]):int(p["b"] * S.d["track"]["rate"])] if b]; return "window" if how == "window" or F and np.median(F) > .28 else "follow"
 def framed(S, p, how, high=H):
     """the middle (0-1 of the width) of the upright frame at every looked-at moment of a piece: it stands still unless what it follows walks away"""
@@ -119,7 +121,7 @@ def framed(S, p, how, high=H):
         out.append(c)
     k = rate | 1; out = np.convolve(np.pad(out, k // 2, "edge"), np.ones(k) / k, "valid"); return np.clip(out, share / 2, 1 - share / 2), what + ", followed"
 def cut(seen, plan, out, tell=print):
-    S = Source(seen); I = S.I; P, log = pieces(S, plan); how = wanted(S, P, plan.get("frame", "auto")); whole = how == "whole"; window = how == "window"; hh = clampi(plan.get("window") or WINDOW, 608, WINDOW) // 2 * 2 if window else H; F, rate = track(S, "face"); T, words, face, joins, snd, rows, N = S.T, [], [], [], [], [], 0; tails = []
+    S = Source(seen); I = S.I; P, log = pieces(S, plan); how = wanted(S, P, plan.get("frame", "auto")); whole = how == "whole"; B = plan.get("bars") or {}; bars = how == "bars"; window = how == "window" or bars; T0 = int(B.get("top", 360) * SMALL) // 2 * 2 if bars else 0; ground = np.array([int((B.get("colour") or "#101010").lstrip("#")[i:i + 2], 16) for i in (4, 2, 0)], np.uint8); hh = int(clampi(B.get("high", 810), 400, 1400) * SMALL) // 2 * 2 if bars else clampi(plan.get("window") or WINDOW, 608, WINDOW) // 2 * 2 if window else H; F, rate = track(S, "face"); T, words, face, joins, snd, rows, N = S.T, [], [], [], [], [], 0; tails = []
     if not P: raise Wrong("nothing is left after the cut")
     for f in (out, out[:-4] + ".json"): os.path.isfile(f) and os.remove(f)     # an older or half-made film must never be taken for this one
     sw, sh = (W, round(I["h"] * W / I["w"] / 2) * 2) if whole or I["w"] / I["h"] < W / H else (round(I["w"] * hh / I["h"] / 2) * 2, hh); share = min(1., W / sw)
@@ -128,11 +130,13 @@ def cut(seen, plan, out, tell=print):
         for k, p in enumerate(P):
             by = p["by"]; n = max(2, int((p["b"] - p["a"]) * FPS / by + .3)); mid, what = framed(S, p, .5 if whole else "follow" if window else how, hh); lead = 0 if k == 0 else min(TAIL, int(p["a"] * FPS)); after = TAIL if k + 1 < len(P) else 0
             at = lambda i: int(round(float(np.interp((i / FPS * by) * rate, np.arange(len(mid)), mid)) * sw - W / 2)) if not whole else 0
-            off = 0 if window else (H - sh) // 2; still = not whole and sh == hh and sw > W and float(np.ptp(mid)) < .002; x0 = clampi(at(0), 0, sw - W); cw = I["h"] * W / hh; crop = f"crop={cw:.0f}:{I['h']}:{x0 / sw * I['w']:.0f}:0" if still else None
+            off = T0 if window else (H - sh) // 2; still = not whole and sh == hh and sw > W and float(np.ptp(mid)) < .002; x0 = clampi(at(0), 0, sw - W); cw = I["h"] * W / hh; crop = f"crop={cw:.0f}:{I['h']}:{x0 / sw * I['w']:.0f}:0" if still else None
             head, tail, last = [], [], None; vf = frames(S.f, W if still else sw, sh, crop=crop, start=max(0., p["a"] - lead / FPS * by), fps=FPS / by, hdr=I["hdr"], n=lead + n + after)
             for i, a in enumerate(vf):
                 i -= lead
-                if window: x = x0 if still else clampi(at(clampi(i, 0, n - 1)), 0, sw - W); a = a if still else a[:, x:x + W]; pic = np.zeros((H, W, 3), np.uint8); pic[:hh] = a; pic[hh:] = (cv2.GaussianBlur(cv2.resize(cv2.resize(a, (54, 37)), (W, H - hh)), (0, 0), 14) * .4).astype(np.uint8)
+                if window: x = x0 if still else clampi(at(clampi(i, 0, n - 1)), 0, sw - W); a = a if still else a[:, x:x + W]; pic = np.zeros((H, W, 3), np.uint8); pic[T0:T0 + hh] = a
+                if bars: pic[:T0] = ground; pic[T0 + hh:] = ground
+                elif window: pic[hh:] = (cv2.GaussianBlur(cv2.resize(cv2.resize(a, (54, 37)), (W, H - hh)), (0, 0), 14) * .4).astype(np.uint8)
                 elif whole or sh != H: top = (H - sh) // 2 if sh <= H else 0; big = cv2.GaussianBlur(cv2.resize(cv2.resize(a, (W // 8, H // 8)), (W, H)), (0, 0), 14) if sh < H else None; pic = (big * .55).astype(np.uint8) if big is not None else a[(sh - H) // 2:(sh - H) // 2 + H]; pic[top:top + sh] = a if big is not None else pic[top:top + sh]; x = 0
                 else: x = x0 if still else clampi(at(clampi(i, 0, n - 1)), 0, sw - W); pic = a if still else a[:, x:x + W]
                 if i < 0: head.append(pic.copy()); continue
@@ -156,7 +160,8 @@ def cut(seen, plan, out, tell=print):
     wav(out + ".wav", np.concatenate(snd)); subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", out + ".silent.mp4", "-i", out + ".wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", out], check=True, **QUIET); os.remove(out + ".silent.mp4"); os.remove(out + ".wav")
     for a, b in zip(words, words[1:]): a["gap"] = round(b["s"] - a["e"], 2)
     if words: words[-1]["gap"] = round(N / FPS - words[-1]["e"], 2)
-    d = {"n": N, "long": round(N / FPS, 2), "words": words, "joins": joins, "face": face, "source": S.f, "talk_db": S.talk, "whole": whole, "window": hh if window else None, "cuts": S.d["cuts"], "film": I}; save(out[:-4] + ".json", d); bad = [j for j in joins if not j["clean"] and not j["noisy"]]; loud = [j for j in joins if not j["clean"] and j["noisy"]]
+    if SMALL != 1: face = [[round(v / SMALL, 1) for v in b] if b else None for b in face]
+    d = {"n": N, "long": round(N / FPS, 2), "words": words, "joins": joins, "face": face, "source": S.f, "talk_db": S.talk, "whole": whole, "window": hh if window and not bars else None, "bars": [round(T0 / SMALL), round((T0 + hh) / SMALL), B.get("colour") or "#101010"] if bars else None, "cuts": S.d["cuts"], "film": I}; save(out[:-4] + ".json", d); bad = [j for j in joins if not j["clean"] and not j["noisy"]]; loud = [j for j in joins if not j["clean"] and j["noisy"]]
     t = [f"CUT: {I['long']:.1f} s raw -> {N / FPS:.1f} s. {len(P)} pieces, {len(joins)} joins; {len(joins) - len(bad) - len(loud)} of them lie in silence (at least {CLEAN} dB under the voice)" + (f"; {len(loud)} lie between words, but the place itself is loud there (8 to {CLEAN} dB under the voice): the noise may jump at {', '.join(f'{j['f'] / FPS:.2f}' for j in loud)} s" if loud else "") + ("" if not bad else "; IN OR NEAR A VOICE, listen: " + ", ".join(f"{j['f'] / FPS:.2f} s ({max(j['db']):.0f} dB)" for j in bad)), "", "THE FILM NOW", *rows, "", "WHAT WENT, AND WHY (raw seconds)", *[f"{r['from']:7.2f} to {r['to']:7.2f}  {r['to'] - r['from']:5.2f} s  {r['why']}" + (f": \"{r['words'][:140]}\"" if r["words"] else "") for r in log if r["to"] - r["from"] > .1 or r["words"]], "", "THE WORDS NOW (second of each)", " ".join(f"{w['w']}{'*' if w.get('stress') else ''}@{w['s']:.2f}" for w in words)]
     with open(out[:-4] + ".cut.txt", "w", encoding="utf-8") as h: h.write("\n".join(t) + "\n")
     tell(t[0]); return d

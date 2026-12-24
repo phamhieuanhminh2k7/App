@@ -1,0 +1,98 @@
+{
+ "name": "clean",
+ "for": "somebody who explains or sells exactly: thin even lines, everything on a grid, soft and short movements, glass cards",
+ "pace": "tight",
+ "colours": {
+  "text": "#FFFFFF",
+  "edge": "#17181B",
+  "accent": "#FFF200",
+  "accent text": "#17181B",
+  "second": "#8A8F98",
+  "paper": "#F6F8FC",
+  "ink": "#101828",
+  "good": "#3FA45B",
+  "bad": "#F04438"
+ },
+ "type": {
+  "font": "consolab.ttf",
+  "loud": "consolab.ttf",
+  "quiet": "consolab.ttf",
+  "case": "as said"
+ },
+ "line": {
+  "wobble": 0,
+  "boil": 0,
+  "rough": 0,
+  "wide": 6,
+  "passes": 1
+ },
+ "motion": {
+  "steps": 30,
+  "in": "none",
+  "out": "none",
+  "in_frames": 1,
+  "out_frames": 1,
+  "turned": 0
+ },
+ "surface": {
+  "kind": "card",
+  "corner": 6,
+  "shadow": 0.35,
+  "torn": 0,
+  "grain": 0
+ },
+ "camera": {
+  "punch": 1.14,
+  "punch_in": "soft",
+  "punch_frames": 9,
+  "push": 1.07,
+  "shake": 0,
+  "drift": 0,
+  "jump_zoom": 1.08
+ },
+ "turns": {
+  "jump": "cut",
+  "take": "cut",
+  "insert": "cut",
+  "leave": "cut",
+  "speed": "cut",
+  "frames": 12,
+  "every": 6
+ },
+ "captions": {
+  "style": "line",
+  "size": 52,
+  "words": 5,
+  "lines": 1,
+  "place": "bottom",
+  "stress": "none",
+  "ground": "card",
+  "edge": 0,
+  "arrive": "group",
+  "spoken": "full",
+  "unspoken": "dim",
+  "max_chars": 26,
+  "font": "clean",
+  "colours": {
+   "edge": "#FFFFFF",
+   "text": "#111111",
+   "accent": "#111111"
+  },
+  "solid": true
+ },
+ "limits": {
+  "moves_a_minute": [
+   3,
+   12
+  ],
+  "still_at_most": 9,
+  "inserts_share": 0.35,
+  "things_at_once": 2
+ },
+ "finish": {
+  "grain": 0,
+  "contrast": 1.0,
+  "saturation": 1.0,
+  "vignette": 0
+ }
+}

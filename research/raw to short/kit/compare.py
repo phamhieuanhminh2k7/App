@@ -33,13 +33,15 @@ def look_file(f):
     d = load(f)
     if "change" in d or "base" in d:
         full = look(d.get("base", "calm"), d.get("change")); known = look(d.get("base", "calm"))
-        bad = [f"{k}.{q}" if isinstance(v, dict) else k for k, v in (d.get("change") or {}).items() for q in (v if isinstance(v, dict) else [None]) if k not in known or q is not None and k != "colours" and q not in known.get(k, {}) and (k, q) not in (("surface", "window"), ("type", "stamp"), ("captions", "font"))]
+        bad = [f"{k}.{q}" if isinstance(v, dict) else k for k, v in (d.get("change") or {}).items() for q in (v if isinstance(v, dict) else [None]) if k not in known or q is not None and k != "colours" and q not in known.get(k, {}) and (k, q) not in (("surface", "window"), ("type", "stamp"), ("type", "swell"), ("type", "rim"), ("captions", "font"), ("captions", "colours"), ("captions", "only"), ("captions", "solid"))]
         if bad: raise Wrong("a look has no such settings: " + ", ".join(bad))
         d = full; save(f, d)
     for k, v in d["colours"].items():
         if not re.fullmatch(r"#[0-9A-Fa-f]{6}", str(v)): raise Wrong(f"colour {k}: \"{v}\" is not of the form #RRGGBB")
     for k, v in d["type"].items():
-        if k != "case" and v not in FONTS and not os.path.isfile("C:/Windows/Fonts/" + str(v)): raise Wrong(f"letters {k}: \"{v}\" is not there; there are: {', '.join(FONTS)}")
+        if k == "swell" and not 0 <= float(v) <= .06: raise Wrong("type.swell (how much fatter the loud letters get) goes from 0 to 0.06")
+        if k == "rim" and not re.fullmatch(r"#[0-9A-Fa-f]{6}", str(v)): raise Wrong(f"type.rim: \"{v}\" is not of the form #RRGGBB")
+        if k not in ("case", "swell", "rim") and v not in FONTS and not os.path.isfile("C:/Windows/Fonts/" + str(v)): raise Wrong(f"letters {k}: \"{v}\" is not there; there are: {', '.join(FONTS)}")
     ks = ("none", "tape", "card", "sticker")
     if d["surface"]["kind"] not in ks: raise Wrong(f"surface.kind is one of {', '.join(ks)}")
     lo, hi = d["limits"]["moves_a_minute"]

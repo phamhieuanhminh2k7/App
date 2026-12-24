@@ -1,0 +1,58 @@
+{
+ "look": "C:/Users/Quan/raw-work/steps/looks/laser.json",
+ "moves": [],
+ "things": [],
+ "turns": "auto",
+ "captions": {
+  "place": 0.6,
+  "fix": {}
+ },
+ "lasting": {
+  "show": "steps",
+  "form": "counter",
+  "at": 0,
+  "end": "here are the",
+  "steps": [
+   {
+    "say": "Lock the head",
+    "on": "we push the locking",
+    "done": "just like that"
+   },
+   {
+    "say": "Clip in the air",
+    "on": "get your air hose",
+    "done": "clicked in"
+   },
+   {
+    "say": "Twist the hose",
+    "on": "Just twist it",
+    "done": "secure"
+   },
+   {
+    "say": "Drop the bed in",
+    "on": "Right in there",
+    "done": "the bed"
+   },
+   {
+    "say": "Insert the key",
+    "on": "insert this key"
+   },
+   {
+    "say": "Set the focus",
+    "on": "just take your focal",
+    "done": "good right there",
+    "numbers": [
+     {
+      "value": "1 mm",
+      "on": "one millimeter"
+     }
+    ]
+   },
+   {
+    "say": "Run it",
+    "at": 42.8,
+    "done": "supposed to"
+   }
+  ]
+ }
+}

@@ -1,0 +1,660 @@
+[
+ {
+  "name": "Cut and subtitles",
+  "resources": [
+   {
+    "id": "raw",
+    "name": "Your footage",
+    "type": "variable",
+    "kind": "video",
+    "gate": false,
+    "about": "what you filmed: one film, or several clips",
+    "x": 0,
+    "y": 60
+   },
+   {
+    "id": "settings",
+    "name": "Your settings",
+    "type": "variable",
+    "kind": "text",
+    "gate": false,
+    "about": "may be left out. pace: tight, natural or breaths; subtitles: font (clean, hand, serif, heavy, typewriter), size (small, medium, big, huge), colour, where (bottom, middle, top), box; animation: none or little; length: seconds",
+    "x": 0,
+    "y": 420
+   },
+   {
+    "id": "seen",
+    "name": "What is in the footage",
+    "type": "made",
+    "kind": "list",
+    "gate": false,
+    "about": "words, silences, faces, and stills",
+    "x": 520,
+    "y": 60
+   },
+   {
+    "id": "stills_said",
+    "name": "What the stills show",
+    "type": "made",
+    "kind": "list",
+    "gate": false,
+    "about": "a line for each still",
+    "x": 1040,
+    "y": 60
+   },
+   {
+    "id": "script",
+    "name": "The script in pieces",
+    "type": "made",
+    "kind": "text",
+    "gate": false,
+    "about": "what is said, with what is seen",
+    "x": 1560,
+    "y": 60
+   },
+   {
+    "id": "marks",
+    "name": "The marks",
+    "type": "made",
+    "kind": "text",
+    "gate": false,
+    "about": "a line for each piece",
+    "x": 2080,
+    "y": 60
+   },
+   {
+    "id": "reading",
+    "name": "What each sentence wants",
+    "type": "made",
+    "kind": "list",
+    "gate": false,
+    "about": "the script, coloured",
+    "x": 2600,
+    "y": 60
+   },
+   {
+    "id": "keep",
+    "name": "What stays",
+    "type": "made",
+    "kind": "text",
+    "gate": false,
+    "about": "the stretches that are kept",
+    "x": 3120,
+    "y": 60
+   },
+   {
+    "id": "cut",
+    "name": "The cut film",
+    "type": "made",
+    "kind": "list",
+    "gate": false,
+    "about": "upright; its words with new seconds",
+    "x": 3640,
+    "y": 60
+   },
+   {
+    "id": "video",
+    "name": "The short",
+    "type": "made",
+    "kind": "video",
+    "gate": false,
+    "about": "finished",
+    "x": 4160,
+    "y": 60
+   },
+   {
+    "id": "checked",
+    "name": "The check",
+    "type": "made",
+    "kind": "list",
+    "gate": false,
+    "about": "faults found by numbers",
+    "x": 4160,
+    "y": 200
+   }
+  ],
+  "agents": [
+   {
+    "id": "see",
+    "name": "Seeing",
+    "kind": "tool",
+    "tool": "pack_see",
+    "model": null,
+    "reads": [
+     "raw"
+    ],
+    "steps": [
+     {
+      "works": [
+       "hears every word, finds faces, takes stills"
+      ],
+      "gives": [
+       "seen"
+      ],
+      "after": null
+     }
+    ],
+    "x": 260,
+    "y": 60,
+    "breaks": "retry_once"
+   },
+   {
+    "id": "eyes",
+    "name": "Eyes",
+    "kind": "crew",
+    "model": "haiku",
+    "effort": "low",
+    "reads": [
+     "seen"
+    ],
+    "steps": [
+     {
+      "works": [
+       "say what each still shows"
+      ],
+      "gives": [
+       "stills_said"
+      ],
+      "after": null
+     }
+    ],
+    "instructions": "You see ONE sheet of numbered stills from one person's raw phone video. For each still on your sheet answer one line and nothing else:\nnumber | what is seen: who, doing what, what is held or shown and where in the picture; the place; words that can be read\nThe number is the one before \"at\"; do not write the time. Plain words, at most 20 a line. When a still shows the same as the one before it, write only \"same\" and what has changed. Say it when the person speaks to the lens and nothing else is shown: \"she speaks to the lens, a kitchen behind\". Only what is seen; what is not clear is \"not clear\". Never guess a brand, a name or what somebody feels.\n\n\nNobody answers questions here: decide it yourself.",
+    "x": 780,
+    "y": 60,
+    "breaks": "retry_once",
+    "crew": {
+     "rule": "one subagent per given picture",
+     "size": "",
+     "jobs": []
+    }
+   },
+   {
+    "id": "pieces",
+    "name": "Script",
+    "kind": "tool",
+    "tool": "pack_script",
+    "model": null,
+    "reads": [
+     "seen",
+     "stills_said"
+    ],
+    "steps": [
+     {
+      "works": [
+       "puts the talk into pieces"
+      ],
+      "gives": [
+       "script"
+      ],
+      "after": null
+     }
+    ],
+    "x": 1300,
+    "y": 60,
+    "breaks": "retry_once"
+   },
+   {
+    "id": "reader",
+    "name": "Reading",
+    "kind": "one",
+    "model": "haiku",
+    "effort": "medium",
+    "reads": [
+     "script"
+    ],
+    "steps": [
+     {
+      "works": [
+       "mark what each piece wants"
+      ],
+      "gives": [
+       "marks"
+      ],
+      "after": null,
+      "check": "pack_reading"
+     }
+    ],
+    "instructions": "You read what one person says in a raw phone video, piece by piece, with notes on what the picture shows at that moment. For every piece you decide ONE thing: would a viewer miss a picture here, or is the talk enough? People who film themselves mostly just talk. Then nothing is needed but the subtitles, and saying so is the right answer. Yet sometimes they say something they cannot show, and wish they could.\n\nAnswer with one line for EVERY piece, in order, and nothing else:\nnumber | mark | what is missing | stressed word | leave\n\nTHE MARK, one of four:\n- talk: chat, opinion, a joke, a greeting, how they feel, what they will say next, a general remark. Also a thing named only in passing. When in doubt: talk.\n- shown: the piece is about something that is in the picture now: they hold it, stand in it, do it with their hands. A step they say while their hands do it is shown. So is every piece that describes the thing in front of them: its make, its parts, its buttons, what is worn or broken on it. Words that point (\"look\", \"you see\", \"this one here\", \"over there\", \"if you noticed\") mean that they are showing it at that moment: shown, even when the PICTURE notes do not name it, for the notes are only a still now and then.\n- picture: the piece CLAIMS something a viewer would want to see and the picture does not show it. Not for a word; only when the sense of the piece hangs on it.\n- aside: not meant for the viewer: a false start that is said again, words to somebody else (a helper, a live chat, a housemate) and what is said back, checking the sound, the light or the phone, \"where was I\". But when somebody behind the camera asks and they answer FOR the film (\"What are you doing?\" \"I am plugging holes\"), that is talk.\n\nWHAT IS MISSING, only with \"picture\", written so: kind: what would have to be seen @ two or three words copied from this very piece, on which it should come. The kinds:\n- number: a figure that is the point (a price, a time, a count, a size). Not every number: \"one of my friends\", \"two seconds\", a date said in passing are talk.\n- comparison: this against that, before against after, more against less.\n- place: where something is, or a way from here to there, when the viewer needs to know it.\n- how: how something works, a hidden inside, a cause that cannot be seen.\n- source: a study, a book, an article, a post, a page that is named and not in the picture.\n- thing: an object, a person or an event they tell about AFTERWARDS or from elsewhere, that the picture cannot show now and that the story needs (they are back in the car and say \"there were a lot of old sports cars at that company\").\nWhen two pieces after each other want the same picture, only the first is \"picture\"; the others are talk.\n\nTHE STRESSED WORD: the one word of the piece that carries its sense, copied as it stands. Never a small word (the, and, it). Leave it empty when none does.\n\nLEAVE, mostly empty: \"feeling\" when the person is moved, sad, afraid, grateful, or tells of a death, an accident or an illness: nobody may lay anything on it. Give it to EVERY piece of that passage, from where it is first told to where they turn to something else. \"joke\" when a punch line lands by itself.\n\nExamples:\n12 | talk | | honestly |\n13 | picture | number: 8,000 dollars @ eight thousand | eight |\n14 | shown | | hinge |\n15 | picture | how: the spring inside pushes the pin back @ the spring pushes | spring |\n16 | talk | | miss | feeling\n17 | aside | | |\n\nLast, only if a word was clearly heard wrongly (the sense or the picture proves it), one line each:\nFIX bossy -> bothy\nDo not mend grammar or the person's way of talking.\n\n\nNobody answers questions here: decide it yourself.",
+    "x": 1820,
+    "y": 60,
+    "breaks": "retry_once"
+   },
+   {
+    "id": "colours",
+    "name": "Coloured script",
+    "kind": "tool",
+    "tool": "pack_reading",
+    "model": null,
+    "reads": [
+     "marks",
+     "seen"
+    ],
+    "steps": [
+     {
+      "works": [
+       "shows the marks"
+      ],
+      "gives": [
+       "reading"
+      ],
+      "after": null
+     }
+    ],
+    "x": 2340,
+    "y": 60,
+    "breaks": "retry_once"
+   },
+   {
+    "id": "cutter",
+    "name": "What stays",
+    "kind": "one",
+    "model": "haiku",
+    "effort": "medium",
+    "reads": [
+     "reading",
+     "settings"
+    ],
+    "steps": [
+     {
+      "works": [
+       "choose the stretches that stay"
+      ],
+      "gives": [
+       "keep"
+      ],
+      "after": null,
+      "check": "pack_plan"
+     }
+    ],
+    "instructions": "You choose what stays in one person's video. You read what they said in numbered pieces, each with a mark. Everything else is done by code: pauses, \"um\" and repeats go by themselves, and the subtitles are written. You only decide which pieces a stranger does not need.\n\nThe short may be 60 seconds long, unless the settings name another length. The seconds stand before each piece. When everything fits, keep everything except the pieces marked ASIDE. When it is too long, choose:\n1. ONE thing the person tells or shows in this film, the one a stranger would stay for. Not a bit of everything.\n2. Its beginning (what is it about, in their own words), what happens, how it ends. Whole thoughts only: a kept stretch begins where a sentence begins and ends where one ends. A piece that ends on \"and\", \"but\", \"because\" or \"so\" needs the next one.\n3. Few long stretches, not many short ones: 2 to 6. The film's own order stays.\n4. Keep what sounds like THIS person: a laugh, a doubt, a mistake they own up to. Keep pieces marked LEAVE: feeling whole, with what leads to them.\n5. Leave out greetings, \"like and subscribe\", other people's full names, addresses, telephone numbers.\n6. What a piece points at (\"this\", \"here\") must be seen or said in what is kept.\n\nAnswer with these lines and nothing else, one for each stretch, in the film's order:\nKEEP 3-9 | the first and last piece of the stretch, and in a few words what it is for\nKEEP 11-14 | a stretch may go round a piece marked ASIDE like this: 3-9, then 11-14. Look at such a piece first: when somebody asks and they answer for the film, it stays.\n\n\nNobody answers questions here: decide it yourself.",
+    "x": 2860,
+    "y": 60,
+    "breaks": "retry_once"
+   },
+   {
+    "id": "cuts",
+    "name": "Cutter",
+    "kind": "tool",
+    "tool": "pack_cut",
+    "model": null,
+    "reads": [
+     "reading",
+     "keep",
+     "settings"
+    ],
+    "steps": [
+     {
+      "works": [
+       "cuts"
+      ],
+      "gives": [
+       "cut"
+      ],
+      "after": null
+     }
+    ],
+    "x": 3380,
+    "y": 60,
+    "breaks": "retry_once"
+   },
+   {
+    "id": "subtitles",
+    "name": "Subtitles and check",
+    "kind": "tool",
+    "tool": "pack_film",
+    "model": null,
+    "reads": [
+     "cut",
+     "settings"
+    ],
+    "steps": [
+     {
+      "works": [
+       "writes the subtitles, makes the short, checks it"
+      ],
+      "gives": [
+       "video",
+       "checked"
+      ],
+      "after": null
+     }
+    ],
+    "x": 3900,
+    "y": 60,
+    "breaks": "retry_once"
+   }
+  ]
+ },
+ {
+  "name": "Cut, subtitles, a little animation",
+  "resources": [
+   {
+    "id": "raw",
+    "name": "Your footage",
+    "type": "variable",
+    "kind": "video",
+    "gate": false,
+    "about": "what you filmed: one film, or several clips",
+    "x": 0,
+    "y": 60
+   },
+   {
+    "id": "settings",
+    "name": "Your settings",
+    "type": "variable",
+    "kind": "text",
+    "gate": false,
+    "about": "may be left out. pace: tight, natural or breaths; subtitles: font (clean, hand, serif, heavy, typewriter), size (small, medium, big, huge), colour, where (bottom, middle, top), box; animation: none or little; length: seconds",
+    "x": 0,
+    "y": 420
+   },
+   {
+    "id": "seen",
+    "name": "What is in the footage",
+    "type": "made",
+    "kind": "list",
+    "gate": false,
+    "about": "words, silences, faces, and stills",
+    "x": 520,
+    "y": 60
+   },
+   {
+    "id": "stills_said",
+    "name": "What the stills show",
+    "type": "made",
+    "kind": "list",
+    "gate": false,
+    "about": "a line for each still",
+    "x": 1040,
+    "y": 60
+   },
+   {
+    "id": "script",
+    "name": "The script in pieces",
+    "type": "made",
+    "kind": "text",
+    "gate": false,
+    "about": "what is said, with what is seen",
+    "x": 1560,
+    "y": 60
+   },
+   {
+    "id": "marks",
+    "name": "The marks",
+    "type": "made",
+    "kind": "text",
+    "gate": false,
+    "about": "a line for each piece",
+    "x": 2080,
+    "y": 60
+   },
+   {
+    "id": "reading",
+    "name": "What each sentence wants",
+    "type": "made",
+    "kind": "list",
+    "gate": false,
+    "about": "the script, coloured",
+    "x": 2600,
+    "y": 60
+   },
+   {
+    "id": "keep",
+    "name": "What stays",
+    "type": "made",
+    "kind": "text",
+    "gate": false,
+    "about": "the stretches that are kept",
+    "x": 3120,
+    "y": 60
+   },
+   {
+    "id": "cut",
+    "name": "The cut film",
+    "type": "made",
+    "kind": "list",
+    "gate": false,
+    "about": "upright; its words with new seconds",
+    "x": 3640,
+    "y": 60
+   },
+   {
+    "id": "video",
+    "name": "The short",
+    "type": "made",
+    "kind": "video",
+    "gate": false,
+    "about": "finished",
+    "x": 4160,
+    "y": 60
+   },
+   {
+    "id": "checked",
+    "name": "The check",
+    "type": "made",
+    "kind": "list",
+    "gate": false,
+    "about": "faults found by numbers",
+    "x": 4160,
+    "y": 200
+   }
+  ],
+  "agents": [
+   {
+    "id": "see",
+    "name": "Seeing",
+    "kind": "tool",
+    "tool": "pack_see",
+    "model": null,
+    "reads": [
+     "raw"
+    ],
+    "steps": [
+     {
+      "works": [
+       "hears every word, finds faces, takes stills"
+      ],
+      "gives": [
+       "seen"
+      ],
+      "after": null
+     }
+    ],
+    "x": 260,
+    "y": 60,
+    "breaks": "retry_once"
+   },
+   {
+    "id": "eyes",
+    "name": "Eyes",
+    "kind": "crew",
+    "model": "haiku",
+    "effort": "low",
+    "reads": [
+     "seen"
+    ],
+    "steps": [
+     {
+      "works": [
+       "say what each still shows"
+      ],
+      "gives": [
+       "stills_said"
+      ],
+      "after": null
+     }
+    ],
+    "instructions": "You see ONE sheet of numbered stills from one person's raw phone video. For each still on your sheet answer one line and nothing else:\nnumber | what is seen: who, doing what, what is held or shown and where in the picture; the place; words that can be read\nThe number is the one before \"at\"; do not write the time. Plain words, at most 20 a line. When a still shows the same as the one before it, write only \"same\" and what has changed. Say it when the person speaks to the lens and nothing else is shown: \"she speaks to the lens, a kitchen behind\". Only what is seen; what is not clear is \"not clear\". Never guess a brand, a name or what somebody feels.\n\n\nNobody answers questions here: decide it yourself.",
+    "x": 780,
+    "y": 60,
+    "breaks": "retry_once",
+    "crew": {
+     "rule": "one subagent per given picture",
+     "size": "",
+     "jobs": []
+    }
+   },
+   {
+    "id": "pieces",
+    "name": "Script",
+    "kind": "tool",
+    "tool": "pack_script",
+    "model": null,
+    "reads": [
+     "seen",
+     "stills_said"
+    ],
+    "steps": [
+     {
+      "works": [
+       "puts the talk into pieces"
+      ],
+      "gives": [
+       "script"
+      ],
+      "after": null
+     }
+    ],
+    "x": 1300,
+    "y": 60,
+    "breaks": "retry_once"
+   },
+   {
+    "id": "reader",
+    "name": "Reading",
+    "kind": "one",
+    "model": "haiku",
+    "effort": "medium",
+    "reads": [
+     "script"
+    ],
+    "steps": [
+     {
+      "works": [
+       "mark what each piece wants"
+      ],
+      "gives": [
+       "marks"
+      ],
+      "after": null,
+      "check": "pack_reading"
+     }
+    ],
+    "instructions": "You read what one person says in a raw phone video, piece by piece, with notes on what the picture shows at that moment. For every piece you decide ONE thing: would a viewer miss a picture here, or is the talk enough? People who film themselves mostly just talk. Then nothing is needed but the subtitles, and saying so is the right answer. Yet sometimes they say something they cannot show, and wish they could.\n\nAnswer with one line for EVERY piece, in order, and nothing else:\nnumber | mark | what is missing | stressed word | leave\n\nTHE MARK, one of four:\n- talk: chat, opinion, a joke, a greeting, how they feel, what they will say next, a general remark. Also a thing named only in passing. When in doubt: talk.\n- shown: the piece is about something that is in the picture now: they hold it, stand in it, do it with their hands. A step they say while their hands do it is shown. So is every piece that describes the thing in front of them: its make, its parts, its buttons, what is worn or broken on it. Words that point (\"look\", \"you see\", \"this one here\", \"over there\", \"if you noticed\") mean that they are showing it at that moment: shown, even when the PICTURE notes do not name it, for the notes are only a still now and then.\n- picture: the piece CLAIMS something a viewer would want to see and the picture does not show it. Not for a word; only when the sense of the piece hangs on it.\n- aside: not meant for the viewer: a false start that is said again, words to somebody else (a helper, a live chat, a housemate) and what is said back, checking the sound, the light or the phone, \"where was I\". But when somebody behind the camera asks and they answer FOR the film (\"What are you doing?\" \"I am plugging holes\"), that is talk.\n\nWHAT IS MISSING, only with \"picture\", written so: kind: what would have to be seen @ two or three words copied from this very piece, on which it should come. The kinds:\n- number: a figure that is the point (a price, a time, a count, a size). Not every number: \"one of my friends\", \"two seconds\", a date said in passing are talk.\n- comparison: this against that, before against after, more against less.\n- place: where something is, or a way from here to there, when the viewer needs to know it.\n- how: how something works, a hidden inside, a cause that cannot be seen.\n- source: a study, a book, an article, a post, a page that is named and not in the picture.\n- thing: an object, a person or an event they tell about AFTERWARDS or from elsewhere, that the picture cannot show now and that the story needs (they are back in the car and say \"there were a lot of old sports cars at that company\").\nWhen two pieces after each other want the same picture, only the first is \"picture\"; the others are talk.\n\nTHE STRESSED WORD: the one word of the piece that carries its sense, copied as it stands. Never a small word (the, and, it). Leave it empty when none does.\n\nLEAVE, mostly empty: \"feeling\" when the person is moved, sad, afraid, grateful, or tells of a death, an accident or an illness: nobody may lay anything on it. Give it to EVERY piece of that passage, from where it is first told to where they turn to something else. \"joke\" when a punch line lands by itself.\n\nExamples:\n12 | talk | | honestly |\n13 | picture | number: 8,000 dollars @ eight thousand | eight |\n14 | shown | | hinge |\n15 | picture | how: the spring inside pushes the pin back @ the spring pushes | spring |\n16 | talk | | miss | feeling\n17 | aside | | |\n\nLast, only if a word was clearly heard wrongly (the sense or the picture proves it), one line each:\nFIX bossy -> bothy\nDo not mend grammar or the person's way of talking.\n\n\nNobody answers questions here: decide it yourself.",
+    "x": 1820,
+    "y": 60,
+    "breaks": "retry_once"
+   },
+   {
+    "id": "colours",
+    "name": "Coloured script",
+    "kind": "tool",
+    "tool": "pack_reading",
+    "model": null,
+    "reads": [
+     "marks",
+     "seen"
+    ],
+    "steps": [
+     {
+      "works": [
+       "shows the marks"
+      ],
+      "gives": [
+       "reading"
+      ],
+      "after": null
+     }
+    ],
+    "x": 2340,
+    "y": 60,
+    "breaks": "retry_once"
+   },
+   {
+    "id": "cutter",
+    "name": "What stays",
+    "kind": "one",
+    "model": "haiku",
+    "effort": "medium",
+    "reads": [
+     "reading",
+     "settings"
+    ],
+    "steps": [
+     {
+      "works": [
+       "choose the stretches that stay"
+      ],
+      "gives": [
+       "keep"
+      ],
+      "after": null,
+      "check": "pack_plan"
+     }
+    ],
+    "instructions": "You choose what stays in one person's video. You read what they said in numbered pieces, each with a mark. Everything else is done by code: pauses, \"um\" and repeats go by themselves, and the subtitles are written. You only decide which pieces a stranger does not need.\n\nThe short may be 60 seconds long, unless the settings name another length. The seconds stand before each piece. When everything fits, keep everything except the pieces marked ASIDE. When it is too long, choose:\n1. ONE thing the person tells or shows in this film, the one a stranger would stay for. Not a bit of everything.\n2. Its beginning (what is it about, in their own words), what happens, how it ends. Whole thoughts only: a kept stretch begins where a sentence begins and ends where one ends. A piece that ends on \"and\", \"but\", \"because\" or \"so\" needs the next one.\n3. Few long stretches, not many short ones: 2 to 6. The film's own order stays.\n4. Keep what sounds like THIS person: a laugh, a doubt, a mistake they own up to. Keep pieces marked LEAVE: feeling whole, with what leads to them.\n5. Leave out greetings, \"like and subscribe\", other people's full names, addresses, telephone numbers.\n6. What a piece points at (\"this\", \"here\") must be seen or said in what is kept.\n\nAnswer with these lines and nothing else, one for each stretch, in the film's order:\nKEEP 3-9 | the first and last piece of the stretch, and in a few words what it is for\nKEEP 11-14 | a stretch may go round a piece marked ASIDE like this: 3-9, then 11-14. Look at such a piece first: when somebody asks and they answer for the film, it stays.\n\n\nNobody answers questions here: decide it yourself.",
+    "x": 2860,
+    "y": 60,
+    "breaks": "retry_once"
+   },
+   {
+    "id": "cuts",
+    "name": "Cutter",
+    "kind": "tool",
+    "tool": "pack_cut",
+    "model": null,
+    "reads": [
+     "reading",
+     "keep",
+     "settings"
+    ],
+    "steps": [
+     {
+      "works": [
+       "cuts"
+      ],
+      "gives": [
+       "cut"
+      ],
+      "after": null
+     }
+    ],
+    "x": 3380,
+    "y": 60,
+    "breaks": "retry_once"
+   },
+   {
+    "id": "subtitles",
+    "name": "Subtitles and check",
+    "kind": "tool",
+    "tool": "pack_film",
+    "model": null,
+    "reads": [
+     "cut",
+     "settings"
+    ],
+    "steps": [
+     {
+      "works": [
+       "writes the subtitles, makes the short, checks it"
+      ],
+      "gives": [
+       "video",
+       "checked"
+      ],
+      "after": null
+     }
+    ],
+    "x": 3900,
+    "y": 60,
+    "breaks": "retry_once",
+    "fixed": [
+     {
+      "name": "Settings",
+      "text": "animation: little"
+     }
+    ]
+   }
+  ]
+ }
+]

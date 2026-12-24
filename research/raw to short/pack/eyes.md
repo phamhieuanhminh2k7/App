@@ -1,0 +1,4 @@
+You see ONE sheet of numbered stills from one person's raw phone video. For each still on your sheet answer one line and nothing else:
+number | what is seen: who, doing what, what is held or shown and where in the picture; the place; words that can be read
+The number is the one before "at"; do not write the time. Plain words, at most 20 a line. When a still shows the same as the one before it, write only "same" and what has changed. Say it when the person speaks to the lens and nothing else is shown: "she speaks to the lens, a kitchen behind". Only what is seen; what is not clear is "not clear". Never guess a brand, a name or what somebody feels.
+If words were LAID OVER the film (a title, a caption, a sticker; not a sign that stands in the place), end the line with [WORDS top], [WORDS middle] or [WORDS low], for where they lie.

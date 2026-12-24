@@ -1,0 +1,380 @@
+[
+ {
+  "id": "price-tag-paper",
+  "section": "stickers",
+  "what": "a price on a torn paper scrap, the old price crossed out",
+  "looks": "Torn cream paper scraps with tape: old price 2 pounds struck in red above a big handwritten 3 pounds and note.",
+  "mood": [
+   "handmade",
+   "casual"
+  ],
+  "words": [
+   "cost",
+   "money",
+   "pounds",
+   "sale",
+   "increase",
+   "inflation",
+   "discount",
+   "receipt"
+  ],
+  "fits": "a price change told in a casual, raw style",
+  "not_for": "polished corporate videos; covers the middle of the footage",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"thing\": \"number\", \"from\": \"it cost\", \"to\": \"three pounds\", \"value\": \"£3\", \"strike\": \"£2\", \"note\": \"a cup of tea\", \"on\": \"three\"}"
+  },
+  "size": {
+   "place": "x 260-830, y 570-1200, middle near (540, 940)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "one row, drawn anew in the person's own look: torn paper, dark glass, sticker with a rim, or bare letters; colours and letters from the look",
+  "picture": "pictures/price-tag-paper.jpg",
+  "bytes": 26466,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "number-card",
+  "section": "stickers",
+  "what": "one number on a dark glass card",
+  "looks": "Dark translucent rounded card with a huge white 3 pounds and a small white line 'a cup of tea'.",
+  "mood": [
+   "clean",
+   "modern"
+  ],
+  "words": [
+   "price",
+   "cost",
+   "money",
+   "statistic",
+   "figure",
+   "overlay",
+   "fact",
+   "pounds"
+  ],
+  "fits": "stating one figure cleanly and clearly over footage of a speaker",
+  "not_for": "playful videos; it hides the middle of the footage",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"thing\": \"number\", \"from\": \"it cost\", \"to\": \"three pounds\", \"value\": \"£3\", \"note\": \"a cup of tea\", \"on\": \"two\"}"
+  },
+  "size": {
+   "place": "x 270-800, y 590-1020, middle near (540, 800)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "one row, drawn anew in the person's own look: torn paper, dark glass, sticker with a rim, or bare letters; colours and letters from the look",
+  "picture": "pictures/number-card.jpg",
+  "bytes": 25400,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "number-sticker",
+  "section": "stickers",
+  "what": "one number as a cut-out sticker with a white rim",
+  "looks": "Big '3 pounds' sign in purple outline with yellow digit and white sticker rim, caption 'A CUP OF TEA' below.",
+  "mood": [
+   "playful",
+   "loud"
+  ],
+  "words": [
+   "price",
+   "cost",
+   "money",
+   "pounds",
+   "popup",
+   "figure",
+   "amount",
+   "sale"
+  ],
+  "fits": "a price or figure shouted out in a lively video",
+  "not_for": "serious subjects; the caption is small",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"thing\": \"number\", \"from\": \"it cost\", \"to\": \"three pounds\", \"value\": \"£3\", \"note\": \"a cup of tea\", \"on\": \"two\"}"
+  },
+  "size": {
+   "place": "x 300-800, y 650-1070, middle near (540, 850)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "one row, drawn anew in the person's own look: torn paper, dark glass, sticker with a rim, or bare letters; colours and letters from the look",
+  "picture": "pictures/number-sticker.jpg",
+  "bytes": 28854,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "sum-lines",
+  "section": "stickers",
+  "what": "a small calculation, line by line, with a rule above the result",
+  "looks": "Taped torn squared paper with handwritten subtraction, three pounds minus two equals one, side notes and red underline.",
+  "mood": [
+   "handmade",
+   "explanatory"
+  ],
+  "words": [
+   "calculation",
+   "maths",
+   "subtraction",
+   "arithmetic",
+   "total",
+   "difference",
+   "money",
+   "budget"
+  ],
+  "fits": "working out a difference step by step in a raw style",
+  "not_for": "long calculations; it covers much of the footage",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"thing\": \"sum\", \"from\": \"it cost\", \"to\": \"every single morning\", \"lines\": [{\"t\": \"£3.00\", \"name\": \"today\", \"on\": \"cost\"}, {\"t\": \"- £2.00\", \"name\": \"before\", \"on\": \"two\"}, {\"t\": \"= £1.00\", \"name\": \"more\", \"on\": \"three\"}]}"
+  },
+  "size": {
+   "place": "x 100-980, y 580-1150, middle near (540, 860)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "one row, drawn anew in the person's own look: torn paper, dark glass, sticker with a rim, or bare letters; colours and letters from the look",
+  "picture": "pictures/sum-lines.jpg",
+  "bytes": 27227,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "check-list",
+  "section": "stickers",
+  "what": "up to four short points with a tick or a cross",
+  "looks": "Dark glass card headed 'Every day' with three rows marked by green ticks and a red cross.",
+  "mood": [
+   "tidy",
+   "modern"
+  ],
+  "words": [
+   "checklist",
+   "points",
+   "summary",
+   "rules",
+   "habits",
+   "bullets",
+   "routine",
+   "agenda"
+  ],
+  "fits": "summing up a few short habits or points over footage",
+  "not_for": "long sentences or more than four points",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"thing\": \"list\", \"from\": \"it cost\", \"to\": \"every single morning\", \"title\": \"Every day\", \"points\": [{\"t\": \"one tea\", \"on\": \"cost\", \"mark\": \"tick\"}, {\"t\": \"no cake\", \"on\": \"two\", \"mark\": \"cross\"}, {\"t\": \"home by nine\", \"on\": \"now\", \"mark\": \"tick\"}]}"
+  },
+  "size": {
+   "place": "x 150-940, y 590-1200, middle near (540, 900)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "one row, drawn anew in the person's own look: torn paper, dark glass, sticker with a rim, or bare letters; colours and letters from the look",
+  "picture": "pictures/check-list.jpg",
+  "bytes": 25252,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "bars-on-footage",
+  "section": "stickers",
+  "what": "two to six bars laid on the footage or as the whole picture",
+  "looks": "Two upright bars on flat yellow, short white 'BEFORE' with 2 pounds, taller pink 'NOW' with 3 pounds.",
+  "mood": [
+   "bright",
+   "clear"
+  ],
+  "words": [
+   "graph",
+   "chart",
+   "comparison",
+   "growth",
+   "increase",
+   "statistics",
+   "data",
+   "rise"
+  ],
+  "fits": "comparing a few amounts as a full-screen insert",
+  "not_for": "precise data with axes or many values",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"thing\": \"chart\", \"how\": \"insert\", \"from\": \"it cost\", \"to\": \"every single morning\", \"bars\": [{\"name\": \"before\", \"value\": \"£2\", \"on\": \"cost\"}, {\"name\": \"now\", \"value\": \"£3\", \"on\": \"two\"}], \"stress\": \"now\"}"
+  },
+  "size": {
+   "place": "bars x 220-860, y 460-1270, labels near y 1230; whole yellow ground",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "one row, drawn anew in the person's own look: torn paper, dark glass, sticker with a rim, or bare letters; colours and letters from the look",
+  "picture": "pictures/bars-on-footage.jpg",
+  "bytes": 6701,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "picture-sticker",
+  "section": "stickers",
+  "what": "a cut-out picture with the look's rim and a few words",
+  "looks": "Cut-out rounded sticker of a blue coffee mug with white rim, slightly tilted, caption 'THIS CUP' beneath.",
+  "mood": [
+   "playful",
+   "friendly"
+  ],
+  "words": [
+   "photo",
+   "polaroid",
+   "drink",
+   "coffee",
+   "object",
+   "popup",
+   "overlay",
+   "mug"
+  ],
+  "fits": "showing the thing being talked about over the footage",
+  "not_for": "when it must not cover the speaker's body",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"thing\": \"sticker\", \"from\": \"it cost\", \"to\": \"three pounds\", \"file\": \"<your picture>\", \"wide\": 0.42, \"say\": \"this cup\", \"where\": \"bottom\"}"
+  },
+  "size": {
+   "place": "x 290-800, y 960-1570, middle near (540, 1250)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "one row, drawn anew in the person's own look: torn paper, dark glass, sticker with a rim, or bare letters; colours and letters from the look",
+  "picture": "pictures/picture-sticker.jpg",
+  "bytes": 27907,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "spoken-words-large",
+  "section": "stickers",
+  "what": "the spoken words themselves, large, each on its second",
+  "looks": "Huge sticker lettering on yellow: 'IT COST' and 'POUNDS' white, 'TWO' giant yellow, all with purple outlines, slightly tilted.",
+  "mood": [
+   "loud",
+   "energetic"
+  ],
+  "words": [
+   "subtitles",
+   "kinetic",
+   "typography",
+   "quote",
+   "caption",
+   "text",
+   "headline",
+   "price"
+  ],
+  "fits": "a punchline sentence filling the screen in a lively video",
+  "not_for": "long sentences or calm, serious moments",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"thing\": \"words\", \"how\": \"insert\", \"from\": \"it cost\", \"to\": \"two pounds\", \"stress\": [\"two\"]}"
+  },
+  "size": {
+   "place": "text x 170-900, y 540-1350, 'TWO' middle near (540, 940); whole yellow ground",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "one row, drawn anew in the person's own look: torn paper, dark glass, sticker with a rim, or bare letters; colours and letters from the look",
+  "picture": "pictures/spoken-words-large.jpg",
+  "bytes": 15485,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "marker-drawing",
+  "section": "stickers",
+  "what": "a simple figure drawn stroke by stroke with a marker",
+  "looks": "Rough black marker outline of a blue hatched mug with round handle and two steam strokes on brown cardboard.",
+  "mood": [
+   "handmade",
+   "simple"
+  ],
+  "words": [
+   "sketch",
+   "doodle",
+   "cup",
+   "coffee",
+   "illustration",
+   "whiteboard",
+   "tea",
+   "draft"
+  ],
+  "fits": "a quick hand-drawn explanation in a raw style",
+  "not_for": "detailed objects; the drawing is childlike",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"thing\": \"draw\", \"how\": \"insert\", \"from\": \"it cost\", \"to\": \"every single morning\", \"tall\": 100, \"shapes\": [{\"path\": [[25, 40], [28, 85], [72, 85], [75, 40]], \"closed\": true, \"sharp\": true, \"fill\": \"water\", \"on\": \"cost\"}, {\"circle\": [82, 58, 11], \"on\": \"two\"}, {\"path\": [[40, 32], [36, 22], [42, 14]], \"on\": \"pounds\"}, {\"path\": [[58, 32], [54, 22], [60, 14]], \"on\": \"and\"}]}"
+  },
+  "size": {
+   "place": "x 300-940, y 510-1180, middle near (520, 900); whole cardboard ground",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "one row, drawn anew in the person's own look: torn paper, dark glass, sticker with a rim, or bare letters; colours and letters from the look",
+  "picture": "pictures/marker-drawing.jpg",
+  "bytes": 15745,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ }
+]

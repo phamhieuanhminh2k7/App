@@ -1,6 +1,6 @@
 # CAPTIONS: the spoken words on the film, word by word, in the hand of the look. make.py calls this; nothing here runs by itself.
 #   edit.json "captions": true | false | {"place": "bottom" | "top" | "middle" | 0.7 (height of the middle, 0-1), "avoid": [[x0, y0, x1, y1] 0-1 (, from second, to second)] (words that are burnt into the raw film),
-#                         "insert": "quiet" | "away" (what they do while a thing is the whole picture), "fix": {"heard": "right"}, and any key of the look's own "captions": size, words, lines, stress, ground ...}
+#                         "insert": "quiet" | "away" (what they do while a thing is the whole picture), "fix": {"heard": "right"}, and "underline": [numbers of words] (plain letters only), any key of the look's own "captions": size, words, lines, stress, ground ...}
 # Four KINDS, chosen by the look's "ground" / "style": tape or marker (whole strip at once, crooked, underlined by hand), card (exact, words light up), none + pop (one or two huge words that bounce), shade (phrases that fade).
 from core import *
 from see import SMALL, HARD
@@ -52,7 +52,7 @@ class Captions:
         s.show, s.L = show, show.look; s.o = o = merged(s.L["captions"], settings or {}); s.things = list(things or []); s.rows, s.left, s.kept = [], [], {}; T = show.words; g = o["ground"]
         s.kind = g if g in ("tape", "marker", "card", "shade") else "pop" if o["style"] == "pop" else "none"; s.guard = o.get("guard", True); s.fnt = o.get("font") or (s.L["type"]["loud"] if s.kind == "pop" else s.L["type"]["font"]); s.edge = o["edge"] if s.kind in ("pop", "none") else 0
         if s.guard and s.kind in ("pop", "none"): s.edge = max(s.edge, .08)     # letters that lie bare on a film are not read without a rim
-        s.C = {k: colour(s.L, k) for k in ("text", "edge", "accent", "second", "paper", "ink")}; ix = [i for i, w in enumerate(T) if plain(w["w"]) not in HARD and plain(w["w"])]; s.G = []
+        s.C = {k: colour(s.L, k) for k in ("text", "edge", "accent", "second", "paper", "ink")}; s.C.update({k: colour(s.L, v) for k, v in (o.get("colours") or {}).items()}); ix = [i for i, w in enumerate(T) if plain(w["w"]) not in HARD and plain(w["w"])]; s.G = []
         G = grouped(T, ix, show.joins, int(o["words"]), int(o["max_chars"]), int(o["lines"])) if ix else []; lead = 5 if s.kind == "shade" else 0
         for k, a in enumerate(G):
             q = Group(); q.k, q.ix, q.quiet, q.level, q.at = k, a, False, 0., -9; q.f0 = max(0, show.at(a[0]) - lead); nxt = max(0, show.at(G[k + 1][0]) - lead) if k + 1 < len(G) else show.n; q.f1 = min(nxt, show.at(a[-1], True) + 15, show.n); q.next = q.f1 == nxt and k + 1 < len(G)
@@ -70,7 +70,7 @@ class Captions:
         for t in s.things:
             m = min(q.f1, t.f1) - max(q.f0, t.f0)
             if m <= 0: continue
-            if t.it.get("thing") in ("words", "number"):
+            if t.it.get("thing") in ("words", "number") and not s.o.get("keep"):     # "keep": true = a subtitle never gives way to a number that says the same
                 said = set(); [said.update(plain(x) for x in str(v).split()) for v in s.strings({k: v for k, v in t.it.items() if k not in ("from", "to", "how", "where", "thing", "near", "on", "note on", "strike on", "stress", "size", "file", "start", "hold", "lead", "captions")})]; said = said or {plain(w["w"]) for w in s.show.words[t.a:t.b + 1]}; mine = [plain(s.show.words[i]["w"]) for i in q.ix]; heavy = [p for p in mine if p not in SMALL] or mine
                 if sum(p in said for p in heavy) >= .6 * len(heavy) and m > .4 * (q.f1 - q.f0): s.left.append(f"{q.f0 / FPS:.1f} s \"{' '.join(s.show.words[i]['w'] for i in q.ix)}\" (the thing \"{t.it['thing']}\" shows it)"); return False
             if t.mode == "insert":
@@ -122,7 +122,7 @@ class Captions:
         """where every word of the group stands -> q.W [{t, i, x, y (its foot), f (font), w, seen (box)}], q.w, q.h, q.x"""
         T, o, r = s.show.words, s.o, random.Random(q.k * 13 + 5); up = s.L["type"]["case"]; q.zoom = zoom; pad = {"tape": (34, 14), "marker": (34, 14), "card": (34, 22), "shade": (30, 20)}.get(s.kind, (16, 12)); room = SAFE[2] - SAFE[0] - 2 * pad[0] - 24; words = []
         for n, i in enumerate(q.ix):
-            t = T[i]["w"]; t = re.sub(r"[.,;:]+$", "", t) if s.kind in ("pop", "tape", "marker") and (n == len(q.ix) - 1 or s.kind == "pop") and not t.endswith("...") else t; words.append({"i": i, "t": t.upper() if up == "upper" else t.lower() if up == "lower" else t, "stress": bool(T[i].get("stress")) and not q.quiet and plain(t) not in SMALL})
+            t = T[i]["w"]; t = re.sub(r"[.,;:]+$", "", t) if s.kind in ("pop", "tape", "marker") and (n == len(q.ix) - 1 or s.kind == "pop") and not t.endswith("...") else t; words.append({"i": i, "t": t.upper() if up == "upper" else t.lower() if up == "lower" else t, "stress": (plain(t) in {plain(x) for x in o["only"]} if o.get("only") is not None else bool(T[i].get("stress")) and plain(t) not in SMALL) and not q.quiet})
         size = max(LEAST, o["size"] * zoom * (.86 if q.quiet else 1)); most = max(1, int(o["lines"])) + (s.kind == "pop")
         def measure(size):
             for w in words:
@@ -184,7 +184,9 @@ class Captions:
         return img
     def said(s, q, f): return sum(s.show.at(w["i"]) <= f for w in q.W)
     def draw_card(s, img, q, f):
-        g = s.ground(img, q, f, 9.); v = min(255, int(q.under / 16 + 1) * 16); n = s.said(q, f) if s.o["unspoken"] != "full" else len(q.W); hide = s.o["unspoken"] == "none"
+        if s.o.get("solid"): g = 1.; q.under = 0.                                # the box is always whole: nothing shines through
+        else: g = s.ground(img, q, f, 9.)
+        v = min(255, int(q.under / 16 + 1) * 16); n = s.said(q, f) if s.o["unspoken"] != "full" else len(q.W); hide = s.o["unspoken"] == "none"
         def make():
             z = 2; c = Image.new("L", (int(q.w * z), int(q.h * z)), 0); ImageDraw.Draw(c).rounded_rectangle([0, 0, q.w * z - 1, q.h * z - 1], s.L["surface"]["corner"] * z * .8, fill=int(255 * g)); a = np.zeros((int(q.h), int(q.w), 4), np.uint8); a[..., :3] = s.C["edge"]; a[..., 3] = np.array(c.resize((int(q.w), int(q.h)), Image.LANCZOS)); im = Image.fromarray(a); ImageDraw.Draw(im).rounded_rectangle([0, 0, int(q.w) - 1, int(q.h) - 1], s.L["surface"]["corner"] * .8, outline=(*mixed(s.C["edge"], s.C["text"], .3), 210), width=2); under = float(light(mixed((v, v, v), s.C["edge"], g)))
             for k, w in enumerate(q.W):
@@ -196,9 +198,13 @@ class Captions:
         g = s.ground(img, q, f, 7.5); m = 130                                   # the shade reaches further than the words and has no edge
         def make():
             w, h = int(q.w + 2 * m), int(q.h + 2 * m); c = np.zeros((h // 4, w // 4), np.float32); cv2.rectangle(c, (m // 4 - 11, m // 4 - 7), (w // 4 - m // 4 + 11, h // 4 - m // 4 + 7), 1., -1); c = cv2.resize(cv2.GaussianBlur(c, (0, 0), 7), (w, h), interpolation=cv2.INTER_CUBIC); a = np.zeros((h, w, 4), np.uint8); a[..., :3] = s.C["edge"]; a[..., 3] = np.clip(c * 255 * min(1, g * 1.04), 0, 255); im = Image.fromarray(a)
-            for t in q.W: s.write(im, {**t, "x": t["x"] + m, "y": t["y"] + m}, mixed(s.C["text"], s.C["accent"], .6) if t["stress"] else s.C["text"])
+            for t in q.W: s.write(im, {**t, "x": t["x"] + m, "y": t["y"] + m}, mixed(s.C["text"], s.C["accent"], .6) if t["stress"] and s.o["stress"] != "underline" else s.C["text"])
             return np.array(im)
         n = q.f1 - q.f0; k = ease((f - q.f0 + 1) / min(9, max(2, n * .3)), "sine") if q.f0 else 1.; k = min(k, ease((q.f1 - f) / min(6 if q.next else 10, max(2, n * .25)), "sine")); s.stick(img, s.once(q, ("shade", g), make), q.x - m, q.y - m, k)
+        if s.o["stress"] == "underline":                                        # one line of a pen under the stressed word, drawn while it is said; it stays with the words
+            for j, w in enumerate(q.W):
+                if w["stress"] and f >= s.show.at(w["i"]):
+                    u = clamp((f - s.show.at(w["i"]) + 1) / 9); y = w["y"] + q.size * .2; p = np.zeros((int(q.size), int(w["w"]) + 60, 4), np.uint8); p[..., :3] = s.C["accent"]; stroke(p, hand([(30, q.size * .42), (30 + w["w"] * .55, q.size * .3), (30 + w["w"] + 8, q.size * .36)], s.L, q.k * 5 + j, 0, wobble=2.5), s.C["accent"], max(5, q.size * .1), u, s.L, q.k); paste(img, p, q.x + w["x"] - 30, q.y + y - q.size * .1, k)
     def strip(s, q, b, n):
         """a torn piece of tape, or one broad stroke of a marker, under a line -> mask 0-1, colour"""
         r = np.random.default_rng(q.k * 31 + n * 7 + 1); w, h = int(q.w0), int(q.h0); x0, y0, x1, y1 = b[0] - 28, b[1] - 6, b[2] + 28, b[3] + 6; m = np.zeros((h, w), np.uint8); t = s.L["surface"]["torn"] or 5; dx = r.uniform(-6, 6, 2) if len(q.lines) > 1 else (0, 0); x0, x1 = max(1, x0 + dx[0]), min(w - 2, x1 + dx[1]); y0, y1 = max(1, y0), min(h - 2, y1)
@@ -233,3 +239,5 @@ class Captions:
             if (q.k, *name, "a") not in s.kept: s.kept[(q.k, *name, "a")] = one(k)
             a = s.kept[(q.k, *name, "a")]; moving = i < 13 and o["style"] == "pop"; tilt = q.turn + ((4 if k % 2 else -4) * math.exp(-i / 3.) if moving else 0); z = min(1.12, (.45 + .55 * ease((i + 2) / 14, "bounce") if moving else 1.) * (.6 + .4 * go))
             s.fly(img, a, cx, cy, z, tilt, min(1., (i + 2) / 3 if moving else 1.) * go)
+            if w["i"] in (o.get("underline") or []) and (i := f - max(q.f0, min(s.show.at(w["i"]), q.f1 - 24))) >= 0:      # ONE word underlined by hand, drawn while it is said, and seen for 0.8 s (sooner, when the subtitle goes sooner) ("underline": [numbers of words])
+                b = [q.x + w["seen"][0], q.y + w["seen"][1], q.x + w["seen"][2], q.y + w["seen"][3]]; lay = blank(int(b[2] - b[0]) + 60, 60); n = len(lay[0]); P = [(22, 32), (n * .45, 27), (n - 22, 22)]; stroke(lay, hand(P, s.L, w["i"], 0, wobble=3), s.C["accent"], max(6, q.size * .12), clamp((tick(s.L, i) + 3) / 9), s.L, w["i"]); paste(img, lay, b[0] - 30, b[3] - 24, go)

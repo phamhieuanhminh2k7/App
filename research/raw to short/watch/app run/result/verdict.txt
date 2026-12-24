@@ -1,0 +1,32 @@
+RULES
+A1 dog or the wanted thing in every picture: broken at 17.5.
+A2 1 to 6 words, no full stop: kept.
+A3 ends on a verdict or rest: kept in words (28.5), weak in picture.
+A4 words low or beside her, not on her eyes: eyes stay clear, but the placement is broken at 0.5, 4.5, 18.5 and 28.5.
+A5 one look of letters: kept.
+N1 no explaining voice: cannot be seen.
+N2 no human face as subject: kept.
+N3 no 'follow me' or 'wait for it': kept in the written lines, speech cannot be judged.
+N4 no arrow or ring: kept.
+N5 no melting join: cannot be seen from one still a second.
+P1 dog's own thought: used once (18.5).
+P2 count for a game: not used, and no check-in is visible in the stills.
+P3 name in the first second: kept.
+P4 dry second thought after a rule: not used.
+
+WORDS NOBODY SAID
+MOXXI'S WALK: she would write it.
+VERY BUSY HERE: she might, as dry understatement, but it is vague and the least like her.
+IS THAT MY STICK: she would, as Moxxi's thought, but only with the stick in view.
+ALL SNIFFED: she might write it after real sniffing that ends; here it feels put on.
+
+ORDER WITHOUT WORDS
+Only partly clear. It reads as a dog walking over wood chips and then down a slope, with no visible turn or result. The weakest second is 17.5.
+
+MARKS
+The short: 4 out of 10. How much of her is left: 5 out of 10. The raw picture and the restraint are hers, but the small event and the payoff that carry her videos are missing.
+- 17.5 s, The dog is gone and no stick is clearly the subject, so this breaks A1 and is the weakest second. -> Cut this second, or start the piece where Moxxi and the stick are both in frame.
+- 18.5 s, The line asks about a stick that the stills at 18.5 and 19.5 do not clearly show, over a blurred, half-cropped head. -> Put the line on a frame where the stick can be seen, or drop it.
+- 4.5 s, The lines sit high in the frame above her (also at 0.5, 18.5 and 28.5), not low or beside her as A4 asks. -> Move all lines low or beside the dog, clear of her eyes.
+- 28.5 s, The small teal lines get lost on the wood chips, and ALL SNIFFED is barely readable. -> Make the three small lines clearly larger, with the same letters and edge.
+- 29.5 s, ALL SNIFFED is a verdict the picture does not earn, and the last still looks like the middle of the walk. -> End on a visible rest or a look back at the camera, and put the verdict there.

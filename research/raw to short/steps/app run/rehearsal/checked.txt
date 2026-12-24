@@ -1,0 +1,20 @@
+short 8c36b982.mp4 (calm): 9 faults, 6 to look at
+FAULT   too little: 0 moves, things and turns = 0 a minute; the look "calm" wants 2 to 10
+FAULT   6.40 s: the join cuts into the word "this" or its last sound: the voice is only 1 dB under its usual level right beside it; wanted is 17
+FAULT   9.23 s: the join cuts into the word "Look" or its last sound: the voice is only 3 dB under its usual level right beside it; wanted is 17
+FAULT   10.23 s: the join cuts into the word "go." or its last sound: the voice is only 9 dB under its usual level right beside it; wanted is 17
+FAULT   13.07 s: the join cuts into the word "minutes" or its last sound: the voice is only 3 dB under its usual level right beside it; wanted is 17
+FAULT   32.8 s to 33.3 s: the picture stands still (0.5 s) and no freeze was planned
+FAULT   35.63 s: the join cuts into the word "I" or its last sound: the voice is only -4 dB under its usual level right beside it; wanted is 17
+FAULT   37.73 s: the join cuts into the word "Now" or its last sound: the voice is only 1 dB under its usual level right beside it; wanted is 17
+FAULT   45.30 s: the join cuts into the word "minutes" or its last sound: the voice is only 1 dB under its usual level right beside it; wanted is 17
+LOOK AT 5.43 s: the join is not in silence (no word is written there: a noise, a breath, or a word that was not heard): the voice is only 12 dB under its usual level right beside it; wanted is 17
+LOOK AT 16.13 s: the join is not in silence (near "we"): the voice is only 14 dB under its usual level right beside it; wanted is 17
+LOOK AT 34.7 s to 35.3 s: the picture stands still (0.5 s); the raw film itself stands there
+LOOK AT 41.8 to 43.1 s: 1.3 s of silence
+LOOK AT 43.43 s: the join is not in silence (near "let"): the voice is only 14 dB under its usual level right beside it; wanted is 17
+LOOK AT 57.00 s: the join is not in silence (near "delicious"): the voice is only 14 dB under its usual level right beside it; wanted is 17
+ok      58.3 s long
+ok      40 captions: inside the safe area, contrast 7.0 or more, letters 43 px high or more
+ok      nothing lies on a face (31 of 292 looked-at pictures show one)
+NUMBERS long: 58.3; looked for faces: 292; face found: 31; captions: 40; contrast, worst: 7.0; contrast, usual: 7.1; lowest letters px: 43; caption words a second, usual: 3.3; captions change their height: 0; seconds with nothing: [0, 1, 2, 3, 6, 7, 11, 12, 14, 15, 18, 19, 21, 23, 24, 25, 26, 27, 29, 30, 32, 33, 34, 36, 38, 39, 40, 44, 46, 48, 52, 53, 55]; longest stretch with nothing: 5.9; events: 0; events a minute: 0.0; cuts one sees: 25; share of inserts: 0.0; peak dB: -0.4; samples at the top: 0; talk level dB: -21.2; joins: 27; joins not in silence: 11; silences over 1 s: [[41.8, 43.1]]; loudness LUFS: -20.2

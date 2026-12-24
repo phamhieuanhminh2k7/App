@@ -13,7 +13,7 @@ def table(ch, png):
             R = [r for r in S["rows"] if r["video"] == v and r["model"] == m]
             for n, r in enumerate(R):
                 ok = r["right"] and r["part right"]; c = "#1F8A4C" if ok else "#C9392B"; d.ellipse([x + n * 34, y + 8, x + 24 + n * 34, y + 32], fill=c)
-            bad = [N.get(r["said"], "none") + ("" if r["part right"] else " (part wrong)") for r in R if not (r["right"] and r["part right"])]
+            bad = [("+ Words, wrongly" if r["right"] else N.get(r["said"], "none")) for r in R if not (r["right"] and r["part right"])]
             if bad: d.text((x + 34 * len(R) + 8, y + 7), bad[0][:22], font=F(20), fill="#C9392B")
     y = 226 + len(V) * rh + 16; d.text((40, y), "Right", font=F(27, True), fill="#1B1B1F")
     for x, m in zip(X[1:], M):
@@ -31,7 +31,7 @@ def side(ref, sheet, w, across, gap, top, out, title, n=12):
     while y + h + top <= S.height + 4:
         B += [S.crop((i * (w + gap), y + top, i * (w + gap) + w, y + top + h)) for i in range(across)]; y += h + top + (gap if top == 0 else 0)
     B = [b for b in B if max(b.resize((8, 8)).convert("L").getextrema()) > 40]; pick = lambda L: [L[round(i * (len(L) - 1) / (n - 1))] for i in range(n)]; tw, th = 236, 420; im = Image.new("RGB", (n // 2 * (tw + 8) * 2 + 40, 2 * (th + 70) + 90), "white"); d = ImageDraw.Draw(im); d.text((20, 16), title, font=F(34, True), fill="#1B1B1F")
-    for r, (L, t) in enumerate(((pick(A), "The video that was shown"), (pick(B), "Made by the workflow the app built from it, from other footage of the same person"))):
+    for r, (L, t) in enumerate(((pick(A), sys.argv[10] if len(sys.argv) > 10 else "The video that was shown"), (pick(B), "Made by the workflow the app built from it, from other footage of the same person"))):
         y = 80 + r * (th + 70); d.text((20, y), t, font=F(26), fill="#444"); [im.paste(p.resize((tw, th), Image.LANCZOS), (20 + k * (tw + 8), y + 42)) for k, p in enumerate(L)]
     im.save(out, quality=88); print(out, len(A), len(B))
 if __name__ == "__main__":

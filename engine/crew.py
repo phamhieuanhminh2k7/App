@@ -159,7 +159,7 @@ class Worker:
         dollars, use = self.settled[0], dict(self.settled[1])
         for p in self.parts.values():
             u = p["use"]; out = u.get("output_tokens", 0) if p["whole"] else max(u.get("output_tokens", 0), p["letters"] // 4)      # while it writes only its letters are known
-            dollars += diary.worth({p["model"]: {"inputTokens": u.get("input_tokens", 0), "cacheCreationInputTokens": u.get("cache_creation_input_tokens", 0), "cacheReadInputTokens": u.get("cache_read_input_tokens", 0), "outputTokens": out}})
+            dollars += diary.worth({p["model"]: {"inputTokens": u.get("input_tokens", 0), "cacheCreationInputTokens": u.get("cache_creation_input_tokens", 0), "cacheReadInputTokens": u.get("cache_read_input_tokens", 0), "outputTokens": out}}, one=True)
             use["new"] += u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0); use["read"] += u.get("cache_read_input_tokens", 0); use["out"] += out
         self.worth, self.use = dollars, use
     def close(self):

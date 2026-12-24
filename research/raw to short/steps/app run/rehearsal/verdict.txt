@@ -1,0 +1,5 @@
+## beside_1 = short 8c36b982.beside.jpg
+stand-in
+
+## checked_2 = short 8c36b982.check.jpg
+stand-in

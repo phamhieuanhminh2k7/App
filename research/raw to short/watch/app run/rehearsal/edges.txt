@@ -1,0 +1,27 @@
+## fine_1 = piece 1.jpg
+IN: as planned
+OUT: as planned
+MOMENTS: 147.4 | she runs to the camera | yes
+WORDS: none
+PLACE: middle
+
+## fine_2 = piece 2.jpg
+IN: as planned
+OUT: as planned
+MOMENTS: 147.4 | she runs to the camera | yes
+WORDS: none
+PLACE: middle
+
+## fine_3 = piece 3.jpg
+IN: as planned
+OUT: as planned
+MOMENTS: 147.4 | she runs to the camera | yes
+WORDS: none
+PLACE: middle
+
+## fine_4 = piece 4.jpg
+IN: as planned
+OUT: as planned
+MOMENTS: 147.4 | she runs to the camera | yes
+WORDS: none
+PLACE: middle

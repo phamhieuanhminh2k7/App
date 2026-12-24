@@ -61,7 +61,7 @@ function general(to: HTMLElement) {
 function models(to: HTMLElement) {
   const n = field("leadset", "Name of the assistant", String(door().lead ?? "Lead"), name => hand({ do: "lead", name })); n.maxLength = 24;
   group(to, "Assistant", row("Name", n), row("Model", choose([["sonnet", "Sonnet 5.6"], ["opus", "Opus 5.6"]], S.lead_model || "sonnet", v => void change("lead_model", v))));
-  group(to, "Agents", row("Model of a new agent", choose([["sonnet", "Sonnet 5.6"], ["opus", "Opus 5.6"]], S.agent_model || "opus", v => void change("agent_model", v), t => `Model of a new agent: ${t}`)));
+  group(to, "Agents", row("Model of a new agent", choose([["haiku", "Haiku 5.5"], ["sonnet", "Sonnet 5.6"], ["opus", "Opus 5.6"]], S.agent_model || "opus", v => void change("agent_model", v), t => `Model of a new agent: ${t}`)));
 }
 /** where the key file lies and whether it is there: its content never comes to a page */
 function voice(to: HTMLElement) {

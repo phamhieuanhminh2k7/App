@@ -17,3 +17,6 @@
 | **Colour signs** | The shown video had fish and berry emoji in its notes, another a warning sign: the letters came out as empty boxes | Left out, and told | No tool draws them |
 | **"Numbers bigger" where there are no numbers** | The sentence was tried on a workflow that shows no numbers. It changed nothing and asked whether the subtitles were meant | This is right behaviour, found by luck | |
 | **Everybody waits for one PC** | see `HOW FAST.md`: the waiting was far longer than the work | measured apart from the work | |
+| **An hour of waiting for an import** | The program that prepares the test footage waited 56 minutes in the line and stopped at once: a library lay in another folder | Afterwards every program was started once on made-up pictures before it queued | |
+| **A wish passes after its one correction** | One clip stood for 1.0 s where 1.2 is the least. The film was made and the check says "left out, not done", though the clip IS in the film | nothing | The sentence is wrong: it should say "kept, too short" |
+| **A place that is right in one picture** | "Boxes 14% from the top" is true for his videos. In the new footage he stands larger, and they lie on his forehead | nothing | A place should move away from a face; the older subtitles of the app do that |

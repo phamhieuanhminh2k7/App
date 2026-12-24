@@ -1,0 +1,1304 @@
+[
+ {
+  "id": "hold-pencil",
+  "looks": "Smiling brown-haired cartoon man in red shirt, facing slightly right; a yellow pencil lies slanted across his torso, outside both hands.",
+  "mood": [
+   "cheerful"
+  ],
+  "words": [
+   "writing",
+   "writer",
+   "student",
+   "drawing",
+   "homework",
+   "author",
+   "school"
+  ],
+  "fits": "Showing someone about to write, draw or study.",
+  "not_for": "Any close look: the pencil is not in his hand.",
+  "place": "stands on y 1600, 1050 high, face near (540, 770)",
+  "refuse": "The pencil is not held: it floats stuck on his chest and belly, both hands empty, so it looks broken."
+ },
+ {
+  "id": "hold-umbrella",
+  "looks": "Small calm cartoon man in red shirt, facing right, under a wide purple umbrella whose dark pole runs behind his shoulder down to his hip.",
+  "mood": [
+   "calm",
+   "protected"
+  ],
+  "words": [
+   "rain",
+   "shelter",
+   "cover",
+   "weather",
+   "protection",
+   "insurance",
+   "shield",
+   "rainy"
+  ],
+  "fits": "Rain, shelter, being protected or insured against something.",
+  "not_for": "Close face acting: canopy hides his forehead; grip is unclear.",
+  "place": "stands on y 1320, 850 high with umbrella, face near (540, 860)",
+  "refuse": ""
+ },
+ {
+  "id": "meadow-day",
+  "looks": "Bright green meadow with grass tufts, layered pine hills, blue sky, yellow sun upper middle, white cloud right, dark leaf branch top right.",
+  "mood": [
+   "cheerful",
+   "fresh"
+  ],
+  "words": [
+   "field",
+   "outdoors",
+   "countryside",
+   "nature",
+   "spring",
+   "sunny",
+   "grass",
+   "park"
+  ],
+  "fits": "Any happy outdoor scene where an actor stands on grass.",
+  "not_for": "Indoor, city, night or gloomy moments.",
+  "place": "actor stands on grass around y 1450 to 1700, open middle; sun near (490, 360)",
+  "refuse": ""
+ },
+ {
+  "id": "house-in-summer",
+  "looks": "Sunny meadow with a small red-roofed cream house at right; below it the soil is cut open with stones and a pink worm.",
+  "mood": [
+   "cheerful",
+   "curious"
+  ],
+  "words": [
+   "cottage",
+   "home",
+   "soil",
+   "countryside",
+   "garden",
+   "earthworm",
+   "ground",
+   "sunny"
+  ],
+  "fits": "Home in the country, or what lies under a house and garden.",
+  "not_for": "Stories needing a large house or plain solid ground below.",
+  "place": "house near (840, 1240); room for actor on grass left, feet near y 1380; soil below y 1500",
+  "refuse": ""
+ },
+ {
+  "id": "meadow-evening",
+  "looks": "Meadow and pine hills under a purple-to-orange sky, pale pink cloud, plum leaves and grass in front; sun almost hidden behind a hill.",
+  "mood": [
+   "warm",
+   "peaceful"
+  ],
+  "words": [
+   "dusk",
+   "sundown",
+   "twilight",
+   "goodbye",
+   "ending",
+   "countryside",
+   "orange",
+   "nostalgia"
+  ],
+  "fits": "Endings, evenings, farewells and quiet thoughtful moments spent outdoors.",
+  "not_for": "Noon, morning energy, or when a visible sun is needed.",
+  "place": "actor stands on grass around y 1450 to 1700, open middle; sky free above y 900",
+  "refuse": ""
+ },
+ {
+  "id": "house-at-night",
+  "looks": "Dark blue starry sky with full moon; a small house with one lit window at right, cut soil with stones and worm below.",
+  "mood": [
+   "quiet",
+   "cosy"
+  ],
+  "words": [
+   "moonlight",
+   "sleep",
+   "evening",
+   "cottage",
+   "home",
+   "stars",
+   "dark",
+   "countryside"
+  ],
+  "fits": "Night, sleep, being at home late, things happening underground.",
+  "not_for": "Daytime scenes; dark items would vanish against it.",
+  "place": "moon near (390, 470); house near (840, 1240); actor feet near y 1380 left",
+  "refuse": ""
+ },
+ {
+  "id": "winter-snow",
+  "looks": "White snowfield with grass tufts and pale pine hills, falling flakes, blue sky with bright sun, a thin bare curved branch top right.",
+  "mood": [
+   "crisp",
+   "cold"
+  ],
+  "words": [
+   "cold",
+   "december",
+   "christmas",
+   "frost",
+   "season",
+   "ice",
+   "chill",
+   "flakes"
+  ],
+  "fits": "Winter, cold weather, holidays, the turn of the year.",
+  "not_for": "Grim blizzards; sunny blue sky keeps it cheerful.",
+  "place": "actor stands on snow around y 1500 to 1750, open middle; sun near (490, 360)",
+  "refuse": ""
+ },
+ {
+  "id": "autumn-meadow",
+  "looks": "Tan-brown meadow with grass tufts, muted green pine hills, blue sky, yellow sun, white cloud, dark green leaf branch top right.",
+  "mood": [
+   "mild",
+   "dry"
+  ],
+  "words": [
+   "fall",
+   "harvest",
+   "field",
+   "savanna",
+   "dry",
+   "october",
+   "countryside",
+   "drought"
+  ],
+  "fits": "Autumn, harvest time, or a scene on dry open land outdoors.",
+  "not_for": "Vivid autumn mood: leaves and hills stay green.",
+  "place": "actor stands on field around y 1450 to 1700, open middle; sun near (610, 380)",
+  "refuse": ""
+ },
+ {
+  "id": "city-street",
+  "looks": "Row of orange, yellow, pink and green buildings with striped awnings, pavement, grey road with dashed line, dark street lamp left, sun.",
+  "mood": [
+   "lively",
+   "cheerful"
+  ],
+  "words": [
+   "town",
+   "shops",
+   "downtown",
+   "urban",
+   "road",
+   "buildings",
+   "neighbourhood",
+   "commute"
+  ],
+  "fits": "Town life, shopping, work, travel on an ordinary day.",
+  "not_for": "Nature, indoor scenes, or a busy crowded metropolis.",
+  "place": "actor on pavement near y 1280 or on road y 1700; buildings between y 450 and 1280",
+  "refuse": ""
+ },
+ {
+  "id": "city-street-night",
+  "looks": "Dark street with lit yellow windows, moon, glowing street lamp at left, a red car with headlight entering at the lower left edge.",
+  "mood": [
+   "quiet",
+   "urban"
+  ],
+  "words": [
+   "town",
+   "downtown",
+   "traffic",
+   "evening",
+   "headlights",
+   "urban",
+   "nightlife",
+   "road"
+  ],
+  "fits": "Late work, night in town, coming home, city after dark.",
+  "not_for": "Daytime; car is half outside the frame in this still.",
+  "place": "lamp light near (150, 400); road room y 1500 to 1900; car near (80, 1720)",
+  "refuse": ""
+ },
+ {
+  "id": "underground",
+  "looks": "Meadow and pine hills on the upper third; below, a large cross-section of brown soil with grey stones and one pink worm.",
+  "mood": [
+   "curious"
+  ],
+  "words": [
+   "soil",
+   "earth",
+   "roots",
+   "cutaway",
+   "geology",
+   "buried",
+   "dirt",
+   "below"
+  ],
+  "fits": "Explaining roots, pipes, burrows, fossils or anything buried.",
+  "not_for": "Scenes that stay above ground; little sky room.",
+  "place": "ground line y 780; free soil from y 850 to 1600 for drawings; worm near (840, 1650)",
+  "refuse": ""
+ },
+ {
+  "id": "underwater",
+  "looks": "Turquoise water with slanting light beams, bubbles, small faint fish, sandy floor with stones, pink coral, yellow starfish and seaweed.",
+  "mood": [
+   "calm",
+   "fresh"
+  ],
+  "words": [
+   "ocean",
+   "sea",
+   "aquarium",
+   "diving",
+   "reef",
+   "swimming",
+   "marine",
+   "beach"
+  ],
+  "fits": "Sea life, swimming, diving, anything about the ocean.",
+  "not_for": "Deep danger or darkness; fish are barely visible.",
+  "place": "open water y 200 to 1400 for actors; sand floor from y 1580",
+  "refuse": ""
+ },
+ {
+  "id": "deep-sea",
+  "looks": "Dark navy water with faint light beams, bubbles, dim fish, shadowy rocks, sandy floor with stone, coral, starfish and seaweed.",
+  "mood": [
+   "mysterious",
+   "quiet"
+  ],
+  "words": [
+   "ocean",
+   "abyss",
+   "depth",
+   "diving",
+   "trench",
+   "marine",
+   "darkness",
+   "pressure"
+  ],
+  "fits": "Ocean depths, mystery, sinking, what lies far below.",
+  "not_for": "Truly lightless abyss: beams and sand stay visible.",
+  "place": "open water y 200 to 1500; floor from y 1620",
+  "refuse": ""
+ },
+ {
+  "id": "space-over-planet",
+  "looks": "Purple-navy starry sky with a small ringed pink planet upper left and the curved blue edge of a big planet at the bottom.",
+  "mood": [
+   "vast",
+   "calm"
+  ],
+  "words": [
+   "universe",
+   "galaxy",
+   "cosmos",
+   "orbit",
+   "astronomy",
+   "stars",
+   "saturn",
+   "astronaut"
+  ],
+  "fits": "Space, big scale, orbit, ideas far above the earth.",
+  "not_for": "Ground action; bottom globe has no continents.",
+  "place": "ringed planet near (230, 470); free space y 600 to 1500; globe top y 1530",
+  "refuse": ""
+ },
+ {
+  "id": "space-over-moon",
+  "looks": "Starry purple sky with ringed pink planet and the earth, above a grey cratered moon surface filling the lower third.",
+  "mood": [
+   "vast",
+   "quiet"
+  ],
+  "words": [
+   "lunar",
+   "astronaut",
+   "cosmos",
+   "universe",
+   "craters",
+   "earth",
+   "rocket",
+   "landing"
+  ],
+  "fits": "Moon landing, looking back at earth, space exploration.",
+  "not_for": "Stories on other planets; earth is large and prominent.",
+  "place": "earth near (800, 640); actor stands on moon around y 1550 to 1750",
+  "refuse": ""
+ },
+ {
+  "id": "living-room-day",
+  "looks": "Cream living room with red-curtained window, framed picture, bookshelf, floor lamp, blue oval rug, grey armchair corner and green plant.",
+  "mood": [
+   "cosy",
+   "bright"
+  ],
+  "words": [
+   "home",
+   "lounge",
+   "apartment",
+   "indoors",
+   "sofa",
+   "house",
+   "family",
+   "relaxing"
+  ],
+  "fits": "Everyday home scenes, talking, reading, a normal day indoors.",
+  "not_for": "Outdoors, offices; lower corners are taken by furniture.",
+  "place": "actor stands on rug around y 1400, between x 200 and 850",
+  "refuse": ""
+ },
+ {
+  "id": "living-room-lamp",
+  "looks": "The same living room dimmed blue-grey, moon in the window, the floor lamp casting a warm cone of light at right.",
+  "mood": [
+   "cosy",
+   "quiet"
+  ],
+  "words": [
+   "evening",
+   "night",
+   "home",
+   "lounge",
+   "relaxing",
+   "bedtime",
+   "indoors",
+   "late"
+  ],
+  "fits": "Late evening at home, someone thinking alone or winding down.",
+  "not_for": "Dark-clothed actors at left would get lost.",
+  "place": "lamp near (970, 850); actor on rug around y 1400, best right of middle",
+  "refuse": ""
+ },
+ {
+  "id": "kitchen",
+  "looks": "Kitchen with window, teal cupboards, sink, stove with red pot, open stocked fridge at right, checkered floor, fruit bowl in front.",
+  "mood": [
+   "homely",
+   "bright"
+  ],
+  "words": [
+   "cooking",
+   "food",
+   "home",
+   "meal",
+   "chef",
+   "recipe",
+   "fruit",
+   "groceries"
+  ],
+  "fits": "Cooking, eating, storing food, or an ordinary morning at home.",
+  "not_for": "Restaurant scenes; right edge and lower left are crowded.",
+  "place": "actor stands on floor around y 1600, x 300 to 750; fridge near (1000, 950)",
+  "refuse": ""
+ },
+ {
+  "id": "kitchen-table",
+  "looks": "Kitchen behind a near wooden table with blue dotted cloth; window, teal cupboards, red hanging lamp, closed white fridge at right.",
+  "mood": [
+   "homely"
+  ],
+  "words": [
+   "cooking",
+   "counter",
+   "meal",
+   "breakfast",
+   "food",
+   "dining",
+   "recipe",
+   "tabletop"
+  ],
+  "fits": "Showing food or an object on the table, talking over a meal.",
+  "not_for": "Full-body actors: table hides the lower part.",
+  "place": "table top near y 1220, free above it for an item around (540, 1100)",
+  "refuse": ""
+ },
+ {
+  "id": "paper-sheet",
+  "looks": "Cream squared paper taped on a wooden desk, handwritten title 'how it works' underlined red, pencil, eraser and steaming red mug below.",
+  "mood": [
+   "studious",
+   "tidy"
+  ],
+  "words": [
+   "notebook",
+   "explanation",
+   "diagram",
+   "lesson",
+   "notes",
+   "study",
+   "desk",
+   "sketch"
+  ],
+  "fits": "Explaining steps or a mechanism with drawings added on top.",
+  "not_for": "Videos needing another title or a non-English one, if fixed.",
+  "place": "free area x 80 to 1000, y 280 to 1300; title near (540, 160)",
+  "refuse": ""
+ },
+ {
+  "id": "school-board",
+  "looks": "Green squared chalkboard with wooden frame on a desk, white title 'how it works', pencil, eraser and steaming red mug below.",
+  "mood": [
+   "studious"
+  ],
+  "words": [
+   "chalkboard",
+   "blackboard",
+   "lesson",
+   "classroom",
+   "teaching",
+   "diagram",
+   "explanation",
+   "teacher"
+  ],
+  "fits": "Teaching moments, lessons and diagrams drawn in light colours.",
+  "not_for": "Dark drawings; the built-in title may not suit.",
+  "place": "free area x 80 to 1000, y 280 to 1300; title near (540, 160)",
+  "refuse": ""
+ },
+ {
+  "id": "inside-blood-vessel",
+  "looks": "Red tunnel of darkening rings seen head on, many red blood cells scattered and shrinking towards the dark centre.",
+  "mood": [
+   "intense",
+   "scientific"
+  ],
+  "words": [
+   "artery",
+   "vein",
+   "circulation",
+   "body",
+   "medical",
+   "health",
+   "biology",
+   "cells"
+  ],
+  "fits": "Blood flow, health, medicine, a journey inside the body.",
+  "not_for": "Squeamish or gentle moments; no actor ground.",
+  "place": "whole picture; centre of tunnel near (540, 800)",
+  "refuse": ""
+ },
+ {
+  "id": "house",
+  "looks": "Cream house with red triangular roof, round attic window, blue door, square window, brick chimney with faint smoke, front view.",
+  "mood": [
+   "homely",
+   "friendly"
+  ],
+  "words": [
+   "home",
+   "building",
+   "cottage",
+   "property",
+   "mortgage",
+   "family",
+   "rent",
+   "estate"
+  ],
+  "fits": "Home, housing, property, family, or the place where someone lives.",
+  "not_for": "Apartments, modern buildings; smoke is hardly visible.",
+  "place": "stands on y 1290, 750 high, centre near (540, 1000)",
+  "refuse": ""
+ },
+ {
+  "id": "car",
+  "looks": "Red sedan in side view with light blue windows, dark wheels with grey spokes, yellow headlight, front pointing right.",
+  "mood": [
+   "friendly"
+  ],
+  "words": [
+   "automobile",
+   "vehicle",
+   "driving",
+   "sedan",
+   "traffic",
+   "transport",
+   "travel",
+   "commute"
+  ],
+  "fits": "Driving, travel, transport, buying or owning a vehicle.",
+  "not_for": "Leftward travel without mirroring; trucks or sports cars.",
+  "place": "stands on y 1290, 430 high, centre near (540, 1070)",
+  "refuse": ""
+ },
+ {
+  "id": "phone",
+  "looks": "Upright dark navy smartphone with blue screen showing 9:41 and six small coloured app squares.",
+  "mood": [
+   "modern",
+   "neutral"
+  ],
+  "words": [
+   "mobile",
+   "smartphone",
+   "app",
+   "screen",
+   "cellphone",
+   "device",
+   "call",
+   "technology"
+  ],
+  "fits": "Apps, messages, social media, anything done on a phone.",
+  "not_for": "Showing real screen content; the icons are blank squares.",
+  "place": "stands on y 1290, 780 high, centre near (540, 900)",
+  "refuse": ""
+ },
+ {
+  "id": "cup",
+  "looks": "Big blue mug of brown drink with handle on the right and three white wavy steam lines above.",
+  "mood": [
+   "cosy",
+   "warm"
+  ],
+  "words": [
+   "coffee",
+   "tea",
+   "mug",
+   "drink",
+   "morning",
+   "break",
+   "hot",
+   "caffeine"
+  ],
+  "fits": "Morning routine, a break, coffee or tea, something hot.",
+  "not_for": "Cold drinks; white steam is faint on pale sky.",
+  "place": "stands on y 1290, mug 650 high plus steam, centre near (540, 1050)",
+  "refuse": ""
+ },
+ {
+  "id": "book",
+  "looks": "Open cream book with red cover edge and grey lines standing in for text, filling the whole width.",
+  "mood": [
+   "studious"
+  ],
+  "words": [
+   "reading",
+   "pages",
+   "story",
+   "study",
+   "library",
+   "novel",
+   "learning",
+   "knowledge"
+  ],
+  "fits": "Reading, studying, telling stories, or facts taken from a source.",
+  "not_for": "Close reading; its outer edges leave the frame.",
+  "place": "stands on y 1280, 750 high, centre near (540, 1000)",
+  "refuse": "Cut off: the book's left and right edges run out of the picture."
+ },
+ {
+  "id": "lamp",
+  "looks": "Table lamp with peach shade, gold stem and oval base, soft yellow glow and light cone around it.",
+  "mood": [
+   "cosy",
+   "warm"
+  ],
+  "words": [
+   "light",
+   "desk",
+   "bedside",
+   "evening",
+   "study",
+   "glow",
+   "shade",
+   "furniture"
+  ],
+  "fits": "Evening, studying, a warm indoor detail, light switched on.",
+  "not_for": "Bright outdoor scenes where its glow looks washed out.",
+  "place": "stands on y 1290, 770 high, centre near (540, 950)",
+  "refuse": ""
+ },
+ {
+  "id": "window",
+  "looks": "Cream-framed window with thick dark-edged cross bars, showing blue sky, sun, cloud and green hills.",
+  "mood": [
+   "bright",
+   "calm"
+  ],
+  "words": [
+   "view",
+   "outside",
+   "daylight",
+   "pane",
+   "glass",
+   "indoors",
+   "frame",
+   "weather"
+  ],
+  "fits": "Looking outside, time of day, fresh air, a new view.",
+  "not_for": "Standing alone outdoors; it needs a wall behind.",
+  "place": "stands on y 1290, 770 high, centre near (540, 950)",
+  "refuse": ""
+ },
+ {
+  "id": "bulb",
+  "looks": "Glowing yellow light bulb with orange filament, grey screw base and short yellow rays around the top.",
+  "mood": [
+   "bright",
+   "inspired"
+  ],
+  "words": [
+   "idea",
+   "light",
+   "invention",
+   "electricity",
+   "insight",
+   "genius",
+   "energy",
+   "solution"
+  ],
+  "fits": "A new idea, a solution, electricity or light.",
+  "not_for": "Modern LED topics or a switched-off state here.",
+  "place": "stands on y 1290, 960 high with rays, centre near (540, 900)",
+  "refuse": ""
+ },
+ {
+  "id": "clock",
+  "looks": "Red alarm clock with two yellow bells, dark legs and cream face; hands show seven o'clock, one red.",
+  "mood": [
+   "urgent",
+   "friendly"
+  ],
+  "words": [
+   "time",
+   "wake",
+   "morning",
+   "deadline",
+   "schedule",
+   "hour",
+   "timer",
+   "early"
+  ],
+  "fits": "Waking up, deadlines, time passing, or keeping to a daily schedule.",
+  "not_for": "Precise digital times or silent stopwatch counting.",
+  "place": "stands on y 1290, 800 high, face near (540, 920)",
+  "refuse": ""
+ },
+ {
+  "id": "battery",
+  "looks": "White upright battery with grey cap, lightning bolt and yellow charge filling its bottom third.",
+  "mood": [
+   "low",
+   "neutral"
+  ],
+  "words": [
+   "charge",
+   "energy",
+   "power",
+   "tired",
+   "drain",
+   "level",
+   "electricity",
+   "recharge"
+  ],
+  "fits": "Low energy, tiredness, charging, or power that is running down.",
+  "not_for": "Showing a full or dead battery with this yellow level.",
+  "place": "stands on y 1290, 780 high, centre near (540, 970)",
+  "refuse": ""
+ },
+ {
+  "id": "magnifier",
+  "looks": "Magnifying glass with yellow rim, pale blue lens and brown handle pointing down to the right.",
+  "mood": [
+   "curious"
+  ],
+  "words": [
+   "search",
+   "zoom",
+   "inspect",
+   "detective",
+   "investigate",
+   "find",
+   "research",
+   "examine"
+  ],
+  "fits": "Searching, checking closely, investigating, or finding one small detail.",
+  "not_for": "Showing anything enlarged: the lens is empty.",
+  "place": "rests on y 1290, 840 high, lens centre near (430, 780)",
+  "refuse": ""
+ },
+ {
+  "id": "heart",
+  "looks": "Red anatomical-style heart with highlight, dark vein line, blue vessels and a red arch on top.",
+  "mood": [
+   "scientific",
+   "alive"
+  ],
+  "words": [
+   "organ",
+   "cardiac",
+   "pulse",
+   "health",
+   "medical",
+   "anatomy",
+   "circulation",
+   "body"
+  ],
+  "fits": "Health, heartbeat, medicine, or explaining how the body works.",
+  "not_for": "Romance, or exact medical teaching of chambers.",
+  "place": "rests on y 1290, 880 high, centre near (540, 950)",
+  "refuse": ""
+ },
+ {
+  "id": "brain",
+  "looks": "Pink brain in side view with darker wrinkle lines, small striped lower lobe and a stem pointing down.",
+  "mood": [
+   "thoughtful",
+   "scientific"
+  ],
+  "words": [
+   "mind",
+   "thinking",
+   "memory",
+   "intelligence",
+   "neuron",
+   "psychology",
+   "head",
+   "learning"
+  ],
+  "fits": "Thinking, memory, learning, psychology, or anything about the mind.",
+  "not_for": "Naming brain regions; stem pokes onto the ground.",
+  "place": "rests on y 1340, 840 high, centre near (540, 900)",
+  "refuse": ""
+ },
+ {
+  "id": "lungs",
+  "looks": "Two pink lungs with darker shaded sides, joined by a white windpipe branching into each.",
+  "mood": [
+   "scientific",
+   "calm"
+  ],
+  "words": [
+   "breathing",
+   "breath",
+   "air",
+   "respiration",
+   "organ",
+   "health",
+   "smoking",
+   "oxygen"
+  ],
+  "fits": "Breathing, air quality, smoking, exercise and health of the body.",
+  "not_for": "Detailed medical anatomy of the airways.",
+  "place": "rests on y 1280, 800 high, centre near (540, 970)",
+  "refuse": ""
+ },
+ {
+  "id": "fridge",
+  "looks": "Small white fridge with magnets; lower part lit yellow showing food on shelves, no door leaf visible there.",
+  "mood": [
+   "homely"
+  ],
+  "words": [
+   "refrigerator",
+   "freezer",
+   "food",
+   "storage",
+   "cold",
+   "groceries",
+   "appliance",
+   "snack"
+  ],
+  "fits": "Food storage, leftovers, snacks, or keeping something cold at home.",
+  "not_for": "Showing a door swinging; open door is not drawn.",
+  "place": "stands on y 1290, 780 high, centre near (540, 940)",
+  "refuse": ""
+ },
+ {
+  "id": "plant",
+  "looks": "Green leafy stem with five leaves in an orange terracotta pot, front view.",
+  "mood": [
+   "fresh",
+   "hopeful"
+  ],
+  "words": [
+   "growth",
+   "sprout",
+   "flowerpot",
+   "gardening",
+   "nature",
+   "houseplant",
+   "progress",
+   "seedling"
+  ],
+  "fits": "Growth, progress, gardening, or patiently caring for something small.",
+  "not_for": "Flowers, crops or large trees.",
+  "place": "stands on y 1290, 910 high, centre near (540, 950)",
+  "refuse": ""
+ },
+ {
+  "id": "thermometer",
+  "looks": "White thermometer with dark tick marks and dusky red liquid filled about two thirds up.",
+  "mood": [
+   "neutral"
+  ],
+  "words": [
+   "temperature",
+   "heat",
+   "fever",
+   "weather",
+   "degrees",
+   "warm",
+   "sick",
+   "measure"
+  ],
+  "fits": "Temperature rising, heat, fever, or a talk about climate.",
+  "not_for": "Reading exact degrees: no numbers on it.",
+  "place": "stands on y 1290, 780 high, centre near (540, 960)",
+  "refuse": ""
+ },
+ {
+  "id": "bottle",
+  "looks": "Clear bottle with red cap, filled about two thirds with blue water, one white shine line.",
+  "mood": [
+   "fresh",
+   "clean"
+  ],
+  "words": [
+   "drink",
+   "hydration",
+   "liquid",
+   "plastic",
+   "beverage",
+   "thirst",
+   "container",
+   "refill"
+  ],
+  "fits": "Drinking water, hydration, liquid amounts, or talk of plastic waste.",
+  "not_for": "Wine, soda or branded drinks.",
+  "place": "stands on y 1290, 780 high, centre near (540, 950)",
+  "refuse": ""
+ },
+ {
+  "id": "earth-ball",
+  "looks": "Round blue globe with green land patches, white polar cap, dark diagonal shadow band and two pale cloud streaks.",
+  "mood": [
+   "global",
+   "calm"
+  ],
+  "words": [
+   "world",
+   "planet",
+   "globe",
+   "global",
+   "climate",
+   "map",
+   "international",
+   "environment"
+  ],
+  "fits": "Worldwide topics, the planet, climate, or travel between far places.",
+  "not_for": "Geography: continents are only vague blobs.",
+  "place": "rests on y 1290, 780 high, centre near (540, 900)",
+  "refuse": ""
+ },
+ {
+  "id": "pot",
+  "looks": "Wide red cooking pot with grey lid, dark knob and side handles, faint round steam puffs above.",
+  "mood": [
+   "homely",
+   "warm"
+  ],
+  "words": [
+   "cooking",
+   "saucepan",
+   "stew",
+   "soup",
+   "boil",
+   "kitchen",
+   "recipe",
+   "meal"
+  ],
+  "fits": "Cooking, boiling, making soup, or something slowly brewing on the stove.",
+  "not_for": "Frying; side handles leave the frame.",
+  "place": "stands on y 1290, 700 high, centre near (540, 1070)",
+  "refuse": "Cut off: both side handles run out of the picture's edges."
+ },
+ {
+  "id": "cloud",
+  "looks": "Plain white puffy cloud with thin dark outline and flat bottom, sitting on the ground strip.",
+  "mood": [
+   "light",
+   "gentle"
+  ],
+  "words": [
+   "sky",
+   "weather",
+   "fluffy",
+   "overcast",
+   "storage",
+   "dream",
+   "air",
+   "softness"
+  ],
+  "fits": "Weather, open sky, daydreams, or storing things online somewhere.",
+  "not_for": "Storms or rain; it has no drops or grey.",
+  "place": "rests on y 1290, 440 high, centre near (540, 1070)",
+  "refuse": ""
+ },
+ {
+  "id": "bed",
+  "looks": "Side view of a brown wooden bed with white pillow at left and blue blanket, empty.",
+  "mood": [
+   "restful"
+  ],
+  "words": [
+   "sleep",
+   "bedroom",
+   "rest",
+   "nap",
+   "night",
+   "tired",
+   "mattress",
+   "dream"
+  ],
+  "fits": "Sleep, rest, illness, bedtime, or waking up in the morning.",
+  "not_for": "Showing a sleeper without adding one.",
+  "place": "stands on y 1290, 400 high, centre near (540, 1110)",
+  "refuse": ""
+ },
+ {
+  "id": "heart-plain",
+  "looks": "Big glossy red heart shape with darker right edge and one pale highlight.",
+  "mood": [
+   "loving",
+   "warm"
+  ],
+  "words": [
+   "romance",
+   "like",
+   "affection",
+   "valentine",
+   "favourite",
+   "care",
+   "passion",
+   "relationship"
+  ],
+  "fits": "Love, liking, caring, naming favourites, or asking for a like.",
+  "not_for": "Medical talk about the real organ.",
+  "place": "rests on y 1290, 610 high, centre near (540, 990)",
+  "refuse": ""
+ },
+ {
+  "id": "crate",
+  "looks": "Tan box with a pale vertical tape strip and one lid line, looking like a cardboard parcel.",
+  "mood": [
+   "plain"
+  ],
+  "words": [
+   "package",
+   "parcel",
+   "cardboard",
+   "delivery",
+   "shipping",
+   "storage",
+   "container",
+   "carton"
+  ],
+  "fits": "Deliveries, packages, moving house, or putting things into storage.",
+  "not_for": "A real wooden crate: no planks or grain.",
+  "place": "stands on y 1290, 560 high, centre near (540, 1000)",
+  "refuse": ""
+ },
+ {
+  "id": "notepad",
+  "looks": "Tilted cream notepad with red top binding and four blue lines of writing.",
+  "mood": [
+   "tidy"
+  ],
+  "words": [
+   "notes",
+   "list",
+   "memo",
+   "checklist",
+   "writing",
+   "todo",
+   "plan",
+   "paper"
+  ],
+  "fits": "Lists, notes, plans, or anything that gets written down to remember.",
+  "not_for": "Showing readable text or ticked boxes.",
+  "place": "floats, centre near (540, 850), 720 high",
+  "refuse": ""
+ },
+ {
+  "id": "pencil",
+  "looks": "Slanted yellow pencil with pink eraser at upper left and sharpened tip pointing down right.",
+  "mood": [
+   "neutral"
+  ],
+  "words": [
+   "writing",
+   "drawing",
+   "school",
+   "edit",
+   "sketch",
+   "stationery",
+   "homework",
+   "draft"
+  ],
+  "fits": "Writing, drawing, editing, homework, or anything to do with school.",
+  "not_for": "Standing on ground: it floats at a slant.",
+  "place": "floats, centre near (540, 1000), 620 high",
+  "refuse": ""
+ },
+ {
+  "id": "umbrella",
+  "looks": "Large open purple umbrella with scalloped edge, straight dark pole without a curved handle.",
+  "mood": [
+   "protective"
+  ],
+  "words": [
+   "rain",
+   "shelter",
+   "cover",
+   "protection",
+   "weather",
+   "shield",
+   "insurance",
+   "parasol"
+  ],
+  "fits": "Rain, shelter, protection, or one thing that covers many others.",
+  "not_for": "Holding it needs care: no hook handle.",
+  "place": "pole foot on y 1390, 1030 high, canopy centre near (540, 570)",
+  "refuse": ""
+ },
+ {
+  "id": "sun",
+  "looks": "Yellow sun with orange shaded side, dark outline and short uneven rays on a blue gradient sky.",
+  "mood": [
+   "cheerful",
+   "warm"
+  ],
+  "words": [
+   "sunny",
+   "summer",
+   "weather",
+   "daylight",
+   "morning",
+   "heat",
+   "solar",
+   "bright"
+  ],
+  "fits": "Good weather, a new morning, summer days, or solar energy.",
+  "not_for": "Night, or laying over footage: it brings its sky.",
+  "place": "centre near (540, 800), 700 across with rays; blue sky fills picture",
+  "refuse": ""
+ },
+ {
+  "id": "raindrop",
+  "looks": "Single blue teardrop with darker right side and a small white highlight.",
+  "mood": [
+   "clean",
+   "fresh"
+  ],
+  "words": [
+   "water",
+   "liquid",
+   "tear",
+   "rain",
+   "droplet",
+   "hydration",
+   "moisture",
+   "leak"
+  ],
+  "fits": "Water, one drop, a leak, a tear, humidity.",
+  "not_for": "Falling rain; one large still drop only.",
+  "place": "centre near (540, 960), 700 high",
+  "refuse": ""
+ },
+ {
+  "id": "snowflake",
+  "looks": "Large white six-armed snowflake with forked tips, centred on a plain blue gradient.",
+  "mood": [
+   "crisp",
+   "cold"
+  ],
+  "words": [
+   "winter",
+   "frost",
+   "ice",
+   "cold",
+   "christmas",
+   "freezing",
+   "frozen",
+   "december"
+  ],
+  "fits": "Cold, winter, freezing things, or titles for the holiday season.",
+  "not_for": "Over footage unaided: it brings a blue ground.",
+  "place": "centre near (540, 940), 620 across",
+  "refuse": ""
+ },
+ {
+  "id": "snowfall",
+  "looks": "Many small white dots of different sizes scattered over a blue gradient sky.",
+  "mood": [
+   "quiet",
+   "cold"
+  ],
+  "words": [
+   "winter",
+   "flakes",
+   "blizzard",
+   "christmas",
+   "weather",
+   "cold",
+   "december",
+   "flurry"
+  ],
+  "fits": "A winter layer or a calm snowy interlude.",
+  "not_for": "A heavy storm; still frame reads as plain dots.",
+  "place": "whole picture",
+  "refuse": ""
+ },
+ {
+  "id": "rainfall",
+  "looks": "Very thin faint pale blue slanted streaks scattered over a grey-blue gradient background.",
+  "mood": [
+   "gloomy"
+  ],
+  "words": [
+   "downpour",
+   "drizzle",
+   "storm",
+   "weather",
+   "wet",
+   "shower",
+   "pour",
+   "sad"
+  ],
+  "fits": "A sad or rainy interlude, or setting a bad weather mood.",
+  "not_for": "Small screens: streaks are barely visible.",
+  "place": "whole picture",
+  "refuse": ""
+ },
+ {
+  "id": "tree-round",
+  "looks": "Tree with lumpy round dark green crown, pale leaf spots, brown trunk and a flat shadow.",
+  "mood": [
+   "calm",
+   "fresh"
+  ],
+  "words": [
+   "oak",
+   "forest",
+   "nature",
+   "park",
+   "summer",
+   "garden",
+   "environment",
+   "growth"
+  ],
+  "fits": "Outdoor scenery, nature, growth, or a walk in the park.",
+  "not_for": "Winter or a specific species.",
+  "place": "stands on y 1310, 950 high, crown centre near (540, 790)",
+  "refuse": ""
+ },
+ {
+  "id": "tree-pine-snow",
+  "looks": "Three-tier green pine with white snow caps, short brown trunk and a flat shadow.",
+  "mood": [
+   "wintry",
+   "calm"
+  ],
+  "words": [
+   "fir",
+   "evergreen",
+   "christmas",
+   "winter",
+   "forest",
+   "conifer",
+   "holiday",
+   "cold"
+  ],
+  "fits": "Winter scenes, the holiday season, mountains, or cold forests.",
+  "not_for": "Summer scenes; it is very simple and flat.",
+  "place": "stands on y 1310, 850 high, centre near (540, 940)",
+  "refuse": ""
+ },
+ {
+  "id": "tree-with-face",
+  "looks": "Broad green-crowned tree with a small smiling face with two eyes on its brown trunk.",
+  "mood": [
+   "friendly",
+   "happy"
+  ],
+  "words": [
+   "character",
+   "nature",
+   "oak",
+   "talking",
+   "mascot",
+   "spring",
+   "summer",
+   "alive"
+  ],
+  "fits": "A tree as a character that reacts or explains.",
+  "not_for": "Small screens: the face is tiny.",
+  "place": "stands on y 1310, 1050 high, face near (540, 1030)",
+  "refuse": ""
+ },
+ {
+  "id": "tree-in-autumn",
+  "looks": "Broad tree with full orange crown, pale leaf spots and dark brown trunk, no face.",
+  "mood": [
+   "warm",
+   "mellow"
+  ],
+  "words": [
+   "fall",
+   "october",
+   "harvest",
+   "foliage",
+   "season",
+   "oak",
+   "leaves",
+   "nature"
+  ],
+  "fits": "Autumn, the change of season, or showing that time passes.",
+  "not_for": "Falling leaves: none are loose.",
+  "place": "stands on y 1310, 1050 high, crown centre near (540, 750)",
+  "refuse": ""
+ },
+ {
+  "id": "tree-bare-winter",
+  "looks": "Leafless brown tree with forked branches that carry thin white strips of snow.",
+  "mood": [
+   "bleak",
+   "cold"
+  ],
+  "words": [
+   "lifeless",
+   "leafless",
+   "dormant",
+   "dead",
+   "branches",
+   "frost",
+   "december",
+   "season"
+  ],
+  "fits": "Winter, loss, dormancy, before and after with leafy tree.",
+  "not_for": "Cheerful moments; snow strips sit a bit loosely.",
+  "place": "stands on y 1310, 900 high, centre near (540, 880)",
+  "refuse": ""
+ },
+ {
+  "id": "root",
+  "looks": "Plain brown soil filling the picture, with only a thin tan branching root peeking in at the top right.",
+  "mood": [
+   "plain"
+  ],
+  "words": [
+   "underground",
+   "soil",
+   "growth",
+   "foundation",
+   "plant",
+   "earth",
+   "origin"
+  ],
+  "fits": "Nothing as it is; the root is hardly in view.",
+  "not_for": "Any shot about roots: it is nearly all empty soil.",
+  "place": "root near (900, 120), only top right corner",
+  "refuse": "Cut off: the root lies mostly above the frame; the picture is almost only empty brown."
+ }
+]

@@ -1,0 +1,1261 @@
+[
+ {
+  "id": "person-short-hair",
+  "looks": "Cartoon adult, short brown hair, red long-sleeved top, navy trousers, wide friendly smile, rosy cheeks, turned slightly right.",
+  "mood": [
+   "happy",
+   "friendly"
+  ],
+  "words": [
+   "man",
+   "guy",
+   "adult",
+   "male",
+   "someone",
+   "customer",
+   "narrator"
+  ],
+  "fits": "a plain everyday main figure who introduces or reacts",
+  "not_for": "when a child, a specific job or a detailed person is needed",
+  "place": "stands on y 1320, 730 high, face near (540, 750)",
+  "refuse": ""
+ },
+ {
+  "id": "person-long-hair-dress",
+  "looks": "Cartoon adult with long black hair, brown skin, short blue dress, bare legs, gentle smile, facing slightly right.",
+  "mood": [
+   "happy",
+   "gentle"
+  ],
+  "words": [
+   "woman",
+   "female",
+   "lady",
+   "girl",
+   "adult",
+   "mother",
+   "customer"
+  ],
+  "fits": "a woman as the main figure or second character in a story",
+  "not_for": "arms blend into the dress colour; reads young, not elderly",
+  "place": "stands on y 1320, 730 high, face near (540, 755)",
+  "refuse": ""
+ },
+ {
+  "id": "person-older-bun-glasses",
+  "looks": "Small older figure, grey bun, round black glasses, purple top, navy trousers, calm face, facing forward.",
+  "mood": [
+   "calm",
+   "kind"
+  ],
+  "words": [
+   "grandmother",
+   "granny",
+   "elderly",
+   "senior",
+   "retired",
+   "teacher",
+   "librarian"
+  ],
+  "fits": "a grandparent or experienced person in an explanation",
+  "not_for": "glasses cover the mouth, so it reads like a moustache up close",
+  "place": "stands on y 1320, 750 high, face near (540, 760)",
+  "refuse": ""
+ },
+ {
+  "id": "person-curly",
+  "looks": "Cartoon adult, dark curly hair, brown skin, yellow short-sleeved shirt, navy trousers, open laughing mouth, facing forward.",
+  "mood": [
+   "joyful",
+   "lively"
+  ],
+  "words": [
+   "adult",
+   "afro",
+   "excited",
+   "youth",
+   "friend",
+   "cheerful",
+   "customer"
+  ],
+  "fits": "an enthusiastic character welcoming good news or a result",
+  "not_for": "serious or sad moments, since the mouth is wide open",
+  "place": "stands on y 1320, 780 high, face near (540, 750)",
+  "refuse": ""
+ },
+ {
+  "id": "person-bald-coat",
+  "looks": "Bald cartoon adult, open dark green coat over white shirt, navy trousers, narrowed eyes, confident smirk.",
+  "mood": [
+   "proud",
+   "confident"
+  ],
+  "words": [
+   "man",
+   "boss",
+   "professor",
+   "uncle",
+   "expert",
+   "manager",
+   "scientist"
+  ],
+  "fits": "an expert, boss or confident character presenting something",
+  "not_for": "innocent or warm moments; the smirk reads sly",
+  "place": "stands on y 1320, 710 high, face near (540, 755)",
+  "refuse": ""
+ },
+ {
+  "id": "person-hiker-pack",
+  "looks": "Person in blue bobble cap, red striped scarf, blue jacket, orange backpack, navy trousers, smiling and facing right.",
+  "mood": [
+   "happy",
+   "adventurous"
+  ],
+  "words": [
+   "backpacker",
+   "traveller",
+   "winter",
+   "tourist",
+   "explorer",
+   "trekker",
+   "student"
+  ],
+  "fits": "journeys, winter days, outdoor trips or walking to school",
+  "not_for": "warm weather or indoor scenes",
+  "place": "stands on y 1320, 820 high, face near (600, 750)",
+  "refuse": ""
+ },
+ {
+  "id": "living-thing",
+  "looks": "Blue water drop with smiling face, thin blue arms with white gloves, thin legs with red shoes.",
+  "mood": [
+   "cheerful",
+   "cute"
+  ],
+  "words": [
+   "droplet",
+   "mascot",
+   "rain",
+   "liquid",
+   "personified",
+   "buddy",
+   "hydration"
+  ],
+  "fits": "a drop or object as a friendly talking guide",
+  "not_for": "realistic science pictures; thin arms float slightly off the body",
+  "place": "stands on y 1320, 620 high, face near (540, 950)",
+  "refuse": ""
+ },
+ {
+  "id": "dog-standing",
+  "looks": "Orange-tan dog with cream belly, brown floppy ears, big head, smiling, standing side-on facing right.",
+  "mood": [
+   "happy",
+   "friendly"
+  ],
+  "words": [
+   "puppy",
+   "pet",
+   "hound",
+   "canine",
+   "animal",
+   "companion",
+   "mutt"
+  ],
+  "fits": "a pet in a home or park scene looking pleased",
+  "not_for": "running or barking moments; legs look like bent tubes",
+  "place": "stands on y 1320, 520 high, face near (830, 960)",
+  "refuse": ""
+ },
+ {
+  "id": "dog-sitting",
+  "looks": "Orange-tan dog with brown floppy ears sitting on its haunches, chest raised, half-closed eyes, facing right.",
+  "mood": [
+   "calm",
+   "patient"
+  ],
+  "words": [
+   "puppy",
+   "pet",
+   "hound",
+   "canine",
+   "waiting",
+   "obedient",
+   "animal"
+  ],
+  "fits": "a dog waiting, listening or resting beside someone",
+  "not_for": "excited moments; stretched long body looks somewhat odd",
+  "place": "stands on y 1320, 610 high, face near (850, 900)",
+  "refuse": ""
+ },
+ {
+  "id": "cat",
+  "looks": "Grey cat with pale belly, pointed pink-lined ears, curled upright tail, mild face, standing side-on facing right.",
+  "mood": [
+   "calm",
+   "neutral"
+  ],
+  "words": [
+   "kitten",
+   "kitty",
+   "feline",
+   "pet",
+   "animal",
+   "tabby",
+   "mouser"
+  ],
+  "fits": "an ordinary pet cat standing in a home or street",
+  "not_for": "jumping or hunting; face is close to the dog's",
+  "place": "stands on y 1320, 510 high, face near (810, 1000)",
+  "refuse": ""
+ },
+ {
+  "id": "cat-asleep",
+  "looks": "Grey cat lying flat, head down on paws, eyes closed, tail curled up behind, facing right.",
+  "mood": [
+   "sleepy",
+   "peaceful"
+  ],
+  "words": [
+   "kitten",
+   "feline",
+   "nap",
+   "resting",
+   "dozing",
+   "pet",
+   "night"
+  ],
+  "fits": "night, rest, quiet or a lazy moment with a pet",
+  "not_for": "alert, playful or very active moments",
+  "place": "lies on y 1320, 350 high, face near (830, 1150)",
+  "refuse": ""
+ },
+ {
+  "id": "bear",
+  "looks": "Large brown bear with tan belly, round ears, big head, neutral eyes, standing on four legs facing right.",
+  "mood": [
+   "calm",
+   "neutral"
+  ],
+  "words": [
+   "grizzly",
+   "animal",
+   "wildlife",
+   "forest",
+   "beast",
+   "mammal",
+   "hibernation"
+  ],
+  "fits": "forest, nature or wildlife scenes with a harmless bear",
+  "not_for": "danger or attack scenes; it looks mild",
+  "place": "stands on y 1320, 650 high, face near (900, 950)",
+  "refuse": ""
+ },
+ {
+  "id": "bear-angry",
+  "looks": "Brown bear on four legs facing left, slanted brows and small frown, looking sorry rather than fierce.",
+  "mood": [
+   "sad",
+   "worried"
+  ],
+  "words": [
+   "grizzly",
+   "animal",
+   "wildlife",
+   "unhappy",
+   "forest",
+   "beast",
+   "upset"
+  ],
+  "fits": "showing an unhappy or troubled bear in the woods",
+  "not_for": "any threat or anger; the face reads as sad",
+  "place": "stands on y 1320, 670 high, face near (220, 940)",
+  "refuse": "The angry bear looks sad and timid, so as an angry bear it cannot be recognised."
+ },
+ {
+  "id": "fox",
+  "looks": "Orange fox with white belly and muzzle, pointed ears, bushy raised tail, small smile, facing right.",
+  "mood": [
+   "sly",
+   "content"
+  ],
+  "words": [
+   "vixen",
+   "wildlife",
+   "forest",
+   "animal",
+   "clever",
+   "cunning",
+   "woodland"
+  ],
+  "fits": "forest tales or a clever character in animal form",
+  "not_for": "hunting action; legs are the same tubes as other animals",
+  "place": "stands on y 1320, 500 high, face near (830, 1020)",
+  "refuse": ""
+ },
+ {
+  "id": "bird-flying",
+  "looks": "Small blue bird with cream belly and orange beak, one wing swung down, in mid-air facing right.",
+  "mood": [
+   "light",
+   "cheerful"
+  ],
+  "words": [
+   "sparrow",
+   "flight",
+   "sky",
+   "wings",
+   "bluebird",
+   "tweet",
+   "freedom"
+  ],
+  "fits": "sky scenes, a flying messenger or an idea of freedom",
+  "not_for": "long flights seen close; reads stiff as a still",
+  "place": "in the air, centre (500, 650), 450 high, eye near (640, 480)",
+  "refuse": ""
+ },
+ {
+  "id": "bird-sitting",
+  "looks": "Plump blue bird with cream belly, orange beak and thin orange legs, wing folded, standing facing right.",
+  "mood": [
+   "calm",
+   "cute"
+  ],
+  "words": [
+   "sparrow",
+   "bluebird",
+   "perched",
+   "tweet",
+   "robin",
+   "animal",
+   "garden"
+  ],
+  "fits": "garden, spring or a small observer in a scene",
+  "not_for": "perching on a branch without moving its feet down",
+  "place": "stands on y 1320, 470 high, eye near (670, 920)",
+  "refuse": ""
+ },
+ {
+  "id": "germ",
+  "looks": "Round green blob with dark stalked knobs all round, spots, angry brows and frowning mouth.",
+  "mood": [
+   "angry",
+   "nasty"
+  ],
+  "words": [
+   "virus",
+   "bacteria",
+   "microbe",
+   "disease",
+   "infection",
+   "illness",
+   "pathogen"
+  ],
+  "fits": "sickness, hygiene or infection explained as a villain",
+  "not_for": "accurate biology or friendly microbes",
+  "place": "floats with centre (540, 950), 700 wide, face near (540, 930)",
+  "refuse": ""
+ },
+ {
+  "id": "molecule",
+  "looks": "Large smiling blue ball with two white half-hidden balls low at its sides.",
+  "mood": [
+   "happy",
+   "cute"
+  ],
+  "words": [
+   "bond",
+   "atom",
+   "chemistry",
+   "compound",
+   "science",
+   "h2o",
+   "particle"
+  ],
+  "fits": "a friendly round particle in a simple science explanation",
+  "not_for": "teaching structure; the small balls are mostly hidden",
+  "place": "floats centre (540, 900), 640 wide, face near (540, 850)",
+  "refuse": "The two small balls hide behind the large one and read as ears or clouds, not as a water molecule."
+ },
+ {
+  "id": "wave",
+  "looks": "Man in red top raising one open hand high, smiling, facing slightly right.",
+  "mood": [
+   "happy",
+   "friendly"
+  ],
+  "words": [
+   "hello",
+   "greeting",
+   "goodbye",
+   "hi",
+   "welcome",
+   "bye",
+   "gesture"
+  ],
+  "fits": "openings or endings, greeting someone who arrives or leaves",
+  "not_for": "serious, angry or very sad moments",
+  "place": "stands on y 1320, 730 high, face near (540, 750), hand at (750, 670)",
+  "refuse": ""
+ },
+ {
+  "id": "point-at",
+  "looks": "Man in red top stretching one arm up to the right with finger extended, mild smile.",
+  "mood": [
+   "calm",
+   "attentive"
+  ],
+  "words": [
+   "indicate",
+   "show",
+   "direct",
+   "there",
+   "gesture",
+   "presenter",
+   "highlight"
+  ],
+  "fits": "drawing attention to a label, object or number at the upper right",
+  "not_for": "targets on the left; he looks at the viewer, not the target",
+  "place": "stands on y 1320, 730 high, face near (540, 750), fingertip at (860, 720)",
+  "refuse": ""
+ },
+ {
+  "id": "shrug",
+  "looks": "Man with both open hands spread out at the sides, worried brows and small frown.",
+  "mood": [
+   "unsure",
+   "puzzled"
+  ],
+  "words": [
+   "unknown",
+   "dunno",
+   "confused",
+   "whatever",
+   "doubt",
+   "question",
+   "uncertain"
+  ],
+  "fits": "asking an open question, or saying nobody knows the answer",
+  "not_for": "giving a firm or confident answer",
+  "place": "stands on y 1320, 720 high, face near (540, 750), hands 250 to 850 wide",
+  "refuse": ""
+ },
+ {
+  "id": "shiver",
+  "looks": "Man hugging both arms across his chest, knees slightly bent, worried brows, mouth open.",
+  "mood": [
+   "cold",
+   "uneasy"
+  ],
+  "words": [
+   "freezing",
+   "chilly",
+   "winter",
+   "trembling",
+   "afraid",
+   "hug",
+   "frost"
+  ],
+  "fits": "cold weather or unease, ideally with movement and snow",
+  "not_for": "as a still without cold surroundings it reads as fright",
+  "place": "stands on y 1320, 720 high, face near (560, 760)",
+  "refuse": ""
+ },
+ {
+  "id": "think",
+  "looks": "Man with a finger to his chin, other arm across the body, one brow raised.",
+  "mood": [
+   "thoughtful",
+   "doubtful"
+  ],
+  "words": [
+   "wonder",
+   "ponder",
+   "consider",
+   "question",
+   "decide",
+   "idea",
+   "hmm"
+  ],
+  "fits": "a question being weighed carefully before an answer is given",
+  "not_for": "moments of quick action or joy",
+  "place": "stands on y 1320, 730 high, face near (540, 750)",
+  "refuse": ""
+ },
+ {
+  "id": "hands-on-hips",
+  "looks": "Man with both hands on hips, elbows out, narrowed eyes and smug smile.",
+  "mood": [
+   "proud",
+   "confident"
+  ],
+  "words": [
+   "pride",
+   "boast",
+   "satisfied",
+   "ready",
+   "akimbo",
+   "winner",
+   "sassy"
+  ],
+  "fits": "showing success, a finished job or a very confident claim",
+  "not_for": "humble, shy or sad moments",
+  "place": "stands on y 1320, 730 high, face near (540, 750)",
+  "refuse": ""
+ },
+ {
+  "id": "cheer",
+  "looks": "Man with both open hands raised beside his head, mouth wide open in joy.",
+  "mood": [
+   "joyful",
+   "excited"
+  ],
+  "words": [
+   "hooray",
+   "celebrate",
+   "victory",
+   "win",
+   "yay",
+   "success",
+   "party"
+  ],
+  "fits": "celebrating a win, good news or a finally finished goal",
+  "not_for": "calm explanations or bad news",
+  "place": "stands on y 1320, 720 high, face near (540, 750)",
+  "refuse": ""
+ },
+ {
+  "id": "carry-crate",
+  "looks": "Man holding a tan taped box in front of him at chest height, mild smile, facing right.",
+  "mood": [
+   "calm",
+   "busy"
+  ],
+  "words": [
+   "parcel",
+   "package",
+   "delivery",
+   "moving",
+   "cargo",
+   "haul",
+   "shipping"
+  ],
+  "fits": "deliveries, moving house, warehouse work or bringing in stock",
+  "not_for": "heavy strain; he shows no effort",
+  "place": "stands on y 1320, 720 high, box centre (700, 980), face near (510, 750)",
+  "refuse": ""
+ },
+ {
+  "id": "crouch",
+  "looks": "Man squatting low and bent forward, one hand reaching to the ground, worried face.",
+  "mood": [
+   "worried",
+   "careful"
+  ],
+  "words": [
+   "squat",
+   "kneel",
+   "bend",
+   "search",
+   "pick",
+   "hide",
+   "inspect"
+  ],
+  "fits": "looking at or picking up something on the ground",
+  "not_for": "standing talk; the legs bunch up and hide",
+  "place": "stands on y 1320, 520 high, face near (720, 940)",
+  "refuse": ""
+ },
+ {
+  "id": "push",
+  "looks": "Man leaning forward in a wide step, both arms stretched right, angry face.",
+  "mood": [
+   "determined",
+   "angry"
+  ],
+  "words": [
+   "shove",
+   "effort",
+   "force",
+   "resist",
+   "struggle",
+   "move",
+   "press"
+  ],
+  "fits": "shoving a large object placed just right of the hands",
+  "not_for": "alone with nothing to push",
+  "place": "stands on y 1320, 690 high, hands at (840, 950), face near (620, 790)",
+  "refuse": ""
+ },
+ {
+  "id": "sit-on-crate",
+  "looks": "Man seated on a small wooden box, hands together on his lap, mild smile, looking right.",
+  "mood": [
+   "calm",
+   "relaxed"
+  ],
+  "words": [
+   "seated",
+   "rest",
+   "waiting",
+   "stool",
+   "pause",
+   "break",
+   "listening"
+  ],
+  "fits": "waiting, taking a rest or having a quiet talk",
+  "not_for": "the box is mostly hidden behind the body",
+  "place": "seated, feet on y 1320, 610 high, face near (510, 860)",
+  "refuse": ""
+ },
+ {
+  "id": "tired",
+  "looks": "Man standing slumped, head tipped, eyes half shut, one arm hanging loose.",
+  "mood": [
+   "tired",
+   "weary"
+  ],
+  "words": [
+   "exhausted",
+   "fatigue",
+   "drained",
+   "sleepy",
+   "burnout",
+   "slump",
+   "worn"
+  ],
+  "fits": "end of a long day or running out of energy",
+  "not_for": "the faint smile weakens it; not for grief",
+  "place": "stands on y 1320, 670 high, face near (660, 780)",
+  "refuse": ""
+ },
+ {
+  "id": "tired-sitting",
+  "looks": "Man sitting on a box, bent forward, eyes half closed, hands low.",
+  "mood": [
+   "tired",
+   "weary"
+  ],
+  "words": [
+   "exhausted",
+   "rest",
+   "fatigue",
+   "drained",
+   "slump",
+   "burnout",
+   "waiting"
+  ],
+  "fits": "collapsing to rest after a long stretch of hard work",
+  "not_for": "energetic scenes; head hangs only a little",
+  "place": "seated, feet on y 1320, 620 high, face near (560, 850)",
+  "refuse": ""
+ },
+ {
+  "id": "laugh",
+  "looks": "Man in red top leaning back, mouth wide open, hands held on his belly.",
+  "mood": [
+   "joyful",
+   "amused"
+  ],
+  "words": [
+   "giggle",
+   "funny",
+   "chuckle",
+   "joke",
+   "humour",
+   "lol",
+   "delight"
+  ],
+  "fits": "reacting to something funny, silly or completely absurd",
+  "not_for": "serious, sad or tense subjects",
+  "place": "stands on y 1320, 730 high, face near (520, 750)",
+  "refuse": ""
+ },
+ {
+  "id": "clap",
+  "looks": "Man smiling with both bent arms raised, hands apart near his chin.",
+  "mood": [
+   "happy",
+   "pleased"
+  ],
+  "words": [
+   "applause",
+   "praise",
+   "bravo",
+   "congratulate",
+   "approval",
+   "ovation",
+   "celebrate"
+  ],
+  "fits": "praise, only when movement shows both hands really meeting",
+  "not_for": "as a still the hands do not touch",
+  "place": "stands on y 1320, 720 high, face near (540, 750)",
+  "refuse": "The hands are apart and one sits at the chin, so it is not recognisable as clapping."
+ },
+ {
+  "id": "tell",
+  "looks": "Man smiling, one hand on hip, the other held out to the right with thumb up.",
+  "mood": [
+   "friendly",
+   "engaged"
+  ],
+  "words": [
+   "explain",
+   "talk",
+   "present",
+   "describe",
+   "teach",
+   "narrate",
+   "speak"
+  ],
+  "fits": "a presenter explaining something that sits right beside him",
+  "not_for": "as a still it may read as a thumbs gesture",
+  "place": "stands on y 1320, 720 high, face near (540, 750), free hand at (780, 940)",
+  "refuse": ""
+ },
+ {
+  "id": "lean",
+  "looks": "Man in red top with torso tilted a little, arms hanging, worried frown.",
+  "mood": [
+   "worried",
+   "glum"
+  ],
+  "words": [
+   "slouch",
+   "tilt",
+   "slump",
+   "sag",
+   "dejected",
+   "unwell",
+   "unsteady"
+  ],
+  "fits": "a low, unsure or deflated moment in the story",
+  "not_for": "showing wind or a wall; neither is suggested",
+  "place": "stands on y 1320, 710 high, face near (560, 760)",
+  "refuse": "Nothing reads as leaning against wind or wall; it looks like plain sadness."
+ },
+ {
+  "id": "jump",
+  "looks": "Man in mid-air, legs bent, both open hands up, mouth wide open in joy.",
+  "mood": [
+   "joyful",
+   "energetic"
+  ],
+  "words": [
+   "leap",
+   "hop",
+   "celebrate",
+   "excited",
+   "victory",
+   "hooray",
+   "bounce"
+  ],
+  "fits": "showing sudden delight, great news or a big success",
+  "not_for": "calm, quiet or serious scenes",
+  "place": "in the air, feet near y 1100, 720 high, face near (540, 510)",
+  "refuse": ""
+ },
+ {
+  "id": "startle",
+  "looks": "Man leaning back with both hands flung up, eyes wide, mouth open.",
+  "mood": [
+   "shocked",
+   "afraid"
+  ],
+  "words": [
+   "surprise",
+   "fright",
+   "jump",
+   "alarm",
+   "recoil",
+   "scare",
+   "gasp"
+  ],
+  "fits": "a sudden surprise, a loud noise or very bad news",
+  "not_for": "one raised hand is partly hidden behind the head",
+  "place": "stands on y 1280, 720 high, face near (380, 730)",
+  "refuse": ""
+ },
+ {
+  "id": "fall",
+  "looks": "Man tipping backwards in the air, legs kicked out right, hands spread, frightened face.",
+  "mood": [
+   "scared",
+   "clumsy"
+  ],
+  "words": [
+   "slip",
+   "trip",
+   "tumble",
+   "accident",
+   "crash",
+   "collapse",
+   "stumble"
+  ],
+  "fits": "showing a slip, a failure or a sudden drop",
+  "not_for": "gentle moments; he reaches close to the left edge",
+  "place": "in the air, spans x 30 to 650, y 660 to 1280, face near (170, 800)",
+  "refuse": ""
+ },
+ {
+  "id": "nod",
+  "looks": "Man standing with arms at his sides, smiling, head tipped slightly down.",
+  "mood": [
+   "happy",
+   "agreeable"
+  ],
+  "words": [
+   "affirm",
+   "agree",
+   "approve",
+   "confirm",
+   "accept",
+   "correct",
+   "okay"
+  ],
+  "fits": "showing agreement, only when the head is seen moving",
+  "not_for": "a still looks like plain standing",
+  "place": "stands on y 1320, 720 high, face near (540, 770)",
+  "refuse": ""
+ },
+ {
+  "id": "shake-head",
+  "looks": "Man in red top standing with arms at his sides, angry brows and frown.",
+  "mood": [
+   "angry",
+   "refusing"
+  ],
+  "words": [
+   "veto",
+   "disagree",
+   "refuse",
+   "deny",
+   "reject",
+   "wrong",
+   "disapprove"
+  ],
+  "fits": "refusal or disapproval, when the head is seen moving",
+  "not_for": "a still is just an angry standing man",
+  "place": "stands on y 1320, 720 high, face near (540, 760)",
+  "refuse": ""
+ },
+ {
+  "id": "walk",
+  "looks": "Man in red top side-on in mid-step facing right, one foot lifted, smiling.",
+  "mood": [
+   "happy",
+   "easy"
+  ],
+  "words": [
+   "stroll",
+   "go",
+   "travel",
+   "arrive",
+   "step",
+   "commute",
+   "move"
+  ],
+  "fits": "someone entering a scene or setting off to go somewhere",
+  "not_for": "running, rushing or any great hurry",
+  "place": "feet on y 1320, 700 high, travels left to right, face near (570, 760)",
+  "refuse": ""
+ },
+ {
+  "id": "face-calm",
+  "looks": "Large peach round face with level dark brows, open eyes, small gentle smile.",
+  "mood": [
+   "calm",
+   "content"
+  ],
+  "words": [
+   "neutral",
+   "relaxed",
+   "peaceful",
+   "emoji",
+   "expression",
+   "serene",
+   "okay"
+  ],
+  "fits": "a neutral reaction or a quiet resting state between events",
+  "not_for": "moments that need strong emotion",
+  "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+  "refuse": ""
+ },
+ {
+  "id": "face-happy",
+  "looks": "Large peach round face with level dark brows, open eyes, broad curved smile.",
+  "mood": [
+   "happy",
+   "cheerful"
+  ],
+  "words": [
+   "smile",
+   "pleased",
+   "glad",
+   "emoji",
+   "expression",
+   "satisfied",
+   "good"
+  ],
+  "fits": "reacting to a good result or giving simple approval",
+  "not_for": "big excitement; the smile is moderate",
+  "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+  "refuse": ""
+ },
+ {
+  "id": "face-joy",
+  "looks": "Large peach round face, raised level brows, open eyes, big open red laughing mouth.",
+  "mood": [
+   "joyful",
+   "excited"
+  ],
+  "words": [
+   "laughing",
+   "delighted",
+   "thrilled",
+   "emoji",
+   "expression",
+   "hooray",
+   "elated"
+  ],
+  "fits": "reacting to great news, a celebration or pure delight",
+  "not_for": "quiet, modest satisfaction or serious news",
+  "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+  "refuse": ""
+ },
+ {
+  "id": "face-sad",
+  "looks": "Large peach round face with brows raised inward, open eyes, downturned mouth.",
+  "mood": [
+   "sad",
+   "upset"
+  ],
+  "words": [
+   "unhappy",
+   "frown",
+   "sorrow",
+   "disappointed",
+   "emoji",
+   "expression",
+   "sorry"
+  ],
+  "fits": "reacting to a loss, bad news or a disappointment",
+  "not_for": "nearly identical to the worried face",
+  "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+  "refuse": ""
+ },
+ {
+  "id": "face-worried",
+  "looks": "Large peach round face, brows slanted up inward, open eyes, small downturned mouth.",
+  "mood": [
+   "worried",
+   "uneasy"
+  ],
+  "words": [
+   "anxious",
+   "concern",
+   "nervous",
+   "emoji",
+   "expression",
+   "trouble",
+   "stress"
+  ],
+  "fits": "showing doubt about a risk or a growing problem",
+  "not_for": "hard to tell apart from the sad face",
+  "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+  "refuse": ""
+ },
+ {
+  "id": "face-scared",
+  "looks": "Large peach round face, raised slanted brows, wide eyes, small open red mouth.",
+  "mood": [
+   "scared",
+   "alarmed"
+  ],
+  "words": [
+   "fear",
+   "afraid",
+   "frightened",
+   "panic",
+   "emoji",
+   "expression",
+   "terror"
+  ],
+  "fits": "reacting to danger, a sudden fright or scary fact",
+  "not_for": "mild surprise or gentle concern",
+  "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+  "refuse": ""
+ },
+ {
+  "id": "face-shocked",
+  "looks": "Large peach round face, flat brows, eyes open, tall oval red open mouth.",
+  "mood": [
+   "shocked",
+   "amazed"
+  ],
+  "words": [
+   "surprise",
+   "astonished",
+   "wow",
+   "gasp",
+   "stunned",
+   "emoji",
+   "expression"
+  ],
+  "fits": "reacting to a surprising number or an unexpected twist",
+  "not_for": "the eyes stay relaxed, so it is milder than scared",
+  "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+  "refuse": ""
+ },
+ {
+  "id": "face-angry",
+  "looks": "Large peach round face, steep V brows over the eyes, downturned mouth.",
+  "mood": [
+   "angry",
+   "cross"
+  ],
+  "words": [
+   "mad",
+   "furious",
+   "annoyed",
+   "rage",
+   "emoji",
+   "expression",
+   "grumpy"
+  ],
+  "fits": "a complaint, a conflict or a villain reacting badly",
+  "not_for": "mild irritation or polite disagreement",
+  "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+  "refuse": ""
+ },
+ {
+  "id": "face-cold",
+  "looks": "Large peach round face, brows raised inward, open eyes, flat half-open red mouth.",
+  "mood": [
+   "uneasy",
+   "unsure"
+  ],
+  "words": [
+   "freezing",
+   "chilly",
+   "winter",
+   "shivering",
+   "emoji",
+   "expression",
+   "discomfort"
+  ],
+  "fits": "showing discomfort, only with snow or shaking added around",
+  "not_for": "showing cold; no blue, frost or chattering teeth",
+  "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+  "refuse": "Nothing shows cold; it reads as a vaguely worried talking face."
+ },
+ {
+  "id": "face-sleepy",
+  "looks": "Large peach round face, flat brows, eyes nearly shut, small slight smile.",
+  "mood": [
+   "sleepy",
+   "relaxed"
+  ],
+  "words": [
+   "tired",
+   "drowsy",
+   "bored",
+   "dozing",
+   "emoji",
+   "expression",
+   "night"
+  ],
+  "fits": "bedtime, boredom or a moment of very low energy",
+  "not_for": "may read as smug or content; no Zs or yawn",
+  "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+  "refuse": ""
+ },
+ {
+  "id": "face-proud",
+  "looks": "Large peach round face with slanted brows, half-lidded eyes, curved confident smile.",
+  "mood": [
+   "proud",
+   "smug"
+  ],
+  "words": [
+   "confident",
+   "sly",
+   "cocky",
+   "emoji",
+   "expression",
+   "winner",
+   "mischievous"
+  ],
+  "fits": "bragging, a clever plan or an easily won success",
+  "not_for": "sincere modest pride; it looks sly",
+  "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+  "refuse": ""
+ },
+ {
+  "id": "face-think",
+  "looks": "Large peach round face, slightly slanted flat brows, open eyes, tiny frowning mouth.",
+  "mood": [
+   "doubtful",
+   "glum"
+  ],
+  "words": [
+   "pondering",
+   "wondering",
+   "hmm",
+   "emoji",
+   "expression",
+   "question",
+   "unsure"
+  ],
+  "fits": "showing mild doubt while a question hangs in the air",
+  "not_for": "showing thought; no sideways look or hand",
+  "place": "face circle 660 wide, centre (540, 850), features near (540, 870)",
+  "refuse": "It reads as mildly sad, not as thinking."
+ },
+ {
+  "id": "hat-beanie",
+  "looks": "Blue knitted cap with ribbed lines, light blue folded band and pale bobble on top.",
+  "mood": [
+   "cosy",
+   "wintry"
+  ],
+  "words": [
+   "toque",
+   "bobble",
+   "winter",
+   "knit",
+   "warm",
+   "ski"
+  ],
+  "fits": "cold weather, falling snow or outdoor winter scenes",
+  "not_for": "summer heat or formal indoor scenes",
+  "place": "man stands on y 1700, 1300 high; hat spans x 300 to 795, y 310 to 650, face near (540, 820)",
+  "refuse": ""
+ },
+ {
+  "id": "hat-straw",
+  "looks": "Wide flat-brimmed yellow woven-style hat with low round crown and red band.",
+  "mood": [
+   "sunny",
+   "rustic"
+  ],
+  "words": [
+   "summer",
+   "farmer",
+   "gardener",
+   "boater",
+   "beach",
+   "sun",
+   "countryside"
+  ],
+  "fits": "farming, gardening, summer holidays and bright sunny days",
+  "not_for": "winter, rain or office scenes",
+  "place": "man stands on y 1700, 1300 high; hat spans x 195 to 895, y 425 to 680, face near (540, 830)",
+  "refuse": ""
+ },
+ {
+  "id": "hat-top",
+  "looks": "Tall dark navy cylinder hat with flat wide brim and red band.",
+  "mood": [
+   "formal",
+   "old-fashioned"
+  ],
+  "words": [
+   "magician",
+   "gentleman",
+   "tycoon",
+   "cylinder",
+   "vintage",
+   "wealthy",
+   "showman"
+  ],
+  "fits": "magic acts, old-time stories or a rich character",
+  "not_for": "modern, casual or sporty scenes",
+  "place": "man stands on y 1700, 1300 high; hat spans x 270 to 820, y 305 to 655, face near (540, 830)",
+  "refuse": ""
+ },
+ {
+  "id": "hat-helmet",
+  "looks": "Yellow rounded hard hat with a raised central ridge and flat front rim.",
+  "mood": [
+   "safe",
+   "industrious"
+  ],
+  "words": [
+   "hardhat",
+   "builder",
+   "construction",
+   "worker",
+   "engineer",
+   "site",
+   "protection"
+  ],
+  "fits": "building sites, repair jobs and pieces of safety advice",
+  "not_for": "cycling, battles or sports scenes",
+  "place": "man stands on y 1700, 1300 high; hat spans x 290 to 835, y 375 to 655, face near (540, 830)",
+  "refuse": ""
+ },
+ {
+  "id": "glasses",
+  "looks": "Black round spectacle frames over the eyes, lower rims crossing the smiling mouth.",
+  "mood": [
+   "studious",
+   "nerdy"
+  ],
+  "words": [
+   "spectacles",
+   "eyeglasses",
+   "reading",
+   "smart",
+   "optician",
+   "scholar",
+   "vision"
+  ],
+  "fits": "a studious or older character, after the fit is fixed",
+  "not_for": "close views; frames overlap the mouth",
+  "place": "man stands on y 1700, 1300 high; frames span x 420 to 665, centre y 750",
+  "refuse": "The glasses sit too low and large and cut across the mouth and nose."
+ },
+ {
+  "id": "scarf",
+  "looks": "Red neck wrap with pale stripes, one short tail hanging down the chest.",
+  "mood": [
+   "cosy",
+   "wintry"
+  ],
+  "words": [
+   "muffler",
+   "neckwear",
+   "winter",
+   "warm",
+   "wool",
+   "cold",
+   "accessory"
+  ],
+  "fits": "cold or windy outdoor scenes in autumn and winter",
+  "not_for": "the tail shows no wind as a still",
+  "place": "man stands on y 1700, 1300 high; scarf spans x 375 to 690, y 865 to 1100, face near (540, 730)",
+  "refuse": ""
+ },
+ {
+  "id": "hold-notepad",
+  "looks": "Man holding a white lined pad with red top at his hip, puzzled frown.",
+  "mood": [
+   "thoughtful",
+   "studious"
+  ],
+  "words": [
+   "clipboard",
+   "notes",
+   "checklist",
+   "writing",
+   "list",
+   "reporter",
+   "survey"
+  ],
+  "fits": "note taking, checklists, inspections or doing an interview",
+  "not_for": "writing action; no pen, pad held low",
+  "place": "man stands on y 1600, 1100 high; pad x 580 to 820, y 1130 to 1420, face near (540, 780)",
+  "refuse": ""
+ }
+]

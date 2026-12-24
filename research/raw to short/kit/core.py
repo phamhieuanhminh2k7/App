@@ -10,7 +10,7 @@ if "matplotlib" not in sys.modules:                                            #
 import numpy as np
 import cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-W, H, FPS, SR = 1080, 1920, 30, 48000
+SMALL = float(os.environ.get("RAW_SMALL", 1)); W, H, FPS, SR = round(1080 * SMALL / 2) * 2, round(1920 * SMALL / 2) * 2, 30, 48000      # RAW_SMALL=0.5: only for the cut of a preview (cut.py); its base.json still speaks in full-size pixels
 SAFE = (70, 230, 1010, 1500)                                                   # what the phone apps leave free of their own buttons and text (x0, y0, x1, y1): words stay inside
 QUIET = {"creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0)}
 class Wrong(Exception): pass
@@ -78,6 +78,7 @@ def find(T, phrase, near=None, start=0):
     return min(hit, key=lambda i: abs(T[i]["s"] - near)) if near is not None else hit[nth - 1] if nth <= len(hit) else None
 def span(T, it, what="item"):
     """(first word, last word) of an item {"from": "...", "to": "...", "near": seconds}; "to" left out = the words of "from" only"""
+    if it.get("words"): a, b = it["words"]; return clampi(a, 0, len(T) - 1), clampi(b, a, len(T) - 1)      # by their numbers: what code names
     a = find(T, it.get("from", ""), it.get("near"))
     if a is None: raise Wrong(f"{what}: the words \"{it.get('from')}\" are not said" + (f" near {it['near']}" if it.get("near") is not None else ""))
     q = len([x for x in re.sub(r"#\d+$", "", str(it["from"])).split() if plain(x)])
@@ -184,6 +185,7 @@ class Show:
         z, x, y, dx, dy, tr = 1., W / 2, H / 2, 0., 0., 0.
         for m in s.moves:
             if m.f0 <= f < m.f1 and (g := m.zoom(f)): z, x, y = max(z, g[0]) if g[0] >= 1 else g[0], *(g[1:3] if g[0] >= z else (x, y)); dx += g[3] if len(g) > 3 else 0; dy += g[4] if len(g) > 4 else 0; tr += g[5] if len(g) > 5 else 0
+        if s.d.get("bars") and z > 1: return z, x + (W / 2 - x) / z, y + (H / 2 - y) / z, dx, dy, tr      # between bars the point stays where it is, so the picture always fills its place
         half = (W / 2 / z, H / 2 / z); return z, clamp(x, half[0], W - half[0]), clamp(y, half[1], H - half[1]), dx, dy, tr
     def seen_at(s, b, f):
         """a box of the base picture as it stands in the finished picture"""

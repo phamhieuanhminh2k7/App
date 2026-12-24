@@ -1,0 +1,18 @@
+{
+ "skill": "Data Story",
+ "sections": [
+  "charts"
+ ],
+ "kits": [
+  "data"
+ ],
+ "items": [],
+ "asks the user for": [
+  "the table of numbers, with its sources"
+ ],
+ "not there yet": [
+  {
+   "what": "letters of our own instead of Windows' (Segoe UI, Bahnschrift)"
+  }
+ ]
+}

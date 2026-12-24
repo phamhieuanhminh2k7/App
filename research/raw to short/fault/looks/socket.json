@@ -1,0 +1,11 @@
+{"base": "raw", "change": {"for": "one person: talks a try through live. Bare bold white letters with a violet glow in the middle of the full picture, the green of the light they wait for. No boxes. Reasons in PERSON socket.md",
+ "pace": "natural",
+ "colours": {"text": "#FFFFFF", "edge": "#24103F", "accent": "#6CFF9A", "accent text": "#111111", "second": "#B98BFF", "paper": "#7A35D8", "ink": "#FFFFFF", "good": "#1FA34A", "bad": "#FF5470", "glow": "#7A35D8", "lens": "#FFFFFF"},
+ "type": {"font": "clean", "loud": "clean", "quiet": "clean"},
+ "line": {"wobble": 0, "boil": 0, "rough": 0, "wide": 9, "passes": 1},
+ "motion": {"steps": 30, "in": "snap", "out": "soft", "in_frames": 7, "out_frames": 4, "turned": 0},
+ "surface": {"kind": "none", "torn": 0, "grain": 0},
+ "camera": {"punch": 1.15, "punch_in": "soft", "punch_frames": 8, "push": 1.12, "shake": 0, "jump_zoom": 1.0},
+ "turns": {"jump": "cut", "take": "cut", "insert": "cut", "leave": "cut", "speed": "cut", "frames": 1, "every": 99},
+ "captions": {"style": "line", "font": "clean", "size": 74, "words": 4, "lines": 2, "place": "bottom", "stress": "none", "ground": "glow", "edge": 0, "arrive": "word", "spoken": "full", "unspoken": "none", "max_chars": 18},
+ "limits": {"moves_a_minute": [2, 9], "still_at_most": 12.0, "inserts_share": 0.1, "things_at_once": 1}}}

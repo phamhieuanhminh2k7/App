@@ -1,0 +1,57 @@
+{
+ "raw": "C:/Users/Quan/raw-work/creators/jason/2230b2ce-c128-42d0-8661-59136e55e764.mp4",
+ "seen": "C:/Users/Quan/raw-work/watch/seen/jason",
+ "skin": "research/raw to short/watch/skins/jason.json",
+ "long": [
+  30,
+  45
+ ],
+ "cuts": [
+  {
+   "at": [
+    235.8,
+    241.6
+   ],
+   "why": "going: along the shore"
+  },
+  {
+   "at": [
+    247,
+    262
+   ],
+   "why": "there: the cave, with his own \"So cool!\" and his own word on the picture",
+   "join": "slow"
+  },
+  {
+   "at": [
+    375.3,
+    382.4
+   ],
+   "why": "the road, an animal crosses it",
+   "join": "slow"
+  },
+  {
+   "at": [
+    519.2,
+    526.2
+   ],
+   "why": "resting: the sunset",
+   "join": "slow"
+  }
+ ],
+ "tag": [
+  {
+   "at": 236.4,
+   "to": 241.0,
+   "say": "Sisters Rock",
+   "small": "Oregon coast",
+   "sign": "pin"
+  },
+  {
+   "at": 520.6,
+   "to": 525.4,
+   "say": "Back at Sisters Rock",
+   "sign": "pin"
+  }
+ ]
+}

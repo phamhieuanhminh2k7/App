@@ -2,6 +2,7 @@
 picture is the table), joined to one "raw" talk, and (2) single shots from elsewhere in the film, as "your other clips". Nothing is made up; it is said in NOT PROVEN.md."""
 import glob, json, os, subprocess, sys
 W = "C:/Users/Quan/raw-work/from a reference"; O = W + "/given/shifter"; SRC = glob.glob("C:/Users/Quan/raw-work/creators/shifter/0b0ed890*.mp4")[0]; T = json.load(open(glob.glob("C:/Users/Quan/raw-work/look/shifter/0b0ed890*.words.json")[0]))
+sys.path.insert(0, "C:/Users/Quan/raw-work/lib")
 import numpy as np, cv2
 def frames(fps, w, h):
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-nostdin", "-threads", "6", "-i", SRC, "-an", "-vf", f"fps={fps},scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", "bgr24", "pipe:"], stdout=subprocess.PIPE); n = w * h * 3; out = []

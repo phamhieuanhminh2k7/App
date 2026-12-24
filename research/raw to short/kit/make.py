@@ -14,6 +14,7 @@ except ImportError as e: TU = None; print("turns.py:", e)
 try: import captions as CP
 except ImportError as e: CP = None; print("captions.py:", e)
 import lasting as LA
+import steps as ST
 
 class Person:
     """where the person is in the base picture: made when first asked for a frame, kept"""
@@ -48,7 +49,7 @@ class Maker:
             except Wrong as e: s.wrong.append(str(e))
         s.last = None
         if edit.get("lasting"):                                                # before the captions: they keep out of its room
-            try: s.last = LA.Lasting(S, edit["lasting"], s.bare)
+            try: s.last = (ST.Steps if edit["lasting"].get("show") == "steps" else LA.Lasting)(S, edit["lasting"], s.bare)
             except Wrong as e: s.wrong.append(str(e))
         if CP and cf:
             try: s.caps = CP.Captions(S, cf if isinstance(cf, dict) else {}, s.things)
@@ -69,6 +70,8 @@ class Maker:
         M = cv2.getRotationMatrix2D((x, y), tr, z); M[:, 2] += (W / 2 - x + dx, H / 2 - y + dy); return s.stand(cv2.warpAffine(a, M, (W, H), flags=cv2.INTER_LINEAR if z < 1.15 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), f)
     def stand(s, a, f):
         """a wide film stands as a window on a ground of the look: torn cardboard | a dark sheet with a thin line | a bright field with a wavy white rim | a soft fall into the look's dark tone"""
+        B = s.show.d.get("bars")
+        if B: a[:B[0]] = a[B[1]:] = colour(s.L, B[2])[::-1]; return a             # a move goes on between the bars, never over them
         y0 = s.show.d.get("window")
         if not y0: return a
         if not hasattr(s, "ground"):

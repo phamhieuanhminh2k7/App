@@ -1,0 +1,91 @@
+{
+ "look": "C:/Users/Quan/raw-work/fault/looks/socket.json",
+ "turns": "auto",
+ "moves": [],
+ "captions": {
+  "place": 0.72,
+  "fix": {
+   "i": "I"
+  }
+ },
+ "things": [
+  {
+   "thing": "tries",
+   "where": [
+    60,
+    232
+   ],
+   "points": [
+    {
+     "t": "off and on again",
+     "on": "turn it back on",
+     "mark": "tick",
+     "mark on": "Oh"
+    },
+    {
+     "t": "another USB port",
+     "on": "moved the USB",
+     "mark": "tick",
+     "mark on": "green"
+    },
+    {
+     "t": "another cable",
+     "on": "another cable",
+     "mark": "cross",
+     "mark on": "no green lights"
+    },
+    {
+     "t": "plug turned 180°",
+     "on": "flipped",
+     "mark": "tick",
+     "mark on": "came up"
+    }
+   ]
+  },
+  {
+   "thing": "lens",
+   "secs": [
+    7.6,
+    13.9
+   ],
+   "at": [
+    0.6,
+    0.44,
+    0.84,
+    0.54
+   ],
+   "seen": 10.6,
+   "say": "green light?"
+  },
+  {
+   "thing": "lens",
+   "secs": [
+    18.3,
+    22.3
+   ],
+   "at": [
+    0.5,
+    0.38,
+    0.74,
+    0.48
+   ],
+   "seen": 20.6,
+   "say": "green light?"
+  },
+  {
+   "thing": "lens",
+   "secs": [
+    31.2,
+    37.3
+   ],
+   "at": [
+    0.53,
+    0.41,
+    0.77,
+    0.51
+   ],
+   "seen": 33.15,
+   "say": "green light?"
+  }
+ ]
+}

@@ -1,0 +1,926 @@
+[
+ {
+  "id": "cross-red",
+  "section": "marks",
+  "what": "a red cross as if drawn with a felt pen: wrong, no",
+  "looks": "Two thin red felt-pen strokes crossing as a large X, slightly uneven, with a fine white edge.",
+  "mood": [
+   "negative",
+   "firm"
+  ],
+  "words": [
+   "wrong",
+   "no",
+   "cancel",
+   "false",
+   "reject",
+   "forbidden",
+   "mistake",
+   "stop"
+  ],
+  "fits": "striking out a false idea or a thing to avoid",
+  "not_for": "a gentle warning; lines are thin over busy footage",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.cross(540, 850, 260, k);"
+  },
+  "size": {
+   "place": "centred (540, 850), about 530 wide and 520 high",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, w (thickness), size",
+  "picture": "pictures/cross-red.jpg",
+  "bytes": 5247,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "tick-green",
+  "section": "marks",
+  "what": "a green tick as if drawn with a felt pen: right, yes",
+  "looks": "Thin green hand-drawn check mark, short left stroke and long right stroke, with a fine white edge.",
+  "mood": [
+   "positive",
+   "calm"
+  ],
+  "words": [
+   "correct",
+   "yes",
+   "done",
+   "approve",
+   "check",
+   "success",
+   "true",
+   "agree"
+  ],
+  "fits": "confirming a right answer or a finished step",
+  "not_for": "busy or green footage; the line is thin",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.tick(540, 850, 260, k);"
+  },
+  "size": {
+   "place": "x 320-780, y 640-1020, middle near (540, 850)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, w (thickness), size",
+  "picture": "pictures/tick-green.jpg",
+  "bytes": 3625,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "ring-around",
+  "section": "marks",
+  "what": "a red ring drawn by hand round a thing",
+  "looks": "Hand-drawn red oval loop with overlapping end, circling a blue mug of coffee in the middle.",
+  "mood": [
+   "attentive",
+   "emphatic"
+  ],
+  "words": [
+   "circle",
+   "highlight",
+   "focus",
+   "mark",
+   "notice",
+   "select",
+   "attention",
+   "spotlight"
+  ],
+  "fits": "singling out one thing the narrator is naming",
+  "not_for": "very wide or very tall things the oval cannot enclose",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"cup\", 540, 1100, 420, {}); g.ring(540, 890, 360, 300, k);"
+  },
+  "size": {
+   "place": "ring x 170-900, y 590-1190, middle (540, 890)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, w (thickness), size",
+  "picture": "pictures/ring-around.jpg",
+  "bytes": 8619,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "underline-felt",
+  "section": "marks",
+  "what": "a quick underline drawn with a felt pen",
+  "looks": "Bold dark word 'important' with a red double felt-pen stroke beneath it, the second stroke shorter.",
+  "mood": [
+   "emphatic",
+   "serious"
+  ],
+  "words": [
+   "emphasis",
+   "highlight",
+   "stress",
+   "keyword",
+   "marker",
+   "note",
+   "remember",
+   "key"
+  ],
+  "fits": "stressing one written word or short phrase on a plain ground",
+  "not_for": "without text above it, or long multi-line sentences",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.text(\"important\", 540, 800, { size: 150 }); g.under(540, 920, 700, k);"
+  },
+  "size": {
+   "place": "word middle (540, 800), stroke at y 920, x 190-900",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, w (thickness), size",
+  "picture": "pictures/underline-felt.jpg",
+  "bytes": 5863,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "arrow-bent",
+  "section": "marks",
+  "what": "a bent arrow that draws itself, any direction",
+  "looks": "Thick red curved arrow sweeping from lower right to upper left, open V head pointing up, white edge.",
+  "mood": [
+   "directing",
+   "lively"
+  ],
+  "words": [
+   "pointer",
+   "direction",
+   "curve",
+   "point",
+   "rise",
+   "indicate",
+   "back",
+   "growth"
+  ],
+  "fits": "pointing from one thing to another or showing a change of direction",
+  "not_for": "exact straight measurement or a spot needing a fine tip",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.arrow([850, 1150], [260, 560], { bend: 160, draw: k, color: \"#e2483d\", w: 26 });"
+  },
+  "size": {
+   "place": "tail (850, 1150), head (260, 560)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, w (thickness), size",
+  "picture": "pictures/arrow-bent.jpg",
+  "bytes": 4315,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "label-handwritten",
+  "section": "marks",
+  "what": "a handwritten word with a line to the thing it names",
+  "looks": "Potted leafy plant with a thin curved dark line from a dot on a leaf to the handwritten word 'leaf'.",
+  "mood": [
+   "educational",
+   "friendly"
+  ],
+  "words": [
+   "name",
+   "caption",
+   "annotation",
+   "diagram",
+   "callout",
+   "tag",
+   "identify",
+   "lesson"
+  ],
+  "fits": "naming one part of a drawn thing in an explanation",
+  "not_for": "footage or dark grounds; the writing is small",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"plant\", 440, 1290, 700, {}); g.label(\"leaf\", [470, 780], [260, -330], { at: A - 1 });"
+  },
+  "size": {
+   "place": "plant stands on y 1320, dot at (470, 780), word near (730, 440)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, w (thickness), size",
+  "picture": "pictures/label-handwritten.jpg",
+  "bytes": 7855,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "speech-bubble",
+  "section": "marks",
+  "what": "a speech bubble with a picture in it",
+  "looks": "White rounded speech balloon with thin dark outline, tail pointing down left, a blue coffee mug inside.",
+  "mood": [
+   "chatty",
+   "friendly"
+  ],
+  "words": [
+   "talking",
+   "say",
+   "dialogue",
+   "quote",
+   "conversation",
+   "voice",
+   "comment",
+   "chat"
+  ],
+  "fits": "a figure speaking about or asking for a thing",
+  "not_for": "when no speaker stands where the tail points",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.bubble(540, 650, 780, 560, [330, 1250], k, g => g.at({ x: 0, y: 0 }, g => thing(g, \"cup\", 0, 180, 340, {})));"
+  },
+  "size": {
+   "place": "bubble x 150-930, y 370-930, tail tip (330, 1190)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, w (thickness), size",
+  "picture": "pictures/speech-bubble.jpg",
+  "bytes": 7374,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "thought-bubble",
+  "section": "marks",
+  "what": "a thought bubble with a picture in it",
+  "looks": "White cloud with soft yellow halo and two small trailing circles, holding a lit yellow light bulb with rays.",
+  "mood": [
+   "inspired",
+   "bright"
+  ],
+  "words": [
+   "idea",
+   "thinking",
+   "imagine",
+   "dream",
+   "realise",
+   "insight",
+   "mind",
+   "eureka"
+  ],
+  "fits": "a figure thinking of something or getting an idea",
+  "not_for": "spoken words, or with no thinker below left",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.bubble(540, 650, 780, 560, [330, 1250], k, g => g.at({ x: 0, y: 0 }, g => thing(g, \"bulb\", 0, 180, 360, {})), { think: true });"
+  },
+  "size": {
+   "place": "cloud x 160-920, y 370-930, small circles down to (370, 1120)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, w (thickness), size",
+  "picture": "pictures/thought-bubble.jpg",
+  "bytes": 8504,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "counting-number",
+  "section": "marks",
+  "what": "a number that counts and stops on its word",
+  "looks": "Large bold yellow '100 L' with a thick dark navy outline, alone in the middle.",
+  "mood": [
+   "bold",
+   "clear"
+  ],
+  "words": [
+   "amount",
+   "total",
+   "statistic",
+   "litres",
+   "quantity",
+   "counter",
+   "figure",
+   "score"
+  ],
+  "fits": "a key amount landing on the narrator's word",
+  "not_for": "yellow or very busy grounds, or long explanations of figures",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.count(0, 100, 540, 850, { start: A - 1.2, on: A, fmt: n => n + \" L\" });"
+  },
+  "size": {
+   "place": "centred (540, 850), x 320-760, about 160 high",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, w (thickness), size",
+  "picture": "pictures/counting-number.jpg",
+  "bytes": 4597,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "steps-list",
+  "section": "marks",
+  "what": "up to three pictures one under the other, each comes on its word",
+  "looks": "Three stacked cream cards numbered 1 to 3, holding a coffee mug, an alarm clock and a bed; the third number yellow.",
+  "mood": [
+   "orderly",
+   "friendly"
+  ],
+  "words": [
+   "sequence",
+   "routine",
+   "order",
+   "checklist",
+   "process",
+   "instructions",
+   "ranking",
+   "stages"
+  ],
+  "fits": "a routine or process of up to three stages shown with pictures",
+  "not_for": "more than three stages or steps needing words",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.steps([{ at: A - 1, draw: g => thing(g, \"cup\", 0, 110, 220, {}) }, { at: A - .8, draw: g => thing(g, \"clock\", 0, 110, 220, {}) }, { at: A - .6, draw: g => thing(g, \"bed\", 0, 80, 150, {}) }], { from: A - 1.2 });"
+  },
+  "size": {
+   "place": "cards x 70-980, y 190-1180, stacked at middles y 340, 670, 1020",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, w (thickness), size",
+  "picture": "pictures/steps-list.jpg",
+  "bytes": 12754,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "thermometer-scale",
+  "section": "marks",
+  "what": "a thermometer with a scale that rises or falls",
+  "looks": "Upright white thermometer with dark outline and tick marks, red liquid from the round bulb to about two thirds up.",
+  "mood": [
+   "measured",
+   "warm"
+  ],
+  "words": [
+   "temperature",
+   "heat",
+   "cold",
+   "degrees",
+   "fever",
+   "weather",
+   "gauge",
+   "climate"
+  ],
+  "fits": "temperature rising or falling in weather, health or science",
+  "not_for": "exact readings; the scale has no numbers",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.thermo(540, 1150, 750, .7 * k);"
+  },
+  "size": {
+   "place": "x 430-650, y 390-1250, middle near (540, 800)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, w (thickness), size",
+  "picture": "pictures/thermometer-scale.jpg",
+  "bytes": 5294,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "clock-face",
+  "section": "marks",
+  "what": "a round clock, the hours run",
+  "looks": "Round cream clock with dark rim and tick marks, no numbers, red hand pointing up, dark hand toward seven.",
+  "mood": [
+   "timely",
+   "calm"
+  ],
+  "words": [
+   "time",
+   "hours",
+   "watch",
+   "schedule",
+   "waiting",
+   "deadline",
+   "morning",
+   "duration"
+  ],
+  "fits": "time passing, a daily hour or a wait",
+  "not_for": "stating an exact time to read; no numerals",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.clock(540, 850, 330, 4 * k);"
+  },
+  "size": {
+   "place": "centred (540, 850), about 670 across",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, w (thickness), size",
+  "picture": "pictures/clock-face.jpg",
+  "bytes": 7132,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "calendar",
+  "section": "marks",
+  "what": "a calendar whose leaves fly away",
+  "looks": "White tear-off calendar page with red top bar, two metal rings and a big dark number 3.",
+  "mood": [
+   "orderly",
+   "plain"
+  ],
+  "words": [
+   "date",
+   "day",
+   "schedule",
+   "month",
+   "deadline",
+   "countdown",
+   "appointment",
+   "days"
+  ],
+  "fits": "days passing, a countdown or a certain day number",
+  "not_for": "a real date with month or weekday",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.calendar(540, 850, 560, 2.4 * k, i => i + 1);"
+  },
+  "size": {
+   "place": "x 260-830, y 550-1150, middle (540, 870), number near (540, 860)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, w (thickness), size",
+  "picture": "pictures/calendar.jpg",
+  "bytes": 5660,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "before-after-wipe",
+  "section": "marks",
+  "what": "the same place before and after, a line runs across",
+  "looks": "One tree split by a vertical white line: bare snowy branches on grey at left, full green crown on blue at right.",
+  "mood": [
+   "contrasting",
+   "seasonal"
+  ],
+  "words": [
+   "comparison",
+   "change",
+   "winter",
+   "summer",
+   "seasons",
+   "transformation",
+   "versus",
+   "difference"
+  ],
+  "fits": "the same place or thing in two states",
+  "not_for": "two different things, or more than two states",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.wipe(.5 * k, g => { g.fill([\"#4fa9e6\", \"#e9f7f3\"]); yearTree(g, 540, 1310, 980, { season: 1 }); }, g => { g.fill([\"#8fa3b8\", \"#e4ebf2\"]); yearTree(g, 540, 1310, 980, { season: 3 }); });"
+  },
+  "size": {
+   "place": "whole picture; dividing line at x 540, tree stands on y 1310",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, w (thickness), size",
+  "picture": "pictures/before-after-wipe.jpg",
+  "bytes": 11189,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "two-pictures",
+  "section": "marks",
+  "what": "two pictures, one above the other, to compare",
+  "looks": "Two stacked panels: steaming blue mug on pale blue above, water bottle on peach below, then an empty navy band.",
+  "mood": [
+   "clear",
+   "neutral"
+  ],
+  "words": [
+   "comparison",
+   "versus",
+   "choice",
+   "split",
+   "difference",
+   "options",
+   "contrast",
+   "either"
+  ],
+  "fits": "comparing two things or choices at a glance",
+  "not_for": "equal full-screen halves; the dark bottom third is empty",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "panels(g, g => { g.fill(\"#cfe8f5\"); thing(g, \"cup\", 540, 1250, 400, { hot: 1 }); }, g => { g.fill(\"#ffe2b8\"); thing(g, \"bottle\", 540, 1250, 460, {}); }, {});"
+  },
+  "size": {
+   "place": "mug middle (540, 500), bottle middle (540, 1150), navy band below y 1390",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, w (thickness), size",
+  "picture": "pictures/two-pictures.jpg",
+  "bytes": 7247,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "label-with-pointer",
+  "section": "marks",
+  "what": "a word with a pointer to a spot of the footage, it stays on the spot",
+  "looks": "Small blue dot with a thin white line down to a dark rounded tag reading 'the speaker' in white.",
+  "mood": [
+   "clean",
+   "informative"
+  ],
+  "words": [
+   "caption",
+   "name",
+   "annotation",
+   "callout",
+   "tag",
+   "identify",
+   "lower",
+   "marker"
+  ],
+  "fits": "naming a person or object in footage cleanly",
+  "not_for": "very small screens; thin line and modest text",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"thing\": \"label\", \"from\": \"it cost\", \"to\": \"three pounds\", \"at\": [0.5, 0.42], \"say\": \"the speaker\", \"on\": \"cost\"}"
+  },
+  "size": {
+   "place": "dot near (540, 800), tag x 90-600, y 990-1130",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "one row, drawn anew in the person's own look: marker, exact line, sticker, hairline",
+  "picture": "pictures/label-with-pointer.jpg",
+  "bytes": 26761,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "label-tape",
+  "section": "marks",
+  "what": "a word on tape with a drawn arrow to a spot",
+  "looks": "Strip of cream tape reading 'the speaker' in handwriting, with a yellow drawn arrow pointing up right.",
+  "mood": [
+   "casual",
+   "handmade"
+  ],
+  "words": [
+   "caption",
+   "name",
+   "annotation",
+   "callout",
+   "identify",
+   "sticker",
+   "note",
+   "pointer"
+  ],
+  "fits": "naming someone or something in a raw, homemade style",
+  "not_for": "formal videos or tiny targets",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"thing\": \"label\", \"from\": \"it cost\", \"to\": \"three pounds\", \"at\": [0.5, 0.42], \"say\": \"the speaker\", \"on\": \"cost\"}"
+  },
+  "size": {
+   "place": "arrow tip near (540, 810), tape x 90-620, y 1010-1120",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "one row, drawn anew in the person's own look: marker, exact line, sticker, hairline",
+  "picture": "pictures/label-tape.jpg",
+  "bytes": 26756,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "ring-on-footage",
+  "section": "marks",
+  "what": "a ring round a spot of the footage",
+  "looks": "Loose yellow hand-drawn circle over the footage with a stroke leading down to a tape tag 'look here'.",
+  "mood": [
+   "urgent",
+   "casual"
+  ],
+  "words": [
+   "circle",
+   "highlight",
+   "focus",
+   "attention",
+   "mark",
+   "spot",
+   "notice",
+   "scribble"
+  ],
+  "fits": "drawing the eye to one area of raw footage",
+  "not_for": "exact small details; the ring is loose and large",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"thing\": \"box\", \"from\": \"it cost\", \"to\": \"three pounds\", \"at\": [0.3, 0.3, 0.7, 0.55], \"shape\": \"ring\", \"say\": \"look here\"}"
+  },
+  "size": {
+   "place": "ring x 280-800, y 520-1100, middle (540, 810), tag near (350, 1280)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "one row, drawn anew in the person's own look: marker, exact line, sticker, hairline",
+  "picture": "pictures/ring-on-footage.jpg",
+  "bytes": 27824,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "box-on-footage",
+  "section": "marks",
+  "what": "an exact box round a spot of the footage",
+  "looks": "Four thin white corner brackets framing a rectangle, a thin line down to a dark tag 'look here'.",
+  "mood": [
+   "precise",
+   "technical"
+  ],
+  "words": [
+   "frame",
+   "focus",
+   "target",
+   "highlight",
+   "select",
+   "detect",
+   "viewfinder",
+   "attention"
+  ],
+  "fits": "marking an exact area of footage in a clean style",
+  "not_for": "bright footage, where the thin white corners vanish",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"thing\": \"box\", \"from\": \"it cost\", \"to\": \"three pounds\", \"at\": [0.3, 0.3, 0.7, 0.55], \"shape\": \"box\", \"say\": \"look here\"}"
+  },
+  "size": {
+   "place": "corners x 330-760, y 580-1050, tag near (340, 1280)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "one row, drawn anew in the person's own look: marker, exact line, sticker, hairline",
+  "picture": "pictures/box-on-footage.jpg",
+  "bytes": 26700,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "freeze-and-circle",
+  "section": "marks",
+  "what": "the picture stands still and a circle is drawn on it",
+  "looks": "Dimmed frozen frame with a thick yellow hand-drawn circle looped twice around the middle of the picture.",
+  "mood": [
+   "dramatic",
+   "focused"
+  ],
+  "words": [
+   "pause",
+   "stop",
+   "highlight",
+   "replay",
+   "analysis",
+   "ring",
+   "mark",
+   "attention"
+  ],
+  "fits": "stopping the action to point out one area",
+  "not_for": "moments that must keep moving",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"move\": \"freeze\", \"from\": \"it cost\", \"to\": \"three pounds\", \"mark\": \"circle\", \"at\": [0.3, 0.3, 0.7, 0.55]}"
+  },
+  "size": {
+   "place": "whole picture dimmed; circle x 260-820, y 510-1120, middle (540, 810)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "one row, drawn anew in the person's own look: marker, exact line, sticker, hairline",
+  "picture": "pictures/freeze-and-circle.jpg",
+  "bytes": 24359,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "freeze-and-arrow",
+  "section": "marks",
+  "what": "the picture stands still and an arrow points at one thing",
+  "looks": "Dimmed frozen frame with a wavy yellow drawn arrow coming from upper right, pointing down left.",
+  "mood": [
+   "dramatic",
+   "pointed"
+  ],
+  "words": [
+   "pause",
+   "stop",
+   "pointer",
+   "highlight",
+   "replay",
+   "analysis",
+   "indicate",
+   "notice"
+  ],
+  "fits": "stopping the action to point at one thing",
+  "not_for": "wide areas, or footage that must keep moving",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"move\": \"freeze\", \"from\": \"it cost\", \"to\": \"three pounds\", \"mark\": \"arrow\", \"at\": [0.3, 0.3, 0.7, 0.55]}"
+  },
+  "size": {
+   "place": "whole picture dimmed; arrow from (1020, 610) to tip (760, 830)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "one row, drawn anew in the person's own look: marker, exact line, sticker, hairline",
+  "picture": "pictures/freeze-and-arrow.jpg",
+  "bytes": 23312,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "screen-pointer",
+  "section": "marks",
+  "what": "a mouse pointer that moves and clicks on a screen recording",
+  "looks": "White mouse cursor arrow with dark edge inside four thin white corner brackets over the picture.",
+  "mood": [
+   "technical",
+   "neat"
+  ],
+  "words": [
+   "cursor",
+   "click",
+   "tutorial",
+   "software",
+   "select",
+   "computer",
+   "tap",
+   "demo"
+  ],
+  "fits": "showing where to click in a screen recording",
+  "not_for": "camera footage of people; thin corners fade on pale screens",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"thing\": \"screen\", \"from\": \"it cost\", \"to\": \"three pounds\", \"steps\": [{\"to\": [0.6, 0.45], \"on\": \"two\", \"click\": true, \"box\": [0.4, 0.38, 0.8, 0.52]}]}"
+  },
+  "size": {
+   "place": "corners x 430-870, y 730-1090, cursor tip near (650, 860)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "one row, drawn anew in the person's own look: marker, exact line, sticker, hairline",
+  "picture": "pictures/screen-pointer.jpg",
+  "bytes": 26462,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ }
+]

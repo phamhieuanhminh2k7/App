@@ -1,0 +1,647 @@
+[
+ {
+  "id": "sign-flag",
+  "section": "signs",
+  "what": "a flag on a pole, a small flat drawing for a map",
+  "looks": "A flat red waving flag with dark outline on a dark brown pole, standing on a cream map.",
+  "mood": [
+   "bold",
+   "simple"
+  ],
+  "words": [
+   "banner",
+   "pennant",
+   "claim",
+   "nation",
+   "marker",
+   "goal",
+   "territory",
+   "pole"
+  ],
+  "fits": "Marking a claim, conquest or destination on a map.",
+  "not_for": "Meaning a particular nation; it is plain red.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"icon\", \"name\": \"flag\", \"place\": [2.4, 46.2], \"size\": 330, \"color\": \"red\", \"at\": 0}"
+  },
+  "size": {
+   "place": "middle near (670, 760), about 340 high",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, size",
+  "picture": "pictures/sign-flag.jpg",
+  "bytes": 13161,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "sign-person",
+  "section": "signs",
+  "what": "a person, a small flat drawing for a map",
+  "looks": "A very simple figure: a cream round head on a red rounded block body with dark outline.",
+  "mood": [
+   "simple",
+   "neutral"
+  ],
+  "words": [
+   "human",
+   "someone",
+   "people",
+   "man",
+   "traveller",
+   "user",
+   "figure",
+   "pawn"
+  ],
+  "fits": "Standing for a person or population at a place.",
+  "not_for": "Showing emotion or a particular person; looks like a game pawn.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"icon\", \"name\": \"person\", \"place\": [2.4, 46.2], \"size\": 330, \"color\": \"red\", \"at\": 0}"
+  },
+  "size": {
+   "place": "middle near (535, 720), about 320 high",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, size",
+  "picture": "pictures/sign-person.jpg",
+  "bytes": 13054,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "sign-question",
+  "section": "signs",
+  "what": "a question mark on a disc, a small flat drawing for a map",
+  "looks": "A bold white question mark on a red disc with a dark rim.",
+  "mood": [
+   "curious",
+   "clear"
+  ],
+  "words": [
+   "unknown",
+   "mystery",
+   "why",
+   "where",
+   "doubt",
+   "quiz",
+   "ask",
+   "puzzle"
+  ],
+  "fits": "An unknown place or an open question in the story.",
+  "not_for": "Stating a settled fact.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"icon\", \"name\": \"question\", \"place\": [2.4, 46.2], \"size\": 330, \"color\": \"red\", \"at\": 0}"
+  },
+  "size": {
+   "place": "middle near (535, 700), about 330 wide",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, size",
+  "picture": "pictures/sign-question.jpg",
+  "bytes": 13863,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "sign-cross",
+  "section": "signs",
+  "what": "a cross on a disc: no, a small flat drawing for a map",
+  "looks": "A thick white X on a red disc with dark rim.",
+  "mood": [
+   "firm",
+   "negative"
+  ],
+  "words": [
+   "no",
+   "wrong",
+   "forbidden",
+   "cancel",
+   "failed",
+   "denied",
+   "stop",
+   "rejected"
+  ],
+  "fits": "Something failed, was banned or is not true there.",
+  "not_for": "Marking a target spot; reads as refusal.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"icon\", \"name\": \"cross\", \"place\": [2.4, 46.2], \"size\": 330, \"color\": \"red\", \"at\": 0}"
+  },
+  "size": {
+   "place": "middle near (535, 700), about 330 wide",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, size",
+  "picture": "pictures/sign-cross.jpg",
+  "bytes": 14197,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "sign-check",
+  "section": "signs",
+  "what": "a tick on a disc: yes, a small flat drawing for a map",
+  "looks": "A thick white tick on a red disc with dark rim.",
+  "mood": [
+   "positive",
+   "sure"
+  ],
+  "words": [
+   "yes",
+   "correct",
+   "done",
+   "approved",
+   "success",
+   "confirmed",
+   "allowed",
+   "complete"
+  ],
+  "fits": "Something succeeded, joined or is true at that place.",
+  "not_for": "Quick glances; red may read as a no before the tick.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"icon\", \"name\": \"check\", \"place\": [2.4, 46.2], \"size\": 330, \"color\": \"red\", \"at\": 0}"
+  },
+  "size": {
+   "place": "middle near (535, 700), about 330 wide",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, size",
+  "picture": "pictures/sign-check.jpg",
+  "bytes": 13999,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "sign-ship",
+  "section": "signs",
+  "what": "a ship from above, a small flat drawing for a map",
+  "looks": "A red cargo hull seen from above, pointed bow to the right, with white, yellow and blue container stripes.",
+  "mood": [
+   "simple",
+   "busy"
+  ],
+  "words": [
+   "vessel",
+   "boat",
+   "freighter",
+   "cargo",
+   "containers",
+   "trade",
+   "maritime",
+   "shipping"
+  ],
+  "fits": "Sea trade or a voyage shown at one spot on the map.",
+  "not_for": "Sailing or war ships; it is a modern container carrier.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"icon\", \"name\": \"ship\", \"place\": [2.4, 46.2], \"size\": 330, \"color\": \"red\", \"at\": 0}"
+  },
+  "size": {
+   "place": "middle near (540, 870), about 450 wide, 150 high",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, size",
+  "picture": "pictures/sign-ship.jpg",
+  "bytes": 13594,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "sign-plane",
+  "section": "signs",
+  "what": "a plane from above, a small flat drawing for a map",
+  "looks": "A cream airliner seen from above with red outline, nose pointing right.",
+  "mood": [
+   "light",
+   "clear"
+  ],
+  "words": [
+   "aircraft",
+   "airplane",
+   "flight",
+   "jet",
+   "airport",
+   "aviation",
+   "travel",
+   "airline"
+  ],
+  "fits": "Air travel or an airport on a map.",
+  "not_for": "Old propeller planes or fighter jets.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"icon\", \"name\": \"plane\", \"place\": [2.4, 46.2], \"size\": 330, \"color\": \"red\", \"at\": 0}"
+  },
+  "size": {
+   "place": "middle near (540, 870), about 460 wide",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, size",
+  "picture": "pictures/sign-plane.jpg",
+  "bytes": 14549,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "sign-truck",
+  "section": "signs",
+  "what": "a truck from above, a small flat drawing for a map",
+  "looks": "From above: a long cream trailer box with a short red cab at the right end, no wheels shown.",
+  "mood": [
+   "plain",
+   "simple"
+  ],
+  "words": [
+   "lorry",
+   "haulage",
+   "freight",
+   "delivery",
+   "transport",
+   "road",
+   "trailer",
+   "logistics"
+  ],
+  "fits": "Goods moving by road, ideally along a drawn route.",
+  "not_for": "Standing still without context; without wheels it reads as blocks.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"icon\", \"name\": \"truck\", \"place\": [2.4, 46.2], \"size\": 330, \"color\": \"red\", \"at\": 0}"
+  },
+  "size": {
+   "place": "middle near (540, 870), about 420 wide, 160 high",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, size",
+  "picture": "pictures/sign-truck.jpg",
+  "bytes": 12991,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "sign-anchor",
+  "section": "signs",
+  "what": "an anchor, a small flat drawing for a map",
+  "looks": "A classic red anchor with dark outline, ring on top, crossbar and two curved arms.",
+  "mood": [
+   "nautical",
+   "simple"
+  ],
+  "words": [
+   "port",
+   "harbour",
+   "navy",
+   "sailor",
+   "maritime",
+   "dock",
+   "sea",
+   "marine"
+  ],
+  "fits": "Marking a port, naval base or anchorage.",
+  "not_for": "Inland places.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"icon\", \"name\": \"anchor\", \"place\": [2.4, 46.2], \"size\": 330, \"color\": \"red\", \"at\": 0}"
+  },
+  "size": {
+   "place": "middle near (535, 790), about 370 high",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, size",
+  "picture": "pictures/sign-anchor.jpg",
+  "bytes": 14042,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "sign-house",
+  "section": "signs",
+  "what": "a house, a small flat drawing for a map",
+  "looks": "A small house with a red triangle roof, cream walls and a dark brown door.",
+  "mood": [
+   "friendly",
+   "homely"
+  ],
+  "words": [
+   "home",
+   "building",
+   "village",
+   "live",
+   "property",
+   "residence",
+   "settlement",
+   "cottage"
+  ],
+  "fits": "Where someone lives, a settlement or a home base.",
+  "not_for": "Big cities, offices or factories.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"icon\", \"name\": \"house\", \"place\": [2.4, 46.2], \"size\": 330, \"color\": \"red\", \"at\": 0}"
+  },
+  "size": {
+   "place": "middle near (535, 830), about 340 wide, stands on y 980",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, size",
+  "picture": "pictures/sign-house.jpg",
+  "bytes": 13415,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "sign-crown",
+  "section": "signs",
+  "what": "a crown, a small flat drawing for a map",
+  "looks": "A flat red crown with three points and a dark outline, without jewels.",
+  "mood": [
+   "regal",
+   "bold"
+  ],
+  "words": [
+   "king",
+   "queen",
+   "royal",
+   "monarchy",
+   "kingdom",
+   "winner",
+   "ruler",
+   "empire"
+  ],
+  "fits": "Kingdoms, royal seats or who ranks first.",
+  "not_for": "Republics; red rather than gold looks less royal.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"icon\", \"name\": \"crown\", \"place\": [2.4, 46.2], \"size\": 330, \"color\": \"red\", \"at\": 0}"
+  },
+  "size": {
+   "place": "middle near (535, 860), about 340 wide, 240 high",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, size",
+  "picture": "pictures/sign-crown.jpg",
+  "bytes": 13262,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "sign-tent",
+  "section": "signs",
+  "what": "a tent, a small flat drawing for a map",
+  "looks": "A flat red triangle with a narrow cream triangle opening at the bottom middle.",
+  "mood": [
+   "simple",
+   "outdoorsy"
+  ],
+  "words": [
+   "camp",
+   "camping",
+   "refugee",
+   "shelter",
+   "expedition",
+   "army",
+   "outdoors",
+   "bivouac"
+  ],
+  "fits": "A camp on a march, expedition or journey.",
+  "not_for": "Alone without context; may read as a warning triangle.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"icon\", \"name\": \"tent\", \"place\": [2.4, 46.2], \"size\": 330, \"color\": \"red\", \"at\": 0}"
+  },
+  "size": {
+   "place": "middle near (535, 850), about 380 wide, stands on y 970",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, size",
+  "picture": "pictures/sign-tent.jpg",
+  "bytes": 13472,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "sign-star",
+  "section": "signs",
+  "what": "a star, a small flat drawing for a map",
+  "looks": "A plain red five-pointed star with a dark outline.",
+  "mood": [
+   "bold",
+   "festive"
+  ],
+  "words": [
+   "favourite",
+   "capital",
+   "highlight",
+   "important",
+   "rating",
+   "winner",
+   "best",
+   "special"
+  ],
+  "fits": "Marking a capital or the most important spot.",
+  "not_for": "Political neutrality; a red star carries meanings.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"icon\", \"name\": \"star\", \"place\": [2.4, 46.2], \"size\": 330, \"color\": \"red\", \"at\": 0}"
+  },
+  "size": {
+   "place": "middle near (535, 810), about 360 wide",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, size",
+  "picture": "pictures/sign-star.jpg",
+  "bytes": 13537,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "sign-clock",
+  "section": "signs",
+  "what": "a clock, a small flat drawing for a map",
+  "looks": "A cream round clock face with red rim and two dark brown hands showing four o'clock, no numbers.",
+  "mood": [
+   "calm",
+   "clear"
+  ],
+  "words": [
+   "time",
+   "hour",
+   "timezone",
+   "deadline",
+   "later",
+   "schedule",
+   "watch",
+   "duration"
+  ],
+  "fits": "Time differences or how long something took.",
+  "not_for": "Telling an exact time; the hands are fixed.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"icon\", \"name\": \"clock\", \"place\": [2.4, 46.2], \"size\": 330, \"color\": \"red\", \"at\": 0}"
+  },
+  "size": {
+   "place": "middle near (535, 700), about 330 wide",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, size",
+  "picture": "pictures/sign-clock.jpg",
+  "bytes": 14019,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "sign-coin",
+  "section": "signs",
+  "what": "a coin, a small flat drawing for a map",
+  "looks": "A large cream dollar sign on a red disc with dark rim.",
+  "mood": [
+   "bold",
+   "financial"
+  ],
+  "words": [
+   "money",
+   "dollar",
+   "price",
+   "trade",
+   "cost",
+   "economy",
+   "cash",
+   "wealth"
+  ],
+  "fits": "Money, trade or cost tied to a place.",
+  "not_for": "Stories in other currencies; it is a dollar and not gold.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"icon\", \"name\": \"coin\", \"place\": [2.4, 46.2], \"size\": 330, \"color\": \"red\", \"at\": 0}"
+  },
+  "size": {
+   "place": "middle near (535, 700), about 330 wide",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, size",
+  "picture": "pictures/sign-coin.jpg",
+  "bytes": 14059,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ }
+]

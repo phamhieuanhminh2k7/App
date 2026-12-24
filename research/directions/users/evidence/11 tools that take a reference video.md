@@ -1,5 +1,7 @@
 # Which tools take a reference video and make "one like it"?
 
+> Corrected after the check in `25 the numbers checked.md`: `22 the nearest paid things.md` is newer: invideo and ChatCut do save workflows, Captions waits for a yes on a plan with a price, Mosaic now takes a reference.
+
 **Answer.** Many do now. At least a dozen let you give one video (a file or often a link) plus your own footage, and get
 an edit in that style: invideo, Captions, OpusClip, HyperFrames Studio (HeyGen), ChatCut, Cutback Selects, and smaller
 ones (Rescroll, MakeYours, Engrama, Shorty, Vyra, Narrative). Ad tools do the same for ads (Creatify, Topview,

@@ -1,0 +1,42 @@
+{
+ "raw": "C:/Users/Quan/raw-work/creators/moxxi/b8be8bf6-23a1-4964-b8fa-eb8ccf7480af.mp4",
+ "seen": "C:/Users/Quan/raw-work/watch/seen/moxxi",
+ "skin": "research/raw to short/watch/skins/moxxi.json",
+ "long": [
+  30,
+  45
+ ],
+ "sound": {
+  "lift": 12
+ },
+ "cuts": [
+  {
+   "at": [
+    58.6,
+    67.4
+   ],
+   "why": "going: she trots ahead"
+  },
+  {
+   "at": [
+    73.2,
+    81.6
+   ],
+   "why": "there: she sits down by a stick and smells it"
+  },
+  {
+   "at": [
+    160.2,
+    170.4
+   ],
+   "why": "going: over the snow"
+  },
+  {
+   "at": [
+    171.7,
+    176.3
+   ],
+   "why": "resting: she lies in the snow and looks back"
+  }
+ ]
+}

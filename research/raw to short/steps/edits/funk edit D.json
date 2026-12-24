@@ -1,0 +1,95 @@
+{
+ "look": "C:/Users/Quan/raw-work/steps/looks/funk.json",
+ "moves": [],
+ "things": [],
+ "turns": "auto",
+ "captions": {
+  "place": 0.468,
+  "fix": {
+   "doe": "dough",
+   "bowls": "balls"
+  }
+ },
+ "lasting": {
+  "show": "steps",
+  "at": 0,
+  "end": "look at all",
+  "steps": [
+   {
+    "say": "Knead",
+    "at": 2.53,
+    "done": "do great",
+    "wait": {
+     "value": "7 min",
+     "at": 2.58,
+     "until at": 4.13,
+     "way": "clock"
+    }
+   },
+   {
+    "say": "Let it rise",
+    "on": "about an hour",
+    "done": "doubled",
+    "wait": {
+     "value": "1 h 30 min",
+     "on": "an hour and",
+     "until": "it has doubled",
+     "way": "sign"
+    }
+   },
+   {
+    "say": "Weigh",
+    "on": "we want to divide",
+    "done": "perfect",
+    "numbers": [
+     {
+      "value": "100 g",
+      "on": "hundred"
+     },
+     {
+      "value": "100 g",
+      "on": "100",
+      "start": "91"
+     }
+    ]
+   },
+   {
+    "say": "Fold and turn",
+    "on": "we're just gonna fold",
+    "done": "Simple"
+   },
+   {
+    "say": "Rise again",
+    "on": "proof it one more",
+    "done": "out of the oven",
+    "wait": {
+     "value": "45 min",
+     "on": "45 minutes",
+     "until": "I just pulled",
+     "way": "sign"
+    }
+   },
+   {
+    "say": "Griddle",
+    "on": "Now we're going to put",
+    "numbers": [
+     {
+      "value": "5-6 min",
+      "on": "five to six"
+     }
+    ]
+   },
+   {
+    "say": "Check inside",
+    "on": "Okay there we go",
+    "done": "look at all",
+    "numbers": [
+     {
+      "value": "190 °F",
+      "on": "190"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -140,7 +140,7 @@ def tried(d, branch, ops):
     FS.numbered(FS.no_circle(FS.check(FS.tidy(own)))); return own, FS.numbers(n)
 def rows(d, branch, ops):
     """was and now of every op, and the ops that take them back -> (rows, back)"""
-    out, back = [], []; own = copy.deepcopy(FS.on(d, branch)); N = FS.numbers(d); say = lambda k, v: ("yes" if v else "no") if k == "gate" else (f"after {v} videos" if v else "never") if k == "off_after" else {"opus": "Opus 5.6", "sonnet": "Sonnet 5.6"}.get(v, v) if k == "model" else "; ".join(q["name"] + (f" (off after {q['off_after']} videos)" if q.get("off_after") else "") for q in v or []) or "none" if k == "questions" else "none" if v is None else str(v)
+    out, back = [], []; own = copy.deepcopy(FS.on(d, branch)); N = FS.numbers(d); say = lambda k, v: ("yes" if v else "no") if k == "gate" else (f"after {v} videos" if v else "never") if k == "off_after" else {"opus": "Opus 5.6", "sonnet": "Sonnet 5.6", "haiku": "Haiku 5.5"}.get(v, v) if k == "model" else "; ".join(q["name"] + (f" (off after {q['off_after']} videos)" if q.get("off_after") else "") for q in v or []) or "none" if k == "questions" else "none" if v is None else str(v)
     WHAT = {"model": "model", "off_after": "switches itself off", "questions": "questions it may ask you", "gate": "stops for your approval", "asks": "requests a step may make", "warn": "warning, times the expected credits", "stop": "ceiling, times the expected credits", "video": "sum for a whole video"}
     for o in ops:
         if o["op"] == "numbers":
@@ -217,7 +217,7 @@ OPS = """An op is one of:
 {"op": "rule.add", "id": "<agent>", "text": "...", "reach": "option" | "when" | "always", "when": "<the case, for when>", "reason": "<why he wanted it>"}
 {"op": "rule.set", "id": "<agent>", "index": <number of the rule>, "set": {"text" | "reach" | "when" | "reason": "..."}}
 {"op": "rule.delete", "id": "<agent>", "index": <number of the rule>}
-{"op": "agent.set", "id": "<agent>", "set": {"model": "opus" | "sonnet"}}      or {"off_after": <videos>} for a reviewer
+{"op": "agent.set", "id": "<agent>", "set": {"model": "opus" | "sonnet" | "haiku"}}      or {"off_after": <videos>} for a reviewer
 {"op": "resource.set", "id": "<resource>", "set": {"gate": true | false}}      or {"off_after": <videos>} for a stop or a request to the owner
 {"op": "numbers", "set": {"asks" | "warn" | "stop" | "video": <number>}}"""
 FORM = "Answer with JSON only:\n{\"proposals\": [{\"about\": \"<id of the agent or resource>\", \"kind\": \"<a few words>\", \"text\": \"<one or two sentences for the owner: what, and why>\", \"videos\": [\"<titles of the videos it comes from>\"], \"ops\": [<op>, ...]}]}\n" + OPS

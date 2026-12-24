@@ -1,0 +1,716 @@
+[
+ {
+  "id": "slide-between",
+  "section": "transitions",
+  "what": "the next picture pushes the old one away: the journey goes on",
+  "looks": "A meadow with a clock's lower half above, a lamplit room with a globe below, both mid-slide with a hard seam.",
+  "mood": [
+   "moving",
+   "onward"
+  ],
+  "words": [
+   "push",
+   "scroll",
+   "transition",
+   "next",
+   "travel",
+   "continue",
+   "shift",
+   "swipe"
+  ],
+  "fits": "going on from one scene to the next in a journey",
+  "not_for": "a surprise or a change into detail",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "change(from(3), slide(\"down\"));"
+  },
+  "size": {
+   "place": "whole picture",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "direction and seconds",
+  "picture": "pictures/slide-between.jpg",
+  "bytes": 21435,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for movement of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "dive-between",
+  "section": "transitions",
+  "what": "the old picture opens at one small spot and the next one lies inside it",
+  "looks": "Huge close-up of a cream clock face, a white-ringed round opening at its centre showing a room with a globe.",
+  "mood": [
+   "immersive",
+   "curious"
+  ],
+  "words": [
+   "zoom",
+   "portal",
+   "through",
+   "enter",
+   "inside",
+   "transition",
+   "tunnel",
+   "hole"
+  ],
+  "fits": "passing from a thing into the scene hidden inside it",
+  "not_for": "scenes with no natural spot to go into",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "change(from(3), through(540, 880, 60));"
+  },
+  "size": {
+   "place": "whole picture; opening near (540, 950), about 550 across",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "direction and seconds",
+  "picture": "pictures/dive-between.jpg",
+  "bytes": 9086,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for movement of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "match-between",
+  "section": "transitions",
+  "what": "a round thing of the old picture becomes the round thing of the next",
+  "looks": "Large blue and green globe floating in a moonlit sitting room with window, bookshelf and oval rug.",
+  "mood": [
+   "smooth",
+   "dreamy"
+  ],
+  "words": [
+   "morph",
+   "transition",
+   "link",
+   "round",
+   "continuity",
+   "shape",
+   "earth",
+   "blend"
+  ],
+  "fits": "linking two scenes through two similar round things in each picture",
+  "not_for": "scenes with no round object; the still shows little of the change",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "change(from(3), match([540, 850, 330], [540, 850, 200]));"
+  },
+  "size": {
+   "place": "whole picture; round thing middle near (540, 790), about 700 across",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "direction and seconds",
+  "picture": "pictures/match-between.jpg",
+  "bytes": 18546,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for movement of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "page-between",
+  "section": "transitions",
+  "what": "the picture is turned over like a page, once a video",
+  "looks": "A cream page with a grey edge turning over, blue sky at left, a lamplit room with a globe at right.",
+  "mood": [
+   "storybook",
+   "gentle"
+  ],
+  "words": [
+   "flip",
+   "book",
+   "chapter",
+   "turn",
+   "transition",
+   "leaf",
+   "story",
+   "paper"
+  ],
+  "fits": "moving to a new chapter in a story-like video",
+  "not_for": "fast cuts or repeating it often",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "change(from(3), page());"
+  },
+  "size": {
+   "place": "whole picture; page stands slanted at x 0-620",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "direction and seconds",
+  "picture": "pictures/page-between.jpg",
+  "bytes": 13800,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for movement of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "turn-rip",
+  "section": "transitions",
+  "what": "the picture is ripped like paper",
+  "looks": "Picture torn down the middle with white ragged paper edges, halves apart, cardboard page with handwriting behind.",
+  "mood": [
+   "sudden",
+   "handmade"
+  ],
+  "words": [
+   "tear",
+   "paper",
+   "split",
+   "break",
+   "transition",
+   "reveal",
+   "shred",
+   "open"
+  ],
+  "fits": "an abrupt break from one idea to the next",
+  "not_for": "gentle or serious continuations of the same idea",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"turn\": \"rip\", \"at\": \"it cost\"}"
+  },
+  "size": {
+   "place": "whole picture; tear runs down around x 540",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "frames (how long); colours from the look",
+  "picture": "pictures/turn-rip.jpg",
+  "bytes": 24769,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for movement of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "turn-tape-jump",
+  "section": "transitions",
+  "what": "a short jump like a worn tape",
+  "looks": "Picture rolled vertically with a grey static band and thin white lines, cardboard page with handwriting below.",
+  "mood": [
+   "retro",
+   "jumpy"
+  ],
+  "words": [
+   "vhs",
+   "glitch",
+   "static",
+   "rewind",
+   "transition",
+   "analog",
+   "flicker",
+   "cassette"
+  ],
+  "fits": "a quick jump in a raw or nostalgic video",
+  "not_for": "clean modern videos; may read as a fault",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"turn\": \"tape jump\", \"at\": \"it cost\"}"
+  },
+  "size": {
+   "place": "whole picture; static band near y 540",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "frames (how long); colours from the look",
+  "picture": "pictures/turn-tape-jump.jpg",
+  "bytes": 17281,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for movement of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "turn-flash-frame",
+  "section": "transitions",
+  "what": "one bright flash",
+  "looks": "Nearly blank pale yellow flash over a page with faint handwritten words 'before' and 'now'.",
+  "mood": [
+   "bright",
+   "sharp"
+  ],
+  "words": [
+   "blink",
+   "light",
+   "strobe",
+   "camera",
+   "snap",
+   "transition",
+   "burst",
+   "white"
+  ],
+  "fits": "one quick punchy change between two shots in a lively video",
+  "not_for": "repeating often or light-sensitive viewers",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"turn\": \"flash frame\", \"at\": \"it cost\"}"
+  },
+  "size": {
+   "place": "whole picture",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "frames (how long); colours from the look",
+  "picture": "pictures/turn-flash-frame.jpg",
+  "bytes": 8365,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for movement of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "turn-slide",
+  "section": "transitions",
+  "what": "the next picture slides in",
+  "looks": "The room picture blurred by motion, leaving to the left, while a white squared page comes in from the right.",
+  "mood": [
+   "quick",
+   "smooth"
+  ],
+  "words": [
+   "swipe",
+   "push",
+   "next",
+   "transition",
+   "scroll",
+   "move",
+   "shift",
+   "motion"
+  ],
+  "fits": "a brisk clean step to the next point",
+  "not_for": "dramatic or emotional changes of subject or mood",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"turn\": \"slide\", \"at\": \"it cost\"}"
+  },
+  "size": {
+   "place": "whole picture; edge between them near x 480",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "frames (how long); colours from the look",
+  "picture": "pictures/turn-slide.jpg",
+  "bytes": 10172,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for movement of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "turn-wipe",
+  "section": "transitions",
+  "what": "a clean edge wipes the next picture in",
+  "looks": "White squared page with 'before' covering the left, a sharp blue-edged line separating it from the room picture.",
+  "mood": [
+   "clean",
+   "crisp"
+  ],
+  "words": [
+   "sweep",
+   "edge",
+   "reveal",
+   "transition",
+   "next",
+   "cover",
+   "curtain",
+   "swipe"
+  ],
+  "fits": "a tidy change in a clean explanatory video",
+  "not_for": "raw or playful styles wanting more energy",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"turn\": \"wipe\", \"at\": \"it cost\"}"
+  },
+  "size": {
+   "place": "whole picture; edge near x 610",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "frames (how long); colours from the look",
+  "picture": "pictures/turn-wipe.jpg",
+  "bytes": 17496,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for movement of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "turn-grid",
+  "section": "transitions",
+  "what": "four columns change one after another",
+  "looks": "Four vertical strips at different heights, white squared page and room picture interlocking, thin blue edges.",
+  "mood": [
+   "modern",
+   "rhythmic"
+  ],
+  "words": [
+   "columns",
+   "blinds",
+   "strips",
+   "stagger",
+   "transition",
+   "slices",
+   "panels",
+   "tiles"
+  ],
+  "fits": "a lively but tidy change between two sections",
+  "not_for": "calm moments or frequent repetition",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"turn\": \"grid\", \"at\": \"it cost\"}"
+  },
+  "size": {
+   "place": "whole picture; four strips about 270 wide",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "frames (how long); colours from the look",
+  "picture": "pictures/turn-grid.jpg",
+  "bytes": 17274,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for movement of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "turn-fade",
+  "section": "transitions",
+  "what": "one picture melts into the next",
+  "looks": "The room with the drawn figure and a pale squared page with chart words seen through each other, washed out.",
+  "mood": [
+   "gentle",
+   "soft"
+  ],
+  "words": [
+   "dissolve",
+   "crossfade",
+   "melt",
+   "blend",
+   "transition",
+   "smooth",
+   "mix",
+   "ghost"
+  ],
+  "fits": "a soft passage of time or calm change of subject",
+  "not_for": "punchy moments; midway both pictures look washed out",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"turn\": \"fade\", \"at\": \"it cost\"}"
+  },
+  "size": {
+   "place": "whole picture",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "frames (how long); colours from the look",
+  "picture": "pictures/turn-fade.jpg",
+  "bytes": 17345,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for movement of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "turn-slices",
+  "section": "transitions",
+  "what": "slices of the next picture shoot in",
+  "looks": "Slanted yellow strips with white edges slide over the room at different offsets, carrying small dark words BEFORE and NOW.",
+  "mood": [
+   "playful",
+   "lively"
+  ],
+  "words": [
+   "stripes",
+   "wipe",
+   "blinds",
+   "shutter",
+   "bands",
+   "transition",
+   "swipe",
+   "reveal"
+  ],
+  "fits": "Jumping from one topic to the next in a quick, cheerful video.",
+  "not_for": "Serious or sad moments; it covers the whole picture loudly.",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"turn\": \"slices\", \"at\": \"it cost\"}"
+  },
+  "size": {
+   "place": "whole picture",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "frames (how long); colours from the look",
+  "picture": "pictures/turn-slices.jpg",
+  "bytes": 8714,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for movement of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "turn-pop",
+  "section": "transitions",
+  "what": "the next picture jumps in as a sticker",
+  "looks": "A tilted yellow card with rounded corners and a white rim, soft shadow, grows over the room, small words BEFORE NOW.",
+  "mood": [
+   "playful",
+   "bouncy"
+  ],
+  "words": [
+   "card",
+   "zoom",
+   "bounce",
+   "appear",
+   "overlay",
+   "transition",
+   "snap",
+   "cutout"
+  ],
+  "fits": "Bringing in a new example or product with a light, friendly bounce.",
+  "not_for": "Calm storytelling or documentary tone.",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"turn\": \"pop\", \"at\": \"it cost\"}"
+  },
+  "size": {
+   "place": "starts in the middle, card from y 350 to 1650, middle near (540, 1000)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "frames (how long); colours from the look",
+  "picture": "pictures/turn-pop.jpg",
+  "bytes": 16116,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for movement of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "turn-blob",
+  "section": "transitions",
+  "what": "a round soft form opens to the next picture",
+  "looks": "An irregular yellow shape with a thick pink ring opens in the middle of the room, showing the next picture inside.",
+  "mood": [
+   "playful",
+   "soft"
+  ],
+  "words": [
+   "circle",
+   "bubble",
+   "iris",
+   "splash",
+   "organic",
+   "reveal",
+   "transition",
+   "morph"
+  ],
+  "fits": "A friendly change of scene in kids, lifestyle or joking videos.",
+  "not_for": "Formal subjects; the pink and yellow are loud.",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"turn\": \"blob\", \"at\": \"it cost\"}"
+  },
+  "size": {
+   "place": "shape from y 420 to 1430, middle near (540, 900)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "frames (how long); colours from the look",
+  "picture": "pictures/turn-blob.jpg",
+  "bytes": 21386,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for movement of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "turn-slow-fade",
+  "section": "transitions",
+  "what": "a long soft melting",
+  "looks": "The room and man seen through a pale milky veil, the next picture's words faintly showing through on the left.",
+  "mood": [
+   "calm",
+   "gentle"
+  ],
+  "words": [
+   "dissolve",
+   "crossfade",
+   "blend",
+   "transition",
+   "soft",
+   "memory",
+   "time",
+   "passing"
+  ],
+  "fits": "Time passing or a quiet change of thought in a calm story.",
+  "not_for": "Fast jokes or lists; it slows everything and looks hazy.",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"turn\": \"slow fade\", \"at\": \"it cost\"}"
+  },
+  "size": {
+   "place": "whole picture",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "frames (how long); colours from the look",
+  "picture": "pictures/turn-slow-fade.jpg",
+  "bytes": 17518,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for movement of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "turn-light-leak",
+  "section": "transitions",
+  "what": "warm light runs over the picture",
+  "looks": "A strong warm white glow washes in from the left over the room, the man and faint words half bleached.",
+  "mood": [
+   "warm",
+   "dreamy"
+  ],
+  "words": [
+   "flare",
+   "glow",
+   "sunshine",
+   "flash",
+   "film",
+   "nostalgia",
+   "bright",
+   "transition"
+  ],
+  "fits": "Memories, holidays or a hopeful turn in a warm story.",
+  "not_for": "Pictures with important text; it bleaches them away.",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"turn\": \"light leak\", \"at\": \"it cost\"}"
+  },
+  "size": {
+   "place": "whole picture, brightest upper left near (270, 400)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "frames (how long); colours from the look",
+  "picture": "pictures/turn-light-leak.jpg",
+  "bytes": 12419,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for movement of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "turn-breath",
+  "section": "transitions",
+  "what": "a short dark breath between two pictures",
+  "looks": "The whole room sinks into a dim brown shade for a moment, man and faint words barely lit.",
+  "mood": [
+   "quiet",
+   "serious"
+  ],
+  "words": [
+   "dip",
+   "black",
+   "pause",
+   "blink",
+   "darken",
+   "chapter",
+   "transition",
+   "silence"
+  ],
+  "fits": "A pause before something weighty or a new chapter.",
+  "not_for": "Upbeat quick cuts; it may look like an exposure fault.",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"turn\": \"breath\", \"at\": \"it cost\"}"
+  },
+  "size": {
+   "place": "whole picture",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "frames (how long); colours from the look",
+  "picture": "pictures/turn-breath.jpg",
+  "bytes": 9348,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for movement of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ }
+]

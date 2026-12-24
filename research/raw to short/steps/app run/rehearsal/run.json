@@ -1,0 +1,95 @@
+{
+ "credits": 280,
+ "steps": {
+  "see.0": {
+   "credits": 0,
+   "seconds": 1244,
+   "tries": null
+  },
+  "eyes.0": {
+   "credits": 120,
+   "seconds": 0,
+   "tries": null
+  },
+  "pieces.0": {
+   "credits": 0,
+   "seconds": 1,
+   "tries": null
+  },
+  "marker.0": {
+   "credits": 20,
+   "seconds": 0,
+   "tries": null
+  },
+  "colours.0": {
+   "credits": 0,
+   "seconds": 4,
+   "tries": null
+  },
+  "finder.0": {
+   "credits": 0,
+   "seconds": 0,
+   "tries": null
+  },
+  "signs_eyes.0": {
+   "credits": 50,
+   "seconds": 0,
+   "tries": null
+  },
+  "reader.0": {
+   "credits": 20,
+   "seconds": 1,
+   "tries": null
+  },
+  "planner.0": {
+   "credits": 20,
+   "seconds": 4,
+   "tries": null
+  },
+  "cuts.0": {
+   "credits": 0,
+   "seconds": 1464,
+   "tries": null
+  },
+  "editor.0": {
+   "credits": 20,
+   "seconds": 1,
+   "tries": null
+  },
+  "joiner.0": {
+   "credits": 0,
+   "seconds": 2,
+   "tries": null
+  },
+  "stills.0": {
+   "credits": 0,
+   "seconds": 8,
+   "tries": null
+  },
+  "judge.0": {
+   "credits": 10,
+   "seconds": 0,
+   "tries": null
+  },
+  "film.0": {
+   "credits": 0,
+   "seconds": 3125,
+   "tries": null
+  },
+  "checker.0": {
+   "credits": 0,
+   "seconds": 27,
+   "tries": null
+  },
+  "besides.0": {
+   "credits": 0,
+   "seconds": 1831,
+   "tries": null
+  },
+  "last.0": {
+   "credits": 20,
+   "seconds": 0,
+   "tries": null
+  }
+ }
+}

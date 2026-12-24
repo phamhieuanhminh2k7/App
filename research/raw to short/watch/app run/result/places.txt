@@ -1,0 +1,24 @@
+30.2 s, 4 pictures, 13.9 events a minute, frame full, skin moxxi, the walk
+PICTURES: in the short | raw seconds | how it comes in | why
+  0.0 -   4.0 | 63.4 - 67.4 | begins | going: she sets off up the wood-chip path, large at first and farther off by the end; stops while she can still be seen
+  4.0 -  10.8 | 74.4 - 81.2 | cut | there: she turns her head and looks off to the right, very close by the end
+ 10.8 -  26.2 | 89.4 - 104.8 | cut | there: she comes up close under the camera and a hand takes hold of a stick beside her
+ 26.2 -  30.2 | 108.4 - 112.4 | cut | a quiet end: she comes down the slope sniffing, stands, looks ahead and turns her head
+LAID ON IT
+  0.0 -   2.2 | title | MOXXI'S WALK
+  4.1 -   5.9 | line | VERY BUSY HERE
+ 18.0 -  19.8 | line | IS THAT MY STICK
+ 27.7 -  29.3 | line | ALL SNIFFED
+THE EDITOR'S WORDS, put into this person's mouth; nobody said or wrote them. To be approved:
+- VERY BUSY HERE
+- IS THAT MY STICK
+- ALL SNIFFED
+- MOXXI'S WALK
+
+CHECK BY NUMBERS
+ok    length 30.2 s, planned 30.2
+ok    no black stretch
+ok    loudest -29 dB, middle -50 dB
+ok    the place's sound changes by at most 5 dB at a join
+LOOK  title "MOXXI'S WALK" lies partly on the subject at 0.0 s
+Not looked at by code: whether a written line is true or funny, whether the move is whole, how the sound is.

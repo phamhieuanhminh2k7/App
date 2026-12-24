@@ -228,3 +228,4 @@ class Box(Label):
 THINGS = {"number": Number, "sum": Sum, "chart": Chart, "list": List, "label": Label, "box": Box}
 try: import things_more as _M; THINGS.update(_M.THINGS)
 except ImportError as e: print("things_more.py:", e)
+import steps as _S; THINGS.update(_S.THINGS)                                   # clock: a wait made short (steps.py)

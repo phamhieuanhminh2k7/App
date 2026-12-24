@@ -1,5 +1,7 @@
 # How do video makers react when a tool offers an agent or a workflow they can open and change?
 
+> Corrected after the check in `25 the numbers checked.md`: Adobe's 44% (review, edit, undo) is what would make creators comfortable giving an agent MORE freedom, not a share who demand undo.
+
 Looked up 24 December 2026, on the web only.
 
 **The answer.** Most want the finished thing, and a way to change one part of it. A smaller group likes to build and to open the boxes: technical people, studios and agencies that repeat one job. No tool we checked says how many of its users open the boxes. But the tools themselves have moved toward hiding them: ComfyUI added a screen with no nodes, Flora gives ready-made flows, Runway lets an agent build the graph for you. An agent is welcome as a helper. People leave when it costs money and misses, when a fix means doing it all again, or when they cannot see and undo what it did.

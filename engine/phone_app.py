@@ -16,7 +16,7 @@ FILE, OPEN, DAY = 50 << 30, 20, 300                                           # 
 TAKES = {*flow.PICTURES, *flow.CLIPS, *flow.SOUNDS, *"txt md csv json srt vtt ass pdf rtf doc docx odt xls xlsx ods ppt pptx odp heic heif avif tif tiff aif aiff wma wmv mpg mpeg mts m2ts 3gp".split()}      # what a phone may send: nothing that a PC runs
 ORDERS = {"claude.md", "claude.local.md", "agents.md"}                        # files that an agent would read as its instructions
 CODE_FOR, TRIES, KEEP, TICKET = 600, 5, 7 * 86400, 600                                     # a code's life in seconds; wrong tries before another code; how long an unfinished upload is kept
-MODELS = {"opus": "Opus 5.6", "sonnet": "Sonnet 5.6"}; STATES = {"waits": "waiting", "finished": "done"}      # the phone's names for two of the states of engine/standing.py; the others are the same
+MODELS = {"opus": "Opus 5.6", "sonnet": "Sonnet 5.6", "haiku": "Haiku 5.5"}; STATES = {"waits": "waiting", "finished": "done"}      # the phone's names for two of the states of engine/standing.py; the others are the same
 FILES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json", ".json": "application/manifest+json", ".woff2": "font/woff2"}
 Refused = check.Refused; NO = (Refused, ValueError)                             # what is refused in plain words, by the app or by the engine
 class Wrong(ValueError):

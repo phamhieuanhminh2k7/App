@@ -1,0 +1,68 @@
+{
+ "pace": "breaths",
+ "frame": "follow",
+ "keep": [
+  {
+   "from": "how to make the",
+   "to": "ever had in your life",
+   "near": 5,
+   "why": "what it will be"
+  },
+  {
+   "from": "Look at that",
+   "to": "we want it to look",
+   "near": 248,
+   "why": "the dough"
+  },
+  {
+   "from": "we're looking for a",
+   "to": "so close",
+   "near": 418,
+   "why": "weigh"
+  },
+  {
+   "at": [
+    424.4,
+    431.2
+   ],
+   "why": "weigh: the scale counts up to 100"
+  },
+  {
+   "from": "we're just gonna fold",
+   "to": "Simple",
+   "near": 504,
+   "why": "the whole move, untouched"
+  },
+  {
+   "from": "Now we're going to put",
+   "to": "on top",
+   "near": 621,
+   "why": "griddle"
+  },
+  {
+   "at": [
+    647.6,
+    655.0
+   ],
+   "why": "turning them, no word"
+  },
+  {
+   "from": "Okay there we go",
+   "to": "190",
+   "near": 756,
+   "why": "check"
+  },
+  {
+   "from": "look at all",
+   "to": "look at that",
+   "near": 840,
+   "why": "the inside"
+  },
+  {
+   "from": "mmm",
+   "to": "delicious",
+   "near": 858,
+   "why": "bite"
+  }
+ ]
+}

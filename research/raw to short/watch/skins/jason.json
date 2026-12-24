@@ -1,0 +1,3 @@
+{"name": "jason, no words", "colours": {"text": "#FFFFFF", "edge": "#0B0C0C", "ink": "#16181A", "paper": "#FFFFFF", "accent": "#D9C88A", "second": "#A8433F", "ground": "#0B0C0C"}, "font": "clean thin", "case": "as said", "line": "tag", "line_size": 44, "frame_line": 3, "stamp_font": "courier",
+ "limits": {"lines_a_minute": 3, "closest": 1.0, "shortest_piece": 5.0, "events_a_minute": 12}, "begin": "dark", "end": "dark",
+ "never": ["!!", "follow", "stunning", "breathtaking", "wait for it"], "why": "tag, stamp, black and thin white line from b1e0d184 and cfc32bf3; colours measured by the lead of 'day in pieces'"}

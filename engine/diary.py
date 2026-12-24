@@ -32,10 +32,11 @@ def format_words(o):
             "judged": f"Judged a video of {f}", "updated": f"Taught {f}" + (f" ({o.get('scope')}): {o.get('note')}" if o.get("note") else ""), "answered": f"You answered a question of {f}: {o.get('choice')}" + (f" - {o.get('note')}" if o.get("note") else ""),
             "went back": f"{f} went back to workflow version {o.get('to')}", "rule removed": f"A rule of the skill {f} was removed: {o.get('text')}", "example kept": f"A video became example {o.get('example')} of the skill {f}",
             "video joined": f"A video now uses the skill {f}", "video left": "A video stopped using its skill"}.get(ev, f"{f}: {ev}")
-PRICE = {"fable": (8, 16, 0.2, 40), "opus": (4, 8, 0.2, 20), "sonnet": (2, 4, 0.1, 10), "haiku": (0.1, 0.2, 0.01, 0.5)}      # dollars for a million tokens: new, kept for an hour, read again, written (December 2026). Only to compare answers; a plan is not billed by it
-def worth(models):
-    """what the tokens would cost without a plan: the fairest way to compare two answers"""
-    return sum(p[0] * u.get("inputTokens", 0) + p[1] * u.get("cacheCreationInputTokens", 0) + p[2] * u.get("cacheReadInputTokens", 0) + p[3] * u.get("outputTokens", 0) for m, u in (models or {}).items() for k, p in PRICE.items() if k in m) / 1e6
+PRICE = {"fable": (8, 16, 0.2, 40), "opus": (4, 8, 0.2, 20), "sonnet": (2, 4, 0.1, 10), "haiku": (0.1, 0.2, 0.01, 0.5)}; LONG = {"haiku": (100000, 5)}      # LONG: one request that reads more tokens than that costs so many times as much. PRICE: dollars for a million tokens: new, kept for an hour, read again, written (December 2026). Only to compare answers; a plan is not billed by it
+def worth(models, one=False):
+    """what the tokens would cost without a plan: the fairest way to compare two answers. one: these are the tokens of ONE request (Haiku costs more for a very long one)"""
+    more = lambda k, u: LONG[k][1] if one and k in LONG and sum(u.get(x, 0) for x in ("inputTokens", "cacheCreationInputTokens", "cacheReadInputTokens")) > LONG[k][0] else 1
+    return sum(more(k, u) * (p[0] * u.get("inputTokens", 0) + p[1] * u.get("cacheCreationInputTokens", 0) + p[2] * u.get("cacheReadInputTokens", 0) + p[3] * u.get("outputTokens", 0)) for m, u in (models or {}).items() for k, p in PRICE.items() if k in m) / 1e6
 def days(): return sorted((f[:-6] for f in os.listdir(LOGS) if f.endswith(".jsonl")), reverse=True) if os.path.isdir(LOGS) else []
 def told(day, in_words, titles=None):
     """one day, request by request: what was asked, what Claude did, what it took, what went wrong"""

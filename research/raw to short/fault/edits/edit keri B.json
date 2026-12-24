@@ -1,0 +1,98 @@
+{
+ "look": "C:/Users/Quan/raw-work/fault/looks/keri.json",
+ "turns": "auto",
+ "moves": [],
+ "captions": {
+  "place": 0.475,
+  "fix": {}
+ },
+ "things": [
+  {
+   "thing": "tries",
+   "where": [
+    70,
+    985
+   ],
+   "points": [
+    {
+     "t": "the display",
+     "on": "display",
+     "mark": "tick",
+     "mark on": "right"
+    },
+    {
+     "t": "this button",
+     "on": "press",
+     "mark": "cross",
+     "mark on": "can't"
+    },
+    {
+     "t": "a new button",
+     "on": "power goes on",
+     "mark": "tick",
+     "mark on": "Look at that"
+    }
+   ]
+  },
+  {
+   "thing": "lens",
+   "from": "something wrong with this",
+   "to": "broken apart",
+   "at": [
+    0.545,
+    0.235,
+    0.77,
+    0.335
+   ],
+   "seen": 34.7,
+   "follow": false,
+   "room": [
+    60,
+    1215,
+    1020,
+    1640
+   ],
+   "near": 32
+  },
+  {
+   "thing": "lens",
+   "from": "The whole top section",
+   "to": "is gone",
+   "at": [
+    0.48,
+    0.225,
+    0.7,
+    0.325
+   ],
+   "seen": 44.58,
+   "say": "top is gone",
+   "say on": "gone",
+   "room": [
+    60,
+    1215,
+    1020,
+    1640
+   ]
+  },
+  {
+   "thing": "lens",
+   "secs": [
+    52.2,
+    55.7
+   ],
+   "at": [
+    0.49,
+    0.125,
+    0.81,
+    0.235
+   ],
+   "seen": 54.8,
+   "room": [
+    60,
+    1215,
+    1020,
+    1640
+   ]
+  }
+ ]
+}

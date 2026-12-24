@@ -22,7 +22,7 @@ export type Hold = { why: "step" | "video"; step: string | null; credits: number
 export type Now = { state: string; at_work: boolean; can_stop: boolean; waits: { id: string; kind: string; on: string }[] };
 export type Run = { now: Now; parked: null | { why: string; at: string }; word: string; off: string[]; expected: { credits: number | null; seconds: number | null; unknown: number }; hold: Hold | null; requests: Request[]; questions: Question[]; state: "new" | "running" | "stopped" | "finished" | "parked"; credits: number; resources: Record<string, RunRes>; steps: Record<string, RunStep>; notes: { id: string; on: string; at: number | null; text: string; open: boolean; reach?: string; when?: string }[]; back: string | null; says: { id: string; who: string; text: string; ask: Ask | null; done: boolean }[]; wrong?: string };
 
-export const MODELS: [string, string][] = [["opus", "Opus 5.6"], ["sonnet", "Sonnet 5.6"]];
+export const MODELS: [string, string][] = [["opus", "Opus 5.6"], ["sonnet", "Sonnet 5.6"], ["haiku", "Haiku 5.5"]];
 export const modelName = (m: string | null) => MODELS.find(x => x[0] === m)?.[1] ?? (m || "");
 export const KINDS: [string, string][] = [["", "gives"], ["crew", "crew of subagents"], ["give", "waits for you to give"], ["wait", "waits for another agent"], ["back", "sent back by a reviewer"]];
 export const kindName = (k: string) => KINDS.find(x => x[0] === k)?.[1] ?? k;

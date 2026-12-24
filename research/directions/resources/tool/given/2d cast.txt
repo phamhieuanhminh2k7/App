@@ -1,0 +1,5 @@
+```js
+function mia(g, t, o = {}) { man(g, { id: "mia", x: 540, y: 1310, h: 760, turn: .4, style: "short", hair: "#5a3524", skin: "#f2c39b", shirt: "#e8604c", pants: "#33466e", face: { mood: "calm" }, ...o }); }
+function show_mia(g, t) { g.fill(["#cfe8f5", "#eef6fa"]); g.ground(1310, "#b9d6a0"); mia(g, t); }
+```
+mia(g, t, { x, y, h, face, do, go, turn, hold }): Mia stands at x, y (the ground); 760 high at her default; everything man() takes is passed on.

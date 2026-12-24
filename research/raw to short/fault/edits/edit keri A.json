@@ -1,0 +1,154 @@
+{
+ "look": "C:/Users/Quan/raw-work/fault/looks/keri.json",
+ "turns": "auto",
+ "moves": [],
+ "captions": {
+  "place": 0.475,
+  "fix": {}
+ },
+ "things": [
+  {
+   "thing": "lens",
+   "from": "feels way different",
+   "to": "rest mushy",
+   "at": [
+    0.5,
+    0.27,
+    0.72,
+    0.365
+   ],
+   "seen": 3.5,
+   "say": "this button"
+  },
+  {
+   "thing": "lens",
+   "from": "something wrong with this",
+   "to": "broken apart",
+   "at": [
+    0.545,
+    0.235,
+    0.77,
+    0.335
+   ],
+   "seen": 19.6,
+   "follow": false
+  },
+  {
+   "thing": "draw",
+   "from": "So this is how",
+   "to": "is gone",
+   "tall": 56,
+   "where": "bottom",
+   "shapes": [
+    {
+     "rect": [
+      22,
+      36,
+      56,
+      12
+     ],
+     "round": 1.5,
+     "fill": "black",
+     "on": "button"
+    },
+    {
+     "path": [
+      [
+       32,
+       36
+      ],
+      [
+       50,
+       28
+      ],
+      [
+       68,
+       36
+      ]
+     ],
+     "wide": 1.5,
+     "ink": "metal"
+    },
+    {
+     "text": "foil",
+     "at": [
+      89,
+      30
+     ],
+     "size": 8,
+     "points at": [
+      62,
+      32
+     ]
+    },
+    {
+     "rect": [
+      39,
+      8,
+      22,
+      15
+     ],
+     "round": 2,
+     "fill": "red",
+     "on": "The whole top"
+    },
+    {
+     "text": "top",
+     "at": [
+      14,
+      15
+     ],
+     "size": 8,
+     "points at": [
+      38,
+      15
+     ]
+    },
+    {
+     "line": [
+      [
+       33,
+       3
+      ],
+      [
+       67,
+       28
+      ]
+     ],
+     "ink": "bad",
+     "wide": 1.8,
+     "on": "gone"
+    },
+    {
+     "line": [
+      [
+       67,
+       3
+      ],
+      [
+       33,
+       28
+      ]
+     ],
+     "ink": "bad",
+     "wide": 1.8,
+     "on": "gone"
+    }
+   ]
+  },
+  {
+   "thing": "lens",
+   "secs": [
+    45.36,
+    53.9
+   ],
+   "at": [
+    0.49,
+    0.125,
+    0.81,
+    0.235
+   ],
+   "seen": 48.05
+  }
+ ]
+}

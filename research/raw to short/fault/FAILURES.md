@@ -1,0 +1,10 @@
+# Wrong turns, as types (finding a fault, 24 December 2026)
+Each: what happened | how noticed | cost | what holds against it now | open?
+
+1. **The name that looks right is another place.** `cd` with the typed path went without an error into the twin folder (accents stored differently): no brief, no kit | the folders were "missing" | one round | relative paths, never `cd` | known before, met again
+2. **A borrowed tool is right for its maker's films only.** The day lead's `earlier.py` cuts sheets of upright videos in the wrong places; it says "7 videos" and is content | the first picture was opened | minutes | own `tool/earlier.py` works out the tile from the film's size | his still does it
+3. **The cleaner throws away the point.** The kit's cutter takes every pause over 0.95 s out, also inside a stretch given in seconds, and begins it at the first word: the wait for the green light was gone | reading the code before cutting | none | `tool/cutting.py`: a stretch in seconds stays whole; `quiet.py plan` says when a wait is cut into | repaired for this kind only
+4. **A sense that is blind and does not say so.** The hand finder saw hands in 11 % of a film where they are nearly always there (they are too near). My rule used "no hands" as a sign of waiting | the numbers were counted | one rule rewritten | hands are not asked any more | the kit's "follow the hands" for the frame suffers the same: next line
+5. **The frame follows nothing and does not mind.** Upright crop of a wide bench: nothing found to follow, so the middle, and the radio with its lit display stood outside the picture at the very payoff | grid sheet | one cut | `"middle"` for each stretch | somebody with eyes has to give it
+6. **A rule repaired on one film breaks the next.** Making weak light count more turned five soldering stretches into "waits" | the eye marks, run again at once | minutes | without a word that asks or answers it is never a wait | -
+7. **The judge marked by the same eye.** 47 silences were marked before any number was seen, but by me, from stills | - | - | first blind result kept: 29 of 35 on films the rule had not been made on | nobody else has marked

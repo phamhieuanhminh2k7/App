@@ -1,0 +1,508 @@
+[
+ {
+  "id": "map-number",
+  "section": "charts",
+  "what": "a counting number over a map",
+  "looks": "A large dark 551,500 km² with cream outline across the top of the Europe map.",
+  "mood": [
+   "factual",
+   "bold"
+  ],
+  "words": [
+   "counter",
+   "area",
+   "statistic",
+   "figure",
+   "total",
+   "size",
+   "quantity",
+   "data"
+  ],
+  "fits": "Stating an area or population over the place it belongs to.",
+  "not_for": "When viewers cannot tell which country the figure means.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"number\", \"to\": 551500, \"after\": \" km²\", \"at\": 0, \"take\": 0.8}"
+  },
+  "size": {
+   "place": "number middle near (540, 280), about 700 wide",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, place",
+  "picture": "pictures/map-number.jpg",
+  "bytes": 24235,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "map-bars",
+  "section": "charts",
+  "what": "lengths compared over a map",
+  "looks": "Two lying bars over the map, red for France and yellow for Spain, with small names and values.",
+  "mood": [
+   "factual",
+   "clear"
+  ],
+  "words": [
+   "comparison",
+   "graph",
+   "ranking",
+   "versus",
+   "area",
+   "statistic",
+   "data",
+   "horizontal"
+  ],
+  "fits": "Comparing two or three lengths or areas over the map.",
+  "not_for": "Many rows; names and numbers are already small.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"bars\", \"rows\": [{\"name\": \"France\", \"value\": 551500, \"color\": \"red\", \"at\": 0}, {\"name\": \"Spain\", \"value\": 505990, \"color\": \"yellow\", \"at\": 0}], \"unit\": \" km²\", \"at\": 0}"
+  },
+  "size": {
+   "place": "bars across top from y 290 to 530, left x 90 to 860",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, place",
+  "picture": "pictures/map-bars.jpg",
+  "bytes": 24238,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "huge-number-dots",
+  "section": "charts",
+  "what": "one huge number with a hundred dots under it, so many lit",
+  "looks": "On near black, a white title, a giant orange 97%, a caption, and a hundred dots with 97 lit orange.",
+  "mood": [
+   "striking",
+   "clear"
+  ],
+  "words": [
+   "percentage",
+   "statistic",
+   "share",
+   "majority",
+   "proportion",
+   "data",
+   "infographic",
+   "ratio"
+  ],
+  "fits": "One big percentage that carries the whole point.",
+  "not_for": "Comparing several values; lower third is empty.",
+  "use": {
+   "kind": "row",
+   "kit": "data",
+   "call": "{\"kind\": \"number\", \"value\": \"nor.2025\", \"unit\": \"%\", \"note\": \"of new cars have a plug\", \"say\": \"ninety\"}"
+  },
+  "size": {
+   "place": "number middle near (540, 750); dots y 1050 to 1340",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "the paper (night, black, slate, cream, ice); colours of the hero in the kit's look.py",
+  "picture": "pictures/huge-number-dots.jpg",
+  "bytes": 18511,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the data story kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "hundred-people",
+  "section": "charts",
+  "what": "a hundred small people, the lit ones change on a word",
+  "looks": "On cream, a big orange 75 and a grid of a hundred small person icons, most orange, the rest grey.",
+  "mood": [
+   "human",
+   "clear"
+  ],
+  "words": [
+   "crowd",
+   "percentage",
+   "population",
+   "share",
+   "pictogram",
+   "proportion",
+   "survey",
+   "citizens"
+  ],
+  "fits": "Turning a percentage of people into something countable.",
+  "not_for": "Things that are not people, or very tiny shares.",
+  "use": {
+   "kind": "row",
+   "kit": "data",
+   "call": "{\"kind\": \"hundred\", \"thing\": \"person\", \"steps\": [{\"value\": \"nor.2020\", \"note\": \"of 100 people\", \"on\": \"few\"}]}"
+  },
+  "size": {
+   "place": "number near (180, 650); people grid y 800 to 1350",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "the paper (night, black, slate, cream, ice); colours of the hero in the kit's look.py",
+  "picture": "pictures/hundred-people.jpg",
+  "bytes": 20171,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the data story kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "standing-bars",
+  "section": "charts",
+  "what": "one to five standing bars",
+  "looks": "On cream, three upright bars, a tall orange one at 97% and two grey ones, with country names underneath.",
+  "mood": [
+   "factual",
+   "clear"
+  ],
+  "words": [
+   "columns",
+   "comparison",
+   "histogram",
+   "ranking",
+   "versus",
+   "percentage",
+   "graph",
+   "data"
+  ],
+  "fits": "Comparing a few values with one as the hero.",
+  "not_for": "Trends over time or more than five items.",
+  "use": {
+   "kind": "row",
+   "kit": "data",
+   "call": "{\"kind\": \"columns\", \"unit\": \"%\", \"bars\": [{\"name\": \"Norway\", \"value\": \"nor.2025\", \"on\": \"three\", \"hero\": true}, {\"name\": \"China\", \"value\": \"chn.2025\", \"on\": \"Compare\"}, {\"name\": \"World\", \"value\": \"wrl.2025\", \"on\": \"the\"}]}"
+  },
+  "size": {
+   "place": "bars y 750 to 1380, names at y 1420",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "the paper (night, black, slate, cream, ice); colours of the hero in the kit's look.py",
+  "picture": "pictures/standing-bars.jpg",
+  "bytes": 9005,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the data story kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "line-over-years",
+  "section": "charts",
+  "what": "a line over years, drawn by a pen that stops where one says",
+  "looks": "On near black, a big grey 2025, a steep orange Norway line to 97% and a low grey World line.",
+  "mood": [
+   "factual",
+   "rising"
+  ],
+  "words": [
+   "graph",
+   "trend",
+   "growth",
+   "history",
+   "timeline",
+   "curve",
+   "progress",
+   "data"
+  ],
+  "fits": "Showing how something climbed across years.",
+  "not_for": "Phone legibility of small axis labels; one-moment facts.",
+  "use": {
+   "kind": "row",
+   "kit": "data",
+   "call": "{\"kind\": \"line\", \"hero\": \"nor\", \"others\": [\"wrl\"], \"unit\": \"%\", \"top\": 100, \"ticks\": [25, 50], \"stops\": [{\"year\": 2015}, {\"year\": 2020, \"on\": \"climbs\", \"keep\": true}, {\"year\": 2025, \"on\": \"jumps\"}]}"
+  },
+  "size": {
+   "place": "chart y 750 to 1340, end point near (730, 700)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "the paper (night, black, slate, cream, ice); colours of the hero in the kit's look.py",
+  "picture": "pictures/line-over-years.jpg",
+  "bytes": 10430,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the data story kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "line-with-band",
+  "section": "charts",
+  "what": "a line over years with one stretch marked and named",
+  "looks": "On cream, an orange rising line with a framed stretch labelled 5 years, the rest faded, ending at 97%.",
+  "mood": [
+   "factual",
+   "focused"
+  ],
+  "words": [
+   "period",
+   "highlight",
+   "interval",
+   "trend",
+   "graph",
+   "era",
+   "span",
+   "timeline"
+  ],
+  "fits": "Pointing to the years when the change happened.",
+  "not_for": "Stories without one special period.",
+  "use": {
+   "kind": "row",
+   "kit": "data",
+   "call": "{\"kind\": \"line\", \"hero\": \"nor\", \"others\": [], \"unit\": \"%\", \"top\": 100, \"ticks\": [50], \"stops\": [{\"year\": 2025, \"on\": \"years\"}], \"marks\": [{\"kind\": \"band\", \"from\": 2015, \"to\": 2020, \"text\": \"5 years\", \"on\": \"changed\"}]}"
+  },
+  "size": {
+   "place": "chart y 720 to 1310, band near x 330 to 530",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "the paper (night, black, slate, cream, ice); colours of the hero in the kit's look.py",
+  "picture": "pictures/line-with-band.jpg",
+  "bytes": 9366,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the data story kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "line-with-guess",
+  "section": "charts",
+  "what": "a line that waits at a question mark: the viewer guesses",
+  "looks": "On pale blue, a short orange line stops at 22% in 2015, a dashed path leads to a black question disc.",
+  "mood": [
+   "curious",
+   "suspenseful"
+  ],
+  "words": [
+   "predict",
+   "quiz",
+   "forecast",
+   "unknown",
+   "future",
+   "suspense",
+   "graph",
+   "interactive"
+  ],
+  "fits": "Asking the viewer to guess before revealing the result.",
+  "not_for": "Showing known data; chart is small with a stray dash.",
+  "use": {
+   "kind": "row",
+   "kit": "data",
+   "call": "{\"kind\": \"line\", \"hero\": \"nor\", \"others\": [], \"unit\": \"%\", \"top\": 100, \"ticks\": [50], \"stops\": [{\"year\": 2015}], \"marks\": [{\"kind\": \"guess\", \"year\": 2025, \"on\": \"guess\"}]}"
+  },
+  "size": {
+   "place": "chart y 700 to 1350, question disc near (730, 810)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "the paper (night, black, slate, cream, ice); colours of the hero in the kit's look.py",
+  "picture": "pictures/line-with-guess.jpg",
+  "bytes": 9147,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the data story kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "bar-race",
+  "section": "charts",
+  "what": "lying bars that change their places over the years",
+  "looks": "On near black, four lying bars for China, United States, India and Russia, orange leader, large white 2024.",
+  "mood": [
+   "competitive",
+   "clear"
+  ],
+  "words": [
+   "ranking",
+   "leaderboard",
+   "overtake",
+   "countries",
+   "comparison",
+   "timeline",
+   "chart",
+   "competition"
+  ],
+  "fits": "Who leads and how the order changed over years.",
+  "not_for": "Two values or a single year without movement.",
+  "use": {
+   "kind": "row",
+   "kit": "data",
+   "call": "{\"kind\": \"race\", \"series\": [\"co_chn\", \"co_usa\", \"co_ind\", \"co_rus\"], \"hero\": \"co_chn\", \"rival\": \"co_usa\", \"divide\": 1000000000.0, \"digits\": 1, \"stops\": [{\"year\": 1990}, {\"year\": 2024, \"on\": \"places\"}]}"
+  },
+  "size": {
+   "place": "bars y 430 to 1220, year near (640, 1100)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "the paper (night, black, slate, cream, ice); colours of the hero in the kit's look.py",
+  "picture": "pictures/bar-race.jpg",
+  "bytes": 10117,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the data story kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "times-larger",
+  "section": "charts",
+  "what": "how many times larger: copies of the small one are stacked",
+  "looks": "On navy, a tall orange China bar beside stacked blue copies of the United States bar, big 2.5x above.",
+  "mood": [
+   "clear",
+   "surprising"
+  ],
+  "words": [
+   "multiple",
+   "ratio",
+   "comparison",
+   "stacked",
+   "bigger",
+   "versus",
+   "factor",
+   "scale"
+  ],
+  "fits": "Saying one thing is several times another.",
+  "not_for": "Near equal values or shares of a whole.",
+  "use": {
+   "kind": "row",
+   "kit": "data",
+   "call": "{\"kind\": \"times\", \"big\": \"co_chn.2024\", \"small\": \"co_usa.2024\", \"names\": [\"China\", \"United States\"], \"on\": \"twice\", \"divide\": 1000000000.0}"
+  },
+  "size": {
+   "place": "bars y 670 to 1270, ratio near (750, 600)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "the paper (night, black, slate, cream, ice); colours of the hero in the kit's look.py",
+  "picture": "pictures/times-larger.jpg",
+  "bytes": 9971,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the data story kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "part-of-one",
+  "section": "charts",
+  "what": "a part of one thing, very large",
+  "looks": "On black, a large grey pie with white rim, one third orange, 0.3 written inside, of one coin below.",
+  "mood": [
+   "simple",
+   "clear"
+  ],
+  "words": [
+   "pie",
+   "fraction",
+   "slice",
+   "third",
+   "portion",
+   "percentage",
+   "share",
+   "circle"
+  ],
+  "fits": "A single fraction of one whole thing.",
+  "not_for": "Several parts; 0.3 is less natural than a third.",
+  "use": {
+   "kind": "row",
+   "kit": "data",
+   "call": "{\"kind\": \"part\", \"value\": \"fact.third\", \"note\": \"of one coin\", \"on\": \"third\"}"
+  },
+  "size": {
+   "place": "circle middle near (510, 820), about 670 wide",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "the paper (night, black, slate, cream, ice); colours of the hero in the kit's look.py",
+  "picture": "pictures/part-of-one.jpg",
+  "bytes": 8434,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the data story kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "huge-question-mark",
+  "section": "charts",
+  "what": "a huge question mark or huge words on a plain ground",
+  "looks": "On black, the title Guess, a large orange question mark, Who is it? and a thin grey bar.",
+  "mood": [
+   "curious",
+   "suspenseful"
+  ],
+  "words": [
+   "mystery",
+   "quiz",
+   "unknown",
+   "riddle",
+   "teaser",
+   "hook",
+   "wonder",
+   "suspense"
+  ],
+  "fits": "Holding back an answer for a moment.",
+  "not_for": "Delivering information; mostly empty black.",
+  "use": {
+   "kind": "row",
+   "kit": "data",
+   "call": "{\"kind\": \"words\", \"text\": \"?\", \"hero\": true, \"note\": \"Who is it?\"}"
+  },
+  "size": {
+   "place": "mark middle near (510, 830), about 320 high",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "the paper (night, black, slate, cream, ice); colours of the hero in the kit's look.py",
+  "picture": "pictures/huge-question-mark.jpg",
+  "bytes": 4873,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the data story kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ }
+]

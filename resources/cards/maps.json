@@ -1,0 +1,692 @@
+[
+ {
+  "id": "globe",
+  "section": "maps",
+  "what": "the whole earth as a globe",
+  "looks": "A whole round earth, cream countries with thin brown borders and pale blue sea, centred on Africa, on beige paper.",
+  "mood": [
+   "calm",
+   "educational"
+  ],
+  "words": [
+   "world",
+   "planet",
+   "sphere",
+   "geography",
+   "international",
+   "everywhere",
+   "continents",
+   "atlas"
+  ],
+  "fits": "Opening a story about the world before moving closer to one place.",
+  "not_for": "Details of a single town; countries are tiny.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "\"camera\": [{\"look\": [20, 25], \"wide\": 9800}]"
+  },
+  "size": {
+   "place": "globe middle near (540, 960), about 1060 wide, from y 430 to 1500",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, width, and the style of the whole map: paper, night or atlas",
+  "picture": "pictures/globe.jpg",
+  "bytes": 19056,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "school-map-flat",
+  "section": "maps",
+  "what": "the flat school map of the world",
+  "looks": "A rectangular flat map of all continents, cream land and light blue sea, sitting mid-frame with broad empty beige above and below.",
+  "mood": [
+   "plain",
+   "educational"
+  ],
+  "words": [
+   "planisphere",
+   "geography",
+   "countries",
+   "overview",
+   "mercator",
+   "international",
+   "classroom",
+   "continents"
+  ],
+  "fits": "Showing several far apart places at once, with room for a title.",
+  "not_for": "True size comparisons; poles are hugely stretched, map is small.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "\"camera\": [{\"look\": [10, 25], \"wide\": 40000, \"flat\": true}]"
+  },
+  "size": {
+   "place": "map band from y 410 to 1220, middle near (540, 820); free room above and below",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, width, and the style of the whole map: paper, night or atlas",
+  "picture": "pictures/school-map-flat.jpg",
+  "bytes": 16879,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "country-coloured",
+  "section": "maps",
+  "what": "a country in a strong colour, its true shape",
+  "looks": "France with Corsica filled solid brick red on a cream and pale blue globe view of Europe.",
+  "mood": [
+   "clear",
+   "bold"
+  ],
+  "words": [
+   "highlight",
+   "france",
+   "fill",
+   "shade",
+   "territory",
+   "nation",
+   "mark",
+   "choropleth"
+  ],
+  "fits": "Naming the country the narrator is talking about.",
+  "not_for": "Very small states, which would barely be visible.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"paint\", \"who\": \"FR\", \"color\": \"red\", \"at\": 0}"
+  },
+  "size": {
+   "place": "country middle near (370, 930), about 290 wide, y 780 to 1120",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, width, and the style of the whole map: paper, night or atlas",
+  "picture": "pictures/country-coloured.jpg",
+  "bytes": 23282,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "country-raised",
+  "section": "maps",
+  "what": "a country that stands up like a block",
+  "looks": "Italy, Sicily and Sardinia as thick golden yellow blocks with darker sides, lifted above a tilted map.",
+  "mood": [
+   "bold",
+   "dramatic"
+  ],
+  "words": [
+   "extruded",
+   "3d",
+   "lift",
+   "italy",
+   "emphasis",
+   "popup",
+   "territory",
+   "pedestal"
+  ],
+  "fits": "Making one country the hero of the moment.",
+  "not_for": "Comparing sizes exactly; the tilt and depth distort.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"paint\", \"who\": \"IT\", \"color\": \"yellow\", \"raise\": 130, \"at\": 0}"
+  },
+  "size": {
+   "place": "block middle near (620, 950), y 760 to 1150",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, width, and the style of the whole map: paper, night or atlas",
+  "picture": "pictures/country-raised.jpg",
+  "bytes": 19116,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "land-hatched",
+  "section": "maps",
+  "what": "land with stripes: claimed but not held",
+  "looks": "Spain and the Balearic islands filled with diagonal orange and cream stripes and a darker orange edge.",
+  "mood": [
+   "clear",
+   "uncertain"
+  ],
+  "words": [
+   "disputed",
+   "occupied",
+   "stripes",
+   "spain",
+   "contested",
+   "zone",
+   "pattern",
+   "shaded"
+  ],
+  "fits": "Land that is claimed, disputed or only partly controlled.",
+  "not_for": "Simple highlighting; stripes suggest a dispute.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"paint\", \"who\": \"ES\", \"color\": \"orange\", \"hatch\": true, \"at\": 0}"
+  },
+  "size": {
+   "place": "middle near (230, 1020), about 280 wide, at the left",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, width, and the style of the whole map: paper, night or atlas",
+  "picture": "pictures/land-hatched.jpg",
+  "bytes": 23470,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "border-traced",
+  "section": "maps",
+  "what": "a border is traced with a line",
+  "looks": "A thick blue line runs round Germany's outline, the inside left cream like its neighbours.",
+  "mood": [
+   "clear",
+   "neat"
+  ],
+  "words": [
+   "outline",
+   "germany",
+   "frontier",
+   "contour",
+   "boundary",
+   "perimeter",
+   "edge",
+   "draw"
+  ],
+  "fits": "Talking about a border itself or framing a country gently.",
+  "not_for": "Busy shots; a thin outline reads weaker than a fill.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"outline\", \"who\": \"DE\", \"color\": \"blue\", \"width\": 12, \"at\": 0}"
+  },
+  "size": {
+   "place": "outline middle near (540, 790), y 660 to 920",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, width, and the style of the whole map: paper, night or atlas",
+  "picture": "pictures/border-traced.jpg",
+  "bytes": 23271,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "sea-route-ship",
+  "section": "maps",
+  "what": "a route over the sea with a ship at its head",
+  "looks": "A curving red line from the North Sea round Spain through the Mediterranean, ending in a small striped cargo ship near Egypt.",
+  "mood": [
+   "adventurous",
+   "clear"
+  ],
+  "words": [
+   "voyage",
+   "shipping",
+   "trade",
+   "journey",
+   "cargo",
+   "navigation",
+   "suez",
+   "path"
+  ],
+  "fits": "Telling how goods or people travelled by sea.",
+  "not_for": "Land journeys; the ship itself is very small.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"line\", \"points\": [[3.5, 51.9], [-6, 48.5], [-10, 43], [-9.8, 37], [-6, 35.9], [5, 37.8], [15, 35.8], [32.4, 31.5]], \"head\": \"ship\", \"color\": \"red\", \"at\": 0, \"take\": 1}"
+  },
+  "size": {
+   "place": "route from (370, 280) to ship near (730, 580), globe middle (540, 800)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, width, and the style of the whole map: paper, night or atlas",
+  "picture": "pictures/sea-route-ship.jpg",
+  "bytes": 22661,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "flight-path-plane",
+  "section": "maps",
+  "what": "a flight over the globe with a plane at its head",
+  "looks": "A blue curved line crosses the Atlantic on the globe from America to Europe, a white plane at its right end.",
+  "mood": [
+   "light",
+   "clear"
+  ],
+  "words": [
+   "airline",
+   "travel",
+   "trip",
+   "aviation",
+   "transatlantic",
+   "journey",
+   "arc",
+   "distance"
+  ],
+  "fits": "Flights, migration or news travelling between continents.",
+  "not_for": "Short hops inside one country.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"line\", \"points\": [[-73.8, 40.6], [2.5, 49]], \"curve\": \"great\", \"head\": \"plane\", \"color\": \"blue\", \"at\": 0, \"take\": 1}"
+  },
+  "size": {
+   "place": "line from (150, 750) to plane near (850, 660), globe middle (540, 800)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, width, and the style of the whole map: paper, night or atlas",
+  "picture": "pictures/flight-path-plane.jpg",
+  "bytes": 19484,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "country-carried",
+  "section": "maps",
+  "what": "a country's true shape is lifted and laid on another place, to compare sizes",
+  "looks": "A solid blue Greenland shape with a soft shadow laid over central Africa on a whole globe.",
+  "mood": [
+   "surprising",
+   "educational"
+  ],
+  "words": [
+   "comparison",
+   "overlay",
+   "greenland",
+   "scale",
+   "drag",
+   "truesize",
+   "fit",
+   "area"
+  ],
+  "fits": "Showing how big a country really is against another place.",
+  "not_for": "Stories where viewers may think the land moved there.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"carry\", \"who\": \"Greenland\", \"to\": [20, 3], \"color\": \"blue\", \"at\": 0, \"take\": 0.8}"
+  },
+  "size": {
+   "place": "shape middle near (580, 950), y 750 to 1140",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, width, and the style of the whole map: paper, night or atlas",
+  "picture": "pictures/country-carried.jpg",
+  "bytes": 19384,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "distance-ruler",
+  "section": "maps",
+  "what": "a ruler between two places with the true distance",
+  "looks": "A thin red measuring line with end ticks between Paris and Berlin, small red 877 km written above it.",
+  "mood": [
+   "factual",
+   "precise"
+  ],
+  "words": [
+   "measure",
+   "kilometres",
+   "length",
+   "between",
+   "gap",
+   "span",
+   "scale",
+   "metric"
+  ],
+  "fits": "Saying how far two places are from each other.",
+  "not_for": "Phone viewing from afar; line and figure are small.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"measure\", \"a\": [2.35, 48.86], \"b\": [13.4, 52.52], \"color\": \"red\", \"at\": 0}"
+  },
+  "size": {
+   "place": "line from (370, 760) to (610, 650), label near (490, 660)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, width, and the style of the whole map: paper, night or atlas",
+  "picture": "pictures/distance-ruler.jpg",
+  "bytes": 23194,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "town-dot",
+  "section": "maps",
+  "what": "a dot with the name of a town",
+  "looks": "A small red dot inside a faint pulsing ring on France, the word Paris in small dark serif beside it.",
+  "mood": [
+   "quiet",
+   "precise"
+  ],
+  "words": [
+   "city",
+   "marker",
+   "location",
+   "pin",
+   "point",
+   "paris",
+   "capital",
+   "spot"
+  ],
+  "fits": "Pointing out where a town lies.",
+  "not_for": "Punchy moments; dot and name are very small.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"dot\", \"place\": [2.35, 48.86], \"text\": \"Paris\", \"color\": \"red\", \"pulse\": true, \"at\": 0}"
+  },
+  "size": {
+   "place": "dot near (370, 760), name to its right",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, width, and the style of the whole map: paper, night or atlas",
+  "picture": "pictures/town-dot.jpg",
+  "bytes": 23048,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "map-tag",
+  "section": "maps",
+  "what": "a coloured sign on a stick that stands on a place",
+  "looks": "A red rectangle reading here in white, on a thin stick ending in a dot planted on France.",
+  "mood": [
+   "friendly",
+   "clear"
+  ],
+  "words": [
+   "pin",
+   "flag",
+   "marker",
+   "location",
+   "label",
+   "pointer",
+   "callout",
+   "signpost"
+  ],
+  "fits": "Pointing at one spot with a short word.",
+  "not_for": "Long names, or several places close together.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"label\", \"text\": \"here\", \"kind\": \"tag\", \"place\": [2.35, 48.86], \"color\": \"red\", \"at\": 0}"
+  },
+  "size": {
+   "place": "sign middle near (370, 640), foot on y 760",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, width, and the style of the whole map: paper, night or atlas",
+  "picture": "pictures/map-tag.jpg",
+  "bytes": 23013,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "country-name",
+  "section": "maps",
+  "what": "a country's name in large capitals on the land",
+  "looks": "FRANCE in dark spaced serif capitals with a pale edge, lying across the French land.",
+  "mood": [
+   "plain",
+   "formal"
+  ],
+  "words": [
+   "label",
+   "title",
+   "caption",
+   "nation",
+   "text",
+   "typography",
+   "atlas",
+   "identify"
+  ],
+  "fits": "Naming a country while the narrator introduces it.",
+  "not_for": "Small countries; the word is modest on a phone.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"label\", \"text\": \"FRANCE\", \"kind\": \"country\", \"place\": [2.4, 46.6], \"at\": 0}"
+  },
+  "size": {
+   "place": "word middle near (360, 830), about 290 wide",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, width, and the style of the whole map: paper, night or atlas",
+  "picture": "pictures/country-name.jpg",
+  "bytes": 23224,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "sea-name",
+  "section": "maps",
+  "what": "a sea's name in slanted letters",
+  "looks": "Mediterranean in small slanted blue-grey serif letters lying on the sea below Europe.",
+  "mood": [
+   "quiet",
+   "elegant"
+  ],
+  "words": [
+   "ocean",
+   "water",
+   "label",
+   "italic",
+   "mediterranean",
+   "gulf",
+   "atlas",
+   "caption"
+  ],
+  "fits": "A gentle label for water while telling a sea story.",
+  "not_for": "Anything that must be noticed; pale, thin and small.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"label\", \"text\": \"Mediterranean\", \"kind\": \"sea\", \"place\": [17, 35], \"at\": 0}"
+  },
+  "size": {
+   "place": "word middle near (580, 880), about 350 wide",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, width, and the style of the whole map: paper, night or atlas",
+  "picture": "pictures/sea-name.jpg",
+  "bytes": 22394,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "all-dark-but-one",
+  "section": "maps",
+  "what": "everything grows dark but one country",
+  "looks": "The map of Europe dimmed to murky grey-brown, only Switzerland left pale and bright.",
+  "mood": [
+   "focused",
+   "serious"
+  ],
+  "words": [
+   "spotlight",
+   "isolate",
+   "highlight",
+   "switzerland",
+   "dim",
+   "exception",
+   "neutral",
+   "singled"
+  ],
+  "fits": "One country differs from all the rest.",
+  "not_for": "Tiny lit countries can be missed; gloomy for cheerful topics.",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"dim\", \"but\": [\"CH\"], \"amount\": 0.55, \"at\": 0}"
+  },
+  "size": {
+   "place": "lit country near (500, 840), about 100 wide",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, width, and the style of the whole map: paper, night or atlas",
+  "picture": "pictures/all-dark-but-one.jpg",
+  "bytes": 17520,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the map story kit (Claude, for this app)",
+   "when": "2026-12-23",
+   "note": "the land's shapes are Natural Earth, public domain (card country-shapes)"
+  }
+ },
+ {
+  "id": "country-shapes",
+  "section": "maps",
+  "what": "the true shapes of all countries of today, and about a hundred claimed areas",
+  "looks": "Pale land with thin borders on a blue-green sea, seen as a globe; every country is a shape of its own that can be coloured, lifted or carried.",
+  "mood": [
+   "neutral"
+  ],
+  "words": [
+   "world",
+   "land",
+   "border",
+   "continent",
+   "nation",
+   "state",
+   "geography",
+   "outline",
+   "territory"
+  ],
+  "fits": "every map: any country by its name or code, a continent, a claimed area",
+  "not_for": "borders of the past, lakes, rivers, roads, a picture less than about 150 km wide",
+  "use": {
+   "kind": "row",
+   "kit": "map",
+   "call": "{\"do\": \"paint\", \"who\": [\"FR\", \"Egypt\", \"Africa\"], \"color\": \"green\", \"at\": 0}"
+  },
+  "size": {
+   "place": "wherever the camera looks",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "three styles, any colour; the shapes stay true",
+  "picture": "pictures/country-shapes.jpg",
+  "bytes": 912103,
+  "rights": {
+   "kind": "public domain",
+   "by": "Natural Earth",
+   "page": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "words": "No permission is needed to use Natural Earth.",
+   "got": "2026-12-24, release v5.1.2",
+   "checked": "2026-12-24, the page read again by a second agent (the first fetched it for the map story)"
+  }
+ }
+]
