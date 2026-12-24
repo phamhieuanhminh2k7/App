@@ -56,8 +56,21 @@ class Maker:
     def laid(s, a, f):
         """the base picture as the camera moves lay it"""
         z, x, y, dx, dy, tr = s.show.matrix(f)
-        if z == 1 and not dx and not dy and not tr: return a.copy()
-        M = cv2.getRotationMatrix2D((x, y), tr, z); M[:, 2] += (W / 2 - x + dx, H / 2 - y + dy); return cv2.warpAffine(a, M, (W, H), flags=cv2.INTER_LINEAR if z < 1.15 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        if z == 1 and not dx and not dy and not tr: return s.stand(a.copy(), f)
+        M = cv2.getRotationMatrix2D((x, y), tr, z); M[:, 2] += (W / 2 - x + dx, H / 2 - y + dy); return s.stand(cv2.warpAffine(a, M, (W, H), flags=cv2.INTER_LINEAR if z < 1.15 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), f)
+    def stand(s, a, f):
+        """a wide film stands as a window on a ground of the look: torn cardboard | a dark sheet with a thin line | a bright field with a wavy white rim | a soft fall into the look's dark tone"""
+        y0 = s.show.d.get("window")
+        if not y0: return a
+        if not hasattr(s, "ground"):
+            K = s.L["surface"]["kind"]; r = np.random.default_rng(5); c = lambda n: np.array(colour(s.L, n)[::-1], np.float32); x = np.arange(W); hg = H - y0 + 60; g = np.zeros((hg, W, 3), np.float32); yy = np.arange(hg)[:, None]
+            if K == "tape":
+                n = cv2.GaussianBlur(r.normal(0, 1, (hg, W)).astype(np.float32), (0, 0), 1.2) * 9 + cv2.GaussianBlur(r.normal(0, 1, (hg, W)).astype(np.float32), (41, 3), 0) * 14; g[:] = np.array([98, 139, 176], np.float32) * .92; g += n[..., None]; e = 30 + np.interp(x, np.arange(0, W + 40, 14), np.cumsum(r.normal(0, 3.2, len(np.arange(0, W + 40, 14)))) * .5 + r.normal(0, 4, len(np.arange(0, W + 40, 14)))); lip = 13 + 5 * np.sin(x / 37.) + np.interp(x, np.arange(0, W + 30, 9), r.normal(0, 3, len(np.arange(0, W + 30, 9)))); m = np.clip(yy - e, 0, 1); w_ = np.clip(e + lip - yy, 0, 1)[..., None]; g = g * (1 - w_) + np.array([196, 222, 236], np.float32) * w_
+            elif K == "sticker": g[:] = c("second"); d = ((x[None] % 90 - 45) ** 2 + ((yy + (x[None] // 90 % 2) * 45) % 90 - 45) ** 2) < 13 ** 2; g[d] = g[d] * .55 + 255 * .45; e = 30 + 13 * np.sin(x / W * 6.283 * 6); m = np.clip(yy - e, 0, 1); w_ = np.clip(e + 17 - yy, 0, 1)[..., None]; g = g * (1 - w_) + 255 * w_
+            elif K == "card": g[:] = c("edge"); m = np.repeat(np.clip(yy - 56, 0, 1), W, 1).astype(np.float32); g[60:64] = c("accent")
+            else: g[:] = c("edge"); m = np.repeat(np.clip((yy - 0) / 60., 0, 1), W, 1).astype(np.float32); m = m * m * (3 - 2 * m)
+            s.ground = (y0 - 60, np.clip(g, 0, 255), m[..., None].astype(np.float32))
+        y, g, m = s.ground; q = a[y:]; q[:60] = (q[:60] * (1 - m[:60]) + g[:60] * m[:60]).astype(np.uint8); q[60:] = g[60:]; return a
     def tail(s, k, side, i):
         """the pictures beyond a cut: side 0 = after the outgoing one, 1 = before the incoming one; i 0..11"""
         if k not in s.tails:

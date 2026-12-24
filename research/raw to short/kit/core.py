@@ -173,6 +173,7 @@ def free_box(taken, w, h, inside=SAFE, like="top", step=20):
 class Show:
     """base film (cut and upright) + its facts + a look. Pieces read: .words .look .n .joins, .face(f), .taken(f0, f1); and write into .log what they lay where"""
     def __init__(s, base, L, moves=()):
+        if not os.path.isfile(base[:-4] + ".json") or not os.path.isfile(base): raise Wrong(f"{base} is not cut yet, or the cut is still running")
         s.base, s.d, s.look, s.moves, s.log, s.masks = base, load(base[:-4] + ".json"), L, list(moves), [], None; s.words, s.joins, s.n = s.d["words"], s.d["joins"], s.d["n"]; s.faces = s.d["face"]; s.seed = 7
     def at(s, i, end=False): return clampi(round(s.words[i]["e" if end else "s"] * FPS), 0, s.n)
     def times(s, it, what="item"):
@@ -192,7 +193,8 @@ class Show:
         """the face (forehead to chin) in the finished picture at frame f, or None"""
         for m in s.moves:
             if m.f0 <= f < m.f1 and hasattr(m, "face"): return m.face(f)
-        return s.seen_at(s.faces[clampi(f, 0, s.n - 1)], f)
+        b = s.seen_at(s.faces[clampi(f, 0, s.n - 1)], f); y = s.d.get("window")
+        return [b[0], min(b[1], y - 1), b[2], min(b[3], y)] if b and y else b   # what a window's ground hides is no face
     def taken(s, f0, f1, grow=.08, logged=True):
         """the boxes nobody may cover in f0..f1: the face, and what was laid there already"""
         F = union([s.face(f) for f in range(int(f0), max(int(f0) + 1, int(f1)), 3)]); return ([grown(F, grow)] if F else []) + ([b for r in s.log if logged and r["f0"] < f1 and r["f1"] > f0 and not r.get("open") for b in [r["box"]] if b])

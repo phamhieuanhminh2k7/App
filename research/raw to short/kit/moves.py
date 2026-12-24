@@ -95,8 +95,11 @@ class Freeze(Move):
         if s.pic is None:                                                      # the picture that stands, made once
             s.pic = img.copy(); g = cv2.cvtColor(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
             if s.m == "cut out" and (s.seg is None or not s.show.faces[s.still]): s.m = "circle"; s.bx = s.box(s.still)      # nobody there: the outline finder then cuts out nonsense
+            y0 = s.show.d.get("window")
+            if s.m == "cut out" and y0: s.seg = s.seg.copy(); s.seg[y0 + 20:] = 0; under = img[y0 - 18:].copy()
             if s.m == "cut out": m = s.seg; hard = (cv2.GaussianBlur(m, (0, 0), 3) > .5).astype(np.uint8); rim = cv2.dilate(hard, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))); rim = cv2.GaussianBlur(rim.astype(np.float32), (0, 0), 1.4)[..., None]; fine = cv2.GaussianBlur(hard.astype(np.float32), (0, 0), 1.2)[..., None]; back = np.full_like(img, 0) + np.array(colour(s.L, "second" if s.L["name"] == "playful" else "paper")[::-1], np.uint8); back = (back * .78 + g * .22).astype(np.uint8); s.pic = (np.clip((back * (1 - rim) + 255 * rim) * (1 - fine) + img * fine, 0, 255)).astype(np.uint8)
             else: s.pic = cv2.addWeighted(img, .55, g, .35, 0)
+            if s.m == "cut out" and y0: s.pic[y0 - 18:] = under                # the ground of a window is no part of the picture that is cut out
         z = 1 + .03 * ease(i / max(1, s.f1 - s.f0), "line") if s.L["motion"]["steps"] > 15 else 1.; a = s.pic.copy() if z == 1 else cv2.warpAffine(s.pic, cv2.getRotationMatrix2D((W / 2, H / 2), 0, z), (W, H))
         if i < 2 and s.L["name"] != "calm": a = cv2.addWeighted(a, .45, np.full_like(a, 255), .55, 0)
         if s.m != "cut out": mark(a, s.L, s.m, s.bx, ease((i - 3) / 9, "soft"), s.k + 2, f)
@@ -107,7 +110,11 @@ class Split(Move):
     def ready(s):
         w = s.it.get("with") or {}; s.top = s.it.get("side", "top") == "top"; s.n = max(1, s.L["motion"]["in_frames"] if s.L["motion"]["in"] != "none" else 1); s.pic = None; f = w.get("file") or s.show.d["source"]; s.F = str(f); hh = H // 2
         if s.F.lower().endswith((".png", ".jpg", ".jpeg", ".webp")): im = cv2.imdecode(np.fromfile(s.F, np.uint8), cv2.IMREAD_COLOR); s.pic = cv2.resize(im, None, fx=(k := max(W / im.shape[1], hh / im.shape[0])), fy=k); y, x = (s.pic.shape[0] - hh) // 2, (s.pic.shape[1] - W) // 2; s.pic = s.pic[y:y + hh, x:x + W]
-        else: I = probe(s.F); k = max(W / I["w"], hh / I["h"]); s.wh = (math.ceil(I["w"] * k / 2) * 2, math.ceil(I["h"] * k / 2) * 2); s.g = frames(s.F, *s.wh, start=float(w.get("raw", w.get("start", 0))), n=s.f1 - s.f0 + 2, hdr=I["hdr"])
+        else:
+            I = probe(s.F); t0 = float(w.get("raw", w.get("start", 0))); room = 1e6
+            if "raw" in w:                                                     # it stays inside one shot of the raw film: begins earlier when the shot ends too soon, and its last picture stands if even that is too short
+                C = [0.] + s.show.d.get("cuts", []) + [I["long"]]; a, b = next(((a, b) for a, b in zip(C, C[1:]) if a <= t0 < b), (0, I["long"])); need = (s.f1 - s.f0 + 3) / FPS; t0 = max(a + .07, min(t0, b - need - .07)); room = b - .07 - t0
+            k = max(W / I["w"], hh / I["h"]); s.wh = (math.ceil(I["w"] * k / 2) * 2, math.ceil(I["h"] * k / 2) * 2); s.g = frames(s.F, *s.wh, start=t0, n=min(s.f1 - s.f0 + 2, int(room * FPS)), hdr=I["hdr"])
         s.tell([0, 0, W, hh] if s.top else [0, hh, W, H], open=False)
     def shift(s): b = [b for b in s.show.faces[s.f0:s.f1:3] if b]; c = float(np.median([(q[1] + q[3]) / 2 for q in b])) if b else H * .45; return clampi(c - H * .27, 0, H // 2)
     def face(s, f): b = s.show.seen_at(s.show.faces[clampi(f, 0, s.show.n - 1)], f); d = (H // 2 if s.top else 0) - s.shift(); return [b[0], b[1] + d, b[2], b[3] + d] if b else None

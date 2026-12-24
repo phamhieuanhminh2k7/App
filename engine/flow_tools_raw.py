@@ -7,8 +7,8 @@
 #   raw_film   the edit -> the finished short, the log of places
 #   raw_check  the finished short -> faults by numbers, and their stills
 # Checks of the agents' answers, nothing drawn: raw_plan (of the cutter), raw_edit (of the editor).
-import hashlib, json, os, re, shutil, subprocess, sys
-import safe
+import hashlib, json, os, re
+import programs, safe
 from flow import Broke, content
 from flow_tools import tool, CHECKS
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); KIT = os.path.join(APP, "research", "raw to short", "kit"); CLIPS = (".mp4", ".mov", ".mkv", ".webm", ".m4v", ".avi")
@@ -18,7 +18,7 @@ def data(job, key): return next((d[key] for x in job.used for d in [job.read(x).
 def key_of(*a): return hashlib.sha256("|".join(map(str, a)).encode()).hexdigest()[:8]
 def kit(program, *a, ok=(0,), minutes=60):
     """runs one program of the kit -> what it printed; WRONG lines of it are told as they are"""
-    r = subprocess.run([sys.executable, os.path.join(KIT, program + ".py"), *map(str, a)], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=minutes * 60, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    r = programs.run([programs.PY, os.path.join(KIT, program + ".py"), *a], minutes * 60, "the kit's " + program)
     if r.returncode not in ok: raise Broke((r.stdout[r.stdout.find("WRONG"):] if "WRONG" in r.stdout else (r.stderr.strip().splitlines() or ["it stopped without a word"])[-1])[:1500])
     return r.stdout
 def json_of(t):

@@ -21,3 +21,10 @@ formats/
 # The work folders of videos made through the app from the owner's recordings (analysis, scripts, voice): private
 work/
 design/shots/
+
+# other people's videos and what is written about them stay on this PC
+research/raw to short/creators/
+research/raw to short/**/*.jpg
+research/raw to short/**/*.png
+research/raw to short/**/*.mp4
+*-DESKTOP-G46SANR.*
