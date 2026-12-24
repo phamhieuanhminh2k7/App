@@ -1,0 +1,81 @@
+[
+ {
+  "try": 1,
+  "dollars": 0.0015288,
+  "seconds": 12.32,
+  "faults": [
+   "why_line: a line of at most 34 letters",
+   "vote_line: a line of at most 34 letters"
+  ],
+  "answer": {
+   "votes": [
+    {
+     "who": "DARA",
+     "for": "OLLIE",
+     "fact": "F9"
+    },
+    {
+     "who": "PIP",
+     "for": "OLLIE",
+     "fact": "F10"
+    },
+    {
+     "who": "NOVA",
+     "for": "OLLIE",
+     "fact": "F10"
+    },
+    {
+     "who": "OLLIE",
+     "for": "DARA",
+     "fact": "F3"
+    }
+   ],
+   "why_line": {
+    "text": "OLLIE was alone when the lights went out.",
+    "fact": "F10"
+   },
+   "vote_line": {
+    "text": "OLLIE was with KIT before the dark.",
+    "fact": "F9"
+   }
+  }
+ },
+ {
+  "try": 2,
+  "dollars": 0.0008382000000000001,
+  "seconds": 5.78,
+  "faults": [],
+  "answer": {
+   "votes": [
+    {
+     "who": "DARA",
+     "for": "OLLIE",
+     "fact": "F9"
+    },
+    {
+     "who": "PIP",
+     "for": "OLLIE",
+     "fact": "F10"
+    },
+    {
+     "who": "NOVA",
+     "for": "OLLIE",
+     "fact": "F10"
+    },
+    {
+     "who": "OLLIE",
+     "for": "DARA",
+     "fact": "F3"
+    }
+   ],
+   "why_line": {
+    "text": "OLLIE was alone at lights-out.",
+    "fact": "F10"
+   },
+   "vote_line": {
+    "text": "OLLIE was with KIT before dark.",
+    "fact": "F9"
+   }
+  }
+ }
+]

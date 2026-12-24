@@ -1,0 +1,62 @@
+{
+ "1": {
+  "in": "pop",
+  "do": "",
+  "of": "night."
+ },
+ "3": {
+  "in": "rise",
+  "do": "",
+  "of": "blur."
+ },
+ "5": {
+  "in": "drop",
+  "do": "fall",
+  "of": "leaks."
+ },
+ "9": {
+  "in": "right",
+  "do": "repeat",
+  "of": "again."
+ },
+ "11": {
+  "in": "stretch",
+  "do": "split",
+  "of": "split."
+ },
+ "12": {
+  "in": "rise",
+  "do": "",
+  "of": "day."
+ },
+ "13": {
+  "in": "pop",
+  "do": "scatter",
+  "of": "hundreds"
+ },
+ "14": {
+  "in": "left",
+  "do": "split",
+  "of": "spread"
+ },
+ "16": {
+  "in": "right",
+  "do": "",
+  "of": "percent."
+ },
+ "19": {
+  "in": "stretch",
+  "do": "",
+  "of": "coming."
+ },
+ "20": {
+  "in": "rise",
+  "do": "lean",
+  "of": "Close it."
+ },
+ "22": {
+  "in": "pop",
+  "do": "repeat",
+  "of": "days."
+ }
+}

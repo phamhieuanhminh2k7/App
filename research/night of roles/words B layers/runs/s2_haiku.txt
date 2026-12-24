@@ -1,0 +1,19 @@
+code found none of what it looks for
+haiku_plan               1 calls $0.0078   62.9s
+reader.key               1 calls $0.0002    3.4s
+reader.volume            1 calls $0.0003    3.8s
+colour.ground            1 calls $0.0003    4.1s
+motion.enter             1 calls $0.0005    5.8s
+layout.lines             1 calls $0.0006    6.9s
+shapes.figure            1 calls $0.0002    3.6s
+motion.act               1 calls $0.0009    9.5s
+picture.pick             1 calls $0.0008    6.9s
+colour.review            1 calls $0.0002    3.4s
+shapes.review            1 calls $0.0002    4.0s
+reader.review            1 calls $0.0004    4.2s
+layout.review            1 calls $0.0003    4.2s
+layout.lines.again       1 calls $0.0001    2.6s
+picture.review           1 calls $0.0004    4.2s
+motion.review            1 calls $0.0008    8.3s
+TOTAL $0.0142  = $0.0267 per video minute (31.9 s video); clock 82 s
+wall 82 s

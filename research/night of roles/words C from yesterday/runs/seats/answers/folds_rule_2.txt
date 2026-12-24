@@ -1,0 +1,5 @@
+Fold 1 lands on "Two" (16), fold 2 on "Four" (20), and fold 3 on "Eight" (22).
+
+The remaining folds fall in the doubling passage, which runs from "Every" (23) to "Seven" (29). Folds 4 to 6 go on "fold" (24), "doubles" (25), and "before" (27), and fold 7 lands on "Seven" (29).
+
+{"ons": [16, 20, 22, 24, 25, 27, 29]}

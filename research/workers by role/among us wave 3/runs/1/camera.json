@@ -1,0 +1,81 @@
+{
+ "shots": [
+  {
+   "t": 0,
+   "look": "BRIEFING",
+   "zoom": "mid"
+  },
+  {
+   "t": 2.6,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 6.2,
+   "look": "DARA",
+   "zoom": "close"
+  },
+  {
+   "t": 8.1,
+   "look": "KIT",
+   "zoom": "close"
+  },
+  {
+   "t": 10.0,
+   "look": "PIP",
+   "zoom": "close"
+  },
+  {
+   "t": 12.5,
+   "look": [
+    "NOVA",
+    "KIT"
+   ],
+   "zoom": "mid"
+  },
+  {
+   "t": 13.9,
+   "look": [
+    "NOVA",
+    "KIT"
+   ],
+   "zoom": "close"
+  },
+  {
+   "t": 17.299999999999997,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 18.2,
+   "look": "PIP",
+   "zoom": "close"
+  },
+  {
+   "t": 39.6,
+   "look": "map",
+   "zoom": "wide"
+  },
+  {
+   "t": 43.9,
+   "look": [
+    "NOVA",
+    "DARA"
+   ],
+   "zoom": "mid"
+  },
+  {
+   "t": 45.9,
+   "look": [
+    "NOVA",
+    "DARA"
+   ],
+   "zoom": "close"
+  },
+  {
+   "t": 48.699999999999996,
+   "look": "NOVA",
+   "zoom": "close"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+code found none of what it looks for
+sonnet_plan              1 calls $0.0548   32.1s
+reader.key               1 calls $0.0002    4.4s
+reader.volume            1 calls $0.0003    5.2s
+colour.ground            1 calls $0.0003    5.7s
+shapes.figure            1 calls $0.0002    3.4s
+motion.enter             1 calls $0.0006    8.3s
+motion.act               1 calls $0.0009   10.8s
+layout.lines             1 calls $0.0015   15.4s
+picture.pick             1 calls $0.0012   12.1s
+shapes.review            1 calls $0.0002    5.2s
+colour.review            1 calls $0.0002    5.4s
+reader.review            1 calls $0.0003    6.0s
+layout.review            1 calls $0.0007    9.2s
+layout.lines.again       1 calls $0.0001    1.7s
+motion.review            1 calls $0.0010   12.2s
+picture.review           1 calls $0.0009    8.3s
+motion.act.again         1 calls $0.0004    5.2s
+picture.pick.again       1 calls $0.0005    5.7s
+TOTAL $0.0642  = $0.1207 per video minute (31.9 s video); clock 69 s
+wall 69 s

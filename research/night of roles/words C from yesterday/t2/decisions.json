@@ -1,0 +1,542 @@
+{
+ "screens": [
+  {
+   "start": 0,
+   "lines": [
+    [
+     0,
+     1,
+     2,
+     3
+    ]
+   ],
+   "stress": []
+  },
+  {
+   "start": 5,
+   "lines": [
+    [
+     5,
+     6,
+     7
+    ]
+   ],
+   "stress": [
+    7
+   ]
+  },
+  {
+   "start": 8,
+   "lines": [
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11,
+     12
+    ]
+   ],
+   "stress": [
+    9
+   ]
+  },
+  {
+   "start": 13,
+   "lines": [
+    [
+     13,
+     14,
+     15
+    ],
+    [
+     17
+    ]
+   ],
+   "stress": [
+    17
+   ]
+  },
+  {
+   "start": 18,
+   "lines": [
+    [
+     18,
+     19
+    ],
+    [
+     21
+    ]
+   ],
+   "stress": [
+    21
+   ]
+  },
+  {
+   "start": 22,
+   "lines": [
+    [
+     23,
+     24,
+     25
+    ],
+    [
+     26,
+     27,
+     28
+    ]
+   ],
+   "stress": [
+    25
+   ]
+  },
+  {
+   "start": 29,
+   "lines": [
+    [
+     29
+    ],
+    [
+     30,
+     32,
+     33
+    ]
+   ],
+   "stress": [
+    29
+   ]
+  },
+  {
+   "start": 35,
+   "lines": [
+    [
+     35,
+     36,
+     37
+    ],
+    [
+     39,
+     40
+    ]
+   ],
+   "stress": [
+    39
+   ]
+  },
+  {
+   "start": 41,
+   "lines": [
+    [
+     41,
+     42
+    ],
+    [
+     43,
+     44
+    ]
+   ],
+   "stress": [
+    43
+   ]
+  },
+  {
+   "start": 45,
+   "lines": [
+    [
+     45,
+     46
+    ],
+    [
+     47,
+     48,
+     49
+    ]
+   ],
+   "stress": [
+    47
+   ]
+  },
+  {
+   "start": 50,
+   "lines": [
+    [
+     50,
+     51,
+     52
+    ],
+    [
+     53,
+     54,
+     55
+    ]
+   ],
+   "stress": [
+    52
+   ]
+  },
+  {
+   "start": 56,
+   "lines": [
+    [
+     56
+    ],
+    [
+     57,
+     58,
+     59,
+     60
+    ]
+   ],
+   "stress": [
+    56
+   ]
+  },
+  {
+   "start": 62,
+   "lines": [
+    [
+     62
+    ],
+    [
+     63,
+     64,
+     65
+    ],
+    [
+     68,
+     69
+    ]
+   ],
+   "stress": [
+    62
+   ]
+  },
+  {
+   "start": 70,
+   "lines": [
+    [
+     70
+    ],
+    [
+     71,
+     72,
+     73,
+     74
+    ]
+   ],
+   "stress": [
+    70
+   ]
+  },
+  {
+   "start": 75,
+   "lines": [
+    [
+     75,
+     76
+    ],
+    [
+     77,
+     78,
+     79,
+     80
+    ],
+    [
+     81,
+     82
+    ]
+   ],
+   "stress": [
+    75
+   ]
+  },
+  {
+   "start": 83,
+   "lines": [
+    [
+     83
+    ],
+    [
+     84,
+     85,
+     86
+    ]
+   ],
+   "stress": [
+    84
+   ]
+  },
+  {
+   "start": 87,
+   "lines": [
+    [
+     87,
+     88,
+     89
+    ]
+   ],
+   "stress": [
+    87
+   ]
+  },
+  {
+   "start": 90,
+   "lines": [
+    [
+     90,
+     91,
+     92
+    ],
+    [
+     93,
+     94
+    ]
+   ],
+   "stress": [
+    93
+   ]
+  },
+  {
+   "start": 95,
+   "lines": [
+    [
+     95,
+     96,
+     97
+    ],
+    [
+     98,
+     99,
+     100
+    ]
+   ],
+   "stress": [
+    100
+   ]
+  },
+  {
+   "start": 101,
+   "lines": [
+    [
+     101,
+     102,
+     103,
+     104
+    ]
+   ],
+   "stress": []
+  },
+  {
+   "start": 106,
+   "lines": [
+    [
+     106,
+     107,
+     108
+    ],
+    [
+     109,
+     110
+    ],
+    [
+     111,
+     112,
+     113
+    ]
+   ],
+   "stress": [
+    113
+   ]
+  },
+  {
+   "start": 114,
+   "lines": [
+    [
+     114
+    ],
+    [
+     115,
+     116
+    ],
+    [
+     117,
+     118
+    ]
+   ],
+   "stress": [
+    117
+   ]
+  },
+  {
+   "start": 119,
+   "lines": [
+    [
+     119,
+     120,
+     121
+    ],
+    [
+     122,
+     123
+    ],
+    [
+     124,
+     125
+    ],
+    [
+     126,
+     127
+    ]
+   ],
+   "stress": [
+    127
+   ]
+  }
+ ],
+ "stage": {
+  "anchors": {
+   "printed": 4,
+   "beat": 4,
+   "flat": 5,
+   "flat_until": 6,
+   "measure": 9,
+   "open": 13,
+   "folds": [
+    16,
+    20,
+    22,
+    23,
+    25,
+    27,
+    29
+   ],
+   "side": 31,
+   "finger_in": 32,
+   "beside_word": 34,
+   "finger_out": 35,
+   "press": 38,
+   "limp": 40,
+   "crouch": 40,
+   "throw": 43,
+   "row": 46,
+   "swing1": 52,
+   "swing2": 56,
+   "swing3": 58,
+   "tower_show": 61,
+   "grow1": 62,
+   "grow2": 63,
+   "space": 70,
+   "climb": 75,
+   "arrive": 80,
+   "moon_line": 80,
+   "dive": 83,
+   "number_off": 90,
+   "crease1": 90,
+   "crease2": 93,
+   "crease3": 94,
+   "fall_flat": 98,
+   "double1": 98,
+   "double2": 99,
+   "double3": 100,
+   "explode": 105,
+   "shrink": 113,
+   "tip": 115,
+   "stand": 117,
+   "near": 124,
+   "near_end": 125,
+   "last": 125
+  },
+  "labels": {
+   "print": "PAPER",
+   "side": "THICK",
+   "beside": "FINGER",
+   "block": "FOLD 7",
+   "presser": "HANDS",
+   "symbol": "123",
+   "towers": [
+    "HAND",
+    "YOU",
+    "HOUSE",
+    "TALLEST BUILDING"
+   ],
+   "big_number": "42",
+   "big": [
+    "EVERY",
+    "THING"
+   ],
+   "column": "FOLD"
+  },
+  "palette": "blue",
+  "strikes": [
+   86,
+   89
+  ],
+  "tower_words": [
+   66,
+   67,
+   61
+  ],
+  "slots": {
+   "74": [
+    540,
+    390,
+    260
+   ],
+   "82": [
+    690,
+    600,
+    210
+   ]
+  }
+ },
+ "log": {
+  "handover_faults_first": [],
+  "handover_faults_after": [],
+  "idea": "",
+  "called": [
+   "sheet",
+   "flat",
+   "measure",
+   "open",
+   "folds",
+   "side",
+   "beside",
+   "press",
+   "fightback",
+   "row",
+   "swing",
+   "compare",
+   "grow",
+   "moon",
+   "dive",
+   "strike",
+   "creases",
+   "collapse",
+   "double",
+   "explode",
+   "shrink",
+   "tip",
+   "near",
+   "lastfold"
+  ],
+  "no_drawing": [],
+  "retries": {
+   "fightback": [
+    [
+     "code",
+     "\"on\" must be one word number from 40 to 48; \"throw\" must be one word number from 40 to 48"
+    ]
+   ],
+   "lastfold": [
+    [
+     "code",
+     "\"on\" must be one word number from 125 to 127"
+    ]
+   ]
+  },
+  "filled_by_code": [],
+  "order_faults": [],
+  "seconds": 49
+ }
+}

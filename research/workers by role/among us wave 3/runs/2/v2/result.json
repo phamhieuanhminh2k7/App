@@ -1,0 +1,14 @@
+{
+ "run": "2",
+ "facts_unchanged": true,
+ "reason_faults_again": [],
+ "world_faults": [],
+ "checks": {
+  "late": [
+   "\"NOLA was alone in the dark.\" still shown after the lights are on (16.9 s)"
+  ],
+  "overhead": [
+   "\"The impostor is still free.\" lies over REX's head at 49.1 s"
+  ]
+ }
+}

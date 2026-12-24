@@ -1,0 +1,1 @@
+{"hand_on": 61, "show": "HAND", "painted": [61]}

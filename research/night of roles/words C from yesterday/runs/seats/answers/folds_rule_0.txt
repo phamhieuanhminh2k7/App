@@ -1,0 +1,5 @@
+1. Fold 1 is on word 16 ("Two"), fold 2 on word 20 ("Four"), and fold 3 on word 22 ("Eight").
+2. Folds 4 to 7 must fall on the doubling words after word 22 and end on word 29 ("Seven"). Fold 7 lands on 29, so folds 4, 5, 6, and 7 go on words 26, 27, 28, and 29.
+3. The fold list is 16, 20, 22, 26, 27, 28, 29, which gives seven folds.
+
+{"ons": [16, 20, 22, 26, 27, 28, 29]}

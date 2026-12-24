@@ -1,0 +1,9 @@
+{
+ "run": "3",
+ "facts_unchanged": true,
+ "reason_faults_again": [],
+ "world_faults": [],
+ "checks": {
+  "_dark_brightness": 28.8
+ }
+}

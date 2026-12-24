@@ -13,6 +13,8 @@
 | Narrator takes (`voice.wav` in many folders) | `research/kinds by skill/*` | Spoken by the voice service for one script. Not a resource; what the service allows about handing sound files on was not read |
 | Minecraft pictures and the film mod's skin and sets | `research/minecraft film/` | Pictures of the game: the game's maker sets the rules. Not for a shared shelf |
 | The practice page of the screen tutorial | `research/kinds by skill/screen tutorial/pages/sheet.html` | Ours, but it is a page to test the filming on, not something for a video. The pointer, box and label it is filmed with are in the shelf as `screen-pointer`, `box-on-footage`, `label-with-pointer` |
+| `File:March band playing military march parading by.ogg` (PDsounds) | Wikimedia Commons | The recorder gave the recording; the players of the march are others, no release from them, the tune is not named |
+| `File:Shopping mall less crowded.ogg` (PDsounds) | Wikimedia Commons | A saxophone player's music is heard in it; no release from him |
 
 ## Drawings of our own that did not pass the look
 The rights are clear, the drawing is not good enough. Mend it in its kit (or the call in `research/directions/resources/tool/items_*.py`), draw the still again, let somebody look.
@@ -31,3 +33,6 @@ The rights are clear, the drawing is not good enough. Mend it in its kit (or the
 | `sign-train` | It cannot be recognised as a train on its own; it looks like a pen or a strip of blocks. |
 | `sign-box` | It is not recognisable as a parcel; it looks like a red rectangle with a white notch. |
 | `letters-drop` | No dropping letters are visible and the second word is gone, so the still shows only WE on an empty ground. |
+
+## Asked for and not found under CC0 or public domain (24 December 2026, Wikimedia Commons)
+A real whoosh, a riser, a record scratch, a drum hit, a sword clash, a cash register. In their place for now: `sound-air-puff` and `sound-spray-short`, `sound-bass-whoom` and `sound-metal-thump`, `sound-box-nails` and `sound-metal-ring`, `sound-receipt-machine` and `sound-checkout-scan`. A person with a Freesound account may bring the real ones.

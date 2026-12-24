@@ -1,0 +1,143 @@
+# THE SHEET OF THE KIND: short spoken video, big words, drawn pictures
+
+**CUTTING MOMENTS**
+1. One moment = one thought heard in one breath, usually 2 to 8 words. Cut at full stops first.
+2. Keep every spoken word, in order. Add none, drop none.
+3. Two or three tiny sentences that make one step ("do it, get this") stay in one moment.
+4. Cut a long sentence only where the voice turns: at a comma, "and then", "but", "so".
+5. If the last word of a sentence is the big surprise, give that word its own moment.
+6. A number said again alone for effect is its own moment.
+7. A 60 to 90 second text gives about 20 to 28 moments.
+
+**PICTURE OR NO PICTURE**
+8. Give a picture when the sentence names a thing, an amount, a size, a movement or an action you can draw.
+9. Give no picture when the sentence is a turn, a denial, a doubt, a bridge or the closing.
+10. About two moments in three have a picture. Never more than 4 pictures in a row without a word-only moment, except on one climb where the same object keeps growing.
+11. versus, list_stack, tip_over, fall_away: never a picture. quiet_line, strike_out, final_hold: normally none.
+12. The picture must show what THIS sentence says. If you cannot say in 8 words what moves, use none.
+13. Write the picture note as: thing + what it does + from-value to end-value.
+
+**SORT OF SENTENCE -> AGENT** (treatment + picture; "-" = no picture)
+
+| Sort of sentence | Treatment | Picture |
+|---|---|---|
+| Opening: names the object | build_poster | icon, or sheet if it is paper |
+| "It is small / nothing" | sink_small | - or tiny |
+| A tiny measure | circle_point | hairline |
+| An instruction, a first step | build_poster | the object doing it |
+| A number that is a result | number_hero | the object at that amount |
+| A rule: doubles, multiplies, divides | stretch_word | grid or column |
+| As big as / taller than a real thing | stretch_word or number_hero | beside |
+| So high it leaves the Earth | number_hero | space, later moon |
+| Many, millions, again and again | build_poster | many |
+| How many people, out of so many | number_hero | crowd |
+| An amount filling or running out | number_hero | container |
+| Speed, so many times a second | shake_word | beat |
+| A journey, finding the way | build_poster | travel |
+| It goes on, never tires | build_poster | parade |
+| Struggle, resistance, effort that fails | shake_word | push if pressing on paper, else - |
+| Giving up, losing | fall_away | - |
+| Things dropping, letting go | build_poster | fall |
+| Breaking, dividing in two | split_word | - or grid |
+| "Not this, not that" | strike_out | - |
+| This against that | versus | - |
+| First, second, third | list_stack | - |
+| Doubt, risk, "maybe" | tip_over | - |
+| Calm bridge, invitation, breath before a hit | quiet_line | - |
+| The key number or word repeated alone | slam_huge | figure or - |
+| The lesson in one line | circle_point | the picture that proves it |
+| The one biggest word of the video | flood_hit | line_burst or - |
+| Last line | final_hold | - |
+
+14. If two rows fit, choose by the word the voice leans on.
+15. If no row fits, use build_poster without a picture.
+
+**CARRYING ONE OBJECT THROUGH THE STORY**
+16. Choose one hero object from the first sentences. It returns in at least a third of the picture moments.
+17. It changes state, never identity: small, then changed, then bigger, then huge.
+18. Each return starts at the value where the last one ended. Write both values in the note.
+19. Change the view only when the object outgrows it: close up, then beside a known thing, then the widest view.
+20. Compare with real things in rising size, each one once.
+21. After the peak, bring the object back in its small first form, so that the end answers the beginning.
+22. Paper agents (sheet, folding, block, push, tiny) are for paper stories only. For another subject use icon, many, container, travel, beat, crowd.
+23. Draw only things the catalogue can name. If the subject is not there, use a near thing that is honest, or no picture.
+
+**GROUNDS**
+24. paper = everyday, explaining, talking to the viewer. night = far, huge, deep, serious. sun = the one biggest hit.
+25. Stay on one ground for a whole chapter. Change it only when the story changes place or scale: 2 to 4 changes in all.
+26. Use sun once, for one moment, with flood_hit. After it, go back to paper for the lesson.
+
+**ENTRIES**
+27. clear: start, a breath, a calm line, the end.
+28. cut: a short hard fact or a hit.
+29. push_up: growing, climbing, the next step upward.
+30. push_left: the next thought, "but", a turn on the same ground.
+31. wipe_up: moving to a new ground.
+32. zoom: a leap in scale, once or twice only.
+33. flood: only with flood_hit.
+34. Never the same entry three times in a row.
+
+**TWO TYPICAL JOINS**
+35. The climb: number_hero (cut) -> stretch_word (push_up) -> number_hero on a new ground (wipe_up). The same object is in all three, and each starts at the value where the last ended.
+36. The breath and the hit: sink_small (clear) -> quiet_line, no picture (clear) -> flood_hit (flood, sun). Small, still, then everything.
+
+**MISTAKES OF A WEAK PLANNER, AND THE RULE**
+37. A picture on every moment -> count them; clear the pictures from turns, doubts and bridges.
+38. Copying the agents of an old plan in order -> ask for each sentence "what sort is it?" and use the table.
+39. Forcing paper pictures onto another subject -> see rule 22.
+40. Same treatment twice running -> change one, unless the two lines are a deliberate pair.
+41. Same picture agent twice running -> only if the object visibly goes further.
+42. Everything loud -> at most 1 flood_hit and 2 slam_huge; put something calm just before or after each.
+43. Picking by one word and missing the sense ("not small" is no sink_small) -> read the whole sentence.
+44. Wrong or jumping values -> take numbers from the text, or work them out and check them; never invent facts.
+45. A vague note ("nice picture of growth") -> name the thing, the movement and the end state.
+46. Changing ground for decoration -> no change of place or scale, no change of ground.
+47. A busy ending -> final_hold, few words, no picture, entry clear.
+48. Inventing names -> use only treatments, pictures, grounds and entries written on this sheet or in the catalogue.
+
+**LAST CHECK**
+49. Read the moments aloud in order: is every spoken word there once?
+50. Look only at the pictures in order: do they tell the story without the words?
+51. Find the peak: is it one moment, late in the video, with calm before it?
+
+THE CATALOGUE:
+WORD TREATMENTS (how the words stand):
+- build_poster: a phrase builds line by line into a full-screen poster, the key word biggest (the everyday treatment)
+- slam_huge: one word slams in huge and the picture jolts: the hit of a sentence
+- quiet_line: small calm words in a mostly empty screen, for talk that needs nothing or right after something loud
+- number_hero: a spoken number stands giant as digits, what it means stands under it
+- strike_out: a word is struck through right after it is heard: no, not that, wrong
+- circle_point: a hand-drawn ring or underline goes around the word that matters
+- shake_word: the key word trembles hard: fight, fear, strain, resistance
+- stretch_word: the key word grows or stretches with its meaning: wide, long, tall, bigger
+- split_word: the key word is cut in two halves: split, break, cut, divide
+- final_hold: the closing: a few words stand large and still, nothing else moves
+- flood_hit: the biggest moment: the screen takes a new colour on the word and one or two giant words fill it
+- sink_small: the key word shrinks to a speck in the empty screen: nothing, tiny, small, gone
+- versus: two things stand against each other, top against bottom, a bar between them (no picture)
+- list_stack: items of a list land one under the other, each with its own block: first, second, third (no picture)
+- tip_over: the key word tips over, nearly falls and catches itself: doubt, risk, near failure (no picture)
+- fall_away: words lean and drop out of the picture: giving up, losing, failing (no picture)
+PICTURES (drawn under the words, they act out what is said):
+- sheet: a sheet of paper stands with a word on it; it can tip over flat until only a hairline is left
+- hairline: two arrows pinch a hair-thin line: something very thin or very small, a tiny measure
+- folding: a sheet with a word on it really folds in half, again and again, and gets thicker
+- block: a thick stack of paper as a block with its name on it; it can grow thicker or get squeezed
+- push: two hands press down on the paper block, shake, then give up and fly off: effort that fails
+- column: a tall ruled column with a big counter on it shoots up: a number of steps climbing higher and higher
+- beside: the column stands next to a real thing drawn at its side with its name (hand, house, building, tree, person...): as big as, taller than
+- space: the column rises out of the blue planet into black space with stars
+- moon: from the small planet the column reaches up past the Moon: unimaginably far
+- figure: one giant number or sign fills the lower screen and beats once
+- crowd: a crowd of little people appears, part of them lights up: how many, everybody, out of so many
+- container: a big jar fills up or drains: an amount, so much of it, gone
+- icon: one big drawing of a named thing pops in (flower, bee, jar, spoon, sun, clock, book, heart, person, tree, house...)
+- many: many small drawings of one thing appear one after another until there are lots: millions, many, again and again
+- travel: a thing flies or walks along a dotted winding path: a journey, going somewhere, showing the way
+- beat: a thing in the middle beats very fast, ripples run out from it: speed, buzzing, so many times a second
+- fall: things drop from above and pile at the bottom: losing, letting go, giving up
+- parade: a row of the same sign marches across again and again: it goes on and on, never tires
+- line_burst: one hair-thin line lies still, doubles and doubles and floods the whole lower screen: from nothing to everything
+- grid: crease lines cut the lower screen in halves, quarters, more: doubling, dividing, how a thing multiplies
+- tiny: a tiny paper block far off in a big empty space, it can come nearer and grow: small, still looks small, only the start
+The things a picture can name: paper block building house person hand tree flower bee jar spoon drop sun moon planet clock book heart coin star

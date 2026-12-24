@@ -1,0 +1,1 @@
+{"ok": false, "why": "The director's line says the throw removes HANDS (word 38), but the answer throws on 43:fights, five words away and not the pressing word."}

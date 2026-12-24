@@ -78,5 +78,2176 @@
    "got": "2026-12-24",
    "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
   }
+ },
+ {
+  "id": "sound-mouse-click",
+  "section": "sounds",
+  "what": "one click of a computer mouse",
+  "looks": "It lasts 0.77 s, very short; heard part from 0.0 to 0.77 s; one stroke; loudest at 0.3 s; it builds up or goes on, no single hit; high and bright; soft (peak -10.8 dB, on average -37.5 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "click",
+   "mouse",
+   "button",
+   "press",
+   "select",
+   "tap"
+  ],
+  "fits": "a button pressed on screen, a choice made",
+  "not_for": "a heavy hit",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/mouse-click.ogg"
+  },
+  "size": {
+   "place": "put 0.0 s of it before the moment it belongs to, so that the sound begins on it"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 0.77,
+  "bytes": 13225,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Darklanlan",
+   "page": "https://commons.wikimedia.org/wiki/File:Computer_mouse_single_click.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-mouse-double-click",
+  "section": "sounds",
+  "what": "a double click of a computer mouse",
+  "looks": "It lasts 0.79 s, very short; heard part from 0.0 to 0.79 s; one stroke; loudest at 0.21 s; it builds up or goes on, no single hit; high and bright; soft (peak -11.2 dB, on average -35.1 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "click",
+   "mouse",
+   "double",
+   "open"
+  ],
+  "fits": "something opened on screen",
+  "not_for": "a heavy hit",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/mouse-double-click.ogg"
+  },
+  "size": {
+   "place": "put 0.0 s of it before the moment it belongs to, so that the sound begins on it"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 0.79,
+  "bytes": 14041,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "Darklanlan",
+   "page": "https://commons.wikimedia.org/wiki/File:Computer_mouse_double_click.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-clock-ticking",
+  "section": "sounds",
+  "what": "a clock that ticks",
+  "looks": "It lasts 18.05 s, long (cut a piece out of it); heard part from 0.05 to 17.83 s; 18 separate strokes, at 0.09, 1.09, 2.09, 3.09, 4.09, 5.11, 6.08, 7.11 ... s; loudest at 9.13 s; it builds up or goes on, no single hit; low and dull; soft (peak -5.9 dB, on average -30.9 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "tick",
+   "clock",
+   "time",
+   "countdown",
+   "waiting"
+  ],
+  "fits": "time passing, a countdown, suspense",
+  "not_for": "an alarm",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/clock-ticking.ogg"
+  },
+  "size": {
+   "place": "put 0.05 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 9.13 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 18.05,
+  "bytes": 504069,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "natalie (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Clock_ticking.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-alarm-clock-ticking",
+  "section": "sounds",
+  "what": "an alarm clock that ticks",
+  "looks": "It lasts 20.27 s, long (cut a piece out of it); heard part from 0.58 to 19.64 s; 10 separate strokes, at 0.6, 2.6, 4.6, 6.62, 8.61, 10.61, 12.61, 14.61 ... s; loudest at 6.62 s; it builds up or goes on, no single hit; middle pitched; soft (peak -25.8 dB, on average -55.8 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "tick",
+   "alarm",
+   "clock",
+   "time",
+   "countdown"
+  ],
+  "fits": "a countdown, a deadline coming",
+  "not_for": "calm explaining",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/alarm-clock-ticking.ogg"
+  },
+  "size": {
+   "place": "put 0.58 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 6.62 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 20.27,
+  "bytes": 273711,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "ezwa (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Alarm_clock_ticking.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-pop-mouth",
+  "section": "sounds",
+  "what": "pops made with the mouth",
+  "looks": "It lasts 12.12 s, long (cut a piece out of it); heard part from 1.07 to 10.15 s; 7 separate strokes, at 1.07, 2.48, 3.55, 4.67, 5.78, 7.11, 8.43 s; loudest at 1.07 s; it builds up or goes on, no single hit; middle pitched; soft (peak 0.1 dB, on average -27.2 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "pop",
+   "bubble",
+   "appear",
+   "mouth",
+   "plop"
+  ],
+  "fits": "a thing that pops into the picture (cut one pop out)",
+  "not_for": "a serious moment",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/pop-mouth.ogg"
+  },
+  "size": {
+   "place": "put 1.07 s of it before the moment it belongs to, so that the sound begins on it"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 12.12,
+  "bytes": 169823,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "cori (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Mouth_pop.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-page-turn",
+  "section": "sounds",
+  "what": "a page of paper turned",
+  "looks": "It lasts 3.37 s, short; heard part from 0.81 to 2.51 s; 2 separate strokes, at 1.63, 1.88 s; loudest at 2.18 s; it builds up or goes on, no single hit; high and bright; soft (peak -14.4 dB, on average -36.7 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "paper",
+   "page",
+   "turn",
+   "book",
+   "flip"
+  ],
+  "fits": "a page or card that turns, a new chapter",
+  "not_for": "a hit",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/page-turn.ogg"
+  },
+  "size": {
+   "place": "put 0.81 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 2.18 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 3.37,
+  "bytes": 49558,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "planish (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Turning_a_page.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-paper-cut",
+  "section": "sounds",
+  "what": "a letter cut into pieces",
+  "looks": "It lasts 21.84 s, long (cut a piece out of it); heard part from 0.28 to 19.2 s; 6 separate strokes, at 1.02, 1.76, 3.13, 4.81, 6.41, 17.51 s; loudest at 1.76 s; it builds up or goes on, no single hit; high and bright; soft (peak -6.8 dB, on average -40.1 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "paper",
+   "cut",
+   "tear",
+   "rip",
+   "letter",
+   "scissors"
+  ],
+  "fits": "paper that is cut or torn apart",
+  "not_for": "a soft moment",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/paper-cut.ogg"
+  },
+  "size": {
+   "place": "put 0.28 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 1.76 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 21.84,
+  "bytes": 382723,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "hugh (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Rejection_letter_cut_into_pieces.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-tear-strip",
+  "section": "sounds",
+  "what": "a small strip torn off",
+  "looks": "It lasts 1.46 s, short; heard part from 0.05 to 1.46 s; 5 separate strokes, at 0.12, 0.28, 0.74, 1.11, 1.37 s; loudest at 0.3 s; it builds up or goes on, no single hit; middle pitched; soft (peak -27.7 dB, on average -47.1 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "tear",
+   "rip",
+   "strip",
+   "paper",
+   "pull"
+  ],
+  "fits": "a label torn away, a quick reveal",
+  "not_for": "a big hit",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/tear-strip.ogg"
+  },
+  "size": {
+   "place": "put 0.05 s of it before the moment it belongs to, so that the sound begins on it"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 1.46,
+  "bytes": 47757,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Tearing_off_small_strip.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-book-drop",
+  "section": "sounds",
+  "what": "hard books dropped down",
+  "looks": "It lasts 7.57 s, long (cut a piece out of it); heard part from 0.05 to 7.2 s; 7 separate strokes, at 0.05, 1.39, 2.46, 3.72, 4.83, 5.94, 7.08 s; loudest at 4.83 s; it builds up or goes on, no single hit; low and dull; medium loud (peak 0.4 dB, on average -20.8 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "book",
+   "drop",
+   "thud",
+   "hit",
+   "impact",
+   "heavy"
+  ],
+  "fits": "a heavy word or block that lands",
+  "not_for": "a gentle change",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/book-drop.ogg"
+  },
+  "size": {
+   "place": "put 0.05 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 4.83 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 7.57,
+  "bytes": 114414,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stilgar (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Hardcover_books_dropped.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-book-drop-soft",
+  "section": "sounds",
+  "what": "soft books dropped down",
+  "looks": "It lasts 5.26 s, long (cut a piece out of it); heard part from 0.07 to 4.95 s; 6 separate strokes, at 0.07, 0.95, 1.86, 2.86, 3.9, 4.81 s; loudest at 0.07 s; it builds up or goes on, no single hit; low and dull; medium loud (peak 0.3 dB, on average -20.3 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "book",
+   "drop",
+   "thud",
+   "flop",
+   "impact",
+   "soft"
+  ],
+  "fits": "a card or panel that lands softly",
+  "not_for": "a sharp hit",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/book-drop-soft.ogg"
+  },
+  "size": {
+   "place": "put 0.07 s of it before the moment it belongs to, so that the sound begins on it"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 5.26,
+  "bytes": 81269,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stilgar (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Softcover_books_dropped.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-coin-single",
+  "section": "sounds",
+  "what": "one coin falls on wood",
+  "looks": "It lasts 2.27 s, short; heard part from 0.56 to 1.58 s; one stroke; loudest at 0.93 s; it builds up or goes on, no single hit; high and bright; medium loud (peak -0.4 dB, on average -20.0 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "coin",
+   "money",
+   "drop",
+   "price",
+   "pay"
+  ],
+  "fits": "one price, one coin, a point scored",
+  "not_for": "a large sum",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/coin-single.ogg"
+  },
+  "size": {
+   "place": "put 0.56 s of it before the moment it belongs to, so that the sound begins on it"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 2.27,
+  "bytes": 42577,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "ezwa",
+   "page": "https://commons.wikimedia.org/wiki/File:Coin_dropped_on_wooden_floor.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-coins-floor",
+  "section": "sounds",
+  "what": "many coins fall on wood",
+  "looks": "It lasts 5.72 s, short; heard part from 0.6 to 3.53 s; 2 separate strokes, at 1.09, 1.39 s; loudest at 1.09 s; it builds up or goes on, no single hit; high and bright; soft (peak -0.8 dB, on average -31.6 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "coins",
+   "money",
+   "drop",
+   "spill",
+   "rich"
+  ],
+  "fits": "money that falls or piles up",
+  "not_for": "a single point",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/coins-floor.ogg"
+  },
+  "size": {
+   "place": "put 0.6 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 1.09 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 5.72,
+  "bytes": 114007,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "ezwa",
+   "page": "https://commons.wikimedia.org/wiki/File:Coins_dropped_on_wooden_floor.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-coins-moneybox",
+  "section": "sounds",
+  "what": "coins dropped into a metal money box",
+  "looks": "It lasts 7.37 s, long (cut a piece out of it); heard part from 0.16 to 7.08 s; 6 separate strokes, at 0.23, 1.28, 2.72, 4.85, 5.43, 6.92 s; loudest at 1.28 s; it builds up or goes on, no single hit; high and bright; soft (peak -4.4 dB, on average -33.9 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "coins",
+   "money",
+   "save",
+   "moneybox",
+   "bank"
+  ],
+  "fits": "saving, paying in, a counter that rises",
+  "not_for": "a cash till",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/coins-moneybox.ogg"
+  },
+  "size": {
+   "place": "put 0.16 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 1.28 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 7.37,
+  "bytes": 122956,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "ezwa",
+   "page": "https://commons.wikimedia.org/wiki/File:Coins_dropped_in_metallic_moneybox.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-coins-bag",
+  "section": "sounds",
+  "what": "a bag full of coins",
+  "looks": "It lasts 40.99 s, long (cut a piece out of it); heard part from 0.12 to 38.13 s; 17 separate strokes, at 2.51, 5.97, 9.82, 13.75, 14.09, 14.93, 19.41, 22.13 ... s; loudest at 35.46 s; it builds up or goes on, no single hit; high and bright; soft (peak 1.5 dB, on average -28.8 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "coins",
+   "money",
+   "bag",
+   "jingle",
+   "treasure"
+  ],
+  "fits": "a lot of money, treasure",
+  "not_for": "one small price",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/coins-bag.ogg"
+  },
+  "size": {
+   "place": "put 0.12 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 35.46 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 40.99,
+  "bytes": 857731,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "cori (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Bag_of_coins.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-receipt-machine",
+  "section": "sounds",
+  "what": "a button pressed and a machine prints a receipt",
+  "looks": "It lasts 4.52 s, long (cut a piece out of it); heard part from 0.02 to 4.5 s; 10 separate strokes, at 0.02, 0.79, 1.32, 1.51, 1.7, 2.32, 2.67, 3.65 ... s; loudest at 2.79 s; it builds up or goes on, no single hit; low and dull; soft (peak -5.5 dB, on average -26.1 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "receipt",
+   "cash",
+   "register",
+   "till",
+   "pay",
+   "print",
+   "shop",
+   "checkout"
+  ],
+  "fits": "a purchase, a bill, a checkout (the nearest to a cash register)",
+  "not_for": "a bank vault",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/receipt-machine.ogg"
+  },
+  "size": {
+   "place": "put 0.02 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 2.79 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 4.52,
+  "bytes": 156838,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Cute_machine_button_press_gives_receipt.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-checkout-scan",
+  "section": "sounds",
+  "what": "a price scanned at a shop till",
+  "looks": "It lasts 6.14 s, long (cut a piece out of it); heard part from 0.37 to 5.85 s; 5 separate strokes, at 0.37, 1.35, 2.67, 4.44, 5.76 s; loudest at 1.37 s; it builds up or goes on, no single hit; low and dull; medium loud (peak 0.2 dB, on average -19.1 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "scan",
+   "beep",
+   "cash",
+   "register",
+   "till",
+   "shop",
+   "checkout",
+   "price"
+  ],
+  "fits": "a price shown, a purchase",
+  "not_for": "an error",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/checkout-scan.ogg"
+  },
+  "size": {
+   "place": "put 0.37 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 1.37 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 6.14,
+  "bytes": 22313,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Prize_scan_supermarket.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-applause",
+  "section": "sounds",
+  "what": "people clap their hands",
+  "looks": "It lasts 10.76 s, long (cut a piece out of it); heard part from 0.23 to 10.73 s; 10 separate strokes, at 1.63, 2.35, 2.65, 2.83, 3.2, 3.62, 4.41, 4.78 ... s; loudest at 2.83 s; it builds up or goes on, no single hit; middle pitched; soft (peak -7.4 dB, on average -32.8 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "applause",
+   "clap",
+   "crowd",
+   "cheer",
+   "success",
+   "audience"
+  ],
+  "fits": "a win, a good result, an end",
+  "not_for": "a sad moment",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/applause.ogg"
+  },
+  "size": {
+   "place": "put 0.23 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 2.83 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 10.76,
+  "bytes": 342376,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "thore (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Applause_ii.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-hurray",
+  "section": "sounds",
+  "what": "clapping and a shout of hurray",
+  "looks": "It lasts 11.62 s, long (cut a piece out of it); heard part from 0.05 to 11.22 s; 14 separate strokes, at 0.35, 0.81, 1.0, 4.3, 4.53, 5.02, 6.11, 6.46 ... s; loudest at 2.21 s; it builds up or goes on, no single hit; high and bright; medium loud (peak 1.6 dB, on average -16.7 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "hurray",
+   "cheer",
+   "clap",
+   "celebrate",
+   "victory",
+   "crowd"
+  ],
+  "fits": "a victory, a goal reached",
+  "not_for": "a serious moment",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/hurray.ogg"
+  },
+  "size": {
+   "place": "put 0.05 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 2.21 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 11.62,
+  "bytes": 228677,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "starlite (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Clapping_hurray.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-group-talking",
+  "section": "sounds",
+  "what": "a group of people talking",
+  "looks": "It lasts 29.68 s, long (cut a piece out of it); heard part from 0.02 to 29.65 s; 29 separate strokes, at 0.21, 0.74, 3.74, 3.95, 5.11, 5.32, 6.76, 7.24 ... s; loudest at 1.53 s; it builds up or goes on, no single hit; low and dull; soft (peak -25.0 dB, on average -45.5 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "crowd",
+   "talk",
+   "people",
+   "meeting",
+   "background"
+  ],
+  "fits": "a meeting, many opinions",
+  "not_for": "silence",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/group-talking.ogg"
+  },
+  "size": {
+   "place": "put 0.02 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 1.53 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 29.68,
+  "bytes": 391930,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "ezwa (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Group_discussion_1.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-footsteps-church",
+  "section": "sounds",
+  "what": "steps of people walking in an echoing hall",
+  "looks": "It lasts 30.33 s, long (cut a piece out of it); heard part from 0.02 to 30.33 s; 40 separate strokes, at 0.02, 3.67, 5.32, 6.66, 9.15, 9.33, 9.75, 10.15 ... s; loudest at 4.02 s; it builds up or goes on, no single hit; low and dull; medium loud (peak -0.6 dB, on average -20.2 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "footsteps",
+   "steps",
+   "walk",
+   "walking",
+   "hall",
+   "echo"
+  ],
+  "fits": "someone walking, entering a big room",
+  "not_for": "outdoor running",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/footsteps-church.ogg"
+  },
+  "size": {
+   "place": "put 0.02 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 4.02 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 30.33,
+  "bytes": 858271,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Church_people_walking_steps_with_reverb.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-door-knock",
+  "section": "sounds",
+  "what": "knocking on a door",
+  "looks": "It lasts 6.24 s, long (cut a piece out of it); heard part from 0.21 to 5.11 s; 8 separate strokes, at 0.49, 0.74, 2.46, 2.67, 2.88, 4.44, 4.64, 4.85 s; loudest at 4.64 s; it builds up or goes on, no single hit; low and dull; soft (peak -1.9 dB, on average -27.7 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "knock",
+   "door",
+   "wood",
+   "visitor"
+  ],
+  "fits": "somebody at the door, attention",
+  "not_for": "a door that shuts",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/door-knock.ogg"
+  },
+  "size": {
+   "place": "put 0.21 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 4.64 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 6.24,
+  "bytes": 155680,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Knocking_on_wood_or_door.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-door-old-close",
+  "section": "sounds",
+  "what": "an old door being shut",
+  "looks": "It lasts 5.51 s, long (cut a piece out of it); heard part from 0.35 to 5.36 s; one stroke; loudest at 3.92 s; it builds up or goes on, no single hit; middle pitched; soft (peak -13.0 dB, on average -45.5 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "door",
+   "close",
+   "shut",
+   "slam",
+   "old"
+  ],
+  "fits": "a thing ended, leaving a place",
+  "not_for": "a soft change",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/door-old-close.ogg"
+  },
+  "size": {
+   "place": "put 0.35 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 3.92 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 5.51,
+  "bytes": 82246,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "ezwa (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Closing_an_old_door.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-door-squeak",
+  "section": "sounds",
+  "what": "a door that squeaks",
+  "looks": "It lasts 8.49 s, long (cut a piece out of it); heard part from 1.07 to 7.36 s; 3 separate strokes, at 5.97, 6.39, 6.97 s; loudest at 6.99 s; it builds up or goes on, no single hit; middle pitched; soft (peak -1.7 dB, on average -27.5 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "door",
+   "squeak",
+   "creak",
+   "open",
+   "horror"
+  ],
+  "fits": "a slow reveal, something hidden opens",
+  "not_for": "a cheerful scene",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/door-squeak.ogg"
+  },
+  "size": {
+   "place": "put 1.07 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 6.99 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 8.49,
+  "bytes": 96166,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "leonmire",
+   "page": "https://commons.wikimedia.org/wiki/File:Squeaky_door.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-door-garage-close",
+  "section": "sounds",
+  "what": "a garage door rolling shut",
+  "looks": "It lasts 9.43 s, long (cut a piece out of it); heard part from 0.84 to 7.99 s; 4 separate strokes, at 0.88, 3.76, 5.46, 7.71 s; loudest at 7.71 s; it builds up or goes on, no single hit; high and bright; soft (peak -1.3 dB, on average -23.3 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "door",
+   "close",
+   "shut",
+   "metal",
+   "gate"
+  ],
+  "fits": "a big shutter closes, the end of a part",
+  "not_for": "a small click",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/door-garage-close.ogg"
+  },
+  "size": {
+   "place": "put 0.84 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 7.71 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 9.43,
+  "bytes": 140526,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "ezwa (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Garage_door_closing.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-fire-fireplace",
+  "section": "sounds",
+  "what": "dry grass burning and crackling",
+  "looks": "It lasts 25.5 s, long (cut a piece out of it); heard part from 0.02 to 25.47 s; one stroke; loudest at 5.99 s; it builds up or goes on, no single hit; middle pitched; soft (peak -14.8 dB, on average -44.8 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "fire",
+   "flame",
+   "burn",
+   "crackle"
+  ],
+  "fits": "fire in the picture, danger, warmth",
+  "not_for": "water",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/fire-fireplace.ogg"
+  },
+  "size": {
+   "place": "put 0.02 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 5.99 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 25.5,
+  "bytes": 511116,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "ezwa (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Dry_grass_burning_in_open_fireplace.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-rain",
+  "section": "sounds",
+  "what": "rain falling",
+  "looks": "It lasts 44.96 s, long (cut a piece out of it); heard part from 0.02 to 44.95 s; 6 separate strokes, at 0.07, 1.02, 1.18, 1.95, 2.25, 2.79 s; loudest at 38.38 s; it builds up or goes on, no single hit; middle pitched; soft (peak -23.5 dB, on average -39.6 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "rain",
+   "water",
+   "weather",
+   "storm",
+   "sad"
+  ],
+  "fits": "a rainy picture, a sad moment",
+  "not_for": "a sunny scene",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/rain.ogg"
+  },
+  "size": {
+   "place": "put 0.02 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 38.38 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 44.96,
+  "bytes": 585522,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "ezwa (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Rain_(1).ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-thunder",
+  "section": "sounds",
+  "what": "thunder and rain heard from a veranda",
+  "looks": "It lasts 30.17 s, long (cut a piece out of it); heard part from 0.02 to 30.16 s; 15 separate strokes, at 4.64, 4.9, 5.6, 5.8, 6.64, 8.43, 8.71, 10.1 ... s; loudest at 7.43 s; it builds up or goes on, no single hit; low and dull; soft (peak -1.3 dB, on average -25.3 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "thunder",
+   "storm",
+   "rain",
+   "boom",
+   "weather"
+  ],
+  "fits": "a storm, danger coming",
+  "not_for": "a happy moment",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/thunder.ogg"
+  },
+  "size": {
+   "place": "put 0.02 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 7.43 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 30.17,
+  "bytes": 388275,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "ezwa (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Thunder_and_rain_on_a_v.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-wind",
+  "section": "sounds",
+  "what": "a windy blowing of breath",
+  "looks": "It lasts 20.12 s, long (cut a piece out of it); heard part from 0.16 to 20.04 s; 5 separate strokes, at 0.21, 5.5, 7.22, 12.31, 19.53 s; loudest at 0.33 s; it builds up or goes on, no single hit; low and dull; medium loud (peak -5.5 dB, on average -21.8 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "wind",
+   "blow",
+   "air",
+   "breath",
+   "whoosh"
+  ],
+  "fits": "cold wind, a soft sweep between pictures",
+  "not_for": "a sharp hit",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/wind.ogg"
+  },
+  "size": {
+   "place": "put 0.16 s of it before the moment it belongs to, so that the sound begins on it"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 20.12,
+  "bytes": 272840,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stilgar (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Windy_breath.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-bell-school-short",
+  "section": "sounds",
+  "what": "a short ring of an old school bell",
+  "looks": "It lasts 4.6 s, short; heard part from 0.23 to 4.18 s; 7 separate strokes, at 0.98, 1.44, 1.83, 2.3, 2.69, 3.13, 3.55 s; loudest at 2.3 s; it builds up or goes on, no single hit; high and bright; soft (peak -10.9 dB, on average -34.2 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "bell",
+   "ring",
+   "school",
+   "alarm",
+   "round"
+  ],
+  "fits": "the start or end of a round",
+  "not_for": "a soft chime",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/bell-school-short.ogg"
+  },
+  "size": {
+   "place": "put 0.23 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 2.3 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 4.6,
+  "bytes": 80251,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "ezwa (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Old_school_bell_4.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-bell-school",
+  "section": "sounds",
+  "what": "an old school bell ringing",
+  "looks": "It lasts 20.4 s, long (cut a piece out of it); heard part from 0.05 to 20.15 s; 26 separate strokes, at 0.93, 1.44, 2.14, 2.72, 3.72, 4.25, 5.18, 5.62 ... s; loudest at 6.22 s; it builds up or goes on, no single hit; high and bright; soft (peak -15.5 dB, on average -38.2 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "bell",
+   "ring",
+   "school",
+   "alarm"
+  ],
+  "fits": "class, a long alert",
+  "not_for": "a quick tick",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/bell-school.ogg"
+  },
+  "size": {
+   "place": "put 0.05 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 6.22 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 20.4,
+  "bytes": 337619,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "ezwa (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Old_school_bell_1.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-bells-little",
+  "section": "sounds",
+  "what": "little bells jingling softly",
+  "looks": "It lasts 43.83 s, long (cut a piece out of it); heard part from 0.35 to 43.82 s; 43 separate strokes, at 1.35, 3.02, 6.66, 8.73, 8.94, 10.68, 10.96, 11.63 ... s; loudest at 42.47 s; it builds up or goes on, no single hit; high and bright; soft (peak 1.0 dB, on average -25.7 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "bells",
+   "jingle",
+   "chime",
+   "magic",
+   "soft",
+   "winter"
+  ],
+  "fits": "magic, calm wonder, winter",
+  "not_for": "danger",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/bells-little.ogg"
+  },
+  "size": {
+   "place": "put 0.35 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 42.47 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 43.83,
+  "bytes": 1286728,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Soothing_jingling_little_bells_ambience.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-ting",
+  "section": "sounds",
+  "what": "a bright ting",
+  "looks": "It lasts 5.83 s, very short; heard part from 0.33 to 0.86 s; one stroke; loudest at 0.35 s; sharp: it hits at once; high and bright; soft (peak -1.8 dB, on average -24.3 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "ting",
+   "ding",
+   "bell",
+   "chime",
+   "success",
+   "correct",
+   "done"
+  ],
+  "fits": "a right answer, an idea, success",
+  "not_for": "an error",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/ting.ogg"
+  },
+  "size": {
+   "place": "put 0.33 s of it before the moment it belongs to, so that the sound begins on it"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 5.83,
+  "bytes": 139761,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "thore (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Ting.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-magic-appear",
+  "section": "sounds",
+  "what": "a short magical sound of appearing",
+  "looks": "It lasts 1.07 s, short; heard part from 0.02 to 1.04 s; one stroke; loudest at 0.37 s; it builds up or goes on, no single hit; low and dull; loud (peak -8.4 dB, on average -12.8 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "magic",
+   "appear",
+   "sparkle",
+   "reveal",
+   "success"
+  ],
+  "fits": "a reveal, a new thing appears",
+  "not_for": "a serious fact",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/magic-appear.ogg"
+  },
+  "size": {
+   "place": "put 0.02 s of it before the moment it belongs to, so that the sound begins on it"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 1.07,
+  "bytes": 16567,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "gregoryweir (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Magical_appearance.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-spring-up",
+  "section": "sounds",
+  "what": "a comic spring-up sound",
+  "looks": "It lasts 2.04 s, short; heard part from 0.21 to 1.79 s; one stroke; loudest at 0.26 s; sharp: it hits at once; low and dull; loud (peak -4.0 dB, on average -9.7 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "boing",
+   "spring",
+   "comic",
+   "jump",
+   "funny",
+   "pop"
+  ],
+  "fits": "a funny jump into the picture",
+  "not_for": "a serious moment",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/spring-up.ogg"
+  },
+  "size": {
+   "place": "put 0.21 s of it before the moment it belongs to, so that the sound begins on it"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 2.04,
+  "bytes": 26360,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Comic_spring_up_or_magic_trick.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-vanish",
+  "section": "sounds",
+  "what": "a comic vanishing sound",
+  "looks": "It lasts 2.04 s, short; heard part from 0.23 to 1.81 s; one stroke; loudest at 1.74 s; it builds up or goes on, no single hit; low and dull; loud (peak -3.8 dB, on average -9.7 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "vanish",
+   "disappear",
+   "comic",
+   "magic",
+   "funny"
+  ],
+  "fits": "something disappears",
+  "not_for": "a heavy loss",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/vanish.ogg"
+  },
+  "size": {
+   "place": "put 0.23 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 1.74 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 2.04,
+  "bytes": 26333,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Comic_vanishing_magic_trick.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-bass-whoom",
+  "section": "sounds",
+  "what": "a short deep bass whoom",
+  "looks": "It lasts 1.78 s, short; heard part from 0.07 to 1.37 s; one stroke; loudest at 0.53 s; it builds up or goes on, no single hit; low and dull; loud (peak -1.3 dB, on average -15.6 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "whoom",
+   "bass",
+   "hit",
+   "boom",
+   "drum",
+   "impact",
+   "deep",
+   "whoosh"
+  ],
+  "fits": "a change of picture with weight, a big number",
+  "not_for": "a light joke",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/bass-whoom.ogg"
+  },
+  "size": {
+   "place": "put 0.07 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 0.53 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 1.78,
+  "bytes": 38439,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Whoom_bass.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-metal-thump",
+  "section": "sounds",
+  "what": "metal dropped with a thump",
+  "looks": "It lasts 1.83 s, short; heard part from 0.05 to 1.79 s; 2 separate strokes, at 0.07, 0.72 s; loudest at 0.44 s; it builds up or goes on, no single hit; low and dull; soft (peak -12.0 dB, on average -29.3 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "thump",
+   "hit",
+   "impact",
+   "metal",
+   "drum",
+   "clang"
+  ],
+  "fits": "a hit, a stamp, a block that lands",
+  "not_for": "a soft change",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/metal-thump.ogg"
+  },
+  "size": {
+   "place": "put 0.05 s of it before the moment it belongs to, so that the sound begins on it"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 1.83,
+  "bytes": 45235,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Metal_drop_thump.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-dull-thud",
+  "section": "sounds",
+  "what": "a dull thud",
+  "looks": "It lasts 0.39 s, very short; heard part from 0.02 to 0.35 s; one stroke; loudest at 0.05 s; sharp: it hits at once; low and dull; loud (peak -1.2 dB, on average -13.2 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "thud",
+   "hit",
+   "impact",
+   "drum",
+   "soft",
+   "land"
+  ],
+  "fits": "something lands, a soft hit",
+  "not_for": "a bright success",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/dull-thud.ogg"
+  },
+  "size": {
+   "place": "put 0.02 s of it before the moment it belongs to, so that the sound begins on it"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 0.39,
+  "bytes": 10454,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "gregoryweir (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Dull_thud.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-air-puff",
+  "section": "sounds",
+  "what": "a short puff of compressed air",
+  "looks": "It lasts 4.78 s, long (cut a piece out of it); heard part from 0.02 to 4.71 s; 2 separate strokes, at 1.04, 3.37 s; loudest at 1.04 s; it builds up or goes on, no single hit; high and bright; soft (peak -15.7 dB, on average -39.8 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "whoosh",
+   "swish",
+   "air",
+   "swipe",
+   "transition",
+   "puff"
+  ],
+  "fits": "a quick change of picture",
+  "not_for": "a hit",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/air-puff.ogg"
+  },
+  "size": {
+   "place": "put 0.02 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 1.04 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 4.78,
+  "bytes": 131448,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Air_duster_short.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-spray-short",
+  "section": "sounds",
+  "what": "a short spray hiss",
+  "looks": "It lasts 1.49 s, short; heard part from 0.19 to 1.42 s; one stroke; loudest at 0.46 s; it builds up or goes on, no single hit; high and bright; soft (peak -16.8 dB, on average -36.3 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "whoosh",
+   "swish",
+   "hiss",
+   "swipe",
+   "transition",
+   "spray"
+  ],
+  "fits": "a quick sweep from one picture to the next",
+  "not_for": "a hit",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/spray-short.ogg"
+  },
+  "size": {
+   "place": "put 0.19 s of it before the moment it belongs to, so that the sound begins on it"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 1.49,
+  "bytes": 25552,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "ezwa (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Deodorant_spray_short.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-bow-twang",
+  "section": "sounds",
+  "what": "the deep twang of a bow string",
+  "looks": "It lasts 11.49 s, long (cut a piece out of it); heard part from 0.05 to 10.01 s; 4 separate strokes, at 0.44, 4.13, 6.55, 9.26 s; loudest at 6.55 s; it builds up or goes on, no single hit; low and dull; soft (peak -0.9 dB, on average -24.7 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "bow",
+   "arrow",
+   "twang",
+   "weapon",
+   "battle"
+  ],
+  "fits": "an arrow shot, something released",
+  "not_for": "a sword blade",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/bow-twang.ogg"
+  },
+  "size": {
+   "place": "put 0.05 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 6.55 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 11.49,
+  "bytes": 314581,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Deep_twang_of_loose_bow_string.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-fireworks",
+  "section": "sounds",
+  "what": "the sound of fireworks",
+  "looks": "It lasts 2.56 s, short; heard part from 0.84 to 1.95 s; 2 separate strokes, at 0.86, 1.21 s; loudest at 1.23 s; it builds up or goes on, no single hit; low and dull; loud (peak -0.4 dB, on average -15.6 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "fireworks",
+   "explosion",
+   "boom",
+   "bang",
+   "celebrate"
+  ],
+  "fits": "a celebration, a burst",
+  "not_for": "a sad moment",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/fireworks.ogg"
+  },
+  "size": {
+   "place": "put 0.84 s of it before the moment it belongs to, so that the sound begins on it"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 2.56,
+  "bytes": 22462,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "mary905 (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Fireworks_simulation_so.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-gunshots",
+  "section": "sounds",
+  "what": "shots fired",
+  "looks": "It lasts 5.85 s, long (cut a piece out of it); heard part from 0.14 to 5.48 s; 8 separate strokes, at 0.16, 0.63, 1.44, 2.28, 3.11, 3.92, 4.55, 5.22 s; loudest at 0.16 s; it builds up or goes on, no single hit; middle pitched; medium loud (peak -1.7 dB, on average -22.9 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "gunshot",
+   "shot",
+   "bang",
+   "war",
+   "battle",
+   "fight"
+  ],
+  "fits": "battle, war",
+  "not_for": "a friendly video",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/gunshots.ogg"
+  },
+  "size": {
+   "place": "put 0.14 s of it before the moment it belongs to, so that the sound begins on it"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 5.85,
+  "bytes": 84809,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "aradlaw (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Gunshots_8.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-glass-clink",
+  "section": "sounds",
+  "what": "a wine glass sounding",
+  "looks": "It lasts 6.58 s, short; heard part from 1.93 to 5.18 s; 3 separate strokes, at 1.93, 2.67, 2.93 s; loudest at 1.93 s; it builds up or goes on, no single hit; middle pitched; soft (peak -23.9 dB, on average -52.1 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "glass",
+   "clink",
+   "toast",
+   "ding"
+  ],
+  "fits": "a toast, something fine",
+  "not_for": "glass that breaks",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/glass-clink.ogg"
+  },
+  "size": {
+   "place": "put 1.93 s of it before the moment it belongs to, so that the sound begins on it"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 6.58,
+  "bytes": 102581,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "hugh (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Wine_glass.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-box-nails",
+  "section": "sounds",
+  "what": "a box of nails slid and shaken, metal on metal",
+  "looks": "It lasts 0.63 s, very short; heard part from 0.05 to 0.6 s; 2 separate strokes, at 0.07, 0.42 s; loudest at 0.46 s; it builds up or goes on, no single hit; middle pitched; soft (peak -8.0 dB, on average -31.1 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "metal",
+   "slash",
+   "sword",
+   "blade",
+   "scrape",
+   "battle",
+   "clang"
+  ],
+  "fits": "a blade drawn, a slash (the nearest to swords)",
+  "not_for": "a soft change",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/box-nails.ogg"
+  },
+  "size": {
+   "place": "put 0.05 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 0.46 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 0.63,
+  "bytes": 32621,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Slish_slash_a_box_of_nails.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-metal-ring",
+  "section": "sounds",
+  "what": "a light piece of metal ringing on a hard floor",
+  "looks": "It lasts 8.96 s, long (cut a piece out of it); heard part from 0.05 to 8.85 s; 5 separate strokes, at 1.49, 2.65, 5.13, 6.41, 8.06 s; loudest at 6.43 s; it builds up or goes on, no single hit; high and bright; soft (peak -9.0 dB, on average -36.7 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "metal",
+   "ring",
+   "clang",
+   "sword",
+   "blade",
+   "drop"
+  ],
+  "fits": "a clash of metal, something dropped",
+  "not_for": "a soft moment",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/metal-ring.ogg"
+  },
+  "size": {
+   "place": "put 0.05 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 6.43 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 8.96,
+  "bytes": 315196,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Ringing_light_metal_piece_on_hard_floor.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-typing",
+  "section": "sounds",
+  "what": "fast typing on a keyboard",
+  "looks": "It lasts 32.57 s, long (cut a piece out of it); heard part from 0.16 to 31.86 s; 35 separate strokes, at 1.39, 1.6, 1.97, 3.46, 3.9, 4.85, 5.46, 6.06 ... s; loudest at 12.59 s; it builds up or goes on, no single hit; high and bright; soft (peak -1.3 dB, on average -29.6 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "typing",
+   "keyboard",
+   "type",
+   "keys",
+   "computer",
+   "write"
+  ],
+  "fits": "words that type themselves",
+  "not_for": "handwriting",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/typing.ogg"
+  },
+  "size": {
+   "place": "put 0.16 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 12.59 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 32.57,
+  "bytes": 712698,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Typing_fast.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-pen-felt",
+  "section": "sounds",
+  "what": "writing with a felt pen",
+  "looks": "It lasts 19.57 s, long (cut a piece out of it); heard part from 0.02 to 19.55 s; 47 separate strokes, at 0.19, 0.53, 1.18, 1.51, 1.86, 2.23, 2.58, 2.93 ... s; loudest at 18.62 s; it builds up or goes on, no single hit; low and dull; soft (peak -9.1 dB, on average -30.5 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "marker",
+   "write",
+   "draw",
+   "pen",
+   "scribble"
+  ],
+  "fits": "a line or word that draws itself",
+  "not_for": "typing",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/pen-felt.ogg"
+  },
+  "size": {
+   "place": "put 0.02 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 18.62 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 19.57,
+  "bytes": 622122,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Writing_with_feltpen.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-snap-twig",
+  "section": "sounds",
+  "what": "a twig that snaps",
+  "looks": "It lasts 4.73 s, short; heard part from 0.28 to 3.46 s; 3 separate strokes, at 0.3, 1.83, 3.37 s; loudest at 0.35 s; it builds up or goes on, no single hit; high and bright; soft (peak -4.4 dB, on average -33.5 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "snap",
+   "break",
+   "crack",
+   "twig"
+  ],
+  "fits": "something breaks",
+  "not_for": "a soft change",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/snap-twig.ogg"
+  },
+  "size": {
+   "place": "put 0.28 s of it before the moment it belongs to, so that the sound begins on it"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 4.73,
+  "bytes": 143413,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Snapping_twig.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-buzz-electric",
+  "section": "sounds",
+  "what": "a harsh electric buzz",
+  "looks": "It lasts 6.19 s, long (cut a piece out of it); heard part from 0.02 to 6.18 s; one stroke; loudest at 4.16 s; it builds up or goes on, no single hit; middle pitched; soft (peak -23.2 dB, on average -38.0 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "buzz",
+   "error",
+   "wrong",
+   "fail",
+   "electric",
+   "alarm"
+  ],
+  "fits": "an error, a wrong answer",
+  "not_for": "a success",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/buzz-electric.ogg"
+  },
+  "size": {
+   "place": "put 0.02 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 4.16 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 6.19,
+  "bytes": 404581,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Aggressive_electric_buzzing.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-beep-phone-busy",
+  "section": "sounds",
+  "what": "the busy tone of a toy phone",
+  "looks": "It lasts 8.88 s, long (cut a piece out of it); heard part from 0.02 to 8.85 s; 7 separate strokes, at 1.02, 1.97, 2.93, 3.88, 4.85, 5.8, 6.76 s; loudest at 1.21 s; it builds up or goes on, no single hit; high and bright; soft (peak -11.2 dB, on average -26.8 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "beep",
+   "busy",
+   "error",
+   "wrong",
+   "fail",
+   "phone"
+  ],
+  "fits": "a failed try, no answer",
+  "not_for": "a success",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/beep-phone-busy.ogg"
+  },
+  "size": {
+   "place": "put 0.02 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 1.21 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 8.88,
+  "bytes": 261179,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Toy_phone_line_busy.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-alarm-siren",
+  "section": "sounds",
+  "what": "an alarm siren",
+  "looks": "It lasts 10.06 s, long (cut a piece out of it); heard part from 0.44 to 10.05 s; 20 separate strokes, at 0.44, 0.93, 1.44, 1.93, 2.44, 2.93, 3.44, 3.92 ... s; loudest at 6.08 s; it builds up or goes on, no single hit; low and dull; loud (peak 3.7 dB, on average -6.8 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "alarm",
+   "siren",
+   "warning",
+   "danger",
+   "alert"
+  ],
+  "fits": "a warning, urgency",
+  "not_for": "calm explaining",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/alarm-siren.ogg"
+  },
+  "size": {
+   "place": "put 0.44 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 6.08 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 10.06,
+  "bytes": 279491,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Alarm_or_siren.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-heartbeat",
+  "section": "sounds",
+  "what": "a fast heartbeat",
+  "looks": "It lasts 11.15 s, long (cut a piece out of it); heard part from 0.02 to 11.15 s; 12 separate strokes, at 0.28, 0.65, 1.39, 1.79, 2.55, 3.34, 3.72, 5.22 ... s; loudest at 8.01 s; it builds up or goes on, no single hit; low and dull; medium loud (peak -3.0 dB, on average -16.8 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "heartbeat",
+   "heart",
+   "tension",
+   "fear",
+   "pulse"
+  ],
+  "fits": "tension, fear, a health fact",
+  "not_for": "a cheerful scene",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/heartbeat.ogg"
+  },
+  "size": {
+   "place": "put 0.02 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 8.01 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 11.15,
+  "bytes": 87196,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "ezwa (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Heartbeat_mitral_valve_150_bpm.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-steam-hiss",
+  "section": "sounds",
+  "what": "water hissing on hot stones",
+  "looks": "It lasts 16.54 s, long (cut a piece out of it); heard part from 0.12 to 16.51 s; one stroke; loudest at 1.95 s; it builds up or goes on, no single hit; high and bright; soft (peak 0.6 dB, on average -25.6 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "steam",
+   "hiss",
+   "sizzle",
+   "water",
+   "heat"
+  ],
+  "fits": "heat, something cooling, steam",
+  "not_for": "fire crackle",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/steam-hiss.ogg"
+  },
+  "size": {
+   "place": "put 0.12 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 1.95 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 16.54,
+  "bytes": 405759,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "natalie (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Water_vaporizing_on_hot_stones.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-bird-morning",
+  "section": "sounds",
+  "what": "birds singing on a sunny day",
+  "looks": "It lasts 36.55 s, long (cut a piece out of it); heard part from 0.02 to 36.52 s; 44 separate strokes, at 0.3, 1.42, 2.02, 2.53, 3.67, 4.76, 5.87, 6.99 ... s; loudest at 35.27 s; it builds up or goes on, no single hit; low and dull; medium loud (peak 2.6 dB, on average -19.6 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "birds",
+   "morning",
+   "nature",
+   "outdoor",
+   "calm"
+  ],
+  "fits": "an outdoor morning scene",
+  "not_for": "night",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/bird-morning.ogg"
+  },
+  "size": {
+   "place": "put 0.02 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 35.27 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 36.55,
+  "bytes": 1102464,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Birdsong_mild_sunny_day.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-night-country",
+  "section": "sounds",
+  "what": "night noises in the country",
+  "looks": "It lasts 33.83 s, long (cut a piece out of it); heard part from 0.16 to 33.81 s; 2 separate strokes, at 5.15, 31.11 s; loudest at 31.11 s; it builds up or goes on, no single hit; middle pitched; soft (peak -3.6 dB, on average -35.3 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "night",
+   "crickets",
+   "outdoor",
+   "dark",
+   "quiet"
+  ],
+  "fits": "a night scene",
+  "not_for": "a day scene",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/night-country.ogg"
+  },
+  "size": {
+   "place": "put 0.16 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 31.11 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 33.83,
+  "bytes": 415104,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "hc (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Country_night_noise.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-success-beep",
+  "section": "sounds",
+  "what": "a short happy beep",
+  "looks": "It lasts 1.15 s, very short; heard part from 0.0 to 0.58 s; one stroke; loudest at 0.02 s; sharp: it hits at once; middle pitched; loud (peak -3.7 dB, on average -15.6 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "success",
+   "beep",
+   "correct",
+   "done",
+   "notification",
+   "ding"
+  ],
+  "fits": "a right answer, a task done",
+  "not_for": "an error",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/success-beep.ogg"
+  },
+  "size": {
+   "place": "put 0.0 s of it before the moment it belongs to, so that the sound begins on it"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 1.15,
+  "bytes": 21417,
+  "listened": false,
+  "rights": {
+   "kind": "CC0",
+   "by": "waveplaySFX",
+   "page": "https://commons.wikimedia.org/wiki/File:Simple_Happy_Beep.ogg",
+   "words": "Creative Commons Zero, Public Domain Dedication",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
+ },
+ {
+  "id": "sound-camera-click-pocket",
+  "section": "sounds",
+  "what": "a pocket camera switching on and off",
+  "looks": "It lasts 5.62 s, long (cut a piece out of it); heard part from 0.33 to 4.71 s; 5 separate strokes, at 0.42, 0.65, 1.44, 1.6, 3.97 s; loudest at 4.16 s; it builds up or goes on, no single hit; high and bright; medium loud (peak 1.3 dB, on average -21.7 dB). Measured, not listened to.",
+  "mood": [
+   "real"
+  ],
+  "words": [
+   "camera",
+   "beep",
+   "start",
+   "device"
+  ],
+  "fits": "a device starts",
+  "not_for": "a photo shutter",
+  "use": {
+   "kind": "file",
+   "file": "files/sounds/camera-click-pocket.ogg"
+  },
+  "size": {
+   "place": "put 0.33 s of it before the moment it belongs to, so that the sound begins on it; its loudest point is at 4.16 s"
+  },
+  "restyle": "louder or softer, shorter, a little higher or lower",
+  "seconds": 5.62,
+  "bytes": 186116,
+  "listened": false,
+  "rights": {
+   "kind": "public domain",
+   "by": "stephan (PDsounds.org)",
+   "page": "https://commons.wikimedia.org/wiki/File:Pocket_camera_start_and_shut_down.ogg",
+   "words": "Public domain",
+   "got": "2026-12-24",
+   "checked": "2026-12-24 by a second agent that opened the pages (not the finder)"
+  }
  }
 ]

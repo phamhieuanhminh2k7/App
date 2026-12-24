@@ -1,0 +1,447 @@
+{
+ "hero": "night",
+ "phrases": [
+  {
+   "units": [
+    1,
+    2
+   ],
+   "why": "the cram begins",
+   "call": {
+    "reader": [
+     "The key word is \"night\"; the phrase is a moment, loud."
+    ],
+    "layout": [
+     "Two groups: \"One night.\" above, \"Every page.\" below; neither sentence shares a line with the other."
+    ],
+    "colour": [
+     "Choose a dark, night-like ground with one bright accent for \"night\".",
+     "This is the home look; it must be able to return unchanged on \"Not one night.\""
+    ],
+    "motion": [
+     "The phrase arrives with a hard cut, with no slow fade.",
+     "\"Every page.\" appears only when it is spoken, after \"One night.\""
+    ]
+   },
+   "handover": {
+    "ground": "changes",
+    "move": "a hit"
+   }
+  },
+  {
+   "units": [
+    3
+   ],
+   "why": "pages become a heap",
+   "call": {
+    "reader": [
+     "The key word is \"ceiling\"; the phrase is a moment."
+    ],
+    "shapes": [
+     "A pile of plain flat pages grows from the bottom edge towards the top, tied to \"Stacked\".",
+     "The pile reaches its full height on \"ceiling\" and does not cover any word."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a next step"
+   }
+  },
+  {
+   "units": [
+    4
+   ],
+   "why": "reading past the limit",
+   "call": {
+    "reader": [
+     "The key word is \"blur\"; the other words are smaller."
+    ],
+    "motion": [
+     "Only the word \"blur\" goes out of focus or doubles; the other words stay sharp.",
+     "\"blur\" is readable first and loses its sharpness only after it is spoken."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a dive into it"
+   }
+  },
+  {
+   "units": [
+    5
+   ],
+   "why": "false sense of done",
+   "call": {
+    "reader": [
+     "The key word is \"finished\"; the phrase is talk, quiet and smaller than the screen before."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "calm"
+   }
+  },
+  {
+   "units": [
+    6
+   ],
+   "why": "the first big turn",
+   "call": {
+    "reader": [
+     "The key word is \"leaks\"; the phrase is a moment, loud.",
+     "THE USER'S NOTE, which wins over older lines: the word 'memory' should be the big one, not 'leaks'"
+    ],
+    "colour": [
+     "The ground changes clearly from the night look to a colder, drained colour set.",
+     "\"leaks\" has the strongest contrast on the screen."
+    ],
+    "motion": [
+     "The new ground floods in over the old one.",
+     "\"leaks\" sinks or drips downward once; \"memory\" stays still."
+    ],
+    "shapes": [
+     "One full bar empties downward, starting on \"leaks\".",
+     "The bar ends nearly empty and carries no number."
+    ]
+   },
+   "handover": {
+    "ground": "changes",
+    "move": "a hit"
+   }
+  },
+  {
+   "units": [
+    7
+   ],
+   "why": "sets the date",
+   "call": {
+    "reader": [
+     "The key word is \"eighteen eighty-five\", kept together as one giant item; \"Around\" stays visible and small."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "calm"
+   }
+  },
+  {
+   "units": [
+    8
+   ],
+   "why": "the man, his test",
+   "call": {
+    "reader": [
+     "The key word is \"Ebbinghaus\"; \"his own memory\" stays readable as the second thing."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a next step"
+   }
+  },
+  {
+   "units": [
+    9
+   ],
+   "why": "what he learned",
+   "call": {
+    "reader": [
+     "The key word is \"nonsense\"; the phrase is talk, not loud."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a next step"
+   }
+  },
+  {
+   "units": [
+    10,
+    11
+   ],
+   "why": "the list comes back",
+   "call": {
+    "reader": [
+     "The key word is \"again\"; \"One day later,\" is quiet and smaller."
+    ],
+    "motion": [
+     "The word \"again\" repeats, two or three copies, and ends as one clear word.",
+     "No copy of \"again\" shows before it is spoken."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a next step"
+   }
+  },
+  {
+   "units": [
+    12,
+    13
+   ],
+   "why": "how little was saved",
+   "call": {
+    "reader": [
+     "The key word is \"third\"; \"only about\" stays visible beside it."
+    ],
+    "shapes": [
+     "A field of dots with exactly one third lit and two thirds dim, tied to \"third\".",
+     "The dots light up on \"third\", not before."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a dive into it"
+   }
+  },
+  {
+   "units": [
+    14
+   ],
+   "why": "the answer arrives",
+   "call": {
+    "reader": [
+     "The key word is \"split\"; the phrase is a moment, loud."
+    ],
+    "colour": [
+     "The ground changes from the cold set to a light, open, fresh set.",
+     "It is clearly brighter than both looks before it."
+    ],
+    "motion": [
+     "The word \"split\" breaks into two parts that move apart, with a visible gap.",
+     "Both parts together still read as \"split\"."
+    ]
+   },
+   "handover": {
+    "ground": "changes",
+    "move": "a hit"
+   }
+  },
+  {
+   "units": [
+    15,
+    16
+   ],
+   "why": "two small sittings",
+   "call": {
+    "reader": [
+     "The key word is \"another\"; both \"A little\" have the same size."
+    ],
+    "layout": [
+     "Two separate groups: \"A little today.\" and \"A little another day.\", with an obvious empty gap between them."
+    ],
+    "motion": [
+     "The second group arrives only when spoken, with the same move as the first.",
+     "The first group stays on screen when the second arrives."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a next step"
+   }
+  },
+  {
+   "units": [
+    17
+   ],
+   "why": "weight of evidence",
+   "call": {
+    "reader": [
+     "The key word is \"hundreds\"; \"comparisons\" stays readable."
+    ],
+    "motion": [
+     "\"hundreds\" scatters into many small copies or comes together from them, once.",
+     "It ends as one clear, still word."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a next step"
+   }
+  },
+  {
+   "units": [
+    18
+   ],
+   "why": "the two rivals",
+   "call": {
+    "reader": [
+     "The key word is \"spread\"; \"one block\" is the second strongest."
+    ],
+    "layout": [
+     "Two groups: \"learning in one block,\" and \"or spread out in time.\"",
+     "The words of the first group sit tight; the words of the second have wider gaps."
+    ],
+    "motion": [
+     "\"one block\" arrives as a single piece.",
+     "\"spread out\" opens sideways, its letters or words moving apart."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "calm"
+   }
+  },
+  {
+   "units": [
+    19
+   ],
+   "why": "the first score",
+   "call": {
+    "reader": [
+     "The key word is \"thirty-seven percent\", kept together as one giant number; \"about\" stays visible."
+    ],
+    "shapes": [
+     "One bar fills to 37 percent of its length and stops, tied to \"thirty-seven\".",
+     "No second bar and no other number is shown."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a dive into it"
+   }
+  },
+  {
+   "units": [
+    20,
+    21
+   ],
+   "why": "the better score",
+   "call": {
+    "reader": [
+     "The key word is \"forty-seven percent\", kept together as one giant number; \"Those are averages.\" is quiet and small but readable."
+    ],
+    "motion": [
+     "The phrase pushes in from the side, as the next result after the last one.",
+     "\"Those are averages.\" appears only when spoken, with no big move."
+    ],
+    "shapes": [
+     "One bar, same style and full length as on the screen before, fills to 47 percent and stops.",
+     "The bar starts filling on \"forty-seven\", not on \"Spread out\"."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a next step"
+   }
+  },
+  {
+   "units": [
+    22
+   ],
+   "why": "honest about limits",
+   "call": {
+    "reader": [
+     "The key word is \"word lists\"; the phrase is talk, quiet and smaller than the number before."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "calm"
+   }
+  },
+  {
+   "units": [
+    23
+   ],
+   "why": "promise is denied",
+   "call": {
+    "reader": [
+     "The key word is \"promise\"; \"No\" stays clearly visible beside it."
+    ],
+    "shapes": [
+     "One strike line goes through \"promise\" only, after it is spoken.",
+     "\"promise\" can still be read under the line."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a next step"
+   }
+  },
+  {
+   "units": [
+    24
+   ],
+   "why": "the exam comes closer",
+   "call": {
+    "reader": [
+     "The key word is \"coming\"; the phrase is a moment."
+    ],
+    "motion": [
+     "\"coming\" grows towards the viewer for as long as the phrase lasts.",
+     "It never leaves the frame and never covers another word."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a dive into it"
+   }
+  },
+  {
+   "units": [
+    25,
+    26,
+    27
+   ],
+   "why": "three simple steps",
+   "call": {
+    "reader": [
+     "The key word is \"tomorrow\"; \"Open\" and \"Close\" are not giant."
+    ],
+    "layout": [
+     "Three groups, top to bottom: \"Open the book early.\", \"Close it.\", \"Come back tomorrow.\""
+    ],
+    "motion": [
+     "Each sentence arrives on its own when spoken, three separate beats.",
+     "On \"Close it.\" the words of that sentence squeeze together once."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "a next step"
+   }
+  },
+  {
+   "units": [
+    28
+   ],
+   "why": "the opening is refused",
+   "call": {
+    "reader": [
+     "The key word is \"night\", the same giant word as on the first screen; the phrase is loud."
+    ],
+    "colour": [
+     "The ground and accent are the same set as on the first screen, \"One night.\""
+    ],
+    "shapes": [
+     "One strike line goes through \"one night\", after \"night\" is spoken.",
+     "\"Not\" is not struck."
+    ]
+   },
+   "handover": {
+    "ground": "changes",
+    "move": "a hit"
+   }
+  },
+  {
+   "units": [
+    29
+   ],
+   "why": "the last advice",
+   "call": {
+    "reader": [
+     "The key word is \"days\"; it is the largest word on the screen."
+    ],
+    "motion": [
+     "The word \"days\" repeats into a row or column of evenly spaced copies.",
+     "The screen ends still, with the full phrase readable."
+    ]
+   },
+   "handover": {
+    "ground": "same",
+    "move": "calm"
+   }
+  }
+ ]
+}

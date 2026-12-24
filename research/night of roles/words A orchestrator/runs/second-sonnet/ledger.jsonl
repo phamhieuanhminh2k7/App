@@ -1,0 +1,1 @@
+{"role": "orchestrator", "model": "sonnet", "model_ids": ["claude-sonnet-5-6"], "in": 5132, "out": 2374, "cache_written": 0, "cache_read": 0, "dollars": 0.034004, "seconds": 17.92, "start": 1798117671.7, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}

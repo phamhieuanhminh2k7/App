@@ -1,0 +1,3 @@
+Both layouts show the same words at the same moment, since "It is nothing." is one short sentence. The one-line version reads as a single unit and has no awkward break between "is" and "nothing," so it works about as well as the split version.
+
+SENSIBLE

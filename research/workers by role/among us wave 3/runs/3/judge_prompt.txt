@@ -1,0 +1,79 @@
+A 60 s silent vertical animation in the style of Among Us. Aboard: MAX, ANA, BEN, CAL, DIO. The viewer is told MAX is the impostor. You get text only, no pictures.
+STORY (second: what happens):
+  6.0  ANA works in NAV until 9.4
+  7.2  BEN works in MEDBAY until 10.4
+  8.4  CAL works in STORE until 11.4
+  9.6  DIO works in LAB until 12.4
+ 12.7  lights go out (nobody is shown touching anything)
+ 14.9  MAX kills DIO in ENGINE
+ 16.9  lights come back
+ 19.5  ANA finds the body
+ 21.4  meeting: vote table
+ 31.6  MAX votes BEN
+ 33.8  ANA votes BEN
+ 36.0  CAL votes BEN
+ 38.2  BEN votes CAL
+ 40.2  BEN thrown out; card: 'BEN was not the impostor.'
+ 52.0  MAX kills ANA in TANKS
+ 57.0  end card: 'IMPOSTOR WINS', 'MAX was the impostor.'
+
+CAPTIONS (from-to: line):
+0.4-5.9: Red MAX is the impostor.
+6.0-8.1: ANA fixes the screen.
+8.2-10.3: BEN scans the bed.
+10.4-12.7: CAL sorts the crates.
+12.8-15.1: The lights go out!
+15.2-17.3: In the dark, MAX strikes DIO.
+19.7-22.7: ANA finds DIO and reports it.
+22.8-28.3: BEN was with DIO before the dark.
+28.4-31.5: BEN was alone when the dark fell.
+31.6-33.7: MAX: BEN was with DIO.
+33.8-35.9: ANA: BEN was with DIO.
+36.0-38.1: CAL: BEN was alone.
+38.2-40.7: BEN: CAL was alone.
+40.8-44.7: BEN is thrown out.
+44.8-50.3: MAX still hides among us.
+52.3-57.2: MAX strikes again: ANA!
+57.3-59.9: One against one. MAX is left.
+
+WHO SAW WHAT (worked out by code from the walking; only the captions reach the viewer, this sheet does not):
+KILL: DIO in ENGINE at 14.9 s; lights off 12.7 to 16.9; body found 19.5.
+COULD REACH the kill room in time: MAX, CAL
+FACTS:
+F1 [found] ANA found the body of DIO in ENGINE.
+F2 [near] CAL saw MAX in STORE, next to the body's room, just after the dark.
+F3 [alone] Nobody was with MAX when the lights went out.
+F4 [near] MAX, CAL saw ANA in STORE, next to the body's room, just after the dark.
+F5 [alone] Nobody was with ANA when the lights went out.
+F6 [clears] MAX saw ANA far from the body around the kill: ANA could not have done it.
+F7 [clears] CAL saw ANA far from the body around the kill: ANA could not have done it.
+F8 [with_victim] BEN was in one room with DIO shortly before the dark.
+F9 [alone] Nobody was with BEN when the lights went out.
+F10 [near] MAX saw CAL in STORE, next to the body's room, just after the dark.
+F11 [with_victim] CAL was in one room with DIO shortly before the dark.
+F12 [alone] Nobody was with CAL when the lights went out.
+SECOND BY SECOND (room: who):
+  0  HALL: MAX,ANA,BEN,CAL,DIO
+  1  HALL: MAX,ANA,BEN,CAL,DIO
+  2  HALL: MAX,ANA,BEN,CAL,DIO
+  3  HALL: MAX,ANA,BEN,CAL,DIO
+  4  NAV: MAX; HALL: ANA,BEN,CAL,DIO
+  5  CAFE: MAX; corridor: ANA; HALL: BEN,CAL,DIO
+  6  CAFE: MAX; NAV: ANA; corridor: BEN; HALL: CAL,DIO
+  7  CAFE: MAX; NAV: ANA; MEDBAY: BEN; HALL: CAL,DIO
+  8  CAFE: MAX; NAV: ANA; MEDBAY: BEN; STORE: CAL; HALL: DIO
+  9  CAFE: MAX; NAV: ANA; MEDBAY: BEN; STORE: CAL; LAB: DIO
+ 10  NAV: MAX,ANA; MEDBAY: BEN; STORE: CAL; LAB: DIO
+ 11  NAV: MAX,ANA; MEDBAY: BEN; STORE: CAL; LAB: DIO
+ 12  DOCK: MAX; NAV: ANA; MEDBAY: BEN; STORE: CAL; LAB: DIO
+ 13 dark  STORE: MAX,CAL; NAV: ANA; MEDBAY: BEN; ENGINE: DIO
+ 14 dark  ENGINE: MAX,DIO; NAV: ANA; MEDBAY: BEN; STORE: CAL
+ 15 dark  ENGINE: MAX; NAV: ANA; MEDBAY: BEN; STORE: CAL
+ 16 dark  ENGINE: MAX; corridor: ANA; MEDBAY: BEN; STORE: CAL
+ 17  STORE: MAX,CAL; corridor: ANA; MEDBAY: BEN
+ 18  STORE: MAX,ANA,CAL; MEDBAY: BEN
+ 19  STORE: MAX,CAL; ENGINE: ANA; MEDBAY: BEN
+ 20  STORE: MAX,CAL; ENGINE: ANA; MEDBAY: BEN
+ 21  STORE: MAX,CAL; ENGINE: ANA; MEDBAY: BEN
+
+List the breaks of logic you still find, worst first, one line each. Then two scores out of 10: LOGIC (does every event, vote and claim hold, and does a viewer see why) and STYLE (as far as text shows it: captions, pace, shape of the story). Judge as hard as an Among Us viewer would. At most 250 words.

@@ -1,0 +1,3 @@
+The viewer hears "building" at the same moment the word appears, so reading it as text works. Every other word in this video is set as on-screen text, so the second choice keeps the style consistent. Drawing it on the building is a nice visual link, but it asks the viewer to read a word embedded in an image while the narration is moving on, and the sentence "taller than the tallest building on Earth" still lands with plain text. The second choice is a little less playful but no harder to follow.
+
+SENSIBLE

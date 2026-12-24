@@ -1,0 +1,22 @@
+hero=NIGHT
+1+2|R:night,loud;C:dark night-blue, warm key, returns at end;P:night_sky moon+stars on night, no strike;M:cut,slam@night|c
+3|R:ceiling,loud;P:pages 1 pile grows from Stacked, touches line on ceiling;M:push up,calm next step|s
+4|R:blur;P:book open on read, lines blur on blur|s
+5|R:finished,talk;P:paper 'chapter' check on finished|s
+6|R:leaks,loud;C:cold pale, one alarm key, clear break from night;P:leak jar 'memory' full on memory, level sinks on leaks;M:cut,hit,lean@leaks|c
+7|R:eighteen eighty-five,talk;S:running number stops at 1885 on eighty-five|s
+8|R:Ebbinghaus,loud;L:Hermann Ebbinghaus / tested his / own memory;M:zoom into,calm,key rises@Ebbinghaus|s
+9|R:nonsense;P:cards 'DAX'/'BUP'/'ZOL' 1st on lists, 2nd on nonsense, 3rd on syllables|s
+10+11|R:again;L:One day later / he learned a list / again;P:again ring turns once on again;M:push,next step,repeat@again|s
+12+13|R:third,loud;L:This time / he saved only / about a third / of the work;S:filling bar 'work saved' stops at 1/3 on third, not before|s
+14|R:split,loud;C:light warm paper, fresh key, clear break from cold;P:pages 1 heap splits into 3 heaps on split, no names;M:cut,hit,split@split|c
+15+16|R:little,talk;L:A little today / A little another day;P:days 'today'/'another day' tick 1 on today, tick 2 on another|s
+17|R:hundreds,loud;P:many sheets fly into field on hundreds;M:zoom into,scatter@hundreds|s
+18|R:spread;L:learning in one block / or spread out in time;P:split_up 1 big block on block, breaks along line on spread;M:push,next step,split@spread|s
+19|R:thirty-seven,loud;P:blocks 'one block' 37 rises on thirty-seven, no 2nd block, no 47 shown|s
+20+21|R:forty-seven,loud;L:Spread out / about forty-seven percent / Those are averages (small,last);P:blocks 'one block'/'spread out' 37/47, 37 already standing, 47 rises on forty-seven;M:push,next step,key grows@forty-seven|s
+22|R:word lists,talk;P:cards 'word lists'/'similar' 1st on word, 2nd on similar|s
+23|R:promise;P:paper 'your exam' ? on exam;M:cut,quiet hit,shake@No|s
+24|R:next,loud;P:sunrise sun rises on coming;M:push up,rising|s
+25+26+27|R:tomorrow;L:Open the book early / Close it / Come back tomorrow;P:book opens on Open, closes on Close, opens again on tomorrow;M:push,calm,3 even steps@Open,Close,Come|s
+28+29|R:night,loud;L:Not one night / Give it more days;C:same dark night-blue, warm key as phrase 1;P:night_sky moon+stars on one, struck out on night;M:cut,slam@night,repeat@days|c

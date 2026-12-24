@@ -1,0 +1,1 @@
+{"in": 32, "word": 34, "out": 37, "name": "FINGER"}

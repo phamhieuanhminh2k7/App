@@ -1,0 +1,421 @@
+{
+ "phrases": [
+  {
+   "units": [
+    1,
+    2
+   ],
+   "call": {
+    "reader": [
+     "night,loud"
+    ],
+    "colour": [
+     "dark night-blue, warm key, returns at end"
+    ],
+    "picture": [
+     "night_sky moon+stars on night, no strike"
+    ],
+    "motion": [
+     "cut,slam@night"
+    ]
+   },
+   "handover": {
+    "ground": "changes"
+   }
+  },
+  {
+   "units": [
+    3
+   ],
+   "call": {
+    "reader": [
+     "ceiling,loud"
+    ],
+    "picture": [
+     "pages 1 pile grows from Stacked, touches line on ceiling"
+    ],
+    "motion": [
+     "push up,calm next step"
+    ]
+   },
+   "handover": {
+    "ground": "same"
+   }
+  },
+  {
+   "units": [
+    4
+   ],
+   "call": {
+    "reader": [
+     "blur"
+    ],
+    "picture": [
+     "book open on read, lines blur on blur"
+    ]
+   },
+   "handover": {
+    "ground": "same"
+   }
+  },
+  {
+   "units": [
+    5
+   ],
+   "call": {
+    "reader": [
+     "finished,talk"
+    ],
+    "picture": [
+     "paper 'chapter' check on finished"
+    ]
+   },
+   "handover": {
+    "ground": "same"
+   }
+  },
+  {
+   "units": [
+    6
+   ],
+   "call": {
+    "reader": [
+     "leaks,loud"
+    ],
+    "colour": [
+     "cold pale, one alarm key, clear break from night"
+    ],
+    "picture": [
+     "leak jar 'memory' full on memory, level sinks on leaks"
+    ],
+    "motion": [
+     "cut,hit,lean@leaks"
+    ]
+   },
+   "handover": {
+    "ground": "changes"
+   }
+  },
+  {
+   "units": [
+    7
+   ],
+   "call": {
+    "reader": [
+     "eighteen eighty-five,talk"
+    ],
+    "shapes": [
+     "running number stops at 1885 on eighty-five"
+    ]
+   },
+   "handover": {
+    "ground": "same"
+   }
+  },
+  {
+   "units": [
+    8
+   ],
+   "call": {
+    "reader": [
+     "Ebbinghaus,loud"
+    ],
+    "layout": [
+     "Hermann Ebbinghaus / tested his / own memory"
+    ],
+    "motion": [
+     "zoom into,calm,key rises@Ebbinghaus"
+    ]
+   },
+   "handover": {
+    "ground": "same"
+   }
+  },
+  {
+   "units": [
+    9
+   ],
+   "call": {
+    "reader": [
+     "nonsense"
+    ],
+    "picture": [
+     "cards 'DAX'/'BUP'/'ZOL' 1st on lists, 2nd on nonsense, 3rd on syllables"
+    ]
+   },
+   "handover": {
+    "ground": "same"
+   }
+  },
+  {
+   "units": [
+    10,
+    11
+   ],
+   "call": {
+    "reader": [
+     "again"
+    ],
+    "layout": [
+     "One day later / he learned a list / again"
+    ],
+    "picture": [
+     "again ring turns once on again"
+    ],
+    "motion": [
+     "push,next step,repeat@again"
+    ]
+   },
+   "handover": {
+    "ground": "same"
+   }
+  },
+  {
+   "units": [
+    12,
+    13
+   ],
+   "call": {
+    "reader": [
+     "third,loud"
+    ],
+    "layout": [
+     "This time / he saved only / about a third / of the work"
+    ],
+    "shapes": [
+     "filling bar 'work saved' stops at 1/3 on third, not before"
+    ]
+   },
+   "handover": {
+    "ground": "same"
+   }
+  },
+  {
+   "units": [
+    14
+   ],
+   "call": {
+    "reader": [
+     "split,loud"
+    ],
+    "colour": [
+     "light warm paper, fresh key, clear break from cold"
+    ],
+    "picture": [
+     "pages 1 heap splits into 3 heaps on split, no names"
+    ],
+    "motion": [
+     "cut,hit,split@split"
+    ]
+   },
+   "handover": {
+    "ground": "changes"
+   }
+  },
+  {
+   "units": [
+    15,
+    16
+   ],
+   "call": {
+    "reader": [
+     "little,talk"
+    ],
+    "layout": [
+     "A little today / A little another day"
+    ],
+    "picture": [
+     "days 'today'/'another day' tick 1 on today, tick 2 on another"
+    ]
+   },
+   "handover": {
+    "ground": "same"
+   }
+  },
+  {
+   "units": [
+    17
+   ],
+   "call": {
+    "reader": [
+     "hundreds,loud"
+    ],
+    "picture": [
+     "many sheets fly into field on hundreds"
+    ],
+    "motion": [
+     "zoom into,scatter@hundreds"
+    ]
+   },
+   "handover": {
+    "ground": "same"
+   }
+  },
+  {
+   "units": [
+    18
+   ],
+   "call": {
+    "reader": [
+     "spread"
+    ],
+    "layout": [
+     "learning in one block / or spread out in time"
+    ],
+    "picture": [
+     "split_up 1 big block on block, breaks along line on spread"
+    ],
+    "motion": [
+     "push,next step,split@spread"
+    ]
+   },
+   "handover": {
+    "ground": "same"
+   }
+  },
+  {
+   "units": [
+    19
+   ],
+   "call": {
+    "reader": [
+     "thirty-seven,loud"
+    ],
+    "picture": [
+     "blocks 'one block' 37 rises on thirty-seven, no 2nd block, no 47 shown"
+    ]
+   },
+   "handover": {
+    "ground": "same"
+   }
+  },
+  {
+   "units": [
+    20,
+    21
+   ],
+   "call": {
+    "reader": [
+     "forty-seven,loud"
+    ],
+    "layout": [
+     "Spread out / about forty-seven percent / Those are averages (small,last)"
+    ],
+    "picture": [
+     "blocks 'one block'/'spread out' 37/47, 37 already standing, 47 rises on forty-seven"
+    ],
+    "motion": [
+     "push,next step,key grows@forty-seven"
+    ]
+   },
+   "handover": {
+    "ground": "same"
+   }
+  },
+  {
+   "units": [
+    22
+   ],
+   "call": {
+    "reader": [
+     "word lists,talk"
+    ],
+    "picture": [
+     "cards 'word lists'/'similar' 1st on word, 2nd on similar"
+    ]
+   },
+   "handover": {
+    "ground": "same"
+   }
+  },
+  {
+   "units": [
+    23
+   ],
+   "call": {
+    "reader": [
+     "promise"
+    ],
+    "picture": [
+     "paper 'your exam' ? on exam"
+    ],
+    "motion": [
+     "cut,quiet hit,shake@No"
+    ]
+   },
+   "handover": {
+    "ground": "same"
+   }
+  },
+  {
+   "units": [
+    24
+   ],
+   "call": {
+    "reader": [
+     "next,loud"
+    ],
+    "picture": [
+     "sunrise sun rises on coming"
+    ],
+    "motion": [
+     "push up,rising"
+    ]
+   },
+   "handover": {
+    "ground": "same"
+   }
+  },
+  {
+   "units": [
+    25,
+    26,
+    27
+   ],
+   "call": {
+    "reader": [
+     "tomorrow"
+    ],
+    "layout": [
+     "Open the book early / Close it / Come back tomorrow"
+    ],
+    "picture": [
+     "book opens on Open, closes on Close, opens again on tomorrow"
+    ],
+    "motion": [
+     "push,calm,3 even steps@Open,Close,Come"
+    ]
+   },
+   "handover": {
+    "ground": "same"
+   }
+  },
+  {
+   "units": [
+    28,
+    29
+   ],
+   "call": {
+    "reader": [
+     "night,loud"
+    ],
+    "layout": [
+     "Not one night / Give it more days"
+    ],
+    "colour": [
+     "same dark night-blue, warm key as phrase 1"
+    ],
+    "picture": [
+     "night_sky moon+stars on one, struck out on night"
+    ],
+    "motion": [
+     "cut,slam@night,repeat@days"
+    ]
+   },
+   "handover": {
+    "ground": "changes"
+   }
+  }
+ ],
+ "hero": "NIGHT"
+}

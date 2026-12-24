@@ -1,0 +1,3 @@
+The second choice keeps "Take a sheet of" as one unit, while the first splits the phrase after "a," which reads awkwardly. Both appear at word 0, so timing is unchanged.
+
+SENSIBLE

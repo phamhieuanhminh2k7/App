@@ -1,0 +1,267 @@
+{
+ "map": {
+  "rooms": [
+   {
+    "name": "CAFE",
+    "col": 0,
+    "row": 0,
+    "props": [
+     "table",
+     "plant"
+    ]
+   },
+   {
+    "name": "NAV",
+    "col": 1,
+    "row": 0,
+    "props": [
+     "screen",
+     "console"
+    ]
+   },
+   {
+    "name": "DOCK",
+    "col": 2,
+    "row": 0,
+    "props": [
+     "crate",
+     "wires"
+    ]
+   },
+   {
+    "name": "MEDBAY",
+    "col": 0,
+    "row": 1,
+    "props": [
+     "bed",
+     "console"
+    ]
+   },
+   {
+    "name": "HALL",
+    "col": 1,
+    "row": 1,
+    "props": [
+     "table",
+     "screen"
+    ]
+   },
+   {
+    "name": "STORE",
+    "col": 2,
+    "row": 1,
+    "props": [
+     "crate",
+     "plant"
+    ]
+   },
+   {
+    "name": "REACTOR",
+    "col": 0,
+    "row": 2,
+    "props": [
+     "reactor",
+     "wires"
+    ]
+   },
+   {
+    "name": "LAB",
+    "col": 1,
+    "row": 2,
+    "props": [
+     "console",
+     "table",
+     "screen"
+    ]
+   },
+   {
+    "name": "ENGINE",
+    "col": 2,
+    "row": 2,
+    "props": [
+     "engine",
+     "wires"
+    ]
+   },
+   {
+    "name": "TANKS",
+    "col": 1,
+    "row": 3,
+    "props": [
+     "tank",
+     "crate"
+    ]
+   }
+  ],
+  "links": [
+   [
+    "CAFE",
+    "NAV"
+   ],
+   [
+    "NAV",
+    "DOCK"
+   ],
+   [
+    "CAFE",
+    "MEDBAY"
+   ],
+   [
+    "NAV",
+    "HALL"
+   ],
+   [
+    "DOCK",
+    "STORE"
+   ],
+   [
+    "MEDBAY",
+    "HALL"
+   ],
+   [
+    "HALL",
+    "STORE"
+   ],
+   [
+    "MEDBAY",
+    "REACTOR"
+   ],
+   [
+    "HALL",
+    "LAB"
+   ],
+   [
+    "STORE",
+    "ENGINE"
+   ],
+   [
+    "REACTOR",
+    "LAB"
+   ],
+   [
+    "LAB",
+    "ENGINE"
+   ],
+   [
+    "LAB",
+    "TANKS"
+   ]
+  ],
+  "meeting": "HALL"
+ },
+ "cast": {
+  "crew": [
+   {
+    "name": "MAX",
+    "colour": "red"
+   },
+   {
+    "name": "ANA",
+    "colour": "blue"
+   },
+   {
+    "name": "BEN",
+    "colour": "green"
+   },
+   {
+    "name": "CAL",
+    "colour": "yellow"
+   },
+   {
+    "name": "DIO",
+    "colour": "purple"
+   }
+  ],
+  "impostor": "MAX"
+ },
+ "beats": [
+  {
+   "do": "intro",
+   "say": "Red MAX is the impostor."
+  },
+  {
+   "do": "task",
+   "who": "ANA",
+   "room": "NAV",
+   "say": "ANA fixes the screen."
+  },
+  {
+   "do": "task",
+   "who": "BEN",
+   "room": "MEDBAY",
+   "say": "BEN scans the bed."
+  },
+  {
+   "do": "task",
+   "who": "CAL",
+   "room": "STORE",
+   "say": "CAL sorts the crates."
+  },
+  {
+   "do": "task",
+   "who": "DIO",
+   "room": "LAB",
+   "say": "DIO checks the console."
+  },
+  {
+   "do": "lights",
+   "say": "The lights go out!"
+  },
+  {
+   "do": "kill",
+   "victim": "DIO",
+   "room": "ENGINE",
+   "say": "In the dark, MAX strikes DIO."
+  },
+  {
+   "do": "find",
+   "by": "ANA",
+   "say": "ANA finds DIO and reports it."
+  },
+  {
+   "do": "meeting",
+   "say": "BEN was with DIO before the dark."
+  },
+  {
+   "do": "votes",
+   "votes": [
+    [
+     "MAX",
+     "BEN"
+    ],
+    [
+     "ANA",
+     "BEN"
+    ],
+    [
+     "CAL",
+     "BEN"
+    ],
+    [
+     "BEN",
+     "CAL"
+    ]
+   ],
+   "say": "BEN was alone when the dark fell."
+  },
+  {
+   "do": "eject",
+   "who": "BEN",
+   "say": "BEN is thrown out."
+  },
+  {
+   "do": "calm",
+   "say": "MAX still hides among us."
+  },
+  {
+   "do": "kill",
+   "victim": "ANA",
+   "room": "TANKS",
+   "say": "MAX strikes again: ANA!"
+  },
+  {
+   "do": "end",
+   "say": "One against one. MAX is left."
+  }
+ ]
+}

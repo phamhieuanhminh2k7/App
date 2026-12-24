@@ -1,0 +1,1 @@
+{"hand_on": 61, "show": "HAND, YOU, HOUSE, TALLEST BUILDING", "painted": [54, 60, 61]}

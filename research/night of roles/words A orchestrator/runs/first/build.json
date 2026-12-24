@@ -1,0 +1,217 @@
+{
+ "agents_seconds": 0,
+ "called": [
+  "build_poster",
+  "circle_point",
+  "count_up",
+  "double_fill",
+  "fall_away",
+  "final_hold",
+  "flood_hit",
+  "lift_rise",
+  "number_hero",
+  "pile_up",
+  "quiet_line",
+  "shake_word",
+  "sheet_fold",
+  "sink_small",
+  "stretch_word",
+  "strike_out",
+  "thick_word",
+  "tip_over"
+ ],
+ "unused": [
+  "bar_grow",
+  "burst_wall",
+  "dot_share",
+  "echo_repeat",
+  "level_rise",
+  "list_stack",
+  "slam_huge",
+  "split_word",
+  "versus"
+ ],
+ "faults_whole_film": [
+  "screen 12: 'WIDE' ends outside the picture or at its edge (x 13 to 1027, y 515 to 982; inside x 90-950, y 288-1440 is safe)"
+ ],
+ "join_faults": [],
+ "shapes_on_words": [],
+ "code_mended_at_join": [
+  "screen 7: comes by a cut, so the last word before it is seen long enough",
+  "screen 12: creep removed (words to the edge)",
+  "screen 19: comes by a cut, so the last word before it is seen long enough",
+  "screen 6: no creep, the next comes without travelling",
+  "screen 18: no creep, the next comes without travelling"
+ ],
+ "tries": 53,
+ "fallbacks": [],
+ "code_caught": [
+  [
+   2,
+   "number_hero",
+   [
+    "word 0 is a little word alone on a line"
+   ]
+  ],
+  [
+   11,
+   "stretch_word",
+   [
+    "'WIDE' ends outside the picture or at its edge (x 13 to 1027, y 569 to 1159; inside x 90-950, y 288-1440 is safe)"
+   ]
+  ],
+  [
+   21,
+   "tip_over",
+   [
+    "\"up_word\" is missing"
+   ]
+  ]
+ ],
+ "reviewer_caught": [
+  [
+   1,
+   "sink_small",
+   [
+    "order line 3: ground is paper, not cream",
+    "order line 3: ground is 'paper', not 'cream'; set ground to cream"
+   ]
+  ],
+  [
+   4,
+   "pile_up",
+   [
+    "order line 3: ground is listed as paper, not cream; change ground to cream"
+   ]
+  ],
+  [
+   5,
+   "double_fill",
+   [
+    "order line 3: ground is paper, not cream; key word DOUBLES is red, so change ground to cream"
+   ]
+  ],
+  [
+   6,
+   "thick_word",
+   [
+    "order line 3: ground is named 'paper', not cream; change the ground colour or the description"
+   ]
+  ],
+  [
+   7,
+   "fall_away",
+   [
+    "order line 1: 'AND HERE' (488) is the biggest; make 'YOUR HANDS' larger than 488 and keep it red",
+    "order line 3: ground is 'paper', not cream; change ground to cream",
+    "order line 1: 'YOUR HANDS' is 406 pt, smallest of the three; 'AND HERE' (488 pt, ink) is biggest. Make 'YOUR HANDS' the largest.",
+    "order line 3: Ground is paper, not cream. Change the ground colour to cream.",
+    "order line 3: ground is paper, not cream; set ground to cream"
+   ]
+  ],
+  [
+   8,
+   "shake_word",
+   [
+    "order line 3: ground is paper, not cream",
+    "order line 3: ground is paper, not cream",
+    "order line 3: ground is paper, not cream; change to cream"
+   ]
+  ],
+  [
+   9,
+   "build_poster",
+   [
+    "order line 3: ground is paper, not cream; change ground to cream",
+    "order line 3: ground is paper, not cream; set ground to cream",
+    "order line 3: ground is paper, not cream; set ground to cream"
+   ]
+  ],
+  [
+   10,
+   "quiet_line",
+   [
+    "order line 2: text fills most of the screen; leave most of it empty, shrink both lines",
+    "order line 1: letters are 120-160 pt, not small; reduce size",
+    "order line 1: words are large (120pt), not small; screen has 3 lines, max 2"
+   ]
+  ],
+  [
+   12,
+   "lift_rise",
+   [
+    "order line 2: make 'TALLER' the largest line (above 226 pt); 'THAN THE TALLEST' is biggest now"
+   ]
+  ],
+  [
+   17,
+   "sink_small",
+   [
+    "order line 2: clear 'IT LOOKS LIKE' and 'NOTHING, NOTHING,' so only the shrinking word remains",
+    "order line 2: Other lines ('IT LOOKS LIKE', 'NOTHING, NOTHING,') remain on screen; remove them so only the shrinking word is left.",
+    "order line 2: Remove 'IT LOOKS LIKE NOTHING,' or clear it so the screen around the shrinking word is empty."
+   ]
+  ],
+  [
+   18,
+   "quiet_line",
+   [
+    "order line 1: use small, calm type; current 190pt sun-coloured lines are large and loud",
+    "order line 2: screen is not mostly empty; two large lines fill it, so reduce or fade them",
+    "order line 1: use small calm words, not 190pt sun-coloured type",
+    "order line 2: leave mostly empty and quiet, not large loud sun-coloured text",
+    "order line 1: use small calm lettering, not 190-point sun-coloured capitals",
+    "order line 2: leave the screen mostly empty; reduce the large text"
+   ]
+  ],
+  [
+   19,
+   "flood_hit",
+   [
+    "order line 1: background is sun (yellow) but should turn bright yellow on the word; add a colour change to bright yellow on 'everything'",
+    "order line 2: letters are wine, not dark red, and the word is not shown alone filling the width; make it 'everything' in dark red, sized to fill the width",
+    "order line 3: screen shows 'EVERYTHING.' only, so no other words are present; this line is met"
+   ]
+  ],
+  [
+   20,
+   "quiet_line",
+   [
+    "order line 3: ground is paper, not cream",
+    "order line 3: ground is paper; change to cream",
+    "order line 2: three stacked lines likely fill most of the screen; leave more empty space",
+    "order line 3: change ground from paper to cream"
+   ]
+  ],
+  [
+   21,
+   "tip_over",
+   [
+    "order line 3: ground is named paper, not cream; 2 lines is within limit",
+    "order line 3: ground is paper, not cream; change ground to cream"
+   ]
+  ],
+  [
+   22,
+   "circle_point",
+   [
+    "order line 3: ground is listed as paper, not cream",
+    "order line 3: ground is paper, not cream",
+    "order line 3: ground is named paper, not cream"
+   ]
+  ],
+  [
+   23,
+   "final_hold",
+   [
+    "order line 1: Text reads 'KEEP FOLDING.' not 'Keep folding', and lines appear as spoken, so it is not still",
+    "order line 2: Whole line is one size; make 'folding' larger than 'KEEP'",
+    "order line 3: Ground is paper, not cream; lines animate in as spoken, so things move",
+    "order line 2: make FOLDING larger than KEEP (currently 586 vs 820 pt)",
+    "order line 3: change ground from paper to cream",
+    "order line 2: FOLDING. (586pt) must be bigger than KEEP (820pt); swap sizes so folding is the larger word",
+    "order line 3: ground is paper, not cream; change ground colour to cream"
+   ]
+  ]
+ ]
+}

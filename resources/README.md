@@ -17,7 +17,7 @@ Things an agent may put into a video without going to the internet. **We answer 
 |---|---|
 | `id`, `what` | small letters and dashes; what it is in plain words |
 | `section` | which kind of agent uses it |
-| `looks` | how it looks, written by an agent that LOOKED at the still. A sound: its measured length and level (nobody listened) |
+| `looks` | how it looks, written by an agent that LOOKED at the still. A sound or music: what was measured by code (length, level, strokes or beat, start and end); nobody listened. Music: its mood is from title, album and genres |
 | `mood`, `fits`, `not_for`, `words` | when it is right, when not, other words people would use for it |
 | `use` | `call`: a function of a kit, exactly as it was drawn for the still. `row`: one row of data for a kit. `file`: a file to lay in |
 | `size` | where it stands in the picture of 1080 x 1920, where its middle or face is |

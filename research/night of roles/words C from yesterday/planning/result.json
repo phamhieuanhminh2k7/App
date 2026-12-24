@@ -1,0 +1,34 @@
+{
+ "sonnet": {
+  "faults": [],
+  "screens": 17,
+  "screens_with_a_picture": 12,
+  "ground_turns": 4,
+  "tool_faults": [
+   "screen 7: 'DIES.' ends outside the picture or at its edge (x 16 to 1024, y 1544 to 2495; inside x 90-950, y 288-1440 is safe)",
+   "screen 12: 'EVER' is gone 8 frames after it is heard; 14 or more are good (put it on the next screen, or the next word with it)"
+  ]
+ },
+ "haiku": {
+  "faults": [
+   "screen 2: ['dots'] twice running"
+  ],
+  "screens": 15,
+  "screens_with_a_picture": 12,
+  "ground_turns": 5,
+  "tool_faults": [
+   "screen 5: 'A' is gone 5 frames after it is heard; 14 or more are good (put it on the next screen, or the next word with it)",
+   "screen 13: 'MAYBE' is gone 8 frames after it is heard; 14 or more are good (put it on the next screen, or the next word with it)"
+  ]
+ },
+ "opus_yardstick": {
+  "faults": [],
+  "screens": 16,
+  "screens_with_a_picture": 11,
+  "ground_turns": 3,
+  "tool_faults": [
+   "screen 7: 'DIES.' ends outside the picture or at its edge (x 16 to 1024, y 1544 to 2495; inside x 90-950, y 288-1440 is safe)",
+   "screen 12: 'EVER' is gone 8 frames after it is heard; 14 or more are good (put it on the next screen, or the next word with it)"
+  ]
+ }
+}

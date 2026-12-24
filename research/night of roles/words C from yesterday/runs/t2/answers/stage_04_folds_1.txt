@@ -1,0 +1,8 @@
+Fold 1: word 16
+Fold 2: word 20
+Fold 3: word 22
+Fold 4: word 23
+Fold 5: word 25
+Fold 6: word 27
+Fold 7: word 29
+{"ons": [16, 20, 22, 23, 25, 27, 29]}

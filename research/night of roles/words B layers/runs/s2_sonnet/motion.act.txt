@@ -1,0 +1,1 @@
+{"1":{"in":"pop","do":"","of":"bread"},"4":{"in":"drop","do":"lean","of":"soft"},"6":{"in":"left","do":"punch","of":"crystals"},"7":{"in":"slam","do":"punch","of":"worse"},"8":{"in":"right","do":"","of":"speeds"},"9":{"in":"left","do":"","of":"different"},"10":{"in":"right","do":"","of":"stops"},"12":{"in":"pop","do":"punch","of":"Freeze"},"13":{"in":"rise","do":"","of":"warm"}}

@@ -1,0 +1,80 @@
+[
+ {
+  "try": 1,
+  "dollars": 0.0011298999999999999,
+  "seconds": 8.54,
+  "faults": [
+   "vote_line: says 'with' but fact F4 is of kind alone"
+  ],
+  "answer": {
+   "votes": [
+    {
+     "who": "MIRA",
+     "for": "NOLA",
+     "fact": "F4"
+    },
+    {
+     "who": "REX",
+     "for": "NOLA",
+     "fact": "F1"
+    },
+    {
+     "who": "SAGE",
+     "for": "NOLA",
+     "fact": "F1"
+    },
+    {
+     "who": "NOLA",
+     "for": "REX",
+     "fact": "F5"
+    }
+   ],
+   "why_line": {
+    "text": "NOLA found TOBY's body in ENGINE.",
+    "fact": "F1"
+   },
+   "vote_line": {
+    "text": "Nobody was with NOLA in the dark.",
+    "fact": "F4"
+   }
+  }
+ },
+ {
+  "try": 2,
+  "dollars": 0.0006877000000000001,
+  "seconds": 4.49,
+  "faults": [],
+  "answer": {
+   "votes": [
+    {
+     "who": "MIRA",
+     "for": "NOLA",
+     "fact": "F4"
+    },
+    {
+     "who": "REX",
+     "for": "NOLA",
+     "fact": "F1"
+    },
+    {
+     "who": "SAGE",
+     "for": "NOLA",
+     "fact": "F1"
+    },
+    {
+     "who": "NOLA",
+     "for": "REX",
+     "fact": "F5"
+    }
+   ],
+   "why_line": {
+    "text": "NOLA found TOBY's body in ENGINE.",
+    "fact": "F1"
+   },
+   "vote_line": {
+    "text": "NOLA was alone in the dark.",
+    "fact": "F4"
+   }
+  }
+ }
+]

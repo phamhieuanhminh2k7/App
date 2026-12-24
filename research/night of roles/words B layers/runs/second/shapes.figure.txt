@@ -1,0 +1,1 @@
+{"2":{"kind":"box","of":"sealed"},"6":{"kind":"dots","n":24,"lit":8,"at":"starch","until":"crystals"},"8":{"kind":"bar","from":0,"to":1,"at":"speeds"},"10":{"kind":"bar","from":0,"to":0.9,"at":"stops"},"14":{"kind":"bar","from":1,"to":0.4,"at":"while"}}

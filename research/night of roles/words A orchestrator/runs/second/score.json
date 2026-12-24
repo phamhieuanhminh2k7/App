@@ -1,0 +1,425 @@
+{
+ "title": "words A",
+ "times": "times.json",
+ "look": {
+  "font": "impact",
+  "ground": "cream",
+  "text": "ink",
+  "accent": "accent",
+  "colours": {
+   "cream": "#FFF4DC",
+   "ink": "#24160A",
+   "amber": "#B04500",
+   "night": "#1E130A",
+   "honey": "#F7B51E",
+   "wine": "#7F1A0C",
+   "paper": "#F2EEE6",
+   "accent": "#E5391C",
+   "hot": "#FF5A36",
+   "blue": "#1E37D8",
+   "sun": "#FFD23F",
+   "white": "#FFFFFF"
+  }
+ },
+ "screens": [
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Look at one"
+    },
+    {
+     "say": "spoon of"
+    },
+    {
+     "say": "*honey*.",
+     "colour": "amber"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "cream",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "It looks"
+    },
+    {
+     "say": "like"
+    },
+    {
+     "say": "*nothing*.",
+     "colour": "amber"
+    }
+   ],
+   "acts": [
+    {
+     "do": "shrink",
+     "of": "nothing",
+     "at": "nothing+8",
+     "over": 12,
+     "scale": 0.4
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "cream",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "But one"
+    },
+    {
+     "say": "*bee*",
+     "colour": "honey"
+    },
+    {
+     "say": "makes"
+    }
+   ],
+   "marks": [
+    {
+     "do": "underline",
+     "of": "bee",
+     "at": "bee+4",
+     "colour": "cream"
+    }
+   ],
+   "gap": 80,
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "night",
+   "text": "cream"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "only a"
+    },
+    {
+     "say": "*twelfth*",
+     "colour": "honey"
+    },
+    {
+     "say": "of a teaspoon"
+    },
+    {
+     "row": "dots",
+     "n": 12,
+     "lit": 1,
+     "cols": 3,
+     "h": 420,
+     "at": "only",
+     "until": "twelfth",
+     "colour": "honey"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "night",
+   "text": "cream"
+  },
+  {
+   "lines": [
+    {
+     "say": "in her whole",
+     "size": 115
+    },
+    {
+     "say": "*life*.",
+     "size": 170,
+     "colour": "honey"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "night",
+   "text": "cream",
+   "creep": 0.03
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "One jar",
+     "weight": 0.8
+    },
+    {
+     "say": "takes two",
+     "weight": 0.8
+    },
+    {
+     "say": "*million*",
+     "weight": 1,
+     "colour": "wine"
+    },
+    {
+     "say": "flowers.",
+     "weight": 0.8
+    },
+    {
+     "row": "count",
+     "from": 0.0,
+     "to": 2.0,
+     "format": "{:,.0f}",
+     "h": 560,
+     "at": "start",
+     "until": "million",
+     "over": 30,
+     "colour": "wine"
+    }
+   ],
+   "enter": {
+    "how": "flood"
+   },
+   "ground": "honey",
+   "text": "ink",
+   "creep": 0.03
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "She flies,"
+    },
+    {
+     "say": "she *dances*,",
+     "colour": "wine"
+    },
+    {
+     "say": "she points the way."
+    }
+   ],
+   "align": "left",
+   "zone": [
+    220,
+    288,
+    950,
+    1440
+   ],
+   "shapes": [
+    {
+     "kind": "rect",
+     "x": 140,
+     "y": 480,
+     "w": 70,
+     "h": 70,
+     "colour": "wine",
+     "at": "she"
+    },
+    {
+     "kind": "rect",
+     "x": 140,
+     "y": 864,
+     "w": 70,
+     "h": 70,
+     "colour": "wine",
+     "at": "she#2"
+    },
+    {
+     "kind": "rect",
+     "x": 140,
+     "y": 1248,
+     "w": 70,
+     "h": 70,
+     "colour": "wine",
+     "at": "she#3"
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "ground": "honey",
+   "text": "ink",
+   "creep": 0.02
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Her wings"
+    },
+    {
+     "say": "beat two"
+    },
+    {
+     "say": "*hundred:=200*",
+     "colour": "wine"
+    },
+    {
+     "say": "times a second."
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "ground": "honey",
+   "text": "ink",
+   "creep": 0.03
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Then the bees"
+    },
+    {
+     "say": "fan the"
+    },
+    {
+     "say": "*nectar*",
+     "colour": "honey"
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "ground": "night",
+   "text": "cream"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "until the"
+    },
+    {
+     "say": "*water*",
+     "colour": "honey"
+    },
+    {
+     "say": "is gone."
+    },
+    {
+     "row": "bar",
+     "from": 1.0,
+     "to": 0.0,
+     "h": 130,
+     "at": "until",
+     "over": 18,
+     "colour": "honey"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "night",
+   "text": "cream"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "They seal it"
+    },
+    {
+     "say": "*shut*.",
+     "in": "slam",
+     "colour": "honey"
+    }
+   ],
+   "camera": [
+    {
+     "do": "punch",
+     "at": "shut"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "night",
+   "text": "cream",
+   "creep": 0.04
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Sealed, it can"
+    },
+    {
+     "say": "last for"
+    },
+    {
+     "say": "*years*.",
+     "colour": "honey"
+    }
+   ],
+   "zone": [
+    170,
+    288,
+    910,
+    1440
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "years",
+     "at": "years+4",
+     "over": 12,
+     "sx": 1.18,
+     "sy": 1.0
+    }
+   ],
+   "enter": {
+    "how": "zoom"
+   },
+   "ground": "night",
+   "text": "cream",
+   "creep": 0.04
+  },
+  {
+   "lines": [
+    {
+     "say": "So eat",
+     "size": 115
+    },
+    {
+     "say": "*it* *slowly*.",
+     "size": 170,
+     "colour": "amber"
+    }
+   ],
+   "enter": {
+    "how": "flood"
+   },
+   "ground": "cream",
+   "text": "ink"
+  },
+  {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Somebody gave a"
+    },
+    {
+     "say": "*life*",
+     "colour": "amber"
+    },
+    {
+     "say": "for that spoon."
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "cream",
+   "text": "ink"
+  }
+ ]
+}

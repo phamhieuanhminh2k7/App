@@ -1,0 +1,856 @@
+[
+ {
+  "i": 0,
+  "agent": "build_poster",
+  "code_faults": [],
+  "review_faults": [],
+  "tries": 1,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5
+    ]
+   ],
+   "stress": [
+    5
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Look at one"
+    },
+    {
+     "say": "spoon of"
+    },
+    {
+     "say": "*honey*.",
+     "colour": "amber"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "cream",
+   "text": "ink"
+  },
+  "desc": "Ground colour: cream (that is cream / off-white); colour names: cream = cream / off-white, ink = near black or very dark navy, amber = dark orange, night = near black or very dark navy, honey = bright orange, wine = dark red, paper = cream / off-white, accent = bright red, hot = bright red, blue = blue, sun = bright yellow, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'LOOK AT ONE' letters 313 points tall, colour ink; 'SPOON OF' letters 313 points tall, colour ink; 'HONEY.' letters 720 points tall, colour amber. What happens: the lines appear as they are spoken.",
+  "seconds": 7.4
+ },
+ {
+  "i": 1,
+  "agent": "sink_small",
+  "code_faults": [],
+  "review_faults": [
+   "order line 2: 'IT LOOKS LIKE' stays large on screen; remove or shrink it so the area around the speck is empty."
+  ],
+  "tries": 2,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   "stress": [
+    3
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "It looks"
+    },
+    {
+     "say": "like"
+    },
+    {
+     "say": "*nothing*.",
+     "colour": "amber"
+    }
+   ],
+   "acts": [
+    {
+     "do": "shrink",
+     "of": "nothing",
+     "at": "nothing+8",
+     "over": 12,
+     "scale": 0.4
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "cream",
+   "text": "ink"
+  },
+  "desc": "Ground colour: cream (that is cream / off-white); colour names: cream = cream / off-white, ink = near black or very dark navy, amber = dark orange, night = near black or very dark navy, honey = bright orange, wine = dark red, paper = cream / off-white, accent = bright red, hot = bright red, blue = blue, sun = bright yellow, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'IT LOOKS' letters 398 points tall, colour ink; 'LIKE' letters 413 points tall, colour ink; 'NOTHING.' letters 550 points tall, colour amber. What happens: shrink on 'NOTHING.'.",
+  "seconds": 18.8
+ },
+ {
+  "i": 2,
+  "agent": "circle_point",
+  "code_faults": [
+   "\"mark\" must be one of ['ring', 'underline', 'box']"
+  ],
+  "review_faults": [
+   "order line 1: BEE is honey, which is bright orange, not yellow; use sun (bright yellow)",
+   "order line 1: make BEE bright yellow (sun), not honey orange"
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   "stress": [
+    2
+   ],
+   "mark": "ring"
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "But one"
+    },
+    {
+     "say": "*bee*",
+     "colour": "honey"
+    },
+    {
+     "say": "makes"
+    }
+   ],
+   "marks": [
+    {
+     "do": "underline",
+     "of": "bee",
+     "at": "bee+4",
+     "colour": "cream"
+    }
+   ],
+   "gap": 80,
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "night",
+   "text": "cream"
+  },
+  "desc": "Ground colour: night (that is near black or very dark navy); colour names: cream = cream / off-white, ink = near black or very dark navy, amber = dark orange, night = near black or very dark navy, honey = bright orange, wine = dark red, paper = cream / off-white, accent = bright red, hot = bright red, blue = blue, sun = bright yellow, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'BUT ONE' letters 281 points tall, colour cream; 'BEE' letters 672 points tall, colour honey; 'MAKES' letters 281 points tall, colour cream. What happens: underline on 'BEE'.",
+  "seconds": 25.8
+ },
+ {
+  "i": 3,
+  "agent": "dot_share",
+  "code_faults": [],
+  "review_faults": [
+   "order line 2: TWELFTH is honey (bright orange), not bright yellow; recolour to sun",
+   "order line 2: honey is bright orange, not yellow; use sun (bright yellow) or fix the order",
+   "order line 2: TWELFTH is honey, which is bright orange, not yellow; recolour to yellow"
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3,
+     4,
+     5
+    ]
+   ],
+   "stress": [
+    2
+   ],
+   "n": 12,
+   "lit": 1,
+   "start_word": 0,
+   "lit_word": 2
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "only a"
+    },
+    {
+     "say": "*twelfth*",
+     "colour": "honey"
+    },
+    {
+     "say": "of a teaspoon"
+    },
+    {
+     "row": "dots",
+     "n": 12,
+     "lit": 1,
+     "cols": 3,
+     "h": 420,
+     "at": "only",
+     "until": "twelfth",
+     "colour": "honey"
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "night",
+   "text": "cream"
+  },
+  "desc": "Ground colour: night (that is near black or very dark navy); colour names: cream = cream / off-white, ink = near black or very dark navy, amber = dark orange, night = near black or very dark navy, honey = bright orange, wine = dark red, paper = cream / off-white, accent = bright red, hot = bright red, blue = blue, sun = bright yellow, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'ONLY A' letters 187 points tall, colour cream; 'TWELFTH' letters 447 points tall, colour honey; 'OF A TEASPOON' letters 187 points tall, colour cream; a dots row. What happens: the lines appear as they are spoken.",
+  "seconds": 34.4
+ },
+ {
+  "i": 4,
+  "agent": "quiet_line",
+  "code_faults": [],
+  "review_faults": [
+   "order line 1: letters are 115-170 pt, not small; shrink the words",
+   "order line 2: 'LIFE.' is honey (bright orange), not yellow; use sun",
+   "order line 1: words are huge (115 and 170 pt), not small",
+   "order line 2: 'LIFE.' is honey (bright orange), not yellow; use sun",
+   "order line 1: Letters are 115-170 pt, not small; shrink the words",
+   "order line 2: LIFE is honey (bright orange), not yellow; use sun (bright yellow)"
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   "stress": [
+    3
+   ]
+  },
+  "screen": {
+   "lines": [
+    {
+     "say": "in her whole",
+     "size": 115
+    },
+    {
+     "say": "*life*.",
+     "size": 170,
+     "colour": "honey"
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "night",
+   "text": "cream",
+   "creep": 0.03
+  },
+  "desc": "Ground colour: night (that is near black or very dark navy); colour names: cream = cream / off-white, ink = near black or very dark navy, amber = dark orange, night = near black or very dark navy, honey = bright orange, wine = dark red, paper = cream / off-white, accent = bright red, hot = bright red, blue = blue, sun = bright yellow, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'IN HER WHOLE' letters 115 points tall, colour cream; 'LIFE.' letters 170 points tall, colour honey. What happens: the lines appear as they are spoken.",
+  "seconds": 38.0
+ },
+ {
+  "i": 5,
+  "agent": "count_up",
+  "code_faults": [],
+  "review_faults": [
+   "order line 3: ground is bright orange (honey), not yellow; use sun/bright yellow or fix the order wording",
+   "order line 3: ground is bright orange (honey), not yellow; use sun (bright yellow) or reword the order to orange",
+   "order line 3: ground is bright orange (honey), not yellow; use sun or fix the order"
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ]
+   ],
+   "stress": [
+    4
+   ],
+   "from": 0,
+   "to": 2,
+   "unit": "",
+   "land_word": 4
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "One jar",
+     "weight": 0.8
+    },
+    {
+     "say": "takes two",
+     "weight": 0.8
+    },
+    {
+     "say": "*million*",
+     "weight": 1,
+     "colour": "wine"
+    },
+    {
+     "say": "flowers.",
+     "weight": 0.8
+    },
+    {
+     "row": "count",
+     "from": 0.0,
+     "to": 2.0,
+     "format": "{:,.0f}",
+     "h": 560,
+     "at": "start",
+     "until": "million",
+     "over": 30,
+     "colour": "wine"
+    }
+   ],
+   "enter": {
+    "how": "flood"
+   },
+   "ground": "honey",
+   "text": "ink",
+   "creep": 0.03
+  },
+  "desc": "Ground colour: honey (that is bright orange); colour names: cream = cream / off-white, ink = near black or very dark navy, amber = dark orange, night = near black or very dark navy, honey = bright orange, wine = dark red, paper = cream / off-white, accent = bright red, hot = bright red, blue = blue, sun = bright yellow, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'ONE JAR' letters 144 points tall, colour ink; 'TAKES TWO' letters 142 points tall, colour ink; 'MILLION' letters 177 points tall, colour wine; 'FLOWERS.' letters 142 points tall, colour ink; a count row. What happens: the lines appear as they are spoken.",
+  "seconds": 42.0
+ },
+ {
+  "i": 6,
+  "agent": "list_stack",
+  "code_faults": [],
+  "review_faults": [
+   "order line 3: ground is honey (bright orange), not yellow; change ground to bright yellow",
+   "order line 3: ground is bright orange (honey), not yellow; use sun or fix the order",
+   "order line 2: 'flies' is the biggest word (449 pt), not 'dances' (348 pt); enlarge DANCES above FLIES."
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ]
+   ],
+   "stress": [
+    3
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "She flies,"
+    },
+    {
+     "say": "she *dances*,",
+     "colour": "wine"
+    },
+    {
+     "say": "she points the way."
+    }
+   ],
+   "align": "left",
+   "zone": [
+    220,
+    288,
+    950,
+    1440
+   ],
+   "shapes": [
+    {
+     "kind": "rect",
+     "x": 140,
+     "y": 480,
+     "w": 70,
+     "h": 70,
+     "colour": "wine",
+     "at": "she"
+    },
+    {
+     "kind": "rect",
+     "x": 140,
+     "y": 864,
+     "w": 70,
+     "h": 70,
+     "colour": "wine",
+     "at": "she#2"
+    },
+    {
+     "kind": "rect",
+     "x": 140,
+     "y": 1248,
+     "w": 70,
+     "h": 70,
+     "colour": "wine",
+     "at": "she#3"
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "ground": "honey",
+   "text": "ink",
+   "creep": 0.02
+  },
+  "desc": "Ground colour: honey (that is bright orange); colour names: cream = cream / off-white, ink = near black or very dark navy, amber = dark orange, night = near black or very dark navy, honey = bright orange, wine = dark red, paper = cream / off-white, accent = bright red, hot = bright red, blue = blue, sun = bright yellow, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'SHE FLIES,' letters 449 points tall, colour ink; 'SHE DANCES,' letters 348 points tall, colour wine; 'SHE POINTS THE WAY.' letters 207 points tall, colour ink. What happens: a rect shape, a rect shape, a rect shape.",
+  "seconds": 43.8
+ },
+ {
+  "i": 7,
+  "agent": "number_hero",
+  "code_faults": [],
+  "review_faults": [
+   "order line 3: ground is bright orange (honey); change to bright yellow",
+   "order line 3: ground is bright orange (honey); change to bright yellow",
+   "order line 3: ground is bright orange (honey), not yellow; change to bright yellow"
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5,
+     6,
+     7
+    ]
+   ],
+   "stress": [
+    4
+   ],
+   "figure": 200,
+   "number_word": 4
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Her wings"
+    },
+    {
+     "say": "beat two"
+    },
+    {
+     "say": "*hundred:=200*",
+     "colour": "wine"
+    },
+    {
+     "say": "times a second."
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "up"
+   },
+   "ground": "honey",
+   "text": "ink",
+   "creep": 0.03
+  },
+  "desc": "Ground colour: honey (that is bright orange); colour names: cream = cream / off-white, ink = near black or very dark navy, amber = dark orange, night = near black or very dark navy, honey = bright orange, wine = dark red, paper = cream / off-white, accent = bright red, hot = bright red, blue = blue, sun = bright yellow, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'HER WINGS' letters 249 points tall, colour ink; 'BEAT TWO' letters 249 points tall, colour ink; '200' letters 572 points tall, colour wine; 'TIMES A SECOND.' letters 249 points tall, colour ink. What happens: the lines appear as they are spoken.",
+  "seconds": 37.9
+ },
+ {
+  "i": 8,
+  "agent": "build_poster",
+  "code_faults": [],
+  "review_faults": [
+   "order line 1: NECTAR is honey (bright orange), not yellow; use sun/bright yellow",
+   "order line 1: NECTAR is honey (bright orange), not yellow; recolour to yellow",
+   "order line 1: NECTAR is honey, which is bright orange; change it to sun (bright yellow)"
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5
+    ]
+   ],
+   "stress": [
+    5
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Then the bees"
+    },
+    {
+     "say": "fan the"
+    },
+    {
+     "say": "*nectar*",
+     "colour": "honey"
+    }
+   ],
+   "enter": {
+    "how": "push",
+    "to": "left"
+   },
+   "ground": "night",
+   "text": "cream"
+  },
+  "desc": "Ground colour: night (that is near black or very dark navy); colour names: cream = cream / off-white, ink = near black or very dark navy, amber = dark orange, night = near black or very dark navy, honey = bright orange, wine = dark red, paper = cream / off-white, accent = bright red, hot = bright red, blue = blue, sun = bright yellow, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'THEN THE BEES' letters 340 points tall, colour cream; 'FAN THE' letters 353 points tall, colour cream; 'NECTAR' letters 666 points tall, colour honey. What happens: the lines appear as they are spoken.",
+  "seconds": 33.1
+ },
+ {
+  "i": 9,
+  "agent": "bar_grow",
+  "code_faults": [],
+  "review_faults": [
+   "order line 2: honey is bright orange, not yellow; use sun (bright yellow)",
+   "order line 3: four rows including the bar; cut to three",
+   "order line 2: make 'WATER' the largest word (above 529 pt) and use bright yellow (sun), not honey",
+   "order line 1: add a drain action so the bar empties by 'gone'",
+   "order line 2: WATER is honey (bright orange), not yellow; use sun",
+   "order line 3: four rows including the bar; cut to 3 lines"
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "stress": [
+    2
+   ],
+   "from": 1,
+   "to": 0,
+   "start_word": 0
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "until the"
+    },
+    {
+     "say": "*water*",
+     "colour": "honey"
+    },
+    {
+     "say": "is gone."
+    },
+    {
+     "row": "bar",
+     "from": 1.0,
+     "to": 0.0,
+     "h": 130,
+     "at": "until",
+     "over": 18,
+     "colour": "honey"
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "night",
+   "text": "cream"
+  },
+  "desc": "Ground colour: night (that is near black or very dark navy); colour names: cream = cream / off-white, ink = near black or very dark navy, amber = dark orange, night = near black or very dark navy, honey = bright orange, wine = dark red, paper = cream / off-white, accent = bright red, hot = bright red, blue = blue, sun = bright yellow, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'UNTIL THE' letters 274 points tall, colour cream; 'WATER' letters 643 points tall, colour honey; 'IS GONE.' letters 269 points tall, colour cream; a bar row. What happens: the lines appear as they are spoken.",
+  "seconds": 35.0
+ },
+ {
+  "i": 10,
+  "agent": "slam_huge",
+  "code_faults": [
+   "word 2 is a little word alone on a line"
+  ],
+  "review_faults": [
+   "order line 2: 'shut' is honey (bright orange), not yellow; it is only about 20% taller than 'THEY SEAL', not by far",
+   "order line 2: SHUT is honey (bright orange), not yellow; use sun (bright yellow)"
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   "stress": [
+    3
+   ],
+   "jolt": "punch"
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "They seal it"
+    },
+    {
+     "say": "*shut*.",
+     "in": "slam",
+     "colour": "honey"
+    }
+   ],
+   "camera": [
+    {
+     "do": "punch",
+     "at": "shut"
+    }
+   ],
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "night",
+   "text": "cream",
+   "creep": 0.04
+  },
+  "desc": "Ground colour: night (that is near black or very dark navy); colour names: cream = cream / off-white, ink = near black or very dark navy, amber = dark orange, night = near black or very dark navy, honey = bright orange, wine = dark red, paper = cream / off-white, accent = bright red, hot = bright red, blue = blue, sun = bright yellow, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'THEY SEAL IT' letters 420 points tall, colour cream; 'SHUT.' letters 892 points tall, colour honey. What happens: camera punch, words enter by slam.",
+  "seconds": 24.1
+ },
+ {
+  "i": 11,
+  "agent": "stretch_word",
+  "code_faults": [],
+  "review_faults": [
+   "order line 2: 'YEARS.' is honey, which is bright orange, not yellow. Use sun (bright yellow) or fix the order to say orange.",
+   "order line 2: 'YEARS.' is honey, which is bright orange, not yellow; recolour to sun (bright yellow)",
+   "order line 2: 'YEARS.' is honey (bright orange), not yellow; use sun (bright yellow)."
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5
+    ]
+   ],
+   "stress": [
+    5
+   ],
+   "way": "wider"
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Sealed, it can"
+    },
+    {
+     "say": "last for"
+    },
+    {
+     "say": "*years*.",
+     "colour": "honey"
+    }
+   ],
+   "zone": [
+    170,
+    288,
+    910,
+    1440
+   ],
+   "acts": [
+    {
+     "do": "stretch",
+     "of": "years",
+     "at": "years+4",
+     "over": 12,
+     "sx": 1.18,
+     "sy": 1.0
+    }
+   ],
+   "enter": {
+    "how": "zoom"
+   },
+   "ground": "night",
+   "text": "cream",
+   "creep": 0.04
+  },
+  "desc": "Ground colour: night (that is near black or very dark navy); colour names: cream = cream / off-white, ink = near black or very dark navy, amber = dark orange, night = near black or very dark navy, honey = bright orange, wine = dark red, paper = cream / off-white, accent = bright red, hot = bright red, blue = blue, sun = bright yellow, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'SEALED, IT CAN' letters 307 points tall, colour cream; 'LAST FOR' letters 352 points tall, colour cream; 'YEARS.' letters 655 points tall, colour honey. What happens: stretch on 'YEARS.'.",
+  "seconds": 24.6
+ },
+ {
+  "i": 12,
+  "agent": "quiet_line",
+  "code_faults": [],
+  "review_faults": [
+   "order line 1: text is large (115 and 170 pt), not small and calm; reduce size and leave more empty cream",
+   "order line 1: words are huge (115 and 170 pt), not small; shrink them",
+   "order line 1: letters are huge, not small; shrink words and leave more empty space"
+  ],
+  "tries": 3,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "stress": [
+    3,
+    2
+   ]
+  },
+  "screen": {
+   "lines": [
+    {
+     "say": "So eat",
+     "size": 115
+    },
+    {
+     "say": "*it* *slowly*.",
+     "size": 170,
+     "colour": "amber"
+    }
+   ],
+   "enter": {
+    "how": "flood"
+   },
+   "ground": "cream",
+   "text": "ink"
+  },
+  "desc": "Ground colour: cream (that is cream / off-white); colour names: cream = cream / off-white, ink = near black or very dark navy, amber = dark orange, night = near black or very dark navy, honey = bright orange, wine = dark red, paper = cream / off-white, accent = bright red, hot = bright red, blue = blue, sun = bright yellow, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'SO EAT' letters 115 points tall, colour ink; 'IT SLOWLY.' letters 170 points tall, colour amber. What happens: the lines appear as they are spoken.",
+  "seconds": 21.8
+ },
+ {
+  "i": 13,
+  "agent": "final_hold",
+  "code_faults": [],
+  "review_faults": [],
+  "tries": 1,
+  "settings": {
+   "lines": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4,
+     5,
+     6
+    ]
+   ],
+   "stress": [
+    3
+   ]
+  },
+  "screen": {
+   "poster": true,
+   "lines": [
+    {
+     "say": "Somebody gave a"
+    },
+    {
+     "say": "*life*",
+     "colour": "amber"
+    },
+    {
+     "say": "for that spoon."
+    }
+   ],
+   "enter": {
+    "how": "clear"
+   },
+   "ground": "cream",
+   "text": "ink"
+  },
+  "desc": "Ground colour: cream (that is cream / off-white); colour names: cream = cream / off-white, ink = near black or very dark navy, amber = dark orange, night = near black or very dark navy, honey = bright orange, wine = dark red, paper = cream / off-white, accent = bright red, hot = bright red, blue = blue, sun = bright yellow, white = cream / off-white. Words arrive one by one as spoken and then stand still unless an action is listed. Lines from top to bottom: 'SOMEBODY GAVE A' letters 281 points tall, colour ink; 'LIFE' letters 790 points tall, colour amber; 'FOR THAT SPOON.' letters 304 points tall, colour ink. What happens: the lines appear as they are spoken.",
+  "seconds": 6.2
+ }
+]

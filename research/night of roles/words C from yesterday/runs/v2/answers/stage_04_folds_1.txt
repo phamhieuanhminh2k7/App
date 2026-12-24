@@ -1,0 +1,8 @@
+Fold 1: word 16 (Two)
+Fold 2: word 20 (Four)
+Fold 3: word 22 (Eight)
+Fold 4: word 25 (doubles)
+Fold 5: word 26 (everything)
+Fold 6: word 28 (it)
+Fold 7: word 29 (Seven)
+{"ons": [16, 20, 22, 25, 26, 28, 29]}

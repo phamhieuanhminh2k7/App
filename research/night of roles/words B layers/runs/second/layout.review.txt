@@ -1,0 +1,1 @@
+{"faults":[{"phrase":11,"task":"lines","what":"Keep \"on the counter\" together as the last line group. Split it as [\"on the counter.\"] instead of [\"on the\", \"counter.\"]."}]}

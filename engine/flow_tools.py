@@ -568,3 +568,4 @@ import flow_tools_steps                                                       # 
 import flow_tools_watch                                                       # just watch, and do as my body does: footage in which hardly anybody speaks (research/raw to short/watch)
 import flow_tools_explains                                                    # one person explains: what the picture lacks is drawn, where the person's own videos put it (research/raw to short/explains)
 import flow_tools_resources                                                   # the app's own resource database: an agent asks in plain words, gets cards; what it chooses is laid into the video with its rights (resources/README.md)
+import flow_tools_night                                                       # words on screen with Haiku workers, run inside the app (research/night of roles/in the app)

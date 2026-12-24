@@ -1,0 +1,1 @@
+{"ok": false, "why": "The line says the picture falls flat just before 'nothing' (word 98), so the answer should be near 96-97; word 93 is four or more places away."}

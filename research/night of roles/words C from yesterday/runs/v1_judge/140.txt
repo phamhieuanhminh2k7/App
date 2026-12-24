@@ -1,0 +1,3 @@
+The word at position 31 is "thick," and the two choices differ only in a leading " /" marker before "as a." Both put "as a" on screen at the same moment, so timing is unchanged. The slash is a typesetting mark, and without it the line reads as clean text. A viewer would not notice a missing slash, and it might look like a stray glitch if it stayed. The second choice works about as well, with no loss of clarity or emphasis.
+
+SENSIBLE

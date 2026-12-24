@@ -1,0 +1,15 @@
+{
+ "6": {
+  "kind": "count",
+  "from": 0,
+  "to": 1885,
+  "at": "Around",
+  "until": "eighty-five"
+ },
+ "10": {
+  "kind": "bar",
+  "from": 0,
+  "to": 0.333,
+  "at": "third"
+ }
+}

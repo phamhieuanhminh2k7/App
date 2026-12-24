@@ -1,0 +1,3 @@
+```json
+{"3": ["You read until", "the words blur", "It feels", "finished"], "6": ["Hermann Ebbinghaus", "tested", "his own memory"], "9": ["This time,", "he saved", "only", "about a third", "of the", "work."], "11": ["A little", "today", "A little", "another day"], "13": ["learning", "in one", "block,", "or spread", "out", "in time."], "15": ["Spread out,", "about forty-seven percent.", "Those are", "averages."], "19": ["Open", "the book", "early", "Close it", "Come back", "tomorrow"]}
+```

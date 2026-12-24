@@ -1,0 +1,1 @@
+{"2":{"kind":"pile","n":5,"at":"Stacked"},"5":{"kind":"bar","from":1,"to":0.05,"at":"leaks"},"10":{"kind":"dots","n":24,"lit":8,"at":"third"},"15":{"kind":"bar","from":0,"to":0.37,"at":"thirty-seven"},"16":{"kind":"bar","from":0,"to":0.47,"at":"forty-seven"},"18":{"kind":"strike","of":"promise"},"21":{"kind":"strike","of":"one night"}}

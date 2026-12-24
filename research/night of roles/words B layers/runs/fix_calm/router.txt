@@ -1,0 +1,1 @@
+{"change":[{"table":"motion.enter","phrases":[3]},{"table":"motion.act","phrases":[3]},{"table":"reader.volume","phrases":[3]}]}

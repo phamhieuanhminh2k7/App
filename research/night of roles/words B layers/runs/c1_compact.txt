@@ -1,0 +1,20 @@
+code found none of what it looks for
+opus_plan                1 calls $0.0673   26.6s
+reader.key               1 calls $0.0002    2.9s
+reader.volume            1 calls $0.0004    4.2s
+colour.ground            1 calls $0.0004    4.5s
+motion.enter             1 calls $0.0006    6.6s
+shapes.figure            1 calls $0.0004    4.9s
+motion.act               1 calls $0.0011   10.7s
+layout.lines             1 calls $0.0017   15.4s
+picture.pick             1 calls $0.0020   16.7s
+shapes.review            1 calls $0.0002    3.6s
+colour.review            1 calls $0.0003    5.1s
+reader.review            1 calls $0.0006    6.3s
+layout.review            1 calls $0.0006    6.5s
+motion.review            1 calls $0.0009    9.1s
+layout.lines.again       1 calls $0.0002    3.2s
+motion.act.again         1 calls $0.0004    4.9s
+picture.review           1 calls $0.0012   11.2s
+TOTAL $0.0785  = $0.1022 per video minute (46.1 s video); clock 62 s
+wall 63 s

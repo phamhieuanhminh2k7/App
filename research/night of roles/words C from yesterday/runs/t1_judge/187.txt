@@ -1,0 +1,3 @@
+Both breaks read clearly and keep the same words in the same order. "Keep folding." on one line is the simpler, more natural phrase, and it matches how the script handles other short phrases. The split version adds a little emphasis on "folding," but it doesn't change the meaning or the timing, and it isn't confusing. The difference is stylistic, so the second choice works about as well.
+
+SENSIBLE

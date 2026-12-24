@@ -312,3 +312,9 @@ such an agent is a hole in the design.
 - A few stills, or a very short render, before a result counts as good: fine. His words: "a few, fine. What matters is just an overall speed. It doesnt matter that much if it is a few or a very short render only." "what important is the overall speed, and quality. If sacrificing very little time to have a much better quality, that is a very good trade off."
 - So his earlier line (agents should not get the final render before judging) was about TIME, not about never looking: no full render for every try; a small look that costs little time and buys much quality is wanted.
 - The measure for any step: how much overall time it adds against how much quality it buys.
+
+## What he liked in yesterday's words-on-screen video (24 December 2026, evening)
+- Not the words alone. His words: "It is about the animation. The today version got words only. The yesterday version also have visualizations like the outer space, a block next to the folding page named 'building', and so on ... That was what I want."
+- So for him "words on screen" means words PLUS small pictures that act out what is said (a moon, a column, a block). A version with only type, however well set, misses what he liked. When he says a video was good, ask or find WHICH part made it good before rebuilding it.
+- On price he looks at the SHARE, not only the amount: "It is not about 9 cent, it is about nearly 90% of the price" (the Opus plan). He expects the planning to get cheap once a workflow is consistent.
+- He wants a "general orchestration agent skill", written over time.

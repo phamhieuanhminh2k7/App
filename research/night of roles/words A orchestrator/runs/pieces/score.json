@@ -1,0 +1,760 @@
+{
+ "title": "pieces",
+ "times": "times.json",
+ "code": "../../pics.py",
+ "look": {
+  "font": "impact",
+  "ground": "paper",
+  "text": "ink",
+  "accent": "accent",
+  "colours": {
+   "paper": "#F2EEE6",
+   "ink": "#16161A",
+   "accent": "#E5391C",
+   "night": "#12131A",
+   "hot": "#FF5A36",
+   "blue": "#1E37D8",
+   "sun": "#FFD23F",
+   "white": "#FFFFFF"
+  }
+ },
+ "screens": [
+  {
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "poster": true,
+   "zone": [
+    90,
+    250,
+    950,
+    700
+   ],
+   "lines": [
+    "one two three four five"
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "sheet",
+    "set": {
+     "label": "paper",
+     "flat": "no"
+    },
+    "ink": "ink",
+    "key": "accent",
+    "refs": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ]
+   }
+  },
+  {
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "poster": true,
+   "zone": [
+    90,
+    250,
+    950,
+    700
+   ],
+   "lines": [
+    "one two three four five"
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "hairline",
+    "set": {
+     "label": "0.1 mm"
+    },
+    "ink": "ink",
+    "key": "accent",
+    "refs": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ]
+   }
+  },
+  {
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "poster": true,
+   "zone": [
+    90,
+    250,
+    950,
+    700
+   ],
+   "lines": [
+    "one two three four five"
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "folding",
+    "set": {
+     "faces": [
+      [
+       "paper",
+       0
+      ],
+      [
+       "two",
+       1
+      ],
+      [
+       "four",
+       2
+      ]
+     ]
+    },
+    "ink": "ink",
+    "key": "accent",
+    "refs": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ]
+   }
+  },
+  {
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "poster": true,
+   "zone": [
+    90,
+    250,
+    950,
+    700
+   ],
+   "lines": [
+    "one two three four five"
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "block",
+    "set": {
+     "label": "fold 7",
+     "from": 3,
+     "to": 6
+    },
+    "ink": "ink",
+    "key": "accent",
+    "refs": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ]
+   }
+  },
+  {
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "poster": true,
+   "zone": [
+    90,
+    250,
+    950,
+    700
+   ],
+   "lines": [
+    "one two three four five"
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "push",
+    "set": {
+     "label": "fold 7",
+     "give_word": 3
+    },
+    "ink": "ink",
+    "key": "accent",
+    "refs": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ]
+   }
+  },
+  {
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "night",
+   "text": "paper",
+   "poster": true,
+   "zone": [
+    90,
+    250,
+    950,
+    700
+   ],
+   "lines": [
+    "one two three four five"
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "column",
+    "set": {
+     "from": 10,
+     "to": 23,
+     "counter_word": "fold"
+    },
+    "ink": "paper",
+    "key": "sun",
+    "refs": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ]
+   }
+  },
+  {
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "night",
+   "text": "paper",
+   "poster": true,
+   "zone": [
+    90,
+    250,
+    950,
+    700
+   ],
+   "lines": [
+    "one two three four five"
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "beside",
+    "set": {
+     "thing": "building",
+     "name": "building",
+     "from": 10,
+     "to": 23,
+     "counter_word": "fold",
+     "win": "column"
+    },
+    "ink": "paper",
+    "key": "sun",
+    "refs": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ]
+   }
+  },
+  {
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "night",
+   "text": "paper",
+   "poster": true,
+   "zone": [
+    90,
+    250,
+    950,
+    700
+   ],
+   "lines": [
+    "one two three four five"
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "space",
+    "set": {
+     "from": 23,
+     "to": 30,
+     "counter_word": "fold"
+    },
+    "ink": "paper",
+    "key": "sun",
+    "refs": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ]
+   }
+  },
+  {
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "night",
+   "text": "paper",
+   "poster": true,
+   "zone": [
+    90,
+    250,
+    950,
+    700
+   ],
+   "lines": [
+    "one two three four five"
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "moon",
+    "set": {
+     "from": 30,
+     "to": 42,
+     "counter_word": "fold",
+     "pass_word": 2
+    },
+    "ink": "paper",
+    "key": "sun",
+    "refs": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ]
+   }
+  },
+  {
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "poster": true,
+   "zone": [
+    90,
+    250,
+    950,
+    700
+   ],
+   "lines": [
+    "one two three four five"
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "figure",
+    "set": {
+     "text": "42"
+    },
+    "ink": "ink",
+    "key": "accent",
+    "refs": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ]
+   }
+  },
+  {
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "poster": true,
+   "zone": [
+    90,
+    250,
+    950,
+    700
+   ],
+   "lines": [
+    "one two three four five"
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "crowd",
+    "set": {
+     "n": 30,
+     "lit": 8
+    },
+    "ink": "ink",
+    "key": "accent",
+    "refs": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ]
+   }
+  },
+  {
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "poster": true,
+   "zone": [
+    90,
+    250,
+    950,
+    700
+   ],
+   "lines": [
+    "one two three four five"
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "container",
+    "set": {
+     "from": 0,
+     "to": 0.7,
+     "label": "honey"
+    },
+    "ink": "ink",
+    "key": "accent",
+    "refs": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ]
+   }
+  },
+  {
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "poster": true,
+   "zone": [
+    90,
+    250,
+    950,
+    700
+   ],
+   "lines": [
+    "one two three four five"
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "icon",
+    "set": {
+     "thing": "clock",
+     "move": "pop"
+    },
+    "ink": "ink",
+    "key": "accent",
+    "refs": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ]
+   }
+  },
+  {
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "poster": true,
+   "zone": [
+    90,
+    250,
+    950,
+    700
+   ],
+   "lines": [
+    "one two three four five"
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "many",
+    "set": {
+     "thing": "flower",
+     "count": 30
+    },
+    "ink": "ink",
+    "key": "accent",
+    "refs": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ]
+   }
+  },
+  {
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "poster": true,
+   "zone": [
+    90,
+    250,
+    950,
+    700
+   ],
+   "lines": [
+    "one two three four five"
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "travel",
+    "set": {
+     "thing": "bee"
+    },
+    "ink": "ink",
+    "key": "accent",
+    "refs": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ]
+   }
+  },
+  {
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "poster": true,
+   "zone": [
+    90,
+    250,
+    950,
+    700
+   ],
+   "lines": [
+    "one two three four five"
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "beat",
+    "set": {
+     "thing": "bee",
+     "rate_text": "200/s"
+    },
+    "ink": "ink",
+    "key": "accent",
+    "refs": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ]
+   }
+  },
+  {
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "poster": true,
+   "zone": [
+    90,
+    250,
+    950,
+    700
+   ],
+   "lines": [
+    "one two three four five"
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "fall",
+    "set": {
+     "thing": "paper"
+    },
+    "ink": "ink",
+    "key": "accent",
+    "refs": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ]
+   }
+  },
+  {
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "poster": true,
+   "zone": [
+    90,
+    250,
+    950,
+    700
+   ],
+   "lines": [
+    "one two three four five"
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "parade",
+    "set": {
+     "sign": "x2"
+    },
+    "ink": "ink",
+    "key": "accent",
+    "refs": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ]
+   }
+  },
+  {
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "poster": true,
+   "zone": [
+    90,
+    250,
+    950,
+    700
+   ],
+   "lines": [
+    "one two three four five"
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "line_burst",
+    "set": {
+     "at_words": [
+      1,
+      2
+     ]
+    },
+    "ink": "ink",
+    "key": "accent",
+    "refs": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ]
+   }
+  },
+  {
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "poster": true,
+   "zone": [
+    90,
+    250,
+    950,
+    700
+   ],
+   "lines": [
+    "one two three four five"
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "grid",
+    "set": {
+     "at_words": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    "ink": "ink",
+    "key": "accent",
+    "refs": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ]
+   }
+  },
+  {
+   "enter": {
+    "how": "cut"
+   },
+   "ground": "paper",
+   "text": "ink",
+   "poster": true,
+   "zone": [
+    90,
+    250,
+    950,
+    700
+   ],
+   "lines": [
+    "one two three four five"
+   ],
+   "paint": "picture",
+   "note": {
+    "piece": "tiny",
+    "set": {
+     "label": "fold 7",
+     "near": "no"
+    },
+    "ink": "ink",
+    "key": "accent",
+    "refs": [
+     "one",
+     "two",
+     "three",
+     "four",
+     "five"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "crew": [
+  {
+   "name": "MAX",
+   "colour": "red"
+  },
+  {
+   "name": "ANA",
+   "colour": "blue"
+  },
+  {
+   "name": "BEN",
+   "colour": "green"
+  },
+  {
+   "name": "CAL",
+   "colour": "yellow"
+  },
+  {
+   "name": "DIO",
+   "colour": "purple"
+  }
+ ],
+ "impostor": "MAX"
+}

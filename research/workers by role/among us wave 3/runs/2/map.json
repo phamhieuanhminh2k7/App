@@ -1,0 +1,140 @@
+{
+ "rooms": [
+  {
+   "name": "ENGINE",
+   "col": 0,
+   "row": 0,
+   "props": [
+    "engine",
+    "wires"
+   ]
+  },
+  {
+   "name": "BRIDGE",
+   "col": 1,
+   "row": 0,
+   "props": [
+    "console",
+    "screen"
+   ]
+  },
+  {
+   "name": "STORAGE",
+   "col": 2,
+   "row": 0,
+   "props": [
+    "crate",
+    "tank"
+   ]
+  },
+  {
+   "name": "LAB",
+   "col": 0,
+   "row": 1,
+   "props": [
+    "screen",
+    "table",
+    "plant"
+   ]
+  },
+  {
+   "name": "MEETROOM",
+   "col": 1,
+   "row": 1,
+   "props": [
+    "table",
+    "screen",
+    "plant"
+   ]
+  },
+  {
+   "name": "MEDBAY",
+   "col": 2,
+   "row": 1,
+   "props": [
+    "bed",
+    "console"
+   ]
+  },
+  {
+   "name": "REACTOR",
+   "col": 0,
+   "row": 2,
+   "props": [
+    "reactor",
+    "wires"
+   ]
+  },
+  {
+   "name": "CAFE",
+   "col": 1,
+   "row": 2,
+   "props": [
+    "table",
+    "plant",
+    "tank"
+   ]
+  },
+  {
+   "name": "NAV",
+   "col": 2,
+   "row": 2,
+   "props": [
+    "console",
+    "screen",
+    "wires"
+   ]
+  }
+ ],
+ "links": [
+  [
+   "ENGINE",
+   "BRIDGE"
+  ],
+  [
+   "BRIDGE",
+   "STORAGE"
+  ],
+  [
+   "ENGINE",
+   "LAB"
+  ],
+  [
+   "BRIDGE",
+   "MEETROOM"
+  ],
+  [
+   "STORAGE",
+   "MEDBAY"
+  ],
+  [
+   "LAB",
+   "MEETROOM"
+  ],
+  [
+   "MEETROOM",
+   "MEDBAY"
+  ],
+  [
+   "LAB",
+   "REACTOR"
+  ],
+  [
+   "MEETROOM",
+   "CAFE"
+  ],
+  [
+   "MEDBAY",
+   "NAV"
+  ],
+  [
+   "REACTOR",
+   "CAFE"
+  ],
+  [
+   "CAFE",
+   "NAV"
+  ]
+ ],
+ "meeting": "MEETROOM"
+}

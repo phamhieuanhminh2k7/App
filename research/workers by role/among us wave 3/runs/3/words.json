@@ -1,0 +1,69 @@
+{
+ "words": [
+  {
+   "t0": 0.4,
+   "t1": 5.9,
+   "text": "Red MAX is the impostor."
+  },
+  {
+   "t0": 6.0,
+   "t1": 8.1,
+   "text": "ANA fixes the screen."
+  },
+  {
+   "t0": 8.2,
+   "t1": 10.3,
+   "text": "BEN scans the bed."
+  },
+  {
+   "t0": 10.4,
+   "t1": 12.7,
+   "text": "CAL sorts the crates."
+  },
+  {
+   "t0": 12.8,
+   "t1": 15.1,
+   "text": "The lights go out!"
+  },
+  {
+   "t0": 15.2,
+   "t1": 19.6,
+   "text": "In the dark, MAX strikes DIO."
+  },
+  {
+   "t0": 19.7,
+   "t1": 22.7,
+   "text": "ANA finds DIO and reports it."
+  },
+  {
+   "t0": 22.8,
+   "t1": 28.3,
+   "text": "BEN was with DIO before the dark."
+  },
+  {
+   "t0": 31.0,
+   "t1": 35.9,
+   "text": "BEN was alone when the dark fell."
+  },
+  {
+   "t0": 36.0,
+   "t1": 39.9,
+   "text": "BEN is thrown out."
+  },
+  {
+   "t0": 40.0,
+   "t1": 45.5,
+   "text": "MAX still hides among us."
+  },
+  {
+   "t0": 47.2,
+   "t1": 50.1,
+   "text": "MAX strikes again: ANA!"
+  },
+  {
+   "t0": 50.2,
+   "t1": 55.7,
+   "text": "One against one. MAX is left."
+  }
+ ]
+}

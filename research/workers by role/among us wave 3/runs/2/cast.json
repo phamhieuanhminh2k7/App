@@ -1,0 +1,25 @@
+{
+ "crew": [
+  {
+   "name": "MIRA",
+   "colour": "red"
+  },
+  {
+   "name": "TOBY",
+   "colour": "blue"
+  },
+  {
+   "name": "NOLA",
+   "colour": "green"
+  },
+  {
+   "name": "REX",
+   "colour": "yellow"
+  },
+  {
+   "name": "SAGE",
+   "colour": "purple"
+  }
+ ],
+ "impostor": "MIRA"
+}

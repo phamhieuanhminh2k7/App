@@ -1,0 +1,32 @@
+[
+ {
+  "phrase": 9,
+  "task": "lines",
+  "what": "Join 'One day later' and 'he learned a list' into one line each, so the lines are 'One day later' / 'he learned a list' / 'again.'"
+ },
+ {
+  "phrase": 10,
+  "task": "lines",
+  "what": "Group as 'This time' / 'he saved only' / 'about a third' / 'of the work.'"
+ },
+ {
+  "phrase": 12,
+  "task": "lines",
+  "what": "Group as 'A little today' / 'A little another day.'"
+ },
+ {
+  "phrase": 14,
+  "task": "lines",
+  "what": "Group as 'learning in one block' / 'or spread out in time.'"
+ },
+ {
+  "phrase": 20,
+  "task": "lines",
+  "what": "Group as 'Open the book early' / 'Close it.' / 'Come back tomorrow.'"
+ },
+ {
+  "phrase": 21,
+  "task": "lines",
+  "what": "Group as 'Not one night.' / 'Give it more days.'"
+ }
+]

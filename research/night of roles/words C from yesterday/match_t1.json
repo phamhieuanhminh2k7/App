@@ -1,0 +1,2163 @@
+{
+ "total": 189,
+ "same": 142,
+ "sensible": 40,
+ "worse": 7,
+ "code_rows": 152,
+ "rows": [
+  {
+   "agent": "Director",
+   "what": "which colour set",
+   "from": "taste",
+   "seat": "Haiku with choices",
+   "dep": "nothing",
+   "y": "blue",
+   "m": "warm",
+   "res": "sensible",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'sheet'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'flat'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'measure'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'open'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'folds'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'side'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'beside'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'press'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'fightback'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'row'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'swing'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'compare'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'grow'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'moon'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'dive'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'strike'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'creases'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'collapse'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'double'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'explode'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'shrink'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'tip'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'near'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "a moment for the piece 'lastfold'",
+   "from": "the script's meaning",
+   "seat": "stronger model",
+   "dep": "the object chosen; the piece before",
+   "y": "used",
+   "m": "used",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'flat' comes after 'sheet' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'measure' comes after 'flat' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'open' comes after 'measure' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'folds' comes after 'open' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'side' comes after 'folds' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'beside' comes after 'side' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'press' comes after 'beside' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'fightback' comes after 'press' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'row' comes after 'fightback' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'swing' comes after 'row' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'compare' comes after 'swing' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'grow' comes after 'compare' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'moon' comes after 'grow' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'dive' comes after 'moon' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'strike' comes after 'dive' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'creases' comes after 'strike' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'collapse' comes after 'creases' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'double' comes after 'collapse' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'explode' comes after 'double' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'shrink' comes after 'explode' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'tip' comes after 'shrink' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'near' comes after 'tip' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Director",
+   "what": "'lastfold' comes after 'near' (the handover)",
+   "from": "the script's order; what each piece leaves",
+   "seat": "stronger model (code checks the join)",
+   "dep": "both pieces",
+   "y": "in order",
+   "m": "in order",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: sheet",
+   "what": "the word the sheet beats on",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'paper.' (word 4, 0.7 s)",
+   "m": "'nothing.' (word 7, 1.6 s)",
+   "res": "sensible",
+   "picture": true
+  },
+  {
+   "agent": "Stager: sheet",
+   "what": "the word printed on the sheet",
+   "from": "word meaning + word seconds",
+   "seat": "code (the word that names it)",
+   "dep": "the director's span for this piece",
+   "y": "'paper.' (word 4, 0.7 s)",
+   "m": "'nothing.' (word 7, 1.6 s)",
+   "res": "sensible",
+   "picture": true
+  },
+  {
+   "agent": "Stager: flat",
+   "what": "start of the tip to a hairline",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'It' (word 5, 1.3 s)",
+   "m": "'It' (word 5, 1.3 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: flat",
+   "what": "when it is flat",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'is' (word 6, 1.4 s)",
+   "m": "'is' (word 6, 1.4 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: measure",
+   "what": "when the arrows come",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'tenth' (word 9, 2.3 s)",
+   "m": "'tenth' (word 9, 2.3 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: open",
+   "what": "when it opens again",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'Now' (word 13, 3.6 s)",
+   "m": "'Now' (word 13, 3.6 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: side",
+   "what": "when the block shows its side",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'thick' (word 31, 11.5 s)",
+   "m": "'Seven' (word 29, 10.5 s)",
+   "res": "sensible",
+   "picture": true
+  },
+  {
+   "agent": "Stager: beside",
+   "what": "when the object slides in",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'a' (word 33, 11.7 s)",
+   "m": "'as' (word 32, 11.6 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: beside",
+   "what": "which word names it",
+   "from": "word meaning + word seconds",
+   "seat": "code (the word that names it)",
+   "dep": "the director's span for this piece",
+   "y": "'finger.' (word 34, 11.9 s)",
+   "m": "'finger.' (word 34, 11.9 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: beside",
+   "what": "when it leaves",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'And' (word 35, 12.3 s)",
+   "m": "'And' (word 35, 12.3 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: press",
+   "what": "when the word falls on the block",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'hands' (word 38, 13.3 s)",
+   "m": "'hands' (word 38, 13.3 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: press",
+   "what": "when it goes limp",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'up.' (word 40, 13.7 s)",
+   "m": "'up.' (word 40, 13.7 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: fightback",
+   "what": "when the block crouches",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'fights' (word 43, 14.5 s)",
+   "m": "'hands' (word 38, 13.3 s)",
+   "res": "sensible",
+   "picture": true
+  },
+  {
+   "agent": "Stager: fightback",
+   "what": "when it throws",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'back.' (word 44, 14.8 s)",
+   "m": "'hands' (word 38, 13.3 s)",
+   "res": "sensible",
+   "picture": true
+  },
+  {
+   "agent": "Stager: row",
+   "what": "when the row runs",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'numbers' (word 46, 15.5 s)",
+   "m": "'numbers' (word 46, 15.5 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: swing",
+   "what": "first swing",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'keep' (word 51, 17.5 s)",
+   "m": "'keep' (word 51, 17.5 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: swing",
+   "what": "second swing",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'in' (word 53, 18.3 s)",
+   "m": "'folding,' (word 52, 17.7 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: swing",
+   "what": "third swing",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'Ten:' (word 56, 19.2 s)",
+   "m": "'in' (word 53, 18.3 s)",
+   "res": "sensible",
+   "picture": true
+  },
+  {
+   "agent": "Stager: compare",
+   "what": "when the first thing stands beside the column",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'hand.' (word 61, 20.4 s)",
+   "m": "'hand.' (word 61, 20.4 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: grow",
+   "what": "growing starts (22)",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'Twenty-three:' (word 62, 21.1 s)",
+   "m": "'Twenty-three:' (word 62, 21.1 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: grow",
+   "what": "one fold beats the building",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'taller' (word 63, 21.9 s)",
+   "m": "'taller' (word 63, 21.9 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: grow",
+   "what": "space",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'Thirty:' (word 70, 24.4 s)",
+   "m": "'Thirty:' (word 70, 24.4 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: grow",
+   "what": "towards 42",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'Forty-two' (word 75, 26.4 s)",
+   "m": "'Forty-two' (word 75, 26.4 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: grow",
+   "what": "passing the Moon",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'passed' (word 80, 28.2 s)",
+   "m": "'passed' (word 80, 28.2 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: moon",
+   "what": "the arrow line",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'Moon.' (word 82, 28.7 s)",
+   "m": "'passed' (word 80, 28.2 s)",
+   "res": "worse",
+   "picture": true
+  },
+  {
+   "agent": "Stager: dive",
+   "what": "when the camera dives",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'Forty-two.' (word 83, 29.3 s)",
+   "m": "'Forty-two.' (word 83, 29.3 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: dive",
+   "what": "when the big number leaves",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'That' (word 90, 31.9 s)",
+   "m": "'That' (word 90, 31.9 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: creases",
+   "what": "first crease",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'what' (word 92, 32.3 s)",
+   "m": "'what' (word 92, 32.3 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: creases",
+   "what": "second",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'doubling' (word 93, 32.6 s)",
+   "m": "'doubling' (word 93, 32.6 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: creases",
+   "what": "third",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'does.' (word 94, 32.8 s)",
+   "m": "'does.' (word 94, 32.8 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: collapse",
+   "what": "when the paper falls flat",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'It' (word 95, 33.7 s)",
+   "m": "'nothing,' (word 98, 34.4 s)",
+   "res": "sensible",
+   "picture": true
+  },
+  {
+   "agent": "Stager: double",
+   "what": "first doubling",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'nothing,' (word 98, 34.4 s)",
+   "m": "'nothing,' (word 98, 34.4 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: double",
+   "what": "second",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'nothing,' (word 99, 35.2 s)",
+   "m": "'nothing,' (word 99, 35.2 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: double",
+   "what": "third",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'nothing.' (word 100, 35.8 s)",
+   "m": "'nothing.' (word 100, 35.8 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: explode",
+   "what": "the word of the biggest moment",
+   "from": "word meaning + word seconds",
+   "seat": "code (the word that names it)",
+   "dep": "the director's span for this piece",
+   "y": "'everything.' (word 105, 38.4 s)",
+   "m": "'everything.' (word 105, 38.4 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: shrink",
+   "what": "when it shrinks",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'So' (word 106, 39.4 s)",
+   "m": "'small,' (word 113, 41.2 s)",
+   "res": "sensible",
+   "picture": true
+  },
+  {
+   "agent": "Stager: tip",
+   "what": "when it tips",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'maybe' (word 114, 41.9 s)",
+   "m": "'failing.' (word 118, 42.5 s)",
+   "res": "sensible",
+   "picture": true
+  },
+  {
+   "agent": "Stager: tip",
+   "what": "when it stands",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'not' (word 117, 42.3 s)",
+   "m": "'Maybe' (word 119, 43.0 s)",
+   "res": "sensible",
+   "picture": true
+  },
+  {
+   "agent": "Stager: near",
+   "what": "camera starts in",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'Maybe' (word 119, 43.0 s)",
+   "m": "'fold' (word 124, 44.0 s)",
+   "res": "sensible",
+   "picture": true
+  },
+  {
+   "agent": "Stager: near",
+   "what": "camera is near",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'fold' (word 124, 44.0 s)",
+   "m": "'seven.' (word 125, 44.5 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: lastfold",
+   "what": "the last fold",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the director's span for this piece",
+   "y": "'folding.' (word 127, 45.4 s)",
+   "m": "'folding.' (word 127, 45.4 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: folds",
+   "what": "fold 1 happens on",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the other folds",
+   "y": "'Two' (word 16, 4.5 s)",
+   "m": "'Two' (word 16, 4.5 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: folds",
+   "what": "fold 2 happens on",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the other folds",
+   "y": "'Four.' (word 20, 6.2 s)",
+   "m": "'Four.' (word 20, 6.2 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: folds",
+   "what": "fold 3 happens on",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the other folds",
+   "y": "'Eight.' (word 22, 7.3 s)",
+   "m": "'Eight.' (word 22, 7.3 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: folds",
+   "what": "fold 4 happens on",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the other folds",
+   "y": "'doubles' (word 25, 8.7 s)",
+   "m": "'doubles' (word 25, 8.7 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: folds",
+   "what": "fold 5 happens on",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the other folds",
+   "y": "'everything' (word 26, 9.2 s)",
+   "m": "'doubles' (word 25, 8.7 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: folds",
+   "what": "fold 6 happens on",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the other folds",
+   "y": "'before' (word 27, 9.8 s)",
+   "m": "'before' (word 27, 9.8 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: folds",
+   "what": "fold 7 happens on",
+   "from": "word meaning + word seconds",
+   "seat": "Haiku with a rule",
+   "dep": "the other folds",
+   "y": "'Seven' (word 29, 10.5 s)",
+   "m": "'Seven' (word 29, 10.5 s)",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: labels",
+   "what": "what is printed on the sheet",
+   "from": "script",
+   "seat": "code (the printed word)",
+   "dep": "which piece",
+   "y": "PAPER",
+   "m": "NOTHING",
+   "res": "sensible",
+   "picture": true
+  },
+  {
+   "agent": "Stager: labels",
+   "what": "label on the block's side",
+   "from": "script",
+   "seat": "Haiku with a rule",
+   "dep": "which piece",
+   "y": "THICK",
+   "m": "SEVEN",
+   "res": "sensible",
+   "picture": true
+  },
+  {
+   "agent": "Stager: labels",
+   "what": "name on the object beside",
+   "from": "script",
+   "seat": "Haiku with a rule",
+   "dep": "which piece",
+   "y": "FINGER",
+   "m": "FINGER",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: labels",
+   "what": "label on the block",
+   "from": "script",
+   "seat": "code (count the folds)",
+   "dep": "which piece",
+   "y": "FOLD 7",
+   "m": "FOLD 7",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: labels",
+   "what": "the word that presses",
+   "from": "script",
+   "seat": "Haiku with a rule",
+   "dep": "which piece",
+   "y": "HANDS",
+   "m": "HANDS",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: labels",
+   "what": "the sign of the endless row",
+   "from": "script",
+   "seat": "Haiku with a rule",
+   "dep": "which piece",
+   "y": "×2",
+   "m": "NUM",
+   "res": "worse",
+   "picture": true
+  },
+  {
+   "agent": "Stager: labels",
+   "what": "number dived into",
+   "from": "script",
+   "seat": "code",
+   "dep": "which piece",
+   "y": "42",
+   "m": "42",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: labels",
+   "what": "the two halves of the giant word",
+   "from": "script",
+   "seat": "code",
+   "dep": "which piece",
+   "y": [
+    "EVERY",
+    "THING"
+   ],
+   "m": [
+    "EVERY",
+    "THING"
+   ],
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: labels",
+   "what": "word over the column number",
+   "from": "script",
+   "seat": "code",
+   "dep": "which piece",
+   "y": "FOLD",
+   "m": "FOLD",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: compare",
+   "what": "'HAND' stands beside the column",
+   "from": "script + taste (steps between hand and building)",
+   "seat": "stronger model or a rule of the piece",
+   "dep": "grow",
+   "y": "shown",
+   "m": "shown",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: compare",
+   "what": "'YOU' stands beside the column",
+   "from": "script + taste (steps between hand and building)",
+   "seat": "stronger model or a rule of the piece",
+   "dep": "grow",
+   "y": "shown",
+   "m": "shown",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: compare",
+   "what": "'HOUSE' stands beside the column",
+   "from": "script + taste (steps between hand and building)",
+   "seat": "stronger model or a rule of the piece",
+   "dep": "grow",
+   "y": "shown",
+   "m": "shown",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: compare",
+   "what": "'TALLEST BUILDING' stands beside the column",
+   "from": "script + taste (steps between hand and building)",
+   "seat": "stronger model or a rule of the piece",
+   "dep": "grow",
+   "y": "shown",
+   "m": "shown",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: compare",
+   "what": "'tallest' (word 66, 22.7 s) is drawn ON the building, not set as text",
+   "from": "taste",
+   "seat": "stronger model or a rule of the piece",
+   "dep": "the building being shown",
+   "y": "on it",
+   "m": "on it",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Stager: compare",
+   "what": "'building' (word 67, 23.0 s) is drawn ON the building, not set as text",
+   "from": "taste",
+   "seat": "stronger model or a rule of the piece",
+   "dep": "the building being shown",
+   "y": "on it",
+   "m": "on it",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Word actor: strike",
+   "what": "'million.' (word 86, 30.4 s) is struck out",
+   "from": "the word 'Not'",
+   "seat": "Haiku with a rule",
+   "dep": "the line it stands on",
+   "y": "struck",
+   "m": "struck",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Word actor: strike",
+   "what": "'thousand.' (word 89, 31.3 s) is struck out",
+   "from": "the word 'Not'",
+   "seat": "Haiku with a rule",
+   "dep": "the line it stands on",
+   "y": "struck",
+   "m": "struck",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Picture placer",
+   "what": "'Moon.' (word 82, 28.7 s) stands big INSIDE the drawing (beside the moon / in the sky), not in the text block",
+   "from": "the word names what is drawn",
+   "seat": "Haiku with a rule (the piece offers the place)",
+   "dep": "the piece being on",
+   "y": "in the drawing",
+   "m": "in the drawing",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Picture placer",
+   "what": "'space.' (word 74, 25.4 s) stands big INSIDE the drawing (beside the moon / in the sky), not in the text block",
+   "from": "the word names what is drawn",
+   "seat": "Haiku with a rule (the piece offers the place)",
+   "dep": "the piece being on",
+   "y": "in the drawing",
+   "m": "in the drawing",
+   "res": "same",
+   "picture": true
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 0",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "Take a / sheet of",
+   "m": "Take a sheet / of",
+   "res": "worse",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 0",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": "none",
+   "m": "none",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'It' (word 5, 1.3 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "cut",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 5",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "It is / nothing.",
+   "m": "It is nothing.",
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 5",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": [
+    "nothing."
+   ],
+   "m": "none",
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'A' (word 8, 2.1 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "cut",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 8",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "A tenth of a / millimetre.",
+   "m": "A tenth / of a millimetre.",
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 8",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": [
+    "millimetre."
+   ],
+   "m": [
+    "tenth"
+   ],
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'Now' (word 13, 3.6 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "cut",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 13",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "Now fold it.",
+   "m": "Now fold it.",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 13",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": [
+    "fold"
+   ],
+   "m": [
+    "fold"
+   ],
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'layers.' (word 17, 4.7 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "no cut",
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 17",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "layers.",
+   "m": "layers.",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 17",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": "none",
+   "m": "none",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'Fold' (word 18, 5.4 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "cut",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 18",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "Fold again.",
+   "m": "Fold again.",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 18",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": "none",
+   "m": [
+    "Fold"
+   ],
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'Again.' (word 21, 6.8 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "no cut",
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 21",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "Again.",
+   "m": "Again.",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 21",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": "none",
+   "m": "none",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'Every' (word 23, 7.8 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "cut",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 23",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "Every fold doubles / everything before it.",
+   "m": "Every fold / doubles everything / before it.",
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 23",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": [
+    "doubles"
+   ],
+   "m": [
+    "doubles"
+   ],
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'Seven' (word 29, 10.5 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "cut",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 29",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "Seven folds:",
+   "m": "Seven / folds:",
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 29",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": "none",
+   "m": [
+    "folds:"
+   ],
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'thick' (word 31, 11.5 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "no cut",
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 31",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": " / as a",
+   "m": "as a",
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 31",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": "none",
+   "m": "none",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'And' (word 35, 12.3 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "cut",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 35",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "And here your / give up.",
+   "m": "And here your / give up.",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 35",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": "none",
+   "m": [
+    "give"
+   ],
+   "res": "worse",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'The' (word 41, 14.1 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "cut",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 41",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "The paper / fights back.",
+   "m": "The paper / fights back.",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 41",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": [
+    "fights"
+   ],
+   "m": [
+    "fights"
+   ],
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'But' (word 45, 15.3 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "cut",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 45",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "But numbers / never get / tired.",
+   "m": "But numbers / never get tired.",
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 45",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": [
+    "tired."
+   ],
+   "m": [
+    "never"
+   ],
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'So' (word 50, 17.3 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "cut",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 50",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "So keep / folding, / in your head.",
+   "m": "So keep / folding, / in your head.",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 50",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": [
+    "folding,"
+   ],
+   "m": [
+    "folding,"
+   ],
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'Ten:' (word 56, 19.2 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "cut",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 56",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "Ten: / as wide as your",
+   "m": "Ten: / as wide as your",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 56",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": [
+    "Ten:"
+   ],
+   "m": [
+    "Ten:"
+   ],
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'Twenty-three:' (word 62, 21.1 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "cut",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 62",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "Twenty-three: / taller than the / on Earth.",
+   "m": "Twenty-three: / taller than the / on Earth.",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 62",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": [
+    "Twenty-three:"
+   ],
+   "m": [
+    "Twenty-three:"
+   ],
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'Thirty:' (word 70, 24.4 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "cut",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 70",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "Thirty: / you are in / space.",
+   "m": "Thirty: / you are in space.",
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 70",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": [
+    "Thirty:",
+    "space."
+   ],
+   "m": [
+    "Thirty:"
+   ],
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'Forty-two' (word 75, 26.4 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "cut",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 75",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "Forty-two folds, / and you have / passed the / Moon.",
+   "m": "Forty-two folds, / and you have passed / the Moon.",
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 75",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": [
+    "Forty-two",
+    "folds,",
+    "Moon."
+   ],
+   "m": [
+    "Forty-two"
+   ],
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'Forty-two.' (word 83, 29.3 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "cut",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 83",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "Forty-two. / Not a million. / Not a thousand.",
+   "m": "Forty-two. / Not a / million. / Not a / thousand.",
+   "res": "worse",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 83",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": "none",
+   "m": [
+    "Not"
+   ],
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'That' (word 90, 31.9 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "cut",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 90",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "That is what / doubling / does.",
+   "m": "That is what / doubling does.",
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 90",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": "none",
+   "m": [
+    "doubling"
+   ],
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'It' (word 95, 33.7 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "cut",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 95",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "It looks like / nothing, / nothing, / nothing.",
+   "m": "It looks like / nothing, nothing, nothing.",
+   "res": "worse",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 95",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": "none",
+   "m": [
+    "nothing,"
+   ],
+   "res": "worse",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'And' (word 101, 36.2 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "cut",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 101",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "And then it is",
+   "m": "And then it is",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 101",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": "none",
+   "m": "none",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'So' (word 106, 39.4 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "cut",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 106",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "So if your / small thing / still looks small, / maybe it is / not failing.",
+   "m": "So if your / small thing / still looks small, / maybe it is / not failing.",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 106",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": [
+    "small",
+    "not"
+   ],
+   "m": [
+    "thing",
+    "not"
+   ],
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'Maybe' (word 119, 43.0 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "cut",
+   "res": "same",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 119",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "Maybe you are / only on / fold seven.",
+   "m": "Maybe you are only / on fold seven.",
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 119",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": [
+    "seven."
+   ],
+   "m": "none",
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Screen cutter",
+   "what": "a new screen starts at 'Keep' (word 126, 45.3 s)",
+   "from": "punctuation and pauses",
+   "seat": "Haiku with a rule",
+   "dep": "the screens around it",
+   "y": "cut",
+   "m": "no cut",
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "lines of the screen at word 126",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the screen cuts",
+   "y": "Keep / folding.",
+   "m": "Keep folding.",
+   "res": "sensible",
+   "picture": false
+  },
+  {
+   "agent": "Typesetter",
+   "what": "stressed word of the screen at word 126",
+   "from": "script + taste",
+   "seat": "Haiku with a rule",
+   "dep": "the lines",
+   "y": [
+    "folding."
+   ],
+   "m": [
+    "folding."
+   ],
+   "res": "same",
+   "picture": false
+  }
+ ]
+}

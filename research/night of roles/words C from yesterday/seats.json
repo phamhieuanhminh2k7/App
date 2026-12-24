@@ -1,0 +1,50 @@
+{
+ "folds, as run (director names the words)": [
+  5,
+  5,
+  5,
+  5,
+  5,
+  5
+ ],
+ "folds, rule with the count, step by step": [
+  7,
+  7,
+  7,
+  7,
+  7,
+  7
+ ],
+ "compare, as run": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "compare, better wording": [
+  3,
+  3,
+  3,
+  3,
+  3,
+  3
+ ],
+ "type, as run": [
+  2,
+  2,
+  2,
+  2,
+  2,
+  2
+ ],
+ "type, two more rules": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ]
+}

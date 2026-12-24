@@ -1,0 +1,1 @@
+{"role": "judge", "model": "opus", "model_ids": ["claude-opus-5-6"], "in": 2810, "out": 1411, "cache_written": 0, "cache_read": 0, "dollars": 0.039459999999999995, "seconds": 14.72, "start": 1798117137.53, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}

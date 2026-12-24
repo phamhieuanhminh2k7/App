@@ -1,0 +1,62 @@
+{
+ "1": {
+  "in": "pop",
+  "do": "shake",
+  "of": "not"
+ },
+ "2": {
+  "in": "slam",
+  "do": "",
+  "of": "hard."
+ },
+ "3": {
+  "in": "stretch",
+  "do": "",
+  "of": "starch."
+ },
+ "4": {
+  "in": "rise",
+  "do": "lean",
+  "of": "soft"
+ },
+ "6": {
+  "in": "pop",
+  "do": "",
+  "of": "crystals."
+ },
+ "7": {
+  "in": "left",
+  "do": "",
+  "of": "worse."
+ },
+ "8": {
+  "in": "right",
+  "do": "lean",
+  "of": "speeds"
+ },
+ "9": {
+  "in": "left",
+  "do": "",
+  "of": "freezer"
+ },
+ "10": {
+  "in": "drop",
+  "do": "",
+  "of": "stops"
+ },
+ "12": {
+  "in": "pop",
+  "do": "",
+  "of": "Freeze"
+ },
+ "13": {
+  "in": "stretch",
+  "do": "",
+  "of": "warm"
+ },
+ "14": {
+  "in": "rise",
+  "do": "lean",
+  "of": "Soft"
+ }
+}

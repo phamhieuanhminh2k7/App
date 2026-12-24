@@ -1,0 +1,11 @@
+{
+ "wrong": [],
+ "cross": [],
+ "notes": [
+  "screen 2: 'CEILING.' is gone 13 frames after it is heard; 14 or more are good (put it on the next screen, or the next word with it)",
+  "screen 12: the line 'A' is only a little word and stands giant: put it on the line of the next word",
+  "screen 14: 'TIME.' is gone 12 frames after it is heard; 14 or more are good (put it on the next screen, or the next word with it)",
+  "screen 18: the line 'NO' is only a little word and stands giant: put it on the line of the next word",
+  "21 screens, 46.1 s, 128 words (voice Achird, gemini-3.8-flash-tts times), acts: lean, lift, repeat, shake, split"
+ ]
+}
