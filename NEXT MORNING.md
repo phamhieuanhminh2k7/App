@@ -1,3 +1,21 @@
+# STATE AT 07:45 ON 24 DECEMBER (newest; read this first)
+- The owner's brother shut the PC down at about 06:00 because the CPU stood at 100%. THE OWNER'S NEW RULE: "dont use
+  that much of the CPU or GPU, may be 70%-80% only". So: ONE heavy program at a time (ffmpeg, speech-to-text, Chrome,
+  a render), at most two helpers at once and never two that render, ffmpeg `-threads 6`, low priority.
+- Usage: weekly all models was at 94% at 07:35 (resets 25 December 19:00 UTC). Little is left: do the small steps.
+- DONE since 04:00, checked and pushed: all ten fixes of the code read; a judge's remark to a crew names its
+  pieces; the failure types (`research/kinds by skill/FAILURE TYPES.md`) and a draft of the skill-building skill;
+  the raw-footage edit kit (`research/raw to short/kit/CARD.md`; proven on real footage by stills; its main weakness:
+  a wide take leaves the lower half of the upright frame empty).
+- OPEN: the collection of creators (resumed 07:45; it must still write `research/raw to short/CATEGORIES.md` and
+  `WHY ONLY CAPTIONS.md`); then one lead per kind, ONE AT A TIME (see the 04:00 state below for its steps), each
+  starting with the empty lower half as its first problem.
+- GIT: other people's videos, stills and profiles (`research/raw to short/creators/`, images under
+  `research/raw to short/`) are ignored by git since commit 297a05a and must never be pushed. Three profiles with
+  stills were pushed earlier (commits dc3c3be / 8735b85) and are still in GitHub's history: tell the owner; removing
+  them from history is his decision. The last commit (297a05a) was NOT pushed yet.
+- Still owed: `python tools/check_all.py` on a quiet PC, then merge `build-2` into `main` and push.
+
 # STATE AT 04:00 ON 24 DECEMBER (read this first; the older text below is kept for its details)
 - **All five kinds are DONE** (words on screen, data story, 2D explainer, map story, screen tutorial), each with its
   skill in `.claude/skills/`, a `REPORT.md`, and videos sent to the owner. Words as a part and the Sound part: done.
