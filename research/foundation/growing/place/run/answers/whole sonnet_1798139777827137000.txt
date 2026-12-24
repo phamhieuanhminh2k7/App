@@ -1,0 +1,7 @@
+[
+{"moment":15,"card":"counting-number","from_word":13,"to_word":19,"place":"middle","size":0.7,"sound":"sound-page-turn"},
+{"moment":35,"card":"grey-man-standing","from_word":34,"to_word":39,"place":"middle-left","size":0.5,"sound":null},
+{"moment":66,"card":"grey-man-standing","from_word":64,"to_word":71,"place":"middle-left","size":0.5,"sound":null},
+{"moment":93,"card":"counting-number","from_word":91,"to_word":100,"place":"middle","size":0.7,"sound":null},
+{"moment":103,"card":"grey-light-bulb","from_word":105,"to_word":108,"place":"middle","size":0.75,"sound":null}
+]

@@ -1,0 +1,1 @@
+{"story":"Unchecked cut list at Duluth lumber counter wastes 212 cedar pieces","why":"His own refusal to check caused wasted wood and a $2,340 loss","ranges":[[212,255],[451,481]]}

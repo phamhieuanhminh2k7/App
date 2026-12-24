@@ -1,0 +1,271 @@
+{
+ "id": "3",
+ "input": {
+  "talk": "talks/3.json",
+  "guest": "Ines Falkner, left a law firm to breed snails for restaurants"
+ },
+ "story": "She delivers the wrong crate; the cook serves 86 best breeders.",
+ "others": [
+  "The mis-chalked price sign that sends market shoppers walking past",
+  "The fallen gutter that sets off a 41,000-hatchling laying spree",
+  "Mrs Renard's biscuit tin holding a year of empty shells"
+ ],
+ "story_index": 2,
+ "rows": [
+  {
+   "id": "a",
+   "sentence_from": 587,
+   "sentence_to": 587,
+   "begins": "I get to",
+   "ends": "are for tomorrow.\"",
+   "from": 1764.35,
+   "to": 1774.53,
+   "order": 1,
+   "role": "setup",
+   "who": "guest",
+   "first_word": "i",
+   "last_word": "tomorrow",
+   "number": false,
+   "jump": false,
+   "text": "GUEST: I get to the back door of the restaurant, and the cook, he's this big guy, very serious, he takes the crate and he just says, \"Good, these are for tomorrow.\""
+  },
+  {
+   "id": "b",
+   "sentence_from": 595,
+   "sentence_to": 598,
+   "begins": "I'd put the",
+   "ends": "Oh no.",
+   "from": 1800.43,
+   "to": 1810.97,
+   "order": 2,
+   "role": "turn",
+   "who": "both",
+   "first_word": "i'd",
+   "last_word": "no",
+   "number": false,
+   "jump": true,
+   "text": "GUEST: I'd put the breeding stock in the wrong box. The big, the good ones. The ones I'd been keeping for, for my own, for the next generation, basically. HOST: Oh no."
+  },
+  {
+   "id": "c",
+   "sentence_from": 603,
+   "sentence_to": 607,
+   "begins": "about an hour",
+   "ends": "the big ones.",
+   "from": 1816.76,
+   "to": 1833.15,
+   "order": 3,
+   "role": "payoff",
+   "who": "guest",
+   "first_word": "about",
+   "last_word": "ones",
+   "number": true,
+   "jump": true,
+   "text": "GUEST: about an hour later the cook comes out, and he's holding a plate, and it's, it's garlic butter. And he says, \"The snails were incredible.\" And I'm thinking, okay, that's nice. And then he says, \"Eighty-six of them. Eighty-six of the big ones."
+  }
+ ],
+ "story_pattern": {
+  "id": "unnoticed self-error reveal",
+  "what": "A person's own careless handling causes a costly loss that they only discover later, after an apparently ordinary moment has passed."
+ },
+ "row_patterns": [
+  {
+   "id": "calm acceptance setup",
+   "what": "A bystander receives the mistaken item with casual approval, creating a false sense that everything is fine."
+  },
+  {
+   "id": "plain self-cause reveal",
+   "what": "A question about the source is answered with a flat admission that the speaker caused it."
+  },
+  {
+   "id": "closing cost tally",
+   "what": "A final concrete count of the consequence ends the piece."
+  }
+ ],
+ "new_patterns": 1,
+ "pieces": [],
+ "notes": [
+  {
+   "text": "Wrong story. The price sign is the cute one, nobody got hurt. I want the anniversary dinner, where she brings the wrong crate and the cook does 86 of her best breeders in garlic butter. That's the one that really cost her.",
+   "row": null,
+   "part": "moment",
+   "rule": "Choose the story in which the speaker's mistake has the greatest real cost to someone, not the one that is merely funny or harmless.",
+   "same_as": null,
+   "check": null,
+   "round": 1
+  },
+  {
+   "text": "The end just fizzles out, she's explaining why people kept walking. Where's the number? Stop on the hard fact and get out, for the dinner that's the 86.",
+   "row": "c",
+   "part": "edges",
+   "rule": "End each cut on the line that states the story's key fact or figure, and drop everything the speaker says after it, even if they keep talking.",
+   "same_as": 6,
+   "check": null,
+   "round": 1
+  },
+  {
+   "text": "This piece starts on \"And I'm standing there\", sounds like we walked in mid-sentence. Start pieces on a real word.",
+   "row": "b",
+   "part": "edges",
+   "rule": "Begin each piece on the first word of a complete sentence, never on a conjunction or clause that continues a sentence begun before the piece's start.",
+   "same_as": null,
+   "check": {
+    "field": "first_word",
+    "op": "not_in",
+    "value": [
+     "and",
+     "but",
+     "or",
+     "because",
+     "then",
+     "so"
+    ]
+   },
+   "round": 1
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "rows": [
+    {
+     "id": "a",
+     "sentence_from": 501,
+     "sentence_to": 501,
+     "begins": "I set up",
+     "ends": "up at nine.",
+     "from": 1502.73,
+     "to": 1503.88,
+     "order": 1,
+     "role": "hook",
+     "who": "guest",
+     "first_word": "i",
+     "last_word": "nine",
+     "number": true,
+     "jump": false,
+     "text": "GUEST: I set up at nine."
+    },
+    {
+     "id": "b",
+     "sentence_from": 503,
+     "sentence_to": 503,
+     "begins": "And I'm standing",
+     "ends": "just keep walking.",
+     "from": 1509.78,
+     "to": 1520.13,
+     "order": 2,
+     "role": "setup",
+     "who": "guest",
+     "first_word": "and",
+     "last_word": "walking",
+     "number": false,
+     "jump": true,
+     "text": "GUEST: And I'm standing there looking very professional, I thought, and people would walk past, and they would look at the board, and then they would just keep walking."
+    },
+    {
+     "id": "c",
+     "sentence_from": 526,
+     "sentence_to": 534,
+     "begins": "I went and",
+     "ends": "they kept walking.",
+     "from": 1586.13,
+     "to": 1612.74,
+     "order": 3,
+     "role": "payoff",
+     "who": "both",
+     "first_word": "i",
+     "last_word": "walking",
+     "number": true,
+     "jump": true,
+     "text": "GUEST: I went and stood on the other side. The walkway side. HOST: And? GUEST: And it said, in my nice handwriting, \"Escargots, 4 gram.\" Price per gram. I had chalked the price per snail as the price per gram. So it looked like I was selling by weight, and a person reading it quickly has no idea what a snail weighs. Nobody knows. They couldn't tell if it was cheap or insane, so they kept walking."
+    }
+   ],
+   "story": "Her own chalkboard price, per gram, drives market shoppers away.",
+   "approve": false,
+   "notes": [
+    {
+     "text": "Wrong story. The price sign is the cute one, nobody got hurt. I want the anniversary dinner, where she brings the wrong crate and the cook does 86 of her best breeders in garlic butter. That's the one that really cost her.",
+     "row": null
+    },
+    {
+     "text": "The end just fizzles out, she's explaining why people kept walking. Where's the number? Stop on the hard fact and get out, for the dinner that's the 86.",
+     "row": "c"
+    },
+    {
+     "text": "This piece starts on \"And I'm standing there\", sounds like we walked in mid-sentence. Start pieces on a real word.",
+     "row": "b"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "rows": [
+    {
+     "id": "a",
+     "sentence_from": 587,
+     "sentence_to": 587,
+     "begins": "I get to",
+     "ends": "are for tomorrow.\"",
+     "from": 1764.35,
+     "to": 1774.53,
+     "order": 1,
+     "role": "setup",
+     "who": "guest",
+     "first_word": "i",
+     "last_word": "tomorrow",
+     "number": false,
+     "jump": false,
+     "text": "GUEST: I get to the back door of the restaurant, and the cook, he's this big guy, very serious, he takes the crate and he just says, \"Good, these are for tomorrow.\""
+    },
+    {
+     "id": "b",
+     "sentence_from": 595,
+     "sentence_to": 598,
+     "begins": "I'd put the",
+     "ends": "Oh no.",
+     "from": 1800.43,
+     "to": 1810.97,
+     "order": 2,
+     "role": "turn",
+     "who": "both",
+     "first_word": "i'd",
+     "last_word": "no",
+     "number": false,
+     "jump": true,
+     "text": "GUEST: I'd put the breeding stock in the wrong box. The big, the good ones. The ones I'd been keeping for, for my own, for the next generation, basically. HOST: Oh no."
+    },
+    {
+     "id": "c",
+     "sentence_from": 603,
+     "sentence_to": 607,
+     "begins": "about an hour",
+     "ends": "the big ones.",
+     "from": 1816.76,
+     "to": 1833.15,
+     "order": 3,
+     "role": "payoff",
+     "who": "guest",
+     "first_word": "about",
+     "last_word": "ones",
+     "number": true,
+     "jump": true,
+     "text": "GUEST: about an hour later the cook comes out, and he's holding a plate, and it's, it's garlic butter. And he says, \"The snails were incredible.\" And I'm thinking, okay, that's nice. And then he says, \"Eighty-six of them. Eighty-six of the big ones."
+    }
+   ],
+   "story": "She delivers the wrong crate; the cook serves 86 best breeders.",
+   "approve": true,
+   "notes": []
+  }
+ ],
+ "first_faults": [
+  "piece 1: \"first market. Sint-Jacobs, right?\" is not said in sentence 491",
+  "piece 2: \"just keep walking. Nobody stopped.\" is not said in sentence 504",
+  "rule \"Begin each cut at the first line of the story's main event that needs no reference to earlier talk, and drop any lead-in exchange the story does not depend on.\": the pieces together last 47.9 s, wanted max 42"
+ ],
+ "seconds_long": 37.1,
+ "dollars": 0.261,
+ "judge_dollars": 0.0294,
+ "seconds": 72.7,
+ "standin": true,
+ "who": "sonnet"
+}

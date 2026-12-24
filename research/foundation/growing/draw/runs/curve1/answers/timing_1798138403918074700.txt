@@ -1,0 +1,1 @@
+{"rows":[{"id":"a","from_word":0,"state_words":[[0,0],[1,2],[2,10]],"to_word":12},{"id":"b","from_word":15,"state_words":[[0,15],[1,23],[2,29]],"to_word":33},{"id":"c","from_word":35,"state_words":[[0,35],[1,41],[2,46],[3,50]],"to_word":52},{"id":"d","from_word":54,"state_words":[[0,54],[1,59],[3,63]],"to_word":66}]}

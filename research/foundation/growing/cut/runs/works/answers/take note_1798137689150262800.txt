@@ -1,0 +1,1 @@
+{"part":"sentences","rule":"Every kept line must stand on its own: if a line points back to something unnamed earlier in the talk (a bare 'the one', 'that thing', 'the same place'), the cut must include the speaker's own words that identify it, and trim other lines to keep the total length the same or shorter.","same_as":null,"check":null}

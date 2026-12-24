@@ -1,0 +1,1 @@
+{"needed":"A man refused the counter guy's offer to check his cedar cut list, every piece came out less than half length because he mixed up inches and centimeters, and it cost $2,340.","runs":[{"from":451,"to":451,"role":"hook"},{"from":458,"to":461,"role":"setup"},{"from":464,"to":468,"role":"turn"},{"from":478,"to":478,"role":"payoff"}]}

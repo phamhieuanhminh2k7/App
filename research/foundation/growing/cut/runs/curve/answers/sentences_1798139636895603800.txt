@@ -1,0 +1,1 @@
+{"needed":"A stranger must learn that he wrote down the gap between the two trunks as 2.4 metres when it was 4.2, and copied that wrong number into his checks, so the checks agreed; then the expensive oak he cut to that gap arrived and didn't reach across the second tree.","runs":[{"from":559,"to":568,"role":"setup"},{"from":572,"to":576,"role":"payoff"}]}

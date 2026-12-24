@@ -1,0 +1,1 @@
+{"part": "placing", "rule": "Place every object card laid on a word in the middle column, never at the left or right side, and make it large rather than small.", "check": {"field": "column", "op": "in", "value": ["middle"], "where": {"section": "objects"}}, "same": null, "replaces": []}

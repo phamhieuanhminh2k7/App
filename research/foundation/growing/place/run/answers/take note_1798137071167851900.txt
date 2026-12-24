@@ -1,0 +1,3 @@
+```json
+[{"part": "placing", "rule": "A card showing a crowd of people is placed in the left column, not the middle, on every sentence it is laid on.", "check": {"field": "column", "op": "equals", "value": "left", "where": {"card": "grey-crowd"}}, "same": null, "replaces": []}]
+```

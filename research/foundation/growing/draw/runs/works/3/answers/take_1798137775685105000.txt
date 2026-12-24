@@ -1,0 +1,1 @@
+{"part":"placing","rule":"Place every sign lower in the frame so it does not sit high up.","check":null,"already":true}

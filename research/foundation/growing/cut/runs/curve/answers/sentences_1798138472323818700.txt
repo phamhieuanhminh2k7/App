@@ -1,0 +1,1 @@
+{"needed":"It's the speaker's first market selling snails with a hand-painted chalkboard; the sign priced them per gram instead of per snail, so people walked past, and only two snails sold, both to the same man.","runs":[{"from":490,"to":495,"role":"setup"},{"from":525,"to":536,"role":"turn"},{"from":540,"to":544,"role":"payoff"}]}

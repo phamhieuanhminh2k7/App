@@ -1,0 +1,1 @@
+{"part":"sentences","rule":"Each cut must include at least one short host line, such as a question or reaction, so the host is audible and the cut does not read as a monologue.","same_as":null,"check":{"count":"rows","op":"min","value":1,"where":{"who":"host"}}}

@@ -1,0 +1,1 @@
+{"a":{"begins":"A red script","ends":"on the O"},"b":{"begins":"Right there in","ends":"didn't go home"},"c":{"begins":"I had proofed","ends":"in the gap"},"d":{"begins":"It cost me","ends":"Which was worse"}}

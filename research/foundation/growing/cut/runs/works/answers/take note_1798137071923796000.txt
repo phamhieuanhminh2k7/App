@@ -1,0 +1,1 @@
+{"part":"moment","rule":"Choose the story in which the speaker's own mistake causes the events, not a story where someone else's act of care is the centre.","same_as":null,"check":null}

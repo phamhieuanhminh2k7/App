@@ -1,0 +1,1 @@
+{"rows":[{"id":"a","piece":"cup","shows":"Seller's price: 250 a month"},{"id":"b","piece":"charges","shows":"Insurance 90, fuel 120, repairs 80"},{"id":"c","piece":"cup","shows":"Real price 540, over twice 250"},{"id":"e","piece":"receipt","shows":"Write every cost; total counts"},{"id":"f","piece":"cup","shows":"Opening cup again, now 540 a month"}]}

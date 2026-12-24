@@ -1,0 +1,118 @@
+=== treat
+KINDS["treat"] = (function(){
+  const names = ["plain", "priced", "shrugged", "giant"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = t => t * t * (3 - 2 * t);
+  const at = (s, v) => { const i = Math.floor(s), j = Math.min(i + 1, v.length - 1); return v[i] + (v[j] - v[i]) * ease(s - i); };
+  const guess = (t, size) => t.length * size * 0.6;
+  function geo(p) {
+    const s = clamp(p.s || 0, 0, 3), w = p.w, h = p.h, k = Math.min(w / 960, h / 1100);
+    const H = at(s, [0.36, 0.36, 0.2, 0.62]) * Math.min(h, w * 1.25);
+    const cx = p.x + w * at(s, [0, -0.19, -0.13, 0]);
+    const by = p.y + h * at(s, [0.22, 0.22, 0.08, 0.41]);
+    const tw = w * at(s, [0.42, 0.42, 0.32, 0.76]), th = h * at(s, [0.15, 0.15, 0.1, 0.23]);
+    const tx = p.x + w * at(s, [0.23, 0.23, 0.2, 0.08]), ty = p.y + h * at(s, [0.1, 0.1, 0.03, 0.22]);
+    const a = ease(clamp(s, 0, 1));
+    const px = cx + H * 0.33, py = by - H * 0.82;
+    const ang = -1.1 * (1 - a) + Math.sin((p.t || 0) * 2) * 0.015 * a;
+    const rot = (x, y) => [px + (x - px) * Math.cos(ang) - (y - py) * Math.sin(ang), py + (x - px) * Math.sin(ang) + (y - py) * Math.cos(ang)];
+    const noteA = clamp((s - 1.4) / 0.6, 0, 1) * clamp(1 - (s - 2) * 3, 0, 1);
+    return { s, k, H, cx, by, tw, th, tx, ty, a, px, py, ang, rot, noteA };
+  }
+  function fit(measure, text, maxW, maxH, maxSize) {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let size = Math.max(40, Math.floor(maxSize)), lines, wide;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const n = lines.length;
+        if (n && measure(lines[n - 1] + " " + word, size) <= maxW) lines[n - 1] += " " + word;
+        else lines.push(word);
+      }
+      wide = Math.max(0, ...lines.map(l => measure(l, size)));
+      if (size <= 40 || (wide <= maxW && lines.length * size * 1.15 <= maxH)) break;
+      size = Math.max(40, size - 2);
+    }
+    return { size, lines, wide };
+  }
+  const font = n => "bold " + n + "px Arial";
+  const noteFit = (p, g, measure) => fit(measure, p.shrug, p.w * 0.9, p.h * 0.26, 80 * g.k);
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, H = g.H, cx = g.cx, by = g.by;
+      const measure = (t, n) => { c.font = font(n); return c.measureText(t).width; };
+      const poly = pts => { c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(cx + q[0] * H, by - q[1] * H) : c.moveTo(cx + q[0] * H, by - q[1] * H)); c.closePath(); };
+      c.save();
+      c.lineCap = "round"; c.lineJoin = "round";
+      // steam
+      c.strokeStyle = col.paper; c.lineWidth = Math.max(4, H * 0.022);
+      for (let i = -1; i <= 1; i++) {
+        c.save(); c.globalAlpha *= i ? 0.5 : 0.75;
+        c.beginPath();
+        for (let j = 0; j <= 16; j++) {
+          const f = j / 16, x = cx + i * H * 0.16 + Math.sin(f * 7 - (p.t || 0) * 3 + i * 2) * H * 0.04 * (0.3 + f);
+          const y = by - H * (1.07 + f * (i ? 0.22 : 0.3));
+          j ? c.lineTo(x, y) : c.moveTo(x, y);
+        }
+        c.stroke(); c.restore();
+      }
+      // cup
+      c.fillStyle = col.paper; poly([[-0.25, 0], [0.25, 0], [0.34, 0.88], [-0.34, 0.88]]); c.fill();
+      c.fillStyle = col.second; poly([[-0.278, 0.27], [0.278, 0.27], [0.318, 0.66], [-0.318, 0.66]]); c.fill();
+      c.fillStyle = col.third;
+      c.strokeStyle = col.paper; c.lineWidth = Math.max(3, H * 0.012);
+      poly([[-0.37, 0.87], [0.37, 0.87], [0.36, 0.95], [-0.36, 0.95]]); c.fill(); c.stroke();
+      poly([[-0.3, 0.95], [0.3, 0.95], [0.26, 1.03], [-0.26, 1.03]]); c.fill(); c.stroke();
+      // tag
+      if (g.a > 0) {
+        c.save();
+        c.globalAlpha *= clamp(g.a * 2.5, 0, 1);
+        c.translate(g.px, g.py); c.rotate(g.ang); c.translate(-g.px, -g.py);
+        const l = g.tx - g.tw / 2, r = g.tx + g.tw / 2, t = g.ty - g.th / 2, b = g.ty + g.th / 2, n = g.th * 0.4;
+        c.fillStyle = col.accent; c.beginPath();
+        c.moveTo(l, g.ty); c.lineTo(l + n, t); c.lineTo(r, t); c.lineTo(r, b); c.lineTo(l + n, b); c.closePath(); c.fill();
+        c.fillStyle = col.ink; c.beginPath(); c.arc(l + n * 0.7, g.ty, g.th * 0.07, 0, 7); c.fill();
+        c.strokeStyle = col.paper; c.lineWidth = Math.max(4, 6 * g.k);
+        c.beginPath(); c.moveTo(g.px, g.py); c.quadraticCurveTo(g.px + (l - g.px) * 0.8, g.py, l + n * 0.7, g.ty); c.stroke();
+        const f = clamp(g.s - 2, 0, 1), inner = g.tw - n - g.th * 0.3;
+        const words = (text, alpha) => {
+          if (alpha <= 0) return;
+          const q = fit(measure, text, inner, g.th * 0.86, g.th * 0.66);
+          c.save(); c.globalAlpha *= alpha;
+          c.fillStyle = col.ink; c.font = font(q.size); c.textAlign = "center"; c.textBaseline = "middle";
+          q.lines.forEach((line, i) => c.fillText(line, l + n + inner / 2 + g.th * 0.1, g.ty + (i - (q.lines.length - 1) / 2) * q.size * 1.15));
+          c.restore();
+        };
+        words(p.price, clamp(1 - f * 2, 0, 1));
+        words(p.total, clamp(f * 2 - 1, 0, 1));
+        c.restore();
+      }
+      if (g.noteA > 0) {
+        const q = noteFit(p, g, measure);
+        c.save(); c.globalAlpha *= g.noteA;
+        c.fillStyle = col.paper; c.font = font(q.size); c.textAlign = "center"; c.textBaseline = "top";
+        q.lines.forEach((line, i) => c.fillText(line, p.x, p.y + p.h * 0.21 + i * q.size * 1.15));
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), H = g.H;
+      const pts = [[g.cx - H * 0.37, g.by], [g.cx + H * 0.37, g.by - H * 1.37]];
+      if (g.a > 0) {
+        for (const x of [g.tx - g.tw / 2, g.tx + g.tw / 2]) for (const y of [g.ty - g.th / 2, g.ty + g.th / 2]) pts.push(g.rot(x, y));
+        pts.push([g.px, g.py]);
+      }
+      if (g.noteA > 0) {
+        const q = noteFit(p, g, guess), top = p.y + p.h * 0.21;
+        pts.push([p.x - q.wide / 2, top], [p.x + q.wide / 2, top + q.lines.length * q.size * 1.15]);
+      }
+      const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+      return [Math.max(p.x - p.w / 2, Math.min(...xs)), Math.max(p.y - p.h / 2, Math.min(...ys)), Math.min(p.x + p.w / 2, Math.max(...xs)), Math.min(p.y + p.h / 2, Math.max(...ys))];
+    },
+    report(p) {
+      const g = geo(p);
+      return { state: names[Math.round(g.s)], anchors: { cup: [g.cx, g.by - g.H * 0.5], lid: [g.cx, g.by - g.H], tag: g.rot(g.tx, g.ty) } };
+    }
+  };
+})();

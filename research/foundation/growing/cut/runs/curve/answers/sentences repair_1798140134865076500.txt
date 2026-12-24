@@ -1,0 +1,1 @@
+{"needed":"Terrence, a guest, walks out to his car where the road floods; Omar then sees the pinned tide table is September's, and ends up finding Terrence holding a post with water up to his ribs.","runs":[{"from":198,"to":198,"role":"hook"},{"from":201,"to":204,"role":"setup"},{"from":212,"to":215,"role":"turn"},{"from":229,"to":231,"role":"payoff"}]}

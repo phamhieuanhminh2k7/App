@@ -1,0 +1,1 @@
+[{"part": "choosing", "rule": "When a card is given a sound, the sound must be soft, such as a paper rustle or a pen scratch; deep booms and bright tings are never used.", "check": null, "same": null, "replaces": []}]

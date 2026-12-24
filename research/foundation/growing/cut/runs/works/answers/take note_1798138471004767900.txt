@@ -1,0 +1,1 @@
+{"part":"edges","rule":"End each cut on the line that states its hardest concrete fact or figure, and drop any reflective or looking-back line that follows it.","same_as":6,"check":null}

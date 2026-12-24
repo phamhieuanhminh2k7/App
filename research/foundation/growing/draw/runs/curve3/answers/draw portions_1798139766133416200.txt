@@ -1,0 +1,135 @@
+=== portions
+KINDS["portions"] = (function(){
+  const names = ["split", "first", "second", "flagged"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.95 : /[ilIj.,:;'!| ]/.test(ch) ? 0.34 : /[A-Z]/.test(ch) ? 0.75 : 0.62), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 2);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)), high: lines.length * z * 1.1 };
+  };
+  const write = (c, f, x, y) => {
+    c.font = "bold " + f.z + "px Arial"; c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const price = text => {
+    const t = String(text == null ? "" : text).replace(/(\d),(?=\d{3}\b)/g, "$1").replace(/(\d),(\d)/g, "$1.$2");
+    const m = t.match(/\d*\.?\d+/);
+    if (!m) return NaN;
+    return parseFloat(m[0]) / (/cent|¢|\d\s*p\b/i.test(t) ? 100 : 1);
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2, s = clamp(p.s, 0, 3);
+    const xs = [p.x - w * 0.25, p.x + w * 0.25];
+    const counts = [0, 1].map(i => clamp(Math.round(Number((p.counts || [])[i]) || 1), 1, 60));
+    const unit = wrap(p.unit, Math.min(84, h * 0.072), w * 0.9, h * 0.11);
+    const unitY = T + Math.max(h * 0.06, unit.high / 2 + 4);
+    const packs = [0, 1].map(i => wrap((p.names || [])[i], Math.min(64, h * 0.058), w * 0.45, h * 0.1));
+    const nameH = Math.max(packs[0].high, packs[1].high);
+    const nameY = T + h - nameH / 2 - 6;
+    const bottom = nameY - nameH / 2 - 22;
+    const down = ease(ramp(s, 0, 0.7));
+    const areaTop = lerp(Math.max(T + h * 0.14, unitY + unit.high / 2 + 20), T + h * 0.56, down);
+    const bh = Math.min(h * 0.14, (bottom - areaTop) / Math.max(counts[0], counts[1]));
+    const bw = w * 0.32;
+    const gap = Math.min(10, bh * 0.14);
+
+    const a = price((p.each || [])[0]), b = price((p.each || [])[1]);
+    const dear = a > b ? 0 : b > a ? 1 : -1;
+    const lift = ease(ramp(s, 2.05, 2.6));
+    const bigW = w * 0.44, bigH = h * 0.22;
+
+    const stacks = [0, 1].map(i => {
+      const out = ease(ramp(s, i + 0.05, i + 0.8));
+      const blocks = [];
+      for (let k = 0; k < counts[i] - 1; k++) blocks.push({ x: xs[i] - bw / 2, y: bottom - (k + 1) * bh, w: bw, h: bh - gap });
+      const fromY = bottom - counts[i] * bh;
+      const up = i === dear ? lift : 0;
+      const mw = lerp(bw, bigW, out), mh = lerp(bh - gap, bigH, out);
+      const cy = lerp(fromY + (bh - gap) / 2, T + h * 0.35 - h * 0.09 * up, out);
+      const big = { x: xs[i] - mw / 2, y: cy - mh / 2, w: mw, h: mh };
+      const f = wrap((p.each || [])[i], Math.min(84, h * 0.075), bigW - 100, bigH * 0.66);
+      return { blocks, big, out, f, text: ramp(out, 0.8, 1) };
+    });
+
+    let flag = null;
+    const land = ramp(s, 2.5, 2.9);
+    if (dear >= 0 && land > 0) {
+      const f = wrap(p.flag, Math.min(62, h * 0.056), w * 0.42 - 60, h * 0.09);
+      const fw = Math.min(w * 0.43, f.wide + 60), fh = f.high + 34;
+      const big = stacks[dear].big;
+      flag = { f, w: fw, h: fh, x: xs[dear], y: big.y + big.h + h * 0.025 + fh / 2, k: 1 + 0.1 * (1 - ease(land)), a: ramp(land, 0, 0.5) };
+    }
+    return { s, xs, unit, unitY, packs, nameY, stacks, flag, dear };
+  };
+  const sticker = (c, col, fill, x, y, w, h, edge, r) => {
+    c.fillStyle = col.paper; c.beginPath(); c.roundRect(x, y, w, h, Math.min(r, h / 2)); c.fill();
+    c.fillStyle = fill; c.beginPath(); c.roundRect(x + edge, y + edge, w - 2 * edge, h - 2 * edge, Math.max(0, Math.min(r - edge, h / 2 - edge))); c.fill();
+  };
+  const edgeFor = h => Math.min(EDGE, h * 0.2);
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      c.save();
+      c.fillStyle = col.paper;
+      write(c, g.unit, p.x, g.unitY);
+      g.packs.forEach((f, i) => { c.fillStyle = col.paper; write(c, f, g.xs[i], g.nameY); });
+      g.stacks.forEach((st, i) => {
+        const fill = i === 0 ? col.second : col.third;
+        for (const q of st.blocks) sticker(c, col, fill, q.x, q.y, q.w, q.h, edgeFor(q.h), 22);
+        const q = st.big;
+        sticker(c, col, fill, q.x, q.y, q.w, q.h, edgeFor(q.h), 30);
+        if (st.text > 0) {
+          c.save(); c.globalAlpha *= st.text;
+          const pw = Math.min(q.w - 2 * EDGE - 16, st.f.wide + 48), ph = Math.min(q.h - 2 * EDGE - 12, st.f.high + 30);
+          const cx = q.x + q.w / 2, cy = q.y + q.h / 2;
+          c.fillStyle = col.paper; c.beginPath(); c.roundRect(cx - pw / 2, cy - ph / 2, pw, ph, 20); c.fill();
+          c.fillStyle = col.ink; write(c, st.f, cx, cy);
+          c.restore();
+        }
+      });
+      const d = g.flag;
+      if (d) {
+        c.save(); c.globalAlpha *= d.a;
+        c.translate(d.x, d.y); c.scale(d.k, d.k);
+        sticker(c, col, col.paper, -d.w / 2, -d.h / 2, d.w, d.h, 0, 16);
+        c.fillStyle = col.accent;
+        c.fillRect(-d.w / 2 + 10, -d.h / 2 + 10, 12, d.h - 20);
+        c.fillRect(d.w / 2 - 22, -d.h / 2 + 10, 12, d.h - 20);
+        c.fillStyle = col.ink; write(c, d.f, 0, 0);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = (x, y, w, h) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + w); y1 = Math.max(y1, y + h); };
+      const text = (f, x, y) => { if (f.lines.length) add(x - f.wide / 2, y - f.high / 2, f.wide, f.high); };
+      text(g.unit, p.x, g.unitY);
+      g.packs.forEach((f, i) => text(f, g.xs[i], g.nameY));
+      for (const st of g.stacks) for (const q of st.blocks.concat([st.big])) add(q.x, q.y, q.w, q.h);
+      const d = g.flag;
+      if (d) add(d.x - d.w * d.k / 2, d.y - d.h * d.k / 2, d.w * d.k, d.h * d.k);
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      const mid = q => [q.x + q.w / 2, q.y + q.h / 2];
+      return { state: names[Math.round(g.s)], anchors: { unit: [p.x, g.unitY], first: mid(g.stacks[0].big), second: mid(g.stacks[1].big), flag: g.flag ? [g.flag.x, g.flag.y] : mid(g.stacks[g.dear < 0 ? 1 : g.dear].big) } };
+    }
+  };
+})();

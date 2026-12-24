@@ -1,0 +1,357 @@
+{
+ "id": "8",
+ "input": {
+  "talk": "talks/8.json",
+  "guest": "Gus Hartmann, left a car plant to rent out goats that eat weeds"
+ },
+ "story": "Gus miscounts his goats; one stays behind and chews cemetery wreaths",
+ "others": [
+  "Pretzel eats the laminated map before the association arrives",
+  "Priya's offer: 212 acres, $186,000, after watching from her window",
+  "Loretta's twenty dollars every March for Biscuit's birthday"
+ ],
+ "story_index": 3,
+ "rows": [
+  {
+   "id": "a",
+   "sentence_from": 455,
+   "sentence_to": 456,
+   "begins": "I'm out there",
+   "ends": "them going up.",
+   "from": 1284.68,
+   "to": 1289.62,
+   "order": 1,
+   "role": "setup",
+   "who": "guest",
+   "first_word": "i'm",
+   "last_word": "up",
+   "number": false,
+   "jump": false,
+   "text": "GUEST: I'm out there with the headlamp, and I'm counting. I count them going up."
+  },
+  {
+   "id": "b",
+   "sentence_from": 521,
+   "sentence_to": 527,
+   "begins": "she calls and",
+   "ends": "the Dombrowski wreath.",
+   "from": 1454.07,
+   "to": 1474.47,
+   "order": 2,
+   "role": "hook",
+   "who": "both",
+   "first_word": "she",
+   "last_word": "wreath",
+   "number": true,
+   "jump": true,
+   "text": "GUEST: she calls and she says, Gus, there's a goat in the cemetery. HOST: No way. GUEST: Yeah. And I said, Joan, I have eleven goats. I counted them. I counted them in the trailer, in the dark, and I got eleven. And she says, well, I'm looking at one right now, and she is standing on the Dombrowski wreath."
+  },
+  {
+   "id": "c",
+   "sentence_from": 551,
+   "sentence_to": 551,
+   "begins": "in my head",
+   "ends": "was already there.",
+   "from": 1540.87,
+   "to": 1546.2,
+   "order": 3,
+   "role": "turn",
+   "who": "guest",
+   "first_word": "in",
+   "last_word": "there",
+   "number": true,
+   "jump": true,
+   "text": "GUEST: in my head the number was eleven, because I'd, I'd added one that was already there."
+  },
+  {
+   "id": "d",
+   "sentence_from": 534,
+   "sentence_to": 539,
+   "begins": "there were wreaths",
+   "ends": "and forty dollars.",
+   "from": 1494.61,
+   "to": 1504.65,
+   "order": 4,
+   "role": "payoff",
+   "who": "both",
+   "first_word": "there",
+   "last_word": "dollars",
+   "number": true,
+   "jump": true,
+   "text": "GUEST: there were wreaths everywhere. Chewed up. The plastic ribbons half gone. HOST: How much was that? GUEST: Joan told me. Three hundred and forty dollars."
+  }
+ ],
+ "story_pattern": {
+  "id": "unnoticed self-error reveal",
+  "what": "A person's own careless handling causes a costly loss that they only discover later, after an apparently ordinary moment has passed."
+ },
+ "row_patterns": [
+  {
+   "id": "confident pre-departure count",
+   "what": "A person states a firm total they have checked by their own method before a task begins."
+  },
+  {
+   "id": "dismissed outside report",
+   "what": "A person rejects another party's report of a problem by restating their own confident figure."
+  },
+  {
+   "id": "plain self-cause reveal",
+   "what": "A question about the source is answered with a flat admission that the speaker caused it."
+  },
+  {
+   "id": "closing cost tally",
+   "what": "A final concrete count of the consequence ends the piece."
+  }
+ ],
+ "new_patterns": 2,
+ "pieces": [],
+ "notes": [
+  {
+   "text": "Right story, but the money comes too early. Once I've heard three hundred and forty dollars it's over, and then he explains goats for another 24 seconds. Tell it in the order it happened and finish on the number, full stop.",
+   "row": "c",
+   "part": "edges",
+   "rule": "Keep the cut in the order the events happened, and end it on the line that states the story's final result, not on an earlier figure that would let the viewer stop before the outcome is told.",
+   "same_as": 6,
+   "check": {
+    "last": "number",
+    "op": "equals",
+    "value": true
+   },
+   "round": 1
+  },
+  {
+   "text": "52 seconds is too long, get it to about 40. The Deacon bit is where it drags. I need him admitting he counted the same goat twice, not all the maths after it.",
+   "row": "d",
+   "part": "sentences",
+   "rule": "When a cut ends on a speaker's admission of a mistake, end it on that admission in the speaker's own words and drop any recounting or working-out that follows it.",
+   "same_as": null,
+   "check": null,
+   "round": 1
+  },
+  {
+   "text": "Opening on Joan's job title does nothing for me, I don't know who she is or why I should care. Start on something I can see, like him at the trailer in the dark counting goats.",
+   "row": "a",
+   "part": "order",
+   "rule": "Open each cut on a line that shows a visible action the viewer can picture, not on a line that only introduces a speaker's role or title.",
+   "same_as": null,
+   "check": null,
+   "round": 1
+  },
+  {
+   "text": "The ending doesn't land. Dana asks \"how much was that\" and I'm thinking, how much was what? Last I heard, the goat was standing on a wreath, nobody told me she ate them. I need to hear that before the number.",
+   "row": "d",
+   "part": "sentences",
+   "rule": "Before any line that states a cost or amount, keep the earlier line that says what the cost paid for, such as the damage or event it covers, so the viewer knows what the amount refers to before hearing it.",
+   "same_as": 12,
+   "check": null,
+   "round": 2
+  },
+  {
+   "text": "He says the number so smoothly it sounds tidied up. If he hesitated or stumbled before owning up to it, leave that in, that's the best bit.",
+   "row": "d",
+   "part": "sentences",
+   "rule": "When a speaker admits a mistake or its cost, keep any hesitation, stumble, or false start that comes before the admission instead of trimming it to a smooth delivery.",
+   "same_as": null,
+   "check": null,
+   "round": 2
+  },
+  {
+   "text": "Still a bit long, I said about 40. We hear he counted him twice, then Dana says it, then he says it again. Once is enough.",
+   "row": "c",
+   "part": "sentences",
+   "rule": "State each fact once: when a later line only repeats what a kept line already said, cut the repeat so the cut stays within its target length.",
+   "same_as": null,
+   "check": null,
+   "round": 2
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "rows": [
+    {
+     "id": "a",
+     "sentence_from": 520,
+     "sentence_to": 520,
+     "begins": "Joan Pfeiffer is",
+     "ends": "at St Brendan's,",
+     "from": 1444.94,
+     "to": 1448.45,
+     "order": 1,
+     "role": "setup",
+     "who": "guest",
+     "first_word": "joan",
+     "last_word": "brendan's",
+     "number": false,
+     "jump": false,
+     "text": "GUEST: Joan Pfeiffer is the parish secretary at St Brendan's,"
+    },
+    {
+     "id": "b",
+     "sentence_from": 521,
+     "sentence_to": 527,
+     "begins": "she calls and",
+     "ends": "the Dombrowski wreath.",
+     "from": 1454.07,
+     "to": 1474.47,
+     "order": 2,
+     "role": "hook",
+     "who": "both",
+     "first_word": "she",
+     "last_word": "wreath",
+     "number": true,
+     "jump": true,
+     "text": "GUEST: she calls and she says, Gus, there's a goat in the cemetery. HOST: No way. GUEST: Yeah. And I said, Joan, I have eleven goats. I counted them. I counted them in the trailer, in the dark, and I got eleven. And she says, well, I'm looking at one right now, and she is standing on the Dombrowski wreath."
+    },
+    {
+     "id": "c",
+     "sentence_from": 537,
+     "sentence_to": 539,
+     "begins": "How much was",
+     "ends": "and forty dollars.",
+     "from": 1500.07,
+     "to": 1504.65,
+     "order": 3,
+     "role": "turn",
+     "who": "both",
+     "first_word": "how",
+     "last_word": "dollars",
+     "number": true,
+     "jump": true,
+     "text": "HOST: How much was that? GUEST: Joan told me. Three hundred and forty dollars."
+    },
+    {
+     "id": "d",
+     "sentence_from": 547,
+     "sentence_to": 552,
+     "begins": "Deacon's the big",
+     "ends": "ten in it.",
+     "from": 1524.86,
+     "to": 1548.73,
+     "order": 4,
+     "role": "payoff",
+     "who": "both",
+     "first_word": "deacon's",
+     "last_word": "it",
+     "number": true,
+     "jump": true,
+     "text": "GUEST: Deacon's the big old wether with the black legs, and he kept walking around in front of me, so I counted him, and then he walked behind the trailer and I counted him again. HOST: So you counted him twice. GUEST: I counted him twice. Right. So in my head the number was eleven, because I'd, I'd added one that was already there. But the trailer only had ten in it."
+    }
+   ],
+   "story": "He miscounts his goats; one trashes cemetery wreaths, costing $340.",
+   "approve": false,
+   "notes": [
+    {
+     "text": "Right story, but the money comes too early. Once I've heard three hundred and forty dollars it's over, and then he explains goats for another 24 seconds. Tell it in the order it happened and finish on the number, full stop.",
+     "row": "c"
+    },
+    {
+     "text": "52 seconds is too long, get it to about 40. The Deacon bit is where it drags. I need him admitting he counted the same goat twice, not all the maths after it.",
+     "row": "d"
+    },
+    {
+     "text": "Opening on Joan's job title does nothing for me, I don't know who she is or why I should care. Start on something I can see, like him at the trailer in the dark counting goats.",
+     "row": "a"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "rows": [
+    {
+     "id": "a",
+     "sentence_from": 455,
+     "sentence_to": 456,
+     "begins": "I'm out there",
+     "ends": "them going up.",
+     "from": 1284.68,
+     "to": 1289.62,
+     "order": 1,
+     "role": "hook",
+     "who": "guest",
+     "first_word": "i'm",
+     "last_word": "up",
+     "number": false,
+     "jump": false,
+     "text": "GUEST: I'm out there with the headlamp, and I'm counting. I count them going up."
+    },
+    {
+     "id": "b",
+     "sentence_from": 521,
+     "sentence_to": 527,
+     "begins": "she calls and",
+     "ends": "the Dombrowski wreath.",
+     "from": 1454.07,
+     "to": 1474.47,
+     "order": 2,
+     "role": "turn",
+     "who": "both",
+     "first_word": "she",
+     "last_word": "wreath",
+     "number": true,
+     "jump": true,
+     "text": "GUEST: she calls and she says, Gus, there's a goat in the cemetery. HOST: No way. GUEST: Yeah. And I said, Joan, I have eleven goats. I counted them. I counted them in the trailer, in the dark, and I got eleven. And she says, well, I'm looking at one right now, and she is standing on the Dombrowski wreath."
+    },
+    {
+     "id": "c",
+     "sentence_from": 547,
+     "sentence_to": 549,
+     "begins": "Deacon's the big",
+     "ends": "counted him twice.",
+     "from": 1524.86,
+     "to": 1539.61,
+     "order": 3,
+     "role": "turn",
+     "who": "both",
+     "first_word": "deacon's",
+     "last_word": "twice",
+     "number": false,
+     "jump": true,
+     "text": "GUEST: Deacon's the big old wether with the black legs, and he kept walking around in front of me, so I counted him, and then he walked behind the trailer and I counted him again. HOST: So you counted him twice. GUEST: I counted him twice."
+    },
+    {
+     "id": "d",
+     "sentence_from": 537,
+     "sentence_to": 539,
+     "begins": "How much was",
+     "ends": "and forty dollars.",
+     "from": 1500.07,
+     "to": 1504.65,
+     "order": 4,
+     "role": "payoff",
+     "who": "both",
+     "first_word": "how",
+     "last_word": "dollars",
+     "number": true,
+     "jump": true,
+     "text": "HOST: How much was that? GUEST: Joan told me. Three hundred and forty dollars."
+    }
+   ],
+   "story": "He counts one goat twice, leaving Marge loose among cemetery wreaths.",
+   "approve": false,
+   "notes": [
+    {
+     "text": "The ending doesn't land. Dana asks \"how much was that\" and I'm thinking, how much was what? Last I heard, the goat was standing on a wreath, nobody told me she ate them. I need to hear that before the number.",
+     "row": "d"
+    },
+    {
+     "text": "He says the number so smoothly it sounds tidied up. If he hesitated or stumbled before owning up to it, leave that in, that's the best bit.",
+     "row": "d"
+    },
+    {
+     "text": "Still a bit long, I said about 40. We hear he counted him twice, then Dana says it, then he says it again. Once is enough.",
+     "row": "c"
+    }
+   ]
+  }
+ ],
+ "first_faults": [
+  "the cut lasts 52.4 s, it must last 35 to 50 s (pieces: 520-520 = 3.5 s, 521-527 = 20.4 s, 537-539 = 4.6 s, 547-552 = 23.9 s)"
+ ],
+ "seconds_long": 40.7,
+ "dollars": 0.3331,
+ "judge_dollars": 0.0363,
+ "seconds": 103.5,
+ "standin": true,
+ "who": "sonnet"
+}

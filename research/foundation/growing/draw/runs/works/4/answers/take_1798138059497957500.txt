@@ -1,0 +1,1 @@
+{"part":"inputs","rule":"Write each piece's words and numbers as whole numbers only, with no cents or decimal figures and no per-unit price figures, and keep the written words few and short, such as \"costs more\".","check":null,"already":false}

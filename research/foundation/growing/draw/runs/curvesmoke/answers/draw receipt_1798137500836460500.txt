@@ -1,0 +1,179 @@
+=== receipt
+KINDS["receipt"] = (function(){
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = v => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); };
+  const names = ["slot", "itemised", "totalled"];
+  const font = size => "bold " + size + "px 'Courier New', monospace";
+  let scratch = null;
+
+  function wrap(c, text, size, maxW) {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let s = size;
+    c.font = font(s);
+    while (s > 40 && words.some(w => c.measureText(w).width > maxW)) { s--; c.font = font(s); }
+    const rows = [];
+    let row = "";
+    words.forEach(w => {
+      const t = row ? row + " " + w : w;
+      if (row && c.measureText(t).width > maxW) { rows.push(row); row = w; }
+      else row = t;
+    });
+    if (row) rows.push(row);
+    const width = rows.reduce((m, r) => Math.max(m, c.measureText(r).width), 0);
+    return { rows, size: s, width, height: rows.length * s * 1.15 };
+  }
+
+  function layout(c, p) {
+    const PW = Math.min(p.w * 0.8, 760), barH = Math.min(70, p.h * 0.08), tooth = 18;
+    const items = Array.isArray(p.lines) ? p.lines : (p.lines ? [p.lines] : []);
+    let L;
+    for (let k = 1; k > 0.3; k -= 0.05) {
+      const sz = b => Math.max(40, Math.round(b * k));
+      const title = wrap(c, p.title, sz(82), PW - 80);
+      const lines = items.map(t => wrap(c, t, sz(60), PW - 100));
+      const total = wrap(c, p.total, sz(140), (PW - 80) / 1.3);
+      const gap = 30 * k;
+      const titleEnd = barH / 2 + 30 * k + title.height + 40 * k;
+      let y = titleEnd + gap;
+      const ys = lines.map(l => { const at = y; y += l.height + gap; return at; });
+      const linesEnd = y + 10;
+      const ry = total.height * 0.825 + 6;
+      const totalY = linesEnd + 20 * k + ry;
+      const end = totalY + ry + 30 * k;
+      L = { PW, barH, tooth, title, lines, total, ys, titleEnd, linesEnd, totalY, ry, end, k };
+      if (end + tooth <= p.h) break;
+    }
+    L.top = p.y - (L.end + L.tooth) / 2;
+    const s = clamp(p.s, 0, 2);
+    L.s = s;
+    L.len = s <= 1
+      ? L.titleEnd + (L.linesEnd - L.titleEnd) * ease(s)
+      : L.linesEnd + (L.end - L.linesEnd) * ease((s - 1) / 0.5);
+    return L;
+  }
+
+  function measureContext(p, kit) {
+    if (!scratch) {
+      if (typeof OffscreenCanvas !== "undefined") scratch = new OffscreenCanvas(8, 8).getContext("2d");
+      else if (typeof document !== "undefined") scratch = document.createElement("canvas").getContext("2d");
+    }
+    return scratch;
+  }
+
+  function geometry(p) {
+    let c = measureContext(p);
+    if (!c) {
+      let size = 40;
+      c = {
+        set font(f) { size = parseFloat(f.replace("bold ", "")); },
+        measureText: t => ({ width: t.length * size * 0.6 })
+      };
+    }
+    c.save && c.save();
+    const L = layout(c, p);
+    c.restore && c.restore();
+    return L;
+  }
+
+  function block(c, b, x, y) {
+    c.font = font(b.size);
+    b.rows.forEach((r, i) => c.fillText(r, x, y + b.size * 1.15 * (i + 0.5)));
+  }
+
+  return {
+    draw(c, p, kit) {
+      c.save();
+      const L = layout(c, p), col = p.col, x = p.x, left = x - L.PW / 2, top = L.top, bottom = top + L.len;
+
+      c.fillStyle = col.paper;
+      c.beginPath();
+      c.moveTo(left, top + L.barH / 2);
+      c.lineTo(left + L.PW, top + L.barH / 2);
+      c.lineTo(left + L.PW, bottom);
+      const n = 20, step = L.PW / n;
+      for (let i = 0; i < n; i++) {
+        c.lineTo(left + L.PW - step * (i + 0.5), bottom + L.tooth);
+        c.lineTo(left + L.PW - step * (i + 1), bottom);
+      }
+      c.closePath();
+      c.fill();
+
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.fillStyle = col.ink;
+      block(c, L.title, x, top + L.barH / 2 + 30 * L.k);
+
+      const dashed = y => {
+        c.save();
+        c.strokeStyle = col.ink;
+        c.lineWidth = 4;
+        c.setLineDash([16, 12]);
+        c.beginPath();
+        c.moveTo(left + 40, y);
+        c.lineTo(left + L.PW - 40, y);
+        c.stroke();
+        c.restore();
+      };
+      if (L.len >= L.titleEnd + 4) dashed(top + L.titleEnd);
+
+      L.lines.forEach((l, i) => {
+        const q = clamp((L.len - L.ys[i]) / l.height, 0, 1);
+        if (q <= 0) return;
+        c.save();
+        c.beginPath();
+        c.rect(left, top + L.ys[i], L.PW * q, Math.min(l.height, L.len - L.ys[i]));
+        c.clip();
+        block(c, l, x, top + L.ys[i]);
+        c.restore();
+      });
+
+      const printed = clamp((L.s - 1.3) / 0.3, 0, 1);
+      if (L.len >= L.linesEnd + 4 && L.s > 1) dashed(top + L.linesEnd);
+      const ty = top + L.totalY;
+      if (printed > 0) {
+        c.save();
+        c.beginPath();
+        c.rect(left, ty - L.total.height / 2, L.PW * printed, L.total.height);
+        c.clip();
+        block(c, L.total, x, ty - L.total.height / 2);
+        c.restore();
+      }
+
+      const ring = ease((L.s - 1.6) / 0.4);
+      if (ring > 0) {
+        const rx = Math.min(L.PW / 2 - 16, L.total.width * 0.65 + 20);
+        c.strokeStyle = col.accent;
+        c.lineWidth = 10;
+        c.lineCap = "round";
+        c.beginPath();
+        c.ellipse(x, ty, rx, L.ry, -0.015, -2.5, -2.5 + Math.PI * 2.08 * ring);
+        c.stroke();
+      }
+
+      c.fillStyle = col.accent;
+      c.beginPath();
+      c.roundRect(left - 40, top, L.PW + 80, L.barH, L.barH / 2);
+      c.fill();
+      c.fillStyle = col.ink;
+      c.fillRect(left - 8, top + L.barH / 2 - 5, L.PW + 16, 10);
+      c.fillStyle = col.paper;
+      c.fillRect(left, top + L.barH / 2, L.PW, 5);
+      c.restore();
+    },
+    box(p) {
+      const L = geometry(p);
+      return [p.x - L.PW / 2 - 40, L.top, p.x + L.PW / 2 + 40, L.top + L.len + L.tooth];
+    },
+    report(p) {
+      const L = geometry(p);
+      return {
+        state: names[Math.round(L.s)],
+        anchors: {
+          top: [p.x, L.top],
+          total: [p.x, L.top + L.totalY],
+          bottom: [p.x, L.top + L.len + L.tooth]
+        }
+      };
+    }
+  };
+})();

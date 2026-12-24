@@ -1,0 +1,7 @@
+```json
+[
+  {"moment": 17, "word": "mails", "card": "grey-man-standing", "from_word": 16, "to_word": 29, "place": "middle-left", "size": 0.5, "sound": null},
+  {"moment": 47, "word": "salary", "card": "grey-man-standing", "from_word": 46, "to_word": 50, "place": "middle-left", "size": 0.5, "sound": null},
+  {"moment": 99, "word": "tool", "card": "grey-light-bulb", "from_word": 98, "to_word": 102, "place": "middle", "size": 0.75, "sound": null}
+]
+```

@@ -1,0 +1,104 @@
+=== yearbill
+KINDS["yearbill"] = (function(){
+  const names = ["blank", "total"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const FONT = "'Courier New', monospace";
+  const geo = p => {
+    const W = Math.min(p.w * 0.78, 760), H = p.h * 0.9;
+    const L = p.x - W / 2, R = L + W, top = p.y - H / 2;
+    const tooth = 20, pad = W * 0.08;
+    const rowsTop = top + H * 0.14, rowGap = H * 0.055, rows = 8;
+    const ruleY = top + H * 0.63, totalY = top + H * 0.7;
+    return { W, H, L, R, top, tooth, pad, rowsTop, rowGap, rows, ruleY, totalY };
+  };
+  const parts = p => {
+    const raw = String(p.total ?? "");
+    const digits = raw.replace(/\D/g, "");
+    const N = digits.length ? parseInt(digits, 10) : 0;
+    const lead = (raw.match(/^[^\d]*/) || [""])[0];
+    const tail = digits.length ? (raw.match(/[^\d]*$/) || [""])[0] : "";
+    const grouped = /\d,\d/.test(raw);
+    return { raw, digits, N, lead, tail, grouped };
+  };
+  return {
+    draw(c, p, kit) {
+      const g = geo(p), col = p.col, f = clamp(p.s, 0, 1);
+      const pt = parts(p);
+      c.save();
+
+      // receipt paper with zigzag bottom edge
+      c.fillStyle = col.paper;
+      c.beginPath();
+      c.moveTo(g.L, g.top);
+      c.lineTo(g.R, g.top);
+      c.lineTo(g.R, g.top + g.H - g.tooth);
+      const n = 16, step = g.W / n;
+      for (let i = 0; i < n; i++) {
+        c.lineTo(g.R - (i + 0.5) * step, g.top + g.H);
+        c.lineTo(g.R - (i + 1) * step, g.top + g.H - g.tooth);
+      }
+      c.closePath();
+      c.fill();
+
+      // item rules (dashed lines, no figures)
+      c.save();
+      c.strokeStyle = col.ink;
+      c.lineWidth = 3;
+      c.setLineDash([10, 8]);
+      c.globalAlpha *= 0.5;
+      for (let i = 0; i < g.rows; i++) {
+        const y = g.rowsTop + i * g.rowGap;
+        c.beginPath();
+        c.moveTo(g.L + g.pad, y);
+        c.lineTo(g.R - g.pad, y);
+        c.stroke();
+      }
+      c.restore();
+
+      // double rule above the total line
+      c.fillStyle = col.accent;
+      c.fillRect(g.L + g.pad, g.ruleY, g.W - 2 * g.pad, 6);
+      c.fillStyle = col.ink;
+      c.fillRect(g.L + g.pad, g.ruleY + 12, g.W - 2 * g.pad, 3);
+
+      // total label
+      c.fillStyle = col.ink;
+      c.textBaseline = "middle";
+      c.textAlign = "left";
+      c.font = "bold 56px " + FONT;
+      const labelW = c.measureText("TOTAL").width;
+      c.fillText("TOTAL", g.L + g.pad, g.totalY);
+
+      // amount counts up digit by digit; hidden at state 0
+      let text;
+      if (pt.digits.length) {
+        const v = Math.round(pt.N * f);
+        let num = String(v);
+        if (pt.grouped) num = num.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        text = pt.lead + num + pt.tail;
+      } else {
+        text = pt.raw;
+      }
+      c.font = "bold 110px " + FONT;
+      const w = c.measureText(text).width;
+      const room = (g.R - g.pad) - (g.L + g.pad) - labelW - 40;
+      if (w > room) c.font = "bold " + Math.max(40, Math.floor(110 * room / w)) + "px " + FONT;
+      c.textAlign = "right";
+      c.globalAlpha *= clamp(f / 0.15, 0, 1);
+      c.fillText(text, g.R - g.pad, g.totalY);
+
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      return [g.L, g.top, g.R, g.top + g.H];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(clamp(p.s, 0, 1))],
+        anchors: { total: [g.R - g.pad, g.totalY], top: [p.x, g.top] }
+      };
+    }
+  };
+})();

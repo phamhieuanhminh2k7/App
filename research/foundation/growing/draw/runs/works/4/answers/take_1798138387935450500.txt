@@ -1,0 +1,1 @@
+{"part":"drawing","rule":"Show a difference in amount by how high a plain fill rises, clearly higher for the larger amount, instead of with tiny dashes or other small marks whose meaning is unclear, and write the words that go with it big.","check":null,"already":false}

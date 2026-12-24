@@ -1,0 +1,397 @@
+{
+ "id": "6",
+ "input": {
+  "id": "6",
+  "title": "Saving for a trip",
+  "script": "A week by the sea costs nine hundred dollars. The trip is in nine months. So it is one hundred dollars every month. That still sounds like a lot. Cut it again: twenty five dollars a week, about the price of one takeaway dinner. Move it on the day your pay arrives, before you see it. Month by month it fills up. In June the trip is already paid."
+ },
+ "rows": [
+  {
+   "id": "a",
+   "shows": "Sea week: 900 bucks, nine months away",
+   "piece": "tripcase",
+   "props": {
+    "price": "900 bucks",
+    "when": "in 9 months",
+    "later": "june",
+    "stamp": "paid"
+   },
+   "from_word": 0,
+   "state_words": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     9
+    ]
+   ],
+   "to_word": 13,
+   "x": 540,
+   "y": 1240,
+   "w": 1040,
+   "h": 1200
+  },
+  {
+   "id": "b",
+   "shows": "100 a month still feels high",
+   "piece": "weekjar",
+   "props": {
+    "start": "100 a month",
+    "weekly": "100 a month",
+    "time": "",
+    "total": "900 bucks",
+    "card": "trip ready"
+   },
+   "from_word": 15,
+   "state_words": [
+    [
+     0,
+     15
+    ],
+    [
+     1,
+     18
+    ]
+   ],
+   "to_word": 27,
+   "x": 540,
+   "y": 1240,
+   "w": 1040,
+   "h": 1200
+  },
+  {
+   "id": "c",
+   "shows": "25 a week is one takeaway dinner",
+   "piece": "swapfor",
+   "props": {
+    "amount": "25",
+    "per": "a week",
+    "name": "1 dinner"
+   },
+   "from_word": 29,
+   "state_words": [
+    [
+     0,
+     29
+    ],
+    [
+     1,
+     36
+    ]
+   ],
+   "to_word": 41,
+   "x": 540,
+   "y": 1240,
+   "w": 1040,
+   "h": 1200
+  },
+  {
+   "id": "d",
+   "shows": "Put it away on payday, jar fills",
+   "piece": "weekjar",
+   "props": {
+    "start": "payday",
+    "weekly": "25 a week",
+    "time": "",
+    "total": "900 bucks",
+    "card": "trip ready"
+   },
+   "from_word": 43,
+   "state_words": [
+    [
+     0,
+     43
+    ],
+    [
+     1,
+     46
+    ],
+    [
+     2,
+     49
+    ],
+    [
+     3,
+     52
+    ]
+   ],
+   "to_word": 54,
+   "x": 540,
+   "y": 1240,
+   "w": 1040,
+   "h": 1200
+  },
+  {
+   "id": "e",
+   "shows": "June: the same trip is paid",
+   "piece": "tripcase",
+   "props": {
+    "price": "900 bucks",
+    "when": "in 9 months",
+    "later": "june",
+    "stamp": "paid"
+   },
+   "from_word": 56,
+   "state_words": [
+    [
+     2,
+     56
+    ]
+   ],
+   "to_word": 68,
+   "x": 540,
+   "y": 1240,
+   "w": 1040,
+   "h": 1200
+  }
+ ],
+ "pieces": [
+  {
+   "id": "tripcase",
+   "card": {
+    "what": "A packed suitcase standing on a strip of sand by flat sea waves, with one label at a time",
+    "states": [
+     [
+      "priced",
+      "suitcase by the sea with a large price tag hanging on it"
+     ],
+     [
+      "dated",
+      "price tag gone, a big time label sits low beneath the suitcase"
+     ],
+     [
+      "paid",
+      "same suitcase, the later date on the low label and a large stamp across the case"
+     ]
+    ],
+    "moves": "The price tag swings on, then leaves as the time label slides in; in the paid state the stamp lands once on the case",
+    "props": {
+     "price": {
+      "means": "cost on the hanging tag",
+      "example": "900 bucks",
+      "other": "2400 bucks"
+     },
+     "when": {
+      "means": "how far off it is, on the low label",
+      "example": "in 9 months",
+      "other": "in 2 years"
+     },
+     "later": {
+      "means": "date on the low label once paid",
+      "example": "june",
+      "other": "next september"
+     },
+     "stamp": {
+      "means": "one word stamped on the case",
+      "example": "paid",
+      "other": "booked"
+     }
+    }
+   },
+   "file": "pieces/6_tripcase.js",
+   "new": true
+  },
+  {
+   "id": "swapfor",
+   "card": {
+    "what": "A regular amount written big, then matched with a takeaway dinner: a paper bag, food box and drink",
+    "states": [
+     [
+      "amount",
+      "a large plain sign with the amount and how often, alone and big"
+     ],
+     [
+      "matched",
+      "the sign moves up and shrinks a little, and the takeaway dinner slides in large below it with a short name"
+     ]
+    ],
+    "moves": "The sign lifts to make room and the dinner slides in from the side",
+    "props": {
+     "amount": {
+      "means": "the regular amount",
+      "example": "25 bucks",
+      "other": "140 bucks"
+     },
+     "per": {
+      "means": "how often",
+      "example": "a week",
+      "other": "every two weeks"
+     },
+     "name": {
+      "means": "short name of the dinner it equals",
+      "example": "1 dinner",
+      "other": "2 dinners"
+     }
+    }
+   },
+   "file": "pieces/6_swapfor.js",
+   "new": true
+  },
+  {
+   "id": "weekjar",
+   "card": {
+    "what": "A savings jar filled by a regular amount, level shown as flat colour only",
+    "states": [
+     [
+      "empty",
+      "big empty jar with a short start label above"
+     ],
+     [
+      "weekly",
+      "label changes to the regular amount and a first low band of colour rises"
+     ],
+     [
+      "filling",
+      "a time counter appears above while the flat colour climbs steadily"
+     ],
+     [
+      "full",
+      "jar is full with the large total on it"
+     ],
+     [
+      "carded",
+      "jar shifts low and a new card squeezes in above it"
+     ]
+    ],
+    "moves": "flat colour rises, labels swap, total lands, jar slides down as the card squeezes in",
+    "props": {
+     "start": {
+      "means": "label over the empty jar",
+      "example": "start now",
+      "other": "begin this payday"
+     },
+     "weekly": {
+      "means": "regular amount put away",
+      "example": "20 bucks a week",
+      "other": "150 bucks a month"
+     },
+     "time": {
+      "means": "how long it takes",
+      "example": "10 months",
+      "other": "two and a half years"
+     },
+     "total": {
+      "means": "amount in the full jar",
+      "example": "800 bucks",
+      "other": "4500 bucks"
+     },
+     "card": {
+      "means": "words on the card squeezed in above",
+      "example": "car fund ready",
+      "other": "boiler money is ready"
+     }
+    }
+   },
+   "file": "pieces/6_weekjar.js",
+   "new": false
+  }
+ ],
+ "notes": [
+  {
+   "text": "the paid suitcase at the end is gone too fast, let it stay longer so i can take it in calmly",
+   "row": "e",
+   "part": "timing",
+   "rule": "Let the closing picture stay on screen long enough to be taken in calmly, at least as long as the other comparable pieces, so the ending is never cut short.",
+   "check": null,
+   "round": 1,
+   "already": true,
+   "applied": true,
+   "standin": true
+  },
+  {
+   "text": "those two boxes filling up don't look like my savings, money put aside should be a glass jar like the one later",
+   "row": "b",
+   "part": "drawing",
+   "rule": "Show money being saved or put aside as a glass jar filling up, the same kind of jar used wherever savings appear in the video, never as boxes or bars filling.",
+   "check": null,
+   "round": 1,
+   "already": false,
+   "applied": true,
+   "standin": true
+  },
+  {
+   "text": "too many words on the jar, '25 bucks a week' plus another label on top. keep it to a few words",
+   "row": "d",
+   "part": "inputs",
+   "rule": "Keep the writing on any one picture to a few words in all, using as few separate labels as possible and not stacking extra labels on top of a phrase that already says the point.",
+   "check": null,
+   "round": 1,
+   "already": false,
+   "applied": true,
+   "standin": true
+  },
+  {
+   "text": "the paid suitcase at the end is still gone too fast, i asked for this already. let it stay as long as the other things so i can take it in calmly",
+   "row": "e",
+   "part": "timing",
+   "rule": "Keep the closing picture on screen at least as long as the other pieces, so the viewer can take in the outcome calmly before the video ends.",
+   "check": {
+    "length": [
+     "from",
+     "to"
+    ],
+    "op": "min",
+    "value": 4.51,
+    "where": null
+   },
+   "round": 2,
+   "already": true,
+   "applied": true,
+   "standin": true
+  },
+  {
+   "text": "still a bit too many words on the orange card, '25 bucks a week'. make it shorter, like you did on the jar",
+   "row": "c",
+   "part": "inputs",
+   "rule": "Write an amount paid or saved per period in its shortest form, as one brief phrase with just the number and the period, like \"25 a week\", leaving out the money word and matching how the same amount is worded elsewhere in the video.",
+   "check": null,
+   "round": 2,
+   "already": false,
+   "applied": true,
+   "standin": true
+  }
+ ],
+ "rules": [
+  {
+   "part": "drawing",
+   "rule": "Show money being saved or put aside as a glass jar filling up, the same kind of jar used wherever savings appear in the video, never as boxes or bars filling.",
+   "check": null,
+   "from": "6"
+  },
+  {
+   "part": "inputs",
+   "rule": "Keep the writing on any one picture to a few words in all, using as few separate labels as possible and not stacking extra labels on top of a phrase that already says the point.",
+   "check": null,
+   "from": "6"
+  },
+  {
+   "part": "inputs",
+   "rule": "Write an amount paid or saved per period in its shortest form, as one brief phrase with just the number and the period, like \"25 a week\", leaving out the money word and matching how the same amount is worded elsewhere in the video.",
+   "check": null,
+   "from": "6"
+  }
+ ],
+ "dollars": 0.4837,
+ "seconds": 226,
+ "cost": {
+  "make": 0.25678599999999996,
+  "notes": 0.18291200000000002,
+  "judge": 0.072024,
+  "take": 0.044012
+ },
+ "clock": 578,
+ "coverage": 0.4,
+ "approved": true,
+ "loosened": [],
+ "first_plan_faults": [
+  "answer one JSON object with rows and new"
+ ],
+ "first_draw_faults": {
+  "tripcase": [],
+  "swapfor": []
+ },
+ "standin": true,
+ "who": "sonnet"
+}

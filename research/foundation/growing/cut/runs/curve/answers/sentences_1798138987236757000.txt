@@ -1,0 +1,1 @@
+{"needed":"A former math teacher ordered sauna cedar, refused the lumber yard's check of his cut list, and wrote the dimensions in the wrong units, so all 212 pieces came out under half length and the wood cost $2,340.","runs":[{"from":455,"to":457,"role":"hook"},{"from":459,"to":466,"role":"turn"},{"from":473,"to":478,"role":"payoff"}]}

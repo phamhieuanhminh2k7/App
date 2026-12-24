@@ -1,0 +1,1 @@
+{"part":"timing","rule":"Keep every written label on screen long enough to be read calmly, and never bring a label in so late within a piece that it leaves before it can be read.","check":null,"already":false}

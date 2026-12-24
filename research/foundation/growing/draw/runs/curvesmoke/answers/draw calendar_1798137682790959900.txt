@@ -1,0 +1,62 @@
+=== calendar
+```javascript
+KINDS["calendar"] = (function(){
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const geo = p => {
+    const n = Math.max(0, Math.round(Number(p.days) || 0));
+    const cols = 7, R = Math.ceil(Math.max(n, cols) / cols);
+    const cs = Math.min(p.w * 0.9 / cols, p.h * 0.9 / R);
+    const W = cs * cols, H = cs * R;
+    return { n, cols, R, cs, W, H, x0: p.x - W / 2, y0: p.y - H / 2 };
+  };
+  return {
+    draw(c, p, kit) {
+      const g = geo(p), col = p.col;
+      c.save();
+      c.strokeStyle = col.paper;
+      c.lineWidth = Math.max(4, g.cs * 0.03);
+      c.lineJoin = "round";
+      for (let i = 0; i < g.R * g.cols; i++) {
+        const x = g.x0 + (i % g.cols) * g.cs, y = g.y0 + Math.floor(i / g.cols) * g.cs;
+        c.strokeRect(x, y, g.cs, g.cs);
+      }
+      for (let i = 0; i < g.n; i++) {
+        const k = clamp(p.s * g.n - i, 0, 1);
+        if (k <= 0) continue;
+        const x = g.x0 + (i % g.cols) * g.cs, y = g.y0 + Math.floor(i / g.cols) * g.cs;
+        const A = { x: x + g.cs * 0.25, y: y + g.cs * 0.5 };
+        const B = { x: x + g.cs * 0.43, y: y + g.cs * 0.72 };
+        const C = { x: x + g.cs * 0.75, y: y + g.cs * 0.3 };
+        const L1 = Math.hypot(B.x - A.x, B.y - A.y), L2 = Math.hypot(C.x - B.x, C.y - B.y);
+        const d = k * (L1 + L2);
+        c.strokeStyle = col.accent;
+        c.lineWidth = g.cs * 0.1;
+        c.lineCap = "round";
+        c.lineJoin = "round";
+        c.beginPath();
+        c.moveTo(A.x, A.y);
+        if (d <= L1) {
+          c.lineTo(A.x + (B.x - A.x) * d / L1, A.y + (B.y - A.y) * d / L1);
+        } else {
+          c.lineTo(B.x, B.y);
+          const e = (d - L1) / L2;
+          c.lineTo(B.x + (C.x - B.x) * e, B.y + (C.y - B.y) * e);
+        }
+        c.stroke();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), pad = Math.max(4, g.cs * 0.03) / 2;
+      return [g.x0 - pad, g.y0 - pad, g.x0 + g.W + pad, g.y0 + g.H + pad];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: ["empty", "ticked"][Math.round(clamp(p.s, 0, 1))],
+        anchors: { topLeft: [g.x0, g.y0], bottomRight: [g.x0 + g.W, g.y0 + g.H] }
+      };
+    }
+  };
+})();
+```

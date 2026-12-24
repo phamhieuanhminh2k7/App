@@ -1,0 +1,120 @@
+=== card
+KINDS["card"] = (function(){
+  const names = ["plain", "charged", "watched"];
+  const EDGE = 14, TAGS = 3;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const wrap = (c, text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      c.font = font(z);
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && c.measureText(joined).width <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => c.measureText(t).width <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { lines, z };
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, cx = p.x, cy = p.y + h * 0.06;
+    const cw = w * 0.72, ch = cw / 1.586, L = cx - cw / 2, T = cy - ch / 2;
+    const tw = cw * 0.22, th = tw * 0.6;
+    const s = clamp(p.s, 0, 2);
+    const tags = [];
+    for (let i = 0; i < TAGS; i++) {
+      const lx = cx + [-0.12, 0.1, -0.02][i] * cw, ly = T - th / 2 - i * th * 0.6;
+      const f = ease(ramp(s, 0.1 + i * 0.22, 0.5 + i * 0.22));
+      tags.push({
+        x: lx, y: lerp(ly - h * 0.35, ly, f), tw, th,
+        a: ramp(s, 0.02, 0.12) * (1 - 0.65 * ramp(s, 1.2, 1.6))
+      });
+    }
+    const eye = { x: cx + cw * 0.3, y: p.y - h * 0.4, rw: cw * 0.22, rh: cw * 0.13, a: ramp(s, 1.2, 1.6) };
+    const bandX = L + cw * 0.1, bandY = T + ch * 0.12, bandW = cw * 0.8, bandH = ch * 0.36;
+    return { w, h, cx, cy, cw, ch, L, T, s, tags, eye, bandX, bandY, bandW, bandH };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, t = p.t || 0;
+      c.save();
+      c.lineJoin = "round";
+
+      // card body: cream outline, flat fill
+      c.strokeStyle = col.paper; c.lineWidth = EDGE * 2;
+      c.beginPath(); c.roundRect(g.L, g.T, g.cw, g.ch, 36); c.stroke();
+      c.fillStyle = col.second; c.beginPath(); c.roundRect(g.L, g.T, g.cw, g.ch, 36); c.fill();
+
+      // chip
+      c.fillStyle = col.accent;
+      c.beginPath(); c.roundRect(g.L + g.cw * 0.1, g.T + g.ch * 0.6, g.cw * 0.16, g.ch * 0.16, 10); c.fill();
+
+      // label band (light fill, ink words on it)
+      c.fillStyle = col.paper;
+      c.beginPath(); c.roundRect(g.bandX, g.bandY, g.bandW, g.bandH, 18); c.fill();
+      const f = wrap(c, p.label, Math.min(96, g.bandH * 0.5), g.bandW * 0.9, g.bandH * 0.85);
+      c.font = font(f.z);
+      c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillStyle = col.ink;
+      f.lines.forEach((line, i) => c.fillText(line, g.bandX + g.bandW / 2, g.bandY + g.bandH / 2 + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+
+      // tags: flat accent stickers, dimmed in watched
+      for (const q of g.tags) {
+        if (q.a <= 0) continue;
+        c.save(); c.globalAlpha *= q.a;
+        c.strokeStyle = col.paper; c.lineWidth = EDGE * 2;
+        c.beginPath(); c.roundRect(q.x - q.tw / 2, q.y - q.th / 2, q.tw, q.th, 12); c.stroke();
+        c.fillStyle = col.accent; c.beginPath(); c.roundRect(q.x - q.tw / 2, q.y - q.th / 2, q.tw, q.th, 12); c.fill();
+        c.fillStyle = col.ground; c.beginPath(); c.arc(q.x - q.tw / 2 + q.th * 0.3, q.y, q.th * 0.12, 0, 7); c.fill();
+        c.restore();
+      }
+
+      // eye: appears above the card and blinks
+      const e = g.eye;
+      if (e.a > 0) {
+        const blink = clamp(1 - Math.abs((t % 2.6) - 0.09) / 0.09, 0, 1);
+        const open = 1 - 0.9 * blink;
+        const k = 0.8 + 0.2 * ease(e.a);
+        c.save(); c.globalAlpha *= e.a;
+        c.translate(e.x, e.y); c.scale(k, k);
+        c.fillStyle = col.paper; c.beginPath(); c.ellipse(0, 0, e.rw, e.rh * open, 0, 0, 7); c.fill();
+        c.fillStyle = col.accent; c.beginPath(); c.ellipse(0, 0, e.rh * 0.5, e.rh * 0.5 * open, 0, 0, 7); c.fill();
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = (a, b, d, e) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, d); y1 = Math.max(y1, e); };
+      add(g.L - EDGE, g.T - EDGE, g.L + g.cw + EDGE, g.T + g.ch + EDGE);
+      for (const q of g.tags) {
+        if (q.a <= 0) continue;
+        add(q.x - q.tw / 2 - EDGE, q.y - q.th / 2 - EDGE, q.x + q.tw / 2 + EDGE, q.y + q.th / 2 + EDGE);
+      }
+      const e = g.eye;
+      if (e.a > 0) {
+        const k = 0.8 + 0.2 * ease(e.a);
+        add(e.x - e.rw * k, e.y - e.rh * k, e.x + e.rw * k, e.y + e.rh * k);
+      }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(g.s)],
+        anchors: {
+          card: [g.cx, g.cy],
+          eye: [g.eye.x, g.eye.y],
+          label: [g.bandX + g.bandW / 2, g.bandY + g.bandH / 2]
+        }
+      };
+    }
+  };
+})();

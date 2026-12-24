@@ -1,0 +1,1 @@
+[{"moment": 27, "card": "picture-sticker"}]

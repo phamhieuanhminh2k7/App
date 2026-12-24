@@ -1,0 +1,1 @@
+{"winner":"one","one_breaks":[],"two_breaks":["over 42 seconds (44.5 s)"],"one_approve":true,"two_approve":false,"why":"Same story, middle and ending; one stays within 42 seconds and adds the embarrassing refused check, while two runs over with a slower list opening."}

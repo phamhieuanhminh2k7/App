@@ -1,0 +1,1 @@
+{"needed":"He drove his crate of breeding snails to the restaurant, but he had put the breeding stock in the wrong box, so the cook served his eighty-six best breeders in garlic butter, and the whole line was gone in one service.","runs":[{"from":580,"to":580,"role":"setup"},{"from":595,"to":609,"role":"turn"},{"from":614,"to":618,"role":"payoff"}]}

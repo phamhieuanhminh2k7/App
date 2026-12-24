@@ -1,0 +1,1 @@
+{"part":"sentences","rule":"Cut every setup detail the story's payoff does not depend on, so the main event begins early and each kept line moves the story forward rather than describing people, places, or objects in passing.","same_as":null,"check":null}

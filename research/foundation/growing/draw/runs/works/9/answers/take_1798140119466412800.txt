@@ -1,0 +1,1 @@
+{"part":"placing","rule":"Set every picture, papers such as receipts included, as low in the frame as the video's main picture, so that what is visibly drawn stays well clear of the title area at the top.","check":null,"already":true}

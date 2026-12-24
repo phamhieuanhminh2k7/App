@@ -1,0 +1,1 @@
+{"rows":[{"id":"a","props":{"amount":"1000 bucks","rate":""}},{"id":"b","props":{"payment":"25 bucks","first":"20 interest","second":"5 off debt"}},{"id":"c","props":{"names":["pay 25","pay 50"],"values":["7+ years","2 years"]}},{"id":"d","props":{"amount":"1000 bucks","rate":""}}]}

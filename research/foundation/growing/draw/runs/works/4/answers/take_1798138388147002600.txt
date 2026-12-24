@@ -1,0 +1,1 @@
+{"part":"timing","rule":"When new labels such as weights come onto a picture, take the earlier ones such as price tags away at the same moment, so the viewer reads one kind of information at a time and the things pictured are not covered or crowded.","check":null,"already":false}

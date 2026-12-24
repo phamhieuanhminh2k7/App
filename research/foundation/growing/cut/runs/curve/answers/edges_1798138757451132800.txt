@@ -1,0 +1,1 @@
+{"a":{"begins":"I'd been teaching","ends":"to be checked"},"b":{"begins":"I had the","ends":"and twelve pieces"},"c":{"begins":"I called Halvorsen","ends":"and forty dollars"}}

@@ -1,0 +1,5 @@
+[
+{"moment": 16, "word": "worker", "card": "grey-man-standing", "from_word": 16, "to_word": 21, "place": "middle", "size": 0.5, "sound": null},
+{"moment": 25, "word": "salary", "card": "clay-coins", "from_word": 22, "to_word": 27, "place": "middle", "size": 0.8, "sound": null},
+{"moment": 99, "word": "sees", "card": "grey-light-bulb", "from_word": 95, "to_word": 100, "place": "middle", "size": 0.7, "sound": null}
+]

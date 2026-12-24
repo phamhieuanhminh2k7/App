@@ -1,0 +1,81 @@
+=== debtcard
+KINDS["debtcard"] = (function(){
+  const EDGE = 14;
+  const names = ["card", "interest"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(String(text == null ? "" : text)).reduce((n, k) => n + (/[mwMW@%]/.test(k) ? 0.95 : /[ilIj.,:;'!| ]/.test(k) ? 0.36 : /[A-Z]/.test(k) ? 0.8 : 0.66), 0);
+  const fit = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { lines, z };
+  };
+  const write = (c, f, z, x, y) => {
+    c.font = font(Math.round(z)); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * z * 1.1));
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, L = p.x - w / 2, T = p.y - h / 2;
+    const s = clamp(p.s, 0, 1);
+    const cw = Math.min(w * 0.7, h * 0.6 * 1.586), ch = cw / 1.586;
+    const cx = p.x - (w - cw) / 2 * (1 - ease(ramp(s, 0, 0.6)));
+    const cy = p.y - h * 0.04;
+    const label = fit(p.card_label, Math.min(96, ch * 0.2), cw * 0.66, ch * 0.2 - 24);
+    const labelH = Math.max(ch * 0.2, label.lines.length * label.z * 1.1 + 24);
+    const rate = fit(p.rate, Math.min(200, ch * 0.3), cw * 0.66, ch * 0.28);
+    const rateH = Math.max(ch * 0.3, rate.lines.length * rate.z * 1.1 + 24);
+    const grow = ease(ramp(s, 0.3, 1));
+    return {
+      w, h, L, T, s, cw, ch, cx, cy, label, labelH, rate, rateH, grow,
+      labelY: cy - ch * 0.2,
+      rateY: cy + ch * 0.22 + ch * 0.1 * (1 - grow)
+    };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      const card = () => { c.beginPath(); c.roundRect(g.cx - g.cw / 2, g.cy - g.ch / 2, g.cw, g.ch, g.cw * 0.06); };
+      const plate = (y, hgt) => { c.beginPath(); c.roundRect(g.cx - g.cw * 0.38, y - hgt / 2, g.cw * 0.76, hgt, 20); };
+      c.save();
+      c.beginPath(); c.rect(g.L, g.T, g.w, g.h); c.clip();
+      c.lineJoin = "round";
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+      card(); c.stroke();
+      c.fillStyle = col.second; card(); c.fill();
+      c.save(); card(); c.clip();
+      c.fillStyle = col.accent; c.fillRect(g.cx - g.cw / 2, g.cy + g.ch * 0.4, g.cw, g.ch * 0.1);
+      c.restore();
+      c.fillStyle = col.paper; plate(g.labelY, g.labelH); c.fill();
+      c.fillStyle = col.ink; write(c, g.label, g.label.z, g.cx, g.labelY);
+      if (g.grow > 0) {
+        c.save(); c.globalAlpha *= g.grow;
+        c.fillStyle = col.paper; plate(g.rateY, g.rateH); c.fill();
+        c.fillStyle = col.ink; write(c, g.rate, lerp(40, g.rate.z, g.grow), g.cx, g.rateY);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      const x0 = Math.max(g.L, g.cx - g.cw / 2 - EDGE), y0 = Math.max(g.T, g.cy - g.ch / 2 - EDGE);
+      const x1 = Math.min(g.L + g.w, g.cx + g.cw / 2 + EDGE), y1 = Math.min(g.T + g.h, g.cy + g.ch / 2 + EDGE);
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return { state: names[Math.round(g.s)], anchors: { card: [g.cx, g.cy], rate: [g.cx, g.rateY] } };
+    }
+  };
+})();

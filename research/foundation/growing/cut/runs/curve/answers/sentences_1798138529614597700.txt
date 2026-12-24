@@ -1,0 +1,1 @@
+{"needed":"It is her first market, she is selling snails and nobody stops; her chalkboard priced them per gram instead of per snail; she fixes it but sells only two, both to the same man.","runs":[{"from":490,"to":491,"role":"hook"},{"from":501,"to":504,"role":"setup"},{"from":526,"to":531,"role":"turn"},{"from":538,"to":544,"role":"payoff"}]}

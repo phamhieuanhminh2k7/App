@@ -1,0 +1,1 @@
+{"rows":[{"id":"a","piece":"keepjar","shows":"Trip costs 900; jar starts empty"},{"id":"b","piece":"weekjar","shows":"100 a month: 900 over nine months"},{"id":"c","piece":"cup","shows":"25 a week, about one takeaway"},{"id":"d","piece":"paysplit","shows":"Saving leaves pay before you see it"},{"id":"e","piece":"keepjar","shows":"Jar fills; trip paid by June"}]}

@@ -1,0 +1,1 @@
+{"needed":"She packed her best breeding snails into the wrong crate and drove it to the restaurant; the cook served them as garlic-butter snails, and the ending is that eighty-six of her best breeders were gone in one service.","runs":[{"from":580,"to":586,"role":"setup"},{"from":595,"to":598,"role":"turn"},{"from":604,"to":611,"role":"payoff"}]}

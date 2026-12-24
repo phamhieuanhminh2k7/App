@@ -1,0 +1,163 @@
+=== onepack
+KINDS["onepack"] = (function(){
+  const EDGE = 14, TILT = -0.07;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.95 : /[ilIj.,:;'!| ]/.test(ch) ? 0.34 : /[A-Z]/.test(ch) ? 0.74 : 0.62), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 2);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)), high: lines.length * z * 1.1 };
+  };
+  const write = (c, f, x, y) => {
+    c.font = "bold " + f.z + "px Arial"; c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2, s = clamp(p.s, 0, 1);
+    const bw = Math.min(w * 0.76, h * 0.7);
+    const bt = T + h * 0.07, bb = T + h * 0.72, H = bb - bt;
+    const lid = h * 0.045;
+
+    const nf = wrap(p.name, Math.min(120, H * 0.16), bw * 0.84 - 56, H * 0.28 - 40);
+    const name = {
+      f: nf, x: p.x, y: bt + H * 0.23,
+      w: Math.min(bw - 40, Math.max(bw * 0.56, nf.wide + 56)), h: Math.max(H * 0.18, nf.high + 40)
+    };
+
+    const pf = wrap(p.price, Math.min(84, H * 0.11), bw * 0.82 - 130, H * 0.22 - 36);
+    const tw = Math.max(bw * 0.4, pf.wide + 130), th = Math.max(H * 0.14, pf.high + 36);
+    const tagRight = Math.min(p.x + bw / 2 + 60, p.x + w / 2 - EDGE);
+    const tag = { f: pf, x: tagRight - tw / 2, y: bt + H * 0.83, w: tw, h: th };
+
+    const R = Math.min(72, h * 0.066);
+    const space = 2 * R + 2 * EDGE;
+    const room = w - 4 * EDGE - 2 * R;
+    const uf = wrap(p.unit_price, Math.min(96, h * 0.087), room - 72, h * 0.15);
+    const sw = Math.min(room, Math.max(w * 0.56, uf.wide + 72));
+    const sh = uf.high + 44;
+    const grow = ease(ramp(s, 0, 0.55));
+    const k0 = 40 / uf.z;
+    const k = lerp(k0, 1, grow);
+    const strip = {
+      f: uf, w: sw, h: sh, k,
+      x: p.x - space / 2 * grow,
+      y: lerp(bb + 2 * EDGE + 12 + sh * k0 / 2, T + h - EDGE - 4 - sh / 2, grow)
+    };
+
+    const drop = ramp(s, 0.45, 0.75);
+    const badge = {
+      x: p.x - space / 2 + sw / 2 + 2 * EDGE + R,
+      y: T + h - EDGE - 4 - Math.max(sh / 2, R) - h * 0.14 * (1 - drop * drop),
+      r: R, a: ramp(s, 0.45, 0.58)
+    };
+
+    const land = ramp(s, 0.68, 1);
+    const vf = wrap(p.verdict, Math.min(104, H * 0.14), bw * 0.82 - 70, H * 0.23 - 44);
+    const stamp = {
+      f: vf, x: p.x, y: bt + H * 0.53,
+      w: Math.min(bw * 0.86, Math.max(bw * 0.46, vf.wide + 70)), h: vf.high + 44,
+      k: 1 + 0.18 * (1 - ease(land)), a: ramp(land, 0, 0.6)
+    };
+    return { s, bw, bt, bb, H, lid, name, tag, strip, badge, stamp };
+  };
+  const sticker = (c, col, fill, path, line) => {
+    c.strokeStyle = col.paper; c.lineWidth = line || 2 * EDGE; path(); c.stroke();
+    c.fillStyle = fill; path(); c.fill();
+  };
+  const rect = (c, x, y, w, h, r) => () => { c.beginPath(); c.roundRect(x, y, w, h, r); };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      const L = p.x - g.bw / 2, R = p.x + g.bw / 2;
+      c.save();
+      c.setLineDash([]); c.lineJoin = "round"; c.lineCap = "round";
+
+      sticker(c, col, col.second, () => {
+        c.beginPath();
+        c.moveTo(L, g.bt); c.lineTo(L + g.lid, g.bt - g.lid); c.lineTo(R - g.lid, g.bt - g.lid);
+        c.lineTo(R, g.bt); c.lineTo(R, g.bb); c.lineTo(L, g.bb); c.closePath();
+      });
+      c.fillStyle = col.third;
+      c.beginPath(); c.moveTo(L, g.bt); c.lineTo(L + g.lid, g.bt - g.lid); c.lineTo(R - g.lid, g.bt - g.lid); c.lineTo(R, g.bt); c.closePath(); c.fill();
+
+      const n = g.name;
+      c.fillStyle = col.paper; rect(c, n.x - n.w / 2, n.y - n.h / 2, n.w, n.h, 26)(); c.fill();
+      c.fillStyle = col.ink; write(c, n.f, n.x, n.y);
+
+      const t = g.tag, a = t.x - t.w / 2, b = t.x + t.w / 2;
+      sticker(c, col, col.accent, () => {
+        c.beginPath();
+        c.moveTo(a, t.y); c.lineTo(a + 54, t.y - t.h / 2); c.lineTo(b, t.y - t.h / 2);
+        c.lineTo(b, t.y + t.h / 2); c.lineTo(a + 54, t.y + t.h / 2); c.closePath();
+      });
+      c.fillStyle = col.paper; c.beginPath(); c.arc(a + 44, t.y, 12, 0, Math.PI * 2); c.fill();
+      c.fillStyle = col.ink; write(c, t.f, t.x + 27, t.y);
+
+      const v = g.stamp;
+      if (v.a > 0) {
+        c.save(); c.globalAlpha *= v.a;
+        c.translate(v.x, v.y); c.rotate(TILT); c.scale(v.k, v.k);
+        sticker(c, col, col.paper, rect(c, -v.w / 2, -v.h / 2, v.w, v.h, 20));
+        c.strokeStyle = col.ink; c.lineWidth = 7;
+        rect(c, -v.w / 2 + 10, -v.h / 2 + 10, v.w - 20, v.h - 20, 12)(); c.stroke();
+        c.fillStyle = col.ink; write(c, v.f, 0, 0);
+        c.restore();
+      }
+
+      const q = g.strip;
+      c.save();
+      c.translate(q.x, q.y); c.scale(q.k, q.k);
+      sticker(c, col, col.paper, rect(c, -q.w / 2, -q.h / 2, q.w, q.h, 22), 2 * EDGE / q.k);
+      c.fillStyle = col.ink; write(c, q.f, 0, 0);
+      c.restore();
+
+      const m = g.badge;
+      if (m.a > 0) {
+        const r = m.r;
+        c.save(); c.globalAlpha *= m.a;
+        sticker(c, col, col.accent, () => { c.beginPath(); c.arc(m.x, m.y, r, 0, Math.PI * 2); });
+        c.strokeStyle = col.ink; c.lineWidth = r * 0.22;
+        c.beginPath();
+        if (Number(p.good) === 1) {
+          c.moveTo(m.x - r * 0.5, m.y + r * 0.02); c.lineTo(m.x - r * 0.12, m.y + r * 0.38); c.lineTo(m.x + r * 0.52, m.y - r * 0.34);
+        } else {
+          c.moveTo(m.x - r * 0.38, m.y - r * 0.38); c.lineTo(m.x + r * 0.38, m.y + r * 0.38);
+          c.moveTo(m.x + r * 0.38, m.y - r * 0.38); c.lineTo(m.x - r * 0.38, m.y + r * 0.38);
+        }
+        c.stroke();
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = p.x - g.bw / 2 - EDGE, x1 = p.x + g.bw / 2 + EDGE, y0 = g.bt - g.lid - EDGE, y1 = g.bb + EDGE;
+      const add = (x, y, hw, hh) => { x0 = Math.min(x0, x - hw); y0 = Math.min(y0, y - hh); x1 = Math.max(x1, x + hw); y1 = Math.max(y1, y + hh); };
+      const t = g.tag, q = g.strip, m = g.badge, v = g.stamp;
+      add(t.x, t.y, t.w / 2 + EDGE, t.h / 2 + EDGE);
+      add(q.x, q.y, q.w * q.k / 2 + EDGE, q.h * q.k / 2 + EDGE);
+      if (m.a > 0) add(m.x, m.y, m.r + EDGE, m.r + EDGE);
+      if (v.a > 0) {
+        const hw = (v.w / 2 + EDGE) * v.k, hh = (v.h / 2 + EDGE) * v.k, cs = Math.cos(TILT), sn = Math.abs(Math.sin(TILT));
+        add(v.x, v.y, hw * cs + hh * sn, hw * sn + hh * cs);
+      }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return { state: g.s < 0.5 ? "shown" : "judged", anchors: { box: [p.x, g.bt], name: [g.name.x, g.name.y], price: [g.tag.x, g.tag.y], unit_price: [g.strip.x, g.strip.y], mark: [g.badge.x, g.badge.y], verdict: [g.stamp.x, g.stamp.y] } };
+    }
+  };
+})();

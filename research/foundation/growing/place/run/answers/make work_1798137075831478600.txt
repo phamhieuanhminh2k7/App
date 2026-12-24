@@ -1,0 +1,7 @@
+[
+{"moment": 3, "word": "computer", "card": "clay-desk-with-computer", "from_word": 2, "to_word": 7, "place": "middle", "size": 0.6, "sound": null},
+{"moment": 21, "card": "counting-number", "from_word": 21, "to_word": 24, "place": "middle", "size": 0.6, "sound": "sound-pencil-writing"},
+{"moment": 36, "card": "clay-brain", "from_word": 35, "to_word": 44, "place": "middle", "size": 0.55, "sound": null},
+{"moment": 60, "card": "clay-man-casual", "from_word": 59, "to_word": 65, "place": "middle-right", "size": 0.45, "sound": null},
+{"moment": 98, "card": "grey-group-of-three", "from_word": 90, "to_word": 99, "place": "middle", "size": 0.75, "sound": null}
+]

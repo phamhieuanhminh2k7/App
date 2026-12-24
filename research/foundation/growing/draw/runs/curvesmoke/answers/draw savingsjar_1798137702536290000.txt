@@ -1,0 +1,104 @@
+=== savingsjar
+KINDS["savingsjar"] = (function(){
+  const K = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp3 = (s, v) => { s = clamp(s, 0, v.length - 1); const i = Math.floor(s), j = Math.min(i + 1, v.length - 1); return v[i] + (v[j] - v[i]) * (s - i); };
+  const ease = q => q * q * (3 - 2 * q);
+  const hash = i => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
+  const mctx = (typeof document !== "undefined") ? document.createElement("canvas").getContext("2d") : null;
+  const measure = (text, size) => {
+    if (mctx) { mctx.font = "bold " + size + "px Arial"; return mctx.measureText(text).width; }
+    return String(text).length * size * 0.6;
+  };
+  const wrap = (text, size, maxW) => {
+    const words = String(text).split(/\s+/).filter(Boolean);
+    const lines = []; let cur = "";
+    for (const w of words) {
+      const trial = cur ? cur + " " + w : w;
+      if (measure(trial, size) <= maxW) cur = trial;
+      else { if (cur) lines.push(cur); cur = w; }
+    }
+    if (cur) lines.push(cur);
+    return { lines, ok: lines.every(l => measure(l, size) <= maxW) };
+  };
+  const layout = (text, maxW) => {
+    let best = null;
+    for (let size = 80; size >= 40; size -= 8) {
+      const r = wrap(text, size, maxW);
+      best = { size, lines: r.lines };
+      if (r.ok && r.lines.length <= 2) return best;
+    }
+    return best;
+  };
+  const widest = L => L.lines.reduce((m, l) => Math.max(m, measure(l, L.size)), 0);
+  const geo = p => {
+    const W = Math.min(p.w * 0.5, 520), H = p.h * 0.5, top = p.y - p.h * 0.28, bot = top + H;
+    const rimH = 36, bodyTop = top + rimH, bodyH = bot - bodyTop, coinR = W * 0.075;
+    const monthL = layout(p.month || "", p.w * 0.9);
+    const savedL = layout((p.saved || "") + " saved", p.w * 0.9);
+    const monthTop = p.y - p.h * 0.5;
+    const savedH = savedL.lines.length * savedL.size * 1.2;
+    const savedTop = p.y + p.h * 0.5 - 20 - savedH;
+    return { W, H, top, bot, rimH, bodyTop, bodyH, coinR, monthL, savedL, monthTop, savedTop, savedH,
+             monthW: widest(monthL), savedW: widest(savedL) };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, s = p.s || 0;
+      const L = lerp3(s, [0, 0.5, 1]);
+      const bx = p.x - g.W / 2, by = g.bodyTop, bh = g.bodyH, r = g.W * 0.22;
+      c.save();
+      // glass body
+      c.save(); c.globalAlpha *= 0.18; c.fillStyle = col.paper;
+      c.beginPath(); c.roundRect(bx, by, g.W, bh, r); c.fill(); c.restore();
+      // liquid, clipped to the body
+      const fillH = bh * L;
+      c.save();
+      c.beginPath(); c.roundRect(bx, by, g.W, bh, r); c.clip();
+      c.save(); c.globalAlpha *= 0.85; c.fillStyle = col.accent;
+      c.fillRect(bx, by + bh - fillH, g.W, fillH); c.restore();
+      c.restore();
+      // coins: each drops in from above the rim and settles in rows at the bottom
+      for (let i = 0; i < K; i++) {
+        const q = clamp(s * K / 2 - i, 0, 1);
+        if (q <= 0) continue;
+        const e = ease(q), a = clamp(q * 3, 0, 1);
+        const row = Math.floor(i / 3);
+        const cx = p.x + (hash(i) - 0.5) * (g.W - 2 * g.coinR) * 0.5;
+        const restY = by + bh - g.coinR * 1.2 - row * g.coinR * 1.7;
+        const startY = g.top - g.coinR * 1.2;
+        const y = startY + (restY - startY) * e;
+        c.save(); c.globalAlpha *= a; c.fillStyle = col.second; c.strokeStyle = col.paper; c.lineWidth = 6;
+        c.beginPath(); c.arc(cx, y, g.coinR, 0, 7); c.fill(); c.stroke(); c.restore();
+      }
+      // jar outline and rim
+      c.save(); c.strokeStyle = col.paper; c.lineWidth = 10;
+      c.beginPath(); c.roundRect(bx, by, g.W, bh, r); c.stroke();
+      c.fillStyle = col.paper; c.beginPath(); c.roundRect(p.x - g.W * 0.54, g.top, g.W * 1.08, g.rimH, 12); c.fill();
+      c.restore();
+      // month label at top
+      c.save(); c.fillStyle = col.paper; c.textAlign = "center"; c.textBaseline = "top";
+      c.font = "bold " + g.monthL.size + "px Arial";
+      g.monthL.lines.forEach((ln, i) => c.fillText(ln, p.x, g.monthTop + i * g.monthL.size * 1.2));
+      c.restore();
+      // saved amount label below jar
+      c.save(); c.fillStyle = col.accent; c.textAlign = "center"; c.textBaseline = "top";
+      c.font = "bold " + g.savedL.size + "px Arial";
+      g.savedL.lines.forEach((ln, i) => c.fillText(ln, p.x, g.savedTop + i * g.savedL.size * 1.2));
+      c.restore();
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      const half = Math.max(g.W * 0.54, g.monthW / 2, g.savedW / 2) + 10;
+      return [p.x - half, g.monthTop, p.x + half, g.savedTop + g.savedH];
+    },
+    report(p) {
+      const g = geo(p), s = p.s || 0;
+      const L = lerp3(s, [0, 0.5, 1]);
+      const names = ["empty", "half", "full"];
+      return { state: names[Math.round(clamp(s, 0, 2))],
+               anchors: { rim: [p.x, g.top], level: [p.x, g.bot - g.bodyH * L] } };
+    }
+  };
+})();

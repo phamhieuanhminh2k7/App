@@ -1,0 +1,1 @@
+{"story":"He cuts 212 cedar boards using inches as centimeters, ruining them.","why":"His own unit mistake caused the biggest real loss, about $2,340.","ranges":[[216,250],[277,281],[450,481]]}

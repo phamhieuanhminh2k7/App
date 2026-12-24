@@ -1,0 +1,1 @@
+{"part":"drawing","rule":"Draw every piece in flat colours with no shading, gradients, or shiny highlights, and outline each piece with one thick cream line all around it, like a sticker.","check":null,"already":false}

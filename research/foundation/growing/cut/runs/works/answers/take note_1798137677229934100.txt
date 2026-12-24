@@ -1,0 +1,1 @@
+{"part":"moment","rule":"Choose a story in which the person whose mistake caused the events is heard admitting it in their own words, not one where the cause goes unacknowledged.","same_as":null,"check":null}

@@ -1,0 +1,139 @@
+=== paycard
+KINDS["paycard"] = (function(){
+  const names = ["alone", "loaded", "silent"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const EDGE = 14;
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.92 : /[ilIj.,:;'!| ]/.test(ch) ? 0.31 : /[A-Z]/.test(ch) ? 0.73 : 0.6), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)) };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, L = p.x - w / 2, T = p.y - h / 2;
+    const s = clamp(p.s, 0, 2);
+    const tags = Array.isArray(p.tags) ? p.tags : [];
+    const n = tags.length;
+    const cw = w * 0.62, ch = h * 0.5, cx = p.x, cy = p.y - h * 0.04;
+    const sag = 0.035 * ease(ramp(s, 1, 1.6)) * ch;
+    const eyes = 1 - ease(ramp(s, 1.6, 2));
+    const cardTop = cy - ch / 2, cardBot = cy + ch / 2;
+    const slot = i => {
+      const span = cw * 0.8, step = n > 1 ? span / (n - 1) : 0;
+      return cx - span / 2 + i * step;
+    };
+    const tagW = Math.min(cw * 0.36, 260), tagH = Math.min(h * 0.07, 120);
+    const tagEnd = cardTop + ch * 0.2;
+    const tagsOut = tags.map((label, i) => {
+      const k = n > 0 ? i / Math.max(1, n) : 0;
+      const dropStart = 0.15 + k * 0.5;
+      const drop = ramp(s, dropStart, dropStart + 0.35);
+      const fall = ease(drop);
+      const y = lerp(T + h * 0.02, tagEnd - tagH / 2, fall);
+      const x = slot(i);
+      const fz = Math.min(64, tagH * 0.5);
+      const f = wrap(label, fz, tagW - 30, tagH - 14);
+      return { label, x, y, drop, w: tagW, h: tagH, f };
+    });
+    const note = wrap(p.note, Math.min(72, h * 0.06), w * 0.9, h * 0.1);
+    return { w, h, L, T, s, n, cw, ch, cx, cy, sag, eyes, cardTop, cardBot, tagsOut, note, noteY: T + h * 0.9, cardCorner: cw * 0.06 };
+  };
+  const cardPath = (c, g, sag) => {
+    const x0 = g.cx - g.cw / 2, x1 = g.cx + g.cw / 2, y0 = g.cardTop + sag, y1 = g.cardBot + sag, r = g.cardCorner;
+    c.beginPath(); c.roundRect(x0, y0, x1 - x0, y1 - y0, r);
+  };
+  const tagPath = (c, q) => {
+    const x0 = q.x - q.w / 2, x1 = q.x + q.w / 2, y0 = q.y, y1 = q.y + q.h;
+    c.beginPath(); c.moveTo(x0 + 26, y0); c.lineTo(x1 - 26, y0); c.lineTo(x1, y0 + 26);
+    c.lineTo(x1, y1); c.lineTo(x0, y1); c.lineTo(x0, y0 + 26); c.closePath();
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, s = g.s;
+      c.save();
+      c.setLineDash([]); c.lineCap = "round"; c.lineJoin = "round";
+
+      const sag = g.sag;
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+      cardPath(c, g, sag); c.stroke();
+      c.fillStyle = col.second; cardPath(c, g, sag); c.fill();
+
+      const eyeOpen = g.eyes;
+      const ey = g.cy + sag - g.ch * 0.12, ex = g.cw * 0.2, er = g.cw * 0.06;
+      c.fillStyle = col.ink;
+      for (const d of [-1, 1]) {
+        const x = g.cx + d * ex;
+        if (eyeOpen > 0.05) {
+          c.beginPath(); c.arc(x, ey, er, 0, 7); c.fill();
+        } else {
+          c.strokeStyle = col.ink; c.lineWidth = 10;
+          c.beginPath(); c.moveTo(x - er, ey); c.lineTo(x + er, ey); c.stroke();
+        }
+      }
+      if (eyeOpen > 0.05) {
+        c.globalAlpha *= 1;
+      }
+      c.strokeStyle = col.ink; c.lineWidth = 10;
+      c.beginPath();
+      const mouthY = g.cy + sag + g.ch * 0.18;
+      c.moveTo(g.cx - g.cw * 0.12, mouthY); c.quadraticCurveTo(g.cx, mouthY + g.ch * 0.05, g.cx + g.cw * 0.12, mouthY);
+      c.stroke();
+
+      for (const q of g.tagsOut) {
+        if (q.drop <= 0) continue;
+        const alpha = ramp(q.drop, 0, 0.3);
+        c.save(); c.globalAlpha *= alpha;
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+        tagPath(c, q); c.stroke();
+        c.fillStyle = col.accent; tagPath(c, q); c.fill();
+        c.fillStyle = col.ink; write(c, q.f, q.x, q.y + q.h / 2);
+        c.restore();
+      }
+
+      const noteA = ramp(s, 1.9, 2.3);
+      if (noteA > 0) {
+        c.save(); c.globalAlpha *= noteA;
+        c.fillStyle = col.paper; write(c, g.note, g.p ? 0 : g.cx, g.noteY);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), pts = [];
+      const add = (x0, y0, x1, y1) => pts.push([x0, y0], [x1, y1]);
+      const sag = g.sag;
+      add(g.cx - g.cw / 2 - EDGE, g.cardTop + sag - EDGE, g.cx + g.cw / 2 + EDGE, g.cardBot + sag + EDGE);
+      for (const q of g.tagsOut) {
+        if (q.drop <= 0) continue;
+        add(q.x - q.w / 2 - EDGE, q.y - EDGE, q.x + q.w / 2 + EDGE, q.y + q.h + EDGE);
+      }
+      if (g.note.lines.length && ramp(g.s, 1.9, 2.3) > 0) {
+        const nh = g.note.lines.length * g.note.z * 1.1;
+        add(g.cx - g.note.wide / 2, g.noteY - nh / 2, g.cx + g.note.wide / 2, g.noteY + nh / 2);
+      }
+      const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+      return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    },
+    report(p) {
+      const g = geo(p);
+      return { state: names[Math.round(g.s)], anchors: { card: [g.cx, g.cy], tags: g.tagsOut.map(q => [q.x, q.y + q.h / 2]), note: [g.cx, g.noteY] } };
+    }
+  };
+})();

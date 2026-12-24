@@ -1,0 +1,109 @@
+=== paysplit
+KINDS["paysplit"] = (function(){
+  const names = ["whole", "taken", "left"];
+  const EDGE = 14, R = 24;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const rgb = hex => { let h = String(hex).replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const mix = (a, b, v) => { const x = rgb(a), y = rgb(b); return "rgb(" + x.map((n, i) => Math.round(lerp(n, y[i], v))).join(",") + ")"; };
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.95 : /[ilIj.,:;'!| ]/.test(ch) ? 0.34 : /[A-Z]/.test(ch) ? 0.74 : 0.62), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 2);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)), high: lines.length * z * 1.1 };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, s = clamp(p.s, 0, 2);
+    const bw = Math.min(w * 0.6, h * 0.56);
+    const bh = Math.min(h * 0.8, bw * 2.6);
+    const rise = h * 0.07 * (1 - ease(ramp(s, 0, 0.35)));
+    const split = ease(ramp(s, 0.6, 1.3));
+    const gap = bh * 0.05 * split;
+    const dx = Math.min(bw * 0.3, (w - bw) / 2 - EDGE * 4) * split;
+    const top0 = p.y - bh / 2 - gap / 2 + rise;
+    const bigH = bh * 0.78, smH = bh - bigH;
+    const big = { l: p.x - bw / 2 - dx, t: top0, w: bw, h: bigH, cx: p.x - dx, cy: top0 + bigH / 2 };
+    const small = { l: p.x - bw / 2, t: top0 + bigH + gap, w: bw, h: smH, cx: p.x, cy: top0 + bigH + gap + smH / 2 };
+    const amount = {
+      f: wrap(p.payment, Math.min(200, bw * 0.3), bw * 0.8, bh * 0.4),
+      a: 1 - ramp(s, 0.5, 1),
+      x: p.x, y: top0 + bh * 0.42 - h * 0.08 * ramp(s, 0.5, 1)
+    };
+    const first = { f: wrap(p.first, Math.min(88, bh * 0.1), bw * 0.66, bigH * 0.5), a: ramp(s, 0.9, 1.4), k: 1 };
+    first.w = Math.min(bw * 0.8, first.f.wide + 60);
+    first.h = first.f.high + 40;
+    const second = { f: wrap(p.second, Math.min(110, bw * 0.2), bw * 0.8, smH * 0.5), a: ramp(s, 1.4, 1.9), k: lerp(0.7, 1, ease(ramp(s, 1.4, 2))) };
+    second.w = Math.min(bw * 0.86, second.f.wide + 60);
+    second.h = second.f.high + 36;
+    return { s, bw, bh, top0, gap, dx, big, small, amount, first, second };
+  };
+  const chip = (c, col, x, y, w, h, f, a, k) => {
+    if (a <= 0) return;
+    c.save(); c.globalAlpha *= a; c.translate(x, y); c.scale(k, k);
+    c.fillStyle = col.paper; c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, 22); c.fill();
+    c.fillStyle = col.ink; write(c, f, 0, 0);
+    c.restore();
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      c.save();
+      c.setLineDash([]); c.lineJoin = "round"; c.lineCap = "round";
+
+      const parts = [g.big, g.small];
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+      for (const b of parts) { c.beginPath(); c.roundRect(b.l, b.t, b.w, b.h, R); c.stroke(); }
+      c.fillStyle = mix(col.paper, col.second, ease(ramp(g.s, 0.6, 1.1)));
+      c.beginPath(); c.roundRect(g.big.l, g.big.t, g.big.w, g.big.h, R); c.fill();
+      c.fillStyle = mix(col.paper, col.accent, ease(ramp(g.s, 1.5, 2)));
+      c.beginPath(); c.roundRect(g.small.l, g.small.t, g.small.w, g.small.h, R); c.fill();
+
+      const a = g.amount;
+      if (a.a > 0) {
+        c.save(); c.globalAlpha *= a.a;
+        c.fillStyle = col.ink; write(c, a.f, a.x, a.y);
+        c.restore();
+      }
+      chip(c, col, g.big.cx, g.big.cy, g.first.w, g.first.h, g.first.f, g.first.a, g.first.k);
+      chip(c, col, g.small.cx, g.small.cy, g.second.w, g.second.h, g.second.f, g.second.a, g.second.k);
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = g.big.l - EDGE, y0 = g.top0 - EDGE, x1 = g.small.l + g.bw + EDGE, y1 = g.small.t + g.small.h + EDGE;
+      const add = (x, y, hw, hh) => { x0 = Math.min(x0, x - hw); y0 = Math.min(y0, y - hh); x1 = Math.max(x1, x + hw); y1 = Math.max(y1, y + hh); };
+      if (g.amount.a > 0) add(g.amount.x, g.amount.y, g.amount.f.wide / 2, g.amount.f.high / 2);
+      if (g.first.a > 0) add(g.big.cx, g.big.cy, g.first.w / 2, g.first.h / 2);
+      if (g.second.a > 0) add(g.small.cx, g.small.cy, (g.second.w / 2) * g.second.k, (g.second.h / 2) * g.second.k);
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(g.s)],
+        anchors: {
+          block: [p.x, g.top0 + g.bh / 2],
+          payment: [p.x, g.amount.y],
+          first: [g.big.cx, g.big.cy],
+          second: [g.small.cx, g.small.cy]
+        }
+      };
+    }
+  };
+})();

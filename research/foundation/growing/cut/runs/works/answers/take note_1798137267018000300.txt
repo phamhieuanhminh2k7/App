@@ -1,0 +1,1 @@
+{"part":"moment","rule":"Choose the story in which the speaker's mistake has the greatest real cost to someone, not the one that is merely funny or harmless.","same_as":null,"check":null}

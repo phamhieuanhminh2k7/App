@@ -1,0 +1,144 @@
+=== jarsave
+KINDS["jarsave"] = (function(){
+  const EST = 0.56;
+  const N = 10;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lineW = (s, size) => String(s).length * size * EST;
+  const wrap = (text, size, maxW) => {
+    const words = String(text).split(/\s+/).filter(Boolean);
+    const lines = [];
+    let cur = "";
+    for (const w of words) {
+      const t = cur ? cur + " " + w : w;
+      if (!cur || lineW(t, size) <= maxW) cur = t;
+      else { lines.push(cur); cur = w; }
+    }
+    if (cur) lines.push(cur);
+    return lines.length ? lines : [""];
+  };
+  const block = (text, cx, top, maxW, maxH) => {
+    let size = 40, lines = wrap(text, 40, maxW);
+    for (let s = 84; s >= 40; s -= 4) {
+      const ls = wrap(text, s, maxW);
+      if (ls.length * s * 1.2 <= maxH) { size = s; lines = ls; break; }
+    }
+    const lh = size * 1.2;
+    let width = 0;
+    for (const l of lines) width = Math.max(width, lineW(l, size));
+    return { size, lines, lh, cx, top, width, bottom: top + lines.length * lh };
+  };
+  const lay = p => {
+    const T = p.y - p.h / 2, H = p.h, w = p.w;
+    const cupW = w * 0.15, cupH = H * 0.28, cupTop = T + H * 0.08;
+    const cupXs = [p.x - w * 0.32, p.x - w * 0.12];
+    const jarW = Math.min(w * 0.42, 400), jarH = H * 0.7;
+    const jarX = p.x + w * 0.22, jarTop = T + H * 0.1, jarBottom = jarTop + jarH;
+    const coinR = jarW * 0.09, step = coinR * 1.7, pad = jarW * 0.08;
+    const baseY = jarBottom - pad - coinR, startY = jarTop - coinR * 2;
+    return {
+      T, H, w, cupW, cupH, cupTop, cupXs, jarW, jarH, jarX, jarTop, jarBottom,
+      coinR, step, baseY, startY,
+      cupsLabel: block(String(p.skipped) + " cups skipped each week", p.x - w * 0.26, T + H * 0.42, w * 0.44, H * 0.2),
+      jarLabel: block(String(p.saved) + " saved by December", p.x, T + H * 0.84, w * 0.9, H * 0.15)
+    };
+  };
+  const progress = p => ({
+    k: clamp((p.s - 0.8) / 1.2, 0, 1),
+    a: clamp((p.s - 1.5) * 2, 0, 1)
+  });
+  const cupPath = (c, cx, top, cw, ch) => {
+    c.beginPath();
+    c.moveTo(cx - cw / 2, top);
+    c.lineTo(cx + cw / 2, top);
+    c.lineTo(cx + cw * 0.39, top + ch);
+    c.lineTo(cx - cw * 0.39, top + ch);
+    c.closePath();
+  };
+  const drawBlock = (c, b, alpha) => {
+    if (alpha <= 0) return;
+    c.save();
+    c.globalAlpha *= alpha;
+    c.font = "bold " + b.size + "px Arial";
+    c.textAlign = "center";
+    c.textBaseline = "top";
+    b.lines.forEach((l, i) => c.fillText(l, b.cx, b.top + i * b.lh));
+    c.restore();
+  };
+  return {
+    draw(c, p, kit) {
+      const L = lay(p), col = p.col, { k, a } = progress(p);
+      c.save();
+      c.lineCap = "round";
+      // cups, crossed out
+      for (const cx of L.cupXs) {
+        c.strokeStyle = col.paper;
+        c.lineWidth = 10;
+        cupPath(c, cx, L.cupTop, L.cupW, L.cupH);
+        c.stroke();
+        c.beginPath();
+        c.arc(cx + L.cupW / 2, L.cupTop + L.cupH * 0.3, L.cupH * 0.15, -Math.PI / 2, Math.PI / 2);
+        c.stroke();
+        const cy = L.cupTop + L.cupH * 0.5, aa = L.cupW * 0.26;
+        c.strokeStyle = col.accent;
+        c.lineWidth = 16;
+        c.beginPath();
+        c.moveTo(cx - aa, cy - aa); c.lineTo(cx + aa, cy + aa);
+        c.moveTo(cx + aa, cy - aa); c.lineTo(cx - aa, cy + aa);
+        c.stroke();
+      }
+      // jar
+      const jw = L.jarW, jx = L.jarX, jt = L.jarTop, jh = L.jarH;
+      c.fillStyle = "rgba(255,255,255,0.08)";
+      c.beginPath(); c.roundRect(jx - jw / 2, jt, jw, jh, jw * 0.16); c.fill();
+      c.strokeStyle = col.paper; c.lineWidth = 10;
+      c.beginPath(); c.roundRect(jx - jw / 2, jt, jw, jh, jw * 0.16); c.stroke();
+      // coins dropping one at a time
+      for (let i = 0; i < N; i++) {
+        const e = clamp(k * N - i, 0, 1);
+        if (e <= 0) continue;
+        const row = Math.floor(i / 2), side = i % 2 ? 1 : -1;
+        const x = jx + side * jw * 0.18;
+        const restY = L.baseY - row * L.step;
+        const y = L.startY + (restY - L.startY) * e * e;
+        c.save();
+        c.globalAlpha *= clamp(e * 3, 0, 1);
+        c.fillStyle = col.accent; c.strokeStyle = col.ink; c.lineWidth = 4;
+        c.beginPath(); c.arc(x, y, L.coinR, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.restore();
+      }
+      // level marker rising with the coins
+      const ly = L.baseY - k * 4 * L.step;
+      c.strokeStyle = col.accent; c.lineWidth = 8;
+      c.beginPath(); c.moveTo(jx + jw / 2 + 8, ly); c.lineTo(jx + jw / 2 + 40, ly); c.stroke();
+      // labels
+      drawBlock(c, L.cupsLabel, 1);
+      drawBlock(c, L.jarLabel, a);
+      c.restore();
+    },
+    box(p) {
+      const L = lay(p), { k, a } = progress(p);
+      let x0 = Math.min(L.cupXs[0] - L.cupW / 2, L.cupsLabel.cx - L.cupsLabel.width / 2);
+      let x1 = Math.max(L.jarX + L.jarW / 2 + 40, L.cupsLabel.cx + L.cupsLabel.width / 2);
+      let y1 = Math.max(L.jarBottom, L.cupsLabel.bottom);
+      if (a > 0) {
+        x0 = Math.min(x0, L.jarLabel.cx - L.jarLabel.width / 2);
+        x1 = Math.max(x1, L.jarLabel.cx + L.jarLabel.width / 2);
+        y1 = Math.max(y1, L.jarLabel.bottom);
+      }
+      const y0 = k > 0 ? Math.min(L.cupTop, L.startY - L.coinR) : L.cupTop;
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const L = lay(p), { k } = progress(p);
+      const names = ["cups", "coins", "full"];
+      return {
+        state: names[Math.round(clamp(p.s, 0, 2))],
+        anchors: {
+          jarTop: [L.jarX, L.jarTop],
+          level: [L.jarX, L.baseY - k * 4 * L.step],
+          cupTop: [L.cupXs[0], L.cupTop]
+        }
+      };
+    }
+  };
+})();

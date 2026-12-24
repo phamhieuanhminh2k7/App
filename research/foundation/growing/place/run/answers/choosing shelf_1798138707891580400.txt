@@ -1,0 +1,1 @@
+[{"moment": 12, "card": "grey-light-bulb", "sound": null}, {"moment": 35, "card": "none", "need": "wearable listening device", "sound": null}, {"moment": 66, "card": "grey-man-standing", "sound": null}, {"moment": 92, "card": "grey-light-bulb", "sound": null}]

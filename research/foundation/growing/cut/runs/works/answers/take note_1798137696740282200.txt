@@ -1,0 +1,1 @@
+{"part":"sentences","rule":"Before any line that gives a time, count, or other figure, keep the line that shows what the figure measures actually happening, so the viewer knows what the number refers to.","same_as":null,"check":null}

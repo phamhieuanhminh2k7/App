@@ -1,0 +1,1 @@
+{"part":"drawing","rule":"When a jar fills up, show it as a plain flat colour rising inside the jar, with no coins, objects, or piles drawn falling into or stacked inside it.","check":null,"already":false}

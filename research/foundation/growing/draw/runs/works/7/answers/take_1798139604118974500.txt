@@ -1,0 +1,1 @@
+{"part":"timing","rule":"When a picture comes back at the end of the video, keep it on screen calmly for a good few seconds, long enough for the viewer to really look at it again.","check":null,"already":false}

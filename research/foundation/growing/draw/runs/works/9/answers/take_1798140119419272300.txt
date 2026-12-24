@@ -1,0 +1,1 @@
+{"part":"timing","rule":"Let every picture, including the brief supporting ones in the middle of the video, stay on screen long enough to be looked at calmly, so none goes by before the viewer has really taken it in.","check":null,"already":true}

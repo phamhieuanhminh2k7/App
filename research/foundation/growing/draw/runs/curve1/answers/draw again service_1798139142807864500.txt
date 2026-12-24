@@ -1,0 +1,119 @@
+=== service
+KINDS["service"] = (function(){
+  const names = ["listed", "priced", "struck", "kept"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.92 : /[ilIj.,:;'!| ]/.test(ch) ? 0.31 : /[A-Z]/.test(ch) ? 0.73 : 0.6), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)) };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2, s = clamp(p.s, 0, 3), t = p.t || 0;
+    const tw = w * 0.84, th = h * 0.36;
+    const tx = p.x + (1 - ease(ramp(s, 0, 0.5))) * w * 0.06, ty = T + h * 0.3;
+    const name = wrap(p.name, Math.min(110, h * 0.1), tw - 80, th - 60);
+    const pw = Math.min(w * 0.3, 240);
+    const price = wrap(p.price, Math.min(120, h * 0.09), pw - 40, 1e9);
+    const ph = Math.max(Math.min(h * 0.14, 160), price.lines.length * price.z * 1.1 + 70);
+    const px = tx + tw / 2 - pw / 2 - 60, py = ty - 24 - ph;
+    const ang = lerp(1.3, -0.1, ease(ramp(s, 0.5, 1))) + 0.02 * Math.sin(t * 2.2) * ramp(s, 1, 1.2);
+    const tagA = ramp(s, 0.4, 0.7);
+    const strike = ramp(s, 1.5, 2);
+    const saved = wrap(p.saved, Math.min(110, h * 0.1), w * 0.7, h * 0.14 - 30);
+    const pwid = Math.min(w * 0.8, saved.wide + 60), ph2 = saved.lines.length * saved.z * 1.1 + 30;
+    const sv = ease(ramp(s, 2.4, 3)), savedA = ramp(s, 2.3, 2.7);
+    const sy = ty + th + 60 + (1 - sv) * h * 0.08 + ph2 / 2;
+    return { w, h, s, tw, th, tx, ty, name, pw, ph, px, py, price, ang, tagA, strike, saved, pwid, ph2, sy, savedA };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      const tl = g.tx - g.tw / 2, y = g.ty + g.th / 2;
+      c.save();
+      c.lineJoin = "round"; c.lineCap = "round";
+
+      // tile
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+      rr(c, tl, g.ty, g.tw, g.th, 28); c.stroke();
+      c.fillStyle = col.paper; rr(c, tl, g.ty, g.tw, g.th, 28); c.fill();
+      c.fillStyle = col.ink; write(c, g.name, g.tx, y);
+
+      // strike line
+      if (g.strike > 0) {
+        c.strokeStyle = col.accent; c.lineWidth = Math.max(12, g.th * 0.07);
+        c.beginPath(); c.moveTo(tl - 20, y); c.lineTo(tl - 20 + (g.tw + 40) * g.strike, y); c.stroke();
+      }
+
+      // price tag swinging on
+      if (g.tagA > 0) {
+        c.save(); c.globalAlpha *= g.tagA;
+        c.translate(g.px, g.py); c.rotate(g.ang);
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+        rr(c, -g.pw / 2, 0, g.pw, g.ph, 18); c.stroke();
+        c.fillStyle = col.paper; rr(c, -g.pw / 2, 0, g.pw, g.ph, 18); c.fill();
+        c.fillStyle = col.ink; c.beginPath(); c.arc(0, 26, 11, 0, 7); c.fill();
+        c.fillStyle = col.ink; write(c, g.price, 0, 44 + (g.ph - 44) / 2);
+        c.restore();
+      }
+
+      // saved amount rising beneath the tile
+      if (g.savedA > 0) {
+        c.save(); c.globalAlpha *= g.savedA;
+        c.translate(p.x, g.sy);
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+        rr(c, -g.pwid / 2, -g.ph2 / 2, g.pwid, g.ph2, 22); c.stroke();
+        c.fillStyle = col.paper; rr(c, -g.pwid / 2, -g.ph2 / 2, g.pwid, g.ph2, 22); c.fill();
+        c.fillStyle = col.ink; write(c, g.saved, 0, 0);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), tl = g.tx - g.tw / 2, pts = [];
+      const add = (x, y) => pts.push([x, y]);
+      add(tl - 40, g.ty - 40); add(tl + g.tw + 40, g.ty + g.th + 40);
+      if (g.tagA > 0) {
+        const cs = Math.cos(g.ang), sn = Math.sin(g.ang);
+        for (const [x, y] of [[-g.pw / 2 - EDGE, -EDGE], [g.pw / 2 + EDGE, -EDGE], [-g.pw / 2 - EDGE, g.ph + EDGE], [g.pw / 2 + EDGE, g.ph + EDGE]])
+          add(g.px + x * cs - y * sn, g.py + x * sn + y * cs);
+      }
+      if (g.savedA > 0) {
+        add(p.x - g.pwid / 2 - EDGE, g.sy - g.ph2 / 2 - EDGE);
+        add(p.x + g.pwid / 2 + EDGE, g.sy + g.ph2 / 2 + EDGE);
+      }
+      const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+      return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    },
+    report(p) {
+      const g = geo(p), a = g.ang, ch = g.ph / 2;
+      return {
+        state: names[Math.round(g.s)],
+        anchors: {
+          tile: [g.tx, g.ty + g.th / 2],
+          tag: [g.px - ch * Math.sin(a), g.py + ch * Math.cos(a)],
+          saved: [p.x, g.sy]
+        }
+      };
+    }
+  };
+})();

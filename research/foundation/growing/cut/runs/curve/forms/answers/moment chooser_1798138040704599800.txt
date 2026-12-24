@@ -1,0 +1,1 @@
+{"story":"Speaker's misspelled sign forces costly eleven-day remake, $1,340 lost.","why":"Minor written error causes large costly failure the speaker could have prevented.","ranges":[[730,738],[742,759],[761,765]]}

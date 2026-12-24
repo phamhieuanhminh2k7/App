@@ -1,0 +1,1 @@
+{"a":{"begins":"I'd been teaching","ends":"to be checked"},"b":{"begins":"I had the","ends":"a math teacher"},"c":{"begins":"Each one? Each","ends":"thinking in centimeters"},"d":{"begins":"The total came","ends":"and forty dollars"}}

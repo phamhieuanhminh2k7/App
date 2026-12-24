@@ -1,0 +1,138 @@
+=== meatkeep
+KINDS["meatkeep"] = (function(){
+  const names = ["meat", "months"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const rgb = hex => { let h = String(hex).replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const lum = hex => { const v = rgb(hex); return 0.299 * v[0] + 0.587 * v[1] + 0.114 * v[2]; };
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.95 : /[ilIj.,:;'!| ]/.test(ch) ? 0.34 : /[A-Z]/.test(ch) ? 0.76 : 0.63), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 2);
+    }
+    return { lines, z, high: lines.length * z * 1.1 };
+  };
+  const write = (c, f, x, top) => {
+    c.font = "bold " + f.z + "px Arial"; c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, top + (i + 0.5) * f.z * 1.1));
+  };
+  const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, Math.max(0, Math.min(r, w / 2, h / 2))); };
+
+  const geo = p => {
+    const s = clamp(p.s, 0, 1), w = p.w, h = p.h, T = p.y - h / 2;
+    const mw = Math.min(w * 0.72, h * 0.75);
+    const bw = mw * 0.74, bh = Math.min(h * 0.3, mw * 0.5);
+    const shelf = { x: p.x - w * 0.45, y: T + h * 0.48, w: w * 0.9, h: h * 0.045 };
+    const meat = { x: p.x - mw * 0.13, base: shelf.y - EDGE, bw, bh, bl: mw * 0.2, r: bh * 0.11 };
+    const lw = w * 0.66;
+    const food = wrap(p.food, h * 0.06, lw - 60, h * 0.085);
+    const keep = wrap(p.keep, h * 0.11, lw - 60, h * 0.18);
+    const lh = food.high + keep.high + 56;
+    const rest = T + h * 0.625;
+    const label = {
+      x: p.x - lw / 2, w: lw, h: lh, food, keep,
+      y: lerp(rest - h * 0.12, rest, ease(ramp(s, 0, 0.9))),
+      a: ramp(s, 0, 0.45)
+    };
+    return { s, w, h, shelf, meat, label };
+  };
+
+  const sticker = (c, col, paths, fill) => {
+    c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+    for (const path of paths) { path(); c.stroke(); }
+    c.fillStyle = fill;
+    for (const path of paths) { path(); c.fill(); }
+  };
+
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, S = g.shelf, m = g.meat, l = g.label;
+      c.save();
+      c.setLineDash([]); c.lineCap = "round"; c.lineJoin = "round";
+
+      if (l.a > 0) {
+        c.save(); c.globalAlpha *= l.a;
+        sticker(c, col, [() => rr(c, l.x, l.y, l.w, l.h, 30)], col.third);
+        c.fillStyle = lum(col.third) > 130 ? col.ink : col.paper;
+        write(c, l.food, p.x, l.y + 22);
+        write(c, l.keep, p.x, l.y + 34 + l.food.high);
+        c.restore();
+      }
+
+      for (const d of [-1, 1]) {
+        const x = p.x + d * g.w * 0.39;
+        sticker(c, col, [() => {
+          c.beginPath();
+          c.moveTo(x + d * g.w * 0.025, S.y + S.h);
+          c.lineTo(x + d * g.w * 0.025, S.y + S.h + g.h * 0.08);
+          c.lineTo(x - d * g.w * 0.025, S.y + S.h);
+          c.closePath();
+        }], col.second);
+      }
+      sticker(c, col, [() => rr(c, S.x, S.y, S.w, S.h, 14)], col.second);
+
+      const X = v => m.x + v * m.bw, Y = v => m.base + v * m.bh;
+      const end = X(0.5) + m.bl;
+      const bone = [
+        () => rr(c, X(0.36), Y(-0.43) - m.r * 0.8, end - X(0.36), m.r * 1.6, 6),
+        () => { c.beginPath(); c.arc(end, Y(-0.43) - m.r * 0.8, m.r, 0, Math.PI * 2); },
+        () => { c.beginPath(); c.arc(end, Y(-0.43) + m.r * 0.8, m.r, 0, Math.PI * 2); }
+      ];
+      sticker(c, col, bone, col.paper);
+
+      const body = () => {
+        c.beginPath();
+        c.moveTo(X(-0.3), Y(0));
+        c.bezierCurveTo(X(-0.52), Y(0), X(-0.55), Y(-0.45), X(-0.46), Y(-0.7));
+        c.bezierCurveTo(X(-0.35), Y(-1.05), X(0.1), Y(-1.05), X(0.28), Y(-0.82));
+        c.bezierCurveTo(X(0.36), Y(-0.71), X(0.43), Y(-0.63), X(0.5), Y(-0.57));
+        c.lineTo(X(0.5), Y(-0.3));
+        c.bezierCurveTo(X(0.4), Y(-0.23), X(0.32), Y(0), X(0.15), Y(0));
+        c.closePath();
+      };
+      sticker(c, col, [body], col.accent);
+
+      c.save(); body(); c.clip();
+      c.strokeStyle = col.paper; c.lineWidth = 10;
+      for (const v of [-0.24, 0, 0.22]) {
+        c.beginPath();
+        c.moveTo(X(v), Y(-1.1));
+        c.quadraticCurveTo(X(v + 0.12), Y(-0.5), X(v), Y(0.1));
+        c.stroke();
+      }
+      c.restore();
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), S = g.shelf, m = g.meat, l = g.label;
+      const x0 = Math.min(S.x - EDGE, m.x - m.bw * 0.51 - EDGE);
+      const x1 = Math.max(S.x + S.w + EDGE, m.x + m.bw * 0.5 + m.bl + m.r + EDGE);
+      const y0 = m.base - m.bh * 0.98 - EDGE;
+      let y1 = S.y + S.h + g.h * 0.08 + EDGE;
+      if (l.a > 0) y1 = Math.max(y1, l.y + l.h + EDGE);
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p), m = g.meat, l = g.label;
+      return {
+        state: names[Math.round(g.s)],
+        anchors: {
+          meat: [m.x, m.base - m.bh / 2],
+          shelf: [p.x, g.shelf.y + g.shelf.h / 2],
+          label: [p.x, l.y + l.h / 2]
+        }
+      };
+    }
+  };
+})();

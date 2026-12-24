@@ -1,0 +1,1 @@
+{"part":"placing","rule":"Place every picture lower in the frame and make it larger so it fills the width, keeping its top clear of the title area.","check":null,"already":false}

@@ -1,0 +1,1 @@
+{"winner":"two","one_breaks":["8: last piece begins on the filler \"So\"","7: number is said twice and not at the very end; the refund follows it"],"two_breaks":[],"one_approve":false,"two_approve":true,"why":"Two runs in long pieces and stops dead on the eleven days; One starts its last piece on \"So\" and talks on past the number."}

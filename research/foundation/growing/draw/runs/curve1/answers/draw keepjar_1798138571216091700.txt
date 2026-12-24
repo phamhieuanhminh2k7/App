@@ -1,0 +1,209 @@
+=== keepjar
+KINDS["keepjar"] = (function(){
+  const names = ["charged", "cancelled", "filling", "kept", "check"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const rgb = hex => { let h = String(hex).replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const mix = (a, b, v) => { const x = rgb(a), y = rgb(b); return "rgb(" + x.map((n, i) => Math.round(lerp(n, y[i], v))).join(",") + ")"; };
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.92 : /[ilIj.,:;'!| ]/.test(ch) ? 0.31 : /[A-Z]/.test(ch) ? 0.73 : 0.6), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { lines, z };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2, s = clamp(p.s, 0, 4);
+    // jar: bottom fixed, shrinks low in state 4
+    const jb = T + h * 0.92, k = lerp(1, 0.6, ease(ramp(s, 3.0, 3.6)));
+    const jw = w * 0.42 * k, jh = h * 0.44 * k, jx = p.x, jt = jb - jh;
+    const lidH = Math.max(18, jh * 0.07), jr = jw * 0.12;
+    const fill = ease(ramp(s, 1.6, 3.0)), surface = lerp(jb, jt, fill);
+    // charge tag
+    const tagW = w * 0.7;
+    const item = wrap(p.item, Math.min(93, h * 0.085), tagW - 100, h * 0.18);
+    const price = wrap(p.price, Math.min(110, h * 0.1), tagW - 100, h * 0.12);
+    const itemH = item.lines.length * item.z * 1.1, priceH = price.lines.length * price.z * 1.1;
+    const tagH = 110 + itemH + priceH;
+    const itemY = -tagH / 2 + 70 + itemH / 2, priceY = itemY + itemH / 2 + 10 + priceH / 2;
+    const out = ease(ramp(s, 1.5, 2.1));
+    const ts = lerp(1, 0.6, out);
+    const cx = lerp(p.x, p.x + w / 2 - tagW * ts / 2, out);
+    const cy = T + h * 0.04 + tagH / 2 + out * h * 0.04;
+    const tagA = 1 - out;
+    // cross stamp, lands on the tag
+    const crossIn = ease(ramp(s, 0.5, 1.0));
+    const crossA = ramp(s, 0.45, 0.55) * (1 - out);
+    const crossSc = lerp(1.6, 1, crossIn), crossDy = -(1 - crossIn) * tagH * 0.5;
+    const arm = Math.min(tagW * 0.4, tagH * 0.4), bar = arm * 0.32;
+    // total lands on the jar
+    const tot = ease(ramp(s, 2.6, 3.1)), totA = tot * (1 - ramp(s, 3.1, 3.5));
+    const plateW = w * 0.84, total = wrap(p.total, Math.min(165, h * 0.15), plateW - 80, h * 0.26);
+    const plateH = total.lines.length * total.z * 1.1 + 40;
+    const totSc = lerp(1.35, 1, tot), plateY = jt - lidH - 36 - plateH / 2 - (1 - tot) * h * 0.12;
+    // card and magnifier above the low jar
+    const cardIn = ease(ramp(s, 3.3, 3.8)), cardW = w * 0.72, cardH = h * 0.32;
+    const cardCx = p.x, cardCy = T + h * 0.36 - (1 - cardIn) * h * 0.06, cardSc = lerp(0.85, 1, cardIn);
+    const cardA = cardIn;
+    const next = wrap(p.next, Math.min(99, h * 0.09), cardW - 80, cardH * 0.4);
+    const magR = cardH * 0.18, magY = cardH * 0.24, magA = ramp(s, 3.6, 3.8);
+    const magX = lerp(-cardW * 0.22, cardW * 0.22, ease(ramp(s, 3.7, 4.0)));
+    // small moon
+    const moonR = w * 0.05, moonX = p.x + w * 0.34, moonY = T + h * 0.12, moonA = ease(ramp(s, 3.4, 3.8));
+    return {
+      s, jx, jb, jw, jh, jt, jr, lidH, fill, surface,
+      tagW, tagH, item, price, itemY, priceY, cx, cy, ts, tagA,
+      crossA, crossSc, crossDy, arm, bar,
+      total, plateW, plateH, plateY, totSc, totA,
+      cardCx, cardCy, cardW, cardH, cardSc, cardA, next,
+      magR, magX, magY, magA,
+      moonX, moonY, moonR, moonA
+    };
+  };
+  const jarBody = (c, g) => { c.beginPath(); c.roundRect(g.jx - g.jw / 2, g.jt, g.jw, g.jh, g.jr); };
+  const lidPath = (c, g) => { c.beginPath(); c.roundRect(g.jx - g.jw * 0.52, g.jt - g.lidH, g.jw * 1.04, g.lidH, g.lidH * 0.4); };
+  const crossPath = (c, a, b) => { c.beginPath(); c.rect(-a, -b / 2, 2 * a, b); c.rect(-b / 2, -a, b, 2 * a); };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      c.save();
+      c.lineJoin = "round"; c.lineCap = "round";
+
+      // jar with flat rising fill
+      c.save();
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+      jarBody(c, g); c.stroke();
+      lidPath(c, g); c.stroke();
+      c.fillStyle = col.second; lidPath(c, g); c.fill();
+      c.fillStyle = mix(col.ground, col.paper, 0.14); jarBody(c, g); c.fill();
+      if (g.fill > 0.002) {
+        c.save(); jarBody(c, g); c.clip();
+        c.fillStyle = col.accent;
+        c.fillRect(g.jx - g.jw, g.surface, g.jw * 2, g.jb + 4 - g.surface);
+        c.restore();
+      }
+      c.restore();
+
+      // charge tag, leaves in state 2
+      if (g.tagA > 0.002) {
+        c.save(); c.globalAlpha *= g.tagA;
+        c.translate(g.cx, g.cy); c.scale(g.ts, g.ts);
+        c.beginPath(); c.roundRect(-g.tagW / 2, -g.tagH / 2, g.tagW, g.tagH, 24);
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; c.stroke();
+        c.fillStyle = col.paper; c.fill();
+        c.fillStyle = col.ground; c.beginPath(); c.arc(0, -g.tagH / 2 + 36, 11, 0, 7); c.fill();
+        c.fillStyle = col.ink;
+        write(c, g.item, 0, g.itemY);
+        write(c, g.price, 0, g.priceY);
+        c.restore();
+      }
+
+      // thick cross stamped on the tag
+      if (g.crossA > 0.002) {
+        c.save(); c.globalAlpha *= g.crossA;
+        c.translate(g.cx, g.cy); c.scale(g.ts, g.ts);
+        c.translate(0, g.crossDy); c.scale(g.crossSc, g.crossSc);
+        crossPath(c, g.arm, g.bar);
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; c.stroke();
+        c.fillStyle = col.accent; c.fill();
+        c.restore();
+      }
+
+      // total sits on the jar
+      if (g.totA > 0.002) {
+        c.save(); c.globalAlpha *= g.totA;
+        c.translate(p.x, g.plateY); c.scale(g.totSc, g.totSc);
+        c.beginPath(); c.roundRect(-g.plateW / 2, -g.plateH / 2, g.plateW, g.plateH, 24);
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; c.stroke();
+        c.fillStyle = col.paper; c.fill();
+        c.fillStyle = col.ink; write(c, g.total, 0, 0);
+        c.restore();
+      }
+
+      // check card with magnifier sweeping across it
+      if (g.cardA > 0.002) {
+        c.save(); c.globalAlpha *= g.cardA;
+        c.translate(g.cardCx, g.cardCy); c.scale(g.cardSc, g.cardSc);
+        c.beginPath(); c.roundRect(-g.cardW / 2, -g.cardH / 2, g.cardW, g.cardH, 28);
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; c.stroke();
+        c.fillStyle = col.paper; c.fill();
+        c.fillStyle = col.ink; write(c, g.next, 0, -g.cardH * 0.16);
+        if (g.magA > 0.002) {
+          c.save(); c.globalAlpha *= g.magA;
+          c.translate(g.magX, g.magY);
+          const r = g.magR, d = Math.SQRT1_2, e = (r + r * 0.9) * d;
+          c.beginPath(); c.arc(0, 0, r, 0, 7); c.moveTo(r * d, r * d); c.lineTo(e, e);
+          c.strokeStyle = col.paper; c.lineWidth = 22 + 2 * EDGE; c.stroke();
+          c.strokeStyle = col.accent; c.lineWidth = 22; c.stroke();
+          c.restore();
+        }
+        c.restore();
+      }
+
+      // small moon
+      if (g.moonA > 0.002) {
+        c.save(); c.globalAlpha *= g.moonA;
+        c.fillStyle = col.third; c.beginPath(); c.arc(g.moonX, g.moonY, g.moonR, 0, 7); c.fill();
+        c.fillStyle = col.ground; c.beginPath(); c.arc(g.moonX + g.moonR * 0.45, g.moonY - g.moonR * 0.2, g.moonR * 0.85, 0, 7); c.fill();
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; c.beginPath(); c.arc(g.moonX, g.moonY, g.moonR, 0, 7); c.stroke();
+        c.restore();
+      }
+
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = (a, b, d, e) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, d); y1 = Math.max(y1, e); };
+      add(g.jx - g.jw * 0.52 - EDGE, g.jt - g.lidH - EDGE, g.jx + g.jw * 0.52 + EDGE, g.jb + EDGE);
+      if (g.tagA > 0.002) {
+        const hw = (g.tagW / 2 + EDGE) * g.ts, hh = (g.tagH / 2 + EDGE) * g.ts;
+        add(g.cx - hw, g.cy - hh, g.cx + hw, g.cy + hh);
+      }
+      if (g.crossA > 0.002) {
+        const r = g.ts * g.crossSc * (g.arm + EDGE), y = g.cy + g.ts * g.crossDy;
+        add(g.cx - r, y - r, g.cx + r, y + r);
+      }
+      if (g.totA > 0.002) {
+        const hw = (g.plateW / 2 + EDGE) * g.totSc, hh = (g.plateH / 2 + EDGE) * g.totSc;
+        add(p.x - hw, g.plateY - hh, p.x + hw, g.plateY + hh);
+      }
+      if (g.cardA > 0.002) {
+        const hw = (g.cardW / 2 + EDGE) * g.cardSc, hh = (g.cardH / 2 + EDGE) * g.cardSc;
+        add(g.cardCx - hw, g.cardCy - hh, g.cardCx + hw, g.cardCy + hh);
+      }
+      if (g.magA > 0.002) {
+        const sc = g.cardSc, cx = g.cardCx + g.magX * sc, cy = g.cardCy + g.magY * sc;
+        const r = g.magR * sc, o = 25 * sc, far = (g.magR + g.magR * 0.9) * Math.SQRT1_2 * sc + o;
+        add(cx - r - o, cy - r - o, cx + Math.max(r + o, far), cy + Math.max(r + o, far));
+      }
+      if (g.moonA > 0.002) {
+        add(g.moonX - g.moonR - EDGE, g.moonY - g.moonR - EDGE, g.moonX + g.moonR + EDGE, g.moonY + g.moonR + EDGE);
+      }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(g.s)],
+        anchors: { tag: [g.cx, g.cy], jar: [g.jx, g.jt], total: [p.x, g.plateY], card: [g.cardCx, g.cardCy] }
+      };
+    }
+  };
+})();

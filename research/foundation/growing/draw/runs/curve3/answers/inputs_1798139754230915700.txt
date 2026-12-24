@@ -1,0 +1,1 @@
+{"rows":[{"id":"a","props":{"small_price":"3 bucks","big_price":"7 bucks","small_g":"300 g","big_g":"600 g"}},{"id":"b","props":{"title":"small vs big","line":"small 300 g: 3 bucks","total":"big 600 g: 7 bucks"}},{"id":"c","props":{"small_unit":"1 buck","big_unit":"1.17 bucks"}},{"id":"d","props":{"small_price":"3 bucks","big_price":"7 bucks","small_g":"300 g","big_g":"600 g"}}]}

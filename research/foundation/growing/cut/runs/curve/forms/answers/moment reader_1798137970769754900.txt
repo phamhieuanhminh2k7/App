@@ -1,0 +1,8 @@
+[
+{"story":"Orsini called the guest's shop before eight, sounding lost; guest asked if the sign was the problem. Outcome not given here.","whose":"somebody else","begun_here":false,"ended_here":false,"from":475,"to":531},
+{"story":"A customer wanted his window sign off by ten because it kept his cat up; the story is deferred, not told.","whose":"somebody else","begun_here":true,"ended_here":false,"from":506,"to":516},
+{"story":"Fixing one flickering roof pin, guest found a hidden 1958 painted animation; county heritage fund granted $48,000 to restore it.","whose":"success","begun_here":false,"ended_here":true,"from":532,"to":575},
+{"story":"Guest's rule: the real problem is behind the thing you were hired to fix; always look behind it.","whose":"advice","begun_here":true,"ended_here":true,"from":576,"to":585},
+{"story":"Walt asked the guest to keep his late wife's flickering shoe sign N on its forty-second cycle; guest complied.","whose":"somebody else","begun_here":true,"ended_here":true,"from":586,"to":635},
+{"story":"Guest checks Todd's sliding van door, which needs lifting while pulling; guest suggests checking mileage (~184k) first. Outcome not given here.","whose":"how a thing is done","begun_here":true,"ended_here":false,"from":653,"to":667}
+]

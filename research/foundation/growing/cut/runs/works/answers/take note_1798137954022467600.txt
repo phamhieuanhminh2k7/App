@@ -1,0 +1,1 @@
+{"part":"order","rule":"Before any line that names an action or task the viewer has no context for, place earlier a line that shows the concrete object or product the action concerns, so the viewer can picture what is being done before the action is named.","same_as":null,"check":null}

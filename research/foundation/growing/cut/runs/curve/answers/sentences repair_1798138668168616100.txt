@@ -1,0 +1,1 @@
+{"needed":"He is selling and nobody stops; his chalk sign priced snails per gram instead of per snail, so people couldn't judge the price; he had blamed the customers, but he wrote the wrong sign himself.","runs":[{"from":503,"to":504,"role":"setup"},{"from":528,"to":531,"role":"turn"},{"from":534,"to":534,"role":"turn"},{"from":554,"to":555,"role":"payoff"}]}

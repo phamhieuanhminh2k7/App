@@ -1,0 +1,165 @@
+=== debtcard
+KINDS["debtcard"] = (function(){
+  const names = ["charged", "interest", "later"];
+  const EDGE = 14;
+  const LH = 1.25;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.92 : /[ilIj.,:;'!| ]/.test(ch) ? 0.31 : /[A-Z]/.test(ch) ? 0.73 : 0.6), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * LH <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)) };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * LH));
+  };
+  const corners = (cx, cy, hw, hh, a) =>
+    [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([x, y]) => [cx + x * Math.cos(a) - y * Math.sin(a), cy + x * Math.sin(a) + y * Math.cos(a)]);
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2, s = clamp(p.s, 0, 2);
+    // card
+    const cw = w * 0.84, cl = p.x - cw / 2, ct = T + h * 0.3, ch = h * 0.36, cb = ct + ch;
+    const sag = ease(ramp(s, 0.5, 1)) * h * 0.035;
+    // amount slides onto the card
+    const amF = wrap(p.amount, Math.min(150, h * 0.14), w * 0.3, ch * 0.45);
+    const amW = amF.wide + 60, amH = amF.lines.length * amF.z * LH + 30;
+    const amX0 = p.x + w / 2 - amW / 2 - 10, amX1 = p.x - w * 0.14, amY = ct + ch * 0.58;
+    const ax = lerp(amX0, amX1, ease(ramp(s, 0, 0.7)));
+    // rate tag clamps onto the top edge of the card
+    const tw = w * 0.38, tf = wrap(p.rate, Math.min(80, h * 0.072), tw - 50, h * 0.18);
+    const th = tf.lines.length * tf.z * LH + 36;
+    const tagX = cl + cw * 0.8, tagY = ct - h * 0.02 + th / 2;
+    const tagV = ease(ramp(s, 0.5, 1));
+    const tagA = ramp(s, 0.45, 0.6);
+    const tagCx = tagX, tagCy = tagY - h * 0.12 * (1 - tagV), tagRot = lerp(0.35, -0.06, tagV);
+    const clA = ramp(s, 0.85, 1);
+    // calendar page flips above to the later time
+    const calW = w * 0.44, calH = h * 0.22, calCx = p.x - w * 0.2, calTop = T + h * 0.05, calCy = calTop + calH / 2;
+    const calA = ramp(s, 0.9, 1.1);
+    const hh = calH * 0.28;
+    const lf = wrap(p.later, Math.min(96, h * 0.085), calW - 60, (calH - hh) * 0.85);
+    const flip = Math.cos(Math.PI * ease(ramp(s, 1.5, 2)));
+    // still-owing strip lands below the card
+    const stW = w * 0.8, sf = wrap(p.still, Math.min(84, h * 0.078), stW - 60, h * 0.17);
+    const stH = sf.lines.length * sf.z * LH + 36;
+    const stTop = cb + h * 0.07;
+    const stY = lerp(stTop + h * 0.05, stTop, ease(ramp(s, 1.7, 2)));
+    const stA = ramp(s, 1.7, 1.8);
+    return { w, h, T, s, cw, cl, ct, ch, cb, sag, amF, amW, amH, amY, ax, tw, tf, th, tagCx, tagCy, tagRot, tagA, clA,
+      calW, calH, calCx, calTop, calCy, calA, hh, lf, flip, stW, stH, stY, stA, sf };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      c.save();
+      c.lineJoin = "round"; c.lineCap = "round";
+
+      // card (sags under the rate)
+      const cardPath = () => {
+        c.beginPath(); c.moveTo(g.cl, g.ct); c.lineTo(g.cl + g.cw, g.ct); c.lineTo(g.cl + g.cw, g.cb);
+        c.quadraticCurveTo(p.x, g.cb + 2 * g.sag, g.cl, g.cb); c.closePath();
+      };
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; cardPath(); c.stroke();
+      c.fillStyle = col.second; cardPath(); c.fill();
+
+      // amount plate sliding onto the card
+      c.save();
+      c.fillStyle = col.paper; c.beginPath(); c.roundRect(g.ax - g.amW / 2, g.amY - g.amH / 2, g.amW, g.amH, 20); c.fill();
+      c.fillStyle = col.ink; write(c, g.amF, g.ax, g.amY);
+      c.restore();
+
+      // rate tag
+      if (g.tagA > 0) {
+        c.save(); c.globalAlpha *= g.tagA;
+        c.translate(g.tagCx, g.tagCy); c.rotate(g.tagRot);
+        const tagPath = () => { c.beginPath(); c.roundRect(-g.tw / 2, -g.th / 2, g.tw, g.th, 20); };
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; tagPath(); c.stroke();
+        c.fillStyle = col.paper; tagPath(); c.fill();
+        c.fillStyle = col.ink; write(c, g.tf, 0, 0);
+        c.restore();
+      }
+
+      // clamp holding the tag on the card edge
+      if (g.clA > 0) {
+        c.save(); c.globalAlpha *= g.clA;
+        const clampPath = () => { c.beginPath(); c.roundRect(g.tagCx - g.tw * 0.28, g.ct - g.h * 0.015, g.tw * 0.56, g.h * 0.03, 12); };
+        c.strokeStyle = col.paper; c.lineWidth = EDGE; clampPath(); c.stroke();
+        c.fillStyle = col.accent; clampPath(); c.fill();
+        c.restore();
+      }
+
+      // calendar page, flipping to the later time
+      if (g.calA > 0) {
+        c.save(); c.globalAlpha *= g.calA;
+        c.translate(g.calCx, g.calCy); c.scale(1, Math.abs(g.flip));
+        const sheet = () => { c.beginPath(); c.roundRect(-g.calW / 2, -g.calH / 2, g.calW, g.calH, 18); };
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; sheet(); c.stroke();
+        c.fillStyle = col.paper; sheet(); c.fill();
+        c.save(); sheet(); c.clip();
+        c.fillStyle = col.accent; c.fillRect(-g.calW / 2, -g.calH / 2, g.calW, g.hh);
+        c.restore();
+        c.strokeStyle = col.paper; c.lineWidth = EDGE; c.fillStyle = col.accent;
+        for (const x of [-0.3, 0.3]) {
+          c.beginPath(); c.roundRect(g.calW * x - 8, -g.calH / 2 - 18, 16, 36, 8); c.stroke(); c.fill();
+        }
+        if (g.flip < 0) {
+          c.fillStyle = col.ink; write(c, g.lf, 0, g.hh / 2);
+        }
+        c.restore();
+      }
+
+      // still-owing strip landing below the card
+      if (g.stA > 0) {
+        c.save(); c.globalAlpha *= g.stA;
+        const stripPath = () => { c.beginPath(); c.roundRect(p.x - g.stW / 2, g.stY, g.stW, g.stH, 20); };
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; stripPath(); c.stroke();
+        c.fillStyle = col.paper; stripPath(); c.fill();
+        c.fillStyle = col.ink; write(c, g.sf, p.x, g.stY + g.stH / 2);
+        c.restore();
+      }
+
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), pts = [];
+      const add = (x0, y0, x1, y1, m) => pts.push([x0 - m, y0 - m], [x1 + m, y1 + m]);
+      add(g.cl, g.ct, g.cl + g.cw, g.cb + g.sag, EDGE);
+      add(g.ax - g.amW / 2, g.amY - g.amH / 2, g.ax + g.amW / 2, g.amY + g.amH / 2, 0);
+      if (g.tagA > 0) {
+        for (const q of corners(g.tagCx, g.tagCy, g.tw / 2, g.th / 2, g.tagRot)) pts.push([q[0] - EDGE, q[1] - EDGE], [q[0] + EDGE, q[1] + EDGE]);
+      }
+      if (g.clA > 0) add(g.tagCx - g.tw * 0.28, g.ct - g.h * 0.015, g.tagCx + g.tw * 0.28, g.ct + g.h * 0.015, EDGE);
+      if (g.calA > 0) add(g.calCx - g.calW / 2, g.calTop - 18, g.calCx + g.calW / 2, g.calTop + g.calH, EDGE);
+      if (g.stA > 0) add(p.x - g.stW / 2, g.stY, p.x + g.stW / 2, g.stY + g.stH, EDGE);
+      const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+      return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(g.s)],
+        anchors: {
+          amount: [g.ax, g.amY],
+          rate: [g.tagCx, g.tagCy],
+          calendar: [g.calCx, g.calCy],
+          card: [p.x, g.ct + g.ch / 2],
+          strip: [p.x, g.stY + g.stH / 2]
+        }
+      };
+    }
+  };
+})();

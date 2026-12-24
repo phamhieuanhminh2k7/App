@@ -1,0 +1,23 @@
+| way | notes | taken by code | did what was asked | and touched nothing else | cents | seconds |
+|---|---|---|---|---|---|---|
+| cells | 228 | 222 | 218 | 210 | 0.15 | 29 |
+| choice | 36 | 22 | 17 | 15 | 0.16 | 40 |
+| maker | 228 | 225 | 219 | 205 | 0.21 | 33 |
+
+Done and nothing else touched, by job (of n)
+
+| job | cells | choice | maker |
+|---|---|---|---|
+| camera_path | 17 of 18 | 0 of 3 | 17 of 18 |
+| captions | 14 of 21 | 2 of 3 | 17 of 21 |
+| character_act | 7 of 9 | 0 of 3 | 7 of 9 |
+| chart_anim | 20 of 21 | 1 of 3 | 21 of 21 |
+| diagram | 15 of 15 | 0 of 3 | 15 of 15 |
+| drawing_states | 15 of 15 | 2 of 3 | 13 of 15 |
+| effects | 24 of 24 | 1 of 3 | 24 of 24 |
+| long_cut | 12 of 15 | 2 of 3 | 13 of 15 |
+| look_choice | 21 of 21 | 3 of 3 | 21 of 21 |
+| ready_motion | 6 of 6 | 2 of 3 | 5 of 6 |
+| sound_choice | 24 of 24 | 1 of 3 | 21 of 24 |
+| transition | 18 of 21 | 1 of 3 | 14 of 21 |
+| words_screen | 17 of 18 | 0 of 0 | 17 of 18 |

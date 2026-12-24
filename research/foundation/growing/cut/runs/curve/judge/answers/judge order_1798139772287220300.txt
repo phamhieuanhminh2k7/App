@@ -1,0 +1,1 @@
+{"winner":"one","one_breaks":[],"two_breaks":["7: opens on the man on the bank, then jumps back to Saturday morning; events are not in the order they happened"],"one_approve":true,"two_approve":false,"why":"Same pieces, but One runs chronologically from the open gate to the number; Two starts mid-story on day three, then jumps back, confusing a stranger."}

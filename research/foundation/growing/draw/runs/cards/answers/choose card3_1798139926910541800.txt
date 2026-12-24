@@ -1,0 +1,1 @@
+{"rows":[{"id":"a","piece":"weekjar","shows":"Trip costs 900 bucks in 9 months"},{"id":"b","piece":"cup","shows":"100 bucks a month, sounds like a lot"},{"id":"c","piece":"cup","shows":"25 bucks a week, about one dinner"},{"id":"d","piece":"paycard","shows":"Savings moved on pay day"},{"id":"e","piece":"weekjar","shows":"Fills monthly; June: trip paid"}]}

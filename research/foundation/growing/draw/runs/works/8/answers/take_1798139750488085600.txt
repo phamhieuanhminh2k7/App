@@ -1,0 +1,1 @@
+{"part":"timing","rule":"Keep any picture that carries the main point of the video, including each time it comes back, on screen for a good while, long enough to comfortably read the words that make the point.","check":null,"already":false}

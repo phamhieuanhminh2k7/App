@@ -1,0 +1,1 @@
+{"story":"Guest's misspelled 'Pharmcy' pharmacy sign costs $1,340 and eleven days of rework.","why":"A small typo caused the costliest own-error, public and expensive for the client.","ranges":[[430,443],[734,772]]}

@@ -1,0 +1,1 @@
+{"winner":"two","one_breaks":["kept money shown as a stack, not a glass jar","ends on bank card, not the opening subscription tiles","sums shown with $ sign, not bucks"],"two_breaks":[],"one_approve":false,"two_approve":true,"why":"Two shows saved money filling a jar and returns to the opening tiles with gym cancelled; one misses both and uses $ signs."}

@@ -1,0 +1,206 @@
+=== skipjar
+KINDS["skipjar"] = (function(){
+  const names = ["week", "skipped", "saving", "full"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+
+  const geo = p => {
+    const x0 = p.x - p.w / 2, y0 = p.y - p.h / 2;
+    const n = Math.max(1, Math.round(Number(p.count) || 1));
+    const k = clamp(Math.round(Number(p.skip) || 0), 0, n);
+    const perRow = n <= 7 ? n : Math.ceil(n / 2);
+    const rows = Math.ceil(n / perRow);
+    const cell = Math.min(p.w * 0.94 / perRow, 190);
+    const cw = cell * 0.66;
+    const ch = Math.min(cw * 1.25, p.h * 0.17 / rows);
+    const capY = y0 + p.h * 0.065;
+    const cupTop = y0 + p.h * 0.14;
+    const rowH = ch + p.h * 0.025;
+    const cups = [];
+    for (let i = 0; i < n; i++) {
+      const r = Math.floor(i / perRow);
+      const inRow = Math.min(perRow, n - r * perRow);
+      cups.push({ x: p.x + (i - r * perRow - (inRow - 1) / 2) * cell, y: cupTop + r * rowH });
+    }
+    const skipped = [];
+    for (let i = n - k; i < n; i++) skipped.push(i);
+    const jw = Math.min(p.w * 0.46, p.h * 0.4);
+    const jTop = y0 + p.h * 0.45;
+    const jBot = y0 + p.h * 0.76;
+    const endY = y0 + p.h * 0.835;
+    const amtY = y0 + p.h * 0.93;
+    return { x0, y0, n, k, cw, ch, cell, capY, cups, skipped, jw, jTop, jBot, endY, amtY };
+  };
+
+  const wrap = (c, text, maxW) => {
+    const words = String(text).split(/\s+/).filter(Boolean);
+    const lines = [];
+    let line = "";
+    for (const w of words) {
+      const t = line ? line + " " + w : w;
+      if (line && c.measureText(t).width > maxW) { lines.push(line); line = w; }
+      else line = t;
+    }
+    if (line) lines.push(line);
+    return lines;
+  };
+
+  const fit = (c, text, maxW, maxH, size) => {
+    let s = Math.max(40, Math.floor(size)), lines;
+    for (;;) {
+      c.font = "bold " + s + "px Arial";
+      lines = wrap(c, text, maxW);
+      const wide = lines.some(l => c.measureText(l).width > maxW);
+      if ((!wide && lines.length * s * 1.1 <= maxH) || s <= 40) break;
+      s = Math.max(40, s - 4);
+    }
+    return { s, lines };
+  };
+
+  const words = (c, text, x, y, maxW, maxH, size) => {
+    const f = fit(c, text, maxW, maxH, size);
+    f.lines.forEach((l, i) => c.fillText(l, x, y + (i - (f.lines.length - 1) / 2) * f.s * 1.1));
+  };
+
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      const s = clamp(p.s, 0, 3);
+      const cross = clamp(s, 0, 1), drop = clamp(s - 1, 0, 1), full = clamp(s - 2, 0, 1);
+      const level = 0.45 * ease(drop) + 0.55 * ease(full);
+      c.save();
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+
+      c.fillStyle = col.paper;
+      words(c, p.week_label || "", p.x, g.capY, p.w * 0.94, p.h * 0.12, 72);
+
+      // cups
+      g.cups.forEach((q, i) => {
+        const w = g.cw, h = g.ch;
+        c.fillStyle = col.paper;
+        c.beginPath();
+        c.moveTo(q.x - w * 0.42, q.y + h * 0.12);
+        c.lineTo(q.x + w * 0.42, q.y + h * 0.12);
+        c.lineTo(q.x + w * 0.3, q.y + h);
+        c.lineTo(q.x - w * 0.3, q.y + h);
+        c.closePath();
+        c.fill();
+        c.beginPath();
+        c.roundRect(q.x - w * 0.5, q.y, w, h * 0.14, h * 0.05);
+        c.fill();
+        c.fillStyle = col.second;
+        c.fillRect(q.x - w * 0.36, q.y + h * 0.42, w * 0.72, h * 0.28);
+
+        const j = g.skipped.indexOf(i);
+        if (j < 0) return;
+        const t = clamp(cross * (1 + (g.k - 1) * 0.3) - j * 0.3, 0, 1);
+        const stroke = (ax, ay, bx, by, u) => {
+          if (u <= 0) return;
+          c.beginPath();
+          c.moveTo(ax, ay);
+          c.lineTo(ax + (bx - ax) * u, ay + (by - ay) * u);
+          c.stroke();
+        };
+        c.strokeStyle = col.accent;
+        c.lineWidth = Math.max(6, w * 0.12);
+        c.lineCap = "round";
+        const l = q.x - w * 0.5, r = q.x + w * 0.5, a = q.y + h * 0.08, b = q.y + h * 0.94;
+        stroke(l, a, r, b, clamp(t * 2, 0, 1));
+        stroke(r, a, l, b, clamp(t * 2 - 1, 0, 1));
+      });
+
+      // jar contents
+      const L = p.x - g.jw / 2, H = g.jBot - g.jTop;
+      const inner = H - 16;
+      const fh = inner * 0.94 * level;
+      if (fh > 0.5) {
+        c.save();
+        c.beginPath();
+        c.roundRect(L + 8, g.jTop + 8, g.jw - 16, inner, g.jw * 0.13);
+        c.clip();
+        const top = g.jBot - 8 - fh;
+        c.fillStyle = col.third;
+        c.fillRect(L, top, g.jw, fh);
+        c.strokeStyle = col.ink;
+        c.lineWidth = 3;
+        const d = g.jw / 7;
+        for (let row = 0; row * d * 0.45 < fh; row++) {
+          for (let i = 0; i < 8; i++) {
+            c.beginPath();
+            c.ellipse(L + i * d + (row % 2) * d / 2, g.jBot - 20 - row * d * 0.45, d * 0.46, d * 0.2, 0, 0, Math.PI * 2);
+            c.stroke();
+          }
+        }
+        c.restore();
+      }
+
+      // falling coins, from each crossed cup into the jar mouth
+      if (s > 1 && s < 3 && g.k > 0) {
+        const clock = (s - 1) * 1.5;
+        const rad = clamp(g.cw * 0.22, 14, 30);
+        g.skipped.forEach((i, j) => {
+          const q = g.cups[i];
+          for (let m = 0; m < 3; m++) {
+            const u = (clock - m * 0.28 - (j / g.k) * 0.25) / 0.5;
+            if (u <= 0 || u >= 1) continue;
+            const sx = q.x, sy = q.y + g.ch * 0.7;
+            const ex = p.x + (j - (g.k - 1) / 2) * Math.min(24, g.jw * 0.5 / g.k);
+            const ey = g.jBot - 8 - Math.max(rad, fh);
+            const x = sx + (ex - sx) * ease(u);
+            const y = sy + (ey - sy) * u * u;
+            c.fillStyle = col.third;
+            c.strokeStyle = col.paper;
+            c.lineWidth = 4;
+            c.beginPath();
+            c.arc(x, y, rad, 0, Math.PI * 2);
+            c.fill();
+            c.stroke();
+          }
+        });
+      }
+
+      // jar outline and rim
+      c.strokeStyle = col.paper;
+      c.lineWidth = 10;
+      c.beginPath();
+      c.roundRect(L, g.jTop, g.jw, H, g.jw * 0.15);
+      c.stroke();
+      c.fillStyle = col.paper;
+      c.beginPath();
+      c.roundRect(L + g.jw * 0.1, g.jTop - 30, g.jw * 0.8, 30, 10);
+      c.fill();
+
+      const a = ease(full);
+      if (a > 0) {
+        c.save();
+        c.globalAlpha *= a;
+        const rise = (1 - a) * p.h * 0.015;
+        c.fillStyle = col.paper;
+        words(c, p.end_label || "", p.x, g.endY + rise, p.w * 0.94, p.h * 0.095, 84);
+        c.fillStyle = col.accent;
+        words(c, p.amount == null ? "" : p.amount, p.x, g.amtY + rise, p.w * 0.94, p.h * 0.11, 130);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      const full = clamp(p.s - 2, 0, 1);
+      // cups, caption and jar; the lower texts extend it once they appear
+      let half = g.jw / 2 + 5, top = g.cups[0].y, bot = g.jBot + 5;
+      for (const q of g.cups) half = Math.max(half, Math.abs(q.x - p.x) + g.cw * 0.56);
+      if (p.week_label) { half = Math.max(half, p.w * 0.47); top = g.capY - p.h * 0.06; }
+      if (full > 0) { half = Math.max(half, p.w * 0.47); bot = g.amtY + p.h * 0.065; }
+      half = Math.min(half, p.w / 2);
+      return [p.x - half, top, p.x + half, bot];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(clamp(p.s, 0, 3))],
+        anchors: { jar: [p.x, g.jTop], cups: [p.x, g.cups[0].y], amount: [p.x, g.amtY] }
+      };
+    }
+  };
+})();

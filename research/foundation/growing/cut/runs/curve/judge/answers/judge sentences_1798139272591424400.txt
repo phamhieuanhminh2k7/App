@@ -1,0 +1,1 @@
+{"winner":"two","one_breaks":["9: stumble before the confession cut away","7: skips how the mistake was discovered"],"two_breaks":[],"one_approve":false,"two_approve":true,"why":"Two keeps the loved stumble \"it said... it said\" and the cousin's discovery, so the reveal builds; One trims the stumble and jumps straight to the misspelling."}

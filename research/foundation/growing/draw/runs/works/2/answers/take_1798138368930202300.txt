@@ -1,0 +1,1 @@
+{"part":"choosing","rule":"End the video by bringing back the opening picture, visibly changed to show the outcome and alone on screen after the previous piece has left, instead of introducing a new, unseen piece or adding it alongside another.","check":null,"already":false}

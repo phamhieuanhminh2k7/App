@@ -1,0 +1,1 @@
+{"part":"sentences","rule":"Cut any line that only restates a place, owner, or boundary the viewer can already picture from the scene, and keep only the lines that move the story's events forward, so a bystander's on-screen reaction is not explained away by a background explanation.","same_as":14,"check":null}

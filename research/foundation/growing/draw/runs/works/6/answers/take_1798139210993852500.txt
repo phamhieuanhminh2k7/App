@@ -1,0 +1,1 @@
+{"part":"inputs","rule":"Write an amount paid or saved per period in its shortest form, as one brief phrase with just the number and the period, like \"25 a week\", leaving out the money word and matching how the same amount is worded elsewhere in the video.","check":null,"already":false}

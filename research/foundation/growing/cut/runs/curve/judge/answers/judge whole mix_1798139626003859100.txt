@@ -1,0 +1,1 @@
+{"winner":"two","one_breaks":["ends on the lesson, not the bare fact","47 s, over 42","gives away 4.2 at the start","money number mid-short, not at the end"],"two_breaks":["three jumps, right at the limit"],"one_approve":false,"two_approve":true,"why":"Two runs 41 seconds, unfolds in order and stops on the £1,860. One reveals the error early, runs long and closes on the lesson."}

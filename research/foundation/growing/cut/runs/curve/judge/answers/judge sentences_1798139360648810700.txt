@@ -1,0 +1,1 @@
+{"winner":"one","one_breaks":[],"two_breaks":["runs 44 seconds, above his 42-second limit"],"one_approve":true,"two_approve":false,"why":"Same story, stumble, Dana line and ending in both; One stays at 36 seconds, while Two's extra sign description pushes it past the 42 he tolerates."}

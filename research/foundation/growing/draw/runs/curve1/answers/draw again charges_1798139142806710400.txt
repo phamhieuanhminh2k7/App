@@ -1,0 +1,137 @@
+=== charges
+KINDS["charges"] = (function(){
+  const names = ["hidden", "first", "second", "flagged"];
+  const EDGE = 14, STAMP = 1.08;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.92 : /[ilIj.,:;'!| ]/.test(ch) ? 0.31 : /[A-Z]/.test(ch) ? 0.73 : 0.6), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { lines, z };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const rr = (c, x, y, w, h) => { c.beginPath(); c.roundRect(x, y, w, h, 26); };
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2;
+    const m = h * 0.05, gap = h * 0.04, th = (h - 2 * m - 2 * gap) / 3, tw = w * 0.9, left = p.x - tw / 2;
+    const tiles = [0, 1, 2].map(i => ({ top: T + m + i * (th + gap), left, tw, th }));
+    return { w, h, T, th, tw, left, tiles, pad: tw * 0.05 };
+  };
+  const content = (p, g, i) => {
+    const t = g.tiles[i], pad = g.pad, cTop = t.top + g.th * 0.05, cH = g.th * 0.5;
+    const ic = Math.min(g.th * 0.4, g.tw * 0.2);
+    const icon = { x: t.left + pad + ic / 2, y: cTop + cH / 2, r: ic / 2 };
+    const tx = t.left + pad + ic + pad, tW = t.left + g.tw - pad - tx;
+    const name = wrap(p.names[i], Math.min(80, g.th * 0.15), tW, cH * 0.45);
+    const amount = wrap(p.amounts[i], Math.min(96, g.th * 0.19), tW, cH * 0.36);
+    return { icon, cx: tx + tW / 2, nameY: cTop + cH * 0.3, amountY: cTop + cH * 0.72, name, amount };
+  };
+  const clearY = (p, g) => {
+    const k = content(p, g, 2);
+    return Math.max(k.amountY + k.amount.lines.length * k.amount.z * 0.55, k.icon.y + k.icon.r) + g.th * 0.03;
+  };
+  const flag = (p, g) => {
+    const t = g.tiles[2], bw = g.tw * 0.8;
+    const top = clearY(p, g), low = t.top + g.th * 0.96;
+    const half = (low - top) / 2;
+    const bhMax = 2 * (half / STAMP - EDGE);
+    const f = wrap(p.flag, Math.min(72, g.th * 0.2), bw - 60, bhMax - 24);
+    const bh = f.lines.length * f.z * 1.1 + 24;
+    return { x: t.left + g.tw / 2, y: (top + low) / 2, bw, bh, f };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, s = clamp(p.s, 0, 3);
+      c.save();
+      for (let i = 0; i < 3; i++) {
+        const tile = g.tiles[i], flip = ease(ramp(s, i, i + 1)), a = flip * Math.PI;
+        const sx = Math.max(0.001, Math.abs(Math.cos(a)));
+        const cx = tile.left + g.tw / 2, cy = tile.top + g.th / 2;
+        const front = flip >= 0.5;
+        c.save();
+        c.translate(cx, cy); c.scale(sx, 1); c.translate(-cx, -cy);
+        c.lineJoin = "round";
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+        rr(c, tile.left, tile.top, g.tw, g.th); c.stroke();
+        c.fillStyle = front ? col.paper : col.second;
+        rr(c, tile.left, tile.top, g.tw, g.th); c.fill();
+        if (front) {
+          const k = content(p, g, i), ic = k.icon, ir = ic.r;
+          c.fillStyle = col.accent; c.beginPath(); c.arc(ic.x, ic.y, ir, 0, 7); c.fill();
+          const ra = ir * 0.55, ea = 4.4;
+          c.strokeStyle = col.paper; c.lineWidth = Math.max(6, ir * 0.2); c.lineCap = "round";
+          c.beginPath(); c.arc(ic.x, ic.y, ra, 0.5, ea); c.stroke();
+          const ex = ic.x + ra * Math.cos(ea), ey = ic.y + ra * Math.sin(ea), hs = ir * 0.3;
+          const dx = -Math.sin(ea), dy = Math.cos(ea), nx = Math.cos(ea), ny = Math.sin(ea);
+          c.fillStyle = col.paper; c.beginPath();
+          c.moveTo(ex + dx * hs, ey + dy * hs);
+          c.lineTo(ex + nx * hs, ey + ny * hs);
+          c.lineTo(ex - nx * hs, ey - ny * hs);
+          c.closePath(); c.fill();
+          c.fillStyle = col.ink; write(c, k.name, k.cx, k.nameY);
+          write(c, k.amount, k.cx, k.amountY);
+        } else {
+          const r = Math.min(g.th * 0.34, g.tw * 0.3);
+          c.fillStyle = col.paper; c.beginPath(); c.arc(cx, cy, r, 0, 7); c.fill();
+          c.fillStyle = col.ink; c.font = font(Math.max(40, g.th * 0.55));
+          c.textAlign = "center"; c.textBaseline = "middle";
+          c.fillText("?", cx, cy);
+        }
+        c.restore();
+      }
+      if (s > 2.6) {
+        const fl = flag(p, g), k = 1 + (STAMP - 1) * (1 - ease(ramp(s, 2.6, 3)));
+        const st = ramp(s, 2.6, 2.8);
+        c.save(); c.globalAlpha *= st;
+        c.translate(fl.x, fl.y); c.scale(k, k);
+        c.lineJoin = "round";
+        c.beginPath(); c.roundRect(-fl.bw / 2, -fl.bh / 2, fl.bw, fl.bh, 20);
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; c.stroke();
+        c.fillStyle = col.accent; c.fill();
+        c.fillStyle = col.paper; write(c, fl.f, 0, 0);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), s = clamp(p.s, 0, 3), pts = [];
+      for (const t of g.tiles) {
+        pts.push([t.left - EDGE, t.top - EDGE], [t.left + g.tw + EDGE, t.top + g.th + EDGE]);
+      }
+      if (s > 2.6) {
+        const fl = flag(p, g), k = 1 + (STAMP - 1) * (1 - ease(ramp(s, 2.6, 3)));
+        const hw = (fl.bw / 2 + EDGE) * k, hh = (fl.bh / 2 + EDGE) * k;
+        pts.push([fl.x - hw, fl.y - hh], [fl.x + hw, fl.y + hh]);
+      }
+      const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+      return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    },
+    report(p) {
+      const g = geo(p), s = clamp(p.s, 0, 3);
+      const tc = i => [g.tiles[i].left + g.tw / 2, g.tiles[i].top + g.th / 2];
+      return {
+        state: names[Math.round(s)],
+        anchors: {
+          top: tc(0), middle: tc(1), bottom: tc(2),
+          flag: [g.tiles[2].left + g.tw / 2, flag(p, g).y]
+        }
+      };
+    }
+  };
+})();

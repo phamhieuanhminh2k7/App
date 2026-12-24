@@ -1,0 +1,1 @@
+{"winner":"two","one_breaks":["8: second piece begins on filler \"So\"","7: number is said twice and is not at the very end; it runs on to the apology and refund"],"two_breaks":[],"one_approve":false,"two_approve":true,"why":"Two holds the eleven days for the last line, said once, with clean edges. One repeats the number, runs past it, and starts a piece on \"So\"."}

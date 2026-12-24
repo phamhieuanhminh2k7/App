@@ -1,0 +1,9 @@
+texts 222
+as it grew drawn 1 288
+told to reuse drawn 1 329
+tidied drawn 0 329
+tidied + habits drawn 0 329
+as it grew       library 15 runs 6/6  coverage 0.92  $0.021  86 s  habits broken 2.7  not worse 0/6  approve 0/6
+told to reuse    library 15 runs 6/6  coverage 0.94  $0.016  75 s  habits broken 3.0  not worse 0/6  approve 0/6
+tidied           library 8 runs 6/6  coverage 1.00  $0.006  62 s  habits broken 2.3  not worse 0/6  approve 0/6
+tidied + habits  library 8 runs 6/6  coverage 1.00  $0.006  60 s  habits broken 1.5  not worse 0/6  approve 0/6

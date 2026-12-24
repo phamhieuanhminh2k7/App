@@ -1,0 +1,1 @@
+{"story":"Guest's unproofed sign misspells Orsini's Pharmacy, forcing an $1,340 remake.","why":"Minor proofing slip causes costly remake; speaker's own error, real cost to client.","ranges":[[734,738],[742,759],[761,765],[767,772]]}

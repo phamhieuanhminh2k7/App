@@ -1,0 +1,153 @@
+=== saltbag
+KINDS["saltbag"] = (function(){
+  const names = ["bag", "worth", "priced"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const rgb = hex => { let h = String(hex).replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const lum = hex => { const v = rgb(hex); return 0.299 * v[0] + 0.587 * v[1] + 0.114 * v[2]; };
+  const on = (fill, col) => lum(fill) > 130 ? col.ink : col.paper;
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.95 : /[ilIj.,:;'!| ]/.test(ch) ? 0.34 : /[A-Z]/.test(ch) ? 0.76 : 0.63), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 2);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)), high: lines.length * z * 1.1 };
+  };
+  const write = (c, f, x, y) => {
+    c.font = "bold " + f.z + "px Arial"; c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+
+  const geo = p => {
+    const s = clamp(p.s, 0, 2), w = p.w, h = p.h, T = p.y - h / 2;
+    const bw = Math.min(w * 0.66, h * 0.56), bh = h * 0.62;
+    const B = T + h * lerp(0.93, 0.76, ease(ramp(s, 0, 0.45)));
+    const salt = wrap("SALT", h * 0.08, bw * 0.8, h * 0.1);
+
+    const fall = ease(ramp(s, 0.45, 0.9));
+    const leave = ease(ramp(s, 1.1, 1.45));
+    const text = wrap(p.worth, h * 0.085, w * 0.82, h * 0.185 - 40);
+    const lw = clamp(text.wide + 80, w * 0.4, w - 2 * EDGE - 4);
+    const lh = Math.max(h * 0.13, text.high + 40);
+    const top = T + h * 0.8 - h * 0.02 * (1 - fall) + h * 0.015 * leave;
+    const label = { text, w: lw, h: lh, x: p.x, y: top + lh / 2, a: ramp(s, 0.45, 0.65) * (1 - leave) };
+
+    const u = ramp(s, 1.15, 1.9);
+    const tw = w * 0.64, th = h * 0.25, d = h * 0.2;
+    const idle = Math.sin((p.t || 0) * 1.6) * 0.012 * ramp(s, 1.9, 2);
+    const angle = 0.55 * Math.cos(u * Math.PI * 3) * (1 - u) - 0.04 * u + idle;
+    const tag = {
+      w: tw, h: th, d, angle,
+      px: p.x, py: B - bh * 0.86,
+      a: ramp(s, 1.15, 1.4),
+      text: wrap(p.price, h * 0.1, tw - 60, th - 90)
+    };
+    return { s, T, w, h, bw, bh, B, salt, label, tag };
+  };
+
+  const turn = (m, x, y) => [m.px + x * Math.cos(m.angle) - y * Math.sin(m.angle), m.py + x * Math.sin(m.angle) + y * Math.cos(m.angle)];
+  const tagPoints = m => {
+    const l = -m.w / 2, r = m.w / 2, t = m.d - m.h / 2, b = m.d + m.h / 2, k = m.h * 0.28;
+    return [[l + k, t], [r - k, t], [r, t + k], [r, b], [l, b], [l, t + k]];
+  };
+  const shape = (c, points) => {
+    c.beginPath();
+    points.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]));
+    c.closePath();
+  };
+  const sticker = (c, path, fill, col) => {
+    c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; path(); c.stroke();
+    c.fillStyle = fill; path(); c.fill();
+  };
+
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, x = p.x;
+      c.save();
+      c.setLineDash([]); c.lineCap = "round"; c.lineJoin = "round";
+
+      const bw = g.bw, bh = g.bh, B = g.B, top = B - bh;
+      const bag = () => {
+        c.beginPath();
+        c.moveTo(x - bw * 0.34, top);
+        for (let i = 1; i <= 8; i++) c.lineTo(x - bw * 0.34 + bw * 0.68 * i / 8, top + (i % 2 ? bh * 0.035 : 0));
+        c.lineTo(x + bw * 0.24, top + bh * 0.14);
+        c.bezierCurveTo(x + bw * 0.44, top + bh * 0.2, x + bw * 0.5, top + bh * 0.3, x + bw * 0.5, top + bh * 0.46);
+        c.lineTo(x + bw * 0.47, B - bh * 0.06);
+        c.quadraticCurveTo(x + bw * 0.46, B, x + bw * 0.38, B);
+        c.lineTo(x - bw * 0.38, B);
+        c.quadraticCurveTo(x - bw * 0.46, B, x - bw * 0.47, B - bh * 0.06);
+        c.lineTo(x - bw * 0.5, top + bh * 0.46);
+        c.bezierCurveTo(x - bw * 0.5, top + bh * 0.3, x - bw * 0.44, top + bh * 0.2, x - bw * 0.24, top + bh * 0.14);
+        c.closePath();
+      };
+      sticker(c, bag, col.second, col);
+      const tie = () => { c.beginPath(); c.roundRect(x - bw * 0.27, top + bh * 0.115, bw * 0.54, bh * 0.05, bh * 0.025); };
+      c.fillStyle = col.accent; tie(); c.fill();
+      c.fillStyle = on(col.second, col);
+      write(c, g.salt, x, B - bh * 0.13);
+
+      const l = g.label;
+      if (l.a > 0) {
+        c.save(); c.globalAlpha *= l.a;
+        sticker(c, () => { c.beginPath(); c.roundRect(l.x - l.w / 2, l.y - l.h / 2, l.w, l.h, 24); }, col.accent, col);
+        c.fillStyle = on(col.accent, col);
+        write(c, l.text, l.x, l.y);
+        c.restore();
+      }
+
+      const m = g.tag;
+      if (m.a > 0) {
+        c.save(); c.globalAlpha *= m.a;
+        c.translate(m.px, m.py); c.rotate(m.angle);
+        const points = tagPoints(m);
+        sticker(c, () => shape(c, points), col.third, col);
+        const hole = m.d - m.h / 2 + 30;
+        c.strokeStyle = col.paper; c.lineWidth = 9;
+        c.beginPath(); c.moveTo(0, 0); c.lineTo(0, hole); c.stroke();
+        c.fillStyle = col.paper;
+        c.beginPath(); c.arc(0, hole, 17, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(0, 0, 15, 0, Math.PI * 2); c.fill();
+        c.fillStyle = on(col.third, col);
+        write(c, m.text, 0, m.d + 26);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = p.x - g.bw / 2 - EDGE, y0 = g.B - g.bh - EDGE, x1 = p.x + g.bw / 2 + EDGE, y1 = g.B + EDGE;
+      const add = (a, b, d, e) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, d); y1 = Math.max(y1, e); };
+      const l = g.label;
+      if (l.a > 0) add(l.x - l.w / 2 - EDGE, l.y - l.h / 2 - EDGE, l.x + l.w / 2 + EDGE, l.y + l.h / 2 + EDGE);
+      const m = g.tag;
+      if (m.a > 0) for (const q of tagPoints(m)) {
+        const r = turn(m, q[0], q[1]);
+        add(r[0] - EDGE, r[1] - EDGE, r[0] + EDGE, r[1] + EDGE);
+      }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(g.s)],
+        anchors: {
+          bag: [p.x, g.B - g.bh / 2],
+          worth: [g.label.x, g.label.y],
+          price: turn(g.tag, 0, g.tag.d)
+        }
+      };
+    }
+  };
+})();

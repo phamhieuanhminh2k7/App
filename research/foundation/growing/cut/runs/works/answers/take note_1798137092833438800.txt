@@ -1,0 +1,1 @@
+{"part":"edges","rule":"Begin each cut at the first line of the story's main event that needs no reference to earlier talk, and drop any lead-in exchange the story does not depend on.","same_as":null,"check":{"sum":["from","to"],"op":"max","value":42}}

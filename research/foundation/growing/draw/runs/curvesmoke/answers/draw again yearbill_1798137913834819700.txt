@@ -1,0 +1,101 @@
+=== yearbill
+KINDS["yearbill"] = (function(){
+  const names = ["blank", "printing", "total"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const FRAC = [0.9, 0.6, 0.75, 0.5, 0.8, 0.65];
+  const N = FRAC.length;
+  const LABEL_PX = 44;
+  const geo = p => {
+    const W = Math.min(p.w * 0.62, 640), H = p.h * 0.86;
+    const x0 = p.x - W / 2, y0 = p.y - H / 2, x1 = p.x + W / 2, y1 = y0 + H;
+    const tooth = W * 0.03, pad = W * 0.08;
+    const rowX0 = x0 + pad, rowX1 = x1 - pad, rowW = rowX1 - rowX0;
+    const totalY = y0 + H * 0.78;
+    const yb = y1 - tooth;
+    return { W, H, x0, y0, x1, y1, tooth, yb, rowX0, rowX1, rowW, totalY, barH: H * 0.02 };
+  };
+  // split text into whole words, each line no wider than maxW at the given size
+  const wrap = (c, text, size, maxW) => {
+    c.font = "bold " + size + "px Arial";
+    const words = text.split(" ").filter(w => w.length > 0);
+    const lines = [];
+    let cur = "";
+    for (const wd of words) {
+      const t = cur ? cur + " " + wd : wd;
+      if (cur && c.measureText(t).width > maxW) { lines.push(cur); cur = wd; }
+      else cur = t;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      const items = clamp(p.s, 0, 1), total = clamp(p.s - 1, 0, 1);
+      c.save();
+      // receipt body with zigzag bottom edge
+      const yb = g.yb, n = 12;
+      c.fillStyle = col.paper;
+      c.beginPath();
+      c.moveTo(g.x0, g.y0);
+      c.lineTo(g.x1, g.y0);
+      c.lineTo(g.x1, yb);
+      for (let i = 1; i <= n; i++) c.lineTo(g.x1 - g.W * i / n, i % 2 ? g.y1 : yb);
+      c.closePath();
+      c.fill();
+      // line items print down the bill (bars, no text)
+      c.fillStyle = col.ink;
+      for (let i = 0; i < N; i++) {
+        const prog = clamp(items * N - i, 0, 1);
+        if (prog <= 0) continue;
+        const y = g.y0 + g.H * 0.12 + i * g.H * 0.075 - (1 - prog) * g.H * 0.03;
+        c.save();
+        c.globalAlpha *= prog;
+        c.fillRect(g.rowX0, y, g.rowW * FRAC[i], g.barH);
+        c.restore();
+      }
+      // divider above the total, fades in with the items
+      c.save();
+      c.globalAlpha *= items * 0.4;
+      c.strokeStyle = col.ink; c.lineWidth = 4;
+      const divY = g.totalY - g.H * 0.05;
+      c.beginPath(); c.moveTo(g.rowX0, divY); c.lineTo(g.rowX1, divY); c.stroke();
+      c.restore();
+      // total block: label on its own line, amount wrapped below it, underline under the amount
+      c.save();
+      c.globalAlpha *= total;
+      c.fillStyle = col.ink;
+      c.textBaseline = "middle";
+      c.textAlign = "left";
+      c.font = "bold " + LABEL_PX + "px Arial";
+      c.fillText("TOTAL", g.rowX0, g.totalY);
+      const top = g.totalY + LABEL_PX / 2 + 14;
+      const avail = (yb - 24) - top;
+      const text = String(p.total || "");
+      let size = 40, lines = [];
+      for (let s = 96; s >= 40; s -= 4) {
+        size = s;
+        lines = wrap(c, text, s, g.rowW);
+        if (lines.length * s * 1.15 <= avail) break;
+      }
+      const lineH = size * 1.15;
+      c.font = "bold " + size + "px Arial";
+      c.textAlign = "right";
+      lines.forEach((ln, i) => c.fillText(ln, g.rowX1, top + lineH * (i + 0.5)));
+      // underline draws across under the amount
+      const uy = top + lineH * lines.length + 8;
+      c.strokeStyle = col.accent; c.lineWidth = 8;
+      c.beginPath(); c.moveTo(g.rowX0, uy); c.lineTo(g.rowX0 + g.rowW * total, uy); c.stroke();
+      c.restore();
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      return [g.x0, g.y0, g.x1, g.y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return { state: names[Math.round(clamp(p.s, 0, 2))], anchors: { total: [g.rowX1, g.totalY] } };
+    }
+  };
+})();

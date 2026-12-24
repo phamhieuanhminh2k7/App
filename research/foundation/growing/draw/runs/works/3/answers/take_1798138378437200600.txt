@@ -1,0 +1,1 @@
+{"part":"placing","rule":"Keep the top of the frame free for the title by placing every picture low enough that no part of it, including anything that sticks up from it, reaches into the title area.","check":{"field":"top","op":"min","value":641,"where":null},"already":true}

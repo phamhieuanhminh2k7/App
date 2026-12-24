@@ -1,0 +1,1 @@
+{"needed":"A stranger must hear that she plugged her own sign into the shop window overnight, that the pharmacy's cousin then saw it lit up reading 'Orsini's Pharmcy', and the ending: the remake cost $1,340 and eleven days.","runs":[{"from":734,"to":739,"role":"setup"},{"from":742,"to":751,"role":"turn"},{"from":764,"to":764,"role":"payoff"}]}

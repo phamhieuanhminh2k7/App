@@ -1,0 +1,301 @@
+{
+ "resources": [
+  {
+   "id": "footage",
+   "name": "Your clips",
+   "type": "variable",
+   "kind": "video",
+   "gate": false,
+   "about": "what you filmed for this video",
+   "x": 60,
+   "y": 90,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "seen",
+   "name": "What is in the clips",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "made by code and cheap watchers",
+   "x": 260,
+   "y": 90,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "cut",
+   "name": "The cut",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "which piece, from when to when",
+   "x": 460,
+   "y": 90,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "times",
+   "name": "The words with their seconds",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 660,
+   "y": 90,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "drawing",
+   "name": "The drawing",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "everything drawn on the screen, as one page",
+   "x": 860,
+   "y": 90,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "film",
+   "name": "The video",
+   "type": "made",
+   "kind": "video",
+   "gate": false,
+   "about": "silent for now",
+   "x": 1060,
+   "y": 90,
+   "asked_by": null,
+   "view": null
+  }
+ ],
+ "agents": [
+  {
+   "id": "eyes",
+   "name": "Watches the clips",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "footage"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "a table of what is in the footage, with its words"
+     ],
+     "gives": [
+      "seen"
+     ],
+     "after": null
+    }
+   ],
+   "crew": null,
+   "tool": "ref_eyes",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 160,
+   "y": 280,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high"
+  },
+  {
+   "id": "chooser",
+   "name": "Chooser",
+   "kind": "one",
+   "model": "opus",
+   "reads": [
+    "seen"
+   ],
+   "fixed": [
+    {
+     "name": "The look",
+     "text": "{\"frame\": [1080, 1920], \"ground\": \"#FCD626\", \"colours\": [\"#FCD626\", \"#050405\", \"#312F2A\"], \"captions\": \"word by word\", \"caption_size\": 0.05, \"caption_place\": 0.8, \"caption_colour\": \"#FFFFFF\", \"seconds\": 55}"
+    },
+    {
+     "name": "What sort of job this is",
+     "text": "Drawn new, or chosen: chosen from the footage\nWhat its pieces share: time: one order, one length\nWho can check it: code: clips, seconds, length; eyes: whether the piece shows it\nWhat it reads: long (the table of the footage)"
+    }
+   ],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "choose the pieces and their order"
+     ],
+     "gives": [
+      "cut"
+     ],
+     "after": null,
+     "check": [
+      "ref_cut"
+     ]
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You choose from the footage of a video of this sort: talking-to-camera day vlog with captions and graphic recaps. You get a table: every clip in stretches, with its seconds, what is seen and what is said. The people in the footage tell it: choose whole sentences that make sense one after the other, begin a piece 0.1 s before its first word and end it 0.15 s after its last.\nThe film lasts about 55 seconds; in the reference a picture usually stays 2.2 s.\nAnswer with only this JSON: {\"pieces\": [{\"clip\": \"exact name\", \"from\": 0.0, \"to\": 0.0, \"why\": \"at most 8 words\"}]}\nSeconds are those of the clip. Never use the same seconds twice. Never a piece under 0.6 s. Show what happens, not what comes before it.\n\n## HOW VIDEOS OF THIS KIND DO IT\n- Default to the speaker's face in close-up over a caption panel. About half of the stretches are only this, so do not force a picture onto every line.\n- Leave the face only when the words name something showable (an object, a place, weather, an amount) or give the result of a step. Linking words get captions only.\n- Change something about every 2.1 s. Let no stretch run past 3.8 s, and expect about 24 hard cuts in 55 s.\n- Do not cut on every word: only 48% of changes land on a word start and 4% on a sentence start. Place the change on the named thing, inside the sentence.\n- Open on the face with a frank admission and large captions, with no title card or logo. Bring the first special picture at about 6 s.\n- Use one loud one-off early: the named object pushed up to the lens, the speaker cut out with a white outline on a flat colour, about 2 s, never repeated.\n- When the story moves to a new place, show a full-screen map for 1 to 1.5 s with one area coloured and one labelled dot, best when it adds a name the voice leaves out.\n- Turn each outcome into the same numbered result card with a verdict of about two words and a pass or fail mark. Use it about 3 times, spread to the end, and hold it at least 1 to 2.5 s.\n- Blow up a spoken amount as a huge figure with a short unit, for about 1 s. Use it at most twice, only for numbers that surprise or matter.\n- Give one breather of 4 to 6 s at about two thirds of the length: real footage of what the speaker admires, few words, voice pauses left open.\n- When the speaker describes surroundings, keep the face on top and put the real footage in the lower half, so the claim is seen as well as heard.\n- End on the speaker with the open next step and a small expression, not a summary card. Return to the opening layout in a different place.\n- Avoid the reference's weak spots: long runs of face over an almost empty panel, and a map or street shot of about 1 s with no link to the words.\n- Small side jokes, such as a sound word captioned during a pause, may fill a gap of under 1 s (maybe only this one).",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 390,
+   "y": 280,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "medium"
+  },
+  {
+   "id": "clock",
+   "name": "Clock",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "cut",
+    "seen"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "gives every word its second"
+     ],
+     "gives": [
+      "times"
+     ],
+     "after": null
+    }
+   ],
+   "crew": null,
+   "tool": "ref_clock",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 620,
+   "y": 280,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high"
+  },
+  {
+   "id": "drawer",
+   "name": "Drawer",
+   "kind": "one",
+   "model": "opus",
+   "reads": [
+    "times",
+    "cut"
+   ],
+   "fixed": [
+    {
+     "name": "The look",
+     "text": "{\"frame\": [1080, 1920], \"ground\": \"#FCD626\", \"colours\": [\"#FCD626\", \"#050405\", \"#312F2A\"], \"captions\": \"word by word\", \"caption_size\": 0.05, \"caption_place\": 0.8, \"caption_colour\": \"#FFFFFF\", \"seconds\": 55}"
+    },
+    {
+     "name": "What sort of job this is",
+     "text": "Drawn new, or chosen: new (drawn)\nWhat its pieces share: space and time: one picture\nWho can check it: code: runs, inside the frame, large enough; eyes: whether it shows the thing\nWhat it reads: short"
+    },
+    {
+     "name": "The form of a drawing",
+     "text": "THE FORM OF A PIECE FILE (plain browser JavaScript, no imports, no modules, no network, no timers, no Math.random):\nThe page has one table of THINGS with a timeline. A piece never draws by itself and never loops over time: it SCHEDULES things and their changes, once, at load. The floor moves, draws, checks and films them.\n  PIECES.always.push(function(kit){ ... });            // runs once, first: ground, captions, rows that are always there\n  PIECES[\"Name of the ability\"] = function(call, kit){ ... };   // runs once per call of that ability, in the order of the calls\ncall = {n, name, first, last (word numbers), t0, t1 (seconds), target (text from the leader), idea, settings (the worker's JSON), row (the small letters written for this call), top (true if it lies on another call)}\nkit.W, kit.H (frame), kit.length (seconds), kit.words [{i,w,s,e}], kit.head {key: value}, kit.facts [[id, ...columns]], kit.calls (all), kit.assets, kit.font, kit.look\nkit.t(i) = second word i begins; kit.end(i) = second it ends. A change that belongs to a word starts at kit.t(i).\nkit.add(id, kind, props, atSecond, {how: \"fade\"|\"pop\"|\"drop\"|\"draw\"|\"none\", dur})   a new thing. Adding an id that is still on screen changes that thing instead.\nkit.to(id, props, atSecond, dur, ease)      ease: \"inout\" (default) | \"out\" | \"in\" | \"linear\" | \"spring\" | \"back\". Numbers, \"#rrggbb\" colours and arrays of numbers glide; other values switch at half.\nkit.remove(id, atSecond, dur)               fades out and ends it\nkit.has(id[, at]), kit.get(id[, at]) -> props (without `at`: after everything scheduled so far), kit.ids(prefix[, at]) -> ids alive\nkit.fault(\"sentence\")                        say what you cannot do for a call (never fail silently)\nkit.measure(text, size) -> width in px\nKinds and their props (all take a = opacity 0..1, z = layer, scale, rot in degrees, clip [x,y,w,h]):\n  rect {x,y,w,h,r,fill,stroke,lw,dash:[..]}      circle {x,y,r,fill,stroke,lw}\n  line {x,y,x2,y2,color,lw,part 0..1,dash}       poly {pts:[[x,y],..],fill,stroke,lw,part,open}\n  text {x,y,text,size(px),color(\"#rrggbb\"),align:\"center\"|\"left\"|\"right\",weight(\"bold\"/\"900\"),font,outline(\"#rrggbb\"),olw,maxw(wraps),strike 0..1,strikeColor,\n        num (a number that glides, so it counts; dec decimals, pre, suf) instead of text}      y is the middle of the line.\n  Any thing may carry pin: [parentId, point], dx, dy: its x,y then follow the parent's `project(props, point)` at every moment.\nYour own kind, when these are not enough (a map, a figure):  KINDS.name = { draw(ctx, p, kit){ canvas 2d, frame pixels }, box(p){ return [x0,y0,x1,y1] }, project(p, point){ return [x,y] } };  everything that changes must be a prop (so it can glide); `draw` must give the same picture for the same props.\nContinuity: what stays on screen from one call to the next is the SAME thing id, moved with kit.to; never remove and add it again. Before a call changes something, read where it is with kit.get.\nIds: stable and telling (\"value\", \"unit12\", \"person40\", \"pile_a\").\nRules checked on every frame afterwards: no text over text; nothing of text outside the frame; no text under 1.6% of the height; no empty screen; nothing still longer than 3 s unless meant; no jump (something far from where it was 0.1 s ago); no word of the script missing from the screen if the kind shows captions. Old things must be moved or removed when a new call needs their room.\n"
+    }
+   ],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "draw the picture of the whole video"
+     ],
+     "gives": [
+      "drawing"
+     ],
+     "after": null,
+     "check": [
+      "ref_drawing"
+     ]
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You draw the whole picture of ONE video of this sort: talking-to-camera day vlog with captions and graphic recaps, as one file of JavaScript in the form you were given (THE FORM OF A DRAWING). There are no calls and no workers here: write everything into PIECES.always.push(function(kit){ ... }). kit.words are the words with their seconds; kit.t(i) is the second word i begins. The film itself lies under your drawing: leave the ground empty, and cover faces and hands never.\nThe frame is 1080 x 1920. Drawn in this kind: a map, cards, titles and labels, huge words as the picture and arrows, circles, stickers laid on. The app writes the captions itself between 1459 and 1651 down: keep that strip free, and never write the spoken sentence yourself.\nGive only the file. For every sentence ask: what does the viewer SEE that the words do not say? One thing carried on and changed is better than a new picture each time. What is no longer needed goes away before the next thing needs its room. Something changes at least every 3 seconds. Nothing leaves the frame, no letter is under 40 px high, no text lies on another text.\n\n## HOW VIDEOS OF THIS KIND DO IT\n- Split the frame: filmed picture in the top 60%, flat panel in the bottom 40%, full width, same place in nearly every stretch.\n- Make the panel flat #FCD626 with an even grid of small pale dots and a white wavy top edge about 2 to 3% of the frame high. No gradients (the exact yellow is maybe only this one).\n- Keep the palette small: the panel yellow, near-black navy or purple for ink, white, cream for cards, and one hot pink accent.\n- Set captions in heavy rounded capitals, white with a thick dark purple or navy outline and a small drop shadow, centred at about 70% of the frame height, each line 4 to 5% of the frame high.\n- Show 1 to 2 words at a time, 3 at most, built word by word and replaced at once, with no long fades.\n- Give pink to one stressed word per phrase at most, slightly larger than its neighbours. Leave plain phrases all white.\n- Build the result card from two parts: a small dark heading with the step number, and below it a cream rounded box with dark outline, drop shadow and a bold dark verdict of about two words, 3 to 4% of the frame high.\n- Bring the card in tilted and settle it level in about 0.3 s. Then draw the mark at the left of the verdict as a separate beat, up to 1 s later: red cross for failed, green tick for went well.\n- Keep the card's design and place identical each time. Only the number, verdict and mark change.\n- Draw big figures at 6 to 8% of the frame high or more, with thick outline and a smaller unit. Build them digit by digit, then add the unit, in under 1 s.\n- Draw maps flat: cream land, blue sea, thin grey borders, one bright green area, one dot with one bold label. Start as a tilted white-bordered card, straighten it and fill the frame in about 0.4 s.\n- Keep moves short, about 0.3 s, with a fast start and slow settle. Then hold still, with nothing frozen longer than about 1.9 s.\n- For a cut-out person or object, use a clean white outline on a tinted version of the panel colour, and let the object cover up to 40% of the frame.\n- Do not copy the faults: a large panel left empty, detailed road maps with many tiny labels, captions covering a card, or beige half-faded words that read poorly on yellow.",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 850,
+   "y": 280,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "medium"
+  },
+  {
+   "id": "filmer",
+   "name": "Film maker",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "seen",
+    "cut",
+    "times",
+    "drawing"
+   ],
+   "fixed": [
+    {
+     "name": "The look",
+     "text": "{\"frame\": [1080, 1920], \"ground\": \"#FCD626\", \"colours\": [\"#FCD626\", \"#050405\", \"#312F2A\"], \"captions\": \"word by word\", \"caption_size\": 0.05, \"caption_place\": 0.8, \"caption_colour\": \"#FFFFFF\", \"seconds\": 55}"
+    }
+   ],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "lay everything into one film"
+     ],
+     "gives": [
+      "film"
+     ],
+     "after": null
+    }
+   ],
+   "crew": null,
+   "tool": "ref_film",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 1080,
+   "y": 280,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high"
+  }
+ ]
+}

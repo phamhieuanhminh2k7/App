@@ -1,0 +1,76 @@
+=== cupgrid
+KINDS["cupgrid"] = (function(){
+  const names = ["empty", "filling", "total"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const geo = p => {
+    const n = Math.max(0, Math.round(Number(p.cups) || 0));
+    const band = Math.min(p.h * 0.16, 220);
+    const pad = p.w * 0.03;
+    const gw = p.w - 2 * pad, gh = p.h - band - 2 * pad;
+    const cols = Math.max(1, Math.ceil(Math.sqrt(Math.max(1, n) * gw / gh)));
+    const rows = Math.max(1, Math.ceil(Math.max(1, n) / cols));
+    const cs = Math.min(gw / cols, gh / rows, 200);
+    const left = p.x - cols * cs / 2;
+    const top = p.y - p.h / 2 + pad + (gh - rows * cs) / 2;
+    return { n, band, pad, cols, rows, cs, left, top, gridBottom: top + rows * cs, textY: p.y + p.h / 2 - band / 2 };
+  };
+  const cupPath = (c, cx, cy, W, H) => {
+    c.beginPath();
+    c.moveTo(cx - W / 2, cy - H / 2);
+    c.lineTo(cx + W / 2, cy - H / 2);
+    c.lineTo(cx + W * 0.35, cy + H / 2);
+    c.lineTo(cx - W * 0.35, cy + H / 2);
+    c.closePath();
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      const f = clamp(p.s, 0, 1), tv = clamp(p.s - 1, 0, 1);
+      c.save();
+      for (let i = 0; i < g.n; i++) {
+        const row = Math.floor(i / g.cols);
+        const cx = g.left + (i % g.cols + 0.5) * g.cs;
+        const cy = g.top + (row + 0.5) * g.cs;
+        const W = g.cs * 0.6, H = g.cs * 0.62, lw = Math.max(2, g.cs * 0.05);
+        const v = clamp(f * g.rows - row, 0, 1);
+        // outline, always present
+        c.lineJoin = "round";
+        c.strokeStyle = col.paper; c.lineWidth = lw;
+        cupPath(c, cx, cy, W, H); c.stroke();
+        c.beginPath(); c.arc(cx + W / 2, cy, W * 0.25, -Math.PI / 2, Math.PI / 2); c.stroke();
+        // filled layer pops in row by row
+        if (v > 0) {
+          const k = 0.3 + 0.7 * v;
+          c.save();
+          c.translate(cx, cy); c.scale(k, k); c.translate(-cx, -cy);
+          c.globalAlpha *= v;
+          c.fillStyle = col.accent;
+          cupPath(c, cx, cy, W, H); c.fill();
+          c.restore();
+        }
+      }
+      if (tv > 0) {
+        const text = String(g.n) + (p.unit ? " " + p.unit : "");
+        let size = Math.min(160, Math.floor(p.h * 0.1));
+        c.globalAlpha *= tv;
+        c.fillStyle = col.paper; c.textAlign = "center"; c.textBaseline = "middle";
+        c.font = "bold " + size + "px Arial";
+        const w = c.measureText(text).width;
+        if (w > p.w * 0.9) size = Math.max(40, Math.floor(size * p.w * 0.9 / w));
+        c.font = "bold " + size + "px Arial";
+        c.fillText(text, p.x, g.textY);
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      const x0 = g.left, y0 = g.top, x1 = g.left + g.cols * g.cs;
+      const y1 = p.s > 1 ? p.y + p.h / 2 : g.gridBottom;
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return { state: names[Math.round(clamp(p.s, 0, 2))], anchors: { grid: [g.left, g.top], total: [p.x, g.textY] } };
+    }
+  };
+})();

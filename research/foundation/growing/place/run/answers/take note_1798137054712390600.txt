@@ -1,0 +1,3 @@
+```json
+[{"part": "choosing", "rule": "No card in any video may be red.", "check": null, "same": "r1c", "replaces": []}, {"part": "choosing", "rule": "Each card laid on a sentence must show a thing that the words of that sentence are about; a picture of an object the sentence does not name or describe is not used.", "check": null, "same": null, "replaces": []}]
+```

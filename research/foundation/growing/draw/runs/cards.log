@@ -1,0 +1,6 @@
+choosing 1 n 12 agree 0.4 first valid 12 {'false_new': 0, 'n_lib': 20, 'false_library': 23, 'n_new': 40, 'other_piece': 13} $ 0.00106
+choosing 2 n 12 agree 0.13 first valid 12 {'false_new': 0, 'n_lib': 20, 'false_library': 36, 'n_new': 40, 'other_piece': 16} $ 0.00135
+choosing 3 n 12 agree 0.42 first valid 12 {'false_new': 2, 'n_lib': 20, 'false_library': 24, 'n_new': 40, 'other_piece': 9} $ 0.0014
+inputs 1 n 12 agree 0.57 first valid 8  $ 0.00131
+inputs 2 n 12 agree 0.65 first valid 8  $ 0.00147
+inputs 3 n 12 agree 0.78 first valid 12  $ 0.00114

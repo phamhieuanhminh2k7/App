@@ -1,0 +1,1 @@
+{"needed":"A baker built a bride's chapel cake from an old brochure without visiting the church, and the grandmother asked which church it was, so a stranger needs the skipped visit, the wrong church, and the full £680 refund to follow the ending.","runs":[{"from":220,"to":225,"role":"setup"},{"from":234,"to":239,"role":"turn"},{"from":527,"to":528,"role":"payoff"}]}

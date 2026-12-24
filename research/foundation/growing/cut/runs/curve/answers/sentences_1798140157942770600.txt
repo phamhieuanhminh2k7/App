@@ -1,0 +1,1 @@
+{"needed":"A grandmother asks which church the cake shows, and the speaker learns the spire fell in 1987; she had copied a 1974 brochure, and the couple got a full £680 refund.","runs":[{"from":497,"to":500,"role":"hook"},{"from":503,"to":503,"role":"turn"},{"from":506,"to":506,"role":"setup"},{"from":513,"to":513,"role":"turn"},{"from":527,"to":528,"role":"payoff"}]}

@@ -1,0 +1,1 @@
+{"part":"moment","rule":"Choose the story beat that ends on the figure the client wants as the final spoken line, and stop the cut there; do not let it trail into unrelated talk or a bare reaction after the payoff.","same_as":6,"check":null}

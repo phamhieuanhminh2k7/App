@@ -1,0 +1,1 @@
+{"part":"placing","rule":"When one thing is split into parts, keep the parts close together near the middle, well away from the frame edges, so they read as one whole cut into pieces and the picture does not look lopsided.","check":null,"already":false}

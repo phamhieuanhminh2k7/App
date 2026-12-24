@@ -1,0 +1,69 @@
+=== tinycoin
+KINDS["tinycoin"] = (function(){
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const geo = p => {
+    const R = Math.min(p.w, p.h) * 0.3;
+    const cy = p.y - p.h * 0.05;
+    return { R, cx: p.x, cy, fs: Math.max(40, Math.round(R * 0.42)) };
+  };
+  const amountText = p => String(p.amount == null ? "" : p.amount);
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      const k = clamp(p.s, 0, 1);
+      const fade = 1 - k;
+      const pulse = 1 + 0.04 * Math.sin((p.t || 0) * 2.2) * fade;
+      const R = g.R * pulse;
+      c.save();
+      // shadow under coin
+      c.globalAlpha *= 0.25 * fade;
+      c.fillStyle = col.ground;
+      c.beginPath(); c.ellipse(g.cx, g.cy + R + 20, R * 0.9, 16, 0, 0, 7); c.fill();
+      c.restore();
+      c.save();
+      // coin body: solid when alone, faint outline when dimmed
+      c.lineWidth = 10;
+      c.strokeStyle = col.accent;
+      c.globalAlpha *= 0.35 + 0.65 * fade;
+      if (k < 1) {
+        c.save();
+        c.fillStyle = col.second;
+        c.globalAlpha *= fade;
+        c.beginPath(); c.arc(g.cx, g.cy, R, 0, 7); c.fill();
+        c.restore();
+      }
+      c.beginPath(); c.arc(g.cx, g.cy, R, 0, 7); c.stroke();
+      c.beginPath(); c.arc(g.cx, g.cy, R * 0.78, 0, 7); c.lineWidth = 4; c.stroke();
+      c.restore();
+      // amount label, wholly inside slot, never under 40 px
+      c.save();
+      const text = amountText(p);
+      c.globalAlpha *= 0.35 + 0.65 * fade;
+      c.fillStyle = col.paper;
+      c.textAlign = "center"; c.textBaseline = "middle";
+      const maxW = p.w * 0.8;
+      let fs = Math.max(40, g.fs);
+      c.font = "bold " + fs + "px Arial";
+      let w = c.measureText(text).width;
+      if (w > maxW) { fs = Math.max(40, Math.floor(fs * maxW / w)); c.font = "bold " + fs + "px Arial"; }
+      c.fillText(text, g.cx, g.cy + g.R + 80);
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      const Rm = g.R * 1.04;
+      return [
+        g.cx - p.w * 0.4,
+        g.cy - Rm,
+        g.cx + p.w * 0.4,
+        Math.max(g.cy + Rm + 36, g.cy + g.R + 80 + g.fs / 2)
+      ];
+    },
+    report(p) {
+      const k = clamp(p.s, 0, 1);
+      const names = ["alone", "dimmed"];
+      const g = geo(p);
+      return { state: names[Math.round(k)], anchors: { coin: [g.cx, g.cy] } };
+    }
+  };
+})();

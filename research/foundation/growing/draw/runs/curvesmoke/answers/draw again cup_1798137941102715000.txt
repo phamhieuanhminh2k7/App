@@ -1,0 +1,170 @@
+=== cup
+KINDS["cup"] = (function(){
+  const names = ["plain", "priced", "shrugged", "giant"];
+  const LH = 1.3;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+  const mctx = document.createElement("canvas").getContext("2d");
+  const wrap = (text, size, maxW) => {
+    mctx.font = "bold " + size + "px Arial";
+    const words = String(text).split(/\s+/).filter(Boolean);
+    const lines = []; let cur = "";
+    for (const wd of words) {
+      const t = cur ? cur + " " + wd : wd;
+      if (!cur || mctx.measureText(t).width <= maxW) cur = t;
+      else { lines.push(cur); cur = wd; }
+    }
+    if (cur) lines.push(cur);
+    if (!lines.length) lines.push("");
+    let widest = 0;
+    for (const l of lines) widest = Math.max(widest, mctx.measureText(l).width);
+    return { lines, widest };
+  };
+  const fitText = (text, maxW, maxH, hi, lo) => {
+    for (let s = hi; s >= lo; s -= 2) {
+      const r = wrap(text, s, maxW);
+      if (r.lines.length * s * LH <= maxH && r.widest <= maxW) return { size: s, lines: r.lines, widest: r.widest };
+    }
+    const r = wrap(text, lo, maxW);
+    return { size: lo, lines: r.lines, widest: r.widest };
+  };
+  const corners = (cx, cy, hw, hh, ang, sc) => {
+    const ca = Math.cos(ang), sa = Math.sin(ang);
+    return [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([x, y]) => {
+      x *= sc; y *= sc;
+      return [cx + x * ca - y * sa, cy + x * sa + y * ca];
+    });
+  };
+  const geo = p => {
+    const s = clamp(p.s || 0, 0, 3);
+    const k = s <= 1 ? 1 : s <= 2 ? lerp(1, 0.9, ease(s - 1)) : lerp(0.9, 1.8, ease(s - 2));
+    const cx = p.x, cw = p.w * 0.5 * k, ch = p.h * 0.52 * k;
+    const cy = p.y - p.h * 0.03 * (1 - ease(s - 2));
+    const top = cy - ch / 2, bot = cy + ch / 2;
+    const tagA = s <= 1 ? ease(s) : 1 - ease(s - 1);
+    const tE = ease(s);
+    const dx = (1 - tE) * p.w * 0.2, dy = -(1 - tE) * p.h * 0.12;
+    const rot = (1 - tE) * 0.9 * Math.cos(tE * Math.PI * 3);
+    const pr = fitText(String(p.price || ""), p.w * 0.2 - 40, p.h * 0.09, 72, 40);
+    const tw = Math.max(p.w * 0.2, pr.widest + 40), th = pr.lines.length * pr.size * LH + 30;
+    const ext = Math.abs(tw / 2 * Math.cos(rot)) + Math.abs(th / 2 * Math.sin(rot));
+    const extY = Math.abs(th / 2 * Math.cos(rot)) + Math.abs(tw / 2 * Math.sin(rot));
+    const tx = clamp(cx + cw * 0.42 + dx, p.x - p.w / 2 + ext, p.x + p.w / 2 - ext);
+    const ty = clamp(cy + ch * 0.12 + dy, p.y - p.h / 2 + extY, p.y + p.h / 2 - extY);
+    const steamA = 1 - ease((s - 1) / 0.8);
+    const base = top - ch * 0.1, L = ch * 0.25;
+    const noteA = ease((s - 1.5) / 0.5) * (1 - ease((s - 2) / 0.5));
+    const nt = fitText(String(p.note || ""), p.w * 0.86, p.h * 0.2, 72, 40);
+    const nTop = bot + 30, nH = nt.lines.length * nt.size * LH;
+    const stampA = ease((s - 2.6) / 0.4);
+    const stampSc = lerp(1.15, 1, stampA);
+    const vt = fitText(String(p.verdict || ""), p.w * 0.7 - 60, p.h * 0.36, 120, 40);
+    const vw = vt.widest + 60, vh = vt.lines.length * vt.size * LH + 40;
+    return { s, k, cx, cw, ch, cy, top, bot, tagA, rot, tx, ty, pr, tw, th, steamA, base, L, noteA, nt, nTop, nH, stampA, stampSc, vt, vw, vh };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      c.save();
+      if (g.steamA > 0.01) {
+        c.save();
+        c.globalAlpha *= g.steamA;
+        c.strokeStyle = col.paper; c.lineWidth = Math.max(6, g.cw * 0.035); c.lineCap = "round";
+        for (let i = 0; i < 3; i++) {
+          const ox = (i - 1) * g.cw * 0.2, ph = (p.t || 0) * 2.5 + i * 1.7;
+          c.beginPath();
+          for (let j = 0; j <= 20; j++) {
+            const f = j / 20, y = g.base - g.L * f;
+            const x = g.cx + ox + Math.sin(ph + f * 6) * g.cw * 0.06 * f;
+            if (j) c.lineTo(x, y); else c.moveTo(x, y);
+          }
+          c.stroke();
+        }
+        c.restore();
+      }
+      const bodyPath = () => {
+        c.beginPath();
+        c.moveTo(g.cx - g.cw / 2, g.top);
+        c.lineTo(g.cx + g.cw / 2, g.top);
+        c.lineTo(g.cx + g.cw * 0.39, g.bot - g.ch * 0.03);
+        c.quadraticCurveTo(g.cx + g.cw * 0.39, g.bot, g.cx + g.cw * 0.33, g.bot);
+        c.lineTo(g.cx - g.cw * 0.33, g.bot);
+        c.quadraticCurveTo(g.cx - g.cw * 0.39, g.bot, g.cx - g.cw * 0.39, g.bot - g.ch * 0.03);
+        c.closePath();
+      };
+      c.fillStyle = col.paper; bodyPath(); c.fill();
+      c.save(); bodyPath(); c.clip();
+      c.fillStyle = col.accent;
+      c.fillRect(g.cx - g.cw, g.cy - g.ch * 0.08, g.cw * 2, g.ch * 0.24);
+      c.restore();
+      c.fillStyle = col.second;
+      c.beginPath(); c.roundRect(g.cx - g.cw * 0.54, g.top - g.ch * 0.04, g.cw * 1.08, g.ch * 0.09, g.ch * 0.04); c.fill();
+      if (g.tagA > 0.01) {
+        c.save();
+        c.globalAlpha *= g.tagA;
+        c.strokeStyle = col.accent; c.lineWidth = 5;
+        c.beginPath();
+        c.moveTo(g.cx + g.cw * 0.3, g.top + g.ch * 0.05);
+        c.lineTo(g.tx, g.ty - g.th / 2);
+        c.stroke();
+        c.translate(g.tx, g.ty); c.rotate(g.rot);
+        c.fillStyle = col.paper;
+        c.beginPath(); c.roundRect(-g.tw / 2, -g.th / 2, g.tw, g.th, 16); c.fill();
+        c.fillStyle = col.ink;
+        c.font = "bold " + g.pr.size + "px Arial"; c.textAlign = "center"; c.textBaseline = "middle";
+        const lh = g.pr.size * LH;
+        g.pr.lines.forEach((l, i) => c.fillText(l, 0, -(g.pr.lines.length - 1) * lh / 2 + i * lh));
+        c.restore();
+      }
+      if (g.noteA > 0.01) {
+        c.save();
+        c.globalAlpha *= g.noteA;
+        c.fillStyle = col.paper;
+        c.font = "bold " + g.nt.size + "px Arial"; c.textAlign = "center"; c.textBaseline = "top";
+        const lh = g.nt.size * LH;
+        g.nt.lines.forEach((l, i) => c.fillText(l, g.cx, g.nTop + i * lh));
+        c.restore();
+      }
+      if (g.stampA > 0.01) {
+        c.save();
+        c.globalAlpha *= g.stampA;
+        c.translate(g.cx, g.cy); c.rotate(-0.12); c.scale(g.stampSc, g.stampSc);
+        c.fillStyle = col.paper; c.strokeStyle = col.accent; c.lineWidth = 10;
+        c.beginPath(); c.roundRect(-g.vw / 2, -g.vh / 2, g.vw, g.vh, 18); c.fill(); c.stroke();
+        c.fillStyle = col.ink;
+        c.font = "bold " + g.vt.size + "px Arial"; c.textAlign = "center"; c.textBaseline = "middle";
+        const lh = g.vt.size * LH;
+        g.vt.lines.forEach((l, i) => c.fillText(l, 0, -(g.vt.lines.length - 1) * lh / 2 + i * lh));
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      const pts = [
+        [g.cx - g.cw * 0.54, g.top - g.ch * 0.04], [g.cx + g.cw * 0.54, g.top - g.ch * 0.04],
+        [g.cx - g.cw * 0.39, g.bot], [g.cx + g.cw * 0.39, g.bot]
+      ];
+      if (g.steamA > 0.01) pts.push([g.cx - g.cw * 0.32, g.base - g.L], [g.cx + g.cw * 0.32, g.base]);
+      if (g.tagA > 0.01) {
+        pts.push(...corners(g.tx, g.ty, g.tw / 2, g.th / 2, g.rot, 1));
+        pts.push([g.cx + g.cw * 0.3, g.top + g.ch * 0.05]);
+      }
+      if (g.noteA > 0.01) pts.push([g.cx - g.nt.widest / 2, g.nTop], [g.cx + g.nt.widest / 2, g.nTop + g.nH]);
+      if (g.stampA > 0.01) pts.push(...corners(g.cx, g.cy, g.vw / 2 + 5, g.vh / 2 + 5, -0.12, g.stampSc));
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const [x, y] of pts) {
+        x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
+      }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(clamp(p.s || 0, 0, 3))],
+        anchors: { lid: [g.cx, g.top], tag: [g.tx, g.ty], note: [g.cx, g.nTop], verdict: [g.cx, g.cy] }
+      };
+    }
+  };
+})();

@@ -1,0 +1,111 @@
+=== cancel
+```javascript
+KINDS["cancel"] = (function(){
+  const names = ["listed", "struck", "kept"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.92 : /[ilIj.,:;'!| ]/.test(ch) ? 0.31 : /[A-Z]/.test(ch) ? 0.73 : 0.6), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)) };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const sticker = (c, col, path, fill) => {
+    c.lineJoin = "round";
+    c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; path(); c.stroke();
+    c.fillStyle = fill; path(); c.fill();
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2, s = clamp(p.s, 0, 2);
+    const cardW = w * 0.86, cardH = h * 0.36, cardT = T + h * 0.56;
+    const name = wrap(p.service, Math.min(110, h * 0.1), cardW * 0.84, cardH * 0.4);
+    const jw = w * 0.6, jt = T + h * 0.1, jh = h * 0.42, jb = jt + jh;
+    const lidH = h * 0.035, lidW = jw * 1.12, lidY = jt - lidH - 8;
+    const total = wrap(p.total, Math.min(110, h * 0.1), jw * 0.8, cardH * 0.3);
+    const ph = total.lines.length * total.z * 1.1 + 30, pw = total.wide + 60;
+    const nameY = cardT + cardH * 0.36, priceY = cardT + cardH * 0.76;
+    const jc = jt + jh * 0.5;
+    const strike = ramp(s, 0, 1);
+    const cardA = 1 - ramp(s, 1, 1.3);
+    const jarA = ramp(s, 1, 1.3);
+    const level = ramp(s, 1.3, 2);
+    const rise = ease(ramp(s, 1.3, 2));
+    const surface = jb - (jh - 6) * level;
+    return { w, h, T, s, cardW, cardH, cardT, name, jw, jh, jt, jb, lidH, lidW, lidY, total, ph, pw, nameY, priceY, jc, strike, cardA, jarA, level, rise, surface };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      c.save();
+
+      if (g.cardA > 0) {
+        c.save(); c.globalAlpha *= g.cardA;
+        const card = () => { c.beginPath(); c.roundRect(p.x - g.cardW / 2, g.cardT, g.cardW, g.cardH, 30); };
+        sticker(c, col, card, col.paper);
+        c.fillStyle = col.ink; write(c, g.name, p.x, g.nameY);
+        if (g.strike > 0) {
+          c.strokeStyle = col.accent; c.lineWidth = Math.max(8, g.name.z * 0.12); c.lineCap = "round";
+          g.name.lines.forEach((t, i) => {
+            const half = em(t) * g.name.z / 2, y = g.nameY + (i - (g.name.lines.length - 1) / 2) * g.name.z * 1.1;
+            const x0 = p.x - half - 10, x1 = p.x + half + 10;
+            c.beginPath(); c.moveTo(x0, y); c.lineTo(lerp(x0, x1, g.strike), y); c.stroke();
+          });
+        }
+        c.restore();
+      }
+
+      if (g.jarA > 0) {
+        c.save(); c.globalAlpha *= g.jarA;
+        const body = () => { c.beginPath(); c.roundRect(p.x - g.jw / 2, g.jt, g.jw, g.jh, g.jw * 0.12); };
+        const lid = () => { c.beginPath(); c.roundRect(p.x - g.lidW / 2, g.lidY, g.lidW, g.lidH, g.lidH * 0.4); };
+        sticker(c, col, body, col.second);
+        if (g.level > 0) {
+          c.save(); body(); c.clip();
+          c.fillStyle = col.accent; c.fillRect(p.x - g.jw / 2, g.surface, g.jw, g.jb - g.surface);
+          c.restore();
+        }
+        sticker(c, col, lid, col.third);
+        c.restore();
+      }
+
+      const py = lerp(g.priceY, g.jc, g.rise);
+      const pill = () => { c.beginPath(); c.roundRect(p.x - g.pw / 2, py - g.ph / 2, g.pw, g.ph, g.ph * 0.3); };
+      sticker(c, col, pill, col.paper);
+      c.fillStyle = col.ink; write(c, g.total, p.x, py);
+
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), E = EDGE;
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = (a, b, d, e) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, d); y1 = Math.max(y1, e); };
+      if (g.cardA > 0) add(p.x - g.cardW / 2 - E, g.cardT - E, p.x + g.cardW / 2 + E, g.cardT + g.cardH + E);
+      if (g.jarA > 0) add(p.x - g.lidW / 2 - E, g.lidY - E, p.x + g.lidW / 2 + E, g.jb + E);
+      const py = lerp(g.priceY, g.jc, g.rise);
+      add(p.x - g.pw / 2 - E, py - g.ph / 2 - E, p.x + g.pw / 2 + E, py + g.ph / 2 + E);
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return { state: names[Math.round(g.s)], anchors: { service: [p.x, g.nameY], price: [p.x, g.priceY], jar: [p.x, g.jc] } };
+    }
+  };
+})();
+```

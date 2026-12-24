@@ -1,0 +1,1 @@
+{"winner":"one","one_breaks":[],"two_breaks":["piece b begins on filler 'So'","number said twice and not at the very end","runs past the bare fact into the apology and refund"],"one_approve":true,"two_approve":false,"why":"One stops dead on the eleven days, heard once, with clean edges. Two opens a piece on 'So', repeats the number and trails into the refund."}

@@ -1,0 +1,1 @@
+{"story":"A wrong unit on her recipe card ruins 212 rye loaves.","others":["Her dad secretly leaving ginger tea on the back step","Forty cardamom knots at the hospital loading dock","The whiteboard note and Teodor's early-morning call"],"pieces":[{"sentence_from":470,"sentence_to":482,"begins":"So I'd written","ends":"twelve loaves' worth.","role":"hook"}]}

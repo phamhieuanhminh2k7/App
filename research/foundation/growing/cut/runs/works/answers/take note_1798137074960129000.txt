@@ -1,0 +1,1 @@
+{"part":"sentences","rule":"Keep each cut to a few long pieces that run on as the speaker said them, rather than many short fragments joined by jumps.","same_as":null,"check":{"count":"rows","op":"max","value":3,"where":{"jump":true}}}

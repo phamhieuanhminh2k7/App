@@ -1,0 +1,1 @@
+{"rows":[{"id":"a","piece":"weekjar","shows":"100 a month saved, Anna starts at 25"},{"id":"b","piece":"weekjar","shows":"Ben starts at 35, both stop at 65"},{"id":"c","piece":"twobars","shows":"Anna 260k vs Ben 120k"},{"id":"d","piece":"skipjar","shows":"Years do the work: calendar fills jar"},{"id":"e","piece":"weekjar","shows":"Jar returns, new card: start this month"}]}

@@ -1,0 +1,105 @@
+=== receipt
+KINDS["receipt"] = (function(){
+  const names = ["header", "itemised", "totalled"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = t => t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3);
+  const seg = (s, a, b) => ease((s - a) / (b - a));
+  const geo = p => {
+    const W = Math.min(p.w * 0.78, 760), x0 = p.x - W / 2;
+    const slotY = p.y - p.h * 0.42, slotH = 14;
+    const H = p.h * 0.86, top = slotY + slotH;
+    return { W, x0, slotY, slotH, H, top, bot: top + H };
+  };
+  const fitFont = (c, text, maxW, base, minPx) => {
+    let px = base;
+    c.font = "bold " + px + "px Arial";
+    const w = c.measureText(text).width;
+    if (w > maxW) px = Math.max(minPx, Math.floor(base * maxW / w));
+    c.font = "bold " + px + "px Arial";
+    return px;
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, s = clamp(p.s, 0, 2);
+      const feed = seg(s, 0, 1);
+      const total = seg(s, 1, 2);
+      const sc = seg(s, 1.5, 2);
+      const paperH = g.H * (0.35 + 0.65 * feed);
+      const titleY = g.top + 90;
+      const lineY = g.top + 240 + 60 * feed;
+      const totY = g.top + g.H * 0.62;
+      c.save();
+      c.fillStyle = "rgba(0,0,0,0.25)";
+      c.fillRect(g.x0 - 6, g.slotY + g.slotH, g.W + 12, 8);
+      c.fillStyle = col.ink;
+      c.fillRect(g.x0 - 20, g.slotY - 6, g.W + 40, g.slotH + 6);
+      c.save();
+      c.beginPath(); c.rect(g.x0 - 40, g.slotY + g.slotH - 1, g.W + 80, g.H + 40); c.clip();
+      c.globalAlpha *= clamp(0.4 + 0.6 * feed, 0, 1);
+      c.fillStyle = col.paper;
+      c.beginPath();
+      c.moveTo(g.x0, g.top - (1 - feed) * g.H * 0.5);
+      c.lineTo(g.x0 + g.W, g.top - (1 - feed) * g.H * 0.5);
+      c.lineTo(g.x0 + g.W, g.top + paperH);
+      c.lineTo(g.x0, g.top + paperH);
+      c.closePath(); c.fill();
+      c.restore();
+      c.save();
+      c.beginPath(); c.rect(g.x0 - 40, g.slotY + g.slotH - 1, g.W + 80, g.H + 40); c.clip();
+      c.fillStyle = col.ink;
+      c.textBaseline = "middle";
+      c.textAlign = "center";
+      const title = String(p.title || "");
+      const titleA = seg(s, 0, 0.6);
+      c.globalAlpha *= titleA;
+      const tpx = fitFont(c, title, g.W * 0.84, 80, 40);
+      c.fillText(title, p.x, titleY - (1 - titleA) * 40);
+      c.restore();
+      c.save();
+      c.beginPath(); c.rect(g.x0 - 40, g.slotY + g.slotH - 1, g.W + 80, g.H + 40); c.clip();
+      c.fillStyle = col.ink;
+      c.textBaseline = "middle";
+      c.textAlign = "left";
+      const line = String(p.line || "");
+      const lineA = seg(s, 0.8, 1.3);
+      c.globalAlpha *= lineA;
+      fitFont(c, line, g.W * 0.84, 64, 40);
+      c.fillText(line, g.x0 + g.W * 0.08, lineY);
+      c.restore();
+      c.save();
+      c.beginPath(); c.rect(g.x0 - 40, g.slotY + g.slotH - 1, g.W + 80, g.H + 40); c.clip();
+      c.fillStyle = col.ink;
+      c.textBaseline = "middle";
+      c.textAlign = "center";
+      const total_s = String(p.total || "");
+      const dropY = totY - (1 - total) * g.H * 0.35;
+      c.globalAlpha *= total;
+      const tot = fitFont(c, total_s, g.W * 0.8, 200, 40);
+      c.save();
+      c.translate(p.x, dropY);
+      c.scale(0.9 + 0.1 * total, 0.9 + 0.1 * total);
+      c.fillText(total_s, 0, 0);
+      c.restore();
+      if (sc > 0) {
+        c.globalAlpha *= sc;
+        c.strokeStyle = col.accent;
+        c.lineWidth = 10;
+        c.lineCap = "round";
+        const rw = g.W * 0.44, rh = tot * 0.9 + 60;
+        c.beginPath();
+        c.ellipse(p.x, dropY, rw * sc + 10, Math.min(rh, g.H * 0.2) * sc + 10, 0, 0, Math.PI * 2 * sc);
+        c.stroke();
+      }
+      c.restore();
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      return [g.x0 - 20, g.slotY - 6, g.x0 + g.W + 20, g.bot];
+    },
+    report(p) {
+      const g = geo(p);
+      return { state: names[Math.round(clamp(p.s, 0, 2))], anchors: { top: [p.x, g.top], total: [p.x, g.top + g.H * 0.62] } };
+    }
+  };
+})();

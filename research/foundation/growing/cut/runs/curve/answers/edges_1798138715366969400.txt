@@ -1,0 +1,1 @@
+{"a":{"begins":"And? And it","ends":"price per gram"},"b":{"begins":"And I'm standing","ends":"walking Nobody stopped"},"c":{"begins":"They couldn't tell","ends":"they kept walking"},"d":{"begins":"I'd been thinking","ends":"who wrote it"}}

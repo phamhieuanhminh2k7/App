@@ -1,0 +1,150 @@
+=== carbreak
+KINDS["carbreak"] = (function(){
+  const names = ["intact", "broken", "priced"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const wrap = (c, text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      c.font = font(z);
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && c.measureText(joined).width <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => c.measureText(t).width <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { lines, z };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, L = p.x - w / 2, T = p.y - h / 2;
+    const s = clamp(p.s, 0, 2), t = p.t || 0;
+    const cw = Math.min(w * 0.56, h * 0.5), ch = cw * 0.34, wr = ch * 0.32;
+    const roadY = T + h * 0.78;
+    const bob = (1 - ramp(s, 0.9, 1)) * Math.sin(t * 2) * ch * 0.03;
+    const base = roadY - bob;
+    const drive = 1 - Math.pow(1 - ramp(s, 0, 1), 2);
+    const cx = clamp(lerp(p.x - w * 0.2, p.x + w * 0.02, drive), L + cw / 2 + EDGE + 8, L + w - cw / 2 - EDGE - 8);
+    const warn = ramp(s, 0.55, 1), sz = Math.min(w * 0.15, h * 0.13);
+    const wz = sz * (0.5 + 0.5 * ease(warn));
+    const wx = clamp(cx - cw * 0.1, L + wz * 0.56 + EDGE + 16, L + w - wz * 0.56 - EDGE - 16);
+    const wy = clamp(base - ch * 1.85, T + wz * 0.6 + EDGE + 16, T + h - wz * 0.42 - EDGE - 16);
+    const k = ramp(s, 0.45, 1.2), fade = ramp(s, 0.45, 0.9) * (1 - ramp(s, 1.6, 1.95));
+    const rise = ch * 0.5 * ease(k), drift = Math.sin(t * 1.5) * ch * 0.05;
+    const sx = cx + cw * 0.5, sy = base - ch * 0.7 - rise;
+    const puffs = [[0, 0, 0.22], [0.2, -0.3, 0.3], [0.44, -0.1, 0.24]].map(([dx, dy, r]) => {
+      const rr = r * ch * k;
+      return [clamp(sx + dx * ch + drift, L + rr + 16, L + w - rr - 16), clamp(sy + dy * ch, T + rr + 16, T + h - rr - 16), rr];
+    });
+    const tw = w * 0.36, th = h * 0.16, strL = h * 0.08;
+    const v = ramp(s, 1.3, 2), vv = ease(v), rot = (1 - vv) * 0.9 * Math.cos(v * 9);
+    const reach = tw / 2 + (strL + th) * Math.abs(Math.sin(rot)) + 40;
+    const pivX = clamp(cx + cw * 0.2 + (1 - vv) * w * 0.16, L + reach, L + w - reach);
+    const pivY = clamp(base - ch * 1.17 - (1 - vv) * h * 0.12, T + 16, T + h - 16 - (strL + th) * Math.cos(rot) - tw / 2 * Math.abs(Math.sin(rot)));
+    const at = (x, y) => [pivX + x * Math.cos(rot) - y * Math.sin(rot), pivY + x * Math.sin(rot) + y * Math.cos(rot)];
+    const tagA = ramp(s, 1.2, 1.4);
+    const fadeOut = fade;
+    return { w, h, L, T, s, cw, ch, wr, roadY, base, cx, warn, wx, wy, wz, fade: fadeOut, puffs, sx, sy, tw, th, strL, pivX, pivY, rot, tagA, at };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, t = p.t || 0;
+      c.save();
+      c.lineJoin = "round"; c.lineCap = "round";
+
+      const day = wrap(c, p.day, Math.min(96, p.h * 0.08), p.w * 0.9, p.h * 0.1);
+      c.fillStyle = col.paper;
+      write(c, day, p.x, p.y - p.h / 2 + p.h * 0.08);
+
+      c.strokeStyle = col.paper; c.lineWidth = 14; c.setLineDash([60, 40]);
+      c.beginPath(); c.moveTo(g.L + p.w * 0.04, g.roadY); c.lineTo(g.L + p.w * 0.96, g.roadY); c.stroke();
+      c.setLineDash([]);
+
+      const cw = g.cw, ch = g.ch, wr = g.wr;
+      c.save();
+      c.translate(g.cx, g.base);
+      const body = () => { c.beginPath(); c.roundRect(-cw / 2, -ch * 0.78, cw, ch * 0.6, ch * 0.18); };
+      const cabin = () => { c.beginPath(); c.moveTo(-cw * 0.27, -ch * 0.76); c.lineTo(-cw * 0.17, -ch * 1.25); c.lineTo(cw * 0.2, -ch * 1.25); c.lineTo(cw * 0.3, -ch * 0.76); c.closePath(); };
+      const wheels = [-cw * 0.3, cw * 0.3];
+      const wheel = x => { c.beginPath(); c.arc(x, -wr, wr, 0, 7); };
+      c.strokeStyle = col.paper; c.lineWidth = EDGE * 2;
+      body(); c.stroke(); cabin(); c.stroke();
+      for (const x of wheels) { wheel(x); c.stroke(); }
+      c.fillStyle = col.second; body(); c.fill();
+      c.fillStyle = col.third; cabin(); c.fill();
+      c.fillStyle = col.ink;
+      for (const x of wheels) { wheel(x); c.fill(); }
+      c.fillStyle = col.paper;
+      for (const x of wheels) { c.beginPath(); c.arc(x, -wr, wr * 0.42, 0, 7); c.fill(); }
+      c.beginPath(); c.arc(cw * 0.47, -ch * 0.5, ch * 0.07, 0, 7); c.fill();
+      c.restore();
+
+      if (g.fade > 0) {
+        c.save(); c.globalAlpha *= g.fade; c.fillStyle = col.paper;
+        for (const [x, y, r] of g.puffs) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
+        c.restore();
+      }
+
+      if (g.warn > 0) {
+        const bl = 0.5 + 0.5 * Math.sin(t * 9), z = g.wz;
+        const tri = () => { c.beginPath(); c.moveTo(0, -z * 0.6); c.lineTo(z * 0.56, z * 0.42); c.lineTo(-z * 0.56, z * 0.42); c.closePath(); };
+        c.save(); c.globalAlpha *= g.warn * (0.25 + 0.75 * bl);
+        c.translate(g.wx, g.wy);
+        c.strokeStyle = col.paper; c.lineWidth = EDGE * 2; tri(); c.stroke();
+        c.fillStyle = col.accent; tri(); c.fill();
+        c.fillStyle = col.paper; c.fillRect(-z * 0.06, -z * 0.3, z * 0.12, z * 0.44);
+        c.beginPath(); c.arc(0, z * 0.28, z * 0.07, 0, 7); c.fill();
+        c.restore();
+      }
+
+      if (g.tagA > 0) {
+        c.save(); c.globalAlpha *= g.tagA;
+        c.translate(g.pivX, g.pivY); c.rotate(g.rot);
+        c.strokeStyle = col.accent; c.lineWidth = 7;
+        c.beginPath(); c.moveTo(0, 0); c.lineTo(0, g.strL); c.stroke();
+        const tagPath = () => { c.beginPath(); c.roundRect(-g.tw / 2, g.strL, g.tw, g.th, 22); };
+        c.strokeStyle = col.paper; c.lineWidth = EDGE * 2; tagPath(); c.stroke();
+        c.fillStyle = col.paper; tagPath(); c.fill();
+        c.fillStyle = col.ground; c.beginPath(); c.arc(0, g.strL + 36, 12, 0, 7); c.fill();
+        const f = wrap(c, p.cost, Math.min(160, g.h * 0.14), g.tw * 0.8, g.th - 80);
+        c.fillStyle = col.ink;
+        write(c, f, 0, g.strL + g.th / 2 + 30);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), EDGEP = EDGE;
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = (a, b, d, e) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, d); y1 = Math.max(y1, e); };
+      add(p.x - p.w * 0.45, g.T + p.h * 0.03, p.x + p.w * 0.45, g.T + p.h * 0.13);
+      add(g.L + p.w * 0.04, g.roadY - 7, g.L + p.w * 0.96, g.roadY + 7);
+      add(g.cx - g.cw / 2 - EDGEP, g.base - g.ch * 1.25 - EDGEP, g.cx + g.cw / 2 + EDGEP, g.base + EDGEP);
+      if (g.fade > 0) for (const [x, y, r] of g.puffs) add(x - r, y - r, x + r, y + r);
+      if (g.warn > 0) add(g.wx - g.wz * 0.56 - EDGEP, g.wy - g.wz * 0.6 - EDGEP, g.wx + g.wz * 0.56 + EDGEP, g.wy + g.wz * 0.42 + EDGEP);
+      if (g.tagA > 0) {
+        for (const [x, y] of [[-g.tw / 2, g.strL], [g.tw / 2, g.strL], [-g.tw / 2, g.strL + g.th], [g.tw / 2, g.strL + g.th], [0, 0]]) {
+          const [a, b] = g.at(x, y); add(a - EDGEP, b - EDGEP, a + EDGEP, b + EDGEP);
+        }
+      }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(g.s)],
+        anchors: { car: [g.cx, g.base - g.ch * 0.6], warning: [g.wx, g.wy], tag: g.at(0, g.strL + g.th / 2) }
+      };
+    }
+  };
+})();

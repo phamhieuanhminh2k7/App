@@ -1,0 +1,1 @@
+[{"moment": 27, "card": "counting-number", "sound": "sound-page-turn"}, {"moment": 35, "card": "none", "need": "small wearable badge device", "sound": null}, {"moment": 66, "card": "grey-man-standing", "sound": null}, {"moment": 100, "card": "grey-light-bulb", "sound": null}]

@@ -1,0 +1,162 @@
+=== emptycup
+KINDS["emptycup"] = (function(){
+  const names = ["full", "draining", "empty"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = t => t * t * (3 - 2 * t);
+  const wrap = (c, text, maxW) => {
+    const words = text.split(/\s+/).filter(Boolean), lines = [];
+    let cur = "";
+    words.forEach(w => {
+      const t = cur ? cur + " " + w : w;
+      if (cur && c.measureText(t).width > maxW) { lines.push(cur); cur = w; }
+      else cur = t;
+    });
+    if (cur) lines.push(cur);
+    return lines.length ? lines : [""];
+  };
+  const fitText = (c, text, maxW, maxH, maxSize) => {
+    let best = { size: 40, lines: [text] };
+    for (let f = maxSize; f >= 40; f -= 4) {
+      c.font = "bold " + f + "px Arial";
+      const lines = wrap(c, text, maxW);
+      const widest = Math.max(...lines.map(l => c.measureText(l).width));
+      best = { size: f, lines };
+      if (lines.length * f * 1.15 <= maxH && widest <= maxW) break;
+    }
+    c.font = "bold " + best.size + "px Arial";
+    return best;
+  };
+  const drawLines = (c, f, x, cy) => {
+    const lh = f.size * 1.15, y0 = cy - (f.lines.length - 1) * lh / 2;
+    f.lines.forEach((l, i) => c.fillText(l, x, y0 + i * lh));
+  };
+  const geo = p => {
+    const H = p.h * 0.5, Wt = p.w * 0.42, Wb = Wt * 0.78;
+    const bot = p.y + p.h * 0.38, top = bot - H;
+    const lh = H * 0.07, lidW = Wt * 1.08;
+    const tw = p.w * 0.26, th = p.h * 0.1;
+    const tagX = p.x + p.w * 0.3, tagY = p.y - p.h * 0.40;
+    const tip = clamp(p.s - 1, 0, 1) * 0.22;
+    const lidT = clamp(p.s, 0, 1), lidE = ease(lidT);
+    const level = clamp(1 - p.s / 2, 0, 1);
+    const steamA = clamp(1 - p.s, 0, 1);
+    const va = clamp(p.s - 1, 0, 1);
+    const lx = p.x + lidE * p.w * 0.18, ly = top - lidE * p.h * 0.16 - lh / 2;
+    const rot = lidE * 0.6;
+    const rimX = p.x + (Wt * 0.3) * Math.cos(tip) + H * Math.sin(tip);
+    const rimY = bot + (Wt * 0.3) * Math.sin(tip) - H * Math.cos(tip);
+    return { H, Wt, Wb, bot, top, lh, lidW, tw, th, tagX, tagY, tip, lidE, lidT, level, steamA, va, lx, ly, rot, rimX, rimY };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      const wAt = y => g.Wb + (g.Wt - g.Wb) * (-y / g.H);
+      const path = () => {
+        c.beginPath();
+        c.moveTo(-g.Wt / 2, -g.H); c.lineTo(g.Wt / 2, -g.H);
+        c.lineTo(g.Wb / 2, 0); c.lineTo(-g.Wb / 2, 0);
+        c.closePath();
+      };
+      c.save();
+
+      // steam (fades out as the cup starts draining)
+      if (g.steamA > 0.01) {
+        c.save();
+        c.globalAlpha *= g.steamA * 0.85;
+        c.strokeStyle = col.paper; c.lineWidth = 10; c.lineCap = "round";
+        const ph = (p.t || 0) * 2.2, y0 = g.top - g.lh - 14, L = g.H * 0.4;
+        [-1, 0, 1].forEach((k, i) => {
+          const x = p.x + k * g.Wt * 0.24, a = 28 + 6 * Math.sin(ph + i * 1.7);
+          c.beginPath(); c.moveTo(x, y0);
+          c.bezierCurveTo(x + a, y0 - L * 0.33, x - a, y0 - L * 0.66, x, y0 - L);
+          c.stroke();
+        });
+        c.restore();
+      }
+
+      // cup body, tipping about its bottom centre; size never changes
+      c.save();
+      c.translate(p.x, g.bot); c.rotate(g.tip);
+      c.fillStyle = col.paper; path(); c.fill();
+
+      const yb = -g.H * 0.05, ys = yb - g.level * g.H * 0.8, inset = 14;
+      if (g.level > 0.001) {
+        const hb = (wAt(yb) - inset) / 2, hs = (wAt(ys) - inset) / 2;
+        c.fillStyle = col.second; c.beginPath();
+        c.moveTo(-hb, yb); c.lineTo(hb, yb); c.lineTo(hs, ys); c.lineTo(-hs, ys);
+        c.closePath(); c.fill();
+      }
+
+      const ringA = g.va * (1 - g.level);
+      if (ringA > 0.01) {
+        c.save();
+        c.globalAlpha *= ringA;
+        c.strokeStyle = col.second; c.lineWidth = 8;
+        const rw = wAt(yb) * 0.36;
+        c.beginPath(); c.ellipse(0, yb, rw, rw * 0.16, 0, 0, Math.PI * 2); c.stroke();
+        c.restore();
+      }
+
+      if (g.va > 0.01) {
+        c.save();
+        c.globalAlpha *= g.va;
+        c.translate(0, -(1 - g.va) * g.H * 0.12);
+        c.fillStyle = col.ink; c.textAlign = "center"; c.textBaseline = "middle";
+        const cy = -g.H * 0.45;
+        const f = fitText(c, String(p.verdict || ""), wAt(cy) - 60, g.H * 0.5, 110);
+        drawLines(c, f, 0, cy);
+        c.restore();
+      }
+
+      c.strokeStyle = col.ink; c.lineWidth = 8; c.lineJoin = "round";
+      path(); c.stroke();
+      c.restore();
+
+      // lid, lifting off and turning away
+      c.save();
+      c.translate(g.lx, g.ly); c.rotate(g.rot);
+      c.fillStyle = col.accent; c.beginPath();
+      c.roundRect(-g.lidW / 2, -g.lh / 2, g.lidW, g.lh, g.lh / 2); c.fill();
+      c.restore();
+
+      // price tag on its string
+      c.save();
+      c.strokeStyle = col.paper; c.lineWidth = 5;
+      c.beginPath(); c.moveTo(g.rimX, g.rimY); c.lineTo(g.tagX, g.tagY + g.th / 2); c.stroke();
+      c.fillStyle = col.paper; c.beginPath();
+      c.roundRect(g.tagX - g.tw / 2, g.tagY - g.th / 2, g.tw, g.th, 14); c.fill();
+      c.fillStyle = col.ink; c.textAlign = "center"; c.textBaseline = "middle";
+      const ft = fitText(c, String(p.price || ""), g.tw - 32, g.th - 24, 100);
+      drawLines(c, ft, g.tagX, g.tagY);
+      c.restore();
+
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), pts = [];
+      const cs = Math.cos(g.tip), sn = Math.sin(g.tip);
+      [[-g.Wt / 2, -g.H], [g.Wt / 2, -g.H], [-g.Wb / 2, 0], [g.Wb / 2, 0]].forEach(([x, y]) =>
+        pts.push([p.x + x * cs - y * sn, g.bot + x * sn + y * cs]));
+      const ca = Math.abs(Math.cos(g.rot)), sa = Math.abs(Math.sin(g.rot));
+      const hx = g.lidW / 2 * ca + g.lh / 2 * sa, hy = g.lidW / 2 * sa + g.lh / 2 * ca;
+      pts.push([g.lx - hx, g.ly - hy], [g.lx + hx, g.ly + hy]);
+      if (g.steamA > 0.01) {
+        const L = g.H * 0.4, y0 = g.top - g.lh - 14;
+        pts.push([p.x - g.Wt * 0.24 - 40, y0 - L - 10], [p.x + g.Wt * 0.24 + 40, y0]);
+      }
+      pts.push([g.tagX - g.tw / 2, g.tagY - g.th / 2], [g.tagX + g.tw / 2, g.tagY + g.th / 2]);
+      pts.push([g.rimX, g.rimY]);
+      return [
+        Math.min(...pts.map(q => q[0])), Math.min(...pts.map(q => q[1])),
+        Math.max(...pts.map(q => q[0])), Math.max(...pts.map(q => q[1]))
+      ];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(clamp(p.s, 0, 2))],
+        anchors: { rim: [g.rimX, g.rimY], lid: [g.lx, g.ly], tag: [g.tagX, g.tagY] }
+      };
+    }
+  };
+})();

@@ -1,0 +1,1 @@
+{"part":"inputs","rule":"Write any amount on a bill or other written thing as plain bucks, like \"1250 bucks\", with no dollar sign, and keep its words in small letters and few, with no capitals for emphasis.","check":{"field":"capitals","op":"max","value":0,"where":{"piece":"receipt"}},"already":false}

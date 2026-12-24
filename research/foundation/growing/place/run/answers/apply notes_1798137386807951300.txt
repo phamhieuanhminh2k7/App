@@ -1,0 +1,4 @@
+[{"moment": 21, "word": "One", "card": "grey-man-standing", "from_word": 21, "to_word": 28, "place": "middle-left", "size": 0.5, "sound": null},
+{"moment": 46, "word": "house.", "card": "clay-coins", "from_word": 42, "to_word": 46, "place": "middle", "size": 0.8, "sound": null},
+{"moment": 93, "word": "number", "card": "counting-number", "from_word": 92, "to_word": 96, "place": "middle", "size": 0.7, "sound": "sound-page-turn"},
+{"moment": 99, "word": "a", "card": "grey-light-bulb", "from_word": 99, "to_word": 104, "place": "middle", "size": 0.75, "sound": null}]

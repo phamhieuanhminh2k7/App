@@ -1,0 +1,140 @@
+[
+ {
+  "spoken": "people in the footage",
+  "footage": "one person talking",
+  "captions": "word by word",
+  "silent_text": "no",
+  "facts": "no",
+  "drawn": [
+   "a map",
+   "cards and labels",
+   "big words",
+   "marks and stickers"
+  ],
+  "kind": "selfie day-in-the-life vlog with graphic captions",
+  "subject": "a tiring, foggy day of work visits",
+  "matters": "Candid narration where each outcome or named thing is instantly shown",
+  "same": [
+   "Man talking to phone camera, close up",
+   "Yellow dotted caption panel with wavy edge",
+   "Word captions following his speech",
+   "Verdict cards with check or X marks"
+  ],
+  "new": [
+   "The day's events and places visited",
+   "Outcome of each stop",
+   "Scenery and cutaway shots",
+   "Big words, numbers and map locations"
+  ],
+  "agree": {
+   "spoken": 3,
+   "footage": 3,
+   "captions": 3,
+   "silent_text": 3,
+   "facts": 3,
+   "drawn": 3,
+   "of": 3
+  },
+  "shape": "upright",
+  "seconds": 55,
+  "music": true,
+  "colours": [
+   "#FCD626",
+   "#050405",
+   "#312F2A"
+  ],
+  "rhythm": 2.2
+ },
+ {
+  "spoken": "people in the footage",
+  "footage": "one person talking",
+  "captions": "word by word",
+  "silent_text": "no",
+  "facts": "no",
+  "drawn": [
+   "a map",
+   "cards and labels",
+   "big words",
+   "marks and stickers"
+  ],
+  "kind": "talking-to-camera day vlog with captions and graphic inserts",
+  "subject": "a tiring, foggy day of work visits and their outcomes",
+  "matters": "candid storytelling where each named thing or result appears on screen",
+  "same": [
+   "man talking close up to his phone camera",
+   "yellow dotted caption panel with wavy white edge",
+   "bold word captions following his speech",
+   "numbered stop cards with check or cross marks"
+  ],
+  "new": [
+   "the places visited and scenery filmed",
+   "each stop's outcome and verdict",
+   "named objects, numbers and maps shown as inserts",
+   "the day's mood and closing next step"
+  ],
+  "agree": {
+   "spoken": 3,
+   "footage": 3,
+   "captions": 3,
+   "silent_text": 3,
+   "facts": 3,
+   "drawn": 3,
+   "of": 3
+  },
+  "shape": "upright",
+  "seconds": 55,
+  "music": true,
+  "colours": [
+   "#FCD626",
+   "#050405",
+   "#312F2A"
+  ],
+  "rhythm": 2.2
+ },
+ {
+  "spoken": "people in the footage",
+  "footage": "one person talking",
+  "captions": "word by word",
+  "silent_text": "no",
+  "facts": "no",
+  "drawn": [
+   "a map",
+   "cards and labels",
+   "big words",
+   "marks and stickers"
+  ],
+  "kind": "talking-to-camera day vlog with captions and graphic inserts",
+  "subject": "a tiring foggy day of work visits and their outcomes",
+  "matters": "candid day story where each stop gets a clear, visual verdict",
+  "same": [
+   "man talking close to camera, selfie style",
+   "yellow dotted caption panel with wavy edge",
+   "short bold captions following the speech",
+   "named things and outcomes shown as graphics"
+  ],
+  "new": [
+   "the day's events and places visited",
+   "each stop's result card and verdict",
+   "inserted pictures, map spots and numbers",
+   "scenery and weather filmed that day"
+  ],
+  "agree": {
+   "spoken": 3,
+   "footage": 3,
+   "captions": 3,
+   "silent_text": 3,
+   "facts": 2,
+   "drawn": 2,
+   "of": 3
+  },
+  "shape": "upright",
+  "seconds": 55,
+  "music": true,
+  "colours": [
+   "#FCD626",
+   "#050405",
+   "#312F2A"
+  ],
+  "rhythm": 2.2
+ }
+]

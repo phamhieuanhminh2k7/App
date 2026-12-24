@@ -1,0 +1,1 @@
+{"winner":"one","one_breaks":[],"two_breaks":["runs 43 s, just over his 42 s limit","second piece starts mid-sentence on \"they cut it\", with \"they\" unexplained"],"one_approve":true,"two_approve":true,"why":"Same confession, stumble and ending; One stays within 42 seconds and its refused help makes the mistake more embarrassing, while Two runs over and joins roughly."}

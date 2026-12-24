@@ -1,0 +1,1 @@
+{"needed":"A snail seller at a market has a sign that lists the price per snail as a price per gram, so buyers can't tell if it's cheap or insane and walk past, and he sells almost nothing; ends on him selling two snails.","runs":[{"from":501,"to":501,"role":"setup"},{"from":503,"to":503,"role":"setup"},{"from":528,"to":534,"role":"turn"},{"from":539,"to":540,"role":"payoff"}]}

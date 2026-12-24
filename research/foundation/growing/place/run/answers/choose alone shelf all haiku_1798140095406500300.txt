@@ -1,0 +1,8 @@
+```json
+[
+  {"moment": 14, "card": "grey-man-standing", "sound": null},
+  {"moment": 47, "card": "clay-coins", "sound": null},
+  {"moment": 58, "card": "clay-brain", "sound": null},
+  {"moment": 99, "card": "none", "sound": null, "need": "clay hand tool or wrench"}
+]
+```

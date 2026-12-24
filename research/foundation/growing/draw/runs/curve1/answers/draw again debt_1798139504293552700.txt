@@ -1,0 +1,152 @@
+=== debt
+KINDS["debt"] = (function(){
+  const names = ["card", "rate", "year"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[MWmw@%]/.test(ch) ? 0.92 : /[ilIj.,:;'!| ]/.test(ch) ? 0.31 : /[A-Z]/.test(ch) ? 0.74 : 0.62), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)) };
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, L = p.x - w / 2, T = p.y - h / 2, s = clamp(p.s, 0, 2);
+    const ch = Math.min(h * 0.36, w * 0.72 / 1.586), cw = ch * 1.586;
+    const card = { x: p.x, y: lerp(p.y, T + h * 0.2, ease(ramp(s, 0.35, 0.75))), w: cw, h: ch };
+    const f = wrap(p.rate, Math.min(150, ch * 0.38), cw * 0.66, ch * 0.62);
+    const v = ramp(s, 0.05, 0.35);
+    const stamp = { x: card.x + cw * 0.08, y: card.y, w: f.wide + 56, h: f.lines.length * f.z * 1.1 + 36, f, v, k: 1 + 0.45 * (1 - ease(v)), a: -0.1 };
+    const slide = ease(ramp(s, 1.02, 1.4));
+    const col = { x: lerp(p.x, L + w * 0.72, slide), w: w * 0.3, top: T + h * 0.54, bottom: T + h * 0.965, v: ramp(s, 0.5, 0.75) };
+    const label = { y: T + h * 0.47, z: Math.max(40, Math.min(64, h * 0.056, w * 0.064)) };
+    const calW = w * 0.34, calH = h * 0.36;
+    const cal = { x: L + w * 0.27 - 40 * (1 - slide), top: T + h * 0.575, w: calW, h: calH, v: ramp(s, 1.05, 1.35), flip: ease(ramp(s, 1.45, 1.8)) };
+    const base = 0.44 * ease(ramp(s, 0.6, 0.85));
+    const extra = 0.14 * ease(ramp(s, 0.8, 1)) + 0.32 * ease(ramp(s, 1.55, 2));
+    return { s, T, card, stamp, col, label, cal, base, extra };
+  };
+  const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
+  const outline = (c, col, path) => { c.lineJoin = "round"; c.strokeStyle = col.paper; c.lineWidth = EDGE * 2; path(); c.stroke(); };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      c.save();
+      c.setLineDash([]);
+      c.textAlign = "center"; c.textBaseline = "middle";
+
+      const k = g.card, x0 = k.x - k.w / 2, y0 = k.y - k.h / 2;
+      const body = () => rr(c, x0, y0, k.w, k.h, k.h * 0.09);
+      outline(c, col, body);
+      c.fillStyle = col.second; body(); c.fill();
+      c.fillStyle = col.third; c.fillRect(x0, y0 + k.h * 0.12, k.w, k.h * 0.17);
+      c.fillStyle = col.accent; rr(c, x0 + k.w * 0.08, y0 + k.h * 0.4, k.w * 0.15, k.h * 0.19, k.h * 0.035); c.fill();
+      c.strokeStyle = col.ink; c.lineWidth = 5;
+      c.beginPath(); c.moveTo(x0 + k.w * 0.08, k.y - k.h * 0.005); c.lineTo(x0 + k.w * 0.23, k.y - k.h * 0.005); c.stroke();
+      c.fillStyle = col.paper;
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+        c.beginPath(); c.arc(x0 + k.w * (0.1 + i * 0.22 + j * 0.043), y0 + k.h * 0.8, k.h * 0.022, 0, 7); c.fill();
+      }
+
+      const st = g.stamp;
+      if (st.v > 0) {
+        c.save(); c.globalAlpha *= ramp(st.v, 0, 0.5);
+        c.translate(st.x, st.y); c.rotate(st.a); c.scale(st.k, st.k);
+        const plate = () => rr(c, -st.w / 2, -st.h / 2, st.w, st.h, 24);
+        outline(c, col, plate);
+        c.fillStyle = col.paper; plate(); c.fill();
+        c.strokeStyle = col.ink; c.lineWidth = 6; rr(c, -st.w / 2 + 10, -st.h / 2 + 10, st.w - 20, st.h - 20, 16); c.stroke();
+        c.fillStyle = col.ink; c.font = font(st.f.z);
+        st.f.lines.forEach((t, i) => c.fillText(t, 0, (i - (st.f.lines.length - 1) / 2) * st.f.z * 1.1));
+        c.restore();
+      }
+
+      const b = g.col;
+      if (b.v > 0) {
+        c.save(); c.globalAlpha *= b.v;
+        const high = b.bottom - b.top, left = b.x - b.w / 2;
+        const tube = () => rr(c, left, b.top, b.w, high, 36);
+        outline(c, col, tube);
+        c.fillStyle = col.ground; tube(); c.fill();
+        c.save(); tube(); c.clip();
+        const mid = b.bottom - high * g.base, top = mid - high * g.extra;
+        c.fillStyle = col.second; c.fillRect(left, mid, b.w, b.bottom - mid);
+        c.fillStyle = col.accent; c.fillRect(left, top, b.w, mid - top);
+        c.restore();
+        c.fillStyle = col.paper; c.font = font(g.label.z);
+        c.fillText("BALANCE", b.x, g.label.y);
+        c.restore();
+      }
+
+      const a = g.cal;
+      if (a.v > 0) {
+        c.save(); c.globalAlpha *= a.v;
+        const left = a.x - a.w / 2, band = a.h * 0.28, pageY = a.top + band, pageH = a.h - band;
+        const sheet = () => rr(c, left, a.top, a.w, a.h, 28);
+        outline(c, col, sheet);
+        c.fillStyle = col.paper; sheet(); c.fill();
+        c.fillStyle = col.accent; c.beginPath(); c.roundRect(left, a.top, a.w, band, [28, 28, 0, 0]); c.fill();
+        c.fillStyle = col.ink; c.font = font(Math.max(40, Math.min(band * 0.6, a.w * 0.22)));
+        c.fillText("YEAR", a.x, a.top + band * 0.55);
+        const num = Math.max(40, Math.min(pageH * 0.7, a.w * 0.6));
+        const old = a.flip < 0.5;
+        const open = Math.abs(1 - 2 * a.flip);
+        const seen = old ? 1 - ramp(a.flip, 0.05, 0.35) : ramp(a.flip, 0.65, 0.95);
+        if (open > 0.001) {
+          c.save(); c.translate(a.x, pageY); c.scale(1, open);
+          if (open < 1) { c.fillStyle = col.ink; c.fillRect(-a.w / 2, pageH - 34, a.w, 6); }
+          if (seen > 0) {
+            c.globalAlpha *= seen;
+            c.fillStyle = col.ink; c.font = font(num);
+            c.fillText(old ? "0" : "1", 0, pageH / 2);
+          }
+          c.restore();
+        }
+        for (const d of [-0.25, 0.25]) {
+          const ring = () => rr(c, a.x + d * a.w - 13, a.top - 24, 26, 58, 13);
+          outline(c, col, ring);
+          c.fillStyle = col.third; ring(); c.fill();
+        }
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), xs = [], ys = [];
+      const add = (a, b, d, e) => { xs.push(a, d); ys.push(b, e); };
+      const k = g.card;
+      add(k.x - k.w / 2 - EDGE, k.y - k.h / 2 - EDGE, k.x + k.w / 2 + EDGE, k.y + k.h / 2 + EDGE);
+      const st = g.stamp;
+      if (st.v > 0) {
+        const hw = (st.w / 2 + EDGE) * st.k, hh = (st.h / 2 + EDGE) * st.k;
+        const co = Math.cos(st.a), si = Math.abs(Math.sin(st.a));
+        const ex = hw * co + hh * si, ey = hw * si + hh * co;
+        add(st.x - ex, st.y - ey, st.x + ex, st.y + ey);
+      }
+      const b = g.col;
+      if (b.v > 0) {
+        add(b.x - b.w / 2 - EDGE, b.top - EDGE, b.x + b.w / 2 + EDGE, b.bottom + EDGE);
+        add(b.x - g.label.z * 2.38, g.label.y - g.label.z / 2, b.x + g.label.z * 2.38, g.label.y + g.label.z / 2);
+      }
+      const a = g.cal;
+      if (a.v > 0) add(a.x - a.w / 2 - EDGE, a.top - 24 - EDGE, a.x + a.w / 2 + EDGE, a.top + a.h + EDGE);
+      return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    },
+    report(p) {
+      const g = geo(p);
+      return { state: names[Math.round(g.s)], anchors: { card: [g.card.x, g.card.y], rate: [g.stamp.x, g.stamp.y], balance: [g.col.x, g.col.bottom - (g.col.bottom - g.col.top) * (g.base + g.extra)], calendar: [g.cal.x, g.cal.top + g.cal.h / 2] } };
+    }
+  };
+})();

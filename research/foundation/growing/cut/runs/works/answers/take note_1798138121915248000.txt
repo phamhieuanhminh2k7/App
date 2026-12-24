@@ -1,0 +1,1 @@
+{"part":"sentences","rule":"State each fact once: when a later line only repeats what a kept line already said, cut the repeat so the cut stays within its target length.","same_as":null,"check":null}

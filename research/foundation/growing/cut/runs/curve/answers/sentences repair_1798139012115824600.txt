@@ -1,0 +1,1 @@
+{"needed":"A man who drew up his own cut list for a cedar sauna cut all 212 pieces in the wrong units, so every board came out less than half its needed length, costing $2,340 of wood.","runs":[{"from":216,"to":216,"role":"setup"},{"from":458,"to":464,"role":"turn"},{"from":477,"to":478,"role":"payoff"}]}

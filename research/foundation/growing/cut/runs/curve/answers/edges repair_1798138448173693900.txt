@@ -1,0 +1,1 @@
+{"a":{"begins":"I had the","ends":"a cash box"},"b":{"begins":"Nobody stopped","ends":"Nobody stopped"},"c":{"begins":"The walkway side","ends":"they kept walking"},"d":{"begins":"Per snail, two","ends":"Two snails"}}

@@ -1,0 +1,172 @@
+=== trade
+KINDS["trade"] = (function(){
+  const names = ["ship", "harbour"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.95 : /[ilIj.,:;'!| ]/.test(ch) ? 0.34 : /[A-Z]/.test(ch) ? 0.76 : 0.63), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 2);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)), high: lines.length * z * 1.1 };
+  };
+  const write = (c, f, x, y) => {
+    c.font = "bold " + f.z + "px Arial"; c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+
+  const geo = p => {
+    const s = clamp(p.s, 0, 1), w = p.w, h = p.h;
+    const L = p.x - w / 2, R = p.x + w / 2, T = p.y - h / 2;
+    const seaL = L + EDGE + 4, endR = R - EDGE - 4;
+    const xq = L + w * 0.62;
+    const seaTop = T + h * 0.74, seaBot = T + h * 0.92;
+    const sw = w * 0.34;
+    const sail = ease(ramp(s, 0, 0.7));
+    const sx = lerp(seaL, xq - EDGE * 2 - sw, sail);
+    const bob = Math.sin((p.t || 0) * 2) * h * 0.004 * (1 - sail);
+    const deck = seaTop - h * 0.075 + bob;
+    const ship = { x: sx, w: sw, deck, keel: seaTop + h * 0.045 + bob, mast: sx + sw * 0.52, top: deck - h * 0.3, bw: sw * 0.2, bh: h * 0.085 };
+
+    const quayTop = T + h * 0.68;
+    const qw = endR - xq;
+    const grow = ease(ramp(s, 0.45, 0.95));
+    const house = (off, wide, tall, from, tower) => ({
+      x: xq + qw * off, w: qw * wide, h: h * tall * lerp(from, 1, grow),
+      roof: h * 0.045 * (from ? 1 : grow), a: from ? 1 : ramp(s, 0.45, 0.6), tower
+    });
+    const houses = [
+      house(0.23, 0.27, 0.27, 0, true),
+      house(0.67, 0.24, 0.22, 0, true),
+      house(0.05, 0.27, 0.12, 0.75),
+      house(0.38, 0.28, 0.17, 0.5),
+      house(0.72, 0.24, 0.11, 0.6)
+    ];
+
+    const cargo = wrap(p.cargo, h * 0.075, w * 0.55, h * 0.13);
+    const cx = clamp(sx + sw / 2, L + cargo.wide / 2 + 6, R - cargo.wide / 2 - 6);
+    const place = wrap(p.place, h * 0.08, w * 0.92, h * 0.15);
+    const placeA = ramp(s, 0.45, 0.8);
+    return { s, L, R, T, w, h, seaL, endR, xq, seaTop, seaBot, ship, quayTop, houses, cargo, cx, cy: T + h * 0.265, place, px: p.x, py: T + h * 0.095, placeA };
+  };
+
+  const sticker = (c, col, fill, path) => {
+    c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; path(); c.stroke();
+    c.fillStyle = fill; path(); c.fill();
+  };
+  const poly = (c, pts) => () => {
+    c.beginPath();
+    pts.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]));
+    c.closePath();
+  };
+  const rect = (c, x, y, w, h, r) => () => { c.beginPath(); c.roundRect(x, y, w, h, Math.max(0, Math.min(r, w / 2, h / 2))); };
+
+  const drawHouse = (c, g, col, m, n) => {
+    if (m.a <= 0) return;
+    const base = g.quayTop, top = base - m.h;
+    c.save(); c.globalAlpha *= m.a;
+    sticker(c, col, m.tower ? col.third : col.second,
+      poly(c, [[m.x, base], [m.x, top], [m.x + m.w / 2, top - m.roof], [m.x + m.w, top], [m.x + m.w, base]]));
+    const rows = m.tower ? 3 : m.h > g.h * 0.13 ? 2 : 1;
+    const size = Math.min(m.w * 0.26, m.h / (rows * 1.8));
+    for (let r = 0; r < rows; r++) {
+      for (let k = 0; k < 2; k++) {
+        const x = m.x + m.w * (k ? 0.7 : 0.3), y = top + m.h * (r + 0.6) / (rows + 0.2);
+        c.fillStyle = col.ink;
+        c.fillRect(x - size / 2, y - size / 2, size, size);
+        const at = 0.66 + ((n * 3 + r * 2 + k) % 7) * 0.035;
+        const lit = ease(ramp(g.s, at, at + 0.12));
+        if (lit > 0) {
+          const z = size * lerp(0.3, 1.12, lit);
+          c.save(); c.globalAlpha *= lit;
+          c.fillStyle = col.accent;
+          c.fillRect(x - z / 2, y - z / 2, z, z);
+          c.restore();
+        }
+      }
+    }
+    c.restore();
+  };
+
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, b = g.ship;
+      c.save();
+      c.setLineDash([]); c.lineCap = "round"; c.lineJoin = "round";
+
+      g.houses.forEach((m, n) => drawHouse(c, g, col, m, n));
+
+      sticker(c, col, col.ink, rect(c, b.mast - 8, b.top, 16, b.deck - b.top, 6));
+      sticker(c, col, col.second, poly(c, [[b.mast + 18, b.top + 12], [b.x + b.w * 0.94, b.deck - b.bh - 36], [b.mast + 18, b.deck - b.bh - 36]]));
+
+      [0.19, 0.39, 0.72].forEach(f => {
+        const x = b.x + b.w * f, y = b.deck, bw = b.bw, bh = b.bh;
+        sticker(c, col, col.third, () => {
+          c.beginPath();
+          c.moveTo(x - bw * 0.4, y);
+          c.bezierCurveTo(x - bw * 0.65, y - bh * 0.35, x - bw * 0.45, y - bh * 0.7, x - bw * 0.14, y - bh * 0.78);
+          c.lineTo(x - bw * 0.28, y - bh);
+          c.lineTo(x + bw * 0.28, y - bh);
+          c.lineTo(x + bw * 0.14, y - bh * 0.78);
+          c.bezierCurveTo(x + bw * 0.45, y - bh * 0.7, x + bw * 0.65, y - bh * 0.35, x + bw * 0.4, y);
+          c.closePath();
+        });
+        c.fillStyle = col.ink;
+        c.fillRect(x - bw * 0.18, y - bh * 0.81, bw * 0.36, bh * 0.09);
+      });
+
+      sticker(c, col, col.accent, poly(c, [[b.x, b.deck], [b.x + b.w, b.deck], [b.x + b.w * 0.83, b.keel], [b.x + b.w * 0.14, b.keel]]));
+
+      sticker(c, col, col.second, rect(c, g.seaL, g.seaTop, g.xq - g.seaL, g.seaBot - g.seaTop, 14));
+      sticker(c, col, col.third, rect(c, g.xq, g.quayTop, g.endR - g.xq, g.seaBot - g.quayTop, 10));
+
+      c.fillStyle = col.paper;
+      write(c, g.cargo, g.cx, g.cy);
+      if (g.placeA > 0) {
+        c.save(); c.globalAlpha *= g.placeA;
+        c.fillStyle = col.paper;
+        write(c, g.place, g.px, g.py);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), b = g.ship;
+      let x0 = g.seaL - EDGE, y0 = b.top - EDGE, x1 = g.endR + EDGE, y1 = g.seaBot + EDGE;
+      const add = (f, x, y) => {
+        if (!f.lines.length) return;
+        x0 = Math.min(x0, x - f.wide / 2); x1 = Math.max(x1, x + f.wide / 2);
+        y0 = Math.min(y0, y - f.high / 2); y1 = Math.max(y1, y + f.high / 2);
+      };
+      g.houses.forEach(m => { if (m.a > 0) y0 = Math.min(y0, g.quayTop - m.h - m.roof - EDGE); });
+      add(g.cargo, g.cx, g.cy);
+      if (g.placeA > 0) add(g.place, g.px, g.py);
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p), b = g.ship;
+      return {
+        state: names[Math.round(g.s)],
+        anchors: {
+          ship: [b.x + b.w / 2, (b.deck + b.keel) / 2],
+          cargo: [b.x + b.w * 0.29, b.deck - b.bh / 2],
+          harbour: [g.xq, g.quayTop],
+          town: [(g.xq + g.endR) / 2, g.quayTop - g.h * 0.1],
+          cargoLabel: [g.cx, g.cy],
+          placeLabel: [g.px, g.py]
+        }
+      };
+    }
+  };
+})();

@@ -1,0 +1,1 @@
+{"a":{"begins":"I drove up","ends":"the night before"},"b":{"begins":"they cut it","ends":"it's, it's short"},"c":{"begins":"Each one? Each","ends":"even know which"},"d":{"begins":"The total came","ends":"and forty dollars"}}

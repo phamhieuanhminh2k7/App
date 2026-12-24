@@ -1,0 +1,1 @@
+{"part":"edges","rule":"Begin each piece on the first word of a complete sentence, never on a conjunction or clause that continues a sentence begun before the piece's start.","same_as":null,"check":{"field":"first_word","op":"not_in","value":["and","but","or","because","then","so"]}}

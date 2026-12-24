@@ -1,0 +1,1 @@
+{"part":"choosing","rule":"Show only one piece on screen at any moment: a new piece appears only after the previous one has left.","check":null,"already":false}

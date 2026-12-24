@@ -1,0 +1,5 @@
+// The numbers of moment 5. INVENTED EXAMPLES: no run gave them. The pictures are two real versions of the thermos video.
+const q = n => "quiet-" + n;
+export const G = { cut: "3 times", before: 118, after: 40, was: "was-02", now: "now-02", max: 400, sumBefore: 118, sumAfter: 40,
+  parts: [["Timing", "the word each act falls on", ["ok", "cheaper since video 3"], 40, 5, "Haiku 5.5", ["was-02", "now-02"], "<button>Go back</button>"], ["Faces", "how each one looks at it", ["ok", "cheaper since video 5"], 48, 5, "Haiku 5.5", ["was-00", "now-00"], "<button>Go back</button>"], ["Sides", "who stands left, who right", ["o", "ready after one more video"], 0, 14, "Sonnet 5.6", null, ""], ["New drawings", "a thing it never drew", ["o", "stays with Sonnet 5.6"], 0, 16, "Sonnet 5.6", null, ""]],
+  road: [["bread-14", 400], ["soup-05", 380], ["quiet-06", 300, "Timing", "soup-06", "Haiku 5.5 since video 3"], ["bread-07", 290], ["soup-02", 200, "Faces", "bread-04", "Haiku 5.5 since video 5"], ["quiet-14", 190], ["bread-10", 120, "Half the drawings from the library", "soup-13", "since video 7"], ["soup-18", 115]] };

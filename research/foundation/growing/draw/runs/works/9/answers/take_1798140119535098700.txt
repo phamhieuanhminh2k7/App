@@ -1,0 +1,1 @@
+{"part":"inputs","rule":"Write all words on any written thing, including day names on a calendar, in small letters with no capitals, and keep them to very few words.","check":null,"already":true}

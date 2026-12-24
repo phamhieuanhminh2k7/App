@@ -1,0 +1,3 @@
+[{"moment": 11, "from_word": 10, "to_word": 19}, {"moment": 66, "from_word": 65, "to_word": 71}, {"moment": 92, "from_word": 91, "to_word": 100}, {"moment": 103, "from_word": 103, "to_word": 108}]
+
+Note: I could not repair the 0.9 s gap. "five" must stay until word 100, and "idea" can appear no later than word 103 (its own word), so the gap cannot be widened under the rules as given.

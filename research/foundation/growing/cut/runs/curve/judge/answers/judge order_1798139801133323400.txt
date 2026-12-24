@@ -1,0 +1,1 @@
+{"winner":"one","one_breaks":[],"two_breaks":["7: events out of order; opens three days in with the man on the bank, then jumps back to Saturday's open gate"],"one_approve":true,"two_approve":false,"why":"Same sentences and edges; One runs chronologically from the open gate to the number, while Two starts mid-story, spoils the encounter and confuses a stranger."}

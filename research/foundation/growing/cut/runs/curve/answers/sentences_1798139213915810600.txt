@@ -1,0 +1,1 @@
+{"needed":"A sign maker finished a red script sign for a pharmacy, then a missing letter left it reading 'Pharmcy' in the window, and the fix cost $1,340 and eleven days.","runs":[{"from":433,"to":435,"role":"setup"},{"from":751,"to":758,"role":"turn"},{"from":764,"to":765,"role":"payoff"}]}

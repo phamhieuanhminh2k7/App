@@ -1,0 +1,1 @@
+{"winner":"one","one_breaks":[],"two_breaks":["gives away the 4.2 mix-up early, before the oak arrives","Dana heard three times, not once or twice"],"one_approve":true,"two_approve":false,"why":"One builds in order from wrong measurement to useless boards to the cost; Two reveals the error early and never says the boards didn't fit."}

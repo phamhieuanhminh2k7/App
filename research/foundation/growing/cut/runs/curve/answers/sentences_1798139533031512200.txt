@@ -1,0 +1,1 @@
+{"needed":"A guest copied a garden gap measurement wrong (2.4 m instead of 4.2 m), so the oak boards bought for £1,860 didn't reach across, and the guest admits they never measured the gap themselves.","runs":[{"from":559,"to":564,"role":"setup"},{"from":566,"to":568,"role":"turn"},{"from":572,"to":573,"role":"turn"},{"from":593,"to":593,"role":"payoff"}]}

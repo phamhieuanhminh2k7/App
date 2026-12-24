@@ -1,0 +1,1 @@
+{"part":"timing","rule":"Let the closing picture stay on screen long enough to be taken in calmly, at least as long as the other comparable pieces, so the ending is never cut short.","check":null,"already":true}

@@ -1,0 +1,1 @@
+{"part": "choosing", "rule": "Give a video at most two sound effects, and make them soft paper or pen sounds, not speech, booms, coin sounds, or magic sounds.", "check": {"count": "filled:sound", "op": "max", "value": 2}, "same": null, "replaces": []}

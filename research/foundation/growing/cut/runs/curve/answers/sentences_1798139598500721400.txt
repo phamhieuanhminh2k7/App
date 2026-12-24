@@ -1,0 +1,1 @@
+{"needed":"He built from his own sketch, wrote the trunk gap as 2.4 m when it was 4.2 m, spent £1,860 (most of what he had) on oak that didn't reach, and admits he checked the copied number but never measured the actual gap.","runs":[{"from":559,"to":564,"role":"setup"},{"from":572,"to":576,"role":"turn"},{"from":591,"to":594,"role":"payoff"}]}

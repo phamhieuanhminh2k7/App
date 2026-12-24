@@ -1,0 +1,28 @@
+k=1 held ['2', '3'], library 5, rules 7
+Traceback (most recent call last):
+  File "C:\Users\Quan\OneDrive\Ta\u0300i liê\u0323u\Claude\App\research\foundation\growing\common.py", line 52, in one
+    try: return f()
+                ~^^
+  File "C:\Users\Quan\OneDrive\Ta\u0300i liê\u0323u\Claude\App\research\foundation\growing\draw\curve.py", line 31, in <lambda>
+    add(("whole", "", h, 0, "sonnet"), lambda inp=inp: works.make(run, inp, st))
+                                                       ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\Quan\OneDrive\Ta\u0300i liê\u0323u\Claude\App\research\foundation\growing\draw\works.py", line 22, in make
+    a = ask_json(run, "plan", model, plan_prompt(inp, st), plan_check(inp, st)); v = a["value"]; rows = clean(v["rows"]); new = newdict(v.get("new")); new = {i: c for i, c in new.items() if any(r["piece"] == i for r in rows)}
+                                                                                                              ~^^^^^^^^
+TypeError: list indices must be integers or slices, not str
+  texts 316 s
+  drawn 30 by haiku, 8 by sonnet, 1311 s
+  pictures 37, 1356 s
+  k=1 done 1417 s
+    choosing  haiku   n  8  agree 0.47  first valid 1.00  rules broken 0.00  not worse 0/4  approve 0/4  coverage -  $0.0009  12 s
+    choosing  sonnet  n  2  agree 0.88  first valid 1.00  rules broken 0.00  not worse 0/2  approve 0/2  coverage -  $0.0139  11 s
+    inputs    haiku   n  8  agree 0.89  first valid 1.00  rules broken 0.00  not worse 0/4  approve 0/4  coverage -  $0.0008  10 s
+    inputs    sonnet  n  2  agree 0.93  first valid 1.00  rules broken 0.00  not worse 0/2  approve 0/2  coverage -  $0.0088  8 s
+    timing    haiku   n  8  agree 0.70  first valid 0.50  rules broken 0.12  not worse 0/4  approve 0/4  coverage -  $0.0060  60 s
+    timing    sonnet  n  2  agree 0.87  first valid 0.50  rules broken 0.00  not worse 0/2  approve 0/2  coverage -  $0.0350  27 s
+    placing   haiku   n  8  agree 0.85  first valid 1.00  rules broken 0.00  not worse 4/4  approve 4/4  coverage -  $0.0004  8 s
+    placing   sonnet  n  2  agree 0.92  first valid 1.00  rules broken 0.00  not worse 1/2  approve 1/2  coverage -  $0.0055  6 s
+    drawing   haiku   n  4  agree 0.83  first valid 0.00  rules broken 0.00  not worse 0/4  approve 0/4  coverage -  $0.0576  221 s
+    whole     haiku   n  8  agree 0.56  first valid 0.00  rules broken 0.88  not worse 0/8  approve 0/8  coverage 0.45  $0.0420  372 s
+    whole     mix     n  4  agree 0.47  first valid 0.00  rules broken 1.00  not worse 0/4  approve 0/4  coverage 0.52  $0.2327  225 s
+    whole     sonnet  n  2  agree 0.79  first valid 0.00  rules broken 0.00  not worse 0/1  approve 0/1  coverage 0.25  $0.2055  84 s

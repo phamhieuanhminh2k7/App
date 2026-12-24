@@ -1,0 +1,4 @@
+[{"moment": 29, "word": "nine", "card": "counting-number", "from_word": 29, "to_word": 30, "place": "middle", "size": 0.7, "sound": "sound-page-turn"},
+{"moment": 36, "word": "worker", "card": "grey-man-standing", "from_word": 34, "to_word": 42, "place": "middle-left", "size": 0.5, "sound": null},
+{"moment": 84, "word": "one", "card": "counting-number", "from_word": 84, "to_word": 85, "place": "middle", "size": 0.7, "sound": null},
+{"moment": 100, "word": "it", "card": "grey-light-bulb", "from_word": 100, "to_word": 102, "place": "middle", "size": 0.75, "sound": null}]

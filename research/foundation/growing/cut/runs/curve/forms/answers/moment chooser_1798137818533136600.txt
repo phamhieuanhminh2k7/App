@@ -1,0 +1,1 @@
+{"story":"Skipping the cut-list check, wrong units ruin 212 cedar pieces","why":"His own mistake causes the biggest real loss: $2,340 of wasted wood.","ranges":[[216,236],[446,481]]}

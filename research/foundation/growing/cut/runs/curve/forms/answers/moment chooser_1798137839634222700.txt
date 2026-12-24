@@ -1,0 +1,1 @@
+{"story":"Untested summer-tested sauna door freezes shut, trapping four guests at 185 degrees.","why":"Own untested exit trapped four people at 185 degrees; greatest real danger, his fault.","ranges":[[66,91],[99,120],[124,139]]}

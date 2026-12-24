@@ -1,0 +1,1 @@
+{"winner":"one","one_breaks":[],"two_breaks":["a calm person is shown on screen in the last picture","sums said as dollars, not bucks","row of cups muddles the savings jar"],"one_approve":true,"two_approve":false,"why":"One saves in a jar, shows no people, and returns to the car in a new state; Two puts a person on screen, which he never accepts."}

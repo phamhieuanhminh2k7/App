@@ -1,0 +1,1 @@
+{"needed":"A September tide table was still pinned by the door, so Terrence walked into the flooded path; the ending is that the rescue took 41 minutes.","runs":[{"from":194,"to":197,"role":"setup"},{"from":213,"to":216,"role":"turn"},{"from":250,"to":257,"role":"payoff"}]}

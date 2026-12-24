@@ -1,0 +1,1 @@
+{"needed":"He wrote the cut list himself, refused the counter man's offer to check it, got 212 boards far too short because he mixed up inches and centimeters, and ended up paying $2,340 for wood he couldn't use.","runs":[{"from":451,"to":453,"role":"setup"},{"from":458,"to":468,"role":"turn"},{"from":478,"to":479,"role":"payoff"}]}

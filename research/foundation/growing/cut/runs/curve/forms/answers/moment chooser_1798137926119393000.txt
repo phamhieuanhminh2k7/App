@@ -1,0 +1,1 @@
+{"story":"Misspelled pharmacy sign forces $1,340 remake after owner's proofing failed","why":"Client wants a costly self-error, shown concretely in dollars and days, fitting the small-error-big-loss pattern.","ranges":[[730,765]]}

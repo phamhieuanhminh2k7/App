@@ -1,0 +1,1 @@
+{"part":"placing","rule":"Place every piece low in the frame and large enough to fill most of the frame's width.","check":{"field":"w","op":"min","value":540,"where":null},"already":true}

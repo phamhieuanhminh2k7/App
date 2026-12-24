@@ -1,0 +1,160 @@
+=== packs
+KINDS["packs"] = (function(){
+  const names = ["pair", "priced", "unit", "outcome"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.95 : /[ilIj.,:;'!| ]/.test(ch) ? 0.34 : /[A-Z]/.test(ch) ? 0.74 : 0.62), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 2);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)), high: lines.length * z * 1.1 };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2, L = p.x - w / 2, s = clamp(p.s, 0, 3);
+    const sx = L + w * 0.2, bx = L + w * 0.7;
+    const bw = w * 0.36, sw = w * 0.3;
+    const bigH = h * 0.6, smallH = h * 0.42;
+    const swing = ease(ramp(s, 0.4, 1));
+    const drop = ease(ramp(s, 1.4, 2));
+    const stampA = ramp(s, 2.6, 3);
+
+    const unit = {};
+    for (const key of ["small", "big"]) {
+      const tw = Math.min(w * 0.3, Math.max(240, (key === "big" ? bw : sw) * 0.9));
+      const f = wrap(p[key + "_unit"] + " / 100 g", Math.min(96, tw * 0.22), tw - 40, tw * 0.6);
+      unit[key] = { f, w: tw, h: Math.max(120, f.high + 36) };
+    }
+    const uh = Math.max(unit.small.h, unit.big.h);
+    const baseY = T + h - (2 * EDGE + 4) - uh - 10;
+    const smallTop = baseY - smallH, bigTop = baseY - bigH;
+
+    const priceTag = (key, cx, bY) => {
+      const dir = key === "big" ? 1 : -1;
+      const tw = Math.min(w * 0.34, Math.max(260, bw * 0.92));
+      const f = wrap(p[key + "_price"], Math.min(120, tw * 0.3), tw - 40, tw * 0.6);
+      const th = Math.max(130, f.high + 40);
+      const rot = (1 - swing) * dir * 0.2;
+      const half = tw / 2 + th / 2 * 0.2;
+      const x = clamp(cx + (1 - swing) * dir * w * 0.12, L + EDGE + half, L + w - EDGE - half);
+      const y = bY - th * 0.25 - (1 - swing) * h * 0.05;
+      return { f, x, y, w: tw, h: th, a: swing, rot };
+    };
+    const small = priceTag("small", sx, smallTop);
+    const big = priceTag("big", bx, bigTop);
+
+    const unitTag = (key, cx) => {
+      const u = unit[key];
+      const top = baseY + 10 - (1 - drop) * u.h * 0.15;
+      return { f: u.f, x: cx, y: top + u.h / 2, w: u.w, h: u.h, a: ramp(s, 1.45, 1.8) };
+    };
+    const smallUnit = unitTag("small", sx), bigUnit = unitTag("big", bx);
+
+    const gramsLabel = (text, bW, bH, cx, bY) => {
+      const f = wrap(text, Math.min(72, bW * 0.14), bW - 90, bH * 0.26);
+      return { f, x: cx, y: bY + bH - bH * 0.08 - f.high / 2, w: Math.min(bW - 40, f.wide + 50), h: f.high + 26 };
+    };
+    const grams = {
+      small: gramsLabel(p.small_grams, sw, smallH, sx, smallTop),
+      big: gramsLabel(p.big_grams, bw, bigH, bx, bigTop)
+    };
+
+    const stampF = wrap(p.stamp, Math.min(110, bw * 0.2), bw * 0.8, bigH * 0.3);
+    const stamp = {
+      f: stampF, x: bx, y: bigTop + bigH * 0.42 - 40 * (1 - ease(stampA)),
+      a: stampA, k: 1.3 - 0.3 * ease(stampA),
+      w: Math.min(bw * 0.9, stampF.wide + 60), h: stampF.high + 30
+    };
+    return { s, baseY, small, big, smallUnit, bigUnit, grams, stamp, sx, bx, sw, bw, smallTop, bigTop, smallH, bigH, swing, drop };
+  };
+  const boxPath = (c, b) => {
+    c.beginPath(); c.roundRect(b.x - b.w / 2, b.y, b.w, b.h, 22);
+  };
+  const sticker = (c, col, fill, path) => {
+    c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; path(); c.stroke();
+    c.fillStyle = fill; path(); c.fill();
+  };
+  const tagDraw = (c, col, q, fill, textCol) => {
+    if (q.a <= 0) return;
+    c.save(); c.globalAlpha *= q.a;
+    c.translate(q.x, q.y); c.rotate(q.rot || 0);
+    sticker(c, col, fill, () => { c.beginPath(); c.roundRect(-q.w / 2, -q.h / 2, q.w, q.h, 20); });
+    c.fillStyle = textCol; write(c, q.f, 0, 0);
+    c.restore();
+  };
+  const labelDraw = (c, col, l) => {
+    c.fillStyle = col.paper; c.beginPath(); c.roundRect(l.x - l.w / 2, l.y - l.h / 2, l.w, l.h, 18); c.fill();
+    c.fillStyle = col.ink; write(c, l.f, l.x, l.y);
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      c.save();
+      c.setLineDash([]); c.lineJoin = "round"; c.lineCap = "round";
+
+      const sb = { x: g.sx, y: g.smallTop, w: g.sw, h: g.smallH };
+      const bb = { x: g.bx, y: g.bigTop, w: g.bw, h: g.bigH };
+      sticker(c, col, col.paper, () => boxPath(c, sb));
+      c.fillStyle = col.accent; c.fillRect(sb.x - sb.w / 2 + 16, sb.y + sb.h * 0.35, sb.w - 32, sb.h * 0.18);
+      labelDraw(c, col, g.grams.small);
+      sticker(c, col, col.second, () => boxPath(c, bb));
+      c.fillStyle = col.accent; c.fillRect(bb.x - bb.w / 2 + 16, bb.y + bb.h * 0.35, bb.w - 32, bb.h * 0.18);
+      labelDraw(c, col, g.grams.big);
+
+      tagDraw(c, col, g.small, col.paper, col.ink);
+      tagDraw(c, col, g.big, col.paper, col.ink);
+      tagDraw(c, col, g.smallUnit, col.accent, col.ink);
+      tagDraw(c, col, g.bigUnit, col.accent, col.ink);
+
+      const st = g.stamp;
+      if (st.a > 0) {
+        c.save(); c.globalAlpha *= st.a;
+        c.translate(st.x, st.y); c.rotate(-0.12); c.scale(st.k, st.k);
+        sticker(c, col, col.paper, () => { c.beginPath(); c.roundRect(-st.w / 2, -st.h / 2, st.w, st.h, 16); });
+        c.fillStyle = col.ink; write(c, st.f, 0, 0);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = (x, y, hw, hh) => { x0 = Math.min(x0, x - hw); y0 = Math.min(y0, y - hh); x1 = Math.max(x1, x + hw); y1 = Math.max(y1, y + hh); };
+      add(g.sx, g.smallTop + g.smallH / 2, g.sw / 2 + EDGE, g.smallH / 2 + EDGE);
+      add(g.bx, g.bigTop + g.bigH / 2, g.bw / 2 + EDGE, g.bigH / 2 + EDGE);
+      for (const q of [g.small, g.big, g.smallUnit, g.bigUnit]) {
+        if (q.a <= 0) continue;
+        const r = Math.abs(q.rot || 0);
+        add(q.x, q.y, q.w / 2 + r * q.h / 2 + EDGE, q.h / 2 + r * q.w / 2 + EDGE);
+      }
+      const st = g.stamp;
+      if (st.a > 0) {
+        const cs = 0.12, co = Math.cos(cs);
+        const hw = (st.w / 2 * co + st.h / 2 * cs + EDGE) * st.k;
+        const hh = (st.h / 2 * co + st.w / 2 * cs + EDGE) * st.k;
+        add(st.x, st.y, hw, hh);
+      }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return { state: names[Math.round(g.s)], anchors: { small: [g.sx, g.smallTop + g.smallH / 2], big: [g.bx, g.bigTop + g.bigH / 2], smallPrice: [g.small.x, g.small.y], bigPrice: [g.big.x, g.big.y], smallUnit: [g.smallUnit.x, g.smallUnit.y], bigUnit: [g.bigUnit.x, g.bigUnit.y], stamp: [g.stamp.x, g.stamp.y] } };
+    }
+  };
+})();

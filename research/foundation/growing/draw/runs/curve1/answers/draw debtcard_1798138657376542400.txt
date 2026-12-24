@@ -1,0 +1,157 @@
+=== debtcard
+KINDS["debtcard"] = (function(){
+  const names = ["charged", "interest", "later"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.92 : /[ilIj.,:;'!| ]/.test(ch) ? 0.31 : /[A-Z]/.test(ch) ? 0.73 : 0.6), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    if (!lines.length) lines = [""];
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)) };
+  };
+  const write = (c, f, x, y, color) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = color;
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2, s = clamp(p.s, 0, 2);
+    const cw = w * 0.8, ch = h * 0.46, cx = p.x, cl = cx - cw / 2, cr = cx + cw / 2, ct = T + h * 0.3, cb = ct + ch;
+    const sag = ch * 0.07 * ease(ramp(s, 0.6, 1));
+    const RR = Math.min(40, cw * 0.05);
+
+    const aE = ease(ramp(s, 0, 0.6));
+    const am = wrap(p.amount, Math.min(120, h * 0.1), cw * 0.8 - 60, ch * 0.34);
+    const amW = Math.min(cw * 0.86, am.wide + 60), amH = am.lines.length * am.z * 1.1 + 30;
+    const amY = ct + ch * 0.32 - (1 - aE) * h * 0.2;
+
+    const rE = ease(ramp(s, 0.4, 0.95));
+    const ra = wrap(p.rate, Math.min(80, h * 0.075), cw * 0.7 - 50, ch * 0.3);
+    const tgW = cw * 0.7, tgH = ra.lines.length * ra.z * 1.1 + 30;
+    const tgX = cx + cw * 0.12 + (1 - rE) * w * 0.3, tgY = ct + ch * 0.66, tgTop = tgY - tgH / 2;
+    const cE = ease(ramp(s, 0.8, 1));
+    const clY = tgTop - 20 - (1 - cE) * 60;
+
+    const calA = ramp(s, 1, 1.2), flip = ease(ramp(s, 1.2, 2));
+    const calW = cw * 0.7, calH = h * 0.16, calX = cx, calY = T + h * 0.12;
+    const lt = wrap(p.later, Math.min(96, h * 0.07), calW - 60, calH * 0.7 - 20);
+
+    const stA = ramp(s, 1.6, 1.8), stE = ease(ramp(s, 1.6, 2));
+    const stW = cw * 0.9;
+    const st = wrap(p.still, Math.min(72, h * 0.065), stW - 60, h * 0.12 - 30);
+    const stH = st.lines.length * st.z * 1.1 + 30, stY = T + h * 0.885 - (1 - stE) * h * 0.1;
+
+    return {
+      cx, cl, cr, ct, cb, cw, ch, sag, RR,
+      am, amW, amH, amY,
+      ra, tgW, tgH, tgX, tgY, tgTop, rateA: ramp(s, 0.4, 0.6),
+      clY, clA: ramp(s, 0.75, 0.9),
+      calA, flip, calW, calH, calX, calY, lt,
+      stA, stW, stH, stY, st
+    };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      c.save();
+      c.lineJoin = "round";
+
+      // card, sagging under the rate
+      const card = () => {
+        c.beginPath();
+        c.moveTo(g.cl + g.RR, g.ct); c.lineTo(g.cr - g.RR, g.ct);
+        c.quadraticCurveTo(g.cr, g.ct, g.cr, g.ct + g.RR);
+        c.lineTo(g.cr, g.cb);
+        c.quadraticCurveTo(g.cx, g.cb + 2 * g.sag, g.cl, g.cb);
+        c.lineTo(g.cl, g.ct + g.RR); c.quadraticCurveTo(g.cl, g.ct, g.cl + g.RR, g.ct);
+        c.closePath();
+      };
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; card(); c.stroke();
+      c.fillStyle = col.second; card(); c.fill();
+
+      // amount slides on
+      c.fillStyle = col.paper; c.beginPath(); c.roundRect(g.cx - g.amW / 2, g.amY - g.amH / 2, g.amW, g.amH, 22); c.fill();
+      write(c, g.am, g.cx, g.amY, col.ink);
+
+      // rate tag
+      const tagPath = () => { c.beginPath(); c.roundRect(g.tgX - g.tgW / 2, g.tgTop, g.tgW, g.tgH, 22); };
+      if (g.rateA > 0) {
+        c.save(); c.globalAlpha *= g.rateA;
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; tagPath(); c.stroke();
+        c.fillStyle = col.paper; tagPath(); c.fill();
+        write(c, g.ra, g.tgX, g.tgY, col.ink);
+        c.restore();
+      }
+      // clamp
+      if (g.clA > 0) {
+        c.save(); c.globalAlpha *= g.clA;
+        const clampPath = () => { c.beginPath(); c.roundRect(g.tgX - 60, g.clY, 120, 26, 8); };
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; clampPath(); c.stroke();
+        c.fillStyle = col.accent; clampPath(); c.fill();
+        c.restore();
+      }
+
+      // calendar page flips above
+      if (g.calA > 0) {
+        c.save(); c.globalAlpha *= g.calA;
+        c.translate(g.calX, g.calY);
+        c.scale(1, Math.max(0.02, Math.abs(Math.cos(Math.PI * g.flip))));
+        const body = () => { c.beginPath(); c.roundRect(-g.calW / 2, -g.calH / 2, g.calW, g.calH, 24); };
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; body(); c.stroke();
+        c.fillStyle = col.paper; body(); c.fill();
+        c.fillStyle = col.accent; c.beginPath();
+        c.roundRect(-g.calW / 2, -g.calH / 2, g.calW, g.calH * 0.3, [24, 24, 0, 0]); c.fill();
+        if (g.flip >= 0.5) write(c, g.lt, 0, g.calH * 0.15, col.ink);
+        c.restore();
+      }
+
+      // still-owing strip lands below
+      if (g.stA > 0) {
+        c.save(); c.globalAlpha *= g.stA;
+        const strip = () => { c.beginPath(); c.roundRect(g.cx - g.stW / 2, g.stY - g.stH / 2, g.stW, g.stH, 22); };
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; strip(); c.stroke();
+        c.fillStyle = col.paper; strip(); c.fill();
+        write(c, g.st, g.cx, g.stY, col.ink);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = (a, b, d, e, m) => { x0 = Math.min(x0, a - m); y0 = Math.min(y0, b - m); x1 = Math.max(x1, d + m); y1 = Math.max(y1, e + m); };
+      add(g.cl, g.ct, g.cr, g.cb + g.sag, EDGE);
+      add(g.cx - g.amW / 2, g.amY - g.amH / 2, g.cx + g.amW / 2, g.amY + g.amH / 2, 0);
+      if (g.rateA > 0) add(g.tgX - g.tgW / 2, g.tgTop, g.tgX + g.tgW / 2, g.tgTop + g.tgH, EDGE);
+      if (g.clA > 0) add(g.tgX - 60, g.clY, g.tgX + 60, g.clY + 26, EDGE);
+      if (g.calA > 0) add(g.calX - g.calW / 2, g.calY - g.calH / 2, g.calX + g.calW / 2, g.calY + g.calH / 2, EDGE);
+      if (g.stA > 0) add(g.cx - g.stW / 2, g.stY - g.stH / 2, g.cx + g.stW / 2, g.stY + g.stH / 2, EDGE);
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(clamp(p.s, 0, 2))],
+        anchors: {
+          amount: [g.cx, g.amY],
+          rate: [g.tgX, g.tgY],
+          card: [g.cx, g.ct + g.ch / 2],
+          calendar: [g.calX, g.calY],
+          still: [g.cx, g.stY]
+        }
+      };
+    }
+  };
+})();

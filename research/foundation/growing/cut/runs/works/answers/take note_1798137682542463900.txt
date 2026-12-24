@@ -1,0 +1,1 @@
+{"part":"edges","rule":"End each cut on the line that states its payoff figure or punchline, and drop everything the speaker says after it.","same_as":6,"check":{"last":"number","op":"equals","value":true}}

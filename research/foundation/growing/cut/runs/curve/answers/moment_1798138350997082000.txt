@@ -1,0 +1,3 @@
+```json
+{"list":["lid escape: sentences 83-104, ending at sentence 104","wrong-unit market sign: sentences 494-540, ending at sentence 540","unlabeled breeder crate eaten by cook: sentences 580-644, ending at sentence 644","gutter laying spree: sentences 401-449, ending at sentence 449","wrong operator number on first batch: sentences 130-142, ending at sentence 142","Odile's snail-shell tin: sentences 207-267, ending at sentence 267"],"story":"Her wrong-unit price sign ruins her first market.","why":"Her own wrong-unit sign costs sales, mirroring the approved recipe-card error.","ranges":[[494,508],[522,543]]}
+```

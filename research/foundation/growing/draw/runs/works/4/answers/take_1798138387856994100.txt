@@ -1,0 +1,1 @@
+{"part":"choosing","rule":"End the video by bringing back the very same objects shown at the start, looking exactly as they did then, with only the answer added on them, so the ending never feels like it belongs to another video.","check":null,"already":true}

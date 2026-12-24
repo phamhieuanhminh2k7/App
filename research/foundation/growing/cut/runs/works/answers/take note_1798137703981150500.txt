@@ -1,0 +1,1 @@
+{"part":"sentences","rule":"Before a line where the speaker admits a mistake, keep the earlier line that states the consequence the mistake caused, so the admission arrives with its cause on screen.","same_as":null,"check":null}

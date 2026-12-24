@@ -1,0 +1,6 @@
+[
+{"moment": 11, "word": "person", "card": "grey-man-standing", "from_word": 9, "to_word": 17, "place": "middle-left", "size": 0.5, "sound": null},
+{"moment": 38, "word": "five.", "card": "counting-number", "from_word": 36, "to_word": 38, "place": "middle", "size": 0.7, "sound": "sound-page-turn"},
+{"moment": 87, "word": "builder", "card": "grey-man-standing", "from_word": 86, "to_word": 98, "place": "middle-left", "size": 0.5, "sound": null},
+{"moment": 104, "word": "clock", "card": "grey-light-bulb", "from_word": 102, "to_word": 106, "place": "middle", "size": 0.75, "sound": null}
+]

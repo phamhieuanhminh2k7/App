@@ -1,0 +1,1 @@
+{"part":"placing","rule":"Place every piece low enough in the frame that its top edge stays clear of the title area, moving the whole layout down if needed.","check":null,"already":true}

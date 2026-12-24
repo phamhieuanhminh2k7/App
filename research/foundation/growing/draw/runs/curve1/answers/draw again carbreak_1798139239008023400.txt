@@ -1,0 +1,153 @@
+=== carbreak
+KINDS["carbreak"] = (function(){
+  const names = ["ok", "broken", "fine"];
+  const EDGE = 14, MIN = 44;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.92 : /[ilIj.,:;'!| ]/.test(ch) ? 0.31 : /[A-Z]/.test(ch) ? 0.73 : 0.6), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(MIN, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= MIN || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(MIN, z - 4);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)) };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2, s = clamp(p.s, 0, 2), t = p.t || 0;
+    const cw = w * 0.6, ch = cw * 0.42, r = ch * 0.2;
+    const roadY = T + h * 0.66;
+    const cx0 = p.x - w * 0.12;
+    const cx = s <= 1 ? lerp(cx0, p.x, ease(ramp(s, 0, 1))) : lerp(p.x, p.x + w * 0.15, ease(ramp(s, 1.3, 2)));
+    const bob = Math.sin(t * 3) * ch * 0.02 * (1 - ramp(s, 0.6, 0.9));
+    const carY = roadY + bob;
+    const sm = ramp(s, 0.7, 1) * (1 - ramp(s, 1.35, 1.6));
+    const bx = cx + cw * 0.4, by = carY - ch * 0.62;
+    const spin = (cx - cx0) / r;
+    const day = wrap(p.day, Math.min(110, h * 0.1), w * 0.8, h * 0.12);
+    const dayY = T + h * 0.12, dayA = ramp(s, 0.8, 1.2), dayK = 0.85 + 0.15 * ease(dayA);
+    const noteTop = roadY + 40, noteBot = T + h - 14;
+    const note = wrap(p.note, Math.min(80, h * 0.07), w * 0.84, noteBot - noteTop);
+    const noteY = (noteTop + noteBot) / 2, noteA = ramp(s, 1.4, 2);
+    return { w, h, s, t, cw, ch, r, roadY, cx, carY, sm, bx, by, spin, day, dayY, dayA, dayK, note, noteY, noteA };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, t = g.t;
+      c.save();
+      c.lineJoin = "round"; c.lineCap = "round";
+
+      // road
+      c.strokeStyle = col.paper; c.lineWidth = 12;
+      c.beginPath(); c.moveTo(p.x - p.w * 0.42, g.roadY); c.lineTo(p.x + p.w * 0.42, g.roadY); c.stroke();
+
+      // smoke rising from the bonnet
+      if (g.sm > 0) {
+        for (let i = 0; i < 4; i++) {
+          const f = (((t * 0.35 + i / 4) % 1) + 1) % 1;
+          const a = g.sm * ramp(f, 0, 0.15) * (1 - ramp(f, 0.7, 1));
+          if (a <= 0) continue;
+          c.save(); c.globalAlpha *= a; c.fillStyle = col.paper;
+          c.beginPath();
+          c.arc(g.bx + f * g.ch * 0.25 + Math.sin(f * 6 + i) * g.ch * 0.05, g.by - f * g.h * 0.34, g.ch * (0.1 + 0.22 * f), 0, 7);
+          c.fill();
+          c.restore();
+        }
+      }
+
+      // car
+      const cw = g.cw, ch = g.ch, r = g.r;
+      const body = () => { c.beginPath(); c.roundRect(-cw / 2, -ch * 0.62, cw, ch * 0.42, ch * 0.1); };
+      const cabin = () => {
+        c.beginPath(); c.moveTo(-cw * 0.3, -ch * 0.6); c.lineTo(-cw * 0.18, -ch * 0.95);
+        c.lineTo(cw * 0.2, -ch * 0.95); c.lineTo(cw * 0.32, -ch * 0.6); c.closePath();
+      };
+      const win = () => {
+        c.beginPath();
+        c.moveTo(-cw * 0.26, -ch * 0.64); c.lineTo(-cw * 0.16, -ch * 0.9); c.lineTo(-cw * 0.02, -ch * 0.9); c.lineTo(-cw * 0.02, -ch * 0.64); c.closePath();
+        c.moveTo(cw * 0.02, -ch * 0.64); c.lineTo(cw * 0.02, -ch * 0.9); c.lineTo(cw * 0.16, -ch * 0.9); c.lineTo(cw * 0.26, -ch * 0.64); c.closePath();
+      };
+      const wx = [-cw * 0.28, cw * 0.28];
+      c.save(); c.translate(g.cx, g.carY);
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+      body(); c.stroke(); cabin(); c.stroke();
+      c.fillStyle = col.accent; body(); c.fill(); cabin(); c.fill();
+      c.fillStyle = col.second; win(); c.fill();
+      for (const x of wx) {
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+        c.beginPath(); c.arc(x, -r, r, 0, 7); c.stroke();
+        c.fillStyle = col.ink; c.beginPath(); c.arc(x, -r, r, 0, 7); c.fill();
+        c.strokeStyle = col.paper; c.lineWidth = Math.max(4, r * 0.2);
+        for (const a of [g.spin, g.spin + Math.PI / 2]) {
+          c.beginPath();
+          c.moveTo(x + Math.cos(a) * r * 0.6, -r + Math.sin(a) * r * 0.6);
+          c.lineTo(x - Math.cos(a) * r * 0.6, -r - Math.sin(a) * r * 0.6);
+          c.stroke();
+        }
+      }
+      c.restore();
+
+      // day plate, shown from the breakdown on: light fill, dark words
+      if (g.dayA > 0) {
+        const k = g.dayK;
+        const pw = Math.min(p.w * 0.9, g.day.wide + 60), ph = g.day.lines.length * g.day.z * 1.1 + 30;
+        c.save(); c.globalAlpha *= g.dayA; c.translate(p.x, g.dayY); c.scale(k, k);
+        c.beginPath(); c.roundRect(-pw / 2, -ph / 2, pw, ph, 24);
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; c.stroke();
+        c.fillStyle = col.paper; c.fill();
+        c.fillStyle = col.ink; write(c, g.day, 0, 0);
+        c.restore();
+      }
+
+      // calm note under the car, after it drives off
+      if (g.noteA > 0) {
+        c.save(); c.globalAlpha *= g.noteA; c.fillStyle = col.paper;
+        write(c, g.note, p.x, g.noteY);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = (a, b, d, e) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, d); y1 = Math.max(y1, e); };
+      const ch = g.ch, cw = g.cw;
+      add(p.x - p.w * 0.42 - 6, g.roadY - 6, p.x + p.w * 0.42 + 6, g.roadY + 6);
+      add(g.cx - cw / 2 - EDGE, g.carY - ch * 0.95 - EDGE, g.cx + cw / 2 + EDGE, g.carY + EDGE);
+      if (g.sm > 0) add(g.bx - ch * 0.35, g.by - g.h * 0.34 - ch * 0.35, g.bx + ch * 0.9, g.by + ch * 0.1);
+      if (g.dayA > 0) {
+        const pw = Math.min(p.w * 0.9, g.day.wide + 60), ph = g.day.lines.length * g.day.z * 1.1 + 30;
+        const hw = pw / 2 * g.dayK + EDGE * g.dayK, hh = ph / 2 * g.dayK + EDGE * g.dayK;
+        add(p.x - hw, g.dayY - hh, p.x + hw, g.dayY + hh);
+      }
+      if (g.noteA > 0) {
+        const z = g.note.z, n = g.note.lines.length;
+        const half = (n - 1) / 2 * z * 1.1 + z / 2;
+        const hw = g.note.wide / 2;
+        add(p.x - hw, g.noteY - half, p.x + hw, g.noteY + half);
+      }
+      if (x0 === Infinity) return [p.x, p.y, p.x, p.y];
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(g.s)],
+        anchors: { car: [g.cx, g.carY - g.ch / 2], smoke: [g.bx, g.by], day: [p.x, g.dayY], note: [p.x, g.noteY] }
+      };
+    }
+  };
+})();

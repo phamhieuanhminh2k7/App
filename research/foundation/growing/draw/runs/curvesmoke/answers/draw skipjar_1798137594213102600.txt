@@ -1,0 +1,195 @@
+=== skipjar
+```javascript
+KINDS["skipjar"] = (function(){
+  const names = ["row", "crossed", "saving", "filling", "saved"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  const geo = p => {
+    const W = p.w, H = p.h, L = p.x - W / 2, T = p.y - H / 2;
+    const count = Math.max(1, Math.round(p.count || 1));
+    const sk = clamp(Math.round(p.skip || 0), 0, count);
+    const slot = W * 0.9 / count;
+    const cupW = slot * 0.72, cupH = Math.min(slot, H * 0.2);
+    const cupsY = T + H * 0.36;
+    const cupX = i => L + W * 0.05 + slot * (i + 0.5);
+    const cal = { x: L + W * 0.26, y: T + H * 0.6, w: W * 0.38, h: H * 0.26 };
+    const jw = W * 0.3, jx = L + W * 0.74, mouth = T + H * 0.46, bottom = T + H * 0.84;
+    return {
+      W, H, L, T, count, sk, slot, cupW, cupH, cupsY, cupX, cal, jw, jx, mouth, bottom,
+      labelY: T + H * 0.095, labelH: H * 0.15,
+      amountY: T + H * 0.93, amountH: H * 0.08
+    };
+  };
+
+  const wrap = (c, words, maxW, size) => {
+    c.font = "bold " + size + "px Arial";
+    const lines = []; let line = "";
+    for (const w of words) {
+      const t = line ? line + " " + w : w;
+      if (!line || c.measureText(t).width <= maxW) line = t;
+      else { lines.push(line); line = w; }
+    }
+    if (line) lines.push(line);
+    return lines;
+  };
+
+  const fit = (c, text, maxW, maxH, start) => {
+    const words = String(text || "").split(/\s+/).filter(Boolean);
+    for (let size = start; size >= 40; size -= 2) {
+      const lines = wrap(c, words, maxW, size);
+      c.font = "bold " + size + "px Arial";
+      const widest = lines.reduce((m, l) => Math.max(m, c.measureText(l).width), 0);
+      if (lines.length * size * 1.15 <= maxH && widest <= maxW) return { size, lines };
+    }
+    return { size: 40, lines: wrap(c, words, maxW, 40) };
+  };
+
+  const drawLines = (c, res, cx, cy) => {
+    c.font = "bold " + res.size + "px Arial";
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    const lh = res.size * 1.15, n = res.lines.length;
+    res.lines.forEach((l, i) => c.fillText(l, cx, cy + (i - (n - 1) / 2) * lh));
+  };
+
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, s = p.s, t = p.t || 0;
+      const cross = clamp(s, 0, 1);
+      const morph = clamp(s - 1, 0, 1);
+      const drop = clamp(s - 2, 0, 1);
+      const level = clamp((s - 2) / 2, 0, 1);
+      const flip = clamp(s - 2, 0, 1);
+      const pop = clamp(s - 3, 0, 1);
+      const wave = Math.sin(t * 2) * 3;
+      c.save();
+
+      // period label on the ground
+      c.fillStyle = col.paper;
+      drawLines(c, fit(c, p.period, g.W * 0.9, g.labelH, 110), g.L + g.W / 2, g.labelY);
+
+      // cups; the last p.skip cups are skipped
+      const hw = g.cupW / 2, hh = g.cupH / 2;
+      for (let i = 0; i < g.count; i++) {
+        const x = g.cupX(i), skipped = i >= g.count - g.sk;
+        const y0 = g.cupsY - hh, y1 = g.cupsY + hh;
+        c.save();
+        if (skipped) c.globalAlpha *= 1 - morph;
+        c.fillStyle = col.paper;
+        c.beginPath();
+        c.moveTo(x - hw, y0);
+        c.lineTo(x + hw, y0);
+        c.lineTo(x + hw * 0.7, y1);
+        c.lineTo(x - hw * 0.7, y1);
+        c.closePath();
+        c.fill();
+        c.fillStyle = col.second;
+        c.fillRect(x - hw, y0, g.cupW, g.cupH * 0.12);
+        if (skipped && cross > 0) {
+          const ax = x - hw * 1.1, ay = y0 - g.cupH * 0.1;
+          const bx = x + hw * 1.1, by = y1 + g.cupH * 0.1;
+          c.strokeStyle = col.accent;
+          c.lineWidth = Math.max(8, g.slot * 0.09);
+          c.lineCap = "round";
+          c.beginPath();
+          c.moveTo(ax, ay);
+          c.lineTo(lerp(ax, bx, cross), lerp(ay, by, cross));
+          c.stroke();
+        }
+        c.restore();
+      }
+
+      // coins leave the crossed cups and fall into the jar
+      const coinR = clamp(g.slot * 0.14, 14, 30);
+      for (let k = 0; k < g.sk; k++) {
+        const sx = g.cupX(g.count - g.sk + k), sy = g.cupsY;
+        const ex = g.jx + (k - (g.sk - 1) / 2) * g.jw * 0.12;
+        const ey = g.bottom - (g.bottom - g.mouth) * 0.2;
+        const x = lerp(sx, ex, drop), y = lerp(sy, ey, drop * drop);
+        const a = morph * (1 - clamp((s - 2.7) / 0.3, 0, 1));
+        if (a > 0) {
+          c.save();
+          c.globalAlpha *= a;
+          c.fillStyle = col.accent;
+          c.beginPath();
+          c.arc(x, y, coinR, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+      }
+
+      // jar: glass outline, rising fill, lid
+      const bodyH = g.bottom - g.mouth, lidH = g.H * 0.03;
+      c.strokeStyle = col.paper;
+      c.lineWidth = 10;
+      c.beginPath();
+      c.roundRect(g.jx - g.jw / 2, g.mouth, g.jw, bodyH, g.jw * 0.2);
+      c.stroke();
+      const inW = g.jw - 10, fillH = (bodyH - 10) * level;
+      if (fillH > 0) {
+        const topY = g.bottom - 5 - fillH;
+        c.fillStyle = col.second;
+        c.beginPath();
+        c.roundRect(g.jx - inW / 2, topY, inW, fillH, g.jw * 0.18);
+        c.fill();
+        c.beginPath();
+        c.ellipse(g.jx, topY + wave, inW / 2, 8, 0, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.fillStyle = col.paper;
+      c.fillRect(g.jx - g.jw * 0.4, g.mouth - lidH, g.jw * 0.8, lidH);
+
+      // calendar: page A flips to page B showing the deadline
+      const cal = g.cal, cw = cal.w, ch = cal.h;
+      const page = (showText, sy) => {
+        c.save();
+        c.translate(cal.x, cal.y);
+        c.scale(1, Math.max(sy, 0.02));
+        c.fillStyle = col.paper;
+        c.beginPath();
+        c.roundRect(-cw / 2, -ch / 2, cw, ch, 16);
+        c.fill();
+        c.fillStyle = col.accent;
+        c.fillRect(-cw / 2, -ch / 2, cw, ch * 0.26);
+        if (showText) {
+          c.fillStyle = col.ink;
+          drawLines(c, fit(c, p.deadline, cw * 0.84, ch * 0.6, 120), 0, ch * 0.13);
+        }
+        c.restore();
+      };
+      if (flip < 0.5) page(false, 1 - 2 * flip);
+      else page(true, 2 * flip - 1);
+
+      // saved amount pops in under the jar
+      c.save();
+      c.globalAlpha *= pop;
+      const sc = 0.6 + 0.4 * pop;
+      c.translate(g.L + g.W / 2, g.amountY);
+      c.scale(sc, sc);
+      c.fillStyle = col.accent;
+      drawLines(c, fit(c, p.total, g.W * 0.9, g.amountH, 120), 0, 0);
+      c.restore();
+
+      c.restore();
+    },
+
+    box(p) {
+      const g = geo(p);
+      return [g.L + g.W * 0.03, g.T + g.H * 0.02, g.L + g.W * 0.97, g.T + g.H * 0.97];
+    },
+
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[clamp(Math.round(p.s), 0, 4)],
+        anchors: {
+          row: [g.cupX(0), g.cupsY],
+          calendar: [g.cal.x, g.cal.y],
+          jar: [g.jx, g.mouth]
+        }
+      };
+    }
+  };
+})();
+```

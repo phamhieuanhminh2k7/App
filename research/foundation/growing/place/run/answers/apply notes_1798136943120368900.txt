@@ -1,0 +1,5 @@
+[{"moment": 15, "word": "office", "card": "grey-man-standing", "from_word": 13, "to_word": 24, "place": "middle-left", "size": 0.65, "sound": null},
+{"moment": 36, "word": "brain", "card": "clay-brain", "from_word": 36, "to_word": 44, "place": "middle", "size": 0.75, "sound": null},
+{"moment": 60, "word": "man", "card": "grey-man-standing", "from_word": 59, "to_word": 65, "place": "middle-left", "size": 0.65, "sound": "sound-page-turn"},
+{"moment": 74, "word": "they", "card": "clay-group-of-three", "from_word": 73, "to_word": 82, "place": "middle-left", "size": 0.75, "sound": null},
+{"moment": 94, "word": "list", "card": "clay-light-bulb", "from_word": 90, "to_word": 99, "place": "middle", "size": 0.8, "sound": null}]

@@ -1,0 +1,1 @@
+{"story":"Unchecked cedar cut list ruined 212 boards, costing $2,340.","why":"Speaker's own unchecked error causes a costly, preventable loss, fitting the small-error-big-loss moment.","ranges":[[209,236],[448,481]]}

@@ -1,0 +1,1 @@
+{"part":"edges","rule":"Keep the cut in the order the events happened, and end it on the line that states the story's final result, not on an earlier figure that would let the viewer stop before the outcome is told.","same_as":6,"check":{"last":"number","op":"equals","value":true}}

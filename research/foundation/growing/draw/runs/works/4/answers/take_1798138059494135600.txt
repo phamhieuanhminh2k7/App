@@ -1,0 +1,1 @@
+{"part":"choosing","rule":"End each video by bringing back the same pieces shown at the start, each drawn in the same look it had at the start, with the answer now written on them.","check":null,"already":true}

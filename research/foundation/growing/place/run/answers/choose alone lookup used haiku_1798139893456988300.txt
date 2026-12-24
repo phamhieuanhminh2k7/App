@@ -1,0 +1,5 @@
+```json
+[{"moment": 27, "card": "counting-number", "sound": "sound-page-turn"}, {"moment": 60, "card": "grey-man-standing", "sound": null}, {"moment": 82, "card": "clay-door", "sound": null}, {"moment": 93, "card": "two-pictures", "sound": null}]
+```
+
+Conflict: the client's rule says the last card of every video is grey-light-bulb, but grey-light-bulb is not in moment 93's candidate list. I used two-pictures, the best fit from that list. Please confirm whether the rule or the candidate list should win.

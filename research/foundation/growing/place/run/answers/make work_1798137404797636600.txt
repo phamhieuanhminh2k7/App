@@ -1,0 +1,5 @@
+[{"moment": 13, "card": "clay-brain", "from_word": 12, "to_word": 22, "place": "middle", "size": 0.55, "sound": null},
+{"moment": 42, "card": "counting-number", "from_word": 41, "to_word": 46, "place": "middle", "size": 0.7, "sound": "sound-page-turn"},
+{"moment": 56, "card": "grey-man-standing", "from_word": 55, "to_word": 61, "place": "middle-left", "size": 0.5, "sound": null},
+{"moment": 73, "card": "clay-phone", "from_word": 73, "to_word": 79, "place": "middle", "size": 0.5, "sound": null},
+{"moment": 99, "card": "grey-light-bulb", "from_word": 97, "to_word": 100, "place": "middle", "size": 0.75, "sound": null}]

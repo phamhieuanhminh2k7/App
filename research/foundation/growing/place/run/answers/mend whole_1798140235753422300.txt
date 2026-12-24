@@ -1,0 +1,6 @@
+[
+  {"moment": 11, "word": "boss", "card": "grey-man-standing", "from_word": 10, "to_word": 13, "place": "middle-left", "size": 0.5, "sound": null},
+  {"moment": 25, "word": "salary", "card": "clay-coins", "from_word": 23, "to_word": 27, "place": "middle", "size": 0.8, "sound": null},
+  {"moment": 84, "word": "paper,", "card": "clay-pile-of-paper", "from_word": 83, "to_word": 87, "place": "middle", "size": 0.7, "sound": null},
+  {"moment": 98, "word": "somebody", "card": "grey-light-bulb", "from_word": 97, "to_word": 100, "place": "middle", "size": 0.75, "sound": null}
+]

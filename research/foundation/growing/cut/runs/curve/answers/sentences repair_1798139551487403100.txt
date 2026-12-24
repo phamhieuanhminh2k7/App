@@ -1,0 +1,1 @@
+{"needed":"A stranger must hear that the speaker drew Mrs Okafor's beech from a wrongly copied gap (2.4 m written, 4.2 m real), so the £1,860 of oak boards didn't reach, and that the speaker never measured the gap himself.","runs":[{"from":273,"to":273,"role":"setup"},{"from":559,"to":568,"role":"turn"},{"from":572,"to":576,"role":"payoff"}]}

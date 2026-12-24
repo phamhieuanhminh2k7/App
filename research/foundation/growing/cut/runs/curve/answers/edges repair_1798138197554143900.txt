@@ -1,0 +1,3 @@
+{"a":{"begins":"So I'm on","ends":"it just goes"},"b":{"begins":"Everybody's gone.","ends":"the upper action"},"c":{"begins":"So I'm thinking","ends":"blower kicks on"},"d":{"begins":"So the thing","ends":"going to church"},"e":{"begins":"Text somebody, say,","ends":"got to know"}}
+
+The pieces as given total about 29.3 s even when each is used in full, so this cut cannot reach the 35 to 50 s range.

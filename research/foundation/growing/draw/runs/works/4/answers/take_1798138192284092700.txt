@@ -1,0 +1,1 @@
+{"part":"drawing","rule":"Fill each jar higher for a larger amount so the fill level shows the amount, and make every word written on a piece large enough to read easily.","check":null,"already":false}

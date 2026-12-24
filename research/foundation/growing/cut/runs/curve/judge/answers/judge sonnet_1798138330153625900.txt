@@ -1,0 +1,1 @@
+{"winner":"one","one_breaks":[],"two_breaks":["8: two pieces begin on the filler \"So\"","7: number said twice and not at the very end; closes on the apology and refund"],"one_approve":true,"two_approve":false,"why":"One runs in order, has Dana once, two jumps, and ends on the bare eleven days. Two starts pieces on \"So\" and talks past the number."}

@@ -1,0 +1,6 @@
+[
+{"moment": 21, "card": "clay-door", "from_word": 17, "to_word": 27, "place": "middle", "size": 0.55, "sound": null},
+{"moment": 43, "card": "grey-man-standing", "from_word": 41, "to_word": 47, "place": "middle", "size": 0.5, "sound": null},
+{"moment": 52, "card": "clay-coins", "from_word": 51, "to_word": 56, "place": "middle", "size": 0.8, "sound": "sound-page-turn"},
+{"moment": 100, "card": "grey-light-bulb", "from_word": 95, "to_word": 100, "place": "middle", "size": 0.7, "sound": null}
+]

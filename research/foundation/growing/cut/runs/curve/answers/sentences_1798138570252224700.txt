@@ -1,0 +1,1 @@
+{"needed":"He is at a market selling snails and people read his board but walk past; he reads it from their side and finds he wrote the per-snail price as per gram; the ending is that he sold only two snails.","runs":[{"from":501,"to":504,"role":"hook"},{"from":526,"to":534,"role":"turn"},{"from":540,"to":542,"role":"payoff"}]}

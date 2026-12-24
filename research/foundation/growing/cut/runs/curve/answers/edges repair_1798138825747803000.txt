@@ -1,0 +1,1 @@
+{"a":{"begins":"I had the","ends":"I've got it"},"b":{"begins":"they cut it","ends":"It's too short"},"c":{"begins":"Every piece was","ends":"thinking in centimeters"},"d":{"begins":"The total came","ends":"and forty dollars"}}

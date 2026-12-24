@@ -1,0 +1,1 @@
+{"needed":"A stranger must hear that the guest plugged in a sign for the pharmacy overnight, then the owner called to say it read 'Orsini's Pharmcy' with a missing A, and that fixing the one-letter mistake cost $1,340.","runs":[{"from":734,"to":735,"role":"setup"},{"from":742,"to":751,"role":"turn"},{"from":764,"to":764,"role":"payoff"}]}

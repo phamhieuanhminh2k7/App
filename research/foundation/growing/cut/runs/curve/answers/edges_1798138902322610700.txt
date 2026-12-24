@@ -1,0 +1,1 @@
+{"a":{"begins":"I'd been teaching","ends":"and eighth mostly"},"b":{"begins":"Everything has to","ends":"the night before"},"c":{"begins":"Each one?","ends":"Each one?"},"d":{"begins":"Every piece was","ends":"thinking in centimeters"},"e":{"begins":"Then I called","ends":"and forty dollars"}}

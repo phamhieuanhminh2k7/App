@@ -1,0 +1,1 @@
+{"rows":[{"id":"a","props":{"price":"$5"}},{"id":"b","props":{"amount":"$5"}},{"id":"c","props":{"days":"5"}},{"id":"d","props":{"count":"250","per_week":"5"}},{"id":"e","props":{"total":"$1,250"}},{"id":"f","props":{"saved":"$500","month":"December"}},{"id":"g","props":{"price":"$5"}}]}

@@ -1,0 +1,5 @@
+```json
+{"a":{"begins":"Tea. Ginger tea.","ends":"Tea. Ginger tea."},"b":{"begins":"The first loaves","ends":"the back step"},"c":{"begins":"there's a car","ends":"that doesn't match"},"d":{"begins":"The thermos was","ends":"he drove off"},"e":{"begins":"He was the","ends":"in the morning"},"f":{"begins":"I told him","ends":"needed more honey"}}
+```
+
+I could not repair piece a. The transcript isn't in my context, so I can't find where "Tea. Ginger tea." is actually said. I've left it unchanged, and it will fail the same check until someone supplies the transcript or the sentence numbers for that line.

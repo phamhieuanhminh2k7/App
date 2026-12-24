@@ -1,0 +1,1 @@
+{"needed":"A math teacher who checks everything had a cedar cut list written in mixed units. He refused the lumberyard clerk's offer to check it, so 212 pieces were cut wrong, and the ending is the $2,340 total for wood he couldn't use.","runs":[{"from":209,"to":212,"role":"setup"},{"from":451,"to":459,"role":"turn"},{"from":477,"to":478,"role":"payoff"}]}

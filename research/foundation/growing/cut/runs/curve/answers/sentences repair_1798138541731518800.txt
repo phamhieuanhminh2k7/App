@@ -1,0 +1,1 @@
+{"needed":"She is at a market selling snails and people read her board but walk past; the board priced them per gram instead of per snail; she fixes it but sells only two, both to the same man.","runs":[{"from":501,"to":504,"role":"setup"},{"from":528,"to":531,"role":"turn"},{"from":538,"to":544,"role":"payoff"}]}

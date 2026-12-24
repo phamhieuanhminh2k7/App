@@ -1,0 +1,1 @@
+{"story":"Inch/cm mix-up ruins 212 cedar pieces, losing $2,340.","why":"Own unit mix-up cut 212 pieces, costing $2,340, mirroring the approved wrong-unit failure.","ranges":[[450,481]]}

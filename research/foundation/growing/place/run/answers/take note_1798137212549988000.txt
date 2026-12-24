@@ -1,0 +1,1 @@
+[{"part": "choosing", "rule": "A video never uses sound-bass-whoom, the heavy boomy bass sound; any card that gets a sound gets a soft one, such as sound-page-turn.", "check": {"field": "sound", "op": "not_in", "value": ["sound-bass-whoom"]}, "same": null, "replaces": []}]

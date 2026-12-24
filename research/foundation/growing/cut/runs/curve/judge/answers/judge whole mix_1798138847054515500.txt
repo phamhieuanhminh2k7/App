@@ -1,0 +1,1 @@
+{"winner":"level","one_breaks":[],"two_breaks":["'Each one?' follows a little abruptly after only the first board, though still within three jumps"],"one_approve":true,"two_approve":true,"why":"Same painful mistake, opening, confession stumble and closing number; both within length and jump limits. One flows smoother, Two adds the 212 pieces."}

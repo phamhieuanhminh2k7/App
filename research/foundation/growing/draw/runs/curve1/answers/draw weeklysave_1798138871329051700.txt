@@ -1,0 +1,132 @@
+=== weeklysave
+KINDS["weeklysave"] = (function(){
+  const names = ["start", "weekly", "full"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const rgb = hex => { let h = String(hex).replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const mix = (a, b, v) => { const x = rgb(a), y = rgb(b); return "rgb(" + x.map((n, i) => Math.round(lerp(n, y[i], v))).join(",") + ")"; };
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.92 : /[ilIj.,:;'!| ]/.test(ch) ? 0.31 : /[A-Z]/.test(ch) ? 0.73 : 0.6), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)), high: lines.length * z * 1.1 };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2, s = clamp(p.s, 0, 2), cx = p.x;
+    const cw = w * 0.7, ch = h * 0.6, cL = cx - cw / 2, cT = T + h * 0.03;
+    const headH = ch * 0.16, bodyTop = cT + headH, bodyH = ch - headH, pad = cw * 0.08, cols = 7, rows = 4;
+    const pitch = Math.min((cw - 2 * pad) / cols, (bodyH - 2 * pad) / rows), sq = pitch * 0.56;
+    const gx0 = cx - cols * pitch / 2 + (pitch - sq) / 2;
+    const gy0 = bodyTop + pad + (bodyH - 2 * pad - rows * pitch) / 2 + (pitch - sq) / 2;
+    const head = wrap(p.period, Math.min(56, h * 0.05), cw * 0.84, headH * 0.8);
+    const flip = ease(ramp(s, 0, 1));
+    const jw = w * 0.36, jh = h * 0.4, jb = T + h * 0.95, jt = jb - jh, jL = cx - jw / 2;
+    const lidH = Math.min(h * 0.045, jw * 0.06);
+    const level = ramp(s, 0, 2);
+    const surface = jb - (jh - 16) * level;
+    const rightSpace = w / 2 - jw / 2 - 30 - EDGE;
+    const amount = wrap(String(p.amount || "") + " a week", Math.min(64, h * 0.058), rightSpace - 60, jh * 0.5);
+    const amtOn = ramp(s, 0.2, 0.5) * (1 - ramp(s, 1.2, 1.5));
+    const amountBox = { x: cx + jw / 2 + 16 + (amount.wide + 60) / 2, y: jt + jh / 2, w: amount.wide + 60, h: amount.high + 30, f: amount };
+    const totOn = ramp(s, 1.5, 2);
+    const totScale = 0.6 + 0.4 * ease(totOn);
+    const tot = wrap(p.total, Math.min(120, h * 0.11), jw * 0.7, jh * 0.4);
+    const totalBox = { x: cx, y: (jt + jb) / 2, w: tot.wide + 60, h: tot.high + 30, f: tot };
+    return { w, h, T, s, cx, cw, ch, cL, cT, headH, bodyTop, bodyH, rows, cols, pitch, sq, gx0, gy0, head, flip, jw, jh, jb, jt, jL, lidH, level, surface, amtOn, amountBox, totOn, totScale, totalBox };
+  };
+  const calPath = (c, g) => { c.beginPath(); c.roundRect(g.cL, g.cT, g.cw, g.ch, 22); };
+  const jarPath = (c, g) => { c.beginPath(); c.roundRect(g.jL, g.jt, g.jw, g.jh, g.jw * 0.14); };
+  const lidPath = (c, g) => { c.beginPath(); c.roundRect(g.cx - g.jw * 0.38, g.jt - g.lidH, g.jw * 0.76, g.lidH, g.lidH * 0.45); };
+  const plate = (c, col, b, scale) => {
+    c.save(); c.translate(b.x, b.y); c.scale(scale, scale);
+    c.fillStyle = col.paper; c.beginPath(); c.roundRect(-b.w / 2, -b.h / 2, b.w, b.h, 24); c.fill();
+    c.fillStyle = col.ink; write(c, b.f, 0, 0);
+    c.restore();
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      c.save();
+      c.lineJoin = "round";
+
+      // calendar page
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; calPath(c, g); c.stroke();
+      c.fillStyle = col.second; calPath(c, g); c.fill();
+      c.save(); calPath(c, g); c.clip();
+      c.fillStyle = col.accent; c.fillRect(g.cL, g.cT, g.cw, g.headH);
+      c.fillStyle = col.paper;
+      for (let r = 0; r < g.rows; r++) for (let k = 0; k < g.cols; k++) {
+        c.fillRect(g.gx0 + k * g.pitch, g.gy0 + r * g.pitch, g.sq, g.sq);
+      }
+      const coverH = g.bodyH * (1 - g.flip);
+      if (coverH > 0) { c.fillStyle = col.third; c.fillRect(g.cL, g.bodyTop, g.cw, coverH); }
+      c.restore();
+      c.fillStyle = col.paper; write(c, g.head, g.cx, g.cT + g.headH / 2);
+
+      // jar
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+      jarPath(c, g); c.stroke(); lidPath(c, g); c.stroke();
+      c.fillStyle = mix(col.ground, col.paper, 0.14); jarPath(c, g); c.fill();
+      if (g.level > 0) {
+        c.save(); jarPath(c, g); c.clip();
+        c.fillStyle = col.accent; c.fillRect(g.jL, g.surface, g.jw, g.jb - g.surface);
+        c.restore();
+      }
+      c.fillStyle = col.second; lidPath(c, g); c.fill();
+
+      // weekly amount
+      if (g.amtOn > 0) {
+        c.save(); c.globalAlpha *= g.amtOn;
+        plate(c, col, g.amountBox, 1);
+        c.restore();
+      }
+      // full amount
+      if (g.totOn > 0) {
+        c.save(); c.globalAlpha *= g.totOn;
+        plate(c, col, g.totalBox, g.totScale);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = (a, b, d, e) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, d); y1 = Math.max(y1, e); };
+      const addPlate = (b, k) => { const hw = b.w / 2 * k, hh = b.h / 2 * k; add(b.x - hw, b.y - hh, b.x + hw, b.y + hh); };
+      add(g.cL - EDGE, g.cT - EDGE, g.cL + g.cw + EDGE, g.cT + g.ch + EDGE);
+      add(g.jL - EDGE, g.jt - g.lidH - EDGE, g.jL + g.jw + EDGE, g.jb + EDGE);
+      if (g.amtOn > 0) addPlate(g.amountBox, 1);
+      if (g.totOn > 0) addPlate(g.totalBox, g.totScale);
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(g.s)],
+        anchors: {
+          calendar: [g.cx, g.cT + g.ch / 2],
+          jar: [g.cx, g.jt + g.jh / 2],
+          amount: [g.amountBox.x, g.amountBox.y],
+          total: [g.totalBox.x, g.totalBox.y]
+        }
+      };
+    }
+  };
+})();

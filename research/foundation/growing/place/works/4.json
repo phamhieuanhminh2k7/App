@@ -1,0 +1,223 @@
+{
+ "id": "4",
+ "input": {
+  "id": "4",
+  "title": "The open office",
+  "script": "They took down the walls so that we would talk more. The idea sounded perfect. A whole company in one big room, and everybody shares ideas. Then two researchers counted. They gave the workers small badges that could hear when people spoke. After the walls came down, people talked much less. They put on headphones. They wrote messages to the person at the next desk. A crowd makes us hide. What saved the office was cheap, a few small rooms with a door. Go in to think, come out to talk. A door is not a wall, it is a choice."
+ },
+ "rows": [
+  {
+   "moment": 27,
+   "card": "counting-number",
+   "from_word": 27,
+   "to_word": 29,
+   "place": "middle",
+   "size": 0.7,
+   "sound": "sound-page-turn",
+   "section": "marks",
+   "from": 10.07,
+   "to": 11.6,
+   "word": "two",
+   "sentence": 4,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "a"
+  },
+  {
+   "moment": 60,
+   "card": "grey-man-standing",
+   "from_word": 59,
+   "to_word": 64,
+   "place": "middle-left",
+   "size": 0.5,
+   "sound": null,
+   "section": "objects",
+   "from": 23.47,
+   "to": 25.2,
+   "word": "person",
+   "sentence": 8,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "left",
+   "id": "b"
+  },
+  {
+   "moment": 82,
+   "card": "clay-door",
+   "from_word": 79,
+   "to_word": 82,
+   "place": "middle",
+   "size": 0.6,
+   "sound": null,
+   "section": "objects",
+   "from": 30.28,
+   "to": 31.46,
+   "word": "door.",
+   "sentence": 10,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "c"
+  },
+  {
+   "moment": 93,
+   "card": "grey-light-bulb",
+   "from_word": 91,
+   "to_word": 100,
+   "place": "middle",
+   "size": 0.75,
+   "sound": null,
+   "section": "objects",
+   "from": 34.3,
+   "to": 36.93,
+   "word": "is",
+   "sentence": 12,
+   "last_sentence": true,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "d"
+  }
+ ],
+ "pieces": [
+  {
+   "id": "counting-number",
+   "card": {
+    "what": "a number that counts and stops on its word"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "grey-man-standing",
+   "card": {
+    "what": "a grey clay man who stands, full figure"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "clay-door",
+   "card": {
+    "what": "a grey clay door that stands open"
+   },
+   "file": null,
+   "new": true
+  },
+  {
+   "id": "grey-light-bulb",
+   "card": {
+    "what": "a white clay light bulb with rays"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "sound-page-turn",
+   "card": {
+    "what": "a page of paper turned"
+   },
+   "file": null,
+   "new": false
+  }
+ ],
+ "notes": [],
+ "dollars": 0.0516,
+ "money": {
+  "sonnet": 0.0316,
+  "judge": 0.02,
+  "take": 0
+ },
+ "seconds": 12,
+ "clock": 22,
+ "standin": true,
+ "who": "sonnet",
+ "taken": [],
+ "rounds": [
+  {
+   "round": 1,
+   "approve": true,
+   "breaks": [],
+   "notes": []
+  }
+ ],
+ "first_faults": [],
+ "left": [],
+ "versions": [
+  [
+   {
+    "moment": 27,
+    "card": "counting-number",
+    "from_word": 27,
+    "to_word": 29,
+    "place": "middle",
+    "size": 0.7,
+    "sound": "sound-page-turn",
+    "section": "marks",
+    "from": 10.07,
+    "to": 11.6,
+    "word": "two",
+    "sentence": 4,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "a"
+   },
+   {
+    "moment": 60,
+    "card": "grey-man-standing",
+    "from_word": 59,
+    "to_word": 64,
+    "place": "middle-left",
+    "size": 0.5,
+    "sound": null,
+    "section": "objects",
+    "from": 23.47,
+    "to": 25.2,
+    "word": "person",
+    "sentence": 8,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "b"
+   },
+   {
+    "moment": 82,
+    "card": "clay-door",
+    "from_word": 79,
+    "to_word": 82,
+    "place": "middle",
+    "size": 0.6,
+    "sound": null,
+    "section": "objects",
+    "from": 30.28,
+    "to": 31.46,
+    "word": "door.",
+    "sentence": 10,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "c"
+   },
+   {
+    "moment": 93,
+    "card": "grey-light-bulb",
+    "from_word": 91,
+    "to_word": 100,
+    "place": "middle",
+    "size": 0.75,
+    "sound": null,
+    "section": "objects",
+    "from": 34.3,
+    "to": 36.93,
+    "word": "is",
+    "sentence": 12,
+    "last_sentence": true,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "d"
+   }
+  ]
+ ],
+ "coverage_shelf": 0.75
+}

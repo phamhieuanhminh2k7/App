@@ -1,0 +1,1 @@
+{"rows":[{"id":"a","piece":"receipt","shows":"Trip costs 900 dollars"},{"id":"b","piece":"weekjar","shows":"100 a month, still a lot"},{"id":"c","piece":"cup","shows":"25 a week, one takeaway dinner"},{"id":"d","piece":"paysplit","shows":"Money moved out on pay day"},{"id":"e","piece":"receipt","shows":"June: trip fully paid"}]}

@@ -1,0 +1,1 @@
+{"needed":"A cedar cut list drawn up at home was sent to the mill, which cut 212 pieces in the wrong units, so every board came out less than half the length needed and the wasted wood cost $2,340. Ending: the $2,340 total.","runs":[{"from":216,"to":216,"role":"setup"},{"from":458,"to":468,"role":"turn"},{"from":478,"to":478,"role":"payoff"}]}

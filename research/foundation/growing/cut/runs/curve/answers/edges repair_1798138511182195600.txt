@@ -1,0 +1,1 @@
+{"a":{"begins":"I had the","ends":"a cash box"},"b":{"begins":"I went and","ends":"a snail weighs"},"c":{"begins":"They couldn't tell","ends":"Oh, no."},"d":{"begins":"Per snail, two","ends":"I sold two"}}

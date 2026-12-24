@@ -1,0 +1,1 @@
+{"part":"timing","rule":"Bring a picture in only when the voice starts speaking of it, including when an earlier picture comes back: keep it off while the voice is still finishing the previous point, and leave a short breath of empty screen before it appears.","check":null,"already":false}

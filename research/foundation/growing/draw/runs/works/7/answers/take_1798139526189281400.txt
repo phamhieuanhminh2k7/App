@@ -1,0 +1,1 @@
+{"part":"timing","rule":"Bring each picture on only when the voice reaches the words it illustrates, not while it is still speaking about something earlier, and keep it on screen until those words are finished so the screen is never empty while they are heard.","check":null,"already":false}

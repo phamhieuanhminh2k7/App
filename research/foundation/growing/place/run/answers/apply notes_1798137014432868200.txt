@@ -1,0 +1,7 @@
+[
+{"moment": 9, "card": "grey-crowd", "from_word": 8, "to_word": 16, "place": "middle-left", "size": 0.5, "sound": null},
+{"moment": 26, "card": "counting-number", "from_word": 24, "to_word": 26, "place": "middle", "size": 0.6, "sound": null},
+{"moment": 78, "card": "marker-drawing", "from_word": 77, "to_word": 79, "place": "middle", "size": 0.55, "sound": null},
+{"moment": 91, "card": "counting-number", "from_word": 91, "to_word": 96, "place": "middle", "size": 0.6, "sound": null},
+{"moment": 102, "card": "clay-light-bulb", "from_word": 97, "to_word": 108, "place": "middle", "size": 0.7, "sound": null}
+]

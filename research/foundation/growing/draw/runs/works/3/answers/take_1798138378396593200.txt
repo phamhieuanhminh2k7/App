@@ -1,0 +1,1 @@
+{"part":"inputs","rule":"Keep each text written on a thing as short as it can be, saying an amount that repeats in the fewest words, such as one word for how often instead of a longer phrase.","check":{"field":"text_words","op":"max","value":3,"where":null},"already":true}

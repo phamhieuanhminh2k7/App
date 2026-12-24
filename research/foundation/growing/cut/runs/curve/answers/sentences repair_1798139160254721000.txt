@@ -1,0 +1,1 @@
+{"needed":"She plugged her finished sign into Mr Orsini's window overnight, he phoned next morning because it read 'Pharmcy' with no A, and fixing it cost her $1,340 and eleven days.","runs":[{"from":734,"to":735,"role":"hook"},{"from":742,"to":742,"role":"setup"},{"from":746,"to":753,"role":"turn"},{"from":764,"to":764,"role":"payoff"}]}

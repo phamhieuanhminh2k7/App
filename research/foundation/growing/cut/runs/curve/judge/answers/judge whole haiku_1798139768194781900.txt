@@ -1,0 +1,1 @@
+{"winner":"one","one_breaks":[],"two_breaks":["4.2 reveal comes early, at about 14 s","cost number is not at the very end; talk runs on after it"],"one_approve":true,"two_approve":false,"why":"One unfolds in order: tape, timber yard, then the cost last. Two reveals the error early, drops in unexplained boards and buries the number."}

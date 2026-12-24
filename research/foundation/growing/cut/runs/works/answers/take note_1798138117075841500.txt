@@ -1,0 +1,1 @@
+{"part":"sentences","rule":"When a speaker admits a mistake or its cost, keep any hesitation, stumble, or false start that comes before the admission instead of trimming it to a smooth delivery.","same_as":null,"check":null}

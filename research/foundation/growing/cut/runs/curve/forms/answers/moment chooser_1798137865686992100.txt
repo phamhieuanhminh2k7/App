@@ -1,0 +1,1 @@
+{"story":"Refused a cut-list check, miscut 212 cedar boards in centimeters, lost $2,340.","why":"His own mistake, with the biggest concrete cost: wasted wood and $2,340.","ranges":[[212,254],[277,281],[451,494]]}

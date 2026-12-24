@@ -1,0 +1,1 @@
+{"winner":"two","one_breaks":["opens on the confession of the mix-up instead of a small concrete thing","gives the mistake away at the start"],"two_breaks":[],"one_approve":false,"two_approve":true,"why":"Same pieces, but Two opens at the restaurant's back door and lets the mix-up land later; One blurts out the mistake in its first line."}

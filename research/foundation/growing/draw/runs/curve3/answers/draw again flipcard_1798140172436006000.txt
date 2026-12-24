@@ -1,0 +1,93 @@
+=== flipcard
+KINDS["flipcard"] = (function(){
+  const names = ["front", "back"];
+  const EDGE = 14, RX = 40;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = v => v * v * (3 - 2 * v);
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.95 : /[ilIj.,:;'!| ]/.test(ch) ? 0.33 : /[A-Z]/.test(ch) ? 0.75 : 0.62), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 2);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)), high: lines.length * z * 1.1 };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const geo = p => {
+    const s = clamp(p.s, 0, 1);
+    const cw = Math.min(p.w - 120, p.h * 0.78);
+    const ch = Math.min(cw / 1.586, p.h * 0.5);
+    const a = ease(s) * Math.PI;
+    const k = Math.abs(Math.cos(a));
+    const back = Math.cos(a) < 0;
+    const amount = wrap(p.amount, Math.min(150, ch * 0.3), cw * 0.8, ch * 0.42);
+    const rate = wrap(p.rate, Math.min(130, ch * 0.26), cw * 0.8, ch * 0.42);
+    return { s, cw, ch, k, back, amount, rate };
+  };
+  const rrect = (c, x, y, hw, hh) => {
+    c.beginPath(); c.roundRect(x - hw, y - hh, 2 * hw, 2 * hh, RX);
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, x = p.x, y = p.y;
+      const hw = g.k * g.cw / 2, hh = g.ch / 2;
+      c.save();
+      c.setLineDash([]); c.lineJoin = "round"; c.lineCap = "round";
+
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+      rrect(c, x, y, hw, hh); c.stroke();
+      c.fillStyle = col.second; rrect(c, x, y, hw, hh); c.fill();
+
+      c.save();
+      c.translate(x, y); c.scale(g.k, 1);
+      const yc = g.ch * 0.14;
+      if (!g.back) {
+        c.fillStyle = col.accent;
+        c.beginPath(); c.roundRect(-g.cw * 0.36, -g.ch * 0.3, g.cw * 0.14, g.ch * 0.2, 14); c.fill();
+        const ph = g.amount.high + 16;
+        c.fillStyle = col.paper;
+        c.beginPath(); c.roundRect(-g.cw * 0.43, yc - ph / 2, g.cw * 0.86, ph, 22); c.fill();
+        c.fillStyle = col.ink;
+        write(c, g.amount, 0, yc);
+      } else {
+        c.fillStyle = col.ink;
+        c.fillRect(-g.cw / 2, -g.ch * 0.3, g.cw, g.ch * 0.18);
+        const ph = g.rate.high + 16;
+        c.fillStyle = col.paper;
+        c.beginPath(); c.roundRect(-g.cw * 0.43, yc - ph / 2, g.cw * 0.86, ph, 22); c.fill();
+        c.fillStyle = col.ink;
+        write(c, g.rate, 0, yc);
+      }
+      c.restore();
+
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      const hw = g.k * g.cw / 2 + EDGE, hh = g.ch / 2 + EDGE;
+      return [p.x - hw, p.y - hh, p.x + hw, p.y + hh];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(g.s)],
+        anchors: {
+          card: [p.x, p.y],
+          amount: [p.x, p.y + g.ch * 0.14],
+          rate: [p.x, p.y + g.ch * 0.14]
+        }
+      };
+    }
+  };
+})();

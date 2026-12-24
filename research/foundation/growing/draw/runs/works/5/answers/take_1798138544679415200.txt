@@ -1,0 +1,1 @@
+{"part":"choosing","rule":"When the video speaks of doing something to an object, such as turning a card over, show just that object in that state, in its normal solid shape with no sagging or warping, and with the relevant figure written directly on it rather than on a separate tag stuck to it.","check":null,"already":false}

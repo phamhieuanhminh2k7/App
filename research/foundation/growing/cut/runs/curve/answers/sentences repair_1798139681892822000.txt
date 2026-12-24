@@ -1,0 +1,1 @@
+{"needed":"She took an open gate as a sign and went into a pond, which turned out to belong to the neighbouring club, so she cleared their side for three days unpaid, and the ending is her admission that she assumed the gate meant the pond was hers.","runs":[{"from":322,"to":327,"role":"hook"},{"from":641,"to":642,"role":"turn"},{"from":657,"to":667,"role":"payoff"}]}

@@ -1,0 +1,1 @@
+{"part":"order","rule":"Open each cut on a line that shows a visible action the viewer can picture, not on a line that only introduces a speaker's role or title.","same_as":null,"check":null}

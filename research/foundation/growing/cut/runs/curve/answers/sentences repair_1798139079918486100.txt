@@ -1,0 +1,1 @@
+{"needed":"She finished a sign early and plugged it in in the shop window overnight; next morning Mr Orsini calls because it reads 'Orsini's Pharmcy'; ending: fixing it cost $1,340 and took eleven days.","runs":[{"from":734,"to":735,"role":"hook"},{"from":742,"to":742,"role":"setup"},{"from":746,"to":752,"role":"turn"},{"from":764,"to":764,"role":"payoff"}]}

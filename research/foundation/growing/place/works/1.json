@@ -1,0 +1,1304 @@
+{
+ "id": "1",
+ "input": {
+  "id": "1",
+  "title": "The Tuesday meeting",
+  "script": "Your meeting on Tuesday has a hidden price. Ten people sit in a room for one hour. That is not one hour of work. That is ten. Now add the time to get ready, and the time to find your focus again. The company pays for all of it, every week, all year. Most bosses think a meeting is free, because nobody sends a bill. A small team in Oslo tried something else. They wrote everything down on one page. Everybody read it alone, in silence, for ten minutes. After that, half of the meetings were gone. If it fits on a page, it does not need a room."
+ },
+ "rows": [
+  {
+   "moment": 26,
+   "word": "ten.",
+   "card": "counting-number",
+   "from_word": 20,
+   "to_word": 26,
+   "place": "middle",
+   "size": 0.7,
+   "sound": "sound-page-turn",
+   "section": "marks",
+   "from": 6.69,
+   "to": 8.81,
+   "sentence": 4,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "a"
+  },
+  {
+   "moment": 44,
+   "word": "pays",
+   "card": "clay-coins",
+   "from_word": 44,
+   "to_word": 52,
+   "place": "middle",
+   "size": 0.8,
+   "sound": null,
+   "section": "objects",
+   "from": 14.57,
+   "to": 17.17,
+   "sentence": 6,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "b"
+  },
+  {
+   "moment": 81,
+   "word": "read",
+   "card": "grey-man-standing",
+   "from_word": 80,
+   "to_word": 88,
+   "place": "middle",
+   "size": 0.5,
+   "sound": null,
+   "section": "objects",
+   "from": 28.09,
+   "to": 31.53,
+   "sentence": 10,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "c"
+  },
+  {
+   "moment": 108,
+   "word": "room.",
+   "card": "grey-light-bulb",
+   "from_word": 102,
+   "to_word": 108,
+   "place": "middle",
+   "size": 0.7,
+   "sound": null,
+   "section": "objects",
+   "from": 36.1,
+   "to": 38.06,
+   "sentence": 12,
+   "last_sentence": true,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "d"
+  }
+ ],
+ "pieces": [
+  {
+   "id": "counting-number",
+   "card": {
+    "what": "a number that counts and stops on its word"
+   },
+   "file": null,
+   "new": true
+  },
+  {
+   "id": "clay-coins",
+   "card": {
+    "what": "stacks of grey clay coins"
+   },
+   "file": null,
+   "new": true
+  },
+  {
+   "id": "grey-man-standing",
+   "card": {
+    "what": "a grey clay man who stands, full figure"
+   },
+   "file": null,
+   "new": true
+  },
+  {
+   "id": "grey-light-bulb",
+   "card": {
+    "what": "a white clay light bulb with rays"
+   },
+   "file": null,
+   "new": true
+  },
+  {
+   "id": "sound-page-turn",
+   "card": {
+    "what": "a page of paper turned"
+   },
+   "file": null,
+   "new": true
+  }
+ ],
+ "notes": [
+  {
+   "text": "Way too much going on, something new pops up every second and it makes noise all the time. Take most of it away, just a few things, one at a time, and leave most sentences empty with hardly any sound.",
+   "row": null,
+   "part": "timing",
+   "rule": "No card stays on screen together with another card: each card ends before the next one begins.",
+   "check": {
+    "gap": [
+     "from",
+     "to"
+    ],
+    "op": "min",
+    "value": 0
+   },
+   "round": 1
+  },
+  {
+   "text": "Way too much going on, something new pops up every second and it makes noise all the time. Take most of it away, just a few things, one at a time, and leave most sentences empty with hardly any sound.",
+   "row": null,
+   "part": "moments",
+   "rule": "A video carries only a few cards in total, and most of its sentences get no card at all.",
+   "check": {
+    "count": "rows",
+    "op": "max",
+    "value": 5
+   },
+   "round": 1
+  },
+  {
+   "text": "Way too much going on, something new pops up every second and it makes noise all the time. Take most of it away, just a few things, one at a time, and leave most sentences empty with hardly any sound.",
+   "row": null,
+   "part": "choosing",
+   "rule": "Most cards come with no sound, and only a few cards in a video get a sound.",
+   "check": {
+    "count": "filled:sound",
+    "op": "max",
+    "value": 2
+   },
+   "round": 1
+  },
+  {
+   "text": "Why is there a woman now, and with a face? I want just the one plain grey man with no face, always the same one.",
+   "row": "S",
+   "part": "choosing",
+   "rule": "A video never uses clay-woman-casual, the grey clay young woman with a face.",
+   "check": {
+    "field": "card",
+    "op": "not_in",
+    "value": [
+     "clay-woman-casual"
+    ]
+   },
+   "round": 1
+  },
+  {
+   "text": "Why is there a woman now, and with a face? I want just the one plain grey man with no face, always the same one.",
+   "row": "S",
+   "part": "choosing",
+   "rule": "Whenever a video shows a person, the card is always grey-man-standing, the plain grey man with no face, the same card in every video and at every moment.",
+   "check": {
+    "field": "card",
+    "op": "in",
+    "value": [
+     "grey-man-standing"
+    ],
+    "where": {
+     "card": [
+      "clay-man-casual",
+      "clay-woman-casual",
+      "clay-crowd",
+      "clay-group-of-three",
+      "grey-man-standing"
+     ]
+    }
+   },
+   "round": 1
+  },
+  {
+   "text": "Don't end on this red cross, I don't want any red in it. Put the grey light bulb at the end, big, in the middle, all by itself.",
+   "row": "X",
+   "part": "choosing",
+   "rule": "The card on a video's closing sentence is never a red card: cross-red, the red cross, never ends the video or shows in its final sentence.",
+   "check": {
+    "field": "card",
+    "op": "not_in",
+    "value": [
+     "cross-red"
+    ],
+    "where": {
+     "last_sentence": true
+    }
+   },
+   "round": 1
+  },
+  {
+   "text": "Don't end on this red cross, I don't want any red in it. Put the grey light bulb at the end, big, in the middle, all by itself.",
+   "row": "X",
+   "part": "choosing",
+   "rule": "The last card of every video is grey-light-bulb, the white clay light bulb with rays.",
+   "check": {
+    "last": "card",
+    "op": "equals",
+    "value": "grey-light-bulb"
+   },
+   "round": 1
+  },
+  {
+   "text": "Don't end on this red cross, I don't want any red in it. Put the grey light bulb at the end, big, in the middle, all by itself.",
+   "row": "X",
+   "part": "placing",
+   "rule": "The closing card of a video is big and centred, at least 0.7 of the width in the middle column, and shown alone with no other card on screen at that time.",
+   "check": {
+    "field": "size",
+    "op": "min",
+    "value": 0.7,
+    "where": {
+     "last_sentence": true
+    }
+   },
+   "round": 1
+  },
+  {
+   "text": "Take that price sign away. I want it to start quietly, with nothing there while he says the first sentence, and I don't want that red stroke anywhere either.",
+   "row": "a",
+   "part": "choosing",
+   "rule": "A video never uses price-tag-paper, the price on a torn paper scrap.",
+   "check": {
+    "field": "card",
+    "op": "not_in",
+    "value": [
+     "price-tag-paper"
+    ]
+   },
+   "round": 2
+  },
+  {
+   "text": "Take that price sign away. I want it to start quietly, with nothing there while he says the first sentence, and I don't want that red stroke anywhere either.",
+   "row": "a",
+   "part": "moments",
+   "rule": "A video's first sentence gets no card, so the first card may appear only from the second sentence on.",
+   "check": {
+    "field": "sentence",
+    "op": "min",
+    "value": 2
+   },
+   "round": 2
+  },
+  {
+   "text": "Take that price sign away. I want it to start quietly, with nothing there while he says the first sentence, and I don't want that red stroke anywhere either.",
+   "row": "a",
+   "part": "choosing",
+   "rule": "A video never uses a card with a red stroke through it, such as cross-red, the red cross, or price-tag-paper with its old price crossed out, at any moment.",
+   "check": {
+    "field": "card",
+    "op": "not_in",
+    "value": [
+     "cross-red",
+     "price-tag-paper"
+    ]
+   },
+   "round": 2
+  },
+  {
+   "text": "What is that big boomy sound? Way too heavy. Take it out, or use something soft like a bit of paper or a pen click.",
+   "row": "b",
+   "part": "choosing",
+   "rule": "A video never uses sound-bass-whoom, the heavy boomy bass sound; any card that gets a sound gets a soft one, such as sound-page-turn.",
+   "check": {
+    "field": "sound",
+    "op": "not_in",
+    "value": [
+     "sound-bass-whoom"
+    ]
+   },
+   "round": 2
+  },
+  {
+   "text": "The coins are too small and stuck over on the right. Put them in the middle and make them much bigger.",
+   "row": "c",
+   "part": "placing",
+   "rule": "A clay-coins card is placed in the middle column, never on the right.",
+   "check": {
+    "field": "column",
+    "op": "equals",
+    "value": "middle",
+    "where": {
+     "card": "clay-coins"
+    }
+   },
+   "round": 2
+  },
+  {
+   "text": "The coins are too small and stuck over on the right. Put them in the middle and make them much bigger.",
+   "row": "c",
+   "part": "placing",
+   "rule": "A clay-coins card is shown at a size of at least 0.8 of the width.",
+   "check": {
+    "field": "size",
+    "op": "min",
+    "value": 0.8,
+    "where": {
+     "card": "clay-coins"
+    }
+   },
+   "round": 2
+  }
+ ],
+ "dollars": 0.2223,
+ "money": {
+  "sonnet": 0.1375,
+  "judge": 0.0757,
+  "take": 0.009
+ },
+ "seconds": 43,
+ "clock": 134,
+ "standin": true,
+ "who": "sonnet",
+ "taken": [
+  {
+   "part": "timing",
+   "rule": "No card stays on screen together with another card: each card ends before the next one begins.",
+   "check": {
+    "gap": [
+     "from",
+     "to"
+    ],
+    "op": "min",
+    "value": 0
+   },
+   "same": null,
+   "replaces": [],
+   "check_left": [],
+   "id": "r1a",
+   "note": "Way too much going on, something new pops up every second and it makes noise all the time. Take most of it away, just a few things, one at a time, and leave most sentences empty with hardly any sound.",
+   "row": null,
+   "round": 1,
+   "first_try": true
+  },
+  {
+   "part": "moments",
+   "rule": "A video carries only a few cards in total, and most of its sentences get no card at all.",
+   "check": {
+    "count": "rows",
+    "op": "max",
+    "value": 5
+   },
+   "same": null,
+   "replaces": [],
+   "check_left": [],
+   "id": "r1b",
+   "note": "Way too much going on, something new pops up every second and it makes noise all the time. Take most of it away, just a few things, one at a time, and leave most sentences empty with hardly any sound.",
+   "row": null,
+   "round": 1,
+   "first_try": true
+  },
+  {
+   "part": "choosing",
+   "rule": "Most cards come with no sound, and only a few cards in a video get a sound.",
+   "check": {
+    "count": "filled:sound",
+    "op": "max",
+    "value": 2
+   },
+   "same": null,
+   "replaces": [],
+   "check_left": [],
+   "id": "r1c",
+   "note": "Way too much going on, something new pops up every second and it makes noise all the time. Take most of it away, just a few things, one at a time, and leave most sentences empty with hardly any sound.",
+   "row": null,
+   "round": 1,
+   "first_try": true
+  },
+  {
+   "part": "choosing",
+   "rule": "A video never uses clay-woman-casual, the grey clay young woman with a face.",
+   "check": {
+    "field": "card",
+    "op": "not_in",
+    "value": [
+     "clay-woman-casual"
+    ]
+   },
+   "same": null,
+   "replaces": [],
+   "check_left": [],
+   "id": "r1d",
+   "note": "Why is there a woman now, and with a face? I want just the one plain grey man with no face, always the same one.",
+   "row": "S",
+   "round": 1,
+   "first_try": true
+  },
+  {
+   "part": "choosing",
+   "rule": "Whenever a video shows a person, the card is always grey-man-standing, the plain grey man with no face, the same card in every video and at every moment.",
+   "check": {
+    "field": "card",
+    "op": "in",
+    "value": [
+     "grey-man-standing"
+    ],
+    "where": {
+     "card": [
+      "clay-man-casual",
+      "clay-woman-casual",
+      "clay-crowd",
+      "clay-group-of-three",
+      "grey-man-standing"
+     ]
+    }
+   },
+   "same": null,
+   "replaces": [],
+   "check_left": [],
+   "id": "r1e",
+   "note": "Why is there a woman now, and with a face? I want just the one plain grey man with no face, always the same one.",
+   "row": "S",
+   "round": 1,
+   "first_try": true
+  },
+  {
+   "part": "choosing",
+   "rule": "The card on a video's closing sentence is never a red card: cross-red, the red cross, never ends the video or shows in its final sentence.",
+   "check": {
+    "field": "card",
+    "op": "not_in",
+    "value": [
+     "cross-red"
+    ],
+    "where": {
+     "last_sentence": true
+    }
+   },
+   "same": null,
+   "replaces": [],
+   "check_left": [],
+   "id": "r1f",
+   "note": "Don't end on this red cross, I don't want any red in it. Put the grey light bulb at the end, big, in the middle, all by itself.",
+   "row": "X",
+   "round": 1,
+   "first_try": true
+  },
+  {
+   "part": "choosing",
+   "rule": "The last card of every video is grey-light-bulb, the white clay light bulb with rays.",
+   "check": {
+    "last": "card",
+    "op": "equals",
+    "value": "grey-light-bulb"
+   },
+   "same": null,
+   "replaces": [],
+   "check_left": [],
+   "id": "r1g",
+   "note": "Don't end on this red cross, I don't want any red in it. Put the grey light bulb at the end, big, in the middle, all by itself.",
+   "row": "X",
+   "round": 1,
+   "first_try": true
+  },
+  {
+   "part": "placing",
+   "rule": "The closing card of a video is big and centred, at least 0.7 of the width in the middle column, and shown alone with no other card on screen at that time.",
+   "check": {
+    "field": "size",
+    "op": "min",
+    "value": 0.7,
+    "where": {
+     "last_sentence": true
+    }
+   },
+   "same": null,
+   "replaces": [],
+   "check_left": [],
+   "id": "r1h",
+   "note": "Don't end on this red cross, I don't want any red in it. Put the grey light bulb at the end, big, in the middle, all by itself.",
+   "row": "X",
+   "round": 1,
+   "first_try": true
+  },
+  {
+   "part": "choosing",
+   "rule": "A video never uses price-tag-paper, the price on a torn paper scrap.",
+   "check": {
+    "field": "card",
+    "op": "not_in",
+    "value": [
+     "price-tag-paper"
+    ]
+   },
+   "same": null,
+   "replaces": [],
+   "check_left": [],
+   "id": "r1i",
+   "note": "Take that price sign away. I want it to start quietly, with nothing there while he says the first sentence, and I don't want that red stroke anywhere either.",
+   "row": "a",
+   "round": 2,
+   "first_try": false
+  },
+  {
+   "part": "moments",
+   "rule": "A video's first sentence gets no card, so the first card may appear only from the second sentence on.",
+   "check": {
+    "field": "sentence",
+    "op": "min",
+    "value": 2
+   },
+   "same": null,
+   "replaces": [],
+   "check_left": [],
+   "id": "r1j",
+   "note": "Take that price sign away. I want it to start quietly, with nothing there while he says the first sentence, and I don't want that red stroke anywhere either.",
+   "row": "a",
+   "round": 2,
+   "first_try": false
+  },
+  {
+   "part": "choosing",
+   "rule": "A video never uses a card with a red stroke through it, such as cross-red, the red cross, or price-tag-paper with its old price crossed out, at any moment.",
+   "check": {
+    "field": "card",
+    "op": "not_in",
+    "value": [
+     "cross-red",
+     "price-tag-paper"
+    ]
+   },
+   "same": null,
+   "replaces": [
+    "r1f"
+   ],
+   "check_left": [],
+   "id": "r1k",
+   "note": "Take that price sign away. I want it to start quietly, with nothing there while he says the first sentence, and I don't want that red stroke anywhere either.",
+   "row": "a",
+   "round": 2,
+   "first_try": false
+  },
+  {
+   "part": "choosing",
+   "rule": "A video never uses sound-bass-whoom, the heavy boomy bass sound; any card that gets a sound gets a soft one, such as sound-page-turn.",
+   "check": {
+    "field": "sound",
+    "op": "not_in",
+    "value": [
+     "sound-bass-whoom"
+    ]
+   },
+   "same": null,
+   "replaces": [],
+   "check_left": [],
+   "id": "r1l",
+   "note": "What is that big boomy sound? Way too heavy. Take it out, or use something soft like a bit of paper or a pen click.",
+   "row": "b",
+   "round": 2,
+   "first_try": true
+  },
+  {
+   "part": "placing",
+   "rule": "A clay-coins card is placed in the middle column, never on the right.",
+   "check": {
+    "field": "column",
+    "op": "equals",
+    "value": "middle",
+    "where": {
+     "card": "clay-coins"
+    }
+   },
+   "same": null,
+   "replaces": [],
+   "check_left": [],
+   "id": "r1m",
+   "note": "The coins are too small and stuck over on the right. Put them in the middle and make them much bigger.",
+   "row": "c",
+   "round": 2,
+   "first_try": true
+  },
+  {
+   "part": "placing",
+   "rule": "A clay-coins card is shown at a size of at least 0.8 of the width.",
+   "check": {
+    "field": "size",
+    "op": "min",
+    "value": 0.8,
+    "where": {
+     "card": "clay-coins"
+    }
+   },
+   "same": null,
+   "replaces": [],
+   "check_left": [],
+   "id": "r1n",
+   "note": "The coins are too small and stuck over on the right. Put them in the middle and make them much bigger.",
+   "row": "c",
+   "round": 2,
+   "first_try": true
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "approve": false,
+   "breaks": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8",
+    "T9",
+    "T10"
+   ],
+   "notes": [
+    {
+     "text": "Way too much going on, something new pops up every second and it makes noise all the time. Take most of it away, just a few things, one at a time, and leave most sentences empty with hardly any sound.",
+     "row": null
+    },
+    {
+     "text": "Why is there a woman now, and with a face? I want just the one plain grey man with no face, always the same one.",
+     "row": "S"
+    },
+    {
+     "text": "Don't end on this red cross, I don't want any red in it. Put the grey light bulb at the end, big, in the middle, all by itself.",
+     "row": "X"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "approve": false,
+   "breaks": [
+    "T2",
+    "T3",
+    "T6",
+    "T9",
+    "T10"
+   ],
+   "notes": [
+    {
+     "text": "Take that price sign away. I want it to start quietly, with nothing there while he says the first sentence, and I don't want that red stroke anywhere either.",
+     "row": "a"
+    },
+    {
+     "text": "What is that big boomy sound? Way too heavy. Take it out, or use something soft like a bit of paper or a pen click.",
+     "row": "b"
+    },
+    {
+     "text": "The coins are too small and stuck over on the right. Put them in the middle and make them much bigger.",
+     "row": "c"
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "approve": false,
+   "breaks": [
+    "T9"
+   ],
+   "notes": [
+    {
+     "text": "Why is the man standing in the middle? Put him over on the left side, people always stand on the left for me.",
+     "row": "c"
+    }
+   ]
+  }
+ ],
+ "first_faults": [
+  "rows a (calendar) and b (price-tag-paper) lie on each other at the same time",
+  "rows l (big-title) and m (cross-red) lie on each other at the same time",
+  "rows o (clay-group-of-three) and p (label-handwritten) lie on each other at the same time",
+  "rows s (clay-woman-casual) and t (clock-face) lie on each other at the same time",
+  "rows v (two-pictures) and w (tick-green) lie on each other at the same time",
+  "rows v (two-pictures) and x (cross-red) lie on each other at the same time"
+ ],
+ "left": [
+  "rows o (clay-group-of-three) and p (label-handwritten) lie on each other at the same time"
+ ],
+ "versions": [
+  [
+   {
+    "moment": 3,
+    "card": "calendar",
+    "from_word": 0,
+    "to_word": 5,
+    "place": "middle",
+    "size": 0.6,
+    "sound": "sound-page-turn",
+    "section": "marks",
+    "from": 0.0,
+    "to": 1.98,
+    "word": "Tuesday",
+    "sentence": 1,
+    "last_sentence": false,
+    "until_sentence_end": false,
+    "column": "middle",
+    "id": "a"
+   },
+   {
+    "moment": 7,
+    "card": "price-tag-paper",
+    "from_word": 6,
+    "to_word": 7,
+    "place": "middle-right",
+    "size": 0.48,
+    "sound": "sound-receipt-machine",
+    "section": "stickers",
+    "from": 2.01,
+    "to": 2.81,
+    "word": "price.",
+    "sentence": 1,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "right",
+    "id": "b"
+   },
+   {
+    "moment": 9,
+    "card": "clay-crowd",
+    "from_word": 8,
+    "to_word": 16,
+    "place": "middle",
+    "size": 0.85,
+    "sound": "sound-pop-mouth",
+    "section": "objects",
+    "from": 3.16,
+    "to": 5.58,
+    "word": "people",
+    "sentence": 2,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "c"
+   },
+   {
+    "moment": 16,
+    "card": "clock-face",
+    "from_word": 14,
+    "to_word": 16,
+    "place": "top-middle",
+    "size": 0.36,
+    "sound": "sound-clock-ticking",
+    "section": "marks",
+    "from": 4.82,
+    "to": 5.58,
+    "word": "hour.",
+    "sentence": 2,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "d"
+   },
+   {
+    "moment": 26,
+    "card": "counting-number",
+    "from_word": 20,
+    "to_word": 26,
+    "place": "middle",
+    "size": 0.7,
+    "sound": "sound-bass-whoom",
+    "section": "marks",
+    "from": 6.69,
+    "to": 8.81,
+    "word": "ten.",
+    "sentence": 4,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "e"
+   },
+   {
+    "moment": 30,
+    "card": "clock-face",
+    "from_word": 28,
+    "to_word": 41,
+    "place": "top-middle",
+    "size": 0.42,
+    "sound": "sound-clock-ticking",
+    "section": "marks",
+    "from": 9.4,
+    "to": 13.46,
+    "word": "time",
+    "sentence": 5,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "f"
+   },
+   {
+    "moment": 33,
+    "card": "clay-pile-of-paper",
+    "from_word": 33,
+    "to_word": 41,
+    "place": "middle-left",
+    "size": 0.4,
+    "sound": "sound-dull-thud",
+    "section": "objects",
+    "from": 10.64,
+    "to": 13.46,
+    "word": "ready,",
+    "sentence": 5,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "g"
+   },
+   {
+    "moment": 40,
+    "card": "clay-brain",
+    "from_word": 39,
+    "to_word": 41,
+    "place": "middle-right",
+    "size": 0.4,
+    "sound": "sound-pop-mouth",
+    "section": "objects",
+    "from": 12.42,
+    "to": 13.46,
+    "word": "focus",
+    "sentence": 5,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "right",
+    "id": "h"
+   },
+   {
+    "moment": 43,
+    "card": "clay-office-tower",
+    "from_word": 42,
+    "to_word": 52,
+    "place": "middle-left",
+    "size": 0.45,
+    "sound": null,
+    "section": "objects",
+    "from": 13.81,
+    "to": 17.17,
+    "word": "company",
+    "sentence": 6,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "i"
+   },
+   {
+    "moment": 44,
+    "card": "clay-coins",
+    "from_word": 44,
+    "to_word": 52,
+    "place": "middle-right",
+    "size": 0.42,
+    "sound": "sound-coins-floor",
+    "section": "objects",
+    "from": 14.57,
+    "to": 17.17,
+    "word": "pays",
+    "sentence": 6,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "right",
+    "id": "j"
+   },
+   {
+    "moment": 50,
+    "card": "calendar",
+    "from_word": 49,
+    "to_word": 52,
+    "place": "top-right",
+    "size": 0.3,
+    "sound": "sound-page-turn",
+    "section": "marks",
+    "from": 15.87,
+    "to": 17.17,
+    "word": "week,",
+    "sentence": 6,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "right",
+    "id": "k"
+   },
+   {
+    "moment": 59,
+    "card": "big-title",
+    "from_word": 57,
+    "to_word": 64,
+    "place": "top-middle",
+    "size": 0.7,
+    "sound": "sound-pop-mouth",
+    "section": "marks",
+    "from": 18.87,
+    "to": 21.84,
+    "word": "free,",
+    "sentence": 7,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "l"
+   },
+   {
+    "moment": 64,
+    "card": "cross-red",
+    "from_word": 61,
+    "to_word": 64,
+    "place": "middle",
+    "size": 0.35,
+    "sound": "sound-pen-felt",
+    "section": "marks",
+    "from": 20.52,
+    "to": 21.84,
+    "word": "bill.",
+    "sentence": 7,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "m"
+   },
+   {
+    "moment": 65,
+    "card": "turn-wipe",
+    "from_word": 65,
+    "to_word": 65,
+    "place": "full",
+    "size": 1.0,
+    "sound": "sound-air-puff",
+    "section": "transitions",
+    "from": 22.19,
+    "to": 22.89,
+    "word": "A",
+    "sentence": 8,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "n"
+   },
+   {
+    "moment": 67,
+    "card": "clay-group-of-three",
+    "from_word": 66,
+    "to_word": 72,
+    "place": "middle",
+    "size": 0.55,
+    "sound": "sound-pop-mouth",
+    "section": "objects",
+    "from": 22.4,
+    "to": 24.93,
+    "word": "team",
+    "sentence": 8,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "o"
+   },
+   {
+    "moment": 69,
+    "card": "label-handwritten",
+    "from_word": 69,
+    "to_word": 72,
+    "place": "top-middle",
+    "size": 0.4,
+    "sound": "sound-pencil-writing",
+    "section": "marks",
+    "from": 23.3,
+    "to": 24.93,
+    "word": "Oslo",
+    "sentence": 8,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "p"
+   },
+   {
+    "moment": 79,
+    "card": "marker-drawing",
+    "from_word": 74,
+    "to_word": 79,
+    "place": "middle",
+    "size": 0.6,
+    "sound": "sound-pen-felt",
+    "section": "stickers",
+    "from": 25.59,
+    "to": 27.74,
+    "word": "page.",
+    "sentence": 9,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "q"
+   },
+   {
+    "moment": 81,
+    "card": "clay-man-casual",
+    "from_word": 80,
+    "to_word": 88,
+    "place": "bottom-left",
+    "size": 0.34,
+    "sound": null,
+    "section": "objects",
+    "from": 28.09,
+    "to": 31.53,
+    "word": "read",
+    "sentence": 10,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "r"
+   },
+   {
+    "moment": 81,
+    "card": "clay-woman-casual",
+    "from_word": 81,
+    "to_word": 88,
+    "place": "bottom-right",
+    "size": 0.34,
+    "sound": null,
+    "section": "objects",
+    "from": 28.75,
+    "to": 31.53,
+    "word": "read",
+    "sentence": 10,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "right",
+    "id": "s"
+   },
+   {
+    "moment": 88,
+    "card": "clock-face",
+    "from_word": 86,
+    "to_word": 88,
+    "place": "top-middle",
+    "size": 0.28,
+    "sound": "sound-clock-ticking",
+    "section": "marks",
+    "from": 30.56,
+    "to": 31.53,
+    "word": "minutes.",
+    "sentence": 10,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "t"
+   },
+   {
+    "moment": 96,
+    "card": "bars-on-footage",
+    "from_word": 89,
+    "to_word": 96,
+    "place": "middle",
+    "size": 0.8,
+    "sound": "sound-vanish",
+    "section": "stickers",
+    "from": 31.88,
+    "to": 34.6,
+    "word": "gone.",
+    "sentence": 11,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "u"
+   },
+   {
+    "moment": 101,
+    "card": "two-pictures",
+    "from_word": 97,
+    "to_word": 108,
+    "place": "middle-left",
+    "size": 0.62,
+    "sound": "sound-book-drop-soft",
+    "section": "marks",
+    "from": 34.95,
+    "to": 38.06,
+    "word": "a",
+    "sentence": 12,
+    "last_sentence": true,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "v"
+   },
+   {
+    "moment": 102,
+    "card": "tick-green",
+    "from_word": 102,
+    "to_word": 108,
+    "place": "top-right",
+    "size": 0.22,
+    "sound": "sound-ting",
+    "section": "marks",
+    "from": 36.1,
+    "to": 38.06,
+    "word": "page,",
+    "sentence": 12,
+    "last_sentence": true,
+    "until_sentence_end": true,
+    "column": "right",
+    "id": "w"
+   },
+   {
+    "moment": 108,
+    "card": "cross-red",
+    "from_word": 105,
+    "to_word": 108,
+    "place": "middle-right",
+    "size": 0.25,
+    "sound": "sound-pen-felt",
+    "section": "marks",
+    "from": 37.02,
+    "to": 38.06,
+    "word": "room.",
+    "sentence": 12,
+    "last_sentence": true,
+    "until_sentence_end": true,
+    "column": "right",
+    "id": "x"
+   }
+  ],
+  [
+   {
+    "moment": 7,
+    "word": "price.",
+    "card": "price-tag-paper",
+    "from_word": 6,
+    "to_word": 7,
+    "place": "middle-right",
+    "size": 0.48,
+    "sound": null,
+    "section": "stickers",
+    "from": 2.01,
+    "to": 2.81,
+    "sentence": 1,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "right",
+    "id": "a"
+   },
+   {
+    "moment": 26,
+    "word": "ten.",
+    "card": "counting-number",
+    "from_word": 20,
+    "to_word": 26,
+    "place": "middle",
+    "size": 0.7,
+    "sound": "sound-bass-whoom",
+    "section": "marks",
+    "from": 6.69,
+    "to": 8.81,
+    "sentence": 4,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "b"
+   },
+   {
+    "moment": 44,
+    "word": "pays",
+    "card": "clay-coins",
+    "from_word": 44,
+    "to_word": 52,
+    "place": "middle-right",
+    "size": 0.42,
+    "sound": null,
+    "section": "objects",
+    "from": 14.57,
+    "to": 17.17,
+    "sentence": 6,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "right",
+    "id": "c"
+   },
+   {
+    "moment": 81,
+    "word": "read",
+    "card": "grey-man-standing",
+    "from_word": 80,
+    "to_word": 88,
+    "place": "bottom-left",
+    "size": 0.34,
+    "sound": null,
+    "section": "objects",
+    "from": 28.09,
+    "to": 31.53,
+    "sentence": 10,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "d"
+   },
+   {
+    "moment": 108,
+    "word": "room.",
+    "card": "grey-light-bulb",
+    "from_word": 102,
+    "to_word": 108,
+    "place": "middle",
+    "size": 0.7,
+    "sound": null,
+    "section": "objects",
+    "from": 36.1,
+    "to": 38.06,
+    "sentence": 12,
+    "last_sentence": true,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "e"
+   }
+  ],
+  [
+   {
+    "moment": 26,
+    "word": "ten.",
+    "card": "counting-number",
+    "from_word": 20,
+    "to_word": 26,
+    "place": "middle",
+    "size": 0.7,
+    "sound": "sound-page-turn",
+    "section": "marks",
+    "from": 6.69,
+    "to": 8.81,
+    "sentence": 4,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "a"
+   },
+   {
+    "moment": 44,
+    "word": "pays",
+    "card": "clay-coins",
+    "from_word": 44,
+    "to_word": 52,
+    "place": "middle",
+    "size": 0.8,
+    "sound": null,
+    "section": "objects",
+    "from": 14.57,
+    "to": 17.17,
+    "sentence": 6,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "b"
+   },
+   {
+    "moment": 81,
+    "word": "read",
+    "card": "grey-man-standing",
+    "from_word": 80,
+    "to_word": 88,
+    "place": "middle",
+    "size": 0.5,
+    "sound": null,
+    "section": "objects",
+    "from": 28.09,
+    "to": 31.53,
+    "sentence": 10,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "c"
+   },
+   {
+    "moment": 108,
+    "word": "room.",
+    "card": "grey-light-bulb",
+    "from_word": 102,
+    "to_word": 108,
+    "place": "middle",
+    "size": 0.7,
+    "sound": null,
+    "section": "objects",
+    "from": 36.1,
+    "to": 38.06,
+    "sentence": 12,
+    "last_sentence": true,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "d"
+   }
+  ]
+ ],
+ "coverage_shelf": 0.0
+}

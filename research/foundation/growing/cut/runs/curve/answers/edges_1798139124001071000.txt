@@ -1,0 +1,1 @@
+{"a":{"begins":"I had the","ends":"I've got it"},"b":{"begins":"And I'm standing","ends":"thinking in centimeters"},"c":{"begins":"The total came","ends":"and forty dollars"}}

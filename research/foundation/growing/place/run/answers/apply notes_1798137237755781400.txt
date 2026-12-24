@@ -1,0 +1,6 @@
+[
+{"moment": 21, "word": "seventy", "card": "counting-number", "from_word": 21, "to_word": 24, "place": "middle", "size": 0.7, "sound": "sound-page-turn"},
+{"moment": 36, "word": "brain", "card": "clay-brain", "from_word": 35, "to_word": 44, "place": "middle", "size": 0.6, "sound": null},
+{"moment": 60, "word": "man", "card": "grey-man-standing", "from_word": 59, "to_word": 65, "place": "middle-left", "size": 0.5, "sound": null},
+{"moment": 92, "word": "is", "card": "grey-light-bulb", "from_word": 90, "to_word": 99, "place": "middle", "size": 0.75, "sound": null}
+]

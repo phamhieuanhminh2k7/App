@@ -1,0 +1,88 @@
+# A silent film of words from a table, and the steps made by code of the design "the worker only chooses, code writes every number" (engine/flow_block.py).
+# In a block:  rows_times  {screens: [{id, line, key}]} -> when each stands, by the length of its words
+#              rows_build  the screens, their times and the choices {looks: [{id, place, size, colour, enter}]} -> every number of the film
+# The tool:    rows_film   that table -> the film, without any sound. Drawn by a program of its own (python engine/flow_tools_rows.py film <data.json> <film.mp4>).
+import os, re, sys, json, hashlib, subprocess
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+W, H, FPS = 1080, 1920, 30; FONT = "C:/Windows/Fonts/ariblk.ttf"
+PLACE = {"top": 0.30, "middle": 0.47, "bottom": 0.64}; SIZE = {"normal": 92, "big": 124, "huge": 168}
+COLOUR = {"white": (246, 244, 238), "yellow": (255, 206, 61), "coral": (255, 112, 90), "mint": (108, 232, 184), "sky": (112, 190, 255)}; GROUND = {"night": ((22, 24, 46), (8, 9, 20)), "wine": ((66, 18, 42), (22, 6, 16)), "forest": ((14, 56, 50), (5, 18, 18)), "ink": ((38, 40, 46), (12, 13, 16))}
+def fits(words, size):
+    """the words broken into lines no wider than the picture allows, as large as they may be -> (lines, size)"""
+    from PIL import ImageFont
+    while True:
+        f = ImageFont.truetype(FONT, size); out = [[]]
+        for w in words:
+            if out[-1] and f.getlength(" ".join(out[-1] + [w])) > W * 0.86: out.append([])
+            out[-1].append(w)
+        if size <= 56 or len(out) <= 5 and all(f.getlength(" ".join(l)) <= W * 0.86 for l in out): return out, size
+        size -= 6
+def times(screens, pace=2.6, least=1.5):
+    t, out = 0.4, []
+    for s in screens: d = max(least, len(str(s["line"]).split()) / pace + 0.7); out.append({"id": s["id"], "from": round(t, 2), "to": round(t + d, 2)}); t += d
+    return out
+def build(screens, T, looks, ground):
+    T, L = {x["id"]: x for x in T}, {x["id"]: x for x in looks}; out = []
+    for s in screens:
+        k, t = L.get(s["id"]) or {}, T[s["id"]]; lines, size = fits(str(s["line"]).split(), SIZE.get(k.get("size"), 124)); high = len(lines) * size * 1.12; y = min(max(PLACE.get(k.get("place"), 0.47) * H - high / 2, H * 0.12), H * 0.82 - high)
+        out.append({"id": s["id"], "lines": [" ".join(l) for l in lines], "size": size, "y": round(y), "colour": k.get("colour") or "yellow", "enter": k.get("enter") or "rise", "key": s.get("key") or "", "from": t["from"], "to": t["to"]})
+    return {"texts": out, "ground": ground if ground in GROUND else "night", "length": round(max(x["to"] for x in out) + 0.6, 2)}
+def draw(d, mp4):
+    """the program that draws; its frames go straight into ffmpeg"""
+    from PIL import Image, ImageDraw, ImageFont
+    a, b = GROUND[d["ground"]]; back = Image.new("RGB", (1, H)); [back.putpixel((0, y), tuple(round(p + (q - p) * y / H) for p, q in zip(a, b))) for y in range(H)]; back = back.resize((W, H)); norm = lambda w: re.sub(r"\W", "", w.lower())
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-an", "-c:v", "libx264", "-threads", "6", "-crf", "19", "-pix_fmt", "yuv420p", mp4], stdin=subprocess.PIPE); ease = lambda x: 1 - (1 - min(1, max(0, x))) ** 3; F = {}
+    for n in range(round(d["length"] * FPS)):
+        t = n / FPS; im = back.copy()
+        for x in d["texts"]:
+            if not x["from"] <= t < x["to"]: continue
+            last = min(1, (x["to"] - t) / 0.22); layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); g = ImageDraw.Draw(layer); k = 0; f = F.setdefault(x["size"], ImageFont.truetype(FONT, x["size"])); keys = {norm(w) for w in x["key"].split()}
+            for li, l in enumerate(x["lines"]):
+                X = (W - f.getlength(l)) / 2; y = x["y"] + li * x["size"] * 1.12
+                for w in l.split():
+                    q = ease((t - x["from"] - k * 0.07) / 0.35); dx, dy, font = 0, 0, f; wide = f.getlength(w); hot = bool(norm(w)) and norm(w) in keys
+                    if x["enter"] == "rise": dy = (1 - q) * 70
+                    elif x["enter"] == "slide": dx = (1 - q) * -160
+                    elif x["enter"] == "grow" and q < 1: z = max(8, round(x["size"] * (0.4 + 0.6 * q))); font = F.setdefault(z, ImageFont.truetype(FONT, z)); dx = (wide - font.getlength(w)) / 2; dy = (x["size"] - z) * 0.6
+                    c = COLOUR.get(x["colour"], COLOUR["yellow"]) if hot else COLOUR["white"]; g.text((X + dx, y + dy), w, font=font, fill=(*c, round(255 * q * last)))
+                    if hot and q > 0.6: u = ease((t - x["from"] - k * 0.07 - 0.2) / 0.4); g.rounded_rectangle((X, y + x["size"] * 1.2, X + max(8, wide * u), y + x["size"] * 1.2 + 10), 5, fill=(*c, round(255 * last)))
+                    X += f.getlength(w + " "); k += 1
+            im.paste(layer, (0, 0), layer)
+        p.stdin.write(im.tobytes())
+    p.stdin.close(); return p.wait()
+if __name__ == "__main__": sys.exit(draw(json.load(open(sys.argv[2], encoding="utf-8")), sys.argv[3]))
+
+import safe, programs, flow_block as B
+from flow import Broke, content
+from flow_tools import tool
+def of(ctx, k): return next((v[k] for v in ctx.values() if isinstance(v, dict) and isinstance(v.get(k), (list, str))), None)
+@B.code("rows_times")
+def rows_times(ctx): return {"times": times(of(ctx, "screens") or [])}
+@B.code("rows_build")
+def rows_build(ctx):
+    S, L = of(ctx, "screens"), of(ctx, "looks")
+    if not S or L is None: raise ValueError("there are no screens or no looks to build from")
+    return build(S, of(ctx, "times"), L, of(ctx, "ground"))
+@B.check("rows_whole")
+def rows_whole(v, ctx, c):
+    """the lines, one after the other, are the whole text that was given: no word lost, none twice"""
+    norm = lambda t: re.findall(r"\w+", str(t).lower()); a, b = norm(ctx.get(c["of"])), [w for r in v.get("screens") or [] if isinstance(r, dict) for w in norm(r.get("line"))]
+    if a == b: return []
+    k = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b))); return [f"the screens together are not the script: after \"{' '.join(a[max(0, k - 4):k])}\" the script goes on \"{' '.join(a[k:k + 5]) or '(it ends)'}\", the screens \"{' '.join(b[k:k + 5]) or '(they end)'}\""]
+@B.check("rows_restraint")
+def rows_restraint(v, ctx, c):
+    """at most two huge screens and three colours"""
+    L = [r for r in v.get(c["table"]) or [] if isinstance(r, dict)]; big = [str(r.get("id")) for r in L if r.get("size") == "huge"]; col = sorted({str(r.get("colour")) for r in L})
+    return [f"{len(big)} screens are huge ({', '.join(big)}); at most two"] * (len(big) > 2) + [f"{len(col)} colours ({', '.join(col)}); at most three"] * (len(col) > 3)
+@tool("rows_film", "a table of words with their seconds, places and colours (made by the code rows_build) -> a film without any sound")
+def rows_film(job, maker):
+    d = next((c["data"]["block"] for x in job.reads if ((c := job.read(x)).get("data") or {}).get("block")), None)
+    if not isinstance(d, dict) or not d.get("texts"): raise Broke("there is no table of words to film", True)
+    f = os.path.join(job.run.folder, "flow", "film"); os.makedirs(f, exist_ok=True); s = json.dumps({k: d[k] for k in ("texts", "ground", "length")}, ensure_ascii=False, indent=1); base = os.path.join(f, f"film {hashlib.sha1(s.encode('utf-8')).hexdigest()[:8]}"); mp4 = base + ".mp4"
+    if not os.path.isfile(mp4):
+        safe.write_text(base + ".json", s)
+        with safe.heavy("the film of a table of words", job, sort="render"):
+            job.tell("Makes the film"); r = programs.run([programs.PY, os.path.abspath(__file__), "film", base + ".json", base + ".part.mp4"], 1800, "making the film", job)
+        if r.returncode or not os.path.isfile(base + ".part.mp4"): raise Broke("the film could not be made: " + (r.stdout + r.stderr)[-300:])
+        os.replace(base + ".part.mp4", mp4)
+    return {g: content(f"A film of {d['length']} seconds, without sound", [mp4]) for g in job.gives}

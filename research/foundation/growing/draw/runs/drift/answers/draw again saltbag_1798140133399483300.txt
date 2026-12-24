@@ -1,0 +1,160 @@
+=== saltbag
+KINDS["saltbag"] = (function(){
+  const names = ["bag", "worth", "changed"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const rgb = hex => { let h = String(hex).replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const lum = hex => { const v = rgb(hex); return 0.299 * v[0] + 0.587 * v[1] + 0.114 * v[2]; };
+  const on = (fill, col) => lum(fill) > 130 ? col.ink : col.paper;
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.95 : /[ilIj.,:;'!| ]/.test(ch) ? 0.34 : /[A-Z$]/.test(ch) ? 0.76 : 0.63), 0);
+  const LINE = 1.2;
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * LINE <= high)) break;
+      z = Math.max(40, z - 2);
+    }
+    return { lines, z };
+  };
+  const write = (c, f, x, y) => {
+    c.font = "bold " + f.z + "px Arial"; c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * LINE));
+  };
+
+  const geo = p => {
+    const s = clamp(p.s, 0, 2), w = p.w, h = p.h, T = p.y - h / 2;
+    const B = T + h - EDGE - 4;
+    const sw = Math.min(w * 0.84, h * 0.8), sh = h * 0.74;
+    const ny = B - sh * 0.78, nw = sw * 0.17;
+    const tw = Math.min(w * 0.68, sw * 0.86), th = h * 0.27, ls = h * 0.06;
+
+    const q = ease(ramp(s, 0, 0.7));
+    const k = lerp(0.42, 1, q);
+
+    const room = tw - 56, high = th * 0.7;
+    const worth = wrap(p.worth, h * 0.1, room, high);
+    const now = wrap(p.now || p.price || "today\u2019s price", h * 0.1, room, high);
+    const worthA = ramp(s, 0.85, 0.98) * (1 - ramp(s, 1.1, 1.45));
+    const nowA = ramp(s, 1.55, 1.9);
+    // The tag hangs still whenever words are on it, so the lines stay level.
+    const still = Math.max(ramp(s, 0.7, 0.85), worthA, nowA);
+    const angle = lerp(1.2, 0, q)
+      - 0.13 * Math.sin(Math.PI * ramp(s, 0.55, 0.85))
+      + 0.012 * Math.sin((p.t || 0) * 1.6) * (1 - still);
+    const salt = Math.max(40, Math.round(Math.min(sw * 0.16, h * 0.09)));
+    return { s, w, h, B, sw, sh, ny, nw, tw, th, ls, k, angle, worth, now, worthA, nowA, salt, x: p.x };
+  };
+
+  const tagPoints = g => {
+    const a = g.tw / 2, t = g.ls, b = g.ls + g.th, cut = g.th * 0.22;
+    return [[-a + cut, t], [a - cut, t], [a, t + cut], [a, b], [-a, b], [-a, t + cut]];
+  };
+
+  const sackPaths = (c, g) => {
+    const x = g.x, B = g.B, sw = g.sw, sh = g.sh, ny = g.ny, nw = g.nw;
+    const body = () => {
+      c.beginPath();
+      c.moveTo(x - nw, ny);
+      c.bezierCurveTo(x - sw * 0.3, ny + sh * 0.1, x - sw * 0.53, ny + sh * 0.4, x - sw * 0.49, B - sh * 0.14);
+      c.bezierCurveTo(x - sw * 0.47, B - sh * 0.02, x - sw * 0.4, B, x - sw * 0.28, B);
+      c.lineTo(x + sw * 0.28, B);
+      c.bezierCurveTo(x + sw * 0.4, B, x + sw * 0.47, B - sh * 0.02, x + sw * 0.49, B - sh * 0.14);
+      c.bezierCurveTo(x + sw * 0.53, ny + sh * 0.4, x + sw * 0.3, ny + sh * 0.1, x + nw, ny);
+      c.closePath();
+    };
+    const frill = () => {
+      c.beginPath();
+      c.moveTo(x - nw, ny);
+      c.lineTo(x - sw * 0.25, B - sh * 0.96);
+      c.quadraticCurveTo(x - sw * 0.14, B - sh, x - sw * 0.08, B - sh * 0.93);
+      c.quadraticCurveTo(x, B - sh * 1.02, x + sw * 0.08, B - sh * 0.93);
+      c.quadraticCurveTo(x + sw * 0.14, B - sh, x + sw * 0.25, B - sh * 0.96);
+      c.lineTo(x + nw, ny);
+      c.closePath();
+    };
+    const tie = () => {
+      c.beginPath();
+      c.roundRect(x - nw - 14, ny - sh * 0.03, nw * 2 + 28, sh * 0.06, sh * 0.025);
+    };
+    return [body, frill, tie];
+  };
+
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      c.save();
+      c.setLineDash([]); c.lineCap = "round"; c.lineJoin = "round";
+
+      const paths = sackPaths(c, g);
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+      for (const path of paths) { path(); c.stroke(); }
+      c.fillStyle = col.second;
+      paths[1](); c.fill();
+      paths[0](); c.fill();
+      c.fillStyle = col.accent;
+      paths[2](); c.fill();
+
+      c.fillStyle = on(col.second, col);
+      write(c, { lines: ["SALT"], z: g.salt }, g.x, g.B - g.sh * 0.13);
+
+      c.save();
+      c.translate(g.x, g.ny);
+      c.rotate(g.angle);
+      c.scale(g.k, g.k);
+      const pts = tagPoints(g);
+      const tag = () => {
+        c.beginPath();
+        pts.forEach((v, i) => i ? c.lineTo(v[0], v[1]) : c.moveTo(v[0], v[1]));
+        c.closePath();
+      };
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; tag(); c.stroke();
+      c.fillStyle = col.third; tag(); c.fill();
+      const hole = g.ls + g.th * 0.11;
+      c.fillStyle = col.paper;
+      c.beginPath(); c.arc(0, hole, 18, 0, Math.PI * 2); c.fill();
+      c.lineWidth = 8;
+      c.beginPath(); c.moveTo(0, 0); c.lineTo(0, hole); c.stroke();
+
+      c.fillStyle = on(col.third, col);
+      const mid = g.ls + g.th * 0.59;
+      for (const [text, a] of [[g.worth, g.worthA], [g.now, g.nowA]]) {
+        if (a <= 0) continue;
+        c.save(); c.globalAlpha *= a;
+        write(c, text, 0, mid);
+        c.restore();
+      }
+      c.restore();
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = g.x - g.sw * 0.5 - EDGE, y0 = g.B - g.sh - EDGE, x1 = g.x + g.sw * 0.5 + EDGE, y1 = g.B + EDGE;
+      const cos = Math.cos(g.angle), sin = Math.sin(g.angle);
+      for (const [u, v] of tagPoints(g)) {
+        const x = g.x + g.k * (u * cos - v * sin), y = g.ny + g.k * (u * sin + v * cos), e = EDGE * g.k;
+        x0 = Math.min(x0, x - e); y0 = Math.min(y0, y - e); x1 = Math.max(x1, x + e); y1 = Math.max(y1, y + e);
+      }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p), d = g.k * (g.ls + g.th * 0.59);
+      return {
+        state: names[Math.round(g.s)],
+        anchors: {
+          sack: [g.x, g.B - g.sh * 0.4],
+          neck: [g.x, g.ny],
+          tag: [g.x - d * Math.sin(g.angle), g.ny + d * Math.cos(g.angle)]
+        }
+      };
+    }
+  };
+})();

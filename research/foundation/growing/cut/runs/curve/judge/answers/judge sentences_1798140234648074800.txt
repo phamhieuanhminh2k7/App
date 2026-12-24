@@ -1,0 +1,1 @@
+{"winner":"one","one_breaks":[],"two_breaks":["runs 44 s, over his 42 s limit","opens on going back to the brochure, slightly out of order"],"one_approve":true,"two_approve":false,"why":"Same story, exchange and ending; One stays under 42 seconds and opens straight on the brochure. Two's \"I built it from that\" is clearer but overlong."}

@@ -1,0 +1,1 @@
+{"winner":"one","one_breaks":[],"two_breaks":["ending does not return to the opening thing (card with magnifier instead of service items)","sums shown with $ sign, not bucks"],"one_approve":true,"two_approve":false,"why":"One ends on its opening tiles with the gym cancelled and saves money in a jar; Two ends on a new thing and repeats the receipt."}

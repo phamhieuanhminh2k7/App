@@ -1,0 +1,6 @@
+[
+{"moment": 14, "card": "grey-man-standing", "from_word": 11, "to_word": 14, "place": "middle-left", "size": 0.5, "sound": null},
+{"moment": 47, "card": "clay-coins", "from_word": 44, "to_word": 50, "place": "middle", "size": 0.8, "sound": null},
+{"moment": 58, "card": "clay-brain", "from_word": 57, "to_word": 64, "place": "middle", "size": 0.6, "sound": "sound-page-turn"},
+{"moment": 99, "card": "grey-light-bulb", "from_word": 95, "to_word": 102, "place": "middle", "size": 0.75, "sound": null}
+]

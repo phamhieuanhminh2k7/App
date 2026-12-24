@@ -1,0 +1,1 @@
+{"rows":[{"id":"a","piece":"receipt","shows":"Trip costs 900; due in nine months"},{"id":"b","piece":"tally","shows":"100 a month, still a lot"},{"id":"c","piece":"cup","shows":"25 a week: one takeaway's price"},{"id":"d","piece":"paysplit","shows":"Pay day: 25 moves out first"},{"id":"e","piece":"weekjar","shows":"Jar fills monthly; trip paid June"}]}

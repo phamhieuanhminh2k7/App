@@ -1,0 +1,267 @@
+{
+ "id": "7",
+ "input": {
+  "id": "7",
+  "title": "Doing two things at once",
+  "script": "You are not good at doing two things at once. Nobody is. The brain does not run two jobs, it jumps between them. Every jump leaves a little of you behind. In one test, people who wrote messages while they worked lost forty percent of their time. And they felt faster. That is the trap. A surgeon does not check his phone. A pilot does not answer mail while landing. So put the phone in another room for one hour. Not face down on the desk, in another room. The first ten minutes are awful. Then something quiet happens, you finish."
+ },
+ "rows": [
+  {
+   "moment": 13,
+   "card": "clay-brain",
+   "from_word": 12,
+   "to_word": 22,
+   "place": "middle",
+   "size": 0.55,
+   "sound": null,
+   "section": "objects",
+   "from": 4.13,
+   "to": 7.57,
+   "word": "brain",
+   "sentence": 3,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "a"
+  },
+  {
+   "moment": 42,
+   "card": "counting-number",
+   "from_word": 41,
+   "to_word": 46,
+   "place": "middle",
+   "size": 0.7,
+   "sound": "sound-page-turn",
+   "section": "marks",
+   "from": 14.59,
+   "to": 16.67,
+   "word": "forty",
+   "sentence": 5,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "b"
+  },
+  {
+   "moment": 56,
+   "card": "grey-man-standing",
+   "from_word": 55,
+   "to_word": 61,
+   "place": "middle-left",
+   "size": 0.5,
+   "sound": null,
+   "section": "objects",
+   "from": 20.04,
+   "to": 22.29,
+   "word": "surgeon",
+   "sentence": 8,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "left",
+   "id": "c"
+  },
+  {
+   "moment": 73,
+   "card": "clay-phone",
+   "from_word": 73,
+   "to_word": 79,
+   "place": "middle",
+   "size": 0.5,
+   "sound": null,
+   "section": "objects",
+   "from": 26.45,
+   "to": 28.63,
+   "word": "phone",
+   "sentence": 10,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "d"
+  },
+  {
+   "moment": 99,
+   "card": "grey-light-bulb",
+   "from_word": 97,
+   "to_word": 100,
+   "place": "middle",
+   "size": 0.75,
+   "sound": null,
+   "section": "objects",
+   "from": 35.34,
+   "to": 36.99,
+   "word": "you",
+   "sentence": 13,
+   "last_sentence": true,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "e"
+  }
+ ],
+ "pieces": [
+  {
+   "id": "clay-brain",
+   "card": {
+    "what": "a grey clay brain"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "counting-number",
+   "card": {
+    "what": "a number that counts and stops on its word"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "grey-man-standing",
+   "card": {
+    "what": "a grey clay man who stands, full figure"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "clay-phone",
+   "card": {
+    "what": "a grey clay phone with an empty screen"
+   },
+   "file": null,
+   "new": true
+  },
+  {
+   "id": "grey-light-bulb",
+   "card": {
+    "what": "a white clay light bulb with rays"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "sound-page-turn",
+   "card": {
+    "what": "a page of paper turned"
+   },
+   "file": null,
+   "new": false
+  }
+ ],
+ "notes": [],
+ "dollars": 0.0522,
+ "money": {
+  "sonnet": 0.0319,
+  "judge": 0.0203,
+  "take": 0
+ },
+ "seconds": 11,
+ "clock": 20,
+ "standin": true,
+ "who": "sonnet",
+ "taken": [],
+ "rounds": [
+  {
+   "round": 1,
+   "approve": true,
+   "breaks": [],
+   "notes": []
+  }
+ ],
+ "first_faults": [],
+ "left": [],
+ "versions": [
+  [
+   {
+    "moment": 13,
+    "card": "clay-brain",
+    "from_word": 12,
+    "to_word": 22,
+    "place": "middle",
+    "size": 0.55,
+    "sound": null,
+    "section": "objects",
+    "from": 4.13,
+    "to": 7.57,
+    "word": "brain",
+    "sentence": 3,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "a"
+   },
+   {
+    "moment": 42,
+    "card": "counting-number",
+    "from_word": 41,
+    "to_word": 46,
+    "place": "middle",
+    "size": 0.7,
+    "sound": "sound-page-turn",
+    "section": "marks",
+    "from": 14.59,
+    "to": 16.67,
+    "word": "forty",
+    "sentence": 5,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "b"
+   },
+   {
+    "moment": 56,
+    "card": "grey-man-standing",
+    "from_word": 55,
+    "to_word": 61,
+    "place": "middle-left",
+    "size": 0.5,
+    "sound": null,
+    "section": "objects",
+    "from": 20.04,
+    "to": 22.29,
+    "word": "surgeon",
+    "sentence": 8,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "c"
+   },
+   {
+    "moment": 73,
+    "card": "clay-phone",
+    "from_word": 73,
+    "to_word": 79,
+    "place": "middle",
+    "size": 0.5,
+    "sound": null,
+    "section": "objects",
+    "from": 26.45,
+    "to": 28.63,
+    "word": "phone",
+    "sentence": 10,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "d"
+   },
+   {
+    "moment": 99,
+    "card": "grey-light-bulb",
+    "from_word": 97,
+    "to_word": 100,
+    "place": "middle",
+    "size": 0.75,
+    "sound": null,
+    "section": "objects",
+    "from": 35.34,
+    "to": 36.99,
+    "word": "you",
+    "sentence": 13,
+    "last_sentence": true,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "e"
+   }
+  ]
+ ],
+ "coverage_shelf": 0.8
+}

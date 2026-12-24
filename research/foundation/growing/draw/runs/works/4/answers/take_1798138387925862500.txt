@@ -1,0 +1,1 @@
+{"part":"placing","rule":"Make any label that carries the point of the video big enough to read easily, and keep it to just a couple of words.","check":null,"already":false}

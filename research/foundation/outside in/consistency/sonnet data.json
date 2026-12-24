@@ -1,0 +1,139 @@
+[
+ {
+  "spoken": "unseen narrator",
+  "footage": "none",
+  "captions": "whole lines",
+  "silent_text": "no",
+  "facts": "yes",
+  "drawn": [
+   "charts and numbers",
+   "cards and labels",
+   "big words"
+  ],
+  "kind": "narrated animated data explainer, vertical short",
+  "subject": "Coal's fall in Britain's electricity mix, 1990 to 2025",
+  "matters": "Each number is revealed visually as spoken, making change easy to see.",
+  "same": [
+   "Animated charts and big numbers, no filmed footage",
+   "Unseen narrator with one-line captions below",
+   "Questions held with placeholders, then answered",
+   "Headline top left, source panel at bottom"
+  ],
+  "new": [
+   "The topic and its real figures",
+   "The years or comparisons traced",
+   "The guessing question and its surprising answer"
+  ],
+  "agree": {
+   "spoken": 3,
+   "footage": 3,
+   "captions": 3,
+   "silent_text": 3,
+   "facts": 3,
+   "drawn": 2,
+   "of": 3
+  },
+  "shape": "upright",
+  "seconds": 48,
+  "music": false,
+  "colours": [
+   "#0D0F17",
+   "#191E2A",
+   "#F2E6D2",
+   "#1A202E"
+  ],
+  "rhythm": 3.5
+ },
+ {
+  "spoken": "unseen narrator",
+  "footage": "none",
+  "captions": "whole lines",
+  "silent_text": "no",
+  "facts": "yes",
+  "drawn": [
+   "charts and numbers",
+   "cards and labels",
+   "big words"
+  ],
+  "kind": "narrated animated data explainer, short vertical video",
+  "subject": "Coal's falling share of Britain's electricity, 1990 to 2025",
+  "matters": "Each number appears visibly, as spoken, so the change is felt.",
+  "same": [
+   "Flat charts with bold headline, no filmed footage",
+   "Numbers and bars appear as narrator says them",
+   "Lower panel with source line and caption",
+   "Guessing question held before the answer"
+  ],
+  "new": [
+   "The topic and its real figures",
+   "Chart shapes and the comparisons they show",
+   "The hook number and the closing figure",
+   "The question posed for viewers to guess"
+  ],
+  "agree": {
+   "spoken": 3,
+   "footage": 3,
+   "captions": 3,
+   "silent_text": 3,
+   "facts": 3,
+   "drawn": 3,
+   "of": 3
+  },
+  "shape": "upright",
+  "seconds": 48,
+  "music": false,
+  "colours": [
+   "#0D0F17",
+   "#191E2A",
+   "#F2E6D2",
+   "#1A202E"
+  ],
+  "rhythm": 3.5
+ },
+ {
+  "spoken": "unseen narrator",
+  "footage": "none",
+  "captions": "whole lines",
+  "silent_text": "no",
+  "facts": "yes",
+  "drawn": [
+   "charts and numbers",
+   "cards and labels",
+   "big words"
+  ],
+  "kind": "narrated animated data explainer, vertical short",
+  "subject": "Coal's falling share of Britain's electricity, 1990 to 2025",
+  "matters": "Each number appears as spoken, making the change seen and felt.",
+  "same": [
+   "Unseen narrator over animated charts, no filmed footage",
+   "Numbers and bars appear as they are spoken",
+   "Guess question with placeholder, then reveal",
+   "Lower panel with source line and caption"
+  ],
+  "new": [
+   "The topic and its dataset",
+   "The years and figures compared",
+   "The guessing question and surprising answer",
+   "The limits caveat about what is counted"
+  ],
+  "agree": {
+   "spoken": 3,
+   "footage": 3,
+   "captions": 3,
+   "silent_text": 3,
+   "facts": 3,
+   "drawn": 3,
+   "of": 3
+  },
+  "shape": "upright",
+  "seconds": 48,
+  "music": false,
+  "colours": [
+   "#0D0F17",
+   "#191E2A",
+   "#F2E6D2",
+   "#1A202E"
+  ],
+  "rhythm": 3.5
+ }
+]

@@ -1,0 +1,276 @@
+{
+ "id": "2",
+ "input": {
+  "talk": "talks/2.json",
+  "guest": "Joel Pratt, left a bank to repair church organs"
+ },
+ "story": "His own shop vac caused the hiss he billed as a cracked windchest.",
+ "others": [
+  "Stuck in Saint Casimir's loft, he sounds pipes until Dolores comes.",
+  "The mouth test on leather, and the pouch he skipped it on.",
+  "A bathroom question at his doorway leads to $412,000 in work."
+ ],
+ "story_index": 1,
+ "rows": [
+  {
+   "id": "a",
+   "sentence_from": 440,
+   "sentence_to": 443,
+   "begins": "I walk into",
+   "ends": "church that size.",
+   "from": 1449.15,
+   "to": 1464.66,
+   "order": 1,
+   "role": "setup",
+   "who": "guest",
+   "first_word": "i",
+   "last_word": "size",
+   "number": false,
+   "jump": false,
+   "text": "GUEST: I walk into the vestry meeting and I tell them the organ has a cracked windchest. Which, I was sure. I was so sure. And I quoted them a full releathering, which is, you know, that's a lot of money for a church that size."
+  },
+  {
+   "id": "b",
+   "sentence_from": 455,
+   "sentence_to": 462,
+   "begins": "There was this",
+   "ends": "the swell box.",
+   "from": 1489.02,
+   "to": 1510.99,
+   "order": 2,
+   "role": "turn",
+   "who": "both",
+   "first_word": "there",
+   "last_word": "box",
+   "number": false,
+   "jump": true,
+   "text": "GUEST: There was this hiss. It was, it was coming from somewhere under the, the pallet, the wind, the pallet that the pipes sit on, and I was convinced it was the crack. It had to be the crack. Air was getting out where it shouldn't. HOST: And it wasn't. GUEST: It was not. It was my shop vac. I had left the hose inside the swell box."
+  },
+  {
+   "id": "c",
+   "sentence_from": 468,
+   "sentence_to": 468,
+   "begins": "I'd billed them",
+   "ends": "them eleven days.",
+   "from": 1536.23,
+   "to": 1537.96,
+   "order": 3,
+   "role": "payoff",
+   "who": "guest",
+   "first_word": "i'd",
+   "last_word": "days",
+   "number": true,
+   "jump": true,
+   "text": "GUEST: I'd billed them eleven days."
+  }
+ ],
+ "story_pattern": {
+  "id": "certain wrong diagnosis",
+  "what": "A person confidently blames a serious cause for a problem, then learns the real source was a trivial action of their own, and the costly consequences follow."
+ },
+ "row_patterns": [
+  {
+   "id": "confident claim with price",
+   "what": "A firm assertion is paired with a large cost the listener is asked to accept."
+  },
+  {
+   "id": "plain self-cause reveal",
+   "what": "A question about the source is answered with a flat admission that the speaker caused it."
+  },
+  {
+   "id": "closing cost tally",
+   "what": "A final concrete count of the consequence ends the piece."
+  }
+ ],
+ "new_patterns": 3,
+ "pieces": [],
+ "notes": [
+  {
+   "text": "The eleven days is the punch, and then he keeps talking for another good few seconds, back to the vestry, I was wrong, refunded. By then the air's gone out of it. Let me hear the number last and get out.",
+   "row": "c",
+   "part": "edges",
+   "rule": "End each cut on the line that delivers its payoff figure or punchline, and drop any talk that follows it, even when the speaker keeps going.",
+   "same_as": null,
+   "check": null,
+   "round": 1
+  },
+  {
+   "text": "This one starts on \"So, I'd billed them\". Drop the \"so\" and come in right on \"I'd billed them\", it hits harder.",
+   "row": "c",
+   "part": "edges",
+   "rule": "Begin each cut on the first content word of its opening clause, dropping filler words such as \"so\", \"well\", or \"um\" that only set up the speaker's next thought.",
+   "same_as": null,
+   "check": {
+    "field": "first_word",
+    "op": "not_in",
+    "value": [
+     "so",
+     "um",
+     "uh",
+     "well"
+    ]
+   },
+   "round": 1
+  },
+  {
+   "text": "Same thing here, \"So the hiss\" is a limp way in. Start on \"There was this hiss\". Leave the \"it was, it was\" fumbling alone though, I love that bit.",
+   "row": "b",
+   "part": "edges",
+   "rule": "Open each cut on the clause that carries the event itself, never on a connective or filler lead-in that only sets up the speaker's next thought.",
+   "same_as": 7,
+   "check": {
+    "field": "first_word",
+    "op": "not_in",
+    "value": [
+     "so",
+     "um",
+     "well"
+    ]
+   },
+   "round": 1
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "rows": [
+    {
+     "id": "a",
+     "sentence_from": 440,
+     "sentence_to": 441,
+     "begins": "I walk into",
+     "ends": "I was sure.",
+     "from": 1449.15,
+     "to": 1456.03,
+     "order": 1,
+     "role": "hook",
+     "who": "guest",
+     "first_word": "i",
+     "last_word": "sure",
+     "number": false,
+     "jump": false,
+     "text": "GUEST: I walk into the vestry meeting and I tell them the organ has a cracked windchest. Which, I was sure."
+    },
+    {
+     "id": "b",
+     "sentence_from": 454,
+     "sentence_to": 462,
+     "begins": "So the hiss.",
+     "ends": "the swell box.",
+     "from": 1487.94,
+     "to": 1510.99,
+     "order": 2,
+     "role": "turn",
+     "who": "both",
+     "first_word": "so",
+     "last_word": "box",
+     "number": false,
+     "jump": true,
+     "text": "GUEST: So the hiss. There was this hiss. It was, it was coming from somewhere under the, the pallet, the wind, the pallet that the pipes sit on, and I was convinced it was the crack. It had to be the crack. Air was getting out where it shouldn't. HOST: And it wasn't. GUEST: It was not. It was my shop vac. I had left the hose inside the swell box."
+    },
+    {
+     "id": "c",
+     "sentence_from": 468,
+     "sentence_to": 470,
+     "begins": "So, I'd billed",
+     "ends": "all of it.",
+     "from": 1535.93,
+     "to": 1546.8,
+     "order": 3,
+     "role": "payoff",
+     "who": "guest",
+     "first_word": "so",
+     "last_word": "it",
+     "number": true,
+     "jump": true,
+     "text": "GUEST: So, I'd billed them eleven days. Eleven days of hunting for it. And I had to, I had to go back to the vestry and say, I was wrong, and I refunded all of it."
+    }
+   ],
+   "story": "His forgotten shop vac hose sounds like a cracked windchest.",
+   "approve": false,
+   "notes": [
+    {
+     "text": "The eleven days is the punch, and then he keeps talking for another good few seconds, back to the vestry, I was wrong, refunded. By then the air's gone out of it. Let me hear the number last and get out.",
+     "row": "c"
+    },
+    {
+     "text": "This one starts on \"So, I'd billed them\". Drop the \"so\" and come in right on \"I'd billed them\", it hits harder.",
+     "row": "c"
+    },
+    {
+     "text": "Same thing here, \"So the hiss\" is a limp way in. Start on \"There was this hiss\". Leave the \"it was, it was\" fumbling alone though, I love that bit.",
+     "row": "b"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "rows": [
+    {
+     "id": "a",
+     "sentence_from": 440,
+     "sentence_to": 443,
+     "begins": "I walk into",
+     "ends": "church that size.",
+     "from": 1449.15,
+     "to": 1464.66,
+     "order": 1,
+     "role": "setup",
+     "who": "guest",
+     "first_word": "i",
+     "last_word": "size",
+     "number": false,
+     "jump": false,
+     "text": "GUEST: I walk into the vestry meeting and I tell them the organ has a cracked windchest. Which, I was sure. I was so sure. And I quoted them a full releathering, which is, you know, that's a lot of money for a church that size."
+    },
+    {
+     "id": "b",
+     "sentence_from": 455,
+     "sentence_to": 462,
+     "begins": "There was this",
+     "ends": "the swell box.",
+     "from": 1489.02,
+     "to": 1510.99,
+     "order": 2,
+     "role": "turn",
+     "who": "both",
+     "first_word": "there",
+     "last_word": "box",
+     "number": false,
+     "jump": true,
+     "text": "GUEST: There was this hiss. It was, it was coming from somewhere under the, the pallet, the wind, the pallet that the pipes sit on, and I was convinced it was the crack. It had to be the crack. Air was getting out where it shouldn't. HOST: And it wasn't. GUEST: It was not. It was my shop vac. I had left the hose inside the swell box."
+    },
+    {
+     "id": "c",
+     "sentence_from": 468,
+     "sentence_to": 468,
+     "begins": "I'd billed them",
+     "ends": "them eleven days.",
+     "from": 1536.23,
+     "to": 1537.96,
+     "order": 3,
+     "role": "payoff",
+     "who": "guest",
+     "first_word": "i'd",
+     "last_word": "days",
+     "number": true,
+     "jump": true,
+     "text": "GUEST: I'd billed them eleven days."
+    }
+   ],
+   "story": "His own shop vac caused the hiss he billed as a cracked windchest.",
+   "approve": true,
+   "notes": []
+  }
+ ],
+ "first_faults": [
+  "the cut lasts 51.0 s, it must last 35 to 50 s (pieces: 440-443 = 15.5 s, 454-462 = 23.0 s, 466-470 = 12.5 s)",
+  "rule \"Begin each cut at the first line of the story's main event that needs no reference to earlier talk, and drop any lead-in exchange the story does not depend on.\": the pieces together last 51.0 s, wanted max 42"
+ ],
+ "seconds_long": 39.2,
+ "dollars": 0.1527,
+ "judge_dollars": 0.0287,
+ "seconds": 39.4,
+ "standin": true,
+ "who": "sonnet"
+}

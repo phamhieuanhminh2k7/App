@@ -1,0 +1,1 @@
+{"needed":"A bakery worker finds a green thermos of ginger tea left on her back step every shift, sees her father's car at the alley's end, and learns he has been leaving it for her before dawn without ever knocking.","runs":[{"from":320,"to":320,"role":"setup"},{"from":344,"to":349,"role":"turn"},{"from":358,"to":363,"role":"payoff"},{"from":366,"to":367,"role":"payoff"}]}

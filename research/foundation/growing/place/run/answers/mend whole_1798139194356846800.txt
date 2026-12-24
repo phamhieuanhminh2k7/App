@@ -1,0 +1,7 @@
+[
+{"moment": 12, "word": "office", "card": "clay-desk-with-computer", "from_word": 11, "to_word": 14, "place": "middle", "size": 0.6, "sound": null},
+{"moment": 17, "word": "mails", "card": "clay-phone", "from_word": 17, "to_word": 29, "place": "middle", "size": 0.5, "sound": null},
+{"moment": 34, "word": "contract", "card": "grey-pile-of-paper", "from_word": 33, "to_word": 39, "place": "middle", "size": 0.6, "sound": null},
+{"moment": 47, "word": "salary", "card": "clay-coins", "from_word": 46, "to_word": 50, "place": "middle", "size": 0.8, "sound": null},
+{"moment": 99, "word": "tool", "card": "grey-light-bulb", "from_word": 98, "to_word": 102, "place": "middle", "size": 0.75, "sound": null}
+]

@@ -1,0 +1,261 @@
+{
+ "resources": [
+  {
+   "id": "wish",
+   "name": "What it is about",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "the subject of this video, in a sentence or two",
+   "x": 60,
+   "y": 90,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "facts",
+   "name": "The facts",
+   "type": "variable",
+   "kind": "text",
+   "gate": false,
+   "about": "numbers and facts it may use, one a line, with where they are from",
+   "x": 260,
+   "y": 90,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "script",
+   "name": "The words",
+   "type": "made",
+   "kind": "text",
+   "gate": true,
+   "about": "everything after it hangs on it, and changing it is cheap only now",
+   "x": 460,
+   "y": 90,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "times",
+   "name": "The words with their seconds",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "",
+   "x": 660,
+   "y": 90,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "drawing",
+   "name": "The drawing",
+   "type": "made",
+   "kind": "text",
+   "gate": false,
+   "about": "everything drawn on the screen, as one page",
+   "x": 860,
+   "y": 90,
+   "asked_by": null,
+   "view": null
+  },
+  {
+   "id": "film",
+   "name": "The video",
+   "type": "made",
+   "kind": "video",
+   "gate": false,
+   "about": "silent for now",
+   "x": 1060,
+   "y": 90,
+   "asked_by": null,
+   "view": null
+  }
+ ],
+ "agents": [
+  {
+   "id": "writer",
+   "name": "Writer",
+   "kind": "one",
+   "model": "opus",
+   "reads": [
+    "wish",
+    "facts"
+   ],
+   "fixed": [
+    {
+     "name": "The look",
+     "text": "{\"frame\": [1080, 1920], \"ground\": \"#0D0F17\", \"colours\": [\"#0D0F17\", \"#191E2A\", \"#F2E6D2\", \"#1A202E\"], \"captions\": \"whole lines\", \"caption_size\": 0.05, \"caption_place\": 0.8, \"caption_colour\": \"#FFFFFF\", \"seconds\": 48}"
+    },
+    {
+     "name": "What sort of job this is",
+     "text": "Drawn new, or chosen: new (words)\nWhat its pieces share: time: every line stands on the one before\nWho can check it: code: length, facts; eyes: whether it is good\nWhat it reads: short"
+    }
+   ],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "write the words of the video"
+     ],
+     "gives": [
+      "script"
+     ],
+     "after": null,
+     "check": [
+      "ref_script"
+     ]
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You write the words of a video of this sort: narrated animated data explainer, vertical short. They are spoken by a narrator nobody sees. Give only the words, one sentence a line, no headings, no directions.\nThe film lasts about 48 seconds: about 125 words, never 15 in the hundred more or less.\nUse only facts that you were given; what is missing you leave out, you never make up a number.\nBefore you answer: is the first line a reason to stay? Does each line stand on the one before? Does every sentence name something that can be SHOWN?\n\n## HOW VIDEOS OF THIS KIND DO IT\n- Write about 120 to 125 words for 48 s (about 154 a minute), in short sentences of 3 to 12 words, one fact each.\n- Open in the first 3 s with one concrete, dated number, with no greeting or topic announcement. Overturn it by about 5 s with a much smaller or larger number, in a sentence of about 4 words.\n- After that turn, step back to the start of the story (about 6 s) and move forward through time to the present.\n- Change the year, comparison or question about every 3.5 s, never later than 4 s. That gives about 15 stretches in 48 s.\n- Build the path with reversals (ahead, overtaken, back ahead, collapse), not one straight trend. Give each reversal its own sentence of 3 to 6 words.\n- Leave a silence of 0.5 to 1.0 s after almost every sentence, so the picture can finish its change.\n- Just past halfway (about 25 to 29 s), ask which of 3 named things changed and invite a guess. Wait about 1 s, rule out one wrong answer, then give the right one.\n- Near the end (about 43 s), ask one short question about the final value. Answer it about 0.7 s later as a plain-language equivalent (\"about one in ...\"), and stop there with no summary or call to action.\n- Say numbers rounded and in words, one main number per sentence. Leave decimals, exact dates and second values to the screen.\n- Spend one sentence (about 3 s, at 80 to 90% of the length) on what the data covers and what it does not explain.\n- Use plain verbs of movement (dropped, bounced, flipped, led) and no adjectives of drama. State no causes the data does not show.\n- Avoid the reference's fault of jumping between about 7 dates, starting late and then going back. Use at most one jump back and say the new year first whenever time moves.\n- Avoid its terse limits note: say in full, everyday words what is not shown.\n- Tease a later point in one short line only if it is paid off in the next sentence. (maybe only this one)",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 160,
+   "y": 280,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "medium"
+  },
+  {
+   "id": "clock",
+   "name": "Clock",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "script"
+   ],
+   "fixed": [],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "gives every word its second"
+     ],
+     "gives": [
+      "times"
+     ],
+     "after": null
+    }
+   ],
+   "crew": null,
+   "tool": "ref_clock",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 390,
+   "y": 280,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high"
+  },
+  {
+   "id": "drawer",
+   "name": "Drawer",
+   "kind": "one",
+   "model": "opus",
+   "reads": [
+    "times"
+   ],
+   "fixed": [
+    {
+     "name": "The look",
+     "text": "{\"frame\": [1080, 1920], \"ground\": \"#0D0F17\", \"colours\": [\"#0D0F17\", \"#191E2A\", \"#F2E6D2\", \"#1A202E\"], \"captions\": \"whole lines\", \"caption_size\": 0.05, \"caption_place\": 0.8, \"caption_colour\": \"#FFFFFF\", \"seconds\": 48}"
+    },
+    {
+     "name": "What sort of job this is",
+     "text": "Drawn new, or chosen: new (drawn)\nWhat its pieces share: space and time: one picture\nWho can check it: code: runs, inside the frame, large enough; eyes: whether it shows the thing\nWhat it reads: short"
+    },
+    {
+     "name": "The form of a drawing",
+     "text": "THE FORM OF A PIECE FILE (plain browser JavaScript, no imports, no modules, no network, no timers, no Math.random):\nThe page has one table of THINGS with a timeline. A piece never draws by itself and never loops over time: it SCHEDULES things and their changes, once, at load. The floor moves, draws, checks and films them.\n  PIECES.always.push(function(kit){ ... });            // runs once, first: ground, captions, rows that are always there\n  PIECES[\"Name of the ability\"] = function(call, kit){ ... };   // runs once per call of that ability, in the order of the calls\ncall = {n, name, first, last (word numbers), t0, t1 (seconds), target (text from the leader), idea, settings (the worker's JSON), row (the small letters written for this call), top (true if it lies on another call)}\nkit.W, kit.H (frame), kit.length (seconds), kit.words [{i,w,s,e}], kit.head {key: value}, kit.facts [[id, ...columns]], kit.calls (all), kit.assets, kit.font, kit.look\nkit.t(i) = second word i begins; kit.end(i) = second it ends. A change that belongs to a word starts at kit.t(i).\nkit.add(id, kind, props, atSecond, {how: \"fade\"|\"pop\"|\"drop\"|\"draw\"|\"none\", dur})   a new thing. Adding an id that is still on screen changes that thing instead.\nkit.to(id, props, atSecond, dur, ease)      ease: \"inout\" (default) | \"out\" | \"in\" | \"linear\" | \"spring\" | \"back\". Numbers, \"#rrggbb\" colours and arrays of numbers glide; other values switch at half.\nkit.remove(id, atSecond, dur)               fades out and ends it\nkit.has(id[, at]), kit.get(id[, at]) -> props (without `at`: after everything scheduled so far), kit.ids(prefix[, at]) -> ids alive\nkit.fault(\"sentence\")                        say what you cannot do for a call (never fail silently)\nkit.measure(text, size) -> width in px\nKinds and their props (all take a = opacity 0..1, z = layer, scale, rot in degrees, clip [x,y,w,h]):\n  rect {x,y,w,h,r,fill,stroke,lw,dash:[..]}      circle {x,y,r,fill,stroke,lw}\n  line {x,y,x2,y2,color,lw,part 0..1,dash}       poly {pts:[[x,y],..],fill,stroke,lw,part,open}\n  text {x,y,text,size(px),color(\"#rrggbb\"),align:\"center\"|\"left\"|\"right\",weight(\"bold\"/\"900\"),font,outline(\"#rrggbb\"),olw,maxw(wraps),strike 0..1,strikeColor,\n        num (a number that glides, so it counts; dec decimals, pre, suf) instead of text}      y is the middle of the line.\n  Any thing may carry pin: [parentId, point], dx, dy: its x,y then follow the parent's `project(props, point)` at every moment.\nYour own kind, when these are not enough (a map, a figure):  KINDS.name = { draw(ctx, p, kit){ canvas 2d, frame pixels }, box(p){ return [x0,y0,x1,y1] }, project(p, point){ return [x,y] } };  everything that changes must be a prop (so it can glide); `draw` must give the same picture for the same props.\nContinuity: what stays on screen from one call to the next is the SAME thing id, moved with kit.to; never remove and add it again. Before a call changes something, read where it is with kit.get.\nIds: stable and telling (\"value\", \"unit12\", \"person40\", \"pile_a\").\nRules checked on every frame afterwards: no text over text; nothing of text outside the frame; no text under 1.6% of the height; no empty screen; nothing still longer than 3 s unless meant; no jump (something far from where it was 0.1 s ago); no word of the script missing from the screen if the kind shows captions. Old things must be moved or removed when a new call needs their room.\n"
+    }
+   ],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "draw the picture of the whole video"
+     ],
+     "gives": [
+      "drawing"
+     ],
+     "after": null,
+     "check": [
+      "ref_drawing"
+     ]
+    }
+   ],
+   "crew": null,
+   "tool": null,
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "You draw the whole picture of ONE video of this sort: narrated animated data explainer, vertical short, as one file of JavaScript in the form you were given (THE FORM OF A DRAWING). There are no calls and no workers here: write everything into PIECES.always.push(function(kit){ ... }). kit.words are the words with their seconds; kit.t(i) is the second word i begins. You paint the ground too.\nThe frame is 1080 x 1920. Drawn in this kind: charts and big numbers, cards, titles and labels and huge words as the picture. The app writes the captions itself between 1459 and 1651 down: keep that strip free, and never write the spoken sentence yourself.\nGive only the file. For every sentence ask: what does the viewer SEE that the words do not say? One thing carried on and changed is better than a new picture each time. What is no longer needed goes away before the next thing needs its room. Something changes at least every 3 seconds. Nothing leaves the frame, no letter is under 40 px high, no text lies on another text.\n\n## HOW VIDEOS OF THIS KIND DO IT\n- Keep one fixed frame at 1080x1920: a stage in the top 68% and a flat darker panel in the bottom 32%. The camera stays still and there are no hard cuts; scenes change by carrying one element over.\n- Put the headline top left in two lines of bold condensed sans, about 0.05 of the height, and rewrite it at each new year or question. Colour only the main subject's name.\n- Make the key number the largest thing on stage: 0.07 to 0.12 of the height in charts, larger when it stands alone. Keep names under the bars at 0.025 or more.\n- Give the main subject one accent, orange (#FC661B on dark, #DB4805 on cream), and make all rivals grey (#545A68 on dark, #9B937E on cream). Never lend the accent to a rival, as the reference does once.\n- Use flat grounds only: near-black (#0D0F17 or #040406) for the opening, drop, questions and ending; cream (#F2E6D2) for looking back and calm comparison. Switch ground at a turn in the story, and use no textures, gradients or shadows.\n- Use about three picture kinds: 2 to 3 columns on a shared baseline, a line over years, and one huge centred item. Add a 100-unit grid for the opening share and remove units in place to show the loss.\n- Hide values behind pale blocks with a \"?\" and reveal them one at a time as they are spoken, with the most surprising one last.\n- Leave a thin dashed outline with a small year label at the old value whenever a bar changes, so before and after are seen together.\n- For change over time, draw the line forward with a dot at its tip and a large grey year counting beside it. Fade the older part when the key point is reached.\n- Make moves short, fast at the start and slow to settle: most about 0.13 s, bar growth 0.3 to 0.9 s. Plan about 39 movements in 48 s, moving only the part being talked about.\n- Hold still on purpose: about 1.5 s on the guess question, up to 2.7 s at most, and keep the final number on screen to the end.\n- Put a one-line caption at the top of the lower panel, about 0.03 of the height, with words turning from grey to white as they are spoken. Put the source line below it.\n- Avoid the reference's weak spots: tiny, crowded line-chart labels, source text at 0.015 of the height, a faint mini chart in the panel, and a static text-only card. Use at most 4 labels per chart, text of 0.02 or more and clear contrast.\n- End by echoing the opening: the same dark ground, accent colour and giant number. Turn a giant \"?\" into the final value with one plain line under it.",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 620,
+   "y": 280,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": [],
+   "effort": "medium"
+  },
+  {
+   "id": "filmer",
+   "name": "Film maker",
+   "kind": "tool",
+   "model": null,
+   "reads": [
+    "times",
+    "drawing"
+   ],
+   "fixed": [
+    {
+     "name": "The look",
+     "text": "{\"frame\": [1080, 1920], \"ground\": \"#0D0F17\", \"colours\": [\"#0D0F17\", \"#191E2A\", \"#F2E6D2\", \"#1A202E\"], \"captions\": \"whole lines\", \"caption_size\": 0.05, \"caption_place\": 0.8, \"caption_colour\": \"#FFFFFF\", \"seconds\": 48}"
+    }
+   ],
+   "always": [],
+   "steps": [
+    {
+     "works": [
+      "lay everything into one film"
+     ],
+     "gives": [
+      "film"
+     ],
+     "after": null
+    }
+   ],
+   "crew": null,
+   "tool": "ref_film",
+   "breaks": "retry_once",
+   "finds": null,
+   "instructions": "",
+   "examples": [],
+   "checks": [],
+   "rules": [],
+   "x": 850,
+   "y": 280,
+   "back": [],
+   "waits": [],
+   "gets": [],
+   "tools": null,
+   "effort": "high"
+  }
+ ]
+}

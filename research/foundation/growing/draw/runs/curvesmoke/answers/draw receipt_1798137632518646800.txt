@@ -1,0 +1,84 @@
+=== receipt
+KINDS["receipt"] = (function(){
+  const names = ["header", "itemised", "totalled"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = t => t * t * (3 - 2 * t);
+  const seg = (s, a, b) => ease(clamp((s - a) / (b - a), 0, 1));
+  const geo = p => {
+    const W = Math.min(p.w * 0.72, 700), H = p.h * 0.86;
+    const cx = p.x, top = p.y - H / 2, slotY = top - 10;
+    const feed = seg(p.s, 0, 1) * (1 - seg(p.s, 1, 1.0001)) + seg(p.s, 1, 2);
+    const showH = H * (0.42 + 0.58 * seg(p.s, 1, 2));
+    return { W, H, cx, top, slotY, showH, feed };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      const titleA = seg(p.s, 0, 0.6);
+      const lineA = seg(p.s, 1, 1.6);
+      const totA = seg(p.s, 2, 2.1);
+      const circA = seg(p.s, 2.2, 2.9);
+      c.save();
+      // slot bar
+      c.fillStyle = col.paper; c.globalAlpha *= 0.9;
+      c.fillRect(g.cx - g.W / 2 - 30, g.slotY - 8, g.W + 60, 16);
+      c.globalAlpha = 1;
+      // paper (scrolls down from slot)
+      const paperTop = g.slotY + 8;
+      const paperH = g.showH * (0.35 + 0.65 * Math.max(titleA, lineA, totA, 0.0001)) + g.feed * 0;
+      const pH = Math.max(g.showH, 1);
+      c.fillStyle = col.paper;
+      c.beginPath(); c.rect(g.cx - g.W / 2, paperTop, g.W, pH); c.fill();
+      // zigzag tear edge at bottom
+      c.beginPath(); c.moveTo(g.cx - g.W / 2, paperTop + pH);
+      const n = 12;
+      for (let i = 0; i <= n; i++) c.lineTo(g.cx - g.W / 2 + g.W * i / n, paperTop + pH + (i % 2 ? 18 : 0));
+      c.lineTo(g.cx + g.W / 2, paperTop + pH); c.closePath(); c.fill();
+      // title on paper
+      c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillStyle = col.ink; c.globalAlpha *= titleA;
+      c.font = "bold 72px Arial";
+      const title = String(p.title || "");
+      const tRoom = g.W * 0.86, tw = c.measureText(title).width;
+      if (tw > tRoom) c.font = "bold " + Math.max(40, Math.floor(72 * tRoom / tw)) + "px Arial";
+      c.fillText(title, g.cx, paperTop + 90);
+      c.globalAlpha = 1;
+      // item line
+      c.fillStyle = col.ink; c.globalAlpha *= lineA;
+      c.font = "48px Arial"; c.textAlign = "left";
+      const line = String(p.line || "");
+      const lRoom = g.W * 0.86, lw = c.measureText(line).width;
+      if (lw > lRoom) c.font = "bold " + Math.max(40, Math.floor(48 * lRoom / lw)) + "px Arial";
+      c.fillText(line, g.cx - g.W / 2 + 40, paperTop + 230);
+      c.globalAlpha = 1;
+      // total
+      const tY = paperTop + 430;
+      const drop = (1 - totA) * -120;
+      const total = String(p.total || "");
+      c.save();
+      c.globalAlpha *= totA;
+      c.fillStyle = col.ink;
+      c.font = "bold 150px Arial"; c.textAlign = "center";
+      const totRoom = g.W * 0.8, totW = c.measureText(total).width;
+      if (totW > totRoom) c.font = "bold " + Math.max(40, Math.floor(150 * totRoom / totW)) + "px Arial";
+      c.fillText(total, g.cx, tY + drop);
+      c.restore();
+      // circle around total
+      if (circA > 0) {
+        c.strokeStyle = col.accent; c.lineWidth = 10; c.lineCap = "round";
+        c.globalAlpha *= circA;
+        const rx = g.W * 0.46, ry = 110;
+        c.beginPath(); c.ellipse(g.cx, tY + drop, rx, ry, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * circA); c.stroke();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      return [g.cx - g.W / 2 - 30, g.slotY - 8, g.cx + g.W / 2 + 30, g.slotY + 8 + g.showH + 18];
+    },
+    report(p) {
+      const g = geo(p);
+      return { state: names[Math.round(clamp(p.s, 0, 2))], anchors: { slot: [g.cx, g.slotY], top: [g.cx, g.top] } };
+    }
+  };
+})();

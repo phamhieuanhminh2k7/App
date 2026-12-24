@@ -1,0 +1,1 @@
+{"winner":"two","one_breaks":["2: picks the cute market-stall mistake, not the one that really hurt"],"two_breaks":["7: minor, the number is said twice, though only at the very end"],"one_approve":false,"two_approve":true,"why":"Two tells the mistake that really hurt, in order, keeps the stumble and ends on eighty-six; One is well cut but tells the cute mistake."}

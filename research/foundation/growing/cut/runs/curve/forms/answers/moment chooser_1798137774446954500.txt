@@ -1,0 +1,1 @@
+{"story":"Cedar cut list mixed inches and centimeters, wasting 212 boards and $2,340.","why":"Speaker's own unit error wastes 212 boards and $2,340, a costly, preventable mistake.","ranges":[[448,481]]}

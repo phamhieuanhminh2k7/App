@@ -1,0 +1,7 @@
+[
+{"moment": 9, "word": "people", "card": "grey-crowd", "from_word": 8, "to_word": 16, "place": "middle", "size": 0.85, "sound": null},
+{"moment": 26, "word": "ten.", "card": "counting-number", "from_word": 24, "to_word": 26, "place": "middle", "size": 0.6, "sound": "sound-bass-whoom"},
+{"moment": 78, "word": "one", "card": "picture-sticker", "from_word": 77, "to_word": 79, "place": "middle", "size": 0.55, "sound": null},
+{"moment": 91, "word": "half", "card": "counting-number", "from_word": 91, "to_word": 96, "place": "middle", "size": 0.6, "sound": null},
+{"moment": 102, "word": "page,", "card": "clay-light-bulb", "from_word": 97, "to_word": 108, "place": "middle", "size": 0.7, "sound": "sound-ting"}
+]

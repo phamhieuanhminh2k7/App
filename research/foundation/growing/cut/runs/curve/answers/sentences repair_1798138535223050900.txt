@@ -1,0 +1,1 @@
+{"needed":"She meant to bring the clean purged snails but put her best breeding stock in the wrong box, the cook served all 86 of them in garlic butter, and she lost her next season's line.","runs":[{"from":580,"to":580,"role":"setup"},{"from":593,"to":598,"role":"turn"},{"from":603,"to":604,"role":"payoff"},{"from":606,"to":611,"role":"payoff"}]}

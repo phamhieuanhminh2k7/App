@@ -1,0 +1,1 @@
+{"winner":"two","one_breaks":["four jumps, more than the three allowed","piece c begins on the filler \"And\""],"two_breaks":[],"one_approve":false,"two_approve":true,"why":"Two runs in long pieces with two jumps, clean openings, Dana heard once and the number last; One is choppier and starts a piece on \"And\"."}

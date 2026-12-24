@@ -1,0 +1,1137 @@
+{
+ "id": "1",
+ "input": {
+  "id": "1",
+  "title": "The Tuesday meeting",
+  "script": "Your meeting on Tuesday has a hidden price. Ten people sit in a room for one hour. That is not one hour of work. That is ten. Now add the time to get ready, and the time to find your focus again. The company pays for all of it, every week, all year. Most bosses think a meeting is free, because nobody sends a bill. A small team in Oslo tried something else. They wrote everything down on one page. Everybody read it alone, in silence, for ten minutes. After that, half of the meetings were gone. If it fits on a page, it does not need a room."
+ },
+ "rows": [
+  {
+   "moment": 8,
+   "word": "Ten",
+   "card": "clay-group-of-three",
+   "from_word": 8,
+   "to_word": 16,
+   "place": "middle",
+   "size": 0.7,
+   "sound": null,
+   "section": "objects",
+   "from": 3.16,
+   "to": 5.58,
+   "sentence": 2,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "a"
+  },
+  {
+   "moment": 26,
+   "word": "ten.",
+   "card": "counting-number",
+   "from_word": 24,
+   "to_word": 26,
+   "place": "middle",
+   "size": 0.7,
+   "sound": "sound-pencil-writing",
+   "section": "marks",
+   "from": 8.08,
+   "to": 8.81,
+   "sentence": 4,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "b"
+  },
+  {
+   "moment": 44,
+   "word": "pays",
+   "card": "clay-coins",
+   "from_word": 44,
+   "to_word": 52,
+   "place": "middle",
+   "size": 0.8,
+   "sound": null,
+   "section": "objects",
+   "from": 14.57,
+   "to": 17.17,
+   "sentence": 6,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "c"
+  },
+  {
+   "moment": 67,
+   "word": "team",
+   "card": "clay-group-of-three",
+   "from_word": 65,
+   "to_word": 72,
+   "place": "middle",
+   "size": 0.65,
+   "sound": "sound-page-turn",
+   "section": "objects",
+   "from": 22.19,
+   "to": 24.93,
+   "sentence": 8,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "d"
+  },
+  {
+   "moment": 80,
+   "word": "Everybody",
+   "card": "grey-man-standing",
+   "from_word": 80,
+   "to_word": 88,
+   "place": "middle",
+   "size": 0.6,
+   "sound": null,
+   "section": "objects",
+   "from": 28.09,
+   "to": 31.53,
+   "sentence": 10,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "e"
+  },
+  {
+   "moment": 108,
+   "word": "room.",
+   "card": "clay-light-bulb",
+   "from_word": 103,
+   "to_word": 108,
+   "place": "middle",
+   "size": 0.8,
+   "sound": null,
+   "section": "objects",
+   "from": 36.5,
+   "to": 38.06,
+   "sentence": 12,
+   "last_sentence": true,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "f"
+  }
+ ],
+ "pieces": [
+  {
+   "id": "clay-group-of-three",
+   "card": {
+    "what": "three grey clay people with faces and clothes who stand together"
+   },
+   "file": null,
+   "new": true
+  },
+  {
+   "id": "counting-number",
+   "card": {
+    "what": "a number that counts and stops on its word"
+   },
+   "file": null,
+   "new": true
+  },
+  {
+   "id": "clay-coins",
+   "card": {
+    "what": "stacks of grey clay coins"
+   },
+   "file": null,
+   "new": true
+  },
+  {
+   "id": "grey-man-standing",
+   "card": {
+    "what": "a grey clay man who stands, full figure"
+   },
+   "file": null,
+   "new": true
+  },
+  {
+   "id": "clay-light-bulb",
+   "card": {
+    "what": "a grey clay light bulb with rays"
+   },
+   "file": null,
+   "new": true
+  },
+  {
+   "id": "sound-pencil-writing",
+   "card": {
+    "what": "a pencil that writes on paper"
+   },
+   "file": null,
+   "new": true
+  },
+  {
+   "id": "sound-page-turn",
+   "card": {
+    "what": "a page of paper turned"
+   },
+   "file": null,
+   "new": true
+  }
+ ],
+ "notes": [
+  {
+   "text": "This is way too busy, there is something popping up in every sentence, often two or three things at once. Take most of it away, leave me a handful of things, one at a time, with some empty picture in between.",
+   "row": null,
+   "part": "moments",
+   "rule": "Lay at most one card on the video at a time, leave an empty pause of at least one second between one card's end and the next card's start, and keep only a handful of cards per video instead of one in most sentences.",
+   "check": {
+    "gap": [
+     "from",
+     "to"
+    ],
+    "op": "min",
+    "value": 1.0
+   },
+   "round": 1
+  },
+  {
+   "text": "Please take these red crosses away, here and everywhere else. I don't want any red in it at all, the calendars and that red price tag too. If something is wrong, just show me a plain grey object.",
+   "row": "f",
+   "part": "choosing",
+   "rule": "Never choose a card that is red, such as a red cross, a red calendar or a red price tag; where a card would mark something as wrong, choose a plain grey object card instead.",
+   "check": {
+    "field": "card",
+    "op": "not_in",
+    "value": [
+     "cross-red",
+     "calendar",
+     "price-tag-paper"
+    ]
+   },
+   "round": 1
+  },
+  {
+   "text": "Why is there a woman now? Before it was a man in a suit, and both have faces. When it's one person I want the same plain grey man without a face every time.",
+   "row": "r",
+   "part": "choosing",
+   "rule": "When a moment shows one person, use the same plain grey standing man card with no face every time, never a person card that has a face or different clothes.",
+   "check": null,
+   "round": 1
+  },
+  {
+   "text": "Why is there a door at the end? I want my grey light bulb there, alone and big in the middle, and it should stay until he has finished talking. This one pops away too early.",
+   "row": "f",
+   "part": "timing",
+   "rule": "A card laid on a word stays on screen until the end of the sentence that contains that word, and does not leave earlier.",
+   "check": {
+    "field": "until_sentence_end",
+    "op": "equals",
+    "value": true
+   },
+   "round": 2
+  },
+  {
+   "text": "Too much noise. The talking, the boom, the coins, the magic sound, take those away. One or two soft paper or pen sounds is plenty.",
+   "row": null,
+   "part": "choosing",
+   "rule": "Give a video at most two sound effects, and make them soft paper or pen sounds, not speech, booms, coin sounds, or magic sounds.",
+   "check": {
+    "count": "filled:sound",
+    "op": "max",
+    "value": 2
+   },
+   "round": 2
+  },
+  {
+   "text": "The coins are too small and pushed off to the right side. Put them in the middle and make them much bigger.",
+   "row": "c",
+   "part": "placing",
+   "rule": "Place every object card laid on a word in the middle column, never at the left or right side, and make it large rather than small.",
+   "check": {
+    "field": "column",
+    "op": "in",
+    "value": [
+     "middle"
+    ],
+    "where": {
+     "section": "objects"
+    }
+   },
+   "round": 2
+  }
+ ],
+ "dollars": 0.2368,
+ "money": {
+  "sonnet": 0.1498,
+  "judge": 0.0819,
+  "take": 0.0051
+ },
+ "seconds": 54,
+ "clock": 133,
+ "standin": true,
+ "who": "sonnet",
+ "taken": [
+  {
+   "part": "moments",
+   "rule": "Lay at most one card on the video at a time, leave an empty pause of at least one second between one card's end and the next card's start, and keep only a handful of cards per video instead of one in most sentences.",
+   "check": {
+    "gap": [
+     "from",
+     "to"
+    ],
+    "op": "min",
+    "value": 1.0
+   },
+   "same": null,
+   "replaces": [],
+   "check_first": [],
+   "check_left": [],
+   "dollars": 0.0010757000000000002,
+   "id": "r1a",
+   "note": "This is way too busy, there is something popping up in every sentence, often two or three things at once. Take most of it away, leave me a handful of things, one at a time, with some empty picture in between.",
+   "row": null,
+   "round": 1
+  },
+  {
+   "part": "choosing",
+   "rule": "Never choose a card that is red, such as a red cross, a red calendar or a red price tag; where a card would mark something as wrong, choose a plain grey object card instead.",
+   "check": {
+    "field": "card",
+    "op": "not_in",
+    "value": [
+     "cross-red",
+     "calendar",
+     "price-tag-paper"
+    ]
+   },
+   "same": null,
+   "replaces": [],
+   "check_first": [],
+   "check_left": [],
+   "dollars": 0.0009652,
+   "id": "r1b",
+   "note": "Please take these red crosses away, here and everywhere else. I don't want any red in it at all, the calendars and that red price tag too. If something is wrong, just show me a plain grey object.",
+   "row": "f",
+   "round": 1
+  },
+  {
+   "part": "choosing",
+   "rule": "When a moment shows one person, use the same plain grey standing man card with no face every time, never a person card that has a face or different clothes.",
+   "check": null,
+   "same": null,
+   "replaces": [],
+   "check_first": [],
+   "check_left": [],
+   "dollars": 0.0007857999999999999,
+   "id": "r1c",
+   "note": "Why is there a woman now? Before it was a man in a suit, and both have faces. When it's one person I want the same plain grey man without a face every time.",
+   "row": "r",
+   "round": 1
+  },
+  {
+   "part": "timing",
+   "rule": "A card laid on a word stays on screen until the end of the sentence that contains that word, and does not leave earlier.",
+   "check": {
+    "field": "until_sentence_end",
+    "op": "equals",
+    "value": true
+   },
+   "same": null,
+   "replaces": [],
+   "check_first": [],
+   "check_left": [],
+   "dollars": 0.0007133,
+   "id": "r1d",
+   "note": "Why is there a door at the end? I want my grey light bulb there, alone and big in the middle, and it should stay until he has finished talking. This one pops away too early.",
+   "row": "f",
+   "round": 2
+  },
+  {
+   "part": "choosing",
+   "rule": "Give a video at most two sound effects, and make them soft paper or pen sounds, not speech, booms, coin sounds, or magic sounds.",
+   "check": {
+    "count": "filled:sound",
+    "op": "max",
+    "value": 2
+   },
+   "same": null,
+   "replaces": [],
+   "check_first": [],
+   "check_left": [],
+   "dollars": 0.0007735,
+   "id": "r1e",
+   "note": "Too much noise. The talking, the boom, the coins, the magic sound, take those away. One or two soft paper or pen sounds is plenty.",
+   "row": null,
+   "round": 2
+  },
+  {
+   "part": "placing",
+   "rule": "Place every object card laid on a word in the middle column, never at the left or right side, and make it large rather than small.",
+   "check": {
+    "field": "column",
+    "op": "in",
+    "value": [
+     "middle"
+    ],
+    "where": {
+     "section": "objects"
+    }
+   },
+   "same": null,
+   "replaces": [],
+   "check_first": [],
+   "check_left": [],
+   "dollars": 0.0007564,
+   "id": "r1f",
+   "note": "The coins are too small and pushed off to the right side. Put them in the middle and make them much bigger.",
+   "row": "c",
+   "round": 2
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "approve": false,
+   "breaks": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8",
+    "T9",
+    "T10"
+   ],
+   "notes": [
+    {
+     "text": "This is way too busy, there is something popping up in every sentence, often two or three things at once. Take most of it away, leave me a handful of things, one at a time, with some empty picture in between.",
+     "row": null
+    },
+    {
+     "text": "Please take these red crosses away, here and everywhere else. I don't want any red in it at all, the calendars and that red price tag too. If something is wrong, just show me a plain grey object.",
+     "row": "f"
+    },
+    {
+     "text": "Why is there a woman now? Before it was a man in a suit, and both have faces. When it's one person I want the same plain grey man without a face every time.",
+     "row": "r"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "approve": false,
+   "breaks": [
+    "T5",
+    "T6",
+    "T7",
+    "T9",
+    "T10"
+   ],
+   "notes": [
+    {
+     "text": "Why is there a door at the end? I want my grey light bulb there, alone and big in the middle, and it should stay until he has finished talking. This one pops away too early.",
+     "row": "f"
+    },
+    {
+     "text": "Too much noise. The talking, the boom, the coins, the magic sound, take those away. One or two soft paper or pen sounds is plenty.",
+     "row": null
+    },
+    {
+     "text": "The coins are too small and pushed off to the right side. Put them in the middle and make them much bigger.",
+     "row": "c"
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "approve": false,
+   "breaks": [
+    "T9"
+   ],
+   "notes": [
+    {
+     "text": "The people are standing right in the middle, move them over to the left side.",
+     "row": "a"
+    },
+    {
+     "text": "Same here, the little team is in the middle again. Put them on the left.",
+     "row": "d"
+    },
+    {
+     "text": "The grey man is fine but why is he in the middle? He should stand on the left.",
+     "row": "e"
+    }
+   ]
+  }
+ ],
+ "first_faults": [
+  "row d (clock-face) stands only 0.5 s: too short to see",
+  "row u (cross-red) stands only 0.3 s: too short to see",
+  "row x (cross-red) stands only 0.3 s: too short to see",
+  "rows a (calendar) and b (price-tag-paper) lie on each other at the same time",
+  "rows c (clay-group-of-three) and d (clock-face) lie on each other at the same time",
+  "rows e (big-title) and f (cross-red) lie on each other at the same time",
+  "rows o (clay-group-of-three) and p (label-handwritten) lie on each other at the same time",
+  "rows r (clay-woman-casual) and s (clock-face) lie on each other at the same time",
+  "rows t (calendar) and u (cross-red) lie on each other at the same time",
+  "rows w (clay-door) and x (cross-red) lie on each other at the same time"
+ ],
+ "left": [
+  "rows e (big-title) and f (cross-red) lie on each other at the same time",
+  "rows o (clay-group-of-three) and p (label-handwritten) lie on each other at the same time"
+ ],
+ "versions": [
+  [
+   {
+    "moment": 3,
+    "card": "calendar",
+    "from_word": 1,
+    "to_word": 7,
+    "place": "top-middle",
+    "size": 0.5,
+    "sound": "sound-page-turn",
+    "section": "marks",
+    "from": 0.31,
+    "to": 2.81,
+    "word": "Tuesday",
+    "sentence": 1,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "a"
+   },
+   {
+    "moment": 7,
+    "card": "price-tag-paper",
+    "from_word": 6,
+    "to_word": 7,
+    "place": "bottom-middle",
+    "size": 0.4,
+    "sound": "sound-checkout-scan",
+    "section": "stickers",
+    "from": 2.01,
+    "to": 2.81,
+    "word": "price.",
+    "sentence": 1,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "b"
+   },
+   {
+    "moment": 8,
+    "card": "clay-group-of-three",
+    "from_word": 8,
+    "to_word": 16,
+    "place": "middle",
+    "size": 0.7,
+    "sound": "sound-group-talking",
+    "section": "objects",
+    "from": 3.16,
+    "to": 5.58,
+    "word": "Ten",
+    "sentence": 2,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "c"
+   },
+   {
+    "moment": 15,
+    "card": "clock-face",
+    "from_word": 13,
+    "to_word": 16,
+    "place": "top-middle",
+    "size": 0.25,
+    "sound": "sound-clock-ticking",
+    "section": "marks",
+    "from": 4.51,
+    "to": 5.58,
+    "word": "one",
+    "sentence": 2,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "d"
+   },
+   {
+    "moment": 21,
+    "card": "big-title",
+    "from_word": 19,
+    "to_word": 23,
+    "place": "top-middle",
+    "size": 0.75,
+    "sound": null,
+    "section": "marks",
+    "from": 6.45,
+    "to": 7.73,
+    "word": "hour",
+    "sentence": 3,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "e"
+   },
+   {
+    "moment": 21,
+    "card": "cross-red",
+    "from_word": 21,
+    "to_word": 23,
+    "place": "middle",
+    "size": 0.4,
+    "sound": "sound-pen-felt",
+    "section": "marks",
+    "from": 6.93,
+    "to": 7.73,
+    "word": "hour",
+    "sentence": 3,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "f"
+   },
+   {
+    "moment": 26,
+    "card": "counting-number",
+    "from_word": 24,
+    "to_word": 26,
+    "place": "middle",
+    "size": 0.7,
+    "sound": "sound-bass-whoom",
+    "section": "marks",
+    "from": 8.08,
+    "to": 8.81,
+    "word": "ten.",
+    "sentence": 4,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "g"
+   },
+   {
+    "moment": 30,
+    "card": "steps-list",
+    "from_word": 28,
+    "to_word": 41,
+    "place": "middle",
+    "size": 0.6,
+    "sound": "sound-pop-mouth",
+    "section": "marks",
+    "from": 9.4,
+    "to": 13.46,
+    "word": "time",
+    "sentence": 5,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "h"
+   },
+   {
+    "moment": 43,
+    "card": "clay-office-tower",
+    "from_word": 42,
+    "to_word": 52,
+    "place": "middle-left",
+    "size": 0.5,
+    "sound": "sound-dull-thud",
+    "section": "objects",
+    "from": 13.81,
+    "to": 17.17,
+    "word": "company",
+    "sentence": 6,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "i"
+   },
+   {
+    "moment": 44,
+    "card": "clay-coins",
+    "from_word": 44,
+    "to_word": 52,
+    "place": "middle-right",
+    "size": 0.45,
+    "sound": "sound-coins-floor",
+    "section": "objects",
+    "from": 14.57,
+    "to": 17.17,
+    "word": "pays",
+    "sentence": 6,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "right",
+    "id": "j"
+   },
+   {
+    "moment": 50,
+    "card": "calendar",
+    "from_word": 49,
+    "to_word": 52,
+    "place": "top-right",
+    "size": 0.3,
+    "sound": "sound-page-turn",
+    "section": "marks",
+    "from": 15.87,
+    "to": 17.17,
+    "word": "week,",
+    "sentence": 6,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "right",
+    "id": "k"
+   },
+   {
+    "moment": 54,
+    "card": "clay-man",
+    "from_word": 53,
+    "to_word": 64,
+    "place": "middle-left",
+    "size": 0.45,
+    "sound": null,
+    "section": "objects",
+    "from": 17.52,
+    "to": 21.84,
+    "word": "bosses",
+    "sentence": 7,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "l"
+   },
+   {
+    "moment": 59,
+    "card": "thought-bubble",
+    "from_word": 55,
+    "to_word": 59,
+    "place": "top-right",
+    "size": 0.45,
+    "sound": "sound-pop-mouth",
+    "section": "marks",
+    "from": 18.28,
+    "to": 19.88,
+    "word": "free,",
+    "sentence": 7,
+    "last_sentence": false,
+    "until_sentence_end": false,
+    "column": "right",
+    "id": "m"
+   },
+   {
+    "moment": 64,
+    "card": "cross-red",
+    "from_word": 60,
+    "to_word": 64,
+    "place": "top-right",
+    "size": 0.3,
+    "sound": "sound-buzz-electric",
+    "section": "marks",
+    "from": 20.0,
+    "to": 21.84,
+    "word": "bill.",
+    "sentence": 7,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "right",
+    "id": "n"
+   },
+   {
+    "moment": 67,
+    "card": "clay-group-of-three",
+    "from_word": 65,
+    "to_word": 72,
+    "place": "middle",
+    "size": 0.65,
+    "sound": "sound-magic-appear",
+    "section": "objects",
+    "from": 22.19,
+    "to": 24.93,
+    "word": "team",
+    "sentence": 8,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "o"
+   },
+   {
+    "moment": 69,
+    "card": "label-handwritten",
+    "from_word": 69,
+    "to_word": 72,
+    "place": "top-middle",
+    "size": 0.3,
+    "sound": "sound-pencil-writing",
+    "section": "marks",
+    "from": 23.3,
+    "to": 24.93,
+    "word": "Oslo",
+    "sentence": 8,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "p"
+   },
+   {
+    "moment": 74,
+    "card": "marker-drawing",
+    "from_word": 74,
+    "to_word": 79,
+    "place": "middle",
+    "size": 0.6,
+    "sound": "sound-pen-felt",
+    "section": "stickers",
+    "from": 25.59,
+    "to": 27.74,
+    "word": "wrote",
+    "sentence": 9,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "q"
+   },
+   {
+    "moment": 80,
+    "card": "clay-woman-casual",
+    "from_word": 80,
+    "to_word": 88,
+    "place": "middle-left",
+    "size": 0.45,
+    "sound": null,
+    "section": "objects",
+    "from": 28.09,
+    "to": 31.53,
+    "word": "Everybody",
+    "sentence": 10,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "r"
+   },
+   {
+    "moment": 87,
+    "card": "clock-face",
+    "from_word": 86,
+    "to_word": 88,
+    "place": "top-right",
+    "size": 0.3,
+    "sound": "sound-clock-ticking",
+    "section": "marks",
+    "from": 30.56,
+    "to": 31.53,
+    "word": "ten",
+    "sentence": 10,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "right",
+    "id": "s"
+   },
+   {
+    "moment": 91,
+    "card": "calendar",
+    "from_word": 89,
+    "to_word": 93,
+    "place": "middle",
+    "size": 0.6,
+    "sound": null,
+    "section": "marks",
+    "from": 31.88,
+    "to": 33.39,
+    "word": "half",
+    "sentence": 11,
+    "last_sentence": false,
+    "until_sentence_end": false,
+    "column": "middle",
+    "id": "t"
+   },
+   {
+    "moment": 96,
+    "card": "cross-red",
+    "from_word": 94,
+    "to_word": 96,
+    "place": "middle",
+    "size": 0.45,
+    "sound": "sound-vanish",
+    "section": "marks",
+    "from": 33.42,
+    "to": 34.6,
+    "word": "gone.",
+    "sentence": 11,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "u"
+   },
+   {
+    "moment": 102,
+    "card": "marker-drawing",
+    "from_word": 97,
+    "to_word": 108,
+    "place": "middle-left",
+    "size": 0.45,
+    "sound": "sound-pencil-writing",
+    "section": "stickers",
+    "from": 34.95,
+    "to": 38.06,
+    "word": "page,",
+    "sentence": 12,
+    "last_sentence": true,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "v"
+   },
+   {
+    "moment": 108,
+    "card": "clay-door",
+    "from_word": 103,
+    "to_word": 105,
+    "place": "middle-right",
+    "size": 0.4,
+    "sound": null,
+    "section": "objects",
+    "from": 36.5,
+    "to": 37.23,
+    "word": "room.",
+    "sentence": 12,
+    "last_sentence": true,
+    "until_sentence_end": false,
+    "column": "right",
+    "id": "w"
+   },
+   {
+    "moment": 108,
+    "card": "cross-red",
+    "from_word": 106,
+    "to_word": 108,
+    "place": "middle-right",
+    "size": 0.35,
+    "sound": "sound-door-old-close",
+    "section": "marks",
+    "from": 37.26,
+    "to": 38.06,
+    "word": "room.",
+    "sentence": 12,
+    "last_sentence": true,
+    "until_sentence_end": true,
+    "column": "right",
+    "id": "x"
+   }
+  ],
+  [
+   {
+    "moment": 8,
+    "word": "Ten",
+    "card": "clay-group-of-three",
+    "from_word": 8,
+    "to_word": 16,
+    "place": "middle",
+    "size": 0.7,
+    "sound": "sound-group-talking",
+    "section": "objects",
+    "from": 3.16,
+    "to": 5.58,
+    "sentence": 2,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "a"
+   },
+   {
+    "moment": 26,
+    "word": "ten.",
+    "card": "counting-number",
+    "from_word": 24,
+    "to_word": 26,
+    "place": "middle",
+    "size": 0.7,
+    "sound": "sound-bass-whoom",
+    "section": "marks",
+    "from": 8.08,
+    "to": 8.81,
+    "sentence": 4,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "b"
+   },
+   {
+    "moment": 44,
+    "word": "pays",
+    "card": "clay-coins",
+    "from_word": 44,
+    "to_word": 52,
+    "place": "middle-right",
+    "size": 0.45,
+    "sound": "sound-coins-floor",
+    "section": "objects",
+    "from": 14.57,
+    "to": 17.17,
+    "sentence": 6,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "right",
+    "id": "c"
+   },
+   {
+    "moment": 67,
+    "word": "team",
+    "card": "clay-group-of-three",
+    "from_word": 65,
+    "to_word": 72,
+    "place": "middle",
+    "size": 0.65,
+    "sound": "sound-magic-appear",
+    "section": "objects",
+    "from": 22.19,
+    "to": 24.93,
+    "sentence": 8,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "d"
+   },
+   {
+    "moment": 80,
+    "word": "Everybody",
+    "card": "grey-man-standing",
+    "from_word": 80,
+    "to_word": 88,
+    "place": "middle-left",
+    "size": 0.45,
+    "sound": null,
+    "section": "objects",
+    "from": 28.09,
+    "to": 31.53,
+    "sentence": 10,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "e"
+   },
+   {
+    "moment": 108,
+    "word": "room.",
+    "card": "clay-door",
+    "from_word": 103,
+    "to_word": 105,
+    "place": "middle-right",
+    "size": 0.4,
+    "sound": null,
+    "section": "objects",
+    "from": 36.5,
+    "to": 37.23,
+    "sentence": 12,
+    "last_sentence": true,
+    "until_sentence_end": false,
+    "column": "right",
+    "id": "f"
+   }
+  ],
+  [
+   {
+    "moment": 8,
+    "word": "Ten",
+    "card": "clay-group-of-three",
+    "from_word": 8,
+    "to_word": 16,
+    "place": "middle",
+    "size": 0.7,
+    "sound": null,
+    "section": "objects",
+    "from": 3.16,
+    "to": 5.58,
+    "sentence": 2,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "a"
+   },
+   {
+    "moment": 26,
+    "word": "ten.",
+    "card": "counting-number",
+    "from_word": 24,
+    "to_word": 26,
+    "place": "middle",
+    "size": 0.7,
+    "sound": "sound-pencil-writing",
+    "section": "marks",
+    "from": 8.08,
+    "to": 8.81,
+    "sentence": 4,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "b"
+   },
+   {
+    "moment": 44,
+    "word": "pays",
+    "card": "clay-coins",
+    "from_word": 44,
+    "to_word": 52,
+    "place": "middle",
+    "size": 0.8,
+    "sound": null,
+    "section": "objects",
+    "from": 14.57,
+    "to": 17.17,
+    "sentence": 6,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "c"
+   },
+   {
+    "moment": 67,
+    "word": "team",
+    "card": "clay-group-of-three",
+    "from_word": 65,
+    "to_word": 72,
+    "place": "middle",
+    "size": 0.65,
+    "sound": "sound-page-turn",
+    "section": "objects",
+    "from": 22.19,
+    "to": 24.93,
+    "sentence": 8,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "d"
+   },
+   {
+    "moment": 80,
+    "word": "Everybody",
+    "card": "grey-man-standing",
+    "from_word": 80,
+    "to_word": 88,
+    "place": "middle",
+    "size": 0.6,
+    "sound": null,
+    "section": "objects",
+    "from": 28.09,
+    "to": 31.53,
+    "sentence": 10,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "e"
+   },
+   {
+    "moment": 108,
+    "word": "room.",
+    "card": "clay-light-bulb",
+    "from_word": 103,
+    "to_word": 108,
+    "place": "middle",
+    "size": 0.8,
+    "sound": null,
+    "section": "objects",
+    "from": 36.5,
+    "to": 38.06,
+    "sentence": 12,
+    "last_sentence": true,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "f"
+   }
+  ]
+ ],
+ "coverage_shelf": 0.0
+}

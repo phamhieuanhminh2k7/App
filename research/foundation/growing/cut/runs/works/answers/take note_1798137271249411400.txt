@@ -1,0 +1,1 @@
+{"part":"edges","rule":"End each cut on the line that states the story's key fact or figure, and drop everything the speaker says after it, even if they keep talking.","same_as":6,"check":null}

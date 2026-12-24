@@ -1,0 +1,1 @@
+{"part":"drawing","rule":"Draw every sign and its lettering in natural, undistorted proportions, never stretched or squashed, so the letters keep their normal width and nothing looks broken.","check":null,"already":false}

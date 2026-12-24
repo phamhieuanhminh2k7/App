@@ -1,0 +1,1 @@
+{"part":"timing","rule":"Keep every piece on screen long enough to feel calm: no piece should stay for less than the shortest comparable piece in the video, so none is cut short.","check":{"length":["from","to"],"op":"min","value":4.79,"where":null},"already":false}

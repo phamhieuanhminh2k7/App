@@ -1,0 +1,78 @@
+work 2 round 0: approve False 
+     [b] the card has a face, eyes and a smile. no faces please, just a plain card 
+     [d] the ending is a new card i've never seen, squeezed in above the jar. end on the three boxes from the start, come back changed, and on their own once the jar is gone 
+     [c] too many words on the receipt, '53 bucks Ã— 12 months' is a whole line to read. keep it to a couple of words, like just the bucks
+work 2 round 1: approve True
+== work 2: $0.520 (make 0.385, notes 0.133) judge $0.046  clock 227 s  coverage 20%  notes 3  new ['charges', 'paycard', 'keepjar']  library 5
+work 3 round 0: approve False 
+     [c] "20 bucks a week" on the jar is too wordy, make it shorter 
+     [b] the "a year later" calendar pokes up too high, i need the top free for my title, push everything down a bit 
+     [d] same with the "next tuesday" sign, and the tuesday one at the start, they sit too high, bring them lower
+work 3 round 1: approve True
+== work 3: $0.460 (make 0.401, notes 0.058) judge $0.048  clock 269 s  coverage 0%  notes 3  new ['carfix', 'debtcard', 'weekjar']  library 8
+work 4 round 0: approve False 
+     [e] the end should be the same two packs from the start come back, with the answer on them now. this is a different looking box, feels like another video 
+     [e] 1.17 bucks per 100 g is too fiddly and too many words, no cents please. just say something short like "costs more" 
+     [d] the little label under the small box is so tiny nobody can read it, and that's the whole point of the video. make it big and just a couple of words
+work 4 round 1: approve False 
+     [c] the big box bit on the jar comes in right at the end and is gone before i can read it, too much happening at once. give it time and keep it calm 
+     [c] the little dashes under "big box" are tiny and i don't get what they mean. just let the jar fill up more for the big one and make the words big
+work 4 round 2: approve False 
+     [c] still too much going on at the end of the jar bit. the "small wins" sign pops up while the jar says "costs more", so i don't know which one to read. drop the sign and just let the full jar sit there calmly 
+     [c] the "small wins" sign looks squashed, the letters are all stretched wide and it looks broken 
+     [b] the price tags cover the boxes and with the grams and the names it's all piled up, the big box is half hidden. take the prices away when the grams come so i see one thing at a time
+== work 4: $0.728 (make 0.306, notes 0.416) judge $0.076  clock 443 s  coverage 25%  notes 8  new ['packpair']  library 11
+work 5 round 0: approve False 
+     [d] the card at the end looks broken, the bottom sags like it's melting and the interest tag is jammed onto it. it says turn the card over, so just show me the card flipped with the rate on it 
+     [b] when the 25 splits, the pieces slide off to the sides and almost touch the edges, looks lopsided. keep them together so i can see it's one payment cut in two
+work 5 round 1: approve True
+== work 5: $0.340 (make 0.195, notes 0.129) judge $0.049  clock 301 s  coverage 0%  notes 2  new ['paysplit', 'twobars', 'flipcard']  library 12
+work 6 round 0: approve False 
+     [e] the paid suitcase at the end is gone too fast, let it stay longer so i can take it in calmly 
+     [b] those two boxes filling up don't look like my savings, money put aside should be a glass jar like the one later 
+     [d] too many words on the jar, '25 bucks a week' plus another label on top. keep it to a few words
+work 6 round 1: approve False 
+     [e] the paid suitcase at the end is still gone too fast, i asked for this already. let it stay as long as the other things so i can take it in calmly 
+     [c] still a bit too many words on the orange card, '25 bucks a week'. make it shorter, like you did on the jar
+work 6 round 2: approve True
+== work 6: $0.484 (make 0.257, notes 0.183) judge $0.072  clock 578 s  coverage 40%  notes 5  new ['tripcase', 'swapfor']  library 15
+work 7 round 0: approve False 
+     [d] when it says what is left over is what you really keep, I just see the paper list and then an empty screen. show the money you keep there, as a glass jar with a bit left in it 
+     [b] 90 and 120 of what? write it like 90 bucks, 120 bucks. same for the 250 on the car and the 540 and 250 over the bars
+work 7 round 1: approve False 
+     [e] the jar comes too early, while it still says write the whole list, and when it says what is left over the screen is empty. keep the jar there for those words 
+     [e] the jar just looks empty almost the whole time, the bit of money only comes right before it goes away. let me see it fill a little and stay 
+     [f] the car is already back while it still says what you really keep. bring it in when it says look at the car again, and leave a little breath of empty screen before it
+work 7 round 2: approve False 
+     [f] the car at the end is gone almost as soon as it's back, feels rushed. let it stay calmly for a good few seconds so i can really look at it again 
+     [b] the screen goes empty while it still says parking, eighty more. keep the list there until that's said, the last card barely gets time to be read
+== work 7: $0.451 (make 0.192, notes 0.188) judge $0.079  clock 319 s  coverage 60%  notes 7  new ['carsign']  library 17
+work 8 round 0: approve False 
+     [d] the ten years bit is gone before i can even read it, and that's the whole point of the video. let it stay a good while longer 
+     [a] the first jars go away too fast, feels rushed. keep them on longer so it starts calm
+work 8 round 1: approve False 
+     [e] the ending is over too quick, the jars and the calendar are barely there and it's done. let it sit longer so it ends calm 
+     [b] the bars come in right on top of the first jars leaving, no breath in between. leave it empty a little longer there like you do in the other places
+work 8 round 2: approve False 
+     [d] the ten years picture is gone almost as soon as it shows up, and that's the whole point of the video. let it stay longer so i can take it in calmly like the others
+== work 8: $0.415 (make 0.274, notes 0.083) judge $0.060  clock 248 s  coverage 0%  notes 5  new ['twojars', 'agelanes']  library 18
+work 9 round 0: approve False 
+     [c] the calendar and then the jar go by too fast, i barely get to look at them. let each one stay longer, keep it calm 
+     [b] the receipt hangs too high, right up against where my title goes. put it down low like the jacket 
+     [c] DAY 3 is shouting in capitals, make it small letters like the rest. and it's too many words on the calendar
+work 9 round 1: approve False 
+     [e] the jacket coming back at the end is gone too quickly, i barely get to read the tag. let it stay longer, nice and calm like the others 
+     [b] too many words on the receipt, keep it to just a couple
+work 9 round 2: approve False
+== work 9: $0.644 (make 0.437, notes 0.150) judge $0.051  clock 472 s  coverage 40%  notes 5  new ['saletag', 'waitdays']  library 20
+Traceback (most recent call last):
+  File "C:\Users\Quan\OneDrive\Ta\u0300i liê\u0323u\Claude\App\research\foundation\growing\draw\works.py", line 70, in <module>
+    for n in range(a, b + 1): one(str(n), range(1, n))
+                              ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Quan\OneDrive\Ta\u0300i liê\u0323u\Claude\App\research\foundation\growing\draw\works.py", line 26, in one
+    out = out or n; run = f"{RUN}/{out}"; inp = INPUTS[n]; st = Store(ids); t0 = time.time(); m = given or make(run, inp, st); rows = m["rows"]
+                                                                                                           ~~~~^^^^^^^^^^^^^^
+  File "C:\Users\Quan\OneDrive\Ta\u0300i liê\u0323u\Claude\App\research\foundation\growing\draw\works.py", line 22, in make
+    a = ask_json(run, "plan", model, plan_prompt(inp, st), plan_check(inp, st)); v = a["value"]; rows = clean(v["rows"]); new = newdict(v.get("new")); new = {i: c for i, c in new.items() if any(r["piece"] == i for r in rows)}
+                                                                                                              ~^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable

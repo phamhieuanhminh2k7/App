@@ -1,0 +1,1 @@
+{"rows":[{"id":"a","piece":"cup","shows":"Seller's price tag: 250 a month"},{"id":"b","piece":"receipt","shows":"Insurance, fuel, repairs added up"},{"id":"c","piece":"cup","shows":"Real price 540: over twice the sticker"},{"id":"e","piece":"paysplit","shows":"Left over each month is what you keep"},{"id":"f","piece":"cup","shows":"Opening cup back, shrugged: the real cost"}]}

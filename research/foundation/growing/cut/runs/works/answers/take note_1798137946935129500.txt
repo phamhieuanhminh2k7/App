@@ -1,0 +1,1 @@
+{"part":"order","rule":"Before any line that relies on a source, document, or object the speaker used to get a detail, keep the earlier line that introduces that source, and trim other lines so the total length stays the same or shorter.","same_as":null,"check":null}

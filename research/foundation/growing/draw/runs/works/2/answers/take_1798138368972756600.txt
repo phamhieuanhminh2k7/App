@@ -1,0 +1,1 @@
+{"part":"inputs","rule":"Keep each line of writing on a piece to a couple of words at most, such as just the amount in bucks, never a whole line or a spelled-out calculation to read.","check":{"field":"text_words","op":"max","value":2,"where":null},"already":true}

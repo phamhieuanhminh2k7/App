@@ -1,0 +1,8 @@
+```json
+[
+{"moment": 12, "word": "idea", "card": "grey-light-bulb", "from_word": 11, "to_word": 14, "place": "middle", "size": 0.75, "sound": null},
+{"moment": 21, "word": "room,", "card": "grey-desk-with-computer", "from_word": 20, "to_word": 25, "place": "middle", "size": 0.6, "sound": null},
+{"moment": 27, "word": "two", "card": "counting-number", "from_word": 28, "to_word": 29, "place": "middle", "size": 0.7, "sound": "sound-page-turn"},
+{"moment": 92, "word": "door", "card": "grey-light-bulb", "from_word": 91, "to_word": 100, "place": "middle", "size": 0.75, "sound": null}
+]
+```

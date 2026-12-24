@@ -1,0 +1,1 @@
+[{"part": "timing", "rule": "Before the closing card, grey-light-bulb, the picture stays empty for at least one second after the previous card has left.", "check": {"gap": ["from", "to"], "op": "min", "value": 1.0}, "same": null, "replaces": []}]

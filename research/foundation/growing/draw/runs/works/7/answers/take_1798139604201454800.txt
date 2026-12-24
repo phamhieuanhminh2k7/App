@@ -1,0 +1,1 @@
+{"part":"timing","rule":"Keep a picture that lists items on screen until the voice has finished saying the last item and its amount, long enough for that last entry to be read, so the screen never goes empty while the list is still being spoken.","check":null,"already":true}

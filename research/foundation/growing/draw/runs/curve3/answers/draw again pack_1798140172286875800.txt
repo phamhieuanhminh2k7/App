@@ -1,0 +1,155 @@
+=== pack
+KINDS["pack"] = (function(){
+  const names = ["pair", "labelled", "verdict"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.95 : /[ilIj.,:;'!| ]/.test(ch) ? 0.33 : /[A-Z]/.test(ch) ? 0.75 : 0.62), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 2);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)), high: lines.length * z * 1.1 };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const num = v => {
+    const m = String(v == null ? "" : v).replace(/,/g, "").match(/\d+(\.\d+)?/);
+    return m ? parseFloat(m[0]) : NaN;
+  };
+  const unit = (price, size) => num(price) / num(size);
+  // widest single word at the smallest allowed size, plus padding: the tag must never be narrower than this
+  const need = (text, pad) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    return Math.max(0, ...words.map(t => em(t) * 40)) + pad;
+  };
+
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2, s = clamp(p.s, 0, 2);
+    const slide = ease(ramp(s, 0, 0.45)), drop = ease(ramp(s, 0.4, 0.9));
+    const tagA = ramp(s, 0.4, 0.6), stamp = ramp(s, 1.4, 1.9);
+    const bottom = T + h * 0.8;
+    const bigWins = unit(p.big_price, p.big_size) < unit(p.small_price, p.small_size);
+
+    // cap = largest tag width as a share of the slot width; small tag leans left, big tag right, so they never touch
+    const piece = (cx, bw, bh, dir, cap, price, size, won) => {
+      const x = p.x + cx * w + dir * w * 0.1 * (1 - slide);
+      const top = bottom - bh;
+      const tw = clamp(Math.max(bw * 0.78, need(price, 74), need(size, 50)), 0, cap * w);
+      const pf = wrap(price, Math.min(150, h * 0.1), tw - 74, h * 0.09);
+      const sf = wrap(size, Math.min(110, h * 0.07), tw - 50, h * 0.07);
+      const ph = Math.max(110, pf.high + 40), sh = Math.max(92, sf.high + 36);
+      const py = top + bh * 0.1 - h * 0.18 * (1 - drop);
+      const sy = py + ph + 22;
+      const r = Math.min(80, bw * 0.22);
+      const by = bottom - r - 30;
+      return {
+        x, top, left: x - bw / 2, bw, bh, bottom,
+        price: { f: pf, x, y: py, w: tw, h: ph, tx: x + 22, a: tagA, kind: "price" },
+        size: { f: sf, x, y: sy, w: tw, h: sh, tx: x + 11, a: tagA, kind: "size" },
+        badge: { x, y: by, r, k: lerp(1.5, 1, ease(stamp)), a: stamp, mark: won ? "check" : "dash" }
+      };
+    };
+
+    const small = piece(-0.21, w * 0.32, h * 0.42, -1, 0.4, p.small_price, p.small_size, !bigWins);
+    const big = piece(0.19, w * 0.36, h * 0.6, 1, 0.38, p.big_price, p.big_size, bigWins);
+    return { s, small, big };
+  };
+
+  const sticker = (c, col, fill, path) => {
+    c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; path(); c.stroke();
+    c.fillStyle = fill; path(); c.fill();
+  };
+
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      c.save();
+      c.setLineDash([]); c.lineCap = "round"; c.lineJoin = "round";
+
+      for (const b of [g.small, g.big]) {
+        sticker(c, col, col.second, () => { c.beginPath(); c.roundRect(b.left, b.top, b.bw, b.bh, 22); });
+      }
+
+      for (const b of [g.small, g.big]) {
+        for (const q of [b.price, b.size]) {
+          if (q.a <= 0) continue;
+          c.save(); c.globalAlpha *= q.a;
+          sticker(c, col, col.paper, () => { c.beginPath(); c.roundRect(q.x - q.w / 2, q.y, q.w, q.h, 22); });
+          if (q.kind === "price") {
+            c.fillStyle = col.accent; c.beginPath(); c.arc(q.x - q.w / 2 + 34, q.y + q.h / 2, 14, 0, Math.PI * 2); c.fill();
+          } else {
+            c.fillStyle = col.accent; c.fillRect(q.x - q.w / 2 + 14, q.y + 14, 10, q.h - 28);
+          }
+          c.fillStyle = col.ink; write(c, q.f, q.tx, q.y + q.h / 2);
+          c.restore();
+        }
+      }
+
+      for (const b of [g.small, g.big]) {
+        const k = b.badge;
+        if (k.a <= 0) continue;
+        c.save(); c.globalAlpha *= k.a;
+        c.translate(k.x, k.y); c.scale(k.k, k.k);
+        sticker(c, col, col.accent, () => { c.beginPath(); c.arc(0, 0, k.r, 0, Math.PI * 2); });
+        c.strokeStyle = col.paper; c.lineWidth = k.r * 0.3; c.lineCap = "round"; c.lineJoin = "round";
+        c.beginPath();
+        if (k.mark === "check") {
+          c.moveTo(-k.r * 0.5, 0); c.lineTo(-k.r * 0.12, k.r * 0.38); c.lineTo(k.r * 0.5, -k.r * 0.34);
+        } else {
+          c.moveTo(-k.r * 0.5, 0); c.lineTo(k.r * 0.5, 0);
+        }
+        c.stroke();
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = (a, b, d, e) => {
+        x0 = Math.min(x0, a - EDGE); y0 = Math.min(y0, b - EDGE);
+        x1 = Math.max(x1, d + EDGE); y1 = Math.max(y1, e + EDGE);
+      };
+      for (const b of [g.small, g.big]) {
+        add(b.left, b.top, b.left + b.bw, b.bottom);
+        for (const q of [b.price, b.size]) {
+          if (q.a > 0) add(q.x - q.w / 2, q.y, q.x + q.w / 2, q.y + q.h);
+        }
+        const k = b.badge;
+        if (k.a > 0) add(k.x - k.r * k.k, k.y - k.r * k.k, k.x + k.r * k.k, k.y + k.r * k.k);
+      }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      const st = names[Math.round(clamp(p.s, 0, 2))];
+      return {
+        state: st,
+        anchors: {
+          small_box: [g.small.x, g.small.top + g.small.bh / 2],
+          big_box: [g.big.x, g.big.top + g.big.bh / 2],
+          small_price: [g.small.price.x, g.small.price.y + g.small.price.h / 2],
+          small_size: [g.small.size.x, g.small.size.y + g.small.size.h / 2],
+          big_price: [g.big.price.x, g.big.price.y + g.big.price.h / 2],
+          big_size: [g.big.size.x, g.big.size.y + g.big.size.h / 2],
+          small_badge: [g.small.badge.x, g.small.badge.y],
+          big_badge: [g.big.badge.x, g.big.badge.y]
+        }
+      };
+    }
+  };
+})();

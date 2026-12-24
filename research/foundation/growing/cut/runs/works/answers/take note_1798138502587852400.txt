@@ -1,0 +1,1 @@
+{"part":"sentences","rule":"Keep each cut at 42 seconds or under, and when trimming, remove the procedural steps in the middle of the story before any line that sets up the story or delivers its payoff.","same_as":22,"check":{"sum":["from","to"],"op":"max","value":42}}

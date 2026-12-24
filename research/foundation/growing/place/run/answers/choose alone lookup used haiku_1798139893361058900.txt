@@ -1,0 +1,5 @@
+```json
+[{"moment": 27, "card": "counting-number", "sound": "sound-page-turn"}, {"moment": 60, "card": "grey-man-standing", "sound": null}, {"moment": 82, "card": "clay-door", "sound": null}, {"moment": 93, "card": "two-pictures", "sound": null}]
+```
+
+The client's rules require the last card of every video to be grey-light-bulb, but grey-light-bulb is not among the cards found for moment 93. I used two-pictures, the closest fit for "a choice," so this rule is not met.

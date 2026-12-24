@@ -1,0 +1,1 @@
+{"needed":"He refused the counter guy's offer to check his cut list, all 212 pieces came out less than half the needed length because he mixed up inches and centimeters, and the ending is $2,340 for wood he couldn't use.","runs":[{"from":451,"to":451,"role":"hook"},{"from":456,"to":460,"role":"turn"},{"from":466,"to":468,"role":"turn"},{"from":478,"to":479,"role":"payoff"}]}

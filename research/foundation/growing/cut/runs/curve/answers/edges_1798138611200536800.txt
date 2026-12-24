@@ -1,0 +1,1 @@
+{"a":{"begins":"I set up at","ends":"all of that"},"b":{"begins":"Nobody stopped. I","ends":"didn't get it"},"c":{"begins":"And? And it","ends":"price per gram"},"d":{"begins":"it looked like","ends":"no. Oh, yes."},"e":{"begins":"And the next","ends":"people who stopped"}}

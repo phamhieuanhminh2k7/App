@@ -1,0 +1,12 @@
+02:04:03 built data in 39 s, $0.186 ['writer', 'drawer']
+02:05:08 built talk in 62 s, $0.184 ['chooser', 'drawer']
+02:08:23   [running, 0 credits] writer.0 working 0 
+02:08:27   [running, 0 credits] eyes.0 working 0 Looks at daniel talking to camera.webm
+02:08:28   [running, 0 credits] eyes.0 working 0 Waits for its turn: hearing the words of a reference is at work since 01:57
+02:08:37   [running, 19 credits] writer.0 working 19 
+02:08:47   [running, 42 credits] writer.0 working 42 
+02:08:49   approved (STAND-IN): script
+02:08:50   [running, 48 credits] clock.0 working 0 
+02:08:51   [running, 48 credits] drawer.0 working 0 
+02:08:54   [running, 87 credits] drawer.0 working 39 
+02:10:50   [running, 0 credits] eyes.0 working 0 Looks at daniel talking to camera.webm

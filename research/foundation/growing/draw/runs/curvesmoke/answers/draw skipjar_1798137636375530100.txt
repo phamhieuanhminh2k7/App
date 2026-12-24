@@ -1,0 +1,139 @@
+=== skipjar
+KINDS["skipjar"] = (function(){
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+  const names = ["row", "crossed", "saving", "filling", "saved"];
+  let mctx = null;
+  const tw = (font, t) => { if (!mctx) mctx = document.createElement("canvas").getContext("2d"); mctx.font = font; return mctx.measureText(t).width; };
+  const wrap = (font, text, maxW) => {
+    const words = text.split(/\s+/).filter(Boolean), lines = []; let cur = "";
+    for (const w of words) {
+      const t = cur ? cur + " " + w : w;
+      if (cur && tw(font, t) > maxW) { lines.push(cur); cur = w; } else cur = t;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  };
+  const layoutBlock = (text, maxW, maxH, maxSize) => {
+    text = String(text || "");
+    let size = 40;
+    for (let s = maxSize; s >= 40; s -= 4) {
+      const f = "bold " + s + "px Arial", ls = wrap(f, text, maxW);
+      if (ls.length * s * 1.15 <= maxH && ls.every(l => tw(f, l) <= maxW)) { size = s; break; }
+    }
+    const font = "bold " + size + "px Arial", lines = wrap(font, text, maxW), lh = size * 1.15;
+    return { font, lines, lh, mw: Math.max(0, ...lines.map(l => tw(font, l))), hh: lines.length * lh };
+  };
+  const drawBlock = (c, L, cx, cy, colour) => {
+    c.font = L.font; c.fillStyle = colour; c.textAlign = "center"; c.textBaseline = "middle";
+    L.lines.forEach((t, i) => c.fillText(t, cx, cy + (i - (L.lines.length - 1) / 2) * L.lh));
+  };
+  const geo = p => {
+    const W = p.w, H = p.h;
+    const count = Math.max(1, Math.round(p.count || 1));
+    const skip = clamp(Math.round(p.skip || 0), 0, count);
+    const cw = Math.min(W * 0.9 / count, 170), ch = cw * 0.95, rowY = p.y - H * 0.2;
+    const cupX = i => p.x - cw * count / 2 + cw * (i + 0.5);
+    const jar = { cx: p.x + W * 0.24, w: 260, bodyTop: p.y - H * 0.02, bodyBot: p.y + H * 0.34, neckH: 60 };
+    const cal = { cx: p.x - W * 0.24, cy: p.y + H * 0.12, w: 280, h: 250 };
+    const head = layoutBlock(p.period, W * 0.9, H * 0.12, 90);
+    const total = layoutBlock(p.total, W * 0.9, H * 0.1, 100);
+    return { count, skip, cw, ch, rowY, cupX, jar, cal, head, total };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, s = p.s;
+      const cross = ease(s), morph = ease(s - 1), drop = clamp(s - 2, 0, 1);
+      const fill = ease((s - 2) / 2), flip = ease(s - 2), pop = ease((s - 3.5) * 2);
+      c.save();
+      // header: the period of the row
+      drawBlock(c, g.head, p.x, p.y - p.h * 0.42, col.paper);
+      // cups row; the last `skip` cups are the skipped ones
+      for (let i = 0; i < g.count; i++) {
+        const cx = g.cupX(i), skipped = i >= g.count - g.skip;
+        const a = skipped ? 1 - morph : 1;
+        if (a <= 0.001) continue;
+        const top = g.rowY - g.ch / 2, bot = g.rowY + g.ch / 2;
+        const tw2 = g.cw * 0.82, bw2 = g.cw * 0.6;
+        c.save(); c.globalAlpha *= a;
+        c.fillStyle = col.paper; c.beginPath();
+        c.moveTo(cx - tw2 / 2, top); c.lineTo(cx + tw2 / 2, top);
+        c.lineTo(cx + bw2 / 2, bot); c.lineTo(cx - bw2 / 2, bot);
+        c.closePath(); c.fill();
+        c.strokeStyle = col.ink; c.lineWidth = Math.max(4, g.cw * 0.05);
+        c.beginPath(); c.moveTo(cx - tw2 * 0.4, top + g.ch * 0.16); c.lineTo(cx + tw2 * 0.4, top + g.ch * 0.16); c.stroke();
+        if (skipped && cross > 0) {
+          c.strokeStyle = col.accent; c.lineWidth = Math.max(8, g.cw * 0.07); c.lineCap = "round";
+          const x0 = cx - tw2 * 0.42, x1 = cx + tw2 * 0.42, y0 = top + g.ch * 0.1, y1 = bot - g.ch * 0.1;
+          c.beginPath(); c.moveTo(x0, y0); c.lineTo(lerp(x0, x1, cross), lerp(y0, y1, cross)); c.stroke();
+          c.beginPath(); c.moveTo(x1, y0); c.lineTo(lerp(x1, x0, cross), lerp(y0, y1, cross)); c.stroke();
+        }
+        c.restore();
+      }
+      // coins: cups turn into coins, then drop into the jar
+      const J = g.jar, jMouth = J.bodyTop - J.neckH * 0.5;
+      for (let i = 0; i < g.skip; i++) {
+        const stag = g.skip > 1 ? i / (g.skip - 1) : 0;
+        const local = clamp((drop - stag * 0.5) / 0.5, 0, 1);
+        const a = morph * (1 - clamp((local - 0.7) / 0.3, 0, 1));
+        if (a <= 0.001) continue;
+        const x0 = g.cupX(g.count - g.skip + i);
+        const x = lerp(x0, J.cx, ease(local)), y = lerp(g.rowY, jMouth, local * local), r = g.cw * 0.28;
+        c.save(); c.globalAlpha *= a;
+        c.fillStyle = col.third; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = col.ink; c.lineWidth = Math.max(4, r * 0.2); c.stroke();
+        c.restore();
+      }
+      // jar: liquid level rises, then glass outline
+      const bodyH = J.bodyBot - J.bodyTop, jx0 = J.cx - J.w / 2;
+      if (fill > 0) {
+        const liq = (bodyH - 20) * 0.8 * fill;
+        c.fillStyle = col.second;
+        c.fillRect(jx0 + 10, J.bodyBot - 10 - liq, J.w - 20, liq);
+      }
+      c.strokeStyle = col.paper; c.lineWidth = 10;
+      c.beginPath(); c.roundRect(jx0, J.bodyTop, J.w, bodyH, 40); c.stroke();
+      c.beginPath(); c.roundRect(J.cx - J.w * 0.3, J.bodyTop - J.neckH, J.w * 0.6, J.neckH + 10, 12); c.stroke();
+      // calendar: page flips from the period to the deadline
+      const C = g.cal, sy = Math.max(0.02, Math.abs(Math.cos(flip * Math.PI)));
+      c.save(); c.translate(C.cx, C.cy); c.scale(1, sy);
+      c.fillStyle = col.paper; c.beginPath(); c.roundRect(-C.w / 2, -C.h / 2, C.w, C.h, 24); c.fill();
+      c.fillStyle = col.accent; c.fillRect(-C.w / 2, -C.h / 2, C.w, C.h * 0.2);
+      const pageText = flip < 0.5 ? p.period : p.deadline;
+      drawBlock(c, layoutBlock(pageText, C.w * 0.84, C.h * 0.6, 80), 0, C.h * 0.1, col.ink);
+      c.restore();
+      // amount: pops in once the jar is full
+      if (pop > 0) {
+        const sc = 0.6 + 0.4 * pop;
+        c.save(); c.globalAlpha *= pop;
+        c.translate(p.x, p.y + p.h * 0.44); c.scale(sc, sc);
+        drawBlock(c, g.total, 0, 0, col.accent);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), H = p.h, J = g.jar, C = g.cal;
+      const yHead = p.y - H * 0.42, yTot = p.y + H * 0.44;
+      const parts = [
+        [p.x - g.head.mw / 2, yHead - g.head.hh / 2, p.x + g.head.mw / 2, yHead + g.head.hh / 2],
+        [g.cupX(0) - g.cw / 2, g.rowY - g.ch / 2, g.cupX(g.count - 1) + g.cw / 2, g.rowY + g.ch / 2],
+        [J.cx - J.w / 2, J.bodyTop - J.neckH, J.cx + J.w / 2, J.bodyBot],
+        [C.cx - C.w / 2, C.cy - C.h / 2, C.cx + C.w / 2, C.cy + C.h / 2],
+        [p.x - g.total.mw / 2, yTot - g.total.hh / 2, p.x + g.total.mw / 2, yTot + g.total.hh / 2]
+      ];
+      return [
+        Math.min(...parts.map(r => r[0])), Math.min(...parts.map(r => r[1])),
+        Math.max(...parts.map(r => r[2])), Math.max(...parts.map(r => r[3]))
+      ];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(clamp(p.s, 0, 4))],
+        anchors: { jar: [g.jar.cx, g.jar.bodyTop - g.jar.neckH], row: [p.x, g.rowY] }
+      };
+    }
+  };
+})();

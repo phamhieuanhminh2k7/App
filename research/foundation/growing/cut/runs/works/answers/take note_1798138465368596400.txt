@@ -1,0 +1,1 @@
+{"part":"sentences","rule":"Drop any line that reveals the story's outcome before the event itself has played out, so the payoff is delivered only when the event lands on screen.","same_as":null,"check":null}

@@ -1,0 +1,1 @@
+{"story":{"id":"small error big loss","what":"A minor mistake in a written instruction causes a large, costly failure that could have been prevented."},"pieces":[{"row":"a","id":"vivid collapse image","what":"A concrete comparison makes a sudden failure easy to picture."}]}

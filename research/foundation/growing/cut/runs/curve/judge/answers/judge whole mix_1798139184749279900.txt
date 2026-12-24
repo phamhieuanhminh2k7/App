@@ -1,0 +1,1 @@
+{"winner":"two","one_breaks":["opens on an unnamed \"it\", not a concrete thing","\"something dumb\" hints at the outcome early"],"two_breaks":["number is not at the very end; a comment follows it"],"one_approve":false,"two_approve":true,"why":"Two opens on the red pharmacy sign and has her admit leaving out the A; One never says what \"it\" is, so strangers start lost."}

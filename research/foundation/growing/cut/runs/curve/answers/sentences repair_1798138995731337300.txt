@@ -1,0 +1,1 @@
+{"needed":"A sign-maker left her own pharmacy sign plugged in overnight, the owner's cousin saw it spelled 'Pharmcy' with the second A missing, and the remake cost $1,340 and eleven days.","runs":[{"from":734,"to":739,"role":"setup"},{"from":751,"to":759,"role":"turn"},{"from":764,"to":764,"role":"payoff"}]}

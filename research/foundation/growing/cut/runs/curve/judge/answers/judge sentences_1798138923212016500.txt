@@ -1,0 +1,1 @@
+{"winner":"two","one_breaks":["piece b begins on filler \"So\"","opens on teaching background, not a small concrete thing","\"they cut it\" is unclear to a stranger"],"two_breaks":[],"one_approve":false,"two_approve":true,"why":"Two opens at the kitchen table, runs long and clean, and ends on the number. One opens on abstract background and starts a piece with \"So\"."}

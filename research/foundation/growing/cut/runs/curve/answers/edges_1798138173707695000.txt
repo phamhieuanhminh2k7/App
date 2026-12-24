@@ -1,0 +1,1 @@
+{"a":{"begins":"there's a car","ends":"I stopped walking"},"b":{"begins":"The first loaves","ends":"the back step"},"c":{"begins":"He didn't get","ends":"it was hot"},"d":{"begins":"He was the","ends":"was the one"},"e":{"begins":"He filled the","ends":"before my shift"},"f":{"begins":"I told him","ends":"needed more honey"}}

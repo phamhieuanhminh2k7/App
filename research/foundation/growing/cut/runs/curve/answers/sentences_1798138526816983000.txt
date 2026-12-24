@@ -1,0 +1,1 @@
+{"needed":"A guest drove his prized breeding snails to a restaurant, put them in an unlabeled crate by mistake, and the cook served all eighty-six in garlic butter.","runs":[{"from":580,"to":580,"role":"setup"},{"from":594,"to":603,"role":"turn"},{"from":606,"to":616,"role":"payoff"}]}

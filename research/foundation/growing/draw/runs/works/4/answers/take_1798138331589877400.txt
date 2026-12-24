@@ -1,0 +1,1 @@
+{"part":"inputs","rule":"A jar piece carries no separate written sign or verdict beside it; the jar and its fill stay on screen alone, so only one reading is ever offered at a time.","check":null,"already":false}

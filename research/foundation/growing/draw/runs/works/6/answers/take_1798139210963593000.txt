@@ -1,0 +1,1 @@
+{"part":"timing","rule":"Keep the closing picture on screen at least as long as the other pieces, so the viewer can take in the outcome calmly before the video ends.","check":{"length":["from","to"],"op":"min","value":4.51,"where":null},"already":true}

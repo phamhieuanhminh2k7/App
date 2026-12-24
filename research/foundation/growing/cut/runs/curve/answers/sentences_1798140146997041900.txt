@@ -1,0 +1,1 @@
+{"needed":"A baker modelled a bride's family chapel in sponge without visiting it, so it had a spire that lightning took down in 1987, the grandmother noticed, and the baker refunded the full £680.","runs":[{"from":211,"to":212,"role":"hook"},{"from":497,"to":500,"role":"setup"},{"from":509,"to":513,"role":"turn"},{"from":527,"to":528,"role":"payoff"}]}

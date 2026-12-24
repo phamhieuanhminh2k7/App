@@ -1,0 +1,1 @@
+{"part":"timing","rule":"Once a picture has reached its end state and shows its message, don't pop up another sign or extra words on it; let the finished picture sit there calmly so there is only one thing to read.","check":null,"already":false}

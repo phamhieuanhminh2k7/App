@@ -1,0 +1,1 @@
+{"winner":"one","one_breaks":[],"two_breaks":["runs about 44 seconds, over his 42-second limit"],"one_approve":true,"two_approve":false,"why":"Same story, order, host line and ending; two only adds \"I built it from that\", which pushes it past the 42 seconds he minds."}

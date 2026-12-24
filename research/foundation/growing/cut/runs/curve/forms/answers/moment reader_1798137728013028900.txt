@@ -1,0 +1,17 @@
+[
+{"story":"Wife texts during the talk; guest checks the phone and says it can wait.","whose":"somebody else","begun_here":true,"ended_here":true,"from":262,"to":267},
+{"story":"Guest realizes his bench was designed for upright sitters, ignoring people who lean back, which is most sauna users.","whose":"own mistake","begun_here":false,"ended_here":true,"from":270,"to":273},
+{"story":"Guest puts off describing what he did when the first board came off the truck, and turns to the trailer hitch instead.","whose":"own mistake","begun_here":true,"ended_here":false,"from":277,"to":284},
+{"story":"Guest pays $75 for a finish-line vendor spot, planning twelve fifteen-minute sessions for the first day.","whose":"own mistake","begun_here":true,"ended_here":false,"from":286,"to":292},
+{"story":"Guest tows the trailer out at 4:30 to heat the stones, setting up towels, a table, and a 'Recover Here' sign.","whose":"how a thing is done","begun_here":true,"ended_here":true,"from":294,"to":300},
+{"story":"First runner arrives soaked around 8:40 in cold rain and asks if the sauna is open, then says he needs to lie down.","whose":"somebody else","begun_here":true,"ended_here":true,"from":304,"to":334},
+{"story":"Waterproof clipboard turns to pulp by 9:15, so guest writes sign-up names on wet paper.","whose":"own mistake","begun_here":true,"ended_here":true,"from":320,"to":325},
+{"story":"Sauna door latch sticks in the cold, and guest wrestles with it while hearing a line form outside.","whose":"danger","begun_here":true,"ended_here":true,"from":335,"to":342},
+{"story":"Six people are already lined up at nine in the rain; sister, who saw the post, texts asking if he is okay.","whose":"somebody else","begun_here":true,"ended_here":true,"from":343,"to":362},
+{"story":"Guest must decide whether he is running a business or letting the first runner lie down in the trailer.","whose":"somebody else","begun_here":true,"ended_here":false,"from":366,"to":378},
+{"story":"Highway 61 bridge has almost no shoulder; a 3,500-pound loaded trailer on gravel at 55 mph is dangerous.","whose":"danger","begun_here":true,"ended_here":true,"from":383,"to":390},
+{"story":"County road has wide shoulders but no fuel for 110 miles; the Pell Crossing pump sometimes rejects the card.","whose":"how a thing is done","begun_here":true,"ended_here":true,"from":393,"to":399},
+{"story":"Guest walks the bridge on foot, then uses a field road that turns to mud in spring; a co-op truck needed two tractors.","whose":"danger","begun_here":true,"ended_here":true,"from":403,"to":412},
+{"story":"Guest keeps phone notes on seasonal routes: county road in spring, 61 in summer, no bridge after four; GPS wrongly shows the bridge as fine.","whose":"advice","begun_here":true,"ended_here":true,"from":414,"to":423},
+{"story":"Highway 61 takes about two hours ten; county road about two fifty, with a one-lane creek section where once a combine came.","whose":"how a thing is done","begun_here":true,"ended_here":true,"from":426,"to":429}
+]

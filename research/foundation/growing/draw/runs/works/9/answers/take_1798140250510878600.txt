@@ -1,0 +1,1 @@
+{"part":"inputs","rule":"Keep the writing on a receipt, bill, or other written slip to just a couple of words in all.","check":null,"already":true}

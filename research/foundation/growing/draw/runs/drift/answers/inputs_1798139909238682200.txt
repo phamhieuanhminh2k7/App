@@ -1,0 +1,1 @@
+{"rows":[{"id":"a","props":{"worth":"1 day of work"}},{"id":"b","props":{"cargo":"salt","place":"the shore"}},{"id":"c","props":{"names":["salt","silver"],"looks":"pound for pound?","prices":["",""],"weights":["1 pound","1 pound"]}},{"id":"d","props":{"title":"today's salt","line":"1 kilo of salt","total":"under 1 buck"}},{"id":"e","props":{"worth":"under 1 buck"}}]}

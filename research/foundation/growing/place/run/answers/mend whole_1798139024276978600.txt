@@ -1,0 +1,9 @@
+```json
+[
+  {"moment": 19, "word": "teams.", "card": "grey-man-standing", "from_word": 14, "to_word": 19, "place": "middle-left", "size": 0.5, "sound": null},
+  {"moment": 34, "word": "somebody", "card": "grey-man-standing", "from_word": 33, "to_word": 39, "place": "middle-left", "size": 0.5, "sound": null},
+  {"moment": 70, "word": "people", "card": "grey-man-standing", "from_word": 69, "to_word": 71, "place": "middle-left", "size": 0.5, "sound": null},
+  {"moment": 100, "word": "hour.", "card": "clock-face", "from_word": 95, "to_word": 100, "place": "middle", "size": 0.6, "sound": null},
+  {"moment": 103, "word": "idea", "card": "grey-light-bulb", "from_word": 103, "to_word": 108, "place": "middle", "size": 0.75, "sound": null}
+]
+```

@@ -1,0 +1,3 @@
+```json
+[{"moment": 16, "from_word": 15, "to_word": 27}, {"moment": 69, "from_word": 68, "to_word": 80}, {"moment": 84, "from_word": 84, "to_word": 87}, {"moment": 98, "from_word": 97, "to_word": 100}]
+```

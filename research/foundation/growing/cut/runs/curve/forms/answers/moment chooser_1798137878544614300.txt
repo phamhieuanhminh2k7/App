@@ -1,0 +1,1 @@
+{"story":"Wrong-unit cedar cut wastes $2,340 of wood; speaker's own error.","why":"Speaker's own careless error causes the largest concrete financial loss shown.","ranges":[[451,481],[483,494]]}

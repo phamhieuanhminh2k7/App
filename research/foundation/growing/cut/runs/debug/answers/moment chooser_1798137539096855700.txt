@@ -1,0 +1,1 @@
+{"story":"Guest files wrong county form; year wasted, refiled at higher fee.","why":"Minor paperwork error causes a wasted year and costly refiling; speaker owns the preventable mistake.","ranges":[[110,134]]}

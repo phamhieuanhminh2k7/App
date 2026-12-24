@@ -1,0 +1,1 @@
+{"rows":[{"id":"a","props":{"small_price":"3 bucks","big_price":"7 bucks","small_size":"300 g","big_size":"600 g"}},{"id":"b","props":{"title":"unit price","line":"small box per 100 g","total":"1 buck"}},{"id":"c","props":{"big":"3 bucks","unit":"1 buck per 100 g"}},{"id":"d","props":{"small_price":"3 bucks","big_price":"7 bucks","small_size":"300 g","big_size":"600 g"}}]}

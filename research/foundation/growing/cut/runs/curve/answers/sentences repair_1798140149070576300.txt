@@ -1,0 +1,1 @@
+{"needed":"A baker made a sponge chapel for a wedding; the bride's grandmother asks which church it is and says the spire came down; the baker had skipped the site visit and missed that lightning took it down in 1987, so refunded £680.","runs":[{"from":497,"to":500,"role":"hook"},{"from":509,"to":513,"role":"turn"},{"from":527,"to":528,"role":"payoff"}]}

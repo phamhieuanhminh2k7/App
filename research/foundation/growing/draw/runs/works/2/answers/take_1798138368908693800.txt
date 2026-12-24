@@ -1,0 +1,1 @@
+{"part":"drawing","rule":"Draw cards and other objects as plain things, with no faces, eyes, smiles, or other human features on them.","check":null,"already":false}

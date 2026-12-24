@@ -1,0 +1,159 @@
+{
+ "id": "4",
+ "input": {
+  "talk": "talks/4.json",
+  "guest": "Tomasz Reed, left teaching to run a mobile sauna on a trailer"
+ },
+ "story": "His unchecked cut list, wrong units, ruins $2,340 of cut wood.",
+ "others": [
+  "Slush freezes the sauna door shut with four guests inside.",
+  "Rainy half marathon finish turns into ninety-six sessions and thirty-one bookings.",
+  "His form-filling struggle over whether ginger tea counts as food."
+ ],
+ "story_index": 1,
+ "rows": [
+  {
+   "id": "a",
+   "sentence_from": 451,
+   "sentence_to": 451,
+   "begins": "I had the",
+   "ends": "I've got it.",
+   "from": 1285.29,
+   "to": 1295.18,
+   "order": 1,
+   "role": "setup",
+   "who": "guest",
+   "first_word": "i",
+   "last_word": "it",
+   "number": false,
+   "jump": false,
+   "text": "GUEST: I had the whole cut list done at the kitchen table, right, and the guy at the counter said he could look it over for me, and I said no, no, I've got it."
+  },
+  {
+   "id": "b",
+   "sentence_from": 460,
+   "sentence_to": 468,
+   "begins": "I'm standing in",
+   "ends": "thinking in centimeters.",
+   "from": 1308.14,
+   "to": 1336.02,
+   "order": 2,
+   "role": "turn",
+   "who": "both",
+   "first_word": "i'm",
+   "last_word": "centimeters",
+   "number": false,
+   "jump": true,
+   "text": "GUEST: I'm standing in the yard with the truck backed up to the trailer, and I pick up the first board and it's, it's short. It's too short. And I think, okay, maybe that one's a mistake. And then I pick up the next one. HOST: Each one? GUEST: Each one. Every piece was less than half the length it needed to be. Less than half. Because I'd written inches on the wall boards, but I'd been, I was thinking in centimeters."
+  },
+  {
+   "id": "c",
+   "sentence_from": 478,
+   "sentence_to": 478,
+   "begins": "The total came",
+   "ends": "and forty dollars.",
+   "from": 1361.02,
+   "to": 1365.09,
+   "order": 3,
+   "role": "payoff",
+   "who": "guest",
+   "first_word": "the",
+   "last_word": "dollars",
+   "number": true,
+   "jump": true,
+   "text": "GUEST: The total came to two thousand, three hundred and forty dollars."
+  }
+ ],
+ "story_pattern": {
+  "id": "small error big loss",
+  "what": "A minor mistake in a written instruction causes a large, costly failure that could have been prevented."
+ },
+ "row_patterns": [
+  {
+   "id": "declined offered check",
+   "what": "A person turns down an offered review of their work, confident that none is needed."
+  },
+  {
+   "id": "escalating failures then cause",
+   "what": "Repeated concrete failures accumulate one by one until the speaker recognizes the hidden cause they created."
+  },
+  {
+   "id": "closing cost tally",
+   "what": "A final concrete count of the consequence ends the piece."
+  }
+ ],
+ "new_patterns": 2,
+ "pieces": [],
+ "notes": [],
+ "rounds": [
+  {
+   "round": 1,
+   "rows": [
+    {
+     "id": "a",
+     "sentence_from": 451,
+     "sentence_to": 451,
+     "begins": "I had the",
+     "ends": "I've got it.",
+     "from": 1285.29,
+     "to": 1295.18,
+     "order": 1,
+     "role": "setup",
+     "who": "guest",
+     "first_word": "i",
+     "last_word": "it",
+     "number": false,
+     "jump": false,
+     "text": "GUEST: I had the whole cut list done at the kitchen table, right, and the guy at the counter said he could look it over for me, and I said no, no, I've got it."
+    },
+    {
+     "id": "b",
+     "sentence_from": 460,
+     "sentence_to": 468,
+     "begins": "I'm standing in",
+     "ends": "thinking in centimeters.",
+     "from": 1308.14,
+     "to": 1336.02,
+     "order": 2,
+     "role": "turn",
+     "who": "both",
+     "first_word": "i'm",
+     "last_word": "centimeters",
+     "number": false,
+     "jump": true,
+     "text": "GUEST: I'm standing in the yard with the truck backed up to the trailer, and I pick up the first board and it's, it's short. It's too short. And I think, okay, maybe that one's a mistake. And then I pick up the next one. HOST: Each one? GUEST: Each one. Every piece was less than half the length it needed to be. Less than half. Because I'd written inches on the wall boards, but I'd been, I was thinking in centimeters."
+    },
+    {
+     "id": "c",
+     "sentence_from": 478,
+     "sentence_to": 478,
+     "begins": "The total came",
+     "ends": "and forty dollars.",
+     "from": 1361.02,
+     "to": 1365.09,
+     "order": 3,
+     "role": "payoff",
+     "who": "guest",
+     "first_word": "the",
+     "last_word": "dollars",
+     "number": true,
+     "jump": true,
+     "text": "GUEST: The total came to two thousand, three hundred and forty dollars."
+    }
+   ],
+   "story": "His unchecked cut list, wrong units, ruins $2,340 of cut wood.",
+   "approve": true,
+   "notes": []
+  }
+ ],
+ "first_faults": [
+  "the cut lasts 54.8 s, it must last 35 to 50 s (pieces: 451-455 = 17.4 s, 458-468 = 31.4 s, 478-479 = 6.0 s)",
+  "rule \"Begin each cut at the first line of the story's main event that needs no reference to earlier talk, and drop any lead-in exchange the story does not depend on.\": the pieces together last 54.8 s, wanted max 42"
+ ],
+ "seconds_long": 41.8,
+ "dollars": 0.1066,
+ "judge_dollars": 0.0109,
+ "seconds": 25.0,
+ "standin": true,
+ "who": "sonnet"
+}

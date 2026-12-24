@@ -1,0 +1,99 @@
+=== tagzoom
+KINDS["tagzoom"] = (function(){
+  const names = ["tag", "magnified"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.95 : /[ilIj.,:;'!| ]/.test(ch) ? 0.33 : /[A-Z]/.test(ch) ? 0.75 : 0.62), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 2);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)), high: lines.length * z * 1.1 };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, s = clamp(p.s, 0, 1);
+    const m = ease(ramp(s, 0.2, 1));
+    const bigA = 1 - ramp(s, 0, 0.2);
+    const rw = lerp(w * 0.78, w - 80, m);
+    const rh = lerp(h * 0.5, h - 80, m);
+    const ry = lerp(p.y - h * 0.04, p.y, m);
+    const rr = lerp(28, 20, m);
+    const ins = lerp(56, 36, m);
+    const iw = rw - 2 * ins, ih = rh - 2 * ins;
+    const big = wrap(p.big_number, Math.min(320, ih * 0.4), iw * 0.86, ih * 0.45);
+    const small = wrap(p.small_print, lerp(40, 240, m), iw * 0.86, lerp(ih * 0.24, ih * 0.84, m));
+    const sy = lerp(ry + ih * 0.3, ry, m);
+    return {
+      s, m, bigA, rw, rh, ry, rr, ins, iw, ih,
+      hy: ry - rh / 2 + 28, hr: 18 * (1 - m),
+      big: { f: big, x: p.x, y: ry - ih * 0.2 },
+      small: { f: small, x: p.x, y: sy }
+    };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, x = p.x;
+      const L = x - g.rw / 2, T = g.ry - g.rh / 2;
+      c.save();
+      c.setLineDash([]); c.lineJoin = "round"; c.lineCap = "round";
+
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+      c.beginPath(); c.roundRect(L, T, g.rw, g.rh, g.rr); c.stroke();
+      c.fillStyle = col.second;
+      c.beginPath(); c.roundRect(L, T, g.rw, g.rh, g.rr); c.fill();
+
+      if (g.hr > 1) {
+        c.fillStyle = col.ground;
+        c.beginPath(); c.arc(x, g.hy, g.hr, 0, Math.PI * 2); c.fill();
+      }
+
+      c.fillStyle = col.paper;
+      c.beginPath(); c.roundRect(x - g.iw / 2, g.ry - g.ih / 2, g.iw, g.ih, Math.max(8, g.rr - 10)); c.fill();
+
+      if (g.bigA > 0) {
+        c.save(); c.globalAlpha *= g.bigA;
+        c.fillStyle = col.ink; write(c, g.big.f, g.big.x, g.big.y);
+        c.restore();
+      }
+
+      c.fillStyle = col.ink; write(c, g.small.f, g.small.x, g.small.y);
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      return [
+        p.x - g.rw / 2 - EDGE,
+        g.ry - g.rh / 2 - EDGE,
+        p.x + g.rw / 2 + EDGE,
+        g.ry + g.rh / 2 + EDGE
+      ];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(g.s)],
+        anchors: {
+          tag: [p.x, g.ry],
+          big: [g.big.x, g.big.y],
+          small: [g.small.x, g.small.y]
+        }
+      };
+    }
+  };
+})();

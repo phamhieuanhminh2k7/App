@@ -1,0 +1,362 @@
+{
+ "id": "1",
+ "input": {
+  "talk": "talks/1.json",
+  "guest": "Marta Oyelaran, left an insurance office to run a night bakery"
+ },
+ "story": "A wrong unit on her recipe card ruins 212 rye loaves.",
+ "others": [
+  "Her dad secretly leaving ginger tea on the back step",
+  "Forty cardamom knots at the hospital loading dock",
+  "The whiteboard note and Teodor's early-morning call"
+ ],
+ "story_index": 0,
+ "rows": [
+  {
+   "id": "a",
+   "sentence_from": 470,
+   "sentence_to": 482,
+   "begins": "So I'd written",
+   "ends": "twelve loaves' worth.",
+   "from": 1337.6,
+   "to": 1375.44,
+   "order": 1,
+   "role": "hook",
+   "who": "both",
+   "first_word": "so",
+   "last_word": "worth",
+   "number": true,
+   "jump": false,
+   "text": "GUEST: So I'd written the rye recipe on the card taped to the mixer, and the water, I wrote it in litres. Litres. It was supposed to say kilograms of starter. And rye, it's, it's wet, it's sticky, it just takes whatever you give it. It doesn't argue. HOST: No way. GUEST: So at four in the morning I'm pouring what I thought was starter and it was basically a whole lot of water, and the dough just, it slumped. It collapsed. Like a tent when you pull the pole out. HOST: And then? GUEST: And then I had to throw it out. All of it. Two hundred and twelve loaves' worth."
+  }
+ ],
+ "story_pattern": {
+  "id": "small error big loss",
+  "what": "A minor mistake in a written instruction causes a large, costly failure that could have been prevented."
+ },
+ "row_patterns": [
+  {
+   "id": "vivid collapse image",
+   "what": "A concrete comparison makes a sudden failure easy to picture."
+  }
+ ],
+ "new_patterns": 1,
+ "pieces": [],
+ "notes": [
+  {
+   "text": "Wrong story. The dad and the thermos is sweet, but it's something he did, not her. I want the one where she messes up herself: the rye recipe, litres where it should have been kilograms, and all that dough in the bin. Start on something small from that day, tell it in order, and stop on the 212 loaves. Nothing after that.",
+   "row": null,
+   "part": "moment",
+   "rule": "Choose the story in which the speaker's own mistake causes the events, not a story where someone else's act of care is the centre.",
+   "same_as": null,
+   "check": null,
+   "round": 1
+  },
+  {
+   "text": "Way too chopped. Nine jumps, and bits like d, g and h are barely a second or two each. Give me a few long pieces that run the way she said them, three jumps at most, and keep it to about 40 seconds.",
+   "row": "h",
+   "part": "sentences",
+   "rule": "Keep each cut to a few long pieces that run on as the speaker said them, rather than many short fragments joined by jumps.",
+   "same_as": null,
+   "check": {
+    "count": "rows",
+    "op": "max",
+    "value": 3,
+    "where": {
+     "jump": true
+    }
+   },
+   "round": 1
+  },
+  {
+   "text": "Where's Dana? It's only the guest talking the whole way, feels like an advert. Let me hear Dana once or twice, a quick question or a reaction.",
+   "row": null,
+   "part": "sentences",
+   "rule": "Each cut must include at least one short host line, such as a question or reaction, so the host is audible and the cut does not read as a monologue.",
+   "same_as": null,
+   "check": null,
+   "round": 1,
+   "check_fell": "the approved work itself breaks it"
+  },
+  {
+   "text": "What's with the landlord and the pipes? If I never heard the talk, I'm lost right away: who's he, why the wrench? That's another story. Start with her recipe card taped to the mixer.",
+   "row": "a",
+   "part": "order",
+   "rule": "Open each cut on the first line of the chosen story's setup, never on a line that refers back to something said earlier in the talk, so a viewer who never heard the talk can follow from the first word.",
+   "same_as": null,
+   "check": null,
+   "round": 2
+  },
+  {
+   "text": "49 seconds is too long, I want it around 40. Lose the wrench and pipes bit at the front and you're about there. From the card to the 212 loaves is great, leave that running as it is.",
+   "row": "b",
+   "part": "edges",
+   "rule": "Begin each cut at the first line of the story's main event that needs no reference to earlier talk, and drop any lead-in exchange the story does not depend on.",
+   "same_as": null,
+   "check": {
+    "sum": [
+     "from",
+     "to"
+    ],
+    "op": "max",
+    "value": 42
+   },
+   "round": 2
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "rows": [
+    {
+     "id": "a",
+     "sentence_from": 298,
+     "sentence_to": 298,
+     "begins": "My dad came",
+     "ends": "I didn't expect,",
+     "from": 858.26,
+     "to": 860.81,
+     "order": 1,
+     "role": "hook",
+     "who": "guest",
+     "first_word": "my",
+     "last_word": "expect",
+     "number": false,
+     "jump": false,
+     "text": "GUEST: My dad came too, which I didn't expect,"
+    },
+    {
+     "id": "b",
+     "sentence_from": 301,
+     "sentence_to": 301,
+     "begins": "So he waits",
+     "ends": "is a mistake.",
+     "from": 868.03,
+     "to": 873.01,
+     "order": 2,
+     "role": "hook",
+     "who": "guest",
+     "first_word": "so",
+     "last_word": "mistake",
+     "number": false,
+     "jump": true,
+     "text": "GUEST: So he waits until the cake comes out, and he says, Marta, this is a mistake."
+    },
+    {
+     "id": "c",
+     "sentence_from": 320,
+     "sentence_to": 320,
+     "begins": "The first loaves",
+     "ends": "the back step.",
+     "from": 908.83,
+     "to": 919.15,
+     "order": 3,
+     "role": "setup",
+     "who": "guest",
+     "first_word": "the",
+     "last_word": "step",
+     "number": true,
+     "jump": true,
+     "text": "GUEST: The first loaves come out at six-thirty, so I'm there around four-thirty, and I come in the back way, down the alley, and there's this thermos on the back step."
+    },
+    {
+     "id": "d",
+     "sentence_from": 331,
+     "sentence_to": 332,
+     "begins": "Tea.",
+     "ends": "Ginger tea.",
+     "from": 939.28,
+     "to": 940.5,
+     "order": 4,
+     "role": "setup",
+     "who": "guest",
+     "first_word": "tea",
+     "last_word": "tea",
+     "number": false,
+     "jump": true,
+     "text": "GUEST: Tea. Ginger tea."
+    },
+    {
+     "id": "e",
+     "sentence_from": 336,
+     "sentence_to": 337,
+     "begins": "This went on",
+     "ends": "shift, green thermos.",
+     "from": 951.9,
+     "to": 956.69,
+     "order": 5,
+     "role": "setup",
+     "who": "guest",
+     "first_word": "this",
+     "last_word": "thermos",
+     "number": true,
+     "jump": true,
+     "text": "GUEST: This went on for, I want to say six weeks. Every shift, green thermos."
+    },
+    {
+     "id": "f",
+     "sentence_from": 342,
+     "sentence_to": 345,
+     "begins": "Then one morning",
+     "ends": "My dad's car.",
+     "from": 967.43,
+     "to": 978.29,
+     "order": 6,
+     "role": "turn",
+     "who": "guest",
+     "first_word": "then",
+     "last_word": "car",
+     "number": false,
+     "jump": true,
+     "text": "GUEST: Then one morning I'm late. The van wouldn't start. And when I come around the corner, there's a car at the end of the alley with the lights off. My dad's car."
+    },
+    {
+     "id": "g",
+     "sentence_from": 347,
+     "sentence_to": 348,
+     "begins": "He's in it.",
+     "ends": "Just sitting.",
+     "from": 982.24,
+     "to": 984.09,
+     "order": 7,
+     "role": "turn",
+     "who": "guest",
+     "first_word": "he's",
+     "last_word": "sitting",
+     "number": false,
+     "jump": true,
+     "text": "GUEST: He's in it. Just sitting."
+    },
+    {
+     "id": "h",
+     "sentence_from": 358,
+     "sentence_to": 358,
+     "begins": "He was the",
+     "ends": "was the one.",
+     "from": 1002.13,
+     "to": 1003.03,
+     "order": 8,
+     "role": "turn",
+     "who": "guest",
+     "first_word": "he",
+     "last_word": "one",
+     "number": false,
+     "jump": true,
+     "text": "GUEST: He was the one."
+    },
+    {
+     "id": "i",
+     "sentence_from": 363,
+     "sentence_to": 363,
+     "begins": "He filled the",
+     "ends": "before my shift.",
+     "from": 1017.57,
+     "to": 1023.6,
+     "order": 9,
+     "role": "payoff",
+     "who": "guest",
+     "first_word": "he",
+     "last_word": "shift",
+     "number": true,
+     "jump": true,
+     "text": "GUEST: He filled the thermos and drove nine miles across town to leave it on my step before my shift."
+    },
+    {
+     "id": "j",
+     "sentence_from": 381,
+     "sentence_to": 383,
+     "begins": "I told him",
+     "ends": "needed more honey.",
+     "from": 1072.45,
+     "to": 1078.04,
+     "order": 10,
+     "role": "payoff",
+     "who": "guest",
+     "first_word": "i",
+     "last_word": "honey",
+     "number": false,
+     "jump": true,
+     "text": "GUEST: I told him I drank the tea. That's where we are. He said it needed more honey."
+    }
+   ],
+   "story": "Dad calls her bakery a mistake, then secretly leaves tea nightly.",
+   "approve": false,
+   "notes": [
+    {
+     "text": "Wrong story. The dad and the thermos is sweet, but it's something he did, not her. I want the one where she messes up herself: the rye recipe, litres where it should have been kilograms, and all that dough in the bin. Start on something small from that day, tell it in order, and stop on the 212 loaves. Nothing after that.",
+     "row": null
+    },
+    {
+     "text": "Way too chopped. Nine jumps, and bits like d, g and h are barely a second or two each. Give me a few long pieces that run the way she said them, three jumps at most, and keep it to about 40 seconds.",
+     "row": "h"
+    },
+    {
+     "text": "Where's Dana? It's only the guest talking the whole way, feels like an advert. Let me hear Dana once or twice, a quick question or a reaction.",
+     "row": null
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "rows": [
+    {
+     "id": "a",
+     "sentence_from": 462,
+     "sentence_to": 462,
+     "begins": "You said the",
+     "ends": "was the pipes.",
+     "from": 1319.45,
+     "to": 1322.39,
+     "order": 1,
+     "role": "hook",
+     "who": "host",
+     "first_word": "you",
+     "last_word": "pipes",
+     "number": false,
+     "jump": false,
+     "text": "HOST: You said the landlord thought it was the pipes."
+    },
+    {
+     "id": "b",
+     "sentence_from": 465,
+     "sentence_to": 482,
+     "begins": "He had a",
+     "ends": "twelve loaves' worth.",
+     "from": 1329.77,
+     "to": 1375.44,
+     "order": 2,
+     "role": "payoff",
+     "who": "both",
+     "first_word": "he",
+     "last_word": "worth",
+     "number": true,
+     "jump": true,
+     "text": "GUEST: He had a wrench. He was ready to go after the pipes. HOST: Right. GUEST: And it wasn't the pipes. It was my note. So I'd written the rye recipe on the card taped to the mixer, and the water, I wrote it in litres. Litres. It was supposed to say kilograms of starter. And rye, it's, it's wet, it's sticky, it just takes whatever you give it. It doesn't argue. HOST: No way. GUEST: So at four in the morning I'm pouring what I thought was starter and it was basically a whole lot of water, and the dough just, it slumped. It collapsed. Like a tent when you pull the pole out. HOST: And then? GUEST: And then I had to throw it out. All of it. Two hundred and twelve loaves' worth."
+    }
+   ],
+   "story": "Her litres-for-kilograms note ruins 212 loaves of rye",
+   "approve": false,
+   "notes": [
+    {
+     "text": "What's with the landlord and the pipes? If I never heard the talk, I'm lost right away: who's he, why the wrench? That's another story. Start with her recipe card taped to the mixer.",
+     "row": "a"
+    },
+    {
+     "text": "49 seconds is too long, I want it around 40. Lose the wrench and pipes bit at the front and you're about there. From the card to the 212 loaves is great, leave that running as it is.",
+     "row": "b"
+    }
+   ]
+  }
+ ],
+ "first_faults": [
+  "piece 5: \"Tea. Ginger tea.\" is not said in sentence 331",
+  "piece 5: \"Tea. Ginger tea.\" is not said in sentence 332",
+  "the cut lasts 53.9 s, it must last 35 to 50 s (pieces: 298-298 = 2.5 s, 301-301 = 5.0 s, 320-320 = 10.3 s, 324-324 = 1.7 s, 331-332 = 1.2 s, 336-337 = 4.8 s, 342-345 = 10.9 s, 347-348 = 1.9 s, 358-358 = 0.9 s, 363-363 = 6.0 s, 374-374 = 3.1 s, 381-383 = 5.6 s)"
+ ],
+ "seconds_long": 37.8,
+ "dollars": 0.2024,
+ "judge_dollars": 0.0317,
+ "seconds": 38.0,
+ "standin": true,
+ "who": "sonnet"
+}

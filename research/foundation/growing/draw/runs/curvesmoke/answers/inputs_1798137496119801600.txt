@@ -1,0 +1,1 @@
+{"rows":[{"id":"a","props":{"price":"5"}},{"id":"b","props":{"days":"5 per week"}},{"id":"c","props":{"cups":"250"}},{"id":"d","props":{"total":"$1,250"}},{"id":"e","props":{"saved":"$500","skipped":"2"}},{"id":"f","props":{"size":"small at start"}}]}

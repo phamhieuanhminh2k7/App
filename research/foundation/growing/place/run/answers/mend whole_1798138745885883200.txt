@@ -1,0 +1,4 @@
+[
+{"moment": 12, "word": "idea", "card": "grey-light-bulb", "from_word": 11, "to_word": 14, "place": "middle", "size": 0.75, "sound": null},
+{"moment": 92, "word": "door", "card": "grey-light-bulb", "from_word": 91, "to_word": 100, "place": "middle", "size": 0.75, "sound": null}
+]

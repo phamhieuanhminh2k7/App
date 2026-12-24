@@ -1,0 +1,8 @@
+[
+{"moment": 8, "word": "Ten", "card": "clay-group-of-three", "from_word": 8, "to_word": 16, "place": "middle", "size": 0.7, "sound": "sound-group-talking"},
+{"moment": 26, "word": "ten.", "card": "counting-number", "from_word": 24, "to_word": 26, "place": "middle", "size": 0.7, "sound": "sound-bass-whoom"},
+{"moment": 44, "word": "pays", "card": "clay-coins", "from_word": 44, "to_word": 52, "place": "middle-right", "size": 0.45, "sound": "sound-coins-floor"},
+{"moment": 67, "word": "team", "card": "clay-group-of-three", "from_word": 65, "to_word": 72, "place": "middle", "size": 0.65, "sound": "sound-magic-appear"},
+{"moment": 80, "word": "Everybody", "card": "grey-man-standing", "from_word": 80, "to_word": 88, "place": "middle-left", "size": 0.45, "sound": null},
+{"moment": 108, "word": "room.", "card": "clay-door", "from_word": 103, "to_word": 105, "place": "middle-right", "size": 0.4, "sound": null}
+]

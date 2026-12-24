@@ -1,0 +1,1 @@
+{"story":"Misspelled pharmacy sign remade after guest's own error costs $1,340","why":"Own careless error causes costly, avoidable failure with clear dollar and time cost.","ranges":[[734,757],[761,765]]}

@@ -1,0 +1,1 @@
+{"a":{"begins":"So I'm on","ends":"it just goes"},"b":{"begins":"Everybody's gone. I'm","ends":"in South Bend"},"c":{"begins":"nobody knows I'm","ends":"blower kicks on"},"d":{"begins":"tell one person","ends":"going to church"},"e":{"begins":"Text somebody, say,","ends":"got to know"}}

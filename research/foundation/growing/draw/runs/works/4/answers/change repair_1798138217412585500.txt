@@ -1,0 +1,8 @@
+{"rows":[
+{"id":"a","shows":"Big box looks cheaper: check the prices","piece":"packpair","props":{"names":["small","big"],"looks":"cheaper?","prices":["3 bucks","7 bucks"],"weights":["300 g","600 g"]},"from_word":0,"state_words":[[0,0],[1,5]],"to_word":21,"x":540,"y":1240,"w":1040,"h":1200},
+{"id":"b","shows":"Weights: 300 g small, 600 g big","piece":"packpair","props":{"names":["small","big"],"looks":"cheaper?","prices":["3 bucks","7 bucks"],"weights":["300 g","600 g"]},"from_word":23,"state_words":[[2,23]],"to_word":35,"x":540,"y":1240,"w":1040,"h":1200},
+{"id":"c","shows":"Per 100 g: the big one costs more","piece":"weekjar","props":{"start":"per 100 g","weekly":"small: 1 buck","time":"big box","total":"costs more","card":"small wins"},"from_word":37,"state_words":[[0,37],[1,41],[2,47],[3,51],[4,54]],"to_word":57,"x":540,"y":1240,"w":1040,"h":1200},
+{"id":"e","shows":"Same two packs, now with the answer","piece":"packpair","props":{"names":["small","big"],"looks":"cheaper?","prices":["cheaper","costs more"],"weights":["300 g","600 g"]},"from_word":59,"state_words":[[1,59]],"to_word":74,"x":540,"y":1240,"w":1040,"h":1200}
+],
+"new":[],
+"redraw":[{"piece":"weekjar","change":"Remove the little dashes of the time counter under its label. Write the label above the jar in very large letters and keep it still and readable through the filling and full states. Make all other words on the jar and card large too. The first flat colour band stays low; while the big box label shows, the colour rises clearly much higher, up to full, with nothing else moving."}]}

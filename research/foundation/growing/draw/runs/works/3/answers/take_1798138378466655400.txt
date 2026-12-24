@@ -1,0 +1,1 @@
+{"part":"placing","rule":"Place a sign or label that belongs to a picture, such as one naming the day, low enough that it does not sit high up, both in the opening picture and wherever it comes back.","check":null,"already":false}

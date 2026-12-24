@@ -1,0 +1,366 @@
+{
+ "id": "7",
+ "input": {
+  "id": "7",
+  "title": "What a car really costs",
+  "script": "The car costs two hundred and fifty dollars a month. That is what the seller says. Now add insurance, ninety dollars. Add fuel, one hundred and twenty. Add repairs and parking, eighty more. The real price is five hundred and forty dollars a month, more than twice the number on the windscreen. Before you sign, write the whole list. What is left over each month is what you really keep. Then look at the car again."
+ },
+ "rows": [
+  {
+   "id": "a",
+   "shows": "Seller says the car is 250 a month",
+   "piece": "carsign",
+   "props": {
+    "asking": "250 bucks a month",
+    "by": "seller says",
+    "real": "540 bucks a month"
+   },
+   "from_word": 0,
+   "state_words": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     13
+    ]
+   ],
+   "to_word": 14,
+   "x": 540,
+   "y": 1240,
+   "w": 1040,
+   "h": 1200
+  },
+  {
+   "id": "b",
+   "shows": "Add insurance, fuel, repairs and parking",
+   "piece": "charges",
+   "props": {
+    "names": [
+     "insurance",
+     "fuel",
+     "repairs, parking"
+    ],
+    "amounts": [
+     "90 bucks",
+     "120 bucks",
+     "80 bucks"
+    ],
+    "flag": ""
+   },
+   "from_word": 16,
+   "state_words": [
+    [
+     0,
+     16
+    ],
+    [
+     1,
+     18
+    ],
+    [
+     2,
+     22
+    ],
+    [
+     3,
+     28
+    ]
+   ],
+   "to_word": 31,
+   "x": 540,
+   "y": 1240,
+   "w": 1040,
+   "h": 1200
+  },
+  {
+   "id": "c",
+   "shows": "Real cost is over twice the seller's",
+   "piece": "twobars",
+   "props": {
+    "names": [
+     "real",
+     "seller"
+    ],
+    "values": [
+     "540 bucks a month",
+     "250 bucks a month"
+    ]
+   },
+   "from_word": 33,
+   "state_words": [
+    [
+     0,
+     33
+    ],
+    [
+     1,
+     44
+    ]
+   ],
+   "to_word": 56,
+   "x": 540,
+   "y": 1240,
+   "w": 1040,
+   "h": 1200
+  },
+  {
+   "id": "e",
+   "shows": "What is left over you keep",
+   "piece": "weekjar",
+   "props": {
+    "start": "left over",
+    "weekly": "you keep",
+    "time": "",
+    "total": "",
+    "card": ""
+   },
+   "from_word": 58,
+   "state_words": [
+    [
+     0,
+     58
+    ],
+    [
+     1,
+     60
+    ]
+   ],
+   "to_word": 69,
+   "x": 540,
+   "y": 1240,
+   "w": 1040,
+   "h": 1200
+  },
+  {
+   "id": "f",
+   "shows": "Same car, now showing its real cost",
+   "piece": "carsign",
+   "props": {
+    "asking": "250 bucks a month",
+    "by": "seller says",
+    "real": "540 bucks a month"
+   },
+   "from_word": 70,
+   "state_words": [
+    [
+     2,
+     70
+    ],
+    [
+     3,
+     72
+    ]
+   ],
+   "to_word": 75,
+   "x": 540,
+   "y": 1240,
+   "w": 1040,
+   "h": 1200
+  }
+ ],
+ "pieces": [
+  {
+   "id": "carsign",
+   "card": {
+    "what": "A plain front-view car with a large windscreen and a big price card on the glass, no face",
+    "states": [
+     [
+      "plain",
+      "the car alone, big and low, windscreen empty"
+     ],
+     [
+      "asking",
+      "a price card slaps onto the windscreen with the asking amount"
+     ],
+     [
+      "claimed",
+      "a short label saying who gives that price lands low under the card"
+     ],
+     [
+      "real",
+      "the card flips over to a larger card in another colour with the real amount, the who label gone and the car sitting lower on its wheels"
+     ]
+    ],
+    "moves": "the card drops onto the glass, the label slides in, the card flips and grows while the car dips under the weight",
+    "props": {
+     "asking": {
+      "means": "amount first claimed, on the windscreen card",
+      "example": "250 a month",
+      "other": "1200 a month"
+     },
+     "by": {
+      "means": "short words saying who claims it",
+      "example": "seller says",
+      "other": "the advert says"
+     },
+     "real": {
+      "means": "true amount on the flipped card",
+      "example": "540 a month",
+      "other": "1850 a month"
+     }
+    }
+   },
+   "file": "pieces/7_carsign.js",
+   "new": true
+  }
+ ],
+ "notes": [
+  {
+   "text": "when it says what is left over is what you really keep, I just see the paper list and then an empty screen. show the money you keep there, as a glass jar with a bit left in it",
+   "row": "d",
+   "part": "choosing",
+   "rule": "When the video speaks of the money left over that you really keep after costs, show that money at that moment as a glass jar with a little left in it, rather than leaving only the list of costs followed by an empty screen.",
+   "check": null,
+   "round": 1,
+   "already": false,
+   "applied": true,
+   "standin": true
+  },
+  {
+   "text": "90 and 120 of what? write it like 90 bucks, 120 bucks. same for the 250 on the car and the 540 and 250 over the bars",
+   "row": "b",
+   "part": "inputs",
+   "rule": "Write every money amount shown on anything with the word \"bucks\" after the number, like \"90 bucks\", so no number stands bare and leaves the viewer asking what it counts.",
+   "check": null,
+   "round": 1,
+   "already": false,
+   "applied": true,
+   "standin": true
+  },
+  {
+   "text": "the jar comes too early, while it still says write the whole list, and when it says what is left over the screen is empty. keep the jar there for those words",
+   "row": "e",
+   "part": "timing",
+   "rule": "Bring each picture on only when the voice reaches the words it illustrates, not while it is still speaking about something earlier, and keep it on screen until those words are finished so the screen is never empty while they are heard.",
+   "check": null,
+   "round": 2,
+   "already": false,
+   "applied": true,
+   "standin": true
+  },
+  {
+   "text": "the jar just looks empty almost the whole time, the bit of money only comes right before it goes away. let me see it fill a little and stay",
+   "row": "e",
+   "part": "timing",
+   "rule": "When a picture's point is something that fills or builds up, such as money in a jar, let it visibly fill early in its time on screen and then stay filled for most of that time, so it never looks empty until just before it leaves.",
+   "check": null,
+   "round": 2,
+   "already": false,
+   "applied": true,
+   "standin": true
+  },
+  {
+   "text": "the car is already back while it still says what you really keep. bring it in when it says look at the car again, and leave a little breath of empty screen before it",
+   "row": "f",
+   "part": "timing",
+   "rule": "Bring a picture in only when the voice starts speaking of it, including when an earlier picture comes back: keep it off while the voice is still finishing the previous point, and leave a short breath of empty screen before it appears.",
+   "check": null,
+   "round": 2,
+   "already": false,
+   "applied": true,
+   "standin": true
+  },
+  {
+   "text": "the car at the end is gone almost as soon as it's back, feels rushed. let it stay calmly for a good few seconds so i can really look at it again",
+   "row": "f",
+   "part": "timing",
+   "rule": "When a picture comes back at the end of the video, keep it on screen calmly for a good few seconds, long enough for the viewer to really look at it again.",
+   "check": null,
+   "round": 3,
+   "already": false,
+   "applied": false,
+   "standin": true
+  },
+  {
+   "text": "the screen goes empty while it still says parking, eighty more. keep the list there until that's said, the last card barely gets time to be read",
+   "row": "b",
+   "part": "timing",
+   "rule": "Keep a picture that lists items on screen until the voice has finished saying the last item and its amount, long enough for that last entry to be read, so the screen never goes empty while the list is still being spoken.",
+   "check": null,
+   "round": 3,
+   "already": true,
+   "applied": false,
+   "standin": true
+  }
+ ],
+ "rules": [
+  {
+   "part": "choosing",
+   "rule": "When the video speaks of the money left over that you really keep after costs, show that money at that moment as a glass jar with a little left in it, rather than leaving only the list of costs followed by an empty screen.",
+   "check": null,
+   "from": "7"
+  },
+  {
+   "part": "inputs",
+   "rule": "Write every money amount shown on anything with the word \"bucks\" after the number, like \"90 bucks\", so no number stands bare and leaves the viewer asking what it counts.",
+   "check": null,
+   "from": "7"
+  },
+  {
+   "part": "timing",
+   "rule": "Bring each picture on only when the voice reaches the words it illustrates, not while it is still speaking about something earlier, and keep it on screen until those words are finished so the screen is never empty while they are heard.",
+   "check": null,
+   "from": "7"
+  },
+  {
+   "part": "timing",
+   "rule": "When a picture's point is something that fills or builds up, such as money in a jar, let it visibly fill early in its time on screen and then stay filled for most of that time, so it never looks empty until just before it leaves.",
+   "check": null,
+   "from": "7"
+  },
+  {
+   "part": "timing",
+   "rule": "Bring a picture in only when the voice starts speaking of it, including when an earlier picture comes back: keep it off while the voice is still finishing the previous point, and leave a short breath of empty screen before it appears.",
+   "check": null,
+   "from": "7"
+  },
+  {
+   "part": "timing",
+   "rule": "When a picture comes back at the end of the video, keep it on screen calmly for a good few seconds, long enough for the viewer to really look at it again.",
+   "check": null,
+   "from": "7"
+  }
+ ],
+ "dollars": 0.4508,
+ "seconds": 213,
+ "cost": {
+  "make": 0.192176,
+  "notes": 0.18836999999999998,
+  "judge": 0.07886399999999999,
+  "take": 0.070294
+ },
+ "clock": 319,
+ "coverage": 0.6,
+ "approved": false,
+ "loosened": [
+  {
+   "rule": "Keep every piece on screen long enough to feel calm: no piece should stay for less than the shortest comparable piece in the video, so none is cut short.",
+   "was": {
+    "length": [
+     "from",
+     "to"
+    ],
+    "op": "min",
+    "value": 3.67,
+    "where": null
+   },
+   "check": null
+  }
+ ],
+ "first_plan_faults": [
+  "rule \"Keep every piece on screen long enough to feel calm: no piece should stay for less than the shortest comparable piece in the video, so none is cut short.\": row d stays 2.06 s, must be min 3.67",
+  "rule \"Keep every piece on screen long enough to feel calm: no piece should stay for less than the shortest comparable piece in the video, so none is cut short.\": row e stays 3.01 s, must be min 3.67",
+  "rule \"Keep every piece on screen long enough to feel calm: no piece should stay for less than the shortest comparable piece in the video, so none is cut short.\": row f stays 1.66 s, must be min 3.67"
+ ],
+ "first_draw_faults": {
+  "carsign": []
+ },
+ "standin": true,
+ "who": "sonnet"
+}

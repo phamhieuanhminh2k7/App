@@ -1,0 +1,93 @@
+[
+ {
+  "id": "1",
+  "guest": "Marta Oyelaran, left an insurance office to run a night bakery",
+  "talk": "talks/1.json",
+  "words": 5476,
+  "seconds": 1996.93
+ },
+ {
+  "id": "2",
+  "guest": "Joel Pratt, left a bank to repair church organs",
+  "talk": "talks/2.json",
+  "words": 5171,
+  "seconds": 1849.19
+ },
+ {
+  "id": "3",
+  "guest": "Ines Falkner, left a law firm to breed snails for restaurants",
+  "talk": "talks/3.json",
+  "words": 6007,
+  "seconds": 2186.4
+ },
+ {
+  "id": "4",
+  "guest": "Tomasz Reed, left teaching to run a mobile sauna on a trailer",
+  "talk": "talks/4.json",
+  "words": 5217,
+  "seconds": 1934.27
+ },
+ {
+  "id": "5",
+  "guest": "Bea Lindqvist, left an airline to restore neon signs",
+  "talk": "talks/5.json",
+  "words": 6536,
+  "seconds": 2359.29
+ },
+ {
+  "id": "6",
+  "guest": "Omar Castellan, left software to keep a lighthouse guesthouse",
+  "talk": "talks/6.json",
+  "words": 5254,
+  "seconds": 1902.85
+ },
+ {
+  "id": "7",
+  "guest": "Priya Nolan, left a hospital office to make wedding cakes shaped like buildings",
+  "talk": "talks/7.json",
+  "words": 5685,
+  "seconds": 2061.14
+ },
+ {
+  "id": "8",
+  "guest": "Gus Hartmann, left a car plant to rent out goats that eat weeds",
+  "talk": "talks/8.json",
+  "words": 5245,
+  "seconds": 1927.61
+ },
+ {
+  "id": "9",
+  "guest": "Lena Abara, left an advertising agency to dive for lost golf balls",
+  "talk": "talks/9.json",
+  "words": 6026,
+  "seconds": 2194.11
+ },
+ {
+  "id": "10",
+  "guest": "Walt Simmons, left the tax office to build tree houses",
+  "talk": "talks/10.json",
+  "words": 6516,
+  "seconds": 2363.53
+ },
+ {
+  "id": "drift 1",
+  "guest": "Rosa Delgado, a locksmith who opens old safes; this episode is about HOW the work is really done",
+  "talk": "talks/drift 1.json",
+  "words": 6501,
+  "seconds": 2374.03
+ },
+ {
+  "id": "drift 2",
+  "guest": "Finn Aldous, a piano tuner for concert halls; this episode is about HOW the work is really done",
+  "talk": "talks/drift 2.json",
+  "words": 5649,
+  "seconds": 2061.92
+ },
+ {
+  "id": "drift 3",
+  "guest": "Mei Tanaka, a food stylist for cookbook photographs; this episode is about HOW the work is really done",
+  "talk": "talks/drift 3.json",
+  "words": 5898,
+  "seconds": 2127.84
+ }
+]

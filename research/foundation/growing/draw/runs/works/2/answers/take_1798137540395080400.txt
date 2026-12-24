@@ -1,0 +1,1 @@
+{"part":"inputs","rule":"Keep the words written on any bill or other written thing to a couple of words at most, showing just the amount.","check":{"field":"text_words","op":"max","value":2,"where":{"piece":"receipt"}},"already":true}

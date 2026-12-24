@@ -1,0 +1,1 @@
+{"needed":"A math teacher with a cedar cut list turns down the counter guy's offer to check it, every piece comes out under half length because of a unit mix-up, and the ending is the $2,340 total.","runs":[{"from":451,"to":451,"role":"hook"},{"from":458,"to":460,"role":"setup"},{"from":464,"to":468,"role":"turn"},{"from":478,"to":478,"role":"payoff"}]}

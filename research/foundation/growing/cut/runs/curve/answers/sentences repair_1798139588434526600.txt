@@ -1,0 +1,1 @@
+{"needed":"She collects golf balls from ponds, found an open gate and a pond and went in; the pond is shared by two clubs, so she spent three days clearing the neighbouring club's balls, 6,140 of them.","runs":[{"from":322,"to":328,"role":"setup"},{"from":641,"to":651,"role":"turn"},{"from":656,"to":657,"role":"payoff"}]}

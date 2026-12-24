@@ -1,0 +1,1 @@
+{"part": "choosing", "rule": "When a moment shows one person, use the same plain grey standing man card with no face every time, never a person card that has a face or different clothes.", "check": null, "same": null, "replaces": []}

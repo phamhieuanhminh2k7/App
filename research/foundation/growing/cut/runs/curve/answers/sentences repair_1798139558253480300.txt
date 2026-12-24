@@ -1,0 +1,1 @@
+{"needed":"He went in and found a golf pond, but it straddles two clubs and he was clearing the neighbour's balls; ending: the manager counts 6,140, and he admits he wrongly assumed the gate made it his to do.","runs":[{"from":327,"to":327,"role":"hook"},{"from":641,"to":642,"role":"turn"},{"from":649,"to":657,"role":"payoff"},{"from":667,"to":668,"role":"payoff"}]}

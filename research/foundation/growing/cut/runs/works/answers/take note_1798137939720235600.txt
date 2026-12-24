@@ -1,0 +1,1 @@
+{"part":"sentences","rule":"Before any line that refers to a person, place, or object only by a bare role or description, keep the speaker's own earlier words that say who or what it is, and trim other lines so the total length stays the same or shorter.","same_as":11,"check":null}

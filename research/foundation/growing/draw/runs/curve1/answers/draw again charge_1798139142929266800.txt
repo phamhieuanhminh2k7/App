@@ -1,0 +1,98 @@
+=== charge
+KINDS["charge"] = (function(){
+  const names = ["line", "stacked"];
+  const LINE = 24, GAP = 10;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const font = z => "bold " + z + "px Arial";
+  const txt = v => String(v == null ? "" : v);
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.92 : /[ilIj.,:;'!| ]/.test(ch) ? 0.31 : /[A-Z]/.test(ch) ? 0.73 : 0.6), 0);
+  const wrapOne = (text, z, room, high) => {
+    const words = txt(text).split(/\s+/).filter(Boolean);
+    const lines = [];
+    for (const word of words) {
+      const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+      if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+    }
+    const ok = lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high;
+    return { lines, ok };
+  };
+  const fit = (items, maxZ, high) => {
+    let z = Math.max(40, Math.round(maxZ)), out;
+    for (;;) {
+      out = items.map(it => wrapOne(it.t, z, it.room, high));
+      if (z <= 40 || out.every(o => o.ok)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { z, lines: out.map(o => o.lines) };
+  };
+  const geo = p => {
+    const w = p.w, h = p.h;
+    const sw = w * 0.84, sh = h * 0.56, sx = p.x - sw / 2, sy = p.y - sh / 2;
+    const pad = sw * 0.05, rowH = (sh - 2 * pad) / 2;
+    const rowY1 = sy + pad + rowH / 2, rowY2 = rowY1 + rowH, ruleY = sy + pad + rowH;
+    const nameRoom = sw * 0.58, amountRoom = sw * 0.26;
+    const f = fit([
+      { t: p.name, room: nameRoom },
+      { t: p.amount, room: amountRoom },
+      { t: p.name2, room: nameRoom },
+      { t: p.amount2, room: amountRoom }
+    ], Math.min(96, rowH * 0.4), rowH * 0.9);
+    return {
+      w, h, sw, sh, sx, sy, pad, rowH, rowY1, rowY2, ruleY,
+      nameX: sx + pad, amountX: sx + sw - pad, f,
+      n1: f.lines[0], a1: f.lines[1], n2: f.lines[2], a2: f.lines[3]
+    };
+  };
+  const sticker = (c, col, path) => {
+    c.lineJoin = "round";
+    c.strokeStyle = col.paper; c.lineWidth = 2 * LINE; path(); c.stroke();
+    c.strokeStyle = col.ground; c.lineWidth = 2 * GAP; path(); c.stroke();
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      const k = ramp(p.s, 0, 1), e = ease(k);
+      const r = g.sw * 0.03;
+      const sheet = () => { c.beginPath(); c.roundRect(g.sx, g.sy, g.sw, g.sh, r); };
+      const put = (lines, x, y, align) => {
+        c.font = font(g.f.z); c.textAlign = align; c.textBaseline = "middle"; c.fillStyle = col.ink;
+        lines.forEach((t, i) => c.fillText(t, x, y + (i - (lines.length - 1) / 2) * g.f.z * 1.1));
+      };
+      c.save();
+      sticker(c, col, sheet);
+      c.fillStyle = col.paper; sheet(); c.fill();
+      c.save();
+      sheet(); c.clip();
+      c.strokeStyle = col.accent; c.lineWidth = Math.max(6, g.rowH * 0.03); c.lineCap = "round";
+      c.beginPath(); c.moveTo(g.sx + g.pad, g.ruleY); c.lineTo(g.sx + g.sw - g.pad, g.ruleY); c.stroke();
+      put(g.n1, g.nameX, g.rowY1, "left");
+      put(g.a1, g.amountX, g.rowY1, "right");
+      c.save();
+      c.globalAlpha *= k;
+      c.translate(0, (1 - e) * g.rowH * 0.6);
+      put(g.n2, g.nameX, g.rowY2, "left");
+      put(g.a2, g.amountX, g.rowY2, "right");
+      c.restore();
+      c.restore();
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      return [g.sx - LINE, g.sy - LINE, g.sx + g.sw + LINE, g.sy + g.sh + LINE];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(clamp(p.s, 0, 1))],
+        anchors: {
+          line1: [g.nameX, g.rowY1],
+          line2: [g.nameX, g.rowY2],
+          amount1: [g.amountX, g.rowY1],
+          amount2: [g.amountX, g.rowY2]
+        }
+      };
+    }
+  };
+})();

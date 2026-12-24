@@ -1,0 +1,1 @@
+{"rows":[{"id":"a","piece":"carfix","shows":"Car: seller's price 250 a month"},{"id":"b","piece":"charges","shows":"Insurance 90, fuel 120, repairs 80"},{"id":"c","piece":"twobars","shows":"Real 540 is over twice seller's 250"},{"id":"e","piece":"keepjar","shows":"Leftover each month is what you keep"},{"id":"f","piece":"carfix","shows":"Same car again, now with the real cost"}]}

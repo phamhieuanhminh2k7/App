@@ -1,0 +1,1 @@
+{"part":"sentences","rule":"Before any line that states a cost or amount, keep the earlier line that says what the cost paid for, such as the damage or event it covers, so the viewer knows what the amount refers to before hearing it.","same_as":12,"check":null}

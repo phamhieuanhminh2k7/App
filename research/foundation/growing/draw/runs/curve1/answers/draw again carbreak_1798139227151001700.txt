@@ -1,0 +1,146 @@
+=== carbreak
+KINDS["carbreak"] = (function(){
+  const names = ["parked", "broken", "day"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.92 : /[ilIj.,:;'!| ]/.test(ch) ? 0.31 : /[A-Z]/.test(ch) ? 0.73 : 0.6), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)) };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, s = clamp(p.s, 0, 2), t = p.t || 0;
+    const L = p.x - w / 2, R = p.x + w / 2;
+    const cw = Math.min(w * 0.56, h * 0.5), ch = cw * 0.36, wr = ch * 0.28;
+    const gy = p.y + h * 0.18, bottom = p.y + h / 2;
+    const prog = 1 - Math.pow(1 - ramp(s, 0, 1), 2);
+    const xA = p.x - w * 0.22 + 30, xB = p.x + w * 0.05;
+    const cx = lerp(xA, xB, prog);
+    const smoke = ramp(s, 0.6, 1);
+    const text = wrap(p.day, Math.min(96, h * 0.085), w * 0.8 - 60, h * 0.12);
+    const wide = Math.min(w * 0.8, text.wide + 60), high = text.lines.length * text.z * 1.1 + 30;
+    // label rests centred; it only nudges sideways while fading in, so it never leaves the slot
+    const lxEnd = clamp(p.x, L + wide / 2 + 20, R - wide / 2 - 20);
+    const room = Math.max(0, R - 20 - wide / 2 - lxEnd);
+    const slide = 1 - ease(ramp(s, 1, 2));
+    const lx = lxEnd + Math.min(w * 0.2, room) * slide, ly = p.y - h * 0.36;
+    const lv = ramp(s, 1, 1.3);
+    return { w, h, s, t, cw, ch, wr, gy, bottom, cx, smoke, text, wide, high, lx, ly, lv };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, cw = g.cw, ch = g.ch, wr = g.wr;
+      const L = p.x - p.w / 2, R = p.x + p.w / 2;
+      c.save();
+      c.beginPath(); c.rect(L, p.y - p.h / 2, p.w, p.h); c.clip();
+
+      // road
+      c.fillStyle = col.third;
+      c.fillRect(L, g.gy, p.w, g.bottom - g.gy);
+      c.fillStyle = col.paper;
+      c.fillRect(L, g.gy - 7, p.w, 14);
+      c.save();
+      c.strokeStyle = col.paper; c.lineWidth = 10; c.setLineDash([60, 50]);
+      const mid = g.gy + (g.bottom - g.gy) / 2;
+      c.beginPath(); c.moveTo(L, mid); c.lineTo(R, mid); c.stroke();
+      c.restore();
+
+      // car
+      const car = () => {
+        c.beginPath();
+        c.roundRect(-cw / 2, -ch * 0.8, cw, ch * 0.6, ch * 0.12);
+        c.moveTo(-cw * 0.28, -ch * 0.78); c.lineTo(-cw * 0.18, -ch * 1.05);
+        c.lineTo(cw * 0.14, -ch * 1.05); c.lineTo(cw * 0.26, -ch * 0.78); c.closePath();
+      };
+      const wheel = x => {
+        c.fillStyle = col.paper; c.beginPath(); c.arc(x, -wr, wr + EDGE / 2, 0, 7); c.fill();
+        c.fillStyle = col.ink; c.beginPath(); c.arc(x, -wr, wr, 0, 7); c.fill();
+        c.fillStyle = col.paper; c.beginPath(); c.arc(x, -wr, wr * 0.4, 0, 7); c.fill();
+      };
+      c.save();
+      c.translate(g.cx, g.gy);
+      c.lineJoin = "round"; c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+      car(); c.stroke();
+      c.fillStyle = col.accent; car(); c.fill();
+      c.fillStyle = col.paper;
+      c.beginPath();
+      c.moveTo(-cw * 0.23, -ch * 0.8); c.lineTo(-cw * 0.16, -ch * 1.0);
+      c.lineTo(cw * 0.1, -ch * 1.0); c.lineTo(cw * 0.2, -ch * 0.8); c.closePath(); c.fill();
+      c.beginPath(); c.arc(cw * 0.46, -ch * 0.5, ch * 0.07, 0, 7); c.fill();
+      wheel(-cw * 0.3); wheel(cw * 0.3);
+      c.restore();
+
+      // smoke from the bonnet
+      if (g.smoke > 0) {
+        for (let i = 0; i < 3; i++) {
+          const f = (((g.t * 0.5 + i / 3) % 1) + 1) % 1;
+          const x = g.cx + cw * 0.4 + f * cw * 0.12 + Math.sin(f * 6 + i) * 10;
+          const y = g.gy - ch * 0.85 - f * g.h * 0.16;
+          const r = 18 + f * 42;
+          c.save();
+          c.globalAlpha *= g.smoke * (1 - f);
+          c.fillStyle = col.paper; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+          c.restore();
+        }
+      }
+
+      // day label slides in beside the car, always inside the slot
+      if (g.lv > 0) {
+        c.save();
+        c.globalAlpha *= g.lv;
+        c.fillStyle = col.paper; c.strokeStyle = col.accent; c.lineWidth = 8; c.lineJoin = "round";
+        c.beginPath(); c.roundRect(g.lx - g.wide / 2, g.ly - g.high / 2, g.wide, g.high, 24); c.fill(); c.stroke();
+        c.fillStyle = col.ink; write(c, g.text, g.lx, g.ly);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), cw = g.cw, ch = g.ch;
+      const L = p.x - p.w / 2, R = p.x + p.w / 2, T = p.y - p.h / 2, B = p.y + p.h / 2;
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = (a, b, d, e) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, d); y1 = Math.max(y1, e); };
+      add(L, g.gy - 7, R, B);
+      add(g.cx - cw / 2 - EDGE, g.gy - ch * 1.05 - EDGE, g.cx + cw / 2 + EDGE, g.gy + EDGE);
+      if (g.smoke > 0) {
+        add(g.cx + cw * 0.4 - 20, g.gy - ch * 0.85 - g.h * 0.16 - 60, g.cx + cw * 0.52 + 60, g.gy - ch * 0.85 + 60);
+      }
+      if (g.lv > 0) {
+        add(
+          clamp(g.lx - g.wide / 2, L, R), clamp(g.ly - g.high / 2, T, B),
+          clamp(g.lx + g.wide / 2, L, R), clamp(g.ly + g.high / 2, T, B)
+        );
+      }
+      return [clamp(x0, L, R), clamp(y0, T, B), clamp(x1, L, R), clamp(y1, T, B)];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(clamp(p.s, 0, 2))],
+        anchors: {
+          car: [g.cx, g.gy - g.ch * 0.5],
+          smoke: [g.cx + g.cw * 0.4, g.gy - g.ch * 0.85],
+          day: [g.lx, g.ly]
+        }
+      };
+    }
+  };
+})();

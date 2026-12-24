@@ -1,0 +1,128 @@
+=== weeklysave
+KINDS["weeklysave"] = (function(){
+  const names = ["empty", "filling", "weeks"];
+  const EDGE = 14, N = 12;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const rgb = hex => { let h = String(hex).replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const mix = (a, b, v) => { const x = rgb(a), y = rgb(b); return "rgb(" + x.map((n, i) => Math.round(lerp(n, y[i], v))).join(",") + ")"; };
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.92 : /[ilIj.,:;'!| ]/.test(ch) ? 0.31 : /[A-Z]/.test(ch) ? 0.73 : 0.6), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)) };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const level = s => ease(ramp(s, 0.5, 2));
+  const ticks = s => ramp(s, 0.9, 2) * N;
+  const billA = s => ramp(s, 0, 0.15) * (1 - ramp(s, 1.05, 1.35));
+  const billY = (g, s) => lerp(g.bY0, g.bY1, ease(ramp(s, 0, 1.1)));
+  const jarPath = (c, g) => { c.beginPath(); c.roundRect(g.jx - g.jw / 2, g.jt, g.jw, g.jh, g.jw * 0.14); };
+  const lidPath = (c, g) => { c.beginPath(); c.roundRect(g.jx - g.jw * 0.56, g.jt - g.lidH, g.jw * 1.12, g.lidH, g.lidH * 0.45); };
+  const platePath = (c, g) => { c.beginPath(); c.roundRect(g.jx - g.plate.w / 2, g.py - g.plate.h / 2, g.plate.w, g.plate.h, 24); };
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2;
+    const jw = w * 0.32, jh = h * 0.42, jx = p.x - w * 0.22, jt = T + h * 0.44, jb = jt + jh;
+    const lidH = Math.min(h * 0.05, jw * 0.14), py = jt + jh * 0.5;
+    const bw = jw * 0.42, bh = bw * 0.5, bY0 = T + h * 0.23, bY1 = jt - lidH - bh * 0.8;
+    const cw = w * 0.36, ch = h * 0.46, cx = p.x + w * 0.23, ct = T + h * 0.44, cb = ct + ch, cl = cx - cw / 2;
+    const hb = ch * 0.16, gw = cw * 0.72, gx = cx - gw / 2, gy = ct + hb + ch * 0.08, gh = ch - hb - ch * 0.16;
+    const cellW = gw / 3, cellH = gh / 4;
+    const period = wrap(p.period, Math.min(72, h * 0.06), w * 0.9, h * 0.16);
+    const amount = wrap(p.amount, Math.min(110, h * 0.1), jw * 0.7, jh * 0.3);
+    const plate = { w: Math.min(jw * 0.9, amount.wide + 60), h: amount.lines.length * amount.z * 1.1 + 30 };
+    return { w, h, T, jw, jh, jx, jt, jb, lidH, py, bw, bh, bY0, bY1, cw, ch, cx, cl, ct, cb, hb, gx, gy, gw, cellW, cellH,
+      period, periodY: T + h * 0.09, amount, plate };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, s = clamp(p.s, 0, 2);
+      const lv = level(s), surface = g.jb - (g.jh - 16) * lv, tk = ticks(s), bA = billA(s);
+      c.save();
+      c.lineJoin = "round";
+
+      c.fillStyle = col.paper; write(c, g.period, p.x, g.periodY);
+
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+      jarPath(c, g); c.stroke(); lidPath(c, g); c.stroke();
+      c.fillStyle = col.second; jarPath(c, g); c.fill();
+      if (lv > 0) {
+        c.save(); jarPath(c, g); c.clip();
+        c.fillStyle = col.accent; c.fillRect(g.jx - g.jw / 2, surface, g.jw, g.jb - surface);
+        c.restore();
+      }
+      c.fillStyle = col.third; lidPath(c, g); c.fill();
+
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+      platePath(c, g); c.stroke();
+      c.fillStyle = col.paper; platePath(c, g); c.fill();
+      c.fillStyle = col.ink; write(c, g.amount, g.jx, g.py);
+
+      if (bA > 0) {
+        c.save(); c.globalAlpha *= bA;
+        const y = billY(g, s);
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+        c.beginPath(); c.roundRect(g.jx - g.bw / 2, y - g.bh / 2, g.bw, g.bh, 10); c.stroke();
+        c.fillStyle = col.third; c.fill();
+        c.fillStyle = col.paper; c.beginPath(); c.arc(g.jx, y, g.bh * 0.22, 0, 7); c.fill();
+        c.restore();
+      }
+
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+      c.beginPath(); c.roundRect(g.cl, g.ct, g.cw, g.ch, 22); c.stroke();
+      c.fillStyle = col.paper; c.fill();
+      c.fillStyle = col.accent; c.beginPath(); c.roundRect(g.cl, g.ct, g.cw, g.hb, [22, 22, 0, 0]); c.fill();
+
+      for (let i = 0; i < N; i++) {
+        const row = Math.floor(i / 3), k = i % 3;
+        const x = g.gx + (k + 0.5) * g.cellW, y = g.gy + (row + 0.5) * g.cellH;
+        const cwid = g.cellW - 16, chei = g.cellH - 16;
+        const v = clamp(tk - i, 0, 1), e = ease(v);
+        c.fillStyle = mix(col.third, col.accent, e);
+        c.beginPath(); c.roundRect(x - cwid / 2, y - chei / 2, cwid, chei, 12); c.fill();
+        if (e > 0) {
+          c.save(); c.translate(x, y); c.scale(e, e);
+          const sz = Math.min(cwid, chei) * 0.32;
+          c.strokeStyle = col.paper; c.lineCap = "round"; c.lineJoin = "round"; c.lineWidth = Math.max(6, sz * 0.3);
+          c.beginPath(); c.moveTo(-sz * 0.9, sz * 0.05); c.lineTo(-sz * 0.3, sz * 0.6); c.lineTo(sz * 0.95, -sz * 0.6); c.stroke();
+          c.restore();
+        }
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), s = clamp(p.s, 0, 2);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = (a, b, d, e) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, d); y1 = Math.max(y1, e); };
+      const pw = g.period.wide, ph = g.period.lines.length * g.period.z * 1.1;
+      add(p.x - pw / 2, g.periodY - ph / 2, p.x + pw / 2, g.periodY + ph / 2);
+      add(g.jx - g.jw * 0.56 - EDGE, g.jt - g.lidH - EDGE, g.jx + g.jw * 0.56 + EDGE, g.jb + EDGE);
+      add(g.jx - g.plate.w / 2 - EDGE, g.py - g.plate.h / 2 - EDGE, g.jx + g.plate.w / 2 + EDGE, g.py + g.plate.h / 2 + EDGE);
+      add(g.cl - EDGE, g.ct - EDGE, g.cl + g.cw + EDGE, g.cb + EDGE);
+      if (billA(s) > 0) {
+        const y = billY(g, s);
+        add(g.jx - g.bw / 2 - EDGE, y - g.bh / 2 - EDGE, g.jx + g.bw / 2 + EDGE, y + g.bh / 2 + EDGE);
+      }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p), s = clamp(p.s, 0, 2);
+      return { state: names[Math.round(s)], anchors: { jar: [g.jx, g.jt], calendar: [g.cx, g.ct], amount: [g.jx, g.py] } };
+    }
+  };
+})();

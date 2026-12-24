@@ -1,0 +1,5 @@
+```json
+[{"moment": 11, "from_word": 10, "to_word": 19}, {"moment": 66, "from_word": 65, "to_word": 71}, {"moment": 92, "from_word": 91, "to_word": 100}, {"moment": 103, "from_word": 103, "to_word": 108}]
+```
+
+Note: The gap between the counting-number card and the grey-light-bulb cannot reach 1.0 s under the rules. The bulb already appears at word 103, the latest word allowed for it, and the counting card must stay until word 100, the end of its sentence.

@@ -1,0 +1,105 @@
+=== charge
+KINDS["charge"] = (function(){
+  const names = ["line", "stacked"];
+  const LINE = 24, GAP = 10, PAD = 46;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[MW@%]/.test(ch) ? 0.96 : /[mw]/.test(ch) ? 0.9 : /[ilIj.,:;'!| ]/.test(ch) ? 0.32 : /[A-Z&]/.test(ch) ? 0.74 : 0.62), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.15 <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)) };
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, s = clamp(p.s, 0, 1);
+    const sw = w - 2 * LINE - 12;
+    const left = p.x - sw / 2, right = p.x + sw / 2;
+    const inner = sw - 2 * PAD - 40;
+    const head = h * 0.15;
+    const row = (name, amount) => {
+      const a = wrap(amount, Math.min(84, h * 0.076), inner * 0.36, h * 0.2);
+      const n = wrap(name, Math.min(66, h * 0.06), inner - a.wide - 36, h * 0.24);
+      const high = Math.max(h * 0.19, n.lines.length * n.z * 1.15 + 2 * PAD + 10, a.lines.length * a.z * 1.15 + 2 * PAD + 10);
+      return { n, a, high };
+    };
+    const one = row(p.name, p.amount), two = row(p.name2, p.amount2);
+    const foot = h * 0.04;
+    const grow = ease(ramp(s, 0, 0.5));
+    const sh = head + one.high + two.high * grow + foot;
+    const top = p.y - sh / 2;
+    const y1 = top + head + one.high / 2;
+    const y2 = top + head + one.high + two.high / 2;
+    return { w, h, s, sw, sh, left, right, top, head, one, two, y1, y2, grow };
+  };
+  const write = (c, f, x, y, align) => {
+    c.font = font(f.z); c.textAlign = align; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.15));
+  };
+  const line = (c, col, g, r, y) => {
+    const mark = Math.min(r.high - 2 * PAD, 110);
+    c.fillStyle = col.accent;
+    c.beginPath(); c.roundRect(g.left + PAD, y - mark / 2, 16, mark, 8); c.fill();
+    c.fillStyle = col.ink;
+    write(c, r.n, g.left + PAD + 40, y, "left");
+    write(c, r.a, g.right - PAD, y, "right");
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, s = g.s;
+      const sheet = () => { c.beginPath(); c.roundRect(g.left, g.top, g.sw, g.sh, 36); };
+      c.save();
+      c.setLineDash([]); c.lineJoin = "round"; c.lineCap = "round";
+      c.strokeStyle = col.paper; c.lineWidth = 2 * LINE; sheet(); c.stroke();
+      c.strokeStyle = col.ground; c.lineWidth = 2 * GAP; sheet(); c.stroke();
+      c.fillStyle = col.paper; sheet(); c.fill();
+
+      c.save(); sheet(); c.clip();
+      c.fillStyle = col.second; c.fillRect(g.left, g.top, g.sw, g.head);
+      const ch = g.head * 0.58, cw = ch * 1.55, cx = g.left + PAD, cy = g.top + (g.head - ch) / 2;
+      c.fillStyle = col.accent; c.beginPath(); c.roundRect(cx, cy, cw, ch, 14); c.fill();
+      c.fillStyle = col.ink; c.fillRect(cx, cy + ch * 0.2, cw, ch * 0.18);
+      c.fillStyle = col.paper; c.beginPath(); c.roundRect(cx + cw * 0.12, cy + ch * 0.62, cw * 0.4, ch * 0.14, 6); c.fill();
+      c.beginPath();
+      c.roundRect(cx + cw + 36, cy + ch * 0.12, g.sw * 0.34, ch * 0.24, ch * 0.12);
+      c.roundRect(cx + cw + 36, cy + ch * 0.64, g.sw * 0.22, ch * 0.24, ch * 0.12);
+      c.fill();
+
+      line(c, col, g, g.one, g.y1);
+
+      const seen = ramp(s, 0.42, 0.7);
+      if (seen > 0) {
+        const f = ramp(s, 0.42, 1);
+        const dy = -70 * (1 - f * f) - 12 * Math.sin(Math.PI * ramp(s, 0.84, 1));
+        c.save(); c.globalAlpha *= seen;
+        c.strokeStyle = col.second; c.lineWidth = 6;
+        c.beginPath(); c.moveTo(g.left + PAD, g.y1 + g.one.high / 2); c.lineTo(g.right - PAD, g.y1 + g.one.high / 2); c.stroke();
+        line(c, col, g, g.two, g.y2 + dy);
+        c.restore();
+      }
+      c.restore();
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      return [g.left - LINE, g.top - LINE, g.right + LINE, g.top + g.sh + LINE];
+    },
+    report(p) {
+      const g = geo(p);
+      const anchors = { first: [p.x, g.y1], sheet: [p.x, g.top + g.sh / 2] };
+      if (g.s > 0.5) anchors.second = [p.x, g.y2];
+      return { state: names[Math.round(g.s)], anchors };
+    }
+  };
+})();

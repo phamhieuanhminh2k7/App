@@ -1,0 +1,1 @@
+{"part":"choosing","rule":"End every video by squeezing a new card in above the jar, then bringing back the video's opening boxes changed, each shown on its own once the jar is gone.","check":{"last":"piece","op":"in","value":["charges","paycard","receipt"]},"already":false}

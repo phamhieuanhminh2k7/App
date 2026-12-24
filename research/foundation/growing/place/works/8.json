@@ -1,0 +1,218 @@
+{
+ "id": "8",
+ "input": {
+  "id": "8",
+  "title": "The rule nobody remembers",
+  "script": "Every company has a rule that nobody can explain. In one office, each order needed three signatures. The paper went up to the third floor and came back after nine days. Nobody knew why. A new worker asked, and they laughed at her. She asked again. It turned out that thirty years ago somebody had stolen a typewriter. The thief was long gone, and so were the typewriters. The rule was still at work. They removed it on a Friday. On Monday orders took one day. Once a year, ask of every rule who it is protecting. If nobody knows, it protects itself."
+ },
+ "rows": [
+  {
+   "moment": 29,
+   "word": "nine",
+   "card": "counting-number",
+   "from_word": 26,
+   "to_word": 30,
+   "place": "middle",
+   "size": 0.7,
+   "sound": "sound-page-turn",
+   "section": "marks",
+   "from": 9.65,
+   "to": 11.24,
+   "sentence": 3,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "a"
+  },
+  {
+   "moment": 36,
+   "word": "worker",
+   "card": "grey-man-standing",
+   "from_word": 34,
+   "to_word": 42,
+   "place": "middle-left",
+   "size": 0.5,
+   "sound": null,
+   "section": "objects",
+   "from": 12.91,
+   "to": 15.77,
+   "sentence": 5,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "left",
+   "id": "b"
+  },
+  {
+   "moment": 84,
+   "word": "one",
+   "card": "counting-number",
+   "from_word": 82,
+   "to_word": 85,
+   "place": "middle",
+   "size": 0.7,
+   "sound": null,
+   "section": "marks",
+   "from": 30.85,
+   "to": 32.06,
+   "sentence": 11,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "c"
+  },
+  {
+   "moment": 100,
+   "word": "it",
+   "card": "grey-light-bulb",
+   "from_word": 100,
+   "to_word": 102,
+   "place": "middle",
+   "size": 0.75,
+   "sound": null,
+   "section": "objects",
+   "from": 37.31,
+   "to": 38.53,
+   "sentence": 13,
+   "last_sentence": true,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "d"
+  }
+ ],
+ "pieces": [
+  {
+   "id": "counting-number",
+   "card": {
+    "what": "a number that counts and stops on its word"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "grey-man-standing",
+   "card": {
+    "what": "a grey clay man who stands, full figure"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "grey-light-bulb",
+   "card": {
+    "what": "a white clay light bulb with rays"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "sound-page-turn",
+   "card": {
+    "what": "a page of paper turned"
+   },
+   "file": null,
+   "new": false
+  }
+ ],
+ "notes": [],
+ "dollars": 0.0827,
+ "money": {
+  "sonnet": 0.0637,
+  "judge": 0.019,
+  "take": 0
+ },
+ "seconds": 16,
+ "clock": 24,
+ "standin": true,
+ "who": "sonnet",
+ "taken": [],
+ "rounds": [
+  {
+   "round": 1,
+   "approve": true,
+   "breaks": [],
+   "notes": []
+  }
+ ],
+ "first_faults": [
+  "row a (counting-number) stands only 0.6 s: too short to see",
+  "row c (counting-number) stands only 0.5 s: too short to see"
+ ],
+ "left": [],
+ "versions": [
+  [
+   {
+    "moment": 29,
+    "word": "nine",
+    "card": "counting-number",
+    "from_word": 26,
+    "to_word": 30,
+    "place": "middle",
+    "size": 0.7,
+    "sound": "sound-page-turn",
+    "section": "marks",
+    "from": 9.65,
+    "to": 11.24,
+    "sentence": 3,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "a"
+   },
+   {
+    "moment": 36,
+    "word": "worker",
+    "card": "grey-man-standing",
+    "from_word": 34,
+    "to_word": 42,
+    "place": "middle-left",
+    "size": 0.5,
+    "sound": null,
+    "section": "objects",
+    "from": 12.91,
+    "to": 15.77,
+    "sentence": 5,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "b"
+   },
+   {
+    "moment": 84,
+    "word": "one",
+    "card": "counting-number",
+    "from_word": 82,
+    "to_word": 85,
+    "place": "middle",
+    "size": 0.7,
+    "sound": null,
+    "section": "marks",
+    "from": 30.85,
+    "to": 32.06,
+    "sentence": 11,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "c"
+   },
+   {
+    "moment": 100,
+    "word": "it",
+    "card": "grey-light-bulb",
+    "from_word": 100,
+    "to_word": 102,
+    "place": "middle",
+    "size": 0.75,
+    "sound": null,
+    "section": "objects",
+    "from": 37.31,
+    "to": 38.53,
+    "sentence": 13,
+    "last_sentence": true,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "d"
+   }
+  ]
+ ],
+ "coverage_shelf": 1.0
+}

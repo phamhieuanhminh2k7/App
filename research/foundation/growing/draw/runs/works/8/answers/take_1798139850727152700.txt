@@ -1,0 +1,1 @@
+{"part":"timing","rule":"Keep a picture that carries the main point of the video on screen about as long as the other pictures, every time it appears, including when it comes back, so it can be taken in calmly and is never gone almost as soon as it shows up.","check":null,"already":true}

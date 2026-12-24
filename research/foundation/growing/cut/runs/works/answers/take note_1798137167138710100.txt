@@ -1,0 +1,1 @@
+{"part":"edges","rule":"Open each cut on the clause that carries the event itself, never on a connective or filler lead-in that only sets up the speaker's next thought.","same_as":7,"check":{"field":"first_word","op":"not_in","value":["so","um","well"]}}

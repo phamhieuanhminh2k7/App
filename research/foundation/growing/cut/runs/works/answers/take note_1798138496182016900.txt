@@ -1,0 +1,1 @@
+{"part":"edges","rule":"When a cut ends on a measured figure, end it on the line that states that figure and drop any self-justifying recap that follows, even when the speaker keeps going.","same_as":6,"check":null}

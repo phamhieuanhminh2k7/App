@@ -1,0 +1,414 @@
+{
+ "id": "2",
+ "input": {
+  "id": "2",
+  "title": "Forgotten subscriptions",
+  "script": "You pay for things you forgot. A film service, twelve dollars. A music service, eleven dollars. A gym you never visit, thirty dollars. They all sit on one card, and the card never complains. Together they take fifty three dollars every month. In a year that is six hundred and thirty six dollars. Cancel the gym today, and three hundred and sixty dollars stays with you. Look at your card tonight."
+ },
+ "rows": [
+  {
+   "id": "a",
+   "shows": "Forgotten charges: film, music, unused gym",
+   "piece": "charges",
+   "props": {
+    "names": [
+     "film",
+     "music",
+     "gym"
+    ],
+    "amounts": [
+     "12 bucks",
+     "11 bucks",
+     "30 bucks"
+    ],
+    "flag": "never visited"
+   },
+   "from_word": 0,
+   "state_words": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     3,
+     17
+    ]
+   ],
+   "to_word": 21,
+   "x": 540,
+   "y": 1140,
+   "w": 1040,
+   "h": 1200
+  },
+  {
+   "id": "b",
+   "shows": "All on one card, which never complains",
+   "piece": "paycard",
+   "props": {
+    "tags": [
+     "film",
+     "music",
+     "gym"
+    ],
+    "note": "no complaints"
+   },
+   "from_word": 23,
+   "state_words": [
+    [
+     0,
+     23
+    ],
+    [
+     1,
+     26
+    ],
+    [
+     2,
+     31
+    ]
+   ],
+   "to_word": 34,
+   "x": 540,
+   "y": 1140,
+   "w": 1040,
+   "h": 1200
+  },
+  {
+   "id": "c",
+   "shows": "53 bucks monthly is 636 a year",
+   "piece": "receipt",
+   "props": {
+    "title": "forgotten",
+    "line": "53 bucks",
+    "total": "636 bucks"
+   },
+   "from_word": 36,
+   "state_words": [
+    [
+     0,
+     36
+    ],
+    [
+     1,
+     38
+    ],
+    [
+     2,
+     42
+    ]
+   ],
+   "to_word": 47,
+   "x": 540,
+   "y": 1140,
+   "w": 1040,
+   "h": 1200
+  },
+  {
+   "id": "d",
+   "shows": "Cancel gym, keep 360 bucks",
+   "piece": "keepjar",
+   "props": {
+    "item": "gym",
+    "price": "30 bucks",
+    "total": "360 bucks",
+    "next": "check tonight"
+   },
+   "from_word": 49,
+   "state_words": [
+    [
+     0,
+     49
+    ],
+    [
+     1,
+     53
+    ],
+    [
+     2,
+     55
+    ],
+    [
+     3,
+     57
+    ]
+   ],
+   "to_word": 58,
+   "x": 540,
+   "y": 1140,
+   "w": 1040,
+   "h": 1200
+  },
+  {
+   "id": "e",
+   "shows": "Same three boxes, gym now cancelled",
+   "piece": "charges",
+   "props": {
+    "names": [
+     "film",
+     "music",
+     "gym"
+    ],
+    "amounts": [
+     "12 bucks",
+     "11 bucks",
+     "0 bucks"
+    ],
+    "flag": "cancelled"
+   },
+   "from_word": 60,
+   "state_words": [
+    [
+     3,
+     60
+    ]
+   ],
+   "to_word": 70,
+   "x": 540,
+   "y": 1140,
+   "w": 1040,
+   "h": 1200
+  }
+ ],
+ "pieces": [
+  {
+   "id": "charges",
+   "card": {
+    "what": "A stack of three large recurring-charge tiles, each with an icon, a name and an amount",
+    "states": [
+     [
+      "hidden",
+      "three blank tiles, each showing only a question mark"
+     ],
+     [
+      "first",
+      "the top tile flips to show its name and amount"
+     ],
+     [
+      "second",
+      "the middle tile flips to show its name and amount"
+     ],
+     [
+      "flagged",
+      "the bottom tile flips and a short flag is stamped across it"
+     ]
+    ],
+    "moves": "tiles flip over one by one, then the flag stamps onto the last",
+    "props": {
+     "names": {
+      "means": "name of each charge",
+      "example": [
+       "film",
+       "music",
+       "gym"
+      ],
+      "other": [
+       "cloud storage",
+       "news site",
+       "meal kit box"
+      ]
+     },
+     "amounts": {
+      "means": "amount of each charge",
+      "example": [
+       "12 bucks",
+       "11 bucks",
+       "30 bucks"
+      ],
+      "other": [
+       "3 bucks",
+       "18 bucks",
+       "125 bucks"
+      ]
+     },
+     "flag": {
+      "means": "words stamped on the last tile",
+      "example": "never visited",
+      "other": "not opened since spring"
+     }
+    }
+   },
+   "file": "pieces/2_charges.js",
+   "new": true
+  },
+  {
+   "id": "paycard",
+   "card": {
+    "what": "One large payment card that carries recurring charges",
+    "states": [
+     [
+      "alone",
+      "a big plain card by itself"
+     ],
+     [
+      "loaded",
+      "labelled charge tags drop one by one and clip onto the card"
+     ],
+     [
+      "silent",
+      "the card has closed, content eyes and a small note sits beneath while the tags stay clipped on"
+     ]
+    ],
+    "moves": "tags drop and clip on, the card sags slightly under them, then its eyes close",
+    "props": {
+     "tags": {
+      "means": "labels of the charges clipped on",
+      "example": [
+       "film",
+       "music",
+       "gym"
+      ],
+      "other": [
+       "cloud storage",
+       "news site",
+       "meal kit box"
+      ]
+     },
+     "note": {
+      "means": "short words under the card",
+      "example": "no complaints",
+      "other": "it just keeps paying"
+     }
+    }
+   },
+   "file": "pieces/2_paycard.js",
+   "new": true
+  },
+  {
+   "id": "keepjar",
+   "card": {
+    "what": "A charge tag beside an empty jar; cancelling it fills the jar with the money kept",
+    "states": [
+     [
+      "charged",
+      "a large tag with the item and price above an empty jar"
+     ],
+     [
+      "cancelled",
+      "a thick cross lands on the tag"
+     ],
+     [
+      "filling",
+      "the tag leaves and a flat colour rises inside the jar"
+     ],
+     [
+      "kept",
+      "the jar is full and a large total sits on it"
+     ],
+     [
+      "check",
+      "the jar shrinks low and a magnifier over a card, with a small moon and short words, takes the space above"
+     ]
+    ],
+    "moves": "the cross stamps, the flat fill rises, the total lands, then the magnifier sweeps across the card",
+    "props": {
+     "item": {
+      "means": "what is cancelled",
+      "example": "gym",
+      "other": "meal kit box"
+     },
+     "price": {
+      "means": "its regular charge",
+      "example": "30 bucks",
+      "other": "125 bucks"
+     },
+     "total": {
+      "means": "amount kept",
+      "example": "360 bucks",
+      "other": "1500 bucks"
+     },
+     "next": {
+      "means": "short call to act",
+      "example": "check tonight",
+      "other": "look this weekend"
+     }
+    }
+   },
+   "file": "pieces/2_keepjar.js",
+   "new": true
+  }
+ ],
+ "notes": [
+  {
+   "text": "the card has a face, eyes and a smile. no faces please, just a plain card",
+   "row": "b",
+   "part": "drawing",
+   "rule": "Draw cards and other objects as plain things, with no faces, eyes, smiles, or other human features on them.",
+   "check": null,
+   "round": 1,
+   "already": false,
+   "applied": true,
+   "standin": true
+  },
+  {
+   "text": "the ending is a new card i've never seen, squeezed in above the jar. end on the three boxes from the start, come back changed, and on their own once the jar is gone",
+   "row": "d",
+   "part": "choosing",
+   "rule": "End the video by bringing back the opening picture, visibly changed to show the outcome and alone on screen after the previous piece has left, instead of introducing a new, unseen piece or adding it alongside another.",
+   "check": null,
+   "round": 1,
+   "already": false,
+   "applied": true,
+   "standin": true
+  },
+  {
+   "text": "too many words on the receipt, '53 bucks × 12 months' is a whole line to read. keep it to a couple of words, like just the bucks",
+   "row": "c",
+   "part": "inputs",
+   "rule": "Keep each line of writing on a piece to a couple of words at most, such as just the amount in bucks, never a whole line or a spelled-out calculation to read.",
+   "check": {
+    "field": "text_words",
+    "op": "max",
+    "value": 2,
+    "where": null
+   },
+   "round": 1,
+   "already": true,
+   "applied": true,
+   "standin": true
+  }
+ ],
+ "rules": [
+  {
+   "part": "drawing",
+   "rule": "Draw cards and other objects as plain things, with no faces, eyes, smiles, or other human features on them.",
+   "check": null,
+   "from": "2"
+  },
+  {
+   "part": "choosing",
+   "rule": "End the video by bringing back the opening picture, visibly changed to show the outcome and alone on screen after the previous piece has left, instead of introducing a new, unseen piece or adding it alongside another.",
+   "check": null,
+   "from": "2"
+  }
+ ],
+ "dollars": 0.5202,
+ "seconds": 163,
+ "cost": {
+  "make": 0.38495799999999997,
+  "notes": 0.13300800000000002,
+  "judge": 0.046496,
+  "take": 0.0022524
+ },
+ "clock": 227,
+ "coverage": 0.2,
+ "approved": true,
+ "loosened": [],
+ "first_plan_faults": [
+  "rule \"Keep every piece on screen long enough to feel calm: no piece should stay for less than the shortest comparable piece in the video, so none is cut short.\": row b stays 3.13 s, must be min 3.67"
+ ],
+ "first_draw_faults": {
+  "charges": [],
+  "paycard": [],
+  "keepjar": []
+ },
+ "standin": true,
+ "who": "sonnet"
+}

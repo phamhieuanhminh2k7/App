@@ -1,0 +1,1 @@
+{"a":{"begins":"I had a","ends":"a cash box"},"b":{"begins":"And?","ends":"they kept walking"},"c":{"begins":"And I stood","ends":"the same man"},"d":{"begins":"And the next","ends":"people who stopped"}}

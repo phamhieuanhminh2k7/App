@@ -1,0 +1,16 @@
+[
+{"story":"Not every fault is wanted fixed; the owner may call for a repair to keep a flicker, so the owner shouldn't always decide. Lesson stated, unresolved.","whose":"advice","begun_here":false,"ended_here":true,"from":638,"to":640},
+{"story":"Guest still has a tomato timer Todd left on the bench, never returned it, and hasn't checked whether it still runs.","whose":"somebody else","begun_here":false,"ended_here":false,"from":643,"to":652},
+{"story":"Todd's van sliding door sticks halfway and must be lifted. Todd has promised to fix it since spring; still unfixed in December.","whose":"somebody else","begun_here":true,"ended_here":false,"from":653,"to":664},
+{"story":"Guest says the van's mileage, about 184,000, matters less than the tyres, since vans are built to keep going.","whose":"advice","begun_here":true,"ended_here":false,"from":665,"to":673},
+{"story":"Guest says the back tyres are bald; Todd says they're fine. Guest suggests the coin-in-tread test, which Todd laughs off. Guest learned it from a tyre man at nineteen.","whose":"how a thing is done","begun_here":true,"ended_here":false,"from":674,"to":689},
+{"story":"Guest insists on proper winter tyres before lake trips, since Todd drives up every weekend. Todd says the first snow comes late. Unresolved; tyres not replaced.","whose":"danger","begun_here":true,"ended_here":true,"from":691,"to":729},
+{"story":"Roof rack clamp is loose and wobbles above sixty. Todd leaves the kayak on all year and calls it a structural element. Rack remains loose.","whose":"danger","begun_here":true,"ended_here":false,"from":698,"to":714},
+{"story":"Guest finished the Orsini sign two days early and plugged it into the shop window overnight just to see it from the street.","whose":"own mistake","begun_here":true,"ended_here":false,"from":734,"to":738},
+{"story":"Mr Orsini calls before nine: his cousin saw the lit sign reading 'Orsini's Pharmcy', missing an A. Guest had proofed it many times and missed it.","whose":"own mistake","begun_here":false,"ended_here":false,"from":742,"to":759},
+{"story":"Remake: guest pulled tubing, rebent and reglassed the section, and cooked an electrode. Cost $1,340 plus time, over eleven days.","whose":"own mistake","begun_here":false,"ended_here":true,"from":761,"to":765},
+{"story":"Orsini is nice about the misspelled sign, but his cousin, a pharmacist, now tells everyone about it.","whose":"somebody else","begun_here":false,"ended_here":true,"from":767,"to":772},
+{"story":"Lesson: have someone who doesn't love the work read it before it leaves the bench. Guest's neighbour, a crossword solver, now reads her signs.","whose":"advice","begun_here":true,"ended_here":true,"from":776,"to":789},
+{"story":"Shop's blue coffee-cup sign was restored by the previous owner. Guest says she will never touch it.","whose":"how a thing is done","begun_here":true,"ended_here":true,"from":791,"to":793},
+{"story":"Guest answers emails herself; nephew forwards refund requests. She promises to read any email about a sign sitting in a basement since 1981.","whose":"how a thing is done","begun_here":true,"ended_here":true,"from":795,"to":801}
+]

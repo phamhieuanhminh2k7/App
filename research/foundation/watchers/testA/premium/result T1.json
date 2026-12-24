@@ -1,0 +1,236 @@
+{
+ "letters": {
+  "A": "T1",
+  "B": "S1",
+  "C": "tables"
+ },
+ "score": {
+  "T1": {
+   "known": 0.8,
+   "against": 0,
+   "by_area": {
+    "layers": 0.83,
+    "look": 1.0,
+    "sorts": 0.75,
+    "movement": 0.77,
+    "answers": 0.7,
+    "idea": 0.69
+   }
+  },
+  "S1": {
+   "known": 0.92,
+   "against": 0,
+   "by_area": {
+    "layers": 1.0,
+    "look": 1.0,
+    "sorts": 0.92,
+    "movement": 0.93,
+    "answers": 0.85,
+    "idea": 0.81
+   }
+  },
+  "tables": {
+   "known": 0.88,
+   "against": 0,
+   "by_area": {
+    "layers": 0.83,
+    "look": 0.94,
+    "sorts": 1.0,
+    "movement": 0.93,
+    "answers": 0.85,
+    "idea": 0.69
+   }
+  }
+ },
+ "missed": {
+  "T1": [
+   [
+    1,
+    "layers",
+    3,
+    "The real background behind the speaker is replaced with imagery that illustrates his words while he keeps talking in front of it: rows of blue-tinted copies of himself (8.6-11.1 s) and ranks of small robot figures (30.6-32.3 s)."
+   ],
+   [
+    1,
+    "sorts",
+    2,
+    "A very wide shot of both people at the table, small in a sea of black with words in the space above, is used for the wrap-up lines (36.8-37.8 s and 41.3-42.6 s)."
+   ],
+   [
+    1,
+    "sorts",
+    2,
+    "When the speaker addresses viewers, the footage plays inside a centred phone mock-up with a play icon and progress bar, with text flanking it left and right (38.1-41.1 s)."
+   ],
+   [
+    1,
+    "sorts",
+    2,
+    "The source is a two-person podcast, and the edit cuts to the other person for his reply with a short caption beside him (14.0-15.6 s) before the second speaker takes over."
+   ],
+   [
+    1,
+    "movement",
+    3,
+    "Text builds word by word in time with the speech, each new word fading in from grey, and earlier words of the phrase stay put."
+   ],
+   [
+    0,
+    "movement",
+    2,
+    "The video opens at once on the speaker mid-sentence with a bright glow flash and a huge 'AI' behind him, with no title card or intro (0.1 s)."
+   ],
+   [
+    1,
+    "answers",
+    3,
+    "Nearly every abstract phrase gets a literal picture at the moment it is said, such as 'unlimited employees' as an infinity sign made of tiny people and 'not enough people' as an empty office (25.6-27.3 s)."
+   ],
+   [
+    1,
+    "answers",
+    3,
+    "On graphic screens the on-screen words are the spoken words themselves, arranged as part of the composition around the object, with no separate subtitle line added."
+   ],
+   [
+    1,
+    "idea",
+    3,
+    "The clip delivers one mental model, that AI gives you unlimited workers, and opens by stating that claim outright in the first 2.5 seconds."
+   ],
+   [
+    1,
+    "idea",
+    3,
+    "A visual thread of multiplied workers recurs: the infinity of people, cloned speakers, the robot army with '3,000', three people against the work of 300, and finally 'your AI team'."
+   ],
+   [
+    1,
+    "idea",
+    2,
+    "The abstract idea is anchored in concrete, locally familiar examples: being Ambani, shown as his skyscraper home, and a rupee balance falling to zero."
+   ]
+  ],
+  "S1": [
+   [
+    1,
+    "sorts",
+    2,
+    "The source is a two-person podcast, and the edit cuts to the other person for his reply with a short caption beside him (14.0-15.6 s) before the second speaker takes over."
+   ],
+   [
+    1,
+    "movement",
+    2,
+    "The video opens at once on the speaker mid-sentence with a bright glow flash and a huge 'AI' behind him, with no title card or intro (0.1 s)."
+   ],
+   [
+    1,
+    "answers",
+    3,
+    "On graphic screens the on-screen words are the spoken words themselves, arranged as part of the composition around the object, with no separate subtitle line added."
+   ],
+   [
+    1,
+    "idea",
+    3,
+    "The clip delivers one mental model, that AI gives you unlimited workers, and opens by stating that claim outright in the first 2.5 seconds."
+   ],
+   [
+    1,
+    "idea",
+    2,
+    "The abstract idea is anchored in concrete, locally familiar examples: being Ambani, shown as his skyscraper home, and a rupee balance falling to zero."
+   ]
+  ],
+  "tables": [
+   [
+    1,
+    "layers",
+    3,
+    "The real background behind the speaker is replaced with imagery that illustrates his words while he keeps talking in front of it: rows of blue-tinted copies of himself (8.6-11.1 s) and ranks of small robot figures (30.6-32.3 s)."
+   ],
+   [
+    1,
+    "look",
+    2,
+    "Blue is the main accent on the light screens (key words, connector lines, ticks, card rules), and red appears only on the draining balance bar (21.8-23.1 s)."
+   ],
+   [
+    1,
+    "movement",
+    2,
+    "Just before several cuts to a light screen, a solid white rectangle pops over the footage as a flash transition (1.3, 11.1, 18.3, 32.3, 42.6 s)."
+   ],
+   [
+    1,
+    "answers",
+    3,
+    "On graphic screens the on-screen words are the spoken words themselves, arranged as part of the composition around the object, with no separate subtitle line added."
+   ],
+   [
+    0,
+    "idea",
+    3,
+    "A visual thread of multiplied workers recurs: the infinity of people, cloned speakers, the robot army with '3,000', three people against the work of 300, and finally 'your AI team'."
+   ],
+   [
+    1,
+    "idea",
+    2,
+    "The abstract idea is anchored in concrete, locally familiar examples: being Ambani, shown as his skyscraper home, and a rupee balance falling to zero."
+   ]
+  ]
+ },
+ "wrong": {
+  "T1": [
+   {
+    "said": "Objects, cards or diagrams are on grey pages from the first frame.",
+    "truth": "Some grey pages open with words only: at 18.6 there is just 'for', and the badge is first seen at 19.1.",
+    "matters": "little"
+   },
+   {
+    "said": "Stressed words are set in serif, including the large white or light grey words in the studio.",
+    "truth": "The giant studio words 'gives', 'that' and '3,000' are bold sans. Only some, such as 'unlimited' and 'brains', are serif.",
+    "matters": "much"
+   },
+   {
+    "said": "Studio words sit at bottom centre, or beside the head when there is space.",
+    "truth": "In the wide two-person shots (37.1-37.6, 41.6-42.6) they sit top centre, above the speakers.",
+    "matters": "little"
+   },
+   {
+    "said": "Never more than two studio stretches in a row.",
+    "truth": "From about 34.6 to 37.6 three studio stretches run together: the yes/no shot, the 'This is very' shot and the wide shot.",
+    "matters": "little"
+   },
+   {
+    "said": "The thesis word 'brain' is the largest word.",
+    "truth": "'unlimited' at 7.7-8.2 is wider and at least as large, spanning nearly the whole frame.",
+    "matters": "little"
+   }
+  ],
+  "S1": [
+   {
+    "said": "The set behind the speaker, including giant words, appears only on stressed claims.",
+    "truth": "The opening puts giant words behind the speaker for ordinary words such as 'gives' and 'that'.",
+    "matters": "little"
+   },
+   {
+    "said": "Speakers on pale pictures become black-and-white cut-outs.",
+    "truth": "In the phone picture (38.1-41.1) the speaker is on a pale page as ordinary colour footage inside the phone.",
+    "matters": "little"
+   },
+   {
+    "said": "The check allows at most 3 giant words behind heads per 30 s, as a rule for matching this video.",
+    "truth": "The first 30 s already has at least four: 'gives', 'that', the word ending in 'y' at 1.1 and 'unlimited'.",
+    "matters": "little"
+   }
+  ]
+ },
+ "order": [
+  "S1",
+  "T1"
+ ],
+ "why": "B has fewer and smaller errors and specifies more of what is visible (giant-word forms, crowd tint, gradient, face brackets, wide table, phone and more distinct picture sorts), so its builders would have to guess less."
+}

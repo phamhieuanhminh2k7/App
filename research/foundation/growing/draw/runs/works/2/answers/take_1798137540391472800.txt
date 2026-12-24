@@ -1,0 +1,1 @@
+{"part":"drawing","rule":"Draw every piece as a plain object with no face: no eyes, no mouth, no smile, and no other facial features.","check":null,"already":false}

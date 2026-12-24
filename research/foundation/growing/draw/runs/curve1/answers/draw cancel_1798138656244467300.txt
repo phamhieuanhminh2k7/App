@@ -1,0 +1,152 @@
+=== cancel
+KINDS["cancel"] = (function(){
+  const names = ["crossed", "saved", "total"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.92 : /[ilIj.,:;'!| ]/.test(ch) ? 0.31 : /[A-Z]/.test(ch) ? 0.73 : 0.6), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)), high: lines.length * z * 1.1 };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const layout = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2, x = p.x, s = clamp(p.s || 0, 0, 2);
+    const cw = w * 0.8;
+    const name = wrap(p.name, Math.min(120, h * 0.09), cw - 120, h * 0.16);
+    const saved = wrap(p.saved, Math.min(96, h * 0.075), cw - 120, h * 0.14);
+    const cardH = name.high + saved.high + 84;
+    const cardTop = T + h * 0.08;
+    const out = ease(ramp(s, 0.45, 0.95)), dy = h * 0.04 * out;
+    const top = cardTop - dy;
+    const nameY = top + 42 + name.high / 2;
+    const savedY = top + 42 + name.high + 12 + saved.high / 2;
+    const r = Math.min(w * 0.06, h * 0.03), coinLw = Math.max(6, r * 0.3);
+    const jw = w * 0.44, jt = T + h * 0.52, jb = T + h - 40, lidH = h * 0.04;
+    const yStart = top + cardH * 0.85, yEnd = jt - lidH - 2 * r;
+    const coins = [];
+    for (let i = 0; i < 5; i++) {
+      const st = 0.6 + i * 0.14, f = ramp(s, st, st + 0.5);
+      coins.push({ x, y: lerp(yStart, yEnd, ease(f)), r, a: ramp(s, st, st + 0.12) * (1 - ramp(f, 0.8, 1)) });
+    }
+    const jarA = ramp(s, 0.3, 0.7);
+    const level = 0.9 * ramp(s, 0.7, 1.95);
+    const surface = jb - (jb - jt) * level;
+    const pop = ramp(s, 1.7, 2), grow = 0.6 + 0.4 * ease(pop);
+    const total = wrap(p.saved, Math.min(140, h * 0.12), jw * 0.84, (jb - jt) * 0.3);
+    const plate = { x, y: (jt + jb) / 2, w: Math.min(jw * 0.9, total.wide + 60), h: total.high + 30, grow, a: clamp(pop * 2.5, 0, 1), f: total };
+    return {
+      x, cw, cardH, cardTop, dy, top, cardA: 1 - out, name, saved, nameY, savedY,
+      strokeHalf: name.wide / 2 + 24, strokeW: Math.max(8, name.z * 0.12),
+      coins, coinLw, jw, jt, jb, lidH, jarA, level, surface, plate, pop
+    };
+  };
+  return {
+    draw(c, p) {
+      const g = layout(p), col = p.col;
+      c.save();
+      c.lineJoin = "round"; c.lineCap = "round";
+
+      if (g.cardA > 0) {
+        c.save(); c.globalAlpha *= g.cardA;
+        const card = () => { c.beginPath(); c.roundRect(g.x - g.cw / 2, g.top, g.cw, g.cardH, 26); };
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; card(); c.stroke();
+        c.fillStyle = col.paper; card(); c.fill();
+        c.fillStyle = col.ink;
+        write(c, g.name, g.x, g.nameY);
+        write(c, g.saved, g.x, g.savedY);
+        c.strokeStyle = col.accent; c.lineWidth = g.strokeW;
+        c.beginPath(); c.moveTo(g.x - g.strokeHalf, g.nameY); c.lineTo(g.x + g.strokeHalf, g.nameY); c.stroke();
+        c.restore();
+      }
+
+      for (const q of g.coins) {
+        if (q.a <= 0) continue;
+        c.save(); c.globalAlpha *= q.a;
+        c.beginPath(); c.arc(q.x, q.y, q.r, 0, Math.PI * 2);
+        c.strokeStyle = col.paper; c.lineWidth = g.coinLw; c.stroke();
+        c.fillStyle = col.accent; c.fill();
+        c.fillStyle = col.ink; c.fillRect(q.x - q.r * 0.08, q.y - q.r * 0.35, q.r * 0.16, q.r * 0.7);
+        c.restore();
+      }
+
+      if (g.jarA > 0) {
+        c.save(); c.globalAlpha *= g.jarA;
+        const lid = () => { c.beginPath(); c.roundRect(g.x - g.jw * 0.36, g.jt - g.lidH, g.jw * 0.72, g.lidH, 12); };
+        const body = () => { c.beginPath(); c.roundRect(g.x - g.jw / 2, g.jt, g.jw, g.jb - g.jt, [16, 16, g.jw * 0.16, g.jw * 0.16]); };
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+        lid(); c.stroke(); body(); c.stroke();
+        c.fillStyle = col.third; lid(); c.fill();
+        c.fillStyle = col.second; body(); c.fill();
+        if (g.level > 0) {
+          c.save(); body(); c.clip();
+          c.fillStyle = col.accent; c.fillRect(g.x - g.jw / 2, g.surface, g.jw, g.jb - g.surface);
+          c.restore();
+        }
+        c.restore();
+      }
+
+      if (g.plate.a > 0) {
+        const q = g.plate;
+        c.save(); c.globalAlpha *= q.a;
+        c.translate(q.x, q.y); c.scale(q.grow, q.grow);
+        const rect = () => { c.beginPath(); c.roundRect(-q.w / 2, -q.h / 2, q.w, q.h, 24); };
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; rect(); c.stroke();
+        c.fillStyle = col.paper; rect(); c.fill();
+        c.fillStyle = col.ink; write(c, q.f, 0, 0);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = layout(p);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = (a, b, d, e) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, d); y1 = Math.max(y1, e); };
+      if (g.cardA > 0) {
+        add(g.x - g.cw / 2 - EDGE, g.top - EDGE, g.x + g.cw / 2 + EDGE, g.top + g.cardH + EDGE);
+      }
+      for (const q of g.coins) {
+        if (q.a <= 0) continue;
+        const m = g.coinLw / 2;
+        add(q.x - q.r - m, q.y - q.r - m, q.x + q.r + m, q.y + q.r + m);
+      }
+      if (g.jarA > 0) {
+        add(g.x - g.jw / 2 - EDGE, g.jt - g.lidH - EDGE, g.x + g.jw / 2 + EDGE, g.jb + EDGE);
+      }
+      if (g.plate.a > 0) {
+        const q = g.plate;
+        const hw = (q.w / 2 + EDGE) * q.grow, hh = (q.h / 2 + EDGE) * q.grow;
+        add(q.x - hw, q.y - hh, q.x + hw, q.y + hh);
+      }
+      if (x0 === Infinity) return [p.x, p.y, p.x, p.y];
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = layout(p);
+      return {
+        state: names[Math.round(clamp(p.s || 0, 0, 2))],
+        anchors: {
+          card: [g.x, g.top + g.cardH / 2],
+          jar: [g.x, g.jt],
+          total: [g.x, (g.jt + g.jb) / 2]
+        }
+      };
+    }
+  };
+})();

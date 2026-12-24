@@ -1,0 +1,1 @@
+{"winner":"one","one_breaks":[],"two_breaks":["stranger can't follow: never says the sign was lit in the shop window overnight, so the cousin driving past comes from nowhere"],"one_approve":true,"two_approve":false,"why":"Same confession and ending, but One plants the sign lit in the window overnight, so the cousin's sighting makes sense; Two skips that setup."}

@@ -1,0 +1,1 @@
+{"part":"edges","rule":"Begin each cut on the first content word of its opening clause, dropping filler words such as \"so\", \"well\", or \"um\" that only set up the speaker's next thought.","same_as":null,"check":{"field":"first_word","op":"not_in","value":["so","um","uh","well"]}}

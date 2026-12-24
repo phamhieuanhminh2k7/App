@@ -1,0 +1,1 @@
+{"a":{"begins":"It was just","ends":"pieces of lead"},"b":{"begins":"Then she asks","ends":"why it's dead"},"c":{"begins":"She was with","ends":"found out later"},"d":{"begins":"The foundation paid","ends":"whole 1912 Kimball"},"e":{"begins":"how much total","ends":"in my life"},"f":{"begins":"So the whole","ends":"with a bathroom"}}

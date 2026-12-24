@@ -1,0 +1,101 @@
+=== calendar
+KINDS["calendar"] = (function(){
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const CW = 0.62;
+  const wrap = (words, maxChars) => {
+    const lines = []; let cur = "";
+    for (const w of words) {
+      const t = cur ? cur + " " + w : w;
+      if (t.length <= maxChars || !cur) cur = t; else { lines.push(cur); cur = w; }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  };
+  const geo = p => {
+    const raw = String(p.days == null ? "" : p.days).trim();
+    const m = raw.match(/\d+/);
+    const n = m ? parseInt(m[0], 10) : 0;
+    const words = raw ? raw.split(/\s+/) : [];
+    const textW = p.w * 0.9;
+    let fs = 40, lines = [];
+    if (words.length) {
+      for (let f = 64; f >= 40; f -= 4) {
+        const mc = Math.floor(textW / (CW * f));
+        if (words.every(w => w.length <= mc)) { fs = f; break; }
+      }
+      lines = wrap(words, Math.floor(textW / (CW * fs)));
+    }
+    const lh = fs * 1.2, textH = lines.length ? lines.length * lh : 0;
+    const gap = lines.length ? Math.max(16, fs * 0.4) : 0;
+    const top = p.y - p.h / 2, Hav = Math.max(0, p.h - textH - gap);
+    const cols = 7, R = Math.ceil(Math.max(n, cols) / cols);
+    const cs = Math.max(1, Math.min(p.w * 0.9 / cols, Hav * 0.95 / R));
+    const W = cs * cols, H = cs * R;
+    const x0 = p.x - W / 2, y0 = top + (Hav - H) / 2;
+    const textTop = p.y + p.h / 2 - textH;
+    const maxChars = lines.reduce((a, l) => Math.max(a, l.length), 0);
+    return { n, cols, R, cs, W, H, x0, y0, lines, fs, lh, textTop, textH, textHalfW: maxChars * CW * fs / 2 };
+  };
+  return {
+    draw(c, p, kit) {
+      const g = geo(p), col = p.col;
+      c.save();
+      c.strokeStyle = col.paper;
+      c.lineWidth = Math.max(4, g.cs * 0.03);
+      c.lineJoin = "round";
+      for (let i = 0; i < g.R * g.cols; i++) {
+        const x = g.x0 + (i % g.cols) * g.cs, y = g.y0 + Math.floor(i / g.cols) * g.cs;
+        c.strokeRect(x, y, g.cs, g.cs);
+      }
+      for (let i = 0; i < g.n; i++) {
+        const k = clamp(p.s * g.n - i, 0, 1);
+        if (k <= 0) continue;
+        const x = g.x0 + (i % g.cols) * g.cs, y = g.y0 + Math.floor(i / g.cols) * g.cs;
+        const A = { x: x + g.cs * 0.25, y: y + g.cs * 0.5 };
+        const B = { x: x + g.cs * 0.43, y: y + g.cs * 0.72 };
+        const C = { x: x + g.cs * 0.75, y: y + g.cs * 0.3 };
+        const L1 = Math.hypot(B.x - A.x, B.y - A.y), L2 = Math.hypot(C.x - B.x, C.y - B.y);
+        const d = k * (L1 + L2);
+        c.strokeStyle = col.accent;
+        c.lineWidth = g.cs * 0.1;
+        c.lineCap = "round";
+        c.lineJoin = "round";
+        c.beginPath();
+        c.moveTo(A.x, A.y);
+        if (d <= L1) {
+          c.lineTo(A.x + (B.x - A.x) * d / L1, A.y + (B.y - A.y) * d / L1);
+        } else {
+          c.lineTo(B.x, B.y);
+          const e = (d - L1) / L2;
+          c.lineTo(B.x + (C.x - B.x) * e, B.y + (C.y - B.y) * e);
+        }
+        c.stroke();
+      }
+      if (g.lines.length) {
+        c.fillStyle = col.paper;
+        c.font = "bold " + g.fs + "px Arial";
+        c.textAlign = "center";
+        c.textBaseline = "top";
+        g.lines.forEach((l, i) => c.fillText(l, p.x, g.textTop + i * g.lh));
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), pad = Math.max(4, g.cs * 0.03) / 2;
+      let x0 = g.x0 - pad, x1 = g.x0 + g.W + pad, y1 = g.y0 + g.H + pad;
+      if (g.lines.length) {
+        x0 = Math.min(x0, p.x - g.textHalfW);
+        x1 = Math.max(x1, p.x + g.textHalfW);
+        y1 = g.textTop + g.textH;
+      }
+      return [x0, g.y0 - pad, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: ["empty", "ticked"][Math.round(clamp(p.s, 0, 1))],
+        anchors: { topLeft: [g.x0, g.y0], bottomRight: [g.x0 + g.W, g.y0 + g.H] }
+      };
+    }
+  };
+})();

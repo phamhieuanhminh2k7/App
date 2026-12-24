@@ -1,0 +1,1 @@
+{"part":"timing","rule":"When a picture's point is something that fills or builds up, such as money in a jar, let it visibly fill early in its time on screen and then stay filled for most of that time, so it never looks empty until just before it leaves.","check":null,"already":false}

@@ -1,0 +1,158 @@
+{
+ "id": "5",
+ "input": {
+  "talk": "talks/5.json",
+  "guest": "Bea Lindqvist, left an airline to restore neon signs"
+ },
+ "story": "Her missing letter leaves Orsini's pharmacy sign misspelled, costing her $1,340.",
+ "others": [
+  "THIS SIDE UP on both sides leaves the depot guessing",
+  "Walt asks her to keep June's flickering N broken",
+  "Flickering bowling pin reveals a hidden sign worth a $48,000 restoration"
+ ],
+ "story_index": 3,
+ "rows": [
+  {
+   "id": "a",
+   "sentence_from": 433,
+   "sentence_to": 434,
+   "begins": "second year, and",
+   "ends": "for a pharmacy.",
+   "from": 1246.77,
+   "to": 1254.28,
+   "order": 1,
+   "role": "setup",
+   "who": "guest",
+   "first_word": "second",
+   "last_word": "pharmacy",
+   "number": false,
+   "jump": false,
+   "text": "GUEST: second year, and I had the Orsini job, which was the big one for me back then. A red script sign for a pharmacy."
+  },
+  {
+   "id": "b",
+   "sentence_from": 746,
+   "sentence_to": 756,
+   "begins": "I said, hi,",
+   "ends": "It's one letter.",
+   "from": 2177.8,
+   "to": 2193.77,
+   "order": 2,
+   "role": "turn",
+   "who": "both",
+   "first_word": "i",
+   "last_word": "letter",
+   "number": false,
+   "jump": true,
+   "text": "GUEST: I said, hi, Mr Orsini, and he said his cousin drove past. Last night. The cousin saw it. Lit up. And it said... it said Orsini's Pharmcy. HOST: Pharmcy. GUEST: No A. I left out the second A. Pharm-A-cy. It's one letter."
+  },
+  {
+   "id": "c",
+   "sentence_from": 764,
+   "sentence_to": 765,
+   "begins": "It cost me",
+   "ends": "his own name.",
+   "from": 2219.77,
+   "to": 2232.45,
+   "order": 3,
+   "role": "payoff",
+   "who": "guest",
+   "first_word": "it",
+   "last_word": "name",
+   "number": true,
+   "jump": true,
+   "text": "GUEST: It cost me thirteen hundred and forty dollars, and that's not counting my time, and it took eleven days. Eleven days of him having a sign in his window that said he couldn't spell his own name."
+  }
+ ],
+ "story_pattern": {
+  "id": "small error big loss",
+  "what": "A minor mistake in a written instruction causes a large, costly failure that could have been prevented."
+ },
+ "row_patterns": [
+  {
+   "id": "valued job opener",
+   "what": "A speaker introduces an early career assignment they regarded as especially important."
+  },
+  {
+   "id": "plain self-cause reveal",
+   "what": "A question about the source is answered with a flat admission that the speaker caused it."
+  },
+  {
+   "id": "closing cost tally",
+   "what": "A final concrete count of the consequence ends the piece."
+  }
+ ],
+ "new_patterns": 1,
+ "pieces": [],
+ "notes": [],
+ "rounds": [
+  {
+   "round": 1,
+   "rows": [
+    {
+     "id": "a",
+     "sentence_from": 433,
+     "sentence_to": 434,
+     "begins": "second year, and",
+     "ends": "for a pharmacy.",
+     "from": 1246.77,
+     "to": 1254.28,
+     "order": 1,
+     "role": "setup",
+     "who": "guest",
+     "first_word": "second",
+     "last_word": "pharmacy",
+     "number": false,
+     "jump": false,
+     "text": "GUEST: second year, and I had the Orsini job, which was the big one for me back then. A red script sign for a pharmacy."
+    },
+    {
+     "id": "b",
+     "sentence_from": 746,
+     "sentence_to": 756,
+     "begins": "I said, hi,",
+     "ends": "It's one letter.",
+     "from": 2177.8,
+     "to": 2193.77,
+     "order": 2,
+     "role": "turn",
+     "who": "both",
+     "first_word": "i",
+     "last_word": "letter",
+     "number": false,
+     "jump": true,
+     "text": "GUEST: I said, hi, Mr Orsini, and he said his cousin drove past. Last night. The cousin saw it. Lit up. And it said... it said Orsini's Pharmcy. HOST: Pharmcy. GUEST: No A. I left out the second A. Pharm-A-cy. It's one letter."
+    },
+    {
+     "id": "c",
+     "sentence_from": 764,
+     "sentence_to": 765,
+     "begins": "It cost me",
+     "ends": "his own name.",
+     "from": 2219.77,
+     "to": 2232.45,
+     "order": 3,
+     "role": "payoff",
+     "who": "guest",
+     "first_word": "it",
+     "last_word": "name",
+     "number": true,
+     "jump": true,
+     "text": "GUEST: It cost me thirteen hundred and forty dollars, and that's not counting my time, and it took eleven days. Eleven days of him having a sign in his window that said he couldn't spell his own name."
+    }
+   ],
+   "story": "Her missing letter leaves Orsini's pharmacy sign misspelled, costing her $1,340.",
+   "approve": true,
+   "notes": []
+  }
+ ],
+ "first_faults": [
+  "rule \"Begin each cut at the first line of the story's main event that needs no reference to earlier talk, and drop any lead-in exchange the story does not depend on.\": the pieces together last 44.5 s, wanted max 42"
+ ],
+ "seconds_long": 36.2,
+ "dollars": 0.1462,
+ "judge_dollars": 0.0159,
+ "seconds": 43.9,
+ "standin": true,
+ "who": "sonnet"
+}

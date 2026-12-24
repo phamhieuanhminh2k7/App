@@ -1,0 +1,1 @@
+{"needed":"A grandmother asks which church the sponge chapel shows and says the spire is missing; the speaker had copied a 1974 brochure that predates the spire's fall, so she refunded the couple's full £680.","runs":[{"from":497,"to":500,"role":"hook"},{"from":504,"to":506,"role":"setup"},{"from":527,"to":528,"role":"payoff"}]}

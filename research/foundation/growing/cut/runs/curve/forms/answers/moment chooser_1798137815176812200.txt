@@ -1,0 +1,1 @@
+{"story":"Guest cut 212 cedar pieces too short, wasting $2,340 of wood","why":"Own careless error wastes $2,340 of cedar, a clear costly consequence","ranges":[[446,481]]}

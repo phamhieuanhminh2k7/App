@@ -1,0 +1,1 @@
+{"needed":"A math teacher with a cedar cut list turns down the counter guy's offer to check it, and the ending is that every piece came out under half length, costing $2,340 for wood that couldn't be used.","runs":[{"from":451,"to":452,"role":"hook"},{"from":456,"to":468,"role":"turn"},{"from":478,"to":479,"role":"payoff"}]}

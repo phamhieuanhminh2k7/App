@@ -1,0 +1,1 @@
+{"winner":"two","one_breaks":["ends on a receipt, not the opening tiles come back","sums shown with $ sign, not bucks","same receipt used three times, card never shown"],"two_breaks":[],"one_approve":false,"two_approve":true,"why":"Two returns to the opening tiles with the gym cancelled and fills a jar with kept money; One ends on a receipt and uses $ signs."}

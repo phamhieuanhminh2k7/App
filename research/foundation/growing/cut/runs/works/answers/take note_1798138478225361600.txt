@@ -1,0 +1,1 @@
+{"part":"order","rule":"Place a story's largest cost figure as the final line of the cut, after the viewer has seen the problem it caused, never before that problem appears on screen.","same_as":6,"check":null}

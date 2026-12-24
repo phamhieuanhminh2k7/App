@@ -1,0 +1,1 @@
+{"needed":"A math teacher who checked every number on his cedar cut list still had the units wrong, so each board came out less than half the length it needed; the ending is the $2,340 loss.","runs":[{"from":212,"to":215,"role":"hook"},{"from":458,"to":468,"role":"turn"},{"from":478,"to":478,"role":"payoff"}]}

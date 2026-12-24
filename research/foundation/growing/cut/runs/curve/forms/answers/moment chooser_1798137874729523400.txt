@@ -1,0 +1,1 @@
+{"story":"Mislabeled inches and centimeters ruined cedar, losing $2,340","why":"Own small labeling error caused a large, costly loss, matching approved patterns.","ranges":[[212,243],[451,494]]}

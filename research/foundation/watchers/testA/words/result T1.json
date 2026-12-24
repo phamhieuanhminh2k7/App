@@ -1,0 +1,195 @@
+{
+ "letters": {
+  "A": "T1",
+  "B": "tables",
+  "C": "S1"
+ },
+ "score": {
+  "T1": {
+   "known": 0.87,
+   "against": 1,
+   "by_area": {
+    "layers": 1.0,
+    "look": 0.83,
+    "sorts": 0.88,
+    "movement": 0.88,
+    "answers": 0.72,
+    "idea": 0.92
+   }
+  },
+  "tables": {
+   "known": 0.9,
+   "against": 0,
+   "by_area": {
+    "layers": 1.0,
+    "look": 0.73,
+    "sorts": 1.0,
+    "movement": 0.88,
+    "answers": 0.83,
+    "idea": 1.0
+   }
+  },
+  "S1": {
+   "known": 0.95,
+   "against": 0,
+   "by_area": {
+    "layers": 1.0,
+    "look": 0.93,
+    "sorts": 1.0,
+    "movement": 0.94,
+    "answers": 0.83,
+    "idea": 1.0
+   }
+  }
+ },
+ "missed": {
+  "T1": [
+   [
+    1,
+    "look",
+    3,
+    "All headline text is one very heavy sans in all caps, centred, with each line stretched or condensed in width and scaled so the lines form a solid justified-looking block."
+   ],
+   [
+    1,
+    "look",
+    2,
+    "The paper stays the same red in all three colour worlds, and its layers are drawn as fine horizontal stripes that get denser as the stack builds up."
+   ],
+   [
+    1,
+    "sorts",
+    3,
+    "One sort of picture is the physical fold in side or three-quarter view, where half the paper swings over on a hinge (3.6-4.6, 5.6-6.6, 6.8-7.8 and 8.6-9.1 s)."
+   ],
+   [
+    -1,
+    "movement",
+    2,
+    "Background colour changes are quick blends of a few tenths of a second timed to the turn in the narration (15.3, 24.3 and 39.3 s)."
+   ],
+   [
+    1,
+    "answers",
+    3,
+    "Each spoken size claim is shown as a visible size relation on the word, such as the 23 stack standing higher than the Burj Khalifa or the 42 stack reaching past the Moon."
+   ],
+   [
+    1,
+    "answers",
+    2,
+    "The switch from real folding to imagined folding ('But numbers never get tired', 15.3 s) is shown by leaving the cream tabletop world for blue while the same stack turns partly pale and glowing."
+   ],
+   [
+    1,
+    "idea",
+    2,
+    "The ending calls back to the seven-fold finger image (43.1-45.1 s) and closes on the two-word imperative 'Keep folding' over a growing stack marked 7, held until the end."
+   ]
+  ],
+  "tables": [
+   [
+    1,
+    "look",
+    3,
+    "All headline text is one very heavy sans in all caps, centred, with each line stretched or condensed in width and scaled so the lines form a solid justified-looking block."
+   ],
+   [
+    1,
+    "look",
+    3,
+    "The art is flat vector with no photos or characters, and depth comes only from a darker side face, a lighter top edge and contact shadows."
+   ],
+   [
+    1,
+    "look",
+    2,
+    "The paper stays the same red in all three colour worlds, and its layers are drawn as fine horizontal stripes that get denser as the stack builds up."
+   ],
+   [
+    1,
+    "movement",
+    2,
+    "When the scale jumps, the old reference leaves and the new one slides or grows in while the stack resizes, with brief motion blur (21.3, 24.3-24.8, 26.3-27.3 and 45.3 s)."
+   ],
+   [
+    1,
+    "movement",
+    2,
+    "Background colour changes are quick blends of a few tenths of a second timed to the turn in the narration (15.3, 24.3 and 39.3 s)."
+   ],
+   [
+    1,
+    "answers",
+    3,
+    "Each spoken size claim is shown as a visible size relation on the word, such as the 23 stack standing higher than the Burj Khalifa or the 42 stack reaching past the Moon."
+   ]
+  ],
+  "S1": [
+   [
+    1,
+    "look",
+    2,
+    "The paper stays the same red in all three colour worlds, and its layers are drawn as fine horizontal stripes that get denser as the stack builds up."
+   ],
+   [
+    1,
+    "movement",
+    2,
+    "Background colour changes are quick blends of a few tenths of a second timed to the turn in the narration (15.3, 24.3 and 39.3 s)."
+   ],
+   [
+    1,
+    "answers",
+    3,
+    "Each spoken size claim is shown as a visible size relation on the word, such as the 23 stack standing higher than the Burj Khalifa or the 42 stack reaching past the Moon."
+   ]
+  ]
+ },
+ "wrong": {
+  "T1": [
+   {
+    "said": "The comparison object is yellow; yellow marks the thing compared with.",
+    "truth": "The edge-of-space reference (24.6-26.1) is a blue band with a dashed line, not a yellow object.",
+    "matters": "little"
+   },
+   {
+    "said": "The hero's number is printed on its face once counting starts.",
+    "truth": "The hero has no number from 39.6 to 42.6, or while it is collapsed to a line (34.6-37.6), although counting started long before.",
+    "matters": "little"
+   },
+   {
+    "said": "The number on the hero is 0.04-0.14 of the frame height.",
+    "truth": "The first numbers are much smaller: the 4 at 6.2 and the 7 at 10.7-12.2 are only about 0.02-0.03 high.",
+    "matters": "little"
+   },
+   {
+    "said": "The headline sits in the upper 15-40% of the frame.",
+    "truth": "At 32.1-33.1 it is a column to the right of the hero, running down to roughly 65-70% of the height. At 36.1-39.1 it also extends well below 40%.",
+    "matters": "little"
+   },
+   {
+    "said": "From 41.8 to 45.2 the early picture of the 7 beside the finger returns.",
+    "truth": "At 42.1 and 42.6 a large unnumbered stack is on screen with no finger. The 7 and finger return at about 43.1.",
+    "matters": "little"
+   }
+  ],
+  "S1": [
+   {
+    "said": "Every full line is stretched to the same width, from 8.5% to 88% of the frame.",
+    "truth": "In the side-column picture (32.1-33.1) the lines fill only the right half, starting near 46%. Some other lines are also visibly inset from those margins.",
+    "matters": "little"
+   },
+   {
+    "said": "In the side-by-side picture the hero stands next to a yellow known thing that slides in from the right.",
+    "truth": "The edge-of-space reference is a blue band, not yellow, and it sits higher at 24.6 than at 25.1, so it comes down from above.",
+    "matters": "little"
+   }
+  ]
+ },
+ "order": [
+  "S1",
+  "T1"
+ ],
+ "why": "C captures more of what gives the video its look, including lines stretched to a shared width and re-fitted as words arrive, the side-column picture, the rising pale fill and fuller colour values, while A is equally sound on structure but leaves those out or describes them more loosely."
+}

@@ -1,0 +1,223 @@
+{
+ "id": "10",
+ "input": {
+  "id": "10",
+  "title": "Tired is not a medal",
+  "script": "He was proud that he slept four hours a night. The whole office admired him. He sent mails at two in the morning, and drank his sixth coffee at nine. Then he signed a contract with one zero too many. It cost the company more than his salary for ten years. After a week of short nights your brain works as if you were drunk. And the worst part is that you do not notice. We think that long hours show how much we care. They show how badly the work is planned. Go home. Sleep is the cheapest tool in the office."
+ },
+ "rows": [
+  {
+   "moment": 14,
+   "card": "grey-man-standing",
+   "from_word": 11,
+   "to_word": 14,
+   "place": "middle-left",
+   "size": 0.5,
+   "sound": null,
+   "section": "objects",
+   "from": 3.57,
+   "to": 5.13,
+   "word": "him.",
+   "sentence": 2,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "left",
+   "id": "a"
+  },
+  {
+   "moment": 47,
+   "card": "clay-coins",
+   "from_word": 44,
+   "to_word": 50,
+   "place": "middle",
+   "size": 0.8,
+   "sound": null,
+   "section": "objects",
+   "from": 15.2,
+   "to": 17.34,
+   "word": "salary",
+   "sentence": 5,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "b"
+  },
+  {
+   "moment": 58,
+   "card": "clay-brain",
+   "from_word": 57,
+   "to_word": 64,
+   "place": "middle",
+   "size": 0.6,
+   "sound": "sound-page-turn",
+   "section": "objects",
+   "from": 19.63,
+   "to": 22.02,
+   "word": "brain",
+   "sentence": 6,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "c"
+  },
+  {
+   "moment": 99,
+   "card": "grey-light-bulb",
+   "from_word": 95,
+   "to_word": 102,
+   "place": "middle",
+   "size": 0.75,
+   "sound": null,
+   "section": "objects",
+   "from": 32.49,
+   "to": 35.09,
+   "word": "tool",
+   "sentence": 11,
+   "last_sentence": true,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "d"
+  }
+ ],
+ "pieces": [
+  {
+   "id": "grey-man-standing",
+   "card": {
+    "what": "a grey clay man who stands, full figure"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "clay-coins",
+   "card": {
+    "what": "stacks of grey clay coins"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "clay-brain",
+   "card": {
+    "what": "a grey clay brain"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "grey-light-bulb",
+   "card": {
+    "what": "a white clay light bulb with rays"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "sound-page-turn",
+   "card": {
+    "what": "a page of paper turned"
+   },
+   "file": null,
+   "new": false
+  }
+ ],
+ "notes": [],
+ "dollars": 0.0517,
+ "money": {
+  "sonnet": 0.0319,
+  "judge": 0.0199,
+  "take": 0
+ },
+ "seconds": 8,
+ "clock": 18,
+ "standin": true,
+ "who": "sonnet",
+ "taken": [],
+ "rounds": [
+  {
+   "round": 1,
+   "approve": true,
+   "breaks": [],
+   "notes": []
+  }
+ ],
+ "first_faults": [],
+ "left": [],
+ "versions": [
+  [
+   {
+    "moment": 14,
+    "card": "grey-man-standing",
+    "from_word": 11,
+    "to_word": 14,
+    "place": "middle-left",
+    "size": 0.5,
+    "sound": null,
+    "section": "objects",
+    "from": 3.57,
+    "to": 5.13,
+    "word": "him.",
+    "sentence": 2,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "a"
+   },
+   {
+    "moment": 47,
+    "card": "clay-coins",
+    "from_word": 44,
+    "to_word": 50,
+    "place": "middle",
+    "size": 0.8,
+    "sound": null,
+    "section": "objects",
+    "from": 15.2,
+    "to": 17.34,
+    "word": "salary",
+    "sentence": 5,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "b"
+   },
+   {
+    "moment": 58,
+    "card": "clay-brain",
+    "from_word": 57,
+    "to_word": 64,
+    "place": "middle",
+    "size": 0.6,
+    "sound": "sound-page-turn",
+    "section": "objects",
+    "from": 19.63,
+    "to": 22.02,
+    "word": "brain",
+    "sentence": 6,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "c"
+   },
+   {
+    "moment": 99,
+    "card": "grey-light-bulb",
+    "from_word": 95,
+    "to_word": 102,
+    "place": "middle",
+    "size": 0.75,
+    "sound": null,
+    "section": "objects",
+    "from": 32.49,
+    "to": 35.09,
+    "word": "tool",
+    "sentence": 11,
+    "last_sentence": true,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "d"
+   }
+  ]
+ ],
+ "coverage_shelf": 1.0
+}

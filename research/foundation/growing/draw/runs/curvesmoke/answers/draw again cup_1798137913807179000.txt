@@ -1,0 +1,156 @@
+=== cup
+KINDS["cup"] = (function(){
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const seg = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const names = ["plain", "priced", "shrugged", "giant"];
+  const CW = 0.7, LH = 1.3;
+  const wrap = (text, px, maxW) => {
+    const words = String(text).split(/\s+/).filter(Boolean), lines = [];
+    let line = "";
+    for (const w of words) {
+      const t = line ? line + " " + w : w;
+      if (line && t.length * px * CW > maxW) { lines.push(line); line = w; } else line = t;
+    }
+    if (line) lines.push(line);
+    return lines;
+  };
+  const fit = (text, maxW, maxH, maxPx) => {
+    for (let px = maxPx; px >= 40; px -= 4) {
+      const lines = wrap(text, px, maxW);
+      if (lines.length * px * LH <= maxH) return { px, lines };
+    }
+    return { px: 40, lines: wrap(text, 40, maxW) };
+  };
+  const widthOf = f => Math.max(0, ...f.lines.map(l => l.length)) * f.px * CW;
+  const geo = p => {
+    const m = Math.min(p.w, p.h), s = clamp(Number(p.s) || 0, 0, 3), t = Number(p.t) || 0;
+    const sc = s < 1 ? 0.7 : s < 2 ? 0.7 - 0.2 * (s - 1) : 0.5 + 1.5 * clamp(s - 2, 0, 1);
+    const H = m * 0.5, cx = p.x, cy = p.y - m * 0.04;
+    const top = cy - H / 2 * sc, bot = cy + H / 2 * sc;
+    const w0s = H * 0.8 * sc;
+    const tagA = Math.min(1, seg(s, 0, 0.4)) * (1 - seg(s, 1, 2));
+    const k = seg(s, 0, 1);
+    const tw = m * 0.3, th = m * 0.18;
+    const ang = 0.2 + (1 - k) * 1.3, cosA = Math.cos(ang), sinA = Math.sin(ang);
+    const hwA = tw / 2 * Math.abs(cosA) + th / 2 * Math.abs(sinA);
+    const hhA = tw / 2 * Math.abs(sinA) + th / 2 * Math.abs(cosA);
+    const Tx = clamp(cx + w0s / 2 + tw * 0.3 + (1 - k) * m * 0.5, p.x - p.w / 2 + hwA + 12, p.x + p.w / 2 - hwA - 12);
+    const Ty = clamp(top + th * 0.6 - (1 - k) * m * 0.3, p.y - p.h / 2 + hhA + 12, p.y + p.h / 2 - hhA - 12);
+    const hole = [-tw / 2 + th * 0.25, -th / 2 + th * 0.25];
+    const hx = Tx + hole[0] * cosA - hole[1] * sinA, hy = Ty + hole[0] * sinA + hole[1] * cosA;
+    const rimX = cx + w0s / 2 * 0.9, rimY = top + H * 0.04 * sc;
+    const price = fit(p.price || "", tw * 0.7, th * 0.8, 90);
+    const noteA = seg(s, 1.5, 2) * (1 - seg(s, 2.2, 2.5));
+    const note = fit(p.note || "", m * 0.9, m * 0.3, 72);
+    const noteW = widthOf(note), noteH = note.lines.length * note.px * LH;
+    const noteTop = Math.min(bot + m * 0.05, p.y + p.h / 2 - noteH - 12);
+    const stampK = seg(s, 2.5, 3);
+    const verdict = fit(p.verdict || "", m * 0.72, m * 0.22, 88);
+    const vW = widthOf(verdict) + 60, vH = verdict.lines.length * verdict.px * LH + 40;
+    const sCap = Math.min((p.w - 40) / vW, (p.h - 40) / vH);
+    const stampS = Math.min(1 + 0.6 * (1 - stampK), Math.max(0.2, sCap));
+    const steamA = 1 - seg(s, 2.2, 3);
+    const by0 = top - m * 0.02;
+    const steamH = Math.max(0, Math.min(m * 0.22, by0 - (p.y - p.h / 2) - 24));
+    return { m, s, t, sc, H, cx, cy, top, bot, tagA, tw, th, ang, cosA, sinA, hwA, hhA, Tx, Ty, hx, hy, rimX, rimY, price,
+      noteA, note, noteW, noteH, noteTop, stampK, stampS, stampA: stampK, verdict, vW, vH, steamA, steamH, by0 };
+  };
+  return {
+    draw(c, p) {
+      const G = geo(p), col = p.col, H = G.H, sc = G.sc;
+      c.save();
+      if (G.steamH > 0.5 && G.steamA > 0.01) {
+        c.save();
+        c.globalAlpha *= G.steamA * 0.85;
+        c.strokeStyle = col.paper; c.lineWidth = 10; c.lineCap = "round";
+        for (let i = 0; i < 3; i++) {
+          const bx = G.cx + (i - 1) * G.m * 0.05, by = G.by0;
+          c.beginPath();
+          for (let j = 0; j <= 20; j++) {
+            const f = j / 20;
+            const x = bx + Math.sin(G.t * 1.5 + i * 1.7 + j * 0.35) * G.m * 0.025 * f;
+            const y = by - f * G.steamH;
+            if (j === 0) c.moveTo(x, y); else c.lineTo(x, y);
+          }
+          c.stroke();
+        }
+        c.restore();
+      }
+      if (G.noteA > 0.01) {
+        c.save();
+        c.globalAlpha *= G.noteA;
+        c.fillStyle = col.paper;
+        c.font = "bold " + G.note.px + "px Arial";
+        c.textAlign = "center"; c.textBaseline = "top";
+        G.note.lines.forEach((l, i) => c.fillText(l, G.cx, G.noteTop + i * G.note.px * LH));
+        c.restore();
+      }
+      c.save();
+      c.translate(G.cx, G.cy); c.scale(sc, sc);
+      const w0 = H * 0.8, w1 = H * 0.6, h0 = -H / 2, h1 = H / 2;
+      const wAt = y => w0 + (w1 - w0) * ((y - h0) / H);
+      c.fillStyle = col.paper; c.beginPath();
+      c.moveTo(-w0 / 2, h0); c.lineTo(w0 / 2, h0); c.lineTo(w1 / 2, h1); c.lineTo(-w1 / 2, h1);
+      c.closePath(); c.fill();
+      const sy0 = -H * 0.12, sy1 = H * 0.08;
+      c.fillStyle = col.second; c.beginPath();
+      c.moveTo(-wAt(sy0) / 2, sy0); c.lineTo(wAt(sy0) / 2, sy0);
+      c.lineTo(wAt(sy1) / 2, sy1); c.lineTo(-wAt(sy1) / 2, sy1);
+      c.closePath(); c.fill();
+      c.fillStyle = col.accent; c.beginPath();
+      c.roundRect(-w0 * 0.56, h0 - H * 0.07, w0 * 1.12, H * 0.07, H * 0.03); c.fill();
+      c.restore();
+      if (G.tagA > 0.01) {
+        c.save();
+        c.globalAlpha *= G.tagA;
+        c.strokeStyle = col.paper; c.lineWidth = 6;
+        c.beginPath(); c.moveTo(G.rimX, G.rimY); c.lineTo(G.hx, G.hy); c.stroke();
+        c.translate(G.Tx, G.Ty); c.rotate(G.ang);
+        c.fillStyle = col.paper; c.beginPath();
+        c.roundRect(-G.tw / 2, -G.th / 2, G.tw, G.th, G.th * 0.12); c.fill();
+        c.fillStyle = col.ground; c.beginPath();
+        c.arc(-G.tw / 2 + G.th * 0.25, -G.th / 2 + G.th * 0.25, G.th * 0.09, 0, 7); c.fill();
+        c.fillStyle = col.ink; c.textAlign = "center"; c.textBaseline = "middle";
+        c.font = "bold " + G.price.px + "px Arial";
+        const n = G.price.lines.length;
+        G.price.lines.forEach((l, i) => c.fillText(l, G.th * 0.15, (i - (n - 1) / 2) * G.price.px * LH));
+        c.restore();
+      }
+      if (G.stampA > 0.01) {
+        c.save();
+        c.globalAlpha *= G.stampA;
+        c.translate(G.cx, G.cy); c.rotate(-0.12); c.scale(G.stampS, G.stampS);
+        c.fillStyle = col.accent; c.strokeStyle = col.paper; c.lineWidth = 12;
+        c.beginPath(); c.roundRect(-G.vW / 2, -G.vH / 2, G.vW, G.vH, 24); c.fill(); c.stroke();
+        c.fillStyle = col.paper; c.textAlign = "center"; c.textBaseline = "middle";
+        c.font = "bold " + G.verdict.px + "px Arial";
+        const n = G.verdict.lines.length;
+        G.verdict.lines.forEach((l, i) => c.fillText(l, 0, (i - (n - 1) / 2) * G.verdict.px * LH));
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const G = geo(p), H = G.H, sc = G.sc, xs = [], ys = [];
+      const add = (x0, y0, x1, y1) => { xs.push(x0, x1); ys.push(y0, y1); };
+      add(G.cx - 0.56 * H * 0.8 * sc, G.top - 0.07 * H * sc, G.cx + 0.56 * H * 0.8 * sc, G.bot);
+      if (G.steamH > 0.5 && G.steamA > 0.01) add(G.cx - G.m * 0.1, G.by0 - G.steamH, G.cx + G.m * 0.1, G.by0);
+      if (G.tagA > 0.01) add(G.Tx - G.hwA, G.Ty - G.hhA, G.Tx + G.hwA, G.Ty + G.hhA);
+      if (G.noteA > 0.01) add(G.cx - G.noteW / 2, G.noteTop, G.cx + G.noteW / 2, G.noteTop + G.noteH);
+      if (G.stampA > 0.01) {
+        const sw = G.vW * G.stampS, sh = G.vH * G.stampS;
+        const ca = Math.abs(Math.cos(-0.12)), sa = Math.abs(Math.sin(-0.12));
+        const hw = sw / 2 * ca + sh / 2 * sa, hh = sw / 2 * sa + sh / 2 * ca;
+        add(G.cx - hw, G.cy - hh, G.cx + hw, G.cy + hh);
+      }
+      return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    },
+    report(p) {
+      const G = geo(p);
+      return {
+        state: names[Math.round(G.s)],
+        anchors: { top: [G.cx, G.top], rim: [G.rimX, G.rimY], bottom: [G.cx, G.bot], tag: [G.Tx, G.Ty] }
+      };
+    }
+  };
+})();

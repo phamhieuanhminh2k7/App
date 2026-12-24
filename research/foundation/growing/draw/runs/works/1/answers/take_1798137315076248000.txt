@@ -1,0 +1,1 @@
+{"part":"timing","rule":"Leave a short empty pause on screen between one piece leaving and the next piece appearing, so no piece ever pops up the instant the previous one goes.","check":null,"already":false}

@@ -1,0 +1,1 @@
+{"needed":"A math teacher who checks everything ordered cedar, but his cut list was in inches while he was thinking in centimeters, so 212 pieces came out less than half length and the wasted wood cost $2,340.","runs":[{"from":212,"to":216,"role":"setup"},{"from":459,"to":460,"role":"hook"},{"from":464,"to":468,"role":"turn"},{"from":478,"to":478,"role":"payoff"}]}

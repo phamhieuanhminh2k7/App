@@ -1,0 +1,1 @@
+{"a":{"begins":"I drove up","ends":"the little platform"},"b":{"begins":"I'm standing in","ends":"thinking in centimeters"},"c":{"begins":"The total came","ends":"and forty dollars"}}

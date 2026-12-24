@@ -1,0 +1,1 @@
+{"needed":"He set up a snail stall at his first market and nobody stopped; from the walkway side he saw he had chalked the per-snail price as the price per gram; ending: after rewriting it he sold only two in three hours.","runs":[{"from":501,"to":504,"role":"setup"},{"from":526,"to":531,"role":"turn"},{"from":540,"to":543,"role":"payoff"}]}

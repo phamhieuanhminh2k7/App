@@ -1,0 +1,1 @@
+{"story":"Bea's Orsini pharmacy sign, missing an A, costs $1,340 to remake","why":"Her own mistake, with the biggest real cost: eleven days and $1,340.","ranges":[[433,531],[730,789]]}

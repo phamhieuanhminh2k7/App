@@ -1,0 +1,1 @@
+{"part":"timing","rule":"Leave a clear breath of empty screen between one picture leaving and the next one appearing, as long at every change as at the other changes in the video, including the very first one.","check":{"gap":["from","to"],"op":"min","value":0.48},"already":true}

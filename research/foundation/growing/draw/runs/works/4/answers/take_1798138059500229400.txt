@@ -1,0 +1,1 @@
+{"part":"inputs","rule":"Every small label written on a piece must be large enough to read easily and use only a couple of words.","check":null,"already":false}

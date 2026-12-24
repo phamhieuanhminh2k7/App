@@ -1,0 +1,1 @@
+{"winner":"two","one_breaks":["43 s, above his 42 s limit","last piece begins on the filler word \"So\""],"two_breaks":[],"one_approve":false,"two_approve":true,"why":"Same story, order and ending; One runs over 42 seconds and starts its final confession on \"So\", while Two is 39 seconds with clean edges."}

@@ -1,0 +1,193 @@
+=== tally
+KINDS["tally"] = (function(){
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = t => t * t * (3 - 2 * t);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const names = ["one", "group", "many", "total"];
+
+  const geo = p => {
+    const per = Math.max(1, Math.floor(p.per_group || 1));
+    const groups = Math.max(1, Math.floor(p.groups || 1));
+    const rowCell = p.w * 0.8 / per;
+    const AH = p.h * 0.62, top = p.y - p.h / 2 + p.h * 0.04;
+    const cell = Math.min(p.w * 0.8 / per, AH / groups);
+    const blockW = per * cell, blockH = groups * cell;
+    return {
+      cx: p.x, per, groups, N: per * groups,
+      rowCell, rowW: per * rowCell, cy0: p.y - p.h * 0.12,
+      S0: Math.min(p.w, p.h) * 0.5,
+      S1: Math.min(rowCell * 0.8, p.h * 0.25),
+      cell, S2: Math.max(6, cell * 0.8),
+      bx: p.x - blockW / 2, by: top + (AH - blockH) / 2,
+      AH, top
+    };
+  };
+
+  // visibility of cup k in layout stage st (0 one, 1 row, 2 block)
+  const vis = (k, G, st) => {
+    if (st === 0) return k === 0 ? 1 : 0;
+    if (st === 1) return k < G.per ? 1 : 0;
+    return 1;
+  };
+
+  // layout of cup k in stage st
+  const lay = (G, k, st) => {
+    const r = Math.floor(k / G.per), col = k % G.per;
+    if (st === 0) return k === 0 ? { x: G.cx, y: G.cy0, z: G.S0 } : { x: G.cx, y: G.cy0, z: 0 };
+    if (st === 1) return { x: G.cx - G.rowW / 2 + (col + 0.5) * G.rowCell, y: G.cy0, z: G.S1 };
+    return { x: G.bx + (col + 0.5) * G.cell, y: G.by + (r + 0.5) * G.cell, z: G.S2 };
+  };
+
+  // state of cup k at p.s: position, size, alpha (pop-in staggered)
+  const cupAt = (G, k, s) => {
+    const i = Math.min(Math.floor(s), 2), j = Math.min(i + 1, 2), g = clamp(s - i, 0, 1);
+    const A = lay(G, k, i), B = lay(G, k, j), t = ease(g);
+    const loc = ease(clamp((g - 0.5 * k / G.N) / 0.5, 0, 1));
+    const a = lerp(vis(k, G, i), vis(k, G, j), loc);
+    return { x: lerp(A.x, B.x, t), y: lerp(A.y, B.y, t), z: lerp(A.z, B.z, t), a };
+  };
+
+  // label alphas: a1 row label, a2 block label, at total
+  const labelAlpha = s => {
+    const a1 = s < 1 ? clamp((s - 0.3) / 0.4, 0, 1) : clamp(1 - (s - 1) * 4, 0, 1);
+    const a2 = clamp((s - 1.5) * 2, 0, 1) * (1 - clamp((s - 2) * 2, 0, 1));
+    const at = clamp((s - 2.5) / 0.5, 0, 1);
+    return { a1, a2, at };
+  };
+
+  const cup = (c, x, y, z, col) => {
+    const hw = z / 2, bw = z * 0.375, top = y - z * 0.5, bot = y + z * 0.5;
+    c.fillStyle = col.paper;
+    c.beginPath();
+    c.moveTo(x - hw, top); c.lineTo(x + hw, top); c.lineTo(x + bw, bot); c.lineTo(x - bw, bot);
+    c.closePath(); c.fill();
+    c.strokeStyle = col.paper; c.lineWidth = Math.max(2, z * 0.12);
+    c.beginPath(); c.arc(x + hw, y - z * 0.1, z * 0.25, -Math.PI / 2, Math.PI / 2); c.stroke();
+    c.fillStyle = col.accent; c.fillRect(x - hw, top, z, Math.max(2, z * 0.14));
+  };
+
+  const wrap = (c, text, maxW) => {
+    const words = String(text).split(" "), lines = [];
+    let cur = "";
+    for (const w of words) {
+      const test = cur ? cur + " " + w : w;
+      if (cur && c.measureText(test).width > maxW) { lines.push(cur); cur = w; }
+      else cur = test;
+    }
+    lines.push(cur);
+    return lines;
+  };
+
+  // largest size (72 down to 40 px) at which whole words fit the box
+  const fit = (c, text, maxW, maxH, maxSize) => {
+    let out = null;
+    for (let size = maxSize; size >= 40; size -= 2) {
+      c.font = "bold " + size + "px Arial";
+      const lines = wrap(c, text, maxW);
+      const width = Math.max(...lines.map(l => c.measureText(l).width));
+      out = { size, lines, width, height: lines.length * size * 1.2 };
+      if (out.height <= maxH && width <= maxW) break;
+    }
+    return out;
+  };
+
+  const drawFit = (c, f, cx, cy, color) => {
+    c.font = "bold " + f.size + "px Arial";
+    c.fillStyle = color; c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((ln, n) => c.fillText(ln, cx, cy + (n - (f.lines.length - 1) / 2) * f.size * 1.2));
+  };
+
+  return {
+    draw(c, p, kit) {
+      const s = clamp(p.s || 0, 0, 3), G = geo(p), col = p.col;
+      const dim = 1 - 0.7 * ease(clamp(s - 2, 0, 1));
+      const L = labelAlpha(s);
+      c.save();
+
+      // cups
+      for (let k = 0; k < G.N; k++) {
+        const q = cupAt(G, k, s);
+        if (q.a <= 0.01 || q.z < 1) continue;
+        c.save();
+        c.globalAlpha *= q.a * dim;
+        cup(c, q.x, q.y, q.z, col);
+        c.restore();
+      }
+
+      // row label
+      if (L.a1 > 0.01) {
+        const top = G.cy0 + G.S1 * 0.6 + 30, bottom = top + p.h * 0.16;
+        const f = fit(c, G.per + " " + p.group_label, p.w * 0.9, p.h * 0.16, 72);
+        c.save();
+        c.globalAlpha *= L.a1;
+        drawFit(c, f, p.x, (top + bottom) / 2, col.paper);
+        c.restore();
+      }
+
+      // block label
+      if (L.a2 > 0.01) {
+        const top = G.top + G.AH + 20, bottom = p.y + p.h / 2 - 10;
+        const f = fit(c, G.groups + " " + p.groups_label, p.w * 0.9, bottom - top, 72);
+        c.save();
+        c.globalAlpha *= L.a2;
+        drawFit(c, f, p.x, (top + bottom) / 2, col.paper);
+        c.restore();
+      }
+
+      // total, zooming forward onto a plaque
+      if (L.at > 0.01) {
+        const f = fit(c, p.total, p.w * 0.76, p.h * 0.3, 260);
+        const z = lerp(0.5, 1, ease(L.at));
+        const pw = f.width + 80, ph = f.height + 60;
+        c.save();
+        c.globalAlpha *= L.at;
+        c.translate(p.x, p.y); c.scale(z, z); c.translate(-p.x, -p.y);
+        c.fillStyle = col.paper;
+        c.beginPath(); c.roundRect(p.x - pw / 2, p.y - ph / 2, pw, ph, 36); c.fill();
+        drawFit(c, f, p.x, p.y, col.ink);
+        c.restore();
+      }
+
+      c.restore();
+    },
+
+    box(p) {
+      const s = clamp(p.s || 0, 0, 3), G = geo(p);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const grow = (a, b, c2, d) => {
+        x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, c2); y1 = Math.max(y1, d);
+      };
+      for (let k = 0; k < G.N; k++) {
+        const q = cupAt(G, k, s);
+        if (q.a <= 0.01 || q.z < 1) continue;
+        grow(q.x - q.z / 2, q.y - q.z / 2, q.x + q.z * 0.75, q.y + q.z / 2);
+      }
+      const L = labelAlpha(s);
+      if (L.a1 > 0.01) {
+        const top = G.cy0 + G.S1 * 0.6 + 30;
+        grow(p.x - p.w * 0.45, top, p.x + p.w * 0.45, top + p.h * 0.16);
+      }
+      if (L.a2 > 0.01) {
+        const top = G.top + G.AH + 20;
+        grow(p.x - p.w * 0.45, top, p.x + p.w * 0.45, p.y + p.h / 2 - 10);
+      }
+      if (L.at > 0.01) {
+        grow(p.x - p.w * 0.4, p.y - p.h * 0.15, p.x + p.w * 0.4, p.y + p.h * 0.15);
+      }
+      if (x0 === Infinity) return [p.x, p.y, p.x, p.y];
+      return [x0, y0, x1, y1];
+    },
+
+    report(p) {
+      const G = geo(p);
+      return {
+        state: names[Math.round(clamp(p.s || 0, 0, 3))],
+        anchors: {
+          row: [p.x, G.cy0],
+          block: [p.x, G.top + G.AH / 2],
+          total: [p.x, p.y]
+        }
+      };
+    }
+  };
+})();

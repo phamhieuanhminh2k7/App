@@ -1,0 +1,165 @@
+=== carprice
+KINDS["carprice"] = (function(){
+  const names = ["plain", "tagged", "outcome"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const rgb = hex => { let h = String(hex).replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const lum = hex => { const v = rgb(hex); return 0.299 * v[0] + 0.587 * v[1] + 0.114 * v[2]; };
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.95 : /[ilIj.,:;'!| ]/.test(ch) ? 0.34 : /[A-Z]/.test(ch) ? 0.74 : 0.64), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 2);
+    }
+    return { lines, z };
+  };
+  const BODY = [[0.02, 0.08], [0, 0.19], [0.035, 0.235], [0.17, 0.255], [0.31, 0.39], [0.36, 0.41], [0.61, 0.41], [0.66, 0.39], [0.79, 0.265], [0.95, 0.23], [0.995, 0.18], [0.99, 0.08]];
+
+  const geo = p => {
+    const w = p.w, h = p.h, L = p.x - w / 2, T = p.y - h / 2;
+    const s = clamp(p.s, 0, 2), f = clamp(s - 1, 0, 1);
+    const W = Math.min(w * 0.83, h * 0.34 / 0.41);
+    const bottom = T + h - EDGE - 12;
+    const dx = -w * 0.045 * Math.sin(Math.PI * f);
+    const left = p.x - W / 2 + dx;
+    const carTop = bottom - W * 0.41;
+    const r = W * 0.105;
+    const wheels = [0.22, 0.78].map(u => [left + W * u, bottom - r]);
+
+    const grow = ease(ramp(f, 0.2, 0.8));
+    const k = lerp(0.65, 1, ease(ramp(s, 0, 0.6)));
+    const tw = lerp(w * 0.76, w * 0.92, grow), th = lerp(h * 0.31, h * 0.46, grow);
+    const tip = h * 0.05;
+    const u = ramp(s, 0, 1);
+    const t = p.t || 0;
+    const ang = -0.5 * (1 - u) * Math.cos(2.5 * Math.PI * u) + 0.012 * Math.sin(t * 1.6) * ramp(s, 0.85, 1);
+    const tipX = p.x + dx, tipY = carTop - h * 0.045;
+    const co = Math.cos(ang), si = Math.sin(ang);
+    const rot = (x, y) => [tipX + k * (x * co - y * si), tipY + k * (x * si + y * co)];
+    const local = [[-tw / 2, -th - tip], [tw / 2, -th - tip], [tw / 2, -tip], [tip * 1.5, -tip], [0, 0], [-tip * 1.5, -tip], [-tw / 2, -tip]];
+    const raw = local.map(q => rot(q[0], q[1]));
+    const xs = raw.map(q => q[0]), ys = raw.map(q => q[1]);
+    const m = EDGE + 2;
+    const sx = Math.max(0, L + m - Math.min(...xs)) - Math.max(0, Math.max(...xs) - (L + w - m));
+    const sy = Math.max(0, T + m - Math.min(...ys)) - Math.max(0, Math.max(...ys) - (T + h - m));
+    const move = q => [q[0] + sx, q[1] + sy];
+    const poly = raw.map(move);
+    const centre = move(rot(0, -tip - th / 2));
+    const hole = move(rot(0, -tip * 0.75));
+    const roof = [left + W * 0.485, carTop];
+
+    const one = wrap(p.price, h * 0.13, w * 0.76 - 90, h * 0.31 - 60);
+    const two = wrap(p.price, h * 0.2, w * 0.92 - 90, h * 0.46 - 70);
+
+    return {
+      s, f, W, bottom, left, carTop, r, wheels, dx, k, ang, poly, centre, hole, roof, one, two,
+      a: ramp(s, 0, 0.3),
+      a1: ramp(s, 0.65, 0.95) * (1 - ramp(f, 0.05, 0.3)),
+      a2: ramp(f, 0.7, 0.95)
+    };
+  };
+
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      const X = u => g.left + g.W * u, Y = v => g.bottom - g.W * v;
+      const path = pts => {
+        c.beginPath();
+        pts.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]));
+        c.closePath();
+      };
+      const body = () => path(BODY.map(q => [X(q[0]), Y(q[1])]));
+      const disc = (x, y, r) => { c.beginPath(); c.arc(x, y, r, 0, 2 * Math.PI); };
+      c.save();
+      c.setLineDash([]); c.lineCap = "round"; c.lineJoin = "round";
+
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+      body(); c.stroke();
+      for (const q of g.wheels) { disc(q[0], q[1], g.r); c.stroke(); }
+      c.fillStyle = col.accent; body(); c.fill();
+
+      c.fillStyle = col.third;
+      path([[X(0.23), Y(0.255)], [X(0.335), Y(0.365)], [X(0.465), Y(0.372)], [X(0.465), Y(0.255)]]); c.fill();
+      path([[X(0.505), Y(0.255)], [X(0.505), Y(0.372)], [X(0.63), Y(0.365)], [X(0.735), Y(0.255)]]); c.fill();
+
+      c.strokeStyle = col.ink; c.lineWidth = 6;
+      c.beginPath();
+      c.moveTo(X(0.485), Y(0.245)); c.lineTo(X(0.485), Y(0.105));
+      c.stroke();
+      c.lineWidth = 12;
+      c.beginPath();
+      c.moveTo(X(0.39), Y(0.205)); c.lineTo(X(0.44), Y(0.205));
+      c.stroke();
+
+      const turn = g.dx / g.r;
+      for (const q of g.wheels) {
+        c.fillStyle = col.ink; disc(q[0], q[1], g.r); c.fill();
+        c.strokeStyle = col.paper; c.lineWidth = 7; disc(q[0], q[1], g.r); c.stroke();
+        c.fillStyle = col.paper; disc(q[0], q[1], g.r * 0.46); c.fill();
+        c.strokeStyle = col.ink; c.lineWidth = 6;
+        c.beginPath();
+        for (let i = 0; i < 2; i++) {
+          const a = turn + i * Math.PI / 2 + Math.PI / 4, x = Math.cos(a) * g.r * 0.32, y = Math.sin(a) * g.r * 0.32;
+          c.moveTo(q[0] - x, q[1] - y); c.lineTo(q[0] + x, q[1] + y);
+        }
+        c.stroke();
+      }
+
+      if (g.a > 0) {
+        c.save(); c.globalAlpha *= g.a;
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; path(g.poly); c.stroke();
+        c.fillStyle = col.second; path(g.poly); c.fill();
+        c.lineWidth = 8;
+        c.beginPath();
+        c.moveTo(g.hole[0], g.hole[1]); c.lineTo(g.roof[0], g.roof[1]);
+        c.stroke();
+        c.fillStyle = col.ink; disc(g.hole[0], g.hole[1], 11 * g.k); c.fill();
+
+        for (const [f, a] of [[g.one, g.a1], [g.two, g.a2]]) {
+          if (a <= 0) continue;
+          c.save(); c.globalAlpha *= a;
+          c.translate(g.centre[0], g.centre[1]); c.rotate(g.ang); c.scale(g.k, g.k);
+          c.fillStyle = lum(col.second) > 130 ? col.ink : col.paper;
+          c.font = "bold " + f.z + "px Arial"; c.textAlign = "center"; c.textBaseline = "middle";
+          f.lines.forEach((t, i) => c.fillText(t, 0, (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+          c.restore();
+        }
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = g.left - EDGE, y0 = g.carTop - EDGE, x1 = g.left + g.W + EDGE, y1 = g.bottom + EDGE;
+      if (g.a > 0) {
+        for (const q of g.poly) {
+          x0 = Math.min(x0, q[0] - EDGE); y0 = Math.min(y0, q[1] - EDGE);
+          x1 = Math.max(x1, q[0] + EDGE); y1 = Math.max(y1, q[1] + EDGE);
+        }
+      }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(g.s)],
+        anchors: {
+          car: [g.left + g.W / 2, g.bottom - g.W * 0.18],
+          roof: g.roof,
+          tag: g.centre,
+          price: g.centre
+        }
+      };
+    }
+  };
+})();

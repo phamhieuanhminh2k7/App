@@ -1,0 +1,146 @@
+=== charges
+```javascript
+KINDS["charges"] = (function(){
+  const names = ["hidden", "first", "second", "flagged"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const fontOf = z => "bold " + z + "px Arial";
+  const em = text => Array.from(String(text)).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.92 : /[ilIj.,:;'!| ]/.test(ch) ? 0.31 : /[A-Z]/.test(ch) ? 0.73 : 0.6), 0);
+  const wordsWrap = (text, z, room) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    const lines = [];
+    for (const word of words) {
+      const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+      if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+    }
+    return lines;
+  };
+  const hgt = (blocks, z) => blocks.reduce((n, b) => n + b.length, 0) * z * 1.1 + Math.max(0, blocks.length - 1) * z * 0.5;
+  const layout = (texts, max, room, high) => {
+    let z = Math.max(40, Math.round(max)), blocks;
+    for (;;) {
+      blocks = texts.map(t => wordsWrap(t, z, room));
+      const fits = blocks.every(b => b.every(l => em(l) * z <= room));
+      if (z <= 40 || (fits && hgt(blocks, z) <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { z, blocks };
+  };
+  const write = (c, blocks, z, x, y) => {
+    c.font = fontOf(z); c.textAlign = "center"; c.textBaseline = "middle";
+    let top = y - hgt(blocks, z) / 2;
+    blocks.forEach((b, bi) => {
+      b.forEach(line => { c.fillText(line, x, top + z * 0.55); top += z * 1.1; });
+      if (bi < blocks.length - 1) top += z * 0.5;
+    });
+  };
+  const icon = (c, col, x, y, r) => {
+    c.fillStyle = col.accent; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+    const a0 = -2.2, a1 = 2.5, rr = r * 0.5;
+    c.strokeStyle = col.paper; c.lineWidth = r * 0.22; c.lineCap = "round";
+    c.beginPath(); c.arc(x, y, rr, a0, a1); c.stroke();
+    c.fillStyle = col.paper; c.beginPath(); c.arc(x + Math.cos(a1) * rr, y + Math.sin(a1) * rr, r * 0.2, 0, 7); c.fill();
+  };
+  const STAMP_ROT = -0.12;
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2;
+    const s = clamp(p.s, 0, 3);
+    const names_ = p.names || [], amounts = p.amounts || [];
+    const tw = w * 0.9, th = h * 0.28, gap = h * 0.02, top = T + h * 0.03;
+    const ir = th * 0.2, ix = -tw / 2 + tw * 0.14, iy = -th * 0.08;
+    const tcx = (0.3 * tw - 36) / 2, room = tw * 0.7 - 36, high = th * 0.5;
+    const tiles = [0, 1, 2].map(i => {
+      const f = ramp(s, i, i + 1), ang = Math.PI * ease(f);
+      const lay = layout([String(names_[i] == null ? "" : names_[i]), String(amounts[i] == null ? "" : amounts[i])], Math.min(80, th * 0.26), room, high);
+      return {
+        x: p.x, y: top + i * (th + gap) + th / 2, w: tw, h: th,
+        k: Math.max(0.02, Math.abs(Math.cos(ang))), lift: -th * 0.06 * Math.sin(ang),
+        front: f >= 0.5, ix, iy, ir, tcx, ty: -th * 0.08, lay
+      };
+    });
+    const flag = layout([String(p.flag == null ? "" : p.flag)], Math.min(80, th * 0.26), tw * 0.78 - 50, th * 0.3);
+    const fw = Math.min(tw * 0.78, Math.max(0, ...flag.blocks.map(b => b.length ? Math.max(...b.map(l => em(l) * flag.z)) : 0)) + 50);
+    const fh = hgt(flag.blocks, flag.z) + 36;
+    const sp = ease(ramp(s, 2.6, 3));
+    const sy = tiles[2].y + th * 0.42;
+    // largest scale at which the stamp, rotated and with its outline, stays inside the slot
+    const ca = Math.cos(STAMP_ROT), sa = Math.abs(Math.sin(STAMP_ROT));
+    const hwB = fw / 2 * ca + fh / 2 * sa + EDGE;
+    const hhB = fw / 2 * sa + fh / 2 * ca + EDGE;
+    const fit = Math.max(0.05, Math.min((w / 2 - 4) / hwB, (T + h - 4 - sy) / hhB, (sy - T - 4) / hhB));
+    const sc0 = Math.min(1.5, fit), sc1 = Math.min(1, fit);
+    const stamp = { x: p.x, y: sy, w: fw, h: fh, sc: lerp(sc0, sc1, sp), a: ramp(s, 2.6, 2.75), rot: STAMP_ROT, lay: flag };
+    return { s, tiles, stamp, th, tw };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      c.save();
+      c.lineJoin = "round";
+      for (const tl of g.tiles) {
+        c.save();
+        c.translate(tl.x, tl.y + tl.lift);
+        c.scale(tl.k, 1);
+        const path = () => { c.beginPath(); c.roundRect(-tl.w / 2, -tl.h / 2, tl.w, tl.h, 28); };
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; path(); c.stroke();
+        if (tl.front) {
+          c.fillStyle = col.paper; path(); c.fill();
+          icon(c, col, tl.ix, tl.iy, tl.ir);
+          c.fillStyle = col.ink;
+          write(c, tl.lay.blocks, tl.lay.z, tl.tcx, tl.ty);
+        } else {
+          c.fillStyle = col.paper; path(); c.fill();
+          c.fillStyle = col.ink; c.font = fontOf(Math.round(tl.h * 0.7));
+          c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("?", 0, 0);
+        }
+        c.restore();
+      }
+      const sp = g.stamp;
+      if (sp.a > 0) {
+        c.save();
+        c.translate(sp.x, sp.y); c.rotate(sp.rot); c.scale(sp.sc, sp.sc);
+        c.globalAlpha *= sp.a;
+        const path = () => { c.beginPath(); c.roundRect(-sp.w / 2, -sp.h / 2, sp.w, sp.h, 18); };
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; path(); c.stroke();
+        c.fillStyle = col.accent; path(); c.fill();
+        c.fillStyle = col.paper; write(c, sp.lay.blocks, sp.lay.z, 0, 0);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = (a, b) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, a); y1 = Math.max(y1, b); };
+      for (const tl of g.tiles) {
+        const hw = tl.w / 2 * tl.k + EDGE * tl.k, hh = tl.h / 2 + EDGE, cy = tl.y + tl.lift;
+        add(tl.x - hw, cy - hh); add(tl.x + hw, cy + hh);
+      }
+      const sp = g.stamp;
+      if (sp.a > 0) {
+        const hw = (sp.w / 2 + EDGE) * sp.sc, hh = (sp.h / 2 + EDGE) * sp.sc;
+        const ca = Math.cos(sp.rot), sa = Math.sin(sp.rot);
+        for (const [dx, dy] of [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]]) {
+          add(sp.x + dx * ca - dy * sa, sp.y + dx * sa + dy * ca);
+        }
+      }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(g.s)],
+        anchors: {
+          top: [p.x, g.tiles[0].y],
+          middle: [p.x, g.tiles[1].y],
+          bottom: [p.x, g.tiles[2].y],
+          flag: [g.stamp.x, g.stamp.y]
+        }
+      };
+    }
+  };
+})();
+```

@@ -1,0 +1,1 @@
+{"needed":"He refused a check of his cut list because he's a math teacher, all 212 pieces came out too short, and it cost $2,340 for wood he couldn't use.","runs":[{"from":451,"to":461,"role":"hook"},{"from":466,"to":466,"role":"turn"},{"from":478,"to":479,"role":"payoff"}]}

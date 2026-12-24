@@ -1,0 +1,1 @@
+{"needed":"A cake baker built a wedding chapel in sponge from photos and skipped the site visit, so the church's spire, lost years earlier, was missing; the grandmother noticed, and the baker refunded the full £680.","runs":[{"from":216,"to":220,"role":"setup"},{"from":224,"to":226,"role":"turn"},{"from":233,"to":239,"role":"turn"},{"from":527,"to":528,"role":"payoff"}]}

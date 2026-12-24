@@ -1,0 +1,1 @@
+{"part":"inputs","rule":"Keep the writing on any one picture to a few words in all, using as few separate labels as possible and not stacking extra labels on top of a phrase that already says the point.","check":null,"already":false}

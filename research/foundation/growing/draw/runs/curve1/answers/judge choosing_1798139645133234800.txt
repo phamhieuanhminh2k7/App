@@ -1,0 +1,1 @@
+{"winner":"two","one_breaks":["ends on a car, but began with a receipt: the first thing does not come back","last picture includes a person","says dollars instead of bucks"],"two_breaks":[],"one_approve":false,"two_approve":true,"why":"Two opens and closes on the same car in a new state, no person, savings as a jar; One shows a person and never returns to its receipt."}

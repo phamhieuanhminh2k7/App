@@ -1,0 +1,1 @@
+{"winner":"one","one_breaks":[],"two_breaks":["choppier: three jumps, short pieces","cut before Dana's \"Each one?\" removes the next board, so her question doesn't follow"],"one_approve":true,"two_approve":false,"why":"Same story, opening and ending; One lets the discovery run as spoken, while Two cuts out the buildup and leaves Dana's question hanging."}

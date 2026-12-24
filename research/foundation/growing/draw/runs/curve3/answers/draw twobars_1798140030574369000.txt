@@ -1,0 +1,101 @@
+```
+=== twobars
+KINDS["twobars"] = (function(){
+  const names = ["first", "both"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const rgb = hex => { let h = String(hex).replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const mix = (a, b, v) => { const x = rgb(a), y = rgb(b); return "rgb(" + x.map((n, i) => Math.round(lerp(n, y[i], v))).join(",") + ")"; };
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.95 : /[ilIj.,:;'!| ]/.test(ch) ? 0.34 : /[A-Z]/.test(ch) ? 0.74 : 0.62), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 2);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)), high: lines.length * z * 1.1 };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const sticker = (c, col, fill, path) => {
+    c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; path(); c.stroke();
+    c.fillStyle = fill; path(); c.fill();
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2, s = clamp(p.s, 0, 1);
+    const cw = w * 0.38, ch = h * 0.5;
+    const ctop = T + h * 0.27, cbot = ctop + ch;
+    const cx = [p.x - w * 0.24, p.x + w * 0.24];
+    const lv = [0.9, 0.5 * ease(ramp(s, 0.3, 1))];
+    const bars = [0, 1].map(i => {
+      const f = wrap(p.values[i], Math.min(120, h * 0.11), cw * 0.92, h * 0.13);
+      const pw = Math.min(cw, Math.max(cw * 0.7, f.wide + 60));
+      const ph = f.high + 36;
+      const ptop = ctop - 30 - ph;
+      const nf = wrap(p.names[i], Math.min(72, h * 0.065), cw * 0.98, h * 0.12);
+      return { x: cx[i], lv: lv[i], f, pw, ph, ptop, nf, ny: cbot + 26 + nf.high / 2 };
+    });
+    return { s, cw, ch, ctop, cbot, cx, bars };
+  };
+  const body = (c, L, top, cw, ch) => {
+    c.beginPath(); c.roundRect(L, top, cw, ch, 28);
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      c.save();
+      c.setLineDash([]); c.lineJoin = "round"; c.lineCap = "round";
+      for (const b of g.bars) {
+        const L = b.x - g.cw / 2;
+        c.fillStyle = mix(col.ground, col.paper, 0.14);
+        body(c, L, g.ctop, g.cw, g.ch); c.fill();
+        if (b.lv > 0) {
+          c.save(); body(c, L, g.ctop, g.cw, g.ch); c.clip();
+          const top = g.cbot - g.ch * b.lv;
+          c.fillStyle = col.accent; c.fillRect(L, top, g.cw, g.cbot - top);
+          c.restore();
+        }
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+        body(c, L, g.ctop, g.cw, g.ch); c.stroke();
+        sticker(c, col, col.paper, () => { c.beginPath(); c.roundRect(b.x - b.pw / 2, b.ptop, b.pw, b.ph, 24); });
+        c.fillStyle = col.ink; write(c, b.f, b.x, b.ptop + b.ph / 2);
+        c.fillStyle = col.paper; write(c, b.nf, b.x, b.ny);
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = (a, b, d, e) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, d); y1 = Math.max(y1, e); };
+      for (const b of g.bars) {
+        add(b.x - g.cw / 2 - EDGE, g.ctop - EDGE, b.x + g.cw / 2 + EDGE, g.cbot + EDGE);
+        add(b.x - b.pw / 2 - EDGE, b.ptop - EDGE, b.x + b.pw / 2 + EDGE, b.ptop + b.ph + EDGE);
+        add(b.x - b.nf.wide / 2 - EDGE, b.ny - b.nf.high / 2 - EDGE, b.x + b.nf.wide / 2 + EDGE, b.ny + b.nf.high / 2 + EDGE);
+      }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(g.s)],
+        anchors: {
+          first: [g.cx[0], g.cbot - g.ch * g.bars[0].lv / 2],
+          second: [g.cx[1], g.cbot - g.ch * g.bars[1].lv / 2]
+        }
+      };
+    }
+  };
+})();
+```

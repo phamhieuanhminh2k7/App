@@ -1,0 +1,1 @@
+{"part":"choosing","rule":"When the video speaks of the money left over that you really keep after costs, show that money at that moment as a glass jar with a little left in it, rather than leaving only the list of costs followed by an empty screen.","check":null,"already":false}

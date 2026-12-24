@@ -1,0 +1,1 @@
+{"part":"timing","rule":"Let the final picture of the video stay on screen noticeably longer, for a good few seconds, so the viewer can take it in and the video ends calmly instead of cutting off.","check":null,"already":true}

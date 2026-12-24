@@ -1,0 +1,1 @@
+[{"part": "placing", "rule": "The grey-man-standing card is placed in the left column of the picture, never in the middle or on the right.", "check": {"field": "column", "op": "equals", "value": "left", "where": {"card": "grey-man-standing"}}, "same": null, "replaces": []}]

@@ -1,0 +1,168 @@
+=== carfix
+KINDS["carfix"] = (function(){
+  const names = ["fine", "broken", "billed", "covered"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.92 : /[ilIj.,:;'!| ]/.test(ch) ? 0.31 : /[A-Z]/.test(ch) ? 0.73 : 0.6), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)) };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2, s = clamp(p.s, 0, 3);
+    const cl = w * 0.6, wr = cl * 0.1, bh = cl * 0.2;
+    const bb = -wr * 0.2, bt = bb - bh, ct = bt - cl * 0.15;
+    const hx = cl * 0.14, hl = cl * 0.36, hb = bh * 0.3;
+    const openA = ease(ramp(s, 0.3, 0.8)) * (1 - ease(ramp(s, 2.4, 3)));
+    const tilt = 0.1 * (ease(ramp(s, 0.5, 1)) - ease(ramp(s, 2.5, 3)));
+    const slump = ease(ramp(s, 0.7, 1.1)) - ease(ramp(s, 2.5, 3));
+    const roll = cl * 0.04 * ease(ramp(s, 2.4, 3));
+    const smoke = ramp(s, 0.6, 1) * (1 - ramp(s, 2.0, 2.4));
+    const ox = p.x + roll, oy = T + h * 0.72;
+    const sp = (x, y) => [ox + x * Math.cos(tilt) - y * Math.sin(tilt), oy + x * Math.sin(tilt) + y * Math.cos(tilt)];
+    const tw = w * 0.5, tagTop = T + h * 0.03;
+    const day = wrap(p.day, Math.min(72, h * 0.065), tw - 60, h * 0.1);
+    const tagH = day.lines.length * day.z * 1.1 + 40;
+    const bw = w * 0.62, billCY = T + h * 0.36;
+    const price = wrap(p.price, Math.min(150, h * 0.13), bw - 60, h * 0.2);
+    const stamp = wrap(p.stamp, Math.min(88, h * 0.08), bw * 0.8 - 60, h * 0.08);
+    const priceH = price.lines.length * price.z * 1.1;
+    const sh = stamp.lines.length * stamp.z * 1.1 + 30;
+    const sw = Math.min(bw * 0.92, stamp.wide + 60);
+    const billH = priceH + sh + 90;
+    const priceY = -billH / 2 + 30 + priceH / 2;
+    const stampY = -billH / 2 + 30 + priceH + 30 + sh / 2;
+    const billA = ramp(s, 1.25, 1.5), k = ease(ramp(s, 1.3, 2.0));
+    const dy = -h * 0.05 * (1 - k), sc = 0.85 + 0.15 * k;
+    const stampA = ramp(s, 2.55, 2.75), st = 1.5 - 0.5 * ease(ramp(s, 2.6, 2.9));
+    return { w, h, T, cl, wr, bh, bb, bt, ct, hx, hl, hb, openA, tilt, slump, roll, smoke, ox, oy, sp, tw, tagTop, tagH, day, bw, billCY, billH, price, priceH, priceY, stamp, sh, sw, stampY, billA, dy, sc, stampA, st };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, t = p.t || 0, spin = t * 4;
+      c.save();
+      c.lineJoin = "round"; c.lineCap = "round";
+
+      c.save();
+      c.translate(g.ox, g.oy); c.rotate(g.tilt);
+      const bodyPath = () => { c.beginPath(); c.roundRect(-g.cl / 2, g.bt, g.cl, g.bh, g.bh * 0.25); };
+      const cabPath = () => { c.beginPath(); c.moveTo(-g.cl * 0.22, g.bt + 4); c.lineTo(-g.cl * 0.12, g.ct); c.lineTo(g.cl * 0.06, g.ct); c.lineTo(g.cl * 0.14, g.bt + 4); c.closePath(); };
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+      bodyPath(); c.stroke(); cabPath(); c.stroke();
+      c.fillStyle = col.second; bodyPath(); c.fill(); cabPath(); c.fill();
+      c.fillStyle = col.third;
+      c.beginPath(); c.moveTo(-g.cl * 0.18, g.bt - 12); c.lineTo(-g.cl * 0.11, g.ct + 14); c.lineTo(g.cl * 0.04, g.ct + 14); c.lineTo(g.cl * 0.11, g.bt - 12); c.closePath(); c.fill();
+      if (g.openA > 0) {
+        c.save(); c.globalAlpha *= g.openA; c.fillStyle = col.third;
+        c.fillRect(g.cl * 0.16, g.bt + g.bh * 0.2, g.cl * 0.28, g.bb - (g.bt + g.bh * 0.2));
+        c.restore();
+      }
+      c.save();
+      c.translate(g.hx, g.bt); c.rotate(-0.6 * g.openA);
+      c.beginPath(); c.rect(0, 0, g.hl, g.hb);
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; c.stroke();
+      c.fillStyle = col.second; c.fill();
+      c.restore();
+      for (const [wx, wy] of [[-g.cl * 0.3, 0], [g.cl * 0.3, g.wr * 0.35 * g.slump]]) {
+        c.save(); c.translate(wx, wy);
+        c.fillStyle = col.paper; c.beginPath(); c.arc(0, 0, g.wr + EDGE, 0, 7); c.fill();
+        c.fillStyle = col.accent; c.beginPath(); c.arc(0, 0, g.wr, 0, 7); c.fill();
+        c.rotate(spin);
+        c.strokeStyle = col.paper; c.lineWidth = g.wr * 0.18;
+        c.beginPath(); c.moveTo(-g.wr * 0.55, 0); c.lineTo(g.wr * 0.55, 0); c.moveTo(0, -g.wr * 0.55); c.lineTo(0, g.wr * 0.55); c.stroke();
+        c.fillStyle = col.paper; c.beginPath(); c.arc(0, 0, g.wr * 0.18, 0, 7); c.fill();
+        c.restore();
+      }
+      c.restore();
+
+      if (g.smoke > 0) {
+        const [sx, sy] = g.sp(g.cl * 0.3, g.bt);
+        for (let i = 0; i < 3; i++) {
+          const f = (((t * 0.5 + i / 3) % 1) + 1) % 1;
+          const a = g.smoke * ramp(f, 0, 0.2) * (1 - ramp(f, 0.7, 1));
+          if (a <= 0) continue;
+          c.save(); c.globalAlpha *= a; c.fillStyle = col.paper;
+          c.beginPath(); c.arc(sx + (i - 1) * g.cl * 0.07 + f * g.cl * 0.04, sy - f * g.h * 0.2, g.cl * (0.04 + 0.07 * f), 0, 7); c.fill();
+          c.restore();
+        }
+      }
+
+      c.save();
+      c.fillStyle = col.paper; c.beginPath(); c.roundRect(p.x - g.tw / 2, g.tagTop, g.tw, g.tagH, 18); c.fill();
+      c.fillStyle = col.accent; c.beginPath(); c.arc(p.x, g.tagTop + 20, 9, 0, 7); c.fill();
+      c.fillStyle = col.ink; write(c, g.day, p.x, g.tagTop + g.tagH / 2 + 10);
+      c.restore();
+
+      if (g.billA > 0) {
+        c.save(); c.globalAlpha *= g.billA;
+        c.translate(p.x, g.billCY + g.dy); c.scale(g.sc, g.sc);
+        const billPath = () => { c.beginPath(); c.roundRect(-g.bw / 2, -g.billH / 2, g.bw, g.billH, 20); };
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; billPath(); c.stroke();
+        c.fillStyle = col.paper; billPath(); c.fill();
+        c.fillStyle = col.ink; write(c, g.price, 0, g.priceY);
+        if (g.stampA > 0) {
+          c.save(); c.globalAlpha *= g.stampA;
+          c.translate(0, g.stampY); c.rotate(-0.2); c.scale(g.st, g.st);
+          c.strokeStyle = col.accent; c.lineWidth = 10;
+          c.beginPath(); c.roundRect(-g.sw / 2, -g.sh / 2, g.sw, g.sh, 16); c.stroke();
+          c.fillStyle = col.accent; write(c, g.stamp, 0, 0);
+          c.restore();
+        }
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), pts = [];
+      const add = (x0, y0, x1, y1) => pts.push([x0, y0], [x1, y1]);
+      const car = (x, y, m) => { const q = g.sp(x, y); add(q[0] - m, q[1] - m, q[0] + m, q[1] + m); };
+      for (const [x, y] of [[-g.cl / 2, g.bt], [g.cl / 2, g.bt], [-g.cl / 2, g.bb], [g.cl / 2, g.bb], [-g.cl * 0.22, g.bt + 4], [g.cl * 0.14, g.bt + 4], [-g.cl * 0.12, g.ct], [g.cl * 0.06, g.ct]]) car(x, y, EDGE);
+      for (const [wx, wy] of [[-g.cl * 0.3, 0], [g.cl * 0.3, g.wr * 0.35 * g.slump]]) car(wx - g.wr, wy - g.wr, EDGE);
+      const a = -0.6 * g.openA, ca = Math.cos(a), sa = Math.sin(a);
+      for (const [x, y] of [[0, 0], [g.hl, 0], [g.hl, g.hb], [0, g.hb]]) car(g.hx + x * ca - y * sa, g.bt + x * sa + y * ca, EDGE);
+      if (g.openA > 0) { car(g.cl * 0.16, g.bt + g.bh * 0.2, 0); car(g.cl * 0.44, g.bb, 0); }
+      if (g.smoke > 0) {
+        const [sx, sy] = g.sp(g.cl * 0.3, g.bt);
+        add(sx - g.cl * 0.18, sy - g.h * 0.2 - g.cl * 0.11, sx + g.cl * 0.22, sy + g.cl * 0.11);
+      }
+      add(p.x - g.tw / 2, g.tagTop, p.x + g.tw / 2, g.tagTop + g.tagH);
+      if (g.billA > 0) {
+        const bp = (x, y) => [p.x + g.sc * x, g.billCY + g.dy + g.sc * y];
+        const q0 = bp(-g.bw / 2, -g.billH / 2), q1 = bp(g.bw / 2, g.billH / 2);
+        add(q0[0] - EDGE, q0[1] - EDGE, q1[0] + EDGE, q1[1] + EDGE);
+        if (g.stampA > 0) {
+          const ca2 = Math.cos(-0.2), sa2 = Math.sin(-0.2);
+          const hw = g.sw / 2 + 5, hh = g.sh / 2 + 5;
+          for (const [u, v] of [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]]) {
+            const qx = g.st * u, qy = g.st * v;
+            const rx = qx * ca2 - qy * sa2, ry = qx * sa2 + qy * ca2 + g.stampY;
+            const q = bp(rx, ry); add(q[0], q[1], q[0], q[1]);
+          }
+        }
+      }
+      const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+      return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    },
+    report(p) {
+      const g = geo(p);
+      return { state: names[Math.round(clamp(p.s, 0, 3))], anchors: { car: [p.x, g.oy], hood: g.sp(g.hx + g.hl * 0.5, g.bt), bill: [p.x, g.billCY], tag: [p.x, g.tagTop + g.tagH / 2] } };
+    }
+  };
+})();

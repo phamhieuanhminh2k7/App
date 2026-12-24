@@ -1,0 +1,118 @@
+=== paysplit
+KINDS["paysplit"] = (function(){
+  const names = ["whole", "taken", "left"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const rgb = hex => { let h = String(hex).replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const mix = (a, b, v) => { const x = rgb(a), y = rgb(b); return "rgb(" + x.map((n, i) => Math.round(lerp(n, y[i], v))).join(",") + ")"; };
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.95 : /[ilIj.,:;'!| ]/.test(ch) ? 0.33 : /[A-Z]/.test(ch) ? 0.75 : 0.62), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 2);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)), high: lines.length * z * 1.1 };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const sticker = (c, col, fill, x, y, w, h, r) => {
+    c.beginPath(); c.roundRect(x, y, w, h, r);
+    c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; c.stroke();
+    c.fillStyle = fill; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill();
+  };
+  const plate = (c, col, f, x, y, pw) => {
+    const ph = f.high + 36;
+    c.fillStyle = col.paper; c.beginPath(); c.roundRect(x - pw / 2, y - ph / 2, pw, ph, 22); c.fill();
+    c.fillStyle = col.ink; write(c, f, x, y);
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, s = clamp(p.s, 0, 2);
+    const bh = h * 0.8, bw = Math.min(w * 0.42, h * 0.45);
+    const cx = p.x, top = p.y - bh / 2, sliceH = bh * 0.2, bigH = bh - sliceH;
+    const e = ease(ramp(s, 0.5, 1.2));
+    const bigX = cx + w * 0.26 * e, bigY = top - bh * 0.04 * e, sliceY = top + bigH;
+    const wa = 1 - ramp(s, 0.35, 0.6), pa = ramp(s, 0.35, 0.6);
+    const room = bw * 0.8 - 40;
+    const pay = wrap(p.payment, Math.min(200, bw * 0.3), room, bh * 0.3);
+    const fst = wrap(p.first, Math.min(110, bw * 0.2), room, bigH * 0.35);
+    const snd = wrap(p.second, Math.min(90, bw * 0.18), room, sliceH * 0.55);
+    const leave = ease(ramp(s, 0.1, 0.45));
+    return {
+      s, cx, bw, bh, top, bigX, bigY, bigH, sliceY, sliceH, wa, pa,
+      bigMix: ease(ramp(s, 0.3, 0.9)),
+      sliceMix: ease(ramp(s, 1.4, 2)),
+      pay: { f: pay, x: cx, y: top + bh * 0.5 - h * 0.12 * leave, a: 1 - ramp(s, 0.1, 0.45), w: Math.min(bw * 0.9, pay.wide + 60) },
+      fst: { f: fst, x: bigX, y: bigY + bigH * 0.5, a: ramp(s, 0.9, 1.3), w: Math.min(bw * 0.9, fst.wide + 60) },
+      snd: { f: snd, x: cx, y: sliceY + sliceH / 2, a: ramp(s, 1.5, 1.9), w: Math.min(bw * 0.9, snd.wide + 60) }
+    };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      c.save();
+      c.setLineDash([]); c.lineJoin = "round"; c.lineCap = "round";
+
+      if (g.wa > 0) {
+        c.save(); c.globalAlpha *= g.wa;
+        sticker(c, col, col.second, g.cx - g.bw / 2, g.top, g.bw, g.bh, 28);
+        c.restore();
+      }
+      if (g.pa > 0) {
+        c.save(); c.globalAlpha *= g.pa;
+        sticker(c, col, mix(col.second, col.third, g.bigMix), g.bigX - g.bw / 2, g.bigY, g.bw, g.bigH, [28, 28, 0, 0]);
+        sticker(c, col, mix(col.second, col.accent, g.sliceMix), g.cx - g.bw / 2, g.sliceY, g.bw, g.sliceH, [0, 0, 28, 28]);
+        c.restore();
+      }
+
+      const pay = g.pay;
+      if (pay.a > 0) {
+        c.save(); c.globalAlpha *= pay.a;
+        plate(c, col, pay.f, pay.x, pay.y, pay.w);
+        c.restore();
+      }
+      for (const q of [g.fst, g.snd]) {
+        if (q.a <= 0) continue;
+        c.save(); c.globalAlpha *= q.a;
+        plate(c, col, q.f, q.x, q.y, q.w);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = (x, y, w, h) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + w); y1 = Math.max(y1, y + h); };
+      if (g.wa > 0) add(g.cx - g.bw / 2, g.top, g.bw, g.bh);
+      if (g.pa > 0) {
+        add(g.bigX - g.bw / 2, g.bigY, g.bw, g.bigH);
+        add(g.cx - g.bw / 2, g.sliceY, g.bw, g.sliceH);
+      }
+      return [x0 - EDGE, y0 - EDGE, x1 + EDGE, y1 + EDGE];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(g.s)],
+        anchors: {
+          block: [g.cx, g.top + g.bh / 2],
+          payment: [g.pay.x, g.pay.y],
+          first: [g.fst.x, g.fst.y],
+          second: [g.snd.x, g.snd.y]
+        }
+      };
+    }
+  };
+})();

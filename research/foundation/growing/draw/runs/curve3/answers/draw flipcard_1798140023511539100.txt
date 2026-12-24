@@ -1,0 +1,91 @@
+```
+=== flipcard
+KINDS["flipcard"] = (function(){
+  const names = ["front", "back"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.95 : /[ilIj.,:;'!| ]/.test(ch) ? 0.33 : /[A-Z]/.test(ch) ? 0.75 : 0.62), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 2);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)), high: lines.length * z * 1.1 };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, s = clamp(p.s, 0, 1);
+    const cw = Math.min(w * 0.84, h * 0.6), ch = cw / 1.586;
+    const k = Math.abs(Math.cos(Math.PI * s));
+    const back = s >= 0.5;
+    const amount = wrap(p.amount, Math.min(130, ch * 0.3), cw * 0.72, ch * 0.4);
+    const rate = wrap(p.rate, Math.min(130, ch * 0.3), cw * 0.72, ch * 0.4);
+    const panel = f => ({
+      f,
+      w: Math.min(cw * 0.9, Math.max(cw * 0.5, f.wide + 60)),
+      h: Math.max(ch * 0.3, f.high + 24)
+    });
+    return { s, cw, ch, k, back, r: Math.min(56, ch * 0.14), amount: panel(amount), rate: panel(rate) };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, x = p.x, y = p.y, cw = g.cw, ch = g.ch, k = g.k;
+      c.save();
+      c.setLineDash([]); c.lineJoin = "round"; c.lineCap = "round";
+
+      const L = x - cw * k / 2, W = cw * k, T = y - ch / 2, rr = Math.min(g.r, W / 2);
+      const body = () => { c.beginPath(); c.roundRect(L, T, W, ch, rr); };
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; body(); c.stroke();
+      c.fillStyle = col.second; body(); c.fill();
+
+      c.save();
+      c.translate(x, y); c.scale(k, 1);
+      if (!g.back) {
+        c.fillStyle = col.accent;
+        c.beginPath(); c.roundRect(-cw * 0.41, -ch * 0.4, cw * 0.14, ch * 0.17, 14); c.fill();
+        const q = g.amount;
+        c.fillStyle = col.paper;
+        c.beginPath(); c.roundRect(-q.w / 2, ch * 0.12 - q.h / 2, q.w, q.h, 22); c.fill();
+        c.fillStyle = col.ink; write(c, q.f, 0, ch * 0.12);
+      } else {
+        c.fillStyle = col.ink;
+        c.fillRect(-cw / 2, -ch * 0.38, cw, ch * 0.2);
+        const q = g.rate;
+        c.fillStyle = col.paper;
+        c.beginPath(); c.roundRect(-q.w / 2, ch * 0.15 - q.h / 2, q.w, q.h, 22); c.fill();
+        c.fillStyle = col.ink; write(c, q.f, 0, ch * 0.15);
+      }
+      c.restore();
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      const hw = g.cw * g.k / 2 + EDGE;
+      return [p.x - hw, p.y - g.ch / 2 - EDGE, p.x + hw, p.y + g.ch / 2 + EDGE];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(g.s)],
+        anchors: {
+          card: [p.x, p.y],
+          amount: [p.x, p.y + g.ch * 0.12],
+          rate: [p.x, p.y + g.ch * 0.15],
+          stripe: [p.x, p.y - g.ch * 0.28]
+        }
+      };
+    }
+  };
+})();
+```

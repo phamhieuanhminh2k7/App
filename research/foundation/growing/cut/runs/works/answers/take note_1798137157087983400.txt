@@ -1,0 +1,1 @@
+{"part":"edges","rule":"End each cut on the line that delivers its payoff figure or punchline, and drop any talk that follows it, even when the speaker keeps going.","same_as":null,"check":null}

@@ -1,0 +1,1 @@
+{"needed":"A math teacher who checks everything ordered a cedar sauna from Halvorsen and cut all 212 pieces in the wrong units, so every board came out less than half its needed length, costing $2,340 of wood.","runs":[{"from":212,"to":212,"role":"setup"},{"from":216,"to":216,"role":"setup"},{"from":458,"to":464,"role":"turn"},{"from":477,"to":478,"role":"payoff"}]}

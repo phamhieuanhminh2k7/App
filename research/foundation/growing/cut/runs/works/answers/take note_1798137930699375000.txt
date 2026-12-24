@@ -1,0 +1,1 @@
+{"part":"sentences","rule":"Before any line that refers to a mistake or its cause by name, keep the speaker's own earlier words that state what was actually done wrong, so a viewer who never heard the talk knows what the reference means.","same_as":null,"check":null}

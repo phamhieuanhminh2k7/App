@@ -1,0 +1,1 @@
+[{"moment": 16, "place": "middle-left", "size": 0.5}, {"moment": 69, "place": "middle", "size": 0.6}, {"moment": 84, "place": "middle", "size": 0.6}, {"moment": 98, "place": "middle", "size": 0.75}]

@@ -1,0 +1,1 @@
+{"story":"Missing letter on Orsini's sign causes remake, $1,340 and eleven days lost.","why":"A minor written error causes costly, public, preventable failure; matches client's approved pattern.","ranges":[[730,773]]}

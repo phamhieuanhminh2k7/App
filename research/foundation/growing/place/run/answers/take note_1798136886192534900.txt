@@ -1,0 +1,1 @@
+{"part": "choosing", "rule": "Never choose a card that is red, such as a red cross, a red calendar or a red price tag; where a card would mark something as wrong, choose a plain grey object card instead.", "check": {"field": "card", "op": "not_in", "value": ["cross-red", "calendar", "price-tag-paper"]}, "same": null, "replaces": []}

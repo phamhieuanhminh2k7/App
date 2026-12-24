@@ -1,0 +1,306 @@
+{
+ "id": "6",
+ "input": {
+  "talk": "talks/6.json",
+  "guest": "Omar Castellan, left software to keep a lighthouse guesthouse"
+ },
+ "story": "His out-of-date tide table leaves guest Terrence out in rising water",
+ "others": [
+  "Ordering 300 cases of seaweed soap instead of 300 bars",
+  "Opening the barometer to find Arne's last note to Ingrid",
+  "Resubmitting the council form with the wrong page two"
+ ],
+ "story_index": 1,
+ "rows": [
+  {
+   "id": "a",
+   "sentence_from": 207,
+   "sentence_to": 216,
+   "begins": "I believed him,",
+   "ends": "I just never.",
+   "from": 575.18,
+   "to": 601.15,
+   "order": 1,
+   "role": "setup",
+   "who": "both",
+   "first_word": "i",
+   "last_word": "never",
+   "number": true,
+   "jump": false,
+   "text": "GUEST: I believed him, which, that's on me, I should have— HOST: No way. GUEST: Yeah. So he goes out. Door shuts. And about twenty minutes later I'm at the counter, I'm doing the bread, and I look up at the table by the door and it's the September one. The date's on it. September. It was the twenty-ninth of October. I'd pinned it up in September and then, I don't know, I just never."
+  },
+  {
+   "id": "b",
+   "sentence_from": 223,
+   "sentence_to": 224,
+   "begins": "the table said",
+   "ends": "on the path—",
+   "from": 618.02,
+   "to": 631.24,
+   "order": 2,
+   "role": "turn",
+   "who": "guest",
+   "first_word": "the",
+   "last_word": "path",
+   "number": true,
+   "jump": true,
+   "text": "GUEST: the table said low water was half past eight, and it was nearly nine, and the water was already over the second post. So I'm thinking, okay, the table's wrong, the whole thing is wrong, he's on the path—"
+  },
+  {
+   "id": "c",
+   "sentence_from": 254,
+   "sentence_to": 254,
+   "begins": "Forty-one minutes since",
+   "ends": "since he'd left.",
+   "from": 703.51,
+   "to": 705.66,
+   "order": 3,
+   "role": "payoff",
+   "who": "guest",
+   "first_word": "fortyone",
+   "last_word": "left",
+   "number": true,
+   "jump": true,
+   "text": "GUEST: Forty-one minutes since he'd left."
+  }
+ ],
+ "story_pattern": {
+  "id": "small error big loss",
+  "what": "A minor mistake in a written instruction causes a large, costly failure that could have been prevented."
+ },
+ "row_patterns": [
+  {
+   "id": "unnoticed self-error reveal",
+   "what": "A person's own careless handling causes a costly loss that they only discover later, after an apparently ordinary moment has passed."
+  },
+  {
+   "id": "alarm misreads evidence",
+   "what": "A person under sudden alarm draws a sweeping wrong conclusion from a mismatch they observe."
+  },
+  {
+   "id": "closing cost tally",
+   "what": "A final concrete count of the consequence ends the piece."
+  }
+ ],
+ "new_patterns": 1,
+ "pieces": [],
+ "notes": [
+  {
+   "text": "Right story, but he never owns up. The old sheet on the table was his screw-up and I never hear him say so. Now it's just a guy stuck in the water. I want him admitting it, and leave the stumbling in if he trips over his words there, that's the good bit.",
+   "row": "b",
+   "part": "moment",
+   "rule": "Choose a story in which the person whose mistake caused the events is heard admitting it in their own words, not one where the cause goes unacknowledged.",
+   "same_as": null,
+   "check": null,
+   "round": 1
+  },
+  {
+   "text": "The ending just fizzles. The inhaler in his hand is a cute detail, not an ending. Stop on the hard number, the 41 minutes, and then nothing after it.",
+   "row": "c",
+   "part": "edges",
+   "rule": "End each cut on the line that states its payoff figure or punchline, and drop everything the speaker says after it.",
+   "same_as": 6,
+   "check": {
+    "last": "number",
+    "op": "equals",
+    "value": true
+   },
+   "round": 1
+  },
+  {
+   "text": "\"The September one\", the September what? If I haven't heard the talk I've no idea it's about tides, or that there's a road that goes under water. Get that in with his own words, and trim something else so it doesn't get longer.",
+   "row": "b",
+   "part": "sentences",
+   "rule": "Every kept line must stand on its own: if a line points back to something unnamed earlier in the talk (a bare 'the one', 'that thing', 'the same place'), the cut must include the speaker's own words that identify it, and trim other lines to keep the total length the same or shorter.",
+   "same_as": null,
+   "check": null,
+   "round": 1
+  },
+  {
+   "text": "Between b and c there's a hole. He's doing the bread, he sees the date, and bam, forty-one minutes. What happened to Terrence? I never hear that he's out there in the water, so the number means nothing to me. Get him stuck out there first, then stop on the 41 like you do now.",
+   "row": "c",
+   "part": "sentences",
+   "rule": "Before any line that gives a time, count, or other figure, keep the line that shows what the figure measures actually happening, so the viewer knows what the number refers to.",
+   "same_as": null,
+   "check": null,
+   "round": 2
+  },
+  {
+   "text": "Still \"the September one\", and I still don't know the September what. You got the flooding road in, good, but nobody says that sheet is the tide times, or that Terrence walked out there because of it. Without that, his owning up doesn't land. Keep the \"I don't know, I just never\" exactly as it is though, love that.",
+   "row": "b",
+   "part": "sentences",
+   "rule": "Before a line where the speaker admits a mistake, keep the earlier line that states the consequence the mistake caused, so the admission arrives with its cause on screen.",
+   "same_as": null,
+   "check": null,
+   "round": 2
+  },
+  {
+   "text": "Takes ages to get going. 22 seconds on the guy, his crosswords and where the car's parked, and all Dana gets is an \"okay\". Trim there to make room for the water bit, it's already a touch long and I don't want it any longer.",
+   "row": "a",
+   "part": "sentences",
+   "rule": "Cut every setup detail the story's payoff does not depend on, so the main event begins early and each kept line moves the story forward rather than describing people, places, or objects in passing.",
+   "same_as": null,
+   "check": null,
+   "round": 2
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "rows": [
+    {
+     "id": "a",
+     "sentence_from": 198,
+     "sentence_to": 202,
+     "begins": "Terrence is in",
+     "ends": "The Skoda.",
+     "from": 547.07,
+     "to": 558.73,
+     "order": 1,
+     "role": "setup",
+     "who": "guest",
+     "first_word": "terrence",
+     "last_word": "skoda",
+     "number": true,
+     "jump": false,
+     "text": "GUEST: Terrence is in the front room. He's been here three nights. He's a nice guy, quiet, does the crosswords in pen. And he says he left his inhaler in the car. The Skoda."
+    },
+    {
+     "id": "b",
+     "sentence_from": 208,
+     "sentence_to": 215,
+     "begins": "No way.",
+     "ends": "twenty-ninth of October.",
+     "from": 578.78,
+     "to": 596.32,
+     "order": 2,
+     "role": "turn",
+     "who": "both",
+     "first_word": "no",
+     "last_word": "october",
+     "number": true,
+     "jump": true,
+     "text": "HOST: No way. GUEST: Yeah. So he goes out. Door shuts. And about twenty minutes later I'm at the counter, I'm doing the bread, and I look up at the table by the door and it's the September one. The date's on it. September. It was the twenty-ninth of October."
+    },
+    {
+     "id": "c",
+     "sentence_from": 229,
+     "sentence_to": 232,
+     "begins": "I get to",
+     "ends": "his hand, actually.",
+     "from": 642.58,
+     "to": 653.1,
+     "order": 3,
+     "role": "payoff",
+     "who": "guest",
+     "first_word": "i",
+     "last_word": "actually",
+     "number": false,
+     "jump": true,
+     "text": "GUEST: I get to the third marker post and there's Terrence. He's holding onto it. Water's up to here, to his ribs. He's got the inhaler in his hand, actually."
+    }
+   ],
+   "story": "His outdated tide table sends a guest into rising water.",
+   "approve": false,
+   "notes": [
+    {
+     "text": "Right story, but he never owns up. The old sheet on the table was his screw-up and I never hear him say so. Now it's just a guy stuck in the water. I want him admitting it, and leave the stumbling in if he trips over his words there, that's the good bit.",
+     "row": "b"
+    },
+    {
+     "text": "The ending just fizzles. The inhaler in his hand is a cute detail, not an ending. Stop on the hard number, the 41 minutes, and then nothing after it.",
+     "row": "c"
+    },
+    {
+     "text": "\"The September one\", the September what? If I haven't heard the talk I've no idea it's about tides, or that there's a road that goes under water. Get that in with his own words, and trim something else so it doesn't get longer.",
+     "row": "b"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "rows": [
+    {
+     "id": "a",
+     "sentence_from": 198,
+     "sentence_to": 204,
+     "begins": "Terrence is in",
+     "ends": "Okay.",
+     "from": 547.07,
+     "to": 569.24,
+     "order": 1,
+     "role": "setup",
+     "who": "both",
+     "first_word": "terrence",
+     "last_word": "okay",
+     "number": true,
+     "jump": false,
+     "text": "GUEST: Terrence is in the front room. He's been here three nights. He's a nice guy, quiet, does the crosswords in pen. And he says he left his inhaler in the car. The Skoda. It's parked over on the mainland side, the lot up by the causeway, because the road floods at the low end, so you park up there and walk the last bit. HOST: Okay."
+    },
+    {
+     "id": "b",
+     "sentence_from": 212,
+     "sentence_to": 216,
+     "begins": "about twenty minutes",
+     "ends": "I just never.",
+     "from": 582.72,
+     "to": 601.15,
+     "order": 2,
+     "role": "turn",
+     "who": "guest",
+     "first_word": "about",
+     "last_word": "never",
+     "number": true,
+     "jump": true,
+     "text": "GUEST: about twenty minutes later I'm at the counter, I'm doing the bread, and I look up at the table by the door and it's the September one. The date's on it. September. It was the twenty-ninth of October. I'd pinned it up in September and then, I don't know, I just never."
+    },
+    {
+     "id": "c",
+     "sentence_from": 254,
+     "sentence_to": 254,
+     "begins": "Forty-one minutes since",
+     "ends": "since he'd left.",
+     "from": 703.51,
+     "to": 705.66,
+     "order": 3,
+     "role": "payoff",
+     "who": "guest",
+     "first_word": "fortyone",
+     "last_word": "left",
+     "number": true,
+     "jump": true,
+     "text": "GUEST: Forty-one minutes since he'd left."
+    }
+   ],
+   "story": "His outdated tide table sends guest Terrence out as the road floods.",
+   "approve": false,
+   "notes": [
+    {
+     "text": "Between b and c there's a hole. He's doing the bread, he sees the date, and bam, forty-one minutes. What happened to Terrence? I never hear that he's out there in the water, so the number means nothing to me. Get him stuck out there first, then stop on the 41 like you do now.",
+     "row": "c"
+    },
+    {
+     "text": "Still \"the September one\", and I still don't know the September what. You got the flooding road in, good, but nobody says that sheet is the tide times, or that Terrence walked out there because of it. Without that, his owning up doesn't land. Keep the \"I don't know, I just never\" exactly as it is though, love that.",
+     "row": "b"
+    },
+    {
+     "text": "Takes ages to get going. 22 seconds on the guy, his crosswords and where the car's parked, and all Dana gets is an \"okay\". Trim there to make room for the water bit, it's already a touch long and I don't want it any longer.",
+     "row": "a"
+    }
+   ]
+  }
+ ],
+ "first_faults": [
+  "piece 2: \"car. The Skoda.\" is not said in sentence 202",
+  "piece 4: \"the path— Right.\" is not said in sentence 225",
+  "the cut lasts 50.9 s, it must last 35 to 50 s (pieces: 198-198 = 1.9 s, 201-202 = 3.4 s, 210-215 = 15.9 s, 223-225 = 13.6 s, 229-234 = 16.1 s)",
+  "rule \"Keep each cut to a few long pieces that run on as the speaker said them, rather than many short fragments joined by jumps.\": there are 4 pieces with {'jump': True}, wanted max 3",
+  "rule \"Begin each cut at the first line of the story's main event that needs no reference to earlier talk, and drop any lead-in exchange the story does not depend on.\": the pieces together last 50.9 s, wanted max 42"
+ ],
+ "seconds_long": 41.3,
+ "dollars": 0.5483,
+ "judge_dollars": 0.0459,
+ "seconds": 255.2,
+ "standin": true,
+ "who": "sonnet"
+}

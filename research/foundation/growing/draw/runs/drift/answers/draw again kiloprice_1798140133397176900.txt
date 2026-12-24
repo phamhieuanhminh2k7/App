@@ -1,0 +1,144 @@
+=== kiloprice
+KINDS["kiloprice"] = (function(){
+  const names = ["kilo", "priced"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const rgb = hex => { let h = String(hex).replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const lum = hex => { const v = rgb(hex); return 0.299 * v[0] + 0.587 * v[1] + 0.114 * v[2]; };
+  const on = (fill, col) => lum(fill) > 130 ? col.ink : col.paper;
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.95 : /[ilIj.,:;'!| ]/.test(ch) ? 0.34 : /[A-Z]/.test(ch) ? 0.76 : 0.63), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.15 <= high)) break;
+      z = Math.max(40, z - 2);
+    }
+    return { lines, z };
+  };
+  const write = (c, f, x, y) => {
+    c.font = "bold " + f.z + "px Arial"; c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.15));
+  };
+
+  const geo = p => {
+    const s = clamp(p.s, 0, 1), w = p.w, h = p.h, x = p.x, T = p.y - h / 2;
+    const bw = Math.min(w * 0.72, h * 0.68);
+    const flapTop = T + h * 0.045, neck = T + h * 0.2, bottom = T + h * 0.97;
+    const label = { x: x - bw * 0.42, y: T + h * 0.62, w: bw * 0.84, h: h * 0.29 };
+    const item = wrap(p.item, h * 0.1, label.w - 44, label.h - 30);
+
+    const tw = Math.min(w * 0.57, h * 0.5), th = h * 0.23, d = h * 0.2;
+    const top = d - th / 2, bot = d + th / 2;
+    const shape = [[-tw * 0.14, top], [tw * 0.14, top], [tw / 2, top + th * 0.27], [tw / 2, bot], [-tw / 2, bot], [-tw / 2, top + th * 0.27]];
+    const turn = (pt, a) => [x + pt[0] * Math.cos(a) - pt[1] * Math.sin(a), neck + pt[0] * Math.sin(a) + pt[1] * Math.cos(a)];
+    let from = 0.9;
+    while (from > 0.05 && shape.some(pt => Math.abs(turn(pt, from)[0] - x) > w / 2 - EDGE)) from -= 0.05;
+    const e = ease(ramp(s, 0.05, 0.72));
+    const angle = from * (1 - e) - 0.09 * Math.sin(Math.PI * ramp(s, 0.62, 0.86)) * (s < 0.86 ? 1 : 0) + 0.006 * Math.sin((p.t || 0) * 1.6) * ramp(s, 0.95, 1);
+    const a = ramp(s, 0, 0.3);
+    const price = wrap(p.price, h * 0.1, tw - 56, th * 0.68);
+    // Stacked lines would collide while tilted, so they fade in once the tag hangs straight.
+    const ta = price.lines.length > 1 ? ramp(s, 0.86, 0.98) : 1;
+    return { s, x, T, w, h, bw, flapTop, neck, bottom, label, item, tw, th, d, top, bot, shape, turn, angle, a, price, ta };
+  };
+
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, x = g.x, h = g.h, bw = g.bw;
+      c.save();
+      c.setLineDash([]); c.lineCap = "round"; c.lineJoin = "round";
+
+      const flap = () => {
+        c.beginPath();
+        c.moveTo(x - bw * 0.26, g.neck);
+        c.lineTo(x - bw * 0.34, g.flapTop);
+        c.lineTo(x + bw * 0.34, g.flapTop);
+        c.lineTo(x + bw * 0.26, g.neck);
+        c.closePath();
+      };
+      const body = () => {
+        c.beginPath();
+        c.moveTo(x - bw * 0.26, g.neck);
+        c.lineTo(x + bw * 0.26, g.neck);
+        c.bezierCurveTo(x + bw * 0.45, g.neck + h * 0.07, x + bw * 0.5, g.neck + h * 0.16, x + bw * 0.5, g.neck + h * 0.3);
+        c.lineTo(x + bw * 0.5, g.bottom - h * 0.06);
+        c.quadraticCurveTo(x + bw * 0.5, g.bottom, x + bw * 0.41, g.bottom);
+        c.lineTo(x - bw * 0.41, g.bottom);
+        c.quadraticCurveTo(x - bw * 0.5, g.bottom, x - bw * 0.5, g.bottom - h * 0.06);
+        c.lineTo(x - bw * 0.5, g.neck + h * 0.3);
+        c.bezierCurveTo(x - bw * 0.5, g.neck + h * 0.16, x - bw * 0.45, g.neck + h * 0.07, x - bw * 0.26, g.neck);
+        c.closePath();
+      };
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+      flap(); c.stroke(); body(); c.stroke();
+      c.fillStyle = col.second; flap(); c.fill(); body(); c.fill();
+
+      c.fillStyle = col.third;
+      c.beginPath(); c.roundRect(x - bw * 0.28, g.neck - h * 0.018, bw * 0.56, h * 0.036, h * 0.012); c.fill();
+
+      const l = g.label;
+      c.fillStyle = col.paper;
+      c.beginPath(); c.roundRect(l.x, l.y, l.w, l.h, 24); c.fill();
+      c.fillStyle = on(col.paper, col);
+      write(c, g.item, x, l.y + l.h / 2);
+
+      if (g.a > 0) {
+        c.save();
+        c.globalAlpha *= g.a;
+        c.translate(x, g.neck);
+        c.rotate(g.angle);
+        const tag = () => {
+          c.beginPath();
+          g.shape.forEach((pt, i) => i ? c.lineTo(pt[0], pt[1]) : c.moveTo(pt[0], pt[1]));
+          c.closePath();
+        };
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; tag(); c.stroke();
+        c.fillStyle = col.accent; tag(); c.fill();
+        const hole = g.top + g.th * 0.13;
+        c.fillStyle = col.paper;
+        c.beginPath(); c.arc(0, hole, g.th * 0.07, 0, Math.PI * 2); c.fill();
+        c.lineWidth = 8;
+        c.beginPath(); c.moveTo(0, 0); c.lineTo(0, hole); c.stroke();
+        c.beginPath(); c.arc(0, 0, 16, 0, Math.PI * 2); c.fill();
+        if (g.ta > 0) {
+          c.globalAlpha *= g.ta;
+          c.fillStyle = on(col.accent, col);
+          write(c, g.price, 0, g.top + g.th * 0.61);
+        }
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = g.x - g.bw / 2 - EDGE, y0 = g.flapTop - EDGE, x1 = g.x + g.bw / 2 + EDGE, y1 = g.bottom + EDGE;
+      if (g.a > 0) {
+        for (const pt of g.shape) {
+          const q = g.turn(pt, g.angle);
+          x0 = Math.min(x0, q[0] - EDGE); y0 = Math.min(y0, q[1] - EDGE);
+          x1 = Math.max(x1, q[0] + EDGE); y1 = Math.max(y1, q[1] + EDGE);
+        }
+      }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(g.s)],
+        anchors: {
+          bag: [g.x, (g.neck + g.bottom) / 2],
+          item: [g.x, g.label.y + g.label.h / 2],
+          tag: g.turn([0, g.d], g.angle)
+        }
+      };
+    }
+  };
+})();

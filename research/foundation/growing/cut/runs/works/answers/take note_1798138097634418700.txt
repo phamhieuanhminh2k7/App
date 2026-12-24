@@ -1,0 +1,1 @@
+{"part":"sentences","rule":"When a cut ends on a speaker's admission of a mistake, end it on that admission in the speaker's own words and drop any recounting or working-out that follows it.","same_as":null,"check":null}

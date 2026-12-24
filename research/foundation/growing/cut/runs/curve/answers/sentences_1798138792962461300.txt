@@ -1,0 +1,1 @@
+{"needed":"He had a cut list, refused the counterman's offer to check it because he's a math teacher, the 212 pieces came out less than half length because of an inch/centimeter mix-up, and it cost $2,340.","runs":[{"from":451,"to":461,"role":"setup"},{"from":466,"to":468,"role":"turn"},{"from":478,"to":478,"role":"payoff"}]}

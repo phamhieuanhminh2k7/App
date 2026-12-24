@@ -1,0 +1,389 @@
+{
+ "id": "9",
+ "input": {
+  "id": "9",
+  "title": "The price of a sale",
+  "script": "The jacket costs one hundred dollars. Today the tag says forty percent off. So it costs sixty. You feel you saved forty dollars. But you did not plan to buy a jacket. You did not save forty, you spent sixty. Wait three days. If you still want it, buy it. If not, put the sixty dollars away and watch it grow. A sale is only cheap when you needed the thing. Read the tag twice."
+ },
+ "rows": [
+  {
+   "id": "a",
+   "shows": "Jacket at 100, 40% off, feels like saving",
+   "piece": "saletag",
+   "props": {
+    "item": "jacket",
+    "price": "100 bucks",
+    "off": "40% off",
+    "now": "60 bucks",
+    "feel": "saved 40 bucks?",
+    "check": "needed it?"
+   },
+   "from_word": 0,
+   "state_words": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     13
+    ],
+    [
+     3,
+     17
+    ]
+   ],
+   "to_word": 21,
+   "x": 540,
+   "y": 1240,
+   "w": 1040,
+   "h": 1200
+  },
+  {
+   "id": "b",
+   "shows": "Unplanned jacket: you spent 60",
+   "piece": "receipt",
+   "props": {
+    "title": "not planned",
+    "line": "1 jacket",
+    "total": "60 bucks"
+   },
+   "from_word": 23,
+   "state_words": [
+    [
+     0,
+     23
+    ],
+    [
+     1,
+     27
+    ],
+    [
+     2,
+     33
+    ]
+   ],
+   "to_word": 39,
+   "x": 540,
+   "y": 1340,
+   "w": 1040,
+   "h": 1100
+  },
+  {
+   "id": "c",
+   "shows": "Wait three days, then buy if wanted",
+   "piece": "waitdays",
+   "props": {
+    "label": "wait",
+    "days": 3,
+    "verdict": "buy it"
+   },
+   "from_word": 41,
+   "state_words": [
+    [
+     0,
+     41
+    ],
+    [
+     1,
+     42
+    ],
+    [
+     2,
+     45
+    ]
+   ],
+   "to_word": 51,
+   "x": 540,
+   "y": 1240,
+   "w": 1040,
+   "h": 1200
+  },
+  {
+   "id": "d",
+   "shows": "If not, the 60 goes in the jar",
+   "piece": "weekjar",
+   "props": {
+    "start": "not wanted?",
+    "weekly": "60 bucks",
+    "time": "",
+    "total": "",
+    "card": ""
+   },
+   "from_word": 53,
+   "state_words": [
+    [
+     0,
+     53
+    ],
+    [
+     1,
+     54
+    ],
+    [
+     2,
+     57
+    ]
+   ],
+   "to_word": 64,
+   "x": 540,
+   "y": 1240,
+   "w": 1040,
+   "h": 1200
+  },
+  {
+   "id": "e",
+   "shows": "Same jacket: did you need it?",
+   "piece": "saletag",
+   "props": {
+    "item": "jacket",
+    "price": "100 bucks",
+    "off": "40% off",
+    "now": "60 bucks",
+    "feel": "saved 40 bucks?",
+    "check": "needed it?"
+   },
+   "from_word": 66,
+   "state_words": [
+    [
+     4,
+     66
+    ]
+   ],
+   "to_word": 74,
+   "x": 540,
+   "y": 1240,
+   "w": 1040,
+   "h": 1200
+  }
+ ],
+ "pieces": [
+  {
+   "id": "saletag",
+   "card": {
+    "what": "A large piece of clothing or goods on a hanger or stand with one big price tag, no face",
+    "states": [
+     [
+      "full",
+      "the item, big and low, with its full price written large on the hanging tag"
+     ],
+     [
+      "off",
+      "a discount sticker slaps onto the tag beside the full price"
+     ],
+     [
+      "reduced",
+      "the sticker and old price leave and the tag shows only the new price, large"
+     ],
+     [
+      "feeling",
+      "the tag stays and one short thought appears large above the item"
+     ],
+     [
+      "check",
+      "the thought and price are gone; the item returns with a short question on the tag and a magnifier passing over it twice"
+     ]
+    ],
+    "moves": "The tag swings, the sticker slaps on, the price swaps, the thought rises, and the magnifier sweeps the tag twice",
+    "props": {
+     "item": {
+      "means": "which thing is drawn",
+      "example": "jacket",
+      "other": "headphones"
+     },
+     "price": {
+      "means": "full price on the tag",
+      "example": "100 bucks",
+      "other": "1250 bucks"
+     },
+     "off": {
+      "means": "discount on the sticker",
+      "example": "40% off",
+      "other": "half price"
+     },
+     "now": {
+      "means": "price after the discount",
+      "example": "60 bucks",
+      "other": "625 bucks"
+     },
+     "feel": {
+      "means": "short thought above the item",
+      "example": "saved 40 bucks?",
+      "other": "saved 625 bucks?"
+     },
+     "check": {
+      "means": "short question on the returning tag",
+      "example": "needed it?",
+      "other": "planned this?"
+     }
+    }
+   },
+   "file": "pieces/9_saletag.js",
+   "new": true
+  },
+  {
+   "id": "waitdays",
+   "card": {
+    "what": "A large tear-off calendar that counts a short waiting time",
+    "states": [
+     [
+      "start",
+      "a big calendar page showing day 1, with a short label above"
+     ],
+     [
+      "counting",
+      "pages tear off one by one until the last day of the wait shows"
+     ],
+     [
+      "decided",
+      "the label leaves, a large tick lands on the last page and short words sit large on it"
+     ]
+    ],
+    "moves": "Pages tear off and fall away, then the tick lands",
+    "props": {
+     "label": {
+      "means": "short words above the calendar",
+      "example": "wait",
+      "other": "sleep on it"
+     },
+     "days": {
+      "means": "number of days counted",
+      "example": 3,
+      "other": 30
+     },
+     "verdict": {
+      "means": "short words on the last page",
+      "example": "want it? buy",
+      "other": "still want it?"
+     }
+    }
+   },
+   "file": "pieces/9_waitdays.js",
+   "new": true
+  },
+  {
+   "id": "receipt",
+   "card": {
+    "what": "A paper receipt that prints and reveals a total",
+    "states": [
+     [
+      "header",
+      "receipt top with title emerges from a slot"
+     ],
+     [
+      "itemised",
+      "paper feeds down showing the item line"
+     ],
+     [
+      "totalled",
+      "large total lands and gets circled"
+     ]
+    ],
+    "moves": "paper scrolls out of the slot, total drops in, circle draws around it",
+    "props": {
+     "title": {
+      "means": "receipt heading",
+      "example": "YEAR'S BILL",
+      "other": "TEN YEARS OF LUNCHES"
+     },
+     "line": {
+      "means": "what is being charged",
+      "example": "250 coffees × $5",
+      "other": "2,400 takeaway lunches × $12"
+     },
+     "total": {
+      "means": "amount due",
+      "example": "$1,250",
+      "other": "$28,800"
+     }
+    }
+   },
+   "file": "pieces/9_receipt.js",
+   "new": false
+  }
+ ],
+ "notes": [
+  {
+   "text": "the calendar and then the jar go by too fast, i barely get to look at them. let each one stay longer, keep it calm",
+   "row": "c",
+   "part": "timing",
+   "rule": "Let every picture, including the brief supporting ones in the middle of the video, stay on screen long enough to be looked at calmly, so none goes by before the viewer has really taken it in.",
+   "check": null,
+   "round": 1,
+   "already": true,
+   "applied": true,
+   "standin": true
+  },
+  {
+   "text": "the receipt hangs too high, right up against where my title goes. put it down low like the jacket",
+   "row": "b",
+   "part": "placing",
+   "rule": "Set every picture, papers such as receipts included, as low in the frame as the video's main picture, so that what is visibly drawn stays well clear of the title area at the top.",
+   "check": null,
+   "round": 1,
+   "already": true,
+   "applied": true,
+   "standin": true
+  },
+  {
+   "text": "DAY 3 is shouting in capitals, make it small letters like the rest. and it's too many words on the calendar",
+   "row": "c",
+   "part": "inputs",
+   "rule": "Write all words on any written thing, including day names on a calendar, in small letters with no capitals, and keep them to very few words.",
+   "check": null,
+   "round": 1,
+   "already": true,
+   "applied": true,
+   "standin": true
+  },
+  {
+   "text": "the jacket coming back at the end is gone too quickly, i barely get to read the tag. let it stay longer, nice and calm like the others",
+   "row": "e",
+   "part": "timing",
+   "rule": "When a picture comes back at the end of the video, let it stay longer and calmly, at least as long as the other pictures stay, so the viewer has time to read what is written on it.",
+   "check": null,
+   "round": 2,
+   "already": true,
+   "applied": true,
+   "standin": true
+  },
+  {
+   "text": "too many words on the receipt, keep it to just a couple",
+   "row": "b",
+   "part": "inputs",
+   "rule": "Keep the writing on a receipt, bill, or other written slip to just a couple of words in all.",
+   "check": null,
+   "round": 2,
+   "already": true,
+   "applied": true,
+   "standin": true
+  }
+ ],
+ "rules": [],
+ "dollars": 0.6438,
+ "seconds": 237,
+ "cost": {
+  "make": 0.43702399999999997,
+  "notes": 0.150388,
+  "judge": 0.050796,
+  "take": 0.056382
+ },
+ "clock": 472,
+ "coverage": 0.4,
+ "approved": true,
+ "loosened": [],
+ "first_plan_faults": [],
+ "first_draw_faults": {
+  "saletag": [
+   "DATA",
+   "DATA"
+  ],
+  "waitdays": []
+ },
+ "standin": true,
+ "who": "sonnet"
+}

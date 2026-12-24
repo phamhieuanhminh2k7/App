@@ -1,0 +1,1 @@
+{"winner":"one","one_breaks":[],"two_breaks":["opens on the confession, not a small concrete place or object","gives the mistake away at the start"],"one_approve":true,"two_approve":false,"why":"Same pieces, but One opens at the restaurant's back door and lets the mistake land afterwards; Two gives away the wrong box in its first line."}

@@ -1,0 +1,1 @@
+{"winner":"one","one_breaks":[],"two_breaks":["45 seconds, over his 42-second limit","number is repeated by Dana and guest after the reveal, not heard once at the very end"],"one_approve":true,"two_approve":false,"why":"Same story and cuts, but one stops on the eighty-six reveal at 37 seconds; two runs past 42 and keeps repeating the number."}

@@ -1,0 +1,1 @@
+[{"part": "timing", "rule": "The grey-man-standing card stays on screen until its sentence is over and is never taken away in the middle of that sentence.", "check": {"field": "until_sentence_end", "op": "equals", "value": true, "where": {"card": "grey-man-standing"}}, "same": null, "replaces": []}]

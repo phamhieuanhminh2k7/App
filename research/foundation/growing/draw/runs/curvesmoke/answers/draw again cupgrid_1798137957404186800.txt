@@ -1,0 +1,105 @@
+=== cupgrid
+KINDS["cupgrid"] = (function(){
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const num = (v, d) => { const n = Number(v); return isFinite(n) ? n : d; };
+  const N_of = p => Math.max(1, Math.round(num(p.count, 1)));
+  const A_of = (p, N) => clamp(Math.round(num(p.per_week, 0)), 0, N);
+  const geo = p => {
+    const N = N_of(p), band = p.h * 0.12, m = p.h * 0.03;
+    const gw = p.w * 0.9, gh = p.h - 2 * band - 2 * m;
+    const gridTop = p.y - p.h / 2 + band + m;
+    const C = clamp(Math.ceil(Math.sqrt(N * gw / gh)), 1, N);
+    const R = Math.ceil(N / C), cw = gw / C, ch = gh / R;
+    const cupW = Math.min(cw, ch / 1.1) * 0.8, cupH = cupW * 1.1, bw = cupW * 0.72;
+    return { N, band, m, gw, gh, gridTop, C, R, cw, ch, cupW, cupH, bw };
+  };
+  const cellC = (p, g, i) => {
+    const row = Math.floor(i / g.C), col = i % g.C;
+    return { cx: p.x - g.gw / 2 + (col + 0.5) * g.cw, cy: g.gridTop + (row + 0.5) * g.ch };
+  };
+  const filledAt = (p, g) => {
+    const a = A_of(p, g.N), t = clamp(num(p.s, 0), 0, 1);
+    return a + (g.N - a) * t;
+  };
+  const fitLine = (c, str, maxW, cap) => {
+    c.font = "bold " + cap + "px Arial";
+    const w = c.measureText(str).width;
+    const size = w <= maxW ? cap : Math.max(40, Math.floor(cap * maxW / w));
+    c.font = "bold " + size + "px Arial";
+    return size;
+  };
+  const splitLines = (c, str, maxW) => {
+    c.font = "bold 40px Arial";
+    const ws = str.split(" ");
+    if (c.measureText(str).width <= maxW || ws.length < 2) return [str];
+    let best = 1, bestD = Infinity;
+    for (let k = 1; k < ws.length; k++) {
+      const a = ws.slice(0, k).join(" "), b = ws.slice(k).join(" ");
+      const d = Math.abs(c.measureText(a).width - c.measureText(b).width);
+      if (d < bestD) { bestD = d; best = k; }
+    }
+    return [ws.slice(0, best).join(" "), ws.slice(best).join(" ")];
+  };
+  const drawText = (c, p, str, cy, bandH, color) => {
+    const maxW = p.w * 0.9, ls = splitLines(c, str, maxW), cap = ls.length > 1 ? 60 : 72;
+    c.fillStyle = color; c.textAlign = "center"; c.textBaseline = "middle";
+    for (let i = 0; i < ls.length; i++) {
+      fitLine(c, ls[i], maxW, cap);
+      const y = cy + (i - (ls.length - 1) / 2) * bandH * 0.5;
+      c.fillText(ls[i], p.x, y);
+    }
+  };
+  const names = ["few", "full"];
+  return {
+    draw(c, p) {
+      const g = geo(p), filled = filledAt(p, g), col = p.col;
+      const slotTop = p.y - p.h / 2, slotBottom = p.y + p.h / 2;
+      c.save();
+      for (let i = 0; i < g.N; i++) {
+        const q = cellC(p, g, i);
+        const top = q.cy - g.cupH / 2, bot = q.cy + g.cupH / 2;
+        const f = clamp(filled - i, 0, 1);
+        c.save();
+        // empty cups stay as a faint guide grid; filled cups glow to full strength
+        c.globalAlpha *= 0.28 + 0.72 * f;
+        if (f > 0) {
+          const hw = (g.bw + (g.cupW - g.bw) * f) / 2;
+          const yl = bot - f * g.cupH;
+          c.fillStyle = col.accent;
+          c.beginPath();
+          c.moveTo(q.cx - g.bw / 2, bot);
+          c.lineTo(q.cx + g.bw / 2, bot);
+          c.lineTo(q.cx + hw, yl);
+          c.lineTo(q.cx - hw, yl);
+          c.closePath();
+          c.fill();
+        }
+        c.strokeStyle = col.paper;
+        c.lineWidth = Math.max(3, g.cupW * 0.04);
+        c.lineJoin = "round";
+        c.beginPath();
+        c.moveTo(q.cx - g.cupW / 2, top);
+        c.lineTo(q.cx + g.cupW / 2, top);
+        c.lineTo(q.cx + g.bw / 2, bot);
+        c.lineTo(q.cx - g.bw / 2, bot);
+        c.closePath();
+        c.stroke();
+        c.restore();
+      }
+      drawText(c, p, String(p.count) + " cups in a year", slotTop + g.band / 2, g.band, col.paper);
+      drawText(c, p, String(p.per_week) + " cups a week", slotBottom - g.band / 2, g.band, col.accent);
+      c.restore();
+    },
+    box(p) {
+      return [p.x - p.w * 0.45, p.y - p.h / 2, p.x + p.w * 0.45, p.y + p.h / 2];
+    },
+    report(p) {
+      const g = geo(p), filled = filledAt(p, g);
+      const k = clamp(Math.ceil(filled) - 1, 0, g.N - 1), q = cellC(p, g, k);
+      return {
+        state: names[Math.round(clamp(num(p.s, 0), 0, 1))],
+        anchors: { front: [q.cx, q.cy] }
+      };
+    }
+  };
+})();

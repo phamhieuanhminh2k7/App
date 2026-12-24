@@ -1,0 +1,1 @@
+{"needed":"A former math teacher wrote his sauna cedar cut list in the wrong units, so all 212 pieces came out under half length, and the wood cost him $2,340.","runs":[{"from":455,"to":455,"role":"hook"},{"from":458,"to":466,"role":"turn"},{"from":473,"to":478,"role":"payoff"}]}

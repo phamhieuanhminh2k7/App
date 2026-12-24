@@ -1,0 +1,347 @@
+{
+ "id": "3",
+ "input": {
+  "id": "3",
+  "title": "Why good workers leave",
+  "script": "Good people do not leave for money. That is what the boss tells himself. When a worker walks out of the door, somebody counts the salary and nods. But ask the people who left. Most of them stopped caring months before. Nobody told them that their work mattered. Replacing one person costs half a year of pay. You search, you teach, you wait. A thank you costs nothing. One factory gave every worker one short talk a month with the boss. No forms, no paper, only two questions. In a year, far fewer people left. People stay where somebody sees them."
+ },
+ "rows": [
+  {
+   "moment": 16,
+   "word": "worker",
+   "card": "grey-man-standing",
+   "from_word": 14,
+   "to_word": 27,
+   "place": "middle-left",
+   "size": 0.5,
+   "sound": null,
+   "section": "objects",
+   "from": 5.13,
+   "to": 9.82,
+   "sentence": 3,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "left",
+   "id": "a"
+  },
+  {
+   "moment": 52,
+   "word": "half",
+   "card": "clay-coins",
+   "from_word": 51,
+   "to_word": 56,
+   "place": "middle",
+   "size": 0.8,
+   "sound": null,
+   "section": "objects",
+   "from": 19.56,
+   "to": 21.19,
+   "sentence": 7,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "b"
+  },
+  {
+   "moment": 86,
+   "word": "two",
+   "card": "counting-number",
+   "from_word": 85,
+   "to_word": 87,
+   "place": "middle",
+   "size": 0.7,
+   "sound": "sound-page-turn",
+   "section": "marks",
+   "from": 31.91,
+   "to": 33.09,
+   "sentence": 11,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "c"
+  },
+  {
+   "moment": 99,
+   "word": "sees",
+   "card": "grey-light-bulb",
+   "from_word": 95,
+   "to_word": 100,
+   "place": "middle",
+   "size": 0.75,
+   "sound": null,
+   "section": "objects",
+   "from": 35.96,
+   "to": 38.28,
+   "sentence": 13,
+   "last_sentence": true,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "d"
+  }
+ ],
+ "pieces": [
+  {
+   "id": "grey-man-standing",
+   "card": {
+    "what": "a grey clay man who stands, full figure"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "clay-coins",
+   "card": {
+    "what": "stacks of grey clay coins"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "counting-number",
+   "card": {
+    "what": "a number that counts and stops on its word"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "grey-light-bulb",
+   "card": {
+    "what": "a white clay light bulb with rays"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "sound-page-turn",
+   "card": {
+    "what": "a page of paper turned"
+   },
+   "file": null,
+   "new": false
+  }
+ ],
+ "notes": [
+  {
+   "text": "The man is gone while the sentence is still being said. Let him stand there until the sentence is over, don't take him away in the middle.",
+   "row": "a",
+   "part": "timing",
+   "rule": "The grey-man-standing card stays on screen until its sentence is over and is never taken away in the middle of that sentence.",
+   "check": {
+    "field": "until_sentence_end",
+    "op": "equals",
+    "value": true,
+    "where": {
+     "card": "grey-man-standing"
+    }
+   },
+   "round": 1
+  }
+ ],
+ "dollars": 0.1004,
+ "money": {
+  "sonnet": 0.0578,
+  "judge": 0.042,
+  "take": 0.0007
+ },
+ "seconds": 11,
+ "clock": 33,
+ "standin": true,
+ "who": "sonnet",
+ "taken": [
+  {
+   "part": "timing",
+   "rule": "The grey-man-standing card stays on screen until its sentence is over and is never taken away in the middle of that sentence.",
+   "check": {
+    "field": "until_sentence_end",
+    "op": "equals",
+    "value": true,
+    "where": {
+     "card": "grey-man-standing"
+    }
+   },
+   "same": null,
+   "replaces": [],
+   "check_left": [],
+   "id": "r3a",
+   "note": "The man is gone while the sentence is still being said. Let him stand there until the sentence is over, don't take him away in the middle.",
+   "row": "a",
+   "round": 1,
+   "first_try": true
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "approve": false,
+   "breaks": [
+    "T7"
+   ],
+   "notes": [
+    {
+     "text": "The man is gone while the sentence is still being said. Let him stand there until the sentence is over, don't take him away in the middle.",
+     "row": "a"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "approve": true,
+   "breaks": [],
+   "notes": []
+  }
+ ],
+ "first_faults": [],
+ "left": [],
+ "versions": [
+  [
+   {
+    "moment": 16,
+    "card": "grey-man-standing",
+    "from_word": 14,
+    "to_word": 21,
+    "place": "middle-left",
+    "size": 0.5,
+    "sound": null,
+    "section": "objects",
+    "from": 5.13,
+    "to": 7.45,
+    "word": "worker",
+    "sentence": 3,
+    "last_sentence": false,
+    "until_sentence_end": false,
+    "column": "left",
+    "id": "a"
+   },
+   {
+    "moment": 52,
+    "card": "clay-coins",
+    "from_word": 51,
+    "to_word": 56,
+    "place": "middle",
+    "size": 0.8,
+    "sound": null,
+    "section": "objects",
+    "from": 19.56,
+    "to": 21.19,
+    "word": "half",
+    "sentence": 7,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "b"
+   },
+   {
+    "moment": 86,
+    "card": "counting-number",
+    "from_word": 85,
+    "to_word": 87,
+    "place": "middle",
+    "size": 0.7,
+    "sound": "sound-page-turn",
+    "section": "marks",
+    "from": 31.91,
+    "to": 33.09,
+    "word": "two",
+    "sentence": 11,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "c"
+   },
+   {
+    "moment": 99,
+    "card": "grey-light-bulb",
+    "from_word": 95,
+    "to_word": 100,
+    "place": "middle",
+    "size": 0.75,
+    "sound": null,
+    "section": "objects",
+    "from": 35.96,
+    "to": 38.28,
+    "word": "sees",
+    "sentence": 13,
+    "last_sentence": true,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "d"
+   }
+  ],
+  [
+   {
+    "moment": 16,
+    "word": "worker",
+    "card": "grey-man-standing",
+    "from_word": 14,
+    "to_word": 27,
+    "place": "middle-left",
+    "size": 0.5,
+    "sound": null,
+    "section": "objects",
+    "from": 5.13,
+    "to": 9.82,
+    "sentence": 3,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "a"
+   },
+   {
+    "moment": 52,
+    "word": "half",
+    "card": "clay-coins",
+    "from_word": 51,
+    "to_word": 56,
+    "place": "middle",
+    "size": 0.8,
+    "sound": null,
+    "section": "objects",
+    "from": 19.56,
+    "to": 21.19,
+    "sentence": 7,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "b"
+   },
+   {
+    "moment": 86,
+    "word": "two",
+    "card": "counting-number",
+    "from_word": 85,
+    "to_word": 87,
+    "place": "middle",
+    "size": 0.7,
+    "sound": "sound-page-turn",
+    "section": "marks",
+    "from": 31.91,
+    "to": 33.09,
+    "sentence": 11,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "c"
+   },
+   {
+    "moment": 99,
+    "word": "sees",
+    "card": "grey-light-bulb",
+    "from_word": 95,
+    "to_word": 100,
+    "place": "middle",
+    "size": 0.75,
+    "sound": null,
+    "section": "objects",
+    "from": 35.96,
+    "to": 38.28,
+    "sentence": 13,
+    "last_sentence": true,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "d"
+   }
+  ]
+ ],
+ "coverage_shelf": 1.0
+}

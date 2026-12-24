@@ -1,0 +1,141 @@
+[
+ {
+  "spoken": "unseen narrator",
+  "footage": "none",
+  "captions": "none",
+  "silent_text": "no",
+  "facts": "yes",
+  "drawn": [
+   "charts and numbers",
+   "cards and labels",
+   "big words"
+  ],
+  "kind": "animated data explainer video with bar and line charts",
+  "subject": "how coal's share of Britain's electricity fell from 1990 to 2025",
+  "matters": "tells a changing story through numbers revealed in step with the narration",
+  "same": [
+   "Dark or cream flat backgrounds throughout",
+   "Bold sans-serif headline top left",
+   "Numbers and bars appear as they are spoken",
+   "Orange accent marks coal"
+  ],
+  "new": [
+   "Each year or comparison triggers a new picture",
+   "Questions hold until the answer is spoken",
+   "Bars grow from old marks to new values",
+   "Ends on a single large figure"
+  ],
+  "agree": {
+   "spoken": 3,
+   "footage": 3,
+   "captions": 3,
+   "silent_text": 3,
+   "facts": 3,
+   "drawn": 3,
+   "of": 3
+  },
+  "shape": "upright",
+  "seconds": 48,
+  "music": false,
+  "colours": [
+   "#0D0F17",
+   "#191E2A",
+   "#F2E6D2",
+   "#1A202E"
+  ],
+  "rhythm": 3.5
+ },
+ {
+  "spoken": "unseen narrator",
+  "footage": "a screen",
+  "captions": "none",
+  "silent_text": "no",
+  "facts": "yes",
+  "drawn": [
+   "charts and numbers",
+   "cards and labels",
+   "big words",
+   "marks and stickers"
+  ],
+  "kind": "animated data explainer video with narration",
+  "subject": "UK coal's falling share of electricity, 1990 to 2025",
+  "matters": "numbers appear as they are spoken, and changes happen on each spoken year or comparison",
+  "same": [
+   "Headline text near top left",
+   "Lower dark panel with source line and small bar chart",
+   "Flat dark or cream backgrounds with orange coal accents",
+   "Questions held still until spoken answer"
+  ],
+  "new": [
+   "Numbers and bars revealed as narration says them",
+   "Ghost bars showing previous values during change",
+   "Ticking year counter on a drawn line chart",
+   "Large final figure given full screen"
+  ],
+  "agree": {
+   "spoken": 3,
+   "footage": 2,
+   "captions": 3,
+   "silent_text": 2,
+   "facts": 3,
+   "drawn": 2,
+   "of": 3
+  },
+  "shape": "upright",
+  "seconds": 48,
+  "music": false,
+  "colours": [
+   "#0D0F17",
+   "#191E2A",
+   "#F2E6D2",
+   "#1A202E"
+  ],
+  "rhythm": 3.5
+ },
+ {
+  "spoken": "unseen narrator",
+  "footage": "none",
+  "captions": "none",
+  "silent_text": "no",
+  "facts": "yes",
+  "drawn": [
+   "charts and numbers",
+   "cards and labels",
+   "big words"
+  ],
+  "kind": "animated data explainer video with a timeline",
+  "subject": "how coal's share of Britain's electricity fell from 1990 to 2025",
+  "matters": "a clear question-and-answer rhythm where each change follows a spoken number or comparison",
+  "same": [
+   "Headline text sits top left of the picture",
+   "Numbers and bars appear as they are spoken",
+   "Questions wait on a placeholder until answered",
+   "Lower dark panel shows source and small bar chart"
+  ],
+  "new": [
+   "Data reveals timed to narration word cues",
+   "Ghost bars keep old values beside new ones",
+   "Visible ticking year counter drives line chart",
+   "Final figure held full screen with plain equivalent"
+  ],
+  "agree": {
+   "spoken": 3,
+   "footage": 3,
+   "captions": 3,
+   "silent_text": 3,
+   "facts": 3,
+   "drawn": 3,
+   "of": 3
+  },
+  "shape": "upright",
+  "seconds": 48,
+  "music": false,
+  "colours": [
+   "#0D0F17",
+   "#191E2A",
+   "#F2E6D2",
+   "#1A202E"
+  ],
+  "rhythm": 3.5
+ }
+]

@@ -1,0 +1,97 @@
+=== calendar
+KINDS["calendar"] = (function(){
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const COLS = 7, ROWS = 5, N = COLS * ROWS;
+  const geo = p => {
+    const sw = p.w * 0.9, sh = p.h * 0.9, left = p.x - sw / 2, top = p.y - sh / 2;
+    const hh = sh * 0.2, bb = sh * 0.12, pad = sw * 0.04;
+    const gx = left + pad, gy = top + hh + pad, gw = sw - 2 * pad, gh = sh - hh - bb - 2 * pad;
+    return { sw, sh, left, top, hh, bb, pad, gx, gy, gw, gh, cw: gw / COLS, ch: gh / ROWS };
+  };
+  const countOf = p => {
+    const m = String(p.days == null ? "" : p.days).match(/\d+/);
+    return m ? parseInt(m[0], 10) : 0;
+  };
+  return {
+    draw(c, p, kit) {
+      const g = geo(p), col = p.col;
+      const k = clamp(p.s, 0, 2) / 2;
+      const n = countOf(p);
+      const shown = Math.round(n * clamp(p.s / 2, 0, 1));
+      c.save();
+      // sheet
+      c.fillStyle = col.paper;
+      c.beginPath(); c.roundRect(g.left, g.top, g.sw, g.sh, 28); c.fill();
+      // header band
+      c.fillStyle = col.second;
+      c.fillRect(g.left, g.top, g.sw, g.hh);
+      // counter: ink text on a light pill painted by us, so contrast is ink on paper
+      const txt = String(shown);
+      let f = Math.max(40, Math.floor(g.hh * 0.5));
+      c.font = "bold " + f + "px Arial";
+      c.textAlign = "center"; c.textBaseline = "middle";
+      const tw = c.measureText(txt).width;
+      const padX = f * 0.4, pillH = f * 1.3, pillW = tw + padX * 2;
+      c.fillStyle = col.paper;
+      c.beginPath(); c.roundRect(p.x - pillW / 2, g.top + g.hh / 2 - pillH / 2, pillW, pillH, pillH / 2); c.fill();
+      c.fillStyle = col.ink;
+      c.fillText(txt, p.x, g.top + g.hh / 2);
+      // day boxes
+      for (let r = 0; r < ROWS; r++) {
+        for (let cc = 0; cc < COLS; cc++) {
+          const i = r * COLS + cc;
+          const bx = g.gx + cc * g.cw + 8, by = g.gy + r * g.ch + 8;
+          const bw = g.cw - 16, bh = g.ch - 16;
+          c.strokeStyle = col.ink; c.lineWidth = 4;
+          c.beginPath(); c.roundRect(bx, by, bw, bh, 12); c.stroke();
+          const pr = clamp(k * N - i, 0, 1);
+          if (pr > 0) {
+            const cx = bx + bw / 2, cy = by + bh / 2, u = Math.min(bw, bh) * 0.36;
+            const a = [cx - u * 0.6, cy + u * 0.05];
+            const b = [cx - u * 0.15, cy + u * 0.5];
+            const d = [cx + u * 0.65, cy - u * 0.5];
+            c.strokeStyle = col.accent;
+            c.lineWidth = Math.max(6, bh * 0.1);
+            c.lineCap = "round"; c.lineJoin = "round";
+            const t1 = Math.min(pr * 2, 1);
+            c.beginPath();
+            c.moveTo(a[0], a[1]);
+            c.lineTo(a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1);
+            c.stroke();
+            if (pr > 0.5) {
+              const t2 = (pr - 0.5) * 2;
+              c.beginPath();
+              c.moveTo(b[0], b[1]);
+              c.lineTo(b[0] + (d[0] - b[0]) * t2, b[1] + (d[1] - b[1]) * t2);
+              c.stroke();
+            }
+          }
+        }
+      }
+      // label from p.days, written whole
+      const text = String(p.days == null ? "" : p.days);
+      c.fillStyle = col.ink;
+      c.font = "bold 60px Arial";
+      c.textAlign = "center"; c.textBaseline = "middle";
+      const room = g.gw, w = c.measureText(text).width;
+      if (w > room) c.font = "bold " + Math.max(40, Math.floor(60 * room / w)) + "px Arial";
+      c.fillText(text, p.x, g.top + g.sh - g.bb / 2);
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      return [g.left, g.top, g.left + g.sw, g.top + g.sh];
+    },
+    report(p) {
+      const g = geo(p);
+      const names = ["blank", "ticking", "counted"];
+      return {
+        state: names[Math.round(clamp(p.s, 0, 2))],
+        anchors: {
+          counter: [p.x, g.top + g.hh / 2],
+          label: [p.x, g.top + g.sh - g.bb / 2]
+        }
+      };
+    }
+  };
+})();

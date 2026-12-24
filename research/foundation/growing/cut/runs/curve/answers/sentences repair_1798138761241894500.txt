@@ -1,0 +1,1 @@
+{"needed":"He made the cedar cut list himself at his kitchen table; the boards arrived far too short because he mixed up inches and centimeters, costing $2,340.","runs":[{"from":216,"to":218,"role":"hook"},{"from":460,"to":468,"role":"turn"},{"from":478,"to":478,"role":"payoff"}]}

@@ -1,0 +1,7 @@
+[
+{"moment": 7, "word": "price.", "card": "price-tag-paper", "from_word": 6, "to_word": 7, "place": "middle-right", "size": 0.48, "sound": null},
+{"moment": 26, "word": "ten.", "card": "counting-number", "from_word": 20, "to_word": 26, "place": "middle", "size": 0.7, "sound": "sound-bass-whoom"},
+{"moment": 44, "word": "pays", "card": "clay-coins", "from_word": 44, "to_word": 52, "place": "middle-right", "size": 0.42, "sound": null},
+{"moment": 81, "word": "read", "card": "grey-man-standing", "from_word": 80, "to_word": 88, "place": "bottom-left", "size": 0.34, "sound": null},
+{"moment": 108, "word": "room.", "card": "grey-light-bulb", "from_word": 102, "to_word": 108, "place": "middle", "size": 0.7, "sound": null}
+]

@@ -1,0 +1,122 @@
+=== smallpay
+KINDS["smallpay"] = (function(){
+  const names = ["small", "stretched", "costly"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.95 : /[ilIj.,:;'!| ]/.test(ch) ? 0.33 : /[A-Z]/.test(ch) ? 0.75 : 0.62), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 2);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)), high: lines.length * z * 1.1 };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2, s = clamp(p.s, 0, 2);
+    const cy = T + h * 0.5;
+    const chipW = Math.min(w * 0.6, 520), chipH = Math.min(h * 0.22, 240);
+    const barW = w * 0.86, barH = Math.min(h * 0.2, 230);
+    const grow = ease(ramp(s, 0.4, 1.2));
+    const cw = lerp(chipW, barW, grow), ch = lerp(chipH, barH, grow);
+    const ax = p.x - cw / 2;
+    const bh = Math.max(44, ch * 0.22);
+
+    const amount = wrap(p.amount, Math.min(140, chipH * 0.42), chipW * 0.78, chipH * 0.6);
+    const chipY = cy - h * 0.2 * (1 - grow);
+
+    const timeTxt = wrap(p.time, Math.min(96, barH * 0.3), barW * 0.6, barH * 0.4);
+    const tickN = ramp(s, 1, 1.9);
+    const tRoom = barW * 0.84;
+    const counter = {
+      f: timeTxt,
+      x: p.x - tRoom / 2 + tRoom * tickN,
+      y: cy + barH * 0.9 * (ramp(s, 0.9, 1.2)),
+      a: ramp(s, 0.9, 1.1)
+    };
+
+    const stampV = ease(ramp(s, 1.85, 2.3));
+    const verdict = wrap(p.verdict, Math.min(120, barH * 0.4), barW * 0.7, barH * 0.6);
+    const stamp = {
+      f: verdict,
+      x: p.x, y: cy,
+      k: lerp(1.5, 1, stampV),
+      a: stampV,
+      w: Math.min(barW * 0.8, verdict.wide + 80),
+      h: verdict.high + 36
+    };
+    return { s, cw, ch, cy, chipY, ax, bh, amount, counter, stamp, timeTxt, grow };
+  };
+  const barPath = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, x = p.x;
+      c.save();
+      c.setLineDash([]); c.lineJoin = "round"; c.lineCap = "round";
+
+      const top = g.chipY - g.ch / 2;
+      const left = x - g.cw / 2;
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+      barPath(c, left, top, g.cw, g.ch, 36); c.stroke();
+      c.fillStyle = col.second; barPath(c, left, top, g.cw, g.ch, 36); c.fill();
+
+      if (g.grow < 1) {
+        c.fillStyle = col.accent; c.beginPath(); c.arc(left + 56, g.chipY, 22 * (1 - g.grow) + 10, 0, Math.PI * 2); c.fill();
+      }
+
+      c.fillStyle = col.ink; write(c, g.amount, x, g.chipY);
+
+      if (g.counter.a > 0) {
+        c.save(); c.globalAlpha *= g.counter.a;
+        const tw = g.counter.f.wide + 40, th = g.counter.f.high + 24;
+        c.fillStyle = col.paper; c.beginPath(); c.roundRect(g.counter.x - tw / 2, g.counter.y - th / 2, tw, th, 22); c.fill();
+        c.fillStyle = col.ink; write(c, g.counter.f, g.counter.x, g.counter.y);
+        c.restore();
+      }
+
+      if (g.stamp.a > 0) {
+        c.save(); c.globalAlpha *= g.stamp.a;
+        c.translate(g.stamp.x, g.stamp.y); c.scale(g.stamp.k, g.stamp.k);
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+        barPath(c, -g.stamp.w / 2, -g.stamp.h / 2, g.stamp.w, g.stamp.h, 24); c.stroke();
+        c.fillStyle = col.accent; barPath(c, -g.stamp.w / 2, -g.stamp.h / 2, g.stamp.w, g.stamp.h, 24); c.fill();
+        c.fillStyle = col.ink; write(c, g.stamp.f, 0, 0);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      const top = g.chipY - g.ch / 2, left = p.x - g.cw / 2;
+      let x0 = left - EDGE, y0 = top - EDGE, x1 = left + g.cw + EDGE, y1 = top + g.ch + EDGE;
+      const add = (x0a, y0a, x1a, y1a) => { x0 = Math.min(x0, x0a); y0 = Math.min(y0, y0a); x1 = Math.max(x1, x1a); y1 = Math.max(y1, y1a); };
+      if (g.counter.a > 0) {
+        const tw = g.counter.f.wide + 40, th = g.counter.f.high + 24;
+        add(g.counter.x - tw / 2 - EDGE, g.counter.y - th / 2 - EDGE, g.counter.x + tw / 2 + EDGE, g.counter.y + th / 2 + EDGE);
+      }
+      if (g.stamp.a > 0) {
+        const hw = (g.stamp.w / 2 + EDGE) * g.stamp.k, hh = (g.stamp.h / 2 + EDGE) * g.stamp.k;
+        add(g.stamp.x - hw, g.stamp.y - hh, g.stamp.x + hw, g.stamp.y + hh);
+      }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return { state: names[Math.round(g.s)], anchors: { chip: [p.x, g.chipY], amount: [p.x, g.chipY], counter: [g.counter.x, g.counter.y], verdict: [g.stamp.x, g.stamp.y] } };
+    }
+  };
+})();

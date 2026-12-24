@@ -1,0 +1,273 @@
+{
+ "id": "7",
+ "input": {
+  "talk": "talks/7.json",
+  "guest": "Priya Nolan, left a hospital office to make wedding cakes shaped like buildings"
+ },
+ "story": "Her old brochure puts a fallen spire on a wedding cake, costing £680.",
+ "others": [
+  "Bumping the steeple into the cold room collapses a church cake.",
+  "Pricing by the cake left her earning eleven dollars an hour.",
+  "Promising a fundraiser library model in four weeks, forty-one hours of slates."
+ ],
+ "story_index": 1,
+ "rows": [
+  {
+   "id": "a",
+   "sentence_from": 504,
+   "sentence_to": 507,
+   "begins": "I went back",
+   "ends": "it from that.",
+   "from": 1579.72,
+   "to": 1594.29,
+   "order": 1,
+   "role": "setup",
+   "who": "guest",
+   "first_word": "i",
+   "last_word": "that",
+   "number": true,
+   "jump": false,
+   "text": "GUEST: I went back to the brochure. The one I'd used. It was from nineteen seventy-four, a parish brochure, somebody's photocopy of a photocopy, and it had this lovely drawing with the spire up. I built it from that."
+  },
+  {
+   "id": "b",
+   "sentence_from": 497,
+   "sentence_to": 500,
+   "begins": "The grandmother, she's",
+   "ends": "down, didn't it.\"",
+   "from": 1546.83,
+   "to": 1569.92,
+   "order": 2,
+   "role": "turn",
+   "who": "both",
+   "first_word": "the",
+   "last_word": "it",
+   "number": false,
+   "jump": true,
+   "text": "GUEST: The grandmother, she's lovely, she came over after the speeches and held the little sponge chapel in both hands, like it was a, like a bird, and she said, very politely, \"Which church is this, dear?\" HOST: Right. GUEST: And I said St Aldhelm's, obviously, and she said, \"Oh, but it's got the spire.\" And I said yes, and she said, \"The spire came down, didn't it.\""
+  },
+  {
+   "id": "c",
+   "sentence_from": 527,
+   "sentence_to": 528,
+   "begins": "I emailed them",
+   "ends": "and eighty pounds.",
+   "from": 1662.41,
+   "to": 1668.57,
+   "order": 3,
+   "role": "payoff",
+   "who": "guest",
+   "first_word": "i",
+   "last_word": "pounds",
+   "number": true,
+   "jump": true,
+   "text": "GUEST: I emailed them that night and said I'd refund the whole thing. Six hundred and eighty pounds."
+  }
+ ],
+ "story_pattern": {
+  "id": "unnoticed self-error reveal",
+  "what": "A person's own careless handling causes a costly loss that they only discover later, after an apparently ordinary moment has passed."
+ },
+ "row_patterns": [
+  {
+   "id": "outdated source admission",
+   "what": "The speaker explains that the work was built from an old, unreliable reference they had used."
+  },
+  {
+   "id": "bystander spots flaw",
+   "what": "An onlooker's innocent question exposes the error the speaker had missed."
+  },
+  {
+   "id": "closing cost tally",
+   "what": "A final concrete count of the consequence ends the piece."
+  }
+ ],
+ "new_patterns": 2,
+ "pieces": [],
+ "notes": [
+  {
+   "text": "Right story, but \"the skipped site visit\" comes out of nowhere. What visit? A stranger has no idea she never went to look at the church and worked off an old brochure. That's the actual screw-up and it's missing. Get her saying it in, before the grandmother if that's how it happened.",
+   "row": "b",
+   "part": "sentences",
+   "rule": "Before any line that refers to a mistake or its cause by name, keep the speaker's own earlier words that state what was actually done wrong, so a viewer who never heard the talk knows what the reference means.",
+   "same_as": null,
+   "check": null,
+   "round": 1
+  },
+  {
+   "text": "It starts with \"the grandmother\" and I don't know whose, or why there's a sponge chapel. Give me a few seconds of her on the cake or the brochure first, and trim somewhere else, because I don't want it any longer than this.",
+   "row": "a",
+   "part": "sentences",
+   "rule": "Before any line that refers to a person, place, or object only by a bare role or description, keep the speaker's own earlier words that say who or what it is, and trim other lines so the total length stays the same or shorter.",
+   "same_as": 11,
+   "check": null,
+   "round": 1
+  },
+  {
+   "text": "Still no brochure. She says she didn't go and look, fine, but then where did she get the spire from? That old brochure is the whole screw-up, and without it the grandmother's line only half lands. Get it in before the grandmother, and lose some of the Saturday and three other cakes stuff so it doesn't get longer.",
+   "row": "a",
+   "part": "order",
+   "rule": "Before any line that relies on a source, document, or object the speaker used to get a detail, keep the earlier line that introduces that source, and trim other lines so the total length stays the same or shorter.",
+   "same_as": null,
+   "check": null,
+   "round": 2
+  },
+  {
+   "text": "\"I didn't do a site visit\" is a cold way in. Site visit for what? I don't know yet that she's making a cake of a church for a wedding. Start on something I can picture, the cake or the brochure, then tell me she never went.",
+   "row": "a",
+   "part": "order",
+   "rule": "Before any line that names an action or task the viewer has no context for, place earlier a line that shows the concrete object or product the action concerns, so the viewer can picture what is being done before the action is named.",
+   "same_as": null,
+   "check": null,
+   "round": 2
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "rows": [
+    {
+     "id": "a",
+     "sentence_from": 497,
+     "sentence_to": 500,
+     "begins": "The grandmother, she's",
+     "ends": "down, didn't it.\"",
+     "from": 1546.83,
+     "to": 1569.92,
+     "order": 1,
+     "role": "hook",
+     "who": "both",
+     "first_word": "the",
+     "last_word": "it",
+     "number": false,
+     "jump": false,
+     "text": "GUEST: The grandmother, she's lovely, she came over after the speeches and held the little sponge chapel in both hands, like it was a, like a bird, and she said, very politely, \"Which church is this, dear?\" HOST: Right. GUEST: And I said St Aldhelm's, obviously, and she said, \"Oh, but it's got the spire.\" And I said yes, and she said, \"The spire came down, didn't it.\""
+    },
+    {
+     "id": "b",
+     "sentence_from": 509,
+     "sentence_to": 513,
+     "begins": "The skipped site",
+     "ends": "in nineteen eighty-seven.",
+     "from": 1598.89,
+     "to": 1611.52,
+     "order": 2,
+     "role": "turn",
+     "who": "both",
+     "first_word": "the",
+     "last_word": "eightyseven",
+     "number": true,
+     "jump": true,
+     "text": "HOST: The skipped site visit. GUEST: The skipped site visit. I'd saved a Saturday. I was very pleased with myself about the Saturday. And lightning took the spire down in nineteen eighty-seven."
+    },
+    {
+     "id": "c",
+     "sentence_from": 527,
+     "sentence_to": 528,
+     "begins": "I emailed them",
+     "ends": "and eighty pounds.",
+     "from": 1662.41,
+     "to": 1668.57,
+     "order": 3,
+     "role": "payoff",
+     "who": "guest",
+     "first_word": "i",
+     "last_word": "pounds",
+     "number": true,
+     "jump": true,
+     "text": "GUEST: I emailed them that night and said I'd refund the whole thing. Six hundred and eighty pounds."
+    }
+   ],
+   "story": "Skipping a site visit, she builds a chapel with a fallen spire",
+   "approve": false,
+   "notes": [
+    {
+     "text": "Right story, but \"the skipped site visit\" comes out of nowhere. What visit? A stranger has no idea she never went to look at the church and worked off an old brochure. That's the actual screw-up and it's missing. Get her saying it in, before the grandmother if that's how it happened.",
+     "row": "b"
+    },
+    {
+     "text": "It starts with \"the grandmother\" and I don't know whose, or why there's a sponge chapel. Give me a few seconds of her on the cake or the brochure first, and trim somewhere else, because I don't want it any longer than this.",
+     "row": "a"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "rows": [
+    {
+     "id": "a",
+     "sentence_from": 220,
+     "sentence_to": 221,
+     "begins": "I didn't do",
+     "ends": "cakes that week,",
+     "from": 648.66,
+     "to": 661.15,
+     "order": 1,
+     "role": "setup",
+     "who": "guest",
+     "first_word": "i",
+     "last_word": "week",
+     "number": true,
+     "jump": false,
+     "text": "GUEST: I didn't do a site visit. People always ask if you have to go and see the building, and I just, I'd have had to take a Saturday to drive out there, and I had three other cakes that week,"
+    },
+    {
+     "id": "b",
+     "sentence_from": 497,
+     "sentence_to": 500,
+     "begins": "The grandmother, she's",
+     "ends": "down, didn't it.\"",
+     "from": 1546.83,
+     "to": 1569.92,
+     "order": 2,
+     "role": "turn",
+     "who": "both",
+     "first_word": "the",
+     "last_word": "it",
+     "number": false,
+     "jump": true,
+     "text": "GUEST: The grandmother, she's lovely, she came over after the speeches and held the little sponge chapel in both hands, like it was a, like a bird, and she said, very politely, \"Which church is this, dear?\" HOST: Right. GUEST: And I said St Aldhelm's, obviously, and she said, \"Oh, but it's got the spire.\" And I said yes, and she said, \"The spire came down, didn't it.\""
+    },
+    {
+     "id": "c",
+     "sentence_from": 527,
+     "sentence_to": 528,
+     "begins": "I emailed them",
+     "ends": "and eighty pounds.",
+     "from": 1662.41,
+     "to": 1668.57,
+     "order": 3,
+     "role": "payoff",
+     "who": "guest",
+     "first_word": "i",
+     "last_word": "pounds",
+     "number": true,
+     "jump": true,
+     "text": "GUEST: I emailed them that night and said I'd refund the whole thing. Six hundred and eighty pounds."
+    }
+   ],
+   "story": "Skipping a site visit, she builds a chapel with a long-gone spire.",
+   "approve": false,
+   "notes": [
+    {
+     "text": "Still no brochure. She says she didn't go and look, fine, but then where did she get the spire from? That old brochure is the whole screw-up, and without it the grandmother's line only half lands. Get it in before the grandmother, and lose some of the Saturday and three other cakes stuff so it doesn't get longer.",
+     "row": "a"
+    },
+    {
+     "text": "\"I didn't do a site visit\" is a cold way in. Site visit for what? I don't know yet that she's making a cake of a church for a wedding. Start on something I can picture, the cake or the brochure, then tell me she never went.",
+     "row": "a"
+    }
+   ]
+  }
+ ],
+ "first_faults": [
+  "rule \"Keep each cut to a few long pieces that run on as the speaker said them, rather than many short fragments joined by jumps.\": there are 4 pieces with {'jump': True}, wanted max 3",
+  "rule \"Begin each cut at the first line of the story's main event that needs no reference to earlier talk, and drop any lead-in exchange the story does not depend on.\": the pieces together last 49.3 s, wanted max 42"
+ ],
+ "seconds_long": 43.8,
+ "dollars": 0.4653,
+ "judge_dollars": 0.041,
+ "seconds": 179.2,
+ "standin": true,
+ "who": "sonnet"
+}

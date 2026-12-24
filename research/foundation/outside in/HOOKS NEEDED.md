@@ -1,0 +1,10 @@
+# Lines the two new files need in existing files (none is in yet; the real runs work around them)
+| # | File | The line | Without it |
+|---|---|---|---|
+| 1 | `engine/flow_tools.py`, last lines | `import build_from_reference, build_add_agent                              # from a reference to a workflow; a new agent when nobody owns a need` | a project built from a reference stops with "the app has no tool 'ref_clock'". The test copy imports both by hand (`server.py`, `real.py`) |
+| 2 | `engine/flow_app.py`, `post`, the line `elif do == "note": r.note(...)` | `elif do == "note" and not a.get("on"): return {"ok": True, "went": NA.take_note(r, text, NA_ask, a.get("at"))}` before it (`import build_add_agent as NA`; `NA_ask` = `build_from_reference.asker(...)` with a folder of the video) | a note written to the video as a whole is not sorted; only a note on one thing works, and "nobody's job" is never noticed |
+| 3 | `engine/flow_app.py`, `run()`, where `r.finished.append(lambda: self.learner(...).soon())` stands | `r.finished.append(lambda: NA.finished(r, lambda s, b: self.moved(lambda v: v["skill"] == s and v["branch"] == b, {"branch": FS.MAIN})))` | an added agent never moves into main and is never laid aside |
+| 4 | `engine/lead.py`, tools and `PROMPT` | `do_build(files, words)` -> `watch_reference.watch`, then `build_from_reference.build`; its say-back and questions go into the talk; `do_note` without an agent -> `build_add_agent.take_note` | the assistant answers "I can't build a new workflow from here" (WALK, dead end 1) |
+| 5 | `engine/flow.py`, `found()` / `routes()`, where a reviewer's fault finds no agent | `NA.take_fault(self, p["layer"], p["problem"], a["name"])`; the reviewer's form needs the field `"layer"` | a fault nobody makes is told to him and forgotten |
+| 6 | `engine/flow.py`, `close()` of a request with "no" | `NA.take_request(self, layer, x["text"], who)` | an agent asked for what it cannot make leaves no trace |
+| 7 | `design to film/floor/page.js` and `PIECE FORM.md` | to be moved into `engine/` | the film tool reads them from a research folder |

@@ -1,0 +1,7 @@
+```json
+[
+  {"part": "timing", "rule": "No card stays on screen together with another card: each card ends before the next one begins.", "check": {"gap": ["from", "to"], "op": "min", "value": 0}, "same": null, "replaces": []},
+  {"part": "moments", "rule": "A video carries only a few cards in total, and most of its sentences get no card at all.", "check": {"count": "rows", "op": "max", "value": 5}, "same": null, "replaces": []},
+  {"part": "choosing", "rule": "Most cards come with no sound, and only a few cards in a video get a sound.", "check": {"count": "filled:sound", "op": "max", "value": 2}, "same": null, "replaces": []}
+]
+```

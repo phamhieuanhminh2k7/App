@@ -1,0 +1,168 @@
+=== keepjar
+KINDS["keepjar"] = (function(){
+  const names = ["charged", "cancelled", "filling", "kept", "check"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.92 : /[ilIj.,:;'!| ]/.test(ch) ? 0.31 : /[A-Z]/.test(ch) ? 0.73 : 0.6), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)) };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2, s = clamp(p.s, 0, 4), t = p.t || 0;
+    const jw = Math.min(w * 0.5, 520), jx = p.x, jt = T + h * 0.5, jb = T + h - EDGE - 4, H = jb - jt;
+    const js = lerp(1, 0.6, ease(ramp(s, 3.5, 4)));
+    const lvl = ramp(s, 1.8, 3);
+    const surface = jb - (H - 30) * ease(lvl);
+    const tagW = Math.min(w * 0.8, 760);
+    const item = wrap(p.item, Math.min(96, h * 0.085), tagW - 90, h * 0.2);
+    const price = wrap(p.price, Math.min(110, h * 0.1), tagW - 90, h * 0.2);
+    const itemH = item.lines.length * item.z * 1.1, priceH = price.lines.length * price.z * 1.1;
+    const tagH = 62 + itemH + 14 + priceH + 40;
+    const tagY0 = T + h * 0.05, dy = -ease(ramp(s, 1.4, 2)) * h * 0.45, tagA = 1 - ramp(s, 1.6, 2);
+    const itemTop = tagY0 + 62;
+    const itemCY = itemTop + itemH / 2, priceCY = itemTop + itemH + 14 + priceH / 2;
+    const cs = tagW * 0.42, st = lerp(1.6, 1, ease(ramp(s, 0.5, 1))), xa = ramp(s, 0.5, 0.8);
+    const plateF = wrap(p.total, Math.min(170, h * 0.15), jw * 0.8, H * 0.5);
+    const plateW = Math.min(jw * 0.9, plateF.wide + 70), plateH = plateF.lines.length * plateF.z * 1.1 + 40;
+    const plateA = ramp(s, 2.9, 3.2), plateG = lerp(1.3, 1, ease(ramp(s, 2.9, 3.4)));
+    const plateY = jt + H * 0.5;
+    const cardW = w * 0.7, cardTop = T + h * 0.06, cardH = h * 0.42, cardX = p.x;
+    const nx = wrap(p.next, Math.min(96, h * 0.085), cardW - 90, cardH * 0.42);
+    const cardA = ramp(s, 3.4, 3.7);
+    const R = cardH * 0.17, mY = cardTop + cardH * 0.74, sweep = ease(ramp(s, 3.6, 4));
+    const mX = lerp(cardX - cardW / 2 + R + 40, cardX + cardW / 2 - R * 1.6 - 40, sweep);
+    const mA = ramp(s, 3.5, 3.8);
+    const moonX = p.x + w * 0.43, moonY = T + h * 0.07 + Math.sin(t * 2) * 6, moonA = ramp(s, 3.5, 3.9);
+    return { w, h, T, s, jw, jx, jt, jb, H, js, lvl, surface, tagW, tagY0, tagH, tagA, dy, itemCY, priceCY, cs, st, xa, item, price, plateF, plateW, plateH, plateA, plateG, plateY, cardW, cardTop, cardH, cardX, nx, cardA, R, mX, mY, mA, moonX, moonY, moonA };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      c.save();
+
+      if (g.tagA > 0) {
+        c.save();
+        c.globalAlpha *= g.tagA;
+        c.translate(0, g.dy);
+        const tagPath = () => { c.beginPath(); c.roundRect(p.x - g.tagW / 2, g.tagY0, g.tagW, g.tagH, 26); };
+        c.lineJoin = "round";
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; tagPath(); c.stroke();
+        c.fillStyle = col.paper; tagPath(); c.fill();
+        c.fillStyle = col.ground; c.beginPath(); c.arc(p.x, g.tagY0 + 34, 14, 0, 7); c.fill();
+        c.fillStyle = col.ink;
+        write(c, g.item, p.x, g.itemCY);
+        write(c, g.price, p.x, g.priceCY);
+        if (g.xa > 0) {
+          const cs = g.cs, cx = p.x, cy = g.tagY0 + g.tagH / 2;
+          const X = () => { c.beginPath(); c.moveTo(-cs / 2, -cs / 2); c.lineTo(cs / 2, cs / 2); c.moveTo(cs / 2, -cs / 2); c.lineTo(-cs / 2, cs / 2); };
+          c.save(); c.globalAlpha *= g.xa; c.translate(cx, cy); c.scale(g.st, g.st); c.lineCap = "round";
+          c.strokeStyle = col.paper; c.lineWidth = cs * 0.2 + 2 * EDGE; X(); c.stroke();
+          c.strokeStyle = col.accent; c.lineWidth = cs * 0.2; X(); c.stroke();
+          c.restore();
+        }
+        c.restore();
+      }
+
+      c.save();
+      c.translate(g.jx, g.jb); c.scale(g.js, g.js); c.translate(-g.jx, -g.jb);
+      const jarPath = () => { c.beginPath(); c.roundRect(g.jx - g.jw / 2, g.jt, g.jw, g.H, 40); };
+      c.lineJoin = "round";
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; jarPath(); c.stroke();
+      c.fillStyle = col.second; jarPath(); c.fill();
+      if (g.lvl > 0) {
+        c.save(); jarPath(); c.clip();
+        c.fillStyle = col.accent; c.fillRect(g.jx - g.jw / 2, g.surface, g.jw, g.jb - g.surface);
+        c.restore();
+      }
+      const lid = () => { c.beginPath(); c.roundRect(g.jx - g.jw * 0.36, g.jt - 50, g.jw * 0.72, 50, 16); };
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; lid(); c.stroke();
+      c.fillStyle = col.third; lid(); c.fill();
+      if (g.plateA > 0) {
+        c.save(); c.globalAlpha *= g.plateA;
+        c.translate(g.jx, g.plateY); c.scale(g.plateG, g.plateG);
+        c.fillStyle = col.paper; c.beginPath(); c.roundRect(-g.plateW / 2, -g.plateH / 2, g.plateW, g.plateH, 24); c.fill();
+        c.fillStyle = col.ink; write(c, g.plateF, 0, 0);
+        c.restore();
+      }
+      c.restore();
+
+      if (g.cardA > 0) {
+        c.save(); c.globalAlpha *= g.cardA;
+        const card = () => { c.beginPath(); c.roundRect(g.cardX - g.cardW / 2, g.cardTop, g.cardW, g.cardH, 30); };
+        c.lineJoin = "round";
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; card(); c.stroke();
+        c.fillStyle = col.paper; card(); c.fill();
+        c.fillStyle = col.ink; write(c, g.nx, g.cardX, g.cardTop + g.cardH * 0.3);
+        c.restore();
+      }
+
+      if (g.mA > 0) {
+        c.save(); c.globalAlpha *= g.mA; c.lineCap = "round";
+        const hx0 = g.mX + g.R * 0.7, hy0 = g.mY + g.R * 0.7, hx1 = g.mX + g.R * 1.6, hy1 = g.mY + g.R * 1.6;
+        c.strokeStyle = col.paper; c.lineWidth = 26 + 2 * EDGE;
+        c.beginPath(); c.arc(g.mX, g.mY, g.R, 0, 7); c.stroke();
+        c.beginPath(); c.moveTo(hx0, hy0); c.lineTo(hx1, hy1); c.stroke();
+        c.strokeStyle = col.accent; c.lineWidth = 26;
+        c.beginPath(); c.arc(g.mX, g.mY, g.R, 0, 7); c.stroke();
+        c.beginPath(); c.moveTo(hx0, hy0); c.lineTo(hx1, hy1); c.stroke();
+        c.restore();
+      }
+
+      if (g.moonA > 0) {
+        c.save(); c.globalAlpha *= g.moonA;
+        c.fillStyle = col.paper; c.beginPath(); c.arc(g.moonX, g.moonY, 44, 0, 7); c.fill();
+        c.fillStyle = col.ground; c.beginPath(); c.arc(g.moonX + 18, g.moonY - 6, 38, 0, 7); c.fill();
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = (a, b, d, e) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, d); y1 = Math.max(y1, e); };
+      if (g.tagA > 0) {
+        add(p.x - g.tagW / 2 - EDGE, g.tagY0 + g.dy - EDGE, p.x + g.tagW / 2 + EDGE, g.tagY0 + g.tagH + g.dy + EDGE);
+        if (g.xa > 0) {
+          const hw = g.cs * 0.5 * g.st + g.cs * 0.1 + EDGE, cy = g.tagY0 + g.tagH / 2 + g.dy;
+          add(p.x - hw, cy - hw, p.x + hw, cy + hw);
+        }
+      }
+      const tr = (x, y) => [g.jx + (x - g.jx) * g.js, g.jb + (y - g.jb) * g.js];
+      const ja = tr(g.jx - g.jw / 2 - EDGE, g.jt - 50 - EDGE), jb2 = tr(g.jx + g.jw / 2 + EDGE, g.jb + EDGE);
+      add(ja[0], ja[1], jb2[0], jb2[1]);
+      if (g.plateA > 0) {
+        const hw = g.plateW * 0.65, hh = g.plateH * 0.65;
+        const pa = tr(g.jx - hw, g.plateY - hh), pb = tr(g.jx + hw, g.plateY + hh);
+        add(pa[0], pa[1], pb[0], pb[1]);
+      }
+      if (g.cardA > 0) add(g.cardX - g.cardW / 2 - EDGE, g.cardTop - EDGE, g.cardX + g.cardW / 2 + EDGE, g.cardTop + g.cardH + EDGE);
+      if (g.mA > 0) add(g.mX - g.R - 30, g.mY - g.R - 30, g.mX + g.R * 1.6 + 30, g.mY + g.R * 1.6 + 30);
+      if (g.moonA > 0) add(g.moonX - 44 - EDGE, g.moonY - 44 - EDGE - 6, g.moonX + 44 + EDGE, g.moonY + 44 + EDGE + 6);
+      if (x0 === Infinity) return [p.x, p.y, p.x, p.y];
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return { state: names[Math.round(g.s)], anchors: { tag: [p.x, g.tagY0 + g.tagH / 2 + g.dy], jar: [g.jx, g.jt], total: [g.jx, g.plateY] } };
+    }
+  };
+})();

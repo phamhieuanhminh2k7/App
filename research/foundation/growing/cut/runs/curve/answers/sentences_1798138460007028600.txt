@@ -1,0 +1,1 @@
+{"needed":"She sets up her snail stall and nobody stops; she goes round to read her own board and finds she priced per gram instead of per snail; she rewrites it and still sells only two snails in three hours.","runs":[{"from":501,"to":504,"role":"setup"},{"from":526,"to":531,"role":"turn"},{"from":538,"to":543,"role":"payoff"}]}

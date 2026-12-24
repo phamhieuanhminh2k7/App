@@ -1,0 +1,164 @@
+=== packpair
+KINDS["packpair"] = (function(){
+  const names = ["looks", "priced", "weighed"];
+  const EDGE = 14, STRING = 60, LEAD = 1.25;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.95 : /[ilIj.,:;'!| ]/.test(ch) ? 0.33 : /[A-Z]/.test(ch) ? 0.75 : 0.62), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * LEAD <= high)) break;
+      z = Math.max(40, z - 2);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)), high: lines.length * z * LEAD };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * LEAD));
+  };
+  const sticker = (c, col, fill, path) => {
+    c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; path(); c.stroke();
+    c.fillStyle = fill; path(); c.fill();
+  };
+  const place = (cx, bot, W, H) => ({ cx, bot, W, H, top: bot - H, L: cx - W / 2, R: cx + W / 2 });
+  const panel = (text, b, max, high) => {
+    const f = wrap(text, max, b.W * 0.8 - 40, high);
+    return { f, w: b.W * 0.8, h: f.high + 30 };
+  };
+  const tagFor = (text, b, r, a) => {
+    const tw = b.W * 0.9;
+    const f = wrap(text, Math.min(90, b.W * 0.2), tw - 60, 200);
+    const th = f.high + 50;
+    return { f, cx: b.cx, tw, th, len: STRING + th, py: b.top - 10 - th - STRING, ang: 0.5 * (1 - r) * Math.cos(r * Math.PI * 3), a };
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2, s = clamp(p.s, 0, 2);
+    const sy = T + h * 0.8, ph = h * 0.028;
+    const step = 1 - ease(ramp(s, 0, 1)), back = ease(ramp(s, 0, 1));
+    const k = 1 + 0.06 * step, ks = lerp(0.92, 1, back);
+    const pr = ease(ramp(s, 1.3, 1.9)), pa = ramp(s, 1.3, 1.45);
+    const small = place(p.x - w * 0.22, sy, w * 0.34 * ks, h * 0.26 * ks);
+    const big = place(p.x + w * 0.2, sy + h * 0.02 * step, w * 0.44 * k, h * 0.36 * k);
+    const dress = (b, i, side) => {
+      b.nm = panel(p.names[i], b, Math.min(72, b.H * 0.16), b.H * 0.26);
+      b.wt = panel(p.weights[i], b, Math.min(150, b.W * 0.3), b.H * 0.3);
+      b.wt.a = ramp(s, 1.8, 2.0);
+      b.wt.y = b.top + b.H * 0.7 + 20 * (1 - ease(b.wt.a));
+      b.plate = { x: b.cx + side * (1 - pr) * b.W * 0.25, y: sy, W: b.W * 1.05, H: ph, a: pa };
+      b.tag = tagFor(p.prices[i], b, ramp(s, 0.6, 1.2), ramp(s, 0.6, 0.85));
+      return b;
+    };
+    dress(small, 0, -1);
+    dress(big, 1, 1);
+    const la = 1 - ease(ramp(s, 0, 0.6));
+    const lf = wrap(p.looks, Math.min(96, big.W * 0.22), big.W * 0.9 - 50, 220);
+    const lw = Math.min(w * 0.9, Math.max(big.W * 0.6, lf.wide + 70)), lh = lf.high + 36;
+    const label = {
+      f: lf, w: lw, h: lh, a: la,
+      x: clamp(big.cx, p.x - w / 2 + lw / 2 + 10, p.x + w / 2 - lw / 2 - 10),
+      y: big.top - 36 - lh / 2 - 30 * ease(ramp(s, 0, 0.6))
+    };
+    return { s, shelfY: sy + ph + 14, shelfL: p.x - w / 2 + 40, shelfR: p.x + w / 2 - 40, small, big, label };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      c.save();
+      c.setLineDash([]); c.lineCap = "round"; c.lineJoin = "round";
+
+      c.strokeStyle = col.paper; c.lineWidth = 24;
+      c.beginPath(); c.moveTo(g.shelfL, g.shelfY); c.lineTo(g.shelfR, g.shelfY); c.stroke();
+
+      for (const b of [g.small, g.big]) {
+        const q = b.plate;
+        if (q.a > 0) {
+          c.save(); c.globalAlpha *= q.a;
+          sticker(c, col, col.accent, () => { c.beginPath(); c.roundRect(q.x - q.W / 2, q.y, q.W, q.H, 8); });
+          c.restore();
+        }
+      }
+
+      for (const b of [g.small, g.big]) {
+        sticker(c, col, col.second, () => { c.beginPath(); c.roundRect(b.L, b.top, b.W, b.H, 26); });
+        c.save();
+        c.beginPath(); c.roundRect(b.L, b.top, b.W, b.H, 26); c.clip();
+        c.fillStyle = col.accent; c.fillRect(b.L, b.bot - b.H * 0.08, b.W, b.H * 0.08 + 2);
+        c.restore();
+        c.fillStyle = col.paper; c.beginPath(); c.roundRect(b.cx - b.nm.w / 2, b.top + 18, b.nm.w, b.nm.h, 18); c.fill();
+        c.fillStyle = col.ink; write(c, b.nm.f, b.cx, b.top + 18 + b.nm.h / 2);
+        if (b.wt.a > 0) {
+          c.save(); c.globalAlpha *= b.wt.a;
+          c.fillStyle = col.paper; c.beginPath(); c.roundRect(b.cx - b.wt.w / 2, b.wt.y - b.wt.h / 2, b.wt.w, b.wt.h, 18); c.fill();
+          c.fillStyle = col.ink; write(c, b.wt.f, b.cx, b.wt.y);
+          c.restore();
+        }
+      }
+
+      const lb = g.label;
+      if (lb.a > 0) {
+        c.save(); c.globalAlpha *= lb.a;
+        c.fillStyle = col.paper; c.beginPath(); c.roundRect(lb.x - lb.w / 2, lb.y - lb.h / 2, lb.w, lb.h, 22); c.fill();
+        c.fillStyle = col.ink; write(c, lb.f, lb.x, lb.y);
+        c.restore();
+      }
+
+      for (const t of [g.small.tag, g.big.tag]) {
+        if (t.a <= 0) continue;
+        c.save(); c.globalAlpha *= t.a;
+        c.translate(t.cx, t.py); c.rotate(t.ang);
+        c.strokeStyle = col.paper; c.lineWidth = 6;
+        c.beginPath(); c.moveTo(0, 0); c.lineTo(0, STRING); c.stroke();
+        c.fillStyle = col.paper; c.beginPath(); c.roundRect(-t.tw / 2, STRING, t.tw, t.th, 22); c.fill();
+        c.fillStyle = col.accent; c.beginPath(); c.arc(0, STRING + 20, 9, 0, Math.PI * 2); c.fill();
+        c.fillStyle = col.ink; write(c, t.f, 0, STRING + t.th / 2 + 10);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = (a, b, d, e) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, d); y1 = Math.max(y1, e); };
+      add(g.shelfL, g.shelfY - 12 - EDGE, g.shelfR, g.shelfY + 12 + EDGE);
+      for (const b of [g.small, g.big]) {
+        add(b.L - EDGE, b.top - EDGE, b.R + EDGE, b.bot + EDGE);
+        const q = b.plate;
+        if (q.a > 0) add(q.x - q.W / 2 - EDGE, q.y - EDGE, q.x + q.W / 2 + EDGE, q.y + q.H + EDGE);
+        const t = b.tag;
+        if (t.a > 0) {
+          const cs = Math.cos(t.ang), sn = Math.sin(t.ang);
+          for (const [x, y] of [[-t.tw / 2, 0], [t.tw / 2, 0], [-t.tw / 2, t.len], [t.tw / 2, t.len]]) {
+            const X = t.cx + x * cs - y * sn, Y = t.py + x * sn + y * cs;
+            add(X - EDGE, Y - EDGE, X + EDGE, Y + EDGE);
+          }
+        }
+      }
+      const lb = g.label;
+      if (lb.a > 0) add(lb.x - lb.w / 2 - EDGE, lb.y - lb.h / 2 - EDGE, lb.x + lb.w / 2 + EDGE, lb.y + lb.h / 2 + EDGE);
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(g.s)],
+        anchors: {
+          small: [g.small.cx, g.small.top + g.small.H / 2],
+          big: [g.big.cx, g.big.top + g.big.H / 2],
+          label: [g.label.x, g.label.y],
+          tagSmall: [g.small.tag.cx, g.small.tag.py + g.small.tag.len / 2],
+          tagBig: [g.big.tag.cx, g.big.tag.py + g.big.tag.len / 2]
+        }
+      };
+    }
+  };
+})();

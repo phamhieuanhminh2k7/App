@@ -1,0 +1,1 @@
+{"needed":"A red script sign for Orsini's pharmacy was made and left plugged in overnight, and the next morning the owner's cousin saw it read 'Orsini's Pharmcy' with one A missing, which cost $1,340 and eleven days to fix.","runs":[{"from":433,"to":435,"role":"setup"},{"from":746,"to":757,"role":"turn"},{"from":764,"to":764,"role":"payoff"}]}

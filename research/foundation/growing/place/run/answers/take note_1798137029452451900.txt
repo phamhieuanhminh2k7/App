@@ -1,0 +1,4 @@
+[
+  {"part": "moments", "rule": "Across the whole video, put at most five cards in place, and let most sentences carry none; never give a card to more than a few sentences.", "check": {"count": "rows", "op": "max", "value": 5}, "same": null, "replaces": []},
+  {"part": "choosing", "rule": "Give a sound to at most two cards in the whole video and leave every other card silent.", "check": {"count": "filled:sound", "op": "max", "value": 2}, "same": null, "replaces": []}
+]

@@ -1,0 +1,1 @@
+{"needed":"A guest wrote a garden gap as 2.4 metres when it was 4.2, copied the same wrong figure into a check, and so bought 37 oak boards costing £1,860 that did not reach across the gap; the ending is that £1,860 cost.","runs":[{"from":559,"to":564,"role":"setup"},{"from":566,"to":571,"role":"turn"},{"from":572,"to":573,"role":"payoff"}]}

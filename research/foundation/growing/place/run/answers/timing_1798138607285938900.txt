@@ -1,0 +1,1 @@
+[{"moment": 20, "from_word": 20, "to_word": 24}, {"moment": 60, "from_word": 60, "to_word": 64}, {"moment": 94, "from_word": 94, "to_word": 98}]

@@ -1,0 +1,1 @@
+{"needed":"She was asked to make a cake of the bride's grandmother's village chapel from photos. She skipped the site visit, the grandmother asked which church it was, and she refunded the full £680.","runs":[{"from":211,"to":212,"role":"setup"},{"from":220,"to":224,"role":"turn"},{"from":233,"to":234,"role":"hook"},{"from":527,"to":528,"role":"payoff"}]}

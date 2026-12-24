@@ -1,0 +1,1 @@
+{"winner":"one","one_breaks":[],"two_breaks":["piece b opens on filler \"So\"","number said twice, not at the very end","runs past the bare fact into apology and refund"],"one_approve":true,"two_approve":false,"why":"Both tell the right mistake, but One runs in long pieces and stops on eleven days; Two repeats the number, trails on, and starts a piece with \"So\"."}

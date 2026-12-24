@@ -1,0 +1,223 @@
+{
+ "id": "9",
+ "input": {
+  "id": "9",
+  "title": "The smartest person in the room",
+  "script": "The best teams do not have the smartest people. A big company studied almost two hundred of its own teams. It looked at schools, at marks, at who ate lunch together. Nothing fitted. Then somebody listened to how they talked. In the good teams everybody spoke about the same amount. And nobody was laughed at for a silly question. That was the whole secret. One loud genius can make ten people silent. If you lead a team, speak last. Ask the quiet one first, and wait for the answer. You will count five seconds, and it will feel like an hour. The best idea often has the softest voice."
+ },
+ "rows": [
+  {
+   "moment": 11,
+   "card": "grey-office-tower",
+   "from_word": 10,
+   "to_word": 19,
+   "place": "middle",
+   "size": 0.55,
+   "sound": null,
+   "section": "objects",
+   "from": 3.5,
+   "to": 7.03,
+   "word": "company",
+   "sentence": 2,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "a"
+  },
+  {
+   "moment": 66,
+   "card": "grey-man-standing",
+   "from_word": 64,
+   "to_word": 71,
+   "place": "middle-left",
+   "size": 0.5,
+   "sound": null,
+   "section": "objects",
+   "from": 25.05,
+   "to": 27.71,
+   "word": "genius",
+   "sentence": 9,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "left",
+   "id": "b"
+  },
+  {
+   "moment": 92,
+   "card": "counting-number",
+   "from_word": 91,
+   "to_word": 100,
+   "place": "middle",
+   "size": 0.7,
+   "sound": "sound-page-turn",
+   "section": "marks",
+   "from": 34.36,
+   "to": 37.53,
+   "word": "five",
+   "sentence": 12,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "c"
+  },
+  {
+   "moment": 103,
+   "card": "grey-light-bulb",
+   "from_word": 104,
+   "to_word": 108,
+   "place": "middle",
+   "size": 0.75,
+   "sound": null,
+   "section": "objects",
+   "from": 38.74,
+   "to": 40.47,
+   "word": "idea",
+   "sentence": 13,
+   "last_sentence": true,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "d"
+  }
+ ],
+ "pieces": [
+  {
+   "id": "grey-office-tower",
+   "card": {
+    "what": "a grey clay office tower"
+   },
+   "file": null,
+   "new": true
+  },
+  {
+   "id": "grey-man-standing",
+   "card": {
+    "what": "a grey clay man who stands, full figure"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "counting-number",
+   "card": {
+    "what": "a number that counts and stops on its word"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "grey-light-bulb",
+   "card": {
+    "what": "a white clay light bulb with rays"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "sound-page-turn",
+   "card": {
+    "what": "a page of paper turned"
+   },
+   "file": null,
+   "new": false
+  }
+ ],
+ "notes": [],
+ "dollars": 0.0535,
+ "money": {
+  "sonnet": 0.0332,
+  "judge": 0.0203,
+  "take": 0
+ },
+ "seconds": 10,
+ "clock": 18,
+ "standin": true,
+ "who": "sonnet",
+ "taken": [],
+ "rounds": [
+  {
+   "round": 1,
+   "approve": true,
+   "breaks": [],
+   "notes": []
+  }
+ ],
+ "first_faults": [],
+ "left": [],
+ "versions": [
+  [
+   {
+    "moment": 11,
+    "card": "grey-office-tower",
+    "from_word": 10,
+    "to_word": 19,
+    "place": "middle",
+    "size": 0.55,
+    "sound": null,
+    "section": "objects",
+    "from": 3.5,
+    "to": 7.03,
+    "word": "company",
+    "sentence": 2,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "a"
+   },
+   {
+    "moment": 66,
+    "card": "grey-man-standing",
+    "from_word": 64,
+    "to_word": 71,
+    "place": "middle-left",
+    "size": 0.5,
+    "sound": null,
+    "section": "objects",
+    "from": 25.05,
+    "to": 27.71,
+    "word": "genius",
+    "sentence": 9,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "b"
+   },
+   {
+    "moment": 92,
+    "card": "counting-number",
+    "from_word": 91,
+    "to_word": 100,
+    "place": "middle",
+    "size": 0.7,
+    "sound": "sound-page-turn",
+    "section": "marks",
+    "from": 34.36,
+    "to": 37.53,
+    "word": "five",
+    "sentence": 12,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "c"
+   },
+   {
+    "moment": 103,
+    "card": "grey-light-bulb",
+    "from_word": 104,
+    "to_word": 108,
+    "place": "middle",
+    "size": 0.75,
+    "sound": null,
+    "section": "objects",
+    "from": 38.74,
+    "to": 40.47,
+    "word": "idea",
+    "sentence": 13,
+    "last_sentence": true,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "d"
+   }
+  ]
+ ],
+ "coverage_shelf": 0.75
+}

@@ -1,0 +1,1 @@
+{"part":"inputs","rule":"Never write fiddly figures such as amounts with cents or worked-out unit prices on anything; state the comparison in a few plain words, like \"costs more\", instead.","check":null,"already":false}

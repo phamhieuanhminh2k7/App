@@ -1,0 +1,1 @@
+{"a":{"begins":"I'd been teaching","ends":"habit with numbers"},"b":{"begins":"I had the","ends":"a math teacher"},"c":{"begins":"No way. Way.","ends":"and twelve pieces"},"d":{"begins":"Every piece was","ends":"thinking in centimeters"},"e":{"begins":"The total came","ends":"and forty dollars"}}

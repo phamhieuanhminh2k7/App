@@ -1,0 +1,1 @@
+{"order":["a","b","c","d","e"],"roles":{"a":"setup","b":"turn","c":"turn","d":"payoff","e":"payoff"}}

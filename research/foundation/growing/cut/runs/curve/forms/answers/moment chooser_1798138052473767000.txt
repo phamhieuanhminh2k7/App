@@ -1,0 +1,1 @@
+{"story":"Her proofed pharmacy sign went up misspelled, missing the second A.","why":"Her own mistake, with real cost: $1,340, eleven days, and public embarrassment.","ranges":[[433,531],[734,772]]}

@@ -1,0 +1,1 @@
+{"story":"Skipped self-check miscuts 212 cedar pieces, costing $2,340 in wood.","why":"Speaker's own skipped check ruins 212 pieces; costly, preventable, mirrors approved patterns.","ranges":[[209,236],[446,481]]}

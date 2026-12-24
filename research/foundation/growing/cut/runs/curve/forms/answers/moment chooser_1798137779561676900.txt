@@ -1,0 +1,1 @@
+{"story":"Skipped checking cut list with lumber clerk; order cost around $4,200.","why":"Own unchecked error caused the largest stated financial loss, $4,200, borne by himself.","ranges":[[209,247]]}

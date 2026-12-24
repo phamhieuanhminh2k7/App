@@ -1,0 +1,1 @@
+{"part": "moments", "rule": "Lay at most one card on the video at a time, leave an empty pause of at least one second between one card's end and the next card's start, and keep only a handful of cards per video instead of one in most sentences.", "check": {"gap": ["from", "to"], "op": "min", "value": 1.0}, "same": null, "replaces": []}

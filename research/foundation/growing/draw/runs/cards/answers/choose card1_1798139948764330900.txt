@@ -1,0 +1,1 @@
+{"rows":[{"id":"a","piece":"paycard","shows":"Seller's price: 250 a month"},{"id":"b","piece":"charges","shows":"Insurance, fuel, repairs add up"},{"id":"c","piece":"tally","shows":"Real total 540, over twice 250"},{"id":"e","piece":"receipt","shows":"Write the whole list"},{"id":"f","piece":"paycard","shows":"Same card: now 540 a month"}]}

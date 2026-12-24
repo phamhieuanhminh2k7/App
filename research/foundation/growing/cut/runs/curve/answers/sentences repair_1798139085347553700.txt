@@ -1,0 +1,1 @@
+{"needed":"A man cut 212 cedar boards from his own list, which he had written in inches while thinking in centimeters, so every piece came out under half its length, and the unusable wood cost $2,340.","runs":[{"from":458,"to":461,"role":"turn"},{"from":464,"to":468,"role":"turn"},{"from":473,"to":478,"role":"payoff"}]}

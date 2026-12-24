@@ -1,0 +1,347 @@
+{
+ "id": "6",
+ "input": {
+  "id": "6",
+  "title": "The raise you never asked for",
+  "script": "There is money on your desk that you never see. Two workers start on the same day, with the same job. One of them asks for more pay, once. The other one waits to be noticed. After thirty years the difference is the price of a house. Most people think a good boss will come to them. The boss thinks that you are happy, because you said nothing. So write down what you did this year, on a single page. Bring it before the budget is made, not after. And then say one number and stop talking. Silence after a number is worth a lot."
+ },
+ "rows": [
+  {
+   "moment": 21,
+   "word": "One",
+   "card": "grey-man-standing",
+   "from_word": 21,
+   "to_word": 28,
+   "place": "middle-left",
+   "size": 0.5,
+   "sound": null,
+   "section": "objects",
+   "from": 6.94,
+   "to": 9.17,
+   "sentence": 3,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "left",
+   "id": "a"
+  },
+  {
+   "moment": 46,
+   "word": "house.",
+   "card": "clay-coins",
+   "from_word": 42,
+   "to_word": 46,
+   "place": "middle",
+   "size": 0.8,
+   "sound": null,
+   "section": "objects",
+   "from": 14.41,
+   "to": 15.8,
+   "sentence": 5,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "b"
+  },
+  {
+   "moment": 93,
+   "word": "number",
+   "card": "counting-number",
+   "from_word": 92,
+   "to_word": 96,
+   "place": "middle",
+   "size": 0.7,
+   "sound": "sound-page-turn",
+   "section": "marks",
+   "from": 31.72,
+   "to": 33.45,
+   "sentence": 10,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "c"
+  },
+  {
+   "moment": 99,
+   "word": "a",
+   "card": "grey-light-bulb",
+   "from_word": 99,
+   "to_word": 104,
+   "place": "middle",
+   "size": 0.75,
+   "sound": null,
+   "section": "objects",
+   "from": 34.7,
+   "to": 36.37,
+   "sentence": 11,
+   "last_sentence": true,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "d"
+  }
+ ],
+ "pieces": [
+  {
+   "id": "grey-man-standing",
+   "card": {
+    "what": "a grey clay man who stands, full figure"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "clay-coins",
+   "card": {
+    "what": "stacks of grey clay coins"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "counting-number",
+   "card": {
+    "what": "a number that counts and stops on its word"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "grey-light-bulb",
+   "card": {
+    "what": "a white clay light bulb with rays"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "sound-page-turn",
+   "card": {
+    "what": "a page of paper turned"
+   },
+   "file": null,
+   "new": false
+  }
+ ],
+ "notes": [
+  {
+   "text": "The number is gone again almost right away, while he is still talking. Leave it there until he has finished the sentence.",
+   "row": "c",
+   "part": "timing",
+   "rule": "A counting-number card stays on screen until its sentence is over and is never taken away in the middle of that sentence.",
+   "check": {
+    "field": "until_sentence_end",
+    "op": "equals",
+    "value": true,
+    "where": {
+     "card": "counting-number"
+    }
+   },
+   "round": 1
+  }
+ ],
+ "dollars": 0.1016,
+ "money": {
+  "sonnet": 0.0625,
+  "judge": 0.0384,
+  "take": 0.0006
+ },
+ "seconds": 17,
+ "clock": 37,
+ "standin": true,
+ "who": "sonnet",
+ "taken": [
+  {
+   "part": "timing",
+   "rule": "A counting-number card stays on screen until its sentence is over and is never taken away in the middle of that sentence.",
+   "check": {
+    "field": "until_sentence_end",
+    "op": "equals",
+    "value": true,
+    "where": {
+     "card": "counting-number"
+    }
+   },
+   "same": null,
+   "replaces": [],
+   "check_left": [],
+   "id": "r6a",
+   "note": "The number is gone again almost right away, while he is still talking. Leave it there until he has finished the sentence.",
+   "row": "c",
+   "round": 1,
+   "first_try": true
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "approve": false,
+   "breaks": [
+    "T7"
+   ],
+   "notes": [
+    {
+     "text": "The number is gone again almost right away, while he is still talking. Leave it there until he has finished the sentence.",
+     "row": "c"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "approve": true,
+   "breaks": [],
+   "notes": []
+  }
+ ],
+ "first_faults": [],
+ "left": [],
+ "versions": [
+  [
+   {
+    "moment": 21,
+    "card": "grey-man-standing",
+    "from_word": 21,
+    "to_word": 28,
+    "place": "middle-left",
+    "size": 0.5,
+    "sound": null,
+    "section": "objects",
+    "from": 6.94,
+    "to": 9.17,
+    "word": "One",
+    "sentence": 3,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "a"
+   },
+   {
+    "moment": 46,
+    "card": "clay-coins",
+    "from_word": 42,
+    "to_word": 46,
+    "place": "middle",
+    "size": 0.8,
+    "sound": null,
+    "section": "objects",
+    "from": 14.41,
+    "to": 15.8,
+    "word": "house.",
+    "sentence": 5,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "b"
+   },
+   {
+    "moment": 93,
+    "card": "counting-number",
+    "from_word": 92,
+    "to_word": 93,
+    "place": "middle",
+    "size": 0.7,
+    "sound": "sound-page-turn",
+    "section": "marks",
+    "from": 31.72,
+    "to": 32.38,
+    "word": "number",
+    "sentence": 10,
+    "last_sentence": false,
+    "until_sentence_end": false,
+    "column": "middle",
+    "id": "c"
+   },
+   {
+    "moment": 99,
+    "card": "grey-light-bulb",
+    "from_word": 99,
+    "to_word": 104,
+    "place": "middle",
+    "size": 0.75,
+    "sound": null,
+    "section": "objects",
+    "from": 34.7,
+    "to": 36.37,
+    "word": "a",
+    "sentence": 11,
+    "last_sentence": true,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "d"
+   }
+  ],
+  [
+   {
+    "moment": 21,
+    "word": "One",
+    "card": "grey-man-standing",
+    "from_word": 21,
+    "to_word": 28,
+    "place": "middle-left",
+    "size": 0.5,
+    "sound": null,
+    "section": "objects",
+    "from": 6.94,
+    "to": 9.17,
+    "sentence": 3,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "a"
+   },
+   {
+    "moment": 46,
+    "word": "house.",
+    "card": "clay-coins",
+    "from_word": 42,
+    "to_word": 46,
+    "place": "middle",
+    "size": 0.8,
+    "sound": null,
+    "section": "objects",
+    "from": 14.41,
+    "to": 15.8,
+    "sentence": 5,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "b"
+   },
+   {
+    "moment": 93,
+    "word": "number",
+    "card": "counting-number",
+    "from_word": 92,
+    "to_word": 96,
+    "place": "middle",
+    "size": 0.7,
+    "sound": "sound-page-turn",
+    "section": "marks",
+    "from": 31.72,
+    "to": 33.45,
+    "sentence": 10,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "c"
+   },
+   {
+    "moment": 99,
+    "word": "a",
+    "card": "grey-light-bulb",
+    "from_word": 99,
+    "to_word": 104,
+    "place": "middle",
+    "size": 0.75,
+    "sound": null,
+    "section": "objects",
+    "from": 34.7,
+    "to": 36.37,
+    "sentence": 11,
+    "last_sentence": true,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "d"
+   }
+  ]
+ ],
+ "coverage_shelf": 1.0
+}

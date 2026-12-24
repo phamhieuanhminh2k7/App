@@ -1,0 +1,1 @@
+{"story":"Untested sauna door froze shut, trapping four guests he'd never tested.","why":"Speaker's untested exit trapped four guests; costliest self-error, with a real rescue.","ranges":[[66,139]]}

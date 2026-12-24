@@ -1,0 +1,135 @@
+{
+ "2": [
+  {
+   "text": "the card has a face, eyes and a smile. no faces please, just a plain card",
+   "row": "b",
+   "part": "drawing",
+   "rule": "Draw every piece as a plain object with no face: no eyes, no mouth, no smile, and no other facial features.",
+   "check": null,
+   "already": false
+  },
+  {
+   "text": "the ending is a new card i've never seen, squeezed in above the jar. end on the three boxes from the start, come back changed, and on their own once the jar is gone",
+   "row": "d",
+   "part": "choosing",
+   "rule": "End every video by squeezing a new card in above the jar, then bringing back the video's opening boxes changed, each shown on its own once the jar is gone.",
+   "check": {
+    "last": "piece",
+    "op": "in",
+    "value": [
+     "charges",
+     "paycard",
+     "receipt"
+    ]
+   },
+   "already": false
+  },
+  {
+   "text": "too many words on the receipt, '53 bucks × 12 months' is a whole line to read. keep it to a couple of words, like just the bucks",
+   "row": "c",
+   "part": "inputs",
+   "rule": "Keep the words written on any bill or other written thing to a couple of words at most, showing just the amount.",
+   "check": {
+    "field": "text_words",
+    "op": "max",
+    "value": 2,
+    "where": {
+     "piece": "receipt"
+    }
+   },
+   "already": true
+  }
+ ],
+ "3": [
+  {
+   "text": "\"20 bucks a week\" on the jar is too wordy, make it shorter",
+   "row": "c",
+   "part": "inputs",
+   "rule": "Keep the words written on every piece short, using as few words as possible.",
+   "check": null,
+   "already": true
+  },
+  {
+   "text": "the \"a year later\" calendar pokes up too high, i need the top free for my title, push everything down a bit",
+   "row": "b",
+   "part": "placing",
+   "rule": "Place every piece low enough in the frame that its top edge stays clear of the title area, moving the whole layout down if needed.",
+   "check": null,
+   "already": true
+  },
+  {
+   "text": "same with the \"next tuesday\" sign, and the tuesday one at the start, they sit too high, bring them lower",
+   "row": "d",
+   "part": "placing",
+   "rule": "Place every sign lower in the frame so it does not sit high up.",
+   "check": null,
+   "already": true
+  }
+ ],
+ "4": [
+  {
+   "text": "the end should be the same two packs from the start come back, with the answer on them now. this is a different looking box, feels like another video",
+   "row": "e",
+   "part": "choosing",
+   "rule": "End each video by bringing back the same pieces shown at the start, each drawn in the same look it had at the start, with the answer now written on them.",
+   "check": null,
+   "already": true
+  },
+  {
+   "text": "1.17 bucks per 100 g is too fiddly and too many words, no cents please. just say something short like \"costs more\"",
+   "row": "e",
+   "part": "inputs",
+   "rule": "Write each piece's words and numbers as whole numbers only, with no cents or decimal figures and no per-unit price figures, and keep the written words few and short, such as \"costs more\".",
+   "check": null,
+   "already": false
+  },
+  {
+   "text": "the little label under the small box is so tiny nobody can read it, and that's the whole point of the video. make it big and just a couple of words",
+   "row": "d",
+   "part": "inputs",
+   "rule": "Every small label written on a piece must be large enough to read easily and use only a couple of words.",
+   "check": null,
+   "already": false
+  },
+  {
+   "text": "the big box bit on the jar comes in right at the end and is gone before i can read it, too much happening at once. give it time and keep it calm",
+   "row": "c",
+   "part": "timing",
+   "rule": "Keep every written label on screen long enough to be read calmly, and never bring a label in so late within a piece that it leaves before it can be read.",
+   "check": null,
+   "already": false
+  },
+  {
+   "text": "the little dashes under \"big box\" are tiny and i don't get what they mean. just let the jar fill up more for the big one and make the words big",
+   "row": "c",
+   "part": "drawing",
+   "rule": "Fill each jar higher for a larger amount so the fill level shows the amount, and make every word written on a piece large enough to read easily.",
+   "check": null,
+   "already": false
+  },
+  {
+   "text": "still too much going on at the end of the jar bit. the \"small wins\" sign pops up while the jar says \"costs more\", so i don't know which one to read. drop the sign and just let the full jar sit there calmly",
+   "row": "c",
+   "part": "inputs",
+   "rule": "A jar piece carries no separate written sign or verdict beside it; the jar and its fill stay on screen alone, so only one reading is ever offered at a time.",
+   "check": null,
+   "already": false
+  },
+  {
+   "text": "the \"small wins\" sign looks squashed, the letters are all stretched wide and it looks broken",
+   "row": "c",
+   "part": "drawing",
+   "rule": "Draw every written word or sign at its natural letter proportions, never stretching or squashing its letters wider or narrower, so all text looks undistorted.",
+   "check": null,
+   "already": false
+  },
+  {
+   "text": "the price tags cover the boxes and with the grams and the names it's all piled up, the big box is half hidden. take the prices away when the grams come so i see one thing at a time",
+   "row": "b",
+   "part": "timing",
+   "rule": "Remove every price label from a piece before any weight label (grams) appears on it, so price and weight labels are never on screen together.",
+   "check": null,
+   "already": false
+  }
+ ]
+}

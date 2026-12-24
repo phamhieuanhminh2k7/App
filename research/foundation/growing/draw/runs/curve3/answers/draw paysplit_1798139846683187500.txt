@@ -1,0 +1,195 @@
+=== paysplit
+KINDS["paysplit"] = (function(){
+  const names = ["whole", "taken", "left"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const rgb = hex => { let h = String(hex).replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const mix = (a, b, v) => { const x = rgb(a), y = rgb(b); return "rgb(" + x.map((n, i) => Math.round(lerp(n, y[i], v))).join(",") + ")"; };
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.95 : /[ilIj.,:;'!| ]/.test(ch) ? 0.34 : /[A-Z]/.test(ch) ? 0.75 : 0.63), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 2);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)), high: lines.length * z * 1.1 };
+  };
+  const write = (c, f, x, y) => {
+    c.font = "bold " + f.z + "px Arial"; c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2, s = clamp(p.s, 0, 2);
+    const n = parseFloat(p.share);
+    const share = clamp(isFinite(n) ? n : 50, 5, 95) / 100;
+    const bw = w * 0.84, L = p.x - bw / 2, bh = h * 0.17, top = T + h * 0.115;
+    const split = L + bw * share;
+    const A = Math.min(16, bw * (1 - share) * 0.25, bw * share * 0.25);
+    const r = Math.min(34, bw * (1 - share) * 0.3, bw * share * 0.3);
+
+    const open = ease(ramp(s, 0.4, 0.85));
+    const gap = 48 * open;
+    const fall = ramp(s, 1, 1.45);
+    const drop = 30 * open + h * 0.4 * fall * fall;
+    const fee = { x0: L - gap / 2, x1: split - gap / 2, y: top + drop, a: 1 - ramp(s, 1.15, 1.45) };
+
+    const chip = (big, small) => {
+      const a = wrap(big, Math.min(100, h * 0.09), w * 0.76, h * 0.11);
+      const b = wrap(small, Math.min(62, h * 0.056), w * 0.76, h * 0.09);
+      return { a, b, w: Math.min(w - 2 * EDGE, Math.max(a.wide, b.wide) + 76), h: a.high + b.high + 36 };
+    };
+    const fc = chip(p.fee, p.fee_label);
+    fc.x = clamp((fee.x0 + fee.x1) / 2, p.x - w / 2 + fc.w / 2 + EDGE, p.x + w / 2 - fc.w / 2 - EDGE);
+    fc.y = fee.y + bh + 40;
+    fc.al = ramp(s, 0.65, 0.95) * fee.a;
+
+    const rc = chip(p.rest, p.rest_label);
+    rc.x = p.x;
+    rc.y = T + h * 0.18 - rc.h / 2;
+    rc.al = ramp(s, 1.62, 1.92);
+
+    const dw = w * 0.56, dTop = T + h * 0.44, dBot = T + h - EDGE - 4, cutH = h * 0.07;
+    const rise = ease(ramp(s, 1.08, 1.42));
+    const debt = {
+      x0: p.x - dw / 2, x1: p.x + dw / 2, bot: dBot,
+      y: lerp(dBot - 60, dTop, rise) + cutH * ramp(s, 1.7, 1.75),
+      a: ramp(s, 1.08, 1.25)
+    };
+
+    const v = ease(ramp(s, 1.3, 1.7));
+    const lift = ease(ramp(s, 1.76, 2));
+    const shift = w * 0.05 * lift;
+    const rest = {
+      x0: lerp(split + gap / 2, debt.x0, v) + shift,
+      x1: lerp(L + bw + gap / 2, debt.x1, v) + shift,
+      y: lerp(top, dTop, v) - cutH * lift,
+      h: lerp(bh, cutH, v),
+      A: A * (1 - v),
+      rl: r * v,
+      r: lerp(r, Math.min(24, cutH * 0.35), v)
+    };
+
+    const pay = wrap(p.payment, Math.min(100, h * 0.09), bw - 110, bh - 44);
+    const payChip = { f: pay, x: p.x, y: top + bh / 2, w: Math.min(bw - 40, pay.wide + 70), h: pay.high + 30, a: 1 - ramp(s, 0.1, 0.3) };
+
+    return { s, L, bw, bh, top, split, A, r, fee, fc, rc, debt, rest, payChip, crack: ramp(s, 0.2, 0.42), tint: ramp(s, 0.45, 0.85) };
+  };
+  const zig = [[0.25, 1], [0.5, -1], [0.75, 1]];
+  const feePath = (c, g) => {
+    const f = g.fee, r = g.r, y = f.y, b = y + g.bh;
+    c.beginPath();
+    c.moveTo(f.x0 + r, y); c.lineTo(f.x1, y);
+    for (const q of zig) c.lineTo(f.x1 + q[1] * g.A, y + g.bh * q[0]);
+    c.lineTo(f.x1, b); c.lineTo(f.x0 + r, b); c.quadraticCurveTo(f.x0, b, f.x0, b - r);
+    c.lineTo(f.x0, y + r); c.quadraticCurveTo(f.x0, y, f.x0 + r, y);
+    c.closePath();
+  };
+  const restPath = (c, g) => {
+    const q = g.rest, y = q.y, b = y + q.h;
+    c.beginPath();
+    c.moveTo(q.x0 + q.rl, y); c.lineTo(q.x1 - q.r, y); c.quadraticCurveTo(q.x1, y, q.x1, y + q.r);
+    c.lineTo(q.x1, b - q.r); c.quadraticCurveTo(q.x1, b, q.x1 - q.r, b);
+    c.lineTo(q.x0 + q.rl, b); c.quadraticCurveTo(q.x0, b, q.x0, b - q.rl);
+    for (let i = zig.length - 1; i >= 0; i--) c.lineTo(q.x0 + zig[i][1] * q.A, y + q.h * zig[i][0]);
+    c.lineTo(q.x0, y + q.rl); c.quadraticCurveTo(q.x0, y, q.x0 + q.rl, y);
+    c.closePath();
+  };
+  const outline = (c, col, path) => { c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; path(); c.stroke(); };
+  const fillIn = (c, fill, path) => { c.fillStyle = fill; path(); c.fill(); };
+  const drawChip = (c, col, q) => {
+    if (q.al <= 0) return;
+    c.save(); c.globalAlpha *= q.al;
+    const path = () => { c.beginPath(); c.roundRect(q.x - q.w / 2, q.y, q.w, q.h, 28); };
+    outline(c, col, path); fillIn(c, col.paper, path);
+    c.fillStyle = col.ink;
+    write(c, q.a, q.x, q.y + 18 + q.a.high / 2);
+    write(c, q.b, q.x, q.y + 18 + q.a.high + q.b.high / 2);
+    c.restore();
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, d = g.debt;
+      c.save();
+      c.setLineDash([]); c.lineCap = "round"; c.lineJoin = "round";
+
+      if (d.a > 0) {
+        c.save(); c.globalAlpha *= d.a;
+        const path = () => { c.beginPath(); c.roundRect(d.x0, d.y, d.x1 - d.x0, d.bot - d.y, 24); };
+        outline(c, col, path); fillIn(c, col.third, path);
+        c.restore();
+      }
+
+      const feeFill = mix(col.second, col.accent, g.tint);
+      if (g.s <= 1) {
+        outline(c, col, () => feePath(c, g));
+        outline(c, col, () => restPath(c, g));
+        fillIn(c, feeFill, () => feePath(c, g));
+        fillIn(c, col.second, () => restPath(c, g));
+      } else {
+        if (g.fee.a > 0) {
+          c.save(); c.globalAlpha *= g.fee.a;
+          outline(c, col, () => feePath(c, g)); fillIn(c, feeFill, () => feePath(c, g));
+          c.restore();
+        }
+        outline(c, col, () => restPath(c, g)); fillIn(c, col.second, () => restPath(c, g));
+      }
+
+      if (g.crack > 0 && g.s < 0.5) {
+        c.save(); c.globalAlpha *= 1 - ramp(g.s, 0.42, 0.5);
+        const pts = [[g.split, g.top]];
+        for (const q of zig) pts.push([g.split + q[1] * g.A, g.top + g.bh * q[0]]);
+        pts.push([g.split, g.top + g.bh]);
+        const reach = g.crack * 4;
+        c.strokeStyle = col.paper; c.lineWidth = 10;
+        c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 0; i < 4; i++) {
+          const k = clamp(reach - i, 0, 1);
+          if (k <= 0) break;
+          c.lineTo(lerp(pts[i][0], pts[i + 1][0], k), lerp(pts[i][1], pts[i + 1][1], k));
+        }
+        c.stroke();
+        c.restore();
+      }
+
+      const m = g.payChip;
+      if (m.a > 0) {
+        c.save(); c.globalAlpha *= m.a;
+        fillIn(c, col.paper, () => { c.beginPath(); c.roundRect(m.x - m.w / 2, m.y - m.h / 2, m.w, m.h, 24); });
+        c.fillStyle = col.ink; write(c, m.f, m.x, m.y);
+        c.restore();
+      }
+
+      drawChip(c, col, g.fc);
+      drawChip(c, col, g.rc);
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), q = g.rest;
+      let x0 = q.x0 - q.A - EDGE, y0 = q.y - EDGE, x1 = q.x1 + EDGE, y1 = q.y + q.h + EDGE;
+      const add = (a, b, d, e) => { x0 = Math.min(x0, a - EDGE); y0 = Math.min(y0, b - EDGE); x1 = Math.max(x1, d + EDGE); y1 = Math.max(y1, e + EDGE); };
+      const f = g.fee, d = g.debt;
+      if (f.a > 0) add(f.x0, f.y, f.x1 + g.A, f.y + g.bh);
+      if (d.a > 0) add(d.x0, d.y, d.x1, d.bot);
+      for (const k of [g.fc, g.rc]) if (k.al > 0) add(k.x - k.w / 2, k.y, k.x + k.w / 2, k.y + k.h);
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p), q = g.rest, f = g.fee, d = g.debt;
+      return { state: names[Math.round(g.s)], anchors: {
+        bar: [p.x, g.top + g.bh / 2],
+        fee: [(f.x0 + f.x1) / 2, f.y + g.bh / 2],
+        rest: [(q.x0 + q.x1) / 2, q.y + q.h / 2],
+        debt: [p.x, (d.y + d.bot) / 2]
+      } };
+    }
+  };
+})();

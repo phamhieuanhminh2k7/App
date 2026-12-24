@@ -1,0 +1,130 @@
+=== paycard
+KINDS["paycard"] = (function(){
+  const names = ["alone", "loaded", "silent"];
+  const EDGE = 12, GAP = 14, TZ = 44, CLIP = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.92 : /[ilIj.,:;'!| ]/.test(ch) ? 0.31 : /[A-Z]/.test(ch) ? 0.73 : 0.6), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)) };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2, L = p.x - w / 2;
+    const s = clamp(p.s, 0, 2);
+    const tagLabels = (Array.isArray(p.tags) ? p.tags : []).map(t => (t == null ? "" : String(t)));
+    const n = tagLabels.length;
+    const CW = w * 0.66, CH = h * 0.56, cx = p.x, top = T + h * 0.17, bottom = top + CH;
+    const BH = CH * 0.16;
+    const sag = CH * 0.04 * ease(ramp(s, 0.9, 1.8));
+    const eopen = 1 - ease(ramp(s, 1.4, 1.9));
+    const TW = CW * 0.78;
+    const stackTop = top + BH + 22;
+    let y = stackTop;
+    const tags = tagLabels.map((label, i) => {
+      const f = wrap(label, TZ, TW - 44, 400);
+      const th = f.lines.length * f.z * 1.1 + 26;
+      const raw = ramp(s, i / Math.max(1, n), (i + 1) / Math.max(1, n));
+      const tg = { f, th, finalTop: y, startTop: T + h * 0.02, raw, d: ease(raw) };
+      y += th + GAP;
+      return tg;
+    });
+    const note = wrap(p.note == null ? "" : String(p.note), 84, w * 0.8, h * 0.12);
+    return { w, h, T, L, s, cx, top, bottom, CW, CH, BH, sag, eopen, TW, tags, note, noteY: T + h * 0.84, eyeY: top + CH * 0.74 + sag * 0.3 };
+  };
+  const cardPath = (c, g) => {
+    c.beginPath();
+    c.moveTo(g.cx - g.CW / 2, g.top);
+    c.lineTo(g.cx + g.CW / 2, g.top);
+    c.lineTo(g.cx + g.CW / 2, g.bottom);
+    c.quadraticCurveTo(g.cx, g.bottom + 2 * g.sag, g.cx - g.CW / 2, g.bottom);
+    c.closePath();
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      c.save();
+      c.lineJoin = "round";
+
+      const card = () => cardPath(c, g);
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; card(); c.stroke();
+      c.fillStyle = col.second; card(); c.fill();
+      c.save(); card(); c.clip();
+      c.fillStyle = col.accent; c.fillRect(g.cx - g.CW / 2, g.top, g.CW, g.BH);
+      c.restore();
+
+      const R = g.CW * 0.075;
+      c.fillStyle = col.ink;
+      for (const ex of [g.cx - g.CW * 0.2, g.cx + g.CW * 0.2]) {
+        c.beginPath(); c.ellipse(ex, g.eyeY, R, R * (0.1 + 0.9 * g.eopen), 0, 0, 7); c.fill();
+      }
+
+      // Later tags are drawn first so earlier, settled tags sit on top of any tag still in flight.
+      for (let k = g.tags.length - 1; k >= 0; k--) {
+        const tg = g.tags[k];
+        if (tg.d <= 0) continue;
+        const top = lerp(tg.startTop, tg.finalTop, tg.d);
+        const x0 = g.cx - g.TW / 2;
+        c.save(); c.globalAlpha *= ramp(tg.d, 0, 0.25);
+        c.fillStyle = col.paper; c.beginPath(); c.roundRect(x0, top, g.TW, tg.th, 16); c.fill();
+        c.fillStyle = col.accent; c.beginPath(); c.roundRect(g.cx - g.TW * 0.16, top - CLIP, g.TW * 0.32, CLIP + 8, 8); c.fill();
+        // Words appear only once the tag has landed in its final place, so no words cross while it falls.
+        const words = ramp(tg.raw, 0.97, 1);
+        if (words > 0) {
+          c.save(); c.globalAlpha *= words;
+          c.fillStyle = col.ink; write(c, tg.f, g.cx, top + tg.th / 2 + 4);
+          c.restore();
+        }
+        c.restore();
+      }
+
+      const na = ramp(g.s, 1.5, 2);
+      if (na > 0 && g.note.lines.length) {
+        c.save(); c.globalAlpha *= na;
+        c.fillStyle = col.paper; write(c, g.note, g.cx, g.noteY);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = (a, b, d, e) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, d); y1 = Math.max(y1, e); };
+      add(g.cx - g.CW / 2 - EDGE, g.top - EDGE, g.cx + g.CW / 2 + EDGE, g.bottom + g.sag + EDGE);
+      for (const tg of g.tags) {
+        if (tg.d <= 0) continue;
+        const top = lerp(tg.startTop, tg.finalTop, tg.d);
+        add(g.cx - g.TW / 2, top - CLIP, g.cx + g.TW / 2, top + tg.th);
+      }
+      if (ramp(g.s, 1.5, 2) > 0 && g.note.lines.length) {
+        const hh = g.note.lines.length * g.note.z * 1.1;
+        add(g.cx - g.note.wide / 2, g.noteY - hh / 2, g.cx + g.note.wide / 2, g.noteY + hh / 2);
+      }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(g.s)],
+        anchors: { card: [g.cx, g.top + g.CH / 2], eyes: [g.cx, g.eyeY], tags: [g.cx, g.top + g.BH + 22], note: [g.cx, g.noteY] }
+      };
+    }
+  };
+})();

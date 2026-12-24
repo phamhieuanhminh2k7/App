@@ -1,0 +1,1 @@
+{"needed":"The speaker, two weeks into the job, told the vestry the organ had a cracked windchest and quoted a costly releathering; the noise was really their own shop vac, and after billing eleven days of hunting they had to admit it and refund it all.","runs":[{"from":440,"to":443,"role":"hook"},{"from":459,"to":463,"role":"turn"},{"from":468,"to":470,"role":"payoff"}]}

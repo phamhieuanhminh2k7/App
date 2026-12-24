@@ -1,0 +1,1 @@
+{"part":"inputs","rule":"Write every money amount shown on anything with the word \"bucks\" after the number, like \"90 bucks\", so no number stands bare and leaves the viewer asking what it counts.","check":null,"already":false}

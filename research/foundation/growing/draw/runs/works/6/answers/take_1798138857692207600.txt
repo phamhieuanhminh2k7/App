@@ -1,0 +1,1 @@
+{"part":"drawing","rule":"Show money being saved or put aside as a glass jar filling up, the same kind of jar used wherever savings appear in the video, never as boxes or bars filling.","check":null,"already":false}

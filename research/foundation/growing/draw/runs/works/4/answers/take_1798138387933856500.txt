@@ -1,0 +1,1 @@
+{"part":"timing","rule":"Bring in every word or detail on a piece early and one at a time, never crowding in near the end, so that each one stays on screen calmly and long enough to be read before the piece leaves.","check":null,"already":false}

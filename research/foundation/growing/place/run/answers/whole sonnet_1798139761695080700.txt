@@ -1,0 +1,6 @@
+[
+{"moment": 11, "card": "grey-man-standing", "from_word": 10, "to_word": 17, "place": "middle-left", "size": 0.5, "sound": null},
+{"moment": 38, "card": "counting-number", "from_word": 36, "to_word": 38, "place": "middle", "size": 0.7, "sound": "sound-page-turn"},
+{"moment": 94, "card": "counting-number", "from_word": 94, "to_word": 98, "place": "middle", "size": 0.7, "sound": null},
+{"moment": 101, "card": "grey-light-bulb", "from_word": 99, "to_word": 106, "place": "middle", "size": 0.75, "sound": null}
+]

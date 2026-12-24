@@ -1,0 +1,179 @@
+=== debtcard
+KINDS["debtcard"] = (function(){
+  const names = ["card", "interest"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const light = hex => {
+    let h = String(hex).replace("#", "");
+    if (h.length === 3) h = h.replace(/./g, "$&$&");
+    const v = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16));
+    return (0.299 * v[0] + 0.587 * v[1] + 0.114 * v[2]) / 255 > 0.55;
+  };
+  const wrap = (c, text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      c.font = font(z);
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && c.measureText(joined).width <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => c.measureText(t).width <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => c.measureText(t).width)) };
+  };
+  const geo = p => {
+    const s = clamp(p.s, 0, 1);
+    const cw = Math.min(p.w - 2 * EDGE - 20, (p.h - 2 * EDGE - 20) * 1.55), ch = cw / 1.55;
+    const e = ease(ramp(s, 0, 0.45));
+    const k0 = 0.68, a0 = -0.11;
+    const reach = k0 * (cw * Math.cos(a0) + ch * Math.abs(Math.sin(a0))) / 2;
+    const dx = Math.max(0, p.w / 2 - reach - EDGE - 4);
+    return {
+      s, cw, ch,
+      r: ch * 0.09,
+      k: lerp(k0, 1, e),
+      a: lerp(a0, 0, e),
+      x: p.x - dx * (1 - e),
+      y: p.y
+    };
+  };
+  const figure = (text, f) => {
+    if (f >= 1) return text;
+    return text.replace(/\d+([.,]\d+)?/, (m, d) => {
+      const places = d ? d.length - 1 : 0;
+      const out = (parseFloat(m.replace(",", ".")) * f).toFixed(places);
+      return d && d[0] === "," ? out.replace(".", ",") : out;
+    });
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col, cw = g.cw, ch = g.ch;
+      const onCard = light(col.second) ? col.ink : col.paper;
+      const pad = cw * 0.07;
+      const card = () => { c.beginPath(); c.roundRect(-cw / 2, -ch / 2, cw, ch, g.r); };
+      c.save();
+      c.translate(g.x, g.y);
+      c.rotate(g.a);
+      c.scale(g.k, g.k);
+      c.setLineDash([]);
+      c.lineJoin = "round";
+      c.lineCap = "round";
+
+      c.strokeStyle = col.paper;
+      c.lineWidth = 2 * EDGE;
+      card();
+      c.stroke();
+      c.fillStyle = col.second;
+      card();
+      c.fill();
+
+      const label = wrap(c, p.card_label, ch * 0.12, cw - 2 * pad, ch * 0.24);
+      c.fillStyle = onCard;
+      c.font = font(label.z);
+      c.textAlign = "left";
+      c.textBaseline = "middle";
+      label.lines.forEach((t, i) => c.fillText(t, -cw / 2 + pad, -ch / 2 + ch * 0.07 + label.z * (0.55 + i * 1.1)));
+
+      const mx = -cw / 2 + pad, my = -ch * 0.08, mw = cw * 0.14, mh = ch * 0.18;
+      c.fillStyle = col.third;
+      c.beginPath();
+      c.roundRect(mx, my, mw, mh, mh * 0.22);
+      c.fill();
+      c.strokeStyle = col.ink;
+      c.lineWidth = 5;
+      c.beginPath();
+      c.moveTo(mx, my + mh / 2);
+      c.lineTo(mx + mw, my + mh / 2);
+      c.moveTo(mx + mw * 0.35, my);
+      c.lineTo(mx + mw * 0.35, my + mh);
+      c.moveTo(mx + mw * 0.65, my);
+      c.lineTo(mx + mw * 0.65, my + mh);
+      c.stroke();
+
+      c.fillStyle = onCard;
+      for (let i = 0; i < 4; i++) {
+        for (let j = 0; j < 4; j++) {
+          c.beginPath();
+          c.arc(-cw / 2 + pad + ch * 0.018 + i * cw * 0.22 + j * cw * 0.043, ch * 0.37, ch * 0.018, 0, 7);
+          c.fill();
+        }
+      }
+
+      const v = ramp(g.s, 0.4, 1);
+      if (v > 0) {
+        const climb = ease(v);
+        const arrow = cw * 0.09;
+        const f = wrap(c, p.rate, ch * 0.3, cw * 0.62 - arrow - 80, ch * 0.36);
+        const wide = f.wide + arrow + 90;
+        const high = Math.max(ch * 0.34, f.lines.length * f.z * 1.1 + 30);
+        const grow = lerp(Math.max(0.45, 40 / f.z), 1, climb);
+        const px = cw / 2 - pad * 0.7 - wide / 2;
+        const py = lerp(ch * 0.14, ch * 0.07, climb);
+        c.save();
+        c.globalAlpha *= ramp(v, 0, 0.25);
+        c.translate(px, py);
+        c.scale(grow, grow);
+        c.fillStyle = col.paper;
+        c.beginPath();
+        c.roundRect(-wide / 2, -high / 2, wide, high, 28);
+        c.fill();
+
+        const ax = -wide / 2 + 30 + arrow / 2;
+        const bottom = high * 0.32;
+        const top = bottom - high * 0.64 * lerp(0.45, 1, climb);
+        const head = arrow * 0.5;
+        c.fillStyle = col.accent;
+        c.beginPath();
+        c.moveTo(ax, top);
+        c.lineTo(ax + arrow / 2, top + head);
+        c.lineTo(ax + arrow * 0.18, top + head);
+        c.lineTo(ax + arrow * 0.18, bottom);
+        c.lineTo(ax - arrow * 0.18, bottom);
+        c.lineTo(ax - arrow * 0.18, top + head);
+        c.lineTo(ax - arrow / 2, top + head);
+        c.closePath();
+        c.fill();
+
+        c.fillStyle = col.ink;
+        c.font = font(f.z);
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        const tx = (arrow + 30) / 2;
+        f.lines.forEach((t, i) => c.fillText(figure(t, climb), tx, (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      const cos = Math.cos(g.a), sin = Math.sin(g.a);
+      const m = (g.r + EDGE) * g.k;
+      const xs = [], ys = [];
+      for (const i of [-1, 1]) {
+        for (const j of [-1, 1]) {
+          const x = i * (g.cw / 2 - g.r) * g.k, y = j * (g.ch / 2 - g.r) * g.k;
+          xs.push(g.x + x * cos - y * sin);
+          ys.push(g.y + x * sin + y * cos);
+        }
+      }
+      return [Math.min(...xs) - m, Math.min(...ys) - m, Math.max(...xs) + m, Math.max(...ys) + m];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(g.s)],
+        anchors: {
+          card: [g.x, g.y],
+          rate: [g.x + g.cw * 0.18 * g.k, g.y + g.ch * 0.07 * g.k]
+        }
+      };
+    }
+  };
+})();

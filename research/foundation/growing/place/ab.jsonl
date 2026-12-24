@@ -1,0 +1,15 @@
+{"rules": "own", "effort": null, "part": "moments", "runs": 24, "agree": 0.52, "valid_first": 1.0, "last_sentence_has_one": 0.6666666666666666, "things": 4.0, "dollars": 0.00062, "seconds": 5.6}
+{"rules": "own", "effort": null, "part": "timing", "runs": 24, "agree": 0.38, "valid_first": 0.7916666666666666, "last_sentence_has_one": 1.0, "things": 4.0, "dollars": 0.00134, "seconds": 11.7}
+{"rules": "own", "effort": null, "part": "placing", "runs": 24, "agree": 0.78, "valid_first": 1.0, "last_sentence_has_one": 1.0, "things": 4.0, "dollars": 0.00066, "seconds": 6.8}
+{"rules": "all", "effort": null, "part": "moments", "runs": 24, "agree": 0.47, "valid_first": 1.0, "last_sentence_has_one": 0.5833333333333334, "things": 3.7916666666666665, "dollars": 0.00067, "seconds": 7.1}
+{"rules": "all", "effort": null, "part": "timing", "runs": 24, "agree": 0.42, "valid_first": 0.875, "last_sentence_has_one": 1.0, "things": 4.0, "dollars": 0.00123, "seconds": 10.3}
+{"rules": "all", "effort": null, "part": "placing", "runs": 24, "agree": 0.75, "valid_first": 1.0, "last_sentence_has_one": 1.0, "things": 4.0, "dollars": 0.00075, "seconds": 8.2}
+{"rules": "all", "effort": "low", "part": "moments", "runs": 24, "agree": 0.41, "valid_first": 0.9583333333333334, "last_sentence_has_one": 0.5416666666666666, "things": 3.625, "dollars": 0.00062, "seconds": 6.7}
+{"rules": "all", "effort": "low", "part": "timing", "runs": 24, "agree": 0.39, "valid_first": 0.5416666666666666, "last_sentence_has_one": 1.0, "things": 4.0, "dollars": 0.00128, "seconds": 12.4}
+{"rules": "all", "effort": "low", "part": "placing", "runs": 24, "agree": 0.75, "valid_first": 1.0, "last_sentence_has_one": 1.0, "things": 4.0, "dollars": 0.0007, "seconds": 7.2}
+{"rules": "own + card in the examples", "effort": null, "part": "moments", "runs": 24, "agree": 0.55, "valid_first": 1.0, "last_sentence_has_one": 0.5833333333333334, "things": 4.0, "dollars": 0.00078, "seconds": 7.2}
+{"rules": "own + card in the examples", "effort": null, "part": "timing", "runs": 24, "agree": 0.39, "valid_first": 0.75, "last_sentence_has_one": 1.0, "things": 4.0, "dollars": 0.00136, "seconds": 13.3}
+{"rules": "own + card in the examples", "effort": null, "part": "placing", "runs": 24, "agree": 1.0, "valid_first": 1.0, "last_sentence_has_one": 1.0, "things": 4.0, "dollars": 0.00063, "seconds": 5.7}
+{"rules": "own + card + habits", "effort": null, "part": "moments", "runs": 24, "agree": 0.61, "valid_first": 1.0, "last_sentence_has_one": 1.0, "things": 4.0, "dollars": 0.00073, "seconds": 7.4}
+{"rules": "own + card + habits", "effort": null, "part": "timing", "runs": 24, "agree": 0.67, "valid_first": 0.5, "last_sentence_has_one": 1.0, "things": 4.0, "dollars": 0.00214, "seconds": 18.4}
+{"rules": "own + card + habits", "effort": null, "part": "placing", "runs": 24, "agree": 0.96, "valid_first": 0.9583333333333334, "last_sentence_has_one": 1.0, "things": 4.0, "dollars": 0.00067, "seconds": 6.7}

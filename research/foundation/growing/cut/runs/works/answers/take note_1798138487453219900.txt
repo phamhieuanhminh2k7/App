@@ -1,0 +1,1 @@
+{"part":"order","rule":"Keep the line that shows the act of finding a problem ahead of any line that states what the problem turned out to be.","same_as":23,"check":null}

@@ -1,0 +1,1 @@
+{"part":"timing","rule":"Hold the opening picture on screen long enough for the viewer to take it in without hurry before it leaves, so the video starts calmly and never feels rushed.","check":null,"already":false}

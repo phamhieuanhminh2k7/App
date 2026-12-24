@@ -1,0 +1,1 @@
+{"part":"timing","rule":"When a picture comes back at the end of the video, let it stay longer and calmly, at least as long as the other pictures stay, so the viewer has time to read what is written on it.","check":null,"already":true}

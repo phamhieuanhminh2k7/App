@@ -1,0 +1,110 @@
+=== cupgrid
+KINDS["cupgrid"] = (function(){
+  const names = ["empty", "filling", "total"];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const rawText = p => (p.cups == null ? "" : String(p.cups)).trim();
+  const label = p => rawText(p) + (p.unit ? " " + p.unit : "");
+  const geo = p => {
+    const m = rawText(p).match(/\d+/);
+    const n = m ? Math.max(0, parseInt(m[0], 10)) : 0;
+    const band = Math.min(p.h * 0.16, 220);
+    const pad = p.w * 0.03;
+    const gw = p.w - 2 * pad, gh = p.h - band - 2 * pad;
+    const cols = Math.max(1, Math.ceil(Math.sqrt(Math.max(1, n) * gw / gh)));
+    const rows = Math.max(1, Math.ceil(Math.max(1, n) / cols));
+    const cs = Math.min(gw / cols, gh / rows, 200);
+    const left = p.x - cols * cs / 2;
+    const top = p.y - p.h / 2 + pad + (gh - rows * cs) / 2;
+    return { n, band, pad, cols, rows, cs, left, top, gridBottom: top + rows * cs, textY: p.y + p.h / 2 - band / 2 };
+  };
+  const cupPath = (c, cx, cy, W, H) => {
+    c.beginPath();
+    c.moveTo(cx - W / 2, cy - H / 2);
+    c.lineTo(cx + W / 2, cy - H / 2);
+    c.lineTo(cx + W * 0.35, cy + H / 2);
+    c.lineTo(cx - W * 0.35, cy + H / 2);
+    c.closePath();
+  };
+  // greedy word wrap; words are never cut
+  const wrap = (c, text, size, maxW) => {
+    c.font = "bold " + size + "px Arial";
+    const words = text.split(/\s+/).filter(Boolean);
+    const lines = [];
+    let cur = "";
+    for (const w of words) {
+      const t = cur ? cur + " " + w : w;
+      if (cur && c.measureText(t).width > maxW) { lines.push(cur); cur = w; }
+      else cur = t;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      const f = clamp(p.s, 0, 1), tv = clamp(p.s - 1, 0, 1);
+      c.save();
+      c.lineJoin = "round";
+      c.lineCap = "round";
+      for (let i = 0; i < g.n; i++) {
+        const row = Math.floor(i / g.cols);
+        const cx = g.left + (i % g.cols + 0.5) * g.cs;
+        const cy = g.top + (row + 0.5) * g.cs;
+        const W = g.cs * 0.7, H = g.cs * 0.7, lw = Math.max(4, g.cs * 0.1);
+        const v = clamp(f * g.rows - row, 0, 1);
+        // outline, always present and thick enough to read
+        c.strokeStyle = col.paper; c.lineWidth = lw;
+        cupPath(c, cx, cy, W, H); c.stroke();
+        c.beginPath(); c.arc(cx + W / 2, cy, W * 0.25, -Math.PI / 2, Math.PI / 2); c.stroke();
+        // filled layer pops in row by row
+        if (v > 0) {
+          const k = 0.3 + 0.7 * v;
+          c.save();
+          c.translate(cx, cy); c.scale(k, k); c.translate(-cx, -cy);
+          c.globalAlpha *= v;
+          c.fillStyle = col.accent;
+          cupPath(c, cx, cy, W, H); c.fill();
+          c.restore();
+        }
+      }
+      if (tv > 0) {
+        const maxW = p.w * 0.9;
+        const text = label(p);
+        let size = Math.max(40, Math.min(160, Math.floor(p.h * 0.1)));
+        let lines = wrap(c, text, size, maxW);
+        while (size > 40 && lines.length * size * 1.15 > g.band * 0.9) {
+          size = Math.max(40, size - 4);
+          lines = wrap(c, text, size, maxW);
+        }
+        c.globalAlpha *= tv;
+        c.fillStyle = col.paper;
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        c.font = "bold " + size + "px Arial";
+        const lh = size * 1.15;
+        let y = g.textY - (lines.length - 1) * lh / 2;
+        for (const line of lines) {
+          c.fillText(line, p.x, y);
+          y += lh;
+        }
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = g.left, y0 = g.top, x1 = g.left + g.cols * g.cs;
+      let y1 = g.gridBottom;
+      if (p.s > 1) {
+        const hw = p.w * 0.45;
+        x0 = Math.min(x0, p.x - hw);
+        x1 = Math.max(x1, p.x + hw);
+        y1 = p.y + p.h / 2;
+      }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return { state: names[Math.round(clamp(p.s, 0, 2))], anchors: { grid: [g.left, g.top], total: [p.x, g.textY] } };
+    }
+  };
+})();

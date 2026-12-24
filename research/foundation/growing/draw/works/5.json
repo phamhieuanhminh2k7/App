@@ -1,0 +1,292 @@
+{
+ "id": "5",
+ "input": {
+  "id": "5",
+  "title": "The minimum payment",
+  "script": "You owe one thousand dollars on a credit card. The bank asks for only twenty five dollars a month. That sounds kind. But twenty dollars of it is interest, and only five dollars makes the debt smaller. At that speed it takes more than seven years. Pay fifty dollars instead, and it is gone in two years. The small payment is the expensive one. Turn the card over and read the rate."
+ },
+ "rows": [
+  {
+   "id": "a",
+   "shows": "You owe 1000 bucks on a card",
+   "piece": "flipcard",
+   "props": {
+    "amount": "1000 bucks",
+    "rate": "24% interest"
+   },
+   "from_word": 0,
+   "state_words": [
+    [
+     0,
+     0
+    ]
+   ],
+   "to_word": 11,
+   "x": 540,
+   "y": 1240,
+   "w": 1040,
+   "h": 1200
+  },
+  {
+   "id": "b",
+   "shows": "Of 25 paid, only 5 cuts debt",
+   "piece": "paysplit",
+   "props": {
+    "payment": "25 bucks",
+    "first": "20 interest",
+    "second": "5 off debt"
+   },
+   "from_word": 13,
+   "state_words": [
+    [
+     0,
+     13
+    ],
+    [
+     1,
+     22
+    ],
+    [
+     2,
+     30
+    ]
+   ],
+   "to_word": 35,
+   "x": 540,
+   "y": 1240,
+   "w": 1040,
+   "h": 1200
+  },
+  {
+   "id": "c",
+   "shows": "Paying 50 ends it years sooner",
+   "piece": "twobars",
+   "props": {
+    "names": [
+     "pay 25",
+     "pay 50"
+    ],
+    "values": [
+     "7+ years",
+     "2 years"
+    ]
+   },
+   "from_word": 37,
+   "state_words": [
+    [
+     0,
+     37
+    ],
+    [
+     1,
+     46
+    ]
+   ],
+   "to_word": 55,
+   "x": 540,
+   "y": 1240,
+   "w": 1040,
+   "h": 1200
+  },
+  {
+   "id": "d",
+   "shows": "Same card turned over: read the rate",
+   "piece": "flipcard",
+   "props": {
+    "amount": "1000 bucks",
+    "rate": "24% interest"
+   },
+   "from_word": 57,
+   "state_words": [
+    [
+     0,
+     57
+    ],
+    [
+     1,
+     64
+    ]
+   ],
+   "to_word": 71,
+   "x": 540,
+   "y": 1240,
+   "w": 1040,
+   "h": 1200
+  }
+ ],
+ "pieces": [
+  {
+   "id": "paysplit",
+   "card": {
+    "what": "One large upright payment block that splits into a big part and a small part",
+    "states": [
+     [
+      "whole",
+      "a single tall flat block with the payment amount written big on it"
+     ],
+     [
+      "taken",
+      "the payment label leaves and most of the block, from the top, changes colour and slides aside, labelled with the first part"
+     ],
+     [
+      "left",
+      "the thin remaining slice lights up in its own colour and gets its big label"
+     ]
+    ],
+    "moves": "the block rises into place, then the large part pulls away, leaving the small slice standing out",
+    "props": {
+     "payment": {
+      "means": "the whole amount paid",
+      "example": "25 bucks",
+      "other": "1200 bucks"
+     },
+     "first": {
+      "means": "the larger part taken away, two or three words",
+      "example": "20 interest",
+      "other": "300 in fees"
+     },
+     "second": {
+      "means": "the smaller part left over, two or three words",
+      "example": "5 off debt",
+      "other": "90 really saved"
+     }
+    }
+   },
+   "file": "pieces/5_paysplit.js",
+   "new": true
+  },
+  {
+   "id": "twobars",
+   "card": {
+    "what": "Two tall plain containers side by side whose flat fills rise to different heights, first one higher",
+    "states": [
+     [
+      "first",
+      "the left container fills nearly to the top, its name below and its value big above"
+     ],
+     [
+      "both",
+      "the right container fills to a clearly lower level, with its name below and value big above"
+     ]
+    ],
+    "moves": "each flat fill rises in turn from the bottom and stops at its height",
+    "props": {
+     "names": {
+      "means": "short name under each container, the larger one first",
+      "example": [
+       "pay 25",
+       "pay 50"
+      ],
+      "other": [
+       "by car",
+       "by bus"
+      ]
+     },
+     "values": {
+      "means": "big words over each fill, the larger one first",
+      "example": [
+       "7+ years",
+       "2 years"
+      ],
+      "other": [
+       "900 bucks",
+       "350 bucks"
+      ]
+     }
+    }
+   },
+   "file": "pieces/5_twobars.js",
+   "new": true
+  },
+  {
+   "id": "flipcard",
+   "card": {
+    "what": "One large flat payment card that turns over to show its back",
+    "states": [
+     [
+      "front",
+      "a big, straight, rigid card with a chip, the amount written large directly on it"
+     ],
+     [
+      "back",
+      "the same card turned over, same size and shape, with a dark magnetic stripe and the rate written large directly on it; no tag, no amount"
+     ]
+    ],
+    "moves": "The card flips around its upright middle axis, narrowing to its edge and opening to the back, staying rigid with no sag or warp",
+    "props": {
+     "amount": {
+      "means": "amount written on the front",
+      "example": "1000 bucks",
+      "other": "12500 bucks"
+     },
+     "rate": {
+      "means": "rate written on the back",
+      "example": "24% interest",
+      "other": "29% interest a year"
+     }
+    }
+   },
+   "file": "pieces/5_flipcard.js",
+   "new": true
+  }
+ ],
+ "notes": [
+  {
+   "text": "the card at the end looks broken, the bottom sags like it's melting and the interest tag is jammed onto it. it says turn the card over, so just show me the card flipped with the rate on it",
+   "row": "d",
+   "part": "choosing",
+   "rule": "When the video speaks of doing something to an object, such as turning a card over, show just that object in that state, in its normal solid shape with no sagging or warping, and with the relevant figure written directly on it rather than on a separate tag stuck to it.",
+   "check": null,
+   "round": 1,
+   "already": false,
+   "applied": true,
+   "standin": true
+  },
+  {
+   "text": "when the 25 splits, the pieces slide off to the sides and almost touch the edges, looks lopsided. keep them together so i can see it's one payment cut in two",
+   "row": "b",
+   "part": "placing",
+   "rule": "When one thing is split into parts, keep the parts close together near the middle, well away from the frame edges, so they read as one whole cut into pieces and the picture does not look lopsided.",
+   "check": null,
+   "round": 1,
+   "already": false,
+   "applied": true,
+   "standin": true
+  }
+ ],
+ "rules": [
+  {
+   "part": "choosing",
+   "rule": "When the video speaks of doing something to an object, such as turning a card over, show just that object in that state, in its normal solid shape with no sagging or warping, and with the relevant figure written directly on it rather than on a separate tag stuck to it.",
+   "check": null,
+   "from": "5"
+  },
+  {
+   "part": "placing",
+   "rule": "When one thing is split into parts, keep the parts close together near the middle, well away from the frame edges, so they read as one whole cut into pieces and the picture does not look lopsided.",
+   "check": null,
+   "from": "5"
+  }
+ ],
+ "dollars": 0.3403,
+ "seconds": 118,
+ "cost": {
+  "make": 0.19455799999999998,
+  "notes": 0.12861,
+  "judge": 0.04903199999999999,
+  "take": 0.017088
+ },
+ "clock": 301,
+ "coverage": 0.0,
+ "approved": true,
+ "loosened": [],
+ "first_plan_faults": [
+  "answer one JSON object with rows and new"
+ ],
+ "first_draw_faults": {
+  "paysplit": [],
+  "twobars": []
+ },
+ "standin": true,
+ "who": "sonnet"
+}

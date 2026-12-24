@@ -1,0 +1,339 @@
+{
+ "id": "5",
+ "input": {
+  "id": "5",
+  "title": "The late project",
+  "script": "Every project is late, and there is a reason. Ask a person how long a job will take. He sees the perfect day, no calls, no sick child, no lost paper. So he says two weeks. It takes five. This even has a name, the planning fallacy. The mistake is not that we are lazy. We look at the plan, and forget the past. There is a simple way out. Do not ask how long this job will take. Ask how long the last one took. One builder did this, and finished on time three years in a row. Your past is the best clock you have."
+ },
+ "rows": [
+  {
+   "moment": 11,
+   "word": "person",
+   "card": "grey-man-standing",
+   "from_word": 9,
+   "to_word": 17,
+   "place": "middle-left",
+   "size": 0.5,
+   "sound": null,
+   "section": "objects",
+   "from": 3.32,
+   "to": 5.81,
+   "sentence": 2,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "left",
+   "id": "a"
+  },
+  {
+   "moment": 38,
+   "word": "five.",
+   "card": "counting-number",
+   "from_word": 36,
+   "to_word": 38,
+   "place": "middle",
+   "size": 0.7,
+   "sound": "sound-page-turn",
+   "section": "marks",
+   "from": 12.33,
+   "to": 13.2,
+   "sentence": 5,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "b"
+  },
+  {
+   "moment": 87,
+   "word": "builder",
+   "card": "grey-man-standing",
+   "from_word": 86,
+   "to_word": 98,
+   "place": "middle-left",
+   "size": 0.5,
+   "sound": null,
+   "section": "objects",
+   "from": 29.21,
+   "to": 33.35,
+   "sentence": 12,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "left",
+   "id": "c"
+  },
+  {
+   "moment": 104,
+   "word": "clock",
+   "card": "grey-light-bulb",
+   "from_word": 102,
+   "to_word": 106,
+   "place": "middle",
+   "size": 0.75,
+   "sound": null,
+   "section": "objects",
+   "from": 34.53,
+   "to": 35.98,
+   "sentence": 13,
+   "last_sentence": true,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "d"
+  }
+ ],
+ "pieces": [
+  {
+   "id": "grey-man-standing",
+   "card": {
+    "what": "a grey clay man who stands, full figure"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "counting-number",
+   "card": {
+    "what": "a number that counts and stops on its word"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "grey-light-bulb",
+   "card": {
+    "what": "a white clay light bulb with rays"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "sound-page-turn",
+   "card": {
+    "what": "a page of paper turned"
+   },
+   "file": null,
+   "new": false
+  }
+ ],
+ "notes": [
+  {
+   "text": "The man is hardly gone and the light bulb already pops up. That's too rushed, I want a moment of empty picture before the bulb. Rather take the man away there.",
+   "row": "c",
+   "part": "timing",
+   "rule": "Before the closing card, grey-light-bulb, the picture stays empty for at least one second after the previous card has left.",
+   "check": {
+    "gap": [
+     "from",
+     "to"
+    ],
+    "op": "min",
+    "value": 1.0
+   },
+   "round": 1
+  }
+ ],
+ "dollars": 0.1387,
+ "money": {
+  "sonnet": 0.0968,
+  "judge": 0.0394,
+  "take": 0.0025
+ },
+ "seconds": 24,
+ "clock": 59,
+ "standin": true,
+ "who": "sonnet",
+ "taken": [
+  {
+   "part": "timing",
+   "rule": "Before the closing card, grey-light-bulb, the picture stays empty for at least one second after the previous card has left.",
+   "check": {
+    "gap": [
+     "from",
+     "to"
+    ],
+    "op": "min",
+    "value": 1.0
+   },
+   "same": null,
+   "replaces": [],
+   "check_left": [],
+   "id": "r5a",
+   "note": "The man is hardly gone and the light bulb already pops up. That's too rushed, I want a moment of empty picture before the bulb. Rather take the man away there.",
+   "row": "c",
+   "round": 1,
+   "first_try": false
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "approve": false,
+   "breaks": [
+    "T8"
+   ],
+   "notes": [
+    {
+     "text": "The man is hardly gone and the light bulb already pops up. That's too rushed, I want a moment of empty picture before the bulb. Rather take the man away there.",
+     "row": "c"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "approve": true,
+   "breaks": [],
+   "notes": []
+  }
+ ],
+ "first_faults": [],
+ "left": [],
+ "versions": [
+  [
+   {
+    "moment": 11,
+    "card": "grey-man-standing",
+    "from_word": 9,
+    "to_word": 17,
+    "place": "middle-left",
+    "size": 0.5,
+    "sound": null,
+    "section": "objects",
+    "from": 3.32,
+    "to": 5.81,
+    "word": "person",
+    "sentence": 2,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "a"
+   },
+   {
+    "moment": 38,
+    "card": "counting-number",
+    "from_word": 36,
+    "to_word": 38,
+    "place": "middle",
+    "size": 0.7,
+    "sound": "sound-page-turn",
+    "section": "marks",
+    "from": 12.33,
+    "to": 13.2,
+    "word": "five.",
+    "sentence": 5,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "b"
+   },
+   {
+    "moment": 87,
+    "card": "grey-man-standing",
+    "from_word": 86,
+    "to_word": 98,
+    "place": "middle-left",
+    "size": 0.5,
+    "sound": null,
+    "section": "objects",
+    "from": 29.21,
+    "to": 33.35,
+    "word": "builder",
+    "sentence": 12,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "c"
+   },
+   {
+    "moment": 104,
+    "card": "grey-light-bulb",
+    "from_word": 99,
+    "to_word": 106,
+    "place": "middle",
+    "size": 0.75,
+    "sound": null,
+    "section": "objects",
+    "from": 33.7,
+    "to": 35.98,
+    "word": "clock",
+    "sentence": 13,
+    "last_sentence": true,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "d"
+   }
+  ],
+  [
+   {
+    "moment": 11,
+    "word": "person",
+    "card": "grey-man-standing",
+    "from_word": 9,
+    "to_word": 17,
+    "place": "middle-left",
+    "size": 0.5,
+    "sound": null,
+    "section": "objects",
+    "from": 3.32,
+    "to": 5.81,
+    "sentence": 2,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "a"
+   },
+   {
+    "moment": 38,
+    "word": "five.",
+    "card": "counting-number",
+    "from_word": 36,
+    "to_word": 38,
+    "place": "middle",
+    "size": 0.7,
+    "sound": "sound-page-turn",
+    "section": "marks",
+    "from": 12.33,
+    "to": 13.2,
+    "sentence": 5,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "b"
+   },
+   {
+    "moment": 87,
+    "word": "builder",
+    "card": "grey-man-standing",
+    "from_word": 86,
+    "to_word": 98,
+    "place": "middle-left",
+    "size": 0.5,
+    "sound": null,
+    "section": "objects",
+    "from": 29.21,
+    "to": 33.35,
+    "sentence": 12,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "c"
+   },
+   {
+    "moment": 104,
+    "word": "clock",
+    "card": "grey-light-bulb",
+    "from_word": 102,
+    "to_word": 106,
+    "place": "middle",
+    "size": 0.75,
+    "sound": null,
+    "section": "objects",
+    "from": 34.53,
+    "to": 35.98,
+    "sentence": 13,
+    "last_sentence": true,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "d"
+   }
+  ]
+ ],
+ "coverage_shelf": 1.0
+}

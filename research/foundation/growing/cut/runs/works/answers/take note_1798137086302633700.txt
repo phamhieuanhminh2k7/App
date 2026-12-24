@@ -1,0 +1,1 @@
+{"part":"order","rule":"Open each cut on the first line of the chosen story's setup, never on a line that refers back to something said earlier in the talk, so a viewer who never heard the talk can follow from the first word.","same_as":null,"check":null}

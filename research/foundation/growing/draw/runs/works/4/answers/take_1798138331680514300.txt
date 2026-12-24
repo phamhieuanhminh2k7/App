@@ -1,0 +1,1 @@
+{"part":"timing","rule":"Remove every price label from a piece before any weight label (grams) appears on it, so price and weight labels are never on screen together.","check":null,"already":false}

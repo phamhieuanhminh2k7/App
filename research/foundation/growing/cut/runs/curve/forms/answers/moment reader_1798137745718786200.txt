@@ -1,0 +1,17 @@
+[
+{"story":"Guest's phone buzzes; he says it's his wife asking about sponges, then sets it aside to continue.","whose":"somebody else","begun_here":true,"ended_here":true,"from":262,"to":268},
+{"story":"He built the bench depth for upright sitters and missed that people lean back, which is most sauna users.","whose":"own mistake","begun_here":false,"ended_here":true,"from":270,"to":273},
+{"story":"He towed the trailer out at 4:30 a.m. to heat the stones, with a folding table, towels, and a 'Recover Here' sign.","whose":"how a thing is done","begun_here":true,"ended_here":true,"from":294,"to":300},
+{"story":"The first runner arrives soaked at about 8:40 in 41-degree rain, asks if the sauna is open, and says he needs to lie down. Outcome unresolved here.","whose":"somebody else","begun_here":true,"ended_here":false,"from":307,"to":334},
+{"story":"His 'waterproof' sign-up clipboard turns to pulp by 9:15 in the rain, so he writes names on wet paper.","whose":"own mistake","begun_here":true,"ended_here":true,"from":315,"to":325},
+{"story":"The door latch sticks when cold; he wrestles it in the back while a line forms outside. Latch is not fixed here.","whose":"danger","begun_here":true,"ended_here":false,"from":335,"to":342},
+{"story":"By nine, six people wait in the rain against his plan of twelve sessions; his sister texts 'Are you okay?' while he worries about his $75.","whose":"own mistake","begun_here":true,"ended_here":false,"from":345,"to":361},
+{"story":"He must decide whether he is running a business or letting the first runner lie down in the trailer; he says he doesn't yet know how to do both.","whose":"somebody else","begun_here":false,"ended_here":false,"from":375,"to":378},
+{"story":"Highway 61's bridge has about a foot and a half of gravel shoulder, which is dangerous with a loaded 3,500-pound trailer at 55 mph.","whose":"danger","begun_here":true,"ended_here":true,"from":384,"to":390},
+{"story":"The county road has no fuel for 110 miles; the Pell Crossing pump often rejects the card on the first try, and the bait-shop talk delays him.","whose":"danger","begun_here":true,"ended_here":true,"from":393,"to":399},
+{"story":"He once walked the whole bridge on foot before using the field entrance turnaround to avoid the bad shoulder.","whose":"how a thing is done","begun_here":true,"ended_here":true,"from":403,"to":407},
+{"story":"In spring the field entrance turns to mud; a co-op feed truck got stuck and took two tractors to pull out.","whose":"danger","begun_here":true,"ended_here":true,"from":410,"to":412},
+{"story":"He chooses the route by season and keeps phone notes: gas in Pell, no bridge after four, field road open until the first hard rain.","whose":"advice","begun_here":true,"ended_here":true,"from":414,"to":418},
+{"story":"His sister says to use GPS, but he notes the GPS wrongly shows the bridge as fine.","whose":"advice","begun_here":true,"ended_here":true,"from":421,"to":423},
+{"story":"A one-lane creek section requires waiting for oncoming traffic; once a combine came through.","whose":"danger","begun_here":true,"ended_here":false,"from":427,"to":429}
+]

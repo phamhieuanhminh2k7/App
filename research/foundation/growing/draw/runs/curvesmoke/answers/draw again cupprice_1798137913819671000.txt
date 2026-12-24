@@ -1,0 +1,106 @@
+=== cupprice
+KINDS["cupprice"] = (function(){
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const names = ["full", "faded", "gone"];
+  const state = p => {
+    const s = clamp(p.s, 0, 2);
+    if (s <= 1) return { k: lerp(1, 0.8, s), a: lerp(1, 0.3, s) };
+    const t = s - 1;
+    return { k: lerp(0.8, 0.04, t), a: lerp(0.3, 0.03, t) };
+  };
+  const geo = p => {
+    const bw = Math.min(p.w * 0.5, p.h * 0.4), bh = bw;
+    const tw = Math.min(p.w * 0.26, 250), th = tw * 0.5;
+    const tagX0 = bw * 0.5 + 40, tagY0 = -bh * 0.9;
+    const left = -bw * 0.7, right = Math.max(tagX0 + tw, bw * 0.7);
+    const top = -bh * 1.45, bottom = bw * 0.11;
+    return { bw, bh, tw, th, tagX0, tagY0, left, right, top, bottom, mx: (left + right) / 2, my: (top + bottom) / 2 };
+  };
+  return {
+    draw(c, p) {
+      const st = state(p);
+      const g = geo(p), k = st.k;
+      const X = u => p.x + (u - g.mx) * k;
+      const Y = v => p.y + (v - g.my) * k;
+      const S = n => n * k;
+      c.save();
+      c.globalAlpha *= st.a;
+      // saucer
+      c.fillStyle = p.col.second;
+      c.beginPath();
+      c.ellipse(X(0), Y(g.bw * 0.02), S(g.bw * 0.7), S(g.bw * 0.09), 0, 0, Math.PI * 2);
+      c.fill();
+      // handle
+      c.strokeStyle = p.col.paper;
+      c.lineWidth = S(g.bw * 0.09);
+      c.beginPath();
+      c.arc(X(g.bw / 2), Y(-g.bh * 0.5), S(g.bh * 0.28), -Math.PI / 2, Math.PI / 2);
+      c.stroke();
+      // body
+      c.fillStyle = p.col.paper;
+      c.beginPath();
+      c.roundRect(X(-g.bw / 2), Y(-g.bh), S(g.bw), S(g.bh), [S(16), S(16), S(g.bw * 0.2), S(g.bw * 0.2)]);
+      c.fill();
+      // coffee surface
+      c.fillStyle = p.col.third;
+      c.beginPath();
+      c.ellipse(X(0), Y(-g.bh), S(g.bw * 0.46), S(g.bw * 0.07), 0, 0, Math.PI * 2);
+      c.fill();
+      // steam
+      c.strokeStyle = p.col.accent;
+      c.lineWidth = S(10);
+      c.lineCap = "round";
+      for (let i = -1; i <= 1; i++) {
+        const u = i * g.bw * 0.2;
+        c.beginPath();
+        c.moveTo(X(u), Y(-g.bh - g.bh * 0.12));
+        c.bezierCurveTo(X(u - g.bw * 0.06), Y(-g.bh - g.bh * 0.22), X(u + g.bw * 0.06), Y(-g.bh - g.bh * 0.3), X(u), Y(-g.bh - g.bh * 0.42));
+        c.stroke();
+      }
+      // string
+      c.strokeStyle = p.col.paper;
+      c.lineWidth = S(8);
+      c.beginPath();
+      c.moveTo(X(g.bw * 0.5), Y(-g.bh * 0.8));
+      c.lineTo(X(g.tagX0 + g.tw / 2), Y(g.tagY0));
+      c.stroke();
+      // tag
+      c.fillStyle = p.col.paper;
+      c.beginPath();
+      c.roundRect(X(g.tagX0), Y(g.tagY0), S(g.tw), S(g.th), S(14));
+      c.fill();
+      c.fillStyle = p.col.ground;
+      c.beginPath();
+      c.arc(X(g.tagX0 + 26), Y(g.tagY0 + 26), S(9), 0, Math.PI * 2);
+      c.fill();
+      // price text
+      const text = String(p.price || "");
+      c.font = "bold 90px Arial";
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      const w90 = c.measureText(text).width || 1;
+      const maxW = S(g.tw) * 0.8;
+      const fs = Math.max(40, Math.min(90, Math.floor(90 * maxW / w90)));
+      c.font = "bold " + fs + "px Arial";
+      c.fillStyle = p.col.ink;
+      c.fillText(text, X(g.tagX0 + g.tw / 2), Y(g.tagY0 + g.th / 2));
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p), k = state(p).k;
+      const X = u => p.x + (u - g.mx) * k;
+      const Y = v => p.y + (v - g.my) * k;
+      return [X(g.left), Y(g.top), X(g.right), Y(g.bottom)];
+    },
+    report(p) {
+      const g = geo(p), k = state(p).k;
+      const X = u => p.x + (u - g.mx) * k;
+      const Y = v => p.y + (v - g.my) * k;
+      return {
+        state: names[Math.round(clamp(p.s, 0, 2))],
+        anchors: { cup: [X(0), Y(-g.bh / 2)], tag: [X(g.tagX0 + g.tw / 2), Y(g.tagY0 + g.th / 2)] }
+      };
+    }
+  };
+})();

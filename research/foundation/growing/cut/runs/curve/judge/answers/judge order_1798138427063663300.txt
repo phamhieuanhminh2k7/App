@@ -1,0 +1,1 @@
+{"winner":"one","one_breaks":[],"two_breaks":["7: shop vac reveal comes first, then jumps back to the vestry meeting, out of order","7: outcome given away in the first half"],"one_approve":true,"two_approve":false,"why":"Same pieces, but One runs chronologically to the reveal and number; Two spoils the shop vac early, then confusingly returns to the wrong diagnosis."}

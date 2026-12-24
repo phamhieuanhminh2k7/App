@@ -1,0 +1,6 @@
+```json
+[{"moment": 21, "card": "counting-number", "sound": null},
+{"moment": 36, "card": "none", "need": "brain or thinking symbol", "sound": null},
+{"moment": 60, "card": "grey-man-standing", "sound": null},
+{"moment": 92, "card": "grey-light-bulb", "sound": null}]
+```

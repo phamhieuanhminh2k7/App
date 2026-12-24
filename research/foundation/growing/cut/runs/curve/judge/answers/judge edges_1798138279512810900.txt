@@ -1,0 +1,1 @@
+{"winner":"one","one_breaks":[],"two_breaks":["runs 43 seconds, over his 42 limit","last piece begins on the filler \"So\"","opens on a vague \"two weeks\" instead of a concrete thing"],"one_approve":true,"two_approve":false,"why":"Same story and structure, but two runs past 42 seconds and starts its closing confession on \"So\"; one is shorter with clean edges."}

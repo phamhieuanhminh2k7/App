@@ -1,0 +1,1 @@
+{"part":"placing","rule":"When a row's text includes the words \"feels like nothing\", its picture must fill the full width of the frame and sit low in the frame, so it does not shrink or drift into the middle.","check":null,"already":true}

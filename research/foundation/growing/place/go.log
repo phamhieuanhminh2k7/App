@@ -1,0 +1,6 @@
+180 runs 334 s, broken: 0 [] {'calls': 758, 'dollars': 2.9322, 'failed': 0}
+60 runs 690 s, broken: 0 [] {'calls': 1136, 'dollars': 4.7134, 'failed': 0}
+208 runs 388 s, broken: 0 [] {'calls': 1431, 'dollars': 6.7554, 'failed': 0}
+70 runs 152 s, broken: 0 [] {'calls': 1561, 'dollars': 9.2463, 'failed': 0}
+120 runs 229 s, broken: 0 [] {'calls': 1749, 'dollars': 9.9954, 'failed': 0}
+72 runs 125 s, broken: 0 [] {'calls': 1851, 'dollars': 10.0741, 'failed': 0}

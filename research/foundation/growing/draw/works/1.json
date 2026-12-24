@@ -1,0 +1,635 @@
+{
+ "id": "1",
+ "input": {
+  "id": "1",
+  "title": "The daily coffee",
+  "script": "A coffee on the way to work costs five dollars. It feels like nothing. But count the days. Five days a week, fifty weeks a year, that is two hundred and fifty cups. Now look at the bill for the year: one thousand two hundred and fifty dollars. Skip just two cups a week and put that money away. By December you have five hundred dollars. One small coffee was never small."
+ },
+ "rows": [
+  {
+   "id": "a",
+   "shows": "A 5 bucks coffee seems like nothing",
+   "piece": "cup",
+   "props": {
+    "price": "5 bucks",
+    "note": "feels like nothing",
+    "verdict": ""
+   },
+   "from_word": 0,
+   "state_words": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     2,
+     10
+    ]
+   ],
+   "to_word": 13,
+   "x": 540,
+   "y": 1140,
+   "w": 1040,
+   "h": 1200
+  },
+  {
+   "id": "b",
+   "shows": "5 days times 50 weeks: 250 cups",
+   "piece": "tally",
+   "props": {
+    "per_group": 5,
+    "group_label": "days a week",
+    "groups": 50,
+    "groups_label": "weeks a year",
+    "total": "250 cups"
+   },
+   "from_word": 14,
+   "state_words": [
+    [
+     0,
+     14
+    ],
+    [
+     1,
+     18
+    ],
+    [
+     2,
+     22
+    ],
+    [
+     3,
+     26
+    ]
+   ],
+   "to_word": 32,
+   "x": 540,
+   "y": 1140,
+   "w": 1040,
+   "h": 1200
+  },
+  {
+   "id": "c",
+   "shows": "The year's coffee bill: 1250 bucks",
+   "piece": "receipt",
+   "props": {
+    "title": "year's bill",
+    "line": "250 cups × 5 bucks",
+    "total": "1250 bucks"
+   },
+   "from_word": 33,
+   "state_words": [
+    [
+     0,
+     33
+    ],
+    [
+     1,
+     37
+    ],
+    [
+     2,
+     41
+    ]
+   ],
+   "to_word": 47,
+   "x": 540,
+   "y": 1140,
+   "w": 1040,
+   "h": 1200
+  },
+  {
+   "id": "d",
+   "shows": "Skip 2 a week, save 500 bucks",
+   "piece": "skipjar",
+   "props": {
+    "count": 5,
+    "skip": 2,
+    "period": "a week",
+    "deadline": "december",
+    "total": "500 bucks"
+   },
+   "from_word": 48,
+   "state_words": [
+    [
+     0,
+     48
+    ],
+    [
+     1,
+     49
+    ],
+    [
+     2,
+     52
+    ],
+    [
+     3,
+     54
+    ],
+    [
+     4,
+     57
+    ]
+   ],
+   "to_word": 59,
+   "x": 540,
+   "y": 1140,
+   "w": 1040,
+   "h": 1250
+  },
+  {
+   "id": "e",
+   "shows": "Same coffee, now empty: 1250 bucks a year",
+   "piece": "emptycup",
+   "props": {
+    "price": "5 bucks",
+    "verdict": "1250 bucks a year"
+   },
+   "from_word": 60,
+   "state_words": [
+    [
+     0,
+     60
+    ],
+    [
+     1,
+     66
+    ],
+    [
+     2,
+     69
+    ]
+   ],
+   "to_word": 71,
+   "x": 540,
+   "y": 1140,
+   "w": 1040,
+   "h": 1200
+  }
+ ],
+ "pieces": [
+  {
+   "id": "cup",
+   "card": {
+    "what": "A takeaway coffee cup with a price tag",
+    "states": [
+     [
+      "plain",
+      "small steaming cup alone"
+     ],
+     [
+      "priced",
+      "price tag swings onto the cup"
+     ],
+     [
+      "shrugged",
+      "tag fades, cup shrinks, note appears beneath"
+     ],
+     [
+      "giant",
+      "cup swells to fill the space, verdict stamped across it"
+     ]
+    ],
+    "moves": "steam rises, tag swings in, cup shrinks or swells, verdict stamps down",
+    "props": {
+     "price": {
+      "means": "price on the tag",
+      "example": "$5",
+      "other": "$14.99"
+     },
+     "note": {
+      "means": "dismissive thought under the cup",
+      "example": "feels like nothing",
+      "other": "it's only pocket change, right?"
+     },
+     "verdict": {
+      "means": "words stamped on the giant cup",
+      "example": "$1,250 a year",
+      "other": "$12,480 every ten years"
+     }
+    }
+   },
+   "file": "pieces/1_cup.js",
+   "new": true
+  },
+  {
+   "id": "tally",
+   "card": {
+    "what": "Small cups multiplying from one group into many, with a total",
+    "states": [
+     [
+      "one",
+      "a single small cup"
+     ],
+     [
+      "group",
+      "cups line up into one labelled row"
+     ],
+     [
+      "many",
+      "row copies downward into a dense block, group count labelled"
+     ],
+     [
+      "total",
+      "block dims behind a large total"
+     ]
+    ],
+    "moves": "cups pop in one by one, rows stack rapidly, total zooms forward",
+    "props": {
+     "per_group": {
+      "means": "items in one row",
+      "example": 5,
+      "other": 7
+     },
+     "group_label": {
+      "means": "label for one row",
+      "example": "days a week",
+      "other": "workdays every week"
+     },
+     "groups": {
+      "means": "number of rows",
+      "example": 50,
+      "other": 120
+     },
+     "groups_label": {
+      "means": "label for the rows",
+      "example": "weeks a year",
+      "other": "months in ten years"
+     },
+     "total": {
+      "means": "resulting total",
+      "example": "250 cups",
+      "other": "3,650 cups"
+     }
+    }
+   },
+   "file": "pieces/1_tally.js",
+   "new": true
+  },
+  {
+   "id": "receipt",
+   "card": {
+    "what": "A paper receipt that prints and reveals a total",
+    "states": [
+     [
+      "header",
+      "receipt top with title emerges from a slot"
+     ],
+     [
+      "itemised",
+      "paper feeds down showing the item line"
+     ],
+     [
+      "totalled",
+      "large total lands and gets circled"
+     ]
+    ],
+    "moves": "paper scrolls out of the slot, total drops in, circle draws around it",
+    "props": {
+     "title": {
+      "means": "receipt heading",
+      "example": "YEAR'S BILL",
+      "other": "TEN YEARS OF LUNCHES"
+     },
+     "line": {
+      "means": "what is being charged",
+      "example": "250 coffees × $5",
+      "other": "2,400 takeaway lunches × $12"
+     },
+     "total": {
+      "means": "amount due",
+      "example": "$1,250",
+      "other": "$28,800"
+     }
+    }
+   },
+   "file": "pieces/1_receipt.js",
+   "new": true
+  },
+  {
+   "id": "skipjar",
+   "card": {
+    "what": "A row of cups, some skipped, their money saved in a jar",
+    "states": [
+     [
+      "row",
+      "a row of cups labelled with the period"
+     ],
+     [
+      "crossed",
+      "skipped cups get crossed out"
+     ],
+     [
+      "saving",
+      "crossed cups turn into coins dropping into a jar"
+     ],
+     [
+      "filling",
+      "calendar page flips to the deadline as the jar fills"
+     ],
+     [
+      "saved",
+      "full jar with large saved amount"
+     ]
+    ],
+    "moves": "crosses slash, coins fall, jar level rises, calendar flips, amount pops",
+    "props": {
+     "count": {
+      "means": "cups in the row",
+      "example": 5,
+      "other": 7
+     },
+     "skip": {
+      "means": "cups crossed out",
+      "example": 2,
+      "other": 4
+     },
+     "period": {
+      "means": "time span of the row",
+      "example": "a week",
+      "other": "every fortnight"
+     },
+     "deadline": {
+      "means": "when the saving is counted",
+      "example": "DECEMBER",
+      "other": "NEXT SEPTEMBER"
+     },
+     "total": {
+      "means": "amount saved",
+      "example": "$500",
+      "other": "$2,080"
+     }
+    }
+   },
+   "file": "pieces/1_skipjar.js",
+   "new": true
+  },
+  {
+   "id": "emptycup",
+   "card": {
+    "what": "The same takeaway coffee cup and price tag as the cup piece, being finished",
+    "states": [
+     [
+      "full",
+      "the familiar cup with its price tag, big and low, lid on, steaming"
+     ],
+     [
+      "draining",
+      "lid off, cutaway side shows the coffee level dropping, steam gone"
+     ],
+     [
+      "empty",
+      "same big cup tipped slightly, visibly empty with a dry coffee ring, verdict written across it"
+     ]
+    ],
+    "moves": "the lid lifts off, the coffee level sinks to nothing, the cup tips and the verdict lands; the cup keeps its full size throughout",
+    "props": {
+     "price": {
+      "means": "price on the tag",
+      "example": "5 bucks",
+      "other": "12 bucks"
+     },
+     "verdict": {
+      "means": "short words on the empty cup",
+      "example": "1250 bucks a year",
+      "other": "3600 bucks every year"
+     }
+    }
+   },
+   "file": "pieces/1_emptycup.js",
+   "new": true
+  }
+ ],
+ "notes": [
+  {
+   "text": "on the bill, don't write $1,250 or $5 with the dollar sign, say it in bucks, like \"1250 bucks\". and keep the words small letters and just a few, no shouty YEAR'S BILL",
+   "row": "c",
+   "part": "inputs",
+   "rule": "Write any amount on a bill or other written thing as plain bucks, like \"1250 bucks\", with no dollar sign, and keep its words in small letters and few, with no capitals for emphasis.",
+   "check": {
+    "field": "capitals",
+    "op": "max",
+    "value": 0,
+    "where": {
+     "piece": "receipt"
+    }
+   },
+   "round": 1,
+   "already": false,
+   "standin": true
+  },
+  {
+   "text": "everything sits too high, the \"5 days a week\" and all the cups go right up into the top where my title goes. put things lower and bigger so they fill the width, same for the other pictures",
+   "row": "b",
+   "part": "placing",
+   "rule": "Place every picture lower in the frame and make it larger so it fills the width, keeping its top clear of the title area.",
+   "check": null,
+   "round": 1,
+   "already": false,
+   "standin": true
+  },
+  {
+   "text": "the coffee cup has a shaded side and a shiny stripe, i want it just flat colours, with one thick cream line all around it like a sticker. same for the jar and the rest",
+   "row": "a",
+   "part": "drawing",
+   "rule": "Draw every piece in flat colours with no shading, gradients, or shiny highlights, and outline each piece with one thick cream line all around it, like a sticker.",
+   "check": null,
+   "round": 1,
+   "already": false,
+   "standin": true
+  },
+  {
+   "text": "the last coffee is gone way too fast, let it stay longer so it's calm like the others. and it looks exactly the same as at the start, i want the same cup come back but changed, like empty or finished",
+   "row": "e",
+   "part": "timing",
+   "rule": "Keep every piece on screen long enough to feel calm: no piece should stay for less than the shortest comparable piece in the video, so none is cut short.",
+   "check": {
+    "length": [
+     "from",
+     "to"
+    ],
+    "op": "min",
+    "value": 4.79,
+    "where": null
+   },
+   "round": 2,
+   "already": false,
+   "standin": true
+  },
+  {
+   "text": "too much at once here, the cups, the jar and the calendar all together. show one thing at a time, just the jar filling up, big and low across the width",
+   "row": "d",
+   "part": "choosing",
+   "rule": "Show only one piece on screen at any moment: a new piece appears only after the previous one has left.",
+   "check": null,
+   "round": 2,
+   "already": false,
+   "standin": true
+  },
+  {
+   "text": "when it says feels like nothing the cup gets tiny and lost in the middle, keep it big so it fills the width and sits low",
+   "row": "a",
+   "part": "placing",
+   "rule": "When a row's text includes the words \"feels like nothing\", its picture must fill the full width of the frame and sit low in the frame, so it does not shrink or drift into the middle.",
+   "check": null,
+   "round": 2,
+   "already": true,
+   "standin": true
+  },
+  {
+   "text": "the coffee at the start is still too small and floating in the middle, i asked for it big. make it fill most of the width and sit low, like the cup at the end",
+   "row": "a",
+   "part": "placing",
+   "rule": "Place every piece low in the frame and large enough to fill most of the frame's width.",
+   "check": {
+    "field": "w",
+    "op": "min",
+    "value": 540,
+    "where": null
+   },
+   "round": 3,
+   "already": true,
+   "applied": false,
+   "standin": true
+  },
+  {
+   "text": "the last coffee pops up the second the jar goes, no pause at all. leave the screen empty for a little breath first, and the other gaps feel a bit rushed too",
+   "row": "e",
+   "part": "timing",
+   "rule": "Leave a short empty pause on screen between one piece leaving and the next piece appearing, so no piece ever pops up the instant the previous one goes.",
+   "check": null,
+   "round": 3,
+   "already": false,
+   "applied": false,
+   "standin": true
+  },
+  {
+   "text": "love the jar but i don't want coins, not falling in and not piled up inside. just show the jar filling up with plain colour",
+   "row": "d",
+   "part": "drawing",
+   "rule": "When a jar fills up, show it as a plain flat colour rising inside the jar, with no coins, objects, or piles drawn falling into or stacked inside it.",
+   "check": null,
+   "round": 3,
+   "already": false,
+   "applied": false,
+   "standin": true
+  }
+ ],
+ "rules": [
+  {
+   "part": "inputs",
+   "rule": "Write any amount on a bill or other written thing as plain bucks, like \"1250 bucks\", with no dollar sign, and keep its words in small letters and few, with no capitals for emphasis.",
+   "check": {
+    "field": "capitals",
+    "op": "max",
+    "value": 0,
+    "where": {
+     "piece": "receipt"
+    }
+   },
+   "from": "1"
+  },
+  {
+   "part": "placing",
+   "rule": "Place every picture lower in the frame and make it larger so it fills the width, keeping its top clear of the title area.",
+   "check": null,
+   "from": "1"
+  },
+  {
+   "part": "drawing",
+   "rule": "Draw every piece in flat colours with no shading, gradients, or shiny highlights, and outline each piece with one thick cream line all around it, like a sticker.",
+   "check": null,
+   "from": "1"
+  },
+  {
+   "part": "timing",
+   "rule": "Keep every piece on screen long enough to feel calm: no piece should stay for less than the shortest comparable piece in the video, so none is cut short.",
+   "check": {
+    "length": [
+     "from",
+     "to"
+    ],
+    "op": "min",
+    "value": 4.79,
+    "where": null
+   },
+   "from": "1"
+  },
+  {
+   "part": "choosing",
+   "rule": "Show only one piece on screen at any moment: a new piece appears only after the previous one has left.",
+   "check": null,
+   "from": "1"
+  },
+  {
+   "part": "timing",
+   "rule": "Leave a short empty pause on screen between one piece leaving and the next piece appearing, so no piece ever pops up the instant the previous one goes.",
+   "check": null,
+   "from": "1"
+  },
+  {
+   "part": "drawing",
+   "rule": "When a jar fills up, show it as a plain flat colour rising inside the jar, with no coins, objects, or piles drawn falling into or stacked inside it.",
+   "check": null,
+   "from": "1"
+  }
+ ],
+ "dollars": 1.1917,
+ "seconds": 273,
+ "cost": {
+  "make": 0.458984,
+  "notes": 0.7289300000000001,
+  "judge": 0.065292,
+  "take": 0.0037752
+ },
+ "clock": 443,
+ "coverage": 0.0,
+ "approved": false,
+ "first_plan_faults": [],
+ "first_draw_faults": {
+  "cup": [
+   "SMALL",
+   "SMALL",
+   "SMALL",
+   "SMALL",
+   "TEXTOVER",
+   "STAGE OVER"
+  ],
+  "tally": [
+   "SMALL",
+   "SMALL"
+  ],
+  "receipt": [],
+  "skipjar": []
+ },
+ "standin": true,
+ "who": "sonnet",
+ "loosened": [
+  {
+   "rule": "Keep every piece on screen long enough to feel calm: no piece should stay for less than the shortest comparable piece in the video, so none is cut short.",
+   "was": {
+    "length": [
+     "from",
+     "to"
+    ],
+    "op": "min",
+    "value": 4.79,
+    "where": null
+   },
+   "check": {
+    "length": [
+     "from",
+     "to"
+    ],
+    "op": "min",
+    "value": 3.67,
+    "where": null
+   }
+  }
+ ]
+}

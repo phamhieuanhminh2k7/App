@@ -1,0 +1,98 @@
+=== charge
+KINDS["charge"] = (function(){
+  const names = ["name", "priced", "faded"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const rgb = hex => { let h = String(hex).replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const mix = (a, b, v) => { const x = rgb(a), y = rgb(b); return "rgb(" + x.map((n, i) => Math.round(lerp(n, y[i], v))).join(",") + ")"; };
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.92 : /[ilIj.,:;'!| ]/.test(ch) ? 0.31 : /[A-Z]/.test(ch) ? 0.73 : 0.6), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)) };
+  };
+  const write = (c, f, x, y, align) => {
+    c.font = font(f.z); c.textAlign = align || "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, s = clamp(p.s, 0, 2);
+    const bw = w * 0.8, zmax = Math.min(96, h * 0.085);
+    const price = wrap(p.amount, zmax, bw * 0.4 - 60, h * 0.32);
+    const pillW = Math.min(bw * 0.4, price.wide + 60);
+    const pillH = price.lines.length * price.z * 1.1 + 30;
+    const name = wrap(p.name, zmax, bw - 80 - pillW - 40, h * 0.32);
+    const nameH = name.lines.length * name.z * 1.1;
+    const bh = Math.max(nameH, pillH) + 48;
+    const slide = -w * 0.02 * (1 - ease(ramp(s, 0, 0.4))) + w * 0.02 * ease(ramp(s, 1, 2));
+    const cx = p.x + slide, cy = p.y;
+    const barL = cx - bw / 2, barR = cx + bw / 2;
+    const pr = ramp(s, 0.4, 1);
+    const topLimit = p.y - h / 2 + EDGE + pillH / 2;
+    const pillStartY = Math.min(cy, Math.max(topLimit, cy - bh / 2 - pillH / 2 - 40));
+    const pillCx = barR - 24 - pillW / 2;
+    const pillCy = lerp(pillStartY, cy, ease(pr));
+    const g = ramp(s, 1, 2);
+    return { w, h, s, bw, bh, barL, barR, cy, name, price, pillW, pillH, pillCx, pillCy, pr, g, nameX: barL + 40 };
+  };
+  return {
+    draw(c, p) {
+      const G = geo(p), col = p.col;
+      const fade = 1 - 0.3 * G.g;
+      const bar = () => { c.beginPath(); c.roundRect(G.barL, G.cy - G.bh / 2, G.bw, G.bh, 24); };
+      c.save();
+      c.beginPath(); c.rect(p.x - p.w / 2, p.y - p.h / 2, p.w, p.h); c.clip();
+      c.lineJoin = "round";
+      c.globalAlpha *= fade;
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+      bar(); c.stroke();
+      c.fillStyle = mix(col.paper, col.ground, 0.55 * G.g);
+      bar(); c.fill();
+      c.fillStyle = col.ink;
+      write(c, G.name, G.nameX, G.cy, "left");
+      if (G.pr > 0) {
+        c.save();
+        c.globalAlpha *= G.pr;
+        const pill = () => { c.beginPath(); c.roundRect(G.pillCx - G.pillW / 2, G.pillCy - G.pillH / 2, G.pillW, G.pillH, G.pillH / 2); };
+        c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+        pill(); c.stroke();
+        c.fillStyle = mix(col.accent, col.ground, 0.55 * G.g);
+        pill(); c.fill();
+        c.fillStyle = col.ink;
+        write(c, G.price, G.pillCx, G.pillCy, "center");
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const G = geo(p);
+      let x0 = G.barL - EDGE, y0 = G.cy - G.bh / 2 - EDGE, x1 = G.barR + EDGE, y1 = G.cy + G.bh / 2 + EDGE;
+      if (G.pr > 0) {
+        const hw = G.pillW / 2 + EDGE, hh = G.pillH / 2 + EDGE;
+        x0 = Math.min(x0, G.pillCx - hw); y0 = Math.min(y0, G.pillCy - hh);
+        x1 = Math.max(x1, G.pillCx + hw); y1 = Math.max(y1, G.pillCy + hh);
+      }
+      return [
+        Math.max(x0, p.x - p.w / 2), Math.max(y0, p.y - p.h / 2),
+        Math.min(x1, p.x + p.w / 2), Math.min(y1, p.y + p.h / 2)
+      ];
+    },
+    report(p) {
+      const G = geo(p);
+      return { state: names[Math.round(G.s)], anchors: { name: [G.nameX, G.cy], price: [G.pillCx, G.pillCy] } };
+    }
+  };
+})();

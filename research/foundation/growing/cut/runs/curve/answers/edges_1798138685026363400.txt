@@ -1,0 +1,1 @@
+{"a":{"begins":"I'd been teaching","ends":"be checked Everything"},"b":{"begins":"they cut it","ends":"It's too short"},"c":{"begins":"Each one","ends":"needed to be"},"d":{"begins":"Then I called","ends":"and forty dollars"}}

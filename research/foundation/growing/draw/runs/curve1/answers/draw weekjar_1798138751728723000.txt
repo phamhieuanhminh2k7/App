@@ -1,0 +1,114 @@
+=== weekjar
+```javascript
+KINDS["weekjar"] = (function(){
+  const names = ["empty", "weekly", "filling", "full", "carded"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const track = (s, v) => { const i = Math.floor(clamp(s, 0, v.length - 1)), j = Math.min(i + 1, v.length - 1); return lerp(v[i], v[j], clamp(s - i, 0, 1)); };
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.92 : /[ilIj.,:;'!| ]/.test(ch) ? 0.31 : /[A-Z]/.test(ch) ? 0.73 : 0.6), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    if (!words.length) words.push("");
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 + 30 <= high)) break;
+      z = Math.max(40, z - 4);
+    }
+    const wide = Math.max(0, ...lines.map(t => em(t) * z));
+    return { lines, z, wide, pw: Math.min(room, wide) + 60, ph: lines.length * z * 1.1 + 30 };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const plate = (c, col, cx, cy, f, pw, ph, sc) => {
+    c.save(); c.translate(cx, cy); c.scale(sc, sc);
+    const path = () => { c.beginPath(); c.roundRect(-pw / 2, -ph / 2, pw, ph, 22); };
+    c.lineJoin = "round"; c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+    path(); c.stroke();
+    c.fillStyle = col.paper; path(); c.fill();
+    c.fillStyle = col.ink; write(c, f, 0, 0);
+    c.restore();
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, T = p.y - h / 2, s = clamp(p.s, 0, 4);
+    const jw = w * 0.52, jx = p.x, JH = h * 0.5;
+    const k = ease(ramp(s, 3.3, 4));
+    const dy = h * 0.05 * k;
+    const lidH = h * 0.035, lidTop = T + h * 0.33 + dy, jt = lidTop + lidH, jb = jt + JH;
+    const level = track(s, [0, 0.18, 0.6, 1, 1]);
+    const surface = jb - JH * level;
+    const cw = w * 0.84, roomW = cw - 60;
+    const start = wrap(p.start, Math.min(96, h * 0.09), roomW, h * 0.15);
+    const weekly = wrap(p.weekly, Math.min(96, h * 0.09), roomW, h * 0.15);
+    const time = wrap(p.time, Math.min(56, h * 0.05), roomW, h * 0.12);
+    const total = wrap(p.total, Math.min(170, h * 0.15), jw * 0.92 - 60, JH * 0.6);
+    const card = wrap(p.card, Math.min(80, h * 0.07), cw - 120, h * 0.27);
+    const td = ease(ramp(s, 2.6, 3)), tAlpha = ramp(s, 2.6, 2.8);
+    const amountY = jt + JH * 0.5;
+    const tY = amountY - (1 - td) * h * 0.07, tScale = 1 + 0.15 * (1 - td);
+    const labelY = T + h * 0.1, timeY = T + h * 0.25, cardTop = T + h * 0.03;
+    const startA = 1 - ramp(s, 0.3, 0.6);
+    const weekA = ramp(s, 0.6, 0.9) * (1 - ramp(s, 3.0, 3.25));
+    const timeA = ramp(s, 1.5, 1.8) * (1 - ramp(s, 2.9, 3.15));
+    return { w, h, T, s, jx, jw, JH, jt, jb, lidTop, lidH, level, surface, k, cw, labelY, timeY, tY, tScale, tAlpha, cardTop, startA, weekA, timeA, start, weekly, time, total, card };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      c.save();
+      c.lineJoin = "round";
+      const body = () => { c.beginPath(); c.roundRect(g.jx - g.jw / 2, g.jt, g.jw, g.JH, g.jw * 0.12); };
+      const lid = () => { c.beginPath(); c.roundRect(g.jx - g.jw * 0.4, g.lidTop, g.jw * 0.8, g.lidH, g.lidH * 0.4); };
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE;
+      body(); c.stroke(); lid(); c.stroke();
+      c.fillStyle = col.second; body(); c.fill();
+      if (g.level > 0) {
+        c.save(); body(); c.clip();
+        c.fillStyle = col.accent; c.fillRect(g.jx - g.jw / 2, g.surface, g.jw, g.JH);
+        c.restore();
+      }
+      c.fillStyle = col.third; lid(); c.fill();
+      if (g.timeA > 0) { c.save(); c.globalAlpha *= g.timeA; plate(c, col, p.x, g.timeY, g.time, g.time.pw, g.time.ph, 1); c.restore(); }
+      if (g.tAlpha > 0) { c.save(); c.globalAlpha *= g.tAlpha; plate(c, col, g.jx, g.tY, g.total, g.total.pw, g.total.ph, g.tScale); c.restore(); }
+      if (g.startA > 0) { c.save(); c.globalAlpha *= g.startA; plate(c, col, p.x, g.labelY, g.start, g.start.pw, g.start.ph, 1); c.restore(); }
+      if (g.weekA > 0) { c.save(); c.globalAlpha *= g.weekA; plate(c, col, p.x, g.labelY, g.weekly, g.weekly.pw, g.weekly.ph, 1); c.restore(); }
+      if (g.k > 0) {
+        c.save(); c.translate(p.x, g.cardTop); c.scale(0.3 + 0.7 * g.k, g.k);
+        plate(c, col, 0, g.card.ph / 2, g.card, g.cw, g.card.ph, 1);
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = (a, b, d, e) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, d); y1 = Math.max(y1, e); };
+      const pb = (cx, cy, pw, ph, sc) => { const hw = pw / 2 * sc + EDGE, hh = ph / 2 * sc + EDGE; add(cx - hw, cy - hh, cx + hw, cy + hh); };
+      add(g.jx - g.jw / 2 - EDGE, g.lidTop - EDGE, g.jx + g.jw / 2 + EDGE, g.jb + EDGE);
+      if (g.timeA > 0) pb(p.x, g.timeY, g.time.pw, g.time.ph, 1);
+      if (g.tAlpha > 0) pb(g.jx, g.tY, g.total.pw, g.total.ph, g.tScale);
+      if (g.startA > 0) pb(p.x, g.labelY, g.start.pw, g.start.ph, 1);
+      if (g.weekA > 0) pb(p.x, g.labelY, g.weekly.pw, g.weekly.ph, 1);
+      if (g.k > 0) {
+        const sx = 0.3 + 0.7 * g.k, hw = g.cw * sx / 2 + EDGE;
+        add(p.x - hw, g.cardTop - EDGE, p.x + hw, g.cardTop + g.card.ph * g.k + EDGE);
+      }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return { state: names[Math.round(g.s)], anchors: { jar: [g.jx, g.jt], level: [g.jx, g.surface], label: [p.x, g.labelY], time: [p.x, g.timeY], total: [g.jx, g.tY], card: [p.x, g.cardTop] } };
+    }
+  };
+})();
+```

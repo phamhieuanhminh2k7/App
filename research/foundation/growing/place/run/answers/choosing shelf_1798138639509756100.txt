@@ -1,0 +1,1 @@
+[{"moment": 11, "card": "grey-man-standing", "sound": null}, {"moment": 39, "card": "none", "need": "calendar months passing", "sound": null}, {"moment": 69, "card": "none", "need": "factory building with workers", "sound": null}, {"moment": 98, "card": "grey-light-bulb", "sound": null}]

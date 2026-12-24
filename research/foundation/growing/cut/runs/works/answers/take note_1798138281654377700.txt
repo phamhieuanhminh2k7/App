@@ -1,0 +1,1 @@
+{"part":"sentences","rule":"When a cut runs over its length limit, remove material from the middle of the story and keep the opening setup and the payoff line until the total fits under the limit.","same_as":null,"check":{"sum":["from","to"],"op":"max","value":42}}

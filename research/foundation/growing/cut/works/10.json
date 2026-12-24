@@ -1,0 +1,345 @@
+{
+ "id": "10",
+ "input": {
+  "talk": "talks/10.json",
+  "guest": "Walt Simmons, left the tax office to build tree houses"
+ },
+ "story": "He copied a wrong tree gap, then cut oak that couldn't reach.",
+ "others": [
+  "Wedding venue woman climbs his tree house and orders nine.",
+  "Rival Pugh finishes his jobs after he breaks his wrist.",
+  "Bolting both ends rigid cracks a customer's beam."
+ ],
+ "story_index": 2,
+ "rows": [
+  {
+   "id": "a",
+   "sentence_from": 559,
+   "sentence_to": 562,
+   "begins": "I'd done the",
+   "ends": "Right.",
+   "from": 1671.52,
+   "to": 1684.28,
+   "order": 1,
+   "role": "setup",
+   "who": "both",
+   "first_word": "i'd",
+   "last_word": "right",
+   "number": true,
+   "jump": false,
+   "text": "GUEST: I'd done the whole thing from my own sketch of the garden, and I'd measured the gap between the two trunks, or I'd, uh, I'd written it down. I wrote it down. Two point four metres. HOST: Right."
+  },
+  {
+   "id": "b",
+   "sentence_from": 589,
+   "sentence_to": 589,
+   "begins": "I went out",
+   "ends": "two every time.",
+   "from": 1762.23,
+   "to": 1770.32,
+   "order": 2,
+   "role": "turn",
+   "who": "guest",
+   "first_word": "i",
+   "last_word": "time",
+   "number": true,
+   "jump": true,
+   "text": "GUEST: I went out with the tape, and I measured the gap four times from different ends, and it came out at four point two every time."
+  },
+  {
+   "id": "c",
+   "sentence_from": 581,
+   "sentence_to": 582,
+   "begins": "I rang the",
+   "ends": "the wrong size.",
+   "from": 1736.63,
+   "to": 1748.37,
+   "order": 3,
+   "role": "turn",
+   "who": "guest",
+   "first_word": "i",
+   "last_word": "size",
+   "number": false,
+   "jump": true,
+   "text": "GUEST: I rang the timber yard, and the man there was lovely, but they don't take back cut oak, not at that length. So I had a garage full of boards I'd paid for that were the wrong size."
+  },
+  {
+   "id": "d",
+   "sentence_from": 573,
+   "sentence_to": 573,
+   "begins": "Thirty-seven boards, and",
+   "ends": "what I had.",
+   "from": 1705.59,
+   "to": 1713.94,
+   "order": 4,
+   "role": "payoff",
+   "who": "guest",
+   "first_word": "thirtyseven",
+   "last_word": "had",
+   "number": true,
+   "jump": true,
+   "text": "GUEST: Thirty-seven boards, and it was one thousand, eight hundred and sixty pounds, which at the time was, that was most of what I had."
+  }
+ ],
+ "story_pattern": {
+  "id": "small error big loss",
+  "what": "A minor mistake in a written instruction causes a large, costly failure that could have been prevented."
+ },
+ "row_patterns": [
+  {
+   "id": "unchecked written figure",
+   "what": "A figure is recorded from memory and then relied on as settled, without being checked against the real thing."
+  },
+  {
+   "id": "repeated check mismatch",
+   "what": "Repeated verification against the real thing shows the recorded figure was wrong."
+  },
+  {
+   "id": "refused return loss",
+   "what": "A request to undo the purchase is turned down, so the spent cost stays lost."
+  },
+  {
+   "id": "closing cost tally",
+   "what": "A final concrete count of the consequence ends the piece."
+  }
+ ],
+ "new_patterns": 3,
+ "pieces": [],
+ "notes": [
+  {
+   "text": "You give it away right at the start. He says it was really four point two before the wood has even turned up, so I already know it won't fit and there's nothing left to wait for. Let me find out when the boards arrive.",
+   "row": "a",
+   "part": "sentences",
+   "rule": "Drop any line that reveals the story's outcome before the event itself has played out, so the payoff is delivered only when the event lands on screen.",
+   "same_as": null,
+   "check": null,
+   "round": 1
+  },
+  {
+   "text": "The ending goes limp. The boards don't reach, that's the punch, and then we go back to him explaining he never measured. Stop on the hard fact, ideally the money, not on him looking back at it.",
+   "row": "c",
+   "part": "edges",
+   "rule": "End each cut on the line that states its hardest concrete fact or figure, and drop any reflective or looking-back line that follows it.",
+   "same_as": 6,
+   "check": null,
+   "round": 1
+  },
+  {
+   "text": "The eighteen hundred and sixty pounds flies by in the middle, before I know anything's gone wrong. That's the number that hurts, I want it last.",
+   "row": "b",
+   "part": "order",
+   "rule": "Place a story's largest cost figure as the final line of the cut, after the viewer has seen the problem it caused, never before that problem appears on screen.",
+   "same_as": 6,
+   "check": null,
+   "round": 1
+  },
+  {
+   "text": "You're still telling me too early. He says the boards are the wrong size and only then goes out with the tape, so I'm just waiting for him to catch up with me. Let me find out when he does.",
+   "row": "b",
+   "part": "order",
+   "rule": "Keep the line that shows the act of finding a problem ahead of any line that states what the problem turned out to be.",
+   "same_as": 23,
+   "check": null,
+   "round": 2
+  },
+  {
+   "text": "After four point two he starts explaining himself, checked the drawing, checked my sums, never measured. That's the looking-back bit I moaned about last time, it's just moved to the middle. He measures, it's four point two, get on with it.",
+   "row": "c",
+   "part": "edges",
+   "rule": "When a cut ends on a measured figure, end it on the line that states that figure and drop any self-justifying recap that follows, even when the speaker keeps going.",
+   "same_as": 6,
+   "check": null,
+   "round": 2
+  },
+  {
+   "text": "Money at the end is right, keep that. But it's a touch long at 44 seconds, I'd want it at 42 or under, and the slack is all in that tape measure bit.",
+   "row": "c",
+   "part": "sentences",
+   "rule": "Keep each cut at 42 seconds or under, and when trimming, remove the procedural steps in the middle of the story before any line that sets up the story or delivers its payoff.",
+   "same_as": 22,
+   "check": {
+    "sum": [
+     "from",
+     "to"
+    ],
+    "op": "max",
+    "value": 42
+   },
+   "round": 2
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "rows": [
+    {
+     "id": "a",
+     "sentence_from": 559,
+     "sentence_to": 564,
+     "begins": "I'd done the",
+     "ends": "Four point two.",
+     "from": 1671.52,
+     "to": 1687.47,
+     "order": 1,
+     "role": "hook",
+     "who": "both",
+     "first_word": "i'd",
+     "last_word": "two",
+     "number": true,
+     "jump": false,
+     "text": "GUEST: I'd done the whole thing from my own sketch of the garden, and I'd measured the gap between the two trunks, or I'd, uh, I'd written it down. I wrote it down. Two point four metres. HOST: Right. GUEST: And it was four point two. Four point two."
+    },
+    {
+     "id": "b",
+     "sentence_from": 572,
+     "sentence_to": 576,
+     "begins": "The oak came.",
+     "ends": "didn't reach across.",
+     "from": 1704.48,
+     "to": 1723.69,
+     "order": 2,
+     "role": "turn",
+     "who": "guest",
+     "first_word": "the",
+     "last_word": "across",
+     "number": true,
+     "jump": true,
+     "text": "GUEST: The oak came. Thirty-seven boards, and it was one thousand, eight hundred and sixty pounds, which at the time was, that was most of what I had. And they were all the right length for the first tree, but the second one, they just didn't, they didn't reach. Hm. They didn't reach across."
+    },
+    {
+     "id": "c",
+     "sentence_from": 593,
+     "sentence_to": 593,
+     "begins": "I'd never once",
+     "ends": "the actual gap.",
+     "from": 1777.03,
+     "to": 1780.62,
+     "order": 3,
+     "role": "payoff",
+     "who": "guest",
+     "first_word": "i'd",
+     "last_word": "gap",
+     "number": false,
+     "jump": true,
+     "text": "GUEST: I'd never once gone out there and measured the actual gap."
+    }
+   ],
+   "story": "Walt copies a wrong tree measurement, and £1,860 of oak won't reach.",
+   "approve": false,
+   "notes": [
+    {
+     "text": "You give it away right at the start. He says it was really four point two before the wood has even turned up, so I already know it won't fit and there's nothing left to wait for. Let me find out when the boards arrive.",
+     "row": "a"
+    },
+    {
+     "text": "The ending goes limp. The boards don't reach, that's the punch, and then we go back to him explaining he never measured. Stop on the hard fact, ideally the money, not on him looking back at it.",
+     "row": "c"
+    },
+    {
+     "text": "The eighteen hundred and sixty pounds flies by in the middle, before I know anything's gone wrong. That's the number that hurts, I want it last.",
+     "row": "b"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "rows": [
+    {
+     "id": "a",
+     "sentence_from": 559,
+     "sentence_to": 562,
+     "begins": "I'd done the",
+     "ends": "Right.",
+     "from": 1671.52,
+     "to": 1684.28,
+     "order": 1,
+     "role": "setup",
+     "who": "both",
+     "first_word": "i'd",
+     "last_word": "right",
+     "number": true,
+     "jump": false,
+     "text": "GUEST: I'd done the whole thing from my own sketch of the garden, and I'd measured the gap between the two trunks, or I'd, uh, I'd written it down. I wrote it down. Two point four metres. HOST: Right."
+    },
+    {
+     "id": "b",
+     "sentence_from": 582,
+     "sentence_to": 582,
+     "begins": "I had a",
+     "ends": "the wrong size.",
+     "from": 1743.98,
+     "to": 1748.37,
+     "order": 2,
+     "role": "turn",
+     "who": "guest",
+     "first_word": "i",
+     "last_word": "size",
+     "number": false,
+     "jump": true,
+     "text": "GUEST: I had a garage full of boards I'd paid for that were the wrong size."
+    },
+    {
+     "id": "c",
+     "sentence_from": 589,
+     "sentence_to": 593,
+     "begins": "I went out",
+     "ends": "the actual gap.",
+     "from": 1762.23,
+     "to": 1780.62,
+     "order": 3,
+     "role": "turn",
+     "who": "guest",
+     "first_word": "i",
+     "last_word": "gap",
+     "number": true,
+     "jump": true,
+     "text": "GUEST: I went out with the tape, and I measured the gap four times from different ends, and it came out at four point two every time. Which is, I mean, that's the point. I'd checked the drawing. I'd checked my own sums. I'd never once gone out there and measured the actual gap."
+    },
+    {
+     "id": "d",
+     "sentence_from": 573,
+     "sentence_to": 573,
+     "begins": "Thirty-seven boards, and",
+     "ends": "what I had.",
+     "from": 1705.59,
+     "to": 1713.94,
+     "order": 4,
+     "role": "payoff",
+     "who": "guest",
+     "first_word": "thirtyseven",
+     "last_word": "had",
+     "number": true,
+     "jump": true,
+     "text": "GUEST: Thirty-seven boards, and it was one thousand, eight hundred and sixty pounds, which at the time was, that was most of what I had."
+    }
+   ],
+   "story": "Wrong gap on his drawing leaves £1,860 of oak too short",
+   "approve": false,
+   "notes": [
+    {
+     "text": "You're still telling me too early. He says the boards are the wrong size and only then goes out with the tape, so I'm just waiting for him to catch up with me. Let me find out when he does.",
+     "row": "b"
+    },
+    {
+     "text": "After four point two he starts explaining himself, checked the drawing, checked my sums, never measured. That's the looking-back bit I moaned about last time, it's just moved to the middle. He measures, it's four point two, get on with it.",
+     "row": "c"
+    },
+    {
+     "text": "Money at the end is right, keep that. But it's a touch long at 44 seconds, I'd want it at 42 or under, and the slack is all in that tape measure bit.",
+     "row": "c"
+    }
+   ]
+  }
+ ],
+ "first_faults": [
+  "the cut lasts 54.0 s, it must last 35 to 50 s (pieces: 273-273 = 2.6 s, 277-278 = 3.1 s, 559-566 = 17.2 s, 572-576 = 19.2 s, 591-594 = 11.9 s)",
+  "rule \"Keep each cut to a few long pieces that run on as the speaker said them, rather than many short fragments joined by jumps.\": there are 4 pieces with {'jump': True}, wanted max 3",
+  "rule \"When a cut runs over its length limit, remove material from the middle of the story and keep the opening setup and the payoff line until the total fits under the limit.\": the pieces together last 54.0 s, wanted max 42"
+ ],
+ "seconds_long": 40.9,
+ "dollars": 0.4501,
+ "judge_dollars": 0.0374,
+ "seconds": 136.0,
+ "standin": true,
+ "who": "sonnet"
+}

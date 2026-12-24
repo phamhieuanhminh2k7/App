@@ -1,0 +1,124 @@
+=== shelftag
+KINDS["shelftag"] = (function(){
+  const names = ["tag", "magnified"];
+  const EDGE = 14;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ramp = (s, a, b) => clamp((s - a) / (b - a), 0, 1);
+  const ease = v => v * v * (3 - 2 * v);
+  const lerp = (a, b, v) => a + (b - a) * v;
+  const font = z => "bold " + z + "px Arial";
+  const em = text => Array.from(text).reduce((n, ch) => n + (/[mwMW@%]/.test(ch) ? 0.95 : /[ilIj.,:;'!| ]/.test(ch) ? 0.34 : /[A-Z]/.test(ch) ? 0.74 : 0.62), 0);
+  const wrap = (text, max, room, high) => {
+    const words = String(text == null ? "" : text).split(/\s+/).filter(Boolean);
+    let z = Math.max(40, Math.round(max)), lines;
+    for (;;) {
+      lines = [];
+      for (const word of words) {
+        const last = lines.length - 1, joined = last >= 0 ? lines[last] + " " + word : word;
+        if (last >= 0 && em(joined) * z <= room) lines[last] = joined; else lines.push(word);
+      }
+      if (z <= 40 || (lines.every(t => em(t) * z <= room) && lines.length * z * 1.1 <= high)) break;
+      z = Math.max(40, z - 2);
+    }
+    return { lines, z, wide: Math.max(0, ...lines.map(t => em(t) * z)), high: lines.length * z * 1.1 };
+  };
+  const write = (c, f, x, y) => {
+    c.font = font(f.z); c.textAlign = "center"; c.textBaseline = "middle";
+    f.lines.forEach((t, i) => c.fillText(t, x, y + (i - (f.lines.length - 1) / 2) * f.z * 1.1));
+  };
+  const geo = p => {
+    const w = p.w, h = p.h, s = clamp(p.s, 0, 1);
+    const tagW = w * 0.8, tagH = h * 0.46;
+    const cy = p.y - h * 0.06;
+    const slide = ease(ramp(s, 0, 0.35));
+    const tx = p.x + w * 0.12 * (1 - slide);
+    const tt = cy - tagH / 2;
+    const px0 = tx - tagW / 2 + 104, pw = tagW - 144, py0 = tt + 36, ph = tagH - 72;
+    const hole = { x: tx - tagW / 2 + 60, y: cy, r: 34 };
+
+    const big = wrap(p.big, Math.min(260, ph * 0.36), pw * 0.9, ph * 0.42);
+    const bigY = py0 + ph * 0.24;
+
+    const unit = wrap(p.unit, Math.min(90, ph * 0.14), pw * 0.9, ph * 0.22);
+    const unitX = px0 + pw / 2, unitY = py0 + ph * 0.78;
+
+    const R = Math.min(w, h) * 0.11;
+    const a = ease(ramp(s, 0.3, 1));
+    const lx = lerp(p.x + w * 0.3, unitX, a);
+    const ly = lerp(cy - h * 0.32, unitY, a);
+    const mag = 1 + 1.0 * ease(ramp(s, 0.5, 1));
+    const lensText = wrap(p.unit, Math.max(40, unit.z * mag), R * 1.2, R * 1.0);
+
+    return {
+      s, tx, tt, tagW, tagH, cy, hole, px0, py0, pw, ph,
+      big, bigY, unit, unitX, unitY,
+      lens: { x: lx, y: ly, R, a: ramp(s, 0.3, 0.45), f: lensText }
+    };
+  };
+  return {
+    draw(c, p) {
+      const g = geo(p), col = p.col;
+      c.save();
+      c.setLineDash([]); c.lineJoin = "round"; c.lineCap = "round";
+
+      const tagPath = () => { c.beginPath(); c.roundRect(g.tx - g.tagW / 2, g.tt, g.tagW, g.tagH, 40); };
+      c.strokeStyle = col.paper; c.lineWidth = 2 * EDGE; tagPath(); c.stroke();
+      c.fillStyle = col.accent; tagPath(); c.fill();
+
+      c.fillStyle = col.ground; c.beginPath(); c.arc(g.hole.x, g.hole.y, g.hole.r, 0, Math.PI * 2); c.fill();
+
+      c.fillStyle = col.paper; c.beginPath(); c.roundRect(g.px0, g.py0, g.pw, g.ph, 20); c.fill();
+      c.fillStyle = col.ink;
+      write(c, g.big, g.px0 + g.pw / 2, g.bigY);
+      write(c, g.unit, g.unitX, g.unitY);
+
+      const n = g.lens;
+      if (n.a > 0) {
+        c.save(); c.globalAlpha *= n.a;
+        const d = Math.SQRT1_2;
+        const h0 = { x: n.x + n.R * 0.95 * d, y: n.y + n.R * 0.95 * d };
+        const h1 = { x: n.x + n.R * 1.8 * d, y: n.y + n.R * 1.8 * d };
+        c.strokeStyle = col.paper; c.lineWidth = 36 + 2 * EDGE;
+        c.beginPath(); c.moveTo(h0.x, h0.y); c.lineTo(h1.x, h1.y); c.stroke();
+        c.strokeStyle = col.second; c.lineWidth = 36;
+        c.beginPath(); c.moveTo(h0.x, h0.y); c.lineTo(h1.x, h1.y); c.stroke();
+
+        c.strokeStyle = col.paper; c.lineWidth = 24 + 2 * EDGE;
+        c.beginPath(); c.arc(n.x, n.y, n.R, 0, Math.PI * 2); c.stroke();
+        c.fillStyle = col.paper; c.beginPath(); c.arc(n.x, n.y, n.R, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = col.accent; c.lineWidth = 24;
+        c.beginPath(); c.arc(n.x, n.y, n.R, 0, Math.PI * 2); c.stroke();
+
+        c.save();
+        c.beginPath(); c.arc(n.x, n.y, n.R - 12, 0, Math.PI * 2); c.clip();
+        c.fillStyle = col.ink; write(c, n.f, n.x, n.y);
+        c.restore();
+        c.restore();
+      }
+      c.restore();
+    },
+    box(p) {
+      const g = geo(p);
+      let x0 = g.tx - g.tagW / 2 - EDGE, y0 = g.tt - EDGE, x1 = g.tx + g.tagW / 2 + EDGE, y1 = g.tt + g.tagH + EDGE;
+      const n = g.lens;
+      if (n.a > 0) {
+        const ext = n.R * 1.27 + 18 + EDGE;
+        x0 = Math.min(x0, n.x - ext); y0 = Math.min(y0, n.y - ext);
+        x1 = Math.max(x1, n.x + ext); y1 = Math.max(y1, n.y + ext);
+      }
+      return [x0, y0, x1, y1];
+    },
+    report(p) {
+      const g = geo(p);
+      return {
+        state: names[Math.round(clamp(p.s, 0, 1))],
+        anchors: {
+          tag: [g.tx, g.tt + g.tagH / 2],
+          price: [g.px0 + g.pw / 2, g.bigY],
+          unit: [g.unitX, g.unitY],
+          magnifier: [g.lens.x, g.lens.y]
+        }
+      };
+    }
+  };
+})();

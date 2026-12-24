@@ -1,0 +1,347 @@
+{
+ "id": "2",
+ "input": {
+  "id": "2",
+  "title": "The email that eats your day",
+  "script": "You open your computer to do one thing. Then you see the email. A normal office worker looks at the inbox seventy times a day. Each look takes seconds, but the way back takes minutes. Your brain has to find the place where it stopped. People believe that a fast answer looks like hard work. It only looks busy. One man closed his inbox until noon. For a week his colleagues were angry. Then they stopped asking small questions, and answered them themselves. His real work was done by lunch. The inbox is a list of what other people want."
+ },
+ "rows": [
+  {
+   "moment": 21,
+   "word": "seventy",
+   "card": "counting-number",
+   "from_word": 21,
+   "to_word": 24,
+   "place": "middle",
+   "size": 0.7,
+   "sound": "sound-page-turn",
+   "section": "marks",
+   "from": 7.31,
+   "to": 8.63,
+   "sentence": 3,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "a"
+  },
+  {
+   "moment": 36,
+   "word": "brain",
+   "card": "clay-brain",
+   "from_word": 35,
+   "to_word": 44,
+   "place": "middle",
+   "size": 0.6,
+   "sound": null,
+   "section": "objects",
+   "from": 12.84,
+   "to": 15.99,
+   "sentence": 5,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "b"
+  },
+  {
+   "moment": 60,
+   "word": "man",
+   "card": "grey-man-standing",
+   "from_word": 59,
+   "to_word": 65,
+   "place": "middle-left",
+   "size": 0.5,
+   "sound": null,
+   "section": "objects",
+   "from": 21.75,
+   "to": 23.96,
+   "sentence": 8,
+   "last_sentence": false,
+   "until_sentence_end": true,
+   "column": "left",
+   "id": "c"
+  },
+  {
+   "moment": 92,
+   "word": "is",
+   "card": "grey-light-bulb",
+   "from_word": 90,
+   "to_word": 99,
+   "place": "middle",
+   "size": 0.75,
+   "sound": null,
+   "section": "objects",
+   "from": 34.28,
+   "to": 37.26,
+   "sentence": 12,
+   "last_sentence": true,
+   "until_sentence_end": true,
+   "column": "middle",
+   "id": "d"
+  }
+ ],
+ "pieces": [
+  {
+   "id": "counting-number",
+   "card": {
+    "what": "a number that counts and stops on its word"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "clay-brain",
+   "card": {
+    "what": "a grey clay brain"
+   },
+   "file": null,
+   "new": true
+  },
+  {
+   "id": "grey-man-standing",
+   "card": {
+    "what": "a grey clay man who stands, full figure"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "grey-light-bulb",
+   "card": {
+    "what": "a white clay light bulb with rays"
+   },
+   "file": null,
+   "new": false
+  },
+  {
+   "id": "sound-page-turn",
+   "card": {
+    "what": "a page of paper turned"
+   },
+   "file": null,
+   "new": false
+  }
+ ],
+ "notes": [
+  {
+   "text": "Why is the man standing in the middle? Put him over on the left side of the picture.",
+   "row": "c",
+   "part": "placing",
+   "rule": "The grey-man-standing card is placed in the left column of the picture, never in the middle or on the right.",
+   "check": {
+    "field": "column",
+    "op": "equals",
+    "value": "left",
+    "where": {
+     "card": "grey-man-standing"
+    }
+   },
+   "round": 1
+  }
+ ],
+ "dollars": 0.0912,
+ "money": {
+  "sonnet": 0.0514,
+  "judge": 0.0393,
+  "take": 0.0006
+ },
+ "seconds": 11,
+ "clock": 28,
+ "standin": true,
+ "who": "sonnet",
+ "taken": [
+  {
+   "part": "placing",
+   "rule": "The grey-man-standing card is placed in the left column of the picture, never in the middle or on the right.",
+   "check": {
+    "field": "column",
+    "op": "equals",
+    "value": "left",
+    "where": {
+     "card": "grey-man-standing"
+    }
+   },
+   "same": null,
+   "replaces": [],
+   "check_left": [],
+   "id": "r2a",
+   "note": "Why is the man standing in the middle? Put him over on the left side of the picture.",
+   "row": "c",
+   "round": 1,
+   "first_try": true
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "approve": false,
+   "breaks": [
+    "T9"
+   ],
+   "notes": [
+    {
+     "text": "Why is the man standing in the middle? Put him over on the left side of the picture.",
+     "row": "c"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "approve": true,
+   "breaks": [],
+   "notes": []
+  }
+ ],
+ "first_faults": [],
+ "left": [],
+ "versions": [
+  [
+   {
+    "moment": 21,
+    "card": "counting-number",
+    "from_word": 21,
+    "to_word": 24,
+    "place": "middle",
+    "size": 0.7,
+    "sound": "sound-page-turn",
+    "section": "marks",
+    "from": 7.31,
+    "to": 8.63,
+    "word": "seventy",
+    "sentence": 3,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "a"
+   },
+   {
+    "moment": 36,
+    "card": "clay-brain",
+    "from_word": 35,
+    "to_word": 44,
+    "place": "middle",
+    "size": 0.6,
+    "sound": null,
+    "section": "objects",
+    "from": 12.84,
+    "to": 15.99,
+    "word": "brain",
+    "sentence": 5,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "b"
+   },
+   {
+    "moment": 60,
+    "card": "grey-man-standing",
+    "from_word": 59,
+    "to_word": 65,
+    "place": "middle",
+    "size": 0.5,
+    "sound": null,
+    "section": "objects",
+    "from": 21.75,
+    "to": 23.96,
+    "word": "man",
+    "sentence": 8,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "c"
+   },
+   {
+    "moment": 92,
+    "card": "grey-light-bulb",
+    "from_word": 90,
+    "to_word": 99,
+    "place": "middle",
+    "size": 0.75,
+    "sound": null,
+    "section": "objects",
+    "from": 34.28,
+    "to": 37.26,
+    "word": "is",
+    "sentence": 12,
+    "last_sentence": true,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "d"
+   }
+  ],
+  [
+   {
+    "moment": 21,
+    "word": "seventy",
+    "card": "counting-number",
+    "from_word": 21,
+    "to_word": 24,
+    "place": "middle",
+    "size": 0.7,
+    "sound": "sound-page-turn",
+    "section": "marks",
+    "from": 7.31,
+    "to": 8.63,
+    "sentence": 3,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "a"
+   },
+   {
+    "moment": 36,
+    "word": "brain",
+    "card": "clay-brain",
+    "from_word": 35,
+    "to_word": 44,
+    "place": "middle",
+    "size": 0.6,
+    "sound": null,
+    "section": "objects",
+    "from": 12.84,
+    "to": 15.99,
+    "sentence": 5,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "b"
+   },
+   {
+    "moment": 60,
+    "word": "man",
+    "card": "grey-man-standing",
+    "from_word": 59,
+    "to_word": 65,
+    "place": "middle-left",
+    "size": 0.5,
+    "sound": null,
+    "section": "objects",
+    "from": 21.75,
+    "to": 23.96,
+    "sentence": 8,
+    "last_sentence": false,
+    "until_sentence_end": true,
+    "column": "left",
+    "id": "c"
+   },
+   {
+    "moment": 92,
+    "word": "is",
+    "card": "grey-light-bulb",
+    "from_word": 90,
+    "to_word": 99,
+    "place": "middle",
+    "size": 0.75,
+    "sound": null,
+    "section": "objects",
+    "from": 34.28,
+    "to": 37.26,
+    "sentence": 12,
+    "last_sentence": true,
+    "until_sentence_end": true,
+    "column": "middle",
+    "id": "d"
+   }
+  ]
+ ],
+ "coverage_shelf": 0.75
+}

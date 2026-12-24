@@ -1,0 +1,10 @@
+families ['jar', 'card', 'bill', 'thing', 'row', 'pair', 'block', 'calendar'] from 15 $0.045 []
+   jar ['DATA', 'DATA'] -> [] $0.139
+   card [] -> [] $0.068
+   bill ['CONTRAST', 'CONTRAST'] -> [] $0.119
+   thing ['TEXTOVER', 'DATA', 'TEXTOVER', 'DATA'] -> ['SMALL', 'SMALL'] $0.303
+   row ['DATA'] -> [] $0.256
+   pair ['DATA', 'DATA'] -> ['DATA', 'DATA'] $0.166
+   block [] -> [] $0.053
+   calendar ['TEXTOVER'] -> [] $0.117
+tidied for $1.267

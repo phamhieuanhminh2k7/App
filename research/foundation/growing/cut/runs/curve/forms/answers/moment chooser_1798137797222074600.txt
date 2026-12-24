@@ -1,0 +1,1 @@
+{"story":"Untested sauna door froze shut, trapping four overheating guests.","why":"Speaker's untested exit nearly trapped four guests overheating; greatest real human cost.","ranges":[[66,139]]}

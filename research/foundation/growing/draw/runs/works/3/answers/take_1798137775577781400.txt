@@ -1,0 +1,1 @@
+{"part":"inputs","rule":"Keep the words written on every piece short, using as few words as possible.","check":null,"already":true}

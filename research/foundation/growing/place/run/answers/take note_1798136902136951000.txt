@@ -1,0 +1,1 @@
+{"part": "timing", "rule": "A card laid on a word stays on screen until the end of the sentence that contains that word, and does not leave earlier.", "check": {"field": "until_sentence_end", "op": "equals", "value": true}, "same": null, "replaces": []}
