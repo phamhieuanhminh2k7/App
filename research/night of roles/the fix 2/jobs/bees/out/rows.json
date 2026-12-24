@@ -1,0 +1,1060 @@
+{
+ "video": "bees",
+ "frame": [
+  1080,
+  1920
+ ],
+ "length": 31.32,
+ "rows": [
+  {
+   "id": "i1",
+   "name": "the background",
+   "kind": "background",
+   "what": "",
+   "seat": "the stage",
+   "things": [
+    "ground_1",
+    "ground_2",
+    "ground_3",
+    "ground_4",
+    "ground_5",
+    "ground_6",
+    "ground_7",
+    "ground_8",
+    "ground_9",
+    "ground_10",
+    "ground_11",
+    "ground_12",
+    "ground_13",
+    "ground_14",
+    "ground_15",
+    "ground_16",
+    "ground_17",
+    "ground_18",
+    "ground_19",
+    "ground_20"
+   ],
+   "born": 0,
+   "gone": 31.32,
+   "box": [
+    0,
+    0,
+    1080,
+    1920
+   ],
+   "colours": [
+    "#b9431a"
+   ],
+   "colour": "red",
+   "place": "middle, huge",
+   "texts": [],
+   "states": [],
+   "words": [
+    0,
+    76
+   ]
+  },
+  {
+   "id": "i2",
+   "name": "words on screen: ONE SPOONFUL",
+   "kind": "words",
+   "what": "",
+   "seat": "words voice (call 1)",
+   "things": [
+    "word1_0",
+    "word1_1"
+   ],
+   "born": 0.05,
+   "gone": 0.87,
+   "box": [
+    90,
+    1266,
+    950,
+    1379
+   ],
+   "colours": [
+    "#ffd04a",
+    "#fbf0dc"
+   ],
+   "colour": "yellow",
+   "place": "bottom, medium",
+   "texts": [
+    "ONE",
+    "SPOONFUL"
+   ],
+   "states": [],
+   "words": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "i3",
+   "name": "words on screen: OF HONEY LOOKS LIKE NOTHING.",
+   "kind": "words",
+   "what": "",
+   "seat": "words voice (call 2)",
+   "things": [
+    "word2_2",
+    "word2_3",
+    "word2_4",
+    "word2_5",
+    "word2_6"
+   ],
+   "born": 0.85,
+   "gone": 3.09,
+   "box": [
+    93,
+    1225,
+    947,
+    1420
+   ],
+   "colours": [
+    "#fbf0dc",
+    "#ffd04a"
+   ],
+   "colour": "white",
+   "place": "bottom, medium",
+   "texts": [
+    "OF",
+    "HONEY",
+    "LOOKS",
+    "LIKE",
+    "NOTHING."
+   ],
+   "states": [],
+   "words": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "i4",
+   "name": "words on screen: BUT THAT SPOONFUL",
+   "kind": "words",
+   "what": "",
+   "seat": "words voice (call 3)",
+   "things": [
+    "word3_7",
+    "word3_8",
+    "word3_9"
+   ],
+   "born": 3.07,
+   "gone": 4.13,
+   "box": [
+    90,
+    1282,
+    950,
+    1363
+   ],
+   "colours": [
+    "#fbf0dc",
+    "#ffd04a"
+   ],
+   "colour": "white",
+   "place": "bottom, small",
+   "texts": [
+    "BUT",
+    "THAT",
+    "SPOONFUL"
+   ],
+   "states": [],
+   "words": [
+    7,
+    9
+   ]
+  },
+  {
+   "id": "i5",
+   "name": "words on screen: TOOK TWELVE",
+   "kind": "words",
+   "what": "",
+   "seat": "words voice (call 4)",
+   "things": [
+    "word4_10",
+    "word4_11"
+   ],
+   "born": 4.11,
+   "gone": 4.83,
+   "box": [
+    90,
+    1259,
+    963,
+    1386
+   ],
+   "colours": [
+    "#fbf0dc",
+    "#ffd04a"
+   ],
+   "colour": "white",
+   "place": "bottom, medium",
+   "texts": [
+    "TOOK",
+    "TWELVE"
+   ],
+   "states": [],
+   "words": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "i6",
+   "name": "words on screen: BEES THEIR WHOLE LIVES.",
+   "kind": "words",
+   "what": "",
+   "seat": "words voice (call 5)",
+   "things": [
+    "word5_12",
+    "word5_13",
+    "word5_14",
+    "word5_15"
+   ],
+   "born": 4.81,
+   "gone": 6.75,
+   "box": [
+    90,
+    1290,
+    950,
+    1355
+   ],
+   "colours": [
+    "#fbf0dc",
+    "#ffd04a"
+   ],
+   "colour": "white",
+   "place": "bottom, small",
+   "texts": [
+    "BEES",
+    "THEIR",
+    "WHOLE",
+    "LIVES."
+   ],
+   "states": [],
+   "words": [
+    12,
+    15
+   ]
+  },
+  {
+   "id": "i7",
+   "name": "words on screen: EACH BEE MAKES ONE TWELFTH",
+   "kind": "words",
+   "what": "",
+   "seat": "words voice (call 6)",
+   "things": [
+    "word6_16",
+    "word6_17",
+    "word6_18",
+    "word6_19",
+    "word6_20"
+   ],
+   "born": 6.74,
+   "gone": 8.33,
+   "box": [
+    181,
+    1225,
+    859,
+    1420
+   ],
+   "colours": [
+    "#fbf0dc",
+    "#ffd04a"
+   ],
+   "colour": "white",
+   "place": "bottom, medium",
+   "texts": [
+    "EACH",
+    "BEE",
+    "MAKES",
+    "ONE",
+    "TWELFTH"
+   ],
+   "states": [],
+   "words": [
+    16,
+    20
+   ]
+  },
+  {
+   "id": "i8",
+   "name": "words on screen: OF A TEASPOON,",
+   "kind": "words",
+   "what": "",
+   "seat": "words voice (call 7)",
+   "things": [
+    "word7_21",
+    "word7_22",
+    "word7_23"
+   ],
+   "born": 8.31,
+   "gone": 9.43,
+   "box": [
+    90,
+    1270,
+    950,
+    1375
+   ],
+   "colours": [
+    "#fbf0dc",
+    "#ffd04a"
+   ],
+   "colour": "white",
+   "place": "bottom, medium",
+   "texts": [
+    "OF",
+    "A",
+    "TEASPOON,"
+   ],
+   "states": [],
+   "words": [
+    21,
+    23
+   ]
+  },
+  {
+   "id": "i9",
+   "name": "words on screen: THEN SHE DIES.",
+   "kind": "words",
+   "what": "",
+   "seat": "words voice (call 8)",
+   "things": [
+    "word8_24",
+    "word8_25",
+    "word8_26"
+   ],
+   "born": 9.41,
+   "gone": 10.85,
+   "box": [
+    90,
+    1267,
+    950,
+    1378
+   ],
+   "colours": [
+    "#fbf0dc",
+    "#ffd04a"
+   ],
+   "colour": "white",
+   "place": "bottom, medium",
+   "texts": [
+    "THEN",
+    "SHE",
+    "DIES."
+   ],
+   "states": [],
+   "words": [
+    24,
+    26
+   ]
+  },
+  {
+   "id": "i10",
+   "name": "words on screen: NOW PICTURE A FULL JAR.",
+   "kind": "words",
+   "what": "",
+   "seat": "words voice (call 9)",
+   "things": [
+    "word9_27",
+    "word9_28",
+    "word9_29",
+    "word9_30",
+    "word9_31"
+   ],
+   "born": 10.83,
+   "gone": 12.8,
+   "box": [
+    238,
+    1225,
+    802,
+    1420
+   ],
+   "colours": [
+    "#fbf0dc",
+    "#ffd04a"
+   ],
+   "colour": "white",
+   "place": "bottom, medium",
+   "texts": [
+    "NOW",
+    "PICTURE",
+    "A",
+    "FULL",
+    "JAR."
+   ],
+   "states": [],
+   "words": [
+    27,
+    31
+   ]
+  },
+  {
+   "id": "i11",
+   "name": "words on screen: TO FILL IT,",
+   "kind": "words",
+   "what": "",
+   "seat": "words voice (call 10)",
+   "things": [
+    "word10_32",
+    "word10_33",
+    "word10_34"
+   ],
+   "born": 12.78,
+   "gone": 13.74,
+   "box": [
+    138,
+    1245,
+    902,
+    1400
+   ],
+   "colours": [
+    "#fbf0dc",
+    "#ffd04a"
+   ],
+   "colour": "white",
+   "place": "bottom, medium",
+   "texts": [
+    "TO",
+    "FILL",
+    "IT,"
+   ],
+   "states": [],
+   "words": [
+    32,
+    34
+   ]
+  },
+  {
+   "id": "i12",
+   "name": "words on screen: THE HIVE FLIES FIFTY-FIVE",
+   "kind": "words",
+   "what": "",
+   "seat": "words voice (call 11)",
+   "things": [
+    "word11_35",
+    "word11_36",
+    "word11_37",
+    "word11_38"
+   ],
+   "born": 13.72,
+   "gone": 15.18,
+   "box": [
+    228,
+    1225,
+    812,
+    1420
+   ],
+   "colours": [
+    "#fbf0dc",
+    "#ffd04a"
+   ],
+   "colour": "white",
+   "place": "bottom, medium",
+   "texts": [
+    "THE",
+    "HIVE",
+    "FLIES",
+    "FIFTY-FIVE"
+   ],
+   "states": [],
+   "words": [
+    35,
+    38
+   ]
+  },
+  {
+   "id": "i13",
+   "name": "words on screen: THOUSAND MILES.",
+   "kind": "words",
+   "what": "",
+   "seat": "words voice (call 12)",
+   "things": [
+    "word12_39",
+    "word12_40"
+   ],
+   "born": 15.16,
+   "gone": 16.63,
+   "box": [
+    90,
+    1276,
+    950,
+    1369
+   ],
+   "colours": [
+    "#ffd04a",
+    "#fbf0dc"
+   ],
+   "colour": "yellow",
+   "place": "bottom, small",
+   "texts": [
+    "THOUSAND",
+    "MILES."
+   ],
+   "states": [],
+   "words": [
+    39,
+    40
+   ]
+  },
+  {
+   "id": "i14",
+   "name": "words on screen: THAT IS TWICE",
+   "kind": "words",
+   "what": "",
+   "seat": "words voice (call 13)",
+   "things": [
+    "word13_41",
+    "word13_42",
+    "word13_43"
+   ],
+   "born": 16.61,
+   "gone": 17.46,
+   "box": [
+    90,
+    1263,
+    960,
+    1382
+   ],
+   "colours": [
+    "#fbf0dc",
+    "#ffd04a"
+   ],
+   "colour": "white",
+   "place": "bottom, medium",
+   "texts": [
+    "THAT",
+    "IS",
+    "TWICE"
+   ],
+   "states": [],
+   "words": [
+    41,
+    43
+   ]
+  },
+  {
+   "id": "i15",
+   "name": "words on screen: AROUND THE EARTH.",
+   "kind": "words",
+   "what": "",
+   "seat": "words voice (call 14)",
+   "things": [
+    "word14_44",
+    "word14_45",
+    "word14_46"
+   ],
+   "born": 17.44,
+   "gone": 19.03,
+   "box": [
+    90,
+    1281,
+    950,
+    1364
+   ],
+   "colours": [
+    "#fbf0dc",
+    "#ffd04a"
+   ],
+   "colour": "white",
+   "place": "bottom, small",
+   "texts": [
+    "AROUND",
+    "THE",
+    "EARTH."
+   ],
+   "states": [],
+   "words": [
+    44,
+    46
+   ]
+  },
+  {
+   "id": "i16",
+   "name": "words on screen: THEY VISIT TWO MILLION FLOWERS.",
+   "kind": "words",
+   "what": "",
+   "seat": "words voice (call 15)",
+   "things": [
+    "word15_47",
+    "word15_48",
+    "word15_49",
+    "word15_50",
+    "word15_51"
+   ],
+   "born": 19.01,
+   "gone": 21.41,
+   "box": [
+    90,
+    1235,
+    950,
+    1410
+   ],
+   "colours": [
+    "#fbf0dc",
+    "#ffd04a"
+   ],
+   "colour": "white",
+   "place": "bottom, medium",
+   "texts": [
+    "THEY",
+    "VISIT",
+    "TWO",
+    "MILLION",
+    "FLOWERS."
+   ],
+   "states": [],
+   "words": [
+    47,
+    51
+   ]
+  },
+  {
+   "id": "i17",
+   "name": "words on screen: AND NOT ONE OF THOSE",
+   "kind": "words",
+   "what": "",
+   "seat": "words voice (call 16)",
+   "things": [
+    "word16_52",
+    "word16_53",
+    "word16_54",
+    "word16_55",
+    "word16_56"
+   ],
+   "born": 21.39,
+   "gone": 22.67,
+   "box": [
+    242,
+    1225,
+    805,
+    1422
+   ],
+   "colours": [
+    "#fbf0dc",
+    "#ffd04a"
+   ],
+   "colour": "white",
+   "place": "bottom, medium",
+   "texts": [
+    "AND",
+    "NOT",
+    "ONE",
+    "OF",
+    "THOSE"
+   ],
+   "states": [],
+   "words": [
+    52,
+    56
+   ]
+  },
+  {
+   "id": "i18",
+   "name": "words on screen: BEES WILL EVER",
+   "kind": "words",
+   "what": "",
+   "seat": "words voice (call 17)",
+   "things": [
+    "word17_57",
+    "word17_58",
+    "word17_59"
+   ],
+   "born": 22.65,
+   "gone": 23.55,
+   "box": [
+    90,
+    1267,
+    957,
+    1378
+   ],
+   "colours": [
+    "#fbf0dc",
+    "#ffd04a"
+   ],
+   "colour": "white",
+   "place": "bottom, medium",
+   "texts": [
+    "BEES",
+    "WILL",
+    "EVER"
+   ],
+   "states": [],
+   "words": [
+    57,
+    59
+   ]
+  },
+  {
+   "id": "i19",
+   "name": "words on screen: SEE THE JAR FULL.",
+   "kind": "words",
+   "what": "",
+   "seat": "words voice (call 18)",
+   "things": [
+    "word18_60",
+    "word18_61",
+    "word18_62",
+    "word18_63"
+   ],
+   "born": 23.54,
+   "gone": 25.16,
+   "box": [
+    90,
+    1274,
+    950,
+    1371
+   ],
+   "colours": [
+    "#fbf0dc",
+    "#ffd04a"
+   ],
+   "colour": "white",
+   "place": "bottom, medium",
+   "texts": [
+    "SEE",
+    "THE",
+    "JAR",
+    "FULL."
+   ],
+   "states": [],
+   "words": [
+    60,
+    63
+   ]
+  },
+  {
+   "id": "i20",
+   "name": "words on screen: SO IF YOUR WORK FEELS TINY TODAY, REMEMBER:",
+   "kind": "words",
+   "what": "",
+   "seat": "words voice (call 19)",
+   "things": [
+    "word19_64",
+    "word19_65",
+    "word19_66",
+    "word19_67",
+    "word19_68",
+    "word19_69",
+    "word19_70",
+    "word19_71"
+   ],
+   "born": 25.14,
+   "gone": 28.48,
+   "box": [
+    90,
+    347,
+    950,
+    723
+   ],
+   "colours": [
+    "#fbf0dc",
+    "#ffd04a"
+   ],
+   "colour": "white",
+   "place": "top, big",
+   "texts": [
+    "SO",
+    "IF",
+    "YOUR",
+    "WORK",
+    "FEELS",
+    "TINY"
+   ],
+   "states": [],
+   "words": [
+    64,
+    71
+   ]
+  },
+  {
+   "id": "i21",
+   "name": "words on screen: YOU MIGHT BE ONE BEE.",
+   "kind": "words",
+   "what": "",
+   "seat": "words voice (call 20)",
+   "things": [
+    "word20_72",
+    "word20_73",
+    "word20_74",
+    "word20_75",
+    "word20_76"
+   ],
+   "born": 28.46,
+   "gone": 31.32,
+   "box": [
+    90,
+    388,
+    950,
+    682
+   ],
+   "colours": [
+    "#fbf0dc",
+    "#ffd04a"
+   ],
+   "colour": "white",
+   "place": "top, medium",
+   "texts": [
+    "YOU",
+    "MIGHT",
+    "BE",
+    "ONE",
+    "BEE."
+   ],
+   "states": [],
+   "words": [
+    72,
+    76
+   ]
+  },
+  {
+   "id": "i22",
+   "name": "drawing of the spoon",
+   "kind": "drawing",
+   "what": "one large spoon seen from the side, its bowl holding honey",
+   "seat": "drawer (call 1)",
+   "things": [
+    "spoon"
+   ],
+   "born": 0,
+   "gone": 10.73,
+   "box": [
+    158,
+    638,
+    949,
+    936
+   ],
+   "colours": [
+    "#ff9e6b",
+    "#fbf0dc",
+    "#2a140c",
+    "#ffd04a"
+   ],
+   "colour": "gold",
+   "place": "middle, medium",
+   "texts": [],
+   "states": [
+    {
+     "at": 4.3,
+     "word": "took",
+     "i": 10
+    },
+    {
+     "at": 6.9,
+     "word": "Each",
+     "i": 16
+    },
+    {
+     "at": 9.8,
+     "word": "she",
+     "i": 25
+    }
+   ],
+   "words": [
+    0,
+    26
+   ]
+  },
+  {
+   "id": "i23",
+   "name": "drawing of the jar",
+   "kind": "drawing",
+   "what": "one big round glass honey jar, lid off, front view",
+   "seat": "drawer (call 2)",
+   "things": [
+    "jar"
+   ],
+   "born": 10.73,
+   "gone": 13.63,
+   "box": [
+    230,
+    424,
+    850,
+    1080
+   ],
+   "colours": [
+    "#ffd04a",
+    "#fbf0dc",
+    "#ff9e6b",
+    "#2a140c"
+   ],
+   "colour": "yellow",
+   "place": "middle, big",
+   "texts": [],
+   "states": [
+    {
+     "at": 11.6,
+     "word": "full",
+     "i": 30
+    },
+    {
+     "at": 12.9,
+     "word": "To",
+     "i": 32
+    }
+   ],
+   "words": [
+    26,
+    34
+   ]
+  },
+  {
+   "id": "i24",
+   "name": "drawing of the globe",
+   "kind": "drawing",
+   "what": "large round Earth with simple land shapes and one small bee",
+   "seat": "drawer (call 3)",
+   "things": [
+    "globe"
+   ],
+   "born": 13.63,
+   "gone": 18.9,
+   "box": [
+    179,
+    470,
+    901,
+    1020
+   ],
+   "colours": [
+    "#2e7d6b",
+    "#ff9e6b",
+    "#ffd04a",
+    "#2a140c",
+    "#fbf0dc"
+   ],
+   "colour": "teal",
+   "place": "middle, big",
+   "texts": [],
+   "states": [
+    {
+     "at": 14.5,
+     "word": "flies",
+     "i": 37
+    },
+    {
+     "at": 17,
+     "word": "is",
+     "i": 42
+    }
+   ],
+   "words": [
+    34,
+    46
+   ]
+  },
+  {
+   "id": "i25",
+   "name": "drawing of the flowers",
+   "kind": "drawing",
+   "what": "simple round-petalled flowers with one small bee visiting",
+   "seat": "drawer (call 4)",
+   "things": [
+    "flowers"
+   ],
+   "born": 18.9,
+   "gone": 21.3,
+   "box": [
+    114,
+    331,
+    962,
+    1162
+   ],
+   "colours": [
+    "#fbf0dc",
+    "#2e7d6b",
+    "#ff9e6b",
+    "#ffd04a",
+    "#2a140c"
+   ],
+   "colour": "white",
+   "place": "middle, big",
+   "texts": [],
+   "states": [
+    {
+     "at": 19.8,
+     "word": "two",
+     "i": 49
+    }
+   ],
+   "words": [
+    46,
+    51
+   ]
+  },
+  {
+   "id": "i26",
+   "name": "drawing of the jar",
+   "kind": "drawing",
+   "what": "one big round glass honey jar, lid off, front view",
+   "seat": "drawer (call 5)",
+   "things": [
+    "jar_2"
+   ],
+   "born": 21.3,
+   "gone": 25.03,
+   "box": [
+    196,
+    424,
+    959,
+    1140
+   ],
+   "colours": [
+    "#ffd04a",
+    "#fbf0dc",
+    "#ff9e6b",
+    "#2a140c"
+   ],
+   "colour": "yellow",
+   "place": "middle, big",
+   "texts": [],
+   "states": [
+    {
+     "at": 24.2,
+     "word": "full.",
+     "i": 63
+    }
+   ],
+   "words": [
+    51,
+    63
+   ]
+  },
+  {
+   "id": "i27",
+   "name": "drawing of the comb",
+   "kind": "drawing",
+   "what": "big honeycomb of about nineteen six-sided cells, one bee at its centre",
+   "seat": "drawer (call 6)",
+   "things": [
+    "comb"
+   ],
+   "born": 25.03,
+   "gone": 31.32,
+   "box": [
+    251,
+    859,
+    829,
+    1391
+   ],
+   "colours": [
+    "#ff9e6b",
+    "#ffd04a",
+    "#2a140c",
+    "#fbf0dc"
+   ],
+   "colour": "gold",
+   "place": "middle, medium",
+   "texts": [],
+   "states": [
+    {
+     "at": 29.1,
+     "word": "be",
+     "i": 74
+    }
+   ],
+   "words": [
+    63,
+    76
+   ]
+  }
+ ]
+}

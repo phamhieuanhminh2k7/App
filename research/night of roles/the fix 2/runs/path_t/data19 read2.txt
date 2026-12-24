@@ -1,0 +1,1 @@
+{"changes": [{"kind": "speed", "items": ["i22", "i24", "i26", "i28", "i30", "i42"], "how": "slower", "amount": "little", "when": "whole", "word": null, "old": null, "text": null}], "assumed": "Smoother means the moving pieces at the scene changes should move more slowly."}

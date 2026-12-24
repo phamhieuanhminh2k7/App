@@ -73,13 +73,14 @@
    "place": "low",
    "ground": "green",
    "beside": [],
-   "speed": "normal"
+   "speed": "snap"
   },
   {
    "at": 306,
    "knobs": {
     "grow": 2
-   }
+   },
+   "speed": "snap"
   },
   {
    "at": 373,
@@ -219,6 +220,11 @@
    "until": 217,
    "word": "NOTHING",
    "colour": "#D9301A"
+  },
+  {
+   "do": "hit",
+   "at": 352,
+   "until": 374
   }
  ],
  "seed_scale": 0.625,

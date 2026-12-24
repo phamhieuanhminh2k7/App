@@ -25,7 +25,12 @@ var FLOOR = (function () {
     }
     return v;
   }
-  const props = (th, t) => { const p = {}; for (const k in th.p) p[k] = value(th.p[k], t); return p; };
+  const warped = (w, t) => {                        // a note slowed or hurried this stretch of a thing's own time
+    const { a, b, f } = w, e = a + (b - a) * f; if (t <= a) return t;
+    if (f >= 1) { if (t <= e) return a + (t - a) / f; const z = e + (b - a) * f; return t >= z ? t : b + (z - b) * (t - e) / (z - e); }
+    return t <= e ? a + (t - a) / f : t <= b ? b : t;
+  };
+  const props = (th, t) => { if (th.warp) for (const w of th.warp) t = warped(w, t); const p = {}; for (const k in th.p) p[k] = value(th.p[k], t); return p; };
   function set(th, k, v, t, d, e) {
     if (t > th.born + 0.01) th.events.push({ t: +t.toFixed(2), by: CUR.n, key: k });
     if (!th.p[k]) { th.p[k] = [{ t: -1, v: (k === "a" || k === "scale") ? 1 : v, d: 0, e: "linear" }]; if (t <= th.born) { th.p[k][0].v = v; return; } }
@@ -219,18 +224,19 @@ var FLOOR = (function () {
     for (const f of data.fixes || []) { try { applyFix(f); } catch (e) { FAULTS.push("fix " + f.op + ": " + e.message); } }
     window.__rows = () => [...T.values()].map(th => {
       const end = Math.min(th.gone, data.length), times = []; for (let t = th.born; t <= end + 1e-6; t += 0.25) times.push(t); times.push(Math.max(th.born, end - 0.3));
-      let box = null, mid = null, texts = [], cols = new Set(), size = 0, seen = 0, first = null, last = null;
+      let box = null, mid = null, texts = [], cols = new Set(), size = 0, seen = 0, first = null, last = null; const parts = new Map();
       for (const t of times) {
         const v = visible(t).find(x => x.th === th); if (!v) continue;
         let b; try { b = boxOf(c, th, v.p, t); } catch (e) { continue; }
         if (first == null) first = t; last = t; seen++;
+        const K = KINDS[th.kind]; if (K && K.parts) for (const q of K.parts(v.p, kit)) { const e = parts.get(q.key) || parts.set(q.key, { key: q.key, name: q.name, colour: q.colour, from: t, to: t }).get(q.key); e.to = t; }
         box = box ? [Math.min(box[0], b[0]), Math.min(box[1], b[1]), Math.max(box[2], b[2]), Math.max(box[3], b[3])] : b.slice();
         if (!mid && t >= th.born + Math.min(1.2, (end - th.born) / 2)) mid = b;
         if (th.kind === "text") { const s = textOf(v.p); if (s.trim() && texts[texts.length - 1] !== s) texts.push(s); size = Math.max(size, v.p.size * v.p.scale); }
         for (const x of colours(v.p, th)) cols.add(x);
       }
       if (!seen) return null;
-      return { id: th.id, kind: th.kind, owner: th.owner, born: +th.born.toFixed(2), gone: +end.toFixed(2), first, last, box: box.map(Math.round), mid: (mid || box).map(Math.round), texts, colours: [...cols], size: Math.round(size), events: th.events.slice(0, 40), order: th.n };
+      return { id: th.id, kind: th.kind, owner: th.owner, born: +th.born.toFixed(2), gone: +end.toFixed(2), first, last, box: box.map(Math.round), mid: (mid || box).map(Math.round), texts, colours: [...cols], size: Math.round(size), events: th.events.slice(0, 40), order: th.n, parts: [...parts.values()] };
     }).filter(Boolean);
     window.__frame = t => frame(c, t); window.__trace = t => trace(c, t); window.__faults = () => FAULTS;
   }
@@ -241,8 +247,10 @@ var FLOOR = (function () {
       for (const th of [...T.values()].filter(x => x.id === id)) {
         if (f.op === "scale" || f.op === "shift" || f.op === "enter") th.xf.push(f);
         if (f.op === "recolor") th.map = Object.assign({}, th.map, f.map);
+        if (f.op === "warp") (th.warp = th.warp || []).push(f);
         if (f.op === "hide") th.born = th.gone = 1e9;
         if (f.op === "until") { const a = th.p.a; th.p.a = a.filter(s => !(s.v === 0 && s.t >= th.gone - 0.6)); th.gone = f.t; }
+        if (f.op === "prop") for (const s of th.p[f.key] || []) s.v = f.colour;
         if (f.op === "text") for (const s of th.p.text || []) s.v = String(s.v).split(new RegExp(f.old.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i")).join(f.text);
         if (f.op === "time") {
           if (f.at == null) { const b = th.born; th.born = Math.max(0, b + f.dt); for (const k in th.p) for (const s of th.p[k]) if (s.t >= 0 && s.t < b + 0.9) s.t = Math.max(0, s.t + f.dt); }

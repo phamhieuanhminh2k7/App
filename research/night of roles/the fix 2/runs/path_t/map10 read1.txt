@@ -1,0 +1,1 @@
+{"changes": [{"kind": "remove", "items": ["i3", "i6", "i7", "i8"], "how": "remove the dots", "amount": "normal", "when": "whole", "word": null, "old": null, "text": null}], "assumed": "The note means all the dot shapes on the map should be removed."}

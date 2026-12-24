@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "text", "items": ["i3"], "how": "replace the word NOTHING with ZILCH", "amount": "normal", "when": "whole", "word": "nothing", "old": "IT IS NOTHING.", "text": "IT IS ZILCH."} ], "assumed": "The note most likely means the on-screen words 'IT IS NOTHING.' shown at 1.8 s, where the user was looking."}

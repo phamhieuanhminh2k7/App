@@ -1,0 +1,1 @@
+{"changes": [{"kind": "size: bigger", "items": ["i5"], "how": "much bigger, so the number fills about half the screen", "amount": "much", "when": "whole", "word": null, "old": null, "text": null}], "assumed": "The big number means the only number on screen, the 22x / 34x / 39x / 40x text at the top."}

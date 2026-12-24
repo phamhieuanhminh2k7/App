@@ -1,0 +1,1 @@
+{"changes": [{"kind": "energy", "items": ["i3", "i4", "i5"], "how": "calmer", "amount": "normal", "when": "whole", "word": "one", "old": null, "text": null}], "assumed": "The little people are the person figures, and the request is for them to move less energetically throughout."}

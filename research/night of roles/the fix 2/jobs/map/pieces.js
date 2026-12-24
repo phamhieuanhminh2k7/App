@@ -477,6 +477,7 @@ var MAP = {
     return [q[0], q[1]];
   }
 };
+MAP.parts = function(p, kit){ var out = [], kit_look = kit.look; Object.keys(S.geo).forEach(function(code){ var c = String(p["c_" + code] || ""); if(c && ["one","two","point","guest","one_dim","two_dim"].some(function(n){ return String(kit_look[n] || "").toLowerCase() === c.toLowerCase(); })) out.push({key: "c_" + code, name: "the country " + (S.geo[code].name || code), colour: c}); }); return out; };
 KINDS.map = MAP;
 KINDS.mapdot = {
   draw: function(ctx, p){

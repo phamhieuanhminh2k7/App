@@ -1,0 +1,1 @@
+{"changes": [{"kind": "from", "items": ["i7"], "how": "right", "amount": "normal", "when": "whole", "word": null, "old": null, "text": null}], "assumed": "The water line is the seven white dots that light up around 22 seconds."}

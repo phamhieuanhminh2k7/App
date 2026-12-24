@@ -104,7 +104,7 @@
     "#817e78",
     "#afa99d"
    ],
-   "colour": "teal",
+   "colour": "slate",
    "place": "bottom left, small",
    "texts": [],
    "states": [
@@ -210,7 +210,7 @@
     "#817e78",
     "#afa99d"
    ],
-   "colour": "teal",
+   "colour": "slate",
    "place": "bottom left, medium",
    "texts": [],
    "states": [
@@ -316,7 +316,7 @@
     "#f5591a",
     "#eb5619"
    ],
-   "colour": "teal",
+   "colour": "slate",
    "place": "bottom, huge",
    "texts": [],
    "states": [
@@ -940,7 +940,7 @@
     "#7a7b85",
     "#f3e7d3"
    ],
-   "colour": "teal",
+   "colour": "slate",
    "place": "middle right, big",
    "texts": [],
    "states": [

@@ -9,7 +9,7 @@
   },
   "3": {
    "leave_word": 0,
-   "manner": "careful"
+   "manner": "calm"
   },
   "4": {
    "leave_word": 0,
@@ -31,7 +31,7 @@
   "8": {
    "begin_word": 12,
    "done_word": 15,
-   "gesture": "turn"
+   "gesture": "wave over"
   },
   "9": {
    "begin_word": 17,
@@ -41,15 +41,15 @@
   "10": {
    "begin_word": 17,
    "done_word": 19,
-   "gesture": "turn"
+   "gesture": "wave over"
   },
   "11": {
    "leave_word": 16,
-   "manner": "calm"
+   "manner": "careful"
   },
   "12": {
    "see_word": 25,
-   "reaction": "bends down"
+   "reaction": "looks round"
   },
   "13": {
    "stripe_word": 26
@@ -83,12 +83,12 @@
   },
   "22": {
    "leave_word": 54,
-   "manner": "careful"
+   "manner": "calm"
   },
   "23": {
    "begin_word": 59,
    "done_word": 60,
-   "gesture": "turn"
+   "gesture": "wave over"
   },
   "24": {
    "act_word": 62
@@ -113,134 +113,14 @@
   }
  },
  "rows": {
-  "1": {
-   "call": 1,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "2": {
-   "call": 2,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "3": {
-   "call": 3,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "4": {
-   "call": 4,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "5": {
-   "call": 5,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "6": {
-   "call": 6,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "7": {
-   "call": 7,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "8": {
-   "call": 8,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "9": {
-   "call": 9,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "10": {
-   "call": 10,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "11": {
-   "call": 11,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "12": {
-   "call": 12,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
   "13": {
    "call": 13,
    "stripe": [
     "Key is gone"
    ],
    "board": [
-    "People talk",
-    "They vote"
+    "Who took it?",
+    "Who goes out?"
    ],
    "truths": [],
    "verdict": ""
@@ -249,8 +129,8 @@
    "call": 14,
    "stripe": [],
    "board": [
-    "People talk",
-    "They vote"
+    "Who took it?",
+    "Who goes out?"
    ],
    "truths": [],
    "verdict": ""
@@ -259,48 +139,8 @@
    "call": 15,
    "stripe": [],
    "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "16": {
-   "call": 16,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "17": {
-   "call": 17,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "18": {
-   "call": 18,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "19": {
-   "call": 19,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
+    "Who took it?",
+    "Who goes out?"
    ],
    "truths": [],
    "verdict": ""
@@ -309,106 +149,25 @@
    "call": 20,
    "stripe": [],
    "board": [
-    "People talk",
-    "They vote"
+    "Who took it?",
+    "Who goes out?"
    ],
    "truths": [
-    "Wants the ship ready to fly."
+    "OTTO did not take the key."
    ],
-   "verdict": ""
-  },
-  "21": {
-   "call": 21,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "22": {
-   "call": 22,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "23": {
-   "call": 23,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "24": {
-   "call": 24,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "25": {
-   "call": 25,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "26": {
-   "call": 26,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "27": {
-   "call": 27,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
-   "verdict": ""
-  },
-  "28": {
-   "call": 28,
-   "stripe": [],
-   "board": [
-    "People talk",
-    "They vote"
-   ],
-   "truths": [],
    "verdict": ""
   },
   "29": {
    "call": 29,
    "stripe": [],
    "board": [
-    "People talk",
-    "They vote"
+    "Who took it?",
+    "Who goes out?"
    ],
    "truths": [
-    "Wants everybody safely home.",
-    "Wants to rest before the flight."
+    "MIA did not take the key."
    ],
-   "verdict": "LEA wins"
+   "verdict": "Group wins"
   }
  },
  "mended": []

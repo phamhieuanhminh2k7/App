@@ -1,0 +1,1 @@
+{"role": "retry depthchart", "model": "sonnet", "model_ids": ["claude-sonnet-5-6"], "in": 5725, "out": 4490, "cache_written": 0, "cache_read": 0, "dollars": 0.056350000000000004, "seconds": 29.69, "start": 1798127458.4, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}

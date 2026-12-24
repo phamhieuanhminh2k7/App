@@ -84,9 +84,15 @@ missing: none
 (line = Ability first last | target ids | settings | idea of at most 6 words. "place: <id>" once, then again only when the place changes. Numbers are word numbers. Leave a part empty but keep the bars. missing: is the last line.)
 
 LEARNED (video 1: dough that rises; each seen once, so (one) until a second video shows it again)
-(one) What happens INSIDE the hero: call only abilities that leave inside or many (Surround, Chain, Pull back). Meet, Route and World turn were drawn in the outside place even with an inner place set.
+(RULE: video 1 and video 2) The ABILITY decides the place, not "place:". What happens INSIDE the hero: call only abilities that leave inside or many (Surround, Chain, Pull back); what happens OUTSIDE: never those (video 2: a Surround set outside was drawn inside). Meet, Route and World turn were drawn in the outside place even with an inner place set.
 (one) World turn opens in the OLD look and turns during the line: never put it on the words that name the good result. Turn one line earlier; the result gets Stand or Beside others.
 (one) The last line shows the hero from OUTSIDE in its end state, never Step inside: that drew the hero whole within itself, looking as it did at the start.
 (one) A promised amount (double, half, twice) needs before and after in ONE picture where it comes true: Split view. Grow with a form name did not show the amount.
 (one) What happens to a crowd is shown on many (Surround, Chain), never on one large member: World turn on a crowd being drew a single giant.
 (one) Write "form:" again on EVERY line where a being is not in its first form (awake, dead, grown); left out, it fell back to the first. Asleep and dead must differ by more than closed eyes: say how in the fact.
+
+LEARNED (video 2: a thermos that keeps soup warm; each seen once, so (one))
+(one) Two beings a line, the two that act: Route and World turn left the third or second one out, and Route made its small travellers out of one of the two ends. Whoever the sentence needs must be one of the two; a traveller that is a being of its own gets a line of its own.
+(one) Cut open is only for HOW FULL a being is. "Blocks", "stops", "keeps in" is Meet (blocks), the blocker and the blocked: in Cut open both hung small on the edge of a jar.
+(one) "Almost none", "nothing there": never a line whose target is the missing thing; it stood there large and many. Show who needs it, waiting alone (Stand).
+(one) A Hand acts on a being that is already in the line under it. On one that was not, that being filled the frame and the line's own act was not seen.

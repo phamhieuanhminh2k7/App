@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "longer", "items": ["i33", "i7"], "how": "stay on screen longer", "amount": "little", "when": "moment", "word": "again", "old": null, "text": null} ], "assumed": "The user wants the fold at 6.0 seconds to stay on screen longer so it feels slower."}

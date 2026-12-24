@@ -278,7 +278,7 @@ def draw(job, repair_note=None):
     write(pj, clean_js(t))
 
 # ---------- 5. build: tables + pieces + sheet of the look -> one page ----------
-def build(job, fixes=(), words=None, out="page.html", drawings=None):
+def build(job, fixes=(), words=None, out="page.html", drawings=None, kinds=""):
     W = words or jload(job.o("words.json")); head, calls, facts = parse_plan(job); T = jload(job.o("tables.json")); D = job.design
     for c in calls:
         c["settings"] = T["settings"].get(str(c["n"]), {}); c["row"] = T["rows"].get(str(c["n"]), {})
@@ -290,7 +290,7 @@ def build(job, fixes=(), words=None, out="page.html", drawings=None):
             "facts": fact_rows, "head": head, "assets": assets, "rows": T["rows"], "calls": calls, "fixes": list(fixes)}
     html = ("<!doctype html><meta charset='utf-8'><style>html,body{margin:0;background:#000}canvas{width:100%}</style>"
             f"<canvas width='{D['frame'][0]}' height='{D['frame'][1]}'></canvas>\n<script>window.onerror=(m,s,l)=>{{window.__error=(window.__error||'')+m+' line '+l+'; '}}</script>\n"
-            f"<script>{read(os.path.join(HERE, 'page.js'))}</script>\n<script>\n{read(job.p + '/pieces.js')}\n</script>\n"
+            f"<script>{read(os.path.join(HERE, 'page.js'))}</script>\n<script>\n{read(job.p + '/pieces.js')}\n</script>\n<script>\n{kinds}\n</script>\n"
             f"<script>window.__DATA={json.dumps(data, ensure_ascii=False).replace('</', '<' + chr(92) + '/')};document.fonts.ready.then(()=>{{}});FLOOR.start(__DATA,document.querySelector('canvas'));</script>")
     write(job.o(out), html); return job.o(out)
 

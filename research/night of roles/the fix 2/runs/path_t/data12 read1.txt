@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "idea", "items": ["i14", "i28", "i30", "i32", "i42"], "how": "draw a bag icon instead of the coin stacks", "amount": "normal", "when": "whole", "word": null, "old": null, "text": null} ], "assumed": "At 7.0 s no coin stacks are visible yet, so the note was taken to mean the coin-stack piles used throughout the video."}

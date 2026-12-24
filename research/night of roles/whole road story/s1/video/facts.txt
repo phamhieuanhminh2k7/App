@@ -1,7 +1,7 @@
-p1 | person | MIA | blue, wears a scarf | - | r5 | wants everybody safely home
-p2 | person | OTTO | green, wears a cap | - | r5 | wants the ship ready to fly
-p3 | person | LEA | yellow, wears a cap | - | r5 | wants to fly home alone
-p4 | person | BEN | violet, wears a scarf | - | r5 | wants to rest before the flight
+p1 | person | MIA | blue, wears a scarf | - | r5 | MIA did not take the key
+p2 | person | OTTO | green, wears a cap | - | r5 | OTTO did not take the key
+p3 | person | LEA | yellow, wears a cap | - | r5 | LEA took the key
+p4 | person | BEN | violet, wears a scarf | - | r5 | BEN did not take the key
 t1 | thing | - | key | - | r3 | -
 e1 | stand | p1 p2 p3 p4 | One key home. Who wants it alone? | - | r5 | seen
 e2 | walk | p1 p2 | - | - | r3 | seen
@@ -37,4 +37,4 @@ e31 | take | p1 | - | t1 | r10 | seen
 e32 | walk | p1 p4 | - | - | r5 | seen
 e33 | walk | p1 p4 | - | - | r3 | seen
 e34 | put | p1 | MIA brings it back. | t1 | r3 | seen
-e35 | end | p1 p4 | The key is back. OTTO was right. | - | r3 | seen
+e35 | end | p1 p4 | The key is back. OTTO was right. | - | r3 | the story ends: the group wins: the key is back

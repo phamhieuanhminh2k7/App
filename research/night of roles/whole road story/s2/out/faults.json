@@ -1,0 +1,26 @@
+{
+ "EMPTY": [
+  [
+   49.8,
+   54.2,
+   "used 6%"
+  ]
+ ],
+ "TIMING": [
+  [
+   5.4,
+   5.6,
+   "'A' is gone after 0.2 s"
+  ],
+  [
+   44.2,
+   44.3,
+   "'GUS:' is gone after 0.1 s"
+  ],
+  [
+   49.3,
+   49.5,
+   "'VAL:' is gone after 0.2 s"
+  ]
+ ]
+}

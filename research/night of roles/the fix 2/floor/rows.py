@@ -2,7 +2,7 @@
 # its states with their words and seconds, what it is joined to. From the built page itself, so no hand-made copy. Code only.
 import re, json, collections, colorsys
 NAMES = {"white": "#f4f1e8", "black": "#141418", "grey": "#8a8f99", "red": "#e0402a", "orange": "#f2771f", "yellow": "#ffd23f", "gold": "#e9b22e", "green": "#2fa35a",
-         "blue": "#2f62ff", "lightblue": "#6fb7ff", "navy": "#14213d", "purple": "#7a4bd6", "pink": "#ff6fa5", "brown": "#8a5a32", "cream": "#f4e9cc", "teal": "#2e7d6b", "darkgreen": "#0e3b2e"}
+         "slate": "#545e75", "blue": "#2f62ff", "lightblue": "#6fb7ff", "navy": "#14213d", "purple": "#7a4bd6", "pink": "#ff6fa5", "brown": "#8a5a32", "cream": "#f4e9cc", "teal": "#2e7d6b", "darkgreen": "#0e3b2e"}
 rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 def colour_name(h):
     a = rgb(h); return min(NAMES, key=lambda n: sum(w * (x - y) ** 2 for w, x, y in zip((3, 4, 2), a, rgb(NAMES[n]))))
@@ -60,6 +60,11 @@ def rows_of(things, words, frame, drawings=None, catalogue=None, about=None, pla
         out.append({"id": f"i{n}", "name": name, "kind": kind, "what": what[:90], "seat": (f"{key[1]} (call {key[0]})" if len(key) > 1 else "captions" if key == ("captions",) else "the stage"),
                     "things": list(dict.fromkeys(t["id"] for t in L)), "born": round(born, 2), "gone": round(gone, 2), "box": box, "colours": [c for c in cols[:8]], "colour": colour_name(cols[0]) if cols else "", "place": place(box, W, H),
                     "texts": texts[:6], "states": states[:8], "words": [word_at(born), word_at(max(born, gone - .2))]})
+    for t in things:                                           # a kind that holds coloured parts names them (countries of a map)
+        for q in t.get("parts") or []:
+            if q["to"] - q["from"] < 1: continue
+            out.append({"id": f"i{len(out) + 1}", "name": q["name"], "kind": "part", "what": "a part of " + t["id"] + " painted on it", "seat": f"{t['owner']['name']} (call {t['owner']['n']})", "things": [t["id"]], "key": q["key"], "born": q["from"], "gone": q["to"],
+                        "box": t["mid"], "colours": [q["colour"].lower()], "colour": colour_name(q["colour"]), "place": "on the " + t["id"], "texts": [], "states": [], "words": [word_at(q["from"]), word_at(q["to"])]})
     for r in out:                                              # joined: a text lying inside a shape of the same call
         if r["kind"] in ("text", "number"):
             h = next((o for o in out if o is not r and o["kind"] in ("shapes", "drawing") and o["born"] < r["gone"] and r["born"] < o["gone"] and o["box"][0] <= r["box"][0] + 5 and o["box"][1] <= r["box"][1] + 5 and o["box"][2] >= r["box"][2] - 5 and o["box"][3] >= r["box"][3] - 5), None)

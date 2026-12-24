@@ -192,7 +192,13 @@
     "board": "list",
     "truths": "list",
     "verdict": "text"
-   }
+   },
+   "lines": [
+    "Testimony",
+    "Alarm",
+    "Thrown out",
+    "End card"
+   ]
   }
  ],
  "reviewer": {

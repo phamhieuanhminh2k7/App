@@ -1,0 +1,164 @@
+{
+ "diver": {
+  "states": [
+   {
+    "s": 0,
+    "yes": true,
+    "why": "Diver stands upright on the boat edge."
+   },
+   {
+    "s": 1,
+    "yes": true,
+    "why": "Diver is horizontal and swimming underwater, with bubbles rising."
+   },
+   {
+    "s": 2,
+    "yes": true,
+    "why": "Diver is upright and still, with a small ring of bubbles around the mask."
+   },
+   {
+    "s": 3,
+    "yes": true,
+    "why": "Diver is at the surface with one arm raised in an OK sign."
+   },
+   {
+    "s": "other",
+    "yes": true,
+    "why": "Name is shown in two readable lines on the dark tile."
+   }
+  ],
+  "writing_ok": true,
+  "writing_why": "'Mia' labels are clear white on blue or purple. The two-line name is clear white on dark brown, not broken or cut.",
+  "accept": true
+ },
+ "tank": {
+  "states": [
+   {
+    "s": 0,
+    "yes": true,
+    "why": "Tank filled to top; needle at 200 bar, the top of the scale"
+   },
+   {
+    "s": 1,
+    "yes": true,
+    "why": "Tank about half full; needle straight up at 100, mid-scale"
+   },
+   {
+    "s": 2,
+    "yes": true,
+    "why": "Lower quarter filled yellow; needle yellow at 50; RESERVE label shown"
+   }
+  ],
+  "writing_ok": true,
+  "writing_why": "All captions, gauge numbers, units and RESERVE labels are legible on every tile; the s=0 needle sits close to the 200 but does not break it.",
+  "accept": true
+ },
+ "depthchart": {
+  "states": [
+   {
+    "s": 0,
+    "yes": true,
+    "why": "Empty axes with the 0 m surface line"
+   },
+   {
+    "s": 1,
+    "yes": true,
+    "why": "Line runs from surface down to the 18 m bottom, labelled 18 m"
+   },
+   {
+    "s": 2,
+    "yes": true,
+    "why": "Line runs flat at 18 m, climbs to the 5 m stop, labelled 3 min at 5 m"
+   },
+   {
+    "s": 3,
+    "yes": true,
+    "why": "Line reaches the surface after the 5 m stop, which has a tick"
+   }
+  ],
+  "writing_ok": false,
+  "writing_why": "Labels are about 8 px tall in a 666 px image, so 0 m and 18 m will be about 4 px on a phone and unreadable. The '3 min at 5 m' label wraps so the unit 'm' sits alone on the next line, away from its number.",
+  "accept": false
+ },
+ "reefmap": {
+  "states": [
+   {
+    "s": 0,
+    "yes": true,
+    "why": "Blue Heron boat and reef, no places"
+   },
+   {
+    "s": 1,
+    "yes": true,
+    "why": "Turtle rock, Coral wall, Sand flat labeled"
+   },
+   {
+    "s": 2,
+    "yes": true,
+    "why": "Dotted route runs from boat through all places"
+   },
+   {
+    "s": 3,
+    "yes": true,
+    "why": "Route returns to boat, which is ringed"
+   }
+  ],
+  "writing_ok": true,
+  "writing_why": "",
+  "accept": true
+ },
+ "divecomputer": {
+  "states": [
+   {
+    "s": 0,
+    "yes": true,
+    "why": "Depth 0 and minutes 0 are shown"
+   },
+   {
+    "s": 1,
+    "yes": true,
+    "why": "Mid-count depth 18 and minutes 34 are shown, counting toward the dive values"
+   },
+   {
+    "s": 2,
+    "yes": true,
+    "why": "Safety stop label and a partly filled countdown bar are shown"
+   },
+   {
+    "s": 3,
+    "yes": true,
+    "why": "Tick and the word done are shown"
+   }
+  ],
+  "writing_ok": true,
+  "writing_why": "All writing is legible: dark text on cream, no broken or cut words; the last tile's 'done' is small but readable",
+  "accept": true
+ },
+ "rulecard": {
+  "states": [
+   {
+    "s": 0,
+    "yes": true,
+    "why": "blank card with the title Signals and no signals"
+   },
+   {
+    "s": 1,
+    "yes": true,
+    "why": "one hand signal (OK) with its word OK"
+   },
+   {
+    "s": 2,
+    "yes": true,
+    "why": "two signals with words: OK and Up"
+   },
+   {
+    "s": 3,
+    "yes": true,
+    "why": "all three signals (OK, Up, Look), with Up highlighted"
+   }
+  ],
+  "writing_ok": true,
+  "writing_why": "All tiles are legible on a phone. The last tile's title is small but readable and wraps cleanly, and its three words are clear against the light card.",
+  "accept": true
+ }
+}

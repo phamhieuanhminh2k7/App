@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "text", "items": ["i6", "i20", "i38", "i39"], "how": "replace the word poorest with lower income", "amount": "normal", "when": "whole", "word": "poorest", "old": "Poorest fifty", "text": "Lower income fifty"} ], "assumed": ""}

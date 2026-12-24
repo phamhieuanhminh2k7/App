@@ -1,0 +1,4 @@
+Cut open: the hollow shown is the outline of the line's FIRST target (its drawing's `hollow` path, drawn large, with the being's face on it), never a generic jar; the other targets stand inside or beside it, never hanging on its edge; nothing of the previous view stays.
+Route: the things that travel are the line's `to_part`/`from_part` or a target of role crowd, drawn as that being, never as copies of an end; every target of the line is on screen.
+Step inside: the round window never opens over the face of the being on screen; open it from the lower middle of the body.
+Label (+): the tag is tied to the thing it names: it stands directly beside that thing with a short string to it, is removed with the line it lies on, and its letters are at least 58 px.

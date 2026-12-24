@@ -32,25 +32,32 @@ def main(n):
     words = lambda t: len(t.split())
     read = lambda t: max(2.3, .34 * words(t) + 1.0) if t else 0
     for st in steps:
-        if "vote" in st: st["d"] = 1.7; st["caption"] = f"{name(st['vote']['voter'])}: {name(st['vote']['for']) if st['vote']['for'] else 'nobody'}."; continue
+        if "vote" in st: st["d"] = 2.0; cl_ = [c for c in s["clues"] if isinstance(st["vote"]["because"], list) and c["id"] in st["vote"]["because"]]; cl_ = sorted(cl_, key=lambda c: c.get("who") != st["vote"]["for"])
+        why = {"piece left": "The {w}.", "thing left": "The {w}.", "thing carried": "The {w}.", "seen near": "Seen at the {w}.", "seen elsewhere": "Who else?", "empty place": "The {w} is gone."}.get(cl_[0]["kind"], "") if cl_ else ""
+        w_ = next((t_["name"] for t_ in s["things"] if cl_ and t_["id"] == cl_[0].get("what")), cl_[0].get("what") if cl_ else "")
+        st["caption"] = f"{name(st['vote']['voter'])}: {name(st['vote']['for']) if st['vote']['for'] else 'nobody'}. {why.format(w=w_)}".strip(); continue
         ds = []
         for e in st["events"]:
             d = read(e["caption"])
-            if e["kind"] == "walk" and not e["hidden"]: d = max(d, 1.0 * (len(e["path"]) - 1) + .4 if e["caption"] else 1.0)
+            if e["kind"] == "walk" and not e["hidden"]: d = max(d, 1.0 * (len(e["path"]) - 1) + .4 if e["caption"] else 1.5)
             d = max(d, {"attack": 2.6, "alarm": 2.6, "thrown out": 4.6, "end": 5.5, "light out": 2.4, "find": 2.8, "claim": 3.0, "take": 1.6 if not e["hidden"] else 0, "put": 1.6 if not e["hidden"] else 0, "switch": 1.8 if not e["hidden"] else 0}.get(e["kind"], 0))
             if any(c["event"] == e["id"] for c in s["clues"]): d = max(d, 2.8)
             ds.append(d)
         st["d"] = max(ds) or (.3 if all(e["hidden"] for e in st["events"]) else 1.0)
+        if not any(e["caption"] for e in st["events"]) and not any(c["event"] == e["id"] for c in s["clues"] for e in st["events"]): st["d"] = min(st["d"], 1.4)
         st["caption"] = " ".join(e["caption"] for e in st["events"] if e["caption"])
     total = sum(st["d"] for st in steps); k = min(1.15, max(.8, 59.5 / total)); t = 0.2
     for st in steps: st["t0"] = round(t, 2); t += st["d"] * k; st["t1"] = round(t, 2)
     length = round(t + .3, 2)
     # 3 captions as numbered words, and the plan
     W, plan, lines, capt = [], [], [], []
-    facts = [f"{p} | person | {v['name']} | {v['colour']}, wears a {v['wears']} | - | {meet} | {v['want']}" for p, v in P.items()]
+    cul = s["secret"]["culprit"]; deedk = ev[s["secret"]["deed"]]["kind"]; thing = next(iter(TH.values()))["name"] if TH else "thing"
+    did, didnt = {"take": (f"took the {thing}", f"did not take the {thing}"), "attack": ("is the attacker", "attacked nobody"), "put": (f"hid the {thing}", f"did not hide the {thing}"), "switch": ("cut the light", "did not cut the light")}.get(deedk, ("did it", "did not do it"))
+    facts = [f"{p} | person | {v['name']} | {v['colour']}, wears a {v['wears']} | - | {meet} | {v['name'] + ' ' + (did if p == cul else didnt)}" for p, v in P.items()]
+    verdict = {"culprit out": "the group wins", "thing back": f"the group wins: the {thing} is back", "culprit equals others": f"{P[cul]['name']} wins", "culprit gets away": f"{P[cul]['name']} gets away", "nobody knows": "nobody knows"}[s["ending"]["kind"]]
     facts += [f"{t_} | thing | - | {v['name']} | - | {v['room']} | -" for t_, v in TH.items()]
     last_line = None
-    def fact(e): facts.append(f"{e['id']} | {e['kind']} | {' '.join(e['who']) or '-'} | {e['caption'] or '-'} | {e.get('to') or e.get('thing') or '-'} | {e['room'] or '-'} | {'hidden from the viewer' if e['hidden'] else 'seen'}")
+    def fact(e): facts.append(f"{e['id']} | {e['kind']} | {' '.join(e['who']) or '-'} | {e['caption'] or '-'} | {e.get('to') or e.get('thing') or '-'} | {e['room'] or '-'} | {'the story ends: ' + verdict if e['kind'] == 'end' else 'hidden from the viewer' if e['hidden'] else 'seen'}")
     for st in steps:
         cap = st["caption"]; first = len(W); ws = cap.split()
         for i, w in enumerate(ws):
@@ -63,7 +70,7 @@ def main(n):
         owner = next((e for e in st["events"] if e["caption"]), None)
         for e in st["events"]:
             fact(e)
-            row = {"name": ABIL[e["kind"]], "target": " ".join([e["id"], *e["who"], e.get("to") or e.get("thing") or "", e["room"] or ""]).replace("  ", " ").strip(), "set": SET[e["kind"]], "event": e["id"]}
+            row = {"name": ABIL[e["kind"]], "target": " ".join([e["id"], *e["who"], e.get("to") or e.get("thing") or "", e["room"] or ""]).replace("  ", " ").strip(), "set": ("was guilty" if e.get("to") == cul else "was not guilty") if e["kind"] == "thrown out" else ("culprit wins" if "wins" in verdict and "group" not in verdict or "gets away" in verdict else "group wins" if "group" in verdict else "nobody knows") if e["kind"] == "end" else SET[e["kind"]], "event": e["id"]}
             if e is owner: lines.append({**row, "top": False, "first": first, "last": len(W) - 1})
             elif not e["hidden"]:
                 base = next((l for l in reversed(lines) if not l["top"]), None)
@@ -85,15 +92,17 @@ def main(n):
         for q, d in zip(pts, dist): at += (b - a) * d / tot; track[p].append([round(at, 3), *q])
         state[p].append([b, "stand", 1 if pts[-1][0] >= x else -1])
     def jump(p, room, at):
-        x, y = track[p][-1][1:]; track[p] += [[at - .01, x, y], [at, *place(p, room)]]; where[p] = room
+        later = [q for q in track[p] if q[0] >= at - .02]; x, y = (later[0] if later else track[p][-1])[1:]
+        track[p] = [q for q in track[p] if q[0] < at - .02] + [[at - .01, x, y], [at, *place(p, room)]]; state[p] = [q for q in state[p] if q[0] < at] + [[at, "stand", 1]]; where[p] = room
     center = lambda room, z: (R[room]["cx"], R[room]["cy"] + 40, z)
     for st in steps:
         a, b = st["t0"], st["t1"]; d = b - a
         if "vote" in st:
-            v = st["vote"]; times[v["id"]] = [a, b]; votes_at.append({"t": round(a + .45, 2), "voter": v["voter"], "for": v["for"]})
+            v = st["vote"]; times[v["id"]] = [a, b]; votes_at.append({"t": round(a + .45, 2), "voter": v["voter"], "for": v["for"], "because": v["because"] if isinstance(v["because"], list) else []})
             if board is None: board = {"t0": a, "n": len(boards)}; boards.append(board)
             continue
         now = st["events"]; shown = [e for e in now if not e["hidden"] and e["room"]]
+        if board and any(e["caption"] and not e["hidden"] and e["kind"] not in ("claim", "thrown out", "nobody goes") for e in now): board["t1"] = a + .05; board = None      # something happens on the map: the list leaves
         focus = next((e for e in now if e["caption"] and e["room"] and not e["hidden"]), None) or next(iter(shown), None)
         if focus:
             if focus["kind"] == "walk": cam += [[a, *center(focus["path"][0], 1.45)], [b - .2, *center(focus["room"], 1.45)]]
@@ -104,9 +113,10 @@ def main(n):
         for e in now:
             times[e["id"]] = [a, b]; kind = e["kind"]; who = e["who"]
             if kind == "walk":
-                p = who[0]; pts = []
-                for u, v_ in zip(e["path"], e["path"][1:]): pts += doors[(u, v_)]
-                pts.append(place(p, e["room"])); go(p, pts, a + .15, b - .3 if d > .8 else b - .05); where[p] = e["room"]
+                for k_, p in enumerate(who):
+                    pts = []
+                    for u, v_ in zip(e["path"], e["path"][1:]): pts += doors[(u, v_)]
+                    pts.append(place(p, e["room"])); go(p, pts, a + .15 + .2 * k_, b - .3 if d > .8 else b - .05); where[p] = e["room"]
             elif kind in ("work", "switch"):
                 for p in who: state[p] += [[a + .2, "task", 1], [b - .15, "stand", 1]]
             elif kind == "light out": dark = [a + min(.8, d * .35), None]; lights.append(dark)
@@ -154,11 +164,13 @@ def main(n):
     bx = {t_: [R[TH[t_]["room"]]["cx"] - 40, R[TH[t_]["room"]]["cy"] - 30] for t_ in TH}
     world = {"rooms": [{**{k_: R[r][k_] for k_ in ("x", "y", "w", "h", "cx", "cy", "name", "props")}, "id": r, "meeting": r == meet} for r in R], "corridors": corridors,
              "people": [{"id": p, "name": v["name"], "colour": W2.COLOURS.get(v["colour"], "#e8ecf2"), "wears": v["wears"]} for p, v in P.items()],
-             "things": [{"id": t_, "name": v["name"], "home": bx[t_], "lies": [[a_, ([R[r_]["cx"] - 40, R[r_]["cy"] + (-30 if r_ == v["room"] else 120)] if r_ else None)] for a_, r_ in lies[t_]]} for t_, v in TH.items()],
+             "things": [{"id": t_, "name": v["name"], "home": bx[t_], "lies": [[a_, ([R[r_]["cx"] - 40, R[r_]["cy"] + (-30 if r_ == v["room"] else 55)] if r_ else None)] for a_, r_ in lies[t_]]} for t_, v in TH.items()],
              "track": track, "state": state, "gone": gone, "bodies": bodies, "lights": lights, "holds": holds, "cam": cam, "boards": boards, "votes": votes_at, "claims": claims,
-             "overlays": overlays, "clues": rings, "captions": capt, "times": times, "length": length, "culprit": s["secret"]["culprit"], "ending": s["ending"]["kind"]}
+             "overlays": overlays, "deed": ev[s["secret"]["deed"]]["kind"], "clues": rings, "captions": capt, "times": times, "length": length, "culprit": s["secret"]["culprit"], "ending": s["ending"]["kind"]}
     json.dump(world, open(job + "/video/world.json", "w", encoding="utf-8"))
     d = json.load(open(T + "/design.json", encoding="utf-8")); d["assets"] = {"world": "video/world.json"}; d["assets_note"] = "world: the replay of the story table (made by code)"; d["captions"] = "whole line"
+    for c_ in d["crew"]:
+        if c_["name"] == "letterer": c_["lines"] = ["Testimony", "Alarm", "Thrown out", "End card"]
     json.dump(d, open(job + "/design/design.json", "w", encoding="utf-8"), indent=1)
     for f in ("CATALOGUE.txt", "SHEET.txt", "LOOK.md", "PIECES.md"): shutil.copy(f"{T}/{f}", f"{job}/design/{f}")
     shutil.copy(D + "/kit/pieces.js", job + "/pieces.js") if os.path.exists(D + "/kit/pieces.js") else None

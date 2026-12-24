@@ -1,0 +1,1 @@
+{"changes": [{"kind": "time", "items": ["i3", "i4", "i5"], "how": "earlier", "amount": "normal", "when": "moment", "word": "Now", "old": null, "text": null}], "assumed": "The people rows should appear on screen before the spoken words 'Now look at what people earn.'"}

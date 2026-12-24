@@ -1,0 +1,23 @@
+  scene setter: ok  $0.0004  4.16 s
+  scene setter: ok  $0.0004  4.78 s
+  scene setter: ok  $0.0005  5.0 s
+  scene setter: ok  $0.0005  5.08 s
+  scene setter: ok  $0.0006  5.5 s
+  scene setter: ok  $0.0005  5.76 s
+  scene setter: ok  $0.0004  4.39 s
+  scene setter: ok  $0.0006  5.63 s
+  scene setter: ok  $0.0004  4.74 s
+  scene setter: ok  $0.0004  4.44 s
+  scene setter: ok  $0.0004  4.97 s
+  scene setter: ok  $0.0006  6.08 s
+  scene setter: ok  $0.0004  4.46 s
+  scene setter: ok  $0.0005  4.57 s
+  scene setter: ok  $0.0006  5.66 s
+  scene setter: ok  $0.0005  5.07 s
+  scene setter: ok  $0.0006  5.33 s
+  scene setter: ok  $0.0006  5.51 s
+  scene setter: ok  $0.0006  5.9 s
+  letterer: ok  $0.0011  8.47 s
+  reviewer: ok  $0.0021  15.76 s
+reviewer: 1 marks, 1 laid in
+mended by code: nothing

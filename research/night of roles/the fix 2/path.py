@@ -1,7 +1,7 @@
 # THE PATH OF A NOTE on a floor video: (a) one Haiku reads it over the rows (b) code turns the form into changes, absolute numbers
 # (c) code writes down what may change (d) builds the page again (e) DRAWS the touched stretch before and after and checks
 # (f) one retry with the fault (g) one plain sentence. Sonnet only where something new must be drawn.
-import os, re, json, math, copy, time, colorsys, base64
+import os, re, sys, json, math, copy, time, colorsys, base64, threading
 import numpy as np
 from common import *
 import rows as R
@@ -39,7 +39,7 @@ THE NOTE: "{note}"
 Answer with only this JSON:
 {{"changes": [ {{"kind": "...", "items": ["i3"] or "all", "how": "...", "amount": "little|normal|much", "when": "moment|whole", "word": "a spoken word or null", "old": "words on screen now, or null", "text": "new words, or null"}} ], "assumed": "if you had to guess what was meant, one short plain sentence, else empty"}}
 kind, and its "how":
- size: bigger | smaller
+ size: bigger | smaller   (every wish about how big something is, also "much bigger", "I can't read it", "it takes too much room")
  colour: one of {', '.join(NAMES)}
  move: left | right | up | down
  time: earlier | later   (word = the spoken word on which it should happen)
@@ -50,7 +50,7 @@ kind, and its "how":
  simpler                 (too busy, too much at once)
  remove
  add                     (text = what new picture is wanted)
- idea                    (draw a DIFFERENT picture for a thing; also when they only say they dislike it)
+ idea                    (draw a DIFFERENT picture for a thing: only when they ask for another picture or only say they dislike it; never for a wish about size, colour, place or movement)
  text                    (old = the words as they are now on screen, text = the new words)
  longer                  (the thing should stay on screen longer)
  look: warmer | colder | darker | lighter | serious | playful   (a mood for the whole video; items = "all")
@@ -199,7 +199,7 @@ def plan(v, rows, changes, note, at, near, run, name, faults_in):
             if abs(dt) < .1: raise Nothing(f"{names} is there from the first second")
             fixes.append({"op": "time", "ids": ids, "dt": round(dt, 2), **({"at": state} if state is not None else {})}); flags["move"].append(("time", sign)); says.append(f"{names} now happens {abs(dt):.1f} s {'earlier' if sign < 0 else 'later'}")
         elif k == "speed":
-            slow = how.startswith("slow"); f = FACT.get(amount, 1.35) * 1.25; fixes.append({"op": "stretch", "ids": ids, "f": round(f if slow else 1 / f, 2)}); flags["move"].append(("speed", 1 if slow else -1)); says.append(f"made the movement of {names} {'slower' if slow else 'faster'}")
+            slow = how.startswith("slow"); f = FACT.get(amount, 1.35) * 1.25; fixes += pace(L, at, round(f if slow else 1 / f, 2)); flags["move"].append(("speed", 1 if slow else -1)); says.append(f"made the movement of {names} {'slower' if slow else 'faster'}")
         elif k == "bounce":
             less = how.startswith("less")
             fixes.append({"op": "ease", "ids": ids, "from": ["spring", "back"] if less else ["out", "inout"], "to": "out" if less else "back"}); flags["move"].append(("bounce", -1 if less else 1)); says.append(f"{names} moves with {'less' if less else 'more'} bounce")
@@ -211,7 +211,7 @@ def plan(v, rows, changes, note, at, near, run, name, faults_in):
                 born = max(r["born"], 0); fixes.append({"op": "enter", "ids": r["things"], "at": born, "dur": .7, "dx": dx, "dy": dy})
             flags["move"].append(("from", how)); says.append(f"{names} now comes in from the {how}")
         elif k == "energy":
-            calm = how.startswith("calm"); fixes.append({"op": "stretch", "ids": ids, "f": 1.7 if calm else .6}); fixes.append({"op": "ease", "ids": ids, "from": ["spring", "back"] if calm else ["out", "inout", "linear"], "to": "inout" if calm else "back"})
+            calm = how.startswith("calm"); fixes += pace(L, at, 1.7 if calm else .6); fixes.append({"op": "ease", "ids": ids, "from": ["spring", "back"] if calm else ["out", "inout", "linear"], "to": "inout" if calm else "back"})
             flags["move"].append(("energy", -1 if calm else 1)); says.append(f"made {names} {'calmer' if calm else 'livelier'}")
         elif k == "simpler":
             t = at if at is not None else (a + b) / 2; here = [r for r in rows if r["born"] <= t < r["gone"] and r["kind"] not in ("background", "words", "map")]
@@ -238,6 +238,10 @@ def plan(v, rows, changes, note, at, near, run, name, faults_in):
         elif k == "text":
             old, new = str(c.get("old") or "").strip(), str(c.get("text") or "").strip()
             if not old or not new: raise Nothing("I could not tell which words should become which")
+            o_, n_ = old.split(), new.split(); bare = lambda x: re.sub(r"[^\w%]", "", x.lower())
+            while len(o_) > 1 and len(n_) > 1 and bare(o_[0]) == bare(n_[0]): o_, n_ = o_[1:], n_[1:]
+            while len(o_) > 1 and len(n_) > 1 and bare(o_[-1]) == bare(n_[-1]): o_, n_ = o_[:-1], n_[:-1]
+            old, new = " ".join(o_).strip(".,!?"), " ".join(n_).strip(".,!?")
             T = J(v.job.o("things.json")); hit = [t["id"] for t in T if t["kind"] == "text" and any(old.lower() in x.lower() for x in t["texts"])]
             words = copy.deepcopy(v.words); n_said = 0; norm = lambda x: re.sub(r"[^\w%]", "", x.lower()); want = [norm(x) for x in old.split()]
             for i in range(len(words["words"]) - len(want) + 1):
@@ -262,59 +266,72 @@ def plan(v, rows, changes, note, at, near, run, name, faults_in):
             d = draw(v, rows, c, note, at, run, name, r); fixes.append({"op": "hide", "ids": r["things"]}); fixes.append(d[0]); drawings.update(d[1]); allowed |= set(r["things"]) | {d[0]["id"]}; says.append(d[2])
         else: raise Nothing(f"I do not know how to do '{k}'")
     return fixes, allowed, words, drawings, says, flags
+def pace(L, at, f):
+    """slower or faster: what was scheduled is stretched; a recorded drawing has its own time warped round the second meant"""
+    out = []; rec = [r for r in L if r["kind"] == "drawing"]; rest = [r for r in L if r["kind"] != "drawing"]
+    if rest: out.append({"op": "stretch", "ids": things_of(rest), "f": f})
+    for r in rec:
+        near = at if at is not None and r["born"] <= at < r["gone"] else (r["states"][0]["at"] if r["states"] else (r["born"] + r["gone"]) / 2)
+        a = max(r["born"], near - 1.0); b = min(r["gone"], a + 2.2)
+        out.append({"op": "warp", "ids": r["things"], "a": round(a, 2), "b": round(b, 2), "f": f})
+    return out
 def short(r):
     n = r["name"].replace("drawing of the ", "the ").replace("words on screen: ", "the words '").replace("the words on screen (subtitles)", "the subtitles")
     n = re.sub(r"^text ", "the ", n); n = re.sub(r"^\d+ x ", "the ", n)
     return (n[:34] + "'") if n.startswith("the words '") else n[:40]
 
-# ---------- the one seat that draws: the drawer's fixed form and its check, one retry ----------
-FORM = """A drawing is one Python file with def draw(k, s, t, c): in a box of 1000x1000 around 0,0 (x and y from -500 to 500). s goes 0 (first state) to 1 (second state), every number between is on the way: move things continuously with s. t = seconds.
-k offers only: k.rect(x,y,w,h,colour,turn=0,alpha=1,round=0) (x,y = the centre), k.circle(x,y,r,colour,alpha), k.ring(x,y,rx,ry,thick,colour), k.line(x1,y1,x2,y2,thick,colour), k.poly([(x,y),...],colour,alpha). Colours are the strings "paper","ink","accent","second","third". No imports but math, no while loops. Fill most of the box (at least 700 wide or high), flat, bold, friendly, several parts, not a single circle."""
+# ---------- the one seat that draws: the drawer skill's form, its checks and its one retry ----------
+DRAWER = os.path.join(HERE, "../the drawer 2"); _draw_lock = threading.Lock()
+def drawer():
+    sys.path.append(DRAWER) if DRAWER not in sys.path else None
+    import form, piececheck
+    return form, piececheck
+def piece_of(t, ident):
+    t = re.sub(r"```\w*", "", t); i = t.find("KINDS["); 
+    if i < 0: return ""
+    code = t[i:].split("\n=== ")[0].strip(); return re.sub(r'KINDS\[\s*["\'][^"\']+["\']\s*\]', f'KINDS["{ident}"]', code, count=1)
 def draw(v, rows, c, note, at, run, name, old):
-    import bring, numpy
-    dr = bring.load(os.path.join(HERE, "../the drawer/drawer.py"), "drawer"); dr.P.poly = bring.paint_poly
-    want = c.get("text") or (old["name"] if old else "") or note
+    form, check = drawer()
     moment = next((s for s in sentences(v.words["words"]) if v.words["words"][s[-1]]["e"] >= (at or 0)), sentences(v.words["words"])[-1])
-    said = " ".join(v.words["words"][i]["w"] for i in moment)
-    ask_ = (f"ANOTHER picture instead of {old['name']} ({old['what']}): a clearly different idea, not a repaint. The user's note: \"{note}\"" if old else f"A small new picture: {want}. The user's note: \"{note}\"")
-    p = f"""In a video ({ABOUT.get(v.name)}) the narrator says: "{said}".
-The user wants: {ask_}
-{FORM}
-Answer with one line "NAME: short name of the thing" and then only the Python file."""
-    fault = ""; uid = re.sub(r"\W+", "_", name)
+    said = " ".join(v.words["words"][i]["w"] for i in moment); want = c.get("text") or note
+    ident = "new_" + re.sub(r"\W+", "_", name)
+    what = (f"a picture for a video ({ABOUT.get(v.name)}) while the narrator says \"{said}\". " +
+            (f"It takes the place of: {old['name']} ({old['what']}). The user does not like that one; their note: \"{note}\". Draw a clearly DIFFERENT idea for the same moment, not a repaint." if old else f"A small new picture the user asks for: {want}. Their note: \"{note}\"."))
+    spec = {"id": ident, "kind": "note", "what": what, "states": [("first", "the thing, whole and clear"), ("second", "the same thing a moment later: something on it has visibly moved, grown or opened")], "moves": "one clear movement from the first state to the second", "needs": "none (no inputs, no words)", "A": {}, "B": {}}
+    # the video's own colours
+    ground = next((r["colours"][0] for r in rows if r["kind"] == "background" and r["colours"]), v.job.design.get("colours", {}).get("ground", "#101014"))
+    ground = v.job.design.get("colours", {}).get("ground") or ground
+    if ground in ("#000000",) and v.name in ("paper", "bees"): ground = next((r["colours"][0] for r in rows if r["kind"] == "background" and r["born"] <= (at or 0) < r["gone"] + 99 and r["colours"]), ground)
+    cols = [r["colours"][0] for r in rows if r["kind"] not in ("background",) and r["colours"]]
+    good = list(dict.fromkeys([x for x in cols if contrast(x, ground) > .2 and hls(x)[2] > .4] + ["#ffd23f", "#e0402a", "#2f62ff", "#f4f1e8"]))
+    pal = {"ground": ground, "ink": "#16161a", "paper": "#f4f1e8", "accent": good[0], "second": next((x for x in good[1:] if contrast(x, good[0]) > .1 and contrast(x, ground) > .15), "#2e7d6b"), "third": "#ff9e6b"}
+    d = f"{run}/draw {name}"; os.makedirs(f"{d}/pieces", exist_ok=True); order = form.order("h", [spec]).replace("example inputs of one video: {}", "no inputs")
+    code, faults, t = "", [], ""
     for n in (1, 2):
-        out = f"{run}/{uid} draw{n}.txt"
-        r = role_run.call(run, f"drawer|{name}", "sonnet", p + (f"\n\nYOUR EARLIER FILE:\n{t}\nCODE FOUND: {fault}\nAnswer with the whole corrected answer." if fault else ""), out, timeout=600); t = r["text"]
-        path = f"{run}/{uid}.py"
-        if "def draw" not in t: fault = "there is no function draw"; continue
-        code = re.sub(r"```\w*", "", t[t.find("def draw"):]); open(path, "w", encoding="utf-8", newline="\n").write("import math\n" + code)
-        bad = dr.check(path, 2); fault = "; ".join(bad)
-        if not bad: break
-    if fault and (not os.path.exists(f"{run}/{uid}.py") or re.match(r"(does not load|crashes|there is no)", fault)): raise Nothing("the new picture could not be drawn")
-    fn = dr.load_drawing(f"{run}/{uid}.py")
-    # where it goes: the old thing's box, or the emptiest spot
+        p = order + (f"\n\nYOUR CODE BEFORE:\n{code}\n\nCode ran it on every frame and found:\n" + "\n".join(f"- {k} {w}: {m}" for k, w, m in faults) + "\nMend these, keep the rest. Answer with the whole corrected piece." if faults else "")
+        r = role_run.call(run, f"drawer|{name}", "sonnet", p, f"{d}/answer{n}.txt", timeout=600); new = piece_of(r["text"], ident)
+        if not new: faults = faults or [("LOAD", "", "no KINDS piece in the answer")]; continue
+        open(f"{d}/pieces/{ident}.js", "w", encoding="utf-8", newline="\n").write(new)
+        with _draw_lock:
+            check.PAL["A"] = pal; frames, settled = check.timeline(spec, "A"); check.build(d, [ident])
+            R_ = check.shoot(d, [{"id": ident, "tag": "A", "frames": frames, "shots": settled}], "the fix 2: check a new drawing")
+            F, _ = check.analyse(spec, "A", R_[0])
+        for x in ("frames.json", "jobs.json", "page.html"): os.path.exists(f"{d}/{x}") and os.remove(f"{d}/{x}")
+        if code and len({x[0] for x in F}) > len({x[0] for x in faults}): break              # a worse second try is not taken
+        code, faults = new, F
+        if not faults: break
+    if not code or any(k in ("LOAD", "CRASH") for k, _, _ in faults): raise Nothing("the new picture could not be drawn")
     t0 = at or 0; here = [r for r in rows if r["born"] <= t0 < r["gone"] and r["kind"] not in ("background", "map")]
     if old: box, born, gone = old["box"], old["born"], old["gone"]
     else:
         s = .3 * v.W; spots = [(x * v.W, y * v.H) for x in (.2, .5, .8) for y in (.16, .34, .55, .74)]
         x, y = min(spots, key=lambda p: (sum(inter([p[0] - s / 2, p[1] - s / 2, p[0] + s / 2, p[1] + s / 2], r["box"]) for r in here), abs(p[0] - v.W / 2)))
         box = [x - s / 2, y - s / 2, x + s / 2, y + s / 2]; born, gone = max(0, v.words["words"][moment[0]]["s"]), min(v.length, v.words["words"][moment[-1]]["e"] + .8)
-    side = max(260, min(v.W * .9, max(box[2] - box[0], box[3] - box[1])))
+    side = max(300, min(v.W * .9, max(box[2] - box[0], box[3] - box[1])))
     cx = max(side / 2, min(v.W - side / 2, (box[0] + box[2]) / 2)); cy = max(side / 2, min(v.H - side / 2, (box[1] + box[3]) / 2))
-    # the video's own colours
-    cols = [c_ for r in rows for c_ in r["colours"][:2] if r["kind"] not in ("background",)]
-    ground = next((r["colours"][0] for r in rows if r["kind"] == "background" and r["colours"]), v.job.design.get("colours", {}).get("ground", "#101014"))
-    ground = v.job.design.get("colours", {}).get("ground", ground)
-    good = list(dict.fromkeys([x for x in cols if contrast(x, ground) > .2] + ["#f4f1e8", "#ffd23f", "#e0402a", "#2f62ff", "#141418"]))
-    accent = [x for x in good if hls(x)[2] > .4] or good
-    pal = {"paper": "#f4f1e8", "ink": "#16161a", "accent": accent[0], "second": next((x for x in accent[1:] if contrast(x, accent[0]) > .1), "#2e7d6b"), "third": "#ff9e6b", "ground": ground}
-    frames = []
-    for q in range(11):
-        pen = bring.Pen(pal); fn(dr.Pen(pen, dr.STYLE), q / 10, .4, dict(pal, label="")); frames.append(pen.L)
-    ident = "new_" + uid
-    fix = {"op": "add", "id": ident, "ids": [ident], "kind": "shapes", "at": born, "gone": gone, "how": "pop", "props": {"set": ident, "x": round(cx), "y": round(cy), "size": round(side), "s": 0, "pal": {}, "z": 20}, "keys": [{"p": {"s": 10}, "t": born + .5, "d": max(.6, min(2.0, (gone - born) / 2))}]}
-    nm = re.search(r"NAME:\s*(.+)", t); nm = re.sub(r"[^\w -]", "", nm[1]).strip().lower()[:30] if nm else "new picture"
-    return fix, {ident: frames}, (f"drew a new picture ({nm}) instead of {short(old)}; the old one is kept" if old else f"added a picture of {nm}")
+    fix = {"op": "add", "id": ident, "ids": [ident], "kind": ident, "code": code, "at": born, "gone": gone, "how": "pop", "props": {"x": round(cx), "y": round(cy), "w": round(side), "h": round(side), "s": 0, "t": 0, "col": pal, "z": 20},
+           "keys": [{"p": {"s": 1}, "t": born + .5, "d": max(.6, min(2.0, (gone - born) / 2))}], "left": [f"{k} {w}" for k, w, _ in faults]}
+    return fix, {}, (f"drew a new picture instead of {short(old)}; the old one is kept" if old else "added a new picture") + (" (my checks still find a fault in it)" if faults else "")
 
 # ---------- (e) the drawn check ----------
 def times_for(v, a, b, fine):
@@ -332,7 +349,7 @@ def check(v, B, A, ims_b, ims_a, ts, allowed, flags, added):
     changed_boxes = any(B[t] != A.get(t) for t in B)
     diffs = [(np.abs(np.asarray(a, np.int16) - np.asarray(b, np.int16)).sum(2) > 40) for a, b in zip(ims_b, ims_a)]
     if not any(d.mean() > .0012 for d in diffs) and not flags["move"]: return "nothing anyone could see changes on screen"
-    if not changed_boxes: return "nothing on screen changes"
+    if not changed_boxes: return "there is no bounce in it to take away" if any(m[0] == "bounce" for m in flags["move"]) else "nothing on screen changes"
     # outside what was asked: by the pieces' own boxes
     other = {}
     for t in B:
@@ -357,11 +374,8 @@ def check(v, B, A, ims_b, ims_a, ts, allowed, flags, added):
                 if (x[0][2] - x[0][0]) < 1.05 * W and over(x[0]) > max(.06, (over(y[0]) if y and y[1] > .5 else worst_was) + .05): off[i] = off.get(i, 0) + 1
             if x[3] and i in allowed and x[4] and x[4] < .016 * H and (not y or x[4] < y[4] - 1): tiny[i] = tiny.get(i, 0) + 1
             if x[3]:                                                     # a word
-                for j, z in A[t].items():
-                    if j == i or z[3] or z[1] < .5 or size_of(z[0]) > .6 * W * H or (i not in allowed and j not in allowed): continue
-                    o = inter(x[0], z[0]) / max(1, size_of(x[0]))
-                    o0 = inter(y[0], was[j][0]) / max(1, size_of(y[0])) if y and j in was and was[j][1] > .5 else 0
-                    if o > .35 and o0 < .15: under[i] = under.get(i, 0) + 1
+                def lies(S, bx): return min(1, sum(inter(bx, z[0]) for j, z in S.items() if j != i and not z[3] and z[1] >= .5 and size_of(z[0]) <= .6 * W * H and (i in allowed or j in allowed)) / max(1, size_of(bx)))
+                if lies(A[t], x[0]) > .35 and (not y or lies(was, y[0]) < .15): under[i] = under.get(i, 0) + 1
     n = max(2, int(.04 * len(A)))
     if any(c > n for c in off.values()): return "something would run off the screen"
     if any(c > 2 for c in tiny.values()): return "words would become too small to read"
@@ -390,6 +404,9 @@ def check(v, B, A, ims_b, ims_a, ts, allowed, flags, added):
     # movement: measured on the boxes
     for m in flags["move"]:
         tg = flags["target"]; kind = m[0]
+        if kind in ("speed", "energy") and flags.get("warp"):          # a recorded drawing: slower or faster by construction; it only has to show
+            if not any(d.mean() > .0012 for d in diffs): return "the movement there is too small for the change to be seen"
+            continue
         def moving(S):
             T = sorted(S); n_ = 0
             for p, q in zip(T, T[1:]):
@@ -410,7 +427,7 @@ def check(v, B, A, ims_b, ims_a, ts, allowed, flags, added):
             if moving(B) == 0: return "this thing does not move, so it cannot be calmer or livelier"
             if abs(moving(A) - moving(B)) < max(2, .12 * moving(B)) and abs(path(A) - path(B)) < .08 * max(1, path(B)): return "the movement would look the same"
         if kind == "bounce":
-            if m[1] < 0 and path(A) > path(B) * .97 or m[1] > 0 and path(A) < path(B) * 1.02: return "there is no bounce to change there" if m[1] < 0 else "it would not bounce more"
+            if m[1] < 0 and path(A) > path(B) * .97 or m[1] > 0 and path(A) < path(B) * 1.02: return "there is no bounce in it to take away" if m[1] < 0 else "it would not bounce more"
         if kind == "time":
             a_, b_ = first(B), first(A)
             def change(S): return [t for t in sorted(S) if S[t] and any(S[t].get(i) != B.get(t, {}).get(i) for i in tg)]
@@ -446,7 +463,12 @@ def apply_and_check(v, rows, changes, note, at, run, name, do_check=True, extra=
         fixes, allowed, words, drawings, says, flags = plan(v, rows, changes, note, at, B, run, name, None)
     except Nothing as e: return {"fault": str(e), "plain": True, "sec_check": secs}
     draw_s = 0
-    if not fixes: return {"fault": "there is nothing to change for that", "plain": True, "sec_check": secs}
+    if not fixes and not words and any(c["kind"] == "bounce" for c in changes): return {"fault": "there is no bounce in it to take away", "plain": True, "sec_check": secs}
+    if not fixes and not words: return {"fault": "there is nothing to change for that", "plain": True, "sec_check": secs}
+    warps = [f for f in fixes if f["op"] == "warp"]
+    if warps:
+        flags["warp"] = True; st = sorted(set(st) | {round(min(v.length - .05, f["a"] + (f["b"] - f["a"]) * q), 2) for f in warps[:2] for q in (.35, .7)}); bx = sorted(set(ts) | set(st))
+        (rb,), s, w = see.look([{"page": base, "boxes": bx, "stills": st}], "drawn check: before again"); secs += s; wait += w; B = as_map(rb)
     t0 = time.time(); after = v.page(f"after {re.sub(r'[^\w]+', '_', run[-20:] + name)}.html", fixes, words, drawings); secs += time.time() - t0
     (ra,), s, w = see.look([{"page": after, "boxes": bx, "stills": st}], "drawn check: after"); secs += s; wait += w
     A = as_map(ra); os.remove(after); t0 = time.time()

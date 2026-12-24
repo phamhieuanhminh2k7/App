@@ -1,0 +1,38 @@
+whole: a name stays once pictured
+hero: 62
+carrier: sheet
+turns: 0 cream | 14 navy | 42 cream | 60 yellow
+build_poster 0 3 | 3 | | a stranger appears
++ icon 0 3 | 2 | person | person pops in on 2
+quiet_line 4 7 | 7 | leaves out 7 | sheet prints the name word
++ sheet 4 7 | 7 | label NAME, standing | sheet stands up on 7
+number_hero 8 10 | 8 | 10, under it: seconds later | the short time stands giant
++ icon 8 10 | 9 | clock | clock pops in on 9
+sink_small 11 13 | 13 | | gone shrinks to a speck
++ sheet 11 13 | 13 | label NAME, tips flat | MUST: the NAME sheet stands from 11 and starts to tip on 13, not before, until only a hairline is left
+strike_out 14 18 | 18 | | MUST: "broken" (18) is struck through just after it is heard, never before; "memory" (15) and "not" (17) are not struck
+slam_huge 19 22 | 20 | | never slams, the real reason
++ icon 19 22 | 21 | jar, empty | MUST: an open jar pops in on 21, empty from its first frame; nothing goes in or comes out
+quiet_line 23 25 | 25 | | she talks, small and calm
++ icon 23 25 | 24 | person | same person as at 2
+stretch_word 26 32 | 32 | | own hello crowds everything out
+sink_small 33 38 | 37 | | tiny shrinks, still readable
++ tiny 33 38 | 37 | stays far, no label | small block far off
+strike_out 39 41 | 41 | | hook struck after 41
++ fall 39 41 | 41 | sheets, no label | nothing holds them, they drop
+shake_word 42 46 | 44 | leaves out 42 | hard trembles
++ sheet 42 46 | 42 | label BAKER, tips flat on 46 | MUST: the sheet stands with BAKER on it on 42 and starts to tip on 46, not before; BAKER is printed only on the sheet
+build_poster 47 55 | 55 | | the man is easy, easy biggest
++ icon 47 52 | 48 | person | the baker himself on 48
++ icon 53 55 | 53 | hand, white | floury hand on 53, stays
+quiet_line 56 59 | 57 | leaves out 59 | calm before the hit
++ sheet 56 59 | 59 | label NAME, standing | the lost name stands again
+flood_hit 60 62 | 62 | yellow | MUST: the ground turns yellow on 62, not before, and "picture" fills the screen; no drawing appears
+circle_point 63 66 | 66 | | ring around once
++ figure 63 66 | 66 | 1 | first try, beats on 66
+build_poster 67 73 | 70 | | again biggest
++ travel 67 73 | 73 | person | walks off, leaving on 73
+number_hero 74 75 | 74 | 3, under it: tries | three stands giant
+final_hold 76 78 | 78 | | stays, large and still
++ sheet 76 78 | 76 | label NAME, standing | MUST: the NAME sheet stands upright from 76 to the end; it never tips and nothing moves after 78
+missing: no hook drawing; no picture frame for the name to hang on; no baker with flour on his hands, only a plain person and hand; no sure empty state for the jar; no speech or thought sign for 23 to 32

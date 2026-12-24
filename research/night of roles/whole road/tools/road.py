@@ -26,6 +26,13 @@ def lead(n, model=None, short=False):
 def facts(n):
     job = J(n); head, calls, fs = floor.parse_plan(job)
     floor.write(f"{job.p}/video/facts.txt", "".join(" | ".join(f) + "\n" for f in fs)); print(len(fs), "facts")
+def parsed(t):
+    """every entry with "size" and "forms", wherever a slip of a brace put it (a drawer closed its outer object early: 2 of 16 kept)"""
+    out = {}; dec = json.JSONDecoder()
+    for m in re.finditer(r'"([\w-]+)"\s*:\s*(?=\{\s*"size")', t):
+        try: out[m.group(1)] = dec.raw_decode(t, m.end())[0]
+        except ValueError: pass
+    return out
 def drawer(n, note=None):
     job = J(n); head, calls, fs = floor.parse_plan(job); D = job.design
     lib = os.path.join(ROAD, "kind", "drawings.json"); old = json.load(open(lib, encoding="utf-8")) if os.path.exists(lib) else {}
@@ -41,13 +48,25 @@ THE PLAN OF THE VIDEO (so that you see what each thing does):
 {plan}
 Answer with only the JSON."""
     t = floor.model_call(job, "drawer" if not note else "drawer repair", "sonnet", p + (f"\n\nYOUR EARLIER DRAWINGS:\n{floor.read(job.p + '/video/drawings.json')}\nWHAT IS WRONG: {note}\nAnswer with ONLY the entries you change, whole." if note else ""), job.o("drawer answer.txt"), think=False, timeout=900)
-    got = floor.json_of(t); got = got.get("drawings", got)
+    got = parsed(t)
     if note:
         all_ = json.load(open(job.p + "/video/drawings.json", encoding="utf-8"))["drawings"] if "drawings" in json.load(open(job.p + "/video/drawings.json", encoding="utf-8")) else json.load(open(job.p + "/video/drawings.json", encoding="utf-8"))
         all_.update(got); got = all_
     floor.write(job.p + "/video/drawings.json", got)
     print("drawn:", ", ".join(f"{k}({len(v.get('forms', {}))})" for k, v in got.items()))
     print("facts without a drawing:", [f[0] for f in fs if f[0] not in got and (len(f) < 3 or f[2] != "value")])
+def more(n, names, note=None):
+    """NOT in the floor: add pieces to a kind's file that already stands, without rewriting it"""
+    job = J(n); old = floor.read(job.p + "/pieces.js"); cat = floor.catalogue(job)
+    p = floor.draw_prompt(job, names) + f"""
+
+THE FILE THAT ALREADY STANDS (it works; its shared helpers, KINDS and the pieces in it stay as they are):
+{old}
+
+{("WHAT IS WRONG WITH THESE PIECES (measured or seen; mend it in general, never for one subject): " + note) if note else ""}
+Write ONLY the pieces {', '.join(names)}{" (they replace the ones of the same name above: a later PIECES[...] = wins)" if note else ""}: new JavaScript that will be APPENDED at the end of that file. Use its helpers. Do not repeat or redefine anything that is in it (no `const`, `let` or `function` with a name that exists; wrap your code in (function(){{ ... }})(); if the helpers are reachable that way). Answer with only the JavaScript."""
+    t = floor.model_call(job, "pieces added" if not note else "pieces replaced", "sonnet", p, job.o("pieces added.js"), think=False, timeout=900)
+    floor.write(job.p + "/pieces.js", old + "\n\n// ---- added later: " + ", ".join(names) + "\n" + floor.clean_js(t))
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8"); cmd, n, rest = sys.argv[1], sys.argv[2], sys.argv[3:]
     if cmd == "new": new(n)
@@ -56,3 +75,4 @@ if __name__ == "__main__":
     elif cmd == "call": floor.call(J(n))
     elif cmd == "drawer": drawer(n, rest[0] if rest else None)
     elif cmd == "facts": facts(n)
+    elif cmd == "more": more(n, rest[0].split(","), floor.read(rest[1]) if len(rest) > 1 else None)

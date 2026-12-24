@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "longer", "items": ["i33", "i32"], "how": "keep the final '2' and its two bottom units on screen until the video ends", "amount": "much", "when": "moment", "word": "Half", "old": null, "text": null} ], "assumed": "The last line means the final value '2' and its units, since the subtitles already stay to the end."}

@@ -569,7 +569,7 @@ const LOOK = {
     ctx.translate(540, 1000);
     const k = 3.6 * (1 + 0.015 * Math.sin(t * 3));
     ctx.scale(k, k);
-    figure(ctx, e.colour, { t, state: 'kill' });
+    figure(ctx, e.colour, { t, state: e.state || 'kill' });
     ctx.restore();
     label(ctx, e.name, 540, 1200, 80, e.colour, 940, true, '#000000');
     const lines = wrap(ctx, e.line, 58, 940, 3);
@@ -651,14 +651,14 @@ KINDS.look = {
   draw(c, p) {
     const d = JSON.parse(p.json), y = 1075;
     c.fillStyle = "#1c2350"; c.strokeStyle = d.lie ? "#ff3348" : "#ffe16d"; c.lineWidth = 9; if (d.lie) c.setLineDash([26, 16]); c.beginPath(); c.roundRect(170, y, 740, 355, 28); c.fill(); c.stroke(); c.setLineDash([]);
-    c.font = "900 46px Arial Black"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#cfd8ff"; c.fillText(d.lie ? "SAYS WHO?" : "IN " + d.room, 540, y + 45);
+    c.font = "900 46px Arial Black"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#cfd8ff"; c.fillText(d.head || (d.lie ? "SAYS WHO?" : "IN " + d.room), 540, y + 45);
     if (d.who) { c.save(); c.translate(d.thing ? 420 : 540, y + 250); c.scale(1.65, 1.65); LOOK.crew(c, { colour: d.col, name: "", state: "stand", phase: p.ph, facing: 1, zoom: 2, progress: 0 }); const w = WEARAT[d.wears]; if (w) wear(c, d.wears, w[0], w[1], 1); c.restore(); }
     if (d.thing) { c.save(); c.translate(d.who ? 660 : 540, y + 220); if (d.empty) { c.setLineDash([14, 12]); c.lineWidth = 8; c.strokeStyle = "#fff"; c.strokeRect(-80, -80, 160, 160); c.setLineDash([]); } else icon(c, d.thing, 2.1); c.restore(); }
     if (d.sort) { c.save(); wear(c, d.sort, 540, y + 220, 3.4); c.restore(); }
   }, box: () => [170, 1075, 910, 1430]
 };
 KINDS.eject = { draw(c, p) { LOOK.eject(c, { name: p.nm, colour: p.col, line: p.msg, p: p.p, t: p.ph }); }, box: full };
-KINDS.ending = { draw(c, p) { LOOK.ending(c, { title: p.title, name: p.nm, colour: p.col, line: p.msg, p: p.p, t: p.ph }); if (WEARAT[p.wears]) { c.translate(540, 1000); c.scale(3.6, 3.6); const w = WEARAT[p.wears]; wear(c, p.wears, w[0], w[1], 1); } }, box: full };
+KINDS.ending = { draw(c, p) { LOOK.ending(c, { title: p.title, name: p.nm, colour: p.col, line: p.msg, p: p.p, t: p.ph, state: p.state }); if (WEARAT[p.wears]) { c.translate(540, 1000); c.scale(3.6, 3.6); const w = WEARAT[p.wears]; wear(c, p.wears, w[0], w[1], 1); } }, box: full };
 
 PIECES.always.push(function (kit) {
   const W = kit.assets.world, L = W.length, person = {}; W.people.forEach(p => person[p.id] = p);
@@ -670,7 +670,8 @@ PIECES.always.push(function (kit) {
   const glide = (id, key) => kit.to(id, { [key]: L }, 0, L, "linear");
   const add = (id, kind, props, t, how, dur) => kit.add(id, kind, { ph: 0, ...props }, t, { how: how || "none", dur: dur || 0 });
   add("cam", "cam", { cx: W.cam[0][1], cy: W.cam[0][2], z: W.cam[0][3], z_: 0 }, 0); kit.to("cam", { ph: L }, 0, L, "linear");
-  let prev = 0; W.cam.slice(1).forEach(([t, x, y, z]) => { const from = Math.max(prev, t - 0.9); kit.to("cam", { cx: x, cy: y, z }, from, Math.max(0.15, t - from), "inout"); prev = Math.max(t, from + 0.15); });
+  let prev = 0; const keys = W.cam.slice(1).filter((k, i, a) => !(a[i + 1] && a[i + 1][0] - k[0] < 1.0));
+  keys.forEach(([t, x, y, z]) => { const from = Math.max(prev, t - 1.2), dur = Math.max(1.0, t - from); kit.to("cam", { cx: x, cy: y, z }, from, dur, "inout"); prev = from + dur; });
   W.corridors.forEach((r, i) => add("corr" + i, "corr", { r, z: 1 }, 0));
   W.rooms.forEach(r => add("room_" + r.id, "room", { r, z: 2, tag: "room:" + r.id }, 0));
   W.people.forEach((p, i) => {
@@ -715,25 +716,28 @@ PIECES.always.push(function (kit) {
     });
     kit.remove(id, b.t1, 0.2);
   });
-  W.claims.forEach((cl, i) => {
+  const reasons = [];
+  W.votes.forEach((v, k) => { const c = v.because.map(x => W.clues.find(q => q.id === x)).filter(Boolean).sort((a, b) => (b.who === v.for) - (a.who === v.for))[0]; const b = W.boards.find(b => v.t >= b.t0 - .1 && v.t < b.t1); if (c && b) reasons.push({ t0: v.t - .3, t1: Math.min(b.t1, v.t + 1.25), clue: c.id, lie: false, who: v.voter, vote: true }); });
+  W.claims.concat(reasons).forEach((cl, i) => {
     const c = W.clues.find(x => x.id === cl.clue); if (!c) return;
     const who = c.who && person[c.who], th = W.things.find(x => x.id === c.what), room = W.rooms.find(r => r.id === c.room);
-    const d = { lie: cl.lie, room: room.name, who: c.who || "", col: who ? who.colour : "", wears: who ? who.wears : "", thing: th ? th.name : "", empty: c.kind === "empty place", sort: c.kind === "piece left" ? c.what : "" };
-    add("look" + i, "look", { json: JSON.stringify(d), z: 55, tag: "look back window" }, cl.t0 + .35, "fade", 0.2); kit.to("look" + i, { ph: L }, cl.t0, L, "linear"); kit.remove("look" + i, cl.t1 - .05, 0.1);
-    if (c.who) { const row = W.people.findIndex(p => p.id === c.who); add("mark" + i, "mark", { row, z: 56, tag: "marked row" }, cl.t0 + .5, "fade", 0.2); kit.remove("mark" + i, cl.t1 - .05, 0.1); }
+    const d = { head: cl.vote ? person[cl.who].name + " GOES BY" : "", lie: cl.lie, room: room.name, who: c.who || "", col: who ? who.colour : "", wears: who ? who.wears : "", thing: th ? th.name : "", empty: c.kind === "empty place", sort: c.kind === "piece left" ? c.what : "" };
+    add("look" + i, "look", { json: JSON.stringify(d), z: 55, tag: "look back window" }, cl.t0 + (cl.vote ? .3 : .35), "fade", 0.2); kit.to("look" + i, { ph: L }, cl.t0, L, "linear"); kit.remove("look" + i, cl.t1 - .05, 0.1);
+    if (c.who && !cl.vote) { const row = W.people.findIndex(p => p.id === c.who); add("mark" + i, "mark", { row, z: 56, tag: "marked row" }, cl.t0 + .5, "fade", 0.2); kit.remove("mark" + i, cl.t1 - .05, 0.1); }
   });
-  const stripes = texts("stripe"), truths = texts("truths"), verdict = texts("verdict"); let na = 0, ne = 0;
+  const stripes = texts("stripe"); let na = 0;
+  const rowOf = (ev, k) => { const c = callOf(ev); return c && c.row && c.row[k]; };
   W.overlays.forEach((o, i) => {
     const id = "over" + i, p = o.p && person[o.p], d = o.t1 - o.t0;
     if (o.kind === "alert") add(id, "alert", { msg: String(stripes[na++] || "SOMETHING IS WRONG").toUpperCase(), p: 0, z: 70, tag: "alarm stripe" }, o.t0);
-    if (o.kind === "eject") add(id, "eject", { nm: p.name, col: p.colour, msg: String(truths[ne++] || p.name + " was thrown out."), p: 0, z: 70, tag: "typed truth" }, o.t0, "fade", 0.2);
-    if (o.kind === "ending") add(id, "ending", { nm: p.name, col: p.colour, wears: p.wears, title: String(typeof verdict === "string" ? verdict : verdict[0] || "THE END").toUpperCase(), msg: String(truths[truths.length - 1] || ""), p: 0, z: 80, tag: "end card" }, o.t0, "fade", 0.3);
+    if (o.kind === "eject") add(id, "eject", { nm: p.name, col: p.colour, msg: String((rowOf(o.event, "truths") || [])[0] || p.name + " was thrown out."), p: 0, z: 70, tag: "typed truth" }, o.t0, "fade", 0.2);
+    if (o.kind === "ending") add(id, "ending", { nm: p.name, col: p.colour, wears: p.wears, state: W.ending === "culprit gets away" || W.ending === "culprit equals others" ? (W.deed === "attack" ? "kill" : "walk") : "stand", title: String(rowOf(o.event, "verdict") || "THE END").toUpperCase(), msg: String((rowOf(o.event, "truths") || []).slice(-1)[0] || ""), p: 0, z: 80, tag: "end card" }, o.t0, "fade", 0.3);
     kit.to(id, { ph: L }, o.t0, L, "linear"); kit.to(id, { p: 1 }, o.t0, o.kind === "ending" ? 1 : d, "linear"); if (o.kind !== "ending") kit.remove(id, o.t1, 0.2);
   });
   W.captions.forEach((c, i) => {
-    const lines = kit.measure(c.text, 62) > 940 ? 2 : 1, h = lines * 70 + 44, y = 1660;
+    const lines = kit.measure(c.text, 74) > 930 ? 2 : 1, h = lines * 82 + 44, y = 1650;
     kit.add("plate" + i, "rect", { x: 50, y: y - h / 2, w: 980, h, r: 30, fill: "#0b0e22", z: 90 }, c.t0, { how: "fade", dur: 0.12 });
-    kit.add("cap" + i, "text", { x: 540, y, text: c.text, size: 62, color: "#ffffff", weight: "900", maxw: 930, z: 91 }, c.t0, { how: "fade", dur: 0.12 });
+    kit.add("cap" + i, "text", { x: 540, y, text: c.text, size: 74, color: "#ffffff", weight: "900", maxw: 930, z: 91 }, c.t0, { how: "fade", dur: 0.12 });
     const end = i + 1 < W.captions.length ? Math.min(c.t1, W.captions[i + 1].t0 - 0.02) : c.t1;
     const ending = W.overlays.find(o => o.kind === "ending");
     if (!(ending && i === W.captions.length - 1)) { kit.remove("plate" + i, end - 0.1, 0.1); kit.remove("cap" + i, end - 0.1, 0.1); }

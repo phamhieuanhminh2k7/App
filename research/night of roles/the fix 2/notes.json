@@ -1,0 +1,562 @@
+[
+ {
+  "id": "data01",
+  "video": "data",
+  "note": "first big number too huge, shrink it a bit",
+  "at": 0.0,
+  "sort": "size"
+ },
+ {
+  "id": "data02",
+  "video": "data",
+  "note": "orange on the poor half is too bright, soften it",
+  "at": 27.0,
+  "sort": "colour"
+ },
+ {
+  "id": "data03",
+  "video": "data",
+  "note": "the people rows should come in before the earning words",
+  "at": 10.0,
+  "sort": "earlier/later"
+ },
+ {
+  "id": "data04",
+  "video": "data",
+  "note": "pile bars slide in too fast, slow em down",
+  "at": 12.0,
+  "sort": "slower/faster"
+ },
+ {
+  "id": "data05",
+  "video": "data",
+  "note": "coin stacks bounce way too much, looks cheap",
+  "at": 14.0,
+  "sort": "bouncy"
+ },
+ {
+  "id": "data06",
+  "video": "data",
+  "note": "make the people figures come in from the left side not just pop up",
+  "at": 16.0,
+  "sort": "comes-from-a-side"
+ },
+ {
+  "id": "data07",
+  "video": "data",
+  "note": "move the heading up a little, its sitting on top of the chart",
+  "at": 20.0,
+  "sort": "move"
+ },
+ {
+  "id": "data08",
+  "video": "data",
+  "note": "background jumping from cream to black is too jumpy, calmer pls",
+  "at": 22.0,
+  "sort": "calmer/livelier"
+ },
+ {
+  "id": "data09",
+  "video": "data",
+  "note": "too many lines on the chart, simplify it",
+  "at": 18.0,
+  "sort": "simpler"
+ },
+ {
+  "id": "data10",
+  "video": "data",
+  "note": "delete the small subtitle under the top heading, nobody reads it",
+  "at": 1.0,
+  "sort": "remove"
+ },
+ {
+  "id": "data11",
+  "video": "data",
+  "note": "add a tiny label saying earn vs own on the side",
+  "at": 12.0,
+  "sort": "add-something"
+ },
+ {
+  "id": "data12",
+  "video": "data",
+  "note": "coin stacks look weird, try a bag icon instead",
+  "at": 7.0,
+  "sort": "another-drawing"
+ },
+ {
+  "id": "data13",
+  "video": "data",
+  "note": "change the word middle to something else, sounds off",
+  "at": 22.0,
+  "sort": "change-a-word"
+ },
+ {
+  "id": "data14",
+  "video": "data",
+  "note": "keep the last line up longer before it goes, people need time",
+  "at": 27.0,
+  "sort": "keep-longer"
+ },
+ {
+  "id": "data15",
+  "video": "data",
+  "note": "whole thing looks too corporate, make it feel more like a shop ad",
+  "at": 31.0,
+  "sort": "whole-look"
+ },
+ {
+  "id": "data16",
+  "video": "data",
+  "note": "idk something about the pale blue bugs me, cant say what",
+  "at": 25.0,
+  "sort": "vague-dislike"
+ },
+ {
+  "id": "data17",
+  "video": "data",
+  "note": "two things: make the text bigger and the coins more gold",
+  "at": 6.0,
+  "sort": "two-wishes"
+ },
+ {
+  "id": "data18",
+  "video": "data",
+  "note": "where is the bit with the actual people? dont see it",
+  "at": 26.0,
+  "sort": "not-there"
+ },
+ {
+  "id": "data19",
+  "video": "data",
+  "note": "make the move smoother between the scenes",
+  "at": 25.0,
+  "sort": "move"
+ },
+ {
+  "id": "data20",
+  "video": "data",
+  "note": "replace the word poorest with lower income, sounds nicer",
+  "at": 16.0,
+  "sort": "change-a-word"
+ },
+ {
+  "id": "map01",
+  "video": "map",
+  "note": "the big number is tiny, make it way bigger like fill half the screen",
+  "at": 11.0,
+  "sort": "size"
+ },
+ {
+  "id": "map02",
+  "video": "map",
+  "note": "the green country is ugly. make it a diffrent green not that gross one",
+  "at": 9.0,
+  "sort": "colour"
+ },
+ {
+  "id": "map03",
+  "video": "map",
+  "note": "the name label should slide in from the left, not just pop up",
+  "at": 9.0,
+  "sort": "move"
+ },
+ {
+  "id": "map04",
+  "video": "map",
+  "note": "the name shows up way too late. bring it earlier",
+  "at": 4.0,
+  "sort": "earlier/later"
+ },
+ {
+  "id": "map05",
+  "video": "map",
+  "note": "the zoom is too fast i cant see where we are. slow it down",
+  "at": 6.0,
+  "sort": "slower/faster"
+ },
+ {
+  "id": "map06",
+  "video": "map",
+  "note": "make the 40x bounce when it shows up, make it bouncy",
+  "at": 12.0,
+  "sort": "bouncy"
+ },
+ {
+  "id": "map07",
+  "video": "map",
+  "note": "the water line should come in from the right side not the middle",
+  "at": 23.0,
+  "sort": "comes-from-a-side"
+ },
+ {
+  "id": "map08",
+  "video": "map",
+  "note": "this whole part is boring, make it way more lively",
+  "at": 19.0,
+  "sort": "calmer/livelier"
+ },
+ {
+  "id": "map09",
+  "video": "map",
+  "note": "too many words on screen at once, make it simpler pls",
+  "at": 22.0,
+  "sort": "simpler"
+ },
+ {
+  "id": "map10",
+  "video": "map",
+  "note": "get rid of the little dots, they are distracting",
+  "at": 22.0,
+  "sort": "remove"
+ },
+ {
+  "id": "map11",
+  "video": "map",
+  "note": "add a little flag for lesotho so i know which one it is",
+  "at": 10.0,
+  "sort": "add-something"
+ },
+ {
+  "id": "map12",
+  "video": "map",
+  "note": "can u draw a little truck carrying water going up the tunnel",
+  "at": 24.0,
+  "sort": "another-drawing"
+ },
+ {
+  "id": "map13",
+  "video": "map",
+  "note": "the subtitle says neighbours but make it neighbors lol",
+  "at": 1.0,
+  "sort": "change-a-word"
+ },
+ {
+  "id": "map14",
+  "video": "map",
+  "note": "the mountain bit goes away too fast, keep it on screen longer",
+  "at": 22.0,
+  "sort": "keep-longer"
+ },
+ {
+  "id": "map15",
+  "video": "map",
+  "note": "the whole thing looks like a school project, make it look more real",
+  "at": 30.0,
+  "sort": "whole-look"
+ },
+ {
+  "id": "map16",
+  "video": "map",
+  "note": "idk something about the middle part feels off, not sure what",
+  "at": 14.0,
+  "sort": "vague-dislike"
+ },
+ {
+  "id": "map17",
+  "video": "map",
+  "note": "make the globe blue AND take out the line at the end",
+  "at": 4.0,
+  "sort": "two-wishes"
+ },
+ {
+  "id": "map18",
+  "video": "map",
+  "note": "where's the part about the mountains?? i heard it but i dont see them anywhere",
+  "at": 22.0,
+  "sort": "not-there"
+ },
+ {
+  "id": "map19",
+  "video": "map",
+  "note": "the red country should move to the center so its not hiding",
+  "at": 8.0,
+  "sort": "move"
+ },
+ {
+  "id": "map20",
+  "video": "map",
+  "note": "the red one inside is too bright, make it darker",
+  "at": 11.0,
+  "sort": "colour"
+ },
+ {
+  "id": "paper01",
+  "video": "paper",
+  "note": "Good heavens, the red sheet of paper, once it has folded itself into that thick little block, is far too small for anyone at the back of a room to see, and I would be most grateful if you would make it considerably larger so that the children can actually see what is happening to it.",
+  "at": 11.0,
+  "sort": "size"
+ },
+ {
+  "id": "paper02",
+  "video": "paper",
+  "note": "The red is far too shouting a colour for something so serious, and I was rather hoping for a softer, older sort of red, something like a brick wall in autumn, if you would be so kind as to try it.",
+  "at": 5.0,
+  "sort": "colour"
+ },
+ {
+  "id": "paper03",
+  "video": "paper",
+  "note": "Would you please allow the folded sheet to drift gently towards the centre of the picture as the narration speaks, rather than sitting there in the corner looking as though it has been forgotten by everybody in the room.",
+  "at": 5.0,
+  "sort": "move"
+ },
+ {
+  "id": "paper04",
+  "video": "paper",
+  "note": "The words forty-two ought to arrive a good deal sooner than they currently do, because by the time the narrator reaches them my attention has wandered off to lunch, and I should like them to appear before the children lose their patience entirely.",
+  "at": 29.0,
+  "sort": "earlier/later"
+ },
+ {
+  "id": "paper05",
+  "video": "paper",
+  "note": "The folds are going far too quickly for anyone to follow them properly, and I must insist that they slow down so the pupils can see each one double before the next one arrives, as the narrator himself is trying so very carefully to explain.",
+  "at": 6.0,
+  "sort": "slower/faster"
+ },
+ {
+  "id": "paper06",
+  "video": "paper",
+  "note": "When the block finally lands on the table it should give a small bounce, like a dropped ball, because at present it simply sits there dead, and I cannot think why anyone would want a falling thing to look so lifeless.",
+  "at": 12.0,
+  "sort": "bouncy"
+ },
+ {
+  "id": "paper07",
+  "video": "paper",
+  "note": "The yellow finger ought to slide in from the left hand side of the screen, politely, as though it has only just remembered where it left its gloves, rather than appearing out of nowhere in the middle of the frame like a conjuring trick.",
+  "at": 19.0,
+  "sort": "comes-from-a-side"
+ },
+ {
+  "id": "paper08",
+  "video": "paper",
+  "note": "The Moon section is far too sleepy for the excitement the narrator is putting into his voice, so I should like it to feel a little livelier, with perhaps a flicker or two of light about its edges to wake the whole room up.",
+  "at": 26.0,
+  "sort": "calmer/livelier"
+ },
+ {
+  "id": "paper09",
+  "video": "paper",
+  "note": "There is simply far too much going on at once on the plain background, with the words, the paper, the hand, the tower and the line all competing for attention, and I would much prefer it if you could strip the whole thing back to something a child could follow without a headache.",
+  "at": 15.0,
+  "sort": "simpler"
+ },
+ {
+  "id": "paper10",
+  "video": "paper",
+  "note": "Please take away the hand, the one that gives up, as it distracts from the paper and I cannot see that it adds one jot to the lesson, and I should be grateful for its departure before the next class arrives.",
+  "at": 14.0,
+  "sort": "remove"
+ },
+ {
+  "id": "paper11",
+  "video": "paper",
+  "note": "Could you possibly add a small caption under the block saying each fold doubles everything before it, in plain letters, because the narrator says it so well but a child who is looking at the picture will need it written down somewhere they can read it.",
+  "at": 8.0,
+  "sort": "add-something"
+ },
+ {
+  "id": "paper12",
+  "video": "paper",
+  "note": "Beside the sheet, perhaps draw a second thin strip of paper, unfolded, so the viewer can compare the tenth of a millimetre with the thick block at the end, which is really the whole point of the exercise and is currently missing.",
+  "at": 1.0,
+  "sort": "another-drawing"
+ },
+ {
+  "id": "paper13",
+  "video": "paper",
+  "note": "In the line where he says numbers never get tired, would you change the word tired to stop, as tired is a rather dull word for a numbers lesson and stop is more precise and a good deal more honest about what the paper is doing.",
+  "at": 17.0,
+  "sort": "change-a-word"
+ },
+ {
+  "id": "paper14",
+  "video": "paper",
+  "note": "The picture of the Moon disappears far too quickly, I am afraid, and I should like it to stay on the screen a good while longer after the narrator finishes speaking, so the children have time to gaze at it and be properly astonished.",
+  "at": 26.0,
+  "sort": "keep-longer"
+ },
+ {
+  "id": "paper15",
+  "video": "paper",
+  "note": "Taken as a whole, the thing looks rather like a slide from a school presentation of about nineteen eighty seven, all clip-art and no soul, and I would like the entire look of it brought up to date without losing its plainness.",
+  "at": 40.0,
+  "sort": "whole-look"
+ },
+ {
+  "id": "paper16",
+  "video": "paper",
+  "note": "I cannot quite put my finger on it, but the ending feels a little flat to me, and something about the mood of the last few seconds does not sit right, which is rather frustrating when I was hoping for a more hopeful finish, do try to see what can be done.",
+  "at": 43.0,
+  "sort": "vague-dislike"
+ },
+ {
+  "id": "paper17",
+  "video": "paper",
+  "note": "I have two requests, and I hope they are not too much bother: please make the red paper a touch redder and the words a good deal bigger, since I cannot read them from my chair without leaning forward like a schoolboy.",
+  "at": 4.0,
+  "sort": "two-wishes"
+ },
+ {
+  "id": "paper18",
+  "video": "paper",
+  "note": "The line showing space is not appearing at all, and the children will be quite lost when the narrator mentions you are in space, so please do put that line in, the one that goes up past the tower, because without it the whole journey is rather meaningless.",
+  "at": 24.0,
+  "sort": "not-there"
+ },
+ {
+  "id": "paper19",
+  "video": "paper",
+  "note": "The sheet moves far too briskly through its last few folds, and then the finger jerks about as though it has had too much coffee, so I would be obliged if you could steady the pace of the whole sequence a little, for the sake of anyone trying to keep up.",
+  "at": 37.0,
+  "sort": "slower/faster"
+ },
+ {
+  "id": "paper20",
+  "video": "paper",
+  "note": "The whole picture seems to have grown quite calm and lifeless by the end, with nothing at all stirring on the screen when the narrator says keep folding, and I should like something to move a little more eagerly there to match his enthusiasm.",
+  "at": 45.0,
+  "sort": "calmer/livelier"
+ },
+ {
+  "id": "bees01",
+  "video": "bees",
+  "note": "the white words are too big, like they're shouting over the bees. dial it back a bit, make it feel more like a whisper",
+  "at": 3.0,
+  "sort": "size"
+ },
+ {
+  "id": "bees02",
+  "video": "bees",
+  "note": "orange is doing too much. make the background more of a warmer apricot, less traffic cone",
+  "at": 1.0,
+  "sort": "colour"
+ },
+ {
+  "id": "bees03",
+  "video": "bees",
+  "note": "the honey spoon should arrive a beat sooner, before he even finishes the first line",
+  "at": 2.0,
+  "sort": "earlier/later"
+ },
+ {
+  "id": "bees04",
+  "video": "bees",
+  "note": "the globe bit drags. speed the bee across it so it doesnt feel like a slideshow",
+  "at": 17.0,
+  "sort": "slower/faster"
+ },
+ {
+  "id": "bees05",
+  "video": "bees",
+  "note": "the bee flying to the jar needs to move, not just sit there hovering like a fly on a window",
+  "at": 13.0,
+  "sort": "move"
+ },
+ {
+  "id": "bees06",
+  "video": "bees",
+  "note": "the flowers should bounce in a bit when they show up, kinda springy, like they're happy to be there",
+  "at": 19.0,
+  "sort": "bouncy"
+ },
+ {
+  "id": "bees07",
+  "video": "bees",
+  "note": "the honeycomb should slide in from the left side, not just pop up out of nowhere",
+  "at": 25.0,
+  "sort": "comes-from-a-side"
+ },
+ {
+  "id": "bees08",
+  "video": "bees",
+  "note": "too much happening at the end, make it chill, lower the energy right before the last line",
+  "at": 24.0,
+  "sort": "calmer/livelier"
+ },
+ {
+  "id": "bees09",
+  "video": "bees",
+  "note": "strip it down. the spoon and the bees are enough, the rest is clutter",
+  "at": 3.0,
+  "sort": "simpler"
+ },
+ {
+  "id": "bees10",
+  "video": "bees",
+  "note": "lose the extra little bee near the top corner, feels random",
+  "at": 7.0,
+  "sort": "remove"
+ },
+ {
+  "id": "bees11",
+  "video": "bees",
+  "note": "needs a tiny drop of honey dripping off the spoon or something, add a bit of drip",
+  "at": 4.0,
+  "sort": "add-something"
+ },
+ {
+  "id": "bees12",
+  "video": "bees",
+  "note": "give me a second drawing, like a little jar with a lid, something to anchor the end",
+  "at": 21.0,
+  "sort": "another-drawing"
+ },
+ {
+  "id": "bees13",
+  "video": "bees",
+  "note": "swap 'tiny' for something softer, the word is hitting wrong",
+  "at": 26.0,
+  "sort": "change-a-word"
+ },
+ {
+  "id": "bees14",
+  "video": "bees",
+  "note": "the honey jar should hang around longer, people won't have time to read it at that speed",
+  "at": 22.0,
+  "sort": "keep-longer"
+ },
+ {
+  "id": "bees15",
+  "video": "bees",
+  "note": "overall it just feels off to me, like the whole thing is almost right but not quite, you know?",
+  "at": 30.0,
+  "sort": "whole-look"
+ },
+ {
+  "id": "bees16",
+  "video": "bees",
+  "note": "I don't love the font, it reads kinda cheap, can't put my finger on it",
+  "at": 9.0,
+  "sort": "vague-dislike"
+ },
+ {
+  "id": "bees17",
+  "video": "bees",
+  "note": "two things: make the words lighter and make the bees fly a little faster",
+  "at": 12.0,
+  "sort": "two-wishes"
+ },
+ {
+  "id": "bees18",
+  "video": "bees",
+  "note": "where's the actual honeycomb? the honeycomb should be there at the end, its missing",
+  "at": 28.0,
+  "sort": "not-there"
+ },
+ {
+  "id": "bees19",
+  "video": "bees",
+  "note": "the bees look too brown on orange, make them pop more, go a bit more yellow-gold",
+  "at": 5.0,
+  "sort": "colour"
+ },
+ {
+  "id": "bees20",
+  "video": "bees",
+  "note": "the globe should be bigger, make it feel like a real planet not a little ball",
+  "at": 15.0,
+  "sort": "size"
+ }
+]

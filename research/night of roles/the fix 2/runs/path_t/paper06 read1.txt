@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "bounce", "items": ["i38", "i39"], "how": "more", "amount": "little", "when": "moment", "word": "finger", "old": null, "text": null} ], "assumed": "The user wants a small bounce when the folded block lands on the table at about 12 seconds."}

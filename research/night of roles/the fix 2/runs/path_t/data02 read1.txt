@@ -1,0 +1,1 @@
+{"changes": [{"kind": "colour", "items": ["i21", "i32", "i33", "i37", "i40", "i41"], "how": "brown", "amount": "normal", "when": "whole", "word": null, "old": null, "text": null}], "assumed": "The note means the orange on the poorest-fifty items should become a softer colour, so I chose brown."}

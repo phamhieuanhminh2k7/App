@@ -12,7 +12,7 @@ try {
   const { targetId } = await send("Target.createTarget", { url: "about:blank" }), { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
   await send("Page.enable", {}, sessionId);
   const run = async expression => { const r = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true }, sessionId); if (r.exceptionDetails) throw Error((r.exceptionDetails.exception?.description || r.exceptionDetails.text).slice(0, 900)); return r.result.value; };
-  for (const job of spec.jobs) {
+  for (const job of spec.jobs) { const t_job = Date.now();
     await send("Page.navigate", { url: "about:blank" }, sessionId);
     await send("Page.navigate", { url: pathToFileURL(path.resolve(job.page)).href }, sessionId);
     let ready = false; for (let i = 0; i < 200 && !ready; i++) { await new Promise(r => setTimeout(r, 50)); try { ready = await run("location.protocol === 'file:' && document.readyState === 'complete' && !!(window.__frame || window.__error)"); } catch { } }
@@ -21,7 +21,7 @@ try {
     if (job.rows) res.rows = await run("__rows()");
     if (job.boxes) res.boxes = await run(`[${job.boxes.join(",")}].map(t => { const r = __trace(t); return { t, items: r.words.concat(r.things).map(x => [x.id, x.b, x.a, x.col || [], x.txt || "", x.size || 0]) }; })`);
     if (job.stills) res.stills = await run(`(() => { const c = document.querySelector('canvas'), s = document.createElement('canvas'); s.width = ${job.width || 270}; s.height = Math.round(s.width * c.height / c.width); const x = s.getContext('2d'); x.imageSmoothingQuality = 'high'; return [${job.stills.join(",")}].map(t => { __frame(t); x.drawImage(c, 0, 0, s.width, s.height); return s.toDataURL('image/png').split(',')[1]; }); })()`);
-    out.push(res);
+    res.ms = Date.now() - t_job; out.push(res);
   }
   fs.writeFileSync(spec.out, JSON.stringify(out));
 } catch (e) { console.error("ERROR: " + e.message); code = 1; }

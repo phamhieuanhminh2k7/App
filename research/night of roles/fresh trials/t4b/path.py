@@ -18,14 +18,14 @@ PIECES["__fix"] = function(c, kit){
   const ids = (pre) => { const s = new Set(); for (let t = 0; t <= kit.length; t += 0.1) kit.ids(pre, t).forEach(i => s.add(i)); return [...s]; };
   for (const r of R) {
     if (r.op === "scale") ids(r.id).filter(i => i === r.id).forEach(i => kit.to(i, {scale: r.by}, 0, 0));
-    if (r.op === "start_on") { const at = kit.t(r.word); const num = kit.get(r.id).num;
-      kit.to(r.id, {a: 0}, at - 2.0 < 0 ? 0 : r.from, 0); kit.to(r.id, {a: 1, num: num}, at, 0.001); kit.to(r.id, {a: 0}, r.from, 0); kit.to(r.id, {a: 1}, at, 0.12); }
+    if (r.op === "start_on") { const at = kit.t(r.word), num = kit.get(r.id).num;
+      kit.to(r.id, {a: 0}, r.from, 0.001); kit.to(r.id, {a: 1, num: num}, at, 0.001); }
     if (r.op === "no_row") { const d = KINDS.kv_person.draw, b = KINDS.kv_person.box;
       KINDS.kv_person.draw = (x, p, k) => { const q = Math.max(0, Math.min(1, (0.80 * H_ - p.y) / (0.05 * H_))); if (q <= 0) return; x.globalAlpha *= q; d(x, p, k); };
       KINDS.kv_person.box = p => p.y >= 0.80 * H_ ? [0, 0, 0, 0] : b(p); }
     if (r.op === "add") { const at = kit.t(r.word); kit.add(r.id, r.kind, r.props, at, {how: "pop", dur: 0.35}); }
-    if (r.op === "replace") { for (const i of r.hide) kit.to(i, {a: 0}, r.from, 0.001);
-      kit.add(r.id, r.kind, r.props, r.from, {how: "none"}); kit.to(r.id, {grow: 1}, r.from, r.dur, "inout"); if (r.until) kit.remove(r.id, r.until, 0.2); }
+    if (r.op === "replace") { for (const i of r.hide) kit.to(i, {a: 0}, r.from + 0.15, 0.001);
+      kit.add(r.id, r.kind, r.props, r.from, {how: "none"}); kit.to(r.id, {grow: 1}, r.from, r.dur, "inout"); for (const k of r.keys) kit.to(r.id, {x: k[1], y: k[2], w: k[3], h: k[4]}, k[0], 0.1, "linear"); if (r.until) kit.remove(r.id, r.until, 0.2); }
   }
 };
 """

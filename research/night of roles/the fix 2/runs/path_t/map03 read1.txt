@@ -1,0 +1,1 @@
+{"changes": [{"kind": "from", "items": ["i4"], "how": "left", "amount": "normal", "when": "whole", "word": "Lesotho", "old": null, "text": null}], "assumed": "The name label means the LESOTHO text (i4), which should slide in from the left instead of popping up."}

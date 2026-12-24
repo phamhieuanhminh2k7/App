@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "add", "items": ["i14"], "how": "tiny label 'earn vs own' on the side of the chart", "amount": "little", "when": "moment", "word": "earn", "old": null, "text": "earn vs own"} ], "assumed": "The note means a small 'earn vs own' label beside the earnings pile shown at 12.0 s."}

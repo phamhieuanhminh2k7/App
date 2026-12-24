@@ -1,0 +1,1 @@
+{"role": "leader", "model": "opus", "model_ids": ["claude-opus-5-6"], "in": 8958, "out": 4814, "cache_written": 0, "cache_read": 0, "dollars": 0.132112, "seconds": 45.97, "start": 1798127001.55, "try": 1, "ok": true, "error": "", "think": false, "effort": null, "plain": false}

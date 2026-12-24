@@ -1,0 +1,15 @@
+headphones | padded headphones, face on the band | hero | calm, startled | script
+roar | big rolling wave with a shouting mouth | trouble | loud, flat | script
+plane | round airliner with puffed cheeks | other | roaring | script
+air | small round puffs in a row | crowd | shaking, still | sound is moving air
+mic | tiny microphone on the headphones' outer side | part | alert | script
+chip | small square chip with a pencil | part | busy | script
+copy | the roar's twin wave, standing on its head | other | flipped, flat | script: same wave upside down
+speaker | round speaker with a soft cone belly | part | working | script: pulls where the noise pushes
+hum | small sleepy even waves, all alike | crowd | steady | script
+shout | spiky quick burst with a wide mouth | other | sudden | script
+stopwatch | pocket stopwatch with a face | stand-in | running, run out | stands for no time
+clouds | plane seat on cloud tops, open sky | place | well, harm | roar is heard on a flight
+gust | inside of the roar, full of puffs | place | harm | sound is shaking air
+shell | inside of the headphones, chip above, speaker below | place | day | parts sit within the headphones
+ear | soft hollow at the user's ear | place | day | script: the two meet there

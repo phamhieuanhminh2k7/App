@@ -11,4 +11,5 @@ class Video:
         p = f"{v.job.p}/drawings.json"; v.drawings = J(p) if os.path.exists(p) else {}
         v.W, v.H = v.job.design["frame"]; v.length = v.words["length"]
     def page(v, out, fixes=(), words=None, drawings=None):
-        return floor.build(v.job, fixes, words, out, {**v.drawings, **(drawings or {})})
+        kinds = "\n".join(f["code"] for f in fixes if f.get("code"))
+        return floor.build(v.job, [{k: q for k, q in f.items() if k != "code"} for f in fixes], words, out, v.drawings, kinds)

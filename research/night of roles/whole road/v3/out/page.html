@@ -1,0 +1,1913 @@
+<!doctype html><meta charset='utf-8'><style>html,body{margin:0;background:#000}canvas{width:100%}</style><canvas width='1080' height='1920'></canvas>
+<script>window.onerror=(m,s,l)=>{window.__error=(window.__error||'')+m+' line '+l+'; '}</script>
+<script>// THE FLOOR's page: one table of things with a timeline. Pieces only SCHEDULE; this draws, moves and traces.
+// DESIGN (given by the piece file): PIECES[name](call, kit), PIECES.always[...], KINDS[name] = {draw(ctx,p,kit), box(p,ctx)->[x0,y0,x1,y1], project(p,pt)->[x,y]}
+"use strict";
+var PIECES = { always: [] }, KINDS = {};
+var FLOOR = (function () {
+  const T = new Map(); let order = 0; const FAULTS = [];
+  const ease = {
+    linear: q => q, inout: q => q * q * (3 - 2 * q), out: q => 1 - Math.pow(1 - q, 3), in: q => q * q * q,
+    spring: q => 1 - Math.exp(-6 * q) * Math.cos(5 * q) * (1 - q), back: q => 1 + 2.7 * Math.pow(q - 1, 3) + 1.7 * Math.pow(q - 1, 2)
+  };
+  const hex = s => typeof s === "string" && /^#[0-9a-fA-F]{6}$/.test(s);
+  const mix = (a, b, q) => {
+    if (typeof a === "number" && typeof b === "number") return a + (b - a) * q;
+    if (hex(a) && hex(b)) { const c = i => Math.max(0, Math.min(255, Math.round(parseInt(a.substr(i, 2), 16) + (parseInt(b.substr(i, 2), 16) - parseInt(a.substr(i, 2), 16)) * q))).toString(16).padStart(2, "0"); return "#" + c(1) + c(3) + c(5); }
+    if (Array.isArray(a) && Array.isArray(b) && a.length === b.length) return a.map((x, i) => mix(x, b[i], q));
+    return q < 0.5 ? a : b;
+  };
+  function value(tr, t) {                      // tr = segments of one property, sorted by start
+    let v = tr[0].v;
+    for (let i = 1; i < tr.length; i++) {
+      const s = tr[i]; if (s.t > t) break;
+      const next = tr[i + 1], until = next && next.t <= t ? next.t : t;   // where this segment was left
+      const q = s.d <= 0 ? 1 : Math.min(1, (until - s.t) / s.d);
+      v = mix(v, s.v, q >= 1 ? 1 : ease[s.e](q));
+    }
+    return v;
+  }
+  const props = (th, t) => { const p = {}; for (const k in th.p) p[k] = value(th.p[k], t); return p; };
+  function set(th, k, v, t, d, e) {
+    if (!th.p[k]) { th.p[k] = [{ t: -1, v: (k === "a" || k === "scale") ? 1 : v, d: 0, e: "linear" }]; if (t <= th.born) { th.p[k][0].v = v; return; } }
+    const L = th.p[k]; L.push({ t, v, d: d || 0, e: e || "inout" }); L.sort((x, y) => x.t - y.t);
+  }
+  const kit = {
+    add(id, kind, p, at, o) {
+      at = Math.max(0, at || 0); o = o || {};
+      if (!KINDS[kind] && !BUILT[kind]) { FAULTS.push("unknown kind " + kind + " for " + id); return id; }
+      const old = T.get(id);
+      if (old && old.gone > at) { kit.to(id, p, at, o.dur == null ? 0.5 : o.dur); return id; }
+      const th = { id: old ? id + "~" + (order) : id, kind, born: at, gone: 1e9, p: {}, n: order++ };
+      if (old) { T.set(old.id + "~old" + order, old); th.id = id; }
+      for (const k in p) th.p[k] = [{ t: -1, v: p[k], d: 0, e: "linear" }];
+      if (!th.p.a) th.p.a = [{ t: -1, v: 1, d: 0, e: "linear" }];
+      if (!th.p.scale) th.p.scale = [{ t: -1, v: 1, d: 0, e: "linear" }];
+      if (!th.p.z) th.p.z = [{ t: -1, v: 0, d: 0, e: "linear" }];
+      T.set(id, th);
+      const how = o.how || "fade", d = o.dur == null ? 0.3 : o.dur, a = p.a == null ? 1 : p.a;
+      if (how === "fade") { th.p.a = [{ t: -1, v: 0, d: 0, e: "linear" }, { t: at, v: a, d, e: "out" }]; }
+      if (how === "pop") { th.p.scale = [{ t: -1, v: 0.3, d: 0, e: "linear" }, { t: at, v: p.scale == null ? 1 : p.scale, d: Math.max(d, .35), e: "back" }]; th.p.a = [{ t: -1, v: 0, d: 0, e: "linear" }, { t: at, v: a, d: .15, e: "out" }]; }
+      if (how === "drop") { const y = p.y == null ? 0 : p.y; th.p.y = [{ t: -1, v: y - 160, d: 0, e: "linear" }, { t: at, v: y, d: Math.max(d, .45), e: "spring" }]; th.p.a = [{ t: -1, v: 0, d: 0, e: "linear" }, { t: at, v: a, d: .12, e: "out" }]; }
+      if (how === "draw") { th.p.part = [{ t: -1, v: 0, d: 0, e: "linear" }, { t: at, v: p.part == null ? 1 : p.part, d: Math.max(d, .5), e: "inout" }]; }
+      return id;
+    },
+    to(id, p, at, dur, e) {
+      const th = T.get(id); if (!th) { FAULTS.push("to: no thing " + id); return; }
+      at = Math.max(at || 0, 0);
+      for (const k in p) set(th, k, p[k], at, dur == null ? 0.5 : dur, e || "inout");
+    },
+    remove(id, at, dur) { const th = T.get(id); if (!th) return; dur = dur == null ? 0.25 : dur; set(th, "a", 0, at, dur, "linear"); th.gone = Math.min(th.gone, at + dur); },
+    has(id, at) { const th = T.get(id); return !!th && (at == null || (th.born <= at && th.gone > at)); },
+    get(id, at) { const th = T.get(id); return th ? props(th, at == null ? 1e8 : at) : null; },
+    ids(prefix, at) { return [...T.values()].filter(th => th.id.startsWith(prefix) && !th.id.includes("~") && (at == null ? th.gone >= 1e9 : th.born <= at && th.gone > at)).map(th => th.id); },
+    fault(s) { FAULTS.push(s); },
+    measure(text, size, font) { const c = kit._ctx; c.font = size + "px " + (font || kit.font); return c.measureText(String(text)).width; },
+    t(i) { const W = kit.words; i = Math.max(0, Math.min(W.length - 1, i | 0)); return W[i].s; },
+    end(i) { const W = kit.words; i = Math.max(0, Math.min(W.length - 1, i | 0)); return W[i].e; }
+  };
+  const font = p => `${p.weight || ""} ${p.size}px ${p.font || kit.font}`;
+  const textOf = p => p.num != null ? (p.pre || "") + (p.dec ? p.num.toFixed(p.dec) : String(Math.round(p.num))) + (p.suf || "") : String(p.text == null ? "" : p.text);
+  function lines(c, p) {
+    const s = textOf(p); c.font = font(p);
+    if (!p.maxw || c.measureText(s).width <= p.maxw) return [s];
+    const out = []; let cur = "";
+    for (const w of s.split(" ")) { const x = cur ? cur + " " + w : w; if (cur && c.measureText(x).width > p.maxw) { out.push(cur); cur = w; } else cur = x; }
+    if (cur) out.push(cur); return out;
+  }
+  const paint = (c, p) => { if (p.fill) { c.fillStyle = p.fill; c.fill(); } if (p.stroke && p.lw !== 0) { c.strokeStyle = p.stroke; c.lineWidth = p.lw || 4; c.setLineDash(p.dash || []); c.stroke(); c.setLineDash([]); } };
+  const BUILT = {
+    rect: {
+      draw(c, p) { c.beginPath(); c.roundRect(p.x, p.y, Math.max(0, p.w), Math.max(0, p.h), Math.min(p.r || 0, Math.abs(p.w) / 2, Math.abs(p.h) / 2)); paint(c, p); },
+      box: p => [p.x, p.y, p.x + p.w, p.y + p.h]
+    },
+    circle: { draw(c, p) { c.beginPath(); c.arc(p.x, p.y, Math.max(0, p.r), 0, 7); paint(c, p); }, box: p => [p.x - p.r, p.y - p.r, p.x + p.r, p.y + p.r] },
+    line: {
+      draw(c, p) { const q = p.part == null ? 1 : p.part; if (q <= 0) return; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x + (p.x2 - p.x) * q, p.y + (p.y2 - p.y) * q); c.strokeStyle = p.color || p.stroke; c.lineWidth = p.lw || 6; c.lineCap = "round"; c.setLineDash(p.dash || []); c.stroke(); c.setLineDash([]); },
+      box: p => [Math.min(p.x, p.x2), Math.min(p.y, p.y2), Math.max(p.x, p.x2), Math.max(p.y, p.y2)]
+    },
+    poly: {
+      draw(c, p) {
+        const P = p.pts || []; const q = p.part == null ? 1 : p.part; if (P.length < 2 || q <= 0) return; c.beginPath(); c.moveTo(P[0][0], P[0][1]);
+        const n = (P.length - 1) * q; for (let i = 1; i <= Math.floor(n); i++) c.lineTo(P[i][0], P[i][1]);
+        const k = Math.floor(n); if (k < P.length - 1 && n > k) c.lineTo(P[k][0] + (P[k + 1][0] - P[k][0]) * (n - k), P[k][1] + (P[k + 1][1] - P[k][1]) * (n - k));
+        if (q >= 1 && !p.open) c.closePath(); c.lineJoin = "round"; paint(c, p);
+      },
+      box: p => { const P = p.pts || [[0, 0]]; return [Math.min(...P.map(q => q[0])), Math.min(...P.map(q => q[1])), Math.max(...P.map(q => q[0])), Math.max(...P.map(q => q[1]))]; }
+    },
+    text: {
+      draw(c, p) {
+        const L = lines(c, p); c.textAlign = p.align || "center"; c.textBaseline = "middle"; c.lineJoin = "round"; const lh = p.size * 1.08;
+        L.forEach((s, i) => { const y = p.y + (i - (L.length - 1) / 2) * lh; if (p.outline) { c.strokeStyle = p.outline; c.lineWidth = p.olw || p.size * 0.16; c.strokeText(s, p.x, y); } c.fillStyle = p.color || "#ffffff"; c.fillText(s, p.x, y); });
+        if (p.strike > 0) { const b = BUILT.text.box(p, c); c.beginPath(); c.moveTo(b[0] - 10, b[3] - (b[3] - b[1]) * .25); c.lineTo(b[0] - 10 + (b[2] - b[0] + 20) * p.strike, b[1] + (b[3] - b[1]) * .25); c.strokeStyle = p.strikeColor || p.color; c.lineWidth = p.size * .09; c.stroke(); }
+      },
+      box(p, c) {
+        const L = lines(c, p); c.font = font(p); const w = Math.max(...L.map(s => c.measureText(s).width)), h = p.size * (0.74 + 1.08 * (L.length - 1));
+        const al = p.align || "center", x0 = al === "center" ? p.x - w / 2 : al === "right" ? p.x - w : p.x; return [x0, p.y - h / 2, x0 + w, p.y + h / 2];
+      }
+    },
+    group: { draw() { }, box: p => [0, 0, 0, 0] }
+  };
+  function visible(t) {
+    const out = [];
+    for (const th of T.values()) { if (t < th.born || t > th.gone) continue; const p = props(th, t); if (p.a <= 0.01) continue; out.push({ th, p }); }
+    for (const v of out) {                       // a thing pinned to another: its place comes from the parent at this moment
+      if (!v.p.pin) continue; const [pid, pt] = v.p.pin, par = T.get(pid); if (!par) continue; const pp = props(par, t), K = KINDS[par.kind];
+      const xy = K && K.project ? K.project(pp, pt) : [pp.x || 0, pp.y || 0]; if (!xy) { v.p.a = 0; continue; }
+      v.p.x = xy[0] + (v.p.dx || 0); v.p.y = xy[1] + (v.p.dy || 0);
+    }
+    out.sort((a, b) => (a.p.z - b.p.z) || (a.th.n - b.th.n)); return out.filter(v => v.p.a > 0.01);
+  }
+  const boxOf = (c, th, p) => {
+    const K = KINDS[th.kind] || BUILT[th.kind]; let b = K.box ? K.box(p, c) : [0, 0, 0, 0];
+    if (p.scale !== 1) { const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2; b = [cx + (b[0] - cx) * p.scale, cy + (b[1] - cy) * p.scale, cx + (b[2] - cx) * p.scale, cy + (b[3] - cy) * p.scale]; }
+    return b;
+  };
+  function frame(c, t) {
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.scale(c.canvas.width / kit.W, c.canvas.height / kit.H);
+    c.fillStyle = kit.look.ground || "#101014"; c.fillRect(0, 0, kit.W, kit.H);
+    for (const { th, p } of visible(t)) {
+      const K = KINDS[th.kind] || BUILT[th.kind]; c.save();
+      try {
+        c.globalAlpha = Math.min(1, p.a);
+        if (p.scale !== 1 || p.rot) { const b = K.box ? K.box(p, c) : [0, 0, kit.W, kit.H], cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2; c.translate(cx, cy); if (p.rot) c.rotate(p.rot * Math.PI / 180); c.scale(p.scale, p.scale); c.translate(-cx, -cy); }
+        if (p.clip) { c.beginPath(); c.rect(p.clip[0], p.clip[1], p.clip[2], p.clip[3]); c.clip(); }
+        K.draw(c, p, kit);
+      } catch (e) { const m = th.kind + " " + th.id + ": " + e.message; if (!FAULTS.includes(m)) FAULTS.push(m); }
+      c.restore();
+    }
+    c.restore();
+  }
+  function trace(c, t) {
+    frame(c, t);
+    const words = [], things = [];
+    for (const { th, p } of visible(t)) {
+      let b; try { b = boxOf(c, th, p); } catch (e) { continue; }
+      b = b.map(Math.round);
+      if (th.kind === "text" && textOf(p).trim()) words.push({ id: th.id, txt: textOf(p), b, a: +p.a.toFixed(2), size: Math.round(p.size * p.scale), color: p.color, tag: p.tag || "" });
+      else things.push({ id: th.id, kind: th.kind, b, a: +p.a.toFixed(2), sig: th.kind + JSON.stringify(p, (k, v) => typeof v === "number" ? Math.round(v / 3) : k === "data" ? undefined : v).slice(0, 400), tag: p.tag || "" });
+    }
+    return { t, words, things };
+  }
+  function start(data, canvas) {
+    const c = canvas.getContext("2d"); kit._ctx = c;
+    Object.assign(kit, { W: data.frame[0], H: data.frame[1], look: data.look, font: data.font, words: data.words, facts: data.facts, head: data.head, assets: data.assets, rows: data.rows, calls: data.calls, length: data.length });
+    const run = (name, fn, call) => { try { fn(call, kit); } catch (e) { FAULTS.push(name + ": " + e.message + " @ " + String(e.stack).split("\n")[1]); } };
+    for (const fn of PIECES.always) run("always", (x, k) => fn(k), null);
+    for (const call of data.calls) { if (!PIECES[call.name]) { FAULTS.push("no piece for " + call.name); continue; } run(call.n + " " + call.name, PIECES[call.name], call); }
+    window.__frame = t => frame(c, t); window.__trace = t => trace(c, t); window.__faults = () => FAULTS;
+  }
+  return { start, kit };
+})();
+</script>
+<script>
+var KINDS_X = (typeof KINDS !== "undefined") ? KINDS : (window.KINDS = window.KINDS || {});
+(function () {
+  var INK = "#1e2c45", PAPER = "#fbf6e9", VOICE = "#ffd83d";
+  var cache = {}, floorCache = {};
+  function P(d) { return cache[d] || (cache[d] = new Path2D(d)); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function mix(a, b, t) {
+    if (!a || a.charAt(0) !== "#" || a.length !== 7) return a;
+    var x = rgb(a), y = rgb(b);
+    return "#" + x.map(function (v, i) { return ("0" + Math.round(v + (y[i] - v) * t).toString(16)).slice(-2); }).join("");
+  }
+  function greyed(c, g) {
+    if (!g || !c || c.length !== 7) return c;
+    var v = rgb(c), l = Math.round(v[0] * 0.3 + v[1] * 0.6 + v[2] * 0.1), h = ("0" + l.toString(16)).slice(-2);
+    return mix(c, mix("#" + h + h + h, "#8a96a8", 0.4), g);
+  }
+  function rnd(i) { var x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }
+  function drawingOf(kit, id) { return kit.assets && kit.assets.drawings && kit.assets.drawings[id]; }
+  function partsOf(d, form) {
+    if (!d || !d.forms) return null;
+    return d.forms[form] || d.forms[Object.keys(d.forms)[0]];
+  }
+  function mainColor(kit, art, fallback) {
+    var parts = partsOf(drawingOf(kit, art));
+    if (parts) for (var i = 0; i < parts.length; i++) if (parts[i].fill) return parts[i].fill;
+    return fallback;
+  }
+  function dot(ctx, x, y, r, fill, lw) {
+    ctx.beginPath(); ctx.arc(x, y, Math.max(0, r), 0, Math.PI * 2);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (lw) { ctx.lineWidth = lw; ctx.strokeStyle = INK; ctx.stroke(); }
+  }
+  function stroke(ctx, pts, color, lw) {
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.stroke();
+  }
+  function tiny(ctx, kit, art, form, cx, cy, h, lw) {
+    var d = drawingOf(kit, art), parts = partsOf(d, form), size = d && d.size ? d.size : [400, 400];
+    if (!parts) { dot(ctx, cx, cy, h * 0.45, PAPER, lw); return; }
+    var k = Math.min(h / size[1], h * 1.3 / size[0]);
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k); ctx.translate(-size[0] / 2, -size[1] / 2);
+    parts.forEach(function (part) {
+      var path = P(part.d);
+      if (part.fill) { ctx.fillStyle = part.fill; ctx.fill(path); }
+      if (part.line) { ctx.strokeStyle = INK; ctx.lineWidth = lw / k; ctx.stroke(path); }
+    });
+    ctx.restore();
+  }
+
+  var FACES = {
+    calm: [1, 0, "smile"], happy: [1, -0.15, "grin"], proud: [0.55, -0.2, "grin"], worried: [1, 0.35, "wavy"],
+    tired: [0.45, 0.2, "flat"], asleep: [0, 0, "flat"], surprised: [1.2, -0.3, "o"], afraid: [1.2, 0.4, "o"],
+    "in pain": [0, 0.45, "wavy"], sad: [0.8, 0.4, "frown"], sly: [0.55, -0.35, "smile"], angry: [0.8, -0.45, "frown"]
+  };
+  function face(ctx, x, y, w, p) {
+    var f = FACES[p.mood] || FACES.calm, open = f[0];
+    if (((p.clock + p.phase) % 3.1) < 0.13) open = 0;
+    var lw = Math.max(3, w * 0.035), er = w * 0.14;
+    [-1, 1].forEach(function (s) {
+      var ex = x + s * w * 0.23;
+      if (open < 0.1) stroke(ctx, [[ex - er, y], [ex, y + er * 0.45], [ex + er, y]], INK, lw);
+      else {
+        ctx.save(); ctx.translate(ex, y); ctx.scale(1, Math.min(1.15, open));
+        dot(ctx, 0, 0, er, "#ffffff", lw * 0.8);
+        dot(ctx, p.gx * er * 0.4, p.gy * er * 0.4, er * 0.52, INK);
+        ctx.restore();
+      }
+      stroke(ctx, [[ex - s * er, y - er * 1.55 - f[1] * er], [ex + s * er, y - er * 1.55 + f[1] * er * 0.5]], INK, lw);
+      ctx.save(); ctx.globalAlpha *= 0.35; dot(ctx, x + s * w * 0.38, y + w * 0.2, w * 0.08, "#e8707a"); ctx.restore();
+    });
+    var my = y + w * 0.27, m = w * 0.13;
+    ctx.beginPath(); ctx.lineWidth = lw; ctx.strokeStyle = INK; ctx.lineCap = "round";
+    if (f[2] === "smile") { ctx.moveTo(x - m, my); ctx.quadraticCurveTo(x, my + m, x + m, my); ctx.stroke(); }
+    else if (f[2] === "grin") { ctx.moveTo(x - m * 1.2, my); ctx.quadraticCurveTo(x, my + m * 2.2, x + m * 1.2, my); ctx.closePath(); ctx.fillStyle = "#7a2f3d"; ctx.fill(); ctx.stroke(); }
+    else if (f[2] === "o") { dot(ctx, x, my + m * 0.3, m * 0.65, "#7a2f3d", lw); }
+    else if (f[2] === "frown") { ctx.moveTo(x - m, my + m * 0.6); ctx.quadraticCurveTo(x, my - m * 0.5, x + m, my + m * 0.6); ctx.stroke(); }
+    else if (f[2] === "wavy") stroke(ctx, [[x - m, my + 4], [x - m * 0.4, my - 3], [x + m * 0.3, my + 5], [x + m, my - 2]], INK, lw);
+    else stroke(ctx, [[x - m * 0.7, my], [x + m * 0.7, my]], INK, lw);
+  }
+
+  function dims(kit, art) { var d = drawingOf(kit, art); return d && d.size ? d.size : [400, 400]; }
+
+  KINDS_X.xbeing = {
+    draw: function (ctx, p, kit) {
+      var d = drawingOf(kit, p.art), size = dims(kit, p.art), k = p.h / size[1];
+      var parts = partsOf(d, p.form);
+      var foot = (d && d.foot) || [size[0] / 2, size[1]];
+      var live = 1 - p.stiff, c = p.clock * 2.6 + p.phase * 2;
+      var main = mainColor(kit, p.art, "#d9b98a");
+      var x = p.x + Math.sin(p.clock * 38) * p.wig * 10, y = p.y;
+      var fc = d && d.face ? d.face : [size[0] / 2, size[1] * 0.45, size[0] * 0.5];
+      function at(q) { return [(q[0] - foot[0]) * k, (q[1] - foot[1]) * k]; }
+      var hands = (d && d.hands) || [[size[0] * 0.12, size[1] * 0.6], [size[0] * 0.88, size[1] * 0.6]];
+      var aw = clamp(p.h * 0.035, 8, 24);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate((p.tilt + Math.sin(c) * 1.6 * live) * Math.PI / 180);
+      ctx.scale(p.sx * (p.wide || 1) * (1 - 0.014 * Math.sin(c * 1.4) * live), p.sy * (1 + 0.022 * Math.sin(c * 1.4) * live));
+      ctx.lineJoin = "round"; ctx.lineCap = "round";
+      if (p.arms > 0.05) hands.forEach(function (q) {
+        var from = at([size[0] / 2, Math.max(fc[1], size[1] * 0.55)]), a = at(q);
+        stroke(ctx, [from, a], INK, aw + 10); stroke(ctx, [from, a], greyed(main, p.grey), aw);
+      });
+      ctx.save(); ctx.scale(k, k); ctx.translate(-foot[0], -foot[1]);
+      if (parts) parts.forEach(function (q) {
+        var path = P(q.d);
+        if (q.fill) { ctx.fillStyle = greyed(q.fill, p.grey); ctx.fill(path); }
+        if (q.line) { ctx.strokeStyle = INK; ctx.lineWidth = clamp((q.lw || 0) * k || 6, 3, 10) / k; ctx.stroke(path); }
+      });
+      ctx.restore();
+      if (!parts) {
+        ctx.beginPath(); ctx.ellipse(0, -p.h / 2, p.h * 0.45, p.h / 2, 0, 0, Math.PI * 2);
+        ctx.fillStyle = greyed(main, p.grey); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.stroke();
+      }
+      if (p.arms > 0.05) hands.forEach(function (q, i) {
+        var a = at(q), v = i ? p.armR : p.armL;
+        var b = [a[0] + v[0] * p.h * p.arms, a[1] + v[1] * p.h * p.arms + Math.sin(c * 1.7) * 6 * live];
+        stroke(ctx, [a, b], INK, aw + 10); stroke(ctx, [a, b], greyed(main, p.grey), aw);
+        dot(ctx, b[0], b[1], aw * 0.95, greyed(main, p.grey), 5);
+      });
+      var fp = at(fc);
+      face(ctx, fp[0], fp[1], fc[2] * k, p);
+      if (p.mood === "asleep") {
+        var z = (p.clock * 0.7 + p.phase) % 1, zx = fp[0] + fc[2] * k * 0.5 + z * 20, zy = fp[1] - fc[2] * k * 0.4 - z * 50, s = 8 + z * 12;
+        stroke(ctx, [[zx, zy], [zx + s, zy], [zx, zy + s], [zx + s, zy + s]], PAPER, 6);
+      }
+      ctx.restore();
+    },
+    box: function (p) { var w = p.h * (p.ratio || 1) * p.sx * (p.wide || 1); return [p.x - w / 2, p.y - p.h * p.sy, p.x + w / 2, p.y]; }
+  };
+
+  var SORTS = { well: ["#bbdae2", "#41a058"], cold: ["#689fd2", "#e9f3fc"], hot: ["#e9a06a", "#d9b98a"], rest: ["#333e6f", "#27305a"] };
+  function floorColor(ctx, art, parts) {
+    if (art in floorCache) return floorCache[art];
+    var found = null;
+    if (parts && ctx.isPointInPath) {
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+      for (var i = parts.length - 1; i >= 0 && !found; i--)
+        if (parts[i].fill && ctx.isPointInPath(P(parts[i].d), 14, 1440)) found = parts[i].fill;
+      ctx.restore();
+    }
+    floorCache[art] = found;
+    return found;
+  }
+  function paintPlace(ctx, p, kit, sort) {
+    var s = SORTS[sort] || SORTS.well, parts = partsOf(drawingOf(kit, p.art));
+    var tint = sort === "well" ? 0 : sort === "rest" ? 0.7 : 0.6, open = p.open > 0.5, i;
+    ctx.fillStyle = s[0]; ctx.fillRect(0, 0, kit.W, kit.H);
+    if (parts) {
+      ctx.save(); ctx.translate(0, -190);
+      parts.forEach(function (q, n) {
+        if (!q.fill) return;
+        ctx.fillStyle = mix(q.fill, n === 0 ? s[0] : mix(s[0], s[1], n / parts.length), tint);
+        ctx.fill(P(q.d));
+      });
+      ctx.restore();
+      if (open) { ctx.fillStyle = mix("#8a6244", s[0], sort === "well" ? 0 : 0.45); ctx.fillRect(0, 1725, kit.W, 195); }
+    } else {
+      ctx.fillStyle = mix(s[0], "#ffffff", 0.25);
+      for (i = 0; i < 4; i++) dot(ctx, 120 + i * 300, 1260, 190 + 60 * rnd(i), ctx.fillStyle);
+      if (open) {
+        ctx.fillStyle = s[1]; ctx.fillRect(0, 1230, kit.W, 100);
+        ctx.fillStyle = mix("#8a6244", s[0], sort === "well" ? 0 : 0.45); ctx.fillRect(0, 1320, kit.W, 600);
+      }
+    }
+    if (!open) {
+      var fl = floorColor(ctx, p.art, parts) || (sort === "well" ? "#c99a6b" : s[1]);
+      fl = mix(fl, s[1], tint);
+      ctx.fillStyle = fl; ctx.fillRect(0, 1230, kit.W, kit.H - 1230);
+      ctx.fillStyle = mix(fl, "#ffffff", 0.22); ctx.fillRect(0, 1230, kit.W, 18);
+      ctx.fillStyle = mix(fl, "#1e2c45", 0.12); ctx.fillRect(0, 1340, kit.W, kit.H - 1340);
+    }
+    var t = p.clock, j;
+    if (sort === "well") {
+      ctx.save(); ctx.globalAlpha *= 0.6;
+      for (j = 0; j < 3; j++) {
+        var cx = ((rnd(j) * 1300 + t * (14 + j * 5)) % 1400) - 160, cy = 190 + j * 150;
+        dot(ctx, cx, cy, 46, "#ffffff"); dot(ctx, cx + 55, cy + 8, 36, "#ffffff"); dot(ctx, cx - 52, cy + 12, 30, "#ffffff");
+      }
+      ctx.restore();
+    } else {
+      for (j = 0; j < 26; j++) {
+        var px = rnd(j) * 1080, speed = sort === "rest" ? 8 : 130;
+        var py = (rnd(j + 40) * 1200 + t * speed * (sort === "hot" ? -1 : 1)) % 1200;
+        if (py < 0) py += 1200;
+        dot(ctx, px, py, sort === "rest" ? 3 + 2 * Math.abs(Math.sin(t * 2 + j)) : 7, sort === "hot" ? "#fbe3b0" : "#ffffff");
+      }
+    }
+  }
+  function ground(ctx, p) {
+    for (var i = 0; i < 16; i++) dot(ctx, rnd(i + 3) * 1080, 1560 + rnd(i + 70) * 320, 10 + rnd(i) * 20, "#b39a7e", 4);
+    var x = 540 + Math.sin(p.clock * 0.35) * 320, pts = [];
+    for (var j = 0; j < 7; j++) pts.push([x + j * 18, 1700 + Math.sin(p.clock * 5 + j) * 8]);
+    stroke(ctx, pts, INK, 34); stroke(ctx, pts, "#e79a93", 24);
+    dot(ctx, pts[6][0], pts[6][1] - 6, 6, "#ffffff", 3); dot(ctx, pts[6][0] + 1, pts[6][1] - 6, 2.5, INK);
+  }
+  KINDS_X.xplace = {
+    draw: function (ctx, p, kit) {
+      if (p.mix < 1) paintPlace(ctx, p, kit, p.from);
+      ctx.save();
+      if (p.mix < 1) {
+        if (p.sweep) {
+          var edge = p.mix * 1300 - 100;
+          ctx.beginPath(); ctx.moveTo(-10, -10);
+          for (var y = -10; y <= 1930; y += 97) ctx.lineTo(edge + 70 * Math.sin(y / 110), y);
+          ctx.lineTo(-10, 1930); ctx.closePath(); ctx.clip();
+        } else ctx.globalAlpha *= p.mix;
+      }
+      paintPlace(ctx, p, kit, p.to);
+      ctx.restore();
+      if (p.open > 0.5) ground(ctx, p);
+    },
+    box: function () { return [0, 0, 1080, 1920]; }
+  };
+  KINDS_X.xwin = {
+    draw: function (ctx, p, kit) {
+      ctx.save(); ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(1, p.r), 0, Math.PI * 2); ctx.clip();
+      var base = p.body ? "#2e4483" : "#236469";
+      if (p.sort === "hot") base = mix(base, "#e9a06a", 0.55);
+      else if (p.sort === "cold") base = mix(base, "#689fd2", 0.6);
+      else if (p.sort === "rest") base = mix(base, "#333e6f", 0.65);
+      ctx.fillStyle = base; ctx.fillRect(0, 0, 1080, 1920);
+      var parts = p.art ? partsOf(drawingOf(kit, p.art)) : null, i;
+      if (parts) parts.forEach(function (q) { if (q.fill) { ctx.fillStyle = p.sort === "well" ? q.fill : mix(q.fill, base, 0.45); ctx.fill(P(q.d)); } });
+      if (!parts && p.body) {
+        var d = drawingOf(kit, p.body), size = dims(kit, p.body), k = Math.min(980 / size[0], 1040 / size[1]);
+        ctx.save(); ctx.translate(540, 760); ctx.scale(k, k); ctx.translate(-size[0] / 2, -size[1] / 2);
+        var path;
+        if (d && d.hollow) path = P(d.hollow);
+        else { path = new Path2D(); path.ellipse(size[0] / 2, size[1] / 2, size[0] * 0.48, size[1] * 0.48, 0, 0, Math.PI * 2); }
+        ctx.fillStyle = mix(base, mainColor(kit, p.body, PAPER), 0.3); ctx.fill(path);
+        ctx.strokeStyle = PAPER; ctx.lineWidth = 12 / k; ctx.stroke(path);
+        ctx.restore();
+      }
+      ctx.globalAlpha *= 0.22;
+      for (i = 0; i < 34; i++) dot(ctx, rnd(i) * 1080 + Math.sin(p.clock + i) * 18, (rnd(i + 9) * 1920 + p.clock * 22) % 1920, 8 + rnd(i + 5) * 26, PAPER);
+      ctx.restore();
+      ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(1, p.r), 0, Math.PI * 2);
+      ctx.lineWidth = 22; ctx.strokeStyle = "#ffffff"; ctx.stroke();
+    },
+    box: function (p) { return [p.x - p.r, p.y - p.r, p.x + p.r, p.y + p.r]; }
+  };
+  KINDS_X.xgrain = {
+    draw: function (ctx) {
+      ctx.save(); ctx.globalAlpha *= 0.07;
+      for (var i = 0; i < 900; i++) { ctx.fillStyle = i % 2 ? "#ffffff" : INK; ctx.fillRect(rnd(i) * 1080, rnd(i + 999) * 1920, 3, 3); }
+      ctx.restore();
+    },
+    box: function () { return [0, 0, 1080, 1920]; }
+  };
+  KINDS_X.xfield = {
+    draw: function (ctx, p, kit) {
+      var n = Math.round(108 * clamp(p.part, 0, 1));
+      for (var i = 0; i < n; i++) {
+        var j = (i * 41) % 108, r = Math.floor(j / 9), c = j % 9;
+        tiny(ctx, kit, p.art, p.form, 80 + c * 112 + (r % 2 ? 24 : -24), 250 + r * 96 + Math.sin(p.clock * 3 + j) * 6, 70, 3);
+      }
+    },
+    box: function () { return [20, 200, 1060, 1360]; }
+  };
+  function curve(p) {
+    var a = [p.x, p.y], b = [p.x2, p.y2], mx = (a[0] + b[0]) / 2 - (b[1] - a[1]) * 0.18, my = (a[1] + b[1]) / 2 + (b[0] - a[0]) * 0.18;
+    return function (u) { var v = 1 - u; return [v * v * a[0] + 2 * v * u * mx + u * u * b[0], v * v * a[1] + 2 * v * u * my + u * u * b[1]]; };
+  }
+  function flowBox(p) { return [Math.min(p.x, p.x2), Math.min(p.y, p.y2), Math.max(p.x, p.x2), Math.max(p.y, p.y2)]; }
+  KINDS_X.xflow = {
+    draw: function (ctx, p) {
+      var at = curve(p);
+      for (var j = 0; j < p.n; j++) {
+        var u = (j / p.n + p.clock * 0.55) % 1;
+        if (u <= p.part) {
+          var q = at(u), r = p.br;
+          ctx.save(); ctx.translate(q[0], q[1]); ctx.rotate(p.clock * 3 + j);
+          ctx.beginPath(); ctx.moveTo(-r, -r * 0.6); ctx.lineTo(r * 0.7, -r); ctx.lineTo(r, r * 0.6); ctx.lineTo(-r * 0.5, r); ctx.closePath();
+          ctx.fillStyle = p.color; ctx.fill(); ctx.lineJoin = "round"; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.stroke();
+          ctx.restore();
+        }
+      }
+    },
+    box: flowBox
+  };
+  KINDS_X.xstream = {
+    draw: function (ctx, p, kit) {
+      var at = curve(p);
+      for (var j = 0; j < p.n; j++) {
+        var u = (j / p.n + p.clock * 0.45) % 1;
+        if (u > p.part) continue;
+        var q = at(u);
+        tiny(ctx, kit, p.art, p.form, q[0], q[1], p.hh * (0.65 + 0.35 * u), 6);
+      }
+    },
+    box: flowBox
+  };
+  KINDS_X.xlinks = {
+    draw: function (ctx, p) {
+      var n = p.pts.length, count = p.closed ? n : n - 1;
+      for (var i = 0; i < count; i++) {
+        var a = p.pts[i], b = p.pts[(i + 1) % n], w = Math.sin(p.clock * 4 + i) * 22 * (1 - p.stiff);
+        var m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + w];
+        if (p.gap > 0.02 && i === Math.floor(count / 2)) {
+          var u = 0.5 - p.gap * 0.35;
+          [[a, b], [b, a]].forEach(function (e) {
+            var q = [e[0][0] + (e[1][0] - e[0][0]) * u, e[0][1] + (e[1][1] - e[0][1]) * u + 40 * p.gap];
+            stroke(ctx, [e[0], q], INK, 24); stroke(ctx, [e[0], q], p.color, 13);
+          });
+        } else { stroke(ctx, [a, m, b], INK, 24); stroke(ctx, [a, m, b], p.color, 13); dot(ctx, m[0], m[1], 17, p.color, 5); }
+      }
+    },
+    box: function () { return [0, 300, 1080, 1200]; }
+  };
+  KINDS_X.xhand = {
+    draw: function (ctx, p) {
+      var x = p.x, y = p.y + Math.sin(p.clock * 6) * 4, skin = "#f2bd95";
+      stroke(ctx, [[x + 60, y], [x + 900, y + 120]], INK, 130); stroke(ctx, [[x + 60, y], [x + 900, y + 120]], skin, 116);
+      stroke(ctx, [[x + 170, y + 15], [x + 900, y + 120]], "#4b78b5", 122);
+      dot(ctx, x + 70, y, 76, skin, 7);
+      [[-35, -35], [-55, 5], [-35, 45]].forEach(function (f) {
+        stroke(ctx, [[x + 55, y + f[1]], [x + f[0], y + f[1]]], INK, 46); stroke(ctx, [[x + 55, y + f[1]], [x + f[0], y + f[1]]], skin, 33);
+      });
+      if (p.piece > 0.05) dot(ctx, x - 40, y + 5, 58 * p.piece, p.color, 6);
+    },
+    box: function (p) { return [p.x - 60, p.y - 90, p.x + 900, p.y + 180]; }
+  };
+
+  /* ---------- own record of what is on screen, and the ledger of each being ---------- */
+  var CUR = {}, GEN = {}, DEAD = {}, ALIVE = {}, ART = {}, BORN = {};
+  var FORM = {}, HARM = {};
+  var FIXED = "", NOGREY = false, NOWIN = false, WINART = "", INSIDE = "", SELF = "";
+  function nid(name) {
+    var c = CUR[name];
+    if (c && !DEAD[c]) return c;
+    GEN[name] = (GEN[name] || 0) + 1;
+    CUR[name] = GEN[name] > 1 ? name + "~" + GEN[name] : name;
+    return CUR[name];
+  }
+  function add(kit, id, kind, props, at, how) { ALIVE[id] = 1; BORN[id] = at; kit.add(id, kind, props, at, how); }
+  function drop(kit, id, at, d) { delete ALIVE[id]; DEAD[id] = 1; kit.remove(id, at, d); }
+  function clear(kit, t, keep) {
+    Object.keys(ALIVE).forEach(function (id) {
+      if (id.indexOf("win") !== 0 && (!keep || keep.indexOf(id) < 0)) drop(kit, id, t, 0.25);
+    });
+  }
+
+  /* ---------- reading the call ---------- */
+  function facts(kit) { return kit.facts || []; }
+  function fact(kit, id) { return facts(kit).filter(function (f) { return f[0] === id; })[0]; }
+  function role(kit, id) { var f = fact(kit, id); return f ? f[2] : ""; }
+  function isBeing(kit, id) { return (!!fact(kit, id) || !!drawingOf(kit, id)) && role(kit, id) !== "place"; }
+  function isPlace(kit, id) { return !!id && (role(kit, id) === "place" || (!fact(kit, id) && !!drawingOf(kit, id) && !drawingOf(kit, id).face)); }
+  function hero(kit) {
+    var h = kit.head && kit.head.hero;
+    if (h && isBeing(kit, h)) return h;
+    var f = facts(kit).filter(function (r) { return r[2] !== "place"; })[0];
+    return f ? f[0] : "hero";
+  }
+  function targets(kit, call) {
+    var list = String(call.target || "").split(/[,;+]/).map(function (s) { return s.trim(); }).filter(function (s) { return isBeing(kit, s); });
+    if (!list.length) { kit.fault("call " + call.n + ": no known being in the target, the hero is shown instead"); list = [hero(kit)]; }
+    return list;
+  }
+  function places(kit) {
+    var all = facts(kit).filter(function (f) { return f[2] === "place"; });
+    var inner = all.filter(function (f) { return /inner|inside/i.test(f[0] + " " + f[1]); })[0];
+    var main = all.filter(function (f) { return f !== inner; })[0];
+    return { main: main ? main[0] : "", inner: inner ? inner[0] : "" };
+  }
+  function S(call) { return call.settings || {}; }
+  function says(call, re) { return re.test(String(S(call).act || "") + " " + String(call.idea || "")); }
+  function overlay(c) { return c.name === "Sign" || c.name === "Hand"; }
+  function carriedPlace(kit, call) {
+    var list = (kit.calls || []).filter(function (c) { return c.n <= call.n; }).sort(function (a, b) { return a.n - b.n; });
+    var out = "";
+    list.forEach(function (c) { if (isPlace(kit, S(c).place)) out = S(c).place; });
+    return out;
+  }
+  function holds(kit, place) {
+    var f = fact(kit, place);
+    if (!f || !/inside|within/i.test(String(f[1]))) return "";
+    var r = facts(kit).filter(function (x) { return x[2] !== "place" && (" " + String(f[1]).toLowerCase() + " ").split(/[^a-z0-9_]+/i).indexOf(String(x[0]).toLowerCase()) >= 0; })[0];
+    return r ? r[0] : "";
+  }
+  function timing(kit, call) {
+    var t = call.first === 0 ? 0 : Math.max(0, call.t0 - (overlay(call) ? 0 : 0.15));
+    var end = kit.length;
+    (kit.calls || []).forEach(function (c) {
+      if (c.n !== call.n && !overlay(c) && c.t0 - 0.15 > t + 0.2) end = Math.min(end, c.t0 - 0.15);
+    });
+    var w = S(call).act_word; if (w === undefined || w === null) w = call.last;
+    var act = clamp(kit.t(w), t + 0.5, Math.max(t + 0.3, end - 0.4));
+    return { t: t, act: act, end: end, d: clamp(end - act - 0.03, 0.2, 0.5) };
+  }
+
+  /* ---------- the stage ---------- */
+  function live(kit, id, at) { kit.to(id, { clock: kit.length }, at + 0.01, Math.max(0.1, kit.length - at - 0.01), "linear"); }
+  function size(kit, art, maxW, maxH) { var s = dims(kit, art); return Math.min(maxH, maxW * s[1] / s[0]); }
+  function greyFor(art, mood) {
+    var pain = !NOGREY && /\b(pain|sick|dead|ill|hurt)\b/.test(mood || "") ? 0.55 : 0;
+    return Math.max(HARM[art] || 0, pain);
+  }
+  function formFor(kit, art, mood) {
+    var d = drawingOf(kit, art);
+    if (!d || !d.forms) return "";
+    if (mood && d.forms[mood] && art !== FIXED) FORM[art] = mood;
+    if (!FORM[art]) FORM[art] = Object.keys(d.forms)[0];
+    return FORM[art];
+  }
+  function widthOf(g) { return g.h * g.ratio * (g.wide || 1); }
+  function put(kit, name, art, o, t) {
+    var s = dims(kit, art), ratio = s[0] / s[1], key = nid(name);
+    var p = { art: art, ratio: ratio, x: o.x, y: o.y, h: o.h, mood: o.mood || "calm", z: o.z || (o.main ? 22 : 20), gx: o.gx || 0, gy: 0, grey: greyFor(art, o.mood), sx: 1, sy: 1, tilt: 0, arms: 0, wig: 0, stiff: 0, form: formFor(kit, art, o.mood), wide: o.main ? clamp(380 / (o.h * ratio), 1, 3) : 1 };
+    ART[key] = art;
+    if (ALIVE[key]) {
+      var was = kit.get(key), dist = Math.abs(was.x - p.x) + Math.abs(was.y - p.y) + Math.abs(was.h - p.h);
+      delete p.z;
+      kit.to(key, p, t, clamp(dist / 900, 0.4, 0.7));
+    } else {
+      p.armL = [-0.18, -0.1]; p.armR = [0.18, -0.1];
+      p.clock = t; p.phase = rnd(key.length * 7 + key.charCodeAt(key.length - 1)) * 3;
+      add(kit, key, "xbeing", p, t, { how: o.how || "pop", dur: 0.3 });
+      live(kit, key, t);
+    }
+    return key;
+  }
+  function closeInner(kit, t) { var w = nid("win"); INSIDE = ""; if (ALIVE[w]) drop(kit, w, t, 0.35); }
+  function openInner(kit, t, x, y, body, z) {
+    if (NOWIN) return t;
+    var w = nid("win");
+    if (ALIVE[w]) { kit.to(w, { art: WINART, body: body || "" }, t, 0.02); return t; }
+    var sort = kit.has("place") ? kit.get("place").to : "well";
+    add(kit, w, "xwin", { x: x || 540, y: y || 760, r: 30, z: z || 10, art: WINART, body: body || "", sort: sort, clock: t }, t, { how: "none" });
+    live(kit, w, t);
+    kit.to(w, { x: 540, y: 800, r: 1500 }, t + 0.03, 0.65, "in");
+    return t + 0.7;
+  }
+  function turn(kit, sort, at, sweep, dur) {
+    var cur = kit.get("place").to;
+    if (cur === sort) return;
+    kit.to("place", { from: cur, to: sort, mix: 0, sweep: sweep }, at, 0.01);
+    kit.to("place", { mix: 1 }, at + 0.02, dur, "linear");
+    var w = nid("win");
+    if (ALIVE[w]) kit.to(w, { sort: sort }, at, dur);
+  }
+  function mood(kit, key, m, at) {
+    if (!ALIVE[key] || !m) return;
+    var art = ART[key], next = { mood: m, grey: greyFor(art, m) }, d = drawingOf(kit, art);
+    if (d && d.forms && d.forms[m] && art !== FIXED) next.form = FORM[art] = m;
+    kit.to(key, next, at, 0.2);
+  }
+  function arms(kit, key, L, R, at, d) { if (ALIVE[key]) kit.to(key, { arms: 1, armL: L, armR: R }, at, d || 0.3, "back"); }
+  function hop(kit, key, at, d) {
+    kit.to(key, { sy: 0.9, sx: 1.08 }, at, d * 0.4, "out");
+    kit.to(key, { sy: 1, sx: 1 }, at + d * 0.4, d * 0.6, "back");
+  }
+  function labels(call, kit, T) {
+    var list = (call.row && call.row.labels) || [], used = [];
+    list.forEach(function (l, k) {
+      var text = l[2]; if (!text) return;
+      var at = clamp(kit.t(l[0]), T.t + 0.1, Math.max(T.t + 0.1, T.end - 0.5));
+      var px = 58, w = kit.measure(text, px) * 1.12 + 44;
+      if (w > 940) { px = Math.max(56, px * 940 / w); w = 960; }
+      var x = 540, y = 250, key = nid("b_" + l[1]);
+      if (ALIVE[key]) { var g = kit.get(key); x = g.x; y = g.y - g.h - 65; }
+      x = clamp(x, 60 + w / 2, 1020 - w / 2); y = clamp(y, 200, 1250);
+      while (used.some(function (u) { return Math.abs(u - y) < 100; })) y += 105;
+      used.push(y);
+      var end = Math.max(at + 0.6, T.end);
+      var r = "lab_r" + call.n + "_" + k, tx = "lab_t" + call.n + "_" + k;
+      kit.add(r, "rect", { x: x - w / 2, y: y - 44, w: w, h: 88, r: 22, fill: PAPER, stroke: INK, lw: 6, z: 60 }, at, { how: "fade", dur: 0.2 });
+      kit.add(tx, "text", { x: x, y: y, text: text, size: px, color: INK, font: "Patrick Hand", align: "center", z: 61 }, at, { how: "fade", dur: 0.2 });
+      if (end < kit.length - 0.05) { kit.remove(r, end - 0.14, 0.12); kit.remove(tx, end - 0.14, 0.12); }
+    });
+  }
+  var INNER = { "Step inside": 1, "Pull back": 1, "Surround": 1, "Chain": 1 };
+  function piece(name, fn) {
+    PIECES[name] = function (call, kit) {
+      var T = timing(kit, call), s = S(call), tg = targets(kit, call), pl = places(kit), inside = !!INNER[name];
+      var carried = carriedPlace(kit, call);
+      if (s.place && !isPlace(kit, s.place)) kit.fault("call " + call.n + ": the place " + s.place + " is not a known place");
+      var art = inside ? (isPlace(kit, s.place) ? s.place : carried && carried !== pl.main ? carried : pl.inner) : (carried || pl.main);
+      var winOpen = !!ALIVE[nid("win")];
+      NOWIN = false; NOGREY = false; FIXED = "";
+      SELF = "";
+      if (name !== "Step inside") {
+        SELF = holds(kit, art) || (winOpen && (inside || overlay(call)) ? INSIDE : "");
+        if (SELF && tg.indexOf(SELF) >= 0) {
+          var others = tg.filter(function (x) { return x !== SELF; });
+          if (others.length) tg = others;
+          else {
+            if (holds(kit, art)) art = pl.main;
+            SELF = ""; NOWIN = inside; closeInner(kit, T.t);
+            if (overlay(call)) clear(kit, T.t);
+          }
+        }
+      }
+      var back = inside && !NOWIN ? (carried || pl.main) : art;
+      if (!overlay(call) || s.place) kit.to("place", { art: back }, T.t, 0.02);
+      if (!overlay(call) || s.ground) kit.to("place", { open: s.ground === "open" && back !== pl.inner ? 1 : 0 }, T.t, 0.02);
+      WINART = art;
+
+      var fa = "", fname = s.form, wasOn = false;
+      if (fname) {
+        fa = tg.concat([hero(kit)]).filter(function (a) { var d = drawingOf(kit, a); return d && d.forms && d.forms[fname]; })[0] || "";
+        if (!fa) kit.fault("call " + call.n + ": no drawing of the target has the form " + fname);
+        else {
+          FIXED = fa;
+          wasOn = Object.keys(ALIVE).some(function (id) { return ART[id] === fa; });
+          if (!wasOn) FORM[fa] = fname;
+        }
+      }
+      if (!overlay(call) && name !== "World turn" && kit.get("place").to === "rest" && !/night|dark/i.test(call.idea || "")) turn(kit, "well", T.t, 0, 0.4);
+      fn(call, kit, T, tg, s);
+      if (fa) {
+        FORM[fa] = fname;
+        Object.keys(ALIVE).forEach(function (id) {
+          if (ART[id] === fa) kit.to(id, { form: fname }, Math.max(T.act, BORN[id] + 0.01), 0.02);
+        });
+      }
+      labels(call, kit, T);
+      FIXED = ""; NOGREY = false;
+    };
+  }
+
+  /* ---------- always ---------- */
+  PIECES.always = PIECES.always || [];
+  PIECES.always.push(function (kit) {
+    var pl = places(kit);
+    var firstCall = (kit.calls || []).slice().sort(function (a, b) { return a.n - b.n; })[0];
+    var art = (firstCall && carriedPlace(kit, firstCall)) || pl.main;
+    var open = firstCall && S(firstCall).ground === "open" && art !== pl.inner ? 1 : 0;
+    kit.add("place", "xplace", { art: art, open: open, from: "well", to: "well", mix: 1, sweep: 0, clock: 0, z: 0 }, 0, { how: "none" });
+    live(kit, "place", 0);
+    kit.add("grain", "xgrain", { z: 90 }, 0, { how: "none" });
+    var words = kit.words || [], N = words.length, PX = 80;
+    function width(list, px) { return list.reduce(function (a, w) { return a + kit.measure(w.w, px) * 1.1; }, 0) + (list.length - 1) * px * 0.32; }
+    var best = [], take = [];
+    best[N] = 0;
+    for (var i = N - 1; i >= 0; i--) {
+      best[i] = Infinity;
+      for (var len = 1; len <= 4 && i + len <= N; len++) {
+        if (len > 1 && width(words.slice(i, i + len), PX) > 960) continue;
+        var cost = [100, 2, 1, 2][len - 1];
+        for (var j = i; j < i + len - 1; j++) {
+          if (/[.!?]$/.test(words[j].w)) cost += 40;
+          else if (/[,;:]$/.test(words[j].w)) cost += 4;
+          if (words[j + 1].s - words[j].e > 0.2) cost += 4;
+        }
+        if (cost + best[i + len] < best[i]) { best[i] = cost + best[i + len]; take[i] = len; }
+      }
+    }
+    var groups = [];
+    for (var a = 0; a < N; a += take[a]) groups.push(words.slice(a, a + take[a]));
+    var starts = groups.map(function (gr, k) {
+      if (k === 0) return Math.max(0, gr[0].s - 0.3);
+      var prev = groups[k - 1][groups[k - 1].length - 1];
+      return Math.max(gr[0].s - 0.3, Math.min(prev.e, gr[0].s), prev.s + 0.15);
+    });
+    groups.forEach(function (gr, k) {
+      var px = PX, total = width(gr, px);
+      if (total > 960) { px = Math.max(58, px * 960 / total); total = width(gr, px); }
+      var x = 540 - total / 2, at = starts[k];
+      gr.forEach(function (w, j) {
+        var wd = kit.measure(w.w, px) * 1.1, id = "cap" + k + "_" + j;
+        kit.add(id, "text", { x: x + wd / 2, y: 1440, text: w.w, size: px, color: "#ffffff", weight: "900", outline: INK, olw: 10, align: "center", z: 100 }, at, { how: "none" });
+        kit.to(id, { color: VOICE }, Math.max(at, w.s), 0.01);
+        if (j < gr.length - 1) kit.to(id, { color: "#ffffff" }, gr[j + 1].s, 0.01);
+        if (k < groups.length - 1) kit.remove(id, starts[k + 1] - 0.07, 0.05);
+        x += wd + px * 0.32;
+      });
+    });
+  });
+
+  /* ---------- pieces ---------- */
+  piece("Stand", function (call, kit, T, tg, s) {
+    closeInner(kit, T.t);
+    var a = tg[0], two = tg[1] && tg[1] !== a;
+    clear(kit, T.t, two ? [nid("b_" + a), nid("b_" + tg[1])] : [nid("b_" + a)]);
+    var key = put(kit, "b_" + a, a, { x: two ? 370 : 540, y: 1285, h: size(kit, a, two ? 600 : 920, two ? 720 : 850), mood: s.mood, main: true }, T.t);
+    if (two) put(kit, "b_" + tg[1], tg[1], { x: 860, y: 1285, h: size(kit, tg[1], 320, 480), mood: s.other_mood, gx: -1 }, T.t);
+    var at = T.act, d = T.d;
+    mood(kit, key, s.mood_after, at);
+    if (says(call, /\bgo(es)?\b|leave|vanish|gone/)) {
+      var r = clamp(kit.get(key).h * 0.45, 200, 380);
+      kit.to(key, { x: 1600 }, at, 0.7, "in");
+      add(kit, nid("x_empty"), "circle", { x: 540, y: 1285 - r, r: r, stroke: PAPER, lw: 8, dash: [24, 20], z: 15 }, at + 0.3, { how: "fade" });
+      return;
+    }
+    if (says(call, /arrive|comes/)) { kit.to(key, { sy: 1.1 }, at, d / 2); kit.to(key, { sy: 1 }, at + d / 2, d / 2); }
+    else if (says(call, /point/)) arms(kit, key, [-0.12, 0.08], [0.32, -0.18], at, d);
+    else if (says(call, /wave/)) { arms(kit, key, [-0.12, 0.08], [0.2, -0.38], at, d * 0.6); arms(kit, key, [-0.12, 0.08], [0.32, -0.24], at + d * 0.6, d * 0.4); }
+    else if (says(call, /shrug/)) arms(kit, key, [-0.24, -0.16], [0.24, -0.16], at, d);
+    else if (says(call, /fold/)) arms(kit, key, [0.2, 0.04], [-0.2, 0.08], at, d);
+    else if (says(call, /think|wonder/)) { arms(kit, key, [-0.1, 0.08], [-0.1, -0.12], at, d); kit.to(key, { tilt: -5 }, at, d); }
+    else if (says(call, /reach|stretch/)) { arms(kit, key, [-0.14, -0.4], [0.14, -0.4], at, d); kit.to(key, { sy: 1.14, sx: 0.93 }, at, d, "back"); }
+    else if (says(call, /cheer|joy|beam/)) { arms(kit, key, [-0.24, -0.32], [0.24, -0.32], at, d); hop(kit, key, at, d); }
+    else hop(kit, key, at, d);
+  });
+
+  function bigOne(kit, a, moodName, t) {
+    var key = nid("b_" + a);
+    if (ALIVE[key]) {
+      var g = kit.get(key);
+      if (widthOf(g) >= 360 && g.x > 200 && g.x < 880 && g.h >= 420 && g.y > 1200) { mood(kit, key, moodName, t); return key; }
+    }
+    return put(kit, "b_" + a, a, { x: 540, y: 1285, h: size(kit, a, 880, 800), mood: moodName, main: true }, t);
+  }
+
+  piece("World turn", function (call, kit, T, tg, s) {
+    var sort = s.to, harm = s.harm || (kit.head && kit.head.harm);
+    if (harm !== "cold" && harm !== "hot") harm = (kit.calls || []).some(function (c) { return /heat|hot\b|fire|burn|oven|rush|haste/i.test(c.idea || ""); }) ? "hot" : "cold";
+    if (!sort) sort = says(call, /morning|return|dawn|day\b|recover|back|well again/i) ? "well" : says(call, /night|dark|sleep|evening|dusk|wait/i) ? "rest" : says(call, /heat|hot|fire|burn|cold|freez|ice|storm|harm|trouble|sick|rush/i) ? "harm" : "";
+    if (sort === "harm") sort = harm;
+    closeInner(kit, T.t);
+    clear(kit, T.t, [nid("b_" + tg[0])]);
+    var key = bigOne(kit, tg[0], s.mood, T.t);
+    var at = clamp(T.act - 0.35, T.t + 0.05, T.act);
+    if (sort) {
+      var cur = kit.get("place").to;
+      var sweep = s.how ? (s.how === "sweep" ? 1 : 0) : (sort === "rest" || cur === "rest" ? 0 : 1);
+      turn(kit, sort, at, sweep, 0.6);
+    }
+    var harmed = sort === "cold" || sort === "hot";
+    if (harmed) HARM[tg[0]] = 0.45;
+    if (sort === "well") HARM = {};
+    mood(kit, key, s.mood_after, T.act);
+    hop(kit, key, T.act, T.d);
+    if (harmed) kit.to(key, { grey: greyFor(tg[0], s.mood_after) }, T.act + 0.21, 0.3);
+    else if (sort === "well") kit.to(key, { grey: greyFor(tg[0], s.mood_after) }, T.act + 0.21, 0.3);
+  });
+
+  piece("Sign", function (call, kit, T, tg, s) {
+    var a = tg[0], h0 = hero(kit), hk = nid("b_" + h0);
+    if (h0 !== a && ALIVE[hk]) {
+      var g = kit.get(hk), h = Math.min(g.h, size(kit, h0, 540, 800));
+      kit.to(hk, { x: 340, h: h, gx: 1 }, T.t, 0.5);
+    }
+    var sh = size(kit, a, 380, 900), was = !!ALIVE[nid("b_" + a)];
+    var key = put(kit, "b_" + a, a, { x: h0 === a ? 540 : 830, y: 1285, h: sh, z: 23, main: true }, T.t);
+    var at = was ? T.act : Math.max(T.t + 0.35, T.act), d = T.d;
+    if (says(call, /toppl|falls? over|fall|knock/)) {
+      kit.to(key, { tilt: -78, x: 970, mood: "surprised" }, at, Math.max(0.35, d), "in");
+    } else if (says(call, /sink|lower|drop/)) kit.to(key, { sy: 0.65 }, at, 0.6);
+    else if (says(call, /rise|grows|higher/)) kit.to(key, { sy: 1.15 }, at, d, "back");
+    else hop(kit, key, at, d);
+  });
+
+  piece("Hand", function (call, kit, T, tg, s) {
+    var key = nid("b_" + tg[0]);
+    if (!ALIVE[key]) { closeInner(kit, T.t); clear(kit, T.t); }
+    key = bigOne(kit, tg[0], s.mood, T.t);
+    var g = kit.get(key), w = widthOf(g), x = clamp(g.x + w * 0.3, 200, 880), y = clamp(g.y - g.h * 0.55, 350, 1150);
+    var color = mainColor(kit, tg[0], PAPER);
+    var come = Math.max(T.t, T.act - 0.6), id = nid("x_hand" + call.n);
+    add(kit, id, "xhand", { x: 1250, y: y, piece: 0, color: color, clock: come, z: 40 }, come, { how: "none" });
+    live(kit, id, come);
+    var at = come + 0.6;
+    kit.to(id, { x: x }, come + 0.02, 0.56, "out");
+    mood(kit, key, s.mood_after, at);
+    if (says(call, /tear|pull|take|pluck|pick/)) {
+      kit.to(id, { piece: 1 }, at, 0.1);
+      kit.to(key, { sx: 1.1 }, at, 0.15); kit.to(key, { sx: 1 }, at + 0.15, 0.25, "back");
+      kit.to(id, { x: x + 230, y: y - 100 }, at + 0.05, 0.45, "out");
+    } else {
+      var gives = says(call, /give|feed|offer/);
+      if (gives) kit.to(id, { piece: 1 }, come + 0.03, 0.05);
+      kit.to(key, { sy: 0.9, sx: 1.07 }, at, 0.15); kit.to(key, { sy: 1, sx: 1 }, at + 0.15, 0.25, "back");
+      if (gives) kit.to(id, { piece: 0 }, at, 0.2);
+      kit.to(id, { x: x + 90 }, at + 0.15, 0.15); kit.to(id, { x: x }, at + 0.3, 0.15);
+      if (T.end - at > 1.2) kit.to(id, { x: 1250 }, at + 0.7, 0.45, "in");
+    }
+  });
+
+  piece("Beside others", function (call, kit, T, tg, s) {
+    closeInner(kit, T.t);
+    var list = tg.slice(0, 4), h0 = hero(kit);
+    if (list.length < 2) {
+      var other = facts(kit).filter(function (f) { return f[0] !== list[0] && f[0] !== SELF && f[2] !== "place" && (f[2] === "other" || f[0] === h0); })[0];
+      if (other) list.push(other[0]);
+    }
+    var n = list.length;
+    var spots = n === 1 ? [[540, 1285, 880, 800]] : n === 2 ? [[310, 1285, 500, 620], [810, 1285, 400, 500]] : n === 3 ? [[540, 1285, 420, 520], [180, 1285, 260, 340], [900, 1285, 260, 340]] : [[160, 1285, 240, 420], [420, 1285, 240, 340], [670, 1285, 240, 340], [920, 1285, 230, 340]];
+    clear(kit, T.t, list.map(function (a) { return nid("b_" + a); }));
+    var join = s.joiner_word !== undefined ? clamp(kit.t(s.joiner_word), T.t, T.act) : T.t;
+    list.forEach(function (a, i) {
+      var q = spots[i];
+      var key = put(kit, "b_" + a, a, { x: q[0], y: q[1], h: size(kit, a, q[2], q[3]), mood: i ? s.other_mood : s.mood, gx: i ? -1 : 1, main: i === 0 && n < 3 }, i === 1 ? join : T.t);
+      var at = T.act + Math.min(i, 2) * 0.08;
+      mood(kit, key, i ? (s.other_mood || s.mood_after) : s.mood_after, at);
+      if (says(call, /strain|try|push|work|struggl/)) {
+        arms(kit, key, [-0.12, -0.25], [0.12, -0.25], at, T.d);
+        kit.to(key, { wig: 0.8 }, at, 0.2);
+      } else hop(kit, key, at, T.d);
+      if (says(call, /small|flat|shrink|weak/)) kit.to(key, { h: kit.get(key).h * 0.9 }, at, T.d);
+      if (s.they === "leave" && i) kit.to(key, { x: q[0] < 540 ? -300 : 1380 }, at, 0.7, "in");
+    });
+  });
+
+  piece("Step inside", function (call, kit, T, tg, s) {
+    var a = tg[0], ins = tg.filter(function (x) { return x !== a; })[0];
+    if (!ins) {
+      var part = facts(kit).filter(function (f) { return f[0] !== a && (f[2] === "part" || f[2] === "crowd"); })[0];
+      ins = part ? part[0] : "";
+    }
+    var main = nid("b_" + a), x = 540, y = 760, had = !!ALIVE[main], open = !!ALIVE[nid("win")];
+    if (had) { var g = kit.get(main); x = g.x; y = g.y - g.h / 2; }
+    else if (!open) { clear(kit, T.t); put(kit, "b_" + a, a, { x: 540, y: 1180, h: size(kit, a, 640, 700), mood: s.mood, main: true }, T.t); y = 850; }
+    var t0 = open ? T.t : T.t + (had ? 0.15 : 0.35);
+    var cover = openInner(kit, t0, x, y, WINART ? "" : a, 30);
+    clear(kit, cover, []);
+    kit.to(nid("win"), { z: 10 }, cover + 0.28, 0.01);
+    INSIDE = a;
+    if (!ins) return;
+    var at = cover + 0.3;
+    var many = role(kit, ins) === "crowd", n = many ? 12 : 4, cols = many ? 4 : 2, keys = [];
+    for (var i = 0; i < n; i++) {
+      var row = Math.floor(i / cols);
+      var px = (i % cols + 0.5) * 1080 / cols + (row % 2 ? 25 : -25), py = many ? 580 + row * 250 : 680 + row * 450;
+      var h = many ? Math.max(130, size(kit, ins, 200, 190)) : Math.max(200, size(kit, ins, 360, 340));
+      keys.push(put(kit, "c_" + ins + "_" + i, ins, { x: px, y: py, h: h, mood: s.other_mood || s.mood }, at + (i % 5) * 0.05));
+    }
+    var act = Math.max(T.act, at + 0.45);
+    keys.forEach(function (k, j) {
+      hop(kit, k, act + (j % 4) * 0.07, 0.35);
+      if (says(call, /trouble|shak|panic/)) kit.to(k, { wig: 1 }, act, 0.2);
+    });
+  });
+
+  piece("Pull back", function (call, kit, T, tg, s) {
+    var a = tg[0], reverse = /many to one/.test(s.way || "");
+    openInner(kit, T.t);
+    var spots = [], r, c;
+    for (r = 0; r < 5; r++) for (c = 0; c < 5; c++) {
+      var x = 118 + c * 211 + (r % 2 ? 25 : -25), y = 420 + r * 175;
+      if (Math.abs(x - 540) < 300 && y > 760) continue;
+      spots.push([x, y]);
+    }
+    var names = spots.map(function (q, i) { return "c_" + a + "_p" + i; });
+    clear(kit, T.t, names.map(nid).concat([nid("b_" + a)]));
+    var cell = Math.max(130, size(kit, a, 170, 155)), big = size(kit, a, 480, 500), m0 = s.mood || s.other_mood;
+    var one = put(kit, "b_" + a, a, { x: 540, y: 1270, h: big, mood: m0, main: true }, T.t);
+    var keys = spots.map(function (q, i) {
+      return put(kit, names[i], a, { x: q[0], y: q[1], h: cell, mood: m0 }, reverse ? T.t : T.t + 0.5 + (i % 7) * 0.07);
+    });
+    var field = nid("x_field" + call.n);
+    ART[field] = a;
+    add(kit, field, "xfield", { art: a, form: formFor(kit, a), part: reverse ? 1 : 0, clock: T.t, z: 15, a: 0.55 }, T.t + 0.4, { how: "fade", dur: 0.5 });
+    live(kit, field, T.t + 0.4);
+    var at = Math.max(T.act, T.t + 1.0);
+    if (reverse) {
+      keys.forEach(function (k) { drop(kit, k, at, 0.4); });
+      kit.to(field, { part: 0 }, at, 0.6);
+      kit.to(one, { y: 1150, mood: s.mood_after || "surprised" }, at, 0.7);
+    } else {
+      kit.to(field, { part: 1 }, T.t + 0.6, Math.max(0.6, at - T.t), "out");
+      mood(kit, one, s.mood_after || "happy", at); hop(kit, one, at, 0.35);
+      keys.forEach(function (k, n) { mood(kit, k, s.mood_after || "happy", at + 0.2 + (n % 6) * 0.06); });
+    }
+  });
+
+  piece("Surround", function (call, kit, T, tg, s) {
+    var a = tg[0], isLead = role(kit, a) === "crowd" && tg.length > 1;
+    var one = isLead ? tg[1] : a;
+    var small = isLead ? a : tg[1];
+    if (!small) { var f = facts(kit).filter(function (r) { return r[2] === "crowd" && r[0] !== one && r[0] !== SELF; })[0]; small = f ? f[0] : one; }
+    openInner(kit, T.t);
+    var spots = isLead ? [[170, 480], [910, 480], [150, 900], [930, 900]] : [[180, 480], [900, 480], [140, 860], [940, 860], [270, 1260], [810, 1260]];
+    var names = spots.map(function (q, i) { return "c_" + small + "_s" + i; });
+    var keep = names.map(nid).concat([nid("b_" + one), nid("b_" + a)]);
+    clear(kit, T.t, keep);
+    var cy = isLead ? 610 : 760;
+    var oh = isLead ? size(kit, one, 380, 370) : size(kit, one, 540, 540);
+    var ok = put(kit, "b_" + one, one, { x: 540, y: cy + oh / 2, h: oh, mood: s.other_mood, main: !isLead }, T.t);
+    var lead = isLead ? put(kit, "b_" + a, a, { x: 540, y: 1290, h: size(kit, a, 430, 440), mood: s.mood, main: true }, T.t) : null;
+    var sh = Math.max(150, size(kit, small, 220, 230));
+    var keys = spots.map(function (q, k) {
+      return put(kit, names[k], small, { x: q[0], y: q[1], h: sh, mood: s.mood, gx: q[0] < 540 ? 1 : -1 }, T.t + 0.05 * k);
+    });
+    var take = s.they ? s.they === "take" : says(call, /nibbl|eat|take|steal|drain|feed on|munch/);
+    var gives = s.they ? s.they === "give" : take || says(call, /give|feed|bring|send|blow|puff|fill/);
+    var start = s.start_word !== undefined ? clamp(kit.t(s.start_word), T.t + 0.3, T.act) : T.t + 0.4;
+    var ends = spots.map(function (q) { return [q[0], q[1] - sh / 2]; });
+    if (lead) ends.push([540, 1290 - kit.get(lead).h * 0.75]);
+    var color = mainColor(kit, take ? one : small, PAPER);
+    if (take || gives) ends.forEach(function (q, k) {
+      var id = nid("x_flow" + call.n + "_" + k), mid = [540, cy];
+      var from = take ? mid : q, to = take ? q : mid;
+      add(kit, id, "xflow", { x: from[0], y: from[1], x2: to[0], y2: to[1], part: 0, n: 2, br: 22, color: color, clock: start, z: 25 }, start, { how: "none" });
+      live(kit, id, start);
+      kit.to(id, { part: 1 }, start + 0.02, 0.5);
+    });
+    var at = T.act, d = Math.max(0.35, T.d), c = s.one;
+    if (!c) c = says(call, /swell|blow|puff|grow|bigger|inflat/) ? "swells" : says(call, /shrink|away|nibbl|eat|smaller|drain/) ? "shrinks" : says(call, /harden|stiff|set\b|firm/) ? "hardens" : says(call, /soft|melt|limp/) ? "softens" : says(call, /recover|heal/) ? "recovers" : "holds";
+    if (c === "swells") { var bh = Math.min(oh * 1.45, isLead ? 500 : 780); kit.to(ok, { h: bh, y: cy + bh / 2 }, at, d, "back"); }
+    else if (c === "shrinks") { var low = oh * (isLead ? 0.45 : 0.62); kit.to(ok, { h: low, y: cy + low / 2 }, at, d); }
+    else if (c === "hardens") kit.to(ok, { stiff: 1, sx: 1.06 }, at, d);
+    else if (c === "softens") kit.to(ok, { sy: 0.8, sx: 1.18 }, at, d);
+    else if (c === "recovers") { delete HARM[one]; kit.to(ok, { grey: 0 }, at, d); }
+    else hop(kit, ok, at, d);
+    if (lead) { mood(kit, lead, s.mood_after, at); hop(kit, lead, at, 0.35); }
+    keys.forEach(function (k, j) {
+      mood(kit, k, s.mood_after, at + j * 0.03); hop(kit, k, at + j * 0.05, 0.35);
+      if (s.they === "go away") kit.to(k, { x: spots[j][0] < 540 ? -200 : 1280 }, at, 0.7, "in");
+    });
+  });
+
+  piece("Chain", function (call, kit, T, tg, s) {
+    var a = tg[0], mid = tg.filter(function (x) { return x !== a; })[0];
+    openInner(kit, T.t);
+    var spots = [[-10, 800], [160, 1030], [540, 1250], [920, 1030], [1090, 800]];
+    var names = spots.map(function (q, i) { return i === 2 ? "b_" + a : "c_" + a + "_c" + i; });
+    var keep = names.map(nid);
+    if (mid) keep.push(nid("b_" + mid));
+    clear(kit, T.t, keep);
+    var bigH = size(kit, a, 440, 520), smallH = Math.max(150, size(kit, a, 230, 250));
+    if (mid) put(kit, "b_" + mid, mid, { x: 540, y: 680, h: size(kit, mid, 360, 360), mood: s.other_mood }, T.t);
+    var keys = spots.map(function (q, i) {
+      return put(kit, names[i], a, { x: q[0], y: q[1], h: i === 2 ? bigH : smallH, mood: s.mood, main: i === 2 }, T.t + 0.05 * i);
+    });
+    var breaks = says(call, /break|snap|let go|loses/), joins = says(call, /join|link|hold hands|connect/);
+    var id = nid("x_links" + call.n);
+    var pts = spots.map(function (q, i) { return [q[0], q[1] - (i === 2 ? bigH : smallH) * 0.4]; });
+    var color = mainColor(kit, a, PAPER);
+    var at = T.act, d = Math.max(0.3, T.d), born = joins ? Math.max(T.t + 0.4, at - 0.1) : T.t + 0.3;
+    add(kit, id, "xlinks", { pts: pts, closed: 0, gap: 0, stiff: 0, color: color, clock: T.t, z: 18 }, born, { how: "fade", dur: 0.3 });
+    live(kit, id, born);
+    keys.forEach(function (k, i) {
+      mood(kit, k, s.mood_after, at + i * 0.03);
+      if (says(call, /stiff|set\b|firm|keep|hard|stop/)) kit.to(k, { stiff: 1, sy: 1.05 }, at, d, "back");
+      else if (says(call, /run|march|move|flow/)) kit.to(k, { x: spots[i][0] + 70 }, at, Math.max(0.6, T.end - at - 0.05), "linear");
+      else hop(kit, k, at + i * 0.05, 0.35);
+      if (says(call, /thin|pale|fade/)) kit.to(k, { sx: 0.8 }, at, d);
+    });
+    if (says(call, /stiff|set\b|firm|keep|hard/)) kit.to(id, { stiff: 1 }, at, d);
+    if (breaks) kit.to(id, { gap: 1 }, at, d);
+    if (says(call, /loose|relax/)) kit.to(id, { gap: 0.4 }, at, d);
+    if (mid) mood(kit, nid("b_" + mid), s.other_mood, at);
+  });
+
+  piece("Route", function (call, kit, T, tg, s) {
+    closeInner(kit, T.t);
+    var a = isBeing(kit, s.from_part) && s.from_part !== SELF ? s.from_part : tg[0];
+    var b = isBeing(kit, s.to_part) && s.to_part !== SELF ? s.to_part : tg[1];
+    if (b === a) b = null;
+    var first = tg[0];
+    if (first !== a && first !== b) b = first;
+    var keep = [nid("b_" + a)];
+    if (b) keep.push(nid("b_" + b));
+    clear(kit, T.t, keep);
+    var ah = size(kit, a, b ? 440 : 560, 560), ax = b ? 290 : 540;
+    var ak = put(kit, "b_" + a, a, { x: ax, y: 1285, h: ah, mood: s.mood, gx: b ? 1 : 0, main: a === first }, T.t);
+    var bh = b ? size(kit, b, 400, 480) : 0;
+    var bk = b ? put(kit, "b_" + b, b, { x: 810, y: 1285, h: bh, mood: s.other_mood, gx: -1, main: b === first }, T.t + 0.1) : null;
+    var at = Math.max(T.t + 0.35, T.act - 0.45), way = String(s.way || "");
+    var top = 1285 - ah, middle = 1285 - ah * 0.5;
+    var paths = b ? [[ax, top + 30, 810, 1285 - bh * 0.8], [ax + 100, middle, 710, 1285 - bh * 0.45]]
+      : /down/.test(way) ? [[420, 260, 460, middle - 60], [660, 260, 620, middle - 60]]
+      : /\bin\b/.test(way) ? [[100, 420, 420, middle], [980, 420, 660, middle]]
+      : /out/.test(way) ? [[440, middle, 110, 420], [640, middle, 970, 420]]
+      : [[440, top + 40, 380, 260], [640, top + 40, 700, 260]];
+    var art = b || a;
+    paths.forEach(function (q, i) {
+      var id = nid("x_route" + call.n + "_" + i);
+      ART[id] = art;
+      add(kit, id, "xstream", { x: q[0], y: q[1], x2: q[2], y2: q[3], part: 0, n: 4, hh: 140, art: art, form: formFor(kit, art), clock: at, z: 30 }, at + i * 0.06, { how: "none" });
+      live(kit, id, at + i * 0.06);
+      kit.to(id, { part: /halfway/.test(s.end || "") ? 0.5 : 1 }, at + i * 0.06 + 0.02, 0.55, "inout");
+    });
+    mood(kit, ak, s.mood_after || s.mood, T.act); hop(kit, ak, T.act, T.d);
+    if (bk) { mood(kit, bk, s.other_mood, at + 0.5); hop(kit, bk, at + 0.55, 0.3); }
+  });
+
+  piece("Meet", function (call, kit, T, tg, s) {
+    closeInner(kit, T.t);
+    var a = tg[0], b = tg[1];
+    if (!b) {
+      var cand = [hero(kit)].concat(facts(kit).filter(function (f) { return f[2] === "other"; }).map(function (f) { return f[0]; }));
+      b = cand.filter(function (x) { return x !== a && x !== SELF; })[0] || a;
+    }
+    var an = "b_" + a, bn = b === a ? "c_" + a + "_m" : "b_" + b;
+    clear(kit, T.t, [nid(an), nid(bn)]);
+    var right = s.side === "right", ax = right ? 750 : 320, bx = right ? 290 : 790, dir = bx > ax ? 1 : -1;
+    var ah = size(kit, a, 460, 580), bh = size(kit, b, 400, 500);
+    var swallow = says(call, /swallow|gulp|engulf|devour/);
+    var push = !swallow && says(call, /push|shov|press|poke|hit/);
+    NOGREY = push || says(call, /hold|grip|hug|catch|caught/);
+    var ak = put(kit, an, a, { x: ax, y: 1285, h: ah, mood: s.mood, gx: dir, main: true }, T.t);
+    var bk = put(kit, bn, b, { x: bx, y: 1285, h: bh, mood: s.other_mood, gx: -dir }, T.t);
+    var at = T.act, d = Math.max(0.35, T.d);
+    mood(kit, ak, s.mood_after, at);
+    var L = [dir < 0 ? -0.34 : -0.08, -0.08], R = [dir > 0 ? 0.34 : 0.08, -0.08];
+    if (swallow) {
+      kit.to(ak, { sy: 1.15, sx: 1.1 }, at - 0.15, 0.15);
+      kit.to(bk, { x: ax, y: 1285 - ah * 0.2, h: bh * 0.15, mood: "afraid" }, at, d, "in");
+      drop(kit, bk, at + d, 0.15);
+      kit.to(ak, { sy: 1, sx: 1 }, at + d, 0.3, "back");
+      return;
+    }
+    if (push) {
+      arms(kit, ak, L, R, at - 0.2, 0.2);
+      kit.to(ak, { x: ax + dir * 90 }, at, d, "back");
+      kit.to(bk, { x: bx + dir * 60, tilt: dir * 10, sx: 0.9 }, at + 0.1, d, "back");
+    } else if (says(call, /loses|lets go|slip|release/)) {
+      arms(kit, ak, L, R, T.t + 0.3, 0.2);
+      kit.to(ak, { x: ax - dir * 40, arms: 0.4 }, at, d); kit.to(bk, { x: bx + dir * 60 }, at, d);
+    } else if (says(call, /block|stop|refus/)) {
+      arms(kit, ak, L, R, at, d); kit.to(bk, { x: bx - dir * 80 }, at, d * 0.5); kit.to(bk, { x: bx }, at + d * 0.5, d * 0.5, "back");
+    } else if (says(call, /lets? .*(pass|through)/)) kit.to(bk, { x: ax - dir * 60 }, at, 0.8);
+    else if (says(call, /give|take|hand|grab/)) {
+      var takes = says(call, /take|grab/), id = nid("x_gift" + call.n);
+      arms(kit, ak, L, R, at - 0.15, 0.2);
+      add(kit, id, "circle", { x: takes ? bx : ax, y: 1285 - ah * 0.45, r: 40, fill: PAPER, stroke: INK, lw: 6, z: 30 }, at, { how: "pop" });
+      kit.to(id, { x: takes ? ax : bx }, at + 0.1, 0.5); hop(kit, bk, at + 0.5, 0.3);
+    } else if (says(call, /follow|chase/)) { kit.to(bk, { x: bx + dir * 80 }, at, d); kit.to(ak, { x: ax + dir * 140 }, at + 0.15, d); }
+    else if (says(call, /watch|look|stare/)) { kit.to(ak, { tilt: dir * 7 }, at, d); hop(kit, bk, at, d); }
+    else {
+      arms(kit, ak, L, R, at - 0.1, d);
+      kit.to(ak, { x: ax + dir * 80 }, at, d); kit.to(bk, { x: bx - dir * 40 }, at, d);
+      if (says(call, /stretch/)) kit.to(ak, { sx: 1.18, sy: 0.92 }, at, d, "back");
+      hop(kit, bk, at + d, 0.3);
+    }
+  });
+
+  piece("Grow", function (call, kit, T, tg, s) {
+    closeInner(kit, T.t);
+    var a = tg[0], b = tg[1] || (kit.head && isBeing(kit, kit.head.sign) && kit.head.sign !== a ? kit.head.sign : null);
+    if (b === a || b === SELF) b = null;
+    var on = !!ALIVE[nid("b_" + a)], cur = on ? kit.get(nid("b_" + a)).h : 0;
+    clear(kit, T.t, b ? [nid("b_" + a), nid("b_" + b)] : [nid("b_" + a)]);
+    var maxBig = size(kit, a, b ? 720 : 940, 940), normal = size(kit, a, b ? 460 : 540, 540);
+    var shrink = says(call, /shrink|smaller|deflat|wither/), burst = !shrink && says(call, /burst|pop|explod/), backTo = !shrink && !burst && says(call, /back to|normal/);
+    var start, end;
+    if (shrink) { start = cur >= maxBig * 0.7 ? Math.min(cur, maxBig) : maxBig * 0.9; end = start / 1.75; }
+    else if (backTo) { start = cur >= normal * 1.6 ? Math.min(cur, maxBig) : Math.min(maxBig, normal * 1.75); end = Math.min(normal, start / 1.65); }
+    else { start = Math.min(cur || normal, maxBig / 1.75); end = start * 1.75; }
+    var x = b ? 410 : 540;
+    var ak = put(kit, "b_" + a, a, { x: x, y: 1285, h: start, mood: s.mood, gx: 1, main: true }, T.t);
+    var bk = b ? put(kit, "b_" + b, b, { x: 900, y: 1285, h: size(kit, b, 260, 760), mood: s.other_mood, gx: -1, z: 19 }, T.t) : null;
+    var at = Math.max(T.act - 0.25, T.t + 0.72), d = clamp(T.end - at - 0.1, 0.35, 0.6);
+    mood(kit, ak, s.mood_after, at + 0.2);
+    if (shrink || backTo) kit.to(ak, { h: end, sx: 1, sy: 1 }, at, d);
+    else if (burst) {
+      kit.to(ak, { h: end, wig: 1 }, at, d * 0.6); kit.to(ak, { h: start * 0.75, wig: 0 }, at + d * 0.6, d * 0.5, "out");
+    } else {
+      kit.to(ak, { h: end }, at, d, "back");
+      if (bk) kit.to(bk, { x: 960, tilt: 9, mood: s.other_mood || "surprised" }, at + 0.15, d);
+    }
+  });
+})();
+
+// ---- added later: Cut open, Watcher, Label, Step out, Thought, Mark, Number tag, Split view, Sheet, Stand in
+(function () {
+  var QINK = "#1e2c45", QPAPER = "#fbf6e9";
+  var OVER = { "Watcher": 1, "Thought": 1, "Label": 1, "Mark": 1, "Number tag": 1 };
+  var OWN = { "Cut open": 1, "Step out": 1, "Split view": 1, "Sheet": 1, "Stand in": 1 };
+
+  function qlim(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function qdraw(kit, a) { return kit.assets && kit.assets.drawings && kit.assets.drawings[a]; }
+  function qfact(kit, a) { return (kit.facts || []).filter(function (f) { return f[0] === a; })[0]; }
+  function qrole(kit, a) { var f = qfact(kit, a); return f ? f[2] : ""; }
+  function qbeing(kit, a) {
+    if (!a || qrole(kit, a) === "place") return false;
+    var d = qdraw(kit, a);
+    return !!qfact(kit, a) || !!(d && d.face);
+  }
+  function qhero(kit) {
+    var h = kit.head && kit.head.hero;
+    if (qbeing(kit, h)) return h;
+    var f = (kit.facts || []).filter(function (r) { return r[2] !== "place"; })[0];
+    return f ? f[0] : "hero";
+  }
+  function qtargets(kit, call) {
+    var list = String(call.target || "").split(/[,;+]/).map(function (s) { return s.trim(); }).filter(function (s) { return qbeing(kit, s); });
+    if (!list.length) { kit.fault("call " + call.n + ": no known being in the target, the hero is shown instead"); list = [qhero(kit)]; }
+    return list;
+  }
+  function qset(call) { return call.settings || {}; }
+  function qsays(call, re) { return re.test(String(qset(call).act || "") + " " + String(call.idea || "")); }
+  function qtime(kit, call) {
+    var over = !!OVER[call.name];
+    var t = call.first === 0 ? 0 : Math.max(0, call.t0 - (over ? 0 : 0.15));
+    var end = kit.length, next = null;
+    (kit.calls || []).forEach(function (c) {
+      var at = c.t0 - 0.15;
+      if (c.n !== call.n && !OVER[c.name] && c.name !== "Hand" && at > t + 0.2 && at < end) { end = at; next = c; }
+    });
+    var w = qset(call).act_word; if (w === undefined || w === null) w = call.last;
+    var act = qlim(kit.t(w), t + 0.3, Math.max(t + 0.3, end - 0.5));
+    return { t: t, act: act, end: end, next: next, d: qlim(end - act - 0.05, 0.2, 0.5) };
+  }
+  function qlive(kit, id, at) { kit.to(id, { clock: kit.length }, at + 0.01, Math.max(0.1, kit.length - at - 0.01), "linear"); }
+  function qend(kit, id, T) {
+    if (T.end >= kit.length - 0.05) return;
+    var keep = !T.next || OWN[T.next.name] || OVER[T.next.name] ? 0 : 0.18;
+    kit.remove(id, T.end + keep, 0.05);
+  }
+  function qthing(kit, T, id, kind, props, at, how) {
+    kit.add(id, kind, props, at, { how: how || "none", dur: 0.25 });
+    if (props.clock !== undefined) qlive(kit, id, at);
+    qend(kit, id, T);
+    return id;
+  }
+  function qsize(kit, a, mw, mh) { var d = qdraw(kit, a), s = d && d.size ? d.size : [400, 400]; return Math.min(mh, mw * s[1] / s[0]); }
+  function qcolor(kit, a, fb) {
+    var d = qdraw(kit, a);
+    if (d && d.forms) {
+      var p = d.forms[Object.keys(d.forms)[0]] || [];
+      for (var i = 0; i < p.length; i++) if (p[i].fill) return p[i].fill;
+    }
+    return fb;
+  }
+  function qform(kit, a, want) {
+    var d = qdraw(kit, a);
+    if (!d || !d.forms) return "";
+    return want && d.forms[want] ? want : Object.keys(d.forms)[0];
+  }
+  function qput(kit, T, id, a, o, at, how) {
+    var d = qdraw(kit, a), s = d && d.size ? d.size : [400, 400];
+    return qthing(kit, T, id, "xbeing", {
+      art: a, ratio: s[0] / s[1], x: o.x, y: o.y, h: o.h, mood: o.mood || "calm", z: o.z || 48, gx: o.gx || 0, gy: 0,
+      grey: o.grey || 0, sx: 1, sy: 1, tilt: 0, arms: 0, armL: [-0.18, -0.1], armR: [0.18, -0.1], wig: 0, stiff: 0,
+      form: qform(kit, a, o.form || o.mood), wide: 1, clock: at, phase: (o.x % 29) / 10
+    }, at, how || "pop");
+  }
+  function qhop(kit, id, at, d) {
+    kit.to(id, { sy: 0.9, sx: 1.08 }, at, d * 0.4, "out");
+    kit.to(id, { sy: 1, sx: 1 }, at + d * 0.4, d * 0.6, "back");
+  }
+  function qplaceArt(kit, call) {
+    var out = "";
+    (kit.calls || []).forEach(function (c) {
+      var p = qset(c).place;
+      if (c.n <= call.n && p && qrole(kit, p) === "place") out = p;
+    });
+    if (out) return out;
+    var all = (kit.facts || []).filter(function (f) { return f[2] === "place"; });
+    return all[0] ? all[0][0] : "";
+  }
+  function qsort(kit, at) { return kit.has("place") ? kit.get("place", at).to || "well" : "well"; }
+  function qplace(kit, call, T) {
+    var sort = qsort(kit, T.t);
+    var art = kit.has("place") ? kit.get("place", T.t).art : qplaceArt(kit, call);
+    qthing(kit, T, "qcov" + call.n, "xplace", { art: art || qplaceArt(kit, call), open: 0, from: sort, to: sort, mix: 1, sweep: 0, clock: T.t, z: 45 }, T.t);
+  }
+  function qback(kit, call, T, style) { qthing(kit, T, "qcov" + call.n, "qback", { style: style, clock: T.t, z: 45 }, T.t); }
+
+  KINDS_X.qback = {
+    draw: function (ctx, p) {
+      var i;
+      if (p.style === "card") {
+        ctx.fillStyle = "#fbecc9"; ctx.fillRect(0, 0, 1080, 1920);
+        ctx.fillStyle = "#f6dc9c";
+        for (i = 0; i < 12; i++) {
+          var a = i * Math.PI / 6 + p.clock * 0.18;
+          ctx.beginPath(); ctx.moveTo(540, 760); ctx.arc(540, 760, 1600, a, a + Math.PI / 12); ctx.closePath(); ctx.fill();
+        }
+        return;
+      }
+      if (p.style === "desk") {
+        ctx.fillStyle = "#9e6646"; ctx.fillRect(0, 0, 1080, 1920);
+        ctx.strokeStyle = "#8a563a"; ctx.lineWidth = 6;
+        for (i = 0; i < 12; i++) { ctx.beginPath(); ctx.moveTo(0, 90 + i * 165); ctx.quadraticCurveTo(540, 130 + i * 165, 1080, 80 + i * 165); ctx.stroke(); }
+      } else {
+        var g = ctx.createLinearGradient(0, 0, 0, 1920);
+        g.addColorStop(0, "#2e4483"); g.addColorStop(1, "#19275d");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+        ctx.strokeStyle = "rgba(255,255,255,0.07)"; ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (i = 90; i < 1080; i += 110) { ctx.moveTo(i, 0); ctx.lineTo(i, 1920); }
+        for (i = 90; i < 1920; i += 110) { ctx.moveTo(0, i); ctx.lineTo(1080, i); }
+        ctx.stroke();
+      }
+      ctx.fillStyle = "rgba(251,246,233,0.35)";
+      for (i = 0; i < 14; i++) {
+        ctx.beginPath();
+        ctx.arc(40 + (i * 317) % 1000 + Math.sin(p.clock + i) * 20, 1920 - ((i * 211 + p.clock * 40) % 1920), 5 + i % 4 * 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    },
+    box: function () { return [0, 0, 1080, 1920]; }
+  };
+
+  KINDS_X.qhollow = {
+    draw: function (ctx, p, kit) {
+      var d = qdraw(kit, p.art), s = d && d.size ? d.size : [400, 400], k = p.h / s[1];
+      var path;
+      if (d && d.hollow) path = new Path2D(d.hollow);
+      else { path = new Path2D(); path.ellipse(s[0] / 2, s[1] / 2, s[0] * 0.46, s[1] * 0.48, 0, 0, Math.PI * 2); }
+      var top = d && d.top ? d.top[1] : 0, foot = d && d.foot ? d.foot[1] : s[1];
+      function yOf(v) { return foot - (foot - top) * v; }
+      ctx.save();
+      ctx.translate(p.x, p.y); ctx.scale(k, k); ctx.translate(-s[0] / 2, -foot);
+      ctx.fillStyle = "rgba(251,246,233,0.14)"; ctx.fill(path);
+      ctx.save(); ctx.clip(path);
+      var ly = yOf(p.level);
+      ctx.beginPath(); ctx.moveTo(-s[0], s[1] * 2);
+      for (var i = 0; i <= 24; i++) {
+        var x = -20 + i * (s[0] + 40) / 24;
+        ctx.lineTo(x, ly + Math.sin(i * 0.8 + p.clock * 4) * 9 / k);
+      }
+      ctx.lineTo(s[0] * 2, s[1] * 2); ctx.closePath();
+      ctx.fillStyle = p.color; ctx.fill(); ctx.lineWidth = 7 / k; ctx.strokeStyle = QINK; ctx.stroke();
+      ctx.restore();
+      ctx.lineJoin = "round"; ctx.lineCap = "round";
+      ctx.strokeStyle = QINK; ctx.lineWidth = 26 / k; ctx.stroke(path);
+      ctx.strokeStyle = QPAPER; ctx.lineWidth = 13 / k; ctx.stroke(path);
+      if (p.mark > 0) {
+        ctx.setLineDash([22 / k, 18 / k]); ctx.lineWidth = 9 / k; ctx.strokeStyle = "#ffffff";
+        ctx.beginPath(); ctx.moveTo(-20 / k, yOf(p.mark)); ctx.lineTo(s[0] + 20 / k, yOf(p.mark)); ctx.stroke(); ctx.setLineDash([]);
+      }
+      if (p.over > 0.02) {
+        for (var j = 0; j < 10; j++) {
+          var u = (p.clock * 0.9 + j * 0.137) % 1, side = j % 2 ? 1 : -1;
+          ctx.beginPath();
+          ctx.arc(s[0] / 2 + side * (s[0] * 0.18 + u * s[0] * 0.45), top + u * u * (foot - top), 18 * p.over / k, 0, Math.PI * 2);
+          ctx.fillStyle = p.color; ctx.fill(); ctx.lineWidth = 5 / k; ctx.strokeStyle = QINK; ctx.stroke();
+        }
+      }
+      ctx.restore();
+    },
+    box: function (p) { return [p.x - p.h / 2, p.y - p.h, p.x + p.h / 2, p.y]; }
+  };
+
+  KINDS_X.qmark = {
+    draw: function (ctx, p) {
+      var r = p.r, lines = p.sort === "cross" ? [[[-r, -r], [r, r]], [[r, -r], [-r, r]]] : [[[-r, 0], [-r * 0.3, r * 0.7], [r, -r * 0.8]]];
+      ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+      lines.forEach(function (pts, n) {
+        var part = qlim(p.part * lines.length - n, 0, 1);
+        if (part <= 0) return;
+        var total = 0, i, len = [];
+        for (i = 1; i < pts.length; i++) { len[i] = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); total += len[i]; }
+        var left = total * part;
+        ctx.beginPath(); ctx.moveTo(p.x + pts[0][0], p.y + pts[0][1]);
+        for (i = 1; i < pts.length && left > 0; i++) {
+          var f = Math.min(1, left / len[i]); left -= len[i];
+          ctx.lineTo(p.x + pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, p.y + pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f);
+        }
+        ctx.strokeStyle = QINK; ctx.lineWidth = r * 0.48; ctx.stroke();
+        ctx.strokeStyle = p.sort === "cross" ? "#e54336" : "#3f9f57"; ctx.lineWidth = r * 0.3; ctx.stroke();
+      });
+      ctx.restore();
+    },
+    box: function (p) { return [p.x - p.r, p.y - p.r, p.x + p.r, p.y + p.r]; }
+  };
+
+  KINDS_X.qcloud = {
+    draw: function (ctx, p) {
+      var y = p.y + Math.sin(p.clock * 2) * 6;
+      var puffs = [[-230, 20, 100], [-110, -60, 130], [80, -70, 140], [220, 10, 110], [90, 60, 120], [-90, 65, 115]];
+      function all(extra, fill) {
+        ctx.fillStyle = fill;
+        puffs.forEach(function (q) { ctx.beginPath(); ctx.arc(p.x + q[0], y + q[1], q[2] + extra, 0, Math.PI * 2); ctx.fill(); });
+        [[-70, 215, 30], [-30, 270, 18]].forEach(function (q) { ctx.beginPath(); ctx.arc(p.x + q[0], y + q[1], q[2] + extra, 0, Math.PI * 2); ctx.fill(); });
+      }
+      all(7, QINK); all(0, QPAPER);
+    },
+    box: function (p) { return [p.x - 340, p.y - 220, p.x + 340, p.y + 290]; }
+  };
+
+  function qlabel(kit, T, id, text, x, y, at) {
+    var px = 58, w = kit.measure(text, px) * 1.12 + 44;
+    if (w > 940) { px = Math.max(56, px * 940 / w); w = 960; }
+    x = qlim(x, 60 + w / 2, 1020 - w / 2); y = qlim(y, 180, 1260);
+    var used = kit.ids("lab_r", at).concat(kit.ids("qlab_r", at)).concat(kit.ids("qnum_r", at)).map(function (i) { return kit.get(i, at); });
+    var tries = 0;
+    while (tries++ < 9 && used.some(function (u) { return Math.abs(u.y + u.h / 2 - y) < 100 && x - w / 2 < u.x + u.w && x + w / 2 > u.x; })) y += y > 700 ? -105 : 105;
+    qthing(kit, T, "qlab_r" + id, "rect", { x: x - w / 2, y: y - 44, w: w, h: 88, r: 22, fill: QPAPER, stroke: QINK, lw: 6, z: 66 }, at, "pop");
+    qthing(kit, T, "qlab_t" + id, "text", { x: x, y: y, text: text, size: px, color: QINK, font: "Patrick Hand", align: "center", z: 67 }, at, "fade");
+    return ["qlab_r" + id, "qlab_t" + id];
+  }
+  function qrows(call) {
+    return ((call.row && call.row.labels) || []).map(function (l) {
+      return Array.isArray(l) ? { word: l[0], id: l[1], text: l[2] } : l;
+    });
+  }
+  function qfind(kit, a, at) {
+    var covered = kit.ids("qcov", at).length > 0;
+    var ids = covered ? kit.ids("qb", at) : kit.ids("b_", at).concat(kit.ids("c_", at));
+    for (var i = 0; i < ids.length; i++) {
+      var p = kit.get(ids[i], at);
+      if (p.art === a && p.x > 0 && p.x < 1080) return { id: ids[i], p: p };
+    }
+    return null;
+  }
+  function qrowLabels(call, kit, T) {
+    qrows(call).forEach(function (l, i) {
+      if (!l.text) return;
+      var at = qlim(kit.t(l.word), T.t + 0.1, Math.max(T.t + 0.1, T.end - 0.5));
+      var f = qfind(kit, l.id, at);
+      qlabel(kit, T, call.n + "_" + i, l.text, f ? f.p.x : 540, f ? f.p.y - f.p.h - 65 : 220, at);
+    });
+  }
+  function qpiece(name, fn) {
+    PIECES[name] = function (call, kit) {
+      var T = qtime(kit, call);
+      fn(call, kit, T, qtargets(kit, call), qset(call));
+      if (name !== "Label") qrowLabels(call, kit, T);
+    };
+  }
+
+  qpiece("Cut open", function (call, kit, T, tg, s) {
+    qback(kit, call, T, "outline");
+    var a = tg[0], inner = tg[1] || a;
+    var mode = s.level || (qsays(call, /run.* over|overflow|spill/) ? "runs over" : qsays(call, /stops? at|mark/) ? "stops at the mark" : qsays(call, /rise|fill|climb|build/) ? "rises" : qsays(call, /fall|drop|drain|empt|sink|lose/) ? "falls" : "holds");
+    var from = 0.55, to = 0.55, mark = 0;
+    if (mode === "rises") { from = 0.22; to = 0.72; }
+    else if (mode === "falls") { from = 0.72; to = 0.22; }
+    else if (/stops/.test(mode)) { from = 0.18; to = 0.68; mark = 0.68; }
+    else if (/over/.test(mode)) { from = 0.4; to = 1.08; mark = 0.85; }
+    var h = qsize(kit, a, 760, 1000), id = "qhol" + call.n;
+    qthing(kit, T, id, "qhollow", { art: a, x: 540, y: 1290, h: h, level: from, mark: mark, over: 0, color: qcolor(kit, inner, "#e9a06a"), clock: T.t, z: 46 }, T.t);
+    kit.to(id, { level: to }, T.act, T.d, /stops/.test(mode) ? "back" : "inout");
+    if (/over/.test(mode)) kit.to(id, { over: 1 }, T.act + T.d * 0.7, 0.3);
+    var others = tg.slice(1, 4);
+    others.forEach(function (b, i) {
+      var x = others.length === 1 ? 540 : 340 + i * 400 / (others.length - 1);
+      var bh = qsize(kit, b, 220, 240), y = 1290 - h * from * 0.6;
+      var bid = qput(kit, T, "qb" + call.n + "_" + i, b, { x: x, y: qlim(y, 500, 1270), h: bh, mood: s.other_mood }, T.t + 0.15 + i * 0.1);
+      kit.to(bid, { y: qlim(1290 - h * to * 0.6 - i * 30, 450, 1270), mood: s.mood_after || s.other_mood || "calm" }, T.act, T.d);
+      qhop(kit, bid, T.act + T.d, 0.35);
+    });
+    if (!others.length) {
+      var d = qdraw(kit, a);
+      var fy = d && d.face && d.size ? 1290 - h + d.face[1] * h / d.size[1] + 70 : 1290 - h * 0.4;
+      var eid = qput(kit, T, "qb" + call.n + "_self", a, { x: 540, y: qlim(fy + 90, 500, 1270), h: qsize(kit, a, 220, 240), mood: s.mood }, T.t + 0.15);
+      kit.to(eid, { mood: s.mood_after || "calm" }, T.act, 0.2);
+      qhop(kit, eid, T.act, 0.4);
+    }
+  });
+
+  qpiece("Step out", function (call, kit, T, tg, s) {
+    var wins = kit.ids("win", T.t);
+    var inArt = wins.length ? kit.get(wins[0], T.t).art : qplaceArt(kit, call);
+    qplace(kit, call, T);
+    var a = tg[0], h = qsize(kit, a, 940, 900);
+    var trouble = /trouble/.test(s.act || ""), relieved = /relie/.test(s.act || "");
+    var id = qput(kit, T, "qb" + call.n + "_0", a, { x: 540, y: 1290, h: h, mood: s.mood || (trouble ? "worried" : "calm") }, T.t, "none");
+    var wid = "qwin" + call.n;
+    kit.add(wid, "xwin", { x: 540, y: 800, r: 1500, art: inArt, body: "", sort: qsort(kit, T.t), clock: T.t, z: 55 }, T.t, { how: "none" });
+    qlive(kit, wid, T.t);
+    kit.to(wid, { x: 540, y: 1290 - h * 0.4, r: 20 }, T.t + 0.05, 0.65, "inout");
+    kit.remove(wid, T.t + 0.72, 0.1);
+    var at = Math.max(T.act, T.t + 0.7);
+    kit.to(id, { mood: s.mood_after || (trouble ? "afraid" : relieved ? "happy" : "calm") }, at, 0.2);
+    if (trouble) kit.to(id, { wig: 1 }, at, 0.2);
+    else qhop(kit, id, at, 0.45);
+  });
+
+  qpiece("Split view", function (call, kit, T, tg, s) {
+    qback(kit, call, T, "outline");
+    var a = tg[0], better = s.better || "neither", sort = qsort(kit, T.t);
+    var amount = tg[1] || (kit.facts || []).filter(function (f) { return f[2] === "crowd"; }).map(function (f) { return f[0]; })[0] || a;
+    var more = s.more || (better === "lower" ? "lower" : "upper");
+    var d = qdraw(kit, a), forms = d && d.forms ? Object.keys(d.forms) : [""];
+    ["upper", "lower"].forEach(function (half, i) {
+      var y0 = i ? 725 : 130, bad = better !== "neither" && better !== half;
+      var fill = bad ? (sort === "hot" ? "#e9a06a" : "#689fd2") : "#bbdae2";
+      qthing(kit, T, "qhalf" + call.n + "_" + i, "rect", { x: 40, y: y0, w: 1000, h: 575, r: 40, fill: fill, stroke: QPAPER, lw: 10, z: 46 }, T.t);
+      var h = qsize(kit, a, 420, 420);
+      var id = qput(kit, T, "qb" + call.n + "_" + i, a, { x: 310, y: y0 + 540, h: h, mood: s.mood, form: bad && forms[1] ? forms[1] : forms[0], grey: bad ? 0.5 : 0, gx: 1 }, T.t + i * 0.1);
+      var n = half === more ? 9 : 3;
+      for (var j = 0; j < n; j++) {
+        var sid = qput(kit, T, "qb" + call.n + "_" + i + "_" + j, amount, { x: 640 + (j % 3) * 140, y: y0 + 220 + Math.floor(j / 3) * 160, h: qsize(kit, amount, 120, 130), mood: s.other_mood, z: 50 }, T.act + j * 0.05);
+        qhop(kit, sid, T.act + 0.35 + j * 0.04, 0.35);
+      }
+      qhop(kit, id, T.act, T.d);
+      kit.to(id, { mood: s.mood_after || s.mood || "calm" }, T.act, 0.2);
+      if (better === half) {
+        var mid = "qmk" + call.n;
+        qthing(kit, T, mid, "qmark", { x: 130, y: y0 + 110, r: 60, sort: "tick", part: 0, z: 58 }, T.t);
+        kit.to(mid, { part: 1 }, T.act + 0.2, 0.3);
+      }
+    });
+  });
+
+  qpiece("Sheet", function (call, kit, T, tg, s) {
+    qback(kit, call, T, "desk");
+    qthing(kit, T, "qpaper" + call.n, "rect", { x: 60, y: 260, w: 960, h: 1030, r: 24, fill: QPAPER, stroke: QINK, lw: 7, z: 46 }, T.t);
+    qthing(kit, T, "qfold" + call.n, "line", { x: 540, y: 330, x2: 540, y2: 1220, color: QINK, lw: 5, dash: [22, 20], z: 47 }, T.t);
+    var a = tg[0], works = s.works || "right";
+    var spare = (kit.facts || []).filter(function (f) { return (f[2] === "other" || f[2] === "crowd" || f[2] === "part") && tg.indexOf(f[0]) < 0; }).map(function (f) { return f[0]; });
+    var ways = [tg[1] || spare[0] || a, tg[2] || spare[1] || tg[1] || a];
+    ["left", "right"].forEach(function (side, i) {
+      var x = i ? 780 : 300, good = works === side || works === "both";
+      var top = qput(kit, T, "qb" + call.n + "_w" + i, ways[i], { x: x, y: 650, h: qsize(kit, ways[i], 320, 270), mood: s.other_mood }, T.t + 0.15 + i * 0.15);
+      var bot = qput(kit, T, "qb" + call.n + "_h" + i, a, { x: x, y: 970, h: qsize(kit, a, 330, 290), mood: s.mood }, T.t + 0.2 + i * 0.15);
+      var at = T.act + (good ? 0.35 : 0);
+      var mid = "qmk" + call.n + "_" + i;
+      qthing(kit, T, mid, "qmark", { x: x, y: 1130, r: 80, sort: good ? "tick" : "cross", part: 0, z: 58 }, T.t);
+      kit.to(mid, { part: 1 }, at, 0.3);
+      kit.to(bot, { mood: good ? "happy" : "sad" }, at + 0.1, 0.2);
+      qhop(kit, top, at, 0.4);
+    });
+  });
+
+  qpiece("Stand in", function (call, kit, T, tg, s) {
+    qback(kit, call, T, "card");
+    var a = tg[0], h = qsize(kit, a, 760, 760), act = s.act || "lands";
+    var id = qput(kit, T, "qb" + call.n + "_0", a, { x: 540, y: /lands/.test(act) ? 620 : 1220, h: h, mood: s.mood }, T.t, "pop");
+    var at = T.act;
+    if (/lands/.test(act)) {
+      kit.to(id, { y: 1220 }, Math.max(T.t + 0.1, at - 0.3), 0.3, "in");
+      qhop(kit, id, Math.max(T.t + 0.4, at), 0.45);
+    } else if (/closes/.test(act)) {
+      kit.to(id, { sx: 1.18, sy: 1.1 }, T.t + 0.3, Math.max(0.2, at - T.t - 0.3));
+      kit.to(id, { sx: 1, sy: 1 }, at, 0.3, "back");
+    } else if (/opens/.test(act)) {
+      kit.to(id, { sy: 0.85, sx: 1.1 }, Math.max(T.t + 0.3, at - 0.2), 0.2);
+      kit.to(id, { sy: 1.15, sx: 0.95 }, at, T.d, "back");
+    } else {
+      kit.to(id, { h: h * 0.45, grey: 0.6 }, at, Math.max(0.4, T.end - at - 0.1));
+    }
+    kit.to(id, { mood: s.mood_after || s.mood || "calm" }, at, 0.2);
+  });
+
+  qpiece("Watcher", function (call, kit, T, tg, s) {
+    var a = kit.head && qbeing(kit, kit.head.trouble) ? kit.head.trouble : tg[0];
+    var act = s.act || "stares", there = qfind(kit, a, T.t + 0.3), id, x, y, h;
+    if (there) { id = there.id; x = there.p.x; y = there.p.y; h = there.p.h; }
+    else {
+      h = qsize(kit, a, 260, 260); x = 880; y = 450;
+      var arrives = /arrives/.test(act);
+      id = qput(kit, T, "qb" + call.n + "_w", a, { x: arrives ? 1260 : x, y: y, h: h, mood: s.mood || "sly", gx: -1, z: 58 }, T.t, arrives ? "none" : "pop");
+      if (arrives) kit.to(id, { x: x }, T.t + 0.02, 0.5, "out");
+      if (T.end < kit.length - 0.05 && !/goes/.test(act)) kit.to(id, { x: 1260 }, Math.max(T.t + 0.6, T.end - 0.3), 0.28, "in");
+    }
+    var at = Math.max(T.act, T.t + 0.55);
+    kit.to(id, { mood: s.mood_after || "sly" }, at, 0.2);
+    if (/blows/.test(act)) {
+      var fid = "qflow" + call.n;
+      qthing(kit, T, fid, "xflow", { x: x - h * 0.4, y: y - h * 0.4, x2: 420, y2: 760, part: 0, n: 5, br: 18, color: qcolor(kit, a, QPAPER), clock: at, z: 57 }, at);
+      kit.to(fid, { part: 1 }, at + 0.02, 0.5);
+      kit.to(id, { sx: 1.18, sy: 0.92 }, at, 0.3, "back");
+    } else if (/turns/.test(act)) kit.to(id, { gx: 1, tilt: 14 }, at, 0.4);
+    else if (/goes/.test(act)) kit.to(id, { x: 1300 }, at, 0.6, "in");
+    else kit.to(id, { tilt: -10, gx: -1 }, at, 0.3, "back");
+  });
+
+  qpiece("Thought", function (call, kit, T, tg, s) {
+    var a = tg[0], at = Math.max(T.t + 0.15, T.act - 0.3);
+    var f = qfind(kit, a, at);
+    var x = f ? qlim(f.p.x, 380, 700) : 540;
+    var y = f ? qlim(f.p.y - f.p.h - 300, 330, 600) : 420;
+    qthing(kit, T, "qcloud" + call.n, "qcloud", { x: x, y: y, clock: at, z: 68 }, at, "pop");
+    var ask = s.ask === "yes" || s.ask === true;
+    var pics = tg.slice(1, 3);
+    if (!pics.length) {
+      var t = kit.head && kit.head.trouble;
+      pics = [qbeing(kit, t) && t !== a ? t : a];
+    }
+    var slots = pics.length + (ask ? 1 : 0);
+    pics.forEach(function (b, i) {
+      var id = qput(kit, T, "qb" + call.n + "_t" + i, b, { x: x + (i - (slots - 1) / 2) * 180, y: y + 80, h: qsize(kit, b, 165, 165), mood: s.other_mood, z: 69 }, at + 0.1 + i * 0.1);
+      qhop(kit, id, T.act + 0.2 + i * 0.1, 0.35);
+    });
+    if (ask) {
+      var qid = "qask" + call.n;
+      qthing(kit, T, qid, "text", { x: x + ((slots - 1) / 2) * 180, y: y, text: "?", size: 170, color: QINK, weight: "900", align: "center", z: 70 }, T.act, "pop");
+    }
+  });
+
+  qpiece("Label", function (call, kit, T, tg, s) {
+    var rows = qrows(call).filter(function (l) { return l.text; });
+    if (!rows.length) { kit.fault("call " + call.n + ": no text was written for the label"); return; }
+    rows.forEach(function (l, i) {
+      var a = qbeing(kit, l.id) ? l.id : tg[0];
+      var at = qlim(l.word === undefined ? T.act : kit.t(l.word), T.t + 0.1, Math.max(T.t + 0.1, T.end - 0.5));
+      var f = qfind(kit, a, at + 0.3);
+      var x = f ? f.p.x : 540, y = f ? f.p.y - f.p.h - 80 : 240;
+      var ids = qlabel(kit, T, call.n + "_" + i, l.text, x, y, at);
+      if (/goes/.test(s.act || "")) {
+        var off = Math.min(Math.max(at + 1, T.act), T.end - 0.1);
+        ids.forEach(function (id) { kit.to(id, { a: 0 }, off, 0.2); });
+      }
+    });
+  });
+
+  qpiece("Mark", function (call, kit, T, tg, s) {
+    var f = qfind(kit, tg[0], T.act);
+    var x = f ? qlim(f.p.x + f.p.h * 0.32, 150, 930) : 800;
+    var y = f ? qlim(f.p.y - f.p.h * 0.85, 250, 1200) : 420;
+    var sort = s.sort === "cross" ? "cross" : "tick", id = "qmk" + call.n;
+    qthing(kit, T, id, "qmark", { x: x, y: y, r: 90, sort: sort, part: 0, z: 72 }, T.act);
+    kit.to(id, { part: 1 }, T.act + 0.02, 0.3);
+    if (f) {
+      kit.to(f.id, { mood: sort === "tick" ? "happy" : "sad" }, T.act + 0.2, 0.2);
+      qhop(kit, f.id, T.act + 0.25, 0.35);
+    }
+  });
+
+  qpiece("Number tag", function (call, kit, T, tg, s) {
+    var m = null, re = /(\d+(?:\.\d+)?)\s*(%|°[CF]?)?/;
+    var texts = qrows(call).map(function (l) { return l.text; });
+    tg.forEach(function (a) { var f = qfact(kit, a); if (f) texts = texts.concat(f.slice(1)); });
+    for (var i = 0; i < texts.length && !m; i++) m = String(texts[i] || "").match(re);
+    if (!m) { kit.fault("call " + call.n + ": no number stands in the facts of the target"); return; }
+    var v = parseFloat(m[1]), dec = (m[1].split(".")[1] || "").length, suf = m[2] || "";
+    var at = Math.max(T.t + 0.1, T.act - 0.3), f2 = qfind(kit, tg[0], at + 0.3);
+    var w = Math.min(600, kit.measure(m[1] + suf, 130) * 1.2 + 80);
+    var x = f2 ? (f2.p.x > 540 ? f2.p.x - 260 : f2.p.x + 260) : 540;
+    var y = f2 ? f2.p.y - f2.p.h - 90 : 340;
+    x = qlim(x, 60 + w / 2, 1020 - w / 2); y = qlim(y, 220, 1150);
+    var act = s.act || "appears";
+    var from = /up/.test(act) ? 0 : /down/.test(act) ? v * 2 : v;
+    qthing(kit, T, "qnum_r" + call.n, "rect", { x: x - w / 2, y: y - 90, w: w, h: 180, r: 28, fill: QPAPER, stroke: QINK, lw: 7, z: 74 }, at, "pop");
+    var id = "qnum_t" + call.n;
+    qthing(kit, T, id, "text", { x: x, y: y, num: from, dec: dec, pre: "", suf: suf, size: 130, color: QINK, font: "Patrick Hand", align: "center", z: 75 }, at, "fade");
+    if (from !== v) kit.to(id, { num: v }, at + 0.25, qlim(T.end - at - 0.4, 0.3, 1), "out");
+  });
+})();
+
+// ---- added later: Cut open, Route, Step inside, Label
+(function () {
+  var INK = "#1e2c45", PAPER = "#fbf6e9";
+  var OVER = { "Watcher": 1, "Thought": 1, "Label": 1, "Mark": 1, "Number tag": 1, "Hand": 1, "Sign": 1 };
+  var OWN = { "Cut open": 1, "Route": 1, "Step out": 1, "Split view": 1, "Sheet": 1, "Stand in": 1 };
+
+  function lim(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function drawing(kit, a) { return kit.assets && kit.assets.drawings && kit.assets.drawings[a]; }
+  function sizeOf(kit, a) { var d = drawing(kit, a); return d && d.size ? d.size : [400, 400]; }
+  function fit(kit, a, w, h) { var s = sizeOf(kit, a); return Math.min(h, w * s[1] / s[0]); }
+  function factOf(kit, a) { return (kit.facts || []).filter(function (f) { return f[0] === a; })[0]; }
+  function roleOf(kit, a) { var f = factOf(kit, a); return f ? f[2] : ""; }
+  function being(kit, a) {
+    if (!a || roleOf(kit, a) === "place") return false;
+    var d = drawing(kit, a);
+    return !!factOf(kit, a) || !!(d && d.face);
+  }
+  function heroOf(kit) {
+    var h = kit.head && kit.head.hero;
+    if (being(kit, h)) return h;
+    var f = (kit.facts || []).filter(function (r) { return r[2] !== "place"; })[0];
+    return f ? f[0] : "hero";
+  }
+  function targets(kit, call) {
+    var list = String(call.target || "").split(/[,;+]/).map(function (s) { return s.trim(); })
+      .filter(function (s, i, all) { return being(kit, s) && all.indexOf(s) === i; });
+    if (!list.length) { kit.fault("call " + call.n + ": no known being in the target, the hero is shown instead"); list = [heroOf(kit)]; }
+    return list;
+  }
+  function formOf(kit, a, want) {
+    var d = drawing(kit, a);
+    if (!d || !d.forms) return "";
+    return want && d.forms[want] ? want : Object.keys(d.forms)[0];
+  }
+  function colorOf(kit, a, fallback) {
+    var d = drawing(kit, a), parts = d && d.forms ? d.forms[formOf(kit, a)] : [];
+    for (var i = 0; i < parts.length; i++) if (parts[i].fill) return parts[i].fill;
+    return fallback;
+  }
+  function timing(kit, call) {
+    var t = call.first === 0 ? 0 : Math.max(0, call.t0 - (OVER[call.name] ? 0 : 0.15));
+    var end = kit.length, next = null;
+    (kit.calls || []).forEach(function (c) {
+      var at = c.t0 - 0.15;
+      if (c.n !== call.n && !OVER[c.name] && at > t + 0.2 && at < end) { end = at; next = c; }
+    });
+    var w = (call.settings || {}).act_word; if (w === undefined || w === null) w = call.last;
+    var act = lim(kit.t(w), t + 0.3, Math.max(t + 0.3, end - 0.5));
+    return { t: t, act: act, end: end, next: next, d: lim(end - act - 0.05, 0.2, 0.5) };
+  }
+  function ending(kit, T, id) {
+    if (T.end >= kit.length - 0.05) return;
+    var keep = !T.next ? 0 : T.next.name === "Step inside" ? 1.1 : OWN[T.next.name] ? 0 : 0.18;
+    kit.remove(id, T.end + keep, 0.05);
+  }
+  function thing(kit, T, id, kind, props, at, how) {
+    kit.add(id, kind, props, at, { how: how || "none", dur: 0.25 });
+    if (props.clock !== undefined) kit.to(id, { clock: kit.length }, at + 0.01, Math.max(0.1, kit.length - at - 0.01), "linear");
+    ending(kit, T, id);
+    return id;
+  }
+  function put(kit, T, id, a, o, at) {
+    var s = sizeOf(kit, a);
+    return thing(kit, T, id, "xbeing", {
+      art: a, ratio: s[0] / s[1], x: o.x, y: o.y, h: o.h, mood: o.mood || "calm", z: o.z || 48, gx: o.gx || 0, gy: 0,
+      grey: 0, sx: 1, sy: 1, tilt: 0, arms: 0, armL: [-0.18, -0.1], armR: [0.18, -0.1], wig: 0, stiff: 0,
+      form: formOf(kit, a, o.mood), wide: 1, clock: at, phase: (o.x % 29) / 10
+    }, at, "pop");
+  }
+  function hop(kit, id, at, d) {
+    kit.to(id, { sy: 0.9, sx: 1.08 }, at, d * 0.4, "out");
+    kit.to(id, { sy: 1, sx: 1 }, at + d * 0.4, d * 0.6, "back");
+  }
+  function rows(call) {
+    return ((call.row && call.row.labels) || []).map(function (l) {
+      return Array.isArray(l) ? { word: l[0], id: l[1], text: l[2] } : l;
+    });
+  }
+  function find(kit, a, at) {
+    var covered = kit.ids("qcov", at).length > 0;
+    var ids = kit.ids("khol", at).concat(kit.ids("qb", at));
+    if (!covered) ids = ids.concat(kit.ids("b_", at), kit.ids("c_", at));
+    for (var i = 0; i < ids.length; i++) {
+      var p = kit.get(ids[i], at);
+      if (p.art === a && p.x > 0 && p.x < 1080) return { id: ids[i], p: p };
+    }
+    return null;
+  }
+
+  function tag(kit, T, key, a, text, at) {
+    var look = Math.min(at + 0.4, Math.max(at, T.end - 0.1));
+    var f = find(kit, a, look), p;
+    if (f) p = f.p;
+    else {
+      var h = fit(kit, a, 300, 300);
+      put(kit, T, "qb" + key + "_named", a, { x: 290, y: 900, h: h, z: 62 }, at);
+      p = { x: 290, y: 900, h: h, ratio: sizeOf(kit, a)[0] / sizeOf(kit, a)[1] };
+    }
+    var px = 58, w = kit.measure(text, px) * 1.12 + 44;
+    var half = p.h * (p.ratio || 1) * (p.wide || 1) / 2, top = p.y - p.h;
+    var x, y = lim(p.y - p.h * 0.62, 190, 1250), from, to;
+    var right = p.x + half + 36 + w <= 1026, left = p.x - half - 36 - w >= 54;
+    if (right && (p.x <= 540 || !left)) { x = p.x + half + 36 + w / 2; from = [p.x + half * 0.8, y]; to = [x - w / 2, y]; }
+    else if (left) { x = p.x - half - 36 - w / 2; from = [p.x - half * 0.8, y]; to = [x + w / 2, y]; }
+    else {
+      var above = top - 80 >= 190;
+      x = lim(p.x + half * 0.4, 60 + w / 2, 1020 - w / 2);
+      y = above ? Math.min(1250, top - 80) : lim(p.y - p.h * 0.1, 190, 1270);
+      from = above ? [p.x, top + 12] : [p.x, y - 90];
+      to = above ? [x, y + 44] : [x, y - 44];
+    }
+    var used = kit.ids("lab_r", at).concat(kit.ids("qlab_r", at), kit.ids("qnum_r", at)).map(function (i) { return kit.get(i, at); });
+    var tries = 0, step = y > 700 ? -100 : 100;
+    while (tries++ < 8 && used.some(function (u) { return Math.abs(u.y + u.h / 2 - y) < 96 && x - w / 2 < u.x + u.w && x + w / 2 > u.x; })) { y += step; to[1] += step; }
+    var ids = ["qlab_s" + key, "qlab_r" + key, "qlab_t" + key];
+    thing(kit, T, ids[0], "line", { x: from[0], y: from[1], x2: to[0], y2: to[1], color: INK, lw: 6, z: 64 }, at, "fade");
+    thing(kit, T, ids[1], "rect", { x: x - w / 2, y: y - 44, w: w, h: 88, r: 22, fill: PAPER, stroke: INK, lw: 6, z: 66 }, at, "pop");
+    thing(kit, T, ids[2], "text", { x: x, y: y, text: text, size: px, color: INK, font: "Patrick Hand", align: "center", z: 67 }, at, "fade");
+    return ids;
+  }
+  function rowTags(call, kit, T, tg) {
+    rows(call).forEach(function (l, i) {
+      if (!l.text) return;
+      var at = lim(kit.t(l.word), T.t + 0.1, Math.max(T.t + 0.1, T.end - 0.5));
+      tag(kit, T, "k" + call.n + "_" + i, being(kit, l.id) ? l.id : tg[0], l.text, at);
+    });
+  }
+
+  KINDS_X.khollow = {
+    draw: function (ctx, p, kit) {
+      var d = drawing(kit, p.art), s = sizeOf(kit, p.art), k = p.h / s[1];
+      var foot = d && d.foot ? d.foot[1] : s[1], top = d && d.top ? d.top[1] : 0;
+      var path = new Path2D();
+      if (d && d.hollow) path = new Path2D(d.hollow);
+      else if (d && d.forms) d.forms[formOf(kit, p.art)].forEach(function (q) { if (q.fill) path.addPath(new Path2D(q.d)); });
+      else path.ellipse(s[0] / 2, s[1] / 2, s[0] * 0.46, s[1] * 0.48, 0, 0, Math.PI * 2);
+      function yOf(v) { return foot - (foot - top) * v; }
+      ctx.save();
+      ctx.translate(p.x, p.y); ctx.scale(k, k); ctx.translate(-s[0] / 2, -foot);
+      ctx.lineJoin = "round"; ctx.lineCap = "round";
+      ctx.strokeStyle = INK; ctx.lineWidth = 40 / k; ctx.stroke(path);
+      ctx.strokeStyle = PAPER; ctx.lineWidth = 26 / k; ctx.stroke(path);
+      ctx.fillStyle = "#d5def0"; ctx.fill(path);
+      ctx.save(); ctx.clip(path);
+      var ly = yOf(p.level);
+      ctx.beginPath(); ctx.moveTo(-s[0], s[1] * 2);
+      for (var i = 0; i <= 24; i++) {
+        var x = -20 + i * (s[0] + 40) / 24;
+        ctx.lineTo(x, ly + Math.sin(i * 0.8 + p.clock * 4) * 9 / k);
+      }
+      ctx.lineTo(s[0] * 2, s[1] * 2); ctx.closePath();
+      ctx.fillStyle = p.color; ctx.fill(); ctx.lineWidth = 7 / k; ctx.strokeStyle = INK; ctx.stroke();
+      ctx.restore();
+      if (p.mark > 0) {
+        ctx.setLineDash([22 / k, 18 / k]);
+        ctx.beginPath(); ctx.moveTo(0, yOf(p.mark)); ctx.lineTo(s[0], yOf(p.mark));
+        ctx.lineWidth = 16 / k; ctx.strokeStyle = INK; ctx.stroke();
+        ctx.lineWidth = 8 / k; ctx.strokeStyle = "#ffffff"; ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      if (p.over > 0.02) {
+        for (var j = 0; j < 10; j++) {
+          var u = (p.clock * 0.9 + j * 0.137) % 1, side = j % 2 ? 1 : -1;
+          ctx.beginPath();
+          ctx.arc(s[0] / 2 + side * (s[0] * 0.15 + u * s[0] * 0.36), top + u * u * (foot - top), 18 * p.over / k, 0, Math.PI * 2);
+          ctx.fillStyle = p.color; ctx.fill(); ctx.lineWidth = 5 / k; ctx.strokeStyle = INK; ctx.stroke();
+        }
+      }
+      ctx.restore();
+      var only = { assets: { drawings: {} } };
+      only.assets.drawings[p.art] = { size: s, face: d && d.face ? d.face : [s[0] / 2, s[1] * 0.45, s[0] * 0.4], foot: [s[0] / 2, foot], forms: { x: [] } };
+      KINDS_X.xbeing.draw(ctx, { art: p.art, form: "x", x: p.x, y: p.y, h: p.h, mood: p.mood, sx: 1, sy: 1, tilt: 0, arms: 0, wig: 0, stiff: 1, grey: 0, gx: 0, gy: 0, phase: 0.7, clock: p.clock, wide: 1 }, only);
+    },
+    box: function (p) { var w = p.h * p.ratio; return [p.x - w / 2, p.y - p.h, p.x + w / 2, p.y]; }
+  };
+
+  PIECES["Cut open"] = function (call, kit) {
+    var T = timing(kit, call), tg = targets(kit, call), s = call.settings || {};
+    thing(kit, T, "qcov" + call.n, "qback", { style: "outline", clock: T.t, z: 45 }, T.t);
+    var a = tg[0], others = tg.slice(1, 4), words = String(s.act || "") + " " + String(call.idea || "");
+    var mode = s.level || (/run.* over|overflow|spill/i.test(words) ? "runs over" : /stops? at|mark/i.test(words) ? "stops at the mark" : /rise|fill|climb|build/i.test(words) ? "rises" : /fall|drop|drain|empt|sink|lose/i.test(words) ? "falls" : "holds");
+    var from = 0.5, to = 0.5, mark = 0;
+    if (mode === "rises") { from = 0.2; to = 0.7; }
+    else if (mode === "falls") { from = 0.7; to = 0.2; }
+    else if (/stops/.test(mode)) { from = 0.15; to = 0.65; mark = 0.65; }
+    else if (/over/.test(mode)) { from = 0.4; to = 1.08; mark = 0.85; }
+    var h = others.length ? fit(kit, a, 600, 900) : fit(kit, a, 820, 950);
+    var ratio = sizeOf(kit, a)[0] / sizeOf(kit, a)[1], id = "khol" + call.n;
+    thing(kit, T, id, "khollow", { art: a, ratio: ratio, x: others.length ? 390 : 540, y: 1280, h: h, level: from, mark: mark, over: 0, color: colorOf(kit, others[0] || a, "#e9a06a"), mood: s.mood || "calm", clock: T.t, z: 46 }, T.t);
+    kit.to(id, { level: to }, T.act, T.d, /stops/.test(mode) ? "back" : "inout");
+    kit.to(id, { mood: s.mood_after || s.mood || "calm" }, T.act, 0.2);
+    if (/over/.test(mode)) kit.to(id, { over: 1 }, T.act + T.d * 0.7, 0.3);
+    others.forEach(function (b, i) {
+      var bid = put(kit, T, "qb" + call.n + "_" + i, b, { x: 870, y: 1270 - i * 290, h: fit(kit, b, 230, 250), mood: s.other_mood, gx: -1 }, T.t + 0.15 + i * 0.1);
+      kit.to(bid, { mood: s.mood_after || s.other_mood || "calm" }, T.act, 0.2);
+      hop(kit, bid, T.act + i * 0.08, 0.4);
+    });
+    rowTags(call, kit, T, tg);
+  };
+
+  function bez(p, u) {
+    var v = 1 - u;
+    return [v * v * p.x + 2 * v * u * p.cx + u * u * p.x2, v * v * p.y + 2 * v * u * p.cy + u * u * p.y2];
+  }
+  KINDS_X.kroute = {
+    draw: function (ctx, p, kit) {
+      if (p.part <= 0.01) return;
+      var i, q;
+      ctx.save(); ctx.lineCap = "round"; ctx.setLineDash([2, 30]);
+      ctx.beginPath(); ctx.moveTo(p.x, p.y);
+      for (i = 1; i <= 30; i++) { q = bez(p, p.part * i / 30); ctx.lineTo(q[0], q[1]); }
+      ctx.strokeStyle = INK; ctx.lineWidth = 18; ctx.stroke();
+      ctx.strokeStyle = PAPER; ctx.lineWidth = 10; ctx.stroke();
+      ctx.restore();
+      for (var j = 0; j < p.n; j++) {
+        var u = (j / p.n + p.clock * 0.32) % 1, scale = 1;
+        if (p.fro) { u = 1 - Math.abs(1 - 2 * ((p.clock * 0.3 + j * 0.09) % 1)); if (u > p.part) continue; }
+        else if (p.halt > 0) {
+          u = Math.max(0.04, p.part - j * 0.14) + Math.sin(p.clock * 9 + j) * 0.008;
+        } else if (p.stay && j === 0) u = 0.14;
+        else {
+          if (u > p.part) continue;
+          scale = lim(Math.min(u, 1 - u) * 7, 0.05, 1);
+        }
+        q = bez(p, u);
+        var h = p.hh * scale;
+        if (!p.art) {
+          ctx.beginPath(); ctx.arc(q[0], q[1], h * 0.2, 0, Math.PI * 2);
+          ctx.fillStyle = PAPER; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+          continue;
+        }
+        KINDS_X.xbeing.draw(ctx, { art: p.art, form: formOf(kit, p.art), x: q[0], y: q[1] + h / 2, h: h, mood: p.mood, sx: 1, sy: 1, tilt: Math.sin(p.clock * 9 + j) * 6, arms: 0, wig: 0, stiff: 0, grey: 0, gx: p.x2 > p.x ? 1 : -1, gy: 0, phase: j, clock: p.clock, wide: 1 }, kit);
+      }
+    },
+    box: function (p) { return [Math.min(p.x, p.x2, p.cx), Math.min(p.y, p.y2, p.cy), Math.max(p.x, p.x2, p.cx), Math.max(p.y, p.y2, p.cy)]; }
+  };
+
+  PIECES["Route"] = function (call, kit) {
+    var T = timing(kit, call), tg = targets(kit, call), s = call.settings || {};
+    var sort = kit.has("place") ? kit.get("place", T.t).to || "well" : "well";
+    var art = kit.has("place") ? kit.get("place", T.t).art : "";
+    thing(kit, T, "qcov" + call.n, "xplace", { art: art, open: 0, from: sort, to: sort, mix: 1, sweep: 0, clock: T.t, z: 45 }, T.t);
+    var fp = being(kit, s.from_part) ? s.from_part : null, tp = being(kit, s.to_part) ? s.to_part : null;
+    var runner = tg.filter(function (x) { return roleOf(kit, x) === "crowd"; })[0] || null;
+    if (!runner) {
+      var parts = [fp, tp].filter(function (x) { return x && (tg.length > 1 || tg.indexOf(x) < 0); });
+      runner = parts[0] || (kit.facts || []).filter(function (f) { return f[2] === "crowd" && tg.indexOf(f[0]) < 0; }).map(function (f) { return f[0]; })[0] || null;
+    }
+    var ends = tg.filter(function (x) { return x !== runner; });
+    var a = fp && fp !== runner ? fp : null, b = tp && tp !== runner && tp !== a ? tp : null;
+    if (!a) a = ends.filter(function (x) { return x !== b; })[0] || null;
+    if (!b) b = ends.filter(function (x) { return x !== a; })[0] || null;
+    if (!a) { a = b || heroOf(kit); b = null; }
+    if (a === runner) runner = null;
+    var extra = ends.filter(function (x) { return x !== a && x !== b; }).slice(0, 3);
+    var at = Math.max(T.t + 0.3, T.act - 0.5), way = String(s.way || "");
+    var ah = fit(kit, a, b ? 360 : 500, b ? 440 : 520), ax = b ? 260 : 540;
+    var ak = put(kit, T, "qb" + call.n + "_a", a, { x: ax, y: 1285, h: ah, mood: s.mood, gx: b ? 1 : 0 }, T.t);
+    var bh = 0, bk = null;
+    if (b) {
+      bh = fit(kit, b, 340, 420);
+      bk = put(kit, T, "qb" + call.n + "_b", b, { x: 820, y: 1285, h: bh, mood: s.other_mood, gx: -1 }, T.t + 0.1);
+    }
+    extra.forEach(function (x, i) {
+      put(kit, T, "qb" + call.n + "_e" + i, x, { x: 540 + (i - (extra.length - 1) / 2) * 310, y: 500, h: fit(kit, x, 260, 250), mood: s.other_mood }, T.t + 0.15 + i * 0.1);
+    });
+    var top = 1285 - ah, mid = 1285 - ah * 0.5, paths;
+    if (b) {
+      var y1 = top - 50, y2 = 1285 - bh - 50;
+      paths = [[ax + 30, y1, 540, Math.min(y1, y2) - 240, 800, y2]];
+    } else if (/down/.test(way)) paths = [[180, 320, 420, 340, 440, top + 20], [900, 320, 660, 340, 640, top + 20]];
+    else if (/\bin\b/.test(way)) paths = [[120, 420, 300, 500, 420, mid], [960, 420, 780, 500, 660, mid]];
+    else if (/out/.test(way)) paths = [[420, mid, 300, 500, 120, 420], [660, mid, 780, 500, 960, 420]];
+    else paths = [[440, top + 20, 420, 420, 160, 320], [640, top + 20, 660, 420, 920, 320]];
+    var halt = /halfway/.test(s.end || "") ? 1 : 0;
+    paths.forEach(function (q, i) {
+      var back = /against/.test(way) && i % 2;
+      var id = "qroute" + call.n + "_" + i;
+      thing(kit, T, id, "kroute", {
+        x: back ? q[4] : q[0], y: back ? q[5] : q[1], cx: q[2], cy: q[3], x2: back ? q[0] : q[4], y2: back ? q[1] : q[5],
+        part: 0, n: paths.length > 1 ? 3 : 4, hh: 140, art: runner || "", mood: s.mood || "happy",
+        halt: halt, stay: /behind/.test(s.end || "") ? 1 : 0, fro: /fro/.test(way) ? 1 : 0, clock: at, z: 52
+      }, at);
+      kit.to(id, { part: halt ? 0.55 : 1 }, at + 0.02 + i * 0.06, 0.7, "inout");
+    });
+    kit.to(ak, { mood: s.mood_after || s.mood || "calm" }, T.act, 0.2);
+    hop(kit, ak, T.act, T.d);
+    if (bk) { kit.to(bk, { mood: s.other_mood || "calm" }, at + 0.6, 0.2); hop(kit, bk, at + 0.65, 0.3); }
+    rowTags(call, kit, T, tg);
+  };
+
+  var inner = PIECES["Step inside"];
+  PIECES["Step inside"] = function (call, kit) {
+    var a = targets(kit, call)[0], win = null, k2 = {};
+    for (var key in kit) k2[key] = typeof kit[key] === "function" ? kit[key].bind(kit) : kit[key];
+    k2.add = function (id, kind, props, at, how) {
+      if (kind === "xwin") {
+        win = id;
+        var f = find(kit, a, at);
+        if (f) {
+          var p = {}, n;
+          for (n in props) p[n] = props[n];
+          var d = drawing(kit, a), s = sizeOf(kit, a), k = f.p.h / s[1];
+          var foot = d && d.foot ? d.foot[1] : s[1];
+          var face = d && d.face ? d.face : [s[0] / 2, s[1] * 0.45, s[0] * 0.5];
+          var mouth = f.p.y - (foot - face[1]) * k + face[2] * k * 0.45;
+          p.x = f.p.x;
+          p.y = Math.min(f.p.y - 15, Math.max(mouth + 60, f.p.y - f.p.h * 0.22));
+          if (kit.ids("qcov", at).length) p.z = 62;
+          props = p;
+        }
+      }
+      return kit.add(id, kind, props, at, how);
+    };
+    k2.to = function (id, props, at, dur, ease) {
+      if (id === win && props.r >= 1000) props = { r: 2300 };
+      return kit.to(id, props, at, dur, ease);
+    };
+    inner(call, k2);
+  };
+
+  PIECES["Label"] = function (call, kit) {
+    var T = timing(kit, call), tg = targets(kit, call), s = call.settings || {};
+    var list = rows(call).filter(function (l) { return l.text; });
+    if (!list.length) { kit.fault("call " + call.n + ": no text was written for the label"); return; }
+    list.forEach(function (l, i) {
+      var a = being(kit, l.id) ? l.id : tg[0];
+      var at = lim(l.word === undefined ? T.act : kit.t(l.word), T.t + 0.1, Math.max(T.t + 0.1, T.end - 0.5));
+      var ids = tag(kit, T, "k" + call.n + "_" + i, a, l.text, at);
+      if (/goes/.test(s.act || "")) {
+        var off = Math.min(Math.max(at + 1, T.act), T.end - 0.25);
+        ids.forEach(function (id) { kit.to(id, { a: 0 }, off, 0.2); });
+      }
+    });
+  };
+})();
+</script>
+<script>window.__DATA={"frame": [1080, 1920], "fps": 30, "look": {"ink": "#1e2c45", "paper": "#fbf6e9", "voice": "#ffd83d", "wrong": "#e54336", "right": "#3f9f57", "well_sky": "#bbdae2", "well_ground": "#41a058", "harm_sky": "#689fd2", "harm_ground": "#e9f3fc", "rest_sky": "#333e6f", "outline_top": "#2e4483", "outline_low": "#19275d", "inner_ground": "#236469", "card_ground": "#fbecc9", "desk": "#9e6646"}, "font": "'Open Sans', 'Segoe UI Black', sans-serif", "words": [{"i": 0, "w": "The", "s": 0.15, "e": 0.41}, {"i": 1, "w": "plane", "s": 0.41, "e": 0.78}, {"i": 2, "w": "roars,", "s": 0.78, "e": 1.14}, {"i": 3, "w": "yet", "s": 1.32, "e": 1.59}, {"i": 4, "w": "your", "s": 1.59, "e": 1.9}, {"i": 5, "w": "headphones", "s": 1.9, "e": 2.52}, {"i": 6, "w": "make", "s": 2.52, "e": 2.84}, {"i": 7, "w": "it", "s": 2.84, "e": 3.05}, {"i": 8, "w": "quiet.", "s": 3.05, "e": 3.42}, {"i": 9, "w": "Sound", "s": 3.87, "e": 4.23}, {"i": 10, "w": "is", "s": 4.23, "e": 4.44}, {"i": 11, "w": "air", "s": 4.44, "e": 4.71}, {"i": 12, "w": "shaking,", "s": 4.71, "e": 5.17}, {"i": 13, "w": "pushing", "s": 5.35, "e": 5.82}, {"i": 14, "w": "and", "s": 5.82, "e": 6.09}, {"i": 15, "w": "pulling", "s": 6.09, "e": 6.55}, {"i": 16, "w": "very", "s": 6.55, "e": 6.87}, {"i": 17, "w": "fast.", "s": 6.87, "e": 7.18}, {"i": 18, "w": "A", "s": 7.63, "e": 7.79}, {"i": 19, "w": "tiny", "s": 7.79, "e": 8.11}, {"i": 20, "w": "microphone", "s": 8.11, "e": 8.73}, {"i": 21, "w": "outside", "s": 8.73, "e": 9.2}, {"i": 22, "w": "listens", "s": 9.2, "e": 9.66}, {"i": 23, "w": "to", "s": 9.66, "e": 9.88}, {"i": 24, "w": "the", "s": 9.88, "e": 10.14}, {"i": 25, "w": "roar.", "s": 10.14, "e": 10.45}, {"i": 26, "w": "A", "s": 10.9, "e": 11.07}, {"i": 27, "w": "chip", "s": 11.07, "e": 11.38}, {"i": 28, "w": "copies", "s": 11.38, "e": 11.8}, {"i": 29, "w": "that", "s": 11.8, "e": 12.11}, {"i": 30, "w": "wave,", "s": 12.11, "e": 12.43}, {"i": 31, "w": "but", "s": 12.61, "e": 12.87}, {"i": 32, "w": "upside", "s": 12.87, "e": 13.29}, {"i": 33, "w": "down.", "s": 13.29, "e": 13.6}, {"i": 34, "w": "Where", "s": 14.05, "e": 14.42}, {"i": 35, "w": "the", "s": 14.42, "e": 14.68}, {"i": 36, "w": "noise", "s": 14.68, "e": 15.04}, {"i": 37, "w": "pushes,", "s": 15.04, "e": 15.46}, {"i": 38, "w": "the", "s": 15.64, "e": 15.9}, {"i": 39, "w": "speaker", "s": 15.9, "e": 16.37}, {"i": 40, "w": "pulls.", "s": 16.37, "e": 16.74}, {"i": 41, "w": "The", "s": 17.19, "e": 17.45}, {"i": 42, "w": "two", "s": 17.45, "e": 17.71}, {"i": 43, "w": "meet", "s": 17.71, "e": 18.03}, {"i": 44, "w": "at", "s": 18.03, "e": 18.24}, {"i": 45, "w": "your", "s": 18.24, "e": 18.56}, {"i": 46, "w": "ear", "s": 18.56, "e": 18.82}, {"i": 47, "w": "and", "s": 18.82, "e": 19.08}, {"i": 48, "w": "cancel", "s": 19.08, "e": 19.5}, {"i": 49, "w": "out.", "s": 19.5, "e": 19.76}, {"i": 50, "w": "It", "s": 20.21, "e": 20.43}, {"i": 51, "w": "works", "s": 20.43, "e": 20.79}, {"i": 52, "w": "best", "s": 20.79, "e": 21.11}, {"i": 53, "w": "on", "s": 21.11, "e": 21.32}, {"i": 54, "w": "long,", "s": 21.32, "e": 21.63}, {"i": 55, "w": "steady", "s": 21.81, "e": 22.23}, {"i": 56, "w": "hums.", "s": 22.23, "e": 22.54}, {"i": 57, "w": "A", "s": 22.99, "e": 23.16}, {"i": 58, "w": "sudden", "s": 23.16, "e": 23.57}, {"i": 59, "w": "shout", "s": 23.57, "e": 23.94}, {"i": 60, "w": "still", "s": 23.94, "e": 24.3}, {"i": 61, "w": "gets", "s": 24.3, "e": 24.62}, {"i": 62, "w": "through,", "s": 24.62, "e": 25.09}, {"i": 63, "w": "because", "s": 25.27, "e": 25.73}, {"i": 64, "w": "the", "s": 25.73, "e": 26.0}, {"i": 65, "w": "chip", "s": 26.0, "e": 26.31}, {"i": 66, "w": "has", "s": 26.31, "e": 26.57}, {"i": 67, "w": "no", "s": 26.57, "e": 26.79}, {"i": 68, "w": "time", "s": 26.79, "e": 27.1}, {"i": 69, "w": "to", "s": 27.1, "e": 27.31}, {"i": 70, "w": "copy", "s": 27.31, "e": 27.63}, {"i": 71, "w": "it.", "s": 27.63, "e": 27.84}], "length": 29.64, "facts": [["headphones", "padded headphones, face on the band", "hero", "calm, startled", "script"], ["roar", "big rolling wave with a shouting mouth", "trouble", "loud, flat", "script"], ["plane", "round airliner with puffed cheeks", "other", "roaring", "script"], ["air", "small round puffs in a row", "crowd", "shaking, still", "sound is moving air"], ["mic", "tiny microphone on the headphones' outer side", "part", "alert", "script"], ["chip", "small square chip with a pencil", "part", "busy", "script"], ["copy", "the roar's twin wave, standing on its head", "other", "flipped, flat", "script: same wave upside down"], ["speaker", "round speaker with a soft cone belly", "part", "working", "script: pulls where the noise pushes"], ["hum", "small sleepy even waves, all alike", "crowd", "steady", "script"], ["shout", "spiky quick burst with a wide mouth", "other", "sudden", "script"], ["stopwatch", "pocket stopwatch with a face", "stand-in", "running, run out", "stands for no time"], ["clouds", "plane seat on cloud tops, open sky", "place", "well, harm", "roar is heard on a flight"], ["gust", "inside of the roar, full of puffs", "place", "harm", "sound is shaking air"], ["shell", "inside of the headphones, chip above, speaker below", "place", "day", "parts sit within the headphones"], ["ear", "soft hollow at the user's ear", "place", "day", "script: the two meet there"]], "head": {"hero": "headphones", "trouble": "roar", "sign": "none", "ends": "changed", "missing": "a being that copies another's shape as we watch; a pull by one being on another (nearest used: Surround, they give)"}, "assets": {"drawings": {"headphones": {"size": [600, 600], "forms": {"calm": [{"d": "M60 340 C60 110 160 30 300 30 C440 30 540 110 540 340 L470 340 C470 230 420 185 300 185 C180 185 130 230 130 340 Z", "fill": "#e8705f", "line": true, "lw": 10}, {"d": "M470 340 C470 230 420 185 300 185 C180 185 130 230 130 340 L110 340 C110 215 170 165 300 165 C430 165 490 215 490 340 Z", "fill": "#c4534a", "line": false}, {"d": "M120 130 C150 80 200 55 250 48 C262 47 264 62 252 66 C205 76 165 100 140 140 C130 154 110 144 120 130 Z", "fill": "#f7a597", "line": false}, {"d": "M110 310 C160 310 185 345 185 440 C185 535 160 570 110 570 C90 570 80 550 80 440 C80 330 90 310 110 310 Z", "fill": "#3d5275", "line": true, "lw": 9}, {"d": "M490 310 C440 310 415 345 415 440 C415 535 440 570 490 570 C510 570 520 550 520 440 C520 330 510 310 490 310 Z", "fill": "#3d5275", "line": true, "lw": 9}, {"d": "M70 300 C25 300 20 370 20 440 C20 510 25 580 70 580 C115 580 120 520 120 440 C120 360 115 300 70 300 Z", "fill": "#e8705f", "line": true, "lw": 10}, {"d": "M530 300 C575 300 580 370 580 440 C580 510 575 580 530 580 C485 580 480 520 480 440 C480 360 485 300 530 300 Z", "fill": "#e8705f", "line": true, "lw": 10}, {"d": "M30 480 C35 550 50 575 72 576 C100 574 112 540 116 490 C90 525 55 520 30 480 Z", "fill": "#c4534a", "line": false}, {"d": "M570 480 C565 550 550 575 528 576 C500 574 488 540 484 490 C510 525 545 520 570 480 Z", "fill": "#c4534a", "line": false}, {"d": "M45 360 C55 330 70 325 75 335 C68 355 58 370 55 395 C48 405 40 390 45 360 Z", "fill": "#f7a597", "line": false}], "startled": [{"d": "M45 330 C45 90 150 10 300 10 C450 10 555 90 555 330 L480 335 C475 210 420 170 300 170 C180 170 125 210 120 335 Z", "fill": "#e8705f", "line": true, "lw": 10}, {"d": "M480 335 C475 210 420 170 300 170 C180 170 125 210 120 335 L103 335 C105 195 170 148 300 148 C430 148 495 195 497 335 Z", "fill": "#c4534a", "line": false}, {"d": "M110 110 C140 62 195 34 250 28 C262 27 264 42 252 46 C200 56 160 82 130 122 C118 136 100 124 110 110 Z", "fill": "#f7a597", "line": false}, {"d": "M100 300 C150 290 185 320 200 415 C215 510 195 550 145 558 C125 560 112 540 95 435 C78 325 80 303 100 300 Z", "fill": "#3d5275", "line": true, "lw": 9}, {"d": "M500 300 C450 290 415 320 400 415 C385 510 405 550 455 558 C475 560 488 540 505 435 C522 325 520 303 500 300 Z", "fill": "#3d5275", "line": true, "lw": 9}, {"d": "M55 295 C10 302 12 372 24 442 C36 512 52 580 97 573 C142 566 136 505 124 427 C112 348 100 288 55 295 Z", "fill": "#e8705f", "line": true, "lw": 10}, {"d": "M545 295 C590 302 588 372 576 442 C564 512 548 580 503 573 C458 566 464 505 476 427 C488 348 500 288 545 295 Z", "fill": "#e8705f", "line": true, "lw": 10}, {"d": "M42 480 C55 548 75 575 98 570 C122 562 130 530 127 480 C108 515 72 518 42 480 Z", "fill": "#c4534a", "line": false}, {"d": "M558 480 C545 548 525 575 502 570 C478 562 470 530 473 480 C492 515 528 518 558 480 Z", "fill": "#c4534a", "line": false}, {"d": "M34 355 C42 325 58 318 63 328 C57 350 48 366 47 392 C40 402 30 386 34 355 Z", "fill": "#f7a597", "line": false}]}, "face": [300, 100, 180], "hands": [[35, 420], [565, 420]], "foot": [300, 580], "top": [300, 30], "hollow": null}, "roar": {"size": [600, 440], "forms": {"loud": [{"d": "M20 420 C20 270 90 100 270 40 C420 -5 570 60 575 180 C578 260 500 290 455 250 C420 215 440 165 490 170 C470 120 400 120 380 180 C360 250 440 330 580 350 C590 390 570 420 530 420 Z", "fill": "#6a6cc0", "line": true, "lw": 10}, {"d": "M26 412 C120 370 230 400 330 370 C410 345 470 360 575 358 C582 395 565 414 530 414 Z", "fill": "#4d4f9c", "line": false}, {"d": "M90 240 C120 150 190 85 290 60 C310 56 314 76 296 82 C215 108 155 165 118 250 C108 272 82 262 90 240 Z", "fill": "#a7a9e8", "line": false}, {"d": "M300 52 C390 20 500 50 545 120 C500 85 420 70 355 90 Z", "fill": "#8d8fd8", "line": false}, {"d": "M545 70 C570 40 590 55 578 78 C565 95 540 90 545 70 Z", "fill": "#cfe0fb", "line": true, "lw": 7}, {"d": "M500 25 C512 8 535 14 530 32 C522 46 495 44 500 25 Z", "fill": "#cfe0fb", "line": true, "lw": 7}, {"d": "M40 180 C25 200 15 225 12 255", "fill": null, "line": true, "lw": 9}, {"d": "M75 120 C60 130 45 145 35 160", "fill": null, "line": true, "lw": 9}], "flat": [{"d": "M20 420 C40 370 120 320 230 310 C340 300 400 330 450 320 C480 314 480 290 455 290 C500 270 525 310 510 340 C540 370 570 370 585 390 C590 410 570 425 530 425 Z", "fill": "#8d8eae", "line": true, "lw": 10}, {"d": "M28 416 C130 395 250 410 350 392 C440 378 500 395 582 392 C585 410 565 419 530 419 Z", "fill": "#6f7092", "line": false}, {"d": "M80 375 C120 340 180 325 240 322 C258 322 258 338 240 340 C185 344 135 358 100 385 C85 396 70 388 80 375 Z", "fill": "#c2c3da", "line": false}, {"d": "M420 340 C450 345 480 340 500 325", "fill": null, "line": true, "lw": 6}, {"d": "M545 340 C555 332 570 338 564 350 C556 358 540 352 545 340 Z", "fill": "#cfd8e6", "line": true, "lw": 6}, {"d": "M60 300 C90 292 110 290 135 291", "fill": null, "line": true, "lw": 6}]}, "face": [230, 250, 230], "hands": [[60, 330], [420, 340]], "foot": [300, 420], "top": [300, 30], "hollow": null}, "copy": {"size": [600, 440], "forms": {"flipped": [{"d": "M20 20 C20 170 90 340 270 400 C420 445 570 380 575 260 C578 180 500 150 455 190 C420 225 440 275 490 270 C470 320 400 320 380 260 C360 190 440 110 580 90 C590 50 570 20 530 20 Z", "fill": "#3fa9a6", "line": true, "lw": 10}, {"d": "M26 28 C120 70 230 40 330 70 C410 95 470 80 575 82 C582 45 565 26 530 26 Z", "fill": "#2d8483", "line": false}, {"d": "M90 200 C120 290 190 355 290 380 C310 384 314 364 296 358 C215 332 155 275 118 190 C108 168 82 178 90 200 Z", "fill": "#8fd8d2", "line": false}, {"d": "M300 388 C390 420 500 390 545 320 C500 355 420 370 355 350 Z", "fill": "#68c4bf", "line": false}, {"d": "M545 370 C570 400 590 385 578 362 C565 345 540 350 545 370 Z", "fill": "#cfe0fb", "line": true, "lw": 7}, {"d": "M500 415 C512 432 535 426 530 408 C522 394 495 396 500 415 Z", "fill": "#cfe0fb", "line": true, "lw": 7}, {"d": "M40 260 C25 240 15 215 12 185", "fill": null, "line": true, "lw": 9}, {"d": "M75 320 C60 310 45 295 35 280", "fill": null, "line": true, "lw": 9}], "flat": [{"d": "M20 20 C40 70 120 120 230 130 C340 140 400 110 450 120 C480 126 480 150 455 150 C500 170 525 130 510 100 C540 70 570 70 585 50 C590 30 570 15 530 15 Z", "fill": "#88a9ae", "line": true, "lw": 10}, {"d": "M28 24 C130 45 250 30 350 48 C440 62 500 45 582 48 C585 30 565 21 530 21 Z", "fill": "#678990", "line": false}, {"d": "M80 65 C120 100 180 115 240 118 C258 118 258 102 240 100 C185 96 135 82 100 55 C85 44 70 52 80 65 Z", "fill": "#bdd6d8", "line": false}, {"d": "M420 100 C450 95 480 100 500 115", "fill": null, "line": true, "lw": 6}, {"d": "M545 100 C555 108 570 102 564 90 C556 82 540 88 545 100 Z", "fill": "#cfd8e6", "line": true, "lw": 6}, {"d": "M60 140 C90 148 110 150 135 149", "fill": null, "line": true, "lw": 6}]}, "face": [230, 190, 230], "hands": [[60, 110], [420, 100]], "foot": [300, 420], "top": [300, 20], "hollow": null}, "plane": {"size": [700, 420], "forms": {"roaring": [{"d": "M300 150 L220 40 C215 25 240 20 260 30 L420 140 Z", "fill": "#b7c6da", "line": true, "lw": 9}, {"d": "M90 200 L30 60 C25 40 60 40 80 55 L190 170 Z", "fill": "#e8705f", "line": true, "lw": 9}, {"d": "M40 230 C80 160 220 110 420 110 C590 110 685 170 685 235 C685 310 580 345 420 345 C240 345 90 300 40 230 Z", "fill": "#eef3fa", "line": true, "lw": 10}, {"d": "M55 243 C140 290 270 310 420 310 C560 310 645 290 678 262 C655 320 560 340 420 340 C250 340 110 305 55 243 Z", "fill": "#c3d0e2", "line": false}, {"d": "M150 165 C220 130 310 122 390 122 C405 124 405 138 390 138 C300 140 235 148 170 180 C150 190 135 175 150 165 Z", "fill": "#ffffff", "line": false}, {"d": "M140 205 C160 190 182 205 175 225 C165 243 135 232 140 205 Z", "fill": "#8fc3e6", "line": true, "lw": 7}, {"d": "M215 200 C238 185 262 200 254 222 C243 240 210 228 215 200 Z", "fill": "#8fc3e6", "line": true, "lw": 7}, {"d": "M300 270 L190 390 C180 410 215 410 240 400 L440 290 Z", "fill": "#b7c6da", "line": true, "lw": 9}, {"d": "M280 330 C280 300 360 300 370 330 C370 365 290 370 280 330 Z", "fill": "#8da0bd", "line": true, "lw": 8}, {"d": "M395 265 C395 225 465 225 465 265 C465 305 395 305 395 265 Z", "fill": "#f3a7a0", "line": true, "lw": 7}, {"d": "M600 265 C600 225 670 225 670 265 C670 305 600 305 600 265 Z", "fill": "#f3a7a0", "line": true, "lw": 7}, {"d": "M20 290 C50 295 70 305 95 315", "fill": null, "line": true, "lw": 9}, {"d": "M50 350 C85 345 115 350 150 355", "fill": null, "line": true, "lw": 9}]}, "face": [530, 215, 180], "hands": [[380, 290], [660, 270]], "foot": [350, 400], "top": [420, 110], "hollow": null}, "air": {"size": [600, 240], "forms": {"shaking": [{"d": "M20 100 C10 60 55 40 75 60 C95 40 140 55 130 95 C155 125 115 160 85 145 C55 170 0 140 20 100 Z", "fill": "#e4f1fb", "line": true, "lw": 7}, {"d": "M170 150 C155 105 200 85 225 100 C250 80 295 100 282 140 C305 180 260 215 232 195 C200 220 145 190 170 150 Z", "fill": "#e4f1fb", "line": true, "lw": 7}, {"d": "M320 90 C305 45 350 25 375 40 C400 20 445 40 432 80 C455 120 410 155 382 135 C350 160 295 130 320 90 Z", "fill": "#e4f1fb", "line": true, "lw": 7}, {"d": "M470 140 C460 100 505 80 525 100 C545 80 590 95 580 135 C605 165 565 200 535 185 C505 210 450 180 470 140 Z", "fill": "#e4f1fb", "line": true, "lw": 7}, {"d": "M30 130 C50 150 100 148 128 118 C130 145 100 155 85 140 C65 155 40 150 30 130 Z", "fill": "#b3d0ea", "line": false}, {"d": "M180 180 C200 200 250 198 280 160 C282 190 255 205 232 190 C212 205 190 198 180 180 Z", "fill": "#b3d0ea", "line": false}, {"d": "M330 120 C350 140 400 138 430 100 C432 130 405 145 382 130 C362 145 340 140 330 120 Z", "fill": "#b3d0ea", "line": false}, {"d": "M480 170 C500 190 550 188 578 150 C580 180 555 195 535 180 C515 195 490 188 480 170 Z", "fill": "#b3d0ea", "line": false}, {"d": "M45 75 C55 65 70 68 70 76 C62 80 52 84 45 88 Z", "fill": "#ffffff", "line": false}, {"d": "M145 60 C160 75 160 95 148 110", "fill": null, "line": true, "lw": 6}, {"d": "M300 180 C310 195 312 210 305 222", "fill": null, "line": true, "lw": 6}, {"d": "M455 45 C468 58 470 78 462 92", "fill": null, "line": true, "lw": 6}], "still": [{"d": "M20 120 C10 80 55 60 75 80 C95 60 140 75 130 115 C155 145 115 180 85 165 C55 190 0 160 20 120 Z", "fill": "#e4f1fb", "line": true, "lw": 7}, {"d": "M170 120 C155 75 200 55 225 70 C250 50 295 70 282 110 C305 150 260 185 232 165 C200 190 145 160 170 120 Z", "fill": "#e4f1fb", "line": true, "lw": 7}, {"d": "M320 120 C305 75 350 55 375 70 C400 50 445 70 432 110 C455 150 410 185 382 165 C350 190 295 160 320 120 Z", "fill": "#e4f1fb", "line": true, "lw": 7}, {"d": "M470 120 C460 80 505 60 525 80 C545 60 590 75 580 115 C605 145 565 180 535 165 C505 190 450 160 470 120 Z", "fill": "#e4f1fb", "line": true, "lw": 7}, {"d": "M30 150 C50 170 100 168 128 138 C130 165 100 175 85 160 C65 175 40 170 30 150 Z", "fill": "#b3d0ea", "line": false}, {"d": "M180 150 C200 170 250 168 280 130 C282 160 255 175 232 160 C212 175 190 168 180 150 Z", "fill": "#b3d0ea", "line": false}, {"d": "M330 150 C350 170 400 168 430 130 C432 160 405 175 382 160 C362 175 340 170 330 150 Z", "fill": "#b3d0ea", "line": false}, {"d": "M480 150 C500 170 550 168 578 130 C580 160 555 175 535 160 C515 175 490 168 480 150 Z", "fill": "#b3d0ea", "line": false}, {"d": "M45 95 C55 85 70 88 70 96 C62 100 52 104 45 108 Z", "fill": "#ffffff", "line": false}]}, "face": [225, 125, 90], "hands": [[170, 140], [285, 140]], "foot": [300, 200], "top": [300, 50], "hollow": null}, "mic": {"size": [300, 480], "forms": {"alert": [{"d": "M135 330 L165 330 L165 420 L135 420 Z", "fill": "#8da0bd", "line": true, "lw": 8}, {"d": "M70 450 C75 405 225 405 230 450 C230 470 70 470 70 450 Z", "fill": "#3d5275", "line": true, "lw": 9}, {"d": "M40 200 C40 290 80 340 150 340 C220 340 260 290 260 200 L238 200 C238 275 205 315 150 315 C95 315 62 275 62 200 Z", "fill": "#8da0bd", "line": true, "lw": 8}, {"d": "M70 120 C70 55 100 25 150 25 C200 25 230 55 230 120 L230 215 C230 270 200 298 150 298 C100 298 70 270 70 215 Z", "fill": "#8fb4d9", "line": true, "lw": 10}, {"d": "M195 40 C220 60 230 85 230 120 L230 215 C230 265 205 292 165 297 C195 270 200 240 200 200 L200 100 C200 75 200 55 195 40 Z", "fill": "#668cb6", "line": false}, {"d": "M92 80 C100 55 118 42 135 40 C148 40 146 54 136 57 C120 63 110 76 106 98 C102 112 86 104 92 80 Z", "fill": "#d4e8f8", "line": false}, {"d": "M90 235 L130 235", "fill": null, "line": true, "lw": 6}, {"d": "M90 260 L120 260", "fill": null, "line": true, "lw": 6}, {"d": "M40 70 C25 90 20 110 22 135", "fill": null, "line": true, "lw": 8}, {"d": "M260 70 C275 90 280 110 278 135", "fill": null, "line": true, "lw": 8}]}, "face": [150, 150, 130], "hands": [[75, 230], [225, 230]], "foot": [150, 465], "top": [150, 25], "hollow": null}, "chip": {"size": [500, 460], "forms": {"busy": [{"d": "M140 40 L170 40 L170 90 L140 90 Z M235 40 L265 40 L265 90 L235 90 Z M330 40 L360 40 L360 90 L330 90 Z", "fill": "#c3d0e2", "line": true, "lw": 7}, {"d": "M140 370 L170 370 L170 425 L140 425 Z M330 370 L360 370 L360 425 L330 425 Z", "fill": "#c3d0e2", "line": true, "lw": 7}, {"d": "M40 140 L90 140 L90 170 L40 170 Z M40 230 L90 230 L90 260 L40 260 Z M40 310 L90 310 L90 340 L40 340 Z", "fill": "#c3d0e2", "line": true, "lw": 7}, {"d": "M80 110 C80 85 95 75 120 75 L370 75 C400 75 420 90 420 115 L420 350 C420 375 400 390 375 390 L120 390 C95 390 80 375 80 350 Z", "fill": "#3f9a8a", "line": true, "lw": 10}, {"d": "M370 80 C405 80 415 95 415 115 L415 350 C415 375 400 385 375 385 L125 385 C105 385 90 378 85 365 L345 360 C365 360 372 345 372 325 Z", "fill": "#2d776c", "line": false}, {"d": "M105 115 C108 100 120 95 135 95 L220 95 C232 97 232 112 220 112 L140 112 C128 112 122 118 120 132 C116 145 102 138 105 115 Z", "fill": "#8fd3c2", "line": false}, {"d": "M120 140 C130 120 320 120 345 145 C360 175 360 300 340 325 C310 345 150 345 125 325 C108 290 108 175 120 140 Z", "fill": "#56b3a0", "line": false}, {"d": "M375 330 L455 170 L490 188 L410 348 Z", "fill": "#e8905a", "line": true, "lw": 8}, {"d": "M375 330 L410 348 L372 385 Z", "fill": "#f3d9b1", "line": true, "lw": 8}, {"d": "M455 170 L468 145 C480 135 505 148 503 162 L490 188 Z", "fill": "#f3a7a0", "line": true, "lw": 8}]}, "face": [232, 220, 190], "hands": [[95, 280], [405, 290]], "foot": [250, 425], "top": [250, 40], "hollow": null}, "speaker": {"size": [500, 500], "forms": {"working": [{"d": "M250 20 C390 20 480 115 480 250 C480 390 390 480 250 480 C110 480 20 390 20 250 C20 115 110 20 250 20 Z", "fill": "#4a5f86", "line": true, "lw": 10}, {"d": "M440 120 C475 170 485 260 460 340 C420 440 330 480 250 480 C180 480 120 455 80 410 C180 460 330 450 400 360 C450 290 460 200 440 120 Z", "fill": "#34466a", "line": false}, {"d": "M250 65 C365 65 435 140 435 250 C435 365 365 435 250 435 C135 435 65 365 65 250 C65 140 135 65 250 65 Z", "fill": "#8da0bd", "line": true, "lw": 8}, {"d": "M250 95 C345 95 405 160 405 250 C405 345 345 405 250 405 C155 405 95 345 95 250 C95 160 155 95 250 95 Z", "fill": "#e3a07c", "line": true, "lw": 8}, {"d": "M380 160 C410 220 410 300 370 350 C320 410 200 420 140 360 C230 385 320 350 355 290 C380 250 390 200 380 160 Z", "fill": "#c47e60", "line": false}, {"d": "M250 160 C310 160 340 200 340 250 C340 310 305 340 250 340 C195 340 160 310 160 250 C160 200 190 160 250 160 Z", "fill": "#efb594", "line": true, "lw": 6}, {"d": "M130 200 C145 160 175 132 210 122 C225 120 226 136 212 141 C185 152 165 172 152 205 C145 220 125 216 130 200 Z", "fill": "#f8d3bc", "line": false}, {"d": "M250 35 C262 35 262 50 250 50 C238 50 238 35 250 35 Z M250 450 C262 450 262 465 250 465 C238 465 238 450 250 450 Z M42 244 C54 244 54 258 42 258 C30 258 30 244 42 244 Z M458 244 C470 244 470 258 458 258 C446 258 446 244 458 244 Z", "fill": "#c3d0e2", "line": true, "lw": 5}]}, "face": [250, 245, 170], "hands": [[45, 300], [455, 300]], "foot": [250, 480], "top": [250, 20], "hollow": null}, "hum": {"size": [600, 260], "forms": {"steady": [{"d": "M20 180 C40 80 90 60 120 110 C150 160 180 160 200 110 C230 50 280 60 300 110 C330 165 360 165 385 110 C415 50 470 60 490 110 C515 160 560 150 580 120 C585 180 550 220 500 220 C470 220 455 205 440 190 C415 215 395 222 370 222 C340 220 320 205 300 188 C280 215 250 225 220 220 C190 215 175 205 160 190 C135 215 110 225 70 225 C35 225 15 210 20 180 Z", "fill": "#a9a3d6", "line": true, "lw": 9}, {"d": "M30 195 C60 215 120 210 160 175 C200 215 260 215 300 172 C340 215 405 215 440 175 C480 215 550 210 575 160 C575 195 545 214 500 214 C470 214 455 198 440 183 C405 225 335 225 300 182 C260 225 190 222 160 184 C125 225 45 230 30 195 Z", "fill": "#8983bb", "line": false}, {"d": "M45 140 C55 105 80 90 100 95 C112 100 105 112 95 112 C80 112 66 125 60 145 C55 158 42 155 45 140 Z", "fill": "#d3cff0", "line": false}, {"d": "M225 100 C238 82 262 80 275 92 C280 102 270 108 260 102 C250 96 240 100 234 110 C227 118 218 112 225 100 Z", "fill": "#d3cff0", "line": false}, {"d": "M410 100 C423 82 447 80 460 92 C465 102 455 108 445 102 C435 96 425 100 419 110 C412 118 403 112 410 100 Z", "fill": "#d3cff0", "line": false}, {"d": "M520 60 L548 60 L520 90 L550 90", "fill": null, "line": true, "lw": 7}, {"d": "M560 20 L580 20 L560 42 L582 42", "fill": null, "line": true, "lw": 6}]}, "face": [300, 155, 110], "hands": [[40, 185], [560, 180]], "foot": [300, 225], "top": [300, 60], "hollow": null}, "shout": {"size": [600, 480], "forms": {"sudden": [{"d": "M300 10 L355 110 L470 40 L450 160 L590 170 L490 250 L580 350 L450 345 L460 465 L355 390 L290 475 L240 385 L120 450 L145 335 L10 320 L110 240 L25 130 L160 150 L150 40 L250 115 Z", "fill": "#e9824a", "line": true, "lw": 10}, {"d": "M490 250 L580 350 L450 345 L460 465 L355 390 L290 475 L240 385 L120 450 L145 335 C220 400 400 390 490 250 Z", "fill": "#c4602f", "line": false}, {"d": "M300 80 C400 85 470 160 470 250 C465 340 390 390 295 390 C200 385 130 330 130 245 C135 150 205 80 300 80 Z", "fill": "#f29a62", "line": false}, {"d": "M170 200 C185 155 220 125 260 115 C277 112 278 130 264 135 C230 147 205 170 192 208 C185 225 165 218 170 200 Z", "fill": "#fcc9a4", "line": false}, {"d": "M45 60 L85 95", "fill": null, "line": true, "lw": 10}, {"d": "M520 70 L560 40", "fill": null, "line": true, "lw": 10}, {"d": "M530 430 L575 460", "fill": null, "line": true, "lw": 10}]}, "face": [300, 240, 260], "hands": [[130, 300], [470, 300]], "foot": [300, 465], "top": [300, 10], "hollow": null}, "stopwatch": {"size": [500, 580], "forms": {"running": [{"d": "M215 40 L285 40 L285 110 L215 110 Z", "fill": "#8da0bd", "line": true, "lw": 9}, {"d": "M190 20 C190 5 310 5 310 20 L310 50 C310 62 190 62 190 50 Z", "fill": "#e8705f", "line": true, "lw": 9}, {"d": "M390 110 L430 75 L465 115 L425 145 Z", "fill": "#8da0bd", "line": true, "lw": 9}, {"d": "M250 90 C380 90 475 190 475 325 C475 465 380 560 250 560 C120 560 25 465 25 325 C25 190 120 90 250 90 Z", "fill": "#b7c6da", "line": true, "lw": 10}, {"d": "M440 210 C490 300 480 430 400 505 C320 575 170 575 90 490 C200 540 350 510 410 420 C450 360 460 280 440 210 Z", "fill": "#8da0bd", "line": false}, {"d": "M250 135 C355 135 430 215 430 325 C430 440 355 515 250 515 C145 515 70 440 70 325 C70 215 145 135 250 135 Z", "fill": "#fbf6e9", "line": true, "lw": 8}, {"d": "M250 150 L250 180 M425 325 L395 325 M250 500 L250 470 M75 325 L105 325", "fill": null, "line": true, "lw": 8}, {"d": "M250 325 L350 215", "fill": null, "line": true, "lw": 11}, {"d": "M80 240 C100 190 140 150 185 130 C200 128 200 143 188 148 C150 168 118 200 100 248 C92 265 74 258 80 240 Z", "fill": "#ffffff", "line": false}], "run out": [{"d": "M255 75 L320 90 L305 155 L240 140 Z", "fill": "#8da0bd", "line": true, "lw": 9}, {"d": "M245 50 C248 35 362 57 358 73 L352 100 C348 112 232 88 237 75 Z", "fill": "#a9a2a6", "line": true, "lw": 9}, {"d": "M250 140 C390 140 485 240 485 375 C485 500 410 565 250 565 C90 565 15 500 15 375 C15 240 110 140 250 140 Z", "fill": "#a4aebd", "line": true, "lw": 10}, {"d": "M455 260 C495 345 485 455 415 515 C330 575 170 575 85 510 C200 550 350 530 420 455 C465 400 470 330 455 260 Z", "fill": "#828da0", "line": false}, {"d": "M250 185 C360 185 440 260 440 370 C440 470 370 520 250 520 C130 520 60 470 60 370 C60 260 140 185 250 185 Z", "fill": "#e3e0d8", "line": true, "lw": 8}, {"d": "M250 200 L250 228 M432 370 L404 370 M250 510 L250 482 M68 370 L96 370", "fill": null, "line": true, "lw": 8}, {"d": "M250 370 L250 480", "fill": null, "line": true, "lw": 11}, {"d": "M75 290 C92 245 130 208 170 193 C185 190 186 205 173 210 C140 225 112 255 95 296 C88 312 70 306 75 290 Z", "fill": "#f4f2ee", "line": false}]}, "face": [250, 310, 230], "hands": [[35, 380], [465, 380]], "foot": [250, 565], "top": [250, 20], "hollow": null}, "clouds": {"size": [1080, 1920], "forms": {"well": [{"d": "M0 0 H1080 V1920 H0 Z", "fill": "#bbdae2", "line": false}, {"d": "M820 190 C900 190 950 240 950 310 C950 380 900 430 820 430 C740 430 690 380 690 310 C690 240 740 190 820 190 Z", "fill": "#fdf0cc", "line": false}, {"d": "M0 1080 C90 960 220 990 280 1070 C350 940 520 950 590 1080 C680 990 820 1000 870 1090 C940 1030 1030 1040 1080 1100 V1500 H0 Z", "fill": "#d8ecf2", "line": false}, {"d": "M0 1280 C100 1200 220 1210 300 1290 C390 1190 560 1200 640 1300 C740 1220 880 1230 950 1300 C1000 1270 1050 1270 1080 1290 V1500 H0 Z", "fill": "#f4fafc", "line": false}, {"d": "M230 930 C230 870 300 860 330 900 L360 1260 L760 1260 C820 1260 830 1350 760 1360 L300 1360 C270 1360 260 1340 258 1300 Z", "fill": "#7286b0", "line": false}, {"d": "M360 1360 L400 1360 L390 1420 L350 1420 Z M680 1360 L720 1360 L730 1420 L690 1420 Z", "fill": "#55678f", "line": false}, {"d": "M0 1420 C200 1390 360 1440 540 1415 C740 1390 900 1440 1080 1420 V1920 H0 Z", "fill": "#ffffff", "line": false}, {"d": "M0 1500 C220 1470 420 1530 640 1500 C820 1478 960 1510 1080 1495 V1920 H0 Z", "fill": "#cfe6ee", "line": false}, {"d": "M150 1640 C190 1600 260 1610 280 1650 C330 1640 350 1700 300 1710 L160 1710 C110 1705 110 1645 150 1640 Z M700 1760 C740 1720 810 1730 830 1770 C880 1760 900 1820 850 1830 L710 1830 C660 1825 660 1765 700 1760 Z", "fill": "#eef7fa", "line": false}, {"d": "M850 1620 C870 1595 905 1600 915 1620 L945 1605 L935 1630 L945 1650 L915 1638 C895 1658 860 1650 850 1620 Z", "fill": "#5a7fae", "line": false}], "harm": [{"d": "M0 0 H1080 V1920 H0 Z", "fill": "#689fd2", "line": false}, {"d": "M80 220 C120 140 240 140 290 200 C360 150 470 190 470 260 C470 300 420 310 380 310 L110 310 C50 305 40 240 80 220 Z M640 360 C690 290 800 300 840 350 C920 310 1020 360 1000 420 L660 430 C610 420 610 370 640 360 Z", "fill": "#8d9fbc", "line": false}, {"d": "M0 1080 C90 960 220 990 280 1070 C350 940 520 950 590 1080 C680 990 820 1000 870 1090 C940 1030 1030 1040 1080 1100 V1500 H0 Z", "fill": "#a9c3e0", "line": false}, {"d": "M0 1280 C100 1200 220 1210 300 1290 C390 1190 560 1200 640 1300 C740 1220 880 1230 950 1300 C1000 1270 1050 1270 1080 1290 V1500 H0 Z", "fill": "#cbdcf0", "line": false}, {"d": "M230 930 C230 870 300 860 330 900 L360 1260 L760 1260 C820 1260 830 1350 760 1360 L300 1360 C270 1360 260 1340 258 1300 Z", "fill": "#54668c", "line": false}, {"d": "M360 1360 L400 1360 L390 1420 L350 1420 Z M680 1360 L720 1360 L730 1420 L690 1420 Z", "fill": "#3f4f72", "line": false}, {"d": "M0 1420 C200 1390 360 1440 540 1415 C740 1390 900 1440 1080 1420 V1920 H0 Z", "fill": "#e9f3fc", "line": false}, {"d": "M0 1500 C220 1470 420 1530 640 1500 C820 1478 960 1510 1080 1495 V1920 H0 Z", "fill": "#b4cae4", "line": false}, {"d": "M150 1640 C190 1600 260 1610 280 1650 C330 1640 350 1700 300 1710 L160 1710 C110 1705 110 1645 150 1640 Z M700 1760 C740 1720 810 1730 830 1770 C880 1760 900 1820 850 1830 L710 1830 C660 1825 660 1765 700 1760 Z", "fill": "#d3e3f5", "line": false}, {"d": "M850 1620 C870 1595 905 1600 915 1620 L945 1605 L935 1630 L945 1650 L915 1638 C895 1658 860 1650 850 1620 Z", "fill": "#48668f", "line": false}]}, "face": null, "hands": null, "foot": [540, 1420], "top": [540, 0], "hollow": null}, "gust": {"size": [1080, 1920], "forms": {"harm": [{"d": "M0 0 H1080 V1920 H0 Z", "fill": "#689fd2", "line": false}, {"d": "M0 260 C260 140 520 380 760 250 C900 175 1010 200 1080 240 V420 C960 360 860 380 750 440 C500 560 260 330 0 450 Z M0 800 C220 690 500 920 760 800 C900 735 1000 760 1080 800 V940 C950 900 860 920 750 970 C500 1080 250 870 0 980 Z", "fill": "#83b0dc", "line": false}, {"d": "M0 1150 C200 1050 400 1220 620 1140 C820 1070 960 1120 1080 1180 V1500 H0 Z", "fill": "#96bce2", "line": false}, {"d": "M120 600 C110 560 160 540 180 565 C200 540 250 560 240 600 C255 640 200 665 180 645 C150 670 100 640 120 600 Z M860 560 C850 520 900 500 920 525 C940 500 990 520 980 560 C995 600 940 625 920 605 C890 630 840 600 860 560 Z M480 180 C470 150 510 135 525 155 C545 135 580 150 572 180 C585 212 545 228 525 212 C500 232 465 210 480 180 Z", "fill": "#cbdff2", "line": false}, {"d": "M0 1420 C180 1370 360 1460 540 1415 C740 1370 900 1460 1080 1420 V1920 H0 Z", "fill": "#e9f3fc", "line": false}, {"d": "M0 1520 C220 1480 420 1560 640 1515 C820 1485 960 1540 1080 1510 V1920 H0 Z", "fill": "#a9c4e2", "line": false}, {"d": "M140 1660 C160 1630 210 1640 215 1670 C220 1705 150 1710 140 1660 Z M760 1770 C785 1735 840 1750 840 1785 C835 1820 765 1815 760 1770 Z M520 1610 C535 1595 565 1600 565 1620 C560 1640 525 1638 520 1610 Z", "fill": "#d3e3f5", "line": false}, {"d": "M880 1660 C900 1635 935 1640 945 1660 L975 1645 L965 1670 L975 1690 L945 1678 C925 1698 890 1690 880 1660 Z", "fill": "#48668f", "line": false}]}, "face": null, "hands": null, "foot": [540, 1420], "top": [540, 0], "hollow": null}, "shell": {"size": [1080, 1920], "forms": {"day": [{"d": "M0 0 H1080 V1920 H0 Z", "fill": "#236469", "line": false}, {"d": "M540 90 C870 90 1040 360 1040 760 C1040 1160 870 1430 540 1430 C210 1430 40 1160 40 760 C40 360 210 90 540 90 Z", "fill": "#2f777b", "line": false}, {"d": "M540 180 C800 180 940 420 940 760 C940 1100 800 1360 540 1360 C280 1360 140 1100 140 760 C140 420 280 180 540 180 Z", "fill": "#3b898b", "line": false}, {"d": "M260 600 H820 C845 600 845 630 820 630 H260 C235 630 235 600 260 600 Z M230 1130 H850 C875 1130 875 1160 850 1160 H230 C205 1160 205 1130 230 1130 Z", "fill": "#57a3a2", "line": false}, {"d": "M300 630 C300 750 200 700 200 820 L215 820 C215 720 315 760 315 630 Z M790 630 C790 780 890 760 880 930 L865 930 C872 780 775 800 775 630 Z", "fill": "#e3a07c", "line": false}, {"d": "M0 1420 C200 1395 380 1440 560 1415 C760 1390 920 1440 1080 1420 V1920 H0 Z", "fill": "#5fb0a8", "line": false}, {"d": "M0 1490 C220 1460 440 1520 660 1490 C840 1470 980 1500 1080 1485 V1920 H0 Z", "fill": "#1a4a50", "line": false}, {"d": "M150 1650 C170 1620 230 1625 240 1660 C235 1695 160 1700 150 1650 Z M720 1770 C740 1740 810 1745 815 1785 C800 1820 725 1815 720 1770 Z M520 1600 C532 1585 562 1590 562 1610 C555 1628 525 1625 520 1600 Z", "fill": "#2c626a", "line": false}, {"d": "M880 1650 C880 1620 940 1620 940 1650 C940 1680 880 1680 880 1650 Z M875 1660 L850 1680 M895 1675 L885 1700 M925 1675 L935 1700", "fill": "#e3a07c", "line": false}]}, "face": null, "hands": null, "foot": [540, 1420], "top": [540, 0], "hollow": null}, "ear": {"size": [1080, 1920], "forms": {"day": [{"d": "M0 0 H1080 V1920 H0 Z", "fill": "#f1c3a6", "line": false}, {"d": "M600 100 C910 100 1060 380 1030 700 C1000 980 840 1040 800 1220 C760 1420 560 1480 400 1380 C270 1300 330 1150 270 1020 C180 860 80 780 110 540 C150 260 350 100 600 100 Z", "fill": "#e5a98b", "line": false}, {"d": "M590 240 C820 240 930 440 900 670 C870 880 720 940 690 1100 C660 1250 520 1290 440 1220 C380 1160 440 1060 390 950 C320 800 220 740 240 560 C270 360 400 240 590 240 Z", "fill": "#d08d73", "line": false}, {"d": "M580 450 C710 450 780 560 760 690 C730 830 600 830 560 940 C520 1020 440 970 460 880 C480 780 380 730 390 620 C400 520 480 450 580 450 Z", "fill": "#a9675a", "line": false}, {"d": "M0 1420 C200 1380 380 1450 560 1415 C760 1380 920 1450 1080 1420 V1920 H0 Z", "fill": "#eab095", "line": false}, {"d": "M0 1500 C220 1470 440 1530 660 1500 C840 1478 980 1510 1080 1495 V1920 H0 Z", "fill": "#a9675a", "line": false}, {"d": "M150 1650 C170 1620 230 1625 240 1660 C235 1695 160 1700 150 1650 Z M720 1770 C740 1740 810 1745 815 1785 C800 1820 725 1815 720 1770 Z M520 1600 C532 1585 562 1590 562 1610 C555 1628 525 1625 520 1600 Z", "fill": "#bd7c6a", "line": false}, {"d": "M880 1660 C880 1630 940 1630 945 1660 C940 1690 880 1690 880 1660 Z", "fill": "#7a4a52", "line": false}]}, "face": null, "hands": null, "foot": [540, 1420], "top": [540, 0], "hollow": null}}}, "rows": {"1": {"call": 1, "labels": []}, "2": {"call": 2, "labels": []}, "3": {"call": 3, "labels": []}, "4": {"call": 4, "labels": []}, "5": {"call": 5, "labels": []}, "6": {"call": 6, "labels": []}, "7": {"call": 7, "labels": []}, "8": {"call": 8, "labels": []}, "9": {"call": 9, "labels": []}, "10": {"call": 10, "labels": []}, "11": {"call": 11, "labels": []}, "12": {"call": 12, "labels": []}, "13": {"call": 13, "labels": []}, "14": {"call": 14, "labels": []}, "15": {"call": 15, "labels": []}, "16": {"call": 16, "labels": []}, "17": {"call": 17, "labels": []}, "18": {"call": 18, "labels": [{"word": 63, "id": "stopwatch", "text": "Stopped"}]}, "19": {"call": 19, "labels": []}}, "calls": [{"top": false, "name": "World turn", "first": 0, "last": 2, "target": "plane, roar", "settings_text": "place: clouds; to: harm; harm is: cold; how: sweep", "idea": "plane bellows, roar chills the sky", "n": 1, "settings": {"act_word": 2, "mood": "angry", "mood_after": "angry", "other_mood": "angry", "side": "left"}, "row": {"call": 1, "labels": []}, "t0": 0.15, "t1": 1.14}, {"top": false, "name": "Meet", "first": 3, "last": 8, "target": "headphones, roar", "settings_text": "act: blocks", "idea": "headphones hold back the sulking roar", "n": 2, "settings": {"act_word": 6, "mood": "calm", "mood_after": "calm", "other_mood": "angry", "side": "middle"}, "row": {"call": 2, "labels": []}, "t0": 1.32, "t1": 3.42}, {"top": true, "name": "Hand", "first": 3, "last": 8, "target": "headphones", "settings_text": "act: gives", "idea": "hand sets headphones in place", "n": 3, "settings": {"act_word": 6, "mood": "calm", "mood_after": "calm", "other_mood": "calm", "side": "middle"}, "row": {"call": 3, "labels": []}, "t0": 1.32, "t1": 3.42}, {"top": false, "name": "Step inside", "first": 9, "last": 12, "target": "roar, air", "settings_text": "place: gust; act: in trouble", "idea": "air puffs shake inside the roar", "n": 4, "settings": {"act_word": 12, "mood": "angry", "mood_after": "in pain", "other_mood": "worried", "side": "middle"}, "row": {"call": 4, "labels": []}, "t0": 3.87, "t1": 5.17}, {"top": false, "name": "Chain", "first": 13, "last": 17, "target": "air", "settings_text": "act: runs", "idea": "puffs shove and tug each other", "n": 5, "settings": {"act_word": 13, "mood": "worried", "mood_after": "afraid", "other_mood": "worried", "side": "middle", "cause": "air"}, "row": {"call": 5, "labels": []}, "t0": 5.35, "t1": 7.18}, {"top": false, "name": "Beside others", "first": 18, "last": 21, "target": "headphones, mic", "settings_text": "place: clouds; they: arrive", "idea": "tiny mic pops up on headphones", "n": 6, "settings": {"act_word": 20, "mood": "calm", "mood_after": "surprised", "other_mood": "surprised", "side": "left", "joiner_word": 19}, "row": {"call": 6, "labels": []}, "t0": 7.63, "t1": 9.2}, {"top": false, "name": "Route", "first": 22, "last": 25, "target": "roar, mic", "settings_text": "way: in; end: arrives", "idea": "roar runs into the listening mic", "n": 7, "settings": {"act_word": 22, "mood": "angry", "mood_after": "angry", "other_mood": "surprised", "side": "middle", "from_part": "roar", "to_part": "mic"}, "row": {"call": 7, "labels": []}, "t0": 9.2, "t1": 10.45}, {"top": false, "name": "Step inside", "first": 26, "last": 30, "target": "headphones, chip", "settings_text": "place: shell; act: busy", "idea": "chip sketches the wave with pencil", "n": 8, "settings": {"act_word": 28, "mood": "calm", "mood_after": "surprised", "other_mood": "calm", "side": "middle"}, "row": {"call": 8, "labels": []}, "t0": 10.9, "t1": 12.43}, {"top": false, "name": "Beside others", "first": 31, "last": 33, "target": "roar, copy", "settings_text": "place: clouds; they: do", "idea": "copy flips onto its head", "n": 9, "settings": {"act_word": 32, "mood": "angry", "mood_after": "surprised", "other_mood": "tired", "side": "left", "joiner_word": 31}, "row": {"call": 9, "labels": []}, "t0": 12.61, "t1": 13.6}, {"top": false, "name": "Meet", "first": 34, "last": 37, "target": "roar, air", "settings_text": "act: pushes", "idea": "roar shoves the air puff forward", "n": 10, "settings": {"act_word": 37, "mood": "angry", "mood_after": "angry", "other_mood": "afraid", "side": "left"}, "row": {"call": 10, "labels": []}, "t0": 14.05, "t1": 15.46}, {"top": false, "name": "Surround", "first": 38, "last": 40, "target": "speaker, air", "settings_text": "place: shell; they: give; one: holds", "idea": "speaker pulls the puffs back", "n": 11, "settings": {"act_word": 40, "mood": "calm", "mood_after": "proud", "other_mood": "worried", "side": "middle", "start_word": 38}, "row": {"call": 11, "labels": []}, "t0": 15.64, "t1": 16.74}, {"top": false, "name": "Meet", "first": 41, "last": 46, "target": "roar, copy", "settings_text": "place: ear; act: holds", "idea": "roar and copy clasp hands", "n": 12, "settings": {"act_word": 43, "mood": "angry", "mood_after": "happy", "other_mood": "worried", "side": "left"}, "row": {"call": 12, "labels": []}, "t0": 17.19, "t1": 18.82}, {"top": false, "name": "Chain", "first": 47, "last": 49, "target": "roar, copy", "settings_text": "act: thins out; form: flat", "idea": "paired waves flatten and vanish", "n": 13, "settings": {"act_word": 48, "mood": "angry", "mood_after": "tired", "other_mood": "sly", "side": "middle", "cause": "copy"}, "row": {"call": 13, "labels": []}, "t0": 18.82, "t1": 19.76}, {"top": false, "name": "World turn", "first": 50, "last": 53, "target": "headphones", "settings_text": "place: clouds; to: well; how: sweep", "idea": "sky warms, headphones relax", "n": 14, "settings": {"act_word": 51, "mood": "surprised", "mood_after": "calm", "other_mood": "surprised", "side": "middle"}, "row": {"call": 14, "labels": []}, "t0": 20.21, "t1": 21.32}, {"top": false, "name": "Chain", "first": 54, "last": 56, "target": "hum", "settings_text": "place: shell; act: runs", "idea": "sleepy hums stroll in even step", "n": 15, "settings": {"act_word": 56, "mood": "tired", "mood_after": "calm", "other_mood": "tired", "side": "middle", "cause": "hum"}, "row": {"call": 15, "labels": []}, "t0": 21.32, "t1": 22.54}, {"top": true, "name": "Mark", "first": 54, "last": 56, "target": "hum", "settings_text": "sort: tick", "idea": "tick strikes the steady hums", "n": 16, "settings": {"act_word": 56, "mood": "calm", "mood_after": "surprised", "other_mood": "calm", "side": "middle"}, "row": {"call": 16, "labels": []}, "t0": 21.32, "t1": 22.54}, {"top": false, "name": "Meet", "first": 57, "last": 62, "target": "shout, headphones", "settings_text": "place: clouds; act: pushes; form: startled", "idea": "shout barges past startled headphones", "n": 17, "settings": {"act_word": 61, "mood": "surprised", "mood_after": "proud", "other_mood": "surprised", "side": "left"}, "row": {"call": 17, "labels": []}, "t0": 22.99, "t1": 25.09}, {"top": false, "name": "Stand in", "first": 63, "last": 68, "target": "stopwatch", "settings_text": "act: runs out; form: run out", "idea": "stopwatch runs out and slumps", "n": 18, "settings": {"act_word": 68, "mood": "calm", "mood_after": "tired", "other_mood": "calm", "side": "middle"}, "row": {"call": 18, "labels": [{"word": 63, "id": "stopwatch", "text": "Stopped"}]}, "t0": 25.27, "t1": 27.1}, {"top": false, "name": "Beside others", "first": 69, "last": 71, "target": "headphones, chip", "settings_text": "they: lack; form: startled", "idea": "chip holds up an empty sheet", "n": 19, "settings": {"act_word": 70, "mood": "calm", "mood_after": "surprised", "other_mood": "calm", "side": "left", "joiner_word": 69}, "row": {"call": 19, "labels": []}, "t0": 27.1, "t1": 27.84}]};document.fonts.ready.then(()=>{});FLOOR.start(__DATA,document.querySelector('canvas'));</script>

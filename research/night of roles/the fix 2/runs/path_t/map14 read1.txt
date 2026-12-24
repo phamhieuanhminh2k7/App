@@ -1,0 +1,1 @@
+{"changes": [{"kind": "longer", "items": ["i7"], "how": "stay on screen longer", "amount": "normal", "when": "whole", "word": null, "old": null, "text": null}], "assumed": "The mountain bit is the white dots on the mountains (i7), which the user wants kept on screen longer."}

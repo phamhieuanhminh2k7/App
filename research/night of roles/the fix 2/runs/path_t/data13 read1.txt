@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "text", "items": ["i18"], "how": "replace the word 'middle' in the label with a different word", "amount": "little", "when": "whole", "word": "middle", "old": "Middle forty", "text": null} ], "assumed": "The note most likely means the on-screen label 'Middle forty' that is showing at 22.0 s, and no replacement word was given."}

@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "move", "items": ["i9"], "how": "up", "amount": "little", "when": "whole", "word": null, "old": null, "text": null} ], "assumed": "The red country is Lesotho (LS), so I used a small upward move toward the middle instead of the refused larger move."}

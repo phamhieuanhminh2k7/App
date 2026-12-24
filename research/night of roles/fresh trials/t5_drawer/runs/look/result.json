@@ -1,0 +1,164 @@
+{
+ "diver": {
+  "states": [
+   {
+    "s": 0,
+    "yes": true,
+    "why": "Diver stands upright on the boat edge."
+   },
+   {
+    "s": 1,
+    "yes": true,
+    "why": "Diver swims horizontally underwater with bubbles rising."
+   },
+   {
+    "s": 2,
+    "yes": true,
+    "why": "Diver hangs upright with a small ring of bubbles."
+   },
+   {
+    "s": 3,
+    "yes": true,
+    "why": "Diver is at the surface with an arm raised in an OK sign."
+   }
+  ],
+  "writing_ok": true,
+  "writing_why": "All captions and the name are legible and unbroken; the name wraps at a word boundary.",
+  "accept": true
+ },
+ "tank": {
+  "states": [
+   {
+    "s": 0,
+    "yes": true,
+    "why": "Tank filled to top; needle high at 200 bar"
+   },
+   {
+    "s": 1,
+    "yes": true,
+    "why": "Tank about half full; needle vertical at 100 bar"
+   },
+   {
+    "s": 2,
+    "yes": true,
+    "why": "Low yellow fill; yellow needle at 50 bar; RESERVE label"
+   },
+   {
+    "s": "other",
+    "yes": true,
+    "why": "Low yellow fill; yellow needle at 700 psi; RESERVE label"
+   }
+  ],
+  "writing_ok": true,
+  "writing_why": "",
+  "accept": true
+ },
+ "depthchart": {
+  "states": [
+   {
+    "s": 0,
+    "yes": true,
+    "why": "empty axes with 0 m surface line, no dive"
+   },
+   {
+    "s": 1,
+    "yes": true,
+    "why": "line drops from surface to 18 m point, labelled 18 m"
+   },
+   {
+    "s": 2,
+    "yes": true,
+    "why": "line runs flat at 18 m, climbs to 5 m stop labelled 3 min at 5 m"
+   },
+   {
+    "s": 3,
+    "yes": true,
+    "why": "line reaches surface after 5 m stop marked with tick"
+   }
+  ],
+  "writing_ok": true,
+  "writing_why": "All labels are white bold text, legible on blue and black, with no breaks, squeezing, or cropping in any tile, including the other-inputs tile (130 ft, 12 min at 15 ft).",
+  "accept": true
+ },
+ "reefmap": {
+  "states": [
+   {
+    "s": 0,
+    "yes": true,
+    "why": "Boat labeled Blue Heron; reef only"
+   },
+   {
+    "s": 1,
+    "yes": true,
+    "why": "Three places with names; no route yet"
+   },
+   {
+    "s": 2,
+    "yes": true,
+    "why": "Dotted route runs boat through all places"
+   },
+   {
+    "s": 3,
+    "yes": true,
+    "why": "Route returns to boat; boat ringed"
+   }
+  ],
+  "writing_ok": true,
+  "writing_why": "All labels are legible white boxes with dark text, unbroken and uncut, including the last tile's wrapped names.",
+  "accept": true
+ },
+ "divecomputer": {
+  "states": [
+   {
+    "s": 0,
+    "yes": true,
+    "why": "DEPTH 0 and MINUTES 0 shown"
+   },
+   {
+    "s": 1,
+    "yes": true,
+    "why": "DEPTH 18 and MINUTES 34 shown"
+   },
+   {
+    "s": 2,
+    "yes": true,
+    "why": "'safety stop' label and yellow countdown bar shown"
+   },
+   {
+    "s": 3,
+    "yes": true,
+    "why": "check mark and 'done' shown"
+   }
+  ],
+  "writing_ok": true,
+  "writing_why": "All captions and on-screen words are legible. The last tile shows the done screen, not the other inputs (depth 132, minutes 118, 'deep decompression stop'), so it does not meet its spec.",
+  "accept": false
+ },
+ "rulecard": {
+  "states": [
+   {
+    "s": 0,
+    "yes": true,
+    "why": "blank card with the 'Signals' title only"
+   },
+   {
+    "s": 1,
+    "yes": true,
+    "why": "one hand signal (OK) with its word"
+   },
+   {
+    "s": 2,
+    "yes": true,
+    "why": "two signals, OK and Up, with their words"
+   },
+   {
+    "s": 3,
+    "yes": true,
+    "why": "three signals (OK, Up, Look), with Up highlighted in yellow"
+   }
+  ],
+  "writing_ok": true,
+  "writing_why": "",
+  "accept": true
+ }
+}

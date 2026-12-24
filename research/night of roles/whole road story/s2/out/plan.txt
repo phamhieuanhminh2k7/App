@@ -1,0 +1,30 @@
+secret: told at the end
+one thing: t1
+last picture: p4
+Cast reveal 0 5 | e1 p1 p2 p3 p4 r5 | stays on all |
+Hand over 6 9 | e2 p1 t1 r5 | taken |
++ Walk 6 9 | e3 p3 r8 | by oneself |
++ Walk 6 9 | e4 p2 r10 | by oneself |
+Walk 10 15 | e5 p1 t1 r8 | by oneself |
++ Walk 10 15 | e6 p1 r10 | by oneself |
+Task 16 22 | e9 p1 p2 t1 r10 | finished |
+Power cut 23 28 | e10 | at once |
+Task 29 33 | e11 p1 p2 t1 r10 | finished |
++ Walk 29 33 | e13 p3 r7 | by oneself |
+Task 34 38 | e14 p3 r7 | finished |
++ Power back 34 38 | e15 | at once |
+Walk 39 43 | e16 p3 r5 | by oneself |
++ Walk 39 43 | e17 p1 p2 r5 | by oneself |
+Testimony 44 50 | e18 p3 r5 | against somebody |
++ Walk 44 50 | e19 p2 p3 r7 | by oneself |
+Testimony 51 56 | e20 p2 r7 | against somebody |
+Find 57 62 | e21 p2 r7 | a trace |
++ Walk 57 62 | e22 p2 p3 r5 | by oneself |
+Testimony 63 68 | e23 p2 r5 | against somebody |
+Vote 69 70 | v1 p4 p1 | against another |
+Vote 71 72 | v2 p1 p4 | against another |
+Vote 73 74 | v3 p3 p4 | against another |
+Vote 75 76 | v4 p2 p4 | against another |
+Thrown out 77 83 | e24 p4 | was guilty |
+End card 84 90 | e25 p1 p2 p3 r5 | group wins |
+missing: nothing

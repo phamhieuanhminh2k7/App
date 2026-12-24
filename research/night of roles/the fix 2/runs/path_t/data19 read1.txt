@@ -1,0 +1,1 @@
+{"changes": [{"kind": "bounce", "items": "all", "how": "less", "amount": "normal", "when": "whole", "word": null, "old": null, "text": null}], "assumed": "The note probably means the movement between scenes is too springy and jumpy, so it should be less bouncy."}

@@ -33,7 +33,7 @@
     "#455c7f",
     "#41587a"
    ],
-   "colour": "teal",
+   "colour": "slate",
    "place": "middle, huge",
    "texts": [],
    "states": [],
@@ -306,6 +306,66 @@
    "states": [],
    "words": [
     69,
+    80
+   ]
+  },
+  {
+   "id": "i9",
+   "name": "the country LS",
+   "kind": "part",
+   "what": "a part of map painted on it",
+   "seat": "always (call 0)",
+   "things": [
+    "map"
+   ],
+   "key": "c_LS",
+   "born": 6,
+   "gone": 32.800000000000004,
+   "box": [
+    0,
+    0,
+    1080,
+    1920
+   ],
+   "colours": [
+    "#f74a3f"
+   ],
+   "colour": "red",
+   "place": "on the map",
+   "texts": [],
+   "states": [],
+   "words": [
+    14,
+    80
+   ]
+  },
+  {
+   "id": "i10",
+   "name": "the country ZA",
+   "kind": "part",
+   "what": "a part of map painted on it",
+   "seat": "always (call 0)",
+   "things": [
+    "map"
+   ],
+   "key": "c_ZA",
+   "born": 7,
+   "gone": 32.800000000000004,
+   "box": [
+    0,
+    0,
+    1080,
+    1920
+   ],
+   "colours": [
+    "#2c8476"
+   ],
+   "colour": "teal",
+   "place": "on the map",
+   "texts": [],
+   "states": [],
+   "words": [
+    16,
     80
    ]
   }

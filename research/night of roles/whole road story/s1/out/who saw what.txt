@@ -1,0 +1,83 @@
+WHAT THE VIEWER SAW, second by second (from the finished frames):
+  0.0  HALL: BEN, LEA, MIA, OTTO   | 
+  0.2  HALL: BEN, LEA, MIA, OTTO   | One key home. Who wants it alone?
+  3.6  HALL: BEN, LEA, MIA, OTTO   | 
+  4.1  HALL: BEN   | 
+  4.2  HALL: BEN; NAV: MIA, OTTO   | 
+  4.3  NAV: MIA, OTTO   | 
+  4.4  (nobody on screen)   | 
+  4.8  DOCK: MIA   | 
+  5.0  DOCK: MIA, OTTO   | OTTO polishes the key.
+  5.2  DOCK: MIA, OTTO; STORE: LEA   | OTTO polishes the key.
+  7.8  DOCK: MIA, OTTO; STORE: LEA   | 
+  8.1  DOCK: MIA; STORE: LEA   | 
+  8.2  STORE: LEA   | 
+  8.3  STORE: LEA, OTTO   | 
+  8.4  NAV: MIA; STORE: OTTO   | 
+  8.6  NAV: MIA   | 
+  9.3  NAV: MIA   | MIA plans the way home.
+ 11.7  (nobody on screen)   | MIA plans the way home.
+ 11.9  (nobody on screen)   | 
+ 12.0  ENGINE: OTTO   | OTTO warms the engine.
+ 14.0  (nobody on screen)   | OTTO warms the engine.
+ 14.5  MEDBAY: BEN   | OTTO warms the engine.
+ 14.7  MEDBAY: BEN   | 
+ 15.2  NAV: MIA   | 
+ 16.5  (nobody on screen)   | 
+ 17.0  DOCK: MIA   | 
+ 17.2  DOCK: MIA   | MIA finds a bit of cap.
+ 20.2  DOCK: MIA   | 
+ 20.3  DOCK: MIA   | The key is gone!
+ 20.4  [alert] DOCK: MIA   | The key is gone!
+ 20.6  [alert]    | The key is gone!
+ 21.1  [alert] HALL: BEN, LEA, MIA, OTTO   | The key is gone!
+ 22.3  HALL: BEN, LEA, MIA, OTTO   | The key is gone!
+ 22.6  HALL: LEA, MIA, OTTO   | The key is gone!
+ 22.8  HALL: LEA, MIA, OTTO   | 
+ 22.9  [board]    | MIA: the thief wears a cap.
+ 25.9  [board]    | MIA: OTTO was at the key.
+ 28.9  [board]    | 
+ 29.0  [board]    | MIA: OTTO.
+ 30.6  [board]    | 
+ 30.7  [board]    | OTTO: LEA.
+ 32.4  [board]    | BEN: OTTO.
+ 34.1  [board]    | LEA: OTTO.
+ 35.8  [board]    | OTTO has to go.
+ 36.0  [eject]    | OTTO has to go.
+ 40.4  [eject]    | 
+ 40.5  HALL: BEN, LEA, MIA   | 
+ 40.8  HALL: BEN, MIA   | 
+ 40.9  HALL: BEN, MIA; LAB: LEA   | 
+ 41.2  HALL: BEN, MIA   | 
+ 41.7  TANKS: LEA   | 
+ 41.9  TANKS: LEA   | OTTO had no key. They search on.
+ 43.8  LAB: MIA; TANKS: LEA   | OTTO had no key. They search on.
+ 43.9  LAB: BEN; TANKS: LEA   | OTTO had no key. They search on.
+ 44.0  TANKS: LEA   | OTTO had no key. They search on.
+ 44.3  TANKS: BEN, LEA, MIA   | OTTO had no key. They search on.
+ 45.2  TANKS: BEN, LEA, MIA   | 
+ 45.3  TANKS: BEN, LEA, MIA   | LEA hid the key!
+ 47.6  TANKS: BEN, LEA, MIA   | 
+ 49.4  TANKS: BEN, LEA   | 
+ 49.5  LAB: MIA; TANKS: BEN, LEA   | 
+ 49.6  LAB: MIA; TANKS: LEA   | 
+ 49.7  LAB: BEN, MIA; TANKS: LEA   | 
+ 49.8  LAB: BEN; TANKS: LEA   | 
+ 49.9  HALL: MIA   | 
+ 50.0  HALL: BEN, MIA   | 
+ 50.9  (nobody on screen)   | 
+ 51.0  STORE: BEN   | 
+ 51.1  (nobody on screen)   | 
+ 51.4  DOCK: BEN, MIA   | 
+ 51.8  DOCK: BEN, MIA   | MIA brings it back.
+ 54.2  DOCK: BEN, MIA   | The key is back. OTTO was right.
+ 54.5  [ending]    | The key is back. OTTO was right.
+ 59.7  [ending]    | 
+
+THE CLUES AS PICTURES:
+c1 seen near: who OTTO, what key, room DOCK | on screen 2.4 s from 5.5 | people in that room then: MIA, OTTO | the story says seen by: MIA
+c2 piece left: who -, what cap, room DOCK | on screen 1.8 s from 18.5 | people in that room then: MIA | the story says seen by: MIA
+c3 seen elsewhere: who OTTO, what -, room ENGINE | on screen 1.5 s from 12.4 | people in that room then: OTTO | the story says seen by: no one (only the viewer)
+c4 seen near: who LEA, what key, room TANKS | on screen 1.8 s from 43.3 | people in that room then: BEN, LEA, MIA | the story says seen by: MIA, BEN
+
+FRAME FAULTS: none

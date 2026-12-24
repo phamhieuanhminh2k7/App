@@ -1,0 +1,31 @@
+**(1) Decided without the skill**
+- Script "with seconds and pauses": I got only pauses, so every moment length is a guess.
+- "All names from closed lists": there is no list of settings. I invented "standing", "tips flat", "empty", "white", "stays far", "label".
+- "head lines `key: value`, as the kind's sheet names them": there is no sheet, so I made up `hero` and `turns`.
+- Nothing says what to do when a name and a job share a word (Baker/baker), the point of this script. I used the sheet for the name and a person for the job.
+- Nothing says whether a sheet may print a word not being spoken: NAME stands at 11-13 and 76-78.
+
+**(2) Wrong or unclear lines**
+- "`target` and every head name are ids of the fact table": there are no facts here; I used word numbers.
+- "whole: all coins": the example does not explain what `whole` means for a words video.
+- "Never the last state on the last word": it stands under new drawings; unclear if it covers catalogue pieces.
+- "Each catalogue line fixes what an agent takes and leaves": none of these lines does.
+
+**(3) Disagreements**
+- "one function draws it over the whole video" against a catalogue of separate pieces. My carrier `sheet` is in only 5 of 18 moments, so it returns rather than being carried.
+- "An agent that builds one object is called once" against an object that must come back: I called `sheet` five times.
+- "Say for every moment what FILLS the frame" against "Write NOTHING code does not read": the form has no field for it.
+- "A NAMED thing in a sentence gets its picture" against "a picture on about two moments in three".
+
+**(4) Against a line**
+- On purpose: pictures on 14 of 18 moments, because the script names many things. "picture" (62) gets no drawing, to keep the hit clean.
+- Slip: 33-59 has five picture moments running; the limit is four.
+- Slip: `turns` says yellow at 60, the MUST line says 62. It should be 62.
+- Slip: the sheet tips on 13 and on 46, both last words, so the flat state may not get its 1 s.
+- Weak: "hook" is struck, though the denial is "no" (40); falling sheets do not show a missing hook.
+
+**(5) What code could not know**
+- That the sheet means the name, and flat means forgotten.
+- That the person at 23 is the one from 2, but the one at 48 is the baker and the one at 73 is the viewer.
+- That "1" at 66 is my reading of "once", and that the jar at 21 stands for memory with nothing stored.
+- Whether the pieces can do my invented settings; only the `missing` line hints at it, for the jar.

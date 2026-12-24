@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "text", "items": ["i2"], "how": "change the subtitle spelling from neighbours to neighbors", "amount": "little", "when": "whole", "word": "neighbours", "old": "neighbours.", "text": "neighbors."} ], "assumed": ""}

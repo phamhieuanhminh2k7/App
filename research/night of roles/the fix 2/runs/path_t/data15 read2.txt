@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "energy", "items": "all", "how": "livelier", "amount": "normal", "when": "whole", "word": null, "old": null, "text": null}, {"kind": "look", "items": "all", "how": "warmer", "amount": "normal", "when": "whole", "word": null, "old": null, "text": null} ], "assumed": "They want the video to feel livelier and warmer, more like a shop advert."}

@@ -17,5 +17,5 @@ def one(x):
     r["clock"] = time.time() - t; r.pop("drawings", None)
     json.dump(r, open(out, "w", encoding="utf-8"), ensure_ascii=False)
     print(x["id"], "refused" if r["refused"] else "applied", str(r.get("why", ""))[:80], flush=True)
-with ThreadPoolExecutor(4) as pool: list(pool.map(one, notes))
+with ThreadPoolExecutor(6) as pool: list(pool.map(one, notes))
 print("done")

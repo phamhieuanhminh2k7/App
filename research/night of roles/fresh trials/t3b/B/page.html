@@ -15,16 +15,17 @@
 (function () {
   "use strict";
 
-  var W = 1080, H = 1920, BAND = 1740, TAU = Math.PI * 2;
+  var W = 1080, H = 1920, VIEW = 1340, TAU = Math.PI * 2;
   var IDS = ["R1", "R2", "Y1", "Y2", "C"];
   var HELMET = { R1: "#e8332c", R2: "#e8332c", Y1: "#ffd21f", Y2: "#ffd21f", C: "#ffffff" };
   var UP_X = { C: 300, R2: 440, R1: 580, Y1: 720, Y2: 860 };
   var SEAT_X = { Y2: 330, Y1: 570, R1: 790, R2: 890, C: 1040 };
   var TRUCK_OF = { Y2: "truck1", Y1: "truck1", R1: "truck2", R2: "truck2", C: "truck2" };
-  var SPOT_X = { Y2: 2890, Y1: 3240, R1: 3420, R2: 3560, C: 4440 };
+  var SPOT_X = { Y2: 3180, Y1: 3420, R1: 3530, R2: 3650, C: 4440 };
   var SLIDE = { C: 0, R2: 1, R1: 2, Y1: 3, Y2: 4 };
   var WALK = { C: 1.4, R2: 1.2, R1: 1.1, Y1: 0.9, Y2: 0.55 };
-  var AWAY = 1690;
+  var AWAY = 1690, HX = 3320;
+  var INK = "#17202e";
 
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function prog(t, a, b) { return clamp((t - a) / (b - a)); }
@@ -114,22 +115,23 @@
 
   var STARTS = [0, 4, 9, 13.5, 18, 22.5, 27.5, 32, 37, 42, 46.5, 52, 56];
 
+  // [world x at screen centre, zoom, screen y of the ground]
   function target(i, t) {
     var c;
     switch (i) {
-      case 0: return [600, 625, 0.83 + 0.03 * prog(t, 0, 4)];
-      case 1: return [580, 505, 1.35];
-      case 2: return [1080, 425, 3];
-      case 3: return [500, 700, 1];
-      case 4: return [1900, 1550, 1];
-      case 5: return [690 + truckShift(t), 880, 1];
-      case 6: return [4020, 760, 1.5];
-      case 7: return [3200, 890, 2.8];
-      case 8: return [3725, 820, 1.35];
-      case 9: return [4200, 470, 3];
-      case 10: c = person("C", t); return [c.x - 40, c.y - 130, 2.2];
-      case 11: return [4080, 760, 1.25];
-      default: return [600, 625, 0.85];
+      case 0: return [600, 0.86 + 0.02 * prog(t, 0, 4), 1190];
+      case 1: return [580, 1.55, 1520];
+      case 2: return [1080, 3, 2445];
+      case 3: return [340, 1.5, 1190];
+      case 4: return [600, 0.87, 1190];
+      case 5: return [693 + truckShift(t), 1.2, 1130];
+      case 6: return [4020, 1.65, 1200];
+      case 7: return [3380, 2.8, 1180];
+      case 8: return [3685, 1.32, 1180];
+      case 9: return [4200, 3, 2289];
+      case 10: c = person("C", t); return [c.x - 40, 2.2, 750 + (1130 - c.y) * 2.2];
+      case 11: return [4020, 1.65, 1200];
+      default: return [600, 0.87, 1190];
     }
   }
 
@@ -140,10 +142,14 @@
     var dur = i === 12 ? 1.8 : 1.3;
     if (i > 0 && t < STARTS[i] + dur) {
       var a = target(i - 1, t), u = ease(prog(t, STARTS[i], STARTS[i] + dur));
-      var s = Math.exp(lerp(Math.log(a[2]), Math.log(b[2]), u));
-      return { x: lerp(a[0], b[0], u), y: lerp(a[1], b[1], u), s: s };
+      return { x: lerp(a[0], b[0], u), s: Math.exp(lerp(Math.log(a[1]), Math.log(b[1]), u)), gy: lerp(a[2], b[2], u) };
     }
-    return { x: b[0], y: b[1], s: b[2] };
+    return { x: b[0], s: b[1], gy: b[2] };
+  }
+
+  function mapTop(t) {
+    var m = ease(prog(t, 18, 19)) * (1 - ease(prog(t, 22.5, 23.3)));
+    return lerp(1350, 380, m);
   }
 
   function rect(g, x, y, w, h, fill, line, lw) {
@@ -174,22 +180,29 @@
     g.fillStyle = color; g.fillText(s, x, y);
   }
 
-  var INK = "#17202e";
-
   function drawTown(g) {
-    rect(g, -1500, 1000, 7500, 90, "#4a5263");
-    for (var i = -1500; i < 6000; i += 160) rect(g, i, 1045, 80, 9, "#e9e4c9");
-    rect(g, -1500, 1090, 7500, 1600, "#233a37");
+    var back = ["#27315c", "#313a6b", "#2b2f58"], i, r, c;
+    for (i = -7; i < 28; i++) {
+      var x = i * 210, h = 480 + hash(i + 40) * 470;
+      rect(g, x, 1000 - h, 195, h, back[(i + 30) % 3], "#1b2245", 5);
+      rect(g, x - 6, 1000 - h - 18, 207, 22, "#1b2245");
+      for (r = 0; r < Math.floor((h - 100) / 95); r++) {
+        for (c = 0; c < 3; c++) {
+          rect(g, x + 22 + c * 58, 1000 - h + 35 + r * 95, 36, 48, hash(i * 31 + r * 7 + c) > 0.6 ? "#d9bd6a" : "#1e274e");
+        }
+      }
+    }
+    rect(g, -1800, 1000, 7800, 30, "#a9adba", INK, 4);
+    rect(g, -1800, 1030, 7800, 700, "#4a5263");
+    for (i = -1800; i < 6000; i += 160) rect(g, i, 1085, 90, 12, "#e9e4c9");
     var cols = ["#7d6aa8", "#4f8c8a", "#a8716a"];
-    for (i = 0; i < 3; i++) {
-      var x = 1350 + i * 390, h = 190 + (i % 2) * 60;
-      rect(g, x, 1000 - h, 250, h, cols[i], INK);
-      poly(g, [x - 20, 1000 - h, x + 125, 1000 - h - 110, x + 270, 1000 - h], "#38304f", INK);
-      rect(g, x + 35, 1030 - h, 65, 65, "#ffe99a", INK);
-      rect(g, x + 150, 1030 - h, 65, 65, "#ffe99a", INK);
-      rect(g, x + 95, 900, 60, 100, "#3d2b2b", INK);
-      circle(g, x + 325, 890, 55, "#2f7a4f", INK);
-      rect(g, x + 315, 935, 20, 65, "#6b4a31");
+    for (i = 0; i < 4; i++) {
+      var hx = 1350 + i * 390, hh = 300 + (i % 2) * 90;
+      rect(g, hx, 1000 - hh, 270, hh, cols[i % 3], INK);
+      poly(g, [hx - 20, 1000 - hh, hx + 135, 1000 - hh - 140, hx + 290, 1000 - hh], "#38304f", INK);
+      rect(g, hx + 35, 1040 - hh, 75, 80, "#ffe99a", INK);
+      rect(g, hx + 160, 1040 - hh, 75, 80, "#ffe99a", INK);
+      rect(g, hx + 100, 870, 75, 130, "#3d2b2b", INK);
     }
   }
 
@@ -199,8 +212,8 @@
     rect(g, 30, 630, 1170, 370, "#8b93a5");
     rect(g, 30, 600, 1140, 30, "#76503a", INK);
     rect(g, 80, 598, 100, 34, "#2a1d18");
-    poly(g, [-20, 345, 80, 250, 1120, 250, 1220, 345], "#6e2a2a", INK, 8);
-    text(g, "FIRE STATION", 600, 300, 60, "#ffe9b0");
+    poly(g, [-20, 345, 600, 40, 1220, 345], "#8a3430", INK, 8);
+    text(g, "FIRE STATION", 600, 255, 76, "#ffe9b0");
     rect(g, 390, 400, 130, 100, "#27406e", "#76503a", 8);
     rect(g, 660, 400, 130, 100, "#27406e", "#76503a", 8);
     rect(g, 1180, 630, 20, 80, "#d9dde5", INK);
@@ -267,7 +280,7 @@
     }
     rect(g, -32, top + 82, 64, torsoBot - (top + 82), coat, INK, 4);
     rect(g, -32, top + 110, 64, 10, "#f7f06a");
-    var hose = id !== "C" && ((id !== "Y1" && t >= 35 && t < 54.8) || (id === "Y1" && t >= 32 && t < 35));
+    var hose = ((id === "R1" || id === "R2") && t >= 35 && t < 54.8) || (id === "Y1" && t >= 32 && t < 35);
     var carry = id === "C" && t >= 48.8 && t < 54.8;
     var alarm = t >= 9.3 && p.loc === "upstairs" && !p.walking;
     if (p.loc === "pole") {
@@ -306,6 +319,7 @@
   }
 
   function drawBakery(g, t) {
+    rect(g, 3745, 400, 60, 130, "#8c4a32", INK, 5);
     rect(g, 3720, 540, 600, 460, "#f4c778", INK, 7);
     rect(g, 3710, 520, 620, 30, "#8c4a32", INK, 5);
     var scorched = t >= 30;
@@ -349,38 +363,41 @@
     for (var i = 0; i < 7; i++) {
       var u = (t * 0.35 + i / 7) % 1;
       circle(g, 3900 + (hash(i) - 0.5) * 180 - u * 100, 560 - u * 330, (18 + u * 45) * (0.3 + 0.7 * f),
-        "rgba(105,100,120," + (0.65 * (1 - u)).toFixed(3) + ")");
+        "rgba(150,145,165," + (0.65 * (1 - u)).toFixed(3) + ")");
     }
   }
 
   function drawHydrant(g, t) {
-    rect(g, 3110, 900, 50, 90, "#f26a1b", INK, 4);
-    rect(g, 3100, 982, 70, 18, "#c94d0e", INK, 3);
-    g.beginPath(); g.arc(3135, 900, 30, Math.PI, TAU); g.closePath();
+    var x = HX;
+    rect(g, x - 25, 900, 50, 90, "#f26a1b", INK, 4);
+    rect(g, x - 35, 982, 70, 18, "#c94d0e", INK, 3);
+    g.beginPath(); g.arc(x, 900, 30, Math.PI, TAU); g.closePath();
     g.fillStyle = "#f26a1b"; g.fill(); g.strokeStyle = INK; g.lineWidth = 4; g.stroke();
-    rect(g, 3127, 870, 16, 10, "#ffd21f", INK, 2);
-    rect(g, 3100, 920, 12, 26, "#c94d0e", INK, 3);
-    rect(g, 3158, 920, 12, 26, hoseJoined(t) ? "#ffd21f" : "#c94d0e", INK, 3);
-    if (t >= 35 && t < 36) circle(g, 3170, 933, 15 + 55 * (t - 35), "rgba(255,240,150," + (0.6 * (36 - t)).toFixed(3) + ")");
+    rect(g, x - 8, 870, 16, 10, "#ffd21f", INK, 2);
+    rect(g, x - 35, 920, 12, 26, "#c94d0e", INK, 3);
+    rect(g, x + 23, 920, 12, 26, hoseJoined(t) ? "#ffd21f" : "#c94d0e", INK, 3);
+    if (t >= 35 && t < 36) circle(g, x + 35, 933, 15 + 55 * (t - 35), "rgba(255,240,150," + (0.6 * (36 - t)).toFixed(3) + ")");
   }
 
   function drawHose(g, t) {
     if (t < 32 || t >= 54.8) return;
     var u = ease(prog(t, 33, 35));
-    var ex = lerp(3205, 3170, u), ey = lerp(928, 933, u);
-    var c = "#d8c9a0";
-    stroke(g, [ex, ey, 3200, 990, 3330, 992, 3430, 960, 3465, 912], INK, 20);
-    stroke(g, [3330, 992, 3480, 995, 3570, 960, 3605, 912], INK, 20);
-    stroke(g, [ex, ey, 3200, 990, 3330, 992, 3430, 960, 3465, 912], c, 13);
-    stroke(g, [3330, 992, 3480, 995, 3570, 960, 3605, 912], c, 13);
+    var ex = lerp(HX + 55, HX + 35, u), ey = lerp(928, 933, u);
+    var a = SPOT_X.R1, b = SPOT_X.R2;
+    var one = [ex, ey, HX + 58, 1018, a + 5, 1018, a + 45, 912];
+    var two = [a - 40, 1018, a, 1036, b + 10, 1032, b + 45, 912];
+    stroke(g, one, INK, 21);
+    stroke(g, two, INK, 21);
+    stroke(g, one, "#e6d29a", 14);
+    stroke(g, two, "#e6d29a", 14);
     circle(g, ex, ey, 10, "#ffd21f", INK, 3);
   }
 
   function drawWater(g, t) {
     if (!waterOn(t)) return;
-    [[3465, 908, 3850, 750], [3605, 908, 4010, 750]].forEach(function (a, i) {
+    [[SPOT_X.R1 + 45, 908, 4010, 750], [SPOT_X.R2 + 45, 908, 3850, 750]].forEach(function (a, i) {
       var reach = prog(t, 37.6, 38.1);
-      var cx = (a[0] + a[2]) / 2, cy = 560;
+      var cx = (a[0] + a[2]) / 2, cy = 520;
       var pts = [], k;
       for (k = 0; k <= 20; k++) {
         var u = k / 20 * reach, v = 1 - u;
@@ -426,31 +443,39 @@
   }
 
   function drawMap(g, t) {
-    rect(g, 1400, 1300, 1000, 500, "#e9dfb8", INK, 9);
-    [[1420, 1320], [1760, 1435], [2040, 1600], [1520, 1600]].forEach(function (b) {
-      rect(g, b[0], b[1], 150, 30, "#9fc58a");
+    var X = 20, Y = mapTop(t), Wm = 1040, Hm = 1730 - Y;
+    rect(g, X, Y, Wm, Hm, "#e9dfb8", INK, 9);
+    var ys = [Y + Hm * 0.21, Y + Hm * 0.51, Y + Hm * 0.81];
+    var road = Math.min(100, Hm * 0.16);
+    [[0.5, 0.33], [0.08, 0.64], [0.62, 0.64], [0.82, 0.05]].forEach(function (b) {
+      rect(g, X + Wm * b[0], Y + Hm * b[1], 150, Hm * 0.08, "#9fc58a");
     });
-    var names = ["Oak Street", "Mill Street", "River Street"], ys = [1385, 1530, 1700];
-    rect(g, 1650, 1385, 60, 315, "#8d94a3");
-    rect(g, 1400, 1745, 1000, 40, "#6fb7e8");
+    rect(g, X + 5, Y + Hm * 0.93, Wm - 10, Hm * 0.05, "#6fb7e8");
+    var vx = X + Wm * 0.3;
+    rect(g, vx - 28, ys[0], 56, ys[2] - ys[0], "#8d94a3");
+    var names = ["Oak Street", "Mill Street", "River Street"];
     for (var i = 0; i < 3; i++) {
-      rect(g, 1400, ys[i] - 30, 1000, 60, "#8d94a3");
-      text(g, names[i], 1880, ys[i], 42, "#ffffff");
+      rect(g, X + 5, ys[i] - road / 2, Wm - 10, road, "#8d94a3");
+      text(g, names[i], X + Wm * 0.52, ys[i], 46, "#ffffff");
     }
-    rect(g, 1460, 1315, 90, 50, "#df2f2a", INK, 4);
-    poly(g, [1452, 1315, 1505, 1295, 1558, 1315], "#6e2a2a", INK, 3);
-    var route = [1505, 1385, 1680, 1385, 1680, 1530, 2200, 1530];
-    var len = [175, 145, 520], total = 840;
+    rect(g, X + 30, ys[0] - 55, 90, 45, "#df2f2a", INK, 4);
+    poly(g, [X + 22, ys[0] - 55, X + 75, ys[0] - 74, X + 128, ys[0] - 55], "#6e2a2a", INK, 3);
+    var route = [[X + Wm * 0.12, ys[0]], [vx, ys[0]], [vx, ys[1]], [X + Wm * 0.75, ys[1]]];
+    var len = [], total = 0, k;
+    for (k = 0; k < 3; k++) {
+      len.push(Math.abs(route[k + 1][0] - route[k][0]) + Math.abs(route[k + 1][1] - route[k][1]));
+      total += len[k];
+    }
     function at(d) {
-      var k = 0;
-      while (k < 2 && d > len[k]) { d -= len[k]; k++; }
-      var u = clamp(d / len[k]);
-      return [lerp(route[k * 2], route[k * 2 + 2], u), lerp(route[k * 2 + 1], route[k * 2 + 3], u)];
+      var n = 0;
+      while (n < 2 && d > len[n]) { d -= len[n]; n++; }
+      var u = clamp(d / len[n]);
+      return [lerp(route[n][0], route[n + 1][0], u), lerp(route[n][1], route[n + 1][1], u)];
     }
     var q = prog(t, 19.3, 21.8) * total;
     for (var d = 0; d < q && t < 56; d += 36) {
       var p = at(d);
-      circle(g, p[0], p[1], 9, "#e8332c");
+      circle(g, p[0], p[1], 10, "#e8332c", "#ffffff", 3);
     }
     var shift = truckShift(t) / AWAY;
     [0, 1].forEach(function (n) {
@@ -459,12 +484,13 @@
       rect(g, x - 28, m[1] - 18, 56, 36, "#df2f2a", "#ffffff", 4);
     });
     if (t >= 19.5) {
-      rect(g, 2180, 1440, 100, 60, "#f4c778", INK, 4);
-      text(g, "Bakery", 2230, 1470, 27, INK);
+      var bx = X + Wm * 0.82, by = ys[1];
+      rect(g, bx - 70, by - 36, 140, 72, "#f4c778", INK, 4);
+      text(g, "Bakery", bx, by, 36, INK);
       if (t < 54.6) {
         var z = 1 + 0.12 * Math.sin(t * 8);
-        flame(g, 2320, 1500, 60 * z, 95 * z, "#e8431f", 0);
-        flame(g, 2320, 1500, 32 * z, 55 * z, "#ffd21f", 0);
+        flame(g, bx + 115, by + 36, 64 * z, 105 * z, "#e8431f", 0);
+        flame(g, bx + 115, by + 36, 34 * z, 60 * z, "#ffd21f", 0);
       }
     }
   }
@@ -478,20 +504,20 @@
     for (var i = 0; i < 70; i++) {
       circle(g, hash(i) * W, hash(i + 100) * 900, 2 + hash(i + 200) * 3 + Math.sin(t * 2 + i) * 0.7, "#fff6c9");
     }
-    circle(g, 150, 230, 70, "#fff1b8");
-    circle(g, 180, 210, 62, "#14204a");
+    circle(g, 150, 190, 70, "#fff1b8");
+    circle(g, 180, 170, 62, "#14204a");
   }
 
   window.render = function (g, t) {
     var cam = camera(t), D = truckShift(t);
     g.save();
     drawSky(g, t);
-    g.beginPath(); g.rect(0, 0, W, BAND); g.clip();
-    g.translate(540, 900);
+    g.save();
+    g.beginPath(); g.rect(0, 0, W, VIEW); g.clip();
+    g.translate(540, cam.gy);
     g.scale(cam.s, cam.s);
-    g.translate(-cam.x, -cam.y);
+    g.translate(-cam.x, -1000);
     drawTown(g);
-    drawMap(g, t);
     drawStation(g, t);
     drawBakery(g, t);
     drawFire(g, t, fireSize(t));
@@ -505,8 +531,8 @@
     drawCat(g, t);
     g.restore();
 
-    g.save();
-    rect(g, 0, BAND, W, H - BAND, "#0b1026");
+    rect(g, 0, VIEW, W, H - VIEW, "#0b1026");
+    drawMap(g, t);
     rect(g, 790, 40, 260, 110, "#111a30", "#ffffff", 6);
     text(g, clockText(t), 920, 98, 68, "#8cffb0");
     g.restore();
@@ -514,23 +540,23 @@
 
   window.report = function (t) {
     var cam = camera(t), D = truckShift(t), f = fireSize(t), boxes = {}, crew = {};
+    var limit = Math.min(VIEW, mapTop(t));
     function add(name, x, y, w, h) {
-      var x0 = (x - cam.x) * cam.s + 540, y0 = (y - cam.y) * cam.s + 900;
+      var x0 = (x - cam.x) * cam.s + 540, y0 = (y - 1000) * cam.s + cam.gy;
       var x1 = x0 + w * cam.s, y1 = y0 + h * cam.s;
       x0 = Math.max(0, x0); y0 = Math.max(0, y0);
-      x1 = Math.min(W, x1); y1 = Math.min(BAND, y1);
+      x1 = Math.min(W, x1); y1 = Math.min(limit, y1);
       if (x1 - x0 > 1 && y1 - y0 > 1) boxes[name] = [x0, y0, x1 - x0, y1 - y0];
     }
-    add("station", 0, 250, 1200, 750);
+    add("station", 0, 40, 1200, 960);
     add("truck1", 260 + D, 780, 400, 220);
     add("truck2", 720 + D, 780, 400, 220);
     add("pole", 115, 325, 30, 675);
     add("lamp", 1040, 380, 80, 90);
-    add("map", 1400, 1300, 1000, 500);
     add("bakery", 3710, 520, 620, 480);
     if (f > 0) add("fire", 3780, 800 - 240 * f, 300, 240 * f);
-    add("hydrant", 3100, 870, 70, 130);
-    if (t >= 32 && t < 54.8) add("hose", 3170, 900, 450, 100);
+    add("hydrant", HX - 35, 870, 70, 130);
+    if (t >= 32 && t < 54.8) add("hose", HX + 35, 908, SPOT_X.R2 + 45 - HX - 35, 138);
     var c = catState(t);
     add("cat", c.x - c.w / 2, c.y - c.h, c.w, c.h);
     IDS.forEach(function (id) {
@@ -538,6 +564,7 @@
       add(id, p.x - p.w / 2, p.y - p.h, p.w, p.h);
       crew[id] = p.loc;
     });
+    boxes.map = [20, mapTop(t), 1040, 1730 - mapTop(t)];
     return {
       boxes: boxes,
       crew: crew,

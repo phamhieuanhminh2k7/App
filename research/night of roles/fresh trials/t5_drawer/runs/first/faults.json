@@ -1,0 +1,15 @@
+{
+ "diver": [],
+ "tank": [],
+ "depthchart": [],
+ "reefmap": [],
+ "divecomputer": [],
+ "rulecard": [
+  {
+   "kind": "TEXTCUT",
+   "where": "s=0.50",
+   "what": "'Low on air' reaches outside the slot ([678, 812, 1118, 876])",
+   "inputs": "B"
+  }
+ ]
+}

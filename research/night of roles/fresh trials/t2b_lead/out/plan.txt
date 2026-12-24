@@ -1,0 +1,21 @@
+whole: a yes costs a day
+hero: tomorrow w40
+carrier: the yes tag | returns 46 | turns to no 52 | returns as a real yes 85
+turns: 0 costs pile up | 30 the question | 53 the trick | 62 the new habit
+fact: a week = 7 days
+pop_tags 0 6 | w4 | tags=yes@4,yes@5,yes@6; owns=4; in=cut | yes tags crowd his head
+tick_list 7 13 | w13 | items=favour@8,meeting@10,quick call@13; owns=8,10,12-13; in=whip | each box ticks as said
+talk 14 17 | w17 | in=cut | 
+counting_card 18 23 | w23 | from=7@19; to=0@23; label=days left; bar=red; in=cut | the week is eaten to zero
+still_place 24 29 | w29 | object=desk-with-computer; slant=29; in=blur | dim desks, work at midnight
+one_object 30 36 | w36 | object=standing-man; act=rise@32; word=question; owns=36; in=whip | the friend arrives
+big_word 37 41 | w40 | word=tomorrow; owns=40; in=cut | tomorrow fills the page
+pop_tags 42 46 | w46 | tags=yes?@46; owns=46; in=cut | the yes returns, now doubted
+word_behind 47 52 | w52 | word=no; owns=52; in=flash | giant no; "almost always" stays readable
+big_word 53 56 | w56 | word=empty; owns=56; in=blur | one word, bare page
+punch_in 57 61 | w61 | in=cut | 
+flow_drawing 62 69 | w66 | nodes=request@64,one day@66,answer@69; owns=65-66,69; in=whip | a day stands before the answer
+one_object 70 75 | w70 | object=pile-of-paper; act=shrink@74; word=half; owns=70; in=cut | pile sinks, never vanishes
+pop_tags 76 81 | w81 | tags=honest no@81; owns=80-81; in=cut | one calm tag
+word_behind 82 85 | w85 | word=yes; owns=85; in=cut | giant yes answers the no, still
+missing: no calendar or week object for 23 and 53; no shrink that stops at exactly half for 70; no tag that changes from yes to no in place; no sheet of the kind

@@ -1,0 +1,1 @@
+{"changes": [{"kind": "energy", "items": ["i1", "i2", "i9", "i10"], "how": "livelier", "amount": "much", "when": "whole", "word": null, "old": null, "text": null}], "assumed": "The note's 'this whole part' was taken to mean everything on screen at second 19."}

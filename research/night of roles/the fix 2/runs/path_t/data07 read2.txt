@@ -1,0 +1,1 @@
+{"changes": [ {"kind": "size", "items": ["i7"], "how": "smaller", "amount": "little", "when": "whole", "word": null, "old": null, "text": null} ], "assumed": "The heading is too low and overlaps the chart, so the user likely wants it to take less height, since moving it up further has no room."}

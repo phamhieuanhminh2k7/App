@@ -1,0 +1,1 @@
+{"changes": [{"kind": "energy", "items": ["i1", "i9", "i10"], "how": "livelier", "amount": "normal", "when": "whole", "word": null, "old": null, "text": null}], "assumed": "The user means the map and the two coloured countries on screen at 19 seconds, not every item in the video."}
