@@ -21,6 +21,33 @@ class Broke(RuntimeError):
     def __init__(self, why, final=False): super().__init__(why); self.final = final
 class Refused(ValueError): pass
 class Paused(RuntimeError): """the ceiling is reached: the work stops at this place and keeps what it has"""
+# AN AGENT THAT WORKS ONLY WHEN THE LEADER NAMES IT (its skill says named_in: the resource that holds the leader's plan, one it reads).
+# The plan, as the engine reads it without a model, is a table: one line for each moment and agent.
+#     | moment | agent | lines |
+#     | 3      | reader | the key word is "leaks" |
+# The outer bars may be left out; a line of ---- and the heading line are passed over; further bars belong to the lines. moment: any short name
+# ("3" and "Moment 3" are one). agent: its name or its id. Several rows of one moment and agent are one. A row with no lines (or "none") names nobody.
+# Not named: it is not called, its things say "not needed" (so who reads them does not wait), it shows as "not used". Named: engine/flow_work.py
+# calls it once for each moment, side by side, with only that moment's lines.
+def plan_rows(text):
+    """-> [(moment, agent, lines)], or None when there is no such table in the text at all"""
+    out, found = [], False
+    for l in str(text or "").splitlines():
+        l = l.strip()
+        if l.count("|") < 2: continue
+        C = [c.strip() for c in l.removeprefix("|").removesuffix("|").split("|", 2)] + [""]
+        if len(C) < 3 or all(not c.strip("-: ") for c in C): continue
+        found = True
+        if C[0].lower() == "moment" or C[2].strip(" .-|").lower() in ("", "none"): continue
+        out.append((re.sub(r"(?i)^moment[ :]*", "", C[0]), C[1], C[2].strip()))
+    return out if found or is_none(text) else None                              # "none" is a plan that names nobody
+def plain_agent(t): return re.sub(r"[^a-z0-9]", "", str(t).lower())
+def moments_for(rows, a):
+    """-> {moment: [lines]} of the rows that name this agent, in the order of the plan"""
+    out, me = {}, {plain_agent(a["id"]), plain_agent(a["name"])}
+    for m, who, line in rows or []:
+        if plain_agent(who) in me: out.setdefault(m, []).append(line)
+    return out
 REACH = {"video": "", "when": "when", "fits": "option", "always": "always"}    # how far his note reaches -> the reach of the rule it becomes
 QUESTIONS = 2                                                                 # what one step may ask him, counted like the requests
 def pure(old, new):
@@ -29,9 +56,9 @@ def pure(old, new):
     L = iter([l.strip() for l in new["text"].splitlines()]); return all(any(x == y for y in L) for x in (l.strip() for l in old["text"].splitlines()) if x) and set(old.get("files") or []) <= set(new.get("files") or [])
 def clock(t): t = float(t); return f"{int(t // 60)}:{int(t % 60):02d}"
 
-def content(text="", files=(), data=None, none=False):
-    """what one version of a resource holds"""
-    return {"text": str(text or ""), "files": [str(f).replace("\\", "/") for f in files], **({"data": data} if data is not None else {}), **({"none": True} if none else {})}
+def content(text="", files=(), data=None, none=False, unused=False):
+    """what one version of a resource holds. unused: nothing, because the leader's plan did not name who makes it"""
+    return {"text": str(text or ""), "files": [str(f).replace("\\", "/") for f in files], **({"data": data} if data is not None else {}), **({"none": True} if none or unused else {}), **({"unused": True} if unused else {})}
 def is_none(text):
     """a list that asks for nothing: it says "none" or "nothing" and no line asks for a thing. Headings, a setting like "- colour: Rose", and plain words after a bare "none" ask for nothing"""
     L = [(l.strip(), re.sub(r"^[\s>*•-]+", "", l).strip()) for l in str(text or "").splitlines()]; L = [(raw, l) for raw, l in L if l and not raw.startswith("#")]
@@ -201,7 +228,7 @@ class FlowRun:
             E, whole = self.usually(); pick = lambda x, *K: {k: x[k] for k in K}
             return json.loads(json.dumps({"state": "finished" if self.d.get("old") else self.r["state"], "credits": round(sum(s["credits"] for s in self.S.values())), "parked": self.r["parked"], "word": self.r["word"], "off": self.r["off"], "expected": whole, "hold": self.held(),
                     "requests": [pick(x, "id", "step", "on", "to", "kind", "text", "offer", "state", "answer", "v", "at") for x in self.r["requests"]], "questions": [pick(x, "id", "step", "name", "text", "choices", "guess", "state", "answer", "at") for x in self.r["questions"]], "resources": {i: {"state": r["state"], "v": r["v"], "notes": r["notes"]} for i, r in self.R.items()},
-                    "steps": {k: {**{x: s[x] for x in ("state", "mode", "now", "progress", "error")}, **{x: s[x] for x in ("said", "refused") if s.get(x)}, "credits": round(s["credits"]), "seconds": round(s["seconds"] + (time.time() - s["t0"] if s["state"] == "working" and s.get("t0") else 0)), "waits": s.get("waits"), "over": s.get("over") or "", "expected": E.get(k)} for k, s in self.S.items()},
+                    "steps": {k: {**{x: s[x] for x in ("state", "mode", "now", "progress", "error")}, **{x: s[x] for x in ("said", "refused", "unused") if s.get(x)}, "credits": round(s["credits"]), "seconds": round(s["seconds"] + (time.time() - s["t0"] if s["state"] == "working" and s.get("t0") else 0)), "waits": s.get("waits"), "over": s.get("over") or "", "expected": E.get(k)} for k, s in self.S.items()},
                     "notes": [{"reach": "video", "when": "", **{k: v for k, v in x.items() if k not in ("reason", "from", "yes")}} for x in self.r["notes"]], "back": (self.r["backs"] or [None])[0], "says": [{k: x.get(k) for k in ("id", "who", "text", "ask", "done", "at")} for x in self.r["says"]], **({"wrong": self.wrong} if self.wrong else {})}))
     def tell(self, now=False):
         """at most about three times a second; the last state always goes out"""
@@ -363,6 +390,7 @@ class FlowRun:
             if on not in self.R: raise Refused("click what your note is about: a resource, an agent or a moment on the timeline")
             if self.loose(on): raise Refused(f"{self.Q[on]['name']} is yours: give another one instead of a note")
             if not self.R[on]["v"]: raise Refused(f"{self.Q[on]['name']} is not made yet, so there is nothing to change")
+            if self.S["{}.{}".format(*self.maker_of[on])].get("unused"): raise Refused(f"{self.A[self.maker_of[on][0]]['name']} is not used in this video, so a note to it changes nothing. Write it on the plan that names who works")
             about, on = on, self.source(on); r, (i, n) = self.R[on], self.maker_of[on]; k = f"{i}.{n}"
             if pieces and len(P := self.pieces(k)) > 1:
                 from flow_work import address, list_of
@@ -566,7 +594,7 @@ class FlowRun:
         try: src = self.source(on, True)
         except Refused: return self.close(q, "no", f"{name} is made by code, which cannot read a request")
         to = "{}.{}".format(*self.maker_of[src]); q.update(to=to, src=src)
-        if to in self.r["asleep"] or not self.R[src]["v"] or self.S[to]["state"] == "left": return self.close(q, "no", "nobody is there to make it")
+        if to in self.r["asleep"] or not self.R[src]["v"] or self.S[to]["state"] == "left" or self.S[to].get("unused"): return self.close(q, "no", "nobody is there to make it")
         self.S[to]["pend"] = more(self.S[to].get("pend"), {"requests": [q["id"]]})
         for g in self.way(src, on) if kind == "change" else ():
             if self.R[g]["state"] == "ready": self.R[g]["state"] = "check"
@@ -683,6 +711,8 @@ class FlowRun:
         notes = [x for x in pend.get("notes") or [] if x["on"] in gives]; mode = "note" if notes else "request" if asked and made else "adjust" if s["state"] in ("check", "done", "left") and made else ""
         passed = a["id"] in self.r["off"] and a["finds"] and not notes and not pend.get("again") and not asked      # a reviewer that has switched itself off
         if passed and mode == "": self.pass_over(k, a, n, used); return True
+        if not asked and self.not_named(a, n, used): self.leave_unused(k, a, used, notes); return True
+        s.pop("unused", None)
         if mode == "adjust" and (passed or not any(pend.get(x) for x in ("problems", "missing", "left", "answers", "decided", "follow", "leave", "resume")) and set(had) == set(used) and not any(self.moved(x, had[x]) for x in used)):
             s.update(state="done", mode="")
             for g in gives:
@@ -706,6 +736,26 @@ class FlowRun:
                 if r["state"] == "approval": r["wait"] = True
                 r.update(was=r["state"] if r["state"] != "making" else r.get("was"), state="making", by=k)
         threading.Thread(target=self.work, args=(k, job), daemon=True).start(); return False
+    def not_named(self, a, n, used):
+        """does the leader's plan leave this step out? Also: does it only read what such a step left empty (a reviewer of an agent nobody named)?"""
+        p = a.get("named_in")
+        if p in used:
+            c = self.load_content(p, used[p]) or content(none=True); rows = [] if c.get("none") else plan_rows(c["text"])
+            if rows is not None and not moments_for(rows, a): return True      # no table at all: it starts, and says so (flow_work.py)
+        C = [self.load_content(x, used[x]) or {} for x in FS.reads_of(a, n) if x in used]
+        return bool(C) and all(c.get("none") for c in C) and any(c.get("unused") for c in C)
+    def leave_unused(self, k, a, used, notes):
+        """not called, so it costs nothing: its things say "not needed", and who reads them goes on"""
+        s = self.S[k]
+        for g in self.gives(k):
+            r = self.R[g]; c = content(f"(not needed: the plan did not name {a['name']} in this video)", unused=True)
+            if not r["v"] or self.load_content(g, r["v"]) != c: self.store(g, c)
+            r["state"] = "ready"; r.pop("wait", None); r.pop("after_note", None); self.answered("approve", g)
+        if notes:
+            for x in self.r["notes"]:
+                if x["id"] in [y["id"] for y in notes]: x["open"] = False
+            self.say("Video", f"{a['name']} is not used in this video, so your note to it changes nothing.")
+        s.update(state="done", mode="", used=used, ran=True, unused=True, now="", progress=0, error=""); s.pop("said", None); self.back_done(a["id"])
     def pass_over(self, k, a, n, used):
         """a reviewer that found nothing for so long does not look at this video: free, and who reads it is told"""
         job = Job(self, a, n, "", used, {}, 1); f = getattr(self.maker, "by_code", None); made = f(job) if f else {}; s = self.S[k]
@@ -805,6 +855,11 @@ class FlowRun:
             for g, t in asks: self.answered("approve", g); self.say(job.agent["name"], t, {"kind": "approve", "resource": g})
             s["mode"] = ""
             if out.get("tell") and not any(x["text"] == out["tell"] for x in self.r["says"]): self.say(job.agent["name"], out["tell"], news="told")
+            for g in new:
+                named = [b for b in self.skill["agents"] if b.get("named_in") == g]
+                if named:
+                    every = {plain_agent(y) for b in self.skill["agents"] for y in (b["id"], b["name"])}; odd = list(dict.fromkeys(w for _, w, _ in plan_rows(out[g].get("text")) or [] if plain_agent(w) not in every))
+                    if odd: self.say("Video", f"{self.Q[g]['name']} names {', '.join(odd[:8])}, which is no agent of this project, so nobody does those lines.")
             if job.requests: self.fulfil(k, job, new, grew, " ".join(str(out.get("reply") or "").split())[:1500], said)
             for d in self.downstream([g for g in new if g not in grew]) if job.follow or job.decided else (): self.S[d]["state"] == "done" and self.recheck(d)
             for x in out.get("asks") or []: self.question(k, x)
@@ -828,7 +883,7 @@ class FlowRun:
         return next((i for x, i in L if x == n), None) or next((i for x, i in L if n and len(n) > 3 and (x.startswith(n) or n.startswith(x))), None)
     def steps_for(self, i, p):
         """which steps of an agent a fault goes to: the one that gives the thing the reviewer names, else every step that can read it, in their order"""
-        K = [f"{i}.{n}" for n in range(len(self.A[i]["steps"]))]; K = [k for k in K if k not in self.r["asleep"] and any(self.R[g]["v"] for g in self.gives(k))]; H = [k for k in K if self.hears(k, True)]; g = self.thing(K, p); k = g and "{}.{}".format(*self.maker_of[g])
+        K = [f"{i}.{n}" for n in range(len(self.A[i]["steps"]))]; K = [k for k in K if k not in self.r["asleep"] and not self.S[k].get("unused") and any(self.R[g]["v"] for g in self.gives(k))]; H = [k for k in K if self.hears(k, True)]; g = self.thing(K, p); k = g and "{}.{}".format(*self.maker_of[g])
         if k and k not in H: a = self.step(k)["after"]; k = "{}.{}".format(*self.maker_of[a]) if a in self.maker_of else None      # code made it from what was approved before
         return [k] if k in H else H
     def thing(self, K, p):
@@ -842,7 +897,7 @@ class FlowRun:
         may = self.may_get_back(a) if a["finds"] == "send_back" else []; send, over, rest, code, his, lost = {}, [], [], [], [], []
         for x in issues:
             i = self.who(x.get("agent"), may)
-            if not i or not any(self.R[g]["v"] for s in self.A[i]["steps"] for g in s["gives"] if g in self.R): rest.append(x); continue
+            if not i or not any(self.R[g]["v"] and not self.S[f"{i}.{n}"].get("unused") for n, s in enumerate(self.A[i]["steps"]) for g in s["gives"] if g in self.R): rest.append(x); continue
             to = self.steps_for(i, x)
             if not to: code.append((i, x)); continue
             to, all_ = self.not_his(to, x), to

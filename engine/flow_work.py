@@ -2,6 +2,8 @@
 # that are models: one good model (one small Claude Code, engine/crew.py Worker), and a crew (the same small job given out by a rule: one
 # subagent per given file, or per part). The third kind, a tool, is code: engine/flow_tools.py, where also the code around an agent lives
 # (what it is given, what runs before it, what looks at its answer).
+# An agent with named_in (engine/flow.py plan_rows) works like a crew whose pieces are the moments the leader's plan names it for.
+# A call that answers once with text and has no tools may be the STRIPPED one (lean, as tools/role_run.py does it: engine/crew.py Worker).
 # An agent that gives a "change" works on the video itself with the tools edit and look; its log is written by code from what it did.
 # An agent that was stopped or broke in the middle of its edits is told what of them is in the video when it starts again. (Taking them back would throw
 # paid work away, and is not safe: several agents and the owner change the same video at the same time, and may have hung their things on these.)
@@ -9,8 +11,9 @@
 import os, re, sys, io, json, glob, time, types, difflib, threading, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.dirname(HERE); sys.path.insert(0, HERE)
 import safe, diary, flow_skill as FS
-from flow import Broke, Stopped, Paused, content, clock, own_words
+from flow import Broke, Stopped, Paused, content, clock, own_words, plan_rows, moments_for
 ROOM = threading.Semaphore(4)                                                 # models at the same time on this PC (each takes about 300 MB)
+SHARED_PAYS = (2000, 3)                                                     # a shared part is kept for the others only when it is this many letters (about 512 tokens, the least Haiku keeps) and this many calls read it: writing it costs double, reading a tenth
 BY_CODE = ("change", "log", "video", "sound")                                 # kinds an agent never writes as text
 MARK = re.compile(r"^\s*=== ?([a-z][a-z0-9_]*)( ?: ?change)? ?===\s*$", re.M)
 FRAME = ("\n\n---\nYou are the agent \"{name}\" of the workflow \"{skill}\", one step of making a video. The text above is your own skill: it was written with the owner and is your instructions. "
@@ -45,6 +48,7 @@ def own_things(a, skip=()):
             if t: out.append(f"{what}: {x['name']}\n" + "\n\n-----\n\n".join(t))
     return out
 def told(q, c):
+    if c.get("unused"): return f"{q['name'].upper()}\n(not needed in this video)"
     if c.get("none"): return f"{q['name'].upper()}\n(none: the owner said to go without it, or nothing was asked for)"
     t = c["text"].strip(); F = c.get("files") or []
     return f"{q['name'].upper()}" + (f" ({q['about']})" if q.get("about") else "") + "\n" + (t or "(no words)") + (("\nFiles: " + ", ".join(F)) if F and q["kind"] in ("video", "sound") else "")
@@ -313,6 +317,7 @@ class StandIn:
     """answers from the file of FLOW_STAND_IN: {"<agent>.<n>[:note|:adjust|:again]" or "<agent>": answer or [answers one after the other]}; an answer is a text, or
     {"text", "edit": [calls], "fail": why, "cost": dollars it takes beside the cent every answer takes}. What the file does not name is made up from the names of the things it gives"""
     used = {}
+    made = []                                                                  # every conversation a free check opened: (step, what it would have been started with)
     def __init__(self, job, spec, piece=""): self.job, self.spec, self.worth, self.use, self.piece = job, spec, 0.0, {}, piece
     def ask(self, text, pics=()):
         job = self.job; t0 = time.time(); self.worth += 0.01; stop = float(os.environ.get("FLOW_STAND_IN_WAIT") or 0)
@@ -362,7 +367,7 @@ class Maker:
             return t["fn"](job, self)
         T.unknown(job)
         if any(job.run.Q[g]["kind"] == "sound" for g in job.gives if g in job.run.Q): raise Broke("a sound is never made by a model: let the Voice maker give it, or a resource of the skill", True)
-        return self.crew(job) if a["kind"] == "crew" else self.one(job)
+        return self.crew(job) if a["kind"] == "crew" or a.get("named_in") in job.used else self.one(job)
     def hears(self, a, n, Q, faults=False):
         """can words change what this step gives? faults: a reviewer's words, which no tool reads"""
         import flow_tools as T
@@ -372,8 +377,8 @@ class Maker:
     def pieces(self, run, k):
         """the pieces a crew's step gave out, as they were when it worked; [] when it is no crew, or code put its work together"""
         a, n = run.split(k); s = run.S.get(k) or {}
-        if a["kind"] != "crew" or a["steps"][n].get("tool") or a["tool"]: return []
-        used = s.get("used") or {x: run.R[x]["v"] for x in run.needs(k)}; mark = json.dumps([used, a["crew"], a["reads"]], sort_keys=True, default=str); had = self.parts.get((run.folder, k))
+        if a["kind"] != "crew" and not a.get("named_in") or a["steps"][n].get("tool") or a["tool"]: return []
+        used = s.get("used") or {x: run.R[x]["v"] for x in run.needs(k)}; mark = json.dumps([used, a["crew"], a["reads"], a.get("named_in")], sort_keys=True, default=str); had = self.parts.get((run.folder, k))
         if not had or had[0] != mark: j = types.SimpleNamespace(run=run, agent=a, used=used, reads=FS.reads_of(a, n), read=lambda x: run.load_content(x, used.get(x) or 0) or content(none=True)); had = self.parts[(run.folder, k)] = (mark, names_of(self.units(j)))
         return had[1]
     def fake(self, job):
@@ -476,10 +481,13 @@ class Maker:
                 if job.mode and old and k != "video" and (old.get("data") or {}).get("edits") == n: out.pop(g)      # it changed nothing this time
         return out
     # ---------- one model ----------
-    def worker(self, job, tools, turns=None, prompt=None, who=None, piece=""):
+    def lean(self, a, tools):
+        """is this agent's call the stripped one? Never with tools. answers_once says it; not said: a member of a crew (or a named moment) on Haiku"""
+        v = a.get("answers_once")
+        return not tools and (bool(v) if v is not None else a["model"] == "haiku" and (a["kind"] == "crew" or bool(a.get("named_in"))))
+    def worker(self, job, tools, turns=None, prompt=None, who=None, piece="", cache=False):
         """-> a conversation with a model; the run can end it at once"""
         a = job.agent; job.check(); at = {"job": job, "w": None}                # it may go on in the agent's next step: then that one is told, and pays
-        if self.spec is not None: return StandIn(job, self.spec, piece)
         def heard(o):
             job = at["job"]
             if at["w"] is not None: self.settle(job, at["w"])                  # paid message by message: what it had used is counted also when it is stopped, and is in the file when the app dies
@@ -490,6 +498,8 @@ class Maker:
                     try: job.tell(in_words(c["name"], c.get("input") or {}) or "Works")
                     except Stopped: return
         d = {"id": a["id"], "title": a["name"], "model": a["model"] or "sonnet", "effort": a.get("effort") or "high", "tools": tools, "turns": turns or (60 if "edit" in tools else 12), "prompt": prompt or system(a, job.run.d.get("skill"), notes_here(job.run))}
+        if self.lean(a, tools): d.update(lean=True, cache=cache, effort="low" if d["model"] == "haiku" else d["effort"])
+        if self.spec is not None: s = StandIn(job, self.spec, piece); s.d = d; StandIn.made.append((job.key, d)); return s
         w = at["w"] = self.host.worker(who or f"Flow {json.dumps([job.run.name, a['id'], *([piece] if piece else [])], ensure_ascii=False)}", d, heard); w.at = at; return w
     def settle(self, job, w):
         """what it used since it was last asked goes to the step"""
@@ -577,7 +587,13 @@ class Maker:
     def units(self, job):
         """who gets what, by the crew's rule: one subagent per given file, per part, line or row of a text, or per whatever the rule names, when the headings of a text name it too
         -> [(name, text, files)]. job.shared: what everybody gets; job.why: what of the rule could not be followed, in plain words"""
-        a, Q = job.agent, job.run.Q; crew = a["crew"] or {}; rule = f"{crew.get('rule', '')} {crew.get('size', '')}".lower(); C = [(x, job.read(x)) for x in job.used]; F = [(x, f) for x, c in C if x in job.reads for f in c.get("files") or []]; holds = {x for x, _ in F}; why = []
+        a, Q = job.agent, job.run.Q; p = a.get("named_in")
+        if p in job.used:                                                      # one for each moment the leader's plan names it for, with that moment's lines only
+            c = job.read(p); rows = [] if c.get("none") else plan_rows(c["text"])
+            if rows is None: raise Broke(f"{Q[p]['name']} has no table of moment | agent | lines, so I cannot tell whether I am named", True)
+            job.shared = "\n\n".join(told(Q[x], job.read(x)) for x in job.used if x != p and (job.read(x)["text"].strip() or job.read(x).get("files"))); job.why = ""
+            return [(f"moment {m}", f"## Moment {m}\nTHE PLAN'S LINES FOR YOU AT THIS MOMENT\n" + "\n".join(f"- {l}" for l in L), []) for m, L in moments_for(rows, a).items()]
+        crew = a["crew"] or {}; rule = f"{crew.get('rule', '')} {crew.get('size', '')}".lower(); C = [(x, job.read(x)) for x in job.used]; F = [(x, f) for x, c in C if x in job.reads for f in c.get("files") or []]; holds = {x for x, _ in F}; why = []
         W = [(x, c) for x, c in C if x not in holds and (c["text"].strip() or c.get("files"))]; cuts = [(x, c["text"].strip()) for x, c in W if x in job.reads and not c.get("none") and c["text"].strip()]; n, word = unit_of(rule); stem = word[:-1] if word.endswith("s") and len(word) > 3 else word
         def everybody(skip=(), files=False): return "\n\n".join(told(Q[x], c) for x, c in (C if files else W) if x not in skip and (c["text"].strip() or c.get("files")))
         job.shared, job.why = "", ""
@@ -640,6 +656,13 @@ class Maker:
             H = run.d.setdefault("half", {}); old = H.get(job.key) or {}; old = {"keys": old} if isinstance(old, list) else old; half = set(old.get("keys") or []) if job.resume or old.get("what") == what else set(); H[job.key] = {"what": what, "keys": sorted(half)}; round_ = H[job.key]["keys"]
         full = lambda had: had is not None and all(g in had for g in G) and bool(G or had.get("_done"))
         besides = {"asks": [], "reply": "", "used": {}}
+        common = "\n\n".join(own_things(a) + ([shared] if shared else []))      # the same for every one of the crew: it stands in the system part, so it is paid once
+        prompt = system(a, run.d.get("skill"), notes_here(run)) + ("\n\n## What every one of this crew gets\n" + common if common else "")
+        if common:
+            d = os.path.join(run.folder, "flow", "asked"); os.makedirs(d, exist_ok=True)      # beside what each was asked, for his eyes
+            with open(os.path.join(d, f"system {job.key}.txt"), "w", encoding="utf-8") as h: h.write(prompt)
+        named = a.get("named_in") in job.used
+        cache = self.lean(a, tools) and len(prompt) >= SHARED_PAYS[0] and len(todo) >= SHARED_PAYS[1]
         def do(u, j):
             k = key(u, j); had = kept.get(k)
             if full(had) and k in half: out[k] = had; done[0] += 1; return
@@ -652,13 +675,13 @@ class Maker:
             try:
                 with room, safe.working_for(job):
                     if asked: return                                           # one of them asks: the others that have not begun wait with it
-                    job.room(); w = self.worker(job, tools, turns=None if edits else 8, piece=piece if edits else ""); x = StepOf(job, None if anew(job) else had); pics = list(eyes) + (T.pictures(u[2], job) if u[2] and self.spec is None else []); mine = {g: t for g, t in (had or {}).items() if not g.startswith("_") and not anew(job)}
+                    job.room(); w = self.worker(job, tools, turns=None if edits else 8, piece=piece if edits else "", prompt=prompt, cache=cache); x = StepOf(job, None if anew(job) else had); pics = list(eyes) + (T.pictures(u[2], job) if u[2] and self.spec is None else []); mine = {g: t for g, t in (had or {}).items() if not g.startswith("_") and not anew(job)}
                     for_it = [p for p, w in faults if w is None or id(u) in w]; its_notes = [x for x, w in notes if not x.get("pieces") or w is None or id(u) in w]; loose = any(p.get("pieces") in (None, "all") for p in for_it)
-                    body = "\n\n".join(own_things(a) + ([shared] if shared else []) + decided(job) + standing(job) + [u[1]] + ([T.seen_words(u[2])] if u[2] and self.spec is None else [])
+                    body = "\n\n".join(decided(job) + standing(job) + [u[1]] + ([T.seen_words(u[2])] if u[2] and self.spec is None else [])
                         + ([f"YOUR EARLIER WORK\n" + "\n".join(f"=== {g} ===\n{t}" for g, t in mine.items())] if mine else []) + ([f"THE OWNER'S NOTE (it may not touch your part: then nothing changes)\n" + "\n".join("- " + n["text"] for n in its_notes)] if its_notes else [])
                         + [h for h in [self.half_told(job, piece)] if edits and h]
                         + (["A REVIEWER SENT YOUR WORK BACK" + (" (it may not be about your part: then nothing changes)" if loose else ". CORRECT EXACTLY THESE") + "\n" + "\n".join("- " + (f"at {p['at']} s: " if p.get("at") is not None else "") + str(p["problem"]) + " " + str(p.get("fix") or "") for p in for_it)] if for_it else []) + ([unmended(job)] if job.left and not anew(job) else []) + asked_of_it(job) + (["WHAT YOUR CREW ASKED, AND THE ANSWER\n" + answers(job)] if job.answers else [])
-                        + [f"YOU ARE ONE OF A CREW. {(a['crew'] or {}).get('rule', '')}\nYOUR JOB NOW: " + (f"{j['name']}: {j['text']}".strip(": ") or "; ".join(job.step["works"])) + "." + (" You work on the video itself, with the tool edit, at the same time as the others of your crew. Touch only what belongs to your own part." if edits else "") + "\n" + form(x, whom(job))])
+                        + [("YOU DO ONE MOMENT OF THE VIDEO, the one named above; the other moments are done beside you.\nYOUR JOB NOW: " if named else f"YOU ARE ONE OF A CREW. {(a['crew'] or {}).get('rule', '')}\nYOUR JOB NOW: ") + (f"{j['name']}: {j['text']}".strip(": ") or "; ".join(job.step["works"])) + "." + (" You work on the video itself, with the tool edit, at the same time as the others of your crew. Touch only what belongs to your own part." if edits else "") + "\n" + form(x, whom(job))])
                     ans = self.talk(job, w, body, pics)
                     def hear(ans, strict):
                         rest, asks, reply, used = doors(x, ans); return (({}, [], "") if stops(asks) or (reply or asks) and x.mode and not rest.strip() else read(x, rest, strict)), asks, reply, used
@@ -679,7 +702,9 @@ class Maker:
             except Paused as e: stop.append(e)
             except Exception as e: wrong.append(e)
             finally: w and w.close()
-        TH = [threading.Thread(target=do, args=x, daemon=True) for x in todo]; [t.start() for t in TH]
+        first = next((x for x in todo if not full(kept.get(key(*x)))), None) if cache else None      # one goes first alone, so that the others find the shared part kept
+        if first: t = threading.Thread(target=do, args=first, daemon=True); t.start(); t.join()
+        TH = [threading.Thread(target=do, args=x, daemon=True) for x in todo if x is not first]; [t.start() for t in TH]
         for t in TH: t.join()
         job.check()
         if asked or stop or wrong:

@@ -12,7 +12,7 @@ class Model:
     worth, use = 0.0, {}
     def __init__(self, host, who, a): self.host, self.a = host, a
     def ask(self, text, pics=()):
-        aid = self.a["id"]; self.host.asked.append((aid, self.a["tools"], text)); f = self.host.say.get(aid)
+        aid = self.a["id"]; common = self.a["prompt"].partition("## What every one of this crew gets\n")[2]; self.host.asked.append((aid, self.a["tools"], (common + "\n\n" if common else "") + text)); f = self.host.say.get(aid)
         if callable(f): f = f(text, sum(x[0] == aid for x in self.host.asked))
         if isinstance(f, Exception): raise f
         if f is not None: return f

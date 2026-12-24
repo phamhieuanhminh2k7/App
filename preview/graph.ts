@@ -10,10 +10,10 @@ export type Step = { works: string[]; gives: string[]; after: string | null; rea
 export type Rule = { text: string; date: string; video: string; reach: "always" | "when" | "option"; when: string; reason: string };
 export type Kind = Counted & { name: string; about: string };
 export type Numbers = { asks: number; warn: number; stop: number; video: number | null };
-export type Agent = { id: string; name: string; kind: "one" | "crew" | "tool"; model: string | null; reads: string[]; waits?: string[]; fixed: { name: string; count: number }[]; always: string[]; steps: Step[]; crew: { rule: string; size: string; jobs?: { name: string; text: string }[] } | null; tool: string | null; breaks: string; finds: string | null; instructions: string; examples: string[]; checks: string[]; rules: Rule[]; questions: Kind[]; x: number; y: number } & Counted;
+export type Agent = { id: string; name: string; kind: "one" | "crew" | "tool"; model: string | null; reads: string[]; waits?: string[]; fixed: { name: string; count: number }[]; always: string[]; steps: Step[]; crew: { rule: string; size: string; jobs?: { name: string; text: string }[] } | null; tool: string | null; breaks: string; finds: string | null; instructions: string; named_in?: string | null; examples: string[]; checks: string[]; rules: Rule[]; questions: Kind[]; x: number; y: number } & Counted;
 export type Skill = { numbers: Numbers; name: string; branch: string; resources: Res[]; agents: Agent[]; back: { from: string; to: string }[]; trusted?: boolean; outside?: boolean };
 export type RunRes = { state: "empty" | "making" | "approval" | "give" | "ready" | "check"; v: number; notes: { text: string; at: number | null; v: number }[] };
-export type RunStep = { state: "todo" | "working" | "waits" | "done" | "check" | "failed" | "left"; mode: "" | "note" | "adjust" | "request"; waits: null | { for: "request" | "question" | "hold"; id: string }; expected: { credits: number; seconds: number } | null; over: "" | "warn" | "stop"; now: string; progress: number; credits: number; seconds: number; error: string };
+export type RunStep = { state: "todo" | "working" | "waits" | "done" | "check" | "failed" | "left"; mode: "" | "note" | "adjust" | "request"; waits: null | { for: "request" | "question" | "hold"; id: string }; expected: { credits: number; seconds: number } | null; over: "" | "warn" | "stop"; now: string; progress: number; credits: number; seconds: number; error: string; unused?: boolean };
 export type Ask = { kind: "approve" | "give" | "go_on" | "question" | "ceiling"; resource?: string; agent?: string; question?: string; request?: string };
 export type Request = { id: string; step: string; on: string; to: string; kind: "more" | "change"; text: string; offer: string; state: "open" | "done" | "no"; answer: string; v: number | null; at: string };
 export type Question = { id: string; step: string; name: string; text: string; choices: string[]; guess: string | null; state: "open" | "guess" | "answered" | "dropped"; answer: string; at: string };
@@ -41,7 +41,7 @@ export const resState = (r: Run, id: string): RunRes => r.resources[id] ?? { sta
 /** one word for the whole box, from its steps */
 export function stateOf(r: Run, a: Agent) {
   const S = stepsOf(r, a), any = (x: string) => S.some(s => s.state === x), w = S.find(s => s.state === "waits")?.waits;
-  return any("failed") ? "failed" : w?.for === "question" || (w && requestOf(r, w)?.to === "you") ? "asked" : w?.for === "hold" ? "held" : any("working") ? "working" : givesOf(a).some(g => resState(r, g).state === "approval") ? "ask" : w ? "waits" : any("check") ? "check" : S.length && S.every(s => s.state === "done" || s.state === "left") ? any("left") ? "left" : "done" : "idle";
+  return any("failed") ? "failed" : w?.for === "question" || (w && requestOf(r, w)?.to === "you") ? "asked" : w?.for === "hold" ? "held" : any("working") ? "working" : givesOf(a).some(g => resState(r, g).state === "approval") ? "ask" : w ? "waits" : any("check") ? "check" : S.length && S.every(s => s.state === "done" || s.state === "left") ? any("left") ? "left" : S.every(s => s.unused) ? "unused" : "done" : "idle";
 }
 const requestOf = (r: Run, w: RunStep["waits"]) => w?.for === "request" ? r.requests?.find(q => q.id === w.id) : undefined;
 /** whose step it is: "<agent>.<n>" */
@@ -49,7 +49,7 @@ export const whose = (step: string) => step.replace(/\.\d+$/, "");
 export const questionsOf = (r: Run, a: Agent) => (r.questions ?? []).filter(q => whose(q.step) === a.id);
 /** switched off in this video: a stop, a request to the user, a reviewer, a kind of question */
 export const offIn = (r: Run, key: string) => !!r.off?.includes(key);
-export const AGENT_SAYS: Record<string, string> = { idle: "waiting", working: "working", ask: "waits for your approval", done: "done", check: "to adjust", failed: "stopped", asked: "asks you", held: "at the ceiling", waits: "waits for an answer", left: "left out" };
+export const AGENT_SAYS: Record<string, string> = { idle: "waiting", working: "working", ask: "waits for your approval", done: "done", check: "to adjust", failed: "stopped", asked: "asks you", held: "at the ceiling", waits: "waits for an answer", left: "left out", unused: "not used" };
 /** the state of an agent in words, with what it asks for */
 export function wordOf(s: Skill, r: Run, a: Agent) {
   const st = stateOf(r, a), S = stepsOf(r, a), w = S.find(k => k.state === "working"), q = requestOf(r, S.find(k => k.state === "waits")?.waits ?? null);
@@ -199,7 +199,7 @@ export class Graph {
     const s = this.skill, c = this.canvas; c.replaceChildren(); this.cards.clear(); this.lines.clear(); this.BOX = {}; this.ways.clear(); this.names(); if (!s) { this.frame(); return; }
     const lines = svg("svg", { class: "wires" }); c.append(lines);
     for (const a of s.agents) {
-      const e = make("div", `card ${a.kind}`), top = make("div", "ct cut", a.name), what = a.kind === "tool" ? "Tool: code, no model" : modelName(a.model) + (a.kind === "crew" ? ` · crew${a.crew?.size ? `, ${a.crew.size}` : ""}` : ""), list = make("ol"); let n = 0; e.dataset.id = a.id; e.title = "";
+      const e = make("div", `card ${a.kind}`), top = make("div", "ct cut", a.name), what = a.kind === "tool" ? "Tool: code, no model" : modelName(a.model) + (a.kind === "crew" ? ` · crew${a.crew?.size ? `, ${a.crew.size}` : ""}` : "") + (a.named_in && this.edit ? " · only when named" : ""), list = make("ol"); let n = 0; e.dataset.id = a.id; e.title = "";
       a.steps.forEach((k, i) => { if (k.after) list.append(make("li", "after", "after your approval")); if (k.reads?.length && i) list.append(make("li", "after", `reads ${k.reads.map(x => resOf(s, x)?.name ?? x).join(", ")}`)); for (const w of k.works) { const li = make("li", "", w) as HTMLLIElement; li.value = ++n; li.dataset.step = String(i); li.dataset.work = w; list.append(li); } });
       const mb = make("div", `mb${this.edit ? " cut" : ""}`, this.edit ? what : ""); if (!this.edit) { const w = make("span", "cut", what); w.title = what; mb.append(w, make("span", "ex")); } e.append(top, mb, list); if (!this.edit) { e.append(make("div", "flags")); const f = make("div", "cf"); f.append(make("span", "st"), make("span", "cr")); e.append(f, make("div", "bar")); }
       c.append(e); this.cards.set(a.id, e); const h = e.offsetHeight; e.style.left = `${a.x}px`; e.style.top = `${a.y - h / 2}px`; this.BOX[a.id] = { x: a.x, y: a.y, w: CARD, h };
@@ -222,7 +222,7 @@ export class Graph {
     for (const a of s.agents) {
       const e = this.cards.get(a.id)!, st = r ? stateOf(r, a) : ""; e.className = `card ${a.kind}${st ? ` s-${st}` : ""}${(this.edit ? a.off : r && offIn(r, a.id)) ? " out" : ""}${lit(a.id)}`; if (this.edit) e.title = a.off ? `Off since ${a.off.since}` : ""; if (!r || this.edit) continue;
       const S = stepsOf(r, a), w = S.find(k => k.state === "working"), n = spentOf(r, a), x = expectedOf(r, a), over = overOf(r, a); e.querySelector(".st")!.textContent = wordOf(s, r, a); const cr = e.querySelector(".cr")!; cr.textContent = n ? `${Math.round(n).toLocaleString("en")} cr` : ""; cr.className = `cr${over ? ` over-${over}` : ""}`; e.querySelector(".ex")!.textContent = !x ? "" : `exp. ${Math.round(x).toLocaleString("en")}`; flags(e.querySelector<HTMLElement>(".flags")!, r, a); e.querySelector<HTMLElement>(".bar")!.style.width = w ? `${Math.round(100 * w.progress)}%` : "0";
-      for (const li of e.querySelectorAll<HTMLElement>("li[data-step]")) { const k = S[Number(li.dataset.step)]; li.className = k.state === "working" && (!k.now || k.now === li.dataset.work || !a.steps[Number(li.dataset.step)].works.includes(k.now)) ? "now" : k.state === "done" ? "ok" : k.state === "left" ? "left" : ""; }
+      for (const li of e.querySelectorAll<HTMLElement>("li[data-step]")) { const k = S[Number(li.dataset.step)]; li.className = k.unused ? "" : k.state === "working" && (!k.now || k.now === li.dataset.work || !a.steps[Number(li.dataset.step)].works.includes(k.now)) ? "now" : k.state === "done" ? "ok" : k.state === "left" ? "left" : ""; }
     }
     for (const x of s.resources) {
       const e = this.cards.get(x.id)!, q = r ? resState(r, x.id) : null; const out = this.edit ? !!x.off : !!r && offIn(r, x.id); e.className = `pill ${x.type}${q ? ` r-${q.state}` : ""}${out && x.asked_by ? " out" : ""}${lit(x.id)}`; e.title = x.off && this.edit ? `${x.name}: off since ${x.off.since}` : x.name; e.querySelector(".v")!.textContent = q && q.v > 1 ? `v${q.v}` : "";

@@ -16,8 +16,8 @@ def need(run):
     """what of the things that can switch themselves off was needed in this video -> {key: yes | without (asked, and he went without) | no}; what did not come up is not in it"""
     r, out = run.r, {}
     for i, q in run.Q.items():
-        x = run.R[i]
-        if not x["v"]: continue
+        x = run.R[i]; by = q.get("asked_by")
+        if not x["v"] or any(t in run.maker_of and run.S.get("{}.{}".format(*run.maker_of[t]), {}).get("unused") for t in (i, by)): continue      # nobody named its maker: that says nothing about the stop or the request
         if q.get("asked_by") and run.loose(i): c = run.load_content(i, x["v"]) or {}; out[i] = "yes" if not c.get("none") else "without" if x.get("asked") else "no"
         elif q["gate"]: out[i] = "yes" if any(n["on"] == i for n in r["notes"]) else "no"
     for a in run.skill["agents"]:

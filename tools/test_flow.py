@@ -63,7 +63,8 @@ def video(skill, spec=None, branch="main", title=None):
     r = flow.FlowRun(d, m, events.append); r.closed.append(m.shut); r.host, r.events = h, events; return r
 R_ = lambda r, i: r.R[i]["state"]; S_ = lambda r, k: r.S[k]["state"]; text = lambda r, i: r.load_content(i, r.R[i]["v"])["text"]
 def asked(r, key, last=True):
-    d = os.path.join(r.folder, "flow", "asked"); L = sorted(x for x in os.listdir(d) if x.startswith(key + " ")) if os.path.isdir(d) else []; T_ = [open(os.path.join(d, x), encoding="utf-8").read() for x in L]; return (T_[-1] if T_ else "") if last else T_
+    d = os.path.join(r.folder, "flow", "asked"); L = sorted(x for x in os.listdir(d) if x.startswith(key + " ")) if os.path.isdir(d) else []; S_ = os.path.join(d, f"system {key}.txt"); common = open(S_, encoding="utf-8").read().partition("## What every one of this crew gets\n")[2] + "\n\n" if os.path.isfile(S_) else ""      # a crew's shared texts stand in the system part
+    T_ = [common + open(os.path.join(d, x), encoding="utf-8").read() for x in L]; return (T_[-1] if T_ else "") if last else T_
 def idle(r): return wait(lambda: not r.at_work() and not any(r.can(k) for k in r.S))
 SIDE = "## Side footage\n- colour: Rose\n- type: \"not lime\" (part 3)"
 W1 = "=== voice_ins ===\n## 01 hook\nSay: One.\n=== model_script ===\nmodel one\n=== cutouts ===\n## Cuts\n- 1-2 (c1): x\n=== side_ask ===\n" + SIDE
@@ -397,6 +398,50 @@ r = drawn([Q_("film", "change"), Q_("review", "list")], [P_("animator", ["idea"]
 keep_ = r.host.edit; r.host.edit = lambda run, calls, who: (False, "Refused: there is no style 'edge_test'", {}) if calls[0]["id"] == "bad" else keep_(run, calls, who); r.start(); done(r); y = r.view()["steps"]["animator.0"]
 t("an agent's closing words are kept with its step", y.get("said") == "Built the street. Unsure about the second bus.", y); t("  ... and its refused edits, with the reason", [(x["do"], x["why"]) for x in y.get("refused") or []] == [("add bad", "Refused: there is no style 'edge_test'")], y.get("refused")); w_ = flow_work.closing(r, "film")
 t("  ... the owner reads both under what it made, the learner in what happened", "Unsure about the second bus." in w_ and "edge_test" in w_ and not flow_work.closing(r, "review") and "Unsure about the second bus." in FL.told(r) and "edge_test" in FL.told(r), (w_, FL.told(r))); r = drawn([Q_("film", "change")], [P_("crew_", ["idea"], ["film"], kind="crew", model="sonnet", crew={"rule": "one subagent for everything"})], {"crew_.0": "I could not place the tree."}); done(r); t("  ... a crew's words too", r.view()["steps"]["crew_.0"].get("said") == "I could not place the tree.", r.view()["steps"]["crew_.0"]); t("  ... also after a new start of the app", flow.FlowRun(r.folder, None).view()["steps"]["crew_.0"].get("said") == "I could not place the tree.")
+
+# ---------- an agent that works only when the leader names it, and the stripped call of a small worker ----------
+os.environ.pop("FLOW_STAND_IN_WAIT", None)
+def table(*rows): return "=== plan ===\n| moment | agent | lines |\n|---|---|---|\n" + "\n".join(f"| {m} | {a} | {l} |" for m, a, l in rows)
+t("the plan's table is read by code: moment, agent, lines; no table at all is told apart from a table that names nobody", flow.plan_rows("Some words.\n" + table((1, "words", "a | b"), ("Moment 2", "Words", "c"), (3, "words", "none")).split("\n", 1)[1]) == [("1", "words", "a | b"), ("2", "Words", "c")] and flow.moments_for(flow.plan_rows("1 | Words | a\n1 | words | b"), {"id": "words", "name": "Words"}) == {"1": ["a", "b"]} and flow.plan_rows("just words") is None and flow.plan_rows("| moment | agent | lines |") == [])
+PLAN = table((1, "words", "SAY LEAKS"), (2, "words", "SAY BLUR"), (3, "Words", "SAY NIGHT"))
+NM = lambda i, *g, **k: P_(i, ["plan", "sheet"], list(g), named_in="plan", **k)
+def leader(spec=None, words=None, plan=PLAN, go=True, shapes={}):
+    return drawn([Q_("plan"), Q_("sheet"), Q_("t_words"), Q_("t_shapes"), Q_("check", "list"), Q_("out")],
+                 [P_("lead", ["idea"], ["plan"]), P_("writer", ["idea"], ["sheet"]), NM("words", "t_words", **(words or {})), NM("shapes", "t_shapes", **shapes),
+                  P_("checker", ["t_shapes"], ["check"], model="haiku"), P_("join", ["t_words", "t_shapes", "check"], ["out"])], {"lead": plan, "writer": "=== sheet ===\nTHE SHEET OF EVERYBODY", "words": "a table", **(spec or {})}, go)
+r = leader(); done(r); A_ = asked(r, "words.0", False); own = [x.split("THE PLAN'S LINES FOR YOU AT THIS MOMENT\n")[1].split("\n")[0] for x in A_]
+t("named for three moments: three calls, each with only that moment's lines", r.r["state"] == "finished" and n_asked(r, "words.0") == 3 and sorted(own) == ["- SAY BLUR", "- SAY LEAKS", "- SAY NIGHT"] and all(sum(y in x for y in ("SAY LEAKS", "SAY BLUR", "SAY NIGHT")) == 1 for x in [a.split("\n\n", 1)[1] for a in A_]), (r.r["state"], own, said(r)))
+t("  ... their work stands under one heading a moment", [l for l in text(r, "t_words").splitlines() if l.startswith("##")] == ["## moment 1", "## moment 2", "## moment 3"], text(r, "t_words"))
+t("not named: not called, costs nothing, its thing says not needed", not asked(r, "shapes.0", False) and r.S["shapes.0"]["credits"] == 0 and r.load_content("t_shapes", r.R["t_shapes"]["v"]).get("unused") and "not needed" in text(r, "t_shapes") and r.view()["steps"]["shapes.0"].get("unused") is True and not r.view()["steps"]["words.0"].get("unused"), (r.S["shapes.0"], text(r, "t_shapes")))
+t("  ... and who only reads what it left empty is not used either", not asked(r, "checker.0", False) and r.S["checker.0"].get("unused") is True and r.S["checker.0"]["credits"] == 0, r.S["checker.0"])
+t("  ... what reads a not-needed thing goes on, and is told so", S_(r, "join.0") == "done" and "(not needed in this video)" in asked(r, "join.0"), asked(r, "join.0")[:600])
+made = [d for k, d in flow_work.StandIn.made if k == "words.0"][-3:]; sys_ = asked(r, "words.0", False)
+t("a crew's shared text stands in the system part, once, the same for every one, and not in what each is asked", len({d["prompt"] for d in made}) == 1 and made[0]["prompt"].count("THE SHEET OF EVERYBODY") == 1 and not any("THE SHEET OF EVERYBODY" in open(os.path.join(r.folder, "flow", "asked", x), encoding="utf-8").read() for x in os.listdir(os.path.join(r.folder, "flow", "asked")) if x.startswith("words.0 ")), made[0]["prompt"][-300:])
+t("  ... a model that is not Haiku is not stripped by itself", not made[0].get("lean"), made[0])
+t("a note on an agent that is not used is refused in plain words", "not used in this video" in refused(r.note, "t_shapes", "bigger"))
+r.note("t_words", "moment 2 is too long"); wait(lambda: R_(r, "t_words") == "approval", 8); t("a note that names a moment calls only that moment again", n_asked(r, "words.0") == 4 and "SAY BLUR" in asked(r, "words.0") and not asked(r, "shapes.0", False), n_asked(r, "words.0"))
+r.approve("t_words"); done(r); r.note("t_words", "slower", pieces=["Moment 3"]); wait(lambda: R_(r, "t_words") == "approval", 8); t("  ... also when the moment is said in the note's own field", n_asked(r, "words.0") == 5 and "SAY NIGHT" in asked(r, "words.0"), n_asked(r, "words.0")); r.approve("t_words"); done(r)
+r.maker.spec["lead:note"] = None; r.maker.spec["lead.0:note"] = table((1, "words", "SAY DRIPS"), (2, "words", "SAY BLUR"), (3, "words", "SAY NIGHT"), (3, "shapes", "A RING"), (4, "nobody", "x")); r.note("plan", "drips, and a ring at the end"); wait(lambda: R_(r, "plan") == "approval", 8); r.approve("plan"); wait(lambda: r.r["state"] == "finished" and r.R["t_shapes"]["v"] == 2, 8)
+t("a new plan calls again only the moment whose lines changed", n_asked(r, "words.0") == 6 and "SAY DRIPS" in asked(r, "words.0"), n_asked(r, "words.0"))
+t("  ... and an agent it names now is called, and shows as used", n_asked(r, "shapes.0") == 1 and not r.S["shapes.0"].get("unused") and n_asked(r, "checker.0") == 1 and not r.S["checker.0"].get("unused"), (n_asked(r, "shapes.0"), r.S["checker.0"]))
+t("a plan that names somebody who is not there says so", "names nobody, which is no agent" in said(r), said(r)[-600:])
+r = leader(plan="=== plan ===\njust words"); wait(lambda: S_(r, "words.0") == "failed", 8); t("a plan without the table stops the agent with a plain reason, it does not silently leave everybody out", "no table of moment | agent | lines" in r.S["words.0"]["error"], r.S["words.0"])
+r = leader(plan="=== plan ===\nnone"); done(r); t("a plan that is none names nobody: nobody is called", r.r["state"] == "finished" and not asked(r, "words.0", False) and r.S["words.0"].get("unused"), r.r["state"])
+r = leader({"words": ["one", "two", {"fail": "it broke"}, "three"]}, words={"breaks": "stop"}); wait(lambda: S_(r, "words.0") == "failed", 8); n0 = n_asked(r, "words.0"); r.save(); r2 = flow.FlowRun(r.folder, r.maker); r2.go_on("words"); done(r2)
+t("a restart in the middle keeps the finished moments: only the missing one is called", n0 == 3 and r2.r["state"] == "finished" and n_asked(r2, "words.0") == 4, (n0, n_asked(r2, "words.0"), said(r2)))
+def calls(**k):
+    r = leader(words=k); done(r); return [d for x, d in flow_work.StandIn.made if x == "words.0"][-3:]
+d = calls(model="haiku"); t("a member of a crew on Haiku gets the stripped call, effort low; a short shared part is not kept", all(x.get("lean") and not x.get("cache") and x["effort"] == "low" and not x["tools"] for x in d), d[0])
+keep_ = flow_work.SHARED_PAYS; flow_work.SHARED_PAYS = (10, 3); d = calls(model="haiku"); t("  ... a long one that three read is kept for the others", all(x.get("cache") for x in d), d[0]); flow_work.SHARED_PAYS = keep_
+t("  ... not when the skill says no", not calls(model="haiku", answers_once=False)[0].get("lean"))
+t("  ... and yes when the skill says so for another model, which keeps its effort", (x := calls(answers_once=True)[0]).get("lean") and x["effort"] == "high", x)
+M_ = flow_work.Maker(Host()); t("  ... never with tools; an agent of its own only when the skill says so", not M_.lean({"answers_once": True, "model": "haiku", "kind": "crew"}, ["look"]) and not M_.lean({"model": "haiku", "kind": "one"}, []) and M_.lean({"model": "haiku", "kind": "one", "answers_once": True}, []) and M_.lean({"model": "haiku", "kind": "crew"}, []))
+r = drawn([Q_("plan"), Q_("got")], [P_("w", ["idea"], ["plan"]), CREW("one subagent per scene")], {"w": SCENES}); done(r); d = [d for x, d in flow_work.StandIn.made if x == "team.0"][-6:]; t("an ordinary crew's shared words are in the system part once too", len({x["prompt"] for x in d}) == 1 and d[0]["prompt"].count("The tone is calm.") == 1, d[0]["prompt"][-200:])
+N = FS.new("Named drawing", {"resources": [IDEA, Q_("plan"), Q_("x")], "agents": [P_("lead", ["idea"], ["plan"]), P_("a", ["plan"], ["x"])]})
+t("a skill without these has them nowhere in its file", not any(k in a for a in FS.read(N)["agents"] for k in ("named_in", "answers_once")))
+FS.apply(N, None, [{"op": "agent.set", "id": "a", "set": {"named_in": "plan"}}]); FS.branch(N, "new", "all"); FS.apply(N, "all", [{"op": "agent.set", "id": "a", "set": {"named_in": None}}])
+t("the property is set, shown to the pages, and a branch can take it back", next(a for a in FS.view(N)["agents"] if a["id"] == "a")["named_in"] == "plan" and not next(a for a in FS.view(N, "all")["agents"] if a["id"] == "a")["named_in"])
+FS.apply(N, None, [{"op": "agent.set", "id": "a", "set": {"reads": ["idea"]}}]); t("an agent can only be named in a plan it reads", not next(a for a in FS.view(N)["agents"] if a["id"] == "a")["named_in"])
 
 # ---------- in the app: the routes of the contract, and the code that really works (voice, pace, cut, captions, fit) on a real project ----------
 import project_standin as PS, voice as V, hashlib

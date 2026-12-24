@@ -34,8 +34,10 @@ def jsons(t):
 def table(job, rid, part=""):
     """what an agent gave -> {phrase number: entry}; part: of a crew, the table of the job of that name (its work stands under "## part 1: <name>")"""
     t = got(job, rid)
-    if part and (m := re.search(rf"^## [^\n]*: {part}\s*\n(.*?)(?=^## |\Z)", t, re.M | re.S)): t = m[1]
-    J = jsons(t); d = J[0] if J else {}
+    if part and (M := re.findall(rf"^## [^\n]*: {part}\s*\n(.*?)(?=^## |\Z)", t, re.M | re.S)): t = "\n".join(M)      # one section, or one a moment (an agent called per moment)
+    d = {}
+    for x in jsons(t):
+        if isinstance(x, dict): d = {**x, **d}
     return {str(a): b for a, b in d.items() if str(a).isdigit()} if isinstance(d, dict) else {}
 def tables(job):
     r = lambda rid, k="": table(job, rid, k)
@@ -92,7 +94,10 @@ def phrases(job):
 @tool("n_orders", "the plan -> one order for each worker agent; an agent nobody calls gets none")
 def n_orders(job, maker):
     P = phrases(job)["phrases"]; out = {}; called = []
-    for g in job.gives:
+    if "calls" in job.gives:                                                   # for agents that work only when named (engine/flow.py plan_rows): one row a moment and agent
+        rows = [f"| {p['n']} | {w} | phrase {p['n']}: \"{p['text']}\" -- director: {' / '.join(p['call'][a]).replace(chr(10), ' ')} |" for p in P for a in p["call"] for w in (("timer", "dresser", "placer") if a == "picture" else (a,))]
+        out["calls"] = content("| moment | agent | lines |\n" + "\n".join(rows))
+    for g in (g for g in job.gives if g != "calls"):
         a = g[2:]; who = [p for p in P if a in p["call"]]
         if who: called.append(f"{a} ({len(who)})")
         t = "PHRASES (number, words, the director's line):\n" + "\n".join(f"{p['n']}. \"{p['text']}\"  -- director: {' / '.join(p['call'][a])}" for p in who)
@@ -108,35 +113,45 @@ def n_list(job, maker):
     if P is None: raise Broke("there is no draft that can be read", True)
     for n, p in enumerate(P["phrases"], 1): p["n"] = n; p["text"] = L.text(W, [i for u in p["units"] for i in U[u - 1]])
     return {g: content(listed(P["phrases"])) for g in job.gives} | {"said": f"{len(P['phrases'])} moments"}
-@tool("n_merge", "the draft, and what the stronger planner said about it -> the plan")
+def ups_of(t):
+    v = next((x for x in jsons(t) if isinstance(x, dict) and "up" in x), {})
+    return [x for x in v.get("up") or [] if isinstance(x, dict) and x.get("units") and x.get("agent") in AGENTS]
+@tool("n_ups", "the decisions a cheap planner or router passes up -> one list; none: the strong model is not called")
+def n_ups(job, maker):
+    U = ups_of("\n".join(got(job, x) for x in job.used if x in ("routed", "draft")))
+    L, W, units = units_of(job)                                                # everything Opus needs is in this one text: an agent is passed over only when ALL it reads is "none"
+    t = "THE SCRIPT, numbered units\n" + "\n".join(f"{i+1}. {L.text(W, u)}" for i, u in enumerate(units))
+    if got(job, "draft") and (D := plan_of(got(job, "draft"), len(units))[0]):
+        for n, q in enumerate(D["phrases"], 1): q["n"] = n; q["text"] = L.text(W, [i for u in q["units"] for i in units[u - 1]])
+        t += "\n\nTHE CHEAPER PLANNER'S DRAFT, a line a moment\n" + listed(D["phrases"])
+    t += "\n\nDECISIONS PASSED UP TO YOU\n" + "\n".join(f"- units {x['units']}, agent {x['agent']}: {x.get('question') or x.get('why') or ''}" for x in U)
+    return {g: content(t) if U else content("", none=True) for g in job.gives} | {"said": f"{len(U)} passed up"}
+@tool("n_merge", "the cheap plan, and what the stronger planner wrote -> the plan")
 def n_merge(job, maker):
     L, W, U = units_of(job); D, _ = plan_of(got(job, "draft"), len(U)); P = D["phrases"]; did = []
-    if "verdict" in job.used:                                                  # it checked: per moment only what it rewrites
-        v = next((x for x in jsons(got(job, "verdict")) if isinstance(x, dict) and ("changes" in x or "join" in x)), {})
+    J = [x for x in jsons(got(job, "verdict")) if isinstance(x, dict)]
+    v = next((x for x in J if "changes" in x or "join" in x), None)
+    if v:                                                                      # it checked the whole draft: per moment only what it rewrites
         for k, c in (v.get("changes") or {}).items():
             if str(k).isdigit() and 0 < int(k) <= len(P) and isinstance(c, dict):
                 call = P[int(k) - 1]["call"]
                 for a, lines in c.items():
                     if a not in AGENTS: continue
-                    if lines: call[a] = [lines] if isinstance(lines, str) else lines; did.append(f"{k}:{a}")
-                    elif a in call: del call[a]; did.append(f"{k}:{a} removed")
+                    if lines: call[a] = [lines] if isinstance(lines, str) else lines; did.append(f"moment {k}: {a}")
+                    elif a in call: del call[a]; did.append(f"moment {k}: {a} removed")
         for k in sorted({int(x) for x in v.get("join") or [] if str(x).isdigit() and 0 < int(x) < len(P)}, reverse=True):
-            a, b = P[k - 1], P[k]; a["units"] += b["units"]; [a["call"].setdefault(x, y) for x, y in b["call"].items()]; del P[k]; did.append(f"{k} joined with {k + 1}")
-    else:                                                                      # it took some moments itself: those are its, the rest stays the cheap one's
-        T = next((x for x in jsons(got(job, "taken")) if isinstance(x, dict) and "phrases" in x), {"phrases": []})
-        mine = [p for p in T["phrases"] if p.get("units")]; used = {u for p in mine for u in p["units"]}
-        rest = []
-        for p in P:
-            us = [u for u in p["units"] if u not in used]
-            if us == p["units"]: rest.append(p)
-            elif us:
-                runs = [[us[0]]]
-                for u in us[1:]: runs[-1].append(u) if u == runs[-1][-1] + 1 else runs.append([u])
-                rest += [{**p, "units": r, "call": dict(p["call"])} for r in runs]
-        P = sorted(rest + mine, key=lambda p: p["units"][0]); did = [f"moments of units {p['units']} are the stronger planner's" for p in mine]
+            a, b = P[k - 1], P[k]; a["units"] += b["units"]; [a["call"].setdefault(x, y) for x, y in b["call"].items()]; del P[k]; did.append(f"moment {k} joined with {k + 1}")
+    f = next((x for x in J if "fixed" in x), None)
+    for d in (f or {}).get("fixed") or []:                                     # single decisions it took
+        us = [u for u in d.get("units") or [] if isinstance(u, int)]; a = d.get("agent"); lines = d.get("lines")
+        if not us or a not in AGENTS: continue
+        p = next((p for p in P if us[0] in p["units"]), None)
+        if not p: continue
+        if lines: p["call"][a] = [lines] if isinstance(lines, str) else lines; did.append(f"units {us}: {a}")
+        elif a in p["call"]: del p["call"][a]; did.append(f"units {us}: {a} removed")
     t = json.dumps({"hero": D.get("hero", ""), "phrases": [{k: p.get(k) or {} for k in ("units", "call", "handover")} for p in P]}, ensure_ascii=False)
     safe.write_json(os.path.join(folder(job), "merge.json"), did)
-    return {g: content(t) for g in job.gives} | {"said": f"{len(did)} changes by the stronger planner"}
+    return {g: content(t) for g in job.gives} | {"said": f"{len(did)} decisions from the stronger planner"}
 
 # ---------- faults in one worker's table ----------
 def faults_of(P, T):
@@ -159,13 +174,13 @@ def faults_of(P, T):
             if v is not None and (not isinstance(v, list) or [plain(w) for l in v for w in str(l).split() if plain(w)] != W): say("layout", f"{said}: the lines {json.dumps(v)} do not hold exactly its words in order", "every word once, in order, letter for letter")
         if "colour" in c:
             v = need("colour", "colour.ground")
-            if v is not None and v not in L.SETS: say("colour", f"{said}: there is no colour set '{v}'", "one of " + ", ".join(L.SETS))
+            if v is not None and (not isinstance(v, str) or v not in L.SETS): say("colour", f"{said}: there is no colour set '{v}'", "one of " + ", ".join(L.SETS))
         if "motion" in c:
             v = need("motion", "motion.enter")
             if v is not None and (not str(v).split() or str(v).split()[0] not in L.ENTERS): say("motion", f"{said}: there is no way of arriving '{v}'", "one of " + ", ".join(L.ENTERS))
             a = need("motion", "motion.act")
             if a is not None:
-                if not isinstance(a, dict) or a.get("in") not in L.INS or a.get("do") not in ["", *L.ACTS]: say("motion", f"{said}: the act entry {json.dumps(a)} is not on the lists", "in: " + ", ".join(L.INS) + "; do: empty or " + ", ".join(L.ACTS))
+                if not isinstance(a, dict) or not isinstance(a.get("in"), str) or not isinstance(a.get("do", ""), str) or a.get("in") not in L.INS or a.get("do") not in ["", *L.ACTS]: say("motion", f"{said}: the act entry {json.dumps(a)} is not on the lists", "in: " + ", ".join(L.INS) + "; do: empty or " + ", ".join(L.ACTS))
                 elif a.get("do") and not has(a.get("of")): say("motion", f"{said}: the act is on '{a.get('of')}', which is not in the phrase", "copy a word of the phrase")
         if "shapes" in c:
             f = need("shapes", "shapes.figure")
@@ -191,6 +206,9 @@ def faults_of(P, T):
 @tool("n_check", "every worker's table -> faults by code, sent back to who made the table")
 def n_check(job, maker):
     P = phrases(job)["phrases"]; bad = faults_of(P, tables(job))
+    for x in bad:                                                              # an agent called per moment is told which moment, else nobody would know who works again
+        if job.run.A.get(x["agent"], {}).get("named_in"):
+            m = re.match(r"phrases? (\d+)(?: and (\d+))?", x["problem"]); x["pieces"] = [f"moment {m[2] or m[1]}"] if m else "all"
     t = "\n".join(f"- {x['agent']}: {x['problem']}" for x in bad) or "code found no fault in the tables"
     return {g: content(t) for g in job.gives} | {"issues": bad, "said": f"{len(bad)} faults in the tables"}
 
@@ -246,20 +264,14 @@ def clean(run_dir, keep_log):
             if q.get("enter") != "cut": q["enter"] = "cut"; changed = True
         for (n, w), v in twice.items():
             drawn = v[0][1]; q = sc["screens"][n - 1]
-            if len(drawn) > 1:                                                 # one of them is the screen before: it goes at once
+            if len(drawn) > 1 or drawn[0] != n:                                # one of them is the screen before: it goes at once
                 if q.get("enter") != "cut": q["enter"] = "cut"; changed = True
                 continue
             note = q.get("note") or {}; i = next((i for i, t in enumerate(note.get("labels", [])) if w in [plain(x) for x in str(t).split()]), None)
             if i is None: continue
-            line = next((l for l in q["lines"] if "say" in l and not l.get("painted") and w in [plain(x) for x in l["say"].split()]), None)
-            texts = [l for l in q["lines"] if "say" in l and not l.get("painted")]
-            if note.get("piece") in ("cards", "split_up", "blocks", "days") and line and "*" not in line["say"] and len(texts) > 1:
-                # the drawing keeps the word: it is not set as text a second time
-                toks = line["say"].split(); k = q["lines"].index(line); parts = []
-                for part, painted in (([t for t in toks[:next(j for j, t in enumerate(toks) if plain(t) == w)]], False), ([t for t in toks if plain(t) == w][:1], True), ([t for t in toks[next(j for j, t in enumerate(toks) if plain(t) == w) + 1:]], False)):
-                    if part: parts.append({**line, "say": " ".join(part), **({"painted": True, "xy": [540, 700], "size": 100} if painted else {})})
-                q["lines"][k:k + 1] = parts
-            else: note["labels"][i] = ""                                       # the line keeps the word: the drawing goes without that label
+            note["labels"][i] = ""                                             # the narrator's line keeps the word: the drawing goes without that label
+            if note.get("piece") == "cards" and not any(note["labels"]):       # cards with nothing on them say nothing: the drawing goes
+                q.pop("paint", None); q.pop("note", None); q["lines"] = [l for l in q["lines"] if l.get("id") != "pic"]
             changed = True
         if not changed: return found
         safe.write_text(f, json.dumps(sc, ensure_ascii=False, indent=1))
@@ -269,6 +281,7 @@ def clean(run_dir, keep_log):
 def build(job):
     L, W, U = units_of(job); d = folder(job); run = os.path.join(d, "build"); os.makedirs(run, exist_ok=True)
     P = phrases(job)["phrases"]; T = tables(job); notes = []
+    T["colour.ground"] = {n: v for n, v in T["colour.ground"].items() if isinstance(v, str)}      # a colour set is a name; what is still anything else after two corrections is left to code
     for p in P:                                                                # the three picture workers' tables become the one the drawing code reads
         n = str(p["n"]); c = p["call"]
         if "picture" not in c: continue
@@ -276,10 +289,6 @@ def build(job):
         piece = dr.get("piece") if dr.get("piece") in L.PIECES else t.get("piece")
         if piece not in L.PIECES: continue
         pick = {**dr, "piece": piece, "labels": [str(v) for v in dr.get("labels") or []], "on": t.get("on") or []}
-        put = str(T["picture.place"].get(n) or "").strip()
-        if put and piece not in ("night_sky", "sunrise") and L.plain(put) in [L.plain(w) for w in p["text"].split()]:
-            if L.plain(put) not in [L.plain(x) for l in pick["labels"] for x in l.split()]: pick["labels"] = [*pick["labels"][:1], put.strip(".,:;!?")] if piece in ("cards", "blocks", "days", "split_up") else [put.strip(".,:;!?")]
-            notes.append(f"phrase {n}: '{put}' is drawn inside the {piece}")
         T.setdefault("picture.pick", {})[n] = pick
     for k, v in T.items():
         if k.startswith("picture.") and k != "picture.pick": continue
@@ -288,9 +297,10 @@ def build(job):
     safe.write_json(os.path.join(run, "plan.json"), {"phrases": [{"units": p["units"], "call": p["call"], "handover": p["handover"]} for p in P]})
     tf = os.path.join(d, "times.json"); safe.write_json(os.path.join(run, "meta.json"), {"times": os.path.relpath(tf, run).replace("\\", "/")})
     R = L.Run.__new__(L.Run); R.dir = run; R.times_file = tf; R.T = json.load(open(tf, encoding="utf-8")); R.W = R.T["words"]; R.U = L.units(R.W)
-    R.build(); sf = os.path.join(run, "score.json"); sc = json.load(open(sf, encoding="utf-8"))
+    R.build(); sf = os.path.join(run, "score.json"); sc = json.load(open(sf, encoding="utf-8")); safe.write_text(sf, json.dumps(sc, ensure_ascii=False, indent=1))
     sc["code"] = os.path.relpath(os.path.join(MINE, "night_pictures.py"), run).replace("\\", "/"); safe.write_text(sf, json.dumps(sc, ensure_ascii=False, indent=1))
-    K = sys.modules["kinetic"]; bad, cross = R.check(); log = []; left = clean(run, log); bad2, _ = K.Film(sf).check()
+    K = sys.modules["kinetic"]; bad, cross = R.check(); log = []
+    notes += [f"phrase {n}: the placer chose '{w}'; not moved (these drawings have no place for a spoken word; taking it out of the text breaks the sentence)" for n, w in T["picture.place"].items() if w]; left = clean(run, log); bad2, _ = K.Film(sf).check()
     return run, notes, bad2 + cross, left, log
 @tool("n_build", "the tables -> the score; code places everything, checks and repairs (words on words, the same word twice, leftovers)")
 def n_build(job, maker):
