@@ -212,6 +212,47 @@
   }
  },
  {
+  "id": "bars-old-and-new",
+  "section": "charts",
+  "what": "standing bars, the old state stays as a dashed line",
+  "looks": "Navy poster with one broad orange bar, 97% above it, and a dashed line inside with the earlier year and value; up to five bars stand side by side.",
+  "mood": [
+   "factual",
+   "clear"
+  ],
+  "words": [
+   "comparison",
+   "growth",
+   "statistics",
+   "percentage",
+   "change",
+   "graph",
+   "before"
+  ],
+  "fits": "Comparing two places or things now against an earlier year.",
+  "not_for": "when old and new are nearly equal, or the old value is near zero: its label then lies on the name",
+  "use": {
+   "kind": "row",
+   "kit": "data",
+   "call": "{\"kind\": \"columns\", \"unit\": \"%\", \"was_word\": \"2020\", \"bars\": [{\"name\": \"Norway\", \"value\": \"nor.2025\", \"was\": \"nor.2020\", \"on\": \"then\", \"hero\": true}]}"
+  },
+  "size": {
+   "place": "whole picture, title y 260, bars x 60-960 standing on y 1290",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "the paper (night, black, slate, cream, ice); colours of the hero in the kit's look.py",
+  "picture": "pictures/bars-old-and-new.jpg",
+  "bytes": 7468,
+  "rights": {
+   "kind": "made here",
+   "by": "a helper of the data story kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
   "id": "line-over-years",
   "section": "charts",
   "what": "a line over years, drawn by a pen that stops where one says",

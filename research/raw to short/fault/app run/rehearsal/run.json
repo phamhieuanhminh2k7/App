@@ -1,0 +1,110 @@
+{
+ "credits": 260,
+ "steps": {
+  "see.0": {
+   "credits": 0,
+   "seconds": 0,
+   "tries": null
+  },
+  "eyes.0": {
+   "credits": 30,
+   "seconds": 0,
+   "tries": null
+  },
+  "said.0": {
+   "credits": 0,
+   "seconds": 1,
+   "tries": null
+  },
+  "silences.0": {
+   "credits": 0,
+   "seconds": 27,
+   "tries": null
+  },
+  "signs_eyes.0": {
+   "credits": 70,
+   "seconds": 0,
+   "tries": null
+  },
+  "reader.0": {
+   "credits": 20,
+   "seconds": 1,
+   "tries": null
+  },
+  "cutter.0": {
+   "credits": 20,
+   "seconds": 0,
+   "tries": null
+  },
+  "rowsheets.0": {
+   "credits": 0,
+   "seconds": 4,
+   "tries": null
+  },
+  "framer.0": {
+   "credits": 20,
+   "seconds": 0,
+   "tries": null
+  },
+  "cuts.0": {
+   "credits": 0,
+   "seconds": 32,
+   "tries": null
+  },
+  "grids.0": {
+   "credits": 0,
+   "seconds": 4,
+   "tries": null
+  },
+  "finder.0": {
+   "credits": 40,
+   "seconds": 0,
+   "tries": null
+  },
+  "layer.0": {
+   "credits": 20,
+   "seconds": 3,
+   "tries": null
+  },
+  "captioner.0": {
+   "credits": 10,
+   "seconds": 1,
+   "tries": null
+  },
+  "joiner.0": {
+   "credits": 0,
+   "seconds": 1,
+   "tries": null
+  },
+  "stills.0": {
+   "credits": 0,
+   "seconds": 4,
+   "tries": null
+  },
+  "judge.0": {
+   "credits": 10,
+   "seconds": 0,
+   "tries": null
+  },
+  "film.0": {
+   "credits": 0,
+   "seconds": 26,
+   "tries": null
+  },
+  "checker.0": {
+   "credits": 0,
+   "seconds": 19,
+   "tries": null
+  },
+  "besides.0": {
+   "credits": 0,
+   "seconds": 14,
+   "tries": null
+  },
+  "last.0": {
+   "credits": 20,
+   "seconds": 0,
+   "tries": null
+  }
+ }
+}

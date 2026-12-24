@@ -336,6 +336,47 @@
   }
  },
  {
+  "id": "big-title",
+  "section": "marks",
+  "what": "two or three huge words for the first second",
+  "looks": "Two stacked huge slightly tilted words with thick navy outline, WHY in white above SIX? in yellow.",
+  "mood": [
+   "loud",
+   "curious"
+  ],
+  "words": [
+   "hook",
+   "headline",
+   "opening",
+   "question",
+   "text",
+   "caption",
+   "intro"
+  ],
+  "fits": "The first second of a video, to put a question or hook on screen.",
+  "not_for": "Long sentences or calm moments; it shouts over everything.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.title([\"WHY\", \"SIX?\"], 540, 650, { there: A - .6, gone: A + 9, size: 260 });"
+  },
+  "size": {
+   "place": "middle of the upper half, x 200-875, y 385-880, centre (540, 640)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, w (thickness), size",
+  "picture": "pictures/big-title.jpg",
+  "bytes": 10302,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for words and numbers of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
   "id": "counting-number",
   "section": "marks",
   "what": "a number that counts and stops on its word",
@@ -717,30 +758,29 @@
   "id": "ring-on-footage",
   "section": "marks",
   "what": "a ring round a spot of the footage",
-  "looks": "Loose yellow hand-drawn circle over the footage with a stroke leading down to a tape tag 'look here'.",
+  "looks": "Rough yellow hand-drawn ring over the chin and chest, a tail down to a taped paper label saying look here.",
   "mood": [
-   "urgent",
-   "casual"
+   "helpful",
+   "pointed"
   ],
   "words": [
-   "circle",
    "highlight",
-   "focus",
    "attention",
-   "mark",
    "spot",
-   "notice",
-   "scribble"
+   "callout",
+   "marker",
+   "point",
+   "detail"
   ],
-  "fits": "drawing the eye to one area of raw footage",
-  "not_for": "exact small details; the ring is loose and large",
+  "fits": "Directing the eye to one spot while the footage keeps playing.",
+  "not_for": "Moving targets, or when the ring would cross a face.",
   "use": {
    "kind": "row",
    "kit": "raw",
    "call": "{\"thing\": \"box\", \"from\": \"it cost\", \"to\": \"three pounds\", \"at\": [0.3, 0.3, 0.7, 0.55], \"shape\": \"ring\", \"say\": \"look here\"}"
   },
   "size": {
-   "place": "ring x 280-800, y 520-1100, middle (540, 810), tag near (350, 1280)",
+   "place": "ring centred near (540, 800), about 520 across, label near (350, 1280)",
    "picture": [
     1080,
     1920
@@ -801,30 +841,29 @@
   "id": "freeze-and-circle",
   "section": "marks",
   "what": "the picture stands still and a circle is drawn on it",
-  "looks": "Dimmed frozen frame with a thick yellow hand-drawn circle looped twice around the middle of the picture.",
+  "looks": "Footage slightly dimmed and stopped, a rough hand-drawn yellow loop over the middle from chin to waist.",
   "mood": [
-   "dramatic",
-   "focused"
+   "pointed",
+   "curious"
   ],
   "words": [
    "pause",
-   "stop",
    "highlight",
-   "replay",
-   "analysis",
-   "ring",
-   "mark",
-   "attention"
+   "notice",
+   "detail",
+   "emphasis",
+   "stop",
+   "marker"
   ],
-  "fits": "stopping the action to point out one area",
-  "not_for": "moments that must keep moving",
+  "fits": "Stopping on a moment to point out one detail.",
+  "not_for": "Fast action talk; aim the loop well or it crosses a face.",
   "use": {
    "kind": "row",
    "kit": "raw",
    "call": "{\"move\": \"freeze\", \"from\": \"it cost\", \"to\": \"three pounds\", \"mark\": \"circle\", \"at\": [0.3, 0.3, 0.7, 0.55]}"
   },
   "size": {
-   "place": "whole picture dimmed; circle x 260-820, y 510-1120, middle (540, 810)",
+   "place": "whole picture, loop centred near (540, 810), about 540 across",
    "picture": [
     1080,
     1920

@@ -102,7 +102,7 @@ def shelf_of(agent):
     return S or None, D or None, int(k[1]) if k else 3
 NEEDS = re.compile(r"^\s*(?:[-*]\s*)?Needs?:\s*(.+)$", re.M | re.I)
 def wishes(part):
-    W = [w.strip(" .") for m in NEEDS.finditer(part) for w in re.split(r";|\band (?=(?:an?|the|one|two|three)\b)", m[1])]; return [w for w in dict.fromkeys(W) if w and w.lower() not in ("none", "nothing", "-")]
+    W = [w.strip(" .") for m in NEEDS.finditer(part) for w in re.split(r";|\band (?=(?:an?|the)\b)", m[1])]; return [w for w in dict.fromkeys(W) if w and w.lower() not in ("none", "nothing", "-")]
 def number_of(part): m = re.match(r"## \D*?(\d+)\b", part); return int(m[1]) if m else None
 def answered(text, only=None, n=3, job=None, plan="", drawn=None):
     """the text with the cards under each part -> (text, items named, wishes nothing fits). plan: a text with the same numbered parts ("## Shot 7"): then its part stands before the cards, and who works on that part needs nothing else"""

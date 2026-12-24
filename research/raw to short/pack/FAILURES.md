@@ -10,6 +10,13 @@ Form: type | how it showed itself | what holds against it now | open?
 - The judge knew the answers | the first list of right marks was made after seeing what the models said, and was kind | two more films were marked before looking | numbers in REPORT.md say which is which
 - A line broken in two by the helper | "17 | at 2:58.4" and the words on the next line: 15 stills without words, no error | lines are joined before they are read | repaired; an empty still line is still not reported
 
+**Subtitles**
+- Our words on somebody's words | a title in the first 2 seconds of the footage, no still had caught it | a still at 0.6 s, the eyes mark laid-over words, the subtitle keeps out | repaired for titles at the start; one that comes later is seen only if a still falls on it
+- A subtitle gave way to the number that says the same | the tape took its place, then it jumped to the top | subtitles never give way in the pack; the tape goes to the picture's upper corner | repaired
+- Kept away too long | the band of the title was closed for 3 s, and one subtitle had no place at all and was left out without a word | 1.8 s; what is left out is told in the check | repaired
+- An underline nobody can see | the word was the last one before the subtitle changed | the line comes early enough to stand 0.8 s | repaired
+- The film is good and cannot be heard | 34 LUFS under full scale; the check only said "look at" | the pack lifts the sound | repaired, nobody has listened
+
 **Engine and code**
 - Two files that need each other | `flow_tools_raw` imported first breaks | import `flow_tools` first, always | works; a trap for the next one
 - A name taken over by "import everything" | HERE pointed into another folder | own names (PACK) | repaired

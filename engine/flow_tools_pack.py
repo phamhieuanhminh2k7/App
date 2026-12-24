@@ -80,7 +80,7 @@ FAULT = r"^FAULT.*$"
 def pack_film(job, maker):
     b, p = data(job, "base"), data(job, "plan"); f, st = settings(job); e = os.path.join(folder(job), f"edit {key_of(b, text_of(f))}.json"); run("pack", "edit", b, p, f, e); to = os.path.join(folder(job), f"short {key_of(b, text_of(e))}.mp4"); did = []
     for turn in (0, 1):
-        with safe.heavy("the pack: making the short"): job.tell("Writes the subtitles" if not turn else "Repairs what the check found"); kit("make", "film", b, e, to, minutes=120); heard = run("pack", "loud", to).strip(); job.tell("Checks the short"); kit("check", to, ok=(0, 2))
+        with safe.heavy("the pack: making the short"): job.tell("Writes the subtitles" if not turn else "Repairs what the check found"); made = kit("make", "film", b, e, to, minutes=120); heard = run("pack", "loud", to).strip() + "".join("\nLOOK AT subtitles left out, no free place: " + x for x in re.findall(r"^captions left out: (.*)$", made, re.M)); job.tell("Checks the short"); kit("check", to, ok=(0, 2))
         t = text_of(to[:-4] + ".check.txt"); F = re.findall(FAULT, t, re.M); new = json.loads(text_of(e)); c = new["captions"]
         if turn or not F: break
         if any("hard to read" in x for x in F) and c["ground"] != "card": c["ground"] = "card"; did.append("the subtitles got a dark ground: the picture behind them was too bright")

@@ -64,7 +64,7 @@ class Stage:
         if any(b["f"] <= a["f"] for a, b in zip(s.keys, s.keys[1:])): raise Wrong("stage: the person's rows are not in the order of the film")
         F = show.faces; show.faces = [s.face(F[clampi(f, 0, len(F) - 1)], f) for f in range(show.n)]; show.d["window"] = None
         if s.kind == "cut out":
-            for k, a in enumerate(s.keys): show.note("stage", "room" if a["room"] else "cut out", a["f"], s.keys[k + 1]["f"] if k + 1 < len(s.keys) else show.n, None)
+            for k, a in enumerate(s.keys): show.note("stage", "room" if a["room"] else "cut out", a["f"], s.keys[k + 1]["f"] if k + 1 < len(s.keys) else show.n, None); k and show.note("move", "room" if a["room"] else "steps aside", a["f"], min(show.n, a["f"] + 10), None)
         else: show.note("stage", s.kind, 0, show.n, None)
     def now(s, f):
         """(size, middle x, bottom y, room) at frame f; he walks over in 10 pictures, in twos if the look draws so"""
@@ -214,9 +214,17 @@ class Explains(MK.Maker):
         try: super().__init__(base, edit, tell)
         finally: MK.Show.__init__ = init
     def picture(s, base, f): return super().picture(s.stage.draw(base, f), f)
+    def film(s, out, t0=None, t1=None): super().film(out, t0, t1); s.tell(louder(out))
     def tail(s, k, side, i): a = super().tail(k, side, i); return None if a is None else s.stage.draw(a, s.show.joins[k]["f"] + (i if side == 0 else i - 12)) if s.stage.kind != "cut out" and k < len(s.show.joins) else None
     def bare(s, f):
         for b in frames(s.base, W, H, start=max(0, f / FPS - .004), n=1): return s.laid(s.stage.draw(b, f), f)
+def louder(f, want=-16.):
+    """the person's own sound, only its level: a webcam's voice lies 15 to 20 dB under what phones play. The noise behind it rises with it"""
+    r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", f, "-vn", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace", **QUIET).stderr; m = re.findall(r"I:\s+(-?[\d.]+) LUFS", r)
+    if not m or abs(want - float(m[-1])) < 1.5: return "level: as it was"
+    g = min(24., want - float(m[-1])); p = f + ".part.mp4"; r = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", f, "-c:v", "copy", "-af", f"volume={g:.1f}dB,alimiter=limit=0.89:level=false", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", p], capture_output=True, text=True, **QUIET)
+    if r.returncode: raise Wrong("the level could not be set: " + r.stderr[-200:])
+    os.replace(p, f); return f"level: {m[-1]} LUFS, raised by {g:.1f} dB"
 def words(base, folder):
     d = load(base[:-4] + ".json"); L, now = [], []
     for w in d["words"]:

@@ -88,7 +88,7 @@ tree-pine-snow | a pine tree with snow on it | g.tree(540, 1310, 950, { kind: "p
 tree-with-face | a tree with a face that changes with the season | yearTree(g, 540, 1310, 980, { season: 1, face: { mood: "happy" } });
 tree-in-autumn | a tree with orange leaves | yearTree(g, 540, 1310, 980, { season: 2 });
 tree-bare-winter | a bare tree in winter | yearTree(g, 540, 1310, 980, { season: 3 });
-root | a root that grows down into the earth | g.fill(["#8a5a3c", "#5a3a2c"]); root(g, 540, 200, 1000, { angle: 0, w: 60, seed: 3 });
+root | a root that grows down into the earth | g.fill(["#8a5a3c", "#5a3a2c"]); root(g, 330, 200, 950, { angle: 0, w: 56, seed: 3 });
 stone | a grey stone | stone(g, 540, 1000, 520);
 fish | a fish | g.fill(["#2f9fcb", "#14588f"]); fish(g, 540, 850, 560);
 seaweed | a water plant that sways | g.fill(["#2f9fcb", "#14588f"]); weed(g, 540, 1310, 800, "#2f9e5b", 2);

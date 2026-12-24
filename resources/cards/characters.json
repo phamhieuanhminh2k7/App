@@ -654,5 +654,46 @@
    "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
    "when": "2026-12-23"
   }
+ },
+ {
+  "id": "molecule",
+  "section": "characters",
+  "what": "a water molecule: one large ball and two small ones",
+  "looks": "Large glossy blue ball in front, two smaller white balls half hidden behind its lower left and right.",
+  "mood": [
+   "simple",
+   "scientific"
+  ],
+  "words": [
+   "h2o",
+   "chemistry",
+   "atom",
+   "science",
+   "liquid",
+   "particle",
+   "bond"
+  ],
+  "fits": "A plain science explanation about water or what it is made of.",
+  "not_for": "Exact chemistry; bonds and angle are hidden, can read as mouse ears.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "molecule(g, 540, 800, 260);"
+  },
+  "size": {
+   "place": "centre (540, 800), x 205-875, y 535-1090",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours of hair, skin and clothes or fur, height, mood; LOOK.ink and LOOK.line change the outline of the whole film",
+  "picture": "pictures/molecule.jpg",
+  "bytes": 6529,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
  }
 ]

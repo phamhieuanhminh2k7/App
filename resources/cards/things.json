@@ -167,6 +167,47 @@
   }
  },
  {
+  "id": "book",
+  "section": "things",
+  "what": "an open book",
+  "looks": "Flat open book seen from the front, red cover, two cream pages with grey bars for text, dark outline.",
+  "mood": [
+   "calm",
+   "studious"
+  ],
+  "words": [
+   "reading",
+   "study",
+   "story",
+   "knowledge",
+   "manual",
+   "school",
+   "pages"
+  ],
+  "fits": "When the narrator speaks of reading, learning, rules or a written story.",
+  "not_for": "When real text on the page must be read.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"book\", 540, 1290, 520, { open: 1 });"
+  },
+  "size": {
+   "place": "stands on y 1280, x 100-980, 500 high, middle (540, 1040)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/book.jpg",
+  "bytes": 8970,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
   "id": "lamp",
   "section": "things",
   "what": "a table lamp that shines",
@@ -745,6 +786,47 @@
   "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
   "picture": "pictures/earth-ball.jpg",
   "bytes": 8533,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "pot",
+  "section": "things",
+  "what": "a cooking pot with steam",
+  "looks": "Red two-handled pot with a grey lid and dark knob, faint white round puffs of steam above.",
+  "mood": [
+   "homely",
+   "warm"
+  ],
+  "words": [
+   "kitchen",
+   "boil",
+   "soup",
+   "stew",
+   "dinner",
+   "saucepan",
+   "recipe"
+  ],
+  "fits": "A cooking step, something boiling or a meal being made.",
+  "not_for": "Showing the contents; lid is on and steam barely visible.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "thing(g, \"pot\", 540, 1290, 620, { hot: 1 });"
+  },
+  "size": {
+   "place": "stands on y 1290, x 95-985, knob at y 740, body middle (540, 1110)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/pot.jpg",
+  "bytes": 5635,
   "rights": {
    "kind": "made here",
    "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
@@ -1453,6 +1535,47 @@
   "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
   "picture": "pictures/tree-bare-winter.jpg",
   "bytes": 8877,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "root",
+  "section": "things",
+  "what": "a root that grows down into the earth",
+  "looks": "Tan root with a thin dark line on brown earth: one thick strand from the upper left that branches into thin tips, all inside the picture.",
+  "mood": [
+   "earthy",
+   "quiet"
+  ],
+  "words": [
+   "underground",
+   "soil",
+   "branch",
+   "origin",
+   "nature",
+   "plant",
+   "growth"
+  ],
+  "fits": "An underground view explaining how a plant takes hold or spreads.",
+  "not_for": "Showing a whole root system; it reads like a bare branch.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.fill([\"#8a5a3c\", \"#5a3a2c\"]); root(g, 330, 200, 950, { angle: 0, w: 56, seed: 3 });"
+  },
+  "size": {
+   "place": "starts near (330, 180), reaches x 40-1000 and y 1320",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "color, h, the moving part, a face or none; LOOK.line for a thicker or thinner outline",
+  "picture": "pictures/root.jpg",
+  "bytes": 9758,
   "rights": {
    "kind": "made here",
    "by": "the helper for worlds of the 2D explainer kit (Claude, for this app)",

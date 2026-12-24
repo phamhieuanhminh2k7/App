@@ -1,3 +1,21 @@
+# STATE AT 14:45 ON 24 DECEMBER (newest; read this first)
+- THE OWNER STOPPED THE RAW-FOOTAGE LINE at about 12:20: "stop with raw footage type". Do NOT resume its leads (the
+  pack, a day in pieces, explains, steps, fault, watch). What they left is on disk and is kept: `research/raw to
+  short/` (each kind's folder: read its `REPORT.md` if it has one; `pack/` and `watch/` reported in full, the other
+  four were cut by the usage limit in their last steps), the skills `raw-pack`, `raw-day`, `raw-explains`,
+  `raw-steps`, `raw-fault`, `raw-watch`, Haiku 5.5 in the engine, `tools/test_pack.py`.
+- He also said: do not shut the PC down when he writes after the usage ran out. No shutdown is planned.
+- DONE and reported to him today: the user research (`research/directions/users/`), the models research
+  (`models/`), the ecosystem (`ecosystem/`), from a reference video to a workflow (`from a reference/`), the
+  resource database first version (`resources/`, 257 items; `research/directions/resources/`), the workflow-making
+  page as two layouts (`design/workflow making/`; HE CHOSE LAYOUT 2), the report for his cofounder
+  (`REPORT 24 December.md`) and `HOW THIS MORNING WORKED 24 December.md`.
+- STILL OPEN, not raw footage: "a new kind, three ways" (`research/directions/new kind/`) was cut by the limit and
+  was resumed at 14:45.
+- Owed: `CLAUDE.md` lines for `resources/`, the raw line and the direction research; `python tools/check_all.py`
+  on a quiet PC; merge `build-2` into `main`; the engine fix for the same text paid many times by a crew.
+- The CPU rule stands: every heavy program inside the engine's lock; never the PC at full load.
+
 # STATE AT 08:50 ON 24 DECEMBER (newest; read this first)
 - The owner woke, talked the direction through, and said go: `research/raw to short/BRIEF.md` now ends with his words
   of this morning, the layers of an edit, the reading of the script (talk / already shown / wants a picture), the

@@ -630,6 +630,47 @@
   }
  },
  {
+  "id": "impact-star",
+  "section": "effects",
+  "what": "lines that burst out where something hits",
+  "looks": "Nine short thin white dashes in a ring on dark navy, pointing outward from an empty middle.",
+  "mood": [
+   "sudden",
+   "sharp"
+  ],
+  "words": [
+   "burst",
+   "hit",
+   "crash",
+   "pop",
+   "bang",
+   "shock",
+   "collision"
+  ],
+  "fits": "Laid at the exact spot and moment where one thing strikes another.",
+  "not_for": "On its own or on pale grounds; thin and weak.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "g.fill([\"#2b3a7a\", \"#1b2450\"]); impact(g, 540, 850, A, { r: 420, w: 26 });"
+  },
+  "size": {
+   "place": "centre (540, 850), x 130-950, y 430-1270",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "colours, size, number of parts",
+  "picture": "pictures/impact-star.jpg",
+  "bytes": 4378,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for the unseen of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
   "id": "sparks",
   "section": "effects",
   "what": "small sparks that fly out, for a success",

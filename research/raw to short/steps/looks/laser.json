@@ -82,7 +82,7 @@
  },
  "limits": {
   "moves_a_minute": [
-   3,
+   0,
    12
   ],
   "still_at_most": 9,

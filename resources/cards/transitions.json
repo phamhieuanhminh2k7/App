@@ -126,6 +126,47 @@
   }
  },
  {
+  "id": "iris-between",
+  "section": "transitions",
+  "what": "the picture closes to a small circle and opens again, once a video",
+  "looks": "Dark navy closing round an orange clock face, thin yellow and pale blue slivers showing at the circle's rim.",
+  "mood": [
+   "neat",
+   "final"
+  ],
+  "words": [
+   "circle",
+   "close",
+   "wipe",
+   "change",
+   "shrink",
+   "spotlight",
+   "ending"
+  ],
+  "fits": "One clear change of chapter, closing on the thing just talked about.",
+  "not_for": "Repeated use; here the circle merges with the clock's own rim.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "change(from(3), iris([540, 850]));"
+  },
+  "size": {
+   "place": "whole picture, round opening centred (540, 850)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "direction and seconds",
+  "picture": "pictures/iris-between.jpg",
+  "bytes": 10943,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for movement of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
   "id": "page-between",
   "section": "transitions",
   "what": "the picture is turned over like a page, once a video",
@@ -165,6 +206,47 @@
    "kind": "made here",
    "by": "the helper for movement of the 2D explainer kit (Claude, for this app)",
    "when": "2026-12-23"
+  }
+ },
+ {
+  "id": "turn-scribble",
+  "section": "transitions",
+  "what": "a marker scrubs the next picture in",
+  "looks": "Thick streaky yellow marker strokes zigzag across most of the picture, hiding the footage except near the bottom.",
+  "mood": [
+   "energetic",
+   "playful"
+  ],
+  "words": [
+   "wipe",
+   "doodle",
+   "highlighter",
+   "scrawl",
+   "cover",
+   "erase",
+   "change"
+  ],
+  "fits": "A lively change between two casual or hand-made moments.",
+  "not_for": "Serious moments; very bright and hides everything.",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"turn\": \"scribble\", \"at\": \"it cost\"}"
+  },
+  "size": {
+   "place": "whole picture",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "frames (how long); colours from the look",
+  "picture": "pictures/turn-scribble.jpg",
+  "bytes": 24527,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for movement of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
   }
  },
  {
@@ -455,6 +537,47 @@
   "restyle": "frames (how long); colours from the look",
   "picture": "pictures/turn-fade.jpg",
   "bytes": 17345,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for movement of the raw footage kit (Claude, for this app)",
+   "when": "2026-12-24"
+  }
+ },
+ {
+  "id": "turn-spin",
+  "section": "transitions",
+  "what": "the picture spins into the next",
+  "looks": "The whole footage smeared into a strong circular blur of red, blue, green and cream.",
+  "mood": [
+   "dizzy",
+   "fast"
+  ],
+  "words": [
+   "rotate",
+   "whirl",
+   "swirl",
+   "twist",
+   "blur",
+   "change",
+   "vortex"
+  ],
+  "fits": "A quick playful jump to a new place or time.",
+  "not_for": "Calm or serious stories; dizzying if held or repeated.",
+  "use": {
+   "kind": "row",
+   "kit": "raw",
+   "call": "{\"turn\": \"spin\", \"at\": \"it cost\"}"
+  },
+  "size": {
+   "place": "whole picture",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "frames (how long); colours from the look",
+  "picture": "pictures/turn-spin.jpg",
+  "bytes": 15243,
   "rights": {
    "kind": "made here",
    "by": "the helper for movement of the raw footage kit (Claude, for this app)",

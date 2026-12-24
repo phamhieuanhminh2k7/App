@@ -10,6 +10,9 @@ The viewer must be able to do it afterwards, and it must still be this person's 
 - Work from the app's folder with RELATIVE paths, in the Bash tool (accents in the name; write files with a heredoc). Films, cuts and stills go to `C:/Users/Quan/raw-work/<your folder>/`, never into the app's folder.
 - **Every heavy program through** `python "research/raw to short/day in pieces/tool/slow.py" <program.py> ...`: it waits for the PC's one place for heavy work. Over two minutes: in the background. Several steps in a row: one bash script, `slow.py "C:/Program Files/Git/bin/bash.exe" script.sh`, so you queue once.
 
+- First of all: `ffprobe` the raw film. Is there a picture, how large, how long, which licence?
+- Commands run from the APP's folder (the kit's card writes them as if you stood in the kit's folder).
+
 ## 2. The person first
 `python "research/raw to short/day in pieces/tool/earlier.py" C:/Users/Quan/raw-work/look/<person> OUT <id of the raw film>` gives numbers and a sheet of stills for each EARLIER video. Write `PERSON.md`: always (A1..), never (N1..), prefers (P1..), at most 5 each, each something an editor DOES or leaves, with video and second. Then three decisions, from their videos and not from the topic:
 
@@ -19,7 +22,7 @@ The viewer must be able to do it afterwards, and it must still be this person's 
 | Under the picture | all steps; the one at work is open | a bar that fills, only the step at work | nothing: captions, at most 3 additions |
 | `window` | 810 | 1080 | `"frame": "follow"` |
 
-And: does he open with the finished thing or with the job in one sentence? Then the look: `{"base": "calm", "change": {...}}`, made whole by `python "K/compare.py" look look.json`. `edge` = the ground under the picture: a colour of his clothes, table or screen, dark enough for white letters. `accent` = the colour he writes numbers in. With a list or counter `limits.moves_a_minute` begins at 0. `type.loud` = the letters nearest to his; `type.swell` 0 to 0.04 makes them fatter. Examples: `research/raw to short/steps/PERSON funk.md`, `PERSON laser.md`, `looks/`.
+If the signs disagree: their words and letters decide. Long shots but nothing ever written on them = `none`; teaching aloud with numbers = `list`. And: does he open with the finished thing or with the job in one sentence? Then the look: `{"base": "calm", "change": {...}}`, made whole by `python "K/compare.py" look look.json`. `edge` = the ground under the picture: a colour of his clothes, table or screen, dark enough for white letters. `accent` = the colour he writes numbers in. With a list or counter `limits.moves_a_minute` begins at 0. `type.loud` = the letters nearest to his; `type.swell` 0 to 0.04 makes them fatter. Examples: `research/raw to short/steps/PERSON funk.md`, `PERSON laser.md`, `looks/`.
 
 ## 3. See, and find the steps
 1. `slow.py "K/see.py" raw.mp4 SEEN`, then `slow.py "K/steps_find.py" SEEN raw.mp4`.

@@ -80,9 +80,10 @@
    "why": "the answer"
   },
   {
-   "from": "it has to be",
-   "to": "it doesn't work",
-   "near": 126,
+   "at": [
+    126.6,
+    131.55
+   ],
    "why": "the rule to take home"
   }
  ]

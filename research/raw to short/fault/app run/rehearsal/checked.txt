@@ -1,0 +1,11 @@
+short 4607a31e.mp4 (person 33ad14e9): 0 faults, 4 to look at
+LOOK AT 6.63 s: the join is not in silence (near "mushy"): the voice is only 14 dB under its usual level right beside it; wanted is 17
+LOOK AT 13.2 to 14.5 s: 1.2 s of silence
+LOOK AT 14.9 to 16.4 s: 1.5 s of silence
+LOOK AT 39.1 to 42.0 s: 3.0 s of silence
+ok      52.4 s long
+ok      no black, empty or standing picture longer than 0.4 s
+ok      22 captions: inside the safe area, contrast 13.6 or more, letters 32 px high or more
+ok      2 moves, things and turns a minute; the longest time without any is 8.3 s
+ok      nothing lies on a face (0 of 263 looked-at pictures show one)
+NUMBERS long: 52.433; looked for faces: 263; face found: 0; captions: 22; contrast, worst: 13.6; contrast, usual: 13.8; lowest letters px: 32; caption words a second, usual: 2.0; captions change their height: 2; seconds with nothing: [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 13, 17, 18, 25, 26, 32, 34, 35, 36, 40, 41, 42, 43, 44, 45, 46, 48, 49, 50, 51]; longest stretch with nothing: 8.3; events: 2; events a minute: 2.3; cuts one sees: 20; share of inserts: 0.0; peak dB: -1.5; samples at the top: 0; talk level dB: -15.5; joins: 11; joins not in silence: 1; silences over 1 s: [[13.2, 14.5], [14.9, 16.4], [39.1, 42.0]]; loudness LUFS: -16.0

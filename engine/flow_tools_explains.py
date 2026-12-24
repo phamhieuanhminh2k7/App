@@ -113,7 +113,7 @@ def check_code(job, answers):
 CHECKS["explains_code"] = check_code
 def edit_of(job, S, p, look, film):
     st = p["stage"]; c = found(job, "captions") or {}; stage = {"show": st, "film": film, **({"top": 70} if st == "split" else {})}; things, per = [], []
-    if st == "whole": stage["top"] = 470; things = [{"thing": "subject", "at": [q["a"], q["b"]]} for q in S]
+    if st == "whole": stage["top"] = 470 if (json.loads(text_of(data(job, "base")[:-4] + ".json")).get("window") or 0) <= 900 else 200; things = [{"thing": "subject", "at": [q["a"], q["b"]]} for q in S]
     if st == "cut out":                                                        # he stands in front while something is shown, touching an edge of the picture; else his own room is back
         per = [{"at": 0, "room": True}]
         for k, q in enumerate(S):

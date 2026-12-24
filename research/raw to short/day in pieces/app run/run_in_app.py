@@ -87,7 +87,7 @@ if __name__ == "__main__":
         if FREE:
             import stand_in
             with open(os.environ["FLOW_STAND_IN"], "w", encoding="utf-8") as h: json.dump(stand_in.answers(), h, ensure_ascii=False)
-        if DO not in ("go_on", "note", "approve"): write_skill()
+        if DO not in ("go_on", "note", "approve"): write_skill()      # a run goes on with the skill it began with
         app = start(); say("the copy works on port", PORT, "with STAND-INS" if FREE else "with real models")
         try:
             if DO == "note": v = last(); call("/flow/video/note", {"video": v, "on": sys.argv[2], "text": sys.argv[3]}); time.sleep(3)

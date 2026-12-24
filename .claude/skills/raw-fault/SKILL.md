@@ -16,20 +16,21 @@ The short asks one question, "what is wrong, and will it work?", and keeps it op
 `python "F/earlier.py" C:/Users/Quan/raw-work/look/<person> <out> <id of the raw film>`: numbers, and 24 stills of each earlier video. Write `PERSON.md`: **always** A1.., **never** N1.., **prefers** P1.., each something an editor DOES or leaves, with video and second. Two rules matter most here:
 - **How do they show something small themselves?** (go closer, hold it up, a second picture)
 - **Which letters are theirs?** Laid over the film, or standing on their own things: labels, a card, a typewriter. The captions and names take that hand, not ours.
-Then the look: a copy of the nearer of `research/raw to short/fault/looks/keri.json` (adds nothing; labels and typed paper on their machines) and `socket.json` (bold bare letters with a glow). Change only what THEIR videos show; colours from their footage. `python "F/film.py" looks my.json whole.json`; `edit.json` names the whole one. Examples: `PERSON keri.md`, `PERSON socket.md` in `research/raw to short/fault/`.
+Then the look: a copy of the nearer of `research/raw to short/fault/looks/keri.json` (adds nothing; labels and typed paper on their machines) and `socket.json` (bold bare letters with a glow). Change only what THEIR videos show; colours from their footage. Somebody without letters of his own still gets captions (many watch without sound): plain, small, white, `"ground": "none"`, no colour of ours. `python "F/film.py" looks my.json whole.json`; `edit.json` names the whole one. Examples: `PERSON keri.md`, `PERSON socket.md` in `research/raw to short/fault/`.
 
 ## 3. See, and tell the silences apart
 `slow.py "K/see.py" raw.mp4 SEEN`, then `slow.py "F/quiet.py" SEEN`. Read the SENTENCES in `SEEN/seen.txt`, look at `SEEN/stills/`, read `SEEN/quiet.txt`:
 - **WAIT**: the machine was asked and has not answered. This is the suspense: keep at least its last 3.5 seconds, uncut, at its own speed, and go on into the answer.
 - **WORK**: hands are busy (screws, solder, cables): shorten or leave out. **DEAD**: leave out.
-It is wrong now and then: hold each WAIT you want to use against the stills.
+It cannot know a long LOOK (they hold something up and say nothing: it is written as WORK): the stills show it; keep it with `at`. A word that lasts over 2 seconds in the list hides a silence. It is wrong now and then: hold each WAIT you want to use against the stills.
 
 ## 4. Which story is it?
 | | Then |
 |---|---|
 | They try several things, each with an answer | keep EVERY attempt, in order, with its wait and its answer; a `tries` row counts them |
 | They go one way to the fault: open, find, replace, test | fault, inside, found, what it looks like, the new part, the wait, it works. NO count: nothing failed |
-In both: the fault first, in their words, at most 8 seconds, no greeting. The answer after 70 % of the film. End on their own dry line or lesson.
+| The fault is only found, or still open at the end | what is wrong, where they looked, each proof they hold up; end on their verdict. No tick, no "solved" |
+In all: the fault first, in their words, at most 8 seconds, no greeting. The answer after 70 % of the film. End on their own dry line or lesson.
 
 ## 5. Cut
 ```json
@@ -59,8 +60,8 @@ In both: the fault first, in their words, at most 8 seconds, no greeting. The an
 ## 7. Look, film, check
 1. `python "F/film.py" check base.mp4 edit.json`
 2. `slow.py "F/film.py" look base.mp4 edit.json look.jpg 2 8 15 ...`: the middle of every lens and attempt, and one second in each scene. Open it. Does the lens hold the thing it is for, whole? Repair; again.
-3. `slow.py "F/film.py" film base.mp4 edit.json short.mp4` until `DONE`.
-4. `slow.py "K/check.py" short.mp4 --listen`; no FAULT without a reason. Then `slow.py "K/compare.py" sheet beside.jpg short.mp4` and `python "K/compare.py" count short.mp4` against their limits.
+3. `slow.py "F/film.py" film base.mp4 edit.json short.mp4` until `DONE`; it also makes the sound as loud as phones play. A small copy: `film.py phone short.mp4 copy.mp4`.
+4. `slow.py "K/check.py" short.mp4 --listen`; read `short.check.txt`; no FAULT without a reason. Then `slow.py "K/compare.py" sheet beside.jpg short.mp4` and `python "K/compare.py" count short.mp4` against their limits.
 5. Their rules one by one: kept, broken (second), cannot be seen. What would they take out?
 
 ## Traps

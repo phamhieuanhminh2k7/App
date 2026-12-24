@@ -20,7 +20,7 @@ description: How to turn one person's raw phone footage into an upright short wi
 | 5 | an agent with `P/reader.md` reads it; `"P/reading.py" take SEEN marks.txt` | `reading.json`; WRONG lines go back to the agent once |
 | 6 | an agent with `P/cutter.md` reads `reading.txt`; `"P/pack.py" plan SEEN keep.txt settings.json plan.json` | the length in seconds; WRONG lines go back once |
 | 7 | `slow "K/cut.py" SEEN plan.json base.mp4` | the cut, upright |
-| 8 | `"P/pack.py" edit base.mp4 plan.json settings.json edit.json`, then `slow "K/make.py" film base.mp4 edit.json short.mp4`, `slow "K/check.py" short.mp4` | the short; FAULT lines must go |
+| 8 | `"P/pack.py" edit base.mp4 plan.json settings.json edit.json`, then `slow "K/make.py" film base.mp4 edit.json short.mp4`, `slow "P/pack.py" loud short.mp4` (their own sound, lifted), `slow "K/check.py" short.mp4` | the short; FAULT lines must go |
 
 `"P/pack.py" settings "pace: tight; subtitles: big, yellow, top; animation: none" > settings.json`. A row it does not understand is named in `not understood`: tell the person, never guess.
 
@@ -42,7 +42,7 @@ The form is in `P/READING.md`. Marks: `talk`, `shown`, `picture` (with a kind: n
 At most 3 to 4 a minute, never two within 9 seconds (5.5 in a short under 40 seconds), chosen by code from the reading: a number taped on when a number that matters is said; a small push-in (9%) on a stressed word; one word of the subtitle underlined by hand. Never in the first 3 seconds, on a `leave` moment, or on the face. Many talks get no number at all, and that is right.
 
 ## Look before you say it is good
-Open `short.sheet.jpg` and `short.check.jpg`. Ask: does it begin and end on a whole thought? Is the thing they speak of in the frame? Does a subtitle lie on words that were burnt into the footage (code does not see them; use `where`: top)? Is a name heard wrongly (the reader's `FIX` lines)?
+Open `short.sheet.jpg` and `short.check.jpg`. Ask: does it begin and end on a whole thought? Is the thing they speak of in the frame? Does a subtitle lie on words that were laid over the footage before (the eyes mark them `[WORDS low]`; one they missed: use `top`)? Is a name heard wrongly (the reader's `FIX` lines)?
 
 ## Traps
 - Do not cut an `aside` blindly: when somebody behind the camera asks and they answer for the film, it belongs to it.

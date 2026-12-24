@@ -615,6 +615,47 @@
   }
  },
  {
+  "id": "lean",
+  "section": "poses",
+  "what": "a person leans far forward, as if against strong wind",
+  "looks": "Brown-haired man in red bent forward at the waist, head low facing right, worried frown, arms hanging.",
+  "mood": [
+   "weary",
+   "worried"
+  ],
+  "words": [
+   "bend",
+   "hunched",
+   "tired",
+   "struggle",
+   "stoop",
+   "exhausted",
+   "burdened"
+  ],
+  "fits": "Someone struggling, worn out or pushing against something hard.",
+  "not_for": "Clear wind; nothing shows it, he looks tired or sick.",
+  "use": {
+   "kind": "call",
+   "kit": "2d",
+   "call": "man(g, { id: \"who\", x: 540, y: 1320, h: 760, turn: 1, face: { mood: \"worried\" }, do: [leanBy(k, 28)] });"
+  },
+  "size": {
+   "place": "stands on y 1330, x 465-830, 700 high, face near (700, 820)",
+   "picture": [
+    1080,
+    1920
+   ]
+  },
+  "restyle": "works on every person and living thing; k says how far",
+  "picture": "pictures/lean.jpg",
+  "bytes": 6706,
+  "rights": {
+   "kind": "made here",
+   "by": "the helper for figures of the 2D explainer kit (Claude, for this app)",
+   "when": "2026-12-23"
+  }
+ },
+ {
   "id": "jump",
   "section": "poses",
   "what": "a person jumps up",

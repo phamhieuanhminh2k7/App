@@ -23,7 +23,7 @@ Three raw takes. Measured on this PC, held at 7 of its 12 lanes and low priority
 | *together* | *22 s, 5.3 MB* | *26 s, 4.5 MB* | *14 s, 6.7 MB* |
 | Footage in to preview, nothing else running, no upload, without the stills (about 10 s) | 3:40 | 8:30 | 4:40 |
 | Footage in to full short | 5:30 | 9:45 | 5:20 |
-| What the runs in the app really waited for the lock (cut and film) | 44 minutes | 48 minutes | over 2 hours, with seeing and one repair |
+| What the runs in the app really waited for the lock (cut and film) | 44 minutes | 48 minutes | over 2.5 hours, with seeing and one repair |
 
 ## The whole chain on a small copy first (tried on picot and funk)
 | | picot | funk |

@@ -67,16 +67,16 @@ class Lasting:
     def laid_out(s):
         x0, y0, x1, y1 = s.room; S = s.steps; n = len(S); y = y0; r = random.Random(3)
         if s.it.get("title"):
-            tg = s.tag(s.it["title"], s.it.get("sign", "?"), 40); k = min(1, (x1 - x0) / tg.shape[1]); tg = cv2.resize(tg, None, fx=k, fy=k, interpolation=cv2.INTER_AREA) if k < 1 else tg; s.add(s.first, "title", lambda: tg, x0 + tg.shape[1] / 2, y + tg.shape[0] / 2, -1); big = min(1.7, (x1 - x0 - 20) / tg.shape[1]); s.parts[-1].update(big=big, mx=(x0 + x1) / 2, my=y + (y1 - y) * .36, till=S[0]["f"] if s.kind != "route" else s.first); y += tg.shape[0] + 22
+            tg = s.tag(s.it["title"], s.it.get("sign", "?"), 40); k = min(1, (x1 - x0) / tg.shape[1]); tg = cv2.resize(tg, None, fx=k, fy=k, interpolation=cv2.INTER_AREA) if k < 1 else tg; s.add(s.first, "title", lambda: tg, x0 + tg.shape[1] / 2, y + tg.shape[0] / 2, -1); big = min(1.7, (x1 - x0 - 20) / tg.shape[1]); s.parts[-1].update(big=big, mx=(x0 + x1) / 2, my=y + (y1 - y) * .36, till=max(s.first, S[0]["f"] - COME) if s.kind != "route" else s.first)      # it makes room BEFORE the first step comes; y += tg.shape[0] + 22
         if s.kind == "list":
-            h = min(104, (y1 - y) / n); z = int(min(46, h * .5)); s.row, s.head = h, y - y0
+            h = min(136, (y1 - y) / n); z = int(min(58, h * .5)); s.row, s.head = h, y - y0
             for i, q in enumerate(S):
                 cy = y + h * (i + .5); sg = int(h * .66); s.add(q["f"], "slide", lambda q=q, z=z: s.words(q.get("say", ""), z), None, cy); s.parts[-1]["left"] = x0 + sg + 26
                 if q.get("mark"):
                     if q["mf"] > q["f"]: s.add(q["f"], "fade", lambda sg=sg: sign("?", sg, s.L), x0 + sg / 2, cy)
                     s.add(q["mf"], "fade", lambda q=q, sg=sg: sign(q["mark"], sg, s.L), x0 + sg / 2, cy)
                 else: s.add(q["f"], "fade", lambda sg=sg: sign("clock" if q.get("stamp") else "pin", sg, s.L), x0 + sg / 2, cy)
-                if q.get("stamp"): s.add(q["f"], "fade", lambda q=q, z=z: s.stamp(q["stamp"], z * .86), None, cy); s.parts[-1]["right"] = x1
+                if q.get("stamp"): s.add(q["f"], "fade", lambda q=q, z=z: s.stamp(q["stamp"], z * .86, s.ink()), None, cy); s.parts[-1]["right"] = x1
             return
         if s.kind == "strip":
             cols = n if n <= 3 else 3 if n != 4 else 2; rows = math.ceil(n / cols); cw, ch = (x1 - x0) / cols, (y1 - y) / rows; below = 104 if any(q.get("stamp") for q in S) else 70; ph = int(ch - below - 18); pw = int(min(cw - 34, ph * 1.6)); ph = int(min(ph, pw * .72))

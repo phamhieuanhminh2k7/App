@@ -8,6 +8,7 @@
 #          {"thing": "tries", "points": [{"t": "same again", "on": "turn it back on", "mark": "tick", "mark on": "proved me wrong"}, ...], "where": "top left" | [x, y] of its upper left corner}
 #   python film.py looks look.json whole.json      a person's look ({"base": .., "change": ..}) written out whole and looked over; "look" in edit.json names the whole one
 #   python film.py grid base.mp4 out [step]        the cut film as sheets "out 1.jpg" ... : a still every 2 seconds with a grid of tenths, to read places off for "at"
+#   python film.py phone short.mp4 copy.mp4         a copy under 25 MB. (The film itself is made as loud as phone apps play: one gain for the whole of their own sound.)
 # Every row may use seconds of the cut film where nobody speaks: "secs": [a, b] instead of from/to, and a number instead of a word in "on", "mark on".
 # New looks (a look file): captions.ground "typed" (a typed paper strip, letter by letter) | "glow" (bare white letters with a coloured glow, colour "glow"); surface.strip "embossed" (labels, lists: white capitals pressed into tape);
 #   surface.window "mat" (the ground under a wide film is the workbench's mat, colour "mat").
@@ -221,6 +222,7 @@ class Maker(KitMaker):
         for t in s.things:
             if isinstance(t, Lens) and t.told: tell(f"lens at {t.f0 / FPS:.1f} s is shorter than its words: {t.told}")
     def picture(s, base, f): s.now = base; return KitMaker.picture(s, base, f)
+    def film(s, out, *a): KitMaker.film(s, out, *a); s.tell(louder(out))
     def stand(s, a, f):
         y0 = s.show.d.get("window")
         if not y0 or s.L["surface"].get("window") != "mat": return KitMaker.stand(s, a, f)
@@ -229,6 +231,15 @@ class Maker(KitMaker):
             for n, step in enumerate((36, 180)): g[:, (x % step) < 2] += (4, 12)[n]; g[(y % step) < 2] += (4, 12)[n]
             g[:10] *= np.linspace(.35, 1, 10)[:, None, None]; s.mat = np.clip(g, 0, 255).astype(np.uint8)
         a[y0:] = s.mat; return a
+def louder(f, want=-16., most=18.):
+    """their own sound, only louder: one gain for the whole film (silences stay as quiet beside the voice as they were), peaks held at -1.5 dB -> what was done"""
+    r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", f, "-vn", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace", **QUIET).stderr; m = re.findall(r"I:\s+(-?[\d.]+) LUFS", r)
+    if not m or float(m[-1]) < -60: return "no loudness measured"
+    g = clamp(want - float(m[-1]), -6, most); tmp = f[:-4] + ".loud.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", f, "-c:v", "copy", "-af", f"volume={g:.1f}dB,alimiter=limit=0.84:level=false", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp], check=True, **QUIET); os.replace(tmp, f); return f"loudness {m[-1]} LUFS, {g:+.1f} dB"
+def phone(f, out, rate=3300):
+    """a copy for a phone: small enough to send"""
+    subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-i", f, "-threads", "6", "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-maxrate", f"{rate}k", "-bufsize", f"{2 * rate}k", "-c:a", "copy", "-movflags", "+faststart", out], check=True, **QUIET); return f"DONE {out}: {os.path.getsize(out) / 1e6:.1f} MB"
 CP.Captions = Captions; MK.CP.Captions = Captions; MK.Maker = Maker
 def whole_look(src, dst):
     """{"base", "change"} -> a look written out whole, looked over by the kit's own check; the settings only this film knows are looked over here"""
@@ -257,6 +268,7 @@ def grid(base, out, step=2.0):
         f = f"{out} {n // per + 1}.jpg"; cv2.imencode(".jpg", a, [cv2.IMWRITE_JPEG_QUALITY, 90])[1].tofile(f); R.append(f)
     return R
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["phone"] and len(sys.argv) == 4: print(phone(sys.argv[2], sys.argv[3])); sys.exit(0)
     if sys.argv[1:2] == ["grid"] and len(sys.argv) in (4, 5): print("\n".join(grid(sys.argv[2], sys.argv[3], *map(float, sys.argv[4:])))); sys.exit(0)
     if sys.argv[1:2] == ["looks"] and len(sys.argv) == 4:
         try: print(whole_look(sys.argv[2], sys.argv[3])); sys.exit(0)

@@ -3,30 +3,29 @@
   "id": "price-tag-paper",
   "section": "stickers",
   "what": "a price on a torn paper scrap, the old price crossed out",
-  "looks": "Torn cream paper scraps with tape: old price 2 pounds struck in red above a big handwritten 3 pounds and note.",
+  "looks": "Torn cream paper scraps taped on: small 2 pounds struck in red above a big 3 pounds and a cup of tea.",
   "mood": [
    "handmade",
-   "casual"
+   "plain"
   ],
   "words": [
    "cost",
-   "money",
    "pounds",
-   "sale",
-   "increase",
+   "money",
    "inflation",
-   "discount",
-   "receipt"
+   "increase",
+   "receipt",
+   "sale"
   ],
-  "fits": "a price change told in a casual, raw style",
-  "not_for": "polished corporate videos; covers the middle of the footage",
+  "fits": "Naming what something costs now against what it cost before.",
+  "not_for": "Over a face or the thing being sold; it covers the chest.",
   "use": {
    "kind": "row",
    "kit": "raw",
    "call": "{\"thing\": \"number\", \"from\": \"it cost\", \"to\": \"three pounds\", \"value\": \"£3\", \"strike\": \"£2\", \"note\": \"a cup of tea\", \"on\": \"three\"}"
   },
   "size": {
-   "place": "x 260-830, y 570-1200, middle near (540, 940)",
+   "place": "over the lower middle, x 250-830, y 820-1430, big price near (540, 1150)",
    "picture": [
     1080,
     1920
@@ -34,7 +33,7 @@
   },
   "restyle": "one row, drawn anew in the person's own look: torn paper, dark glass, sticker with a rim, or bare letters; colours and letters from the look",
   "picture": "pictures/price-tag-paper.jpg",
-  "bytes": 26466,
+  "bytes": 27460,
   "rights": {
    "kind": "made here",
    "by": "a helper of the raw footage kit (Claude, for this app)",
@@ -76,7 +75,7 @@
   },
   "restyle": "one row, drawn anew in the person's own look: torn paper, dark glass, sticker with a rim, or bare letters; colours and letters from the look",
   "picture": "pictures/number-card.jpg",
-  "bytes": 25400,
+  "bytes": 26407,
   "rights": {
    "kind": "made here",
    "by": "a helper of the raw footage kit (Claude, for this app)",
@@ -118,7 +117,7 @@
   },
   "restyle": "one row, drawn anew in the person's own look: torn paper, dark glass, sticker with a rim, or bare letters; colours and letters from the look",
   "picture": "pictures/number-sticker.jpg",
-  "bytes": 28854,
+  "bytes": 29823,
   "rights": {
    "kind": "made here",
    "by": "a helper of the raw footage kit (Claude, for this app)",
@@ -160,7 +159,7 @@
   },
   "restyle": "one row, drawn anew in the person's own look: torn paper, dark glass, sticker with a rim, or bare letters; colours and letters from the look",
   "picture": "pictures/sum-lines.jpg",
-  "bytes": 27227,
+  "bytes": 27962,
   "rights": {
    "kind": "made here",
    "by": "a helper of the raw footage kit (Claude, for this app)",
@@ -202,7 +201,7 @@
   },
   "restyle": "one row, drawn anew in the person's own look: torn paper, dark glass, sticker with a rim, or bare letters; colours and letters from the look",
   "picture": "pictures/check-list.jpg",
-  "bytes": 25252,
+  "bytes": 25012,
   "rights": {
    "kind": "made here",
    "by": "a helper of the raw footage kit (Claude, for this app)",

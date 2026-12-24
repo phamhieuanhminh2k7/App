@@ -22,6 +22,15 @@ def look_of(job, answers=None):
     if d is None: raise Broke("the person's look is not among what this step reads: a JSON with \"base\" and \"change\"", True)
     f = os.path.join(folder(job), f"look {key_of(json.dumps(d, sort_keys=True))}.json"); os.path.isfile(f) or safe.write_json(f, d, None); kit("compare", "look", f, minutes=5); return f
 def tried(job, edit): return kit("make", "check", data(job, "base"), written(job, "edit tried", edit), minutes=10)
+def fits(job, e):
+    try: tried(job, {**e, "moves": [], "things": []}); return True
+    except Broke: return False
+def earlier(job):
+    """the edits this video was already drawn with, the newest first"""
+    d = folder(job); F = sorted((os.path.join(d, x) for x in os.listdir(d) if re.fullmatch(r"edit [0-9a-f]{8}\.json", x)), key=os.path.getmtime, reverse=True)
+    for f in F:
+        with open(f, encoding="utf-8") as h: x = json.load(h)
+        if x.get("lasting"): yield x
 def day_person(job, answers):
     t = "\n".join(x or "" for x in answers.values()); bad = []
     R = re.findall(r"^\W*([ANP]\d)\b.*$", t, re.M); L = [x for x in t.splitlines() if re.match(r"\W*[ANP]\d\b", x)]
@@ -51,6 +60,9 @@ def day_edit(job, maker):
     for _ in range(8):
         try: tried(job, e); break
         except Broke as w:
+            if "lasting" in str(w) and not any("the lower part" in g for g in gone):      # a remark was answered so that nothing grows any more: the newest one that could be drawn in this video stands in
+                old = next((x for x in earlier(job) if x["lasting"] != e["lasting"] and fits(job, {**e, "lasting": x["lasting"]})), None)
+                if old: gone.append(f"the lower part as it was given last ({str(w)[:200]}); the one before it stands in"); e["lasting"] = old["lasting"]; continue
             m = re.search(r"\b(move|thing) (\d+)", str(w)); K = m and e[m[1] + "s"]
             if not m or int(m[2]) > len(K): raise
             gone.append(f"{m[1]} {json.dumps(K.pop(int(m[2]) - 1), ensure_ascii=False)[:160]}: {str(w)[:220]}")

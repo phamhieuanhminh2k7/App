@@ -27,7 +27,7 @@ def judged(r):
     s = 2.0 * r["asked"] + 1.5 * r["answered"] + (1.0 if r["busy"] <= .4 else -1.0 if r["busy"] > .7 else 0) + (1.0 if r["lit"] > .015 else .7 if r["lit"] > .004 else 0) - (.6 if r["b"] - r["a"] > 25 and not r["asked"] else 0)
     return round(s, 1), "wait" if s >= 1.9 and (r["asked"] or r["answered"]) else "dead" if r["busy"] < .15 else "work"
 def quiet(seen, tell=print):
-    d = load(os.path.join(seen, "seen.json")); T = d["words"]; R = []; ends = [(0., None)] + [(w["e"], i) for i, w in enumerate(T)]
+    d = load(os.path.join(seen, "seen.json")); T = d["words"]; R = []; ends = [(0., None)] + [(w["e"] if w["e"] - w["s"] < 2 else w["s"] + .4 + .08 * len(w["w"]), i) for i, w in enumerate(T)]      # a "word" of over two seconds hides a silence
     for (e, i) in ends:
         n = 0 if i is None else i + 1; s = T[n]["s"] if n < len(T) else d["film"]["long"]
         if s - e < LEAST: continue

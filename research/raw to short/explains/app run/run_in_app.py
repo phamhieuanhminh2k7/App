@@ -43,7 +43,7 @@ def start():
         try: call("/videos"); return app
         except (OSError, ValueError, KeyError, RuntimeError): pass
     end(app.pid); raise SystemExit("the test copy did not start: see " + out.name)
-def follow(v, minutes=180):
+def follow(v, minutes=600):
     """tells every change of the run until it is finished or nothing goes on by itself any more"""
     was, heard, t0, still = "", set(), time.time(), 0
     while time.time() - t0 < minutes * 60:
@@ -82,16 +82,17 @@ if __name__ == "__main__":
     elif DO == "stop":
         with open(note, encoding="utf-8") as f: end(json.load(f)["pid"])
     elif DO == "skill": d = write_skill(); print("written:", len(d["agents"]), "agents and tools,", len(d["resources"]), "resources")
-    elif DO in ("real", "rehearse", "go_on", "note", "approve"):
+    elif DO in ("real", "rehearse", "go_on", "note", "approve", "repair"):
         json.dump({"work": os.path.join(T, "work").replace("\\", "/")}, open(note, "w", encoding="utf-8")); os.makedirs(os.path.join(T, "work"), exist_ok=True)
         if FREE:
             import stand_in
             with open(os.environ["FLOW_STAND_IN"], "w", encoding="utf-8") as h: json.dump(stand_in.answers(), h, ensure_ascii=False)
-        if DO not in ("go_on", "note", "approve"): write_skill()
+        if DO not in ("go_on", "note", "approve"): write_skill()      # repair: the same video, the repaired workflow
         app = start(); say("the copy works on port", PORT, "with STAND-INS" if FREE else "with real models")
         try:
             if DO == "note": v = last(); call("/flow/video/note", {"video": v, "on": sys.argv[2], "text": sys.argv[3]}); time.sleep(3)
             elif DO == "approve": v = last(); call("/flow/video/approve", {"video": v, "resource": sys.argv[2]}); time.sleep(3)      # a test pressing the button in a test copy; it says nothing of what the owner thinks
+            elif DO == "repair": v = last(); call("/flow/skill", {"name": N, "ops": [{"op": "shape", "to": "upright"}, {"op": "numbers", "set": {"asks": 0}}]}); [call("/flow/video/again", {"video": v, "agent": a}) for a in sys.argv[2:]]; call("/flow/video/run", {"video": v})
             elif DO == "go_on":
                 v = last(); r = run_of(v); F = [k.split(".")[0] for k, s in r["steps"].items() if s["state"] == "failed"]
                 if F: [call("/flow/video/go_on", {"video": v, "agent": a}) for a in F]

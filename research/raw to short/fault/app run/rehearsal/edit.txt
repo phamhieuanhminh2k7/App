@@ -1,0 +1,42 @@
+```json
+{
+ "look": "C:\\Users\\Quan\\raw-work\\fault\\app\\rehearsal\\projects\\the_button_that_would_not_press\\flow\\raw\\look 33ad14e9.json",
+ "moves": [],
+ "things": [
+  {
+   "thing": "lens",
+   "from": "then the button here",
+   "to": "broken apart",
+   "at": [
+    0.41,
+    0.6,
+    0.71,
+    0.72
+   ],
+   "seen": 23.0,
+   "follow": false,
+   "where": "top"
+  },
+  {
+   "thing": "lens",
+   "from": "The whole top section",
+   "to": "is gone",
+   "at": [
+    0.41,
+    0.4,
+    0.65,
+    0.51
+   ],
+   "seen": 29.0,
+   "where": "bottom",
+   "say": "top is gone",
+   "say on": "gone"
+  }
+ ],
+ "captions": {
+  "place": 0.76,
+  "size": 58,
+  "fix": {}
+ }
+}
+```

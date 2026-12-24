@@ -66,6 +66,9 @@ def write_skill(keep=True):
     if keep:
         with open(os.path.join(HERE, "flow.json"), "w", encoding="utf-8", newline="\n") as h: json.dump({"name": N, **d}, h, ensure_ascii=False, indent=1)
     return d
+def seen_ready(v):
+    """listening to twenty minutes takes the PC's one place for six minutes, and the line for it is long: what see.py gave for this very film before is laid where the tool raw_see looks for it (it looks by the file's path and size). Said in real run.md"""
+    import hashlib; d = os.path.join(T, "projects", v.split("/")[-1], "flow"); F = json.load(open(os.path.join(d, "raw", "v1.json"), encoding="utf-8"))["files"]; k = hashlib.sha256("|".join(map(str, [(f, os.path.getsize(f)) for f in F])).encode()).hexdigest()[:8]; to = os.path.join(d, "raw", "seen " + k); shutil.copytree(os.path.join(WORK, "seen", "keri"), to, dirs_exist_ok=True); [os.remove(os.path.join(to, x)) for x in ("quiet.json", "quiet.txt") if os.path.isfile(os.path.join(to, x))]; say("what was seen before is laid ready:", to)
 def leave(v, r):
     """what a finished run leaves: the agents' texts beside this file, everything with a picture in WORK"""
     folder = os.path.join(T, "projects", v.split("/")[-1]); d = os.path.join(HERE, "rehearsal" if FREE else "result"); big = os.path.join(T, "result"); os.makedirs(d, exist_ok=True); os.makedirs(big, exist_ok=True)
@@ -100,7 +103,7 @@ if __name__ == "__main__":
                 say("shape:", call("/flow/skill", {"name": N, "ops": [{"op": "shape", "to": "upright"}, {"op": "numbers", "set": {"asks": 0}}]})["ok"]); v = call("/flow/video/new", {"skill": N, "branch": "main", "title": TITLE})["video"]
                 with open(LAST, "w", encoding="utf-8") as h: h.write(v)
                 say("the video", v); IN = os.path.join(T, "work"); [shutil.copy2(f, IN) for f in [CLIP, *[os.path.join(EARLIER, x) for x in os.listdir(EARLIER) if x.endswith(".jpg")]]]; sheets = [os.path.join(IN, x) for x in sorted(os.listdir(IN)) if x.endswith(".jpg")]; M = {m["name"]: m["id"] for m in call("/flow/video/add", {"video": v, "paths": [os.path.join(IN, os.path.basename(CLIP)), *sheets]})["materials"]["variable"]}; say("given:", list(M))
-                call("/flow/video/give", {"video": v, "resource": "raw", "material": [M[os.path.basename(CLIP)]]}); call("/flow/video/give", {"video": v, "resource": "earlier", "material": [M[os.path.basename(x)] for x in sheets]}); call("/flow/video/give", {"video": v, "resource": "numbers", "material": {"text": read(EARLIER, "numbers.txt")}}); call("/flow/video/run", {"video": v})
+                call("/flow/video/give", {"video": v, "resource": "raw", "material": [M[os.path.basename(CLIP)]]}); call("/flow/video/give", {"video": v, "resource": "earlier", "material": [M[os.path.basename(x)] for x in sheets]}); call("/flow/video/give", {"video": v, "resource": "numbers", "material": {"text": read(EARLIER, "numbers.txt")}}); seen_ready(v); call("/flow/video/run", {"video": v})
             r = follow(v); say("the run ended as", r and r["state"]); r and r["state"] == "finished" and leave(v, r)
         finally: end(app.pid); say("the copy is stopped")
     else: print("say what: rehearse | skill | real | go_on | state | call | stop  (real costs credits)")

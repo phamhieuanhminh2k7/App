@@ -103,7 +103,7 @@ def little(base, r, how, most=None):
         if len(got) >= most or any(abs(t - u) < gap for u, _ in got) or kinds.get(k, 0) >= math.ceil(most * (.5 if k != "number" else .7)): continue
         got.append((t, x)); kinds[k] = kinds.get(k, 0) + 1
     got.sort(key=lambda g: g[0]); return [x for _, x in got if "do" in x], [x for _, x in got if "thing" in x], [x["underline"] for _, x in got if "underline" in x]
-def burnt(seen, base, long=3.):
+def burnt(seen, base, long=1.8):
     """words that somebody laid over the film before (the eyes say where): the subtitles keep out of their band while they stand there -> rows for "avoid" """
     f = os.path.join(seen, "reading", "stills.json"); S = load(f) if os.path.isfile(f) else []; T = base["words"]; out = []
     for s in S:

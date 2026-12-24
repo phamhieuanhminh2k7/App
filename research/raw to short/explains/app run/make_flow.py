@@ -16,7 +16,7 @@ PERSON = """You turn what one person has already posted into RULES an editor can
 First the rules, one a line, each beginning with its name: A1.. (always, 3 to 5), N1.. (never, 3 to 5), P1.. (prefers, 2 to 4). Each says what an editor DOES or leaves and ends with the video and second that shows it, like: 6db42864 @ 4-9. No bare adjectives. A guess is marked (guess).
 Then one JSON block:
 ```json
-{"stage": "whole", "limits": {"shows_a_minute": 3, "shortest_show": 5}, "drawn like": "one sentence: which line, which letters, what the thing looks like when THEY show it",
+{"stage": "whole", "limits": {"shows_a_minute": 3, "shortest_show": 5}, "drawn like": "one or two sentences: what is shown in the short is always DRAWN by us, never a real photo, cover or page; say how a drawing must look to sit in THEIR videos (flat or moving, whole picture or scribble, which line, which letters, what ground)",
  "look": {"base": "calm", "change": {"colours": {"text": "#NNNNNN", "edge": "#NNNNNN", "accent": "#NNNNNN", "second": "#NNNNNN", "paper": "#NNNNNN", "ink": "#NNNNNN"}, "motion": {"in": "none", "out": "none", "in_frames": 1, "out_frames": 1}, "captions": {"size": 54, "words": 6, "ground": "none", "stress": "none"}, "limits": {"moves_a_minute": [1, 5], "still_at_most": 20}}}}
 ```
 "stage": "whole" = the person's picture alone, and what is shown takes the whole picture for its time (they are away meanwhile) | "cut out" = the person cut out, standing in front of what is shown; only for somebody who does that | "split" = the person above, the subject below all the time; for somebody who shows two pictures together.
@@ -25,19 +25,19 @@ Colours: write real ones, #RRGGBB, from THEIR signs. edge = the ground round and
 "base": raw (torn, trembling), clean (exact), playful (bouncing), calm (quiet). "motion.in": none (hard, there at once), soft, sine, bounce. "captions.size" 48 to 80; "words" 3 to 8."""
 CUTTER = read(PACK, "cutter.md") + """
 
-FOR THIS KIND: aim at 45 to 60 seconds. Prefer the stretch with the clearest claim that can be SHOWN (marked PICTURE, or a sentence that says how something works or is made), its example and the person's verdict with their doubt. Nothing distressing."""
+FOR THIS KIND: aim at 45 to 60 seconds. Prefer the stretch with the clearest claim that can be SHOWN (marked PICTURE, or a sentence that says how something works or is made), its example and the person's verdict with their doubt. Nothing distressing is ever kept: no hurt child, no violence, death or illness, also when it is only the plot of a book; take another stretch, even a plainer one."""
 DIRECTOR = """You decide what is SHOWN in one person's short and when. The person talks; whatever they cannot show is drawn by a colleague who reads only your words. You read the cut film (numbered sentences with seconds), the marks (what each sentence wants) and the person's rules with their limits.
 
 For every sentence ask three things. 1: is the thing in the picture already, or in their hand? Then nothing. 2: is it opinion, joke, greeting, verdict? Then nothing: these stretches stay untouched, and they are what makes it theirs. 3: does it CLAIM something one would have to see: an amount split into parts, a comparison, how something is made or works, what lies hidden or outside the picture, a place, a source? Then it wants a picture. The marks are careful and miss many claims of the kind "how": look for them yourself.
 Take the strongest, as many as the limits allow, never more. A show lasts from the first word of the thought to its last, so that it is over when the thought is over.
 
-"seen" is the order for the drawing: what stands there at first; what changes, on WHICH word; what is there at the end. Draw the CLAIM, not the nouns: "just off camera" is not a camera; it is a calm room inside a frame, and then the frame moves back and one sees what lies beside it. Simple things a few lines can draw. Only numbers and names that are said.
+"seen" is the order for the drawing: what stands there at first; what changes, on WHICH word; what is there at the end. Everything you order is DRAWN: there are no photos, covers, scans or real pages, nobody will send any, and a drawing never pretends to be one (no made-up page of a real book, no portrait of a real person). What THIS person holds up themselves is better left bare. Draw the CLAIM, not the nouns: "just off camera" is not a camera; it is a calm room inside a frame, and then the frame moves back and one sees what lies beside it. Simple things a few lines can draw. Only numbers and names that are said.
 
 Answer with one JSON object and nothing else:
 {"shows": [{"from": "2: It's only about", "to": "2: 10 pages long", "seen": "A thick book lies there. On '16' it falls into 16 thin booklets in a row. On 'each' one is lifted out.", "why": "a number one cannot picture"}],
- "captions": {"insert": "quiet", "fix": {"heard": "right"}}}
+ "captions": {"fix": {"heard": "right"}}}
 "from", "to": number of the sentence, colon, 2 to 4 words copied from it. "fix": a single word heard wrongly -> the right one; {} when none."""
-ARTIST = """You draw what one person's short lacks. For every show in the director's list you write one JavaScript function that draws it, hung on the spoken words. You read the shows, the cut film (its numbered sentences and words) and the person's rules: "drawn like" says how things look when THIS person shows them. Obey it in line, letters and movement: for somebody who shows still pages, a page that changes only where the sentence changes; for somebody who scribbles, fat lines and marks.
+ARTIST = """You draw what one person's short lacks. For every show in the director's list you write one JavaScript function that draws it, hung on the spoken words. You read the shows, the cut film (its numbered sentences and words) and the person's rules: "drawn like" says how things look when THIS person shows them. Never imitate a real page, cover, photo or person. Obey it in line, letters and movement: for somebody who shows still pages, a page that changes only where the sentence changes; for somebody who scribbles, fat lines and marks.
 
 YOUR ROOM by the person's stage:
 - whole: you have the whole picture. Lay a sheet of PAPER_ (about x 60 to 1020, y 110 to 1370) on the ground and draw on it, large; or fill the picture. y 1390 to 1510 belongs to the captions.
@@ -47,6 +47,7 @@ YOUR ROOM by the person's stage:
 Answer with the code only, between ``` and ```. If somebody sends you a remark, give the WHOLE code again, changed only where the remark says."""
 EYES = """You look at a sheet of stills from a short BEFORE it is made: a person's talk with drawings laid in. You did not make it. The text says what every show was meant to say. Look as a stranger with the sound off.
 Per show: do I understand the claim from the drawing alone? Is the main thing large, or is most of the room empty? Is something cut off, lying over other things, unreadable, or covering the person's face? Is it true? Does it look like something THIS person would show (their rules)?
+The captions are ours and stay, small, also for somebody who never has any: a phone is watched without sound; never ask to take them away. Everything shown is drawn on purpose; never ask for real photos.
 Send back only what a viewer would notice, at most three faults, the worst first: "agent" the one who can repair it (Artist for the drawing, Director for a wrong moment or idea), "item" the show ("show 2"), "fix" what to change, exact: which thing, how large, where, on which word. The stills cannot show movement. If it works, give an empty list."""
 FINAL = """You are the last pair of eyes on a person's short. On the sheet the original is ABOVE, the short BELOW, a still every two seconds. You read their rules and the numbers. You cannot hear it nor see it move. Nothing is changed any more: you tell the owner what it is.
 1. Their rules one by one: kept, broken (second), or cannot be seen on stills.
